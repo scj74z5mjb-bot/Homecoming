@@ -1,0 +1,410 @@
+"""_v7702.py · lo que comparten las pruebas de la v7.70.2 (spec «6t, v7.70.2», 28 oct: los números de «Tu mes» se mueven con lo que ya apartaste
+o pagaste). No es una prueba.
+
+Regla 12: estas pruebas las escribió alguien que NO construye la v7.70.2, solo desde el texto de 6t, sin ver el prototipo ni la prueba de quien
+construye. De la app se usa solo lo que ya existía en la v7.70.1 para LLEGAR a cada lugar y para LEER:
+  · las pestañas (.tabs [data-tab]), #sheet, #shade;
+  · «Tu mes» (#payOrder, sus filas .row-btn con .name, <small>, .amt y la clase ok; el total #mnTot), el número de arriba de Tu plata
+    (#moneyCard .big), la cajita «Hasta tu día de pago» de Hoy (#untilCard), la tarjeta «Gastos del año» (#yearlyCard, su cajita #yearlyCaj y
+    sus filas data-action=yearly-view) y la hoja del gasto (botones data-action=yearly-paid / yearly-unpaid);
+  · el diccionario I18N, solo para los textos que 6t dice que ya existen («Apartado ✓», «Por apartar», «Pagado ✓», «Por pagar»…).
+Los números esperados salen de modelos escritos AQUÍ desde la regla de 6t (modelo_mes), con el estado crudo que se pone en localStorage.
+No se llama a yearlyMonthly, monthParts, yrDone, freeCash ni monthPayments para saber qué esperar.
+
+Reloj fijo: miércoles 28 de octubre de 2026, 10:00 en Costa Rica (el día del ejemplo de 6t.2), salvo donde un caso dice otro.
+Día de pago 30: el último día de pago es el 30 de setiembre (corte del ciclo: «2026-09-30»), el siguiente el 30 de octubre.
+"""
+import asyncio, datetime, json, math, os, re, sys, traceback
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AQUI, '..', 'lista6l'))
+sys.path.insert(0, os.path.join(AQUI, '..', 'v763'))
+from _comun import APP, BASE, CHROME, FUENTE, KEY_POR_DEFECTO, deuda, estado, pago, esperar, cerrar_recorrido  # noqa: E402,F401
+from _v763 import contraste, mismo_color, vigilar  # noqa: E402,F401
+from playwright.async_api import async_playwright  # noqa: E402
+
+RELOJ = '2026-10-28T10:00:00-06:00'
+SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
+# V7702_INIT=archivo.js: un guion que se pone antes de cargar cada página. Solo para probar la prueba (una maqueta que hace pasar un caso o
+# una mutación que lo tumba); la prueba de verdad corre sin él.
+EXTRA_INIT = [open(os.environ['V7702_INIT'], encoding='utf-8').read()] if os.environ.get('V7702_INIT') else []
+ANCHOS = [(320, 568), (390, 844), (440, 956)]
+MENOS = '\u2212'
+
+
+# ---------------------------------------------------------------- estados (escritos a mano, con la forma que guarda la app)
+DEUDAS3 = [deuda('a', 'Tarjeta BAC', 'card', 310000, 15000, 5, apr=36), deuda('b', 'Préstamo', 'loan', 900000, 40000, 15, apr=20),
+           deuda('c', 'Visa', 'card', 150000, 8000, 25, apr=40)]
+# Con bola de nieve y ₡100,000 al mes: mínimos 15,000 + 40,000 + 8,000 = 63,000; lo de más (37,000) va a Visa (la de menor saldo): 45,000.
+
+
+def base(**k):
+    """Salario ₡900,000, lo básico ₡400,000, pago al mes ₡100,000 (tres deudas), ahorro al mes ₡20,000 (₡150,000 guardados con una entrada
+    del 10 de setiembre, ANTES del corte), un gasto del año (Marchamo, ₡210,000, diciembre, sin pagar: ₡17,500 al mes). Sin pagos de este ciclo.
+    Lo que te queda: 900,000 − 400,000 − 100,000 − 20,000 − 17,500 = ₡362,500."""
+    e = estado([dict(d) for d in DEUDAS3],
+               [pago('p1', 'a', '2026-09-05', 15000, 5000), pago('p0', 'b', '2026-09-15', 45000, 15000)],
+               fund={'balance': 150000, 'monthly': 20000, 'log': [{'id': 'f1', 'date': '2026-09-10', 'amount': 150000}]},
+               yearly=[{'id': 'y1', 'name': 'Marchamo', 'amount': 210000, 'month': 12}], name='Ana', nameAsked=True)
+    e['swHint'] = True
+    e.update(k)
+    return e
+
+
+def con_ahorro(e, *entradas):
+    """Agrega entradas a S.fund.log (fecha, monto); el saldo sube o baja con ellas."""
+    e = json.loads(json.dumps(e))
+    for i, (f, m) in enumerate(entradas):
+        e['fund']['log'].append({'id': f'fx{i}', 'date': f, 'amount': m})
+        e['fund']['balance'] = round(e['fund']['balance'] + m, 2)
+    return e
+
+
+def con_pagos(e, *pagos):
+    """Agrega pagos (deuda, fecha, total[, extra]) y baja el saldo de la deuda por el total (lo que se paga de capital no importa aquí:
+    6t mira solo el total de los pagos sin «extra»)."""
+    e = json.loads(json.dumps(e))
+    for i, p in enumerate(pagos):
+        did, f, tot = p[:3]
+        x = pago(f'px{i}', did, f, tot, 0)
+        if len(p) > 3 and p[3]:
+            x['extra'] = True
+        e['payments'].append(x)
+        for d in e['debts']:
+            if d['id'] == did:
+                d['balance'] = max(0, round(d['balance'] - tot, 2))
+    return e
+
+
+def pro(e):
+    """El PRO encendido (la forma que pone loadDemo en la v7.70: {on:true, g:[], q:{on:false,a:0}})."""
+    e = json.loads(json.dumps(e))
+    e['pro'] = {'on': True, 'g': [], 'q': {'on': False, 'a': 0}}
+    return e
+
+
+# ---------------------------------------------------------------- el modelo (desde el texto de 6t, no desde el código)
+def jsround(x):
+    return math.floor(x + 0.5)
+
+
+def money(n):
+    """Como escribe un monto la app (sin cambio en 6t): «₡» y el entero redondeado con comas, en los dos idiomas."""
+    return '₡' + f'{jsround(n):,}'
+
+
+def a_num(s):
+    """«−₡12,000» → −12000; «₡362,500» → 362500; '' → None."""
+    s = (s or '').replace('\u00a0', ' ').strip()
+    m = re.search(r'([−-]?)\s*₡\s*([\d,]+)', s)
+    if not m:
+        return None
+    v = int(m.group(2).replace(',', ''))
+    return -v if m.group(1) else v
+
+
+def iso(d):
+    return d.isoformat()
+
+
+def ultimo_dia_pago(hoy, payday):
+    """El último día de pago (el día del mes, o el último día si el mes es más corto), hoy incluido."""
+    def mk(y, m):
+        while m < 1:
+            m += 12; y -= 1
+        while m > 12:
+            m -= 12; y += 1
+        ult = (datetime.date(y + (m == 12), m % 12 + 1, 1) - datetime.timedelta(days=1)).day
+        return datetime.date(y, m, min(payday, ult))
+    p = max(1, min(31, int(payday or 1)))
+    d = mk(hoy.year, hoy.month)
+    if d > hoy:
+        d = mk(hoy.year, hoy.month - 1)
+    return d
+
+
+def anual_pagado(y, hoy):
+    """6t.2 (yrDone, v7.25/v7.29): uno de una sola vez pagado, siempre; uno de cada año, desde que se paga hasta que termina su mes de cobro.
+    El ciclo de uno de cada año con mes M va del 1 del mes siguiente a M hasta el último día de M; está pagado si la fecha de pago cae en el
+    ciclo de hoy. Ejemplo de 6t.2: diciembre, pagado el 28 oct 2026 → pagado hasta el 31 dic 2026; desde el 1 ene 2027, no."""
+    if not y.get('paid'):
+        return False
+    if y.get('once'):
+        return True
+    M = int(y['month'])
+    if hoy.month > M:
+        ini = datetime.date(hoy.year, M + 1, 1)
+    else:
+        ini = datetime.date(hoy.year - 1, M + 1, 1) if M < 12 else datetime.date(hoy.year, 1, 1)
+    return y['paid'] >= iso(ini) and y['paid'] <= iso(hoy)
+
+
+def anual_al_mes(est, hoy):
+    """6t.2: Σ (pagado en este ciclo ? 0 : round(monto/12))."""
+    return sum(0 if anual_pagado(y, hoy) else jsround(y['amount'] / 12) for y in est.get('yearly', []))
+
+
+def modelo_mes(est, hoy, todas_pagadas=None):
+    """Las filas de «Tu mes» como las pide 6t.1 (y 6l R para lo que no cambia) y lo que te queda.
+    Devuelve {'filas': [(clave_titulo, clave_linea|None|'*', monto|None, ok|None)], 'queda': n, 'yr': n, 'fm': n, 'A': x, 'D': n, 'P': n}.
+    clave_linea '*' = cualquier línea (6t: «con su línea de hoy»); None = sin línea. monto: lo que se resta (negativo) o lo que llega (positivo);
+    para la pareja «a medias» del ahorro se pone ('par', fm) y se comprueba aparte que las dos sumen exacto fm.
+    todas_pagadas: si «debtsDone» (todas las filas del mes pagadas y lo pagado ≥ el pago al mes); el caso lo sabe por cómo armó los pagos."""
+    corte = iso(ultimo_dia_pago(hoy, est['payday']))
+    hoy_s = iso(hoy)
+    inc, ess = jsround(est['salary']), jsround(est['essentials'])
+    live = any(d['balance'] > .005 for d in est['debts'])
+    D = jsround(est['budget'])
+    P = jsround(sum(p['total'] for p in est['payments'] if not p.get('extra') and corte <= p['date'] <= hoy_s))
+    fm = jsround(est['fund'].get('monthly') or 0)
+    A = sum(x['amount'] for x in est['fund'].get('log', []) if x['amount'] > 0 and x['date'] >= corte)
+    yr = anual_al_mes(est, hoy)
+    deuda_parte = D if live else P
+    F = [('brk_income', None, inc, False), ('mn_o_ess', None, -ess, False)]
+    # Tus deudas
+    if deuda_parte > 0:
+        if live:
+            if P == 0:
+                F.append(('mn_o_debts', 'mp_to_pay', -D, False))
+            elif todas_pagadas:
+                F.append(('mn_o_debts', 'mn_o_debts_done', -D, True))
+            elif P >= D:
+                F.append(('mn_o_debts', '*', -D, None))
+            else:
+                F.append(('mn_o_debts', 'yv_row_paid', -min(P, D), True))
+                F.append(('mn_o_debts', 'mp_to_pay', -(D - min(P, D)), False))
+        else:   # sin deudas con saldo, como hoy (6l R6 a): lo pagado en el ciclo, ✓ solo si llega al pago al mes
+            F.append(('mn_o_debts', 'mn_o_debts_done' if P >= D - .5 else 'mn_o_debts_s', -P, P >= D - .5))
+    # Ahorro de emergencia
+    if fm == 0:
+        F.append(('mn_o_fund', 'mn_o_fund_any_s', None, False))
+    elif A == 0:
+        F.append(('mn_o_fund', 'mn_o_fund_to', -fm, False))
+    elif A < fm - .5:
+        F.append(('mn_o_fund', 'mn_o_fund_done', ('par1', fm, A), True))
+        F.append(('mn_o_fund', 'mn_o_fund_to', ('par2', fm, A), False))
+    else:
+        F.append(('mn_o_fund', 'mn_o_fund_done', -fm, True))
+    if yr > 0:
+        F.append(('mn_o_year', None, -yr, False))
+    return {'filas': F, 'queda': inc - ess - deuda_parte - fm - yr, 'yr': yr, 'fm': fm, 'A': A, 'D': D, 'P': P, 'live': live, 'corte': corte}
+
+
+# ---------------------------------------------------------------- abrir
+def hacer_nueva(b):
+    async def nueva(W=390, H=844, est=None, tema=None, reloj=RELOJ):
+        lang = (est or {}).get('lang', 'es')
+        tm = tema or (est or {}).get('theme') or 'light'
+        o = dict(viewport={'width': W, 'height': H}, device_scale_factor=2, is_mobile=True, has_touch=True,
+                 locale='en-US' if lang == 'en' else 'es-CR', timezone_id='America/Costa_Rica', service_workers='block',
+                 reduced_motion='reduce', color_scheme=tm if tm in ('light', 'dark') else 'light')
+        ctx = await b.new_context(**o)
+        ctx.set_default_timeout(10000); ctx.set_default_navigation_timeout(60000)
+        for x in EXTRA_INIT:
+            await ctx.add_init_script(x)
+        pg = await ctx.new_page(); errs = []; vigilar(pg, errs)
+        await pg.clock.set_fixed_time(reloj)
+        if est is not None:
+            await poner(pg, est)
+        return ctx, pg, errs
+    return nueva
+
+
+async def poner(pg, est):
+    """Escribe el estado desde una página del mismo origen que no es la app (así la app no lo pisa) y abre la app."""
+    await pg.goto(BASE + '/manifest.webmanifest')
+    await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [KEY_POR_DEFECTO, json.dumps(est)])
+    await pg.goto(APP)
+    await pg.wait_for_function("()=>{const v=document.getElementById('view');return v&&v.children.length>0}")
+    await esperar(pg, 500)
+    await cerrar_recorrido(pg)
+
+
+async def ir(pg, tab):
+    await pg.click(f'.tabs [data-tab={tab}]')
+    await esperar(pg, 600)
+
+
+async def hoja_abierta(pg):
+    return await pg.evaluate("()=>{const s=document.getElementById('sheet');return !!s&&s.classList.contains('open')}")
+
+
+async def cerrar_hoja(pg):
+    for _ in range(4):
+        if not await hoja_abierta(pg):
+            break
+        await pg.click('#shade', position={'x': 100, 'y': 8}); await esperar(pg, 450)
+
+
+async def tx_app(pg, k, **v):
+    """Un texto que 6t dice que ya existe, del diccionario de la app, en el idioma de la página, con los espacios duros como espacios."""
+    s = await pg.evaluate("(k)=>{try{return I18N[(S&&S.lang)||'es'][k]}catch(e){return null}}", k)
+    if s is None:
+        return None
+    for a, b in v.items():
+        s = s.replace('{' + a + '}', str(b))
+    return re.sub(r'\s+', ' ', s.replace('\u00a0', ' ').replace('\u202f', ' ')).strip()
+
+
+# ---------------------------------------------------------------- leer
+MES_JS = r"""()=>{const N=s=>String(s||'').replace(/[\u00a0\u202f]/g,' ').replace(/\s+/g,' ').trim();
+  const P=document.getElementById('payOrder');if(!P)return null;
+  const R=e=>{const r=e.getBoundingClientRect();return [Math.round(r.left*10)/10,Math.round(r.top*10)/10,Math.round(r.right*10)/10,Math.round(r.bottom*10)/10]};
+  const textoR=e=>{if(!e)return [];const rg=document.createRange(),out=[];const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){if(!n.textContent.trim())continue;rg.selectNodeContents(n);for(const q of rg.getClientRects()){if(q.width<0.5)continue;out.push([q.left,q.top,q.right,q.bottom])}}return out};
+  const signo=a=>{if(!a)return null;const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const i=n.textContent.indexOf('\u2212');if(i>=0){const rg=document.createRange();rg.setStart(n,i);rg.setEnd(n,i+1);const q=rg.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom]}}return null};
+  const css=e=>{if(!e)return null;const q=getComputedStyle(e);return {color:q.color,bg:q.backgroundColor,op:q.opacity,fw:q.fontWeight,deco:q.textDecorationLine}};
+  const fondo=e=>{for(let x=e;x;x=x.parentElement){const b=getComputedStyle(x).backgroundColor;if(b&&b!=='rgba(0, 0, 0, 0)'&&b!=='transparent')return b}return getComputedStyle(document.body).backgroundColor};
+  const filas=[...P.querySelectorAll('.row-btn')].map(b=>{const nm=b.querySelector('.name'),sm=nm&&nm.querySelector('small'),a=b.querySelector('.amt');
+    let t='';if(nm)for(const c of nm.childNodes){if(c.nodeType===3)t+=c.textContent;else if(c.tagName!=='SMALL')t+=c.textContent}
+    const nw=a&&a.querySelector('.nw');
+    return {titulo:N(t),linea:sm?N(sm.textContent):null,monto:N(a&&a.textContent),nw:nw?N(nw.textContent):null,nw_rects:nw?nw.getClientRects().length:0,ok:b.classList.contains('ok'),clase:b.className,
+      abre:{action:b.getAttribute('data-action'),tab:b.getAttribute('data-tab'),scroll:b.getAttribute('data-scroll'),f:b.getAttribute('data-f'),sheet:b.getAttribute('data-sheet')},
+      barras:[...b.querySelectorAll('.pfbar')].map(x=>({c:(x.getAttribute('style')||'').replace(/.*--c:\s*var\((--[\w-]+)\).*/,'$1'),r:R(x)})),
+      r:R(b),r_monto:a?R(a):null,r_texto:textoR(nm),signo:signo(a),css_titulo:css(nm),css_linea:css(sm),css_monto:css(a),css_fila:css(b),fondo:fondo(b)}});
+  const barras=[...P.querySelectorAll('.pfbar')].map(x=>({c:(x.getAttribute('style')||'').replace(/.*--c:\s*var\((--[\w-]+)\).*/,'$1'),r:R(x),en_fila:!!x.closest('.row-btn')}));
+  const T=P.querySelector('#mnTot');
+  return {filas,barras,total:T?{nombre:N((T.querySelector('.name')||{}).textContent),monto:N((T.querySelector('.amt')||{}).textContent),r_monto:R(T.querySelector('.amt')||T)}:null,
+    ancho:innerWidth,scroll:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),r:R(P)}}"""
+
+
+async def leer_mes(pg):
+    return await pg.evaluate(MES_JS)
+
+
+async def num_de(pg, sel):
+    return await pg.evaluate("(s)=>{const e=document.querySelector(s);return e?String(e.textContent).replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim():null}", sel)
+
+
+async def anual(pg):
+    """La tarjeta «Gastos del año»: la cajita «Apartá al mes» y las filas (nombre, línea chica, monto, lo de debajo del monto)."""
+    return await pg.evaluate(r"""()=>{const N=s=>String(s||'').replace(/[\u00a0\u202f]/g,' ').replace(/\s+/g,' ').trim();const C=document.getElementById('yearlyCard');if(!C)return null;
+      const cj=document.querySelector('#yearlyCaj .num');
+      const R=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};
+      return {caj:cj?N(cj.textContent):null,filas:[...C.querySelectorAll('[data-action=yearly-view]')].map(b=>{const nm=b.querySelector('.name'),sm=nm&&nm.querySelector('small'),a=b.querySelector('.amt'),as=a&&a.querySelector('small');
+        let t='';if(nm)for(const c of nm.childNodes){if(c.nodeType===3)t+=c.textContent;else if(c.tagName!=='SMALL')t+=c.textContent}
+        let m='';if(a)for(const c of a.childNodes){if(c.nodeType===3)m+=c.textContent;else if(c.tagName!=='SMALL')m+=c.textContent}
+        return {id:b.getAttribute('data-id'),nombre:N(t),linea:sm?N(sm.textContent):null,monto:N(m),debajo:as?N(as.textContent):'',amt_entero:N(a&&a.textContent),r:R(b),r_amt:a?R(a):null}})}}""")
+
+
+async def leer_todo(pg):
+    """Hoy (la cajita «Hasta tu día de pago»), Tu plata (número de arriba, «Tu mes», «Gastos del año»). Termina en Tu plata."""
+    await ir(pg, 'today')
+    hoy = await num_de(pg, '#untilCard .num')
+    await ir(pg, 'savings')
+    return {'hoy': hoy, 'arriba': await num_de(pg, '#moneyCard .big'), 'mes': await leer_mes(pg), 'anual': await anual(pg)}
+
+
+# ---------------------------------------------------------------- comparar con el modelo
+async def textos(pg):
+    ks = ['brk_income', 'mn_o_ess', 'mn_o_debts', 'mn_o_debts_done', 'mn_o_debts_s', 'mp_to_pay', 'yv_row_paid', 'mn_o_fund', 'mn_o_fund_done',
+          'mn_o_fund_to', 'mn_o_fund_any_s', 'mn_o_year', 'mn_left_eb', 'yv_once']
+    return {k: await tx_app(pg, k) for k in ks}
+
+
+def revisar_mes(R, k, L, M, TX):
+    """Compara lo leído (L = leer_todo) con el modelo M. Pone ok_{k}_* en R."""
+    mes = L['mes'] or {'filas': [], 'total': None}
+    F = mes['filas']
+    vistas = [(f['titulo'], f['linea'] or None, f['monto'], f['ok']) for f in F]
+    R[f'info_{k}_filas'] = [' · '.join(str(x) for x in v) for v in vistas]
+    esperadas = M['filas']
+    bien = len(F) == len(esperadas)
+    par = []
+    if bien:
+        for f, (kt, kl, monto, ok) in zip(F, esperadas):
+            if f['titulo'] != TX[kt]:
+                bien = False
+            if kl == '*':
+                pass
+            elif kl is None:
+                if f['linea']:
+                    bien = False
+            elif f['linea'] != TX[kl]:
+                bien = False
+            if isinstance(monto, tuple):
+                par.append(a_num(f['monto']))
+                if a_num(f['monto']) is None or a_num(f['monto']) >= 0:
+                    bien = False
+            elif monto is None:
+                if f['monto']:
+                    bien = False
+            elif a_num(f['monto']) != monto:
+                bien = False
+            if ok is not None and f['ok'] != ok:
+                bien = False
+    R[f'ok_{k}_filas_como_6t'] = bien
+    if not bien:
+        R[f'info_{k}_esperadas'] = [' · '.join([TX.get(a, a), '*' if b == '*' else (TX.get(b, '') if b else ''), str(c), str(d)]) for a, b, c, d in esperadas]
+    # la pareja del ahorro a medias: −a y −(fm − a), suma exacta −fm, cada una a menos de 1 de la cuenta sin redondear
+    pares = [m for (_, _, m, _) in esperadas if isinstance(m, tuple)]
+    if pares:
+        fm, A = pares[0][1], pares[0][2]
+        R[f'ok_{k}_ahorro_par_suma_fm'] = len(par) == 2 and None not in par and -(par[0] + par[1]) == fm
+        R[f'ok_{k}_ahorro_par_montos'] = len(par) == 2 and None not in par and abs(-par[0] - min(A, fm)) < 1 and abs(-par[1] - (fm - min(A, fm))) < 1
+    # el «−» pegado (6l T6): cada salida es «−₡…» sin espacio, en un solo renglón
+    sal = [f for f in F if f['monto'] and f['titulo'] != TX['brk_income']]
+    R[f'ok_{k}_menos_pegado'] = all(f['nw'] is not None and re.fullmatch(MENOS + r'₡\d{1,3}(,\d{3})*', f['nw'] or '') and f['nw_rects'] == 1 for f in sal)
+    # la suma: «Te llega al mes» menos las filas = el total que se ve = el modelo
+    tot = a_num((mes.get('total') or {}).get('monto'))
+    llega = next((a_num(f['monto']) for f in F if f['titulo'] == TX['brk_income']), None)
+    resta = sum(a_num(f['monto']) or 0 for f in sal)
+    R[f'info_{k}_cuenta'] = {'llega': llega, 'filas_restan': resta, 'total_visto': tot, 'modelo': M['queda'], 'yr': M['yr'], 'fm': M['fm'], 'A': M['A'], 'D': M['D'], 'P': M['P']}
+    R[f'ok_{k}_filas_suman_lo_que_te_queda'] = llega is not None and tot is not None and llega + resta == tot
+    R[f'ok_{k}_lo_que_te_queda'] = tot == abs(M['queda']) and (mes.get('total') or {}).get('nombre') == TX['mn_left_eb']
+    R[f'ok_{k}_arriba_igual'] = L['arriba'] == money(M['queda'])
+    R[f'ok_{k}_hoy_igual'] = L['hoy'] == money(M['queda'])
+    an = L['anual'] or {}
+    if an.get('caj') is not None or M['yr']:
+        R[f'ok_{k}_cajita_gastos_del_anio'] = an.get('caj') == money(M['yr'])
+    return R
+
+
+# ---------------------------------------------------------------- el corredor
+def resultado(R):
+    malos = [k for k, v in R.items() if k.startswith('ok_') and not v]
+    if 'excepcion' in R:
+        malos.append('excepcion')
+    errs = [x for k, v in R.items() if k.startswith('errores') for x in (v or [])]
+    if errs:
+        malos.append('errores de consola')
+    return malos
+
+
+async def correr_casos(casos, quien):
+    fallan = []
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=CHROME)
+        nueva = hacer_nueva(b)
+        for nombre, fn in casos:
+            if SOLO and nombre not in SOLO and nombre.split('-')[0] not in SOLO:
+                continue
+            t0 = asyncio.get_event_loop().time()
+            try:
+                R = await fn(nueva)
+            except Exception as ex:
+                R = {'excepcion': (type(ex).__name__ + ': ' + (str(ex).splitlines() or [''])[0])[:400],
+                     'traza': [l.strip() for l in traceback.format_exc().splitlines() if 'v7702' in l][-4:]}
+            malos = resultado(R)
+            R['_resultado'] = 'PASA' if not malos else 'FALLA: ' + ', '.join(malos[:20]) + (f' (y {len(malos) - 20} más)' if len(malos) > 20 else '')
+            R['_segundos'] = round(asyncio.get_event_loop().time() - t0, 1)
+            print(json.dumps({'caso': nombre, 'app': FUENTE, 'letra': os.environ.get('FONTCONFIG_FILE', 'la del contenedor'), **R}, ensure_ascii=False, indent=1))
+            sys.stdout.flush()
+            if malos:
+                fallan.append(nombre)
+        await b.close()
+    print(json.dumps({'resumen': quien, 'fallan': fallan}, ensure_ascii=False)); sys.stdout.flush()
+    assert not fallan, quien + ' falla: ' + ', '.join(fallan)
+
+
+def solo_este(nombre, fn):
+    asyncio.run(correr_casos([(nombre, fn)], nombre))
+
+
+def fecha(reloj):
+    return datetime.date.fromisoformat(reloj[:10])
+
+
+def guardado_js(yid):
+    """JS que lee el gasto del año `yid` como quedó guardado (solo para info_)."""
+    return "()=>{try{const s=JSON.parse(localStorage.getItem(%s));return (s.yearly||[]).find(y=>y.id===%s)||null}catch(e){return null}}" % (json.dumps(KEY_POR_DEFECTO), json.dumps(yid))
