@@ -22,6 +22,9 @@ Supuestos:
   - «Lo de más en ₡0» = el pago del mes igual a la suma de los mínimos de las deudas con saldo; se lee en Tu plan, la fila «Lo de más».
   - Un pago menor que los mínimos no se prueba: el spec no dice qué pasa ahí.
   - «Queda en un paso» se lee como con solo compras a cuotas hoy: el contador dice «1 de 1» («1 of 1») y el botón «Listo» («Done»).
+  - Desde la v7.70.1 (spec 6s.1) Deudas lleva al final el paso del atajo («Atajo para «Ya pagué»»), que sale con dos deudas o más y una fila
+    pendiente este mes. DOS no tiene pagos en octubre: el atajo sale, así que con ₡0 de más son «2 de 2» y con lo de más «3 de 3». Lo de 14 A
+    se mide sin el atajo (pasos_8e); que el atajo esté y sea el último se mide aparte (ok_6s_*). Con solo cuotas el atajo no sale: «1 de 1».
 """
 import asyncio, json, os, sys, traceback
 sys.path.insert(0, os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lista6l')))
@@ -89,6 +92,19 @@ async def recorrido(nueva, R, pre, debts, budget, lang='es', puerta=True, mas=No
     return pasos, otra
 
 
+ATAJO_T = ('Atajo para «Ya pagué»', 'Shortcut for “I paid”')   # spec 6s.3, ct_debts3_t
+
+
+def pasos_8e(pasos):
+    """Los pasos sin el atajo de la v7.70.1 (spec 6s.1), que va al final cuando sale."""
+    return [p for p in (pasos or []) if p['t'] not in ATAJO_T]
+
+
+def atajo_al_final(pasos):
+    """spec 6s.1: el atajo sale una vez y es el último paso, con «Listo» («Done»)."""
+    return bool(pasos) and sum(p['t'] in ATAJO_T for p in pasos) == 1 and pasos[-1]['t'] in ATAJO_T and pasos[-1]['boton'] in ('Listo', 'Done')
+
+
 def sin_paso2(pasos):
     return not any(p['t'] == PASO2_T or p['b'] == PASO2_B for p in pasos)
 
@@ -96,25 +112,29 @@ def sin_paso2(pasos):
 async def caso_cero(nueva):
     R = {}
     pasos, otra = await recorrido(nueva, R, '14_cero_es', DOS, 35000, mas='₡0')
-    R['ok_14_cero_es_un_paso'] = len(pasos) == 1
+    R['ok_14_cero_es_un_paso'] = len(pasos_8e(pasos)) == 1
     R['ok_14_cero_es_sin_a_cual_le_toca'] = bool(pasos) and sin_paso2(pasos)
-    R['ok_14_cero_es_un_paso_con_la_puerta'] = otra is not None and len(otra) == 1 and sin_paso2(otra)
-    R['ok_14_cero_es_dice_1_de_1_y_listo'] = len(pasos) == 1 and pasos[0]['n'] == '1 de 1' and pasos[0]['boton'] == 'Listo'
+    R['ok_14_cero_es_un_paso_con_la_puerta'] = otra is not None and len(pasos_8e(otra)) == 1 and sin_paso2(otra)
+    R['ok_6s_14_cero_es_atajo_al_final'] = atajo_al_final(pasos) and atajo_al_final(otra)
+    R['ok_14_cero_es_dice_1_de_2_y_listo_al_final'] = len(pasos) == 2 and pasos[0]['n'] == '1 de 2' and pasos[1]['n'] == '2 de 2' and pasos[1]['boton'] == 'Listo'
     pasos, otra = await recorrido(nueva, R, '14_cero_en', DOS, 35000, lang='en')
-    R['ok_14_cero_en_un_paso'] = len(pasos) == 1
-    R['ok_14_cero_en_un_paso_con_la_puerta'] = otra is not None and len(otra) == 1
-    R['ok_14_cero_en_dice_1_of_1_y_done'] = len(pasos) == 1 and pasos[0]['n'] == '1 of 1' and pasos[0]['boton'] == 'Done'
+    R['ok_14_cero_en_un_paso'] = len(pasos_8e(pasos)) == 1
+    R['ok_14_cero_en_un_paso_con_la_puerta'] = otra is not None and len(pasos_8e(otra)) == 1
+    R['ok_6s_14_cero_en_atajo_al_final'] = atajo_al_final(pasos) and atajo_al_final(otra)
+    R['ok_14_cero_en_dice_1_of_2_y_done_al_final'] = len(pasos) == 2 and pasos[0]['n'] == '1 of 2' and pasos[1]['n'] == '2 of 2' and pasos[1]['boton'] == 'Done'
     return R
 
 
 async def caso_control(nueva):
     R = {}
     pasos, otra = await recorrido(nueva, R, '14_mas_es', DOS, 50000, mas='₡15,000')
-    R['ok_control_14_mas_es_dos_pasos'] = len(pasos) == 2
-    R['ok_control_14_mas_es_paso2_es_a_cual_le_toca'] = len(pasos) == 2 and pasos[1]['t'] == PASO2_T and pasos[1]['b'] == PASO2_B
-    R['ok_control_14_mas_es_dos_pasos_con_la_puerta'] = otra is not None and len(otra) == 2 and otra[1]['t'] == PASO2_T
+    q, qo = pasos_8e(pasos), pasos_8e(otra)
+    R['ok_control_14_mas_es_dos_pasos'] = len(q) == 2
+    R['ok_control_14_mas_es_paso2_es_a_cual_le_toca'] = len(q) == 2 and q[1]['t'] == PASO2_T and q[1]['b'] == PASO2_B
+    R['ok_control_14_mas_es_dos_pasos_con_la_puerta'] = otra is not None and len(qo) == 2 and qo[1]['t'] == PASO2_T
+    R['ok_6s_14_mas_es_atajo_al_final_3_de_3'] = atajo_al_final(pasos) and len(pasos) == 3 and pasos[2]['n'] == '3 de 3' and atajo_al_final(otra)
     pasos, otra = await recorrido(nueva, R, '14_mas_en', DOS, 50000, lang='en', puerta=False)
-    R['ok_control_14_mas_en_dos_pasos'] = len(pasos) == 2
+    R['ok_control_14_mas_en_dos_pasos'] = len(pasos_8e(pasos)) == 2 and atajo_al_final(pasos)
     pasos, otra = await recorrido(nueva, R, '14_cuotas_es', CUOTAS, 40000, puerta=False)
     R['ok_control_14_cuotas_es_un_paso'] = len(pasos) == 1 and sin_paso2(pasos) and pasos[0]['n'] == '1 de 1' and pasos[0]['boton'] == 'Listo'
     return R
