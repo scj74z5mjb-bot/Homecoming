@@ -398,7 +398,10 @@ DATO_JS = """(tit)=>{const vis=e=>{if(!e)return false;const r=e.getBoundingClien
   let lab=null;if(fld){const L=fld.labels&&fld.labels.length?fld.labels[0]:null;if(L){const r=L.getBoundingClientRect(),cs=getComputedStyle(L);
       lab={texto:txt(L),w:r.width,h:r.height,clip:cs.clip,clipPath:cs.clipPath,display:cs.display,visibility:cs.visibility,ariaHidden:L.getAttribute('aria-hidden')};
       lab.aLaVista=cs.display!=='none'&&cs.visibility!=='hidden'&&r.width>2&&r.height>2&&(cs.clip==='auto'||cs.clip==='')&&(cs.clipPath==='none'||cs.clipPath==='');}}
-  const repetido=tit?[...document.querySelectorAll('label,p,span,div')].filter(e=>vis(e)&&!fuera(e)&&e.children.length===0&&txt(e)===tit).length:null;
+  /* v7.66.8 · spec 6r.16 («3 A»): con la hoja abierta, las filas de Ajustes se quedan atrás, oscurecidas, y la fila tocada dice el nombre del dato
+     (dicho en la pregunta: «el nombre del dato sale dos veces»). Lo de T4b es que DENTRO de la hoja el rótulo no repita el título: se cuenta solo ahí. */
+  const enHoja=e=>{const s=document.getElementById('sheet');return !(s&&s.classList.contains('open'))||!!e.closest('#sheet');};
+  const repetido=tit?[...document.querySelectorAll('label,p,span,div')].filter(e=>vis(e)&&!fuera(e)&&enHoja(e)&&e.children.length===0&&txt(e)===tit).length:null;
   const titulo=tit?[...document.querySelectorAll('h1,h2,h3')].some(h=>vis(h)&&txt(h)===tit):null;
   if(at)at.setAttribute('data-tui-at','1');
   return {guardar:g?g.getBoundingClientRect().bottom:null,ancla:ancla?ancla.tagName+(ancla.id?'#'+ancla.id:''):null,campo:fld?(fld.id||fld.tagName):null,

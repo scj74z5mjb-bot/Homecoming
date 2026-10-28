@@ -3382,7 +3382,7 @@ Al abrir los consejos de una pestaña, la app volvía a pedir los consejos de es
 
 ### 6r.16 · En Ajustes, el fondo no se va (v7.66.8) — DECIDIDO (Wilmer, 27 oct 09:03:12Z, página «Tanda del lunes», pregunta 3: «3 A»; pedido del 21 oct con su video: «No quiero que… se desaparezca lo del fondo… O usamos un pop up nativo o que esa tarjeta salga y de ahí que el fondo si se oscurezca»)
 
-**Antes:** en 8 de las 10 filas de Ajustes («Cómo te llamo», «Lo que te llega al mes», «Horas que trabajás a la semana», «Lo básico al mes», «Día de pago», «Ahorro al mes», «Idioma», «Tema»; las hojas `set:*`), al abrir la hoja las filas de Ajustes de atrás se escondían (`body.set-dato .set-scr .set-rows{visibility:hidden}`, de 6l T4d: «el rótulo no sale dos veces»). «Moneda» y «Más» ya dejaban las filas. De noche el fondo oscuro de la hoja (`.shade`, rgba(32,37,50,.55)) es del mismo color que el fondo de la app (`--ink` #202532): casi no oscurece.
+**Antes:** en 8 de las 10 filas de Ajustes («Cómo te llamo», «Lo que te llega al mes», «Horas que trabajás a la semana», «Lo básico al mes», «Día de pago», «Ahorro al mes», «Idioma», «Tema»; las hojas `set:*`), al abrir la hoja las filas de Ajustes de atrás se escondían (`body.set-dato .set-scr .set-rows{visibility:hidden}`, de 6l T4d; el motivo, «el rótulo no sale dos veces», está en el commit 17a92ac, no en el spec). «Moneda» y «Más» ya dejaban las filas. De noche el fondo oscuro de la hoja (`.shade`, rgba(32,37,50,.55)) es del mismo color que el fondo de la app (`--ink` #202532): casi no oscurece.
 
 **Ahora (opción A):** la hoja sale abajo, como en toda la app, y Ajustes se queda atrás, oscurecido. Se quita la regla que escondía las filas; esto reemplaza esa parte de 6l T4d. El nombre del dato sale dos veces, en la fila y en la hoja (dicho en la pregunta). De noche el fondo de la hoja oscurece más: rgba(10,12,18,.55), el de la maqueta. Es el mismo fondo para todas las hojas y las confirmaciones de la app, de noche; de día no cambia (rgba(32,37,50,.55)). [lectura de quien construye: la maqueta de día usaba también el oscuro nuevo; la pregunta solo hablaba de la noche, así que el día queda como estaba. Wilmer lo puede corregir.]
 
@@ -3405,11 +3405,21 @@ Seis dibujos del estilo de línea nuevo (el de las matas y la repisa), hechos co
 | `cards` | tarjetas con libreta (D) | hoja de las cuotas, la tarjeta «Armá tu plan» de Deudas y el paso 0 de Armá tu plan (este último, en la hoja de Diseño que vio Wilmer) |
 | `lamp` | tenis gastadas (B) | hoja «Cuánto del camino llevás» (el sticker de respaldo `s_double` ya tiene su imagen propia: la lámpara no se ve ahí) |
 
-**Cómo:** `herramientas/arte_chico_v7668.py` lleva cada PNG aprobado (1200 × 900, RGBA) a 1200 × 900 con LANCZOS y lo guarda como WEBP calidad 80, method 6, como `webp()` de `noche_nueva.py`. Solo cambian esas 6 claves (día y noche); el script comprueba que las otras 60 quedan iguales. Los PNG aprobados quedan en `arte/aprobadas/arte-chico-v7668/` (copiados de `/mnt/project-files/diseno/audio-27oct/seis-sin-sombra/`). Diseño avisa que el papelito sale cerca de un 11 % más ancho que el de antes.
+**Cómo:** `herramientas/arte_chico_v7668.py` lleva cada PNG aprobado (1200 × 900, RGBA) a 1200 × 900 con LANCZOS y lo guarda como WEBP calidad 80, method 6, como `webp()` de `noche_nueva.py`. Solo cambian esas 6 claves (día y noche); el script comprueba que las otras 60 quedan iguales. Los PNG aprobados quedan en `arte/aprobadas/arte-chico-v7668/` (copiados de `/mnt/project-files/diseno/audio-27oct/seis-sin-sombra/`). Ancho del dibujo (píxeles visibles, de día) contra el de antes, medido por la revisión: recibos −13 %, taza +17 %, tarjetas +26 %, tenis el doble (+104 %). Diseño había dicho «el papelito, cerca de un 11 % más ancho»; no se sabe contra qué midió.
 
 **Prueba (`pruebas/v7662/k21-arte-chico-nuevo.py`):** en el mapa, cada una de las 6 claves (día y noche) es 1200 × 900 RGBA y su imagen es la del PNG aprobado (diferencia media por canal ≤ 1,5 sobre 255 con el color multiplicado por la transparencia, y menor que contra el PNG del otro tema); en pantalla, a 440 × 956 de día y de noche, cada lugar muestra el `src` de su clave y del tema; y ninguna otra clave cambió desde la v7.66.7 (md5). Falla con la v7.66.7.
 
 **Fotos (440 × 956, de día y de noche, cada lugar):** `/mnt/project-files/app/v7668-arte-chico/`. **No comprobado en iPhone.**
+
+### 6r.18 · La ventana de «Pagos de este mes», de noche (v7.66.8) — DECIDIDO (Wilmer, 27 oct, hilo de Diseño, tarjeta 21:24:55Z: «Sí, la nueva»; antes, «Aprobar» 20:31:02Z para generarla; `docs/DECISIONES.md` de la rama de Diseño, fila CALENDAR-NOCHE)
+
+Solo cambia la imagen de noche de la clave `calendar` (`WEBP.calendar.night`): la ventanita con el calendario de la hoja «Pagos de este mes» (`shMonth`). El día queda igual, y todas las demás claves también. Diseño la hizo con el modelo de imagen de Weave a partir de la de antes; las nubes cambiaron un poco con la edición (se le dijo a Wilmer). Después de su revisión, Diseño quitó un halo de 1 px y unos puntitos junto al clavo; ese arreglo entra en la revisión de esta versión.
+
+**Cómo:** `herramientas/calendar_noche_v7668.py` lleva el PNG aprobado (`arte/aprobadas/calendar-noche-v7668/calendar-noche-nueva.png`, 1200 × 900 RGBA, md5 8c244fe2825ea6750ca56d5bb5eec3ed, copiado de `/mnt/project-files/diseno/calendar-noche/`) a WEBP calidad 80, method 6, exact (guarda el color bajo lo transparente; la revisión midió que no cambia nada visible: el PNG de Diseño ya viene sin halo). No pasa por la conversión a noche: ya es la de noche. Los stickers de «A tiempo» (`ontime*`) usan `calendar` solo de respaldo y ya tienen imagen propia.
+
+**Prueba (`pruebas/v7662/k22-calendario-noche.py`):** en el mapa, `calendar.night` es el PNG aprobado (misma comparación que k21) y `calendar.day` es el de la v7.66.7 (md5); en pantalla, a 440 × 956 de noche, la hoja «Pagos de este mes» muestra la nueva y de día la de siempre. k21 deja de contar `calendar` entre las claves que no cambian. Falla con la v7.66.7.
+
+**Fotos (440 × 956, de noche, antes y ahora):** `/mnt/project-files/app/v7668-arte-chico/`. **No comprobado en iPhone.**
 
 ## 7. Proceso
 

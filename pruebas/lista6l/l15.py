@@ -26,7 +26,9 @@ async def caso(nueva):
     des = await desglose_plan(pg); R['tu_plan'] = des
     R['ok_k5_tu_cuota'] = bool(des) and des[0][0] == 'Tu cuota'
     h = await cambiar_mi_pago(pg)
-    R['ok_k5_cambiar_tu_cuota'] = 'Tu cuota es ₡150,000 al mes.' in h
+    R['cambiar_mi_pago'] = h[:160]
+    # v7.66.2 · spec 6r.4 d: la cajita de arriba dice «Tu cuota» · ₡150,000 · «al mes» (antes, la frase «Tu cuota es ₡150,000 al mes.»)
+    R['ok_k5_cambiar_tu_cuota'] = 'Tu cuota ₡150,000 al mes' in h and 'Tus pagos' not in h
     R['errores'] = errs; await ctx.close()
     ctx, pg, errs = await nueva(reloj='2026-10-02T10:00:00-06:00', reducir=True)
     await inyectar(pg, estado([deuda('l1', 'Préstamo BN', 'loan', 3000000, 90000, 12, apr=14)], budget=90000))
