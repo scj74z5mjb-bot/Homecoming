@@ -1841,9 +1841,9 @@ function yrMonthsLeft(y){return (y.month-(today().getMonth()+1)+12)%12;}
 /* v7.70.2 · spec 6t.2 b y 6t.5 punto 5 [Revisión 2] · a qué cobro cuenta el pago de un gasto de cada año. M = mes de cobro, f = fecha del pago: k = meses del mes de cobro al del pago (0–11); ciclo = el año del cobro que viene desde f;
    en la gracia (1 ≤ k ≤ 2, YR_GRACIA) cuenta para el que pasó, salvo que se eligió «El próximo» (y.next = 1). null sin fecha (o con un paid viejo que no es fecha) */
 const YR_GRACIA=2;
-/* v7.70.2 · spec 6t.5 punto 7 · PREGUNTA ABIERTA a Wilmer: con «Sí, era todo», ¿«Terminás en…» se corre? true (recomendado por Revisión): monthEnd lee la marca. false: monthEnd la ignora */
+/* v7.70.2 · spec 6t.5 punto 7 · DECIDIDO «Sí, se corre» (Wilmer, 28 oct 13:16:24Z): con «Sí, era todo», monthEnd lee la marca y «Terminás en…» se corre */
 const MARCA_MUEVE_PLAN=true;
-const DEUDA_EN_CERO=1; /* v7.70.3 · spec 6t.7 punto 6 · una deuda con saldo menor que esto y pagos de este mes está terminada (como liveName, 8e.7). PREGUNTA a Wilmer (tarjeta del 28 oct): con «No, como hoy», 0.0051 (= saldo ≤ ₡0,005, lo de antes) */
+const DEUDA_EN_CERO=1; /* v7.70.3 · spec 6t.7 punto 6 · una deuda con saldo menor que esto y pagos de este mes está terminada (como liveName, 8e.7). DECIDIDO «Sí, menos de ₡1» (Wilmer, tarjeta, 28 oct 17:18:31Z); lo de antes era 0.0051 (= saldo ≤ ₡0,005) */
 function yrK(m,M){return (m-M+12)%12;}
 function yrCubre(y){if(typeof y.paid!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(y.paid))return null;const fy=+y.paid.slice(0,4),fm=+y.paid.slice(5,7),k=yrK(fm,y.month),ciclo=fy+(fm>y.month?1:0);return ciclo-(k>=1&&k<=YR_GRACIA&&y.next!==1?1:0);}
 function yrInGraceToday(y){const k=yrK(today().getMonth()+1,y.month);return k>=1&&k<=YR_GRACIA;}
