@@ -19,3 +19,4 @@ Frena: la fecha de la beta (meta blanda: 31 oct).
 - Nunca un rango sin base (registro de errores, 3 oct).
 - Wilmer eligió la opción 1 el 12 oct: la fecha se propone con su cuenta.
 - 13 oct, 1:30 p. m.: este paso sigue sin dueño y sin cuenta. Wilmer pidió revisar el mapa; Tablero dio una lectura del 31 oct con lo que dicen el orden de versiones y las fechas de git, sin medir el tamaño de cada versión contra el código. Esa medida es lo que falta aquí (App). Sin ella, cualquier fecha es una estimación sin base.
+- 28 oct, 12:00 a. m. CR: Wilmer eligió «La beta espera» (T091). Tablero corrió su lectura a la segunda semana de noviembre como lo más pronto, o la segunda quincena si corta el límite semanal (mapa, «Al 28 oct», con supuestos). Sigue sin cuenta de App contra el código.

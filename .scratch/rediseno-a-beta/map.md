@@ -1,12 +1,23 @@
 # Mapa · del rediseño a la beta
 
-Label: wayfinder:map · Lo lleva: chat «Homecoming · Tablero» (rama `claude/tablero`). Trazado el 12 oct 2026 con Wilmer. Rehecho el 12 oct, tarde, con la primera revisión (`docs/tablero/revisiones/2026-10-12-mapa.md`). Puesto al día el 12 oct, tarde, con la segunda (`docs/tablero/revisiones/2026-10-12-mapa-2.md`) y la tercera revisión, y con lo que App y Diseño subieron hasta App af205b4 y Diseño a25be1d. Puesto al día otra vez el 13 oct, 1:30 p. m. (hora de Costa Rica), contra App 4f3662d, Diseño 8856d2d y el kanban de las 12:30 p. m. 29 pasos. Puesto al día el 26 oct, 7:11 a. m. CR, con la lista del lunes (y el kanban: camino, hilos y la tarjeta `tab-lunes-26oct`) (sección «Al 26 oct»); los pasos de abajo son la foto del 13 oct.
+Label: wayfinder:map · Lo lleva: chat «Homecoming · Tablero» (rama `claude/tablero`). Trazado el 12 oct 2026 con Wilmer. Rehecho el 12 oct, tarde, con la primera revisión (`docs/tablero/revisiones/2026-10-12-mapa.md`). Puesto al día el 12 oct, tarde, con la segunda (`docs/tablero/revisiones/2026-10-12-mapa-2.md`) y la tercera revisión, y con lo que App y Diseño subieron hasta App af205b4 y Diseño a25be1d. Puesto al día otra vez el 13 oct, 1:30 p. m. (hora de Costa Rica), contra App 4f3662d, Diseño 8856d2d y el kanban de las 12:30 p. m. 29 pasos. Puesto al día el 26 oct, 7:11 a. m. CR, con la lista del lunes (y el kanban: camino, hilos y la tarjeta `tab-lunes-26oct`) (sección «Al 26 oct»). Puesto al día el 28 oct, 12:00 a. m. CR, con «La beta espera» (sección «Al 28 oct»); los pasos de abajo son la foto del 13 oct.
 
 ## Destination
 
 La beta abre con 5 a 8 personas. Todo lo de `docs/tablero/alcance-beta.md` (confirmado por Wilmer el 12 oct) está construido en la app y pulido: cada pantalla vista por Wilmer en su iPhone de día y de noche, ningún texto sin su visto bueno, pruebas y revisores limpios, el ensayo con un Android y el inglés revisado por una persona. Ahí termina el mapa.
 
 Wilmer: «Rediseño y una vez listo, con todos los features que yo quiero, pasar al beta. Un beta tiene que estar debidamente pulido.»
+
+## Al 28 oct: el PRO se rediseña y la beta espera
+
+Puesto al día el 28 oct, 12:00 a. m. CR (06:00Z), con los avisos A102–A105 de App y la tarjeta de App de las 05:56Z.
+
+- **beta-prueba:** v7.70 PRO (28 oct 04:37Z, d30e824, A105), sobre la v7.66.8. No comprobada en iPhone.
+- **Wilmer eligió «La beta espera»** (05:56:20Z; T091). El PRO de hoy anota gastos y dice cuánto te queda, pero no trae presupuesto por categorías. Se rediseña: Diseño trae 3 maquetas en cajitas (mirando otras apps de presupuesto), Wilmer elige, el spec cambia antes que el código y App construye. La beta no sale sin ese PRO.
+- **Lo que no esté terminado sale de la beta** (05:48:22Z): lo del banco primero. Wilmer quiere saber cuándo se proyectaba meterlo.
+- **Sigue igual:** recorrido del PRO («Es vital», 02:31Z), v7.70.1 (atajo de «Ya pagué»), v7.72 Bienvenida, v7.67 «¿Ya pagaste?» (A con «Recordame» a los 3 días, una vez), v7.74 «Lista para la beta», el ensayo de Wilmer y abrir `beta`.
+
+**Fecha (lectura de Tablero, no es una cuenta de App ni una fecha firme):** la primera semana de noviembre ya no alcanza. Lo más pronto que se ve con base es **la segunda semana de noviembre**; si el límite semanal corta otra vez, **la segunda quincena de noviembre**. La base, de git: el PRO anterior tardó 7 días de la maqueta Q (13 oct) a la tanda de Wilmer (20 oct), y 2 a 3 días de trabajo de la spec 6q (20 oct 22:52Z) a beta-prueba (28 oct 04:37Z), con 5 días de pausa en medio. Supuestos: el rediseño es del mismo tamaño que el PRO anterior; Wilmer elige maqueta en 1 o 2 días; la cuenta por categorías es matemática nueva, así que pasa por Revisión y necesita el sí de Wilmer; no hay otra pausa larga. No sé: cuánto queda del límite semanal ni si las 3 maquetas traen preguntas nuevas. App tiene que dar la cuenta contra el código (paso 02).
 
 ## Al 26 oct: la lista del lunes
 
@@ -53,7 +64,7 @@ La pausa por el límite de la semana (Wilmer, 21 oct, 3:30 a. m. CR: «A perfect
 - Weave aprobado para el arte de las tarjetas grandes.
 - Liquid Glass en la barra de pestañas de abajo: solo para la versión nativa, fuera de la beta. Va a los pendientes de Wilmer.
 
-**Fecha:** la meta del 30 oct está en riesgo por la pausa (lectura de Tablero; nadie la cambió). Lo que se le dijo a Wilmer: si se cortaba, probablemente la primera semana de noviembre.
+**Fecha:** ~~la meta del 30 oct está en riesgo por la pausa; probablemente la primera semana de noviembre.~~ Corrida el 28 oct: ver «Al 28 oct» (Wilmer eligió «La beta espera», T091).
 
 ## Notes
 
@@ -71,7 +82,7 @@ La pausa por el límite de la semana (Wilmer, 21 oct, 3:30 a. m. CR: «A perfect
 - **Flexible:** entra si está listo cuando lo obligatorio esté listo; si no, sale después, sin atrasar la beta.
   - Los dólares (Wilmer en Tablero, 12 oct: «Solo los dólares»). **Salen de la beta** (T059, 14 oct, 6:21 p. m.: «todo lo recomendado»), igual que el ingreso sin día fijo (U5, PM9). La bienvenida viva entra solo con el arte aprobado antes del 23 oct. Lista en `docs/tablero/llegar-al-30.md`.
   - La captura de gastos sin tocar nada (Apple Pay y Google Pay). Wilmer en Diseño, libro PF2: «si es casi que imposible en este momento, lo podemos dejar en metas flexibles». El research ya está verificado: sin servidor ni app nativa no se puede; pegar el aviso del banco sí se puede y entra en el diseño. Con servidor se tendría Apple Pay en iPhone (no Google Pay ni SINPE Móvil), y cambia 6j: es una decisión de Wilmer, que Diseño le pone en la página del PRO («PRO: página de opciones», 14).
-- **Fechas:** el 30 oct o antes (Wilmer, 14 oct, 5:44 p. m., por costos; antes, meta blanda 31 oct); la tasa «No la sé» vence el 31 dic 2026.
+- **Fechas:** ~~el 30 oct o antes (Wilmer, 14 oct, 5:44 p. m., por costos; antes, meta blanda 31 oct)~~ corrida el 28 oct: la beta espera al PRO rediseñado (T091; lectura en «Al 28 oct»); la tasa «No la sé» vence el 31 dic 2026.
 - **Prueba del mapa:** `python3 .scratch/rediseno-a-beta/cobertura.py` (cada fila abierta del libro y cada pendiente conocido tiene paso; formato; sin ciclos; sin frases viejas). Es un piso mecánico: no dice si el código está en el paso correcto.
 - Reglas: `CLAUDE.md` 1–12.
 
@@ -98,6 +109,8 @@ Contestadas fuera del mapa que destraban pasos:
 - Tu plan opción 1 va en la v7.61: libro **PM14 «a»** (Diseño).
 - La hoja del ingreso es la A y salen los dos textos: libro **H1** y **PF5** (Diseño, 12 oct, 12:48 p. m.). Las 10 frases de A y la nota en inglés «Paid twice a month…», aprobadas (H1, 12:58 y 2:50 p. m.). Destraba la v7.66 y el PRO.
 - Las cajitas de «Ya pagué» se llenan solas: libro **PF6** (Diseño). Contesta la primera parte de PM6 (C18), no la segunda (C19, «Textos e ingreso», 11).
+
+- 28 oct, 11:56 p. m. CR del 27 (05:56:20Z): «La beta espera»; el PRO se rediseña como presupuesto por categorías antes de la beta (T091).
 
 ## Not yet specified
 
