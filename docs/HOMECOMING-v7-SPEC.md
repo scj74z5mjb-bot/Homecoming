@@ -3474,6 +3474,8 @@ No hace clic, no abre la hoja «Ya pagué» y no escribe en los datos. Solo se g
 
 **DECIDIDO** (Wilmer, hilo de App, 28 oct 05:58:01Z: «1. C / 2. A - Si»). Pedido del 28 oct 05:40:47Z: «el ahorro de emergencia no funciona de forma dinámica, agregué 20mil en el escenario de test y los -60mil no se redujeron a -40mil, quiero que los números siempre funcionen de forma dinámica»; 05:42:27Z: «lo mismo pasa con los gastos del año… los 28708 no se movieron ni en su propia sección ni en tu mes». Reproducido en la v7.70 (scripts y notas: `docs/investigacion/2026-10-28/numeros-quietos/` de la rama de App). Se construye sobre la v7.70.1 y va primero a `beta-prueba`. **La parte 6t.2 cambia la cuenta: pasa por Revisión (matemática) antes del código.**
 
+**Revisión 1** (28 oct, `/mnt/project-files/revision/v770-revision-6t-2026-10-28.md`, sobre 2ff39a4): F1 y F2 bloqueaban; F3 y F6 se arreglan. **Respuestas de Wilmer** (chat del proyecto, 06:47:31Z): «1. B pero como funciona, mejor un mes no? / 2. Mes pero si hay que preguntarle a la gente si pagaron todo y de ahí poder hacer lo que deseen no o acomodar? la mate tiene que ser impecable siempre, es parte de nuestra confianza al usuario / 3. 0». Entraron: F2 «Mes» (6t.1), F3 (6t.1), F6 «₡0» (6t.2). F1 (6t.2 b) espera el número de meses de gracia. La pregunta «¿Pagaste todo?» va en 6t.4 y espera su elección.
+
 ### 6t.1 · «Tu mes» en dos filas cuando va a medias (tarjeta 1, «Dos filas»)
 Vale para **Ahorro de emergencia** y **Tus deudas**. «Lo que te queda» no cambia con esto: lo apartado o pagado ya salió del bolsillo, y la suma de las filas sigue siendo la misma que hoy.
 
@@ -3481,14 +3483,14 @@ Vale para **Ahorro de emergencia** y **Tus deudas**. «Lo que te queda» no camb
 | Caso | Qué muestra |
 |---|---|
 | `fm` = 0 | Como hoy, sin monto: «Por apartar, lo que puedas» si `A` = 0 y «Apartado ✓» si `A` > 0. |
-| `A` = 0 | Como hoy: una fila «Ahorro de emergencia · Por apartar» con −`fm`. |
-| 0 < `A` < `fm` − 0,5 (el margen de hoy) | **Dos filas**, las dos con el título «Ahorro de emergencia»: la primera con «Apartado ✓» y −`a`, marcada como hecha (la clase `ok` de hoy); la segunda con «Por apartar» y −(`fm` − round(`a`)). La primera se redondea y la segunda es lo que falta, para que las dos sumen exacto. |
+| `A` = 0, o round(`a`) = 0 (menos de medio colón o dólar, F3) | Como hoy: una fila «Ahorro de emergencia · Por apartar» con −`fm`. |
+| 0 < `A` < `fm` − 0,5 (el margen de hoy) y round(`a`) ≥ 1 | **Dos filas**, las dos con el título «Ahorro de emergencia»: la primera con «Apartado ✓» y −`a`, marcada como hecha (la clase `ok` de hoy); la segunda con «Por apartar» y −(`fm` − round(`a`)). La primera se redondea y la segunda es lo que falta, para que las dos sumen exacto. |
 | `A` ≥ `fm` − 0,5 | Como hoy: una fila «Apartado ✓» con −`fm`. Si apartaste de más, la fila no lo dice (igual que hoy). |
 
-**Tus deudas** (solo con deudas con saldo, `live`; sin deudas con saldo queda como hoy). `D` = el pago al mes (`monthParts().plan`). `P` = lo pagado en este ciclo, el mismo `monthParts().paid` (pagos sin «extra» desde el último día de pago). Con `p = min(P, D)`:
+**Tus deudas** (solo con deudas con saldo, `live`; sin deudas con saldo queda como hoy). `D` = el pago al mes (`monthParts().plan`). `P` = lo pagado **en el mes de calendario**: la suma, redondeada a la unidad, del `total` de los pagos sin «extra» con fecha entre el día 1 de este mes y hoy, también los de deudas quitadas. Es la misma ventana de «Pagos de este mes», `debtsDone` y la barra del PRO (F2, Wilmer «Mes»; antes decía `monthParts().paid`, que cuenta desde el último día de pago y solo coincide con día de pago 1). `monthParts().paid` no cambia: sigue sirviendo para el caso sin deudas con saldo. Con `p = min(P, D)`:
 | Caso | Qué muestra |
 |---|---|
-| `P` = 0 | Como hoy. |
+| `P` = 0, o round(`p`) = 0 (F3) | Como hoy. |
 | 0 < `P` < `D` y no están todas pagadas (`debtsDone` falso) | **Dos filas** con el título «Tus deudas»: la primera con «Pagado ✓» y −`p`, marcada como hecha; la segunda con «Por pagar» y −(`D` − round(`p`)). La segunda abre lo mismo que abre hoy la fila. |
 | `debtsDone` o `P` ≥ `D` | Una fila, como hoy («Pagadas este mes ✓» si `debtsDone`; si no, con su línea de hoy) y −`D`. |
 
@@ -3502,15 +3504,38 @@ Vale para **Ahorro de emergencia** y **Tus deudas**. «Lo que te queda» no camb
 - Hoy: `yearlyMonthly()` solo descuenta los de «una sola vez» pagados (v7.29, 6e8 B). Uno de cada año pagado sigue restando `round(amount/12)` aunque la hoja diga «Volvés a apartar desde {mes}».
 - **Nuevo:** `yearlyMonthly() = Σ (yrDone(y) ? 0 : round(amount/12))`. `yrDone` ya es la regla de «pagado en este ciclo» (v7.25/v7.29): uno de una sola vez pagado, siempre; uno de cada año, desde que se paga hasta que termina su mes de cobro. Ejemplo: Regalos de diciembre, ₡120,000, pagado el 28 oct 2026: resta ₡0 hasta el 31 dic 2026 y ₡10,000 desde el 1 ene 2027, que es el mes que dice la hoja.
 - Se mueve todo lo que sale de `yearlyMonthly()`, sin tocar nada más: «Gastos del año» en su tarjeta y en «Tu mes», «Lo que te queda» (Tu plata y Hoy), la quincena del PRO (`y1`, `y2`) y sus barras. Con los datos de ejemplo: ₡28,708 → ₡18,708 y «Lo que te queda» sube ₡10,000.
+- **La hoja del gasto** (`shYearlyView`): la cajita «Apartá al mes» dice ₡0 cuando `yrDone(y)`, igual que hoy uno de una sola vez pagado (F6, Wilmer «0»). Así la hoja, la lista y la cuenta dicen lo mismo.
 - Si todos los gastos del año están pagados, `yearlyMonthly()` da 0 y la fila «Gastos del año» de «Tu mes» no sale (como hoy con los de una sola vez).
 - La lista de «Gastos del año» dice lo mismo que la cuenta: un gasto de cada año pagado en este ciclo lleva «Pagado ✓» (como hoy) y **sin** la línea «{monto} al mes» debajo del monto. Los de una sola vez siguen con «Una sola vez».
 - «Todavía no lo pagué» lo devuelve a restar en el acto.
+- **6t.2 b · PENDIENTE (F1): un gasto marcado pagado después de su mes de cobro.** Hoy `yrDone` lo toma como el pago del ciclo siguiente y, con la regla nueva, dejaría de apartar unos 12 meses. Wilmer eligió B (gracia): si se marca pagado dentro de los `G` meses después de su mes, cuenta para el cobro que ya pasó y la app sigue apartando para el próximo. Falta el número: Wilmer preguntó si mejor 1 mes en vez de 2. No se construye 6t.2 sin esta regla.
+- **Notas de Revisión que quedan como están:** F4, el gasto vuelve el día 1 aunque el período de pago empiece otro día (es lo que dice la hoja); F5, el paso 3 de Armá tu plan usa la parte rebajada (consecuencia directa de 6t.2).
 
 ### 6t.3 · Pruebas
+- **Los 6 casos que pidió Revisión** se agregan a la prueba independiente: el redondeo para abajo (m3), el pago el último día del mes de cobro (m4), F1 (pago tarde, con la gracia que elija Wilmer), F2 (día de pago 15 y 30, pagos antes y después del día de pago), la quincena del PRO y lo apartado de menos de 0,5. También t05a: con `a` = 8,000.50 de 20,000, las filas son 8,001 y 11,999.
+- Revisión mira el spec y la prueba otra vez antes de construir.
 - **Prueba nueva, escrita por otro que no construye** (regla 12), desde este texto; falla con la v7.70.1: ahorro con 0, a medias, justo y de más; deudas sin pagar, a medias (una pagada de varias y un pago parcial), todas pagadas y la última deuda pagada; las filas de «Tu mes» suman exacto lo que te queda; un gasto de cada año pagado deja de restar en «Gastos del año», «Tu mes», Hoy y el número de arriba de Tu plata, y vuelve el 1 del mes siguiente a su mes de cobro (reloj fijo, en el último día y el primero); «Todavía no lo pagué» lo devuelve; 320/390/440, ES y EN, día y noche.
 - Las pruebas viejas que modelan la regla vieja de `yearlyMonthly` (v725test, v734test u otras) se ponen al día con este texto y se dice cuáles.
 
 **No comprobado:** iPhone. **Fuera de esto:** la cuota de cada mes cuando se vuelve a apartar sigue siendo `amount/12`, aunque la hoja sugiere `ceil(amount/meses que faltan)` (6p.8); no se toca aquí.
+
+### 6t.4 · «¿Pagaste todo?» al anotar un pago a medias · PROPUESTA, espera a Wilmer (A o B)
+Idea de Wilmer (06:47:31Z): «preguntarle a la gente si pagaron todo y de ahí poder hacer lo que deseen no o acomodar… la mate tiene que ser impecable siempre». Maquetas a 440, de día y de noche: `/mnt/project-files/app/pagaste-todo/tira-pregunta-440.png` (de izquierda a derecha: A día, B día, A noche, B noche; datos de ejemplo, Tarjeta BAC: le tocan ₡140,000, anotaste ₡84,000).
+
+**Cuándo sale.** Al tocar «Anotar el pago» en «Ya pagué», si con ese pago la deuda sigue pendiente este mes por ₡1 o más (en `monthPayments()`, lo pagado este mes < su parte), le queda saldo y el pago no es «extra». No sale con el pago que salda la deuda, en la bienvenida (pagos `pre`) ni en «Anotar un pago extra». La hoja cambia a la pregunta; el pago todavía no se guardó.
+
+**Qué se ve.** Título «¿Pagaste todo lo de {nombre} este mes?»; dos cajitas «Tu plan le toca · {parte} · este mes» y «Anotaste · {lo pagado este mes con este pago}»; la línea «Faltan {resto} para lo de este mes.»; dos botones y una línea chica.
+
+| | A · «Me equivoqué al anotar» | B · «El banco me cobró menos» (recomendada) |
+|---|---|---|
+| Botón de arriba | «Sí, fueron {parte}»: el pago se guarda por lo que completa la parte (como si lo hubieras escrito así; el interés se calcula igual que hoy con ese monto). | «Sí, era todo»: el pago se guarda como lo escribiste y la deuda queda **pagada este mes** con eso. |
+| Botón de abajo | «No, fueron {monto}»: se guarda como lo escribiste y queda pendiente lo que falta. | «No, me falta pagar»: se guarda como lo escribiste y queda pendiente lo que falta (como hoy). |
+| Línea chica | «Con «Sí», el pago se anota por {parte}.» | «Si era todo, los {resto} vuelven a «Lo que te queda» este mes. El mes que viene, el plan sigue igual.» |
+| Riesgo | Si de verdad pagaste lo que escribiste y tocás «Sí», la app anota plata que no pagaste y el saldo baja de más. | Ninguno con la plata: nunca anota lo que no pagaste. Cambia la cuenta del mes (abajo). |
+
+**La cuenta de B (para Revisión, no construido).** Se guarda en el pago una marca `all:1`. Para esa deuda y ese mes, `monthPayments()` la da por pagada con lo pagado (`pend` = 0). El pago al mes que resta «Tu mes» este mes es `D' = D − Σ (parte − pagado)` de las deudas con la marca; «Lo que te queda» sube en esa diferencia. Lo que no pagaste no se pasa a otra deuda. El mes siguiente vuelve `D`. «Deshacer» del pago quita la marca. Lo revisa Revisión antes de construir.
+
+**Texto nuevo** (ES y EN, regla 7): el título, las dos cajitas, «Faltan…», los botones y la línea chica de la opción que elija Wilmer. El inglés lo revisa una persona antes de la beta.
 
 ## 7. Proceso
 
