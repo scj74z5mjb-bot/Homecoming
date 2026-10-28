@@ -7,13 +7,15 @@
   d) Seguro pagado el 20 feb 2027, reloj 31 mar 2027   → ₡0: −₡10,000 (solo Regalos)                                           (falla)
   e) Seguro pagado el 20 feb 2027, reloj 1 abr 2027    → vuelve: −₡15,000                                                     (como hoy)
   f) Regalos pagado el 15 dic 2025 (el ciclo pasado), reloj 28 oct 2026 → resta: −₡15,000; sin «Pagado ✓»                  (como hoy)
-En cada uno: filas = modelo, suma exacta, «Lo que te queda» en Tu mes, arriba y Hoy, la cajita «Apartá al mes» y la lista.
+En cada uno: filas = modelo, suma exacta, «Lo que te queda» en Tu mes, arriba y Hoy, la cajita «Apartá al mes» de la tarjeta, la lista y la
+cajita «Apartá al mes» de la hoja del gasto pagado (F6: ₡0 mientras está pagado en el ciclo; si no, su monto ÷ 12).
 Lo que esperar sale de anual_pagado() (la regla de 6t.2 escrita aquí) y del ejemplo de 6t.2 (diciembre, pagado el 28 oct: ₡0 hasta el 31 dic,
 ₡10,000 desde el 1 ene).
 """
 import importlib.util, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v7702 import base, modelo_mes, leer_todo, textos, revisar_mes, fecha, solo_este  # noqa: E402
+from _v7702 import (base, modelo_mes, leer_todo, textos, revisar_mes, fecha, solo_este, abrir_gasto, hoja_apartar, cerrar_hoja, money,  # noqa: E402
+                    jsround, anual_pagado)
 
 _s = importlib.util.spec_from_file_location('t03', os.path.join(os.path.dirname(os.path.abspath(__file__)), 't03-anio.py'))
 t03 = importlib.util.module_from_spec(_s); _s.loader.exec_module(t03)
@@ -53,6 +55,13 @@ async def caso(nueva):
         L = await leer_todo(pg)
         revisar_mes(R, k, L, M, TX)
         await t03.revisar_filas_anio(R, k, pg, L, est, TX)
+        for y in est['yearly']:   # 6t.2, F6: la cajita «Apartá al mes» de la hoja dice ₡0 si está pagado en este ciclo
+            if y.get('paid'):
+                await abrir_gasto(pg, y['id'])
+                v = await hoja_apartar(pg)
+                R[f'info_{k}_hoja_apartar_{y["id"]}'] = v
+                R[f'ok_{k}_hoja_apartar_{y["id"]}'] = v == money(0 if anual_pagado(y, hoy) else jsround(y['amount'] / 12))
+                await cerrar_hoja(pg)
         R[f'errores_{k}'] = errs
         await ctx.close()
     return R

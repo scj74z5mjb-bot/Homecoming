@@ -88,15 +88,15 @@ def jsround(x):
     return math.floor(x + 0.5)
 
 
-def money(n):
-    """Como escribe un monto la app (sin cambio en 6t): «₡» y el entero redondeado con comas, en los dos idiomas."""
-    return '₡' + f'{jsround(n):,}'
+def money(n, cur='₡'):
+    """Como escribe un monto la app (sin cambio en 6t): la moneda («₡» o «$») y el entero redondeado con comas, en los dos idiomas."""
+    return cur + f'{jsround(n):,}'
 
 
 def a_num(s):
-    """«−₡12,000» → −12000; «₡362,500» → 362500; '' → None."""
+    """«−₡12,000» → −12000; «₡362,500» → 362500; «−$50» → −50; '' → None."""
     s = (s or '').replace('\u00a0', ' ').strip()
-    m = re.search(r'([−-]?)\s*₡\s*([\d,]+)', s)
+    m = re.search(r'([−-]?)\s*[₡$]\s*([\d,]+)', s)
     if not m:
         return None
     v = int(m.group(2).replace(',', ''))
@@ -136,7 +136,7 @@ def anual_pagado(y, hoy):
         ini = datetime.date(hoy.year, M + 1, 1)
     else:
         ini = datetime.date(hoy.year - 1, M + 1, 1) if M < 12 else datetime.date(hoy.year, 1, 1)
-    return y['paid'] >= iso(ini) and y['paid'] <= iso(hoy)
+    return y['paid'] >= iso(ini)   # sin «≤ hoy»: yrDone no lo pide (Revisión 1, «una diferencia chica»)
 
 
 def anual_al_mes(est, hoy):
@@ -148,18 +148,22 @@ def modelo_mes(est, hoy, todas_pagadas=None):
     """Las filas de «Tu mes» como las pide 6t.1 (y 6l R para lo que no cambia) y lo que te queda.
     Devuelve {'filas': [(clave_titulo, clave_linea|None|'*', monto|None, ok|None)], 'queda': n, 'yr': n, 'fm': n, 'A': x, 'D': n, 'P': n}.
     clave_linea '*' = cualquier línea (6t: «con su línea de hoy»); None = sin línea. monto: lo que se resta (negativo) o lo que llega (positivo);
-    para la pareja «a medias» del ahorro se pone ('par', fm) y se comprueba aparte que las dos sumen exacto fm.
+    Las parejas «a medias» (6t.1 después de Revisión 1): la primera −round(a) (o −round(p)) y la segunda lo que falta, −(fm − round(a)).
+    P (6t.1, F2 «Mes»): con deudas con saldo, los pagos sin «extra» del mes de calendario (del día 1 a hoy), también los de deudas quitadas,
+    redondeados a la unidad; sin deudas con saldo, como hoy (monthParts().paid: desde el último día de pago).
     todas_pagadas: si «debtsDone» (todas las filas del mes pagadas y lo pagado ≥ el pago al mes); el caso lo sabe por cómo armó los pagos."""
     corte = iso(ultimo_dia_pago(hoy, est['payday']))
     hoy_s = iso(hoy)
     inc, ess = jsround(est['salary']), jsround(est['essentials'])
     live = any(d['balance'] > .005 for d in est['debts'])
     D = jsround(est['budget'])
-    P = jsround(sum(p['total'] for p in est['payments'] if not p.get('extra') and corte <= p['date'] <= hoy_s))
+    mes1 = hoy_s[:8] + '01'
+    P = jsround(sum(p['total'] for p in est['payments'] if not p.get('extra') and mes1 <= p['date'] <= hoy_s))
+    P_ciclo = jsround(sum(p['total'] for p in est['payments'] if not p.get('extra') and corte <= p['date'] <= hoy_s))
     fm = jsround(est['fund'].get('monthly') or 0)
     A = sum(x['amount'] for x in est['fund'].get('log', []) if x['amount'] > 0 and x['date'] >= corte)
     yr = anual_al_mes(est, hoy)
-    deuda_parte = D if live else P
+    deuda_parte = D if live else P_ciclo
     F = [('brk_income', None, inc, False), ('mn_o_ess', None, -ess, False)]
     # Tus deudas
     if deuda_parte > 0:
@@ -171,23 +175,26 @@ def modelo_mes(est, hoy, todas_pagadas=None):
             elif P >= D:
                 F.append(('mn_o_debts', '*', -D, None))
             else:
-                F.append(('mn_o_debts', 'yv_row_paid', -min(P, D), True))
-                F.append(('mn_o_debts', 'mp_to_pay', -(D - min(P, D)), False))
+                p = jsround(min(P, D))
+                F.append(('mn_o_debts', 'yv_row_paid', -p, True))
+                F.append(('mn_o_debts', 'mp_to_pay', -(D - p), False))
         else:   # sin deudas con saldo, como hoy (6l R6 a): lo pagado en el ciclo, ✓ solo si llega al pago al mes
-            F.append(('mn_o_debts', 'mn_o_debts_done' if P >= D - .5 else 'mn_o_debts_s', -P, P >= D - .5))
+            F.append(('mn_o_debts', 'mn_o_debts_done' if P_ciclo >= D - .5 else 'mn_o_debts_s', -P_ciclo, P_ciclo >= D - .5))
     # Ahorro de emergencia
-    if fm == 0:
-        F.append(('mn_o_fund', 'mn_o_fund_any_s', None, False))
-    elif A == 0:
+    a = min(A, fm)
+    if fm == 0:   # como hoy, sin monto: «Por apartar, lo que puedas» con A = 0, «Apartado ✓» con A > 0
+        F.append(('mn_o_fund', 'mn_o_fund_any_s', None, False) if A == 0 else ('mn_o_fund', 'mn_o_fund_done', None, True))
+    elif A == 0 or jsround(a) == 0:   # F3: menos de medio colón o dólar cuenta como nada
         F.append(('mn_o_fund', 'mn_o_fund_to', -fm, False))
     elif A < fm - .5:
-        F.append(('mn_o_fund', 'mn_o_fund_done', ('par1', fm, A), True))
-        F.append(('mn_o_fund', 'mn_o_fund_to', ('par2', fm, A), False))
+        F.append(('mn_o_fund', 'mn_o_fund_done', -jsround(a), True))
+        F.append(('mn_o_fund', 'mn_o_fund_to', -(fm - jsround(a)), False))
     else:
         F.append(('mn_o_fund', 'mn_o_fund_done', -fm, True))
     if yr > 0:
         F.append(('mn_o_year', None, -yr, False))
-    return {'filas': F, 'queda': inc - ess - deuda_parte - fm - yr, 'yr': yr, 'fm': fm, 'A': A, 'D': D, 'P': P, 'live': live, 'corte': corte}
+    return {'filas': F, 'queda': inc - ess - deuda_parte - fm - yr, 'yr': yr, 'fm': fm, 'A': A, 'D': D, 'P': P, 'P_ciclo': P_ciclo, 'live': live,
+            'corte': corte, 'cur': est.get('cur') or '₡', 'inc': inc, 'ess': ess, 'deuda': deuda_parte}
 
 
 # ---------------------------------------------------------------- abrir
@@ -310,7 +317,6 @@ def revisar_mes(R, k, L, M, TX):
     R[f'info_{k}_filas'] = [' · '.join(str(x) for x in v) for v in vistas]
     esperadas = M['filas']
     bien = len(F) == len(esperadas)
-    par = []
     if bien:
         for f, (kt, kl, monto, ok) in zip(F, esperadas):
             if f['titulo'] != TX[kt]:
@@ -322,11 +328,7 @@ def revisar_mes(R, k, L, M, TX):
                     bien = False
             elif f['linea'] != TX[kl]:
                 bien = False
-            if isinstance(monto, tuple):
-                par.append(a_num(f['monto']))
-                if a_num(f['monto']) is None or a_num(f['monto']) >= 0:
-                    bien = False
-            elif monto is None:
+            if monto is None:
                 if f['monto']:
                     bien = False
             elif a_num(f['monto']) != monto:
@@ -336,15 +338,16 @@ def revisar_mes(R, k, L, M, TX):
     R[f'ok_{k}_filas_como_6t'] = bien
     if not bien:
         R[f'info_{k}_esperadas'] = [' · '.join([TX.get(a, a), '*' if b == '*' else (TX.get(b, '') if b else ''), str(c), str(d)]) for a, b, c, d in esperadas]
-    # la pareja del ahorro a medias: −a y −(fm − a), suma exacta −fm, cada una a menos de 1 de la cuenta sin redondear
-    pares = [m for (_, _, m, _) in esperadas if isinstance(m, tuple)]
-    if pares:
-        fm, A = pares[0][1], pares[0][2]
-        R[f'ok_{k}_ahorro_par_suma_fm'] = len(par) == 2 and None not in par and -(par[0] + par[1]) == fm
-        R[f'ok_{k}_ahorro_par_montos'] = len(par) == 2 and None not in par and abs(-par[0] - min(A, fm)) < 1 and abs(-par[1] - (fm - min(A, fm))) < 1
+    # las parejas a medias: los dos montos que se ven suman exacto fm (o D) y la primera es round(a) (o round(p))
+    for kt, tot_, clave in (('mn_o_fund', M['fm'], 'ahorro'), ('mn_o_debts', M['D'], 'deudas')):
+        esp = [m for (t_, _, m, _) in esperadas if t_ == kt]
+        if len(esp) == 2:
+            vis = [a_num(f['monto']) for f in F if f['titulo'] == TX[kt]]
+            R[f'ok_{k}_{clave}_pareja_suma_exacta'] = len(vis) == 2 and None not in vis and -(vis[0] + vis[1]) == tot_
+            R[f'ok_{k}_{clave}_pareja_primera_redondeada'] = len(vis) == 2 and vis[0] == esp[0]
     # el «−» pegado (6l T6): cada salida es «−₡…» sin espacio, en un solo renglón
     sal = [f for f in F if f['monto'] and f['titulo'] != TX['brk_income']]
-    R[f'ok_{k}_menos_pegado'] = all(f['nw'] is not None and re.fullmatch(MENOS + r'₡\d{1,3}(,\d{3})*', f['nw'] or '') and f['nw_rects'] == 1 for f in sal)
+    R[f'ok_{k}_menos_pegado'] = all(f['nw'] is not None and re.fullmatch(MENOS + r'[₡$]\d{1,3}(,\d{3})*', f['nw'] or '') and f['nw_rects'] == 1 for f in sal)
     # la suma: «Te llega al mes» menos las filas = el total que se ve = el modelo
     tot = a_num((mes.get('total') or {}).get('monto'))
     llega = next((a_num(f['monto']) for f in F if f['titulo'] == TX['brk_income']), None)
@@ -352,11 +355,11 @@ def revisar_mes(R, k, L, M, TX):
     R[f'info_{k}_cuenta'] = {'llega': llega, 'filas_restan': resta, 'total_visto': tot, 'modelo': M['queda'], 'yr': M['yr'], 'fm': M['fm'], 'A': M['A'], 'D': M['D'], 'P': M['P']}
     R[f'ok_{k}_filas_suman_lo_que_te_queda'] = llega is not None and tot is not None and llega + resta == tot
     R[f'ok_{k}_lo_que_te_queda'] = tot == abs(M['queda']) and (mes.get('total') or {}).get('nombre') == TX['mn_left_eb']
-    R[f'ok_{k}_arriba_igual'] = L['arriba'] == money(M['queda'])
-    R[f'ok_{k}_hoy_igual'] = L['hoy'] == money(M['queda'])
+    R[f'ok_{k}_arriba_igual'] = L['arriba'] == money(M['queda'], M['cur'])
+    R[f'ok_{k}_hoy_igual'] = L['hoy'] == money(M['queda'], M['cur'])
     an = L['anual'] or {}
     if an.get('caj') is not None or M['yr']:
-        R[f'ok_{k}_cajita_gastos_del_anio'] = an.get('caj') == money(M['yr'])
+        R[f'ok_{k}_cajita_gastos_del_anio'] = an.get('caj') == money(M['yr'], M['cur'])
     return R
 
 
@@ -408,3 +411,20 @@ def fecha(reloj):
 def guardado_js(yid):
     """JS que lee el gasto del año `yid` como quedó guardado (solo para info_)."""
     return "()=>{try{const s=JSON.parse(localStorage.getItem(%s));return (s.yearly||[]).find(y=>y.id===%s)||null}catch(e){return null}}" % (json.dumps(KEY_POR_DEFECTO), json.dumps(yid))
+
+
+async def hoja_apartar(pg):
+    """La cajita «Apartá al mes» (yv_monthly) de la hoja del gasto del año abierta: su número, o None si no está."""
+    lab = await tx_app(pg, 'yv_monthly')
+    return await pg.evaluate("""(lab)=>{const N=s=>String(s||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim();const sh=document.getElementById('sheet');
+      if(!sh||!sh.classList.contains('open'))return null;for(const e of sh.querySelectorAll('.eyebrow')){if(N(e.textContent)===lab){const n=e.parentElement.querySelector('.num');return n?N(n.textContent):''}}return null}""", lab)
+
+
+async def abrir_gasto(pg, yid):
+    """Abre la hoja del gasto del año desde su fila en «Gastos del año» (Tu plata)."""
+    if not await pg.locator('#yearlyCard').count():
+        await ir(pg, 'savings')
+    await pg.locator(f'#yearlyCard [data-action=yearly-view][data-id="{yid}"]').scroll_into_view_if_needed()
+    await pg.click(f'#yearlyCard [data-action=yearly-view][data-id="{yid}"]')
+    await pg.wait_for_timeout(500)
+    return await hoja_abierta(pg)

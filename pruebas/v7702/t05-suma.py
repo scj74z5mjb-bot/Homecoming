@@ -2,8 +2,8 @@
 suman exacto lo que te queda»), con céntimos y en los bordes.
 
 390 × 844, español. Ahorro al mes ₡20,000 salvo donde se dice.
-  a) A = ₡8,000.50          → dos filas; los dos montos que se ven suman exacto ₡20,000 (redondear cada uno por su lado daría
-                               ₡8,001 + ₡12,000 = ₡20,001) y cada uno a menos de ₡1 de 8,000.50 y 11,999.50                        (falla)
+  a) A = ₡8,000.50          → dos filas, exacto −₡8,001 (round(a)) y −₡11,999 (fm − round(a)); no vale ₡8,000 + ₡12,000 (6t.3 después
+                               de Revisión 1) ni redondear cada uno por su lado (₡8,001 + ₡12,000 = ₡20,001)                         (falla)
   b) A = ₡19,999.40         → dos filas (19,999.40 < 20,000 − 0,5): «Apartado ✓» −₡19,999 y «Por apartar» −₡1                    (falla)
   c) A = ₡19,999.60         → una fila «Apartado ✓» −₡20,000 (dentro del margen de 0,5)                                           (como hoy)
   d) pagos con céntimos: Tarjeta ₡15,000.40 y Préstamo ₡9,999.70 → P = round(25,000.10) = ₡25,000: −₡25,000 y −₡75,000            (falla)
@@ -46,6 +46,9 @@ async def caso(nueva):
         L = await leer_todo(pg)
         M = modelo_mes(est, HOY)
         revisar_mes(R, k, L, M, TX)
+        if k == 'a_medio_colon':
+            fa = [f['monto'] for f in ((L['mes'] or {}).get('filas') or []) if f['titulo'] == TX['mn_o_fund']]
+            R[f'ok_{k}_montos'] = fa == ['−₡8,001', '−₡11,999']
         if k == 'b_casi_justo_abajo':
             fa = [f['monto'] for f in ((L['mes'] or {}).get('filas') or []) if f['titulo'] == TX['mn_o_fund']]
             R[f'ok_{k}_montos'] = fa == ['−₡19,999', '−₡1']

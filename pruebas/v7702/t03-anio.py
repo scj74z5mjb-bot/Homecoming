@@ -6,6 +6,7 @@ Al empezar: ₡10,000 + ₡5,000 = ₡15,000 al mes; lo que te queda 900,000 −
 Todo con los botones de la hoja del gasto (data-action=yearly-paid / yearly-unpaid), sin recargar:
   a) al empezar                                  → «Gastos del año» −₡15,000; la cajita «Apartá al mes» ₡15,000              (como hoy: pasa)
   b) «Ya lo pagué» en Regalos                     → −₡5,000 en «Tu mes» y en la cajita; lo que te queda ₡375,000 (+₡10,000) en Tu mes,
+                                                    y la cajita «Apartá al mes» de la hoja ₡0 (F6; antes de tocar, ₡10,000),
                                                     arriba y en Hoy; la fila de Regalos dice «Pagado ✓» y SIN «₡10,000 al mes» debajo  (falla)
   c) «Ya lo pagué» también en Seguro              → todos pagados: la fila «Gastos del año» de «Tu mes» no sale; cajita ₡0;
                                                     lo que te queda ₡380,000                                                      (falla)
@@ -17,7 +18,7 @@ En cada paso: filas = modelo, suma exacta, «Lo que te queda», arriba y Hoy. Ma
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7702 import (base, modelo_mes, leer_todo, textos, revisar_mes, fecha, RELOJ, solo_este, ir, cerrar_hoja, tx_app, money, jsround,  # noqa: E402
-                    anual_pagado, guardado_js)
+                    anual_pagado, guardado_js, hoja_apartar)
 
 HOY = fecha(RELOJ)
 ANUAL = [{'id': 'r1', 'name': 'Regalos de diciembre', 'amount': 120000, 'month': 12},
@@ -32,12 +33,23 @@ async def tocar_en_hoja(pg, yid, accion):
     await pg.locator(f'#yearlyCard [data-action=yearly-view][data-id="{yid}"]').scroll_into_view_if_needed()
     await pg.click(f'#yearlyCard [data-action=yearly-view][data-id="{yid}"]')
     await pg.wait_for_timeout(500)
+    antes = await hoja_apartar(pg)
     b = pg.locator(f'#sheet [data-action={accion}][data-id="{yid}"]')
     ok = await b.count() == 1
     if ok:
         await b.click()
         await pg.wait_for_timeout(400)
-    return ok
+    return ok, antes, await hoja_apartar(pg)
+
+
+async def toca(R, k, pg, yid, accion, monto):
+    """Toca el botón de la hoja y mira la cajita «Apartá al mes» de la hoja antes y después (6t.2, F6: ₡0 si quedó pagado en este ciclo)."""
+    ok, antes, despues = await tocar_en_hoja(pg, yid, accion)
+    R[f'ok_{k}_toca'] = ok
+    pag = accion == 'yearly-paid'
+    R[f'info_{k}_hoja_apartar'] = {'antes': antes, 'despues': despues}
+    R[f'ok_{k}_hoja_apartar_antes'] = antes == (money(0) if not pag else money(jsround(monto / 12)))
+    R[f'ok_{k}_hoja_apartar_despues'] = despues == (money(0) if pag else money(jsround(monto / 12)))
 
 
 async def revisar_filas_anio(R, k, pg, L, est, TX):
@@ -87,17 +99,17 @@ async def caso(nueva):
     TX = await textos(pg)
     Y = {y['id']: y for y in est['yearly']}
     await paso(R, 'a_al_empezar', pg, est, TX)
-    R['ok_b_toca_ya_lo_pague'] = await tocar_en_hoja(pg, 'r1', 'yearly-paid')
+    await toca(R, 'b_hoja', pg, 'r1', 'yearly-paid', 120000)
     Y['r1']['paid'] = '2026-10-28'
     R['info_b_guardado_r1'] = await pg.evaluate(guardado_js('r1'))
     await paso(R, 'b_regalos_pagado', pg, est, TX)
-    R['ok_c_toca_ya_lo_pague'] = await tocar_en_hoja(pg, 's1', 'yearly-paid')
+    await toca(R, 'c_hoja', pg, 's1', 'yearly-paid', 60000)
     Y['s1']['paid'] = '2026-10-28'
     await paso(R, 'c_todos_pagados', pg, est, TX)
-    R['ok_d_toca_todavia_no'] = await tocar_en_hoja(pg, 's1', 'yearly-unpaid')
+    await toca(R, 'd_hoja', pg, 's1', 'yearly-unpaid', 60000)
     Y['s1'].pop('paid', None)
     await paso(R, 'd_seguro_de_vuelta', pg, est, TX)
-    R['ok_e_toca_todavia_no'] = await tocar_en_hoja(pg, 'r1', 'yearly-unpaid')
+    await toca(R, 'e_hoja', pg, 'r1', 'yearly-unpaid', 120000)
     Y['r1'].pop('paid', None)
     await paso(R, 'e_regalos_de_vuelta', pg, est, TX)
     R['errores_es'] = errs
@@ -107,7 +119,7 @@ async def caso(nueva):
     ctx, pg, errs = await nueva(est=est)
     TX = await textos(pg)
     R['ok_control_f_ingles'] = TX['mn_o_year'] == 'Yearly costs'
-    R['ok_f_toca_ya_lo_pague'] = await tocar_en_hoja(pg, 'r1', 'yearly-paid')
+    await toca(R, 'f_hoja', pg, 'r1', 'yearly-paid', 120000)
     est['yearly'][0]['paid'] = '2026-10-28'
     await paso(R, 'f_ingles_regalos_pagado', pg, est, TX)
     R['errores_en'] = errs

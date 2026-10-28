@@ -9,6 +9,7 @@ positivas de S.fund.log con fecha ≥ el corte (la entrada de ₡150,000 del 10 
   d) A = ₡8,000 en dos entradas, una el mismo día de pago (30 set, «≥ el último día de pago») y otra el 2 oct → igual que c   (falla)
   e) A = ₡20,000 justo (12,000 + 8,000) → una fila «Apartado ✓» −₡20,000                                            (como hoy)
   f) A = ₡35,000 (de más)          → una fila «Apartado ✓» −₡20,000; la fila no dice lo de más                      (como hoy)
+  h) fm = 0 con ₡5,000 apartados → una fila «Apartado ✓», sin monto, con ok (6t.1 después de Revisión 1: «como hoy, sin monto») (como hoy)
   g) c con el PRO: la barra del ahorro (--ring-3) sale UNA vez, debajo de la segunda fila (no dentro de la primera)  (falla)
 En todos: las filas que se ven, «Te llega al mes» menos las filas = «Lo que te queda» (el modelo), el número de arriba y Hoy iguales.
 Las dos filas abren lo mismo que la fila única de b (data-action, data-tab, data-scroll).
@@ -26,6 +27,7 @@ ESC = [
     ('d_a_medias_dia_de_pago', lambda: con_ahorro(base(), ('2026-09-30', 5000), ('2026-10-02', 3000))),
     ('e_justo', lambda: con_ahorro(base(), ('2026-10-01', 12000), ('2026-10-16', 8000))),
     ('f_de_mas', lambda: con_ahorro(base(), ('2026-10-01', 35000))),
+    ('h_fm_cero_con_algo', lambda: con_ahorro(base(fund={'balance': 150000, 'monthly': 0, 'log': [{'id': 'f1', 'date': '2026-09-10', 'amount': 150000}]}), ('2026-10-15', 5000))),
     ('g_a_medias_pro', lambda: pro(con_ahorro(base(), ('2026-10-15', 8000), ('2026-10-20', -3000)))),
 ]
 
