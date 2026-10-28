@@ -18,12 +18,13 @@
 - **D6 · El color de cada deuda en sus barritas** (Deudas y «Tu mes»), menos la barra grande de arriba. Hoy el color del anillo (`--ring-N`) solo sale en «Debés en total»; las tarjetas de Deudas no lo llevan. Esto es aparte del presupuesto y lleva su propio borrador.
 
 ## Las reglas de la cuenta
-Notación de 6q.2: `inc`, `ess = round(S.essentials)`, `debt`, `fund`, `yr`, `free = inc − ess − debt − fund − yr`. Revisión 3 (Opus xhigh, 28 oct, `/mnt/project-files/revision/v780-revision-presupuesto-pro-2026-10-28.md`) dio bien la cuenta de la tarjeta (0 fallas en 3,500 estados) y pidió los arreglos de B0, B2, cada opción con su cuenta y los casos de cada pregunta; están aplicados aquí.
+Notación de 6q.2: `inc`, `ess = round(S.essentials)`, `debt`, `fund`, `yr`, `free = inc − ess − debt − fund − yr`. Revisión 3 (Opus xhigh, 28 oct, `/mnt/project-files/revision/v780-revision-presupuesto-pro-2026-10-28.md`) dio bien la cuenta de la tarjeta (0 fallas en 3,500 estados) y pidió los arreglos de B0, B2, cada opción con su cuenta y los casos de cada pregunta. Revisión 4 (xhigh, `v780-revision-presupuesto-pro-r4-2026-10-28.md`) dio bien las fórmulas nuevas y encontró un hueco en 3 de las 8 combinaciones (P2 A con P4 B o con P1 B). Todo aplicado aquí.
 
 ### Lo que vale con cualquier respuesta
 - **B0 · Cuándo hay grupos.** Los grupos valen si están guardados, `Σ a > 0` y `Σ a = ess` (con P3 sí). Si no, la tarjeta dice solo «Repartí lo básico en grupos ›» y abre «Cuánto va a cada grupo» con los montos guardados ya escritos y arriba «Hoy tenés {ess} de lo básico.». La cuenta sigue con `ess` y no hay cajitas. Así no quedan dos números de lo básico, venga el cambio de donde venga: subir a la v7.80 con el PRO prendido, Ajustes o la hoja «Lo básico» con el PRO apagado, cerrar la hoja sin guardar, un archivo o el respaldo entre teléfonos (`essentials` viaja en `SH_KEYS` y `S.pro` no).
 - **B1 · Qué es un grupo.** `S.pro.grp = [{id, n, a, c}]`: `id` ∈ `casa`, `comida`, `pasajes`, `familia`, `gustos`; `n` el nombre (1 a 30 caracteres, con `esc()`; vacío = el de fábrica en el idioma de la app); `a` entero, 0 ≤ a < 10¹²; `c` ∈ `dorado`, `verde`, `celeste`, `rosado`, `violeta`. Dos grupos pueden tener el mismo color. Un `S.pro.grp` de un archivo que no trae los 5 `id` una vez cada uno, con `a` y `c` que valen y `Σ a > 0`, se descarta entero; `__proto__` y nombres con HTML no entran (regla 6, `okFile`).
 - **B1b · Sin salario o sin lo básico** (R13): con `inc = 0` o `ess = 0` no hay tarjeta; queda solo la fila «Presupuesto PRO · Activo ›».
+- **B1d · Sin cajitas no se resta nada:** en B0 y en B1b, `G = 0` y `Gs = 0`, para que nada baje sin una tarjeta que lo explique.
 - **B1c · Cargar un ejemplo** deja los nombres y los colores y pone los montos en 0 (B0). Hoy `loadDemo` cambia `S.pro` entero y se perderían.
 - **B3 · Un gasto.** El de R1 (6q.2) con `k` ∈ los 5 `id` u `otros`. Los de la v7.70 se pasan al abrir la app y al leer un archivo viejo: `com` → `comida`, `pas` → `pasajes`, `rec` → `casa`, `gus` → `gustos`, `''` → `otros`. Otro `k` se descarta, como hoy. `g` deja de usarse. Ojo: el día que se sube a la v7.80, la tarjeta del período de Wilmer cambia, porque lo que anotó en Gustitos y Sin grupo pasa a contar en sus grupos.
 - **B4 · El período** (P2). Con P2 A: del 1 del mes de hoy a hoy. Con P2 B (como R4 hoy): del último día de pago `L` a hoy. Lo de antes queda guardado y no cuenta; una fecha futura no cuenta hasta su día. «Arranca limpio» es al empezar el período.
@@ -46,8 +47,8 @@ Notación de 6q.2: `inc`, `ess = round(S.essentials)`, `debt`, `fund`, `yr`, `fr
   - Quincena (N7): `Gh = máx(0, Sh − eh)`, con `Sh` = todo lo anotado desde el 1 o el 16.
 - **B · «Lo que te queda» resta lo que gastás de más.**
   - «Otros» va aparte: `X = M − Sg`. Invariante `X = Σ r_i`. Barra grande `Sg ÷ M`. La fila «Otros {O}» sale debajo de las cajitas.
-  - `G = máx(0, Sg − M) + O`. «Lo que te queda» en Tu plata y en Hoy es `free − G`; «Por día» = `⌊(free − G) ÷ d⌋` (6o.1, y no sale con 0 o menos, C5). «Tu mes» y el recibo de «Lo que te queda» suman una fila «Gastaste de más · −{G}» cuando `G > 0`, para que la cuenta cuadre a la vista. Armá tu plan y el plan de pagos no cambian (son el plan).
-  - Con `free − G < 0`, «Lo que te queda» sale con «−» como sale hoy cuando el plan no alcanza.
+  - `G = máx(0, Sg − M) + O`. «Lo que te queda» en Tu plata y en Hoy es `free − G`. «Por día» es `dayAmount()` con `free − G` en lugar de `free`: `⌊⌊(free − G) ÷ pd.days⌋ ÷ st⌋ × st`, entre los días del período (6o.1 C1 y C2), y no sale con 0 o menos (C5); la fila «Lo que te queda» de su hoja también es `free − G`. «Tu mes» y el recibo de «Lo que te queda» suman una fila «Otros y lo que te pasaste · −{G}» cuando `G > 0`, para que la cuenta cuadre a la vista (no dice «de más», porque «Otros» puede ser algo planeado, como la tele). Armá tu plan y el plan de pagos no cambian (son el plan).
+  - Con `free − G < 0`, «Lo que te queda» sale con «−» como sale hoy cuando el plan no alcanza. «Qué podés mover ›» y el rótulo del total de «Tu mes» siguen mirando el plan (`free < 0`): sus opciones («Bajar el ahorro al mes», «Bajar lo de más») cambian el plan, no un gasto.
   - Caso: la misma tele: la tarjeta dice «₡279,100 · te quedan de ₡800,000» (Gustitos −₡8,900) y «Lo que te queda» baja ₡300,000.
   - Quincena (N7): `Gh = máx(0, Sgh − eh) + Oh`, todo desde el 1 o el 16. No resta dos veces: las cajitas de la quincena salen de `q1`, `q2` del plan, no de `free − G`.
   - Cambia R6 y R17 (PRO-2 A: «Hoy no cambia con el PRO»).
@@ -56,11 +57,11 @@ Notación de 6q.2: `inc`, `ess = round(S.essentials)`, `debt`, `fund`, `yr`, `fr
 - **A · Sale:** la cajita «Por semana» (vuelve «Por día», 6o.1), las barras de «Tu mes» con sus líneas, y las cajitas «Esta semana» y «Sin grupo». La hoja de cada grupo trae «Lo último» y «Ver los {n} gastos».
 - **B · Se queda, con la cuenta nueva:**
   - «Por semana» (N2) con `r = free − Gs`, donde `Gs = máx(0, Sg + O − M)` con P4 A, o `Gs = G` con P4 B.
-  - La barra de lo básico de «Tu mes» pinta `(Sg + O) ÷ M` (P4 A) o `Sg ÷ M` (P4 B), con «Gastaste {lo mismo}». La del total pinta `Gs ÷ free`, con «Gastaste de más {Gs}» o «No alcanza por {Gs − free}».
+  - La barra de lo básico de «Tu mes» pinta `(Sg + O) ÷ M` (P4 A) o `Sg ÷ M` (P4 B), con «Gastaste {lo mismo}». La del total pinta `Gs ÷ free`, con «Gastaste {Gs}» o «No alcanza por {Gs − free}»; con P4 B la línea de la barra del total no sale, porque `G` ya está en su fila (no se muestra dos veces).
   - «Esta semana» (N4) igual; «Sin grupo · {n}» pasa a «Otros · {n}».
 
 ### La quincena con el alquiler entero en una mitad (se nombra ahora, se pregunta después)
-Con cualquiera de las dos P4, comparar cada mitad con la mitad de lo básico da un «Esta quincena no alcanza» falso cuando un gasto grande cae entero en una mitad (Revisión 3, caso `alquiler_el_30`: la tarjeta dice ₡60,000 y la quincena «no alcanza por ₡190,000»). Ya pasaba en la v7.70 con Recibos; con Casa va a pasar seguido. Revisión propone que las dos cajitas sumen siempre lo mismo que la tarjeta (0 falsos en 2,558 estados). Cambia N7, aprobada: va en una pregunta aparte después de esta tanda, porque la quincena se prende aparte. La prueba lleva el caso desde ya.
+Con cualquiera de las dos P4, comparar cada mitad con la mitad de lo básico da un «Esta quincena no alcanza» falso cuando un gasto grande cae entero en una mitad (Revisión 3, caso `alquiler_el_30`: la tarjeta dice ₡60,000 y la quincena «no alcanza por ₡190,000»). Ya pasaba en la v7.70 con Recibos; con Casa va a pasar seguido. Revisión propone que las dos cajitas sumen siempre lo mismo que la tarjeta (0 falsos en 2,558 estados). Cambia N7, aprobada: va en una pregunta aparte después de esta tanda, porque la quincena se prende aparte. Esa propuesta suponía el mes de calendario; con P2 B (la tarjeta desde el día de pago, la quincena desde el 1 o el 16) se escribe otra vez cuando se pregunte. La prueba lleva el caso desde ya.
 
 ## Lo que queda de la v7.70
 «Pegar lo del banco» (debajo de la tarjeta), «Anotar a mano» (los 5 grupos y «Otros», en 2 × 3), la hoja de un gasto, la quincena y la fila «Presupuesto PRO · Activo ›». Textos que salen o cambian (se listan enteros en el spec): `pp_off_1` y `pp_ct_mn1_b` cambian; `pp_s2a_n`, `pf_g_rec` (Recibos) y «Sin grupo» salen (con P1 A también los de «Por semana» y «Esta semana»).
@@ -96,7 +97,7 @@ Con cualquiera de las dos P4, comparar cada mitad con la mitad de lo básico da 
 | `bg_other_row` | P2 A: Otros este mes {amount} · P2 B: Otros, hasta tu día de pago {amount} | Other this month {amount} · Other until payday {amount} |
 | `bg_now` | Hoy tenés {amount} de lo básico. | Right now your basics are {amount}. |
 | `bg_start` | Repartí lo básico en grupos | Split your basics into groups |
-| `bg_more_row` (solo P4 B) | Gastaste de más | Spent over plan |
+| `bg_more_row` (solo P4 B) | Otros y lo que te pasaste | Other and what you went over |
 | `g_casa`, `g_familia` | Casa · Familia y salud | Home · Family and health |
 | `c_dorado` … `c_violeta` | Dorado · Verde · Celeste · Rosado · Violeta | Gold · Green · Sky blue · Pink · Violet |
 
@@ -106,19 +107,19 @@ Ya existen y se usan igual: «Listo», «Guardar», `f_ess` («Lo básico al mes
 La tarjeta va arriba de todo, como en la maqueta que elegiste; «Lo que te queda» va justo debajo. Si preferís al revés, decilo con las fotos.
 - **P1 · ¿Quitamos lo de antes que hacía lo mismo?** **A: sí:** salen «Por semana» (vuelve «Por día»), las barras dentro de «Tu mes» y las cajitas «Esta semana». B: se quedan, con la cuenta nueva.
   - Por qué A: con B la pantalla enseña lo gastado dos veces y queda muy larga. Cada pieza la habías aprobado, por eso pregunto.
-- **P2 · ¿Cuándo arranca limpio?** **B: el día que te pagan** (es como cuenta hoy el PRO; la tarjeta dice «hasta tu día de pago»). A: el 1 de cada mes (la tarjeta dice «este mes»).
-  - Por qué B: a quien le pagan una vez al mes a mitad de mes, con A se mezclan dos salarios. Ejemplo: le pagan el 15, hoy es 20 y pagó el alquiler el 3 con la plata de setiembre: con A la tarjeta dice ₡190,000, con B ₡770,000.
-  - A favor de A: dice «este mes» y es la misma ventana que elegiste para las deudas en «Tu mes». A quien no anotó su día de pago, la app le pone el 30, y ahí A y B dan casi lo mismo.
-  - **Es regla de la cuenta: necesito tu sí escrito.**
+- **P2 · ¿Cuándo arranca limpio?** **B: el día que te pagan** (la tarjeta dice «hasta tu día de pago»). A: el 1 de cada mes (la tarjeta dice «este mes»; con A, lo que gastás no puede bajar «Lo que te queda», así que P1 y P4 van con A).
+  - Por qué B: a quien le pagan una vez al mes a mitad de mes, con A se mezclan dos salarios. Ejemplo, con lo básico de ₡800,000: le pagan el 15 y hoy es 20 de octubre. Anotó el alquiler de ₡380,000 el 3 y ₡200,000 de comida el 10, con la plata de setiembre, y ₡30,000 el 16. Con A la tarjeta dice ₡190,000 (cuenta los tres); con B dice ₡770,000 (solo lo del 16, que es de este salario).
+  - B es como cuenta hoy el PRO: no cambia nada de lo que ya aprobaste; A sí. Lo que pierde B: «este mes» se entiende más fácil que «hasta tu día de pago», y «Tu mes» cuenta las deudas por mes.
+  - Si elegís A, es regla de la cuenta: necesito tu sí escrito.
 - **P3 · Lo básico pasa a ser la suma de los grupos.** **¿Sí?** Al guardar los montos cambian, como hoy al cambiar lo básico: «Lo que te queda», Hoy, «Por día», la meta del ahorro y sus stickers, y lo del aguinaldo. No hay otra opción que cuadre: si lo básico queda aparte, la app tiene dos números de lo básico distintos.
   - **Regla de la cuenta: necesito tu sí escrito.** Si es no, paro y lo hablamos.
-- **P4 · Lo que anotás en «Otros» o te pasás, ¿baja «Lo que te queda»?** **B: sí:** «Otros» va aparte de lo básico; lo que gastás de más, y todo lo de «Otros», se resta de «Lo que te queda» y de Hoy, con una fila «Gastaste de más» para que la cuenta se vea. A: no: «Otros» se resta de lo básico y lo que te pasás solo se ve en la tarjeta; «Lo que te queda», Hoy y «Tu mes» no lo restan, y se pierde el «No alcanza por…» de hoy.
-  - Por qué B: con A, una tele de ₡300,000 pagada con tu plata libre hace que la tarjeta diga «te pasaste», y «Lo que te queda» dice que todavía tenés esa plata. Con B los dos números dicen la verdad. Cambia lo que aprobaste el 15 oct («Hoy no cambia con el PRO»).
+- **P4 · Lo que anotás en «Otros» o te pasás, ¿baja «Lo que te queda»?** **B: sí:** «Otros» va aparte de lo básico; lo que gastás de más, y todo lo de «Otros», se resta de «Lo que te queda» y de Hoy, con una fila «Otros y lo que te pasaste» para que la cuenta se vea. A: no: «Otros» se resta de lo básico y lo que te pasás solo se ve en la tarjeta; «Lo que te queda», Hoy y «Tu mes» no lo restan, y se pierde el «No alcanza por…» de hoy.
+  - Por qué B: con A, una tele de ₡300,000 pagada con tu plata libre hace que la tarjeta diga «te pasaste», y «Lo que te queda» dice que todavía tenés esa plata. Con B los dos números dicen la verdad. Cambia lo que aprobaste el 15 oct («Hoy no cambia con el PRO»). B solo funciona con P2 B.
   - **Regla de la cuenta: necesito tu sí escrito.**
 - **Después, aparte:** la quincena con un gasto grande en una sola mitad, y el color de cada deuda en sus barritas («Tu mes» tiene una sola barra para todas las deudas; el color va en el carrusel de Deudas).
 
 ## Cómo se prueba (para quien escriba la prueba, que no sea quien construya)
-- Un modelo en Python desde este texto, con las 2 × 2 × 2 combinaciones de P1, P2 y P4: `X`, `r_i`, `G`, barras, «Lo que te queda»; 500 estados al azar más los fijos: la maqueta (₡800,000; ₡279,100; Gustitos −₡8,900), arranca limpio, «Otros» ₡300,000, el alquiler entero en cada mitad, pago el 15 y el 30, `X < 0`, `a_i = 0`.
+- Un modelo en Python desde este texto, con las 5 combinaciones que valen (P2 A solo con P1 A y P4 A), recorrido día por día de un pago al siguiente con pago el 15, el 24 y el 30 (nada sube sin que entre plata; el día de pago no trae nada del período anterior): `X`, `r_i`, `G`, barras, «Lo que te queda»; 500 estados al azar más los fijos: la maqueta (₡800,000; ₡279,100; Gustitos −₡8,900), arranca limpio, «Otros» ₡300,000, el alquiler entero en cada mitad, pago el 15 y el 30, `X < 0`, `a_i = 0`.
 - Invariantes: `X = Σ r_i − O` (P4 A) o `X = Σ r_i` (P4 B); `ess = M` cuando hay grupos (B0); con P4 A, «Lo que te queda» igual antes y después de anotar; con P4 B, baja exactamente lo que sube `G`; al arrancar el período todo vuelve al monto.
 - Dos números de lo básico: Ajustes con el PRO apagado, cerrar sin guardar, archivo con `Σ a = 0` y con `Σ a ≠ essentials`: la tarjeta queda en B0.
 - Paso de los gastos de la v7.70 (B3), archivos con grupos rotos o `__proto__`, colores que no existen, nombres con HTML (`esc()`), cargar un ejemplo.
