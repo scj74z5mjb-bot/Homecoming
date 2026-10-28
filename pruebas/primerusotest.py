@@ -231,6 +231,9 @@ async def main():
       R['consejos_hoy_no_arranca']=await pg.evaluate("tourI<0")
       await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(1400)
       R['consejos_vuelven_en_su_paso']=await pg.evaluate("tourI===1&&tourTab==='debts'")
+      # v7.70.1 (spec 6s.1): con el ejemplo base Deudas tiene un paso más al final (el atajo de «Ya pagué», 3 de 3): «Siguiente» hasta «Listo»
+      R['info_consejos_deudas_pasos']=await pg.evaluate("tourL.length")
+      for _ in range(R['info_consejos_deudas_pasos']-2): await pg.click('#tourNext'); await pg.wait_for_timeout(1100)
       await pg.click('#tourNext'); await pg.wait_for_timeout(500)
       R['consejos_listo']=await pg.evaluate("tourI<0&&S.tips.debts===true&&!S.tourStep")
       # en el último consejo, tocar lo iluminado («Deshacer el último pago» en Progreso) los da por vistos, aunque abra una confirmación

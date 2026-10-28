@@ -3428,7 +3428,7 @@ Solo cambia la imagen de noche de la clave `calendar` (`WEBP.calendar.night`): l
 ### 6s.1 · Dónde y cuándo
 - **Un consejo más en Deudas, al final:** después de «Tu plan» y «A cuál le toca primero» (o «Probá sin miedo»), queda «3 de 3». Con ₡0 de más (8e 14 A: un solo consejo) queda «2 de 2». El recorrido de Hoy no cambia.
 - Sale cuando salen los consejos de Deudas: la primera vez que abrís Deudas, con «¿Cómo funciona esta pantalla?» y con «Ver el recorrido otra vez».
-- **Solo si hay dónde mostrarlo:** dos deudas o más y una fila de la lista con pago pendiente este mes (las mismas filas que llevan «Ya pagué» escondido). Si no, el paso no sale: todo lo del mes pagado, una sola deuda, o lo único pendiente son compras a cuotas agrupadas en «Tus cuotas ›». No hay demo con una fila inventada.
+- **Solo si hay dónde mostrarlo:** dos deudas o más y una fila de la lista con pago pendiente este mes (las mismas filas que llevan «Ya pagué» escondido). Si no, el paso no sale: todo lo del mes pagado, una sola deuda, o lo único pendiente son compras a cuotas agrupadas en «Tus cuotas ›» (también una compra a cuotas sola, si su fila no está en la lista que ilumina el marco). No hay demo con una fila inventada.
 - Si los consejos ya salieron en un mes sin pendientes, el paso sale después con «¿Cómo funciona esta pantalla?» o «Ver el recorrido otra vez», si hay algo pendiente.
 
 ### 6s.2 · Qué se ve
@@ -3436,7 +3436,7 @@ Durante el paso, «Tus deudas» se muestra en lista (el deslizar solo existe en 
 
 | Momento | Qué pasa |
 |---|---|
-| 0 – 0,5 s | La fila quieta, mientras aparece la tarjeta. |
+| 0 – 0,5 s | La fila quieta. El 0 es cuando la tarjeta del paso **terminó de aparecer** (al tocar «Siguiente», la tarjeta tarda ~0,75–0,95 s en llegar); mientras aparece, la fila no se mueve. |
 | 0,5 – 0,8 s | Aparece el círculo gris sobre la fila (el dedo; el mismo círculo del paso 2 de Hoy, 6l T5). |
 | 0,8 – 1,7 s | La fila se corre a la izquierda lo que mide «Ya pagué» (112 px); sale «Ya pagué» en albaricoque. |
 | 1,7 – 2,3 s | El círculo va a «Ya pagué» y lo toca de mentira: se achica y el botón se oscurece un instante. No abre la hoja. |
@@ -3454,7 +3454,7 @@ Una vez cada vez que se abre el paso; no se repite sola. Un dedo de verdad sobre
 El inglés lo revisa una persona antes de la beta, como los demás.
 
 ### 6s.4 · Es de mentira
-No hace clic, no abre la hoja «Ya pagué» y no escribe en los datos. Solo se guarda lo de siempre del recorrido (`S.tips`, `S.tourStep`). Al terminar, la fila queda como estaba: sin la clase de la demo, sin el círculo y cerrada. El «Ya pagué» de verdad sigue funcionando durante el paso: abre la hoja de siempre y el pago se anota solo si la persona lo guarda.
+No hace clic, no abre la hoja «Ya pagué» y no escribe en los datos. Solo se guarda lo que el recorrido ya guardaba (`S.tips`, `S.tourStep` y lo que la v7.70 ya escribe al abrir Deudas, como `swDay`); ningún dato de deudas, pagos ni plata. Al terminar, la fila queda como estaba: sin la clase de la demo, sin el círculo y cerrada. El «Ya pagué» de verdad sigue funcionando durante el paso: abre la hoja de siempre y el pago se anota solo si la persona lo guarda.
 
 ### 6s.5 · Reducir movimiento y lector de pantalla
 - Con «reducir movimiento»: la fila sale abierta y quieta, con «Ya pagué» a la vista y el círculo quieto encima. Al terminar el recorrido queda cerrada.

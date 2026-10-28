@@ -59,7 +59,7 @@ HOY='2026-10-01T13:53:00-06:00'
 SOLO=_os.environ.get('SOLO')
 TAMANOS=((320,568),(390,664),(430,751))   # 390×664 y 430×751: la app dentro del visor de artefactos de Claude (lo que grabó Wilmer)
 TEMAS=('light','dark')
-PASOS=(('today',4),('debts',2),('savings',2),('progress',2))
+PASOS=(('today',4),('debts',3),('savings',2),('progress',2))   # v7.70.1 (spec 6s.7): Deudas tiene un paso más al final, el atajo de «Ya pagué» (con el ejemplo base: 3 deudas con pago pendiente y lo de más)
 P=9   # de lo iluminado a la raya de afuera del marco (antes: caja a 6 px + sombra de 3 px; ahora: caja a 9 px con la raya por dentro)
 
 # graba cada cuadro: lo iluminado, el marco (la raya de afuera), la tarjeta, la página
@@ -118,9 +118,13 @@ def a_la_vista(f):
 # 4 veces más lenta, 3 px y 60 px, y al empezar a grabar la página iba en 539 de 542 y en 248 de 480). Quieto: ninguna animación
 # que termina corriendo en la página (la manito «tocá aquí», que se repite sin fin, es parte del paso quieto), sin viaje ni desplazamiento del
 # recorrido, la tarjeta sin transform y con opacidad 1, y la página, el marco y la tarjeta iguales 3 cuadros seguidos. Si no queda quieto en
-# 3 s, falla (termina: false). Mismas medidas y mismos umbrales que antes: lo que se mide después no cambió
+# 3 s, falla (termina: false). Mismas medidas y mismos umbrales que antes: lo que se mide después no cambió.
+# v7.70.1 (spec 6s.7) · en el paso del atajo de «Ya pagué» la demo mueve una fila de la lista (Web Animations en la fila, su «Ya pagué» y el círculo): no cuenta
+# como algo que corre si es finita y termina a los 3,7 s o antes (delay + duración, getComputedTiming().endTime). La tarjeta sí tiene que estar quieta (sin
+# animación, sin transform, opacidad 1, misma caja 3 cuadros): una tarjeta que se mueve, o una demo más larga, falla
 QUIETO="""(()=>{const c=document.getElementById('tour');if(tourI<0||!c||c.hidden)return false;
-  const corre=document.getAnimations().filter(a=>(a.playState==='running'||a.pending)&&!(a.effect&&a.effect.getComputedTiming().iterations===Infinity)).length,cs=getComputedStyle(c),
+  const demo=a=>{const e=a.effect,g=e&&e.target,tm=e&&e.getComputedTiming();return !!(g&&g.closest&&g.closest('#view #dList .sw-row')&&tm&&tm.iterations!==Infinity&&tm.endTime<=3700);}, /* v7.70.1 (spec 6s.7): la demo del atajo, finita y de 3,7 s como mucho, en una fila de la lista */
+    corre=document.getAnimations().filter(a=>(a.playState==='running'||a.pending)&&!(a.effect&&a.effect.getComputedTiming().iterations===Infinity)&&!demo(a)).length,cs=getComputedStyle(c),
     L=document.getElementById('tourLayer'),a=document.querySelector('.tour-c0'),z=document.querySelector('.tour-c3'),cr=c.getBoundingClientRect(),
     mq=L&&!L.hidden&&a&&z?(p=>{const q=z.getBoundingClientRect();return [p.left,p.top,q.right,q.bottom];})(a.getBoundingClientRect()):[],
     key=[tourI,tourTab,typeof pgY==='function'?pgY():scrollY,innerWidth,innerHeight,...mq,cr.left,cr.top,cr.right,cr.bottom].join(',');
