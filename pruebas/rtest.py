@@ -29,7 +29,7 @@
 #        a 390 × 844 las 5 filas y el total dentro del marco (390, 360, 320 × 568; ES y EN)
 #   r18  inglés: «Your month» una vez; «What comes in each month» en la fila, el recibo de Hoy y la hoja del ingreso; sin «Take-home pay» ni «When you get paid»
 #   r19  320 px (día y noche, ES y EN): nada se sale de la lista ni de la pantalla, ninguna palabra partida, «emergencia» entera
-#   r20  R6 a solo «sin deudas con saldo»: con una deuda en ₡0 y dos con saldo, «Tus deudas · Pagadas 1 de 3» (v7.65.1, 6n.4 a) ₡520,000 y 41,292 en todas partes
+#   r20  R6 a solo «sin deudas con saldo»: con una deuda en ₡0 y dos con saldo, «Tus deudas» en dos filas (v7.70.2, 6t.1: «Pagado ✓» ₡50,000 y «Por pagar» ₡470,000; antes «Pagadas 1 de 3», 6n.4 a) y 41,292 en todas partes
 #   r21  R6 a: «Pagadas este mes ✓» solo si lo pagado llega al pago al mes: ₡470,000 (más que los mínimos, menos que el plan) va sin ✓; 91,292
 # Controles (lo que NO cambia con 6l R; pasan con 475c08b y tienen que seguir pasando):
 #   rc1 lista (lo básico, gastos del año, número de arriba) y el recibo de Hoy con los mismos nombres  rc2 ahorro («Agregué» y «Apartado ✓»)
@@ -1036,7 +1036,10 @@ async def r20(nueva):
     ctx, pg, errs = await nueva(estado=e); R = {}
     t = await leer_todo(pg); R['fila'] = await fila(pg, DEUDAS_RE)
     ok, malos = cuadra(t, partes(e)['total']); R['no_cuadra'] = malos
-    R['ok_fila_pagadas_1_de_3_520000'] = bool(R['fila']) and R['fila']['monto'] == 520000 and 'Pagadas 1 de 3' in R['fila']['texto']
+    # v7.70.2 · spec 6t.1: a medias, «Tus deudas» va en dos filas: «Pagado ✓» con lo pagado este mes (los ₡50,000 de la Tarjeta, que cuenta aunque ya esté en ₡0) y «Por pagar» con lo que falta; suman el pago al mes (antes una fila «Pagadas 1 de 3» con ₡520,000, 6n.4 a)
+    R['filas'] = await pg.evaluate(f"__rt.filas().filter(f=>new RegExp({json.dumps(DEUDAS_RE)},'i').test(f.label)).map(f=>({{sub:f.sub,monto:f.monto,ok:!!(f.el&&f.el.classList.contains('ok'))}}))")
+    F = R['filas']
+    R['ok_dos_filas_50000_y_470000_suman_520000'] = len(F) == 2 and F[0]['monto'] == 50000 and F[0]['ok'] and F[1]['monto'] == 470000 and not F[1]['ok'] and F[0]['monto'] + F[1]['monto'] == 520000
     R['ok_41292_en_todas_partes'] = ok and partes(e)['total'] == 41292
     R['errores'] = errs; await ctx.close(); return R
 
