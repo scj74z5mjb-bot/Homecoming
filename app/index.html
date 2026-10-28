@@ -1812,8 +1812,9 @@ function monthPayments(debts=S.debts,budget=S.budget,method=S.method,opt){ /* th
   const start=debts.map((d,i)=>({...d,balance:cents(d.balance+own[i].reduce((t,p)=>t+principalOf(p),0)),xc:xcOf(d,ym)})),cov=new Set(D1.mode==='covered'?D1.A.map(d=>d.id):[]),
     idx=debts.map((d,i)=>i).filter(i=>!cov.has(debts[i].id)),E=idx.map(i=>start[i]),
     sp=E.length?monthSplit(E,D1.mode==='covered'?E.reduce((a,d)=>a+dueMin(d),0):Math.max(0,Math.round(budget)-goneRows.reduce((a,x)=>a+x.amount,0)),method,recInt(idx.map(i=>debts[i]))):{amount:[],target:null,clears:[]}; /* covered: los demás solo pagan lo que se cobra, sin lo de más (el pago de antes ya alcanzó) */
-  const rows=idx.map((i,k)=>{const d=debts[i],plan=sp.amount[k],pend=d.balance<=.005&&reg[i].length?0:Math.max(0,plan-paidR[i]); /* v7.59 (revisión) · una deuda que ya quedó en ₡0 con pagos de este mes no pide nada: su parte llevaba el interés del mes que nunca se anotó (pago de contado, o «Intereses incluidos» en 0) */
+  const rows=idx.map((i,k)=>{const d=debts[i],plan=sp.amount[k],fin=d.balance<DEUDA_EN_CERO&&reg[i].length>0,pend=fin?0:Math.max(0,plan-paidR[i]); /* v7.59 (revisión) · una deuda que ya quedó en ₡0 con pagos de este mes no pide nada: su parte llevaba el interés del mes que nunca se anotó (pago de contado, o «Intereses incluidos» en 0) */
    
+    if(fin){const rs=Math.round(plan-paidR[i]);if(rs>=1)return{d,amount:paidR[i],paid:reg[i][0],paidTotal:paidR[i],part:0,target:false,clears:false,plan,all:true,rest:rs,fin:true};} /* v7.70.3 · spec 6t.7 (4A, Wilmer 15:03:51Z; Revisión 3) · una deuda que terminó este mes con menos de su parte cuenta como marcada: lo que no se pagó (₡1 o más) vuelve a lo que te queda. En la fila (la quincena resta lo pagado), sin depender de MARCA_MUEVE_PLAN, y antes que la marca */
     if(reg[i].length&&pend<=0)return{d,amount:paidR[i],paid:reg[i][0],paidTotal:paidR[i],part:0,target:false,clears:false,plan};
     /* v7.70.2 · spec 6t.4 B y 6t.5 puntos 1 y 2 · «Sí, era todo»: un pago de este mes con all:1 deja la deuda pagada este mes con lo pagado; rest = lo que no se pagó de su parte (≥ 0, a la unidad). opt.sinMarca: como si no tuviera la marca (MARCA_MUEVE_PLAN) */
     if(reg[i].length&&!(opt&&opt.sinMarca)&&reg[i].some(p=>p.all===1))return{d,amount:paidR[i],paid:reg[i].find(p=>p.all===1),paidTotal:paidR[i],part:0,target:false,clears:false,plan,all:true,rest:Math.max(0,Math.round(plan-paidR[i]))}; /* v7.70 · spec 6q.3 N6 (K5) · plan: la parte del plan del mes de esa deuda, también en las filas pagadas (para la quincena del PRO) */
@@ -1830,7 +1831,7 @@ function monthPayments(debts=S.debts,budget=S.budget,method=S.method,opt){ /* th
 function monthParts(o={}){const r=n=>Math.round(n)||0,live=S.debts.some(d=>d.balance>.005),plan=r('budget' in o?o.budget:S.budget),since=localISO(paydays().last),now=localISO();
   const paid=r(S.payments.filter(p=>!p.extra&&p.date>=since&&p.date<=now).reduce((a,p)=>a+(+p.total||0),0));
   /* v7.70.2 · spec 6t.1 (F2, Wilmer «Mes») · pm: lo pagado en el mes de calendario (sin «extra», también deudas quitadas), la ventana de «Pagos de este mes». 6t.5 punto 2 · rest: lo que no se pagó de las deudas marcadas «Sí, era todo» este mes; la parte de deudas es D' = plan − rest. Armá tu plan (o.budget) sigue con el plan */
-  const ym=now.slice(0,7),pm=r(S.payments.filter(p=>!p.extra&&p.date.startsWith(ym)&&p.date<=now).reduce((a,p)=>a+(+p.total||0),0)),rest=live&&!('budget' in o)&&S.payments.some(p=>p.all===1&&!p.extra&&p.date.startsWith(ym))?monthPayments().reduce((a,x)=>a+(x.all?x.rest:0),0):0;
+  const ym=now.slice(0,7),pm=r(S.payments.filter(p=>!p.extra&&p.date.startsWith(ym)&&p.date<=now).reduce((a,p)=>a+(+p.total||0),0)),rest=live&&!('budget' in o)&&(S.payments.some(p=>p.all===1&&!p.extra&&p.date.startsWith(ym))||S.debts.some(d=>d.balance<DEUDA_EN_CERO&&monthRegular(d,ym).length)) /* v7.70.3 · 6t.7 punto 2 */?monthPayments().reduce((a,x)=>a+(x.all?x.rest:0),0):0;
   return {inc:r(S.salary),ess:r(S.essentials),debt:'budget' in o?plan:live?plan-rest:paid,plan,paid,pm,rest,live,fund:r('fund' in o?o.fund:S.fund.monthly),yr:yearlyMonthly()};}
 function freeCash(){const p=monthParts();return p.inc-p.ess-p.debt-p.fund-p.yr;} /* v7.51 · R1-02 · respaldo: si el ahorro al mes falta (dato malo ya adentro), «Te queda» no da NaN; el recibo ya usa ||0 */
 function yearlyMonthly(){return S.yearly.reduce((s,y)=>s+(yrCounts0(y)?0:Math.round(y.amount/12)),0);} /* v7.29 · uno de una sola vez ya pagado deja de sumar (6e8 B). v7.70.2 · spec 6t.2 · uno de cada año pagado para el cobro que viene tampoco (yrCounts0) */
@@ -1842,6 +1843,7 @@ function yrMonthsLeft(y){return (y.month-(today().getMonth()+1)+12)%12;}
 const YR_GRACIA=2;
 /* v7.70.2 · spec 6t.5 punto 7 · PREGUNTA ABIERTA a Wilmer: con «Sí, era todo», ¿«Terminás en…» se corre? true (recomendado por Revisión): monthEnd lee la marca. false: monthEnd la ignora */
 const MARCA_MUEVE_PLAN=true;
+const DEUDA_EN_CERO=1; /* v7.70.3 · spec 6t.7 punto 6 · una deuda con saldo menor que esto y pagos de este mes está terminada (como liveName, 8e.7). PREGUNTA a Wilmer (tarjeta del 28 oct): con «No, como hoy», 0.0051 (= saldo ≤ ₡0,005, lo de antes) */
 function yrK(m,M){return (m-M+12)%12;}
 function yrCubre(y){if(typeof y.paid!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(y.paid))return null;const fy=+y.paid.slice(0,4),fm=+y.paid.slice(5,7),k=yrK(fm,y.month),ciclo=fy+(fm>y.month?1:0);return ciclo-(k>=1&&k<=YR_GRACIA&&y.next!==1?1:0);}
 function yrInGraceToday(y){const k=yrK(today().getMonth()+1,y.month);return k>=1&&k<=YR_GRACIA;}
@@ -2764,7 +2766,7 @@ function payConfirm(id){const tot=numK('pTotal'),i=$('pInt')?numK('pInt'):0,ins=
 /* v7.70.2 · spec 6t.4 B y 6t.5 puntos 3 y 4 [Revisión 2] · «¿Pagaste todo?» sale si la fecha es de este mes, no es el pago de antes del plan, no salda la deuda, su fila del mes está pendiente,
    con este pago le falta ₡1 o más de su parte, y lo pagado este mes llega al mínimo medido con el saldo de inicio de mes (monthBase), para no esconder un atraso */
 let payPend=null;
-function payAsk(d,tot,pr,dt0){const ym=localISO().slice(0,7);if(dt0.slice(0,7)!==ym||(isOnbDebt(d)&&needsPlan())||!(d.balance-Math.min(pr,d.balance)>.005))return null;
+function payAsk(d,tot,pr,dt0){const ym=localISO().slice(0,7);if(dt0.slice(0,7)!==ym||(isOnbDebt(d)&&needsPlan())||!(d.balance-Math.min(pr,d.balance)>=DEUDA_EN_CERO))return null; /* v7.70.3 · 6t.7 punto 6 · el pago la deja terminada: no pregunta */
   const x=monthPayments().find(r=>r.d.id===d.id&&!r.d.gone);if(!x||x.paid)return null;const plan=Math.round(x.plan||0),paidNow=Math.round((x.part||0)+tot),rest=plan-paidNow;
   if(!(rest>=1))return null;const st=monthBase([d])[0];if(!(paidNow>=dueMin(st)))return null;return{plan,paidNow,rest};}
 function shPayAll(d,A){openSheet(`<h3>${t('pa_q',{name:esc(d.name)})}</h3><div class="cajitas" id="paCajitas">${cajita('','','',t('pa_plan'),money(A.plan),'')}${cajita('','','',t('pa_paid'),money(A.paidNow),'')}</div><div class="btnrow pa-btns"><button class="btn wide apricot" data-action="pay-all" data-v="1">${t('pa_yes')}</button><button class="btn wide soft" data-action="pay-all" data-v="0">${t('pa_no')}</button></div><p class="hint" id="paLine">${t('pa_line',{amount:money(A.rest)})}</p>`);}
