@@ -630,3 +630,20 @@ async def correr_casos(casos, quien):
 
 def solo_este(nombre, fn):
     asyncio.run(correr_casos([(nombre, fn)], nombre))
+
+
+# ---------------------------------------------------------------- los pasos de la tarjeta
+async def revisar_pasos(R, k, pg, L, esperado, lang='es'):
+    """L: [tarjeta de cada paso]; esperado: [(«n de m», título)]. El último es el atajo: su texto (6s.3) y «Listo»."""
+    R[f'info_{k}_pasos'] = [(c['n'], c['t']) for c in L]
+    R[f'ok_{k}_cuantos_y_numeros'] = [c['n'] for c in L] == [e[0] for e in esperado]
+    R[f'ok_{k}_titulos'] = [c['t'] for c in L] == [e[1] for e in esperado]
+    u = L[-1] if L else None
+    R[f'ok_{k}_texto_del_atajo'] = bool(u) and u['t'] == TX[lang]['ct_debts3_t'] and u['b'] == TX[lang]['ct_debts3_b']
+    R[f'ok_{k}_el_ultimo_dice_listo'] = bool(u) and u['next'] == await tx_app(pg, 'tour_done')
+    if u and not R[f'ok_{k}_texto_del_atajo']:
+        R[f'info_{k}_ultimo'] = u
+
+
+def de(n, m, lang='es'):
+    return f'{n} de {m}' if lang == 'es' else f'{n} of {m}'
