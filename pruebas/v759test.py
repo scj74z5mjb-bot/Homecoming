@@ -989,7 +989,7 @@ async def p6_01(E, o):
         o.tiene(f'{lang}: Hoy pide lo que falta', foco, '5,000')
         o.no_tiene(f'{lang}: Hoy no da el mes por pagado', foco, hecho)
         await P.ir('savings')
-        o.eq(f'{lang}: Tu plata sin ✓ mientras falta', await P.ev("()=>{const b=[...document.querySelectorAll('#payOrder .row-btn')].find(x=>/Tus deudas|Your debts/.test(x.innerText));return b?b.classList.contains('ok'):null}"), False)
+        o.eq(f'{lang}: Tu plata sin ✓ mientras falta (v7.70.2 · 6t.1: dos filas, la pagada con ✓ y la que falta sin ✓)', await P.ev("()=>[...document.querySelectorAll('#payOrder .row-btn')].filter(x=>/Tus deudas|Your debts/.test(x.innerText)).map(b=>b.classList.contains('ok'))"), [True, False])
         await P.ir('today')
         if await P.pg.locator('#view .focus-card [data-action=pay]').count():
             await P.pg.click('#view .focus-card [data-action=pay]'); await P.esperar(550)
@@ -999,7 +999,7 @@ async def p6_01(E, o):
             o.tiene(f'{lang}: al completar, Hoy dice pagado', foco, hecho)
             o.tiene(f'{lang}: y suma lo pagado', foco, '15,000')
             await P.ir('savings')
-            o.eq(f'{lang}: Tu plata con ✓ al completar', await P.ev("()=>{const b=[...document.querySelectorAll('#payOrder .row-btn')].find(x=>/Tus deudas|Your debts/.test(x.innerText));return b?b.classList.contains('ok'):null}"), True)
+            o.eq(f'{lang}: Tu plata con ✓ al completar (una sola fila)', await P.ev("()=>[...document.querySelectorAll('#payOrder .row-btn')].filter(x=>/Tus deudas|Your debts/.test(x.innerText)).map(b=>b.classList.contains('ok'))"), [True])
         else:
             o.si(f'{lang}: Hoy trae el botón «Ya pagué» para lo que falta', False)
         await P.cerrar()
