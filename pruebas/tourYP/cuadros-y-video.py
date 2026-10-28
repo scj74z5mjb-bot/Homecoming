@@ -68,8 +68,9 @@ async def preparar(b, W, H, lang, tema, video=None):
     await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [T.KEY_POR_DEFECTO, json.dumps(est)])
     await pg.goto(T.APP)
     await pg.wait_for_selector('.tabs [data-tab=debts]', state='visible')
-    # los datos de ejemplo de la app de verdad (Ajustes › Más › Datos de ejemplo, «base»: sample()), como en tourtest; recorrido de Hoy visto, consejos de Deudas no
-    await pg.evaluate("()=>{loadDemo('base');S.toured=true;S.tips={today:true};delete S.tourStep;save();tab='today';render()}")
+    # los datos de ejemplo de la app de verdad (Ajustes › Más › Datos de ejemplo, «base»: sample()), como en tourtest (logros ya ganados: sin el aviso «Logro nuevo»); recorrido de Hoy visto, consejos de Deudas no
+    await pg.evaluate("()=>{loadDemo('base');S.toured=true;S.tips={today:true};S.earned=achievements().filter(a=>a.ok).map(a=>a.id);delete S.tourStep;save()}")
+    await pg.reload()   # se carga de nuevo con los logros ya guardados: sin el aviso «Logro nuevo» de la primera carga
     await pg.wait_for_selector('.tabs [data-tab=debts]', state='visible')
     return ctx, pg, errs
 
