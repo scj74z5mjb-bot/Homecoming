@@ -58,7 +58,8 @@ ENTERO, MEDIAS = 100000, 1000
 
 # Dos casos que no se pueden calcular con pagos «enteros» de 100,000: lo esperado sale de 6n.4 c («Pagadas 3 de 3» sin ✓) y de 6n.4 a («sin pagos del
 # mes en la lista, "Al mes, en total"»), no de las cuentas de abajo. Cada uno trae también su control, hecho con el estado crudo.
-ESPECIAL = {'un_centimo': ('total', None, None)}   # v7.70.2 · X29 ya no es especial: con 6t.1 da 'dos' (lo calcula el modelo)
+ESPECIAL = {'un_centimo': ('total', None, None),   # v7.70.2 · X29 ya no es especial: con 6t.1 da 'dos' (lo calcula el modelo)
+            'visa_en_0_pagada_corta': ('done', 3, 3)}   # v7.70.3 · 6t.7: X29 vuelve a ser especial: el modelo no sabe la parte de cada deuda; con D' = 99,967 las tres pagadas dan «Pagadas este mes ✓»
 
 
 def modelo_deudas(est, nombre=None):
@@ -189,9 +190,15 @@ async def caso(nueva):
                     R[f'ok_control_{k}_tres_filas_todas_pagadas'] = (d['info_filas_de_monthPayments'], d['info_filas_pagadas']) == (3, 3)
                     R[f'ok_control_{k}_lo_pagado_menos_que_el_pago_al_mes'] = pagado == 99967 and pagado < e['budget']
                     R[f'ok_control_{k}_una_deuda_en_0_con_pago'] = [dd['id'] for dd in e['debts'] if dd['balance'] <= .005] == ['c']
-                    # v7.70.2 · 6t.1: antes «Pagadas 3 de 3» sin ✓ (6n.4 c); ahora dos filas, «Pagado ✓» −99,967 y «Por pagar» −33, y nunca «Pagadas este mes ✓»
-                    R[f'ok_{k}_X29_dos_filas_99967_y_33'] = [(x['chica'], x['ok'], x['monto']) for x in d['deudas_todas']] == [(pagado_t, True, '−' + money(99967)), (X['to_pay'], False, '−' + money(33))]
-                    R[f'ok_{k}_X29_sin_pagadas_este_mes'] = all(done not in (x['chica'] or '') for x in d['deudas_todas'])
+                    # v7.70.2 · 6t.1: antes «Pagadas 3 de 3» sin ✓ (6n.4 c), en la v7.70.2 dos filas «Pagado ✓» −99,967 y «Por pagar» −33.
+                    # v7.70.3 · 6t.7 (4A, Wilmer 28 oct 15:03:51Z): Visa terminó con ₡1,000 de su parte (saldo 1,000 + el interés del mes a su tasa); lo que no
+                    # se pagó vuelve a lo que te queda y la parte de deudas es D' = D − resto: una sola fila «Pagadas este mes ✓» con −D', sin «Por pagar».
+                    visa = next(dd for dd in caso_est('sin_pagos')['debts'] if dd['id'] == 'c')
+                    resto = round(1000 + 1000 * visa['apr'] / 1200) - 1000   # la parte de Visa (saldo de inicio ₡1,000 más su interés) menos lo pagado
+                    R[f'info_{k}_X29_resto'] = resto
+                    R[f'ok_control_{k}_X29_resto_33'] = resto == 33
+                    R[f'ok_{k}_X29_una_fila_pagadas_este_mes'] = [(x['chica'], x['ok'], x['monto']) for x in d['deudas_todas']] == [(done, True, '−' + money(e['budget'] - resto))]
+                    R[f'ok_{k}_X29_sin_por_pagar'] = all(X['to_pay'] not in (x['chica'] or '') for x in d['deudas_todas'])
                 if nombre == 'un_centimo':
                     # deudas con saldo y ninguna fila en la lista del mes
                     R[f'ok_control_{k}_hay_una_deuda_con_saldo'] = [dd['balance'] for dd in e['debts']] == [0.01] and e['budget'] > 0
@@ -207,7 +214,7 @@ async def caso(nueva):
                         R[f'ok_{k}_deudas_una_fila'] = len(d['deudas_todas']) == 1
                     if not any(dd['balance'] > .005 for dd in e['debts']):
                         R[f'ok_{k}_sin_saldo_ni_por_pagar_ni_n_de_m'] = X['to_pay'] not in (fila['chica'] or '') and not re.search(NM_RE[lang], fila['chica'] or '')
-                    if any(dd['balance'] > .005 for dd in e['debts']) and est_d != 'dos':
+                    if any(dd['balance'] > .005 for dd in e['debts']) and est_d != 'dos' and nombre != 'visa_en_0_pagada_corta':   # v7.70.3 · 6t.7: en X29 el monto es D' (su clave X29_una_fila_pagadas_este_mes)
                         R[f'ok_{k}_deudas_monto_igual'] = fila['monto'] == '−' + money(e['budget'])
                     if W == 320:
                         R[f'ok_{k}_deudas_linea_chica_dentro'] = bool(fila['chica_dentro'])
