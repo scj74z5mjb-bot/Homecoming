@@ -6,7 +6,8 @@
   pasa a Tarjeta B. Partes: A 30,000, B 45,000, C 25,000 (control: la app da esas mismas).
   a) «Anotar el pago» de Tarjeta B por ₡20,000 → en vez de cerrar, la hoja pregunta: «¿Pagaste todo lo de Tarjeta B este mes?», cajitas
      «Según tu plan» ₡45,000 y «Pagaste» ₡20,000 (y el formulario ya no se ve), botones «Sí, era todo» y «No, me falta pagar», y «Si era todo, tenés ₡25,000 más para
-     gastar este mes.»; todavía no se guardó nada. «Sí, era todo» → el pago se guarda como se escribió, con all: 1; D' = 75,000: «Tus deudas»
+     gastar este mes.»; todavía no se guardó nada. «Sí, era todo» → la hoja se cierra (no vuelve a «Pagos de este mes») y sale el aviso de las
+     horas, como hoy al guardar un pago (spec 0eb7d84; lo mismo con «No» en b, c2 y g); el pago se guarda como se escribió, con all: 1; D' = 75,000: «Tus deudas»
      «Pagado ✓» −₡20,000 y «Por pagar» −₡55,000; lo que te queda sube ₡25,000 (₡387,500) en «Tu mes», arriba y Hoy               (falla)
   f) sigue de a: «Deshacer el último pago» (Progreso) → el pago y la marca se van; vuelve D (una fila −₡100,000; ₡362,500)
      (falla porque en a no hubo marca; lo de después de Deshacer ya da con la v7.70.1)
@@ -25,7 +26,7 @@ El inglés de la pregunta se escribe al construir (6t.4): no se prueba. Los pago
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7702 import (base, deuda, modelo_mes, leer_todo, textos, revisar_mes, fecha, solo_este, RELOJ, ir, hoja_abierta, cerrar_hoja,  # noqa: E402
-                    guardado_todo_js, esperar)
+                    guardado_todo_js, esperar, tx_app)
 
 HOY = fecha(RELOJ)
 PARTES = {'x': 30000, 'y': 45000, 'z': 25000}
@@ -94,11 +95,24 @@ def es_pregunta(q, nombre):
     return bool(q) and 'error' not in q and f'¿Pagaste todo lo de {nombre} este mes?' in q['texto']
 
 
+async def despues(R, k, pg):
+    """6t.4, después de «Sí» o «No» (spec 0eb7d84): como al guardar un pago hoy, la hoja se cierra (no vuelve a «Pagos de este mes») y sale el
+    aviso de las horas («Pago anotado. …», pay_toast)."""
+    abierta = await hoja_abierta(pg)
+    aviso = await pg.evaluate("()=>{const e=document.getElementById('toast');return e?String(e.textContent).replace(/\\s+/g,' ').trim():null}")
+    pre = ((await tx_app(pg, 'pay_toast', hours='§')) or '§').split('§')[0].strip()
+    titulo = await pg.evaluate("()=>{const h=document.querySelector('#sheet.open h3, #sheet.open h2');return h?h.textContent.trim():null}") if abierta else None
+    R[f'info_{k}_despues'] = {'hoja_abierta': abierta, 'titulo_de_la_hoja': titulo, 'aviso': aviso, 'aviso_empieza': pre}
+    R[f'ok_{k}_hoja_se_cierra'] = not abierta
+    R[f'ok_{k}_aviso_de_las_horas'] = bool(aviso) and bool(pre) and aviso.startswith(pre)
+
+
 async def tocar_boton(pg, texto):
     ok = await pg.evaluate("""(T)=>{const N=s=>String(s||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim();const sh=document.getElementById('sheet');if(!sh)return false;
       const c=[...sh.querySelectorAll('button,[role=button]')].filter(b=>N(b.textContent).includes(T)&&b.getBoundingClientRect().width>0);
       const m=c.filter(b=>!c.some(o=>o!==b&&b.contains(o)));if(!m.length)return false;m[0].setAttribute('data-v7702','1');return true}""", texto)
     if ok:
+        await pg.evaluate("()=>{const e=document.getElementById('toast');if(e)e.textContent=''}")
         await pg.click('[data-v7702="1"]')
         await pg.evaluate("()=>document.querySelectorAll('[data-v7702]').forEach(e=>e.removeAttribute('data-v7702'))")
         await esperar(pg, 900)
@@ -162,7 +176,7 @@ async def caso(nueva):
     R['info_a_antes_de_tocar'] = pagos_de(g)
     R['ok_a_nada_guardado_antes_de_tocar'] = es_pregunta(q, 'Tarjeta B') and pagos_de(g) == [] and next(d for d in g['debts'] if d['id'] == 'y')['balance'] == 200000
     R['ok_a_toca_si'] = es_pregunta(q, 'Tarjeta B') and await tocar_boton(pg, 'Sí, era todo')
-    R['ok_a_sin_pregunta_despues'] = sin_pregunta(await pg.evaluate(PAGASTE_JS) or {'texto': '', 'botones': [], 'form': False})
+    await despues(R, 'a_si', pg)
     g = await guardado(pg)
     R['info_a_guardado'] = pagos_de(g)
     R['ok_a_guardado_con_marca'] = pagos_de(g) == [{'debt': 'y', 'date': '2026-10-28', 'total': 20000, 'extra': None, 'all': 1}]
@@ -193,6 +207,7 @@ async def caso(nueva):
     q = await pagar(pg, 'y', 20000)
     revisar_pregunta(R, 'b', q, 'Tarjeta B', '₡45,000', '₡20,000', '₡25,000')
     R['ok_b_toca_no'] = es_pregunta(q, 'Tarjeta B') and await tocar_boton(pg, 'No, me falta pagar')
+    await despues(R, 'b_no', pg)
     g = await guardado(pg)
     R['info_b_guardado'] = pagos_de(g)
     R['ok_b_guardado_sin_marca'] = pagos_de(g) == [{'debt': 'y', 'date': '2026-10-28', 'total': 20000, 'extra': None, 'all': None}]
@@ -207,7 +222,8 @@ async def caso(nueva):
         q = await pagar(pg, 'y', monto)
         if sale:
             revisar_pregunta(R, k, q, 'Tarjeta B', '₡45,000', '₡10,000', resto)
-            await tocar_boton(pg, 'No, me falta pagar')
+            R[f'ok_{k}_toca_no'] = await tocar_boton(pg, 'No, me falta pagar')
+            await despues(R, k, pg)
         else:
             R[f'info_{k}_hoja'] = q
             R[f'ok_{k}_sin_pregunta'] = sin_pregunta(q)
@@ -279,6 +295,7 @@ async def caso(nueva):
         R[f'ok_g_{k}_pregunta_sale'] = es_pregunta(q, 'Tarjeta T')
         R[f'ok_g_{k}_linea'] = bool(q) and 'Si era todo, tenés ₡50,000 más para gastar este mes.' in (q.get('texto') or '')
         R[f'ok_g_{k}_toca'] = es_pregunta(q, 'Tarjeta T') and await tocar_boton(pg, boton)
+        await despues(R, f'g_{k}', pg)
         n[k] = await terminas(pg)
         R[f'errores_g_{k}'] = errs
         await ctx.close()
