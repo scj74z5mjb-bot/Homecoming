@@ -3532,7 +3532,7 @@ Idea de Wilmer (06:47:31Z): «preguntarle a la gente si pagaron todo y de ahí p
 
 **Qué se ve.** Título «¿Pagaste todo lo de {nombre} este mes?»; dos cajitas «Tu plan le toca · {parte} · este mes» y «Anotaste · {lo pagado este mes con este pago}»; la línea «Faltan {resto} para lo de este mes.»; dos botones y una línea chica.
 
-**Después de «Sí» o «No»** (aclaración de quien construye, 28 oct): pasa lo mismo que hoy al guardar un pago: la hoja se cierra, la pantalla se pone al día y sale el aviso de las horas. No vuelve a «Pagos de este mes».
+**Después de «Sí» o «No»** (aclaración de quien construye, 28 oct; corregida a las 08:50Z): pasa lo mismo que hoy al guardar un pago (v7.70.1, `payCommit` con `closeSheet()`): la hoja de la pregunta se cierra, la pantalla se pone al día y sale el aviso de las horas. Si «Ya pagué» se abrió desde otra hoja (por ejemplo «Pagos de este mes»), se vuelve a esa hoja, ya al día, como dice la regla de 6e8 («una hoja abierta desde otra vuelve a ella»); si se abrió desde una tarjeta, no queda ninguna hoja abierta. La primera versión de esta nota decía «No vuelve a «Pagos de este mes»»: estaba mal, no era lo que la app hace hoy.
 
 | | A · «Me equivoqué al anotar» | B · «El banco me cobró menos» (recomendada) |
 |---|---|---|
