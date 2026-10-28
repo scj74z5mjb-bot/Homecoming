@@ -174,6 +174,7 @@ async def main(R):
         await A.fill('#pTotal','100000'); await A.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await A.fill('#pInt','12345,67')
         if ins and await A.is_visible('#pIns'): await A.fill('#pIns',ins)
         await A.click('[data-action=pay-confirm]'); await w(A,700)
+        if await A.locator('[data-action=pay-all][data-v="0"]').count(): await A.click('[data-action=pay-all][data-v="0"]'); await w(A,700)  # v7.70.2 · spec 6t.4 B: el pago a medias pregunta «¿Pagaste todo?»; «No, me falta pagar» es lo de antes
       await A.evaluate("closeSheet(true);shExtra()"); await w(A); await A.fill('#xAmt','25000'); await A.click('[data-action=extra-confirm]'); await w(A,700)
       bu['pagos_y_extra']=await A.evaluate(ok)
       for k,v in (('add','80000'),('use','15000')):
