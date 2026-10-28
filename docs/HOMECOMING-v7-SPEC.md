@@ -3585,6 +3585,17 @@ Wilmer, hilo de App, 28 oct 15:03:51Z (la misma respuesta, «4A»). La página d
 - **Pruebas viejas que se ponen al día (v7.70.3, 28 oct):** esperaban la cuenta de antes con una deuda que terminó con menos que su parte. `rtest` r20: la Tarjeta (36 %, saldo de inicio ₡50,000, parte ₡51,500) pagó ₡50,000; ahora «Por pagar» ₡468,500 y lo que te queda ₡42,792 (antes ₡470,000 y ₡41,292). `v7702` t02 g: la Tarjeta (parte ₡15,450) pagó ₡15,000; «Por pagar» ₡84,550 (antes ₡85,000). Las cachés: `v760b` t3-01, `v760test` s-01 y `v764` q24 esperan `homecoming-v7.70.3`. Cada una falla con la v7.70.2.
 - **Aparte, para después (no es 6t.7):** el último mes del plan, cuando las partes suman menos que el pago al mes, «Tus deudas» no llega al ✓ (R6 a). Revisión sugiere «la parte de deudas es la suma de "Pagos de este mes"». Se lleva a Wilmer en otra tanda.
 
+### 6t.8 · Cerrar «¿Pagaste todo?» sin elegir guarda «No, me falta pagar» (v7.70.4) · DECIDIDO A
+Wilmer, project chat, 28 oct 20:19:01Z: «ok toma la recomendada entonces», a la pregunta de la coordinadora de las 20:18:46Z: «Si alguien abre «¿Pagaste todo?» y la cierra tocando afuera, sin elegir nada, ¿qué hace la app? A (recomendada): guarda el pago como «No, me falta pagar». Lo que anotó no se pierde. B: no guarda nada, como hoy». Lo halló el revisor de la subida de la v7.70.2 (punto 7).
+
+1. **Hoy (v7.70.2 y v7.70.3):** si la persona cierra la hoja de la pregunta (6t.4) sin tocar «Sí, era todo» ni «No, me falta pagar», el pago que escribió en «Ya pagué» no se guarda, no sale ningún aviso y lo que escribió se pierde. Si «Ya pagué» se abrió desde Hoy, no queda ninguna hoja; si se abrió desde «Pagos de este mes», se vuelve a esa hoja (corregido el 28 oct con lo que midió la prueba independiente: antes decía «vuelve a la hoja de «Ya pagué» con lo que había escrito», y no es así).
+2. **Con A:** cerrar la pregunta de cualquier forma que use la persona (tocar afuera, arrastrar la hoja hacia abajo, el gesto o el botón de atrás, la tecla Esc) es lo mismo que tocar «No, me falta pagar»: el pago se guarda como lo escribió, sin la marca `all`, queda pendiente lo que falta, y pasa todo lo de «Después de «Sí» o «No»» (6t.4): las hojas se cierran igual, la pantalla se pone al día, sale el mismo aviso de las horas, y «Deshacer el último pago» de Progreso lo quita igual (el aviso no trae botón de Deshacer).
+3. **Una sola vez:** el pago se guarda una vez aunque la persona haga dos cosas seguidas (por ejemplo tocar afuera y después atrás, o tocar «No» mientras la hoja baja).
+4. **Sin cambio:** tocar «Sí» o «No» hace lo mismo que en la v7.70.3. Si la deuda ya no está (la quitaron en otro teléfono mientras la pregunta estaba abierta), no se guarda nada, como hoy con «Sí» o «No».
+5. **Lo que no cubre:** si la app se cierra o la página se recarga con la pregunta abierta, el pago no se guarda (la pregunta no se guarda en el teléfono). Es igual que hoy al recargar con «Ya pagué» abierto.
+6. **Sin texto nuevo.** No cambia la matemática: es la misma rama que «No» (6t.4). No va a Revisión.
+7. **Pruebas:** una prueba independiente (escrita desde este texto por quien no construye) que falla con la v7.70.3: tocar afuera, arrastrar, atrás y Esc guardan un pago (el mismo que con «No»: monto, sin `all`, aviso, Deshacer lo quita); dos cierres seguidos guardan uno; «Sí» y «No» como antes; deuda quitada no guarda.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
