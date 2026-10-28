@@ -4,7 +4,7 @@ La escribió alguien que no construye (regla 12, 6t.3), solo desde el texto de 6
 Al día con el spec 2964002: Revisión 1 (P del mes de calendario F2, menos de 0,5 F3, ₡0 en la hoja del gasto F6, la pareja con round(a)
 primero, m3 y m4, la quincena del PRO), la gracia de 6t.2 b con la opción A (la app pregunta; el dato y.next) y la pregunta «¿Pagaste todo?» de
 6t.4 B con la cuenta de 6t.5 (D', el mínimo con el saldo de inicio de mes, la fecha de este mes, los validadores, «Terminás»).
-Con la v7.70.1 (275803e) fallan los 12 casos; lo que pasa en cada uno (lo que 6t deja como hoy) está en v7702/LEEME.md.
+Con la v7.70.1 (275803e) fallan los 13 casos; lo que pasa en cada uno (lo que 6t deja como hoy) está en v7702/LEEME.md.
 
   t01-ahorro   6t.1       «Ahorro de emergencia» con fm = 0, A = 0, a medias (dos filas), el día de pago, justo, de más; con el PRO, una barra
   t02-deudas   6t.1       «Tus deudas» sin pagar, una pagada de varias, un pago parcial, las dos con un «extra», todas pagadas, P ≥ D, una en ₡0,
@@ -23,6 +23,8 @@ Con la v7.70.1 (275803e) fallan los 12 casos; lo que pasa en cada uno (lo que 6t
                           la deuda por terminar, el mes pasado, «Me cayó plata extra», Deshacer y «Terminás»
   t12-marca    6t.5       D' con la marca en los datos: una, dos en el mes, dos marcadas, el resto después, de más, deuda quitada, mes pasado,
                           todas pagadas, el PRO (barra y quincena), el mes siguiente, los validadores
+  t13-hojas    6t.2 b, 6t.4 las dos hojas nuevas a 320 (y 390) en español e inglés, de día y de noche: dentro, sin cortar, cajitas y botones que
+                          calzan, los textos del idioma de la página
 
 Uso (desde pruebas/):
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome python v7702test.py [carpeta-de-la-app]      (o APP=carpeta)
@@ -35,7 +37,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v7702'))
 from _v7702 import correr_casos  # noqa: E402
 
-NOMBRES = ['t01-ahorro', 't02-deudas', 't03-anio', 't04-reloj', 't05-suma', 't06-anchos', 't07-mes', 't08-bordes', 't09-quincena', 't10-gracia', 't11-pagaste-todo', 't12-marca']
+NOMBRES = ['t01-ahorro', 't02-deudas', 't03-anio', 't04-reloj', 't05-suma', 't06-anchos', 't07-mes', 't08-bordes', 't09-quincena', 't10-gracia', 't11-pagaste-todo', 't12-marca', 't13-hojas']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v7702', n + '.py'))]
 
 if __name__ == '__main__':

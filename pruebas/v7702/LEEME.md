@@ -22,6 +22,7 @@ Datos de base: salario ₡900,000, lo básico ₡400,000, pago al mes ₡100,000
 | t10-gracia | 6t.2 b (A), 6t.5 punto 5 | Riteve de setiembre (₡14,500 → ₡1,208): «Ya lo pagué» el 28 oct pregunta «¿De cuál setiembre es este pago?» con «✓ El que pasó · Set. 2026 · Seguís apartando» (marcada), «El próximo · Set. 2027 · Dejás de apartar» y «Guardar», sin guardar nada antes; «El que pasó» guarda paid sin next y sigue restando ₡1,208 («Pagado ✓» con «₡1,208 al mes», la hoja ₡1,208); «El próximo» guarda next = 1 y resta ₡0; «Todavía no lo pagué» borra paid y next; la gracia el 30 nov (sigue «Pagado ✓») y el 1 dic (ya no); con next = 1 el 1 dic y el 30 set 2027, ₡0; Regalos el 1 ene 2027 («Dic. 2026», «Dic. 2027»); fuera de la gracia (15 ene) no pregunta y borra un next viejo; en su mes (20 set) no pregunta y resta ₡0; después del cobro (spec 0eb7d84): Riteve con «El próximo» el 1 oct, 30 nov y 1 dic 2027 y Regalos pagado el 28 oct el 1 ene y 1 mar 2027; en cada reloj, el botón de la hoja («Todavía no lo pagué» o «Ya lo pagué») | c pasa (la v7.70.1 nunca deja de restar; la tumba un 6t.2 sin gracia); a, b, d, e, f, g, h, i, j, l fallan |
 | t11-pagaste-todo | 6t.4 B, 6t.5 puntos 1–4, 7, 8 | con la hoja de «Ya pagué» de verdad (Hoy → «Pagos de este mes» → la deuda → «Ya pagué»), deudas al 0 %: Tarjeta B ₡20,000 de su parte de ₡45,000 → «¿Pagaste todo lo de Tarjeta B este mes?», «Según tu plan» ₡45,000, «Pagaste» ₡20,000, «Sí, era todo», «No, me falta pagar», «Si era todo, tenés ₡25,000 más para gastar este mes.», sin el formulario y sin nada guardado; después de «Sí» y «No» sale el aviso de las horas y se vuelve a «Pagos de este mes», al día (desde la tarjeta de Hoy, sin hoja); «Sí» guarda el pago como se escribió con all: 1 y D' = 75,000 («Pagado ✓» −₡20,000, «Por pagar» −₡55,000, ₡387,500 en Tu mes, arriba y Hoy); Deshacer quita pago y marca; «No» guarda sin marca; ₡5,000 (menos del mínimo) no pregunta y ₡10,000 (el mínimo) sí; la deuda por terminar (₡20,000, mín. ₡20,000, paga ₡15,000) no pregunta; con fecha del mes pasado no pregunta; «Me cayó plata extra» no pregunta; «Terminás» sube un mes con «Sí» (10 → 11 en la maqueta) | e, h pasan (como hoy); a, b, c (las dos filas de 6t.1), c2, d (las dos filas), f, g fallan |
 | t12-marca | 6t.5 puntos 1, 2, 6, 8 | la marca all: 1 puesta en los datos: una (D' 75,000); dos pagos en el mes con la marca en el segundo; dos deudas marcadas (D' 55,000: −₡30,000 / −₡25,000); el resto pagado después (D' = D); pagado de más después de la marca (máx(0, …): D' = D); la deuda marcada y quitada (no resta); la marca del mes pasado (no vale); todas las filas pagadas con la marca («Pagadas este mes ✓» −₡75,000); con el PRO la barra de deudas 26.7 % y 100 % (lo pagado ÷ D') y la quincena (₡211,250 y ₡176,250, dB = D' − dA); el mes siguiente vuelve D; okShared y okFile aceptan next 1 y all 1 y rechazan 2, «1» y true | f, h pasan (como hoy); a, b, c, d, e, k (las dos filas de 6t.1), g, i, j fallan |
+| t13-hojas | 6t.2 b, 6t.4 (revisor F6) | las dos hojas nuevas a 320 × ES/EN × día/noche y a 390 en inglés de noche: nada se sale a lo ancho ni la página se corre, ningún texto cortado (fuera de su caja o escondido por overflow), las dos cajitas (`.yv-which`; las `.cajita` de «¿Pagaste todo?») y los dos botones de `.pa-btns` calzan (en columna: mismo borde y ancho; en fila: mismo arriba y alto), y cada frase (yv_which_*, save, pa_*) sale en el idioma de la página, distinta de la del otro idioma y sin la del otro | falla (no hay preguntas) |
 
 Claves: `ok_*` deben ser verdaderas; `ok_control_*` muestran que el caso llega a donde mide; `info_*` solo se leen; `errores*` vacíos.
 En cada estado, `revisar_mes` pone: `ok_*_filas_como_6t` (título, línea chica, monto y ok de cada fila, en orden), `ok_*_filas_suman_lo_que_te_queda`
@@ -85,8 +86,9 @@ Las dudas 1 a 4 de la primera versión (el recibo, fm = 0 con algo apartado, el 
    los ejemplos del spec: Regalos pagado el 28 oct 2026, el 1 ene 2027 («Pagado ✓») y el 1 mar 2027 (ya no); Riteve con «El próximo», el 1 oct
    y el 30 nov 2027 («Pagado ✓») y el 1 dic 2027 (vuelve a «Ya lo pagué»). En cada reloj de t10 la hoja ofrece «Todavía no lo pagué» mientras
    dice «Pagado ✓» y «Ya lo pagué» cuando no.
-7. **El inglés de las dos preguntas no está escrito** (6t.2 b y 6t.4 lo dejan para después): t10 y t11 solo miran el español. Cuando esté, hay que
-   agregar el caso en inglés y la paridad del diccionario la ve invariantes.py.
+7. **El inglés de las dos preguntas** ya lo escribió quien construye (claves yv_which_* y pa_*). t10 y t11 siguen en español (con los textos
+   aprobados del spec); t13 mira que en inglés salgan las frases inglesas del diccionario y no las españolas, no si están bien escritas (eso lo
+   revisa una persona antes de la beta, 6t.4).
 8. **«Ya anotaste el de {mes corto} {año} el {fecha}.»** espera el sí de Wilmer (6t.2 b): no se prueba. Tampoco qué dice la hoja del gasto en la
    gracia, además de «Apartá al mes» (que se lee como ₡1,208, porque la cuenta lo sigue restando).
 9. **«Pagaste · {lo pagado este mes}»** se lee como lo pagado este mes contando el pago que se está anotando (como decía la propuesta, «con este
@@ -98,7 +100,11 @@ Las dudas 1 a 4 de la primera versión (el recibo, fm = 0 con algo apartado, el 
    t11 lo pide así: en a, b y c2 (abiertos desde «Pagos de este mes») `ok_*_vuelve_a_pagos_de_este_mes` (la hoja abierta con el mismo título
    de antes y la fila de la deuda), `ok_*_sin_pregunta_ni_formulario` y `ok_*_pagos_al_dia` (la fila de la deuda cambió: con «No» dice «Faltan
    {resto}», con «Sí» ya no dice «Faltan»); en g (abierto desde la tarjeta de Hoy) `ok_g_*_ninguna_hoja_abierta`; en todos
-   `ok_*_aviso_de_las_horas` (empieza con lo de antes de {hours} en `pay_toast`; la prueba vacía #toast antes de tocar).
+   `ok_*_aviso_de_las_horas` (empieza con lo de antes de {hours} en `pay_toast`; la prueba vacía #toast antes de tocar). Además (revisor F1), en
+   a, b y c2 UN toque al fondo cierra «Pagos de este mes» y no cambia lo guardado (`ok_*_un_toque_cierra`, `ok_*_un_toque_no_cambia_lo_guardado`).
+   Lo mismo en t10 a y b después de «Guardar»: se ve la hoja del gasto al día («Pagado ✓»), y UN toque no deja hoja, no trae la pregunta y no
+   cambia paid ni next (`ok_{a,b}_tras_guardar_*`, `ok_{a,b}_un_toque_*`). `cerrar_hoja` toca el fondo hasta cuatro veces y por eso no veía una
+   hoja de más en la pila: estos toques usan `un_toque_al_fondo`, que toca una sola vez.
 11. **«Terminás» y el interruptor.** La prueba lee `MARCA_MUEVE_PLAN` como variable global: si vale false espera n(Sí) = n(No); si es true o no
    existe (o vive dentro de una función), espera n(Sí) = n(No) + 1, que es lo que se construye según 6t.5 punto 7. El número exacto no se espera:
    solo la diferencia, que sale de la regla (950,000 en vez de 900,000 a ₡100,000 al mes).
@@ -108,7 +114,7 @@ Las dudas 1 a 4 de la primera versión (el recibo, fm = 0 con algo apartado, el 
 
 ## Cómo se probó la prueba
 
-- Con la v7.70.1 (275803e): ver la tabla; los 12 casos fallan, con la letra del contenedor y con la angosta, con los mismos subcasos. Ningún
+- Con la v7.70.1 (275803e): ver la tabla; los 13 casos fallan, con la letra del contenedor y con la angosta, con los mismos subcasos. Ningún
   `ok_control_*` falla y no hay errores de consola. Lo que pasa con la v7.70.1 es lo que 6t deja como hoy.
 - Con una maqueta de 6t hecha por quien escribió la prueba (un guion puesto con `V7702_INIT=archivo.js`, fuera del repo; no es la construcción)
   pasan los 12, con las dos letras. La maqueta hace la regla de 6t.5 punto 5, las dos preguntas en la hoja, la marca en `monthPayments`, D' en
@@ -129,8 +135,15 @@ Las dudas 1 a 4 de la primera versión (el recibo, fm = 0 con algo apartado, el 
     aviso de las horas: `ok_*_aviso_de_las_horas` en a, b, c2, g; «Sí» que anota la parte (la A): t11 a, f, g; «Sí» sin marca: t11 a, f, g; «Terminás» que no se mueve: t11 g; sin D':
     t11 a, g, t12 a, b, c, g, i; la marca de cualquier mes: t12 f, h; la deuda quitada que resta: t12 e; sin máx(0, …): t12 k; `debtsDone` con D:
     t12 g; sin validadores: t12 j.
-- Tiempos (este contenedor, cuatro núcleos y tres corridas a la vez): unos 6 min 30 s la corrida entera, con cualquiera de las dos letras (t06,
-  63 s; t10, 78 s; t11, 55 s; t12, 31 s; los otros, 8 a 33 s).
+- Revisor F1 y F6 (con la construcción, no con la maqueta): con `app/index.html` de 6dab6eb (que abría la hoja del gasto encima de la pregunta)
+  fallan `ok_a_un_toque_no_trae_la_pregunta`, `ok_a_un_toque_cierra`, `ok_b_un_toque_no_trae_la_pregunta` y `ok_b_un_toque_cierra` (el toque deja
+  «¿De cuál setiembre es este pago?»); con 5a593c1 pasan. En t11, el mutante de la maqueta que vuelve al formulario tumba
+  `ok_{a_si,b_no,c2_justo_el_minimo}_un_toque_cierra`. t13 con guiones puestos encima de 5a593c1: un ancho mínimo de 340 px en la primera cajita y
+  el primer botón tumba `*_dentro` y `*_calzan`; correr la segunda 12 px, `*_calzan`; recortar `.sub` y los botones a 70 px con overflow,
+  `*_sin_cortar`; poner en I18N.en el español de pa_yes y yv_which_prev, `*_textos_del_idioma` (en inglés y en español: la misma frase en los dos).
+  t13 no se corre con la maqueta (la maqueta no tiene esas clases ni el inglés).
+- Tiempos (este contenedor, una corrida a la vez): unos 7 min la corrida entera, con cualquiera de las dos letras (t06, 60 s; t10, 74 s;
+  t11, 54 s; t13, 40 s; t12, 30 s; los otros, 8 a 30 s).
 
 ## Lo que esta prueba no ve
 
