@@ -33,3 +33,12 @@ Los nombres de las líneas de C («Ayuda a mamá», «Salidas en familia», «So
 - No comprobado en iPhone: capturas de Chromium a 440×956, DPR 3.
 - Las frases nuevas son propuestas: van al diccionario en español e inglés cuando se construya.
 - Los toques de las otras apps salen de sus páginas de ayuda, no de un teléfono.
+
+## B con colores (Wil eligió B a las 06:15Z y «Las dos» a las 06:16Z del 28 oct)
+- `opcion-B-colores.jpg`: B con un color por grupo y la hoja para elegirlo, de día y de noche, a 440.
+- La barra grande de arriba queda en el azul de la app. El azul no se ofrece para los grupos, para que ninguna barrita se confunda con ella.
+- Los colores son 5 de los 6 del anillo de «Debés en total» (naranja, verde, morado, dorado, rosado). **El spec dice que esos colores son solo para el anillo; usarlos acá necesita el sí de Wil y una nota en el spec.**
+- Si te pasás, la barrita queda llena en el color del grupo y dice «te pasaste» en negrita. Ya no cambia a albaricoque, porque el albaricoque se confunde con el naranja.
+- **Contraste de día:** el dorado sobre la cajita da 2,9:1, debajo del 3:1 que se pide para gráficos. Los números dicen lo mismo que la barrita, así que no se pierde información, pero un dorado más oscuro sería un color nuevo y necesita aprobación.
+- Las deudas con su color van en el carrusel de Deudas, que es de App. Aquí no hay maqueta de eso.
+- Pendiente: la hoja de colores no marca los que ya usa otro grupo. Medido solo a 440.

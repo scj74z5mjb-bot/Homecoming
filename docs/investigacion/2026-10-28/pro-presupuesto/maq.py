@@ -84,8 +84,34 @@ def C3():
   dd=''.join(f'<div class="mk-row"><div class="name">{a}<small>de Deudas</small></div><div class="amt">{m(p)}</div><span class="chev">›</span></div>' for a,p in DE)
   ah=''.join(f'<div class="mk-row"><div class="name">{a}<small>de Tu plata</small></div><div class="amt">{m(p)}</div><span class="chev">›</span></div>' for a,p in AH)
   return '<h1>Tu presupuesto</h1>'+grp(*CE[2])+grp(*CE[3])+f'<section class="card" style="padding-top:18px"><div class="mk-tot" style="padding-top:0"><span><i class="mk-dot" style="--c:var(--cta)"></i>Deudas</span><span>{m(520000)}<span class="mk-pct">{pct(520000)}</span></span></div>{dd}<p class="hint" style="margin-top:8px">Salen de tu plan. Se cambian en Deudas.</p></section><section class="card" style="padding-top:18px"><div class="mk-tot" style="padding-top:0"><span><i class="mk-dot" style="--c:var(--cta)"></i>Ahorro</span><span>{m(88708)}<span class="mk-pct">{pct(88708)}</span></span></div>{ah}</section>'
+
+# ---------- B con color por grupo (Wil 28 oct 06:16Z: «Las dos»; la barra grande de arriba queda azul) ----------
+KL=['#304DB5','#DC6E36','#0E9A7C','#9B4F96','#B98510','#C2578F']; KD=['#4F72E8','#D66A33','#16997B','#B25CA8','#BA870F','#C95C94']
+def KCSS(dark): return ':root{'+''.join(f'--k{i+1}:{c};' for i,c in enumerate(KD if dark else KL))+'}'
+GC=[(n,pl,sp,k) for (n,pl,sp,_),k in zip(G,['--k2','--k3','--k5','--k4','--k6'])]
+def B1c():
+  caj=''.join(f'<button class="cajita"><span class="eyebrow" style="min-height:2.7em"><i class="mk-dot" style="--c:var({c})"></i>{n}</span><span class="num">{("−"+m(sp-pl)) if sp>pl else m(pl-sp)}</span><span class="sub{" mk-over" if sp>pl else ""}">{"te pasaste" if sp>pl else "de "+m(pl)}</span>{bar(sp/pl*100,c)}<span class="chev" aria-hidden="true">›</span></button>' for n,pl,sp,c in GC)
+  caj+=f'<button class="cajita"><span class="eyebrow" style="min-height:2.7em">Lo básico al mes</span><span class="num">{m(PLAN)}</span><span class="sub">Cambiar montos y colores</span><span class="chev" aria-hidden="true">›</span></button>'
+  return f'''<h1>Tu plata</h1><p class="lead">Lo que te queda y tu ahorro.</p>
+<section class="card" id="mk"><div class="eyebrow">Lo básico este mes</div><div class="big">{m(PLAN-GAS)}</div><p class="money">te quedan de {m(PLAN)}</p>
+{bar(GAS/PLAN*100,'--cta')}<p class="hint">Lo que te queda en cada grupo. Tocá uno para anotar ahí.</p>
+<div class="cajitas papel" style="margin-top:12px">{caj}</div></section>'''
+def B2c():
+  n,pl,sp,c=GC[1]
+  rows=''.join(f'<div class="mk-row"><div class="name">{a}<small>{d}</small></div><div class="amt">{m(x)}</div></div>' for a,d,x in GAST[:2])
+  return f'<h3><i class="mk-dot" style="--c:var({c});width:14px;height:14px"></i>Comida</h3><p class="money" style="margin-top:-4px">Te quedan <b>{m(pl-sp)}</b> de {m(pl)}</p>{bar(sp/pl*100,c)}<label class="field" style="margin-top:16px"><span>¿Cuánto gastaste?</span><input value="12,450" inputmode="decimal"></label><div class="btnrow"><button class="btn wide">Anotar en Comida</button></div><div class="eyebrow" style="margin-top:16px">Lo último</div>{rows}<button class="door"><span>Ver los 14 gastos</span><span class="chev">›</span></button>'
+def B3c():
+  fs=''.join(f'<div style="display:flex;gap:10px;align-items:flex-end"><button aria-label="Color de {n}" style="flex:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--hair);background:var(--card);display:grid;place-items:center"><i style="display:block;width:22px;height:22px;border-radius:50%;background:var({c})"></i></button><label class="field" style="flex:1;margin:0"><span>{n}</span><input value="{pl:,}" inputmode="decimal"></label></div>' for n,pl,sp,c in GC)
+  return f'<h3>Cuánto va a cada grupo</h3><p class="body">Al mes. Tocá el color para cambiarlo.</p><div style="display:grid;gap:12px">{fs}</div><div class="mk-tot"><span>Lo básico al mes</span><span>{m(PLAN)}</span></div><div class="btnrow"><button class="btn wide">Guardar</button></div>'
+def B4c():
+  sel='--k3'
+  cs=''.join(f'<button aria-label="Color {i+1}" style="width:52px;height:52px;border-radius:50%;padding:0;border:{"3px solid var(--text)" if f"--k{i+1}"==sel else "1px solid var(--hair)"};background:var(--card);display:grid;place-items:center"><i style="display:block;width:36px;height:36px;border-radius:50%;background:var(--k{i+1})"></i></button>' for i in range(1,6))
+  n,pl,sp,c=GC[1]
+  prev=f'<div class="cajitas papel" style="grid-template-columns:1fr;margin-top:16px;background:transparent;padding:0"><div class="cajita" style="background:var(--ink);border-color:var(--hair)"><span class="eyebrow"><i class="mk-dot" style="--c:var({sel})"></i>{n}</span><span class="num">{m(pl-sp)}</span><span class="sub">de {m(pl)}</span>{bar(sp/pl*100,sel)}</div></div>'
+  return f'<h3>Color de Comida</h3><p class="body">Se ve en su cajita y en su barrita.</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px;justify-items:center">{cs}</div>{prev}<div class="btnrow"><button class="btn wide">Listo</button></div>'
 SCR=[('A1','view',A1,'#mk'),('A2','sheet',A2,None),('A3','sheet',A3,None),
      ('B1','view',B1,'#mk'),('B2','sheet',B2,None),('B3','sheet',B3,None),
+     ('D1','view',B1c,'#mk'),('D2','sheet',B2c,None),('D3','sheet',B3c,None),('D4','sheet',B4c,None),
      ('C1','view',C1,None),('C2','sheet',C2,None),('C3','view',C3,None)]
 async def main():
   only=sys.argv[1:] 
@@ -100,7 +126,7 @@ async def main():
         await pg.evaluate("S=sample();S.toured=true;S.tips={today:true,debts:true,savings:true,progress:true};S.pro={on:true,g:[],q:{on:false,a:0}};save();tab='savings';render()")
         await pg.wait_for_timeout(900)
         await pg.evaluate("()=>{try{endTour()}catch(e){}}")
-        await pg.add_style_tag(content=CSS+'#toast,.tour,.tour-hole,.tour-block{display:none!important}')
+        await pg.add_style_tag(content=KCSS(theme=='dark')+CSS+'#toast,.tour,.tour-hole,.tour-block{display:none!important}')
         html=fn()
         if kind=='view':
           await pg.evaluate("h=>{const v=document.getElementById('view');v.innerHTML=h;}",html)
@@ -110,6 +136,8 @@ async def main():
             await pg.evaluate("h=>{document.getElementById('view').innerHTML=h;window.scrollTo(0,0)}",C1())
           elif name.startswith('A'):
             await pg.evaluate("h=>{document.getElementById('view').innerHTML=h;window.scrollTo(0,0)}",A1())
+          elif name.startswith('D'):
+            await pg.evaluate("h=>{document.getElementById('view').innerHTML=h;window.scrollTo(0,0)}",B1c())
           else:
             await pg.evaluate("h=>{document.getElementById('view').innerHTML=h;window.scrollTo(0,0)}",B1())
           await pg.evaluate("h=>openSheet(h)",html)
