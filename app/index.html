@@ -612,6 +612,7 @@ body.compacta #view .card:not(.fila),body.compacta #view .focus-card,body.compac
    En 2 × 2; debajo de 360 px, en columna. Blancas (--card) en las pestañas. La flechita queda a 23 px del borde de afuera de la cajita: en la columna de la derecha termina en ancho − 43, como las demás (6m.9) */
 .cajitas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .cajitas.uno{grid-template-columns:minmax(0,1fr)}
+.pa-btns{flex-direction:column;gap:10px} /* v7.70.2 · spec 6t.4 */
 .yv-which{cursor:pointer;text-align:left;font:inherit;color:inherit}.yv-which[aria-pressed="true"]{outline:3px solid var(--cta);outline-offset:-3px}.yv-which[aria-pressed="true"] .eyebrow::before{content:"✓ "} /* v7.70.2 · spec 6t.2 b */
 .cajita{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;min-width:0;min-height:44px;margin:0;padding:14px 16px;background:var(--card);border:1px solid var(--hair);border-radius:16px;text-align:left;color:var(--text);font:inherit;-webkit-tap-highlight-color:transparent}
 .cajita .eyebrow{display:block;margin:0;padding-right:16px;text-transform:none;letter-spacing:normal;color:var(--muted)}
@@ -1095,7 +1096,7 @@ es:{
   pay_hint:"Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.", yp_more:"Cambiar intereses o fecha", yp_more_cuo:"Cambiar la fecha", yp_sum:"Intereses {interes} · {date}", yp_sum_ins:"Intereses y pólizas {interes} · {date}", yp_sum_cuo:"{date}",
   pay_preview:"Bajan <strong>{principal}</strong> de {name}: <strong>{hours} h</strong> a casa.",
   pay_bad:"Los intereses y las pólizas no pueden ser más que el pago.",
-  confirm_pay:"Anotar el pago", pay_toast:"Pago anotado. {hours} horas a casa.",
+  confirm_pay:"Anotar el pago", pay_toast:"Pago anotado. {hours} horas a casa.", pa_q:"¿Pagaste todo lo de {name} este mes?", pa_plan:"Según tu plan", pa_paid:"Pagaste", pa_yes:"Sí, era todo", pa_no:"No, me falta pagar", pa_line:"Si era todo, tenés {amount} más para gastar este mes." /* v7.70.2 · spec 6t.4 (Wilmer 07:02:30Z) */,
   sh_debt_h:"Deuda", sh_debt_new:"Nueva deuda",
   f_name:"Nombre", f_balance:"Saldo actual", f_apr:"Tasa anual %", f_min_card:"Pago mínimo al mes", f_min_loan:"Cuota al mes", f_min_onb:"Pago al mes", f_due:"Día que toca pagar", f_insm:"Pólizas al mes (opcional)",
   save:"Guardar", remove:"Quitar de mi plan", cancel:"Cancelar",
@@ -1504,7 +1505,7 @@ en:{
   pay_hint:"What you pay above the interest lowers your debt and brings hours home.", yp_more:"Change interest or date", yp_more_cuo:"Change the date", yp_sum:"Interest {interes} · {date}", yp_sum_ins:"Interest and insurance {interes} · {date}", yp_sum_cuo:"{date}",
   pay_preview:"<strong>{principal}</strong> comes off {name}: <strong>{hours} h</strong> home.",
   pay_bad:"Interest and insurance cannot be more than the payment.",
-  confirm_pay:"Save the payment", pay_toast:"Payment saved. {hours} hours home.",
+  confirm_pay:"Save the payment", pay_toast:"Payment saved. {hours} hours home.", pa_q:"Did you pay all of {name} this month?", pa_plan:"Your plan says", pa_paid:"You paid", pa_yes:"Yes, that was all", pa_no:"No, I still owe some", pa_line:"If that was all, you have {amount} more to spend this month." /* v7.70.2 · spec 6t.4 */,
   sh_debt_h:"Debt", sh_debt_new:"New debt",
   f_name:"Name", f_balance:"Current balance", f_apr:"Annual rate %", f_min_card:"Minimum payment a month", f_min_loan:"Installment a month", f_min_onb:"Payment a month", f_due:"Day the payment is due", f_insm:"Insurance a month (optional)",
   save:"Save", remove:"Remove from my plan", cancel:"Cancel",
@@ -2758,7 +2759,17 @@ function payIntText(d,r){const k=r.key==='pay_int_est'?(d.aprUnknown?'pay_int_es
 function payConfirm(id){const tot=numK('pTotal'),i=$('pInt')?numK('pInt'):0,ins=$('pIns')?numK('pIns'):0, /* cierre de v7.60 (H10) */pr=tot-i-ins,d=S.debts.find(x=>x.id===id);if(!d){closeSheet(true);render(true);return;} /* v7.51 · R4-03 · la deuda ya la quitaron desde otro teléfono con la hoja abierta: se cierra sin guardar y sin error */if(pr<0||tot<=0)return;if(debtType(d)==='cuotas'&&pr>d.balance+.5){$('pWarn').innerHTML=overMsg(d,pr);return;} /* v7.58 · 6l S 9 · una compra a cuotas no deja anotar más que su saldo: sale el aviso de «Anotar un pago extra» */if(!(Math.max(tot,i,ins)<1e19)||['pTotal','pInt','pIns'].some(k=>$(k)&&$(k).value.replace(/\D/g,'').length>=20))return; /* v7.51 · V750-5 · 20 dígitos o más (o un IBAN pegado, aunque empiece con 0) no se guarda, ni con intereses o póliza igual de grandes: capital 0 regalaba pay1 y ontime1 (nota v7.50 a2) */
   /* v7.25 · lo que baja la deuda no pasa del saldo; lo que sobra se cuenta como intereses (así las horas y «Deshacer» cuadran) */
   /* v7.50 · con 20 dígitos o más la resta pierde precisión: el pago no se guarda si «Deshacer» no podría devolver lo mismo (g3-X1) o el saldo no es finito (g8-A4) */
-  const k=Math.min(pr,d.balance),rec={id:uid(),debt:id,date:okDate($('pDate').value),total:tot,interest:cents(i+pr-k),ins,...(isOnbDebt(d)&&needsPlan()?{pre:1}:{})},nb=cents(Math.max(0,d.balance-k));if(!isFinite(nb)||!isFinite(rec.interest)||Math.abs(principalOf(rec)-k)>.005)return;
+  const dt0=okDate($('pDate').value),A=payAsk(d,tot,pr,dt0);if(A){payPend={id,tot,i,ins,date:dt0};shPayAll(d,A);return;} /* v7.70.2 · spec 6t.4 B · pago a medias: primero la pregunta */
+  payCommit(id,tot,i,ins,dt0,false);}
+/* v7.70.2 · spec 6t.4 B y 6t.5 puntos 3 y 4 [Revisión 2] · «¿Pagaste todo?» sale si la fecha es de este mes, no es el pago de antes del plan, no salda la deuda, su fila del mes está pendiente,
+   con este pago le falta ₡1 o más de su parte, y lo pagado este mes llega al mínimo medido con el saldo de inicio de mes (monthBase), para no esconder un atraso */
+let payPend=null;
+function payAsk(d,tot,pr,dt0){const ym=localISO().slice(0,7);if(dt0.slice(0,7)!==ym||(isOnbDebt(d)&&needsPlan())||!(d.balance-Math.min(pr,d.balance)>.005))return null;
+  const x=monthPayments().find(r=>r.d.id===d.id&&!r.d.gone);if(!x||x.paid)return null;const plan=Math.round(x.plan||0),paidNow=Math.round((x.part||0)+tot),rest=plan-paidNow;
+  if(!(rest>=1))return null;const st=monthBase([d])[0];if(!(paidNow>=dueMin(st)))return null;return{plan,paidNow,rest};}
+function shPayAll(d,A){openSheet(`<h3>${t('pa_q',{name:esc(d.name)})}</h3><div class="cajitas" id="paCajitas">${cajita('','','',t('pa_plan'),money(A.plan),'')}${cajita('','','',t('pa_paid'),money(A.paidNow),'')}</div><div class="btnrow pa-btns"><button class="btn wide apricot" data-action="pay-all" data-v="1">${t('pa_yes')}</button><button class="btn wide soft" data-action="pay-all" data-v="0">${t('pa_no')}</button></div><p class="hint" id="paLine">${t('pa_line',{amount:money(A.rest)})}</p>`);}
+function payCommit(id,tot,i,ins,dt0,all){const d=S.debts.find(x=>x.id===id);if(!d){closeSheet(true);render(true);return;}const pr=tot-i-ins;
+  const k=Math.min(pr,d.balance),rec={id:uid(),debt:id,date:dt0,total:tot,interest:cents(i+pr-k),ins,...(isOnbDebt(d)&&needsPlan()?{pre:1}:{}),...(all?{all:1}:{})},nb=cents(Math.max(0,d.balance-k));if(!isFinite(nb)||!isFinite(rec.interest)||Math.abs(principalOf(rec)-k)>.005)return;
   const pid=rec.id,h0=hoursFloor();S.payments.push(rec);d.balance=nb;dropOnb();markGave();const ph=hoursFloor()-h0;save();closeSheet();justPaid=true;for(const k in rolled)delete rolled[k]; /* v7.51 · EN-03-T1 · después de cada pago cada pantalla rueda sus horas una vez (spec 6h), aunque justPaid ya no quede encendido */setTimeout(()=>{transition(()=>render(true));toast(t('pay_toast',{hours:hrs(ph)}));},260);}
 /* v7.25 · la fecha de un pago no queda vacía ni en el futuro (el campo de fecha de iPhone se puede borrar): en ese caso, hoy */
 /* v7.25 · cada pago anota qué stickers nuevos trajo; «Deshacer» quita solo esos (6e5 B) */
@@ -3743,6 +3754,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'pay':shPay(id,b.dataset.amount);break;
     case 'mp-pick':mpPick(id);break; /* v7.64 · spec P23 */
     case 'pay-confirm':payConfirm(id);break;
+    case 'pay-all':{const P=payPend;payPend=null;if(!P){closeSheet(true);break;}payCommit(P.id,P.tot,P.i,P.ins,P.date,b.dataset.v==='1');break;} /* v7.70.2 · spec 6t.4 B */
     case 'extra':shExtra();break;
     case 'extra-confirm':extraConfirm();break;
     case 'yrep':document.querySelectorAll('#yRep button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});break;
