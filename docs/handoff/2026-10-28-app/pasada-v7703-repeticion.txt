@@ -1,0 +1,6 @@
+rtest exit=0 612s
+v7702test exit=0 404s
+v760b exit=0 527s
+v760test exit=0 684s
+v764test exit=0 1449s
+rtest-angosta exit=0 614s
