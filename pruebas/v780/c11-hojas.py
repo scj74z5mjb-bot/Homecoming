@@ -370,7 +370,7 @@ async def caso(nueva):
     if len(cn) != 5:
         R['info_repartir_80Q9_campos'] = [{'valor': c['valor'], 'ph': c['ph']} for c in cn]
     # 80-Q9 (3A, 29 oct 08:14:42Z): el nombre de cada grupo «con el borde y el fondo de los otros campos para que se note que se toca».
-    # Los otros campos son los de monto (`data-amt`) de la misma hoja: el nombre tiene el mismo grosor, estilo y color de borde, y el mismo fondo
+    # Los otros campos son los de monto (`data-amt`) de la misma hoja, sin foco (el primero abre con el foco y con su aro azul): el nombre tiene el mismo grosor, estilo y color de borde, y el mismo fondo
     estilo = await pg.evaluate("""()=>{const f=e=>{const q=getComputedStyle(e),r=e.getBoundingClientRect();return {w:q.borderTopWidth,s:q.borderTopStyle,c:q.borderTopColor,bg:q.backgroundColor,bgi:q.backgroundImage,sh:q.boxShadow,vis:r.width>0&&r.height>0}};
       const ins=[...document.querySelectorAll('#sheet input,#sheet textarea')].filter(e=>e.type!=='hidden');
       const nom=ins.filter(e=>!e.hasAttribute('data-amt')).map(f),mon=ins.filter(e=>e.hasAttribute('data-amt')).map(f);return {nom,mon}}""")
@@ -378,10 +378,10 @@ async def caso(nueva):
     con_borde = lambda x: x['s'] not in ('none', 'hidden') and float(x['w'][:-2] or 0) > 0   # noqa: E731
     R['ok_repartir_80Q9_3A_los_cinco_nombres_tienen_borde'] = len(nom_s) == 5 and all(con_borde(x) for x in nom_s)
     R['ok_repartir_80Q9_3A_borde_y_fondo_iguales_a_los_del_campo_de_monto'] = len(nom_s) == 5 and bool(mon_s) and all(
-        x['w'] == mon_s[0]['w'] and x['s'] == mon_s[0]['s'] and x['c'] == mon_s[0]['c'] and x['bg'] == mon_s[0]['bg'] for x in nom_s)
+        x['w'] == mon_s[-1]['w'] and x['s'] == mon_s[-1]['s'] and x['c'] == mon_s[-1]['c'] and x['bg'] == mon_s[-1]['bg'] for x in nom_s)
     R['ok_repartir_80Q9_3A_el_fondo_del_nombre_no_es_transparente'] = len(nom_s) == 5 and all(x['bg'] not in ('rgba(0, 0, 0, 0)', 'transparent') for x in nom_s)
     if not R['ok_repartir_80Q9_3A_borde_y_fondo_iguales_a_los_del_campo_de_monto']:
-        R['info_repartir_80Q9_3A_nombre_y_monto'] = {'nombre': nom_s[:1], 'monto': mon_s[:1]}
+        R['info_repartir_80Q9_3A_nombre_y_monto'] = {'nombre': nom_s[:1], 'monto': mon_s[-1:]}
     R['ok_repartir_titulo_y_frase'] = hay(T('bg_split_t'), h.get('titulo', '')) and hay(T('bg_split_b'), h.get('texto', ''))
     valores = [a_num('₡' + c['valor']) if c['valor'] else None for c in h.get('campos', []) if c['amt']]
     R['ok_repartir_cinco_campos_con_lo_guardado'] = valores == [300000, 250000, 100000, 60000, 90000]
