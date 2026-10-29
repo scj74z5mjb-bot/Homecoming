@@ -3829,7 +3829,7 @@ Decidido en el hilo de App, después de su video de las 15:35Z: «voy a quitar l
 
 ### 6v.2 · Cómo se ve una pantalla completa
 - **a. Ocupa todo el teléfono:** de arriba a abajo, sin la barra de pestañas, sin esquinas redondeadas y sin fondo oscuro detrás. Respeta el área segura de arriba y de abajo.
-- **b. Arriba, fijo:** una franja con «‹ Atrás» a la izquierda (`back`, el mismo texto que ya usa la app) y el título de la hoja (su primer `h3`) en el centro. La franja no se mueve al bajar. El `h3` de adentro no se repite: el título está solo arriba.
+- **b. Arriba, fijo:** una franja con «‹ Atrás» a la izquierda (la clave `ob_back`, el mismo botón `onb-back` que ya usa la pantalla de Ajustes) y el título de la hoja (su primer `h3`) en el centro. La franja no se mueve al bajar. El `h3` de adentro no se repite: el título está solo arriba.
 - **c. Entra deslizándose desde la derecha y sale hacia la derecha.** Con «reducir movimiento», sin animación.
 - **d. Se cierra** con «‹ Atrás», con el atrás del navegador o del teléfono (el gesto de borde del iPhone, que ya usa el historial, spec 6e7 A) y con la tecla Esc. **No se cierra al arrastrar hacia abajo** ni tocando afuera, porque no hay afuera.
 - **e. Lo que se abre desde una pantalla** se abre encima: una hoja sube desde abajo sobre la pantalla, y otra pantalla entra desde la derecha. Al cerrar, se vuelve a la de abajo, como hoy.
@@ -3874,7 +3874,7 @@ Son 15 nombres para las 20 filas de Diseño. `bgl` cuenta 2 (grupo y «Otros»),
 - Cuatro hojas que no están en la lista siguen siendo hoja, sin `full`: «Ya pagué», «Anotar un pago extra», «Lo básico» y una de Ajustes.
 - «‹ Atrás» y el atrás del navegador cierran una pantalla. Si se abrió desde otra, vuelve a la de abajo.
 - Arrastrar hacia abajo una pantalla no la cierra. Arrastrar una hoja sí la cierra, como hoy.
-- Una hoja abierta desde una pantalla (por ejemplo, «Cambiar» en la hoja de una deuda) sube desde abajo, y al cerrarla queda la pantalla.
+- Una hoja abierta desde una pantalla (por ejemplo, «Ya pagué» desde «Pagos de este mes») sube desde abajo, y al cerrarla queda la pantalla. Una pantalla abierta desde otra (por ejemplo, «Cambiar» en la de una deuda abre la de cambiarla) entra desde la derecha, y «‹ Atrás» vuelve a la primera.
 - Cambiar `PANT` en la prueba (sacar `month`) hace que «Pagos de este mes» vuelva a ser hoja. Eso comprueba que la lista es la única llave.
 - Se mide a 320, 390 y 440, de día y de noche, y en español y en inglés. Ninguna franja corta el título en más de 2 renglones a 320.
 - Al día: `botonestest`, `margenestest`, `v710`, `journey`, `tourtest` y las que abran estas hojas y midan su posición. Caché `homecoming-v7.81`.
@@ -3882,7 +3882,7 @@ Son 15 nombres para las 20 filas de Diseño. `bgl` cuenta 2 (grupo y «Otros»),
 - **No comprobado en iPhone:** el gesto de borde con la app instalada y el área segura de arriba.
 
 ### 6v.6 · Textos
-No hay frases nuevas. «‹ Atrás» usa la clave que ya existe. Si en inglés falta, se agrega con su par.
+No hay frases nuevas. «‹ Atrás» usa la clave `ob_back`, que ya existe en español («Atrás») y en inglés («Back»).
 
 ## 7. Proceso
 
