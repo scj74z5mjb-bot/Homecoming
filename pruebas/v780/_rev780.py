@@ -36,3 +36,21 @@ async def revisar(pg, est, reloj, D, con_hoy=True, etiqueta='', arriba=None, con
             break
         await esperar(pg, 500)
     return dif, m, rd
+
+
+async def revisar_actual(pg, reloj, D, etiqueta='', arriba=None, con_barras=True):
+    """Lo mismo que revisar(), pero con el S que la página ya tiene (después de tocar cosas): lo lee de la página, dibuja Tu plata y compara."""
+    est = await pg.evaluate("()=>JSON.parse(JSON.stringify(S))")
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(_){}tab='savings';render(true)}")
+    await esperar(pg, 90)
+    hoy = hoy_de(reloj)
+    lang = est.get('lang', 'es')
+    hoy_rd = await leer_hoy(pg)
+    mp = await partes(pg)
+    rd = await leer(pg, D, lang)
+    m = modelo(est, hoy, mp)
+    dif = Dif()
+    comparar(dif, m, rd, D, lang, hoy_rd, con_barras=con_barras, etiqueta=etiqueta)
+    if arriba is not None and m['ok']:
+        pos_ok(dif, rd, arriba, etiqueta)
+    return dif, m, rd, est
