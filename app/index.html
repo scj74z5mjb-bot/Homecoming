@@ -680,8 +680,7 @@ body.compacta #view .focus-card.franja>.fr-art{margin-top:-46%}body.compacta #vi
 .pf-seal{flex:none;box-sizing:border-box;display:grid;place-items:center;background:transparent;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);border-radius:12px;font-weight:800;letter-spacing:.02em;line-height:1;text-align:center;overflow:hidden}
 .pf-seal-44{width:44px;height:44px;font-size:.9375rem}.pf-seal-72{width:72px;height:72px;margin:0 auto 10px;border-radius:18px;font-size:1.5rem}
 .door.pf-door{justify-content:flex-start;gap:12px}.pf-doors+.how{margin-top:0}.pf-doors .door>.chev{margin-right:23px} /* v7.70 · 70-Q25 · el −6px de .how montaba «¿Cómo funciona…?» 6 px sobre la fila del PRO; la «›» del PRO en ancho − 43, como la de «¿Cómo funciona…?» (6m.9) */.door.pf-door .dl{flex:1;min-width:0}
-/* N5 · las barras de «Tu mes»: 12 px, a lo ancho de la fila, con los colores del carrusel (70-Q15) */
-.row-btn.pfb,.mn-tot.pfb{flex-wrap:wrap;row-gap:6px}.pfbar{display:block;flex:0 0 100%;order:9;height:12px;border-radius:6px;background:var(--hair);overflow:hidden}.pfbar i{display:block;height:100%;background:var(--c);border-radius:6px}
+
 .pf-paste{margin:0 0 18px}
 .pf-q{margin-top:14px}.pf-q>.eyebrow{margin-bottom:8px}.pf-q .cajitas{margin:0}.pf-mv{margin:10px 0 0}
 .pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin:8px 0 24px}.pf-grid .chip{width:100%;min-width:0;min-height:48px;margin:0;white-space:normal;overflow-wrap:anywhere;color:var(--text)}.pf-grid .chip.on{color:var(--cta)}
@@ -2211,7 +2210,6 @@ function pfKName(k){return bgKName(k);} /* v7.80 · el nombre que eligió la per
 function pfSigned(n){return n<0?'−'+money(-n):money(n);} /* 6l T6 · el «−» (U+2212) pegado */
 /* pf1b A · ESTE ES EL ÚNICO LUGAR donde se dibuja la etiqueta: 44 en la fila de Tu plata, 72 en la hoja (aria-hidden: el título de al lado ya dice «PRO») */
 function pfSeal(px){return px===44?`<span class="pf-seal pf-seal-44">${t('pf_tag')}</span>`:`<div class="pf-seal pf-seal-72" aria-hidden="true">${t('pf_tag')}</div>`;}
-function pfBar(c,w){return w==null?'':`<span class="pfbar" aria-hidden="true" style="--c:var(${c})"><i style="width:${(Math.max(0,Math.min(1,w))*100).toFixed(1)}%"></i></span>`;}
 /* N4, N7, N9 · lo del PRO que va dentro de «Tu mes», debajo del total: «Esta semana» y «Sin grupo» (de papel; 70-Q8: sin gastos esta semana no salen) y la quincena con su frase */
 /* v7.80 · spec 6u.4 · la tarjeta de lo básico (pantalla 1): número X, barra azul, 5 cajitas de papel en 2 × 3 con su punto y su barrita, la sexta «Lo básico al mes», la fila de «Otros» y «Pegar lo del banco» debajo. Sin grupos (B0), solo «Repartí lo básico en grupos ›» */
 function bgPct(n,d){return d>0?Math.max(0,Math.min(100,n/d*100)):100;}
@@ -2319,7 +2317,7 @@ function moneyTop(){const e=S.essentials,free=freeCash(),LN=e>0?leftNow():0,pd=p
   /* v7.70.2 · spec 6t.1 (Wilmer «Dos filas») · a medias, «Apartado ✓ −a» y «Por apartar −(fm − a)»; la primera redondeada (round(a) ≥ 1, F3) y la segunda lo que falta: suman fm */
   const fAct='data-action="tab" data-tab="savings" data-scroll="fundCard"',fA=fundLog().filter(x=>x.amount>0&&x.date>=since).reduce((a,x)=>a+x.amount,0),fRa=Math.round(Math.min(fA,fm)),fTwo=fm>0&&fA>0&&fA<fm-.5&&fRa>=1;
   const neg=n=>`<span class="nw">−${money(n)}</span>`; /* spec 6l T6 · «−» (U+2212) en las salidas de «Tu mes», en el texto (no con CSS) y pegado al monto; «Te llega al mes» y el total, sin signo (maqueta 13) */
-  const row=(act,lab,sub,amt,done,cls,bar)=>`<button class="row-btn${done?' ok':''}${bar?' pfb':''}" ${act}><div class="name">${lab}${sub?`<small>${sub}</small>`:''}</div><div class="amt${cls?' '+cls:''}">${amt}</div><span class="chev">›</span>${bar||''}</button>`;
+  const row=(act,lab,sub,amt,done,cls)=>`<button class="row-btn${done?' ok':''}" ${act}><div class="name">${lab}${sub?`<small>${sub}</small>`:''}</div><div class="amt${cls?' '+cls:''}">${amt}</div><span class="chev">›</span></button>`;
   const pro=pfReady(),BS=pro?bgState():null; /* v7.80 · spec 6u.3 (1A) · sin las barras de N5 */
   const order=`<section class="card" id="payOrder"><div class="eyebrow">${t('mn_month')}</div>
     ${row('data-action="settings" data-f="sSal"',t('brk_income'),'',money(p.inc),false)}
