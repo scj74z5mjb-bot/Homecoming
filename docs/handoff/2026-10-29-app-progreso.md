@@ -23,3 +23,10 @@ Lo que encontré hoy y le sirve al rediseño de pantallas completas (Diseño) y 
 
 ## Desfases que vi al arrancar
 - `docs/MEMORIA-CORTA.md` de esta rama sigue en la v7.70.4 (28 oct). El handoff del 29 oct (v7.80.1) está solo en `/mnt/project-files/app/handoff-2026-10-29-app.md`, no en git.
+
+## «Probá esto» de la v7.80.1 (salvaguarda 5, enviada a Wil ~15:50Z)
+1. Montos por grupo y la suma en «Lo básico al mes».
+2. Un gasto de ₡5,000 en Comida baja la cajita. «Lo que te queda» no cambia mientras el gasto quepa en el grupo (6u B9).
+3. «Ver los 3 gastos ›» sale solo con 3 o más gastos (1A).
+4. Cuando no alcanza, «Tu mes» muestra «No alcanza por» y «Qué podés mover ›» (4A).
+La versión siguiente no sube a beta-prueba sin la prueba de Wil o su «seguí».
