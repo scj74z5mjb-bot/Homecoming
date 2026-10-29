@@ -104,7 +104,10 @@ Con cualquiera de las dos P4, comparar cada mitad con la mitad de lo básico da 
 Ya existen y se usan igual: «Listo», «Guardar», `f_ess` («Lo básico al mes»), `pf_g_com` (Comida / Food), `pf_g_pas` (Pasajes o gasolina / Bus fares or gas) y `pf_g_gus` (Gustitos / Little treats).
 
 ## Las preguntas para Wilmer (una tanda, 4; la recomendada va primero)
-La tarjeta va arriba de todo, como en la maqueta que elegiste; «Lo que te queda» va justo debajo. Si preferís al revés, decilo con las fotos.
+
+**Respuesta de Wilmer (hilo de App, 29 oct 00:27:31Z, cmsg_0133ZathTTJuAGqCPyYETvPG4oQRTaK1nFyBnCtCFm5dac):** «Estoy de acuerdo con todas las opciones que son las recomendadas» = **1A 2B 3Sí 4B**. Es su sí escrito a las dos reglas de la cuenta (P3 y P4).
+**Dónde va la tarjeta: ABIERTO.** En el mismo mensaje: «no recuerdo haber aprobado que esa tarjeta estuviera arriba encima de la que tiene la imagen». Es cierto en parte: la maqueta B de Diseño la ponía arriba, pero esa maqueta no traía la tarjeta de las repisas; nunca vio las dos juntas. Pidió una consulta sin contexto (Fable) y una revisión de diseño con skill antes de decidir. No se construye la pantalla hasta su respuesta.
+La tarjeta va arriba de todo, como en la maqueta que elegiste; «Lo que te queda» va justo debajo. Si preferís al revés, decilo con las fotos. (Ver arriba: esto quedó abierto el 29 oct.)
 - **P1 · ¿Quitamos lo de antes que hacía lo mismo?** **A: sí:** salen «Por semana» (vuelve «Por día»), las barras dentro de «Tu mes» y las cajitas «Esta semana». B: se quedan, con la cuenta nueva.
   - Por qué A: con B la pantalla enseña lo gastado dos veces y queda muy larga. Cada pieza la habías aprobado, por eso pregunto.
 - **P2 · ¿Cuándo arranca limpio?** **B: el día que te pagan** (la tarjeta dice «hasta tu día de pago»). A: el 1 de cada mes (la tarjeta dice «este mes»; con A, lo que gastás no puede bajar «Lo que te queda», así que P1 y P4 van con A).
