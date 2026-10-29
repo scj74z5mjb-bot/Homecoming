@@ -3882,6 +3882,13 @@ Son 15 nombres para las 20 filas de Diseño. `bgl` cuenta 2 (grupo y «Otros»),
 - **Galería (salvaguarda 4):** antes de subir, fotos a 440 de día y de noche de las 15 y de las hojas que siguen.
 - **No comprobado en iPhone:** el gesto de borde con la app instalada y el área segura de arriba.
 
+### 6v.7 · Ícono de la pantalla de inicio (P050)
+- **Decidido:** Wilmer tocó «A · H de la app, fondo papel» en la tarjeta de Diseño (29 oct, 21:49:22Z). Fila ICONO-A en `docs/DECISIONES.md` (rama de Diseño). Antes (20:57:29Z): «el que tenemos me gusta, que es esta H abstracta».
+- **Qué es:** la marca del encabezado de la app (`.brand i`: barra índigo #304DB5 y puerta albaricoque #F1B38C) sobre papel #F6F1E7. Reemplaza al logo 01 (la «h» serif con puerta) **solo como ícono**; el encabezado no cambia.
+- **Archivos:** `app/icons/icon-180-v2.png` (apple-touch-icon), `icon-192-v2.png` (`rel=icon` y manifest), `icon-512-v2.png` y `icon-maskable-512-v2.png` (manifest). RGB, sin transparencia. Nombres nuevos para que el service worker no siga sirviendo los viejos desde el caché. Los PNG viejos quedan en `app/icons/` hasta la beta.
+- **Prueba:** el HTML, el manifest y `CORE` de `sw.js` no nombran ningún `icon-*.png` sin `-v2`, y cada archivo nombrado existe.
+- **En el iPhone:** iOS guarda el ícono al agregar la app al inicio. Para verlo hay que quitarla del inicio y agregarla otra vez; eso puede borrar los datos de esa app instalada (en beta-prueba son de prueba). No comprobado en iPhone.
+
 ### 6v.6 · Textos
 No hay frases nuevas. «‹ Atrás» usa la clave `ob_back`, que ya existe en español («Atrás») y en inglés («Back»).
 

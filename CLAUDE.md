@@ -37,7 +37,7 @@ Hay dos paletas y no se mezclan:
 - **Arte generado** (ilustraciones y stickers de ChatGPT o Weave): línea tinta #252B3A; índigo #304DB5, celeste #DBE5F1, albaricoque #F2A97E, durazno #F8DCC8, papel #F6F1E7. Gobierna los píxeles del arte, no el CSS.
 - **Interfaz** (tokens CSS de `app/index.html`, claro y oscuro): los que están en el código. Por ejemplo `--apricot` es #F1B38C, no #F2A97E. No se cambian sin aprobación.
 
-Logo 01: la «h» con la puerta. Todo funciona en claro y oscuro. Formularios: filas de dos campos alineadas abajo, nada fuera de pantalla a 390, 360 y 320 px. Tocar el tema o recargar nunca saca al usuario de la bienvenida ni del armado del plan. Transiciones: pasos que se deslizan, fundido entre pestañas, números que ruedan en carretes (0,9–1,8 s), hojas que se cierran arrastrando.
+Logo 01: la «h» con la puerta (en el arte). El ícono de la pantalla de inicio es, desde la v7.81, la marca del encabezado sobre papel (ICONO-A, Wilmer 29 oct 21:49:22Z; spec 6v.7). Todo funciona en claro y oscuro. Formularios: filas de dos campos alineadas abajo, nada fuera de pantalla a 390, 360 y 320 px. Tocar el tema o recargar nunca saca al usuario de la bienvenida ni del armado del plan. Transiciones: pasos que se deslizan, fundido entre pestañas, números que ruedan en carretes (0,9–1,8 s), hojas que se cierran arrastrando.
 
 ## Pruebas (correr después de cada cambio)
 ```
