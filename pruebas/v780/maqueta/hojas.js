@@ -59,7 +59,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
   if(a==='color'){abrirColor(id);return}
   if(a==='elige'){const x=DR.find(y=>y.id===id);x.c=b.getAttribute('data-c');abrirColor(id);return}
   if(a==='guardar'){guardarSplit();return}
-  if(a==='nombre'){return}
+  if(a==='nombre'){const x=DR.find(y=>y.id===id);const inp=document.createElement('input');inp.type='text';inp.maxLength=30;inp.value=x.n||'';inp.placeholder=nm({id:x.id,n:''});inp.setAttribute('data-bgname',id);inp.setAttribute('aria-label',t('f_myname'));inp.style.cssText='flex:1;height:44px';
+    b.replaceWith(inp);inp.focus();inp.addEventListener('input',()=>{x.n=String(inp.value||'').replace(/[<>]/g,'').slice(0,30)});return}
   if(a==='anotar'){const n=Math.round(numS(($('bgAmt')||{}).value));if(!(n>=1&&n<1e12))return;proS().g.push({id:uid(),d:localISO(),a:n,k:id,m:'',src:'mano'});save();closeSheet(true);render(true);toast(t('pp_added',{amount:money(n)}));return}
   if(a==='lista'){abrirLista(id);return}
   if(a==='gasto'){abrirGasto(id);return}

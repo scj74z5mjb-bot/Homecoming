@@ -1,0 +1,420 @@
+"""c11-hojas · 6u.4 pantallas 2, 2b, 3, 4 y 6, y 6u.3 (la hoja de un gasto y «Anotar a mano» en 2 × 3): lo que la persona toca y lo que ve.
+Las hojas no tienen ids en 6u.6: se reconocen por sus textos de 6u.5 (que la prueba lee del diccionario de la app) y se tocan por lo que dicen.
+
+  grupo        la hoja de un grupo: nombre, «Te quedan {r} de {a}», «¿Cuánto gastaste?», «Anotar en {grupo}», «Lo último» (los 2 más recientes del período) y
+               «Ver los {n} gastos ›»; sin gastos no hay «Lo último» ni «Ver los»; un grupo pasado dice su −{x}
+  anotar       «Anotar lleva 2 toques y el monto»: el gasto entra en ese grupo con la fecha de hoy, sale «Anotado: {monto}», la pantalla cuadra con el modelo;
+               con el campo vacío, en 0 o con letras no se anota nada
+  lista        2b: título con el nombre y el total del período, solo los gastos del período de ese grupo, del más nuevo al más viejo, con la fecha en palabras,
+               el monto y «›»; sin «Pegar lo del banco»; la fila de «Otros» abre la suya
+  gasto        la hoja de un gasto: los 5 grupos y «Otros» en 2 × 3 (Otros al final); cambiar de grupo, tocar el marcado lo deja en «Otros», quitar pide confirmar
+  mano         «Anotar a mano»: los 5 grupos y «Otros» en 2 × 3; sin grupo va a «Otros»; con grupo, a ese grupo; tocar el elegido otra vez lo suelta
+  repartir     3: «Cuánto va a cada grupo»: título y frase, un nombre, un botón de color de 48 px y un campo por grupo con lo guardado, «Lo básico al mes {M}» que
+               se suma mientras escribís, «Guardar» (cambia S.essentials y los grupos), con la suma en 0 no guarda, el nombre se cambia (tope 30; vacío = de fábrica)
+  color        4: «Color de {grupo}»: 5 círculos con su nombre, el elegido con borde de 3 px en --text, nunca el azul de la barra; elegir y «Listo» vuelve; se guarda con «Guardar»
+  desde_B0     5 y B0: la hoja abre con los montos guardados ya escritos y «Hoy tenés {ess} de lo básico.»
+  puertas      6: la fila «Anotá lo que gastás» de la hoja «Lo básico» lleva a la tarjeta; con el PRO apagado sigue como hoy («Activar el PRO»)
+Con la v7.70.4 falla: «bgState no existe».
+"""
+import os, sys, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _v780 import *  # noqa: E402,F401,F403
+from _rev780 import aplicar_estado, revisar_actual  # noqa: E402
+from _ui780 import hoja, tocar, escribir, afuera, confirmar, estado_s, tocar_caja, tocar_fila, tocar_48, cerrar_todo  # noqa: E402
+
+HOY_ISO = '2026-10-28'
+CASA = [('a', '2026-10-24', 150000, 'ALQUILER'), ('b', '2026-10-25', 20000, ''), ('c', '2026-10-26', 35000, 'PALI'), ('d', '2026-10-27', 12000, '')]
+
+
+def estado_flujo():
+    g = [gasto(f'c{i}', d, a, 'casa', m) for i, (_, d, a, m) in enumerate(CASA)]
+    g.append(gasto('antes', '2026-10-23', 99999, 'casa', 'VIEJO'))                   # antes del pago (24): no cuenta
+    g += [gasto('co1', '2026-10-26', 40000, 'comida', ''), gasto('fa1', '2026-10-25', 8000, 'familia', ''), gasto('fa2', '2026-10-27', 9000, 'familia', ''),
+          gasto('gu1', '2026-10-26', 120000, 'gustos', 'CINE'), gasto('ot1', '2026-10-27', 15000, OTROS, 'CAFE'), gasto('ot2', '2026-10-25', 5000, OTROS, '')]
+    return est_base(grp=grp_de(MAQUETA_A, nombres={'casa': 'Mi casa'}), gastos=g)
+
+
+JS_TOAST = "()=>{const t=document.getElementById('toast');return t?t.textContent.trim():''}"
+JS_ESTADO = "()=>JSON.parse(JSON.stringify({g:(S.pro&&S.pro.g)||[],grp:(S.pro&&S.pro.grp)||null,ess:S.essentials}))"
+
+
+async def abrir_tab(pg, est):
+    await aplicar_estado(pg, est, RELOJ)
+
+
+async def sheet_texto(pg):
+    return (await hoja(pg)).get('texto', '')
+
+
+async def filas_con_monto(pg):
+    h = await hoja(pg)
+    return h, [a_num(f['monto']) for f in h.get('filas', []) if a_num(f['monto']) is not None]
+
+
+def parejas_2x3(h):
+    """Los chips de grupo de una hoja (botones con aria-pressed): 6, en 2 columnas y 3 filas, el último abajo a la derecha."""
+    ch = [b for b in h.get('botones', []) if b['pressed'] is not None]
+    if len(ch) != 6:
+        return False, f'hay {len(ch)} botones con aria-pressed, no 6'
+    xs = sorted({round(b['r'][0]) for b in ch}); ys = sorted({round(b['r'][1]) for b in ch})
+    if len(xs) != 2 or len(ys) != 3:
+        return False, f'no es 2 × 3: columnas {xs}, filas {ys}'
+    ult = max(ch, key=lambda b: (round(b['r'][1]), b['r'][0]))
+    return True, ult['texto']
+
+
+async def caso(nueva):
+    R = {}
+    ctx, pg, errs = await nueva(est=estado_flujo(), arriba=False)
+    D = await diccionario(pg)
+    if not await requiere(pg, R, ('bgState',)):
+        R['errores'] = errs
+        return R
+    T = lambda kk, **v: tx(D, 'es', kk, **v)   # noqa: E731
+    dw = lambda iso: pg.evaluate("(d)=>dateWords(d)", iso)   # noqa: E731  (la función de fechas en palabras que la v7.70.4 ya tenía)
+
+    # ---------------- grupo
+    await abrir_tab(pg, estado_flujo())
+    bs = await pg.evaluate("()=>bgState()")
+    casa = next(x for x in bs['grp'] if x['id'] == 'casa')
+    R['ok_grupo_el_estado_es_el_esperado'] = casa['s'] == 217000 and casa['r'] == 83000
+    await tocar_caja(pg, 'casa')
+    h, montos = await filas_con_monto(pg)
+    R['ok_grupo_abre_una_hoja'] = bool(h.get('abierta'))
+    R['ok_grupo_nombre_en_el_titulo'] = 'Mi casa' in h.get('titulo', '') or 'Mi casa' in h.get('texto', '')[:60]
+    R['ok_grupo_te_quedan_de'] = hay(T('bg_left_of', left='₡83,000', amount='₡300,000'), h.get('texto', ''))
+    R['ok_grupo_cuanto_gastaste'] = hay(T('pf_hand_q'), h.get('texto', ''))
+    btn = [b['texto'] for b in h.get('botones', [])]
+    R['ok_grupo_boton_anotar_en'] = any(hay(T('bg_log', group='Mi casa'), b) for b in btn)
+    R['ok_grupo_lo_ultimo'] = hay(T('bg_last'), h.get('texto', ''))
+    R['ok_grupo_dos_mas_recientes_en_orden'] = montos == [12000, 35000]
+    R['ok_grupo_ver_los_4_gastos'] = any(hay(T('bg_all', n=4), b) and '›' in b for b in btn)
+    R['ok_grupo_no_cuenta_el_de_antes_del_pago'] = '99,999' not in h.get('texto', '')
+    R['ok_grupo_hay_barrita'] = await pg.evaluate("""()=>{const sh=document.getElementById('sheet');return [...sh.querySelectorAll('*')].some(e=>{const r=e.getBoundingClientRect();return r.width>40&&r.height>=3&&r.height<=14&&(e.children.length>0||e.tagName==='PROGRESS')&&!(e.textContent||'').trim()})}""")
+    await cerrar_todo(pg)
+    # sin gastos
+    await tocar_caja(pg, 'pasajes')
+    h = await hoja(pg)
+    btn = [b['texto'] for b in h.get('botones', [])]
+    R['ok_grupo_sin_gastos_sin_lo_ultimo'] = not hay(T('bg_last'), h.get('texto', ''))
+    R['ok_grupo_sin_gastos_sin_ver_los'] = not any(hay(T('bg_all', n=0), b) or hay(T('bg_all', n='').replace('  ', ' '), b) for b in btn) and not hay('Ver los', h.get('texto', ''))
+    R['ok_grupo_sin_gastos_igual_se_puede_anotar'] = any(hay(T('bg_log', group='Pasajes o gasolina'), b) for b in btn)
+    await cerrar_todo(pg)
+    # un gasto: «Lo último» con una fila (el spec no dice si sale «Ver los 1 gastos»)
+    await tocar_caja(pg, 'comida')
+    h, montos = await filas_con_monto(pg)
+    R['ok_grupo_un_gasto_una_fila'] = montos == [40000]
+    R['info_grupo_un_gasto_sale_Ver_los_1'] = any(hay(T('bg_all', n=1), b['texto']) for b in h.get('botones', []))
+    await cerrar_todo(pg)
+    # dos gastos
+    await tocar_caja(pg, 'familia')
+    h, montos = await filas_con_monto(pg)
+    R['ok_grupo_dos_gastos_orden'] = montos == [9000, 8000]
+    R['info_grupo_dos_gastos_sale_Ver_los_2'] = any(hay(T('bg_all', n=2), b['texto']) for b in h.get('botones', []))
+    await cerrar_todo(pg)
+    # pasado
+    await tocar_caja(pg, 'gustos')
+    h = await hoja(pg)
+    R['ok_grupo_pasado_dice_su_menos'] = '−₡30,000' in h.get('texto', '')
+    await cerrar_todo(pg)
+
+    # ---------------- anotar (2 toques y el monto)
+    await abrir_tab(pg, estado_flujo())
+    antes = await pg.evaluate(JS_ESTADO)
+    X0 = (await pg.evaluate("()=>bgState()"))['X']
+    await tocar_caja(pg, 'casa')                                   # toque 1
+    ok_campo = await escribir(pg, 0, '12500')
+    R['ok_anotar_hay_campo_de_monto'] = ok_campo
+    ok_btn = await tocar(pg, T('bg_log', group='Mi casa'), exacto=False, espera=500)       # toque 2
+    R['ok_anotar_hay_boton'] = ok_btn
+    despues = await pg.evaluate(JS_ESTADO)
+    nuevos = [x for x in despues['g'] if x['id'] not in {y['id'] for y in antes['g']}]
+    R['ok_anotar_un_gasto_nuevo'] = len(nuevos) == 1
+    if len(nuevos) == 1:
+        n = nuevos[0]
+        R['ok_anotar_en_casa_12500_con_fecha_de_hoy'] = (n['k'], n['a'], n['d']) == ('casa', 12500, HOY_ISO)
+    R['ok_anotar_aviso_Anotado'] = hay(T('pp_added', amount='₡12,500'), await pg.evaluate(JS_TOAST))
+    R['info_anotar_la_hoja_se_cierra'] = not (await hoja(pg)).get('abierta')
+    bs = await pg.evaluate("()=>bgState()")
+    R['ok_anotar_X_baja_12500'] = bs['X'] == X0 - 12500
+    await cerrar_todo(pg)
+    dif, m, rd, est2 = await revisar_actual(pg, RELOJ, D, etiqueta='[después de anotar] ')
+    R['ok_anotar_la_pantalla_cuadra_con_el_modelo'] = m['ok'] and not dif.d
+    if dif.d:
+        R['info_anotar_dif'] = {k: [str(x) for x in v[:2]] for k, v in dif.d.items()}
+    for nombre, v in (('vacio', ''), ('cero', '0'), ('letras', 'abc')):
+        n0 = len((await pg.evaluate(JS_ESTADO))['g'])
+        await tocar_caja(pg, 'casa')
+        if v:
+            await escribir(pg, 0, v)
+        await tocar(pg, T('bg_log', group='Mi casa'), exacto=False, espera=400)
+        n1 = len((await pg.evaluate(JS_ESTADO))['g'])
+        R[f'ok_anotar_{nombre}_no_anota'] = n1 == n0
+        await cerrar_todo(pg)
+
+    # ---------------- lista (2b)
+    await abrir_tab(pg, estado_flujo())
+    await tocar_caja(pg, 'casa')
+    R['ok_lista_se_llega_con_Ver_los'] = await tocar(pg, T('bg_all', n=4), exacto=False)
+    h, montos = await filas_con_monto(pg)
+    R['ok_lista_titulo_es_el_grupo'] = 'Mi casa' in h.get('titulo', '')
+    R['ok_lista_total_del_periodo'] = '₡217,000' in h.get('texto', '')
+    R['ok_lista_cuatro_filas_del_mas_nuevo_al_mas_viejo'] = montos == [12000, 35000, 20000, 150000]
+    R['ok_lista_sin_el_de_antes_del_pago'] = '99,999' not in h.get('texto', '') and 'VIEJO' not in h.get('texto', '')
+    filas = h.get('filas', [])
+    fechas = [await dw(d) for _, d, _, _ in reversed(CASA)]
+    R['ok_lista_fecha_en_palabras_monto_y_chevron'] = len(filas) == 4 and all(hay(f, fi['texto']) and '›' in fi['texto'] for f, fi in zip(fechas, filas))
+    R['ok_lista_comercio_o_el_grupo'] = (len(filas) == 4 and 'PALI' in filas[1]['texto'].upper() and 'ALQUILER' in filas[3]['texto'].upper()
+                                         and hay('Mi casa', filas[0]['texto']) and hay('Mi casa', filas[2]['texto']))
+    R['ok_lista_sin_pegar_lo_del_banco'] = not hay(T('pf_paste'), h.get('texto', ''))
+    # Otros
+    await cerrar_todo(pg)
+    await pg.locator('#bgOther').scroll_into_view_if_needed(); await pg.click('#bgOther'); await esperar(pg, 500)
+    h, montos = await filas_con_monto(pg)
+    R['ok_lista_otros_titulo_y_total'] = hay(T('bg_other'), h.get('titulo', '')) and '₡20,000' in h.get('texto', '')
+    R['ok_lista_otros_filas_en_orden'] = montos == [15000, 5000]
+    R['ok_lista_otros_sin_pegar'] = not hay(T('pf_paste'), h.get('texto', ''))
+    await cerrar_todo(pg)
+
+    # ---------------- gasto
+    await abrir_tab(pg, estado_flujo())
+    await tocar_caja(pg, 'casa')
+    await tocar(pg, T('bg_all', n=4), exacto=False)
+    await tocar_fila(pg, 0)                                            # el de ₡12,000
+    h = await hoja(pg)
+    R['ok_gasto_abre_su_hoja'] = bool(h.get('abierta')) and '₡12,000' in h.get('texto', '')
+    ok23, ultimo = parejas_2x3(h)
+    R['ok_gasto_grupos_en_2x3'] = ok23
+    R['ok_gasto_Otros_al_final'] = ok23 and hay(T('bg_other'), ultimo)
+    marcado = [b['texto'] for b in h.get('botones', []) if b['pressed'] == 'true']
+    R['ok_gasto_marcado_es_su_grupo'] = len(marcado) == 1 and hay('Mi casa', marcado[0])
+    R['ok_gasto_sin_Sin_grupo'] = not hay('Sin grupo', h.get('texto', ''))
+    gid = next(x['id'] for x in (await pg.evaluate(JS_ESTADO))['g'] if x['a'] == 12000)
+    k_de = lambda: pg.evaluate("(i)=>{const x=S.pro.g.find(y=>y.id===i);return x?x.k:null}", gid)   # noqa: E731
+    await tocar(pg, 'Comida', exacto=True)
+    R['ok_gasto_cambiar_de_grupo'] = await k_de() == 'comida'
+    bs = await pg.evaluate("()=>bgState()")
+    c = {x['id']: x for x in bs['grp']}
+    R['ok_gasto_cambiar_mueve_lo_gastado'] = c['casa']['s'] == 205000 and c['comida']['s'] == 52000
+    h = await hoja(pg)
+    marcado = [b['texto'] for b in h.get('botones', []) if b['pressed'] == 'true']
+    R['ok_gasto_la_hoja_sigue_con_el_nuevo_marcado'] = bool(h.get('abierta')) and len(marcado) == 1 and hay('Comida', marcado[0])
+    await tocar(pg, 'Comida', exacto=True)                              # el marcado
+    R['ok_gasto_tocar_el_marcado_lo_deja_en_Otros'] = await k_de() == 'otros'
+    bs = await pg.evaluate("()=>bgState()")
+    R['ok_gasto_Otros_sube_G'] = bs['O'] == 20000 + 12000 and bs['G'] == 32000
+    await tocar(pg, T('bg_other'), exacto=True)
+    R['info_gasto_tocar_Otros_estando_en_Otros_queda'] = await k_de()
+    await tocar(pg, 'Gustitos', exacto=True)
+    R['ok_gasto_de_Otros_a_un_grupo'] = await k_de() == 'gustos'
+    await tocar(pg, T('remove_short'), exacto=False, espera=500)
+    pregunta = await pg.evaluate("()=>{const c=document.getElementById('confirm');return c&&c.classList.contains('open')?c.innerText.replace(/\\s+/g,' '):null}")
+    R['ok_gasto_quitar_pide_confirmar'] = pregunta is not None and hay(T('pp_rm_q', amount='₡12,000'), pregunta)
+    if pregunta is not None:
+        await confirmar(pg, 600)
+    R['ok_gasto_quitar_lo_saca'] = gid not in [x['id'] for x in (await pg.evaluate(JS_ESTADO))['g']]
+    R['ok_gasto_quitar_cierra_la_hoja'] = not (await hoja(pg)).get('abierta')
+    dif, m, rd, est2 = await revisar_actual(pg, RELOJ, D, etiqueta='[después de quitar] ')
+    R['ok_gasto_la_pantalla_cuadra_con_el_modelo'] = m['ok'] and not dif.d
+    await cerrar_todo(pg)
+
+    # ---------------- mano
+    await abrir_tab(pg, estado_flujo())
+    await pg.locator('[data-action=pf-hand]').scroll_into_view_if_needed(); await pg.click('[data-action=pf-hand]'); await esperar(pg, 500)
+    h = await hoja(pg)
+    R['ok_mano_titulo'] = hay(T('pf_hand'), h.get('titulo', ''))
+    ok23, ultimo = parejas_2x3(h)
+    R['ok_mano_grupos_en_2x3'] = ok23
+    R['ok_mano_Otros_al_final'] = ok23 and hay(T('bg_other'), ultimo)
+    R['ok_mano_dice_cuanto_gastaste'] = hay(T('pf_hand_q'), h.get('texto', ''))
+    R['ok_mano_ninguno_marcado'] = all(b['pressed'] != 'true' for b in h.get('botones', []))
+    O0 = (await pg.evaluate("()=>bgState()"))['O']
+    await escribir(pg, 0, '8000')
+    await tocar(pg, T('pp_add'), exacto=True)
+    bs = await pg.evaluate("()=>bgState()")
+    R['ok_mano_sin_grupo_va_a_Otros'] = bs['O'] == O0 + 8000
+    R['ok_mano_aviso_Anotado'] = hay(T('pp_added', amount='₡8,000'), await pg.evaluate(JS_TOAST))
+    R['ok_mano_se_cierra'] = not (await hoja(pg)).get('abierta')
+    s_fam = next(x for x in bs['grp'] if x['id'] == 'familia')['s']
+    await pg.locator('[data-action=pf-hand]').scroll_into_view_if_needed(); await pg.click('[data-action=pf-hand]'); await esperar(pg, 500)
+    await escribir(pg, 0, '6000')
+    await tocar(pg, 'Familia y salud', exacto=True)
+    h = await hoja(pg)
+    marcado = [b['texto'] for b in h.get('botones', []) if b['pressed'] == 'true']
+    R['ok_mano_tocar_un_grupo_lo_marca'] = len(marcado) == 1 and hay('Familia y salud', marcado[0])
+    await tocar(pg, T('pp_add'), exacto=True)
+    bs = await pg.evaluate("()=>bgState()")
+    R['ok_mano_con_grupo_va_a_ese_grupo'] = next(x for x in bs['grp'] if x['id'] == 'familia')['s'] == s_fam + 6000
+    await pg.locator('[data-action=pf-hand]').scroll_into_view_if_needed(); await pg.click('[data-action=pf-hand]'); await esperar(pg, 500)
+    await escribir(pg, 0, '4000')
+    await tocar(pg, 'Comida', exacto=True); await tocar(pg, 'Comida', exacto=True)
+    h = await hoja(pg)
+    R['ok_mano_tocar_otra_vez_lo_suelta'] = all(b['pressed'] != 'true' for b in h.get('botones', []))
+    O1 = (await pg.evaluate("()=>bgState()"))['O']
+    await tocar(pg, T('pp_add'), exacto=True)
+    R['ok_mano_soltado_va_a_Otros'] = (await pg.evaluate("()=>bgState()"))['O'] == O1 + 4000
+    dif, m, rd, est2 = await revisar_actual(pg, RELOJ, D, etiqueta='[después de anotar a mano] ')
+    R['ok_mano_la_pantalla_cuadra_con_el_modelo'] = m['ok'] and not dif.d
+
+    # ---------------- repartir (3)
+    await abrir_tab(pg, estado_flujo())
+    R['ok_repartir_se_abre_desde_la_sexta_cajita'] = await tocar(pg, T('bg_edit'), exacto=False, dentro='#bgCard')
+    await esperar(pg, 400)
+    h = await hoja(pg)
+    R['ok_repartir_titulo_y_frase'] = hay(T('bg_split_t'), h.get('titulo', '')) and hay(T('bg_split_b'), h.get('texto', ''))
+    valores = [a_num('₡' + c['valor']) if c['valor'] else None for c in h.get('campos', [])]
+    R['ok_repartir_cinco_campos_con_lo_guardado'] = valores == [300000, 250000, 100000, 60000, 90000]
+    nombres_ = [b['texto'] for b in h.get('botones', [])]
+    R['ok_repartir_un_nombre_por_grupo'] = all(any(hay(n, b) for b in nombres_) for n in ('Mi casa', 'Comida', 'Pasajes o gasolina', 'Familia y salud', 'Gustitos'))
+    c48 = [b for b in h.get('botones', []) if abs((b['r'][2] - b['r'][0]) - 48) < 1.6 and abs((b['r'][3] - b['r'][1]) - 48) < 1.6]
+    R['ok_repartir_cinco_botones_de_color_de_48_px'] = len(c48) == 5
+    R['ok_repartir_suma_a_la_vista'] = hay(T('f_ess'), h.get('texto', '')) and '₡800,000' in h.get('texto', '')
+    R['ok_repartir_hay_Guardar'] = any(hay('Guardar', b) for b in nombres_)
+    await escribir(pg, 0, '100000')
+    h = await hoja(pg)
+    R['ok_repartir_la_suma_se_mueve_mientras_escribis'] = '₡600,000' in h.get('texto', '') and '₡800,000' not in h.get('texto', '')
+    # renombrar
+    antes_inputs = len(h.get('campos', []))
+    await tocar(pg, 'Mi casa', exacto=True)
+    h = await hoja(pg)
+    nuevo_campo = [c for c in h.get('campos', []) if not c['amt']]
+    R['ok_repartir_tocar_el_nombre_da_un_campo_de_texto'] = len(nuevo_campo) >= 1
+    if nuevo_campo:
+        idx = [c['id'] for c in h['campos']].index(nuevo_campo[0]['id']) if nuevo_campo[0]['id'] else [c['amt'] for c in h['campos']].index(False)
+        await escribir(pg, idx, 'Casita')
+    await tocar(pg, 'Guardar', exacto=True)
+    st = await pg.evaluate(JS_ESTADO)
+    by = {x['id']: x for x in st['grp']}
+    R['ok_repartir_guardar_cambia_los_montos_y_lo_basico'] = by['casa']['a'] == 100000 and st['ess'] == 600000 and sum(x['a'] for x in st['grp']) == 600000
+    R['ok_repartir_guardar_cambia_el_nombre'] = by['casa'].get('n') == 'Casita'
+    R['ok_repartir_guardar_cierra_la_hoja'] = not (await hoja(pg)).get('abierta')
+    bs = await pg.evaluate("()=>bgState()")
+    R['ok_repartir_la_tarjeta_sigue_con_cajitas'] = bs['ok'] is True and bs['M'] == 600000
+    dif, m, rd, est2 = await revisar_actual(pg, RELOJ, D, etiqueta='[después de repartir] ')
+    R['ok_repartir_la_pantalla_cuadra_con_el_modelo'] = m['ok'] and not dif.d
+    if dif.d:
+        R['info_repartir_dif'] = {k: [str(x) for x in v[:2]] for k, v in dif.d.items()}
+    # tope de 30 y vacío = de fábrica
+    await tocar(pg, T('bg_edit'), exacto=False, dentro='#bgCard'); await esperar(pg, 400)
+    await tocar(pg, 'Casita', exacto=True)
+    h = await hoja(pg)
+    nc = [c for c in h.get('campos', []) if not c['amt']]
+    if nc:
+        idx = [c['amt'] for c in h['campos']].index(False)
+        await escribir(pg, idx, 'x' * 40)
+        await tocar(pg, 'Guardar', exacto=True)
+        n = next(x for x in (await pg.evaluate(JS_ESTADO))['grp'] if x['id'] == 'casa').get('n', '')
+        R['ok_repartir_nombre_de_40_letras_queda_en_30_o_menos'] = 1 <= len(n) <= 30
+        await tocar(pg, T('bg_edit'), exacto=False, dentro='#bgCard'); await esperar(pg, 400)
+        await tocar(pg, n, exacto=True)
+        h = await hoja(pg)
+        idx = [c['amt'] for c in h['campos']].index(False)
+        await escribir(pg, idx, '')
+        await tocar(pg, 'Guardar', exacto=True)
+        n = next(x for x in (await pg.evaluate(JS_ESTADO))['grp'] if x['id'] == 'casa').get('n', '')
+        R['ok_repartir_nombre_vacio_es_el_de_fabrica'] = n == ''
+        nombre_pantalla = await pg.evaluate("()=>(document.querySelector('#bgCard [data-g=casa]')||{}).innerText||''")
+        R['ok_repartir_nombre_vacio_se_ve_Casa'] = hay(T('g_casa'), nombre_pantalla)
+    else:
+        R['ok_repartir_nombre_de_40_letras_queda_en_30_o_menos'] = False
+        R['ok_repartir_nombre_vacio_es_el_de_fabrica'] = False
+        R['ok_repartir_nombre_vacio_se_ve_Casa'] = False
+    # suma en 0: no guarda
+    antes = await pg.evaluate(JS_ESTADO)
+    await tocar(pg, T('bg_edit'), exacto=False, dentro='#bgCard'); await esperar(pg, 400)
+    for i in range(5):
+        await escribir(pg, i, '0')
+    await tocar(pg, 'Guardar', exacto=True)
+    despues = await pg.evaluate(JS_ESTADO)
+    R['ok_repartir_suma_cero_no_guarda'] = despues['ess'] == antes['ess'] and despues['grp'] == antes['grp']
+    await cerrar_todo(pg)
+
+    # ---------------- color (4)
+    est = estado_flujo()
+    await abrir_tab(pg, est)
+    await tocar(pg, T('bg_edit'), exacto=False, dentro='#bgCard'); await esperar(pg, 400)
+    R['ok_color_se_llega_desde_el_boton_de_48'] = await tocar_48(pg, 0)
+    h = await hoja(pg)
+    R['ok_color_titulo_y_frase'] = hay(T('bg_color_t', group='Mi casa'), h.get('titulo', '')) and hay(T('bg_color_b'), h.get('texto', ''))
+    nombres_c = [T(f'c_{c}') for c in COLORES]
+    R['ok_color_los_cinco_nombres_en_orden'] = all(n in h.get('texto', '') for n in nombres_c) and \
+        [h['texto'].find(n) for n in nombres_c] == sorted(h['texto'].find(n) for n in nombres_c)
+    circ = await pg.evaluate("""()=>{const sh=document.getElementById('sheet');const rgbDe=css=>{const d=document.createElement('div');d.style.cssText='position:absolute;width:1px;height:1px;background:'+css;document.body.appendChild(d);const c=getComputedStyle(d).backgroundColor;d.remove();return c};
+      const out=[...sh.querySelectorAll('button,[role=button],[data-action]')].map(b=>({r:b.getBoundingClientRect(),q:getComputedStyle(b)})).filter(o=>Math.abs(o.r.width-o.r.height)<1.6&&o.r.width>=40&&o.r.width<=64&&parseFloat(o.q.borderTopLeftRadius)>=o.r.width/2-1)
+        .map(o=>({w:Math.round(o.r.width),fondo:o.q.backgroundColor,borde:o.q.borderTopWidth,borde_color:o.q.borderTopColor,x:o.r.left}));
+      return {circ:out.sort((a,b)=>a.x-b.x),text:rgbDe('var(--text)'),cta:rgbDe('var(--cta)'),tok:['dorado','verde','celeste','rosado','violeta'].map(k=>rgbDe('var(--g-'+k+')'))}}""")
+    R['ok_color_cinco_circulos'] = len(circ['circ']) == 5
+    R['ok_color_los_colores_son_los_de_D4_y_no_el_azul'] = sorted(c['fondo'] for c in circ['circ']) == sorted(circ['tok']) and circ['cta'] not in [c['fondo'] for c in circ['circ']]
+    sel = [c for c in circ['circ'] if c['borde'] == '3px']
+    R['ok_color_solo_el_elegido_tiene_borde_de_3_px'] = len(sel) == 1 and all(c['borde'] != '3px' for c in circ['circ'] if c is not sel[0])
+    R['ok_color_el_borde_es_el_color_del_texto'] = len(sel) == 1 and sel[0]['borde_color'] == circ['text']
+    R['ok_color_el_elegido_es_el_de_ahora'] = len(sel) == 1 and sel[0]['fondo'] == circ['tok'][0]       # Casa de fábrica: dorado
+    # elegir el rosado
+    # se toca el círculo (el cuarto de izquierda a derecha, Rosado, según el orden de 6u.5)
+    await pg.evaluate("""()=>{const sh=document.getElementById('sheet');const c=[...sh.querySelectorAll('button,[role=button],[data-action]')].map(b=>({b,r:b.getBoundingClientRect(),q:getComputedStyle(b)}))
+      .filter(o=>Math.abs(o.r.width-o.r.height)<1.6&&o.r.width>=40&&o.r.width<=64&&parseFloat(o.q.borderTopLeftRadius)>=o.r.width/2-1).sort((a,b)=>a.r.left-b.r.left);
+      document.querySelectorAll('[data-v780]').forEach(e=>e.removeAttribute('data-v780'));if(c[3])c[3].b.setAttribute('data-v780','1')}""")
+    await pg.click('[data-v780="1"]'); await esperar(pg, 500)
+    circ2 = await pg.evaluate("""()=>{const sh=document.getElementById('sheet');return [...sh.querySelectorAll('button,[role=button],[data-action]')].map(b=>({r:b.getBoundingClientRect(),q:getComputedStyle(b)})).filter(o=>Math.abs(o.r.width-o.r.height)<1.6&&o.r.width>=40&&o.r.width<=64&&parseFloat(o.q.borderTopLeftRadius)>=o.r.width/2-1).map(o=>({fondo:o.q.backgroundColor,borde:o.q.borderTopWidth,x:o.r.left})).sort((a,b)=>a.x-b.x)}""")
+    marcado = [c for c in circ2 if c['borde'] == '3px']
+    R['ok_color_elegir_mueve_el_borde'] = len(marcado) == 1 and marcado[0]['fondo'] == circ['tok'][3]
+    R['ok_color_Listo_vuelve_a_repartir'] = await tocar(pg, 'Listo', exacto=True)
+    h = await hoja(pg)
+    R['ok_color_Listo_deja_la_hoja_de_repartir'] = hay(T('bg_split_t'), h.get('titulo', ''))
+    await tocar(pg, 'Guardar', exacto=True)
+    st = await pg.evaluate(JS_ESTADO)
+    R['ok_color_Guardar_guarda_el_color'] = next(x for x in st['grp'] if x['id'] == 'casa')['c'] == 'rosado'
+    punto = await pg.evaluate("""()=>{const c=document.querySelector('#bgCard [data-g=casa]');const rgbDe=css=>{const d=document.createElement('div');d.style.cssText='position:absolute;width:1px;height:1px;background:'+css;document.body.appendChild(d);const x=getComputedStyle(d).backgroundColor;d.remove();return x};
+      const ps=[...c.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect(),q=getComputedStyle(e);return r.width>=5&&r.width<=24&&Math.abs(r.width-r.height)<1.5&&parseFloat(q.borderTopLeftRadius)>=r.width/2-1&&!(e.textContent||'').trim()&&q.backgroundColor!=='rgba(0, 0, 0, 0)'}).map(e=>getComputedStyle(e).backgroundColor);
+      return {ps,rosado:rgbDe('var(--g-rosado)')}}""")
+    R['ok_color_la_cajita_toma_el_color_nuevo'] = punto['rosado'] in punto['ps']
+    await cerrar_todo(pg)
+
+    # ---------------- desde_B0 (5)
+    e0 = est_base(grp=grp_de({'casa': 300000, 'comida': 200000, 'pasajes': 0, 'familia': 0, 'gustos': 0}), essentials=800000)       # Σ = 500,000 ≠ 800,000
+    await abrir_tab(pg, e0)
+    R['ok_desde_B0_la_tarjeta_dice_Reparti'] = hay(T('bg_start'), await pg.evaluate("()=>(document.getElementById('bgCard')||{}).innerText||''"))
+    await pg.locator('#bgCard').scroll_into_view_if_needed(); await pg.click('#bgCard'); await esperar(pg, 500)
+    h = await hoja(pg)
+    valores = [a_num('₡' + c['valor']) if c['valor'] else None for c in h.get('campos', [])]
+    R['ok_desde_B0_montos_guardados_ya_escritos'] = valores == [300000, 200000, 0, 0, 0] or valores == [300000, 200000, None, None, None]
+    R['ok_desde_B0_frase_Hoy_tenes'] = hay(T('bg_now', amount='₡800,000'), h.get('texto', ''))
+    await cerrar_todo(pg)
+
+    # ---------------- puertas (6)
+    await abrir_tab(pg, estado_flujo())
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(_){}shEss()}"); await esperar(pg, 500)
+    R['ok_puertas_la_hoja_Lo_basico_tiene_la_fila'] = await tocar(pg, T('pf_row'), exacto=False)
+    await esperar(pg, 700)
+    llego = await pg.evaluate("""()=>{const sh=document.getElementById('sheet');const c=document.getElementById('bgCard');const r=c?c.getBoundingClientRect():null;
+      return {hoja:!!sh&&sh.classList.contains('open'),tab:tab,card:!!r&&r.width>0,enPantalla:!!r&&r.bottom>0&&r.top<innerHeight}}""")
+    R['ok_puertas_fila_lleva_a_la_tarjeta'] = (not llego['hoja']) and llego['tab'] == 'savings' and llego['card'] and llego['enPantalla']
+    R['info_puertas_fila_llegada'] = llego
+    # con el PRO apagado todo queda como hoy
+    ap = estado_flujo(); ap['pro']['on'] = False
+    await abrir_tab(pg, ap)
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(_){}shEss()}"); await esperar(pg, 500)
+    await tocar(pg, T('pf_row'), exacto=False)
+    await esperar(pg, 600)
+    h = await hoja(pg)
+    R['ok_puertas_PRO_apagado_sigue_como_hoy_Activar'] = bool(h.get('abierta')) and hay(T('pf_on'), h.get('texto', ''))
+    await cerrar_todo(pg)
+    # la cajita de Hoy que abre «Lo básico» (el spec dice «tocar “Lo básico” en Hoy»): se busca en Hoy y en el recibo de “Hasta tu día de pago”
+    # El spec dice «tocar “Lo básico” en Hoy» pero Hoy (v7.70.4) no tiene un elemento así: el «Lo básico» que se toca es la fila de «Tu mes» en Tu plata
+    # (data-action="ess"). Se mira esa fila y se anota (el spec no dice cuál elemento de Hoy es); no hace fallar la prueba.
+    await abrir_tab(pg, estado_flujo())
+    fila = await pg.evaluate("()=>{const f=document.querySelector('#payOrder [data-action=ess]');return !!f}")
+    R['info_puertas_la_fila_Lo_basico_de_Tu_mes_existe'] = fila
+    if fila:
+        await pg.locator('#payOrder [data-action=ess]').first.scroll_into_view_if_needed()
+        await pg.click('#payOrder [data-action=ess]'); await esperar(pg, 700)
+        llego = await pg.evaluate("""()=>{const sh=document.getElementById('sheet');const c=document.getElementById('bgCard');const r=c?c.getBoundingClientRect():null;
+          return {hoja:!!sh&&sh.classList.contains('open'),tab:tab,enPantalla:!!r&&r.bottom>0&&r.top<innerHeight}}""")
+        R['info_puertas_la_fila_Lo_basico_de_Tu_mes_lleva_a_la_tarjeta'] = (not llego['hoja']) and llego['tab'] == 'savings' and llego['enPantalla']
+    await cerrar_todo(pg)
+    R['errores'] = errs
+    return R
+
+
+if __name__ == '__main__':
+    solo_este('c11-hojas', caso)

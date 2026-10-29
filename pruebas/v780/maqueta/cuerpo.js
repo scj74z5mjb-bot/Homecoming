@@ -22,7 +22,7 @@ st.textContent=':root{--g-dorado:#B17F21;--g-verde:#37875A;--g-celeste:#2794C6;-
 +'#bgCard .bgt{height:8px;border-radius:4px;background:var(--hair);overflow:hidden;margin-top:6px}#bgCard .bgt i{display:block;height:100%}'
 +'#bgCard .bgp{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}#bgOther{display:flex;justify-content:space-between;width:100%;margin-top:10px;padding:10px;border:1px solid var(--hair);border-radius:14px;background:none;font:inherit;color:inherit}';
 {const L={parejas_desiguales:'#bgCard .bgg{align-items:start}',scroll_de_lado:'#bgCard{width:calc(100% + 60px)}',caja_recortada:'#bgCard .bgb{height:52px;overflow:hidden}',una_columna:'#bgCard .bgg{grid-template-columns:1fr}',
-  caja_sale:'#bgCard .bgb{position:relative;left:34px}',numero_cortado:'#bgCard .big{width:90px;overflow:hidden;white-space:nowrap}',contraste_noche:':root:not(.light) #bgCard .bgb{color:#2a2a30}'};
+  caja_sale:'#bgCard .bgb{position:relative;left:34px}',numero_cortado:'#bgCard .big{display:block;width:90px;overflow:hidden;white-space:nowrap}',contraste_noche:':root:not(.light) #bgCard .bgb{color:#2a2a30}'};
 if(L[MUT])st.textContent+=L[MUT];}
 document.head.appendChild(st);
 
@@ -121,6 +121,19 @@ function parche(){
   if(anchor)anchor.parentNode.insertBefore(sec,anchor);else view.appendChild(sec);
   if(BG_ARRIBA&&$('mnTop')&&sec.nextSibling!==$('mnTop')){}
 }
+/* ---- B9 · la quincena de hoy: Gh = máx(0, Sgh − eh) + Oh */
+const proQuin0=proQuin;
+proQuin=function(){const Q=proQuin0();if(!Q)return Q;
+  const bs=bgState(),hoy=localISO(),I=Q.I;let Sgh=0,Oh=0;
+  for(const x of ((S.pro&&S.pro.g)||[])){if(x&&x.d>=I&&x.d<=hoy){if(x.k==='otros')Oh+=x.a;else if(IDS.includes(x.k))Sgh+=x.a}}
+  let Gh=bs.ok?Math.max(0,Sgh-Q.eh)+Oh:0;
+  if(MUT==='quin_sin_O')Gh=bs.ok?Math.max(0,Sgh-Q.eh):0;
+  if(MUT==='quin_sin_max')Gh=bs.ok?(Sgh-Q.eh)+Oh:0;
+  if(MUT==='quin_todo')Gh=bs.ok?Sgh+Oh:0;
+  if(MUT==='quin_en_b0')Gh=Math.max(0,Sgh-Q.eh)+Oh;
+  const qh=Q.h===1?Q.q1:Q.q2,qhp=qh-Gh,q1p=Q.h===1?qhp:Q.q1,q2p=Q.h===2?qhp:Q.q2,pl=(u,v)=>u<0&&v>=-u?-u:v<0&&u>=-v?-v:null;
+  const move=Gh>0&&Q.h===1?pl(q1p,Q.q2):pl(Q.q1,Q.q2),short=move==null&&qh>=0&&qhp<0?-qhp:null;
+  return Object.assign({},Q,{Gh,qh,qhp,q1p,q2p,move,short});};
 const render0=render;
 render=function(){const r=render0.apply(this,arguments);try{parche()}catch(e){console.error('maqueta: '+e)}return r};
 try{render()}catch(e){}
