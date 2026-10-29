@@ -1,5 +1,9 @@
 """_v770.py · lo que comparten las pruebas de la v7.70 «PRO» (spec 6q). No es una prueba.
 
+Puesta al día con el spec «6u, v7.80» (la v7.80 cambió el PRO a grupos con cajitas): `gasto` ya no lleva `g` (B3), `est_pro` guarda los grupos (`grp`, B1),
+LEER lee `bgState()` (6u.6) y `dayAmount()` (B7), y el azar trae grupos buenos, que no suman y sin guardar (B0). Lo que 6u.3 retiró (proBox, proWeek,
+proBars, proSpent) ya no se lee.
+
 Se apoya en v766/_v766.py (y por él en v765 y v764): Playwright, reloj fijo, el estado escrito a mano, un JSON por caso, claves «ok_*» que deben
 ser verdaderas, «ok_control_*» que demuestran que el caso mide algo, «info_*» que solo se leen, «errores*» vacíos, assert al final.
 
@@ -28,24 +32,29 @@ def pro(g=(), on=True, q=None):
     return {'on': on, 'g': list(g), 'q': q or {'on': False, 'a': 0}}
 
 
-def gasto(i, d, a, k='', m='', src='pegado'):
-    return {'id': f'g{i}', 'd': d, 'a': a, 'k': k, 'g': M.grp(k), 'm': m, 'src': src}
+def gasto(i, d, a, k='otros', m='', src='pegado'):
+    """Un gasto de la v7.80 (6u.2 B3): k ∈ casa, comida, pasajes, familia, gustos u otros; g ya no se usa."""
+    return {'id': f'g{i}', 'd': d, 'a': a, 'k': k, 'm': m, 'src': src}
 
 
-def est_pro(g=(), on=True, q=None, debts=(), payments=(), **k):
+def est_pro(g=(), on=True, q=None, debts=(), payments=(), grp=None, **k):
+    """grp: None (sin grupos guardados, B0), 'auto' (los 5 grupos con Σ a = lo básico, M.repartir) o la lista que se quiera guardar (B1)."""
     base = dict(salary=1450000, essentials=800000, budget=0, payday=30, fund={'balance': 0, 'monthly': 0, 'log': []}, yearly=[], name='Ana',
                 tips=dict(TIPS), toured=True)
     base.update(k)
     e = estado(list(debts), list(payments), **base)
     e['pro'] = pro(g, on, q)
+    if grp == 'auto':
+        grp = M.repartir(round(e['essentials']))
+    if grp is not None:
+        e['pro']['grp'] = [dict(x) for x in grp]
     return e
 
 
-# lo que se lee de la app: las cinco partes (las mismas de monthParts, que ya prueban otras) y lo del PRO
-LEER = r"""()=>{const p=monthParts(),f=freeCash(),has=typeof proBox==='function';
-  return {parts:{inc:p.inc,ess:p.ess,debt:p.debt,fund:p.fund,yr:p.yr,live:p.live,free:f},has,
-    box:has?proBox():null,week:has?(w=>({W:w.W,n:w.n}))(proWeek()):null,bars:has?proBars():null,quin:has?proQuin():null,spent:has?proSpent():null,
-    list:has?proList().length:null,
+# lo que se lee de la app: las cinco partes (las mismas de monthParts, que ya prueban otras) y lo del PRO de 6u.6 (bgState) y B7 (dayAmount)
+LEER = r"""()=>{const p=monthParts(),f=freeCash(),has=typeof proQuin==='function',hb=typeof bgState==='function';
+  return {parts:{inc:p.inc,ess:p.ess,debt:p.debt,fund:p.fund,yr:p.yr,live:p.live,free:f},has,hb,bg:hb?bgState():null,day:typeof dayAmount==='function'?dayAmount():null,
+    quin:has?proQuin():null,list:typeof proList==='function'?proList().length:null,
     rows:(p.debt>0?monthPayments():[]).map(x=>({due:dueThisMonth(x.d),gone:!!x.d.gone,plan:x.plan,paidTotal:x.paidTotal||0,part:x.part||0,paid:!!x.paid}))}}"""
 
 
@@ -60,10 +69,6 @@ def filas_peso(app):
     deudas vivas y lo pagado en las quitadas; sin deudas con saldo, lo pagado."""
     live = app['parts']['live']
     return [(x['due'], (x['plan'] or 0) if (live and not x['gone']) else x['paidTotal']) for x in app['rows']]
-
-
-def pagado_filas(app):
-    return sum(x['paidTotal'] + x['part'] for x in app['rows'])
 
 
 def dia(s):
@@ -108,10 +113,25 @@ def azar(rng, hoy):
         if rng.random() < .05:
             x = dict(x, k='xx')
         if rng.random() < .1:
-            x = dict(x, g='b' if M.grp(x['k']) == 'q' else 'q')   # g que no calza con k: manda k (R1)
+            x = dict(x, g=rng.choice(['b', 'q', 'zz']))   # g ya no se usa (6u.2 B3): lo que traiga no cambia nada
         g.append(x)
     q = {'on': rng.random() < .8, 'a': rng.choice([1, 300000, 700000, 999999, 2000000, 0])}
     cur = '₡' if rng.random() < .85 else '$'
+    # los grupos (6u.2 B0/B1): buenos (Σ a = lo básico), que no suman (B0), con montos en 0 (B1c) o sin guardar
+    r = rng.random()
+    ei = round(ess)
+    if r < .62 and ei > 0:
+        grp = M.repartir(ei)
+        if rng.random() < .3:   # otro reparto, con un grupo en 0 (a_i = 0, B6)
+            grp = [dict(x, a=0) for x in grp]
+            grp[rng.randrange(5)]['a'] = ei
+            grp[rng.randrange(5)]['c'] = rng.choice(M.COLORES)
+    elif r < .72 and ei > 0:
+        grp = [dict(x, a=x['a'] + (1000 if x['id'] == 'casa' else 0)) for x in M.repartir(ei)]   # no suman lo básico
+    elif r < .8:
+        grp = [dict(x, a=0) for x in M.repartir(max(ei, 5))]                                       # todo en 0
+    else:
+        grp = None
     e = est_pro(g, on=rng.random() < .9, q=q, debts=debts, payments=pays, salary=sal, essentials=ess, budget=budget, payday=pd,
-                fund={'balance': rng.choice([0, 50000]), 'monthly': fm, 'log': log}, yearly=yr, cur=cur)
+                fund={'balance': rng.choice([0, 50000]), 'monthly': fm, 'log': log}, yearly=yr, cur=cur, grp=grp)
     return e

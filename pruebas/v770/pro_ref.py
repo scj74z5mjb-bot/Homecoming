@@ -1,4 +1,8 @@
-"""pro_ref.py · el modelo del PRO (spec 6q.2 y 6q.3), en Python puro con enteros. No es una prueba.
+"""pro_ref.py · el modelo del PRO (spec 6q.2 y 6q.3, al día con 6u, v7.80), en Python puro con enteros. No es una prueba.
+
+Puesta al día con el spec «6u, v7.80» (29 oct): cada cambio de esta versión del modelo cita su línea de 6u. Salen las funciones de lo que 6u.3 retiró
+(`caja` = «Por semana», N2 y N3; `semana` = «Esta semana», R8; `barras` = las barras de «Tu mes», R9): ya no hay nada que modelar. R3, R4 y R5 las
+reemplazan B4 a B7 (`sumas`, `bg`). Lo que no se nombra en 6u.3 sigue como estaba (R1, R2, R10, R12, R14, R16).
 
 Se escribió desde el texto del spec 6q (R1–R17, R2b, R10b; N1–N10) y de pro-reglas §3, no desde el JS de la app. De la app solo toma lo que ya
 prueban otras pruebas: las cinco partes de monthParts() (ver `libre` de v766/_v766.py) y, para la quincena, las filas de monthPayments() con
@@ -9,14 +13,20 @@ lector de montos de aquí no copia el de la app: recorre el texto con otra forma
 """
 import datetime, math, re
 
-# ---------------------------------------------------------------- R1 y R3
-GRUPOS = ('com', 'pas', 'rec', 'gus', '')
+# ---------------------------------------------------------------- R1 y B3
+# 6u.2 B3: «k ∈ los 5 id u otros»; los gastos de la v7.70 se pasan al abrir la app y al leer un archivo viejo (com → comida, pas → pasajes, rec → casa,
+# gus → gustos, '' → otros); cualquier otro k se descarta; g deja de usarse.
+BG_IDS = ('casa', 'comida', 'pasajes', 'familia', 'gustos')
+GRUPOS = BG_IDS + ('otros',)
+VIEJOS = {'com': 'comida', 'pas': 'pasajes', 'rec': 'casa', 'gus': 'gustos', '': 'otros'}
+COLORES = ('dorado', 'verde', 'celeste', 'rosado', 'violeta')          # 6u.2 B1 y D4
+DE_FABRICA = dict(zip(BG_IDS, COLORES))                                 # D4 (el orden de D1: Casa dorado, Comida verde, Pasajes celeste, Familia rosado, Gustitos violeta)
 SRC = ('pegado', 'buzon', 'app', 'ejemplo', 'mano')
 
 
-def grp(k):
-    """R3: Comida, Pasajes o gasolina y Recibos salen de lo básico (b); Gustitos y Sin grupo, de lo que te queda (q). Manda k (R1)."""
-    return 'b' if k in ('com', 'pas', 'rec') else 'q'
+def migrar(k):
+    """6u.2 B3: el k de un gasto de la v7.70 pasa al nuevo; un k ya nuevo o raro se queda como está (si es raro, vale() lo descarta)."""
+    return VIEJOS[k] if isinstance(k, str) and k in VIEJOS else k
 
 
 def fecha_ok(s):
@@ -30,7 +40,7 @@ def fecha_ok(s):
 
 
 def vale(x):
-    """R1, R14, R16: un gasto que cuenta. Un monto que no es entero, 0, negativo, NaN, infinito o de 10¹² o más no cuenta."""
+    """R1, R14, R16 y 6u.2 B3: un gasto que cuenta. Un monto que no es entero, 0, negativo, NaN, infinito o de 10¹² o más no cuenta."""
     if not isinstance(x, dict) or '__proto__' in x:
         return False
     a = x.get('a')
@@ -227,83 +237,72 @@ def periodo(hoy, P):
     return last, nxt, (nxt - last).days
 
 
-def dias_que_faltan(hoy, P):
-    """d: de hoy al siguiente día de pago, nunca menos de 1; el día de pago, el período entero."""
-    _, nxt, _ = periodo(hoy, P)
-    return max(1, (nxt - hoy).days)
+def dias_periodo(hoy, P):
+    """6u.2 B7 (con 6o.1 C1 y C2): «Por día» se reparte entre los días del período (de un pago al siguiente), nunca entre los que faltan."""
+    return periodo(hoy, P)[2]
 
 
-def lunes(hoy):
-    return hoy - datetime.timedelta(days=hoy.weekday())
-
-
-# ---------------------------------------------------------------- R4, R5
-def suma(gs, a, b):
-    B = Q = 0
+# ---------------------------------------------------------------- 6u.2 B4 a B7 (reemplazan R3, R4 y R5)
+def sumas(gs, a, b):
+    """B4 (como R4): un gasto cuenta si L ≤ d ≤ hoy. B5: lo gastado por grupo (los 5 id y 'otros')."""
+    s = {k: 0 for k in GRUPOS}
     for x in gs:
         if a <= x['d'] <= b:
-            if grp(x['k']) == 'b':
-                B += int(x['a'])
-            else:
-                Q += int(x['a'])
-    return B, Q
+            s[x['k']] += int(x['a'])
+    return s
 
 
-def gastado(est, hoy, ess):
-    """R4 y R5: (B, Q, G) del período L ≤ d ≤ hoy, con G = Q + máx(0, B − ess)."""
-    L, _, _ = periodo(hoy, est['payday'])
-    B, Q = suma(validos(est), L.isoformat(), hoy.isoformat())
-    return B, Q, Q + max(0, B - ess)
-
-
-# ---------------------------------------------------------------- R7 (N2, N3)
-def caja(est, hoy, parts):
-    """N2: None (sin cajita) o (clase, monto, r, d, por_dia). clase: 'short' | 'until' | 'week'."""
-    inc, ess, free = parts['inc'], parts['ess'], parts['free']
-    if not (ess > 0 and inc > 0 and free > 0):
+def montos(est):
+    """Los montos guardados de S.pro.grp ({id: a}) o None si no hay grupos guardados (B0)."""
+    p = est.get('pro')
+    g = p.get('grp') if isinstance(p, dict) else None
+    if not isinstance(g, list):
         return None
-    _, _, G = gastado(est, hoy, ess)
-    r = free - G
-    st = 1000 if est.get('cur', '₡') in ('₡', '', None) else 1
-    d = dias_que_faltan(hoy, est['payday'])
-    if r < 0:
-        return ('short', -r, r, d, None)
-    if d < 7:
-        return ('until', (r // st) * st, r, d, None)
-    per = r // d
-    return ('week', (7 * per // st) * st, r, d, per)
+    return {x['id']: x['a'] for x in g}
 
 
-# ---------------------------------------------------------------- R8 (N4)
-def semana(est, hoy):
-    a, b = lunes(hoy).isoformat(), hoy.isoformat()
-    L = [x for x in validos(est) if a <= x['d'] <= b]
-    return sum(int(x['a']) for x in L), sum(1 for x in L if x['k'] == '')
-
-
-# ---------------------------------------------------------------- R9 (N5)
-def barras(est, hoy, parts, pagado_filas):
-    """(lo básico, deudas, ahorro, total, línea del total). pagado_filas: Σ (paidTotal + part) de las filas de «Pagos de este mes»."""
-    ess, free, debt, fund = parts['ess'], parts['free'], parts['debt'], parts['fund']
-    B, _, G = gastado(est, hoy, ess)
-    b_ess = min(1, B / ess) if ess > 0 else 0
-    b_debt = None
-    if debt > 0:
-        b_debt = min(1, pagado_filas / debt) if parts['live'] else 1
+def bg(est, hoy, parts):
+    """B0, B1b, B1d, B4, B5, B6 y B7. Devuelve lo que bgState() de 6u.6 (ok, M, X, Sg, O, G) más s y r por grupo.
+    ok (B0): grupos guardados, Σ a > 0 y Σ a = ess; con el PRO apagado la tarjeta no existe (6u.4 punto 6: «todo queda como hoy») y con inc = 0 o
+    ess = 0 tampoco (B1b). Sin ok: M = ess y G = 0 (B1d). Con ok: M = Σ a, X = M − Sg, G = máx(0, Sg − M) + O, r_i = a_i − s_i."""
     L, _, _ = periodo(hoy, est['payday'])
-    add = sum(x['amount'] for x in est['fund'].get('log', []) if x['amount'] > 0 and x['date'] >= L.isoformat())
-    b_fund = min(1, add / fund) if fund > 0 else None
-    b_tot = min(1, G / free) if free > 0 else None
-    linea = None
-    if free > 0 and G > 0:
-        linea = ('short', G - free) if G > free else ('spent', G)
-    return b_ess, b_debt, b_fund, b_tot, linea
+    s = sumas(validos(est), L.isoformat(), hoy.isoformat())
+    Sg, O = sum(s[k] for k in BG_IDS), s['otros']
+    a = montos(est)
+    suma_a = sum(a.values()) if a else 0
+    p = est.get('pro')
+    ok = bool(a) and isinstance(p, dict) and p.get('on') is True and parts['inc'] > 0 and parts['ess'] > 0 and suma_a > 0 and suma_a == parts['ess']
+    Mm = suma_a if ok else parts['ess']
+    return dict(ok=ok, M=Mm, X=Mm - Sg, Sg=Sg, O=O, G=(max(0, Sg - Mm) + O) if ok else 0, s=s,
+                r={k: (a or {}).get(k, 0) - s[k] for k in BG_IDS}, L=L)
+
+
+def queda(parts, G):
+    """B7: «Lo que te queda» es free − G."""
+    return parts['free'] - G
+
+
+def por_dia(parts, G, hoy, P, cur='₡'):
+    """B7: dayAmount() con free − G: ⌊⌊(free − G) ÷ días⌋ ÷ paso⌋ × paso (paso 100 en ₡, 1 en otra moneda); 0 si free − G ≤ 0 (C5)."""
+    q = queda(parts, G)
+    st = 100 if cur in ('₡', '', None) else 1
+    return 0 if q <= 0 else (q // dias_periodo(hoy, P)) // st * st
+
+
+def repartir(ess):
+    """Unos montos para los 5 grupos que suman ess (fixtures): 35 % Casa, 25 % Comida, 15 % Pasajes, 10 % Familia, el resto Gustitos."""
+    ess = int(ess)
+    a = {'casa': ess * 35 // 100, 'comida': ess * 25 // 100, 'pasajes': ess * 15 // 100, 'familia': ess * 10 // 100}
+    a['gustos'] = ess - sum(a.values())
+    return [dict(id=k, n='', a=a[k], c=DE_FABRICA[k]) for k in BG_IDS]
 
 
 # ---------------------------------------------------------------- R10, R10b (N6–N10)
 def quincena(est, hoy, parts, filas):
     """filas: [(vence este mes, peso)] de «Pagos de este mes» (el peso: la parte del plan con deudas con saldo; lo pagado en las quitadas y sin deudas con saldo).
-    Devuelve None (sin cajitas) o un dict con q1, q2, la de hoy, la frase."""
+    Devuelve None (sin cajitas) o un dict con q1, q2, la de hoy, la frase.
+    6u.2 B9: Gh = máx(0, Sgh − eh) + Oh, con Sgh la suma de los 5 grupos y Oh lo de «Otros» desde el 1 o el 16 (antes: Gh = Qh + máx(0, Bh − eh), con
+    Gustitos y Sin grupo enteros en Qh). Sin cajitas de lo básico (B0, B1b) no se resta nada (B1d: Gh = 0)."""
     p = est.get('pro') or {}
     q = p.get('q') or {}
     inc, ess, yr, debt, fund = parts['inc'], parts['ess'], parts['yr'], parts['debt'], parts['fund']
@@ -318,8 +317,9 @@ def quincena(est, hoy, parts, filas):
     h = 1 if hoy.day <= 15 else 2
     I = hoy.replace(day=1 if h == 1 else 16)
     eh = e1 if h == 1 else e2
-    Bh, Qh = suma(validos(est), I.isoformat(), hoy.isoformat())
-    Gh = Qh + max(0, Bh - eh)
+    sh = sumas(validos(est), I.isoformat(), hoy.isoformat())
+    Sgh, Oh = sum(sh[k] for k in BG_IDS), sh['otros']
+    Gh = (max(0, Sgh - eh) + Oh) if bg(est, hoy, parts)['ok'] else 0
     qh = q1 if h == 1 else q2
     qhp = qh - Gh
     q1p = qhp if h == 1 else q1
