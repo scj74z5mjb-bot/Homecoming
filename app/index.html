@@ -692,6 +692,8 @@ body.compacta #view .focus-card.franja>.fr-art{margin-top:-46%}body.compacta #vi
 :root[data-theme="light"],:root.light{--g-dorado:#A77612;--g-verde:#297A4F;--g-celeste:#3D93BF;--g-rosado:#C0688E;--g-violeta:#8867DA}
 .bg-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
 .bg-b{display:block;height:8px;border-radius:4px;background:var(--hair);overflow:hidden;margin-top:10px}.bg-b i{display:block;height:100%;background:var(--c);border-radius:4px}
+.bg-b.over{box-shadow:inset 0 0 0 1.5px var(--c)} /* 2B (29 oct): te pasaste = rayada, sin rojo */
+.bg-b.over i{background:repeating-linear-gradient(135deg,var(--c) 0 6px,transparent 6px 10px)}
 #bgCard .bar.bg-big i{background:var(--cta)}#bgCard .bg-hint{margin:12px 0}#bgCard .bg-caj{margin:0}#bgCard .bg-caj .cajita:nth-child(6){grid-column:auto}#bgOther{margin-top:12px}#bgCard .doors{margin-top:12px}#bgCard .doors .door{border-top:0;margin-top:0}
 .bg-caj .sub b{font-weight:700;color:var(--text)}
 .bg-h{display:flex;align-items:center}.bg-left{margin:6px 0 0}.bg-last{margin-top:22px}.bg-now{margin:0 0 12px}
@@ -2213,10 +2215,10 @@ function pfBar(c,w){return w==null?'':`<span class="pfbar" aria-hidden="true" st
 /* N4, N7, N9 · lo del PRO que va dentro de «Tu mes», debajo del total: «Esta semana» y «Sin grupo» (de papel; 70-Q8: sin gastos esta semana no salen) y la quincena con su frase */
 /* v7.80 · spec 6u.4 · la tarjeta de lo básico (pantalla 1): número X, barra azul, 5 cajitas de papel en 2 × 3 con su punto y su barrita, la sexta «Lo básico al mes», la fila de «Otros» y «Pegar lo del banco» debajo. Sin grupos (B0), solo «Repartí lo básico en grupos ›» */
 function bgPct(n,d){return d>0?Math.max(0,Math.min(100,n/d*100)):100;}
-function bgB(c,w){return `<span class="bg-b" aria-hidden="true" style="--c:var(--g-${c})"><i style="width:${w.toFixed(1)}%"></i></span>`;}
+function bgB(c,w,o){return `<span class="bg-b${o?' over':''}" aria-hidden="true" style="--c:var(--g-${c})"><i style="width:${w.toFixed(1)}%"></i></span>`;}
 function bgCaj(g){const lab=`<span class="bg-dot" style="--c:var(--g-${g.c})" aria-hidden="true"></span>${bgName(g)}`;
   const num=g.a>0?pfSigned(g.r):g.s>0?pfSigned(-g.s):t('bg_none'),sub=g.a>0?(g.r<0?`<b>${t('bg_over')}</b>`:t('bg_de',{amount:money(g.a)})):g.s>0?t('bg_none'):'';
-  return cajita('bgC_'+g.id,'bg-g',` data-g="${g.id}"`,lab,num,sub+bgB(g.c,g.a>0?bgPct(g.s,g.a):g.s>0?100:0),g.a>0||g.s>0?'':'txt');}
+  return cajita('bgC_'+g.id,'bg-g',` data-g="${g.id}"`,lab,num,sub+bgB(g.c,g.a>0?bgPct(g.s,g.a):g.s>0?100:0,g.s>g.a),g.a>0||g.s>0?'':'txt');}
 function bgCard(){const B=bgState(),paste=`<button class="btn soft wide pf-paste" data-action="pf-paste">${t('pf_paste')}</button>`;if(!B.on)return '';
   if(!B.ok)return `<section class="card" id="bgCard"><div class="eyebrow">${t('bg_title')}</div><div class="doors">${door('bg-split',t('bg_start'))}</div></section>${paste}`;
   return `<section class="card" id="bgCard"><div class="eyebrow">${t('bg_title')}</div><div class="big">${pfSigned(B.X)}</div><p class="money">${t(B.X<0?'bg_over_of':'bg_of',{amount:money(B.M)})}</p><div class="bar bg-big" aria-hidden="true"><i style="width:${bgPct(B.Sg,B.M).toFixed(1)}%"></i></div>
@@ -2227,7 +2229,7 @@ function bgGo(){if(sheetOpen())closeSheet(true);tab='savings';render();const el=
 function bgList(k){const a=localISO(paydays().last),b=localISO();return proList().map((x,i)=>({x,i})).filter(o=>o.x.k===k&&o.x.d>=a&&o.x.d<=b).sort((u,v)=>v.x.d.localeCompare(u.x.d)||v.i-u.i).map(o=>o.x);}
 function bgRow(x){return `<button class="row-btn" data-action="pf-g" data-id="${esc(x.id)}"><div class="name">${x.m?esc(x.m):bgKName(x.k)}<small>${dateWords(x.d)}</small></div><div class="amt">${money(x.a)}</div><span class="chev">›</span></button>`;}
 function shBgGroup(id){const B=bgState(),g=B.grp.find(x=>x.id===id);if(!B.ok||!g){closeSheet();return;}const L=bgList(id),nm=bgName(g);
-  openSheet(`<h3 class="bg-h"><span class="bg-dot" style="--c:var(--g-${g.c})" aria-hidden="true"></span>${nm}</h3><p class="body bg-left">${g.a>0?(g.r>=0?t('bg_left_of',{left:`<strong>${money(g.r)}</strong>`,amount:money(g.a)}):`<strong>${pfSigned(g.r)}</strong> ${t('bg_over_of',{amount:money(g.a)})}`):t('bg_none')}</p>${bgB(g.c,g.a>0?bgPct(g.s,g.a):g.s>0?100:0)}
+  openSheet(`<h3 class="bg-h"><span class="bg-dot" style="--c:var(--g-${g.c})" aria-hidden="true"></span>${nm}</h3><p class="body bg-left">${g.a>0?(g.r>=0?t('bg_left_of',{left:`<strong>${money(g.r)}</strong>`,amount:money(g.a)}):`<strong>${pfSigned(g.r)}</strong> ${t('bg_over_of',{amount:money(g.a)})}`):t('bg_none')}</p>${bgB(g.c,g.a>0?bgPct(g.s,g.a):g.s>0?100:0,g.s>g.a)}
   ${field('bgAmt',t('pf_hand_q'),'','data-amt')}<div class="btnrow"><button class="btn wide" data-action="bg-log" data-g="${g.id}">${t('bg_log',{group:nm})}</button></div>
   ${L.length?`<div class="eyebrow bg-last">${t('bg_last')}</div>${L.slice(0,2).map(bgRow).join('')}<div class="doors">${door('bg-list',L.length===1?t('bg_all_one'):t('bg_all',{n:L.length}),'',` data-l="${g.id}"`)}</div>`:''}`,{k:'bg:'+id,f:()=>shBgGroup(id)});}
 function bgLog(id){const f=$('bgAmt'),v=f?Math.round(numS(f.value)):0;if(!BG_IDS.includes(id))return;if(!(v>=1&&v<1e12)){if(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');f.focus();}return;} /* N1, R15, R16 */
