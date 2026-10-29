@@ -11,6 +11,7 @@
 import asyncio, functools, json, os, random, re, socket, subprocess, sys, tempfile, threading, time, traceback, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mesesref import fin_tu_plan, fin_estado
+from _pant781 import toca_afuera  # v7.81 · spec 6v.2 d: una pantalla completa no tiene afuera; se cierra con «‹ Atrás»
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
 
@@ -121,7 +122,7 @@ class Pagina:
     async def cerrar_hojas(s):
         for _ in range(6):
             if not await s.hoja_abierta(): break
-            await s.pg.click('#shade', position={'x': 100, 'y': 8}); await s.esperar(450)
+            await toca_afuera(s.pg, position={'x': 100, 'y': 8}); await s.esperar(450)
     async def cerrar(s): await s.ctx.close()
 
 
