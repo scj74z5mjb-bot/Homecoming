@@ -1,90 +1,147 @@
 #!/usr/bin/env bash
-# Revisa docs/PENDIENTES.md. Imprime OK o la lista de fallas y sale con 1.
+# Revisa docs/PENDIENTES.md. Imprime OK y «barrido: OK», o la lista de fallas y sale con 1.
 # Uso: bash tools/pendientes-check.sh [archivo]
+#   BASE=<ref>   versión con la que se compara (por defecto origin/claude/tablero)
+#   SIN_FETCH=1  no trae las ramas (solo si se acaba de hacer git fetch)
 set -u
-f="${1:-$(dirname "$0")/../docs/PENDIENTES.md}"
-[ -f "$f" ] || { echo "FALLA: no existe $f"; exit 1; }
-
-awk -F'|' '
-function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
-function falla(m) { print "FALLA línea " NR ": " m; n++ }
-# Un commit: una palabra de 7 a 40 letras hexadecimales con al menos una letra.
-function tiene_commit(s,   w, i, k) {
-  k = split(s, w, /[^0-9A-Za-z]+/)
-  for (i = 1; i <= k; i++)
-    if (w[i] ~ /^[0-9a-f]+$/ && length(w[i]) >= 7 && length(w[i]) <= 40 && w[i] ~ /[a-f]/) return 1
-  return 0
-}
-# Solo las filas de las tablas cuyo primer campo es un id (P001, K001…).
-/^\|/ {
-  id = trim($2)
-  if (id !~ /^[A-Z][0-9][0-9][0-9]$/) {
-    # Una fila que parece de la tabla pero con un id mal escrito.
-    if (id != "Id" && id !~ /^-+$/ && id != "") falla("id raro «" id "»")
-    next
-  }
-  filas++
-  if (NF != 9) { falla(id ": tiene " NF-2 " columnas y deben ser 7"); next }
-  pedido = trim($3); hora = trim($4); fuente = trim($5)
-  dueno = trim($6); estado = trim($7); evid = trim($8)
-  if (id in visto) falla(id ": id repetido (también en la línea " visto[id] ")")
-  visto[id] = NR
-  if (pedido == "" || pedido == "—") falla(id ": sin pedido")
-  if (hora !~ /^20[0-9][0-9]-[01][0-9]-[0-3][0-9]/) falla(id ": la hora no empieza con AAAA-MM-DD")
-  if (fuente == "" || fuente == "—" || fuente == "?") falla(id ": sin fuente")
-  if (dueno == "") falla(id ": sin dueño")
-  k = split(dueno, ds, / \+ /)
-  for (i = 1; i <= k; i++)
-    if (ds[i] !~ /^(App|Diseño|Tablero|Revisión|Wil|Directora)$/) falla(id ": dueño desconocido «" ds[i] "»")
-  if (estado !~ /^(abierto|en curso|hecho|después|descartado|sin comprobar)$/) falla(id ": estado desconocido «" estado "»")
-  if (estado == "hecho" && !tiene_commit(evid) && evid !~ /(^|[^A-Za-z])[ADT][0-9][0-9][0-9]([^0-9]|$)|cmsg_/)
-    falla(id ": «hecho» sin evidencia (commit, aviso A/D/T o cmsg_)")
-  if ((estado == "después" || estado == "descartado") && evid !~ /«[^»]+»/)
-    falla(id ": «" estado "» sin las palabras de Wil entre «»")
-  if (evid == "" || evid == "—") falla(id ": sin evidencia ni qué sigue")
-}
-END {
-  if (filas == 0) { print "FALLA: ninguna fila con id"; n++ }
-  if (n) { print n " falla(s)"; exit 1 }
-  print "OK"
-}' "$f" || fallo=1
-
-# Barrido: lo que quedó a medias en git tiene que tener su fila.
-# Sin las ramas no se puede saber: eso también es falla.
-[ "${SIN_BARRIDO:-}" = 1 ] && { [ "${fallo:-0}" = 1 ] && exit 1; echo "barrido: saltado (SIN_BARRIDO=1)"; exit 0; }
-python3 - "$f" <<'PY' || fallo=1
+f="$(realpath "${1:-$(dirname "$0")/../docs/PENDIENTES.md}" 2>/dev/null)"
+[ -f "$f" ] || { echo "FALLA: no existe ${1:-docs/PENDIENTES.md}"; exit 1; }
+cd "$(dirname "$0")/.." || exit 1
+if [ "${SIN_FETCH:-}" != 1 ]; then
+  git fetch -q origin claude/dreamy-faraday-wt46rh claude/investigacion-finerd claude/tablero beta-prueba 2>/dev/null \
+    || { echo "FALLA: no pude traer las ramas (git fetch). Sin ellas no se puede comprobar nada."; exit 1; }
+fi
+exec python3 - "$f" "${BASE:-origin/claude/tablero}" <<'PY'
 import re, subprocess, sys
-lista = open(sys.argv[1], encoding='utf-8').read()
-ramas = ['origin/claude/dreamy-faraday-wt46rh', 'origin/claude/investigacion-finerd',
-         'origin/claude/tablero', 'origin/beta-prueba']
-def git(*a):
-    return subprocess.run(['git', *a], capture_output=True, text=True).stdout
+
+ruta, base = sys.argv[1], sys.argv[2]
+texto = open(ruta, encoding='utf-8').read()
 fallas = []
-for r in ramas:
+def falla(m): fallas.append(m)
+def git(*a):
+    r = subprocess.run(['git', *a], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ''
+
+RAMAS = ['origin/claude/dreamy-faraday-wt46rh', 'origin/claude/investigacion-finerd',
+         'origin/claude/tablero', 'origin/beta-prueba']
+for r in RAMAS:
     if not git('rev-parse', '--verify', '-q', r).strip():
-        fallas.append(f'falta la rama {r}: corré git fetch origin {r[7:]}')
-if fallas:
-    print('\n'.join('FALLA barrido: ' + x for x in fallas)); sys.exit(1)
-# A) Un archivo de docs/ que en sus 5 primeras líneas dice que quedó a medias.
+        print(f'FALLA: falta la rama {r}'); sys.exit(1)
+
+DUENOS = {'App', 'Diseño', 'Tablero', 'Revisión', 'Wil', 'Directora'}
+ESTADOS = {'abierto', 'en curso', 'hecho', 'después', 'descartado', 'sin comprobar'}
+ABIERTOS = {'abierto', 'en curso'}
+
+def leer_filas(t, avisar=True):
+    filas = {}
+    for n, l in enumerate(t.split('\n'), 1):
+        s = l.strip()
+        if not s.startswith('|'):
+            # Un id de fila fuera de una tabla (viñeta, texto suelto) no cuenta como fila.
+            if avisar and re.match(r'^[-*]?\s*[PK]\d{3}\s*\|', s):
+                falla(f'línea {n}: parece una fila pero no empieza con «|»')
+            continue
+        c = [x.strip() for x in s.strip('|').split('|')]
+        if c[0] in ('Id', '') or set(c[0]) <= set('-: '):
+            continue
+        if not re.fullmatch(r'[PK]\d{3}', c[0]):
+            if avisar: falla(f'línea {n}: id raro «{c[0]}»')
+            continue
+        if len(c) != 7:
+            if avisar: falla(f'{c[0]}: tiene {len(c)} columnas y deben ser 7')
+            continue
+        if c[0] in filas and avisar:
+            falla(f'{c[0]}: id repetido')
+        filas[c[0]] = dict(zip(['id', 'pedido', 'hora', 'fuente', 'dueno', 'estado', 'evid'], c))
+    return filas
+
+filas = leer_filas(texto)
+if not filas: falla('ninguna fila con id')
+
+# Lo que se puede citar como evidencia, leído de las ramas.
+avisos = ''.join(git('show', f'{r}:docs/avisos.md') for r in RAMAS[:3])
+def commit_existe(h):
+    return bool(git('rev-parse', '--verify', '-q', h + '^{commit}').strip())
+def evidencias(s):
+    """(commits que existen, commits que no, avisos que existen, avisos que no, trae cmsg_)"""
+    ok_c, mal_c, ok_a, mal_a = [], [], [], []
+    for w in re.split(r'[^0-9A-Za-z_]+', s):
+        if 7 <= len(w) <= 40 and re.fullmatch(r'[0-9a-f]+', w) and re.search(r'[a-f]', w) and re.search(r'\d', w):
+            (ok_c if commit_existe(w) else mal_c).append(w)
+        elif re.fullmatch(r'[ADT]\d{3}', w):
+            (ok_a if re.search(r'^- ' + w + r' ·', avisos, re.M) else mal_a).append(w)
+    return ok_c, mal_c, ok_a, mal_a, bool(re.search(r'cmsg_[0-9A-Za-z]{20,}', s))
+
+for i, r in filas.items():
+    if r['pedido'] in ('', '—'): falla(f'{i}: sin pedido')
+    if not re.match(r'20\d\d-[01]\d-[0-3]\d', r['hora']): falla(f'{i}: la hora no empieza con AAAA-MM-DD')
+    if len(r['fuente']) < 6: falla(f'{i}: la fuente «{r["fuente"]}» no dice dónde está')
+    ds = r['dueno'].split(' + ') if r['dueno'] else []
+    if not ds: falla(f'{i}: sin dueño')
+    for d in ds:
+        if d not in DUENOS: falla(f'{i}: dueño desconocido «{d}»')
+    if r['estado'] not in ESTADOS: falla(f'{i}: estado desconocido «{r["estado"]}»')
+    if r['evid'] in ('', '—'): falla(f'{i}: sin evidencia ni qué sigue')
+    ok_c, mal_c, ok_a, mal_a, cm = evidencias(r['fuente'] + ' ' + r['evid'])
+    for h in mal_c: falla(f'{i}: el commit {h} no existe en ninguna rama traída')
+    for a in mal_a: falla(f'{i}: el aviso {a} no está en docs/avisos.md de App, Diseño ni Tablero')
+    if r['estado'] == 'hecho' and not (ok_c or ok_a or cm):
+        falla(f'{i}: «hecho» sin evidencia que exista (commit, aviso A/D/T o cmsg_)')
+    if r['estado'] in ('después', 'descartado'):
+        if not re.search(r'«[^»]+»', r['evid']):
+            falla(f'{i}: «{r["estado"]}» sin las palabras de Wil entre «»')
+        if not (cm or ok_a or re.search(r'\d\d:\d\d', r['evid'])):
+            falla(f'{i}: «{r["estado"]}» sin de dónde salen sus palabras (cmsg_, aviso u hora)')
+
+# Contra la versión anterior: ninguna fila desaparece, y ninguna abierta se apaga sin palabras de Wil.
+viejo = git('show', f'{base}:docs/PENDIENTES.md')
+if viejo:
+    antes = leer_filas(viejo, avisar=False)
+    for i, a in antes.items():
+        if i not in filas:
+            falla(f'{i}: estaba en {base} y desapareció (una fila no se borra: se cierra con evidencia)')
+            continue
+        e = filas[i]['estado']
+        if a['estado'] in ABIERTOS and e in ('sin comprobar', 'después', 'descartado'):
+            _, _, ok_a, _, cm = evidencias(filas[i]['evid'])
+            if not (cm or ok_a):
+                falla(f'{i}: pasó de «{a["estado"]}» a «{e}» sin un mensaje de Wil (cmsg_) ni un aviso que lo diga')
+else:
+    print(f'aviso: no hay {base}:docs/PENDIENTES.md para comparar')
+
+for m in fallas: print('FALLA ' + m)
+if not fallas: print('OK')
+
+# Barrido: lo que quedó a medias en git tiene que tener su fila. Solo cuenta lo nombrado DENTRO de una fila.
+en_filas = '\n'.join(r['pedido'] + ' ' + r['fuente'] + ' ' + r['evid'] for r in filas.values())
+b = []
 cabeza = re.compile(r'INCOMPLETO|PARAD[OA]\b|parad[oa] por (el )?l[íi]mite|se par[óo] por (el )?l[íi]mite')
 vistos = set()
-for r in ramas[:3]:
-    for ruta in git('ls-tree', '-r', '--name-only', r, '--', 'docs').split():
-        if not ruta.endswith('.md') or ruta in vistos: continue
-        if ruta.startswith(('docs/respaldo-auto/', 'docs/BITACORA')) or ruta == 'docs/PENDIENTES.md': continue
-        txt = '\n'.join(git('show', f'{r}:{ruta}').split('\n')[:5])
-        if cabeza.search(txt):
-            vistos.add(ruta)
-            if ruta not in lista: fallas.append(f'{ruta} ({r[7:]}) dice que quedó a medias y no está en la lista')
-# B) Un commit desde el 14 oct que dice que se paró por el límite.
+for r in RAMAS[:3]:
+    for p in git('ls-tree', '-r', '--name-only', r, '--', 'docs').split():
+        if not p.endswith('.md') or p in vistos: continue
+        if p.startswith(('docs/respaldo-auto/', 'docs/BITACORA')) or p == 'docs/PENDIENTES.md': continue
+        if cabeza.search('\n'.join(git('show', f'{r}:{p}').split('\n')[:5])):
+            vistos.add(p)
+            if p not in en_filas: b.append(f'{p} ({r[7:]}) dice que quedó a medias y ninguna fila lo nombra')
 log = git('log', '--remotes', '--since=2026-10-14', '--format=%h %s', '-E', '-i',
           '--grep=parad[oa] por (el )?l[íi]mite|se par[óo] por (el )?l[íi]mite')
-for linea in log.splitlines():
-    h = linea.split()[0][:7]
-    if h not in lista: fallas.append(f'commit {linea[:90]} se paró y no está en la lista')
-# C) El spec publicado deja algo para otra tanda o fuera de esta versión.
+for l in log.splitlines():
+    if l.split()[0][:7] not in en_filas: b.append(f'commit {l[:90]} se paró y ninguna fila lo nombra')
 spec = git('show', 'origin/beta-prueba:docs/HOMECOMING-v7-SPEC.md').split('\n')
-marca = re.compile(r'tanda aparte|otra tanda|no se construye en esta versi[óo]n|[Ss]igue abierto|[Qq]ueda para Wilmer')
+marca = re.compile(r'tanda aparte|otra tanda|no se construye en esta versi[óo]n|[Ss]igue abierto|[Qq]ueda para Wilmer'
+                   r'|punto abierto|sin decidir|[Ee]spera decisi[óo]n')
+cola = texto.split('\n## 4.', 1)[1] if '\n## 4.' in texto else ''
+excepciones = set(re.findall(r'^- (\S+): ', cola, re.M))
+def separado(t, a, z):
+    izq = t[a - 1] if a else ' '
+    der = t[z] if z < len(t) else ' '
+    return not (izq.isalnum() or izq in '._-') and not (der.isalnum() or der in '_-')
+def nombrado(ancla):
+    if ancla in excepciones: return True
+    if len(ancla) < 3:  # «R», «8», «U2»: solo cuenta escrito como «sección X»
+        return re.search('sección ' + re.escape(ancla) + r'(\W|$)', en_filas) is not None
+    return any(separado(en_filas, m.start(), m.end()) for m in re.finditer(re.escape(ancla), en_filas))
 seccion = ''
 for n, l in enumerate(spec, 1):
     m = re.match(r'#{2,4} (\S+)', l)
@@ -92,11 +149,10 @@ for n, l in enumerate(spec, 1):
     if not marca.search(l): continue
     q = re.search(r'\b\d\d-Q\d+\b', l)
     ancla = q.group(0) if q else seccion
-    if not re.search(r'(?<![\w.])' + re.escape(ancla) + r'(?![\w])', lista):
-        fallas.append(f'spec línea {n} (sección {ancla}) deja algo aparte y la lista no nombra «{ancla}»')
-if fallas:
-    print('\n'.join('FALLA barrido: ' + x for x in fallas)); print(f'{len(fallas)} falla(s) del barrido'); sys.exit(1)
-print('barrido: OK')
+    if not nombrado(ancla):
+        b.append(f'spec línea {n} (sección {ancla}) deja algo abierto y ninguna fila nombra «{ancla}»')
+for m in b: print('FALLA barrido: ' + m)
+print(f'{len(b)} falla(s) del barrido' if b else 'barrido: OK')
+if fallas: print(f'{len(fallas)} falla(s) de la lista')
+sys.exit(1 if (fallas or b) else 0)
 PY
-[ "${fallo:-0}" = 1 ] && exit 1
-exit 0

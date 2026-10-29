@@ -2,7 +2,7 @@
 
 Lo hizo un agente del rápido, solo lectura, contra `docs/DECISIONES.md` de `claude/investigacion-finerd`, el spec y `app/index.html` de `beta-prueba` (v7.80.1, ce42b63d), `docs/ESTADO.md` de App y los commits. «HECHO» = está en el spec y en el código publicado; no se miró en el iPhone. Tablero comprobó a mano 6 filas (W47 `--red:#E32C1E` en la app; W19 en spec 6m.13 e y Q16; X1 en la tabla de versiones, «Sale de la beta»; W38 en la nota de la v7.50; N-T8 en 1e0d556a; T7, 26 claves `stk_`). Las filas que siguen abiertas tienen su fila en `docs/PENDIENTES.md`.
 
-Resultado: 24 HECHO, 6 REEMPLAZADO, 12 ABIERTO, 1 NO SÉ.
+Son 43 filas del libro más X1, que va dentro de PM: 44 en la tabla. Resultado: 25 HECHO (TB y O5 con evidencia floja: TB es este mismo trabajo; O5 solo dice «ya arreglado»), 6 REEMPLAZADO, 12 ABIERTO, 1 NO SÉ. Corrección de Tablero después de la revisión: X2 y X4 no están abiertos del todo; Wil dijo «done todo bien» el 15 oct 00:21:41Z (para-el-libro). Falta solo la captura de X4.
 
 | código | clasificación | evidencia | qué falta |
 |---|---|---|---|
@@ -39,9 +39,9 @@ Resultado: 24 HECHO, 6 REEMPLAZADO, 12 ABIERTO, 1 NO SÉ.
 | N58-5 | HECHO | Spec 6n.2: «36%» sin espacio; 940a1537, 015aad15. | Nada. |
 | N-T8 | HECHO | 1e0d556a y 20b0a4bd (6 oct), con lo recomendado. | El spec dice todavía «Espera decisión» (K019). |
 | N-T6 | REEMPLAZADO | Spec 6m.1 g: «Ver de dónde sale» salió de Hoy. | Nada. |
-| X2 | ABIERTO | Spec: «prueba 2 de Wilmer, todavía no hecha». | Wil (P014). |
+| X2 | HECHO | Wil, 15 oct 00:21:41Z: «done todo bien» (para-el-libro de Tablero). El spec todavía dice «todavía no hecha». | Poner el spec al día. |
 | X3 | REEMPLAZADO | U5 sale de la beta (Wil 14 oct, «todo lo recomendado»; T059, T062). | Nada. |
-| X4 | ABIERTO | Spec: «los pasos de iOS (X4)» pendientes; «la prueba 3 no trajo capturas». | Wil (P014). |
+| X4 | ABIERTO | Wil, 15 oct 00:21:41Z: «done todo bien», sin captura. El spec pide la captura para revisar `inst_s1`–`inst_s3`. | La captura (P014). |
 | RAYAS-PRESTAMO | HECHO | Spec 6p.9 c (Wil 21 oct 09:13:12Z, «A»); d1ce4718. | Nada. |
 | 70-Q1 | HECHO | Wil 27 oct 09:03Z, «1 Sí»; fcfd6c4b; 6q.10. | Nada. |
 | YAPAGASTE-BINARIO | ABIERTO | Wil 27 oct 09:03Z «4 A y que le vuelva a recordar en 3 días por última vez»; no hay «Recordame» en la app. | App (P006). |

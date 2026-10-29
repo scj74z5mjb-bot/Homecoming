@@ -1,6 +1,6 @@
 # Memoria corta · Tablero (rama `claude/tablero`; la carga el hook en cada sesión)
 
-**Antes de hacer nada:** leé `docs/handoff/2026-10-29-tablero.md` (el último pase) y `.scratch/rediseno-a-beta/map.md` (sección «Al 28 oct»). `docs/tablero/ENCARGO.md` sigue valiendo para el rol. La historia vieja (13 oct, chats separados, la rutina de la noche) está en `docs/handoff/2026-10-13-tablero-project.md`; no hace falta para empezar.
+**Antes de hacer nada:** leé `docs/PENDIENTES.md` (la lista única de pedidos de Wil, desde el 29 oct) y corré `bash tools/pendientes-check.sh` (tiene que dar `OK` y `barrido: OK`). Después, el handoff más nuevo de `docs/handoff/`. El mapa `.scratch/rediseno-a-beta/` queda como historia: sus pasos abiertos están en la lista (K028–K032). `docs/tablero/ENCARGO.md` sigue valiendo para el rol. La historia vieja (13 oct, chats separados, la rutina de la noche) está en `docs/handoff/2026-10-13-tablero-project.md`; no hace falta para empezar.
 
 ## Qué es Tablero
 - Un hilo del Project «Homecoming». Lleva el libro de decisiones de Wilmer (`docs/tablero/para-el-libro.md`), los avisos `T0NN` (`docs/avisos.md`), el mapa del rediseño a la beta y las tarjetas `tab-` del kanban.
@@ -15,6 +15,7 @@
 - **Próximo aviso: T092.** El libro va atrasado desde A106 (lista en el pase).
 
 ## Cómo se trabaja
+- **Cada pedido nuevo de Wil es una fila de `docs/PENDIENTES.md` en el mismo turno** (la directora lo pasa). Ninguna fila se borra ni se apaga sin palabras de Wil; la prueba lo vigila contra la versión publicada. Las siete salvaguardas del 29 oct están en el encabezado de la lista.
 - Cada decisión de Wilmer va al libro con sus palabras exactas y la hora en CR y UTC, y a un aviso `T0NN` (al menos «para: Diseño»). Commit y push en el mismo turno.
 - Antes de escribir una hora: `TZ=America/Costa_Rica date && date -u`.
 - Mapa: `python3 .scratch/rediseno-a-beta/cobertura.py | tail -1 | grep -q '^OK$' && git commit …`. Un `tail` solo no frena el commit. Un paso resuelto necesita `Status: resolved`, `## Answer` y una línea en «Decisions so far».
