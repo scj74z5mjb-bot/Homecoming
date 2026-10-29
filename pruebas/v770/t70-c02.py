@@ -30,12 +30,21 @@ SEIS = ['casa', 'comida', 'pasajes', 'familia', 'gustos', 'otros']
 AVISO = 'Compra aprobada el 05/10/2026 CRC 6,450.00 en SODA <img src=x onerror="window.__x=1">. Gracias'
 
 
+PERDIDOS = []
+
+
 async def tocar(pg, sel, ms=600):
-    await pg.click(sel); await pg.wait_for_timeout(ms)
+    # un toque que no encuentra su botón (la pantalla no quedó como debía) se anota en ok_toques en vez de tumbar el caso: así un mutante lo agarra por un valor, no por una excepción
+    try:
+        await pg.click(sel, timeout=4000)
+    except Exception:
+        PERDIDOS.append(sel)
+    await pg.wait_for_timeout(ms)
 
 
 async def caso(nueva):
     R = {}
+    del PERDIDOS[:]
     ctx, pg, errs = await nueva(390, 844, reloj=reloj_de(H))
     prev = gasto(9, '2026-10-01', 1000, 'gustos', 'SODA <IMG SRC=X ONERROR="WINDOW.__X=1">')
     await poner(pg, est_pro([prev], grp='auto'))
@@ -119,6 +128,9 @@ async def caso(nueva):
     await pg.fill('#pfAmt', '3.75'); await tocar(pg, '#sheetBody [data-action=pf-hand-add]', 400)
     l = await pg.evaluate(HOJA)
     R['ok_dolares_375'] = l['n'] == 1 and l['last']['a'] == 4
+    R['ok_toques'] = PERDIDOS == []
+    if PERDIDOS:
+        R['info_toques_perdidos'] = PERDIDOS[:6]
     R['errores'] = errs + e2
     await ctx.close()
     return R
