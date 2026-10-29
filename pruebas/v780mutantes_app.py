@@ -64,9 +64,9 @@ M = {
     'a3_nombre_sin_fondo': (".bg-name{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:600 1rem/1.4 var(--ui);color:var(--text)}", ".bg-name{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:600 1rem/1.4 var(--ui);color:var(--text);background:transparent}", ['c11']),
     'a3_nombre_con_otro_color_de_borde': (".bg-name{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:600 1rem/1.4 var(--ui);color:var(--text)}", ".bg-name{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:600 1rem/1.4 var(--ui);color:var(--text);border-color:var(--red)}", ['c11']),
     # ---- 80-Q3 · «<» y «>» en los nombres
-    'q3_al_teclear_si_entran': ("g.n=el.value.replace(/[<>]/g,'').slice(0,30)", "g.n=el.value.slice(0,30)", ['c11']),
-    'q3_archivo_descarta_los_grupos': ("const n=typeof g.n==='string'&&!/[<>]/.test(g.n)?g.n.trim().slice(0,30):'';", "if(typeof g.n==='string'&&/[<>]/.test(g.n))return null;const n=typeof g.n==='string'?g.n.trim().slice(0,30):'';", ['c07']),
-    'q3_archivo_deja_el_nombre': ("const n=typeof g.n==='string'&&!/[<>]/.test(g.n)?g.n.trim().slice(0,30):'';", "const n=typeof g.n==='string'?g.n.trim().slice(0,30):'';", ['c07']),
+    'q3_al_teclear_si_entran': ("g.n=c.slice(0,30);}else g.v=el.value;", "g.n=v.slice(0,30);}else g.v=el.value;", ['c11']),
+    'q3_archivo_descarta_los_grupos': ("const n=typeof g.n==='string'&&!/[<>]/.test(g.n)?cleanName(g.n).slice(0,30):'';", "if(typeof g.n==='string'&&/[<>]/.test(g.n))return null;const n=typeof g.n==='string'?cleanName(g.n).slice(0,30):'';", ['c07']),
+    'q3_archivo_deja_el_nombre': ("const n=typeof g.n==='string'&&!/[<>]/.test(g.n)?cleanName(g.n).slice(0,30):'';", "const n=typeof g.n==='string'?cleanName(g.n).slice(0,30):'';", ['c07']),
     # ---- 80-Q4 · montos en 0 guardados
     'q4_ceros_guardados_se_descartan': ("return sum>0||zero?BG_IDS", "return sum>0?BG_IDS", ['c07']),
     'q4_archivo_con_suma_cero_entra': ("return sum>0||zero?BG_IDS", "return BG_IDS", ['c07']),

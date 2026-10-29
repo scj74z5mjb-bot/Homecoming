@@ -452,6 +452,12 @@ async def caso(nueva):
     st = await pg.evaluate(JS_ESTADO)
     R['ok_Q3_al_teclear_menor_y_mayor_no_entran_lo_guardado_es_abc'] = st['grp'] is not None and st['grp'][0].get('n') == 'abc'
     await tocar(pg, T('bg_edit'), exacto=False, dentro='#bgCard'); await esperar(pg, 400)
+    # lo mismo con el signo al final (80-Q3: «esos dos signos no entran»): la última tecla no deja el nombre sin signo pero vacío
+    await teclear(pg, idx, 'hola<')
+    await tocar(pg, 'Guardar', exacto=True)
+    st = await pg.evaluate(JS_ESTADO)
+    R['ok_Q3_al_teclear_un_menor_al_final_no_entra_lo_guardado_es_hola'] = st['grp'] is not None and st['grp'][0].get('n') == 'hola'
+    await tocar(pg, T('bg_edit'), exacto=False, dentro='#bgCard'); await esperar(pg, 400)
     await escribir(pg, idx, 'x<img>y')                       # de un golpe (pegado o autocompletar): lo que se guarde no trae signos
     await tocar(pg, 'Guardar', exacto=True)
     st = await pg.evaluate(JS_ESTADO)
