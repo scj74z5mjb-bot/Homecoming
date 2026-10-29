@@ -3820,6 +3820,70 @@ Decidido en el hilo de App, después de su video de las 15:35Z: «voy a quitar l
   Caché `homecoming-v7.80.2`.
 - **e. No comprobado en iPhone:** que el menú «Pegar» salga en el cuadro de la hoja. Wilmer lo vio salir con algo copiado (15:49Z).
 
+## 6v, v7.81 (29 oct) · Pantallas completas: la base y las 20 (camino B)
+
+### 6v.1 · Decidido (con la hora)
+- **Camino B** (Wilmer, 29 oct, 17:50:34Z: «todas deberían ser tal como recomendaste, excepto la 1, que sí la tiene que ser la B»), es decir, 1B 2A 3A 4A. La lista «pequeña o grande» con 20 pantallas y 35 hojas (18:21:59Z: «Sí, estoy de acuerdo con la propuesta… hagámoslo y luego decidimos»). Wilmer puede mover una después.
+- Paquete de Diseño: `docs/investigacion/2026-10-29/navegacion/PARA-APP.md` (rama `claude/investigacion-finerd`, f525153d). Páginas: https://claude.ai/artifact/AZDMhUpT1ApyaVVi49dktH y https://claude.ai/artifact/8oi9Ci5jzYPRL8BXawJxXT.
+- Orden que App le dijo a Wilmer (~18:30Z): 1) v7.80.2; 2) esta base y las 20 pantallas (v7.81); 3) las hojas con campos que no se cierran al arrastrar si hay algo escrito, el total encima del teclado (6u.8 no lo trae; Wilmer eligió A a las 15:48:00Z) y el nombre del grupo como texto; 4) «Lo que trae el PRO» y su tour; 5) Progreso; 6) las 16 hojas en cajitas.
+
+### 6v.2 · Cómo se ve una pantalla completa
+- **a. Ocupa todo el teléfono:** de arriba a abajo, sin la barra de pestañas, sin esquinas redondeadas y sin fondo oscuro detrás. Respeta el área segura de arriba y de abajo.
+- **b. Arriba, fijo:** una franja con «‹ Atrás» a la izquierda (`back`, el mismo texto que ya usa la app) y el título de la hoja (su primer `h3`) en el centro. La franja no se mueve al bajar. El `h3` de adentro no se repite: el título está solo arriba.
+- **c. Entra deslizándose desde la derecha y sale hacia la derecha.** Con «reducir movimiento», sin animación.
+- **d. Se cierra** con «‹ Atrás», con el atrás del navegador o del teléfono (el gesto de borde del iPhone, que ya usa el historial, spec 6e7 A) y con la tecla Esc. **No se cierra al arrastrar hacia abajo** ni tocando afuera, porque no hay afuera.
+- **e. Lo que se abre desde una pantalla** se abre encima: una hoja sube desde abajo sobre la pantalla, y otra pantalla entra desde la derecha. Al cerrar, se vuelve a la de abajo, como hoy.
+- **f. El contenido no cambia.** Es el mismo que hoy tiene la hoja, con el mismo orden, los mismos botones y los mismos textos.
+
+### 6v.3 · La lista (una sola)
+Cuáles son pantalla está en **una sola lista en el código** (`PANT`). Cambiar una de hoja a pantalla, o al revés, es agregar o quitar su nombre de esa lista. Todo lo que no está en la lista sigue siendo hoja.
+
+| Nombre en `PANT` | Qué es | Desde |
+|---|---|---|
+| `month` | Pagos de este mes | Hoy › Ver los pagos del mes |
+| `total` | Lo que debés, deuda por deuda | Deudas › Ver deuda por deuda |
+| `cuotas` | Tus cuotas | Deudas › Tus cuotas |
+| `pays` | Historial de pagos | Progreso › Ver los pagos |
+| `fundlog` | Entradas y salidas | Tu plata › Ahorro |
+| `bgl` | La lista de un grupo y la de «Otros» | Tu plata (PRO) |
+| `album` | Tu álbum | Progreso |
+| `bgsplit` | Cuánto va a cada grupo | Tu plata (PRO) › Lo básico al mes |
+| `debt` | Una deuda, para cambiarla o agregarla | Deudas › Cambiar, + Agregar |
+| `ing` | Lo que te llega al mes, al tocar «Cambiar» | Tu plata o Ajustes |
+| `more` | Más | Ajustes › Más |
+| `settings` | Ajustes, cuando se abre durante Armá tu plan (afuera ya es pantalla) | Armá tu plan |
+| `hist` | Una deuda: sus datos y su historial | Deudas › una deuda |
+| `whatif` | ¿Y si…? (sus cuatro estados) | Deudas › ¿Y si…? |
+| `pro` | El PRO (en la v7.83 cambia a «Lo que trae el PRO») | Tu plata › la fila del PRO |
+
+Son 15 nombres para las 20 filas de Diseño. `bgl` cuenta 2 (grupo y «Otros»), `debt` 2 (cambiar y nueva) y `whatif` 4.
+
+### 6v.4 · Decisiones de quien construye [81-Q] (sin pregunta; Wilmer las puede cambiar)
+- **81-Q1. La pantalla es la misma hoja, vestida de pantalla.** No se hace una navegación nueva. La hoja de hoy (`#sheet`) recibe la clase `full` cuando su nombre está en `PANT`. Así no cambia el historial, el atrás, la pila de hojas ni el foco, que ya están probados (v7.51), y cada hoja sigue siendo una sola función. Diseño sugería partir de Ajustes (`setScr`). No lo hago así porque eso obliga a rehacer las 15 como vistas, con más riesgo.
+- **81-Q2. El nombre.** Si la hoja tiene `k`, el nombre es lo que va antes de «:» (`bgl:comida` → `bgl`, `hist:d1` → `hist`, `set:sal` → `ing`). Las tres hojas que hoy no tienen `k` (`shFundLog`, `shDebt`, `shWhatIf`) reciben solo su nombre para `PANT`, y su pila sigue igual que hoy.
+- **81-Q3. «Lo que te llega al mes»** es pantalla solo al tocar «Cambiar» (con los campos), como dice la lista. Para leer, sigue siendo hoja.
+- **81-Q4. Ajustes durante Armá tu plan** es pantalla con la misma franja.
+
+### 6v.5 · Cómo se prueba (la prueba la escribe otro, desde este texto y sin ver el código)
+- Cada una de las 15 abre como pantalla:
+  - `#sheet` con la clase `full`;
+  - ocupa de 0 a 956 a 440 × 956;
+  - la franja de arriba muestra «‹ Atrás» y el título;
+  - el título no se repite adentro;
+  - las pestañas no se ven.
+- Cuatro hojas que no están en la lista siguen siendo hoja, sin `full`: «Ya pagué», «Anotar un pago extra», «Lo básico» y una de Ajustes.
+- «‹ Atrás» y el atrás del navegador cierran una pantalla. Si se abrió desde otra, vuelve a la de abajo.
+- Arrastrar hacia abajo una pantalla no la cierra. Arrastrar una hoja sí la cierra, como hoy.
+- Una hoja abierta desde una pantalla (por ejemplo, «Cambiar» en la hoja de una deuda) sube desde abajo, y al cerrarla queda la pantalla.
+- Cambiar `PANT` en la prueba (sacar `month`) hace que «Pagos de este mes» vuelva a ser hoja. Eso comprueba que la lista es la única llave.
+- Se mide a 320, 390 y 440, de día y de noche, y en español y en inglés. Ninguna franja corta el título en más de 2 renglones a 320.
+- Al día: `botonestest`, `margenestest`, `v710`, `journey`, `tourtest` y las que abran estas hojas y midan su posición. Caché `homecoming-v7.81`.
+- **Galería (salvaguarda 4):** antes de subir, fotos a 440 de día y de noche de las 15 y de las hojas que siguen.
+- **No comprobado en iPhone:** el gesto de borde con la app instalada y el área segura de arriba.
+
+### 6v.6 · Textos
+No hay frases nuevas. «‹ Atrás» usa la clave que ya existe. Si en inglés falta, se agrega con su par.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
