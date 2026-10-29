@@ -29,7 +29,7 @@ for r in RAMAS:
         print(f'FALLA: falta la rama {r}'); sys.exit(1)
 
 DUENOS = {'App', 'Diseño', 'Tablero', 'Revisión', 'Wil', 'Directora'}
-ESTADOS = {'abierto', 'en curso', 'hecho', 'después', 'descartado', 'sin comprobar'}
+ESTADOS = {'abierto', 'en curso', 'hecho', 'unida', 'después', 'descartado', 'sin comprobar'}
 ABIERTOS = {'abierto', 'en curso'}
 
 def leer_filas(t, avisar=True):
@@ -92,6 +92,19 @@ for i, r in filas.items():
             falla(f'{i}: «{r["estado"]}» sin las palabras de Wil entre «»')
         if not (cm or ok_a or re.search(r'\d\d:\d\d', r['evid'])):
             falla(f'{i}: «{r["estado"]}» sin de dónde salen sus palabras (cmsg_, aviso u hora)')
+    if r['estado'] == 'unida':
+        # Una fila unida no se pierde: apunta a una fila viva, y esa fila la nombra.
+        m = re.match(r'Unida a ([PK]\d{3})\b', r['evid'])
+        if not m:
+            falla(f'{i}: «unida» sin «Unida a Pnnn» al empezar la evidencia')
+        else:
+            d = filas.get(m.group(1))
+            if not d:
+                falla(f'{i}: unida a {m.group(1)}, que no existe')
+            elif d['estado'] == 'unida':
+                falla(f'{i}: unida a {m.group(1)}, que también está unida (tiene que apuntar a una fila viva)')
+            elif not re.search(r'(^|[^0-9A-Za-z])' + i + r'([^0-9A-Za-z]|$)', d['pedido'] + ' ' + d['evid']):
+                falla(f'{i}: unida a {m.group(1)}, pero {m.group(1)} no nombra a {i}')
 
 # Contra la versión anterior: ninguna fila desaparece, y ninguna abierta se apaga sin palabras de Wil.
 viejo = git('show', f'{base}:docs/PENDIENTES.md')
