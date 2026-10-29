@@ -10,6 +10,7 @@ reemplaza: del más nuevo al más viejo, con el título «Otros», el total, y c
   - «Quitar» pregunta «¿Quitar este gasto de {amount}?» y al decir que sí lo quita; «Cancelar» no.
   - Un aviso sin monto abre «Anotar a mano» con «No encontramos el monto…»; con la app en $ no lee nada y abre «Anotar a mano» con pf_onlycrc.
   - Sin permiso para leer lo copiado (readText falla), la hoja de P5 con su frase; lo pegado en el cuadro pasa por R2.
+  - Desde la v7.80.2 (spec 6u.8 a): el botón abre siempre la hoja de P5 y no llama readText (ok_sin_leer); el aviso se pega en el cuadro.
   - «Anotar a mano»: «6450» con «Comida» guarda 6450 en Comida, se cierra y sale «Anotado: ₡6,450»; «0.40» con la app en $ no se anota (el campo se sacude).
   - La lista de «Otros» (6u.4 pantalla 2b): las filas del más nuevo al más viejo; tocar una abre su hoja.
 Falla con la v7.70.4 (los grupos de la hoja del gasto son otros y no hay #bgOther). Mutantes: m47 (sin esc() en el título), m48 (el grupo no viene marcado), m49 (Quitar sin
@@ -19,7 +20,7 @@ import datetime
 from _v770 import solo_este, est_pro, gasto, poner, reloj_de, money
 
 H = datetime.date(2026, 10, 20)
-CLIP = r"""(x)=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{readText:()=>x===null?Promise.reject(new Error('no')):Promise.resolve(x)}});}"""
+CLIP = r"""(x)=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{readText:()=>{window.__rt=(window.__rt||0)+1;return x===null?Promise.reject(new Error('no')):Promise.resolve(x);}}});}"""
 HOJA = r"""()=>{const b=document.getElementById('sheetBody'),q=s=>b.querySelector(s);return {open:document.getElementById('sheet').classList.contains('open'),
   h3:q('h3')?q('h3').textContent:null,img:!!b.querySelector('img'),txt:b.innerText.replace(/\s+/g,' ').trim(),on:[...b.querySelectorAll('.pf-grid .chip.on')].map(x=>x.dataset.k),
   hint:q('.pf-ghint')?q('.pf-ghint').textContent:null,n:S.pro&&S.pro.g?S.pro.g.length:0,last:S.pro&&S.pro.g&&S.pro.g.length?S.pro.g[S.pro.g.length-1]:null,
@@ -53,6 +54,8 @@ async def caso(nueva):
         R['ok_hay'] = False; await ctx.close(); return R
     await pg.evaluate(CLIP, AVISO)
     await tocar(pg, '#view [data-action=pf-paste]', 900)
+    await pg.fill('#pfTxt', AVISO)   # 6u.8 a (v7.80.2): el botón abre la hoja de P5 directo; lo pegado entra por el cuadro
+    await tocar(pg, '#sheetBody [data-action=pf-paste-add]', 900)
     a = await pg.evaluate(HOJA)
     R['info_pegar'] = {k: a[k] for k in ('h3', 'txt', 'on', 'hint', 'last')}
     R['ok_pegar'] = (a['open'] and a['n'] == 2 and a['last']['a'] == 6450 and a['last']['src'] == 'pegado' and a['last']['k'] == 'gustos'
@@ -76,6 +79,8 @@ async def caso(nueva):
     # sin monto
     await pg.evaluate(CLIP, 'Hola, sin monto aquí')
     await tocar(pg, '#view [data-action=pf-paste]', 900)
+    await pg.fill('#pfTxt', 'Hola, sin monto aquí')
+    await tocar(pg, '#sheetBody [data-action=pf-paste-add]', 900)
     f = await pg.evaluate(HOJA)
     R['ok_sin_monto'] = f['open'] and f['h3'] == f['T']['hand'] and f['T']['noread'] in f['txt'] and f['n'] == 1
     await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(400)
@@ -88,6 +93,7 @@ async def caso(nueva):
     await tocar(pg, '#sheetBody [data-action=pf-paste-add]', 800)
     h = await pg.evaluate(HOJA)
     R['ok_p5_anota'] = h['n'] == 2 and h['last']['a'] == 3200 and h['h3'] == 'BUS'
+    R['ok_sin_leer'] = await pg.evaluate("()=>!window.__rt")   # 6u.8 a: la app ya no llama readText (la burbuja de iOS)
     await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(400)
     # a mano
     await tocar(pg, '#view [data-action=pf-hand]')
