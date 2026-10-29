@@ -364,7 +364,7 @@ label.wz-check{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-wei
 /* v7.27 · tarjetas que abren su detalle */
 .card-tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* v7.27 · recibo de «Hasta que te paguen» */
-@keyframes hcShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}input.shake{animation:hcShake .32s ease}@media (prefers-reduced-motion:reduce){input.shake{animation:none}} /* spec 6l N · la cajita se sacude al pasar el tope */
+@keyframes hcShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}input.shake,textarea.shake{animation:hcShake .32s ease}@media (prefers-reduced-motion:reduce){input.shake,textarea.shake{animation:none}} /* spec 6l N · la cajita se sacude al pasar el tope */
 .receipt .rc-row{align-items:center}.rc-in{flex:none;width:9.5em;max-width:55%;text-align:right;font-variant-numeric:tabular-nums} /* spec 6l N · «Lo de más» se cambia en el mismo paso 5 */.receipt .rc-row span{flex:1}.receipt .rc-row strong{min-width:var(--rcw,0);text-align:right;font-variant-numeric:tabular-nums} /* v7.47 · los montos del mismo ancho: los «Cambiar» quedan en columna */.rc-edit{flex:none;margin:0 10px 0 8px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--cta);font:650 .75rem/1.4 var(--ui)}.receipt .brk-row{font-size:.9rem} /* cierre de v7.56 · a 320 en inglés «Essentials» y «payments» no se parten y empujaban el «Change» fuera de la columna y el monto al margen: con menos aire a los lados del botón, los «Cambiar» del recibo siguen en columna (v7.47) */@media (max-width:359px){#sheet .receipt .rc-row .rc-edit{margin:0 4px 0 2px}} /* solo el recibo de la hoja: el paso 5 de Armá tu plan tiene un solo «Cambiar» y no lo necesita */
 /* v7.27 · anillo de «Debés en total»: colores solo para este gráfico, por puesto (6e7 D) */
 :root{--ring-1:#4F72E8;--ring-2:#D66A33;--ring-3:#16997B;--ring-4:#B25CA8;--ring-5:#BA870F;--ring-6:#C95C94}
@@ -2274,13 +2274,11 @@ function shHand(msg){pfHandK='';openSheet(`<h3>${t('pf_hand')}</h3>${msg?`<p cla
 function pfHandPick(k){pfHandK=pfHandK===k?'':k;document.querySelectorAll('#pfHandG .chip').forEach(b=>{const on=b.dataset.k===pfHandK;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
 function pfHandAdd(){const f=$('pfAmt'),v=f?Math.round(numS(f.value)):0;if(!(v>=1&&v<1e12)){if(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');f.focus();}return;} /* N1, R15, R16 · «3.75» guarda 4 y «0.40» no se anota */
   proAdd(v,pfHandK||'otros','','mano'); /* v7.80 · sin grupo elegido va a «Otros» */closeSheet(true);render(true);toast(t('pp_added',{amount:money(v)}));}
-/* R2 · pegar: en colones se lee lo copiado (70-Q9); si el teléfono no deja, la hoja de P5; con otra moneda, «Anotar a mano» con su aviso (R2b) */
-function pfPaste(){if(S.cur&&S.cur!=='₡'){shHand('pf_onlycrc');return;}
-  let c=null;try{c=navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText():null;}catch(e){c=null;}
-  if(!c){shPaste();return;}c.then(x=>{if(x&&String(x).trim())pfFromText(String(x));else shPaste();},()=>shPaste());}
+/* R2 · pegar: en colones, la hoja de P5 directo, sin leer lo copiado (6u.8 a, v7.80.2: la burbuja de iOS salía al lado del botón); con otra moneda, «Anotar a mano» con su aviso (R2b) */
+function pfPaste(){if(S.cur&&S.cur!=='₡'){shHand('pf_onlycrc');return;}shPaste();}
 function pfFromText(txt){const a=proParse(txt);if(!(a>0)){shHand('pf_noread');return;}const m=proMerchant(txt),x=proAdd(a,proLastK(m),m,'pegado');render(true);shGasto(x.id);} /* 70-Q10 · después de pegar, la hoja del gasto */
 function shPaste(){openSheet(`<h3>${t('pf_paste')}</h3><p class="hint">${t('pf_paste_hint')}</p><textarea id="pfTxt" class="pf-txt" aria-label="${t('pf_paste')}"></textarea><div class="btnrow"><button class="btn wide" data-action="pf-paste-add">${t('pp_add')}</button></div>`,{k:'pfpaste',f:shPaste});}
-function pfPasteAdd(){const e=$('pfTxt');pfFromText(e?e.value:'');}
+function pfPasteAdd(){const e=$('pfTxt');if(e&&!e.value.trim()){e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');e.focus();return;} /* 6u.8 b · vacío: tiembla, sin texto nuevo */const v=e?e.value:'';if(proParse(v)>0&&SHCUR&&SHCUR.k==='pfpaste')SHCUR=null; /* 6u.8 c2 (80-Q13) · la hoja del gasto reemplaza a la de pegar; sin monto, «Anotar a mano» va encima */pfFromText(v);}
 /* N8 (cajitas 20 A; color A) · la hoja de la quincena: dos cajas de papel con borde fino y la frase una vez */
 function shQuin(){const Q=proQuin();if(!Q){closeSheet();return;}const r=(a,b)=>`<div class="runway"><span>${a}</span><strong>${b}</strong></div>`;
   const box=(k)=>{const me=Q.h===k;return `<div class="pf-qbox" id="pfQB${k}"><div class="eyebrow">${t(k===1?'pp_q1':'pp_q2')}</div>${r(t('pp_in'),money(k===1?Q.a1:Q.a2))}${r(t('pp_out'),pfSigned(-(k===1?Q.s1:Q.s2)))}${me?r(`${t('pp_spent_k')}<small>${t(k===1?'pf_q_since_1':'pf_q_since_16')}</small>`,Q.Gh>0?'−'+money(Q.Gh):money(0)):''}${r(t('pp_rest'),pfSigned(me?Q.qhp:(k===1?Q.q1:Q.q2)))}</div>`;};

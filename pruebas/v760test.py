@@ -1192,11 +1192,11 @@ async def b_01(E, o):
 
 
 # ================================================================= caché (regla 3 de CLAUDE.md; 6l U «Orden de construcción», fila v7.60)
-@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.80.1 (v7.80.1; y solo uno)', pantalla=False)
+@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.80.2 (v7.80.2; y solo uno)', pantalla=False)
 async def s_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
     nombres = re.findall(r"const CACHE='([^']+)'", sw)
-    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.80.1'])   # regla 3; v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
+    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.80.2'])   # regla 3; v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
 
 
 # ================================================================= corredor
