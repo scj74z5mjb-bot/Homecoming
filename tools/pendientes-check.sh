@@ -3,6 +3,8 @@
 # Uso: bash tools/pendientes-check.sh [archivo]
 #   BASE=<ref>   versión con la que se compara (por defecto origin/claude/tablero)
 #   SIN_FETCH=1  no trae las ramas (solo si se acaba de hacer git fetch)
+#   PUERTA_BETA=1  además revisa la compuerta de la beta: falla si queda una fila abierta
+#                  (solo pasan «hecho», «unida» y «descartado»; «después» se lista aparte y no frena)
 set -u
 f="$(realpath "${1:-$(dirname "$0")/../docs/PENDIENTES.md}" 2>/dev/null)"
 [ -f "$f" ] || { echo "FALLA: no existe ${1:-docs/PENDIENTES.md}"; exit 1; }
@@ -12,7 +14,7 @@ if [ "${SIN_FETCH:-}" != 1 ]; then
     || { echo "FALLA: no pude traer las ramas (git fetch). Sin ellas no se puede comprobar nada."; exit 1; }
 fi
 exec python3 - "$f" "${BASE:-origin/claude/tablero}" <<'PY'
-import re, subprocess, sys
+import os, re, subprocess, sys
 
 ruta, base = sys.argv[1], sys.argv[2]
 texto = open(ruta, encoding='utf-8').read()
@@ -167,5 +169,16 @@ for n, l in enumerate(spec, 1):
 for m in b: print('FALLA barrido: ' + m)
 print(f'{len(b)} falla(s) del barrido' if b else 'barrido: OK')
 if fallas: print(f'{len(fallas)} falla(s) de la lista')
-sys.exit(1 if (fallas or b) else 0)
+puerta = []
+if os.environ.get('PUERTA_BETA') == '1':
+    # Compuerta de la beta (Wil, 29 oct 20:04:53Z): `beta` no sale mientras quede una fila abierta.
+    frenan = [r for r in filas.values() if r['estado'] not in ('hecho', 'unida', 'descartado', 'después')]
+    luego = [r for r in filas.values() if r['estado'] == 'después']
+    for r in sorted(frenan, key=lambda r: r['id']):
+        puerta.append(r['id'])
+        print(f"FRENA la beta: {r['id']} ({r['estado']}, {r['dueno']})")
+    for r in sorted(luego, key=lambda r: r['id']):
+        print(f"no frena (después, con palabras de Wil): {r['id']} ({r['dueno']})")
+    print(f'puerta de la beta: CERRADA, {len(puerta)} fila(s) abiertas' if puerta else 'puerta de la beta: ABIERTA')
+sys.exit(1 if (fallas or b or puerta) else 0)
 PY
