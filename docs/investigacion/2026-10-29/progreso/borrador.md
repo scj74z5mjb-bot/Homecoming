@@ -96,3 +96,12 @@ La 4 no la decido yo, porque cambia la fecha de la beta.
 - No medí la 1 con 6 o más deudas ni a 320 px.
 - No comprobé si la hoja de cada deuda ya dice su fecha de fin. Si la dice, la 1 la repite. Eso no es malo, pero hay que saberlo.
 - Lo que sé de motivación con metas y deudas viene de estudios de Estados Unidos y Europa (Kivetz y otros 2006; Gal y McShane 2012). Nadie los verificó en este proyecto y no son de Costa Rica.
+
+## 7. Después de la crítica de Fable (15:30Z)
+Ver [critica-fable.md](critica-fable.md). Cambios:
+- La 1 se arma con «la próxima» grande y las otras deudas en filas chicas, sin barra (fotos `fotos/q1-A-*.png`).
+- Las fechas llevan «si seguís así».
+- La 5 sale: repite «56 h a casa» con otra cara.
+- Los stickers quedan como están: la tira ya abre con el último logro y los dos que siguen.
+- Las preguntas para Wil bajan a 3: cómo entra, fecha o pagos, y cuándo.
+- Wil pidió un rediseño grande hacia pantallas completas (15:27Z y 15:30Z). Progreso ya es una pestaña completa. Lo que cambia es dónde queda «En qué orden se van» respecto al tarrito, y eso lo acomoda la auditoría de Diseño.
