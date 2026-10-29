@@ -1,0 +1,42 @@
+{
+  "chat": "Diseño",
+  "codigo": "PF1",
+  "columna": "hecho",
+  "contexto": "Dijiste el 12 oct: «no veo ni siquiera una opción que diga que esto activa el pro y que me salga el pop up o la ventana de pro». En las tres opciones, la entrada abre la misma hoja: «Presupuesto PRO», tres líneas de lo que trae, el precio en caja punteada («por definir») y dos botones iguales, «Activar el PRO» y «Ahora no». Nada viene marcado. Con el PRO encendido, la entrada dice «Activo» y la hoja trae «Apagar el PRO». Solo cambia dónde está la entrada. En la maqueta, «Activar el PRO» lo prende; cobrar espera al abogado. Ojo: el rótulo «Anotá lo que gastás» suena al hábito diario que dijiste que nadie va a tener («nadie va a tener el hábito de estarlo metiendo a diario»), y PF2 cambia a «Pegar lo del banco»; el texto nuevo se decide después. Lo decidió quien armó la maqueta: la puerta de «Lo básico» (11b, la que elegiste el 9 oct) sigue y abre esta misma hoja.",
+  "fecha": "2026-10-13T06:39:33Z",
+  "fotos": [
+    {
+      "pie": "Opciones A y B: la fila «Presupuesto PRO ›» en Ajustes, de día.",
+      "src": "/_blob/44d3dbb642c47a06c2243633ba9620df"
+    },
+    {
+      "pie": "Opciones A y C: la fila «Anotá lo que gastás · PRO ›» al final de Tu plata, de día.",
+      "src": "/_blob/665eccd2b73e2faf4151aa809d21b1a6"
+    },
+    {
+      "pie": "Las tres: la hoja que abre la entrada, de día.",
+      "src": "/_blob/738bbef13c7ed4580080d0ca47bb2f3f"
+    }
+  ],
+  "id": "dis-pro-pf1",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Está donde se usa (Tu plata) y donde se busca un ajuste. B es la más limpia, pero hay que ir a buscarla a Ajustes. C no deja nada en Ajustes para apagarlo.",
+      "recomendada": true,
+      "texto": "Una fila «Presupuesto PRO ›» en Ajustes y otra al final de Tu plata: «Anotá lo que gastás · PRO ›»."
+    },
+    {
+      "letra": "B",
+      "texto": "Solo la fila «Presupuesto PRO ›» en Ajustes. Tu plata queda sin fila del PRO."
+    },
+    {
+      "letra": "C",
+      "texto": "Solo la fila al final de Tu plata: «Anotá lo que gastás · PRO ›». Ajustes queda sin fila del PRO."
+    }
+  ],
+  "orden": 20,
+  "pregunta": "¿Dónde va la entrada al PRO?",
+  "titulo": "Cómo se entra al PRO",
+  "version": "v7.70"
+}

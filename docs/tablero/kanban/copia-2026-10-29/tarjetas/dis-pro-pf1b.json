@@ -1,0 +1,34 @@
+{
+  "chat": "Diseño",
+  "codigo": "PF1",
+  "columna": "hecho",
+  "contexto": "Elegiste C: la fila al final de Tu plata. Preguntaste: «donde más podemos colocar ese pro y se vería bonito con algo dorado no? o que se le puede hacer? con el research de otras app, que viste relacionado a pro?». Lo que dice el research del 8 oct: 1) Ya hay un segundo lugar: la puerta dentro de «Lo básico» (la elegiste el 9 oct); abre la misma hoja. 2) Más lugares no conviene: Mobills y Goodbudget ponen «PRO» o un candado sobre funciones, y en un estudio esas trampas suaves subieron las suscripciones de 11 % a 26 % y pegaron más a quien tiene menos estudio. 3) La ley 10946 pide los dos botones iguales y nada marcado; la hoja ya lo cumple. 4) Con C, Ajustes no tiene fila del PRO: se apaga desde la misma fila de Tu plata. El dorado no está en la paleta del arte ni en la de la app: agregarlo pide tu visto bueno. El albaricoque queda solo para «Ya pagué». Sin maqueta todavía: si elegís, la armo.",
+  "fecha": "2026-10-13T06:39:33Z",
+  "fotos": [
+    {
+      "pie": "Donde iría el sello: la fila al final de Tu plata (la C que elegiste).",
+      "src": "/_blob/665eccd2b73e2faf4151aa809d21b1a6"
+    }
+  ],
+  "id": "dis-pro-pf1b",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Se ve especial sin gritar y sigue la regla de que el arte lo dibuja el modelo de imagen. El dorado queda solo en ese dibujo, no en los botones, y no compite con «Ya pagué».",
+      "recomendada": true,
+      "texto": "Un sello «PRO» dorado dibujado por ChatGPT o Astra, como los stickers, solo en la fila de Tu plata y arriba de la hoja del PRO. Te doy el prompt."
+    },
+    {
+      "letra": "B",
+      "texto": "Una pastilla «PRO» de texto con un color dorado nuevo en la app (hay que medir que se lea de día y de noche)."
+    },
+    {
+      "letra": "C",
+      "texto": "Sin dorado: la fila queda como en la foto."
+    }
+  ],
+  "orden": 29,
+  "pregunta": "¿Le ponemos dorado al PRO?",
+  "titulo": "El PRO: ¿dónde más y con dorado?",
+  "version": "v7.70"
+}

@@ -1,0 +1,45 @@
+{
+  "chat": "App",
+  "columna": "hecho",
+  "contexto": "Corrijo mi tarjeta: dije que las dos cajas de arriba eran simétricas porque miden igual por fuera. Por dentro no: «Al mes» tiene 2 renglones y «Terminás» 3, a la izquierda queda un hueco, y a 320 px una fecha larga («septiembre de 2027») se parte en dos y el hueco crece. Tenías razón. Lo vio un revisor en las capturas; mi prueba solo medía el borde. Tres caminos (las fotos son la app real con el cambio puesto a mano, no está en el código). A: una caja debajo de la otra; solo CSS, sin texto nuevo, sirve con cualquier fecha y monto. B: lado a lado, fecha corta («may. 2027») y un renglón nuevo bajo el monto («2 deudas» / «2 debts»); texto nuevo. C: como está. Frases del paso 5, español / inglés (el inglés lo escribí yo): «Al mes» / «Each month»; «Terminás» / «You finish»; «en 25 meses» / «in 25 months»; «Empezás por» / «You start with»; «Lo que debés y todavía no anotaste» / «What you owe and haven't written down yet»; «Este mes» / «This month»; «Ropa queda en cero en noviembre de 2026» / «Ropa reaches zero in November 2026»; «₡20,000 pasan a Faltan de anotar» / «₡20,000 move to Still to write down»; «Podés cambiarlo en Deudas.» / «You can change it in Debts.». La línea de p17 pierde el nombre y el punto y pasa a letra chica gris (antes era del tamaño normal). Arreglo sin preguntarte: «Lo de más» se partía en 2 renglones a 320 y un monto de 8 cifras se cortaba. Tu letra no sube nada: la subida va en otra tarjeta. La v7.60.1 sigue en beta-prueba.",
+  "fecha": "2026-10-14T07:36:00Z",
+  "fotos": [
+    {
+      "pie": "Opción A, 320 px, día, en Chromium (no en tu iPhone). Cambio hecho a mano sobre la app real, no está en el código.",
+      "src": "/_blob/3d9ff79f0040df9e86013d2fb8b07cfc"
+    },
+    {
+      "pie": "Opción B, mismo caso y tamaño. Fecha corta y «2 deudas» puestos a mano; no está en el código.",
+      "src": "/_blob/a0d6ddb19345f3853fb093ee2cc42951"
+    },
+    {
+      "pie": "Opción C, como está hoy: la caja de la izquierda queda con hueco abajo y la fecha se parte en dos.",
+      "src": "/_blob/f40005b9620f2317f019d1e10dfe36a4"
+    }
+  ],
+  "id": "app-p21-paso5-visto-bueno",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "No agrega texto, no deja huecos y aguanta cualquier fecha y monto. Es lo más simple.",
+      "recomendada": true,
+      "texto": "Una caja debajo de la otra, y apruebo las frases."
+    },
+    {
+      "letra": "B",
+      "texto": "Lado a lado, con fecha corta y «N deudas» bajo el monto, y apruebo las frases (también «ene.»…«dic.» / «Jan»…«Dec» y «N deudas» / «N debts»)."
+    },
+    {
+      "letra": "C",
+      "texto": "Dejarlas como están, y apruebo las frases."
+    },
+    {
+      "letra": "D",
+      "texto": "Otra cosa (la escribo en la nota)."
+    }
+  ],
+  "orden": 1,
+  "pregunta": "¿Cómo seguimos con el paso 5?",
+  "titulo": "Paso 5: las cajas de arriba, corregido",
+  "version": "v7.60.2"
+}

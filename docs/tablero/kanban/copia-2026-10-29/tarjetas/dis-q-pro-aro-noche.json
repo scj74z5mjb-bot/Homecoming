@@ -1,0 +1,34 @@
+{
+  "chat": "Diseño",
+  "codigo": "Q9",
+  "columna": "hecho",
+  "contexto": "De día la etiqueta tiene un aro oscuro que la marca. De noche ese aro es casi del color del fondo y la etiqueta parece un cuadro albaricoque liso. Se lee igual. Es solo cómo se ve; no cambia ningún texto.",
+  "enlace": {
+    "texto": "Abrir la maqueta Q",
+    "url": "https://claude.ai/artifact/RaXNTdqQM1QcUjbaZwVcGT"
+  },
+  "fecha": "2026-10-14T05:52:00Z",
+  "fotos": [
+    {
+      "pie": "La hoja del PRO, de noche.",
+      "src": "/_blob/eba1ccff037fe52a0ee56f09139e5891"
+    }
+  ],
+  "id": "dis-q-pro-aro-noche",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Ya contrasta bien la letra; reforzar el aro es adorno.",
+      "recomendada": true,
+      "texto": "Dejarlo así. Se lee bien."
+    },
+    {
+      "letra": "B",
+      "texto": "Darle un aro más claro solo de noche. Yo propongo el color con lo que ya tiene la app y te lo muestro."
+    }
+  ],
+  "orden": 27,
+  "pregunta": "¿Hacemos algo con el aro de noche?",
+  "titulo": "La etiqueta «PRO» de noche se ve plana",
+  "version": "Maqueta Q"
+}

@@ -1,0 +1,42 @@
+{
+  "chat": "Diseño",
+  "codigo": "PF2b",
+  "columna": "hecho",
+  "contexto": "Dijiste el 12 oct: «eso de gasto de hoy se complica, por que nadie va a tener el hábito de estarlo metiendo a diario… como lo manejan otras apps». Las tres usan «Cuenta de una» (2a, opción A) y el «Ejemplo del PRO» (lunes 5 oct). Lo decidió quien armó la maqueta: «esta semana» va del lunes a hoy (el lunes solo cuenta lo de hoy); Gustitos y «Sin grupo» restan de lo que te queda. La B pone dos “por semana” distintos en la misma pantalla; por eso no se recomienda. La C es idea nuestra, sin una app que lo haga así, y solo es maqueta: toca el motor de la app.",
+  "fecha": "2026-10-13T06:39:33Z",
+  "fotos": [
+    {
+      "pie": "Opción A: debajo de las cajitas, la línea de lo anotado, de día. Las tres capturas son de un lunes: «esta semana» cuenta solo lo de hoy (1 de 3 gastos).",
+      "src": "/_blob/1f13d94f1942d8d640e43694931b405c"
+    },
+    {
+      "pie": "Opción B: la misma línea con una barra, de día. Las tres capturas son de un lunes: «esta semana» cuenta solo lo de hoy (1 de 3 gastos). Por eso la barra sale llena y dice «Te quedan unos ₡0».",
+      "src": "/_blob/d7bbe88b7ebcb687fca9797db45434be"
+    },
+    {
+      "pie": "Opción C: el cuadre de la semana, después de contestar, de día. Las tres capturas son de un lunes: «esta semana» cuenta solo lo de hoy (1 de 3 gastos).",
+      "src": "/_blob/f32badeb9bb1c245a8aad33ff1ab9816"
+    }
+  ],
+  "id": "dis-pro-pf2b",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Una línea, sin juicio. La B necesita dos cifras de «por semana» y la C toca el motor.",
+      "recomendada": true,
+      "texto": "Una línea: debajo de las cajitas, «Esta semana anotaste ₡12,000» y «1 sin grupo». Tocarla abre la lista con «Cambiar» y «Quitar»."
+    },
+    {
+      "letra": "B",
+      "texto": "Barra de la semana: la misma cifra como barra delgada. Solo cuenta lo anotado. Cambiada y no recomendada: se mide contra lo que tocaba el lunes, no contra «Por semana»."
+    },
+    {
+      "letra": "C",
+      "texto": "Cuadre de la semana: una vez por semana, «¿Cuánto tenés hoy en la cuenta?» y la app dice cuánto gastaste. Idea nuestra; solo maqueta."
+    }
+  ],
+  "orden": 23,
+  "pregunta": "¿Cómo se ve lo gastado en Tu plata?",
+  "titulo": "Lo gastado, en Tu plata",
+  "version": "v7.70"
+}

@@ -1,0 +1,30 @@
+{
+  "chat": "Diseño",
+  "codigo": "Q3",
+  "columna": "hecho",
+  "contexto": "Aprobaste «Anotá lo que gastás». Pero el PRO funciona pegando lo que llega del banco, y dijiste que nadie va a tener el hábito de anotar a diario. El texto dice un hábito que el PRO no pide.",
+  "fecha": "2026-10-13T10:20:00Z",
+  "fotos": [
+    {
+      "pie": "La fila hoy, con la caja punteada del sello.",
+      "src": "/_blob/bec72645fb68b685762ae507fa84bd52"
+    }
+  ],
+  "id": "dis-q-anota-pega",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Dice lo que de verdad hacés: pegar, no anotar a diario.",
+      "recomendada": true,
+      "texto": "«Pegá lo que gastás». El inglés te lo muestro antes de ponerlo."
+    },
+    {
+      "letra": "B",
+      "texto": "Dejar «Anotá lo que gastás», como lo aprobaste."
+    }
+  ],
+  "orden": 22,
+  "pregunta": "¿Cómo se llama la fila?",
+  "titulo": "El nombre de la fila del PRO en Tu plata",
+  "version": "Maqueta Q"
+}

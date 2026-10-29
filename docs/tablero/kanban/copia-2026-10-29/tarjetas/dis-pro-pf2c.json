@@ -1,0 +1,28 @@
+{
+  "chat": "Diseño",
+  "codigo": "PF2c",
+  "columna": "hecho",
+  "contexto": "Dijiste el 12 oct: «Por que la idea de nosotros que nos va a diferenciar en CR es poder capturar todo lo de ApplePay y googlepay con lo que hace finerd». Dijiste también: «si es casi que imposible en este momento, lo podemos dejar en metas flexibles». Pegar lo del banco (el aviso o el mensaje que te llega) se puede construir en la app web sin servidor, pero no se ha probado con avisos reales de bancos ticos; si el texto no trae monto, hay que escribirlo a mano. Meta flexible: que llegue solo (atajo del iPhone, app nativa). Pegar no cambia lo que prometemos con el respaldo. Con servidor, el servidor ve comercio y monto, y eso cambia la promesa del respaldo («no la podemos abrir», 6j); en Android no sirve sin app nativa; depende del servidor y de tus pruebas en el iPhone. Es lo más parecido a finerd. La app nativa queda fuera de la beta; ni así es seguro: según PayShare, las automatizaciones de Apple no siempre corren.",
+  "fecha": "2026-10-13T06:39:33Z",
+  "id": "dis-pro-pf2c",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Para la beta: se puede construir sin servidor y no cambia la promesa del respaldo. Ojo: no se ha probado con avisos reales de bancos ticos, y si el aviso no trae monto hay que escribirlo a mano. La B queda como meta flexible y la C, para después de la beta.",
+      "recomendada": true,
+      "texto": "Pegar. 1) Te llega el aviso del banco. 2) Lo copiás. 3) Lo pegás en Tu plata y, si querés, elegís el grupo. Se puede hacer sin servidor, pero no se ha probado con avisos reales de bancos ticos; si el texto no trae monto, lo escribís a mano. El efectivo, a mano. Entra en la beta."
+    },
+    {
+      "letra": "B",
+      "texto": "Con servidor (buzón). 1) Pagás con Apple Pay. 2) Un atajo del iPhone manda el pago a un buzón. 3) Homecoming lo baja y lo cuenta de una. El servidor ve comercio y monto. Meta flexible: la beta no depende de esto."
+    },
+    {
+      "letra": "C",
+      "texto": "App nativa. 1) Pagás con Apple Pay o Google Pay. 2) La app lo recibe sola. 3) Lo ves en la lista sin tocar nada. US$99 al año y una Mac para el iPhone; en Android, US$25 una vez. Después de la beta."
+    }
+  ],
+  "orden": 21,
+  "pregunta": "¿Cómo llega el gasto?",
+  "titulo": "Cómo llega lo gastado a la app",
+  "version": "v7.70"
+}

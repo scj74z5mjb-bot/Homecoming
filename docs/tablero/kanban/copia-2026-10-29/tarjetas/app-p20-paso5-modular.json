@@ -1,0 +1,53 @@
+{
+  "chat": "App",
+  "columna": "hecho",
+  "contexto": "Dijiste: «La A pero quiero ver si se puede hacer mas modular con mas cajitas y menos texto, como hemos hecho con otras partes del app». Quité la balanza en las tres. A y B son dos maneras de hacerlo más modular; C es la que elegiste, para comparar. Palabras del texto de la pantalla, contadas con un script: hoy y C, 95; A, 74; B, 72. Lo que cambia, solo en español (el inglés no está escrito y todo texto nuevo lo aprobás vos antes de construir). En A y B: «Este mes pagás ₡150,000:» pasa a «Este mes»; «Al mes, en total» pasa a «Al mes» y sube a una cajita; la frase de Ropa se acorta; «Tu plan empieza por» pasa a «Empezás por». Solo en A: la línea que aprobaste, «Faltan de anotar: lo que debés y todavía no anotaste.», se acorta a «Lo que debés y todavía no anotaste»; «Terminás» es una cajita; «Podés cambiar todo esto cuando querás en Deudas.» pasa a «Podés cambiarlo en Deudas.». Solo en B: esa línea queda entera, junta con «Empezás por»; «Terminás» es una línea dentro de la tarjeta grande; la última frase se quita. Los montos y fechas de las cajitas nuevas los escribí a mano para el ejemplo; las cuentas y la lista son las de la app. Las fotos no muestran el caso de solo compras a cuotas, donde «Empezás por» no sale. No es código construido ni lo viste en tu iPhone. Elegir una letra no publica nada: construyo lo que elijas como v7.60.2 en una rama aparte, con prueba y revisión, y antes de subirla te pregunto en otra tarjeta. La v7.60.1 sigue en beta-prueba.",
+  "fecha": "2026-10-14T04:48:46Z",
+  "fotos": [
+    {
+      "pie": "Opción A, de día, 390 px de ancho (iPhone 14), en Chromium. Pantalla entera.",
+      "src": "/_blob/997eae1044c5e42374bc437f27cab093"
+    },
+    {
+      "pie": "Opción A, de noche.",
+      "src": "/_blob/dee303cb2347e74985219c9278d7d2e2"
+    },
+    {
+      "pie": "Opción B, de día.",
+      "src": "/_blob/b0474c351eaaa4983e846c6b3825f6b5"
+    },
+    {
+      "pie": "Opción B, de noche.",
+      "src": "/_blob/9627289c715a072ef7450d27537ad54d"
+    },
+    {
+      "pie": "Opción C, de día: la que elegiste. No subí la de noche de C.",
+      "src": "/_blob/8a8db452daf2b14369e1837e88ae3e12"
+    }
+  ],
+  "id": "app-p20-paso5-modular",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Casi tan corta como B y con más cajitas, que fue tu pedido. Es mi gusto: lo decidís vos al verlas.",
+      "recomendada": true,
+      "texto": "Datos en cajitas chicas: «Al mes» y «Terminás» arriba, «Empezás por», las cuentas, la lista del mes y una cajita con lo que pasa con Ropa."
+    },
+    {
+      "letra": "B",
+      "texto": "Una tarjeta grande de resumen («Al mes», cuándo terminás y las cuentas) y la lista debajo, con una línea de texto arriba y otra abajo."
+    },
+    {
+      "letra": "C",
+      "texto": "La que elegiste: dos cajitas blancas y el texto de hoy."
+    },
+    {
+      "letra": "D",
+      "texto": "Ninguna; quiero ver otra cosa."
+    }
+  ],
+  "orden": 1,
+  "pregunta": "¿Cuál de estas querés para el paso 5?",
+  "titulo": "Paso 5: más cajitas y menos texto",
+  "version": "v7.60.2"
+}

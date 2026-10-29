@@ -1,0 +1,34 @@
+{
+  "chat": "Diseño",
+  "codigo": "Q1",
+  "columna": "hecho",
+  "contexto": "Elegiste que el consejo vaya siempre al final de Hoy. Con el PRO apagado, la maqueta lo dejó también en Tu plata, así que el mismo consejo sale dos veces el mismo día. Antes habías dicho que en Tu plata «el sabías que, sobra». La revisión lo marcó como choque con lo que elegiste.",
+  "fecha": "2026-10-13T10:20:00Z",
+  "fotos": [
+    {
+      "pie": "Tu plata sin el PRO: el consejo está en medio.",
+      "src": "/_blob/d0afb6c347d22c9e0c3d4abffbfbb1a8"
+    },
+    {
+      "pie": "Hoy: el mismo consejo, al final.",
+      "src": "/_blob/f5a7b42dc85b65dbf50cfac8ebcb3b2b"
+    }
+  ],
+  "id": "dis-q-consejo",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Es lo que elegiste, y no se ve dos veces.",
+      "recomendada": true,
+      "texto": "Sí. El consejo queda solo al final de Hoy."
+    },
+    {
+      "letra": "B",
+      "texto": "No. Sin el PRO sale en las dos pantallas."
+    }
+  ],
+  "orden": 20,
+  "pregunta": "¿Lo quitamos de Tu plata también sin el PRO?",
+  "titulo": "«¿Sabías que…?» sin el PRO: ¿una vez o dos?",
+  "version": "Maqueta Q"
+}

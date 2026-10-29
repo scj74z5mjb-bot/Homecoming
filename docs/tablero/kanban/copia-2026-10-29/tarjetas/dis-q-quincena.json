@@ -1,0 +1,34 @@
+{
+  "chat": "Diseño",
+  "codigo": "Q2",
+  "columna": "hecho",
+  "contexto": "Elegiste las dos cajitas para la quincena (PF3 A) y, en otra tarjeta, que la quincena sea una fila dentro de «Tu mes» (PF4 B). Las dos no caben tal cual. La maqueta puso las cajitas dentro de «Tu mes» y deja ver la fila con un botón. Con la fila, Tu plata queda unos 130 px más corta.",
+  "fecha": "2026-10-13T10:20:00Z",
+  "fotos": [
+    {
+      "pie": "A · cajitas.",
+      "src": "/_blob/bdbc5a7d2880a85731861bc511973a9a"
+    },
+    {
+      "pie": "B · fila.",
+      "src": "/_blob/72ee32833e3692a5697c165baaacf1dc"
+    }
+  ],
+  "id": "dis-q-quincena",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Se ven las dos quincenas sin tocar nada, que es lo que pediste primero.",
+      "recomendada": true,
+      "texto": "Las dos cajitas dentro de «Tu mes»."
+    },
+    {
+      "letra": "B",
+      "texto": "Una sola fila: «Por quincena», que abre el detalle."
+    }
+  ],
+  "orden": 21,
+  "pregunta": "¿Cuál se queda?",
+  "titulo": "Por quincena: dos cajitas o una fila",
+  "version": "Maqueta Q"
+}

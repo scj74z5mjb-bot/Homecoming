@@ -1,0 +1,48 @@
+{
+  "versiones": [
+    {
+      "estado": "hecha",
+      "nombre": "Montos, Tu plan, piel, pantallas, textos y Tu mes",
+      "v": "v7.60–v7.66"
+    },
+    {
+      "estado": "hecha",
+      "nombre": "Parche",
+      "v": "v7.66.1"
+    },
+    {
+      "estado": "hecha",
+      "nombre": "Cajitas en todas las hojas, en beta-prueba",
+      "v": "v7.66.2"
+    },
+    {
+      "estado": "en-curso",
+      "nombre": "Volver al de antes: lista, espera tu tarjeta",
+      "v": "v7.66.3"
+    },
+    {
+      "estado": "en-curso",
+      "nombre": "PRO",
+      "v": "v7.70"
+    },
+    {
+      "estado": "en-curso",
+      "nombre": "Bienvenida viva",
+      "v": "v7.72"
+    },
+    {
+      "estado": "flexible",
+      "nombre": "¿Ya pagaste?",
+      "v": "v7.67"
+    },
+    {
+      "estado": "falta",
+      "nombre": "Lista para la beta",
+      "v": "v7.74"
+    },
+    {
+      "estado": "falta",
+      "v": "Beta"
+    }
+  ]
+}

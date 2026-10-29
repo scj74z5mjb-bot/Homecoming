@@ -1,0 +1,41 @@
+{
+  "chat": "App",
+  "columna": "hecho",
+  "contexto": "En la caja «Al mes» del paso 5, debajo del monto, dice cuántas deudas paga ese monto. Hoy cuenta toda deuda con saldo (tarjetas, préstamos y compras a cuotas) y «Faltan de anotar» (lo que debés y todavía no anotaste) como una sola, aunque adentro haya varias. En el ejemplo de las fotos: 2 cuotas (Ropa y Tele) y «Faltan de anotar» dan «3 deudas», y abajo, en «Este mes», hay 3 filas. Según el código, no siempre coincide con las filas: una deuda que quedó en cero este mes sale en las filas y no en la cuenta (no lo probé en la pantalla). Elegir no sube nada: tu letra va al spec y se construye en una versión nueva, que se sube con otra tarjeta. Fotos de la app real en Chromium con la letra del contenedor (las opciones que no existen, simuladas cambiando la pantalla); no comprobado en tu iPhone.",
+  "fecha": "2026-10-26T16:03:00Z",
+  "fotos": [
+    {
+      "pie": "A: «3 deudas», como hoy. 390 px, de día.",
+      "src": "/_blob/bc474974f3fbbd81f3dfff8d97099dd8"
+    },
+    {
+      "pie": "B: «2 deudas», sin contar «Faltan de anotar». 390 px, de día. Hecho cambiando la pantalla; no está en el código.",
+      "src": "/_blob/ce3bb8adb67a09f8704b791ed25e7936"
+    },
+    {
+      "pie": "C: «3 pagos». 390 px, de día. Hecho cambiando la pantalla; no está en el código.",
+      "src": "/_blob/a03e255db1f15a2d571dcfefe10fd4a5"
+    }
+  ],
+  "id": "app-p23-n-deudas",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "En el ejemplo da lo mismo que las filas de «Este mes», que es lo que la persona ve debajo.",
+      "recomendada": true,
+      "texto": "Toda deuda con saldo y «Faltan de anotar» como una, como hoy (3 deudas en el ejemplo)."
+    },
+    {
+      "letra": "B",
+      "texto": "Sin contar «Faltan de anotar» (2 deudas en el ejemplo)."
+    },
+    {
+      "letra": "C",
+      "texto": "Decir «pagos» en vez de «deudas» y contar igual que hoy (3 pagos)."
+    }
+  ],
+  "orden": 1,
+  "pregunta": "¿Qué cuenta «N deudas»?",
+  "titulo": "Paso 5: qué cuenta «N deudas»",
+  "version": "v7.60.2"
+}

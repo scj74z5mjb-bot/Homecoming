@@ -1,0 +1,49 @@
+{
+  "chat": "App",
+  "columna": "hecho",
+  "contexto": "La v7.60.2 está lista en una rama de código. Probada: 55 pruebas, las 12 de medidas también con la letra angosta, todo solo en Chromium (sin WebKit ni iPhone: «no comprobado» ahí); la prueba nueva de las cajas de arriba (126 combinaciones) falla si vuelven los errores que hallamos; hubo revisiones aparte con el modelo grande. Sube el paso 5 de «Armá tu plan» como elegiste en p19, p20 y p21 (cajitas, sin balanza, fecha corta, «N deudas»). Lo que podés querer cambiar: «N deudas» cuenta cada cuota como una deuda y «Faltan de anotar» como una; la fecha corta dice «sep.» (con «setiembre» sería «set.»); el monto de «Al mes» va en letra normal, no grande; la línea de «Faltan de anotar» va chica y gris. Límites sin arreglar (fotos 4 y 5): «Lo de más» de 7 u 8 cifras se parte en dos renglones a 320 y 360 (6 cifras ya cabe); un monto de 8 cifras en «Al mes» a 320 queda a unos 8 px del borde y con 9 pasa unos 3 px. Quedan claves y arte de la balanza sin usar (pesan). ESTA LETRA SÍ PUBLICA: A sube la v7.60.2 a beta-prueba, el enlace de prueba. La v7.60.1 sigue ahí hasta que subo; volver a ella también publica y pide tu sí. Con A confirmás que se sube como está; «N deudas» y «sep.» los decidís después de verla.",
+  "fecha": "2026-10-14T12:28:19Z",
+  "fotos": [
+    {
+      "pie": "Lo que sube A, 320 px, de día, español. En Chromium (no en tu iPhone).",
+      "src": "/_blob/0f48857932eb07aaa5199182337eacb0"
+    },
+    {
+      "pie": "Lo que sube A, 320 px, de noche, en inglés. En Chromium (no en tu iPhone).",
+      "src": "/_blob/8accef3d9025812764a7a010018b6b96"
+    },
+    {
+      "pie": "Lo que sube A con «Faltan de anotar» (390 px, de día): «3 deudas» cuenta las dos cuotas y la deuda sin anotar; la línea chica gris está debajo de «Empezás por». En Chromium (no en tu iPhone).",
+      "src": "/_blob/233eb33530a317146e83d0b8899c41c5"
+    },
+    {
+      "pie": "Límite sin arreglar: «Lo de más» de 7 cifras a 320 px se parte en dos renglones. En Chromium (no en tu iPhone).",
+      "src": "/_blob/8e4a0f1af124a25214154592ad2c7c2d"
+    },
+    {
+      "pie": "Límite sin arreglar: un monto de 8 cifras a 320 px queda más cerca del borde derecho de su caja. En Chromium (no en tu iPhone).",
+      "src": "/_blob/d8c27b879cf6a6981c7329ca2a6de2cc"
+    }
+  ],
+  "id": "app-p22-subir-v7602",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Es el enlace de prueba: lo ves en tu iPhone, que es lo que no pude comprobar.",
+      "recomendada": true,
+      "texto": "Sí, subila como está a beta-prueba; «N deudas» y «sep.» los decido después de verla."
+    },
+    {
+      "letra": "B",
+      "texto": "No subas; primero arreglá «Lo de más» y el monto largo (me das opciones en otra tarjeta)."
+    },
+    {
+      "letra": "C",
+      "texto": "No subas todavía; primero cambiá otra cosa (la escribo en la nota)."
+    }
+  ],
+  "orden": 1,
+  "pregunta": "¿Subo la v7.60.2 a beta-prueba?",
+  "titulo": "Subir la v7.60.2 a beta-prueba",
+  "version": "v7.60.2"
+}

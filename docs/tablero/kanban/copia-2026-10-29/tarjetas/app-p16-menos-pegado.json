@@ -1,0 +1,38 @@
+{
+  "chat": "App",
+  "codigo": "punto 20",
+  "columna": "hecho",
+  "contexto": "Para que «Apartá tu ahorro de emergencia» entre en 2 renglones a 320 px, achiqué el espacio entre el texto y el monto. El revisor halló que así el «−» del monto se monta sobre la última palabra (foto 1). Pasa solo en pantallas de 340 px o menos: en un iPhone, el SE de primera generación o con la pantalla en «Ampliada». La v7.60 no se sube hasta que elijas.",
+  "fecha": "2026-10-13T19:05:00Z",
+  "fotos": [
+    {
+      "pie": "1. Hoy (v7.60 sin subir), 340 px de noche: «ahorro de−₡60,000», el «−» se monta.",
+      "src": "/_blob/54442bc73cc3c44fb5ad4eca43182c60"
+    },
+    {
+      "pie": "2. Opción A, 320 px: el «−» queda separado y la flechita más cerca del monto.",
+      "src": "/_blob/feb9917a3223e949231f5e4715ae25cb"
+    },
+    {
+      "pie": "3. Opción B, como la v7.59.1 publicada: 3 renglones.",
+      "src": "/_blob/da62a68caa4fe1cbc45571d63411b2ea"
+    }
+  ],
+  "id": "app-p16-menos-pegado",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Cumple lo que ya estaba decidido (2 renglones) y el «−» ya no toca el texto. Queda más apretado que en la v7.59.1, pero sin montarse.",
+      "recomendada": true,
+      "texto": "Vuelve el espacio de antes entre el texto y el monto; la flechita › se acerca al monto (foto 2). El ahorro sigue en 2 renglones."
+    },
+    {
+      "letra": "B",
+      "texto": "Como la v7.59.1 que tenés publicada: el ahorro en 3 renglones, con aire (foto 3)."
+    }
+  ],
+  "orden": 1,
+  "pregunta": "¿Cómo queda Tu plata en pantallas chicas?",
+  "titulo": "Tu plata en pantallas chicas: el «−» quedó pegado al texto",
+  "version": "v7.60"
+}

@@ -1,0 +1,42 @@
+{
+  "chat": "Diseño",
+  "codigo": "Q8",
+  "columna": "hecho",
+  "contexto": "Ya está la etiqueta «PRO» hecha en código. Con el PRO prendido, la fila de Tu plata dice «PRO» en la etiqueta y otra vez en «Presupuesto PRO · Activo» (primera foto). En la hoja, la etiqueta de arriba queda encima del título «Presupuesto PRO», y sin prender el PRO la palabra sale otra vez en «Activar el PRO» (segunda foto). Sin el PRO la fila dice «PRO» una sola vez, como pediste. Ojo con la C: el título «Presupuesto PRO» también lo usa Ajustes, así que ahí quedaría «Presupuesto» a secas.",
+  "enlace": {
+    "texto": "Abrir la maqueta Q",
+    "url": "https://claude.ai/artifact/RaXNTdqQM1QcUjbaZwVcGT"
+  },
+  "fecha": "2026-10-14T05:22:28Z",
+  "fotos": [
+    {
+      "pie": "La fila con el PRO prendido, de día.",
+      "src": "/_blob/abc403aefdc0ac4af6cf1c7b8938ee3e"
+    },
+    {
+      "pie": "La hoja del PRO sin prender, de noche.",
+      "src": "/_blob/eba1ccff037fe52a0ee56f09139e5891"
+    }
+  ],
+  "id": "dis-q-pro-repetido",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "No hay texto nuevo y la etiqueta sigue siendo lo que invita a probar el PRO.",
+      "recomendada": true,
+      "texto": "Con el PRO prendido, la fila no lleva etiqueta: queda «Presupuesto PRO · Activo». La hoja sigue con la etiqueta arriba."
+    },
+    {
+      "letra": "B",
+      "texto": "Dejarlo como está."
+    },
+    {
+      "letra": "C",
+      "texto": "La etiqueta se queda siempre y el título pierde el «PRO»: «Presupuesto · Activo» y, en la hoja, «Presupuesto». Son textos nuevos."
+    }
+  ],
+  "orden": 26,
+  "pregunta": "¿Qué hacemos con la repetición?",
+  "titulo": "Con el PRO prendido, «PRO» sale dos veces",
+  "version": "Maqueta Q"
+}

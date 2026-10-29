@@ -1,0 +1,24 @@
+{
+  "chat": "Diseño",
+  "codigo": "Q7",
+  "columna": "hecho",
+  "contexto": "Dijiste «los números siempre con comas». En la Q, la quincena sale con coma («700,000») pero el sueldo de la hoja del ingreso sale sin («1450000»), ya al abrirla; viene de la maqueta O. Y al escribir, ningún campo pone las comas. La app ya las pone al escribir desde la v7.60. Traerlo a la maqueta toca todos los campos.",
+  "fecha": "2026-10-13T20:08:00Z",
+  "id": "dis-q-comas-al-escribir",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Es el mismo trabajo y no hay que hacerlo dos veces.",
+      "recomendada": true,
+      "texto": "Sí. Se arregla todo junto al subir a la v7.60."
+    },
+    {
+      "letra": "B",
+      "texto": "No. Ponerlas ya en la maqueta."
+    }
+  ],
+  "orden": 25,
+  "pregunta": "¿Esperamos a pasar la maqueta a la v7.60?",
+  "titulo": "Comas mientras escribís un monto",
+  "version": "Maqueta Q"
+}

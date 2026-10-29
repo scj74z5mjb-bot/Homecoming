@@ -1,0 +1,23 @@
+{
+  "chat": "App",
+  "columna": "hecho",
+  "contexto": "En Tablero dijiste que el modelo rápido construye y el grande revisa. Antes habías dicho que la matemática nunca la construye el rápido. La v7.61 trae matemática: la fecha de fin quieta, la cuenta de control y, si elegís A en la de ¿Y si…?, el pago extra a cuotas.",
+  "fecha": "2026-10-13T05:50:00Z",
+  "id": "app-p11-modelos-v761",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "La matemática es lo más importante. El cierre de la v7.60 halló tres errores de números que las pruebas del mismo autor no vieron.",
+      "recomendada": true,
+      "texto": "El grande construye la matemática. El rápido construye lo demás (textos, la raya, «36%», la barra del ahorro, pegar sobre «0», el marco). El grande revisa todo."
+    },
+    {
+      "letra": "B",
+      "texto": "Todo lo construye el rápido y el grande revisa."
+    }
+  ],
+  "orden": 3,
+  "pregunta": "¿Quién construye esa matemática?",
+  "titulo": "Quién construye la matemática de la v7.61",
+  "version": "v7.61"
+}

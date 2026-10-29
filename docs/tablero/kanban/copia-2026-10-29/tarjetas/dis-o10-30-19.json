@@ -1,0 +1,38 @@
+{
+  "chat": "Diseño",
+  "codigo": "O10",
+  "columna": "hecho",
+  "contexto": "La hoja de «Por día» dice «Entre 30 días, de un pago al siguiente» y la cajita de al lado dice «19 días», los que faltan hasta el 24. Se ve raro: 30 y 19 juntos. Es a propósito: «lo que te queda» es el del mes entero, no lo que queda hoy. El 9 oct elegiste dividir entre los días que faltan; después dijiste: «ok entonces no la caguemos con la 02c… pensemos en opciones que sí se puedan calcular bien y mostrar bien en ese espacio de ese tema». Con el ejemplo de la foto: ₡41,292 entre 30 días son ₡1,376 por día; entre 19 días son ₡2,173 por día. Son ₡797 más por día, con plata que quizá ya gastaste. Eso solo se hace bien cuando la app sabe lo gastado (el PRO).",
+  "fecha": "2026-10-13T07:16:19Z",
+  "fotos": [
+    {
+      "pie": "Las dos cajitas de Tu plata: «Por día · unos ₡1,300» y «Hasta que te paguen · 19 días · hasta el 24».",
+      "src": "/_blob/914b46c24c0e50442a8e29d8a6df6275"
+    },
+    {
+      "pie": "La hoja de «Por día»: la fila «Entre 30 días, de un pago al siguiente · ₡1,376 por día».",
+      "src": "/_blob/36dcdfd339238a4d08adddb411c423fc"
+    }
+  ],
+  "id": "dis-o10-30-19",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "No promete plata que ya no está. La hoja dice «de un pago al siguiente» y la cajita «hasta que te paguen»: son dos cosas distintas. Si en la prueba con personas confunde, pasamos a B.",
+      "recomendada": true,
+      "texto": "Dejarlo como está: «30 días» en la hoja y «19 días» en la cajita. No cambia ninguna cuenta."
+    },
+    {
+      "letra": "B",
+      "texto": "Dejar la cuenta y agregar una frase en la hoja que explique por qué son 30 y no 19. La cuenta no cambia; es texto nuevo, con su inglés, y lo ves en la maqueta antes de aprobarlo."
+    },
+    {
+      "letra": "C",
+      "texto": "Dividir entre los días que faltan (19): ₡2,173 por día en vez de ₡1,376. Cambia la matemática y es lo que se pausó el 9 oct."
+    }
+  ],
+  "orden": 33,
+  "pregunta": "¿Cómo dejamos los dos números?",
+  "titulo": "«Por día»: «30 días» en la hoja y «19 días» en la cajita de al lado",
+  "version": "v7.66"
+}

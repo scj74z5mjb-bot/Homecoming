@@ -1,0 +1,28 @@
+{
+  "chats": [
+    {
+      "para": "El mapa, este tablero, el libro de tus decisiones y los avisos entre hilos.",
+      "titulo": "Tablero"
+    },
+    {
+      "para": "La app: código, versiones y beta-prueba.",
+      "titulo": "Cerrar la v7.60 (App)"
+    },
+    {
+      "para": "Maquetas, páginas de decisión, el libro y el arte.",
+      "titulo": "Diseño: revisar la maqueta Q"
+    },
+    {
+      "para": "Revisa la matemática de cada versión. Solo lee.",
+      "titulo": "Revisión de la matemática"
+    },
+    {
+      "para": "La animación de la casa, v7.72.",
+      "titulo": "Bienvenida viva en la app"
+    },
+    {
+      "para": "Lo que hace falta antes de cobrar o de abrir la beta.",
+      "titulo": "Lo legal antes de la beta"
+    }
+  ]
+}

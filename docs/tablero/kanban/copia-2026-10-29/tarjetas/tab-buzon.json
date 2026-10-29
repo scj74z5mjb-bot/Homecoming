@@ -1,0 +1,9 @@
+{
+  "chat": "Tablero",
+  "columna": "hecho",
+  "contexto": "Listo en los tres chats: cada uno ve solo los avisos de los otros al abrir y en cada mensaje. También anda cuando un chat nuevo arranca con la rama suelta.",
+  "fecha": "2026-10-13T05:33:00Z",
+  "id": "tab-buzon",
+  "orden": 20,
+  "titulo": "El buzón entre chats"
+}

@@ -1,0 +1,34 @@
+{
+  "chat": "Diseño",
+  "codigo": "O10 b",
+  "columna": "hecho",
+  "contexto": "Preguntaste si el texto de la hoja no se simplificó. No: es el texto de la maqueta O con tu hoja A; solo se le quitó «La app no ve lo que gastás». Hoy la hoja tiene 67 palabras contando los montos (₡41,292 sale dos veces y «unos ₡1,300» también), y dos cosas se dicen dos veces: la frase de arriba («repartido parejo entre los días de un pago al siguiente») es lo que dice la fila «Entre 30 días, de un pago al siguiente», y «Lo que te queda» ya está en la cajita de arriba.",
+  "fecha": "2026-10-13T20:08:00Z",
+  "fotos": [
+    {
+      "pie": "La hoja hoy.",
+      "src": "/_blob/36dcdfd339238a4d08adddb411c423fc"
+    }
+  ],
+  "id": "dis-o10-menos-texto",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Salen 17 palabras y no se pierde nada: lo importante queda en la fila y en el cierre.",
+      "recomendada": true,
+      "texto": "Quitar la frase de arriba. Las filas con números ya dicen lo mismo."
+    },
+    {
+      "letra": "B",
+      "texto": "Quitar la frase de arriba y la fila «Lo que te queda» (ya está en la cajita)."
+    },
+    {
+      "letra": "C",
+      "texto": "Dejarlo como está."
+    }
+  ],
+  "orden": 24,
+  "pregunta": "¿Cuánto texto dejamos?",
+  "titulo": "La hoja de «Por día»: ¿le quitamos texto?",
+  "version": "Maqueta O"
+}

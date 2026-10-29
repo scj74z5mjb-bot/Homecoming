@@ -1,0 +1,41 @@
+{
+  "chat": "App",
+  "columna": "hecho",
+  "contexto": "Con un monto de 9 cifras en «Al mes» (en las fotos, ₡100,000,000), en un teléfono de 320 px, el monto pasa unos 2 px el borde de su caja. Con 8 cifras cabe, pero queda cerca del borde. Es un caso muy raro, pero hoy es un error a la vista. Con otra letra (la de tu iPhone) puede caber o no. En estas fotos «Lo de más» también se parte: eso es la tarjeta «Lo de más con 7 u 8 cifras». Elegir no sube nada: tu letra va al spec y se construye en una versión nueva, que se sube con otra tarjeta. Fotos de la app real en Chromium con la letra del contenedor (las opciones que no existen, simuladas cambiando la pantalla); no comprobado en tu iPhone.",
+  "fecha": "2026-10-26T16:03:00Z",
+  "fotos": [
+    {
+      "pie": "A: los dos números de arriba a 14,5 px. 320 px, de día. Hecho cambiando la pantalla; no está en el código.",
+      "src": "/_blob/ef190c15e17645e7f9ff8a5351efd906"
+    },
+    {
+      "pie": "B: una caja debajo de la otra. 320 px, de día. Hecho cambiando la pantalla; no está en el código.",
+      "src": "/_blob/58114005228721aadcf9cec02a0ebfaf"
+    },
+    {
+      "pie": "C: como hoy: el último 0 pasa el borde de la caja. 320 px, de día.",
+      "src": "/_blob/3d870ec27afab672ad539d9dfd611d50"
+    }
+  ],
+  "id": "app-p26-al-mes-largo",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Es la misma regla que la A de «Lo de más», y las cajas siguen lado a lado como elegiste.",
+      "recomendada": true,
+      "texto": "Los dos números de arriba más chicos, iguales en las dos cajas, solo cuando el monto no entra en la caja sin tocar su margen de adentro (con ₡100,000,000, de 17 a 14,5 px; con 8 cifras baja un poco, a 16 o 16,5 px)."
+    },
+    {
+      "letra": "B",
+      "texto": "Cuando no cabe, una caja debajo de la otra."
+    },
+    {
+      "letra": "C",
+      "texto": "Dejarlo como hoy: el monto pasa el borde de la caja."
+    }
+  ],
+  "orden": 4,
+  "pregunta": "¿Qué hacemos cuando el monto de «Al mes» no cabe?",
+  "titulo": "Paso 5: «Al mes» con 9 cifras en un teléfono angosto",
+  "version": "v7.60.2"
+}

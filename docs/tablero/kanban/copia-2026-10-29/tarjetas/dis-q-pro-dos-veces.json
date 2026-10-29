@@ -1,0 +1,30 @@
+{
+  "chat": "Diseño",
+  "codigo": "Q4",
+  "columna": "hecho",
+  "contexto": "Con la caja del sello a la izquierda (cuando llegue, el sello dorado «PRO»), la palabra «PRO» a la derecha repite lo mismo. La aprobaste en los textos, así que no la toqué.",
+  "fecha": "2026-10-13T10:20:00Z",
+  "fotos": [
+    {
+      "pie": "La caja (será el sello) y «PRO» a la derecha.",
+      "src": "/_blob/bec72645fb68b685762ae507fa84bd52"
+    }
+  ],
+  "id": "dis-q-pro-dos-veces",
+  "opciones": [
+    {
+      "letra": "A",
+      "porque": "Una cosa dicha una vez. El sello ya dice «PRO».",
+      "recomendada": true,
+      "texto": "Sí. La fila queda con el sello y la flechita."
+    },
+    {
+      "letra": "B",
+      "texto": "No. Se quedan los dos."
+    }
+  ],
+  "orden": 23,
+  "pregunta": "Cuando llegue el sello, ¿quitamos el «PRO» de la derecha?",
+  "titulo": "«PRO» dos veces en la fila",
+  "version": "Maqueta Q"
+}

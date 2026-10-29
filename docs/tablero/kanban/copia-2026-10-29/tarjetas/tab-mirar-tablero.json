@@ -1,0 +1,15 @@
+{
+  "chat": "Tablero",
+  "columna": "hecho",
+  "contexto": "Cuatro cosas. 1) Arriba tiene que decir «Al día», no «Copia guardada». 2) Contestá de verdad la pregunta de «Te toca» («Cuando un chat escribe mal una tarjeta»): debajo tiene que salir «Guardada» con la hora. 3) La foto de abajo tiene que cargar. 4) De noche se tiene que leer igual de bien. Si algo no está así, contámelo en la nota.",
+  "fecha": "2026-10-12T23:08:45Z",
+  "fotos": [
+    {
+      "pie": "Así se ve la tarjeta de «Te toca» en una pantalla de prueba. Es solo una foto: las letras de verdad están en «Te toca».",
+      "src": "/_blob/3a529a07f72d57614e1a700cc0c79307"
+    }
+  ],
+  "id": "tab-mirar-tablero",
+  "orden": 10,
+  "titulo": "Mirá este tablero en tu iPhone"
+}
