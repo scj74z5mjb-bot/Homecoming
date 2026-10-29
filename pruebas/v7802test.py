@@ -3,12 +3,14 @@
 tiembla y no anota; un texto con monto anota y abre la hoja del gasto; un texto sin monto abre «Anotar a mano» con pf_noread; con otra
 moneda, «Anotar a mano» directo. Escrita desde el texto de 6u.8 d, sin leer el código de la app (regla 12).
 
-Contra la v7.80.1 (la de antes del cambio) FALLAN p01 y p02 (y p03, que es lo mismo con espacios) y PASAN p04, p05 y p06:
+Contra la v7.80.1 (la de antes del cambio) FALLAN p01, p02, p03 (lo mismo con espacios) y p04 (c2), y PASAN p05 y p06:
   p01 falla: la v7.80.1 llama readText al tocar el botón (el contador da 1, no 0) y, con lo copiado, anota o abre otra hoja: el cuadro #pfTxt no queda a la vista.
   p02 y p03 fallan: con el cuadro vacío o con «   » la v7.80.1 no hace temblar el cuadro (no hay clase `shake`), no le da el foco (queda en #pfAmt)
          y manda a «Anotar a mano» (cambia de hoja), así que no se cumple «la hoja queda abierta con el mismo título».
-  p04, p05, p06 pasan con la v7.80.1: ya hacía eso (en p04 y p05 el portapapeles de la prueba rechaza la lectura, como un teléfono que no deja, y entonces
-         la v7.80.1 también abre la hoja con el cuadro).
+  p04 falla: lo de crear el gasto y abrir su hoja ya lo hacía, pero (6u.8 c2 / 80-Q13) al cerrar la hoja del gasto la v7.80.1 vuelve a la hoja de pegar y queda
+         una hoja abierta; la v7.80.2 no deja ninguna.
+  p05, p06 pasan con la v7.80.1: ya hacían eso (en p04 y p05 el portapapeles de la prueba rechaza la lectura, como un teléfono que no deja, y entonces
+         la v7.80.1 también abre la hoja con el cuadro; cerrar «Anotar a mano» ya volvía al cuadro).
 
 Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
@@ -111,6 +113,20 @@ async def abrir_hoja(pg):
     return hay
 
 
+async def cerrar_todo(pg):
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(_){}}")
+    await pg.wait_for_timeout(400)
+
+
+async def cerrar(pg, como):
+    """Cierra la hoja de arriba como lo haría la persona: closeSheet() (el «Listo» / «Quitar» / atrás) o tocando afuera (#shade)."""
+    if como == 'closeSheet':
+        await pg.evaluate("()=>closeSheet()")
+    else:
+        await pg.click('#shade', position={'x': 100, 'y': 8})
+    await pg.wait_for_timeout(900)
+
+
 def caso_resultado(nombre, ok, medido, errs):
     return {'caso': nombre, 'ok': bool(ok) and not errs, 'pageerrors': errs, 'medido': medido}
 
@@ -163,7 +179,7 @@ async def p03(b):
 
 
 async def p04(b):
-    """Un texto con monto crea un gasto y abre otra hoja (la del gasto)."""
+    """Un texto con monto crea un gasto y abre otra hoja (la del gasto). 6u.8 c2: al cerrar esa hoja (closeSheet() o afuera) no queda ninguna hoja abierta."""
     intentos = []
     for txt in CON_MONTO:
         ctx, pg, errs = await pagina(b)
@@ -176,16 +192,38 @@ async def p04(b):
         hand = await t(pg, 'pf_hand')
         ok = (hay and antes['pfTxtVisible'] and despues['gastos'] == antes['gastos'] + 1 and despues['abierta'] and not despues['pfTxt']
               and despues['titulo'] != antes['titulo'] and despues['titulo'] != hand and 'pf_noread' not in despues['texto'])
-        intentos.append({'texto_pegado': txt, 'gastos_antes': antes['gastos'], 'gastos_despues': despues['gastos'], 'hoja_abierta': despues['abierta'],
-                         'titulo_antes': antes['titulo'], 'titulo_despues': despues['titulo'], 'hay_pfTxt_despues': despues['pfTxt']})
+        intento = {'texto_pegado': txt, 'gastos_antes': antes['gastos'], 'gastos_despues': despues['gastos'], 'hoja_abierta': despues['abierta'],
+                   'titulo_antes': antes['titulo'], 'titulo_despues': despues['titulo'], 'hay_pfTxt_despues': despues['pfTxt']}
+        if not ok:
+            intentos.append(intento); await ctx.close()
+            continue
+        # c2: cerrar la hoja del gasto no vuelve a la de pegar
+        cierres = {}
+        await cerrar(pg, 'closeSheet')
+        c = await leer(pg)
+        cierres['closeSheet'] = {'sheet_sigue_open': c['abierta'], 'h3': c['titulo'], 'hay_pfTxt': c['pfTxt']}
+        ok_c = not c['abierta']
         await ctx.close()
-        if ok:
-            return caso_resultado('p04', True, {'usado': txt, 'intentos': intentos}, errs)
-    return caso_resultado('p04', False, {'intentos': intentos, 'nota': 'ningún texto de los dos dio un gasto; ¿la app reconoce otro formato?'}, errs)
+        # otra vez, cerrando tocando afuera
+        ctx, pg, errs2 = await pagina(b)
+        errs += errs2
+        await abrir_hoja(pg)
+        await pg.fill('#pfTxt', txt)
+        await tocar_anotar(pg)
+        await pg.wait_for_timeout(900)
+        await cerrar(pg, 'afuera')
+        c = await leer(pg)
+        cierres['afuera'] = {'sheet_sigue_open': c['abierta'], 'h3': c['titulo'], 'hay_pfTxt': c['pfTxt']}
+        ok_c = ok_c and not c['abierta']
+        await ctx.close()
+        intento['al_cerrar'] = cierres
+        intentos.append(intento)
+        return caso_resultado('p04', ok_c, {'usado': txt, 'ninguna_hoja_abierta_al_cerrar': ok_c, 'intentos': intentos}, errs)
+    return caso_resultado('p04', False, {'intentos': intentos, 'nota': 'ningún texto de los dos dio un gasto; ¿la app reconoce otro formato?'}, [])
 
 
 async def p05(b):
-    """Un texto sin monto abre «Anotar a mano» y muestra el texto de pf_noread."""
+    """Un texto sin monto abre «Anotar a mano» y muestra el texto de pf_noread. 6u.8 c2: al cerrar «Anotar a mano» se vuelve a la hoja de pegar (título y cuadro)."""
     ctx, pg, errs = await pagina(b)
     hay = await abrir_hoja(pg)
     antes = await leer(pg)
@@ -195,9 +233,24 @@ async def p05(b):
     despues = await leer(pg)
     hand, noread = await t(pg, 'pf_hand'), await t(pg, 'pf_noread')
     ok = hay and antes['pfTxtVisible'] and despues['abierta'] and despues['titulo'] == hand and noread in despues['texto'] and despues['gastos'] == antes['gastos']
+    cierres = {}
+    ok_c = True
+    for como in ('closeSheet', 'afuera'):
+        if como == 'afuera':
+            # de nuevo desde cero: pegar, «hola», «Anotar», y cerrar tocando afuera
+            await cerrar_todo(pg)
+            await abrir_hoja(pg)
+            await pg.fill('#pfTxt', SIN_MONTO)
+            await tocar_anotar(pg)
+            await pg.wait_for_timeout(900)
+        await cerrar(pg, como)
+        c = await leer(pg)
+        vuelve = c['abierta'] and c['titulo'] == antes['titulo'] and c['pfTxtVisible']
+        cierres[como] = {'sheet_sigue_open': c['abierta'], 'h3': c['titulo'], 'hay_pfTxt_a_la_vista': c['pfTxtVisible'], 'vuelve_a_pegar': vuelve}
+        ok_c = ok_c and vuelve
     await ctx.close()
-    return caso_resultado('p05', ok, {'habia_boton': hay, 'titulo': despues['titulo'], 'titulo_esperado': hand, 'pf_noread': noread, 'pf_noread_en_la_hoja': noread in despues['texto'],
-                                      'gastos_antes': antes['gastos'], 'gastos_despues': despues['gastos']}, errs)
+    return caso_resultado('p05', ok and ok_c, {'habia_boton': hay, 'titulo': despues['titulo'], 'titulo_esperado': hand, 'pf_noread': noread, 'pf_noread_en_la_hoja': noread in despues['texto'],
+                                               'gastos_antes': antes['gastos'], 'gastos_despues': despues['gastos'], 'al_cerrar_anotar_a_mano': cierres}, errs)
 
 
 async def p06(b):
