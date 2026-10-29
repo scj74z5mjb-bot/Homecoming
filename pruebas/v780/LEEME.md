@@ -1,0 +1,96 @@
+# Prueba independiente de la v7.80 (spec 6u, «El presupuesto del PRO por cajitas»)
+
+La escribió alguien que no construye (regla 12), **solo desde el texto de `## 6u, v7.80` de `docs/HOMECOMING-v7-SPEC.md`** (y lo que 6u nombra de antes: 6q.2 y 6q.3 N7, 6o.1, 6t.1), sin ver el código de la v7.80. Se probó contra la rama de la v7.70.4 (commit `7d08c17f`): **tiene que fallar, y falla** (ver «Contra la v7.70.4»). Para probar la prueba hay una maqueta de v7.80 escrita aparte (`maqueta/`) y mutantes con un error a propósito (`../v780mutantes.py`).
+
+## Cómo se corre
+
+Desde `pruebas/`:
+
+```
+export CHROME=/opt/pw-browsers/chromium            # (la prueba lo usa solo si no hay otro)
+python v780test.py                                  # todos los casos contra ../app
+python v780test.py <carpeta-de-la-app>              # o APP=carpeta
+SOLO=c05 python v780test.py                         # uno o varios (coma): SOLO=c03,c10
+V780_N=50 python v780test.py                        # menos estados al azar en c02 (la cobertura solo se exige con 500)
+FONTCONFIG_FILE=$PWD/letra-angosta.conf python v780test.py   # con la otra letra (nunca FONTCONFIG_FILE vacío)
+python v780mutantes.py [mutante ...]                # los mutantes de la maqueta (ver abajo)
+```
+
+Cada caso imprime un JSON (`ok_*` booleanos, `info_*` datos, `_resultado`, `_segundos`) y el corredor termina con `assert not fallan`. Un caso que no puede ni empezar (falta `bgState`) falla con `ok_existe_bgState: false` y cosas parecidas, no con una excepción de la prueba. Reloj fijo: 28 oct 2026, 10:00 hora de Costa Rica (`_v780.RELOJ`).
+
+## Cómo está hecha
+
+| Archivo | Qué es |
+|---|---|
+| `_v780.py` | **El modelo en Python, escrito solo desde 6u.2** (`modelo()`: período `L ≤ d ≤ hoy`, `s_i`, `O`, `Sg`, `X = M − Sg`, `r_i = a_i − s_i`, `G = máx(0, Sg − M) + O`, «Lo que te queda» = `free − G`, «Por día» = `⌊⌊(free − G) ÷ días⌋ ÷ paso⌋ × paso` con paso 100 en ₡ y 1 en otra moneda, B0, B1b, las barras; `quincena()` con B9). Los lectores de pantalla (`LEER_JS`) y el comparador (`comparar()`), que usan **solo el contrato de 6u.6**: `bgState()`, `bgSave()`, `#bgCard`, `[data-g]`, `#bgOther`, `#bgCard .big`, `#moneyCard .big`, `#bgMore`, `BG_ARRIBA`. Lo que 6u.6 no nombra (la hoja de un grupo, la de colores) se reconoce por los textos de 6u.5, que la prueba lee del diccionario de la app. |
+| `_azar780.py` | Los estados al azar (semilla fija). |
+| `_rev780.py`, `_ui780.py` | Ayudantes: revisar un estado entero contra el modelo; tocar y leer hojas por lo que dicen. |
+| `_textos780.py` | Las tablas de 6u.3 y 6u.5, copiadas tal cual del spec. |
+| `maqueta/` | La v7.80 de mentira (`cuerpo.js`, `hojas.js`, `decl-var.js`, `decl-const.js`) que se pega en memoria al `index.html` con `V780_MAQUETA=…` (el archivo del disco no se toca). **No es código de la app**: sirve para ver que la prueba pasa con algo que cumple 6u y falla con algo que no. |
+
+`BG_ARRIBA` se cambia asignándola antes de `render()`; si la app la declara `const` (no se puede asignar), la prueba reescribe esa declaración en el `index.html` que sirve (`decl-const.js` ejercita ese camino).
+
+## Los casos
+
+| Caso | Qué mide |
+|---|---|
+| `c01-contrato` | 6u.6 «Contrato» y 6u.1: existen `bgState`, `bgSave`, `BG_ARRIBA` (vale `false`); `bgState()` trae `{ok, M, X, Sg, O, G, grp}` y `grp` los 5 en el orden de D1 con `{id, n, a, c, s, r}`; con `ok` falso `G = 0`; existen `#bgCard`, los 5 `[data-g]` en orden y `#bgCard .big`; los tokens `--g-dorado … --g-violeta` valen lo de D4 de día y de noche y `--cta` no es ninguno; los números de la maqueta de 6u.6 (₡800,000, ₡279,100, Gustitos −₡8,900). La pantalla se mide aunque falte `bgState`. |
+| `c02-modelo-500` | **500 estados al azar** (semilla 780): día de pago 1 a 31, hoy entre sep 2026 y abr 2027, colones y dólares, ES y EN, día y noche, PRO prendido o no, grupos buenos / que no suman (B0) / en cero / sin grupos, sin salario o sin lo básico (B1b), deudas, ahorro, gastos del año, gastos de antes, de dentro y de después del período, nombres con HTML. Se compara con el modelo: `bgState()`, «Lo que te queda» (y su rótulo), «Por día», Hoy, la tarjeta (número grande, «te quedan de»/«te pasaste de», cajitas, `r_i`, «de a_i», «te pasaste» en negrita, «sin monto», colores, puntos), las barras, `#bgOther`, «Tu mes» (`#bgMore`, la cuenta que cuadra, sin barras). **Exige cobertura** (que el azar haya tocado cada rama); si no, falla. |
+| `c03-fijos` | Los casos fijos de 6u.6 con los números que escribe el spec: la maqueta (₡800,000 / ₡279,100 / Gustitos −₡8,900), arranca limpio, la tele de ₡300,000 en «Otros» (₡250,000 → «No alcanza por ₡50,000»), la tele con más sueldo (₡14,500 por día), el alquiler entero en cada mitad (3, 20 y 30), `X < 0`, `a_i = 0` con y sin gastos. |
+| `c04-invariantes` | Los 5 invariantes de 6u.6 (más el del día de pago exacto) sobre estados al azar con tarjeta: `X = Σ r_i`; `ess = M`; «Lo que te queda» baja exactamente lo que sube `G`; al empezar el período todo vuelve al monto; el día de pago no trae nada del período anterior. |
+| `c05-dias-de-pago` | **Día por día de un pago al siguiente, con pago el 15, el 24 y el 30** (y el 30 con febrero: 30 ene → 1 mar 2027): en cada día se dibuja Tu plata y Hoy y se compara todo con el modelo; exige que haya `X < 0`, `G > 0`, «Otros» y «Por día» en 0 en algún día. |
+| `c06-dos-numeros` | B0 y «Dos números de lo básico»: Ajustes con el PRO apagado, la hoja «Lo básico», cerrar sin guardar, prender el PRO por primera vez, un archivo con `Σ a = 0`, otro con `Σ a ≠ essentials`, subir de la v7.70, el respaldo que trae `essentials` sin `S.pro`. En todos la tarjeta queda en B0 («Repartí lo básico en grupos ›»), `G = 0`, y la hoja abre con los montos guardados y «Hoy tenés {ess} de lo básico.». |
+| `c07-llegan` | Datos que llegan: la migración de los gastos de la v7.70 (`com`→`comida`, `pas`→`pasajes`, `rec`→`casa`, `gus`→`gustos`, `''`→`otros`, otro `k` se descarta) al abrir y en un archivo; 18 maneras de romper `S.pro.grp` en un archivo (se descarta **entero**, lo demás del archivo entra); colores que no existen (naranja, azul, DORADO, vacío, nulo, sin la llave) y los cinco buenos; `__proto__` propio en `S.pro`, en un grupo, en un gasto y en `q`; nombres con HTML en la tarjeta, las hojas, la lista, el gasto, «Anotar a mano» y por un archivo (`esc()`, nada se ejecuta); «Cargar un ejemplo» (B1c: deja nombres y colores, montos en 0, lista vacía, PRO prendido, B0). |
+| `c08-pantalla` | **A 440, 390, 360 y 320, de día y de noche, con `BG_ARRIBA` en `false` y `true`** (y en inglés a 320 y 390; con las dos letras si se corre con `letra-angosta.conf`), con nombres de 30 letras, montos de 8 cifras y B0: la página no se mueve de lado, la tarjeta cabe, las 5 cajitas y la sexta caben, no se pisan, nada de adentro se sale ni queda recortado, las cajitas de una misma fila miden igual (y las de `#mnTop`), 2 × 3 a 440/390/360, el número grande y la fila de `G` no se cortan, la tarjeta va donde dice `BG_ARRIBA` y los números siguen siendo los del modelo; de noche el texto se distingue del fondo. |
+| `c09-guardar` | B8 y `bgSave(montos)`: `S.essentials = Σ a`, los montos quedan en `S.pro.grp`, nombres y colores no cambian, queda guardado al recargar; **«cambia lo mismo que hoy cuando se cambia lo básico en Ajustes»**: Hoy entero, «Lo que te queda», «Por día», `monthParts()`, `freeCash()`, `dayAmount()`, `fundStep(1..3)` y `aguiParts()` son idénticos por `bgSave` y por la hoja de Ajustes (meta del ahorro en 1, 2 y 3 meses, aguinaldo, subir y bajar, dólares); de cero crea los 5 grupos con nombre de fábrica y color de D4; **$850.50 → $851**; con la suma en 0 no guarda. |
+| `c10-quincena` | B9 con el modelo (`quincena()`): `Gh = máx(0, Sgh − eh) + Oh` desde el 1 o el 16, las cajitas «Primera»/«Segunda» salen de `q1` y `q2` del plan (no restan dos veces), la frase «Pasá…» o «Esta quincena no alcanza por…», la hoja «Por quincena» (Entra − Sale − Lo gastado = Queda = la cajita); 17 casos fijos (los días 1, 10, 15, 16, 20, 30, febrero, B0, dólares, inglés, cuenta desde el 16 aunque sea antes del día de pago) y 120 al azar; sin cajitas con la quincena apagada, `a ≥ inc` o `a = 0`. Solo sin deudas ni pagos del mes. |
+| `c11-hojas` | Lo que la persona toca: la hoja de un grupo («Te quedan {r} de {a}», «Anotar en {grupo}», «Lo último» con los 2 más recientes, «Ver los {n} gastos ›»), **«Anotar lleva 2 toques y el monto»**, la lista de gastos (2b: del más nuevo al más viejo, solo el período, sin «Pegar lo del banco»), la hoja de un gasto (2 × 3, cambiar de grupo, el marcado lo deja en «Otros», quitar pide confirmar), «Anotar a mano» (2 × 3, sin grupo va a «Otros»), «Cuánto va a cada grupo» (campos con lo guardado, botón de color de 48 px, la suma se mueve mientras escribís, renombrar con tope de 30 y vacío = de fábrica, la suma en 0 no guarda), «Color de {grupo}» (5 círculos, borde de 3 px en `--text` solo en el elegido, nunca el azul), las puertas (la fila «Anotá lo que gastás» lleva a la tarjeta; con el PRO apagado sigue como hoy). |
+| `c12-textos` | Regla 7: las 27 claves de 6u.5 con el texto exacto del spec en ES y EN, las 3 que cambian (6u.3), las 4 «que ya existen», las que salen (`pp_s2a_n`, `pf_g_rec`, «Sin grupo», «Esta semana», «Por semana»), paridad 1:1 de claves y de `{marcadores}`, y en unas 50 pantallas y hojas (4 estados × 2 idiomas) nada de `undefined`, `NaN`, `{marcador}`, ni frases del otro idioma, ni errores `i18n missing`; los nombres de fábrica en la tarjeta. |
+| `c13-sin-tarjeta` | B1b y B1d: PRO apagado con grupos y gastos guardados, un teléfono que nunca tuvo el PRO, sin salario, sin lo básico (queda solo «Presupuesto PRO · Activo ›» y no se resta nada); `free < 0` («No alcanza por…», `r_short_b`, «Qué podés mover ›», rótulo del total, y con «Otros» encima `G − free`); `free ≥ 0` y `G > free` (la tele); `free − G = 0`; inglés y dólares. |
+
+Cada estado de c02, c03, c05, c06, c08 y c13 se compara entero con el modelo (`revisar`); c10 compara las cajitas, la frase y la hoja de la quincena con `quincena()`.
+
+## El spec no dice (y la prueba no adivina)
+
+Cada punto dice la línea de `docs/HOMECOMING-v7-SPEC.md` (commit `7d08c17f`) y qué hace la prueba.
+
+1. **Cómo se leen las barras** (línea 3774 a 3778, el contrato no da ids para ellas). Se toma como barra un elemento sin texto de 3 a 24 px de alto y 24 px o más de ancho con un hijo que es el relleno, o un `<progress>` / `role=progressbar`. Si el relleno se dibuja de otra manera (un `<canvas>`, un `background` con degradado), el aspecto `barras` no lo ve.
+2. **El color de fábrica de cada grupo** (línea 3619 a 3626, D4). Lista «Casa, dorado; Comida, verde; Pasajes, celeste; Familia y salud, rosado; Gustitos, violeta» y no dice que sean los de fábrica cuando `c` falta. La prueba supone que sí: c09 `de_cero_colores_de_fabrica_D4`.
+3. **`a_i = 0` con gastos** (línea 3656): dice «−{s_i}» y la barrita llena; no dice si además sale «te pasaste». La prueba acepta las dos.
+4. **El total de «Tu mes» y el consejo con `free ≥ 0` y `free − G < 0`** (línea 3663 y 3664): «Lo que sigue mirando el plan (`free < 0`): `r_short_b`, «Qué podés mover ›» y el rótulo del total». La prueba exige esos tres solo con `free < 0`; con `free ≥ 0` y `G > free` exige que NO salgan el consejo ni «Qué podés mover», pero **no mide el rótulo del total** (no dice si es «Te queda» o «No alcanza»).
+5. **Un archivo con nombres con HTML o `__proto__`** (línea 3637: «no entran»): no dice si se rechaza el archivo entero o solo esa parte. La prueba solo exige que no contamine `Object.prototype`, que no quede un `__proto__` propio adentro, que nada se ejecute y que la app siga; `info_html_archivo_queda` anota qué quedó.
+6. **Un nombre de más de 30 letras en un archivo** (línea 3634, «de 1 a 30»): no dice si se corta o se descarta el `grp`. No se prueba.
+7. **Cómo se cambia el nombre de un grupo** (línea 3713, «se toca para cambiarlo»): no dice el gesto. La prueba toca el nombre y pide que aparezca algún campo de texto en la hoja; si la implementación abre otra cosa (un diálogo del navegador), c11 falla en `repartir_tocar_el_nombre_da_un_campo_de_texto` aunque cumpla el spec: es una duda de la prueba, no del producto.
+8. **Si `bgSave()` vuelve a dibujar la pantalla** (línea 3776): dice «hace lo mismo que Guardar». La prueba llama `render()` después y anota en `info_vuelve_a_pintar_se_pone_al_dia_sola` si ya lo había hecho.
+9. **`bgSave` con montos que no son números** (vacío, texto, negativos): no dice. Solo se exige que no deje la app en B0 ni a medias.
+10. **Redondeo en otra moneda** (línea 3671, «$850.50 → $851»): no dice si se redondea cada grupo o la suma. Se prueba el caso del spec (un solo grupo con `.50`) y que, con tres montos de $100.40, `Σ a = essentials` y la tarjeta siga (`info_dolares_100.4_x3_*` anota qué hizo).
+11. **«Ver los {n} gastos ›» con n = 1 o 2** (línea 3709 y 3710): solo dice que con 0 no sale. La prueba lo anota (`info_grupo_un_gasto_sale_Ver_los_1`) y no lo exige.
+12. **«Te quedan {r} de {a}» con `r < 0` o `a = 0`** (línea 3709): no dice la frase. Se exige que el −{x} aparezca.
+13. **Si la hoja de un grupo se cierra al anotar** (línea 3709): no dice. Se anota (`info_anotar_la_hoja_se_cierra`).
+14. **«Tocar “Lo básico” en Hoy»** (línea 3718, 6u.4 pantalla 6): Hoy (v7.70.4) no tiene un elemento que se llame así. Se prueba la fila «Anotá lo que gastás» de la hoja «Lo básico» (hard) y la fila «Lo básico» de «Tu mes» (solo `info`).
+15. **«Hoy tenés {ess} de lo básico.» con grupos buenos** (línea 3629): lo pide en B0; con grupos buenos no dice si sale. Solo se anota.
+16. **`bgState()` con el PRO apagado** (línea 3774 dice «`ok` es falso en B0 y B1b»): el PRO apagado no es ninguno de los dos. La prueba exige `ok` falso y `G = 0` porque «con `ok` falso, `G = 0`» y 6u.4 pantalla 6 dice «todo queda como hoy».
+17. **B9 en B0 y B1b**: B1d dice `G = 0`; B9 no lo repite. Se supone `Gh = 0`.
+18. **La quincena con un gasto grande entero en una mitad** (línea 3783, 6u.7): el «no alcanza» falso está abierto y cambia N7. **No se prueba** (el modelo sigue 6q.3 N7 con B9 como dice 6u.2).
+19. **El recorrido del PRO** (línea 3719, pantalla 7): «sus textos van en una tanda aparte». No se prueba.
+20. **El título** (línea 3749): la consulta propone «En qué se te va lo básico» y espera a Wilmer. La prueba exige `bg_title` tal cual está en la tabla (línea 3724). Cuando Wilmer decida, hay que cambiar `_textos780.py`.
+21. **Cifras de pantalla que 6u no da**: cajita de al menos 80 × 44 px, contraste de noche de al menos 3:1 en el texto de una cajita, 8 px de la barrita (se mide que haya una barrita, no su alto). Son pisos míos; ajustarlos es una decisión de quien arregla.
+22. **«A 320 se mide si caben 2 columnas»** (línea 3708): la prueba anota cuántas columnas hay a 320 (`info_columnas_a_320`) y exige 2 × 3 solo a 440, 390 y 360.
+23. **Orden de gastos con la misma fecha** (línea 3710, «como 70-Q12»): no se prueba (las fechas de la prueba son distintas).
+24. **Nombres con «…»** en una cajita angosta: 6u.6 pide «ninguna cajita cortada»; un nombre de 30 letras con puntos suspensivos se anota (`info_nombres_con_elipsis_(el_spec_no_dice)`) y no hace fallar.
+
+## Lo que no se prueba
+
+* **iPhone real**: no comprobado en iPhone (el spec también lo dice, línea 3786). El desenfoque de iOS y la letra SF Pro no se miden.
+* El recorrido del PRO (punto 19) y las fotos que Wilmer usa para aprobar los textos.
+* Pegar lo del banco (`pfPaste`, `pfFromText`): no cambia con 6u salvo que el grupo `''` ahora es «Otros»; no se recorre.
+* La hoja «Por día» con `free − G` (6u.2 B7): «La fila “Lo que te queda” de su hoja también es `free − G`». Se cubre `#mnDay`, no la hoja.
+* Armá tu plan y el plan de pagos «no cambian»: lo cubre `mathcheck.py`, no esta prueba.
+
+## Contra la v7.70.4 (tiene que fallar)
+
+`python v780test.py` contra `7d08c17f` (sin maqueta): **los 13 casos fallan** y con mensajes claros (`ok_existe_bgState: false`, `ok_existe_bgSave: false`, `ok_existe_BG_ARRIBA: false`, `ok_bgCard_existe: false`, `ok_nuevos_es_estan_las_27_claves: false` con la lista de las que faltan). Controles que sí pasan con la v7.70.4 (para ver que la prueba no falla por todo): `ok_moneyCard_big`, `ok_cta_no_es_de_los_grupos_*`, `ok_existen_los_cuatro_siguen_igual_en_es`, `ok_pantalla_ninguna_frase_del_otro_idioma`.
+
+## Mutantes
+
+Ver la tabla al final (la llena `python v780mutantes.py`).
