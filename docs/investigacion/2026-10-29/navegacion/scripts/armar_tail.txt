@@ -1,0 +1,12 @@
+<script>
+const INV=__DATA__;
+const lab={'pantalla completa':'Pasa a pantalla completa','hoja corta':'Sigue como hoja','apagada en la beta':'Apagada en la beta','ya es pantalla':'Ya es pantalla'};
+function card(x){const img=x.img?`<img src="img/${x.img}" alt="${x.t}" loading="lazy">`:`<div class="vacio">${x.nota||'Sin foto'}</div>`;
+ const cj=x.cj==='sí'?'<span class="tag si">Con cajitas</span>':x.cj==='no'?'<span class="tag no">Sin cajitas</span>':'';
+ return `<div class="it">${img}<span class="t">${x.t}</span><span class="d">${x.donde}</span>${cj}<span class="tag dest">${lab[x.dest]||x.dest}</span><span class="d">${x.v}${x.why?' · '+x.why:''}</span></div>`;}
+function pinta(f){const L=INV.filter(x=>f==='todas'||(f==='pantalla'&&x.dest==='pantalla completa')||(f==='corta'&&x.dest==='hoja corta')||(f==='sin'&&x.cj==='no'&&(x.dest==='pantalla completa'||x.dest==='hoja corta')));
+ document.getElementById('inv').innerHTML=L.map(card).join('');document.getElementById('cuenta').textContent=L.length+' de '+INV.length+' hojas';
+ document.querySelectorAll('.filtros button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));}
+document.querySelectorAll('.filtros button').forEach(b=>b.addEventListener('click',()=>pinta(b.dataset.f)));
+pinta('todas');
+</script>

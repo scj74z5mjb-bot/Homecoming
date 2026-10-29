@@ -1,0 +1,169 @@
+<main>
+<header style="display:grid;gap:10px">
+  <span class="eyebrow">Homecoming · v7.80.1 en beta-prueba · 29 oct 2026</span>
+  <h1>Hojas y pantallas de Homecoming</h1>
+  <p class="lead">Revisé todo lo que la app abre encima de una pestaña, y la lista sale del código, no de recorrer la app. En el código hay 45 funciones que abren hojas, desde 47 lugares. Abrí cada lugar al menos una vez y saqué 61 versiones, cada una con foto a 440 (algunas hojas cambian según desde dónde las abrís). Solo una no se puede abrir: necesita el servidor del respaldo, que está apagado en la beta.</p>
+  <p>También están las 4 pestañas, Ajustes, los 5 pasos de Armá tu plan y las 13 confirmaciones. De las confirmaciones saqué una sola foto, porque todas usan el mismo diseño.</p>
+</header>
+
+<section>
+  <h2>Lo que muestra tu grabación</h2>
+  <div class="cajitas">
+    <div class="cajita"><span class="eyebrow">El cierre</span><span class="num">No sale</span><span class="sub">El pedazo dura 18,7 s y termina con la hoja abierta.</span></div>
+    <div class="cajita"><span class="eyebrow">El total y «Guardar»</span><span class="num">Tapados</span><span class="sub">Quedan detrás del teclado. Subís la hoja y rebota sola (de 7,2 a 8,7 s).</span></div>
+    <div class="cajita"><span class="eyebrow">El título</span><span class="num">No se ve</span><span class="sub">Mientras escribís, no sabés en qué pantalla estás.</span></div>
+    <div class="cajita"><span class="eyebrow">Nombre y monto</span><span class="num">Iguales</span><span class="sub">Cada grupo tiene dos cajas que se ven idénticas.</span></div>
+  </div>
+  <p><b>Causa probable del cierre:</b> la hoja se cierra si el dedo baja más de 90 px cuando está arriba del todo. Con el teclado abierto, iOS corre la pantalla entera y no la hoja. Para el código, entonces, la hoja siempre está «arriba», y bajar el dedo para ver Casa la cierra. App llegó a la misma causa leyendo el código por su lado. <b>No lo comprobé en un iPhone.</b></p>
+</section>
+
+<section>
+  <h2>La regla que propongo</h2>
+  <div class="cajitas">
+    <div class="cajita rec"><span class="eyebrow">Pantalla completa, con «‹ Atrás»</span><span class="num">20 hojas</span><span class="sub">Las que piden más de un dato, las que el teclado tapa, las largas (más del 60 % de la pantalla) y las listas que crecen. Se suma «Lo que trae el PRO».</span></div>
+    <div class="cajita"><span class="eyebrow">Hoja corta, de abajo</span><span class="num">35 hojas</span><span class="sub">Las que solo se leen, o se contestan con un toque o con un solo número. Si escribiste algo, ya no se cierran al bajar el dedo.</span></div>
+    <div class="cajita"><span class="eyebrow">No cambian</span><span class="num">6</span><span class="sub">Ajustes, que ya es pantalla completa, y las 5 del respaldo, que está apagado en la beta.</span></div>
+  </div>
+  <ul class="p">
+    <li><b>Para salir:</b> «‹ Atrás» siempre está a la vista. Deslizar desde el borde usa el «atrás» del navegador, y con la app instalada en el iPhone no está comprobado. Lo probaste el 10 oct, pero no tengo anotado qué pasó.</li>
+    <li><b>El teclado:</b> calculo que mide 378 px de los 956. Ese número lo sacó App de tu captura de las 15:20Z y no está medido en vivo. «Comida» queda como hoja por 11 px. Si en tu iPhone se tapa, pasa a pantalla.</li>
+    <li><b>Choque con algo que ya decidiste:</b> dos de las 20 salen de Ajustes («Más» y «Cambiar lo que te llega»). El 27 oct elegiste que las hojas de Ajustes salgan encima, con Ajustes oscurecido atrás. Te lo pregunto abajo.</li>
+  </ul>
+  <div class="fotos">
+    <figure><img src="img/m-1-ahora-hoja-grupos-light.jpg" alt="Hoy: hoja «Cuánto va a cada grupo»"><figcaption><b>Hoy.</b> Una hoja que se cierra al bajar el dedo.</figcaption></figure>
+    <figure><img src="img/m-1-nuevo-pantalla-grupos-light.jpg" alt="Propuesta: pantalla completa «Cuánto va a cada grupo»"><figcaption><b>Propuesta.</b> Pantalla completa con «‹ Atrás». Bajar el dedo solo baja.</figcaption></figure>
+    <figure><img src="img/m-2-ahora-hoja-comida-light.jpg" alt="Hoy: hoja de Comida"><figcaption><b>Hoy.</b> Comida, como hoja de abajo.</figcaption></figure>
+    <figure><img src="img/m-2-nuevo-pantalla-comida-light.jpg" alt="Comida en pantalla completa"><figcaption><b>Así se vería en pantalla completa.</b> Con la regla, se queda como hoja, salvo que el teclado la tape en tu iPhone.</figcaption></figure>
+  </div>
+  <p>Las fotos son maquetas sobre la app real (v7.80.1), en Chromium a 440×956. La versión de noche está en la carpeta. No comprobado en el iPhone.</p>
+</section>
+
+<section>
+  <h2>El tour del PRO</h2>
+  <p>Así entraría la persona. Primero ve «Lo que trae el PRO» y toca «Activar el PRO». Después reparte lo básico en «Cuánto va a cada grupo». Al guardar, sale un tour de 4 pasos en Tu plata. El tour usa el mismo motor y el mismo diseño que los otros tours de la app.</p>
+  <div class="fotos">
+    <figure><img src="img/m-0-ahora-hoja-pro-light.jpg" alt="Hoy: hoja Presupuesto PRO"><figcaption><b>Hoy.</b> Una frase y el precio.</figcaption></figure>
+    <figure><img src="img/m-0-nuevo-lo-que-trae-light.jpg" alt="Propuesta: Lo que trae el PRO"><figcaption><b>1 · Lo que trae el PRO.</b> Pantalla completa con tres cajitas.</figcaption></figure>
+    <figure><img src="img/m-3-recorrido-1-light.jpg" alt="Tour paso 1"><figcaption><b>2 · Tour 1 de 4.</b> Tu presupuesto.</figcaption></figure>
+    <figure><img src="img/m-3-recorrido-2-light.jpg" alt="Tour paso 2"><figcaption><b>3 · Tour 2 de 4.</b> Anotá un gasto. La cajita late, como en el tour de Hoy.</figcaption></figure>
+    <figure><img src="img/m-3-recorrido-3-light.jpg" alt="Tour paso 3"><figcaption><b>4 · Tour 3 de 4.</b> Cambiá los montos.</figcaption></figure>
+    <figure><img src="img/m-3-recorrido-4-light.jpg" alt="Tour paso 4"><figcaption><b>5 · Tour 4 de 4.</b> Pegá lo del banco.</figcaption></figure>
+    <figure><img src="img/m-3-recorrido-1-dark.jpg" alt="Tour paso 1 de noche"><figcaption><b>De noche.</b> Paso 1.</figcaption></figure>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Dónde</th><th>Texto nuevo (español)</th><th>Propuesta en inglés</th></tr></thead>
+    <tbody>
+      <tr><td>Título</td><td>Lo que trae el PRO</td><td>What PRO adds</td></tr>
+      <tr><td>Cajita 1</td><td>Tu presupuesto · 5 grupos · Casa, Comida, Pasajes, Familia y Gustitos</td><td>Your budget · 5 groups · Home, Food, Bus fares, Family and Little treats</td></tr>
+      <tr><td>Cajita 2</td><td>Anotar un gasto · Por grupo · Tocás el grupo y escribís cuánto</td><td>Log a purchase · By group · Tap the group and type how much</td></tr>
+      <tr><td>Cajita 3</td><td>Lo que te queda · Hasta el 24 · En cada grupo, hasta tu día de pago</td><td>What you have left · Until the 24th · In each group, until payday</td></tr>
+      <tr><td>Tour 1</td><td>Tu presupuesto. Cada cajita con punto de color es un grupo. El número es lo que te queda hasta tu día de pago.</td><td>Your budget. Each box with a colored dot is a group. The number is what you have left until payday.</td></tr>
+      <tr><td>Tour 2</td><td>Anotá un gasto. Tocá el grupo y escribí cuánto gastaste. Se resta solo.</td><td>Log a purchase. Tap the group and type what you spent. It's subtracted for you.</td></tr>
+      <tr><td>Tour 3</td><td>Cambiá los montos. Acá decidís cuánto va a cada grupo y de qué color.</td><td>Change the amounts. Here you choose how much goes to each group and its color.</td></tr>
+      <tr><td>Tour 4</td><td>Pegá lo del banco. Cuando pagás con tarjeta y el banco te manda un aviso, copialo y tocá acá. La app anota el monto y el comercio.</td><td>Paste your bank's message. When you pay by card and your bank sends you a message, copy it and tap here. The app logs the amount and the store.</td></tr>
+    </tbody></table></div>
+  <ul class="p">
+    <li>«Hasta el 24» sale de tu día de pago. Los nombres en inglés salen de los que ya tiene la app, acortados igual que en español.</li>
+    <li><b>Cómo funciona «Pegar» hoy:</b> al tocarlo, la app intenta leer lo que tenés copiado, y iOS muestra su burbuja «Pegar». Si no hay nada copiado, abre la hoja con el cuadro. La app lee el monto en colones y el nombre del comercio. Como decidiste en el hilo de App, App quita la burbuja y abre la hoja directo. El paso 4 del tour explica de dónde sale lo que se pega.</li>
+    <li>Para verlo otra vez: «Ver el recorrido otra vez», en Ajustes › Más, igual que los otros tours.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Tres caminos</h2>
+  <div class="cajitas">
+    <div class="cajita"><span class="eyebrow">A · Arreglo chico</span><span class="num">2–3 días</span><span class="sub">Las hojas no se cierran si escribiste algo. El total queda encima del teclado. Entran el tour del PRO y el arreglo de «Pegar». Ninguna hoja cambia de forma, y las 16 sin cajitas siguen como están.</span></div>
+    <div class="cajita rec"><span class="pill">Recomendado</span><span class="eyebrow">B · Regla hoja o pantalla</span><span class="num">6–7 días</span><span class="sub">Todo lo de A. Además, 20 hojas pasan a pantalla completa y las 16 sin cajitas se rehacen en cajitas.</span></div>
+    <div class="cajita"><span class="eyebrow">C · Toda la app de nuevo</span><span class="num">10–15 días</span><span class="sub">Todas las hojas pasan a pantallas, las pestañas se reordenan y todo lleva maquetas nuevas que vos aprobás. Tu plata con el PRO mide 3,4 pantallas y tiene 27 botones. Reordenarla sería parte de C.</span></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Trabajo de B</th><th>Días</th></tr></thead>
+    <tbody>
+      <tr><td>Que cualquier hoja pueda ser pantalla completa, con «‹ Atrás» (sale de lo que ya hace Ajustes)</td><td class="n">1</td></tr>
+      <tr><td>Pasar las 20 hojas y ajustar sus pruebas</td><td class="n">1,5</td></tr>
+      <tr><td>Que las hojas cortas no se cierren si escribiste algo</td><td class="n">0,5</td></tr>
+      <tr><td>Total encima del teclado (elegiste A; hay que probarlo en el iPhone)</td><td class="n">0,5</td></tr>
+      <tr><td>«Lo que trae el PRO», el tour de 4 pasos y el arreglo de «Pegar» (1–2 h de App)</td><td class="n">1</td></tr>
+      <tr><td>Cajitas en las 16 hojas (Diseño hace la maqueta y App construye)</td><td class="n">2</td></tr>
+      <tr><td>Revisión, galería de estados y tus pruebas en el iPhone</td><td class="n">1</td></tr>
+      <tr><td><b>Total, con Diseño y App en paralelo</b></td><td class="n"><b>6–7</b></td></tr>
+    </tbody></table></div>
+  <p><b>Los días son un cálculo mío.</b> Salen de leer el código: cuántas hojas, pruebas y frases toca cada cambio. No los comparé con lo que tardaron versiones anteriores, y App todavía no los confirmó. Con B, si la beta iba para la primera semana de noviembre, pasa a la segunda.</p>
+</section>
+
+<section>
+  <h2>Tus 3 decisiones</h2>
+  <p>Contestá en el chat con números y letras. Si elegís todas las recomendadas, es esto:</p>
+  <span class="chat">1B 2A 3A</span>
+  <p>Dos cosas ya las decidiste en el hilo de App. El total de «Cuánto va a cada grupo» va <b>encima del teclado</b> (A), también en la pantalla completa. Y <b>«Pegar lo del banco» se queda</b>, con el arreglo de App.</p>
+  <div class="preg"><h3>1 · ¿Qué camino tomamos?</h3><div class="ops">
+    <div class="op"><b>A · Arreglo chico</b><span>2–3 días. Las hojas siguen iguales, pero ya no se cierran si escribiste algo. Las 16 sin cajitas quedan igual.</span></div>
+    <div class="op rec"><b>B · Regla hoja o pantalla (recomendada)</b><span>6–7 días. 20 pantallas completas, cajitas en las 16 que faltan y el tour del PRO.</span></div>
+    <div class="op"><b>C · Toda la app de nuevo</b><span>10–15 días y varias rondas de maquetas con vos.</span></div>
+  </div></div>
+  <div class="preg"><h3>2 · «Más» y «Cambiar lo que te llega» (desde Ajustes): ¿pasan a pantalla completa?</h3><div class="ops">
+    <div class="op rec"><b>A · Sí, pantalla completa (recomendada)</b><span>La regla vale igual en toda la app. Las hojas de un solo dato de Ajustes siguen encima, como elegiste el 27 oct.</span></div>
+    <div class="op"><b>B · No, encima de Ajustes</b><span>Se queda lo del 27 oct. «Cambiar lo que te llega» igual se protege para que no pierdas lo escrito.</span></div>
+  </div><p>«Más» mide 1,4 pantallas. «Cambiar lo que te llega» pide 3 o 4 datos: salario, día de pago, aguinaldo y la quincena.</p></div>
+  <div class="preg"><h3>3 · ¿Aprobás «Lo que trae el PRO» y el tour con esos textos?</h3><div class="ops">
+    <div class="op rec"><b>A · Sí, con esos textos (recomendada)</b><span>App los escribe primero en el spec, en español y en inglés.</span></div>
+    <div class="op"><b>B · Cambiar textos</b><span>Decime cuáles y los cambio.</span></div>
+  </div></div>
+</section>
+
+<section>
+  <h2>Las 16 hojas que hay que rehacer en cajitas</h2>
+  <p>Esta es la lista completa y sale del inventario. Son las que no tienen cajitas y muestran datos o frases largas. Las demás que no tienen cajitas son formularios de un campo, botones para elegir o stickers: ahí no hay datos que poner en cajitas. Eso lo decidí yo, y si no estás de acuerdo, cambia la lista.</p>
+  <ol class="p">__REHACER__</ol>
+</section>
+
+<section>
+  <h2>Inventario: todo lo que abre una hoja</h2>
+  <p>Cada versión aparece con su foto de día (las de noche están en la carpeta), con dónde se abre, si tiene cajitas y a dónde iría con la regla. La prueba falla en dos casos. Uno: un lugar del código queda sin abrir. La vi fallar con 3 lugares sin cubrir: un sticker pendiente, Ajustes abierto durante Armá tu plan y el respaldo. Dos: un caso abre una hoja distinta de la que dice. Así encontró el revisor un hueco que yo había dado por cubierto.</p>
+  <div class="filtros" role="group" aria-label="Filtrar el inventario">
+    <button id="fTodas" aria-pressed="true" data-f="todas">Todas</button>
+    <button id="fPant" aria-pressed="false" data-f="pantalla">Pasan a pantalla</button>
+    <button id="fSin" aria-pressed="false" data-f="sin">Rehacer en cajitas</button>
+    <button id="fCortas" aria-pressed="false" data-f="corta">Siguen como hoja</button>
+  </div>
+  <p id="cuenta" class="eyebrow"></p>
+  <div class="inv" id="inv"></div>
+  <details><summary>Lo que el veredicto automático mide y lo que no</summary>
+    <ul class="p" style="margin-top:10px">
+      <li>El veredicto sale de contar las cajitas, las filas, las palabras sueltas y los campos de cada hoja. En 8 hojas lo corregí mirando la foto: «Pagos de este mes», un gasto, el álbum, los dos stickers, idioma, tema y moneda.</li>
+      <li>Las alturas se miden sin teclado. El teclado de iOS no se puede imitar en Chromium.</li>
+    </ul></details>
+</section>
+
+<section>
+  <h2>La galería de estados (salvaguarda 4)</h2>
+  <p>El script de este inventario se vuelve la galería:</p>
+  <ul class="p">
+    <li>App lo corre antes de cada subida a beta-prueba. Saca cada hoja y cada pantalla en sus estados: normal, vacío, «No alcanza», con el PRO, con compras a cuotas y con una deuda pagada. Todo a 440, de día y de noche.</li>
+    <li>Falla si un lugar del código que abre una hoja no tiene foto, si un estado no abre o si abre otra hoja.</li>
+    <li>Las fotos quedan en una página con filtros, como la de arriba. Vos la mirás antes de probar en el iPhone, y el revisor también.</li>
+    <li>Cuesta medio día de App y va dentro del último día del camino B.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Lo que no cubrí</h2>
+  <ul class="p">
+    <li>La bienvenida y los 5 pasos de Armá tu plan tienen foto en la carpeta, pero no tienen veredicto de cajitas.</li>
+    <li>De las 13 confirmaciones, fotografié una sola.</li>
+    <li>No probé ningún estado raro dentro de cada hoja (vacío, errores al escribir). Eso lo cubre la galería.</li>
+    <li>Nada de esto está comprobado en un iPhone.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Cómo llegué aquí</h2>
+  <ul class="p">
+    <li>Supuse que el problema de fondo es perder lo escrito y no saber dónde están las cosas, y no que las hojas estén mal en sí. Por eso B cambia solo las 20 hojas donde se escribe mucho, que son largas o que crecen, y no toda la app. Si querés que todo sea pantalla, eso es C.</li>
+    <li>Los cortes de la regla (el 60 %, «más de un campo» y los 378 px del teclado) los elegí yo. Con otros cortes, 2 o 3 hojas cambian de lado.</li>
+    <li>Los días son lo menos seguro de esta página.</li>
+    <li>El revisor independiente encontró 8 problemas en la primera versión de esta página y los corregí. El más grave: daba por revisada la hoja de un dato de Ajustes sin haberla abierto.</li>
+    <li>Revisé el diseño con la guía de interacción que usamos. Dice que todo gesto lleva un botón visible al lado y que nada se pierde sin aviso. Esa guía viene sobre todo de Apple y de autores de EE. UU. Todavía falta ver cómo la usa la gente en Costa Rica, y para eso hay que probar con 5 personas.</li>
+  </ul>
+</section>
+</main>

@@ -6,9 +6,10 @@ SETUP="""()=>{S=sample();S.toured=true;S.tips={today:true,debts:true,savings:tru
 const e=monthParts().ess,ids=['casa','comida','pasajes','familia','gustos'],w=[.4,.3,.12,.1,.08];const m={};let r=e;ids.forEach((k,i)=>{m[k]=i<4?Math.round(e*w[i]):r;r-=m[k];});bgSave(m);
 proAdd(12450,'comida','Súper','mano');proAdd(23400,'comida','Feria','mano');proAdd(3500,'pasajes','','mano');proAdd(18000,'casa','Luz','mano');save();tab='savings';render();}"""
 # textos nuevos de la maqueta (no están en la app; necesitan el sí de Wil)
-TX={'mk_t1':'Tu presupuesto','mk_b1':'Cada cajita es un grupo. El número es lo que te queda hasta tu día de pago.',
+TX={'mk_t1':'Tu presupuesto','mk_b1':'Cada cajita con punto de color es un grupo. El número es lo que te queda hasta tu día de pago.',
     'mk_t2':'Anotá un gasto','mk_b2':'Tocá el grupo y escribí cuánto gastaste. Se resta solo.',
-    'mk_t3':'Cambiá los montos','mk_b3':'Acá decidís cuánto va a cada grupo y de qué color.'}
+    'mk_t3':'Cambiá los montos','mk_b3':'Acá decidís cuánto va a cada grupo y de qué color.',
+    'mk_t4':'Pegá lo del banco','mk_b4':'Cuando pagás con tarjeta y el banco te manda un aviso, copialo y tocá acá. La app anota el monto y el comercio.'}
 FULL_CSS='#view .full-scr .onb-back{color:var(--text)} body.set-mode #sheet,body.set-mode #shade{display:none!important} #toast{display:none!important} .full-scr .cajitas.uno{grid-template-columns:1fr}'
 def full(inner): return f'<section class="set-scr full-scr"><button class="onb-back" data-action="set-close">‹ Atrás</button>{inner}</section>'
 async def shot(pg,name,theme):
@@ -48,8 +49,8 @@ async def main():
       log.append(('2-nuevo-pantalla-comida',await shot(pg,'2-nuevo-pantalla-comida',theme)))
       # 3 · El recorrido del PRO, con el motor real del recorrido
       await reset()
-      await pg.evaluate("""()=>{TIPS.savings=()=>[{sel:'#bgCard',t:'mk_t1',b:'mk_b1'},{sel:'#bgC_comida',tap:true,t:'mk_t2',b:'mk_b2'},{sel:'#bgEdit',t:'mk_t3',b:'mk_b3'}];}""")
-      for i in range(3):
+      await pg.evaluate("""()=>{TIPS.savings=()=>[{sel:'#bgCard',t:'mk_t1',b:'mk_b1'},{sel:'#bgC_comida',tap:true,t:'mk_t2',b:'mk_b2'},{sel:'#bgEdit',t:'mk_t3',b:'mk_b3'},{sel:'.pf-paste',t:'mk_t4',b:'mk_b4'}];}""")
+      for i in range(4):
         await reset(); await pg.evaluate("i=>startTour('savings',i)",i)
         log.append((f'3-recorrido-{i+1}',await shot(pg,f'3-recorrido-{i+1}',theme)))
       log.append(('errs-'+theme,errs[:6]))

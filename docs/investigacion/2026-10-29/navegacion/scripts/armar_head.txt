@@ -1,0 +1,65 @@
+<title>Hojas y pantallas de Homecoming</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Página de decisión de Homecoming: columna de lectura, cajitas como en la app, fotos de iPhone en fila. Paleta de la interfaz de la app. */
+:root{
+  --tinta:#252B3A; --indigo:#304DB5; --celeste:#DBE5F1; --albaricoque:#F1B38C; --papel:#F6F1E7; --tarjeta:#FBF8F2;
+  --texto:var(--tinta); --suave:#5B6275; --raya:#E3DCCF; --fondo:var(--papel); --caja:var(--tarjeta); --acento:var(--indigo); --marca:var(--celeste);
+  --ok:#2E7D5B; --ojo:#A2541E;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--texto:#ECEEF4;--suave:#A9AFBF;--raya:#343B4D;--fondo:#161A24;--caja:#1F2432;--acento:#9DB2FF;--marca:#2A3550;--ok:#6CC59A;--ojo:#F1B38C}}
+:root[data-theme="dark"]{color-scheme:dark;--texto:#ECEEF4;--suave:#A9AFBF;--raya:#343B4D;--fondo:#161A24;--caja:#1F2432;--acento:#9DB2FF;--marca:#2A3550;--ok:#6CC59A;--ojo:#F1B38C}
+*{box-sizing:border-box}
+body{background:var(--fondo);color:var(--texto);font:16px/1.55 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+main{max-width:980px;margin:0 auto;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2.1rem}h2{font-size:1.5rem}h3{font-size:1.1rem}
+p{margin:0;max-width:66ch}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);font-weight:600}
+section{display:grid;gap:16px}
+.lead{font-size:1.06rem}
+.cajitas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cajita{background:var(--caja);border:1px solid var(--raya);border-radius:16px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.cajita .num{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums}
+.cajita .sub{color:var(--suave);font-size:.92rem}
+.cajita.rec{border:2px solid var(--acento)}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--marca);color:var(--acento);justify-self:start}
+ul.p{margin:0;padding-left:1.2em;display:grid;gap:6px;max-width:66ch}
+.fotos{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+figure{margin:0;flex:0 0 auto;display:grid;gap:6px;width:250px}
+figure img{width:100%;border-radius:18px;border:1px solid var(--raya);display:block}
+figcaption{font-size:.85rem;color:var(--suave)}
+figcaption b{color:var(--texto)}
+.preg{background:var(--caja);border:1px solid var(--raya);border-radius:18px;padding:18px;display:grid;gap:12px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.op{border:1px solid var(--raya);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.op.rec{border:2px solid var(--acento)}
+.op b{font-size:1rem}
+.op span{color:var(--suave);font-size:.92rem}
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.filtros button{font:600 .9rem var(--sans);border:1px solid var(--raya);background:var(--caja);color:var(--texto);border-radius:999px;padding:8px 14px;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--acento);color:var(--fondo);border-color:var(--acento)}
+.filtros button:focus-visible,summary:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:start}
+.it{background:var(--caja);border:1px solid var(--raya);border-radius:16px;padding:10px;display:grid;gap:6px;align-content:start}
+.it img{width:100%;border-radius:12px;border:1px solid var(--raya)}
+.it .t{font-weight:700;font-size:.95rem}
+.it .d{font-size:.8rem;color:var(--suave)}
+.tag{font-size:.75rem;font-weight:700;border-radius:8px;padding:2px 7px;justify-self:start}
+.tag.no{background:color-mix(in srgb,var(--ojo) 18%,transparent);color:var(--ojo)}
+.tag.si{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.tag.dest{background:var(--marca);color:var(--acento)}
+.vacio{width:100%;aspect-ratio:330/360;border-radius:12px;border:1px dashed var(--raya);display:grid;place-items:center;color:var(--suave);font-size:.85rem;text-align:center;padding:10px}
+table{border-collapse:collapse;font-size:.92rem;min-width:560px}
+.tw{overflow-x:auto}
+td,th{border-bottom:1px solid var(--raya);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:.8rem;color:var(--suave)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{background:var(--caja);border:1px solid var(--raya);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700}
+.chat{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--marca);border-radius:10px;padding:10px 14px;font-size:1rem;justify-self:start}
+@media (max-width:420px){figure{width:200px}h1{font-size:1.7rem}}
+</style>

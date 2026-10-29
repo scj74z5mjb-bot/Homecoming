@@ -5,6 +5,7 @@ Sale con error si una función del código no tiene caso, o si un caso no abre s
 import asyncio, json, os, re, sys
 from playwright.async_api import async_playwright
 SRC, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
+SYNCPAIR_LINEA = next((str(i) for i, l in enumerate(open(SRC, encoding='utf-8').read().split('\n'), 1) if "openSheet(`<h3>${t('sy_pair_btn')}" in l and not l.startswith('const WEBP=')), None)  # la hoja de syncPair
 APP = 'file://' + os.path.abspath(SRC)
 RELOJ = '2026-10-29T10:00:00-06:00'
 
@@ -19,6 +20,16 @@ def hojas_del_codigo(path):
         if n not in out: out.append(n)
     asks = len(re.findall(r'(?<![\w.])ask\(', s)) - 1  # sin contar la definición
     return out, asks
+
+def sitios_del_codigo(path):
+    # cada «openSheet(» del archivo, con línea y columna como las da la pila de Chromium (contando la línea WEBP)
+    out = []
+    for ln, l in enumerate(open(path, encoding='utf-8').read().split('\n'), 1):
+        if l.startswith('const WEBP='): continue
+        for m in re.finditer(r'openSheet\(', l):
+            if l[max(0, m.start() - 9):m.start()] == 'function ': continue
+            out.append(f'{ln}:{m.start() + 1}')
+    return out
 
 PRO = """const P=proS();P.on=true;P.q={on:false,a:0};const e=monthParts().ess,ids=['casa','comida','pasajes','familia','gustos'],w=[.4,.3,.12,.1,.08],m={};let r=e;ids.forEach((k,i)=>{m[k]=i<4?Math.round(e*w[i]):r;r-=m[k];});bgSave(m);
 proAdd(12450,'comida','Súper','mano');proAdd(23400,'comida','Feria','mano');proAdd(5100,'comida','Panadería','mano');proAdd(3500,'pasajes','','mano');proAdd(8000,'otros','','mano');"""
@@ -60,7 +71,23 @@ CASOS = [
  ('plata-gasto-del-ano-cambiar','shYearly','base','',"shYearly(S.yearly[0].id)"),
  ('plata-lo-basico','shEss','base','','shEss()'),
  ('ajustes-hoja-vieja','shSettings','base','','shSettings()', 'Ajustes ya es pantalla completa: shSettings la abre (no es hoja).'),
- ('ajustes-un-dato','shSetField','base','',"shSetField('sal')"),
+ ('ajustes-un-dato-nombre','shSetField','base','',"shSetField('name')"),
+ ('ajustes-un-dato-horas','shSetField','base','',"shSetField('hrs')"),
+ ('ajustes-un-dato-lo-basico','shSetField','base','',"shSetField('ess')"),
+ ('ajustes-un-dato-dia-de-pago','shSetField','base','',"shSetField('pay')"),
+ ('ajustes-un-dato-ahorro','shSetField','base','',"shSetField('fund')"),
+ ('ajustes-un-dato-idioma','shSetField','base','',"shSetField('lang')"),
+ ('ajustes-un-dato-tema','shSetField','base','',"shSetField('theme')"),
+ ('plata-lo-que-te-llega-cambiar','shIng','base','','shIng(true)'),
+ ('plata-ahorro-use','shFund','base','',"shFund('use')"),
+ ('plata-y-si-aumento','shWhatIf','base','',"shWhatIf('raise')"),
+ ('plata-y-si-sorpresa','shWhatIf','base','',"shWhatIf('surprise')"),
+ ('plata-y-si-sin-ingreso','shWhatIf','base','',"shWhatIf('job')"),
+ ('deudas-agregar-deuda','shDebt','base','','shDebt()'),
+ ('pro-gastos-de-un-grupo','shBgList','base',PRO,"shBgList('comida')"),
+ ('plata-gasto-del-ano-agregar','shYearly','base','','shYearly()'),
+ ('progreso-un-sticker-pendiente','shStk','base','','shStk(achievements().find(a=>!a.ok).id)'),
+ ('ajustes-hoja-en-arma-tu-plan','shSettings','base','','wizOpen();shSettings()', 'Ajustes abierto durante Armá tu plan o la bienvenida: ahí sí es hoja.'),
  ('plata-lo-que-te-llega','shIng','base','','shIng(false)'),
  ('ajustes-respaldo','shSync','base','','shSync()', 'El respaldo está apagado en la beta (SW_RESPALDO).'),
  ('ajustes-moneda','shCurrency','base','','shCurrency()'),
@@ -98,6 +125,7 @@ async def main():
             pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
             await pg.clock.install(time=RELOJ)
             await pg.goto(APP); await pg.wait_for_timeout(700)
+            await pg.evaluate("()=>{const o=openSheet;openSheet=function(...a){const f=(new Error().stack.split('\\n')[2]||'');const m=f.match(/at (\\S+) .*:(\\d+):(\\d+)\\)?$/);window.__ult=m?{fn:m[1],sitio:m[2]+':'+m[3]}:{fn:'?',sitio:f};return o.apply(this,a)}}")
             async def estado(demo, js):
                 await pg.evaluate("""([d,js])=>{try{if(tourI>=0)endTour()}catch(e){};try{closeSheet(true)}catch(e){};setScr=null;wiz=null;loadDemo(d);S.name='Ana';S.nameAsked=true;S.toured=true;S.tips={today:true,debts:true,savings:true,progress:true};S.pro={on:false,g:[],q:{on:false,a:0}};
                   (new Function(js))();save();tab='today';render();document.body.classList.remove('set-mode');window.scrollTo(0,0);}""", [demo, js])
@@ -109,6 +137,7 @@ async def main():
                 if abre is None:
                     rec['abre'] = False; rec['veredicto'] = 'no se abre'; res['hojas'].append(rec); continue
                 await estado(demo, js)
+                await pg.evaluate("()=>{window.__ult=null}")
                 try:
                     await pg.evaluate("()=>{" + abre + "}")
                 except Exception as x:
@@ -117,6 +146,9 @@ async def main():
                 full = await pg.evaluate("()=>!!setScr")
                 opened = await pg.evaluate("()=>document.getElementById('sheet').classList.contains('open')")
                 rec['abre'] = bool(opened or full); rec['pantalla_completa'] = bool(full and not opened)
+                u = await pg.evaluate("()=>window.__ult")
+                if u: rec['llamo'] = u['fn']; rec['sitio'] = u['sitio']
+                if opened and (not u or u['fn'] != fn): rec['abrio_otra'] = (u or {}).get('fn')
                 if not rec['abre']:
                     res['hojas'].append(rec); continue
                 m = await pg.evaluate(MIDE, '#sheetBody' if opened else '#view'); rec.update(m)
@@ -154,6 +186,14 @@ async def main():
         await br.close()
     json.dump(res, open(f'{OUT}/inventario.json', 'w'), ensure_ascii=False, indent=1)
     malos = [h['foto'] for h in res['hojas'] if not h['abre'] and h.get('veredicto') != 'no se abre']
+    otra = sorted({(h['foto'], h['abrio_otra']) for h in res['hojas'] if h.get('abrio_otra')})
+    sit = sitios_del_codigo(SRC); vistos = {h.get('sitio') for h in res['hojas']}
+    EXCLUIDOS = {s_: 'syncPair: pide el servidor del respaldo, apagado en la beta' for s_ in sit if s_ not in vistos and SYNCPAIR_LINEA and s_.startswith(SYNCPAIR_LINEA + ':')}
+    sin = [s_ for s_ in sit if s_ not in vistos and s_ not in EXCLUIDOS]
+    res['sitios'] = {'total': len(sit), 'cubiertos': len([s_ for s_ in sit if s_ in vistos]), 'excluidos': EXCLUIDOS, 'sin_cubrir': sin}
+    json.dump(res, open(f'{OUT}/inventario.json', 'w'), ensure_ascii=False, indent=1)
+    print('casos que abrieron OTRA función:', otra); print('sitios openSheet:', len(sit), '| sin cubrir:', sin, '| excluidos:', EXCLUIDOS)
+    if otra or sin: malos = malos + ['(ver arriba)']
     print('funciones con openSheet en el código:', len(fns), '| confirmaciones ask():', asks)
     print('FALTAN en el inventario:', faltan); print('casos sin función en el código:', sobran); print('casos que no abrieron:', malos)
     print('errores de página:', res['errores'])
