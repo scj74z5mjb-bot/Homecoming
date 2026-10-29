@@ -2189,7 +2189,7 @@ function bgBoot(){if(S.pro&&typeof S.pro==='object'&&Array.isArray(S.pro.g)){S.p
 /* B1 · un S.pro.grp que llega: los 5 id una vez cada uno, a entero 0 ≤ a < 10¹², c de la paleta y Σ a > 0; si no, se descarta entero. Un nombre con < o > queda vacío (el de fábrica) */
 function bgGrpClean(a,zero){if(!Array.isArray(a)||a.length!==5)return null;const seen={};let sum=0;const out=[];
   for(const g of a){if(!g||typeof g!=='object'||Array.isArray(g)||Object.prototype.hasOwnProperty.call(g,'__proto__'))return null;if(!BG_IDS.includes(g.id)||seen[g.id])return null;seen[g.id]=1;
-    if(!Number.isInteger(g.a)||g.a<0||g.a>=1e12||!BG_C.includes(g.c))return null;sum+=g.a;const n=typeof g.n==='string'&&!/[<>]/.test(g.n)?g.n.trim().slice(0,30):'';out.push({id:g.id,n,a:g.a,c:g.c});}
+    if(!Number.isInteger(g.a)||g.a<0||g.a>=1e12||!BG_C.includes(g.c))return null;sum+=g.a;const n=typeof g.n==='string'&&!/[<>]/.test(g.n)?cleanName(g.n).slice(0,30):''; /* revisor v7.80 H3: un nombre de puros invisibles queda vacío (el de fábrica) */out.push({id:g.id,n,a:g.a,c:g.c});}
   return sum>0||zero?BG_IDS.map(id=>out.find(x=>x.id===id)):null;} /* zero: lo guardado en el teléfono con montos en 0 (B1c) conserva nombres y colores; de un archivo no */
 /* los 5 grupos en el orden de D1; sin guardar, los de fábrica con monto 0 */
 function bgGrp(){const P=S.pro,G=P&&typeof P==='object'&&Array.isArray(P.grp)?P.grp:[];return BG_IDS.map(id=>{const g=G.find(x=>x&&x.id===id)||{};return {id,n:typeof g.n==='string'?g.n.slice(0,30):'',a:Number.isInteger(g.a)&&g.a>=0&&g.a<1e12?g.a:0,c:BG_C.includes(g.c)?g.c:BG_DEF[id]};});}
@@ -2201,7 +2201,7 @@ function bgState(){const p=monthParts(),grp=bgGrp(),sum=grp.reduce((u,g)=>u+g.a,
   return {ok,on:proOn(),M,X:M-Sg,Sg,O,G:ok?Math.max(0,Sg-M)+O:0,grp:grp.map(g=>({id:g.id,n:g.n,a:g.a,c:g.c,s:s[g.id],r:g.a-s[g.id]}))};}
 function leftNow(){return freeCash()-bgState().G;} /* B7 · «Lo que te queda» en Tu plata, Hoy y «Por día» */
 /* B8 (3 Sí) · Guardar: lo básico pasa a ser la suma; en otra moneda queda entero. No guarda si la suma da 0 */
-function bgSave(m,names,colors){const P=proS(),G=bgGrp(),out=G.map(g=>{const v=Math.round(Number(m&&m[g.id]));const a=isFinite(v)&&v>=0&&v<1e12?v:0;const n=names&&typeof names[g.id]==='string'&&!/[<>]/.test(names[g.id])?names[g.id].trim().slice(0,30):g.n;const c=colors&&BG_C.includes(colors[g.id])?colors[g.id]:g.c;return {id:g.id,n,a,c};});
+function bgSave(m,names,colors){const P=proS(),G=bgGrp(),out=G.map(g=>{const v=Math.round(Number(m&&m[g.id]));const a=isFinite(v)&&v>=0&&v<1e12?v:0;const n=names&&typeof names[g.id]==='string'&&!/[<>]/.test(names[g.id])?cleanName(names[g.id]).slice(0,30):g.n;const c=colors&&BG_C.includes(colors[g.id])?colors[g.id]:g.c;return {id:g.id,n,a,c};});
   const sum=out.reduce((u,g)=>u+g.a,0);if(!(sum>0))return false;P.grp=out;S.essentials=sum;save();return true;}
 /* v7.70 · spec 6q.4 · las pantallas del PRO. R13: sin lo básico o sin salario, del PRO solo queda la fila (pfReady). Todo texto que escribe la persona (el comercio) va con esc() */
 const PF_K=['casa','comida','pasajes','familia','gustos','otros']; /* v7.80 · spec 6u.3 · 2 × 3, «Otros» al final */
