@@ -189,8 +189,12 @@ async def una(nueva, lang, W, R, pref):
     R[f'ok_{pref}no_alcanza'] = (m1['G'] > free1 > 0 and c1['qEb'].lower() == c1['T']['short'].lower() and c1['queda'] == money(m1['G'] - free1, cur)
                                  and 'mnDay' not in c1['ids'] and c1['totAmt'] == sg(free1 - m1['G'], cur) and c1['totName'] == c1['T']['left'])   # 80-Q1: el rótulo mira el plan
     # el plan en rojo (free < 0): el total dice «No alcanza por {G − free}» y la frase del ✓ va antes de «Qué podés mover ›» (6u.3, 70-Q1)
-    e2 = est_pro(G, q={'on': True, 'a': 700000}, debts=[T], budget=50000, payday=24, fund=FUND, lang=lang, salary=700000, grp='auto')
+    # (con Comida ₡400,000 más: lo anotado en los grupos pasa de lo básico, X < 0 «te pasaste de {M}» y la barra grande queda en 100 %, B6)
+    e2 = est_pro(G + [gasto(8, '2026-10-05', 400000, 'comida')], q={'on': True, 'a': 700000}, debts=[T], budget=50000, payday=24, fund=FUND, lang=lang, salary=700000, grp='auto')
     c2, app2 = await poner_y_leer(pg, e2)
+    m2_ = M.bg(e2, H, app2['parts'])
+    R[f'ok_{pref}rojo_X_negativo'] = m2_['X'] < 0 and m2_['Sg'] > m2_['M']
+    comprobar_tarjeta(c2, app2, e2, lang, R, pref + 'rojo_')
     m2 = M.bg(e2, H, app2['parts'])
     f2 = app2['parts']['free']
     R[f'info_{pref}plan_rojo'] = {'free': f2, 'G': m2['G'], 'tot': c2['tot'], 'ok': c2['okh']}
