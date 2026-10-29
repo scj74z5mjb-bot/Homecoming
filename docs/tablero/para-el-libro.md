@@ -550,3 +550,26 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - Pregunta abierta para la directora: si todo se trabaja en esfuerzo medium («Por favor, confírmame»).
 - En `docs/PENDIENTES.md`: P042, P043 y P044.
 - **18:21:59Z (12:21 p. m. CR):** Wil aprobó la muestra «Pequeña o grande» (20 pantallas completas y 35 hojas, según la directora): «Sí, estoy de acuerdo con la propuesta que me estás dando. Luego veo si hay que agregar otras como hoja… Entonces, hagámoslo y luego decidimos. Es más sencillo.» PENDIENTES P042 (hecho), P045 y P046.
+
+## 28 oct, 12:13 a. m., a 28 oct, 6:44 p. m. CR (06:13Z del 28 a 00:44Z del 29) · Presupuesto del PRO por grupos y las versiones v7.70.1 a v7.70.4 (hilos de Diseño y de App; tomado de sus avisos, sus commits y la memoria del project; Tablero no leyó los mensajes)
+- **Maquetas de Diseño** (06:13Z, bda96e1b): 3 maquetas del presupuesto del PRO e investigación de apps. 06:26Z, 60bc58e7: la B con un color por grupo y su hoja para elegirlo. 06:41Z, 9d560613: colores de los grupos, anillo (B) contra paleta nueva (C). 06:55Z, a2da7656: paquete para App con las decisiones de Wil.
+- **Wil eligió, según la memoria del project** (`pro-rediseno-beta-espera`):
+  - 06:15:18Z: «B · Cajitas por grupo». Además: «si la gente escoge colores para sus deudas, ese color debe de ir en las barritas, excepto en la principal superior».
+  - 06:16:05Z, en tarjeta: «Las dos».
+  - 06:25:43Z: «ok, entonces arranca limpio».
+  - 06:42:29Z, colores: «C · Paleta nueva».
+  - 06:51:27Z: los 5 grupos de la B.
+  - 06:55:08Z: «Otros» como fila sin monto.
+  - En PENDIENTES, P007 (los colores de las deudas siguen sin construir).
+- **A106, v7.70.1** (10:32Z, 83cab04): el atajo de «Ya pagué» como último paso del recorrido de Deudas (spec 6s).
+- **A107, v7.70.2** (17:02Z, dc47b7e; Wil 13:16:24Z): «Tu mes» en dos filas, gastos del año con 2 meses de gracia y «¿Pagaste todo?».
+- **A108, v7.70.3** (20:19Z, 4fcc841; Wil 17:18:31Z): «Ya lo pagué» otra vez («¿Es otro pago?») y una deuda que termina con menos de su parte cuenta como pagada.
+- **A109, v7.70.4** (23:46Z, abdafe3; Wil 20:19:01Z: «ok toma la recomendada entonces»): cerrar «¿Pagaste todo?» sin elegir guarda «No, me falta pagar».
+- **A110** (29 oct 00:27:31Z): «Estoy de acuerdo con todas las opciones que son las recomendadas» = 1A 2B 3Sí 4B. Dijo también: «no recuerdo haber aprobado que esa tarjeta estuviera arriba encima de la que tiene la imagen».
+- **A111** (29 oct 00:44:02Z): la tarjeta del presupuesto va abajo de «Lo que te queda» (B).
+- Lo que los revisores de A106 y A107 pidieron decirle a Wil está en PENDIENTES K023.
+
+## 29 oct 2026, 2:02 p. m. a 2:04 p. m. CR (20:02Z a 20:04Z) · Marcas de la lista, compuerta de la beta y kanban nuevo (hilo de Tablero y chat del project)
+- 20:02:40Z: «Ya se hizo: P007, P010, P035». «Falta hacerlo:» siguen 23 filas (K001–K009 y 14 filas P). Pidió: «Hay que hacer todo lo que dejaron abiertos los hilos, que desorden hay por dios». P007 y P010 no se ven hechas en el código y se le preguntó. Paquete por hilo: `docs/tablero/paquetes/2026-10-29-lo-abierto.md` (d5178e76).
+- 20:02:59Z: «como vamos a lanzar una beta si sigues olvidando cosas! frustrado».
+- 20:04:53Z, a la propuesta de la directora de las 20:03Z («la beta no sale mientras la lista tenga una sola fila abierta sin tu "Ya no lo quiero"»): «si pero entonces hacete un kanban decente que no tenga esas tarjetas gigantes si no algo dinámico que puedas leer que yo pueda mover las tarjetas, funcional y liviano, poné a sonnet para que salga barato y que opus lo revise pero necesitamos orden y eso está afectando todo. La beta a este punto va a estar en la 2da de noviembre pero que queda». Compuerta: `PUERTA_BETA=1` (0645e5d4). Las filas «después» no frenan la beta. PENDIENTES P047, P048 y P049. Aviso T094.
