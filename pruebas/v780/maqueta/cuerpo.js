@@ -36,7 +36,7 @@ const nombre=(x)=>x.n?x.n:t(NOMK[x.id]);
 /* ---- B0, B4, B5, B6, B7 */
 window.bgState=function(){
   const P=S.pro,p=monthParts(),ess=p.ess,inc=p.inc;
-  if(!(P&&typeof P==='object'&&P.on===true)||!(inc>0)||!(ess>0))return {ok:false,M:ess,X:0,Sg:0,O:0,G:0,grp:[]};
+  if(!(P&&typeof P==='object'&&(P.on===true||MUT==='apagado_resta'))||!(inc>0||MUT==='b1b_resta')||!(ess>0))return {ok:false,M:ess,X:0,Sg:0,O:0,G:0,grp:[]};
   const g=Array.isArray(P.grp)&&grpOk(P.grp)?P.grp:null;
   const M=g?g.reduce((a,x)=>a+x.a,0):0;
   const stale=MUT==='ess_viejo'?false:true;
@@ -56,7 +56,7 @@ window.bgState=function(){
   return {ok:true,M,X,Sg,O,G,grp,_cuenta:list.length};
 };
 /* ---- B8 */
-window.bgSave=function(m){const r=n=>Math.round(+n)||0;const a=IDS.map(i=>Math.max(0,Math.min(1e12-1,r(m&&m[i]))));const M=a.reduce((x,y)=>x+y,0);if(!(M>0))return false;
+window.bgSave=function(m){const r=n=>Math.round(+n)||0;const a=IDS.map(i=>Math.max(0,Math.min(1e12-1,r(m&&m[i]))));const M=a.reduce((x,y)=>x+y,0);if(!(M>0)&&MUT!=='suma_cero_guarda')return false;
   const P=proS(),old=Array.isArray(P.grp)&&grpOk(P.grp)?P.grp:(Array.isArray(P.grp)&&P.grp.length===5?P.grp:null);
   P.grp=IDS.map((i,j)=>{const o=old&&old.find(y=>y&&y.id===i);return {id:i,n:o&&typeof o.n==='string'?o.n:'',a:a[j],c:o&&COLS.includes(o.c)?o.c:FAB[i]}});
   if(MUT!=='no_guarda_ess')S.essentials=M;

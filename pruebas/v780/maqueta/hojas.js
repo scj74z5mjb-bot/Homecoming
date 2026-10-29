@@ -12,7 +12,7 @@ const grupos=()=>{const P=S.pro||{};return Array.isArray(P.grp)&&P.grp.length===
 const del=i=>grupos().find(x=>x.id===i);
 const nombreDe=i=>i==='otros'?t('bg_other'):nm(del(i));
 function periodo(){const L=localISO(paydays().last),h=localISO();return (S.pro.g||[]).filter(x=>x&&x.d>=L&&x.d<=h)}
-function ordenados(l){return l.map((x,i)=>({x,i})).sort((a,b)=>b.x.d.localeCompare(a.x.d)||b.i-a.i).map(o=>o.x)}
+function ordenados(l){if(MUT==='lista_sin_ordenar')return l;return l.map((x,i)=>({x,i})).sort((a,b)=>b.x.d.localeCompare(a.x.d)||b.i-a.i).map(o=>o.x)}
 let DR=null;
 
 /* ---- 3 · «Cuánto va a cada grupo» */
@@ -32,7 +32,7 @@ function abrirGrupo(id){const bs=bgState();if(!bs.ok)return;const x=bs.grp.find(
    +`<div style="margin-top:12px">${field('bgAmt',t('pf_hand_q'),'','data-amt')}</div><div class="btnrow"><button class="btn wide" data-bg="anotar" data-id="${id}">${t('bg_log',{group:esc(nm(del(id)))})}</button></div>`
    +(per.length?`<div class="eyebrow" style="margin-top:14px">${t('bg_last')}</div>`+per.slice(0,2).map(y=>`<button class="row-btn" data-bg="gasto" data-id="${esc(y.id)}"><div class="name">${y.m?esc(y.m):esc(nm(del(id)))}<small>${dateWords(y.d)}</small></div><div class="amt">${money(y.a)}</div><span class="chev">›</span></button>`).join('')+`<button class="row-btn" data-bg="lista" data-id="${id}"><div class="name">${t('bg_all',{n:per.length})}</div><span class="chev">›</span></button>`:''),{k:'bggrupo:'+id,f:()=>abrirGrupo(id)});}
 /* ---- 2b · la lista */
-function abrirLista(id){const per=ordenados(periodo().filter(y=>y.k===id)),tot=per.reduce((a,y)=>a+y.a,0);
+function abrirLista(id){const per=ordenados((MUT==='lista_con_el_de_antes'?(S.pro.g||[]):periodo()).filter(y=>y.k===id)),tot=per.reduce((a,y)=>a+y.a,0);
   openSheet(`<h3>${esc(nombreDe(id))}</h3><div class="big">${money(tot)}</div>`+per.map(y=>`<button class="row-btn" data-bg="gasto" data-id="${esc(y.id)}"><div class="name">${y.m?esc(y.m):esc(nombreDe(id))}<small>${dateWords(y.d)}</small></div><div class="amt">${money(y.a)}</div><span class="chev">›</span></button>`).join(''),{k:'bglista:'+id,f:()=>abrirLista(id)});}
 /* ---- el gasto */
 function abrirGasto(id){const x=(S.pro.g||[]).find(y=>y&&y.id===id);if(!x){closeSheet();return}
@@ -61,10 +61,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
   if(a==='guardar'){guardarSplit();return}
   if(a==='nombre'){const x=DR.find(y=>y.id===id);const inp=document.createElement('input');inp.type='text';inp.maxLength=30;inp.value=x.n||'';inp.placeholder=nm({id:x.id,n:''});inp.setAttribute('data-bgname',id);inp.setAttribute('aria-label',t('f_myname'));inp.style.cssText='flex:1;height:44px';
     b.replaceWith(inp);inp.focus();inp.addEventListener('input',()=>{x.n=String(inp.value||'').replace(/[<>]/g,'').slice(0,30)});return}
-  if(a==='anotar'){const n=Math.round(numS(($('bgAmt')||{}).value));if(!(n>=1&&n<1e12))return;proS().g.push({id:uid(),d:localISO(),a:n,k:id,m:'',src:'mano'});save();closeSheet(true);render(true);toast(t('pp_added',{amount:money(n)}));return}
+  if(a==='anotar'){const n=Math.round(numS(($('bgAmt')||{}).value));if(!(n>=1&&n<1e12))return;proS().g.push({id:uid(),d:localISO(),a:n,k:MUT==='anotar_va_a_otros'?'otros':id,m:'',src:'mano'});save();closeSheet(true);render(true);toast(t('pp_added',{amount:money(n)}));return}
   if(a==='lista'){abrirLista(id);return}
   if(a==='gasto'){abrirGasto(id);return}
-  if(a==='k'){const x=S.pro.g.find(y=>y.id===id),k=b.getAttribute('data-k');x.k=(x.k===k&&k!=='otros')?'otros':k;save();render(true);abrirGasto(id);return}
+  if(a==='k'){const x=S.pro.g.find(y=>y.id===id),k=b.getAttribute('data-k');x.k=(x.k===k&&k!=='otros'&&MUT!=='marcado_se_queda')?'otros':k;save();render(true);abrirGasto(id);return}
   if(a==='rm'){const x=S.pro.g.find(y=>y.id===id);ask(t('pp_rm_q',{amount:money(x.a)}),t('remove_short'),true).then(y=>{if(!y)return;S.pro.g=S.pro.g.filter(z=>z.id!==id);save();closeSheet(true);render(true)});return}
   if(a==='hk'){HK=HK===b.getAttribute('data-k')?'':b.getAttribute('data-k');document.querySelectorAll('#pfHandG .chip').forEach(c=>{const on=c.getAttribute('data-k')===HK;c.classList.toggle('on',on);c.setAttribute('aria-pressed',String(on))});return}
   if(a==='hand-add'){const n=Math.round(numS(($('pfAmt')||{}).value));if(!(n>=1&&n<1e12))return;proS().g.push({id:uid(),d:localISO(),a:n,k:HK||'otros',m:'',src:'mano'});save();closeSheet(true);render(true);toast(t('pp_added',{amount:money(n)}));return}

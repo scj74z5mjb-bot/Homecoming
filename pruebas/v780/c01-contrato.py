@@ -20,16 +20,8 @@ TOKENS_JS = r"""()=>{const o={};for(const k of ['dorado','verde','celeste','rosa
   o.rgb={};for(const k of ['dorado','verde','celeste','rosado','violeta'])o.rgb[k]=rgb(k);return o}"""
 
 
-async def caso(nueva):
-    R = {}
-    est = est_base(grp=grp_de(MAQUETA_A), gastos=gastos_de(MAQUETA_S, '2026-10-26'))
-    ctx, pg, errs = await nueva(est=est, arriba=False)
-    D = await diccionario(pg)
-    if not await requiere(pg, R):
-        R['errores'] = errs
-        return R
+async def contrato(pg, R, est):
     R['ok_BG_ARRIBA_vale_false'] = await pg.evaluate("()=>BG_ARRIBA===false")
-    await pg.click('.tabs [data-tab=savings]'); await esperar(pg, 600)
     # --- bgState()
     bs = await pg.evaluate("()=>bgState()")
     R['info_bgState'] = bs
@@ -45,7 +37,19 @@ async def caso(nueva):
     await aplicar_estado(pg, e0, RELOJ)
     b0 = await pg.evaluate("()=>bgState()")
     R['ok_bgState_B0_ok_falso_y_G_cero'] = b0.get('ok') is False and b0.get('G') == 0
-    # --- la pantalla
+    await aplicar_estado(pg, est, RELOJ)
+
+
+async def caso(nueva):
+    R = {}
+    est = est_base(grp=grp_de(MAQUETA_A), gastos=gastos_de(MAQUETA_S, '2026-10-26'))
+    ctx, pg, errs = await nueva(est=est, arriba=False)
+    D = await diccionario(pg)
+    existe = await requiere(pg, R)
+    await pg.click('.tabs [data-tab=savings]'); await esperar(pg, 600)
+    if existe:
+        await contrato(pg, R, est)
+    # --- la pantalla (se mide aunque falte bgState: así falla con el mensaje de lo que falta, «falta #bgCard»)
     await aplicar_estado(pg, est, RELOJ)
     ids = await pg.evaluate("()=>[...document.querySelectorAll('#bgCard [data-g]')].map(e=>e.getAttribute('data-g'))")
     R['ok_bgCard_existe'] = await pg.evaluate("()=>!!document.getElementById('bgCard')")

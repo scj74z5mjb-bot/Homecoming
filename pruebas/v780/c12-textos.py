@@ -124,7 +124,7 @@ async def caso(nueva):
         R[f'ok_pantalla_{lang}_la_tarjeta_dice_el_titulo_y_la_frase'] = hay(TT.NUEVOS_ES['bg_title'] if lang == 'es' else TT.NUEVOS_EN['bg_title'], card) and \
             hay(TT.NUEVOS_ES['bg_hint'] if lang == 'es' else TT.NUEVOS_EN['bg_hint'], card)
         # nombres de fábrica
-        nombres = {'es': ['Casa', 'Comida', 'Pasajes o gasolina', 'Familia y salud', 'Gustitos'], 'en': [D['en'][NOMBRE_CLAVE[i]] for i in IDS]}[lang]
+        nombres = {'es': ['Casa', 'Comida', 'Pasajes o gasolina', 'Familia y salud', 'Gustitos'], 'en': [D['en'].get(NOMBRE_CLAVE[i], NOMBRE_CLAVE[i]) for i in IDS]}[lang]
         cajas = await pg.evaluate("()=>[...document.querySelectorAll('#bgCard [data-g]')].map(c=>c.innerText)")
         R[f'ok_nombres_{lang}_de_fabrica_en_la_tarjeta'] = len(cajas) == 5 and all(hay(n, c) for n, c in zip(nombres, cajas))
     R['info_pantallas_y_hojas_revisadas'] = vistas
