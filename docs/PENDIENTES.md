@@ -59,6 +59,7 @@ Comprobado por Tablero el 29 oct de 2026, 15:40Z, contra `beta-prueba` = v7.80.1
 | P038 | Lista b de la revisión de campos: los textos de error nuevos de la v7.50. | 2026-10-12 | DECISIONES W38; spec, sección 8, nota de la v7.50 («espera decisión de Wilmer: lista b») | App + Wil | abierto | Nadie se los mostró. App le trae los textos con fotos. |
 | P039 | Que «Me cayó plata extra» reparta sola entre las deudas (hoy la app dice anotarlo en dos veces). | 2026-10-12 | DECISIONES W44; spec 6e8 | Wil | sin comprobar | No hay decisión escrita. Wil dice si lo quiere. |
 | P040 | Peso de la app (hoy ~7,8 MB): imágenes a 480×360 sin cambiar dibujos. | 2026-10-20 03:04:09Z | DECISIONES W46; aviso A100 | App | después | Wil: «Después de beta» (20 oct 03:04:09Z); 27 oct 03:40:17Z «Dale» al peso de 7,8 MB para la beta (A100). La prueba en 4G la hace Wil en su iPhone. |
+| P041 | Auditoría de las instrucciones: recortar reglas escritas para modelos viejos, probar esfuerzo medium en lo mecánico y usar menos subagentes. Wil: «Si» a la propuesta de la directora. | 2026-10-29 16:35:09Z | cmsg_0133ZathTTJuAGqCPyYETvPG3fG6QUZs2pwo5FBq9rQM3Y | Revisión | abierto | Entrega en /mnt/project-files/revision/auditoria-instrucciones-2026-10-29.md. Lo que cambie en las instrucciones vuelve a Wil antes de aplicarse (salvaguarda 2). |
 
 ## 2. Lo que dejaron abierto los hilos (no lo pidió Wil, pero puede necesitar su sí)
 
