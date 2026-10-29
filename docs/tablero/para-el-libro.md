@@ -549,3 +549,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - Pedido antes de construir: «analizar qué cosas, al ser pequeñas, no merecen una pantalla completa… si merecen la hojita, el bottom sheet, y las que son grandes… que tengan pantalla completa. Puedes analizar eso y me lo puedes dar, por favor, para poder echarle un vistazo».
 - Pregunta abierta para la directora: si todo se trabaja en esfuerzo medium («Por favor, confírmame»).
 - En `docs/PENDIENTES.md`: P042, P043 y P044.
+- **18:21:59Z (12:21 p. m. CR):** Wil aprobó la muestra «Pequeña o grande» (20 pantallas completas y 35 hojas, según la directora): «Sí, estoy de acuerdo con la propuesta que me estás dando. Luego veo si hay que agregar otras como hoja… Entonces, hagámoslo y luego decidimos. Es más sencillo.» PENDIENTES P042 (hecho), P045 y P046.
