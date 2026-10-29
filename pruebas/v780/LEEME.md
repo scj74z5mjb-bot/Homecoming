@@ -117,11 +117,25 @@ Cada punto dice la línea de `docs/HOMECOMING-v7-SPEC.md` (commit `7d08c17f`) y 
 * La hoja «Por día» con `free − G` (6u.2 B7): «La fila “Lo que te queda” de su hoja también es `free − G`». Se cubre `#mnDay`, no la hoja.
 * Armá tu plan y el plan de pagos «no cambian»: lo cubre `mathcheck.py`, no esta prueba.
 
-## Contra la v7.70.4 (tiene que fallar)
+## Contra la app construida y contra las anteriores (puesta al día del 29-30 oct)
 
-`python v780test.py` contra `7d08c17f` (sin maqueta): **los 13 casos fallan** y con mensajes claros (`ok_existe_bgState: false`, `ok_existe_bgSave: false`, `ok_existe_BG_ARRIBA: false`, `ok_bgCard_existe: false`, `ok_nuevos_es_estan_las_27_claves: false` con la lista de las que faltan). Controles que sí pasan con la v7.70.4 (para ver que la prueba no falla por todo): `ok_moneyCard_big`, `ok_cta_no_es_de_los_grupos_*`, `ok_existen_los_cuatro_siguen_igual_en_es`, `ok_pantalla_ninguna_frase_del_otro_idioma`.
+| App | Resultado |
+|---|---|
+| `proto/v780-wip` @ `50795516` (la app es la de `b0a3b925`; entre `8c346a3d` y `b0a3b925` solo cambió `eyeLines`, una línea) | **Los 13 casos pasan**, con la letra del contenedor y con `letra-angosta.conf` (Chromium). |
+| `83a5c65c` (lo que revisó Revisión, antes de 80-Q8 a 80-Q11, 2B y 3B) | **Fallan 10 de 13**: c02 (`tumes`, `barras`), c03, c05, c06 (`cerrar_pantalla_igual_al_modelo`), c07 (3 pantallas), c08 (`tumes`, `barras`), c11 (barritas, borde de los círculos, `.bg-ci`), c12 (las 30 claves, 3B) y c13 (`tumes`). Pasan c01, c04, c09 y c10 (no miden nada de lo nuevo). |
+| `7d08c17f` (v7.70.4) | **Los 13 fallan** con mensajes claros (abajo). |
 
-## Mutantes (prueba de la prueba)
+Contra la v7.70.4: `python v780test.py` contra `7d08c17f` (sin maqueta): **los 13 casos fallan** y con mensajes claros (`ok_existe_bgState: false`, `ok_existe_bgSave: false`, `ok_existe_BG_ARRIBA: false`, `ok_bgCard_existe: false`, `ok_nuevos_es_estan_las_30_claves: false` con la lista de las que faltan; c12 ya no cae en «excepcion»). Controles que sí pasan con la v7.70.4 (para ver que la prueba no falla por todo): `ok_moneyCard_big`, `ok_cta_no_es_de_los_grupos_*`, `ok_existen_los_cuatro_siguen_igual_en_es`, `ok_pantalla_ninguna_frase_del_otro_idioma`.
+
+## Mutantes contra la app construida (los que valen hoy)
+
+`python v780mutantes_app.py <carpeta app>` copia la app con UN cambio a propósito y corre los casos que lo tienen que ver. Contra `50795516`: **los 33 mutantes los ve la prueba.** Por tema: 80-Q1 (3: rótulo que mira `free − G`, monto sin signo, «Lo que te queda» sin restar `G`), 3B (3), 2B/D5 (7: sin rayas, rayas a 45°, de 3 px, sin borde, borde de 3 px, borde rojo, rayada también con `r = 0`), 80-Q8 y `bg_de` (2), 80-Q2 (1), 80-Q11 (1), `bg_all_one` (1), 80-Q9 (3: sin `placeholder`, sin foco en el monto, el de fábrica como valor), 80-Q10 (4: botón de color cuadrado, los otros sin el borde transparente, borde de 2 px, borde en el azul), 80-Q3 (3: al teclear sí entran, un archivo descarta los grupos, un archivo deja el nombre), 80-Q4 (2), 80-Q5 (1) y 80-Q6 (2: «Pegar lo del banco» arriba, B0 sin título). Un mutante (`q4_archivo_con_suma_cero_entra`) lo ve c07 por una excepción, no por un `ok_*` limpio; vale, pero el mensaje es pobre. Los textos que cambian están en la tabla del mismo archivo (`M`).
+
+## La maqueta ya no está al día
+
+La maqueta de v7.80 de mentira (`maqueta/`) y sus 41 mutantes (`../v780mutantes.py`) son de la primera versión de la prueba (spec de `7d08c17f`). No se actualizó: no tiene las barritas rayadas, ni los campos de nombre, ni los botones de color con `.bg-ci`, ni `bg_over_row`, así que ya no pasa los casos nuevos. Se dejan como historia (el 41 de 41 de abajo vale para esa versión). Lo que valida la prueba de hoy son los 33 mutantes de arriba contra la app construida.
+
+## Mutantes de la maqueta (primera versión de la prueba)
 
 `python v780mutantes.py` corre cada mutante de la maqueta (`V780_MUT=nombre`) contra los casos que lo tienen que ver y dice cuál falla. Sin mutante la maqueta pasa los 13 casos (control). **Los 41 mutantes que se probaron los ve algún caso.** Cada fila: qué se cambió y qué falló (aspecto exacto en el JSON del caso).
 
@@ -182,3 +196,5 @@ Dos hallazgos de la propia prueba durante el trabajo: (1) `numero_cortado` pasó
 Con la maqueta, la letra del contenedor: **692 s (11 min 32 s) para los 13 casos**; c02 (500 estados) tarda unos 185 s, c04 80 s, c08 90 s, c05 25 s, el resto menos de 70 s cada uno. Contra la v7.70.4 (sin maqueta) los casos terminan enseguida: unos 55 s en total. Los 41 mutantes con `PARALELO=3`: unos 25 min.
 
 Con la letra angosta (`FONTCONFIG_FILE=$PWD/letra-angosta.conf`, la maqueta): también pasan los 13 casos. Con la maqueta en modo `const` (`decl-const.js`) pasan c01, c13 y c08 (el camino que reescribe la declaración de `BG_ARRIBA`).
+
+Puesta al día (29-30 oct), contra la app construida con la letra del contenedor: los 13 casos tardan unos 10 minutos (c02 180 s, c04 76 s, c05 50 s, c08 71 s, c10 57 s, c11 64 s; el resto menos de 30 s), solos; si corren dos corridas a la vez, c02 y c05 tardan el doble. Los 33 mutantes con `PARALELO=3`: unos 25 minutos.
