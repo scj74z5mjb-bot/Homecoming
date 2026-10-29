@@ -35,7 +35,7 @@ function tiene_commit(s,   w, i, k) {
   if (dueno == "") falla(id ": sin dueño")
   k = split(dueno, ds, / \+ /)
   for (i = 1; i <= k; i++)
-    if (ds[i] !~ /^(App|Diseño|Tablero|Wil|Directora)$/) falla(id ": dueño desconocido «" ds[i] "»")
+    if (ds[i] !~ /^(App|Diseño|Tablero|Revisión|Wil|Directora)$/) falla(id ": dueño desconocido «" ds[i] "»")
   if (estado !~ /^(abierto|en curso|hecho|después|descartado|sin comprobar)$/) falla(id ": estado desconocido «" estado "»")
   if (estado == "hecho" && !tiene_commit(evid) && evid !~ /(^|[^A-Za-z])[ADT][0-9][0-9][0-9]([^0-9]|$)|cmsg_/)
     falla(id ": «hecho» sin evidencia (commit, aviso A/D/T o cmsg_)")
