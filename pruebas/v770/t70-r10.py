@@ -8,7 +8,9 @@ de m29.py (versión 6 del borrador):
   S5 ₡70,000 / ₡480,000 → ₡60,000 / ₡480,000.
 Más: sin cajitas con a = 0, a = inc, a > inc, q apagada, PRO apagado, inc = 0; a con céntimos (redondeo); y 150 al azar contra pro_ref.quincena.
 Invariante: q1 + q2 = free.
-Falla con la v7.66 (no hay proQuin). Mutantes: M29 (sin el mín), M50 (dA = 0 sin deudas con saldo), M53 (la parte del plan sin deudas con saldo).
+Al día con 6u (v7.80): el plan de la quincena no cambia (6u.2 B9 solo toca la cajita de hoy, que prueba t70-r10b: «Las cajitas de la quincena salen de q1 y q2 del
+plan»); el caso se corre igual y PASA con la v7.70.4 y con la v7.80 (control: el plan no se movió). El estado de los fijos no guarda grupos y el del azar sí
+(B0 y B1: no cambian q1 ni q2). Falla con la v7.66 (no hay proQuin). Mutantes: M29 (sin el mín), M50 (dA = 0 sin deudas con saldo), M53 (la parte del plan sin deudas con saldo).
 De la revisión de la matemática del 21 oct (C1): M28c (y1 = ⌈yr ÷ 2⌉, yr_impar).
 """
 import datetime
