@@ -1207,7 +1207,7 @@ Base para construir: v7.56. Las maquetas se hicieron sobre e6f8b37, la versión 
 - E05/E08 (salta arriba al cerrar):
   - En WebKit de escritorio no se reproduce.
   - Si sigue después de T4c, va una versión de diagnóstico solo en el enlace de prueba.
-- E14: el aviso de logro espera a que cierre la hoja. Espera decisión.
+- E14: el aviso de logro espera a que cierre la hoja (o la confirmación) y sale al cerrar, sin tiempo fijo. **Construido** con lo recomendado (1e0d556a, 6 oct); esta línea decía «espera decisión» y quedó vieja (K019, 29 oct).
 - E12 se descarta: el inglés confirma que las frases van en tercera persona.
 - «5 Oct 2026» en los videos: parece el iPhone de Wilmer en inglés; no comprobado.
 
