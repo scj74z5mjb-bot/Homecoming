@@ -3806,7 +3806,7 @@ La consulta del 29 oct propone otro título para que no choque con «Lo que te q
 
 ### 6u.8 · v7.80.2 · «Pegar lo del banco» abre la hoja directo (Wilmer, 29 oct, 15:49:39Z)
 Decidido en el hilo de App, después de su video de las 15:35Z: «voy a quitar la burbujita del inicio que mejor aparece cuando se abre … el bottom sheet». La causa del video era que no tenía nada copiado. Con algo copiado, mantener apretado el cuadro sí mostró «Pegar» (15:49Z).
-- **a. Reemplaza 70-Q9 en colones.** Tocar «Pegar lo del banco» abre siempre la hoja de la pantalla 7 (P5 A). La app ya no llama `navigator.clipboard.readText`, así que iOS no muestra su burbuja «Pegar» al lado del botón. Con otra moneda queda como hoy: «Anotar a mano» con su aviso (R2b).
+- **a. Reemplaza 70-Q9 en colones.** Tocar «Pegar lo del banco» abre siempre la hoja de la pantalla 7 (P5 A). La app ya no llama `navigator.clipboard.readText`, así que iOS no debería mostrar su burbuja «Pegar» al lado del botón (se deduce de quitar la lectura; ver e). Con otra moneda queda como hoy: «Anotar a mano» con su aviso (R2b).
 - **b. Cuadro vacío.** Si el cuadro está vacío o solo tiene espacios, «Anotar» no anota y no abre otra hoja. El cuadro tiembla de verdad, con la misma animación de los otros campos vacíos (`hcShake`; hasta la v7.80.1 la regla era solo para `input`, y un `textarea` con `shake` no se movía; lo encontró el revisor), y recibe el foco. Con «reducir movimiento» no se mueve, como los demás. No hay texto nuevo. Con texto sin monto queda como hoy: «Anotar a mano» con `pf_noread`.
 - **c. Lo demás no cambia.** Lo pegado pasa por R2. Después de anotar se abre la hoja del gasto (70-Q10).
 - **c2. 80-Q13, decisión de quien construye (sin pregunta; Wilmer la puede cambiar).** La hoja del gasto reemplaza a la de pegar: al cerrarla (con «Listo», «Quitar», afuera o atrás) no se vuelve al cuadro. Antes era el camino raro, porque la app leía lo copiado sin el cuadro. Ahora es el de siempre. Con texto sin monto, «Anotar a mano» se abre encima, y al cerrarla se vuelve al cuadro para probar otra vez.
@@ -3818,7 +3818,7 @@ Decidido en el hilo de App, después de su video de las 15:35Z: «voy a quitar l
   - con otra moneda, «Anotar a mano» con su aviso.
   
   Caché `homecoming-v7.80.2`.
-- **e. No comprobado en iPhone:** que el menú «Pegar» salga en el cuadro de la hoja. Wilmer lo vio salir con algo copiado (15:49Z).
+- **e. No comprobado en iPhone:** que la burbuja de iOS ya no salga al tocar el botón; que el cuadro tiemble en Safari; que tome el foco con el teclado; y que el menú «Pegar» salga en el cuadro de la hoja (Wilmer lo vio salir con algo copiado, 15:49Z). Todo lo demás se midió solo en Chromium.
 
 ## 6v, v7.81 (29 oct) · Pantallas completas: la base y las 20 (camino B)
 
