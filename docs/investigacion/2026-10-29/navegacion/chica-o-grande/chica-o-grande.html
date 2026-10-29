@@ -1,0 +1,139 @@
+<title>Chica o grande</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Página de decisión de Homecoming: columna de lectura, cajitas como en la app, fotos de iPhone en fila. Paleta de la interfaz de la app. */
+:root{
+  --tinta:#252B3A; --indigo:#304DB5; --celeste:#DBE5F1; --albaricoque:#F1B38C; --papel:#F6F1E7; --tarjeta:#FBF8F2;
+  --texto:var(--tinta); --suave:#5B6275; --raya:#E3DCCF; --fondo:var(--papel); --caja:var(--tarjeta); --acento:var(--indigo); --marca:var(--celeste);
+  --ok:#2E7D5B; --ojo:#A2541E;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--texto:#ECEEF4;--suave:#A9AFBF;--raya:#343B4D;--fondo:#161A24;--caja:#1F2432;--acento:#9DB2FF;--marca:#2A3550;--ok:#6CC59A;--ojo:#F1B38C}}
+:root[data-theme="dark"]{color-scheme:dark;--texto:#ECEEF4;--suave:#A9AFBF;--raya:#343B4D;--fondo:#161A24;--caja:#1F2432;--acento:#9DB2FF;--marca:#2A3550;--ok:#6CC59A;--ojo:#F1B38C}
+*{box-sizing:border-box}
+body{background:var(--fondo);color:var(--texto);font:16px/1.55 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+main{max-width:980px;margin:0 auto;display:grid;gap:44px}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2.1rem}h2{font-size:1.5rem}h3{font-size:1.1rem}
+p{margin:0;max-width:66ch}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);font-weight:600}
+section{display:grid;gap:16px}
+.lead{font-size:1.06rem}
+.cajitas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cajita{background:var(--caja);border:1px solid var(--raya);border-radius:16px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.cajita .num{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums}
+.cajita .sub{color:var(--suave);font-size:.92rem}
+.cajita.rec{border:2px solid var(--acento)}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--marca);color:var(--acento);justify-self:start}
+ul.p{margin:0;padding-left:1.2em;display:grid;gap:6px;max-width:66ch}
+.fotos{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+figure{margin:0;flex:0 0 auto;display:grid;gap:6px;width:250px}
+figure img{width:100%;border-radius:18px;border:1px solid var(--raya);display:block}
+figcaption{font-size:.85rem;color:var(--suave)}
+figcaption b{color:var(--texto)}
+.preg{background:var(--caja);border:1px solid var(--raya);border-radius:18px;padding:18px;display:grid;gap:12px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.op{border:1px solid var(--raya);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.op.rec{border:2px solid var(--acento)}
+.op b{font-size:1rem}
+.op span{color:var(--suave);font-size:.92rem}
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.filtros button{font:600 .9rem var(--sans);border:1px solid var(--raya);background:var(--caja);color:var(--texto);border-radius:999px;padding:8px 14px;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--acento);color:var(--fondo);border-color:var(--acento)}
+.filtros button:focus-visible,summary:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:start}
+.it{background:var(--caja);border:1px solid var(--raya);border-radius:16px;padding:10px;display:grid;gap:6px;align-content:start}
+.it img{width:100%;border-radius:12px;border:1px solid var(--raya)}
+.it .t{font-weight:700;font-size:.95rem}
+.it .d{font-size:.8rem;color:var(--suave)}
+.tag{font-size:.75rem;font-weight:700;border-radius:8px;padding:2px 7px;justify-self:start}
+.tag.no{background:color-mix(in srgb,var(--ojo) 18%,transparent);color:var(--ojo)}
+.tag.si{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.tag.dest{background:var(--marca);color:var(--acento)}
+.vacio{width:100%;aspect-ratio:330/360;border-radius:12px;border:1px dashed var(--raya);display:grid;place-items:center;color:var(--suave);font-size:.85rem;text-align:center;padding:10px}
+table{border-collapse:collapse;font-size:.92rem;min-width:560px}
+.tw{overflow-x:auto}
+td,th{border-bottom:1px solid var(--raya);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:.8rem;color:var(--suave)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{background:var(--caja);border:1px solid var(--raya);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700}
+.chat{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--marca);border-radius:10px;padding:10px 14px;font-size:1rem;justify-self:start}
+@media (max-width:420px){figure{width:200px}h1{font-size:1.7rem}}
+</style>
+<style>
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:start}
+.it{margin:0;width:auto;min-width:0;background:var(--caja);border:1px solid var(--raya);border-radius:14px;padding:8px;display:grid;gap:6px;position:relative}
+.it img{width:100%;border-radius:8px;border:1px solid var(--raya);display:block}
+.it figcaption{display:grid;gap:2px;font-size:.85rem}.it .d,p.d{color:var(--suave);font-size:.82rem}
+.cambia{position:absolute;top:12px;left:12px;background:var(--acento);color:var(--fondo);font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.cnt{font-family:var(--sans);font-size:.85rem;color:var(--suave);font-weight:600}
+</style><main>
+<header style="display:grid;gap:10px">
+  <span class="eyebrow">Homecoming · v7.80.1 · 29 oct 2026, tarde</span>
+  <h1>Chica o grande</h1>
+  <p class="lead">Revisé una por una las 55 versiones de hojas que se usan en la beta, con tu regla: lo chico va en hoja y lo grande, lo que tiene varias cosas adentro, va en pantalla completa. Cada una tiene su foto de hoy y el porqué en una línea.</p>
+</header>
+
+<section>
+  <h2>La regla, en tus palabras</h2>
+  <div class="cajitas">
+    <div class="cajita"><span class="eyebrow">Hoja de abajo</span><span class="num">35 versiones</span><span class="sub">Lo chico: anotás un dato, elegís algo o leés y seguís. Abrís, hacés una cosa y volvés.</span></div>
+    <div class="cajita rec"><span class="eyebrow">Pantalla completa, con «‹ Atrás»</span><span class="num">20 versiones</span><span class="sub">Lo grande: una lista que crece, varios datos que se configuran con calma o un lugar con varias funciones adentro.</span></div>
+    <div class="cajita"><span class="eyebrow">Toda hoja con campos</span><span class="num">No se pierde</span><span class="sub">Si escribiste algo, no se cierra al bajar el dedo. «Guardar» y el total quedan encima del teclado (lo que elegiste, A).</span></div>
+  </div>
+  <p>Son 26 funciones en hoja y 15 en pantalla. Algunas funciones se abren de varias formas; por eso cuento versiones. Las 5 del respaldo (apagado en la beta) y Ajustes, que ya es pantalla, no entran en la cuenta.</p>
+</section>
+
+<section>
+  <h2>Lo que cambia contra la página de la mañana</h2>
+  <p>La regla de la mañana medía: más de un campo, más del 60 % de la pantalla o una lista que crece, y pasaba a pantalla. Tu regla pregunta otra cosa: ¿es una acción rápida o un lugar? Con eso se mueven 8 versiones y el total queda igual, 20 en pantalla.</p>
+  <div class="cajitas">
+    <div class="cajita"><span class="eyebrow">Pasan a hoja</span><span class="num">4</span><span class="sub">«Ya pagué», «Anotar un pago extra» y «Gasto del año» al cambiar y al agregar. Son acciones rápidas de 3 campos; en pantalla completa se sentirían pesadas.</span></div>
+    <div class="cajita"><span class="eyebrow">Pasan a pantalla</span><span class="num">4</span><span class="sub">«¿Y si…?» en sus cuatro formas. Adentro tiene cuatro preguntas distintas: es un lugar para probar números, no una acción.</span></div>
+  </div>
+  <p>Cada foto que cambia lleva la etiqueta «Antes: …».</p>
+</section>
+
+<section>
+  <h2>Las que dudé</h2>
+  <ul class="p">
+    <li><b>«Ya pagué» en hoja.</b> Es lo que más se usa, y una hoja es más rápida. Con teclado le sobran solo 11 px, según la medida de 378 px que sacamos de tu captura. Si en tu iPhone se tapa, la hoja sube hasta arriba y «Guardar» queda encima del teclado. No pasa a pantalla.</li>
+    <li><b>«¿Y si…?» en pantalla.</b> Con teclado cabe en una hoja. La paso a pantalla porque adentro tiene cuatro preguntas y es para quedarse un rato. Si la ves chica, se queda en hoja y no cambia nada más.</li>
+    <li><b>«Pagos de este mes» en pantalla.</b> Con las deudas del ejemplo ya ocupa el 60 % de la pantalla. Con más deudas pasa de una pantalla, y cada fila tiene botones.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Pantalla completa</h2>
+  <p>Así se ve una pantalla completa (maqueta de «Cuánto va a cada grupo»):</p>
+  <div class="inv" style="max-width:340px;grid-template-columns:1fr 1fr">
+    <figure class="it"><img src="img/m-1-ahora-hoja-grupos-light.jpg" alt="Hoy, como hoja"><figcaption><b>Hoy</b><span class="d">Hoja que se cierra al bajar el dedo.</span></figcaption></figure>
+    <figure class="it"><img src="img/m-1-nuevo-pantalla-grupos-light.jpg" alt="Propuesta, pantalla completa"><figcaption><b>Pantalla completa</b><span class="d">Con «‹ Atrás» y el título arriba.</span></figcaption></figure>
+  </div>
+  <p>Las fotos de abajo muestran cada una como es hoy, todavía como hoja.</p>
+  <h3>Listas que crecen <span class="cnt">8</span></h3><p class="d">Cada mes o cada deuda nueva le suma filas.</p><div class="inv"><figure class="it"><img src="img/hoy-pagos-del-mes.jpg" alt="Pagos de este mes" loading="lazy"><figcaption><b>Pagos de este mes</b><span class="d">Hoy › Ver los pagos del mes</span><span>Una fila por deuda, con botones en cada una.</span></figcaption></figure><figure class="it"><img src="img/deudas-deuda-por-deuda.jpg" alt="Lo que debés, deuda por deuda" loading="lazy"><figcaption><b>Lo que debés, deuda por deuda</b><span class="d">Deudas › Ver deuda por deuda</span><span>Crece con cada deuda.</span></figcaption></figure><figure class="it"><img src="img/deudas-cuotas.jpg" alt="Tus cuotas" loading="lazy"><figcaption><b>Tus cuotas</b><span class="d">Deudas › Tus cuotas</span><span>Crece con cada compra a cuotas.</span></figcaption></figure><figure class="it"><img src="img/progreso-pagos-anotados.jpg" alt="Historial de pagos" loading="lazy"><figcaption><b>Historial de pagos</b><span class="d">Progreso › Historial de pagos</span><span>Crece con cada pago que anotás.</span></figcaption></figure><figure class="it"><img src="img/plata-ahorro-movimientos.jpg" alt="Entradas y salidas" loading="lazy"><figcaption><b>Entradas y salidas</b><span class="d">Tu plata › Ahorro › Entradas y salidas</span><span>Crece con cada entrada o salida del ahorro.</span></figcaption></figure><figure class="it"><img src="img/pro-gastos-de-un-grupo.jpg" alt="Comida" loading="lazy"><figcaption><b>Comida</b><span class="d">Tu plata (PRO) › Otros, o Ver los gastos</span><span>Crece con cada gasto del grupo.</span></figcaption></figure><figure class="it"><img src="img/pro-otros.jpg" alt="Otros" loading="lazy"><figcaption><b>Otros</b><span class="d">Tu plata (PRO) › Otros, o Ver los gastos</span><span>Crece con cada gasto sin grupo.</span></figcaption></figure><figure class="it"><img src="img/progreso-album.jpg" alt="Tu álbum" loading="lazy"><figcaption><b>Tu álbum</b><span class="d">Progreso › Ver el álbum</span><span>Ya mide 3 pantallas.</span></figcaption></figure></div><h3>Configurar varias cosas <span class="cnt">6</span></h3><p class="d">Varios datos que se piensan con calma.</p><div class="inv"><figure class="it"><img src="img/pro-cuanto-a-cada-grupo.jpg" alt="Cuánto va a cada grupo" loading="lazy"><figcaption><b>Cuánto va a cada grupo</b><span class="d">Tu plata (PRO) › Lo básico al mes</span><span>10 campos y colores. Es la que se te cerró.</span></figcaption></figure><figure class="it"><img src="img/deudas-cambiar-deuda.jpg" alt="Deuda" loading="lazy"><figcaption><b>Deuda</b><span class="d">Deudas › Cambiar o + Agregar</span><span>5 campos.</span></figcaption></figure><figure class="it"><img src="img/deudas-agregar-deuda.jpg" alt="Nueva deuda" loading="lazy"><figcaption><b>Nueva deuda</b><span class="d">Deudas › Cambiar o + Agregar</span><span>5 campos.</span></figcaption></figure><figure class="it"><img src="img/plata-lo-que-te-llega-cambiar.jpg" alt="Lo que te llega al mes" loading="lazy"><figcaption><b>Lo que te llega al mes</b><span class="d">Tu plata o Ajustes › Lo que te llega</span><span>Salario, día de pago, aguinaldo y quincena (decisión 2A).</span></figcaption></figure><figure class="it"><img src="img/ajustes-mas.jpg" alt="Más" loading="lazy"><figcaption><b>Más</b><span class="d">Ajustes › Más</span><span>Muchas opciones, 1,4 pantallas (decisión 2A).</span></figcaption></figure><figure class="it"><img src="img/ajustes-hoja-en-arma-tu-plan.jpg" alt="Ajustes" loading="lazy"><figcaption><b>Ajustes</b><span class="d">El engranaje</span><span>Es Ajustes; afuera ya es pantalla.</span></figcaption></figure></div><h3>Lugares con varias funciones <span class="cnt">6</span></h3><p class="d">Adentro hay varias cosas que hacer, y van a crecer.</p><div class="inv"><figure class="it"><img src="img/deudas-una-deuda.jpg" alt="Tarjeta BAC" loading="lazy"><figcaption><b>Tarjeta BAC</b><span class="d">Deudas › una deuda</span><span>Datos, «Cambiar» e historial de la deuda. Ahí va a ir el color de la deuda.</span></figcaption></figure><figure class="it"><img src="img/plata-y-si.jpg" alt="¿Y si…?" loading="lazy"><span class="cambia">Antes: hoja</span><figcaption><b>¿Y si…?</b><span class="d">Deudas › ¿Y si…?</span><span>Adentro hay cuatro preguntas distintas para probar números. Con teclado cabe, pero es para quedarse un rato, no para anotar y salir.</span></figcaption></figure><figure class="it"><img src="img/plata-y-si-aumento.jpg" alt="¿Y si…?" loading="lazy"><span class="cambia">Antes: hoja</span><figcaption><b>¿Y si…?</b><span class="d">Deudas › ¿Y si…?</span><span>La misma herramienta: «¿Y si me aumentan?».</span></figcaption></figure><figure class="it"><img src="img/plata-y-si-sorpresa.jpg" alt="¿Y si…?" loading="lazy"><span class="cambia">Antes: hoja</span><figcaption><b>¿Y si…?</b><span class="d">Deudas › ¿Y si…?</span><span>La misma: «¿Y si me cae plata?».</span></figcaption></figure><figure class="it"><img src="img/plata-y-si-sin-ingreso.jpg" alt="¿Y si…?" loading="lazy"><span class="cambia">Antes: hoja</span><figcaption><b>¿Y si…?</b><span class="d">Deudas › ¿Y si…?</span><span>La misma: «¿Y si me quedo sin ingreso?».</span></figcaption></figure><figure class="it"><img src="img/pro-activar.jpg" alt="Presupuesto PRO" loading="lazy"><figcaption><b>Presupuesto PRO</b><span class="d">Tu plata › fila del PRO</span><span>Se cambia por «Lo que trae el PRO»: lo que se vende, y va a crecer.</span></figcaption></figure></div>
+</section>
+
+<section>
+  <h2>Hoja de abajo</h2>
+  <h3>Anotar un dato <span class="cnt">16</span></h3><p class="d">Abrís, escribís, «Guardar» y volvés.</p><div class="inv"><figure class="it"><img src="img/hoy-ya-pague.jpg" alt="Ya pagué" loading="lazy"><span class="cambia">Antes: pantalla</span><figcaption><b>Ya pagué</b><span class="d">Hoy › Ya pagué</span><span>Lo que más se usa: tiene que ser rápido. 3 campos, pero con teclado cabe (le sobran 11 px).</span></figcaption></figure><figure class="it"><img src="img/hoy-plata-extra.jpg" alt="Anotar un pago extra" loading="lazy"><span class="cambia">Antes: pantalla</span><figcaption><b>Anotar un pago extra</b><span class="d">Hoy › Anotar un pago extra</span><span>Acción rápida de 3 campos. Con teclado no cabe entero: la hoja sube hasta arriba y «Guardar» queda encima del teclado.</span></figcaption></figure><figure class="it"><img src="img/plata-gasto-del-ano-cambiar.jpg" alt="Gasto del año" loading="lazy"><span class="cambia">Antes: pantalla</span><figcaption><b>Gasto del año</b><span class="d">Gasto del año › Cambiar o + Agregar</span><span>3 campos, se usa pocas veces al año.</span></figcaption></figure><figure class="it"><img src="img/plata-gasto-del-ano-agregar.jpg" alt="Gasto del año" loading="lazy"><span class="cambia">Antes: pantalla</span><figcaption><b>Gasto del año</b><span class="d">Gasto del año › Cambiar o + Agregar</span><span>3 campos, se usa pocas veces al año.</span></figcaption></figure><figure class="it"><img src="img/pro-un-grupo.jpg" alt="Comida" loading="lazy"><figcaption><b>Comida</b><span class="d">Tu plata (PRO) › una cajita de grupo</span><span>Un monto. Le sobran 11 px con teclado.</span></figcaption></figure><figure class="it"><img src="img/pro-anotar-a-mano.jpg" alt="Anotar a mano" loading="lazy"><figcaption><b>Anotar a mano</b><span class="d">PRO › Anotar a mano</span><span>Un monto y un grupo.</span></figcaption></figure><figure class="it"><img src="img/pro-pegar-lo-del-banco.jpg" alt="Pegar lo del banco" loading="lazy"><figcaption><b>Pegar lo del banco</b><span class="d">Tu plata (PRO) › Pegar lo del banco</span><span>Un cuadro para pegar.</span></figcaption></figure><figure class="it"><img src="img/deudas-cambiar-mi-pago.jpg" alt="Cuánto pago al mes" loading="lazy"><figcaption><b>Cuánto pago al mes</b><span class="d">Deudas › Cambiar mi pago</span><span>Un número.</span></figcaption></figure><figure class="it"><img src="img/plata-lo-basico.jpg" alt="Lo básico" loading="lazy"><figcaption><b>Lo básico</b><span class="d">Tu plata › Lo básico</span><span>Un número.</span></figcaption></figure><figure class="it"><img src="img/plata-ahorro-agregue.jpg" alt="Agregué a mi ahorro" loading="lazy"><figcaption><b>Agregué a mi ahorro</b><span class="d">Tu plata › Ahorro › Agregué o Usé</span><span>Un número.</span></figcaption></figure><figure class="it"><img src="img/plata-ahorro-use.jpg" alt="Usé mi ahorro" loading="lazy"><figcaption><b>Usé mi ahorro</b><span class="d">Tu plata › Ahorro › Agregué o Usé</span><span>Un número.</span></figcaption></figure><figure class="it"><img src="img/ajustes-un-dato-nombre.jpg" alt="Cómo te llamo" loading="lazy"><figcaption><b>Cómo te llamo</b><span class="d">Ajustes › un dato</span><span>Un dato.</span></figcaption></figure><figure class="it"><img src="img/ajustes-un-dato-horas.jpg" alt="Horas que trabajás a la semana" loading="lazy"><figcaption><b>Horas que trabajás a la semana</b><span class="d">Ajustes › un dato</span><span>Un dato.</span></figcaption></figure><figure class="it"><img src="img/ajustes-un-dato-lo-basico.jpg" alt="Lo básico al mes" loading="lazy"><figcaption><b>Lo básico al mes</b><span class="d">Ajustes › un dato</span><span>Un dato.</span></figcaption></figure><figure class="it"><img src="img/ajustes-un-dato-dia-de-pago.jpg" alt="Día de pago" loading="lazy"><figcaption><b>Día de pago</b><span class="d">Ajustes › un dato</span><span>Un dato.</span></figcaption></figure><figure class="it"><img src="img/ajustes-un-dato-ahorro.jpg" alt="Ahorro al mes" loading="lazy"><figcaption><b>Ahorro al mes</b><span class="d">Ajustes › un dato</span><span>Un dato.</span></figcaption></figure></div><h3>Elegir algo <span class="cnt">8</span></h3><p class="d">Un toque y listo.</p><div class="inv"><figure class="it"><img src="img/ajustes-un-dato-idioma.jpg" alt="Idioma" loading="lazy"><figcaption><b>Idioma</b><span class="d">Ajustes › un dato</span><span>Elegís uno.</span></figcaption></figure><figure class="it"><img src="img/ajustes-un-dato-tema.jpg" alt="Tema" loading="lazy"><figcaption><b>Tema</b><span class="d">Ajustes › un dato</span><span>Elegís uno.</span></figcaption></figure><figure class="it"><img src="img/ajustes-moneda.jpg" alt="Moneda" loading="lazy"><figcaption><b>Moneda</b><span class="d">Ajustes › Moneda</span><span>Elegís una.</span></figcaption></figure><figure class="it"><img src="img/pro-color-de-un-grupo.jpg" alt="Color de Comida" loading="lazy"><figcaption><b>Color de Comida</b><span class="d">PRO › el color de un grupo</span><span>Elegís un color.</span></figcaption></figure><figure class="it"><img src="img/hoy-pagaste-todo.jpg" alt="¿Pagaste todo lo de Tarjeta BAC este mes?" loading="lazy"><figcaption><b>¿Pagaste todo lo de Tarjeta BAC este mes?</b><span class="d">Después de «Ya pagué» con menos del plan</span><span>Sí o no.</span></figcaption></figure><figure class="it"><img src="img/plata-gasto-del-ano-cual.jpg" alt="Marchamo" loading="lazy"><figcaption><b>Marchamo</b><span class="d">Gasto del año › Ya lo pagué</span><span>Elegís cuál pagaste.</span></figcaption></figure><figure class="it"><img src="img/plata-gasto-del-ano-otra-vez.jpg" alt="Marchamo" loading="lazy"><figcaption><b>Marchamo</b><span class="d">Gasto del año pagado › Ya lo pagué</span><span>Sí o no.</span></figcaption></figure><figure class="it"><img src="img/pro-un-gasto.jpg" alt="Súper" loading="lazy"><figcaption><b>Súper</b><span class="d">PRO › un gasto anotado</span><span>Un gasto: le cambiás el grupo o lo quitás.</span></figcaption></figure></div><h3>Leer y seguir <span class="cnt">11</span></h3><p class="d">Se lee de un vistazo.</p><div class="inv"><figure class="it"><img src="img/plata-por-dia.jpg" alt="Por día" loading="lazy"><figcaption><b>Por día</b><span class="d">Tu plata › Por día</span><span>Una cuenta corta.</span></figcaption></figure><figure class="it"><img src="img/pro-por-quincena.jpg" alt="Por quincena" loading="lazy"><figcaption><b>Por quincena</b><span class="d">Tu plata (PRO) › Por quincena</span><span>Siete filas fijas.</span></figcaption></figure><figure class="it"><img src="img/plata-que-podes-mover.jpg" alt="Qué podés mover" loading="lazy"><figcaption><b>Qué podés mover</b><span class="d">Tu plata › con «No alcanza»</span><span>Tres filas.</span></figcaption></figure><figure class="it"><img src="img/plata-siguiente-paso-ahorro.jpg" alt="Siguiente paso: tres meses" loading="lazy"><figcaption><b>Siguiente paso: tres meses</b><span class="d">Tu plata › Ahorro › Siguiente paso</span><span>Un dato y una meta.</span></figcaption></figure><figure class="it"><img src="img/progreso-camino.jpg" alt="Cuánto del camino llevás" loading="lazy"><figcaption><b>Cuánto del camino llevás</b><span class="d">Progreso › Cuánto del camino llevás</span><span>Un número.</span></figcaption></figure><figure class="it"><img src="img/hoy-instalar.jpg" alt="Ponela en tu inicio" loading="lazy"><figcaption><b>Ponela en tu inicio</b><span class="d">Hoy › tarjeta de instalar</span><span>Pasos para instalar.</span></figcaption></figure><figure class="it"><img src="img/deudas-por-que-este-orden.jpg" alt="¿Cuál me conviene?" loading="lazy"><figcaption><b>¿Cuál me conviene?</b><span class="d">Deudas › ¿Qué es cada camino?</span><span>Explica bola de nieve y avalancha.</span></figcaption></figure><figure class="it"><img src="img/plata-gasto-del-ano.jpg" alt="Marchamo" loading="lazy"><figcaption><b>Marchamo</b><span class="d">Tu plata › Gastos del año › uno</span><span>Un gasto del año.</span></figcaption></figure><figure class="it"><img src="img/plata-lo-que-te-llega.jpg" alt="Lo que te llega al mes" loading="lazy"><figcaption><b>Lo que te llega al mes</b><span class="d">Tu plata o Ajustes › Lo que te llega</span><span>Lo que te llega, para leer; «Cambiar» abre la pantalla.</span></figcaption></figure><figure class="it"><img src="img/progreso-un-sticker.jpg" alt="Tu plan armado" loading="lazy"><figcaption><b>Tu plan armado</b><span class="d">Progreso › un sticker</span><span>Un sticker.</span></figcaption></figure><figure class="it"><img src="img/progreso-un-sticker-pendiente.jpg" alt="Un mes al día" loading="lazy"><figcaption><b>Un mes al día</b><span class="d">Progreso › un sticker</span><span>Un sticker que falta.</span></figcaption></figure></div>
+</section>
+
+<section>
+  <h2>Qué te pido</h2>
+  <p>Si estás de acuerdo con todas, contestá «sí». Si alguna está en el lado equivocado, decime cuál y para dónde va. Con tu sí, se lo paso a App para que lo construya con el camino B.</p>
+</section>
+
+<section>
+  <h2>Cómo llegué aquí</h2>
+  <ul class="p">
+    <li>Tomé tu regla y la separé en tres preguntas: ¿la lista crece?, ¿se configuran varias cosas con calma?, ¿hay varias funciones adentro? Si alguna es sí, va a pantalla. Si no, va a hoja.</li>
+    <li>El teclado de 378 px sale de tu captura y no está medido en vivo. Las fotos son de Chromium a 440, sin teclado. Nada está probado en el iPhone.</li>
+    <li>Esto no cambia el costo de B (6–7 días): cambian de lado 8 versiones y el total de pantallas sigue en 20.</li>
+    <li>Usé la guía de diseño de interacción: las tareas rápidas van en algo liviano que se cierra solo, y los lugares a los que se vuelve van en pantalla. Esa guía viene sobre todo de Apple y de autores de EE. UU.</li>
+  </ul>
+</section>
+</main>
