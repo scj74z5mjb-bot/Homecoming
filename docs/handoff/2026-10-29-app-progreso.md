@@ -4,7 +4,7 @@ Lo que encontré hoy y le sirve al rediseño de pantallas completas (Diseño) y 
 
 ## Total sobre el teclado («Cuánto va a cada grupo», `shBgSplit`)
 - El total «Lo básico al mes» (`#bgSum`) **ya se actualiza con cada tecla** (listener de `input`). El problema es solo que el teclado de iOS y su barra ˄ ˅ ✓ lo tapan: miden unos 378 de los 956 puntos (captura de Wil, 15:20Z).
-- Fotos A (pegado encima del teclado) y B (fijo arriba): `/mnt/project-files/app/teclado-29oct/`. Guiones: `docs/investigacion/2026-10-29/teclado/`. Recomendé A. La tarjeta sigue abierta. **Vale también en pantalla completa:** el teclado tapa igual el final de la pantalla.
+- Fotos A (pegado encima del teclado) y B (fijo arriba): `/mnt/project-files/app/teclado-29oct/`. Guiones: `docs/investigacion/2026-10-29/teclado/`. **Wilmer eligió A en la tarjeta (15:48:00Z, «A · Encima del teclado»).** Se construye con la pantalla completa de Diseño, con el spec primero. **Vale también en pantalla completa:** el teclado tapa igual el final de la pantalla.
 - Las dos necesitan `visualViewport`, porque iOS no achica la ventana con el teclado y corre la pantalla. Hay que comprobarlo en el iPhone.
 - «Hoy tenés {amount} de lo básico» (`bg_now`) es lo guardado. Recomendé que no se mueva.
 
