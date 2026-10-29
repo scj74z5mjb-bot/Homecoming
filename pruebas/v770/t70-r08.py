@@ -1,3 +1,5 @@
+"""RETIRADA (spec 6u.3, v7.80): Las cajitas «Esta semana» (N4, R8) y «Sin grupo» salieron del PRO; los gastos del período se ven por grupo (6u.4 pantallas 2 y 2b). Este caso ya no se corre (no está en NOMBRES de v770test.py) y ya no podría: lo que lee del modelo y de la app (pro_ref.semana y proWeek) no existe. Se deja el archivo como estaba para ver qué probaba.
+"""
 """t70-r08 · spec 6q.2 R8 y 6q.3 N4 (PF2b A, T21 A; cajitas 9 A): «Esta semana» = W (todos los gastos del lunes a hoy) y n (los Sin grupo).
 
 Casos fijos: martes 20 oct con lunes, martes y el domingo de antes; hoy lunes; hoy domingo; cruzando el día de pago (no corta); cruzando el fin
