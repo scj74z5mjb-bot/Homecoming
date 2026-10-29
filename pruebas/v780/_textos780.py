@@ -22,6 +22,9 @@ NUEVOS_ES = {
     'bg_now': 'Hoy tenés {amount} de lo básico.',
     'bg_start': 'Repartí lo básico en grupos',
     'bg_more_row': 'Otros y lo que te pasaste',
+    'bg_over_row': 'Lo que te pasaste',   # 6u.5 (3B, 29 oct)
+    'bg_de': 'de {amount}',
+    'bg_all_one': 'Ver el gasto',   # con un solo gasto
     'g_casa': 'Casa',
     'g_familia': 'Familia y salud',
     'c_dorado': 'Dorado',
@@ -51,6 +54,9 @@ NUEVOS_EN = {
     'bg_now': 'Right now your basics are {amount}.',
     'bg_start': 'Split your basics into groups',
     'bg_more_row': 'Other and what you went over',
+    'bg_over_row': 'What you went over',
+    'bg_de': 'of {amount}',
+    'bg_all_one': 'See the expense',
     'g_casa': 'Home',
     'g_familia': 'Family and health',
     'c_dorado': 'Gold',

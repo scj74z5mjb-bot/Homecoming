@@ -38,7 +38,7 @@ async def b0_ok(pg, R, k, D, que, ess_esperada, hay_gastos=True):
     R[f'ok_{k}_{que}_lo_basico_es_{ess_esperada}'] = est['essentials'] == ess_esperada and m['ess'] == ess_esperada
     bs = await pg.evaluate("()=>bgState()")
     R[f'ok_{k}_{que}_bgState_ok_falso_y_G_cero'] = bs['ok'] is False and bs['G'] == 0
-    R[f'ok_{k}_{que}_tarjeta_dice_solo_repartir'] = bool(rd['card']) and not rd['card']['cajas'] and norm(rd['card']['texto']).replace('›', '').strip().casefold() == tx(D, 'es', 'bg_start').casefold()
+    R[f'ok_{k}_{que}_tarjeta_dice_solo_repartir'] = bool(rd['card']) and not rd['card']['cajas'] and norm(rd['card']['texto']).replace('›', '').strip().casefold() == (tx(D, 'es', 'bg_title') + ' ' + tx(D, 'es', 'bg_start')).casefold()
     R[f'ok_{k}_{que}_no_resta_nada'] = rd['queda'] and rd['queda']['big'] == din(abs(m['free'])) and rd['otros'] is None and (rd['mes'] or {}).get('bgMore') is None
     return m, rd, est
 
@@ -76,7 +76,7 @@ async def caso(nueva):
     R['ok_ajustes_hoja_del_PRO_con_activar'] = await tocar(pg, T('pf_on'), exacto=True)
     h = await hoja_dividir(pg, R, 'ajustes', D, 750000)
     if h:
-        R['ok_ajustes_hoja_con_los_montos_guardados'] = [c['valor'].replace(',', '') for c in h['campos']] == [str(SUMA_ANTES[i]) for i in IDS]
+        R['ok_ajustes_hoja_con_los_montos_guardados'] = [c['valor'].replace(',', '') for c in h['campos'] if c['amt']] == [str(SUMA_ANTES[i]) for i in IDS]
         await afuera(pg)
     await b0_ok(pg, R, 'ajustes', D, 'despues_de_cerrar', 750000)
 
@@ -104,7 +104,7 @@ async def caso(nueva):
     R['ok_cerrar_hoja_abierta'] = bool(h.get('abierta'))
     R['info_cerrar_sale_hoy_tenes'] = hay(T('bg_now', amount='₡800,000'), h['texto'])   # el spec (línea 3629) la pide en B0; con grupos buenos no dice nada
     if h.get('abierta'):
-        await escribir(pg, 0, '123456')
+        await escribir(pg, [c['amt'] for c in h['campos']].index(True), '123456')
         h2 = await hoja(pg)
         R['ok_cerrar_la_suma_se_mueve_mientras_escribis'] = 'Lo básico al mes' in h2['texto'] and din(123456 + 500000) in h2['texto']
         await afuera(pg)
@@ -122,7 +122,7 @@ async def caso(nueva):
     h = await hoja_dividir(pg, R, 'activar', D, 800000)
     R['ok_activar_se_abre_la_hoja_sola'] = bool(h)
     if h:
-        R['ok_activar_montos_en_blanco'] = all(c['valor'] in ('', '0') for c in h['campos']) and len(h['campos']) == 5
+        R['ok_activar_montos_en_blanco'] = all(c['valor'] in ('', '0') for c in h['campos'] if c['amt']) and len([c for c in h['campos'] if c['amt']]) == 5
         await afuera(pg)
     await b0_ok(pg, R, 'activar', D, 'cerrando_sin_guardar', 800000)
 
@@ -155,7 +155,7 @@ async def caso(nueva):
     await tocar(pg, T('bg_start'), exacto=False, dentro='#bgCard') or await tocar(pg, T('bg_start'), exacto=False, dentro='body')
     h = await hoja_dividir(pg, R, 'archivo_distinto', D, 800000)
     if h:
-        R['ok_archivo_distinto_hoja_con_los_montos_guardados'] = [c['valor'].replace(',', '') for c in h['campos']] == [str(parcial[i]) for i in IDS]
+        R['ok_archivo_distinto_hoja_con_los_montos_guardados'] = [c['valor'].replace(',', '') for c in h['campos'] if c['amt']] == [str(parcial[i]) for i in IDS]
         await afuera(pg)
 
     # ---- subida: lo que guardó la v7.70 con el PRO prendido (gastos con com / pas / rec / gus / ''; sin grupos)
@@ -192,6 +192,48 @@ async def caso(nueva):
     res = await pg.evaluate("""()=>{const p=shared();p.essentials=800000;applyShared(p);save(true);render(true);return 'ok'}""")
     d2 = await pg.evaluate("()=>bgState()")
     R['ok_respaldo_con_lo_basico_igual_sigue_la_tarjeta'] = d2['ok'] is True and d2['G'] == pre['G']
+
+    # ---- 80-Q6 (6u.5b, línea «80-Q6»; 6u.3 «Se quedan»): en B0 la tarjeta trae su título y la puerta, y «Pegar lo del banco» va debajo;
+    # lo pegado se guarda y no resta nada hasta que haya grupos (B1d). El texto pegado sigue la regla R2 de 6q (marca ₡, número, « en » comercio).
+    PEGAR = T('pf_paste')
+    abajo_js = """(t)=>{const N=s=>String(s||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim();const vis=e=>{const r=e.getBoundingClientRect(),q=getComputedStyle(e);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'};
+      const c=document.getElementById('bgCard');if(!c)return {card:false};const rc=c.getBoundingClientRect();
+      const bs=[...document.querySelectorAll('#view button,#view [role=button],#view [data-action]')].filter(b=>vis(b)&&N(b.textContent).includes(t));
+      const b=bs.filter(x=>!bs.some(o=>o!==x&&x.contains(o)))[0];if(!b)return {card:true,boton:false};
+      const rb=b.getBoundingClientRect(),o=document.getElementById('bgOther'),ro=o&&vis(o)?o.getBoundingClientRect():null;
+      return {card:true,boton:true,debajo_de_la_tarjeta:rb.top>=rc.bottom-1,debajo_de_otros:!ro||rb.top>=ro.bottom-1,dentro_de_la_tarjeta:c.contains(b),r:[rb.left,rb.top,rb.right,rb.bottom],rc:[rc.left,rc.top,rc.right,rc.bottom]}}"""
+    eq6 = base_apagado() | {'pro': {**base_apagado()['pro'], 'on': True}, 'essentials': 750000}       # Σ grupos 800,000 ≠ 750,000: B0
+    await aplicar_estado(pg, eq6, RELOJ)
+    ab = await pg.evaluate(abajo_js, PEGAR)
+    R['ok_Q6_B0_la_tarjeta_tiene_titulo_y_puerta_sin_cajitas'] = bool(ab.get('card')) and (await pg.evaluate("()=>{const c=document.getElementById('bgCard');return c?c.querySelectorAll('[data-g]').length:-1}")) == 0
+    R['ok_Q6_B0_Pegar_lo_del_banco_esta_debajo_de_la_tarjeta'] = bool(ab.get('boton')) and ab.get('debajo_de_la_tarjeta') is True and ab.get('dentro_de_la_tarjeta') is False
+    if not ab.get('boton'):
+        R['info_Q6_B0_pegar_no_esta'] = ab
+    G0 = await pg.evaluate("()=>bgState()")
+    n0 = len(((await estado_s(pg))['pro'] or {}).get('g') or [])
+    ab_ok = False
+    if ab.get('boton'):
+        await tocar(pg, PEGAR, exacto=False, dentro='#view', espera=700)
+        hp = await hoja(pg)
+        # el teléfono de la prueba no deja leer lo copiado: se abre la hoja con el cuadro (70-Q9)
+        R['ok_Q6_B0_Pegar_abre_su_hoja_con_un_cuadro'] = bool(hp.get('abierta')) and len(hp.get('campos', [])) >= 1
+        if hp.get('abierta') and hp.get('campos'):
+            await escribir(pg, 0, 'Compra por ₡15,000 en FERRETERIA UNICA')
+            ab_ok = await tocar(pg, T('pp_add'), exacto=True, espera=700)
+    R['ok_Q6_B0_Pegar_anota'] = ab_ok
+    st6 = await estado_s(pg)
+    g6 = (st6['pro'] or {}).get('g') or []
+    nuevo = [x for x in g6 if x.get('a') == 15000 and 'FERRETERIA' in str(x.get('m', '')).upper()]
+    R['ok_Q6_B0_lo_pegado_se_guarda'] = len(g6) == n0 + 1 and len(nuevo) == 1
+    R['ok_Q6_B0_lo_pegado_no_resta_nada_G_sigue_en_0'] = (await pg.evaluate("()=>bgState()"))['G'] == 0 and G0['G'] == 0
+    dif, m, rd, est = await revisar_actual(pg, RELOJ, D, etiqueta='[B0 después de pegar] ')
+    R['ok_Q6_B0_despues_de_pegar_la_pantalla_es_B0_y_cuadra_con_el_modelo'] = m['b0'] and m['G'] == 0 and not dif.d
+    for asp, lst in dif.d.items():
+        R[f'info_Q6_B0_{asp}'] = lst[:3]
+    # con cajitas (no B0) el botón también va debajo de la tarjeta (6u.3, «Se quedan»)
+    await aplicar_estado(pg, base_apagado() | {'pro': {**base_apagado()['pro'], 'on': True}}, RELOJ)
+    ab2 = await pg.evaluate(abajo_js, PEGAR)
+    R['ok_Q6_con_cajitas_Pegar_lo_del_banco_debajo_de_la_tarjeta_y_de_Otros'] = bool(ab2.get('boton')) and ab2.get('debajo_de_la_tarjeta') is True and ab2.get('debajo_de_otros') is True
     R['errores'] = errs
     await ctx.close()
     return R

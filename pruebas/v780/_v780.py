@@ -350,6 +350,7 @@ const barras=root=>{const o=[];for(const e of $$('*',root)){if(!vis(e))continue;
   const f=k[0],fr=f.getBoundingClientRect();let ratio=null;const w=f.style.width;if(/%$/.test(w))ratio=parseFloat(w)/100;else if(r.width>0)ratio=Math.min(1,fr.width/r.width);
   o.push({ratio,color:getComputedStyle(f).backgroundColor,track:getComputedStyle(e).backgroundColor,h:r.height,r:R(e),via:'hijo'});}
   return o.filter((b,i,a)=>!a.some((c,j)=>j!==i&&c.r[0]<=b.r[0]+.5&&c.r[1]<=b.r[1]+.5&&c.r[2]>=b.r[2]-.5&&c.r[3]>=b.r[3]-.5&&(c.r[2]-c.r[0])>(b.r[2]-b.r[0])+.5&&(c.r[3]-c.r[1])<=(b.r[3]-b.r[1])+.5))};
+const barrasC=(root,sel)=>$$(sel,root).filter(vis).map(b=>{const i=b.querySelector(':scope > i'),rb=b.getBoundingClientRect(),ri=i?i.getBoundingClientRect():null;const qi=i?getComputedStyle(i):null,img=qi?qi.backgroundImage:'none',mm=img&&img!=='none'?img.match(/rgba?\([^)]*\)/):null;return {ratio:i&&rb.width>0?Math.min(1,ri.width/rb.width):null,color:qi?(mm?mm[0]:qi.backgroundColor):null,rayada:!!(img&&img!=='none'&&/gradient/.test(img)),img:img||'none',bb:[getComputedStyle(b).borderTopWidth,getComputedStyle(b).borderTopColor,getComputedStyle(b).borderTopStyle],bi:qi?[qi.borderTopWidth,qi.borderTopColor,qi.borderTopStyle]:null,sb:getComputedStyle(b).boxShadow,si:qi?qi.boxShadow:'',ob:[getComputedStyle(b).outlineWidth,getComputedStyle(b).outlineColor,getComputedStyle(b).outlineStyle],oi:qi?[qi.outlineWidth,qi.outlineColor,qi.outlineStyle]:null,h:rb.height,r:R(b),via:'contrato'}});
 // fuera: elementos de la caja cuyo rectángulo se sale de ella, o con texto cortado (scrollWidth mayor que el ancho)
 const fuera=root=>{const rr=root.getBoundingClientRect(),o=[];for(const e of $$('*',root)){if(!vis(e))continue;const r=e.getBoundingClientRect();
   if(r.left<rr.left-.5||r.right>rr.right+.5||r.top<rr.top-.5||r.bottom>rr.bottom+.5)o.push('sale:'+e.tagName+'.'+(e.className||'')+':'+N(e.textContent).slice(0,24));
@@ -371,13 +372,13 @@ out.dias=document.getElementById('mnDays')?N(document.getElementById('mnDays').t
 // la tarjeta
 const bc=document.getElementById('bgCard');
 if(bc){const cs=$$('[data-g]',bc);
-  const cajas=cs.map(c=>{const bs=barras(c),b=[...c.querySelectorAll('*')].filter(e=>vis(e)&&+getComputedStyle(e).fontWeight>=600&&N(e.textContent)!=='').map(e=>N(e.textContent));
+  const cajas=cs.map(c=>{const bs=barrasC(c,'.bg-b'),b=[...c.querySelectorAll('*')].filter(e=>vis(e)&&+getComputedStyle(e).fontWeight>=600&&N(e.textContent)!=='').map(e=>N(e.textContent));
     const fondos=[...new Set([getComputedStyle(c).backgroundColor,...$$('*',c).map(e=>getComputedStyle(e).backgroundColor)])];
     const puntos=$$('*',c).filter(e=>{const r=e.getBoundingClientRect(),q=getComputedStyle(e);return r.width>=5&&r.width<=24&&Math.abs(r.width-r.height)<1.5&&parseFloat(q.borderTopLeftRadius)>=r.width/2-1&&N(e.textContent)===''&&q.backgroundColor!=='rgba(0, 0, 0, 0)'}).map(e=>getComputedStyle(e).backgroundColor);
     return {g:c.getAttribute('data-g'),texto:N(c.innerText),html_b:c.querySelectorAll('b,i,img,script,svg image').length,r:R(c),barras:bs,negritas:b,fondos,puntos,fuera:fuera(c),tag:c.tagName,
       escapado:c.innerHTML.indexOf('<img')<0&&c.innerHTML.indexOf('<script')<0}});
   const dentro=e=>cs.some(c=>c.contains(e))||(document.getElementById('bgOther')&&document.getElementById('bgOther').contains(e));
-  const bg=barras(bc).filter(b=>!cajas.some(c=>c.barras.some(x=>x.r.join()===b.r.join())));
+  const bg=barrasC(bc,'.bg-big');
   const grande=bc.querySelector('.big');
   out.card={texto:N(bc.innerText),big:grande?N(grande.textContent):null,bigNeg:grande?getComputedStyle(grande).color:null,cajas,barras_grande:bg,r:R(bc),
     sexta:$$('*',bc).filter(e=>!dentro(e)&&N(e.innerText||'')!==''&&/\S/.test(e.innerText||'')).length,fuera:fuera(bc),botones:$$('button,[role=button],[data-action]',bc).map(b=>({texto:N(b.textContent),g:b.getAttribute('data-g'),a:b.getAttribute('data-action'),r:R(b)}))};
@@ -509,7 +510,10 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
         dif.verifica('tumes', mes['barras'] == 0, lambda: f"{e}Tu mes dibuja {mes['barras']} barras (salen con 1A)")
         dif.verifica('tumes', not mes['tline'] and not mes['gastaste'], f'{e}Tu mes dice «Gastaste…» (70-Q1: sale)')
         tot = mes['tot']
-        dif.verifica('tumes', tot is not None and tot['monto'] == din(abs(q), cur), lambda: f"{e}total de Tu mes {tot and tot['monto']!r} ≠ {din(abs(q), cur)}")
+        esp_tot = din(-q, cur) if m['free'] < 0 else sg(q, cur)
+        dif.verifica('tumes', tot is not None and tot['monto'] == esp_tot, lambda: f"{e}total de Tu mes {tot and tot['monto']!r} ≠ {esp_tot} (80-Q1)")
+        if m['free'] >= 0:
+            dif.verifica('tumes', tot and tot['nombre'] == T('mn_left_eb'), lambda: f"{e}rótulo del total {tot and tot['nombre']!r} con free {m['free']} (80-Q1)")
         # la fila #bgMore: solo con G > 0
         if m['G'] > 0:
             bm = mes['bgMore']
@@ -517,7 +521,11 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
             if bm:
                 bmm = bm['monto'] or (tokens(bm['texto'])[-1] if tokens(bm['texto']) else '')
                 dif.verifica('tumes', bmm == sg(-m['G'], cur), lambda: f"{e}#bgMore monto {bmm!r} ≠ {sg(-m['G'], cur)}")
-                dif.verifica('tumes', hay(T('bg_more_row'), bm['texto']), lambda: f"{e}#bgMore no dice «{T('bg_more_row')}»: {bm['texto']!r}")
+                exceso = m['G'] - m['O']
+                clave = 'bg_more_row' if (m['O'] > 0 and exceso > 0) else ('bg_other' if m['O'] > 0 else 'bg_over_row')
+                nombre_fila = re.split(MENOS + r'?[₡$]', norm(bm['texto']))[0].strip()
+                dif.verifica('tumes', T(clave) is not None and nombre_fila == T(clave),
+                             lambda clave=clave, nombre_fila=nombre_fila: f"{e}#bgMore se llama {nombre_fila!r} y no «{T(clave)}» (3B: O {m['O']}, exceso {m['G'] - m['O']})")
                 dif.verifica('tumes', bm['antes_del_total'], f'{e}#bgMore no está justo encima del total')
         else:
             dif.verifica('tumes', mes['bgMore'] is None, lambda: f"{e}#bgMore sale con G = 0")
@@ -548,7 +556,7 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
         else:
             dif.verifica('tarjeta', not card['cajas'], f'{e}B0 con cajitas')
             dif.verifica('tarjeta', card['big'] is None, f'{e}B0 con número grande')
-            dif.verifica('tarjeta', norm(card['texto']).replace('›', '').strip().casefold() == T('bg_start').casefold(), lambda: f"{e}B0 dice {card['texto']!r}")
+            dif.verifica('tarjeta', norm(card['texto']).replace('›', '').strip().casefold() == (T('bg_title') + ' ' + T('bg_start')).casefold(), lambda: f"{e}B0 dice {card['texto']!r} (80-Q6)")
             dif.verifica('tarjeta', rd['otros'] is None, f'{e}B0 con fila de Otros')
     else:
         if card is None:
@@ -578,7 +586,14 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
                 dif.verifica('cajitas', c['escapado'], f'{e}{i}: el nombre entró como HTML')
                 if a > 0:
                     dif.verifica('cajitas', bool(tk) and tk[0] == sg(r, cur), lambda c=c, tk=tk, r=r: f"{e}{c['g']}: primer monto {tk[:1]} ≠ {sg(r, cur)} en {c['texto']!r}")
-                    dif.verifica('cajitas', din(a, cur) in tk, lambda c=c, a=a: f"{e}{c['g']}: falta «de {din(a, cur)}» en {c['texto']!r}")
+                    if r < 0:
+                        dif.verifica('cajitas', din(a, cur) not in tk, lambda c=c, a=a: f"{e}{c['g']}: dice «de {din(a, cur)}» con r < 0 (80-Q8) en {c['texto']!r}")
+                    else:
+                        dif.verifica('cajitas', din(a, cur) in tk, lambda c=c, a=a: f"{e}{c['g']}: falta «de {din(a, cur)}» en {c['texto']!r}")
+                        if T('bg_de') is not None:
+                            dif.verifica('cajitas', hay(T('bg_de', amount=din(a, cur)), c['texto']), lambda c=c, a=a: f"{e}{c['g']}: no dice «{T('bg_de', amount=din(a, cur))}» (bg_de) en {c['texto']!r}")
+                        else:
+                            dif.mal('cajitas', f'{e}el diccionario no trae bg_de (6u.5)')
                     if r < 0:
                         dif.verifica('cajitas', hay(T('bg_over'), c['texto']), f"{e}{i}: r={r} y no dice «{T('bg_over')}»")
                         dif.verifica('cajitas', any(T('bg_over') == norm(x) for x in c['negritas']) or any(T('bg_over') in norm(x) for x in c['negritas']),
@@ -608,6 +623,20 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
                             dif.verifica('barras', b.get('color') == _rgb_de_hex(COLOR_HEX[col][1 if rd['oscuro'] else 0]), lambda b=b, col=col: f"{e}{i}: color de la barrita {b.get('color')} ≠ {col}")
                         if r < 0 or (a == 0 and s > 0):
                             dif.verifica('barras', b['ratio'] is not None and b['ratio'] >= 0.987, lambda b=b: f"{e}{i}: te pasaste y la barrita no está llena ({b['ratio']})")
+                        dif.verifica('barras', b.get('rayada') == (r < 0 or (a == 0 and s > 0)), lambda b=b, r=r, a=a, s=s: f"{e}{i}: rayada {b.get('rayada')} con r={r} a={a} s={s} (2B)")
+                        if b.get('rayada') and (r < 0 or (a == 0 and s > 0)):
+                            # D5 / 2B: rayas a 135°, 6 px de color y 4 px de fondo (período 10 px), borde de 1,5 px en el color del grupo, sin rojo.
+                            # El spec no dice en qué elemento va el borde (.bg-b o su relleno): se acepta cualquiera de los dos.
+                            img = b.get('img') or ''
+                            dif.verifica('barras', 'repeating-linear-gradient' in img and '135deg' in img, lambda b=b: f"{e}{i}: las rayas no son un repeating-linear-gradient a 135deg: {b.get('img')!r} (D5, 2B)")
+                            dif.verifica('barras', '6px' in img and '10px' in img, lambda b=b: f"{e}{i}: las rayas no son de 6 px de color + 4 px de fondo (cortes en 6px y 10px): {b.get('img')!r} (D5, 2B)")
+                            if col:
+                                rgbc = _rgb_de_hex(COLOR_HEX[col][1 if rd['oscuro'] else 0])
+                                # «borde fino de 1,5 px en el mismo color»: se acepta un border, un outline o una sombra sin desenfoque de 1,5 px
+                                # (el spec no dice con qué CSS se dibuja) puesta en .bg-b o en su relleno
+                                bordes = [x for x in (b.get('bb'), b.get('bi'), b.get('ob'), b.get('oi')) if x and x[2] != 'none' and x[0] == '1.5px' and x[1] == rgbc]
+                                sombras = [x for x in (b.get('sb'), b.get('si')) if x and x != 'none' and rgbc in x and '1.5px' in x]
+                                dif.verifica('barras', bool(bordes or sombras), lambda b=b, rgbc=rgbc: f"{e}{i}: ni .bg-b ni su relleno llevan un borde de 1.5px en {rgbc}: border {b.get('bb')} / {b.get('bi')}, sombra {b.get('sb')!r} / {b.get('si')!r} (D5, 2B)")
             # la barra grande
             if con_barras:
                 bg = card['barras_grande']

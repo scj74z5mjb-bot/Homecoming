@@ -1,6 +1,6 @@
 """c12-textos · 6u.3 y 6u.5 (regla 7): los textos nuevos, los que cambian y los que salen, en español y en inglés.
 
-  nuevos      las 27 claves de 6u.5 (bg_*, g_casa, g_familia, c_*) están en I18N.es y en I18N.en con EXACTAMENTE el texto de la tabla del spec
+  nuevos      las 30 claves de 6u.5 (bg_*, incluidas bg_over_row, bg_de y bg_all_one de 29 oct; g_casa, g_familia, c_*) están en I18N.es y en I18N.en con EXACTAMENTE el texto de la tabla del spec
   cambian     pp_off_1, pp_ct_mn1_b y pf_a_hint dicen lo nuevo de 6u.3, en los dos idiomas
   existen     «Ya existen y se usan igual»: f_ess, pf_g_com, pf_g_pas, pf_g_gus siguen con su texto en español; Listo y Guardar existen
   salen       pp_s2a_n y pf_g_rec ya no están en ninguno de los dos idiomas; ningún texto del diccionario es «Sin grupo», «Esta semana» ni «Por semana»
@@ -15,7 +15,7 @@ import os, sys, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v780 import *  # noqa: E402,F401,F403
 from _rev780 import aplicar_estado  # noqa: E402
-from _ui780 import hoja, cerrar_todo  # noqa: E402
+from _ui780 import hoja, cerrar_todo, tocar_caja  # noqa: E402
 import _textos780 as TT  # noqa: E402
 
 MARCADOR = re.compile(r'\{[a-zA-Z_]+\}')
@@ -127,6 +127,32 @@ async def caso(nueva):
         nombres = {'es': ['Casa', 'Comida', 'Pasajes o gasolina', 'Familia y salud', 'Gustitos'], 'en': [D['en'].get(NOMBRE_CLAVE[i], NOMBRE_CLAVE[i]) for i in IDS]}[lang]
         cajas = await pg.evaluate("()=>[...document.querySelectorAll('#bgCard [data-g]')].map(c=>c.innerText)")
         R[f'ok_nombres_{lang}_de_fabrica_en_la_tarjeta'] = len(cajas) == 5 and all(hay(n, c) for n, c in zip(nombres, cajas))
+        try:
+            # 6u.5 `bg_de` «de {amount}» / «of {amount}» en la cajita (con r ≥ 0 y monto)
+            TL = TT.NUEVOS_ES if lang == 'es' else TT.NUEVOS_EN
+            bs = await pg.evaluate("()=>bgState()")
+            sin_pasar = [(x['id'], x['a']) for x in bs['grp'] if x['a'] > 0 and x['r'] >= 0]
+            cj = await pg.evaluate("()=>Object.fromEntries([...document.querySelectorAll('#bgCard [data-g]')].map(c=>[c.getAttribute('data-g'),c.innerText]))")
+            R[f'ok_bg_de_{lang}_la_cajita_dice_de_el_monto'] = bool(sin_pasar) and all(hay(TL['bg_de'].replace('{amount}', din(a)), cj.get(i, '')) for i, a in sin_pasar)
+            # 6u.5 `bg_all_one` con un solo gasto; `bg_all` con varios
+            await tocar_caja(pg, 'comida')
+            hh = await hoja(pg)
+            R[f'ok_bg_all_one_{lang}_con_un_gasto_dice_{TL["bg_all_one"].replace(" ", "_")}'] = any(hay(TL['bg_all_one'], b['texto']) for b in hh.get('botones', []))
+            await cerrar_todo(pg)
+            # 6u.2 B7 (3B): el nombre de la fila #bgMore según lo que trae, en el idioma de la app
+            for nom_, gs_, clave_ in (
+                    ('solo_otros', gastos_de({'casa': 50000}, '2026-10-26') + [gasto(81, '2026-10-27', 25000, OTROS, 'cafe')], 'bg_other'),
+                    ('solo_pasado', gastos_de({'casa': 850000}, '2026-10-26'), 'bg_over_row'),
+                    ('ambos', gastos_de({'casa': 850000}, '2026-10-26') + [gasto(82, '2026-10-27', 25000, OTROS, 'cafe')], 'bg_more_row')):
+                e3 = est_base(grp=grp_de(MAQUETA_A), gastos=gs_); e3['lang'] = lang
+                await aplicar_estado(pg, e3, RELOJ)
+                nombre_fila = await pg.evaluate("""()=>{const b=document.getElementById('bgMore');if(!b)return null;const t=(b.innerText||'').replace(/\\s+/g,' ').trim();return t.split(/[−-]?[₡$]/)[0].trim()}""")
+                R[f'ok_3B_{lang}_{nom_}_la_fila_se_llama_{TL[clave_].replace(" ", "_")}'] = nombre_fila == TL[clave_]
+                if nombre_fila != TL[clave_]:
+                    R[f'info_3B_{lang}_{nom_}'] = nombre_fila
+        except Exception as ex:                      # noqa: BLE001  (con la v7.70.4 no hay bgState ni tarjeta: falla clara, no una excepción)
+            R[f'ok_bg_nuevos_{lang}_se_pudieron_medir'] = False
+            R[f'info_bg_nuevos_{lang}_error'] = str(ex)[:160]
     R['info_pantallas_y_hojas_revisadas'] = vistas
     R['ok_pantalla_nada_de_undefined_NaN_o_marcadores'] = not malas
     if malas:

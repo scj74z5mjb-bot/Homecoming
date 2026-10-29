@@ -10,12 +10,17 @@
   sin_monto     a_i = 0: «sin monto»; con gastos, «−{s_i}» y la barrita llena; sin gastos, solo «sin monto»
 Con la v7.70.4 falla: «bgState no existe».
 """
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v780 import *  # noqa: E402,F401,F403
 from _rev780 import revisar  # noqa: E402
 
 PAGO24 = '2026-10-24'    # el último día de pago (hoy es 28 oct, día de pago 24: período del 24 oct al 24 nov, 31 días)
+
+
+def nombre_de_fila(texto):
+    """El nombre de una fila de «Tu mes»: lo que va antes del monto (con o sin «−» pegado)."""
+    return re.split(MENOS + r'?[₡$]', norm(texto))[0].strip()
 
 
 def caja(rd, i):
@@ -65,6 +70,11 @@ async def caso(nueva):
     R['ok_tele_hoy_no_alcanza_por_50000'] = hoy_ and hoy_['num'] == T('r_h_short', amount='₡50,000')
     R['ok_tele_tu_mes_fila_de_G'] = bool(rd['mes']) and bool(rd['mes']['bgMore']) and tokens(rd['mes']['bgMore']['texto'])[-1:] == ['−₡300,000'] and rd['mes']['bgMore']['antes_del_total']
     R['ok_tele_fila_de_Otros'] = bool(rd['otros']) and tokens(rd['otros']['texto']) == ['₡300,000'] and hay(T('bg_other_row'), rd['otros']['texto'])
+    # 80-Q1 (6u.5b): con free ≥ 0 y free − G < 0 el total de «Tu mes» dice «Lo que te queda −₡50,000» (el «−» pegado); el plan no se queda corto
+    tot = rd['mes']['tot'] if rd['mes'] else None
+    R['ok_tele_80Q1_total_de_Tu_mes_dice_Lo_que_te_queda_menos_50000'] = bool(tot) and tot['nombre'] == T('mn_left_eb') and tot['monto'] == '−₡50,000'
+    # 3B (6u.2 B7, 29 oct): con solo «Otros» (nada pasado del total) la fila se llama «Otros»
+    R['ok_tele_3B_la_fila_se_llama_Otros'] = bool(rd['mes']) and bool(rd['mes']['bgMore']) and nombre_de_fila(rd['mes']['bgMore']['texto']) == T('bg_other')
     bs = await pg.evaluate("()=>bgState()")
     R['ok_tele_bgState'] = (bs['M'], bs['X'], bs['Sg'], bs['O'], bs['G']) == (800000, 279100, 520900, 300000, 300000)
 
@@ -109,10 +119,24 @@ async def caso(nueva):
     R['ok_pasado_G_100000_y_queda_150000'] = m['G'] == 100000 and rd['queda']['big'] == '₡150,000' and rd['pordia']['num'] == '₡4,800'
     R['ok_pasado_barra_llena'] = abs(rd['card']['barras_grande'][0]['ratio'] - 1.0) < 0.013 if rd['card'] and rd['card']['barras_grande'] else False
     R['ok_pasado_la_cajita_de_casa_se_pasa'] = tokens(caja(rd, 'casa')['texto'])[0] == '−₡100,000' and hay(T('bg_over'), caja(rd, 'casa')['texto'])
+    # 80-Q8: la cajita que se pasó dice «−{x}» y «te pasaste», sin «de {a_i}»
+    R['ok_pasado_80Q8_la_cajita_de_casa_sin_de_300000'] = '₡300,000' not in tokens(caja(rd, 'casa')['texto']) and not hay('de ₡300,000', caja(rd, 'casa')['texto'])
+    # 3B: sin «Otros», lo que te pasaste solo → «Lo que te pasaste» (bg_over_row); 80-Q1: free ≥ 0 y free − G < 0 → «Lo que te queda −₡…» no; aquí 250,000 − 100,000 = 150,000 ≥ 0
+    R['ok_pasado_3B_la_fila_se_llama_Lo_que_te_pasaste'] = bool(rd['mes']) and bool(rd['mes']['bgMore']) and nombre_de_fila(rd['mes']['bgMore']['texto']) == T('bg_over_row')
     e = est_base(grp=grp_de(MAQUETA_A), gastos=gastos_de(pas, '2026-10-26') + [gasto(90, '2026-10-27', 50000, OTROS)])
     m, rd = await uno('pasado_con_otros', e)
     R['ok_pasado_con_otros_G_150000_queda_100000_y_3200_por_dia'] = m['G'] == 150000 and rd['queda']['big'] == '₡100,000' and rd['pordia']['num'] == '₡3,200'
     R['ok_pasado_con_otros_tu_mes_fila_150000'] = bool(rd['mes']['bgMore']) and tokens(rd['mes']['bgMore']['texto'])[-1:] == ['−₡150,000']
+    # 3B: los dos mayores que 0 → «Otros y lo que te pasaste» (bg_more_row)
+    R['ok_pasado_con_otros_3B_la_fila_se_llama_Otros_y_lo_que_te_pasaste'] = bool(rd['mes']['bgMore']) and nombre_de_fila(rd['mes']['bgMore']['texto']) == T('bg_more_row')
+
+    # ---- 80-Q1 con free < 0: la tele de ₡300,000 con un sueldo que ya no alcanzaba (₡850,000: free = −₡50,000) → «No alcanza por {G − free}» = ₡350,000
+    e = est_base(grp=grp_de(MAQUETA_A), gastos=gastos_de(sp, '2026-10-26') + [gasto(90, '2026-10-27', 300000, OTROS, 'TELE')], salary=850000)
+    m, rd = await uno('tele_free_negativo', e)
+    tot = rd['mes']['tot'] if rd['mes'] else None
+    R['ok_tele_free_negativo_free_es_menos_50000'] = m['free'] == -50000 and m['G'] == 300000
+    R['ok_tele_free_negativo_80Q1_total_de_Tu_mes_No_alcanza_por_350000'] = bool(tot) and tot['nombre'] == T('mn_short') and tot['monto'] == '₡350,000'
+    R['ok_tele_free_negativo_el_plan_si_se_queda_corto_Que_podes_mover'] = bool(rd['mes']) and rd['mes']['mover'] is True
 
     # ---- a_i = 0
     a0 = {'casa': 0, 'comida': 400000, 'pasajes': 200000, 'familia': 100000, 'gustos': 100000}

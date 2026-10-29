@@ -12,7 +12,7 @@ HOJA_JS = r"""()=>{const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').repla
   const h=sh.querySelector('h3,h2');
   const bot=[...sh.querySelectorAll('button,[role=button],[data-action],a')].filter(vis).map(b=>({texto:N(b.textContent),aria:b.getAttribute('aria-label')||'',pressed:b.getAttribute('aria-pressed'),r:R(b),tag:b.tagName,
     borde:getComputedStyle(b).borderTopWidth,borde_color:getComputedStyle(b).borderTopColor,fondo:getComputedStyle(b).backgroundColor,clase:b.className}));
-  const cam=[...sh.querySelectorAll('input,textarea')].filter(vis).map(i=>({id:i.id,valor:i.value,r:R(i),amt:i.hasAttribute('data-amt'),modo:i.inputMode}));
+  const cam=[...sh.querySelectorAll('input,textarea')].filter(vis).map(i=>({id:i.id,valor:i.value,ph:i.placeholder||'',r:R(i),amt:i.hasAttribute('data-amt'),modo:i.inputMode}));
   return {abierta:true,titulo:h?N(h.textContent):'',texto:N(sh.innerText),botones:bot,campos:cam,r:R(sh),scroll:sh.scrollHeight,alto:sh.clientHeight,
     filas:[...sh.querySelectorAll('.row-btn')].filter(vis).map(b=>({texto:N(b.textContent),monto:N((b.querySelector('.amt')||{}).textContent),r:R(b)})),
     text:getComputedStyle(document.documentElement).getPropertyValue('--text').trim()}}"""
@@ -39,10 +39,24 @@ async def tocar(pg, texto, exacto=True, dentro='#sheet', espera=500):
 
 async def escribir(pg, i, valor, espera=150):
     """Escribe en el campo número i (de los visibles de la hoja)."""
-    ok = await pg.evaluate("""(i)=>{const sh=document.getElementById('sheet');const c=[...sh.querySelectorAll('input')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0});
+    ok = await pg.evaluate("""(i)=>{const sh=document.getElementById('sheet');const c=[...sh.querySelectorAll('input,textarea')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0});
       document.querySelectorAll('[data-v780]').forEach(e=>e.removeAttribute('data-v780'));if(!c[i])return false;c[i].setAttribute('data-v780','1');c[i].scrollIntoView({block:'center'});return true}""", i)
     if ok:
         await pg.fill('[data-v780="1"]', str(valor))
+        await pg.evaluate("()=>document.querySelectorAll('[data-v780]').forEach(e=>e.removeAttribute('data-v780'))")
+        await esperar(pg, espera)
+    return ok
+
+
+async def teclear(pg, i, texto, espera=150):
+    """Escribe en el campo número i como una persona: lo toca, borra lo que traiga y teclea tecla por tecla (pg.keyboard.type), no de un golpe."""
+    ok = await pg.evaluate("""(i)=>{const sh=document.getElementById('sheet');const c=[...sh.querySelectorAll('input,textarea')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0});
+      document.querySelectorAll('[data-v780]').forEach(e=>e.removeAttribute('data-v780'));if(!c[i])return false;c[i].setAttribute('data-v780','1');c[i].scrollIntoView({block:'center'});return true}""", i)
+    if ok:
+        await pg.click('[data-v780="1"]')
+        await pg.keyboard.press('Control+A')
+        await pg.keyboard.press('Backspace')
+        await pg.keyboard.type(str(texto))
         await pg.evaluate("()=>document.querySelectorAll('[data-v780]').forEach(e=>e.removeAttribute('data-v780'))")
         await esperar(pg, espera)
     return ok

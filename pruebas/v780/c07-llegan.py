@@ -207,7 +207,7 @@ async def caso(nueva):
     await cerrar_todo(pg)
     await tocar(pg, T('bg_edit'), exacto=False, dentro='#bgCard')
     hs = await hoja(pg)
-    R['ok_html_hoja_de_montos_texto'] = bool(hs.get('abierta')) and all(n in hs['texto'] or n in ' '.join(b['texto'] for b in hs['botones']) for n in HTML)
+    R['ok_html_hoja_de_montos_texto'] = bool(hs.get('abierta')) and all(n in hs['texto'] or n in ' '.join(b['texto'] for b in hs['botones']) or n in ' '.join(c['valor'] for c in hs['campos']) for n in HTML)
     R['ok_html_hoja_de_montos_hay_botones_de_color'] = await tocar_48(pg, 0)
     hc = await hoja(pg)
     R['info_html_color_titulo'] = hc.get('titulo')
@@ -222,9 +222,22 @@ async def caso(nueva):
     # por un archivo: lo que pase con el nombre (el spec no dice si se descarta o se limpia), no se ejecuta
     await restaurar_archivo(pg, {'pro': {'on': True, 'g': g2, 'q': {'on': False, 'a': 0}, 'grp': grp_de(SUMA, nombres=nombres)}, 'essentials': 800000})
     await pg.evaluate("()=>{tab='savings';render(true)}"); await esperar(pg, 400)
-    R['info_html_archivo_queda'] = await pg.evaluate("()=>(S.pro.grp||[]).map(x=>x.n)")
+    quedo = await pg.evaluate("()=>(S.pro.grp||[]).map(x=>[x.id,x.n,x.a,x.c])")
+    R['info_html_archivo_queda'] = quedo
     h2 = await sin_html('archivo')
     R['ok_html_archivo_no_se_ejecuta'] = h2[0] == 0 and h2[1] == 0
+    # 80-Q3 (6u.5b): un nombre con «<» o «>» de un archivo queda vacío (el de fábrica) y NO descarta los grupos enteros: ids, montos y colores entran
+    R['ok_Q3_archivo_con_signos_no_descarta_los_grupos'] = [(i, a, c) for i, _, a, c in quedo] == [(x['id'], x['a'], x['c']) for x in grp_de(SUMA, nombres=nombres)]
+    R['ok_Q3_archivo_con_signos_los_nombres_quedan_vacios'] = len(quedo) == 5 and all(n == '' for _, n, _, _ in quedo)
+    # mezcla: se limpia solo el nombre malo; el bueno, con «&», comillas o tildes, se queda (se escapa al dibujar, regla 6)
+    mezcla = {'casa': 'Mi casa', 'comida': '<b>x</b>', 'pasajes': 'Tom & Jerry', 'familia': 'a > b', 'gustos': 'Niñez "ok"'}
+    await restaurar_archivo(pg, {'pro': {'on': True, 'g': g2, 'q': {'on': False, 'a': 0}, 'grp': grp_de(SUMA, nombres=mezcla)}, 'essentials': 800000})
+    quedo = await pg.evaluate("()=>(S.pro.grp||[]).map(x=>x.n)")
+    R['ok_Q3_archivo_mezcla_se_limpia_solo_el_nombre_malo'] = quedo == ['Mi casa', '', 'Tom & Jerry', '', 'Niñez "ok"']
+    if quedo != ['Mi casa', '', 'Tom & Jerry', '', 'Niñez "ok"']:
+        R['info_Q3_mezcla_quedo'] = quedo
+    dif, m, rd, est = await revisar_actual(pg, RELOJ, D, etiqueta='[nombres limpios] ')
+    R['ok_Q3_archivo_mezcla_dibuja_la_tarjeta'] = m['ok'] and not dif.d
 
     # ---------------- ejemplo (B1c)
     nom = {'casa': 'Mi casa', 'comida': 'El súper'}
@@ -250,6 +263,18 @@ async def caso(nueva):
     dif, m, rd, est = await revisar_actual(pg, RELOJ, D, etiqueta='[ejemplo] ')
     R['ok_ejemplo_es_B0'] = m['b0'] and not dif.d
     R['ok_ejemplo_no_resta_nada'] = m['G'] == 0 and rd['queda']['big'] == din(abs(m['free']))
+    # 80-Q4 (6u.5b): lo guardado en el teléfono con todos los montos en 0 (aquí, después del ejemplo, B1c) conserva nombres y colores al abrir la app otra vez
+    ls_antes = await pg.evaluate("(k)=>localStorage.getItem(k)", KEY_POR_DEFECTO)
+    await pg.reload(); await pg.wait_for_function("()=>{const v=document.getElementById('view');return v&&v.children.length>0}"); await esperar(pg, 700)
+    ls_despues = await pg.evaluate("(k)=>localStorage.getItem(k)", KEY_POR_DEFECTO)
+    st2 = await estado_s(pg)
+    got2 = [(x['id'], x.get('n', ''), x['a'], x['c']) for x in ((st2['pro'] or {}).get('grp') or [])]
+    R['ok_Q4_guardado_en_ceros_conserva_nombres_y_colores_al_abrir_otra_vez'] = got2 == esp and ls_antes is not None and ls_despues is not None
+    if got2 != esp:
+        R['info_Q4_quedo_asi'] = got2
+    # y el mismo estado puesto como lo dejaría un teléfono (localStorage) en vez de una carga: sigue en B0 con los nombres y los colores
+    dif, m, rd, est = await revisar_actual(pg, RELOJ, D, etiqueta='[Q4 recargado] ')
+    R['ok_Q4_recargado_es_B0_y_cuadra_con_el_modelo'] = m['b0'] and not dif.d
     R['errores'] = errs
     await ctx.close()
     return R
