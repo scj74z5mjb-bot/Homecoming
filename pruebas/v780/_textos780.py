@@ -1,0 +1,84 @@
+"""_textos780.py · las tablas de textos de 6u.3 (los que cambian) y 6u.5 (los nuevos), copiadas tal cual del spec. No es una prueba.
+Lo usa c12-textos para exigir que el diccionario de la app diga EXACTAMENTE esto, y la maqueta (pruebas/v780/maqueta) para llenar su diccionario."""
+
+NUEVOS_ES = {
+    'bg_title': 'Lo básico hasta tu día de pago',
+    'bg_of': 'te quedan de {amount}',
+    'bg_over_of': 'te pasaste de {amount}',
+    'bg_hint': 'Lo que te queda en cada grupo. Tocá uno para anotar ahí.',
+    'bg_over': 'te pasaste',
+    'bg_edit': 'Cambiar montos y colores',
+    'bg_log': 'Anotar en {group}',
+    'bg_left_of': 'Te quedan {left} de {amount}',
+    'bg_last': 'Lo último',
+    'bg_all': 'Ver los {n} gastos',
+    'bg_split_t': 'Cuánto va a cada grupo',
+    'bg_split_b': 'Al mes. Tocá el color para cambiarlo.',
+    'bg_color_t': 'Color de {group}',
+    'bg_color_b': 'Se ve en su cajita y en su barrita.',
+    'bg_none': 'sin monto',
+    'bg_other': 'Otros',
+    'bg_other_row': 'Otros, hasta tu día de pago',
+    'bg_now': 'Hoy tenés {amount} de lo básico.',
+    'bg_start': 'Repartí lo básico en grupos',
+    'bg_more_row': 'Otros y lo que te pasaste',
+    'bg_over_row': 'Lo que te pasaste',   # 6u.5 (3B, 29 oct)
+    'bg_de': 'de {amount}',
+    'bg_all_one': 'Ver el gasto',   # con un solo gasto
+    'g_casa': 'Casa',
+    'g_familia': 'Familia y salud',
+    'c_dorado': 'Dorado',
+    'c_verde': 'Verde',
+    'c_celeste': 'Celeste',
+    'c_rosado': 'Rosado',
+    'c_violeta': 'Violeta',
+}
+NUEVOS_EN = {
+    'bg_title': 'Basics until payday',
+    'bg_of': 'left out of {amount}',
+    'bg_over_of': 'over your {amount}',
+    'bg_hint': 'What you have left in each group. Tap one to log there.',
+    'bg_over': 'over',
+    'bg_edit': 'Change amounts and colors',
+    'bg_log': 'Log in {group}',
+    'bg_left_of': '{left} left out of {amount}',
+    'bg_last': 'Latest',
+    'bg_all': 'See all {n} expenses',
+    'bg_split_t': 'How much goes to each group',
+    'bg_split_b': 'Per month. Tap the color to change it.',
+    'bg_color_t': '{group} color',
+    'bg_color_b': 'It shows on its box and its bar.',
+    'bg_none': 'no amount',
+    'bg_other': 'Other',
+    'bg_other_row': 'Other until payday',
+    'bg_now': 'Right now your basics are {amount}.',
+    'bg_start': 'Split your basics into groups',
+    'bg_more_row': 'Other and what you went over',
+    'bg_over_row': 'What you went over',
+    'bg_de': 'of {amount}',
+    'bg_all_one': 'See the expense',
+    'g_casa': 'Home',
+    'g_familia': 'Family and health',
+    'c_dorado': 'Gold',
+    'c_verde': 'Green',
+    'c_celeste': 'Sky blue',
+    'c_rosado': 'Pink',
+    'c_violeta': 'Violet',
+}
+CAMBIAN_ES = {
+    'pp_off_1': 'Anotá lo que gastás y mirá cuánto te queda en cada grupo.',
+    'pp_ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. Tu ahorro de emergencia está abajo.',
+    'pf_a_hint': 'Si no elegís grupo, va a «Otros».',
+}
+CAMBIAN_EN = {
+    'pp_off_1': "Log what you spend and see what's left in each group.",
+    'pp_ct_mn1_b': 'It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over. Your emergency savings are further down.',
+    'pf_a_hint': "If you don't pick a group, it goes to Other.",
+}
+# 6u.3 · «Textos que salen (se borran en ES y EN): pp_s2a_n, pf_g_rec, «Sin grupo», y los de «Por semana» y «Esta semana»». Solo dos tienen clave en el spec.
+SALEN_CLAVES = ['pp_s2a_n', 'pf_g_rec']
+# los otros se nombran por lo que dicen (ES y EN de la v7.70.4)
+SALEN_FRASES_ES = ['Sin grupo', 'Esta semana', 'Por semana']
+SALEN_FRASES_EN = ['No group', 'This week', 'Per week']
+# «Ya existen y se usan igual»: Listo, Guardar, f_ess, pf_g_com, pf_g_pas, pf_g_gus (D1 da los nombres en español)
+EXISTEN_ES = {'pf_g_com': 'Comida', 'pf_g_pas': 'Pasajes o gasolina', 'pf_g_gus': 'Gustitos', 'f_ess': 'Lo básico al mes'}

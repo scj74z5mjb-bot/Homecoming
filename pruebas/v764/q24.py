@@ -93,7 +93,7 @@ async def caso(nueva):
     sw = await pg.request.get(BASE + '/sw.js')
     swt = await sw.text()
     R['ok_control_sw_se_baja'] = sw.ok and 'homecoming-v7.' in swt
-    R['ok_cache_homecoming_v7704'] = "'homecoming-v7.70.4'" in swt   # v7.70.4 (spec 6t.8; antes v7.70.3, v7.70 y v7.66): la batería de la v7.64 sigue corriendo con la versión nueva (con las comillas, como en la v7.65.1)
+    R['ok_cache_homecoming_v780'] = "'homecoming-v7.80'" in swt   # v7.70.4 (spec 6t.8; antes v7.70.3, v7.70 y v7.66): la batería de la v7.64 sigue corriendo con la versión nueva (con las comillas, como en la v7.65.1)
     raiz = await pg.evaluate(js(RAIZ_JS))
     base = json.load(open(os.path.join(AQUI, 'raiz_v763.json'), encoding='utf-8'))['tokens']
     R['ok_control_raiz'] = len(raiz) > 20
@@ -103,7 +103,14 @@ async def caso(nueva):
     R['ok_control_aprobado_existe'] = all(p in base for p in APROBADOS)
     cambiados = {p: [v, raiz.get(p)] for p, v in base.items() if raiz.get(p) != APROBADOS.get(p, v)}
     nuevos = {p: v for p, v in raiz.items() if p not in base}
-    color = {p: v for p, v in nuevos.items() if v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')}
+    # v7.80 (spec 6u D4, paleta C; Wilmer 28 oct 06:42:29Z con Diseño): los cinco colores de los grupos del PRO, de noche en :root y de día en
+    # :root[data-theme="light"]. Son los únicos colores nuevos aprobados; cualquier otro, o uno de estos con otro valor, sigue fallando.
+    NUEVOS_APROBADOS = {}
+    for k, noche, dia in (('dorado', '#B17F21', '#A77612'), ('verde', '#37875A', '#297A4F'), ('celeste', '#2794C6', '#3D93BF'),
+                          ('rosado', '#D06C98', '#C0688E'), ('violeta', '#7B5FC3', '#8867DA')):
+        NUEVOS_APROBADOS[f' :root --g-{k}'] = noche
+        NUEVOS_APROBADOS[f' :root[data-theme="light"], :root.light --g-{k}'] = dia
+    color = {p: v for p, v in nuevos.items() if (v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')) and NUEVOS_APROBADOS.get(p) != v}
     R['info_raiz_cambiados'] = cambiados
     R['info_raiz_nuevos'] = nuevos
     R['ok_raiz_igual_a_la_v763'] = not cambiados

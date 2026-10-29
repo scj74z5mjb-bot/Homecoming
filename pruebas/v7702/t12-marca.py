@@ -91,7 +91,10 @@ async def caso(nueva):
             bs = [b for b in (L['mes'] or {}).get('barras', []) if b['c'] == '--ring-2']
             R[f'info_{k}_barra'] = [b.get('w') for b in bs]
             R[f'info_{k}_barra_esperada'] = ancho(BARRA[k])
-            R[f'ok_{k}_barra_deudas'] = len(bs) == 1 and bs[0].get('w') is not None and abs(float(bs[0]['w'].rstrip('%')) - BARRA[k] * 100) < 0.06
+            # v7.80, spec 6u.3 (1A, Wilmer 29 oct 00:27:32Z): las barras de «Tu mes» salen; lo que 6t dice de la barra del PRO ya no se dibuja.
+            # Las filas y sus montos de 6t no cambian (los mide revisar_mes). Antes (v7.70.2): una barra de deudas de BARRA[k] de ancho.
+            R[f'ok_{k}_sin_barras_v780'] = len((L['mes'] or {}).get('barras', [])) == 0
+            R[f'ok_{k}_control_mes_leido'] = bool(L['mes']) and len((L['mes'] or {}).get('filas', [])) > 0
         R[f'errores_{k}'] = errs
         await ctx.close()
 

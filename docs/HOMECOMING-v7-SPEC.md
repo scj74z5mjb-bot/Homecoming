@@ -3596,6 +3596,212 @@ Wilmer, project chat, 28 oct 20:19:01Z: «ok toma la recomendada entonces», a l
 6. **Sin texto nuevo.** No cambia la matemática: es la misma rama que «No» (6t.4). No va a Revisión.
 7. **Pruebas:** una prueba independiente (escrita desde este texto por quien no construye) que falla con la v7.70.3: tocar afuera, arrastrar, atrás y Esc guardan un pago (el mismo que con «No»: monto, sin `all`, aviso, Deshacer lo quita); dos cierres seguidos guardan uno; «Sí» y «No» como antes; deuda quitada no guarda.
 
+## 6u, v7.80 (29 oct) · El presupuesto del PRO por cajitas
+
+Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nombra aquí sigue igual. Base: el borrador `docs/investigacion/2026-10-28/pro-presupuesto/spec-borrador.md` (rama App @ 2c379188). La cuenta la revisó Revisión dos veces, en xhigh: `/mnt/project-files/revision/v780-revision-presupuesto-pro-2026-10-28.md` y `…-r4-2026-10-28.md`.
+
+### 6u.1 · Decidido (con la hora)
+- **28 oct, hilo de App:** 05:56:20Z, tarjeta: «La beta espera» (memoria del project `pro-rediseno-beta-espera`; no está en PARA-APP).
+- **28 oct, con Diseño** (`/mnt/project-files/diseno/pro-presupuesto/PARA-APP.md`):
+  - 06:15:18Z: **B · cajitas por grupo**.
+  - 06:16:05Z: el color va en «Las dos», deudas y grupos. La barra grande de arriba queda azul.
+  - 06:25:43Z: «arranca limpio».
+  - 06:42:29Z: la paleta C.
+  - 06:51:27Z: los 5 grupos.
+  - 06:55:08Z: «Otros» es una fila sin monto.
+- **29 oct 00:27:32Z según el servidor, hilo de App** (cmsg_0133ZathTTJuAGqCPyYETvPG4oQRTaK1nFyBnCtCFm5dac): «Estoy de acuerdo con todas las opciones que son las recomendadas» = **1A 2B 3Sí 4B**. Es su sí escrito a las dos reglas de la cuenta (3 y 4).
+- **Dónde va la tarjeta: B · abajo de «Lo que te queda»** (Wilmer, tarjeta del hilo de App, 29 oct 00:44:02Z; la opción decía «La parte de arriba de Tu plata queda como hoy y el presupuesto aparece debajo de «Por día»»). Antes había dicho: «no recuerdo haber aprobado que esa tarjeta estuviera arriba encima de la que tiene la imagen». Consulta: `/mnt/project-files/app/consulta-29oct/consulta.md`. En el código queda la constante `BG_ARRIBA = false`, para probar los dos lugares.
+- **Textos y detalles (Wilmer, 29 oct 03:38:12Z, en el chat del project, sobre la página https://claude.ai/artifact/CCccaKrwNvsynsAjckeKsn):** «Estoy de acuerdo a las recomendaciones» = **1A 2B 3B 4Sí**. 1A: el título queda «Lo básico hasta tu día de pago» (`bg_title`). 2B: la barrita de «te pasaste» va rayada (D5). 3B: la fila de «Tu mes» se nombra según lo que trae (B7). 4Sí: los textos de 6u.5 y los que cambian en 6u.3 quedan aprobados.
+
+### 6u.2 · Lo que vale siempre
+- **D1 · Los grupos:** Casa, Comida, Pasajes o gasolina, Familia y salud, Gustitos. Cada uno tiene un monto al mes, un color y un nombre que se puede cambiar.
+- **D2 · «Otros»** no tiene monto ni cajita. Lo anotado ahí sale en una fila debajo de las cajitas, solo si hay algo.
+- **D3 · Arranca limpio:** cada período empieza con el monto de cada grupo. Lo que sobró o faltó no pasa al siguiente.
+- **D4 · Colores (paleta C), día / noche:**
+  - Casa, dorado: #A77612 / #B17F21.
+  - Comida, verde: #297A4F / #37875A.
+  - Pasajes, celeste: #3D93BF / #2794C6.
+  - Familia y salud, rosado: #C0688E / #D06C98.
+  - Gustitos, violeta: #8867DA / #7B5FC3.
+  - Son tokens nuevos en `:root`: `--g-dorado` … `--g-violeta`.
+  - El azul (`--cta`) se usa solo en la barra grande y no se ofrece para los grupos.
+- **D5 · Te pasaste:** la cajita dice «−{x}» y «te pasaste» en negrita. La barrita queda llena en el color del grupo, sin rojo. **Desde 2B (29 oct):** cuando el grupo se pasó (`r_i < 0`), la barrita llena va rayada en el color del grupo (rayas a 135°, 6 px de color y 4 px de fondo) con un borde fino de 1,5 px en el mismo color. Una barrita llena sin pasarse (`r_i = 0`) queda lisa. Con `a_i = 0` y gastos también va rayada.
+- **B0 · Cuándo hay grupos.** Valen si están guardados, `Σ a > 0` y `Σ a = ess`.
+  - Si no, la tarjeta trae solo su título y la puerta «Repartí lo básico en grupos ›» (80-Q6): sin número, sin barra y sin cajitas. Abre «Cuánto va a cada grupo» con los montos guardados ya escritos, y arriba la frase «Hoy tenés {ess} de lo básico.».
+  - La cuenta sigue con `ess` y no hay cajitas.
+  - Así nunca hay dos números de lo básico, venga el cambio de donde venga. Se cubren estos casos: subir a la v7.80 con el PRO prendido, Ajustes o la hoja «Lo básico» con el PRO apagado, cerrar la hoja sin guardar, un archivo, o el respaldo entre teléfonos (`essentials` viaja en `SH_KEYS` y `S.pro` no).
+- **B1 · Un grupo** es `S.pro.grp = [{id, n, a, c}]`:
+  - `id` ∈ `casa`, `comida`, `pasajes`, `familia`, `gustos`.
+  - `n` es el nombre: de 1 a 30 caracteres, siempre con `esc()`. Vacío = el nombre de fábrica en el idioma de la app.
+  - `a` es un entero, 0 ≤ a < 10¹².
+  - `c` ∈ `dorado`, `verde`, `celeste`, `rosado`, `violeta`. Dos grupos pueden tener el mismo color.
+  - Un `S.pro.grp` de un archivo se descarta entero si le falta algo de esto: los 5 `id` una vez cada uno, `a` y `c` que valen, y `Σ a > 0`. `__proto__` y los nombres con HTML no entran (regla 6, `okFile`).
+- **B1b · Sin salario o sin lo básico** (R13): con `inc = 0` o `ess = 0` no hay tarjeta. Queda solo la fila «Presupuesto PRO · Activo ›».
+- **B1c · Cargar un ejemplo** deja los nombres y los colores, y pone los montos en 0 (B0).
+- **B1d · Sin cajitas no se resta nada:** en B0 y en B1b, `G = 0`.
+- **B3 · Un gasto** es el de R1, con `k` ∈ los 5 `id` u `otros`.
+  - Los gastos de la v7.70 se pasan al abrir la app y al leer un archivo viejo: `com` → `comida`, `pas` → `pasajes`, `rec` → `casa`, `gus` → `gustos`, `''` → `otros`.
+  - Cualquier otro `k` se descarta. `g` deja de usarse.
+  - Lo que cambia para quien ya tiene el PRO prendido (Wilmer en beta-prueba): el día que sube a la v7.80, B0 le pide repartir lo básico, y después lo que anotó en Gustitos y en Sin grupo cuenta en sus grupos nuevos (Gustitos y «Otros»). Su tarjeta del período cambia ese día.
+- **B4 · El período (2B, como R4):** un gasto cuenta si `L ≤ d ≤ hoy`. «Arranca limpio» pasa en `L`.
+- **B5 · Lo gastado:**
+  - Por grupo, `s_i = Σ a` del período.
+  - `O` es lo de «Otros».
+  - `Sg = Σ s_i`.
+- **B6 · La tarjeta (4B):**
+  - `M = Σ a_i` (= `ess`, por 3 Sí).
+  - Número grande: `X = M − Sg`. Invariante: `X = Σ r_i`. Con `X < 0`, dice «−{−X}» y debajo «te pasaste de {M}».
+  - Barra grande, azul: `Sg ÷ M`, de 0 a 100 %.
+  - Cada cajita: `r_i = a_i − s_i`, «de {a_i}» y una barrita con `s_i ÷ a_i`.
+    - Con `r_i < 0`: «−{−r_i}» y «te pasaste», en lugar de «de {a_i}» (como la maqueta de Diseño `opcion-B-colores.jpg`; 80-Q8).
+    - Con `a_i = 0`: «sin monto». Si tiene gastos, «−{s_i}» y la barrita llena.
+  - Fila «Otros, hasta tu día de pago · {O}» debajo de las cajitas, solo con `O > 0` (`bg_other_row` es el rótulo; el monto va a la derecha, como en toda fila). La fila se toca y abre la lista de «Otros» (6u.4, pantalla 2b).
+- **B7 · Lo que gastás de más baja «Lo que te queda» (4B).**
+  - `G = máx(0, Sg − M) + O`.
+  - «Lo que te queda» es `free − G`, en Tu plata y en Hoy.
+  - «Por día» es `dayAmount()` con `free − G` en lugar de `free`, entre los días del período (6o.1 C1 y C2). No sale con 0 o menos (C5). La fila «Lo que te queda» de su hoja también es `free − G`.
+  - «Tu mes» suma una fila `−{G}` cuando `G > 0`, justo encima del total. Su nombre (3B, 29 oct) sale de lo que trae: con `O > 0` y `máx(0, Sg − M) = 0`, «Otros» (`bg_other`); con `O = 0` y `máx(0, Sg − M) > 0`, «Lo que te pasaste» (`bg_over_row`); con los dos mayores que 0, «Otros y lo que te pasaste» (`bg_more_row`). Así la cuenta cuadra a la vista. (Tu plata no tiene recibo de «Lo que te queda» desde la v7.57; la hoja de «Por día» ya está nombrada arriba.)
+  - Con `free − G < 0`, la tarjeta dice «No alcanza por {G − free}» (`moneyCard`) y «Por día» no sale.
+  - Lo que sigue mirando el plan (`free < 0`): el consejo `r_short_b`, «Qué podés mover ›» y el rótulo del total de «Tu mes».
+  - Armá tu plan y el plan de pagos no cambian.
+  - Caso: una tele de ₡300,000 en «Otros» sobre la maqueta. La tarjeta dice «₡279,100 · te quedan de ₡800,000» y «Lo que te queda» baja ₡300,000 (₡250,000 → «No alcanza por ₡50,000»).
+- **B8 · Guardar los montos (3 Sí)** escribe `S.essentials = M = Σ a`. Cambia lo mismo que hoy cuando se cambia lo básico en Ajustes:
+  - «Lo que te queda», Hoy, «Por día» y «Siguiente paso».
+  - La meta del ahorro y sus stickers de 1, 2 y 3 meses (`fundStep`).
+  - `aguiParts` y Armá tu plan.
+  - En otra moneda, lo básico queda entero ($850.50 → $851). «Guardar» no guarda si la suma da 0.
+- **B9 · La quincena de hoy (N7):** `Gh = máx(0, Sgh − eh) + Oh`, con todo lo anotado desde el 1 o el 16. Las cajitas de la quincena salen de `q1` y `q2` del plan, así que no restan dos veces.
+
+### 6u.3 · Lo que sale y lo que cambia de 6q (1A y 4B)
+- **Salen:**
+  - la cajita «Por semana» (N2 y N3); vuelve «Por día» (6o.1);
+  - las barras de «Tu mes» y sus líneas (N5, R9);
+  - las cajitas «Esta semana» (N4, R8) y «Sin grupo»;
+  - el grupo Recibos.
+- **Cambian:**
+  - R3 y R5: los reemplazan B5 a B7. R7 («Por semana») sale con N2 y N3.
+  - 6t con el PRO: lo que 6t.1, 6t.2, 6t.5 y 6t.7 dicen de la barra del PRO en «Tu mes» (y de las barras de la quincena) ya no se dibuja, porque con 1A las barras salen. Las filas y sus montos de 6t no cambian.
+  - 70-Q1 (6q.10): la frase del ✓ (`mn_o_hint`) va justo debajo del total de «Tu mes», antes de «Qué podés mover ›». La línea «Gastaste {G}» sale.
+  - La hoja de un gasto y «Anotar a mano»: los grupos van en 2 × 3, los 5 y «Otros» al final. Tocar el grupo marcado lo deja en «Otros» (antes, Sin grupo).
+  - R6 y R17: «Lo que te queda» y Hoy ya no son siempre `free`. Lo cambia 4B.
+- **Se quedan:**
+  - «Pegar lo del banco», debajo de la tarjeta.
+  - «Anotar a mano», con los 5 grupos y «Otros» en 2 × 3.
+  - La hoja de un gasto.
+  - La quincena, con B9.
+  - La fila «Presupuesto PRO · Activo ›».
+- **Textos que salen** (se borran en ES y EN): `pp_s2a_n`, `pf_g_rec`, «Sin grupo», y los de «Por semana» y «Esta semana».
+- **Textos que cambian** (regla 7; Wilmer los aprueba con las fotos, como los de 6u.5):
+
+| Clave | Hoy | Nuevo ES | Nuevo EN |
+|---|---|---|---|
+| `pp_off_1` | Anotá lo que gastás y mirá cuánto te queda por semana. | Anotá lo que gastás y mirá cuánto te queda en cada grupo. | Log what you spend and see what's left in each group. |
+| `pp_ct_mn1_b` | Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por semana con lo que anotaste. Tu ahorro de emergencia está abajo. | Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. Tu ahorro de emergencia está abajo. | It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over. Your emergency savings are further down. |
+| `pf_a_hint` | Ya cuenta, sin grupo. | Si no elegís grupo, va a «Otros». | If you don't pick a group, it goes to Other. |
+
+### 6u.4 · Las pantallas (con cajitas)
+1. **Tarjeta de lo básico en Tu plata.** Con `BG_ARRIBA = false`, va debajo de «Lo que te queda» y de sus dos cajitas, y arriba de «Tu mes». Con `true`, va arriba de todo. Lo que trae:
+   - el título «Lo básico hasta tu día de pago»;
+   - `X`, «te quedan de {M}» y la barra azul;
+   - la frase «Lo que te queda en cada grupo. Tocá uno para anotar ahí.»;
+   - 5 cajitas de papel en 2 × 3 (punto de color, nombre, «›», `r_i`, «de {a_i}» y una barrita de 8 px), y una sexta cajita «Lo básico al mes · {M} · Cambiar montos y colores»;
+   - debajo, la fila de «Otros».
+   - A 320 se mide si caben 2 columnas.
+2. **Hoja de un grupo:** punto y nombre, «Te quedan {r} de {a}», barrita, «¿Cuánto gastaste?», «Anotar en {grupo}», «Lo último» (los 2 más recientes del período) y «Ver los {n} gastos ›». Anotar lleva 2 toques y el monto.
+2b. **Lista de gastos** («Ver los {n} gastos ›» de un grupo, o la fila de «Otros»): título con el nombre del grupo (o «Otros») y el total del período; debajo, los gastos del período de ese grupo, del más nuevo al más viejo (como 70-Q12). Cada fila: el comercio o el grupo, y debajo la fecha en palabras; el monto a la derecha y «›». Tocar una fila abre la hoja del gasto, donde se cambia el grupo o se quita (R11). Sin «Pegar lo del banco». Con 0 gastos no se llega a esta hoja: la cajita no muestra «Ver los {n} gastos» y la fila de «Otros» no sale.
+3. **«Cuánto va a cada grupo»:**
+   - el título y «Al mes. Tocá el color para cambiarlo.»;
+   - por grupo: el nombre (se toca para cambiarlo), un botón de color de 48 px y el campo;
+   - abajo, «Lo básico al mes {M}», que se suma mientras escribís;
+   - «Guardar».
+4. **«Color de {grupo}»:** 5 círculos con su nombre debajo, el elegido con un borde de 3 px en `--text`, una cajita de muestra y «Listo».
+5. **Al activar el PRO** se abre «Cuánto va a cada grupo» (B0).
+6. **Las puertas:** tocar «Lo básico» en Hoy, o la fila «Anotá lo que gastás» de su hoja, lleva a la tarjeta. Con el PRO apagado, todo queda como hoy.
+7. **El recorrido del PRO** sale al guardar los montos la primera vez, en 3 pasos: la tarjeta, una cajita y «Pegar lo del banco». Sus textos van en una tanda aparte, con fotos.
+
+### 6u.5 · Los textos nuevos (regla 7; Wilmer los aprueba con las fotos de lo construido)
+| Clave | Español | Inglés |
+|---|---|---|
+| `bg_title` | Lo básico hasta tu día de pago | Basics until payday |
+| `bg_of` | te quedan de {amount} | left out of {amount} |
+| `bg_over_of` | te pasaste de {amount} | over your {amount} |
+| `bg_hint` | Lo que te queda en cada grupo. Tocá uno para anotar ahí. | What you have left in each group. Tap one to log there. |
+| `bg_over` | te pasaste | over |
+| `bg_edit` | Cambiar montos y colores | Change amounts and colors |
+| `bg_log` | Anotar en {group} | Log in {group} |
+| `bg_left_of` | Te quedan {left} de {amount} | {left} left out of {amount} |
+| `bg_last` | Lo último | Latest |
+| `bg_all` | Ver los {n} gastos | See all {n} expenses |
+| `bg_split_t` | Cuánto va a cada grupo | How much goes to each group |
+| `bg_split_b` | Al mes. Tocá el color para cambiarlo. | Per month. Tap the color to change it. |
+| `bg_color_t` | Color de {group} | {group} color |
+| `bg_color_b` | Se ve en su cajita y en su barrita. | It shows on its box and its bar. |
+| `bg_none` | sin monto | no amount |
+| `bg_other` | Otros | Other |
+| `bg_other_row` | Otros, hasta tu día de pago | Other until payday |
+| `bg_now` | Hoy tenés {amount} de lo básico. | Right now your basics are {amount}. |
+| `bg_start` | Repartí lo básico en grupos | Split your basics into groups |
+| `bg_more_row` | Otros y lo que te pasaste | Other and what you went over |
+| `bg_over_row` (3B, 29 oct) | Lo que te pasaste | What you went over |
+| `bg_de` | de {amount} | of {amount} |
+| `bg_all_one` (con un solo gasto) | Ver el gasto | See the expense |
+| `g_casa`, `g_familia` | Casa · Familia y salud | Home · Family and health |
+| `c_dorado` … `c_violeta` | Dorado · Verde · Celeste · Rosado · Violeta | Gold · Green · Sky blue · Pink · Violet |
+
+Ya existen y se usan igual: «Listo», «Guardar», `f_ess`, `pf_g_com`, `pf_g_pas` y `pf_g_gus`.
+
+La consulta del 29 oct propone otro título para que no choque con «Lo que te queda», por ejemplo «En qué se te va lo básico». Se le muestra a Wilmer con las fotos. Hasta su sí, queda `bg_title`. **Decidido 29 oct 03:38:12Z: 1A, queda `bg_title`.**
+
+### 6u.5b · Decisiones de quien construye [80-Q] (sin pregunta; Wilmer las puede cambiar)
+- **80-Q1.** El total de «Tu mes»: el rótulo mira el plan (`free`, B7) y el monto es `free − G`. Con `free ≥ 0` y `free − G < 0` dice «Lo que te queda −₡50,000», con el «−» pegado; la fila «Otros y lo que te pasaste» queda justo arriba y explica el número. Con `free < 0` dice «No alcanza por {G − free}».
+- **80-Q2.** La hoja de un grupo con `r < 0` no usa «Te quedan −₡8,900 de…»: dice «−₡8,900 te pasaste de ₡50,000» (`bg_over_of`), como la tarjeta.
+- **80-Q3.** Un nombre de grupo con `<` o `>` (de un archivo o escrito) queda vacío, o sea el de fábrica. No descarta los grupos enteros. Al escribir, esos dos signos no entran.
+- **80-Q4.** Lo guardado en el teléfono con todos los montos en 0 (por ejemplo, después de cargar un ejemplo, B1c) conserva nombres y colores. De un archivo, `Σ a = 0` se descarta (B1).
+- **80-Q5.** Con el PRO prendido y lo básico anotado, toda puerta «Lo básico» (`ess`) lleva a la tarjeta, también la fila de «Tu mes». Lo básico se cambia en «Cambiar montos y colores» o en Ajustes (eso deja la tarjeta en B0).
+- **80-Q6.** Sin grupos (B0), la tarjeta trae su título y la puerta «Repartí lo básico en grupos ›», y debajo va «Pegar lo del banco». Lo pegado se guarda y no resta nada hasta que haya grupos (B1d).
+- **80-Q7.** El recorrido del PRO (6u.4, pantalla 7) no se construye en esta versión: sus textos van en una tanda aparte.
+- **80-Q8 (29 oct).** La cajita de un grupo que se pasó dice «−{x}» y «te pasaste», sin «de {a_i}», como la maqueta de Diseño. La hoja del grupo sí dice «te pasaste de {a_i}» (80-Q2).
+- **80-Q9 (29 oct).** En «Cuánto va a cada grupo», el nombre de cada grupo es un campo de texto que siempre se ve. Si la persona escribió un nombre, el campo lo trae como valor. Si no, el campo queda vacío y el de fábrica se ve como texto de ayuda (`placeholder`); guardar así deja el de fábrica. Tocarlo deja escribir. Los montos son campos de monto (`data-amt`) y la hoja abre con el foco en el primero. Lo que la prueba lee: los campos sin `data-amt` son los nombres.
+- **80-Q10 (29 oct).** En «Color de {grupo}», cada color es un botón con el círculo de 48 px y el nombre debajo, adentro del mismo botón, para que el toque sea más grande. El elegido lleva el borde de 3 px en `--text` en el círculo, por dentro de los 48 px (los otros llevan el mismo borde transparente, para que ninguno cambie de tamaño). En «Cuánto va a cada grupo», el botón de color es un círculo de 48 px.
+- **80-Q11 (29 oct).** «Quitar» en la hoja de un gasto, después de confirmar, vuelve a la hoja de donde se abrió (la lista del grupo o la de «Otros»), ya sin ese gasto, como toda hoja abierta desde otra (6e8). Si se abrió sola, se cierra.
+
+### 6u.6 · Cómo se prueba (la prueba la escribe otro, desde este texto y sin ver el código)
+- **Un modelo en Python** escrito desde 6u.2. Recorre día por día de un pago al siguiente, con pago el 15, el 24 y el 30. Compara `X`, `r_i`, `G`, las barras, «Lo que te queda» y «Por día» en 500 estados al azar y en estos casos fijos:
+  - la maqueta: ₡800,000, ₡279,100 y Gustitos −₡8,900;
+  - arranca limpio;
+  - «Otros» de ₡300,000;
+  - el alquiler entero en cada mitad;
+  - `X < 0` y `a_i = 0`.
+- **Invariantes:**
+  - `X = Σ r_i`;
+  - `ess = M` cuando hay grupos;
+  - «Lo que te queda» baja exactamente lo que sube `G`;
+  - al empezar el período, todo vuelve al monto;
+  - el día de pago no trae nada del período anterior.
+- **Dos números de lo básico:** Ajustes con el PRO apagado, cerrar sin guardar, un archivo con `Σ a = 0` y otro con `Σ a ≠ essentials`. En todos, la tarjeta queda en B0.
+- **Datos que llegan:**
+  - el paso de los gastos de la v7.70 (B3);
+  - archivos con grupos rotos o con `__proto__`;
+  - colores que no existen;
+  - nombres con HTML (`esc()`);
+  - cargar un ejemplo.
+- **Pantalla:** a 440, 390, 360 y 320, de día y de noche, con las dos letras. Ninguna cajita cortada y las parejas del mismo alto. Con `BG_ARRIBA` en los dos valores.
+- La prueba tiene que fallar con la v7.70.4.
+- **Contrato para la prueba** (lo que el código expone; la prueba no lee el código):
+  - `bgState()` devuelve `{ok, M, X, Sg, O, G, grp}`. `ok` es falso en B0 y B1b. `grp` trae los 5 en el orden de D1, cada uno `{id, n, a, c, s, r}`. Con `ok` falso, `G = 0`.
+  - `S.pro.grp` es el arreglo de B1. Los gastos siguen en `S.pro.g`, con `k` de B3.
+  - `bgSave(montos)` hace lo mismo que «Guardar» de «Cuánto va a cada grupo», con `montos` = `{casa, comida, pasajes, familia, gustos}`.
+  - En pantalla: la tarjeta es `#bgCard`; cada cajita, `#bgCard [data-g="<id>"]`; la fila de «Otros», `#bgOther`; el número grande de la tarjeta, `#bgCard .big`; el de «Lo que te queda», `#moneyCard .big`; la fila de `G` en «Tu mes», `#bgMore`.
+  - `BG_ARRIBA` es una constante global que la prueba puede cambiar antes de `render()`.
+  - (29 oct) Las barritas: cada cajita lleva `.bg-b` y su relleno es `.bg-b > i` (el ancho del relleno ÷ el de `.bg-b` es `s_i ÷ a_i`). La barra grande es `#bgCard .bg-big`, con el mismo relleno.
+  - (29 oct) En «Color de {grupo}», los botones son `[data-action="bg-c"]` y el círculo de cada uno es `.bg-ci`. En «Cuánto va a cada grupo», los botones de color son `.bg-cbtn`.
+
+### 6u.7 · Abierto y aparte
+- Los textos del recorrido del PRO (los de 6u.5 quedaron aprobados el 29 oct, 4Sí).
+- La quincena cuando un gasto grande cae entero en una mitad: hoy da un «no alcanza» falso (Revisión 3, caso `alquiler_el_30`). Va en una pregunta después, porque cambia N7.
+- El color de cada deuda en sus barritas: lleva su propio borrador.
+- No comprobado en iPhone. La hoja de colores no marca los que ya usa otro grupo. El dorado de noche y el rojo de «faltante» se parecen para daltónicos.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.

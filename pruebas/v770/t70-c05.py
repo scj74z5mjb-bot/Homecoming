@@ -1,18 +1,22 @@
-"""t70-c05 · la forma de las cajitas del PRO (spec 6q.4 8 y 10, N3, 70-Q3, 70-Q4; 6m.2), con los datos de ejemplo de la app y el PRO prendido
-desde la pantalla (Ajustes › Datos de ejemplo «base», Tu plata › «Anotá lo que gastás» › «Activar el PRO», el ingreso › «Cambiar» › «Por quincena»).
+"""t70-c05 · la forma de las cajitas del PRO (spec 6q.4 8 y 10, 70-Q3, 70-Q4; 6m.2), al día con 6u.4 y 6u.6 (v7.80), con los datos de ejemplo de la app y el PRO prendido
+desde la pantalla (Ajustes › Datos de ejemplo «base», Tu plata › «Anotá lo que gastás» › «Activar el PRO», «Cuánto va a cada grupo», el ingreso › «Cambiar» › «Por quincena»).
 A 320, 375, 390 y 440 px, de día y de noche, en español y en inglés. Correrla con las dos letras (la del contenedor y FONTCONFIG_FILE=letra-angosta.conf).
 
   (a) La hoja del ingreso con la quincena: 4 cajitas en 2 × 2 («Cada mes», «Día de pago» arriba; «Del 1 al 15», «Aguinaldo» abajo), el mismo
       ancho en cada columna y ninguna a lo ancho. Control: sin la quincena (3 cajitas) el aguinaldo va a lo ancho, como en la v7.66.
-  (b) La hoja «Por semana»: 2 × 2 parejo (las dos filas con las mismas columnas, ±1 px) y ningún rótulo en más de 2 renglones (el spec no
-      deja 3). También con r < 0 («No alcanza por»: una fila de dos, de las mismas columnas) y con d < 7 («Hasta el {día}» ancha, 70-Q4).
-  (c) Tu plata con el PRO y las hojas del PRO: nada fuera de la pantalla ni cortado; en Tu plata, cada pareja de cajitas con el mismo borde de
-      arriba, el mismo alto y el mismo ancho (6q.4, regla de simetría).
-  A 320 las cajitas van en columna (6m.2).
+  (b) (6u.4 punto 1 y 6u.6 «Pantalla») La tarjeta de lo básico: las 5 cajitas de grupo y la sexta («Lo básico al mes») en 2 × 3 a 375, 390 y 440 —cada fila con las dos del mismo
+      borde de arriba, alto y ancho, y llenando la tarjeta—; a 320 el spec dice «se mide si caben 2 columnas», así que se acepta 2 × 3 pareja o una columna, y se anota
+      cuál (`info_*b_columnas`). Con un grupo pasado («te pasaste» en negrita) y la fila de «Otros». Ningún rótulo en más de 2 renglones (el spec de las cajitas no deja 3).
+  (c) Tu plata con el PRO y las hojas del PRO (las de 6q y las nuevas de 6u: «Cuánto va a cada grupo», «Color de {grupo}», la hoja de un grupo y la lista de «Otros»): nada fuera
+      de la pantalla ni cortado; en Tu plata, cada pareja de cajitas con el mismo borde de arriba, el mismo alto y el mismo ancho (6q.4, regla de simetría).
+  A 320 las cajitas van en columna (6m.2), salvo las de la tarjeta de lo básico (b).
+Cambios con 6u: sale la hoja «Por semana» (6u.3) con sus tres formas (normal, «Hasta el», «No alcanza»), y con ella la cajita; entran (b) y las hojas nuevas. Cuando no alcanza
+(G > free), Tu plata sigue sin salirse (`c_tuplata_noalcanza`).
 La escribió quien arregla (regla 12: lo dice _v770.py); los anchos esperados salen de la regla (2 × 2 parejo), no de la pantalla.
-Falla con 0a2f2ed: (a) el aguinaldo va a lo ancho y «Del 1 al 15» sola; (b) la primera fila más angosta que la segunda (el dibujo de la esquina)
-y «Te queda hoy» en 3 renglones.
-"""
+Falla con 0a2f2ed: (a) el aguinaldo va a lo ancho y «Del 1 al 15» sola. Falla con la v7.70.4: no hay «Cuánto va a cada grupo» ni la tarjeta (b).
+
+v7.80, hallazgo: «ok_*_b_rotulos» (cada rótulo de la tarjeta de lo básico en 1 o 2 renglones y sin una palabra partida, 70-Q7 y 25 B) falla con la v7.80 en inglés a 375 y 390:
+«Essentials a month» sale «Essential / s a / month». Es del app, no de la prueba; la llave está aparte de «ok_*_b_tarjeta» (la forma 2 × 3) para que se vea sola."""
 import datetime
 from _v770 import solo_este, reloj_de, cargar_ejemplo, a_pestana, poner, est_pro
 
@@ -21,11 +25,16 @@ ANCHOS = [(320, 568), (375, 667), (390, 844), (440, 956)]
 
 # las cajitas de una raíz, por grupo (.cajitas): caja, renglones del rótulo (por los renglones del texto, no por el alto: fitPairs le pone min-height)
 CAJ = r"""(sel)=>{const root=document.querySelector(sel);if(!root)return null;
-  const lines=e=>{if(!e)return 0;const r=document.createRange();r.selectNodeContents(e);const T=[];[...r.getClientRects()].forEach(x=>{if(x.width<1)return;if(!T.some(y=>Math.abs(y-x.top)<3))T.push(x.top);});return T.length;};
+  /* renglones del texto: solo las cajas de los nodos de texto (el punto de color del grupo, 6u.4, no es un renglón) */
+  const lines=e=>{if(!e)return 0;const T=[],w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);
+    [...r.getClientRects()].forEach(x=>{if(x.width<1)return;if(!T.some(y=>Math.abs(y-x.top)<3))T.push(x.top);});}return T.length;};
+  /* palabras que quedan partidas en dos renglones (una palabra más ancha que su caja): lo que no se debe ver en un rótulo */
+  const rotas=e=>{if(!e)return 0;let k=0;const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const tx=n.textContent;const re=/\S+/g;let m;
+    while((m=re.exec(tx))){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const T=[];[...r.getClientRects()].forEach(x=>{if(x.width<1)return;if(!T.some(y=>Math.abs(y-x.top)<3))T.push(x.top);});if(T.length>1)k++;}}return k;};
   return [...root.querySelectorAll('.cajitas')].filter(g=>g.offsetParent!==null).map(g=>{const G=g.getBoundingClientRect();
-    return {id:g.id||'',l:+G.left.toFixed(1),r:+G.right.toFixed(1),w:+G.width.toFixed(1),
+    return {id:g.id||'',cls:g.className,l:+G.left.toFixed(1),r:+G.right.toFixed(1),w:+G.width.toFixed(1),
       c:[...g.children].filter(x=>x.classList.contains('cajita')).map(c=>{const R=c.getBoundingClientRect(),e=c.querySelector('.eyebrow');
-        return {t:e?e.innerText.replace(/\s+/g,' ').trim():'',id:c.id||'',l:+R.left.toFixed(1),r:+R.right.toFixed(1),w:+R.width.toFixed(1),top:+R.top.toFixed(1),h:+R.height.toFixed(1),n:lines(e)};})};});}"""
+        return {t:e?e.innerText.replace(/\s+/g,' ').trim():'',id:c.id||'',l:+R.left.toFixed(1),r:+R.right.toFixed(1),w:+R.width.toFixed(1),top:+R.top.toFixed(1),h:+R.height.toFixed(1),n:lines(e),rotas:rotas(e)};})};});}"""
 
 # nada fuera de la pantalla ni cortado (como botonestest): todo lo que se ve dentro de la raíz, de lado; un elemento que recorta (overflow no
 # visible) con contenido más ancho; un número, botón, rótulo o chip cuyo texto no cabe; texto de una cajita o de un botón que se sale de su caja
@@ -40,9 +49,12 @@ FUERA = r"""(sel)=>{const root=document.querySelector(sel);if(!root)return {falt
     if(box){const B=box.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(box);[...rg.getClientRects()].forEach(x=>{if(x.width<1)return;if(x.right>B.right+0.5||x.left<B.left-0.5)out.sale.push([lab(box),Math.round(x.left),Math.round(x.right),Math.round(B.left),Math.round(B.right)]);});}});
   out.fuera=out.fuera.slice(0,8);out.cortado=[...new Set(out.cortado)].slice(0,8);out.sale=out.sale.slice(0,8);return out;}"""
 
-HOJAS = [('pro', "shPro()"), ('porsemana', "shPxWeek()"), ('pegar', "shPaste()"), ('amano', "shHand()"), ('amano_noread', "shHand('pf_noread')"),
-         ('gasto', "shGasto(window.__g1)"), ('gasto_sin', "shGasto(window.__g2)"), ('semana', "shWeek()"), ('quincena', "shQuin()"),
-         ('ingreso', "shIng(false)"), ('ingreso_cambiar', "shIng(true)"), ('lobasico', "shEss()")]
+HOJAS = [('pro', "shPro()"), ('pegar', "shPaste()"), ('amano', "shHand()"), ('amano_noread', "shHand('pf_noread')"),
+         ('gasto', "shGasto(window.__g1)"), ('gasto_sin', "shGasto(window.__g2)"), ('quincena', "shQuin()"),
+         ('ingreso', "shIng(false)"), ('ingreso_cambiar', "shIng(true)"), ('lobasico', "shEss()"),
+         # 6u.4 (pantallas 2, 2b, 3 y 4): la hoja de un grupo, la lista de «Otros», «Cuánto va a cada grupo» y «Color de {grupo}»
+         ('grupo', "shBgGroup('casa')"), ('grupo_gustos', "shBgGroup('gustos')"), ('lista_otros', "shBgList('otros')"), ('repartir', "shBgSplit()"),
+         ('color', "shBgSplit();shBgColor('casa')")]
 
 
 def iguales(a, b, tol=1.0):
@@ -87,27 +99,22 @@ def renglones_ok(gs):
     return all(x['n'] in (1, 2) for g in gs or [] for x in g['c'])
 
 
-def ok_semana(gs, W, k):
-    """k = 'normal' (2 × 2), 'short' (una fila de dos) o 'until' (una fila de dos y una ancha)."""
-    if not gs:
-        return False
-    c = [x for g in gs for x in g['c']]
-    n = {'normal': 4, 'short': 2, 'until': 3}[k]
-    if len(c) != n or not renglones_ok(gs):
-        return False
-    if W < 360:
-        return all(en_columna(g) for g in gs) and all(iguales(x['w'], gs[0]['w']) for x in c)
-    g0 = gs[0]
-    if not fila_pareja(c[0], c[1], g0):
-        return False
-    if k == 'normal':
-        g1 = gs[1]
-        return (fila_pareja(c[2], c[3], g1) and iguales(c[0]['w'], c[2]['w']) and iguales(c[1]['w'], c[3]['w']) and iguales(c[0]['l'], c[2]['l'])
-                and iguales(c[1]['l'], c[3]['l']) and iguales(g0['w'], g1['w']))
-    if k == 'until':
-        g1 = gs[1]
-        return iguales(c[2]['w'], g1['w']) and iguales(g0['w'], g1['w']) and iguales(g0['l'], g1['l'])
-    return True
+def rotulos_ok(gs):
+    """Cada rótulo en 1 o 2 renglones y sin una palabra partida (70-Q7 y 25 B: «2 renglones si uno los necesita»)."""
+    return renglones_ok(gs) and all(x.get('rotas', 0) == 0 for g in gs or [] for x in g['c'])
+
+
+def ok_tarjeta(gs, W):
+    """(b) La tarjeta de lo básico (#bgCard .bg-caj): 6 cajitas, 2 × 3 pareja, o (solo a 320) una columna. Devuelve (ok, columnas)."""
+    g = next((g for g in gs or [] if 'bg-caj' in (g.get('cls') or '') and g['id'] == ''), None)
+    if not g or len(g['c']) != 6:
+        return False, None
+    c = g['c']
+    dos = (all(fila_pareja(c[i], c[i + 1], g) for i in (0, 2, 4)) and c[2]['top'] > c[0]['top'] + c[0]['h'] - 1 and c[4]['top'] > c[2]['top'] + c[2]['h'] - 1
+           and iguales(c[0]['w'], c[2]['w']) and iguales(c[2]['w'], c[4]['w']) and iguales(c[0]['l'], c[4]['l']))
+    if W >= 360:
+        return dos, 2
+    return (dos or en_columna(g)), 2 if dos else 1
 
 
 def ok_pares_vista(gs, W):
@@ -115,7 +122,7 @@ def ok_pares_vista(gs, W):
     malos = []
     for g in gs or []:
         c = g['c']
-        if len(c) < 2:
+        if len(c) < 2 or 'bg-caj' in (g.get('cls') or ''):      # la tarjeta de lo básico (6u.4) se mide en (b)
             continue
         if W < 360:
             if not en_columna(g):
@@ -125,6 +132,10 @@ def ok_pares_vista(gs, W):
             if not fila_pareja(c[i], c[i + 1], g):
                 malos.append([x['t'] for x in c[i:i + 2]])
     return malos
+
+
+def freeCash_ok(est):
+    return est['bg']['M'] > 0 and est['bg']['X'] == est['bg']['M'] - est['bg']['Sg']      # B6: X = M − Sg
 
 
 def limpio(f):
@@ -151,23 +162,31 @@ async def caso(nueva):
                 await cargar_ejemplo(pg, 'base')
                 if not await pg.evaluate("()=>typeof shPro==='function'"):
                     R['ok_hay_pro'] = False; await ctx.close(); return R
-                # el PRO, prendido desde la pantalla
+                # el PRO, prendido desde la pantalla: sin grupos guardados se abre «Cuánto va a cada grupo» (6u.4 pantalla 5, B0)
                 await a_pestana(pg, 'savings')
                 await pg.click('#view [data-action=pf-pro]'); await pg.wait_for_timeout(650)
-                await pg.click('#sheetBody [data-action=pf-toggle]'); await pg.wait_for_timeout(800)
+                await pg.click('#sheetBody [data-action=pf-toggle]'); await pg.wait_for_timeout(900)
+                f0 = await pg.evaluate(FUERA, '#sheet')
+                R[f'ok_{p}c_repartir_al_activar'] = limpio(f0) and await pg.evaluate("()=>document.getElementById('sheet').classList.contains('open')&&!!document.getElementById('bgSum')")
+                # los montos, por bgSave (6u.6) con lo básico del ejemplo repartido 35/25/15/10 % y el resto en Gustitos
+                await pg.evaluate("""()=>{closeSheet(true);const e=S.essentials,a={casa:Math.floor(e*.35),comida:Math.floor(e*.25),pasajes:Math.floor(e*.15),familia:Math.floor(e*.10)};
+                  a.gustos=e-a.casa-a.comida-a.pasajes-a.familia;bgSave(a);save();render();}""")
+                await pg.wait_for_timeout(500)
                 # la quincena, desde «Cambiar» del ingreso
                 await hoja(pg, "shIng(true)")
                 await pg.click('#sheetBody [data-action=pf-qm][data-v=q]'); await pg.wait_for_timeout(300)
                 q1 = await pg.evaluate("()=>String(Math.round(S.salary*0.45))")
                 await pg.fill('#sQ1', q1)
                 await pg.click('#sheetBody [data-action=ing-save]'); await pg.wait_for_timeout(700)
-                # el día de pago el 30 (d = 10: «Por semana»; el ejemplo trae otro) y dos gastos de hoy, uno con grupo y comercio y uno sin grupo (lo que dejan
-                # «Pegar» o «Anotar a mano»), que juntos son el 25 % de lo que te queda: r > 0
-                await pg.evaluate("()=>{closeSheet(true);S.payday=30;const f=freeCash();window.__g1=proAdd(Math.round(f*0.2),'gus','SODA LA ESQUINA','pegado').id;window.__g2=proAdd(Math.round(f*0.05),'','','mano').id;save();render();}")
+                # el día de pago el 30 y gastos de hoy: uno con comercio en Gustitos, uno sin grupo («Otros») y uno en Casa que pasa de lo suyo («te pasaste», D5), que juntos no pasan
+                # de lo que te queda: r > 0
+                await pg.evaluate("""()=>{closeSheet(true);S.payday=30;const f=freeCash();window.__g1=proAdd(Math.round(f*0.05),'gustos','SODA LA ESQUINA','pegado').id;
+                  window.__g2=proAdd(Math.round(f*0.05),'otros','','mano').id;proAdd(Math.round(S.essentials*0.5),'casa','','mano');save();render();}""")
                 await pg.wait_for_timeout(700)
-                est = await pg.evaluate("()=>({on:proOn(),ready:pfReady(),q:JSON.parse(JSON.stringify(S.pro.q)),box:proBox(),sal:S.salary,demo:S.demo,lang:S.lang,dark:document.documentElement.dataset.theme||matchMedia('(prefers-color-scheme: dark)').matches})")
-                R[f'ok_{p}pro_prendido'] = est['on'] and est['ready'] and est['q']['on'] is True and est['box'] is not None and est['lang'] == lang
-                R[f'info_{p}estado'] = {'box': est['box'], 'q': est['q'], 'demo': est['demo']}
+                est = await pg.evaluate("()=>({on:proOn(),ready:pfReady(),q:JSON.parse(JSON.stringify(S.pro.q)),bg:bgState(),sal:S.salary,demo:S.demo,lang:S.lang})")
+                R[f'ok_{p}pro_prendido'] = (est['on'] and est['ready'] and est['q']['on'] is True and est['bg']['ok'] is True and est['bg']['G'] > 0 and est['lang'] == lang
+                                            and any(g['r'] < 0 for g in est['bg']['grp']) and freeCash_ok(est))
+                R[f'info_{p}estado'] = {'G': est['bg']['G'], 'X': est['bg']['X'], 'q': est['q'], 'demo': est['demo']}
                 # (c) Tu plata con el PRO
                 await pg.evaluate("()=>window.scrollTo(0,0)"); await pg.wait_for_timeout(300)
                 f = await pg.evaluate(FUERA, '#view')
@@ -176,9 +195,20 @@ async def caso(nueva):
                     R[f'info_{p}c_tuplata'] = f
                 gv = await pg.evaluate(CAJ, '#view')
                 mv = ok_pares_vista(gv, W)
-                R[f'ok_{p}c_tuplata_pares'] = mv == [] and any(g['id'] == 'pfWkC' for g in gv) and any(len(g['c']) == 2 and g['c'][0]['id'] == 'pfQ1' for g in gv)
+                R[f'ok_{p}c_tuplata_pares'] = mv == [] and any(len(g['c']) == 2 and g['c'][0]['id'] == 'pfQ1' for g in gv)
                 if mv:
                     R[f'info_{p}c_tuplata_pares'] = mv
+                # (b) la tarjeta de lo básico: 5 grupos y la sexta en 2 × 3 pareja (a 320 se mide si caben 2 columnas)
+                ok_t, cols = ok_tarjeta(gv, W)
+                R[f'ok_{p}b_tarjeta'] = ok_t
+                R[f'info_{p}b_columnas'] = cols
+                R[f'ok_{p}b_rotulos'] = rotulos_ok([g for g in gv if 'bg-caj' in (g.get('cls') or '') and g['id'] == ''])
+                R[f'info_{p}b_tarjeta'] = [[(x['t'], x['l'], x['w'], x['top'], x['h'], x['n'], x['rotas']) for x in gg['c']] for gg in gv if 'bg-caj' in (gg.get('cls') or '')]
+                R[f'ok_{p}b_pasado_en_negrita'] = await pg.evaluate("()=>!![...document.querySelectorAll('#bgCard [data-g] b,#bgCard [data-g] strong')].some(x=>x.textContent.trim()===t('bg_over'))")
+                f1 = await pg.evaluate(FUERA, '#bgCard')
+                R[f'ok_{p}b_tarjeta_dentro'] = limpio(f1)
+                if not limpio(f1):
+                    R[f'info_{p}b_tarjeta_dentro'] = f1
                 # (c) las hojas del PRO
                 for nom, js in HOJAS:
                     await hoja(pg, js)
@@ -186,10 +216,6 @@ async def caso(nueva):
                     R[f'ok_{p}c_{nom}'] = limpio(f) and await pg.evaluate("()=>document.getElementById('sheet').classList.contains('open')")
                     if not limpio(f):
                         R[f'info_{p}c_{nom}'] = f
-                    if nom == 'porsemana':
-                        g = await pg.evaluate(CAJ, '#sheetBody')
-                        R[f'ok_{p}b_porsemana'] = est['box']['k'] == 'week' and ok_semana(g, W, 'normal')
-                        R[f'info_{p}b_porsemana'] = [[(x['t'], x['l'], x['w'], x['n']) for x in gg['c']] for gg in g]
                     if nom == 'ingreso':
                         g = await pg.evaluate(CAJ, '#sheetBody')
                         R[f'ok_{p}a_ingreso'] = ok_ingreso(g, W)
@@ -200,26 +226,13 @@ async def caso(nueva):
                 g = await pg.evaluate(CAJ, '#sheetBody')
                 R[f'ok_control_{p}a_ingreso_3'] = ok_ingreso3(g, W)
                 await pg.evaluate("()=>{closeSheet(true);S.pro.q.on=true;save();render();}"); await pg.wait_for_timeout(300)
-                # (b) con d < 7 (día de pago el 24: «Hasta el 24») y con r < 0 («No alcanza por»)
-                old = await pg.evaluate("()=>S.payday")
-                await pg.evaluate("()=>{S.payday=24;save();render();}"); await pg.wait_for_timeout(500)
-                await hoja(pg, "shPxWeek()")
-                bx = await pg.evaluate("()=>proBox()")
-                g = await pg.evaluate(CAJ, '#sheetBody')
-                f = await pg.evaluate(FUERA, '#sheet')
-                R[f'ok_{p}b_porsemana_hastael'] = bx['k'] == 'until' and bx['d'] < 7 and ok_semana(g, W, 'until') and limpio(f)
-                R[f'info_{p}b_porsemana_hastael'] = [[(x['t'], x['l'], x['w'], x['n']) for x in gg['c']] for gg in g]
-                await pg.evaluate("(o)=>{closeSheet(true);S.payday=o;proAdd(Math.round(freeCash()+150000),'gus','TIENDA','mano');render();}", old)
+                # cuando no alcanza (G > free): «Lo que te queda» en rojo / «No alcanza por», sin «Por día» (B7, C5); la pantalla sigue dentro
+                await pg.evaluate("()=>{proAdd(Math.round(freeCash()+150000),'otros','TIENDA','mano');render();}")
                 await pg.wait_for_timeout(500)
-                await hoja(pg, "shPxWeek()")
-                bx = await pg.evaluate("()=>proBox()")
-                g = await pg.evaluate(CAJ, '#sheetBody')
+                R[f'ok_{p}no_alcanza'] = await pg.evaluate("()=>{const b=bgState();return b.ok&&b.G>freeCash()&&dayAmount()===0&&!document.getElementById('mnDay');}")
+                await hoja(pg, "shBgList('otros')")
                 f = await pg.evaluate(FUERA, '#sheet')
-                R[f'ok_{p}b_porsemana_noalcanza'] = bx['k'] == 'short' and ok_semana(g, W, 'short') and limpio(f)
-                R[f'info_{p}b_porsemana_noalcanza'] = [[(x['t'], x['l'], x['w'], x['n']) for x in gg['c']] for gg in g]
-                if not limpio(f):
-                    R[f'info_{p}c_noalcanza'] = f
-                await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(300)
+                R[f'ok_{p}c_lista_otros_noalcanza'] = limpio(f)
                 await pg.evaluate("()=>window.scrollTo(0,0)")
                 f = await pg.evaluate(FUERA, '#view')
                 R[f'ok_{p}c_tuplata_noalcanza'] = limpio(f)

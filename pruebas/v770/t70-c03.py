@@ -1,4 +1,9 @@
-"""t70-c03 · spec 6q.4 3, 8–11 y 70-Q5, 70-Q6, 70-Q11: la hoja del PRO, la del ingreso con la quincena, «Lo básico», «Por semana» y la quincena.
+"""t70-c03 · spec 6q.4 3, 8–11 y 70-Q5, 70-Q6, 70-Q11, al día con 6u.4 (v7.80): la hoja del PRO, la del ingreso con la quincena, «Lo básico» y la quincena.
+
+Cambios con 6u: al activar el PRO sin grupos guardados se abre «Cuánto va a cada grupo» (6u.4 pantalla 5, B0) en vez de dejar la pantalla sola; «Lo básico» con el PRO apagado
+sigue abriendo la hoja del PRO (pantalla 6: «con el PRO apagado, todo queda como hoy») y con el PRO prendido y lo básico anotado lleva a la tarjeta (pantalla 6 y 80-Q5: la
+puerta de la hoja «Lo básico» y la fila «Lo básico» de «Tu mes»); la hoja «Por semana» (N3) salió (6u.3): ya no hay `pf-week` y la cajita no existe. La quincena y la hoja de la
+quincena siguen (B9), con un gasto en «Otros» para que «Lo gastado» no sea 0.
 
   - La hoja del PRO: la etiqueta de 72, «Presupuesto PRO», una frase, el precio gris, «Activar el PRO» y «Ahora no» del mismo ancho y alto;
     «Activar» la prende y deja Tu plata; abierta otra vez dice «Apagar el PRO»; apagar deja los gastos guardados (R14).
@@ -6,9 +11,9 @@
   - El ingreso, con el PRO: «Cambiar» pregunta «¿Cada cuánto te pagan?»; «Por quincena» con ₡0, con lo de todo el mes o más no guarda (se
     sacude y sigue abierto); con ₡700,000 guarda y la hoja cerrada tiene 4 cajitas («Del 1 al 15 · ₡700,000») sin «Si te pagan por quincena…»;
     «Una vez al mes» apaga la quincena y deja el monto.
-  - La hoja «Por semana» (N3): con d ≥ 7, 2 × 2 («Lo gastado», «Te queda hoy», «Por día · entre {d} días», «Redondeado») y la última = la cajita.
+  - (retirado, 6u.3) La hoja «Por semana» (N3): ya no hay; en su lugar, que no haya ninguna puerta `pf-week` ni `pf-wk` en Tu plata.
   - La hoja de la quincena (N8): Entra − Sale − Lo gastado = Queda = la cajita, en las dos cajas.
-Falla con la v7.66. Mutantes: m50 (la quincena guarda aunque a ≥ lo de todo el mes), m51 (sin la cuarta cajita).
+Falla con la v7.70.4 (al activar no se abre «Cuánto va a cada grupo» y «Lo básico» no lleva a la tarjeta). Mutantes: m50 (la quincena guarda aunque a ≥ lo de todo el mes), m51 (sin la cuarta cajita).
 """
 import datetime
 from _v770 import solo_este, est_pro, gasto, poner, reloj_de, money
@@ -18,17 +23,33 @@ HOJA = r"""()=>{const b=document.getElementById('sheetBody');return {open:docume
   caj:[...b.querySelectorAll('.cajita')].map(x=>x.innerText.replace(/\s+/g,' ').trim()),seal:!!b.querySelector('.pf-seal-72'),
   btns:[...b.querySelectorAll('.pf-two .btn')].map(x=>{const r=x.getBoundingClientRect();return [x.textContent,Math.round(r.width),Math.round(r.height),x.className];}),
   shake:!!b.querySelector('.shake'),pro:S.pro?JSON.parse(JSON.stringify(S.pro)):null,tab,
-  T:{on:t('pf_on'),off:t('pf_off'),no:t('pp_off_no'),t:t('pp_off_t'),q1:t('pp_q1'),quin:t('ing_quin'),ask:t('pp_q_ask'),spent:t('pp_spent_k'),today:t('pp_today'),round:t('day_round'),day:t('day_eb')}};}"""
+  T:{on:t('pf_on'),off:t('pf_off'),no:t('pp_off_no'),t:t('pp_off_t'),q1:t('pp_q1'),quin:t('ing_quin'),ask:t('pp_q_ask'),spent:t('pp_spent_k')}};}"""
+
+
+PERDIDOS = []
 
 
 async def tocar(pg, sel, ms=600):
-    await pg.click(sel); await pg.wait_for_timeout(ms)
+    # un toque o un campo que no está (la pantalla no quedó como debía) se anota en ok_toques en vez de tumbar el caso: un mutante lo agarra por un valor, no por una excepción
+    try:
+        await pg.click(sel, timeout=4000)
+    except Exception:
+        PERDIDOS.append(sel)
+    await pg.wait_for_timeout(ms)
+
+
+async def llenar(pg, sel, v):
+    try:
+        await pg.fill(sel, v, timeout=4000)
+    except Exception:
+        PERDIDOS.append(sel)
 
 
 async def caso(nueva):
     R = {}
+    del PERDIDOS[:]
     ctx, pg, errs = await nueva(390, 844, reloj=reloj_de(H))
-    est = est_pro([gasto(1, '2026-10-05', 35000, 'gus')], on=False, salary=1000000, essentials=400000, payday=30)
+    est = est_pro([gasto(1, '2026-10-05', 35000, 'otros')], on=False, salary=1000000, essentials=400000, payday=30)
     await poner(pg, est)
     if not await pg.evaluate("()=>typeof shPro==='function'"):
         R['ok_hay'] = False; await ctx.close(); return R
@@ -40,17 +61,34 @@ async def caso(nueva):
                         and a['btns'][0][1:3] == a['btns'][1][1:3] and a['btns'][0][3] == a['btns'][1][3])
     await tocar(pg, '#sheetBody [data-action=pf-toggle]', 800)
     b = await pg.evaluate(HOJA)
-    R['ok_prende'] = (not b['open']) and b['pro']['on'] is True and b['tab'] == 'savings' and len(b['pro']['g']) == 1
+    # 6u.4 pantalla 5 (B0): al activar sin grupos guardados se abre «Cuánto va a cada grupo» con «Hoy tenés {ess} de lo básico.» (6u.5, copiado del spec)
+    R['info_prende'] = {'h3': b['h3'], 'txt': b['txt'][:160], 'tab': b['tab'], 'on': b['pro']['on']}
+    R['ok_prende'] = b['pro']['on'] is True and b['tab'] == 'savings' and len(b['pro']['g']) == 1 and 'grp' not in b['pro']
+    R['ok_prende_abre_los_grupos'] = b['open'] and b['h3'] == 'Cuánto va a cada grupo' and 'Hoy tenés ' + money(400000) + ' de lo básico.' in b['txt']
+    await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(400)
     await tocar(pg, '#view [data-action=pf-pro]')
     c = await pg.evaluate(HOJA)
     R['ok_dice_apagar'] = c['btns'][0][0] == c['T']['off']
     await tocar(pg, '[data-action=sheet-back]', 500)
-    # «Lo básico» abre la hoja del PRO
+    # con el PRO apagado «Lo básico» sigue abriendo la hoja del PRO (6u.4 pantalla 6: «todo queda como hoy»)
+    await pg.evaluate("()=>{S.pro.on=false;save();render();}"); await pg.wait_for_timeout(400)
     await pg.evaluate("()=>shEss()"); await pg.wait_for_timeout(500)
     await tocar(pg, '#sheetBody [data-action=pf-pro]')
     d = await pg.evaluate(HOJA)
-    R['ok_lo_basico'] = d['h3'] == d['T']['t']
+    R['ok_lo_basico_apagado'] = d['open'] and d['h3'] == d['T']['t']
     await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(400)
+    # con el PRO prendido y lo básico repartido (bgSave de 6u.6), la puerta de la hoja «Lo básico» y la fila «Lo básico» de «Tu mes» llevan a la tarjeta (80-Q5)
+    await pg.evaluate("()=>{S.pro.on=true;bgSave({casa:150000,comida:100000,pasajes:50000,familia:40000,gustos:60000});save();tab='savings';render();}"); await pg.wait_for_timeout(500)
+    puertas = {}
+    for nom, abrir, sel in (('hoja', "()=>{tab='today';render();shEss();}", '#sheetBody .doors .door'), ('tumes', "()=>{tab='savings';render();}", '#payOrder [data-action=ess]')):
+        await pg.evaluate(abrir); await pg.wait_for_timeout(500)
+        await tocar(pg, sel, 900)
+        puertas[nom] = await pg.evaluate("()=>({sheet:document.getElementById('sheet').classList.contains('open'),tab,card:!!document.getElementById('bgCard'),ess:S.essentials})")
+        await pg.evaluate("()=>{closeSheet(true);tab='today';render();}"); await pg.wait_for_timeout(400)
+    R['info_puertas'] = puertas
+    R['ok_lo_basico_prendido'] = all((not v['sheet']) and v['tab'] == 'savings' and v['card'] and v['ess'] == 400000 for v in puertas.values())
+    await pg.evaluate("()=>{tab='savings';render();}"); await pg.wait_for_timeout(400)
+    R['ok_sin_por_semana'] = await pg.evaluate("()=>!document.querySelector('#view [data-action=pf-week],#view [data-action=pf-wk],#mnWeek')")
     # el ingreso
     await pg.evaluate("()=>shIng(true)"); await pg.wait_for_timeout(500)
     e = await pg.evaluate(HOJA)
@@ -58,14 +96,17 @@ async def caso(nueva):
     await tocar(pg, '#sheetBody [data-action=pf-qm][data-v=q]', 300)
     malos = []
     for v in ('0', '1000000', '1500000'):
-        await pg.fill('#sQ1', v)
+        await llenar(pg, '#sQ1', v)
         await tocar(pg, '#sheetBody [data-action=ing-save]', 400)
         x = await pg.evaluate(HOJA)
         if not (x['open'] and x['shake'] and x['pro']['q']['on'] is False):
             malos.append(v)
+            if not x['open']:       # guardó y cerró la hoja (lo que no debe): se vuelve a abrir para que el caso siga y diga cuál falló, no que se caiga
+                await pg.evaluate("()=>shIng(true)"); await pg.wait_for_timeout(500)
+                await tocar(pg, '#sheetBody [data-action=pf-qm][data-v=q]', 300)
     R['info_no_guarda'] = malos
     R['ok_no_guarda'] = not malos
-    await pg.fill('#sQ1', '700000')
+    await llenar(pg, '#sQ1', '700000')
     await tocar(pg, '#sheetBody [data-action=ing-save]', 700)
     f = await pg.evaluate(HOJA)
     R['info_guarda'] = f['caj']
@@ -77,25 +118,21 @@ async def caso(nueva):
     g = await pg.evaluate(HOJA)
     R['ok_una_vez'] = g['pro']['q'] == {'on': False, 'a': 700000} and len(g['caj']) == 3 and g['T']['quin'] in g['txt']
     await pg.evaluate("()=>{S.pro.q={on:true,a:700000};save();closeSheet(true);render();}"); await pg.wait_for_timeout(400)
-    # «Por semana» (hoy 10, día de pago 30: d = 20)
-    await tocar(pg, '#view [data-action=pf-week]')
-    h = await pg.evaluate(HOJA)
-    caja = await pg.evaluate("()=>{const b=proBox();return [b.n,b.per,b.r,b.G,b.d];}")
-    R['info_semana'] = {'hoja': h['caj'], 'box': caja}
-    T = h['T']
-    R['ok_semana'] = h['caj'] == [f"{T['spent']} −{money(caja[3])}", f"{T['today']} {money(caja[2])}", f"{T['day']} {money(caja[1])} " + await pg.evaluate("(n)=>t('pp_over',{n})", caja[4]), f"{T['round']} {money(caja[0])}"]
-    await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(400)
     # la quincena: Entra − Sale − Lo gastado = Queda = la cajita
     await tocar(pg, '#view [data-action=pf-quin]')
     q = await pg.evaluate("""()=>{const n=s=>{s=s.replace(/[^0-9−-]/g,'').replace('−','-');return +s;};return [...document.querySelectorAll('#sheetBody .pf-qbox')].map(b=>[...b.querySelectorAll('.runway strong')].map(x=>n(x.textContent)));}""")
     cj = await pg.evaluate("""()=>[...document.querySelectorAll('#view #pfQuin .cajita .num')].map(x=>+x.textContent.replace(/[^0-9−-]/g,'').replace('−','-'))""")
     R['info_quin'] = {'hoja': q, 'cajitas': cj}
-    R['ok_quin'] = len(q) == 2 and all(sum(r[:-1]) == r[-1] for r in q) and [q[0][-1], q[1][-1]] == cj and len(q[0]) == 4 and len(q[1]) == 3
+    R['ok_quin'] = (len(q) == 2 and all(sum(r[:-1]) == r[-1] for r in q) and [q[0][-1], q[1][-1]] == cj and len(q[0]) == 4 and len(q[1]) == 3
+                    and q[0][2] == -35000)      # B9: hoy 10, lo gastado desde el 1 = «Otros» ₡35,000 (los grupos, 0): «Lo gastado −₡35,000»
     # apagar deja los gastos
     await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(300)
     await tocar(pg, '#view [data-action=pf-pro]'); await tocar(pg, '#sheetBody [data-action=pf-toggle]', 700)
     k = await pg.evaluate(HOJA)
     R['ok_apaga_guarda'] = k['pro']['on'] is False and len(k['pro']['g']) == 1
+    R['ok_toques'] = PERDIDOS == []
+    if PERDIDOS:
+        R['info_toques_perdidos'] = PERDIDOS[:6]
     R['errores'] = errs
     await ctx.close()
     return R

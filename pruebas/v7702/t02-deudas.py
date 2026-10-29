@@ -80,8 +80,10 @@ async def caso(nueva):
         if k == 'i_una_de_varias_pro':
             bs = [b for b in (L['mes'] or {}).get('barras', []) if b['c'] == '--ring-2']
             R[f'info_{k}_barras_deudas'] = bs
-            R[f'ok_{k}_una_barra'] = len(bs) == 1
-            R[f'ok_{k}_barra_debajo_de_la_segunda'] = len(bs) == 1 and len(fd) == 2 and bs[0]['r'][1] >= fd[1]['r'][1] - 0.5 and not (fd[0]['r'][1] - 0.5 <= bs[0]['r'][1] <= fd[0]['r'][3] + 0.5)
+            # v7.80, spec 6u.3 (1A, Wilmer 29 oct 00:27:32Z): las barras de «Tu mes» salen; «lo que 6t dice de la barra del PRO ya no se dibuja.
+            # Las filas y sus montos de 6t no cambian». Antes (v7.70.2): una barra debajo de la segunda fila.
+            R[f'ok_{k}_sin_barras_v780'] = len((L['mes'] or {}).get('barras', [])) == 0
+            R[f'ok_{k}_control_mes_leido'] = bool(L['mes']) and len(fd) == 2
         R[f'errores_{k}'] = errs
         await ctx.close()
     return R
