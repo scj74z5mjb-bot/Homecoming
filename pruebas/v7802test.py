@@ -16,7 +16,7 @@ Contra la v7.80.1 (la de antes del cambio) FALLAN p01, p02, p03 (lo mismo con es
 
 Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
-  APP_DIR=/ruta/a/app python v7802test.py        (sin APP_DIR: /tmp/claude-0/w7802p/app)
+  APP_DIR=/ruta/a/app python v7802test.py        (sin APP_DIR: ../app)
   SOLO=p02,p05 python v7802test.py                uno o varios
 Las otras pruebas de pruebas/ no se tocan. Chromium sin service worker, 440×956, reloj fijo; se toca de verdad (page.click).
 """
@@ -24,7 +24,7 @@ import asyncio, functools, http.server, json, os, sys, threading
 
 from playwright.async_api import async_playwright
 
-APP_DIR = os.path.abspath(os.environ.get('APP_DIR') or '/tmp/claude-0/w7802p/app')
+APP_DIR = os.path.abspath(os.environ.get('APP_DIR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app'))
 CHROME = os.environ.get('CHROME') or next((p for p in ('/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', '/opt/pw-browsers/chromium') if os.path.exists(p)), None)
 SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
 RELOJ = '2026-10-28T10:00:00-06:00'
