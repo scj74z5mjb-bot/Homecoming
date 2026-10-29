@@ -47,4 +47,56 @@ END {
   if (filas == 0) { print "FALLA: ninguna fila con id"; n++ }
   if (n) { print n " falla(s)"; exit 1 }
   print "OK"
-}' "$f"
+}' "$f" || fallo=1
+
+# Barrido: lo que quedó a medias en git tiene que tener su fila.
+# Sin las ramas no se puede saber: eso también es falla.
+[ "${SIN_BARRIDO:-}" = 1 ] && { [ "${fallo:-0}" = 1 ] && exit 1; echo "barrido: saltado (SIN_BARRIDO=1)"; exit 0; }
+python3 - "$f" <<'PY' || fallo=1
+import re, subprocess, sys
+lista = open(sys.argv[1], encoding='utf-8').read()
+ramas = ['origin/claude/dreamy-faraday-wt46rh', 'origin/claude/investigacion-finerd',
+         'origin/claude/tablero', 'origin/beta-prueba']
+def git(*a):
+    return subprocess.run(['git', *a], capture_output=True, text=True).stdout
+fallas = []
+for r in ramas:
+    if not git('rev-parse', '--verify', '-q', r).strip():
+        fallas.append(f'falta la rama {r}: corré git fetch origin {r[7:]}')
+if fallas:
+    print('\n'.join('FALLA barrido: ' + x for x in fallas)); sys.exit(1)
+# A) Un archivo de docs/ que en sus 5 primeras líneas dice que quedó a medias.
+cabeza = re.compile(r'INCOMPLETO|PARAD[OA]\b|parad[oa] por (el )?l[íi]mite|se par[óo] por (el )?l[íi]mite')
+vistos = set()
+for r in ramas[:3]:
+    for ruta in git('ls-tree', '-r', '--name-only', r, '--', 'docs').split():
+        if not ruta.endswith('.md') or ruta in vistos: continue
+        if ruta.startswith(('docs/respaldo-auto/', 'docs/BITACORA')) or ruta == 'docs/PENDIENTES.md': continue
+        txt = '\n'.join(git('show', f'{r}:{ruta}').split('\n')[:5])
+        if cabeza.search(txt):
+            vistos.add(ruta)
+            if ruta not in lista: fallas.append(f'{ruta} ({r[7:]}) dice que quedó a medias y no está en la lista')
+# B) Un commit desde el 14 oct que dice que se paró por el límite.
+log = git('log', '--remotes', '--since=2026-10-14', '--format=%h %s', '-E', '-i',
+          '--grep=parad[oa] por (el )?l[íi]mite|se par[óo] por (el )?l[íi]mite')
+for linea in log.splitlines():
+    h = linea.split()[0][:7]
+    if h not in lista: fallas.append(f'commit {linea[:90]} se paró y no está en la lista')
+# C) El spec publicado deja algo para otra tanda o fuera de esta versión.
+spec = git('show', 'origin/beta-prueba:docs/HOMECOMING-v7-SPEC.md').split('\n')
+marca = re.compile(r'tanda aparte|otra tanda|no se construye en esta versi[óo]n|[Ss]igue abierto|[Qq]ueda para Wilmer')
+seccion = ''
+for n, l in enumerate(spec, 1):
+    m = re.match(r'#{2,4} (\S+)', l)
+    if m: seccion = m.group(1).rstrip('.,·')
+    if not marca.search(l): continue
+    q = re.search(r'\b\d\d-Q\d+\b', l)
+    ancla = q.group(0) if q else seccion
+    if not re.search(r'(?<![\w.])' + re.escape(ancla) + r'(?![\w])', lista):
+        fallas.append(f'spec línea {n} (sección {ancla}) deja algo aparte y la lista no nombra «{ancla}»')
+if fallas:
+    print('\n'.join('FALLA barrido: ' + x for x in fallas)); print(f'{len(fallas)} falla(s) del barrido'); sys.exit(1)
+print('barrido: OK')
+PY
+[ "${fallo:-0}" = 1 ] && exit 1
+exit 0
