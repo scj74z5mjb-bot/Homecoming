@@ -19,7 +19,7 @@ import asyncio, datetime, json, math, os, re, sys, traceback
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', 'lista6l'))
 sys.path.insert(0, os.path.join(AQUI, '..', 'v763'))
-from _comun import APP, BASE, CHROME, FUENTE, KEY_POR_DEFECTO, deuda, estado, pago, esperar, cerrar_recorrido  # noqa: E402,F401
+from _comun import APP, BASE, CHROME, FUENTE, KEY_POR_DEFECTO, deuda, estado, pago, esperar, cerrar_recorrido, toca_afuera  # noqa: E402,F401
 from _v763 import contraste, mismo_color, vigilar  # noqa: E402,F401
 from playwright.async_api import async_playwright  # noqa: E402
 
@@ -270,12 +270,12 @@ async def cerrar_hoja(pg):
     for _ in range(4):
         if not await hoja_abierta(pg):
             break
-        await pg.click('#shade', position={'x': 100, 'y': 8}); await esperar(pg, 450)
+        await toca_afuera(pg, position={'x': 100, 'y': 8}); await esperar(pg, 450)
 
 
 async def un_toque_al_fondo(pg):
     """Toca el fondo (#shade) UNA sola vez, como quien cierra la hoja de arriba (cerrar_hoja toca hasta cuatro veces y tapa una pila de más)."""
-    await pg.click('#shade', position={'x': 100, 'y': 8}); await esperar(pg, 500)
+    await toca_afuera(pg, position={'x': 100, 'y': 8}); await esperar(pg, 500)
 
 
 async def tx_app(pg, k, **v):
