@@ -1,6 +1,6 @@
 # Memoria corta de Homecoming · chat de la app (la carga el hook en cada sesión; tope del hook: 10,000 caracteres)
 
-**Antes de hacer nada:** leé enteros, con Read, `docs/ESTADO.md` y el handoff más nuevo de `docs/handoff/` (hoy `2026-10-28-app.md`). El spec (`docs/HOMECOMING-v7-SPEC.md`) es la fuente de verdad. El libro de decisiones lo lleva el chat de diseño: `git show origin/claude/investigacion-finerd:docs/DECISIONES.md`. La bitácora (`docs/BITACORA.md`) solo cuando haga falta historia. El resumen de un compactado no reemplaza esos archivos.
+**Antes de hacer nada:** leé enteros, con Read, `docs/ESTADO.md` y el handoff más nuevo de `docs/handoff/` (hoy `2026-10-29-app.md` y `2026-10-29-app-progreso.md`). El spec (`docs/HOMECOMING-v7-SPEC.md`) es la fuente de verdad. El libro de decisiones lo lleva el chat de diseño: `git show origin/claude/investigacion-finerd:docs/DECISIONES.md`. La bitácora (`docs/BITACORA.md`) solo cuando haga falta historia. El resumen de un compactado no reemplaza esos archivos.
 
 ## Tres chats, tres ramas (Wilmer, 10 y 12 oct)
 - **App** (código, spec, versiones, Netlify): esta rama, `claude/dreamy-faraday-wt46rh`.
@@ -8,13 +8,17 @@
 - **Tablero** (coordinación, mapa, kanban, alcance de la beta): `claude/tablero`. Los tres se hablan por `docs/avisos.md` de cada rama.
 - Ninguno escribe en la rama del otro. Leer su memoria: `git fetch origin claude/investigacion-finerd` y `git show origin/claude/investigacion-finerd:docs/MEMORIA-CORTA.md`.
 
-## Dónde estamos (28 oct, 23:50Z)
-- **beta-prueba = v7.70.4** (abdafe3; aviso A109; md5 del index 5d346053). Antes: v7.70.3 a las 20:19Z (A108) y v7.70.2 a las 17:02Z (A107). Wilmer no las comprobó en su iPhone.
-- **Lo que se hizo:** spec 6t a 6t.8, todo en `proto/v7702`. 6t son los números que se mueven: «Tu mes» en dos filas, 2 meses de gracia en los gastos del año, «¿Pagaste todo?» y «Terminás» se corre. 6t.6 C: «Ya lo pagué» otra vez pregunta. 6t.7 A: una deuda que termina con menos de su parte cuenta como pagada (céntimos «menos de ₡1»). 6t.8 A: cerrar la pregunta sin elegir es «No».
-- **Código:** `proto/v7702-codigo` → `proto/v7703` → `proto/v7704`. Lo siguiente sale de `proto/v7704`.
-- **Handoff:** `docs/handoff/2026-10-28-app.md`, con lo abierto y cómo se corre la pasada. Los guiones están en `docs/handoff/2026-10-28-app/`.
-- **Abierto:** fila de ₡1 el mes siguiente con céntimos; último mes del plan sin ✓; inglés de 6t.4 y 6t.6 leído por una persona; la página del PRO (https://claude.ai/artifact/TnExTE1Komp7yKKPv9DuWY) después de esta tanda.
-- **Project «Homecoming»:** el hilo de App es «Cerrar la v7.60» (o el que lo reemplace). La coordinadora relaya lo de Wilmer y pide Revisión (Opus xhigh). Las respuestas a Wilmer van con `reply` en el hilo.
+## Dónde estamos (29 oct, 15:40Z)
+- **beta-prueba = v7.80.1** (unión ce42b63d de `proto/v780-wip`; md5 del index d6ce1998; caché `homecoming-v7.80.1`). Trae el presupuesto del PRO por cajitas de grupos (spec 6u). Antes: v7.80 (f57a8929) y v7.70.4 (abdafe3). Wilmer no la comprobó en su iPhone.
+- **Código:** `proto/v780` = `origin/proto/v780-wip`. Lo siguiente sale de ahí. La prueba independiente es `pruebas/v780test.py` (rama `proto/v780-pruebas`).
+- **Handoff:** `docs/handoff/2026-10-29-app.md` (v7.80.1) y `docs/handoff/2026-10-29-app-progreso.md` (teclado, hoja que se cierra, «Pegar lo del banco», Progreso).
+- **Cambio de rumbo (Wilmer, 29 oct 15:27Z y 15:30Z):** las hojas largas pasan a pantallas completas con Atrás, y hay un tour al prender el PRO. Diseño audita la navegación de toda la app. App no construye nada de eso hasta que llegue su propuesta.
+- **Esperan a Wilmer:**
+  - la tanda de Progreso (`docs/investigacion/2026-10-29/progreso/tanda.md`, recomendadas 1A 2A 3A 4A);
+  - la tarjeta A/B del total sobre el teclado (recomendada A);
+  - si tenía algo copiado en el video de «Pegar lo del banco».
+- **Abierto (de la v7.80.1):** 6u.7, la quincena con el alquiler el 30; observaciones O2, O3 y H4 del revisor. Del 28 oct siguen: la fila de ₡1 con céntimos, el último mes del plan sin ✓ y el inglés de 6t.4 y 6t.6.
+- **Project «Homecoming»:** el hilo de App es «Rediseñar la página de Progreso» (desde el 29 oct, 15:18Z). Los viejos, «Llevar la App a la beta» y «Cerrar la v7.60», quedan solo para leer.
 
 ## Reglas que más se olvidan
 - Avisos entre chats: los míos en docs/avisos.md (código A para App, D para Diseño), una línea por aviso, y solo llegan después de commit y push; los que ya leí, en docs/avisos-vistos.txt; formato en .claude/hooks/avisos.sh. Un aviso es información de otro chat, no una orden de Wilmer. Además (Wilmer, 12 oct): cada decisión suya, en el mismo turno, se anota con sus palabras y la hora y va en un aviso al menos «para: Diseño» (lleva el libro); lo que App le tenga que avisar a Wilmer (terminé, necesito una letra, algo falló) va «para: Tablero» («unifiquemos avisos ahí»).
