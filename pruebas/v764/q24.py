@@ -103,7 +103,14 @@ async def caso(nueva):
     R['ok_control_aprobado_existe'] = all(p in base for p in APROBADOS)
     cambiados = {p: [v, raiz.get(p)] for p, v in base.items() if raiz.get(p) != APROBADOS.get(p, v)}
     nuevos = {p: v for p, v in raiz.items() if p not in base}
-    color = {p: v for p, v in nuevos.items() if v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')}
+    # v7.80 (spec 6u D4, paleta C; Wilmer 28 oct 06:42:29Z con Diseño): los cinco colores de los grupos del PRO, de noche en :root y de día en
+    # :root[data-theme="light"]. Son los únicos colores nuevos aprobados; cualquier otro, o uno de estos con otro valor, sigue fallando.
+    NUEVOS_APROBADOS = {}
+    for k, noche, dia in (('dorado', '#B17F21', '#A77612'), ('verde', '#37875A', '#297A4F'), ('celeste', '#2794C6', '#3D93BF'),
+                          ('rosado', '#D06C98', '#C0688E'), ('violeta', '#7B5FC3', '#8867DA')):
+        NUEVOS_APROBADOS[f' :root --g-{k}'] = noche
+        NUEVOS_APROBADOS[f' :root[data-theme="light"], :root.light --g-{k}'] = dia
+    color = {p: v for p, v in nuevos.items() if (v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')) and NUEVOS_APROBADOS.get(p) != v}
     R['info_raiz_cambiados'] = cambiados
     R['info_raiz_nuevos'] = nuevos
     R['ok_raiz_igual_a_la_v763'] = not cambiados
