@@ -1052,10 +1052,10 @@ async def t2_01(E, o):
              any(re.search(r'8 oct|8 de octubre', q_) and 'todas las monedas' in q_ and '9f72bc7' in q_ for q_ in (re.sub(r'\s+', ' ', p_) for p_ in parrafos)))
 
 
-@caso('t3-01', 'Tarea · el caché es homecoming-v7.70.4 (v7.70.4, spec 6t.8; antes v7.70.3)')
+@caso('t3-01', 'Tarea · el caché es homecoming-v7.80 (v7.80, spec 6u; antes v7.70.4)')
 async def t3_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
-    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.70.4'])   # regla 3; v7.70.4 (spec 6t.8; antes v7.70.3, spec 6t.6 y 6t.7)
+    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.80'])   # regla 3; v7.70.4 (spec 6t.8; antes v7.70.3, spec 6t.6 y 6t.7)
 
 
 @caso('t3-02', 'Regla 5 de CLAUDE.md · nada de expresiones regulares con lookbehind «(?<» en app/index.html (rompen Safari viejo) · control: pasa con la base')
