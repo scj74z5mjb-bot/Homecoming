@@ -2184,7 +2184,7 @@ const BG_IDS=['casa','comida','pasajes','familia','gustos'],BG_C=['dorado','verd
 let BG_ARRIBA=false; /* spec 6u.1 · la tarjeta va debajo de «Lo que te queda» (B, 00:44:02Z); la prueba lo cambia para medir los dos lugares */
 function bgMigK(k){return typeof k==='string'&&Object.prototype.hasOwnProperty.call(BG_OLD,k)?BG_OLD[k]:k;}
 function bgMigX(x){if(!x||typeof x!=='object'||Array.isArray(x)||Object.prototype.hasOwnProperty.call(x,'__proto__'))return x;const k=bgMigK(x.k);if(k!==x.k){x.k=k;x.g=proGrp(k);}return x;} /* B3 · en el lugar: los gastos de la v7.70 pasan a los grupos nuevos */
-function bgBoot(){if(S.pro&&typeof S.pro==='object'&&Array.isArray(S.pro.g))S.pro.g.forEach(bgMigX);if(S.pro&&typeof S.pro==='object'&&'grp' in S.pro){const g=bgGrpClean(S.pro.grp,true);if(g)S.pro.grp=g;else delete S.pro.grp;}}
+function bgBoot(){if(S.pro&&typeof S.pro==='object'&&Array.isArray(S.pro.g)){S.pro.g.forEach(bgMigX);S.pro.g=S.pro.g.filter(x=>!!x&&typeof x==='object'&&!Array.isArray(x)&&PRO_K.includes(x.k));}if(S.pro&&typeof S.pro==='object'&&'grp' in S.pro){const g=bgGrpClean(S.pro.grp,true);if(g)S.pro.grp=g;else delete S.pro.grp;}}
 /* B1 · un S.pro.grp que llega: los 5 id una vez cada uno, a entero 0 ≤ a < 10¹², c de la paleta y Σ a > 0; si no, se descarta entero. Un nombre con < o > queda vacío (el de fábrica) */
 function bgGrpClean(a,zero){if(!Array.isArray(a)||a.length!==5)return null;const seen={};let sum=0;const out=[];
   for(const g of a){if(!g||typeof g!=='object'||Array.isArray(g)||Object.prototype.hasOwnProperty.call(g,'__proto__'))return null;if(!BG_IDS.includes(g.id)||seen[g.id])return null;seen[g.id]=1;
