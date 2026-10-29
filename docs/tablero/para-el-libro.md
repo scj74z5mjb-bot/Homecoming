@@ -529,3 +529,11 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - **Fecha nueva (lectura de Tablero, no es una cuenta de App):** ver el mapa, sección «Al 28 oct».
 - Aviso T091.
 
+
+## 29 oct 2026, 1:46 a. m. y 3:37 a. m. CR (07:46Z y 09:37Z) · v7.80 y v7.80.1 en beta-prueba: el presupuesto del PRO por cajitas (hilo de App; tomado de sus commits y su handoff)
+- **Textos de la v7.80** (03:38:12Z, 9:38 p. m. CR del 28 oct, hilo de App, cmsg_0133ZathTTJuAGqCPyYETvPGYA4yP8jA1412G1vxVHdRdi): «Ok, ya vi las cuatro preguntas en su página. Estoy de acuerdo a las recomendaciones. Entonces, vamos a proceder.» = **1A 2B 3B 4Sí**. La cuenta ya estaba aprobada a las 00:27:31Z (A110: 1A 2B 3Sí 4B).
+- **v7.80 subida a beta-prueba** (07:46Z; commit f57a8929; spec 6u): el presupuesto del PRO por cajitas de grupos. Salen «Por semana», «Esta semana», «Sin grupo» y las barras de «Tu mes».
+- **Lo que dejó el revisor** (08:14:42Z, 2:14 a. m. CR; palabras tomadas del commit ce42b63d, Tablero no leyó el mensaje): «1A 2B 3A 4A». 1A: «Ver los {n} gastos ›» solo con más de 2 gastos. 2B: «Log in» queda igual en inglés. 3A: el nombre del grupo lleva borde de campo. 4A: «No alcanza por» en el total de «Tu mes».
+- **v7.80.1 subida a beta-prueba** (09:37Z; unión ce42b63d de proto/v780-wip; caché homecoming-v7.80.1; md5 del index d6ce1998 igual al probado, según el handoff de App). Wil no la había probado en el iPhone al cerrar el hilo.
+- **Lo que la v7.80 dejó fuera sin preguntar:** el recorrido del PRO (spec 6u.5b, 80-Q7). Wil lo había pedido el 28 oct 02:31:11Z («Es vital»). Queda en `docs/PENDIENTES.md`, P001.
+- App no escribió los avisos de estas dos versiones (su `docs/avisos.md` termina en A111). Aviso T092.
