@@ -3770,6 +3770,12 @@ La consulta del 29 oct propone otro título para que no choque con «Lo que te q
   - cargar un ejemplo.
 - **Pantalla:** a 440, 390, 360 y 320, de día y de noche, con las dos letras. Ninguna cajita cortada y las parejas del mismo alto. Con `BG_ARRIBA` en los dos valores.
 - La prueba tiene que fallar con la v7.70.4.
+- **Contrato para la prueba** (lo que el código expone; la prueba no lee el código):
+  - `bgState()` devuelve `{ok, M, X, Sg, O, G, grp}`. `ok` es falso en B0 y B1b. `grp` trae los 5 en el orden de D1, cada uno `{id, n, a, c, s, r}`. Con `ok` falso, `G = 0`.
+  - `S.pro.grp` es el arreglo de B1. Los gastos siguen en `S.pro.g`, con `k` de B3.
+  - `bgSave(montos)` hace lo mismo que «Guardar» de «Cuánto va a cada grupo», con `montos` = `{casa, comida, pasajes, familia, gustos}`.
+  - En pantalla: la tarjeta es `#bgCard`; cada cajita, `#bgCard [data-g="<id>"]`; la fila de «Otros», `#bgOther`; el número grande de la tarjeta, `#bgCard .big`; el de «Lo que te queda», `#moneyCard .big`; la fila de `G` en «Tu mes», `#bgMore`.
+  - `BG_ARRIBA` es una constante global que la prueba puede cambiar antes de `render()`.
 
 ### 6u.7 · Abierto y aparte
 - Dónde va la tarjeta (6u.1).
