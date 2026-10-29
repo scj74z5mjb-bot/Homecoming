@@ -1,49 +1,102 @@
-"""t70-r05 · spec 6q.2 R3, R4 y R5 (PRO-3 A; T1 A): lo gastado del período, G = Q + máx(0, B − ess), con L ≤ d ≤ hoy y el grupo que manda k.
+"""t70-r05 · spec 6u.2 B4 a B7 (reemplazan R3, R4 y R5 de 6q): lo gastado del período por grupo y lo que se resta de «Lo que te queda».
 
-Casos fijos (C2 del borrador, hoy 20 oct, día de pago 30, lo básico ₡800,000): Gustitos de ₡10,000 el 29 set (L − 1), el 30 set (L), hoy y mañana;
-lo básico menor, igual y mayor que ess; día de pago 31 en noviembre y febrero; hoy = día de pago. Y 150 escenarios al azar (semilla 7705) contra
-pro_ref.gastado. Falla con la v7.66: no hay proSpent. Mutantes: M9 (cuenta antes de L), M10 (cuenta mañana), M11 (lo básico entero), M12 (d > L).
+Al día con 6u (v7.80). Lo que sigue valiendo de R4 es el período (B4: un gasto cuenta si L ≤ d ≤ hoy, desde el último día de pago, incluido, hasta hoy):
+los bordes L − 1, L, hoy y mañana, el día de pago 31 en noviembre y febrero y hoy = día de pago. Lo que cambia es la cuenta (B5 a B7):
+  s_i = Σ a del grupo i en el período, O = lo de «Otros», Sg = Σ s_i; M = Σ a_i (= lo básico, B0); X = M − Sg; r_i = a_i − s_i;
+  G = máx(0, Sg − M) + O; «Lo que te queda» = free − G; «Por día» = dayAmount() con free − G entre los días del período (B7).
+Se lee bgState() (6u.6) y dayAmount() (B7, con el contrato). Ya no hay grupo b / q: Gustitos es un grupo más y cuenta contra lo básico (B3: «lo que anotó en
+Gustitos cuenta en sus grupos nuevos»), y g no se mira (B3: «g deja de usarse»).
+
+Casos fijos (hoy 20 oct, día de pago 30, lo básico ₡800,000, repartido 35/25/15/10 % y el resto en Gustitos: casa 280,000, comida 200,000, pasajes 120,000,
+familia 80,000, gustos 120,000), con (Sg, O, X, G) escritos a mano desde B5 a B7; los de borde de 6q con «Otros» donde estaba Gustitos o Sin grupo. Y 150
+escenarios al azar (semilla 7705) contra pro_ref.bg: bgState() (ok, M, X, Sg, O, G, s_i, r_i), X = Σ r_i, «Por día»; con grupos buenos, que no suman (B0), en 0
+y sin guardar (G = 0, B1d).
+Falla con la v7.70.4: no hay bgState ni los k nuevos (todos los fijos y el azar). Mutantes: b03 a b07 de mutantes.py.
 """
 import datetime
 from _v770 import solo_este, est_pro, gasto, leer_con, M
 from _azar import al_azar
 
 H = datetime.date(2026, 10, 20)
+# (nombre, hoy, gastos, día de pago, (Sg, O, X, G))
 FIJOS = [
-    ('borde_L-1', H, [gasto(1, '2026-09-29', 10000, 'gus')], 30, 0),
-    ('borde_L', H, [gasto(1, '2026-09-30', 10000, 'gus')], 30, 10000),
-    ('hoy', H, [gasto(1, '2026-10-20', 10000, 'gus')], 30, 10000),
-    ('manana', H, [gasto(1, '2026-10-21', 10000, 'gus')], 30, 0),
-    ('basico_menor', H, [gasto(1, '2026-10-05', 799999, 'com')], 30, 0),
-    ('basico_igual', H, [gasto(1, '2026-10-05', 400000, 'com'), gasto(2, '2026-10-06', 400000, 'rec')], 30, 0),
-    ('basico_mayor', H, [gasto(1, '2026-10-05', 800000, 'pas'), gasto(2, '2026-10-06', 35000, 'com')], 30, 35000),
-    ('mezcla', H, [gasto(1, '2026-10-05', 450000, 'com'), gasto(2, '2026-10-17', 20000, 'gus'), gasto(3, '2026-10-18', 15000, '')], 30, 35000),
-    ('g_no_calza', H, [dict(gasto(1, '2026-10-05', 5000, 'gus'), g='b')], 30, 5000),
-    ('dp31_nov', datetime.date(2026, 11, 30), [gasto(1, '2026-11-29', 7000, 'gus'), gasto(2, '2026-11-30', 3000, 'gus')], 31, 3000),
-    ('dp31_feb', datetime.date(2027, 2, 28), [gasto(1, '2027-02-27', 7000, 'gus'), gasto(2, '2027-02-28', 3000, 'gus')], 31, 3000),
-    ('hoy_dia_pago', datetime.date(2026, 10, 30), [gasto(1, '2026-10-29', 7000, 'gus'), gasto(2, '2026-10-30', 3000, 'gus')], 30, 3000),
+    ('borde_L-1', H, [gasto(1, '2026-09-29', 10000, 'otros')], 30, (0, 0, 800000, 0)),
+    ('borde_L', H, [gasto(1, '2026-09-30', 10000, 'otros')], 30, (0, 10000, 800000, 10000)),
+    ('hoy', H, [gasto(1, '2026-10-20', 10000, 'otros')], 30, (0, 10000, 800000, 10000)),
+    ('manana', H, [gasto(1, '2026-10-21', 10000, 'otros')], 30, (0, 0, 800000, 0)),
+    ('basico_menor', H, [gasto(1, '2026-10-05', 799999, 'comida')], 30, (799999, 0, 1, 0)),
+    ('basico_igual', H, [gasto(1, '2026-10-05', 400000, 'comida'), gasto(2, '2026-10-06', 400000, 'casa')], 30, (800000, 0, 0, 0)),
+    ('basico_mayor', H, [gasto(1, '2026-10-05', 800000, 'pasajes'), gasto(2, '2026-10-06', 35000, 'comida')], 30, (835000, 0, -35000, 35000)),
+    # 6q: Gustitos y Sin grupo contaban enteros (G = 35,000); con 6u, Gustitos es un grupo más contra lo básico (B5, B7) y solo «Otros» resta entero
+    ('mezcla', H, [gasto(1, '2026-10-05', 450000, 'comida'), gasto(2, '2026-10-17', 20000, 'gustos'), gasto(3, '2026-10-18', 15000, 'otros')], 30,
+     (470000, 15000, 330000, 15000)),
+    ('un_grupo_pasado', H, [gasto(1, '2026-10-05', 150000, 'gustos')], 30, (150000, 0, 650000, 0)),          # Gustitos pasa de sus ₡120,000 y G sigue en 0 (B7)
+    ('pasado_y_otros', H, [gasto(1, '2026-10-05', 800000, 'comida'), gasto(2, '2026-10-06', 10000, 'gustos'), gasto(3, '2026-10-07', 20000, 'otros')], 30,
+     (810000, 20000, -10000, 30000)),
+    ('g_no_calza', H, [dict(gasto(1, '2026-10-05', 5000, 'otros'), g='b')], 30, (0, 5000, 800000, 5000)),   # B3: g no se mira
+    ('dp31_nov', datetime.date(2026, 11, 30), [gasto(1, '2026-11-29', 7000, 'otros'), gasto(2, '2026-11-30', 3000, 'otros')], 31, (0, 3000, 800000, 3000)),
+    ('dp31_feb', datetime.date(2027, 2, 28), [gasto(1, '2027-02-27', 7000, 'otros'), gasto(2, '2027-02-28', 3000, 'otros')], 31, (0, 3000, 800000, 3000)),
+    ('hoy_dia_pago', datetime.date(2026, 10, 30), [gasto(1, '2026-10-29', 7000, 'otros'), gasto(2, '2026-10-30', 3000, 'otros')], 30, (0, 3000, 800000, 3000)),
 ]
 
 
+COB = {'ok': 0, 'sin_tarjeta': 0, 'G_mayor_0': 0, 'X_menor_0': 0, 'otros': 0, 'por_dia_0': 0}
+
+
 def comparar(est, hoy, app):
-    if not app['has']:
-        return ['sin proSpent']
-    B, Q, G = M.gastado(est, hoy, app['parts']['ess'])
-    s = app['spent']
-    return [] if (s['B'], s['Q'], s['G']) == (B, Q, G) else [{'app': [s['B'], s['Q'], s['G']], 'modelo': [B, Q, G]}]
+    if not app['hb']:
+        return ['sin bgState']
+    m = M.bg(est, hoy, app['parts'])
+    COB['ok' if m['ok'] else 'sin_tarjeta'] += 1
+    COB['G_mayor_0'] += m['G'] > 0
+    COB['X_menor_0'] += m['ok'] and m['X'] < 0
+    COB['otros'] += m['O'] > 0
+    COB['por_dia_0'] += M.por_dia(app['parts'], m['G'], hoy, est['payday'], est.get('cur', '₡')) == 0
+    b = app['bg']
+    out = []
+    for k in ('ok', 'M', 'X', 'Sg', 'O', 'G'):
+        if b[k] != m[k]:
+            out.append({k: [b[k], m[k]]})
+    if [g['id'] for g in b['grp']] != list(M.BG_IDS):
+        out.append({'orden': [g['id'] for g in b['grp']]})
+    for g in b['grp']:
+        if g['s'] != m['s'][g['id']] or (m['ok'] and g['r'] != m['r'][g['id']]):
+            out.append({'grupo': [g['id'], g['s'], g['r'], m['s'][g['id']], m['r'][g['id']]]})
+    if m['ok'] and b['X'] != sum(g['r'] for g in b['grp']):
+        out.append({'invariante_X_igual_suma_de_r': [b['X'], sum(g['r'] for g in b['grp'])]})
+    pd = M.por_dia(app['parts'], m['G'], hoy, est['payday'], est.get('cur', '₡'))
+    if app['day'] != pd:
+        out.append({'por_dia': [app['day'], pd]})
+    return out
 
 
 async def caso(nueva):
     R = {}
     ctx, pg, errs = await nueva(390, 844)
-    for k, hoy, g, P, G in FIJOS:
-        e = est_pro(g, payday=P)
+    for k, hoy, g, P, want in FIJOS:
+        e = est_pro(g, payday=P, grp='auto')
         app = await leer_con(pg, e, hoy)
-        R[f'info_{k}'] = app['spent']
-        R[f'ok_{k}_G'] = bool(app['has']) and app['spent']['G'] == G == M.gastado(e, hoy, 800000)[2]
+        b = app['bg']
+        got = (b['Sg'], b['O'], b['X'], b['G']) if b else 'sin bgState'
+        R[f'info_{k}'] = got
+        m = M.bg(e, hoy, app['parts'])
+        R[f'ok_{k}'] = bool(app['hb']) and b['ok'] is True and got == want == (m['Sg'], m['O'], m['X'], m['G']) and comparar(e, hoy, app) == []
+    # r_i del caso de un grupo pasado (D5, B6): Gustitos −30,000, los demás enteros; la suma de las r es X
+    e = est_pro([gasto(1, '2026-10-05', 150000, 'gustos')], grp='auto')
+    app = await leer_con(pg, e, H)
+    rs = {g['id']: g['r'] for g in (app['bg'] or {'grp': []})['grp']}
+    R['info_r_i'] = rs
+    R['ok_r_i'] = rs == {'casa': 280000, 'comida': 200000, 'pasajes': 120000, 'familia': 80000, 'gustos': -30000}
+    # sin grupos guardados (B0, B1d) nada se resta: G = 0 aunque haya gastos en «Otros»
+    e = est_pro([gasto(1, '2026-10-05', 150000, 'otros')])
+    app = await leer_con(pg, e, H)
+    R['info_sin_grupos'] = app['bg']
+    R['ok_sin_grupos_G_0'] = bool(app['hb']) and app['bg']['ok'] is False and app['bg']['G'] == 0
     vistos, malos = await al_azar(pg, 7705, comparar)
     R['info_azar'] = {'vistos': vistos, 'malos': malos[:6]}
     R['ok_azar'] = vistos > 0 and not malos
+    R['info_cobertura'] = dict(COB)
+    R['ok_control_cobertura'] = vistos < 100 or all(COB[k] > 0 for k in ('ok', 'sin_tarjeta', 'G_mayor_0', 'X_menor_0', 'otros', 'por_dia_0'))
     R['errores'] = errs
     await ctx.close()
     return R
