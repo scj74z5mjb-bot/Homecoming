@@ -3626,7 +3626,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
   - El azul (`--cta`) se usa solo en la barra grande y no se ofrece para los grupos.
 - **D5 · Te pasaste:** la cajita dice «−{x}» y «te pasaste» en negrita. La barrita queda llena en el color del grupo, sin rojo.
 - **B0 · Cuándo hay grupos.** Valen si están guardados, `Σ a > 0` y `Σ a = ess`.
-  - Si no, la tarjeta dice solo «Repartí lo básico en grupos ›». Abre «Cuánto va a cada grupo» con los montos guardados ya escritos, y arriba la frase «Hoy tenés {ess} de lo básico.».
+  - Si no, la tarjeta trae solo su título y la puerta «Repartí lo básico en grupos ›» (80-Q6): sin número, sin barra y sin cajitas. Abre «Cuánto va a cada grupo» con los montos guardados ya escritos, y arriba la frase «Hoy tenés {ess} de lo básico.».
   - La cuenta sigue con `ess` y no hay cajitas.
   - Así nunca hay dos números de lo básico, venga el cambio de donde venga. Se cubren estos casos: subir a la v7.80 con el PRO prendido, Ajustes o la hoja «Lo básico» con el PRO apagado, cerrar la hoja sin guardar, un archivo, o el respaldo entre teléfonos (`essentials` viaja en `SH_KEYS` y `S.pro` no).
 - **B1 · Un grupo** es `S.pro.grp = [{id, n, a, c}]`:
@@ -3652,7 +3652,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
   - Número grande: `X = M − Sg`. Invariante: `X = Σ r_i`. Con `X < 0`, dice «−{−X}» y debajo «te pasaste de {M}».
   - Barra grande, azul: `Sg ÷ M`, de 0 a 100 %.
   - Cada cajita: `r_i = a_i − s_i`, «de {a_i}» y una barrita con `s_i ÷ a_i`.
-    - Con `r_i < 0`: «−{−r_i}» y «te pasaste».
+    - Con `r_i < 0`: «−{−r_i}» y «te pasaste», en lugar de «de {a_i}» (como la maqueta de Diseño `opcion-B-colores.jpg`; 80-Q8).
     - Con `a_i = 0`: «sin monto». Si tiene gastos, «−{s_i}» y la barrita llena.
   - Fila «Otros, hasta tu día de pago · {O}» debajo de las cajitas, solo con `O > 0` (`bg_other_row` es el rótulo; el monto va a la derecha, como en toda fila). La fila se toca y abre la lista de «Otros» (6u.4, pantalla 2b).
 - **B7 · Lo que gastás de más baja «Lo que te queda» (4B).**
@@ -3758,6 +3758,9 @@ La consulta del 29 oct propone otro título para que no choque con «Lo que te q
 - **80-Q5.** Con el PRO prendido y lo básico anotado, toda puerta «Lo básico» (`ess`) lleva a la tarjeta, también la fila de «Tu mes». Lo básico se cambia en «Cambiar montos y colores» o en Ajustes (eso deja la tarjeta en B0).
 - **80-Q6.** Sin grupos (B0), la tarjeta trae su título y la puerta «Repartí lo básico en grupos ›», y debajo va «Pegar lo del banco». Lo pegado se guarda y no resta nada hasta que haya grupos (B1d).
 - **80-Q7.** El recorrido del PRO (6u.4, pantalla 7) no se construye en esta versión: sus textos van en una tanda aparte.
+- **80-Q8 (29 oct).** La cajita de un grupo que se pasó dice «−{x}» y «te pasaste», sin «de {a_i}», como la maqueta de Diseño. La hoja del grupo sí dice «te pasaste de {a_i}» (80-Q2).
+- **80-Q9 (29 oct).** En «Cuánto va a cada grupo», el nombre de cada grupo es un campo de texto que siempre se ve, con el nombre escrito (o el de fábrica). Tocarlo deja escribir. Los montos son campos de monto (`data-amt`) y la hoja abre con el foco en el primero. Lo que la prueba lee: los campos sin `data-amt` son los nombres.
+- **80-Q10 (29 oct).** En «Color de {grupo}», cada color es un botón con el círculo de 48 px y el nombre debajo, adentro del mismo botón, para que el toque sea más grande. El elegido lleva el borde de 3 px en `--text` en el círculo. En «Cuánto va a cada grupo», el botón de color es un círculo de 48 px.
 
 ### 6u.6 · Cómo se prueba (la prueba la escribe otro, desde este texto y sin ver el código)
 - **Un modelo en Python** escrito desde 6u.2. Recorre día por día de un pago al siguiente, con pago el 15, el 24 y el 30. Compara `X`, `r_i`, `G`, las barras, «Lo que te queda» y «Por día» en 500 estados al azar y en estos casos fijos:
@@ -3787,6 +3790,8 @@ La consulta del 29 oct propone otro título para que no choque con «Lo que te q
   - `bgSave(montos)` hace lo mismo que «Guardar» de «Cuánto va a cada grupo», con `montos` = `{casa, comida, pasajes, familia, gustos}`.
   - En pantalla: la tarjeta es `#bgCard`; cada cajita, `#bgCard [data-g="<id>"]`; la fila de «Otros», `#bgOther`; el número grande de la tarjeta, `#bgCard .big`; el de «Lo que te queda», `#moneyCard .big`; la fila de `G` en «Tu mes», `#bgMore`.
   - `BG_ARRIBA` es una constante global que la prueba puede cambiar antes de `render()`.
+  - (29 oct) Las barritas: cada cajita lleva `.bg-b` y su relleno es `.bg-b > i` (el ancho del relleno ÷ el de `.bg-b` es `s_i ÷ a_i`). La barra grande es `#bgCard .bg-big`, con el mismo relleno.
+  - (29 oct) En «Color de {grupo}», los botones son `[data-action="bg-c"]` y el círculo de cada uno es `.bg-ci`. En «Cuánto va a cada grupo», los botones de color son `.bg-cbtn`.
 
 ### 6u.7 · Abierto y aparte
 - Los textos de 6u.5 y los del recorrido.
