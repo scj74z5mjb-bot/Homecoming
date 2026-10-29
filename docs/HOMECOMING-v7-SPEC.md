@@ -3601,16 +3601,16 @@ Wilmer, project chat, 28 oct 20:19:01Z: «ok toma la recomendada entonces», a l
 Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nombra aquí sigue igual. Base: el borrador `docs/investigacion/2026-10-28/pro-presupuesto/spec-borrador.md` (rama App @ 2c379188). La cuenta la revisó Revisión dos veces, en xhigh: `/mnt/project-files/revision/v780-revision-presupuesto-pro-2026-10-28.md` y `…-r4-2026-10-28.md`.
 
 ### 6u.1 · Decidido (con la hora)
+- **28 oct, hilo de App:** 05:56:20Z, tarjeta: «La beta espera» (memoria del project `pro-rediseno-beta-espera`; no está en PARA-APP).
 - **28 oct, con Diseño** (`/mnt/project-files/diseno/pro-presupuesto/PARA-APP.md`):
-  - 05:56:20Z: «La beta espera».
   - 06:15:18Z: **B · cajitas por grupo**.
   - 06:16:05Z: el color va en «Las dos», deudas y grupos. La barra grande de arriba queda azul.
   - 06:25:43Z: «arranca limpio».
   - 06:42:29Z: la paleta C.
   - 06:51:27Z: los 5 grupos.
   - 06:55:08Z: «Otros» es una fila sin monto.
-- **29 oct 00:27:31Z, hilo de App** (cmsg_0133ZathTTJuAGqCPyYETvPG4oQRTaK1nFyBnCtCFm5dac): «Estoy de acuerdo con todas las opciones que son las recomendadas» = **1A 2B 3Sí 4B**. Es su sí escrito a las dos reglas de la cuenta (3 y 4).
-- **Abierto: dónde va la tarjeta** (6u.4, pantalla 1). En el mismo mensaje: «no recuerdo haber aprobado que esa tarjeta estuviera arriba encima de la que tiene la imagen». Tarjeta del 29 oct: B · abajo de «Lo que te queda» (recomendada por App y por una consulta sin contexto, `/mnt/project-files/app/consulta-29oct/consulta.md`) o A · arriba. Se construye detrás de la constante `BG_ARRIBA = false` (abajo). Cambia solo con su respuesta.
+- **29 oct 00:27:32Z según el servidor, hilo de App** (cmsg_0133ZathTTJuAGqCPyYETvPG4oQRTaK1nFyBnCtCFm5dac): «Estoy de acuerdo con todas las opciones que son las recomendadas» = **1A 2B 3Sí 4B**. Es su sí escrito a las dos reglas de la cuenta (3 y 4).
+- **Abierto: dónde va la tarjeta** (6u.4, pantalla 1). En el mismo mensaje: «no recuerdo haber aprobado que esa tarjeta estuviera arriba encima de la que tiene la imagen». Tarjeta del 29 oct: B · abajo de «Lo que te queda» (recomendada por App y por una consulta sin contexto, `/mnt/project-files/app/consulta-29oct/consulta.md`) o A · arriba. Se construye detrás de la constante `BG_ARRIBA = false`. `false` es el valor de hoy: arriba de Tu plata sigue «Lo que te queda», como Wilmer la ve ahora. No quiere decir que «abajo» esté elegido. Cambia solo con su respuesta.
 
 ### 6u.2 · Lo que vale siempre
 - **D1 · Los grupos:** Casa, Comida, Pasajes o gasolina, Familia y salud, Gustitos. Cada uno tiene un monto al mes, un color y un nombre que se puede cambiar.
@@ -3641,6 +3641,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
 - **B3 · Un gasto** es el de R1, con `k` ∈ los 5 `id` u `otros`.
   - Los gastos de la v7.70 se pasan al abrir la app y al leer un archivo viejo: `com` → `comida`, `pas` → `pasajes`, `rec` → `casa`, `gus` → `gustos`, `''` → `otros`.
   - Cualquier otro `k` se descarta. `g` deja de usarse.
+  - Lo que cambia para quien ya tiene el PRO prendido (Wilmer en beta-prueba): el día que sube a la v7.80, B0 le pide repartir lo básico, y después lo que anotó en Gustitos y en Sin grupo cuenta en sus grupos nuevos (Gustitos y «Otros»). Su tarjeta del período cambia ese día.
 - **B4 · El período (2B, como R4):** un gasto cuenta si `L ≤ d ≤ hoy`. «Arranca limpio» pasa en `L`.
 - **B5 · Lo gastado:**
   - Por grupo, `s_i = Σ a` del período.
@@ -3653,12 +3654,12 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
   - Cada cajita: `r_i = a_i − s_i`, «de {a_i}» y una barrita con `s_i ÷ a_i`.
     - Con `r_i < 0`: «−{−r_i}» y «te pasaste».
     - Con `a_i = 0`: «sin monto». Si tiene gastos, «−{s_i}» y la barrita llena.
-  - Fila «Otros, hasta tu día de pago · {O}» debajo de las cajitas, solo con `O > 0`.
+  - Fila «Otros, hasta tu día de pago · {O}» debajo de las cajitas, solo con `O > 0` (`bg_other_row` es el rótulo; el monto va a la derecha, como en toda fila). La fila se toca y abre la lista de «Otros» (6u.4, pantalla 2b).
 - **B7 · Lo que gastás de más baja «Lo que te queda» (4B).**
   - `G = máx(0, Sg − M) + O`.
   - «Lo que te queda» es `free − G`, en Tu plata y en Hoy.
   - «Por día» es `dayAmount()` con `free − G` en lugar de `free`, entre los días del período (6o.1 C1 y C2). No sale con 0 o menos (C5). La fila «Lo que te queda» de su hoja también es `free − G`.
-  - «Tu mes» y el recibo de «Lo que te queda» suman la fila «Otros y lo que te pasaste · −{G}» cuando `G > 0`.
+  - «Tu mes» suma la fila «Otros y lo que te pasaste · −{G}» cuando `G > 0`, justo encima del total, para que la cuenta cuadre a la vista. (Tu plata no tiene recibo de «Lo que te queda» desde la v7.57; la hoja de «Por día» ya está nombrada arriba.)
   - Con `free − G < 0`, la tarjeta dice «No alcanza por {G − free}» (`moneyCard`) y «Por día» no sale.
   - Lo que sigue mirando el plan (`free < 0`): el consejo `r_short_b`, «Qué podés mover ›» y el rótulo del total de «Tu mes».
   - Armá tu plan y el plan de pagos no cambian.
@@ -3677,7 +3678,10 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
   - las cajitas «Esta semana» (N4, R8) y «Sin grupo»;
   - el grupo Recibos.
 - **Cambian:**
-  - R3 y R5: los reemplazan B5 a B7.
+  - R3 y R5: los reemplazan B5 a B7. R7 («Por semana») sale con N2 y N3.
+  - 6t con el PRO: lo que 6t.1, 6t.2, 6t.5 y 6t.7 dicen de la barra del PRO en «Tu mes» (y de las barras de la quincena) ya no se dibuja, porque con 1A las barras salen. Las filas y sus montos de 6t no cambian.
+  - 70-Q1 (6q.10): la frase del ✓ (`mn_o_hint`) va justo debajo del total de «Tu mes», antes de «Qué podés mover ›». La línea «Gastaste {G}» sale.
+  - La hoja de un gasto y «Anotar a mano»: los grupos van en 2 × 3, los 5 y «Otros» al final. Tocar el grupo marcado lo deja en «Otros» (antes, Sin grupo).
   - R6 y R17: «Lo que te queda» y Hoy ya no son siempre `free`. Lo cambia 4B.
 - **Se quedan:**
   - «Pegar lo del banco», debajo de la tarjeta.
@@ -3686,7 +3690,13 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
   - La quincena, con B9.
   - La fila «Presupuesto PRO · Activo ›».
 - **Textos que salen** (se borran en ES y EN): `pp_s2a_n`, `pf_g_rec`, «Sin grupo», y los de «Por semana» y «Esta semana».
-- **Textos que cambian:** `pp_off_1` y `pp_ct_mn1_b`. Se listan enteros en el commit que los cambia.
+- **Textos que cambian** (regla 7; Wilmer los aprueba con las fotos, como los de 6u.5):
+
+| Clave | Hoy | Nuevo ES | Nuevo EN |
+|---|---|---|---|
+| `pp_off_1` | Anotá lo que gastás y mirá cuánto te queda por semana. | Anotá lo que gastás y mirá cuánto te queda en cada grupo. | Log what you spend and see what's left in each group. |
+| `pp_ct_mn1_b` | Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por semana con lo que anotaste. Tu ahorro de emergencia está abajo. | Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. Tu ahorro de emergencia está abajo. | It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over. Your emergency savings are further down. |
+| `pf_a_hint` | Ya cuenta, sin grupo. | Si no elegís grupo, va a «Otros». | If you don't pick a group, it goes to Other. |
 
 ### 6u.4 · Las pantallas (con cajitas)
 1. **Tarjeta de lo básico en Tu plata.** Con `BG_ARRIBA = false`, va debajo de «Lo que te queda» y de sus dos cajitas, y arriba de «Tu mes». Con `true`, va arriba de todo. Lo que trae:
@@ -3697,6 +3707,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
    - debajo, la fila de «Otros».
    - A 320 se mide si caben 2 columnas.
 2. **Hoja de un grupo:** punto y nombre, «Te quedan {r} de {a}», barrita, «¿Cuánto gastaste?», «Anotar en {grupo}», «Lo último» (los 2 más recientes del período) y «Ver los {n} gastos ›». Anotar lleva 2 toques y el monto.
+2b. **Lista de gastos** («Ver los {n} gastos ›» de un grupo, o la fila de «Otros»): título con el nombre del grupo (o «Otros») y el total del período; debajo, los gastos del período de ese grupo, del más nuevo al más viejo (como 70-Q12). Cada fila: el comercio o el grupo, y debajo la fecha en palabras; el monto a la derecha y «›». Tocar una fila abre la hoja del gasto, donde se cambia el grupo o se quita (R11). Sin «Pegar lo del banco». Con 0 gastos no se llega a esta hoja: la cajita no muestra «Ver los {n} gastos» y la fila de «Otros» no sale.
 3. **«Cuánto va a cada grupo»:**
    - el título y «Al mes. Tocá el color para cambiarlo.»;
    - por grupo: el nombre (se toca para cambiarlo), un botón de color de 48 px y el campo;
