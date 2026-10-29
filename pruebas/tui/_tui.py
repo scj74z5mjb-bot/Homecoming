@@ -13,6 +13,8 @@
 import asyncio, atexit, functools, json, os, random, re, shutil, socket, sys, tempfile, threading, traceback
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from _pant781 import toca_afuera  # v7.81 · spec 6v.2 d: una pantalla completa no tiene afuera; se cierra con «‹ Atrás»
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FUENTE = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get('APP')) or os.path.join(AQUI, '..', '..', 'app')
@@ -172,7 +174,7 @@ async def cerrar_hoja(pg):
     for _ in range(6):
         if not await hoja_abierta(pg):
             return
-        await pg.click('#shade', position={'x': 100, 'y': 8}, force=True); await esperar(pg, 500)
+        await toca_afuera(pg, position={'x': 100, 'y': 8}, force=True); await esperar(pg, 500)
 
 
 # El candado (T4c): «fija el body (position:fixed; top:-Y)». Se lee del estilo calculado del body, sin suponer cómo lo pone el código.
@@ -401,8 +403,8 @@ DATO_JS = """(tit)=>{const vis=e=>{if(!e)return false;const r=e.getBoundingClien
   /* v7.66.8 · spec 6r.16 («3 A»): con la hoja abierta, las filas de Ajustes se quedan atrás, oscurecidas, y la fila tocada dice el nombre del dato
      (dicho en la pregunta: «el nombre del dato sale dos veces»). Lo de T4b es que DENTRO de la hoja el rótulo no repita el título: se cuenta solo ahí. */
   const enHoja=e=>{const s=document.getElementById('sheet');return !(s&&s.classList.contains('open'))||!!e.closest('#sheet');};
-  const repetido=tit?[...document.querySelectorAll('label,p,span,div')].filter(e=>vis(e)&&!fuera(e)&&enHoja(e)&&e.children.length===0&&txt(e)===tit).length:null;
-  const titulo=tit?[...document.querySelectorAll('h1,h2,h3')].some(h=>vis(h)&&txt(h)===tit):null;
+  const repetido=tit?[...document.querySelectorAll('label,p,span,div')].filter(e=>vis(e)&&!fuera(e)&&enHoja(e)&&e.children.length===0&&e.id!=='fullT'&&txt(e)===tit).length:null; /* v7.81 · spec 6v.2 b/c: en una pantalla completa el título está en #fullT (la franja de arriba); es el título, no un rótulo repetido */
+  const titulo=tit?[...document.querySelectorAll('h1,h2,h3')].some(h=>vis(h)&&txt(h)===tit)||(!!document.getElementById('sheet')&&document.getElementById('sheet').classList.contains('full')&&vis(document.getElementById('fullT'))&&txt(document.getElementById('fullT'))===tit):null; /* v7.81 · spec 6v.2 b/c: en una pantalla completa (#sheet.full) el h3 va escondido y el título se lee de #fullT */
   if(at)at.setAttribute('data-tui-at','1');
   return {guardar:g?g.getBoundingClientRect().bottom:null,ancla:ancla?ancla.tagName+(ancla.id?'#'+ancla.id:''):null,campo:fld?(fld.id||fld.tagName):null,
     atras:at?{top:at.getBoundingClientRect().top,texto:txt(at),color:getComputedStyle(at).color}:null,label:lab,titulo,rotuloVisibleRepetido:repetido,

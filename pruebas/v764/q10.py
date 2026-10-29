@@ -89,7 +89,9 @@ async def caso(nueva):
             await esperar(pg, 300)
             await pg.evaluate(js(CARR_JS), {'nombres': [d['name'] for d in est['debts']], 'titulo': await t(pg, 'your_debts')})
             ok = await tocar_marcado(pg, "return (window.__q10||{})[arg]||null", est['debts'][0]['name'])
-            R[f'ok_{k}_tocar_la_tarjeta_abre_la_deuda'] = ok and await abierta(pg) and est['debts'][0]['name'] in await texto_hoja(pg)
+            # v7.81 · spec 6v.2 b/c: en una pantalla completa el título (el nombre de la deuda) está en la franja #fullT y el h3 va escondido; se lee de ahí
+            tit_pantalla = await pg.evaluate("()=>{const s=document.getElementById('sheet'),t=document.getElementById('fullT');return s&&s.classList.contains('full')&&t?t.textContent:''}")
+            R[f'ok_{k}_tocar_la_tarjeta_abre_la_deuda'] = ok and await abierta(pg) and est['debts'][0]['name'] in (tit_pantalla + ' ' + await texto_hoja(pg))
             await cerrar_hoja(pg)
         # lista y vuelta
         await a_pestana(pg, 'debts')

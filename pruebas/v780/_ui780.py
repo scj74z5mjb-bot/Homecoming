@@ -1,7 +1,7 @@
 """_ui780.py · tocar y leer las hojas por lo que dicen (6u.6 solo da ids para la tarjeta; las hojas se reconocen por sus textos de 6u.5). No es una prueba."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v780 import esperar, norm  # noqa: E402,F401
+from _v780 import esperar, norm, toca_afuera  # noqa: E402,F401
 
 HOJA_JS = r"""()=>{const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
   const R=e=>{const r=e.getBoundingClientRect();return [Math.round(r.left*10)/10,Math.round(r.top*10)/10,Math.round(r.right*10)/10,Math.round(r.bottom*10)/10]};
@@ -63,7 +63,7 @@ async def teclear(pg, i, texto, espera=150):
 
 
 async def afuera(pg, espera=500):
-    await pg.click('#shade', position={'x': 100, 'y': 8})
+    await toca_afuera(pg, position={'x': 100, 'y': 8})
     await esperar(pg, espera)
 
 

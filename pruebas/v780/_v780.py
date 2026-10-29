@@ -14,7 +14,7 @@ import asyncio, datetime, json, math, os, random, re, sys, traceback
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', 'lista6l'))
-from _comun import APP, BASE, FUENTE, KEY_POR_DEFECTO, deuda, estado, pago, esperar, cerrar_recorrido, limpio, vigilar  # noqa: E402,F401
+from _comun import APP, BASE, FUENTE, KEY_POR_DEFECTO, deuda, estado, pago, esperar, cerrar_recorrido, limpio, vigilar, toca_afuera  # noqa: E402,F401
 from playwright.async_api import async_playwright  # noqa: E402
 
 CHROME = os.environ.get('CHROME') or ('/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None)

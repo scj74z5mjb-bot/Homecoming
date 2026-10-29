@@ -24,7 +24,7 @@ async def escena(nueva, W, H, pagar, app=None, base=None):
     if pagar:
         await tocar(pg, '#sheet [data-action=pay-confirm]', 0)
     else:
-        await pg.click('#shade', position={'x': 100, 'y': 8}, force=True)
+        await toca_afuera(pg, position={'x': 100, 'y': 8}, force=True)
     await esperar(pg, 2500)
     M = await muestreo_fin(pg)
     xs = [m['obj'] for m in M if m['obj'] is not None]

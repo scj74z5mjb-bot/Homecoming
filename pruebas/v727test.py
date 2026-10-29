@@ -377,7 +377,7 @@ async def main():
     rng=await pg.evaluate("""[...document.querySelectorAll('#sheetBody .row-btn, #sheetBody .ring-total')].map(b=>/\\d\\s*h\\b/.test(b.innerText))""")
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     hn=await pg.evaluate("shHist(S.debts[1].id);S.debts[1].name"); await pg.wait_for_timeout(400)
-    hh_=await pg.evaluate("document.querySelector('#sheetBody').innerText")  # v7.65 (6n.9 d): la hoja ya no dice «Hoy todavía debés…»; se mira la hoja entera; await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    hh_=await pg.evaluate("(()=>{const sh=document.getElementById('sheet'),ft=document.getElementById('fullT');return (sh.classList.contains('full')&&ft?ft.textContent+' ':'')+document.querySelector('#sheetBody').innerText})()")  # v7.81 · spec 6v.2 b/c: en una pantalla completa el nombre (el título) está en #fullT y el h3 va escondido  # v7.65 (6n.9 d): la hoja ya no dice «Hoy todavía debés…»; se mira la hoja entera; await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     R['debt_hours_one_count']=len(lst)>1 and not any(x['h'] for x in lst) and len(rng)>1 and not any(rng) and dh==tot and bool(hn) and hn in hh_ and 'Hoy todavía debés' not in hh_ and ' h)' not in hh_
     # día de pago real: con 31, en setiembre es «hasta el 30»
     await pg.evaluate("S.payday=31;save();tab='today';render()"); await pg.wait_for_timeout(300)
