@@ -5,23 +5,23 @@ inv={x['f']:x for x in json.load(open(f'{P}/inv.json'))}
 # (versión, grupo, por qué en una línea)
 PANT=[
  ('Listas que crecen','Cada mes o cada deuda nueva le suma filas.',[
-  ('hoy-pagos-del-mes','Una fila por deuda, con botones en cada una.'),
+  ('hoy-pagos-del-mes','Una fila por deuda, con botones. Con 3 deudas ya ocupa el 60 %.'),
   ('deudas-deuda-por-deuda','Crece con cada deuda.'),
   ('deudas-cuotas','Crece con cada compra a cuotas.'),
   ('progreso-pagos-anotados','Crece con cada pago que anotás.'),
   ('plata-ahorro-movimientos','Crece con cada entrada o salida del ahorro.'),
-  ('pro-gastos-de-un-grupo','Crece con cada gasto del grupo.'),
-  ('pro-otros','Crece con cada gasto sin grupo.'),
+  ('pro-gastos-de-un-grupo','Crece con cada gasto del grupo. Hoy es corta (ver «Las que dudé»).'),
+  ('pro-otros','Crece con cada gasto en «Otros». Hoy es corta (ver «Las que dudé»).'),
   ('progreso-album','Ya mide 3 pantallas.')]),
  ('Configurar varias cosas','Varios datos que se piensan con calma.',[
   ('pro-cuanto-a-cada-grupo','10 campos y colores. Es la que se te cerró.'),
   ('deudas-cambiar-deuda','5 campos.'),
   ('deudas-agregar-deuda','5 campos.'),
-  ('plata-lo-que-te-llega-cambiar','Salario, día de pago, aguinaldo y quincena (decisión 2A).'),
+  ('plata-lo-que-te-llega-cambiar','3 campos. Con tu regla iría a hoja; queda acá solo por la decisión 2A (ver «Las que dudé»).'),
   ('ajustes-mas','Muchas opciones, 1,4 pantallas (decisión 2A).'),
   ('ajustes-hoja-en-arma-tu-plan','Es Ajustes; afuera ya es pantalla.')]),
  ('Lugares con varias funciones','Adentro hay varias cosas que hacer, y van a crecer.',[
-  ('deudas-una-deuda','Datos, «Cambiar» e historial de la deuda. Ahí va a ir el color de la deuda.'),
+  ('deudas-una-deuda','Datos, «Cambiar» e historial de la deuda: tres cosas en un lugar.'),
   ('plata-y-si','Adentro hay cuatro preguntas distintas para probar números. Con teclado cabe, pero es para quedarse un rato, no para anotar y salir.'),
   ('plata-y-si-aumento','La misma herramienta: «¿Y si me aumentan?».'),
   ('plata-y-si-sorpresa','La misma: «¿Y si me cae plata?».'),
@@ -30,20 +30,20 @@ PANT=[
 ]
 HOJA=[
  ('Anotar un dato','Abrís, escribís, «Guardar» y volvés.',[
-  ('hoy-ya-pague','Lo que más se usa: tiene que ser rápido. 3 campos, pero con teclado cabe (le sobran 11 px).'),
-  ('hoy-plata-extra','Acción rápida de 3 campos. Con teclado no cabe entero: la hoja sube hasta arriba y «Guardar» queda encima del teclado.'),
-  ('plata-gasto-del-ano-cambiar','3 campos, se usa pocas veces al año.'),
+  ('hoy-ya-pague','Lo que más se usa: tiene que ser rápido. A la vista hay 1 campo; los otros 2 están en «Cambiar intereses o fecha». Con eso abierto o en un préstamo no cabe con teclado (ver «Las que dudé»).'),
+  ('hoy-plata-extra','Acción rápida de 3 campos. Con teclado no cabe: con B, la hoja sube hasta arriba y «Guardar» queda encima del teclado.'),
+  ('plata-gasto-del-ano-cambiar','3 campos y «¿Cada cuánto?». Se usa pocas veces al año.'),
   ('plata-gasto-del-ano-agregar','3 campos, se usa pocas veces al año.'),
-  ('pro-un-grupo','Un monto. Le sobran 11 px con teclado.'),
+  ('pro-un-grupo','Un monto. Con teclado cabe justo en Chromium; en el iPhone, sin probar.'),
   ('pro-anotar-a-mano','Un monto y un grupo.'),
   ('pro-pegar-lo-del-banco','Un cuadro para pegar.'),
   ('deudas-cambiar-mi-pago','Un número.'),
   ('plata-lo-basico','Un número.'),
   ('plata-ahorro-agregue','Un número.'),
   ('plata-ahorro-use','Un número.'),
-  ('ajustes-un-dato-nombre','Un dato.'),('ajustes-un-dato-horas','Un dato.'),('ajustes-un-dato-lo-basico','Un dato.'),
-  ('ajustes-un-dato-dia-de-pago','Un dato.'),('ajustes-un-dato-ahorro','Un dato.')]),
- ('Elegir algo','Un toque y listo.',[
+  ('ajustes-un-dato-nombre','Un solo campo.'),('ajustes-un-dato-horas','Un solo campo.'),('ajustes-un-dato-lo-basico','Un solo campo.'),
+  ('ajustes-un-dato-dia-de-pago','Un solo campo.'),('ajustes-un-dato-ahorro','Un solo campo.')]),
+ ('Elegir algo','Elegís y tocás «Listo» o «Guardar».',[
   ('ajustes-un-dato-idioma','Elegís uno.'),('ajustes-un-dato-tema','Elegís uno.'),('ajustes-moneda','Elegís una.'),
   ('pro-color-de-un-grupo','Elegís un color.'),
   ('hoy-pagaste-todo','Sí o no.'),
@@ -52,8 +52,8 @@ HOJA=[
   ('pro-un-gasto','Un gasto: le cambiás el grupo o lo quitás.')]),
  ('Leer y seguir','Se lee de un vistazo.',[
   ('plata-por-dia','Una cuenta corta.'),('pro-por-quincena','Siete filas fijas.'),('plata-que-podes-mover','Tres filas.'),
-  ('plata-siguiente-paso-ahorro','Un dato y una meta.'),('progreso-camino','Un número.'),('hoy-instalar','Pasos para instalar.'),
-  ('deudas-por-que-este-orden','Explica bola de nieve y avalancha.'),('plata-gasto-del-ano','Un gasto del año.'),
+  ('plata-siguiente-paso-ahorro','Un dato y una meta.'),('progreso-camino','Una barra y dos cajitas para leer.'),('hoy-instalar','Pasos para instalar.'),
+  ('deudas-por-que-este-orden','Explica bola de nieve y avalancha.'),('plata-gasto-del-ano','Para leer un solo gasto del año.'),
   ('plata-lo-que-te-llega','Lo que te llega, para leer; «Cambiar» abre la pantalla.'),
   ('progreso-un-sticker','Un sticker.'),('progreso-un-sticker-pendiente','Un sticker que falta.')]),
 ]
@@ -74,7 +74,7 @@ def grupo(G):
 body=open(f'{S}/cuerpo.html').read()
 for k,v in {'__NP__':nP,'__NH__':nH,'__FP__':fP,'__FH__':fH,'__PANT__':grupo(PANT),'__HOJA__':grupo(HOJA)}.items():
   assert k in body,k; body=body.replace(k,str(v))
-head=open(f'{P}/armar_head.txt').read().replace('<title>Hojas y pantallas de Homecoming</title>','<title>Chica o grande</title>',1)
+head=open(f'{P}/armar_head.txt').read().replace('<title>Hojas y pantallas de Homecoming</title>','<title>Pequeña o grande</title>',1)
 css='''<style>
 .inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:start}
 .it{margin:0;width:auto;min-width:0;background:var(--caja);border:1px solid var(--raya);border-radius:14px;padding:8px;display:grid;gap:6px;position:relative}
