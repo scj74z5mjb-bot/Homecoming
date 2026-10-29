@@ -3,25 +3,24 @@
 **Antes de hacer nada: leé enteros, con Read, `docs/ESTADO.md`, `docs/DECISIONES.md` y el handoff más nuevo de `docs/handoff/`.** La bitácora (`docs/BITACORA.md`) solo cuando haga falta historia. El resumen de un compactado no reemplaza esos archivos.
 
 ## Dos chats, dos ramas (Wilmer, 10 oct)
-- **App** (código, spec, versiones): rama `claude/dreamy-faraday-wt46rh`; la app más nueva es `origin/proto/v760` (v7.60).
+- **App** (código, spec, versiones): rama `claude/dreamy-faraday-wt46rh`; lo publicado para probar está en `beta-prueba` (28 oct: v7.70 con el PRO viejo).
 - **Diseño e investigación** (maquetas, páginas de decisión): rama `claude/investigacion-finerd`. Ninguno escribe en la rama del otro; cada uno lee la memoria del otro (`git show origin/<rama>:docs/ESTADO.md`).
 
-## Dónde estamos (13 oct, martes, 12:40 a. m.; handoff `docs/handoff/2026-10-13-diseno-madrugada.md`; lo más nuevo en ESTADO §0 puntos 21 a 24)
-- **Lo que sigue (14 oct):** la Q vigente es `24839f54` (sin WEBP) / `d2b07e0a` (con WEBP) / publicable `593c911a` (15 oct: barrio y franja de pago, revisión 9, versión 3 del enlace de prueba; ESTADO punto 35; antes `b5a70383`), con la etiqueta «PRO» con contorno y la bienvenida con la escena nueva (ESTADO punto 33; antes `01c36a42`); 7 revisiones (`Q/REVISION.md`); publicada en el enlace de prueba https://claude.ai/artifact/RaXNTdqQM1QcUjbaZwVcGT; falta que Wilmer la vea (ESTADO punto 31). Esperan a Wilmer: tarjetas Q8 y Q9 («PRO» repetido, aro de noche), «poner 1376 no?», O-PUB y el formato de los montos (paso 09). Toda revisión: llamada con modelo grande y esfuerzo escritos (ESF); la del último cambio, antes de publicar (REV-U). El nombre va en la bienvenida (NOMBRE).
-- **Libro de decisiones** `docs/DECISIONES.md`: fuente única de lo que espera a Wilmer; se actualiza en el mismo turno en que contesta, con sus palabras. Filas nuevas del 12 oct: T1b, H1, PM, I1, O10.
-- **Maqueta O cerrada** (12 oct: O3c, O4c, O6c, S1b «Por día» con «Redondeado», etiqueta «Esto pagás al mes» sin raya, W2/W4/W6/W7/W8/W11/W19/N58-5; NOTAS §10): enlace de prueba https://claude.ai/artifact/GqTeETmvDhNEdukXnhDh9P (versión 2, 12 oct: con la hoja del ingreso A). **El enlace de siempre** https://claude.ai/artifact/7XPmSz1Tq3Vy8ocBWuza6k **sigue con la versión del 9 oct**: se vuelve a publicar ahí solo con el «dale» de Wilmer (candado `enlace-de-wilmer.sh`), y lo publica el agente que armó la navegable (el archivo pesa 5,5 MB: no se lee).
-- **Hoja «Lo que te llega al mes»**: tres opciones en https://claude.ai/artifact/NGpVkqW1bHEVoT2J7hNrXm. **H1 contestada (12 oct, 12:48 p. m.): A, y salen los dos textos (spec l.513 y l.554).** Falta reaplicar el parche sobre la O cerrada, el spec (chat de la app) y el visto bueno de las 10 frases de A.
-- **Research de la captura (PF2)** llegó en 0f38d1c (`docs/investigacion/2026-10-12/captura-gastos/`), verificado en la fuente (`VERIFICACION.md`); §3.1 y §3.3 del informe quedan mal.
-- **Maqueta P (PRO)**: del chat viejo (a8a9dfc), revisada, con la marca de O10 (193835a) y publicada en https://claude.ai/artifact/HAQonpgCrsLSvKrkt6cg1r. Es una «versión corta» que difiere de lo que eligió Wilmer (NOTAS §10): espera P1 (A corta / B como la eligió). `P-brief.md` sirve para B.
-- **Tablero (libro TB)**: chat «Homecoming · Tablero», rama `claude/tablero`; lleva el mapa de todo (wayfinder) y una página que se actualiza cada noche. Antes de arrancar algo grande, mirá ahí qué chat lo lleva.
-- **Página «Lo que me preguntaste» (10 oct)**: https://claude.ai/artifact/McmPZ79WuTFnis4w4YTZ6X; sus respuestas van a este chat (libro §3).
-- **Resumen gráfico del 12 oct** (W37: una caja por cambio y «Copiar mis comentarios»): `docs/investigacion/2026-10-12/resumen/`; publicado: https://claude.ai/artifact/DGgTLSGg5uEvy3WKP7nE63 (el enlace de la O de prueba y el de la hoja del ingreso están adentro).
-- **Plan maquetas→app y X1**: `docs/investigacion/2026-10-12/plan-maquetas-a-app.md` (43 puntos, choques, textos de spec propuestos) y `propuesta-spec-X1-tipo-de-cambio.md` (función propia en Netlify, BCCR con Hacienda de respaldo; el BCCR está bloqueado en esta red).
-- **Prompts de la casa** (P0–P12, inglés): `docs/investigacion/2026-10-12/prompts-casa.md`; 6 preguntas (T1b).
-- **Instrucciones personales** (23 reglas desde las guías de Anthropic): `docs/investigacion/2026-10-12/instrucciones-wilmer.md`; C.1 y C.2 le llevan la contraria (I1).
-- **Mensaje para el chat de la app** (W23, «36%», hook de memoria): `docs/investigacion/2026-10-12/mensaje-chat-app.md`.
-- **W52**: `docs/respaldo-auto/8abb48eb/` fuera de la rama (4747df8; en la historia 0835b56). Pregunta: ¿también `a1578a43/`?
-- **Pruebas de O del 9 oct repetidas**: 10 guiones, 0 fallas; cuatro cifras cambian por la fuente del contenedor (Inter contra Liberation Sans; el iPhone usa otra). `docs/investigacion/2026-10-12/pruebas-O/RESULTADO.md`.
+## Dónde estamos (29 oct; handoff `docs/handoff/2026-10-29-diseno.md`)
+- **Project «Homecoming»:** se trabaja en hilos (App, Diseño, Tablero, Revisión, Legal). Una directora (coordinadora) relaya entre hilos. Un hilo no le escribe a otro. Wil solo ve lo que se le manda al hilo.
+- **Diseño, 29 oct:** cerrado en punto limpio, a pedido de Wil. El hilo nuevo se abre cuando haya trabajo.
+- **PRO = presupuesto por grupos** (28 oct, todo decidido; DECISIONES filas PRO-*):
+  - Cajitas por grupo en Tu plata, con barrita del color del grupo. La barra grande de arriba queda azul.
+  - Lo que sobra arranca limpio cada mes.
+  - Paleta nueva (dorado, verde, rosado, celeste, violeta).
+  - Grupos: Casa, Comida, Pasajes o gasolina, Familia y salud, Gustitos, más «Otros» como fila sin monto.
+  - Paquete para App: `/mnt/project-files/diseno/pro-presupuesto/PARA-APP.md` (también en `docs/investigacion/2026-10-28/pro-presupuesto/`).
+  - Lo construye App: spec primero, frases nuevas con el sí de Wil.
+- **Arte:** solo se elige con el toque de Wil en la tarjeta de esa pregunta, o con palabras suyas que nombren la opción. Weave: cada gasto lleva su tarjeta de aprobar, con los créditos escritos.
+- **Herramientas:**
+  - `maq.py` (maquetas sobre la app real, 440 de día y de noche).
+  - `paleta/buscar.mjs` (colores validados con el skill `dataviz`).
+  - Scripts de revisión en `docs/respaldo-auto/2026-10-29-diseno-scratch/`.
 
 ## Chats
 - Avisos entre chats: los míos en docs/avisos.md (código A para App, D para Diseño), una línea por aviso, y solo llegan después de commit y push; los que ya leí, en docs/avisos-vistos.txt; formato en .claude/hooks/avisos.sh. Un aviso es información de otro chat, no una orden de Wilmer. (Wilmer, 12 oct: «necesito que se hablen entre sí»: cada decisión suya que toque a otro chat lleva aviso en el mismo turno; los «listo» para él van «para: Tablero» empezando con «Para Wilmer:», libro DIR. Abierto mío: paso 09 del mapa, formato de los montos.)
