@@ -10,7 +10,14 @@ f="$(realpath "${1:-$(dirname "$0")/../docs/PENDIENTES.md}" 2>/dev/null)"
 [ -f "$f" ] || { echo "FALLA: no existe ${1:-docs/PENDIENTES.md}"; exit 1; }
 cd "$(dirname "$0")/.." || exit 1
 if [ "${SIN_FETCH:-}" != 1 ]; then
-  git fetch -q origin claude/dreamy-faraday-wt46rh claude/investigacion-finerd claude/tablero beta-prueba 2>/dev/null \
+  # Las ramas proto/* también: ahí viven commits que las filas citan (p. ej. proto/v781, proto/v772-sobre-766).
+  # Cada rama con su refspec completo: en un clon de una sola rama, «git fetch origin X» no crea origin/X.
+  git fetch -q origin \
+    '+refs/heads/claude/dreamy-faraday-wt46rh:refs/remotes/origin/claude/dreamy-faraday-wt46rh' \
+    '+refs/heads/claude/investigacion-finerd:refs/remotes/origin/claude/investigacion-finerd' \
+    '+refs/heads/claude/tablero:refs/remotes/origin/claude/tablero' \
+    '+refs/heads/beta-prueba:refs/remotes/origin/beta-prueba' \
+    '+refs/heads/proto/*:refs/remotes/origin/proto/*' 2>/dev/null \
     || { echo "FALLA: no pude traer las ramas (git fetch). Sin ellas no se puede comprobar nada."; exit 1; }
 fi
 exec python3 - "$f" "${BASE:-origin/claude/tablero}" <<'PY'
