@@ -16,7 +16,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v780'))
 from _v780 import correr_casos  # noqa: E402
 
-NOMBRES = ['c01-contrato']
+NOMBRES = ['c01-contrato', 'c02-modelo-500', 'c03-fijos', 'c04-invariantes', 'c05-dias-de-pago']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES]
 
 if __name__ == '__main__':

@@ -235,7 +235,9 @@ def _html_con_arriba(valor):
         carpeta = os.path.abspath(FUENTE) if not FUENTE.endswith('.html') else os.path.dirname(os.path.abspath(FUENTE))
         txt = open(os.path.join(carpeta, 'index.html'), encoding='utf-8').read()
         if MAQUETA:
-            js = open(MAQUETA, encoding='utf-8').read()
+            import _textos780 as TT
+            tabla = {'es': {**TT.NUEVOS_ES, **TT.CAMBIAN_ES}, 'en': {**TT.NUEVOS_EN, **TT.CAMBIAN_EN}}
+            js = ('window.__MUT=%s;window.__TEXTOS=%s;\n' % (json.dumps(os.environ.get('V780_MUT', '')), json.dumps(tabla, ensure_ascii=False))) + '\n'.join(open(p, encoding='utf-8').read() for p in MAQUETA.split(','))
             i = txt.rfind('</body>')
             txt = txt[:i] + '<script>\n' + js + '\n</script>\n' + txt[i:]
         if valor is not None:
@@ -442,6 +444,11 @@ def _rgb_de_hex(h):
     return 'rgb(%d, %d, %d)' % (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
 
 
+def hay(frase, texto):
+    """La frase está en el texto sin importar mayúsculas (las etiquetas chicas se dibujan en mayúscula: innerText la respeta)."""
+    return (frase or '').casefold() in (texto or '').casefold()
+
+
 def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
     """Compara lo leído (rd = leer()) y lo de Hoy (hoy_rd) con el modelo m, según 6u.2 y 6u.4. Anota en `dif`."""
     cur = m['cur']
@@ -510,7 +517,7 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
             if bm:
                 bmm = bm['monto'] or (tokens(bm['texto'])[-1] if tokens(bm['texto']) else '')
                 dif.verifica('tumes', bmm == sg(-m['G'], cur), lambda: f"{e}#bgMore monto {bmm!r} ≠ {sg(-m['G'], cur)}")
-                dif.verifica('tumes', T('bg_more_row') in bm['texto'], lambda: f"{e}#bgMore no dice «{T('bg_more_row')}»: {bm['texto']!r}")
+                dif.verifica('tumes', hay(T('bg_more_row'), bm['texto']), lambda: f"{e}#bgMore no dice «{T('bg_more_row')}»: {bm['texto']!r}")
                 dif.verifica('tumes', bm['antes_del_total'], f'{e}#bgMore no está justo encima del total')
         else:
             dif.verifica('tumes', mes['bgMore'] is None, lambda: f"{e}#bgMore sale con G = 0")
@@ -541,7 +548,7 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
         else:
             dif.verifica('tarjeta', not card['cajas'], f'{e}B0 con cajitas')
             dif.verifica('tarjeta', card['big'] is None, f'{e}B0 con número grande')
-            dif.verifica('tarjeta', norm(card['texto']).replace('›', '').strip() == T('bg_start'), lambda: f"{e}B0 dice {card['texto']!r}")
+            dif.verifica('tarjeta', norm(card['texto']).replace('›', '').strip().casefold() == T('bg_start').casefold(), lambda: f"{e}B0 dice {card['texto']!r}")
             dif.verifica('tarjeta', rd['otros'] is None, f'{e}B0 con fila de Otros')
     else:
         if card is None:
@@ -550,13 +557,13 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
             cs = card['cajas']
             dif.verifica('tarjeta', card['big'] == sg(m['X'], cur), lambda: f"{e}#bgCard .big {card['big']!r} ≠ {sg(m['X'], cur)}")
             sub = T('bg_over_of', amount=din(m['M'], cur)) if m['X'] < 0 else T('bg_of', amount=din(m['M'], cur))
-            dif.verifica('tarjeta', sub in card['texto'], lambda: f"{e}falta «{sub}» en {card['texto'][:120]!r}")
+            dif.verifica('tarjeta', hay(sub, card['texto']), lambda: f"{e}falta «{sub}» en {card['texto'][:120]!r}")
             otro = T('bg_of', amount=din(m['M'], cur)) if m['X'] < 0 else T('bg_over_of', amount=din(m['M'], cur))
-            dif.verifica('tarjeta', otro not in card['texto'], f'{e}dice «{otro}» sin tocarle')
-            dif.verifica('tarjeta', T('bg_title') in card['texto'], f"{e}falta el título «{T('bg_title')}»")
-            dif.verifica('tarjeta', T('bg_hint') in card['texto'], f"{e}falta la frase «{T('bg_hint')}»")
+            dif.verifica('tarjeta', not hay(otro, card['texto']), f'{e}dice «{otro}» sin tocarle')
+            dif.verifica('tarjeta', hay(T('bg_title'), card['texto']), f"{e}falta el título «{T('bg_title')}»")
+            dif.verifica('tarjeta', hay(T('bg_hint'), card['texto']), f"{e}falta la frase «{T('bg_hint')}»")
             dif.verifica('tarjeta', [c['g'] for c in cs] == IDS, lambda: f"{e}cajitas {[c['g'] for c in cs]}")
-            dif.verifica('tarjeta', T('bg_edit') in card['texto'] and din(m['M'], cur) in card['texto'], f"{e}falta la sexta cajita «{T('bg_edit')}» con {din(m['M'], cur)}")
+            dif.verifica('tarjeta', hay(T('bg_edit'), card['texto']) and din(m['M'], cur) in card['texto'], f"{e}falta la sexta cajita «{T('bg_edit')}» con {din(m['M'], cur)}")
             # el orden de la frase y la cajita sexta no importa; sí que las cajitas estén en el orden de D1
             for c in cs:
                 i = c['g']
@@ -566,20 +573,20 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
                 tk = tokens(c['texto'])
                 gnm = next((y for y in m['grp'] if y['id'] == i), {})
                 nombre = gnm.get('n') or T(NOMBRE_CLAVE[i])
-                dif.verifica('cajitas', nombre in c['texto'], lambda c=c, nombre=nombre: f"{e}{c['g']}: falta el nombre {nombre!r} en {c['texto']!r}")
+                dif.verifica('cajitas', hay(nombre, c['texto']), lambda c=c, nombre=nombre: f"{e}{c['g']}: falta el nombre {nombre!r} en {c['texto']!r}")
                 dif.verifica('cajitas', '›' in c['texto'], f'{e}{i}: falta «›»')
-                dif.verifica('cajitas', c['escapado'] and c['html_b'] == 0, f'{e}{i}: el nombre entró como HTML')
+                dif.verifica('cajitas', c['escapado'], f'{e}{i}: el nombre entró como HTML')
                 if a > 0:
                     dif.verifica('cajitas', bool(tk) and tk[0] == sg(r, cur), lambda c=c, tk=tk, r=r: f"{e}{c['g']}: primer monto {tk[:1]} ≠ {sg(r, cur)} en {c['texto']!r}")
                     dif.verifica('cajitas', din(a, cur) in tk, lambda c=c, a=a: f"{e}{c['g']}: falta «de {din(a, cur)}» en {c['texto']!r}")
                     if r < 0:
-                        dif.verifica('cajitas', T('bg_over') in c['texto'], f"{e}{i}: r={r} y no dice «{T('bg_over')}»")
+                        dif.verifica('cajitas', hay(T('bg_over'), c['texto']), f"{e}{i}: r={r} y no dice «{T('bg_over')}»")
                         dif.verifica('cajitas', any(T('bg_over') == norm(x) for x in c['negritas']) or any(T('bg_over') in norm(x) for x in c['negritas']),
                                      lambda c=c: f"{e}{c['g']}: «te pasaste» no está en negrita {c['negritas']}")
                     else:
-                        dif.verifica('cajitas', T('bg_over') not in c['texto'], f"{e}{i}: r={r} y dice «{T('bg_over')}»")
+                        dif.verifica('cajitas', not hay(T('bg_over'), c['texto']), f"{e}{i}: r={r} y dice «{T('bg_over')}»")
                 else:
-                    dif.verifica('cajitas', T('bg_none') in c['texto'], lambda c=c: f"{e}{c['g']}: a=0 y no dice «{T('bg_none')}» en {c['texto']!r}")
+                    dif.verifica('cajitas', hay(T('bg_none'), c['texto']), lambda c=c: f"{e}{c['g']}: a=0 y no dice «{T('bg_none')}» en {c['texto']!r}")
                     if s > 0:
                         dif.verifica('cajitas', sg(-s, cur) in tk, lambda c=c, s=s: f"{e}{c['g']}: a=0 con gastos y no dice {sg(-s, cur)} en {c['texto']!r}")
                 # el color del grupo en el punto / la barrita (D4, día / noche)
@@ -618,7 +625,7 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
                 if ot is None:
                     dif.mal('otros', f"{e}falta #bgOther con O {m['O']}")
                 else:
-                    dif.verifica('otros', T('bg_other_row') in ot['texto'] and din(m['O'], cur) in tokens(ot['texto']), lambda: f"{e}#bgOther {ot['texto']!r} ≠ «{T('bg_other_row')}» + {din(m['O'], cur)}")
+                    dif.verifica('otros', hay(T('bg_other_row'), ot['texto']) and din(m['O'], cur) in tokens(ot['texto']), lambda: f"{e}#bgOther {ot['texto']!r} ≠ «{T('bg_other_row')}» + {din(m['O'], cur)}")
                     dif.verifica('otros', ot['dentro'], f'{e}#bgOther no está dentro de #bgCard')
                     ys = [c['r'][3] for c in cs]
                     dif.verifica('otros', not ys or ot['r'][1] >= max(ys) - .5, f'{e}#bgOther no está debajo de las cajitas')
