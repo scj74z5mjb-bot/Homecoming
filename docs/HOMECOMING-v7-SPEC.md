@@ -3660,7 +3660,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
   - `G = máx(0, Sg − M) + O`.
   - «Lo que te queda» es `free − G`, en Tu plata y en Hoy.
   - «Por día» es `dayAmount()` con `free − G` en lugar de `free`, entre los días del período (6o.1 C1 y C2). No sale con 0 o menos (C5). La fila «Lo que te queda» de su hoja también es `free − G`.
-  - «Tu mes» suma una fila `−{G}` cuando `G > 0`, justo encima del total. Su nombre (3B, 29 oct) sale de lo que trae: con `O > 0` y `máx(0, Sg − M) = 0`, «Otros» (`bg_other`); con `O = 0` y `máx(0, Sg − M) > 0`, «Lo que te pasaste» (`bg_over_row`); con los dos mayores que 0, «Otros y lo que te pasaste» (`bg_more_row`). Va para que la cuenta cuadre a la vista. (Tu plata no tiene recibo de «Lo que te queda» desde la v7.57; la hoja de «Por día» ya está nombrada arriba.)
+  - «Tu mes» suma una fila `−{G}` cuando `G > 0`, justo encima del total. Su nombre (3B, 29 oct) sale de lo que trae: con `O > 0` y `máx(0, Sg − M) = 0`, «Otros» (`bg_other`); con `O = 0` y `máx(0, Sg − M) > 0`, «Lo que te pasaste» (`bg_over_row`); con los dos mayores que 0, «Otros y lo que te pasaste» (`bg_more_row`). Así la cuenta cuadra a la vista. (Tu plata no tiene recibo de «Lo que te queda» desde la v7.57; la hoja de «Por día» ya está nombrada arriba.)
   - Con `free − G < 0`, la tarjeta dice «No alcanza por {G − free}» (`moneyCard`) y «Por día» no sale.
   - Lo que sigue mirando el plan (`free < 0`): el consejo `r_short_b`, «Qué podés mover ›» y el rótulo del total de «Tu mes».
   - Armá tu plan y el plan de pagos no cambian.
