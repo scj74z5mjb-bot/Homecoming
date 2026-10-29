@@ -5,7 +5,8 @@ nuevo, B7), en vez de proSpent() y la cajita «Por semana», que salió (6u.3).
 
 Gastos de «Otros» el 3, el 10 y el 18 de octubre (cuentan enteros, B7); hoy el 20. Día de pago 30 → cuentan los tres; 15 → solo el 18; 5 → el 10 y el 18; 20 → ninguno
 (hoy es día de pago: L = hoy). Se cambia S.payday (lo que guarda «Día de pago» de Ajustes, ya probado en otras pruebas) y se lee G, «Por día» y las fechas.
-Falla con la v7.70.4 (no hay bgState). Mutante: m35 (lo gastado desde el 1 del mes, no desde el día de pago).
+Con día de pago 10 y 18 el gasto del mismo día cuenta (B4: L ≤ d): G = 6000 y 4000.
+Falla con la v7.70.4 (no hay bgState). Mutantes: m35 (lo gastado desde el 1 del mes, no desde el día de pago), b04b (el período empieza el día después).
 """
 import datetime
 from _v770 import solo_este, est_pro, gasto, leer_con, poner, reloj_de, M
@@ -13,7 +14,8 @@ from _v770 import solo_este, est_pro, gasto, leer_con, poner, reloj_de, M
 D = datetime.date
 H = D(2026, 10, 20)
 GS = [gasto(1, '2026-10-03', 1000, 'otros'), gasto(2, '2026-10-10', 2000, 'otros'), gasto(3, '2026-10-18', 4000, 'otros')]
-PASOS = [(30, 7000), (15, 4000), (5, 6000), (20, 0), (31, 7000)]
+# 10 y 18: el gasto que cae justo en el día de pago (L) cuenta, L ≤ d (B4); un mutante que empiece el día después los agarra
+PASOS = [(30, 7000), (15, 4000), (5, 6000), (20, 0), (31, 7000), (10, 6000), (18, 4000)]
 
 
 async def caso(nueva):
