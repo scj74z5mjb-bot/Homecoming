@@ -3610,7 +3610,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
   - 06:51:27Z: los 5 grupos.
   - 06:55:08Z: «Otros» es una fila sin monto.
 - **29 oct 00:27:32Z según el servidor, hilo de App** (cmsg_0133ZathTTJuAGqCPyYETvPG4oQRTaK1nFyBnCtCFm5dac): «Estoy de acuerdo con todas las opciones que son las recomendadas» = **1A 2B 3Sí 4B**. Es su sí escrito a las dos reglas de la cuenta (3 y 4).
-- **Abierto: dónde va la tarjeta** (6u.4, pantalla 1). En el mismo mensaje: «no recuerdo haber aprobado que esa tarjeta estuviera arriba encima de la que tiene la imagen». Tarjeta del 29 oct: B · abajo de «Lo que te queda» (recomendada por App y por una consulta sin contexto, `/mnt/project-files/app/consulta-29oct/consulta.md`) o A · arriba. Se construye detrás de la constante `BG_ARRIBA = false`. `false` es el valor de hoy: arriba de Tu plata sigue «Lo que te queda», como Wilmer la ve ahora. No quiere decir que «abajo» esté elegido. Cambia solo con su respuesta.
+- **Dónde va la tarjeta: B · abajo de «Lo que te queda»** (Wilmer, tarjeta del hilo de App, 29 oct 00:44:02Z; la opción decía «La parte de arriba de Tu plata queda como hoy y el presupuesto aparece debajo de «Por día»»). Antes había dicho: «no recuerdo haber aprobado que esa tarjeta estuviera arriba encima de la que tiene la imagen». Consulta: `/mnt/project-files/app/consulta-29oct/consulta.md`. En el código queda la constante `BG_ARRIBA = false`, para probar los dos lugares.
 
 ### 6u.2 · Lo que vale siempre
 - **D1 · Los grupos:** Casa, Comida, Pasajes o gasolina, Familia y salud, Gustitos. Cada uno tiene un monto al mes, un color y un nombre que se puede cambiar.
@@ -3778,7 +3778,6 @@ La consulta del 29 oct propone otro título para que no choque con «Lo que te q
   - `BG_ARRIBA` es una constante global que la prueba puede cambiar antes de `render()`.
 
 ### 6u.7 · Abierto y aparte
-- Dónde va la tarjeta (6u.1).
 - Los textos de 6u.5 y los del recorrido.
 - La quincena cuando un gasto grande cae entero en una mitad: hoy da un «no alcanza» falso (Revisión 3, caso `alquiler_el_30`). Va en una pregunta después, porque cambia N7.
 - El color de cada deuda en sus barritas: lleva su propio borrador.
