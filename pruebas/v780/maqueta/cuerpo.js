@@ -12,7 +12,9 @@ const COLS=['dorado','verde','celeste','rosado','violeta'];
 const ownP=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const $=id=>document.getElementById(id);
 /* ---- 6u.5 · los textos (los pone la prueba desde la tabla del spec); salen pp_s2a_n y pf_g_rec */
-if(window.__TEXTOS){Object.assign(I18N.es,window.__TEXTOS.es);Object.assign(I18N.en,window.__TEXTOS.en);for(const l of ['es','en']){delete I18N[l].pp_s2a_n;delete I18N[l].pf_g_rec}}
+if(window.__TEXTOS){Object.assign(I18N.es,window.__TEXTOS.es);Object.assign(I18N.en,window.__TEXTOS.en);for(const l of ['es','en']){delete I18N[l].pp_s2a_n;delete I18N[l].pf_g_rec;if(MUT!=='quedan_textos'){delete I18N[l].pf_nog;delete I18N[l].pf_wk_h;delete I18N[l].px_wk_eb}}}
+/* la v7.70.4 todavía arma las cajitas de «Por semana» y «Esta semana» y la maqueta las quita después: sus textos ya no están, así que se piden en blanco */
+if(MUT!=='quedan_textos'){const t0=t;t=function(k,v){if(k==='px_wk_eb'||k==='pf_wk_h'||k==='pf_nog')return '';return t0(k,v)}}
 
 /* ---- tokens (D4) */
 const st=document.createElement('style');
