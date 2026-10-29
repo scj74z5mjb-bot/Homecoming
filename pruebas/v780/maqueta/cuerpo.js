@@ -21,6 +21,9 @@ st.textContent=':root{--g-dorado:#B17F21;--g-verde:#37875A;--g-celeste:#2794C6;-
 +'#bgCard .bgb{display:flex;flex-direction:column;gap:2px;padding:10px;border:1px solid var(--hair);border-radius:14px;background:var(--ink);text-align:left;font:inherit;color:inherit;min-width:0;overflow-wrap:anywhere}'
 +'#bgCard .bgt{height:8px;border-radius:4px;background:var(--hair);overflow:hidden;margin-top:6px}#bgCard .bgt i{display:block;height:100%}'
 +'#bgCard .bgp{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}#bgOther{display:flex;justify-content:space-between;width:100%;margin-top:10px;padding:10px;border:1px solid var(--hair);border-radius:14px;background:none;font:inherit;color:inherit}';
+{const L={parejas_desiguales:'#bgCard .bgg{align-items:start}',scroll_de_lado:'#bgCard{width:calc(100% + 60px)}',caja_recortada:'#bgCard .bgb{height:52px;overflow:hidden}',una_columna:'#bgCard .bgg{grid-template-columns:1fr}',
+  caja_sale:'#bgCard .bgb{position:relative;left:34px}',numero_cortado:'#bgCard .big{width:90px;overflow:hidden;white-space:nowrap}',contraste_noche:':root:not(.light) #bgCard .bgb{color:#2a2a30}'};
+if(L[MUT])st.textContent+=L[MUT];}
 document.head.appendChild(st);
 
 /* ---- B1 */
