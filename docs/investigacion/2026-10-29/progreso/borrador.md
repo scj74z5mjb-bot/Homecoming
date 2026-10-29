@@ -34,7 +34,7 @@ En la columna «Cuesta», los niveles son:
 | # | Pieza | Qué diría (ejemplo) | Contesta | De dónde sale | Cuesta |
 |---|---|---|---|---|---|
 | 1 | **En qué orden se van** | Una fila por deuda en el orden del plan. Cada fila lleva su color, una barra de lo pagado y la fecha: «Tarjeta BAC · se va en febrero 2027». La primera dice «la próxima». Al final, «Todas pagadas: febrero 2030». | P1, P2, P3 | `simulate` ya guarda el mes de cada deuda (`payoff`), y `debtEndDate` lo pasa a fecha. | código. Las fechas ya existen, pero hay que probar que cuadran con «Terminás» de Deudas. |
-| 2 | **La próxima en irse** (una sola tarjeta) | «La próxima: Tarjeta BAC. Faltan 4 pagos, se va en febrero 2027.» | P1, P2 | Igual que la 1, más contar los pagos que faltan. | código. Contar pagos es casi una cuenta nueva. |
+| 2 | **La próxima en irse** (una sola tarjeta) | «La próxima: Tarjeta BAC. Faltan 5 pagos, se va en febrero de 2027.» | P1, P2 | Igual que la 1, más contar los pagos que faltan. | código. Contar pagos es casi una cuenta nueva. |
 | 3 | **Tu fecha de libertad** | Grande: «Sin deudas en febrero 2030». | P2 | `planEnd` (la misma de Deudas). | código |
 | 4 | **Cuánto se movió tu fecha** | «Con tus pagos extra, se adelantó 2 meses.» | P3 | Hay que guardar la fecha del plan cuando se arma y compararla con la de hoy. | cuenta + un dato nuevo guardado |
 | 5 | **Compararte con vos** | «Cuando empezaste debías 1,991 h. Hoy debés 1,935 h.» | P3 | `startingDebt()` y la deuda de hoy, con el salario de hoy. Ya estaba en el spec 6e9 B como «entra», y quedó para después. | código. La regla de las horas ya existe. |
