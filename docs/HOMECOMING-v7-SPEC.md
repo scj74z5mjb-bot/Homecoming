@@ -3612,6 +3612,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
 - **29 oct 00:27:32Z según el servidor, hilo de App** (cmsg_0133ZathTTJuAGqCPyYETvPG4oQRTaK1nFyBnCtCFm5dac): «Estoy de acuerdo con todas las opciones que son las recomendadas» = **1A 2B 3Sí 4B**. Es su sí escrito a las dos reglas de la cuenta (3 y 4).
 - **Dónde va la tarjeta: B · abajo de «Lo que te queda»** (Wilmer, tarjeta del hilo de App, 29 oct 00:44:02Z; la opción decía «La parte de arriba de Tu plata queda como hoy y el presupuesto aparece debajo de «Por día»»). Antes había dicho: «no recuerdo haber aprobado que esa tarjeta estuviera arriba encima de la que tiene la imagen». Consulta: `/mnt/project-files/app/consulta-29oct/consulta.md`. En el código queda la constante `BG_ARRIBA = false`, para probar los dos lugares.
 - **Textos y detalles (Wilmer, 29 oct 03:38:12Z, en el chat del project, sobre la página https://claude.ai/artifact/CCccaKrwNvsynsAjckeKsn):** «Estoy de acuerdo a las recomendaciones» = **1A 2B 3B 4Sí**. 1A: el título queda «Lo básico hasta tu día de pago» (`bg_title`). 2B: la barrita de «te pasaste» va rayada (D5). 3B: la fila de «Tu mes» se nombra según lo que trae (B7). 4Sí: los textos de 6u.5 y los que cambian en 6u.3 quedan aprobados.
+- **Lo que dejó el revisor final (Wilmer, 29 oct 08:14:42Z, en el chat del project, sobre las 4 preguntas del hilo de App):** «**1A 2B 3A 4A**». 1A: «Ver los {n} gastos ›» sale solo con más de 2 gastos (6u.4 2); `bg_all_one` sale del diccionario. 2B: `bg_log` en inglés queda «Log in {group}». 3A: el nombre de cada grupo en «Cuánto va a cada grupo» se ve como los otros campos, con borde y fondo (80-Q9). 4A: el total de «Tu mes» con `free − G < 0` dice «No alcanza por {G − free}» también cuando `free ≥ 0` (80-Q1).
 
 ### 6u.2 · Lo que vale siempre
 - **D1 · Los grupos:** Casa, Comida, Pasajes o gasolina, Familia y salud, Gustitos. Cada uno tiene un monto al mes, un color y un nombre que se puede cambiar.
@@ -3707,8 +3708,8 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
    - 5 cajitas de papel en 2 × 3 (punto de color, nombre, «›», `r_i`, «de {a_i}» y una barrita de 8 px), y una sexta cajita «Lo básico al mes · {M} · Cambiar montos y colores»;
    - debajo, la fila de «Otros».
    - A 320 se mide si caben 2 columnas.
-2. **Hoja de un grupo:** punto y nombre, «Te quedan {r} de {a}», barrita, «¿Cuánto gastaste?», «Anotar en {grupo}», «Lo último» (los 2 más recientes del período) y «Ver los {n} gastos ›». Anotar lleva 2 toques y el monto.
-2b. **Lista de gastos** («Ver los {n} gastos ›» de un grupo, o la fila de «Otros»): título con el nombre del grupo (o «Otros») y el total del período; debajo, los gastos del período de ese grupo, del más nuevo al más viejo (como 70-Q12). Cada fila: el comercio o el grupo, y debajo la fecha en palabras; el monto a la derecha y «›». Tocar una fila abre la hoja del gasto, donde se cambia el grupo o se quita (R11). Sin «Pegar lo del banco». Con 0 gastos no se llega a esta hoja: la cajita no muestra «Ver los {n} gastos» y la fila de «Otros» no sale.
+2. **Hoja de un grupo:** punto y nombre, «Te quedan {r} de {a}», barrita, «¿Cuánto gastaste?», «Anotar en {grupo}», «Lo último» (los 2 más recientes del período) y, solo con más de 2 gastos, «Ver los {n} gastos ›» (1A, 29 oct 08:14:42Z: con 1 o 2 ya están todos en «Lo último»). Anotar lleva 2 toques y el monto.
+2b. **Lista de gastos** («Ver los {n} gastos ›» de un grupo, o la fila de «Otros»): título con el nombre del grupo (o «Otros») y el total del período; debajo, los gastos del período de ese grupo, del más nuevo al más viejo (como 70-Q12). Cada fila: el comercio o el grupo, y debajo la fecha en palabras; el monto a la derecha y «›». Tocar una fila abre la hoja del gasto, donde se cambia el grupo o se quita (R11). Sin «Pegar lo del banco». Con 2 gastos o menos no se llega a esta hoja desde un grupo (la hoja del grupo no muestra «Ver los {n} gastos»); con 0 gastos de «Otros», su fila no sale.
 3. **«Cuánto va a cada grupo»:**
    - el título y «Al mes. Tocá el color para cambiarlo.»;
    - por grupo: el nombre (se toca para cambiarlo), un botón de color de 48 px y el campo;
@@ -3744,7 +3745,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
 | `bg_more_row` | Otros y lo que te pasaste | Other and what you went over |
 | `bg_over_row` (3B, 29 oct) | Lo que te pasaste | What you went over |
 | `bg_de` | de {amount} | of {amount} |
-| `bg_all_one` (con un solo gasto) | Ver el gasto | See the expense |
+| ~~`bg_all_one`~~ (sale el 29 oct, 1A de 08:14:42Z) | ~~Ver el gasto~~ | ~~See the expense~~ |
 | `g_casa`, `g_familia` | Casa · Familia y salud | Home · Family and health |
 | `c_dorado` … `c_violeta` | Dorado · Verde · Celeste · Rosado · Violeta | Gold · Green · Sky blue · Pink · Violet |
 
@@ -3753,7 +3754,7 @@ Ya existen y se usan igual: «Listo», «Guardar», `f_ess`, `pf_g_com`, `pf_g_p
 La consulta del 29 oct propone otro título para que no choque con «Lo que te queda», por ejemplo «En qué se te va lo básico». Se le muestra a Wilmer con las fotos. Hasta su sí, queda `bg_title`. **Decidido 29 oct 03:38:12Z: 1A, queda `bg_title`.**
 
 ### 6u.5b · Decisiones de quien construye [80-Q] (sin pregunta; Wilmer las puede cambiar)
-- **80-Q1.** El total de «Tu mes»: el rótulo mira el plan (`free`, B7) y el monto es `free − G`. Con `free ≥ 0` y `free − G < 0` dice «Lo que te queda −₡50,000», con el «−» pegado; la fila «Otros y lo que te pasaste» queda justo arriba y explica el número. Con `free < 0` dice «No alcanza por {G − free}».
+- **80-Q1.** El total de «Tu mes»: el rótulo mira el plan (`free`, B7) y el monto es `free − G`. Con `free − G ≥ 0` dice «Lo que te queda {free − G}». Con `free − G < 0` dice «No alcanza por {G − free}», también cuando `free ≥ 0` (4A, Wilmer 29 oct 08:14:42Z: antes decía «Lo que te queda −₡50,000», y arriba la tarjeta decía «No alcanza por ₡50,000», dos frases para el mismo número). La fila de lo que resta (B7) queda justo arriba y explica el número.
 - **80-Q2.** La hoja de un grupo con `r < 0` no usa «Te quedan −₡8,900 de…»: dice «−₡8,900 te pasaste de ₡50,000» (`bg_over_of`), como la tarjeta.
 - **80-Q3.** Un nombre de grupo con `<` o `>` (de un archivo o escrito) queda vacío, o sea el de fábrica. No descarta los grupos enteros. Al escribir, esos dos signos no entran.
 - **80-Q4.** Lo guardado en el teléfono con todos los montos en 0 (por ejemplo, después de cargar un ejemplo, B1c) conserva nombres y colores. De un archivo, `Σ a = 0` se descarta (B1).
@@ -3761,7 +3762,7 @@ La consulta del 29 oct propone otro título para que no choque con «Lo que te q
 - **80-Q6.** Sin grupos (B0), la tarjeta trae su título y la puerta «Repartí lo básico en grupos ›», y debajo va «Pegar lo del banco». Lo pegado se guarda y no resta nada hasta que haya grupos (B1d).
 - **80-Q7.** El recorrido del PRO (6u.4, pantalla 7) no se construye en esta versión: sus textos van en una tanda aparte.
 - **80-Q8 (29 oct).** La cajita de un grupo que se pasó dice «−{x}» y «te pasaste», sin «de {a_i}», como la maqueta de Diseño. La hoja del grupo sí dice «te pasaste de {a_i}» (80-Q2).
-- **80-Q9 (29 oct).** En «Cuánto va a cada grupo», el nombre de cada grupo es un campo de texto que siempre se ve. Si la persona escribió un nombre, el campo lo trae como valor. Si no, el campo queda vacío y el de fábrica se ve como texto de ayuda (`placeholder`); guardar así deja el de fábrica. Tocarlo deja escribir. Los montos son campos de monto (`data-amt`) y la hoja abre con el foco en el primero. Lo que la prueba lee: los campos sin `data-amt` son los nombres.
+- **80-Q9 (29 oct).** En «Cuánto va a cada grupo», el nombre de cada grupo es un campo de texto que siempre se ve, con el borde y el fondo de los otros campos para que se note que se toca (3A, Wilmer 29 oct 08:14:42Z). Si la persona escribió un nombre, el campo lo trae como valor. Si no, el campo queda vacío y el de fábrica se ve como texto de ayuda (`placeholder`); guardar así deja el de fábrica. Tocarlo deja escribir. Los montos son campos de monto (`data-amt`) y la hoja abre con el foco en el primero. Lo que la prueba lee: los campos sin `data-amt` son los nombres.
 - **80-Q10 (29 oct).** En «Color de {grupo}», cada color es un botón con el círculo de 48 px y el nombre debajo, adentro del mismo botón, para que el toque sea más grande. El elegido lleva el borde de 3 px en `--text` en el círculo, por dentro de los 48 px (los otros llevan el mismo borde transparente, para que ninguno cambie de tamaño). En «Cuánto va a cada grupo», el botón de color es un círculo de 48 px.
 - **80-Q11 (29 oct).** «Quitar» en la hoja de un gasto, después de confirmar, vuelve a la hoja de donde se abrió (la lista del grupo o la de «Otros»), ya sin ese gasto, como toda hoja abierta desde otra (6e8). Si se abrió sola, se cierra.
 
