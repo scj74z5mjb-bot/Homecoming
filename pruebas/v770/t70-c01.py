@@ -31,11 +31,11 @@ FUND = {'balance': 100000, 'monthly': 60000, 'log': [{'id': 'f1', 'date': '2026-
 TX = {
     'es': {'bg_title': 'Lo básico hasta tu día de pago', 'bg_of': 'te quedan de {amount}', 'bg_over_of': 'te pasaste de {amount}',
            'bg_hint': 'Lo que te queda en cada grupo. Tocá uno para anotar ahí.', 'bg_over': 'te pasaste', 'bg_edit': 'Cambiar montos y colores', 'bg_none': 'sin monto',
-           'bg_other_row': 'Otros, hasta tu día de pago', 'bg_start': 'Repartí lo básico en grupos', 'bg_more_row': 'Otros y lo que te pasaste', 'bg_de': 'de {amount}',
+           'bg_other_row': 'Otros, hasta tu día de pago', 'bg_start': 'Repartí lo básico en grupos', 'bg_more_row': 'Otros y lo que te pasaste', 'bg_de': 'de {amount}', 'bg_other': 'Otros', 'bg_over_row': 'Lo que te pasaste',
            'g_casa': 'Casa', 'g_familia': 'Familia y salud'},
     'en': {'bg_title': 'Basics until payday', 'bg_of': 'left out of {amount}', 'bg_over_of': 'over your {amount}',
            'bg_hint': 'What you have left in each group. Tap one to log there.', 'bg_over': 'over', 'bg_edit': 'Change amounts and colors', 'bg_none': 'no amount',
-           'bg_other_row': 'Other until payday', 'bg_start': 'Split your basics into groups', 'bg_more_row': 'Other and what you went over', 'bg_de': 'of {amount}',
+           'bg_other_row': 'Other until payday', 'bg_start': 'Split your basics into groups', 'bg_more_row': 'Other and what you went over', 'bg_de': 'of {amount}', 'bg_other': 'Other', 'bg_over_row': 'What you went over',
            'g_casa': 'Home', 'g_familia': 'Family and health'},
 }
 
@@ -155,7 +155,11 @@ async def una(nueva, lang, W, R, pref):
     R[f'ok_{pref}sin_lo_retirado'] = ('mnWeek' not in a['ids'] and a['bars'] == 0 and a['tline'] is None and not a['gastaste']
                                        and not any(x in ' '.join(a['cajitas']).lower() for x in ('por semana', 'per week', 'sin grupo', 'no group')))
     # «Tu mes»: la fila de G justo encima del total, el total con free − G (80-Q1) y la frase del ✓ justo debajo (70-Q1)
-    R[f'ok_{pref}fila_G'] = bool(a['more']) and TX[lang]['bg_more_row'] in a['more'] and ('−' + money(m['G'])) in a['more'] and a['moreBottom'] <= a['totTop'] + 1
+    # 3B (Wilmer 29 oct 03:38:12Z, spec 6u B7): el nombre de la fila es por lo que trae: «Otros» (solo O), «Lo que te pasaste» (solo lo de más)
+    # u «Otros y lo que te pasaste» (los dos). Antes (2B/3B no decididos): siempre bg_more_row.
+    clave_G = 'bg_more_row' if m['O'] > .004 and m['G'] - m['O'] > .004 else 'bg_other' if m['O'] > .004 else 'bg_over_row'
+    R[f'info_{pref}fila_G_clave'] = clave_G
+    R[f'ok_{pref}fila_G'] = bool(a['more']) and TX[lang][clave_G] in a['more'] and ('−' + money(m['G'])) in a['more'] and a['moreBottom'] <= a['totTop'] + 1
     R[f'ok_{pref}total'] = a['totAmt'] == sg(queda) and a['totName'] == Tt['left']
     R[f'info_{pref}10a'] = a['okh']
     R[f'ok_{pref}10a'] = bool(a['okh']) and a['okh']['t'] == Tt['okh'] and a['okh']['trasTotal'] and a['okh']['antesMover'] and a['okh']['enTuMes']
