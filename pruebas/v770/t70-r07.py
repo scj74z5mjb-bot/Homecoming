@@ -1,3 +1,7 @@
+"""RETIRADA (spec 6u.3, v7.80): la cajita «Por semana» (N2 y N3) salió del PRO; «Por día» vuelve (6o.1) y ahora es dayAmount() con free − G (B7). Este caso ya no
+se corre (no está en NOMBRES de v770test.py) y ya no podría: pro_ref.caja y proBox no existen. La reemplaza pruebas/v780test.py c03 (los casos fijos de «Por día»
+con free − G) y c13; en esta batería, t70-r12 lee dayAmount() al cambiar el día de pago. Se deja el archivo como estaba para ver qué probaba.
+"""
 """t70-r07 · spec 6q.2 R7 y 6q.3 N2 (S2; PRO-2 A; T6 A): la cajita «Por semana» con lo anotado.
 
 Casos fijos (C3 del borrador): free ₡650,000 y G ₡35,000 el 20 oct → por día ₡61,500, semana ₡430,000; el 25 oct → «Hasta el 30» ₡615,000;
