@@ -18,7 +18,7 @@ import asyncio, datetime, json, math, os, re, sys, traceback
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', 'lista6l'))
 sys.path.insert(0, os.path.join(AQUI, '..', 'v763'))
-from _comun import (APP, BASE, CHROME, FUENTE, KEY_POR_DEFECTO, cerrar_hoja, cerrar_recorrido, deuda, esperar, estado, ir, pago)  # noqa: E402,F401
+from _comun import (APP, BASE, CHROME, FUENTE, KEY_POR_DEFECTO, cerrar_hoja, cerrar_recorrido, deuda, esperar, estado, ir, pago, toca_afuera)  # noqa: E402,F401
 from _v763 import (CAJITAS_JS, N_JS, VIS_JS, color_token, contraste, mismo_color, rgb, luminancia)  # noqa: E402,F401
 from playwright.async_api import async_playwright  # noqa: E402
 
