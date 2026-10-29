@@ -26,12 +26,28 @@ HOJA = r"""()=>{const b=document.getElementById('sheetBody');return {open:docume
   T:{on:t('pf_on'),off:t('pf_off'),no:t('pp_off_no'),t:t('pp_off_t'),q1:t('pp_q1'),quin:t('ing_quin'),ask:t('pp_q_ask'),spent:t('pp_spent_k')}};}"""
 
 
+PERDIDOS = []
+
+
 async def tocar(pg, sel, ms=600):
-    await pg.click(sel); await pg.wait_for_timeout(ms)
+    # un toque o un campo que no está (la pantalla no quedó como debía) se anota en ok_toques en vez de tumbar el caso: un mutante lo agarra por un valor, no por una excepción
+    try:
+        await pg.click(sel, timeout=4000)
+    except Exception:
+        PERDIDOS.append(sel)
+    await pg.wait_for_timeout(ms)
+
+
+async def llenar(pg, sel, v):
+    try:
+        await pg.fill(sel, v, timeout=4000)
+    except Exception:
+        PERDIDOS.append(sel)
 
 
 async def caso(nueva):
     R = {}
+    del PERDIDOS[:]
     ctx, pg, errs = await nueva(390, 844, reloj=reloj_de(H))
     est = est_pro([gasto(1, '2026-10-05', 35000, 'otros')], on=False, salary=1000000, essentials=400000, payday=30)
     await poner(pg, est)
@@ -80,14 +96,17 @@ async def caso(nueva):
     await tocar(pg, '#sheetBody [data-action=pf-qm][data-v=q]', 300)
     malos = []
     for v in ('0', '1000000', '1500000'):
-        await pg.fill('#sQ1', v)
+        await llenar(pg, '#sQ1', v)
         await tocar(pg, '#sheetBody [data-action=ing-save]', 400)
         x = await pg.evaluate(HOJA)
         if not (x['open'] and x['shake'] and x['pro']['q']['on'] is False):
             malos.append(v)
+            if not x['open']:       # guardó y cerró la hoja (lo que no debe): se vuelve a abrir para que el caso siga y diga cuál falló, no que se caiga
+                await pg.evaluate("()=>shIng(true)"); await pg.wait_for_timeout(500)
+                await tocar(pg, '#sheetBody [data-action=pf-qm][data-v=q]', 300)
     R['info_no_guarda'] = malos
     R['ok_no_guarda'] = not malos
-    await pg.fill('#sQ1', '700000')
+    await llenar(pg, '#sQ1', '700000')
     await tocar(pg, '#sheetBody [data-action=ing-save]', 700)
     f = await pg.evaluate(HOJA)
     R['info_guarda'] = f['caj']
@@ -111,6 +130,9 @@ async def caso(nueva):
     await tocar(pg, '#view [data-action=pf-pro]'); await tocar(pg, '#sheetBody [data-action=pf-toggle]', 700)
     k = await pg.evaluate(HOJA)
     R['ok_apaga_guarda'] = k['pro']['on'] is False and len(k['pro']['g']) == 1
+    R['ok_toques'] = PERDIDOS == []
+    if PERDIDOS:
+        R['info_toques_perdidos'] = PERDIDOS[:6]
     R['errores'] = errs
     await ctx.close()
     return R
