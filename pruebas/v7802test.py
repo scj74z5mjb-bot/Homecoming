@@ -7,6 +7,8 @@ Contra la v7.80.1 (la de antes del cambio) FALLAN p01, p02, p03 (lo mismo con es
   p01 falla: la v7.80.1 llama readText al tocar el botón (el contador da 1, no 0) y, con lo copiado, anota o abre otra hoja: el cuadro #pfTxt no queda a la vista.
   p02 y p03 fallan: con el cuadro vacío o con «   » la v7.80.1 no hace temblar el cuadro (no hay clase `shake`), no le da el foco (queda en #pfAmt)
          y manda a «Anotar a mano» (cambia de hoja), así que no se cumple «la hoja queda abierta con el mismo título».
+  p02 y p03 tienen además un control de movimiento (6u.8 b, hallazgo del revisor): con reduced_motion='no-preference', después de «Anotar» con el cuadro vacío,
+         getComputedStyle(#pfTxt).animationName tiene que ser 'hcShake'. Con la app de 9f622ff7 (la clase estaba pero la regla CSS era solo para input) da 'none' y falla.
   p04 falla: lo de crear el gasto y abrir su hoja ya lo hacía, pero (6u.8 c2 / 80-Q13) al cerrar la hoja del gasto la v7.80.1 vuelve a la hoja de pegar y queda
          una hoja abierta; la v7.80.2 no deja ninguna.
   p05, p06 pasan con la v7.80.1: ya hacían eso (en p04 y p05 el portapapeles de la prueba rechaza la lectura, como un teléfono que no deja, y entonces
@@ -56,11 +58,11 @@ LEER = """()=>{const N=%s;const sh=document.getElementById('sheet');
     gastos:(proList()||[]).length,lecturas:window.__rt||0,tembloAlgunaVez:!!window.__shake}}""" % N
 
 
-async def pagina(b, cur='₡', lectura='rechaza'):
+async def pagina(b, cur='₡', lectura='rechaza', movimiento='reduce'):
     """Una página nueva con la app lista (Tu plata, PRO prendido). `lectura`: cómo contesta navigator.clipboard.readText (que cuenta sus llamadas):
     'rechaza' (el teléfono no deja) o un texto (devuelve eso)."""
     ctx = await b.new_context(viewport={'width': 440, 'height': 956}, device_scale_factor=2, is_mobile=True, has_touch=True,
-                              locale='es-CR', timezone_id='America/Costa_Rica', service_workers='block', reduced_motion='reduce')
+                              locale='es-CR', timezone_id='America/Costa_Rica', service_workers='block', reduced_motion=movimiento)
     ctx.set_default_timeout(10000); ctx.set_default_navigation_timeout(60000)
     pg = await ctx.new_page()
     errs = []
@@ -74,11 +76,11 @@ async def pagina(b, cur='₡', lectura='rechaza'):
     await pg.evaluate(LISTO.replace('CUR', json.dumps(cur)))
     await pg.wait_for_timeout(400)
     # espía de readText + vigilante de la clase shake en #pfTxt (aunque dure pocos milisegundos)
-    await pg.evaluate("""(modo)=>{window.__rt=0;window.__shake=false;
+    await pg.evaluate("""(modo)=>{window.__rt=0;window.__shake=false;window.__anim=null;
       const f=()=>{window.__rt++;return modo==='rechaza'?Promise.reject(new DOMException('no deja','NotAllowedError')):Promise.resolve(modo)};
       const cb={readText:f,read:()=>Promise.reject(new DOMException('no deja','NotAllowedError')),writeText:()=>Promise.resolve()};
       try{Object.defineProperty(navigator,'clipboard',{value:cb,configurable:true})}catch(_){try{navigator.clipboard.readText=f}catch(__){}}
-      const ver=()=>{const t=document.getElementById('pfTxt');if(t&&t.classList.contains('shake'))window.__shake=true};
+      const ver=()=>{const t=document.getElementById('pfTxt');if(t&&t.classList.contains('shake')){window.__shake=true;window.__anim=getComputedStyle(t).animationName}};
       new MutationObserver(ver).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
       window.__ver=ver}""", lectura)
     return ctx, pg, errs
@@ -145,6 +147,25 @@ async def p01(b):
                                       'titulo': m['titulo'], 'titulo_esperado': titulo, 'gastos': m['gastos']}, errs)
 
 
+async def _se_mueve(b, texto):
+    """Control de 6u.8 b: con «reducir movimiento» apagado, el cuadro vacío tiembla de verdad: la animación calculada de #pfTxt es hcShake
+    (con la clase `shake` pero sin la regla CSS para textarea, animationName sería 'none')."""
+    ctx, pg, errs = await pagina(b, movimiento='no-preference')
+    mov = await pg.evaluate("()=>matchMedia('(prefers-reduced-motion: reduce)').matches")
+    await abrir_hoja(pg)
+    if texto:
+        await pg.fill('#pfTxt', texto)
+    await pg.evaluate("()=>{window.__anim=null;window.__shake=false;const t=document.getElementById('pfTxt');if(t)t.classList.remove('shake')}")
+    await tocar_anotar(pg)
+    await pg.evaluate("()=>window.__ver&&window.__ver()")
+    inmediato = await pg.evaluate("()=>{const t=document.getElementById('pfTxt');return t?{clases:t.className,anim:getComputedStyle(t).animationName,dur:getComputedStyle(t).animationDuration,tag:t.tagName}:null}")
+    visto = await pg.evaluate("()=>window.__anim")
+    await ctx.close()
+    anim = (inmediato or {}).get('anim')
+    return {'reducir_movimiento_activo': mov, 'animationName_justo_despues': anim, 'animationName_visto_al_poner_shake': visto, 'detalle': inmediato,
+            'ok': (not mov) and anim == 'hcShake', 'errs': errs}
+
+
 async def _vacio(b, nombre, texto):
     ctx, pg, errs = await pagina(b)
     hay = await abrir_hoja(pg)
@@ -162,7 +183,10 @@ async def _vacio(b, nombre, texto):
     ok = (hay and antes['pfTxtVisible'] and despues['abierta'] and despues['titulo'] == antes['titulo'] and despues['pfTxt'] and despues['gastos'] == antes['gastos']
           and tembló and despues['foco'] == 'pfTxt')
     await ctx.close()
-    return caso_resultado(nombre, ok, {'habia_boton': hay, 'hoja_abierta_despues': despues['abierta'], 'titulo_antes': antes['titulo'], 'titulo_despues': despues['titulo'],
+    mv = await _se_mueve(b, texto)
+    ok = ok and mv['ok']
+    errs = errs + mv.pop('errs')
+    return caso_resultado(nombre, ok, {'se_mueve_sin_reducir_movimiento': mv, 'habia_boton': hay, 'hoja_abierta_despues': despues['abierta'], 'titulo_antes': antes['titulo'], 'titulo_despues': despues['titulo'],
                                        'gastos_antes': antes['gastos'], 'gastos_despues': despues['gastos'], 'tembló_shake': tembló,
                                        'clases_pfTxt': [inmediato['pfTxtClases'], despues['pfTxtClases']], 'foco_despues': despues['foco'],
                                        'foco_en_pfTxt': despues['foco'] == 'pfTxt'}, errs)
