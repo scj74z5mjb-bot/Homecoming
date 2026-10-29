@@ -49,11 +49,22 @@ async def main():
     R['historial_ok']=await pg.evaluate("navLevels()===0"); assert R['historial_ok'],R
 
     # 4 · abierta con el dedo y cerrada tocando el fondo: el foco también vuelve
+    # v7.81 · spec 6v.2 d: «Debés en total» (total) es pantalla completa y no tiene afuera: tocar arriba no la cierra, «‹ Atrás» sí, y el foco vuelve a la cajita.
+    # Lo de tocar el fondo se prueba con una hoja que NO está en PANT: «Ya pagué» (#view [data-action=pay]); el foco vuelve a ese botón.
     await pg.click(PUERTA); await pg.wait_for_timeout(450)
     assert await pg.evaluate("sheetOpen()"),'no abrió con clic'
+    R['total_es_pantalla']=await pg.evaluate("$('sheet').classList.contains('full')"); assert R['total_es_pantalla'],R
     await pg.mouse.click(195,30); await pg.wait_for_timeout(350)
-    R['fondo_cierra']=not await pg.evaluate("sheetOpen()"); R['foco_tras_fondo']=await pg.evaluate(vuelve)
-    assert R['fondo_cierra'] and R['foco_tras_fondo']=='hoursCard',R
+    R['pantalla_no_cierra_arriba']=await pg.evaluate("sheetOpen()"); assert R['pantalla_no_cierra_arriba'],R
+    await pg.click('#fullBar button'); await pg.wait_for_timeout(350)
+    R['atras_cierra_pantalla']=not await pg.evaluate("sheetOpen()"); R['foco_tras_atras']=await pg.evaluate(vuelve)
+    assert R['atras_cierra_pantalla'] and R['foco_tras_atras']=='hoursCard',R
+    vuelve_pay="(a=>a&&a.dataset&&a.dataset.action==='pay'&&a.closest('#view')?'pay':(a&&(a.id||a.tagName)))(document.activeElement)"
+    await pg.click('#view [data-action=pay]'); await pg.wait_for_timeout(450)
+    assert await pg.evaluate("sheetOpen()&&!$('sheet').classList.contains('full')"),'«Ya pagué» tiene que ser hoja, no pantalla'
+    await pg.mouse.click(195,30); await pg.wait_for_timeout(350)
+    R['fondo_cierra']=not await pg.evaluate("sheetOpen()"); R['foco_tras_fondo']=await pg.evaluate(vuelve_pay)
+    assert R['fondo_cierra'] and R['foco_tras_fondo']=='pay',R
 
     # 5 · hoja con campo: el foco termina en el campo, y Escape también la cierra y devuelve el foco (Ajustes).
     # 16a (6l Q): Ajustes ya no tiene campos (una fila por dato); el campo está en la hoja chica que abre cada fila, con el teclado; Escape vuelve a Ajustes y otro Escape la cierra

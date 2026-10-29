@@ -6,6 +6,8 @@ CHROME=_os.environ.get('CHROME') or None
 # tiene que abrir en scrollTop 0 con el título visible, a 320×568, en ES y en EN. Falla con v7.50.
 import asyncio,json
 from playwright.async_api import async_playwright
+import sys; sys.path.insert(0,_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..'))
+from _pant781 import toca_afuera  # v7.81 · spec 6v.2 d: una pantalla completa no tiene afuera; se cierra con «‹ Atrás»
 
 async def main():
   R={}
@@ -29,8 +31,8 @@ async def main():
       await pg.evaluate("shSettings();shMore()"); await pg.wait_for_timeout(350)
       await pg.evaluate("const sh=$('sheet');sh.scrollTop=sh.scrollHeight"); await pg.wait_for_timeout(100)
       fondo=await pg.evaluate("$('sheet').scrollTop")
-      await pg.click('#shade',position={'x':10,'y':10}); await pg.wait_for_timeout(350)
-      if await pg.evaluate("sheetOpen()"): await pg.click('#shade',position={'x':10,'y':10}); await pg.wait_for_timeout(350)   # «Más» vuelve a Ajustes; otro toque la cierra
+      await toca_afuera(pg, position={'x':10,'y':10}); await pg.wait_for_timeout(350)
+      if await pg.evaluate("sheetOpen()"): await toca_afuera(pg, position={'x':10,'y':10}); await pg.wait_for_timeout(350)   # «Más» vuelve a Ajustes; otro toque la cierra
       cerrada=await pg.evaluate("!sheetOpen()")
       # spec 6l T6: el recibo («Hasta que te paguen», shUntil) se quitó; la hoja larga que se abre después es la de una deuda (con su historial)
       await pg.evaluate("shDebt(S.debts[0].id)"); await pg.wait_for_timeout(350)
