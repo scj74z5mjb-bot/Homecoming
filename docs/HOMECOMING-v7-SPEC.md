@@ -3160,7 +3160,7 @@ Las comprobaciones C1 a C11 del borrador (sección 5) son la lista de la revisi�
 - **70-Q6.** La puerta «Anotá lo que gastás ›» de «Lo básico» sale siempre y abre la hoja del PRO (prendido, con «Apagar el PRO»).
 - **70-Q7.** La simetría de 25 vale para toda pareja de cajitas de la app: al dibujar, los rótulos de una fila de dos toman el alto del más alto. Solo cambia algo donde un rótulo va en 2 renglones y el otro en 1.
 - **70-Q8.** Las cajitas «Esta semana» salen solo con algún gasto esta semana (R8); sin ninguno, a «Esta semana» se llega desde la hoja del gasto o no hace falta (se pega desde Tu plata).
-- **70-Q9.** «Pegar lo del banco» lee lo copiado con `navigator.clipboard.readText`. Si el teléfono no deja, falla o no hay nada copiado, se abre la hoja de P5. Con otra moneda no se lee lo copiado: se abre «Anotar a mano» con su aviso. Lo pegado en el cuadro de P5 pasa por R2 igual. **No comprobado en iPhone** (si Safari instalada deja leer o pregunta).
+- **70-Q9.** (En colones, reemplazado por 6u.8 a en la v7.80.2.) «Pegar lo del banco» lee lo copiado con `navigator.clipboard.readText`. Si el teléfono no deja, falla o no hay nada copiado, se abre la hoja de P5. Con otra moneda no se lee lo copiado: se abre «Anotar a mano» con su aviso. Lo pegado en el cuadro de P5 pasa por R2 igual. **No comprobado en iPhone** (si Safari instalada deja leer o pregunta).
 - **70-Q10.** Después de pegar se abre la hoja del gasto (pantalla 4); «Listo» la cierra. No sale «Anotado» (eso es de «Anotar a mano», T17 A).
 - **70-Q11.** «Lo que te llega del 1 al 15» que no cumple 0 < monto < lo que te llega al mes no se guarda: el campo se sacude y «Cambiar» sigue abierto (como las horas, 66-Q7). Elegir «Una vez al mes» y guardar apaga la quincena (el monto se queda guardado).
 - **70-Q12.** «Esta semana»: los gastos del más nuevo al más viejo (el mismo día, el último anotado primero). Cada fila: el comercio o el grupo, y debajo el grupo y la fecha en palabras.
@@ -3803,6 +3803,21 @@ La consulta del 29 oct propone otro título para que no choque con «Lo que te q
 - La quincena cuando un gasto grande cae entero en una mitad: hoy da un «no alcanza» falso (Revisión 3, caso `alquiler_el_30`). Va en una pregunta después, porque cambia N7.
 - El color de cada deuda en sus barritas: lleva su propio borrador.
 - No comprobado en iPhone. La hoja de colores no marca los que ya usa otro grupo. El dorado de noche y el rojo de «faltante» se parecen para daltónicos.
+
+### 6u.8 · v7.80.2 · «Pegar lo del banco» abre la hoja directo (Wilmer, 29 oct, 15:49:39Z)
+Decidido en el hilo de App, después de su video de las 15:35Z: «voy a quitar la burbujita del inicio que mejor aparece cuando se abre … el bottom sheet». La causa del video era que no tenía nada copiado. Con algo copiado, mantener apretado el cuadro sí mostró «Pegar» (15:49Z).
+- **a. Reemplaza 70-Q9 en colones.** Tocar «Pegar lo del banco» abre siempre la hoja de la pantalla 7 (P5 A). La app ya no llama `navigator.clipboard.readText`, así que iOS no muestra su burbuja «Pegar» al lado del botón. Con otra moneda queda como hoy: «Anotar a mano» con su aviso (R2b).
+- **b. Cuadro vacío.** Si el cuadro está vacío o solo tiene espacios, «Anotar» no anota y no abre otra hoja. El cuadro tiembla (la clase `shake`, como los otros campos vacíos) y recibe el foco. No hay texto nuevo. Con texto sin monto queda como hoy: «Anotar a mano» con `pf_noread`.
+- **c. Lo demás no cambia.** Lo pegado pasa por R2. Después de anotar se abre la hoja del gasto (70-Q10).
+- **d. Cómo se prueba** (la prueba la escribe otro, desde este texto):
+  - tocar el botón no llama `readText` y deja a la vista el cuadro `#pfTxt`;
+  - con el cuadro vacío o con «   », «Anotar» deja la hoja abierta, no crea un gasto y el cuadro tiembla;
+  - un texto con monto crea el gasto y abre su hoja;
+  - un texto sin monto abre «Anotar a mano» con `pf_noread`;
+  - con otra moneda, «Anotar a mano» con su aviso.
+  
+  Caché `homecoming-v7.80.2`.
+- **e. No comprobado en iPhone:** que el menú «Pegar» salga en el cuadro de la hoja. Wilmer lo vio salir con algo copiado (15:49Z).
 
 ## 7. Proceso
 
