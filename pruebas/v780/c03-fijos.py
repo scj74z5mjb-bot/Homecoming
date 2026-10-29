@@ -70,9 +70,11 @@ async def caso(nueva):
     R['ok_tele_hoy_no_alcanza_por_50000'] = hoy_ and hoy_['num'] == T('r_h_short', amount='₡50,000')
     R['ok_tele_tu_mes_fila_de_G'] = bool(rd['mes']) and bool(rd['mes']['bgMore']) and tokens(rd['mes']['bgMore']['texto'])[-1:] == ['−₡300,000'] and rd['mes']['bgMore']['antes_del_total']
     R['ok_tele_fila_de_Otros'] = bool(rd['otros']) and tokens(rd['otros']['texto']) == ['₡300,000'] and hay(T('bg_other_row'), rd['otros']['texto'])
-    # 80-Q1 (6u.5b): con free ≥ 0 y free − G < 0 el total de «Tu mes» dice «Lo que te queda −₡50,000» (el «−» pegado); el plan no se queda corto
+    # 80-Q1 (v7.80.1, 4A, Wilmer 29 oct 08:14:42Z): con free ≥ 0 y free − G < 0 el total de «Tu mes» dice «No alcanza por ₡50,000», igual que la tarjeta de arriba
+    # (antes «Lo que te queda −₡50,000»); el plan no se queda corto (free = ₡250,000)
     tot = rd['mes']['tot'] if rd['mes'] else None
-    R['ok_tele_80Q1_total_de_Tu_mes_dice_Lo_que_te_queda_menos_50000'] = bool(tot) and tot['nombre'] == T('mn_left_eb') and tot['monto'] == '−₡50,000'
+    R['ok_tele_80Q1_4A_total_de_Tu_mes_dice_No_alcanza_por_50000'] = bool(tot) and tot['nombre'] == T('mn_short') and tot['monto'] == '₡50,000'
+    R['ok_tele_80Q1_4A_el_total_no_lleva_menos'] = bool(tot) and '−' not in tot['monto'] and tot['nombre'] != T('mn_left_eb')
     # 3B (6u.2 B7, 29 oct): con solo «Otros» (nada pasado del total) la fila se llama «Otros»
     R['ok_tele_3B_la_fila_se_llama_Otros'] = bool(rd['mes']) and bool(rd['mes']['bgMore']) and nombre_de_fila(rd['mes']['bgMore']['texto']) == T('bg_other')
     bs = await pg.evaluate("()=>bgState()")
@@ -121,7 +123,7 @@ async def caso(nueva):
     R['ok_pasado_la_cajita_de_casa_se_pasa'] = tokens(caja(rd, 'casa')['texto'])[0] == '−₡100,000' and hay(T('bg_over'), caja(rd, 'casa')['texto'])
     # 80-Q8: la cajita que se pasó dice «−{x}» y «te pasaste», sin «de {a_i}»
     R['ok_pasado_80Q8_la_cajita_de_casa_sin_de_300000'] = '₡300,000' not in tokens(caja(rd, 'casa')['texto']) and not hay('de ₡300,000', caja(rd, 'casa')['texto'])
-    # 3B: sin «Otros», lo que te pasaste solo → «Lo que te pasaste» (bg_over_row); 80-Q1: free ≥ 0 y free − G < 0 → «Lo que te queda −₡…» no; aquí 250,000 − 100,000 = 150,000 ≥ 0
+    # 3B: sin «Otros», lo que te pasaste solo → «Lo que te pasaste» (bg_over_row); 80-Q1: aquí free − G = 250,000 − 100,000 = 150,000 ≥ 0, el total sigue «Lo que te queda»
     R['ok_pasado_3B_la_fila_se_llama_Lo_que_te_pasaste'] = bool(rd['mes']) and bool(rd['mes']['bgMore']) and nombre_de_fila(rd['mes']['bgMore']['texto']) == T('bg_over_row')
     e = est_base(grp=grp_de(MAQUETA_A), gastos=gastos_de(pas, '2026-10-26') + [gasto(90, '2026-10-27', 50000, OTROS)])
     m, rd = await uno('pasado_con_otros', e)

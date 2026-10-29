@@ -24,7 +24,6 @@ NUEVOS_ES = {
     'bg_more_row': 'Otros y lo que te pasaste',
     'bg_over_row': 'Lo que te pasaste',   # 6u.5 (3B, 29 oct)
     'bg_de': 'de {amount}',
-    'bg_all_one': 'Ver el gasto',   # con un solo gasto
     'g_casa': 'Casa',
     'g_familia': 'Familia y salud',
     'c_dorado': 'Dorado',
@@ -56,7 +55,6 @@ NUEVOS_EN = {
     'bg_more_row': 'Other and what you went over',
     'bg_over_row': 'What you went over',
     'bg_de': 'of {amount}',
-    'bg_all_one': 'See the expense',
     'g_casa': 'Home',
     'g_familia': 'Family and health',
     'c_dorado': 'Gold',
@@ -76,7 +74,8 @@ CAMBIAN_EN = {
     'pf_a_hint': "If you don't pick a group, it goes to Other.",
 }
 # 6u.3 · «Textos que salen (se borran en ES y EN): pp_s2a_n, pf_g_rec, «Sin grupo», y los de «Por semana» y «Esta semana»». Solo dos tienen clave en el spec.
-SALEN_CLAVES = ['pp_s2a_n', 'pf_g_rec']
+# 6u.1, última línea de «Decidido» (1A, 29 oct 08:14:42Z): `bg_all_one` sale del diccionario, en ES y EN
+SALEN_CLAVES = ['pp_s2a_n', 'pf_g_rec', 'bg_all_one']
 # los otros se nombran por lo que dicen (ES y EN de la v7.70.4)
 SALEN_FRASES_ES = ['Sin grupo', 'Esta semana', 'Por semana']
 SALEN_FRASES_EN = ['No group', 'This week', 'Per week']

@@ -179,7 +179,9 @@ async def caso(nueva):
     nombres = dict(zip(IDS, HTML))
     e = est_base(grp=grp_de(SUMA, nombres=nombres), gastos=[
         gasto(1, '2026-10-26', 20000, 'casa', HTML[0]), gasto(2, '2026-10-26', 5000, 'comida', HTML[1]), gasto(3, '2026-10-27', 7000, 'gustos', HTML[3]),
-        gasto(4, '2026-10-27', 70000, OTROS, HTML[2]), gasto(5, '2026-10-27', 8000, 'familia', '')])
+        gasto(4, '2026-10-27', 70000, OTROS, HTML[2]), gasto(5, '2026-10-27', 8000, 'familia', ''),
+        # 6u.4 2 (1A): «Ver los {n} gastos ›» sale solo con más de 2 gastos; la casa lleva 3 para que la lista siga a un toque
+        gasto(6, '2026-10-26', 3000, 'casa', HTML[0]), gasto(7, '2026-10-27', 4000, 'casa', HTML[0])])
     await pg.evaluate("()=>{window.__hits=0}")
     await aplicar_estado(pg, e, RELOJ)
 

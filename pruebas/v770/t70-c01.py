@@ -191,7 +191,7 @@ async def una(nueva, lang, W, R, pref):
     free1 = app1['parts']['free']
     R[f'info_{pref}no_alcanza'] = {'queda': c1['queda'], 'eb': c1['qEb'], 'tot': c1['tot'], 'G': m1['G'], 'free': free1}
     R[f'ok_{pref}no_alcanza'] = (m1['G'] > free1 > 0 and c1['qEb'].lower() == c1['T']['short'].lower() and c1['queda'] == money(m1['G'] - free1, cur)
-                                 and 'mnDay' not in c1['ids'] and c1['totAmt'] == sg(free1 - m1['G'], cur) and c1['totName'] == c1['T']['left'])   # 80-Q1: el rótulo mira el plan
+                                 and 'mnDay' not in c1['ids'] and c1['totAmt'] == money(m1['G'] - free1, cur) and c1['totName'] == c1['T']['short'])   # 80-Q1 con 4A (Wilmer 29 oct 08:14:42Z): con free − G < 0 el total dice «No alcanza por {G − free}» también con free ≥ 0 (antes «Lo que te queda −x»)
     # el plan en rojo (free < 0): el total dice «No alcanza por {G − free}» y la frase del ✓ va antes de «Qué podés mover ›» (6u.3, 70-Q1)
     # (con Comida ₡400,000 más: lo anotado en los grupos pasa de lo básico, X < 0 «te pasaste de {M}» y la barra grande queda en 100 %, B6)
     e2 = est_pro(G + [gasto(8, '2026-10-05', 400000, 'comida')], q={'on': True, 'a': 700000}, debts=[T], budget=50000, payday=24, fund=FUND, lang=lang, salary=700000, grp='auto')

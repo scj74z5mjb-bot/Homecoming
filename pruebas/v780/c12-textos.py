@@ -1,9 +1,9 @@
 """c12-textos · 6u.3 y 6u.5 (regla 7): los textos nuevos, los que cambian y los que salen, en español y en inglés.
 
-  nuevos      las 30 claves de 6u.5 (bg_*, incluidas bg_over_row, bg_de y bg_all_one de 29 oct; g_casa, g_familia, c_*) están en I18N.es y en I18N.en con EXACTAMENTE el texto de la tabla del spec
+  nuevos      las 29 claves de 6u.5 (bg_*, incluidas bg_over_row y bg_de de 29 oct; g_casa, g_familia, c_*) están en I18N.es y en I18N.en con EXACTAMENTE el texto de la tabla del spec
   cambian     pp_off_1, pp_ct_mn1_b y pf_a_hint dicen lo nuevo de 6u.3, en los dos idiomas
   existen     «Ya existen y se usan igual»: f_ess, pf_g_com, pf_g_pas, pf_g_gus siguen con su texto en español; Listo y Guardar existen
-  salen       pp_s2a_n y pf_g_rec ya no están en ninguno de los dos idiomas; ningún texto del diccionario es «Sin grupo», «Esta semana» ni «Por semana»
+  salen       pp_s2a_n, pf_g_rec y bg_all_one (1A, 29 oct) ya no están en ninguno de los dos idiomas; ningún texto del diccionario es «Sin grupo», «Esta semana» ni «Por semana»
               (ni sus pares en inglés), y esas frases no se ven en Tu plata, Hoy ni en las hojas con el PRO prendido
   paridad     las mismas claves en español y en inglés (paridad 1:1, regla 7); las claves nuevas con los mismos {marcadores} en los dos
   pantalla    nada de «undefined», «NaN», «{marcador}» o una clave suelta en Tu plata, Hoy y las hojas, en español e inglés; sin errores «i18n missing»;
@@ -134,11 +134,22 @@ async def caso(nueva):
             sin_pasar = [(x['id'], x['a']) for x in bs['grp'] if x['a'] > 0 and x['r'] >= 0]
             cj = await pg.evaluate("()=>Object.fromEntries([...document.querySelectorAll('#bgCard [data-g]')].map(c=>[c.getAttribute('data-g'),c.innerText]))")
             R[f'ok_bg_de_{lang}_la_cajita_dice_de_el_monto'] = bool(sin_pasar) and all(hay(TL['bg_de'].replace('{amount}', din(a)), cj.get(i, '')) for i, a in sin_pasar)
-            # 6u.5 `bg_all_one` con un solo gasto; `bg_all` con varios
-            await tocar_caja(pg, 'comida')
-            hh = await hoja(pg)
-            R[f'ok_bg_all_one_{lang}_con_un_gasto_dice_{TL["bg_all_one"].replace(" ", "_")}'] = any(hay(TL['bg_all_one'], b['texto']) for b in hh.get('botones', []))
-            await cerrar_todo(pg)
+            # 6u.1, última línea de «Decidido» y 6u.4 2 (1A, 29 oct 08:14:42Z): `bg_all_one` ya no existe; con 1 o 2 gastos en la hoja de un grupo
+            # no sale ningún «Ver…gastos ›»; con 3 sale `bg_all` «Ver los 3 gastos ›» / «See all 3 expenses ›»
+            for n_ in (1, 2, 3):
+                gs_ = [gasto(90 + j, '2026-10-26', 10000 * (j + 1), 'comida') for j in range(n_)]
+                e4 = est_base(grp=grp_de(MAQUETA_A), gastos=gs_); e4['lang'] = lang
+                await aplicar_estado(pg, e4, RELOJ)
+                await tocar_caja(pg, 'comida')
+                hh = await hoja(pg)
+                hay_ver = [b_['texto'] for b_ in hh.get('botones', []) if '›' in b_['texto'] and re.search(r'gastos|expenses|el gasto|the expense', b_['texto'], re.I)]
+                if n_ < 3:
+                    R[f'ok_1A_{lang}_con_{n_}_gasto_la_hoja_no_trae_Ver_gastos'] = not hay_ver
+                    if hay_ver:
+                        R[f'info_1A_{lang}_{n_}_botones'] = hay_ver
+                else:
+                    R[f'ok_1A_{lang}_con_3_gastos_dice_{TL["bg_all"].replace("{n}", "3").replace(" ", "_")}'] = any(hay(TL['bg_all'].replace('{n}', '3'), t_) for t_ in hay_ver)
+                await cerrar_todo(pg)
             # 6u.2 B7 (3B): el nombre de la fila #bgMore según lo que trae, en el idioma de la app
             for nom_, gs_, clave_ in (
                     ('solo_otros', gastos_de({'casa': 50000}, '2026-10-26') + [gasto(81, '2026-10-27', 25000, OTROS, 'cafe')], 'bg_other'),
