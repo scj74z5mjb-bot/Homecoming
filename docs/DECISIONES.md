@@ -5,7 +5,7 @@
 - **Cada chat lo actualiza en el mismo turno en que Wilmer contesta**, con sus palabras y la fecha. Los códigos no se renumeran.
 - La otra rama (`claude/dreamy-faraday-wt46rh`) tiene su propia memoria (ESTADO, BITÁCORA, spec). Último commit suyo que leí: `5990c5b 2026-10-08`. Lo de ella va marcado `[otra]`.
 
-- **29 oct 2026 (K021):** las 44 filas que seguían abiertas llevan al principio de su estado «29 oct, revisión del libro: HECHO / REEMPLAZADO / ABIERTO / NO SÉ» y lo que falta. La clasificación es de Tablero (`docs/tablero/libro-abiertas-2026-10-29.md` en `claude/tablero`, contra beta-prueba v7.80.1); no se miró en un iPhone. Lo ABIERTO tiene su fila en `docs/PENDIENTES.md` (P0xx). Resultado: 25 HECHO, 6 REEMPLAZADO, 12 ABIERTO, 1 NO SÉ.
+- **29 oct 2026 (K021):** las 44 filas que seguían abiertas llevan al principio de su estado «29 oct, revisión del libro: HECHO / REEMPLAZADO / ABIERTO / NO SÉ» y lo que falta. La clasificación es de Tablero (`docs/tablero/libro-abiertas-2026-10-29.md` en `claude/tablero`, contra beta-prueba v7.80.1); no se miró en un iPhone. Lo ABIERTO tiene su fila en `docs/PENDIENTES.md` (P0xx). Resultado en la tabla: 26 HECHO, 6 REEMPLAZADO, 11 ABIERTO, 1 NO SÉ (el resumen de Tablero dice 25 y 12 porque es de antes de su corrección de X2, que pasó a HECHO).
 
 Estados: abierta · contestada · construida en maqueta · construida en la app · en pausa. «Construida en la app» quiere decir en el prototipo o en `beta-prueba` de la otra rama; en `main` solo está la v7.16. Estado de construcción: según el plan de 6l S y los cierres de la otra rama (prototipo y `beta-prueba`, no `main`); no lo verifiqué en el código.
 
