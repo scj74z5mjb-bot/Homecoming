@@ -1,3 +1,5 @@
+"""RETIRADA (spec 6u.3, v7.80): Las barras de «Tu mes» y la línea «Gastaste {G}» (N5, R9) salieron del PRO (6u.3, 1A); 6t con el PRO ya no dibuja la barra. La cuenta que las movía (G ÷ free, B ÷ ess…) no existe; la tarjeta de lo básico trae otras barras (B6). Este caso ya no se corre (no está en NOMBRES de v770test.py) y ya no podría: lo que lee del modelo y de la app (pro_ref.barras y proBars) no existe. Se deja el archivo como estaba para ver qué probaba.
+"""
 """t70-r09 · spec 6q.2 R9 y 6q.3 N5 (L32 10b, PF4 B, T7 A, T22 A; cajitas 8 B y 23 A): las barras de «Tu mes» y la línea del total.
 
 Lo básico B ÷ ess; deudas Σ (paidTotal + part) ÷ debt de las filas (sin deudas con saldo, llena); ahorro lo agregado desde L ÷ el ahorro al mes
