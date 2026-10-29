@@ -5,6 +5,7 @@ fallar. Sin mutante la maqueta tiene que pasar (control). Uso, desde pruebas/:
     python v780mutantes.py                 # todos los mutantes, cada uno contra los casos que lo deberían ver
     python v780mutantes.py X_menos_O       # uno
     TODOS=1 python v780mutantes.py ...     # contra TODOS los casos (lento)
+    CASOS=c02 python v780mutantes.py X_menos_O   # contra los casos que se pidan
     PARALELO=3 python v780mutantes.py      # cuántos a la vez (por defecto 3)
 Sale con código 1 si algún mutante NO lo ve ningún caso (o si el control falla).
 """
@@ -41,7 +42,7 @@ MUTANTES = {
     'mig_gus_a_otros': ('la migración manda gus a Otros', 'c07'),
     'ejemplo_conserva_montos': ('cargar un ejemplo deja los montos', 'c07'),
     'activar_sin_hoja': ('prender el PRO sin la hoja de reparto', 'c06'),
-    'puerta_a_la_hoja': ('la puerta de lo básico no lleva a la hoja de reparto', 'c06'),
+    'puerta_a_la_hoja': ('la fila «Anotá lo que gastás» no lleva a la tarjeta', 'c11'),
     'quin_sin_O': ('B9 sin Otros en la quincena de hoy', 'c10'),
     'quin_sin_max': ('B9 sin máx(0, …): lo que sobra en el grupo suma a la quincena', 'c10'),
     'quin_todo': ('B9 resta todo lo anotado, sin descontar lo básico de la quincena', 'c10'),
@@ -79,7 +80,7 @@ def main():
     pedidos = [a for a in sys.argv[1:] if a in MUTANTES] or list(MUTANTES)
     todos = os.environ.get('TODOS')
     trabajos = [('', os.environ.get('CONTROL_CASOS', 'c01,c03,c06,c08'))] if not [a for a in sys.argv[1:]] else []
-    trabajos += [(m, ('' if todos else MUTANTES[m][1])) for m in pedidos]
+    trabajos += [(m, os.environ.get('CASOS') or ('' if todos else MUTANTES[m][1])) for m in pedidos]
     with ThreadPoolExecutor(int(os.environ.get('PARALELO', '3'))) as ex:
         salidas = list(ex.map(lambda x: correr(*x), trabajos))
     malo = False

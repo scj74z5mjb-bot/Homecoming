@@ -91,6 +91,64 @@ Cada punto dice la línea de `docs/HOMECOMING-v7-SPEC.md` (commit `7d08c17f`) y 
 
 `python v780test.py` contra `7d08c17f` (sin maqueta): **los 13 casos fallan** y con mensajes claros (`ok_existe_bgState: false`, `ok_existe_bgSave: false`, `ok_existe_BG_ARRIBA: false`, `ok_bgCard_existe: false`, `ok_nuevos_es_estan_las_27_claves: false` con la lista de las que faltan). Controles que sí pasan con la v7.70.4 (para ver que la prueba no falla por todo): `ok_moneyCard_big`, `ok_cta_no_es_de_los_grupos_*`, `ok_existen_los_cuatro_siguen_igual_en_es`, `ok_pantalla_ninguna_frase_del_otro_idioma`.
 
-## Mutantes
+## Mutantes (prueba de la prueba)
 
-Ver la tabla al final (la llena `python v780mutantes.py`).
+`python v780mutantes.py` corre cada mutante de la maqueta (`V780_MUT=nombre`) contra los casos que lo tienen que ver y dice cuál falla. Sin mutante la maqueta pasa los 13 casos (control). **Los 41 mutantes que se probaron los ve algún caso.** Cada fila: qué se cambió y qué falló (aspecto exacto en el JSON del caso).
+
+| Mutante (qué cambia) | Casos que fallan |
+|---|---|
+| `X_menos_O`: `X = M − Sg − O` (Otros baja también las cajitas) | c03 (`tele_la_tarjeta_no_se_mueve`, `tele_bgState`), c04 (inv. 1: `X = Σ r_i`), **c02** (`modelo_bgState`, `modelo_tarjeta`) |
+| `G_sin_O`: `G` sin Otros | c03 (`tele_no_alcanza_por_50000`, `tele_sin_por_dia`, `tele_hoy…`), **c02** (bgState, queda, pordia, hoy, tumes) |
+| `G_sin_max`: `G = (Sg − M) + O` sin `máx(0, …)` | c03 (`maqueta_lo_que_te_queda_250000`), c04 (inv. 4 «vuelve al monto») |
+| `G_solo_O`: `G = O` (olvida lo que pasa de `M`) | c03 (`pasado_G_100000_y_queda_150000`) |
+| `G_doble`: lo que pasa de `M` cuenta dos veces | c03 (`pasado_G_100000…`) |
+| `r_sin_negativos`: `r_i` nunca baja de 0 | c03 (`maqueta_gustos_menos_8900`), c04 (inv. 1) |
+| `queda_sin_G`: «Lo que te queda» sin restar `G` | c03 (`tele_no_alcanza_por_50000`), c04 (inv. 3) |
+| `pordia_sin_G`: «Por día» sin restar `G` | c03 (`tele_sin_por_dia`) |
+| `pordia_sin_piso`: «Por día» redondea en vez de bajar al múltiplo de 100 | c03 (`tele_grande_antes_750000_y_24100…`), **c02** (`modelo_pordia`) |
+| `pordia_dias_que_faltan`: «Por día» entre los días que faltan | c03, c05 (los tres pagos) |
+| `hoy_sin_G`: Hoy no resta `G` | c03 (`tele_hoy_no_alcanza_por_50000`), **c02** (`modelo_hoy`) |
+| `tumes_sin_fila`: «Tu mes» sin la fila `#bgMore` | c03 (`tele_tu_mes_fila_de_G`) |
+| `tumes_total_sin_G`: el total de «Tu mes» no resta `G` | c03 (`tele_igual_al_modelo`…) |
+| `barra_sin_tope`: la barra pasa del 100 % | c03, **c02** (`modelo_barras`) |
+| `barra_color_fijo`: la barra no cambia de color | c03 |
+| `color_cta`: un grupo usa el azul de la barra grande | c03 (colores) |
+| `periodo_estricto`: el período empieza un día después del pago | c03 (`limpio_solo_cuenta_lo_del_dia_de_pago`), c05, **c02** |
+| `hasta_manana`: cuenta los gastos de mañana | c03 (`futuro_igual_al_modelo`), c05 |
+| `desde_el_1`: el período empieza el día 1 del mes | c03 (`limpio_…`), c05 |
+| `ess_viejo`: `S.essentials` no sigue a la suma de los grupos (dos números de lo básico) | c06 (`ajustes_hoja_dice_hoy_tenes`, …) |
+| `no_guarda_ess`: «Guardar» no escribe `S.essentials = Σ a` | c09 (`escribe_essentials_es_la_suma`) |
+| `suma_cero_guarda`: `bgSave` con la suma en 0 sí guarda | c09 (`suma_cero_no_cambia_nada`) |
+| `b0_con_cajitas`: en B0 la tarjeta sigue con cajitas | c06 (`…tarjeta_dice_solo_reparti`) |
+| `activar_sin_hoja`: prender el PRO no abre «Cuánto va a cada grupo» | c06 (`activar_se_abre_la_hoja`) |
+| `puerta_a_la_hoja`: la fila «Anotá lo que gastás» no lleva a la tarjeta | c11 (`puertas_fila_lleva_a_la_tarjeta`) |
+| `mig_gus_a_otros`: la migración manda `gus` a Otros | c07 (`migra_al_abrir_cada_k`, `migra_en_archivo_cada_k`) |
+| `ejemplo_conserva_montos`: cargar un ejemplo deja los montos | c07 (`ejemplo_es_B0`) |
+| `quin_sin_O`: B9 sin Otros | c10 (`fijo_el_16_con_otros`) |
+| `quin_sin_max`: B9 sin `máx(0, …)` | c10 (`fijo_N2_el_20_sin_gastos`) |
+| `quin_todo`: B9 resta todo lo anotado sin descontar lo básico de la quincena | c10 (`fijo_N2_el_10_gustos_450`) |
+| `quin_en_b0`: B9 resta aunque la tarjeta esté en B0 | c10 (`fijo_B0_no_resta`) |
+| `anotar_va_a_otros`: «Anotar en {grupo}» guarda en Otros | c11 (`anotar_en_casa_12500…`) |
+| `marcado_se_queda`: tocar el grupo marcado de un gasto no lo deja en Otros | c11 (`gasto_tocar_el_marcado_lo_deja_en_Otros`) |
+| `lista_sin_ordenar`: la lista no va del más nuevo al más viejo | c11 (`lista_cuatro_filas_del_mas_nuevo…`, `grupo_dos_mas_recientes_en_orden`) |
+| `lista_con_el_de_antes`: la lista trae gastos de antes del día de pago | c11 (`lista_total_del_periodo`) |
+| `quedan_textos`: «Sin grupo», «Esta semana», «Por semana» siguen en el diccionario | c12 (`salen_*`) |
+| `apagado_resta`: con el PRO apagado igual se resta `G` | c13 (`apagado_bgState_no_resta`) |
+| `b1b_resta`: sin salario igual hay tarjeta y se resta `G` | c13 (`sin_salario_G_es_cero`) |
+| `parejas_desiguales`: las cajitas de una fila miden distinto | c08 (`parejas`) |
+| `scroll_de_lado`: la tarjeta se pasa del borde de la pantalla | c08 (`tarjeta`, `hscroll`) |
+| `caja_recortada`: cajitas de alto fijo con lo de adentro cortado | c08 (`recortes`, `barras`) |
+| `una_columna`: las cajitas en una sola columna | c08 (`dos_columnas`) |
+| `caja_sale`: una cajita se sale de la tarjeta | c08 (`cajas`) |
+| `numero_cortado`: el número grande de la tarjeta se corta | c08 (`numero`) |
+| `contraste_noche`: de noche el texto de las cajitas casi no se lee | c08 (`noche_texto_se_distingue_del_fondo`) |
+
+Los de arriba del pedido original: `X = M − Sg − O` lo ven c03, c04 y c02; `G` sin Otros lo ven c03 y c02.
+
+Dos hallazgos de la propia prueba durante el trabajo: (1) `numero_cortado` pasó la primera vez porque `.big` es `display: table` y ignora el ancho; la maqueta se corrigió (`display:block`) y el mutante quedó visto; (2) `puerta_a_la_hoja` no lo veía c06 (la puerta es de c11); se movió en la tabla de `v780mutantes.py`.
+
+## Tiempos
+
+Con la maqueta, la letra del contenedor: **692 s (11 min 32 s) para los 13 casos**; c02 (500 estados) tarda unos 185 s, c04 80 s, c08 90 s, c05 25 s, el resto menos de 70 s cada uno. Contra la v7.70.4 (sin maqueta) los casos terminan enseguida: unos 55 s en total. Los 41 mutantes con `PARALELO=3`: unos 25 min.
+
+Con la letra angosta (`FONTCONFIG_FILE=$PWD/letra-angosta.conf`, la maqueta): también pasan los 13 casos. Con la maqueta en modo `const` (`decl-const.js`) pasan c01, c13 y c08 (el camino que reescribe la declaración de `BG_ARRIBA`).
