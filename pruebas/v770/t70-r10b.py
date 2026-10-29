@@ -1,4 +1,10 @@
-"""t70-r10b · spec 6q.2 R10b y 6q.3 N7, N9 y N10 (PRO-6 B, P3 «1 A, 2 B», cajitas 11 A y 12 A): la quincena de hoy y su frase.
+"""t70-r10b · spec 6q.2 R10b y 6q.3 N7, N9 y N10 (PRO-6 B, P3 «1 A, 2 B», cajitas 11 A y 12 A), al día con 6u.2 B9 (v7.80): la quincena de hoy y su frase.
+
+Con 6u cambia la resta de la de hoy (B9): Gh = máx(0, Sgh − eh) + Oh, con Sgh lo anotado en los 5 grupos y Oh lo de «Otros» desde el 1 o el 16 (antes, 6q:
+Gh = Qh + máx(0, Bh − eh), con Gustitos y Sin grupo enteros). Los gastos de los casos de 6q que eran «Sin grupo» o «Gustitos enteros» van a «Otros» (cuentan
+enteros, así que sus números no cambian); «Comida» sigue contra la mitad de lo básico. Hay que tener los grupos guardados (B0): sin ellos no se resta nada
+(B1d, «sin cajitas no se resta nada»). Casos nuevos de 6u: Gustitos contra la mitad de lo básico (n2_10_gustos_450, p3_gustos_150, p3_mezcla) y sin
+grupos (p3_sin_grupos). Los estados guardan los grupos con el reparto de pro_ref.repartir (Σ a = lo básico).
 
 Casos fijos del spec N9/N10:
   plan de la pregunta N2 (₡1,000,000; ₡700,000 del 1 al 15; lo básico ₡400,000; ahorro ₡200,000; q1 ₡500,000, q2 −₡100,000):
@@ -19,14 +25,14 @@ D = datetime.date
 
 
 def n2(g=(), **k):
-    return est_pro(g, q={'on': True, 'a': 700000}, **dict(dict(salary=1000000, essentials=400000, fund={'balance': 0, 'monthly': 200000, 'log': []}), **k))
+    return est_pro(g, q={'on': True, 'a': 700000}, **dict(dict(salary=1000000, essentials=400000, fund={'balance': 0, 'monthly': 200000, 'log': []}, grp='auto'), **k))
 
 
 def p3(g=(), **k):
-    return est_pro(g, q={'on': True, 'a': 300000}, **dict(dict(salary=800000, essentials=400000), **k))
+    return est_pro(g, q={'on': True, 'a': 300000}, **dict(dict(salary=800000, essentials=400000, grp='auto'), **k))
 
 
-G = lambda i, d, a, k='gus': gasto(i, d, a, k)
+G = lambda i, d, a, k='otros': gasto(i, d, a, k)
 # (nombre, hoy, estado, (h, Gh, la de hoy, move, short))
 FIJOS = [
     ('n2_20', D(2026, 10, 20), n2(), (2, 0, -100000, 100000, None)),
@@ -37,11 +43,21 @@ FIJOS = [
     ('dia15', D(2026, 10, 15), p3([G(1, '2026-10-15', 150000)]), (1, 150000, -50000, 50000, None)),
     ('dia16', D(2026, 10, 16), p3([G(1, '2026-10-15', 150000)]), (2, 0, 300000, None, None)),
     ('dia16_gasto', D(2026, 10, 16), p3([G(1, '2026-10-16', 350000)]), (2, 350000, -50000, None, 50000)),
-    ('comida_mitad', D(2026, 10, 20), p3([G(1, '2026-10-16', 200001, 'com')], essentials=400001), (2, 0, 299999, None, None)),
-    ('comida_mas', D(2026, 10, 20), p3([G(1, '2026-10-16', 200002, 'com')], essentials=400001), (2, 1, 299998, None, None)),
+    ('comida_mitad', D(2026, 10, 20), p3([G(1, '2026-10-16', 200001, 'comida')], essentials=400001), (2, 0, 299999, None, None)),
+    ('comida_mas', D(2026, 10, 20), p3([G(1, '2026-10-16', 200002, 'comida')], essentials=400001), (2, 1, 299998, None, None)),
     ('desde_1_con_L5', D(2026, 10, 10), p3([G(1, '2026-10-02', 150000)], payday=5), (1, 150000, -50000, 50000, None)),
     ('n2_20_gasto', D(2026, 10, 20), n2([G(1, '2026-10-17', 1000)]), (2, 1000, -101000, 100000, None)),
     ('futuro', D(2026, 10, 10), p3([G(1, '2026-10-11', 150000)]), (1, 0, 100000, None, None)),
+    # 6u.2 B9 (casos nuevos, a mano): q1 y q2 del plan salen de N6 y no cambian; lo que cambia es lo que resta la de hoy
+    # n2: q1 = 700,000 − 200,000 = 500,000 y q2 = 300,000 − (200,000 + 200,000) = −100,000. Gustitos 450,000 contra eh = 200,000: Gh = 250,000, la de hoy 250,000; «Pasá ₡100,000»
+    ('n2_10_gustos_450', D(2026, 10, 10), n2([G(1, '2026-10-03', 450000, 'gustos')]), (1, 250000, 250000, 100000, None)),
+    # p3: q1 = 300,000 − 200,000 = 100,000; Gustitos 150,000 ≤ eh = 200,000: Gh = 0 (con 6q restaba 150,000)
+    ('p3_gustos_150', D(2026, 10, 10), p3([G(1, '2026-10-10', 150000, 'gustos')]), (1, 0, 100000, None, None)),
+    # Casa 100,000 + Gustitos 150,000 = Sgh 250,000 → 50,000 sobre eh, más Otros 20,000: Gh = 70,000, la de hoy 30,000 y q2 = 300,000: ni «Pasá» ni «no alcanza»
+    ('p3_mezcla', D(2026, 10, 10), p3([G(1, '2026-10-05', 100000, 'casa'), G(2, '2026-10-06', 150000, 'gustos'), G(3, '2026-10-07', 20000, 'otros')]),
+     (1, 70000, 30000, None, None)),
+    # B1d: sin grupos guardados no se resta nada, aunque haya gastos en «Otros» (el spec dice «sin cajitas no se resta nada»; para la quincena es B1d aplicado a B9)
+    ('p3_sin_grupos', D(2026, 10, 10), p3([G(1, '2026-10-10', 150000)], grp=None), (1, 0, 100000, None, None)),
 ]
 
 
@@ -53,10 +69,19 @@ VER_HOJA = r"""async()=>{tab='savings';render();await new Promise(r=>setTimeout(
   [100000,50000,20000,52500].forEach(x=>o.money[x]=money(x));closeSheet(true);await new Promise(r=>setTimeout(r,250));return o;}"""
 
 
+COB = {'cajitas': 0, 'Gh_mayor_0': 0, 'sin_grupos_con_cajitas': 0, 'frase_pasa': 0, 'frase_no_alcanza': 0}
+
+
 def comparar(est, hoy, app):
     if not app['has']:
         return ['sin proQuin']
     m = M.quincena(est, hoy, app['parts'], filas_peso(app))
+    if m:
+        COB['cajitas'] += 1
+        COB['Gh_mayor_0'] += m['Gh'] > 0
+        COB['sin_grupos_con_cajitas'] += not M.bg(est, hoy, app['parts'])['ok']
+        COB['frase_pasa'] += m['move'] is not None
+        COB['frase_no_alcanza'] += m['short'] is not None
     a = app['quin']
     if m is None or a is None:
         return [] if (m is None and a is None) else [{'app': a and a.get('qhp'), 'modelo': m and m['qhp']}]
@@ -83,6 +108,8 @@ async def caso(nueva):
     vistos, malos = await al_azar(pg, 7711, comparar)
     R['info_azar'] = {'vistos': vistos, 'malos': malos[:6]}
     R['ok_azar'] = vistos > 0 and not malos
+    R['info_cobertura'] = dict(COB)
+    R['ok_control_cobertura'] = vistos < 100 or all(COB[k] > 0 for k in COB)
     R['errores'] = errs
     await ctx.close()
     return R
