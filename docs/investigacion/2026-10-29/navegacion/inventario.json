@@ -1,0 +1,2498 @@
+{
+ "funciones_del_codigo": [
+  "shMonth",
+  "shCuotas",
+  "shTotal",
+  "shFundLog",
+  "shPerDay",
+  "shBgGroup",
+  "shBgList",
+  "shBgSplit",
+  "shBgColor",
+  "shPro",
+  "shGasto",
+  "shHand",
+  "shPaste",
+  "shQuin",
+  "shMove",
+  "shSavNext",
+  "shWay",
+  "shPays",
+  "shInst",
+  "shPay",
+  "shPayAll",
+  "shExtra",
+  "shHist",
+  "shWhy",
+  "shStk",
+  "shAlbum",
+  "shDebt",
+  "shBudget",
+  "shWhatIf",
+  "shFund",
+  "shYearlyView",
+  "shYearlyWhich",
+  "shYearlyAgain",
+  "shYearly",
+  "shEss",
+  "shSettings",
+  "shSetField",
+  "shIng",
+  "shSync",
+  "shCurrency",
+  "shMore",
+  "shSyncKey",
+  "shSyncConf",
+  "shSyncJoin",
+  "syncPair"
+ ],
+ "faltan": [],
+ "sobran": [],
+ "confirmaciones_ask": 13,
+ "hojas": [
+  {
+   "foto": "hoy-pagos-del-mes",
+   "fn": "shMonth",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 24,
+   "inputs": 0,
+   "btns": 8,
+   "title": "Pagos de este mes",
+   "sh_scroll": 575,
+   "sh_vis": 576,
+   "parrafos": [
+    "Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez."
+   ],
+   "alto_pantallas": 0.6,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "hoy-pagos-del-mes-light.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-cuotas",
+   "fn": "shCuotas",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 1,
+   "rows": 4,
+   "words": 0,
+   "inputs": 0,
+   "btns": 5,
+   "title": "Tus cuotas",
+   "sh_scroll": 655,
+   "sh_vis": 656,
+   "parrafos": [],
+   "alto_pantallas": 0.69,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas + filas",
+   "fotos": [
+    "deudas-cuotas-light.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-deuda-por-deuda",
+   "fn": "shTotal",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 3,
+   "words": 18,
+   "inputs": 0,
+   "btns": 3,
+   "title": "Lo que debés, deuda por deuda",
+   "sh_scroll": 837,
+   "sh_vis": 838,
+   "parrafos": [
+    "Carro es más de la mitad de lo que debés.",
+    "Tocá una deuda para ver todo de ella."
+   ],
+   "alto_pantallas": 0.88,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "deudas-deuda-por-deuda-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-ahorro-movimientos",
+   "fn": "shFundLog",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 4,
+   "words": 12,
+   "inputs": 0,
+   "btns": 1,
+   "title": "Entradas y salidas",
+   "sh_scroll": 641,
+   "sh_vis": 642,
+   "parrafos": [
+    "Lo que agregaste y lo que usaste de tu ahorro de emergencia."
+   ],
+   "alto_pantallas": 0.67,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas + filas",
+   "fotos": [
+    "plata-ahorro-movimientos-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-por-dia",
+   "fn": "shPerDay",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 3,
+   "words": 20,
+   "inputs": 0,
+   "btns": 0,
+   "title": "Por día",
+   "sh_scroll": 355,
+   "sh_vis": 356,
+   "parrafos": [
+    "Es un reparto parejo, no lo que tenés hoy. Si un día gastás más, a los otros les toca menos."
+   ],
+   "alto_pantallas": 0.37,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "plata-por-dia-light.jpg"
+   ]
+  },
+  {
+   "foto": "pro-un-grupo",
+   "fn": "shBgGroup",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 3,
+   "words": 5,
+   "inputs": 1,
+   "btns": 4,
+   "title": "Comida",
+   "sh_scroll": 567,
+   "sh_vis": 568,
+   "parrafos": [
+    "Te quedan ₡199,050 de ₡240,000"
+   ],
+   "alto_pantallas": 0.59,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "pro-un-grupo-light.jpg"
+   ]
+  },
+  {
+   "foto": "pro-otros",
+   "fn": "shBgList",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 1,
+   "words": 0,
+   "inputs": 0,
+   "btns": 1,
+   "title": "Otros",
+   "sh_scroll": 208,
+   "sh_vis": 209,
+   "parrafos": [],
+   "alto_pantallas": 0.22,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "pro-otros-light.jpg"
+   ]
+  },
+  {
+   "foto": "pro-cuanto-a-cada-grupo",
+   "fn": "shBgSplit",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 7,
+   "inputs": 10,
+   "btns": 6,
+   "title": "Cuánto va a cada grupo",
+   "sh_scroll": 825,
+   "sh_vis": 826,
+   "parrafos": [
+    "Al mes. Tocá el color para cambiarlo."
+   ],
+   "alto_pantallas": 0.86,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "pro-cuanto-a-cada-grupo-light.jpg"
+   ]
+  },
+  {
+   "foto": "pro-color-de-un-grupo",
+   "fn": "shBgColor",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 1,
+   "rows": 0,
+   "words": 9,
+   "inputs": 0,
+   "btns": 6,
+   "title": "Color de Comida",
+   "sh_scroll": 410,
+   "sh_vis": 411,
+   "parrafos": [
+    "Se ve en su cajita y en su barrita."
+   ],
+   "alto_pantallas": 0.43,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "pro-color-de-un-grupo-light.jpg"
+   ]
+  },
+  {
+   "foto": "pro-activar",
+   "fn": "shPro",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 17,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Presupuesto PRO",
+   "sh_scroll": 319,
+   "sh_vis": 320,
+   "parrafos": [
+    "Anotá lo que gastás y mirá cuánto te queda en cada grupo.",
+    "Precio en colones: por definir"
+   ],
+   "alto_pantallas": 0.33,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "pro-activar-light.jpg"
+   ]
+  },
+  {
+   "foto": "pro-un-gasto",
+   "fn": "shGasto",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 5,
+   "inputs": 0,
+   "btns": 8,
+   "title": "Súper",
+   "sh_scroll": 478,
+   "sh_vis": 479,
+   "parrafos": [
+    "29 de octubre",
+    "Ya cuenta."
+   ],
+   "alto_pantallas": 0.5,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "pro-un-gasto-light.jpg"
+   ]
+  },
+  {
+   "foto": "pro-anotar-a-mano",
+   "fn": "shHand",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 0,
+   "inputs": 1,
+   "btns": 7,
+   "title": "Anotar a mano",
+   "sh_scroll": 457,
+   "sh_vis": 458,
+   "parrafos": [],
+   "alto_pantallas": 0.48,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "pro-anotar-a-mano-light.jpg"
+   ]
+  },
+  {
+   "foto": "pro-pegar-lo-del-banco",
+   "fn": "shPaste",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 7,
+   "inputs": 1,
+   "btns": 1,
+   "title": "Pegar lo del banco",
+   "sh_scroll": 311,
+   "sh_vis": 312,
+   "parrafos": [
+    "Mantené apretado el cuadro y tocá «Pegar»."
+   ],
+   "alto_pantallas": 0.33,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "pro-pegar-lo-del-banco-light.jpg"
+   ]
+  },
+  {
+   "foto": "pro-por-quincena",
+   "fn": "shQuin",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 7,
+   "words": 6,
+   "inputs": 0,
+   "btns": 0,
+   "title": "Por quincena",
+   "sh_scroll": 436,
+   "sh_vis": 437,
+   "parrafos": [
+    "Pasá ₡19,354 de la otra quincena."
+   ],
+   "alto_pantallas": 0.46,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas + filas",
+   "fotos": [
+    "pro-por-quincena-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-que-podes-mover",
+   "fn": "shMove",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 3,
+   "words": 12,
+   "inputs": 0,
+   "btns": 3,
+   "title": "Qué podés mover",
+   "sh_scroll": 314,
+   "sh_vis": 315,
+   "parrafos": [
+    "Si ni así alcanza, hablá con quien te prestó antes de atrasarte."
+   ],
+   "alto_pantallas": 0.33,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "plata-que-podes-mover-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-siguiente-paso-ahorro",
+   "fn": "shSavNext",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 4,
+   "rows": 0,
+   "words": 0,
+   "inputs": 0,
+   "btns": 0,
+   "title": "Siguiente paso: tres meses",
+   "sh_scroll": 327,
+   "sh_vis": 328,
+   "parrafos": [],
+   "alto_pantallas": 0.34,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "plata-siguiente-paso-ahorro-light.jpg"
+   ]
+  },
+  {
+   "foto": "progreso-camino",
+   "fn": "shWay",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 18,
+   "inputs": 0,
+   "btns": 0,
+   "title": "Cuánto del camino llevás",
+   "sh_scroll": 330,
+   "sh_vis": 331,
+   "parrafos": [
+    "₡475,051 pagados de ₡16,695,051 · 3% pagado",
+    "Solo cuenta lo que baja tu saldo, sin intereses ni pólizas."
+   ],
+   "alto_pantallas": 0.35,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "progreso-camino-light.jpg"
+   ]
+  },
+  {
+   "foto": "progreso-pagos-anotados",
+   "fn": "shPays",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 5,
+   "words": 0,
+   "inputs": 0,
+   "btns": 5,
+   "title": "Historial de pagos",
+   "sh_scroll": 472,
+   "sh_vis": 473,
+   "parrafos": [],
+   "alto_pantallas": 0.49,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "progreso-pagos-anotados-light.jpg"
+   ]
+  },
+  {
+   "foto": "hoy-instalar",
+   "fn": "shInst",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 29,
+   "inputs": 0,
+   "btns": 1,
+   "title": "Ponela en tu inicio",
+   "sh_scroll": 315,
+   "sh_vis": 316,
+   "parrafos": [
+    "Así tus datos están más seguros.",
+    "1. Tocá Compartir (o «···» y después Compartir).",
+    "2. Tocá «Agregar a inicio».",
+    "3. Dejá encendido «Abrir como app web» y tocá Agregar."
+   ],
+   "alto_pantallas": 0.33,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "hoy-instalar-light.jpg"
+   ]
+  },
+  {
+   "foto": "hoy-ya-pague",
+   "fn": "shPay",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 24,
+   "inputs": 3,
+   "btns": 1,
+   "title": "Ya pagué",
+   "sh_scroll": 567,
+   "sh_vis": 568,
+   "parrafos": [
+    "Tarjeta BAC",
+    "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+    "Homecoming nunca mueve plata, solo anota."
+   ],
+   "alto_pantallas": 0.59,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario con cajitas",
+   "fotos": [
+    "hoy-ya-pague-light.jpg"
+   ]
+  },
+  {
+   "foto": "hoy-pagaste-todo",
+   "fn": "shPayAll",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 10,
+   "inputs": 0,
+   "btns": 2,
+   "title": "¿Pagaste todo lo de Tarjeta BAC este mes?",
+   "sh_scroll": 341,
+   "sh_vis": 342,
+   "parrafos": [
+    "Si era todo, tenés ₡0 más para gastar este mes."
+   ],
+   "alto_pantallas": 0.36,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "hoy-pagaste-todo-light.jpg"
+   ]
+  },
+  {
+   "foto": "hoy-plata-extra",
+   "fn": "shExtra",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 17,
+   "inputs": 3,
+   "btns": 1,
+   "title": "Anotar un pago extra",
+   "sh_scroll": 634,
+   "sh_vis": 635,
+   "parrafos": [
+    "Pago extra que ya hiciste. Guardar para lo básico también vale.",
+    "Te sugiero Tarjeta BAC: terminás antes."
+   ],
+   "alto_pantallas": 0.66,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario con cajitas",
+   "fotos": [
+    "hoy-plata-extra-light.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-una-deuda",
+   "fn": "shHist",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 8,
+   "rows": 3,
+   "words": 0,
+   "inputs": 0,
+   "btns": 1,
+   "title": "Tarjeta BAC",
+   "sh_scroll": 805,
+   "sh_vis": 806,
+   "parrafos": [],
+   "alto_pantallas": 0.84,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas + filas",
+   "fotos": [
+    "deudas-una-deuda-light.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-por-que-este-orden",
+   "fn": "shWhy",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 25,
+   "inputs": 0,
+   "btns": 1,
+   "title": "¿Cuál me conviene?",
+   "sh_scroll": 279,
+   "sh_vis": 280,
+   "parrafos": [
+    "Tu plan empieza por Tarjeta BAC.",
+    "Primero la que cobra más intereses: casi siempre pagás menos.",
+    "Primero la más pequeña: la ves en cero antes."
+   ],
+   "alto_pantallas": 0.29,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "deudas-por-que-este-orden-light.jpg"
+   ]
+  },
+  {
+   "foto": "progreso-un-sticker",
+   "fn": "shStk",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 9,
+   "inputs": 0,
+   "btns": 1,
+   "title": "Tu plan armado",
+   "sh_scroll": 538,
+   "sh_vis": 539,
+   "parrafos": [
+    "PARA ARRANCAR · NO. 01",
+    "Terminaste Armá tu plan."
+   ],
+   "alto_pantallas": 0.56,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "progreso-un-sticker-light.jpg"
+   ]
+  },
+  {
+   "foto": "progreso-album",
+   "fn": "shAlbum",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 11,
+   "inputs": 0,
+   "btns": 26,
+   "title": "Tu álbum",
+   "sh_scroll": 2895,
+   "sh_vis": 860,
+   "parrafos": [
+    "Cada logro te pega un sticker. Los pendientes muestran cuánto falta."
+   ],
+   "alto_pantallas": 3.03,
+   "mas_alta_que_la_hoja": true,
+   "veredicto": "solo texto",
+   "fotos": [
+    "progreso-album-light.jpg",
+    "progreso-album-light-abajo.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-cambiar-deuda",
+   "fn": "shDebt",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 0,
+   "inputs": 5,
+   "btns": 5,
+   "title": "Deuda",
+   "sh_scroll": 636,
+   "sh_vis": 637,
+   "parrafos": [],
+   "alto_pantallas": 0.67,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "deudas-cambiar-deuda-light.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-cambiar-mi-pago",
+   "fn": "shBudget",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 4,
+   "inputs": 1,
+   "btns": 1,
+   "title": "Cuánto pago al mes",
+   "sh_scroll": 500,
+   "sh_vis": 501,
+   "parrafos": [
+    "¿Cuánto más podés pagar?"
+   ],
+   "alto_pantallas": 0.52,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario con cajitas",
+   "fotos": [
+    "deudas-cambiar-mi-pago-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-y-si",
+   "fn": "shWhatIf",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 7,
+   "inputs": 1,
+   "btns": 4,
+   "title": "¿Y si…?",
+   "sh_scroll": 473,
+   "sh_vis": 474,
+   "parrafos": [
+    "Nada se guarda.",
+    "Va a Tarjeta BAC."
+   ],
+   "alto_pantallas": 0.49,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario con cajitas",
+   "fotos": [
+    "plata-y-si-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-ahorro-agregue",
+   "fn": "shFund",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 3,
+   "inputs": 1,
+   "btns": 1,
+   "title": "Agregué a mi ahorro",
+   "sh_scroll": 307,
+   "sh_vis": 308,
+   "parrafos": [
+    "Cualquier monto cuenta."
+   ],
+   "alto_pantallas": 0.32,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "plata-ahorro-agregue-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-gasto-del-ano",
+   "fn": "shYearlyView",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 4,
+   "rows": 0,
+   "words": 20,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Marchamo",
+   "sh_scroll": 548,
+   "sh_vis": 549,
+   "parrafos": [
+    "Se paga en diciembre: faltan 2 meses.",
+    "Si empezás hoy de cero: ₡70,000 al mes durante 3 meses, hasta diciembre."
+   ],
+   "alto_pantallas": 0.57,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "plata-gasto-del-ano-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-gasto-del-ano-cual",
+   "fn": "shYearlyWhich",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 6,
+   "inputs": 0,
+   "btns": 3,
+   "title": "Marchamo",
+   "sh_scroll": 326,
+   "sh_vis": 327,
+   "parrafos": [
+    "¿De cuál diciembre es este pago?"
+   ],
+   "alto_pantallas": 0.34,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "plata-gasto-del-ano-cual-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-gasto-del-ano-otra-vez",
+   "fn": "shYearlyAgain",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 15,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Marchamo",
+   "sh_scroll": 296,
+   "sh_vis": 297,
+   "parrafos": [
+    "Ya anotaste el de dic. 2026 el 10 de octubre de 2026. ¿Es otro pago?"
+   ],
+   "alto_pantallas": 0.31,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "plata-gasto-del-ano-otra-vez-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-gasto-del-ano-cambiar",
+   "fn": "shYearly",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 0,
+   "inputs": 3,
+   "btns": 4,
+   "title": "Gasto del año",
+   "sh_scroll": 514,
+   "sh_vis": 515,
+   "parrafos": [],
+   "alto_pantallas": 0.54,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "plata-gasto-del-ano-cambiar-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-lo-basico",
+   "fn": "shEss",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 1,
+   "words": 35,
+   "inputs": 1,
+   "btns": 2,
+   "title": "Lo básico",
+   "sh_scroll": 465,
+   "sh_vis": 466,
+   "parrafos": [
+    "Casa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te queda.",
+    "Lo que ya está en Deudas, no lo sumés aquí.",
+    "Lo de vez en cuando va en los gastos del año."
+   ],
+   "alto_pantallas": 0.49,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "plata-lo-basico-light.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-hoja-vieja",
+   "fn": "shSettings",
+   "nota": "Ajustes ya es pantalla completa: shSettings la abre (no es hoja).",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": true,
+   "caj": 0,
+   "rows": 10,
+   "words": 0,
+   "inputs": 0,
+   "btns": 11,
+   "title": "Ajustes",
+   "sh_scroll": 53,
+   "sh_vis": 54,
+   "parrafos": [],
+   "alto_pantallas": null,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "ajustes-hoja-vieja-light.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-un-dato",
+   "fn": "shSetField",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 3,
+   "rows": 0,
+   "words": 8,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Lo que te llega al mes",
+   "sh_scroll": 417,
+   "sh_vis": 418,
+   "parrafos": [
+    "Si te pagan por quincena, sumá las dos."
+   ],
+   "alto_pantallas": 0.44,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "ajustes-un-dato-light.jpg"
+   ]
+  },
+  {
+   "foto": "plata-lo-que-te-llega",
+   "fn": "shIng",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 3,
+   "rows": 0,
+   "words": 8,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Lo que te llega al mes",
+   "sh_scroll": 417,
+   "sh_vis": 418,
+   "parrafos": [
+    "Si te pagan por quincena, sumá las dos."
+   ],
+   "alto_pantallas": 0.44,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "plata-lo-que-te-llega-light.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-respaldo",
+   "fn": "shSync",
+   "nota": "El respaldo está apagado en la beta (SW_RESPALDO).",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 48,
+   "inputs": 0,
+   "btns": 4,
+   "title": "Tu respaldo",
+   "sh_scroll": 527,
+   "sh_vis": 528,
+   "parrafos": [
+    "El respaldo necesita internet y abrir la app desde su dirección web.",
+    "Tus números se guardan cerrados en nuestro servidor, con una llave que solo tienen tus teléfonos. Nosotros no la podemos"
+   ],
+   "alto_pantallas": 0.55,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "ajustes-respaldo-light.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-moneda",
+   "fn": "shCurrency",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 8,
+   "inputs": 0,
+   "btns": 6,
+   "title": "Moneda",
+   "sh_scroll": 232,
+   "sh_vis": 233,
+   "parrafos": [
+    "Solo cambia el símbolo. No se convierte nada."
+   ],
+   "alto_pantallas": 0.24,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "ajustes-moneda-light.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-mas",
+   "fn": "shMore",
+   "nota": "",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 8,
+   "words": 35,
+   "inputs": 0,
+   "btns": 13,
+   "title": "Más",
+   "sh_scroll": 1299,
+   "sh_vis": 860,
+   "parrafos": [
+    "Estás viendo datos de ejemplo. Elegí otro caso para ver cómo cambia el plan. Lo que cambiaste en el ejemplo se reemplaza",
+    "Se guardan solo en este celular. Descargá un respaldo de vez en cuando."
+   ],
+   "alto_pantallas": 1.36,
+   "mas_alta_que_la_hoja": true,
+   "veredicto": "filas sin cajitas + mucho texto",
+   "fotos": [
+    "ajustes-mas-light.jpg",
+    "ajustes-mas-light-abajo.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-clave-de-rescate",
+   "fn": "shSyncKey",
+   "nota": "Respaldo apagado en la beta.",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 32,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Tu clave de rescate",
+   "sh_scroll": 425,
+   "sh_vis": 426,
+   "parrafos": [
+    "Anotala en papel o guardala fuera de este teléfono. Es la única forma de recuperar tus datos si perdés todos tus teléfon",
+    "ABCD-EFGH-JKMN-PQRS-TVWX-YZ23-4567-8901"
+   ],
+   "alto_pantallas": 0.44,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "ajustes-clave-de-rescate-light.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-confirmar-clave",
+   "fn": "shSyncConf",
+   "nota": "Respaldo apagado en la beta.",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 10,
+   "inputs": 1,
+   "btns": 1,
+   "title": "Confirmá tu clave",
+   "sh_scroll": 282,
+   "sh_vis": 283,
+   "parrafos": [
+    "Para confirmar que la guardaste, escribí los últimos 4 caracteres."
+   ],
+   "alto_pantallas": 0.29,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "ajustes-confirmar-clave-light.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-conectar-telefono",
+   "fn": "shSyncJoin",
+   "nota": "Respaldo apagado en la beta.",
+   "theme": "light",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 0,
+   "inputs": 1,
+   "btns": 1,
+   "title": "Traer tus datos",
+   "sh_scroll": 274,
+   "sh_vis": 275,
+   "parrafos": [],
+   "alto_pantallas": 0.29,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "ajustes-conectar-telefono-light.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-codigo-otro-telefono",
+   "fn": "syncPair",
+   "nota": "No se abre: pide el servidor del respaldo, que está apagado en la beta.",
+   "theme": "light",
+   "abre": false,
+   "veredicto": "no se abre"
+  },
+  {
+   "foto": "hoy-pagos-del-mes",
+   "fn": "shMonth",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 24,
+   "inputs": 0,
+   "btns": 8,
+   "title": "Pagos de este mes",
+   "sh_scroll": 575,
+   "sh_vis": 576,
+   "parrafos": [
+    "Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez."
+   ],
+   "alto_pantallas": 0.6,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "hoy-pagos-del-mes-dark.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-cuotas",
+   "fn": "shCuotas",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 1,
+   "rows": 4,
+   "words": 0,
+   "inputs": 0,
+   "btns": 5,
+   "title": "Tus cuotas",
+   "sh_scroll": 655,
+   "sh_vis": 656,
+   "parrafos": [],
+   "alto_pantallas": 0.69,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas + filas",
+   "fotos": [
+    "deudas-cuotas-dark.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-deuda-por-deuda",
+   "fn": "shTotal",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 3,
+   "words": 18,
+   "inputs": 0,
+   "btns": 3,
+   "title": "Lo que debés, deuda por deuda",
+   "sh_scroll": 837,
+   "sh_vis": 838,
+   "parrafos": [
+    "Carro es más de la mitad de lo que debés.",
+    "Tocá una deuda para ver todo de ella."
+   ],
+   "alto_pantallas": 0.88,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "deudas-deuda-por-deuda-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-ahorro-movimientos",
+   "fn": "shFundLog",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 4,
+   "words": 12,
+   "inputs": 0,
+   "btns": 1,
+   "title": "Entradas y salidas",
+   "sh_scroll": 641,
+   "sh_vis": 642,
+   "parrafos": [
+    "Lo que agregaste y lo que usaste de tu ahorro de emergencia."
+   ],
+   "alto_pantallas": 0.67,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas + filas",
+   "fotos": [
+    "plata-ahorro-movimientos-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-por-dia",
+   "fn": "shPerDay",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 3,
+   "words": 20,
+   "inputs": 0,
+   "btns": 0,
+   "title": "Por día",
+   "sh_scroll": 355,
+   "sh_vis": 356,
+   "parrafos": [
+    "Es un reparto parejo, no lo que tenés hoy. Si un día gastás más, a los otros les toca menos."
+   ],
+   "alto_pantallas": 0.37,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "plata-por-dia-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pro-un-grupo",
+   "fn": "shBgGroup",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 3,
+   "words": 5,
+   "inputs": 1,
+   "btns": 4,
+   "title": "Comida",
+   "sh_scroll": 567,
+   "sh_vis": 568,
+   "parrafos": [
+    "Te quedan ₡199,050 de ₡240,000"
+   ],
+   "alto_pantallas": 0.59,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "pro-un-grupo-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pro-otros",
+   "fn": "shBgList",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 1,
+   "words": 0,
+   "inputs": 0,
+   "btns": 1,
+   "title": "Otros",
+   "sh_scroll": 208,
+   "sh_vis": 209,
+   "parrafos": [],
+   "alto_pantallas": 0.22,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "pro-otros-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pro-cuanto-a-cada-grupo",
+   "fn": "shBgSplit",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 7,
+   "inputs": 10,
+   "btns": 6,
+   "title": "Cuánto va a cada grupo",
+   "sh_scroll": 825,
+   "sh_vis": 826,
+   "parrafos": [
+    "Al mes. Tocá el color para cambiarlo."
+   ],
+   "alto_pantallas": 0.86,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "pro-cuanto-a-cada-grupo-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pro-color-de-un-grupo",
+   "fn": "shBgColor",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 1,
+   "rows": 0,
+   "words": 9,
+   "inputs": 0,
+   "btns": 6,
+   "title": "Color de Comida",
+   "sh_scroll": 410,
+   "sh_vis": 411,
+   "parrafos": [
+    "Se ve en su cajita y en su barrita."
+   ],
+   "alto_pantallas": 0.43,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "pro-color-de-un-grupo-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pro-activar",
+   "fn": "shPro",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 17,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Presupuesto PRO",
+   "sh_scroll": 319,
+   "sh_vis": 320,
+   "parrafos": [
+    "Anotá lo que gastás y mirá cuánto te queda en cada grupo.",
+    "Precio en colones: por definir"
+   ],
+   "alto_pantallas": 0.33,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "pro-activar-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pro-un-gasto",
+   "fn": "shGasto",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 5,
+   "inputs": 0,
+   "btns": 8,
+   "title": "Súper",
+   "sh_scroll": 478,
+   "sh_vis": 479,
+   "parrafos": [
+    "29 de octubre",
+    "Ya cuenta."
+   ],
+   "alto_pantallas": 0.5,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "pro-un-gasto-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pro-anotar-a-mano",
+   "fn": "shHand",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 0,
+   "inputs": 1,
+   "btns": 7,
+   "title": "Anotar a mano",
+   "sh_scroll": 457,
+   "sh_vis": 458,
+   "parrafos": [],
+   "alto_pantallas": 0.48,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "pro-anotar-a-mano-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pro-pegar-lo-del-banco",
+   "fn": "shPaste",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 7,
+   "inputs": 1,
+   "btns": 1,
+   "title": "Pegar lo del banco",
+   "sh_scroll": 311,
+   "sh_vis": 312,
+   "parrafos": [
+    "Mantené apretado el cuadro y tocá «Pegar»."
+   ],
+   "alto_pantallas": 0.33,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "pro-pegar-lo-del-banco-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pro-por-quincena",
+   "fn": "shQuin",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 7,
+   "words": 6,
+   "inputs": 0,
+   "btns": 0,
+   "title": "Por quincena",
+   "sh_scroll": 436,
+   "sh_vis": 437,
+   "parrafos": [
+    "Pasá ₡19,354 de la otra quincena."
+   ],
+   "alto_pantallas": 0.46,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas + filas",
+   "fotos": [
+    "pro-por-quincena-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-que-podes-mover",
+   "fn": "shMove",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 3,
+   "words": 12,
+   "inputs": 0,
+   "btns": 3,
+   "title": "Qué podés mover",
+   "sh_scroll": 314,
+   "sh_vis": 315,
+   "parrafos": [
+    "Si ni así alcanza, hablá con quien te prestó antes de atrasarte."
+   ],
+   "alto_pantallas": 0.33,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "plata-que-podes-mover-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-siguiente-paso-ahorro",
+   "fn": "shSavNext",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 4,
+   "rows": 0,
+   "words": 0,
+   "inputs": 0,
+   "btns": 0,
+   "title": "Siguiente paso: tres meses",
+   "sh_scroll": 327,
+   "sh_vis": 328,
+   "parrafos": [],
+   "alto_pantallas": 0.34,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "plata-siguiente-paso-ahorro-dark.jpg"
+   ]
+  },
+  {
+   "foto": "progreso-camino",
+   "fn": "shWay",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 18,
+   "inputs": 0,
+   "btns": 0,
+   "title": "Cuánto del camino llevás",
+   "sh_scroll": 330,
+   "sh_vis": 331,
+   "parrafos": [
+    "₡475,051 pagados de ₡16,695,051 · 3% pagado",
+    "Solo cuenta lo que baja tu saldo, sin intereses ni pólizas."
+   ],
+   "alto_pantallas": 0.35,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "progreso-camino-dark.jpg"
+   ]
+  },
+  {
+   "foto": "progreso-pagos-anotados",
+   "fn": "shPays",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 5,
+   "words": 0,
+   "inputs": 0,
+   "btns": 5,
+   "title": "Historial de pagos",
+   "sh_scroll": 472,
+   "sh_vis": 473,
+   "parrafos": [],
+   "alto_pantallas": 0.49,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "progreso-pagos-anotados-dark.jpg"
+   ]
+  },
+  {
+   "foto": "hoy-instalar",
+   "fn": "shInst",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 29,
+   "inputs": 0,
+   "btns": 1,
+   "title": "Ponela en tu inicio",
+   "sh_scroll": 315,
+   "sh_vis": 316,
+   "parrafos": [
+    "Así tus datos están más seguros.",
+    "1. Tocá Compartir (o «···» y después Compartir).",
+    "2. Tocá «Agregar a inicio».",
+    "3. Dejá encendido «Abrir como app web» y tocá Agregar."
+   ],
+   "alto_pantallas": 0.33,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "hoy-instalar-dark.jpg"
+   ]
+  },
+  {
+   "foto": "hoy-ya-pague",
+   "fn": "shPay",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 24,
+   "inputs": 3,
+   "btns": 1,
+   "title": "Ya pagué",
+   "sh_scroll": 567,
+   "sh_vis": 568,
+   "parrafos": [
+    "Tarjeta BAC",
+    "Lo que pagás por encima de los intereses baja tu deuda y trae horas a casa.",
+    "Homecoming nunca mueve plata, solo anota."
+   ],
+   "alto_pantallas": 0.59,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario con cajitas",
+   "fotos": [
+    "hoy-ya-pague-dark.jpg"
+   ]
+  },
+  {
+   "foto": "hoy-pagaste-todo",
+   "fn": "shPayAll",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 10,
+   "inputs": 0,
+   "btns": 2,
+   "title": "¿Pagaste todo lo de Tarjeta BAC este mes?",
+   "sh_scroll": 341,
+   "sh_vis": 342,
+   "parrafos": [
+    "Si era todo, tenés ₡0 más para gastar este mes."
+   ],
+   "alto_pantallas": 0.36,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "hoy-pagaste-todo-dark.jpg"
+   ]
+  },
+  {
+   "foto": "hoy-plata-extra",
+   "fn": "shExtra",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 17,
+   "inputs": 3,
+   "btns": 1,
+   "title": "Anotar un pago extra",
+   "sh_scroll": 634,
+   "sh_vis": 635,
+   "parrafos": [
+    "Pago extra que ya hiciste. Guardar para lo básico también vale.",
+    "Te sugiero Tarjeta BAC: terminás antes."
+   ],
+   "alto_pantallas": 0.66,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario con cajitas",
+   "fotos": [
+    "hoy-plata-extra-dark.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-una-deuda",
+   "fn": "shHist",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 8,
+   "rows": 3,
+   "words": 0,
+   "inputs": 0,
+   "btns": 1,
+   "title": "Tarjeta BAC",
+   "sh_scroll": 805,
+   "sh_vis": 806,
+   "parrafos": [],
+   "alto_pantallas": 0.84,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas + filas",
+   "fotos": [
+    "deudas-una-deuda-dark.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-por-que-este-orden",
+   "fn": "shWhy",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 25,
+   "inputs": 0,
+   "btns": 1,
+   "title": "¿Cuál me conviene?",
+   "sh_scroll": 279,
+   "sh_vis": 280,
+   "parrafos": [
+    "Tu plan empieza por Tarjeta BAC.",
+    "Primero la que cobra más intereses: casi siempre pagás menos.",
+    "Primero la más pequeña: la ves en cero antes."
+   ],
+   "alto_pantallas": 0.29,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "deudas-por-que-este-orden-dark.jpg"
+   ]
+  },
+  {
+   "foto": "progreso-un-sticker",
+   "fn": "shStk",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 9,
+   "inputs": 0,
+   "btns": 1,
+   "title": "Tu plan armado",
+   "sh_scroll": 538,
+   "sh_vis": 539,
+   "parrafos": [
+    "PARA ARRANCAR · NO. 01",
+    "Terminaste Armá tu plan."
+   ],
+   "alto_pantallas": 0.56,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "progreso-un-sticker-dark.jpg"
+   ]
+  },
+  {
+   "foto": "progreso-album",
+   "fn": "shAlbum",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 11,
+   "inputs": 0,
+   "btns": 26,
+   "title": "Tu álbum",
+   "sh_scroll": 2895,
+   "sh_vis": 860,
+   "parrafos": [
+    "Cada logro te pega un sticker. Los pendientes muestran cuánto falta."
+   ],
+   "alto_pantallas": 3.03,
+   "mas_alta_que_la_hoja": true,
+   "veredicto": "solo texto",
+   "fotos": [
+    "progreso-album-dark.jpg",
+    "progreso-album-dark-abajo.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-cambiar-deuda",
+   "fn": "shDebt",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 0,
+   "inputs": 5,
+   "btns": 5,
+   "title": "Deuda",
+   "sh_scroll": 636,
+   "sh_vis": 637,
+   "parrafos": [],
+   "alto_pantallas": 0.67,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "deudas-cambiar-deuda-dark.jpg"
+   ]
+  },
+  {
+   "foto": "deudas-cambiar-mi-pago",
+   "fn": "shBudget",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 4,
+   "inputs": 1,
+   "btns": 1,
+   "title": "Cuánto pago al mes",
+   "sh_scroll": 500,
+   "sh_vis": 501,
+   "parrafos": [
+    "¿Cuánto más podés pagar?"
+   ],
+   "alto_pantallas": 0.52,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario con cajitas",
+   "fotos": [
+    "deudas-cambiar-mi-pago-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-y-si",
+   "fn": "shWhatIf",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 7,
+   "inputs": 1,
+   "btns": 4,
+   "title": "¿Y si…?",
+   "sh_scroll": 473,
+   "sh_vis": 474,
+   "parrafos": [
+    "Nada se guarda.",
+    "Va a Tarjeta BAC."
+   ],
+   "alto_pantallas": 0.49,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario con cajitas",
+   "fotos": [
+    "plata-y-si-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-ahorro-agregue",
+   "fn": "shFund",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 3,
+   "inputs": 1,
+   "btns": 1,
+   "title": "Agregué a mi ahorro",
+   "sh_scroll": 307,
+   "sh_vis": 308,
+   "parrafos": [
+    "Cualquier monto cuenta."
+   ],
+   "alto_pantallas": 0.32,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "plata-ahorro-agregue-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-gasto-del-ano",
+   "fn": "shYearlyView",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 4,
+   "rows": 0,
+   "words": 20,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Marchamo",
+   "sh_scroll": 548,
+   "sh_vis": 549,
+   "parrafos": [
+    "Se paga en diciembre: faltan 2 meses.",
+    "Si empezás hoy de cero: ₡70,000 al mes durante 3 meses, hasta diciembre."
+   ],
+   "alto_pantallas": 0.57,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "plata-gasto-del-ano-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-gasto-del-ano-cual",
+   "fn": "shYearlyWhich",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 2,
+   "rows": 0,
+   "words": 6,
+   "inputs": 0,
+   "btns": 3,
+   "title": "Marchamo",
+   "sh_scroll": 326,
+   "sh_vis": 327,
+   "parrafos": [
+    "¿De cuál diciembre es este pago?"
+   ],
+   "alto_pantallas": 0.34,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "plata-gasto-del-ano-cual-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-gasto-del-ano-otra-vez",
+   "fn": "shYearlyAgain",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 15,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Marchamo",
+   "sh_scroll": 296,
+   "sh_vis": 297,
+   "parrafos": [
+    "Ya anotaste el de dic. 2026 el 10 de octubre de 2026. ¿Es otro pago?"
+   ],
+   "alto_pantallas": 0.31,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "plata-gasto-del-ano-otra-vez-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-gasto-del-ano-cambiar",
+   "fn": "shYearly",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 0,
+   "inputs": 3,
+   "btns": 4,
+   "title": "Gasto del año",
+   "sh_scroll": 514,
+   "sh_vis": 515,
+   "parrafos": [],
+   "alto_pantallas": 0.54,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "plata-gasto-del-ano-cambiar-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-lo-basico",
+   "fn": "shEss",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 1,
+   "words": 35,
+   "inputs": 1,
+   "btns": 2,
+   "title": "Lo básico",
+   "sh_scroll": 465,
+   "sh_vis": 466,
+   "parrafos": [
+    "Casa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te queda.",
+    "Lo que ya está en Deudas, no lo sumés aquí.",
+    "Lo de vez en cuando va en los gastos del año."
+   ],
+   "alto_pantallas": 0.49,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "plata-lo-basico-dark.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-hoja-vieja",
+   "fn": "shSettings",
+   "nota": "Ajustes ya es pantalla completa: shSettings la abre (no es hoja).",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": true,
+   "caj": 0,
+   "rows": 10,
+   "words": 0,
+   "inputs": 0,
+   "btns": 11,
+   "title": "Ajustes",
+   "sh_scroll": 53,
+   "sh_vis": 54,
+   "parrafos": [],
+   "alto_pantallas": null,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "filas sin cajitas",
+   "fotos": [
+    "ajustes-hoja-vieja-dark.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-un-dato",
+   "fn": "shSetField",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 3,
+   "rows": 0,
+   "words": 8,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Lo que te llega al mes",
+   "sh_scroll": 417,
+   "sh_vis": 418,
+   "parrafos": [
+    "Si te pagan por quincena, sumá las dos."
+   ],
+   "alto_pantallas": 0.44,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "ajustes-un-dato-dark.jpg"
+   ]
+  },
+  {
+   "foto": "plata-lo-que-te-llega",
+   "fn": "shIng",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 3,
+   "rows": 0,
+   "words": 8,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Lo que te llega al mes",
+   "sh_scroll": 417,
+   "sh_vis": 418,
+   "parrafos": [
+    "Si te pagan por quincena, sumá las dos."
+   ],
+   "alto_pantallas": 0.44,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "cajitas",
+   "fotos": [
+    "plata-lo-que-te-llega-dark.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-respaldo",
+   "fn": "shSync",
+   "nota": "El respaldo está apagado en la beta (SW_RESPALDO).",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 48,
+   "inputs": 0,
+   "btns": 4,
+   "title": "Tu respaldo",
+   "sh_scroll": 527,
+   "sh_vis": 528,
+   "parrafos": [
+    "El respaldo necesita internet y abrir la app desde su dirección web.",
+    "Tus números se guardan cerrados en nuestro servidor, con una llave que solo tienen tus teléfonos. Nosotros no la podemos"
+   ],
+   "alto_pantallas": 0.55,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "ajustes-respaldo-dark.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-moneda",
+   "fn": "shCurrency",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 8,
+   "inputs": 0,
+   "btns": 6,
+   "title": "Moneda",
+   "sh_scroll": 232,
+   "sh_vis": 233,
+   "parrafos": [
+    "Solo cambia el símbolo. No se convierte nada."
+   ],
+   "alto_pantallas": 0.24,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "ajustes-moneda-dark.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-mas",
+   "fn": "shMore",
+   "nota": "",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 8,
+   "words": 35,
+   "inputs": 0,
+   "btns": 13,
+   "title": "Más",
+   "sh_scroll": 1299,
+   "sh_vis": 860,
+   "parrafos": [
+    "Estás viendo datos de ejemplo. Elegí otro caso para ver cómo cambia el plan. Lo que cambiaste en el ejemplo se reemplaza",
+    "Se guardan solo en este celular. Descargá un respaldo de vez en cuando."
+   ],
+   "alto_pantallas": 1.36,
+   "mas_alta_que_la_hoja": true,
+   "veredicto": "filas sin cajitas + mucho texto",
+   "fotos": [
+    "ajustes-mas-dark.jpg",
+    "ajustes-mas-dark-abajo.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-clave-de-rescate",
+   "fn": "shSyncKey",
+   "nota": "Respaldo apagado en la beta.",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 32,
+   "inputs": 0,
+   "btns": 2,
+   "title": "Tu clave de rescate",
+   "sh_scroll": 425,
+   "sh_vis": 426,
+   "parrafos": [
+    "Anotala en papel o guardala fuera de este teléfono. Es la única forma de recuperar tus datos si perdés todos tus teléfon",
+    "ABCD-EFGH-JKMN-PQRS-TVWX-YZ23-4567-8901"
+   ],
+   "alto_pantallas": 0.44,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "solo texto",
+   "fotos": [
+    "ajustes-clave-de-rescate-dark.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-confirmar-clave",
+   "fn": "shSyncConf",
+   "nota": "Respaldo apagado en la beta.",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 10,
+   "inputs": 1,
+   "btns": 1,
+   "title": "Confirmá tu clave",
+   "sh_scroll": 282,
+   "sh_vis": 283,
+   "parrafos": [
+    "Para confirmar que la guardaste, escribí los últimos 4 caracteres."
+   ],
+   "alto_pantallas": 0.29,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "ajustes-confirmar-clave-dark.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-conectar-telefono",
+   "fn": "shSyncJoin",
+   "nota": "Respaldo apagado en la beta.",
+   "theme": "dark",
+   "abre": true,
+   "pantalla_completa": false,
+   "caj": 0,
+   "rows": 0,
+   "words": 0,
+   "inputs": 1,
+   "btns": 1,
+   "title": "Traer tus datos",
+   "sh_scroll": 274,
+   "sh_vis": 275,
+   "parrafos": [],
+   "alto_pantallas": 0.29,
+   "mas_alta_que_la_hoja": false,
+   "veredicto": "formulario sin cajitas",
+   "fotos": [
+    "ajustes-conectar-telefono-dark.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes-codigo-otro-telefono",
+   "fn": "syncPair",
+   "nota": "No se abre: pide el servidor del respaldo, que está apagado en la beta.",
+   "theme": "dark",
+   "abre": false,
+   "veredicto": "no se abre"
+  }
+ ],
+ "pantallas": [
+  {
+   "foto": "pestana-hoy",
+   "theme": "light",
+   "alto_px": 1225,
+   "alto_pantallas": 1.28,
+   "botones": 8,
+   "fotos": [
+    "pestana-hoy-light.jpg"
+   ]
+  },
+  {
+   "foto": "pestana-deudas",
+   "theme": "light",
+   "alto_px": 2036,
+   "alto_pantallas": 2.13,
+   "botones": 13,
+   "fotos": [
+    "pestana-deudas-light.jpg"
+   ]
+  },
+  {
+   "foto": "pestana-tu-plata",
+   "theme": "light",
+   "alto_px": 2260,
+   "alto_pantallas": 2.36,
+   "botones": 17,
+   "fotos": [
+    "pestana-tu-plata-light.jpg"
+   ]
+  },
+  {
+   "foto": "pestana-tu-plata-pro",
+   "theme": "light",
+   "alto_px": 3216,
+   "alto_pantallas": 3.36,
+   "botones": 27,
+   "fotos": [
+    "pestana-tu-plata-pro-light.jpg"
+   ]
+  },
+  {
+   "foto": "pestana-progreso",
+   "theme": "light",
+   "alto_px": 1579,
+   "alto_pantallas": 1.65,
+   "botones": 34,
+   "fotos": [
+    "pestana-progreso-light.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes",
+   "theme": "light",
+   "alto_px": 956,
+   "alto_pantallas": 1.0,
+   "botones": 11,
+   "fotos": [
+    "ajustes-light.jpg"
+   ]
+  },
+  {
+   "foto": "arma-tu-plan-paso1",
+   "theme": "light",
+   "alto_pantallas": 1.58,
+   "fotos": [
+    "arma-tu-plan-paso1-light.jpg"
+   ]
+  },
+  {
+   "foto": "arma-tu-plan-paso2",
+   "theme": "light",
+   "alto_pantallas": 1.0,
+   "fotos": [
+    "arma-tu-plan-paso2-light.jpg"
+   ]
+  },
+  {
+   "foto": "arma-tu-plan-paso3",
+   "theme": "light",
+   "alto_pantallas": 1.0,
+   "fotos": [
+    "arma-tu-plan-paso3-light.jpg"
+   ]
+  },
+  {
+   "foto": "arma-tu-plan-paso4",
+   "theme": "light",
+   "alto_pantallas": 1.0,
+   "fotos": [
+    "arma-tu-plan-paso4-light.jpg"
+   ]
+  },
+  {
+   "foto": "arma-tu-plan-paso5",
+   "theme": "light",
+   "alto_pantallas": 1.23,
+   "fotos": [
+    "arma-tu-plan-paso5-light.jpg"
+   ]
+  },
+  {
+   "foto": "confirmacion-ejemplo",
+   "theme": "light",
+   "fotos": [
+    "confirmacion-ejemplo-light.jpg"
+   ]
+  },
+  {
+   "foto": "pestana-hoy",
+   "theme": "dark",
+   "alto_px": 1225,
+   "alto_pantallas": 1.28,
+   "botones": 8,
+   "fotos": [
+    "pestana-hoy-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pestana-deudas",
+   "theme": "dark",
+   "alto_px": 2036,
+   "alto_pantallas": 2.13,
+   "botones": 13,
+   "fotos": [
+    "pestana-deudas-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pestana-tu-plata",
+   "theme": "dark",
+   "alto_px": 2260,
+   "alto_pantallas": 2.36,
+   "botones": 17,
+   "fotos": [
+    "pestana-tu-plata-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pestana-tu-plata-pro",
+   "theme": "dark",
+   "alto_px": 3216,
+   "alto_pantallas": 3.36,
+   "botones": 27,
+   "fotos": [
+    "pestana-tu-plata-pro-dark.jpg"
+   ]
+  },
+  {
+   "foto": "pestana-progreso",
+   "theme": "dark",
+   "alto_px": 1579,
+   "alto_pantallas": 1.65,
+   "botones": 34,
+   "fotos": [
+    "pestana-progreso-dark.jpg"
+   ]
+  },
+  {
+   "foto": "ajustes",
+   "theme": "dark",
+   "alto_px": 956,
+   "alto_pantallas": 1.0,
+   "botones": 11,
+   "fotos": [
+    "ajustes-dark.jpg"
+   ]
+  },
+  {
+   "foto": "arma-tu-plan-paso1",
+   "theme": "dark",
+   "alto_pantallas": 1.58,
+   "fotos": [
+    "arma-tu-plan-paso1-dark.jpg"
+   ]
+  },
+  {
+   "foto": "arma-tu-plan-paso2",
+   "theme": "dark",
+   "alto_pantallas": 1.0,
+   "fotos": [
+    "arma-tu-plan-paso2-dark.jpg"
+   ]
+  },
+  {
+   "foto": "arma-tu-plan-paso3",
+   "theme": "dark",
+   "alto_pantallas": 1.0,
+   "fotos": [
+    "arma-tu-plan-paso3-dark.jpg"
+   ]
+  },
+  {
+   "foto": "arma-tu-plan-paso4",
+   "theme": "dark",
+   "alto_pantallas": 1.0,
+   "fotos": [
+    "arma-tu-plan-paso4-dark.jpg"
+   ]
+  },
+  {
+   "foto": "arma-tu-plan-paso5",
+   "theme": "dark",
+   "alto_pantallas": 1.23,
+   "fotos": [
+    "arma-tu-plan-paso5-dark.jpg"
+   ]
+  },
+  {
+   "foto": "confirmacion-ejemplo",
+   "theme": "dark",
+   "fotos": [
+    "confirmacion-ejemplo-dark.jpg"
+   ]
+  }
+ ],
+ "errores": [
+  {
+   "light": []
+  },
+  {
+   "dark": []
+  }
+ ]
+}
