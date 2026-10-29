@@ -3611,6 +3611,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
   - 06:55:08Z: «Otros» es una fila sin monto.
 - **29 oct 00:27:32Z según el servidor, hilo de App** (cmsg_0133ZathTTJuAGqCPyYETvPG4oQRTaK1nFyBnCtCFm5dac): «Estoy de acuerdo con todas las opciones que son las recomendadas» = **1A 2B 3Sí 4B**. Es su sí escrito a las dos reglas de la cuenta (3 y 4).
 - **Dónde va la tarjeta: B · abajo de «Lo que te queda»** (Wilmer, tarjeta del hilo de App, 29 oct 00:44:02Z; la opción decía «La parte de arriba de Tu plata queda como hoy y el presupuesto aparece debajo de «Por día»»). Antes había dicho: «no recuerdo haber aprobado que esa tarjeta estuviera arriba encima de la que tiene la imagen». Consulta: `/mnt/project-files/app/consulta-29oct/consulta.md`. En el código queda la constante `BG_ARRIBA = false`, para probar los dos lugares.
+- **Textos y detalles (Wilmer, 29 oct 03:38:12Z, en el chat del project, sobre la página https://claude.ai/artifact/CCccaKrwNvsynsAjckeKsn):** «Estoy de acuerdo a las recomendaciones» = **1A 2B 3B 4Sí**. 1A: el título queda «Lo básico hasta tu día de pago» (`bg_title`). 2B: la barrita de «te pasaste» va rayada (D5). 3B: la fila de «Tu mes» se nombra según lo que trae (B7). 4Sí: los textos de 6u.5 y los que cambian en 6u.3 quedan aprobados.
 
 ### 6u.2 · Lo que vale siempre
 - **D1 · Los grupos:** Casa, Comida, Pasajes o gasolina, Familia y salud, Gustitos. Cada uno tiene un monto al mes, un color y un nombre que se puede cambiar.
@@ -3624,7 +3625,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
   - Gustitos, violeta: #8867DA / #7B5FC3.
   - Son tokens nuevos en `:root`: `--g-dorado` … `--g-violeta`.
   - El azul (`--cta`) se usa solo en la barra grande y no se ofrece para los grupos.
-- **D5 · Te pasaste:** la cajita dice «−{x}» y «te pasaste» en negrita. La barrita queda llena en el color del grupo, sin rojo.
+- **D5 · Te pasaste:** la cajita dice «−{x}» y «te pasaste» en negrita. La barrita queda llena en el color del grupo, sin rojo. **Desde 2B (29 oct):** cuando el grupo se pasó (`r_i < 0`), la barrita llena va rayada en el color del grupo (rayas a 135°, 6 px de color y 4 px de fondo) con un borde fino de 1,5 px en el mismo color. Una barrita llena sin pasarse (`r_i = 0`) queda lisa. Con `a_i = 0` y gastos también va rayada.
 - **B0 · Cuándo hay grupos.** Valen si están guardados, `Σ a > 0` y `Σ a = ess`.
   - Si no, la tarjeta trae solo su título y la puerta «Repartí lo básico en grupos ›» (80-Q6): sin número, sin barra y sin cajitas. Abre «Cuánto va a cada grupo» con los montos guardados ya escritos, y arriba la frase «Hoy tenés {ess} de lo básico.».
   - La cuenta sigue con `ess` y no hay cajitas.
@@ -3659,7 +3660,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
   - `G = máx(0, Sg − M) + O`.
   - «Lo que te queda» es `free − G`, en Tu plata y en Hoy.
   - «Por día» es `dayAmount()` con `free − G` en lugar de `free`, entre los días del período (6o.1 C1 y C2). No sale con 0 o menos (C5). La fila «Lo que te queda» de su hoja también es `free − G`.
-  - «Tu mes» suma la fila «Otros y lo que te pasaste · −{G}» cuando `G > 0`, justo encima del total, para que la cuenta cuadre a la vista. (Tu plata no tiene recibo de «Lo que te queda» desde la v7.57; la hoja de «Por día» ya está nombrada arriba.)
+  - «Tu mes» suma una fila `−{G}` cuando `G > 0`, justo encima del total. Su nombre (3B, 29 oct) sale de lo que trae: con `O > 0` y `máx(0, Sg − M) = 0`, «Otros» (`bg_other`); con `O = 0` y `máx(0, Sg − M) > 0`, «Lo que te pasaste» (`bg_over_row`); con los dos mayores que 0, «Otros y lo que te pasaste» (`bg_more_row`). Va para que la cuenta cuadre a la vista. (Tu plata no tiene recibo de «Lo que te queda» desde la v7.57; la hoja de «Por día» ya está nombrada arriba.)
   - Con `free − G < 0`, la tarjeta dice «No alcanza por {G − free}» (`moneyCard`) y «Por día» no sale.
   - Lo que sigue mirando el plan (`free < 0`): el consejo `r_short_b`, «Qué podés mover ›» y el rótulo del total de «Tu mes».
   - Armá tu plan y el plan de pagos no cambian.
@@ -3741,6 +3742,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
 | `bg_now` | Hoy tenés {amount} de lo básico. | Right now your basics are {amount}. |
 | `bg_start` | Repartí lo básico en grupos | Split your basics into groups |
 | `bg_more_row` | Otros y lo que te pasaste | Other and what you went over |
+| `bg_over_row` (3B, 29 oct) | Lo que te pasaste | What you went over |
 | `bg_de` | de {amount} | of {amount} |
 | `bg_all_one` (con un solo gasto) | Ver el gasto | See the expense |
 | `g_casa`, `g_familia` | Casa · Familia y salud | Home · Family and health |
@@ -3748,7 +3750,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
 
 Ya existen y se usan igual: «Listo», «Guardar», `f_ess`, `pf_g_com`, `pf_g_pas` y `pf_g_gus`.
 
-La consulta del 29 oct propone otro título para que no choque con «Lo que te queda», por ejemplo «En qué se te va lo básico». Se le muestra a Wilmer con las fotos. Hasta su sí, queda `bg_title`.
+La consulta del 29 oct propone otro título para que no choque con «Lo que te queda», por ejemplo «En qué se te va lo básico». Se le muestra a Wilmer con las fotos. Hasta su sí, queda `bg_title`. **Decidido 29 oct 03:38:12Z: 1A, queda `bg_title`.**
 
 ### 6u.5b · Decisiones de quien construye [80-Q] (sin pregunta; Wilmer las puede cambiar)
 - **80-Q1.** El total de «Tu mes»: el rótulo mira el plan (`free`, B7) y el monto es `free − G`. Con `free ≥ 0` y `free − G < 0` dice «Lo que te queda −₡50,000», con el «−» pegado; la fila «Otros y lo que te pasaste» queda justo arriba y explica el número. Con `free < 0` dice «No alcanza por {G − free}».
@@ -3794,10 +3796,9 @@ La consulta del 29 oct propone otro título para que no choque con «Lo que te q
   - (29 oct) En «Color de {grupo}», los botones son `[data-action="bg-c"]` y el círculo de cada uno es `.bg-ci`. En «Cuánto va a cada grupo», los botones de color son `.bg-cbtn`.
 
 ### 6u.7 · Abierto y aparte
-- Los textos de 6u.5 y los del recorrido.
+- Los textos del recorrido del PRO (los de 6u.5 quedaron aprobados el 29 oct, 4Sí).
 - La quincena cuando un gasto grande cae entero en una mitad: hoy da un «no alcanza» falso (Revisión 3, caso `alquiler_el_30`). Va en una pregunta después, porque cambia N7.
 - El color de cada deuda en sus barritas: lleva su propio borrador.
-- La consulta del 29 oct nota que la barrita violeta llena de «te pasaste» se lee como «completo». D5 está decidido; se le muestra a Wilmer con las fotos.
 - No comprobado en iPhone. La hoja de colores no marca los que ya usa otro grupo. El dorado de noche y el rojo de «faltante» se parecen para daltónicos.
 
 ## 7. Proceso
