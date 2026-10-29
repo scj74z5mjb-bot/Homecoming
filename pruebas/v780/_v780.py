@@ -510,10 +510,12 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
         dif.verifica('tumes', mes['barras'] == 0, lambda: f"{e}Tu mes dibuja {mes['barras']} barras (salen con 1A)")
         dif.verifica('tumes', not mes['tline'] and not mes['gastaste'], f'{e}Tu mes dice «Gastaste…» (70-Q1: sale)')
         tot = mes['tot']
-        esp_tot = din(-q, cur) if m['free'] < 0 else sg(q, cur)
-        dif.verifica('tumes', tot is not None and tot['monto'] == esp_tot, lambda: f"{e}total de Tu mes {tot and tot['monto']!r} ≠ {esp_tot} (80-Q1)")
-        if m['free'] >= 0:
-            dif.verifica('tumes', tot and tot['nombre'] == T('mn_left_eb'), lambda: f"{e}rótulo del total {tot and tot['nombre']!r} con free {m['free']} (80-Q1)")
+        # 80-Q1 (v7.80.1, 4A, Wilmer 29 oct 08:14:42Z): con free − G ≥ 0 «Lo que te queda {free − G}»; con free − G < 0 «No alcanza por {G − free}»,
+        # también cuando free ≥ 0 (antes decía «Lo que te queda −₡x»). Nunca sale un monto con «−» en el total.
+        esp_tot = din(-q, cur) if q < 0 else din(q, cur)
+        esp_rot = 'mn_short' if q < 0 else 'mn_left_eb'
+        dif.verifica('tumes', tot is not None and tot['monto'] == esp_tot, lambda: f"{e}total de Tu mes {tot and tot['monto']!r} ≠ {esp_tot} (80-Q1, 4A)")
+        dif.verifica('tumes', tot and tot['nombre'] == T(esp_rot), lambda: f"{e}rótulo del total {tot and tot['nombre']!r} ≠ {T(esp_rot)!r} con free {m['free']} y free − G {q} (80-Q1, 4A)")
         # la fila #bgMore: solo con G > 0
         if m['G'] > 0:
             bm = mes['bgMore']

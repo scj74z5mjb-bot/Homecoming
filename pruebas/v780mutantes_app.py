@@ -2,8 +2,8 @@
 
 Arma copias de una app de la v7.80 (una carpeta app/) con UN cambio a propósito cada una, corre contra cada copia los casos de v780test.py que ese
 cambio tiene que romper y dice cuál falló y con qué mensaje. Un mutante «vivo» (ningún caso lo ve) es un hueco de la prueba.
-Los cambios son de la app de proto/v780-wip (b0a3b925); cada uno reemplaza un texto que aparece UNA vez en index.html (si no, el mutante se salta y
-lo dice: la app cambió y hay que ajustar el texto). Los mutantes q*, b3_*, d5_*, all_one y bg_de son de las decisiones 80-Q y de 2B y 3B (29 oct).
+Los cambios son de la app de proto/v780-wip (ba2b7033, la v7.80.1; los de las rondas anteriores se ajustaron a ese texto); cada uno reemplaza un texto que aparece UNA vez en index.html (si no, el mutante se salta y
+lo dice: la app cambió y hay que ajustar el texto). Los mutantes q*, b3_*, d5_*, a1_*, a3_* y bg_de son de las decisiones 80-Q y de 2B y 3B (29 oct).
 
 Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium
@@ -19,8 +19,6 @@ ELEGIDOS = sys.argv[2:]
 # nombre: (texto viejo, texto nuevo, casos que lo tienen que ver)
 M = {
     # ---- 80-Q1 · el total de «Tu mes»
-    'q1_rotulo_mira_free_menos_G': ("${t(free>=0?'mn_left_eb':'mn_short')}", "${t(LN>=0?'mn_left_eb':'mn_short')}", ['c03']),
-    'q1_monto_sin_signo': ("${free>=0?pfSigned(LN):money(-LN)}", "${money(Math.abs(LN))}", ['c03']),
     'queda_sin_G': ("function leftNow(){return freeCash()-bgState().G;}", "function leftNow(){return freeCash();}", ['c03']),
     # ---- 3B · el nombre de la fila #bgMore
     'b3_nombre_siempre_Otros_y_lo_que_te_pasaste': ("t(BS.O>.004&&BS.G-BS.O>.004?'bg_more_row':BS.O>.004?'bg_other':'bg_over_row')", "t('bg_more_row')", ['c03', 'c12']),
@@ -43,7 +41,6 @@ M = {
     # ---- 80-Q11 · «Quitar» vuelve a la hoja de donde se abrió
     'q11_quitar_cierra_todo': ("S.pro.g=S.pro.g.filter(z=>!(z&&z.id===id));save();closeSheet();render(true);", "S.pro.g=S.pro.g.filter(z=>!(z&&z.id===id));save();closeSheet(true);render(true);", ['c11']),
     # ---- bg_all_one
-    'all_one_siempre_Ver_los_n': ("L.length===1?t('bg_all_one'):t('bg_all',{n:L.length})", "t('bg_all',{n:L.length})", ['c11']),
     # ---- 80-Q9 · «Cuánto va a cada grupo»
     'q9_sin_placeholder': ('placeholder="${t(BG_NK[g.id])}" maxlength="30"', 'maxlength="30"', ['c11']),
     'q9_sin_foco_en_el_monto': ("{k:'bgsplit',f:()=>shBgSplit(true)},'input[id^=bgA_]');}", "{k:'bgsplit',f:()=>shBgSplit(true)});}", ['c11']),
@@ -54,10 +51,22 @@ M = {
                                 ".bg-ci{display:block;box-sizing:border-box;width:48px;height:48px;border-radius:50%;background:var(--c);border:0}.bg-c.on .bg-ci{border:3px solid var(--text)}", ['c11']),
     'q10_borde_de_2_px': (".bg-c.on .bg-ci{border-color:var(--text)}", ".bg-c.on .bg-ci{border-color:var(--text);border-width:2px}", ['c11']),
     'q10_borde_en_el_azul': (".bg-c.on .bg-ci{border-color:var(--text)}", ".bg-c.on .bg-ci{border-color:var(--cta)}", ['c11']),
+    # ---- 80-Q1 (4A, 29 oct 08:14:42Z) · el total de «Tu mes»: con free − G < 0 dice «No alcanza por {G − free}» también cuando free ≥ 0
+    'q1_4A_rotulo_mira_free_y_no_free_menos_G': ("<span class=\"name\">${t(LN>=0?'mn_left_eb':'mn_short')}</span>", "<span class=\"name\">${t(free>=0?'mn_left_eb':'mn_short')}</span>", ['c03']),
+    'q1_4A_monto_vuelve_al_menos_con_free_positivo': ("<span class=\"amt\">${LN>=0?pfSigned(LN):money(-LN)}</span><span class=\"chev\"", "<span class=\"amt\">${free>=0?pfSigned(LN):money(-LN)}</span><span class=\"chev\"", ['c03']),
+    'q1_4A_rotulo_nunca_dice_No_alcanza': ("<span class=\"name\">${t(LN>=0?'mn_left_eb':'mn_short')}</span>", "<span class=\"name\">${t('mn_left_eb')}</span>", ['c03']),
+    # ---- 1A (29 oct 08:14:42Z) · «Ver los {n} gastos ›» solo con más de 2 gastos (6u.4 2)
+    'a1_ver_los_siempre_que_hay_gastos': ("${L.length>2?`<div class=\"doors\">", "${L.length>0?`<div class=\"doors\">", ['c11']),
+    'a1_ver_los_con_2_o_mas': ("${L.length>2?`<div class=\"doors\">", "${L.length>1?`<div class=\"doors\">", ['c11']),
+    'a1_ver_los_solo_con_4_o_mas': ("${L.length>2?`<div class=\"doors\">", "${L.length>3?`<div class=\"doors\">", ['c11']),
+    # ---- 3A (29 oct 08:14:42Z; 80-Q9) · el nombre del grupo con el borde y el fondo de los otros campos
+    'a3_nombre_sin_borde': (".bg-name{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:600 1rem/1.4 var(--ui);color:var(--text)}", ".bg-name{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:600 1rem/1.4 var(--ui);color:var(--text);border:0}", ['c11']),
+    'a3_nombre_sin_fondo': (".bg-name{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:600 1rem/1.4 var(--ui);color:var(--text)}", ".bg-name{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:600 1rem/1.4 var(--ui);color:var(--text);background:transparent}", ['c11']),
+    'a3_nombre_con_otro_color_de_borde': (".bg-name{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:600 1rem/1.4 var(--ui);color:var(--text)}", ".bg-name{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;font:600 1rem/1.4 var(--ui);color:var(--text);border-color:var(--red)}", ['c11']),
     # ---- 80-Q3 · «<» y «>» en los nombres
-    'q3_al_teclear_si_entran': ("g.n=el.value.replace(/[<>]/g,'').slice(0,30)", "g.n=el.value.slice(0,30)", ['c11']),
-    'q3_archivo_descarta_los_grupos': ("const n=typeof g.n==='string'&&!/[<>]/.test(g.n)?g.n.trim().slice(0,30):'';", "if(typeof g.n==='string'&&/[<>]/.test(g.n))return null;const n=typeof g.n==='string'?g.n.trim().slice(0,30):'';", ['c07']),
-    'q3_archivo_deja_el_nombre': ("const n=typeof g.n==='string'&&!/[<>]/.test(g.n)?g.n.trim().slice(0,30):'';", "const n=typeof g.n==='string'?g.n.trim().slice(0,30):'';", ['c07']),
+    'q3_al_teclear_si_entran': ("g.n=c.slice(0,30);}else g.v=el.value;", "g.n=v.slice(0,30);}else g.v=el.value;", ['c11']),
+    'q3_archivo_descarta_los_grupos': ("const n=typeof g.n==='string'&&!/[<>]/.test(g.n)?cleanName(g.n).slice(0,30):'';", "if(typeof g.n==='string'&&/[<>]/.test(g.n))return null;const n=typeof g.n==='string'?cleanName(g.n).slice(0,30):'';", ['c07']),
+    'q3_archivo_deja_el_nombre': ("const n=typeof g.n==='string'&&!/[<>]/.test(g.n)?cleanName(g.n).slice(0,30):'';", "const n=typeof g.n==='string'?cleanName(g.n).slice(0,30):'';", ['c07']),
     # ---- 80-Q4 · montos en 0 guardados
     'q4_ceros_guardados_se_descartan': ("return sum>0||zero?BG_IDS", "return sum>0?BG_IDS", ['c07']),
     'q4_archivo_con_suma_cero_entra': ("return sum>0||zero?BG_IDS", "return BG_IDS", ['c07']),
