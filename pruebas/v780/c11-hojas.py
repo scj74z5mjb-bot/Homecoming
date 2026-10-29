@@ -2,7 +2,7 @@
 Las hojas no tienen ids en 6u.6: se reconocen por sus textos de 6u.5 (que la prueba lee del diccionario de la app) y se tocan por lo que dicen.
 
   grupo        la hoja de un grupo: nombre, «Te quedan {r} de {a}», «¿Cuánto gastaste?», «Anotar en {grupo}», «Lo último» (los 2 más recientes del período) y
-               «Ver los {n} gastos ›»; sin gastos no hay «Lo último» ni «Ver los»; un grupo pasado dice su −{x}
+               «Ver los {n} gastos ›» solo con más de 2 gastos (1A, 29 oct: con 1 o 2 no sale); sin gastos no hay «Lo último» ni «Ver los»; un grupo pasado dice su −{x}
   anotar       «Anotar lleva 2 toques y el monto»: el gasto entra en ese grupo con la fecha de hoy, sale «Anotado: {monto}», la pantalla cuadra con el modelo;
                con el campo vacío, en 0 o con letras no se anota nada
   lista        2b: título con el nombre y el total del período, solo los gastos del período de ese grupo, del más nuevo al más viejo, con la fecha en palabras,
@@ -32,6 +32,11 @@ def estado_flujo():
     g += [gasto('co1', '2026-10-26', 40000, 'comida', ''), gasto('fa1', '2026-10-25', 8000, 'familia', ''), gasto('fa2', '2026-10-27', 9000, 'familia', ''),
           gasto('gu1', '2026-10-26', 120000, 'gustos', 'CINE'), gasto('ot1', '2026-10-27', 15000, OTROS, 'CAFE'), gasto('ot2', '2026-10-25', 5000, OTROS, '')]
     return est_base(grp=grp_de(MAQUETA_A, nombres={'casa': 'Mi casa'}), gastos=g)
+
+
+def _ver_gastos(h):
+    """Los botones de la hoja de un grupo que llevan a la lista de gastos: «Ver los {n} gastos ›» (o el viejo «Ver el gasto ›»)."""
+    return [b['texto'] for b in h.get('botones', []) if '›' in b['texto'] and ('Ver los' in b['texto'] or 'Ver el gasto' in b['texto'])]
 
 
 LLEGO = """()=>{const sh=document.getElementById('sheet');const c=document.getElementById('bgCard');const r=c?c.getBoundingClientRect():null;
@@ -116,25 +121,36 @@ async def caso(nueva):
     R['ok_grupo_sin_gastos_sin_ver_los'] = not any(hay(T('bg_all', n=0), b) or hay(T('bg_all', n='').replace('  ', ' '), b) for b in btn) and not hay('Ver los', h.get('texto', ''))
     R['ok_grupo_sin_gastos_igual_se_puede_anotar'] = any(hay(T('bg_log', group='Pasajes o gasolina'), b) for b in btn)
     await cerrar_todo(pg)
-    # un gasto: «Lo último» con una fila (el spec no dice si sale «Ver los 1 gastos»)
+    # un gasto: «Lo último» con una fila. 6u.4 2 (1A, 29 oct 08:14:42Z): «solo con más de 2 gastos, "Ver los {n} gastos ›"; con 1 o 2 ya están todos
+    # en "Lo último"». `bg_all_one` salió del diccionario (6u.1, última línea de «Decidido»): con 1 gasto no sale ningún «Ver…gastos ›»
     await tocar_caja(pg, 'comida')
     h, montos = await filas_con_monto(pg)
     R['ok_grupo_un_gasto_una_fila'] = montos == [40000]
-    # 6u.5: `bg_all_one` «Ver el gasto» (con un solo gasto); antes el spec no decía qué salía con uno
-    R['ok_grupo_un_gasto_dice_Ver_el_gasto'] = any(hay(T('bg_all_one'), b['texto']) and '›' in b['texto'] for b in h.get('botones', []))
-    R['ok_grupo_un_gasto_no_dice_Ver_los_1_gastos'] = not any(hay(T('bg_all', n=1), b['texto']) for b in h.get('botones', []))
-    if await tocar(pg, T('bg_all_one'), exacto=False):
-        hl1 = await hoja(pg)
-        R['ok_grupo_un_gasto_Ver_el_gasto_abre_la_lista_con_una_fila'] = bool(hl1.get('abierta')) and len(hl1.get('filas', [])) == 1 and '₡40,000' in hl1.get('texto', '')
-    else:
-        R['ok_grupo_un_gasto_Ver_el_gasto_abre_la_lista_con_una_fila'] = False
+    R['ok_1A_grupo_un_gasto_no_trae_Ver_gastos'] = not _ver_gastos(h)
+    R['ok_1A_grupo_un_gasto_no_dice_Ver_los_1_gastos'] = not any(hay(T('bg_all', n=1), b['texto']) for b in h.get('botones', []))
     await cerrar_todo(pg)
-    # dos gastos
+    # dos gastos (misma regla: 6u.4 2, «con 1 o 2 ya están todos en "Lo último"»)
     await tocar_caja(pg, 'familia')
     h, montos = await filas_con_monto(pg)
     R['ok_grupo_dos_gastos_orden'] = montos == [9000, 8000]
-    R['ok_grupo_dos_gastos_dice_Ver_los_2_gastos'] = any(hay(T('bg_all', n=2), b['texto']) and '›' in b['texto'] for b in h.get('botones', []))
+    R['ok_1A_grupo_dos_gastos_no_trae_Ver_gastos'] = not _ver_gastos(h)
+    R['ok_1A_grupo_dos_gastos_no_dice_Ver_los_2_gastos'] = not any(hay(T('bg_all', n=2), b['texto']) for b in h.get('botones', []))
     await cerrar_todo(pg)
+    # tres gastos: el borde de «más de 2» (6u.4 2); el botón sale y lleva a la lista (2b) con las tres filas
+    e3 = estado_flujo(); e3['pro']['g'] = [x for x in e3['pro']['g'] if x['id'] != 'xc0']
+    n_casa3 = len([x for x in e3['pro']['g'] if x['k'] == 'casa' and x['d'] >= '2026-10-24'])
+    await aplicar_estado(pg, e3, RELOJ)
+    await tocar_caja(pg, 'casa')
+    h, montos = await filas_con_monto(pg)
+    R['ok_1A_borde_casa_con_3_gastos_en_el_periodo'] = n_casa3 == 3
+    R['ok_1A_grupo_tres_gastos_dice_Ver_los_3_gastos'] = any(hay(T('bg_all', n=3), b['texto']) and '›' in b['texto'] for b in h.get('botones', []))
+    if await tocar(pg, T('bg_all', n=3), exacto=False):
+        hl3 = await hoja(pg)
+        R['ok_1A_grupo_tres_gastos_Ver_los_3_abre_la_lista_con_tres_filas'] = bool(hl3.get('abierta')) and len(hl3.get('filas', [])) == 3
+    else:
+        R['ok_1A_grupo_tres_gastos_Ver_los_3_abre_la_lista_con_tres_filas'] = False
+    await cerrar_todo(pg)
+    await aplicar_estado(pg, estado_flujo(), RELOJ)
     # pasado
     await tocar_caja(pg, 'gustos')
     h = await hoja(pg)
@@ -353,6 +369,19 @@ async def caso(nueva):
     R['ok_repartir_80Q9_sin_nombre_el_campo_queda_vacio_con_el_de_fabrica_de_placeholder'] = len(cn) == 5 and all(c['valor'] == '' and c['ph'] == f for c, f in zip(cn[1:], fab[1:]))
     if len(cn) != 5:
         R['info_repartir_80Q9_campos'] = [{'valor': c['valor'], 'ph': c['ph']} for c in cn]
+    # 80-Q9 (3A, 29 oct 08:14:42Z): el nombre de cada grupo «con el borde y el fondo de los otros campos para que se note que se toca».
+    # Los otros campos son los de monto (`data-amt`) de la misma hoja: el nombre tiene el mismo grosor, estilo y color de borde, y el mismo fondo
+    estilo = await pg.evaluate("""()=>{const f=e=>{const q=getComputedStyle(e),r=e.getBoundingClientRect();return {w:q.borderTopWidth,s:q.borderTopStyle,c:q.borderTopColor,bg:q.backgroundColor,bgi:q.backgroundImage,sh:q.boxShadow,vis:r.width>0&&r.height>0}};
+      const ins=[...document.querySelectorAll('#sheet input,#sheet textarea')].filter(e=>e.type!=='hidden');
+      const nom=ins.filter(e=>!e.hasAttribute('data-amt')).map(f),mon=ins.filter(e=>e.hasAttribute('data-amt')).map(f);return {nom,mon}}""")
+    nom_s, mon_s = estilo['nom'], estilo['mon']
+    con_borde = lambda x: x['s'] not in ('none', 'hidden') and float(x['w'][:-2] or 0) > 0   # noqa: E731
+    R['ok_repartir_80Q9_3A_los_cinco_nombres_tienen_borde'] = len(nom_s) == 5 and all(con_borde(x) for x in nom_s)
+    R['ok_repartir_80Q9_3A_borde_y_fondo_iguales_a_los_del_campo_de_monto'] = len(nom_s) == 5 and bool(mon_s) and all(
+        x['w'] == mon_s[0]['w'] and x['s'] == mon_s[0]['s'] and x['c'] == mon_s[0]['c'] and x['bg'] == mon_s[0]['bg'] for x in nom_s)
+    R['ok_repartir_80Q9_3A_el_fondo_del_nombre_no_es_transparente'] = len(nom_s) == 5 and all(x['bg'] not in ('rgba(0, 0, 0, 0)', 'transparent') for x in nom_s)
+    if not R['ok_repartir_80Q9_3A_borde_y_fondo_iguales_a_los_del_campo_de_monto']:
+        R['info_repartir_80Q9_3A_nombre_y_monto'] = {'nombre': nom_s[:1], 'monto': mon_s[:1]}
     R['ok_repartir_titulo_y_frase'] = hay(T('bg_split_t'), h.get('titulo', '')) and hay(T('bg_split_b'), h.get('texto', ''))
     valores = [a_num('₡' + c['valor']) if c['valor'] else None for c in h.get('campos', []) if c['amt']]
     R['ok_repartir_cinco_campos_con_lo_guardado'] = valores == [300000, 250000, 100000, 60000, 90000]
