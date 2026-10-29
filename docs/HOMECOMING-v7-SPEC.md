@@ -3741,12 +3741,23 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
 | `bg_now` | Hoy tenés {amount} de lo básico. | Right now your basics are {amount}. |
 | `bg_start` | Repartí lo básico en grupos | Split your basics into groups |
 | `bg_more_row` | Otros y lo que te pasaste | Other and what you went over |
+| `bg_de` | de {amount} | of {amount} |
+| `bg_all_one` (con un solo gasto) | Ver el gasto | See the expense |
 | `g_casa`, `g_familia` | Casa · Familia y salud | Home · Family and health |
 | `c_dorado` … `c_violeta` | Dorado · Verde · Celeste · Rosado · Violeta | Gold · Green · Sky blue · Pink · Violet |
 
 Ya existen y se usan igual: «Listo», «Guardar», `f_ess`, `pf_g_com`, `pf_g_pas` y `pf_g_gus`.
 
 La consulta del 29 oct propone otro título para que no choque con «Lo que te queda», por ejemplo «En qué se te va lo básico». Se le muestra a Wilmer con las fotos. Hasta su sí, queda `bg_title`.
+
+### 6u.5b · Decisiones de quien construye [80-Q] (sin pregunta; Wilmer las puede cambiar)
+- **80-Q1.** El total de «Tu mes»: el rótulo mira el plan (`free`, B7) y el monto es `free − G`. Con `free ≥ 0` y `free − G < 0` dice «Lo que te queda −₡50,000», con el «−» pegado; la fila «Otros y lo que te pasaste» queda justo arriba y explica el número. Con `free < 0` dice «No alcanza por {G − free}».
+- **80-Q2.** La hoja de un grupo con `r < 0` no usa «Te quedan −₡8,900 de…»: dice «−₡8,900 te pasaste de ₡50,000» (`bg_over_of`), como la tarjeta.
+- **80-Q3.** Un nombre de grupo con `<` o `>` (de un archivo o escrito) queda vacío, o sea el de fábrica. No descarta los grupos enteros. Al escribir, esos dos signos no entran.
+- **80-Q4.** Lo guardado en el teléfono con todos los montos en 0 (por ejemplo, después de cargar un ejemplo, B1c) conserva nombres y colores. De un archivo, `Σ a = 0` se descarta (B1).
+- **80-Q5.** Con el PRO prendido y lo básico anotado, toda puerta «Lo básico» (`ess`) lleva a la tarjeta, también la fila de «Tu mes». Lo básico se cambia en «Cambiar montos y colores» o en Ajustes (eso deja la tarjeta en B0).
+- **80-Q6.** Sin grupos (B0), la tarjeta trae su título y la puerta «Repartí lo básico en grupos ›», y debajo va «Pegar lo del banco». Lo pegado se guarda y no resta nada hasta que haya grupos (B1d).
+- **80-Q7.** El recorrido del PRO (6u.4, pantalla 7) no se construye en esta versión: sus textos van en una tanda aparte.
 
 ### 6u.6 · Cómo se prueba (la prueba la escribe otro, desde este texto y sin ver el código)
 - **Un modelo en Python** escrito desde 6u.2. Recorre día por día de un pago al siguiente, con pago el 15, el 24 y el 30. Compara `X`, `r_i`, `G`, las barras, «Lo que te queda» y «Por día» en 500 estados al azar y en estos casos fijos:
