@@ -1,5 +1,8 @@
 """t70-r02 · spec 6q.2 R2 (T2 A, T3 A, P4 A) y N1: el monto y el comercio de un aviso pegado, y el grupo que viene marcado.
 
+Al día con 6u (v7.80): el monto y el comercio no cambian; el grupo que viene marcado (proLastK) ahora es uno de los 6 k (B3) y, sin un gasto anterior del
+mismo comercio, «Otros» (6u.3: la pista pf_a_hint dice «Si no elegís grupo, va a «Otros»» y B3 pasa '' a 'otros'). Lo único que cambia es `ok_ultimo`.
+
 Casos fijos: las 18 filas de pro-reglas (l. 432–449) y los de C1 del borrador («₡6,50» → 7, «₡ 6 450» con espacio duro, «colones 3 200»,
 «Pagó en colones.», «₡1,000,000,000,000» justo, «₡999,999,999,999», un texto de 5,000 caracteres), cada uno con su número escrito a mano;
 el comercio de cuatro avisos; proLastK (el grupo del último gasto del mismo comercio). Y 400 avisos al azar (semilla 7702) contra pro_ref.monto
@@ -57,8 +60,8 @@ def aviso(rng):
     return rng.choice(PIEZAS_ANTES) + cuerpo + fin
 
 
-LAST = r"""()=>{S=Object.assign(sample(),{});S.pro={on:true,g:[],q:{on:false,a:0}};proAdd(1000,'com','SODA','pegado');proAdd(1000,'gus','SODA','pegado');
-  proAdd(1000,'pas','BUS','pegado');proAdd(1000,'','BUS','pegado');return [proLastK('SODA'),proLastK('BUS'),proLastK('OTRO'),proLastK('')];}"""
+LAST = r"""()=>{S=Object.assign(sample(),{});S.pro={on:true,g:[],q:{on:false,a:0}};proAdd(1000,'comida','SODA','pegado');proAdd(1000,'gustos','SODA','pegado');
+  proAdd(1000,'pasajes','BUS','pegado');proAdd(1000,'otros','BUS','pegado');return [proLastK('SODA'),proLastK('BUS'),proLastK('OTRO'),proLastK('')];}"""
 
 
 async def caso(nueva):
@@ -74,7 +77,7 @@ async def caso(nueva):
         R['info_comercio'] = [{'texto': t, 'app': g, 'espera': e, 'modelo': M.comercio(t)} for (t, e), g in zip(COM, gc) if g != e or M.comercio(t) != e]
         R['ok_comercio'] = not R['info_comercio']
         R['info_ultimo'] = await pg.evaluate(LAST)
-        R['ok_ultimo'] = R['info_ultimo'] == ['gus', '', '', '']
+        R['ok_ultimo'] = R['info_ultimo'] == ['gustos', 'otros', 'otros', 'otros']   # el último de SODA; el último de BUS fue «Otros»; sin comercio igual o sin uno anterior: «Otros»
         rng = random.Random(int(os.environ.get('SEMILLA') or 7702))
         avisos = [aviso(rng) for _ in range(int(os.environ.get('AVISOS') or 400))]
         ga = await pg.evaluate("(L)=>L.map(t=>[proParse(t),proMerchant(t)])", avisos)
