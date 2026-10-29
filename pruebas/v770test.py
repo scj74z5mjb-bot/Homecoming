@@ -5,7 +5,8 @@ construye (regla 12: se dice en _v770.py); los números salen del modelo o de lo
   t70-r01   R1, R14 (archivos), R16: qué gasto cuenta, g de k, cleanPro, proAdd, 300 al azar (7701)     falla con la v7.66: no hay proList
   t70-r02   R2, N1: el monto y el comercio de un aviso, proLastK, 400 avisos al azar (7702)         falla con la v7.66: no hay proParse
   t70-r05   R3, R4, R5: lo gastado (B, Q, G) del período, casos fijos + N al azar (semilla 7705)          falla con la v7.66: no hay proSpent
-  t70-r07   R7, N2: la cajita «Por semana» (semana, hasta el día, no alcanza), fijos + azar (7707)        falla con la v7.66: no hay proBox
+  t70-r07   RETIRADA por spec 6u.3 (la cajita «Por semana», N2 y N3, sale; vuelve «Por día», 6o.1): la reemplaza pruebas/v780test.py c03 y c13 («Por día» con free − G, B7)
+            (el archivo t70-r07.py se queda como estaba, ya no se corre)
   t70-r08   R8, N4: «Esta semana» (W y n, del lunes a hoy, sin cortar), fijos + azar (7708)              falla con la v7.66: no hay proWeek
   t70-r09   R9, N5: las barras de «Tu mes» y la línea del total, fijos + azar (7709)                   falla con la v7.66: no hay proBars
   t70-r10   R10, N6: la quincena del plan, S1–S5 por la hoja de pago, M29, fijos + azar (7710)           falla con la v7.66: no hay proQuin
@@ -39,7 +40,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v770'))
 from _v770 import correr_casos  # noqa: E402
 
-NOMBRES = ['t70-r01', 't70-r02', 't70-r05', 't70-r07', 't70-r08', 't70-r09', 't70-r10', 't70-r10b', 't70-r12', 't70-r14', 't70-p6', 't70-p8', 't70-c01', 't70-c02', 't70-c03', 't70-c04', 't70-c05', 't70-c06', 't70-t01', 't70-q1']
+NOMBRES = ['t70-r01', 't70-r02', 't70-r05', 't70-r08', 't70-r09', 't70-r10', 't70-r10b', 't70-r12', 't70-r14', 't70-p6', 't70-p8', 't70-c01', 't70-c02', 't70-c03', 't70-c04', 't70-c05', 't70-c06', 't70-t01', 't70-q1']
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES if os.path.exists(os.path.join(AQUI, 'v770', n + '.py'))]
 
 if __name__ == '__main__':
