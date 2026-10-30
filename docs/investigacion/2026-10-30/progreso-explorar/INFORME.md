@@ -79,7 +79,7 @@ Revisión independiente (agente general, esfuerzo high) 30 oct ~03:46Z: «se pue
 ## 9. Elegida: A3b con cuenta regresiva (Wil 30 oct 04:10:27Z)
 Palabras de Wil: «A3b con cuenta regresiva y ya respondí el resto revisa bien». Guardado en la página a esa hora: p4 = C (vuelta a guardar 04:10:12Z) y p6 = A3b. p1, p2, p3 y p5 no aparecen en la base.
 Maqueta `maqv4.py` (función A3bc): lista pendiente numerada en el orden del plan; la próxima resaltada con su color; debajo del nombre, «en N meses · mes»; abajo «Tachadas» con pastillas tachadas y ✓; contador «Ya se fueron X de N»; sin sello. Fotos: `/mnt/project-files/diseno/progreso-30oct/fotos/elegida/`.
-Revisión independiente (agente general, otro modelo, esfuerzo high), 30 oct ~04:20Z: «se puede entregar». Notas para construir: mes y año sin corte a 320 px; «Ya se fue 1 de 3» en singular; con avalancha la cuenta regresiva puede no subir fila a fila (el orden del plan no es el de fechas); pastilla tachada de día 4,46:1, apenas bajo 4,5.
+Revisión independiente (agente general, otro modelo, esfuerzo high), 30 oct ~04:13Z: «se puede entregar». Notas para construir: mes y año sin corte a 320 px; «Ya se fue 1 de 3» en singular; con avalancha la cuenta regresiva puede no subir fila a fila (el orden del plan no es el de fechas); pastilla tachada de día 4,46:1, apenas bajo 4,5.
 
 ## Fuentes
 - Kettle, Trudel, Blanchard y Häubl (2016), JCR 43(3): https://ideas.repec.org/a/oup/jconrs/v43y2016i3p460-477..html
