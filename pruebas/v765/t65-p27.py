@@ -116,7 +116,7 @@ async def caso(nueva):
             grande, linea = modelo(e, lang)
             R[f'info_{k}_modelo'] = [grande, linea]
             ctx, pg, errs = await nueva(390, 844, est=e)
-            await a_pestana(pg, 'savings')
+            await a_pestana(pg, 'progress')  # v7.82 · spec 6w.7: «Siguiente paso» pasó a Progreso
             d = await pg.evaluate(js(LEER_JS), linea)
             R[f'info_{k}'] = d
             R[f'ok_control_{k}_cajita'] = d is not None
@@ -141,7 +141,7 @@ async def caso(nueva):
             for W, H in ((320, 568), (375, 667), (390, 844), (440, 956)):
                 k = f'{lang}_{nombre}_{W}'
                 ctx, pg, errs = await nueva(W, H, est=e)
-                await a_pestana(pg, 'savings')
+                await a_pestana(pg, 'progress')  # v7.82 · spec 6w.7: «Siguiente paso» pasó a Progreso
                 d = await pg.evaluate(js(LEER_JS), linea)
                 R[f'info_{k}'] = d; vistos[W] = d and d['renglones']
                 if d:
@@ -152,7 +152,7 @@ async def caso(nueva):
             for W0, W1 in ((320, 440), (440, 320)):
                 k = f'{lang}_{nombre}_{W0}_a_{W1}'
                 ctx, pg, errs = await nueva(W0, 568 if W0 == 320 else 956, est=e)
-                await a_pestana(pg, 'savings')
+                await a_pestana(pg, 'progress')  # v7.82 · spec 6w.7: «Siguiente paso» pasó a Progreso
                 await pg.set_viewport_size({'width': W1, 'height': 568 if W1 == 320 else 956}); await esperar(pg, 500)
                 d = await pg.evaluate(js(LEER_JS), linea)
                 R[f'info_{k}'] = d

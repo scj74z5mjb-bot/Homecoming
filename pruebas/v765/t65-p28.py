@@ -1,4 +1,4 @@
-"""t65-p28 · spec 6n.6 a–f (P28; L32 12b y 13b; W13 «a»; 8f 14 A; maqueta O) [Revisión R3 y R4], con 65-Q21 y 65-Q22 (v7.65.1): lo que falta,
+"""t65-p28 · (v7.82, spec 6w.8: la tira salió por la fila «Tus logros», P054; b, c y e ya no aplican y se comprueba que no hay tira) · spec 6n.6 a–f (P28; L32 12b y 13b; W13 «a»; 8f 14 A; maqueta O) [Revisión R3 y R4], con 65-Q21 y 65-Q22 (v7.65.1): lo que falta,
 en Progreso.
 
   - a. El tarrito dice «Faltan {n} h para {name}.» y, con 1, «Falta 1 h para {name}.» ({n}: la meta que sigue − las horas en casa); ya no dice
@@ -128,7 +128,9 @@ async def caso(nueva):
                 await a_pestana(pg, 'progress')
                 d = await pg.evaluate(js(LEER_JS))
                 R[f'info_{k}'] = d
-                R[f'ok_control_{k}_tarrito_y_tira'] = d['jar'] is not None and bool(d['figs'])
+                # v7.82 · spec 6w.8 (P054, Wilmer 30 oct 04:22:28Z): la tira se cambió por la fila «Tus logros»; b, c y e eran de la tira y salen.
+                R[f'ok_control_{k}_tarrito'] = d['jar'] is not None
+                R[f'ok_{k}_sin_tira_con_fila_tus_logros'] = not d['figs'] and await pg.evaluate("()=>!!document.querySelector('#view #stkCard [data-action=album]')&&!document.getElementById('stkTira')")
                 if d['jar'] is not None:
                     if sig:
                         nm = await t(pg, f'ms_{sig}')
@@ -156,7 +158,7 @@ async def caso(nueva):
                 R[f'ok_{k}_sin_desborde'] = d['desborda'] is False
                 if nombre == 'base' and W == 390:
                     # d: el mismo monto que «Siguiente paso» en Tu plata (el paso de un mes)
-                    await a_pestana(pg, 'savings')
+                    await a_pestana(pg, 'progress')  # v7.82 · spec 6w.7: «Siguiente paso» pasó a Progreso
                     sub = await pg.evaluate("()=>{const s=document.querySelector('#savNext .sub');return s?s.textContent.replace(/[\\u00a0\\u202f]/g,' '):null}")
                     R[f'info_{k}_siguiente_paso'] = sub
                     R[f'ok_{k}_ahorro_igual_que_siguiente_paso'] = bool(sub) and money(250000) in sub and esp['fund1'] == X['amt'].replace('{amount}', money(250000))
@@ -175,7 +177,7 @@ async def caso(nueva):
     d = await pg.evaluate(js(LEER_JS))
     R['info_tres_basicos_tira'] = [f for f in (d['figs'] or []) if f['id'] in ('fund1', 'fund2', 'fund3')]
     R['info_tres_basicos_app'] = await pg.evaluate("({fundMonths:typeof fundMonths==='function'?fundMonths():null,cociente:S.fund.balance/S.essentials,tres:3*S.essentials})")
-    R['ok_control_tres_basicos_tira'] = len(R['info_tres_basicos_tira']) == 3
+    R['info_tres_basicos_sin_tira'] = not d['figs']  # v7.82 · 6w.8: sin tira; queda como información
     R['errores_tres_basicos'] = errs; await ctx.close()
     # en inglés «to go» no se parte (revisión de la v7.65.1: a 320 la tira dejaba «go» solo en otro renglón); con c3bd8db falla
     ctx, pg, errs = await nueva(320, 568, est=dict(est('base'), lang='en'))
