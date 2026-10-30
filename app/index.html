@@ -1900,10 +1900,10 @@ const YR_GRACIA=2;
 const MARCA_MUEVE_PLAN=true;
 const DEUDA_EN_CERO=1; /* v7.70.3 · spec 6t.7 punto 6 · una deuda con saldo menor que esto y pagos de este mes está terminada (como liveName, 8e.7). DECIDIDO «Sí, menos de ₡1» (Wilmer, tarjeta, 28 oct 17:18:31Z); lo de antes era 0.0051 (= saldo ≤ ₡0,005) */
 /* v7.82.1 · spec 6y.2 (K002 A) · ceroOf: los céntimos que un pago dejó en 0 (solo un número entre 0 y DEUDA_EN_CERO; cualquier otra cosa cuenta 0).
-   ceroFix: al abrir, una deuda con saldo mayor que 0 y menor que DEUDA_EN_CERO y con algún pago normal queda en 0, y su último pago guarda esos céntimos (si ya tiene, no se toca). Devuelve si cambió algo */
+   ceroFix: al abrir, una deuda con saldo mayor que 0 y menor que DEUDA_EN_CERO y con algún pago (normal o extra) queda en 0, y su último pago guarda esos céntimos (si ya tiene, no se toca). Devuelve si cambió algo */
 function ceroOf(p){const z=p&&p.cero;return typeof z==='number'&&z>0&&z<DEUDA_EN_CERO?z:0;}
 function ceroFix(o){let ch=false;if(!o||!Array.isArray(o.debts)||!Array.isArray(o.payments))return false;o.debts.forEach(d=>{if(!d||typeof d.balance!=='number'||!(d.balance>0&&d.balance<DEUDA_EN_CERO))return;
-  const L=o.payments.filter(p=>p&&p.debt===d.id&&!p.extra);if(!L.length)return;const last=L[L.length-1];if(last.cero!==undefined)return;last.cero=cents(d.balance);d.balance=0;ch=true;});return ch;}
+  const L=o.payments.filter(p=>p&&p.debt===d.id);if(!L.length)return;const last=L[L.length-1];if(last.cero!==undefined)return;const z=cents(d.balance);if(z>0)last.cero=z;d.balance=0;ch=true; /* F1 de la Revisión (30 oct): con pagos «extra» también; si los céntimos redondean a 0, sin cero (cero: 0 lo rechaza el respaldo) */});return ch;}
 function yrK(m,M){return (m-M+12)%12;}
 function yrCubre(y){if(typeof y.paid!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(y.paid))return null;const fy=+y.paid.slice(0,4),fm=+y.paid.slice(5,7),k=yrK(fm,y.month),ciclo=fy+(fm>y.month?1:0);return ciclo-(k>=1&&k<=YR_GRACIA&&y.next!==1?1:0);}
 function yrInGraceToday(y){const k=yrK(today().getMonth()+1,y.month);return k>=1&&k<=YR_GRACIA;}
@@ -2358,7 +2358,7 @@ function moneyTop(){const e=S.essentials,free=freeCash(),LN=e>0?leftNow():0,pd=p
   /* spec 6l R · la lista se llama «Tu mes» (R1 a), sin bajada, y es la cuenta del mes: empieza con «Te llega al mes» (R3: abre la hoja del ingreso) y termina con el total
      «Lo que te queda» / «No alcanza por» en texto plano, con una raya más gruesa arriba, que no se toca (R8: reemplaza «Lo que te queda: unos {week} por semana.»).
      Cada monto sale de monthParts(): «Te llega al mes» menos las filas es el total, el número de arriba, Hoy y el recibo. Sin lo básico no hay total (no hay cuenta).
-     «Tus deudas» sale solo si la parte de deudas es mayor que 0 (R6 a): sin deudas con saldo dice lo que pagaste desde el último día de pago, con ✓ solo si llega al pago al mes */
+     «Tus deudas» sale solo si la parte de deudas es mayor que 0 (R6 a): sin deudas con saldo dice lo que pagaste desde el último día de pago, con ✓ (desde la v7.82.1, spec 6y.1, siempre; antes solo si llegaba al pago al mes) */
   const p=monthParts(),live=p.live,mp=live?monthPayments():[],debtsDone=live?mp.length>0&&mp.every(x=>x.paid)&&mp.reduce((a,x)=>a+(x.paidTotal||0),0)>=p.debt-.5:true; /* v7.70.2 · 6t.5 punto 1 · con D' (p.debt) · v7.82.1 · spec 6y.1 · sin deudas con saldo ya no queda nada por pagar: el ✓ sale siempre que la fila se vea */
   const fm0=p.fund,since=localISO(pd.last),fundDone=(ap=>fm0>0?ap>=fm0-.5:ap>0)(fundLog().filter(x=>x.amount>0&&x.date>=since).reduce((a,x)=>a+x.amount,0)),ym=p.yr,fm=p.fund;
   /* v7.70.2 · spec 6t.1 y 6t.5 punto 1 · deudas a medias: «Pagado ✓ −p» y «Por pagar −(D' − p)», p = mín(lo pagado este mes, D') redondeado (≥ 1, F3) */
