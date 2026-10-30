@@ -3911,11 +3911,11 @@ No hay frases nuevas. «‹ Atrás» usa la clave `ob_back`, que ya existe en es
 - Estilo: centrado, `font-size:.75rem`, color `--muted` sin opacidad.
 - Prueba: con los colores de fábrica, la hoja de Casa muestra 4 marcas y ninguna en Dorado; con dos grupos en verde, la marca nombra a los dos; nada se sale a 320. Falla con la v7.81.
 
-### 6x.3 · El aviso de débito del BN · PASA A DESPUÉS DE LA BETA
-- **Decidido (Wilmer, 30 oct 04:40:18Z):** «no trabajemos en esto, solo dejemos funcionalidad básica y después del beta lo trabajamos para ganar el tiempo». La v7.81.1 no lleva nada de esto; «Pegar lo del banco» sigue con R2 tal cual. La tarjeta A/B/C se retiró. Lo de abajo queda como nota para después de la beta, junto con la prueba con avisos reales.
+### 6x.3 · El aviso de débito del BN (A: monto y comercio; entra en la v7.81.1)
+- **Decidido:** Wilmer eligió «A · Monto y comercio» (tarjeta, 05:00:18Z) y después «Ahora, en la v7.81.1» (tarjeta, 05:03:55Z). Eso reemplaza lo que dijo a las 04:40:18Z («después del beta»). Lo grande (avisos reales de 5 bancos, «Credito») sigue para después de la beta.
 - Origen: Wilmer pegó un aviso de débito del BN en «Pegar lo del banco» de la v7.81 y la app no lo leyó (30 oct 04:36:59Z). Su aviso no va a git ni a las pruebas: trae parte de su cuenta. Formato, con datos inventados: «BN informa SODA LA ESQUINA Debito a su cuenta XX111-1 por 8,500.00 col el 02/10/2026 a las 13:05».
 - Por qué falló: «col» no es una marca de R2, y el aviso no trae « en », así que tampoco hay comercio.
-- Propuesta A (recomendada; tarjeta a Wilmer, 30 oct ~04:39Z):
+- A (la elegida):
   - **Marca nueva «col»**, sin importar mayúsculas, como «colon»: solo con el número justo antes (con espacios o sin ellos). «col 500» no es marca; «colmado», «Colima» y «escolar» tampoco (la marca no va pegada a letras). El número sigue las reglas de R2 (miles con coma y decimales con punto, o al revés).
   - **Comercio del BN:** si el texto empieza con «BN informa» (sin importar mayúsculas ni espacios de más), el comercio es lo que va entre «BN informa» y la palabra «Debito» o «Débito»; espacios juntados, en mayúsculas, hasta 60, con `esc()`. Esta regla va antes que la de « en ». Si no hay «Debito»/«Débito» después de «BN informa», se usa la regla de « en » como siempre.
   - Lo demás de R2 no cambia: la fecha del gasto es el día en que se pega, no la del aviso; otros avisos se leen igual que antes.
