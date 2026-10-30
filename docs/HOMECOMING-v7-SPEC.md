@@ -59,7 +59,7 @@ Reglas:
 
 ## 5. Invariantes que se prueban antes de cada entrega
 
-1. Sumar los pagos del mes en Hoy = presupuesto (S.budget), siempre.
+1. Sumar los pagos del mes en Hoy = presupuesto (S.budget), siempre. (Excepciones: con solo compras a cuotas, 6l S 8; y desde la v7.82.1, spec 6y.1, «Tu mes» resta la suma de «Pagos de este mes», que en el último mes puede ser menos.)
 2. Cambiar el orden de ataque nunca cambia el presupuesto ni los mínimos.
 3. Más presupuesto nunca termina más tarde. Un pago extra nunca aumenta intereses totales.
 4. Quitar una deuda pagada nunca alarga el plan.
@@ -981,7 +981,7 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **La cuenta cuadra siempre (regla 10):**
   - «Te llega al mes» − filas = total = Hoy = recibo = paso 3 de Armá tu plan.
   - Una sola función da las cinco partes, cada una redondeada como `money()`. Con céntimos, el recibo de hoy dice ₡96,817 (la cuenta exacta, 96,816.98) y sus filas restan ₡96,816; con las partes redondeadas dice ₡96,816. Cambia ₡1 en Hoy, el recibo, «por día» y «por semana» (aprobado).
-  - La parte de deudas: con deudas con saldo, el pago al mes. Sin deudas con saldo (R6 a), lo que pagaste (pagos que no son «extra») desde el último día de pago; desde el siguiente día de pago, 0. En Hoy, el recibo y Tu plata.
+  - La parte de deudas: con deudas con saldo, el pago al mes (**desde la v7.82.1, spec 6y.1: la suma de «Pagos de este mes»**). Sin deudas con saldo (R6 a), lo que pagaste (pagos que no son «extra») desde el último día de pago; desde el siguiente día de pago, 0. En Hoy, el recibo y Tu plata.
   - La fila «Tus deudas» sale solo si la parte de deudas es mayor que 0. Sin deudas con saldo dice «Tus pagos de este mes» con lo pagado, lleva «Pagadas este mes ✓» solo si lo pagado llega al pago al mes, y abre «Historial de pagos» (no «Pagos de este mes» ni «Cuánto pago al mes», que cuentan por mes del calendario). Si la última se pagó después del día de pago y antes de fin de mes, la fila sigue diciendo «este mes» hasta el siguiente día de pago: el «mes» es el período, como en el recibo.
 - **Datos de ejemplo:** aguinaldo 0 en los 7 (R7). Del 1 de noviembre al 20 de diciembre, Hoy pide el aguinaldo.
 - **Textos (aprobados):**
@@ -3999,7 +3999,7 @@ Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Log
 
 ## 6y, v7.82.1 (30 oct) · «Tus deudas» resta lo que pide el mes (K003) y una deuda con menos de ₡1 queda en ₡0 (K002) · REGLAS DE LA CUENTA
 
-**Decidido:** Wilmer, 30 oct 08:45:40Z, «Recomendaciones do it» (project chat, cmsg_0133ZathTTJuAGqCPyYETvPGFEA1iQGR1d1G5MTpNhssDy), a las dos preguntas de la Revisión del 30 oct: **K003 A** y **K002 A**. Revisión, esfuerzo xhigh: `/mnt/project-files/revision/k002-k003-revision-2026-10-30.md` (sondas en `revision/k002-k003-pruebas/`). Sin texto nuevo. Antes de subir, Revisión revisa lo construido.
+**Decidido:** Wilmer, 30 oct 08:45:40Z, «Recomendaciones do it» (project chat, cmsg_0133ZathTTJuAGqCPyYETvPGFEA1iQGR1d1G5MTpNhssDy), y 08:46:30Z, «P1A P2A si» (cmsg_0133ZathTTJuAGqCPyYETvPG1BGb4jZjttsPrEdEmDhNY6), a las dos preguntas de la Revisión del 30 oct: **K003 A** y **K002 A**. Revisión, esfuerzo xhigh: `/mnt/project-files/revision/k002-k003-revision-2026-10-30.md` (sondas en `revision/k002-k003-pruebas/`). Sin texto nuevo. Antes de subir, Revisión revisa lo construido.
 
 ### 6y.1 · K003 · «Tus deudas» en «Tu mes» es la suma de «Pagos de este mes»
 - **Antes (R6 a, 6l R):** con deudas con saldo, la parte de deudas era el pago al mes. Chocaba con P2 b (solo compras a cuotas: lo de más queda libre) y con 6t.7: en el último mes del plan y en todos los meses con solo cuotas, «Tus deudas» restaba más de lo que pide «Pagos de este mes» y no llegaba al ✓.
@@ -4007,7 +4007,7 @@ Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Log
 - **Sin deudas con saldo:** no cambia (R6 a: lo pagado, sin «extra», desde el último día de pago; desde el siguiente día de pago, 0). El ✓ sale siempre que la fila se vea.
 - **Armá tu plan (paso 3)** sigue con el pago al mes.
 - Lo que cambia con eso: «Lo que te queda», Hoy, el recibo, «Por día», la quincena y la barra del PRO (todos leen `monthParts`). No cambian `simulate`, «Terminás», la meta, «Lo de más va a» ni la lista «Pagos de este mes».
-- **Reemplaza:** la línea «La parte de deudas: con deudas con saldo, el pago al mes» de 6l R; la excepción de la «Invariante 1 de §5» (con solo cuotas, las filas suman solo las cuotas) ya no es excepción: Hoy y «Tu mes» suman lo mismo; el «caso raro» de 6n.4 c («Pagadas 3 de 3» sin ✓) deja de pasar.
+- **Reemplaza:** la línea «La parte de deudas: con deudas con saldo, el pago al mes» de 6l R. La «Invariante 1 de §5» sigue con su excepción (en el último mes y con solo cuotas, las filas no suman el pago al mes); lo nuevo es que «Tu mes» y Hoy suman siempre lo mismo que las filas. El «caso raro» de 6n.4 c («Pagadas 3 de 3» sin ✓) deja de pasar.
 - **Los tres casos raros** (pago de antes del plan que cubre el mes en modo «cubierto», deuda quitada con pagos de este mes, pago al mes menor que los mínimos): «Tus deudas» resta lo que pide la lista aunque sea más que el pago al mes; «Lo que te queda» baja a eso. Decidido con A.
 - **R6 b** («adónde va la plata al terminar las deudas») sigue abierta, para otra tanda.
 - **Costo:** `monthParts` llama a `monthPayments` una vez por llamada. Revisión midió ~0,06 ms por llamada en Chromium de escritorio; en iPhone no está medido.
@@ -4019,7 +4019,7 @@ Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Log
 - **En dólares, igual:** menos de $1.
 - **«Deshacer»** devuelve el saldo con el capital más `cero`: vuelve exacto.
 - **Lo que llega de otro teléfono o de un archivo:** un pago con `cero` que no es un número mayor que 0 y menor que `DEUDA_EN_CERO` se rechaza, con el error que ya existe (como `all`).
-- **Los datos ya guardados:** al abrir la app, una deuda con saldo mayor que 0 y menor que ₡1 (o $1) y con algún pago normal (no «extra») queda en 0, y su último pago guarda `cero` (si ya tiene uno, no se toca). Se hace en cada apertura, pero solo cambia algo la primera vez. Así queda bien un teléfono que ya tenga una deuda así. Si choca con el respaldo de dos teléfonos, se dice antes de subir.
+- **Los datos ya guardados:** al abrir la app, una deuda con saldo mayor que 0 y menor que ₡1 (o $1) y con algún pago (normal o «extra») queda en 0, y su último pago guarda `cero` (si ya tiene uno, no se toca). Si los céntimos redondean a 0 (por ejemplo ₡0,004), no se guarda `cero`. Se hace en cada apertura, pero solo cambia algo la primera vez. (F1 de la Revisión del 30 oct, `revision/v7821-k002-k003-revision-2026-10-30.md`: antes escribía `cero: 0`, que el respaldo rechaza, y dejaba sin arreglar una deuda con solo pagos «extra».) Así queda bien un teléfono que ya tenga una deuda así. Si choca con el respaldo de dos teléfonos, se dice antes de subir.
 - `liveName` (8e.7) y la rama de la fila del mes pueden quedar como están: con el saldo en 0 no estorban.
 - **Prueba (la escribe otro, desde este texto):** ₡10,000.40 pagando ₡10,300 con ₡300 de interés (queda en ₡0, salen los stickers «la primera deuda pagada» y «todas pagadas», «Terminás» igual que con la deuda en ₡0, no va al calendario, el mes siguiente no hay fila de ₡1); ₡10,000.60 pagando ₡10,300; lo mismo con otra deuda viva; en dólares ($1,000.60 pagando $1,030); «Deshacer» vuelve exacto y quita los stickers; «Me cayó plata extra» que deja menos de ₡1; un respaldo con un `cero` malo no se restaura; un estado guardado con ₡0,40 queda en 0 al abrir. Falla con la v7.82.
 
