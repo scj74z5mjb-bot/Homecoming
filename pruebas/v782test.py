@@ -8,6 +8,7 @@ Cada comprobación es una llave `ok_*` de un caso; `ok_control_*` demuestran que
 Lo que no empieza con `ok_` es información (se imprime, no falla). Al final: {"resumen": "v782test", "fallan": ["caso.ok_llave", ...]} y `assert`.
 
 Cómo se lee el spec (dudas y decisiones; ver también el informe):
+  · v7.82 · 6w.12: con fecha quieta (planEndQ q) el mes es el del plan quieto y la lista va por fecha; lo de abajo vale cuando no hay fecha quieta.
   · «El mes de cada deuda es el de debtEndDate»: se saca el mes y el año de debtEndDate(d, plan(), monthPayments()) y se dice con el formato corto que ya existe
     (t('date_my_short') con t('months_abbr')): «feb. 2029», en inglés «Feb 2029». Se compara con lo que la app tenga en months_abbr (hoy «set.» y no «sept.»; 6w.4 dice «sept.»:
     gana lo que ya existe, como dice la misma frase).
@@ -207,23 +208,24 @@ def UNA(n, nombre='Préstamo de mi tía'):
 
 # lo que la app calcula hoy: de aquí sale el mes de cada fila, el orden del plan y el color del anillo
 ESP = r"""()=>{
-  const P=plan(),mp=monthPayments(),now=new Date(),A=t('months_abbr').split(',');
+  const P=plan(),mp=monthPayments(),now=new Date(),A=t('months_abbr').split(','),Q=P.ok?planEndQ(S.debts,S.budget,S.method,P,mp):null,QP=Q&&Q.q&&Q.R&&Q.R.payoff; /* v7.82 · spec 6w.12.1: la fecha quieta cuando la hay */
   const live=S.debts.filter(d=>d.balance>.005),byBal=live.slice().sort((a,b)=>b.balance-a.balance);
   const ringRgb=k=>{const e=document.createElement('i');e.style.color='var(--ring-'+k+')';document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();
     const m=c.match(/[\d.]+/g)||[];return m.length>=3?[+m[0],+m[1],+m[2]]:null};
   const info=d=>{const r={id:d.id,name:d.name,balance:d.balance,ringPos:byBal.indexOf(d)+1};
     r.ring=r.ringPos>=1&&r.ringPos<=5?ringRgb(r.ringPos):null;
-    const p=P.payoff&&P.payoff[d.id];
-    if(d.balance>.005&&p>0&&isFinite(p)){const s=debtEndDate(d,P,mp).toLowerCase();let mi=-1;
+    const qm=QP&&QP[d.id]>0?QP[d.id]:0,p=qm||(P.payoff&&P.payoff[d.id]);
+    if(d.balance>.005&&p>0&&isFinite(p)){const s=(qm?monthDate(qm):debtEndDate(d,P,mp)).toLowerCase();let mi=-1;
       for(let i=0;i<12;i++){if(s.startsWith(monthName(i).toLowerCase())){mi=i;break}}
       const y=+((s.match(/(\d{4})\s*$/)||[])[1]);r.mi=mi;r.year=y;r.diff=(y-now.getFullYear())*12+(mi-now.getMonth());
-      r.fecha=t('date_my_short',{month:A[mi],year:y});r.endStr=s;r.payoff=p;r.shift=monthDone(d,mp)?1:0;r.sinShift=p-1;}
+      r.fecha=t('date_my_short',{month:A[mi],year:y});r.endStr=s;r.payoff=p;r.shift=!qm&&monthDone(d,mp)?1:0;r.quieta=!!qm;r.sinShift=p-1;}
     return r};
-  const pend=rank(S.debts,S.method).map(i=>S.debts[i]);
+  const pend0=rank(S.debts,S.method).map(i=>S.debts[i]),key=d=>{const r=info(d);return r.payoff>0?r.payoff+r.shift:1e9};
+  const pend=pend0.slice().sort((a,b)=>key(a)-key(b)); /* v7.82 · spec 6w.12.2: por fecha, la que termina antes primero; empates y sin fecha en el orden del plan (sort estable) */
   const last=d=>{let b=null;S.payments.forEach((p,i)=>{if(p.debt===d.id){const k=p.date+'#'+String(i).padStart(6,'0');if(b===null||k>b)b=k}});return b};
   const paid=S.debts.filter(d=>d.balance<=.005&&last(d)!==null).sort((a,b)=>last(a)<last(b)?-1:1);
   return {ok:P.ok,method:S.method,lang:S.lang,total:S.debts.length,hoy:[now.getFullYear(),now.getMonth()],
-    pend:pend.map(info),paid:paid.map(info),monthDoneAny:S.debts.some(d=>d.balance>.005&&monthDone(d,mp))}}"""
+    pend:pend.map(info),plan_ids:pend0.map(d=>d.id),paid:paid.map(info),monthDoneAny:S.debts.some(d=>d.balance>.005&&monthDone(d,mp))}}"""
 
 LEER = r"""(args)=>{
   const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
@@ -609,7 +611,9 @@ async def c04_avalancha(b):
         G, I = generales(E, M, 'es', exp)
         pf = [d['payoff'] for d in E['pend']]
         # control: en este escenario el orden del plan NO es el de las fechas (una fila de abajo termina antes que la de arriba)
-        G['ok_control_orden_no_es_el_de_fechas'] = pf != sorted(pf) and E['method'] == 'avalanche' and len(pf) == 4
+        # v7.82 · spec 6w.12.2: la lista va por fecha; el control mira que el orden del PLAN (rank) no es el de las fechas, así el caso sí distingue
+        G['ok_control_orden_no_es_el_de_fechas'] = E['plan_ids'] != [d['id'] for d in E['pend']] and E['method'] == 'avalanche' and len(pf) == 4
+        G['ok_lista_por_fecha'] = pf == sorted(pf)
         G['ok_cada_fila_con_su_fecha'] = all((f.get('fecha') or {}).get('txt', '').strip(' ·') == d['fecha'] for f, d in zip(M.get('filas', []), E['pend'])) and len(M.get('filas', [])) == 4
         med = {'orden': [(d['name'], d['payoff'], d['fecha']) for d in E['pend']]}
         return caso('c04_avalancha', G, med, errs)
@@ -773,7 +777,8 @@ async def c12_pago_del_mes(b):
         G.update(g)
         pop = [d for d in E['pend'] if d['id'] == 'd2'][0]
         # control: con el pago del mes anotado el mes de debtEndDate corre uno respecto de payoff-1 (si no, no se distingue usar payoff solo)
-        G['ok_control_el_mes_corre'] = E['monthDoneAny'] and pop['shift'] == 1 and pop['diff'] == pop['sinShift'] + 1
+        # v7.82 · spec 6w.12.1: con fecha quieta el mes ya no corre (es la del plan quieto); sin ella corre uno como antes
+        G['ok_control_el_mes_corre'] = E['monthDoneAny'] and ((pop['shift'] == 1 and pop['diff'] == pop['sinShift'] + 1) or (pop.get('quieta') and pop['shift'] == 0))
         med = {'popular': {'diff': pop['diff'], 'sin_corrimiento': pop['sinShift'], 'fecha': pop['fecha']}}
         return caso('c12_pago_del_mes', G, med, errs)
     finally:
@@ -1219,7 +1224,7 @@ async def c21_hoy_se_va_primero(b):
             H1 = await pg.evaluate(HOY, {'primero': NT[lang]['primero'], 'way': X['l']['way'], 'fecha': first.get('fecha'), 'nombre': first.get('name')})
             G[f'ok_control_hay_deuda_con_fecha_{k}'] = bool(first.get('fecha'))
             if est == 'pago_del_mes':
-                G[f'ok_control_el_mes_corre_{k}'] = first.get('shift') == 1
+                G[f'ok_control_el_mes_corre_{k}'] = first.get('shift') == 1 or (first.get('quieta') and first.get('shift') == 0)   # 6w.12.1
             G[f'ok_{k}_cajita_se_va_primero'] = H1['hay'] and not H1['hay_camino'] and not H1['pct']
             fe, no = H1.get('fecha'), H1.get('nombre')
             G[f'ok_{k}_mes_corto_y_anio_de_la_proxima'] = bool(fe) and norm(fe['txt']).lower().strip(' ·') == first.get('fecha', '').lower()
