@@ -25,7 +25,7 @@ Casos (SOLO=k2_040 corre uno; varios con comas):
   k2_extra         «Anotar un pago extra» de ₡10,000 a Tarjeta A ₡10,000.40 (sola): saldo 0, `cero` 0.40, stickers; «Deshacer» exacto y los quita.
   k2_respaldo_malo un respaldo (el archivo de «Respaldo» de la app, con un pago) al que se le pone `cero` 0, −0.4, 1, 1.5, 2 o "0.4" no se restaura
                    (los datos de antes siguen); el mismo archivo con `cero` 0.4 o sin `cero` sí se restaura (controles).
-  k2_guardado      un estado guardado con Tarjeta A en ₡0.40 y un pago normal del 2 oct queda en 0 al abrir, su último pago guarda `cero` 0.40 (el de
+  k2_guardado      (con F1 de la Revisión: ₡0.004 queda en 0 sin `cero` y el respaldo es válido; ₡0.40 con solo un «extra» queda en 0 con `cero`) un estado guardado con Tarjeta A en ₡0.40 y un pago normal del 2 oct queda en 0 al abrir, su último pago guarda `cero` 0.40 (el de
                    septiembre no) y sigue así al volver a abrir (una vez: no se duplica); lo mismo en dólares ($0.62); «Deshacer» ese pago devuelve
                    ₡10,000.40. Control: una deuda en ₡0.40 SIN pagos no cambia.
 
@@ -280,6 +280,18 @@ async def k2_guardado(b):
             s = (await guardado(pg))['debts'][0]['balance']
             o[nm]['saldo_tras_deshacer'] = s
             oks[nm + '_deshacer_exacto'] = abs(s - original) < 1e-6
+        errs_all += errs
+        await ctx.close()
+    # F1 de la Revisión de la v7.82.1 (30 oct): ₡0.004 (los céntimos redondean a 0) queda en 0 sin `cero`, y el respaldo sigue siendo válido;
+    # ₡0.40 con solo un pago «extra» también queda en 0 y ese pago guarda `cero` 0.40 (spec 6y.2: «con algún pago (normal o extra)»)
+    for nm, est, want in (('milesima', estado([deuda('a', 'Tarjeta A', 'card', 0.004, 5000, 5, apr=36)], [pago('p1', 'a', '2026-10-02', 10300, 300)]), None),
+                          ('solo_extra', estado([deuda('a', 'Tarjeta A', 'card', 0.40, 5000, 5, apr=36)], [dict(pago('p1', 'a', '2026-10-02', 10000), extra=True)]), 0.40)):
+        ctx, pg, errs = await K.nueva(b, copy.deepcopy(est))
+        v = await pg.evaluate("()=>({saldo:S.debts[0].balance,ceros:S.payments.map(p=>p.cero===undefined?null:p.cero),okShared:okShared(JSON.parse(JSON.stringify(S))),okFile:okFile(JSON.parse(JSON.stringify(S)))})")
+        o[nm] = v
+        oks[nm + '_saldo_0_al_abrir'] = v['saldo'] == 0
+        oks[nm + '_cero_como_dice_6y2'] = (v['ceros'] == [None]) if want is None else (len(v['ceros']) == 1 and isinstance(v['ceros'][0], (int, float)) and abs(v['ceros'][0] - want) < 0.005)
+        oks[nm + '_respaldo_valido'] = bool(v['okShared']) and bool(v['okFile'])
         errs_all += errs
         await ctx.close()
     # control: en ₡0.40 sin pagos no cambia
