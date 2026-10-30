@@ -76,6 +76,11 @@ Palabras de Wil: «A3 y c2 profundicemos, el sello no me gustó»; 03:35:51Z: «
 Variantes (`maqv3.py`, fotos en `/mnt/project-files/diseno/progreso-30oct/fotos/ronda3/`): A3a casillas que se marcan solas; A3b tachadas juntas abajo; A3c cuenta regresiva («en 4 meses», mes chiquito) — recomendada; C2a metro limpio (3 paradas y la casa); C2b el punto avanza con el % pagado de la próxima; C2c metro grande de a tres, se desliza. Pregunta 6 en la página; caja que pide confirmar la 4 (guardada C).
 Revisión independiente (agente general, esfuerzo high) 30 oct ~03:46Z: «se puede entregar diciendo X». Corregido: «de la Préstamo Popular» → «de Préstamo Popular»; A3c a 320 px (el tiempo ahora baja de línea; los nombres todavía se parten: al construir, el tiempo va debajo del nombre); bolitas de C2c; nota de A3c («se tache»). Dicho en la página: A3a es la más fiel a «tachar»; las C2 se salen a 320 px (ancho fijo en la maqueta); qué es «todo» en la pregunta 4. Cuentas de «en N meses» verificadas por el revisor.
 
+## 9. Elegida: A3b con cuenta regresiva (Wil 30 oct 04:10:27Z)
+Palabras de Wil: «A3b con cuenta regresiva y ya respondí el resto revisa bien». Guardado en la página a esa hora: p4 = C (vuelta a guardar 04:10:12Z) y p6 = A3b. p1, p2, p3 y p5 no aparecen en la base.
+Maqueta `maqv4.py` (función A3bc): lista pendiente numerada en el orden del plan; la próxima resaltada con su color; debajo del nombre, «en N meses · mes»; abajo «Tachadas» con pastillas tachadas y ✓; contador «Ya se fueron X de N»; sin sello. Fotos: `/mnt/project-files/diseno/progreso-30oct/fotos/elegida/`.
+Revisión independiente (agente general, otro modelo, esfuerzo high), 30 oct ~04:20Z: «se puede entregar». Notas para construir: mes y año sin corte a 320 px; «Ya se fue 1 de 3» en singular; con avalancha la cuenta regresiva puede no subir fila a fila (el orden del plan no es el de fechas); pastilla tachada de día 4,46:1, apenas bajo 4,5.
+
 ## Fuentes
 - Kettle, Trudel, Blanchard y Häubl (2016), JCR 43(3): https://ideas.repec.org/a/oup/jconrs/v43y2016i3p460-477..html
 - Gal y McShane (2012), JMR 49: https://www.kellogg.northwestern.edu/academics-research/research/detail/2012/can-fighting-small-battles-help-win-the-war-evidence
