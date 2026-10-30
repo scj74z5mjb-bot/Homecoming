@@ -77,7 +77,12 @@ async def una(R, k, nueva, saldo, modo):
         R[f'ok_{k}_visa_faltan_1000'] = any(x['id'] == 'c' and not x['hecha'] and x['chica'] == faltan for x in (P or []))
     g = await guardado(pg)
     R[f'info_{k}_saldo_visa'] = next((d['balance'] for d in g['debts'] if d['id'] == 'c'), None)
-    R[f'ok_{k}_saldo_visa'] = R[f'info_{k}_saldo_visa'] == resto
+    if modo == 'menos1':   # v7.82.1 · spec 6y.2 (K002 A): el pago que deja menos de ₡1 deja la deuda en ₡0 y guarda los céntimos en el pago (cero); antes Visa quedaba en ₡0.40
+        cz = [p.get('cero') for p in g['payments'] if p.get('debt') == 'c']
+        R[f'info_{k}_cero_visa'] = cz
+        R[f'ok_{k}_saldo_visa'] = R[f'info_{k}_saldo_visa'] == 0 and bool(cz) and cz[-1] == (resto if 0 < resto < 1 else None)   # sin céntimos (entero), sin cero
+    else:
+        R[f'ok_{k}_saldo_visa'] = R[f'info_{k}_saldo_visa'] == resto
     R[f'errores_{k}'] = errs
     await ctx.close()
 
