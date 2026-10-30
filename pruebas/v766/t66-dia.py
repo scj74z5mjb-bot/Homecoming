@@ -22,8 +22,9 @@ TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress'
 
 
 def est_k1(sal, ess, budget=0, payday=30, cur='₡', fm=0, yearly=(), live=True, pays=(), lang='es', debts=None):
-    if debts is None:
-        debts = [deuda('a', 'Tarjeta', 'card', 300000 if live else 0, 15000, 15, apr=30)]
+    if debts is None:   # v7.82.1 · revisor (30 oct): en dólares la deuda se escala (÷ 500); con K003 (6y.1) el mínimo de ₡15,000 tomado como $15,000 dejaba el caso «dolares» sin cajita
+        k = 1 / 500 if cur == '$' else 1
+        debts = [deuda('a', 'Tarjeta', 'card', (300000 if live else 0) * k, 15000 * k, 15, apr=30)]
     e = estado(debts, list(pays), salary=sal, essentials=ess, budget=budget, payday=payday, cur=cur, fund={'balance': 0, 'monthly': fm},
                yearly=list(yearly), lang=lang, name='Ana', nameAsked=True, tips=dict(TIPS), toured=True)
     return e
