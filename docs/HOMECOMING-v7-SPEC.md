@@ -3952,7 +3952,7 @@ El mes corto y el año usan el formato que ya existe («feb. 2029», «sept.» e
 Lo demás ya existe («Ahorro de emergencia», «Siguiente paso», «Entradas y salidas», «{have} de {need}»).
 
 ### 6w.10 · Cómo lo construyó App (30 oct; sin texto nuevo)
-- **El color de cada deuda:** el código no guarda un color por deuda. «Tu lista» usa el lugar de la deuda en la lista guardada (`S.debts`): la primera `--ring-1`, la segunda `--ring-2`… (6 colores, después se repiten). Así el color no cambia cuando se paga otra. Ojo: el anillo de «Debés en total» ordena por saldo, así que una deuda puede tener otro color ahí. Si Wilmer quiere el mismo color en los dos, es una decisión aparte.
+- **El color de cada deuda:** el código no guarda un color por deuda; el único lugar donde una deuda tiene color es el anillo de «Debés en total». «Tu lista» usa ese mismo color (`ringColor`, la cuenta de `shTotal`: por saldo de mayor a menor, `--ring-1` a `--ring-5`, y con más de 6 deudas las más pequeñas en `--line`, como «Otras N»). Así una deuda se ve igual en los dos lugares. Ojo: si los saldos cambian de orden, el color cambia en los dos. Un color fijo por deuda es una decisión aparte de Wilmer (P007). Así lo leyó también la prueba independiente.
 - **«Pagada»** usa `liveName` (la misma regla que nombra a una deuda en ₡0, 8e.7), y «pendiente» es lo contrario; así una deuda nunca sale en las dos partes.
 - **El mes** es el de `debtEndDate` (plan(), `payoff` y `monthDone`), dicho con `monthShort`. Hoy esa fecha solo se ve en el paso 5 de Armá tu plan; Deudas no tiene una fecha por deuda.
 - **El «·»** entre lo que falta y el mes se dibuja con CSS y se esconde si el mes baja de renglón (a 320 px), para que ninguna línea empiece con «·».

@@ -2409,16 +2409,17 @@ function vSavings(){
 }
 
 /* v7.82 · spec 6w.2 y 6w.3 · «Tu lista»: las deudas que faltan en el orden del plan (rank, el de «Orden de ataque»), con el mes de debtEndDate (plan(), payoff y monthDone) dicho como cuánto falta;
-   las pagadas (sin saldo, liveName) van tachadas en el orden de su último pago. No hay cuenta nueva: left = meses de calendario de hoy a ese mes (m − 1 + sh). El color: el de la deuda en S.debts (i % 6), el mismo token del anillo */
+   las pagadas (sin saldo, liveName) van tachadas en el orden de su último pago. No hay cuenta nueva: left = meses de calendario de hoy a ese mes (m − 1 + sh). El color: el de la deuda en el anillo de «Debés en total» (ringColor, por saldo, la misma cuenta de shTotal) */
+function ringColor(d){const L=S.debts.filter(x=>x.balance>.005).sort((a,b)=>b.balance-a.balance),i=L.indexOf(d);return i<0?'var(--line)':i<5||L.length<=6?'var(--ring-'+(i+1)+')':'var(--line)';}
 function tlIn(n){if(!(n>0))return t('tl_now');const y=Math.floor(n/12),m=n%12,Y=y?t(y===1?'tl_y1':'tl_y',{n:y}):'',M=m?t(m===1?'tl_m1':'tl_m',{n:m}):'';return t('tl_in',{time:Y&&M?t('tl_and',{y:Y,m:M}):(Y||M)});}
 function tlData(){const D=S.debts;if(!D.length)return null;const R=plan(),mp=monthPayments(),o=rank(D.map(d=>({...d})),S.method).filter(i=>liveName(D[i]));
   const last=d=>S.payments.reduce((a,p)=>p.debt===d.id&&String(p.date)>a?String(p.date):a,'');
   const paid=D.map((d,i)=>({d,i,l:last(d)})).filter(x=>!liveName(x.d)).sort((a,b)=>a.l<b.l?-1:a.l>b.l?1:a.i-b.i);
-  const live=o.map(i=>{const d=D[i],m=R.ok?R.payoff[d.id]||0:0,sh=m>0&&monthDone(d,mp)?1:0;return {d,c:i%6+1,m,sh,left:m>0?m-1+sh:null};});
+  const live=o.map(i=>{const d=D[i],m=R.ok?R.payoff[d.id]||0:0,sh=m>0&&monthDone(d,mp)?1:0;return {d,c:ringColor(d),m,sh,left:m>0?m-1+sh:null};});
   return {total:D.length,paid,live};}
 function tlCardHTML(){const T=tlData();if(!T)return '';const k=T.paid.length;
   const cd=x=>x.m>0?`<span class="tl-cd"><span class="tl-cdi"><b>${tlIn(x.left)}</b> <span class="tl-mo">${monthShort(x.m,x.sh)}</span></span></span>`:''; /* el «·» va en CSS: si el mes baja de renglón, el punto no queda al empezar la línea */
-  const rows=T.live.map((x,j)=>`<div class="tl-row${j?'':' tl-next'}" style="--c:var(--ring-${x.c})"><i class="tl-num">${k+j+1}</i><span class="tl-n">${j?'':`<small>${t('tl_next')}</small>`}<span class="tl-name">${esc(x.d.name)}</span>${cd(x)}</span></div>`).join('');
+  const rows=T.live.map((x,j)=>`<div class="tl-row${j?'':' tl-next'}" style="--c:${x.c}"><i class="tl-num">${k+j+1}</i><span class="tl-n">${j?'':`<small>${t('tl_next')}</small>`}<span class="tl-name">${esc(x.d.name)}</span>${cd(x)}</span></div>`).join('');
   const chips=k?`<div class="tl-done"><div class="eyebrow">${t('tl_crossed')}</div><div class="tl-chips">${T.paid.map(x=>`<span class="tl-chip">✓ <s>${esc(x.d.name)}</s></span>`).join('')}</div></div>`:'';
   return `<section class="card" id="tuLista"><div class="tl-head"><div class="eyebrow">${t('tl_t')}</div>${k?`<span class="tl-count">${t(k===1?'tl_gone_one':'tl_gone',{n:k,total:T.total})}</span>`:''}</div>${rows?`<div class="tl-rows">${rows}</div>`:''}${chips}</section>`;}
 /* v7.82 · spec 6w.7 · la tarjeta del ahorro en Progreso: el saldo, «{n} de lo básico», la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas», con el mismo código que tenían en Tu plata */
