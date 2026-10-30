@@ -71,6 +71,11 @@ Hallazgos al armar: con escala de tiempo real, las deudas cercanas (ene. y abr. 
 
 Revisión independiente (agente general, esfuerzo high, contexto nuevo), 30 oct ~03:13Z: «se puede entregar diciendo X». Corregido: A2 se rompe a 320 px y con «Préstamo Popular» (dicho en la página); D2 se sale con nombres largos (dicho; refuerza D1); «llegaste» → «llegás»; preguntas 1 y 5 se pisaban (la 5 reemplaza a la 1); la página ahora dice que D2 es lo pedido al pie de la letra y por qué se recomienda D1; fotos del momento con contador y «La próxima»; sello encima de las cajitas en el cuadro que cae; línea de C3 desde el primer punto; «HOY» en mayúscula; letra del sello redondo. La página del repo apunta a `img/`; las fotos están en `/mnt/project-files/diseno/progreso-30oct/fotos/ronda2/` y en la página publicada.
 
+## 8. Ronda 3: A3 y C2, sin sello (Wil 30 oct 03:34:07Z, última ronda)
+Palabras de Wil: «A3 y c2 profundicemos, el sello no me gustó»; 03:35:51Z: «demos chance a ver como queda la ultima iteración para meterlo y seguir construyendo». El sello grande (D1–D3, A2) queda descartado.
+Variantes (`maqv3.py`, fotos en `/mnt/project-files/diseno/progreso-30oct/fotos/ronda3/`): A3a casillas que se marcan solas; A3b tachadas juntas abajo; A3c cuenta regresiva («en 4 meses», mes chiquito) — recomendada; C2a metro limpio (3 paradas y la casa); C2b el punto avanza con el % pagado de la próxima; C2c metro grande de a tres, se desliza. Pregunta 6 en la página; caja que pide confirmar la 4 (guardada C).
+Revisión independiente (agente general, esfuerzo high) 30 oct ~03:58Z: «se puede entregar diciendo X». Corregido: «de la Préstamo Popular» → «de Préstamo Popular»; A3c a 320 px (el tiempo ahora baja de línea; los nombres todavía se parten: al construir, el tiempo va debajo del nombre); bolitas de C2c; nota de A3c («se tache»). Dicho en la página: A3a es la más fiel a «tachar»; las C2 se salen a 320 px (ancho fijo en la maqueta); qué es «todo» en la pregunta 4. Cuentas de «en N meses» verificadas por el revisor.
+
 ## Fuentes
 - Kettle, Trudel, Blanchard y Häubl (2016), JCR 43(3): https://ideas.repec.org/a/oup/jconrs/v43y2016i3p460-477..html
 - Gal y McShane (2012), JMR 49: https://www.kellogg.northwestern.edu/academics-research/research/detail/2012/can-fighting-small-battles-help-win-the-war-evidence
