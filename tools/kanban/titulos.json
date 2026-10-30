@@ -65,5 +65,7 @@
  "P052": "Progreso: A3b con cuenta regresiva, sin la nota",
  "P053": "Progreso: equilibrio «Todo» entre las pestañas",
  "P054": "Progreso: fila «Tus logros» y el tarrito",
- "P055": "v7.81 subió sin tu prueba: probarla o volver"
+ "P055": "v7.81 subió sin tu prueba: probarla o volver",
+ "P056": "Pegar del banco no lee el débito del BN",
+ "P057": "Mandá avisos reales del banco, con la cuenta tapada"
 }
