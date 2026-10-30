@@ -3413,7 +3413,7 @@ function shStk(id){const a=achievements().find(x=>x.id===id);if(!a)return;
   if(hasImg){const hi=new Image();hi.onload=()=>{const el=$('stkBig');if(el)el.src=hi.src;};hi.src='stk/stk-'+n+'.webp';}}
 let achDrop=new Set(),jarPending=null;
 function checkAchievements(){if(onb()||wiz)return;const got=achievements().filter(a=>a.ok).map(a=>a.id),had=new Set(S.earned||[]),fresh=got.filter(id=>!had.has(id));
-  if(fresh.length){S.earned=Array.from(new Set([...(S.earned||[]),...got]));save();fresh.forEach(id=>achDrop.add(id));const hm=fresh.filter(id=>/^h\d+$/.test(id)).map(id=>+id.slice(1));if(hm.length)jarPending=t('ms_'+Math.max(...hm));if(tab!=='progress')achToast(t('ach_new',{name:t('ach_'+fresh[0])}));}}
+  if(fresh.length){S.earned=Array.from(new Set([...(S.earned||[]),...got]));save();fresh.forEach(id=>achDrop.add(id));const hm=fresh.filter(id=>/^h\d+$/.test(id)).map(id=>+id.slice(1));if(hm.length)jarPending=t('ms_'+Math.max(...hm));achToast(t('ach_new',{name:t('ach_'+fresh[0])}));}} /* v7.82 · 6w.11: sin la tira de Progreso (que hacía caer el sticker a la vista), el aviso sale también en Progreso */
 /* spec 6l T8 E14 (decidido con lo recomendado) · «Logro nuevo» espera a que se cierre la hoja (o la confirmación): no tapa el texto de la hoja. Sale al cerrar
    (navSync lo mira en cada cierre), sin tiempo fijo; el aviso de «Pago registrado» sale como siempre */
 let achLater=[];function achToast(m){if(sheetOpen()||askOpen()){achLater.push(m);return;}toast(m);}
