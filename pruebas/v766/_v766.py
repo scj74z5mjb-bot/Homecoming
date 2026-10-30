@@ -120,17 +120,20 @@ def pagado_periodo(est, hoy):
     return rnd(sum(p['total'] for p in est['payments'] if not p.get('extra') and a <= p['date'] <= b))
 
 
-def libre(est, hoy):
-    """«Lo que te queda» (6l R): cada parte redondeada; la de deudas es el pago al mes con deudas con saldo, o lo pagado en el período sin ellas."""
+def libre(est, hoy, filas=None):
+    """«Lo que te queda» (6l R): cada parte redondeada; la de deudas es el pago al mes con deudas con saldo, o lo pagado en el período sin ellas.
+    v7.82.1 · spec 6y.1 (K003 A): con deudas con saldo, la parte de deudas es la suma de las filas de «Pagos de este mes» (Σ plan redondeada,
+    menos lo no pagado de las filas con «all»). `filas` = (Σ plan, Σ rest) leídas de esas filas en la página; esa regla la prueba v7821/k003
+    contra un modelo propio. Sin `filas`, el pago al mes (la regla de antes de la v7.82.1)."""
     vivas = any(d['balance'] > .005 for d in est['debts'])
-    deudas = rnd(est['budget']) if vivas else pagado_periodo(est, hoy)
+    deudas = ((rnd(filas[0]) - filas[1]) if filas is not None else rnd(est['budget'])) if vivas else pagado_periodo(est, hoy)
     yr = sum(0 if (y.get('once') and y.get('paid')) else rnd(y['amount'] / 12) for y in est.get('yearly', []))
     return rnd(est['salary']) - rnd(est['essentials']) - deudas - rnd(est['fund'].get('monthly', 0)) - yr
 
 
-def por_dia(est, hoy):
+def por_dia(est, hoy, filas=None):
     """6o.1 a (N1) y c (C4): (lo que te queda, días del período, la división de la hoja, la cajita). Con aritmética entera (exacta)."""
-    free = libre(est, hoy)
+    free = libre(est, hoy, filas)
     _, _, d = periodo(hoy, est['payday'])
     st = 100 if est.get('cur', '₡') == '₡' else 1
     if free <= 0:
@@ -274,3 +277,11 @@ def horas_pagos(est):
         c += max(0, p['total'] - p.get('interest', 0) - p.get('ins', 0))
         f = math.floor(c / hr + 1e-9); out[p['id']] = f - prev; prev = f
     return out
+
+
+# v7.82.1 · spec 6y.1 (K003 A): las filas de «Pagos de este mes» de la página, (Σ plan, Σ rest de las filas con «all»)
+FILAS_JS = "()=>{const MP=monthPayments();return [MP.reduce((a,x)=>a+(+x.plan||0),0),MP.reduce((a,x)=>a+(x.all?x.rest:0),0)]}"
+
+
+async def filas_mes(pg):
+    return tuple(await pg.evaluate(FILAS_JS))

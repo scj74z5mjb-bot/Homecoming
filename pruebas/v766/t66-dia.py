@@ -14,7 +14,7 @@ Con la v7.65 falla: no hay cajita «Por día» (la línea «Por semana»).
 """
 import asyncio, datetime, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v766 import (solo_este, estado, deuda, pago, poner, cajita, tocar_cajita_txt, texto_hoja, cerrar_hoja, a_pestana, tx, money, por_dia, periodo,  # noqa: E402
+from _v766 import (filas_mes, solo_este, estado, deuda, pago, poner, cajita, tocar_cajita_txt, texto_hoja, cerrar_hoja, a_pestana, tx, money, por_dia, periodo,  # noqa: E402
                    fecha, reloj_de, plano, esperar, js)
 
 N = int(os.environ.get('N', '400'))
@@ -111,17 +111,17 @@ async def leer(pg, lang):
     return o
 
 
-def esperado(e, hoy):
-    free, d, div, a = por_dia(e, hoy)
+def esperado(e, hoy, filas=None):
+    free, d, div, a = por_dia(e, hoy, filas)
     last, nxt, _ = periodo(hoy, e['payday'])
     st = 100 if e['cur'] == '₡' else 1
     return {'free': free, 'dias': d, 'div': div, 'a': a, 'st': st, 'faltan': max(1, (nxt - hoy).days), 'hoy_es_pago': hoy == last,
             'con_cajita': e['essentials'] > 0 and a > 0}
 
 
-def revisar(nombre, e, hoy, o):
+def revisar(nombre, e, hoy, o, filas=None):
     """Devuelve la lista de lo que no calza (vacía si todo bien) y un resumen."""
-    X = esperado(e, hoy); L = e['lang']; cur = e['cur']; malos = []
+    X = esperado(e, hoy, filas); L = e['lang']; cur = e['cur']; malos = []
     m = lambda n: money(n, cur)
     # invariantes del modelo (no de la app): si fallan, el modelo está mal
     if X['a'] > 0 and (X['a'] * X['dias'] > X['free'] or (cur == '₡' and X['a'] % 100) or X['free'] - X['a'] * X['dias'] > X['st'] * X['dias'] - 1):
@@ -185,8 +185,9 @@ async def caso(nueva):
         ctx, pg, errs = await nueva(390, 844, reloj=reloj_de(fecha(hoy)))
         for nombre, e in L:
             await poner(pg, e)
+            fm_ = await filas_mes(pg)   # v7.82.1 · 6y.1: la parte de deudas sale de las filas del mes
             o = await leer(pg, e['lang'])
-            malos, X = revisar(nombre, e, fecha(hoy), o)
+            malos, X = revisar(nombre, e, fecha(hoy), o, fm_)
             vistos += 1; con_caj += X['con_cajita']
             if malos:
                 fallas[nombre] = malos[:4]
