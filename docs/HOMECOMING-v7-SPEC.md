@@ -3863,6 +3863,7 @@ Son 15 nombres para las 20 filas de Diseño. `bgl` cuenta 2 (grupo y «Otros»),
 - **81-Q2. El nombre.** Si la hoja tiene `k`, el nombre es lo que va antes de «:» (`bgl:comida` → `bgl`, `hist:d1` → `hist`, `set:sal` → `ing`). Las tres hojas que hoy no tienen `k` (`shFundLog`, `shDebt`, `shWhatIf`) reciben solo su nombre para `PANT`, y su pila sigue igual que hoy.
 - **81-Q3. «Lo que te llega al mes»** es pantalla solo al tocar «Cambiar» (con los campos), como dice la lista. Para leer, sigue siendo hoja.
 - **81-Q4. Ajustes durante Armá tu plan** es pantalla con la misma franja.
+- **81-Q6. Título largo (hallazgo del revisor, 30 oct).** La franja muestra el título en 2 renglones como máximo. Si no cabe (por ejemplo, el nombre largo de una deuda o de un grupo, que escribe la persona), la franja lo corta con «…» y el título de la hoja se queda visible arriba del contenido, entero. Así el nombre siempre se lee completo. Si cabe, el título de la hoja se esconde como dice 6v.2. No hay texto nuevo.
 - **81-Q5. Limpieza (K022, aviso A104):** sale del mapa de imágenes la entrada `window`, que ningún lugar usa desde la ventana nueva de 6r.18. La app pesa ~134 KiB menos. No cambia nada que se vea.
 
 ### 6v.5 · Cómo se prueba (la prueba la escribe otro, desde este texto y sin ver el código)
