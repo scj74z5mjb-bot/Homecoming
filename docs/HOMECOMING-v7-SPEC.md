@@ -3893,6 +3893,24 @@ Son 15 nombres para las 20 filas de Diseño. `bgl` cuenta 2 (grupo y «Otros»),
 ### 6v.6 · Textos
 No hay frases nuevas. «‹ Atrás» usa la clave `ob_back`, que ya existe en español («Atrás») y en inglés («Back»).
 
+## 6x, v7.81.1 (30 oct) · Rojo de noche en las palabras y «en {grupo}» en la hoja de colores (K007)
+
+### 6x.1 · Rojo más claro en las palabras de noche
+- Decidido: Wilmer, tarjeta «A · Rojo más claro en palabras» (29 oct 20:54:14Z). Nota de Diseño: `/mnt/project-files/diseno/abierto-29oct/PARA-APP-rojo.md`.
+- Token nuevo de la interfaz: `--red-text`. De noche es #F47C7C; de día es `var(--red)` (#B3261E, no cambia).
+- Lo usan las palabras rojas: `.warn` («Faltan…», «así la deuda crece»), `.door.danger` y su flecha, `.onb-err`, `.wz-rm` y los dos «Quitar» de la hoja de la deuda y del gasto del año.
+- No cambia: el botón rojo `.btn.danger` (fondo `--red` #E32C1E con letra blanca de noche, ROJO-N del 20 oct), nada de día, los colores de los grupos.
+- Medido por Diseño: #F47C7C sobre la tarjeta de noche #272E3D da 5,19:1 (antes 3,01:1); sobre el fondo #202532, 5,85:1.
+- Prueba: de noche, el color calculado de `.warn` es #F47C7C y su contraste contra el fondo que tiene detrás es ≥ 4,5:1; el `.btn.danger` sigue con fondo #E32C1E; de día, `.warn` sigue #B3261E. Falla con la v7.81.
+
+### 6x.2 · «en {grupo}» en la hoja de colores
+- Decidido: Wilmer, «ok démosle a la A» (29 oct 20:54:37Z). Nota de Diseño: `/mnt/project-files/diseno/abierto-29oct/PARA-APP-colores.md`.
+- En la hoja «Color de {grupo}» (`shBgColor`), debajo de cada color que ya usa otro grupo, el nombre de ese grupo: «en {grupo}» / «in {group}». Texto aprobado con la A.
+- Si lo usan dos grupos o más, van separados por coma. Si no caben, se corta con «…» en 2 renglones como máximo, sin partir palabras.
+- Se pueden seguir repitiendo colores (la regla B1 de 6u.2 no cambia). No hay intercambio. «Otros» no tiene color y no entra. El grupo que se está editando no se nombra a sí mismo.
+- Estilo: centrado, `font-size:.75rem`, color `--muted` sin opacidad.
+- Prueba: con los colores de fábrica, la hoja de Casa muestra 4 marcas y ninguna en Dorado; con dos grupos en verde, la marca nombra a los dos; nada se sale a 320. Falla con la v7.81.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
