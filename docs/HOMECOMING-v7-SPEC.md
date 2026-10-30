@@ -3911,7 +3911,8 @@ No hay frases nuevas. «‹ Atrás» usa la clave `ob_back`, que ya existe en es
 - Estilo: centrado, `font-size:.75rem`, color `--muted` sin opacidad.
 - Prueba: con los colores de fábrica, la hoja de Casa muestra 4 marcas y ninguna en Dorado; con dos grupos en verde, la marca nombra a los dos; nada se sale a 320. Falla con la v7.81.
 
-### 6x.3 · El aviso de débito del BN (propuesta A; espera la tarjeta de Wilmer)
+### 6x.3 · El aviso de débito del BN · PASA A DESPUÉS DE LA BETA
+- **Decidido (Wilmer, 30 oct 04:40:18Z):** «no trabajemos en esto, solo dejemos funcionalidad básica y después del beta lo trabajamos para ganar el tiempo». La v7.81.1 no lleva nada de esto; «Pegar lo del banco» sigue con R2 tal cual. La tarjeta A/B/C se retiró. Lo de abajo queda como nota para después de la beta, junto con la prueba con avisos reales.
 - Origen: Wilmer pegó un aviso de débito del BN en «Pegar lo del banco» de la v7.81 y la app no lo leyó (30 oct 04:36:59Z). Su aviso no va a git ni a las pruebas: trae parte de su cuenta. Formato, con datos inventados: «BN informa SODA LA ESQUINA Debito a su cuenta XX111-1 por 8,500.00 col el 02/10/2026 a las 13:05».
 - Por qué falló: «col» no es una marca de R2, y el aviso no trae « en », así que tampoco hay comercio.
 - Propuesta A (recomendada; tarjeta a Wilmer, 30 oct ~04:39Z):
