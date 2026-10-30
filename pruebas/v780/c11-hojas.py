@@ -491,7 +491,8 @@ async def caso(nueva):
     R['ok_color_cinco_circulos'] = len(circ['circ']) == 5
     bc_ = await pg.evaluate("""()=>[...document.querySelectorAll('#sheet [data-action="bg-c"]')].filter(e=>e.getBoundingClientRect().width>0).map(b=>{const c=b.querySelector('.bg-ci'),rb=b.getBoundingClientRect(),rc=c?c.getBoundingClientRect():null;
       const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let abajo=true,hay=false,n;while(n=w.nextNode()){if(!n.textContent.trim()||(c&&c.contains(n.parentNode)))continue;hay=true;const rg=document.createRange();rg.selectNodeContents(n);const q=rg.getBoundingClientRect();if(!rc||q.top<rc.bottom-1)abajo=false}
-      return {tag:b.tagName,texto:(b.textContent||'').replace(/\\s+/g,' ').trim(),circulo:!!c,dentro:!!rc&&rc.left>=rb.left-.5&&rc.right<=rb.right+.5&&rc.top>=rb.top-.5&&rc.bottom<=rb.bottom+.5,nombre_abajo:hay&&abajo,alto:rb.height}})""")
+      const sin=b.cloneNode(true);sin.querySelectorAll('.bg-cu').forEach(x=>x.remove()); /* v7.81.1 · spec 6x.2 (K007): la marca «en {grupo}» va aparte, debajo del nombre */
+      return {tag:b.tagName,texto:(sin.textContent||'').replace(/\\s+/g,' ').trim(),circulo:!!c,dentro:!!rc&&rc.left>=rb.left-.5&&rc.right<=rb.right+.5&&rc.top>=rb.top-.5&&rc.bottom<=rb.bottom+.5,nombre_abajo:hay&&abajo,alto:rb.height}})""")
     R['ok_color_80Q10_cinco_botones_con_el_circulo_y_el_nombre_abajo_adentro'] = (len(bc_) == 5 and all(b['tag'] == 'BUTTON' and b['circulo'] and b['dentro'] and b['nombre_abajo'] and b['alto'] > 48 for b in bc_)
                                                                                  and [b['texto'] for b in bc_] == [T(f'c_{c}') for c in COLORES])
     R['ok_color_los_colores_son_los_de_D4_y_no_el_azul'] = sorted(c['fondo'] for c in circ['circ']) == sorted(circ['tok']) and circ['cta'] not in [c['fondo'] for c in circ['circ']]
