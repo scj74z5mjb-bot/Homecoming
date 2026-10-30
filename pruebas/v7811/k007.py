@@ -31,9 +31,22 @@ ROJO = """async (FONDO)=>{const f=new Function('return '+FONDO)();const R={};
   return R}"""
 QUITAR = """()=>{const b=document.querySelector('#sheet [data-action=debt-remove],#sheet [data-action=yearly-remove]');return b?{c:getComputedStyle(b).color,a:b.dataset.action}:null}"""
 MARCAS = """()=>{const out=[];document.querySelectorAll('#sheet .bg-c').forEach(b=>{const u=b.querySelector('.bg-cu');const r=b.getBoundingClientRect();
-  out.push({c:b.dataset.c,marca:u?u.textContent.replace(/\\s+/g,' ').trim():'',lineas:u?Math.round(u.getBoundingClientRect().height/parseFloat(getComputedStyle(u).lineHeight)):0,
+  const sr=u&&u.nextElementSibling&&u.nextElementSibling.classList.contains('sr')?u.nextElementSibling:u; /* v7.81.1 · 6x.2: el texto entero va en .sr; lo visible puede ir cortado por palabras */
+  out.push({c:b.dataset.c,marca:sr?sr.textContent.replace(/\\s+/g,' ').trim():'',visible:u?u.textContent.replace(/\\s+/g,' ').trim():'',lineas:u?Math.round(u.getBoundingClientRect().height/parseFloat(getComputedStyle(u).lineHeight)):0,
    cortada:u?u.scrollHeight>u.clientHeight+1:false,color:u?getComputedStyle(u).color:'',opacidad:u?getComputedStyle(u).opacity:'',dentro:r.left>=-0.5&&r.right<=innerWidth+0.5,
    ancho_ok:u?u.scrollWidth<=u.clientWidth+1:true})});return {m:out,sw:document.documentElement.scrollWidth,iw:innerWidth,muted:getComputedStyle(document.documentElement).getPropertyValue('--muted').trim()}}"""
+
+def cortada_bien(x):
+    """Lo visible es la marca entera, o sus primeras palabras enteras (sin coma al final) más «…»."""
+    v, f = x.get('visible', ''), x.get('marca', '')
+    if v == f:
+        return True
+    if not v.endswith('…'):
+        return False
+    w, F = v[:-1].split(' '), f.split(' ')
+    n = len(w)
+    return 0 < n < len(F) and F[:n - 1] == w[:-1] and F[n - 1].rstrip(',;:') == w[-1]
+
 
 async def main():
     R = {}; ERR = {}
@@ -78,6 +91,11 @@ async def main():
                 pre = 'en ' if lang == 'es' else 'in '
                 R[f'ok_{k}_marcas_dicen_{pre.strip()}'] = all(x['marca'].startswith(pre) for x in a['m'] if x['marca'])
                 R[f'ok_{k}_max_2_renglones'] = all(x['lineas'] <= 2 for x in a['m'])
+                # 6x.2 (30 oct): si no cabe, se corta por palabras con «…»; nada recortado de lado (con el corte de CSS: «Pasaje…», «fares o..»)
+                R[f'ok_{k}_corte_por_palabras'] = all(cortada_bien(x) for x in a['m'] if x['marca'])
+                R[f'ok_{k}_nada_recortado_de_lado'] = all(x['ancho_ok'] for x in a['m'])
+                if W == 440:   # a 440 las cuatro marcas de fábrica caben enteras: lo visible tiene que ser la marca entera (un corte que siempre deja «en…» falla aquí)
+                    R[f'ok_{k}_enteras_si_caben'] = all(x['visible'] == x['marca'] for x in a['m'])
                 R[f'ok_{k}_nada_se_sale'] = a['sw'] <= a['iw'] and all(x['dentro'] for x in a['m'])
                 R[f'ok_{k}_color_muted_sin_opacidad'] = all(x['opacidad'] == '1' for x in a['m'] if x['marca'])
                 # dos grupos en verde: Pasajes también en verde
@@ -88,6 +106,7 @@ async def main():
                     R[f'ok_{k}_verde_nombra_a_los_dos'] = 'Comida' in V.get('marca', '') and 'Pasajes' in V.get('marca', '')
                 R[f'ok_{k}_celeste_sin_marca_ya_nadie'] = {x['c']: x for x in d['m']}.get('celeste', {}).get('marca') == ''
                 R[f'ok_{k}_dos_verdes_max_2_renglones'] = V.get('lineas', 9) <= 2 and d['sw'] <= d['iw']
+                R[f'ok_{k}_dos_verdes_corte_por_palabras'] = all(cortada_bien(x) for x in d['m'] if x['marca']) and all(x['ancho_ok'] for x in d['m'])
                 await ctx.close()
         await b.close()
     srv.shutdown()

@@ -19,7 +19,7 @@ async def caso(nueva, motor):
     for tema in ('dark', 'light'):
         ctx, pg, errs = await nueva(oscuro=(tema == 'dark'), init='window.HC_RESPALDO=true')   # v7.62 · U1: «Tu respaldo ›» está apagado en la beta; la prueba es de su «Atrás»
         await inyectar(pg, estado(tres_deudas(), theme=tema))
-        TXT, RED = await token(pg, '--text'), await token(pg, '--red')
+        TXT, RED = await token(pg, '--text'), (await token(pg, '--red-text') or await token(pg, '--red'))  # v7.81.1 · spec 6x.1 (K007): las palabras rojas, también «Borrar todo», usan --red-text (de noche #F47C7C)
         for puerta, k in (('mas', 'set_more'), ('respaldo', 'set_sync_door')):
             await ajustes_abrir(pg)
             await tocar_fila_ajuste(pg, await pg.evaluate("(k)=>I18N.es[k]", k))
