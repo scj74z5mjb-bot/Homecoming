@@ -1072,8 +1072,8 @@ async def w1_01(E, o):
         await P.ir('savings')
         tm = await P.texto('#payOrder')
         o.tiene(f'{lang}: Tu plata resta lo mismo', tm, '−₡50,000')
-        sub = limpio(await P.ev("()=>t('mn_o_debts_s')"))
-        o.tiene(f'{lang}: spec U7, prueba 1: la fila de Tu plata «Tus pagos de este mes −₡50,000» (los tres, el mismo número)', tm, sub + ' −₡50,000')
+        sub = limpio(await P.ev("()=>t('mn_o_debts_done')"))   # v7.82.1 · spec 6y.1 (K003 A): sin deudas con saldo el ✓ sale siempre (antes «Tus pagos de este mes», mn_o_debts_s)
+        o.tiene(f'{lang}: spec U7, prueba 1, con 6y.1: la fila de Tu plata «Pagadas este mes ✓ −₡50,000» (los tres, el mismo número)', tm, sub + ' −₡50,000')
         await P.cerrar()
     # el pago de antes del día de pago (20 de setiembre, ₡9,999) no entra; con uno de hoy (2 de octubre) suman
     P = await E.nueva(estado(ds, [pago('x', 'b', '2026-09-28', 50000, 3000), pago('z', 'c', '2026-10-02', 20000, 0), pago('e', 'c', '2026-10-01', 7777, 0, extra=True)], budget=65000, payday=24))
