@@ -22,8 +22,8 @@ APP = os.environ.get('APP') or os.path.join(os.path.dirname(os.path.abspath(__fi
 CHROME = os.environ.get('CHROME') or '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'
 RELOJ = '2026-10-15T10:00:00'
 
-ES_TOUR = 'Cada logro trae un sticker. Tocá para abrir tu álbum y ver cómo se gana cada sticker.'
-EN_TOUR = 'Each milestone brings a sticker. Tap to open your album and see how each sticker is earned.'
+ES_TOUR = 'Tocá para abrir tu álbum y ver cómo se gana cada sticker.'   # 6w.12.3: solo la oración de la tarjeta
+EN_TOUR = 'Tap to open your album and see how each sticker is earned.'
 
 # Que no salga ningún recorrido solo ni la bienvenida.
 SIN_TOUR = "S.onboarded=true;S.tourDone=true;S.toured=true;S.tips={today:true,debts:true,money:true,progress:true};"

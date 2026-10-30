@@ -218,7 +218,7 @@ ESP = r"""()=>{
     if(d.balance>.005&&p>0&&isFinite(p)){const s=(qm?monthDate(qm):debtEndDate(d,P,mp)).toLowerCase();let mi=-1;
       for(let i=0;i<12;i++){if(s.startsWith(monthName(i).toLowerCase())){mi=i;break}}
       const y=+((s.match(/(\d{4})\s*$/)||[])[1]);r.mi=mi;r.year=y;r.diff=(y-now.getFullYear())*12+(mi-now.getMonth());
-      r.fecha=t('date_my_short',{month:A[mi],year:y});r.endStr=s;r.payoff=p;r.shift=!qm&&monthDone(d,mp)?1:0;r.quieta=!!qm;r.sinShift=p-1;}
+      r.fecha=t('date_my_short',{month:A[mi],year:y});r.endStr=s;r.payoff=p;r.shift=!qm&&monthDone(d,mp)?1:0;r.quieta=!!qm;r.hoyStr=debtEndDate(d,P,mp).toLowerCase();r.sinShift=p-1;}
     return r};
   const pend0=rank(S.debts,S.method).map(i=>S.debts[i]),key=d=>{const r=info(d);return r.payoff>0?r.payoff+r.shift:1e9};
   const pend=pend0.slice().sort((a,b)=>key(a)-key(b)); /* v7.82 · spec 6w.12.2: por fecha, la que termina antes primero; empates y sin fecha en el orden del plan (sort estable) */
@@ -778,7 +778,7 @@ async def c12_pago_del_mes(b):
         pop = [d for d in E['pend'] if d['id'] == 'd2'][0]
         # control: con el pago del mes anotado el mes de debtEndDate corre uno respecto de payoff-1 (si no, no se distingue usar payoff solo)
         # v7.82 · spec 6w.12.1: con fecha quieta el mes ya no corre (es la del plan quieto); sin ella corre uno como antes
-        G['ok_control_el_mes_corre'] = E['monthDoneAny'] and ((pop['shift'] == 1 and pop['diff'] == pop['sinShift'] + 1) or (pop.get('quieta') and pop['shift'] == 0))
+        G['ok_control_el_mes_corre'] = E['monthDoneAny'] and ((pop['shift'] == 1 and pop['diff'] == pop['sinShift'] + 1) or (pop.get('quieta') and pop['endStr'] != pop.get('hoyStr')))   # con fecha quieta: el caso distingue si la quieta no es la de hoy
         med = {'popular': {'diff': pop['diff'], 'sin_corrimiento': pop['sinShift'], 'fecha': pop['fecha']}}
         return caso('c12_pago_del_mes', G, med, errs)
     finally:
@@ -1224,7 +1224,10 @@ async def c21_hoy_se_va_primero(b):
             H1 = await pg.evaluate(HOY, {'primero': NT[lang]['primero'], 'way': X['l']['way'], 'fecha': first.get('fecha'), 'nombre': first.get('name')})
             G[f'ok_control_hay_deuda_con_fecha_{k}'] = bool(first.get('fecha'))
             if est == 'pago_del_mes':
-                G[f'ok_control_el_mes_corre_{k}'] = first.get('shift') == 1 or (first.get('quieta') and first.get('shift') == 0)   # 6w.12.1
+                # 6w.12.1: con fecha quieta, en este ejemplo la primera deuda da el mismo mes quieto que el de hoy, así que el caso ya no distingue el corrimiento:
+                # queda como dato; lo que distingue la quieta de la de hoy lo mide v782/fechaquieta.py (ok_control_hoy_y_quieta_difieren)
+                G_info = {'shift': first.get('shift'), 'quieta': first.get('quieta'), 'fecha': first.get('endStr'), 'hoy': first.get('hoyStr')}
+                med[f'mes_corre_{k}'] = G_info
             G[f'ok_{k}_cajita_se_va_primero'] = H1['hay'] and not H1['hay_camino'] and not H1['pct']
             fe, no = H1.get('fecha'), H1.get('nombre')
             G[f'ok_{k}_mes_corto_y_anio_de_la_proxima'] = bool(fe) and norm(fe['txt']).lower().strip(' ·') == first.get('fecha', '').lower()
