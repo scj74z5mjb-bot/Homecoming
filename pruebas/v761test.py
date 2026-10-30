@@ -246,7 +246,7 @@ P15_DEUDAS = [deuda('a', 'Tarjeta', 'card', 300000, 55000, 5, apr=36), deuda('b'
 async def p15_abrir(nueva, reducir=False):
     ctx, pg, errs = await nueva(reloj=None, reducir=reducir)
     await inyectar(pg, estado(P15_DEUDAS, fund={'balance': 150000, 'monthly': 20000}, essentials=400000, budget=100000))
-    await ir(pg, 'savings'); await esperar(pg, 1600)
+    await ir(pg, 'progress'); await esperar(pg, 1600)   # v7.82 · spec 6w.7: la barra del ahorro está en Progreso (tarjeta #fundProg); en Tu plata ya no hay barra
     await pg.evaluate(MUESTREO)
     return ctx, pg, errs
 
@@ -265,7 +265,7 @@ async def p15(nueva):
     # 1) el caso de Wilmer: Tu plata → Tus deudas → Ya pagué → Anotar el pago
     ctx, pg, errs = await p15_abrir(nueva)
     R['p15_reposo'] = (await barra(pg, 200))[-1][1]
-    await pg.click('#view [data-action=month]'); await esperar(pg, 700)
+    await pg.evaluate("shMonth()"); await esperar(pg, 700)   # v7.82: desde Progreso no hay fila «Tus deudas»; se abre la misma hoja del mes
     await pg.click('#mpPay'); await esperar(pg, 700)   # v7.64 · P23: un solo «Ya pagué», que anota la fila elegida (la primera pendiente)
     await pg.evaluate("window.__bar.length=0")
     await pg.click('[data-action=pay-confirm]'); m = await barra(pg, 1800)
@@ -283,7 +283,7 @@ async def p15(nueva):
     # 3) cuando sí cambia lo ahorrado: «Agregué» ₡50,000 (12 % → 16 %): se mueve desde donde estaba, no desde 0
     ctx, pg, errs = await p15_abrir(nueva)
     R['p15_reposo3'] = (await barra(pg, 200))[-1][1]
-    await pg.click('#view [data-action=fund][data-k=add]'); await esperar(pg, 600)
+    await pg.evaluate("shFund('add')"); await esperar(pg, 600)   # v7.82: «Agregué» quedó en Tu plata; la misma hoja, abierta con la barra de Progreso detrás
     await pg.fill('#fAmt', '50000'); await pg.evaluate("window.__bar.length=0"); await pg.click('[data-action=fund-save]'); m = await barra(pg, 1800)
     R['p15_agregue_min'] = min(x[1] for x in m); R['p15_agregue_final'] = m[-1][1]
     R['p15_agregue_intermedios'] = sum(1 for x in m if R['p15_reposo3'] + 0.3 < x[1] < m[-1][1] - 0.3)   # sube de a poco (la transición de siempre), no salta
@@ -292,7 +292,7 @@ async def p15(nueva):
     # 4) control: llegar a Tu plata desde otra pestaña sigue animando desde 0 hasta su lugar
     ctx, pg, errs = await p15_abrir(nueva)
     await ir(pg, 'today'); await esperar(pg, 400); await pg.evaluate("window.__bar.length=0")
-    await ir(pg, 'savings'); m = await barra(pg, 1800)
+    await ir(pg, 'progress'); m = await barra(pg, 1800)
     R['p15_llegar_primer_cuadro'] = m[0][1] if m else None
     R['ok_control_p15_llegar_anima_desde_cero'] = len(m) > 20 and m[0][1] < 1 and abs(m[-1][1] - R['p15_reposo']) < 0.5
     R['errores_p15_llegar'] = errs; await ctx.close()

@@ -22,7 +22,8 @@ TX = {'es': {'now': 'Tenés hoy', 'miss': 'Te faltan', 'mo': 'Ahorro al mes', 'w
 
 
 async def abrir(pg):
-    await a_pestana(pg, 'savings')
+    await a_pestana(pg, 'progress')   # v7.82 · spec 6w.7: la tarjeta del ahorro, con «Siguiente paso», está en Progreso
+    await pg.locator('#savNext').scroll_into_view_if_needed()
     await pg.click('#savNext'); await esperar(pg, 900)
 
 

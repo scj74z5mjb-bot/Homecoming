@@ -29,7 +29,7 @@ return {cuantas:L.length,cajitas:cj.length,top:r.top,abajo_de_cajitas:cj.length=
 
 
 async def medir(pg, rate):
-    rots = [await t(pg, k) for k in ('eb_hours', 'eb_until', 'eb_fund', 'eb_way')]
+    rots = [await t(pg, k) for k in ('eb_hours', 'eb_until', 'eb_fund', 'hoy_first')]   # v7.82 · spec 6w.7
     return await pg.evaluate(js(LINEA_JS), [await t(pg, 'apr_note', rate=rate), rots])
 
 

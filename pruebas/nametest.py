@@ -105,7 +105,14 @@ async def main():
       await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(250)
       vistos[tb]=await pg.evaluate("(r)=>({inj:!!document.querySelector('#view u'),txt:document.getElementById('view').textContent.includes(r)})",raro)
     R['escape_no_injection']=all(not v['inj'] for v in vistos.values())
-    R['escape_text_shown']=vistos['debts']['txt'] and vistos['savings']['txt']
+    # v7.82 · spec 6w.7: los gastos del año ya no están en la tarjeta de Tu plata sino en la lista de «Ver los {n} gastos del año ›»;
+    # y «Tu lista» de Progreso (6w.2) muestra los nombres de las deudas
+    await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(250)
+    await pg.locator('#yrSee').scroll_into_view_if_needed(); await pg.click('#yrSee'); await pg.wait_for_timeout(600)
+    vistos['yrlist']=await pg.evaluate("(r)=>({inj:!!document.querySelector('#sheetBody u'),txt:document.getElementById('sheetBody').textContent.includes(r)})",raro)
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
+    R['escape_no_injection']=all(not v['inj'] for v in vistos.values())
+    R['escape_text_shown']=vistos['debts']['txt'] and vistos['yrlist']['txt'] and vistos['progress']['txt']
     await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
     await pg.click('#view [data-action=dhist] >> nth=0'); await pg.wait_for_timeout(350)
     R['escape_debt_view']=await pg.evaluate("(r)=>!document.querySelector('#sheetBody u')&&document.querySelector('#sheetBody h3').textContent===r",raro)

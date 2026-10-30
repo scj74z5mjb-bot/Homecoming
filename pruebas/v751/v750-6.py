@@ -16,8 +16,8 @@ RELOJ='2026-09-30T10:00:00-06:00'
 
 # lo que se ve de la deuda d1, del gasto y.y1 y del día de pago, y si cuadra con el calendario
 MIRAR=r"""()=>{closeSheet(true);const out={};const y=S.yearly.find(x=>x.id==='y1'),d=S.debts.find(x=>x.id==='d1');
-  tab='savings';render();const row=document.querySelector('[data-action=yearly-view][data-id=y1]');out.fila=row?row.innerText.replace(/\s+/g,' ').trim():null;
-  out.tuPlata_undefined=/undefined|NaN/.test($('view').innerText);
+  tab='savings';render();out.tuPlata_undefined=/undefined|NaN/.test($('view').innerText);
+  shYrList();const row=document.querySelector('#sheet [data-action=yearly-view][data-id=y1]');out.fila=row?row.innerText.replace(/\s+/g,' ').trim():null;out.lista_undefined=/undefined|NaN/.test($('sheet').innerText);closeSheet(true); /* v7.82 · spec 6w.7: las filas, en su pantalla */
   shYearlyView('y1');const sh=$('sheet').innerText;out.hoja=(sh.match(/Se paga[^\n]*|faltan[^\n]*/)||[''])[0];out.hoja_undefined=/undefined|NaN/.test(sh);out.hoja_meses_con_decimales=/\d[.,]\d+ meses/.test(sh);closeSheet(true);
   const ics=remindersICS()||'';out.ics_pago=(ics.match(/DTSTART:(\d{8})T080000/)||[])[1];
   const m=ics.match(/UID:homecoming-d1@homecoming\.app\r?\nDTSTAMP:[^\r\n]*\r?\nDTSTART:(\d{4})(\d\d)(\d\d)T090000/);out.ics_d1=m?+m[3]:null;out.ics_d1_largo_mes=m?new Date(+m[1],+m[2],0).getDate():null;
@@ -49,7 +49,7 @@ def revisar(k,r,esp):
   assert isinstance(r['mes'],int) and 1<=r['mes']<=12,(k,r)
   assert isinstance(r['payday'],int) and 1<=r['payday']<=31,(k,r)
   assert isinstance(r['due'],int) and 1<=r['due']<=31,(k,r)
-  assert not r['tuPlata_undefined'] and not r['hoja_undefined'] and not r['hoja_meses_con_decimales'],(k,r)
+  assert not r['tuPlata_undefined'] and not r.get('lista_undefined') and not r['hoja_undefined'] and not r['hoja_meses_con_decimales'],(k,r)
   assert r['fila'] and r['esperado_mes'] and r['esperado_mes'] in r['fila'],(k,r)
   assert r['hoy_pago']==r['ics_pago'],(k,'Hoy y el calendario',r)
   if r['payday']<=28: assert r['hoy_dice']==r['payday'],(k,'Hoy dice otro día',r)

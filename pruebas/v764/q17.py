@@ -52,15 +52,21 @@ return {tarjeta:R(card),barras,add:bt(add),use:bt(use),sig:cj(sig),fl:cj(fl)}"""
 
 
 async def medir(pg, R, k, est, lang, W):
-    await a_pestana(pg, 'savings')
+    # v7.82 · spec 6w.7 («Todo», Wilmer 30 oct 04:22:21Z): en Tu plata quedan el saldo, «Agregué» y «Usé» y la fila «Cómo va tu ahorro ›»; la barra
+    # de 18 px y las dos cajitas («Siguiente paso», «Entradas y salidas») pasan a la tarjeta del ahorro de Progreso, con el mismo código
     sig_txt = TX[lang]['sav_next_eb']
+    await a_pestana(pg, 'savings')
+    dt = await pg.evaluate(js(AHORRO_JS), [await t(pg, 'eb_fund'), await t(pg, 'sav_add'), await t(pg, 'sav_use'), sig_txt, await t(pg, 'fl_open')])
+    R[f'info_{k}_tu_plata'] = dt
+    R[f'ok_control_{k}_botones'] = bool(dt.get('add') and dt.get('use'))
+    R[f'ok_{k}_tu_plata_sin_barra_ni_cajitas'] = not dt.get('barras') and dt.get('sig') is None and dt.get('fl') is None
+    R[f'ok_{k}_tu_plata_fila_como_va'] = bool(await pg.evaluate(js("return busca(view(),arg,'empieza').some(e=>vis(botonDe(e)||e))"), await t(pg, 'sav_how')))
+    await a_pestana(pg, 'progress')
     d = await pg.evaluate(js(AHORRO_JS), [await t(pg, 'eb_fund'), await t(pg, 'sav_add'), await t(pg, 'sav_use'), sig_txt, await t(pg, 'fl_open')])
     R[f'info_{k}'] = d
     R[f'ok_control_{k}_tarjeta'] = d.get('tarjeta') is not None
-    R[f'ok_control_{k}_botones'] = bool(d.get('add') and d.get('use'))
     bar = (d.get('barras') or [None])[0]
     R[f'ok_{k}_barra_18'] = bar is not None
-    R[f'ok_{k}_agregue_y_use_debajo_de_la_barra'] = bool(bar and d.get('add') and d.get('use')) and min(d['add'][1], d['use'][1]) >= bar[3] - 1
     papel, pelo = await color_token(pg, '--ink'), await color_token(pg, '--hair')  # «color papel, como en la Q»: la Q usó --ink (fondo de la página: #F6F1E7 de día)
     for nm in ('sig', 'fl'):
         c = d.get(nm)
@@ -70,7 +76,7 @@ async def medir(pg, R, k, est, lang, W):
         R[f'ok_{k}_{nm}_una_flechita'] = c['chev'] == 1
         R[f'ok_{k}_{nm}_papel'] = mismo_color(c['fondo'], papel)
         R[f'ok_{k}_{nm}_borde_hair'] = all(w > 0 and s != 'none' and mismo_color(col, pelo) for w, s, col in c['borde'])
-        R[f'ok_{k}_{nm}_debajo_de_los_botones'] = bool(d.get('add') and d.get('use')) and c['rect'][1] >= max(d['add'][3], d['use'][3]) - 1
+        R[f'ok_{k}_{nm}_debajo_de_la_barra'] = bool(bar) and c['rect'][1] >= bar[3] - 1   # v7.82: en Progreso no hay «Agregué»/«Usé»; las cajitas van debajo de la barra
     s, f = d.get('sig'), d.get('fl')
     if s and f:
         if W >= 360:
@@ -116,7 +122,7 @@ async def caso(nueva):
     for lang in ('es', 'en'):
         k = f'390_{lang}_sin_ahorro'
         ctx, pg, errs = await nueva(W=390, H=844, est=EST(lang=lang, fund={'balance': 0, 'monthly': 20000, 'log': []}))
-        await a_pestana(pg, 'savings')
+        await a_pestana(pg, 'progress')   # v7.82 · 6w.7
         R[f'ok_control_{k}_tarjeta'] = bool(await pg.evaluate(js("return busca(view(),arg,'igual').length"), await t(pg, 'eb_fund')))
         R[f'ok_{k}_sin_entradas_y_salidas'] = not await pg.evaluate(js("return busca(view(),arg,'empieza').some(e=>vis(botonDe(e)||e))"), await t(pg, 'fl_open'))
         R[f'errores_{k}'] = errs; await ctx.close()

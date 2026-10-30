@@ -30,7 +30,7 @@ async def caso(nueva):
     for W, H in ((390, 844), (320, 568)):
         ctx, pg, errs = await nueva(W=W, H=H, est=EST())
         lugares = {}
-        await a_pestana(pg, 'savings')
+        await a_pestana(pg, 'progress')   # v7.82 · spec 6w.7: la barra del ahorro está en Progreso
         lugares['ahorro'] = await pg.evaluate(BARRAS_JS)
         await a_pestana(pg, 'progress')
         R[f'info_{W}_progreso_pestana'] = await pg.evaluate(BARRAS_JS)

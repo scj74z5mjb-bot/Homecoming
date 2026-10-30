@@ -26,11 +26,12 @@ async def main():
     for lang in ('es','en'):
       await pg.evaluate("l=>{S.lang=l;save();__T.length=0;tab='today';render();}",lang); await pg.wait_for_timeout(300)
       lead=await pg.evaluate("document.querySelector('#view .lead').textContent.trim()")
-      await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(300)
+      await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(300)  # v7.82 · spec 6w.6: el ahorro pasó a Progreso
       await pg.click('#savNext'); await pg.wait_for_timeout(400)
       goal=await pg.evaluate("[...document.querySelectorAll('#sheetBody .cajita')].map(c=>c.querySelector('.num')).filter(Boolean).map(e=>e.textContent).find(x=>/2026|2027|2028/.test(x))||''")
       await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
-      rows=await pg.evaluate("[...document.querySelectorAll('#view .row-btn[data-action=yearly-view] .amt small')].map(e=>e.textContent.trim())")
+      rows=await pg.evaluate("tab='savings';render();shYrList();[...document.querySelectorAll('#sheet .row-btn[data-action=yearly-view] .amt small')].map(e=>e.textContent.trim())")  # v7.82 · spec 6w.7: las filas, en su pantalla
+      await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
       T=await pg.evaluate("__T.slice()")
       # lo que se espera ver, calculado con las mismas funciones de la app (el texto visible no cambia)
       esp=await pg.evaluate("""()=>{const d=today();const days=t('days').split(',');const w=days[(d.getDay()+6)%7],m=monthName(d.getMonth());

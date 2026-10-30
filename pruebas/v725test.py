@@ -182,14 +182,16 @@ async def main():
 
     # 6) ahorro: marcas, entradas y salidas, no usar más de lo que hay, deshacer
     ctx,pg,errs=await nueva()
-    await estado(pg,tb='savings')
+    await estado(pg,tb='progress')   # v7.82 · spec 6w.7: la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas» están en la tarjeta del ahorro de Progreso
     R['fund_marks']=await pg.evaluate("[...document.querySelectorAll('.fundmarks span')].map(e=>e.textContent+(e.classList.contains('on')?'✓':''))")==['1 mes✓','2 meses✓','3 meses']
     R['months_down']=await pg.evaluate("monthsText(2.25)")=='2.2 meses'
+    await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(300)   # «Agregué» y «Usé» siguen en Tu plata
     await pg.click('[data-action=fund][data-k=use]'); await pg.wait_for_timeout(350)
     await pg.fill('#fAmt','2.000.000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(300)
     R['fund_use_over_blocked']=await pg.evaluate("S.fund.balance===1800000&&$('fErr').textContent.includes('No podés usar más')")
     await pg.fill('#fAmt','50.000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(400)
     R['fund_logged']=await pg.evaluate("(()=>{const x=S.fund.log[S.fund.log.length-1];return S.fund.balance===1750000&&x.amount===-50000&&x.date==='2026-09-27'})()")
+    await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(300)
     await pg.click('[data-action=fund-log]'); await pg.wait_for_timeout(450)
     fl=await pg.evaluate(f"""(()=>{{const m={MONEY},sh=document.getElementById('sheet'),rows=[...sh.querySelectorAll('.row-btn')],cj=[...sh.querySelectorAll('#flCajitas .cajita .num')].map(e=>m(e.textContent));
       const signed=rows.map(r=>{{const t=r.querySelector('.amt').textContent;return (t.includes('−')?-1:1)*m(t)}});return {{n:rows.length,cajitas:cj.length,start:cj[0],sum:signed.reduce((a,x)=>a+x,0),now:cj[cj.length-1]}}}})()""")
@@ -204,7 +206,7 @@ async def main():
     R['errors_6']=errs; await ctx.close()
     # la fecha de la meta no se salta un mes a fin de mes (31 de agosto + 1 mes = setiembre, no octubre)
     ctx,pg,errs=await nueva(cuando='2026-08-31T10:00:00-06:00')
-    await estado(pg,'S.fund.balance=2340000;S.fund.monthly=60000',tb='savings')
+    await estado(pg,'S.fund.balance=2340000;S.fund.monthly=60000',tb='progress')   # v7.82 · 6w.7
     await pg.click('#view [data-action=sav-next]'); await pg.wait_for_timeout(400)   # v7.64 · L32 4b-a: la frase larga con la fecha vive en la hoja de «Siguiente paso»
     R['eta_month']=await pg.evaluate("(()=>{const t=document.getElementById('sheetBody').textContent.toLowerCase();return t.includes('set. 2026')&&!t.includes('oct')})()")   # v7.66.2 · 6r.4: la fecha va en la cajita «Llegás» con el mes corto («Set. 2026»); octubre sería el mes saltado
     R['errors_eta']=errs; await ctx.close()

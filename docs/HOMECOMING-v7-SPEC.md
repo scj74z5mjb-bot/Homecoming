@@ -3893,6 +3893,86 @@ Son 15 nombres para las 20 filas de Diseño. `bgl` cuenta 2 (grupo y «Otros»),
 ### 6v.6 · Textos
 No hay frases nuevas. «‹ Atrás» usa la clave `ob_back`, que ya existe en español («Atrás») y en inglés («Back»).
 
+## 6w, v7.82 (30 oct) · Progreso: «Tu lista», el ahorro y los logros (P005, P053, P054)
+
+### 6w.1 · Decidido (con la hora)
+- Wilmer eligió la forma en la página de Diseño: «A3b con cuenta regresiva» (30 oct 04:10:27Z, «A3b con cuenta regresiva y ya respondí el resto revisa bien»). Sin sello (03:34:07Z, «el sello no me gustó»). Entra antes de la beta (pregunta 4 = C, guardada 04:10:12Z). Maqueta: rama de Diseño, `docs/investigacion/2026-10-30/progreso-explorar/maqv4.py` (A3bc) e INFORME §9; fotos en `/mnt/project-files/diseno/progreso-30oct/fotos/elegida/`.
+- **Textos de 6w.4 y 6w.9 APROBADOS:** Wilmer, tarjeta «Sí, así», 30 oct 04:30:04Z.
+- **Sin la frase de abajo:** Wilmer, 04:22:45Z: «Quita ese texto de cuanto falta para que se tache, es innecesario». App lo lee como la frase «Cuánto falta para que se tache cada una, si seguís así.»; la cuenta regresiva de cada fila se queda (la eligió a las 04:10:27Z). Si quiso decir otra cosa, lo corrige.
+- **Equilibrio «Todo» (P053):** Wilmer, tarjeta, 04:22:21Z. Ver 6w.7.
+- **Stickers (P054):** Wilmer, tarjeta, 04:22:28Z: la tira de stickers de Progreso se cambia por una fila «Tus logros». El tarrito se queda. Ver 6w.8.
+- Maqueta del equilibrio y de la fila: rama de Diseño, `docs/investigacion/2026-10-30/progreso-explorar/equi.py` e INFORME §2; fotos `eq-*` en `/mnt/project-files/diseno/progreso-30oct/fotos/` (ahí «En qué orden se van» es la versión vieja: manda 6w.2, y «Este mes bajaste 22 h» es solo ilustración, no entra).
+
+### 6w.2 · Qué se ve
+En la pestaña Progreso, una tarjeta nueva entre el tarrito y «Logros».
+1. Arriba, a la izquierda, el rótulo «Tu lista». A la derecha, el contador «Ya se fueron {n} de {total}» (con 1: «Ya se fue 1 de {total}»). El contador sale solo desde la primera deuda pagada.
+2. Las deudas pendientes, una fila por deuda, en el orden del plan (el mismo de «Orden de ataque»). Cada fila lleva un círculo con su número, del color de la deuda, el nombre y debajo «{cuánto falta} · {mes corto} {año}» (por ejemplo «en 1 año y 11 meses · feb. 2029»). Lo que falta va en negrita; el mes y el año, en gris y sin partirse en dos renglones.
+3. La primera pendiente es «la próxima»: va resaltada con un fondo suave del color de su deuda, con «La próxima» arriba del nombre, y el nombre en la letra serif grande.
+4. El número de cada fila es su lugar en la lista completa: las pagadas cuentan primero. Con la Tarjeta BAC pagada, el Préstamo Popular es el 2 y el Carro el 3.
+5. Debajo, si hay al menos una pagada: una raya, el rótulo «Tachadas» y una pastilla por deuda pagada, con ✓ y el nombre tachado, en el orden en que se pagaron.
+6. Sin frase al final (Wilmer, 04:22:45Z).
+7. Si no hay deudas, la tarjeta no sale. Si todas están pagadas, no hay filas pendientes: solo el contador y las tachadas.
+
+### 6w.3 · De dónde salen los datos (no hay cuenta nueva)
+- **El mes de cada deuda** es el de `debtEndDate`, la misma cuenta que «Terminás» en Deudas y la fecha de cada hoja de deuda. Si el plan no termina para esa deuda (sin mes), la fila lleva solo el nombre, sin la línea de abajo.
+- **Cuánto falta** es la resta de meses de calendario entre el mes de hoy y ese mes. Con 0, «este mes». Con 12 o más, años y meses («en 2 años y 11 meses»; «en 1 año»; «en 3 meses»). No redondea: es la misma fecha, dicha de otra forma.
+- **Pagada** es una deuda que no está quitada y cuyo saldo llegó a 0 con los pagos anotados. Una deuda quitada a mano no cuenta ni arriba ni abajo, ni en el total del contador.
+- Con avalancha, el orden del plan no siempre es el de las fechas: una fila de abajo puede terminar antes que la de arriba. Se muestra así, con su propia fecha (lo dijo el revisor de Diseño, 30 oct ~04:13Z).
+
+### 6w.4 · Textos nuevos (aprobados 04:30:04Z; ES / EN, paridad 1:1)
+- «Tu lista» / «Your list»
+- «La próxima» / «Next up»
+- «Tachadas» / «Crossed off»
+- «Ya se fue 1 de {total}» / «1 of {total} gone»; «Ya se fueron {n} de {total}» / «{n} of {total} gone»
+- «en {tiempo}» / «in {tiempo}»; «este mes» / «this month»; «{n} año» y «{n} años» / «{n} year» y «{n} years»; «{n} mes» y «{n} meses» / «{n} month» y «{n} months»; «{años} y {meses}» / «{años} and {meses}»
+El mes corto y el año usan el formato que ya existe («feb. 2029», «sept.» en español; «Feb 2029» en inglés).
+
+### 6w.5 · Medidas
+- A 320, 375, 390 y 440 px, de día y de noche, en español y en inglés: nada se sale; el mes y el año no se parten; un nombre largo baja de renglón sin tapar el número.
+- La pastilla tachada tiene contraste de 4,5:1 o más de día y de noche (en la maqueta daba 4,46:1 de día).
+- Con «reducir movimiento» no hay animación nueva. La tarjeta no se mueve sola.
+
+### 6w.7 · Equilibrio entre pestañas (P053, «Todo»)
+- **Tu plata:** el ahorro de emergencia se queda con su saldo, «2,2 meses de lo básico», «Agregué» y «Usé». Debajo, una fila nueva «Cómo va tu ahorro ›» que lleva a Progreso, a la tarjeta del ahorro. Salen de Tu plata la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas».
+- **Tu plata, gastos del año:** «Apartá al mes» se queda. Las filas de cada gasto se esconden detrás de una fila «Ver los {n} gastos del año ›» (con 1: «Ver el gasto del año ›») que abre la lista que hoy se ve en la tarjeta. «+ Agregar un gasto del año» se queda.
+- **Progreso:** una tarjeta nueva «Ahorro de emergencia» (rótulo que ya existe) entre «Tu lista» y la fila de logros, con el saldo, «{n} de lo básico», la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas», tal como hoy están en Tu plata (mismo código, mismas cuentas, mismas hojas).
+- **Hoy:** la cajita del 3 % («Cuánto del camino llevás») pasa a ser «Se va primero», con el mes corto y el año de la próxima deuda en grande y su nombre debajo (la misma deuda y la misma fecha que «La próxima» de «Tu lista»). Al tocarla, va a Progreso. Si no hay deuda pendiente con fecha, la cajita queda como hoy (el 3 %). El 3 % sigue en el tarrito de Progreso.
+- Riesgo que dijo Diseño: «Se va primero» queda debajo de «Tu próximo pago», que puede nombrar otra deuda. Se mira en la prueba con personas.
+- Las cuentas no cambian: todo lo que se mueve usa las funciones de hoy.
+
+### 6w.8 · La fila «Tus logros» (P054)
+- En Progreso, la tarjeta «Logros» con la tira de stickers se cambia por una fila «Tus logros · {have} de {need} ›» que abre el álbum (la misma pantalla que hoy abre «Tu álbum»). El tarrito no cambia.
+- Los logros, los stickers, el álbum y sus cuentas no cambian. Los avisos de logro nuevo siguen igual.
+
+### 6w.9 · Textos nuevos de 6w.7 y 6w.8 (aprobados 04:30:04Z; ES / EN)
+- «Cómo va tu ahorro» / «How your savings are going»
+- «Ver los {n} gastos del año» / «See the {n} yearly expenses»; «Ver el gasto del año» / «See the yearly expense»
+- «Se va primero» / «Goes first»
+- «Tus logros» / «Your achievements»
+Lo demás ya existe («Ahorro de emergencia», «Siguiente paso», «Entradas y salidas», «{have} de {need}»).
+
+### 6w.10 · Cómo lo construyó App (30 oct; sin texto nuevo)
+- **El color de cada deuda:** el código no guarda un color por deuda; el único lugar donde una deuda tiene color es el anillo de «Debés en total». «Tu lista» usa ese mismo color (`ringColor`, la cuenta de `shTotal`: por saldo de mayor a menor, `--ring-1` a `--ring-5`, y con más de 6 deudas las más pequeñas en `--line`, como «Otras N»). Así una deuda se ve igual en los dos lugares. Ojo: si los saldos cambian de orden, el color cambia en los dos. Un color fijo por deuda es una decisión aparte de Wilmer (P007). Así lo leyó también la prueba independiente.
+- **«Pagada»** usa `liveName` (la misma regla que nombra a una deuda en ₡0, 8e.7), y «pendiente» es lo contrario; así una deuda nunca sale en las dos partes.
+- **El mes** es el de `debtEndDate` (plan(), `payoff` y `monthDone`), dicho con `monthShort`. Hoy esa fecha solo se ve en el paso 5 de Armá tu plan; Deudas no tiene una fecha por deuda.
+- **El «·»** entre lo que falta y el mes se dibuja con CSS y se esconde si el mes baja de renglón (a 320 px), para que ninguna línea empiece con «·».
+- **«Ver los {n} gastos del año»** abre una pantalla completa (6v: las hojas largas son pantallas), con «Gastos del año» de título. Tocar un gasto abre su hoja encima y «Atrás» vuelve a la lista.
+- **«Tus logros»** queda como fila suelta (como «¿Cómo funciona esta pantalla?»), con el mismo `id` de la tarjeta vieja: el paso 2 del recorrido de Progreso la ilumina. Ese paso dice «Tocá una cajita para ver cómo se gana», que ahora se cumple recién dentro del álbum. Cambiar esa frase necesita el sí de Wilmer; queda en la lista de preguntas.
+- **Sin ahorro de lo básico** (`essentials` en 0), la tarjeta de Progreso muestra la frase y el botón de siempre; Tu plata también los sigue mostrando.
+
+### 6w.11 · Arreglo sin cambio de diseño (30 oct)
+- **Una pantalla que se vuelve a dibujar se queda donde estaba** (como ya pedía 6l Q). Venía de la v7.81: con «Más» bajada hasta el fondo, si se volvía a dibujar (por ejemplo, al llegar algo del respaldo), la vista subía unos 36 px. La causa: el título de la pantalla se veía un momento antes de pasar a la franja de arriba. Ahora la vista vuelve al mismo punto. La prueba es `achtest` (`hoja_redibujada_ok`), que fallaba con la v7.81 y la v7.81.1.
+- **Un logro que se gana en Progreso avisa con «Logro nuevo»**, como en las otras pestañas (6w.8: los avisos siguen igual). Antes el aviso en Progreso era el sticker que caía en la tira; sin la tira se ganaba en silencio (lo halló la segunda revisión). El sticker sigue cayendo al abrir el álbum. Prueba: `pruebas/v782/aviso_logro.py`, que falla con 0b16d3dc.
+
+### 6w.12 · Tres decisiones de Wilmer después de la segunda revisión (30 oct, tarjetas, 15:15Z)
+Las tres con la opción recomendada (A). Reemplazan lo que dicen 6w.3 y 6w.10 donde choquen.
+1. **La fecha de cada deuda en «Tu lista» y en «Se va primero» es la fecha quieta** («Fecha quieta, como Terminás»). Es la misma cuenta del paso 5 de Armá tu plan y de «Terminás»: cuando `planEndQ` da la fecha quieta (q), el mes de cada deuda sale del plan quieto (`R.payoff` de `planEndQ`, sin corrimiento); si no hay fecha quieta, sale como antes (`debtEndDate`: el plan de hoy, un mes más si el pago del mes de esa deuda ya está completo). Así la fecha no salta al anotar un pago y la última deuda dice el mismo mes que «Terminás». No hay cuenta nueva: solo se elige la fecha que ya existe. Nota: la tarjeta decía también «la hoja de cada deuda», pero hoy la hoja de una deuda no muestra fecha (6w.10), así que no cambia nada ahí. Pasa por Revisión.
+2. **«Se va primero» es la deuda que termina antes** («La que termina antes»). «Tu lista» se ordena por fecha, de la más cercana a la más lejana (una cuenta regresiva); con la misma fecha, en el orden del plan; las que no tienen fecha van al final, en el orden del plan. La primera fila («La próxima») y la cajita «Se va primero» de Hoy son la misma deuda, y es la que de verdad termina primero, como dice el paso 5 (`firstToFall`). Esto reemplaza la última línea de 6w.3 (con avalancha se mostraba el orden del plan). Los colores no cambian (siguen siendo los del anillo). Con la misma fecha, el «orden del plan» es el del plan quieto (el que usa el paso 5), así el empate da la misma deuda que «queda en cero» en Armá tu plan (Revisión, C1). Y en el paso 5, cuando no hay fecha quieta, la deuda que «queda en cero» primero se elige con el mes que se muestra (con el corrimiento del pago del mes), no con el plan sin corrimiento (Revisión, C2); solo cambia algo con un empate de mes. Informe: `/mnt/project-files/revision/v782-fecha-quieta-revision-2026-10-30.md`. Los números de las filas (6w.2) siguen este orden nuevo: el 1 es la que termina antes. El mes corto de setiembre es «set.» (6r.6), no «sept.» como decía 6w.4.
+3. **Texto del paso 2 del recorrido de Progreso** («Sí, texto nuevo»), clave `ct_prog2b_b`: dice solo la oración aprobada, tal como la leyó Wilmer en la tarjeta: «Tocá para abrir tu álbum y ver cómo se gana cada sticker.» / «Tap to open your album and see how each sticker is earned.» Sale «Cada logro trae un sticker.», que además ya cierra el paso 1 (`ct_prog1_b`); así no se repite (lo notó el revisor).
+Cómo se prueba (otro agente, desde este texto): con el reloj fijo y ejemplos donde el plan de hoy y el quieto difieren (anotar «Ya pagué» a mitad de mes), el mes de cada fila no cambia al anotar el pago y la última fila dice el mismo mes que «Terminás»; con avalancha y con una compra a cuotas que termina antes, la primera fila y «Se va primero» son la que termina antes; el texto nuevo del recorrido en los dos idiomas; tiene que fallar con fca724d8.
+
+### 6w.6 · Cómo se prueba (la prueba la escribe otro, desde este texto y sin ver el código)
+Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Logros»; filas en el orden del plan (desde 6w.12: por fecha, y con la fecha quieta); la primera dice «La próxima»; cada mes es igual al de «Terminás»/hoja de la deuda; cuánto falta cuadra con la resta de meses (incluido «este mes» y el singular); al pagar la primera deuda, sale «Ya se fue 1 de 3», su pastilla tachada y los números 2 y 3; con dos pagadas, «Ya se fueron 2 de 3»; una deuda quitada no cuenta; sin deudas no hay tarjeta; contraste de la pastilla ≥ 4,5:1; nada fuera de pantalla a 320; paridad ES/EN. Equilibrio: en Tu plata no está la barra de meses ni «Entradas y salidas» y sí la fila «Cómo va tu ahorro», que lleva a la tarjeta del ahorro en Progreso; los montos del ahorro son los mismos de antes; los gastos del año se ven al tocar «Ver los {n}…» y el número {n} es el de gastos; en Hoy, «Se va primero» lleva el mes y el nombre de «La próxima»; en Progreso no hay tira de stickers y la fila «Tus logros» dice lo mismo que hoy dice el álbum y lo abre. Tiene que fallar con la v7.81.
 ## 6x, v7.81.1 (30 oct) · Rojo de noche en las palabras y «en {grupo}» en la hoja de colores (K007)
 
 ### 6x.1 · Rojo más claro en las palabras de noche

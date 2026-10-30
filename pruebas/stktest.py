@@ -62,7 +62,10 @@ async def main():
     # 3) en el repo: cada logro ganado usa la imagen si su stk_<id> está integrado, y el de código si no
     await pg.evaluate("S=sample();save();tab='progress';render()"); await pg.wait_for_timeout(300)
     # v7.52 · Progreso B: la tarjeta de los tres usa la misma regla; el álbum completo vive en su hoja
-    R['repo_img_iff_stk_tira']=await pg.evaluate("[...document.querySelectorAll('#stkCard .ach-slot.on')].every(b=>{const e=b.querySelector('.ach-stk');return !!e.querySelector('img')===!!WEBP['stk_'+b.dataset.id]&&!!e.querySelector('svg')===!WEBP['stk_'+b.dataset.id]})&&document.querySelectorAll('#stkCard .ach-slot.on').length>0")
+    # v7.82 · spec 6w.8: la tira se cambia por la fila «Tus logros»; la misma regla se mira en las cajitas del álbum
+    await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(300)
+    R['repo_img_iff_stk_tira']=not await pg.evaluate("!!document.querySelector('.stk-tira')") and await pg.evaluate("[...document.querySelectorAll('#sheet .ach-slot.on')].every(b=>{const e=b.querySelector('.ach-stk');return !!e.querySelector('img')===!!WEBP['stk_'+b.dataset.id]&&!!e.querySelector('svg')===!WEBP['stk_'+b.dataset.id]})&&document.querySelectorAll('#sheet .ach-slot.on').length>0")
+    await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
     await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(300)
     R['repo_stk']=await pg.evaluate("Object.keys(WEBP).filter(k=>k.startsWith('stk_'))")
     R['repo_img_iff_stk']=await pg.evaluate("(()=>{const ok=achievements().filter(a=>a.ok),els=[...document.querySelectorAll('#sheet .ach-stk')];return els.length===ok.length&&els.every((e,i)=>!!e.querySelector('img')===!!WEBP['stk_'+ok[i].id]&&!!e.querySelector('svg')===!WEBP['stk_'+ok[i].id]);})()")
@@ -90,7 +93,7 @@ async def main():
     R['drop_tira']=await pg.evaluate("[...document.querySelectorAll('#stkCard .ach-stk.drop')].map(e=>e.querySelector('img')?'img':'svg')")
     await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(100)
     R['drop']=R['drop_tira']+await pg.evaluate("[...document.querySelectorAll('#sheet .ach-stk.drop')].map(e=>e.querySelector('img')?'img':'svg')")
-    R['drop_tira_one']=len(R['drop_tira'])==1
+    R['drop_tira_one']=len(R['drop_tira'])==0   # v7.82 · 6w.8: sin tira, los tres caen al abrir el álbum (drop_ok)
     R['drop_ok']=sorted(R['drop'])==['img','img','svg']
     R['errors_drop']=errs; await ctx.close(); await b.close()
   shutil.rmtree(T)

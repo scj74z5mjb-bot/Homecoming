@@ -98,7 +98,7 @@ async def main():
     ctx,pg,errs=await nueva()
     await pg.evaluate("S.yearly=[{id:'y1',name:'Útiles',amount:120000,month:2},{id:'y2',name:'Marchamo',amount:210000,month:12}];save();tab='savings';render()"); await w(pg)
     ym0=await pg.evaluate("yearlyMonthly()"); fc0=await pg.evaluate("freeCash()")
-    await pg.click('#yearlyCard .row-btn[data-id=y1]'); await w(pg)
+    await pg.click('#yrSee'); await w(pg); await pg.click('#sheet .row-btn[data-id=y1]'); await w(pg)   # v7.82 · spec 6w.7: las filas de los gastos del año, en su pantalla («Ver los {n} gastos del año ›»)
     body=await pg.inner_text('#sheetBody')
     R['yearly_view']=all(x.lower() in body.lower() for x in ('Gasto del año','Sus datos','Monto','¿Cada cuánto?','Apartá al mes','Ya lo pagué')) and 'faltan 5 meses' in body
     await pg.click('#sheetBody .yv-h .rc-edit'); await w(pg)   # v7.64 · 6m.2 d: en la hoja del gasto del año «Sus datos» son cajitas 2 × 2 (#yvCajitas) y «Cambiar» queda en su encabezado (.yv-h)
@@ -110,7 +110,7 @@ async def main():
     await pg.click('[data-action=yearly-unpaid]'); await w(pg)
     R['yearly_undo']=await pg.evaluate("yearlyMonthly()")==ym0
     await pg.evaluate("closeSheet(true);tab='progress';render()"); await w(pg,500)
-    await pg.click('#view .ach-slot:not(.on) >> nth=0'); await w(pg)
+    await pg.click('#view #stkCard [data-action=album]'); await w(pg); await pg.click('#sheetBody .ach-slot:not(.on) >> nth=0'); await w(pg)   # v7.82 · spec 6w.8 (P054): la tira salió; las cajitas vacías están en el álbum («Tus logros ›»)
     R['empty_sticker_opens']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheetBody .slot-big')")
     await pg.evaluate("closeSheet(true);tab='debts';render();shWhatIf('extra')"); await w(pg)
     inp=await pg.evaluate("document.querySelector('#sheetBody input').id")
@@ -120,7 +120,7 @@ async def main():
     R['whatif_spill']='Tarjeta BAC queda pagada' in wi and 'van a Préstamo Popular' in wi and f'una vez por deuda: {need} a Tarjeta BAC' in wi   # v7.65 · 6n.11 (T5): wi_c_paid1_next sin «Con ₡X»; el monto va en la instrucción
     await pg.fill('#'+inp,'100000'); await pg.dispatch_event('#'+inp,'input'); await w(pg,250)
     R['whatif_small_says_interest']='Menos intereses' in await pg.inner_text('#sheetBody')   # v7.65 · 6n.11: la cajita «Menos intereses»  # spec 6l A (F3): «Pagás {interest} menos de intereses», en plata y sin horas
-    await pg.evaluate("closeSheet(true);S.fund.balance=0;S.essentials=520000;save();tab='savings';render()"); await w(pg)
+    await pg.evaluate("closeSheet(true);S.fund.balance=0;S.essentials=520000;save();tab='progress';render()"); await w(pg)   # v7.82 · spec 6w.7: «Siguiente paso» del ahorro pasó a Progreso
     # v7.64 · L32 4b-a: el escalón sigue va en la cajita «Siguiente paso» (con el monto redondeado hacia arriba: 520,000 × 12 ÷ 52 = ₡120,000); el nombre del escalón está en el título de su hoja
     cj=await pg.inner_text('#savNext'); await pg.click('#savNext'); await w(pg)
     R['fund_first_step_week']='Siguiente paso' in cj and '₡120,000' in cj and 'Primer paso: una semana' in await pg.inner_text('#sheetBody h3')
