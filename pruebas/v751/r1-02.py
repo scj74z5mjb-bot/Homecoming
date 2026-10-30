@@ -67,7 +67,9 @@ async def main():
       'fund_monthly_0':("d.fund.monthly=0;d.fund.balance=0;d.salary=2000007","S.fund.monthly===0&&S.salary===2000007"),
       'fund_monthly_null':("d.fund.monthly=null","S.fund.monthly===null&&freeCash()===S.salary-S.essentials-S.budget-yearlyMonthly()&&freeCash()===101292"),
       'fund_balance_null':("d.fund.balance=null","S.fund.balance===null"),
-      'pago_null':("d.budget=null","S.budget===null&&freeCash()===S.salary-S.essentials-S.fund.monthly-yearlyMonthly()&&freeCash()===561292"),
+      # v7.82.1 · spec 6y.1 (K003 A, «pago al mes menor que los mínimos»): el pago al mes en null cuenta como 0, pero «Tus deudas» resta
+      # lo que pide la lista de «Pagos de este mes» (₡435,500 de mínimos en el ejemplo), no 0. Antes de la v7.82.1 esperaba ₡561,292.
+      'pago_null':("d.budget=null","S.budget===null&&monthParts().debt===monthPayments().reduce((a,x)=>a+(+x.plan||0),0)&&monthParts().debt===435500&&freeCash()===S.salary-S.essentials-S.fund.monthly-yearlyMonthly()-435500&&freeCash()===125792"),
       'salario_null':("d.salary=null","S.salary===null"),
       'basico_null':("d.essentials=null","S.essentials===null")}
     R['aceptados']={k:await restaurar(js,chk) for k,(js,chk) in buenos.items()}
