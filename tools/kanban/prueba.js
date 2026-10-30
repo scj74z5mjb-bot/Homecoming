@@ -472,7 +472,9 @@ async function contraste(page) {
   console.log('\n== arrastrar (1280, día)');
   {
     const { ctx, page, errores } = await abrir(browser, tamanos[2][1]);
-    const a = await page.locator('.card[data-id="P007"]').boundingBox();
+    // La primera tarjeta de «Por hacer»: así sigue a la vista aunque la lista crezca.
+    const ID = await page.locator('#col-por-hacer .card').first().getAttribute('data-id');
+    const a = await page.locator('.card[data-id="' + ID + '"]').boundingBox();
     const b = await page.locator('#col-en-curso .ch').boundingBox();
     await page.mouse.move(a.x + 40, a.y + 20);
     await page.mouse.down();
@@ -480,10 +482,10 @@ async function contraste(page) {
     await page.mouse.move(b.x + 60, b.y + 30, { steps: 8 });
     await page.mouse.up();
     await page.waitForTimeout(150);
-    const w = (await ops(page)).find(x => x.op === 'set' && x.path === 'movidas/P007');
-    ok('extra) arrastrar P007 a En curso guarda movidas/P007', !!w && w.data.col === 'en-curso', w);
+    const w = (await ops(page)).find(x => x.op === 'set' && x.path === 'movidas/' + ID);
+    ok('extra) arrastrar ' + ID + ' a En curso guarda movidas/' + ID, !!w && w.data.col === 'en-curso', w);
     ok('extra) el arrastre no abrió el detalle', await page.evaluate(() => document.getElementById('velo').hidden));
-    ok('extra) P007 quedó en En curso', (await colDe(page, 'P007')) === 'en-curso');
+    ok('extra) ' + ID + ' quedó en En curso', (await colDe(page, ID)) === 'en-curso');
     ok('a) 0 errores (arrastre)', errores.length === 0, errores);
     await ctx.close();
   }
