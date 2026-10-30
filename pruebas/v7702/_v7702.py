@@ -208,8 +208,8 @@ def modelo_mes(est, hoy, todas_pagadas=None, partes=None):
                 p = jsround(min(P, D))
                 F.append(('mn_o_debts', 'yv_row_paid', -p, True))
                 F.append(('mn_o_debts', 'mp_to_pay', -(D - p), False))
-        else:   # sin deudas con saldo, como hoy (6l R6 a): lo pagado en el ciclo, ✓ solo si llega al pago al mes
-            F.append(('mn_o_debts', 'mn_o_debts_done' if P_ciclo >= D - .5 else 'mn_o_debts_s', -P_ciclo, P_ciclo >= D - .5))
+        else:   # sin deudas con saldo (6l R6 a): lo pagado en el ciclo; v7.82.1 · spec 6y.1 (K003 A): el ✓ sale siempre (antes solo si llegaba al pago al mes, si no «mn_o_debts_s»)
+            F.append(('mn_o_debts', 'mn_o_debts_done', -P_ciclo, True))
     # Ahorro de emergencia
     a = min(A, fm)
     if fm == 0:   # como hoy, sin monto: «Por apartar, lo que puedas» con A = 0, «Apartado ✓» con A > 0
