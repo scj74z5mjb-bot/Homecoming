@@ -30,11 +30,12 @@
 - No tocar el spec ni la calculadora. No se cobra nada antes del abogado.
 - Español de Costa Rica con voseo, frases cortas. La respuesta clave al final, antes de un «Cómo llegué aquí» corto.
 - Decir «no comprobado en X» cuando algo no se comprobó.
-- Trailer de commit: el que diga la sesión.
+- Trailer de commit: `Co-Authored-By: Claude <noreply@anthropic.com>` y la línea `Claude-Session`, SIN nombre de modelo (directora, 30 oct 01:42Z; los anteriores son la excepción K033).
 
 ## Errores que no se repiten
 - Leer el kanban de una carpeta reusada y reportar tarjetas que ya no estaban (26 oct).
 - Dejar pasar un commit con el mapa en rojo por usar `| tail` sin `grep -q` (26 oct).
+- Lo mismo con la lista (30 oct, 0a178349): `bash tools/pendientes-check.sh | tail -2 && git commit` hizo commit con una falla, porque el `| tail` se traga la salida 1. Ahora: `bash tools/pendientes-check.sh > archivo; s=$?; … [ $s -eq 0 ] && git commit`.
 - Anotar a Astra como vigente y el sello «PRO» como arte de Weave (26 oct; T088 corregido por T090).
 - Leer un «sigamos con tus recomendaciones» de otro hilo como elección de arte (carreta, 27 oct).
 - Poner como pendiente de Wilmer algo que ya mandó (capturas del iPhone, 27 oct). Antes de listar sus pendientes, buscar en el chat del project.
