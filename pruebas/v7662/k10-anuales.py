@@ -18,7 +18,7 @@ from _v7662 import EST, a_pestana, esperar, medir_cajitas, revisar_cajitas, solo
 # En el PRO (proto/v770), yearly_empty es la línea corta de 6q.8 5 A; la frase larga de la v7.66.1 ya no está
 TX = {'es': {'rot': 'Apartá al mes', 'sub': 'y ninguno te agarra desprevenido', 'vieja': 'ninguno te agarra desprevenido.', 'vacia': 'Marchamo, Riteve, clases, regalos de diciembre.'},
       'en': {'rot': 'Set aside a month', 'sub': 'and none of them catches you off guard', 'vieja': 'none of them catches you off guard.', 'vacia': 'Car tax, inspection, school start, December gifts.'}}
-ANCHO = r"""()=>{const c=document.querySelector('#yearlyCard .cajita'),f=document.querySelector('#yearlyCard .row-btn');if(!c||!f)return false;const a=c.getBoundingClientRect(),b=f.getBoundingClientRect();return Math.abs(a.left-b.left)<=1&&Math.abs(a.right-b.right)<=1}"""
+ANCHO = r"""()=>{const c=document.querySelector('#yearlyCard .cajita'),f=document.querySelector('#yearlyCard .row-btn')||document.getElementById('yrSee');if(!c||!f)return false;const a=c.getBoundingClientRect(),b=f.getBoundingClientRect();return Math.abs(a.left-b.left)<=1&&Math.abs(a.right-b.right)<=1}"""
 
 
 async def caso(nueva):
@@ -38,7 +38,9 @@ async def caso(nueva):
                 revisar_cajitas(R, k, m, 'papel', [(x['rot'], monto, x['sub'])], [1])
                 R[f'ok_{k}_sin_la_frase_de_antes'] = x['vieja'] not in txt
                 R[f'ok_{k}_del_ancho_de_las_filas'] = await pg.evaluate(ANCHO)
-                await pg.click('#yearlyCard .row-btn >> nth=0'); await esperar(pg, 800)
+                # v7.82 · spec 6w.7: las filas están detrás de «Ver los {n} gastos del año ›» (#yrSee), que es lo que se mide de ancho arriba
+                await pg.locator('#yrSee').scroll_into_view_if_needed(); await pg.click('#yrSee'); await esperar(pg, 800)
+                await pg.click('#sheet .yr-rows .row-btn >> nth=0'); await esperar(pg, 800)
                 R[f'ok_{k}_la_fila_abre_su_hoja'] = await pg.evaluate("()=>!!document.getElementById('yvCajitas')")
             else:
                 R[f'ok_{k}_sin_cajitas'] = bool(m) and m['caj'] == []
