@@ -222,6 +222,40 @@ async def caso_orden(b, port, nombre, js, ctl):
     return R
 
 
+# Empates de mes (casos de Revisión, informe /mnt/project-files/revision/v782-fecha-quieta-revision-2026-10-30.md, C1 y C2):
+# D3 · con fecha quieta: X ₡60,000 e Y ₡65,000 terminan el mismo mes; Y paga su fila exacta (₡30,000) y hoy queda más pequeña que X,
+#      pero en la base del mes (la del paso 5) X sigue más pequeña.
+# J  · sin fecha quieta (el pago «Todas mis deudas» de la bienvenida va a X): X e Y terminan el mismo mes en el plan de hoy y X corre un mes.
+# En los dos, «La próxima», «Se va primero» y la deuda que «queda en cero» en el paso 5 tienen que ser la misma.
+EMP_D3 = """S=sample();S.method='snowball';S.budget=50000;S.payments=[{id:'py',debt:'y',date:'2026-10-15',total:30000,interest:0,ins:0}];S.debts=[
+ {id:'x',onb:false,name:'Préstamo X',type:'loan',balance:60000,apr:0,min:20000,due:5,ins:0},
+ {id:'y',onb:false,name:'Préstamo Y',type:'loan',balance:35000,apr:0,min:30000,due:10,ins:0}]"""
+EMP_J = """S=sample();S.method='snowball';S.budget=40000;S.payments=[{id:'pre1',debt:'onb1',date:'2026-10-01',total:20000,interest:0,ins:0,pre:1,to:'x',name:'Todas mis deudas'}];S.debts=[
+ {id:'x',onb:false,name:'Préstamo X',type:'loan',balance:60000,apr:0,min:20000,due:5,ins:0},
+ {id:'y',onb:false,name:'Préstamo Y',type:'loan',balance:60000,apr:0,min:20000,due:10,ins:0}]"""
+
+
+async def caso_empate_paso5(b, port, nombre, js, quieta):
+    ctx, pg, errs = await pagina(b, port)
+    await cargar(pg, js)
+    R = {'caso': 'empate-paso5-' + nombre}
+    L = await pg.evaluate(LEER); C = await pg.evaluate(CONTROL)
+    T = await pg.evaluate(TERMINAS) if C['ok'] else {'terminas': None, 'cero': None, 's_igual': True}
+    f = L['filas'] or []
+    R['filas'] = [(x['name'], x['mo']) for x in f]; R['cajita'] = L['mini']; R['paso5'] = T; R['control'] = {'q': C['q'], 'hoy': C['hoy'], 'quieta': C['quieta']}
+    R['ok_control_fecha_quieta_como_se_espera'] = C['q'] == quieta
+    vs = [x['v'] for x in f if isinstance(x['v'], int)]
+    R['ok_control_hay_empate_o_vuelta'] = len(vs) == 2
+    R['ok_control_paso5_lee_la_deuda'] = bool(T.get('cero'))
+    R['ok_lista_y_paso5_misma_deuda'] = bool(f) and bool(T.get('cero')) and T['cero']['name'] == f[0]['name']
+    m = L['mini']
+    R['ok_cajita_y_paso5_misma_deuda'] = m is not None and bool(T.get('cero')) and m['sub'] == T['cero']['name']
+    R['ok_control_s_igual'] = T.get('s_igual', True)
+    R['errores'] = errs
+    await ctx.close()
+    return R
+
+
 async def caso_tour(b, port, lang):
     """Punto 3: el texto del paso 2 del recorrido de Progreso, exacto y en pantalla."""
     ctx, pg, errs = await pagina(b, port)
@@ -303,6 +337,8 @@ async def main():
         out.append(await caso_orden(b, port, 'cuotas', CUOTAS, ()))
         out.append(await caso_orden(b, port, 'empate', EMPATE, ('empate',)))
         out.append(await caso_orden(b, port, 'sin-fecha', SIN_FECHA, ('sin_fecha',)))
+        out.append(await caso_empate_paso5(b, port, 'd3', EMP_D3, True))   # C1 de Revisión
+        out.append(await caso_empate_paso5(b, port, 'j', EMP_J, False))   # C2 de Revisión
         r = await caso_orden(b, port, 'sample-avalancha', SAMPLE_AVAL, ())
         r.pop('ok_control_orden_plan_distinto', None)  # aquí el plan y las fechas coinciden: solo mira que siga bien
         out.append(r)
