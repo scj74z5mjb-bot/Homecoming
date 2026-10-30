@@ -31,7 +31,7 @@ Los textos de la pregunta (A) son los de 6t.2 b, en español; el inglés, a 320 
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7702 import (base, modelo_mes, leer_todo, textos, revisar_mes, fecha, solo_este, abrir_gasto, hoja_apartar, cerrar_hoja, money,  # noqa: E402
-                    jsround, anual_pagado, anual_estado, boton_de_hoja, un_toque_al_fondo, tx_app, pregunta, tocar_texto_hoja, guardado_js, hoja_abierta, ir)
+                    jsround, anual_pagado, anual_estado, boton_de_hoja, un_toque_al_fondo, tx_app, pregunta, tocar_texto_hoja, guardado_js, hoja_abierta, ir, en_la_lista_anual)
 import importlib.util  # noqa: E402
 _s = importlib.util.spec_from_file_location('t03', os.path.join(os.path.dirname(os.path.abspath(__file__)), 't03-anio.py'))
 t03 = importlib.util.module_from_spec(_s); _s.loader.exec_module(t03)
@@ -91,7 +91,11 @@ async def pila_tras_guardar(R, k, pg, yid):
     despues = await pg.evaluate(guardado_js(yid))
     R[f'info_{k}_un_toque'] = {'hoja_abierta': abierta, 'texto': (q2 or {}).get('texto', '')[:120], 'antes': antes, 'despues': despues}
     R[f'ok_{k}_un_toque_no_trae_la_pregunta'] = not es_pregunta(q2)
-    R[f'ok_{k}_un_toque_cierra'] = not abierta
+    # v7.82 · spec 6w.7 y 6e8: la hoja del gasto se abre desde la lista de los gastos del año (#yrSee), así que UN toque vuelve a esa lista
+    # (no a la pregunta ni a la hoja del gasto); un segundo toque deja Tu plata sin hojas.
+    lista = abierta and await en_la_lista_anual(pg)
+    await un_toque_al_fondo(pg)
+    R[f'ok_{k}_un_toque_cierra'] = lista and not await hoja_abierta(pg)
     R[f'ok_{k}_un_toque_no_cambia_lo_guardado'] = bool(antes) and bool(despues) and (antes.get('paid'), antes.get('next')) == (despues.get('paid'), despues.get('next'))
 
 

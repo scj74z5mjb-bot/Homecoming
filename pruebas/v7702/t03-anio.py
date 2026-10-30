@@ -18,7 +18,7 @@ En cada paso: filas = modelo, suma exacta, «Lo que te queda», arriba y Hoy. Ma
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7702 import (base, modelo_mes, leer_todo, textos, revisar_mes, fecha, RELOJ, solo_este, ir, cerrar_hoja, tx_app, money, jsround,  # noqa: E402
-                    anual_pagado, anual_estado, guardado_js, hoja_apartar)
+                    anual_pagado, anual_estado, guardado_js, hoja_apartar, abrir_gasto)
 
 HOY = fecha(RELOJ)
 ANUAL = [{'id': 'r1', 'name': 'Regalos de diciembre', 'amount': 120000, 'month': 12},
@@ -28,11 +28,8 @@ ANUAL = [{'id': 'r1', 'name': 'Regalos de diciembre', 'amount': 120000, 'month':
 
 async def tocar_en_hoja(pg, yid, accion):
     """Abre la hoja del gasto desde su fila en «Gastos del año» (en Tu plata) y toca «Ya lo pagué» o «Todavía no lo pagué». Deja la hoja abierta."""
-    if not await pg.locator('#yearlyCard').count():
-        await ir(pg, 'savings')
-    await pg.locator(f'#yearlyCard [data-action=yearly-view][data-id="{yid}"]').scroll_into_view_if_needed()
-    await pg.click(f'#yearlyCard [data-action=yearly-view][data-id="{yid}"]')
-    await pg.wait_for_timeout(500)
+    # v7.82 · spec 6w.7: la fila está en la lista que abre «Ver los {n} gastos del año ›» (abrir_gasto entra por ahí)
+    await abrir_gasto(pg, yid)
     antes = await hoja_apartar(pg)
     b = pg.locator(f'#sheet [data-action={accion}][data-id="{yid}"]')
     ok = await b.count() == 1

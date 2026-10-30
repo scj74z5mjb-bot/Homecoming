@@ -318,15 +318,34 @@ async def num_de(pg, sel):
     return await pg.evaluate("(s)=>{const e=document.querySelector(s);return e?String(e.textContent).replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim():null}", sel)
 
 
+async def en_la_lista_anual(pg):
+    """v7.82 · spec 6w.7 y 6e8: la hoja de arriba es la lista de los gastos del año (abierta con #yrSee), no la hoja de un gasto."""
+    return await pg.evaluate("""()=>{const s=document.getElementById('sheet');if(!s||!s.classList.contains('open'))return false;
+      return !!s.querySelector('.yr-rows')&&!s.querySelector('[data-action=yearly-paid],[data-action=yearly-unpaid]')}""")
+
+
 async def anual(pg):
-    """La tarjeta «Gastos del año»: la cajita «Apartá al mes» y las filas (nombre, línea chica, monto, lo de debajo del monto)."""
-    return await pg.evaluate(r"""()=>{const N=s=>String(s||'').replace(/[\u00a0\u202f]/g,' ').replace(/\s+/g,' ').trim();const C=document.getElementById('yearlyCard');if(!C)return null;
+    """La tarjeta «Gastos del año»: la cajita «Apartá al mes» y las filas (nombre, línea chica, monto, lo de debajo del monto).
+    v7.82 · spec 6w.7: las filas ya no están en la tarjeta sino en la lista que abre «Ver los {n} gastos del año ›» (#yrSee);
+    se abre, se leen ahí y se cierra con un toque (vuelve a Tu plata)."""
+    A = await _anual(pg, '#yearlyCard')
+    if A is not None and not A['filas'] and await pg.locator('#yrSee').count() and not await hoja_abierta(pg):
+        await pg.locator('#yrSee').scroll_into_view_if_needed()
+        await pg.click('#yrSee'); await esperar(pg, 500)
+        L = await _anual(pg, '#sheet .yr-rows')
+        A['filas'] = (L or {}).get('filas') or []
+        await un_toque_al_fondo(pg)
+    return A
+
+
+async def _anual(pg, sel):
+    return await pg.evaluate(r"""(sel)=>{const N=s=>String(s||'').replace(/[\u00a0\u202f]/g,' ').replace(/\s+/g,' ').trim();const C=document.querySelector(sel);if(!C)return null;
       const cj=document.querySelector('#yearlyCaj .num');
       const R=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};
       return {caj:cj?N(cj.textContent):null,filas:[...C.querySelectorAll('[data-action=yearly-view]')].map(b=>{const nm=b.querySelector('.name'),sm=nm&&nm.querySelector('small'),a=b.querySelector('.amt'),as=a&&a.querySelector('small');
         let t='';if(nm)for(const c of nm.childNodes){if(c.nodeType===3)t+=c.textContent;else if(c.tagName!=='SMALL')t+=c.textContent}
         let m='';if(a)for(const c of a.childNodes){if(c.nodeType===3)m+=c.textContent;else if(c.tagName!=='SMALL')m+=c.textContent}
-        return {id:b.getAttribute('data-id'),nombre:N(t),linea:sm?N(sm.textContent):null,monto:N(m),debajo:as?N(as.textContent):'',amt_entero:N(a&&a.textContent),r:R(b),r_amt:a?R(a):null}})}}""")
+        return {id:b.getAttribute('data-id'),nombre:N(t),linea:sm?N(sm.textContent):null,monto:N(m),debajo:as?N(as.textContent):'',amt_entero:N(a&&a.textContent),r:R(b),r_amt:a?R(a):null}})}}""", sel)
 
 
 async def leer_todo(pg):
@@ -456,11 +475,14 @@ async def hoja_apartar(pg):
 
 
 async def abrir_gasto(pg, yid):
-    """Abre la hoja del gasto del año desde su fila en «Gastos del año» (Tu plata)."""
-    if not await pg.locator('#yearlyCard').count():
+    """Abre la hoja del gasto del año desde su fila (Tu plata › «Ver los {n} gastos del año ›», desde la v7.82)."""
+    # v7.82 · spec 6w.7: las filas de los gastos del año están en su pantalla, detrás de «Ver los {n} gastos del año ›» (#yrSee)
+    if not await pg.locator('#yrSee').count():
         await ir(pg, 'savings')
-    await pg.locator(f'#yearlyCard [data-action=yearly-view][data-id="{yid}"]').scroll_into_view_if_needed()
-    await pg.click(f'#yearlyCard [data-action=yearly-view][data-id="{yid}"]')
+    await pg.locator('#yrSee').scroll_into_view_if_needed()
+    await pg.click('#yrSee'); await pg.wait_for_timeout(500)
+    await pg.locator(f'#sheet [data-action=yearly-view][data-id="{yid}"]').scroll_into_view_if_needed()
+    await pg.click(f'#sheet [data-action=yearly-view][data-id="{yid}"]')
     await pg.wait_for_timeout(500)
     return await hoja_abierta(pg)
 
