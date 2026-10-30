@@ -59,7 +59,7 @@ Reglas:
 
 ## 5. Invariantes que se prueban antes de cada entrega
 
-1. Sumar los pagos del mes en Hoy = presupuesto (S.budget), siempre. (Excepciones: con solo compras a cuotas, 6l S 8; y desde la v7.82.1, spec 6y.1, «Tu mes» resta la suma de «Pagos de este mes», que en el último mes puede ser menos.)
+1. Sumar los pagos del mes en Hoy = presupuesto (S.budget), siempre. (Excepciones: con solo compras a cuotas, 6l S 8; y desde la v7.82.1, spec 6y.1, «Tu mes» resta la suma de «Pagos de este mes», que en el último mes puede ser distinta.)
 2. Cambiar el orden de ataque nunca cambia el presupuesto ni los mínimos.
 3. Más presupuesto nunca termina más tarde. Un pago extra nunca aumenta intereses totales.
 4. Quitar una deuda pagada nunca alarga el plan.
@@ -982,7 +982,7 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
   - «Te llega al mes» − filas = total = Hoy = recibo = paso 3 de Armá tu plan.
   - Una sola función da las cinco partes, cada una redondeada como `money()`. Con céntimos, el recibo de hoy dice ₡96,817 (la cuenta exacta, 96,816.98) y sus filas restan ₡96,816; con las partes redondeadas dice ₡96,816. Cambia ₡1 en Hoy, el recibo, «por día» y «por semana» (aprobado).
   - La parte de deudas: con deudas con saldo, el pago al mes (**desde la v7.82.1, spec 6y.1: la suma de «Pagos de este mes»**). Sin deudas con saldo (R6 a), lo que pagaste (pagos que no son «extra») desde el último día de pago; desde el siguiente día de pago, 0. En Hoy, el recibo y Tu plata.
-  - La fila «Tus deudas» sale solo si la parte de deudas es mayor que 0. Sin deudas con saldo dice «Tus pagos de este mes» con lo pagado, lleva «Pagadas este mes ✓» solo si lo pagado llega al pago al mes, y abre «Historial de pagos» (no «Pagos de este mes» ni «Cuánto pago al mes», que cuentan por mes del calendario). Si la última se pagó después del día de pago y antes de fin de mes, la fila sigue diciendo «este mes» hasta el siguiente día de pago: el «mes» es el período, como en el recibo.
+  - La fila «Tus deudas» sale solo si la parte de deudas es mayor que 0. Sin deudas con saldo dice «Tus pagos de este mes» con lo pagado, lleva «Pagadas este mes ✓» (desde la v7.82.1, spec 6y.1, siempre; antes solo si lo pagado llegaba al pago al mes), y abre «Historial de pagos» (no «Pagos de este mes» ni «Cuánto pago al mes», que cuentan por mes del calendario). Si la última se pagó después del día de pago y antes de fin de mes, la fila sigue diciendo «este mes» hasta el siguiente día de pago: el «mes» es el período, como en el recibo.
 - **Datos de ejemplo:** aguinaldo 0 en los 7 (R7). Del 1 de noviembre al 20 de diciembre, Hoy pide el aguinaldo.
 - **Textos (aprobados):**
   - Nuevo: «Tu mes» / «Your month».
