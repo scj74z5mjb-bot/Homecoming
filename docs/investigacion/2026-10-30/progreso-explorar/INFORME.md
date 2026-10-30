@@ -52,6 +52,25 @@ Contexto CR: casi la mitad de los hogares con deudas; 1 de cada 4 paga cuotas de
 ## 6. Revisión
 Revisor independiente (agente general, esfuerzo high, contexto nuevo), terminado 01:33Z: «no se entrega todavía», 10 hallazgos. Corregidos: cifra Sugef al revés; % por deuda ya existente; D cambiaba la 1A más de lo dicho; cita recortada de las burbujas (se agregó B2); el equilibrio medido no era el descrito (se rehízo y se volvió a medir); Hoy de noche y el choque con «Tu próximo pago»; contador en 0; posiciones de B con 5; fila de logros suelta; % inflado en «después»; fuentes sin evaluar; formas en vos y «Cómo llegué aquí» (en la página).
 
+## 7. Ronda 2: A, C y D más a fondo (pedido de Wil, 30 oct 02:52:03Z)
+Palabras de Wil (cmsg_0133ZathTTJuAGqCPyYETvPG4FiYmDjw4J22ZGTr4XtFVh): «podemos investigar la A C y D de las propuestas? … en cajitas me gustó ese sello de pagada pero ojalá centrado el sello y grande, exploremos».
+
+Respuestas guardadas en la página al empezar la ronda 2: solo p4 = C («Todo antes de la beta», 02:49:36Z). p1, p2 y p3 no estaban guardadas.
+
+Variantes (script `maqv.py`, fotos en `/mnt/project-files/diseno/progreso-30oct/fotos/ronda2/`; el sello es texto y borde con CSS, no arte):
+- D1 · El sello en su cajita (recomendada): el sello cae grande y centrado en la cajita grande el mes que se va; después la pagada queda en una cajita chica con el nombre arriba y el sello centrado.
+- D2 · Sello enorme a lo ancho, con el nombre adentro; una cajita a lo ancho por pagada (~135 px cada una).
+- D3 · Sellos redondos, como de pasaporte, en «Tus sellos»; queda junto a los stickers.
+- A2 · Filas con sello entre nombre y fecha.
+- A3 · Lista numerada que se tacha (sin sello).
+- C2 · Línea de metro de lado, paradas parejas (no a escala), 3 deudas pendientes a la vista.
+- C3 · Camino hacia abajo a escala de tiempo (8 px por mes, mínimo 60 px entre paradas), sello en lo ya pasado.
+Pregunta 5 de la página: cuál variante seguimos (D1 recomendada; también «Ninguna todavía»).
+
+Hallazgos al armar: con escala de tiempo real, las deudas cercanas (ene. y abr. 2027) se enciman; C3 las separa y lo dice. En C de lado con escala real no cabían las etiquetas; C2 quedó sin escala. La página tenía desborde horizontal de 15 px a 360 desde la primera ronda (`main` en grid sin `min-width:0`); corregido.
+
+Revisión independiente (agente general, esfuerzo high, contexto nuevo), 30 oct ~03:35Z: «se puede entregar diciendo X». Corregido: A2 se rompe a 320 px y con «Préstamo Popular» (dicho en la página); D2 se sale con nombres largos (dicho; refuerza D1); «llegaste» → «llegás»; preguntas 1 y 5 se pisaban (la 5 reemplaza a la 1); la página ahora dice que D2 es lo pedido al pie de la letra y por qué se recomienda D1; fotos del momento con contador y «La próxima»; sello encima de las cajitas en el cuadro que cae; línea de C3 desde el primer punto; «HOY» en mayúscula; letra del sello redondo. La página del repo apunta a `img/`; las fotos están en `/mnt/project-files/diseno/progreso-30oct/fotos/ronda2/` y en la página publicada.
+
 ## Fuentes
 - Kettle, Trudel, Blanchard y Häubl (2016), JCR 43(3): https://ideas.repec.org/a/oup/jconrs/v43y2016i3p460-477..html
 - Gal y McShane (2012), JMR 49: https://www.kellogg.northwestern.edu/academics-research/research/detail/2012/can-fighting-small-battles-help-win-the-war-evidence
