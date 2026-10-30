@@ -3893,6 +3893,41 @@ Son 15 nombres para las 20 filas de Diseño. `bgl` cuenta 2 (grupo y «Otros»),
 ### 6v.6 · Textos
 No hay frases nuevas. «‹ Atrás» usa la clave `ob_back`, que ya existe en español («Atrás») y en inglés («Back»).
 
+## 6x, v7.81.1 (30 oct) · Rojo de noche en las palabras y «en {grupo}» en la hoja de colores (K007)
+
+### 6x.1 · Rojo más claro en las palabras de noche
+- Decidido: Wilmer, tarjeta «A · Rojo más claro en palabras» (29 oct 20:54:14Z). Nota de Diseño: `/mnt/project-files/diseno/abierto-29oct/PARA-APP-rojo.md`.
+- Token nuevo de la interfaz: `--red-text`. De noche es #F47C7C; de día es `var(--red)` (#B3261E, no cambia).
+- Lo usan las palabras rojas: `.warn` («Faltan…», «así la deuda crece»), `.door.danger` y su flecha, `.onb-err`, `.wz-rm` y los dos «Quitar» de la hoja de la deuda y del gasto del año.
+- No cambia: el botón rojo `.btn.danger` (fondo `--red` #E32C1E con letra blanca de noche, ROJO-N del 20 oct), nada de día, los colores de los grupos.
+- Medido por Diseño: #F47C7C sobre la tarjeta de noche #272E3D da 5,19:1 (antes 3,01:1); sobre el fondo #202532, 5,85:1.
+- Prueba: de noche, el color calculado de `.warn` es #F47C7C y su contraste contra el fondo que tiene detrás es ≥ 4,5:1; el `.btn.danger` sigue con fondo #E32C1E; de día, `.warn` sigue #B3261E. Falla con la v7.81.
+
+### 6x.2 · «en {grupo}» en la hoja de colores
+- Decidido: Wilmer, «ok démosle a la A» (29 oct 20:54:37Z). Nota de Diseño: `/mnt/project-files/diseno/abierto-29oct/PARA-APP-colores.md`.
+- En la hoja «Color de {grupo}» (`shBgColor`), debajo de cada color que ya usa otro grupo, el nombre de ese grupo: «en {grupo}» / «in {group}». Texto aprobado con la A.
+- Si lo usan dos grupos o más, van separados por coma. Si no caben, se corta con «…» en 2 renglones como máximo, sin partir palabras.
+- Se pueden seguir repitiendo colores (la regla B1 de 6u.2 no cambia). No hay intercambio. «Otros» no tiene color y no entra. El grupo que se está editando no se nombra a sí mismo.
+- Estilo: centrado, `font-size:.75rem`, color `--muted` sin opacidad.
+- **Cómo se corta (30 oct, hallado por t70-c05 en la pasada de la v7.81.1):** el corte de CSS (`-webkit-line-clamp`) partía palabras en Chromium a 320 y 375 («Pasaje…», «fares o..») y dejaba letras recortadas de lado. Se cambia por un corte en código (`fitCu`): si la marca no cabe en 2 renglones, se quitan palabras del final y se pone «…» (sin coma antes), hasta que quepa; se mide al abrir la hoja y al cambiar el ancho. El texto entero sigue para el lector de pantalla. Sin texto nuevo.
+- Prueba: con los colores de fábrica, la hoja de Casa muestra 4 marcas y ninguna en Dorado; con dos grupos en verde, la marca nombra a los dos; nada se sale a 320. Falla con la v7.81.
+
+### 6x.3 · El aviso de débito del BN (A: monto y comercio; entra en la v7.81.1)
+- **Decidido:** Wilmer eligió «A · Monto y comercio» (tarjeta, 05:00:18Z) y después «Ahora, en la v7.81.1» (tarjeta, 05:03:55Z). Eso reemplaza lo que dijo a las 04:40:18Z («después del beta»). Lo grande (avisos reales de 5 bancos, «Credito») sigue para después de la beta.
+- Origen: Wilmer pegó un aviso de débito del BN en «Pegar lo del banco» de la v7.81 y la app no lo leyó (30 oct 04:36:59Z). Su aviso no va a git ni a las pruebas: trae parte de su cuenta. Formato, con datos inventados: «BN informa SODA LA ESQUINA Debito a su cuenta XX111-1 por 8,500.00 col el 02/10/2026 a las 13:05».
+- Por qué falló: «col» no es una marca de R2, y el aviso no trae « en », así que tampoco hay comercio.
+- A (la elegida):
+  - **Marca nueva «col»**, sin importar mayúsculas, como «colon»: solo con el número justo antes (con espacios o sin ellos). «col 500» no es marca; «colmado», «Colima» y «escolar» tampoco (la marca no va pegada a letras). El número sigue las reglas de R2 (miles con coma y decimales con punto, o al revés).
+  - **Comercio del BN:** si el texto empieza con «BN informa» (sin importar mayúsculas ni espacios de más), el comercio es lo que va entre «BN informa» y la palabra «Debito» o «Débito»; espacios juntados, en mayúsculas, hasta 60, con `esc()`. Esta regla va antes que la de « en ». Si no hay «Debito»/«Débito» después de «BN informa», se usa la regla de « en » como siempre.
+  - Lo demás de R2 no cambia: la fecha del gasto es el día en que se pega, no la del aviso; otros avisos se leen igual que antes.
+- **Ajustes de las dos revisiones (30 oct ~05:45Z), dentro de lo elegido:**
+  - «col» va al final: primero se buscan las otras marcas (₡, ¢, CRC, colones, colon/colón) en todo el texto, y solo si ninguna da monto se mira «col». Así «Retiro 3 col ₡5,000» sigue dando ₡5,000 (antes de esta regla daba 5,000; sin el ajuste daba 3).
+  - «COL$» (pesos colombianos) no es marca: «col» seguido de «$» no cuenta.
+  - El comercio del BN también se toma con «BN informa:» (dos puntos) y sin la coma o el punto que quede pegado al final («SODA LA ESQUINA,» → «SODA LA ESQUINA»); el texto se normaliza (NFC) antes, para que «Débito» escrito con la tilde aparte también cuente.
+- B: solo la marca «col»; sin comercio. C: esperar 3 o 4 avisos reales de Wilmer y hacerlos juntos.
+- Fuera de esto, para cuando lleguen los avisos reales: «Credito a su cuenta» del BN es plata que entra y hoy se anotaría como gasto; la Fase 3 del presupuesto pedía 15 mensajes reales de 5 bancos y las pruebas de R2 usan textos escritos a mano.
+- Prueba (`pruebas/v7811/bn.py`, la escribe otro desde este texto): el aviso inventado da ₡8,500 y «SODA LA ESQUINA»; también con «Débito», en minúsculas, con «8.500,00 col», con «col.» al final y con espacios de más; «col 500», «colmado 500» y «Colima 500» dan 0; un nombre de comercio que tiene « en » adentro sale entero; los avisos de t70-r02 dan lo mismo que antes. Falla con la v7.81.1 sin el arreglo (d4e188b6).
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
