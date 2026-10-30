@@ -4019,7 +4019,7 @@ Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Log
 - **En dólares, igual:** menos de $1.
 - **«Deshacer»** devuelve el saldo con el capital más `cero`: vuelve exacto.
 - **Lo que llega de otro teléfono o de un archivo:** un pago con `cero` que no es un número mayor que 0 y menor que `DEUDA_EN_CERO` se rechaza, con el error que ya existe (como `all`).
-- **Los datos ya guardados:** al abrir la app, una vez, una deuda con saldo entre ₡0,005 y ₡1 (o $1) y con algún pago normal queda en 0, y su último pago guarda `cero`. Así queda bien un teléfono que ya tenga una deuda así. Si choca con el respaldo de dos teléfonos, se dice antes de subir.
+- **Los datos ya guardados:** al abrir la app, una deuda con saldo mayor que 0 y menor que ₡1 (o $1) y con algún pago normal (no «extra») queda en 0, y su último pago guarda `cero` (si ya tiene uno, no se toca). Se hace en cada apertura, pero solo cambia algo la primera vez. Así queda bien un teléfono que ya tenga una deuda así. Si choca con el respaldo de dos teléfonos, se dice antes de subir.
 - `liveName` (8e.7) y la rama de la fila del mes pueden quedar como están: con el saldo en 0 no estorban.
 - **Prueba (la escribe otro, desde este texto):** ₡10,000.40 pagando ₡10,300 con ₡300 de interés (queda en ₡0, salen los stickers «la primera deuda pagada» y «todas pagadas», «Terminás» igual que con la deuda en ₡0, no va al calendario, el mes siguiente no hay fila de ₡1); ₡10,000.60 pagando ₡10,300; lo mismo con otra deuda viva; en dólares ($1,000.60 pagando $1,030); «Deshacer» vuelve exacto y quita los stickers; «Me cayó plata extra» que deja menos de ₡1; un respaldo con un `cero` malo no se restaura; un estado guardado con ₡0,40 queda en 0 al abrir. Falla con la v7.82.
 
