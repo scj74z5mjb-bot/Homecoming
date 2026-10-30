@@ -34,8 +34,11 @@ def est(debts, payments, q=Q, on=True, **k):
     return e
 
 
-FIJOS = [('con_tarjeta', est([TARJETA], [QUITADA]), (50000, 500000)),
-         ('cubierta', est([TARJETA], [BIENVENIDA]), (50000, 500000)),
+# v7.82.1 · spec 6y.1 (K003 A, «los tres casos raros»): la parte de deudas es la suma de las filas de «Pagos de este mes» aunque pase del
+# pago al mes. con_tarjeta: la quitada (₡300,000, vence el 5) + la Tarjeta (₡20,000, el 20) = ₡320,000 → −₡200,000 / ₡480,000 (antes
+# ₡50,000 / ₡500,000, con el pago al mes). cubierta: la fila del pago de la bienvenida, ₡60,000 el 3 → ₡40,000 / ₡500,000 (antes ₡50,000 / ₡500,000).
+FIJOS = [('con_tarjeta', est([TARJETA], [QUITADA]), (-200000, 480000)),
+         ('cubierta', est([TARJETA], [BIENVENIDA]), (40000, 500000)),
          ('sin_tarjeta', est([], [QUITADA]), (-200000, 500000)),
          ('a_centimos', est([TARJETA], [], q={'on': True, 'a': 300000.5}), (300001 - 200000, 1000000 - 300001 - 200000 - 50000)),
          ('a0', est([TARJETA], [], q={'on': True, 'a': 0}), None),

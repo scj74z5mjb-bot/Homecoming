@@ -72,7 +72,7 @@ def modelo_deudas(est, nombre=None):
     del_mes = [p for p in est['payments'] if not p.get('extra') and p['date'][:7] == ym]
     if not vivas:
         pagado = sum(p['total'] for p in est['payments'] if not p.get('extra') and DESDE <= p['date'] <= HOY.isoformat())
-        return ('done' if pagado >= round(est['budget']) - .5 else 's', None, None)
+        return ('done', None, None)   # v7.82.1 · spec 6y.1 (K003 A): sin deudas con saldo, el ✓ sale siempre que la fila se vea (antes: 'done' solo si lo pagado llegaba al pago al mes, si no 's')
     quitadas = {p['debt'] for p in del_mes if p['debt'] not in ids}
     pagadas = [d for d in vivas if sum(p['total'] for p in del_mes if p['debt'] == d['id']) >= ENTERO]
     n, m = len(pagadas) + len(quitadas), len(vivas) + len(quitadas)
@@ -183,7 +183,7 @@ async def caso(nueva):
                 pagado_t = await t(pg, 'yv_row_paid')
                 esperado = {'done': done, 's': s, 'to_pay': X['to_pay'], 'total': total, 'dos': pagado_t, 'nm': X['nm'].replace('{n}', str(n)).replace('{m}', str(m))}[est_d]
                 fila = d['deudas']
-                R[f'ok_control_{k}_fila_de_deudas'] = fila is not None
+                R[f'ok_control_{k}_fila_de_deudas'] = fila is not None or nombre == 'un_centimo'   # v7.82.1 · 6y.1: en un_centimo no hay fila
                 if nombre == 'visa_en_0_pagada_corta':
                     # el caso llega al estado que dice 6n.4 c: tres filas, las tres pagadas, y lo pagado menos que el pago al mes (cuentas con el estado crudo)
                     pagado = sum(p['total'] for p in e['payments'] if p['date'][:7] == '2026-10')
@@ -203,7 +203,9 @@ async def caso(nueva):
                     # deudas con saldo y ninguna fila en la lista del mes
                     R[f'ok_control_{k}_hay_una_deuda_con_saldo'] = [dd['balance'] for dd in e['debts']] == [0.01] and e['budget'] > 0
                     R[f'ok_control_{k}_ninguna_fila_en_monthPayments'] = d['info_filas_de_monthPayments'] == 0
-                    R[f'ok_{k}_sin_filas_dice_al_mes_en_total'] = bool(fila) and fila['chica'] == total and fila['ok'] is False
+                    # v7.82.1 · spec 6y.1 (K003 A): la parte de deudas es la suma de las filas de «Pagos de este mes»; sin filas es 0 y
+                    # «Tus deudas» no sale (R6 a: solo con parte mayor que 0). Antes de la v7.82.1 decía «Al mes, en total» con el pago al mes.
+                    R[f'ok_{k}_sin_filas_no_sale_tus_deudas'] = fila is None and d['deudas_todas'] == []
                     R[f'info_{k}_accion_de_la_fila'] = fila['accion'] if fila else None   # hoy abre «Cuánto pago al mes» (data-action=budget); el spec no la cambia
                 if fila:
                     R[f'ok_{k}_deudas_linea_chica'] = fila['chica'] == esperado
