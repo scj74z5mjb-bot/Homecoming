@@ -21,7 +21,7 @@ MIDE = r"""(i)=>{const rows=document.querySelector('.set-scr .set-rows');const f
   const vis=e=>{if(!e)return false;const cs=getComputedStyle(e);const r=e.getBoundingClientRect();
     return cs.visibility==='visible'&&cs.display!=='none'&&parseFloat(cs.opacity)>0&&r.width>20&&r.height>20;};
   const sh=document.getElementById('shade');const s=document.getElementById('sheet');
-  return {hoja:!!s&&s.classList.contains('open'),k:SHCUR&&SHCUR.k,setDato:document.body.classList.contains('set-dato'),
+  return {full:!!s&&s.classList.contains('full'),hoja:!!s&&s.classList.contains('open'),k:SHCUR&&SHCUR.k,setDato:document.body.classList.contains('set-dato'),
     filas:vis(rows),fila:vis(f),filaTop:f?Math.round(f.getBoundingClientRect().top):null,
     fondo:sh?getComputedStyle(sh).backgroundColor:null,fondoAbierto:!!sh&&sh.classList.contains('open'),
     hojaTop:s?Math.round(s.getBoundingClientRect().top):null}}"""
@@ -68,6 +68,11 @@ async def caso(nueva):
                 es_dato = str(m['k'] or '').startswith('set:')
                 n_set += es_dato
                 R[f'ok_control_{k}_set_dato_si_es_dato'] = m['setDato'] == es_dato
+                if m['k'] == 'more':
+                    # v7.81 · spec 6v.1: «Más» abre una pantalla completa (lista PANT), no una hoja: tapa Ajustes desde arriba, no hay franja ni fondo oscurecido
+                    R[f'ok_{k}_mas_es_pantalla_completa'] = m['full'] and m['hojaTop'] == 0
+                    continue
+                R[f'ok_{k}_es_hoja_no_pantalla'] = not m['full']
                 R[f'ok_control_{k}_franja_sobre_la_hoja'] = y1 - y0 >= 12
                 R[f'ok_{k}_filas_se_ven'] = m['filas']
                 R[f'ok_{k}_fila_tocada_se_ve'] = m['fila'] and m['filaTop'] == antes['filaTop']
