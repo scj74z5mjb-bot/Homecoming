@@ -3951,6 +3951,15 @@ El mes corto y el año usan el formato que ya existe («feb. 2029», «sept.» e
 - «Tus logros» / «Your achievements»
 Lo demás ya existe («Ahorro de emergencia», «Siguiente paso», «Entradas y salidas», «{have} de {need}»).
 
+### 6w.10 · Cómo lo construyó App (30 oct; sin texto nuevo)
+- **El color de cada deuda:** el código no guarda un color por deuda. «Tu lista» usa el lugar de la deuda en la lista guardada (`S.debts`): la primera `--ring-1`, la segunda `--ring-2`… (6 colores, después se repiten). Así el color no cambia cuando se paga otra. Ojo: el anillo de «Debés en total» ordena por saldo, así que una deuda puede tener otro color ahí. Si Wilmer quiere el mismo color en los dos, es una decisión aparte.
+- **«Pagada»** usa `liveName` (la misma regla que nombra a una deuda en ₡0, 8e.7), y «pendiente» es lo contrario; así una deuda nunca sale en las dos partes.
+- **El mes** es el de `debtEndDate` (plan(), `payoff` y `monthDone`), dicho con `monthShort`. Hoy esa fecha solo se ve en el paso 5 de Armá tu plan; Deudas no tiene una fecha por deuda.
+- **El «·»** entre lo que falta y el mes se dibuja con CSS y se esconde si el mes baja de renglón (a 320 px), para que ninguna línea empiece con «·».
+- **«Ver los {n} gastos del año»** abre una pantalla completa (6v: las hojas largas son pantallas), con «Gastos del año» de título. Tocar un gasto abre su hoja encima y «Atrás» vuelve a la lista.
+- **«Tus logros»** queda como fila suelta (como «¿Cómo funciona esta pantalla?»), con el mismo `id` de la tarjeta vieja: el paso 2 del recorrido de Progreso la ilumina. Ese paso dice «Tocá una cajita para ver cómo se gana», que ahora se cumple recién dentro del álbum. Cambiar esa frase necesita el sí de Wilmer; queda en la lista de preguntas.
+- **Sin ahorro de lo básico** (`essentials` en 0), la tarjeta de Progreso muestra la frase y el botón de siempre; Tu plata también los sigue mostrando.
+
 ### 6w.6 · Cómo se prueba (la prueba la escribe otro, desde este texto y sin ver el código)
 Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Logros»; filas en el orden del plan; la primera dice «La próxima»; cada mes es igual al de «Terminás»/hoja de la deuda; cuánto falta cuadra con la resta de meses (incluido «este mes» y el singular); al pagar la primera deuda, sale «Ya se fue 1 de 3», su pastilla tachada y los números 2 y 3; con dos pagadas, «Ya se fueron 2 de 3»; una deuda quitada no cuenta; sin deudas no hay tarjeta; contraste de la pastilla ≥ 4,5:1; nada fuera de pantalla a 320; paridad ES/EN. Equilibrio: en Tu plata no está la barra de meses ni «Entradas y salidas» y sí la fila «Cómo va tu ahorro», que lleva a la tarjeta del ahorro en Progreso; los montos del ahorro son los mismos de antes; los gastos del año se ven al tocar «Ver los {n}…» y el número {n} es el de gastos; en Hoy, «Se va primero» lleva el mes y el nombre de «La próxima»; en Progreso no hay tira de stickers y la fila «Tus logros» dice lo mismo que hoy dice el álbum y lo abre. Tiene que fallar con la v7.81.
 ## 6x, v7.81.1 (30 oct) · Rojo de noche en las palabras y «en {grupo}» en la hoja de colores (K007)
