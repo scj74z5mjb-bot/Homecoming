@@ -3997,6 +3997,35 @@ Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Log
 - Fuera de esto, para cuando lleguen los avisos reales: «Credito a su cuenta» del BN es plata que entra y hoy se anotaría como gasto; la Fase 3 del presupuesto pedía 15 mensajes reales de 5 bancos y las pruebas de R2 usan textos escritos a mano.
 - Prueba (`pruebas/v7811/bn.py`, la escribe otro desde este texto): el aviso inventado da ₡8,500 y «SODA LA ESQUINA»; también con «Débito», en minúsculas, con «8.500,00 col», con «col.» al final y con espacios de más; «col 500», «colmado 500» y «Colima 500» dan 0; un nombre de comercio que tiene « en » adentro sale entero; los avisos de t70-r02 dan lo mismo que antes. Falla con la v7.81.1 sin el arreglo (d4e188b6).
 
+## 6y, v7.82.1 (30 oct) · «Tus deudas» resta lo que pide el mes (K003) y una deuda con menos de ₡1 queda en ₡0 (K002) · REGLAS DE LA CUENTA
+
+**Decidido:** Wilmer, 30 oct 08:45:40Z, «Recomendaciones do it» (project chat, cmsg_0133ZathTTJuAGqCPyYETvPGFEA1iQGR1d1G5MTpNhssDy), a las dos preguntas de la Revisión del 30 oct: **K003 A** y **K002 A**. Revisión, esfuerzo xhigh: `/mnt/project-files/revision/k002-k003-revision-2026-10-30.md` (sondas en `revision/k002-k003-pruebas/`). Sin texto nuevo. Antes de subir, Revisión revisa lo construido.
+
+### 6y.1 · K003 · «Tus deudas» en «Tu mes» es la suma de «Pagos de este mes»
+- **Antes (R6 a, 6l R):** con deudas con saldo, la parte de deudas era el pago al mes. Chocaba con P2 b (solo compras a cuotas: lo de más queda libre) y con 6t.7: en el último mes del plan y en todos los meses con solo cuotas, «Tus deudas» restaba más de lo que pide «Pagos de este mes» y no llegaba al ✓.
+- **Ahora, con deudas con saldo:** la parte de deudas es la suma de las partes de las filas de «Pagos de este mes» (`monthPayments()`, campo `plan`), menos lo que no se pagó de las filas que cuentan como pagadas con menos de su parte (marca «Sí, era todo» o deuda terminada, 6t.5 y 6t.7: campo `rest` de las filas con `all`). Una fila pagada de más cuenta su parte, como antes.
+- **Sin deudas con saldo:** no cambia (R6 a: lo pagado, sin «extra», desde el último día de pago; desde el siguiente día de pago, 0). El ✓ sale siempre que la fila se vea.
+- **Armá tu plan (paso 3)** sigue con el pago al mes.
+- Lo que cambia con eso: «Lo que te queda», Hoy, el recibo, «Por día», la quincena y la barra del PRO (todos leen `monthParts`). No cambian `simulate`, «Terminás», la meta, «Lo de más va a» ni la lista «Pagos de este mes».
+- **Reemplaza:** la línea «La parte de deudas: con deudas con saldo, el pago al mes» de 6l R; la excepción de la «Invariante 1 de §5» (con solo cuotas, las filas suman solo las cuotas) ya no es excepción: Hoy y «Tu mes» suman lo mismo; el «caso raro» de 6n.4 c («Pagadas 3 de 3» sin ✓) deja de pasar.
+- **Los tres casos raros** (pago de antes del plan que cubre el mes en modo «cubierto», deuda quitada con pagos de este mes, pago al mes menor que los mínimos): «Tus deudas» resta lo que pide la lista aunque sea más que el pago al mes; «Lo que te queda» baja a eso. Decidido con A.
+- **R6 b** («adónde va la plata al terminar las deudas») sigue abierta, para otra tanda.
+- **Costo:** `monthParts` llama a `monthPayments` una vez por llamada. Revisión midió ~0,06 ms por llamada en Chromium de escritorio; en iPhone no está medido.
+- **Prueba (la escribe otro, desde este texto):** los casos de la tabla «Medido» de la Revisión (último mes con Tarjeta A ₡10,000 al 36 % y Préstamo B ₡20,000 al 20 %, pago al mes ₡100,000: nada pagado «Por pagar −₡30,633»; A pagada «Pagado ✓ −₡10,300» y «Por pagar −₡20,333»; B a medias «Por pagar −₡10,333»; B con la marca «Pagadas este mes ✓ −₡25,300»; las dos pagadas «Pagadas este mes ✓ −₡30,633»; solo cuotas «Por pagar −₡20,000»; la cuota pagada «Pagadas este mes ✓ −₡20,000»), y la regla en estados al azar: con deudas con saldo, `monthParts().debt` = Σ `plan` − Σ `rest` de las filas con `all`. Falla con la v7.82.
+
+### 6y.2 · K002 · Un pago que deja menos de ₡1 deja la deuda en ₡0
+- **Antes:** «Sí, menos de ₡1» (6t.7 punto 6, `DEUDA_EN_CERO = 1`) se construyó solo en la fila del mes y en `payAsk`. Con ₡0,40 de saldo no salían los stickers de deuda pagada, «Terminás» se corría un mes, la deuda seguía en el calendario y el mes siguiente volvía con «₡1».
+- **Ahora:** un pago de «Ya pagué» o de «Me cayó plata extra» que deja la deuda con saldo mayor que 0 y menor que `DEUDA_EN_CERO` la deja en 0. Los céntimos que se quitaron se guardan en el pago, en un campo nuevo `cero` (número, 0 < cero < `DEUDA_EN_CERO`). El capital del pago y sus horas no cambian.
+- **En dólares, igual:** menos de $1.
+- **«Deshacer»** devuelve el saldo con el capital más `cero`: vuelve exacto.
+- **Lo que llega de otro teléfono o de un archivo:** un pago con `cero` que no es un número mayor que 0 y menor que `DEUDA_EN_CERO` se rechaza, con el error que ya existe (como `all`).
+- **Los datos ya guardados:** al abrir la app, una vez, una deuda con saldo entre ₡0,005 y ₡1 (o $1) y con algún pago normal queda en 0, y su último pago guarda `cero`. Así queda bien un teléfono que ya tenga una deuda así. Si choca con el respaldo de dos teléfonos, se dice antes de subir.
+- `liveName` (8e.7) y la rama de la fila del mes pueden quedar como están: con el saldo en 0 no estorban.
+- **Prueba (la escribe otro, desde este texto):** ₡10,000.40 pagando ₡10,300 con ₡300 de interés (queda en ₡0, salen los stickers «la primera deuda pagada» y «todas pagadas», «Terminás» igual que con la deuda en ₡0, no va al calendario, el mes siguiente no hay fila de ₡1); ₡10,000.60 pagando ₡10,300; lo mismo con otra deuda viva; en dólares ($1,000.60 pagando $1,030); «Deshacer» vuelve exacto y quita los stickers; «Me cayó plata extra» que deja menos de ₡1; un respaldo con un `cero` malo no se restaura; un estado guardado con ₡0,40 queda en 0 al abrir. Falla con la v7.82.
+
+### 6y.3 · K014 · El medio céntimo
+- Queda para después de la beta, como nota (₡0,01 en 20 años). No es parte de K002.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
