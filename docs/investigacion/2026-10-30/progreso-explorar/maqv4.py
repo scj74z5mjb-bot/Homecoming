@@ -14,7 +14,7 @@ def A3bc(L,fue=()):
   if fue:
     chips=''.join(f'<span class="r3-chip">✓ <span class="r3-stk">{n2}</span></span>' for n2,c2,ms2 in fue)
     tach=f'<div style="border-top:1px solid var(--hair);margin-top:4px;padding-top:12px"><div class="eyebrow">Tachadas</div>{chips}</div>'
-  return card(head(fue,L,'Tu lista'),f'<div style="margin-top:8px">{rows}</div>{tach}<p class="hint" style="margin:12px 0 0">Cuánto falta para que se tache cada una, si seguís así.</p>')
+  return card(head(fue,L,'Tu lista'),f'<div style="margin-top:8px">{rows}</div>{tach}')
 
 async def main():
   async with async_playwright() as p:
