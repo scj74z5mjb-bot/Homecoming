@@ -3893,12 +3893,15 @@ Son 15 nombres para las 20 filas de Diseño. `bgl` cuenta 2 (grupo y «Otros»),
 ### 6v.6 · Textos
 No hay frases nuevas. «‹ Atrás» usa la clave `ob_back`, que ya existe en español («Atrás») y en inglés («Back»).
 
-## 6w, v7.82 (30 oct) · Progreso: «Tu lista», lo que se va tachando (P005)
+## 6w, v7.82 (30 oct) · Progreso: «Tu lista», el ahorro y los logros (P005, P053, P054)
 
 ### 6w.1 · Decidido (con la hora)
 - Wilmer eligió la forma en la página de Diseño: «A3b con cuenta regresiva» (30 oct 04:10:27Z, «A3b con cuenta regresiva y ya respondí el resto revisa bien»). Sin sello (03:34:07Z, «el sello no me gustó»). Entra antes de la beta (pregunta 4 = C, guardada 04:10:12Z). Maqueta: rama de Diseño, `docs/investigacion/2026-10-30/progreso-explorar/maqv4.py` (A3bc) e INFORME §9; fotos en `/mnt/project-files/diseno/progreso-30oct/fotos/elegida/`.
 - **Los textos de 6w.4 esperan el sí de Wilmer.** No se construye la parte visible hasta tenerlo.
-- Siguen abiertas y no se construyen: P053 (equilibrio de Tu plata) y P054 (stickers).
+- **Sin la frase de abajo:** Wilmer, 04:22:45Z: «Quita ese texto de cuanto falta para que se tache, es innecesario». App lo lee como la frase «Cuánto falta para que se tache cada una, si seguís así.»; la cuenta regresiva de cada fila se queda (la eligió a las 04:10:27Z). Si quiso decir otra cosa, lo corrige.
+- **Equilibrio «Todo» (P053):** Wilmer, tarjeta, 04:22:21Z. Ver 6w.7.
+- **Stickers (P054):** Wilmer, tarjeta, 04:22:28Z: la tira de stickers de Progreso se cambia por una fila «Tus logros». El tarrito se queda. Ver 6w.8.
+- Maqueta del equilibrio y de la fila: rama de Diseño, `docs/investigacion/2026-10-30/progreso-explorar/equi.py` e INFORME §2; fotos `eq-*` en `/mnt/project-files/diseno/progreso-30oct/fotos/` (ahí «En qué orden se van» es la versión vieja: manda 6w.2, y «Este mes bajaste 22 h» es solo ilustración, no entra).
 
 ### 6w.2 · Qué se ve
 En la pestaña Progreso, una tarjeta nueva entre el tarrito y «Logros».
@@ -3907,8 +3910,8 @@ En la pestaña Progreso, una tarjeta nueva entre el tarrito y «Logros».
 3. La primera pendiente es «la próxima»: va resaltada con un fondo suave del color de su deuda, con «La próxima» arriba del nombre, y el nombre en la letra serif grande.
 4. El número de cada fila es su lugar en la lista completa: las pagadas cuentan primero. Con la Tarjeta BAC pagada, el Préstamo Popular es el 2 y el Carro el 3.
 5. Debajo, si hay al menos una pagada: una raya, el rótulo «Tachadas» y una pastilla por deuda pagada, con ✓ y el nombre tachado, en el orden en que se pagaron.
-6. Al final, la frase «Cuánto falta para que se tache cada una, si seguís así.»
-7. Si no hay deudas, la tarjeta no sale. Si todas están pagadas, no hay filas pendientes ni frase de abajo: solo el contador y las tachadas.
+6. Sin frase al final (Wilmer, 04:22:45Z).
+7. Si no hay deudas, la tarjeta no sale. Si todas están pagadas, no hay filas pendientes: solo el contador y las tachadas.
 
 ### 6w.3 · De dónde salen los datos (no hay cuenta nueva)
 - **El mes de cada deuda** es el de `debtEndDate`, la misma cuenta que «Terminás» en Deudas y la fecha de cada hoja de deuda. Si el plan no termina para esa deuda (sin mes), la fila lleva solo el nombre, sin la línea de abajo.
@@ -3922,7 +3925,6 @@ En la pestaña Progreso, una tarjeta nueva entre el tarrito y «Logros».
 - «Tachadas» / «Crossed off»
 - «Ya se fue 1 de {total}» / «1 of {total} gone»; «Ya se fueron {n} de {total}» / «{n} of {total} gone»
 - «en {tiempo}» / «in {tiempo}»; «este mes» / «this month»; «{n} año» y «{n} años» / «{n} year» y «{n} years»; «{n} mes» y «{n} meses» / «{n} month» y «{n} months»; «{años} y {meses}» / «{años} and {meses}»
-- «Cuánto falta para que se tache cada una, si seguís así.» / «How long until each one is crossed off, if you keep going.»
 El mes corto y el año usan el formato que ya existe («feb. 2029», «sept.» en español; «Feb 2029» en inglés).
 
 ### 6w.5 · Medidas
@@ -3930,8 +3932,27 @@ El mes corto y el año usan el formato que ya existe («feb. 2029», «sept.» e
 - La pastilla tachada tiene contraste de 4,5:1 o más de día y de noche (en la maqueta daba 4,46:1 de día).
 - Con «reducir movimiento» no hay animación nueva. La tarjeta no se mueve sola.
 
+### 6w.7 · Equilibrio entre pestañas (P053, «Todo»)
+- **Tu plata:** el ahorro de emergencia se queda con su saldo, «2,2 meses de lo básico», «Agregué» y «Usé». Debajo, una fila nueva «Cómo va tu ahorro ›» que lleva a Progreso, a la tarjeta del ahorro. Salen de Tu plata la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas».
+- **Tu plata, gastos del año:** «Apartá al mes» se queda. Las filas de cada gasto se esconden detrás de una fila «Ver los {n} gastos del año ›» (con 1: «Ver el gasto del año ›») que abre la lista que hoy se ve en la tarjeta. «+ Agregar un gasto del año» se queda.
+- **Progreso:** una tarjeta nueva «Ahorro de emergencia» (rótulo que ya existe) entre «Tu lista» y la fila de logros, con el saldo, «{n} de lo básico», la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas», tal como hoy están en Tu plata (mismo código, mismas cuentas, mismas hojas).
+- **Hoy:** la cajita del 3 % («Cuánto del camino llevás») pasa a ser «Se va primero», con el mes corto y el año de la próxima deuda en grande y su nombre debajo (la misma deuda y la misma fecha que «La próxima» de «Tu lista»). Al tocarla, va a Progreso. Si no hay deuda pendiente con fecha, la cajita queda como hoy (el 3 %). El 3 % sigue en el tarrito de Progreso.
+- Riesgo que dijo Diseño: «Se va primero» queda debajo de «Tu próximo pago», que puede nombrar otra deuda. Se mira en la prueba con personas.
+- Las cuentas no cambian: todo lo que se mueve usa las funciones de hoy.
+
+### 6w.8 · La fila «Tus logros» (P054)
+- En Progreso, la tarjeta «Logros» con la tira de stickers se cambia por una fila «Tus logros · {have} de {need} ›» que abre el álbum (la misma pantalla que hoy abre «Tu álbum»). El tarrito no cambia.
+- Los logros, los stickers, el álbum y sus cuentas no cambian. Los avisos de logro nuevo siguen igual.
+
+### 6w.9 · Textos nuevos de 6w.7 y 6w.8 (esperan el sí de Wilmer; ES / EN)
+- «Cómo va tu ahorro» / «How your savings are going»
+- «Ver los {n} gastos del año» / «See the {n} yearly expenses»; «Ver el gasto del año» / «See the yearly expense»
+- «Se va primero» / «Goes first»
+- «Tus logros» / «Your achievements»
+Lo demás ya existe («Ahorro de emergencia», «Siguiente paso», «Entradas y salidas», «{have} de {need}»).
+
 ### 6w.6 · Cómo se prueba (la prueba la escribe otro, desde este texto y sin ver el código)
-Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Logros»; filas en el orden del plan; la primera dice «La próxima»; cada mes es igual al de «Terminás»/hoja de la deuda; cuánto falta cuadra con la resta de meses (incluido «este mes» y el singular); al pagar la primera deuda, sale «Ya se fue 1 de 3», su pastilla tachada y los números 2 y 3; con dos pagadas, «Ya se fueron 2 de 3»; una deuda quitada no cuenta; sin deudas no hay tarjeta; contraste de la pastilla ≥ 4,5:1; nada fuera de pantalla a 320; paridad ES/EN. Tiene que fallar con la v7.81.
+Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Logros»; filas en el orden del plan; la primera dice «La próxima»; cada mes es igual al de «Terminás»/hoja de la deuda; cuánto falta cuadra con la resta de meses (incluido «este mes» y el singular); al pagar la primera deuda, sale «Ya se fue 1 de 3», su pastilla tachada y los números 2 y 3; con dos pagadas, «Ya se fueron 2 de 3»; una deuda quitada no cuenta; sin deudas no hay tarjeta; contraste de la pastilla ≥ 4,5:1; nada fuera de pantalla a 320; paridad ES/EN. Equilibrio: en Tu plata no está la barra de meses ni «Entradas y salidas» y sí la fila «Cómo va tu ahorro», que lleva a la tarjeta del ahorro en Progreso; los montos del ahorro son los mismos de antes; los gastos del año se ven al tocar «Ver los {n}…» y el número {n} es el de gastos; en Hoy, «Se va primero» lleva el mes y el nombre de «La próxima»; en Progreso no hay tira de stickers y la fila «Tus logros» dice lo mismo que hoy dice el álbum y lo abre. Tiene que fallar con la v7.81.
 
 ## 7. Proceso
 
