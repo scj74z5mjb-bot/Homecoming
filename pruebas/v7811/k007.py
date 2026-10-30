@@ -94,6 +94,8 @@ async def main():
                 # 6x.2 (30 oct): si no cabe, se corta por palabras con «…»; nada recortado de lado (con el corte de CSS: «Pasaje…», «fares o..»)
                 R[f'ok_{k}_corte_por_palabras'] = all(cortada_bien(x) for x in a['m'] if x['marca'])
                 R[f'ok_{k}_nada_recortado_de_lado'] = all(x['ancho_ok'] for x in a['m'])
+                if W == 440:   # a 440 las cuatro marcas de fábrica caben enteras: lo visible tiene que ser la marca entera (un corte que siempre deja «en…» falla aquí)
+                    R[f'ok_{k}_enteras_si_caben'] = all(x['visible'] == x['marca'] for x in a['m'])
                 R[f'ok_{k}_nada_se_sale'] = a['sw'] <= a['iw'] and all(x['dentro'] for x in a['m'])
                 R[f'ok_{k}_color_muted_sin_opacidad'] = all(x['opacidad'] == '1' for x in a['m'] if x['marca'])
                 # dos grupos en verde: Pasajes también en verde
