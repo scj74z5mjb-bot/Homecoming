@@ -49,8 +49,9 @@ async def caso(nueva):
         if await tocar(pg, R, k0 + '_ahorro', 'eb_fund'):
             R[f'ok_{k0}_ahorro_abre_entradas_y_salidas'] = await abierta(pg) and (await titulo_hoja(pg)) == await t(pg, 'fl_h')
         await cerrar_hoja(pg)
-        if await tocar(pg, R, k0 + '_camino', 'eb_way'):
-            R[f'ok_{k0}_camino_abre_su_hoja'] = await abierta(pg) and (await titulo_hoja(pg)) == await t(pg, 'eb_way')
+        if await tocar(pg, R, k0 + '_primero', 'hoy_first'):   # v7.82 · spec 6w.7: «Se va primero» lleva a Progreso (antes el % abría su hoja)
+            await esperar(pg, 600)
+            R[f'ok_{k0}_primero_lleva_a_progreso'] = (await pestana(pg)) == 'progress' and not await abierta(pg)
         await cerrar_hoja(pg)
         R[f'errores_{k0}'] = errs; await ctx.close()
         # sin lo básico, «Hasta tu día de pago» abre la hoja de lo básico

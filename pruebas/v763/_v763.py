@@ -74,8 +74,8 @@ HOJAS = [
     ('y_si', 'debts', '#view [data-action=whatif]'),
     ('pago_al_mes', 'debts', '#view [data-action=budget]'),
     ('lo_basico', 'savings', '#view [data-action=ess]'),
-    ('entradas_y_salidas', 'savings', '#view [data-action=fund-log]'),
-    ('gasto_del_anio', 'savings', '#view [data-action=yearly-view]'),
+    ('entradas_y_salidas', 'progress', '#view [data-action=fund-log]'),   # v7.82 · spec 6w.7: «Entradas y salidas» está en la tarjeta del ahorro de Progreso
+    ('gasto_del_anio', 'savings', ('#view [data-action=yr-list]', '#sheet [data-action=yearly-view]')),   # v7.82 · 6w.7: los gastos del año, detrás de «Ver los {n} gastos del año ›»
     ('el_camino', 'progress', '#view [data-action=way]'),
     ('el_album', 'progress', '#view [data-action=album]'),
 ]
@@ -85,8 +85,11 @@ async def abrir_hoja(pg, nombre):
     for n, tab, sel in HOJAS:
         if n == nombre:
             await a_pestana(pg, tab)
-            if not await tocar(pg, sel):
-                return False
+            for i, s in enumerate(sel if isinstance(sel, tuple) else (sel,)):
+                if i:
+                    await esperar(pg, 500)
+                if not await tocar(pg, s):
+                    return False
             return await abierta(pg)
     raise KeyError(nombre)
 

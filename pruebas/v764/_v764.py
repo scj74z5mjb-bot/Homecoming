@@ -404,7 +404,7 @@ const cajitaDe=(L)=>{const els=busca(view(),L,'empieza');let best=null;
 
 async def cajitas_hoy(pg):
     """Las cuatro cajitas de Hoy por su rótulo (eb_hours, eb_until, eb_fund, eb_way): {clave: info o None}."""
-    rot = {k: await t(pg, k) for k in ('eb_hours', 'eb_until', 'eb_fund', 'eb_way')}
+    rot = {k: await t(pg, k) for k in ('eb_hours', 'eb_until', 'eb_fund', 'eb_way', 'hoy_first')}   # v7.82 · 6w.7: la cuarta es «Se va primero» (hoy_first); eb_way queda para el caso sin deuda con fecha
     out = await pg.evaluate(js(CAJITA_JS + "const o={};for(const [k,L] of Object.entries(arg))o[k]=cajitaDe(L);return o"), rot)
     return out
 

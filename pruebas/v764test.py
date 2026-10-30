@@ -52,7 +52,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v764'))
 from _v764 import correr_casos  # noqa: E402
 
-NOMBRES = ['q%02d' % i for i in range(1, 29)]
+# v7.82 · q21 (la tira de stickers que se desliza) se retira: la tira ya no existe, Wilmer la cambió por la fila «Tus logros» (P054, tarjeta 30 oct
+# 04:22:28Z; spec 6w.8). Lo nuevo (sin tira, la fila dice lo del álbum y lo abre) lo mide v782test c22. El archivo v764/q21.py queda para leer.
+NOMBRES = ['q%02d' % i for i in range(1, 29) if i != 21]
 CASOS = [(n, importlib.import_module(n).caso) for n in NOMBRES]
 
 if __name__ == '__main__':

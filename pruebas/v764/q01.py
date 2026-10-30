@@ -50,7 +50,8 @@ async def piezas(pg):
     P = [['nombre', await t(pg, 'ob_name_q'), 'igual'], ['pago', await t(pg, 'eb_next'), 'igual'], ['u3', await t(pg, 'inst_card'), 'igual'],
          ['extra', await t(pg, 'extra_door'), 'igual'], ['cuotas', await t(pg, 'cuo_eb'), 'igual'],
          ['c1', await t(pg, 'eb_hours'), 'empieza'], ['c2', await t(pg, 'eb_until'), 'empieza'], ['c3', await t(pg, 'eb_fund'), 'empieza'],
-         ['c4', await t(pg, 'eb_way'), 'empieza'], ['tasa', await t(pg, 'apr_note', rate=20), 'igual'], ['pasos', await t(pg, 'next_steps'), 'igual'],
+         ['c4', await t(pg, 'hoy_first'), 'empieza']   # v7.82 · spec 6w.7: la cuarta cajita es «Se va primero»
+        , ['tasa', await t(pg, 'apr_note', rate=20), 'igual'], ['pasos', await t(pg, 'next_steps'), 'igual'],
          ['ayuda', await t(pg, 'ct_help'), 'igual']]
     tips = [await t(pg, f'tip{i:02d}') for i in range(1, 57)]
     return await pg.evaluate(js(PIEZAS_JS), [P, tips])

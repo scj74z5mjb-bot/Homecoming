@@ -110,6 +110,8 @@ async def caso(nueva):
                           ('rosado', '#D06C98', '#C0688E'), ('violeta', '#7B5FC3', '#8867DA')):
         NUEVOS_APROBADOS[f' :root --g-{k}'] = noche
         NUEVOS_APROBADOS[f' :root[data-theme="light"], :root.light --g-{k}'] = dia
+    # v7.81.1 (spec 6x.1, K007; Wilmer «A · Rojo más claro en palabras», 29 oct 20:54:14Z): --red-text #F47C7C de noche (de día var(--red))
+    NUEVOS_APROBADOS[' :root --red-text'] = '#F47C7C'
     color = {p: v for p, v in nuevos.items() if (v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')) and NUEVOS_APROBADOS.get(p) != v}
     R['info_raiz_cambiados'] = cambiados
     R['info_raiz_nuevos'] = nuevos

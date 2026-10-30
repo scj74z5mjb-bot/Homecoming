@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v764 import (ANCHOS, EST, HOY, a_pestana, cajitas_hoy, cargar_ejemplo, color_token, dia_txt, estado_app, horas_hoy, js,  # noqa: E402
                    lo_que_te_queda, mismo_color, money, numero, pct_camino, proximo_pago, solo_este, t, tx, vivas)
 
-ORDEN = ('eb_hours', 'eb_until', 'eb_fund', 'eb_way')
+ORDEN = ('eb_hours', 'eb_until', 'eb_fund', 'hoy_first')   # v7.82 · spec 6w.7: la cuarta cajita es «Se va primero» (antes eb_way, el %)
 SE_FUERON = {'es': ['la hora de trabajo', 'no entran en estas horas', 'Horas a casa', 'Ver de dónde sale'],
              'en': ['per hour of work', 'they are not counted in these hours', 'Hours home', 'See how it adds up']}
 
@@ -81,7 +81,7 @@ async def medir(pg, R, k, est, lang, W):
     if est['essentials'] > 0 and est['fund']['balance'] > 0:
         suf = (await t(pg, 'sav_months', months='§')).split('§')[-1].strip()
         R[f'ok_{k}_ahorro_con_meses_de_lo_basico'] = suf in c['eb_fund']['texto']
-    R[f'ok_{k}_camino'] = numero(c['eb_way']['numero']) == int(pct_camino(est) + 0.5) and '%' in c['eb_way']['texto']
+    R[f'ok_{k}_se_va_primero'] = bool(__import__('re').search(r'\b20\d\d\b', c['hoy_first']['texto'])) and '%' not in c['hoy_first']['texto']   # v7.82 · 6w.7: mes corto y año de la próxima (lo exacto lo mide v782test c21)
     vista = await pg.evaluate(js("return n(view().innerText)"))
     R[f'ok_{k}_se_fueron_las_lineas_de_las_tarjetas'] = [s for s in SE_FUERON[lang] if s in vista] == []
 
