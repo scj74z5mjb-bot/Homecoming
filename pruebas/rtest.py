@@ -588,24 +588,25 @@ async def r05(nueva):
 
 
 async def r06(nueva):
-    """(R4 a) Tocar «Apartá tu ahorro de emergencia» baja a la tarjeta del ahorro. La fila se toca donde queda una persona que baja leyendo la lista
-       (justo encima de las pestañas, con la tarjeta del ahorro todavía abajo, fuera de la pantalla; la prueba NO la centra): no abre hoja, sigue en
-       Tu plata, la página baja y el monto ahorrado (₡1,800,000) queda a la vista, entre el encabezado y las pestañas."""
+    """(R4 a; v7.83 · spec 6z.1) Tocar la fila del ahorro de «Tu mes» lleva a Progreso, a la tarjeta del ahorro. La fila se toca donde queda una persona
+       que baja leyendo la lista (justo encima de las pestañas; la prueba NO la centra). En Tu plata ya no hay tarjeta del ahorro (6z.1). Al tocar: no abre
+       hoja, pasa a Progreso y el monto ahorrado (₡1,800,000) queda a la vista, entre el encabezado y las pestañas, con «Agregué».
+       Hasta la v7.82.1 la fila bajaba a la tarjeta de Tu plata (ok_en_tu_plata, ok_la_pagina_baja)."""
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
-    VISTA = """(()=>{const c=document.getElementById('fundCard')||__rt.tarjeta(/^(Ahorro de emergencia|Emergency savings)$/i);if(!c)return null;const b=c.querySelector('.big'),hd=document.querySelector('header'),tb=document.querySelector('.tabs');
+    VISTA = """(()=>{const c=document.getElementById('fundProg');if(!c)return null;const b=c.querySelector('.big'),hd=document.querySelector('header'),tb=document.querySelector('.tabs');
       const top=Math.max(0,hd?hd.getBoundingClientRect().bottom:0),bot=tb?tb.getBoundingClientRect().top:innerHeight,q=b.getBoundingClientRect(),ag=[...c.querySelectorAll('button')].find(x=>/^(Agregué|I added)$/.test(__rt.N(x.textContent)));
       const a=ag?ag.getBoundingClientRect():null;return {monto:__rt.N(b.textContent),big:[q.top,q.bottom],visible:q.top>=top-0.5&&q.bottom<=bot+0.5,agregue_visible:!!a&&a.top>=top-0.5&&a.bottom<=bot+0.5,franja:[top,bot],y:scrollY}})()"""
     puesta = await pg.evaluate(f"""(()=>{{const f=__rt.filas().find(f=>new RegExp({json.dumps(FONDO_RE)},'i').test(f.label));if(!f)return false;const tb=document.querySelector('.tabs');
       const lim=tb?tb.getBoundingClientRect().top:innerHeight;window.scrollBy(0,f.el.getBoundingClientRect().bottom-(lim-12));return true}})()""")
     await quieto(pg, 100, 1500)
     R['antes'] = await pg.evaluate(VISTA)
-    R['pre_la_tarjeta_del_ahorro_empieza_fuera_de_la_vista'] = bool(puesta) and bool(R['antes']) and not R['antes']['visible']
+    R['pre_la_fila_esta'] = bool(puesta)
+    R['ok_tu_plata_sin_tarjeta_del_ahorro'] = R['antes'] is None and not await pg.evaluate("!!__rt.tarjeta(/^(Ahorro de emergencia|Emergency savings)$/i)")   # 6z.1
     R['ok_la_fila_se_toca'] = await tocar(pg, fila_js(FONDO_RE), 'fo', 1600, centrar=False)
     R['ok_sin_hoja'] = R['ok_la_fila_se_toca'] and not await pg.evaluate("__rt.abierta()")
-    R['ok_en_tu_plata'] = await pg.evaluate("__rt.pestana()") == 'savings'
+    R['ok_en_progreso'] = await pg.evaluate("__rt.pestana()") == 'progress'   # 6z.1: data-tab="progress" data-scroll="fundProg"
     R['tarjeta'] = await pg.evaluate(VISTA)
-    R['ok_la_pagina_baja'] = bool(R['antes']) and bool(R['tarjeta']) and R['tarjeta']['y'] > R['antes']['y'] + 20
     R['ok_tarjeta_del_ahorro_a_la_vista'] = R['ok_sin_hoja'] and bool(R['tarjeta']) and R['tarjeta']['visible'] and R['tarjeta']['monto'] == '₡1,800,000'
     R['info_agregue_a_la_vista'] = bool(R['tarjeta']) and R['tarjeta']['agregue_visible']
     R['errores'] = errs; await ctx.close(); return R
@@ -1095,12 +1096,13 @@ async def rc1(nueva):
 
 
 async def rc2(nueva):
-    """(control) Sin nada apartado desde el día de pago no hay «Apartado ✓»; «Agregué» en la tarjeta del ahorro abre su hoja; anotar ₡60,000 lo pone
-       y el ahorro sube a ₡1,860,000."""
+    """(control) Sin nada apartado desde el día de pago no hay «Apartado ✓»; «Agregué» en la tarjeta del ahorro (en Progreso desde la v7.83, spec 6z.1)
+       abre su hoja; anotar ₡60,000 pone «Apartado ✓» en Tu plata y el ahorro sube a ₡1,860,000."""
     e = BASE(); e['fund']['log'] = [x for x in e['fund']['log'] if x['date'] < '2026-09-24']
     ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
     R['ok_sin_check_al_inicio'] = 'Apartado ✓' not in ((await fila(pg, FONDO_RE)) or {}).get('texto', 'Apartado ✓')
+    await ir(pg, 'progress')   # v7.83 · spec 6z.1
     ab = await tocar(pg, "[...document.querySelectorAll('#view button')].find(b=>__rt.N(b.textContent)==='Agregué')", 'ag')
     R['ok_agregue_abre_su_hoja'] = ab and await pg.evaluate("__rt.abierta()") and await pg.locator('#sheetBody input').count() >= 1
     if R['ok_agregue_abre_su_hoja']:
@@ -1108,7 +1110,8 @@ async def rc2(nueva):
         await tocar(pg, "[...document.querySelectorAll('#sheetBody button')].find(b=>/^(Guardar|Save)$/.test(__rt.N(b.textContent)))", 'g', 900)
     await cerrar_hoja(pg); await ir(pg, 'savings')
     R['ok_apartado_check'] = 'Apartado ✓' in ((await fila(pg, FONDO_RE)) or {}).get('texto', '')
-    R['ok_ahorro_1860000'] = await pg.evaluate("(()=>{const c=document.getElementById('fundCard');return !!c&&__rt.N(c.querySelector('.big').textContent)==='₡1,860,000'})()")
+    await ir(pg, 'progress')   # v7.83 · spec 6z.1: el saldo está en la tarjeta del ahorro de Progreso
+    R['ok_ahorro_1860000'] = await pg.evaluate("(()=>{const c=document.getElementById('fundProg');return !!c&&__rt.N(c.querySelector('.big').textContent)==='₡1,860,000'})()")
     R['errores'] = errs; await ctx.close(); return R
 
 

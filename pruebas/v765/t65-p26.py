@@ -157,7 +157,7 @@ const lee=b=>{if(!b)return null;const nm=b.querySelector('.name');const sm=nm&&n
 const filas=[...document.querySelectorAll('#payOrder .row-btn')];
 const deu=filas.find(b=>{const nm=b.querySelector('.name');return nm&&n([...nm.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join(''))===arg});
 const mismas=b=>{if(!b)return [];const L=lee(b).nombre;return filas.filter(x=>{const nm=x.querySelector('.name');return nm&&n([...nm.childNodes].filter(y=>y.nodeType===3).map(y=>y.textContent).join(''))===L})};
-const fu=document.querySelector('#payOrder [data-scroll=fundCard]');
+const fu=document.querySelector('#payOrder [data-scroll=fundProg]');
 return {deudas:lee(deu),deudas_todas:mismas(deu).map(lee),ahorro:lee(fu),ahorro_todas:mismas(fu).map(lee),
   info_filas_de_monthPayments:(()=>{try{return monthPayments().length}catch(e){return null}})(),
   info_filas_pagadas:(()=>{try{return monthPayments().filter(x=>x.paid).length}catch(e){return null}})(),desborda:desbordaPagina()}"""

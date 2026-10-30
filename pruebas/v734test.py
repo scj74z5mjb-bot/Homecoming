@@ -51,6 +51,7 @@ async def main():
     before=await pg.evaluate("JSON.stringify([S.budget,S.fund,S.essentials,S.payments.length,freeCash()])")
     R['fund_not_done_without_log']='Apartado ✓' not in await pg.inner_text('#payOrder')
     R['debts_not_done_while_pending']='Pagadas este mes ✓' not in await pg.inner_text('#payOrder')
+    await pg.evaluate("tab='progress';render()"); await w(pg)  # v7.83 · spec 6z.1: «Agregué» y «Usé» están en la tarjeta del ahorro de Progreso
     await pg.click('#fundBtns [data-action=fund][data-k=add]'); await w(pg); R['fund_row_opens_add']=await pg.evaluate("!!document.getElementById('fAmt')")  # spec 6l R (R4 a): la fila del ahorro baja a la tarjeta; «Agregué» de la tarjeta abre la hoja
     await pg.evaluate("closeSheet(true)"); await w(pg)
     R['tap_changes_nothing']=await pg.evaluate(f"JSON.stringify([S.budget,S.fund,S.essentials,S.payments.length,freeCash()])==={json.dumps(before)}")

@@ -185,7 +185,7 @@ async def main():
     await estado(pg,tb='progress')   # v7.82 · spec 6w.7: la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas» están en la tarjeta del ahorro de Progreso
     R['fund_marks']=await pg.evaluate("[...document.querySelectorAll('.fundmarks span')].map(e=>e.textContent+(e.classList.contains('on')?'✓':''))")==['1 mes✓','2 meses✓','3 meses']
     R['months_down']=await pg.evaluate("monthsText(2.25)")=='2.2 meses'
-    await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(300)   # «Agregué» y «Usé» siguen en Tu plata
+    await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(300)   # v7.83 · spec 6z.1: «Agregué» y «Usé» están en la tarjeta del ahorro de Progreso
     await pg.click('[data-action=fund][data-k=use]'); await pg.wait_for_timeout(350)
     await pg.fill('#fAmt','2.000.000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(300)
     R['fund_use_over_blocked']=await pg.evaluate("S.fund.balance===1800000&&$('fErr').textContent.includes('No podés usar más')")

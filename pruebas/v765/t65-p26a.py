@@ -8,7 +8,7 @@ Qué mide, en español y en inglés, a 320, 375 y 390 px, con la letra que esté
   - la fila del ahorro de «Tu mes» (#payOrder) empieza con el nombre nuevo; a 375 y 390 el nombre va en un renglón (el viejo iba en dos) y a 320
     en dos como mucho (X19 del borrador pedía uno a 320: medido en Chromium con Inter, la columna del nombre es angosta y va en dos; se informa);
   - la línea chica de esa fila es «Por apartar» o mn_o_fund_done (6n.4 d, v7.65.1) y el monto, «₡20,000» con «al mes».
-Control: la fila del ahorro está (se ubica por su acción: baja a la tarjeta del ahorro, data-scroll=fundCard).
+Control: la fila del ahorro está (se ubica por su acción: baja a la tarjeta del ahorro, data-scroll=fundProg; hasta la v7.82.1, fundCard en Tu plata; v7.83 · spec 6z.1: lleva a Progreso).
 Con la v7.64 falla: dice «Apartá tu ahorro de emergencia» (dos renglones a 375 y 390).
 Mutante que tiene que agarrar: el nombre viejo en inglés («Set aside your emergency savings»).
 """
@@ -27,7 +27,7 @@ async def caso(nueva):
             ctx, pg, errs = await nueva(W, H, est=EST(lang=lang))
             await a_pestana(pg, 'savings')
             d = await pg.evaluate(js(RENGLONES_JS + r"""
-const b=document.querySelector('#payOrder [data-scroll=fundCard]');if(!b)return null;b.scrollIntoView({block:'center'});const nm=b.querySelector('.name');
+const b=document.querySelector('#payOrder [data-scroll=fundProg]');if(!b)return null;b.scrollIntoView({block:'center'});const nm=b.querySelector('.name');
 const sm=nm&&nm.querySelector('small');let lab='';const tn=[...nm.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('');lab=n(tn);
 const sp=document.createElement('span');const node=[...nm.childNodes].find(x=>x.nodeType===3);let ren=null;if(node){const rg=document.createRange();rg.selectNodeContents(node);const tops=[];for(const q of rg.getClientRects()){if(q.width>0&&!tops.some(t=>Math.abs(t-q.top)<3))tops.push(q.top)}ren=tops.length}
 return {nombre:lab,renglones:ren,chica:sm?n(sm.textContent):null,monto:n((b.querySelector('.amt')||{}).textContent||'')}"""))

@@ -179,6 +179,7 @@ async def caso(nueva):
         R[f'ok_{lang}_hoja_basico_sin_st_ess_b'] = bool(h) and st_ess_b not in h['P']
         await cerrar_hoja(pg)
         # «Usé»
+        await a_pestana(pg, 'progress')   # v7.83 · spec 6z.1: «Agregué» y «Usé» están en la tarjeta del ahorro de Progreso
         await pg.click('#view [data-action=fund][data-k=use]'); await esperar(pg, 650)
         u = await pg.evaluate("()=>{const s=document.getElementById('sheet');const h=s&&s.querySelector('h3');const x=h&&h.nextElementSibling;return x?x.textContent.trim():null}")
         R[f'info_{lang}_use'] = u

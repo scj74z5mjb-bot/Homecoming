@@ -1,5 +1,5 @@
 """q17 · L32 4b-a (LENGUAJE 23; 6m.2; 8e 10 A; Revisión 3; Q1, Q12): el ahorro en Tu plata, con «Agregué» y «Usé» debajo de la barra y dos
-cajitas en color papel con borde --hair: «Siguiente paso ›» y «Entradas y salidas ›».
+cajitas en color papel con borde --hair: «Siguiente paso ›» y «Entradas y salidas ›». Desde la v7.83 (spec 6z.1) la tarjeta está solo en Progreso.
 
 Qué mide (390, 375 y 320 en español, 375 y 440×956 en inglés, 390 de noche; y el ejemplo «base» de Ajustes a 390):
   - en la tarjeta del ahorro (la del rótulo eb_fund en Tu plata): la barra de 18 px (±1), y «Agregué»/«Usé» (sav_add, sav_use) debajo de ella;
@@ -54,19 +54,21 @@ return {tarjeta:R(card),barras,add:bt(add),use:bt(use),sig:cj(sig),fl:cj(fl)}"""
 async def medir(pg, R, k, est, lang, W):
     # v7.82 · spec 6w.7 («Todo», Wilmer 30 oct 04:22:21Z): en Tu plata quedan el saldo, «Agregué» y «Usé» y la fila «Cómo va tu ahorro ›»; la barra
     # de 18 px y las dos cajitas («Siguiente paso», «Entradas y salidas») pasan a la tarjeta del ahorro de Progreso, con el mismo código
+    # v7.83 · spec 6z.1 (Wilmer, tarjeta 30 oct 20:05:45Z «A: todo a Progreso»): la tarjeta del ahorro sale de Tu plata entera; «Agregué» y «Usé»
+    # van en la de Progreso, debajo de la barra y arriba de las cajitas. Hasta la v7.82.1: ok_control_{k}_botones (en Tu plata) y ok_{k}_tu_plata_fila_como_va
     sig_txt = TX[lang]['sav_next_eb']
     await a_pestana(pg, 'savings')
     dt = await pg.evaluate(js(AHORRO_JS), [await t(pg, 'eb_fund'), await t(pg, 'sav_add'), await t(pg, 'sav_use'), sig_txt, await t(pg, 'fl_open')])
     R[f'info_{k}_tu_plata'] = dt
-    R[f'ok_control_{k}_botones'] = bool(dt.get('add') and dt.get('use'))
-    R[f'ok_{k}_tu_plata_sin_barra_ni_cajitas'] = not dt.get('barras') and dt.get('sig') is None and dt.get('fl') is None
-    R[f'ok_{k}_tu_plata_fila_como_va'] = bool(await pg.evaluate(js("return busca(view(),arg,'empieza').some(e=>vis(botonDe(e)||e))"), await t(pg, 'sav_how')))
+    R[f'ok_{k}_tu_plata_sin_tarjeta_del_ahorro'] = dt.get('tarjeta') is None
+    R[f'ok_{k}_tu_plata_sin_agregue_ni_use'] = not await pg.evaluate(js("return [arg[0],arg[1]].some(k=>busca(view(),k,'igual').some(e=>vis(botonDe(e)||e)))"), [await t(pg, 'sav_add'), await t(pg, 'sav_use')])
     await a_pestana(pg, 'progress')
     d = await pg.evaluate(js(AHORRO_JS), [await t(pg, 'eb_fund'), await t(pg, 'sav_add'), await t(pg, 'sav_use'), sig_txt, await t(pg, 'fl_open')])
     R[f'info_{k}'] = d
     R[f'ok_control_{k}_tarjeta'] = d.get('tarjeta') is not None
     bar = (d.get('barras') or [None])[0]
     R[f'ok_{k}_barra_18'] = bar is not None
+    R[f'ok_{k}_agregue_y_use_debajo_de_la_barra'] = bool(bar and d.get('add') and d.get('use')) and min(d['add'][1], d['use'][1]) >= bar[3] - 1   # 6z.1
     papel, pelo = await color_token(pg, '--ink'), await color_token(pg, '--hair')  # «color papel, como en la Q»: la Q usó --ink (fondo de la página: #F6F1E7 de día)
     for nm in ('sig', 'fl'):
         c = d.get(nm)
@@ -76,7 +78,8 @@ async def medir(pg, R, k, est, lang, W):
         R[f'ok_{k}_{nm}_una_flechita'] = c['chev'] == 1
         R[f'ok_{k}_{nm}_papel'] = mismo_color(c['fondo'], papel)
         R[f'ok_{k}_{nm}_borde_hair'] = all(w > 0 and s != 'none' and mismo_color(col, pelo) for w, s, col in c['borde'])
-        R[f'ok_{k}_{nm}_debajo_de_la_barra'] = bool(bar) and c['rect'][1] >= bar[3] - 1   # v7.82: en Progreso no hay «Agregué»/«Usé»; las cajitas van debajo de la barra
+        R[f'ok_{k}_{nm}_debajo_de_la_barra'] = bool(bar) and c['rect'][1] >= bar[3] - 1
+        R[f'ok_{k}_{nm}_debajo_de_agregue_y_use'] = bool(d.get('add') and d.get('use')) and c['rect'][1] >= max(d['add'][3], d['use'][3]) - 1   # v7.83 · 6z.1: el orden de la v7.81
     s, f = d.get('sig'), d.get('fl')
     if s and f:
         if W >= 360:

@@ -24,7 +24,7 @@ async def caso(nueva):
         ctx, pg, errs = await nueva(390, 844, est=EST(lang=lang))
         d = await diccionario(pg)
         R[f'ok_{lang}_clave_en_el_diccionario'] = bool(d) and d[lang].get('sh_fund_add_sub') == SUB[lang]
-        await a_pestana(pg, 'savings')
+        await a_pestana(pg, 'progress')   # v7.83 · spec 6z.1: «Agregué» y «Usé» están en la tarjeta del ahorro de Progreso
         await pg.click('#view [data-action=fund][data-k=add]'); await esperar(pg, 650)
         a = await pg.evaluate(BAJADA_JS)
         R[f'info_{lang}_agregue'] = a

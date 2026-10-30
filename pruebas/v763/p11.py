@@ -75,7 +75,7 @@ async def caso(nueva):
               .map(e=>getComputedStyle(e).letterSpacing)""", d['dic'])
             R[f'info_{lang}_{nom}_espaciado'] = esp
             R[f'ok_{lang}_{nom}_sin_espaciado_de_mayusculas'] = bool(esp) and all(x in ('normal', '0px') for x in esp)
-        mayusculas = {'today': ['eb_next'], 'debts': ['eb_total', 'plan_h', 'plan_split_h'], 'savings': ['mn_left_eb', 'mn_month', 'eb_fund', 'st_year_t']}   # v7.64 (L32 7c-a): sin 'agui_t': la tarjeta «Tu aguinaldo» se fue de Tu plata (abajo se mide en su hoja nueva)
+        mayusculas = {'today': ['eb_next'], 'debts': ['eb_total', 'plan_h', 'plan_split_h'], 'savings': ['mn_left_eb', 'mn_month', 'st_year_t'], 'progress': ['eb_fund']}   # v7.64 (L32 7c-a): sin 'agui_t': la tarjeta «Tu aguinaldo» se fue de Tu plata (abajo se mide en su hoja nueva). v7.83 · spec 6z.1: eb_fund (la tarjeta del ahorro) está solo en Progreso
         caj = []
         for tab, keys in mayusculas.items():
             await a_pestana(pg, tab)
