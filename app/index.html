@@ -2415,7 +2415,7 @@ function tlIn(n){if(!(n>0))return t('tl_now');const y=Math.floor(n/12),m=n%12,Y=
 function tlData(){const D=S.debts;if(!D.length)return null;const R=plan(),mp=monthPayments(),o=rank(D.map(d=>({...d})),S.method).filter(i=>liveName(D[i]));
   const last=d=>S.payments.reduce((a,p)=>p.debt===d.id&&String(p.date)>a?String(p.date):a,'');
   const paid=D.map((d,i)=>({d,i,l:last(d)})).filter(x=>!liveName(x.d)).sort((a,b)=>a.l<b.l?-1:a.l>b.l?1:a.i-b.i);
-  const live=o.map(i=>{const d=D[i],m=R.ok?R.payoff[d.id]||0:0,sh=m>0&&monthDone(d,mp)?1:0;return {d,c:ringColor(d),m,sh,left:m>0?m-1+sh:null};});
+  const live=o.map(i=>{const d=D[i],m=(R.payoff&&R.payoff[d.id])||0, /* 6w.3: la fecha es por deuda (como debtEndDate), aunque el plan no termine para otra */sh=m>0&&monthDone(d,mp)?1:0;return {d,c:ringColor(d),m,sh,left:m>0?m-1+sh:null};});
   return {total:D.length,paid,live};}
 function tlCardHTML(){const T=tlData();if(!T)return '';const k=T.paid.length;
   const cd=x=>x.m>0?`<span class="tl-cd"><span class="tl-cdi"><b>${tlIn(x.left)}</b> <span class="tl-mo">${monthShort(x.m,x.sh)}</span></span></span>`:''; /* el «·» va en CSS: si el mes baja de renglón, el punto no queda al empezar la línea */
