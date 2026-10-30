@@ -3909,6 +3909,7 @@ No hay frases nuevas. «‹ Atrás» usa la clave `ob_back`, que ya existe en es
 - Si lo usan dos grupos o más, van separados por coma. Si no caben, se corta con «…» en 2 renglones como máximo, sin partir palabras.
 - Se pueden seguir repitiendo colores (la regla B1 de 6u.2 no cambia). No hay intercambio. «Otros» no tiene color y no entra. El grupo que se está editando no se nombra a sí mismo.
 - Estilo: centrado, `font-size:.75rem`, color `--muted` sin opacidad.
+- **Cómo se corta (30 oct, hallado por t70-c05 en la pasada de la v7.81.1):** el corte de CSS (`-webkit-line-clamp`) partía palabras en Chromium a 320 y 375 («Pasaje…», «fares o..») y dejaba letras recortadas de lado. Se cambia por un corte en código (`fitCu`): si la marca no cabe en 2 renglones, se quitan palabras del final y se pone «…» (sin coma antes), hasta que quepa; se mide al abrir la hoja y al cambiar el ancho. El texto entero sigue para el lector de pantalla. Sin texto nuevo.
 - Prueba: con los colores de fábrica, la hoja de Casa muestra 4 marcas y ninguna en Dorado; con dos grupos en verde, la marca nombra a los dos; nada se sale a 320. Falla con la v7.81.
 
 ### 6x.3 · El aviso de débito del BN (A: monto y comercio; entra en la v7.81.1)
