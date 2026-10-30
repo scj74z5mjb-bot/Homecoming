@@ -16,10 +16,11 @@ async def main():
       MID='''(W)=>{const out=[],tr=document.querySelector('#stkCard .stk-tira'),tq=tr?tr.getBoundingClientRect():null;document.querySelectorAll('.ach-row,.ach-slot,.ach-t,.reel,.stk-tira figure,.stk-tira figcaption,.slot-wm,.slot-no').forEach(e=>{const q=e.getBoundingClientRect();if(!q.width)return;if(tq&&tr.contains(e)&&(q.left>=tq.right-1||q.right<=tq.left+1||q.right>tq.right+1||q.left<tq.left-1))return;if(q.right>W-1||q.left<-1)out.push(e.className+' '+Math.round(q.left)+'-'+Math.round(q.right));});
         let asoma=null;if(tq){if(tq.left<-1||tq.right>W+1)out.push('tira '+Math.round(tq.left)+'-'+Math.round(tq.right));const f=[...tr.children].find(x=>{const r=x.getBoundingClientRect();return r.left<tq.right-1&&r.right>tq.right+1;});asoma=f?Math.round((tq.right-f.getBoundingClientRect().left)*10)/10:null;}
         /* v7.52 · en la fila de tres, lo escrito en la cajita no se sale de ella (a 320 «homecoming» medía 72 en una cajita de 66) */
-        document.querySelectorAll('.stk-tira .ach-slot').forEach(s=>{const q=s.getBoundingClientRect();s.querySelectorAll('.slot-wm,.slot-no').forEach(x=>{const r=x.getBoundingClientRect();if(r.width&&(r.left<q.left+1||r.right>q.right-1))out.push('dentro '+x.className+' '+Math.round(r.width)+'>'+Math.round(q.width));});});
-        return {out,docW:document.documentElement.scrollWidth,asoma};}'''
+        document.querySelectorAll('.ach-slot').forEach(s=>{ /* v7.82 · 6w.8: sin tira, se miran las cajitas del álbum */const q=s.getBoundingClientRect();s.querySelectorAll('.slot-wm,.slot-no').forEach(x=>{const r=x.getBoundingClientRect();if(r.width&&(r.left<q.left+1||r.right>q.right-1))out.push('dentro '+x.className+' '+Math.round(r.width)+'>'+Math.round(q.width));});});
+        const fl=document.getElementById('stkCard'),fq=fl?fl.getBoundingClientRect():null;return {out,docW:document.documentElement.scrollWidth,asoma,tira:!!tr,fila:fq?[Math.round(fq.left),Math.round(fq.right),Math.round(fq.height)]:null};}'''
       m=await pg.evaluate(MID,W)
-      if m['out'] or m['docW']>W or m['asoma'] is None or abs(m['asoma']-(22-(8 if W<=340 else 12)))>1.5: lay.append((W,'pantalla',m))
+      # v7.82 · spec 6w.8: la tira se cambia por la fila «Tus logros» (#stkCard): no hay tira y la fila cabe en la pantalla
+      if m['out'] or m['docW']>W or m['tira'] or not m['fila'] or m['fila'][0]<0 or m['fila'][1]>W or m['fila'][2]<40: lay.append((W,'pantalla',m))
       await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(500)  # v7.52 · Progreso B: el álbum completo vive en su hoja (spec 6l A, F4)
       m=await pg.evaluate(MID,W)
       if m['out'] or m['docW']>W: lay.append((W,'album',m))
@@ -45,7 +46,7 @@ async def main():
         await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(100)
         # v7.52 · el sticker que cae (6h) cae a la vista, en la tarjeta de los tres: el último ganado; los otros que se ganaron con el mismo pago caen al abrir el álbum
         R['drop_in_tira']=await pg.evaluate("[...document.querySelectorAll('#stkCard .ach-stk.drop')].map(e=>e.closest('[data-id]').dataset.id)")
-        R['drop_in_tira_ok']=R['drop_in_tira']==R['after_pay_earned'][-1:]
+        R['drop_in_tira_ok']=R['drop_in_tira']==[]   # v7.82 · spec 6w.8: sin tira, todos los ganados con el pago caen al abrir el álbum (drop_all_fall_once)
         await pg.wait_for_timeout(500); await pg.screenshot(path='a3.png')
         await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(100)
         R['drop_in_album']=await pg.evaluate("[...document.querySelectorAll('#sheet .ach-stk.drop')].map(e=>e.closest('[data-id]').dataset.id)")
@@ -91,9 +92,10 @@ async def main():
       await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};"+js+"save();tab='progress';render()"); await pg.wait_for_timeout(200)
       got=await pg.evaluate(PICK); R['siguen_'+k]=got
       # v7.64 (L32 13b-a): la tira trae los 26; lo que se ve al abrir (completo dentro de su caja) es el último ganado y los dos que siguen; primero los ganados, después los demás
-      dom=await pg.evaluate("(()=>{const c=document.getElementById('stkCard'),tr=c.querySelector('.stk-tira'),q=tr.getBoundingClientRect(),todos=[...tr.querySelectorAll('[data-id]')],vis=todos.filter(b=>{const r=b.getBoundingClientRect();return r.left>=q.left-1&&r.right<=q.right+1;});return {todos:todos.map(b=>b.dataset.id),ganados:todos.filter(b=>b.classList.contains('on')).map(b=>b.dataset.id),ids:vis.map(b=>b.dataset.id),on:vis.filter(b=>b.classList.contains('on')).map(b=>b.dataset.id),frase:(c.querySelector('.stk-empty')||{}).textContent||'',album:(c.querySelector('[data-action=album]')||{}).textContent||''}})()")
+      # v7.82 · spec 6w.8: la tira se cambia por la fila «Tus logros · {have} de {need} ›», que abre el álbum; stkPick sigue dando el {have}
+      dom=await pg.evaluate("(()=>{const c=document.getElementById('stkCard'),a=c&&c.querySelector('[data-action=album]');return {tira:!!document.querySelector('.stk-tira'),fila:a?a.textContent.replace(/\\s+/g,' ').trim():''}})()")
       R['siguen_'+k+'_pantalla']=dom
-      R['siguen_'+k+'_ok']=got==want and dom['ids'][:len(want['last']+want['next'])]==want['last']+want['next'] and dom['on']==want['last'] and len(dom['todos'])==26 and len(set(dom['todos']))==26 and dom['ganados']==dom['todos'][:want['got']] and dom['frase']=='' and dom['album'].replace('\u00a0',' ').startswith('Tu álbum') and f"{want['got']} de 26" in dom['album']
+      R['siguen_'+k+'_ok']=got==want and not dom['tira'] and dom['fila'].replace('\u00a0',' ').startswith('Tus logros') and f"{want['got']} de 26" in dom['fila'].replace('\u00a0',' ')
     # v7.52 · las tres puertas de Progreso B abren su hoja; desde el álbum y desde la lista, lo que se abre vuelve a ella (6e8)
     await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(300)
     await pg.click('#stkCard [data-action=album]'); await pg.wait_for_timeout(500)
@@ -178,7 +180,7 @@ async def main():
     j=await pg.evaluate("(()=>{const J=jarState(),c=[...document.querySelectorAll('#stkCard figure')].find(f=>f.querySelector('[data-id=h'+J.next+']'));return {big:document.querySelector('#jarHero .big').textContent.trim(),txt:document.querySelector('#jarHero p.body').textContent,next:J.next,caja:c?((c.querySelector('figcaption span')||{}).textContent||null):'sin figura'}})()")
     R['jar_cuadra']=j
     # v7.65.1 · spec 6n.6 a y e: el tarrito dice «Faltan 36 h para {name}.» y el sticker que es su meta ya no lleva línea en la tira (el «137 de 173 h» queda en el álbum, 6n.6 f)
-    R['jar_cuadra_ok']=j['big']=='137 h' and j['next']==173 and 'Faltan 36 h para ' in j['txt'].replace('\u00a0',' ') and j['caja'] is None
+    R['jar_cuadra_ok']=j['big']=='137 h' and j['next']==173 and 'Faltan 36 h para ' in j['txt'].replace('\u00a0',' ') and j['caja']=='sin figura'   # v7.82 · 6w.8: ya no hay tira con figuras
     # una hora: «Falta 1 h», no «Faltan 1 h»; en inglés «1 h to go»
     await pg.evaluate("S.debts=[{id:'d1',name:'Tarjeta',type:'card',balance:900000,apr:30,min:20000,due:15,ins:0}];S.salary=173000;S.hours=173;S.payments=[{id:'q1',debt:'d1',date:'2026-09-10',total:172000,interest:0,ins:0}];save();render()"); await pg.wait_for_timeout(2300)
     uno=await pg.evaluate("document.querySelector('#jarHero p.body').textContent")
@@ -234,7 +236,8 @@ async def main():
       pg.on('pageerror',lambda e:e5.append(str(e)))
       await pg.clock.set_fixed_time('2026-09-20T10:00:00-06:00'); await pg.goto(APP); await pg.wait_for_timeout(300)
       await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};loadDemo('small');S.nameAsked=true;S.toured=true;S.tips={progress:true};S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(300)
-      TC[W_]=await pg.evaluate(CORTES); TC[W_]['errores']=e5; await ctx.close()
+      # v7.82 · spec 6w.8: la tira (y su fila de tres con los nombres) ya no está; en el álbum los nombres van en filas anchas (.ach-t). Se comprueba que no vuelve.
+      TC[W_]={'out':['hay tira'] if await pg.evaluate("!!document.querySelector('.stk-tira figcaption')") else []}; TC[W_]['errores']=e5; await ctx.close()
     R['tira_cortes']=TC
     R['tira_cortes_ok']=all(v['out']==[] and not v['errores'] for v in TC.values())
     await b.close(); R['layout']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))

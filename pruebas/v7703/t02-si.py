@@ -19,7 +19,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7703 import (RITEVE, RIT_PASO, SI_ES, LINEA_ES, est_con, reloj, fecha, modelo_pregunta, ir, abrir_gasto, hoja, es_otra, algo_de_otra,  # noqa: E402
                     tocar_ya_lo_pague, tocar_boton, guardado, guardado_js, vaciar_aviso, aviso, tx_app, hoja_apartar, revisar_cuenta, textos,
-                    un_toque, hoja_abierta, money, solo_este)
+                    un_toque, hoja_abierta, money, solo_este, en_la_lista_anual)
 
 CASOS = [('a_15dic26', '2026-12-15', RIT_PASO, LINEA_ES),
          ('b_20ago27', '2027-08-20', RIT_PASO, LINEA_ES),
@@ -65,7 +65,11 @@ async def una(R, k, nueva, dia, y, linea):
     h3 = await hoja(pg)
     despues = await pg.evaluate(guardado_js('rv'))
     R[f'info_{k}_un_toque'] = {'abierta': await hoja_abierta(pg), 'texto': (h3 or {}).get('texto', '')[:120]}
-    R[f'ok_{k}_un_toque_cierra'] = not await hoja_abierta(pg)
+    # v7.82 · spec 6w.7 y 6e8: la hoja del gasto se abre desde la lista de los gastos del año (#yrSee), así que UN toque vuelve a esa lista
+    # (no a la pregunta ni a la hoja del gasto); un segundo toque deja Tu plata sin hojas.
+    lista = await en_la_lista_anual(pg)
+    await un_toque(pg)
+    R[f'ok_{k}_un_toque_cierra'] = lista and not await hoja_abierta(pg)
     R[f'ok_{k}_un_toque_no_trae_la_pregunta'] = not algo_de_otra(h3)
     R[f'ok_{k}_un_toque_no_cambia_lo_guardado'] = bool(antes) and antes == despues
     est['yearly'][1] = {kk: vv for kk, vv in est['yearly'][1].items() if kk != 'next'}

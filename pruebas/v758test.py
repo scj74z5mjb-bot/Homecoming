@@ -334,6 +334,8 @@ async def p06(nueva, mo):
         R[f'ok_{lang}_hoy_eyebrow'] = ('hasta tu día de pago' if lang == 'es' else 'until payday') in h and 'hasta que te paguen' not in h
         await ir(pg, 'savings'); m = (await txt(pg, '#view')).lower(); R[f'{lang}_tu_plata'] = m[:700]
         # v7.64 (spec 6m L32 4b-a): la frase larga de la meta del ahorro (sav_goal_nomo, «El día de pago, apartá lo que puedas.») ya no está en la tarjeta de Tu plata: sale en la hoja de la cajita «Siguiente paso» (#savNext)
+        # v7.82 · spec 6w.7: la tarjeta del ahorro (con «Siguiente paso», #savNext) está en Progreso
+        await ir(pg, 'progress')
         await pg.click('#savNext'); await pg.wait_for_timeout(500); sn = (await txt(pg, '#sheetBody')).lower(); R[f'{lang}_siguiente_paso'] = sn[:300]
         await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(350)
         # v7.70, spec 6q.8 4 A: la frase de arriba de Tu plata es «Lo que te queda y tu ahorro.»

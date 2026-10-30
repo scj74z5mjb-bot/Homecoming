@@ -13,7 +13,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', 'v7702'))
 from _v7702 import (base, modelo_mes, leer_todo, textos, revisar_mes, fecha, money, jsround, anual_estado, abrir_gasto,  # noqa: E402,F401
                     hoja_apartar, cerrar_hoja, un_toque_al_fondo, hoja_abierta, tx_app, ir, guardado_js, guardado_todo_js, boton_de_hoja,
-                    pregunta, tocar_texto_hoja, correr_casos, solo_este, esperar, anual, pago, deuda, num_de, a_num, leer_mes, pro)
+                    pregunta, tocar_texto_hoja, correr_casos, solo_este, esperar, anual, pago, deuda, num_de, a_num, leer_mes, pro, en_la_lista_anual)
 
 _s = importlib.util.spec_from_file_location('t03_v7702', os.path.join(AQUI, '..', 'v7702', 't03-anio.py'))
 t03 = importlib.util.module_from_spec(_s); _s.loader.exec_module(t03)
