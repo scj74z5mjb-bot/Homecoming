@@ -286,6 +286,7 @@ async def main():
                 vistas = [('tab:' + t, f"closeSheet(true);tab='{t}';render()", '#view') for t in ('today', 'debts', 'savings', 'progress')]
                 vistas += [('hoja:' + x, 'closeSheet(true);' + x, '#sheet') for x in HOJAS_L]
                 vistas += [('wiz:%d' % st, "closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<%d;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}" % st, '.wiz') for st in range(6)]
+                vistas += [('pantalla:ajustes', "closeSheet(true);wiz=null;setScr={y:0};render()", '#view')]   # K011 (29 oct): Ajustes fuera de Armá tu plan se dibuja en #view, no en #sheet; la raya bajo «Más ›» (6p.9 b) se mide aquí
                 malos, info = {}, {}
                 for n, js, sel in vistas:
                     try: await pg.evaluate(js)
@@ -294,7 +295,7 @@ async def main():
                     m = await pg.evaluate(RAYAS, sel)
                     if m.get('error') or m['dobles'] or m['colgando']: malos[n] = m
                     if m.get('ultimos'): info[n] = m['ultimos']
-                await pg.evaluate("wiz=null;closeSheet(true);render()")
+                await pg.evaluate("wiz=null;setScr=null;closeSheet(true);render()")
                 chk(f'L-{tema}-{w}-rayas', not malos, {'malos': malos, 'nVistas': len(vistas), 'ultimaFilaConRayaInfo': info})
                 # el Préstamo Popular abierto desde su pago del 15 de setiembre en Progreso (como en la captura de Wilmer)
                 await pg.evaluate("closeSheet(true);tab='progress';render()"); await pg.wait_for_timeout(400)

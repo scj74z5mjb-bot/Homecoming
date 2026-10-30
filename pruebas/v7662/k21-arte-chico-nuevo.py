@@ -22,7 +22,7 @@ from PIL import Image  # noqa: E402
 ARTE = os.path.join(RAIZ, 'arte', 'aprobadas', 'arte-chico-v7668')
 PIEZAS = {'mug': 'mug-A_peltre', 'tendedero': 'tendedero-A_libreta', 'envelope': 'envelope-A_estado', 'receipt': 'receipt-B_clip',
           'cards': 'cards-D_lista', 'lamp': 'lamp-B_tenis'}
-OTRAS_MD5 = 'e337b6719fa8ac3022a8ae2e46b52540'   # las 59 claves que no son de 6r.17 ni `calendar` (6r.18 cambia su noche; la mide k22), en la v7.66.7 (7b966da)
+OTRAS_MD5 = 'ce3ee4e74bfc6ee740827564985fd10f'   # v7.81 · 81-Q5 quita `window` (no la usaba nadie): las 58 claves de la v7.66.7 (7b966da) sin `window`, sacado de ese commit; antes 'e337b6719fa8ac3022a8ae2e46b52540' con 59. Las 58 claves que no son de 6r.17 ni `calendar` (6r.18 cambia su noche; la mide k22), en la v7.66.7 (7b966da)
 TOPE = 1.5   # medido con la v7.66.8: el propio da 0,40–0,96; el del otro tema, 2,29–3,52; la v7.66.7, más de 20
 _PNG = {}
 
@@ -76,9 +76,10 @@ def sin_pantalla(R):
             R[f'ok_mapa_{k}_1200x900_rgba'] = tam == (1200, 900) and modo == 'RGBA'
             R[f'ok_mapa_{k}_es_el_aprobado'] = d <= TOPE and d < dif(arr, png(clave, 'night' if hora == 'day' else 'day'))
         R[f'ok_control_{clave}_dia_y_noche_distintos'] = dif(png(clave, 'day'), png(clave, 'night')) > TOPE
-    otras = {k: v for k, v in mapa.items() if k not in PIEZAS and k != 'calendar'}
+    otras = {k: v for k, v in mapa.items() if k not in PIEZAS and k not in ('calendar', 'window')}
+    R['ok_window_quitada_81q5'] = 'window' not in mapa
     R['info_otras_claves'] = len(otras)
-    R['ok_otras_59_claves_sin_cambios'] = hashlib.md5(json.dumps(otras, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest() == OTRAS_MD5
+    R['ok_otras_58_claves_sin_cambios'] = hashlib.md5(json.dumps(otras, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest() == OTRAS_MD5
 
 
 async def caso(nueva):

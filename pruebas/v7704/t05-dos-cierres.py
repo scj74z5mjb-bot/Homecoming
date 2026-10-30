@@ -25,6 +25,23 @@ async def _afuera_ya(pg):
     await pg.click('#shade', **TOQUE_AFUERA)
 
 
+PANTALLA_ABIERTA = """()=>{const s=document.getElementById('sheet'),c=document.getElementById('confirm');
+  return !!s&&s.classList.contains('open')&&s.classList.contains('full')&&!(c&&c.classList.contains('open'))}"""
+
+
+async def _segundo_cierre_ya(pg):
+    """v7.81 · spec 6v.2 d: el segundo cierre de «d» y «g» (antes: otro toque afuera, que cerraba «Pagos de este mes»). «Pagos de este mes» es una pantalla
+    completa y no tiene afuera: tocar arriba a la izquierda, donde estaba el afuera, no la cierra; «‹ Atrás» sí. Si todavía queda la hoja (no la pantalla),
+    el cierre es el de siempre, tocar afuera. Devuelve True/False si había una pantalla (¿siguió abierta tras tocar arriba?), o None si era la hoja."""
+    if await pg.evaluate(PANTALLA_ABIERTA):
+        await pg.mouse.click(100, 8)
+        sigue = await pg.evaluate(PANTALLA_ABIERTA)
+        await pg.click('#fullBar button', no_wait_after=True)
+        return sigue
+    await pg.click('#shade', **TOQUE_AFUERA)
+    return None
+
+
 async def _atras_ya(pg):
     await pg.evaluate("()=>{history.back()}")
 
@@ -45,13 +62,15 @@ async def caso(nueva):
     # a, b, d: dos cierres sin elegir
     for k, esc, pasos in (('a_afuera_y_escape', 'tarjeta', (_afuera_ya, _escape_ya)),
                           ('b_afuera_y_atras', 'pagos', (_afuera_ya, _atras_ya)),
-                          ('d_dos_toques_afuera', 'pagos', (_afuera_ya, _afuera_ya)),
+                          ('d_dos_toques_afuera', 'pagos', (_afuera_ya, _segundo_cierre_ya)),   # v7.81: el segundo cierra la pantalla con «‹ Atrás»
                           ('f_no_y_escape', 'tarjeta', (_no_ya, _escape_ya)),
-                          ('g_no_y_afuera', 'pagos', (_no_ya, _afuera_ya))):
+                          ('g_no_y_afuera', 'pagos', (_no_ya, _segundo_cierre_ya))):   # v7.81: ídem
         ctx, pg, errs, est = await abrir_pregunta(R, k, nueva, esc)
         if R[f'ok_control_{k}_pregunta_sale']:
             for p in pasos:
-                await p(pg)
+                v = await p(pg)
+                if p is _segundo_cierre_ya:   # v7.81 · spec 6v.2 d: tocar arriba a la izquierda no cierra la pantalla (no hay afuera); «‹ Atrás» la cierra
+                    R[f'ok_{k}_tocar_arriba_no_cierra_la_pantalla'] = v is True
             await esperar(pg, 1200)
             await revisar_uno(R, k, pg, nueva, esc, est)
         R[f'errores_{k}'] = errs

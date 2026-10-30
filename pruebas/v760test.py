@@ -16,6 +16,7 @@
 import asyncio, functools, hashlib, json, os, random, re, socket, sys, tempfile, threading, time, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mesesref import linea_plan
+from _pant781 import toca_afuera  # v7.81 · spec 6v.2 d: una pantalla completa no tiene afuera; se cierra con «‹ Atrás»
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
 
@@ -125,7 +126,7 @@ class Pagina:
     async def cerrar_hojas(s):
         for _ in range(6):
             if not await s.hoja_abierta(): break
-            await s.pg.click('#shade', position={'x': 100, 'y': 8}); await s.esperar(450)
+            await toca_afuera(s.pg, position={'x': 100, 'y': 8}); await s.esperar(450)
     async def cerrar(s): await s.ctx.close()
 
 
@@ -1192,11 +1193,11 @@ async def b_01(E, o):
 
 
 # ================================================================= caché (regla 3 de CLAUDE.md; 6l U «Orden de construcción», fila v7.60)
-@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.80.2 (v7.80.2; y solo uno)', pantalla=False)
+@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.81 (v7.81; y solo uno)', pantalla=False)
 async def s_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
     nombres = re.findall(r"const CACHE='([^']+)'", sw)
-    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.80.2'])   # regla 3; v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
+    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.81'])   # regla 3; v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
 
 
 # ================================================================= corredor

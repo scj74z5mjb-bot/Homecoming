@@ -12,6 +12,7 @@
 import asyncio, datetime, functools, json, math, os, random, re, socket, sys, threading, time, traceback
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
+from _pant781 import toca_afuera  # v7.81 · spec 6v.2 d: una pantalla completa no tiene afuera; se cierra con «‹ Atrás»
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 _arg = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('APP')
@@ -103,13 +104,14 @@ class Pagina:
     async def texto(s, sel):
         return limpio(await s.ev("(q)=>{const e=document.querySelector(q);return e?e.innerText:''}", sel))
     async def hoja(s):
-        return limpio(await s.ev("()=>{const e=document.getElementById('sheetBody')||document.getElementById('sheet');return e?e.innerText:''}"))
+        # v7.81 · spec 6v.2 b/c: en una pantalla completa (#sheet.full) el título está en la franja #fullT y el h3 va escondido; se pone delante, como antes salía el h3
+        return limpio(await s.ev("()=>{const e=document.getElementById('sheetBody')||document.getElementById('sheet'),sh=document.getElementById('sheet'),ft=document.getElementById('fullT');return (sh&&sh.classList.contains('full')&&ft?ft.textContent+'\\n':'')+(e?e.innerText:'')}"))
     async def hoja_abierta(s):
         return await s.ev("()=>{const e=document.getElementById('sheet');return !!e&&e.classList.contains('open')}")
     async def cerrar_hojas(s):
         for _ in range(6):
             if not await s.hoja_abierta(): break
-            await s.pg.click('#shade', position={'x': 100, 'y': 8}); await s.esperar(450)
+            await toca_afuera(s.pg, position={'x': 100, 'y': 8}); await s.esperar(450)
     async def cerrar(s): await s.ctx.close()
 
 

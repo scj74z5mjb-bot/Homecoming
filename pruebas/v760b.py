@@ -11,6 +11,7 @@
 import asyncio, functools, json, os, random, re, socket, subprocess, sys, tempfile, threading, time, traceback, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mesesref import fin_tu_plan, fin_estado
+from _pant781 import toca_afuera  # v7.81 · spec 6v.2 d: una pantalla completa no tiene afuera; se cierra con «‹ Atrás»
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
 
@@ -121,7 +122,7 @@ class Pagina:
     async def cerrar_hojas(s):
         for _ in range(6):
             if not await s.hoja_abierta(): break
-            await s.pg.click('#shade', position={'x': 100, 'y': 8}); await s.esperar(450)
+            await toca_afuera(s.pg, position={'x': 100, 'y': 8}); await s.esperar(450)
     async def cerrar(s): await s.ctx.close()
 
 
@@ -1052,10 +1053,10 @@ async def t2_01(E, o):
              any(re.search(r'8 oct|8 de octubre', q_) and 'todas las monedas' in q_ and '9f72bc7' in q_ for q_ in (re.sub(r'\s+', ' ', p_) for p_ in parrafos)))
 
 
-@caso('t3-01', 'Tarea · el caché es homecoming-v7.80.2 (v7.80.2, spec 6u.8; antes v7.80.1 y v7.80)')
+@caso('t3-01', 'Tarea · el caché es homecoming-v7.81 (v7.81, spec 6v; antes v7.80.2, v7.80.1 y v7.80)')
 async def t3_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
-    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.80.2'])   # regla 3; v7.70.4 (spec 6t.8; antes v7.70.3, spec 6t.6 y 6t.7)
+    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.81'])   # regla 3; v7.70.4 (spec 6t.8; antes v7.70.3, spec 6t.6 y 6t.7)
 
 
 @caso('t3-02', 'Regla 5 de CLAUDE.md · nada de expresiones regulares con lookbehind «(?<» en app/index.html (rompen Safari viejo) · control: pasa con la base')

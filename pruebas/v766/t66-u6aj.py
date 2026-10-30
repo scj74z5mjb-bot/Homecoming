@@ -42,7 +42,8 @@ async def guardar_con(pg, texto):
     ab = await abierta(pg)
     if ab:
         from _v766 import cerrar_hoja
-        await pg.click('#shade', position={'x': 100, 'y': 8}); await esperar(pg, 450)
+        from _v764 import toca_afuera  # v7.81 · spec 6v.2 d: una pantalla completa no tiene afuera; se cierra con «‹ Atrás»
+        await toca_afuera(pg, position={'x': 100, 'y': 8}); await esperar(pg, 450)
     return sac, ab
 
 
