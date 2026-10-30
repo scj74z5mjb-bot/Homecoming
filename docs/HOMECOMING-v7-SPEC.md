@@ -3933,7 +3933,7 @@ El mes corto y el año usan el formato que ya existe («feb. 2029», «sept.» e
 - Con «reducir movimiento» no hay animación nueva. La tarjeta no se mueve sola.
 
 ### 6w.7 · Equilibrio entre pestañas (P053, «Todo»)
-- **Tu plata:** el ahorro de emergencia se queda con su saldo, «2,2 meses de lo básico», «Agregué» y «Usé». Debajo, una fila nueva «Cómo va tu ahorro ›» que lleva a Progreso, a la tarjeta del ahorro. Salen de Tu plata la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas».
+- **[Reemplazado por 6z, v7.83: el ahorro entero va a Progreso; Wilmer, 30 oct 20:05:45Z.]** **Tu plata:** el ahorro de emergencia se queda con su saldo, «2,2 meses de lo básico», «Agregué» y «Usé». Debajo, una fila nueva «Cómo va tu ahorro ›» que lleva a Progreso, a la tarjeta del ahorro. Salen de Tu plata la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas».
 - **Tu plata, gastos del año:** «Apartá al mes» se queda. Las filas de cada gasto se esconden detrás de una fila «Ver los {n} gastos del año ›» (con 1: «Ver el gasto del año ›») que abre la lista que hoy se ve en la tarjeta. «+ Agregar un gasto del año» se queda.
 - **Progreso:** una tarjeta nueva «Ahorro de emergencia» (rótulo que ya existe) entre «Tu lista» y la fila de logros, con el saldo, «{n} de lo básico», la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas», tal como hoy están en Tu plata (mismo código, mismas cuentas, mismas hojas).
 - **Hoy:** la cajita del 3 % («Cuánto del camino llevás») pasa a ser «Se va primero», con el mes corto y el año de la próxima deuda en grande y su nombre debajo (la misma deuda y la misma fecha que «La próxima» de «Tu lista»). Al tocarla, va a Progreso. Si no hay deuda pendiente con fecha, la cajita queda como hoy (el 3 %). El 3 % sigue en el tarrito de Progreso.
@@ -4036,6 +4036,21 @@ Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Log
 
 ### 6y.3 · K014 · El medio céntimo
 - Queda para después de la beta, como nota (₡0,01 en 20 años). No es parte de K002.
+
+## 6z, v7.83 (30 oct) · El ahorro de emergencia vive solo en Progreso (P060)
+
+**Decidido:** Wilmer, tarjeta del 30 oct 20:05:45Z, «A: todo a Progreso» (pregunta: «¿Cómo dejamos el ahorro para que no salga repetido?»), después de decir a las 19:57:11Z: «el problema que veo es que tenemos dos cajas de ahorro de emergencia iguales tanto en plata como en progreso». 20:05:59Z: «no olvides pasar el chanchito y su cuadro». Subtítulo, tarjeta 20:06:03Z: «Lo que te queda este mes.». Revisión de diseño en limpio (otro modelo, solo lectura): `/mnt/project-files/app/v783-ahorro/fable-ahorro-2026-10-30.md`, con fotos a 440 px en la misma carpeta. Cambia 6w.7 en lo del ahorro; lo de los gastos del año y «Se va primero» de 6w.7 no cambia.
+
+### 6z.1 · Lo que cambia
+- **Antes (v7.82, 6w.7):** el ahorro salía en dos cajas con los mismos tres renglones (rótulo «Ahorro de emergencia», el saldo grande y «{n} de lo básico»): en Tu plata, con «Agregué», «Usé» y la fila «Cómo va tu ahorro ›»; en Progreso, con la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas».
+- **Ahora, Progreso:** una sola tarjeta «Ahorro de emergencia» (`fundProg`), en el mismo lugar (entre «Tu lista» y «Tus logros»), con todo lo que tenía la de Tu plata en la v7.81 y en el mismo orden: el chanchito con su cuadro arriba a la derecha (`art('piggy')`, como en la tarjeta de Tu plata), el rótulo, el saldo, «{n} de lo básico» (o la frase de saldo en 0), la barra de 1, 2 y 3 meses con sus marcas, «Agregué» y «Usé», y las cajitas «Siguiente paso» y «Entradas y salidas». Sin lo básico anotado (`essentials` en 0), en lugar de la barra, la frase y el botón de siempre (`sav_need_ess`, `until_add_ess`), como en la v7.81.
+- **Ahora, Tu plata:** sale la tarjeta del ahorro entera (y con ella la fila «Cómo va tu ahorro ›»). Queda la fila «Ahorro de emergencia» de «Tu mes» (`mn_o_fund`, con «Apartado ✓» / «Por apartar» y el monto del mes), que desde ahora lleva a Progreso, a la tarjeta del ahorro (`data-tab="progress" data-scroll="fundProg"`), en sus dos formas (una fila o las dos filas de 6t.1).
+- **Subtítulo de Tu plata (`sav_lead`):** «Lo que te queda y tu ahorro.» → **«Lo que te queda este mes.»**; en inglés «What you have left and your savings.» → **«What you have left this month.»** [aprobado: tarjeta 20:06:03Z].
+- **Texto que sale:** `sav_how` («Cómo va tu ahorro» / «How your savings are going») ya no se usa; se quita del diccionario en los dos idiomas (paridad 1:1).
+- **No cambia:** las cuentas (saldo, meses, escalones, entradas y salidas, «Lo que te queda», la fila de «Tu mes»), las hojas de «Agregué», «Usé», «Siguiente paso» y «Entradas y salidas», los próximos pasos que abren «Agregué», los logros del ahorro, el recorrido (ningún paso apunta a la tarjeta del ahorro) y los gastos del año de Tu plata.
+
+### 6z.2 · Prueba (la escribe otro, desde este texto)
+Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, ES y EN: en Tu plata no hay tarjeta del ahorro, ni saldo del ahorro, ni «Agregué»/«Usé», ni «Cómo va tu ahorro»; el subtítulo dice el texto nuevo; la fila «Ahorro de emergencia» de «Tu mes» lleva a Progreso con la tarjeta del ahorro a la vista (también con la forma de dos filas). En Progreso hay una sola tarjeta del ahorro, con el chanchito, el saldo, la línea de meses, la barra, «Agregué», «Usé», «Siguiente paso» y «Entradas y salidas», en ese orden; «Agregué» y «Usé» abren sus hojas, guardar cambia el saldo en la tarjeta y al cerrar la hoja se vuelve a Progreso; sin lo básico, la frase y el botón. El saldo grande del ahorro sale una sola vez en toda la app fuera de las hojas. Nada fuera de pantalla a 320. Paridad ES/EN sin `sav_how`. Falla con la v7.82.1.
 
 ## 7. Proceso
 
