@@ -69,5 +69,6 @@
  "P056": "Pegar del banco no lee el débito del BN",
  "P057": "Mandá avisos reales del banco, con la cuenta tapada",
  "P058": "Probá la v7.81.1 hoy: el sábado no estás",
- "K014": "El medio céntimo de la coma flotante"
+ "K014": "El medio céntimo de la coma flotante",
+ "P059": "Ronda adversarial con agentes (primero 4)"
 }
