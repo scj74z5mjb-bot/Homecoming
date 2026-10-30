@@ -536,6 +536,29 @@ body.compacta #view .franja.fr-mesa>.fr-art{margin-top:-21%}body.compacta #view 
 body.compacta #mnTop{margin-bottom:12px}
 /* v7.64 · spec P21 (L32 4b; 6m.2; 8e 10 A) · las dos cajitas del ahorro en color papel con borde --hair */
 #fundCard .cajitas{margin-top:16px}
+/* v7.82 · spec 6w · «Tu lista», la tarjeta del ahorro en Progreso y las filas «Cómo va tu ahorro», «Ver los gastos del año» y «Tus logros» */
+#fundProg .cajitas{margin-top:16px}
+#tuLista .tl-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+#tuLista .tl-head .eyebrow{margin-bottom:0}
+.tl-count{font-size:.875rem;font-weight:700;color:var(--muted)}
+.tl-rows{margin-top:8px}
+.tl-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--hair);font-size:1.0625rem;line-height:1.3}
+.tl-row:first-child,.tl-next+.tl-row{border-top-color:transparent}
+.tl-num{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--c);box-sizing:border-box;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.tl-n{flex:1;min-width:0}
+.tl-name{display:block;overflow-wrap:anywhere}
+.tl-n small{display:block;font-size:.8125rem;line-height:1.4;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tl-next{background:var(--accent-soft);background:color-mix(in srgb,var(--c) 13%,var(--card));border-radius:14px;padding:16px 12px;margin:2px -12px}
+.tl-next .tl-name{font-family:var(--serif);font-size:1.375rem;line-height:1.2;font-weight:700}
+.tl-cd{display:block;margin-top:3px;font-size:.9375rem;overflow:hidden}.tl-next .tl-cd{font-size:1.0625rem}
+.tl-cdi{display:flex;flex-wrap:wrap;margin-left:-.9em}.tl-cdi>*{margin-left:.9em}
+.tl-mo{position:relative;color:var(--muted);white-space:nowrap}.tl-mo:before{content:"·";position:absolute;left:-.6em}
+.tl-done{border-top:1px solid var(--hair);margin-top:4px;padding-top:12px}
+.tl-done .eyebrow{margin-bottom:0}
+.tl-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;border-radius:999px;background:var(--hair);color:var(--text);padding:4px 11px;margin:6px 6px 0 0;font-size:.9375rem;line-height:1.3}
+.tl-chip s{overflow-wrap:anywhere}
+#fundCard #savHow,#yrSee{margin-top:14px}
+.ach-row{margin-top:18px}
 #yearlyCaj{clear:both;margin:14px 0 8px}
 .result.wz3-plain{background:none;border:0;padding:0}.result.wz3-plain .cajitas{margin:0} /* v7.66.2 · spec 6r.4 k · paso 3: con la cajita, sin la caja de color */ /* v7.66.2 · spec 6r.4 j · debajo del dibujo de la esquina, del ancho de las filas */
 .cajitas.papel .cajita{background:var(--ink);border-color:var(--hair)}
@@ -773,6 +796,8 @@ function art(name){if(name==='coinjar')return jarArt(0.55);if(WEBP[name])return 
 const I18N={
 es:{
   ach_count:"{done} de {total}",
+  tl_t:"Tu lista", tl_next:"La próxima", tl_crossed:"Tachadas", tl_gone_one:"Ya se fue 1 de {total}", tl_gone:"Ya se fueron {n} de {total}", tl_in:"en {time}", tl_now:"este mes", tl_y1:"{n} año", tl_y:"{n} años", tl_m1:"{n} mes", tl_m:"{n} meses", tl_and:"{y} y {m}", /* v7.82 · spec 6w.4 (aprobados 30 oct 04:30:04Z) */
+  sav_how:"Cómo va tu ahorro", yr_see:"Ver los {n} gastos del año", yr_see_one:"Ver el gasto del año", hoy_first:"Se va primero", ach_row:"Tus logros", /* v7.82 · spec 6w.9 */
   ach_lead:"Cada logro te pega un sticker. Los pendientes muestran cuánto falta.",
   ach_secret:"Sorpresa",
   ach_secret_h:"Se revela cuando pasa.",
@@ -1184,6 +1209,8 @@ es:{
 },
 en:{
   ach_count:"{done} of {total}",
+  tl_t:"Your list", tl_next:"Next up", tl_crossed:"Crossed off", tl_gone_one:"1 of {total} gone", tl_gone:"{n} of {total} gone", tl_in:"in {time}", tl_now:"this month", tl_y1:"{n} year", tl_y:"{n} years", tl_m1:"{n} month", tl_m:"{n} months", tl_and:"{y} and {m}", /* v7.82 · spec 6w.4 */
+  sav_how:"How your savings are going", yr_see:"See the {n} yearly expenses", yr_see_one:"See the yearly expense", hoy_first:"Goes first", ach_row:"Your achievements", /* v7.82 · spec 6w.9 */
   ach_lead:"Every achievement sticks a sticker. Pending ones show how far you are.",
   ach_secret:"Surprise",
   ach_secret_h:"Revealed when it happens.",
@@ -1972,7 +1999,7 @@ function hoyCajitas(free,th,hasDebt){const e=S.essentials,f=S.fund.balance,UNT='
   const until=!(e>0)?cajita('untilCard','ess','',t('eb_until'),'',t('until_need_ess')) /* sin lo básico: abre la hoja de lo básico */
     :free>=0?cajita('untilCard','until',UNT,t('eb_until'),money(free),t('until_day',{payday:ordDay(paydays().next.getDate())})) /* Q2 */
     :cajita('untilCard','until',UNT,t('eb_until'),t('r_h_short',{amount:money(-free)}),'','txt'); /* 8f 2 · cuando no alcanza, el rótulo sigue y el texto es «No alcanza por {amount}» */
-  return `<div class="cajitas" id="hoyCajitas">${cajita('hoursCard',hasDebt?'total':'','',t('eb_hours'),hourly()>0?`<span data-roll="${Math.round(th)}">${hrs(th)}</span> h`:'—' /* v7.66 · 6o.3 c (C30) · sin salario o sin horas, «—» y no «0 h» */,'')}${until}${cajita('fundMini','fund-log','',t('eb_fund'),money(f),f>0&&e>0?t('sav_months',{months:monthsText(f/e)}):'')}${cajita('wayMini','way','',t('eb_way'),t('way_pct',{pct:wayPct().toFixed(0)}),'')}</div>`;}
+  return `<div class="cajitas" id="hoyCajitas">${cajita('hoursCard',hasDebt?'total':'','',t('eb_hours'),hourly()>0?`<span data-roll="${Math.round(th)}">${hrs(th)}</span> h`:'—' /* v7.66 · 6o.3 c (C30) · sin salario o sin horas, «—» y no «0 h» */,'')}${until}${cajita('fundMini','fund-log','',t('eb_fund'),money(f),f>0&&e>0?t('sav_months',{months:monthsText(f/e)}):'')}${hoyFirst() /* v7.82 · spec 6w.7 */}</div>`;}
 /* v7.64 · un número que no cabe en su cajita baja de tamaño (22 → 18 → 16 px) en vez de salirse; nunca de 16 para abajo. Se mide al dibujar */
 function fitPairs(root){if(!root)return;root.querySelectorAll('.cajitas').forEach(c=>{const L=[...c.children].filter(x=>x.classList.contains('cajita'));const E=L.map(x=>x.querySelector('.eyebrow'));E.forEach(e=>{if(e){e.style.minHeight='';e.style.maxWidth='';e.style.paddingTop='';}});if(L.length<2)return;const T=L.map(x=>x.getBoundingClientRect().top);
   L.forEach((x,i)=>{const row=L.map((y,j)=>j).filter(j=>Math.abs(T[j]-T[i])<2&&E[j]);if(row.length<2)return;
@@ -2371,16 +2398,40 @@ function vSavings(){
   return `<h1>${t('tab_savings')}</h1><p class="lead">${t('sav_lead')}</p>
   ${moneyTop()}
   <section class="card" id="fundCard"><span class="card-art">${art('piggy')}</span><div class="eyebrow">${t('eb_fund')}</div><div class="big">${money(f)}</div><p class="money">${f>0&&e>0?t('sav_months',{months:monthsText(months)}):f>0?'':t('sav_hero_zero')}</p>
-    ${e>0?`<div class="bar thick fundbar"><i data-w="${Math.floor(pct)}%" style="width:0"></i></div>${fundMarks(months)}`:`<p class="body" style="margin-top:10px">${t('sav_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`}
+    ${e>0?'' /* v7.82 · spec 6w.7 · la barra de meses se fue a Progreso (fundProgHTML) */:`<p class="body" style="margin-top:10px">${t('sav_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`}
     <div class="btnrow" id="fundBtns"><button class="btn soft" data-action="fund" data-k="add">${t('sav_add')}</button><button class="btn soft" data-action="fund" data-k="use">${t('sav_use')}</button></div>
-    ${(c=>c.length?`<div class="cajitas papel${c.length===1?' uno':''}" id="fundCajitas">${c.join('')}</div>`:'')([e>0?cajita('savNext','sav-next','',t(sn.done?'goal_done':'sav_next_eb'),money(sn.amt),missHTML(sn.sub)):'',fm||f>0?cajita('flOpen','fund-log','',t('fl_open'),String(fm),''):''].filter(Boolean)) /* v7.64 · spec P21 (L32 4b-a; Q12) · «Agregué» y «Usé» debajo de la barra; debajo, «Siguiente paso ›» (abre su hoja con la frase larga) y «Entradas y salidas ›» con cuántas hay, en color papel */}</section>
+    ${door('tab',t('sav_how'),'',' id="savHow" data-tab="progress" data-scroll="fundProg" data-block="start"') /* v7.82 · spec 6w.7 · «Siguiente paso» y «Entradas y salidas» se fueron a Progreso: esta fila lleva a esa tarjeta */}</section>
   <section class="card" id="yearlyCard"><span class="card-art">${art('receipt')}</span><div class="eyebrow">${t('eb_yearly')}</div>${S.yearly.length?`<h2>${t('yearly_h')}</h2>`:'' /* v7.70 · spec 6q.8 5 A */}${S.yearly.length?`<div class="cajitas papel uno" id="yearlyCaj">${cajita('','','',t('yv_monthly'),money(ym),t('yearly_sub_tail'))}</div>`:`<p class="body" style="margin-bottom:8px">${t('yearly_empty')}</p>`}${'' /* v7.66.2 · spec 6r.4 j · lo de apartar al mes en una cajita color papel (dentro de la tarjeta, 6m.2 b) con el rótulo de la hoja del gasto del año; sin gastos, la frase de siempre */}
-    ${S.yearly.slice().sort((a,b)=>a.month-b.month).map(y=>{const d=yrDone(y),gone=y.once&&y.paid;return `<button class="row-btn${gone?' done':''}" data-action="yearly-view" data-id="${esc(y.id)}"><div class="name">${esc(y.name)}<small>${d?t('yv_row_paid'):monthName(y.month-1)}</small></div><div class="amt">${money(y.amount)}${gone?`<small>${t('yv_once')}</small>`:yrCounts0(y)?'':`<small>${t('per_mo_amt',{amount:money(y.amount/12)})}</small>`/* v7.51 · R2-10 · R6-06. v7.70.2 · spec 6t.2 · pagado para el cobro que viene: sin «al mes» (la cuenta resta 0); en la gracia sigue (la cuenta lo resta) */}</div><span class="chev">›</span></button>`;}).join('')}
+    ${S.yearly.length?door('yr-list',t(S.yearly.length===1?'yr_see_one':'yr_see',{n:S.yearly.length}),'',' id="yrSee"'):'' /* v7.82 · spec 6w.7 · las filas, en su pantalla (shYrList) */}
     <button class="add" data-action="yearly" data-id="">+ ${t('add_yearly')}</button></section>
   ${pfDoors()}
   ${door('tour',t('ct_help'),'how',' data-tt="savings"')}`; /* v7.63 · spec 6m.11 */
 }
 
+/* v7.82 · spec 6w.2 y 6w.3 · «Tu lista»: las deudas que faltan en el orden del plan (rank, el de «Orden de ataque»), con el mes de debtEndDate (plan(), payoff y monthDone) dicho como cuánto falta;
+   las pagadas (sin saldo, liveName) van tachadas en el orden de su último pago. No hay cuenta nueva: left = meses de calendario de hoy a ese mes (m − 1 + sh). El color: el de la deuda en S.debts (i % 6), el mismo token del anillo */
+function tlIn(n){if(!(n>0))return t('tl_now');const y=Math.floor(n/12),m=n%12,Y=y?t(y===1?'tl_y1':'tl_y',{n:y}):'',M=m?t(m===1?'tl_m1':'tl_m',{n:m}):'';return t('tl_in',{time:Y&&M?t('tl_and',{y:Y,m:M}):(Y||M)});}
+function tlData(){const D=S.debts;if(!D.length)return null;const R=plan(),mp=monthPayments(),o=rank(D.map(d=>({...d})),S.method).filter(i=>liveName(D[i]));
+  const last=d=>S.payments.reduce((a,p)=>p.debt===d.id&&String(p.date)>a?String(p.date):a,'');
+  const paid=D.map((d,i)=>({d,i,l:last(d)})).filter(x=>!liveName(x.d)).sort((a,b)=>a.l<b.l?-1:a.l>b.l?1:a.i-b.i);
+  const live=o.map(i=>{const d=D[i],m=R.ok?R.payoff[d.id]||0:0,sh=m>0&&monthDone(d,mp)?1:0;return {d,c:i%6+1,m,sh,left:m>0?m-1+sh:null};});
+  return {total:D.length,paid,live};}
+function tlCardHTML(){const T=tlData();if(!T)return '';const k=T.paid.length;
+  const cd=x=>x.m>0?`<span class="tl-cd"><span class="tl-cdi"><b>${tlIn(x.left)}</b> <span class="tl-mo">${monthShort(x.m,x.sh)}</span></span></span>`:''; /* el «·» va en CSS: si el mes baja de renglón, el punto no queda al empezar la línea */
+  const rows=T.live.map((x,j)=>`<div class="tl-row${j?'':' tl-next'}" style="--c:var(--ring-${x.c})"><i class="tl-num">${k+j+1}</i><span class="tl-n">${j?'':`<small>${t('tl_next')}</small>`}<span class="tl-name">${esc(x.d.name)}</span>${cd(x)}</span></div>`).join('');
+  const chips=k?`<div class="tl-done"><div class="eyebrow">${t('tl_crossed')}</div><div class="tl-chips">${T.paid.map(x=>`<span class="tl-chip">✓ <s>${esc(x.d.name)}</s></span>`).join('')}</div></div>`:'';
+  return `<section class="card" id="tuLista"><div class="tl-head"><div class="eyebrow">${t('tl_t')}</div>${k?`<span class="tl-count">${t(k===1?'tl_gone_one':'tl_gone',{n:k,total:T.total})}</span>`:''}</div>${rows?`<div class="tl-rows">${rows}</div>`:''}${chips}</section>`;}
+/* v7.82 · spec 6w.7 · la tarjeta del ahorro en Progreso: el saldo, «{n} de lo básico», la barra de 1, 2 y 3 meses, «Siguiente paso» y «Entradas y salidas», con el mismo código que tenían en Tu plata */
+function fundProgHTML(){const f=S.fund.balance,e=S.essentials,months=e>0?f/e:0,goal=e*3,pct=Math.min(100,goal>0?f/goal*100:0),sn=savNext(),fm=fundMoves();
+  const c=[e>0?cajita('savNext','sav-next','',t(sn.done?'goal_done':'sav_next_eb'),money(sn.amt),missHTML(sn.sub)):'',fm||f>0?cajita('flOpen','fund-log','',t('fl_open'),String(fm),''):''].filter(Boolean);
+  return `<section class="card" id="fundProg"><div class="eyebrow">${t('eb_fund')}</div><div class="big">${money(f)}</div><p class="money">${f>0&&e>0?t('sav_months',{months:monthsText(months)}):f>0?'':t('sav_hero_zero')}</p>
+    ${e>0?`<div class="bar thick fundbar"><i data-w="${Math.floor(pct)}%" style="width:0"></i></div>${fundMarks(months)}`:`<p class="body" style="margin-top:10px">${t('sav_need_ess')}</p><button class="btn soft small" style="margin-top:12px" data-action="ess">${t('until_add_ess')}</button>`}
+    ${c.length?`<div class="cajitas papel${c.length===1?' uno':''}" id="fundCajitas">${c.join('')}</div>`:''}</section>`;}
+/* v7.82 · spec 6w.7 · Hoy: «Se va primero», la misma deuda y el mismo mes de «La próxima»; sin deuda que falte con mes, la cajita del % de siempre */
+function hoyFirst(){const T=tlData(),x=T&&T.live[0];return x&&x.m>0?cajita('firstMini','tab',' data-tab="progress" data-scroll="tuLista" data-block="start"',t('hoy_first'),monthShort(x.m,x.sh),esc(x.d.name)):cajita('wayMini','way','',t('eb_way'),t('way_pct',{pct:wayPct().toFixed(0)}),'');}
+/* v7.82 · spec 6w.7 · los gastos del año, en su pantalla («Ver los {n} gastos del año ›»): las mismas filas que estaban en la tarjeta */
+function yrRows(){return S.yearly.slice().sort((a,b)=>a.month-b.month).map(y=>{const d=yrDone(y),gone=y.once&&y.paid;return `<button class="row-btn${gone?' done':''}" data-action="yearly-view" data-id="${esc(y.id)}"><div class="name">${esc(y.name)}<small>${d?t('yv_row_paid'):monthName(y.month-1)}</small></div><div class="amt">${money(y.amount)}${gone?`<small>${t('yv_once')}</small>`:yrCounts0(y)?'':`<small>${t('per_mo_amt',{amount:money(y.amount/12)})}</small>`/* v7.51 · R2-10 · R6-06. v7.70.2 · spec 6t.2 */}</div><span class="chev">›</span></button>`;}).join('');}
+function shYrList(){openSheet(`<h3>${t('eb_yearly')}</h3>${S.yearly.length?`<div class="yr-rows">${yrRows()}</div>`:`<p class="body">${t('yearly_empty')}</p>`}`,{k:'yrlist',f:shYrList});}
 function vProgress(){
   const J=jarState(),h=J.h,pct=wayPct(),next=J.next; /* v7.64 · el mismo número de la cajita de Hoy (6m.1 f 4) */
   /* v7.52 · Progreso B: el tarrito dice cuántas horas le faltan («Faltan 36 h»), el mismo número que la cajita de ese logro («137 de 173 h») y que «137 h»; antes decía «97 de 133 horas» (desde el logro anterior) y en la misma pantalla no cuadraba
@@ -2390,7 +2441,7 @@ function vProgress(){
   <section class="jar-hero" id="jarHero">${jarArt(J.fill)}<div class="burst" id="burst"></div><div class="big green" style="margin:6px 0 0"><span data-roll="${Math.round(h)}">${hrs(h)}</span> h</div><div class="body">${t('prog_hours')}</div>
     ${next?`<p class="body" style="margin-top:10px">${(left=>t(left===1?'jar_left_one':'jar_left',{n:hrs(left),name:t('ms_'+next)}))(J.need-J.have) /* v7.65.1 · spec 6n.6 a (L32 12b; 8f 14 A) · una frase con lo que falta, el mismo left de jarState(); reemplaza a jar_l + jar_sub (borradas) */}</p>`:''}
     ${door('way',t('eb_way'),'wbar','',t('way_pct',{pct:pct.toFixed(0)})).replace(/<\/button>$/,`<span class="bar thick" aria-hidden="true"><i data-w="${Math.min(100,pct).toFixed(1)}%"></i></span></button>`) /* v7.64 · spec P20 (L32 12b) · la barra de 18 px dentro de la fila, debajo del texto; el mismo % (wayPct) */}</section>
-  ${stkCardHTML()}
+  ${tlCardHTML()}${fundProgHTML()}<div class="doors ach-row">${door('album',t('ach_row'),'',' id="stkCard"',t('ach_count',{done:stkPick().got,total:ACH.length}))}</div>${'' /* v7.82 · spec 6w.8 · la tira de stickers (stkCardHTML) se cambia por la fila «Tus logros › {have} de {need}» que abre el álbum */}
   ${paysCardHTML()}
   ${door('tour',t('ct_help'),'how',' data-tt="progress"')}`; /* v7.63 · spec 6m.11 */
 }
@@ -2724,7 +2775,7 @@ addEventListener('resize',()=>{if(tourI>=0)tourGo();});try{const ro=new ResizeOb
    una hoja abría donde había quedado la anterior (Ajustes abajo → el álbum sin su título). Ahora una hoja distinta abre arriba; la misma hoja que se vuelve a dibujar
    (el mismo k, o sin k y el mismo título) se queda donde estaba; y al volver a una hoja de la pila, closeSheet la deja donde la dejaste (SHCUR.y) */
 /* v7.81 · spec 6v.3 · LA lista de las pantallas completas. Pasar una hoja a pantalla, o al revés, es poner o quitar su nombre aquí (Wilmer puede cambiarlas, 29 oct 18:21:59Z) */
-const PANT=['month','total','cuotas','pays','fundlog','bgl','album','bgsplit','debt','ing','more','settings','hist','whatif','pro'];
+const PANT=['month','total','cuotas','pays','fundlog','bgl','album','bgsplit','debt','ing','more','settings','hist','whatif','pro','yrlist'];
 /* 81-Q2 · el nombre: el que se pasa (las hojas sin k), o re.n, o lo de antes de «:» en re.k */
 function shName(re,nm){if(nm)return nm;if(!re||re.k==null)return '';if(re.n!=null)return String(re.n);return String(re.k).split(':')[0];}
 const scrQuiet=()=>document.documentElement.classList.contains('nav-instant')||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3855,6 +3906,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
       S.fund.balance=cents(add?S.fund.balance+v:S.fund.balance-v);S.fund.log=[...fundLog(),{id:uid(),date:localISO(),amount:add?v:-v}];{const e=S.earned||[];S.fund.log[S.fund.log.length-1].gave=ACH.filter(a=>a.done()&&!e.includes(a.id)).map(a=>a.id);} /* v7.50 · como los pagos: qué stickers trajo, para que Deshacer los quite (g4-A3) */save();closeSheet();render(true);toast(t(b.dataset.k==='add'?'fund_toast_add':'fund_toast_use',{fund:money(S.fund.balance)}));break;}
     case 'yearly':shYearly(id);break;
     case 'yearly-view':shYearlyView(id);break;
+    case 'yr-list':shYrList();break; /* v7.82 · spec 6w.7 */
     case 'yearly-paid':case 'yearly-unpaid':{const y=S.yearly.find(x=>x.id===id);if(!y){closeSheet(true);render(true);break;} /* v7.51 · F6 · «Ya lo pagué» o «Todavía no lo pagué» de un gasto que quitaron desde otro teléfono con la hoja abierta: se cierra como al guardar (R4-03), sin guardar nada */if(b.dataset.action==='yearly-paid'){if(!y.once&&yrInGraceToday(y)){shYearlyWhich(id);break;}if(!y.once&&!yrDone(y)&&yrCubre(y)!=null&&yrCubre(y)===yrNextYear(y)-1){shYearlyAgain(id);break;} /* v7.70.3 · spec 6t.6 (C) · ya hay un pago del cobro anterior: la app pregunta si es otro */ /* v7.70.2 · spec 6t.2 b (A, Wilmer 07:01:33Z) · en la gracia, la app pregunta de cuál cobro es */y.paid=localISO();delete y.next;toast(t('yv_paid_toast',{name:y.name}));}else{delete y.paid;delete y.next;}save();shYearlyView(id);render(true);break;}
     case 'yearly-which':{const y=S.yearly.find(x=>x.id===id);if(!y){closeSheet(true);render(true);break;}const nx=!!document.querySelector('#yvWhich [data-v="next"][aria-pressed="true"]');y.paid=localISO();if(nx)y.next=1;else delete y.next;toast(t('yv_paid_toast',{name:y.name}));save();closeSheet();render(true);break;} /* v7.70.2 · revisor F1: vuelve a la hoja del gasto sacándola de la pila (6e8), no la abre encima de la pregunta */
     case 'yearly-again':{const y=S.yearly.find(x=>x.id===id);if(!y){closeSheet(true);render(true);break;}if(b.dataset.v==='1'){y.paid=localISO();delete y.next;toast(t('yv_paid_toast',{name:y.name}));save();}closeSheet();render(true);break;} /* v7.70.3 · spec 6t.6 · «Sí, es otro» guarda como «Ya lo pagué»; «No, es el mismo» no guarda nada; las dos vuelven a la hoja del gasto (6e8) */
