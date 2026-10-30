@@ -3893,6 +3893,46 @@ Son 15 nombres para las 20 filas de Diseño. `bgl` cuenta 2 (grupo y «Otros»),
 ### 6v.6 · Textos
 No hay frases nuevas. «‹ Atrás» usa la clave `ob_back`, que ya existe en español («Atrás») y en inglés («Back»).
 
+## 6w, v7.82 (30 oct) · Progreso: «Tu lista», lo que se va tachando (P005)
+
+### 6w.1 · Decidido (con la hora)
+- Wilmer eligió la forma en la página de Diseño: «A3b con cuenta regresiva» (30 oct 04:10:27Z, «A3b con cuenta regresiva y ya respondí el resto revisa bien»). Sin sello (03:34:07Z, «el sello no me gustó»). Entra antes de la beta (pregunta 4 = C, guardada 04:10:12Z). Maqueta: rama de Diseño, `docs/investigacion/2026-10-30/progreso-explorar/maqv4.py` (A3bc) e INFORME §9; fotos en `/mnt/project-files/diseno/progreso-30oct/fotos/elegida/`.
+- **Los textos de 6w.4 esperan el sí de Wilmer.** No se construye la parte visible hasta tenerlo.
+- Siguen abiertas y no se construyen: P053 (equilibrio de Tu plata) y P054 (stickers).
+
+### 6w.2 · Qué se ve
+En la pestaña Progreso, una tarjeta nueva entre el tarrito y «Logros».
+1. Arriba, a la izquierda, el rótulo «Tu lista». A la derecha, el contador «Ya se fueron {n} de {total}» (con 1: «Ya se fue 1 de {total}»). El contador sale solo desde la primera deuda pagada.
+2. Las deudas pendientes, una fila por deuda, en el orden del plan (el mismo de «Orden de ataque»). Cada fila lleva un círculo con su número, del color de la deuda, el nombre y debajo «{cuánto falta} · {mes corto} {año}» (por ejemplo «en 1 año y 11 meses · feb. 2029»). Lo que falta va en negrita; el mes y el año, en gris y sin partirse en dos renglones.
+3. La primera pendiente es «la próxima»: va resaltada con un fondo suave del color de su deuda, con «La próxima» arriba del nombre, y el nombre en la letra serif grande.
+4. El número de cada fila es su lugar en la lista completa: las pagadas cuentan primero. Con la Tarjeta BAC pagada, el Préstamo Popular es el 2 y el Carro el 3.
+5. Debajo, si hay al menos una pagada: una raya, el rótulo «Tachadas» y una pastilla por deuda pagada, con ✓ y el nombre tachado, en el orden en que se pagaron.
+6. Al final, la frase «Cuánto falta para que se tache cada una, si seguís así.»
+7. Si no hay deudas, la tarjeta no sale. Si todas están pagadas, no hay filas pendientes ni frase de abajo: solo el contador y las tachadas.
+
+### 6w.3 · De dónde salen los datos (no hay cuenta nueva)
+- **El mes de cada deuda** es el de `debtEndDate`, la misma cuenta que «Terminás» en Deudas y la fecha de cada hoja de deuda. Si el plan no termina para esa deuda (sin mes), la fila lleva solo el nombre, sin la línea de abajo.
+- **Cuánto falta** es la resta de meses de calendario entre el mes de hoy y ese mes. Con 0, «este mes». Con 12 o más, años y meses («en 2 años y 11 meses»; «en 1 año»; «en 3 meses»). No redondea: es la misma fecha, dicha de otra forma.
+- **Pagada** es una deuda que no está quitada y cuyo saldo llegó a 0 con los pagos anotados. Una deuda quitada a mano no cuenta ni arriba ni abajo, ni en el total del contador.
+- Con avalancha, el orden del plan no siempre es el de las fechas: una fila de abajo puede terminar antes que la de arriba. Se muestra así, con su propia fecha (lo dijo el revisor de Diseño, 30 oct ~04:13Z).
+
+### 6w.4 · Textos nuevos (esperan el sí de Wilmer; ES / EN, paridad 1:1)
+- «Tu lista» / «Your list»
+- «La próxima» / «Next up»
+- «Tachadas» / «Crossed off»
+- «Ya se fue 1 de {total}» / «1 of {total} gone»; «Ya se fueron {n} de {total}» / «{n} of {total} gone»
+- «en {tiempo}» / «in {tiempo}»; «este mes» / «this month»; «{n} año» y «{n} años» / «{n} year» y «{n} years»; «{n} mes» y «{n} meses» / «{n} month» y «{n} months»; «{años} y {meses}» / «{años} and {meses}»
+- «Cuánto falta para que se tache cada una, si seguís así.» / «How long until each one is crossed off, if you keep going.»
+El mes corto y el año usan el formato que ya existe («feb. 2029», «sept.» en español; «Feb 2029» en inglés).
+
+### 6w.5 · Medidas
+- A 320, 375, 390 y 440 px, de día y de noche, en español y en inglés: nada se sale; el mes y el año no se parten; un nombre largo baja de renglón sin tapar el número.
+- La pastilla tachada tiene contraste de 4,5:1 o más de día y de noche (en la maqueta daba 4,46:1 de día).
+- Con «reducir movimiento» no hay animación nueva. La tarjeta no se mueve sola.
+
+### 6w.6 · Cómo se prueba (la prueba la escribe otro, desde este texto y sin ver el código)
+Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Logros»; filas en el orden del plan; la primera dice «La próxima»; cada mes es igual al de «Terminás»/hoja de la deuda; cuánto falta cuadra con la resta de meses (incluido «este mes» y el singular); al pagar la primera deuda, sale «Ya se fue 1 de 3», su pastilla tachada y los números 2 y 3; con dos pagadas, «Ya se fueron 2 de 3»; una deuda quitada no cuenta; sin deudas no hay tarjeta; contraste de la pastilla ≥ 4,5:1; nada fuera de pantalla a 320; paridad ES/EN. Tiene que fallar con la v7.81.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
