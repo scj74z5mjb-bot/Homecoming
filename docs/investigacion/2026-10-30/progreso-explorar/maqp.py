@@ -6,7 +6,7 @@ CL={'g':('#0E9A7C','#16997B'),'o':('#DC6E36','#D66A33'),'b':('#304DB5','#7D97F0'
 def KCSS(dark): return ':root{'+''.join(f'--d{k}:{v[1 if dark else 0]};' for k,v in CL.items())+'}'
 # (nombre, color, mes corto, mes largo, % pagado de esa deuda)
 HOY=[('Tarjeta BAC','g','feb. 2027','febrero 2027',27),('Préstamo Popular','o','feb. 2029','febrero 2029',2),('Carro','b','feb. 2030','febrero 2030',1)]
-DESP=[('Préstamo Popular','o','feb. 2029','febrero 2029',20),('Carro','b','feb. 2030','febrero 2030',9)]; FUE=[('Tarjeta BAC','g','feb. 2027')]
+DESP=[('Préstamo Popular','o','feb. 2029','febrero 2029',10),('Carro','b','feb. 2030','febrero 2030',3)]; FUE=[('Tarjeta BAC','g','feb. 2027')]
 CINCO=[('Tarjeta','g','ene. 2027','enero 2027',41),('Microcrédito','o','abr. 2027','abril 2027',12),('Asociación','v','nov. 2027','noviembre 2027',6),('Carro','d','ago. 2028','agosto 2028',3),('Hipoteca','b','mar. 2032','marzo 2032',1)]
 CSS='''.mk-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:1px;flex:none}
 .mk-bar{display:block;height:10px;border-radius:999px;background:var(--hair);overflow:hidden;margin:12px 0 6px}.mk-bar i{display:block;height:100%;border-radius:999px;background:var(--c)}
@@ -37,18 +37,20 @@ def A(L,fue=()):
 def ring(p,c,w):
   r=50-w/2; C=2*math.pi*r
   return f'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="{r}" fill="none" stroke="var(--hair)" stroke-width="{w}"/><circle cx="50" cy="50" r="{r}" fill="none" stroke="var(--d{c})" stroke-width="{w}" stroke-linecap="round" stroke-dasharray="{C*max(p,2)/100:.1f} {C:.1f}"/></svg>'
-def B(L,fue=()):
-  pos=[(0,20,236),(232,0,128),(246,140,104),(262,256,64),(194,262,56)]
+def cnt(fue,L): return f'<span class="mk-count">Ya se fueron {len(fue)} de {len(L)+len(fue)}</span>' if fue else ''
+def B(L,fue=(),bymonto=False):
+  pos=[(0,20,236),(232,0,128),(246,140,104),(194,256,64),(266,262,56)]
   out=''
   for i,(n,c,ms,ml,p) in enumerate(L[:5]):
     x,y,s=pos[i]
-    if i==0: t=f'<span class="t"><small style="margin:0 0 4px">La próxima</small><b style="font-size:1.25rem">{n}</b><small>se va en</small><b style="font-size:1.125rem">{ms}</b><small>llevás {p} %</small></span>'
+    if i==0 and p>=100: t=f'<span class="t"><b style="font-size:1.375rem">¡Se fue!</b><b style="font-size:1.125rem;margin-top:4px">{n}</b><small>{ms}</small></span>'
+    elif i==0: t=f'<span class="t"><small style="margin:0 0 4px">La próxima</small><b style="font-size:1.25rem">{n}</b><small>se va en</small><b style="font-size:1.125rem">{ms}</b><small>llevás {p} %</small></span>'
     elif s>=100: t=f'<span class="t" style="font-size:.875rem"><b>{n}</b><small>{ms}</small></span>'
     else: t=f'<span class="t" style="font-size:.75rem"><b>{i+1}.ª</b></span>'
     out+=f'<div class="mk-b" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px">{ring(p,c,7 if i==0 else 9)}{t}</div>'
   extra=''.join(f'<div class="mk-row"><span class="n">{dot(c2)}{n2}</span><span class="d">{ms2}</span></div>' for j,(n2,c2,ms2,ml2,p2) in enumerate(L) if j>=3) if len(L)>3 else ''
   fu=''.join(f'<p class="hint" style="margin:6px 0 0">{dot(c2)}{n2} ya se fue ✓ {ms2}</p>' for n2,c2,ms2 in fue)
-  return f'<section class="card mk" id="mk"><div class="mk-head"><div class="eyebrow">En qué orden se van</div><span class="mk-count">Ya se fueron {len(fue)} de {len(L)+len(fue)}</span></div><div class="mk-bub" style="height:{330 if len(L)>3 else 290}px">{out}</div><p class="hint" style="margin:0">La grande es la próxima en irse. El anillo es lo que llevás de cada una.</p>{fu}{extra}</section>'
+  return f'<section class="card mk" id="mk"><div class="mk-head"><div class="eyebrow">En qué orden se van</div>{cnt(fue,L)}</div><div class="mk-bub" style="height:{330 if len(L)>3 else 290}px">{out}</div><p class="hint" style="margin:0">La grande es la próxima en irse. El anillo es lo que llevás de cada una.</p>{fu}{extra}</section>'
 # ---- C: el camino a casa (línea de tiempo) ----
 def Cpath(L,fue=(),fin=None):
   hoy='mar. 2027' if fue else 'oct. 2026'
@@ -64,18 +66,43 @@ def Cpath(L,fue=(),fin=None):
   return f'<section class="card mk" id="mk"><div class="eyebrow">Tu camino a casa</div><div class="mk-path">{st}</div><p class="hint" style="margin:14px 0 0">Las fechas se mueven si pagás más o menos.</p></section>'
 GAPS={3:['después, unos 2 años','después, 1 año'],2:['después, 1 año'],5:['3 meses','7 meses','9 meses','3 años y medio']}
 # ---- D: cajitas (la próxima grande, las demás chicas) ----
-def D(L,fue=()):
+def D(L,fue=(),gone=False):
   n,c,ms,ml,p=L[0]
-  big=f'<div class="cajita mk-big"><span class="eyebrow">La próxima en irse</span><span style="display:flex;align-items:center;font-weight:700;font-size:1.125rem;margin-top:6px">{dot(c)}{n}</span><span class="num" style="margin-top:6px">{ml}</span><span class="sub">si seguís así</span>{bar(p,c)}<span class="sub">Llevás {p} % de esta deuda</span></div>'
+  sello='<span class="mk-sello" style="align-self:flex-start;font-size:1rem">PAGADA ✓</span>' if gone else ''
+  big=f'<div class="cajita mk-big"{" style=opacity:.95" if gone else ""}><span class="eyebrow">{"¡Se fue!" if gone else "La próxima"}</span><span style="display:flex;align-items:center;font-weight:700;font-size:1.125rem;margin-top:6px">{dot(c)}{n}</span><span class="num" style="margin-top:6px">{ml}</span><span class="sub">{"" if gone else "Se va en " + ml + ", si seguís así."}</span>{sello}</div>'
+  big=big.replace('<span class="sub">Se va en '+ml+', si seguís así.</span>','<span class="sub">si seguís así</span>')
   sm=''.join(f'<div class="cajita"><span class="eyebrow">{i+2}.ª en irse</span><span style="display:flex;align-items:flex-start;font-weight:700;margin-top:6px;min-height:2.7em"><i class="mk-dot" style="--c:var(--d{c2});margin-top:6px"></i>{n2}</span><span class="num" style="font-size:1.375rem">{ms2}</span></div>' for i,(n2,c2,ms2,ml2,p2) in enumerate(L[1:]))
   sm+=''.join(f'<div class="cajita" style="opacity:.92"><span class="eyebrow">Ya se fue</span><span style="display:flex;align-items:flex-start;font-weight:700;margin-top:6px;min-height:2.7em"><i class="mk-dot" style="--c:var(--d{c2});margin-top:6px"></i>{n2}</span><span class="mk-sello" style="align-self:flex-start">PAGADA ✓</span><span class="sub">{ms2}</span></div>' for n2,c2,ms2 in fue)
-  return f'<section class="card mk" id="mk"><div class="mk-head"><div class="eyebrow">En qué orden se van</div><span class="mk-count">Ya se fueron {len(fue)} de {len(L)+len(fue)}</span></div><div class="cajitas papel" style="margin-top:12px">{big}{sm}</div><p class="hint" style="margin:12px 0 0">Sin deudas en {L[-1][3]}.</p></section>'
-FORMS={'A':('A · La próxima grande y las demás en filas (lo que elegiste, 1A)',A),'B':('B · Burbujas: la grande es la próxima',B),'C':('C · El camino a casa',Cpath),'D':('D · Cajitas: la próxima grande, las demás chicas',D)}
+  return f'<section class="card mk" id="mk"><div class="mk-head"><div class="eyebrow">En qué orden se van</div>{cnt(fue,L)}</div><div class="cajitas papel" style="margin-top:12px">{big}{sm}</div></section>'
+
+BAL={'Tarjeta BAC':620000,'Préstamo Popular':6400000,'Carro':9200000}
+BAL2={'Préstamo Popular':5900000,'Carro':8900000}
+def B2(L,fue=()):
+  bal=BAL2 if fue else BAL; mx=max(bal.values()); D0=186
+  dia={n:max(56,round(D0*(bal[n]/mx)**.5)) for n,*_ in L}
+  # la más grande a la izquierda, la siguiente a la derecha, la chica abajo
+  order=sorted(L,key=lambda x:-bal[x[0]]); xy={}
+  x=0
+  for i,(n,c,ms,ml,p) in enumerate(order):
+    d=dia[n]
+    if i==0: xy[n]=(0,10)
+    elif i==1: xy[n]=(360-d,0)
+    else: xy[n]=(360-d-30,dia[order[1][0]]+14)
+  out=''
+  for i,(n,c,ms,ml,p) in enumerate(L):
+    d=dia[n];x,y=xy[n]
+    lab=f'<span class="t" style="font-size:.875rem"><b>{n}</b><small>{ms}</small></span>' if d>=110 else ''
+    out+=f'<div class="mk-b" style="left:{x}px;top:{y}px;width:{d}px;height:{d}px;{"box-shadow:0 0 0 4px var(--d"+c+")" if i==0 else ""}">{ring(p,c,8)}{lab}</div>'
+    if d<110: out+=f'<div style="position:absolute;left:{x-150}px;top:{y+d/2-24}px;width:142px;text-align:right;line-height:1.25"><span class="mk-tag" style="--c:var(--d{c});margin:0 0 4px">la próxima</span><br><b>{n}</b><br><small style="color:var(--muted)">{ms}</small></div>'
+  H=max(xy[n][1]+dia[n] for n,*_ in L)+10
+  fu=''.join(f'<p class="hint" style="margin:6px 0 0">{dot(c2)}{n2} ya se fue ✓ {ms2}</p>' for n2,c2,ms2 in fue)
+  return f'<section class="card mk" id="mk"><div class="mk-head"><div class="eyebrow">En qué orden se van</div>{cnt(fue,L)}</div><div class="mk-bub" style="height:{H}px">{out}</div><p class="hint" style="margin:0">El tamaño es cuánto debés en cada una. La de borde grueso es la próxima en irse.</p>{fu}</section>'
+FORMS={'A':('A · La próxima grande y las demás en filas (lo que elegiste, 1A)',A),'B':('B · Burbujas: la grande es la próxima',B),'C':('C · El camino a casa',Cpath),'D':('D · Cajitas: la próxima grande, las demás chicas',D),'E':('B2 · Burbujas del tamaño de cada deuda',B2)}
 JOBS=[]
-for k in 'ABCD':
+for k in 'ABCDE':
   JOBS.append((f'{k}-hoy',k,HOY,(),'hoy'))
   JOBS.append((f'{k}-despues',k,DESP,FUE,'cuando se va la Tarjeta BAC'))
-  JOBS.append((f'{k}-cinco',k,CINCO,(),'con 5 deudas'))
+  if k!='E': JOBS.append((f'{k}-cinco',k,CINCO,(),'con 5 deudas'))
 async def shot(br,name,html,theme,banner,where='after-jar',tabname='progress',full=False,extra_js=None):
   ctx=await br.new_context(viewport={'width':440,'height':956},device_scale_factor=2,locale='es-CR',color_scheme=theme)
   pg=await ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda c: errs.append(c.text) if c.type=='error' else None)

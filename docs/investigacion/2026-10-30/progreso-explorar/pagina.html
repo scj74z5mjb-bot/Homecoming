@@ -1,0 +1,315 @@
+<title>Progreso y equilibrio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Una columna de lectura, como una pantalla de la app: cajitas sobre papel. */
+:root{
+  --paper:#F6F1E7;--card:#FBF8F1;--ink:#252B3A;--muted:#53596A;--line:#D9D2C4;
+  --indigo:#304DB5;--indigo-bg:#E4EAF8;--apricot:#F2A97E;--rec:#285F55;--rec-bg:#E1EEE9;
+  --serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1C2130;--card:#252C3C;--ink:#EEF0F5;--muted:#AEB4C4;--line:#3A4256;--indigo:#93A9F2;--indigo-bg:#2A3555;--apricot:#F2A97E;--rec:#86D1B4;--rec-bg:#1F3A33;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1C2130;--card:#252C3C;--ink:#EEF0F5;--muted:#AEB4C4;--line:#3A4256;--indigo:#93A9F2;--indigo-bg:#2A3555;--apricot:#F2A97E;--rec:#86D1B4;--rec-bg:#1F3A33;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--sans)}
+main{max-width:640px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+h1{font:700 2rem/1.15 var(--serif);margin:0;text-wrap:balance}
+h2{font:700 1.4rem/1.2 var(--serif);margin:0 0 10px;text-wrap:balance}
+h3{font-size:1.05rem;margin:0 0 4px}
+p{margin:0 0 10px}
+.lead{color:var(--muted)}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rec{border:2px solid var(--rec);background:var(--rec-bg)}
+.rec .eyebrow{color:var(--rec)}
+ol.tight,ul.tight{margin:6px 0 0;padding-left:22px;display:grid;gap:6px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td.n{text-align:right;white-space:nowrap}
+.hot{font-weight:700;color:var(--ink)}
+.meter{display:grid;gap:8px;margin-top:12px}
+.meter div{display:grid;grid-template-columns:118px 1fr 52px;gap:8px;align-items:center;font-size:.9rem}
+.meter i{display:block;height:12px;border-radius:999px;background:var(--indigo)}
+.meter i.over{background:var(--apricot)}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:0 0 min(78%,300px);scroll-snap-align:start}
+.shots img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.tall{max-height:560px;overflow-y:auto;border-radius:12px;border:1px solid var(--line)}
+.tall img{border:0;border-radius:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair figure{margin:0;min-width:0}
+.feat{display:grid;gap:10px}
+.feat .box{display:grid;gap:4px}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--indigo-bg);color:var(--indigo);margin-right:6px}
+.tag.no{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.small{font-size:.88rem;color:var(--muted)}
+.form h3{font:700 1.15rem/1.25 var(--serif)}
+.pro{color:var(--rec);font-weight:600}
+.con{color:var(--muted)}
+.q{display:grid;gap:10px}
+.opt{display:grid;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.opt.recm{border-color:var(--rec)}
+.opt.on{border-color:var(--indigo);background:var(--indigo-bg)}
+.opt .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-size:.75rem;font-weight:700;color:var(--rec);background:var(--rec-bg);border-radius:999px;padding:2px 9px}
+button.pick{min-height:48px;border:0;border-radius:12px;background:var(--indigo);color:var(--paper);font:inherit;font-weight:700;cursor:pointer}
+.opt.on button.pick{background:var(--rec)}
+button.pick:focus-visible{outline:3px solid var(--apricot);outline-offset:2px}
+.saved{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.src li{margin-bottom:8px}
+a{color:var(--indigo)}
+</style>
+<main>
+<header>
+  <div class="eyebrow">Exploratorio · nada se construye sin tu sí</div>
+  <h1>Progreso y equilibrio</h1>
+  <p class="lead">Lo que pediste hoy: qué más poner en Progreso, si Tu plata está muy llena y otras formas de mostrar las deudas. Tus respuestas a la tanda de Progreso (1A, 2A, 3A, 4A) son la base.</p>
+</header>
+
+<section class="box rec">
+  <div class="eyebrow">Lo que recomiendo</div>
+  <ol class="tight">
+    <li><b>Forma D, cajitas.</b> Parte de tu 1A («la próxima» grande y las demás chicas) y le cambia tres cosas: cajitas en vez de filas, un sello «Pagada» en la que se va y «Ya se fueron 1 de 3» desde la primera. Sin barra: el % de cada deuda ya está en Deudas.</li>
+    <li><b>Equilibrio.</b> El avance del ahorro pasa de Tu plata a Progreso. Los stickers quedan detrás de una fila «Tus logros». En Hoy, la cajita del «3 %» se cambia por «Se va primero». Tu plata baja de 2.36 a 1.94 pantallas.</li>
+    <li><b>Lo nuevo del research, después de la beta.</b> Antes de la beta solo cambia la forma de lo aprobado y se mueven piezas que ya existen.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>1 · Cuánto pesa cada pestaña</h2>
+  <p>Medí la v7.80.2 a 440 px con los datos de ejemplo. Una pantalla son 956 px de alto.</p>
+  <div class="box">
+    <div class="eyebrow">Pantallas de alto</div>
+    <div class="meter">
+      <div><span>Hoy</span><i style="width:39.5%"></i><b>1.28</b></div>
+      <div><span>Deudas</span><i style="width:65.7%"></i><b>2.13</b></div>
+      <div><span>Tu plata</span><i style="width:72.8%"></i><b>2.36</b></div>
+      <div><span>Tu plata + PRO</span><i class="over" style="width:100%"></i><b>3.24</b></div>
+      <div><span>Progreso</span><i style="width:50.9%"></i><b>1.65</b></div>
+    </div>
+  </div>
+  <div class="tbl" style="margin-top:10px"><table>
+    <tr><th>Pestaña</th><th>Palabras</th><th>Cifras</th><th>Toques</th><th>Cajitas</th></tr>
+    <tr><td>Hoy</td><td class="n">71</td><td class="n">6</td><td class="n">8</td><td class="n">4</td></tr>
+    <tr><td>Deudas</td><td class="n">149</td><td class="n">17</td><td class="n">13</td><td class="n">0</td></tr>
+    <tr><td>Tu plata</td><td class="n">115</td><td class="n">21</td><td class="n">17</td><td class="n">5</td></tr>
+    <tr><td>Tu plata + PRO (5 grupos)</td><td class="n hot">175</td><td class="n hot">34</td><td class="n">25</td><td class="n">11</td></tr>
+    <tr><td>Progreso</td><td class="n">210</td><td class="n">16</td><td class="n">34</td><td class="n">0</td></tr>
+  </table></div>
+  <p style="margin-top:10px">Tenés razón: Tu plata es la más llena. Con el PRO pasa de 3 pantallas y muestra 34 cifras. Hoy es la más liviana y así debe quedar. Progreso tiene muchas palabras y toques, pero casi todos son de la tira de 26 stickers.</p>
+</section>
+
+<section>
+  <h2>2 · El equilibrio</h2>
+  <p><b>La regla:</b> en Tu plata va lo que <b>hacés</b> con la plata (anotar, apartar). En Progreso va lo que <b>ves avanzar</b>. Hoy no crece: cambia una cajita por otra.</p>
+  <div class="tbl"><table>
+    <tr><th>Pieza</th><th>De</th><th>A</th></tr>
+    <tr><td>Barra 1-2-3 meses y «Siguiente paso» del ahorro</td><td>Tu plata</td><td>Progreso</td></tr>
+    <tr><td>«Entradas y salidas» del ahorro</td><td>Tu plata</td><td>Progreso, dentro del ahorro</td></tr>
+    <tr><td>Saldo del ahorro, «Agregué» y «Usé»</td><td>Tu plata</td><td>Se quedan, más una fila nueva «Cómo va tu ahorro ›»</td></tr>
+    <tr><td>Las 3 filas de gastos del año</td><td>Tu plata</td><td>Detrás de «Ver los 3 gastos del año ›». «+ Agregar» se queda.</td></tr>
+    <tr><td>Tira de 26 stickers</td><td>Progreso</td><td>Una fila «Tus logros · 8 de 26 ›» que abre el álbum</td></tr>
+    <tr><td>Cajita «Cuánto del camino llevás 3 %»</td><td>Hoy</td><td>Cambia por «Se va primero · feb. 2027 · Tarjeta BAC»</td></tr>
+  </table></div>
+  <p style="margin-top:10px">Medido después: Tu plata 2.36 → <b>1.94</b> pantallas. Progreso 1.65 → <b>2.27</b>. Hoy igual, 1.28. Con el PRO, Tu plata quedaría cerca de 2.8 (estimado, no medido).</p>
+  <p><b>Lo que pierde cada pestaña:</b> Tu plata deja de mostrar la barra del ahorro y sus entradas y salidas. Hoy pierde la cajita del 3 %, que ya usás; el 3 % sigue en el tarrito. Ojo: «Se va primero» queda debajo de «Tu próximo pago», y a veces hablan de la misma deuda.</p>
+  <p><b>Esto cambia lo que te recomendaron el 29 oct:</b> la tanda de Progreso decía dejar el tarrito y la tira de stickers. Ahora recomiendo sacar la tira, porque el espacio se necesita para el orden de las deudas y el ahorro.</p>
+  <div class="pair">
+    <figure><div class="tall"><img src="img/eq-tuplata-ahora-dia.jpg" alt="Tu plata hoy, página completa" loading="lazy"></div><figcaption>Tu plata hoy</figcaption></figure>
+    <figure><div class="tall"><img src="img/eq-tuplata-dia.jpg" alt="Tu plata propuesta, página completa" loading="lazy"></div><figcaption>Tu plata propuesta</figcaption></figure>
+    <figure><div class="tall"><img src="img/eq-progreso-ahora-dia.jpg" alt="Progreso hoy, página completa" loading="lazy"></div><figcaption>Progreso hoy</figcaption></figure>
+    <figure><div class="tall"><img src="img/eq-progreso-dia.jpg" alt="Progreso propuesto, página completa" loading="lazy"></div><figcaption>Progreso propuesto</figcaption></figure>
+  </div>
+  <div class="shots" style="margin-top:10px">
+    <figure><img src="img/eq-hoy-dia.jpg" alt="Hoy con la cajita Se va primero, de día" loading="lazy"><figcaption>Hoy: «Se va primero» en vez del 3 %</figcaption></figure>
+    <figure><img src="img/eq-hoy-noche.jpg" alt="Hoy con la cajita Se va primero, de noche" loading="lazy"><figcaption>Hoy, de noche</figcaption></figure>
+    <figure><img src="img/eq-progreso-noche.jpg" alt="Progreso propuesto de noche" loading="lazy" style="max-height:560px;object-fit:cover;object-position:top"><figcaption>Progreso propuesto, de noche (arriba)</figcaption></figure>
+    <figure><img src="img/eq-tuplata-noche.jpg" alt="Tu plata propuesta de noche" loading="lazy" style="max-height:560px;object-fit:cover;object-position:top"><figcaption>Tu plata propuesta, de noche (arriba)</figcaption></figure>
+  </div>
+  <p class="small">«Este mes bajaste 22 h» en la foto es de ilustración: con los datos de ejemplo no hay pagos en octubre, y tu 3A no lo mostraría.</p>
+</section>
+
+<section>
+  <h2>3 · Qué más sirve en Progreso</h2>
+  <p>Busqué funciones que contesten tus tres preguntas: cuál se va primero, cuándo, y cómo voy. Que sirvan a alguien sin educación financiera y que no castiguen.</p>
+  <div class="feat">
+    <div class="box"><h3>«Ya se fueron 1 de 3» y un sello «Pagada»</h3><p>En ~6,000 personas en un programa de deudas, la parte de <b>cuentas cerradas</b> predijo mejor quién terminaba que la parte de plata pagada (Gal y McShane 2012).</p><p class="small"><span class="tag">código</span>Va con la forma D. El contador sale desde la primera que se va: en 0 no dice nada bueno.</p></div>
+    <div class="box"><h3>Cuánto llevás de cada deuda</h3><p>La gente juzga su avance por la deuda que más bajó <b>en proporción</b>. Concentrar el pago en una deuda subió la motivación (Kettle y otros 2016). Esto respalda la bola de nieve que ya usa la app.</p><p class="small"><span class="tag no">ya existe</span>Deudas ya lo muestra («27% pagado», con barra). No lo repito en Progreso.</p></div>
+    <div class="box"><h3>El avance del ahorro de emergencia</h3><p>Una meta cercana empuja más que una lejana (Kivetz y otros 2006). Ya existe en Tu plata: solo se mueve.</p><p class="small"><span class="tag">código</span>Va con el equilibrio.</p></div>
+    <div class="box"><h3>Qué hizo tu último pago</h3><p>«De ₡140,000, ₡117,864 bajaron tu deuda y ₡22,136 fueron intereses» (pago de la BAC del 5 de setiembre, datos de ejemplo). Según el resumen de la universidad, fijarse en los intereses pagados ayudó a pagar mejor (Amar y otros 2011). No pude abrir el artículo. La app ya guarda el interés de cada pago.</p><p class="small"><span class="tag">código</span>Después de la beta. Puede desanimar: hay que probarlo con personas.</p></div>
+    <div class="box"><h3>«Tu fecha se adelantó 2 meses»</h3><p>Undebt.it lo usa. No encontré un estudio independiente que lo respalde.</p><p class="small"><span class="tag">cuenta nueva</span>Después de la beta, con su regla en el spec.</p></div>
+    <div class="box"><h3>Intereses que te ahorrás contra pagar solo mínimos</h3><p>Evidencia débil: en EE. UU., el aviso obligatorio de cuánto se ahorra pagando en 3 años subió solo 0.5 puntos la parte de cuentas que pagaba ese monto (de 5.7 %) (Agarwal y otros 2015).</p><p class="small"><span class="tag no">no por ahora</span>Cuenta grande y poco efecto.</p></div>
+  </div>
+  <p style="margin-top:10px"><b>No recomiendo:</b> compararte con otras personas, rachas que se rompen, gráficos con ejes, ni burbujas del tamaño de la deuda.</p>
+  <p class="small">Costa Rica, según una nota de prensa sobre la Encuesta Financiera de Hogares del INEC (2022): casi la mitad de los hogares tiene deudas y 1 de cada 4 paga cuotas de más del 30 % de su ingreso. No leí el informe original.</p>
+</section>
+
+<section>
+  <h2>4 · Cuatro formas de mostrar las deudas</h2>
+  <p>Cada forma en tres momentos: hoy, cuando se va la Tarjeta BAC (números de ilustración) y con 5 deudas. Deslizá las fotos de lado. Maquetas sobre la app real a 440 px. Textos sin aprobar. No comprobado en iPhone.</p>
+
+  <div class="form box">
+    <h3>A · Filas (tu 1A)</h3>
+    <div class="shots">
+      <figure><img src="img/A-hoy-dia.jpg" alt="Forma A hoy, de día" loading="lazy"><figcaption>Hoy, de día</figcaption></figure>
+      <figure><img src="img/A-hoy-noche.jpg" alt="Forma A hoy, de noche" loading="lazy"><figcaption>Hoy, de noche</figcaption></figure>
+      <figure><img src="img/A-despues-dia.jpg" alt="Forma A cuando se va la Tarjeta BAC" loading="lazy"><figcaption>Cuando se va la BAC</figcaption></figure>
+      <figure><img src="img/A-cinco-dia.jpg" alt="Forma A con 5 deudas" loading="lazy"><figcaption>Con 5 deudas</figcaption></figure>
+    </div>
+    <p class="pro">A favor: la más simple. Aguanta 5 deudas sin crecer mucho.</p>
+    <p class="con">En contra: son filas. Tu regla de cajitas del 20 oct nació con las pantallas del PRO y las hojas; vos elegiste estas filas después. Por eso es pregunta, no corrección.</p>
+  </div>
+
+  <div class="form box">
+    <h3>B · Burbujas: la grande es la próxima</h3>
+    <p class="small">Tu mensaje se puede leer de dos formas: la burbuja grande es la próxima en irse (B), o la burbuja grande es la deuda más grande (B2, abajo). Hice las dos.</p>
+    <div class="shots">
+      <figure><img src="img/B-hoy-dia.jpg" alt="Forma B hoy, de día" loading="lazy"><figcaption>Hoy, de día</figcaption></figure>
+      <figure><img src="img/B-hoy-noche.jpg" alt="Forma B hoy, de noche" loading="lazy"><figcaption>Hoy, de noche</figcaption></figure>
+      <figure><img src="img/B-despues-dia.jpg" alt="Forma B cuando se va la Tarjeta BAC" loading="lazy"><figcaption>Cuando se va la BAC</figcaption></figure>
+      <figure><img src="img/B-cinco-dia.jpg" alt="Forma B con 5 deudas" loading="lazy"><figcaption>Con 5 deudas</figcaption></figure>
+      <figure><img src="img/B-anim.gif" alt="Secuencia de tres cuadros: la BAC se llena, se va y crece el Popular" loading="lazy"><figcaption>Cuando se va una: 3 cuadros, no la animación final</figcaption></figure>
+    </div>
+    <p class="pro">A favor: la más llamativa. El cambio cuando se va una deuda se puede animar: la grande se va y la siguiente crece.</p>
+    <p class="con">En contra: un círculo grande se lee como «debo más». Aquí la Tarjeta BAC es la deuda más chica y sale como el círculo más grande. Comparar círculos es de las lecturas menos exactas. Con 5 deudas, la 4.ª y la 5.ª quedan sin nombre.</p>
+  </div>
+
+  <div class="form box">
+    <h3>B2 · Burbujas del tamaño de cada deuda</h3>
+    <div class="shots">
+      <figure><img src="img/E-hoy-dia.jpg" alt="Forma B2 hoy, de día" loading="lazy"><figcaption>Hoy, de día</figcaption></figure>
+      <figure><img src="img/E-hoy-noche.jpg" alt="Forma B2 hoy, de noche" loading="lazy"><figcaption>Hoy, de noche</figcaption></figure>
+      <figure><img src="img/E-despues-dia.jpg" alt="Forma B2 cuando se va la Tarjeta BAC" loading="lazy"><figcaption>Cuando se va la BAC</figcaption></figure>
+    </div>
+    <p class="pro">A favor: el tamaño dice la verdad (cuánto debés en cada una). Se ve cómo se achican.</p>
+    <p class="con">En contra: la próxima en irse es casi siempre la más chica, así que queda como un circulito al lado de las grandes. Lo que más importa queda más chico. Con 5 deudas no caben.</p>
+  </div>
+
+  <div class="form box">
+    <h3>C · El camino a casa</h3>
+    <div class="shots">
+      <figure><img src="img/C-hoy-dia.jpg" alt="Forma C hoy, de día" loading="lazy"><figcaption>Hoy, de día</figcaption></figure>
+      <figure><img src="img/C-hoy-noche.jpg" alt="Forma C hoy, de noche" loading="lazy"><figcaption>Hoy, de noche</figcaption></figure>
+      <figure><img src="img/C-despues-dia.jpg" alt="Forma C cuando se va la Tarjeta BAC" loading="lazy"><figcaption>Cuando se va la BAC</figcaption></figure>
+      <figure><img src="img/C-cinco-dia.jpg" alt="Forma C con 5 deudas" loading="lazy"><figcaption>Con 5 deudas</figcaption></figure>
+    </div>
+    <p class="pro">A favor: es la idea de la app, «horas a casa». Muestra el orden y el tiempo juntos.</p>
+    <p class="con">En contra: crece mucho con 5 deudas. Deja ver lo largo del camino («3 años y medio»), y eso puede desanimar.</p>
+  </div>
+
+  <div class="form box rec">
+    <div class="eyebrow">Recomendada</div>
+    <h3>D · Cajitas</h3>
+    <div class="shots">
+      <figure><img src="img/D-hoy-dia.jpg" alt="Forma D hoy, de día" loading="lazy"><figcaption>Hoy, de día</figcaption></figure>
+      <figure><img src="img/D-hoy-noche.jpg" alt="Forma D hoy, de noche" loading="lazy"><figcaption>Hoy, de noche</figcaption></figure>
+      <figure><img src="img/D-despues-dia.jpg" alt="Forma D cuando se va la Tarjeta BAC, de día" loading="lazy"><figcaption>Cuando se va la BAC</figcaption></figure>
+      <figure><img src="img/D-despues-noche.jpg" alt="Forma D cuando se va la Tarjeta BAC, de noche" loading="lazy"><figcaption>Cuando se va la BAC, de noche</figcaption></figure>
+      <figure><img src="img/D-cinco-dia.jpg" alt="Forma D con 5 deudas" loading="lazy"><figcaption>Con 5 deudas</figcaption></figure>
+      <figure><img src="img/D-anim.gif" alt="Secuencia de tres cuadros: la BAC recibe el sello Pagada y el Popular pasa a ser la próxima" loading="lazy"><figcaption>Cuando se va una: 3 cuadros, no la animación final</figcaption></figure>
+    </div>
+    <p><b>Lo que cambia frente a tu 1A:</b> cajitas en vez de filas; el sello «PAGADA ✓» en la que se va; «Ya se fueron 1 de 3», que sale desde la primera (en 0 no se muestra). Nada más: sin barra ni %, porque ya están en Deudas.</p>
+    <p class="pro">A favor: cumple tu regla de cajitas. Usa la idea con más evidencia: contar las deudas que ya se fueron. El sello hace visible el momento.</p>
+    <p class="con">En contra: con 5 deudas crece. Arreglo: mostrar 2 cajitas chicas y «Ver las 5 ›».</p>
+  </div>
+  <p class="small">Lo dinámico: en cualquier forma, el momento en que se va una deuda se puede animar (el sello cae, la siguiente pasa a ser la grande). Los GIF son 3 cuadros para que lo imaginés, no la animación real.</p>
+</section>
+
+<section id="preguntas">
+  <h2>5 · Tus 4 preguntas</h2>
+  <p>Tocá «Elijo esta» en cada una. Queda guardado aquí y yo lo leo. La marcada en verde es la que recomiendo.</p>
+
+  <div class="q" data-q="1">
+    <h3>1. ¿Qué forma para «En qué orden se van»?</h3>
+    <div class="opt recm" data-o="D"><div class="top"><b>D · Cajitas</b><span class="badge">Recomendada</span></div><span class="small">Tu 1A con cajitas, el sello «Pagada» y «Ya se fueron» desde la primera.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="opt" data-o="A"><div class="top"><b>A · Filas, como la 1A</b></div><span class="small">Queda como ya la elegiste.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="opt" data-o="B"><div class="top"><b>B · Burbujas: la grande es la próxima</b></div><span class="small">La más llamativa. Riesgo de leer el tamaño como monto.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="opt" data-o="B2"><div class="top"><b>B2 · Burbujas del tamaño de cada deuda</b></div><span class="small">El tamaño dice cuánto debés. La próxima queda chiquita.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="opt" data-o="C"><div class="top"><b>C · El camino a casa</b></div><span class="small">Orden y tiempo juntos. Crece con muchas deudas.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="saved" aria-live="polite"></div>
+  </div>
+
+  <div class="q" data-q="2" style="margin-top:22px">
+    <h3>2. ¿Hacemos el equilibrio entre las pestañas?</h3>
+    <div class="opt recm" data-o="A"><div class="top"><b>A · Todo</b><span class="badge">Recomendada</span></div><span class="small">Ahorro a Progreso, gastos del año más cortos y «Se va primero» en Hoy.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="opt" data-o="B"><div class="top"><b>B · Solo Tu plata y Progreso</b></div><span class="small">Hoy queda como está, con el 3 %.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="opt" data-o="C"><div class="top"><b>C · Nada</b></div><span class="small">Las pestañas quedan como hoy.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="saved" aria-live="polite"></div>
+  </div>
+
+  <div class="q" data-q="3" style="margin-top:22px">
+    <h3>3. ¿Qué hacemos con los stickers en Progreso?</h3>
+    <div class="opt recm" data-o="A"><div class="top"><b>A · Una fila «Tus logros · 8 de 26 ›»</b><span class="badge">Recomendada</span></div><span class="small">Abre el álbum. Se libera espacio y no se pierde ningún sticker. Cambia lo que se te recomendó el 29 oct.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="opt" data-o="B"><div class="top"><b>B · Quitarlos de Progreso</b></div><span class="small">Solo queda el tarrito. Los logros se ven en otro lado (por decidir).</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="opt" data-o="C"><div class="top"><b>C · La tira como hoy</b></div><span class="small">No se libera espacio.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="saved" aria-live="polite"></div>
+  </div>
+
+  <div class="q" data-q="4" style="margin-top:22px">
+    <h3>4. ¿Cuándo?</h3>
+    <div class="opt recm" data-o="A"><div class="top"><b>A · Partido</b><span class="badge">Recomendada</span></div><span class="small">La forma y las piezas que se mueven van con Progreso en el rediseño. Lo nuevo del research, después de la beta.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="opt" data-o="B"><div class="top"><b>B · Todo después de la beta</b></div><span class="small">La beta sale con tu 1A tal cual.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="opt" data-o="C"><div class="top"><b>C · Todo antes de la beta</b></div><span class="small">Más días antes de la beta, y cuentas nuevas con su revisión.</span><button class="pick" type="button">Elijo esta</button></div>
+    <div class="saved" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="box">
+  <h2>Lo que no sé</h2>
+  <ul class="tight">
+    <li>Qué viene a ver la gente a Progreso. Lo dice la prueba con 5 personas.</li>
+    <li>Si la gente entiende «Se va primero» al lado de «Tu próximo pago».</li>
+    <li>Cómo se ve a 320 y 360 px, y en tu iPhone.</li>
+    <li>Leí resúmenes de los estudios, no los artículos completos. Gal y McShane y Amar y otros no se pudieron abrir desde aquí. Son de EE. UU. y Canadá, con clientes de programas de deudas o tareas de laboratorio. Ninguno es de Costa Rica.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Fuentes, evaluadas</h2>
+  <ul class="src small">
+    <li><a href="https://ideas.repec.org/a/oup/jconrs/v43y2016i3p460-477..html" target="_blank" rel="noopener">Kettle y otros 2016, Journal of Consumer Research</a>. Revista revisada por pares. Un estudio de campo y tres experimentos en Canadá. Leí el resumen.</li>
+    <li><a href="https://www.kellogg.northwestern.edu/academics-research/research/detail/2012/can-fighting-small-battles-help-win-the-war-evidence" target="_blank" rel="noopener">Gal y McShane 2012, Journal of Marketing Research</a>. Revisada por pares. Datos de una firma de arreglo de deudas de EE. UU.: no representa a todos los deudores. Los propios autores dicen que las dos medidas se parecen mucho.</li>
+    <li><a href="https://www.russellsage.org/sites/default/files/u137/jmr-E-s038-s050-online-cx.pdf" target="_blank" rel="noopener">Amar y otros 2011, Journal of Marketing Research</a>. Revisada por pares. Experimentos de laboratorio, no deudas reales.</li>
+        <li><a href="https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal" target="_blank" rel="noopener">Kivetz y otros 2006, Journal of Marketing Research</a>. Revisada por pares. Programas de lealtad, no deudas.</li>
+    <li><a href="https://www.nber.org/papers/w19484" target="_blank" rel="noopener">Agarwal y otros 2015, Quarterly Journal of Economics (NBER w19484)</a>. Revista revisada por pares. Datos administrativos de tarjetas en EE. UU., muestra muy grande. Mide un aviso del banco, no una app.</li>
+    <li><a href="https://info3312.infosci.cornell.edu/slides/04-graphical-perception.html" target="_blank" rel="noopener">Cleveland y McGill 1984, resumido en un curso de Cornell</a>. Clásico de percepción de gráficos, repetido después por otros. No leí el artículo original.</li>
+    <li><a href="https://undebt.it/how-undebt.it-works.php" target="_blank" rel="noopener">Undebt.it</a>. Página comercial del producto: dice qué hace, no si funciona.</li>
+    <li><a href="https://crhoy.com/nacionales/496-de-los-hogares-estan-endeudados-segun-inec/" target="_blank" rel="noopener">CRHoy sobre el INEC</a>. Prensa que resume una encuesta oficial. Las cifras varían un poco entre notas.</li>
+  </ul>
+</section>
+
+<section class="small">
+  <h2 style="font-size:1.1rem">Cómo llegué aquí</h2>
+  <p>Leí «quitar los stickers y dejar solo el tarrito» como algo de Progreso, porque ahí viven los dos. Si era otra cosa, decime. Pesé más la evidencia sobre cuentas cerradas y avance por deuda que lo llamativo. Por eso las burbujas bajan. Un revisor independiente encontró 10 problemas en la primera versión: una cifra de prensa al revés, el % por deuda que ya existía en Deudas, una D que cambiaba tu 1A más de lo que yo decía y tu frase de las burbujas, que se lee de dos formas. Los corregí todos aquí. Mi sesgo: casi todo lo que sé de motivación con deudas viene de estudios de EE. UU. y Canadá. Lo que valga para Costa Rica lo tiene que confirmar la prueba con personas.</p>
+</section>
+</main>
+<script>
+(function(){
+  var qs=[].slice.call(document.querySelectorAll('.q'));
+  function mark(q,o){var box=document.querySelector('.q[data-q="'+q+'"]');if(!box)return;[].forEach.call(box.querySelectorAll('.opt'),function(e){e.classList.toggle('on',e.getAttribute('data-o')===o)});}
+  function note(q,t){var box=document.querySelector('.q[data-q="'+q+'"]');if(box)box.querySelector('.saved').textContent=t;}
+  var db=null;
+  qs.forEach(function(box){
+    var q=box.getAttribute('data-q');
+    [].forEach.call(box.querySelectorAll('.opt'),function(opt){
+      opt.querySelector('button').addEventListener('click',function(){
+        var o=opt.getAttribute('data-o');mark(q,o);
+        if(!db){note(q,'Elegiste '+o+'. No se pudo guardar aquí: decímelo en el hilo.');return;}
+        note(q,'Guardando…');
+        db.doc('respuestas/p'+q).set({opcion:o,hora:new Date().toISOString()}).then(function(){note(q,'Guardado: '+o+'.');}).catch(function(){note(q,'Elegiste '+o+'. No se pudo guardar: decímelo en el hilo.');});
+      });
+    });
+  });
+  if(window.claude&&window.claude.use){
+    window.claude.use('db').then(function(d){
+      if(!d)return;db=d;
+      db.collection('respuestas').get().then(function(snap){
+        (snap.docs||[]).forEach(function(doc){var v=doc.data&&doc.data();var q=String(doc.id).replace('p','');if(v&&v.opcion){mark(q,v.opcion);note(q,'Guardado: '+v.opcion+'.');}});
+      }).catch(function(){});
+    }).catch(function(){});
+  }
+})();
+</script>
