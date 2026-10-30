@@ -3897,7 +3897,7 @@ No hay frases nuevas. «‹ Atrás» usa la clave `ob_back`, que ya existe en es
 
 ### 6w.1 · Decidido (con la hora)
 - Wilmer eligió la forma en la página de Diseño: «A3b con cuenta regresiva» (30 oct 04:10:27Z, «A3b con cuenta regresiva y ya respondí el resto revisa bien»). Sin sello (03:34:07Z, «el sello no me gustó»). Entra antes de la beta (pregunta 4 = C, guardada 04:10:12Z). Maqueta: rama de Diseño, `docs/investigacion/2026-10-30/progreso-explorar/maqv4.py` (A3bc) e INFORME §9; fotos en `/mnt/project-files/diseno/progreso-30oct/fotos/elegida/`.
-- **Los textos de 6w.4 esperan el sí de Wilmer.** No se construye la parte visible hasta tenerlo.
+- **Textos de 6w.4 y 6w.9 APROBADOS:** Wilmer, tarjeta «Sí, así», 30 oct 04:30:04Z.
 - **Sin la frase de abajo:** Wilmer, 04:22:45Z: «Quita ese texto de cuanto falta para que se tache, es innecesario». App lo lee como la frase «Cuánto falta para que se tache cada una, si seguís así.»; la cuenta regresiva de cada fila se queda (la eligió a las 04:10:27Z). Si quiso decir otra cosa, lo corrige.
 - **Equilibrio «Todo» (P053):** Wilmer, tarjeta, 04:22:21Z. Ver 6w.7.
 - **Stickers (P054):** Wilmer, tarjeta, 04:22:28Z: la tira de stickers de Progreso se cambia por una fila «Tus logros». El tarrito se queda. Ver 6w.8.
@@ -3919,7 +3919,7 @@ En la pestaña Progreso, una tarjeta nueva entre el tarrito y «Logros».
 - **Pagada** es una deuda que no está quitada y cuyo saldo llegó a 0 con los pagos anotados. Una deuda quitada a mano no cuenta ni arriba ni abajo, ni en el total del contador.
 - Con avalancha, el orden del plan no siempre es el de las fechas: una fila de abajo puede terminar antes que la de arriba. Se muestra así, con su propia fecha (lo dijo el revisor de Diseño, 30 oct ~04:13Z).
 
-### 6w.4 · Textos nuevos (esperan el sí de Wilmer; ES / EN, paridad 1:1)
+### 6w.4 · Textos nuevos (aprobados 04:30:04Z; ES / EN, paridad 1:1)
 - «Tu lista» / «Your list»
 - «La próxima» / «Next up»
 - «Tachadas» / «Crossed off»
@@ -3944,7 +3944,7 @@ El mes corto y el año usan el formato que ya existe («feb. 2029», «sept.» e
 - En Progreso, la tarjeta «Logros» con la tira de stickers se cambia por una fila «Tus logros · {have} de {need} ›» que abre el álbum (la misma pantalla que hoy abre «Tu álbum»). El tarrito no cambia.
 - Los logros, los stickers, el álbum y sus cuentas no cambian. Los avisos de logro nuevo siguen igual.
 
-### 6w.9 · Textos nuevos de 6w.7 y 6w.8 (esperan el sí de Wilmer; ES / EN)
+### 6w.9 · Textos nuevos de 6w.7 y 6w.8 (aprobados 04:30:04Z; ES / EN)
 - «Cómo va tu ahorro» / «How your savings are going»
 - «Ver los {n} gastos del año» / «See the {n} yearly expenses»; «Ver el gasto del año» / «See the yearly expense»
 - «Se va primero» / «Goes first»
