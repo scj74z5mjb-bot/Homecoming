@@ -1,0 +1,327 @@
+"""k003.py · v7.82.1, spec 6y.1 (K003 A): «Tus deudas» en «Tu mes» es la suma de «Pagos de este mes». Usa assert.
+
+Escrita por un agente que NO construye (regla 12), desde el texto de 6y.1 y las tablas «Medido» de la Revisión del 30 oct
+(/mnt/project-files/revision/k002-k003-revision-2026-10-30.md, columna A). No se leyó app/index.html para decidir lo esperado; de la app solo se
+usan las funciones expuestas que ya usaba la sonda de Revisión (S, monthPayments, monthParts, simulate, planEndQ) y lo que ya existía para llegar
+a cada pantalla. Datos inventados.
+
+Reloj fijo: 2 oct 2026, 10:00 (Costa Rica). Salario ₡900,000, lo básico ₡400,000, sin ahorro ni gastos del año, día de pago el 30: lo que te
+queda = 500,000 − la parte de deudas. Los pagos se anotan como una persona: Hoy › «Ya pagué» (el monto que propone o uno escrito, el interés
+que propone) y, si la app pregunta, «Sí, era todo» o «No, me falta pagar».
+
+Se lee la pantalla: «Tu mes» en Tu plata (las filas «Tus deudas» y «Lo que te queda») y Hoy (la cajita «Hasta tu día de pago», que dice lo que
+te queda; regla 10: total = Hoy). En cada caso se compara también con la copia congelada de la v7.82 (BASE_DIR) lo que 6y.1 dice que NO cambia:
+`monthPayments()` (la lista «Pagos de este mes», sus montos, partes, marcas y restos), `simulate` y `planEndQ` («Terminás»), el texto de Deudas
+(«Terminás todo en …» y «Lo de más va a …») y el texto de la hoja «Pagos de este mes».
+
+Casos (SOLO=k3_b_marca corre uno; varios con comas):
+  Último mes: Tarjeta A ₡10,000 (36 %, vence el 5) y Préstamo B ₡20,000 (20 %, el 15); pago al mes ₡100,000; la lista pide ₡10,300 + ₡20,333.
+   k3_sin_pagos           «Por pagar −₡30,633»; lo que te queda ₡469,367
+   k3_a_pagada            «Pagado ✓ −₡10,300» y «Por pagar −₡20,333»; ₡469,367
+   k3_b_a_medias          A pagada y B con ₡10,000 («No, me falta pagar»): «Pagado ✓ −₡20,300» y «Por pagar −₡10,333»; ₡469,367
+   k3_b_marca             A pagada y B con ₡15,000 y «Sí, era todo»: «Pagadas este mes ✓ −₡25,300» con ✓; ₡474,700
+   k3_las_dos             las dos pagadas: «Pagadas este mes ✓ −₡30,633» con ✓; ₡469,367
+  Solo cuotas: Tele en cuotas (₡20,000 al mes, quedan 6, el 10); pago al mes ₡100,000.
+   k3_solo_cuotas         «Por pagar −₡20,000»; ₡480,000
+   k3_solo_cuotas_pagada  «Pagadas este mes ✓ −₡20,000» con ✓; ₡480,000
+   k3_tarjeta_y_cuotas    Tarjeta A ₡5,000 (36 %, mín. ₡2,000) y la Tele: «Por pagar −₡25,150»; ₡474,850
+  PRO:
+   k3_pro_quincena        el último mes con B el 20 y «Por quincena» (la primera ₡450,000): deudas de la segunda mitad ₡20,333 (no ₡89,700),
+                          de la primera ₡10,300; «Queda» ₡239,700 y ₡229,667, que suman lo que te queda (₡469,367)
+  Los tres casos raros (A: «Tus deudas» resta lo que pide la lista y lo que te queda baja a eso):
+   k3_cubierto            pago de antes del plan (₡95,000, «Todas mis deudas», el 1) en modo «cubierto»; Tarjeta A ₡200,000 y Tele ₡60,000 en
+                          cuotas de ₡10,000: «Pagado ✓ −₡95,000» y «Por pagar −₡10,000»; ₡395,000
+   k3_cubierto_tele_pagada  lo mismo con la cuota de la Tele pagada: «Pagadas este mes ✓ −₡105,000» con ✓; ₡395,000
+   k3_quitada_grande      una deuda quitada («Visa vieja») con ₡95,000 pagados el 1; Tarjeta A ₡200,000 y Préstamo B ₡300,000:
+                          «Pagado ✓ −₡95,000» y «Por pagar −₡25,000»; ₡380,000
+   k3_corto               pago al mes ₡100,000 con mínimos de ₡120,000: «Por pagar −₡120,000»; ₡380,000
+  Controles (no cambian con 6y.1; pasan con la v7.82 y con la v7.82.1):
+   k3c_normal             mes normal: «Por pagar −₡100,000»; ₡400,000
+   k3c_sobrepago          mes normal, A pagada con ₡20,000 de más: «Pagadas 1 de 2 −₡100,000»; ₡400,000
+  La regla en estados al azar:
+   k3_regla_azar          240 estados (semilla 7821) con deudas con saldo: monthParts().debt = Σ plan − Σ rest de las filas con all (dentro de ₡1);
+                          la suma de las filas «Tus deudas» de «Tu mes» en pantalla es esa parte (dentro de ₡1); Hoy = el total de «Tu mes»; y
+                          monthPayments(), simulate y planEndQ son iguales a los de la copia congelada. Además ~12 % de los estados no tienen
+                          deudas con saldo: ahí la parte de deudas es la de la copia congelada (R6 a, no cambia) y la fila «Tus deudas», si se
+                          ve, lleva el ✓ (6y.1: «El ✓ sale siempre que la fila se vea»).
+
+Dudas (el spec no lo dice; se eligió lo más razonable):
+  1. «El recibo» ya no existe (6l T6 opción A lo quitó): Hoy se lee en la cajita «Hasta tu día de pago» (#untilCard), que dice lo que te queda.
+     «Por día» no se mide aparte.
+  2. «B a medias»: la tabla de la Revisión da solo «Por pagar −₡10,333»; la fila «Pagado ✓ −₡20,300» se exige porque no cambia (es la misma en
+     la v7.82: 10,300 + 10,000).
+  3. La quincena: el modelo de 6q (la mitad de lo básico en cada quincena, las deudas que vencen hasta el 15 en la primera) se copia de
+     pruebas/v7703/t09-quincena.py. Lo que pide 6y.1 es solo dB = ₡20,333 (Revisión: «Quincena del PRO, segunda mitad ₡20,333»); se lee de la
+     hoja que abre «Primera» (Sale − lo básico de esa mitad).
+  4. En la regla al azar, «con deudas con saldo» = alguna deuda con saldo ≥ ₡1000 (los estados no traen saldos entre ₡0 y ₡1, que son de
+     K002). La tolerancia de ₡1 es por el redondeo de cada parte (regla 10: «cada una redondeada como money()»). Los estados se ponen con
+     S=…; tab='savings'; render(true) (sin recargar), y 40 de ellos se abren además con una carga nueva de la página para comprobar que da lo mismo.
+  5. Comparar con la copia congelada exige que la app y la copia anoten los pagos igual; los ids de los pagos no se comparan.
+
+Uso (desde pruebas/):
+  export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome MOTORES=chromium MOTOR=chromium
+  APP_DIR=/ruta/a/app python v7821/k003.py      (sin APP_DIR: ../app; BASE_DIR: la copia congelada, por omisión /tmp/claude-0/s7821-base/app)
+"""
+import asyncio, copy, json, os, random, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _k as K  # noqa: E402
+from _k import deuda, estado, pago  # noqa: E402
+
+R = lambda x: int(x + 0.5) if x >= 0 else -int(-x + 0.5)
+
+
+def U(b_due=15, **k):
+    return estado([deuda('a', 'Tarjeta A', 'card', 10000, 5000, 5, apr=36), deuda('b', 'Préstamo B', 'loan', 20000, 5000, b_due, apr=20)], [], **k)
+
+
+def TELE():
+    return deuda('t', 'Tele', 'cuotas', 120000, 20000, 10)
+
+
+def NORMAL():
+    return estado([deuda('a', 'Tarjeta A', 'card', 200000, 10000, 5, apr=36), deuda('b', 'Préstamo B', 'loan', 300000, 15000, 15, apr=20)], [])
+
+
+def CUBIERTO():
+    e = estado([deuda('a', 'Tarjeta A', 'card', 200000, 10000, 5, apr=36), deuda('t', 'Tele', 'cuotas', 60000, 10000, 10)], [])
+    pp = pago('pre1', 'onb1', '2026-10-01', 95000); pp['pre'] = 1; pp['name'] = 'Todas mis deudas'
+    e['payments'] = [pp]
+    return e
+
+
+def QUITADA():
+    e = NORMAL(); g = pago('g1', 'z', '2026-10-01', 95000); g['name'] = 'Visa vieja'; e['payments'] = [g]
+    return e
+
+
+# (estado, pagos [(nombre de la hoja, monto o None, era_todo)], filas «Tus deudas» esperadas [(texto, con ✓)], lo que te queda)
+CASOS = {
+    'k3_sin_pagos': (U(), [], [('Por pagar −₡30,633', False)], 469367),
+    'k3_a_pagada': (U(), [('Tarjeta A', None, None)], [('Pagado ✓ −₡10,300', True), ('Por pagar −₡20,333', False)], 469367),
+    'k3_b_a_medias': (U(), [('Tarjeta A', None, None), ('Préstamo B', 10000, False)], [('Pagado ✓ −₡20,300', True), ('Por pagar −₡10,333', False)], 469367),
+    'k3_b_marca': (U(), [('Tarjeta A', None, None), ('Préstamo B', 15000, True)], [('Pagadas este mes ✓ −₡25,300', True)], 474700),
+    'k3_las_dos': (U(), [('Tarjeta A', None, None), ('Préstamo B', None, None)], [('Pagadas este mes ✓ −₡30,633', True)], 469367),
+    'k3_solo_cuotas': (estado([TELE()]), [], [('Por pagar −₡20,000', False)], 480000),
+    'k3_solo_cuotas_pagada': (estado([TELE()]), [('Tele', None, None)], [('Pagadas este mes ✓ −₡20,000', True)], 480000),
+    'k3_tarjeta_y_cuotas': (estado([deuda('a', 'Tarjeta A', 'card', 5000, 2000, 5, apr=36), TELE()]), [], [('Por pagar −₡25,150', False)], 474850),
+    'k3_cubierto': (CUBIERTO(), [], [('Pagado ✓ −₡95,000', True), ('Por pagar −₡10,000', False)], 395000),
+    'k3_cubierto_tele_pagada': (CUBIERTO(), [('Tele', None, None)], [('Pagadas este mes ✓ −₡105,000', True)], 395000),
+    'k3_quitada_grande': (QUITADA(), [], [('Pagado ✓ −₡95,000', True), ('Por pagar −₡25,000', False)], 380000),
+    'k3_corto': (estado([deuda('a', 'Tarjeta A', 'card', 500000, 60000, 5, apr=36), deuda('b', 'Préstamo B', 'loan', 500000, 60000, 15, apr=20)]), [],
+                 [('Por pagar −₡120,000', False)], 380000),
+    'k3c_normal': (NORMAL(), [], [('Por pagar −₡100,000', False)], 400000),
+    'k3c_sobrepago': (NORMAL(), [('Tarjeta A', 105000, None)], [('Pagadas 1 de 2 −₡100,000', None)], 400000),
+}
+
+
+async def preparar(b, est, pagos, url):
+    ctx, pg, errs = await K.nueva(b, copy.deepcopy(est), url=url)
+    hechos = [await K.pagar_ui(pg, nm, monto, todo) for (nm, monto, todo) in pagos]
+    return ctx, pg, errs, hechos
+
+
+async def lo_que_no_cambia(pg):
+    f = await pg.evaluate(K.FIRMA_JS)
+    f['deudas_txt'] = await K.plan_deudas(pg)
+    f['lista_txt'] = await K.lista_del_mes(pg)
+    return f
+
+
+def caso_tabla(k):
+    est, pagos, filas_esp, queda_esp = CASOS[k]
+
+    async def fn(b):
+        o = {}
+        ctx, pg, errs, hechos = await preparar(b, est, pagos, K.URL_APP)
+        o['pagos'] = hechos
+        tm = await K.tu_mes(pg); h = await K.hoy(pg)
+        o['tu_mes_deudas'] = tm['deudas']; o['tu_mes_deudas_ok'] = tm['deudas_ok']; o['tu_mes_total'] = tm['total']; o['hoy'] = h['hasta']
+        o['esperado'] = {'filas': filas_esp, 'queda': queda_esp}
+        o['info_parte_deudas'] = await pg.evaluate("()=>monthParts().debt")
+        nueva = await lo_que_no_cambia(pg)
+        o['errores'] = errs
+        await ctx.close()
+        ok_pre = all(x['hoja_es_de_la_deuda'] for x in hechos)
+        ok_filas = tm['deudas'] == [t for t, _ in filas_esp]
+        ok_marcas = all(esp is None or got == esp for (_, esp), got in zip(filas_esp, tm['deudas_ok'])) and len(tm['deudas_ok']) == len(filas_esp)
+        ok_queda = tm['queda'] == queda_esp
+        ok_hoy = h['queda'] == queda_esp
+        # lo que no cambia, contra la copia congelada
+        if K.URL_BASE:
+            ctx, pg, errs_b, _ = await preparar(b, est, pagos, K.URL_BASE)
+            vieja = await lo_que_no_cambia(pg)
+            await ctx.close()
+            dif = {x: {'app': nueva[x], 'v782': vieja[x]} for x in nueva if nueva[x] != vieja[x]}
+            o['no_cambia_diferencias'] = dif
+            ok_igual = not dif
+        else:
+            o['no_cambia_diferencias'] = 'sin copia congelada (BASE_DIR)'; ok_igual = False
+        o['info_deudas'] = nueva['deudas_txt']
+        o['oks'] = {'preparado': ok_pre, 'filas_tus_deudas': ok_filas, 'marcas_ok': ok_marcas, 'lo_que_te_queda': ok_queda, 'hoy_igual': ok_hoy,
+                    'lista_y_motor_sin_cambio': ok_igual}
+        o['ok'] = all(o['oks'].values())
+        return o
+    return fn
+
+
+async def k3_pro_quincena(b):
+    est = U(b_due=20, pro={'on': True, 'g': [], 'q': {'on': True, 'a': 450000}})
+    ctx, pg, errs = await K.nueva(b, copy.deepcopy(est))
+    o = {}
+    tm = await K.tu_mes(pg)
+    caj, hoja = await K.quincena(pg)
+    o['tu_mes_deudas'] = tm['deudas']; o['tu_mes_total'] = tm['total']; o['cajitas'] = caj; o['hoja'] = hoja
+    o['info_app'] = await pg.evaluate("()=>{try{const q=proQuin();return q?{dA:q.dA,dB:q.dB}:null}catch(e){return 'ERR '+e.message}}")
+    o['errores'] = errs
+    await ctx.close()
+    # 6q (como v7703/t09): a1 = 450,000, a2 = 450,000; lo básico 200,000 y 200,000; sin ahorro ni gastos del año.
+    dA_esp, dB_esp = 10300, 20333
+    q1, q2 = 450000 - 200000 - dA_esp, 450000 - 200000 - dB_esp
+    o['esperado'] = {'dA': dA_esp, 'dB': dB_esp, 'queda1': q1, 'queda2': q2}
+    vis = [K.dinero(x) for x in caj]
+    h1, h2 = (hoja or [None, None]) + [None] * (2 - len(hoja or []))
+    sale = [abs(K.dinero((h or {}).get('sale')) or 0) if h else None for h in (h1, h2)]
+    dA = sale[0] - 200000 if sale[0] is not None else None
+    dB = sale[1] - 200000 if sale[1] is not None else None
+    o['deudas_por_mitad_vistas'] = [dA, dB]
+    o['oks'] = {'segunda_mitad_20333': dB == dB_esp, 'primera_mitad_10300': dA == dA_esp, 'cajitas_queda': vis == [q1, q2],
+                'mitades_suman_lo_que_te_queda': sum(v or 0 for v in vis) == tm['queda'] == 469367,
+                'tu_mes': tm['deudas'] == ['Por pagar −₡30,633']}
+    o['ok'] = all(o['oks'].values())
+    return o
+
+
+# ---------------------------------------------------------------- la regla en estados al azar
+def estado_azar(r, i):
+    tipos = ['card', 'loan', 'cuotas']
+    nombres = ['Tarjeta A', 'Préstamo B', 'Visa C', 'Tele D', 'Tienda E']
+    n = r.choice([1, 1, 2, 2, 3, 4])
+    debts = []
+    modo = r.choice(['ultimo', 'cuotas', 'normal', 'corto', 'mezcla'])
+    for j in range(n):
+        ty = 'cuotas' if modo == 'cuotas' else r.choice(tipos)
+        if ty == 'cuotas':
+            cuota = r.choice([5000, 10000, 15000, 20000, 33333.33])
+            bal = round(cuota * r.randint(1, 12), 2)
+            d = deuda(f'd{j}', nombres[j], ty, bal, cuota, r.randint(1, 28))
+        else:
+            if modo == 'ultimo':
+                bal = r.choice([r.randint(1000, 40000), round(r.uniform(1000, 30000), 2)])
+            else:
+                bal = r.choice([r.randint(1000, 60000), r.randint(60000, 900000), round(r.uniform(5000, 400000), 2)])
+            mn = max(1000, R(bal * r.choice([0.03, 0.05, 0.1])))
+            d = deuda(f'd{j}', nombres[j], ty, bal, mn, r.randint(1, 28), apr=r.choice([12, 20, 24, 36, 45]))
+        if r.random() < 0.15 and n > 1:
+            d['balance'] = 0
+        debts.append(d)
+    sin_saldo = r.random() < 0.12
+    if sin_saldo:
+        for d in debts:
+            d['balance'] = 0
+    elif not any(d['balance'] >= 1000 for d in debts):
+        debts[0]['balance'] = 25000
+    mins = sum(d['min'] for d in debts if d['balance'] > 0) or sum(d['min'] for d in debts)
+    if modo == 'corto':
+        budget = max(1000, R(mins * r.choice([0.5, 0.8])))
+    else:
+        budget = r.choice([R(mins), R(mins * 1.3), R(mins * 3), 100000, 250000])
+    pagos = []
+    for j, d in enumerate(debts):
+        if r.random() < 0.3:
+            pagos.append(pago(f's{i}_{j}', d['id'], '2026-09-' + str(r.randint(10, 28)).zfill(2), d['min'], R(d['min'] * 0.3)))
+        if r.random() < 0.55:
+            frac = r.choice([0.3, 0.5, 0.75, 1, 1, 1.2, 2])
+            tot = max(500, R(max(d['min'], 1000) * frac))
+            p = pago(f'p{i}_{j}', d['id'], '2026-10-' + str(r.randint(1, 20)).zfill(2), tot, 0 if d['type'] == 'cuotas' else R(min(tot * 0.4, d['balance'] * d['apr'] / 1200)))
+            if frac < 1 and r.random() < 0.5:
+                p['all'] = 1
+            pagos.append(p)
+    if r.random() < 0.12:
+        g = pago(f'g{i}', 'zz', '2026-10-0' + str(r.randint(1, 9)), r.choice([20000, 95000])); g['name'] = 'Visa vieja'; pagos.append(g)
+    if r.random() < 0.08:
+        pp = pago(f'pre{i}', 'onb1', '2026-10-01', r.choice([50000, 95000])); pp['pre'] = 1; pp['name'] = 'Todas mis deudas'; pagos.append(pp)
+    pagos.sort(key=lambda p: p['date'])
+    return estado(debts, pagos, budget=budget, method=r.choice(['snowball', 'avalanche']), payday=r.choice([30, 15, 1, 25, 31]),
+                  fund={'balance': 0, 'monthly': r.choice([0, 0, 20000])}, yearly=[])
+
+
+RELOJ_AZAR = '2026-10-20T10:00:00-06:00'
+REGLA_JS = "(st)=>{S=JSON.parse(st);tab='savings';render(true);" + K.N_JS + r"""
+ const r2=x=>Math.round((+x||0)*100)/100;
+ const mp=monthPayments();const suma=mp.reduce((a,x)=>a+(+x.plan||0),0)-mp.filter(x=>x.all).reduce((a,x)=>a+(+x.rest||0),0);
+ const p=monthParts();
+ const filas=[...document.querySelectorAll('#payOrder .row-btn')].filter(b=>{const nm=b.querySelector('.name');return nm&&/^(Tus deudas|Your debts)$/.test(n([...nm.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('')))}).map(b=>({m:n((b.querySelector('.amt')||{}).textContent),ok:b.classList.contains('ok')}));
+ const tot=document.querySelector('#mnTot');
+ let sim=null,fin=null;try{const P=simulate(S.debts,S.budget,S.method);sim={months:P.months};const e=planEndQ(S.debts,S.budget,S.method,P,monthPayments());fin={m:e.m,q:e.q}}catch(e){sim='ERR '+e.message}
+ return {debt:p.debt,suma:r2(suma),filas,total:tot?n(tot.textContent):null,
+   mp:mp.map(x=>({id:x.d.id,amount:r2(x.amount),paid:!!x.paid,plan:r2(x.plan),all:!!x.all,rest:x.rest==null?null:r2(x.rest)})),sim,fin}}"""
+
+
+async def k3_regla_azar(b):
+    r = random.Random(7821)
+    estados = [estado_azar(r, i) for i in range(240)]
+    o = {'estados': len(estados)}
+    ctx, pg, errs = await K.nueva(b, copy.deepcopy(estados[0]), reloj=RELOJ_AZAR)
+    base = None
+    if K.URL_BASE:
+        bctx, base, berrs = await K.nueva(b, copy.deepcopy(estados[0]), url=K.URL_BASE, reloj=RELOJ_AZAR)
+    malos_regla, malos_pantalla, malos_igual, malos_hoy, ejemplos = [], [], [], [], []
+    malos_sin_ok, malos_sin_igual, n_sin = [], [], 0
+    for i, e in enumerate(estados):
+        st = json.dumps(e)
+        a = await pg.evaluate(REGLA_JS, st)
+        con_saldo = any(d['balance'] >= 1 for d in e['debts'])
+        if con_saldo and not (a['debt'] is not None and abs(a['debt'] - a['suma']) <= 1):
+            malos_regla.append(i)
+            if len(ejemplos) < 5:
+                ejemplos.append({'i': i, 'debt': a['debt'], 'suma_plan_menos_rest': a['suma'], 'filas': a['filas'], 'mp': a['mp']})
+        vistas = sum(abs(K.dinero(x['m']) or 0) for x in a['filas'])
+        if con_saldo and not abs(vistas - a['suma']) <= 1:
+            malos_pantalla.append(i)
+        if not con_saldo:
+            n_sin += 1
+            # sin deudas con saldo: la parte de deudas no cambia (R6 a) y, si la fila se ve, lleva el ✓
+            if not all(x['ok'] for x in a['filas']):
+                malos_sin_ok.append(i)
+        if base is not None:
+            v = await base.evaluate(REGLA_JS, st)
+            if not con_saldo and a['debt'] != v['debt']:
+                malos_sin_igual.append(i)
+            if (a['mp'], a['sim'], a['fin']) != (v['mp'], v['sim'], v['fin']):
+                malos_igual.append(i)
+                if len(ejemplos) < 8:
+                    ejemplos.append({'i': i, 'no_cambia': {'app': [a['mp'], a['sim'], a['fin']], 'v782': [v['mp'], v['sim'], v['fin']]}})
+    # 40 estados con carga nueva de la página: Hoy = total de «Tu mes» y la regla igual que sin recargar
+    for i in range(0, 240, 6):
+        await pg.goto(K.URL_APP + '/manifest.webmanifest')
+        await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [K.KEY, json.dumps(estados[i])])
+        await pg.goto(K.URL_APP + '/index.html'); await K.esperar(pg, 700)
+        await K.cerrar_avisos(pg)
+        tm = await K.tu_mes(pg); h = await K.hoy(pg)
+        d = await pg.evaluate("()=>{const mp=monthPayments();return {debt:monthParts().debt,suma:mp.reduce((a,x)=>a+(+x.plan||0),0)-mp.filter(x=>x.all).reduce((a,x)=>a+(+x.rest||0),0)}}")
+        con_saldo = any(x['balance'] >= 1 for x in estados[i]['debts'])
+        if tm['queda'] != h['queda'] or (con_saldo and abs(d['debt'] - d['suma']) > 1):
+            malos_hoy.append({'i': i, 'tu_mes': tm['total'], 'hoy': h['hasta'], 'debt': d['debt'], 'suma': d['suma']})
+    o['errores'] = errs + (berrs if base is not None else [])
+    await ctx.close()
+    if base is not None:
+        await bctx.close()
+    o['fallan_regla'] = malos_regla; o['fallan_pantalla'] = malos_pantalla; o['fallan_no_cambia'] = malos_igual if base is not None else 'sin copia'
+    o['fallan_recargando'] = malos_hoy[:6]; o['ejemplos'] = ejemplos
+    o['estados_sin_deudas_con_saldo'] = n_sin; o['fallan_sin_saldo_ok'] = malos_sin_ok; o['fallan_sin_saldo_igual_v782'] = malos_sin_igual
+    o['oks'] = {'regla': not malos_regla, 'pantalla': not malos_pantalla, 'lista_y_motor_sin_cambio': base is not None and not malos_igual,
+                'recargando_hoy_igual_y_regla': not malos_hoy, 'sin_saldo_con_ok': not malos_sin_ok,
+                'sin_saldo_parte_igual_v782': base is not None and not malos_sin_igual, 'control_hay_estados_sin_saldo': n_sin >= 10}
+    o['ok'] = all(o['oks'].values())
+    return o
+
+
+def todos():
+    c = [(k, caso_tabla(k)) for k in CASOS]
+    c.insert(8, ('k3_pro_quincena', k3_pro_quincena))
+    c.append(('k3_regla_azar', k3_regla_azar))
+    return c
+
+
+if __name__ == '__main__':
+    asyncio.run(K.correr(todos(), 'k003'))

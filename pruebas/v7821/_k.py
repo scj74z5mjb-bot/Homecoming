@@ -192,7 +192,7 @@ async def plan_deudas(pg):
     """Deudas, «Tu plan»: «Terminás todo en unos {n} meses.» y «Lo de más va a {nombre}.» (el texto de la pantalla)."""
     await ir(pg, 'debts')
     t = await pg.evaluate("()=>String(document.getElementById('view').innerText).replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ')")
-    m = re.search(r'Terminás todo en unos? (\d+) mes', t) or re.search(r'Terminás todo (en [^.]+)\.', t)
+    m = re.search(r"Terminás todo en (?:unos )?(\d+) mes", t)
     a = re.search(r'Lo de más va a ([^.]+)\.', t)
     term = re.search(r'Terminás[^.]*\.', t)
     return {'termina_txt': term.group(0) if term else None, 'meses': (int(m.group(1)) if m and m.group(1).isdigit() else None), 'mas_a': a.group(1).strip() if a else None}
@@ -234,3 +234,135 @@ async def correr(casos, nombre):
             R[k] = o
         await b.close()
     resumen_y_assert(nombre, R)
+
+
+# ---------------------------------------------------------------- lo que hace una persona
+async def hoja_texto(pg):
+    return await pg.evaluate("()=>{const s=document.getElementById('sheet'),b=document.getElementById('sheetBody');" + N_JS +
+                             "return s&&s.classList.contains('open')&&b?n(b.innerText):''}")
+
+
+async def pagar_ui(pg, nombre, monto=None, era_todo=None):
+    """«Ya pagué» de Hoy (anota la primera fila pendiente): comprueba que la hoja es la de `nombre`, escribe el monto si se da (si no, deja el que
+    propone), deja el interés que propone y toca «Anotar el pago». Si la app pregunta «¿Pagaste todo lo de …?», contesta «Sí, era todo»
+    (era_todo=True) o «No, me falta pagar». Devuelve lo que pasó (para el JSON)."""
+    await ir(pg, 'today')
+    await pg.click('#view [data-action=pay]'); await esperar(pg, 700)
+    h = await hoja_texto(pg)
+    o = {'deuda': nombre, 'hoja_es_de_la_deuda': nombre in h}
+    if monto is not None:
+        await pg.fill('#pTotal', str(monto)); await esperar(pg, 250)
+    o['total'] = await pg.input_value('#pTotal')
+    o['interes'] = await pg.input_value('#pInt') if await pg.locator('#pInt').count() else None   # una compra a cuotas no tiene interés
+    await pg.click('#sheet [data-action=pay-confirm]'); await esperar(pg, 800)
+    if await pg.locator('#sheet [data-action=pay-all]').count():
+        txt = 'Sí, era todo' if era_todo else 'No, me falta pagar'
+        o['pregunta'] = txt
+        await pg.click(f'#sheet [data-action=pay-all]:has-text("{txt}")'); await esperar(pg, 900)
+    await esperar(pg, 600)
+    await cerrar_avisos(pg)
+    return o
+
+
+async def extra_ui(pg, monto, deuda_id):
+    """«Anotar un pago extra» de Hoy (lo que la Revisión llama «Me cayó plata extra», extraConfirm): monto, deuda, «Anotar el pago extra»."""
+    await ir(pg, 'today')
+    await pg.click('#view [data-action=extra]'); await esperar(pg, 700)
+    await pg.fill('#xAmt', str(monto)); await esperar(pg, 200)
+    await pg.select_option('#xDebt', deuda_id); await esperar(pg, 200)
+    await pg.click('#sheet [data-action=extra-confirm]'); await esperar(pg, 900)
+    o = {'hoja_despues': (await hoja_texto(pg))[:200]}
+    if await pg.locator('#confirm.open #confirmYes').count():
+        o['pregunta'] = await pg.evaluate("()=>document.getElementById('confirm').innerText.replace(/\\s+/g,' ').slice(0,200)")
+        await pg.click('#confirmYes'); await esperar(pg, 900)
+    await esperar(pg, 500)
+    await cerrar_avisos(pg)
+    return o
+
+
+async def deshacer_ui(pg):
+    """Progreso › «Deshacer el último pago» › confirmar."""
+    await ir(pg, 'progress')
+    loc = pg.locator('#view [data-action=undo-pay]')
+    if not await loc.count():
+        return {'boton': False}
+    await loc.first.scroll_into_view_if_needed(); await loc.first.click(); await esperar(pg, 600)
+    ok = False
+    if await pg.locator('#confirm.open #confirmYes').count():
+        await pg.click('#confirmYes'); ok = True; await esperar(pg, 1000)
+    await cerrar_avisos(pg)
+    return {'boton': True, 'confirmado': ok}
+
+
+async def lista_del_mes(pg):
+    """«Pagos de este mes» (Hoy › «Ver los N pagos del mes» o la tarjeta del pago): el texto de la hoja, o '' si Hoy no la ofrece."""
+    await ir(pg, 'today')
+    loc = pg.locator('#view [data-action=month]')
+    if not await loc.count():
+        return ''
+    await loc.first.click(); await esperar(pg, 700)
+    t = await hoja_texto(pg)
+    await cerrar_hoja(pg)
+    return t
+
+
+async def stickers(pg):
+    """Los logros «la primera deuda pagada» (debt1) y «todas pagadas» (debtall): ACH[].done() y si están en S.earned."""
+    return await pg.evaluate("""()=>{const o={};for(const id of ['debt1','debtall']){const a=ACH.find(x=>x.id===id);
+      const e=S.earned;const en=Array.isArray(e)?e.includes(id):!!(e&&e[id]);o[id]={hecho:!!(a&&a.done()),ganado:en}}return o}""")
+
+
+async def calendario(pg):
+    """Descarga los recordatorios (.ics, data-action=reminders, el mismo de Ajustes y de Hoy) y devuelve los SUMMARY. None si no descargó nada."""
+    try:
+        async with pg.expect_download(timeout=4000) as dl:
+            await pg.evaluate("()=>{const b=document.createElement('button');b.dataset.action='reminders';b.style.cssText='position:fixed;top:0;left:0';document.getElementById('view').appendChild(b);b.click();b.remove()}")
+        d = await dl.value
+        txt = open(await d.path(), encoding='utf-8').read()
+    except Exception:  # noqa: BLE001
+        await cerrar_avisos(pg)
+        return None
+    await cerrar_avisos(pg)
+    txt = re.sub(r'\r?\n[ \t]', '', txt)
+    return sorted(set(l.split(':', 1)[1].strip() for l in txt.splitlines() if l.startswith('SUMMARY')))
+
+
+async def respaldo(pg):
+    """El archivo de respaldo (data-action=backup) como dict."""
+    async with pg.expect_download(timeout=6000) as dl:
+        await pg.evaluate("()=>{const b=document.createElement('button');b.dataset.action='backup';document.getElementById('view').appendChild(b);b.click();b.remove()}")
+    d = await dl.value
+    return json.loads(open(await d.path(), encoding='utf-8').read())
+
+
+async def restaurar(pg, archivo):
+    """Ajustes › restaurar: pone el archivo en #restoreFile y contesta «Restaurar» si la app pregunta."""
+    await pg.set_input_files('#restoreFile', archivo); await esperar(pg, 1000)
+    pregunto = False
+    if await pg.locator('#confirm.open #confirmYes').count():
+        pregunto = True
+        await pg.click('#confirmYes'); await esperar(pg, 1200)
+    aviso = await pg.evaluate("()=>{const t=document.getElementById('toast');return t?t.innerText.replace(/\\s+/g,' '):''}")
+    await cerrar_avisos(pg)
+    return {'pregunto': pregunto, 'aviso': aviso}
+
+
+QUIN_JS = "(L)=>{" + N_JS + r"""
+ return [1,2].map(k=>{const b=document.getElementById('pfQB'+k);if(!b)return null;const o={};
+   for(const r of b.querySelectorAll('.runway')){const s=n((r.querySelector('span')||{}).textContent),v=n((r.querySelector('strong')||{}).textContent);
+     for(const [x,l] of Object.entries(L))if(s===l)o[x]=v;}return o})}"""
+
+
+async def quincena(pg):
+    """PRO «Por quincena» en Tu plata: las cajitas «Primera» y «Segunda» (#pfQ1, #pfQ2) y la hoja que abren («Entra», «Sale», «Queda»)."""
+    await ir(pg, 'savings')
+    caj = []
+    for s in ('#pfQ1 .num', '#pfQ2 .num'):
+        caj.append(await pg.evaluate("(s)=>{const e=document.querySelector(s);return e?e.textContent.replace(/\\s+/g,' ').trim():null}", s))
+    hoja_ = None
+    if await pg.locator('#pfQ1').count():
+        await pg.locator('#pfQ1').scroll_into_view_if_needed(); await pg.click('#pfQ1'); await esperar(pg, 600)
+        lab = await pg.evaluate("()=>{const L=I18N[S.lang];const c=s=>String(s||'').replace(/<[^>]+>/g,'').trim();return {entra:c(L.pp_in),sale:c(L.pp_out),queda:c(L.pp_rest)}}")
+        hoja_ = await pg.evaluate(QUIN_JS, lab)
+        await cerrar_hoja(pg)
+    return caj, hoja_
