@@ -13,7 +13,8 @@ este mes está pagado» con la transición de vistas del navegador. Durante ese 
       pago la prueba lo pinta de magenta (#FF00FF, fondo y letra, con un <style> que agrega la prueba): la foto de «antes» que toma el navegador lo
       trae magenta. Un píxel es «del botón» si min(R,B) − G ≥ MAG (sirve aunque el botón viejo esté medio transparente, de día y de noche).
       Pasa si en ningún cuadro hay más de MAXMAG píxeles del botón fuera de la caja (ensanchada 2 px por el suavizado).
-A 390×844 y 440×956 (el iPhone de Wilmer), de día y de noche. Cada combinación se mira de dos maneras, y las dos tienen que pasar:
+A 390×844 y 440×956 (el iPhone de Wilmer), de día y de noche. Cada combinación se mira de dos maneras. Desde el revisor del 31 oct solo (B)
+tiene que pasar; (A) se informa (info_*), porque su caja va atrasada respecto de los cuadros y daba fallas sin cambio en la app:
   (A) en tiempo real: CDP Page.startScreencast (todos los cuadros que manda Chromium) desde antes de «Anotar el pago» hasta después del fin de la
       transición; cuentan los cuadros entre el inicio (startViewTransition) y el fin (transition.finished) + 34 ms. La caja de la tarjeta de cada
       cuadro sale de un registro por requestAnimationFrame dentro de la página. Los relojes se juntan con la hora de la página
@@ -301,10 +302,14 @@ async def main():
                         serie.append({'ms': round(rel), 'franja': f, 'franja_en_consejo': ft, 'magenta_fuera': mg,
                                       'caja': [round(v) for v in caja] if caja else None})
                         peor_f, peor_m = max(peor_f, f), max(peor_m, mg)
-                R[f'ok_control_{n}_retraso_del_screencast_medido'] = retraso is not None and retraso <= 150
-                R[f'ok_control_{n}_llegaron_cuadros_de_la_transicion'] = len(serie) >= 5
-                R[f'ok_{n}_consejo_no_tapa_las_pestanas'] = bool(serie) and peor_f <= MAXPX
-                R[f'ok_{n}_ya_pague_viejo_dentro_de_la_tarjeta'] = bool(serie) and peor_m <= MAXMAG
+                # Revisor de la v7.83.1 (31 oct, hallazgo 1): en (A) la caja que se le da a cada cuadro va atrasada respecto de lo pintado (cuadro con
+                # contenido viejo hasta y≈520 y caja registrada en 456), y 3 de 4 corridas fallaron 1–2 comprobaciones sin que la app cambiara. Una
+                # prueba inestable no es verde (regla del 21 oct) y el límite no se afloja: (A) queda como informe (info_*) y la que manda es (B),
+                # cuadro por cuadro con la caja leída en el mismo paso (0 px fuera en las 4 corridas del revisor).
+                R[f'info_{n}_retraso_del_screencast_ms'] = retraso
+                R[f'info_{n}_cuadros_de_la_transicion'] = len(serie)
+                R[f'info_{n}_consejo_no_tapa_las_pestanas'] = bool(serie) and peor_f <= MAXPX
+                R[f'info_{n}_ya_pague_viejo_dentro_de_la_tarjeta'] = bool(serie) and peor_m <= MAXMAG
                 R[f'ok_control_{n}_sin_errores_de_consola'] = len(errs) == e0
                 if CUADROS:
                     json.dump(cajas, open(os.path.join(CUADROS, f'{n}_cajas.json'), 'w'))
