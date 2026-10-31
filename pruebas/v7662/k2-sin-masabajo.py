@@ -6,7 +6,7 @@ Qué mide, durante ~7 s desde que se abre cada pantalla (la píldora vivía 6,5 
 Ajustes, la primera pantalla de la bienvenida y el paso 1 de Armá tu plan; a 320×568 y 390×664 en español, de día; a 320×568 en inglés, de noche.
 Además: el diccionario no trae «more_below» en ninguno de los dos idiomas (spec 6r.2, se borra), y en el HTML no queda #moreCue.
 Control: en Deudas a 320×568 y 390×664 la página sigue más abajo con botones fuera de la vista (es donde la píldora salía): si no, la prueba no
-mediría nada. Guarda: el consejo del recorrido de Tu plata sigue diciendo «Tu ahorro de emergencia está abajo.» (ct_mn1_b y ct_mn1n_b, 6p.6).
+mediría nada. Guarda: el consejo del recorrido de Tu plata sigue diciendo «Tu ahorro de emergencia está abajo.» (ct_mn1_b y ct_mn1n_b, 6p.6; desde la v7.83.1, 6z.3, «está en Progreso.»).
 Con la v7.66.1 (19f379c) falla: la píldora sale en Deudas, Tu plata, Progreso, Ajustes, la bienvenida y Armá tu plan.
 """
 import os, sys
@@ -60,7 +60,7 @@ async def caso(nueva):
                 R[f'ok_control_{k}_la_pagina_sigue_con_botones_abajo'] = abajo
             if cual == 'savings' and W == 320:
                 R[f'ok_{k}_guarda_consejo_de_tu_plata'] = await pg.evaluate(
-                    "()=>t('ct_mn1_b').endsWith(arguments[0])&&t('ct_mn1n_b').endsWith(arguments[0])".replace('arguments[0]', repr('Tu ahorro de emergencia está abajo.' if lang == 'es' else 'Your emergency savings are further down.')))
+                    "()=>t('ct_mn1_b').endsWith(arguments[0])&&t('ct_mn1n_b').endsWith(arguments[0])".replace('arguments[0]', repr('Tu ahorro de emergencia está en Progreso.' if lang == 'es' else 'Your emergency savings are in Progress.')))   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
             R[f'errores_{k}'] = errs; await ctx.close()
         # la bienvenida, sin estado
         k = f'bienvenida_{W}x{H}_{lang}_{tema}'

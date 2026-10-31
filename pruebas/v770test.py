@@ -36,7 +36,7 @@ Cada caso adaptado tiene que fallar con la v7.70.4 (python v770test.py <carpeta 
   t70-c06   6m.2 y 70-Q24: en cada cajita el número a 12 px o menos del texto del rótulo (la tarjeta de lo básico y las hojas de 6u.4 también; ya no está la hoja «Por semana»),
             y los números de cada pareja a la misma altura (¿Y si…? también), 320/375/390/440, día y noche, ES/EN, dos letras   falla con la v7.70.4
             (hallazgo con la v7.80: «ok_*_gap_tarjeta» en español, «Gustitos» al lado de «Lo básico al mes», número a 31 px del texto)
-  t70-t01   6p.6 (nota del 26 oct): pp_ct_mn1_b termina como ct_mn1_b («Tu ahorro de emergencia está abajo.» / «…further down.»),
+  t70-t01   6p.6 (nota del 26 oct): pp_ct_mn1_b termina como ct_mn1_b («Tu ahorro de emergencia está en Progreso.» / «…in Progress.», spec 6z.3; antes «está abajo.»),
             en el diccionario y en el consejo de Tu plata con el PRO, ES/EN                                     falla con 94034cb
 
 Mutantes: python v770/mutantes.py [NOMBRE,...] corre cada mutante sobre una copia de app/ y espera que su prueba falle.
