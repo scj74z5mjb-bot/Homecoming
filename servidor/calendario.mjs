@@ -27,14 +27,16 @@ function igual(a, b) {             // comparación de tiempo constante
 
 // Devuelve el texto si es un calendario como el que arma la app; si no, null.
 export function valido(t) {
-  if (typeof t !== 'string' || !t.length || t.length > MAX) return null;
+  if (typeof t !== 'string' || !t.length || new TextEncoder().encode(t).length > MAX) return null;   // revisor v7.85 H7: el tope es en bytes
   if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(t)) return null;
   const L = t.replace(/\r\n$/, '').split('\r\n');
-  if (L[0] !== 'BEGIN:VCALENDAR' || L[L.length - 1] !== 'END:VCALENDAR') return null;
+  if (L[0] !== 'BEGIN:VCALENDAR' || L[L.length - 1] !== 'END:VCALENDAR' || !L.includes('BEGIN:VEVENT')) return null;
   for (const x of L) {
+    if (/[\r\n]/.test(x)) return null;              // revisor v7.85 H1: un CR o LF suelto abriría otra línea con otra propiedad
     if (x.startsWith(' ')) continue;                 // continuación de la línea anterior
-    const m = x.match(/^([A-Z-]+)[;:]/);
-    if (!m || !PROPS.has(m[1])) return null;
+    const m = x.match(/^([A-Z-]+)(;VALUE=DURATION)?:(.*)$/);   // H8: el único parámetro que escribe la app es el de REFRESH-INTERVAL
+    if (!m || !PROPS.has(m[1]) || (m[2] && m[1] !== 'REFRESH-INTERVAL')) return null;
+    if (m[1] === 'ACTION' && m[3] !== 'DISPLAY') return null;
   }
   return t;
 }
@@ -63,6 +65,9 @@ export async function manejar(req, tienda) {
     const t = await req.text();
     const ics = valido(t);
     if (!ics) return json({ error: 'cuerpo' }, 400);
+    // revisor v7.85 H2: un PUT a un calendario que no existe solo lo crea si viene marcado (?nuevo=1, el primer «Agregar»);
+    // así una subida rezagada después de «Borrar todo» no lo vuelve a crear.
+    if (!r && new URL(req.url).searchParams.get('nuevo') !== '1') return json({ error: 'no' }, 404);
     const w = r ? await tienda.set(clave, { h, ics }, { onlyIfMatch: r.etag }) : await tienda.set(clave, { h, ics }, { onlyIfNew: true });
     return w.modified ? json({ ok: true }) : json({ error: 'cambio' }, 409);
   }
