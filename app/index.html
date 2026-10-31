@@ -271,7 +271,7 @@ body.touring{overflow-anchor:none}
 #sheet #payList{clear:both;padding-top:4px}
 #sheet .cur-chips .chip{min-width:44px;justify-content:center;font-size:var(--t-lectura)}#tipCard{view-transition-name:vt-tip}
 ::view-transition-old(root),::view-transition-new(root){animation:none}
-::view-transition-old(vt-focus){animation:vtOut .28s ease-in both}
+::view-transition-old(vt-focus){animation:vtOut .28s ease-in both}::view-transition-new(vt-focus){animation:none} /* v7.83.1 · spec 6z.5 · sin «destello»: la tarjeta nueva entraba con el fundido del navegador, que suma la vieja y la nueva (plus-lighter) y aclaraba la tarjeta ~0.3 s al cambiar de deuda. Ahora la nueva ya está debajo y la vieja se va encima (vtOut), sin sumarse */
 ::view-transition-new(vt-tip){animation:vtIn .36s .2s ease-out both}
 @keyframes vtOut{to{opacity:0;transform:scale(.96) translateY(-8px)}}
 @keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
