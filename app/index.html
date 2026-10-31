@@ -2824,7 +2824,7 @@ function lockSet(on){const b=document.body,s=b.style,R=document.documentElement;
 function lockSync(){try{LK.n=lockWant();lockSet(LK.n>0);}catch(e){}}
 function pgH(){return LK.on&&!LK.m?Math.max(document.body.scrollHeight,innerHeight):document.documentElement.scrollHeight;}
 function pgY(){return LK.on&&!LK.m?LK.y:window.scrollY;}
-function pgTo(y){y=Math.max(0,Math.round(+y||0));if(LK.on&&!LK.m){LK.y=Math.min(y,Math.max(0,pgH()-innerHeight));document.body.style.top=(-LK.y)+'px';}else window.scrollTo({top:y,behavior:'instant'});}
+function pgTo(y){y=Math.max(0,Math.round(+y||0));if(LK.on&&!LK.m){LK.y=Math.min(y,Math.max(0,pgH()-innerHeight));document.body.style.top=(-LK.y)+'px';}else{window.scrollTo({top:y,behavior:'instant'});if(LK.on&&LK.m)LK.y=Math.round(window.scrollY);}} /* v7.84 · revisor de la v7.83.1 (hallazgo 2) · con el candado de pantalla completa, lo que mueve la página se queda al soltar */
 addEventListener('visibilitychange',lockSync);addEventListener('pageshow',lockSync);
 function navSync(){lockSync();achFlush();swFresh();if(NAV.quiet||NAV.pop)return;try{const st=history.state;NAV.h=st&&st.hc?st.h:0;const want=navLevels();
   if(want>NAV.h){while(NAV.h<want){history.pushState({hc:1,h:NAV.h+1},'');const now=history.state;if(!now||now.h!==NAV.h+1)break;NAV.h++;}}
