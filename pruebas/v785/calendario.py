@@ -12,7 +12,9 @@ sin cambios no sube, sin internet sube al volver, cal_on_hint, tocar otra vez), 
 DESCRIPTION y la cabecera), ipad (MacIntel + toque, y un iPad con «iPad» en el agente), sin_servidor (punto 2: cal_fail y nada guardado),
 respaldo (punto 5), quitar (punto 6: fila de Ajustes con confirmación y cal_off_done), borrar_todo (punto 6, con y sin internet),
 en_camino (punto 6, H2: «Borrar todo» y «Quitar…» esperan la subida retenida con page.route y no la reviven), cambio_en_subida (H4),
-quitar_sin_internet (H3: cal_fail, no «Listo»; se borra al volver),
+quitar_sin_internet (H3: cal_fail, no «Listo»; se borra al volver), enlace (punto 2: #calGo pasa a <a href=webcal> y la hoja se cierra al
+esconderse), otra_vez (punto 4: webcal antes del PUT; servidor vacío → mismo id con ?nuevo=1; «Borrar todo» con ese revive en camino;
+sin internet cal_fail), cancelar_en_subida (punto 2: «Cancelar» con el primer PUT en camino no deja nada),
 android_compu (punto 1: archivo como antes), textos (ES/EN con los textos del spec) e ingles (la hoja y el calendario en inglés).
 
 Supuestos (lo que el spec no fija):
@@ -27,6 +29,8 @@ Supuestos (lo que el spec no fija):
 Contra 32fab6c2 (la v7.85 antes de los arreglos del revisor) fallan, cada uno con su error: ok_s_sin_nuevo_no_crea, ok_s_rezagado_no_revive,
 ok_s_cr_lf_sueltos_400, ok_s_parametros_400, ok_s_action_solo_display, ok_s_sin_vevent_400, ok_s_64kb_en_bytes, ok_i_primer_put_nuevo,
 ok_e_borrar/quitar_espera_la_subida y _no_revive, ok_c_cambio_durante_subida_llega y ok_qi_avisa_cal_fail.
+Contra 07cb9809 fallan ok_d_nada_en_servidor, ok_e_otra_vez_sin_internet_cal_fail y ok_f_* (nada en el servidor, nada guardado, no abre
+webcal); a, b y c entraron en 07cb9809 y fallan contra 32fab6c2 (ok_a_*, ok_b_webcal_antes_del_put, ok_c_recrea_mismo_id).
 Que puede fallar: con la copia sin esta función (v7.84) falla el servidor (404 en todo), la hoja, iPad, «sin servidor», Ajustes, «Borrar todo» y
 los textos; Android y computadora pasan (no cambian). Con tres mutaciones de la v7.85 fuera del repo: el monto en DESCRIPTION tumba
 ok_i_sin_montos y ok_i_desc_cal_desc; subir sin esperar 3 s tumba ok_i_espera_3s_del_ultimo; el servidor sin lista de propiedades tumba
@@ -262,7 +266,12 @@ class Tel:
                 return
             await route.continue_()
         await s.ctx.route(re.compile(r'.*/api/cal/.*'), ruta)
-        s.ctx.on('request', lambda r: s.webcal.append(r.url) if r.url.lower().startswith('webcal:') else None)
+        s.webcal_t = []   # momento de cada webcal://
+
+        def wc(r):
+            if r.url.lower().startswith('webcal:'):
+                s.webcal.append(r.url); s.webcal_t.append(time.monotonic())
+        s.ctx.on('request', wc)
         s.pg = await s.ctx.new_page()
 
         def con(m):
@@ -696,6 +705,118 @@ async def caso_quitar_sin_internet(b, R):
     await T.cerrar()
 
 
+async def caso_enlace(b, R):
+    """Spec 6ab.2 punto 2 (a): al terminar la primera subida, el botón (#calGo) es un enlace directo al mismo webcal:// con el mismo texto,
+    y la hoja se cierra cuando la página se esconde (la app se fue al Calendario)."""
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    cid, _ = await T.suscribir()
+    url = f'webcal://localhost:{PORT}/api/cal/{cid}.ics'
+    g = await T.pg.evaluate("(()=>{const e=document.getElementById('calGo');return e?{tag:e.tagName,href:e.getAttribute('href'),txt:e.textContent.trim(),"
+                            "abierta:document.getElementById('sheet').classList.contains('open')}:null})()")
+    R['a_calgo'] = g
+    R['ok_a_boton_es_enlace_webcal'] = bool(g) and g['tag'] == 'A' and g['href'] == url and g['txt'] == TX['cal_ask_ok'][0]
+    await T.pg.evaluate("Object.defineProperty(document,'visibilityState',{get:()=>'hidden',configurable:true});"
+                        "Object.defineProperty(document,'hidden',{get:()=>true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))")
+    await T.pg.wait_for_timeout(600)
+    R['ok_a_hoja_se_cierra_al_esconderse'] = bool(g) and g['abierta'] and not await T.pg.evaluate("document.getElementById('sheet').classList.contains('open')")
+    R['errores_enlace'] = T.errs
+    await T.cerrar()
+
+
+async def caso_otra_vez(b, R):
+    """Spec 6ab.2 punto 4: tocar otra vez abre webcal en el toque, antes de la red (b); con el servidor vacío lo crea otra vez con el
+    mismo id (c); «Borrar todo» mientras ese revive va en camino no deja nada (d); sin internet con un cambio pendiente avisa cal_fail (e)."""
+    # (b) webcal antes del PUT: el PUT se retiene 3 s
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    cid, llave = await T.suscribir()
+    url = f'webcal://localhost:{PORT}/api/cal/{cid}.ics'
+    w0, n0 = len(T.webcal), len(T.llega)
+    T.retraso = 3
+    await T.toque_recordar()
+    await T.pg.wait_for_timeout(4500)
+    puts = [(u, t) for m, u, t in T.llega[n0:] if m == 'PUT']
+    fin = [t for m, u, t in T.fin if m == 'PUT']
+    R['b_orden'] = {'webcal': T.webcal[w0:], 'webcal_t': [round(x, 2) for x in T.webcal_t[w0:]], 'put_llega': [round(t, 2) for u, t in puts],
+                    'put_termina': [round(x, 2) for x in fin]}
+    R['ok_b_webcal_antes_del_put'] = T.webcal[w0:] == [url] and bool(fin) and T.webcal_t[w0] < fin[-1] and (not puts or T.webcal_t[w0] <= puts[0][1])
+    R['errores_otra_vez_b'] = T.errs
+    await T.cerrar()
+    # (c) el servidor ya no lo tiene: lo crea otra vez con el mismo id
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    cid, llave = await T.suscribir()
+    R['c_borrado_a_mano'] = http('DELETE', f'/api/cal/{cid}', None, llave)[0]
+    n0 = len(T.cal)
+    await T.toque_recordar()
+    await T.pg.wait_for_timeout(2500)
+    R['c_pedidos'] = [(m, u.split('/api/cal/')[1]) for m, u, *_ in T.cal[n0:]]
+    R['ok_c_recrea_mismo_id'] = http('GET', f'/api/cal/{cid}.ics')[0] == 200 and (cid + '?nuevo=1') in [x[1] for x in R['c_pedidos'] if x[0] == 'PUT'] \
+        and all(idde(u) == cid for m, u, *_ in T.cal[n0:])
+    ls = await T.ls()
+    R['ok_c_misma_clave_local'] = any(cid in v and llave in v for k, v in ls.items() if k != KEY)
+    R['errores_otra_vez_c'] = T.errs
+    await T.cerrar()
+    # (d) «Borrar todo» mientras ese revive va en camino (el PUT que va a dar 404 se retiene 4 s)
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    cid, llave = await T.suscribir()
+    http('DELETE', f'/api/cal/{cid}', None, llave)
+    n0 = len(T.cal)
+    T.retraso = 4
+    await T.toque_recordar()
+    for _ in range(25):
+        if T.retenido:
+            break
+        await T.pg.wait_for_timeout(200)
+    R['ok_d_revive_retenido'] = bool(T.retenido)
+    await borrar_todo(T)
+    await T.pg.wait_for_timeout(8000)
+    R['d_pedidos'] = [(m, u.split('/api/cal/')[1]) for m, u, *_ in T.cal[n0:]]
+    R['ok_d_nada_en_servidor'] = http('GET', f'/api/cal/{cid}.ics')[0] == 404
+    ls = await T.ls()
+    R['ok_d_sin_clave_local'] = not any(cid in v or llave in v for v in ls.values())
+    R['errores_otra_vez_d'] = T.errs
+    await T.cerrar()
+    # (e) sin internet, con un cambio pendiente: avisa cal_fail
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    cid, llave = await T.suscribir()
+    T.offline = True
+    await T.pg.evaluate("S.debts.find(d=>d.id==='d1').name='Tarjeta Sin Red';save()")
+    await T.pg.wait_for_timeout(4000)
+    await T.pg.evaluate("document.getElementById('toast').textContent=''")
+    await T.toque_recordar()
+    await T.pg.wait_for_timeout(1500)
+    R['e_toast'] = await T.toast()
+    R['ok_e_otra_vez_sin_internet_cal_fail'] = TX['cal_fail'][0] in R['e_toast']
+    R['errores_otra_vez_e'] = T.errs; R['red_otra_vez_e'] = T.red
+    await T.cerrar()
+
+
+async def caso_cancelar_en_subida(b, R):
+    """Spec 6ab.2 punto 2 (f): «Cancelar» mientras viaja el primer PUT ?nuevo=1: nada en el servidor, nada guardado, no abre webcal."""
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    ls0 = await T.ls()
+    await T.toque_recordar()
+    T.retraso = 4
+    await (await T.boton(TX['cal_ask_ok'][0])).click()
+    for _ in range(25):
+        if T.retenido:
+            break
+        await T.pg.wait_for_timeout(200)
+    url = T.retenido or ''
+    R['f_put_retenido'] = url.split('/api/cal/')[1] if url else None
+    cancelar = await T.boton('Cancelar')
+    R['f_cancelar_visible'] = await cancelar.count()
+    await cancelar.first.click()
+    await T.pg.wait_for_timeout(8000)
+    cid = idde(url) if url else 'x'
+    R['f_pedidos'] = [(m, u.split('/api/cal/')[1]) for m, u, *_ in T.cal]
+    R['ok_f_nada_en_servidor'] = bool(url) and http('GET', f'/api/cal/{cid}.ics')[0] == 404
+    ls = await T.ls()
+    R['ok_f_nada_guardado'] = set(ls) == set(ls0) and not any(cid in v for v in ls.values())
+    R['ok_f_no_abre_webcal'] = not T.webcal
+    R['errores_cancelar_en_subida'] = T.errs
+    await T.cerrar()
+
+
 async def borrar_todo(T):
     await T.pg.evaluate("closeSheet(true);shSettings();shMore()"); await T.pg.wait_for_timeout(350)
     await T.pg.locator('#sheet [data-action=reset]').click(); await T.pg.wait_for_timeout(400)
@@ -786,7 +907,7 @@ async def caso_ingles(b, R):
 
 
 CASOS = ['servidor', 'iphone', 'mismo_calendario', 'ipad', 'sin_servidor', 'quitar', 'borrar_todo', 'en_camino', 'cambio_en_subida',
-         'quitar_sin_internet', 'android_compu', 'textos', 'ingles']
+         'quitar_sin_internet', 'enlace', 'otra_vez', 'cancelar_en_subida', 'android_compu', 'textos', 'ingles']
 
 
 async def principal():
