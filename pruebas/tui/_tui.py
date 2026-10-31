@@ -179,20 +179,26 @@ async def cerrar_hoja(pg):
 
 # El candado (T4c): «fija el body (position:fixed; top:-Y)». Se lee del estilo calculado del body, sin suponer cómo lo pone el código.
 CANDADO_JS = """()=>{const b=document.body,cs=getComputedStyle(b),h=getComputedStyle(document.documentElement);
-  return {pos:cs.position,top:parseFloat(cs.top)||0,topRaw:cs.top,scrollY:Math.round(scrollY),htmlOverflow:h.overflowY,bodyOverflow:cs.overflowY}}"""
+  const sh=document.getElementById('sheet');return {pos:cs.position,top:parseFloat(cs.top)||0,topRaw:cs.top,scrollY:Math.round(scrollY),htmlOverflow:h.overflowY,bodyOverflow:cs.overflowY,full:!!(sh&&sh.classList.contains('open')&&sh.classList.contains('full'))}}"""
 
 
 async def candado(pg):
     return await pg.evaluate(CANDADO_JS)
 
 
-def fijo_en(c, y, tol=2):
-    """El body está fijo y su top es −y (con tolerancia)."""
+def fijo_en(c, y, tol=2, pantalla=False):
+    """El body está fijo y su top es −y (con tolerancia).
+    v7.83.1 · spec 6z.6: con una pantalla completa abierta (#sheet.full) el candado no fija el body: la página se queda en y, sin scroll
+    (overflow:hidden en html). Solo en ese caso se acepta esa forma; las hojas de abajo siguen con el body fijo. pantalla=True: la escena
+    empezó con una pantalla completa y la hoja de abajo se abrió desde ella (el candado sigue en esa forma hasta soltarse)."""
+    if c and (c.get('full') or pantalla) and c['pos'] != 'fixed':
+        return c['htmlOverflow'] == 'hidden' and abs(c['scrollY'] - y) <= tol
     return bool(c) and c['pos'] == 'fixed' and abs(c['top'] + y) <= tol
 
 
 def suelto_en(c, y, tol=2):
-    return bool(c) and c['pos'] != 'fixed' and abs(c['scrollY'] - y) <= tol
+    # v7.83.1 · 6z.6: suelto también es sin overflow:hidden en html (el candado de pantalla completa no queda puesto)
+    return bool(c) and c['pos'] != 'fixed' and c.get('htmlOverflow') != 'hidden' and abs(c['scrollY'] - y) <= tol
 
 
 async def rect(pg, sel):

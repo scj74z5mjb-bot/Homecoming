@@ -71,6 +71,7 @@ async def caso(nueva, motor):
         await pg.evaluate("()=>window.scrollTo({top:250,behavior:'instant'})"); await esperar(pg, 400)
         Yh = await pg.evaluate("()=>Math.round(scrollY)")
         await tocar(pg, '#view [data-action=month]', 700)
+        mes_full = (await candado(pg)).get('full')   # v7.83.1 · 6z.6: «Ver los 3 pagos del mes» es pantalla completa
         await tocar(pg, '#sheet [data-action=pay]', 700)
         c_a = await candado(pg); h_a = await hoja_abierta(pg)
         if pagar:
@@ -79,7 +80,8 @@ async def caso(nueva, motor):
         c_b = await candado(pg)
         R[k] = dict(Y=Yh, encima=c_a, al_final=c_b, pagos=await pg.evaluate("()=>S.payments.length"))
         R[f'ok_{k}_control'] = h_a and Yh >= 200 and not await hoja_abierta(pg) and R[k]['pagos'] == (1 if pagar else 0)
-        R[f'ok_{k}_fija_y_suelta_en_Y'] = fijo_en(c_a, Yh) and suelto_en(c_b, Yh)
+        R[k]['mes_pantalla_completa'] = mes_full
+        R[f'ok_{k}_fija_y_suelta_en_Y'] = fijo_en(c_a, Yh, pantalla=bool(mes_full)) and suelto_en(c_b, Yh)
         R['errores_' + k] = errs; await ctx.close()
     return R
 

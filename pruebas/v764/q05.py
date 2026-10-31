@@ -2,8 +2,8 @@
 
 Qué mide (390 y 320 en español, 375 en inglés; a 390 también de noche), con ahorro en ₡0, sin entradas ni salidas y con lo básico:
   - la cajita de eb_fund dice solo ₡0: fuera del rótulo, «›» y el monto no trae otro texto (ni sav_months, ni sav_hero_zero, ni fl_empty);
-  - tocarla abre «Entradas y salidas» (título fl_h), y la hoja dice sav_hero_zero; no dice fl_empty («Todavía no anotaste entradas ni salidas.»).
-  - Con ₡20,000 de ahorro (una entrada), la misma hoja ya no dice sav_hero_zero (control de que la frase depende del ₡0).
+  - tocarla lleva a Progreso (v7.83.1, spec 6z.7; antes abría «Entradas y salidas»), y la tarjeta #fundProg dice sav_hero_zero y no fl_empty.
+  - Con ₡20,000 de ahorro (una entrada), la misma tarjeta ya no dice sav_hero_zero (control de que la frase depende del ₡0).
 Con la v7.63 falla: no hay cajita del ahorro en Hoy (la hoja sí existe, con fl_empty cuando no hay nada).
 
 Supuestos: «dice solo ₡0» = el texto de la cajita sin el rótulo y sin «›» es «₡0» (con el símbolo de la moneda del estado).
@@ -27,14 +27,17 @@ async def caso(nueva):
             if var == 'cero':
                 resto = (c or {}).get('texto_sin_rotulo', '').replace('›', '').strip()
                 R[f'ok_{k}_dice_solo_cero'] = resto == '₡0'
-            if await tocar_cajita(pg, 'eb_fund'):
-                tit, txt = await titulo_hoja(pg), await texto_hoja(pg)
-                R[f'info_{k}_hoja'] = txt[:200]
-                R[f'ok_{k}_abre_entradas_y_salidas'] = await abierta(pg) and tit == await t(pg, 'fl_h')
+            if await tocar_cajita(pg, 'eb_fund'):   # v7.83.1 · spec 6z.7: lleva a Progreso; la frase la dice la tarjeta #fundProg
+                await pg.wait_for_timeout(900)
+                fp = await pg.evaluate("()=>{const e=document.getElementById('fundProg');if(!e)return null;const r=e.getBoundingClientRect();return {txt:e.innerText,top:r.top,h:innerHeight}}")
+                tab = await pg.evaluate("()=>{const b=document.querySelector('.tabs [aria-current=page],.tabs .tab.on');return b?b.dataset.tab:null}")
+                txt = (fp or {}).get('txt', '')
+                R[f'info_{k}_tarjeta'] = txt[:200]
+                R[f'ok_{k}_lleva_a_progreso'] = tab == 'progress' and not await abierta(pg) and bool(fp) and 0 <= fp['top'] < fp['h']
                 frase, vacia = await t(pg, 'sav_hero_zero'), await t(pg, 'fl_empty')
                 if var == 'cero':
-                    R[f'ok_{k}_la_hoja_dice_la_frase'] = frase in txt
-                    R[f'ok_{k}_la_hoja_no_dice_fl_empty'] = vacia not in txt
+                    R[f'ok_{k}_la_tarjeta_dice_la_frase'] = frase in txt
+                    R[f'ok_{k}_la_tarjeta_no_dice_fl_empty'] = vacia not in txt
                 else:
                     R[f'ok_control_{k}_sin_la_frase_con_ahorro'] = frase not in txt
             await cerrar_hoja(pg)
