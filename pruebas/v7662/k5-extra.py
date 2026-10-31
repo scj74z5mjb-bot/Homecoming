@@ -6,7 +6,8 @@ Estado: EST de _v764 (Tarjeta BAC con ₡310,000; salario ₡900,000 y 173 h; pa
 Qué pide, a 320×568, 390×844 y 440×956 en español y a 390×844 en inglés:
   - al abrir, sin monto: «Bajó la deuda · —» y «Horas a casa · —» (como «Ya pagué»);
   - con ₡50,000: «Bajó la deuda · ₡50,000» y «Horas a casa · 10 h»; la frase de antes («Bajan ₡50,000 de Tarjeta BAC: 10 h a casa.») ya no está;
-  - con ₡400,000 (más que el saldo): el aviso de siempre con el saldo (₡310,000) y las dos cajitas con «—»;
+  - con ₡400,000 (más que el saldo): desde la v7.84 (spec 6aa.1 puntos 2 y 4) el aviso dice el saldo (₡310,000) y sugiere a dónde pasar lo que
+    sobra; las cajitas suman las partes: «₡400,000» y piso((40,000 + 400,000) ÷ (900,000 ÷ 173)) − 7 = 84 − 7 = 77 h (antes, «—»);
   - celestes, sin «›», en 2 × 2 (a 320, en columna), dentro de la pantalla, nada cortado, números alineados;
   - «Anotar el pago extra» sigue anotando: con ₡50,000, un pago extra de ₡50,000 a Tarjeta BAC y el saldo baja a ₡260,000;
   - control: con un rótulo corrido 14 px, la medida lo ve.
@@ -41,7 +42,7 @@ async def caso(nueva):
             R[f'ok_control_{k}_la_medida_ve_un_rotulo_corrido'] = await control_alineado(pg, '#sheetBody')
         await pg.fill('#xAmt', '400000'); await esperar(pg, 300)
         m = await medir_cajitas(pg, '#sheetBody')
-        revisar_cajitas(R, f'{k}_de_mas', m, 'celeste', [(x['b'], '—', None), (x['h'], '—', None)], cols)
+        revisar_cajitas(R, f'{k}_de_mas', m, 'celeste', [(x['b'], '₡400,000', None), (x['h'], '77 h', None)], cols)   # v7.84 · 6aa.1 punto 4
         R[f'ok_{k}_de_mas_el_aviso_con_el_saldo'] = '₡310,000' in (m or {}).get('texto', '')
         await pg.fill('#xAmt', '50000'); await esperar(pg, 300)
         await pg.click(f'#sheet button:has-text("{x["btn"]}")'); await esperar(pg, 900)

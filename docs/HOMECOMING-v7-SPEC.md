@@ -4097,7 +4097,7 @@ Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, 
 
 ### 6aa.1 · Lo que cambia en la hoja (solo «Anotar un pago extra»; «Ya pagué» no cambia)
 1. **Se pasa de la deuda** = el monto es mayor que el saldo de la deuda elegida más ₡0,50 (la misma tolerancia de hoy). Hasta ahí, todo como hoy.
-2. Si se pasa y hay otra deuda a la que le puede llegar: el aviso `extra_over` se cambia por `extra_pass` «{name} debe {balance}. Te sugiero pasar los otros {rest} a {next}.», donde {next} es la sugerida (punto 3), en letra normal, sin el rojo de los errores (el rojo queda para lo que no se anota). Aparece el campo `f_extra_rest` «¿A dónde va lo que sobra?» con las otras deudas, la sugerida ya elegida; se puede cambiar. El botón dice `confirm_extra_pass` «Anotar y pasar lo que sobra». Si deja de pasarse, el campo se esconde y el botón vuelve a `confirm_extra`.
+2. Si se pasa y hay otra deuda a la que le puede llegar: el aviso `extra_over` se cambia por `extra_pass` «{name} debe {balance}. Te sugiero pasar los otros {rest} a {next}.», donde {next} es la deuda que tiene el campo (al abrir, la sugerida del punto 3); si lo que sobra alcanza para más de una, `extra_pass_n` «{name} debe {balance}. Te sugiero repartir los otros {rest} así: {parts}.», con cada parte como «{amount} a {name}» (`wi_part`) unidas con `list_and` (revisión de la matemática, 31 oct, C1). En letra normal, sin el rojo de los errores (el rojo queda para lo que no se anota). Aparece el campo `f_extra_rest` «¿A dónde va lo que sobra?» con las otras deudas, la sugerida ya elegida; se puede cambiar. Si la persona cambia «¿A qué deuda fue?», el campo vuelve a la sugerida de la deuda nueva, salvo que la persona ya haya elegido una en el campo y esa siga en la lista (revisión, B1). El botón dice `confirm_extra_pass` «Anotar y pasar lo que sobra». Si deja de pasarse, el campo se esconde y el botón vuelve a `confirm_extra`.
 3. **La sugerida** = la primera, en el orden de `wiOrder()` (el de ¿Y si…? y de la sugerencia de arriba, 8d.2), que no sea la elegida y tenga saldo (`liveName`). Las opciones del campo van en ese mismo orden.
 4. **Las cajitas** «Bajó la deuda» y «Horas a casa» muestran la suma de todas las partes.
 5. **Si se pasa de todo lo que se puede pagar** (el monto es mayor que la suma de los saldos de la elegida y de las que ofrece el campo, más ₡0,50): no se anota. Con una sola deuda con saldo, el aviso de hoy `extra_over_one` «{name} debe {balance}.»; con más de una, `extra_over_all` «Tus deudas suman {total}. Anotá hasta esa cantidad.»
@@ -4107,6 +4107,7 @@ Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, 
 - Parte 2: a la del campo, lo que sobra hasta su saldo.
 - Si todavía sobra: a las demás, en el orden de `wiOrder()`, cada una hasta su saldo, hasta que no quede nada.
 - Todas en céntimos (`cents`). Cada parte es un pago extra como los de hoy (`extra:true`, intereses 0, póliza 0, la misma fecha); si una parte deja menos de ₡1, la regla de 6y.2 (`cero`).
+- Si después de pagar todas sobran ₡0,50 o menos, esos céntimos no se anotan (la misma tolerancia de una sola deuda). Una parte puede ser de céntimos (menos de ₡1) si eso es lo que sobra.
 - Las partes llevan el mismo `grp` (un id nuevo). Las horas del aviso son las de todas las partes juntas.
 
 ### 6aa.3 · Lo que pasa después
@@ -4115,10 +4116,10 @@ Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, 
 - Un pago repartido cuenta como **un** pago extra para los logros (`extraCount`) y no gana «Dos pagos el mismo día» (`s_double`) por sí solo.
 - El historial de cada deuda muestra su parte como un pago extra, igual que hoy.
 - El respaldo y los archivos aceptan `grp` (un id, como `debt`).
-- Inglés: `extra_pass` «{name} owes {balance}. I suggest moving the other {rest} to {next}.»; `f_extra_rest` «Where does the rest go?»; `confirm_extra_pass` «Save and move the rest»; `extra_over_all` «Your debts add up to {total}. Log up to that amount.»; `pay_toast_n` «Payment saved on {n} debts. {hours} hours home.».
+- Inglés: `extra_pass` «{name} owes {balance}. I suggest moving the other {rest} to {next}.»; `extra_pass_n` «{name} owes {balance}. I suggest splitting the other {rest} like this: {parts}.»; `f_extra_rest` «Where does the rest go?»; `confirm_extra_pass` «Save and move the rest»; `extra_over_all` «Your debts add up to {total}. Log up to that amount.»; `pay_toast_n` «Payment saved on {n} debts. {hours} hours home.».
 
 ### 6aa.4 · Prueba (la escribe otro, desde este texto)
-Con tres deudas: el monto justo al saldo (una parte, como hoy); ₡1,400 de más (dos partes, la sugerida elegida); de más que la sugerida (tres partes, en el orden del plan); otra deuda elegida en el campo; más que todo (no se anota, `extra_over_all`); una sola deuda (`extra_over_one`); «Deshacer» deja todos los saldos como estaban; el aviso con {n}; a 320 px el campo y el botón caben. Falla con la v7.83.1.
+Con tres deudas: cambiar la deuda en la hoja y ver que el campo trae la sugerida de la nueva; el monto justo al saldo (una parte, como hoy); ₡1,400 de más (dos partes, la sugerida elegida); de más que la sugerida (tres partes, en el orden del plan); otra deuda elegida en el campo; más que todo (no se anota, `extra_over_all`); una sola deuda (`extra_over_one`); «Deshacer» deja todos los saldos como estaban; el aviso con {n}; a 320 px el campo y el botón caben. Falla con la v7.83.1.
 
 ## 7. Proceso
 
