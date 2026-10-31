@@ -18,7 +18,17 @@ button{display:block;width:100%;min-height:64px;margin:0 0 14px;border:0;border-
 </head>
 <body>
 <h1>Prueba del calendario</h1>
+<div id="principal">
 <p>Abierta como app: <span id="modo"></span></p>
+<div id="vuelta2">
+<p><b>Segunda vuelta (31 oct).</b> En la primera, ningún botón abrió el Calendario. Probá estos dos desde el ícono «Prueba cal»:</p>
+<button id="b8">8 · Abrir en Safari y agregar desde ahí</button>
+<button id="b9">9 · Suscribirme al calendario de prueba</button>
+<p>Si el 8 te lleva a Safari, ahí tocá los botones en orden. Si el 8 no hace nada, tocá el 10: copia un enlace; pegalo en Safari.</p>
+<button id="b10c">10 · Copiar el enlace para Safari</button>
+<p>El 9 solo sirve para saber si el Calendario acepta archivos de este sitio.</p>
+</div>
+
 <p><b>Antes:</b> abrí esta página en Safari, tocá Compartir y «Agregar a pantalla de inicio». Abrila desde ese ícono nuevo, «Prueba cal».</p>
 <p>Tocá cada botón en orden. Sacale una foto a lo que sale con cada uno: pantalla en blanco, el Calendario con «Prueba de Homecoming», o nada.</p>
 <button id="b1">1 · Como hoy</button>
@@ -29,6 +39,14 @@ button{display:block;width:100%;min-height:64px;margin:0 0 14px;border:0;border-
 <button id="b5">5 · El archivo del sitio, aquí</button>
 <button id="b6">6 · El archivo de la app, aquí</button>
 <button id="b7">7 · Un enlace con el archivo adentro</button>
+</div>
+<div id="enSafari" hidden>
+<h1>Prueba del calendario</h1>
+<p><b>Ya estás en Safari.</b> Tocá cada botón en orden y sacale foto a lo que sale. Si uno abre el Calendario, cerralo sin agregar y tocá el siguiente.</p>
+<button id="b11">A · Agregar al calendario</button>
+<button id="b12">B · Otra forma</button>
+<button id="b13">C · El archivo del sitio</button>
+</div>
 <p id="log"></p>
 <script>
 // Página de prueba aparte (no es la app). El archivo tiene la misma forma que el de la app (METHOD:PUBLISH, dos eventos que se repiten cada mes,
@@ -42,6 +60,13 @@ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Homecoming//Prueba//ES','C
   'BEGIN:VEVENT','UID:homecoming-prueba-pago@homecoming.app','DTSTAMP:'+stamp,'DTSTART:'+ym+'15T080000','DURATION:PT15M','RRULE:FREQ=MONTHLY;BYMONTHDAY=15','SUMMARY:Prueba de Homecoming: hoy te pagan','DESCRIPTION:Si ves esto\\, la forma funcionó.',...A('PT0M'),'END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
 const log=x=>{document.getElementById('log').textContent+=x+'\n';};
 document.getElementById('modo').textContent=(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'sí':'no (abrila desde el ícono de la pantalla de inicio)';
+// Segunda vuelta: en la app instalada, la ventana de Safari que se abre encima no le pasa el .ics al Calendario (1 y 4 quedaron en blanco, aun con un
+// archivo de verdad del sitio). 8 abre esta página en la app Safari (x-safari-https://) con el archivo dentro del # de la dirección: lo que va después
+// del # no viaja al servidor. 9 es solo diagnóstico (webcal:// pide suscribirse a un archivo del sitio).
+const deB64=x=>decodeURIComponent(escape(atob(x))),aB64=x=>btoa(unescape(encodeURIComponent(x)));
+const h=location.hash.match(/^#ics=(.+)$/);
+if(h){document.getElementById('enSafari').hidden=false;document.getElementById('principal').hidden=true;}
+const icsSafari=()=>h?deB64(decodeURIComponent(h[1])):ics;
 const blob=()=>URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
 const enlace=(href,extra)=>{const a=document.createElement('a');a.href=href;Object.assign(a,extra);document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),4000);};
 const b=(id,fn)=>{document.getElementById(id).onclick=()=>{log(id.slice(1)+' tocado');fn();};};
@@ -53,6 +78,13 @@ b('b3',()=>{const u=blob();enlace(u,{download:'homecoming-prueba.ics'});setTimeo
 b('b4',()=>enlace('prueba.ics',{target:'_blank',rel:'noopener'})); // diagnóstico: archivo de verdad en el sitio, otra ventana
 b('b5',()=>{location.href='prueba.ics';}); // diagnóstico: archivo de verdad, esta ventana
 b('b6',()=>{location.href=blob();});
+b('b8',()=>{location.href='x-safari-https://'+location.host+location.pathname+'#ics='+encodeURIComponent(aB64(ics));});
+b('b9',()=>{location.href='webcal://'+location.host+location.pathname.replace(/[^/]*$/,'')+'prueba.ics';});
+const enlaceSafari=()=>location.origin+location.pathname+'#ics='+encodeURIComponent(aB64(ics));
+b('b10c',async()=>{try{await navigator.clipboard.writeText(enlaceSafari());log('10: enlace copiado; pegalo en Safari');}catch(e){log('10: no se pudo copiar ('+e.name+')');}});
+b('b11',()=>{location.href=URL.createObjectURL(new Blob([icsSafari()],{type:'text/calendar;charset=utf-8'}));}); // blob en la misma pestaña
+b('b12',()=>{location.href='data:text/calendar;charset=utf-8;base64,'+aB64(icsSafari());}); // data: (WebKit puede bloquearlo)
+b('b13',()=>{location.href='prueba.ics';}); // control: archivo del sitio; si este tampoco, el problema es el contenido del .ics
 b('b7',()=>{location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);});
 </script>
 </body>
