@@ -2889,7 +2889,7 @@ En la hoja de una deuda, «Cambiar» quedaba a media fila y el dibujo del sobre 
 
 Se quita el circulito con «?» que iba antes del texto en las cuatro pestañas (6m.8 y 6m.11, LENGUAJE 10; regla `.how::before`). El texto `ct_help` queda igual, con sus signos: «¿Cómo funciona esta pantalla?» y «How does this screen work?». La fila queda alineada como las otras filas fuera de tarjeta: el texto empieza en el margen (20 px); con el ícono empezaba en 58 px (medido a 440 y 390 en las cuatro pestañas).
 
-### 6p.6 · «Tu ahorro de emergencia está abajo.» — DECIDIDO (Wilmer, 21 oct, 08:51:44Z: «Tu ahorro de emergencia sigue aquí más abajo - no / Tu ahorro de emergencia, está abajo - si»; 08:52:36Z, sobre la coma: «Sin coma da igual»)
+### 6p.6 · «Tu ahorro de emergencia está abajo.» (desde la v7.83.1, 6z.3: «está en Progreso.») — DECIDIDO (Wilmer, 21 oct, 08:51:44Z: «Tu ahorro de emergencia sigue aquí más abajo - no / Tu ahorro de emergencia, está abajo - si»; 08:52:36Z, sobre la coma: «Sin coma da igual»)
 
 El consejo del recorrido de Tu plata (`ct_mn1_b` y `ct_mn1n_b`, aprobados en 6o.7) cambia solo su última oración, en las dos claves:
 
@@ -3204,7 +3204,7 @@ Medido (26 oct): con la v7.66.1 la prueba falla por el md5; con los PNG nuevos c
 
 **Ahora:** no sale en ninguna pantalla (las cuatro pestañas, Ajustes, la bienvenida, Armá tu plan, con hojas, confirmaciones o el recorrido). Se quita entera: el botón `#moreCue`, su regla `.more-cue`, las funciones `cueSoon` y `cueCheck` (y `cueKey`, `cueAlerts`) con sus escuchas de scroll, resize, load y `ResizeObserver`, las siete llamadas a `cueSoon`, la acción `more-cue` y la clave `more_below` del diccionario, en español y en inglés a la vez (paridad).
 
-**No se quita:** el consejo del recorrido de Tu plata «Tu ahorro de emergencia está abajo.» / «Your emergency savings are further down.» (`ct_mn1_b`, `ct_mn1n_b`, 6p.6). Es otra cosa.
+**No se quita:** el consejo del recorrido de Tu plata «Tu ahorro de emergencia está abajo.» / «Your emergency savings are further down.» (`ct_mn1_b`, `ct_mn1n_b`, 6p.6). Es otra cosa. Desde la v7.83.1 (6z.3) la oración dice «está en Progreso.».
 
 **Pruebas que esperaban la píldora y ahora piden «no sale nunca»** (cada una vista fallar con la v7.66.1 y pasar con la v7.66.2):
 - `pruebas/v7662/k2-sin-masabajo.py` (nueva): ~7 s en Hoy, Deudas, Tu plata, Progreso, Ajustes, la bienvenida y el paso 1 de Armá tu plan, a 320×568 y 390×664 en español de día y a 320×568 en inglés de noche: nada a la vista dice «Más abajo» / «More below» ni es `#moreCue`; `more_below` no está en el diccionario; control: Deudas sigue con botones abajo; guarda: el consejo de Tu plata. Con la v7.66.1 falla en 16 claves (sale en Deudas, Tu plata, Progreso, la bienvenida y Armá tu plan).
@@ -4052,6 +4052,12 @@ Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Log
 
 ### 6z.2 · Prueba (la escribe otro, desde este texto)
 Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, ES y EN: en Tu plata no hay tarjeta del ahorro, ni saldo del ahorro, ni «Agregué»/«Usé», ni «Cómo va tu ahorro»; el subtítulo dice el texto nuevo; la fila «Ahorro de emergencia» de «Tu mes» lleva a Progreso con la tarjeta del ahorro a la vista (también con la forma de dos filas). En Progreso hay una sola tarjeta del ahorro, con el chanchito, el saldo, la línea de meses, la barra, «Agregué», «Usé», «Siguiente paso» y «Entradas y salidas», en ese orden; «Agregué» y «Usé» abren sus hojas, guardar cambia el saldo en la tarjeta y al cerrar la hoja se vuelve a Progreso; sin lo básico, la frase y el botón. El saldo grande del ahorro sale una sola vez en toda la app fuera de las hojas. Nada fuera de pantalla a 320. Paridad ES/EN sin `sav_how`. Falla con la v7.82.1.
+
+### 6z.3 · v7.83.1 · El consejo de Tu plata dice dónde quedó el ahorro
+**Decidido:** Wilmer, tarjeta del 31 oct 01:49:09Z, «A: 'está en Progreso'» (pregunta: «¿Qué dice el consejo de Tu plata sobre el ahorro, ahora que se fue a Progreso?»). Lo encontraron los dos revisores de la v7.83: 6z.1 decía que el recorrido no cambia, y eso valía para lo que ilumina, no para el texto.
+- En los tres consejos del primer paso de Tu plata (`ct_mn1_b`, `ct_mn1n_b`, `pp_ct_mn1_b`), la última oración «Tu ahorro de emergencia está abajo.» pasa a **«Tu ahorro de emergencia está en Progreso.»**; en inglés «Your emergency savings are further down.» pasa a **«Your emergency savings are in Progress.»** («Progress» es el nombre de la pestaña, `tab_progress`). El resto de cada consejo no cambia. Cambia lo decidido en 6p.6 (21 oct) y la nota de 6r.2 («No se quita»).
+- **Prueba (la escribe otro, desde este texto):** el primer consejo de Tu plata, con lo básico anotado, sin lo básico y con el PRO listo, en ES y EN, termina con la oración nueva y no contiene «está abajo» ni «further down»; paridad ES/EN; falla con la v7.83.
+- **Sin cambio visible:** se quitan dos comentarios viejos del CSS (index.html, el de «las dos cajitas del ahorro» de la v7.64 y la mención de «Cómo va tu ahorro» en el de la v7.82). Caché `homecoming-v7.83.1`.
 
 ## 7. Proceso
 
