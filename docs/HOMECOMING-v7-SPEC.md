@@ -4092,6 +4092,34 @@ Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, 
 ### 6z.10 · v7.83.1 · La guía de quienes prueban, corta y con letra grande
 **Decisión de Wilmer:** ponerla al día entera (tarjeta A, 31 oct 02:05:35Z); después (02:51:42Z) «instrucciones con texto grande y bastante directas… la gente usa TikTok», pensado con Fable; aprobó la versión corta tal cual (tarjeta A, 03:28:32Z). `app/guia.html` pasa a 7 tarjetas y unas 230 palabras, letra de 21 px: instalarla, empezar (o «Ver con datos de ejemplo»), «Armá tu plan», «Ya pagué» y «Anotar un pago extra», qué anotar, «Si ves PRO» («En la beta no se cobra nada, aunque la app diga "Precio en colones: por definir".») y tus datos. Arriba, la frase de U4 G1: «Tus números se quedan en tu teléfono. Solo sale lo que vos mandás.» Los nombres de botones salen literales de la app (revisor, 31 oct). **No comprobado en teléfono:** «abrila sin internet» y el texto del menú ⋮ de Chrome. Esto deja vieja la parte de U4 que hablaba de la guía larga (G2–G7).
 
+## 6aa, v7.84 (31 oct) · El pago extra que se pasa de la deuda pasa lo que sobra a otra
+**Decisión de Wilmer:** «Me gustaría que ofrezca pasar lo que sobra y si no, que lo reparta sola» (31 oct 01:54:25Z); «Quiero que sugiera a cual deuda pagarle» (04:30:44Z). Hoy, en «Anotar un pago extra», un monto mayor que el saldo de la deuda no se anota: sale `extra_over` («Anotá {balance} aquí y los otros {rest} en otra deuda») y hay que anotarlo dos veces. Textos de esta sección: mandados a Wilmer el 31 oct 04:32Z; **esperan su sí** (no se suben sin él).
+
+### 6aa.1 · Lo que cambia en la hoja (solo «Anotar un pago extra»; «Ya pagué» no cambia)
+1. **Se pasa de la deuda** = el monto es mayor que el saldo de la deuda elegida más ₡0,50 (la misma tolerancia de hoy). Hasta ahí, todo como hoy.
+2. Si se pasa y hay otra deuda a la que le puede llegar: el aviso `extra_over` se cambia por `extra_pass` «{name} debe {balance}. Te sugiero pasar los otros {rest} a {next}.», donde {next} es la sugerida (punto 3). Aparece el campo `f_extra_rest` «¿A dónde va lo que sobra?» con las otras deudas, la sugerida ya elegida; se puede cambiar. El botón dice `confirm_extra_pass` «Anotar y pasar lo que sobra». Si deja de pasarse, el campo se esconde y el botón vuelve a `confirm_extra`.
+3. **La sugerida** = la primera, en el orden de `wiOrder()` (el de ¿Y si…? y de la sugerencia de arriba, 8d.2), que no sea la elegida y tenga saldo (`liveName`). Las opciones del campo van en ese mismo orden.
+4. **Las cajitas** «Bajó la deuda» y «Horas a casa» muestran la suma de todas las partes.
+5. **Si se pasa de todo lo que se puede pagar** (el monto es mayor que la suma de los saldos de la elegida y de las que ofrece el campo, más ₡0,50): no se anota. Con una sola deuda con saldo, el aviso de hoy `extra_over_one` «{name} debe {balance}.»; con más de una, `extra_over_all` «Tus deudas suman {total}. Anotá hasta esa cantidad.»
+
+### 6aa.2 · Cómo se reparte (regla de cálculo: necesita el sí de Wilmer y la revisión de la matemática)
+- Parte 1: a la elegida, su saldo entero.
+- Parte 2: a la del campo, lo que sobra hasta su saldo.
+- Si todavía sobra: a las demás, en el orden de `wiOrder()`, cada una hasta su saldo, hasta que no quede nada.
+- Todas en céntimos (`cents`). Cada parte es un pago extra como los de hoy (`extra:true`, intereses 0, póliza 0, la misma fecha); si una parte deja menos de ₡1, la regla de 6y.2 (`cero`).
+- Las partes llevan el mismo `grp` (un id nuevo). Las horas del aviso son las de todas las partes juntas.
+
+### 6aa.3 · Lo que pasa después
+- Aviso al guardar: con una parte, `pay_toast` como hoy; con dos o más, `pay_toast_n` «Pago anotado en {n} deudas. {hours} horas a casa.».
+- «Deshacer el último pago» deshace todas las partes del mismo `grp` juntas; la pregunta dice el monto total. Cada saldo vuelve exacto (con su `cero`).
+- Un pago repartido cuenta como **un** pago extra para los logros (`extraCount`) y no gana «Dos pagos el mismo día» (`s_double`) por sí solo.
+- El historial de cada deuda muestra su parte como un pago extra, igual que hoy.
+- El respaldo y los archivos aceptan `grp` (un id, como `debt`).
+- Inglés: `extra_pass` «{name} owes {balance}. I suggest moving the other {rest} to {next}.»; `f_extra_rest` «Where does the rest go?»; `confirm_extra_pass` «Save and move the rest»; `extra_over_all` «Your debts add up to {total}. Log up to that amount.»; `pay_toast_n` «Payment saved on {n} debts. {hours} hours home.».
+
+### 6aa.4 · Prueba (la escribe otro, desde este texto)
+Con tres deudas: el monto justo al saldo (una parte, como hoy); ₡1,400 de más (dos partes, la sugerida elegida); de más que la sugerida (tres partes, en el orden del plan); otra deuda elegida en el campo; más que todo (no se anota, `extra_over_all`); una sola deuda (`extra_over_one`); «Deshacer» deja todos los saldos como estaban; el aviso con {n}; a 320 px el campo y el botón caben. Falla con la v7.83.1.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
