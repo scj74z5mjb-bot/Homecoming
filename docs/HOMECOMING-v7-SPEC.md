@@ -4063,6 +4063,10 @@ Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, 
 **Pedido de Wilmer** (31 oct 01:52:25Z, al probar la v7.83): «en tu progreso de los stickers está con dos líneas. Me gustaría que la línea abajo se quite. Obviamente tal vez dejarlo sin líneas, creo que a ese punto da igual». Se hace lo primero que pidió: la fila «Tus logros · {n} de 26 ›» de Progreso (`#stkCard.logros-row`, 6w.8) se queda con la raya de arriba (la de `.doors`) y pierde la de abajo (el `border-bottom` de su `.door`). Las otras filas `.doors` de la app no cambian.
 - **Prueba (la escribe otro):** en Progreso, a 320, 390 y 440 px, de día y de noche, la fila «Tus logros» tiene raya arriba y no abajo; otra fila `.doors` de la app (por ejemplo las de Ajustes) sigue con su raya de abajo; falla con la v7.83.
 
+### 6z.5 · v7.83.1 · Sin destello en «Tu próximo pago» al cambiar de deuda (error)
+**Lo vio Wilmer** (31 oct 01:52:25Z, al pagar una deuda entera: «da un destellito y todo en el cuadro en el que se pagó la deuda»). **Causa (medida en Chromium):** al cambiar la tarjeta de Hoy, la nueva entraba con el fundido que pone el navegador en la transición de vistas, que suma la tarjeta vieja y la nueva (`plus-lighter`); la tarjeta se aclaraba unos 0,3 s (en noche el azul de la tarjeta pasaba de 116 a 177 de 255). **Arreglo:** la tarjeta nueva ya está quieta debajo y la vieja se va encima como antes (`vtOut`); no se suman. Sin otro cambio.
+- **Prueba (la escribe otro):** al pagar una deuda entera con «Anotar un pago extra», de día y de noche, el color de fondo de «Tu próximo pago» no se aclara más de lo que se ve antes y después del cambio, en ningún cuadro de la transición; falla con la v7.83.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
