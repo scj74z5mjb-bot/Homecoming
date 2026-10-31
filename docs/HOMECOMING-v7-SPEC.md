@@ -4079,6 +4079,15 @@ Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, 
 **Decisión de Wilmer** (tarjeta, 31 oct 02:05:31Z: «B: igual, pero lleva a Progreso»). La cajita «Ahorro de emergencia» de Hoy (`fundMini`) se queda como está (rótulo, saldo y meses de lo básico). Antes abría la pantalla «Entradas y salidas»; ahora, al tocarla, se pasa a Progreso y la página baja a la tarjeta del ahorro (`fundProg`), igual que la fila del ahorro en «Tu mes» de Tu plata (6z.1). Sin texto nuevo.
 - **Prueba (la escribe otro):** en Hoy, tocar la cajita del ahorro deja la pestaña Progreso activa, ninguna hoja abierta, y la tarjeta del ahorro a la vista (su borde de arriba dentro de la pantalla) a 320, 390 y 440 px, de día y de noche; sin ahorro anotado, igual. Falla con la v7.83.
 
+### 6z.8 · v7.83.1 · Al pagar lo último del mes, Hoy no brinca ni el consejo tapa las pestañas (error)
+**Lo vio Wilmer** (31 oct 01:52:25Z y video de 02:25:53Z: «la pantalla brinca», «en la parte de abajo va a intentar salir como una pantallita»). **Medido en Chromium** (datos de ejemplo, 440 px, noche, «Ya pagué» de Popular, BAC y Carro): con el último pago, «Tu próximo pago» pasa a «Todo lo de este mes está pagado» y la tarjeta baja de 376 a 246 px. En la transición de vistas (a) la tarjeta vieja se salía de su caja y su «Ya pagué» quedaba encima de lo de abajo mientras lo de abajo subía 131 px, y (b) la tarjeta «Un consejo, ya que hay espacio», que quedaba detrás de las pestañas, se dibujaba encima de ellas (las capas de la transición van sobre todo lo que no tiene nombre). **Arreglo:** (a) la caja de la tarjeta recorta lo que se sale (`::view-transition-group(vt-focus){overflow:clip}`): la tarjeta se encoge y lo de abajo sube con ella, parejo, en 0,25 s; (b) las pestañas tienen su propio nombre en la transición (`vt-tabs`) y quedan encima. Sin texto nuevo; lo de abajo sigue subiendo porque la tarjeta es más baja (no se cambia el tamaño de la tarjeta sin decisión de Wilmer).
+- **Prueba (la escribe otro):** pagar los tres pagos del mes con «Ya pagué», a 390 y 440 px, de día y de noche, grabando cada cuadro: durante el último cambio, ningún cuadro muestra el consejo encima de la franja de las pestañas, y el botón «Ya pagué» viejo no aparece fuera del rectángulo de «Tu próximo pago». Falla con la v7.83.
+- **No comprobado en iPhone.**
+
+### 6z.9 · v7.83.1 · El aviso del pago no lo tapa el del logro (error)
+**Medido en Chromium:** al anotar un pago que gana un logro, «Pago anotado. 15 horas a casa.» duraba un cuadro (~30 ms) y lo tapaba «Logro nuevo: …». El logro sale al dibujar la pantalla, que pasa justo después del aviso del pago. **Arreglo:** si hay un aviso a la vista, el del logro espera a que se vaya, como ya hacía al cerrar una hoja (E14). Sin texto nuevo.
+- **Prueba (la escribe otro):** anotar un pago extra que gana «Primer pago extra»: el aviso del pago se ve al menos 2 s, y después sale el del logro. Falla con la v7.83.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
