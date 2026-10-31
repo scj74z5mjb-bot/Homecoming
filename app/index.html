@@ -269,7 +269,7 @@ body.touring{overflow-anchor:none}
 #payList .mp-row.done .mp-n,#payList .mp-row.done .amt{color:var(--muted)}
 #mpPay{margin-top:10px}
 #sheet #payList{clear:both;padding-top:4px}
-#sheet .cur-chips .chip{min-width:44px;justify-content:center;font-size:var(--t-lectura)}#tipCard{view-transition-name:vt-tip}
+#sheet .cur-chips .chip{min-width:44px;justify-content:center;font-size:var(--t-lectura)}#tipCard{view-transition-name:vt-tip}.tabs{view-transition-name:vt-tabs}::view-transition-group(vt-focus){overflow:clip} /* v7.83.1 · spec 6z.8 · las pestañas van encima de todo durante la animación (el consejo de abajo se dibujaba sobre ellas) y la tarjeta vieja de «Tu próximo pago» no se sale de su caja cuando la nueva es más baja */
 ::view-transition-old(root),::view-transition-new(root){animation:none}
 ::view-transition-old(vt-focus){animation:vtOut .28s ease-in both}::view-transition-new(vt-focus){animation:none} /* v7.83.1 · spec 6z.5 · sin «destello»: la tarjeta nueva entraba con el fundido del navegador, que suma la vieja y la nueva (plus-lighter) y aclaraba la tarjeta ~0.3 s al cambiar de deuda. Ahora la nueva ya está debajo y la vieja se va encima (vtOut), sin sumarse */
 ::view-transition-new(vt-tip){animation:vtIn .36s .2s ease-out both}
@@ -3420,7 +3420,7 @@ function checkAchievements(){if(onb()||wiz)return;const got=achievements().filte
   if(fresh.length){S.earned=Array.from(new Set([...(S.earned||[]),...got]));save();fresh.forEach(id=>achDrop.add(id));const hm=fresh.filter(id=>/^h\d+$/.test(id)).map(id=>+id.slice(1));if(hm.length)jarPending=t('ms_'+Math.max(...hm));achToast(t('ach_new',{name:t('ach_'+fresh[0])}));}} /* v7.82 · 6w.11: sin la tira de Progreso (que hacía caer el sticker a la vista), el aviso sale también en Progreso */
 /* spec 6l T8 E14 (decidido con lo recomendado) · «Logro nuevo» espera a que se cierre la hoja (o la confirmación): no tapa el texto de la hoja. Sale al cerrar
    (navSync lo mira en cada cierre), sin tiempo fijo; el aviso de «Pago registrado» sale como siempre */
-let achLater=[];function achToast(m){if(sheetOpen()||askOpen()){achLater.push(m);return;}toast(m);}
+let achLater=[];function achToast(m){if(sheetOpen()||askOpen()){achLater.push(m);return;}const e=$('toast');if(e&&e.classList.contains('on')){achLater.push(m);achFlush();return;} /* v7.83.1 · spec 6z.9 · con un aviso a la vista (el del pago), el del logro espera a que se vaya */toast(m);}
 function achFlush(){if(!achLater.length||sheetOpen()||askOpen())return;const L=achLater;achLater=[];L.forEach((m,i)=>setTimeout(function f(){if(sheetOpen()||askOpen()){achLater.push(m);return;}const e=$('toast');if(e&&e.classList.contains('on')){setTimeout(f,400);return;}toast(m);},350+i*2800));} /* no tapa otro aviso que esté a la vista (por ejemplo «Volvió “Faltan de anotar”» al guardar la deuda): espera a que se vaya */
 function achievementsHTML(){const list=achievements(),done=list.filter(a=>a.ok).length;
   return `<div class="ach"><h3>${t('album_door')}</h3><div class="steps-count"><span>${t('ach_count',{done,total:list.length})}</span><div class="bar"><i style="width:${Math.round(done/list.length*100)}%"></i></div></div><p class="hint" style="margin:0 0 6px">${t('ach_lead')}</p>
