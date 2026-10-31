@@ -77,6 +77,8 @@ Sobre el IVA: Hacienda cobra 13 % a servicios digitales del exterior que estén 
 
 ## 5. Recomendación
 
+**Decisión de Wil (31 oct 2026, 22:23:34Z, tarjeta «¿Pasamos a gratis anotar un gasto y ver cuánto te queda?»): «Sí, gratis; PRO lo demás».** Anotar un gasto y ver cuánto te queda pasa a gratis. El PRO queda con el presupuesto por grupo, el respaldo automático, varios teléfonos y la pareja, a US$4,99 al mes y US$29,99 al año. Falta: spec (App) y libro de decisiones (Tablero y Diseño).
+
 **No cobrés «como ellos».** «Como ellos» es cobrar cero al usuario, y eso solo funciona porque un banco paga la cuenta para ganar clientes. Homecoming no tiene ese banco. Con cero, no llegás a los US$150.
 
 **Mantené el precio: US$4,99 al mes y US$29,99 al año.** Parece ser lo que cobra Splitwise, que no tiene banco detrás. Bajarlo a US$2,99 pide 60 personas pagando al mes en lugar de 36 (todos mensuales), y nada indica que un precio más bajo traiga tanta gente más.
