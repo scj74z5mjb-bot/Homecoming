@@ -1056,7 +1056,7 @@ async def t2_01(E, o):
 @caso('t3-01', 'Tarea · el caché es homecoming-v7.84 (spec 6aa; antes v7.83.1, spec 6z.3; antes v7.83, spec 6z; v7.82.1, spec 6y; antes v7.82 y v7.81.1, spec 6x; antes v7.81, spec 6v; antes v7.80.2, v7.80.1 y v7.80)')
 async def t3_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
-    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.84'])   # regla 3; v7.70.4 (spec 6t.8; antes v7.70.3, spec 6t.6 y 6t.7)
+    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.85'])   # regla 3; v7.70.4 (spec 6t.8; antes v7.70.3, spec 6t.6 y 6t.7)
 
 
 @caso('t3-02', 'Regla 5 de CLAUDE.md · nada de expresiones regulares con lookbehind «(?<» en app/index.html (rompen Safari viejo) · control: pasa con la base')

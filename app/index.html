@@ -892,6 +892,14 @@ es:{
   ob_warn_low:"Con lo que te llega, salen {hourly} por hora de trabajo. Si está bien, tocá otra vez el mismo botón.", /* v7.66 · U6: el aviso «por hora» sale en la pregunta de horas, con «Ver mis horas» o «No sé» */
   rem_btn:"Recordármelos en el calendario",
   rem_hint:"Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago. Si cambiás tus deudas, tocalo otra vez.",
+  cal_ask_h:"Tus pagos en el calendario",
+  cal_ask:"Para que tu calendario se actualice solo, guardamos en nuestro servidor el nombre de cada deuda y el día que vence. Los montos no salen de tu teléfono. Quien tenga el enlace puede verlos. «Borrar todo» los borra.",
+  cal_ask_ok:"Agregar a mi calendario",
+  cal_desc:"Anotalo en Homecoming cuando lo hagás.",
+  cal_on_hint:"Ya están en tu calendario. Si cambiás tus deudas, se actualizan solos.",
+  cal_fail:"No se pudo conectar. Probá otra vez con internet.",
+  cal_off:"Quitar los recordatorios del servidor",
+  cal_off_done:"Listo. Quitá también el calendario «Homecoming» en Ajustes del iPhone.",
   rem_title:"Pagar {name}",
   rem_desc:"Pago del mes: {amount}. Anotalo en Homecoming cuando lo hagás.",
   rem_done:"Abrí el archivo para agregar los recordatorios a tu calendario.",
@@ -1305,6 +1313,14 @@ en:{
   ob_warn_low:"With what reaches you, that comes to {hourly} per hour of work. If it is right, tap the same button again.",
   rem_btn:"Remind me in my calendar",
   rem_hint:"One reminder per debt (2 days before and on the day) and one on payday. If you change your debts, tap it again.",
+  cal_ask_h:"Your payments in your calendar",
+  cal_ask:"So your calendar updates by itself, we keep the name of each debt and its due day on our server. Amounts never leave your phone. Anyone with the link can see them. “Erase everything” removes them.",
+  cal_ask_ok:"Add to my calendar",
+  cal_desc:"Record it in Homecoming when you do.",
+  cal_on_hint:"They're in your calendar. If you change your debts, they update by themselves.",
+  cal_fail:"Couldn't connect. Try again with internet.",
+  cal_off:"Remove the reminders from the server",
+  cal_off_done:"Done. Also remove the “Homecoming” calendar in your iPhone Settings.",
   rem_title:"Pay {name}",
   rem_desc:"This month's payment: {amount}. Record it in Homecoming when you do.",
   rem_done:"Open the file to add the reminders to your calendar.",
@@ -1710,7 +1726,7 @@ function onb(){return S.onboarded===false;}
    de antes; lo que entra pasa al de ahora (6l P), que es el que se ve. Solo la de la bienvenida (onb:true) con ese nombre exacto; en inglés el nombre no cambió */
 function restOut(k,v){return v&&typeof v==='object'&&!Array.isArray(v)&&v.onb===true&&v.name===I18N.es.ob_rest_name?{...v,name:OB_REST_OLD}:v;}
 function restIn(o){[...(o&&Array.isArray(o.debts)?o.debts:[]),o&&o.onbGone].forEach(d=>{if(d&&typeof d==='object'&&d.onb===true&&d.name===OB_REST_OLD)d.name=I18N.es.ob_rest_name;});return o;} /* cierre de la revisión de v7.55 (verificación, cosas nuevas 5) · también lo guardado de la que se fue (onbGone): si no, después de recargar volvía con el nombre del idioma de ahora y sin recargar con el suyo */
-function save(q){try{localStorage.setItem(KEY,JSON.stringify(S,restOut));}catch(e){}if(!q)syncSoon();} /* v7.37 · cada cambio se respalda 2 s después si el respaldo está encendido (6j) */
+function save(q){try{localStorage.setItem(KEY,JSON.stringify(S,restOut));}catch(e){}if(!q)syncSoon();if(CAL)calSoon();} /* v7.85 · spec 6ab.2 · el calendario suscrito se pone al día */ /* v7.37 · cada cambio se respalda 2 s después si el respaldo está encendido (6j) */
 const uid=()=>Math.random().toString(36).slice(2,9);
 
 /* ---------- derived ---------- */
@@ -2031,7 +2047,7 @@ function shMonth(){const mp=monthPayments();if(!mp.length)return;const pend=mp.f
       <div class="mp-r"><span class="amt">${money(x.paid?x.paidTotal:x.amount)}</span><small>${x.paid?'<span class="ok">✓</span>':part?t('mp_left',{amount:money(x.amount)}):t('mp_to_pay')}</small></div></div>`;};
   openSheet(`<span class="card-art">${art('calendar')}</span><h3>${t('this_month')}</h3><div id="payList">${mp.map(row).join('')}</div>
   ${sel?`<button class="btn wide apricot" id="mpPay" data-action="pay" data-id="${esc(sel.d.id)}" data-amount="${Math.round(sel.amount)}">${t('paid_btn')}</button>`:''}
-  <button class="btn soft wide" style="margin-top:14px" data-action="reminders">${t('rem_btn')}</button><p class="hint">${t('rem_hint')}</p>`,{k:'month',f:shMonth});}
+  <button class="btn soft wide" style="margin-top:14px" data-action="reminders">${t('rem_btn')}</button><p class="hint">${t(calOn()&&calIOS()?'cal_on_hint':'rem_hint')}</p>`,{k:'month',f:shMonth});}
 /* tocar una fila pendiente la elige: el borde, el lector (aria-pressed) y el «Ya pagué» de abajo pasan a esa deuda con su monto. Sin volver a dibujar la hoja */
 function mpPick(id){const x=monthPayments().find(x=>x.d.id===id&&!x.paid),pb=$('mpPay');if(!x||!pb)return;mpSel=id;
   document.querySelectorAll('#payList .mp-row').forEach(r=>{const on=r.dataset.id===id;r.classList.toggle('sel',on);const p=r.querySelector('.mp-pick');if(p&&!p.disabled)p.setAttribute('aria-pressed',String(on));});
@@ -3331,8 +3347,8 @@ function icsEsc(s){return String(s).replace(/[\u0000-\u0009\u000B-\u001F\u007F\u
 function icsFold(line){const enc=new TextEncoder();let out='',part='',bytes=0;for(const c of line){const n=enc.encode(c).length;if(bytes+n>73){out+=part+'\r\n ';part='';bytes=1;}part+=c;bytes+=n;}return out+part;}
 function daysIn(y,m){return new Date(y,m+1,0).getDate();}
 function dueThisMonth(d){const n=today();return Math.min(d.due,daysIn(n.getFullYear(),n.getMonth()));} /* spec 6l S (2) · también las filas de Deudas, «Tus cuotas» y la hoja de la deuda: en un mes de 30, la deuda del 31 dice 30 en toda la app. El dato guardado sigue en 31: el campo del formulario, el del paso 1 y Ajustes lo muestran tal cual */ /* v7.51 · R2-04 · «vence el 31» en setiembre o «vence el 30» en febrero: el día de vencimiento se acota al último día del mes de hoy, como ya hace el día de pago (spec 6e7 E); el dato guardado no cambia */
-function remindersICS(){const ds=S.debts.filter(d=>d.balance>0);if(!ds.length){toast(t('rem_none'));return '';}const mp0=monthPayments();
-  const now=new Date(),today0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Homecoming//Recordatorios//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+function remindersICS(sub){const ds=S.debts.filter(d=>d.balance>0);if(!ds.length&&!sub){toast(t('rem_none'));return '';} /* v7.85 · spec 6ab.2 · sub = el calendario por suscripción: sin deudas queda solo el día de pago */const mp0=monthPayments();
+  const now=new Date(),today0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Homecoming//Recordatorios//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH'];if(sub)L.push('X-WR-CALNAME:Homecoming','REFRESH-INTERVAL;VALUE=DURATION:PT12H','X-PUBLISHED-TTL:PT12H'); /* spec 6ab.2 punto 3 */
   ds.forEach(d=>{const day=Math.min(31,Math.max(1,Math.round(d.due)||1));let y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,Math.min(day,daysIn(y,m)));
     const C=d.type==='cuotas'&&cuoLeft(d)>0,paidM=d.type==='cuotas'&&monthDone(d,mp0),past=first<today0,cnt=C?cuoLeft(d)-(past&&!paidM?1:0):0;
     if(C&&cnt<1)return; /* spec 6l (B5) · la única cuota que falta es la de este mes y su día ya pasó: no queda ninguna que recordar */
@@ -3340,13 +3356,28 @@ function remindersICS(){const ds=S.debts.filter(d=>d.balance>0);if(!ds.length){t
     const ymd=first.getFullYear()+String(first.getMonth()+1).padStart(2,'0')+String(first.getDate()).padStart(2,'0');
     const rule=(day<=28?'FREQ=MONTHLY;BYMONTHDAY='+day:'FREQ=MONTHLY;BYMONTHDAY='+[28,29,30,31].filter(x=>x<=day).join(',')+';BYSETPOS=-1')+(C?';COUNT='+cnt:''); /* spec 6l · una compra a cuotas avisa solo las cuotas que faltan; si su día ya pasó y la de este mes no está anotada, esa ya no se puede recordar (B5) y se avisan las demás desde el mes que viene */
     const title=t('rem_title',{name:d.name});
-    L.push('BEGIN:VEVENT','UID:homecoming-'+d.id+'@homecoming.app','DTSTAMP:'+stamp,'DTSTART:'+ymd+'T090000','DURATION:PT15M','RRULE:'+rule,'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(t('rem_desc',{amount:money(d.min)})),
+    L.push('BEGIN:VEVENT','UID:homecoming-'+d.id+'@homecoming.app','DTSTAMP:'+stamp,'DTSTART:'+ymd+'T090000','DURATION:PT15M','RRULE:'+rule,'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(sub?t('cal_desc'):t('rem_desc',{amount:money(d.min)})), /* spec 6ab.2 · en el servidor nunca un monto */
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:-P2D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT');});
   {const day=Math.min(31,Math.max(1,Math.round(S.payday)||1));let y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,Math.min(day,daysIn(y,m)));if(first<today0){m++;if(m>11){m=0;y++;}first=new Date(y,m,Math.min(day,daysIn(y,m)));} /* v7.34 · el día que te pagan (6e9 B), sin montos para que no quede viejo */
     const ymd=first.getFullYear()+String(first.getMonth()+1).padStart(2,'0')+String(first.getDate()).padStart(2,'0'),rule=day<=28?'FREQ=MONTHLY;BYMONTHDAY='+day:'FREQ=MONTHLY;BYMONTHDAY='+[28,29,30,31].filter(x=>x<=day).join(',')+';BYSETPOS=-1',title=t('rem_pay_title');
     L.push('BEGIN:VEVENT','UID:homecoming-payday@homecoming.app','DTSTAMP:'+stamp,'DTSTART:'+ymd+'T080000','DURATION:PT15M','RRULE:'+rule,'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(t('rem_pay_desc')),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT');}
   L.push('END:VCALENDAR');return L.map(icsFold).join('\r\n')+'\r\n';}
-function downloadReminders(){const ics=remindersICS();if(!ics)return;if(/iP(hone|ad|od)/.test(navigator.userAgent)){try{const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},4000);toast(t('rem_done'));}catch(e){toast(t('backup_fail'));}}else downloadFile('homecoming-recordatorios.ics',ics,'text/calendar',t('rem_done'));}
+/* v7.85 · spec 6ab.2 (Wilmer, 31 oct: el 9 y «Nombre y fecha, sin montos») · en iPhone y iPad, un calendario por suscripción (webcal) en vez del archivo, que en la app instalada se abría en blanco.
+   CAL = {id, k, last, del} vive solo en este teléfono (clave aparte: no va en el respaldo ni en el archivo). last = el último calendario subido sin DTSTAMP; del = falta borrarlo del servidor */
+const CAL_KEY=KEY+'.cal',CAL_API=(window.HC_API||(/^https?:$/.test(location.protocol)?location.origin:''))+'/api/cal/';var CAL=null,calT=0,calBusy=false;try{ /* var y funciones con nombre: save() y render() pueden correr antes de esta línea */CAL=JSON.parse(localStorage.getItem(CAL_KEY)||'null');if(!CAL||typeof CAL!=='object'||!/^[0-9a-f]{32}$/.test(CAL.id)||!/^[0-9a-f]{64}$/.test(CAL.k))CAL=null;}catch(e){CAL=null;}
+function calStore(){try{CAL?localStorage.setItem(CAL_KEY,JSON.stringify(CAL)):localStorage.removeItem(CAL_KEY);}catch(e){}}
+function calIOS(){return /iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}function calOn(){return !!(CAL&&!CAL.del);}
+function calHex(n){return [...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function calSig(ics){return ics.replace(/^DTSTAMP:.*\r\n/mg,'');}
+async function calPut(c,ics){try{const r=await fetch(CAL_API+c.id,{method:'PUT',headers:{authorization:'Bearer '+c.k,'content-type':'text/calendar; charset=utf-8'},body:ics});return r.ok;}catch(e){return false;}}
+async function calSync(){if(!calOn()||calBusy)return;const ics=remindersICS(true),sig=calSig(ics);if(sig===CAL.last)return;calBusy=true;const c=CAL,ok=await calPut(c,ics);calBusy=false;if(ok&&CAL===c){c.last=sig;calStore();}}
+function calSoon(){if(!calOn())return;clearTimeout(calT);calT=setTimeout(calSync,3000);} /* spec 6ab.2 punto 4 · 3 s después del último cambio; si no hay internet, al volver a abrir */
+async function calDelete(){if(!CAL)return;CAL.del=true;calStore();clearTimeout(calT);const c=CAL;try{const r=await fetch(CAL_API+c.id,{method:'DELETE',headers:{authorization:'Bearer '+c.k}});if(r.ok||r.status===404){if(CAL===c){CAL=null;calStore();}return true;}}catch(e){}return false;} /* punto 6 · sin internet queda del:true y se intenta al abrir */
+function calOpenLink(){location.href=CAL_API.replace(/^https?:/,'webcal:')+CAL.id+'.ics';}
+async function calStart(){if(calOn()){const ics=remindersICS(true);if(await calPut(CAL,ics)){CAL.last=calSig(ics);calStore();calOpenLink();}else toast(t('cal_fail'));return;} /* tocar otra vez: sube y abre el mismo enlace */
+  const c={id:calHex(16),k:calHex(32)},ics=remindersICS(true);if(!(await calPut(c,ics))){toast(t('cal_fail'));return;}c.last=calSig(ics);CAL=c;calStore();closeSheet(true);render(true);calOpenLink();}
+function shCal(){openSheet(`<h3>${t('cal_ask_h')}</h3><p class="hint">${t('cal_ask')}</p><div class="btnrow"><button class="btn wide" data-action="cal-ok">${t('cal_ask_ok')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="sheet-back">${t('cancel')}</button></div>`,{k:'cal',f:shCal});}
+function downloadReminders(){if(calIOS()&&CAL_API.startsWith('http')){if(!S.debts.some(d=>d.balance>0)){toast(t('rem_none'));return;}if(calOn())calStart();else shCal();return;}const ics=remindersICS();if(!ics)return;if(/iP(hone|ad|od)/.test(navigator.userAgent)){try{const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},4000);toast(t('rem_done'));}catch(e){toast(t('backup_fail'));}}else downloadFile('homecoming-recordatorios.ics',ics,'text/calendar',t('rem_done'));}
 /* ---------- v7.14 · logros de colección + números que ruedan ---------- */
 const ACH=[
  {id:'plan',g:'start',done:()=>!needsPlan()},
@@ -3652,7 +3683,7 @@ function shMore(){openSheet(`<h3>${t('set_more')}</h3>
   <h3 style="margin-top:22px">${t('set_data')}</h3><p class="hint">${t(SY?'data_hint_sync':'data_hint')}</p>
   <div class="btnrow"><button class="btn soft" data-action="backup">${t('backup')}</button><button class="btn soft" data-action="csv">${t('csv')}</button></div>
   <div class="btnrow"><button class="btn soft wide" data-action="restore">${t('restore_btn')}</button></div>
-  <div class="btnrow"><button class="btn soft wide" data-action="tour">${t('tour_btn')}</button></div>
+  <div class="btnrow"><button class="btn soft wide" data-action="tour">${t('tour_btn')}</button></div>${CAL?`<div class="btnrow"><button class="btn soft wide" data-action="cal-off">${t('cal_off')}</button></div>`:''}
   <div class="btnrow set-back"><button class="btn soft wide" data-action="sheet-back">${t('ob_back')}</button></div><div class="doors"><button class="door danger" data-action="reset">${t('set_reset')}</button></div>`,{k:'more',f:shMore});}
 
 /* ---------- respaldo cifrado (spec 6j, v7.37) ----------
@@ -3830,6 +3861,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'dismiss':S.dismissed=Object.assign({},S.dismissed,{[b.dataset.k]:true});save();transition(()=>render(true));break;
     case 'wiz-open':wizOpen();break;
     case 'reminders':downloadReminders();break;
+    case 'cal-ok':calStart();break;
+    case 'cal-off':ask(t('cal_off'),t('erase'),true).then(async y=>{if(!y)return;await calDelete();toast(t('cal_off_done'));closeSheet(true);render(true);});break; /* spec 6ab.2 punto 6 */
     case 'wiz-exit':wiz=null;render();break;
     case 'wiz-back':wizBack();break;
     case 'wiz-next':wizNext();break;
@@ -3895,7 +3928,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'set-back':setBack(b.dataset.k);break; /* spec 6l T4b */
     case 'full-back':navBackOne();navSync();break; /* v7.81 · spec 6v.2 d · «‹ Atrás» de la pantalla = el atrás del teléfono (Ajustes con algo cambiado pregunta, «Lo que te llega» con los campos vuelve a las cajitas) */
     case 'sheet-back':closeSheet();break; /* spec 6l T4b · «Atrás» de «Más» y «Tu respaldo» */
-    case 'reset':ask(t(SY?'reset_confirm_sync':'reset_confirm'),t('erase')).then(y=>{if(y){const l=S.lang;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.wizPausa');localStorage.removeItem(KEY+'.wiz');}catch(e){} /* revisión tanda N · «Borrar todo» borra también el borrador de Armá tu plan (nombres y montos) */SY=null;SYK=null;syncPend=null;syncSave();clearTimeout(syncT);S=sample();S.lang=l;S.onboarded=false;debtNextCuo=false; /* cierre de v7.56 (D7) · «Borrar todo» deja la app como nueva */onbStep=0;onbWarned=false;onbWarnedH=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';onbData.hw=0;onbData.hwSup=onbData.hwOther=false; /* v7.66 · U6 (C29) · «Borrar todo» también reinicia las horas */tab='today';applyTheme();closeSheet(true);render();}});break;
+    case 'reset':ask(t(SY?'reset_confirm_sync':'reset_confirm'),t('erase')).then(y=>{if(y){const l=S.lang;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'.wizPausa');localStorage.removeItem(KEY+'.wiz');}catch(e){} /* revisión tanda N · «Borrar todo» borra también el borrador de Armá tu plan (nombres y montos) */SY=null;SYK=null;syncPend=null;syncSave();clearTimeout(syncT);if(CAL)calDelete(); /* v7.85 · spec 6ab.2 punto 6 · también el calendario del servidor */S=sample();S.lang=l;S.onboarded=false;debtNextCuo=false; /* cierre de v7.56 (D7) · «Borrar todo» deja la app como nueva */onbStep=0;onbWarned=false;onbWarnedH=false;onbData.debt=onbData.pay=onbData.sal=0;onbData.name='';onbData.hw=0;onbData.hwSup=onbData.hwOther=false; /* v7.66 · U6 (C29) · «Borrar todo» también reinicia las horas */tab='today';applyTheme();closeSheet(true);render();}});break;
     case 'confirm-yes':answer(true);break;
     case 'confirm-no':answer(false);break;
     case 'sync-on':syncPend={r:b32(rnd(20))};shSyncKey(syncPend.r);break;
@@ -3956,6 +3989,7 @@ if(!onb()&&!wiz&&!S.toured&&S.tourStep&&S.tourStep.t==='today')setTimeout(()=>{i
 /* v7.37 · pedirle al navegador que no borre los datos; respaldo al abrir, al volver a la app y al volver internet (6j) */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}
 if(SY)syncNow();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY)syncNow();});addEventListener('online',()=>{if(SY)syncNow();});
+/* v7.85 · spec 6ab.2 puntos 4 y 6 · al abrir, al volver y al tener internet: lo que quedó sin subir o sin borrar */function calResume(){if(!CAL)return;if(CAL.del)calDelete();else calSync();}calResume();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')calResume();});addEventListener('online',calResume);
 /* v7.51 · R2-03 · si el día cambió con la app abierta (volver a la app, pageshow o pasar la medianoche), Hoy se vuelve a dibujar; con una hoja, una pregunta, el recorrido o Armá tu plan abiertos espera y prueba en 30 s, para no perder lo escrito */
 let dayWait=0;function dayCheck(){if(document.visibilityState!=='visible'||!lastDay||localISO()===lastDay)return;const a=document.activeElement;if(onb()||wiz||sheetOpen()||askOpen()||tourI>=0||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&$('view').contains(a))){if(!dayWait)dayWait=setTimeout(()=>{dayWait=0;dayCheck();},30000);return;}render(true);} /* v7.51 · F3 · sin Hoy dibujado (lastDay vacío: bienvenida o Armá tu plan) no hay nada que poner al día, y la espera es una sola (antes cada vuelta a la app prendía otro reloj de 30 s). F4 · con el teclado en un campo de la pantalla (el aguinaldo en Tu plata), la fecha nueva espera a que salgás: dibujar encima borraba lo escrito */
 function dayTimer(){const n=today(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2);setTimeout(()=>{dayCheck();dayTimer();},Math.max(1000,Math.min(m-n,864e5)));}dayTimer();
