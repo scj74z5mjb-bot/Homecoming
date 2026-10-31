@@ -81,7 +81,7 @@ Sobre el IVA: Hacienda cobra 13 % a servicios digitales del exterior que estén 
 
 **Mantené el precio: US$4,99 al mes y US$29,99 al año.** Parece ser lo que cobra Splitwise, que no tiene banco detrás. Bajarlo a US$2,99 pide 60 personas pagando al mes en lugar de 36 (todos mensuales), y nada indica que un precio más bajo traiga tanta gente más.
 
-**Agregá una prueba gratis de 7 días en el plan anual** (idea de Fable). No cuesta nada. Que suba cuántos pagan es una idea común en apps, pero no tengo un dato que lo mida.
+**Agregá una prueba gratis de 7 días en el plan anual** (idea de la consulta independiente). No cuesta nada. Que suba cuántos pagan es una idea común en apps, pero no tengo un dato que lo mida.
 
 **Gratis (cambio que necesita tu sí):**
 - Todo lo de salir de la deuda, como ya dice la regla del 29 set.
@@ -93,9 +93,9 @@ Sobre el IVA: Hacienda cobra 13 % a servicios digitales del exterior que estén 
 - Respaldo automático, varios teléfonos y la pareja. Son lo único con costo de servidor cada mes.
 - Más adelante, lo que Splitwise cobra y vos no tenés: gráficos por grupo, historial largo, foto del recibo.
 
-**Otros caminos que pesé (con Fable):**
+**Otros caminos que pesé (con la consulta independiente):**
 - **Pago único** (por ejemplo US$19,99, neto ~US$17): pide unas 9 compras nuevas cada mes, para siempre, contra un costo que se repite cada mes. No.
-- **Propina** (botón «Apoyá la app»): Fable estima que la deja 0,5 % a 1 % de la gente, con US$1 a US$5; con 1.000 personas, US$10 a US$50 al mes. Es su estimado, sin fuente. Puede convivir con el PRO; no alcanza sola.
+- **Propina** (botón «Apoyá la app»): la consulta independiente estima que la deja 0,5 % a 1 % de la gente, con US$1 a US$5; con 1.000 personas, US$10 a US$50 al mes. Es su estimado, sin fuente. Puede convivir con el PRO; no alcanza sola.
 - **Precio en colones:** hasta donde sé, la App Store de Costa Rica cobra en dólares y Google Play permite colones. No lo comprobé. No cambia la meta.
 - **Google Play:** no lo revisé. Hasta donde sé, cobra 15 % en suscripciones, igual que Apple con el programa chico. No comprobado hoy.
 
@@ -110,6 +110,6 @@ Sobre el IVA: Hacienda cobra 13 % a servicios digitales del exterior que estén 
 - **Sifted, resultados 2024 de bunq** (sifted.eu/articles/bunq-profitability-us-expansion). Secundario, financiado en parte por el Financial Times. No leí el informe anual de bunq.
 - **Centro de ayuda y blog de Tricount, La Libre**: solo los leí en el resumen del buscador. Las páginas tricount.com, help.tricount.com, blog.tricount.com, bunq.com y lalibre.be están bloqueadas en la red de este entorno.
 - **Precios de bunq** (fintechcompass.net, winfuture.de y otros por el buscador). Sitios de reseñas, a veces con enlaces de afiliados; se contradicen en un precio.
-- **Consulta con Fable** (31 oct, esfuerzo high): rehízo las cuentas, corrigió 5 celdas redondeadas hacia abajo y propuso la prueba gratis, el pago único y la propina. Sus estimados de propina no tienen fuente.
+- **Consulta independiente** (31 oct, esfuerzo high): rehízo las cuentas, corrigió 5 celdas redondeadas hacia abajo y propuso la prueba gratis, el pago único y la propina. Sus estimados de propina no tienen fuente.
 - **Tope diario y anuncios de Splitwise** (getfinny.app, itvoice.in, Trustpilot por el buscador). Blogs de competidores y reseñas. Débiles; por eso digo «según reseñas».
 - **IVA 13 % en Costa Rica** (crhoy.com, observador.cr, nacion.com por el buscador). Prensa costarricense; no leí la resolución de Hacienda.
