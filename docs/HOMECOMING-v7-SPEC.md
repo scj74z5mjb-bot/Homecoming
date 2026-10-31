@@ -4121,6 +4121,14 @@ Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, 
 ### 6aa.4 · Prueba (la escribe otro, desde este texto)
 Con tres deudas: cambiar la deuda en la hoja y ver que el campo trae la sugerida de la nueva; el monto justo al saldo (una parte, como hoy); ₡1,400 de más (dos partes, la sugerida elegida); de más que la sugerida (tres partes, en el orden del plan); otra deuda elegida en el campo; más que todo (no se anota, `extra_over_all`); una sola deuda (`extra_over_one`); «Deshacer» deja todos los saldos como estaban; el aviso con {n}; a 320 px el campo y el botón caben. Falla con la v7.83.1.
 
+## 6ab, v7.84 (31 oct) · Lo que Wilmer vio en la v7.83.1
+### 6ab.1 · Una sola raya sobre «Qué podés mover» (error)
+**Lo vio Wilmer** (31 oct 07:53:26Z, captura: «Veo doble linea encima de qué podés mover»). En «Tu mes» de Tu plata, cuando no alcanza, la fila «Qué podés mover ›» tenía dos rayas seguidas: la de arriba de la caja de puertas (`.doors`) y la de arriba de la fila (`.card .door`), 12 px más abajo. Medido en Chromium a 440 px, de noche, con PRO. **Arreglo:** dentro de esa caja la fila no lleva raya ni margen arriba, como en la tarjeta de lo básico (`#bgCard`). Queda la raya de la caja. Sin texto nuevo.
+- **Prueba (la escribe otro):** con «No alcanza», entre el final de la frase del ✓ (o del total) y el texto «Qué podés mover» hay una sola raya, a 320, 390 y 440 px, de día y de noche, con y sin PRO. Falla con la v7.83.1.
+
+### 6ab.2 · «Recordármelos en el calendario» en la app instalada (error; en estudio)
+**Lo vio Wilmer** (31 oct 07:53:26Z, video: «Los recordatorios no sirven»). En la app instalada, al tocar el botón se abre una ventana de Safari en blanco unos 6 s; el Calendario no se abre. Causa probable (no comprobada en iPhone): en iPhone el botón abre el archivo .ics como enlace `blob:` en una ventana nueva, y esa ventana no puede leer un archivo que solo existe dentro de la app. Antes de cambiar la app, Wilmer prueba en su iPhone una página aparte con varias formas sin servidor (`prueba-cal/calendario.html` en beta-prueba). Si ninguna sirve, la que queda pasa el archivo por el servidor: sus datos saldrían del teléfono, y eso lo decide Wilmer.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
