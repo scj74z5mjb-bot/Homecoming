@@ -8,7 +8,10 @@
 - **Tablero** (coordinación, mapa, kanban, alcance de la beta): `claude/tablero`. Los tres se hablan por `docs/avisos.md` de cada rama.
 - Ninguno escribe en la rama del otro. Leer su memoria: `git fetch origin claude/investigacion-finerd` y `git show origin/claude/investigacion-finerd:docs/MEMORIA-CORTA.md`.
 
-## Dónde estamos (29 oct, 15:40Z)
+## Dónde estamos (31 oct, 19:55Z)
+- **beta-prueba = v7.85** (6cbda6bc = proto/v785 @ ecbaa71a; caché homecoming-v7.85). Lo siguiente sale de `proto/v785`. Traspaso: `/mnt/project-files/app/handoff-2026-10-31-app.md`. Lo de abajo (29 oct) es historia.
+
+## Dónde estábamos (29 oct, 15:40Z)
 - **beta-prueba = v7.80.1** (unión ce42b63d de `proto/v780-wip`; md5 del index d6ce1998; caché `homecoming-v7.80.1`). Trae el presupuesto del PRO por cajitas de grupos (spec 6u). Antes: v7.80 (f57a8929) y v7.70.4 (abdafe3). Wilmer no la comprobó en su iPhone.
 - **Código:** `proto/v780` = `origin/proto/v780-wip`. Lo siguiente sale de ahí. La prueba independiente es `pruebas/v780test.py` (rama `proto/v780-pruebas`).
 - **Handoff:** `docs/handoff/2026-10-29-app.md` (v7.80.1) y `docs/handoff/2026-10-29-app-progreso.md` (teclado, hoja que se cierra, «Pegar lo del banco», Progreso).
