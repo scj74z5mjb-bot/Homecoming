@@ -4146,6 +4146,74 @@ Con tres deudas: cambiar la deuda en la hoja y ver que el campo trae la sugerida
   - **Wilmer, 31 oct 17:40:42Z** «Y no puede vivir en netlify?» (sí: es Netlify Blobs, como el respaldo) y **17:41:06Z «Todo bien, no es PII y apruebo textos»: textos APROBADOS.** En inglés, «Borrar todo» va como “Erase everything” (el nombre del botón en EN).
   - Textos nuevos (ES / EN): `cal_ask_h` «Tus pagos en el calendario» / «Your payments in your calendar»; `cal_ask` «Para que tu calendario se actualice solo, guardamos en nuestro servidor el nombre de cada deuda y el día que vence. Los montos no salen de tu teléfono. Quien tenga el enlace puede verlos. «Borrar todo» los borra.» / «So your calendar updates by itself, we keep the name of each debt and its due day on our server. Amounts never leave your phone. Anyone with the link can see them. “Erase everything” removes them.»; `cal_ask_ok` «Agregar a mi calendario» / «Add to my calendar»; `cal_desc` «Anotalo en Homecoming cuando lo hagás.» / «Record it in Homecoming when you do.»; `cal_on_hint` «Ya están en tu calendario. Si cambiás tus deudas, se actualizan solos.» / «They're in your calendar. If you change your debts, they update by themselves.»; `cal_fail` «No se pudo conectar. Probá otra vez con internet.» / «Couldn't connect. Try again with internet.»; `cal_off` «Quitar los recordatorios del servidor» / «Remove the reminders from the server»; `cal_off_done` «Listo. Quitá también el calendario «Homecoming» en Ajustes del iPhone.» / «Done. Also remove the “Homecoming” calendar in your iPhone Settings.»; y, si hace falta (punto 9), `cal_alerts` «Si te pregunta, dejá apagado «Quitar alertas». Si no, no te avisa.» / «If it asks, leave "Remove Alerts" off. Otherwise it won't remind you.».
 
+## 6ad, v7.87 (borrador, 31 oct) · Anotar gastos y ver cuánto te queda pasan a gratis
+
+**Decisión de Wilmer** (tarjeta del hilo de Tricount, 31 oct, 22:23:34Z, opción A): «Sí, gratis; PRO lo demás». Pregunta de la tarjeta: «¿Pasamos a gratis anotar un gasto y ver cuánto te queda?». Informe: `docs/investigacion/2026-10-31/tricount/INFORME.md` de `claude/investigacion-finerd` (4a7e667f), sección 5. Después, a las 22:23:45Z: «Y pensemos luego en como fortalecer el pro» (va a la lista de pendientes, no a esta versión).
+
+**Estado:** borrador. No se construye hasta que Wilmer conteste las preguntas de 6ad.4 y apruebe los textos de 6ad.5. La cuenta nueva (6ad.2) pasa por Revisión en xhigh antes de construir.
+
+### 6ad.1 · Qué es gratis y qué es PRO
+- **Gratis, para todos:** anotar un gasto a mano, «Pegar lo del banco», la hoja de un gasto y quitarlo, la lista de lo anotado, y la tarjeta «Lo básico hasta tu día de pago» con un solo número y una sola barra. «Lo que te queda», «Por día», Hoy y «Tu mes» restan lo anotado (6ad.2).
+- **PRO:** repartir lo básico en 5 grupos con su monto, su color (y su emoji, 6ac), sus cajitas y sus barritas; el respaldo automático; varios teléfonos; la pareja. El respaldo, los teléfonos y la pareja siguen escondidos en la beta (`HC_RESPALDO`); no cambian aquí.
+- **La quincena** (6q, N6 a N10 y B9): la decide Wilmer (6ad.4, pregunta 1).
+- No se cobra nada en la beta. «Activar el PRO» sigue siendo un botón que lo prende y lo apaga.
+
+### 6ad.2 · La cuenta sin grupos (cambia B1d de 6u.2)
+Es la cuenta de B5 a B7 con **un solo grupo del tamaño de lo básico**. No hay fórmula nueva; cambia cuándo se aplica.
+- **Cuándo vale:** con `inc > 0` y `ess > 0`, con el PRO prendido o apagado. Sin salario o sin lo básico, como hoy en B1b: no hay tarjeta y no se resta nada.
+- **Con grupos válidos (B0) y el PRO prendido:** todo igual a 6u (B6 y B7 con los 5 grupos).
+- **En cualquier otro caso** (PRO apagado, o PRO prendido sin grupos):
+  - `M = ess`.
+  - `Sg = Σ a` de los gastos del período con `k` en uno de los 5 grupos. `O = Σ a` de los de «Otros».
+  - Número grande: `X = M − Sg`. Con `X < 0`, «−{−X}» y «te pasaste de {M}».
+  - Barra grande, azul: `Sg ÷ M`, de 0 a 100 %.
+  - `G = máx(0, Sg − M) + O`. «Lo que te queda» es `free − G`, en Tu plata, en Hoy y en «Por día», como en B7.
+  - «Tu mes» suma la fila `−{G}` con el mismo nombre de B7 («Otros», «Lo que te pasaste» u «Otros y lo que te pasaste»).
+- **Invariante:** con los 5 grupos válidos, `Σ a_i = ess` (B0), así que `X` de 6ad.2 es igual a la suma de las cajitas de 6u. Prender o apagar el PRO no cambia «Lo que te queda»; solo cambia si la tarjeta se ve por grupos.
+- **El período** es el de B4: cuenta un gasto si `L ≤ d ≤ hoy`.
+- **Caso:** lo básico ₡800,000; `free` ₡250,000; en el período, ₡520,900 en los 5 grupos y ₡0 en «Otros» → tarjeta «₡279,100 · te quedan de ₡800,000», `G` = 0 y «Lo que te queda» ₡250,000. Con una tele de ₡300,000 en «Otros»: `G` = ₡300,000 y «No alcanza por ₡50,000», igual que el caso de B7.
+
+### 6ad.3 · Lo que cambia en pantalla
+- **Tu plata, PRO apagado:** sale la tarjeta «Lo básico hasta tu día de pago» con el número, la barra azul y, debajo, «Pegar lo del banco». No trae cajitas. Al final de Tu plata: «Anotar a mano ›» y la fila del PRO.
+- **La fila del PRO apagado** deja de decir «[PRO] Anotá lo que gastás ›» y pasa a decir lo que trae el PRO (texto en 6ad.5). Prendido, sigue «Presupuesto PRO · Activo ›».
+- **La hoja del PRO** (`pp_off_1`) dice lo que trae el PRO, no «Anotá lo que gastás».
+- **Anotar a mano y la hoja de un gasto:** iguales, con los 5 grupos y «Otros» en 2 × 3. Sin el PRO, el grupo se guarda y sirve para elegir «Otros» (que baja «Lo que te queda»); los 5 grupos cuentan juntos en lo básico (decisión de quien construye, 6ad.6).
+- **La puerta de «Lo básico»** (6u.4 6) lleva a la tarjeta con o sin PRO.
+- **PRO prendido sin grupos** (B0): la tarjeta trae el número y la barra de 6ad.2, y debajo la puerta «Repartí lo básico en grupos ›». Ya no sale vacía (cambia 80-Q6).
+- **Recorrido y consejos:** el consejo de Tu plata que hoy depende del PRO (`pp_ct_mn1_b` y `ct_mn2p_b`) depende de que haya tarjeta, no del PRO.
+
+### 6ad.4 · Preguntas para Wilmer
+1. **La quincena** (las dos cajitas «Primera» y «Segunda» y su hoja): **A, gratis (recomendada)**: es «ver cuánto te queda» para quien cobra por quincena, que en Costa Rica es mucha gente. **B, se queda en el PRO.**
+2. **Versión:** recomendada, la v7.86 trae los emojis (6ac, más chica, ya tiene fotos) y la v7.87 trae esto, porque necesita Revisión en xhigh. La otra: esto primero y los emojis después.
+
+### 6ad.5 · Textos que cambian (regla 7; Wilmer los aprueba con las fotos de lo construido)
+| Clave | Hoy | Propuesto ES | Propuesto EN |
+|---|---|---|---|
+| `pf_row` (fila del PRO apagado) | Anotá lo que gastás | Presupuesto por grupo | Budget by group |
+| `pp_off_1` | Anotá lo que gastás y mirá cuánto te queda en cada grupo. | Repartí lo básico en grupos y mirá cuánto te queda en cada uno. | Split your essentials into groups and see what's left in each. |
+| `pp_off_t` | Presupuesto PRO | (igual) | (igual) |
+
+Los textos de la tarjeta, «Pegar lo del banco» y «Anotar a mano» no cambian. Si al construir sale otra frase que habla del PRO como «anotar», se agrega a esta tabla antes de construirla.
+
+### 6ad.6 · Decisiones de quien construye (Wilmer las puede cambiar)
+- Sin el PRO, la hoja de un gasto sigue pidiendo el grupo (los 5 y «Otros»). Así, si la persona prende el PRO después, lo anotado ya cae en su grupo. La otra opción, «Lo básico» u «Otros» sin grupos, pide una hoja distinta.
+- Apagar el PRO no borra los grupos ni los gastos: la tarjeta pasa a un solo número y vuelve a las cajitas al prenderlo.
+- Los gastos siguen en `S.pro.g` (no cambia dónde se guardan) y siguen fuera del respaldo cifrado y del CSV (6q.1).
+
+### 6ad.7 · Qué cambia para quien ya usa la app (beta-prueba)
+- **Con el PRO prendido y grupos** (Wilmer): nada cambia en la cuenta. Cambia el texto de la hoja del PRO.
+- **Con el PRO prendido sin grupos:** la tarjeta ya no sale vacía y lo que pegaste empieza a restar. Ese día «Lo que te queda» puede bajar.
+- **Con el PRO apagado:** aparecen la tarjeta, «Pegar lo del banco» y «Anotar a mano». Si alguien anotó gastos con el PRO y después lo apagó, esos gastos vuelven a contar en el período: «Lo que te queda» puede bajar ese día.
+
+### 6ad.8 · Cómo se prueba (la prueba la escribe otro agente desde este texto, sin ver el código)
+- Con el PRO apagado: anotar a mano y pegar bajan la tarjeta y, con «Otros» o pasándose, «Lo que te queda», «Por día», Hoy y «Tu mes», con los números de 6ad.2.
+- El invariante de 6ad.2: con los mismos gastos, «Lo que te queda» es igual con el PRO prendido (con grupos) y apagado. Con entradas al azar.
+- PRO prendido sin grupos: la tarjeta de 6ad.2 con la puerta «Repartí…».
+- Sin salario o sin lo básico: no hay tarjeta y nada resta.
+- Los casos de 6ad.7.
+- Galería de estados a 440, de día y de noche (salvaguarda 4): PRO prendido y apagado, con y sin grupos, «No alcanza», sin datos.
+- La prueba tiene que fallar con la v7.85 (o con la v7.86).
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
