@@ -577,3 +577,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 ## 31 oct 2026, 4:23 p. m. CR (22:23Z) · Qué es gratis y qué es PRO, después del informe de Tricount (hilo «Decidir qué cobrar viendo a Tricount»)
 - 22:23:34Z, tarjeta «¿Pasamos a gratis anotar un gasto y ver cuánto te queda?»: eligió A, «Sí, gratis; PRO lo demás». Anotar un gasto y ver cuánto te queda pasa a gratis. El PRO se queda con el presupuesto por grupo, el respaldo automático, varios teléfonos y la pareja, a US$4,99 al mes o US$29,99 al año. Cambia lo aprobado en el spec de la v7.70 y la regla del 29 set. Anotado en el informe con 4a7e667f (`docs/investigacion/2026-10-31/tricount/INFORME.md`). En PENDIENTES: P077 (hecha), P079 (App construye).
 - 22:23:45Z: «Y pensemos luego en como fortalecer el pro». En PENDIENTES, P078 (Diseño, después).
+- 23:48:53Z, tarjeta de P079 (un gasto sin grupo): «Va a 'Otros', como hoy» (A). Con el PRO apagado, «Otros» baja «Lo que te queda» de una vez.
+- 23:48:58Z, tarjeta de P079 (la quincena: las cajitas «Primera» y «Segunda», su hoja y la pregunta de la hoja del salario): «Gratis» (A).
+- Las dos están en el spec 6ad.4 (borrador, v7.87) en proto/v786 @ a94813a5, comprobado en git. La revisión de la matemática está pedida.
