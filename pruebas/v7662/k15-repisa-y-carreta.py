@@ -13,7 +13,7 @@ con el de la carreta (hourglass de la v7.66.2, 298cb8a, día y noche), escritos 
 Falla si la repisa sale fuera de #moneyCard o si la carreta sale en cualquier lado, o si una pantalla no se pudo abrir.
 6r.10 (v7.66.4; Wilmer, tarjeta de Diseño 27 oct 01:15:21Z «3 Matas»): falla también si las matas (clave deudas, md5 de herramientas/tarjetas_v7664.py)
 salen fuera de #totalCard (Deudas, «Debés en total»), por la misma regla de las 00:35:59Z; control: las matas sí se ven en #totalCard.
-Controles (que no pase vacía): cuántas pantallas e imágenes revisó (50 pantallas o más y 120 imágenes o más por tema; con b6c6342 fueron 59 y 170); la
+Controles (que no pase vacía): cuántas pantallas e imágenes revisó (50 pantallas o más y 100 imágenes o más por tema; con b6c6342 fueron 59 y 170; desde la v7.83, 6z.1, 59 y 118); la
 bienvenida paso 4 tiene imagen; la repisa sí se ve dentro de
 #moneyCard (así la medida reconoce la repisa); las hojas se abrieron (#sheet abierto) y Armá tu plan llegó a cada paso.
 Con la v7.66.2 (298cb8a) falla: la repisa en «Por día», «Qué podés mover» y lo básico, la carreta en Deudas y en la bienvenida. Con b6c6342
@@ -127,7 +127,7 @@ async def caso(nueva):
         conocidas = {'hoja:shSettings()', 'hoja:shCuotas()'}   # shSettings es una página; el ejemplo no trae compras a cuotas
         R[f'ok_{hora}_solo_no_abren_las_conocidas'] = set(sin_hoja) <= conocidas
         R[f'ok_control_{hora}_50_pantallas_o_mas'] = pantallas >= 50
-        R[f'ok_control_{hora}_120_imagenes_o_mas'] = imagenes >= 120
+        R[f'ok_control_{hora}_100_imagenes_o_mas'] = imagenes >= 100   # v7.83 · spec 6z.1: la tarjeta del ahorro (con el chanchito) se fue de Tu plata y las vistas sobre Tu plata traen una imagen menos (v7.82.1: 154 de día; v7.83: 118)
         R[f'ok_control_{hora}_bienvenida_paso4_con_imagen'] = paso4 > 0
         R[f'ok_control_{hora}_la_repisa_se_ve_en_tu_plata'] = repisa_en_tarjeta > 0
         R[f'ok_{hora}_todas_las_pantallas_se_abrieron'] = not no_abrio
