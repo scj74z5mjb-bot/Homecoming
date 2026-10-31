@@ -11,6 +11,8 @@ Casos: servidor (punto 7, directo con urllib contra local.mjs), iphone (puntos 2
 sin cambios no sube, sin internet sube al volver, cal_on_hint, tocar otra vez), mismo_calendario (punto 3: igual al archivo de Android salvo
 DESCRIPTION y la cabecera), ipad (MacIntel + toque, y un iPad con «iPad» en el agente), sin_servidor (punto 2: cal_fail y nada guardado),
 respaldo (punto 5), quitar (punto 6: fila de Ajustes con confirmación y cal_off_done), borrar_todo (punto 6, con y sin internet),
+en_camino (punto 6, H2: «Borrar todo» y «Quitar…» esperan la subida retenida con page.route y no la reviven), cambio_en_subida (H4),
+quitar_sin_internet (H3: cal_fail, no «Listo»; se borra al volver),
 android_compu (punto 1: archivo como antes), textos (ES/EN con los textos del spec) e ingles (la hoja y el calendario en inglés).
 
 Supuestos (lo que el spec no fija):
@@ -22,6 +24,9 @@ Supuestos (lo que el spec no fija):
 - «Sin internet» = las peticiones a /api/cal/ se cortan con page.route (el servidor sigue vivo para poder leerlo).
 - Los avisos de red del navegador («Failed to load resource») en los tramos sin internet no cuentan como errores de la app; se listan aparte.
 - Comillas rectas o tipográficas (" “ ” y ' ’) se consideran iguales al comparar los textos en inglés; la igualdad exacta se informa aparte.
+Contra 32fab6c2 (la v7.85 antes de los arreglos del revisor) fallan, cada uno con su error: ok_s_sin_nuevo_no_crea, ok_s_rezagado_no_revive,
+ok_s_cr_lf_sueltos_400, ok_s_parametros_400, ok_s_action_solo_display, ok_s_sin_vevent_400, ok_s_64kb_en_bytes, ok_i_primer_put_nuevo,
+ok_e_borrar/quitar_espera_la_subida y _no_revive, ok_c_cambio_durante_subida_llega y ok_qi_avisa_cal_fail.
 Que puede fallar: con la copia sin esta función (v7.84) falla el servidor (404 en todo), la hoja, iPad, «sin servidor», Ajustes, «Borrar todo» y
 los textos; Android y computadora pasan (no cambian). Con tres mutaciones de la v7.85 fuera del repo: el monto en DESCRIPTION tumba
 ok_i_sin_montos y ok_i_desc_cal_desc; subir sin esperar 3 s tumba ok_i_espera_3s_del_ultimo; el servidor sin lista de propiedades tumba
@@ -29,7 +34,7 @@ ok_s_prop_fuera_400_no_guarda. PUERTO=n cambia el puerto (usa n y n+1).
 No comprobado aquí (no hay WebKit ni iPhone): que el iPhone pregunte si te suscribís, «Quitar alertas», cada cuánto vuelve a leer el calendario,
 ni qué hace el sistema con webcal://. Chromium solo deja ver que la app intenta ir al enlace (evento request con esquema webcal).
 """
-import asyncio, json, os, re, secrets, subprocess, sys, traceback, urllib.request, urllib.error
+import asyncio, json, os, re, secrets, subprocess, sys, time, traceback, urllib.request, urllib.error
 from playwright.async_api import async_playwright
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -51,13 +56,13 @@ HEX64 = re.compile(r'^[0-9a-f]{64}$')
 TX = {
     'cal_ask_h': ('Tus pagos en el calendario', 'Your payments in your calendar'),
     'cal_ask': ('Para que tu calendario se actualice solo, guardamos en nuestro servidor el nombre de cada deuda y el día que vence. Los montos no salen de tu teléfono. Quien tenga el enlace puede verlos. «Borrar todo» los borra.',
-                'So your calendar updates by itself, we keep the name of each debt and its due day on our server. Amounts never leave your phone. Anyone with the link can see them. "Delete everything" removes them.'),
+                'So your calendar updates by itself, we keep the name of each debt and its due day on our server. Amounts never leave your phone. Anyone with the link can see them. “Erase everything” removes them.'),
     'cal_ask_ok': ('Agregar a mi calendario', 'Add to my calendar'),
     'cal_desc': ('Anotalo en Homecoming cuando lo hagás.', 'Record it in Homecoming when you do.'),
     'cal_on_hint': ('Ya están en tu calendario. Si cambiás tus deudas, se actualizan solos.', "They're in your calendar. If you change your debts, they update by themselves."),
     'cal_fail': ('No se pudo conectar. Probá otra vez con internet.', "Couldn't connect. Try again with internet."),
     'cal_off': ('Quitar los recordatorios del servidor', 'Remove the reminders from the server'),
-    'cal_off_done': ('Listo. Quitá también el calendario «Homecoming» en Ajustes del iPhone.', 'Done. Also remove the "Homecoming" calendar in your iPhone Settings.'),
+    'cal_off_done': ('Listo. Quitá también el calendario «Homecoming» en Ajustes del iPhone.', 'Done. Also remove the “Homecoming” calendar in your iPhone Settings.'),
 }
 TX_OPC = {'cal_alerts': ('Si te pregunta, dejá apagado «Quitar alertas». Si no, no te avisa.', 'If it asks, leave "Remove Alerts" off. Otherwise it won\'t remind you.')}
 REM_HINT_ES = 'Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago.'   # el texto de antes (rem_hint), su comienzo
@@ -108,12 +113,16 @@ def lineas(ics):
 
 
 def prop(linea):
-    return re.split(r'[;:]', linea, 1)[0]
+    return re.split(r'[;:]', linea, maxsplit=1)[0]
 
 
-def ics_ok(n=1, extra=''):
+def idde(url):
+    return url.split('/api/cal/')[1].split('?')[0]
+
+
+def ics_ok(n=1, extra='', nombre='algo', accion='DISPLAY'):
     ev = ''.join(f'BEGIN:VEVENT\r\nUID:x{i}@t\r\nDTSTAMP:20261002T160000Z\r\nDTSTART:20261005T090000\r\nDURATION:PT15M\r\nRRULE:FREQ=MONTHLY;BYMONTHDAY=5\r\n'
-                 f'SUMMARY:Pagar algo {i}\r\nDESCRIPTION:texto\r\n{extra}BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Pagar\r\nTRIGGER:-P2D\r\nEND:VALARM\r\nEND:VEVENT\r\n'
+                 f'SUMMARY:Pagar {nombre} {i}\r\nDESCRIPTION:texto\r\n{extra}BEGIN:VALARM\r\nACTION:{accion}\r\nDESCRIPTION:Pagar\r\nTRIGGER:-P2D\r\nEND:VALARM\r\nEND:VEVENT\r\n'
                  for i in range(n))
     return ('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//prueba//ES\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:Homecoming\r\n'
             'REFRESH-INTERVAL;VALUE=DURATION:PT12H\r\nX-PUBLISHED-TTL:PT12H\r\n' + ev + 'END:VCALENDAR\r\n')
@@ -123,10 +132,15 @@ def ics_ok(n=1, extra=''):
 def caso_servidor(R):
     i1, k1, k2 = secrets.token_hex(16), secrets.token_hex(32), secrets.token_hex(32)
     body = ics_ok(2)
-    s, _, _ = http('PUT', f'/api/cal/{i1}', body)
+    nuevo = lambda i: f'/api/cal/{i}?nuevo=1'
+    s, _, _ = http('PUT', nuevo(i1), body)
     R['s_put_sin_llave'] = s
     R['ok_s_put_sin_llave_no'] = s in (400, 401, 403) and http('GET', f'/api/cal/{i1}.ics')[0] == 404
+    # sin ?nuevo=1 no crea (una subida rezagada después de borrar no lo revive)
     s, _, _ = http('PUT', f'/api/cal/{i1}', body, k1)
+    R['s_put_sin_nuevo'] = s
+    R['ok_s_sin_nuevo_no_crea'] = s == 404 and http('GET', f'/api/cal/{i1}.ics')[0] == 404
+    s, _, _ = http('PUT', nuevo(i1), body, k1)
     R['s_put_crea'] = s
     R['ok_s_put_crea'] = 200 <= s < 300
     s, h, txt = http('GET', f'/api/cal/{i1}.ics')
@@ -137,38 +151,60 @@ def caso_servidor(R):
     s, _, _ = http('PUT', f'/api/cal/{i1}', ics_ok(1), k2)
     R['s_put_otra_llave'] = s
     R['ok_s_otra_llave_401'] = s == 401 and http('GET', f'/api/cal/{i1}.ics')[2] == body
+    s, _, _ = http('PUT', nuevo(i1), ics_ok(1), k2)
+    R['s_put_nuevo_otra_llave'] = s
+    R['ok_s_nuevo_no_pisa_otra_llave'] = s in (401, 403, 409) and http('GET', f'/api/cal/{i1}.ics')[2] == body
     s, _, _ = http('PUT', f'/api/cal/{i1}', ics_ok(3), k1)
     R['ok_s_misma_llave_actualiza'] = 200 <= s < 300 and http('GET', f'/api/cal/{i1}.ics')[2] == ics_ok(3)
-    # propiedades fuera de la lista: 400 y no guarda (ni en un id que ya existe ni en uno nuevo)
-    malas = {'LOCATION': 'LOCATION:Casa\r\n', 'ATTACH': 'ATTACH:https://x.example/a\r\n', 'X-OTRA': 'X-EVIL:1\r\n', 'ORGANIZER': 'ORGANIZER:mailto:a@b.c\r\n'}
-    R['s_props_malas'] = {}
-    okp = True
-    for n, ln in malas.items():
+    guardado = ics_ok(3)
+
+    def rechaza(nombre, cuerpo):
+        """400 en el id que ya existe (no cambia) y en uno nuevo con ?nuevo=1 (no se crea)."""
         i2 = secrets.token_hex(16)
-        s1, _, _ = http('PUT', f'/api/cal/{i1}', ics_ok(1, ln), k1)
-        s2, _, _ = http('PUT', f'/api/cal/{i2}', ics_ok(1, ln), k1)
-        R['s_props_malas'][n] = [s1, s2]
-        okp = okp and s1 == 400 and s2 == 400 and http('GET', f'/api/cal/{i2}.ics')[0] == 404 and http('GET', f'/api/cal/{i1}.ics')[2] == ics_ok(3)
-    R['ok_s_prop_fuera_400_no_guarda'] = okp
+        http('PUT', f'/api/cal/{i1}', guardado, k1)   # si un caso anterior lo cambió (servidor sin el arreglo), que no arrastre a este
+        s1 = http('PUT', f'/api/cal/{i1}', cuerpo, k1)[0]
+        s2 = http('PUT', nuevo(i2), cuerpo, k1)[0]
+        R.setdefault('s_rechazos', {})[nombre] = [s1, s2]
+        return s1 == 400 and s2 == 400 and http('GET', f'/api/cal/{i2}.ics')[0] == 404 and http('GET', f'/api/cal/{i1}.ics')[2] == guardado
+    # propiedades fuera de la lista
+    R['ok_s_prop_fuera_400_no_guarda'] = all([rechaza(n, ics_ok(1, ln)) for n, ln in
+        {'LOCATION': 'LOCATION:Casa\r\n', 'ATTACH': 'ATTACH:https://x.example/a\r\n', 'X-EVIL': 'X-EVIL:1\r\n', 'ORGANIZER': 'ORGANIZER:mailto:a@b.c\r\n'}.items()])
+    # CR o LF sueltos dentro de una línea
+    R['ok_s_cr_lf_sueltos_400'] = all([rechaza('CR suelto', ics_ok(1, 'SUMMARY:a\rLOCATION:x\r\n')), rechaza('LF suelto', ics_ok(1, 'SUMMARY:a\nLOCATION:x\r\n')),
+                                       rechaza('CR suelto sin propiedad', ics_ok(1, nombre='a\rb')), rechaza('LF suelto sin propiedad', ics_ok(1, nombre='a\nb'))])
+    # parámetros: solo REFRESH-INTERVAL;VALUE=DURATION (que ics_ok ya trae y se acepta)
+    base = ics_ok(1)
+    R['ok_s_parametros_400'] = all([
+        rechaza('DTSTART;TZID', base.replace('DTSTART:20261005T090000', 'DTSTART;TZID=America/Costa_Rica:20261005T090000')),
+        rechaza('SUMMARY;LANGUAGE', base.replace('SUMMARY:Pagar', 'SUMMARY;LANGUAGE=es:Pagar')),
+        rechaza('SUMMARY;ALTREP', base.replace('SUMMARY:Pagar', 'SUMMARY;ALTREP="https://x.example":Pagar')),
+        rechaza('REFRESH-INTERVAL;VALUE=TEXT', base.replace('REFRESH-INTERVAL;VALUE=DURATION:', 'REFRESH-INTERVAL;VALUE=TEXT:')),
+        rechaza('REFRESH-INTERVAL;VALUE=DURATION;X=1', base.replace('REFRESH-INTERVAL;VALUE=DURATION:', 'REFRESH-INTERVAL;VALUE=DURATION;X=1:')),
+        rechaza('TRIGGER;RELATED', base.replace('TRIGGER:-P2D', 'TRIGGER;RELATED=END:-P2D'))])
+    # ACTION:DISPLAY como única acción
+    R['ok_s_action_solo_display'] = all([rechaza('ACTION:AUDIO', ics_ok(1, accion='AUDIO')), rechaza('ACTION:EMAIL', ics_ok(1, accion='EMAIL')),
+                                         rechaza('ACTION:PROCEDURE', ics_ok(1, accion='PROCEDURE'))])
+    # al menos un VEVENT
+    R['ok_s_sin_vevent_400'] = rechaza('sin VEVENT', ics_ok(0))
     # tiene que empezar en BEGIN:VCALENDAR y terminar en END:VCALENDAR
-    i3 = secrets.token_hex(16)
-    a = http('PUT', f'/api/cal/{i3}', 'hola\r\n' + ics_ok(1), k1)[0]
-    b = http('PUT', f'/api/cal/{i3}', ics_ok(1)[:-len('END:VCALENDAR\r\n')], k1)[0]
-    R['s_bordes'] = [a, b]
-    R['ok_s_bordes_400'] = a == 400 and b == 400 and http('GET', f'/api/cal/{i3}.ics')[0] == 404
-    # tamaño: un calendario válido de ~60 KB entra; uno de ~70 KB no
-    i4, i5 = secrets.token_hex(16), secrets.token_hex(16)
+    R['ok_s_bordes_400'] = all([rechaza('no empieza', 'hola\r\n' + ics_ok(1)), rechaza('no termina', ics_ok(1)[:-len('END:VCALENDAR\r\n')])])
+    # tamaño en bytes: ~61 KB entra; ~69 KB no; y uno con ñ que en letras es menos de 64 K pero en bytes es más, tampoco
+    i4 = secrets.token_hex(16)
     chico, grande = ics_ok(240), ics_ok(270)
-    R['s_tamanos'] = [len(chico.encode()), len(grande.encode())]
-    assert len(chico.encode()) < 64 * 1024 < len(grande.encode()), R['s_tamanos']
-    sc, sg = http('PUT', f'/api/cal/{i4}', chico, k1)[0], http('PUT', f'/api/cal/{i5}', grande, k1)[0]
-    R['s_tamanos_estado'] = [sc, sg]
-    R['ok_s_64kb'] = 200 <= sc < 300 and sg == 400 and http('GET', f'/api/cal/{i5}.ics')[0] == 404
+    mb_si, mb_no = ics_ok(215, nombre='ñ' * 20), ics_ok(232, nombre='ñ' * 20)
+    R['s_tamanos'] = {'chico': len(chico.encode()), 'grande': len(grande.encode()), 'ñ_si_bytes': len(mb_si.encode()),
+                      'ñ_no_letras': len(mb_no), 'ñ_no_bytes': len(mb_no.encode())}
+    assert len(chico.encode()) < 65536 < len(grande.encode()) and len(mb_si.encode()) < 65536 and len(mb_no) < 65536 < len(mb_no.encode()), R['s_tamanos']
+    sc = http('PUT', nuevo(i4), chico, k1)[0]
+    R['ok_s_64kb'] = 200 <= sc < 300 and rechaza('grande', grande)
+    sm = http('PUT', nuevo(secrets.token_hex(16)), mb_si, k1)[0]
+    R['s_tamanos_estado'] = [sc, sm]
+    R['ok_s_64kb_en_bytes'] = 200 <= sm < 300 and rechaza('ñ: 64 K en letras, más en bytes', mb_no)
     # id que no es 32 hex: 404
     malos = ['abc', 'z' * 32, secrets.token_hex(16)[:31], secrets.token_hex(17), '../' + secrets.token_hex(16)]
-    R['s_id_malo'] = [http('GET', f'/api/cal/{m}.ics')[0] for m in malos] + [http('PUT', f'/api/cal/{m}', ics_ok(1), k1)[0] for m in malos[:4]]
+    R['s_id_malo'] = [http('GET', f'/api/cal/{m}.ics')[0] for m in malos] + [http('PUT', nuevo(m), ics_ok(1), k1)[0] for m in malos[:4]]
     R['ok_s_id_malo_404'] = all(x == 404 for x in R['s_id_malo'])
-    # DELETE: otra llave 401; con la llave 204 y después 404
+    # DELETE: otra llave 401; con la llave 204 y después 404; y una subida rezagada sin ?nuevo=1 no lo revive
     d1 = http('DELETE', f'/api/cal/{i1}', None, k2)[0]
     d0 = http('DELETE', f'/api/cal/{i1}')[0]
     R['s_delete_otra_o_sin'] = [d1, d0]
@@ -176,6 +212,9 @@ def caso_servidor(R):
     d2 = http('DELETE', f'/api/cal/{i1}', None, k1)[0]
     R['s_delete'] = d2
     R['ok_s_delete_204_y_404'] = d2 == 204 and http('GET', f'/api/cal/{i1}.ics')[0] == 404
+    s = http('PUT', f'/api/cal/{i1}', ics_ok(3), k1)[0]
+    R['s_put_rezagado'] = s
+    R['ok_s_rezagado_no_revive'] = s == 404 and http('GET', f'/api/cal/{i1}.ics')[0] == 404
 
 
 # ---------------------------------------------------------------- la app
@@ -188,6 +227,10 @@ class Tel:
         s.offline = False
         s.errs = []
         s.red = []        # avisos de red en tramos sin internet
+        s.retraso = 0     # segundos que se retiene la próxima subida (PUT); se usa una vez
+        s.retenido = None  # url de la subida retenida mientras espera
+        s.llega = []      # (método, url, momento en que la app la pidió)
+        s.fin = []        # (método, url, momento en que la app recibió la respuesta de la subida retenida)
 
     async def abrir(s, b, ua=None, init=(), api=API, lang='es', W=390, H=844):
         o = dict(viewport={'width': W, 'height': H}, locale='es-CR', timezone_id='America/Costa_Rica', service_workers='block',
@@ -208,6 +251,15 @@ class Tel:
                 return await route.abort('internetdisconnected')
             h = await r.all_headers()
             s.cal.append((r.method, r.url, h.get('authorization'), r.post_data))
+            s.llega.append((r.method, r.url, time.monotonic()))
+            if r.method == 'PUT' and s.retraso:
+                d, s.retraso, s.retenido = s.retraso, 0, r.url
+                await asyncio.sleep(d)
+                resp = await route.fetch()          # llega al servidor ahora; la app recibe la respuesta en fulfill
+                await route.fulfill(response=resp)
+                s.fin.append((r.method, r.url, time.monotonic()))
+                s.retenido = None
+                return
             await route.continue_()
         await s.ctx.route(re.compile(r'.*/api/cal/.*'), ruta)
         s.ctx.on('request', lambda r: s.webcal.append(r.url) if r.url.lower().startswith('webcal:') else None)
@@ -282,7 +334,7 @@ class Tel:
             await s.pg.wait_for_timeout(200)
         await s.pg.wait_for_timeout(500)
         p = s.puts()[n0]
-        cid = p[1].split('/api/cal/')[1].split('?')[0]
+        cid = idde(p[1])
         return cid, (p[2] or '')[7:] if (p[2] or '').startswith('Bearer ') else p[2]
 
     async def cerrar(s):
@@ -346,6 +398,8 @@ async def caso_iphone(b, R):
     cid, llave = await T.suscribir()
     R['i_id'] = cid; R['i_llave_len'] = len(llave or '')
     R['ok_i_id_32hex'] = bool(HEX32.match(cid))
+    R['i_primer_put'] = T.puts()[0][1].split('/api/cal/')[1]
+    R['ok_i_primer_put_nuevo'] = R['i_primer_put'] == cid + '?nuevo=1'
     R['ok_i_llave_64hex'] = bool(HEX64.match(llave or ''))
     st, h, ics = http('GET', f'/api/cal/{cid}.ics')
     R['ok_i_en_servidor'] = st == 200 and ics == T.puts()[0][3]
@@ -401,7 +455,8 @@ async def caso_iphone(b, R):
     await pg.wait_for_timeout(2500)
     nuevos = T.puts()[n0:]
     R['i_puts_despues'] = len(nuevos)
-    R['ok_i_sube_una_vez_al_cambiar'] = len(nuevos) == 1 and nuevos[0][1].endswith('/api/cal/' + cid) and 'SUMMARY:Pagar Tarjeta Dos' in lineas(http('GET', f'/api/cal/{cid}.ics')[2])
+    R['ok_i_sube_una_vez_al_cambiar'] = len(nuevos) == 1 and idde(nuevos[0][1]) == cid and 'SUMMARY:Pagar Tarjeta Dos' in lineas(http('GET', f'/api/cal/{cid}.ics')[2])
+    R['ok_i_actualizaciones_sin_nuevo'] = len(T.puts()) > 1 and all('nuevo' not in p[1] for p in T.puts()[1:])
     R['ok_i_misma_llave'] = all((p[2] or '') == 'Bearer ' + (llave or '') for p in T.puts())
     # sin cambios: no sube (aunque pase el tiempo y DTSTAMP sea otro)
     n1 = len(T.puts())
@@ -433,7 +488,7 @@ async def caso_iphone(b, R):
     if hoja2:   # si igual sale la hoja, se sigue para ver el id
         await (await T.boton(TX['cal_ask_ok'][0])).click()
     await pg.wait_for_timeout(1500)
-    ids = {p[1].split('/api/cal/')[1] for p in T.puts()}
+    ids = {idde(p[1]) for p in T.puts()}
     R['i_otra_vez'] = {'hoja': hoja2, 'puts': len(T.puts()) - n3, 'ids': len(ids), 'webcal': T.webcal[w0:]}
     R['ok_i_otra_vez_sin_hoja'] = not hoja2
     R['ok_i_otra_vez_mismo_id'] = ids == {cid} and len(T.puts()) - n3 >= 1
@@ -491,7 +546,7 @@ async def caso_ipad(b, R):
             await (await T.boton(TX['cal_ask_ok'][0])).click()
             await T.pg.wait_for_timeout(1500)
             p = T.puts()
-            cid = p[0][1].split('/api/cal/')[1] if p else ''
+            cid = idde(p[0][1]) if p else ''
             R[f'ok_{nombre}_sube_y_abre'] = bool(p) and f'webcal://localhost:{PORT}/api/cal/{cid}.ics' in T.webcal
         R[f'errores_{nombre}'] = T.errs
         await T.cerrar()
@@ -545,7 +600,7 @@ async def caso_quitar(b, R):
     await T.pg.click('#confirmYes'); await T.pg.wait_for_timeout(1500)
     R['q_toast'] = await T.toast()
     R['ok_q_cal_off_done'] = TX['cal_off_done'][0] in R['q_toast']
-    R['ok_q_borrado_servidor'] = http('GET', f'/api/cal/{cid}.ics')[0] == 404 and any(d[1].endswith('/api/cal/' + cid) and d[2] == 'Bearer ' + llave for d in T.dels())
+    R['ok_q_borrado_servidor'] = http('GET', f'/api/cal/{cid}.ics')[0] == 404 and any(idde(d[1]) == cid and d[2] == 'Bearer ' + llave for d in T.dels())
     ls = await T.ls()
     R['ok_q_sin_clave_local'] = not any(cid in v or llave in v for v in ls.values())
     a, m = await T.texto_ajustes()
@@ -555,6 +610,89 @@ async def caso_quitar(b, R):
     # los datos de la persona no se tocan
     R['ok_q_datos_quedan'] = await T.pg.evaluate("S.debts.length===3&&S.payments.length>0")
     R['errores_quitar'] = T.errs
+    await T.cerrar()
+
+
+async def quitar(T, confirmar=True):
+    await T.pg.evaluate("closeSheet(true);shSettings()"); await T.pg.wait_for_timeout(350)
+    fila = await T.boton(TX['cal_off'][0])
+    if not await fila.count():
+        await T.pg.evaluate("closeSheet(true);shSettings();shMore()"); await T.pg.wait_for_timeout(350)
+        fila = await T.boton(TX['cal_off'][0])
+    if not await fila.count():
+        fila = T.pg.locator('#sheet').get_by_text(TX['cal_off'][0], exact=True)
+    await fila.first.click(); await T.pg.wait_for_timeout(500)
+    if confirmar:
+        await T.pg.click('#confirmYes'); await T.pg.wait_for_timeout(1500)
+
+
+async def retener_subida(T, nombre, segundos):
+    """Cambia el nombre de la primera deuda y retiene la subida que sale 3 s después; vuelve cuando ya está en camino."""
+    T.retraso = segundos
+    await T.pg.evaluate("n=>{S.debts.find(d=>d.id==='d1').name=n;save()}", nombre)
+    for _ in range(40):
+        if T.retenido:
+            return True
+        await T.pg.wait_for_timeout(200)
+    return False
+
+
+async def caso_en_camino(b, R):
+    """Spec 6ab.2 punto 6 (H2): «Borrar todo» y «Quitar…» esperan la subida que esté en camino; una subida rezagada no revive el calendario."""
+    for nombre in ('borrar', 'quitar'):
+        T = Tel(); await T.abrir(b, UA['iphone'])
+        cid, llave = await T.suscribir()
+        R[f'ok_e_{nombre}_subida_retenida'] = await retener_subida(T, 'Tarjeta Lenta', 5)
+        url_put = T.retenido
+        if nombre == 'borrar':
+            await borrar_todo(T)
+        else:
+            await quitar(T)
+        await T.pg.wait_for_timeout(8000)
+        fin_put = [t for m, u, t in T.fin if m == 'PUT' and u == url_put]
+        dels = [t for m, u, t in T.llega if m == 'DELETE' and idde(u) == cid]
+        R[f'e_{nombre}_orden'] = {'put_termina': round(fin_put[-1], 2) if fin_put else None, 'delete_sale': [round(x, 2) for x in dels]}
+        R[f'ok_e_{nombre}_espera_la_subida'] = bool(fin_put) and bool(dels) and min(dels) > fin_put[-1]
+        R[f'ok_e_{nombre}_no_revive'] = http('GET', f'/api/cal/{cid}.ics')[0] == 404
+        ls = await T.ls()
+        R[f'ok_e_{nombre}_sin_clave_local'] = not any(cid in v or llave in v for v in ls.values())
+        if nombre == 'quitar':
+            R['ok_e_quitar_cal_off_done'] = TX['cal_off_done'][0] in await T.toast()
+        R[f'errores_en_camino_{nombre}'] = T.errs
+        await T.cerrar()
+
+
+async def caso_cambio_en_subida(b, R):
+    """Spec 6ab.2 punto 6 (H4): un cambio hecho durante una subida se sube al terminar."""
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    cid, _ = await T.suscribir()
+    R['ok_c_subida_retenida'] = await retener_subida(T, 'Tarjeta A', 6)
+    await T.pg.wait_for_timeout(300)
+    await T.pg.evaluate("S.debts.find(d=>d.id==='d1').name='Tarjeta B';save()")
+    await T.pg.wait_for_timeout(13000)
+    L = lineas(http('GET', f'/api/cal/{cid}.ics')[2])
+    R['c_en_servidor'] = [x for x in L if x.startswith('SUMMARY:Pagar Tarjeta')]
+    R['ok_c_cambio_durante_subida_llega'] = 'SUMMARY:Pagar Tarjeta B' in L and 'SUMMARY:Pagar Tarjeta A' not in L
+    R['errores_cambio_en_subida'] = T.errs
+    await T.cerrar()
+
+
+async def caso_quitar_sin_internet(b, R):
+    """Spec 6ab.2 punto 6 (H3): sin internet «Quitar…» avisa cal_fail (no «Listo»), queda pendiente y se borra al volver."""
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    cid, llave = await T.suscribir()
+    T.offline = True
+    await quitar(T)
+    tt = await T.toast()
+    R['qi_toast'] = tt
+    R['ok_qi_avisa_cal_fail'] = TX['cal_fail'][0] in tt and TX['cal_off_done'][0] not in tt
+    R['ok_qi_sigue_en_servidor'] = http('GET', f'/api/cal/{cid}.ics')[0] == 200
+    T.offline = False
+    await T.pg.reload(); await T.pg.wait_for_timeout(4000)
+    R['ok_qi_al_volver_borra'] = http('GET', f'/api/cal/{cid}.ics')[0] == 404
+    ls = await T.ls()
+    R['ok_qi_al_volver_sin_clave'] = not any(cid in v or llave in v for v in ls.values())
+    R['errores_quitar_sin_internet'] = T.errs; R['red_quitar_sin_internet'] = T.red
     await T.cerrar()
 
 
@@ -582,7 +720,7 @@ async def caso_borrar_todo(b, R):
     R['ok_b_sin_internet_sigue_en_servidor'] = http('GET', f'/api/cal/{cid}.ics')[0] == 200
     T.offline = False
     await T.pg.reload(); await T.pg.wait_for_timeout(4000)
-    R['b_dels_al_volver'] = [(d[0], d[1].split('/api/cal/')[1]) for d in T.dels()]
+    R['b_dels_al_volver'] = [(d[0], idde(d[1])) for d in T.dels()]
     R['ok_b_al_volver_borra'] = http('GET', f'/api/cal/{cid}.ics')[0] == 404
     ls = await T.ls()
     R['ok_b_al_volver_sin_clave'] = not any(cid in v or llave in v for v in ls.values())
@@ -639,7 +777,7 @@ async def caso_ingles(b, R):
     cid = ''
     if await (await T.boton(TX['cal_ask_ok'][1])).count():
         await (await T.boton(TX['cal_ask_ok'][1])).click(); await T.pg.wait_for_timeout(1500)
-        cid = T.puts()[0][1].split('/api/cal/')[1] if T.puts() else ''
+        cid = idde(T.puts()[0][1]) if T.puts() else ''
     L = lineas(http('GET', f'/api/cal/{cid}.ics')[2]) if cid else []
     R['ok_en_calendario'] = 'SUMMARY:Pay Tarjeta BAC' in L and 'DESCRIPTION:' + TX['cal_desc'][1] in L and 'X-WR-CALNAME:Homecoming' in L
     R['ok_en_hint'] = q(TX['cal_on_hint'][1]) in q(await T.hint_mes())
@@ -647,7 +785,8 @@ async def caso_ingles(b, R):
     await T.cerrar()
 
 
-CASOS = ['servidor', 'iphone', 'mismo_calendario', 'ipad', 'sin_servidor', 'quitar', 'borrar_todo', 'android_compu', 'textos', 'ingles']
+CASOS = ['servidor', 'iphone', 'mismo_calendario', 'ipad', 'sin_servidor', 'quitar', 'borrar_todo', 'en_camino', 'cambio_en_subida',
+         'quitar_sin_internet', 'android_compu', 'textos', 'ingles']
 
 
 async def principal():
