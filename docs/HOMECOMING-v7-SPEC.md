@@ -4075,6 +4075,10 @@ Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, 
 - **No comprobado en iPhone.** En Chromium no existe el gesto ni la foto. Lo que sí se mide: con una pantalla completa abierta el scroll de la página no cambia y no se puede mover; al cerrarla, la página queda donde estaba; las hojas de abajo siguen con el `body` fijo.
 - **Prueba (la escribe otro):** abrir el álbum desde «Tus logros» con Progreso bajado, a 320, 390 y 440 px, de día y de noche: `scrollY` igual antes, durante y después; con la rueda o el dedo la página de atrás no se mueve; al volver con `history.back()` Progreso queda a la misma altura (±1 px) y el `body` no queda fijo. Una hoja de abajo (por ejemplo «Ya pagué») sigue fijando el `body`. Falla con la v7.83.
 
+### 6z.7 · v7.83.1 · La cajita del ahorro en Hoy lleva a Progreso
+**Decisión de Wilmer** (tarjeta, 31 oct 02:05:31Z: «B: igual, pero lleva a Progreso»). La cajita «Ahorro de emergencia» de Hoy (`fundMini`) se queda como está (rótulo, saldo y meses de lo básico). Antes abría la pantalla «Entradas y salidas»; ahora, al tocarla, se pasa a Progreso y la página baja a la tarjeta del ahorro (`fundProg`), igual que la fila del ahorro en «Tu mes» de Tu plata (6z.1). Sin texto nuevo.
+- **Prueba (la escribe otro):** en Hoy, tocar la cajita del ahorro deja la pestaña Progreso activa, ninguna hoja abierta, y la tarjeta del ahorro a la vista (su borde de arriba dentro de la pantalla) a 320, 390 y 440 px, de día y de noche; sin ahorro anotado, igual. Falla con la v7.83.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
