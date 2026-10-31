@@ -279,7 +279,7 @@ D3 = [
     ('eb_until', ('==', 'Hasta tu día de pago'), ('==', 'Until payday')),
     ('ct_today3_t', ('==', 'Hasta tu día de pago'), ('==', 'Until payday')),
     ('mn_order_eb', ('==', 'El día de pago, en este orden'), ('==', 'On payday, in this order')),
-    ('sav_lead', ('==', 'Lo que te queda y tu ahorro.'), ('==', 'What you have left and your savings.')),   # v7.70, spec 6q.8 4 A
+    ('sav_lead', ('==', 'Lo que te queda este mes.'), ('==', 'What you have left this month.')),   # v7.70, spec 6q.8 4 A; v7.83 · spec 6z.1 (tarjeta de Wilmer 30 oct 20:06:03Z)
     ('sav_goal_nomo', ('in', 'El día de pago, apartá lo que puedas.'), ('in', 'On payday, set aside what you can.')),
     ('ct_today3_b', ('in', 'lo que te queda hasta tu día de pago'), ('in', 'what you have left until your payday')),
     ('focus_done_b', ('in', 'hasta tu día de pago, el {payday}'), ('in', 'until payday on the {payday}')),
@@ -338,11 +338,11 @@ async def p06(nueva, mo):
         await ir(pg, 'progress')
         await pg.click('#savNext'); await pg.wait_for_timeout(500); sn = (await txt(pg, '#sheetBody')).lower(); R[f'{lang}_siguiente_paso'] = sn[:300]
         await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(350)
-        # v7.70, spec 6q.8 4 A: la frase de arriba de Tu plata es «Lo que te queda y tu ahorro.»
+        # v7.70, spec 6q.8 4 A: la frase de arriba de Tu plata es «Lo que te queda y tu ahorro.»; v7.83 · spec 6z.1: «Lo que te queda este mes.»
         if lang == 'es':
-            R['ok_es_tu_plata_dice_el_dia_de_pago'] = 'lo que te queda y tu ahorro.' in m and 'el día de pago, apartá lo que puedas' in sn and 'cuando te pagan' not in m + sn and 'cuando te paguen' not in m + sn
+            R['ok_es_tu_plata_dice_el_dia_de_pago'] = 'lo que te queda este mes.' in m and 'el día de pago, apartá lo que puedas' in sn and 'cuando te pagan' not in m + sn and 'cuando te paguen' not in m + sn
         else:
-            R['ok_en_tu_plata_dice_on_payday'] = 'what you have left and your savings.' in m and 'on payday, set aside what you can' in sn and 'when you get paid' not in m + sn
+            R['ok_en_tu_plata_dice_on_payday'] = 'what you have left this month.' in m and 'on payday, set aside what you can' in sn and 'when you get paid' not in m + sn
         # el calendario (.ics) sale de remindersICS(): el título del evento del día de pago es «Día de pago» / «Payday» (T «Hoy te pagan → Día de pago»)
         ics = await pg.evaluate("()=>remindersICS()")
         sumarios = re.findall(r'SUMMARY:([^\r\n]+)', ics); R[f'{lang}_ics_sumarios'] = sumarios

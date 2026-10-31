@@ -92,7 +92,7 @@ async def main():
         await pg.fill('#sEss',N21); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400)
         # el consejo de Tu plata (6l G) se abre a los 700 ms y con un paso abierto los paños no dejan tocar afuera:
         # con la máquina cargada el toque de abajo llegaba después y se lo comía el recorrido. Se da por visto.
-        await pg.evaluate("closeSheet(true);S.tips=S.tips||{};S.tips[tipKey('savings')]=true;tab='savings';render()"); await pg.wait_for_timeout(300)
+        await pg.evaluate("closeSheet(true);S.tips=S.tips||{};S.tips[tipKey('savings')]=true;S.tips[tipKey('progress')]=true;tab='progress';render()"); await pg.wait_for_timeout(300)  # v7.83 · spec 6z.1: «Agregué» y «Usé» están en la tarjeta del ahorro de Progreso
         await pg.click('[data-action=fund][data-k=add]'); await pg.wait_for_timeout(350)
         await pg.fill('#fAmt','50000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(600)
         e1=await pg.evaluate("(S.earned||[]).slice()")

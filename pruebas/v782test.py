@@ -43,7 +43,7 @@ Casos (SOLO=c03 o SOLO=c03,c05 corre algunos):
   c15_movimiento   con y sin «reducir movimiento»: sin animaciones nuevas, la tarjeta no se mueve sola
   c16_textos_en    en inglés salen los textos de 6w.4 (la paridad 1:1 la mira invariantes.py)
   c17_escape       un nombre con HTML se ve como texto
-  c18_tu_plata_ahorro   (6w.7) Tu plata: fila «Cómo va tu ahorro», sin barra de meses, sin «Siguiente paso» ni «Entradas y salidas»; se queda el saldo, «Agregué» y «Usé»
+  c18_tu_plata_ahorro   (6w.7; v7.83 · 6z.1) Tu plata: sin la tarjeta del ahorro (ni «Cómo va tu ahorro», saldo, «Agregué», «Usé», barra de meses, «Siguiente paso» ni «Entradas y salidas»); el saldo, «Agregué» y «Usé» están en Progreso
   c19_gastos_del_ano    (6w.7) las filas de gastos del año se esconden tras «Ver los {n} gastos del año» (singular «Ver el gasto del año»); al tocar salen los {n}
   c20_progreso_ahorro   (6w.7) Progreso: tarjeta «Ahorro de emergencia» entre «Tu lista» y «Tus logros» con las mismas cuentas de hoy; «Siguiente paso» y «Entradas y salidas» abren sus hojas
   c21_hoy_se_va_primero (6w.7) Hoy: «Se va primero» con el mes y el nombre de «La próxima», lleva a Progreso; sin deuda con fecha queda el 3 %
@@ -53,7 +53,7 @@ Casos (SOLO=c03 o SOLO=c03,c05 corre algunos):
 Lecturas del spec 6w.7 a 6w.9 (también dudas):
   · Tu plata: «Siguiente paso» y «Entradas y salidas» se buscan como etiquetas sueltas con ese texto; la barra de meses, por las marcas «1 mes / 2 meses / 3 meses» y por .fundbar (clase que ya existe).
   · «Ver los {n} gastos del año»: {n} = S.yearly.length; se acepta que al tocar la lista salga en una hoja o en la pantalla (el spec dice «abre la lista»); se piden los nombres y los montos.
-  · «Cómo va tu ahorro ›» lleva a Progreso: se pide tab == 'progress' y la tarjeta «Ahorro de emergencia» a la vista (no se mide el desplazamiento suave).
+  · «Cómo va tu ahorro ›» lleva a Progreso: se pide tab == 'progress' y la tarjeta «Ahorro de emergencia» a la vista (no se mide el desplazamiento suave). Desde la v7.83 (spec 6z.1) esa fila no existe: c18 pide que no esté.
   · Progreso: orden = tarrito, Tu lista, Ahorro de emergencia, fila «Tus logros», Historial. «Tus logros · {have} de {need}»: la cuenta es la que dice la hoja del álbum hoy (shAlbum), y tocar la fila
     abre la misma hoja (mismo texto). «Sin tira» = ni .ach-slot, ni #stkTira, ni figure, ni el rótulo «Logros» (clases que ya existen hoy).
   · Hoy: «Se va primero» con el mes corto y año (sin importar mayúsculas) y debajo el nombre, el mes más grande que el nombre; con todas pagadas o sin deudas queda «Cuánto del camino llevás» con su %.
@@ -1064,17 +1064,19 @@ async def c18_tu_plata(b):
             X = await pg.evaluate(AHORRO)
             V = await pg.evaluate(TP, {'l': X['l'], 'fila': NT[lang]['fila'], 'saldo': X['saldo'], 'meses': X['meses'], 'names': X['nombres']})
             k = lang
-            G[f'ok_fila_como_va_tu_ahorro_{k}'] = bool(V['fila']) and bool(V.get('fila_tocable')) and norm(V.get('fila_txt', '')).startswith(NT[lang]['fila'])
-            G[f'ok_fila_debajo_de_agregue_y_arriba_de_gastos_{k}'] = bool(V['fila'] and V['ag_rect'] and V['ey_rect']) and V['ag_rect'][3] <= V['fila_rect'][1] + 2 and V['fila_rect'][3] <= V['ey_rect'][1] + 2
+            # v7.83 · spec 6z.1: la tarjeta del ahorro sale de Tu plata entera (con la fila «Cómo va tu ahorro»). Hasta la v7.82.1: ok_fila_como_va_tu_ahorro, ok_fila_debajo_de_agregue_y_arriba_de_gastos, ok_se_queda_saldo_meses_agregue_y_use
+            G[f'ok_sin_fila_como_va_tu_ahorro_{k}'] = not V['fila']
             G[f'ok_sin_barra_de_meses_{k}'] = V['marcas'] == [0, 0, 0] and not V['fundbar']
             G[f'ok_sin_siguiente_paso_{k}'] = V['sig'] == 0
             G[f'ok_sin_entradas_y_salidas_{k}'] = V['ent'] == 0
-            G[f'ok_se_queda_saldo_meses_agregue_y_use_{k}'] = V['saldo'] and V['meses'] and V['agregue'] and V['use']
+            G[f'ok_sin_saldo_agregue_ni_use_{k}'] = not V['saldo'] and not V['agregue'] and not V['use']
             G[f'ok_se_quedan_apartar_al_mes_y_agregar_gasto_{k}'] = V['apartar'] and V['agregar_gasto']
             G[f'ok_nada_fuera_de_pantalla_{k}'] = not V['fuera']
-            # control: la pantalla es Tu plata con el ahorro y los gastos del año, y el detector ve las etiquetas (sondas +1 cada una)
-            G[f'ok_control_detector_{k}'] = V['agregue'] and V['eyebrow_y'] and V['saldo'] and V['sonda'] == {'sig': 1, 'ent': 1, 'marca': 1, 'nombre': 1}
-            med[k] = {'fila': V.get('fila_txt'), 'marcas': V['marcas'], 'sig': V['sig'], 'ent': V['ent'], 'sonda': V['sonda']}
+            # control: la pantalla es Tu plata con los gastos del año, el detector ve las etiquetas (sondas +1 cada una), y en Progreso sí encuentra el saldo, «Agregué» y «Usé»
+            await montar(pg, lang, 'light', tab='progress')
+            P = await pg.evaluate(TP, {'l': X['l'], 'fila': NT[lang]['fila'], 'saldo': X['saldo'], 'meses': X['meses'], 'names': X['nombres']})
+            G[f'ok_control_detector_{k}'] = V['eyebrow_y'] and V['sonda'] == {'sig': 1, 'ent': 1, 'marca': 1, 'nombre': 1} and P['saldo'] and P['meses'] and P['agregue'] and P['use']
+            med[k] = {'fila': V.get('fila_txt'), 'saldo': V['saldo'], 'agregue': V['agregue'], 'use': V['use'], 'marcas': V['marcas'], 'sig': V['sig'], 'ent': V['ent'], 'sonda': V['sonda'], 'progreso': {'saldo': P['saldo'], 'agregue': P['agregue'], 'use': P['use']}}
         return caso('c18_tu_plata_ahorro', G, med, errs)
     finally:
         await ctx.close()

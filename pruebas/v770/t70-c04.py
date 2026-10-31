@@ -13,7 +13,7 @@ from _v770 import solo_este, est_pro, poner, reloj_de, deuda, money
 
 H = datetime.date(2026, 10, 20)
 LEE = r"""()=>{const v=document.getElementById('view'),tx=e=>e?e.innerText.replace(/\s+/g,' ').trim():null,po=document.getElementById('payOrder');
-  const rows=[...po.querySelectorAll('.row-btn')].map(tx),fund=po.querySelector('[data-scroll=fundCard]');
+  const rows=[...po.querySelectorAll('.row-btn')].map(tx),fund=po.querySelector('[data-scroll=fundProg]');
   let toca=[];v.querySelectorAll('button.cajita').forEach(c=>{const e=c.querySelector('.eyebrow'),h=c.querySelector('.chev');if(!e||!h)return;const r=document.createRange();r.selectNodeContents(e);const R=[...r.getClientRects()];const hc=h.getBoundingClientRect();
     if(R.some(x=>x.right>hc.left-2&&x.bottom>hc.top&&x.top<hc.bottom))toca.push(tx(e));});
   return {lead:tx(v.querySelector('.lead')),day:tx(document.getElementById('mnDay')),rows,po:tx(po),fundAmt:fund?tx(fund.querySelector('.amt')):null,fundSub:fund?tx(fund.querySelector('small')):null,
@@ -55,7 +55,7 @@ async def caso(nueva):
             a = await pg.evaluate(LEE)
             T = a['T']
             R[f'info_{p}'] = {k: a[k] for k in ('day', 'rows', 'fundAmt', 'fundSub', 'yearly', 'toca')}
-            R[f'ok_{p}4a'] = a['lead'] == {'es': 'Lo que te queda y tu ahorro.', 'en': 'What you have left and your savings.'}[lang]
+            R[f'ok_{p}4a'] = a['lead'] == {'es': 'Lo que te queda este mes.', 'en': 'What you have left this month.'}[lang]   # v7.83 · spec 6z.1 (tarjeta de Wilmer 30 oct 20:06:03Z); hasta la v7.82.1, «Lo que te queda y tu ahorro.»
             R[f'ok_{p}1a'] = a['day'] is not None and T['about'] not in a['day']
             R[f'ok_{p}5a'] = (not a['yh']) and T['yh'] not in a['yearly'] and T['empty'] in a['yearly'] and T['empty'] == {
                 'es': 'Marchamo, Riteve, clases, regalos de diciembre.', 'en': 'Car tax, inspection, school start, December gifts.'}[lang]
