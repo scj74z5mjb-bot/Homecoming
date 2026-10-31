@@ -4123,7 +4123,7 @@ Con tres deudas: cambiar la deuda en la hoja y ver que el campo trae la sugerida
 
 ## 6ab, v7.84 (31 oct) · Lo que Wilmer vio en la v7.83.1
 ### 6ab.1 · Una sola raya sobre «Qué podés mover» (error)
-**Lo vio Wilmer** (31 oct 07:53:26Z, captura: «Veo doble linea encima de qué podés mover»). En «Tu mes» de Tu plata, cuando no alcanza, la fila «Qué podés mover ›» tenía dos rayas seguidas: la de arriba de la caja de puertas (`.doors`) y la de arriba de la fila (`.card .door`), 12 px más abajo. Medido en Chromium a 440 px, de noche, con PRO. **Arreglo:** dentro de esa caja la fila no lleva raya ni margen arriba, como en la tarjeta de lo básico (`#bgCard`). Queda la raya de la caja. Sin texto nuevo.
+**Lo vio Wilmer** (31 oct 07:53:26Z, captura: «Veo doble linea encima de qué podés mover»). En «Tu mes» de Tu plata, cuando no alcanza, la fila «Qué podés mover ›» tenía dos rayas seguidas: la de arriba de la caja de puertas (`.doors`) y la de arriba de la fila (`.card .door`), con 12 px de hueco entre las dos. Medido en Chromium: pasaba a 320, 390 y 440 px, de día y de noche, con y sin PRO. **Arreglo:** dentro de esa caja la fila no lleva raya ni margen arriba, como en la tarjeta de lo básico (`#bgCard`). Queda la raya de la caja. Sin texto nuevo.
 - **Prueba (la escribe otro):** con «No alcanza», entre el final de la frase del ✓ (o del total) y el texto «Qué podés mover» hay una sola raya, a 320, 390 y 440 px, de día y de noche, con y sin PRO. Falla con la v7.83.1.
 
 ### 6ab.2 · «Recordármelos en el calendario» en la app instalada (error; en estudio)
