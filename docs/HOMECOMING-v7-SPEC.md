@@ -4156,7 +4156,7 @@ Con tres deudas: cambiar la deuda en la hoja y ver que el campo trae la sugerida
 - **Gratis, para todos:** anotar un gasto a mano, «Pegar lo del banco» (antes era idea del PRO, `docs/PRO-IDEAS.md`; la tarjeta no lo nombra en el PRO, así que pasa a gratis), la hoja de un gasto, quitarlo, la lista de lo anotado y la tarjeta «Lo básico hasta tu día de pago» con un solo número y una sola barra. Lo anotado en «Otros» y lo que te pasás de lo básico bajan «Lo que te queda», «Por día», Hoy y «Tu mes» (6ad.2).
 - **PRO:** repartir lo básico en 5 grupos con su monto, su color (y su emoji, 6ac), sus cajitas y sus barritas; el respaldo automático; varios teléfonos; la pareja. El respaldo, los teléfonos y la pareja siguen escondidos en la beta (`HC_RESPALDO`); no cambian aquí.
 - **Precio** (de la opción que eligió Wilmer): US$4,99 al mes y US$29,99 al año. En la beta no se cobra (CLAUDE.md). «Activar el PRO» sigue siendo un botón que lo prende y lo apaga. El texto del precio va en 6ad.5.
-- **La quincena:** 6ad.4, pregunta 1.
+- **La quincena es gratis** (6ad.4, pregunta 1): las cajitas «Primera» y «Segunda», su hoja y la pregunta «¿Cada cuánto te pagan?» de la hoja del salario, para todos.
 
 ### 6ad.2 · La cuenta sin grupos (cambia B1d y B9 de 6u.2)
 Es la cuenta de B5 a B7 con **un solo grupo del tamaño de lo básico**. No hay fórmula nueva; cambia cuándo se aplica.
@@ -4187,7 +4187,7 @@ Es la cuenta de B5 a B7 con **un solo grupo del tamaño de lo básico**. No hay 
 - **La quincena:** si es gratis (6ad.4, 1 A), la hoja del salario pregunta «¿Cada cuánto te pagan?» a todos (hoy, solo con el PRO); sin el PRO hoy dice «Si te pagan por quincena, sumá las dos.». Si sigue en el PRO (1 B), no cambia.
 
 ### 6ad.4 · Preguntas para Wilmer (en tarjeta)
-1. **La quincena** (las cajitas «Primera» y «Segunda», su hoja y la pregunta de la hoja del salario). **A, gratis (recomendada):** es «ver cuánto te queda» para quien cobra por quincena, y la opción que eligió no la nombra en el PRO. **B, se queda en el PRO.**
+1. **DECIDIDO: A, gratis** (Wilmer, tarjeta, 31 oct 23:48:58Z: «Gratis»). **La quincena** (las cajitas «Primera» y «Segunda», su hoja y la pregunta de la hoja del salario). **A, gratis (recomendada):** es «ver cuánto te queda» para quien cobra por quincena, y la opción que eligió no la nombra en el PRO. **B, se queda en el PRO.**
 2. **DECIDIDO: A** (Wilmer, tarjeta, 31 oct 23:48:53Z: «Va a 'Otros', como hoy»). **Un gasto sin grupo** (hoy va a «Otros»; con el PRO apagado, «Otros» baja «Lo que te queda» de una vez). **A, como hoy (recomendada):** la hoja ya lo dice («Si no elegís grupo, va a "Otros"»), y equivocarse hacia «te queda menos» es más seguro en una app de deudas. **B, sin el PRO, hay que elegir grupo para guardar:** un toque más, pero ningún gasto cae en «Otros» sin querer.
 
 **Versión (decisión de proceso, Wilmer la puede cambiar):** la v7.86 trae los emojis (6ac), que son chicos y ya tienen fotos; la v7.87 trae esto, porque pasa por Revisión en xhigh y toca más pantallas.
