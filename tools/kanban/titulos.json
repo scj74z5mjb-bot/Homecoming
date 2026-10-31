@@ -82,5 +82,7 @@
  "P068": "Tarjetas apiladas al pagar una deuda",
  "P069": "Lo que sobra del pago, a la siguiente deuda",
  "P070": "Aviso del pago tapado por el logro",
- "P071": "Deshacer pagos no se ve en Hoy"
+ "P071": "Deshacer pagos no se ve en Hoy",
+ "P072": "Doble raya sobre «Qué podés mover»",
+ "P073": "Recordatorios que no abren el Calendario"
 }
