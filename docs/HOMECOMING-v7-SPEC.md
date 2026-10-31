@@ -4059,6 +4059,10 @@ Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, 
 - **Prueba (la escribe otro, desde este texto):** el primer consejo de Tu plata, con lo básico anotado, sin lo básico y con el PRO listo, en ES y EN, termina con la oración nueva y no contiene «está abajo» ni «further down»; paridad ES/EN; falla con la v7.83.
 - **Sin cambio visible:** se quitan dos comentarios viejos del CSS (index.html, el de «las dos cajitas del ahorro» de la v7.64 y la mención de «Cómo va tu ahorro» en el de la v7.82). Caché `homecoming-v7.83.1`.
 
+### 6z.4 · v7.83.1 · «Tus logros» sin la raya de abajo
+**Pedido de Wilmer** (31 oct 01:52:25Z, al probar la v7.83): «en tu progreso de los stickers está con dos líneas. Me gustaría que la línea abajo se quite. Obviamente tal vez dejarlo sin líneas, creo que a ese punto da igual». Se hace lo primero que pidió: la fila «Tus logros · {n} de 26 ›» de Progreso (`#stkCard.logros-row`, 6w.8) se queda con la raya de arriba (la de `.doors`) y pierde la de abajo (el `border-bottom` de su `.door`). Las otras filas `.doors` de la app no cambian.
+- **Prueba (la escribe otro):** en Progreso, a 320, 390 y 440 px, de día y de noche, la fila «Tus logros» tiene raya arriba y no abajo; otra fila `.doors` de la app (por ejemplo las de Ajustes) sigue con su raya de abajo; falla con la v7.83.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
