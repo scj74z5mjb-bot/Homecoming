@@ -27,7 +27,7 @@ async def caso(b, port, lang):
     await pg.click('#sheetBody [data-action=ess-save]'); await pg.wait_for_timeout(600)
     if await pg.evaluate("sheetOpen()"):
         await pg.evaluate("closeSheet(true)")
-    await pg.wait_for_timeout(900)
+    await pg.wait_for_timeout(3600)   # v7.83.1 · spec 6z.9: si hay otro aviso a la vista (el de guardar), el del logro espera a que se vaya (~2,6 s)
     st = await pg.evaluate("({tab,ess:S.earned.includes('ess'),t:__t,esp:t('ach_new',{name:t('ach_ess')})})")
     R['info'] = st
     R['ok_control_sigue_en_progreso'] = st['tab'] == 'progress'

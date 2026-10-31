@@ -1,5 +1,5 @@
 """t70-t01 · spec 6p.6 (nota del 26 oct, al unir la v7.66.1 en el PRO): el consejo del recorrido de Tu plata con el PRO (pp_ct_mn1_b) termina igual
-que ct_mn1_b: «Tu ahorro de emergencia está abajo.» / «Your emergency savings are further down.».
+que ct_mn1_b: «Tu ahorro de emergencia está abajo.» / «Your emergency savings are further down.» (desde la v7.83.1, spec 6z.3: «…está en Progreso.» / «…are in Progress.»).
 
   - el diccionario: pp_ct_mn1_b dice exactamente el texto de abajo (copiado del spec y del texto de la v7.70, no de la app), en español y en inglés,
     y termina con la misma oración que ct_mn1_b;
@@ -15,7 +15,7 @@ from _v770 import solo_este, est_pro, gasto, poner, reloj_de, deuda, a_pestana, 
 from _v765 import diccionario
 
 H = datetime.date(2026, 10, 20)
-FIN = {'es': 'Tu ahorro de emergencia está abajo.', 'en': 'Your emergency savings are further down.'}
+FIN = {'es': 'Tu ahorro de emergencia está en Progreso.', 'en': 'Your emergency savings are in Progress.'}   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
 # 6u.3, «Textos que cambian» (copiados del spec, no de la app)
 PP = {'es': 'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. ' + FIN['es'],
       'en': 'It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over. ' + FIN['en']}

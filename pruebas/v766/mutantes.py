@@ -27,7 +27,7 @@ MUTANTES = [
     ('m04', 't66-c5', 'C5 · la cajita «Por día» sale aunque la cuenta dé 0',
      [("<div class=\"cajitas${dy>0?'':' uno'}\">${dy>0?cajita('mnDay'", "<div class=\"cajitas\">${true?cajita('mnDay'")]),
     ('m05', 't66-semana', 'C7 · el consejo de Tu plata sigue diciendo «por semana»',
-     [("y cuánto es por día. Tu ahorro de emergencia está abajo.\"", "y cuánto es por semana. Tu ahorro de emergencia está abajo.\"")]),
+     [("y cuánto es por día. Tu ahorro de emergencia está en Progreso.\"", "y cuánto es por semana. Tu ahorro de emergencia está en Progreso.\"")]),   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
     ('m06', 't66-ing', 'C32 · el aguinaldo cuenta sin mirar el año (S.aguiYear)',
      [("function aguiOk(){const yr=today().getFullYear();return S.aguinaldo>0&&(S.aguiYear==null?yr:S.aguiYear)===yr;}", "function aguiOk(){return S.aguinaldo>0;}")]),
     ('m07', 't66-guardar', 'K6 · guardar en la hoja suma 1 al salario',

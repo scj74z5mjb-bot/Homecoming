@@ -65,12 +65,12 @@ NUEVOS_EN = {
 }
 CAMBIAN_ES = {
     'pp_off_1': 'Anotá lo que gastás y mirá cuánto te queda en cada grupo.',
-    'pp_ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. Tu ahorro de emergencia está abajo.',
+    'pp_ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. Tu ahorro de emergencia está en Progreso.',   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
     'pf_a_hint': 'Si no elegís grupo, va a «Otros».',
 }
 CAMBIAN_EN = {
     'pp_off_1': "Log what you spend and see what's left in each group.",
-    'pp_ct_mn1_b': 'It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over. Your emergency savings are further down.',
+    'pp_ct_mn1_b': 'It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over. Your emergency savings are in Progress.',   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
     'pf_a_hint': "If you don't pick a group, it goes to Other.",
 }
 # 6u.3 · «Textos que salen (se borran en ES y EN): pp_s2a_n, pf_g_rec, «Sin grupo», y los de «Por semana» y «Esta semana»». Solo dos tienen clave en el spec.

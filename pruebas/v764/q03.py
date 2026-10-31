@@ -5,7 +5,8 @@ Qué mide (390 en español, 375 en inglés y 320 en español, de día), tocando 
      ninguna hoja y la pestaña sigue en Hoy).
   2. Hasta tu día de pago (eb_until): con lo básico, lleva a Tu plata y deja «Tu mes» (mn_month) a la vista; sin lo básico, abre la hoja de lo
      básico (título st_ess_t).
-  3. Ahorro de emergencia (eb_fund): abre «Entradas y salidas» (título fl_h).
+  3. Ahorro de emergencia (eb_fund): desde la v7.83.1 (spec 6z.7) lleva a Progreso, sin hoja, con el borde de arriba de la tarjeta #fundProg
+     dentro de la pantalla (antes abría «Entradas y salidas», título fl_h).
   4. Cuánto del camino llevás (eb_way): abre su hoja (título eb_way).
 Control: antes de cada toque Hoy está a la vista y sin hoja; la cajita se encuentra (si no, ok_*_esta_* falla: con la v7.63 no hay cajitas
 de ahorro ni del camino, y las de horas y «Hasta…» son tarjetas cuyo toque no abre nada).
@@ -46,8 +47,11 @@ async def caso(nueva):
             mes = await pg.evaluate(js("const L=busca(view(),arg,'igual');if(!L.length)return null;const r=L[0].getBoundingClientRect();return [r.top,r.bottom,innerHeight]"), await t(pg, 'mn_month'))
             R[f'info_{k0}_hasta_tu_mes'] = mes
             R[f'ok_{k0}_hasta_lleva_a_tu_mes'] = (await pestana(pg)) == 'savings' and not await abierta(pg) and bool(mes) and mes[0] >= 0 and mes[1] <= mes[2]
-        if await tocar(pg, R, k0 + '_ahorro', 'eb_fund'):
-            R[f'ok_{k0}_ahorro_abre_entradas_y_salidas'] = await abierta(pg) and (await titulo_hoja(pg)) == await t(pg, 'fl_h')
+        if await tocar(pg, R, k0 + '_ahorro', 'eb_fund'):   # v7.83.1 · spec 6z.7 (Wil B, 31 oct 02:05:31Z): lleva a Progreso, a la tarjeta del ahorro
+            await esperar(pg, 900)
+            fp = await pg.evaluate("()=>{const e=document.getElementById('fundProg');if(!e)return null;const r=e.getBoundingClientRect();return [r.top,r.bottom,innerHeight]}")
+            R[f'info_{k0}_ahorro_tarjeta'] = fp
+            R[f'ok_{k0}_ahorro_lleva_a_progreso'] = (await pestana(pg)) == 'progress' and not await abierta(pg) and bool(fp) and 0 <= fp[0] < fp[2]
         await cerrar_hoja(pg)
         if await tocar(pg, R, k0 + '_primero', 'hoy_first'):   # v7.82 · spec 6w.7: «Se va primero» lleva a Progreso (antes el % abría su hoja)
             await esperar(pg, 600)

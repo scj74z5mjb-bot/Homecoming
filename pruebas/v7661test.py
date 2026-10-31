@@ -19,7 +19,7 @@ a 440x956 (y 402x874 en H), de noche y de día. Imprime JSON con cada valor y us
   I  6p.5 (Wilmer 21 oct: «el icono hay que quitar»): en las cuatro pestañas, ES y EN, de noche y de día, a 440 y 390, «¿Cómo funciona esta
      pantalla?» no tiene ::before (content none) y el texto empieza en el margen, como las otras filas fuera de tarjeta (±1 px); el texto es
      t('ct_help')                                                              falla con ab39654: el «?» y el texto en x=58
-  T  6p.6 (Wilmer 21 oct: «Tu ahorro de emergencia, está abajo - si»; «Sin coma da igual»): ct_mn1_b y ct_mn1n_b terminan en
+  T  6p.6 (Wilmer 21 oct: «Tu ahorro de emergencia, está abajo - si»; «Sin coma da igual»; desde la v7.83.1, spec 6z.3, «está en Progreso.»): ct_mn1_b y ct_mn1n_b terminan en
      FRASE_AHORRO (ES y EN); en el recorrido de Tu plata, con lo básico y sin lo básico, a 440x956 y 320x568, el consejo se ve entero: la
      tarjeta dentro de la pantalla, el texto sin cortarse y nada encima       falla con ab39654: «sigue aquí, más abajo»
   M  6p.7 (Wilmer 21 oct: «Aqui si quiero»): en la hoja del gasto del año (Riteve de los datos de ejemplo, marzo; reloj fijo 21 oct 2026),
@@ -112,7 +112,7 @@ async def tema_(pg, t):
 
 SOLO = set(os.environ.get('SOLO', '').replace(' ', '').split(',')) - {''}
 def quiere(g): return not SOLO or g in SOLO
-FRASE_AHORRO = {'es': 'Tu ahorro de emergencia está abajo.', 'en': 'Your emergency savings are further down.'}   # 6p.6: la frase, en un solo lugar
+FRASE_AHORRO = {'es': 'Tu ahorro de emergencia está en Progreso.', 'en': 'Your emergency savings are in Progress.'}   # 6p.6: la frase, en un solo lugar; v7.83.1 · spec 6z.3: «está en Progreso.»
 AHORRO = {'es': {'ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. ' + FRASE_AHORRO['es'],
                  'ct_mn1n_b': 'Anotá lo básico y te decimos cuánto te queda del mes y por día. ' + FRASE_AHORRO['es']},
           'en': {'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day. ' + FRASE_AHORRO['en'],
