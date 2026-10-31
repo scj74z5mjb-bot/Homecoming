@@ -4089,6 +4089,9 @@ Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, 
 **Medido en Chromium:** al anotar un pago que gana un logro, «Pago anotado. 15 horas a casa.» duraba un cuadro (~30 ms) y lo tapaba «Logro nuevo: …». El logro sale al dibujar la pantalla, que pasa justo después del aviso del pago. **Arreglo:** si hay un aviso a la vista, el del logro espera a que se vaya, como ya hacía al cerrar una hoja (E14). Sin texto nuevo.
 - **Prueba (la escribe otro):** anotar un pago extra que gana «Primer pago extra»: el aviso del pago se ve al menos 2 s, y después sale el del logro. Falla con la v7.83.
 
+### 6z.10 · v7.83.1 · La guía de quienes prueban, corta y con letra grande
+**Decisión de Wilmer:** ponerla al día entera (tarjeta A, 31 oct 02:05:35Z); después (02:51:42Z) «instrucciones con texto grande y bastante directas… la gente usa TikTok», pensado con Fable; aprobó la versión corta tal cual (tarjeta A, 03:28:32Z). `app/guia.html` pasa a 7 tarjetas y unas 230 palabras, letra de 21 px: instalarla, empezar (o «Ver con datos de ejemplo»), «Armá tu plan», «Ya pagué» y «Anotar un pago extra», qué anotar, «Si ves PRO» («En la beta no se cobra nada, aunque la app diga "Precio en colones: por definir".») y tus datos. Arriba, la frase de U4 G1: «Tus números se quedan en tu teléfono. Solo sale lo que vos mandás.» Los nombres de botones salen literales de la app (revisor, 31 oct). **No comprobado en teléfono:** «abrila sin internet» y el texto del menú ⋮ de Chrome. Esto deja vieja la parte de U4 que hablaba de la guía larga (G2–G7).
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
