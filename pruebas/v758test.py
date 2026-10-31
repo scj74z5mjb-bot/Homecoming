@@ -229,10 +229,10 @@ async def p03(nueva, mo):
 # ------------------------------------------------------------------ p04 · T2 en «Anotar un pago extra» con una sola deuda
 async def p04(nueva, mo):
     """6l S, T2: «Pago de más a una compra a cuotas, con una sola deuda: «{nombre} debe {saldo}.» / «{name} owes {balance}.» También arregla «Me cayó plata
-    extra», que hoy dice «en otra deuda» aunque tengas una sola.» Con dos deudas, el aviso completo sigue igual (control)."""
+    extra», que hoy dice «en otra deuda» aunque tengas una sola.» Con dos deudas, el aviso completo (desde la v7.84, spec 6aa, el que sugiere a dónde pasar lo que sobra) (control)."""
     R = {}
-    for lang, una, varias in (('es', 'Visa debe ₡100,000.', 'Visa debe ₡100,000. Anotá ₡100,000 aquí y los otros ₡50,000 en otra deuda.'),
-                              ('en', 'Visa owes ₡100,000.', 'Visa owes ₡100,000. Log ₡100,000 here and the other ₡50,000 on another debt.')):
+    for lang, una, varias in (('es', 'Visa debe ₡100,000.', 'Visa debe ₡100,000. Te sugiero pasar los otros ₡50,000 a Carro.'),   # v7.84 · spec 6aa.1 punto 2 (antes extra_over)
+                              ('en', 'Visa owes ₡100,000.', 'Visa owes ₡100,000. I suggest moving the other ₡50,000 to Carro.')):
         ctx, pg, errs = await abrir(nueva, lang)
         await estado_en(pg, [deuda('d1', 'Visa', 'card', 100000, 25000, 25)], lang, budget=25000)
         await ir(pg, 'today'); await pg.click('#extraCard [data-action]'); await esperar(pg, 500)

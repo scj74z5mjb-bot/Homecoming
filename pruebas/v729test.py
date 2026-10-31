@@ -202,7 +202,7 @@ async def main():
     tx3=await wi_need('base',alln)
     R['whatif_exact_all_no_zero']='Quedan pagadas todas tus deudas' in tx3 and '₡0' not in tx3
     await pg.evaluate("closeSheet(true);loadDemo('base');save();shExtra()"); await w(pg)
-    await pg.fill('#xAmt','9999999'); await pg.dispatch_event('#xAmt','input'); await w(pg,150)
+    await pg.fill('#xAmt','99999999'); await pg.dispatch_event('#xAmt','input'); await w(pg,150)   # v7.84 · spec 6aa: menos que todas las deudas juntas ahora se reparte; se bloquea lo que pasa del total (extra_over_all, «Anotá hasta esa cantidad»)
     b0=await pg.evaluate("S.debts.map(d=>d.balance).join()")
     await pg.click('[data-action=extra-confirm]'); await w(pg)
     R['extra_over_blocked']=await pg.evaluate("S.debts.map(d=>d.balance).join()")==b0 and 'Anotá' in await pg.inner_text('#xPrev')
