@@ -80,5 +80,7 @@
  "P066": "Pantalla en blanco al volver del álbum",
  "P067": "Hoy brinca al pagar una deuda entera",
  "P068": "Tarjetas apiladas al pagar una deuda",
- "P069": "Lo que sobra del pago, a la siguiente deuda"
+ "P069": "Lo que sobra del pago, a la siguiente deuda",
+ "P070": "Aviso del pago tapado por el logro",
+ "P071": "Deshacer pagos no se ve en Hoy"
 }
