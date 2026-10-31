@@ -1,0 +1,685 @@
+"""v7.85 · spec 6ab.2, «Decisión de Wilmer (tarjeta, 31 oct 17:26:25Z)», puntos 1–9: recordatorios por suscripción (webcal) en iPhone y iPad.
+Prueba independiente, escrita desde el spec (no desde el código). Usa assert e imprime JSON; las claves ok_* tienen que ser true.
+
+Uso (desde cualquier carpeta):
+  export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+  python pruebas/v785/calendario.py                       # la app de este repo (app/) y su servidor (servidor/local.mjs)
+  APP=/otra/copia/app python pruebas/v785/calendario.py   # otra copia: usa APP/../servidor/local.mjs (o SERVIDOR=/ruta/local.mjs)
+  SOLO=servidor,iphone python ...                         # solo esos casos
+
+Casos: servidor (punto 7, directo con urllib contra local.mjs), iphone (puntos 2–5: hoja, Cancelar, Agregar, qué sube, webcal, al día solo,
+sin cambios no sube, sin internet sube al volver, cal_on_hint, tocar otra vez), mismo_calendario (punto 3: igual al archivo de Android salvo
+DESCRIPTION y la cabecera), ipad (MacIntel + toque, y un iPad con «iPad» en el agente), sin_servidor (punto 2: cal_fail y nada guardado),
+respaldo (punto 5), quitar (punto 6: fila de Ajustes con confirmación y cal_off_done), borrar_todo (punto 6, con y sin internet),
+android_compu (punto 1: archivo como antes), textos (ES/EN con los textos del spec) e ingles (la hoja y el calendario en inglés).
+
+Supuestos (lo que el spec no fija):
+- «sitio» del enlace webcal = el de window.HC_API (la app se abre desde file://); se exige webcal://localhost:<puerto>/api/cal/<id>.ics.
+- «abre una hoja»: se busca el título y el texto visibles en pantalla (hoja o ventana de confirmación, cualquiera de las dos).
+- PUT sin Authorization: se acepta 400, 401 o 403 (el spec solo dice que hace falta la llave); el caso es que no guarde.
+- «Tocar otra vez»: sin la hoja de la primera vez, sin id nuevo, y abre el mismo enlace.
+- La fila cal_off se busca en Ajustes y en Ajustes › Más (el spec dice «En Ajustes»).
+- «Sin internet» = las peticiones a /api/cal/ se cortan con page.route (el servidor sigue vivo para poder leerlo).
+- Los avisos de red del navegador («Failed to load resource») en los tramos sin internet no cuentan como errores de la app; se listan aparte.
+- Comillas rectas o tipográficas (" “ ” y ' ’) se consideran iguales al comparar los textos en inglés; la igualdad exacta se informa aparte.
+Que puede fallar: con la copia sin esta función (v7.84) falla el servidor (404 en todo), la hoja, iPad, «sin servidor», Ajustes, «Borrar todo» y
+los textos; Android y computadora pasan (no cambian). Con tres mutaciones de la v7.85 fuera del repo: el monto en DESCRIPTION tumba
+ok_i_sin_montos y ok_i_desc_cal_desc; subir sin esperar 3 s tumba ok_i_espera_3s_del_ultimo; el servidor sin lista de propiedades tumba
+ok_s_prop_fuera_400_no_guarda. PUERTO=n cambia el puerto (usa n y n+1).
+No comprobado aquí (no hay WebKit ni iPhone): que el iPhone pregunte si te suscribís, «Quitar alertas», cada cuánto vuelve a leer el calendario,
+ni qué hace el sistema con webcal://. Chromium solo deja ver que la app intenta ir al enlace (evento request con esquema webcal).
+"""
+import asyncio, json, os, re, secrets, subprocess, sys, traceback, urllib.request, urllib.error
+from playwright.async_api import async_playwright
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.abspath(os.path.join(AQUI, '..', '..'))
+APPDIR = os.path.abspath(os.environ.get('APP') or os.path.join(RAIZ, 'app'))
+APP = 'file://' + os.path.join(APPDIR, 'index.html')
+SERVIDOR = os.environ.get('SERVIDOR') or os.path.join(os.path.dirname(APPDIR), 'servidor', 'local.mjs')
+CHROME = os.environ.get('CHROME') or None
+SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
+PORT = int(os.environ.get('PUERTO') or 8811)
+API = f'http://localhost:{PORT}'
+CERRADO = PORT + 1   # nadie escucha aquí: «sin servidor»
+RELOJ = '2026-10-02T10:00:00-06:00'   # deudas del ejemplo vencen el 5, 15 y 20: las tres pendientes este mes
+KEY = 'homecoming.v7.proto'
+HEX32 = re.compile(r'^[0-9a-f]{32}$')
+HEX64 = re.compile(r'^[0-9a-f]{64}$')
+
+# ---- textos del spec 6ab.2 (ES / EN) ----
+TX = {
+    'cal_ask_h': ('Tus pagos en el calendario', 'Your payments in your calendar'),
+    'cal_ask': ('Para que tu calendario se actualice solo, guardamos en nuestro servidor el nombre de cada deuda y el día que vence. Los montos no salen de tu teléfono. Quien tenga el enlace puede verlos. «Borrar todo» los borra.',
+                'So your calendar updates by itself, we keep the name of each debt and its due day on our server. Amounts never leave your phone. Anyone with the link can see them. "Delete everything" removes them.'),
+    'cal_ask_ok': ('Agregar a mi calendario', 'Add to my calendar'),
+    'cal_desc': ('Anotalo en Homecoming cuando lo hagás.', 'Record it in Homecoming when you do.'),
+    'cal_on_hint': ('Ya están en tu calendario. Si cambiás tus deudas, se actualizan solos.', "They're in your calendar. If you change your debts, they update by themselves."),
+    'cal_fail': ('No se pudo conectar. Probá otra vez con internet.', "Couldn't connect. Try again with internet."),
+    'cal_off': ('Quitar los recordatorios del servidor', 'Remove the reminders from the server'),
+    'cal_off_done': ('Listo. Quitá también el calendario «Homecoming» en Ajustes del iPhone.', 'Done. Also remove the "Homecoming" calendar in your iPhone Settings.'),
+}
+TX_OPC = {'cal_alerts': ('Si te pregunta, dejá apagado «Quitar alertas». Si no, no te avisa.', 'If it asks, leave "Remove Alerts" off. Otherwise it won\'t remind you.')}
+REM_HINT_ES = 'Un recordatorio por deuda (2 días antes y el mismo día) y otro el día de pago.'   # el texto de antes (rem_hint), su comienzo
+PROPS = {'BEGIN', 'END', 'VERSION', 'PRODID', 'CALSCALE', 'METHOD', 'X-WR-CALNAME', 'REFRESH-INTERVAL', 'X-PUBLISHED-TTL', 'UID', 'DTSTAMP',
+         'DTSTART', 'DURATION', 'RRULE', 'SUMMARY', 'DESCRIPTION', 'ACTION', 'TRIGGER'}
+
+_IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)'
+UA = {
+    'iphone': _IOS + ' Version/17.5 Mobile/15E148 Safari/604.1',
+    'ipad_mac': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15',
+    'ipad_viejo': 'Mozilla/5.0 (iPad; CPU OS 12_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/12.1.2 Mobile/15E148 Safari/604.1',
+    'android': 'Mozilla/5.0 (Linux; Android 14; SM-A146M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36',
+    'mac': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15',
+}
+IPAD_INIT = ("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'MacIntel',configurable:true});"
+             "Object.defineProperty(Navigator.prototype,'maxTouchPoints',{get:()=>5,configurable:true});")
+MAC_INIT = ("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'MacIntel',configurable:true});"
+            "Object.defineProperty(Navigator.prototype,'maxTouchPoints',{get:()=>0,configurable:true});")
+# Lo que la app no puede saber de antemano: el ejemplo de siempre, ya con el plan hecho y sin recorrido ni consejos.
+DATOS = "S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.lang=%s;save();render()"
+
+
+def q(s):
+    return s.replace('“', '"').replace('”', '"').replace('’', "'").replace('‘', "'")
+
+
+def http(method, path, body=None, key=None):
+    h = {}
+    if key:
+        h['Authorization'] = 'Bearer ' + key
+    data = body.encode('utf-8') if isinstance(body, str) else body
+    if data is not None:
+        h['Content-Type'] = 'text/calendar; charset=utf-8'
+    rq = urllib.request.Request(API + path, data=data, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(rq, timeout=10) as r:
+            return r.status, {k.lower(): v for k, v in r.headers.items()}, r.read().decode('utf-8', 'replace')
+    except urllib.error.HTTPError as e:
+        return e.code, {k.lower(): v for k, v in e.headers.items()}, e.read().decode('utf-8', 'replace')
+
+
+def unfold(ics):
+    return ics.replace('\r\n ', '').replace('\r\n\t', '').replace('\n ', '')
+
+
+def lineas(ics):
+    return [x for x in unfold(ics).replace('\r\n', '\n').split('\n') if x]
+
+
+def prop(linea):
+    return re.split(r'[;:]', linea, 1)[0]
+
+
+def ics_ok(n=1, extra=''):
+    ev = ''.join(f'BEGIN:VEVENT\r\nUID:x{i}@t\r\nDTSTAMP:20261002T160000Z\r\nDTSTART:20261005T090000\r\nDURATION:PT15M\r\nRRULE:FREQ=MONTHLY;BYMONTHDAY=5\r\n'
+                 f'SUMMARY:Pagar algo {i}\r\nDESCRIPTION:texto\r\n{extra}BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Pagar\r\nTRIGGER:-P2D\r\nEND:VALARM\r\nEND:VEVENT\r\n'
+                 for i in range(n))
+    return ('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//prueba//ES\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:Homecoming\r\n'
+            'REFRESH-INTERVAL;VALUE=DURATION:PT12H\r\nX-PUBLISHED-TTL:PT12H\r\n' + ev + 'END:VCALENDAR\r\n')
+
+
+# ---------------------------------------------------------------- punto 7: el servidor
+def caso_servidor(R):
+    i1, k1, k2 = secrets.token_hex(16), secrets.token_hex(32), secrets.token_hex(32)
+    body = ics_ok(2)
+    s, _, _ = http('PUT', f'/api/cal/{i1}', body)
+    R['s_put_sin_llave'] = s
+    R['ok_s_put_sin_llave_no'] = s in (400, 401, 403) and http('GET', f'/api/cal/{i1}.ics')[0] == 404
+    s, _, _ = http('PUT', f'/api/cal/{i1}', body, k1)
+    R['s_put_crea'] = s
+    R['ok_s_put_crea'] = 200 <= s < 300
+    s, h, txt = http('GET', f'/api/cal/{i1}.ics')
+    R['s_get'] = [s, h.get('content-type'), h.get('x-robots-tag'), h.get('x-content-type-options')]
+    R['ok_s_get_texto'] = s == 200 and txt == body
+    R['ok_s_get_tipo'] = (h.get('content-type') or '').replace(' ', '').lower() == 'text/calendar;charset=utf-8'
+    R['ok_s_get_noindex'] = 'noindex' in (h.get('x-robots-tag') or '').lower() and (h.get('x-content-type-options') or '').lower() == 'nosniff'
+    s, _, _ = http('PUT', f'/api/cal/{i1}', ics_ok(1), k2)
+    R['s_put_otra_llave'] = s
+    R['ok_s_otra_llave_401'] = s == 401 and http('GET', f'/api/cal/{i1}.ics')[2] == body
+    s, _, _ = http('PUT', f'/api/cal/{i1}', ics_ok(3), k1)
+    R['ok_s_misma_llave_actualiza'] = 200 <= s < 300 and http('GET', f'/api/cal/{i1}.ics')[2] == ics_ok(3)
+    # propiedades fuera de la lista: 400 y no guarda (ni en un id que ya existe ni en uno nuevo)
+    malas = {'LOCATION': 'LOCATION:Casa\r\n', 'ATTACH': 'ATTACH:https://x.example/a\r\n', 'X-OTRA': 'X-EVIL:1\r\n', 'ORGANIZER': 'ORGANIZER:mailto:a@b.c\r\n'}
+    R['s_props_malas'] = {}
+    okp = True
+    for n, ln in malas.items():
+        i2 = secrets.token_hex(16)
+        s1, _, _ = http('PUT', f'/api/cal/{i1}', ics_ok(1, ln), k1)
+        s2, _, _ = http('PUT', f'/api/cal/{i2}', ics_ok(1, ln), k1)
+        R['s_props_malas'][n] = [s1, s2]
+        okp = okp and s1 == 400 and s2 == 400 and http('GET', f'/api/cal/{i2}.ics')[0] == 404 and http('GET', f'/api/cal/{i1}.ics')[2] == ics_ok(3)
+    R['ok_s_prop_fuera_400_no_guarda'] = okp
+    # tiene que empezar en BEGIN:VCALENDAR y terminar en END:VCALENDAR
+    i3 = secrets.token_hex(16)
+    a = http('PUT', f'/api/cal/{i3}', 'hola\r\n' + ics_ok(1), k1)[0]
+    b = http('PUT', f'/api/cal/{i3}', ics_ok(1)[:-len('END:VCALENDAR\r\n')], k1)[0]
+    R['s_bordes'] = [a, b]
+    R['ok_s_bordes_400'] = a == 400 and b == 400 and http('GET', f'/api/cal/{i3}.ics')[0] == 404
+    # tamaño: un calendario válido de ~60 KB entra; uno de ~70 KB no
+    i4, i5 = secrets.token_hex(16), secrets.token_hex(16)
+    chico, grande = ics_ok(240), ics_ok(270)
+    R['s_tamanos'] = [len(chico.encode()), len(grande.encode())]
+    assert len(chico.encode()) < 64 * 1024 < len(grande.encode()), R['s_tamanos']
+    sc, sg = http('PUT', f'/api/cal/{i4}', chico, k1)[0], http('PUT', f'/api/cal/{i5}', grande, k1)[0]
+    R['s_tamanos_estado'] = [sc, sg]
+    R['ok_s_64kb'] = 200 <= sc < 300 and sg == 400 and http('GET', f'/api/cal/{i5}.ics')[0] == 404
+    # id que no es 32 hex: 404
+    malos = ['abc', 'z' * 32, secrets.token_hex(16)[:31], secrets.token_hex(17), '../' + secrets.token_hex(16)]
+    R['s_id_malo'] = [http('GET', f'/api/cal/{m}.ics')[0] for m in malos] + [http('PUT', f'/api/cal/{m}', ics_ok(1), k1)[0] for m in malos[:4]]
+    R['ok_s_id_malo_404'] = all(x == 404 for x in R['s_id_malo'])
+    # DELETE: otra llave 401; con la llave 204 y después 404
+    d1 = http('DELETE', f'/api/cal/{i1}', None, k2)[0]
+    d0 = http('DELETE', f'/api/cal/{i1}')[0]
+    R['s_delete_otra_o_sin'] = [d1, d0]
+    R['ok_s_delete_otra_401'] = d1 == 401 and d0 in (400, 401, 403) and http('GET', f'/api/cal/{i1}.ics')[0] == 200
+    d2 = http('DELETE', f'/api/cal/{i1}', None, k1)[0]
+    R['s_delete'] = d2
+    R['ok_s_delete_204_y_404'] = d2 == 204 and http('GET', f'/api/cal/{i1}.ics')[0] == 404
+
+
+# ---------------------------------------------------------------- la app
+class Tel:
+    """Un teléfono: contexto propio, reloj fijo, HC_API, registro de lo que va a /api/cal/ y de los webcal://."""
+
+    def __init__(s):
+        s.cal = []        # (método, url, authorization, cuerpo)
+        s.webcal = []     # urls webcal:// pedidas
+        s.offline = False
+        s.errs = []
+        s.red = []        # avisos de red en tramos sin internet
+
+    async def abrir(s, b, ua=None, init=(), api=API, lang='es', W=390, H=844):
+        o = dict(viewport={'width': W, 'height': H}, locale='es-CR', timezone_id='America/Costa_Rica', service_workers='block',
+                 reduced_motion='reduce', accept_downloads=True)
+        if ua:
+            o['user_agent'] = ua
+            o['has_touch'] = ua != UA['mac']
+        s.ctx = await b.new_context(**o)
+        s.ctx.set_default_timeout(4000)
+        await s.ctx.add_init_script(f"window.HC_API='{api}';")
+        for x in init:
+            await s.ctx.add_init_script(x)
+
+        async def ruta(route):
+            r = route.request
+            if s.offline:
+                s.cal.append((r.method, r.url, 'OFFLINE', None))
+                return await route.abort('internetdisconnected')
+            h = await r.all_headers()
+            s.cal.append((r.method, r.url, h.get('authorization'), r.post_data))
+            await route.continue_()
+        await s.ctx.route(re.compile(r'.*/api/cal/.*'), ruta)
+        s.ctx.on('request', lambda r: s.webcal.append(r.url) if r.url.lower().startswith('webcal:') else None)
+        s.pg = await s.ctx.new_page()
+
+        def con(m):
+            if m.type != 'error':
+                return
+            (s.red if 'Failed to load resource' in m.text else s.errs).append(m.text)
+        s.pg.on('console', con)
+        s.pg.on('pageerror', lambda e: s.errs.append('pageerror: ' + str(e)))
+        await s.pg.clock.install(time=RELOJ)
+        await s.pg.goto(APP)
+        await s.pg.wait_for_timeout(600)
+        await s.pg.evaluate(DATOS % json.dumps(lang))
+        await s.pg.wait_for_timeout(300)
+        return s
+
+    def puts(s):
+        return [c for c in s.cal if c[0] == 'PUT' and c[2] != 'OFFLINE']
+
+    def dels(s):
+        return [c for c in s.cal if c[0] == 'DELETE' and c[2] != 'OFFLINE']
+
+    async def ls(s):
+        return await s.pg.evaluate("(()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k);}return o})()")
+
+    async def visible(s, texto):
+        return await s.pg.evaluate("""t=>{const all=[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);
+          return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity!==0&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())});
+          const n=x=>x.replace(/[“”]/g,'"').replace(/[’‘]/g,"'").replace(/\\s+/g,' ').trim();return all.some(e=>n(e.innerText||'').includes(n(t)))}""", texto)
+
+    async def boton(s, texto):
+        loc = s.pg.locator('button:visible, [role=button]:visible').filter(has_text=re.compile(r'^\s*' + re.escape(texto) + r'\s*$'))
+        return loc
+
+    async def toque_recordar(s):
+        await s.pg.evaluate("closeSheet(true)")
+        await s.pg.wait_for_timeout(150)
+        await s.pg.evaluate("shMonth()")
+        await s.pg.wait_for_timeout(400)
+        await s.pg.locator('#sheet [data-action=reminders]').click()
+        await s.pg.wait_for_timeout(600)
+
+    async def toast(s):
+        return await s.pg.evaluate("(document.getElementById('toast')||{}).textContent||''")
+
+    async def hint_mes(s):
+        await s.pg.evaluate("closeSheet(true)")
+        await s.pg.wait_for_timeout(150)
+        await s.pg.evaluate("shMonth()")
+        await s.pg.wait_for_timeout(400)
+        return await s.pg.evaluate("document.getElementById('sheet').innerText")
+
+    async def texto_ajustes(s):
+        await s.pg.evaluate("closeSheet(true);shSettings()")
+        await s.pg.wait_for_timeout(350)
+        a = await s.pg.evaluate("document.getElementById('sheet').innerText")
+        await s.pg.evaluate("closeSheet(true);shSettings();shMore()")
+        await s.pg.wait_for_timeout(350)
+        m = await s.pg.evaluate("document.getElementById('sheet').innerText")
+        return a, m
+
+    async def suscribir(s, lang=0):
+        """Toca el botón y, si sale la hoja, «Agregar». Devuelve (id, llave) de la primera subida nueva."""
+        n0 = len(s.puts())
+        await s.toque_recordar()
+        await (await s.boton(TX['cal_ask_ok'][lang])).click()
+        for _ in range(30):
+            if len(s.puts()) > n0:
+                break
+            await s.pg.wait_for_timeout(200)
+        await s.pg.wait_for_timeout(500)
+        p = s.puts()[n0]
+        cid = p[1].split('/api/cal/')[1].split('?')[0]
+        return cid, (p[2] or '')[7:] if (p[2] or '').startswith('Bearer ') else p[2]
+
+    async def cerrar(s):
+        await s.ctx.close()
+
+
+def montos_ausentes(ics, datos):
+    """Ningún monto del ejemplo (mínimo, saldo, póliza, tasa, salario, básicos, presupuesto, ahorro) ni símbolo de moneda ni %."""
+    L = [x for x in lineas(ics) if prop(x) not in ('DTSTAMP', 'DTSTART')]   # fechas y horas tienen cifras que no son montos
+    txt = '\n'.join(L)
+    hallado = [c for c in ('₡', '$', '€', '£', '%') if c in txt]
+    nums = set()
+    for d in datos['debts']:
+        nums |= {d['min'], d['balance'], d['ins']}
+    nums |= {datos['salary'], datos['essentials'], datos['budget'], datos['fund']['balance'], datos['fund']['monthly']}
+    for n in sorted(x for x in nums if x and x >= 1000):
+        n = int(round(n))
+        for f in {str(n), f'{n:,}', f'{n:,}'.replace(',', '.'), f'{n:,}'.replace(',', ' '), f'{n:,}'.replace(',', ' '), f'{n:,}'.replace(',', ' ')}:
+            if f in txt:
+                hallado.append(f)
+    for d in datos['debts']:
+        a = d['apr']
+        for f in {f'{a}%', f'{a} %', str(a).replace('.', ',') + '%', f'{a:.2f}'}:
+            if f in txt:
+                hallado.append(f)
+    return hallado
+
+
+def eventos(ics):
+    ev, cur = [], None
+    for x in lineas(ics):
+        if x == 'BEGIN:VEVENT':
+            cur = []
+        elif x == 'END:VEVENT':
+            ev.append(cur); cur = None
+        elif cur is not None:
+            cur.append(x)
+    return ev
+
+
+async def caso_iphone(b, R):
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    pg = T.pg
+    datos = await pg.evaluate("JSON.parse(JSON.stringify(S))")
+    ls0 = await T.ls()
+    a0, m0 = await T.texto_ajustes()
+    R['ok_i_sin_fila_cal_off_antes'] = TX['cal_off'][0] not in a0 and TX['cal_off'][0] not in m0
+    R['ok_i_hint_antes_rem_hint'] = REM_HINT_ES in await T.hint_mes()
+    # primera vez: la hoja
+    await T.toque_recordar()
+    R['i_hoja'] = [await T.visible(TX['cal_ask_h'][0]), await T.visible(TX['cal_ask'][0]),
+                   await (await T.boton(TX['cal_ask_ok'][0])).count(), await (await T.boton('Cancelar')).count()]
+    R['ok_i_hoja_primera_vez'] = R['i_hoja'][0] and R['i_hoja'][1] and R['i_hoja'][2] == 1 and R['i_hoja'][3] >= 1
+    R['ok_i_hoja_no_sube_ni_abre'] = not T.cal and not T.webcal
+    # «Cancelar» no sube nada
+    await (await T.boton('Cancelar')).first.click()
+    await pg.wait_for_timeout(1500)
+    ls1 = await T.ls()
+    R['ok_i_cancelar_nada'] = not T.cal and not T.webcal and set(ls1) == set(ls0) and not await T.visible(TX['cal_ask'][0])
+    # «Agregar»
+    cid, llave = await T.suscribir()
+    R['i_id'] = cid; R['i_llave_len'] = len(llave or '')
+    R['ok_i_id_32hex'] = bool(HEX32.match(cid))
+    R['ok_i_llave_64hex'] = bool(HEX64.match(llave or ''))
+    st, h, ics = http('GET', f'/api/cal/{cid}.ics')
+    R['ok_i_en_servidor'] = st == 200 and ics == T.puts()[0][3]
+    R['i_webcal'] = list(T.webcal)
+    R['ok_i_abre_webcal'] = f'webcal://localhost:{PORT}/api/cal/{cid}.ics' in T.webcal
+    # qué sube (punto 3)
+    L = lineas(ics)
+    activas = [d for d in datos['debts'] if d['balance'] > 0]
+    R['ok_i_calname'] = 'X-WR-CALNAME:Homecoming' in L
+    R['i_refresh'] = [x for x in L if prop(x) in ('REFRESH-INTERVAL', 'X-PUBLISHED-TTL')]
+    R['ok_i_refresh_12h'] = any(prop(x) == 'REFRESH-INTERVAL' and x.endswith(':PT12H') for x in L) and 'X-PUBLISHED-TTL:PT12H' in L
+    R['ok_i_pagar_cada_deuda'] = all(f'SUMMARY:Pagar {d["name"]}' in L for d in activas)
+    ev = eventos(ics)
+    deu = [e for e in ev if any(x.startswith('SUMMARY:Pagar ') for x in e)]
+    R['i_eventos'] = [len(ev), len(deu)]
+    # DESCRIPTION de cada evento de deuda (la del evento, antes del primer VALARM)
+    desc_ev = []
+    for e in deu:
+        top = e[:e.index('BEGIN:VALARM')] if 'BEGIN:VALARM' in e else e
+        desc_ev += [x[len('DESCRIPTION:'):] for x in top if x.startswith('DESCRIPTION:')]
+    R['i_desc'] = sorted(set(desc_ev))
+    R['ok_i_desc_cal_desc'] = len(deu) == len(activas) and desc_ev and all(x == TX['cal_desc'][0] for x in desc_ev) and len(desc_ev) == len(deu)
+    R['ok_i_avisos_2d_y_mismo_dia'] = all('TRIGGER:-P2D' in e and 'TRIGGER:PT0M' in e and any(x.startswith('RRULE:') for x in e) for e in deu)
+    R['ok_i_dia_de_pago'] = len(ev) == len(activas) + 1
+    R['i_montos_hallados'] = montos_ausentes(ics, datos)
+    R['ok_i_sin_montos'] = not R['i_montos_hallados'] and (llave or 'x') not in ics
+    R['i_props_fuera'] = sorted({prop(x) for x in L} - PROPS)
+    R['ok_i_solo_props_de_la_lista'] = not R['i_props_fuera']
+    # punto 5: id y llave solo en el teléfono, en una clave aparte
+    ls2 = await T.ls()
+    R['i_claves_nuevas'] = sorted(set(ls2) - set(ls0))
+    R['ok_i_guardado_aparte'] = any(cid in v and (llave or '') in v for k, v in ls2.items() if k != KEY) and cid not in ls2.get(KEY, '') and (llave or 'x') not in ls2.get(KEY, '')
+    sj = await pg.evaluate("JSON.stringify(S)")
+    sh = await pg.evaluate("typeof shared==='function'?JSON.stringify(shared()):''")
+    R['ok_i_no_en_S'] = cid not in sj and (llave or 'x') not in sj and cid not in sh and (llave or 'x') not in sh
+    # cal_on_hint debajo del botón, en vez de rem_hint
+    hm = await T.hint_mes()
+    R['ok_i_cal_on_hint'] = TX['cal_on_hint'][0] in hm and REM_HINT_ES not in hm
+    # fila de Ajustes con suscripción
+    a1, m1 = await T.texto_ajustes()
+    R['ok_i_fila_cal_off_con_suscripcion'] = TX['cal_off'][0] in a1 or TX['cal_off'][0] in m1
+    await pg.evaluate("closeSheet(true)")
+    # punto 4: al día solo, 3 s después del último cambio
+    n0 = len(T.puts())
+    await pg.wait_for_timeout(4000)
+    R['ok_i_quieto_sin_cambios'] = len(T.puts()) == n0
+    await pg.evaluate("S.debts.find(d=>d.id==='d1').name='Tarjeta Uno';save()")
+    await pg.wait_for_timeout(1500)
+    await pg.evaluate("S.debts.find(d=>d.id==='d1').name='Tarjeta Dos';save()")
+    await pg.wait_for_timeout(2000)
+    R['i_puts_a_los_2s_del_ultimo'] = len(T.puts()) - n0
+    R['ok_i_espera_3s_del_ultimo'] = len(T.puts()) == n0
+    await pg.wait_for_timeout(2500)
+    nuevos = T.puts()[n0:]
+    R['i_puts_despues'] = len(nuevos)
+    R['ok_i_sube_una_vez_al_cambiar'] = len(nuevos) == 1 and nuevos[0][1].endswith('/api/cal/' + cid) and 'SUMMARY:Pagar Tarjeta Dos' in lineas(http('GET', f'/api/cal/{cid}.ics')[2])
+    R['ok_i_misma_llave'] = all((p[2] or '') == 'Bearer ' + (llave or '') for p in T.puts())
+    # sin cambios: no sube (aunque pase el tiempo y DTSTAMP sea otro)
+    n1 = len(T.puts())
+    await pg.wait_for_timeout(1500)
+    await pg.evaluate("save()")
+    await pg.wait_for_timeout(1000)
+    await pg.evaluate("S.debts.find(d=>d.id==='d1').name='Tarjeta Dos';save()")
+    await pg.wait_for_timeout(4500)
+    R['i_puts_sin_cambio'] = len(T.puts()) - n1
+    R['ok_i_sin_cambio_no_sube'] = len(T.puts()) == n1
+    # un cambio que no toca el calendario (el ahorro) tampoco sube
+    await pg.evaluate("S.fund.balance+=1000;save()")
+    await pg.wait_for_timeout(4500)
+    R['ok_i_cambio_ajeno_no_sube'] = len(T.puts()) == n1
+    # sin internet: lo intenta al volver a abrir la app
+    T.offline = True
+    await pg.evaluate("S.debts.find(d=>d.id==='d1').name='Tarjeta Tres';save()")
+    await pg.wait_for_timeout(4500)
+    R['ok_i_sin_internet_no_llega'] = 'SUMMARY:Pagar Tarjeta Dos' in lineas(http('GET', f'/api/cal/{cid}.ics')[2])
+    T.offline = False
+    n2 = len(T.puts())
+    await pg.reload(); await pg.wait_for_timeout(5000)
+    R['i_puts_al_volver'] = len(T.puts()) - n2
+    R['ok_i_al_volver_sube'] = 'SUMMARY:Pagar Tarjeta Tres' in lineas(http('GET', f'/api/cal/{cid}.ics')[2])
+    # tocar otra vez: sin hoja, el mismo id, abre el mismo enlace
+    w0, n3 = len(T.webcal), len(T.puts())
+    await T.toque_recordar()
+    hoja2 = await T.visible(TX['cal_ask'][0])
+    if hoja2:   # si igual sale la hoja, se sigue para ver el id
+        await (await T.boton(TX['cal_ask_ok'][0])).click()
+    await pg.wait_for_timeout(1500)
+    ids = {p[1].split('/api/cal/')[1] for p in T.puts()}
+    R['i_otra_vez'] = {'hoja': hoja2, 'puts': len(T.puts()) - n3, 'ids': len(ids), 'webcal': T.webcal[w0:]}
+    R['ok_i_otra_vez_sin_hoja'] = not hoja2
+    R['ok_i_otra_vez_mismo_id'] = ids == {cid} and len(T.puts()) - n3 >= 1
+    R['ok_i_otra_vez_mismo_enlace'] = T.webcal[w0:] == [f'webcal://localhost:{PORT}/api/cal/{cid}.ics']
+    # respaldo (archivo) y CSV: ni el id ni la llave (punto 5)
+    await pg.evaluate("closeSheet(true);shSettings();shMore()"); await pg.wait_for_timeout(350)
+    async with pg.expect_download() as dl:
+        await pg.locator('#sheet [data-action=backup]').click()
+    arch = open(await (await dl.value).path(), encoding='utf-8').read()
+    await pg.evaluate("closeSheet(true);shSettings();shMore()"); await pg.wait_for_timeout(350)
+    async with pg.expect_download() as dl2:
+        await pg.locator('#sheet [data-action=csv]').click()
+    csv = open(await (await dl2.value).path(), encoding='utf-8').read()
+    R['ok_i_respaldo_sin_id_ni_llave'] = len(arch) > 200 and 'Tarjeta Tres' in arch and cid not in arch and (llave or 'x') not in arch and cid not in csv and (llave or 'x') not in csv
+    sj = await pg.evaluate("JSON.stringify(S)")
+    R['ok_i_no_en_S_al_final'] = cid not in sj and (llave or 'x') not in sj
+    R['errores_iphone'] = T.errs; R['red_iphone'] = T.red
+    await T.cerrar()
+    return cid
+
+
+async def caso_mismo_calendario(b, R):
+    """Punto 3: «el mismo calendario de hoy» con tres cambios. Se compara con el archivo que baja Android con los mismos datos y el mismo reloj."""
+    A = Tel(); await A.abrir(b, UA['android'])
+    await A.pg.evaluate("closeSheet(true);shMonth()"); await A.pg.wait_for_timeout(400)
+    async with A.pg.expect_download() as dl:
+        await A.pg.locator('#sheet [data-action=reminders]').click()
+    archivo = open(await (await dl.value).path(), encoding='utf-8').read()
+    R['errores_mismo_android'] = A.errs
+    await A.cerrar()
+    I = Tel(); await I.abrir(b, UA['iphone'])
+    cid, _ = await I.suscribir()
+    sub = http('GET', f'/api/cal/{cid}.ics')[2]
+    R['errores_mismo_iphone'] = I.errs
+    await I.cerrar()
+    fuera = ('DTSTAMP', 'DESCRIPTION', 'X-WR-CALNAME', 'REFRESH-INTERVAL', 'X-PUBLISHED-TTL')
+    fa = [x for x in lineas(archivo) if prop(x) not in fuera]
+    fs = [x for x in lineas(sub) if prop(x) not in fuera]
+    R['mismo_solo_en_archivo'] = [x for x in fa if x not in fs][:10]
+    R['mismo_solo_en_suscripcion'] = [x for x in fs if x not in fa][:10]
+    R['ok_mismo_calendario_salvo_lo_dicho'] = fa == fs and len(fa) > 20
+    # las DESCRIPTION de los avisos (VALARM) quedan como en el archivo; solo cambia la del evento de deuda
+    da = [x for x in lineas(archivo) if x.startswith('DESCRIPTION:') and 'Pago del mes' not in x]
+    ds = [x for x in lineas(sub) if x.startswith('DESCRIPTION:') and x != 'DESCRIPTION:' + TX['cal_desc'][0]]
+    R['ok_mismo_avisos_igual'] = da == ds
+
+
+async def caso_ipad(b, R):
+    for nombre, ua, init in (('ipad_mac', UA['ipad_mac'], [IPAD_INIT]), ('ipad_viejo', UA['ipad_viejo'], [])):
+        T = Tel(); await T.abrir(b, ua, init)
+        await T.toque_recordar()
+        hoja = await T.visible(TX['cal_ask_h'][0]) and await T.visible(TX['cal_ask'][0])
+        R[f'ok_{nombre}_hoja'] = hoja
+        if hoja:
+            await (await T.boton(TX['cal_ask_ok'][0])).click()
+            await T.pg.wait_for_timeout(1500)
+            p = T.puts()
+            cid = p[0][1].split('/api/cal/')[1] if p else ''
+            R[f'ok_{nombre}_sube_y_abre'] = bool(p) and f'webcal://localhost:{PORT}/api/cal/{cid}.ics' in T.webcal
+        R[f'errores_{nombre}'] = T.errs
+        await T.cerrar()
+
+
+async def caso_sin_servidor(b, R):
+    T = Tel(); await T.abrir(b, UA['iphone'], api=f'http://localhost:{CERRADO}')
+    ls0 = await T.ls()
+    await T.toque_recordar()
+    R['ok_ss_hoja'] = await T.visible(TX['cal_ask'][0])
+    await (await T.boton(TX['cal_ask_ok'][0])).click()
+    await T.pg.wait_for_timeout(2500)
+    tt = await T.toast()
+    R['ss_toast'] = tt
+    R['ok_ss_cal_fail'] = TX['cal_fail'][0] in tt
+    ls1 = await T.ls()
+    nuevos = {k: v for k, v in ls1.items() if k not in ls0}
+    cambiados = {k for k in ls1 if k in ls0 and ls1[k] != ls0[k]}
+    hex_en = [k for k, v in ls1.items() if re.search(r'\b[0-9a-f]{32}\b', v) and not re.search(r'\b[0-9a-f]{32}\b', ls0.get(k, ''))]
+    R['ss_ls'] = {'nuevas': sorted(nuevos), 'cambiadas': sorted(cambiados), 'con_hex32': hex_en}
+    R['ok_ss_nada_guardado'] = not nuevos and not hex_en
+    R['ok_ss_no_abre_webcal'] = not T.webcal
+    R['ss_intentos'] = [c[0] for c in T.cal]
+    # sin nada guardado, la próxima vez vuelve a salir la hoja
+    await T.pg.evaluate("closeSheet(true)"); await T.pg.wait_for_timeout(300)
+    await T.toque_recordar()
+    R['ok_ss_otra_vez_hoja'] = await T.visible(TX['cal_ask'][0])
+    hm = await T.hint_mes()
+    R['ok_ss_hint_sigue_rem_hint'] = REM_HINT_ES in hm and TX['cal_on_hint'][0] not in hm
+    R['errores_sin_servidor'] = T.errs; R['red_sin_servidor'] = T.red
+    await T.cerrar()
+
+
+async def caso_quitar(b, R):
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    cid, llave = await T.suscribir()
+    R['ok_q_suscrito'] = http('GET', f'/api/cal/{cid}.ics')[0] == 200
+    await T.pg.evaluate("closeSheet(true);shSettings()"); await T.pg.wait_for_timeout(350)
+    fila = await T.boton(TX['cal_off'][0])
+    if not await fila.count():
+        await T.pg.evaluate("closeSheet(true);shSettings();shMore()"); await T.pg.wait_for_timeout(350)
+        fila = await T.boton(TX['cal_off'][0])
+    if not await fila.count():   # una fila puede no ser <button>: se busca por texto
+        fila = T.pg.locator('#sheet').get_by_text(TX['cal_off'][0], exact=True)
+    await fila.first.click(); await T.pg.wait_for_timeout(500)
+    R['ok_q_confirma_antes'] = await T.pg.evaluate("document.getElementById('confirm').classList.contains('open')") and not T.dels() and http('GET', f'/api/cal/{cid}.ics')[0] == 200
+    # «Cancelar» en la confirmación no borra
+    await T.pg.click('#confirmNo'); await T.pg.wait_for_timeout(800)
+    R['ok_q_cancelar_no_borra'] = not T.dels() and http('GET', f'/api/cal/{cid}.ics')[0] == 200
+    await fila.first.click(); await T.pg.wait_for_timeout(500)
+    await T.pg.click('#confirmYes'); await T.pg.wait_for_timeout(1500)
+    R['q_toast'] = await T.toast()
+    R['ok_q_cal_off_done'] = TX['cal_off_done'][0] in R['q_toast']
+    R['ok_q_borrado_servidor'] = http('GET', f'/api/cal/{cid}.ics')[0] == 404 and any(d[1].endswith('/api/cal/' + cid) and d[2] == 'Bearer ' + llave for d in T.dels())
+    ls = await T.ls()
+    R['ok_q_sin_clave_local'] = not any(cid in v or llave in v for v in ls.values())
+    a, m = await T.texto_ajustes()
+    R['ok_q_fila_se_va'] = TX['cal_off'][0] not in a and TX['cal_off'][0] not in m
+    hm = await T.hint_mes()
+    R['ok_q_hint_vuelve'] = REM_HINT_ES in hm and TX['cal_on_hint'][0] not in hm
+    # los datos de la persona no se tocan
+    R['ok_q_datos_quedan'] = await T.pg.evaluate("S.debts.length===3&&S.payments.length>0")
+    R['errores_quitar'] = T.errs
+    await T.cerrar()
+
+
+async def borrar_todo(T):
+    await T.pg.evaluate("closeSheet(true);shSettings();shMore()"); await T.pg.wait_for_timeout(350)
+    await T.pg.locator('#sheet [data-action=reset]').click(); await T.pg.wait_for_timeout(400)
+    await T.pg.click('#confirmYes'); await T.pg.wait_for_timeout(1500)
+
+
+async def caso_borrar_todo(b, R):
+    # con internet
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    cid, llave = await T.suscribir()
+    await borrar_todo(T)
+    R['ok_b_borra_servidor'] = http('GET', f'/api/cal/{cid}.ics')[0] == 404
+    ls = await T.ls()
+    R['ok_b_borra_clave_local'] = not any(cid in v or llave in v for v in ls.values())
+    R['errores_borrar'] = T.errs
+    await T.cerrar()
+    # sin internet: queda pendiente y se borra al volver
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    cid, llave = await T.suscribir()
+    T.offline = True
+    await borrar_todo(T)
+    R['ok_b_sin_internet_sigue_en_servidor'] = http('GET', f'/api/cal/{cid}.ics')[0] == 200
+    T.offline = False
+    await T.pg.reload(); await T.pg.wait_for_timeout(4000)
+    R['b_dels_al_volver'] = [(d[0], d[1].split('/api/cal/')[1]) for d in T.dels()]
+    R['ok_b_al_volver_borra'] = http('GET', f'/api/cal/{cid}.ics')[0] == 404
+    ls = await T.ls()
+    R['ok_b_al_volver_sin_clave'] = not any(cid in v or llave in v for v in ls.values())
+    R['errores_borrar_sin_internet'] = T.errs; R['red_borrar_sin_internet'] = T.red
+    await T.cerrar()
+
+
+async def caso_android_compu(b, R):
+    for nombre, ua, init in (('android', UA['android'], []), ('compu', None, []), ('mac', UA['mac'], [MAC_INIT])):
+        T = Tel(); await T.abrir(b, ua, init)
+        await T.pg.evaluate("closeSheet(true);shMonth()"); await T.pg.wait_for_timeout(400)
+        try:
+            async with T.pg.expect_download(timeout=3000) as dl:
+                await T.pg.locator('#sheet [data-action=reminders]').click()
+            d = await dl.value
+            txt = open(await d.path(), encoding='utf-8').read()
+            nom = d.suggested_filename
+        except Exception as ex:
+            txt, nom = '', 'sin descarga: ' + type(ex).__name__
+        await T.pg.wait_for_timeout(800)
+        R[f'{nombre}_archivo'] = nom
+        R[f'ok_{nombre}_archivo_como_antes'] = nom.endswith('.ics') and 'BEGIN:VCALENDAR' in txt and 'Pago del mes:' in unfold(txt)
+        R[f'ok_{nombre}_sin_hoja_ni_servidor'] = not await T.visible(TX['cal_ask'][0]) and not T.cal and not T.webcal
+        R[f'errores_{nombre}'] = T.errs
+        await T.cerrar()
+
+
+async def caso_textos(b, R):
+    T = Tel(); await T.abrir(b, UA['iphone'])
+    d = await T.pg.evaluate("JSON.parse(JSON.stringify({es:I18N.es,en:I18N.en}))")
+    falta, distinto, exacto = [], [], []
+    for k, (es, en) in list(TX.items()) + [(k, v) for k, v in TX_OPC.items() if k in d['es'] or k in d['en']]:
+        for lg, v in (('es', es), ('en', en)):
+            got = d[lg].get(k)
+            if got is None:
+                falta.append(f'{lg}.{k}')
+            elif q(got) != q(v):
+                distinto.append({'clave': f'{lg}.{k}', 'app': got, 'spec': v})
+            elif got != v:
+                exacto.append(f'{lg}.{k}')
+    R['t_faltan'] = falta; R['t_distintos'] = distinto; R['t_solo_comillas_distintas'] = exacto
+    R['ok_t_textos_es_en'] = not falta and not distinto
+    R['ok_t_paridad'] = sorted(k for k in d['es'] if k.startswith('cal_')) == sorted(k for k in d['en'] if k.startswith('cal_'))
+    R['t_cal_alerts'] = 'cal_alerts' in d['es']
+    R['errores_textos'] = T.errs
+    await T.cerrar()
+
+
+async def caso_ingles(b, R):
+    T = Tel(); await T.abrir(b, UA['iphone'], lang='en')
+    await T.toque_recordar()
+    R['ok_en_hoja_titulo_y_botones'] = await T.visible(TX['cal_ask_h'][1]) and await (await T.boton('Cancel')).count() >= 1 and await (await T.boton(TX['cal_ask_ok'][1])).count() == 1
+    R['ok_en_hoja_texto'] = await T.visible(TX['cal_ask'][1])
+    cid = ''
+    if await (await T.boton(TX['cal_ask_ok'][1])).count():
+        await (await T.boton(TX['cal_ask_ok'][1])).click(); await T.pg.wait_for_timeout(1500)
+        cid = T.puts()[0][1].split('/api/cal/')[1] if T.puts() else ''
+    L = lineas(http('GET', f'/api/cal/{cid}.ics')[2]) if cid else []
+    R['ok_en_calendario'] = 'SUMMARY:Pay Tarjeta BAC' in L and 'DESCRIPTION:' + TX['cal_desc'][1] in L and 'X-WR-CALNAME:Homecoming' in L
+    R['ok_en_hint'] = q(TX['cal_on_hint'][1]) in q(await T.hint_mes())
+    R['errores_ingles'] = T.errs
+    await T.cerrar()
+
+
+CASOS = ['servidor', 'iphone', 'mismo_calendario', 'ipad', 'sin_servidor', 'quitar', 'borrar_todo', 'android_compu', 'textos', 'ingles']
+
+
+async def principal():
+    R = {'app': APPDIR, 'servidor_js': SERVIDOR}
+    srv = subprocess.Popen(['node', SERVIDOR, str(PORT)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    srv.stdout.readline()
+    try:
+        async with async_playwright() as p:
+            b = await p.chromium.launch(executable_path=CHROME)
+            for c in CASOS:
+                if SOLO and c not in SOLO:
+                    continue
+                try:
+                    if c == 'servidor':
+                        caso_servidor(R)
+                    else:
+                        await globals()['caso_' + c](b, R)
+                    R[f'ok_{c}_sin_excepcion'] = True
+                except Exception as ex:
+                    R[f'ok_{c}_sin_excepcion'] = False
+                    R[f'excepcion_{c}'] = (type(ex).__name__ + ': ' + str(ex)).split('\n')[0][:300]
+                    R[f'traza_{c}'] = traceback.format_exc().strip().split('\n')[-3:]
+            await b.close()
+    finally:
+        srv.terminate()
+    errs = {k: v for k, v in R.items() if k.startswith('errores_') and v}
+    R['ok_cero_errores_de_consola'] = not errs
+    fallan = sorted(k for k, v in R.items() if k.startswith('ok_') and v is not True)
+    R['fallan'] = fallan
+    print(json.dumps(R, ensure_ascii=False, indent=1))
+    assert not fallan, 'fallan: ' + ', '.join(fallan)
+
+
+if __name__ == '__main__':
+    asyncio.run(principal())
