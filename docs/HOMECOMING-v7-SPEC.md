@@ -4116,6 +4116,8 @@ Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, 
 - Un pago repartido cuenta como **un** pago extra para los logros (`extraCount`) y no gana «Dos pagos el mismo día» (`s_double`) por sí solo.
 - El historial de cada deuda muestra su parte como un pago extra, igual que hoy.
 - El respaldo y los archivos aceptan `grp` (un id, como `debt`).
+- Si cambia algo desde otro teléfono con la hoja abierta (revisor del código de v7.84, H2–H4; sin texto nuevo): si la deuda elegida ya quedó en ₡0, la hoja se cierra sin guardar, como cuando la quitaron (F6); una deuda en ₡0 nunca recibe una parte de ₡0; si quitaron la deuda de «¿A dónde va lo que sobra?», el botón no anota y la hoja se rehace con la sugerencia nueva; si ya no alcanza ni con todas, el aviso, el botón, el campo y las cajitas se rehacen juntos.
+- Pendiente, decide Wilmer (revisor de pruebas de v7.84, hallazgo 2): con céntimos, una parte de ₡0,60 se muestra «₡1» y las partes mostradas pueden no sumar el {rest} mostrado. Lo que se guarda es exacto.
 - Inglés: `extra_pass` «{name} owes {balance}. I suggest moving the other {rest} to {next}.»; `extra_pass_n` «{name} owes {balance}. I suggest splitting the other {rest} like this: {parts}.»; `f_extra_rest` «Where does the rest go?»; `confirm_extra_pass` «Save and move the rest»; `extra_over_all` «Your debts add up to {total}. Log up to that amount.»; `pay_toast_n` «Payment saved on {n} debts. {hours} hours home.».
 
 ### 6aa.4 · Prueba (la escribe otro, desde este texto)
