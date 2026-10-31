@@ -22,11 +22,11 @@
 ## 2. La comparación justa: Splitwise
 
 Splitwise hace lo mismo que Tricount, pero es una empresa independiente (Splitwise, Inc.), sin banco detrás. Cobra:
-- Ficha de la App Store (EE. UU.): «Splitwise Pro» con compras de US$2,99 a US$39,99; las más claras son **US$4,99 al mes y US$39,99 al año**. «If you don't buy Splitwise Pro, you can keep using Splitwise for free.»
+- Ficha de la App Store (EE. UU.): «Splitwise Pro» con compras de US$2,99 a US$39,99; la ficha no dice qué precio es de qué plan; **US$4,99 al mes y US$39,99 al año parecen ser los planes de EE. UU.** (lo mismo dicen dos blogs; no comprobado en la app). «If you don't buy Splitwise Pro, you can keep using Splitwise for free.»
 - Lo que cobra (según la ficha): gráficos de gasto por categoría, escaneo de recibos, respaldo en JSON, conversión de moneda, búsqueda en todo el historial, 10 GB para recibos.
 - Lo que deja gratis: dividir y anotar gastos. Reseñas y blogs dicen que la versión gratis tiene anuncios y un tope de 3 a 5 gastos por día; Splitwise no publica la cifra (no comprobado).
 
-**Tu precio (US$4,99 al mes, US$29,99 al año) es el mismo que Splitwise al mes, y más barato al año.** Splitwise es la referencia correcta, porque tampoco tiene un banco que le pague.
+**Tu precio (US$4,99 al mes, US$29,99 al año) parece igual al de Splitwise al mes, y más barato al año.** Splitwise sirve de referencia porque tampoco tiene un banco que le pague. Pero divide cuentas; no es una app de deuda ni de presupuesto. Las apps de presupuesto (YNAB, Monefy, Spendee, Wallet) no las revisé en este informe.
 
 ## 3. Lo que Tricount da gratis y Homecoming cobra
 
@@ -59,11 +59,17 @@ Personas pagando para llegar a US$150 al mes:
 | Mezcla | Sin IVA dentro | Con IVA dentro |
 |---|---|---|
 | Todos anuales | 71 | 80 |
-| 70 % anual, 30 % mensual | 54 | 61 |
-| Mitad y mitad | 47 | 53 |
-| Todos mensuales | 35 | 40 |
+| 70 % anual, 30 % mensual | 55 | 62 |
+| Mitad y mitad | 48 | 54 |
+| Todos mensuales | 36 | 40 |
 
-**Unas 35 a 80 personas pagando cubren la meta.** Cuántas personas usando la app hace falta depende de cuántas pagan. No tengo una fuente para Costa Rica. Con el 2 % que usó Tablero el 14 oct: 1.750 a 4.000 personas activas. Con 5 %: 700 a 1.600.
+Las cifras están redondeadas hacia arriba (36 × US$4,24 = US$152,64 llega; 35 no).
+
+**Unas 36 a 80 personas pagando cubren la meta.** Cuántas personas usando la app hace falta depende de cuántas pagan. No tengo una fuente para Costa Rica. Con el 2 % que supuso Tablero el 14 oct (supuesto del project, no un dato): 1.800 a 4.000 personas activas. Con 5 %: 720 a 1.600.
+
+**Ningún precio cubre los US$150 durante la beta.** La beta es chica y no cobra. Hasta tener unos miles de personas usando la app, las herramientas las pagás vos, cobrés o no.
+
+El 15 % de Apple no es automático: hay que inscribirse al Small Business Program. Si no, la comisión es 30 %.
 
 Sobre el IVA: Hacienda cobra 13 % a servicios digitales del exterior que estén en su lista, y lo cobra el banco de la tarjeta, encima del precio (crhoy, Observador, La Nación). Si Apple está en la lista, la persona paga ~US$5,64 al mes o ~US$33,89 al año, y a vos te llega el neto sin IVA. No comprobé que Apple esté en la lista de hoy (en 2020 estaba iTunes, según el titular de La Nación). Es pregunta para el contador, que ya está en la lista de antes de lanzar.
 
@@ -73,7 +79,9 @@ Sobre el IVA: Hacienda cobra 13 % a servicios digitales del exterior que estén 
 
 **No cobrés «como ellos».** «Como ellos» es cobrar cero al usuario, y eso solo funciona porque un banco paga la cuenta para ganar clientes. Homecoming no tiene ese banco. Con cero, no llegás a los US$150.
 
-**Mantené el precio: US$4,99 al mes y US$29,99 al año.** Es lo que cobra Splitwise, la app del mismo tipo que no tiene banco detrás.
+**Mantené el precio: US$4,99 al mes y US$29,99 al año.** Parece ser lo que cobra Splitwise, que no tiene banco detrás. Bajarlo a US$2,99 pide 60 personas pagando al mes en lugar de 36 (todos mensuales), y nada indica que un precio más bajo traiga tanta gente más.
+
+**Agregá una prueba gratis de 7 días en el plan anual** (idea de Fable). No cuesta nada. Que suba cuántos pagan es una idea común en apps, pero no tengo un dato que lo mida.
 
 **Gratis (cambio que necesita tu sí):**
 - Todo lo de salir de la deuda, como ya dice la regla del 29 set.
@@ -81,9 +89,15 @@ Sobre el IVA: Hacienda cobra 13 % a servicios digitales del exterior que estén 
 - El respaldo a mano y exportar, como hoy.
 
 **PRO:**
-- El presupuesto por grupo con montos y barras (spec 6k), cuando exista.
+- El presupuesto por grupo con montos y barras (spec 6k), cuando exista. Ojo: no necesita servidor. Va en PRO porque es lo extra, como los gráficos por categoría que cobra Splitwise, no porque cueste. La regla del 29 set no lo impide: no toca la matemática, el plan, los recordatorios ni los logros.
 - Respaldo automático, varios teléfonos y la pareja. Son lo único con costo de servidor cada mes.
 - Más adelante, lo que Splitwise cobra y vos no tenés: gráficos por grupo, historial largo, foto del recibo.
+
+**Otros caminos que pesé (con Fable):**
+- **Pago único** (por ejemplo US$19,99, neto ~US$17): pide unas 9 compras nuevas cada mes, para siempre, contra un costo que se repite cada mes. No.
+- **Propina** (botón «Apoyá la app»): Fable estima que la deja 0,5 % a 1 % de la gente, con US$1 a US$5; con 1.000 personas, US$10 a US$50 al mes. Es su estimado, sin fuente. Puede convivir con el PRO; no alcanza sola.
+- **Precio en colones:** hasta donde sé, la App Store de Costa Rica cobra en dólares y Google Play permite colones. No lo comprobé. No cambia la meta.
+- **Google Play:** no lo revisé. Hasta donde sé, cobra 15 % en suscripciones, igual que Apple con el programa chico. No comprobado hoy.
 
 **Riesgo de mi recomendación:** si anotar gastos pasa a gratis, el PRO de la beta queda casi vacío hasta que existan el presupuesto 6k y el respaldo automático. Hoy eso no cambia la plata, porque en la beta no se cobra (spec, «en la beta no se cobra»). Sí cambia qué preguntás en la beta sobre si pagarían.
 
@@ -96,5 +110,6 @@ Sobre el IVA: Hacienda cobra 13 % a servicios digitales del exterior que estén 
 - **Sifted, resultados 2024 de bunq** (sifted.eu/articles/bunq-profitability-us-expansion). Secundario, financiado en parte por el Financial Times. No leí el informe anual de bunq.
 - **Centro de ayuda y blog de Tricount, La Libre**: solo los leí en el resumen del buscador. Las páginas tricount.com, help.tricount.com, blog.tricount.com, bunq.com y lalibre.be están bloqueadas en la red de este entorno.
 - **Precios de bunq** (fintechcompass.net, winfuture.de y otros por el buscador). Sitios de reseñas, a veces con enlaces de afiliados; se contradicen en un precio.
+- **Consulta con Fable** (31 oct, esfuerzo high): rehízo las cuentas, corrigió 5 celdas redondeadas hacia abajo y propuso la prueba gratis, el pago único y la propina. Sus estimados de propina no tienen fuente.
 - **Tope diario y anuncios de Splitwise** (getfinny.app, itvoice.in, Trustpilot por el buscador). Blogs de competidores y reseñas. Débiles; por eso digo «según reseñas».
 - **IVA 13 % en Costa Rica** (crhoy.com, observador.cr, nacion.com por el buscador). Prensa costarricense; no leí la resolución de Hacienda.
