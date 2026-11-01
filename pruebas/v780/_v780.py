@@ -183,9 +183,14 @@ def quincena(est, hoy, mp, m):
 
     def pl(u, v):
         return -u if (u < 0 and v >= -u) else (-v if (v < 0 and u >= -v) else None)
-    # N9 con 6ad.2 («La frase de la quincena sale con el número nuevo»): con lo que resta > 0, hasta el 15 con q1' y q2; desde el 16 con q1 y q2
-    move = pl(q1p, q2) if (Gh > 0 and h == 1) else pl(q1, q2)
-    short = (-qhp) if (move is None and qh >= 0 and qhp < 0) else None
+    # N9 con 6ad.2: hasta el 15 con q1' y q2 (y «Esta quincena no alcanza…» como siempre); 6ad.2 «La frase de la quincena desde el 16» (Wilmer, tarjeta
+    # 1 nov 10:11:41Z, «A: usar la cajita»): del 16 al fin de mes «Pasá…» sale de las cajitas, q1 y q2' (= q2 − G), y «Esta quincena no alcanza…» no sale
+    if h == 1:
+        move = pl(q1p, q2) if Gh > 0 else pl(q1, q2)
+        short = (-qhp) if (move is None and qh >= 0 and qhp < 0) else None
+    else:
+        move = pl(q1, q2p)
+        short = None
     return dict(a1=a1, a2=a2, e1=e1, e2=e2, y1=y1, y2=y2, q1=q1, q2=q2, h=h, I=I, Gh=Gh, G=Gh, qh=qh, qhp=qhp, q1p=q1p, q2p=q2p,
                 move=move, short=short, suma=q1 + q2)
 

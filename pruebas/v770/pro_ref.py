@@ -342,7 +342,11 @@ def quincena(est, hoy, parts, filas):
         if v < 0 and u >= -v:
             return -v
         return None
-    move = pasa(q1p, q2) if (Gh > 0 and h == 1) else pasa(q1, q2)
-    short = -qhp if (move is None and qh >= 0 and qhp < 0) else None
+    if h == 1:       # hasta el 15, como en N9 y N10 (6ad.2 no lo cambia)
+        move = pasa(q1p, q2) if Gh > 0 else pasa(q1, q2)
+        short = -qhp if (move is None and qh >= 0 and qhp < 0) else None
+    else:            # 6ad.2 «La frase de la quincena desde el 16» (Wilmer, tarjeta 1 nov 10:11:41Z, «A: usar la cajita»): con q1 y q2' (= q2 − G); sin «no alcanza»
+        move = pasa(q1, q2p)
+        short = None
     return dict(a1=a1, a2=a2, e1=e1, e2=e2, y1=y1, y2=y2, dA=dA, dB=dB, s1=e1 + dA + y1, s2=e2 + dB + y2 + fund, q1=q1, q2=q2, h=h, I=I,
                 Gh=Gh, G=Gh, qh=qh, qhp=qhp, q1p=q1p, q2p=q2p, move=move, short=short)
