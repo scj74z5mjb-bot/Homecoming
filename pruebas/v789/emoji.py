@@ -83,14 +83,15 @@ Apple y VoiceOver se miran en el teléfono (6ac.4).
 
 Uso (desde la raíz del repo):
   CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python pruebas/v789/emoji.py [carpeta-de-la-app]    # APP=carpeta también
-  SOLO=e04 ... ; V788=<carpeta de la v7.88> (por defecto /tmp/claude-0/w788-fin/app) para e01 y e05.
+  SOLO=e04 ... ; V788=<carpeta app de la v7.88> para e01 y e05. La v7.88 es app/ de proto/v788 @ 1aa53ed6; sin V788 se usa
+  /tmp/claude-0/w788-fin/app o se saca con `git archive 1aa53ed6 app` del repo; si no se puede, e01 y e05 fallan (ok_*v788_disponible).
 """
 import asyncio, json, os, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 from _e789 import *  # noqa: E402,F401,F403
-from _e789 import (abrir, est, grp_con, T, F, FILA, LISTA, IDS, COLOR_DE_FABRICA, NOMBRE, NOMBRE_CLAVE, ANCHOS, V788, recargar, tu_plata,  # noqa: E402
+from _e789 import (abrir, est, grp_con, T, F, FILA, LISTA, IDS, COLOR_DE_FABRICA, NOMBRE, NOMBRE_CLAVE, ANCHOS, v788, recargar, tu_plata,  # noqa: E402
                    cerrar_hojas, abrir_split, abrir_color, listo, guardar, mas, confirmar, restaurar, grp_guardado, sin_emoji, deslizar, ir_a,
                    tocar_boton, fila, arriba, circulos_split, muestra, titulo_hoja, cajita_plata, fuera, color_de, rgb, cerca, es_blanco,
                    pixeles_centro, ok, correr, esperar, KEY_POR_DEFECTO, grp_de, MAQUETA_A)
@@ -156,7 +157,9 @@ async def e01(b):
         e = est(grp_con(sin_clave=(forma == 'sin_clave')))
         ctx, pg, errs = await abrir(b, est_=e)
         ref = None
-        if os.path.isdir(V788):
+        V788 = v788()
+        ok(R, f'{forma}_v788_disponible', V788 is not None, 'sin la v7.88: poné V788=<carpeta app de proto/v788 @ 1aa53ed6> (ver LEEME.md)')
+        if V788:
             ctx8, p8, errs8 = await abrir(b, est_=e, carpeta=V788)
             ref = {}
             await tu_plata(p8)
@@ -168,7 +171,7 @@ async def e01(b):
             await abrir_split(p8); await abrir_color(p8, 'gustos')
             ref['muestra'] = await muestra(p8)
             await ctx8.close()
-        R[f'info_{forma}_v788'] = 'comparado con ' + V788 if ref else 'sin la v7.88: se compara con lo escrito en 6ac (puntito y nombre)'
+        R[f'info_{forma}_v788'] = ('comparado con ' + V788) if ref else 'sin la v7.88: además de fallar ok_*_v788_disponible, se compara solo con lo escrito en 6ac (puntito y nombre)'
         await tu_plata(pg)
         for g in IDS:
             c = await cajita_plata(pg, g)
@@ -545,7 +548,9 @@ async def e05(b):
     R['errores_guardado_malo'] = errs
     await ctx.close()
     # la v7.88 abre un archivo con e (bueno y malo) sin errores
-    if os.path.isdir(V788):
+    V788 = v788()
+    ok(R, 'v788_disponible', V788 is not None, 'sin la v7.88: poné V788=<carpeta app de proto/v788 @ 1aa53ed6> (ver LEEME.md)')
+    if V788:
         ctx, pg, errs = await abrir(b, est_=est(grp_con(sin_clave=True)), carpeta=V788)
         for k, emo in (('loro', {'gustos': '🦜'}), ('malos', MALOS)):
             c = await restaurar(pg, archivo(emo, 'V788 ' + k))
@@ -557,8 +562,7 @@ async def e05(b):
             await cerrar_hojas(pg)
         R['errores_v788'] = errs
         await ctx.close()
-    else:
-        R['info_v788'] = 'no está ' + V788 + ': no se corrió «la v7.88 abre un archivo con e»'
+
     return R
 
 

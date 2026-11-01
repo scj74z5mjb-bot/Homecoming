@@ -46,7 +46,39 @@ def F(s):
 
 
 ANCHOS = [(320, 568), (390, 844), (440, 956)]
-V788 = os.environ.get('V788', '/tmp/claude-0/w788-fin/app')   # la v7.88 congelada: «se ve como en la v7.88» y «la v7.88 abre un archivo con e»
+# La v7.88 congelada (para «se ve como en la v7.88» y «la v7.88 abre un archivo con e») es la carpeta app/ de proto/v788 @ 1aa53ed6.
+# Se busca en V788 (si está puesta, tiene que existir), si no en /tmp/claude-0/w788-fin/app, y si no se saca del git del repo con
+# `git archive 1aa53ed6 app` a una carpeta temporal. Si nada de eso sale, v788() devuelve None y e01 y e05 FALLAN (ok_v788_disponible).
+V788_COMMIT = '1aa53ed6'
+V788_CARPETA = '/tmp/claude-0/w788-fin/app'
+_V788 = {}
+
+
+def v788():
+    if 'p' in _V788:
+        return _V788['p']
+    p = os.environ.get('V788')
+    if p:
+        _V788['p'] = os.path.abspath(p) if os.path.isfile(os.path.join(p, 'index.html')) else None
+        return _V788['p']
+    d = V788_CARPETA
+    if os.path.isfile(os.path.join(d, 'index.html')):
+        _V788['p'] = d; return d
+    import shutil, subprocess
+    repo = os.path.abspath(os.path.join(AQUI, '..', '..'))
+    tmp = tempfile.mkdtemp(prefix='v789-v788-')
+    try:
+        a = subprocess.run(['git', '-C', repo, 'archive', V788_COMMIT, 'app'], capture_output=True, check=True).stdout
+        subprocess.run(['tar', '-x', '-C', tmp], input=a, check=True)
+        _V788['p'] = os.path.join(tmp, 'app') if os.path.isfile(os.path.join(tmp, 'app', 'index.html')) else None
+    except Exception:
+        _V788['p'] = None
+    if _V788['p'] is None:
+        shutil.rmtree(tmp, True)
+    else:
+        import atexit
+        atexit.register(shutil.rmtree, tmp, True)
+    return _V788['p']
 
 
 def est(grp=None, lang='es', **k):
@@ -80,7 +112,7 @@ def base_de(carpeta):
 
 async def abrir(b, W=390, H=844, est_=None, tema='light', lang=None, movimiento='reduce', carpeta=None, reloj=RELOJ):
     """Página nueva con el estado `est_` en localStorage; tema del teléfono y de la app; reloj fijo; `movimiento` = 'reduce' o 'no-preference'.
-    carpeta=None es la app que se prueba; otra carpeta (V788) se sirve aparte."""
+    carpeta=None es la app que se prueba; otra carpeta (la v7.88, v788()) se sirve aparte."""
     lang = lang or (est_ or {}).get('lang', 'es')
     o = dict(viewport={'width': W, 'height': H}, device_scale_factor=2, is_mobile=True, has_touch=True,
              locale='en-US' if lang == 'en' else 'es-CR', timezone_id='America/Costa_Rica', service_workers='block',

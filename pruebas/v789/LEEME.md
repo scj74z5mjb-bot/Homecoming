@@ -5,9 +5,19 @@ La escribió un agente que no construyó la v7.89 (regla 12), desde el texto de 
 ```
 CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python pruebas/v789/emoji.py [carpeta-de-la-app]    # SOLO=e04 corre un caso
 cd pruebas && FONTCONFIG_FILE=$PWD/letra-angosta.conf SOLO=e08,e02,e10 python v789/emoji.py ../app            # con la letra angosta
-V788=/tmp/claude-0/w788-fin/app   # la v7.88 congelada, para e01 («se ve como en la v7.88») y e05 («la v7.88 abre un archivo con e»)
+V788=<carpeta>/app                # la v7.88 congelada, para e01 («se ve como en la v7.88») y e05 («la v7.88 abre un archivo con e»)
 pruebas/v789/viejas.sh [carpeta]  # las pruebas viejas de la última viñeta de 6ac.3 (LETRA=angosta también corre botonestest y margenestest con la otra letra)
 ```
+
+## La v7.88 que usan e01 y e05
+
+La v7.88 es la carpeta `app/` de `proto/v788` @ `1aa53ed6`. `/tmp/claude-0/w788-fin/app` no sobrevive al contenedor, así que la prueba la busca así: `V788` si está puesta (tiene que tener `index.html`); si no, `/tmp/claude-0/w788-fin/app`; si no, la saca del git del repo (`git archive 1aa53ed6 app` a una carpeta temporal que se borra al terminar). Para rehacerla a mano:
+
+```
+mkdir -p /tmp/claude-0/w788-fin && git archive 1aa53ed6 app | tar -x -C /tmp/claude-0/w788-fin    # desde la raíz del repo
+```
+
+Si no hay forma de tenerla, **e01 y e05 fallan** (`ok_sin_clave_v788_disponible`, `ok_vacio_v788_disponible`, `ok_v788_disponible`), no se quedan en un `info_`: sin la v7.88, «se ve como en la v7.88» y «la v7.88 abre un archivo con e» no se comprobaron.
 
 ## Casos y viñetas de 6ac.3
 
@@ -17,7 +27,7 @@ pruebas/v789/viejas.sh [carpeta]  # las pruebas viejas de la última viñeta de 
 | e02-deslizar | 2 | La fila: 21 botones en el orden de 6ac 5, de borde a borde de la hoja, se desliza, imán (`scroll-snap`), bordes que se desvanecen, círculo fijo violeta (en píxeles: anillo violeta; con «?», blanco en el centro; con un emoji, el emoji encima). Deslizar con el dedo hasta 🍦: **con el dedo todavía abajo** el círculo violeta y la muestra ya dicen lo del centro; al soltar, 🍦 en el centro y escogido, los otros cuatro con «?», el del centro más grande, el «?» de la fila en `--muted`. Soltar entre dos emojis deja uno en el centro. Deslizar hasta «?» lo quita (vuelve el puntito). Tocar 🏠 lo lleva al centro y lo escoge |
 | e03-guardar | 3 | «Listo» pone 🍦 en el círculo de «Cuánto va a cada grupo» sin tocar `S`; «Guardar» lo guarda en `S.pro.grp` y localStorage (solo en Gustitos); los 3 lugares y los círculos; después de recargar, igual; el archivo de «Descargar respaldo» lo lleva; deslizar a «?» y guardar lo quita; salir con atrás sin «Guardar» no lo guarda (ni después de recargar) |
 | e04-otro | 4 (y 6ac 6, 6ac.2) | «Otro emoji» es un botón; el campo y `bg_emo_f` aparecen entre la fila chica y el selector; rechaza «a», «12», «🦜🦜», «<b>», «©» y «™» (se sacude) y vacío, sin cambiar el emoji ni pintar HTML; acepta 🦜 sin sacudir: entra a la fila después del «?», en el centro y escogido, y la hoja se vuelve a pintar sin el campo (6ac.2); vacío después no lo quita; se guarda; al abrir otra vez 🦜 sigue después del «?» y en el centro; si se escoge 🏠 y se cierra la hoja, al volver 🦜 ya no está; acepta 1️⃣ y 👍🏽 (6ac.2) |
-| e05-archivo | 5 (y regla 6) | Restaurar un archivo con `e` = `<img …onerror>`, «ab», «🦜🦜», 7 y `{}`: entra (el nombre del archivo queda), grupos sin emoji, puntitos, «?» en los círculos, sin HTML ni `window.__xss`; con 🦜 y 🏠 entra con los dos. Lo mismo guardado ya en el teléfono. La v7.88 (`V788`) abre los dos archivos sin errores |
+| e05-archivo | 5 (y regla 6) | Restaurar un archivo con `e` = `<img …onerror>`, «ab», «🦜🦜», 7 y `{}`: entra (el nombre del archivo queda), grupos sin emoji, puntitos, «?» en los círculos, sin HTML ni `window.__xss`; con 🦜 y 🏠 entra con los dos. Lo mismo guardado ya en el teléfono. La v7.88 abre los dos archivos sin errores. **La comprobación de la regla 6 no puede fallar por sí sola**: la app filtra el `e` antes de pintarlo (`bgEmoOk`, según el revisor independiente), así que un mutante sin `esc()` en el pintado (`bgMark`) pasa igual. Lo que mide es que lo malo no llegue a la pantalla, no que el pintado escape |
 | e06-ejemplo-borrar | 6 (y 6ac.2) | Con emojis puestos (control: se ven en Tu plata): «Datos de ejemplo» deja los grupos sin emoji (en `S`, localStorage y los 5 círculos), conserva nombres y colores (6ac.2); «Borrar todo» no deja ningún emoji en localStorage ni en `S`, tampoco después de recargar |
 | e07-lector | 7 | En ES y EN: 21 botones en el árbol del lector; el «?» se llama «Sin emoji» / «No emoji»; cada emoji por su nombre; `[pressed]` solo en el escogido; Tab desde «Otro emoji» entra a la fila; flecha derecha y dos izquierdas mueven el escogido (y el círculo de arriba) |
 | e08-anchos | 8 | Las 8 claves de 6ac.1 con el texto exacto en ES y EN; paridad de claves; `bg_edit`, `bg_split_b`, el título, `bg_color_b`, la fila chica, `bg_emo_f` en pantalla; orden de arriba abajo de la hoja de color; la fila chica en un renglón; a 320, 390 y 440, de día y de noche, ES y EN: nada se sale ni se corta y nada se desliza de lado (página, `#sheet`, `#sheetBody`) en «Cuánto va a cada grupo», la hoja de color (con la fila al final, después de arrastrar el dedo de lado sobre el título y con «Otro emoji» abierto), Tu plata y la hoja del grupo; los emojis dentro de los círculos |
