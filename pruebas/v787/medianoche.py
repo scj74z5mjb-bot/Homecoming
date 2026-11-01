@@ -7,22 +7,29 @@ import asyncio, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v780'))
 from _v780 import hacer_nueva, est_base, gasto, esperar, CHROME
 from playwright.async_api import async_playwright
-CASOS = [('15_23h59_cr', '2026-10-15T23:59:50-06:00', True), ('16_03h00_utc', '2026-10-16T03:00:00Z', True),
-         ('16_05h59_utc', '2026-10-16T05:59:00Z', True), ('16_00h00_cr', '2026-10-16T00:00:10-06:00', False), ('16_06h01_utc', '2026-10-16T06:01:00Z', False)]
+# (nombre, reloj, fecha del gasto, Primera, Segunda, ¿sale «no alcanza»?)
+A, B = ('Primera −₡200,000', 'Segunda ₡150,000'), ('Primera ₡100,000', 'Segunda −₡150,000')
+CASOS = [('15_23h59_cr', '2026-10-15T23:59:50-06:00', '2026-10-10') + A + (True,), ('16_03h00_utc', '2026-10-16T03:00:00Z', '2026-10-10') + A + (True,),
+         ('16_05h59_utc', '2026-10-16T05:59:00Z', '2026-10-10') + A + (True,), ('16_00h00_cr', '2026-10-16T00:00:10-06:00', '2026-10-10') + A + (False,),
+         ('16_06h01_utc', '2026-10-16T06:01:00Z', '2026-10-10') + A + (False,),
+         # cambio de mes (revisor Fable, 15:18Z): gasto el 31 oct; el 31 es la segunda quincena (G2) y el 1 nov la primera (G1): cambian las cajitas, no solo la frase
+         ('31_23h59_cr', '2026-10-31T23:59:30-06:00', '2026-10-31') + B + (False,), ('1nov_05h59_utc', '2026-11-01T05:59:30Z', '2026-10-31') + B + (False,),
+         ('1nov_00h00_cr', '2026-11-01T00:00:30-06:00', '2026-10-31') + A + (True,)]
 FRASE = 'Esta quincena no alcanza por ₡200,000.'
 async def main():
     R = {'caso': 'v787-medianoche', 'errores': []}; mal = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME); nueva = hacer_nueva(b)
-        for nom, reloj, es15 in CASOS:
-            e = est_base(on=False, gastos=[gasto(2, '2026-10-10', 300000, 'otros')], q={'on': True, 'a': 500000}); e['payday'] = 30
+        for nom, reloj, dia, P1, P2, es15 in CASOS:
+            e = est_base(on=False, gastos=[gasto(2, dia, 300000, 'otros')], q={'on': True, 'a': 500000}); e['payday'] = 30
             ctx, pg, errs = await nueva(est=e, reloj=reloj)
             await pg.evaluate("()=>{tab='savings';render(true)}"); await esperar(pg, 300)
-            v = await pg.evaluate("()=>{const q=s=>{const e=document.querySelector(s);return e?e.innerText.replace(/\\s+/g,' ').trim():''};return {q1:q('#pfQ1'),q2:q('#pfQ2'),txt:document.body.innerText.replace(/\\s+/g,' ')}}")
-            frase = FRASE in v['txt']
-            ok1 = '−₡200,000' in v['q1'] and '₡150,000' in v['q2']
+            v = await pg.evaluate("()=>{const q=s=>{const e=document.querySelector(s);return e?e.innerText.replace(/\\s+/g,' ').trim():''};return {q1:q('#pfQ1'),q2:q('#pfQ2'),ph:q('#pfQPh'),txt:document.body.innerText.replace(/\\s+/g,' '),hoy:localISO()}}")
+            # «sí sale»: debajo de las cajitas (#pfQPh); «no sale»: en ningún lado de la página (revisor, 4a)
+            frase = FRASE in v['ph'] if es15 else FRASE in v['txt']
+            ok1 = v['q1'].startswith(P1 + ' ') and v['q2'].startswith(P2 + ' ')
             ok2 = frase == es15
-            R[nom] = {'reloj': reloj, 'primera': v['q1'], 'segunda': v['q2'], 'no_alcanza': frase, 'ok_cajitas': ok1, 'ok_frase_del_dia': ok2}
+            R[nom] = {'reloj': reloj, 'hoy_en_la_app': v['hoy'], 'primera': v['q1'], 'segunda': v['q2'], 'no_alcanza': frase, 'ok_cajitas': ok1, 'ok_frase_del_dia': ok2}
             R['errores'] += errs
             if not (ok1 and ok2): mal.append(nom)
             await ctx.close()
