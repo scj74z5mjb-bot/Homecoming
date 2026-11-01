@@ -43,7 +43,7 @@ Se corrió con `APP=/tmp/claude-0/w788-fin/app` (v7.88 congelada). Fallan los 10
 
 ## Mutantes (la prueba tiene que poder fallar)
 
-`mutantes.sh <nombre> '<js>'` hace una copia de la app con un guion pegado antes de `</body>`. Ninguno lee el código de la v7.89: cambian el CSS, atributos de `#sheet`, localStorage o ponen algo encima. Se corrieron sobre la v7.89 de `proto/v789` (96e2e765), cada uno con el caso que lo tiene que atrapar. Los 11 mueren (M10 y M11 se corrieron con b6375347).
+`mutantes.sh <nombre> '<js>'` hace una copia de la app con un guion pegado antes de `</body>`, en una carpeta nueva por corrida (`mktemp -d`, bajo `/tmp/claude-0` si existe; imprime la ruta de la `app`): dos corridas a la vez no se pisan, y las carpetas viejas se borran a mano. Ninguno lee el código de la v7.89: cambian el CSS, atributos de `#sheet`, localStorage o ponen algo encima. Se corrieron sobre la v7.89 de `proto/v789` (96e2e765), cada uno con el caso que lo tiene que atrapar. Los 11 mueren (M10 y M11 se corrieron con b6375347).
 
 | # | El error | Guion (resumido) | Lo atrapa |
 |---|---|---|---|
