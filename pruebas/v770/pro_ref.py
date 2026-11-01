@@ -1,5 +1,9 @@
 """pro_ref.py · el modelo del PRO (spec 6q.2 y 6q.3, al día con 6u, v7.80), en Python puro con enteros. No es una prueba.
 
+Puesta al día con el spec «6ad, v7.87» (1 nov, «anotar gratis»): bg() y quincena() siguen 6ad.2 (hay tarjeta con salario y lo básico, con el PRO o
+sin él; sin grupos, M = ess y G = máx(0, Sg − M) + O; la cajita de hoy resta G) y 6ad.1 (la quincena es gratis). 6u.6 «con ok falso, G = 0» y B1d
+quedan reemplazados.
+
 Puesta al día con el spec «6u, v7.80» (29 oct): cada cambio de esta versión del modelo cita su línea de 6u. Salen las funciones de lo que 6u.3 retiró
 (`caja` = «Por semana», N2 y N3; `semana` = «Esta semana», R8; `barras` = las barras de «Tu mes», R9): ya no hay nada que modelar. R3, R4 y R5 las
 reemplazan B4 a B7 (`sumas`, `bg`). Lo que no se nombra en 6u.3 sigue como estaba (R1, R2, R10, R12, R14, R16).
@@ -262,9 +266,10 @@ def montos(est):
 
 
 def bg(est, hoy, parts):
-    """B0, B1b, B1d, B4, B5, B6 y B7. Devuelve lo que bgState() de 6u.6 (ok, M, X, Sg, O, G) más s y r por grupo.
-    ok (B0): grupos guardados, Σ a > 0 y Σ a = ess; con el PRO apagado la tarjeta no existe (6u.4 punto 6: «todo queda como hoy») y con inc = 0 o
-    ess = 0 tampoco (B1b). Sin ok: M = ess y G = 0 (B1d). Con ok: M = Σ a, X = M − Sg, G = máx(0, Sg − M) + O, r_i = a_i − s_i."""
+    """B0, B1b, B4, B5, B6 y B7 con 6ad.2 (v7.87, «anotar gratis»). Devuelve lo que bgState() de 6ad.2 (ok, on, card, M, X, Sg, O, G) más s y r por grupo.
+    ok (B0): el PRO prendido, grupos guardados, Σ a > 0 y Σ a = ess. card (6ad.2, nuevo): inc > 0 y ess > 0, con el PRO prendido o apagado; sin
+    salario o sin lo básico no hay tarjeta (B1b). Con ok: M = Σ a. Sin ok: M = ess (un solo grupo del tamaño de lo básico). Siempre X = M − Sg;
+    G = máx(0, Sg − M) + O con card, si no 0 (6ad.2 reemplaza B1d y 6u.6 «con ok falso, G = 0»). r_i = a_i − s_i."""
     L, _, _ = periodo(hoy, est['payday'])
     s = sumas(validos(est), L.isoformat(), hoy.isoformat())
     Sg, O = sum(s[k] for k in BG_IDS), s['otros']
@@ -273,7 +278,10 @@ def bg(est, hoy, parts):
     p = est.get('pro')
     ok = bool(a) and isinstance(p, dict) and p.get('on') is True and parts['inc'] > 0 and parts['ess'] > 0 and suma_a > 0 and suma_a == parts['ess']
     Mm = suma_a if ok else parts['ess']
-    return dict(ok=ok, M=Mm, X=Mm - Sg, Sg=Sg, O=O, G=(max(0, Sg - Mm) + O) if ok else 0, s=s,
+    card = parts['inc'] > 0 and parts['ess'] > 0          # 6ad.2: «Hay tarjeta cuando inc > 0 y ess > 0, con el PRO prendido o apagado»
+    on = isinstance(p, dict) and p.get('on') is True
+    # 6ad.2: «G = máx(0, Sg − M) + O con card, si no 0» (antes: solo con ok, B1d)
+    return dict(ok=ok, on=on, card=card, M=Mm, X=Mm - Sg, Sg=Sg, O=O, G=(max(0, Sg - Mm) + O) if card else 0, s=s,
                 r={k: (a or {}).get(k, 0) - s[k] for k in BG_IDS}, L=L)
 
 
@@ -301,13 +309,16 @@ def repartir(ess):
 def quincena(est, hoy, parts, filas):
     """filas: [(vence este mes, peso)] de «Pagos de este mes» (el peso: la parte del plan con deudas con saldo; lo pagado en las quitadas y sin deudas con saldo).
     Devuelve None (sin cajitas) o un dict con q1, q2, la de hoy, la frase.
-    6u.2 B9: Gh = máx(0, Sgh − eh) + Oh, con Sgh la suma de los 5 grupos y Oh lo de «Otros» desde el 1 o el 16 (antes: Gh = Qh + máx(0, Bh − eh), con
-    Gustitos y Sin grupo enteros en Qh). Sin cajitas de lo básico (B0, B1b) no se resta nada (B1d: Gh = 0)."""
+    6ad.2 (DECIDIDO, Wilmer 1 nov 00:17:46Z, «Sí, que sumen siempre igual»): la cajita de hoy resta el mismo G que «Lo que te queda» (qh' = qh − G,
+    con G de bg(): el período de B4 y todo lo básico), no Gh desde el 1 o el 16; reemplaza la resta de Gh de B9 (6u.2) y la regla de N7. Así
+    q1' + q2' = free − G siempre. 6ad.1 y 6ad.4 (1 A): la quincena es gratis, ya no se pide el PRO prendido. La clave «Gh» del resultado se queda
+    como «lo que resta la cajita de hoy» (las pruebas la leen) y vale G."""
     p = est.get('pro') or {}
     q = p.get('q') or {}
     inc, ess, yr, debt, fund = parts['inc'], parts['ess'], parts['yr'], parts['debt'], parts['fund']
     a = q.get('a')
-    if not (p.get('on') is True and q.get('on') is True and isinstance(a, (int, float)) and 0 < a < inc and inc > 0):
+    # 6ad.1: «La quincena es gratis»: sin p.get('on') (antes la pedía); sí «Por quincena» elegido y 0 < a < inc (N6)
+    if not (q.get('on') is True and isinstance(a, (int, float)) and 0 < a < inc and inc > 0):
         return None
     a1 = min(js_round(a), inc); a2 = inc - a1
     e1 = ess // 2; e2 = ess - e1; y1 = yr // 2; y2 = yr - y1
@@ -316,10 +327,8 @@ def quincena(est, hoy, parts, filas):
     q1 = a1 - (e1 + dA + y1); q2 = a2 - (e2 + dB + y2 + fund)
     h = 1 if hoy.day <= 15 else 2
     I = hoy.replace(day=1 if h == 1 else 16)
-    eh = e1 if h == 1 else e2
-    sh = sumas(validos(est), I.isoformat(), hoy.isoformat())
-    Sgh, Oh = sum(sh[k] for k in BG_IDS), sh['otros']
-    Gh = (max(0, Sgh - eh) + Oh) if bg(est, hoy, parts)['ok'] else 0
+    # 6ad.2: lo que resta la cajita de hoy es G (el de «Lo que te queda»), no máx(0, Sgh − eh) + Oh desde I
+    Gh = bg(est, hoy, parts)['G']
     qh = q1 if h == 1 else q2
     qhp = qh - Gh
     q1p = qhp if h == 1 else q1
@@ -333,5 +342,5 @@ def quincena(est, hoy, parts, filas):
         return None
     move = pasa(q1p, q2) if (Gh > 0 and h == 1) else pasa(q1, q2)
     short = -qhp if (move is None and qh >= 0 and qhp < 0) else None
-    return dict(a1=a1, a2=a2, e1=e1, e2=e2, y1=y1, y2=y2, dA=dA, dB=dB, s1=e1 + dA + y1, s2=e2 + dB + y2 + fund, q1=q1, q2=q2, h=h,
-                Gh=Gh, qh=qh, qhp=qhp, q1p=q1p, q2p=q2p, move=move, short=short)
+    return dict(a1=a1, a2=a2, e1=e1, e2=e2, y1=y1, y2=y2, dA=dA, dB=dB, s1=e1 + dA + y1, s2=e2 + dB + y2 + fund, q1=q1, q2=q2, h=h, I=I,
+                Gh=Gh, G=Gh, qh=qh, qhp=qhp, q1p=q1p, q2p=q2p, move=move, short=short)
