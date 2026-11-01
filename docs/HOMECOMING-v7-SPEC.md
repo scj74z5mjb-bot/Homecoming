@@ -4226,6 +4226,16 @@ El resto (la tarjeta, «Pegar lo del banco», «Anotar a mano», la hoja de un g
 - La prueba tiene que fallar con la v7.86.
 - **Pruebas viejas que dicen lo contrario y cambian a propósito** (se ponen al día en el mismo commit, citando 6ad): `pruebas/v780/c01-contrato.py` (línea ~39), `pruebas/v780/c06-dos-numeros.py` (~40, 176, 228), `pruebas/v770/t70-r05.py` (~90), `pruebas/v770/pro_ref.py` (~265–305) y `pruebas/v770/t70-r10b.py` (~59, «B1d aplicado a B9»). 6u.6 («con `ok` falso, `G = 0`») queda reemplazado por 6ad.2.
 
+## 6ae, v7.86 (1 nov) · Al volver con el gesto del iPhone, la pantalla no brinca (error; no comprobado en iPhone)
+**Lo vio Wilmer** (31 oct 23:53:16Z, video: «Por qué brinca?»). Volvió con el gesto del borde desde una pantalla completa del PRO («Repartí lo básico en grupos»). iOS hizo su animación de volver y, al soltar, la pantalla que se iba apareció otra vez un momento y se fue de nuevo; después la página de atrás terminó de aparecer.
+
+**Causa probable (leída en el código y medida en Chromium con la marca de un iPhone; no medida en un iPhone):** el atrás del navegador llega a la app como `popstate`. La app cierra la pantalla con su propia animación (6v.2: la pantalla sale hacia la derecha en unos 0,34 s), salvo cuando el navegador avisa que ya animó (`hasUAVisualTransition`, 6v.2). Safari no da ese aviso. Entonces, después del gesto, la app volvía a dibujar la pantalla que ya se había ido y la sacaba otra vez hacia la derecha. Medido en Chromium: con la v7.85, al hacer `history.back()` desde «Cuánto va a cada grupo», la hoja pasa de 0 a 440 px en unos 20 cuadros.
+
+**Arreglo:** en el iPhone (la misma regla que usa el calendario: «iPhone», «iPad» o «iPod» en la marca del navegador, o un Mac con pantalla táctil), todo atrás del navegador cierra sin animar, igual que cuando el navegador avisa con `hasUAVisualTransition`. Vale para el gesto del borde y para el botón atrás de Safari. El botón «‹ Atrás» de la app no pasa por el atrás del navegador y sigue animando igual. En Android y en la compu no cambia nada. Sin texto nuevo. La página de atrás queda a la misma altura, como hoy.
+- **Lo que no cambia:** con el botón atrás de Safari (sin el gesto) la pantalla ya no se desliza: se va de una vez. No hay manera de distinguir el botón del gesto desde la página.
+- **No comprobado en iPhone.** Aquí no hay motor de Safari (WebKit). Wilmer lo mira en su iPhone con el mismo recorrido del video.
+- **Prueba (la escribe otro):** con la marca de un iPhone (user agent de Safari en iOS), abrir una pantalla completa (por ejemplo «Cuánto va a cada grupo» con el PRO prendido, o «Pagos de este mes») con la página bajada, y volver con `history.back()`: desde el primer cuadro después del atrás, la pantalla ya está fuera de la vista (no hay ningún cuadro con la pantalla a medio salir ni una foto `.scr-copy` animando), y la página de atrás queda a la misma altura (±1 px). Lo mismo con una pantalla sobre otra pantalla (vuelve a la de abajo sin animar). Con la marca de Chrome en Android, la pantalla sigue saliendo con su animación (hay cuadros a medio salir). Con la marca del iPhone, el botón «‹ Atrás» de la app sigue animando. A 320, 390 y 440 px, de día y de noche. Falla con la v7.85.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
