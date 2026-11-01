@@ -4239,6 +4239,13 @@ El resto (la tarjeta, «Pegar lo del banco», «Anotar a mano», la hoja de un g
 - **No comprobado en iPhone.** Aquí no hay motor de Safari (WebKit). Wilmer lo mira en su iPhone con el mismo recorrido del video.
 - **Prueba (la escribe otro):** con la marca de un iPhone (user agent de Safari en iOS), abrir una pantalla completa (por ejemplo «Cuánto va a cada grupo» con el PRO prendido, o «Pagos de este mes») con la página bajada, y volver con `history.back()`: desde el primer cuadro después del atrás, la pantalla ya está fuera de la vista (no hay ningún cuadro con la pantalla a medio salir ni una foto `.scr-copy` animando), y la página de atrás queda a la misma altura (±1 px). Lo mismo con una pantalla sobre otra pantalla (vuelve a la de abajo sin animar). Con la marca de Chrome en Android, la pantalla sigue saliendo con su animación (hay cuadros a medio salir). Con la marca del iPhone, el botón «‹ Atrás» de la app sigue animando. A 320, 390 y 440 px, de día y de noche. Falla con la v7.85.
 
+## 6af, v7.86 (1 nov) · Las pantallas completas, sin el dibujo de arriba
+**Decisión de Wilmer** (31 oct 23:54:14Z, captura: «Se ve raro ese espacio arriba quitamos la imagen o que hacemos?»; tarjeta 1 nov 00:17:34Z: «A: quitar el dibujo»). Desde la v7.81 (6v.2) el título de una pantalla completa va en la barra de arriba, y el dibujo pequeño (`.card-art`) quedaba solo a la derecha, con un hueco a su izquierda.
+- **Cambia:** en toda pantalla completa (`#sheet.full`, las de `PANT`), el dibujo de arriba no se muestra. Lo primero de la pantalla sube al lugar del dibujo. Es lo que se vio en la foto A (`/mnt/project-files/app/hueco-arriba/`).
+- **Pantallas con dibujo arriba que cambian:** «Pagos de este mes» (calendario), «Tus cuotas» (tarjetas), «Debés en total» (tendedero), «Entradas y salidas» del ahorro (chanchito), ¿Y si…? (sombrilla), Ajustes (llave), y cualquier otra de `PANT` que abra con `.card-art`.
+- **No cambia:** las hojas que suben desde abajo (sin `.full`) y las tarjetas de las pestañas (Hoy, Tu plata, Progreso) siguen con su dibujo. El título largo que no cabe en la barra (81-Q6) se sigue viendo debajo de la barra. Sin texto nuevo; ningún dibujo se borra del código.
+- **Prueba (la escribe otro):** a 320, 390 y 440 px, de día y de noche: en cada pantalla completa que abre con dibujo, el dibujo no ocupa lugar (alto 0 o `display:none`) y lo primero visible de la pantalla empieza a 24 px o menos debajo de la barra; en dos hojas de abajo con dibujo (por ejemplo «Anotar un pago extra» y la hoja de lo básico) el dibujo sigue visible. Falla con la v7.85.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
