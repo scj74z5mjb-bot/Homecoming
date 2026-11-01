@@ -4151,7 +4151,7 @@ Con tres deudas: cambiar la deuda en la hoja y ver que el campo trae la sugerida
 
 **Decisión de Wilmer** (tarjeta del hilo de Tricount, 31 oct, 22:23:34Z, opción A, `cmsg_0133ZathTTJuAGqCPyYETvPGJPHyovBDJSpH6t3cbLT5Az`): «Sí, gratis; PRO lo demás». Lo que decía la opción: «Anotar gastos queda gratis. El PRO es el presupuesto por grupo, el respaldo automático, varios teléfonos y la pareja. US$4,99 y US$29,99.». Informe: `docs/investigacion/2026-10-31/tricount/INFORME.md` de `claude/investigacion-finerd` (4a7e667f), sección 5. Después, a las 22:23:45Z: «Y pensemos luego en como fortalecer el pro» (fila aparte en la lista de pendientes, no va en esta versión).
 
-**Estado:** borrador. No se construye hasta que Wilmer conteste 6ad.4 y apruebe los textos de 6ad.5. La cuenta (6ad.2) pasa por Revisión en xhigh antes de construir. El emoji de los grupos (6ac) es otro borrador, en `/mnt/project-files/app/emoji-grupos/propuesta.md`; todavía no está en este spec.
+**Estado (1 nov):** 6ad.4 contestado y la cuenta revisada en xhigh (00:04Z) con la quincena decidida (00:17:46Z). Se construye en `proto/v787`. Los textos de 6ad.5 los aprueba Wilmer con las fotos de lo construido, antes de subir. No sube a beta-prueba hasta que Wilmer pruebe la v7.86 o diga «seguí» (salvaguarda 5). El emoji de los grupos (6ac) es otro borrador, en `/mnt/project-files/app/emoji-grupos/propuesta.md`; todavía no está en este spec.
 
 ### 6ad.1 · Qué es gratis y qué es PRO
 - **Gratis, para todos:** anotar un gasto a mano, «Pegar lo del banco» (antes era idea del PRO, `docs/PRO-IDEAS.md`; la tarjeta no lo nombra en el PRO, así que pasa a gratis), la hoja de un gasto, quitarlo, la lista de lo anotado y la tarjeta «Lo básico hasta tu día de pago» con un solo número y una sola barra. Lo anotado en «Otros» y lo que te pasás de lo básico bajan «Lo que te queda», «Por día», Hoy y «Tu mes» (6ad.2).
@@ -4185,13 +4185,14 @@ Es la cuenta de B5 a B7 con **un solo grupo del tamaño de lo básico**. No hay 
 - **La frase del ✓ debajo del total de «Tu mes»** (`mn_o_hint`, 70-Q1) y los consejos de Tu plata (`pp_ct_mn1_b` y `ct_mn2p_b`) dependen de que haya tarjeta, no del PRO. Cambian juntos.
 - **No cambia:** la puerta de «Lo básico» (en «Tu mes», en «Qué podés mover», en los próximos pasos y con lo básico en 0). Con el PRO prendido lleva a la tarjeta; sin el PRO abre la hoja corta de lo básico (`shEss`), que trae «Cambiar». En esa hoja, la puerta de abajo dice el texto nuevo de `pf_row` y abre la hoja del PRO (sin el PRO) o la tarjeta (con el PRO).
 - **«Cuánto va a cada grupo»** (`shBgSplit`) y prender o apagar el PRO (`pfToggle`) no cambian.
+- **La hoja de la quincena** (`shQuin`): en la cajita de la mitad de hoy, la fila de lo gastado muestra `G` (el mismo de «Lo que te queda») con el nombre de B7 («Otros», «Lo que te pasaste» u «Otros y lo que te pasaste»), sin la línea chica «desde el 1» / «desde el 16», y solo si `G > 0` (como la fila de «Tu mes»). Sin texto nuevo.
 - **La quincena:** si es gratis (6ad.4, 1 A), la hoja del salario pregunta «¿Cada cuánto te pagan?» a todos (hoy, solo con el PRO); sin el PRO hoy dice «Si te pagan por quincena, sumá las dos.». Si sigue en el PRO (1 B), no cambia.
 
 ### 6ad.4 · Preguntas para Wilmer (en tarjeta)
 1. **DECIDIDO: A, gratis** (Wilmer, tarjeta, 31 oct 23:48:58Z: «Gratis»). **La quincena** (las cajitas «Primera» y «Segunda», su hoja y la pregunta de la hoja del salario). **A, gratis (recomendada):** es «ver cuánto te queda» para quien cobra por quincena, y la opción que eligió no la nombra en el PRO. **B, se queda en el PRO.**
 2. **DECIDIDO: A** (Wilmer, tarjeta, 31 oct 23:48:53Z: «Va a 'Otros', como hoy»). **Un gasto sin grupo** (hoy va a «Otros»; con el PRO apagado, «Otros» baja «Lo que te queda» de una vez). **A, como hoy (recomendada):** la hoja ya lo dice («Si no elegís grupo, va a "Otros"»), y equivocarse hacia «te queda menos» es más seguro en una app de deudas. **B, sin el PRO, hay que elegir grupo para guardar:** un toque más, pero ningún gasto cae en «Otros» sin querer.
 
-**Versión (decisión de proceso, Wilmer la puede cambiar):** la v7.86 trae los emojis (6ac), que son chicos y ya tienen fotos; la v7.87 trae esto, porque pasa por Revisión en xhigh y toca más pantallas.
+**Versión:** la v7.86 salió con 6af (los emojis esperan la forma que elija Wilmer); la v7.87 trae esto.
 
 ### 6ad.5 · Textos que cambian (regla 7; Wilmer los aprueba con las fotos de lo construido)
 | Clave | Hoy | Propuesto ES | Propuesto EN |
