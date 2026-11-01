@@ -266,6 +266,22 @@ async def g02(nueva):
     dif, m, Q, rd, r2, hoy_rd = await rev(None, 'C5 ', aplicar=False)
     ok(R, 'C5_sin_fila', not any('Lo que anotaste' in b['t'] for b in r2['btns']))
 
+    # -- regla 6 (esc): nombres con HTML en «Lo que anotaste ›» (lista «all») y en la hoja del gasto: se ven como texto y no se ejecutan
+    e = est6ad(on=False, gastos=gastos_hostiles())
+    dif, m, Q, rd, r2, hoy_rd = await rev(e, 'X0 ')
+    ok(R, 'X1_abre_lista', await U.tocar(pg, 'Lo que anotaste', exacto=False, dentro='#view'))
+    v = await leer_xss(pg)
+    ok(R, 'X1_lista_como_texto_y_sin_ejecutar', xss_ok(v), lambda: f'lista «all»: {v}')
+    for nom, frag, ver_img, ver_b in (('img', 'onerror', True, False), ('b', '<b>x</b>', False, True)):
+        ok(R, f'X2_abre_gasto_{nom}', await U.tocar(pg, frag, exacto=False, dentro='#sheet'))
+        v = await leer_xss(pg)
+        ok(R, f'X2_hoja_del_gasto_{nom}_como_texto_y_sin_ejecutar', xss_ok(v, ver_img, ver_b), lambda: f'hoja del gasto {nom}: {v}')
+        await U.tocar(pg, 'Listo', exacto=False, dentro='#sheet')        # vuelve a la lista de donde se abrió
+        await esperar(pg, 300)
+        if not (await U.hoja(pg)).get('abierta') or 'Lo que anotaste' not in (await U.hoja(pg)).get('titulo', ''):
+            await cerrar(pg); await U.tocar(pg, 'Lo que anotaste', exacto=False, dentro='#view')
+    await cerrar(pg)
+
     R['errores'] = errs
     await ctx.close()
     return R
@@ -819,7 +835,7 @@ async def g10(nueva):
         'gratis-no-alcanza': est6ad(on=False, gastos=gs_maq[:2] + [gasto(9, '2026-10-27', 300000, 'otros', 'tele')]),
         'gratis-te-pasaste': est6ad(on=False, gastos=[gasto(1, '2026-10-26', 900000, 'comida')]),
         'pro-no-alcanza': est6ad(on=True, grp=G800, gastos=gs_maq[:2] + [gasto(9, '2026-10-27', 300000, 'otros', 'tele')]),
-        'gratis-quincena': est6ad(on=False, gastos=gs_maq[:3] + [gasto(9, '2026-10-27', 20000, 'otros', 'tele')], q={'on': True, 'a': 600000}),
+        'gratis-quincena': est6ad(on=False, gastos=gs_maq[:3] + [gasto(9, '2026-10-27', 20000, 'otros', 'tele')] + gastos_hostiles(), q={'on': True, 'a': 600000}),   # con nombres con HTML (regla 6)
         'sin-datos': est6ad(on=False, pro=False, salary=0, essentials=0),
         'sin-lo-basico': est6ad(on=False, essentials=0),
         'en-gratis-no-alcanza': est6ad(on=False, gastos=gs_maq[:2] + [gasto(9, '2026-10-27', 300000, 'otros', 'tele')], lang='en'),
@@ -870,7 +886,11 @@ async def g10(nueva):
                 ok(R, 'nada_se_sale_hoja', not bad, lambda: f'[hoja {nom} {tn}] {bad[:4]}')
                 await captura(pg, f'{GALERIA}/hoja-{nom}-{tn}.png', completa=False); n_img += 1
             if nom == 'lo-que-anotaste' and h.get('abierta'):
-                await U.tocar_fila(pg, 0, 600)
+                v = await leer_xss(pg)
+                ok(R, 'xss_lista_como_texto_y_sin_ejecutar_' + tn, xss_ok(v), lambda: f'lista «all» ({tn}): {v}')
+                await U.tocar(pg, 'onerror', exacto=False, dentro='#sheet', espera=600)
+                v = await leer_xss(pg)
+                ok(R, 'xss_hoja_del_gasto_como_texto_y_sin_ejecutar_' + tn, xss_ok(v, True, False), lambda: f'hoja del gasto ({tn}): {v}')
                 h2 = await U.hoja(pg)
                 bad = await pg.evaluate(FUERA_JS, W)
                 ok(R, 'nada_se_sale_hoja', not bad, lambda: f'[hoja un gasto {tn}] {bad[:4]}')

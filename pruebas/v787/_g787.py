@@ -450,3 +450,29 @@ def con_valida(est, rng=None):
     pro['grp'] = _grupos(rng, _partir(rng, ess, 5, 0.2))
     e['pro'] = pro
     return e
+
+
+# ---------------------------------------------------------------- regla 6: lo que escribe quien usa la app se escapa con esc()
+XSS_IMG = '<img src=x onerror=window.__xss=1>'
+XSS_B = '<b>x</b>'
+
+
+def gastos_hostiles(desde=900, d='2026-10-27'):
+    """Dos gastos del período con nombres que son HTML (1000 y 2000): `bgRow` y la hoja del gasto tienen que mostrarlos como texto."""
+    return [gasto(desde, d, 1000, OTROS, XSS_IMG), gasto(desde + 1, d, 2000, 'comida', XSS_B)]
+
+
+XSS_JS = r"""([img, b])=>{const sh=document.getElementById('sheet'); if(!sh)return {abierta:false};
+  const t=sh.innerText||'';
+  return {abierta:sh.classList.contains('open'), xss:(window.__xss===undefined?null:window.__xss),
+          imgs:sh.querySelectorAll('img[src="x"]').length, negritas:[...sh.querySelectorAll('b')].filter(e=>e.textContent==='x').length,
+          ve_img:t.includes(img), ve_b:t.includes(b)}}"""
+
+
+async def leer_xss(pg):
+    return await pg.evaluate(XSS_JS, [XSS_IMG, XSS_B])
+
+
+def xss_ok(v, ver_img=True, ver_b=True):
+    """Nada se ejecutó ni se dibujó como etiqueta, y el texto se ve tal cual (los dos, en la lista; el que toque, en la hoja del gasto)."""
+    return bool(v.get('abierta')) and v.get('xss') is None and v.get('imgs') == 0 and v.get('negritas') == 0 and (v.get('ve_img') or not ver_img) and (v.get('ve_b') or not ver_b)
