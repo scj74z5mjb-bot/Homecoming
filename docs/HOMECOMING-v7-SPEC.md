@@ -4336,6 +4336,9 @@ Los nombres de los grupos en `pp_ex_n` son los mismos de `g_casa`, `pf_g_com`, `
 - El «?» va en «Cuánto va a cada grupo» y en la hoja de color (los «circulitos» que se tocan para escoger). En Tu plata y en la hoja del grupo, sin emoji queda el puntito, para que la app de quien no escoge se vea como hoy.
 - Dos grupos pueden tener el mismo emoji. La app no lo impide ni lo avisa.
 - El ejemplo de la hoja del PRO sigue con puntitos.
+- Con un emoji válido en «Otro emoji», la hoja se vuelve a pintar con él en la fila: el campo se cierra y el teclado se va.
+- «Datos de ejemplo» conserva nombres y colores de los grupos, pero no el emoji.
+- «Con dibujo de emoji» quiere decir: uno de presentación de emoji, o un pictograma seguido de U+FE0F o de un tono de piel; también secuencias con ZWJ, banderas y teclas como 1️⃣. © o ™ solos no cuentan (revisor, 1 nov 22:46Z). Un navegador que no entienda esa regla solo acepta los 20 de la fila.
 
 ### 6ac.3 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
 - Sin emoji: Tu plata y la hoja del grupo se ven como en la v7.88 (puntito); «Cuánto va a cada grupo» y la hoja de color muestran «?» en los 5 círculos.
