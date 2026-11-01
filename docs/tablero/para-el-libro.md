@@ -580,3 +580,13 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 23:48:53Z, tarjeta de P079 (un gasto sin grupo): «Va a 'Otros', como hoy» (A). Con el PRO apagado, «Otros» baja «Lo que te queda» de una vez.
 - 23:48:58Z, tarjeta de P079 (la quincena: las cajitas «Primera» y «Segunda», su hoja y la pregunta de la hoja del salario): «Gratis» (A).
 - Las dos están en el spec 6ad.4 (borrador, v7.87) en proto/v786 @ a94813a5, comprobado en git. La revisión de la matemática está pedida.
+
+## 1 nov 2026 (UTC) · Decisiones del día (hilo de App y chat del project)
+- 00:17:34Z, tarjeta: «A», pantallas completas sin el dibujo de arriba (spec 6af, v7.86, en beta-prueba con 3bc13bf3). En PENDIENTES, P081.
+- ~11:15Z, según `docs/ESTADO.md` de App (45f7cd2d): la frase desde el 16 = A, y la hoja del PRO = P2, «un ejemplo» (spec 6ag, v7.88 en proto/v788).
+- 11:14:36Z: «Demosle después si es así» (nota E de Revisión). 11:16:57Z: cambió de idea con «Arreglalo ok». El código está en proto/v787 (ce596867) y Revisión dio OK. En PENDIENTES, P082.
+- 18:20:26Z: dijo que no entiende la quincena ni las cajitas «sale / entra / otros / queda», que «estamos sobrecomplicando las cosas», y pidió que la app sea tan sencilla como Tricount o Splitwise. En PENDIENTES, P083. La tarjeta de la quincena (A, B o C) sigue esperando su elección.
+- 21:34Z: emoji del grupo, una mezcla de C2.1 y C2.2, con «?» en los grupos sin emoji y un selector que gira dentro del círculo de color.
+- 22:06:11Z: «Justo así», el selector queda como en la maqueta.
+- 22:29:52Z: «Sip con la recomendación», los grupos empiezan sin emoji, con «?». Spec 6ac y v7.89 en proto/v789. En PENDIENTES, P075.
+- 22:53:00Z: «Ok, el usage está a 88%. Y gastémoslo. Ponte a correr procesos, no sé, ¿qué nos hace falta?»
