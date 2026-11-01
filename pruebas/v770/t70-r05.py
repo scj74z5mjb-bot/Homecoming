@@ -9,8 +9,10 @@ Gustitos cuenta en sus grupos nuevos»), y g no se mira (B3: «g deja de usarse�
 
 Casos fijos (hoy 20 oct, día de pago 30, lo básico ₡800,000, repartido 35/25/15/10 % y el resto en Gustitos: casa 280,000, comida 200,000, pasajes 120,000,
 familia 80,000, gustos 120,000), con (Sg, O, X, G) escritos a mano desde B5 a B7; los de borde de 6q con «Otros» donde estaba Gustitos o Sin grupo. Y 150
-escenarios al azar (semilla 7705) contra pro_ref.bg: bgState() (ok, M, X, Sg, O, G, s_i, r_i), X = Σ r_i, «Por día»; con grupos buenos, que no suman (B0), en 0
-y sin guardar (G = 0, B1d).
+escenarios al azar (semilla 7705) contra pro_ref.bg: bgState() (ok, on, card, M, X, Sg, O, G, s_i, r_i), X = Σ r_i, «Por día»; con grupos buenos, que no
+suman (B0), en 0 y sin guardar.
+6ad.2 (v7.87, «anotar gratis»; reemplaza B1d y 6u.6 «con ok falso, G = 0»): sin grupos válidos o con el PRO apagado, si hay salario y lo básico
+(card), M = ess y G = máx(0, Sg − M) + O; bgState() trae además on y card.
 Falla con la v7.70.4: no hay bgState ni los k nuevos (todos los fijos y el azar). Mutantes: b03 a b07 de mutantes.py.
 """
 import datetime
@@ -40,7 +42,8 @@ FIJOS = [
 ]
 
 
-COB = {'ok': 0, 'sin_tarjeta': 0, 'G_mayor_0': 0, 'X_menor_0': 0, 'otros': 0, 'por_dia_0': 0}
+COB = {'ok': 0, 'sin_tarjeta': 0, 'G_mayor_0': 0, 'X_menor_0': 0, 'otros': 0, 'por_dia_0': 0,
+       'sin_grupos_con_tarjeta': 0, 'sin_grupos_G_mayor_0': 0}   # 6ad.2: la rama sin grupos con tarjeta también se toca
 
 
 def comparar(est, hoy, app):
@@ -52,11 +55,13 @@ def comparar(est, hoy, app):
     COB['X_menor_0'] += m['ok'] and m['X'] < 0
     COB['otros'] += m['O'] > 0
     COB['por_dia_0'] += M.por_dia(app['parts'], m['G'], hoy, est['payday'], est.get('cur', '₡')) == 0
+    COB['sin_grupos_con_tarjeta'] += m['card'] and not m['ok']
+    COB['sin_grupos_G_mayor_0'] += m['card'] and not m['ok'] and m['G'] > 0
     b = app['bg']
     out = []
-    for k in ('ok', 'M', 'X', 'Sg', 'O', 'G'):
-        if b[k] != m[k]:
-            out.append({k: [b[k], m[k]]})
+    for k in ('ok', 'on', 'card', 'M', 'X', 'Sg', 'O', 'G'):   # 6ad.2: on y card también
+        if b.get(k) != m[k]:   # .get: una app sin on/card (antes de 6ad.2) falla por la diferencia, no con una excepción
+            out.append({k: [b.get(k), m[k]]})
     if [g['id'] for g in b['grp']] != list(M.BG_IDS):
         out.append({'orden': [g['id'] for g in b['grp']]})
     for g in b['grp']:
@@ -87,16 +92,20 @@ async def caso(nueva):
     rs = {g['id']: g['r'] for g in (app['bg'] or {'grp': []})['grp']}
     R['info_r_i'] = rs
     R['ok_r_i'] = rs == {'casa': 280000, 'comida': 200000, 'pasajes': 120000, 'familia': 80000, 'gustos': -30000}
-    # sin grupos guardados (B0, B1d) nada se resta: G = 0 aunque haya gastos en «Otros»
+    # sin grupos guardados (B0). 6ad.2 (antes B1d: «nada se resta, G = 0»): con tarjeta (inc > 0 y ess > 0) la cuenta es la de un solo grupo del
+    # tamaño de lo básico: M = ess = ₡800,000, Sg = 0, O = ₡150,000, X = ₡800,000 y G = máx(0, 0 − 800,000) + 150,000 = ₡150,000
     e = est_pro([gasto(1, '2026-10-05', 150000, 'otros')])
     app = await leer_con(pg, e, H)
     R['info_sin_grupos'] = app['bg']
-    R['ok_sin_grupos_G_0'] = bool(app['hb']) and app['bg']['ok'] is False and app['bg']['G'] == 0
+    b = app['bg'] or {}
+    R['ok_sin_grupos_G_de_6ad'] = (bool(app['hb']) and b.get('ok') is False and b.get('card') is True
+                                   and (b.get('M'), b.get('X'), b.get('Sg'), b.get('O'), b.get('G')) == (800000, 800000, 0, 150000, 150000))
     vistos, malos = await al_azar(pg, 7705, comparar)
     R['info_azar'] = {'vistos': vistos, 'malos': malos[:6]}
     R['ok_azar'] = vistos > 0 and not malos
     R['info_cobertura'] = dict(COB)
-    R['ok_control_cobertura'] = vistos < 100 or all(COB[k] > 0 for k in ('ok', 'sin_tarjeta', 'G_mayor_0', 'X_menor_0', 'otros', 'por_dia_0'))
+    R['ok_control_cobertura'] = vistos < 100 or all(COB[k] > 0 for k in ('ok', 'sin_tarjeta', 'G_mayor_0', 'X_menor_0', 'otros', 'por_dia_0',
+                                                                          'sin_grupos_con_tarjeta', 'sin_grupos_G_mayor_0'))
     R['errores'] = errs
     await ctx.close()
     return R
