@@ -7,3 +7,11 @@ Pedidos: P068 (Wil, 31 oct 01:52:25Z, tarjetas apiladas con imágenes de Weave) 
 - `home.py`: pantalla de inicio simulada con las opciones del ícono. `icono/`: recortes del arte aprobado sobre papel #F6F1E7.
 - `pagina/`: la página para Wil (fotos en `pagina/f/`). Copia en /mnt/project-files/diseno/pila-icono-1nov/.
 - Nada de Weave gastado: espera la tarjeta de Wil.
+
+## Después del revisor (1 nov, 23:15–23:21Z)
+- El ícono (P050) ya estaba decidido: DECISIONES ICONO-A (Wil, 29 oct 21:49:22Z, la «H» de la app sobre papel) y construido en la v7.81 de beta-prueba. Se sacó la pregunta del ícono de la página; solo falta que Wil quite la app del inicio y la ancle otra vez desde Safari. Las fotos del ícono quedan en `icono/` como historia.
+- La página queda con una pregunta (la forma de la pila). Weave tiene luz verde (DECISIONES LUZ-VERDE-WEAVE); los dibujos se hacen después de elegir la forma, con el botón «Aprobar» de cada gasto.
+- «Pagado ✓» reusa `yv_row_paid` (ya existe en ES y EN). El cuadro 2 ya no muestra «Ya pagué» en la tarjeta que se va.
+- Medidas solo a 440 en Chromium: A +18 px de bordes, B +130 px sobre la A, C +10 px; esquinas de C a 10 px de la orilla a 440 y 320. La franja de la maqueta mide 118 px fijos; a 320 eso infla las medidas.
+- Página publicada: https://claude.ai/artifact/9eZEuYrJZjJMxxGF5w5Be7
+- `sheet.py`: arma hojas de contacto de las fotos para mirarlas.

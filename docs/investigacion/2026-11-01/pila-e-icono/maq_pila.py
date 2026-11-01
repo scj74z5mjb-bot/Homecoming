@@ -40,7 +40,7 @@ CSS='''
 def card(i,dark,extra_cls='',ok=False,door=True,n=3):
   name,amt,day,k,pos=PAY[i]
   d=f'<button class="door"><span>Ver los {n} pagos del mes</span><span class="chev">›</span></button>' if door else ''
-  return f'''<div class="focus-card mk-pad {extra_cls}">{'<span class="mk-ok">✓ Pagado</span>' if ok else ''}<div class="mk-band"><img src="{uri(k,'night' if dark else 'day')}" style="object-position:{pos}"></div><div class="eyebrow">Tu próximo pago</div><div class="big">{amt}</div><p class="linea">{name}<br>Toca pagar el {day}.</p><button class="btn wide apricot">Ya pagué</button>{d}</div>'''
+  return f'''<div class="focus-card mk-pad {extra_cls}">{'<span class="mk-ok">Pagado ✓</span>' if ok else ''}<div class="mk-band"><img src="{uri(k,'night' if dark else 'day')}" style="object-position:{pos}"></div><div class="eyebrow">Tu próximo pago</div><div class="big">{amt}</div><p class="linea">{name}<br>Toca pagar el {day}.</p>{'' if ok else '<button class="btn wide apricot">Ya pagué</button>'}{'' if ok else d}</div>'''
 def done(dark):
   return f'''<div class="focus-card mk-pad"><div class="mk-band" style="height:128px"><img src="{uri('sunrise','night' if dark else 'day')}" style="object-position:50% 46%"></div><div class="eyebrow">Tu próximo pago</div><div class="focus-title">Todo lo de este mes está pagado</div><p class="focus-body">₡520,000 en total. Nada más que hacer hasta tu día de pago, el 24.</p><button class="door"><span>Ver los 3 pagos del mes</span><span class="chev">›</span></button></div>'''
 def A(dk,first=0,left=2,top_cls='',ok=False):
