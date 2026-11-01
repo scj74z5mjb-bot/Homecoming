@@ -62,7 +62,7 @@ LUGARES = [
     ('cards', 'paso_0_arma_tu_plan', "()=>{S.planDone=false;save(true);wizOpen();wiz.step=0;render(true);}", '.onb.wiz .onb-art img'),
     ('lamp', 'camino', "()=>shWay()", '#sheetBody .card-art img'),
 ]
-SRC = "(sel)=>{const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect(),q=getComputedStyle(e);return {src:e.currentSrc||e.src,ver:r.width>20&&r.height>15&&q.visibility==='visible'&&q.display!=='none'}}"
+SRC = "(sel)=>{const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect(),q=getComputedStyle(e),sh=document.getElementById('sheet');return {src:e.currentSrc||e.src,ver:r.width>20&&r.height>15&&q.visibility==='visible'&&q.display!=='none',full:!!e.closest('#sheet')&&sh.classList.contains('full')}}"
 
 
 def sin_pantalla(R):
@@ -96,7 +96,8 @@ async def caso(nueva):
             d = dif(arr, png(clave, hora))
             d_otro = dif(arr, png(clave, 'night' if hora == 'day' else 'day'))
             R[f'info_{k}'] = {'clave': clave, 'hay': bool(m), 'dif_con_el_png': round(d, 2), 'dif_con_el_otro_tema': round(d_otro, 2)}
-            R[f'ok_control_{k}_se_ve'] = bool(m) and m['ver']
+            # v7.86 · spec 6af: en una pantalla completa el dibujo de arriba ya no se ve (Wilmer, tarjeta 1 nov 00:17:34Z); el archivo sigue siendo el aprobado
+            R[f'ok_control_{k}_se_ve'] = bool(m) and (m['ver'] != m['full'])
             R[f'ok_{k}_es_el_aprobado_del_tema'] = d <= TOPE and d < d_otro
             R[f'errores_{k}'] = errs
             await ctx.close()

@@ -60,8 +60,9 @@ async def caso(nueva):
         ctx, pg, errs = await nueva(W=440, H=956, est=EST(theme=tema))
         await pg.evaluate("()=>{tab='today';render(true);}"); await esperar(pg, 300)
         await pg.evaluate("()=>shMonth()"); await esperar(pg, 700)
-        m = await pg.evaluate("()=>{const e=document.querySelector('#sheetBody .card-art img');if(!e)return null;const r=e.getBoundingClientRect();return {src:e.currentSrc||e.src,ver:r.width>20&&r.height>15}}")
-        R[f'ok_control_{k}_se_ve'] = bool(m) and m['ver']
+        m = await pg.evaluate("()=>{const e=document.querySelector('#sheetBody .card-art img');if(!e)return null;const r=e.getBoundingClientRect();return {src:e.currentSrc||e.src,ver:r.width>20&&r.height>15,full:document.getElementById('sheet').classList.contains('full')}}")
+        # v7.86 · spec 6af: «Pagos de este mes» es pantalla completa y ya no muestra el dibujo de arriba; se sigue revisando el archivo de noche
+        R[f'ok_control_{k}_se_ve'] = bool(m) and (m['ver'] != m['full'])
         src = (m or {}).get('src', '')
         if tema == 'light':
             R['ok_dia_en_pantalla_igual'] = md5(src) == DIA_MD5

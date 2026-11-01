@@ -23,7 +23,7 @@ ARTE_JS = "()=>{" + VIS_JS + """const s=document.getElementById('sheet');if(!s||
  const L=[];for(const e of s.querySelectorAll('*')){if(!vis(e))continue;const img=e.tagName==='IMG'||/url\\(/.test(getComputedStyle(e).backgroundImage);if(!img)continue;
   const r=e.getBoundingClientRect();if(r.width<16||r.height<16)continue;L.push({ancho:Math.round(r.width),alto:Math.round(r.height),centro:Math.round((r.left+r.right)/2),
    franja:r.width>=0.6*sr.width&&r.width/r.height>=1.8,chico:r.width<=128&&r.height<=100,derecha:(r.left+r.right)/2>sr.left+sr.width/2})}
- return {hoja:Math.round(sr.width),arte:L}}"""
+ return {hoja:Math.round(sr.width),arte:L,full:s.classList.contains('full')}}"""
 
 
 async def caso(nueva):
@@ -42,6 +42,11 @@ async def caso(nueva):
                 R[f'ok_control_{k}_abre'] = ok
                 d = await pg.evaluate(ARTE_JS) if ok else None
                 L = (d or {}).get('arte', [])
+                if d and d.get('full'):
+                    # v7.86 · spec 6af: en una pantalla completa el dibujo de arriba ya no se ve (Wilmer, tarjeta 1 nov 00:17:34Z)
+                    R[f'info_{k}_pantalla_completa'] = True
+                    R[f'ok_{k}_pantalla_completa_sin_arte'] = not L
+                    L = []
                 if L:
                     con_arte += 1
                     R[f'info_{k}'] = L
@@ -50,7 +55,7 @@ async def caso(nueva):
                     R[f'ok_{k}_arte_a_la_derecha'] = all(a['derecha'] for a in L)
                 await cerrar_hoja(pg)
             R[f'info_{W}_{tema}_hojas_con_arte'] = con_arte
-            R[f'ok_control_{W}_{tema}_hay_arte_en_6_hojas'] = con_arte >= 6
+            R[f'ok_control_{W}_{tema}_hay_arte_en_3_hojas'] = con_arte >= 3   # v7.86 · 6af: antes 6; las pantallas completas ya no cuentan
             R[f'errores_{W}_{tema}'] = errs; await ctx.close()
     return R
 

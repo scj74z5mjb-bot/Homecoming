@@ -4144,7 +4144,111 @@ Con tres deudas: cambiar la deuda en la hoja y ver que el campo trae la sugerida
   8. **Lo que sabe Wilmer y queda dicho en `cal_ask`:** el nombre de cada deuda y su día quedan en nuestro servidor sin cifrar (también el día de pago y, en una compra a cuotas, hasta qué mes avisa: son fechas, no montos; revisor de v7.85 H5); quien tenga el enlace los ve; si su calendario está en iCloud, Apple también.
   9. **Por comprobar en iPhone:** si «Quitar alertas» viene encendido al suscribirse (si sí, va `cal_alerts` en la hoja del punto 2); cada cuánto el iPhone vuelve a leer el calendario; qué pasa al tocar el enlace otra vez con la suscripción ya hecha.
   - **Wilmer, 31 oct 17:40:42Z** «Y no puede vivir en netlify?» (sí: es Netlify Blobs, como el respaldo) y **17:41:06Z «Todo bien, no es PII y apruebo textos»: textos APROBADOS.** En inglés, «Borrar todo» va como “Erase everything” (el nombre del botón en EN).
+  - **Wilmer, 31 oct 23:55:17Z: «Calendario, done»** (probado en su iPhone con la v7.85 en beta-prueba).
   - Textos nuevos (ES / EN): `cal_ask_h` «Tus pagos en el calendario» / «Your payments in your calendar»; `cal_ask` «Para que tu calendario se actualice solo, guardamos en nuestro servidor el nombre de cada deuda y el día que vence. Los montos no salen de tu teléfono. Quien tenga el enlace puede verlos. «Borrar todo» los borra.» / «So your calendar updates by itself, we keep the name of each debt and its due day on our server. Amounts never leave your phone. Anyone with the link can see them. “Erase everything” removes them.»; `cal_ask_ok` «Agregar a mi calendario» / «Add to my calendar»; `cal_desc` «Anotalo en Homecoming cuando lo hagás.» / «Record it in Homecoming when you do.»; `cal_on_hint` «Ya están en tu calendario. Si cambiás tus deudas, se actualizan solos.» / «They're in your calendar. If you change your debts, they update by themselves.»; `cal_fail` «No se pudo conectar. Probá otra vez con internet.» / «Couldn't connect. Try again with internet.»; `cal_off` «Quitar los recordatorios del servidor» / «Remove the reminders from the server»; `cal_off_done` «Listo. Quitá también el calendario «Homecoming» en Ajustes del iPhone.» / «Done. Also remove the “Homecoming” calendar in your iPhone Settings.»; y, si hace falta (punto 9), `cal_alerts` «Si te pregunta, dejá apagado «Quitar alertas». Si no, no te avisa.» / «If it asks, leave "Remove Alerts" off. Otherwise it won't remind you.».
+
+## 6ad, v7.87 (borrador, 31 oct) · Anotar gastos y ver cuánto te queda pasan a gratis
+
+**Decisión de Wilmer** (tarjeta del hilo de Tricount, 31 oct, 22:23:34Z, opción A, `cmsg_0133ZathTTJuAGqCPyYETvPGJPHyovBDJSpH6t3cbLT5Az`): «Sí, gratis; PRO lo demás». Lo que decía la opción: «Anotar gastos queda gratis. El PRO es el presupuesto por grupo, el respaldo automático, varios teléfonos y la pareja. US$4,99 y US$29,99.». Informe: `docs/investigacion/2026-10-31/tricount/INFORME.md` de `claude/investigacion-finerd` (4a7e667f), sección 5. Después, a las 22:23:45Z: «Y pensemos luego en como fortalecer el pro» (fila aparte en la lista de pendientes, no va en esta versión).
+
+**Estado:** borrador. No se construye hasta que Wilmer conteste 6ad.4 y apruebe los textos de 6ad.5. La cuenta (6ad.2) pasa por Revisión en xhigh antes de construir. El emoji de los grupos (6ac) es otro borrador, en `/mnt/project-files/app/emoji-grupos/propuesta.md`; todavía no está en este spec.
+
+### 6ad.1 · Qué es gratis y qué es PRO
+- **Gratis, para todos:** anotar un gasto a mano, «Pegar lo del banco» (antes era idea del PRO, `docs/PRO-IDEAS.md`; la tarjeta no lo nombra en el PRO, así que pasa a gratis), la hoja de un gasto, quitarlo, la lista de lo anotado y la tarjeta «Lo básico hasta tu día de pago» con un solo número y una sola barra. Lo anotado en «Otros» y lo que te pasás de lo básico bajan «Lo que te queda», «Por día», Hoy y «Tu mes» (6ad.2).
+- **PRO:** repartir lo básico en 5 grupos con su monto, su color (y su emoji, 6ac), sus cajitas y sus barritas; el respaldo automático; varios teléfonos; la pareja. El respaldo, los teléfonos y la pareja siguen escondidos en la beta (`HC_RESPALDO`); no cambian aquí.
+- **Precio** (de la opción que eligió Wilmer): US$4,99 al mes y US$29,99 al año. En la beta no se cobra (CLAUDE.md). «Activar el PRO» sigue siendo un botón que lo prende y lo apaga. El texto del precio va en 6ad.5.
+- **La quincena es gratis** (6ad.4, pregunta 1): las cajitas «Primera» y «Segunda», su hoja y la pregunta «¿Cada cuánto te pagan?» de la hoja del salario, para todos.
+
+### 6ad.2 · La cuenta sin grupos (cambia B0, B1d y B9 de 6u.2)
+Es la cuenta de B5 a B7 con **un solo grupo del tamaño de lo básico**. No hay fórmula nueva; cambia cuándo se aplica.
+- **Hay tarjeta** cuando `inc > 0` y `ess > 0`, con el PRO prendido o apagado. Sin salario o sin lo básico, como B1b: no hay tarjeta y nada resta (`G = 0`).
+- **Con el PRO prendido y grupos válidos (B0):** todo igual a 6u (B6 y B7 con los 5 grupos).
+- **En cualquier otro caso con tarjeta** (PRO apagado, o PRO prendido sin grupos válidos):
+  - `M = ess`.
+  - `Sg = Σ a` de los gastos del período con `k` en uno de los 5 grupos. `O = Σ a` de los de «Otros».
+  - Número grande: `X = M − Sg`. Con `X < 0`, «−{−X}» y «te pasaste de {M}».
+  - Barra grande, azul: `Sg ÷ M`, de 0 a 100 %.
+  - `G = máx(0, Sg − M) + O`. «Lo que te queda» es `free − G`, en Tu plata, en Hoy y en «Por día», como en B7.
+  - «Tu mes» suma la fila `−{G}` con el nombre de B7 («Otros», «Lo que te pasaste» u «Otros y lo que te pasaste»).
+- **La quincena de hoy (B9)** usa la misma regla: `Gh = máx(0, Sgh − eh) + Oh` siempre que haya tarjeta y quincena, con grupos o sin ellos. **Ojo (Revisión xhigh, 1 nov 00:04Z, C1):** con esta regla las dos cajitas de la quincena **no siempre suman «Lo que te queda»**. La quincena cuenta desde el 1 o el 16 y compara con la mitad de lo básico (`eh`, N7); «Lo que te queda» cuenta desde el día de pago (`L`, B4) y compara con todo lo básico. No cuadran cuando hay gastos entre `L` y el 1 o el 16, o cuando una mitad se pasa de `eh` sin que el período se pase de `M` (13 de 72 casos en la sonda de Revisión). Ya pasaba en la v7.80 con el PRO; con 6ad llega a todos. **DECIDIDO (Wilmer, tarjeta 1 nov 00:17:46Z: «Sí, que sumen siempre igual»):** la cajita de la quincena de hoy resta el mismo `G` que «Lo que te queda»: `qh' = qh − G` (no `Gh`). Así `q1 + q2 − G = free − G` siempre. Esto reemplaza la resta de `Gh` de B9 y la regla de N7 (contar desde el 1 o el 16 y comparar con `eh`); la otra cajita no cambia. Se pierde el aviso «te pasaste de la mitad de lo básico en esta mitad». La frase de la quincena («Esta quincena no alcanza por …») sale con el número nuevo. Es regla de cálculo: la construcción pasa otra vez por Revisión xhigh.
+- **Invariante:** con los 5 grupos válidos, `Σ a_i = ess` (B0) y `G` usa el `Sg` total (un grupo pasado no cuenta aparte). Por eso prender o apagar el PRO no cambia «Lo que te queda» ni la quincena; solo cambia si la tarjeta se ve por grupos.
+- **El período** es el de B4: cuenta un gasto si `L ≤ d ≤ hoy`.
+- **Lo que devuelve `bgState()`** (para la prueba): `on` = el PRO prendido; `ok` = el PRO prendido y grupos válidos (B0), igual que hoy; `card` (nuevo) = `inc > 0` y `ess > 0`; `M` = `Σ a_i` con `ok`, si no `ess`; `Sg`, `O` y `X = M − Sg` siempre; `G = máx(0, Sg − M) + O` con `card`, si no 0.
+- **Caso:** lo básico ₡800,000; `free` ₡250,000; en el período, ₡520,900 en los 5 grupos y ₡0 en «Otros» → tarjeta «₡279,100 · te quedan de ₡800,000», `G` = 0 y «Lo que te queda» ₡250,000. Con una tele de ₡300,000 en «Otros»: `G` = ₡300,000 y «No alcanza por ₡50,000», igual que el caso de B7. Con Casa en ₡600,000 de ₡500,000 y Comida en ₡100,000 de ₡300,000: `Sg` ₡700,000, `G` = 0, con grupos o sin ellos.
+
+### 6ad.3 · Lo que cambia en pantalla
+- **Tu plata, sin grupos** (PRO apagado, o prendido sin grupos): la tarjeta «Lo básico hasta tu día de pago» con el número y la barra azul de 6ad.2. Debajo de la barra, la fila **«Lo que anotaste · {Sg + O} ›»**, solo si hay algo anotado en el período. Abre la lista de todo lo anotado en el período, del más nuevo al más viejo (como 6u.4 2); cada fila abre la hoja del gasto, donde se cambia el grupo o se quita. Debajo de la tarjeta, «Pegar lo del banco».
+- **PRO prendido sin grupos:** además, la puerta «Repartí lo básico en grupos ›». La tarjeta ya no sale vacía (cambia 80-Q6).
+- **PRO prendido con grupos:** igual a 6u.
+- **Al final de Tu plata:** «Anotar a mano ›» sale siempre que haya tarjeta (hoy, solo con el PRO). Debajo, la fila del PRO: apagado, «[PRO] Presupuesto por grupo ›» (6ad.5); prendido, «Presupuesto PRO · Activo ›».
+- **La hoja del PRO** dice lo que trae el PRO y el precio (6ad.5).
+- **La frase del ✓ debajo del total de «Tu mes»** (`mn_o_hint`, 70-Q1) y los consejos de Tu plata (`pp_ct_mn1_b` y `ct_mn2p_b`) dependen de que haya tarjeta, no del PRO. Cambian juntos.
+- **No cambia:** la puerta de «Lo básico» (en «Tu mes», en «Qué podés mover», en los próximos pasos y con lo básico en 0). Con el PRO prendido lleva a la tarjeta; sin el PRO abre la hoja corta de lo básico (`shEss`), que trae «Cambiar». En esa hoja, la puerta de abajo dice el texto nuevo de `pf_row` y abre la hoja del PRO (sin el PRO) o la tarjeta (con el PRO).
+- **«Cuánto va a cada grupo»** (`shBgSplit`) y prender o apagar el PRO (`pfToggle`) no cambian.
+- **La quincena:** si es gratis (6ad.4, 1 A), la hoja del salario pregunta «¿Cada cuánto te pagan?» a todos (hoy, solo con el PRO); sin el PRO hoy dice «Si te pagan por quincena, sumá las dos.». Si sigue en el PRO (1 B), no cambia.
+
+### 6ad.4 · Preguntas para Wilmer (en tarjeta)
+1. **DECIDIDO: A, gratis** (Wilmer, tarjeta, 31 oct 23:48:58Z: «Gratis»). **La quincena** (las cajitas «Primera» y «Segunda», su hoja y la pregunta de la hoja del salario). **A, gratis (recomendada):** es «ver cuánto te queda» para quien cobra por quincena, y la opción que eligió no la nombra en el PRO. **B, se queda en el PRO.**
+2. **DECIDIDO: A** (Wilmer, tarjeta, 31 oct 23:48:53Z: «Va a 'Otros', como hoy»). **Un gasto sin grupo** (hoy va a «Otros»; con el PRO apagado, «Otros» baja «Lo que te queda» de una vez). **A, como hoy (recomendada):** la hoja ya lo dice («Si no elegís grupo, va a "Otros"»), y equivocarse hacia «te queda menos» es más seguro en una app de deudas. **B, sin el PRO, hay que elegir grupo para guardar:** un toque más, pero ningún gasto cae en «Otros» sin querer.
+
+**Versión (decisión de proceso, Wilmer la puede cambiar):** la v7.86 trae los emojis (6ac), que son chicos y ya tienen fotos; la v7.87 trae esto, porque pasa por Revisión en xhigh y toca más pantallas.
+
+### 6ad.5 · Textos que cambian (regla 7; Wilmer los aprueba con las fotos de lo construido)
+| Clave | Hoy | Propuesto ES | Propuesto EN |
+|---|---|---|---|
+| `pf_row` (fila del PRO apagado y puerta de `shEss`) | Anotá lo que gastás | Presupuesto por grupo | Budget by group |
+| `pp_off_1` | Anotá lo que gastás y mirá cuánto te queda en cada grupo. | Repartí lo básico en grupos y mirá cuánto te queda en cada uno. | Split your basics into groups and see what's left in each. |
+| `pp_off_price` | Precio en colones: por definir | US$4,99 al mes o US$29,99 al año. En la beta es gratis. | US$4.99 a month or US$29.99 a year. Free during the beta. |
+| `bg_all_row` (nueva) | — | Lo que anotaste | What you logged |
+| `pp_off_t` | Presupuesto PRO | (igual) | (igual) |
+
+El resto (la tarjeta, «Pegar lo del banco», «Anotar a mano», la hoja de un gasto) no cambia. Si al construir sale otra frase que habla del PRO como «anotar», se agrega aquí antes de construirla.
+
+### 6ad.6 · Decisiones de quien construye (Wilmer las puede cambiar)
+- Sin el PRO, la hoja de un gasto sigue pidiendo el grupo (los 5 y «Otros»). Si la persona prende el PRO después, lo anotado ya cae en su grupo.
+- Apagar el PRO no borra los grupos ni los gastos: la tarjeta pasa a un solo número y vuelve a las cajitas al prenderlo.
+- Cargar un ejemplo deja los nombres y colores de los grupos con montos en 0 (B1c), con el PRO prendido o apagado (hoy, sin el PRO, los borra).
+- Los gastos siguen en `S.pro.g` y siguen fuera del respaldo cifrado y del CSV (6q.1).
+- **Para quien construya (Revisión N1):** hay 10 puertas que cambian juntas (tabla N1 del informe `revision/v787-pro-gratis-invariante-revision-2026-11-01.md`): `bgState`, `proQuin` (dos), «Tu mes», `proQA`, la hoja del salario, `pfQDirty` y `pfQSave`, la tarjeta, los consejos y `pfDoors`. Sin `S.pro` (quien nunca abrió el PRO), `proQuin`, `pfQDirty` y `pfQSave` no pueden leer `P.q`: usan `proS()` o una guarda; si no, Tu plata y Hoy se caen. La prueba incluye un estado sin `S.pro`.
+
+### 6ad.7 · Qué cambia para quien ya usa la app (beta-prueba)
+- **PRO prendido con grupos** (Wilmer): la cuenta no cambia. Cambian el texto y el precio de la hoja del PRO.
+- **PRO prendido sin grupos:** la tarjeta ya no sale vacía, aparece «Lo que anotaste ›», y lo que pegaste en «Otros» o lo que te pasaste empieza a restar: ese día «Lo que te queda» y la quincena pueden bajar.
+- **PRO apagado con la quincena prendida de antes:** `pfToggle` solo apaga `on`, así que `S.pro.q.on` sigue en `true` y las cajitas de la quincena vuelven a salir el día de la actualización (Revisión, N2).
+- **PRO apagado:** aparecen la tarjeta, «Lo que anotaste ›», «Pegar lo del banco» y «Anotar a mano»; la fila del PRO dice «Presupuesto por grupo»; la frase del ✓ sale debajo del total de «Tu mes»; con gastos en «Otros» o pasados, sale la fila `−{G}` en «Tu mes». Si alguien anotó gastos con el PRO y después lo apagó, vuelven a contar en el período.
+
+### 6ad.8 · Cómo se prueba (la prueba la escribe otro agente desde este texto, sin ver el código)
+- Con el PRO apagado: anotar a mano y pegar bajan la tarjeta; con «Otros» o pasándose, bajan «Lo que te queda», «Por día», Hoy, «Tu mes» y la quincena, con los números de 6ad.2. «Lo que anotaste ›» lleva a cada gasto y se puede quitar.
+- El invariante de 6ad.2, con entradas al azar: con los mismos gastos, «Lo que te queda» y la quincena son iguales con el PRO prendido (con grupos válidos) y apagado. Se compara **antes** de tocar «Guardar» en «Cuánto va a cada grupo» (guardar cambia lo básico, B8; Revisión N3).
+- Con quincena y tarjeta, las dos cajitas suman siempre «Lo que te queda» (±₡0,50), con el PRO prendido o apagado, también con gastos entre el día de pago y el 1 o el 16 y con una mitad pasada de la mitad de lo básico (los casos de C1 de Revisión: 31 oct con pago el 31, 16 oct con pago el 30, 15 oct con pago el 24). La cajita de hoy es `qh − G` (6ad.2, decidido 1 nov 00:17:46Z).
+- `bgState()` devuelve lo de 6ad.2 en los cuatro casos (PRO sí o no, grupos sí o no) y con `inc = 0` o `ess = 0`.
+- PRO prendido sin grupos: la tarjeta de 6ad.2 con «Repartí…».
+- La puerta de «Lo básico» sin el PRO sigue abriendo la hoja corta con «Cambiar».
+- Los casos de 6ad.7.
+- Galería de estados a 440, de día y de noche (salvaguarda 4): PRO prendido y apagado, con y sin grupos, «No alcanza», sin datos.
+- La prueba tiene que fallar con la v7.86.
+- **Pruebas viejas que dicen lo contrario y cambian a propósito** (se ponen al día en el mismo commit, citando 6ad): `pruebas/v780/c01-contrato.py` (línea ~39), `pruebas/v780/c06-dos-numeros.py` (~40, 176, 228), `pruebas/v770/t70-r05.py` (~90), `pruebas/v770/pro_ref.py` (~265–305) y `pruebas/v770/t70-r10b.py` (~59, «B1d aplicado a B9»). 6u.6 («con `ok` falso, `G = 0`») queda reemplazado por 6ad.2.
+
+## 6ae, v7.86 (1 nov) · Al volver con el gesto del iPhone, la pantalla no brinca (error; no comprobado en iPhone)
+**SACADO DE LA v7.86 (1 nov ~01:15Z): la causa de abajo es falsa para iOS 18 o más.** El revisor 1 (Fable, high, 01:10Z) encontró que Safari 18 sí manda `hasUAVisualTransition` al volver con el gesto: MDN browser-compat-data (`api/PopStateEvent.json`: Safari 18, Safari iOS igual; comprobado por App) y el blog de WebKit de Safari 18.0. Con un iPhone al día, la v7.85 ya cerraba sin animar con el gesto, así que el arreglo no cambiaba lo que vio Wilmer y solo le quitaba la animación al botón atrás de Safari. El código (7dcca9ff) y su prueba (06c2fc4b) se sacaron. La causa del brinco sigue sin saberse; hace falta medirla en el iPhone de Wilmer. El texto de abajo queda como registro del error (diagnosticar por hipótesis).
+
+**Lo vio Wilmer** (31 oct 23:53:16Z, video: «Por qué brinca?»). Volvió con el gesto del borde desde una pantalla completa del PRO («Repartí lo básico en grupos»). iOS hizo su animación de volver y, al soltar, la pantalla que se iba apareció otra vez un momento y se fue de nuevo; después la página de atrás terminó de aparecer.
+
+**Causa probable (leída en el código y medida en Chromium con la marca de un iPhone; no medida en un iPhone):** el atrás del navegador llega a la app como `popstate`. La app cierra la pantalla con su propia animación (6v.2: la pantalla sale hacia la derecha en unos 0,34 s), salvo cuando el navegador avisa que ya animó (`hasUAVisualTransition`, 6v.2). Safari no da ese aviso. Entonces, después del gesto, la app volvía a dibujar la pantalla que ya se había ido y la sacaba otra vez hacia la derecha. Medido en Chromium: con la v7.85, al hacer `history.back()` desde «Cuánto va a cada grupo», la hoja pasa de 0 a 440 px en unos 20 cuadros.
+
+**Arreglo:** en el iPhone (la misma regla que usa el calendario: «iPhone», «iPad» o «iPod» en la marca del navegador, o un Mac con pantalla táctil), todo atrás del navegador cierra sin animar, igual que cuando el navegador avisa con `hasUAVisualTransition`. Vale para el gesto del borde y para el botón atrás de Safari. El botón «‹ Atrás» de la app no pasa por el atrás del navegador y sigue animando igual. En Android y en la compu no cambia nada. Sin texto nuevo. La página de atrás queda a la misma altura, como hoy.
+- **Lo que no cambia:** con el botón atrás de Safari (sin el gesto) la pantalla ya no se desliza: se va de una vez. No hay manera de distinguir el botón del gesto desde la página.
+- **No comprobado en iPhone.** Aquí no hay motor de Safari (WebKit). Wilmer lo mira en su iPhone con el mismo recorrido del video.
+- **Prueba (la escribe otro):** con la marca de un iPhone (user agent de Safari en iOS), abrir una pantalla completa (por ejemplo «Cuánto va a cada grupo» con el PRO prendido, o «Pagos de este mes») con la página bajada, y volver con `history.back()`: desde el primer cuadro después del atrás, la pantalla ya está fuera de la vista (no hay ningún cuadro con la pantalla a medio salir ni una foto `.scr-copy` animando), y la página de atrás queda a la misma altura (±1 px). Lo mismo con una pantalla sobre otra pantalla (vuelve a la de abajo sin animar). Con la marca de Chrome en Android, la pantalla sigue saliendo con su animación (hay cuadros a medio salir). Con la marca del iPhone, el botón «‹ Atrás» de la app sigue animando. A 320, 390 y 440 px, de día y de noche. Falla con la v7.85.
+
+## 6af, v7.86 (1 nov) · Las pantallas completas, sin el dibujo de arriba
+**Decisión de Wilmer** (31 oct 23:54:14Z, captura: «Se ve raro ese espacio arriba quitamos la imagen o que hacemos?»; tarjeta 1 nov 00:17:34Z: «A: quitar el dibujo»). Desde la v7.81 (6v.2) el título de una pantalla completa va en la barra de arriba, y el dibujo pequeño (`.card-art`) quedaba solo a la derecha, con un hueco a su izquierda.
+- **Cambia:** en toda pantalla completa (`#sheet.full`, las de `PANT`), el dibujo de arriba no se muestra. Lo primero de la pantalla sube al lugar del dibujo. Es lo que se vio en la foto A (`/mnt/project-files/app/hueco-arriba/`).
+- **Pantallas con dibujo arriba que cambian:** «Pagos de este mes» (calendario), «Tus cuotas» (tarjetas), «Debés en total» (tendedero), «Entradas y salidas» del ahorro (chanchito), ¿Y si…? (sombrilla), Ajustes cuando se abre como pantalla completa (llave; desde Armá tu plan), y cualquier otra de `PANT` que abra con `.card-art`. «Debés en total» es la fila; la pantalla se titula «Lo que debés, deuda por deuda».
+- **La página Ajustes de siempre** (la de `#view`, `.set-scr`, 6l T4d) no es una pantalla completa: su título va en la página, al lado del dibujo, sin hueco (medido: a 24 px o menos del «‹ Atrás»). Se queda con su dibujo (hallado por la prueba de otro agente, 1 nov).
+- **No cambia:** las hojas que suben desde abajo (sin `.full`) y las tarjetas de las pestañas (Hoy, Tu plata, Progreso) siguen con su dibujo. El título largo que no cabe en la barra (81-Q6) se sigue viendo debajo de la barra. Sin texto nuevo; ningún dibujo se borra del código.
+- **Pruebas viejas que cambian a propósito:** `pruebas/v7662/k21-arte-chico-nuevo.py`, `k22-calendario-noche.py` y `pruebas/v763/p14.py` (P14: su control pedía dibujo en 6 hojas; ahora las pantallas completas cuentan aparte, sin dibujo, y el control pide 3 hojas de abajo con dibujo; hoy hay 4) pedían que el dibujo de «Lo que debés, deuda por deuda», la hoja de una deuda, «Tus cuotas» y «Pagos de este mes» se viera; ahora piden que no se vea en pantalla completa y siguen revisando que el archivo sea el aprobado.
+- **Prueba (la escribe otro):** a 320, 390 y 440 px, de día y de noche: en cada pantalla completa que abre con dibujo, el dibujo no ocupa lugar (alto 0 o `display:none`) y lo primero visible de la pantalla empieza a 24 px o menos debajo de la barra; en dos hojas de abajo con dibujo (por ejemplo «Anotar un pago extra» y la hoja de lo básico) el dibujo sigue visible. Falla con la v7.85.
 
 ## 7. Proceso
 
