@@ -5,13 +5,16 @@ Se lee la pantalla (no las funciones) y se compara con pro_ref (bg, queda, por_d
     y «Por día» no sale (C5);
   - la tarjeta de lo básico #bgCard (6u.4 punto 1), debajo de «Lo que te queda» y arriba de «Tu mes» (BG_ARRIBA = false): el título, X = M − Sg, «te quedan de {M}» o «te pasaste de {M}»,
     la barra azul, la frase, las 5 cajitas [data-g] en el orden de D1 con su r_i y «de {a_i}» o «te pasaste» (D5), la sexta «Lo básico al mes», y la fila #bgOther solo con O > 0;
-  - sin grupos guardados (B0, 80-Q6): solo el título y «Repartí lo básico en grupos ›», «Pegar lo del banco» debajo, y no se resta nada;
+  - sin grupos guardados (B0): 6ad.2 y 6ad.3 (v7.87; cambian 80-Q6 y B1d): el título, el número X = ess − Sg, «te quedan de {ess}», la barra azul,
+    «Lo que anotaste · {Sg + O} ›» y «Repartí lo básico en grupos ›»; «Pegar lo del banco» debajo; G = máx(0, Sg − ess) + O resta;
   - «Pegar lo del banco», celeste (70-Q19), debajo de la tarjeta;
   - «Tu mes»: sin barras (6u.3, 1A) ni «Gastaste {G}»; la fila #bgMore «Otros y lo que te pasaste −{G}» justo encima del total solo con G > 0; el total con free − G (80-Q1);
     la frase del ✓ (#pfOkHint) justo debajo del total y, cuando no alcanza, antes de «Qué podés mover ›» (6u.3, 70-Q1);
   - la quincena: «Primera» / «Segunda» con el monto del modelo (B9), «queda» y la frase;
   - «Anotar a mano ›» y «Presupuesto PRO · Activo ›»; el primer consejo del recorrido con pp_ct_mn1_b;
-  - PRO apagado: la fila «PRO · Anotá lo que gastás» con la etiqueta de 44 y nada del PRO (ni tarjeta); sin lo básico (R13/B1b): solo la fila del PRO.
+  - PRO apagado: 6ad.1, 6ad.3 y 6ad.7 (v7.87; antes «nada del PRO, ni tarjeta»): la fila «PRO · Presupuesto por grupo ›» con la etiqueta de 44, y además
+    la tarjeta de un número sin cajitas ni puerta, «Pegar lo del banco», «Anotar a mano ›», la quincena (gratis), la frase del ✓ y la fila −{G} de
+    «Tu mes»; «Lo que te queda» y «Por día» con free − G; el consejo pp_ct_mn1_b. Sin lo básico (R13/B1b): solo la fila del PRO.
 En español y en inglés, a 320 y 390.
 Cambios con 6u: salen la cajita «Por semana» (mnWeek), «Esta semana», «Sin grupo» y las barras de «Tu mes»; entran la tarjeta #bgCard, la fila #bgMore y el total con free − G.
 Los textos nuevos están copiados de la tabla de 6u.5 (no de la app); los que ya existían y 6u.5 dice que «se usan igual» se leen del diccionario.
@@ -32,11 +35,13 @@ TX = {
     'es': {'bg_title': 'Lo básico hasta tu día de pago', 'bg_of': 'te quedan de {amount}', 'bg_over_of': 'te pasaste de {amount}',
            'bg_hint': 'Lo que te queda en cada grupo. Tocá uno para anotar ahí.', 'bg_over': 'te pasaste', 'bg_edit': 'Cambiar montos y colores', 'bg_none': 'sin monto',
            'bg_other_row': 'Otros, hasta tu día de pago', 'bg_start': 'Repartí lo básico en grupos', 'bg_more_row': 'Otros y lo que te pasaste', 'bg_de': 'de {amount}', 'bg_other': 'Otros', 'bg_over_row': 'Lo que te pasaste',
-           'g_casa': 'Casa', 'g_familia': 'Familia y salud'},
+           'g_casa': 'Casa', 'g_familia': 'Familia y salud',
+           'bg_all_row': 'Lo que anotaste'},   # 6ad.5
     'en': {'bg_title': 'Basics until payday', 'bg_of': 'left out of {amount}', 'bg_over_of': 'over your {amount}',
            'bg_hint': 'What you have left in each group. Tap one to log there.', 'bg_over': 'over', 'bg_edit': 'Change amounts and colors', 'bg_none': 'no amount',
            'bg_other_row': 'Other until payday', 'bg_start': 'Split your basics into groups', 'bg_more_row': 'Other and what you went over', 'bg_de': 'of {amount}', 'bg_other': 'Other', 'bg_over_row': 'What you went over',
-           'g_casa': 'Home', 'g_familia': 'Family and health'},
+           'g_casa': 'Home', 'g_familia': 'Family and health',
+           'bg_all_row': 'What you logged'},   # 6ad.5
 }
 
 # 70-Q19 (corregido el 21 oct) · «Pegar lo del banco» es el botón ancho celeste de las fotos aprobadas: el fondo y la letra de un botón con
@@ -53,7 +58,7 @@ LEE = r"""()=>{const v=document.getElementById('view'),q=s=>v.querySelector(s),t
     card:card?{title:tx(card.querySelector('.eyebrow')),big:tx(card.querySelector('.big')),money:tx(card.querySelector('.money')),hint:tx(card.querySelector('.bg-hint')),
       door:tx(card.querySelector('.door')),bar:w(card.querySelector('.bg-big')),
       caj:[...card.querySelectorAll('[data-g]')].map(x=>({g:x.dataset.g,t:tx(x),bar:w(x.querySelector('.bg-b')),bold:bold(x),dot:!!x.querySelector('.bg-dot'),chev:/›/.test(x.innerText)})),
-      edit:tx(card.querySelector('#bgEdit')),top:y(card),bottom:bot(card)}:null,
+      edit:tx(card.querySelector('#bgEdit')),top:y(card),bottom:bot(card),texto:tx(card)}:null,
     other:tx(q('#bgOther')),otherAfter:q('#bgOther')&&card?y(q('#bgOther'))>=y(card.querySelector('.bg-caj'))+10:null,
     paste:!!q('[data-action=pf-paste]'),pasteC:pfCeleste(q('[data-action=pf-paste]')),pasteTop:y(q('[data-action=pf-paste]')),
     mnTopBottom:bot(q('#mnTop')),mnTopTop:y(q('#mnTop')),poTop:y(po),
@@ -174,16 +179,26 @@ async def una(nueva, lang, W, R, pref):
     R[f'ok_{pref}filas'] = a['hand'] and any(Tt['pro'] in d and Tt['act'] in d for d in a['doors']) and a['seal'] is None
     R[f'ok_{pref}recorrido'] = a['tour'] == 'pp_ct_mn1_b'
     R[f'ok_{pref}sin_desborde'] = a['ox'] <= 0
-    # sin grupos guardados (B0, 80-Q6, B1d): solo la puerta, «Pegar lo del banco» debajo y nada se resta
+    # sin grupos guardados (B0). 6ad.2 y 6ad.3 (cambian 80-Q6 y B1d; antes «solo la puerta y nada se resta»): la tarjeta tiene el número
+    # X = ess − Sg = ₡800,000 − ₡535,000 = ₡265,000, «te quedan de ₡800,000», la barra azul, «Lo que anotaste · ₡543,000 ›» y la puerta «Repartí…»;
+    # G = máx(0, ₡535,000 − ₡800,000) + ₡8,000 = ₡8,000 resta de «Lo que te queda», «Por día» y «Tu mes» (la fila «Otros −₡8,000»)
     e0 = est_pro(G, q={'on': True, 'a': 700000}, debts=[T], budget=50000, payday=24, fund=FUND, lang=lang, salary=1650000)
     b0, app0 = await poner_y_leer(pg, e0)
     free0 = app0['parts']['free']
-    R[f'info_{pref}b0'] = {'card': b0['card'], 'queda': b0['queda']}
+    m0 = M.bg(e0, H, app0['parts'])
+    R[f'info_{pref}b0'] = {'card': b0['card'], 'queda': b0['queda'], 'modelo': {k: m0[k] for k in ('ok', 'card', 'M', 'X', 'Sg', 'O', 'G')}}
     R[f'ok_{pref}b0_tarjeta'] = (bool(b0['card']) and minus(b0['card']['title']) == minus(TX[lang]['bg_title'])
-                                 and b0['card']['door'] is not None and TX[lang]['bg_start'] in b0['card']['door'] and b0['card']['big'] is None and not b0['card']['caj'])
+                                 and b0['card']['door'] is not None and TX[lang]['bg_start'] in b0['card']['door'] and not b0['card']['caj']
+                                 and m0['ok'] is False and (m0['M'], m0['Sg'], m0['O'], m0['G']) == (800000, 535000, 8000, 8000)
+                                 and b0['card']['big'] == sg(m0['X'])
+                                 and b0['card']['money'] == TX[lang]['bg_of'].replace('{amount}', money(m0['M']))
+                                 and b0['card']['bar'] is not None and abs(b0['card']['bar'] - round(min(1, m0['Sg'] / m0['M']) * 100, 1)) < .06
+                                 and TX[lang]['bg_all_row'] in b0['card']['texto'] and money(m0['Sg'] + m0['O']) in b0['card']['texto'])
     R[f'ok_{pref}b0_pegar_debajo'] = b0['paste'] and b0['pasteTop'] >= b0['card']['bottom'] - 1
-    R[f'ok_{pref}b0_no_resta'] = b0['queda'] == money(free0, cur) and b0['more'] is None and b0['other'] is None and b0['totAmt'] == money(free0, cur)
-    R[f'ok_{pref}b0_por_dia'] = money(M.por_dia(app0['parts'], 0, H, e0['payday']), cur) in b0['cajitas'][0]
+    q0 = M.queda(app0['parts'], m0['G'])
+    R[f'ok_{pref}b0_resta_G_6ad'] = (b0['queda'] == money(q0, cur) and bool(b0['more']) and TX[lang]['bg_other'] in b0['more'] and ('−' + money(m0['G'])) in b0['more']
+                                     and b0['other'] is None and b0['totAmt'] == sg(q0))
+    R[f'ok_{pref}b0_por_dia'] = money(M.por_dia(app0['parts'], m0['G'], H, e0['payday']), cur) in b0['cajitas'][0]
     # la tele de la maqueta (B7): lo que sube G baja «Lo que te queda»; si pasa de free, «No alcanza por {G − free}» y «Por día» no sale (C5)
     e1 = est_pro(G + [gasto(9, '2026-10-20', 900000, 'otros')], q={'on': True, 'a': 700000}, debts=[T], budget=50000, payday=24, fund=FUND, lang=lang, salary=1650000, grp='auto')
     c1, app1 = await poner_y_leer(pg, e1)
@@ -204,14 +219,28 @@ async def una(nueva, lang, W, R, pref):
     R[f'info_{pref}plan_rojo'] = {'free': f2, 'G': m2['G'], 'tot': c2['tot'], 'ok': c2['okh']}
     R[f'ok_{pref}plan_rojo'] = (f2 < 0 and c2['totName'] == c2['T']['short'] and c2['totAmt'] == money(m2['G'] - f2, cur) and c2['mover']
                                 and bool(c2['okh']) and c2['okh']['antesMover'] and c2['okh']['trasTotal'])
-    # PRO apagado: la fila con la etiqueta de 44 y nada más del PRO
+    # PRO apagado: la fila con la etiqueta de 44 (6ad.5: «PRO · Presupuesto por grupo ›»). 6ad.1, 6ad.3 y 6ad.7 (antes: nada más del PRO, sin tarjeta,
+    # sin resta, sin quincena, sin la frase del ✓ y el consejo ct_mn1_b): hay tarjeta de un número (sin cajitas ni puerta), «Pegar lo del banco»,
+    # «Anotar a mano ›», la quincena, la frase del ✓ y la fila −{G}; G = ₡8,000 (lo de «Otros»; Sg = ₡535,000 no pasa de ₡800,000); el consejo
+    # del recorrido es pp_ct_mn1_b (depende de que haya tarjeta, no del PRO)
     await poner_y_leer(pg, est)
     await pg.evaluate("()=>{S.pro.on=false;save();render();}"); await pg.wait_for_timeout(500)
     o = await pg.evaluate(LEE)
-    R[f'info_{pref}apagado'] = {'cajitas': o['cajitas'], 'doors': o['doors'], 'seal': o['seal']}
-    R[f'ok_{pref}apagado'] = (o['seal'] == [44, 44] and any(d == f"{Tt['tag']} {Tt['row']} ›" for d in o['doors']) and not o['paste'] and o['card'] is None
-                              and o['more'] is None and o['other'] is None and not o['quin'] and o['okh'] is None and not o['hand'] and o['ids'][0] == 'mnDay'
-                              and o['queda'] == money(parts['free'], cur) and money(M.por_dia(parts, 0, H, est['payday']), cur) in o['cajitas'][0] and o['tour'] == 'ct_mn1_b')
+    eo = json.loads(json.dumps(est)); eo['pro']['on'] = False
+    mo = M.bg(eo, H, parts)
+    qo = M.queda(parts, mo['G'])
+    Qo = M.quincena(eo, H, parts, filas_peso(app))
+    R[f'info_{pref}apagado'] = {'cajitas': o['cajitas'], 'doors': o['doors'], 'seal': o['seal'], 'card': o['card'], 'more': o['more'], 'quin': o['quin'],
+                                'modelo': {k: mo[k] for k in ('ok', 'on', 'card', 'M', 'X', 'Sg', 'O', 'G')}}
+    quin_o = Qo is not None and o['quin'] == [f"{Tt['q1s']} {sg(Qo['qhp'] if Qo['h'] == 1 else Qo['q1'])} {Tt['qleft']} ›",
+                                              f"{Tt['q2s']} {sg(Qo['qhp'] if Qo['h'] == 2 else Qo['q2'])} {Tt['qleft']} ›"]
+    R[f'ok_{pref}apagado'] = (o['seal'] == [44, 44] and any(d == f"{Tt['tag']} {Tt['row']} ›" for d in o['doors']) and o['paste']
+                              and mo['ok'] is False and mo['on'] is False and mo['card'] is True and mo['G'] == 8000
+                              and o['card'] is not None and not o['card']['caj'] and o['card']['door'] is None and o['card']['big'] == sg(mo['X'])
+                              and bool(o['more']) and ('−' + money(mo['G'])) in o['more'] and o['other'] is None and quin_o
+                              and o['okh'] is not None and o['hand'] and o['ids'][0] == 'mnDay'
+                              and o['queda'] == money(qo, cur) and money(M.por_dia(parts, mo['G'], H, est['payday']), cur) in o['cajitas'][0]
+                              and o['tour'] == 'pp_ct_mn1_b')
     # R13 / B1b: sin lo básico, solo la fila «Presupuesto PRO · Activo»
     await pg.evaluate("()=>{S.pro.on=true;S.essentials=0;save();render();}"); await pg.wait_for_timeout(500)
     z = await pg.evaluate(LEE)
