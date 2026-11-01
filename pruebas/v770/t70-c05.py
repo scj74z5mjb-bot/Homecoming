@@ -41,12 +41,19 @@ CAJ = r"""(sel)=>{const root=document.querySelector(sel);if(!root)return null;
 FUERA = r"""(sel)=>{const root=document.querySelector(sel);if(!root)return {falta:sel};const W=innerWidth,out={fuera:[],cortado:[],sale:[]};
   const vis=e=>{const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden')return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
   const lab=e=>(e.id?'#'+e.id+' ':'')+e.tagName.toLowerCase()+'.'+[...e.classList].join('.')+' «'+(e.innerText||e.value||'').replace(/\s+/g,' ').trim().slice(0,40)+'»';
+  /* v7.89 · 6ac punto 4: la fila de emojis de la hoja de color (#bgPR) se desliza de lado a propósito: sus emojis pueden quedar fuera de la pantalla
+     y la fila es más ancha por dentro. Si la fila de verdad se desliza (overflow-x auto o scroll), no se miden sus emojis ni su ancho por dentro;
+     se mide la fila misma (dentro de la pantalla, como todo), que no se corte de alto y que la página no se deslice de lado */
+  const pr=root.querySelector('#bgPR'),prDesliza=!!pr&&/auto|scroll/.test(getComputedStyle(pr).overflowX);
   root.querySelectorAll('*').forEach(e=>{if(!vis(e)||e.closest('[hidden],.sr'))return; /* .sr: solo para el lector de pantalla (recortado a 1 px a propósito) */const r=e.getBoundingClientRect();
+    if(prDesliza&&e!==pr&&pr.contains(e))return;
     if(r.right>W+0.5||r.left<-0.5)out.fuera.push([lab(e),Math.round(r.left),Math.round(r.right)]);
-    const s=getComputedStyle(e);if(s.overflowX!=='visible'&&e.scrollWidth>e.clientWidth+1&&e.tagName!=='TEXTAREA')out.cortado.push(lab(e));
+    const s=getComputedStyle(e);if(s.overflowX!=='visible'&&e.scrollWidth>e.clientWidth+1&&e.tagName!=='TEXTAREA'&&!(prDesliza&&e===pr))out.cortado.push(lab(e));
     if(e.matches('.num,.btn,.chip,.eyebrow,strong,.rc-edit')&&e.scrollWidth>e.clientWidth+1)out.cortado.push(lab(e)+' '+e.scrollWidth+'>'+e.clientWidth);
     const box=e.matches('.cajita,.btn,.chip,.door,.row-btn')?e:null;
     if(box){const B=box.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(box);[...rg.getClientRects()].forEach(x=>{if(x.width<1)return;if(x.right>B.right+0.5||x.left<B.left-0.5)out.sale.push([lab(box),Math.round(x.left),Math.round(x.right),Math.round(B.left),Math.round(B.right)]);});}});
+  if(pr&&vis(pr)){if(pr.scrollHeight>pr.clientHeight+1)out.cortado.push('#bgPR de alto '+pr.scrollHeight+'>'+pr.clientHeight);
+    const sw=document.documentElement.scrollWidth;if(sw>W+0.5)out.fuera.push(['la página se desliza de lado',0,sw]);}
   out.fuera=out.fuera.slice(0,8);out.cortado=[...new Set(out.cortado)].slice(0,8);out.sale=out.sale.slice(0,8);return out;}"""
 
 HOJAS = [('pro', "shPro()"), ('pegar', "shPaste()"), ('amano', "shHand()"), ('amano_noread', "shHand('pf_noread')"),
