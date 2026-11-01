@@ -4484,7 +4484,7 @@ Pruebas v7.30: las 13 ✓ (idioma 694 = 694; motor 240 + 400 escenarios sin dife
 
 **v7.33 (2026-09-28):** sección 6e9 A construida. Pruebas: las 13 pasan; idioma 705 = 705; motor 240 + 400 escenarios sin diferencias; `v729test` suma 11 comprobaciones del paso 2 (prellenado con lo de más, «Nada por ahora», aviso del total, total = mínimos + lo de más, paso 3 en una línea, cuenta del paso 5, «Cambiar» vuelve al paso 2, aviso cuando el plan no termina, «Cambiar mi pago»); `wiztest`, `v725test` y `v727test` pasan a escribir lo de más.
 
-**v7.34 (2026-09-28):** 6e9 B (fase 1 de «Tu plata», simplificada por pedido de Wilmer) y 6e9 D (24 hallazgos de la revisión adversarial confirmados, 23 arreglados; el ✓ por período queda para Wilmer). Pruebas: las 14 pasan tres veces seguidas con la máquina cargada (`journey.py` ya no choca con los consejos); idioma 734 = 734; motor sin diferencias; `v734test` nueva.
+**v7.34 (2026-09-28):** 6e9 B (fase 1 de «Tu plata», simplificada por pedido de Wilmer) y 6e9 D (24 hallazgos de la revisión adversarial confirmados, 23 arreglados; el ✓ por período queda para Wilmer; lo contestó el 28 oct en 6t.1, F2 «Mes»: el ✓ y lo pagado de «Tus deudas» van por mes del calendario, como «Pagos de este mes», y el ✓ del ahorro sigue por período de pago, desde el último día de pago; K026). Pruebas: las 14 pasan tres veces seguidas con la máquina cargada (`journey.py` ya no choca con los consejos); idioma 734 = 734; motor sin diferencias; `v734test` nueva.
 
 **v7.35 (2026-09-28):** 6e9 E. Pruebas: las 14 pasan; idioma 732 = 732; motor sin diferencias.
 
