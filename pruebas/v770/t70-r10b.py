@@ -157,6 +157,8 @@ def comparar(est, hoy, app):
     a = app['quin']
     if m is None or a is None:
         return [] if (m is None and a is None) else [{'app': a and [a.get('q1p'), a.get('q2p')], 'modelo': m and [m['q1p'], m['q2p']]}]
+    # G1 y G2 se sacan de lo que muestra cada cajita (q − q'), no de campos que una app vieja no tiene: así una app anterior falla por el número, no por la clave
+    a = dict(a, G1=a['q1'] - a['q1p'], G2=a['q2'] - a['q2p'])
     out = [{k: [a.get(k), m[k]]} for k in ('h', 'G1', 'G2', 'qh', 'q1p', 'q2p', 'move', 'short') if a.get(k) != m[k]]
     # 6ad.2 (decidido 1 nov 00:17:46Z) y 6ad.8: las dos cajitas suman siempre «Lo que te queda»: q1' + q2' = free − G (±0,50)
     G_ = M.bg(est, hoy, app['parts'])['G']
@@ -171,7 +173,7 @@ async def caso(nueva):
     for k, hoy, est, want in FIJOS:
         app = await leer_con(pg, est, hoy)
         q = app['quin'] if app['has'] else None
-        got = None if not q else (q['h'], q.get('G1') if q['h'] == 1 else q.get('G2'), q.get('q1p') if q['h'] == 1 else q.get('q2p'), q['move'], q['short'])
+        got = None if not q else (q['h'], (q['q1'] - q['q1p']) if q['h'] == 1 else (q['q2'] - q['q2p']), q['q1p'] if q['h'] == 1 else q['q2p'], q['move'], q['short'])
         R[f'info_{k}'] = got if app['has'] else 'sin proQuin'
         R[f'ok_{k}'] = app['has'] and got == want and comparar(est, hoy, app) == []
         if k in HOJA_QUIN:
