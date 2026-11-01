@@ -253,14 +253,14 @@ def revisar(R, rd, a, tema, etq, W):
         ok(R, f'{nom}_hay_barrita', x['hay_barra'], I(lambda: x['visto']))
         ok(R, f'{nom}_nada_se_sale_de_la_cajita', not x['fuera'], I(lambda: x['fuera'][:4]))
         ok(R, f'{nom}_se_lee_con_el_lector', not x['oculto_al_lector'], etq)
-    # lado a lado y del mismo alto. Debajo de 360 px, 6m.2 pone las cajitas en columna (Casa arriba, del mismo ancho): ver «Ambiguo» en LEEME.md
+    # lado a lado y del mismo alto. Debajo de 360 px, 6m.2 pone las cajitas en columna (Casa arriba, del mismo ancho): spec 6ag «Forma» (7658245a)
     if W >= 360:
         ok(R, 'lado_a_lado', abs(c['r']['t'] - g['r']['t']) <= 0.5 and c['r']['r'] <= g['r']['l'] + 0.5, I(lambda: (c['r'], g['r'])))
     else:
         lado = abs(c['r']['t'] - g['r']['t']) <= 0.5 and c['r']['r'] <= g['r']['l'] + 0.5
         columna = c['r']['b'] <= g['r']['t'] + 0.5 and abs(c['r']['l'] - g['r']['l']) <= 0.5 and abs(c['r']['w'] - g['r']['w']) <= 0.5
         R['info_menos_de_360'] = 'lado a lado' if lado else ('en columna (6m.2)' if columna else 'otra cosa')
-        ok(R, 'menos_de_360_lado_a_lado_o_columna_6m2', lado or columna, I(lambda: (c['r'], g['r'])))
+        ok(R, 'menos_de_360_en_columna_6ag', columna, I(lambda: (c['r'], g['r'])))  # spec 6ag (7658245a): en columna por debajo de 360
     ok(R, 'celestes_como_las_de_las_hojas', c['fondo'] == rd.get('celeste') and g['fondo'] == rd.get('celeste'), I(lambda: (c['fondo'], g['fondo'], rd.get('celeste'))))
     ok(R, 'mismo_alto', abs(c['r']['h'] - g['r']['h']) <= 0.5, I(lambda: (round(c['r']['h'], 2), round(g['r']['h'], 2))))
     ok(R, 'dentro_de_la_pantalla', c['r']['l'] >= -0.5 and g['r']['r'] <= W + 0.5, I(lambda: (c['r'], g['r'])))

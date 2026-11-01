@@ -4268,7 +4268,7 @@ El resto (la tarjeta, «Pegar lo del banco», «Anotar a mano», la hoja de un g
 - **Forma:** como toda pareja de cajitas (6m.2), lado a lado desde 360 px y una debajo de la otra por debajo de 360 (a 320 van en columna, del mismo ancho y alto). En la hoja tienen el fondo celeste de las cajitas en hojas (6m.2 c, `--accent-soft`), como en la foto P2; lo demás (punto, nombre, monto, «de …», barrita) es igual a la tarjeta.
 - **Las cajitas de ejemplo no se tocan:** no son botones, no llevan la flechita «›», no abren nada y no se enfocan con el teclado. El lector de pantalla las lee como texto, después de «Un ejemplo».
 - **Los nombres y colores del ejemplo son los de fábrica** (`g_casa`, `pf_g_gus`, dorado y violeta), aunque la persona haya cambiado el nombre o el color de sus grupos: es un ejemplo, no sus datos. La hoja no lee los gastos ni los grupos de la persona.
-- **La moneda:** con ₡, los montos de arriba. Con otra moneda (`$`, `€`, `£`, `MX$`), los mismos divididos entre 500: `money(200)`, «de {money(600)}» y «−{money(18)}» (₡100,000 en dólares sería un número absurdo). Decisión de quien construye; Wilmer la puede cambiar.
+- **La moneda:** con ₡ (o sin moneda guardada, que la app muestra como ₡), los montos de arriba. Con otra moneda (`$`, `€`, `£`, `MX$`), los mismos divididos entre 500: `money(200)`, «de {money(600)}» y «−{money(18)}» (₡100,000 en dólares sería un número absurdo). Decisión de quien construye; Wilmer la puede cambiar.
 - **Igual con el PRO prendido y apagado:** la hoja es la misma; solo cambia el botón («Activar el PRO» o «Apagar el PRO»), como hoy.
 - **No cambia:** el sello de 72, el título, `pp_off_1`, el precio, los botones, que es pantalla completa (`k:'pro'`), y el resto de la app. Nada de la cuenta cambia.
 

@@ -20,10 +20,11 @@ Tiene que fallar con la v7.87 (`proto/v787`, ce596867) y pasar con la v7.88. Con
 
 Todos: sin errores de consola ni de página.
 
-## Ambiguo (no lo inventa la prueba; lo decide Wilmer)
+## Lo que era ambiguo (ya resuelto en el spec, 7658245a)
 
-- **«Lado a lado» a 320 px.** 6ag dice «dos cajitas de ejemplo, lado a lado, iguales a las de la tarjeta», sin ancho. 6m.2 dice que toda pareja de cajitas va en columna debajo de 360 px, y las de la tarjeta lo hacen. La v7.88 las pone en columna a 320 (Casa arriba, del mismo ancho y alto). La prueba exige lado a lado a 390 y 440 y, a 320, acepta las dos formas; `info_menos_de_360` dice cuál salió.
-- **«Iguales a las de la tarjeta» y el fondo.** En `#bgCard` las cajitas son de papel; en la hoja, celestes. 6m.2 c pone celestes las cajitas de las hojas, y la foto de P2 que eligió Wilmer las trae celestes. La prueba compara todo menos el fondo y exige el celeste de `--accent-soft`.
+- **Debajo de 360 px** las dos cajitas van en columna, del mismo ancho y alto (6m.2). La prueba lo exige (`menos_de_360_en_columna_6ag`); a 390 y 440, lado a lado.
+- **El fondo** es el celeste de las cajitas en hojas (`--accent-soft`, 6m.2 c), como en la foto P2. La prueba compara todo lo demás con la tarjeta.
+- **Sin moneda guardada** (`S.cur` vacío) la app muestra ₡, así que el ejemplo usa los montos en colones (hallazgo del revisor).
 
 ## Mutantes (la prueba tiene que poder fallar)
 
