@@ -6,7 +6,8 @@ de m29.py (versión 6 del borrador):
   ₡50,000 / ₡500,000; sin_tarjeta −₡200,000 / ₡500,000.
   S1 y S3: pagar la última deuda por la hoja de pago (shPay + payConfirm) no mueve las cajitas; S4 ₡50,000 / ₡500,000 → ₡20,000 / ₡500,000;
   S5 ₡70,000 / ₡480,000 → ₡60,000 / ₡480,000.
-Más: sin cajitas con a = 0, a = inc, a > inc, q apagada, PRO apagado, inc = 0; a con céntimos (redondeo); y 150 al azar contra pro_ref.quincena.
+Más: sin cajitas con a = 0, a = inc, a > inc, q apagada, inc = 0; a con céntimos (redondeo); y 150 al azar contra pro_ref.quincena.
+6ad.1 y 6ad.4 (1 A, v7.87: «La quincena es gratis»): con el PRO apagado y la quincena prendida, las cajitas salen con el mismo plan (antes: sin cajitas).
 Invariante: q1 + q2 = free.
 Al día con 6u (v7.80): el plan de la quincena no cambia (6u.2 B9 solo toca la cajita de hoy, que prueba t70-r10b: «Las cajitas de la quincena salen de q1 y q2 del
 plan»); el caso se corre igual y PASA con la v7.70.4 y con la v7.80 (control: el plan no se movió). El estado de los fijos no guarda grupos y el del azar sí
@@ -46,7 +47,9 @@ FIJOS = [('con_tarjeta', est([TARJETA], [QUITADA]), (-200000, 480000)),
          ('a_mas', est([TARJETA], [], q={'on': True, 'a': 1200000}), None),
          ('a_texto', est([TARJETA], [], q={'on': True, 'a': '300000'}), None),
          ('q_off', est([TARJETA], [], q={'on': False, 'a': 300000}), None),
-         ('pro_off', est([TARJETA], [], on=False), None),
+         # 6ad.1 (la quincena es gratis; antes None, sin cajitas): el plan de a = ₡300,000 con la Tarjeta (vence el 20, dA = 0, dB = ₡50,000):
+         # q1 = 300,000 − 200,000 = ₡100,000; q2 = 700,000 − 200,000 − 50,000 = ₡450,000
+         ('pro_off', est([TARJETA], [], on=False), (100000, 450000)),
          ('inc0', est([TARJETA], [], salary=0), None),
          # (C1, M28c) gastos del año de ₡1,001 al mes: y1 = ⌊1,001 ÷ 2⌋ = 500 y y2 = 501 (con ⌈ ⌉, 501 y 500)
          ('yr_impar', est([], [], salary=1000001, essentials=400001, budget=0, yearly=[{'id': 'y', 'name': 'Marchamo', 'amount': 12012, 'month': 3}]),
