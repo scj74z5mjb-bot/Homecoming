@@ -28,11 +28,12 @@ Qué mide (6ad.8), en 10 casos:
   g10-galeria     440 × 956, de día y de noche: PRO prendido y apagado, con y sin grupos, «No alcanza», «Te pasaste», quincena, sin datos, y las hojas
                   (lo que anotaste, un gasto, el PRO, la quincena). Capturas en /tmp/claude-0/v787s/galeria/ (V787_GALERIA=carpeta para cambiarla; nunca en
                   el repo). Nada se sale de la pantalla (ni a los lados ni cortado) y cada estado se compara con el modelo.
-  g11-frase-del-16 6ad.2 «La frase de la quincena desde el 16» (Wilmer, tarjeta 1 nov 10:11:41Z, «A: usar la cajita»): del 16 al fin de mes «Pasá…» sale de las
-                  cajitas (q1 y q2' = q2 − G) y «Esta quincena no alcanza…» no sale; del 1 al 15 no cambia. 11 casos a mano (la foto, tele ₡100,000, sin G,
-                  q1 < 0, el que antes decía «no alcanza», el borde q1 = −q2', y dos del 1 al 15) con PRO apagado, sin grupos y con grupos, con la hoja de
-                  la quincena; 120 estados al azar con h = 2 y G > 0 y 60 con h = 1 y G > 0.
-
+  g11-frase-del-16 6ad.2 nota E (Wilmer, tarjeta 1 nov 11:16:56Z, «Arreglalo ok»; antes «La frase de la quincena desde el 16», 10:11:41Z): desde el 16, G se reparte
+                  por la fecha de cada gasto (G1 de L al 15 la primera, G2 el resto la segunda); q1' = q1 − G1, q2' = q2 − G2; «Pasá…» con q1' y q2' (N9) todos los
+                  días; «Esta quincena no alcanza…» no sale del 16 al fin de mes; la hoja trae en cada caja su fila de G (nombre de B7 con su parte) solo si es > 0 y
+                  «Queda» con q1' o q2'; del 1 al 15 todo como siempre. 31 casos a mano (los ejemplos del spec, gasto solo antes / solo después / en las dos, los tres
+                  nombres, día de pago a mitad de mes con gastos del mes pasado, pago el 15 y el 16 con la ventana vacía, el borde 15/16, q1' + q2' = lo que te queda) con
+                  PRO apagado, sin grupos y con grupos, debajo de las cajitas y en la hoja; 120 estados al azar con h = 2 y G > 0 (la hoja en la mitad) y 60 con h = 1.
 Controles (para que no pase sin medir): cada caso exige cobertura (que el azar haya tocado cada rama); el modelo `modelo87` y `quincena87` están
 escritos desde 6ad.2 y 6u.2, NUNCA leídos de la pantalla; los números de los casos fijos están escritos a mano en la prueba (no salen del modelo);
 `monthParts()` solo da las cinco partes del plan (6ad no las cambia) y se controla que `ess` e `inc` sean lo del estado y `paydays()` el período
@@ -388,8 +389,9 @@ C1_CASOS = [
     # (G = lo de «Otros» del período + lo que se pasa de lo básico; lo gastado en los grupos sin pasarse NO resta, 6ad.2)
     ('31 oct con pago el 31', '2026-10-31T10:00:00-06:00', 31, [gasto(1, '2026-10-20', 50000, 'otros', 'antes del pago'), gasto(2, '2026-10-31', 30000, 'otros', 'hoy')],
      30000, 500000, -130000, 370000),
+    # nota E (Wilmer, 1 nov 11:16:56Z): lo del 5 es de antes del 16, G1 = 80,000 y G2 = 0: Primera 500,000 − 80,000 y Segunda −100,000 (con la regla anterior, −180,000)
     ('16 oct con pago el 30', '2026-10-16T10:00:00-06:00', 30, [gasto(1, '2026-10-05', 80000, 'otros', 'entre el pago y el 16')],
-     80000, 500000, -180000, 320000),
+     80000, 420000, -100000, 320000),
     ('15 oct con pago el 24', '2026-10-15T10:00:00-06:00', 24, [gasto(1, '2026-09-26', 60000, 'otros', 'entre el pago y el 1')],
      60000, 440000, -100000, 340000),
     ('15 oct, una mitad pasada de la mitad de lo básico (sin pasarse de lo básico)', '2026-10-15T10:00:00-06:00', 24, [gasto(1, '2026-10-05', 250000, 'comida')],
@@ -431,6 +433,7 @@ async def g05(nueva):
             hoy = hoy_de(reloj)
             mp = await partes(pg)
             m = modelo87(e, hoy, mp)
+            Q = quincena87(e, hoy, mp, m)
             h_ = 1 if hoy.day <= 15 else 2
             sel_q = '#pfQ1' if h_ == 1 else '#pfQ2'
             if not await pg.query_selector(sel_q):
@@ -441,18 +444,8 @@ async def g05(nueva):
             tt = h.get('texto', '')
             ok(R, 'hoja_abre', h.get('abierta') and T('pp_q_eb').casefold() in tt.casefold(), lambda: f'{etq}{tt!r}')
             ok(R, 'hoja_sin_desde', T('pf_q_since_1') not in tt and T('pf_q_since_16') not in tt, lambda: f'{etq}{tt!r}')
-            if m['G'] > 0:
-                ok(R, 'hoja_fila_G', sg(-m['G']) in tt and nombre_g(m, D, 'es') in tt, lambda: f'{etq}{tt!r}')
-            else:
-                ok(R, 'hoja_sin_fila_con_G_cero', T('pp_spent_k') not in tt and T('bg_other') not in tt and T('bg_over_row') not in tt and T('bg_more_row') not in tt, lambda: f'{etq}{tt!r}')
-            # la caja de hoy: Entra − Sale − (G) = Queda, en el orden de la hoja
-            marca = T('pp_q1') if h_ == 1 else T('pp_q2')
-            pos = tt.casefold().find(marca.casefold())
-            tramo = tt[pos:] if h_ == 2 else tt[pos:tt.casefold().find(T('pp_q2').casefold())]
-            esperado_n = 4 if m['G'] > 0 else 3
-            tk = [a_num(x) for x in tokens(tramo)][:esperado_n]      # Entra, Sale, [−G], Queda (la frase de abajo trae otro monto: no cuenta)
-            ok(R, 'hoja_cuenta_cuadra', len(tk) == esperado_n and tk[0] + tk[1] + (tk[2] if m['G'] > 0 else 0) == tk[-1] and (m['G'] == 0 or tk[2] == -m['G']), lambda: f'{etq}{tramo!r}')
-            # Entra − Sale − Lo gastado = Queda en la caja de hoy: el Queda de la hoja es la cajita
+            # nota E: las dos cajas de la hoja, cada una con su fila de G (solo si es > 0) y «Queda» con q1' o q2'
+            revisar_hoja_cajas(R, await hoja_cajas(pg), m, Q, D, etq)
             await cerrar(pg)
     # -- al azar (con quincena y tarjeta siempre)
     rng = random.Random(7875)
@@ -910,41 +903,104 @@ async def g10(nueva):
 
 
 # ================================================================ g11
-# 6ad.2 «La frase de la quincena desde el 16» (Wilmer, tarjeta 1 nov 10:11:41Z, «A: usar la cajita»): del 16 al fin de mes, «Pasá {x} de la otra quincena» se
-# calcula con las cajitas, q1 y q2' (= q2 − G), con la regla de N9; «Esta quincena no alcanza…» no sale; del 1 al 15 no cambia.
-PLAN_A = dict(inc=1500000, a=1000000, ess=800000, fund=450000)    # q1 = 1,000,000 − 400,000 = 600,000; q2 = 500,000 − (400,000 + 450,000) = −350,000; free = 250,000
+# 6ad.2 nota E (Wilmer, tarjeta 1 nov 11:16:56Z, «Arreglalo ok»; sobre «La frase de la quincena desde el 16» de las 10:11:41Z): desde el 16, G se reparte por la fecha de cada gasto.
+#   G1 = máx(0, Sg1 − M) + O1 con los gastos de L a mín(hoy, día 15 de este mes) (si L es después del 15, G1 = 0); G2 = G − G1.
+#   q1' = q1 − G1 y q2' = q2 − G2; «Pasá» sale de q1' y q2' con la regla de N9, todos los días; «Esta quincena no alcanza…» no sale del 16 al fin de mes.
+#   La hoja de la quincena trae en cada caja su fila de G (nombre de B7 con su parte) solo si es > 0, y «Queda» con q1' o q2'. Del 1 al 15 todo como siempre.
+PLAN_A = dict(inc=1500000, a=1000000, ess=800000, fund=450000)    # la foto: q1 = 1,000,000 − 400,000 = 600,000; q2 = 500,000 − (400,000 + 450,000) = −350,000; free = 250,000
 PLAN_B = dict(inc=1000000, a=100000, ess=400000, fund=0)          # q1 = 100,000 − 200,000 = −100,000; q2 = 900,000 − 200,000 = 700,000; free = 600,000
 PLAN_C = dict(inc=1000000, a=220000, ess=400000, fund=0)          # q1 = 220,000 − 200,000 = 20,000; q2 = 780,000 − 200,000 = 580,000; free = 600,000
-T28, T16, T10 = '2026-10-28T10:00:00-06:00', '2026-10-16T10:00:00-06:00', '2026-10-10T10:00:00-06:00'
-T15 = '2026-10-15T10:00:00-06:00'
-# nombre, reloj, plan, gasto de «Otros» (día, monto), (Primera, Segunda, frase, «Lo que te queda»), todo escrito a mano
-#   frase: None, ('move', x) o ('short', x)
+PLAN_D = dict(inc=1000000, a=450000, ess=400000, fund=200000)     # la nota E: q1 = 450,000 − 200,000 = 250,000; q2 = 550,000 − (200,000 + 200,000) = 150,000; free = 400,000
+PLAN_E = dict(inc=1300000, a=650000, ess=800000, fund=0)          # el de la revisión de la nota E: q1 = 650,000 − 400,000 = 250,000; q2 = 650,000 − 400,000 = 250,000; free = 500,000
+T28, T20, T16, T15, T10 = (f'2026-10-{d}T10:00:00-06:00' for d in (28, 20, 16, 15, 10))
+O_, OV, MAS = 'bg_other', 'bg_over_row', 'bg_more_row'    # los tres nombres de la fila de G (B7): «Otros», «Lo que te pasaste», «Otros y lo que te pasaste»
+# (nombre, reloj, plan [con el día de pago], gastos [(día, monto) de «Otros» o (día, monto, grupo)],
+#  (Primera, Segunda, frase, «Lo que te queda»), ((G1, nombre), (G2, nombre)))  -- todo escrito a mano desde el spec
+#  frase: None, ('move', x) o ('short', x); nombre: None si esa G es 0
+def _p(plan, payday=30):
+    return dict(plan, payday=payday)
+
+
 G11_FIJOS = [
-    ('la foto: tele ₡300,000, sin frase y arriba «No alcanza por ₡50,000»', T28, PLAN_A, ('2026-10-27', 300000), (600000, -650000, None, -50000)),
-    ('tele ₡100,000: «Pasá ₡450,000» y las dos quedan en ₡150,000 y ₡0 si se hace', T28, PLAN_A, ('2026-10-27', 100000), (600000, -450000, ('move', 450000), 150000)),
-    ('tele ₡250,000: q1 alcanza justo (q1 = −q2\'), «Pasá ₡600,000» y las dos quedan en ₡0', T28, PLAN_A, ('2026-10-27', 250000), (600000, -600000, ('move', 600000), 0)),
-    ('sin G: «Pasá ₡350,000» (el plan)', T28, PLAN_A, None, (600000, -350000, ('move', 350000), 250000)),
-    ('el 16 mismo, como la foto', T16, PLAN_A, ('2026-10-03', 300000), (600000, -650000, None, -50000)),
-    ('q1 < 0 desde el 16, sin G: «Pasá ₡100,000»', T28, PLAN_B, None, (-100000, 700000, ('move', 100000), 600000)),
-    ('q1 < 0 desde el 16 con G = ₡50,000: q2\' alcanza, «Pasá ₡100,000»', T28, PLAN_B, ('2026-10-27', 50000), (-100000, 650000, ('move', 100000), 550000)),
-    ('q1 < 0 desde el 16 con G = ₡650,000: q2\' ya no alcanza (antes «Pasá ₡100,000»), sin frase', T28, PLAN_B, ('2026-10-27', 650000), (-100000, 50000, None, -50000)),
-    ('antes salía «Esta quincena no alcanza por ₡120,000» y ahora no sale nada', T28, PLAN_C, ('2026-10-27', 700000), (20000, -120000, None, -100000)),
-    ('del 1 al 15 sigue igual: «Esta quincena no alcanza por ₡100,000»', T10, PLAN_A, ('2026-10-05', 700000), (-100000, -350000, ('short', 100000), -450000)),
-    ('del 1 al 15 sigue igual: «Pasá ₡350,000» con q1\' y q2', T10, PLAN_A, ('2026-10-05', 100000), (500000, -350000, ('move', 350000), 150000)),
-    # revisión xhigh de la regla A (1 nov), caso 5: q2 del plan ≥ 0, G lo deja en negativo (q2' = −150,000) y q1 = −100,000 no alcanza a cubrirlo: sin frase
-    # (con la regla vieja «Pasá ₡100,000» con las dos en rojo; con un mutante que quita h===1 de «short», «Esta quincena no alcanza por ₡150,000»)
-    ('q2 del plan ≥ 0, q2\' < 0 por G y q1 < 0 no lo cubre: sin frase (ni «Pasá» ni «no alcanza»)', T28, PLAN_B, ('2026-10-27', 850000), (-100000, -150000, None, -250000)),
-    # el borde 15/16 con el mismo gasto (₡50,000 de Otros el 5, período desde el 24 sep): el 15 manda N9 de siempre (q1\' y q2); el 16 la regla nueva (q1 y q2\')
-    ('día 15 (regla de siempre): q1\' = −₡150,000 y q2 = ₡700,000, «Pasá ₡150,000»', T15, PLAN_B, ('2026-10-05', 50000), (-150000, 700000, ('move', 150000), 550000)),
-    ('día 16 (regla nueva), mismo gasto: q1 = −₡100,000 y q2\' = ₡650,000, «Pasá ₡100,000»', T16, PLAN_B, ('2026-10-05', 50000), (-100000, 650000, ('move', 100000), 550000)),
-    # día de pago a mitad de mes (el 15): el período empieza el 15 de octubre; la tele del 20 cuenta, la de antes no
-    ('pago el 15, tele ₡100,000 el 20: «Pasá ₡450,000»', T28, dict(PLAN_A, payday=15), ('2026-10-20', 100000), (600000, -450000, ('move', 450000), 150000)),
+    # ---- los dos ejemplos del spec (nota E)
+    ('nota E: 16 oct, pago el 30, ₡372,000 de Otros el 5: Primera −₡122,000, Segunda ₡150,000 y «Pasá ₡122,000»', T16, _p(PLAN_D), [('2026-10-05', 372000)],
+     (-122000, 150000, ('move', 122000), 28000), ((372000, O_), (0, None))),
+    ('la foto con ₡100,000 el 10 y nada después: Primera ₡500,000, Segunda −₡350,000, «Pasá ₡350,000»', T28, _p(PLAN_A), [('2026-10-10', 100000)],
+     (500000, -350000, ('move', 350000), 150000), ((100000, O_), (0, None))),
+    ('la foto con ₡100,000 el 10 y ₡200,000 el 20: Segunda −₡550,000 y sin frase (₡500,000 no alcanza), arriba «No alcanza por ₡50,000»', T28, _p(PLAN_A),
+     [('2026-10-10', 100000), ('2026-10-20', 200000)], (500000, -550000, None, -50000), ((100000, O_), (200000, O_))),
+    # ---- gasto solo después del 16 (todo es de G2: como la regla de 2883cd89)
+    ('solo después del 16: la tele de ₡300,000 el 27 (la foto): Segunda −₡650,000 y sin frase', T28, _p(PLAN_A), [('2026-10-27', 300000)],
+     (600000, -650000, None, -50000), ((0, None), (300000, O_))),
+    ('solo después del 16: tele ₡100,000: «Pasá ₡450,000» y las dos quedan en ₡150,000 y ₡0 si se hace', T28, _p(PLAN_A), [('2026-10-27', 100000)],
+     (600000, -450000, ('move', 450000), 150000), ((0, None), (100000, O_))),
+    ('solo después del 16: tele ₡250,000, q1\' alcanza justo (q1\' = −q2\'): «Pasá ₡600,000» y las dos quedan en ₡0', T28, _p(PLAN_A), [('2026-10-27', 250000)],
+     (600000, -600000, ('move', 600000), 0), ((0, None), (250000, O_))),
+    ('sin G: «Pasá ₡350,000» (el plan)', T28, _p(PLAN_A), [], (600000, -350000, ('move', 350000), 250000), ((0, None), (0, None))),
+    # ---- gasto solo antes del 16 (todo es de G1: la primera lo paga)
+    ('solo antes del 16, el 16 mismo: tele ₡300,000 el 3: Primera ₡300,000, Segunda −₡350,000 y sin frase (con 2883cd89 Segunda −₡650,000)', T16, _p(PLAN_A),
+     [('2026-10-03', 300000)], (300000, -350000, None, -50000), ((300000, O_), (0, None))),
+    ('q1 < 0: sin G, «Pasá ₡100,000»', T28, _p(PLAN_B), [], (-100000, 700000, ('move', 100000), 600000), ((0, None), (0, None))),
+    ('q1 < 0 y ₡150,000 el 5: Primera −₡250,000, «Pasá ₡250,000» (con 2883cd89 ₡100,000)', T28, _p(PLAN_B), [('2026-10-05', 150000)],
+     (-250000, 700000, ('move', 250000), 450000), ((150000, O_), (0, None))),
+    ('q2 del plan ≥ 0, q2\' < 0 por lo de después del 16 y q1 < 0 no lo cubre: sin frase (ni «Pasá» ni «no alcanza»)', T28, _p(PLAN_B), [('2026-10-27', 850000)],
+     (-100000, -150000, None, -250000), ((0, None), (850000, O_))),
+    ('antes salía «Esta quincena no alcanza por ₡120,000» y ahora no sale nada', T28, _p(PLAN_C), [('2026-10-27', 700000)],
+     (20000, -120000, None, -100000), ((0, None), (700000, O_))),
+    # ---- gastos en las dos quincenas, con los tres nombres de la fila de G
+    ('los dos nombres: Otros ₡30,000 + pasarse ₡150,000 el 5 a 7 (G1, «Otros y lo que te pasaste») y Otros ₡20,000 el 18 (G2, «Otros»)', T20, _p(PLAN_D),
+     [('2026-10-05', 30000), ('2026-10-06', 300000, 'casa'), ('2026-10-07', 250000, 'comida'), ('2026-10-18', 20000)],
+     (70000, 130000, None, 200000), ((180000, MAS), (20000, O_))),
+    ('pasarse de lo básico solo con lo de después del 16: Casa ₡300,000 el 6 y Comida ₡250,000 el 17 → G2 = ₡150,000 «Lo que te pasaste»', T20, _p(PLAN_D),
+     [('2026-10-06', 300000, 'casa'), ('2026-10-17', 250000, 'comida')], (250000, 0, None, 250000), ((0, None), (150000, OV))),
+    ('pasarse de lo básico antes del 16: Casa ₡300,000 el 6 y Comida ₡250,000 el 12 → G1 = ₡150,000 «Lo que te pasaste»', T20, _p(PLAN_D),
+     [('2026-10-06', 300000, 'casa'), ('2026-10-12', 250000, 'comida')], (100000, 150000, None, 250000), ((150000, OV), (0, None))),
+    # ---- día de pago a mitad de mes (G1 con gastos del mes pasado) y la ventana vacía
+    ('pago el 24, hoy el 16: L = 24 sep; ₡80,000 el 26 sep son de G1: Primera ₡520,000, Segunda −₡350,000, «Pasá ₡350,000»', T16, _p(PLAN_A, 24), [('2026-09-26', 80000)],
+     (520000, -350000, ('move', 350000), 170000), ((80000, O_), (0, None))),
+    ('pago el 10, hoy el 28: L = 10 oct; lo del 9 no cuenta, ₡90,000 el 11 (G1) y ₡40,000 el 18 (G2): Primera ₡510,000, Segunda −₡390,000, «Pasá ₡390,000»', T28, _p(PLAN_A, 10),
+     [('2026-10-09', 50000), ('2026-10-11', 90000), ('2026-10-18', 40000)], (510000, -390000, ('move', 390000), 120000), ((90000, O_), (40000, O_))),
+    ('pago el 15, hoy el 16: L = 15 oct (no es después del 15); ₡60,000 el 15 (G1) y ₡30,000 el 16 (G2): Primera ₡540,000, Segunda −₡380,000, «Pasá ₡380,000»', T16, _p(PLAN_A, 15),
+     [('2026-10-15', 60000), ('2026-10-16', 30000)], (540000, -380000, ('move', 380000), 160000), ((60000, O_), (30000, O_))),
+    ('pago el 16, hoy el 16: L = 16 oct, después del 15 (ventana vacía, G1 = 0); lo del 15 es de antes del pago y no cuenta; ₡60,000 el 16 son de G2', T16, _p(PLAN_A, 16),
+     [('2026-10-15', 40000), ('2026-10-16', 60000)], (600000, -410000, ('move', 410000), 190000), ((0, None), (60000, O_))),
+    ('pago el 20, hoy el 28: L = 20 oct, ventana vacía; ₡100,000 el 22 son de G2: Segunda −₡450,000, «Pasá ₡450,000»', T28, _p(PLAN_A, 20), [('2026-10-22', 100000)],
+     (600000, -450000, ('move', 450000), 150000), ((0, None), (100000, O_))),
+    # ---- los casos de la revisión de la nota E (informe §2 y §4; lo básico ₡800,000, q1 = q2 = ₡250,000)
+    # (b) pago el 24, hoy 20 oct: L = 24 sep; ₡350,000 de Otros el 26 sep son de G1 («Del 1 al 15»): Primera −₡100,000, Segunda ₡250,000 y «Pasá ₡100,000»
+    ('revisión (b): pago el 24, hoy el 20, ₡350,000 el 26 sep: Primera −₡100,000, Segunda ₡250,000, «Pasá ₡100,000» y la fila «Otros −₡350,000» en «Del 1 al 15»', T20, _p(PLAN_E, 24),
+     [('2026-09-26', 350000)], (-100000, 250000, ('move', 100000), 150000), ((350000, O_), (0, None))),
+    # §2.2 pago el 15, hoy 20: L = 15 oct; lo del 10 queda fuera; ₡200,000 el 15 (G1) y ₡300,000 el 17 (G2): Primera ₡50,000, Segunda −₡50,000, «Pasá ₡50,000»
+    ('revisión §2.2: pago el 15, hoy el 20: ₡100,000 el 10 (fuera), ₡200,000 el 15 (G1), ₡300,000 el 17 (G2): Primera ₡50,000, Segunda −₡50,000, «Pasá ₡50,000»', T20, _p(PLAN_E, 15),
+     [('2026-10-10', 100000), ('2026-10-15', 200000), ('2026-10-17', 300000)], (50000, -50000, ('move', 50000), 0), ((200000, O_), (300000, O_))),
+    # (c) los nombres con su parte: ₡50,000 de Otros y ₡700,000 de Comida el 10 (Sg1 = 700,000 ≤ 800,000: G1 = 50,000 «Otros»), ₡200,000 de Comida el 20 (Sg = 900,000: la segunda
+    #     se pasa ₡100,000, «Lo que te pasaste», NO «Otros y lo que te pasaste» porque su parte de Otros es 0)
+    ('revisión (c): ₡50,000 de Otros y ₡700,000 de Comida el 10, ₡200,000 de Comida el 20: la primera «Otros −₡50,000», la segunda «Lo que te pasaste −₡100,000»', T20, _p(PLAN_E),
+     [('2026-10-10', 50000), ('2026-10-10', 700000, 'comida'), ('2026-10-20', 200000, 'comida')], (200000, 150000, None, 350000), ((50000, O_), (100000, OV))),
+    ('revisión §2.4: ₡700,000 de Comida el 10 y ₡200,000 el 20: la primera sin fila, la segunda «Lo que te pasaste −₡100,000»', T20, _p(PLAN_E),
+     [('2026-10-10', 700000, 'comida'), ('2026-10-20', 200000, 'comida')], (250000, 150000, None, 400000), ((0, None), (100000, OV))),
+    ('revisión §2.4: ₡900,000 de Comida el 10, ₡100,000 el 20 y ₡50,000 de Otros el 18: la primera «Lo que te pasaste −₡100,000», la segunda «Otros y lo que te pasaste −₡150,000»', T20, _p(PLAN_E),
+     [('2026-10-10', 900000, 'comida'), ('2026-10-20', 100000, 'comida'), ('2026-10-18', 50000)], (150000, 100000, None, 250000), ((100000, OV), (150000, MAS))),
+    # ---- el borde 15/16
+    ('borde: ₡50,000 el 5, hoy el 15 (h = 1): Primera −₡150,000, Segunda ₡700,000, «Pasá ₡150,000»', T15, _p(PLAN_B), [('2026-10-05', 50000)],
+     (-150000, 700000, ('move', 150000), 550000), ((50000, O_), (0, None))),
+    ('borde: el mismo gasto, hoy el 16 (h = 2): las mismas cajitas y la misma frase (nada salta al cruzar el 15)', T16, _p(PLAN_B), [('2026-10-05', 50000)],
+     (-150000, 700000, ('move', 150000), 550000), ((50000, O_), (0, None))),
+    ('borde: ₡50,000 el 15, hoy el 16: es de la primera (G1)', T16, _p(PLAN_B), [('2026-10-15', 50000)],
+     (-150000, 700000, ('move', 150000), 550000), ((50000, O_), (0, None))),
+    ('borde: ₡50,000 el 16, hoy el 16: es de la segunda (G2): Primera −₡100,000, Segunda ₡650,000, «Pasá ₡100,000»', T16, _p(PLAN_B), [('2026-10-16', 50000)],
+     (-100000, 650000, ('move', 100000), 550000), ((0, None), (50000, O_))),
+    # ---- del 1 al 15 como siempre (con «Esta quincena no alcanza…»)
+    ('del 1 al 15: «Esta quincena no alcanza por ₡100,000»', T10, _p(PLAN_A), [('2026-10-05', 700000)],
+     (-100000, -350000, ('short', 100000), -450000), ((700000, O_), (0, None))),
+    ('del 1 al 15: «Pasá ₡350,000» con q1\' y q2', T10, _p(PLAN_A), [('2026-10-05', 100000)],
+     (500000, -350000, ('move', 350000), 150000), ((100000, O_), (0, None))),
 ]
 
 
-def est_g11(plan, otros, on, grp, reloj):
-    gastos = [gasto(1, otros[0], otros[1], 'otros', 'tele')] if otros else []
-    return plan_q(inc=plan['inc'], a=plan['a'], ess=plan['ess'], fund=plan['fund'], payday=plan.get('payday', 24), gastos=gastos, grp=grp, on=on)
+def est_g11(plan, gastos, on, grp):
+    gs = [gasto(1 + n, g[0], g[1], g[2] if len(g) > 2 else 'otros', 'g11') for n, g in enumerate(gastos)]
+    return plan_q(inc=plan['inc'], a=plan['a'], ess=plan['ess'], fund=plan['fund'], payday=plan['payday'], gastos=gs, grp=grp, on=on)
 
 
 async def g11(nueva):
@@ -953,11 +1009,11 @@ async def g11(nueva):
     D = await diccionario(pg)
     T = lambda k, **v: tx6(D, 'es', k, **v)   # noqa: E731
     # -- a mano
-    for nombre, reloj, plan, otros, (p1, p2, frase, queda) in G11_FIJOS:
+    for nombre, reloj, plan, gastos, (p1, p2, frase, queda), ((g1, c1), (g2, c2)) in G11_FIJOS:
         mitad = plan['ess'] // 2
         for modo, on, grp in (('PRO apagado', False, None), ('PRO sin grupos', True, None), ('PRO con grupos', True, {'casa': mitad, 'comida': plan['ess'] - mitad})):
             etq = f'[{nombre} · {modo}] '
-            e = est_g11(plan, otros, on, grp, reloj)
+            e = est_g11(plan, gastos, on, grp)
             dif, m, Q, rd, r2, hoy_rd, _ = await revisar87(pg, e, reloj, D, etiqueta=etq)
             volcar(R, dif, 'g11')
             q = rd['quin']
@@ -966,6 +1022,8 @@ async def g11(nueva):
                 continue
             ok(R, 'fijo_primera_a_mano', a_num(q['q1']) == p1, lambda: f"{etq}Primera {q['q1']} ≠ {sg(p1)}")
             ok(R, 'fijo_segunda_a_mano', a_num(q['q2']) == p2, lambda: f"{etq}Segunda {q['q2']} ≠ {sg(p2)}")
+            ok(R, 'fijo_suman_lo_que_te_queda', p1 + p2 == queda, f'{etq}el caso está mal escrito: {p1} + {p2} ≠ {queda}')
+            ok(R, 'fijo_G1_G2_a_mano_con_el_modelo', (m['G1'], m['G2']) == (g1, g2), lambda: f"{etq}el modelo da G1 {m['G1']} y G2 {m['G2']} y a mano {g1} y {g2}")
             qd = rd['queda']
             vq = a_num(qd['big']) * (1 if qd['eb'] == T('mn_left_eb') else -1)
             ok(R, 'fijo_lo_que_te_queda_a_mano', vq == queda, lambda: f'{etq}Lo que te queda {qd["eb"]} {qd["big"]} ≠ {queda}')
@@ -975,17 +1033,31 @@ async def g11(nueva):
             esp = {} if frase is None else {frase[0]: frase[1]}
             ok(R, 'fijo_frase_a_mano', fr == esp, lambda: f"{etq}la frase dice {fr} ({r2['frase']!r}) y debe ser {esp}")
             ok(R, 'fijo_sin_no_alcanza_desde_el_16', not (hoy_de(reloj).day >= 16 and 'short' in fr), lambda: f"{etq}desde el 16 sale «Esta quincena no alcanza»: {r2['frase']!r}")
-            # la hoja de la quincena dice lo mismo que debajo de las cajitas (N8, T20 A)
+            # la hoja de la quincena: la frase es la misma y cada caja trae su fila de G (a mano: monto y nombre) solo si es > 0, con «Queda» = la cajita
             h_ = 1 if hoy_de(reloj).day <= 15 else 2
             await pg.click('#pfQ1' if h_ == 1 else '#pfQ2'); await esperar(pg, 450)
             hh = await U.hoja(pg)
             frh = frases_en(hh.get('texto', ''), D, 'es')
             ok(R, 'fijo_hoja_misma_frase', frh == esp, lambda: f"{etq}la hoja dice {frh} ({hh.get('texto')!r}) y debe ser {esp}")
+            cajas = await hoja_cajas(pg)
+            nombres = {T(c) for c in (O_, OV, MAS)}
+            for k, (gk, ck, qk) in ((1, (g1, c1, p1)), (2, (g2, c2, p2))):
+                filas = cajas[k - 1] if cajas and len(cajas) >= k else None
+                ok(R, f'fijo_hoja_hay_caja_{k}', filas is not None, f'{etq}la hoja no tiene la caja {k}')
+                if filas is None:
+                    continue
+                gf = [f for f in filas if f[0] in nombres]
+                if gk > 0:
+                    ok(R, f'fijo_hoja_fila_G_caja_{k}', len(gf) == 1 and gf[0][0] == T(ck) and a_num(gf[0][1]) == -gk and len(filas) == 4,
+                       lambda: f'{etq}caja {k}: fila de G {gf} ({len(filas)} filas) y debe ser «{T(ck)}» −{gk}')
+                else:
+                    ok(R, f'fijo_hoja_sin_fila_G_caja_{k}', gf == [] and len(filas) == 3, lambda: f'{etq}caja {k}: con G{k} = 0 salen {len(filas)} filas con {gf}')
+                ok(R, f'fijo_hoja_queda_caja_{k}', a_num(filas[-1][1]) == qk, lambda: f'{etq}caja {k}: Queda {filas[-1]} ≠ {sg(qk)}')
             await cerrar(pg)
     # -- al azar: h = 2 (del 16 al fin de mes) con G > 0, con el PRO prendido y apagado, sin deudas (los valores exactos)
     rng = random.Random(7879)
-    cob = {'n': 0, 'on': 0, 'off': 0, 'move': 0, 'sin_frase': 0, 'sin_frase_con_q2p_neg': 0, 'viejo_decia_no_alcanza': 0, 'viejo_decia_pasa_y_ahora_no': 0, 'pasa_nuevo_y_no_viejo': 0,
-           'q1_neg': 0}
+    cob = {'n': 0, 'on': 0, 'off': 0, 'move': 0, 'sin_frase': 0, 'sin_frase_con_q2p_neg': 0, 'G1>0': 0, 'G2>0': 0, 'G1_y_G2': 0, 'distinta_de_2883cd89': 0, 'distinta_de_2b880849': 0,
+           'q1_neg': 0, 'q1p_neg': 0}
     meta = int(os.environ.get('V787_N11', '120'))
     intentos = 0
     while cob['n'] < meta and intentos < meta * 12:
@@ -1004,13 +1076,21 @@ async def g11(nueva):
         cob['on' if modo != 'off' else 'off'] += 1
         fr = frases_en(r2['frase'], D, e['lang'])
         ok(R, 'azar_nunca_no_alcanza_desde_el_16', 'short' not in fr, lambda: f'{etq}{r2["frase"]!r}')
-        ok(R, 'azar_la_frase_sale_de_q1_y_q2p', fr == ({'move': Q['move']} if Q['move'] is not None else {}), lambda: f'{etq}{fr} ≠ move {Q["move"]} (q1 {Q["q1"]}, q2p {Q["q2p"]})')
+        ok(R, 'azar_la_frase_sale_de_q1p_y_q2p', fr == ({'move': Q['move']} if Q['move'] is not None else {}), lambda: f'{etq}{fr} ≠ move {Q["move"]} (q1p {Q["q1p"]}, q2p {Q["q2p"]})')
+        ok(R, 'azar_G1_mas_G2_es_G', Q['G1'] + Q['G2'] == Q['G'] and Q['G1'] >= 0 and Q['G2'] >= 0, f'{etq}G1 {Q["G1"]} + G2 {Q["G2"]} ≠ G {Q["G"]}')
+        if cob['n'] % 2 == 0:       # la hoja de la quincena (las dos cajas) en la mitad de los estados
+            await pg.click('#pfQ2'); await esperar(pg, 450)
+            revisar_hoja_cajas(R, await hoja_cajas(pg), m, Q, D, etq, 'azar_hoja', e['lang'])
+            await cerrar(pg)
         cob['move' if Q['move'] is not None else 'sin_frase'] += 1
         cob['sin_frase_con_q2p_neg'] += Q['move'] is None and Q['q2p'] < 0
-        cob['viejo_decia_no_alcanza'] += Q['short_viejo'] is not None
-        cob['viejo_decia_pasa_y_ahora_no'] += Q['move_viejo'] is not None and Q['move'] is None
-        cob['pasa_nuevo_y_no_viejo'] += Q['move'] is not None and Q['move_viejo'] is None
+        cob['G1>0'] += Q['G1'] > 0
+        cob['G2>0'] += Q['G2'] > 0
+        cob['G1_y_G2'] += Q['G1'] > 0 and Q['G2'] > 0
+        cob['distinta_de_2883cd89'] += Q['move'] != Q['move_A']
+        cob['distinta_de_2b880849'] += Q['move'] != Q['move_viejo'] or Q['short_viejo'] is not None
         cob['q1_neg'] += Q['q1'] < 0
+        cob['q1p_neg'] += Q['q1p'] < 0
     # -- al azar, del 1 al 15 con G > 0: sigue igual (con q1' y q2, y «Esta quincena no alcanza…» como antes)
     cob1 = {'n': 0, 'move': 0, 'short': 0, 'sin_frase': 0}
     intentos1 = 0
@@ -1029,7 +1109,7 @@ async def g11(nueva):
         cob1['n'] += 1
         fr = frases_en(r2['frase'], D, e['lang'])
         esp = {'move': Q['move']} if Q['move'] is not None else ({'short': Q['short']} if Q['short'] is not None else {})
-        ok(R, 'azar_1a15_sigue_igual', fr == esp and Q['move'] == Q['move_viejo'] and Q['short'] == Q['short_viejo'], lambda: f'{etq}{fr} ≠ {esp}')
+        ok(R, 'azar_1a15_sigue_igual', fr == esp and Q['move'] == Q['move_viejo'] and Q['short'] == Q['short_viejo'] and Q['G1'] == Q['G'] and Q['G2'] == 0, lambda: f'{etq}{fr} ≠ {esp}')
         cob1['move' if Q['move'] is not None else ('short' if Q['short'] is not None else 'sin_frase')] += 1
     R['info_cobertura_1a15'] = cob1
     if meta >= 100:
@@ -1040,8 +1120,8 @@ async def g11(nueva):
     R['info_intentos'] = intentos
     if meta >= 100:
         for k, v in cob.items():
-            if k in ('on', 'off', 'move', 'sin_frase', 'sin_frase_con_q2p_neg'):
-                ok(R, 'cobertura_' + k, v >= 10, f'solo {v} con {k}')
+            if k in ('on', 'off', 'move', 'sin_frase', 'sin_frase_con_q2p_neg', 'G1>0', 'G2>0'):
+                ok(R, 'cobertura_' + k.replace('>', 'mayor'), v >= 10, f'solo {v} con {k}')
             elif k == 'n':
                 ok(R, 'cobertura_n', v >= 100, f'solo {v} estados con h = 2 y G > 0 en {intentos} intentos')
             else:
