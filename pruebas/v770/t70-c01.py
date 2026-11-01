@@ -30,15 +30,15 @@ T = deuda('d1', 'Tarjeta', 'card', 500000, 50000, 20, apr=0)
 G = [gasto(1, '2026-10-19', 35000, 'gustos', 'SODA'), gasto(2, '2026-10-20', 8000, 'otros'), gasto(3, '2026-10-02', 500000, 'casa')]
 FUND = {'balance': 100000, 'monthly': 60000, 'log': [{'id': 'f1', 'date': '2026-10-01', 'amount': 30000}]}
 
-# 6u.5 (copiados del spec)
+# 6u.5 (copiados del spec). v7.89 · 6ac.1: bg_edit cambió a propósito (antes «Cambiar montos y colores» / «Change amounts and colors»)
 TX = {
     'es': {'bg_title': 'Lo básico hasta tu día de pago', 'bg_of': 'te quedan de {amount}', 'bg_over_of': 'te pasaste de {amount}',
-           'bg_hint': 'Lo que te queda en cada grupo. Tocá uno para anotar ahí.', 'bg_over': 'te pasaste', 'bg_edit': 'Cambiar montos y colores', 'bg_none': 'sin monto',
+           'bg_hint': 'Lo que te queda en cada grupo. Tocá uno para anotar ahí.', 'bg_over': 'te pasaste', 'bg_edit': 'Cambiar montos, colores y emojis', 'bg_none': 'sin monto',
            'bg_other_row': 'Otros, hasta tu día de pago', 'bg_start': 'Repartí lo básico en grupos', 'bg_more_row': 'Otros y lo que te pasaste', 'bg_de': 'de {amount}', 'bg_other': 'Otros', 'bg_over_row': 'Lo que te pasaste',
            'g_casa': 'Casa', 'g_familia': 'Familia y salud',
            'bg_all_row': 'Lo que anotaste'},   # 6ad.5
     'en': {'bg_title': 'Basics until payday', 'bg_of': 'left out of {amount}', 'bg_over_of': 'over your {amount}',
-           'bg_hint': 'What you have left in each group. Tap one to log there.', 'bg_over': 'over', 'bg_edit': 'Change amounts and colors', 'bg_none': 'no amount',
+           'bg_hint': 'What you have left in each group. Tap one to log there.', 'bg_over': 'over', 'bg_edit': 'Change amounts, colors and emojis', 'bg_none': 'no amount',
            'bg_other_row': 'Other until payday', 'bg_start': 'Split your basics into groups', 'bg_more_row': 'Other and what you went over', 'bg_de': 'of {amount}', 'bg_other': 'Other', 'bg_over_row': 'What you went over',
            'g_casa': 'Home', 'g_familia': 'Family and health',
            'bg_all_row': 'What you logged'},   # 6ad.5

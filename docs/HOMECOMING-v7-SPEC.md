@@ -4351,6 +4351,10 @@ Los nombres de los grupos en `pp_ex_n` son los mismos de `g_casa`, `pf_g_com`, `
 - Paridad de idioma; a 320, 390 y 440 px, de día y de noche: la fila no hace que la página se deslice de lado, nada se sale ni se corta; con la letra angosta también.
 - Tiene que fallar con la v7.88.
 - Sin errores de consola. Las pruebas viejas que miran estas hojas (`v780`, `v770`, `v787/gratis.py`, `botonestest`, `margenestest`) se corren; si alguna cambia a propósito, se lista aquí.
+  - `v780/c11-hojas.py` (`ok_color_80Q10_cinco_botones_con_el_circulo_y_el_nombre_abajo_adentro`): el nombre de cada botón de color se lee sin el texto del círculo, que ahora lleva el emoji o «?» (punto 2). Sigue pasando con la v7.88.
+  - `v780/c12-textos.py` (`ok_nuevos_{es,en}_dicen_lo_del_spec`): `_textos780.py` lleva `bg_edit`, `bg_split_b`, `bg_color_t` y `bg_color_b` con el texto de 6ac.1. Con la v7.88 falla en esas cuatro claves.
+  - `v770/t70-c01.py` (`ok_*_tarjeta_sexta` y `ok_*_rojo_tarjeta_sexta`): la sexta cajita tiene que decir `bg_edit` de 6ac.1. Con la v7.88 fallan esas 8 llaves.
+  - `v770/t70-c05.py` (`ok_*_c_color`): los emojis de la fila que se desliza no cuentan como «fuera» ni «cortado»; se mide la fila (dentro de la pantalla, sin cortarse de alto) y que la página no se deslice de lado. Sigue pasando con la v7.88.
 
 ### 6ac.4 · Lo que no está comprobado
 - **No comprobado en iPhone:** el deslizamiento con imán, el dibujo de los emojis de Apple, VoiceOver y que el teclado de emojis se abra fácil desde «Otro emoji».
