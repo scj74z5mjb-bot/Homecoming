@@ -1,0 +1,124 @@
+<title>Tarjetas apiladas e ícono</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: una columna de lectura; cada opción es una fila con su par de fotos día y noche, como en el teléfono */
+:root{
+  --papel:#F6F1E7; --tinta:#252B3A; --indigo:#304DB5; --celeste:#DBE5F1; --albaricoque:#F2A97E; --suave:#5B6478; --raya:#DED6C6; --tarjeta:#FBF8F1;
+  --f-titulo:"Fraunces",Georgia,"Times New Roman",serif; --f-texto:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--papel:#1C2130;--tinta:#EEF0F5;--indigo:#B5C6FF;--celeste:#343F60;--albaricoque:#F1B38C;--suave:#A9B1C4;--raya:#353C50;--tarjeta:#272E3D;color-scheme:dark}}
+:root[data-theme="dark"]{--papel:#1C2130;--tinta:#EEF0F5;--indigo:#B5C6FF;--celeste:#343F60;--albaricoque:#F1B38C;--suave:#A9B1C4;--raya:#353C50;--tarjeta:#272E3D;color-scheme:dark}
+body{background:var(--papel);color:var(--tinta);font-family:var(--f-texto);font-size:16px;line-height:1.55}
+.w{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-titulo);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:2.1rem}
+h2{font-size:1.6rem;margin-top:48px;padding-top:24px;border-top:1px solid var(--raya)}
+h3{font-size:1.2rem;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+p{margin:0;max-width:65ch}
+.lead{color:var(--suave);margin-top:8px}
+.cita{border-left:3px solid var(--albaricoque);padding:4px 0 4px 14px;margin-top:14px;color:var(--suave);font-style:italic;max-width:65ch}
+.pila{display:grid;gap:28px;margin-top:22px}
+.op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start;background:var(--tarjeta);border:1px solid var(--raya);border-radius:16px;padding:18px}
+.op.rec{border-color:var(--indigo);border-width:2px}
+.op .txt{display:grid;gap:8px;min-width:0}
+.fotos{display:flex;gap:10px}
+.fotos figure{margin:0;display:grid;gap:4px;justify-items:center}
+.fotos img{width:200px;max-width:100%;height:auto;border-radius:14px;border:1px solid var(--raya);display:block}
+.fotos figcaption{font-size:.8rem;color:var(--suave)}
+.chip{font-family:var(--f-texto);font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--indigo);color:var(--papel);border-radius:999px;padding:2px 10px}
+.chip.gris{background:var(--raya);color:var(--tinta)}
+ul{margin:0;padding-left:20px;max-width:65ch}
+li+li{margin-top:4px}
+.cuadros{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-top:12px}
+.cuadros figure{margin:0;display:grid;gap:4px;justify-items:center;flex:0 0 auto}
+.cuadros img{width:170px;height:auto;border-radius:12px;border:1px solid var(--raya)}
+.cuadros figcaption{font-size:.8rem;color:var(--suave);max-width:170px;text-align:center}
+.ico{width:96px;height:96px;border-radius:22px;border:1px solid var(--raya)}
+.nota{background:var(--celeste);border-radius:12px;padding:14px 16px;margin-top:18px;max-width:none}
+.nota p+p{margin-top:6px}
+@media (max-width:640px){.op{grid-template-columns:minmax(0,1fr)}.fotos img{width:100%}.fotos figure{flex:1 1 0;min-width:0}h1{font-size:1.75rem}}
+</style>
+<div class="w">
+<h1>Tarjetas apiladas e ícono</h1>
+<p class="lead">Dos preguntas. Las fotos son de la app real (v7.87, beta-prueba) a 440 px, de día y de noche, con los datos de ejemplo. No hay nada construido todavía.</p>
+
+<h2>1 · Tarjetas apiladas en Hoy</h2>
+<p class="cita">«Me gustaría más bien… como que estuviera un cuadrito encima de otro. A ver si más bien utilizamos más imágenes de stock ahí con Weave. Y que esté una estaqueada encima de la otra.» (31 oct)</p>
+<p style="margin-top:12px">La idea: cada pago del mes es una tarjeta, con su propio dibujo. La de arriba es el próximo pago. Al tocar «Ya pagué», esa tarjeta se va de lado y aparece la siguiente, que ya estaba debajo. Así no hay destello: la tarjeta no cambia, se va.</p>
+
+<div class="pila">
+  <div class="op">
+    <div class="txt"><h3>Hoy, como está <span class="chip gris">referencia</span></h3><p>Una sola tarjeta con la ventana. Al pagar, cambia lo que dice adentro.</p></div>
+    <div class="fotos"><figure><img src="f/hoy-ahora-dia.jpg" alt="Hoy como está, de día" loading="lazy"><figcaption>Día</figcaption></figure><figure><img src="f/hoy-ahora-noche.jpg" alt="Hoy como está, de noche" loading="lazy"><figcaption>Noche</figcaption></figure></div>
+  </div>
+  <div class="op rec">
+    <div class="txt"><h3>A · Pila con bordes <span class="chip">recomendada</span></h3>
+      <p>Debajo de la tarjeta asoman dos bordes finos: uno por cada pago que falta. Los bordes ocupan 18 px más que hoy.</p>
+      <ul><li>Es la más simple: se entiende que hay más sin leer nada.</li><li>Cada pago que hacés quita un borde.</li><li>«Ver los 3 pagos del mes» queda igual.</li></ul></div>
+    <div class="fotos"><figure><img src="f/pila-A-dia.jpg" alt="Opción A de día" loading="lazy"><figcaption>Día</figcaption></figure><figure><img src="f/pila-A-noche.jpg" alt="Opción A de noche" loading="lazy"><figcaption>Noche</figcaption></figure></div>
+  </div>
+  <div class="op">
+    <div class="txt"><h3>B · Las que siguen, con nombre</h3>
+      <p>Debajo asoman las siguientes con su dibujo chico, nombre, día y monto.</p>
+      <ul><li>Dice más sin abrir nada.</li><li>Las dos filas ocupan 130 px más: «Anotar un pago extra» baja de 562 a 710 px en la pantalla.</li><li>Repite lo que ya está en «Ver los 3 pagos del mes».</li></ul></div>
+    <div class="fotos"><figure><img src="f/pila-B-dia.jpg" alt="Opción B de día" loading="lazy"><figcaption>Día</figcaption></figure><figure><img src="f/pila-B-noche.jpg" alt="Opción B de noche" loading="lazy"><figcaption>Noche</figcaption></figure></div>
+  </div>
+  <div class="op">
+    <div class="txt"><h3>C · Abanico</h3>
+      <p>Las de atrás quedan un poco giradas, como papeles sobre la mesa.</p>
+      <ul><li>Es la más juguetona.</li><li>Choca con las cajitas rectas del resto de la app.</li><li>A 320 px las esquinas giradas quedan a 10 px de la orilla; el margen de la app es 20 px.</li></ul></div>
+    <div class="fotos"><figure><img src="f/pila-C-dia.jpg" alt="Opción C de día" loading="lazy"><figcaption>Día</figcaption></figure><figure><img src="f/pila-C-noche.jpg" alt="Opción C de noche" loading="lazy"><figcaption>Noche</figcaption></figure></div>
+  </div>
+</div>
+
+<h3 style="margin-top:32px">Qué pasa al tocar «Ya pagué» (con la A)</h3>
+<p style="margin-top:6px">Tres cuadros quietos de la animación. En la app sería un movimiento de menos de un segundo.</p>
+<div class="cuadros">
+  <figure><img src="f/pila-A-dia.jpg" alt="Antes de pagar" loading="lazy"><figcaption>1 · Antes: 3 pagos, 2 bordes</figcaption></figure>
+  <figure><img src="f/pila-A-pago-1-dia.jpg" alt="La tarjeta pagada se va" loading="lazy"><figcaption>2 · La pagada se va de lado</figcaption></figure>
+  <figure><img src="f/pila-A-pago-2-dia.jpg" alt="Queda la siguiente" loading="lazy"><figcaption>3 · Queda la siguiente, 1 borde</figcaption></figure>
+  <figure><img src="f/pila-A-todo-pagado-dia.jpg" alt="Todo pagado" loading="lazy"><figcaption>4 · Todo pagado: la ventana con el amanecer</figcaption></figure>
+  <figure><img src="f/pila-A-pago-1-noche.jpg" alt="La tarjeta pagada se va, de noche" loading="lazy"><figcaption>2 · De noche</figcaption></figure>
+  <figure><img src="f/pila-A-todo-pagado-noche.jpg" alt="Todo pagado, de noche" loading="lazy"><figcaption>4 · De noche</figcaption></figure>
+</div>
+
+<div class="nota">
+  <p><b>Las imágenes.</b> En estas fotos usé dibujos que ya están en la app (las tarjetas, la casa, las llaves). Son de muestra. Para las finales hay dos caminos: usar estos mismos (0 créditos) o hacer en Weave un dibujo por tipo de deuda (tarjeta, préstamo, cuotas), de día y de noche. Son 6 imágenes, unos 5 créditos cada una según lo que costaron las de octubre: cerca de 30 créditos. Weave me da el precio exacto antes de gastar y te lo paso en una tarjeta.</p>
+  <p><b>Una frase nueva:</b> «✓ Pagado» en la tarjeta que se va. Necesita tu sí, en español y en inglés.</p>
+  <p><b>Medidas.</b> En las fotos la franja del dibujo quedó 18 px más alta que la de hoy; eso se ajusta al construir. Medí a 440 y a 320 px: nada se sale de la pantalla.</p>
+  <p><b>La ventana de Hoy</b> no se pierde: pasa a la tarjeta de «Todo lo de este mes está pagado».</p>
+</div>
+
+<h2>2 · Ícono de la app</h2>
+<p class="cita">«el logo del app, sigue viendo el viejo cuando anclo el app en mi home screen, para que pongas el nuevo aesthetic que actualmente tenemos» (29 oct)</p>
+<p style="margin-top:12px">Las fotos simulan tu pantalla de inicio a 440 px. Los otros íconos son cuadros de relleno.</p>
+
+<div class="pila">
+  <div class="op rec">
+    <div class="txt"><h3>A · La ventana con el amanecer <span class="chip">recomendada</span></h3>
+      <img class="ico" src="f/grande-A2-ventana-cerca.jpg" alt="Ícono A en grande">
+      <p>Es el dibujo de la tarjeta grande de Hoy. Es lo primero que se ve al abrir la app, así que el ícono y la app se ven iguales. A tamaño de ícono se leen la cortina, el sol y el agua.</p></div>
+    <div class="fotos"><figure><img src="f/icono-A-ventana-dia.jpg" alt="Ícono A en la pantalla de inicio, de día" loading="lazy"><figcaption>Día</figcaption></figure><figure><img src="f/icono-A-ventana-noche.jpg" alt="Ícono A en la pantalla de inicio, de noche" loading="lazy"><figcaption>Noche</figcaption></figure></div>
+  </div>
+  <div class="op">
+    <div class="txt"><h3>B · La puerta abierta</h3>
+      <img class="ico" src="f/grande-B2-puerta-cerca.jpg" alt="Ícono B en grande">
+      <p>Volver a casa, como el nombre. Pero chiquita se ve mucho blanco y la puerta se pierde un poco.</p></div>
+    <div class="fotos"><figure><img src="f/icono-B-puerta-dia.jpg" alt="Ícono B de día" loading="lazy"><figcaption>Día</figcaption></figure><figure><img src="f/icono-B-puerta-noche.jpg" alt="Ícono B de noche" loading="lazy"><figcaption>Noche</figcaption></figure></div>
+  </div>
+  <div class="op">
+    <div class="txt"><h3>C · La «h» de hoy <span class="chip gris">sin cambio</span></h3>
+      <img class="ico" src="f/grande-C-h-actual.jpg" alt="Ícono C en grande">
+      <p>El ícono que ya tiene la versión publicada. Es el mismo logo de arriba a la izquierda en la app.</p></div>
+    <div class="fotos"><figure><img src="f/icono-C-h-actual-dia.jpg" alt="Ícono C de día" loading="lazy"><figcaption>Día</figcaption></figure><figure><img src="f/icono-C-h-actual-noche.jpg" alt="Ícono C de noche" loading="lazy"><figcaption>Noche</figcaption></figure></div>
+  </div>
+</div>
+
+<div class="nota">
+  <p><b>Por qué seguís viendo el viejo.</b> El iPhone guarda el ícono del día que anclaste la app y no lo cambia solo. Con cualquier ícono nuevo hay que quitar la app de la pantalla de inicio y volver a anclarla desde Safari. Eso no lo pude probar en un iPhone.</p>
+  <p><b>De noche</b> el ícono es el mismo. Hasta donde sé, una app anclada desde Safari no trae ícono de modo oscuro. Tampoco lo comprobé en un iPhone.</p>
+  <p><b>Los dibujos</b> son recortes del arte aprobado; el código no dibujó nada. Si elegís A o B, se puede pedir en Weave una versión con líneas más gruesas para tamaño chico (una imagen, unos 5 créditos), o usar el recorte tal cual.</p>
+</div>
+</div>
