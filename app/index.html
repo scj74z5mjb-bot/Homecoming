@@ -2852,7 +2852,7 @@ function navBackOne(){if(askOpen()){answer(false);return;}if(sheetOpen()){if(SHC
 addEventListener('popstate',e=>{const st=e.state,to=st&&st.hc?st.h:0;
   if(NAV.quiet){NAV.quiet--;NAV.h=to;if(!NAV.quiet)navSync();return;}
   if(to>NAV.h){NAV.quiet++;try{history.go(NAV.h-to);}catch(_){NAV.quiet--;}return;} /* adelante: se ignora */
-  NAV.h=to;NAV.pop=true;const inst=!!e.hasUAVisualTransition;if(inst)document.documentElement.classList.add('nav-instant');
+  NAV.h=to;NAV.pop=true;const inst=!!e.hasUAVisualTransition||calIOS();if(inst)document.documentElement.classList.add('nav-instant');/* v7.86 · spec 6ae · en el iPhone, todo atrás del navegador (el gesto del borde, el botón de Safari) cierra sin animar: con el gesto, iOS ya hizo su propia animación y la de la app iba encima («Por qué brinca?», Wilmer 31 oct 23:53:16Z). Safari no avisa con hasUAVisualTransition. El «‹ Atrás» de la app no pasa por aquí y sigue animando */
   let g=0;while(navLevels()>to&&g++<12){if(navBackOne()===false)break;}
   NAV.pop=false;navSync();if(inst)requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('nav-instant')));});
 try{history.replaceState({hc:1,h:0},'');if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){} /* v7.29 · el historial no mueve la página: la app decide dónde queda (6e8 E) */ /* al cargar, la app queda en la base (si se recargó con algo abierto, lo de abajo recarga una vez) */
