@@ -151,6 +151,14 @@ def modelo(est, hoy, mp):
         X = M - Sg
         G = (max(0, Sg - M) + O) if card else 0
         m.update(grp=grp, s=s, O=O, Sg=Sg, M=M, X=X, G=G, cuenta=cuenta)
+    # 6ad.2 nota E (Wilmer, 1 nov 11:16:56Z «Arreglalo ok»): G1 = G contado con los gastos de L a mín(hoy, día 15 de este mes) (L después del 15: ventana vacía,
+    # G1 = 0); G2 = G − G1. Del 1 al 15, G1 = G y G2 = 0.
+    c1 = [x for x in gastos if Li <= x['d'] <= iso(min(hoy, hoy.replace(day=15)))]
+    O1 = sum(x['a'] for x in c1 if x['k'] == OTROS)
+    Sg1 = sum(x['a'] for x in c1 if x['k'] in IDS)
+    m['G1'] = (max(0, Sg1 - m['M']) + O1) if card else 0
+    m['G2'] = m['G'] - m['G1']
+    m['O1'], m['O2'] = O1, m['O'] - O1
     m['queda'] = free - m['G']                                                  # B7 · «Lo que te queda»
     q = m['queda']
     m['pordia'] = (math.floor(math.floor(q / dias) / st) * st) if (q > 0 and ess > 0) else 0   # B7 con 6o.1 C1, C2, C5
@@ -173,25 +181,19 @@ def quincena(est, hoy, mp, m):
     q1 = a1 - (e1 + y1); q2 = a2 - (e2 + y2 + mp['fund'])
     h = 1 if hoy.day <= 15 else 2
     I = datetime.date(hoy.year, hoy.month, 1 if h == 1 else 16)
-    # 6ad.2: la cajita de hoy resta G (el de «Lo que te queda», del período de B4), no Gh desde el 1 o el 16. Gh se queda como nombre
-    # de «lo que resta la cajita de hoy» para las pruebas que lo leen; vale G.
-    Gh = m['G']
+    # 6ad.2 nota E (Wilmer, 1 nov 11:16:56Z «Arreglalo ok»): cada cajita resta lo suyo, G1 (gastos de L al 15) la primera y G2 (el resto) la segunda; del 1 al
+    # 15, G1 = G y G2 = 0, y es lo de siempre. Siguen sumando free − G (00:17:46Z). Gh (G total) y qhp (la cajita de hoy, q1' o q2') se quedan como nombres.
+    Gh, G1, G2 = m['G'], m['G1'], m['G2']
     qh = q1 if h == 1 else q2
-    qhp = qh - Gh
-    q1p = qhp if h == 1 else q1
-    q2p = qhp if h == 2 else q2
+    q1p, q2p = q1 - G1, q2 - G2
+    qhp = q1p if h == 1 else q2p
 
     def pl(u, v):
         return -u if (u < 0 and v >= -u) else (-v if (v < 0 and u >= -v) else None)
-    # N9 con 6ad.2: hasta el 15 con q1' y q2 (y «Esta quincena no alcanza…» como siempre); 6ad.2 «La frase de la quincena desde el 16» (Wilmer, tarjeta
-    # 1 nov 10:11:41Z, «A: usar la cajita»): del 16 al fin de mes «Pasá…» sale de las cajitas, q1 y q2' (= q2 − G), y «Esta quincena no alcanza…» no sale
-    if h == 1:
-        move = pl(q1p, q2) if Gh > 0 else pl(q1, q2)
-        short = (-qhp) if (move is None and qh >= 0 and qhp < 0) else None
-    else:
-        move = pl(q1, q2p)
-        short = None
-    return dict(a1=a1, a2=a2, e1=e1, e2=e2, y1=y1, y2=y2, q1=q1, q2=q2, h=h, I=I, Gh=Gh, G=Gh, qh=qh, qhp=qhp, q1p=q1p, q2p=q2p,
+    # N9 con q1' y q2' todos los días (nota E); «Esta quincena no alcanza…» (N10) solo del 1 al 15 y como siempre; desde el 16 no sale
+    move = pl(q1p, q2p)
+    short = (-qhp) if (h == 1 and move is None and qh >= 0 and qhp < 0) else None
+    return dict(a1=a1, a2=a2, e1=e1, e2=e2, y1=y1, y2=y2, q1=q1, q2=q2, h=h, I=I, Gh=Gh, G=Gh, G1=G1, G2=G2, O1=m['O1'], O2=m['O2'], O=m['O'], qh=qh, qhp=qhp, q1p=q1p, q2p=q2p,
                 move=move, short=short, suma=q1 + q2)
 
 

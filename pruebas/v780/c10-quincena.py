@@ -6,8 +6,11 @@
       En B0 (y con el PRO apagado) G es el de 6ad.2, ya no 0 (B1d).
     · 6ad.1 y 6ad.4 (1 A): la quincena es gratis; con el PRO apagado las cajitas salen igual.
     · 6ad.3: en la hoja, la fila de lo gastado muestra G y solo si G > 0.
-    · 6ad.2 «La frase de la quincena desde el 16» (Wilmer, 1 nov): desde el 16 «Pasá» sale de q1 y q2' = q2 − G y «Esta quincena no alcanza…» no sale nunca;
+    · 6ad.2 «La frase de la quincena desde el 16» (Wilmer, 1 nov): desde el 16 «Pasá» sale de las cajitas y «Esta quincena no alcanza…» no sale nunca;
       del 1 al 15 igual. Donde abajo se dice «tanto que no hay de dónde pasar» o «Esta quincena no alcanza» hoy 16 en adelante, ya no vale (el modelo es el de _v780.quincena).
+    · 6ad.2 nota E (Wilmer, 1 nov 11:16:56Z, «Arreglalo ok»): desde el 16 G se reparte por la fecha de cada gasto: G1 (de L al 15) la primera y G2 (el resto) la
+      segunda; q1' = q1 − G1, q2' = q2 − G2 y la frase es «Pasá» con q1' y q2' (regla de N9). La hoja trae en cada quincena su fila de G solo si es > 0.
+      Del 1 al 15, G1 = G y G2 = 0 (lo de siempre). Los casos a mano (E1 a E3) tienen los números escritos desde el spec.
   Lo de abajo es lo de la v7.80; donde dice Gh, léase G.
 
   B9: Gh = máx(0, Sgh − eh) + Oh, con todo lo anotado desde el 1 o el 16 (Sgh = lo de los cinco grupos, Oh = lo de «Otros»); en B0 y B1b Gh = 0 (B1d).
@@ -100,12 +103,11 @@ async def revisar_q(pg, est, reloj, D, abrir_hoja=False, e=''):
                 dif.verifica('hoja', nums and nums[-1] == esperado_queda, lambda: f'{e}la hoja, caja {k}: Queda {nums[-1:] } y la cajita {esperado_queda}')
                 dif.verifica('hoja', nums and nums[0] == (Q['a1'] if k == 1 else Q['a2']), lambda: f'{e}la hoja, caja {k}: Entra {nums[:1]} y el plan {Q["a1"] if k == 1 else Q["a2"]}')
                 dif.verifica('hoja', sum(nums[:-1]) == nums[-1], lambda: f'{e}la hoja, caja {k}: Entra − Sale − Lo gastado no da Queda: {tk}')
-                if k == Q['h']:
-                    # 6ad.3: «en la cajita de la mitad de hoy, la fila de lo gastado muestra G … y solo si G > 0»
-                    esperado_gasto = -Q['Gh']
-                    dif.verifica('hoja', (esperado_gasto in nums) if Q['Gh'] > 0 else len(nums) == 3, lambda: f'{e}la hoja, caja {k}: «Lo gastado» −{Q["Gh"]} {"no está" if Q["Gh"] > 0 else "sale con G = 0"}: {tk} (6ad.3)')
-                else:
-                    dif.verifica('hoja', len(nums) == 3, lambda: f'{e}la hoja, caja {k} (la otra) no debería tener «Lo gastado»: {tk}')
+                # 6ad.3 y 6ad.2 nota E (Wilmer, 1 nov 11:16:56Z): cada quincena lleva su fila de lo gastado (G1 la primera, G2 la segunda) solo si es > 0;
+                # del 1 al 15, G2 = 0 y la segunda no la trae (como hoy)
+                Gk = Q['G1'] if k == 1 else Q['G2']
+                esperado_gasto = -Gk
+                dif.verifica('hoja', (esperado_gasto in nums) if Gk > 0 else len(nums) == 3, lambda: f'{e}la hoja, caja {k}: «Lo gastado» −{Gk} {"no está" if Gk > 0 else "sale con G = 0"}: {tk} (6ad.2 nota E)')
             fr = tx(D, lang, 'pp_move', amount=sg(Q['move'], cur)) if Q['move'] is not None else (tx(D, lang, 'pf_q_short', amount=sg(Q['short'], cur)) if Q['short'] is not None else None)
             dif.verifica('hoja', (fr is None) or hay(fr, h['texto']), lambda: f'{e}la hoja no repite la frase {fr!r}')
             if fr is None:
@@ -141,6 +143,15 @@ async def caso(nueva):
         # 6ad.2: lo que antes no contaba (del 1 al 15, antes del 16, del día 15 el 16, del 31 el 1) cuenta si está en el período de B4 (L ≤ d ≤ hoy)
         'el_20_cuenta_desde_el_dia_de_pago_6ad': (qest(a=500000, gastos=gs(('gustos', 900000, '2026-11-05'), ('otros', 80000, '2026-11-14'), ('comida', 20000, '2026-11-18'))), dia(2026, 11, 20)),
         'el_28_con_pago_24_cuenta_desde_el_24_6ad': (qest(a=500000, payday=24, gastos=gs(('gustos', 300000, '2026-11-18'), ('otros', 40000, '2026-11-17'))), dia(2026, 11, 28)),
+        # 6ad.2 nota E: gastos de antes del 16, de las dos quincenas y con pago a mitad de mes (con la hoja de la quincena abierta, las dos cajas)
+        'E_antes_del_16_hoy_20': (qest(gastos=gs(('otros', 200000, '2026-11-05'))), dia(2026, 11, 20)),
+        'E_dos_quincenas_hoy_20': (qest(gastos=gs(('otros', 100000, '2026-11-05'), ('otros', 200000, '2026-11-17'))), dia(2026, 11, 20)),
+        'E_pago_el_10_con_lo_del_mes_pasado': (qest(a=450000, payday=10, gastos=gs(('otros', 90000, '2026-11-11'), ('otros', 50000, '2026-11-18'))), dia(2026, 11, 20)),
+        'E_pago_el_20_ventana_vacia': (qest(a=450000, payday=20, gastos=gs(('otros', 90000, '2026-11-20'), ('otros', 50000, '2026-11-21'))), dia(2026, 11, 22)),
+        'E_pago_el_15_hoy_16': (qest(a=450000, payday=15, gastos=gs(('otros', 90000, '2026-11-15'), ('otros', 50000, '2026-11-16'))), dia(2026, 11, 16)),
+        # lo que se pasa de lo básico (Sg − M) se reparte por fecha: pasado antes del 16 → G1; pasado solo con lo de después → G2
+        'E_pasarse_de_lo_basico_antes_del_16': (qest(a=450000, gastos=gs(('casa', 300000, '2026-11-03'), ('comida', 250000, '2026-11-12'))), dia(2026, 11, 19)),
+        'E_pasarse_de_lo_basico_con_lo_de_despues': (qest(a=450000, gastos=gs(('casa', 300000, '2026-11-03'), ('comida', 250000, '2026-11-17'))), dia(2026, 11, 19)),
         'dia_15': (qest(a=500000, gastos=gs(('casa', 400000, '2026-11-01'), ('otros', 10000, '2026-11-15'))), dia(2026, 11, 15)),
         'dia_16_no_empieza_limpio_6ad': (qest(a=500000, gastos=gs(('casa', 400000, '2026-11-15'), ('otros', 10000, '2026-11-15'))), dia(2026, 11, 16)),
         'dia_1_cuenta_desde_el_pago_6ad': (qest(a=500000, gastos=gs(('casa', 400000, '2026-10-31'))), dia(2026, 11, 1)),
@@ -153,13 +164,14 @@ async def caso(nueva):
         'ingles': (qest(a=500000, lang='en', gastos=gs(('gustos', 700000, '2026-11-02'))), dia(2026, 11, 10)),
     }
     malos = {}
-    hechos = {'con_Gh': 0, 'con_pasa': 0, 'con_no_alcanza': 0, 'sin_cajitas': 0, 'ambas_quincenas': set()}
+    hechos = {'h2_G1': 0, 'h2_G2': 0, 'h2_G1_y_G2': 0, 'con_Gh': 0, 'con_pasa': 0, 'con_no_alcanza': 0, 'sin_cajitas': 0, 'ambas_quincenas': set()}
     for nombre, (est, reloj) in fijos.items():
         dif, Q = await revisar_q(pg, est, reloj, D, abrir_hoja=True, e=f'[{nombre}] ')
         resumen_dif(R, f'fijo_{nombre}', dif)
         R[f'ok_fijo_{nombre}'] = not dif.d
         if Q:
             hechos['con_Gh'] += Q['Gh'] > 0; hechos['con_pasa'] += Q['move'] is not None; hechos['con_no_alcanza'] += Q['short'] is not None
+            hechos['h2_G1'] += Q['h'] == 2 and Q['G1'] > 0; hechos['h2_G2'] += Q['h'] == 2 and Q['G2'] > 0; hechos['h2_G1_y_G2'] += Q['h'] == 2 and Q['G1'] > 0 and Q['G2'] > 0
             hechos['ambas_quincenas'].add(Q['h'])
     # números que da el spec (6q.3 N6, caso N2): q1 ₡500,000 y q2 −₡100,000; hoy el 20 sin gastos «Pasá ₡100,000…»
     await aplicar_estado(pg, qest(), dia(2026, 11, 20))
@@ -192,6 +204,24 @@ async def caso(nueva):
     rd = await leer(pg, D, 'es')
     R['ok_20_ninguna_cubre_sin_frase'] = (rd['quin'] is not None and (a_num(rd['quin']['q1']), a_num(rd['quin']['q2'])) == (-100000, -100000)
                                           and not rd['quin']['fraseTexto'])
+    # 6ad.2 nota E, a mano (plan de la pregunta N2: pago el 30 → L = 30 oct; q1 = 500,000 y q2 = −100,000):
+    # E1 (ejemplo del spec «gastos de las dos quincenas»): Otros ₡100,000 el 5 y ₡200,000 el 17, hoy 20: G1 = 100,000, G2 = 200,000 → Primera 400,000, Segunda −300,000
+    #    y «Pasá ₡300,000» (400,000 ≥ 300,000). Con la regla anterior (todo G a la segunda): Segunda −400,000 y «Pasá ₡400,000».
+    await aplicar_estado(pg, qest(gastos=gs(('otros', 100000, '2026-11-05'), ('otros', 200000, '2026-11-17'))), dia(2026, 11, 20))
+    rd = await leer(pg, D, 'es')
+    R['ok_E1_dos_quincenas_400000_menos_300000_pasa_300000'] = (rd['quin'] is not None and (a_num(rd['quin']['q1']), a_num(rd['quin']['q2'])) == (400000, -300000)
+                                                               and rd['quin']['fraseTexto'] == tx(D, 'es', 'pp_move', amount='₡300,000'))
+    # E2 (el ejemplo de la nota E): a ₡450,000: q1 = 250,000 y q2 = 150,000; Otros ₡372,000 el 5, hoy 16: G1 = 372,000, G2 = 0 → Primera −122,000, Segunda 150,000
+    #    y «Pasá ₡122,000» (antes: Segunda −222,000 y «Pasá ₡222,000» desde la segunda, que no gastó).
+    await aplicar_estado(pg, qest(a=450000, gastos=gs(('otros', 372000, '2026-11-05'))), dia(2026, 11, 16))
+    rd = await leer(pg, D, 'es')
+    R['ok_E2_gasto_de_la_primera_menos_122000_y_150000_pasa_122000'] = (rd['quin'] is not None and (a_num(rd['quin']['q1']), a_num(rd['quin']['q2'])) == (-122000, 150000)
+                                                                        and rd['quin']['fraseTexto'] == tx(D, 'es', 'pp_move', amount='₡122,000'))
+    # E3: solo lo del 5 (G1 = 200,000), hoy 20: Primera 300,000, Segunda −100,000 (no cambia) y «Pasá ₡100,000» (antes ₡300,000, con la segunda en −300,000)
+    await aplicar_estado(pg, qest(gastos=gs(('otros', 200000, '2026-11-05'))), dia(2026, 11, 20))
+    rd = await leer(pg, D, 'es')
+    R['ok_E3_solo_antes_del_16_300000_menos_100000_pasa_100000'] = (rd['quin'] is not None and (a_num(rd['quin']['q1']), a_num(rd['quin']['q2'])) == (300000, -100000)
+                                                                   and rd['quin']['fraseTexto'] == tx(D, 'es', 'pp_move', amount='₡100,000'))
     # (d) del 1 al 15 igual: n2 el 10 con Gustitos ₡1,000,000: G = 600,000, q1' = −100,000 y q2 = −100,000: ninguna cubre a la otra y hoy está en negativo → «Esta quincena no alcanza…»
     await aplicar_estado(pg, qest(gastos=gs(('gustos', 1000000, '2026-11-02'))), dia(2026, 11, 10))
     rd = await leer(pg, D, 'es')
@@ -245,6 +275,7 @@ async def caso(nueva):
         cuantos += 1
         if Q:
             hechos['con_Gh'] += Q['Gh'] > 0; hechos['con_pasa'] += Q['move'] is not None; hechos['con_no_alcanza'] += Q['short'] is not None
+            hechos['h2_G1'] += Q['h'] == 2 and Q['G1'] > 0; hechos['h2_G2'] += Q['h'] == 2 and Q['G2'] > 0; hechos['h2_G1_y_G2'] += Q['h'] == 2 and Q['G1'] > 0 and Q['G2'] > 0
             hechos['ambas_quincenas'].add(Q['h'])
         else:
             hechos['sin_cajitas'] += 1
@@ -255,6 +286,7 @@ async def caso(nueva):
     if N >= 100:
         R['ok_azar_cobertura_ambas_quincenas'] = hechos['ambas_quincenas'] == {1, 2}
         R['ok_azar_cobertura_con_Gh'] = hechos['con_Gh'] >= 30
+        R['ok_azar_cobertura_nota_E'] = hechos['h2_G1'] >= 5 and hechos['h2_G2'] >= 5 and hechos['h2_G1_y_G2'] >= 3
         R['ok_azar_cobertura_pasa_y_no_alcanza'] = hechos['con_pasa'] >= 10 and hechos['con_no_alcanza'] >= 3
     R['ok_azar_todo_igual_al_modelo'] = not fallos
     if fallos:
