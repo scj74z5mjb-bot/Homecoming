@@ -281,8 +281,15 @@ def bg(est, hoy, parts):
     card = parts['inc'] > 0 and parts['ess'] > 0          # 6ad.2: «Hay tarjeta cuando inc > 0 y ess > 0, con el PRO prendido o apagado»
     on = isinstance(p, dict) and p.get('on') is True
     # 6ad.2: «G = máx(0, Sg − M) + O con card, si no 0» (antes: solo con ok, B1d)
-    return dict(ok=ok, on=on, card=card, M=Mm, X=Mm - Sg, Sg=Sg, O=O, G=(max(0, Sg - Mm) + O) if card else 0, s=s,
-                r={k: (a or {}).get(k, 0) - s[k] for k in BG_IDS}, L=L)
+    G = (max(0, Sg - Mm) + O) if card else 0
+    # 6ad.2 nota E (Wilmer, 1 nov 11:16:56Z «Arreglalo ok»): G1 = G contado solo con los gastos de L a mín(hoy, día 15 de este mes) (si L es después del 15,
+    # la ventana está vacía y G1 = 0); G2 = G − G1 (nunca negativo). Del 1 al 15, G1 = G y G2 = 0.
+    tope = min(hoy, hoy.replace(day=15))
+    s1 = sumas(validos(est), L.isoformat(), tope.isoformat())
+    Sg1, O1 = sum(s1[k] for k in BG_IDS), s1['otros']
+    G1 = (max(0, Sg1 - Mm) + O1) if card else 0
+    return dict(ok=ok, on=on, card=card, M=Mm, X=Mm - Sg, Sg=Sg, O=O, G=G, s=s,
+                r={k: (a or {}).get(k, 0) - s[k] for k in BG_IDS}, L=L, G1=G1, G2=G - G1, O1=O1, O2=O - O1)
 
 
 def queda(parts, G):
@@ -329,12 +336,13 @@ def quincena(est, hoy, parts, filas):
     q1 = a1 - (e1 + dA + y1); q2 = a2 - (e2 + dB + y2 + fund)
     h = 1 if hoy.day <= 15 else 2
     I = hoy.replace(day=1 if h == 1 else 16)
-    # 6ad.2: lo que resta la cajita de hoy es G (el de «Lo que te queda»), no máx(0, Sgh − eh) + Oh desde I
-    Gh = bg(est, hoy, parts)['G']
+    # 6ad.2 nota E: cada cajita resta lo suyo, G1 (gastos de L al 15) la primera y G2 (el resto) la segunda; del 1 al 15, G1 = G y G2 = 0 (como siempre).
+    # Siguen sumando free − G (decisión de las 00:17:46Z). «Gh» (G total) y «qhp» (la cajita de hoy, q1' o q2') se quedan como nombres para las pruebas.
+    b = bg(est, hoy, parts)
+    G, G1, G2 = b['G'], b['G1'], b['G2']
     qh = q1 if h == 1 else q2
-    qhp = qh - Gh
-    q1p = qhp if h == 1 else q1
-    q2p = qhp if h == 2 else q2
+    q1p, q2p = q1 - G1, q2 - G2
+    qhp = q1p if h == 1 else q2p
 
     def pasa(u, v):
         if u < 0 and v >= -u:
@@ -342,11 +350,9 @@ def quincena(est, hoy, parts, filas):
         if v < 0 and u >= -v:
             return -v
         return None
-    if h == 1:       # hasta el 15, como en N9 y N10 (6ad.2 no lo cambia)
-        move = pasa(q1p, q2) if Gh > 0 else pasa(q1, q2)
-        short = -qhp if (move is None and qh >= 0 and qhp < 0) else None
-    else:            # 6ad.2 «La frase de la quincena desde el 16» (Wilmer, tarjeta 1 nov 10:11:41Z, «A: usar la cajita»): con q1 y q2' (= q2 − G); sin «no alcanza»
-        move = pasa(q1, q2p)
-        short = None
+    # N9 con q1' y q2' todos los días (nota E); «Esta quincena no alcanza…» (N10) solo del 1 al 15 y como siempre: sin «Pasá», cajita de hoy en
+    # positivo antes de restar y en negativo después. Desde el 16 no sale nunca.
+    move = pasa(q1p, q2p)
+    short = -qhp if (h == 1 and move is None and qh >= 0 and qhp < 0) else None
     return dict(a1=a1, a2=a2, e1=e1, e2=e2, y1=y1, y2=y2, dA=dA, dB=dB, s1=e1 + dA + y1, s2=e2 + dB + y2 + fund, q1=q1, q2=q2, h=h, I=I,
-                Gh=Gh, G=Gh, qh=qh, qhp=qhp, q1p=q1p, q2p=q2p, move=move, short=short)
+                Gh=G, G=G, G1=G1, G2=G2, O1=b['O1'], O2=b['O2'], O=b['O'], qh=qh, qhp=qhp, q1p=q1p, q2p=q2p, move=move, short=short)

@@ -170,8 +170,8 @@ async def una(nueva, lang, W, R, pref):
     R[f'ok_{pref}10a'] = bool(a['okh']) and a['okh']['t'] == Tt['okh'] and a['okh']['trasTotal'] and a['okh']['antesMover'] and a['okh']['enTuMes']
     # la quincena (B9): Primera y Segunda con el monto del modelo, «queda» y la frase
     Q = M.quincena(est, H, parts, filas_peso(app))
-    primera = Q['qhp'] if Q['h'] == 1 else Q['q1']
-    segunda = Q['qhp'] if Q['h'] == 2 else Q['q2']
+    primera = Q['q1p']   # 6ad.2 nota E: la Primera es q1' todos los días
+    segunda = Q['q2p']
     R[f'info_{pref}quin'] = {'app': a['quin'], 'frase': a['qph'], 'modelo': Q and [Q['q1'], Q['qhp'], Q['move'], Q['short']]}
     R[f'ok_{pref}quin'] = (Q is not None and a['qeb'].lower() == Tt['qeb'].lower() and a['quin'] == [
         f"{Tt['q1s']} {sg(primera)} {Tt['qleft']} ›", f"{Tt['q2s']} {sg(segunda)} {Tt['qleft']} ›"] and (
@@ -232,8 +232,8 @@ async def una(nueva, lang, W, R, pref):
     Qo = M.quincena(eo, H, parts, filas_peso(app))
     R[f'info_{pref}apagado'] = {'cajitas': o['cajitas'], 'doors': o['doors'], 'seal': o['seal'], 'card': o['card'], 'more': o['more'], 'quin': o['quin'],
                                 'modelo': {k: mo[k] for k in ('ok', 'on', 'card', 'M', 'X', 'Sg', 'O', 'G')}}
-    quin_o = Qo is not None and o['quin'] == [f"{Tt['q1s']} {sg(Qo['qhp'] if Qo['h'] == 1 else Qo['q1'])} {Tt['qleft']} ›",
-                                              f"{Tt['q2s']} {sg(Qo['qhp'] if Qo['h'] == 2 else Qo['q2'])} {Tt['qleft']} ›"]
+    quin_o = Qo is not None and o['quin'] == [f"{Tt['q1s']} {sg(Qo['q1p'])} {Tt['qleft']} ›",
+                                              f"{Tt['q2s']} {sg(Qo['q2p'])} {Tt['qleft']} ›"]
     R[f'ok_{pref}apagado'] = (o['seal'] == [44, 44] and any(d == f"{Tt['tag']} {Tt['row']} ›" for d in o['doors']) and o['paste']
                               and mo['ok'] is False and mo['on'] is False and mo['card'] is True and mo['G'] == 8000
                               and o['card'] is not None and not o['card']['caj'] and o['card']['door'] is None and o['card']['big'] == sg(mo['X'])
