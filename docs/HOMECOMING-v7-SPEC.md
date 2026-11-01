@@ -2924,7 +2924,7 @@ a. **Doble raya.** Medido en Chromium, a 390 y 440 px, de día y de noche, en la
 b. **Raya de fondo al final.** Pasa en tres lugares, los tres la última puerta de un bloque de puertas (`.doors`) que no tiene nada después:
    - en «Más» de Ajustes, debajo de «Borrar todo y empezar de cero», que es lo último de la hoja;
    - en el paso 4 de Armá tu plan, debajo de «¿Cuál me conviene? ›»;
-   - en Ajustes, debajo de «Más ›», que es lo último de la pantalla (y de la hoja de Ajustes que se abre desde Armá tu plan). Este lo halló la revisión del 21 oct: la regla lo quita porque es la misma forma; la prueba L no lo mide, porque fuera de Armá tu plan Ajustes se dibuja en `#view` y no en `#sheet` (pendiente para el lunes).
+   - en Ajustes, debajo de «Más ›», que es lo último de la pantalla (y de la hoja de Ajustes que se abre desde Armá tu plan). Este lo halló la revisión del 21 oct: la regla lo quita porque es la misma forma; la prueba L no lo mide, porque fuera de Armá tu plan Ajustes se dibuja en `#view` y no en `#sheet` (pendiente para el lunes; desde 0be479da, 29 oct, K011, la prueba L también mide Ajustes en `#view`, vista `pantalla:ajustes`).
    Arreglo: la última puerta del último bloque no lleva raya de fondo; la de arriba queda, como la puerta de una tarjeta.
 c. **Pago marcado (A, 09:13:12Z).** En la hoja de una deuda abierta desde un pago de Progreso, el pago tocado:
    - lleva fondo celeste suave (`--accent-soft`);
