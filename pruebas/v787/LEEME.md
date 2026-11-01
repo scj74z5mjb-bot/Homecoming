@@ -6,7 +6,7 @@ La escribió un agente que no construyó la v7.87 (regla 12), desde el texto de 
 CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python pruebas/v787/gratis.py [carpeta-de-la-app]    # SOLO=g04 corre un caso
 ```
 
-Tiene que fallar con la v7.86 (`/tmp/claude-0/w787-antes/app`) y pasar con la v7.87: con la v7.86 fallan los 10 casos.
+Tiene que fallar con la v7.86 (`/tmp/claude-0/w787-antes/app`) y pasar con la v7.87: con la v7.86 fallan los 10 casos. g11 falla con la regla vieja de la frase (`/tmp/claude-0/w787-ver/app`, 2b880849; también g03, g04 y g05 por el modelo) y pasa con la regla nueva (`/tmp/claude-0/w787-a/app`, 2883cd89).
 
 ## Casos
 
@@ -22,6 +22,7 @@ Tiene que fallar con la v7.86 (`/tmp/claude-0/w787-antes/app`) y pasar con la v7
 | g08-casos-6ad7 | los casos de 6ad.7, la hoja del salario sin `S.pro`, los consejos |
 | g09-textos | los textos de 6ad.5 en ES y EN |
 | g10-galeria | 440 × 956 de día y de noche, capturas en `V787_GALERIA` (por defecto `/tmp/claude-0/v787s/galeria`) y sin desbordes; nombres con HTML en la lista y la hoja del gasto |
+| g11-frase-del-16 | 6ad.2 «La frase de la quincena desde el 16»: «Pasá…» sale de las cajitas (q1 y q2' = q2 − G) y «Esta quincena no alcanza…» no sale; del 1 al 15 igual. 11 casos a mano (la foto, tele ₡100,000, sin G, q1 < 0, el que antes decía «no alcanza», el borde q1 = −q2'), con el PRO apagado, sin grupos y con grupos, la hoja de la quincena, 120 estados al azar con h = 2 y G > 0 y 60 con h = 1 |
 
 ## Mutantes (la prueba tiene que poder fallar)
 
@@ -38,6 +39,9 @@ Cada uno es una copia de la v7.87 con un error a propósito (`mutantes.sh <nombr
 | M7 | `bgRow` sin `esc()` (nombre del gasto como HTML) | copia `/tmp/claude-0/rev787-2/m5-sin-esc/app` | g02 `X1_*` y `X2_*`, g10 `xss_*` (más «errores de consola») |
 | M8 | la hoja de la quincena trae una fila «Otros −₡0» con G = 0 | `const _s=shQuin;shQuin=function(){_s();const bx=[...document.querySelectorAll('.pf-qbox')];const b=bx[new Date().getDate()<=15?0:1];if(!b)return;const rs=b.querySelectorAll('.runway');if(rs.length===3){const r=document.createElement('div');r.className='runway';r.innerHTML='<span>Otros</span><strong>−₡0</strong>';rs[1].after(r)}}` | `v770/t70-r10b.py` `n2_20_hoja` (con el texto de antes pasaba) |
 | M9 | la fila de G sale en la caja de la otra quincena | `const _s=shQuin;shQuin=function(){_s();const bx=[...document.querySelectorAll('.pf-qbox')];const h=new Date().getDate()<=15?0:1;const b=bx[h],o=bx[1-h];if(!b||!o)return;const rs=b.querySelectorAll('.runway');if(rs.length===4){o.querySelector('.runway').after(rs[2])}}` | `v770/t70-r10b.py` `*_hoja` de los 5 casos con G > 0 (con el texto de antes pasaba) |
+| M10 | desde el 16 vuelve «Esta quincena no alcanza por…» cuando no hay «Pasá» (la regla vieja) | `const _p=pfQPhrase;pfQPhrase=function(Q){const r=_p(Q);if(r===''&&Q&&Q.h===2&&Q.qh>=0&&Q.qhp<0)return t('pf_q_short',{amount:money(-Q.qhp)});return r}` (sobre 2883cd89) | g11 (`fijo_frase_a_mano`, `fijo_sin_no_alcanza_desde_el_16`, `fijo_hoja_misma_frase`, `azar_nunca_no_alcanza_desde_el_16`) |
+| M11 | el borde: «Pasá» no sale cuando q1 = −q2' justo (`>` en vez de `≥`) | `const _p=pfQPhrase;pfQPhrase=function(Q){const r=_p(Q);if(Q&&Q.h===2&&Q.q2p<0&&Q.q1===-Q.q2p)return '';return r}` | g11 (el caso «tele ₡250,000»: `fijo_frase_a_mano` y `fijo_hoja_misma_frase`) |
+| M12 | del 1 al 15 se pierde «Esta quincena no alcanza…» | `const _p=pfQPhrase;pfQPhrase=function(Q){const r=_p(Q);if(Q&&Q.h===1&&Q.qh>=0&&Q.qhp<0)return '';return r}` | g11 (el caso del 1 al 15 con «no alcanza por ₡100,000» y `azar_1a15_sigue_igual`) |
 
 Las copias de M6 y M7 las hizo la revisión (`/tmp/claude-0/rev787-2/`); no se tocan.
 
