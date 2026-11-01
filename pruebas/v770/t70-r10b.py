@@ -22,6 +22,8 @@ Al día con 6ad (v7.87, «anotar gratis»), a propósito:
     Gh de B9 y la regla de N7. Lo de arriba que dice «desde el 1 o el 16» y «contra la mitad de lo básico» ya no vale; los casos se quedan con su
     número nuevo escrito a mano. Se comprueba q1' + q2' = free − G.
   · 6ad.2 reemplaza B1d: sin grupos guardados también resta (p3_sin_grupos).
+  · 6ad.2 «La frase de la quincena desde el 16» (Wilmer, 1 nov, tarjeta «A: usar la cajita»): desde el 16 «Pasá» sale de q1 y q2' = q2 − G (N9) y
+    «Esta quincena no alcanza…» no sale nunca; del 1 al 15 sigue igual. Casos a mano: dia16_gasto (ahora «Pasá ₡50,000») y n2_20_gasto (₡101,000).
   · 6ad.3: en la hoja de la quincena la fila de lo gastado muestra G con el nombre de B7, sin la línea chica «desde el 1» / «desde el 16».
 De la revisión de la matemática del 21 oct (C1), con la hoja de la quincena abierta (*_hoja): M41 (la hoja con «Pasá…» del plan) y M42 («desde el 16» en la primera).
 """
@@ -51,13 +53,16 @@ FIJOS = [
     ('dia15', D(2026, 10, 15), p3([G(1, '2026-10-15', 150000)]), (1, 150000, -50000, 50000, None)),
     # 6ad.2: lo del 15 cuenta el 16 (está en el período desde el 30 sep): G = ₡150,000 y la de hoy 300,000 − 150,000 (antes (2, 0, 300000, …))
     ('dia16', D(2026, 10, 16), p3([G(1, '2026-10-15', 150000)]), (2, 150000, 150000, None, None)),
-    ('dia16_gasto', D(2026, 10, 16), p3([G(1, '2026-10-16', 350000)]), (2, 350000, -50000, None, 50000)),
+    # 6ad.2 «La frase de la quincena desde el 16»: q1 = 100,000, q2 = 300,000, G = 350,000, q2' = −50,000 y q1 ≥ 50,000: «Pasá ₡50,000»
+    # (antes «Esta quincena no alcanza…» con (2, 350000, −50000, None, 50000))
+    ('dia16_gasto', D(2026, 10, 16), p3([G(1, '2026-10-16', 350000)]), (2, 350000, -50000, 50000, None)),
     ('comida_mitad', D(2026, 10, 20), p3([G(1, '2026-10-16', 200001, 'comida')], essentials=400001), (2, 0, 299999, None, None)),
     # 6ad.2: Comida ₡200,002 contra todo lo básico (₡400,001), no contra la mitad: G = 0 (antes Gh = 1; «se pierde el aviso … en esta mitad»)
     ('comida_mas', D(2026, 10, 20), p3([G(1, '2026-10-16', 200002, 'comida')], essentials=400001), (2, 0, 299999, None, None)),
     # 6ad.2: con día de pago el 5 el período empieza el 5 (B4); lo del 2 ya no cuenta: G = 0 (antes contaba desde el 1: (1, 150000, −50000, 50000, None))
     ('desde_1_con_L5', D(2026, 10, 10), p3([G(1, '2026-10-02', 150000)], payday=5), (1, 0, 100000, None, None)),
-    ('n2_20_gasto', D(2026, 10, 20), n2([G(1, '2026-10-17', 1000)]), (2, 1000, -101000, 100000, None)),
+    # 6ad.2 «La frase de la quincena desde el 16»: q1 = 500,000, q2 = −100,000, G = 1,000, q2' = −101,000: «Pasá ₡101,000» (antes ₡100,000, con q2 sin restar G)
+    ('n2_20_gasto', D(2026, 10, 20), n2([G(1, '2026-10-17', 1000)]), (2, 1000, -101000, 101000, None)),
     ('futuro', D(2026, 10, 10), p3([G(1, '2026-10-11', 150000)]), (1, 0, 100000, None, None)),
     # 6u.2 B9 (casos nuevos, a mano): q1 y q2 del plan salen de N6 y no cambian; lo que cambia es lo que resta la de hoy
     # n2: q1 = 700,000 − 200,000 = 500,000 y q2 = 300,000 − (200,000 + 200,000) = −100,000. 6ad.2: Gustitos 450,000 contra M = 400,000 (antes contra
