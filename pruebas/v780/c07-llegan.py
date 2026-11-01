@@ -10,6 +10,7 @@
                      archivo entero se rechaza o solo esa parte; la prueba no lo pide)
   html               nombres con HTML (esc(), regla 6) en la tarjeta, las hojas, la lista, el gasto y «Anotar a mano»: se ven como texto y no se ejecutan
   ejemplo            (B1c) cargar un ejemplo deja los nombres y los colores, los montos en 0 (B0) y la lista de gastos vacía; el PRO sigue prendido
+                     (6ad.3, v7.87: la tarjeta B0 ya no es solo la puerta: tiene el número de 6ad.2 y «Repartí…»; lo compara comparar() de _v780.py)
 Con la v7.70.4 falla: «bgState no existe».
 """
 import os, sys, json, copy

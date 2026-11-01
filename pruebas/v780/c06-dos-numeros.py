@@ -1,8 +1,10 @@
 """c06-dos-numeros · 6u.2 B0 y 6u.6 «Dos números de lo básico»: nunca hay dos números de lo básico, venga el cambio de donde venga.
 
-Los grupos valen solo si están guardados, Σ a > 0 y Σ a = lo básico. Si no, la tarjeta dice solo «Repartí lo básico en grupos ›», sin cajitas,
-la cuenta sigue con lo básico de Ajustes (G = 0: no se resta nada) y «Cuánto va a cada grupo» abre con los montos guardados y arriba «Hoy tenés
-{ess} de lo básico.». Casos (cada uno termina comparando la pantalla con el modelo, con el S que quedó):
+Los grupos valen solo si están guardados, Σ a > 0 y Σ a = lo básico. Si no, la tarjeta no tiene cajitas, la cuenta sigue con lo básico de Ajustes
+y «Cuánto va a cada grupo» abre con los montos guardados y arriba «Hoy tenés {ess} de lo básico.».
+6ad.2 y 6ad.3 (v7.87, «anotar gratis»; reemplazan B1d, 80-Q6 y 6u.6 «con ok falso, G = 0»): sin grupos válidos (B0, o el PRO apagado) y con salario y
+lo básico, la tarjeta tiene un solo número X = ess − Sg y la barra azul (con el PRO prendido, además la puerta «Repartí lo básico en grupos ›»), y
+G = máx(0, Sg − ess) + O resta de «Lo que te queda» (aquí la tele de ₡300,000 en «Otros» resta). Nunca hay dos números de lo básico: M = ess. Casos (cada uno termina comparando la pantalla con el modelo, con el S que quedó):
   ajustes        con el PRO apagado y los grupos guardados, cambiar lo básico en Ajustes; prender el PRO → se abre la hoja; B0
   hoja_basico    lo mismo desde la hoja «Lo básico» (con el PRO apagado)
   cerrar         con grupos buenos, abrir «Cambiar montos y colores», escribir otros montos y cerrar sin guardar: no cambia nada
@@ -29,7 +31,8 @@ def base_apagado(**k):
 
 
 async def b0_ok(pg, R, k, D, que, ess_esperada, hay_gastos=True):
-    """Después de lo que se hizo: es B0 (no dos números): se compara con el modelo y se exige que lo básico de la cuenta sea el de Ajustes y que no se reste nada."""
+    """Después de lo que se hizo: es B0 (no dos números): se compara con el modelo y se exige que lo básico de la cuenta sea el de Ajustes (M = ess) y que
+    lo que resta sea el G de 6ad.2 (antes: que no se restara nada, B1d)."""
     dif, m, rd, est = await revisar_actual(pg, RELOJ, D, etiqueta=f'[{k}] ')
     R[f'ok_{k}_{que}_pantalla_igual_al_modelo'] = not dif.d
     for asp, lst in dif.d.items():
@@ -37,9 +40,15 @@ async def b0_ok(pg, R, k, D, que, ess_esperada, hay_gastos=True):
     R[f'ok_{k}_{que}_es_B0'] = m['on'] and m['b0'] and not m['ok']
     R[f'ok_{k}_{que}_lo_basico_es_{ess_esperada}'] = est['essentials'] == ess_esperada and m['ess'] == ess_esperada
     bs = await pg.evaluate("()=>bgState()")
-    R[f'ok_{k}_{que}_bgState_ok_falso_y_G_cero'] = bs['ok'] is False and bs['G'] == 0
-    R[f'ok_{k}_{que}_tarjeta_dice_solo_repartir'] = bool(rd['card']) and not rd['card']['cajas'] and norm(rd['card']['texto']).replace('›', '').strip().casefold() == (tx(D, 'es', 'bg_title') + ' ' + tx(D, 'es', 'bg_start')).casefold()
-    R[f'ok_{k}_{que}_no_resta_nada'] = rd['queda'] and rd['queda']['big'] == din(abs(m['free'])) and rd['otros'] is None and (rd['mes'] or {}).get('bgMore') is None
+    # 6ad.2: con ok falso y tarjeta, M = ess (un solo número de lo básico) y G = máx(0, Sg − M) + O (antes G = 0, 6u.6)
+    R[f'ok_{k}_{que}_bgState_ok_falso_M_es_ess_y_G_de_6ad'] = bs['ok'] is False and bs['M'] == ess_esperada and bs['G'] == m['G'] == max(0, m['Sg'] - ess_esperada) + m['O']
+    R[f'info_{k}_{que}_G'] = m['G']
+    # 6ad.3 (cambia 80-Q6): «PRO prendido sin grupos: … la puerta «Repartí lo básico en grupos ›». La tarjeta ya no sale vacía»: número y puerta, sin cajitas
+    R[f'ok_{k}_{que}_tarjeta_sin_cajitas_con_numero_y_repartir'] = (bool(rd['card']) and not rd['card']['cajas'] and rd['card']['big'] == sg(m['X'])
+                                                                  and hay(tx(D, 'es', 'bg_start'), rd['card']['texto']))
+    # 6ad.2: «Lo que te queda» es free − G y «Tu mes» lleva la fila −{G} solo con G > 0 (antes no se restaba nada)
+    R[f'ok_{k}_{que}_resta_G_de_6ad'] = (bool(rd['queda']) and rd['queda']['big'] == din(abs(m['free'] - m['G'])) and rd['otros'] is None
+                                         and (((rd['mes'] or {}).get('bgMore') is not None) == (m['G'] > 0)))
     return m, rd, est
 
 
@@ -71,7 +80,10 @@ async def caso(nueva):
     st = await estado_s(pg)
     R['ok_ajustes_con_PRO_apagado_cambia_lo_basico'] = st['ess'] == 750000 and st['pro']['on'] is False
     dif, m, rd, est = await revisar_actual(pg, RELOJ, D, etiqueta='[ajustes apagado] ')
-    R['ok_ajustes_apagado_sin_tarjeta_ni_resta'] = rd['card'] is None and rd['queda']['big'] == din(abs(m['free'])) and not (rd['mes'] or {}).get('bgMore') and not dif.d
+    # 6ad.2 (antes: sin tarjeta y sin resta con el PRO apagado, B1d): con el PRO apagado hay tarjeta de un solo número, sin cajitas ni puerta, y la tele
+    # de ₡300,000 en «Otros» resta: G = máx(0, ₡520,900 − ₡750,000) + ₡300,000 = ₡300,000
+    R['ok_ajustes_apagado_tarjeta_sin_grupos_y_resta_G'] = (rd['card'] is not None and not rd['card']['cajas'] and m['G'] == 300000
+                                                            and rd['queda']['big'] == din(abs(m['free'] - m['G'])) and bool((rd['mes'] or {}).get('bgMore')) and not dif.d)
     await pg.evaluate("()=>{tab='savings';render(true);shPro()}"); await esperar(pg, 500)
     R['ok_ajustes_hoja_del_PRO_con_activar'] = await tocar(pg, T('pf_on'), exacto=True)
     h = await hoja_dividir(pg, R, 'ajustes', D, 750000)
@@ -173,7 +185,8 @@ async def caso(nueva):
     dif, m, rd, est = await revisar_actual(pg2, RELOJ, D, etiqueta='[subida] ')
     R['ok_subida_es_B0_y_la_pantalla_igual_al_modelo'] = m['b0'] and not dif.d
     R['ok_subida_tarjeta_pide_repartir'] = bool(rd['card']) and not rd['card']['cajas'] and hay(T('bg_start'), rd['card']['texto'])
-    R['ok_subida_no_resta_lo_anotado'] = rd['queda']['big'] == din(m['free']) and m['G'] == 0
+    # 6ad.2 (antes no restaba nada en B0): lo de los grupos (₡383,000) no pasa de lo básico; lo que no traía grupo (₡9,000, k '' → «Otros», B3) resta
+    R['ok_subida_resta_lo_de_Otros_6ad'] = rd['queda']['big'] == din(abs(m['free'] - 9000)) and m['G'] == 9000
     R['ok_subida_lo_basico_sigue_igual'] = est['essentials'] == 800000
     R['errores_subida'] = errs2
     await ctx2.close()
@@ -194,7 +207,7 @@ async def caso(nueva):
     R['ok_respaldo_con_lo_basico_igual_sigue_la_tarjeta'] = d2['ok'] is True and d2['G'] == pre['G']
 
     # ---- 80-Q6 (6u.5b, línea «80-Q6»; 6u.3 «Se quedan»): en B0 la tarjeta trae su título y la puerta, y «Pegar lo del banco» va debajo;
-    # lo pegado se guarda y no resta nada hasta que haya grupos (B1d). El texto pegado sigue la regla R2 de 6q (marca ₡, número, « en » comercio).
+    # lo pegado se guarda. 6ad.2 (reemplaza B1d): lo pegado cuenta como en cualquier tarjeta sin grupos: en «Otros» resta entero. El texto pegado sigue la regla R2 de 6q (marca ₡, número, « en » comercio).
     PEGAR = T('pf_paste')
     abajo_js = """(t)=>{const N=s=>String(s||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim();const vis=e=>{const r=e.getBoundingClientRect(),q=getComputedStyle(e);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'};
       const c=document.getElementById('bgCard');if(!c)return {card:false};const rc=c.getBoundingClientRect();
@@ -225,9 +238,15 @@ async def caso(nueva):
     g6 = (st6['pro'] or {}).get('g') or []
     nuevo = [x for x in g6 if x.get('a') == 15000 and 'FERRETERIA' in str(x.get('m', '')).upper()]
     R['ok_Q6_B0_lo_pegado_se_guarda'] = len(g6) == n0 + 1 and len(nuevo) == 1
-    R['ok_Q6_B0_lo_pegado_no_resta_nada_G_sigue_en_0'] = (await pg.evaluate("()=>bgState()"))['G'] == 0 and G0['G'] == 0
+    G1 = await pg.evaluate("()=>bgState()")
+    # 6ad.2: antes G = 0 en B0 (B1d). Ahora, con lo básico ₡750,000: G0 = máx(0, ₡520,900 − ₡750,000) + ₡300,000 (la tele) = ₡300,000, y lo pegado
+    # (₡15,000) suma entero porque un comercio nuevo pegado cae en «Otros» (6ad.1): si cae en un grupo, la prueba falla (antes aceptaba los dos)
+    sube = 15000
+    R['ok_Q6_B0_lo_pegado_va_a_otros'] = bool(nuevo) and nuevo[0].get('k') == OTROS
+    R['info_Q6_B0_pegado_k'] = nuevo[0].get('k') if nuevo else None
+    R['ok_Q6_B0_lo_pegado_resta_como_dice_6ad'] = G0['G'] == 300000 and G1['G'] == G0['G'] + sube
     dif, m, rd, est = await revisar_actual(pg, RELOJ, D, etiqueta='[B0 después de pegar] ')
-    R['ok_Q6_B0_despues_de_pegar_la_pantalla_es_B0_y_cuadra_con_el_modelo'] = m['b0'] and m['G'] == 0 and not dif.d
+    R['ok_Q6_B0_despues_de_pegar_la_pantalla_es_B0_y_cuadra_con_el_modelo'] = m['b0'] and m['G'] == G1['G'] and not dif.d
     for asp, lst in dif.d.items():
         R[f'info_Q6_B0_{asp}'] = lst[:3]
     # con cajitas (no B0) el botón también va debajo de la tarjeta (6u.3, «Se quedan»)

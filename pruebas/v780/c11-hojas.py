@@ -12,7 +12,8 @@ Las hojas no tienen ids en 6u.6: se reconocen por sus textos de 6u.5 (que la pru
   repartir     3: «Cuánto va a cada grupo»: título y frase, un nombre, un botón de color de 48 px y un campo por grupo con lo guardado, «Lo básico al mes {M}» que
                se suma mientras escribís, «Guardar» (cambia S.essentials y los grupos), con la suma en 0 no guarda, el nombre se cambia (tope 30; vacío = de fábrica)
   color        4: «Color de {grupo}»: 5 círculos con su nombre, el elegido con borde de 3 px en --text, nunca el azul de la barra; elegir y «Listo» vuelve; se guarda con «Guardar»
-  desde_B0     5 y B0: la hoja abre con los montos guardados ya escritos y «Hoy tenés {ess} de lo básico.»
+  desde_B0     5 y B0: la hoja abre con los montos guardados ya escritos y «Hoy tenés {ess} de lo básico.» (6ad.3: se abre desde la puerta
+               «Repartí…» [data-action="bg-split"], porque el centro de la tarjeta B0 ahora es el número)
   puertas      6: la fila «Anotá lo que gastás» de la hoja «Lo básico» lleva a la tarjeta; con el PRO apagado sigue como hoy («Activar el PRO»)
 Con la v7.70.4 falla: «bgState no existe».
 """
@@ -529,7 +530,11 @@ async def caso(nueva):
     e0 = est_base(grp=grp_de({'casa': 300000, 'comida': 200000, 'pasajes': 0, 'familia': 0, 'gustos': 0}), essentials=800000)       # Σ = 500,000 ≠ 800,000
     await abrir_tab(pg, e0)
     R['ok_desde_B0_la_tarjeta_dice_Reparti'] = hay(T('bg_start'), await pg.evaluate("()=>(document.getElementById('bgCard')||{}).innerText||''"))
-    await pg.locator('#bgCard').scroll_into_view_if_needed(); await pg.click('#bgCard'); await esperar(pg, 500)
+    # 6ad.3 (cambia 80-Q6): la tarjeta B0 ya no es solo la puerta; el centro es el número de 6ad.2. Se toca la puerta «Repartí lo básico en grupos ›»
+    # ([data-action="bg-split"] dentro de #bgCard), no el centro de la tarjeta.
+    puerta = pg.locator('#bgCard [data-action="bg-split"]')
+    R['ok_desde_B0_la_puerta_Reparti_es_bg_split'] = await puerta.count() == 1
+    await puerta.first.scroll_into_view_if_needed(); await puerta.first.click(); await esperar(pg, 500)
     h = await hoja(pg)
     valores = [a_num('₡' + c['valor']) if c['valor'] else None for c in h.get('campos', []) if c['amt']]
     R['ok_desde_B0_montos_guardados_ya_escritos'] = valores == [300000, 200000, 0, 0, 0] or valores == [300000, 200000, None, None, None]

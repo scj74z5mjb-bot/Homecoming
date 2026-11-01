@@ -6,7 +6,9 @@ o sin grupos, sin salario o sin lo básico (B1b), deudas, ahorro, gastos del añ
 nombres con HTML y colores repetidos. Cada uno se dibuja en Tu plata y en Hoy y se compara con el modelo de 6u.2 (`_v780.modelo`):
 bgState() (ok, M, X, Sg, O, G, grp con s y r), #moneyCard .big y su rótulo, «Por día», Hoy, #bgCard (número grande, «te quedan de» o
 «te pasaste de», cajitas con r_i, «de a_i», «te pasaste» en negrita, «sin monto», color), las barras, #bgOther, «Tu mes» (la fila #bgMore,
-la cuenta que cuadra, sin barras), y que con el PRO apagado o en B0/B1b no se reste nada.
+la cuenta que cuadra, sin barras), y que en B1b (sin salario o sin lo básico) no se reste nada.
+6ad.2 (v7.87, «anotar gratis»; reemplaza B1d y 6u.6 «con ok falso, G = 0»): con el PRO apagado o en B0, si hay salario y lo básico, hay tarjeta
+de un solo número (X = ess − Sg, la barra azul, «Lo que anotaste ›») y G = máx(0, Sg − ess) + O resta de «Lo que te queda», «Por día», Hoy y «Tu mes».
 Además exige cobertura: que el azar haya tocado de verdad cada rama (si no, el caso falla por «cobertura», no pasa en vacío).
 Con la v7.70.4 falla: «bgState no existe».
 """
@@ -51,13 +53,19 @@ async def caso(nueva):
             if m['cur'] != '₡': cob['dolares'] += 1
             if est['lang'] == 'en': cob['ingles'] += 1
             if est['theme'] == 'dark': cob['noche'] += 1
+        # 6ad.2: la rama nueva (tarjeta sin grupos, PRO apagado o B0) también tiene que tocarse, y con G > 0
+        if m['singrp']:
+            cob['sin_grupos_con_tarjeta'] += 1
+            if m['G'] > 0: cob['sin_grupos_G_positivo'] += 1
+            if m['X'] < 0: cob['sin_grupos_X_negativo'] += 1
         if m['free'] < 0: cob['free_negativo'] += 1
         for asp, lst in dif.d.items():
             malos[asp].extend(lst)
     R['info_cobertura'] = dict(cob)
     minimos = {'tarjeta': 150, 'B0': 40, 'B1b': 10, 'pro_apagado': 40, 'X_negativo': 20, 'G_positivo': 50, 'con_Otros': 40, 'alguna_cajita_negativa': 40,
                'a_cero_con_gastos': 5, 'gastos_fuera_del_periodo': 40, 'queda_negativo_con_free_positivo': 5, 'free_negativo': 10, 'dolares': 15, 'ingles': 60,
-               'noche': 100, 'sin_por_dia': 5}
+               'noche': 100, 'sin_por_dia': 5,
+               'sin_grupos_con_tarjeta': 100, 'sin_grupos_G_positivo': 40, 'sin_grupos_X_negativo': 10}   # 6ad.2
     if N >= 500:
         falta = {k: (cob[k], v) for k, v in minimos.items() if cob[k] < v}
         R['ok_cobertura'] = not falta

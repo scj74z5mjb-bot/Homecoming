@@ -9,6 +9,8 @@ Al día con 6u (v7.80):
   - B1c: cargar un ejemplo con el PRO prendido deja los nombres y los colores de los grupos y pone los montos en 0 (B0: la tarjeta vuelve a pedir repartir);
   - R17 cambia con 4B (6u.3: «Lo que te queda y Hoy ya no son siempre free»): con el PRO prendido, grupos guardados y algo en «Otros», «Por día» (dayAmount) baja con
     free − G (B7); con el PRO apagado, o sin grupos, es el de siempre. freeCash(), monthParts() y las horas siguen sin moverse (R6);
+  - 6ad.2 (v7.87, «anotar gratis»; reemplaza B1d): con salario y lo básico, «Por día» baja con free − G también con el PRO apagado o sin grupos; con los
+    mismos gastos G es el mismo con el PRO prendido (con grupos válidos), sin grupos y apagado (el invariante de 6ad.2); sin S.pro no hay gastos y G = 0;
   - los gastos llevan los k nuevos (B3).
 Falla con la v7.70.4 (no hay bgState: ni grupos, ni free − G, ni los k nuevos: sus gastos no valen). Mutantes: m36 (loadDemo deja los gastos), m37 (H8 sin mirar
 los gastos), b08 (cargar un ejemplo borra los nombres y colores de los grupos), b09 (dayAmount sin restar G).
@@ -56,7 +58,9 @@ async def caso(nueva):
         await pg.click('#sheet [data-action=demo-load][data-k="base"]'); await esperar(pg, 700)
         R['ok_h8_sin_gastos'] = not await confirmacion_abierta(pg) and await pg.evaluate("()=>proOn()&&proList().length===0")
         # R6 y R17: prender y apagar no cambia nada fuera del PRO
-        # R6 (free, monthParts y horas) no se mueve; R17 (6u.3, 4B): «Por día» baja con free − G solo con el PRO prendido y los grupos guardados (B7, B1d)
+        # R6 (free, monthParts y horas) no se mueve; R17 (6u.3, 4B): «Por día» baja con free − G. 6ad.2 (antes: solo con el PRO prendido y los grupos
+        # guardados, B1d): con tarjeta baja igual con el PRO apagado (pa) y prendido sin grupos (pbb); el invariante de 6ad.2 pide el mismo G = ₡50,000
+        # (lo de «Otros») en los tres; sin S.pro (pc) no hay nada anotado y G = 0
         await poner(pg, est_pro([], on=False, q={'on': True, 'a': 300000}, grp=None))
         R['info_igual'] = await pg.evaluate("""(grp)=>{const f=()=>JSON.stringify([freeCash(),monthParts(),typeof totalHours==='function'?totalHours():null]),
           pd=()=>({free:freeCash(),day:dayAmount(),G:bgState().G,ok:bgState().ok});
@@ -67,7 +71,10 @@ async def caso(nueva):
         R['ok_igual'] = i_['a'] is True
         R['ok_por_dia_con_G'] = (i_['pb']['ok'] is True and i_['pb']['G'] == 50000 and i_['pb']['day'] == st_(i_['pc']['free'], 50000)
                                  and i_['pc']['day'] == st_(i_['pc']['free'], 0) and i_['pb']['day'] < i_['pc']['day']
-                                 and i_['pa']['day'] == i_['pbb']['day'] == i_['pc']['day'] and i_['pa']['G'] == i_['pbb']['G'] == i_['pc']['G'] == 0)
+                                 # 6ad.2: antes pa, pbb y pc tenían el «Por día» de siempre y G = 0; ahora pa y pbb restan lo mismo que pb
+                                 and i_['pa']['ok'] is False and i_['pbb']['ok'] is False
+                                 and i_['pa']['G'] == i_['pbb']['G'] == i_['pb']['G'] == 50000 and i_['pa']['day'] == i_['pbb']['day'] == i_['pb']['day']
+                                 and i_['pc']['G'] == 0)
         # «Borrar todo»
         await poner(pg, est_pro([gasto(9, '2026-10-20', 5)], q={'on': True, 'a': 5}, grp='auto'))
         await abrir_ajustes(pg)

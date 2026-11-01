@@ -7,7 +7,7 @@ En cada combinación se dibuja Tu plata con tres estados (nombres de 30 letras y
     recortado (un nombre con «…» se anota aparte: el spec no pide que se vea entero)
   · las parejas del mismo alto: las cajitas de una misma fila de la cuadrícula miden igual (±1 px); lo mismo las dos cajitas de #mnTop
   · 2 × 3: a 440, 390 y 360 son dos columnas y tres filas; a 320 el spec dice «se mide si caben 2 columnas», así que se anota cuántas hay
-  · el número grande de la tarjeta, «Otros» y la fila de G caben en una línea o se parten sin salirse
+  · el número grande de la tarjeta, «Otros» y la fila de G caben en una línea o se parten sin salirse (6ad.3, v7.87: también en B0, que ahora tiene número)
   · la tarjeta va donde dice BG_ARRIBA (pos_ok) y todos los números siguen siendo los del modelo
   · de noche, el texto de cada cajita se distingue de su fondo (≥ 3:1 en el mayor contraste de lo que hay adentro; piso suave: el spec no da una cifra)
 Con la v7.70.4 falla: «bgState no existe».
@@ -85,6 +85,10 @@ def mide(dif, g, W, e, arriba=None, B0=False):
     c = g['card']
     dif.verifica('tarjeta', c[0] >= -.5 and c[2] <= W + .5, lambda: f"{e}la tarjeta se sale de la pantalla: {c} en {W}")
     if B0:
+        # 6ad.2 y 6ad.3 (cambia 80-Q6): la tarjeta B0 ya no es solo la puerta; tiene el número grande X = ess − Sg y, con G > 0, la fila de G en
+        # «Tu mes»: tampoco se cortan ni se salen. Sin cajitas: lo de las cajitas no se mide aquí.
+        dif.verifica('numero', bool(g.get('big')), f'{e}B0 sin número grande (6ad.3)')
+        numero_y_fila_g(dif, g, c, e)
         return
     cajas = g.get('cajas') or []
     dif.verifica('cajas', len([x for x in cajas if x['tag'] == 'g']) == 5, lambda: f"{e}no hay 5 cajitas [data-g]: {len(cajas)}")
@@ -111,6 +115,11 @@ def mide(dif, g, W, e, arriba=None, B0=False):
     for f in filas_de([{'id': t['eb'], 'r': t['r']} for t in g['mnTop']]):
         hs = [x['r'][3] - x['r'][1] for x in f]
         dif.verifica('parejas_arriba', max(hs) - min(hs) <= 1.01, lambda: f"{e}las cajitas de #mnTop miden distinto: {[(x['id'], round(h, 1)) for x, h in zip(f, hs)]}")
+    numero_y_fila_g(dif, g, c, e)
+
+
+def numero_y_fila_g(dif, g, c, e):
+    """El número grande de la tarjeta y la fila de G no se cortan (con grupos y, desde 6ad.3, también en B0)."""
     if g.get('big'):
         dif.verifica('numero', g['big']['sc'] <= g['big']['cl'] + 1, lambda: f"{e}el número grande de la tarjeta se corta: {g['big']}")
         dif.verifica('numero', g['big']['r'][0] >= c[0] - .5 and g['big']['r'][2] <= c[2] + .5, lambda: f"{e}el número grande se sale de la tarjeta")

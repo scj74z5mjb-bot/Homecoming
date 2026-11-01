@@ -1,7 +1,8 @@
 """c12-textos · 6u.3 y 6u.5 (regla 7): los textos nuevos, los que cambian y los que salen, en español y en inglés.
 
   nuevos      las 29 claves de 6u.5 (bg_*, incluidas bg_over_row y bg_de de 29 oct; g_casa, g_familia, c_*) están en I18N.es y en I18N.en con EXACTAMENTE el texto de la tabla del spec
-  cambian     pp_off_1, pp_ct_mn1_b y pf_a_hint dicen lo nuevo de 6u.3, en los dos idiomas
+  cambian     pp_off_1, pp_ct_mn1_b y pf_a_hint dicen lo nuevo de 6u.3, en los dos idiomas (pp_off_1, desde la v7.87, el texto de 6ad.5)
+  6ad         6ad.5 (v7.87): pf_row, pp_off_price y la clave nueva bg_all_row dicen lo de la tabla, en los dos idiomas; pp_off_t sigue igual
   existen     «Ya existen y se usan igual»: f_ess, pf_g_com, pf_g_pas, pf_g_gus siguen con su texto en español; Listo y Guardar existen
   salen       pp_s2a_n, pf_g_rec y bg_all_one (1A, 29 oct) ya no están en ninguno de los dos idiomas; ningún texto del diccionario es «Sin grupo», «Esta semana» ni «Por semana»
               (ni sus pares en inglés), y esas frases no se ven en Tu plata, Hoy ni en las hojas con el PRO prendido
@@ -47,6 +48,12 @@ async def caso(nueva):
         R[f'ok_cambian_{lang}_dicen_lo_nuevo'] = not distintos
         if distintos:
             R[f'info_cambian_{lang}_distintos'] = {k: v for k, v in distintos.items()}
+    # ---------------- 6ad.5 (v7.87): los textos que cambian y el nuevo, en ES y EN, exactos
+    for lang, tabla in (('es', {**TT.CAMBIAN_6AD_ES, **TT.NUEVOS_6AD_ES}), ('en', {**TT.CAMBIAN_6AD_EN, **TT.NUEVOS_6AD_EN})):
+        distintos = {k: D[lang].get(k) for k, v in tabla.items() if D[lang].get(k) != v}
+        R[f'ok_6ad_{lang}_dicen_lo_de_6ad5'] = not distintos
+        if distintos:
+            R[f'info_6ad_{lang}_distintos'] = distintos
     # ---------------- existen
     R['ok_existen_los_cuatro_siguen_igual_en_es'] = all(D['es'].get(k) == v for k, v in TT.EXISTEN_ES.items())
     R['ok_existen_Listo_y_Guardar'] = any(v == 'Listo' for v in D['es'].values()) and any(v == 'Guardar' for v in D['es'].values())

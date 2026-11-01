@@ -5,6 +5,9 @@ construye (regla 12: se dice en _v770.py); los números salen del modelo o de lo
 Al día con el spec «6u, v7.80» (el PRO con grupos propios: B0 a B9, 6u.3, 6u.4, 6u.6, 80-Q1 y 80-Q5): el modelo pro_ref.py cuenta Sg, O, X, G, «Lo que te queda» = free − G,
 «Por día» y la quincena (B9) como dice 6u, con la línea del spec en cada función; las pruebas leen bgState() y la pantalla y comparan con el modelo. Las reglas que 6u.3 saca
 (R7 «Por semana», R8 «Esta semana» y «Sin grupo», R9 las barras de «Tu mes») se retiraron: sus casos se quedan en la carpeta y no se corren; las reemplaza pruebas/v780test.py.
+Al día con el spec «6ad, v7.87» («anotar gratis», 1 nov): pro_ref.bg() y pro_ref.quincena() siguen 6ad.2 (con salario y lo básico hay tarjeta con el PRO o sin él;
+sin grupos M = ess y G = máx(0, Sg − M) + O; la cajita de hoy de la quincena resta G, no Gh) y 6ad.1 (la quincena es gratis); r05, r10, r10b, r14, c01, c04 y q1
+cambian a propósito y cada cambio cita su punto de 6ad. Fallan con la v7.86.
 Cada caso adaptado tiene que fallar con la v7.70.4 (python v770test.py <carpeta de la v7.70.4/app>). Lo que el spec no dice y se dejó en info_ va en la lista de la entrega.
 
   t70-r01   R1, R14 (archivos), R16 con B3 (6u): qué gasto cuenta (k de 6u: casa, comida, pasajes, familia, gustos, otros), la migración de los k viejos (com, pas, rec, gus), g sin uso, 300 al azar (7701)

@@ -3,6 +3,8 @@
 Con el PRO prendido y lo básico y lo que te llega anotados (pfReady), «Tu mes» trae la frase (#pfOkHint) y el consejo «Tu mes» del recorrido
 (paso 2 de Tu plata) va sin ella: «Lo que te llega, menos lo que sale, es lo que te queda.» (ct_mn2p_b, ES y EN, a 390 y 440).
 Sin el PRO, o con el PRO sin lo básico, «Tu mes» no la trae y el consejo sigue con ella (ct_mn2_b).
+6ad.3 (v7.87, «anotar gratis»): la frase del ✓ y los consejos dependen de que haya tarjeta (salario y lo básico), no del PRO. Sin el PRO pero con
+salario y lo básico (sinpro) va como con el PRO: «Tu mes» la trae y el consejo va sin ella. Con el PRO sin lo básico (sin tarjeta), como antes.
 Se lee el texto que sale de verdad en el recuadro del recorrido (#tour), no solo la clave.
 Falla con 7718b26 (el consejo con el PRO listo todavía dice la frase: sale dos veces). Escrita por quien construye (regla 12): lo esperado sale del spec y de la maqueta de la tanda.
 """
@@ -31,8 +33,11 @@ async def caso(nueva):
                 R[f'info_{k}'] = a
                 frase = a['hint']
                 R[f'ok_control_{k}_paso_2_de_tu_plata'] = a['paso'] == 1 and a['tab'] == 'savings'
-                if modo == 'pro':
-                    R[f'ok_control_{k}_pro_listo'] = a['ready'] is True
+                if modo == 'sinpro':
+                    R[f'ok_control_{k}_pro_no_listo'] = a['ready'] is False
+                if modo in ('pro', 'sinpro'):   # 6ad.3: con tarjeta, con el PRO o sin él (antes sinpro iba con pro_sin_basico)
+                    if modo == 'pro':
+                        R[f'ok_control_{k}_pro_listo'] = a['ready'] is True
                     R[f'ok_{k}_tu_mes_trae_la_frase'] = a['enTuMes']
                     R[f'ok_{k}_consejo_sin_la_frase'] = frase not in a['tour'] and '✓' not in a['tour']
                     R[f'ok_{k}_consejo_dice_lo_de_la_maqueta'] = ESP[lang] in a['tour']
