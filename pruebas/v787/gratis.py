@@ -916,6 +916,7 @@ PLAN_A = dict(inc=1500000, a=1000000, ess=800000, fund=450000)    # q1 = 1,000,0
 PLAN_B = dict(inc=1000000, a=100000, ess=400000, fund=0)          # q1 = 100,000 − 200,000 = −100,000; q2 = 900,000 − 200,000 = 700,000; free = 600,000
 PLAN_C = dict(inc=1000000, a=220000, ess=400000, fund=0)          # q1 = 220,000 − 200,000 = 20,000; q2 = 780,000 − 200,000 = 580,000; free = 600,000
 T28, T16, T10 = '2026-10-28T10:00:00-06:00', '2026-10-16T10:00:00-06:00', '2026-10-10T10:00:00-06:00'
+T15 = '2026-10-15T10:00:00-06:00'
 # nombre, reloj, plan, gasto de «Otros» (día, monto), (Primera, Segunda, frase, «Lo que te queda»), todo escrito a mano
 #   frase: None, ('move', x) o ('short', x)
 G11_FIJOS = [
@@ -930,12 +931,20 @@ G11_FIJOS = [
     ('antes salía «Esta quincena no alcanza por ₡120,000» y ahora no sale nada', T28, PLAN_C, ('2026-10-27', 700000), (20000, -120000, None, -100000)),
     ('del 1 al 15 sigue igual: «Esta quincena no alcanza por ₡100,000»', T10, PLAN_A, ('2026-10-05', 700000), (-100000, -350000, ('short', 100000), -450000)),
     ('del 1 al 15 sigue igual: «Pasá ₡350,000» con q1\' y q2', T10, PLAN_A, ('2026-10-05', 100000), (500000, -350000, ('move', 350000), 150000)),
+    # revisión xhigh de la regla A (1 nov), caso 5: q2 del plan ≥ 0, G lo deja en negativo (q2' = −150,000) y q1 = −100,000 no alcanza a cubrirlo: sin frase
+    # (con la regla vieja «Pasá ₡100,000» con las dos en rojo; con un mutante que quita h===1 de «short», «Esta quincena no alcanza por ₡150,000»)
+    ('q2 del plan ≥ 0, q2\' < 0 por G y q1 < 0 no lo cubre: sin frase (ni «Pasá» ni «no alcanza»)', T28, PLAN_B, ('2026-10-27', 850000), (-100000, -150000, None, -250000)),
+    # el borde 15/16 con el mismo gasto (₡50,000 de Otros el 5, período desde el 24 sep): el 15 manda N9 de siempre (q1\' y q2); el 16 la regla nueva (q1 y q2\')
+    ('día 15 (regla de siempre): q1\' = −₡150,000 y q2 = ₡700,000, «Pasá ₡150,000»', T15, PLAN_B, ('2026-10-05', 50000), (-150000, 700000, ('move', 150000), 550000)),
+    ('día 16 (regla nueva), mismo gasto: q1 = −₡100,000 y q2\' = ₡650,000, «Pasá ₡100,000»', T16, PLAN_B, ('2026-10-05', 50000), (-100000, 650000, ('move', 100000), 550000)),
+    # día de pago a mitad de mes (el 15): el período empieza el 15 de octubre; la tele del 20 cuenta, la de antes no
+    ('pago el 15, tele ₡100,000 el 20: «Pasá ₡450,000»', T28, dict(PLAN_A, payday=15), ('2026-10-20', 100000), (600000, -450000, ('move', 450000), 150000)),
 ]
 
 
 def est_g11(plan, otros, on, grp, reloj):
     gastos = [gasto(1, otros[0], otros[1], 'otros', 'tele')] if otros else []
-    return plan_q(inc=plan['inc'], a=plan['a'], ess=plan['ess'], fund=plan['fund'], payday=24, gastos=gastos, grp=grp, on=on)
+    return plan_q(inc=plan['inc'], a=plan['a'], ess=plan['ess'], fund=plan['fund'], payday=plan.get('payday', 24), gastos=gastos, grp=grp, on=on)
 
 
 async def g11(nueva):

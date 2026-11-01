@@ -42,8 +42,17 @@ Cada uno es una copia de la v7.87 con un error a propósito (`mutantes.sh <nombr
 | M10 | desde el 16 vuelve «Esta quincena no alcanza por…» cuando no hay «Pasá» (la regla vieja) | `const _p=pfQPhrase;pfQPhrase=function(Q){const r=_p(Q);if(r===''&&Q&&Q.h===2&&Q.qh>=0&&Q.qhp<0)return t('pf_q_short',{amount:money(-Q.qhp)});return r}` (sobre 2883cd89) | g11 (`fijo_frase_a_mano`, `fijo_sin_no_alcanza_desde_el_16`, `fijo_hoja_misma_frase`, `azar_nunca_no_alcanza_desde_el_16`) |
 | M11 | el borde: «Pasá» no sale cuando q1 = −q2' justo (`>` en vez de `≥`) | `const _p=pfQPhrase;pfQPhrase=function(Q){const r=_p(Q);if(Q&&Q.h===2&&Q.q2p<0&&Q.q1===-Q.q2p)return '';return r}` | g11 (el caso «tele ₡250,000»: `fijo_frase_a_mano` y `fijo_hoja_misma_frase`) |
 | M12 | del 1 al 15 se pierde «Esta quincena no alcanza…» | `const _p=pfQPhrase;pfQPhrase=function(Q){const r=_p(Q);if(Q&&Q.h===1&&Q.qh>=0&&Q.qhp<0)return '';return r}` | g11 (el caso del 1 al 15 con «no alcanza por ₡100,000» y `azar_1a15_sigue_igual`) |
+| M13 | el de la revisión xhigh: a `short` se le quita `h===1&&`, o sea «Esta quincena no alcanza» sale también desde el 16 cuando no hay «Pasá» (en la COPIA de 2883cd89: `h===1&&move==null` → `move==null`, 1 sola aparición; M10 hace lo mismo desde afuera) | `sed`-equivalente en Python sobre `/tmp/claude-0/v787s/mut/m13/app/index.html` | g11: la fila «q2 del plan ≥ 0, q2' < 0 por G y q1 < 0 no lo cubre» (es la única de las fijas que lo ve, con la de ₡700,000 de PLAN_C; `fijo_frase_a_mano`, `fijo_hoja_misma_frase`) y el azar |
 
 Las copias de M6 y M7 las hizo la revisión (`/tmp/claude-0/rev787-2/`); no se tocan.
 
 ## No comprobado
 En iPhone ni en Safari: solo Chromium del contenedor, con la letra que haya (corré también con `FONTCONFIG_FILE=$PWD/letra-angosta.conf` desde `pruebas/`).
+
+
+### g11 · lo que cubre (revisión xhigh de la regla A, 1 nov)
+Fijos a mano (cada uno en PRO apagado, PRO sin grupos y PRO con grupos; frase debajo de las cajitas Y en la hoja de la quincena): la foto (tele ₡300,000), tele ₡100,000, tele ₡250,000 (q1 = −q2'),
+sin G, el 16 mismo, q1 < 0 sin G / con G chico / con G que ya no deja cubrir, el caso que antes decía «no alcanza» (PLAN_C), el caso 5 de la revisión (q2 ≥ 0 en el plan, q2' < 0, q1 no cubre: sin frase),
+del 1 al 15 igual (dos), el borde: día 15 (q1' y q2: «Pasá ₡150,000») contra día 16 con el mismo gasto (q1 y q2': «Pasá ₡100,000»), y día de pago a mitad de mes (pago el 15; el resto de las filas usa pago el 24).
+Cambian frente a la regla vieja (2b880849): la foto, tele ₡100,000, tele ₡250,000, el 16 mismo, el caso 5, PLAN_C, el día 16. No cambian: sin G, q1 < 0 sin G, día 15, 1–15.
+No cuentan como mutantes (equivalentes, la revisión lo demostró): cambiar el orden de los argumentos de `pl` y usar `pl(q1p, q2p)` con h = 2 (ahí q1p = q1).
