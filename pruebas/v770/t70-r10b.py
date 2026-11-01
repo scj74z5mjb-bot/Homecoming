@@ -76,11 +76,12 @@ FIJOS = [
 
 
 HOJA_QUIN = ('n2_20', 'n2_10_450', 'n2_10_520', 'p3_1', 'dia15', 'dia16_gasto')
-VER_HOJA = r"""async()=>{tab='savings';render();await new Promise(r=>setTimeout(r,300));const tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():null;
+VER_HOJA = r"""async(G)=>{tab='savings';render();await new Promise(r=>setTimeout(r,300));const tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():null;
   const abajo=tx(document.getElementById('pfQPh'));shQuin();await new Promise(r=>setTimeout(r,400));const b=document.getElementById('sheetBody');
   const o={abajo,hoja:tx(b.querySelector(':scope > p.body')),desde:tx(b.querySelector('.pf-qbox .runway small')),todo:tx(b),
-    T:{move:t('pp_move'),short:t('pf_q_short'),since_1:t('pf_q_since_1'),since_16:t('pf_q_since_16'),bg_other:t('bg_other'),bg_over_row:t('bg_over_row'),bg_more_row:t('bg_more_row')},money:{}};
-  [100000,50000,20000,52500].forEach(x=>o.money[x]=money(x));closeSheet(true);await new Promise(r=>setTimeout(r,250));return o;}"""
+    T:{move:t('pp_move'),short:t('pf_q_short'),since_1:t('pf_q_since_1'),since_16:t('pf_q_since_16'),spent:t('pp_spent_k'),bg_other:t('bg_other'),bg_over_row:t('bg_over_row'),bg_more_row:t('bg_more_row')},money:{}};
+  [100000,50000,20000,52500,G].forEach(x=>o.money[x]=money(x));
+  o.cajas=[...b.querySelectorAll('.pf-qbox')].map(bx=>({id:bx.id,filas:[...bx.querySelectorAll('.runway')].map(r=>[tx(r.querySelector('span')),tx(r.querySelector('strong'))])}));closeSheet(true);await new Promise(r=>setTimeout(r,250));return o;}"""
 
 
 COB = {'cajitas': 0, 'Gh_mayor_0': 0, 'sin_grupos_con_cajitas': 0, 'frase_pasa': 0, 'frase_no_alcanza': 0}
@@ -119,7 +120,8 @@ async def caso(nueva):
         if k in HOJA_QUIN:
             # (C1, M41 y M42) con la hoja de la quincena abierta: la frase de la hoja es la de debajo de las cajitas (N8, T20 A: «la misma frase»)
             # y la fila «Lo gastado» dice «desde el 1» del 1 al 15 y «desde el 16» después (70-Q21)
-            v = await pg.evaluate(VER_HOJA)
+            G_ = M.bg(est, hoy, app['parts'])['G']
+            v = await pg.evaluate(VER_HOJA, G_)
             ph = None if want[3] is None and want[4] is None else v['T']['move' if want[3] is not None else 'short']
             R[f'info_{k}_hoja'] = v
             # 6ad.3: «la fila de lo gastado muestra G … con el nombre de B7 («Otros», «Lo que te pasaste» u «Otros y lo que te pasaste»), sin la línea
@@ -127,7 +129,17 @@ async def caso(nueva):
             b = M.bg(est, hoy, app['parts'])
             nombre = 'bg_more_row' if (b['O'] > 0 and b['G'] - b['O'] > 0) else ('bg_other' if b['O'] > 0 else 'bg_over_row')
             sin_desde = v['desde'] is None and v['T']['since_1'] not in (v['todo'] or '') and v['T']['since_16'] not in (v['todo'] or '')
-            fila_g = (want[1] == 0) or (v['T'][nombre] in (v['todo'] or ''))
+            # la caja de hoy (h = want[0]); en ella, SOLO ahí, se busca la fila de G (no en todo el texto de la hoja, donde «Otros» puede salir de otro lado)
+            caja = next((c['filas'] for c in v['cajas'] if c['id'] == ('pfQB1' if want[0] == 1 else 'pfQB2')), [])
+            nombres = {v['T']['bg_other'], v['T']['bg_over_row'], v['T']['bg_more_row']}
+            filas_g = [f for f in caja if f[0] in nombres or f[0] == v['T'].get('spent')]
+            if want[1] > 0:
+                # «solo si G > 0», con el nombre de B7 y el monto −G, entre «Sale» y «Queda»
+                fila_g = len(filas_g) == 1 and filas_g[0][0] == v['T'][nombre] and filas_g[0][1] == '−' + v['money'][str(want[1])] and len(caja) == 4
+            else:
+                # G = 0: la fila NO sale (la caja trae solo Entra, Sale y Queda)
+                fila_g = filas_g == [] and len(caja) == 3
+            R[f'info_{k}_caja_de_hoy'] = caja
             R[f'ok_{k}_hoja'] = (v['abajo'] == v['hoja'] == (ph and ph.replace('{amount}', v['money'][str(want[3] if want[3] is not None else want[4])]))
                                  and sin_desde and fila_g)
     vistos, malos = await al_azar(pg, 7711, comparar)
