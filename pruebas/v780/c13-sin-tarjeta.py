@@ -1,7 +1,10 @@
 """c13-sin-tarjeta · 6u.2 B1b, B1d y B7: cuándo no hay tarjeta y no se resta nada, y lo que sigue mirando el plan (free < 0).
 
-  apagado        PRO apagado con grupos y gastos guardados: sin #bgCard, sin #bgOther, sin #bgMore; «Lo que te queda» y «Por día» son los de free (G = 0)
-  nunca          un teléfono que nunca tuvo el PRO (sin S.pro): no hay tarjeta, la pantalla no se rompe y bgState() no tira
+  apagado        PRO apagado con grupos y gastos guardados. 6ad.2, 6ad.3 y 6ad.7 (v7.87; antes, B1d: sin tarjeta y G = 0): hay #bgCard de un solo número
+                 (₡800,000 − ₡200,000 = ₡600,000, sin cajitas ni #bgOther), G = ₡25,000 (lo de «Otros») resta: «Lo que te queda» ₡225,000, «Por día» ₡7,200
+                 y la fila #bgMore de −₡25,000 en «Tu mes»
+  nunca          un teléfono que nunca tuvo el PRO (sin S.pro): la pantalla no se rompe y bgState() no tira; 6ad.2 y 6ad.6: con salario y lo básico hay
+                 tarjeta (₡800,000, nada anotado) y no se resta nada
   sin_salario    B1b con inc = 0 y sin lo básico (ess = 0): sin tarjeta; queda la fila «Presupuesto PRO · Activo ›»; lo anotado no resta nada
   plan_corto     free < 0: «No alcanza por {x}», el consejo r_short_b, «Qué podés mover ›» y el rótulo del total de «Tu mes» (siguen mirando el plan); con Otros encima,
                  «No alcanza por {G − free}»
@@ -43,22 +46,26 @@ async def caso(nueva):
     # ---------------- apagado
     e = con_pro(est_base(grp=grp_de(G800), gastos=gastos), on=False)
     m, rd = await mira('apagado', e)
-    R['ok_apagado_sin_tarjeta'] = rd['card'] is None
+    # 6ad.2 y 6ad.3 (reemplazan B1d): con el PRO apagado hay tarjeta de un solo número, X = ess − Sg = ₡800,000 − ₡200,000, sin cajitas
+    R['ok_apagado_tarjeta_de_un_numero_6ad'] = rd['card'] is not None and not rd['card']['cajas'] and rd['card']['big'] == '₡600,000'
     R['ok_apagado_sin_otros'] = rd['otros'] is None
-    R['ok_apagado_sin_fila_de_G'] = rd['mes'] is None or rd['mes']['bgMore'] is None
-    R['ok_apagado_queda_es_free'] = rd['queda'] is not None and a_num(rd['queda']['big']) == 250000
-    R['ok_apagado_por_dia_8000'] = rd['pordia'] is not None and '₡8,000' in rd['pordia']['texto']
+    # 6ad.7: «con gastos en «Otros» o pasados, sale la fila −{G} en «Tu mes»»: G = máx(0, ₡200,000 − ₡800,000) + ₡25,000 = ₡25,000
+    R['ok_apagado_fila_de_G_25000_6ad'] = rd['mes'] is not None and rd['mes']['bgMore'] is not None and '₡25,000' in rd['mes']['bgMore']['monto']
+    # 6ad.2: «Lo que te queda» es free − G = ₡250,000 − ₡25,000; «Por día» ⌊⌊225,000 ÷ 31⌋ ÷ 100⌋ × 100 = ₡7,200 (antes ₡250,000 y ₡8,000)
+    R['ok_apagado_queda_es_free_menos_G_6ad'] = rd['queda'] is not None and a_num(rd['queda']['big']) == 225000
+    R['ok_apagado_por_dia_7200_6ad'] = rd['pordia'] is not None and '₡7,200' in rd['pordia']['texto']
     bs = rd['bgState']
-    R['ok_apagado_bgState_no_resta'] = (not isinstance(bs, dict)) or (bs.get('ok') is False and bs.get('G', 0) == 0)
+    R['ok_apagado_bgState_resta_G_6ad'] = isinstance(bs, dict) and bs.get('ok') is False and bs.get('on') is False and bs.get('card') is True and bs.get('G') == 25000
 
     # ---------------- nunca
     e = est_base(grp=None)
     e.pop('pro', None)
     await aplicar_estado(pg, e, RELOJ)
     rd = await leer(pg, D, 'es')
-    R['ok_nunca_sin_tarjeta'] = rd['card'] is None
+    # 6ad.2 (hay tarjeta con inc > 0 y ess > 0, con el PRO o sin él; 6ad.6: «la prueba incluye un estado sin S.pro»): tarjeta de un número, ₡800,000
+    R['ok_nunca_con_tarjeta_6ad'] = rd['card'] is not None and not rd['card']['cajas'] and rd['card']['big'] == '₡800,000'
     R['ok_nunca_queda_es_free'] = rd['queda'] is not None and a_num(rd['queda']['big']) == 250000
-    ok = await pg.evaluate("()=>{try{const b=bgState();return b&&b.ok===false&&(b.G||0)===0}catch(e){return 'tira: '+e.message}}")
+    ok = await pg.evaluate("()=>{try{const b=bgState();return b&&b.ok===false&&b.card===true&&(b.G||0)===0}catch(e){return 'tira: '+e.message}}")
     R['ok_nunca_bgState_no_tira_ni_resta'] = ok is True
     R['info_nunca_bgState'] = ok if ok is not True else 'ok'
 
