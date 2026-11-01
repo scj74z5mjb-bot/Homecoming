@@ -320,6 +320,8 @@ def quincena(est, hoy, parts, filas):
     # 6ad.1: «La quincena es gratis»: sin p.get('on') (antes la pedía); sí «Por quincena» elegido y 0 < a < inc (N6)
     if not (q.get('on') is True and isinstance(a, (int, float)) and 0 < a < inc and inc > 0):
         return None
+    if not ess > 0:
+        return None      # 6ad.2 (6bb544dd): la quincena solo con tarjeta: salario y lo básico (la misma regla que bgState().card)
     a1 = min(js_round(a), inc); a2 = inc - a1
     e1 = ess // 2; e2 = ess - e1; y1 = yr // 2; y2 = yr - y1
     dA = min(debt, js_round(sum(w for due, w in filas if due <= 15)))
