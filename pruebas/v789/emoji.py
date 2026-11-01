@@ -33,6 +33,8 @@ errores_*, _resultado, _comprobaciones); al final un resumen y `assert`.
                     de D1; un color que nadie usa queda vacío; tocar otro color arriba cambia el color del círculo del centro sin perder el emoji.
   e10-movimiento    6ac «Reducir movimiento» · con reducir movimiento, tocar un emoji (🍚) salta directo y el del centro no cambia de tamaño; sin
                     reducir, el del centro se ve más grande.
+  e11-otro-de-la-fila 6ac.2 · un emoji que ya está en la fila (🏠) escrito en «Otro emoji»: el campo se cierra, nada editable queda con el foco,
+                    «Otro emoji» sin aria-expanded="true", 🏠 en el centro y escogido, la fila con los 21 de siempre; a 320 y 390, ES y EN.
   Todos: sin errores de consola ni de página (viñeta 10). Viñeta 9 («falla con la v7.88»): se corre con APP=<v7.88>; está en LEEME.md.
   Las pruebas viejas de la viñeta 10 (v780, v770, v787/gratis.py, botonestest, margenestest) se corren con viejas.sh.
 
@@ -793,8 +795,54 @@ async def e10(b):
     return R
 
 
+# ================================================================ e11
+async def e11(b):
+    """6ac.2: «Con un emoji válido en «Otro emoji», la hoja se vuelve a pintar con él en la fila: el campo se cierra y el teclado se va.» También
+    cuando el emoji escrito ya está en la fila (🏠): campo cerrado, nada editable con el foco, «Otro emoji» sin aria-expanded="true", 🏠 en el
+    centro y escogido, la fila sin un lugar de más (los 21 de siempre). A 320 y 390, ES y EN."""
+    R = {}
+    for W, H in ((320, 568), (390, 844)):
+        for lang in ('es', 'en'):
+            k = f'{W}_{lang}'
+            ctx, pg, errs = await abrir(b, W=W, H=H, est_=est(grp_con(), lang=lang), lang=lang)
+            await abrir_split(pg); await abrir_color(pg, 'gustos')
+            llego, _ = await ir_a(pg, '🍦')
+            ok(R, f'{k}_llega_a_helado', llego)
+            textos = {'b': T(lang, 'bg_color_b'), 'l': T(lang, 'bg_emo_l'), 'otro': T(lang, 'bg_emo_otro'), 'f': T(lang, 'bg_emo_f')}
+            o = await pg.evaluate("(t)=>window.__e789.orden(t)", textos)
+            if not ok(R, f'{k}_otro_emoji_es_boton', o['otro_es_boton'], o):
+                R[f'errores_{k}'] = errs; await ctx.close(); continue
+            await pg.click('[data-e789k=otro]'); await esperar(pg, 600)
+            o = await pg.evaluate("(t)=>window.__e789.orden(t)", textos)
+            ok(R, f'{k}_control_el_campo_se_abre', o['campo'] is not None, o)
+            if o['campo'] is None:
+                R[f'errores_{k}'] = errs; await ctx.close(); continue
+            R[f'info_{k}_aria_expanded_abierto'] = await pg.evaluate("()=>{const e=document.querySelector('[data-e789k=otro]');return e?e.getAttribute('aria-expanded'):null}")
+            await pg.locator('[data-e789k=campo]').fill('🏠')
+            await pg.evaluate("()=>{const e=document.querySelector('[data-e789k=campo]');if(e)e.dispatchEvent(new Event('change',{bubbles:true}))}")
+            await esperar(pg, 700)
+            o = await pg.evaluate("(t)=>window.__e789.orden(t)", textos)
+            ok(R, f'{k}_casa_escrita_el_campo_se_cierra', o['campo'] is None and o['n_campos'] == 0 and o['frase'] is None, o)
+            foco = await pg.evaluate("""()=>{const a=document.activeElement;return a?{tag:a.tagName,editable:a.matches('input,textarea,select,[contenteditable=true]')}:null}""")
+            ok(R, f'{k}_casa_escrita_sin_foco_en_un_campo', foco is None or not foco['editable'], foco)
+            ae = await pg.evaluate("(t)=>{const N=s=>String(s||'').replace(/\\s+/g,' ').trim();const b=[...document.querySelectorAll('#sheet button,#sheet [role=button],#sheet a')].find(e=>N(e.textContent)===t);return b?{hay:true,v:b.getAttribute('aria-expanded')}:{hay:false}}", textos['otro'])
+            ok(R, f'{k}_casa_escrita_otro_emoji_sin_aria_expanded_true', ae['hay'] and ae.get('v') != 'true', ae)
+            R[f'info_{k}_aria_expanded_cerrado'] = ae.get('v')
+            t, dx, pr, f = await escogido(pg)
+            ok(R, f'{k}_casa_escrita_en_el_centro_y_escogida', centro_ok(f, '🏠'), {'t': t, 'dx': dx, 'pressed': pr})
+            ok(R, f'{k}_casa_escrita_la_fila_sin_lugar_de_mas', f['ok'] and [F(x['t']) for x in f['botones']] == [F(x) for x in FILA], f.get('ok') and [x['t'] for x in f['botones']])
+            bien, a = await estado_arriba(pg, 'violeta', '🏠')
+            ok(R, f'{k}_casa_escrita_arriba', bien, a)
+            m = await muestra(pg)
+            ok(R, f'{k}_casa_escrita_muestra', linea_es(m, '🏠', nombre(await dicc(pg), lang, 'gustos')) and m['puntitos'] == [], m)
+            R[f'errores_{k}'] = errs
+            await ctx.close()
+    return R
+
+
 CASOS = [('e01-sin-emoji', e01), ('e02-deslizar', e02), ('e03-guardar', e03), ('e04-otro', e04), ('e05-archivo', e05),
-         ('e06-ejemplo-borrar', e06), ('e07-lector', e07), ('e08-anchos', e08), ('e09-colores', e09), ('e10-movimiento', e10)]
+         ('e06-ejemplo-borrar', e06), ('e07-lector', e07), ('e08-anchos', e08), ('e09-colores', e09), ('e10-movimiento', e10),
+         ('e11-otro-de-la-fila', e11)]
 
 if __name__ == '__main__':
     asyncio.run(correr(CASOS, 'v789/emoji.py'))
