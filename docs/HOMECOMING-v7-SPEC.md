@@ -4159,7 +4159,7 @@ Con tres deudas: cambiar la deuda en la hoja y ver que el campo trae la sugerida
 - **Precio** (de la opción que eligió Wilmer): US$4,99 al mes y US$29,99 al año. En la beta no se cobra (CLAUDE.md). «Activar el PRO» sigue siendo un botón que lo prende y lo apaga. El texto del precio va en 6ad.5.
 - **La quincena es gratis** (6ad.4, pregunta 1): las cajitas «Primera» y «Segunda», su hoja y la pregunta «¿Cada cuánto te pagan?» de la hoja del salario, para todos.
 
-### 6ad.2 · La cuenta sin grupos (cambia B1d y B9 de 6u.2)
+### 6ad.2 · La cuenta sin grupos (cambia B0, B1d y B9 de 6u.2)
 Es la cuenta de B5 a B7 con **un solo grupo del tamaño de lo básico**. No hay fórmula nueva; cambia cuándo se aplica.
 - **Hay tarjeta** cuando `inc > 0` y `ess > 0`, con el PRO prendido o apagado. Sin salario o sin lo básico, como B1b: no hay tarjeta y nada resta (`G = 0`).
 - **Con el PRO prendido y grupos válidos (B0):** todo igual a 6u (B6 y B7 con los 5 grupos).
@@ -4170,7 +4170,7 @@ Es la cuenta de B5 a B7 con **un solo grupo del tamaño de lo básico**. No hay 
   - Barra grande, azul: `Sg ÷ M`, de 0 a 100 %.
   - `G = máx(0, Sg − M) + O`. «Lo que te queda» es `free − G`, en Tu plata, en Hoy y en «Por día», como en B7.
   - «Tu mes» suma la fila `−{G}` con el nombre de B7 («Otros», «Lo que te pasaste» u «Otros y lo que te pasaste»).
-- **La quincena de hoy (B9)** usa la misma regla: `Gh = máx(0, Sgh − eh) + Oh` siempre que haya tarjeta y quincena, con grupos o sin ellos. Así «Lo que te queda» y las cajitas de la quincena cuadran.
+- **La quincena de hoy (B9)** usa la misma regla: `Gh = máx(0, Sgh − eh) + Oh` siempre que haya tarjeta y quincena, con grupos o sin ellos. **Ojo (Revisión xhigh, 1 nov 00:04Z, C1):** con esta regla las dos cajitas de la quincena **no siempre suman «Lo que te queda»**. La quincena cuenta desde el 1 o el 16 y compara con la mitad de lo básico (`eh`, N7); «Lo que te queda» cuenta desde el día de pago (`L`, B4) y compara con todo lo básico. No cuadran cuando hay gastos entre `L` y el 1 o el 16, o cuando una mitad se pasa de `eh` sin que el período se pase de `M` (13 de 72 casos en la sonda de Revisión). Ya pasaba en la v7.80 con el PRO; con 6ad llega a todos. **Pregunta a Wilmer (tarjeta, 1 nov):** dejarlo así (avisa temprano si una mitad se pasa) o que la cajita de hoy reste el mismo `G` que «Lo que te queda» (`qh − G`; suman siempre igual, cambian N7 y B9, y se pierde el aviso de la mitad).
 - **Invariante:** con los 5 grupos válidos, `Σ a_i = ess` (B0) y `G` usa el `Sg` total (un grupo pasado no cuenta aparte). Por eso prender o apagar el PRO no cambia «Lo que te queda» ni la quincena; solo cambia si la tarjeta se ve por grupos.
 - **El período** es el de B4: cuenta un gasto si `L ≤ d ≤ hoy`.
 - **Lo que devuelve `bgState()`** (para la prueba): `on` = el PRO prendido; `ok` = el PRO prendido y grupos válidos (B0), igual que hoy; `card` (nuevo) = `inc > 0` y `ess > 0`; `M` = `Σ a_i` con `ok`, si no `ess`; `Sg`, `O` y `X = M − Sg` siempre; `G = máx(0, Sg − M) + O` con `card`, si no 0.
@@ -4209,15 +4209,18 @@ El resto (la tarjeta, «Pegar lo del banco», «Anotar a mano», la hoja de un g
 - Apagar el PRO no borra los grupos ni los gastos: la tarjeta pasa a un solo número y vuelve a las cajitas al prenderlo.
 - Cargar un ejemplo deja los nombres y colores de los grupos con montos en 0 (B1c), con el PRO prendido o apagado (hoy, sin el PRO, los borra).
 - Los gastos siguen en `S.pro.g` y siguen fuera del respaldo cifrado y del CSV (6q.1).
+- **Para quien construya (Revisión N1):** hay 10 puertas que cambian juntas (tabla N1 del informe `revision/v787-pro-gratis-invariante-revision-2026-11-01.md`): `bgState`, `proQuin` (dos), «Tu mes», `proQA`, la hoja del salario, `pfQDirty` y `pfQSave`, la tarjeta, los consejos y `pfDoors`. Sin `S.pro` (quien nunca abrió el PRO), `proQuin`, `pfQDirty` y `pfQSave` no pueden leer `P.q`: usan `proS()` o una guarda; si no, Tu plata y Hoy se caen. La prueba incluye un estado sin `S.pro`.
 
 ### 6ad.7 · Qué cambia para quien ya usa la app (beta-prueba)
 - **PRO prendido con grupos** (Wilmer): la cuenta no cambia. Cambian el texto y el precio de la hoja del PRO.
 - **PRO prendido sin grupos:** la tarjeta ya no sale vacía, aparece «Lo que anotaste ›», y lo que pegaste en «Otros» o lo que te pasaste empieza a restar: ese día «Lo que te queda» y la quincena pueden bajar.
+- **PRO apagado con la quincena prendida de antes:** `pfToggle` solo apaga `on`, así que `S.pro.q.on` sigue en `true` y las cajitas de la quincena vuelven a salir el día de la actualización (Revisión, N2).
 - **PRO apagado:** aparecen la tarjeta, «Lo que anotaste ›», «Pegar lo del banco» y «Anotar a mano»; la fila del PRO dice «Presupuesto por grupo»; la frase del ✓ sale debajo del total de «Tu mes»; con gastos en «Otros» o pasados, sale la fila `−{G}` en «Tu mes». Si alguien anotó gastos con el PRO y después lo apagó, vuelven a contar en el período.
 
 ### 6ad.8 · Cómo se prueba (la prueba la escribe otro agente desde este texto, sin ver el código)
 - Con el PRO apagado: anotar a mano y pegar bajan la tarjeta; con «Otros» o pasándose, bajan «Lo que te queda», «Por día», Hoy, «Tu mes» y la quincena, con los números de 6ad.2. «Lo que anotaste ›» lleva a cada gasto y se puede quitar.
-- El invariante de 6ad.2, con entradas al azar: con los mismos gastos, «Lo que te queda» y la quincena son iguales con el PRO prendido (con grupos válidos) y apagado.
+- El invariante de 6ad.2, con entradas al azar: con los mismos gastos, «Lo que te queda» y la quincena son iguales con el PRO prendido (con grupos válidos) y apagado. Se compara **antes** de tocar «Guardar» en «Cuánto va a cada grupo» (guardar cambia lo básico, B8; Revisión N3).
+- La prueba **no** exige que las dos cajitas de la quincena sumen «Lo que te queda» mientras Wilmer no elija la regla de C1: con la regla de hoy, no suman cuando hay gastos entre el día de pago y el 1 o el 16, o cuando una mitad se pasa de la mitad de lo básico (6ad.2).
 - `bgState()` devuelve lo de 6ad.2 en los cuatro casos (PRO sí o no, grupos sí o no) y con `inc = 0` o `ess = 0`.
 - PRO prendido sin grupos: la tarjeta de 6ad.2 con «Repartí…».
 - La puerta de «Lo básico» sin el PRO sigue abriendo la hoja corta con «Cambiar».
