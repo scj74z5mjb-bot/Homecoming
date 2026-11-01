@@ -6,6 +6,8 @@
       En B0 (y con el PRO apagado) G es el de 6ad.2, ya no 0 (B1d).
     · 6ad.1 y 6ad.4 (1 A): la quincena es gratis; con el PRO apagado las cajitas salen igual.
     · 6ad.3: en la hoja, la fila de lo gastado muestra G y solo si G > 0.
+    · 6ad.2 «La frase de la quincena desde el 16» (Wilmer, 1 nov): desde el 16 «Pasá» sale de q1 y q2' = q2 − G y «Esta quincena no alcanza…» no sale nunca;
+      del 1 al 15 igual. Donde abajo se dice «tanto que no hay de dónde pasar» o «Esta quincena no alcanza» hoy 16 en adelante, ya no vale (el modelo es el de _v780.quincena).
   Lo de abajo es lo de la v7.80; donde dice Gh, léase G.
 
   B9: Gh = máx(0, Sgh − eh) + Oh, con todo lo anotado desde el 1 o el 16 (Sgh = lo de los cinco grupos, Oh = lo de «Otros»); en B0 y B1b Gh = 0 (B1d).
@@ -173,6 +175,27 @@ async def caso(nueva):
     await aplicar_estado(pg, qest(gastos=gs(('otros', 30000, '2026-11-16'))), dia(2026, 11, 16))
     rd = await leer(pg, D, 'es')
     R['ok_B9_a_mano_otros_30000_segunda_menos_130000'] = rd['quin'] is not None and a_num(rd['quin']['q2']) == -130000 and a_num(rd['quin']['q1']) == 500000
+    # 6ad.2 «La frase de la quincena desde el 16» (Wilmer, 1 nov): desde el 16 «Pasá» sale de q1 y q2' = q2 − G (N9) y «Esta quincena no alcanza…» no sale nunca.
+    # A mano: (a) Otros ₡30,000 el 16: q2' = −130,000, q1 = 500,000 → «Pasá ₡130,000» (antes ₡100,000, la del plan)
+    await aplicar_estado(pg, qest(gastos=gs(('otros', 30000, '2026-11-16'))), dia(2026, 11, 16))
+    rd = await leer(pg, D, 'es')
+    R['ok_16_frase_pasa_130000'] = rd['quin'] is not None and rd['quin']['fraseTexto'] == tx(D, 'es', 'pp_move', amount='₡130,000')
+    # (b) a ₡300,000: q1 = 100,000, q2 = 300,000; Otros ₡350,000 el 17, hoy 20: q2' = −50,000 y q1 ≥ 50,000 → «Pasá ₡50,000» (antes «Esta quincena no alcanza por ₡50,000»)
+    await aplicar_estado(pg, qest(a=300000, gastos=gs(('otros', 350000, '2026-11-17'))), dia(2026, 11, 20))
+    rd = await leer(pg, D, 'es')
+    R['ok_20_pasa_50000_y_no_alcanza_no_sale'] = (rd['quin'] is not None and (a_num(rd['quin']['q1']), a_num(rd['quin']['q2'])) == (100000, -50000)
+                                                  and rd['quin']['fraseTexto'] == tx(D, 'es', 'pp_move', amount='₡50,000')
+                                                  and 'no alcanza' not in (rd['quin']['fraseTexto'] or ''))
+    # (c) a ₡100,000: q1 = −100,000, q2 = 500,000; Otros ₡600,000 el 17, hoy 20: q2' = −100,000 y q1 = −100,000: ninguna cubre a la otra → sin frase
+    # (antes «Pasá ₡100,000» de la del plan, que ya no cubre)
+    await aplicar_estado(pg, qest(a=100000, gastos=gs(('otros', 600000, '2026-11-17'))), dia(2026, 11, 20))
+    rd = await leer(pg, D, 'es')
+    R['ok_20_ninguna_cubre_sin_frase'] = (rd['quin'] is not None and (a_num(rd['quin']['q1']), a_num(rd['quin']['q2'])) == (-100000, -100000)
+                                          and not rd['quin']['fraseTexto'])
+    # (d) del 1 al 15 igual: n2 el 10 con Gustitos ₡1,000,000: G = 600,000, q1' = −100,000 y q2 = −100,000: ninguna cubre a la otra y hoy está en negativo → «Esta quincena no alcanza…»
+    await aplicar_estado(pg, qest(gastos=gs(('gustos', 1000000, '2026-11-02'))), dia(2026, 11, 10))
+    rd = await leer(pg, D, 'es')
+    R['ok_10_no_alcanza_sigue'] = rd['quin'] is not None and 'no alcanza' in (rd['quin']['fraseTexto'] or '')
 
     # ---------------- sin_cajitas
     for nombre, kw in (('apagada', dict(a=700000)), ('a_igual_inc', dict(a=1000000)), ('a_mayor_inc', dict(a=1500000)), ('a_cero', dict(a=0))):
