@@ -4297,6 +4297,61 @@ Los nombres de los grupos en `pp_ex_n` son los mismos de `g_casa`, `pf_g_com`, `
 - Tiene que fallar con la v7.87 (la hoja no trae el ejemplo).
 - Sin errores de consola. Las pruebas viejas que miran la hoja del PRO (`v770`, `v780`, `v787/gratis.py` g09 y g10) se corren; si alguna cambia a propósito, se lista aquí.
 
+## 6ac, v7.89 (1 nov) · Cada grupo del PRO puede llevar un emoji, con un selector que se desliza
+**Pedido de Wilmer** (31 oct 20:36:31Z: «en vez de solo colores, la gente pueda poner un emoji y escoger el color de su barrita»; 20:38:39Z «Sip»: son los 5 grupos del PRO). **Decisiones:** 1 nov 21:34Z, chat del project: mezcla de C2·1 y C2·2 («de arriba salen todos los mismos emojis dentro del color… si alguien no ha escogido, hay que poner un signo de pregunta dentro del circulito… que se pueda scrollear y que los emojis inclusive pasen de lado a lado el colorcito y que uno lo detenga»); 22:06:11Z «Justo así» a la maqueta https://claude.ai/artifact/SEjurypeTCSeCvGbWLLu35 (fuente `/mnt/project-files/app/emoji-grupos/selector/`); 22:29:52Z «Sip con la recomendación» a la tarjeta de cómo empiezan los grupos: **sin emoji, con «?»** (lectura del hilo App; Wilmer la puede corregir). Borrador viejo con otras opciones: `/mnt/project-files/app/emoji-grupos/propuesta.md` (queda reemplazado por esta sección).
+
+- **Qué es:** cada uno de los 5 grupos (Casa, Comida, Pasajes o gasolina, Familia y salud, Gustitos) puede llevar un emoji. El color sigue igual y sigue pintando la barrita. Nada de la cuenta cambia.
+- **Cómo empieza:** ningún grupo trae emoji. Quien ya usa el PRO no ve nada nuevo fuera de las hojas de «Cuánto va a cada grupo» hasta que escoja uno.
+- **Dónde se ve el emoji, si el grupo tiene uno:** en lugar del puntito de color en la cajita del grupo en Tu plata (`bgCaj`), en el título de la hoja del grupo (`shBgGroup`) y en la muestra de la hoja de color (`#bgCSample`). Sin emoji, ahí sigue el puntito de color, como hoy. El ejemplo de la hoja del PRO (6ag, `proEx`) no cambia: lleva los puntitos de fábrica.
+- **«Cuánto va a cada grupo» (`shBgSplit`):** el círculo de color de cada grupo (`.bg-cbtn`) muestra su emoji adentro, o «?» si no tiene. Sigue abriendo la hoja de color.
+- **La hoja de color (`shBgColor`), de arriba abajo:**
+  1. Título «Color y emoji de {grupo}» y la frase «El emoji va junto al nombre. El color, en la barrita.»
+  2. Los 5 círculos de color, como hoy (nombre del color y «en {grupo}» debajo). Dentro de cada círculo va el emoji del grupo que usa ese color, o «?» si ese grupo no tiene. El círculo del grupo que se está editando muestra lo que se está escogiendo en ese momento. Un color que nadie usa queda sin nada adentro. Si dos grupos usan el mismo color, el círculo muestra el del grupo que se edita si es el suyo; si no, el del primero en el orden de D1 (decisión de quien construye).
+  3. Una fila chica: a la izquierda «Emoji · deslizá»; a la derecha el botón de texto «Otro emoji».
+  4. **El selector:** una fila de emojis que se desliza de lado, de borde a borde de la hoja. En el centro hay un círculo fijo del color del grupo (el que está escogido arriba), detrás de los emojis. Los emojis pasan por encima del círculo. Al soltar, la fila se detiene con un emoji justo dentro del círculo (imán, `scroll-snap`); ese es el escogido. Mientras se desliza, el emoji que está en el centro se ve un poco más grande y el círculo de arriba y la muestra cambian en vivo. Tocar un emoji lo lleva al centro y lo escoge. Los bordes de la fila se desvanecen.
+  5. El primer lugar de la fila es «?» = sin emoji. Después, en este orden: 🏠 🍚 🛒 🚌 ⛽ ❤️ 💊 👶 🎓 🐶 🍦 🎉 ☕ 📱 💡 🚗 👕 🎁 ✈️ ⚽ (los de la maqueta; sin símbolos religiosos, políticos ni banderas). Al abrir la hoja, la fila empieza con el emoji del grupo en el centro, o con «?».
+  6. «Otro emoji» abre, entre la fila chica y el selector, un campo para un emoji con la frase «Abrí el teclado de emojis del teléfono y escogé uno.». Lo que se escribe se queda solo si es un emoji (un solo grafema con dibujo de emoji). Letras, números, dos emojis, `<` o `>` no se aceptan: el campo se sacude como los otros campos de la app y el emoji no cambia. Un emoji de afuera de la lista no tiene lugar en la fila: la fila queda sin ninguno en el centro hasta que se deslice o se toque otro.
+  7. La muestra (`#bgCSample`) y «Listo», como hoy. El emoji se guarda igual que el color: con «Listo» queda en el borrador de «Cuánto va a cada grupo», y con «Guardar» de esa hoja queda guardado. Si se sale sin guardar, no queda.
+- **El «?»:** es el signo de pregunta escrito (texto, no el emoji ❔ ni ❓), en blanco y en negrita sobre el color. En la fila, el «?» que no está en el centro va en el color gris de la app (`--muted`).
+- **Se guarda** en `S.pro.grp[i].e`: un texto con un emoji, o vacío. `bgGrp`, `bgGrpClean`, `bgSave`, `bgSplitSave`, el borrador `bgDraft` y el archivo de respaldo lo llevan. Un archivo con un `e` que no es un solo emoji (letras, HTML, dos emojis, otro tipo) deja el grupo sin emoji, sin rechazar el archivo. «Datos de ejemplo» arma los grupos sin emoji. «Borrar todo» los borra con todo lo demás. `S.pro` no viaja por el respaldo cifrado (no está en `SH_KEYS`), así que el emoji tampoco.
+- **Regla 6:** el emoji se pinta con `esc()` o con `textContent`, aunque ya se haya revisado.
+- **Lector de pantalla:** cada emoji de la fila es un botón con su emoji como nombre; el «?» se llama «Sin emoji»; el escogido lleva `aria-pressed="true"`. Con el teclado, Tab entra a la fila y las flechas izquierda y derecha mueven el escogido.
+- **Reducir movimiento:** sin deslizamiento suave al tocar un emoji (salta directo) y sin el cambio de tamaño del centro.
+- **No vibra:** en la app web el iPhone no vibra al pasar cada emoji (Safari no lo permite). En la app nativa se podría.
+- **No cambia:** los colores, la barrita, la matemática, los nombres de los grupos, los montos, el resto de la app.
+
+### 6ac.1 · Textos nuevos o que cambian (regla 7; Wilmer los aprueba con las fotos de lo construido)
+| Clave | Hoy | ES | EN |
+|---|---|---|---|
+| `bg_color_t` | Color de {group} | Color y emoji de {group} | {group} color and emoji |
+| `bg_color_b` | Se ve en su cajita y en su barrita. | El emoji va junto al nombre. El color, en la barrita. | The emoji goes next to the name. The color, on the bar. |
+| `bg_split_b` | Al mes. Tocá el color para cambiarlo. | Al mes. Tocá el círculo para cambiarlo. | Per month. Tap the circle to change it. |
+| `bg_edit` | Cambiar montos y colores | Cambiar montos, colores y emojis | Change amounts, colors and emojis |
+| `bg_emo_l` (nueva) | — | Emoji · deslizá | Emoji · swipe |
+| `bg_emo_otro` (nueva) | — | Otro emoji | Other emoji |
+| `bg_emo_f` (nueva) | — | Abrí el teclado de emojis del teléfono y escogé uno. | Open your phone's emoji keyboard and pick one. |
+| `bg_emo_no` (nueva, solo para el lector de pantalla) | — | Sin emoji | No emoji |
+
+### 6ac.2 · Decisiones de quien construye (Wilmer las puede cambiar)
+- El «?» va en «Cuánto va a cada grupo» y en la hoja de color (los «circulitos» que se tocan para escoger). En Tu plata y en la hoja del grupo, sin emoji queda el puntito, para que la app de quien no escoge se vea como hoy.
+- Dos grupos pueden tener el mismo emoji. La app no lo impide ni lo avisa.
+- El ejemplo de la hoja del PRO sigue con puntitos.
+
+### 6ac.3 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
+- Sin emoji: Tu plata y la hoja del grupo se ven como en la v7.88 (puntito); «Cuánto va a cada grupo» y la hoja de color muestran «?» en los 5 círculos.
+- Deslizar la fila hasta 🍦 con Gustitos: el círculo violeta de arriba y la muestra cambian a 🍦 antes de soltar «Listo»; los otros cuatro siguen con «?». Tocar 🏠 lo lleva al centro y lo escoge. Deslizar hasta «?» lo quita.
+- «Listo» y después «Guardar»: el emoji queda en los 3 lugares y en el círculo; sobrevive a recargar. Salir sin «Guardar» no lo guarda.
+- «Otro emoji»: acepta 🦜; rechaza «a», «12», «🦜🦜», `<b>` y vacío, sin cambiar el emoji.
+- Un archivo de respaldo con `e` = `<img>`, «ab», «🦜🦜», un número o un objeto se restaura con el grupo sin emoji y sin HTML en pantalla; con `e` = 🦜 se restaura con 🦜. La v7.88 abre un archivo con `e` sin errores.
+- «Datos de ejemplo» y «Borrar todo» dejan los grupos sin emoji.
+- Lector de pantalla: nombres de los botones, «Sin emoji», `aria-pressed`; flechas del teclado.
+- Paridad de idioma; a 320, 390 y 440 px, de día y de noche: la fila no hace que la página se deslice de lado, nada se sale ni se corta; con la letra angosta también.
+- Tiene que fallar con la v7.88.
+- Sin errores de consola. Las pruebas viejas que miran estas hojas (`v780`, `v770`, `v787/gratis.py`, `botonestest`, `margenestest`) se corren; si alguna cambia a propósito, se lista aquí.
+
+### 6ac.4 · Lo que no está comprobado
+- **No comprobado en iPhone:** el deslizamiento con imán, el dibujo de los emojis de Apple, VoiceOver y que el teclado de emojis se abra fácil desde «Otro emoji».
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
