@@ -1,5 +1,13 @@
 """c10-quincena · 6u.2 B9 (con 6q.3 N6 a N10): la quincena de hoy con las cajitas por grupo.
 
+  6ad (v7.87, «anotar gratis»), puesta al día a propósito:
+    · 6ad.2 (DECIDIDO, Wilmer 1 nov 00:17:46Z): la cajita de hoy resta el mismo G que «Lo que te queda» (qh' = qh − G, G del período de B4 con
+      L ≤ d ≤ hoy), no Gh desde el 1 o el 16; reemplaza la resta de Gh de B9 y la regla de N7. Así q1' + q2' = free − G siempre (se comprueba).
+      En B0 (y con el PRO apagado) G es el de 6ad.2, ya no 0 (B1d).
+    · 6ad.1 y 6ad.4 (1 A): la quincena es gratis; con el PRO apagado las cajitas salen igual.
+    · 6ad.3: en la hoja, la fila de lo gastado muestra G y solo si G > 0.
+  Lo de abajo es lo de la v7.80; donde dice Gh, léase G.
+
   B9: Gh = máx(0, Sgh − eh) + Oh, con todo lo anotado desde el 1 o el 16 (Sgh = lo de los cinco grupos, Oh = lo de «Otros»); en B0 y B1b Gh = 0 (B1d).
   Las cajitas «Primera» y «Segunda» salen de q1 y q2 del plan (N6) y NO restan dos veces: la de hoy dice qh − Gh y la otra su q del plan; q1 + q2 = free.
   Aquí no hay deudas ni pagos del mes: dA = dB = 0 (N6 con deudas lo cubre la v7.70). Se prueba con el modelo de _v780.quincena().
@@ -46,6 +54,10 @@ def cmp_quin(dif, est, hoy, mp, m, rd, D, lang, e):
     dif.verifica('cajitas', a_num(q['q1']) == Q['q1p'], lambda: f"{e}Primera dice {q['q1']} y el modelo {sg(Q['q1p'], cur)} (h={Q['h']}, Gh={Q['Gh']}, q1={Q['q1']})")
     dif.verifica('cajitas', a_num(q['q2']) == Q['q2p'], lambda: f"{e}Segunda dice {q['q2']} y el modelo {sg(Q['q2p'], cur)} (h={Q['h']}, Gh={Q['Gh']}, q2={Q['q2']})")
     dif.verifica('invariante', Q['q1'] + Q['q2'] == mp['inc'] - mp['ess'] - mp['debt'] - mp['fund'] - mp['yr'], lambda: f"{e}q1 + q2 del plan no suma lo que te queda")
+    # 6ad.2 (decidido 1 nov 00:17:46Z) y 6ad.8: «las dos cajitas suman siempre «Lo que te queda» (±₡0,50)»: q1' + q2' = free − G, en pantalla
+    v1, v2 = a_num(q['q1']), a_num(q['q2'])
+    dif.verifica('invariante', v1 is not None and v2 is not None and abs(v1 + v2 - m['queda']) <= 0.5,
+                 lambda: f"{e}las cajitas suman {v1} + {v2} y «Lo que te queda» es {m['queda']} (6ad.2)")
     # la frase: una sola, «Pasá…» o «no alcanza» (N9, N10)
     f = q['fraseTexto']
     if Q['move'] is not None:
@@ -87,8 +99,9 @@ async def revisar_q(pg, est, reloj, D, abrir_hoja=False, e=''):
                 dif.verifica('hoja', nums and nums[0] == (Q['a1'] if k == 1 else Q['a2']), lambda: f'{e}la hoja, caja {k}: Entra {nums[:1]} y el plan {Q["a1"] if k == 1 else Q["a2"]}')
                 dif.verifica('hoja', sum(nums[:-1]) == nums[-1], lambda: f'{e}la hoja, caja {k}: Entra − Sale − Lo gastado no da Queda: {tk}')
                 if k == Q['h']:
+                    # 6ad.3: «en la cajita de la mitad de hoy, la fila de lo gastado muestra G … y solo si G > 0»
                     esperado_gasto = -Q['Gh']
-                    dif.verifica('hoja', (esperado_gasto in nums) if Q['Gh'] > 0 else True, lambda: f'{e}la hoja, caja {k}: «Lo gastado» −{Q["Gh"]} no está: {tk}')
+                    dif.verifica('hoja', (esperado_gasto in nums) if Q['Gh'] > 0 else len(nums) == 3, lambda: f'{e}la hoja, caja {k}: «Lo gastado» −{Q["Gh"]} {"no está" if Q["Gh"] > 0 else "sale con G = 0"}: {tk} (6ad.3)')
                 else:
                     dif.verifica('hoja', len(nums) == 3, lambda: f'{e}la hoja, caja {k} (la otra) no debería tener «Lo gastado»: {tk}')
             fr = tx(D, lang, 'pp_move', amount=sg(Q['move'], cur)) if Q['move'] is not None else (tx(D, lang, 'pf_q_short', amount=sg(Q['short'], cur)) if Q['short'] is not None else None)
@@ -123,14 +136,15 @@ async def caso(nueva):
         'N2_el_10_gustos_520': (qest(gastos=gs(('gustos', 520000, '2026-11-02'))), dia(2026, 11, 10)),
         'no_alcanza_la_otra_tampoco': (qest(a=450000, gastos=gs(('gustos', 1000000, '2026-11-02'))), dia(2026, 11, 10)),
         'el_16_con_otros': (qest(a=500000, gastos=gs(('otros', 30000, '2026-11-16'), ('casa', 5000, '2026-11-16'))), dia(2026, 11, 16)),
-        'el_20_lo_del_1_al_15_no_cuenta': (qest(a=500000, gastos=gs(('gustos', 900000, '2026-11-05'), ('otros', 80000, '2026-11-14'), ('comida', 20000, '2026-11-18'))), dia(2026, 11, 20)),
-        'cuenta_desde_el_16_aunque_sea_antes_del_pago': (qest(a=500000, payday=24, gastos=gs(('gustos', 300000, '2026-11-18'), ('otros', 40000, '2026-11-17'))), dia(2026, 11, 28)),
+        # 6ad.2: lo que antes no contaba (del 1 al 15, antes del 16, del día 15 el 16, del 31 el 1) cuenta si está en el período de B4 (L ≤ d ≤ hoy)
+        'el_20_cuenta_desde_el_dia_de_pago_6ad': (qest(a=500000, gastos=gs(('gustos', 900000, '2026-11-05'), ('otros', 80000, '2026-11-14'), ('comida', 20000, '2026-11-18'))), dia(2026, 11, 20)),
+        'el_28_con_pago_24_cuenta_desde_el_24_6ad': (qest(a=500000, payday=24, gastos=gs(('gustos', 300000, '2026-11-18'), ('otros', 40000, '2026-11-17'))), dia(2026, 11, 28)),
         'dia_15': (qest(a=500000, gastos=gs(('casa', 400000, '2026-11-01'), ('otros', 10000, '2026-11-15'))), dia(2026, 11, 15)),
-        'dia_16_empieza_limpio': (qest(a=500000, gastos=gs(('casa', 400000, '2026-11-15'), ('otros', 10000, '2026-11-15'))), dia(2026, 11, 16)),
-        'dia_1_empieza_limpio': (qest(a=500000, gastos=gs(('casa', 400000, '2026-10-31'))), dia(2026, 11, 1)),
+        'dia_16_no_empieza_limpio_6ad': (qest(a=500000, gastos=gs(('casa', 400000, '2026-11-15'), ('otros', 10000, '2026-11-15'))), dia(2026, 11, 16)),
+        'dia_1_cuenta_desde_el_pago_6ad': (qest(a=500000, gastos=gs(('casa', 400000, '2026-10-31'))), dia(2026, 11, 1)),
         'fin_de_mes': (qest(a=500000, gastos=gs(('comida', 123456, '2026-11-17'), ('otros', 1000, '2026-11-30'))), dia(2026, 11, 30)),
         'febrero_28': (qest(a=500000, payday=30, gastos=gs(('comida', 300000, '2027-02-17'))), dia(2027, 2, 28)),
-        'B0_no_resta': (qest(a=500000, grp=None, ess=400000, gastos=gs(('gustos', 900000, '2026-11-02'), ('otros', 50000, '2026-11-03'))), dia(2026, 11, 10)),
+        'B0_resta_G_de_6ad': (qest(a=500000, grp=None, ess=400000, gastos=gs(('gustos', 900000, '2026-11-02'), ('otros', 50000, '2026-11-03'))), dia(2026, 11, 10)),
         'B0_Sigma_distinta': (qest(a=500000, grp={'casa': 100000, 'comida': 100000, 'pasajes': 0, 'familia': 0, 'gustos': 0}, ess=400000, gastos=gs(('gustos', 900000, '2026-11-02'))), dia(2026, 11, 10)),
         'gasto_del_anio_en_el_plan': (qest(a=500000, yearly=[{'id': 'y1', 'name': 'Marchamo', 'amount': 240000, 'month': 12}], gastos=gs(('casa', 250000, '2026-11-04'))), dia(2026, 11, 12)),
         'dolares': (qest(inc=3000, a=1200, grp={'casa': 500, 'comida': 300, 'pasajes': 100, 'familia': 100, 'gustos': 100}, fund=300, cur='$', gastos=gs(('gustos', 200, '2026-11-02'), ('otros', 40, '2026-11-03'))), dia(2026, 11, 10)),
@@ -150,11 +164,12 @@ async def caso(nueva):
     rd = await leer(pg, D, 'es')
     R['ok_N2_cajitas_500000_y_menos_100000'] = rd['quin'] is not None and (a_num(rd['quin']['q1']), a_num(rd['quin']['q2'])) == (500000, -100000)
     R['ok_N2_frase_pasa_100000'] = rd['quin'] is not None and rd['quin']['fraseTexto'] == tx(D, 'es', 'pp_move', amount='₡100,000')
-    # B9 a mano, sin el modelo: Gustitos ₡450,000 el 10 → Gh = 450,000 − 200,000 = 250,000 → Primera 500,000 − 250,000 = ₡250,000
+    # 6ad.2 a mano, sin el modelo (antes B9: Gh = 450,000 − 200,000 = 250,000 → Primera ₡250,000): Gustitos ₡450,000 el 2 con hoy el 10 y pago el 30
+    # → G = máx(0, 450,000 − 400,000) + 0 = 50,000 → Primera 500,000 − 50,000 = ₡450,000; la otra no cambia; suman 350,000 = free − G
     await aplicar_estado(pg, qest(gastos=gs(('gustos', 450000, '2026-11-02'))), dia(2026, 11, 10))
     rd = await leer(pg, D, 'es')
-    R['ok_B9_a_mano_gustos_450000_primera_250000'] = rd['quin'] is not None and a_num(rd['quin']['q1']) == 250000 and a_num(rd['quin']['q2']) == -100000
-    # y «Otros» entero: ₡30,000 en Otros el 16 → Gh = 30,000 → Segunda −100,000 − 30,000
+    R['ok_6ad_a_mano_gustos_450000_primera_450000'] = rd['quin'] is not None and a_num(rd['quin']['q1']) == 450000 and a_num(rd['quin']['q2']) == -100000
+    # y «Otros» entero: ₡30,000 en Otros el 16 → Gh = 30,000 → Segunda −100,000 − 30,000 (con 6ad.2 G = O = 30,000: igual)
     await aplicar_estado(pg, qest(gastos=gs(('otros', 30000, '2026-11-16'))), dia(2026, 11, 16))
     rd = await leer(pg, D, 'es')
     R['ok_B9_a_mano_otros_30000_segunda_menos_130000'] = rd['quin'] is not None and a_num(rd['quin']['q2']) == -130000 and a_num(rd['quin']['q1']) == 500000
@@ -167,10 +182,14 @@ async def caso(nueva):
         await aplicar_estado(pg, e_, dia(2026, 11, 10))
         rd = await leer(pg, D, 'es')
         R[f'ok_sin_cajitas_{nombre}'] = rd['quin'] is None
-    e_ = qest(); e_['pro']['on'] = False
-    await aplicar_estado(pg, e_, dia(2026, 11, 10))
+    # 6ad.1 y 6ad.4 (1 A, «Gratis»): la quincena ya no depende del PRO; con el PRO apagado las cajitas salen y dicen lo del modelo
+    # (antes: ok_sin_cajitas_PRO_apagado). Gustitos ₡450,000 el 2: G = ₡50,000 también sin el PRO (6ad.2) → Primera ₡450,000
+    e_ = qest(gastos=gs(('gustos', 450000, '2026-11-02'))); e_['pro']['on'] = False
+    dif, Q = await revisar_q(pg, e_, dia(2026, 11, 10), D, abrir_hoja=True, e='[PRO apagado] ')
+    resumen_dif(R, 'PRO_apagado_6ad', dif)
     rd = await leer(pg, D, 'es')
-    R['ok_sin_cajitas_PRO_apagado'] = rd['quin'] is None
+    R['ok_PRO_apagado_con_cajitas_6ad'] = (rd['quin'] is not None and Q is not None and not dif.d
+                                           and (a_num(rd['quin']['q1']), a_num(rd['quin']['q2'])) == (450000, -100000))
 
     # ---------------- azar
     rng = random.Random(781)
