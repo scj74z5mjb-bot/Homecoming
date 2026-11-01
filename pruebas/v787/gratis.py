@@ -28,6 +28,10 @@ Qué mide (6ad.8), en 10 casos:
   g10-galeria     440 × 956, de día y de noche: PRO prendido y apagado, con y sin grupos, «No alcanza», «Te pasaste», quincena, sin datos, y las hojas
                   (lo que anotaste, un gasto, el PRO, la quincena). Capturas en /tmp/claude-0/v787s/galeria/ (V787_GALERIA=carpeta para cambiarla; nunca en
                   el repo). Nada se sale de la pantalla (ni a los lados ni cortado) y cada estado se compara con el modelo.
+  g11-frase-del-16 6ad.2 «La frase de la quincena desde el 16» (Wilmer, tarjeta 1 nov 10:11:41Z, «A: usar la cajita»): del 16 al fin de mes «Pasá…» sale de las
+                  cajitas (q1 y q2' = q2 − G) y «Esta quincena no alcanza…» no sale; del 1 al 15 no cambia. 11 casos a mano (la foto, tele ₡100,000, sin G,
+                  q1 < 0, el que antes decía «no alcanza», el borde q1 = −q2', y dos del 1 al 15) con PRO apagado, sin grupos y con grupos, con la hoja de
+                  la quincena; 120 estados al azar con h = 2 y G > 0 y 60 con h = 1 y G > 0.
 
 Controles (para que no pase sin medir): cada caso exige cobertura (que el azar haya tocado cada rama); el modelo `modelo87` y `quincena87` están
 escritos desde 6ad.2 y 6u.2, NUNCA leídos de la pantalla; los números de los casos fijos están escritos a mano en la prueba (no salen del modelo);
@@ -320,7 +324,9 @@ async def g03(nueva):
     minimo = 3 if N_AZAR >= 100 else 0
     for k in ('card', 'sin_tarjeta', 'on', 'off', 'ok', 'sin_grupos_validos', 'sin_S.pro', 'G>0', 'O>0', 'X<0', 'queda<0', 'quincena', 'dolar', 'en', 'es', 'con_deudas',
               'PRO_sin_grupos', 'PRO_apagado_con_tarjeta', 'PRO_apagado_con_G', 'frase_pasa', 'frase_no_alcanza', 'quincena_con_PRO_apagado'):
-        ok(R, 'cobertura_' + k.replace('>', 'mayor').replace('<', 'menor').replace('=', 'igual'), cob.get(k, 0) >= minimo, f'solo {cob.get(k, 0)} estados con «{k}» (se piden {minimo})')
+        # 6ad.2 (frase desde el 16): «Esta quincena no alcanza…» solo sale del 1 al 15, así que con el azar son pocos; g11 trae los suyos
+        pide = min(minimo, 1) if k == 'frase_no_alcanza' else minimo
+        ok(R, 'cobertura_' + k.replace('>', 'mayor').replace('<', 'menor').replace('=', 'igual'), cob.get(k, 0) >= pide, f'solo {cob.get(k, 0)} estados con «{k}» (se piden {pide})')
     R['errores'] = errs
     await ctx.close()
     return R
@@ -903,8 +909,141 @@ async def g10(nueva):
     return R
 
 
+# ================================================================ g11
+# 6ad.2 «La frase de la quincena desde el 16» (Wilmer, tarjeta 1 nov 10:11:41Z, «A: usar la cajita»): del 16 al fin de mes, «Pasá {x} de la otra quincena» se
+# calcula con las cajitas, q1 y q2' (= q2 − G), con la regla de N9; «Esta quincena no alcanza…» no sale; del 1 al 15 no cambia.
+PLAN_A = dict(inc=1500000, a=1000000, ess=800000, fund=450000)    # q1 = 1,000,000 − 400,000 = 600,000; q2 = 500,000 − (400,000 + 450,000) = −350,000; free = 250,000
+PLAN_B = dict(inc=1000000, a=100000, ess=400000, fund=0)          # q1 = 100,000 − 200,000 = −100,000; q2 = 900,000 − 200,000 = 700,000; free = 600,000
+PLAN_C = dict(inc=1000000, a=220000, ess=400000, fund=0)          # q1 = 220,000 − 200,000 = 20,000; q2 = 780,000 − 200,000 = 580,000; free = 600,000
+T28, T16, T10 = '2026-10-28T10:00:00-06:00', '2026-10-16T10:00:00-06:00', '2026-10-10T10:00:00-06:00'
+# nombre, reloj, plan, gasto de «Otros» (día, monto), (Primera, Segunda, frase, «Lo que te queda»), todo escrito a mano
+#   frase: None, ('move', x) o ('short', x)
+G11_FIJOS = [
+    ('la foto: tele ₡300,000, sin frase y arriba «No alcanza por ₡50,000»', T28, PLAN_A, ('2026-10-27', 300000), (600000, -650000, None, -50000)),
+    ('tele ₡100,000: «Pasá ₡450,000» y las dos quedan en ₡150,000 y ₡0 si se hace', T28, PLAN_A, ('2026-10-27', 100000), (600000, -450000, ('move', 450000), 150000)),
+    ('tele ₡250,000: q1 alcanza justo (q1 = −q2\'), «Pasá ₡600,000» y las dos quedan en ₡0', T28, PLAN_A, ('2026-10-27', 250000), (600000, -600000, ('move', 600000), 0)),
+    ('sin G: «Pasá ₡350,000» (el plan)', T28, PLAN_A, None, (600000, -350000, ('move', 350000), 250000)),
+    ('el 16 mismo, como la foto', T16, PLAN_A, ('2026-10-03', 300000), (600000, -650000, None, -50000)),
+    ('q1 < 0 desde el 16, sin G: «Pasá ₡100,000»', T28, PLAN_B, None, (-100000, 700000, ('move', 100000), 600000)),
+    ('q1 < 0 desde el 16 con G = ₡50,000: q2\' alcanza, «Pasá ₡100,000»', T28, PLAN_B, ('2026-10-27', 50000), (-100000, 650000, ('move', 100000), 550000)),
+    ('q1 < 0 desde el 16 con G = ₡650,000: q2\' ya no alcanza (antes «Pasá ₡100,000»), sin frase', T28, PLAN_B, ('2026-10-27', 650000), (-100000, 50000, None, -50000)),
+    ('antes salía «Esta quincena no alcanza por ₡120,000» y ahora no sale nada', T28, PLAN_C, ('2026-10-27', 700000), (20000, -120000, None, -100000)),
+    ('del 1 al 15 sigue igual: «Esta quincena no alcanza por ₡100,000»', T10, PLAN_A, ('2026-10-05', 700000), (-100000, -350000, ('short', 100000), -450000)),
+    ('del 1 al 15 sigue igual: «Pasá ₡350,000» con q1\' y q2', T10, PLAN_A, ('2026-10-05', 100000), (500000, -350000, ('move', 350000), 150000)),
+]
+
+
+def est_g11(plan, otros, on, grp, reloj):
+    gastos = [gasto(1, otros[0], otros[1], 'otros', 'tele')] if otros else []
+    return plan_q(inc=plan['inc'], a=plan['a'], ess=plan['ess'], fund=plan['fund'], payday=24, gastos=gastos, grp=grp, on=on)
+
+
+async def g11(nueva):
+    R = {}
+    ctx, pg, errs = await nueva(W, H, est6ad())
+    D = await diccionario(pg)
+    T = lambda k, **v: tx6(D, 'es', k, **v)   # noqa: E731
+    # -- a mano
+    for nombre, reloj, plan, otros, (p1, p2, frase, queda) in G11_FIJOS:
+        mitad = plan['ess'] // 2
+        for modo, on, grp in (('PRO apagado', False, None), ('PRO sin grupos', True, None), ('PRO con grupos', True, {'casa': mitad, 'comida': plan['ess'] - mitad})):
+            etq = f'[{nombre} · {modo}] '
+            e = est_g11(plan, otros, on, grp, reloj)
+            dif, m, Q, rd, r2, hoy_rd, _ = await revisar87(pg, e, reloj, D, etiqueta=etq)
+            volcar(R, dif, 'g11')
+            q = rd['quin']
+            ok(R, 'fijo_hay_cajitas', q is not None, f'{etq}no hay cajitas')
+            if not q:
+                continue
+            ok(R, 'fijo_primera_a_mano', a_num(q['q1']) == p1, lambda: f"{etq}Primera {q['q1']} ≠ {sg(p1)}")
+            ok(R, 'fijo_segunda_a_mano', a_num(q['q2']) == p2, lambda: f"{etq}Segunda {q['q2']} ≠ {sg(p2)}")
+            qd = rd['queda']
+            vq = a_num(qd['big']) * (1 if qd['eb'] == T('mn_left_eb') else -1)
+            ok(R, 'fijo_lo_que_te_queda_a_mano', vq == queda, lambda: f'{etq}Lo que te queda {qd["eb"]} {qd["big"]} ≠ {queda}')
+            if queda < 0:
+                ok(R, 'fijo_arriba_dice_no_alcanza', qd['eb'] == T('mn_short') and qd['big'] == din(-queda), lambda: f'{etq}{qd}')
+            fr = frases_en(r2['frase'], D, 'es')
+            esp = {} if frase is None else {frase[0]: frase[1]}
+            ok(R, 'fijo_frase_a_mano', fr == esp, lambda: f"{etq}la frase dice {fr} ({r2['frase']!r}) y debe ser {esp}")
+            ok(R, 'fijo_sin_no_alcanza_desde_el_16', not (hoy_de(reloj).day >= 16 and 'short' in fr), lambda: f"{etq}desde el 16 sale «Esta quincena no alcanza»: {r2['frase']!r}")
+            # la hoja de la quincena dice lo mismo que debajo de las cajitas (N8, T20 A)
+            h_ = 1 if hoy_de(reloj).day <= 15 else 2
+            await pg.click('#pfQ1' if h_ == 1 else '#pfQ2'); await esperar(pg, 450)
+            hh = await U.hoja(pg)
+            frh = frases_en(hh.get('texto', ''), D, 'es')
+            ok(R, 'fijo_hoja_misma_frase', frh == esp, lambda: f"{etq}la hoja dice {frh} ({hh.get('texto')!r}) y debe ser {esp}")
+            await cerrar(pg)
+    # -- al azar: h = 2 (del 16 al fin de mes) con G > 0, con el PRO prendido y apagado, sin deudas (los valores exactos)
+    rng = random.Random(7879)
+    cob = {'n': 0, 'on': 0, 'off': 0, 'move': 0, 'sin_frase': 0, 'sin_frase_con_q2p_neg': 0, 'viejo_decia_no_alcanza': 0, 'viejo_decia_pasa_y_ahora_no': 0, 'pasa_nuevo_y_no_viejo': 0,
+           'q1_neg': 0}
+    meta = int(os.environ.get('V787_N11', '120'))
+    intentos = 0
+    while cob['n'] < meta and intentos < meta * 12:
+        intentos += 1
+        modo = ['ok', 'sin', 'off'][intentos % 3]
+        e, reloj, hoy = estado_azar87(rng, intentos, forzar={'tarjeta': True, 'q': True, 'pro': True, 'on': modo != 'off', 'grp': 'valida' if modo == 'ok' else 'ninguno',
+                                                              'deudas': False, 'gastos_n': rng.choice([3, 8, 15, 25])})
+        if hoy.day < 16:
+            continue
+        etq = f'[#{intentos} {hoy} pago {e["payday"]} {modo}] '
+        dif, m, Q, rd, r2, hoy_rd, _ = await revisar87(pg, e, reloj, D, etiqueta=etq)
+        if Q is None or m['G'] <= 0 or Q['h'] != 2 or not Q['exacta']:
+            continue
+        volcar(R, dif, 'g11_azar')
+        cob['n'] += 1
+        cob['on' if modo != 'off' else 'off'] += 1
+        fr = frases_en(r2['frase'], D, e['lang'])
+        ok(R, 'azar_nunca_no_alcanza_desde_el_16', 'short' not in fr, lambda: f'{etq}{r2["frase"]!r}')
+        ok(R, 'azar_la_frase_sale_de_q1_y_q2p', fr == ({'move': Q['move']} if Q['move'] is not None else {}), lambda: f'{etq}{fr} ≠ move {Q["move"]} (q1 {Q["q1"]}, q2p {Q["q2p"]})')
+        cob['move' if Q['move'] is not None else 'sin_frase'] += 1
+        cob['sin_frase_con_q2p_neg'] += Q['move'] is None and Q['q2p'] < 0
+        cob['viejo_decia_no_alcanza'] += Q['short_viejo'] is not None
+        cob['viejo_decia_pasa_y_ahora_no'] += Q['move_viejo'] is not None and Q['move'] is None
+        cob['pasa_nuevo_y_no_viejo'] += Q['move'] is not None and Q['move_viejo'] is None
+        cob['q1_neg'] += Q['q1'] < 0
+    # -- al azar, del 1 al 15 con G > 0: sigue igual (con q1' y q2, y «Esta quincena no alcanza…» como antes)
+    cob1 = {'n': 0, 'move': 0, 'short': 0, 'sin_frase': 0}
+    intentos1 = 0
+    while cob1['n'] < 60 and intentos1 < 60 * 15 and meta >= 100:
+        intentos1 += 1
+        modo = ['ok', 'sin', 'off'][intentos1 % 3]
+        e, reloj, hoy = estado_azar87(rng, 5000 + intentos1, forzar={'tarjeta': True, 'q': True, 'pro': True, 'on': modo != 'off', 'grp': 'valida' if modo == 'ok' else 'ninguno',
+                                                                      'deudas': False, 'gastos_n': rng.choice([3, 8, 15, 25])})
+        if hoy.day > 15:
+            continue
+        etq = f'[1-15 #{intentos1} {hoy} pago {e["payday"]} {modo}] '
+        dif, m, Q, rd, r2, hoy_rd, _ = await revisar87(pg, e, reloj, D, etiqueta=etq)
+        if Q is None or m['G'] <= 0 or Q['h'] != 1 or not Q['exacta']:
+            continue
+        volcar(R, dif, 'g11_azar_1a15')
+        cob1['n'] += 1
+        fr = frases_en(r2['frase'], D, e['lang'])
+        esp = {'move': Q['move']} if Q['move'] is not None else ({'short': Q['short']} if Q['short'] is not None else {})
+        ok(R, 'azar_1a15_sigue_igual', fr == esp and Q['move'] == Q['move_viejo'] and Q['short'] == Q['short_viejo'], lambda: f'{etq}{fr} ≠ {esp}')
+        cob1['move' if Q['move'] is not None else ('short' if Q['short'] is not None else 'sin_frase')] += 1
+    R['info_cobertura_1a15'] = cob1
+    if meta >= 100:
+        ok(R, 'cobertura_1a15_n', cob1['n'] >= 40, f'solo {cob1["n"]} estados del 1 al 15 con G > 0')
+        ok(R, 'cobertura_1a15_short', cob1['short'] >= 3, f'solo {cob1["short"]} con «Esta quincena no alcanza…»')
+        ok(R, 'cobertura_1a15_move', cob1['move'] >= 3, f'solo {cob1["move"]} con «Pasá…»')
+    R['info_cobertura'] = cob
+    R['info_intentos'] = intentos
+    if meta >= 100:
+        for k, v in cob.items():
+            if k in ('on', 'off', 'move', 'sin_frase', 'sin_frase_con_q2p_neg'):
+                ok(R, 'cobertura_' + k, v >= 10, f'solo {v} con {k}')
+            elif k == 'n':
+                ok(R, 'cobertura_n', v >= 100, f'solo {v} estados con h = 2 y G > 0 en {intentos} intentos')
+            else:
+                ok(R, 'cobertura_' + k, v >= 3, f'solo {v} con {k}')
+    R['errores'] = errs
+    await ctx.close()
+    return R
+
+
 CASOS = [('g01-bgstate', g01), ('g02-apagado', g02), ('g03-azar', g03), ('g04-invariante', g04), ('g05-quincena', g05), ('g06-sin-grupos', g06),
-         ('g07-puertas', g07), ('g08-casos-6ad7', g08), ('g09-textos', g09), ('g10-galeria', g10)]
+         ('g07-puertas', g07), ('g08-casos-6ad7', g08), ('g09-textos', g09), ('g10-galeria', g10), ('g11-frase-del-16', g11)]
 
 
 async def correr():

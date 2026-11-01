@@ -147,9 +147,18 @@ def quincena87(est, hoy, mp, m):
 
     def pl(u, v):
         return -u if (u < 0 and v >= -u) else (-v if (v < 0 and u >= -v) else None)
-    move = pl(q1p, q2) if (G > 0 and h == 1) else pl(q1, q2)
-    short = (-qhp) if (move is None and qh >= 0 and qhp < 0) else None
-    return dict(a1=a1, a2=a2, e1=e1, e2=e2, q1=q1, q2=q2, h=h, G=G, qh=qh, qhp=qhp, q1p=q1p, q2p=q2p, move=move, short=short,
+    if h == 1:
+        move = pl(q1p, q2) if G > 0 else pl(q1, q2)                      # del 1 al 15 no cambia (N9 y N10 de 6q.3)
+        short = (-qhp) if (move is None and qh >= 0 and qhp < 0) else None
+    else:
+        # 6ad.2 «La frase de la quincena desde el 16» (Wilmer, tarjeta 1 nov 10:11:41Z, «A: usar la cajita»): del 16 al fin de mes «Pasá…» sale de los
+        # números de las cajitas, q1 y q2' (= q2 − G), con la regla de N9; y «Esta quincena no alcanza…» (N10) no sale (arriba ya dice «No alcanza por»)
+        move = pl(q1, q2p)
+        short = None
+    # lo que decía la regla vieja (6bb544dd: desde el 16 con q1 y q2 del plan, más «no alcanza»), solo para medir la cobertura de la prueba
+    move_viejo = pl(q1p, q2) if (G > 0 and h == 1) else pl(q1, q2)
+    short_viejo = (-qhp) if (move_viejo is None and qh >= 0 and qhp < 0) else None
+    return dict(a1=a1, a2=a2, e1=e1, e2=e2, q1=q1, q2=q2, h=h, G=G, qh=qh, qhp=qhp, q1p=q1p, q2p=q2p, move=move, short=short, move_viejo=move_viejo, short_viejo=short_viejo,
                 suma=q1 + q2, exacta=exacta, queda=m['queda'])
 
 
