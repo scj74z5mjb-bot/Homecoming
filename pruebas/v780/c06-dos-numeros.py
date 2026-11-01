@@ -240,8 +240,9 @@ async def caso(nueva):
     R['ok_Q6_B0_lo_pegado_se_guarda'] = len(g6) == n0 + 1 and len(nuevo) == 1
     G1 = await pg.evaluate("()=>bgState()")
     # 6ad.2: antes G = 0 en B0 (B1d). Ahora, con lo básico ₡750,000: G0 = máx(0, ₡520,900 − ₡750,000) + ₡300,000 (la tele) = ₡300,000, y lo pegado
-    # (₡15,000) suma entero si quedó en «Otros» o nada si quedó en un grupo (₡535,900 sigue debajo de ₡750,000)
-    sube = 15000 if (nuevo and nuevo[0].get('k') == OTROS) else 0
+    # (₡15,000) suma entero porque un comercio nuevo pegado cae en «Otros» (6ad.1): si cae en un grupo, la prueba falla (antes aceptaba los dos)
+    sube = 15000
+    R['ok_Q6_B0_lo_pegado_va_a_otros'] = bool(nuevo) and nuevo[0].get('k') == OTROS
     R['info_Q6_B0_pegado_k'] = nuevo[0].get('k') if nuevo else None
     R['ok_Q6_B0_lo_pegado_resta_como_dice_6ad'] = G0['G'] == 300000 and G1['G'] == G0['G'] + sube
     dif, m, rd, est = await revisar_actual(pg, RELOJ, D, etiqueta='[B0 después de pegar] ')

@@ -216,7 +216,8 @@ async def g02(nueva):
        lambda: f"{rd['queda']} {hoy_rd} {rd['pordia']}")
     ok(R, 'B2_tarjeta_no_se_mueve_con_otros', card_de(rd)['big'] == '₡650,000', lambda: card_de(rd)['big'])
 
-    # -- pegar lo del banco
+    # -- pegar lo del banco: un comercio nuevo cae en «Otros» (6ad.1 «lo anotado en Otros») y «Otros» no mueve el número grande de la tarjeta (X = M − Sg)
+    big_antes = card_de(rd)['big']
     await U.tocar(pg, 'Pegar lo del banco', exacto=False, dentro='#view')
     await U.escribir(pg, 0, 'BAC: compra por ₡15,250 en AUTOMERCADO')
     await U.tocar(pg, 'Anotar', dentro='#sheet')
@@ -224,9 +225,11 @@ async def g02(nueva):
     await cerrar(pg)
     s = await S_(pg)
     pegados = [x for x in gs_(s) if x.get('src') == 'pegado']
-    ok(R, 'B3_pegar_guarda', len(pegados) == 1 and pegados[0]['a'] == 15250 and pegados[0]['k'] in IDS + [OTROS], lambda: pegados)
+    ok(R, 'B3_pegar_guarda', len(pegados) == 1 and pegados[0]['a'] == 15250, lambda: pegados)
+    ok(R, 'B3_pegar_va_a_otros', len(pegados) == 1 and pegados[0]['k'] == OTROS, lambda: f"un comercio nuevo pegado cayó en {[x['k'] for x in pegados]} y debe ir a «otros»")
     dif, m, Q, rd, r2, hoy_rd = await rev(None, 'B3 ', aplicar=False)
     ok(R, 'B3_pegar_baja_lo_que_dice_el_modelo', rd['bgState']['G'] == m['G'] and rd['bgState']['Sg'] + rd['bgState']['O'] == 150000 + 300000 + 15250, lambda: f"{rd['bgState']} {m['G']}")
+    ok(R, 'B3_pegar_no_mueve_el_numero_grande', big_antes == '₡650,000' and card_de(rd)['big'] == big_antes, lambda: f"la tarjeta decía {big_antes!r} y después de pegar dice {card_de(rd)['big']!r}")
     ok(R, 'B3_lo_anotaste_suma', any('Lo que anotaste' in b['t'] and '₡465,250' in b['t'] for b in r2['btns']), lambda: [b['t'] for b in r2['btns']])
 
     # -- «Lo que anotaste ›»: la lista, cada fila abre el gasto, se cambia el grupo, se quita
