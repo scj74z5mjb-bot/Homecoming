@@ -7,6 +7,9 @@
   6q.6 ninguna «›» de cajita toca su rótulo; 25 B con 2 B (como C): en una pareja, si un rótulo va en 2 renglones el otro también (si tiene
   espacios) y los números a la misma altura, a 14 px o menos del texto (en Tu plata y en Hoy). Esto último falla con cc1b137 (A: «Por día» en 1 renglón con hueco).
 Falla con la v7.66 (los textos de antes). Mutante: m52 (la frase del ✓ sigue en «Tu mes»).
+6ad.3 (v7.87, «anotar gratis»): la frase del ✓ debajo del total de «Tu mes» (mn_o_hint, 70-Q1) y los consejos de Tu plata dependen de que haya tarjeta
+(salario y lo básico), no del PRO. El estado de aquí (PRO apagado, ₡1,450,000 y lo básico ₡800,000) tiene tarjeta: «Tu mes» trae la frase y el consejo
+«Tu mes» es ct_mn2p_b, sin ella (antes, 23 A: sin la frase en «Tu mes» y ct_mn2_b con ella). Sin tarjeta, como antes: lo mide t70-q1 (pro_sin_basico).
 """
 import datetime
 from _v770 import solo_este, est_pro, poner, reloj_de, deuda, money
@@ -61,8 +64,10 @@ async def caso(nueva):
                 'es': 'Marchamo, Riteve, clases, regalos de diciembre.', 'en': 'Car tax, inspection, school start, December gifts.'}[lang]
             R[f'ok_{p}7a'] = a['rows'][0].startswith({'es': 'Te llega al mes', 'en': 'Monthly income'}[lang])
             R[f'ok_{p}13a'] = a['fundSub'] == T['any'] and a['fundAmt'] == '' and T['any'] == {'es': 'Por apartar, lo que puedas', 'en': 'To set aside, what you can'}[lang]
-            R[f'ok_{p}23a'] = T['ess_s'] not in a['po'] and T['hint'] not in a['po'] and T['year_s'] not in a['po']
-            R[f'ok_{p}23a_recorrido'] = a['tour'][1] == 'ct_mn2_b' and await pg.evaluate("()=>t('ct_mn2_b').endsWith(t('mn_o_hint'))")
+            # 6ad.3: con tarjeta (aunque el PRO esté apagado) la frase del ✓ va en «Tu mes» (antes 23 A: T['hint'] not in a['po'])
+            R[f'ok_{p}23a'] = T['ess_s'] not in a['po'] and T['hint'] in a['po'] and T['year_s'] not in a['po']
+            # 6ad.3: el consejo «Tu mes» es el del PRO listo, ct_mn2p_b, sin la frase (antes ct_mn2_b, que termina con ella)
+            R[f'ok_{p}23a_recorrido'] = a['tour'][1] == 'ct_mn2p_b' and await pg.evaluate("()=>!t('ct_mn2p_b').includes(t('mn_o_hint'))")
             R[f'ok_{p}chev'] = a['toca'] == []
             # 25 B como C, en Tu plata y en Hoy (a 320 las cajitas van en columna: no hay parejas)
             fp = await pg.evaluate(PARES)
