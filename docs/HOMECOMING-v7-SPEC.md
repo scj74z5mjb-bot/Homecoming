@@ -4183,7 +4183,7 @@ Es la cuenta de B5 a B7 con **un solo grupo del tamaño de lo básico**. No hay 
 - **Al final de Tu plata:** «Anotar a mano ›» sale siempre que haya tarjeta (hoy, solo con el PRO). Debajo, la fila del PRO: apagado, «[PRO] Presupuesto por grupo ›» (6ad.5); prendido, «Presupuesto PRO · Activo ›».
 - **La hoja del PRO** dice lo que trae el PRO y el precio (6ad.5).
 - **La frase del ✓ debajo del total de «Tu mes»** (`mn_o_hint`, 70-Q1) y los consejos de Tu plata (`pp_ct_mn1_b` y `ct_mn2p_b`) dependen de que haya tarjeta, no del PRO. Cambian juntos.
-- **No cambia:** la puerta de «Lo básico» (en «Tu mes», en «Qué podés mover», en los próximos pasos y con lo básico en 0). Con el PRO prendido lleva a la tarjeta; sin el PRO abre la hoja corta de lo básico (`shEss`), que trae «Cambiar». En esa hoja, la puerta de abajo dice el texto nuevo de `pf_row` y abre la hoja del PRO (sin el PRO) o la tarjeta (con el PRO).
+- **No cambia:** la puerta de «Lo básico» (en «Tu mes», en «Qué podés mover», en los próximos pasos y con lo básico en 0). Con el PRO prendido lleva a la tarjeta; sin el PRO abre la hoja corta de lo básico (`shEss`: el título «Lo básico», el campo y «Guardar»; corrección 1 nov: esa hoja no trae «Cambiar», el «Cambiar» está en la hoja del salario). En esa hoja, la puerta de abajo dice el texto nuevo de `pf_row` y abre la hoja del PRO (sin el PRO) o la tarjeta (con el PRO).
 - **«Cuánto va a cada grupo»** (`shBgSplit`) y prender o apagar el PRO (`pfToggle`) no cambian.
 - **La hoja de la quincena** (`shQuin`): en la cajita de la mitad de hoy, la fila de lo gastado muestra `G` (el mismo de «Lo que te queda») con el nombre de B7 («Otros», «Lo que te pasaste» u «Otros y lo que te pasaste»), sin la línea chica «desde el 1» / «desde el 16», y solo si `G > 0` (como la fila de «Tu mes»). Sin texto nuevo.
 - **La quincena:** si es gratis (6ad.4, 1 A), la hoja del salario pregunta «¿Cada cuánto te pagan?» a todos (hoy, solo con el PRO); sin el PRO hoy dice «Si te pagan por quincena, sumá las dos.». Si sigue en el PRO (1 B), no cambia.
@@ -4219,12 +4219,12 @@ El resto (la tarjeta, «Pegar lo del banco», «Anotar a mano», la hoja de un g
 - **PRO apagado:** aparecen la tarjeta, «Lo que anotaste ›», «Pegar lo del banco» y «Anotar a mano»; la fila del PRO dice «Presupuesto por grupo»; la frase del ✓ sale debajo del total de «Tu mes»; con gastos en «Otros» o pasados, sale la fila `−{G}` en «Tu mes». Si alguien anotó gastos con el PRO y después lo apagó, vuelven a contar en el período.
 
 ### 6ad.8 · Cómo se prueba (la prueba la escribe otro agente desde este texto, sin ver el código)
-- Con el PRO apagado: anotar a mano y pegar bajan la tarjeta; con «Otros» o pasándose, bajan «Lo que te queda», «Por día», Hoy, «Tu mes» y la quincena, con los números de 6ad.2. «Lo que anotaste ›» lleva a cada gasto y se puede quitar.
+- Con el PRO apagado: anotar a mano y pegar suben «Lo que anotaste» (el número grande es `X = M − Sg`, así que solo baja con un gasto de un grupo; lo pegado va a «Otros» y no lo mueve; corrección 1 nov, prueba de otro agente); con «Otros» o pasándose, bajan «Lo que te queda», «Por día», Hoy, «Tu mes» y la quincena, con los números de 6ad.2. «Lo que anotaste ›» lleva a cada gasto y se puede quitar.
 - El invariante de 6ad.2, con entradas al azar: con los mismos gastos, «Lo que te queda» y la quincena son iguales con el PRO prendido (con grupos válidos) y apagado. Se compara **antes** de tocar «Guardar» en «Cuánto va a cada grupo» (guardar cambia lo básico, B8; Revisión N3).
 - Con quincena y tarjeta, las dos cajitas suman siempre «Lo que te queda» (±₡0,50), con el PRO prendido o apagado, también con gastos entre el día de pago y el 1 o el 16 y con una mitad pasada de la mitad de lo básico (los casos de C1 de Revisión: 31 oct con pago el 31, 16 oct con pago el 30, 15 oct con pago el 24). La cajita de hoy es `qh − G` (6ad.2, decidido 1 nov 00:17:46Z).
 - `bgState()` devuelve lo de 6ad.2 en los cuatro casos (PRO sí o no, grupos sí o no) y con `inc = 0` o `ess = 0`.
 - PRO prendido sin grupos: la tarjeta de 6ad.2 con «Repartí…».
-- La puerta de «Lo básico» sin el PRO sigue abriendo la hoja corta con «Cambiar».
+- La puerta de «Lo básico» sin el PRO sigue abriendo la hoja corta de lo básico (título, campo y «Guardar»).
 - Los casos de 6ad.7.
 - Galería de estados a 440, de día y de noche (salvaguarda 4): PRO prendido y apagado, con y sin grupos, «No alcanza», sin datos.
 - La prueba tiene que fallar con la v7.86.

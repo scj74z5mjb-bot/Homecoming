@@ -1,0 +1,452 @@
+"""_g787.py · lo que comparte gratis.py (v7.87, spec 6ad: anotar gastos y ver cuánto te queda pasan a gratis). No es una prueba.
+
+Regla 12: la escribió un agente que NO construyó la v7.87, solo desde el texto de «## 6ad, v7.87» del spec y de lo que 6ad nombra (6u.2 B0 a B9,
+6q.3 N6 a N10), sin mirar el diff de los commits 79838d29 y a52528d2 ni el código nuevo de bgState, proQuin y bgCard. De la app se usa solo el
+contrato que 6ad y 6u nombran para LLEGAR y LEER:
+  bgState(), leftNow(), freeCash(), monthParts(), proQuin(), #bgCard, #bgCard .big, #moneyCard .big, #bgMore, #pfQuin, #pfQ1, #pfQ2, #untilCard,
+  S, save(), render(), tab, loadDemo, I18N, y los textos de 6ad.5 (que se leen del diccionario).
+Los números esperados salen del modelo de abajo (`modelo87`, `quincena87`), escrito desde 6ad.2 y 6u.2, nunca de la pantalla.
+
+Se apoya en lo que ya existía de la prueba de la v7.80 (pruebas/v780/_v780.py: el reloj fijo, el lector de pantalla LEER_JS, el comparador `comparar`
+para «Lo que te queda», «Por día», Hoy y «Tu mes», y los estados base). Lo que 6ad cambia (cuándo hay tarjeta, la cuenta sin grupos, la quincena
+con qh − G) está en `modelo87`, no en _v780.modelo.
+"""
+import asyncio, datetime, json, math, os, random, re, sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AQUI, '..', 'v780'))
+sys.path.insert(0, os.path.join(AQUI, '..', 'lista6l'))
+import _v780 as V  # noqa: E402
+from _v780 import (IDS, OTROS, COLORES, COLOR_DE_FABRICA, NOMBRE_CLAVE, Dif, MENOS, din, sg, a_num, norm, tokens, hay, periodo, grp_valida,  # noqa: E402,F401
+                   gasto, grp_de, est_base, gastos_de, hoy_de, iso, jsround, esperar, diccionario, tx, partes, leer, leer_hoy, comparar,
+                   hacer_nueva, async_playwright, CHROME, RELOJ, FUENTE, deuda, estado)
+import _ui780 as U  # noqa: E402,F401
+from _rev780 import aplicar_estado  # noqa: E402
+
+TEXTOS_6AD5 = {
+    'pf_row': ('Presupuesto por grupo', 'Budget by group'),
+    'pp_off_1': ('Repartí lo básico en grupos y mirá cuánto te queda en cada uno.', "Split your basics into groups and see what's left in each."),
+    'pp_off_price': ('US$4,99 al mes o US$29,99 al año. En la beta es gratis.', 'US$4.99 a month or US$29.99 a year. Free during the beta.'),
+    'bg_all_row': ('Lo que anotaste', 'What you logged'),
+    'pp_off_t': ('Presupuesto PRO', 'PRO budget'),   # «(igual)»
+}
+
+
+def tx6(D, lang, k, **v):
+    """El texto de la clave `k`: los de 6ad.5 salen de la tabla escrita desde el spec (no del diccionario de la app, así una app vieja no los trae y falla en vez de caerse);
+    el resto, del diccionario."""
+    if k in TEXTOS_6AD5:
+        s = TEXTOS_6AD5[k][0 if lang == 'es' else 1]
+        for a, b in v.items():
+            s = s.replace('{' + a + '}', str(b))
+        return norm(s)
+    return tx(D, lang, k, **v)
+
+
+CNT = [0]   # cuántas comprobaciones se han hecho (cada ok(), cada verifica() de un Dif)
+
+
+VACIA = {'big': None, 'texto': '', 'cajas': [], 'barras_grande': [], 'botones': []}
+
+
+def card_de(rd):
+    """La tarjeta leída, o una vacía (para que una app sin tarjeta falle en la comprobación y no con una excepción de la prueba)."""
+    return rd['card'] or VACIA
+
+
+class DifC(Dif):
+    """Un Dif que cuenta cada verificación (para el total de comprobaciones)."""
+    def verifica(self, aspecto, cond, msg):
+        CNT[0] += 1
+        super().verifica(aspecto, cond, msg)
+
+    def mal(self, aspecto, msg):
+        CNT[0] += 1
+        super().mal(aspecto, msg)
+
+
+def ok(R, clave, cond, info=None):
+    """Una comprobación. R['ok_<clave>'] queda verdadero solo si TODAS las de esa clave pasaron; las 3 primeras que fallan van en R['info_<clave>']."""
+    CNT[0] += 1
+    k = 'ok_' + clave
+    R[k] = bool(R.get(k, True)) and bool(cond)
+    if not cond and info is not None:
+        lst = R.setdefault('info_' + clave, [])
+        if len(lst) < 3:
+            lst.append(info() if callable(info) else info)
+    return bool(cond)
+
+
+def volcar(R, dif, prefijo):
+    """Pasa un Dif a R: ok_<prefijo>_<aspecto> falso y las 3 primeras diferencias."""
+    for asp, lst in dif.d.items():
+        R[f'ok_{prefijo}_{asp}'] = False
+        R[f'info_{prefijo}_{asp}_n'] = len(lst)
+        R[f'info_{prefijo}_{asp}_primeras'] = lst[:3]
+
+
+# ---------------------------------------------------------------- el modelo (6ad.2, 6u.2 B0 a B9)
+def modelo87(est, hoy, mp):
+    """6ad.2: hay tarjeta con inc > 0 y ess > 0, con el PRO prendido o apagado. Con el PRO prendido y grupos válidos (B0) todo igual a 6u;
+    en cualquier otro caso con tarjeta, un solo grupo del tamaño de lo básico: M = ess, Sg = Σ a de los 5 grupos, O = Σ a de «Otros»,
+    X = M − Sg, G = máx(0, Sg − M) + O. Sin tarjeta, G = 0."""
+    pro = est.get('pro') if isinstance(est.get('pro'), dict) else {}
+    on = pro.get('on') is True
+    inc, ess = mp['inc'], mp['ess']
+    free = inc - ess - mp['debt'] - mp['fund'] - mp['yr']
+    L, N, dias = periodo(hoy, est.get('payday', 1))
+    cur = est.get('cur') or '₡'
+    st = 100 if cur == '₡' else 1
+    card = inc > 0 and ess > 0
+    grp = pro.get('grp')
+    valida = grp_valida(grp)
+    ok_ = bool(on and card and valida and sum(x['a'] for x in grp) == ess)            # B0
+    gastos = pro.get('g') if isinstance(pro.get('g'), list) else []
+    Li, hi = iso(L), iso(hoy)
+    cuenta = [x for x in gastos if Li <= x['d'] <= hi]                                  # B4 · L ≤ d ≤ hoy
+    s = {i: sum(x['a'] for x in cuenta if x['k'] == i) for i in IDS}                    # B5
+    O = sum(x['a'] for x in cuenta if x['k'] == OTROS)
+    Sg = sum(s.values())
+    M = sum(x['a'] for x in grp) if ok_ else ess
+    X = M - Sg
+    G = (max(0, Sg - M) + O) if card else 0
+    m = {'on': on, 'card': card, 'hay': card, 'ok': ok_, 'inc': inc, 'ess': ess, 'free': free, 'L': L, 'N': N, 'dias': dias, 'cur': cur, 'st': st,
+         'b0': bool(card and not ok_), 'b1b': bool(on and not card), 'grp': grp, 'O': O, 'Sg': Sg, 'M': M, 'X': X, 'G': G, 's': s, 'cuenta': cuenta,
+         'gastos': gastos, 'sin_grupos': bool(card and not ok_), 'n_cuenta': len(cuenta)}
+    if ok_:
+        a = {x['id']: x['a'] for x in grp}
+        m.update(a=a, r={i: a[i] - s[i] for i in IDS}, n_gastos={i: len([x for x in cuenta if x['k'] == i]) for i in IDS})
+    m['queda'] = free - G
+    q = m['queda']
+    m['pordia'] = (math.floor(math.floor(q / dias) / st) * st) if (q > 0 and ess > 0) else 0   # B7 + 6o.1
+    return m
+
+
+def quincena87(est, hoy, mp, m):
+    """6q.3 N6 a N10 con 6ad.2 (decidido 1 nov 00:17:46Z): la cajita de hoy es qh − G (el mismo G de «Lo que te queda»); la otra, su q del plan.
+    Hay cajitas con `q.on`, 0 < a < inc, inc > 0 y tarjeta, con el PRO prendido o apagado (6ad.1: la quincena es gratis). Sin deudas
+    (dA = dB = 0) los valores son exactos; con deudas solo se exige la suma (`exacta` False). None si no hay cajitas."""
+    pro = est.get('pro') if isinstance(est.get('pro'), dict) else None
+    if not pro:
+        return None
+    q = pro.get('q') if isinstance(pro.get('q'), dict) else {}
+    inc, ess = mp['inc'], mp['ess']
+    if not (q.get('on') is True and isinstance(q.get('a'), (int, float)) and 0 < q['a'] < inc and inc > 0 and m['card']):
+        return None
+    a1 = min(jsround(q['a']), inc); a2 = inc - a1
+    e1 = ess // 2; e2 = ess - e1
+    y1 = mp['yr'] // 2; y2 = mp['yr'] - y1
+    exacta = mp['debt'] == 0
+    q1 = a1 - (e1 + y1); q2 = a2 - (e2 + y2 + mp['fund'])
+    h = 1 if hoy.day <= 15 else 2
+    G = m['G']
+    qh = q1 if h == 1 else q2
+    qhp = qh - G
+    q1p = qhp if h == 1 else q1
+    q2p = qhp if h == 2 else q2
+
+    def pl(u, v):
+        return -u if (u < 0 and v >= -u) else (-v if (v < 0 and u >= -v) else None)
+    move = pl(q1p, q2) if (G > 0 and h == 1) else pl(q1, q2)
+    short = (-qhp) if (move is None and qh >= 0 and qhp < 0) else None
+    return dict(a1=a1, a2=a2, e1=e1, e2=e2, q1=q1, q2=q2, h=h, G=G, qh=qh, qhp=qhp, q1p=q1p, q2p=q2p, move=move, short=short,
+                suma=q1 + q2, exacta=exacta, queda=m['queda'])
+
+
+def nombre_g(m, D, lang):
+    """El nombre de la fila de G (B7): «Otros», «Lo que te pasaste» u «Otros y lo que te pasaste»."""
+    exceso = m['G'] - m['O']
+    clave = 'bg_more_row' if (m['O'] > 0 and exceso > 0) else ('bg_other' if m['O'] > 0 else 'bg_over_row')
+    return tx(D, lang, clave)
+
+
+# ---------------------------------------------------------------- lectores extra (solo leen)
+LEER2_JS = r"""()=>{const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
+ const R=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};
+ const vis=e=>{const r=e.getBoundingClientRect(),q=getComputedStyle(e);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'};
+ const v=document.getElementById('view'),bc=document.getElementById('bgCard');
+ const btns=v?[...v.querySelectorAll('button,[data-action]')].filter(vis).map(b=>({t:N(b.textContent),a:b.getAttribute('data-action'),r:R(b),en:bc?bc.contains(b):false})):[];
+ const q=document.getElementById('pfQuin');
+ let frase=null;
+ if(q){const c=q.cloneNode(true);c.querySelectorAll('#pfQ1,#pfQ2,.eyebrow').forEach(e=>e.remove());frase=N(c.textContent)}
+ const bar=bc?bc.querySelector('.bg-big'):null;
+ return {btns,frase,barra:bar?R(bar):null,card:bc?R(bc):null,vista:v?N(v.innerText):''}}"""
+
+
+async def leer2(pg):
+    return await pg.evaluate(LEER2_JS)
+
+
+# ---------------------------------------------------------------- comparar una pantalla de Tu plata con el modelo de 6ad
+def frases_en(texto, D, lang):
+    """Qué frases de la quincena hay en el texto: 'move' y/o 'short' con su monto."""
+    out = {}
+    for clave, nom in (('pp_move', 'move'), ('pf_q_short', 'short')):
+        pat = re.escape(tx(D, lang, clave, amount='\x00')).replace('\x00', r'(' + MENOS + r'?[₡$][\d,]+)')
+        mm = re.search(pat, texto or '')
+        if mm:
+            out[nom] = a_num(mm.group(1))
+    return out
+
+
+def comparar87(dif, m, Q, rd, r2, hoy_rd, D, lang, e=''):
+    """Compara la pantalla (rd = leer(), r2 = leer2(), hoy_rd = leer_hoy()) con el modelo de 6ad."""
+    cur = m['cur']
+    T = lambda k, **v: tx6(D, lang, k, **v)   # noqa: E731
+    # --- lo que no cambia de forma: «Lo que te queda», «Por día», Hoy y «Tu mes» (el comparador de la v7.80, con el modelo nuevo)
+    mm = dict(m); mm['on'] = True; mm['b1b'] = False; mm['b0'] = bool(m['card'] and not m['ok'])
+    if not m['card']:
+        mm['ok'] = False; mm['b0'] = False
+    d2 = DifC()
+    comparar(d2, mm, rd, D, lang, hoy_rd, con_barras=True, etiqueta=e)
+    if m['ok']:
+        quitar = {'bgState'}
+    else:
+        quitar = {'bgState', 'tarjeta', 'cajitas', 'colores', 'barras', 'otros'}
+    for asp, lst in d2.d.items():
+        if asp in quitar:
+            continue
+        for x in lst:
+            dif.mal(asp, x)
+    # --- bgState() (6ad.2): on, ok, card, M, Sg, O, X, G
+    bs = rd['bgState']
+    if not isinstance(bs, dict) or 'error' in bs:
+        dif.mal('bgState', f'{e}bgState() devolvió {bs!r}')
+    else:
+        for k, esp in (('on', m['on']), ('ok', m['ok']), ('card', m['card']), ('M', m['M']), ('Sg', m['Sg']), ('O', m['O']), ('X', m['X']), ('G', m['G'])):
+            dif.verifica('bgState', bs.get(k) == esp and type(bs.get(k)) is type(esp), lambda k=k, esp=esp: f"{e}bgState().{k} = {bs.get(k)!r} ≠ {esp!r}")
+        if m['ok']:
+            gr = {x.get('id'): x for x in (bs.get('grp') or [])}
+            for i in IDS:
+                x = gr.get(i, {})
+                dif.verifica('bgState', x.get('a') == m['a'][i] and x.get('s') == m['s'][i] and x.get('r') == m['r'][i],
+                             lambda i=i, x=x: f"{e}bgState().grp[{i}] = {x} ≠ a {m['a'][i]} s {m['s'][i]} r {m['r'][i]}")
+    # --- Lo que te queda en bgState/leftNow: lo lee la prueba como número en pantalla (arriba), aquí además la función
+    # --- la tarjeta
+    card = rd['card']
+    btns = r2['btns']
+    en_vista = lambda frag: [b for b in btns if frag.casefold() in b['t'].casefold()]   # noqa: E731
+    if not m['card']:
+        dif.verifica('tarjeta', card is None, f'{e}hay #bgCard sin salario o sin lo básico (inc {m["inc"]}, ess {m["ess"]})')
+        dif.verifica('tarjeta', not en_vista(T('bg_all_row')), f'{e}«{T("bg_all_row")}» sin tarjeta')
+        dif.verifica('tarjeta', not en_vista(T('pf_paste')), f'{e}«Pegar lo del banco» sin tarjeta')
+        dif.verifica('tarjeta', not en_vista(T('pf_hand')), f'{e}«{T("pf_hand")}» sin tarjeta')
+        dif.verifica('tarjeta', rd['mes'] is None or rd['mes']['hint'] is None, f'{e}la frase del ✓ de «Tu mes» sin tarjeta (6ad.3)')
+        dif.verifica('tarjeta', rd['mes'] is None or rd['mes']['bgMore'] is None, f'{e}fila −G sin tarjeta')
+    else:
+        if not m['ok']:
+            if card is None:
+                dif.mal('tarjeta', f'{e}falta #bgCard con tarjeta (inc {m["inc"]}, ess {m["ess"]}, PRO {"sí" if m["on"] else "no"}, sin grupos válidos)')
+            else:
+                dif.verifica('tarjeta', card['big'] == sg(m['X'], cur), lambda: f"{e}#bgCard .big {card['big']!r} ≠ {sg(m['X'], cur)} (M {m['M']}, Sg {m['Sg']})")
+                sub = T('bg_over_of', amount=din(m['M'], cur)) if m['X'] < 0 else T('bg_of', amount=din(m['M'], cur))
+                dif.verifica('tarjeta', hay(sub, card['texto']), lambda: f"{e}falta «{sub}» en {card['texto'][:120]!r}")
+                otro = T('bg_of', amount=din(m['M'], cur)) if m['X'] < 0 else T('bg_over_of', amount=din(m['M'], cur))
+                dif.verifica('tarjeta', not hay(otro, card['texto']), f'{e}dice «{otro}» sin tocarle')
+                dif.verifica('tarjeta', hay(T('bg_title'), card['texto']), f"{e}falta el título «{T('bg_title')}»")
+                dif.verifica('tarjeta', not card['cajas'], f"{e}sin grupos y la tarjeta trae {len(card['cajas'])} cajitas")
+                dif.verifica('tarjeta', rd['otros'] is None, f"{e}sin grupos y hay #bgOther")
+                dif.verifica('tarjeta', not hay(T('bg_hint'), card['texto']), f'{e}sin grupos y dice la frase de las cajitas «{T("bg_hint")}»')
+                bg = card['barras_grande']
+                esp = min(1.0, m['Sg'] / m['M']) if m['M'] > 0 else 0.0
+                if not bg:
+                    dif.mal('barras', f'{e}no encontré la barra grande de la tarjeta sin grupos')
+                else:
+                    b = bg[0]
+                    dif.verifica('barras', b['ratio'] is not None and abs(b['ratio'] - esp) <= 0.013, lambda: f"{e}barra grande {b['ratio']} ≠ {esp:.3f}")
+                    if esp > 0:
+                        dif.verifica('barras', b.get('color') == rd['cta'], lambda: f"{e}la barra grande es {b.get('color')} y --cta es {rd['cta']}")
+                # «Lo que anotaste · {Sg + O} ›» debajo de la barra, solo si hay algo anotado en el período
+                anotado = m['Sg'] + m['O']
+                filas = [b for b in btns if T('bg_all_row').casefold() in b['t'].casefold()]
+                if anotado > 0:
+                    dif.verifica('anotaste', len(filas) == 1, lambda: f'{e}«{T("bg_all_row")}» sale {len(filas)} veces con {anotado} anotado')
+                    if filas:
+                        f0 = filas[0]
+                        dif.verifica('anotaste', din(anotado, cur) in tokens(f0['t']), lambda: f"{e}la fila dice {f0['t']!r} y no {din(anotado, cur)}")
+                        dif.verifica('anotaste', '›' in f0['t'], f"{e}la fila no trae «›»")
+                        dif.verifica('anotaste', f0['en'], f"{e}la fila no está dentro de #bgCard")
+                        if r2['barra']:
+                            dif.verifica('anotaste', f0['r'][1] >= r2['barra'][3] - 1, f"{e}la fila no está debajo de la barra")
+                else:
+                    dif.verifica('anotaste', not filas, f'{e}«{T("bg_all_row")}» sale sin nada anotado')
+                # la puerta «Repartí lo básico en grupos ›»: solo con el PRO prendido sin grupos
+                puerta = en_vista(T('bg_start'))
+                if m['on']:
+                    dif.verifica('puerta', len(puerta) >= 1, f'{e}PRO prendido sin grupos y falta «{T("bg_start")} ›»')
+                else:
+                    dif.verifica('puerta', not puerta, f'{e}PRO apagado y sale «{T("bg_start")} ›»')
+        # «Pegar lo del banco» debajo de la tarjeta; «Anotar a mano» al final; la fila del PRO
+        pegar = en_vista(T('pf_paste'))
+        dif.verifica('botones', len(pegar) == 1, lambda: f'{e}«{T("pf_paste")}» sale {len(pegar)} veces')
+        if pegar and r2['card']:
+            dif.verifica('botones', pegar[0]['r'][1] >= r2['card'][3] - 1, f'{e}«Pegar lo del banco» no está debajo de la tarjeta')
+        mano = en_vista(T('pf_hand'))
+        dif.verifica('botones', len(mano) == 1, lambda: f'{e}«{T("pf_hand")}» sale {len(mano)} veces')
+        if mano and pegar:
+            dif.verifica('botones', mano[0]['r'][1] > pegar[0]['r'][1], f'{e}«Anotar a mano» no está al final (debajo de lo pegado)')
+        # la frase del ✓ debajo del total de «Tu mes»
+        mes = rd['mes']
+        dif.verifica('tumes', mes is not None and mes['hint'] is not None, f'{e}falta la frase del ✓ de «Tu mes» con tarjeta (6ad.3)')
+    # la fila del PRO al final de Tu plata (apagado: «Presupuesto por grupo ›»; prendido: «Presupuesto PRO · Activo ›»)
+    if m['on']:
+        f = [b for b in btns if b['a'] == 'pf-pro' or T('pp_off_t').casefold() in b['t'].casefold()]
+        dif.verifica('filaPro', any(T('pf_active').casefold() in b['t'].casefold() and T('pp_off_t').casefold() in b['t'].casefold() for b in f),
+                     lambda: f"{e}PRO prendido y falta «{T('pp_off_t')} · {T('pf_active')} ›»: {[b['t'] for b in f]}")
+    else:
+        f = [b for b in btns if T('pf_row').casefold() in b['t'].casefold()]
+        dif.verifica('filaPro', len(f) >= 1, f'{e}PRO apagado y falta la fila «{T("pf_row")} ›»')
+        dif.verifica('filaPro', not any('Anotá lo que gastás' in b['t'] or 'Log what you spend' in b['t'] for b in btns), f'{e}sigue la fila vieja «Anotá lo que gastás»')
+    # --- la quincena
+    q = rd['quin']
+    if Q is None:
+        if m['card']:      # sin tarjeta (sin salario o sin lo básico) el spec no dice si hay cajitas: no se exige nada
+            dif.verifica('quincena', q is None, lambda: f'{e}hay cajitas de la quincena y el modelo dice que no: {q}')
+            dif.verifica('quincena', r2['frase'] is None, f"{e}hay #pfQuin sin cajitas")
+    else:
+        if q is None:
+            dif.mal('quincena', f'{e}faltan las cajitas de la quincena (#pfQ1, #pfQ2)')
+        else:
+            v1, v2 = a_num(q['q1']), a_num(q['q2'])
+            if Q['exacta']:
+                dif.verifica('quincena', v1 == Q['q1p'], lambda: f"{e}Primera dice {q['q1']} y el modelo {sg(Q['q1p'], cur)} (h {Q['h']}, G {Q['G']}, q1 {Q['q1']})")
+                dif.verifica('quincena', v2 == Q['q2p'], lambda: f"{e}Segunda dice {q['q2']} y el modelo {sg(Q['q2p'], cur)} (h {Q['h']}, G {Q['G']}, q2 {Q['q2']})")
+            dif.verifica('suma', v1 is not None and v2 is not None and abs((v1 + v2) - Q['queda']) <= 0.5,
+                         lambda: f"{e}las cajitas suman {v1}+{v2}={None if v1 is None or v2 is None else v1 + v2} y «Lo que te queda» es {Q['queda']}")
+            dif.verifica('quincena', hay(T('pp_q1s'), q['t1']) and hay(T('pp_q2s'), q['t2']), f"{e}las cajitas no dicen Primera / Segunda: {q['t1']!r} {q['t2']!r}")
+            dif.verifica('quincena', hay(T('pf_q_left'), q['t1']) and hay(T('pf_q_left'), q['t2']), f"{e}las cajitas no dicen «{T('pf_q_left')}»")
+            if Q['exacta']:
+                fr = frases_en(r2['frase'], D, lang)
+                esp = {}
+                if Q['move'] is not None:
+                    esp['move'] = Q['move']
+                elif Q['short'] is not None:
+                    esp['short'] = Q['short']
+                dif.verifica('frase', fr == esp, lambda: f"{e}la frase de la quincena dice {fr} ({r2['frase']!r}) y el modelo {esp} (h {Q['h']}, G {Q['G']}, q1' {Q['q1p']}, q2' {Q['q2p']}, qh {Q['qh']})")
+
+
+# ---------------------------------------------------------------- revisar una pantalla entera
+async def revisar87(pg, est, reloj, D, con_hoy=True, etiqueta='', aplicar=True, tab='savings'):
+    """Pone `est` (o usa el S de la página si aplicar=False), dibuja Tu plata (y lee Hoy) y compara todo con el modelo de 6ad. Devuelve (dif, m, Q, rd, r2, hoy_rd)."""
+    hoy = hoy_de(reloj)
+    if aplicar:
+        await aplicar_estado(pg, est, reloj, tab=tab)
+    else:
+        est = await pg.evaluate("()=>JSON.parse(JSON.stringify(S))")
+        await pg.evaluate("()=>{try{closeSheet(true)}catch(_){}tab='savings';render(true)}")
+        await esperar(pg, 120)
+    lang = est.get('lang', 'es')
+    hoy_rd = await leer_hoy(pg) if con_hoy else None
+    for intento in (0, 1):
+        mp = await partes(pg)
+        rd = await leer(pg, D, lang)
+        r2 = await leer2(pg)
+        m = modelo87(est, hoy, mp)
+        Q = quincena87(est, hoy, mp, m)
+        dif = DifC()
+        dif.verifica('control', mp['dias'] == m['dias'] and mp['last'] == iso(m['L']), lambda: f"{etiqueta}paydays() {mp['last']}/{mp['dias']} ≠ {iso(m['L'])}/{m['dias']}")
+        dif.verifica('control', mp['ess'] == jsround(est['essentials']) and mp['inc'] == jsround(est['salary']), f'{etiqueta}monthParts() ess/inc ≠ el estado')
+        comparar87(dif, m, Q, rd, r2, hoy_rd, D, lang, etiqueta)
+        if 'barras' not in dif.d:
+            break
+        await esperar(pg, 500)
+    return dif, m, Q, rd, r2, hoy_rd, est
+
+
+# ---------------------------------------------------------------- estados al azar (semilla fija)
+def estado_azar87(rng, i, forzar=None):
+    """Un estado completo (con la forma que guarda la app) y el reloj. `forzar`: dict con claves a fijar: on, grp ('valida'|'suma'|'ninguno'|'cero'), pro (False = sin S.pro),
+    q (True/False), deudas (True/False), tarjeta (True/False), gastos_n."""
+    f = forzar or {}
+    dolar = rng.random() < 0.10
+    k = 1000 if not dolar else 2
+    lang = 'en' if rng.random() < 0.25 else 'es'
+    payday = rng.choice([15, 15, 24, 24, 30, 30, 31, 1, 5, 10, 28, 29, rng.randint(1, 31)])
+    hoy = datetime.date(2026, 9, 1) + datetime.timedelta(days=rng.randint(0, 220))
+    reloj = f'{hoy.isoformat()}T10:00:00-06:00'
+    con_tarjeta = f.get('tarjeta', rng.random() > 0.10)
+    if con_tarjeta:
+        salary = rng.randint(500, 3200) * k + rng.choice([0, 0, 0, 137, 500])
+        ess = int(salary * rng.uniform(0.25, 0.9)) or 1
+        if rng.random() < 0.5:
+            ess = max(1, (ess // k) * k)
+    else:
+        modo = rng.choice(['sin_sal', 'sin_ess', 'nada'])
+        salary = 0 if modo in ('sin_sal', 'nada') else rng.randint(500, 3200) * k
+        ess = 0 if modo in ('sin_ess', 'nada') else rng.randint(100, 2000) * k
+    debts, budget = [], 0
+    if f.get('deudas', rng.random() < 0.20) and salary:
+        nd = rng.randint(1, 2)
+        for j in range(nd):
+            bal = rng.randint(50, 3000) * k
+            mn = max(1, int(bal * rng.uniform(0.03, 0.06)))
+            debts.append(deuda(f'd{j}', f'Deuda {j}', rng.choice(['card', 'loan']), bal, mn, rng.randint(1, 28), apr=rng.choice([0, 12, 24, 36])))
+        budget = sum(d['min'] for d in debts) + rng.choice([0, rng.randint(1, 60) * k])
+    fund = rng.choice([0, 0, rng.randint(1, 15) * 10 * (k // 10 if k >= 10 else 1) if not dolar else rng.randint(1, 100)])
+    yearly = [{'id': f'y{j}', 'name': f'Gasto {j}', 'amount': rng.randint(12, 360) * k, 'month': rng.randint(1, 12)} for j in range(rng.choice([0, 0, 1]))]
+    e = estado(debts, [], fund={'balance': 0, 'monthly': fund, 'log': []}, yearly=yearly, salary=salary, essentials=ess, payday=payday,
+               budget=budget, name='Ana', lang=lang, theme='light', cur='$' if dolar else '₡')
+    e['tips'] = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
+    e['toured'] = True
+    if f.get('pro', True) is False or (f.get('pro') is None and rng.random() < 0.08):
+        return e, reloj, hoy                                          # sin S.pro (quien nunca abrió el PRO)
+    on = f['on'] if 'on' in f else (rng.random() < 0.5)
+    pro = {'on': on, 'g': [], 'q': {'on': False, 'a': 0}}
+    forma = f.get('grp') or rng.choices(['valida', 'suma', 'ninguno', 'cero'], [0.45, 0.17, 0.28, 0.10])[0]
+    if forma == 'valida' and ess > 0:
+        pro['grp'] = _grupos(rng, _partir(rng, ess, 5, 0.2))
+    elif forma == 'suma' and ess > 0:
+        a = _partir(rng, max(1, int(ess * rng.choice([0.5, 0.9, 1.1, 1.5]))), 5, 0.2)
+        if sum(a) == ess:
+            a[0] += 1
+        pro['grp'] = _grupos(rng, a)
+    elif forma == 'cero':
+        pro['grp'] = _grupos(rng, [0, 0, 0, 0, 0])
+    L, N, dias = periodo(hoy, payday)
+    base = max(ess, 1000 if not dolar else 5)
+    n = f.get('gastos_n', rng.choice([0, 0, 3, 8, 15, 25]))
+    for j in range(n):
+        r = rng.random()
+        if r < 0.66:
+            d = L + datetime.timedelta(days=rng.randint(0, max(0, (hoy - L).days)))
+        elif r < 0.88:
+            d = L - datetime.timedelta(days=rng.randint(1, 38))
+        else:
+            d = hoy + datetime.timedelta(days=rng.randint(1, 8))
+        k_ = rng.choice(IDS) if rng.random() > 0.2 else OTROS
+        a_ = max(1, int(base / 5 * rng.uniform(0.02, 1.8)))
+        pro['g'].append({'id': f'x{j}', 'd': d.isoformat(), 'a': a_, 'k': k_, 'm': rng.choice(['', 'AUTOMERCADO', 'Taxi']), 'src': rng.choice(['mano', 'pegado'])})
+    quin = f['q'] if 'q' in f else (rng.random() < 0.45)
+    if quin and salary > 1:
+        pro['q'] = {'on': True, 'a': rng.randint(1, max(1, salary - 1))}
+    e['pro'] = pro
+    return e, reloj, hoy
+
+
+def _partir(rng, total, n=5, ceros=0.2):
+    if total <= 0:
+        return [0] * n
+    vivos = [i for i in range(n) if rng.random() > ceros] or [rng.randrange(n)]
+    cortes = sorted(rng.randint(0, total) for _ in range(len(vivos) - 1))
+    partes_ = [b - a for a, b in zip([0] + cortes, cortes + [total])]
+    out = [0] * n
+    for i, p in zip(vivos, partes_):
+        out[i] = p
+    return out
+
+
+def _grupos(rng, a):
+    return [{'id': i, 'n': '', 'a': a[j], 'c': rng.choice(COLORES)} for j, i in enumerate(IDS)]
+
+
+def con_valida(est, rng=None):
+    """Copia de `est` con 5 grupos válidos que suman lo básico (si hay lo básico), PRO prendido."""
+    import copy
+    e = copy.deepcopy(est)
+    ess = jsround(e['essentials'])
+    rng = rng or random.Random(ess)
+    pro = e.get('pro') if isinstance(e.get('pro'), dict) else {'g': [], 'q': {'on': False, 'a': 0}}
+    pro['on'] = True
+    pro['grp'] = _grupos(rng, _partir(rng, ess, 5, 0.2))
+    e['pro'] = pro
+    return e
