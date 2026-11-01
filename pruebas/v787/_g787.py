@@ -110,8 +110,14 @@ def modelo87(est, hoy, mp):
     M = sum(x['a'] for x in grp) if ok_ else ess
     X = M - Sg
     G = (max(0, Sg - M) + O) if card else 0
+    # 6ad.2 nota E (Wilmer, 1 nov 11:16:56Z «Arreglalo ok»): G1 = G con los gastos de L a mín(hoy, día 15 de este mes) (L después del 15: ventana vacía, G1 = 0),
+    # G2 = G − G1; del 1 al 15, G1 = G y G2 = 0
+    c1 = [x for x in cuenta if x['d'] <= iso(min(hoy, hoy.replace(day=15)))]
+    O1 = sum(x['a'] for x in c1 if x['k'] == OTROS)
+    Sg1 = sum(x['a'] for x in c1 if x['k'] in IDS)
+    G1 = (max(0, Sg1 - M) + O1) if card else 0
     m = {'on': on, 'card': card, 'hay': card, 'ok': ok_, 'inc': inc, 'ess': ess, 'free': free, 'L': L, 'N': N, 'dias': dias, 'cur': cur, 'st': st,
-         'b0': bool(card and not ok_), 'b1b': bool(on and not card), 'grp': grp, 'O': O, 'Sg': Sg, 'M': M, 'X': X, 'G': G, 's': s, 'cuenta': cuenta,
+         'b0': bool(card and not ok_), 'b1b': bool(on and not card), 'grp': grp, 'O': O, 'Sg': Sg, 'M': M, 'X': X, 'G': G, 'G1': G1, 'G2': G - G1, 'O1': O1, 'O2': O - O1, 's': s, 'cuenta': cuenta,
          'gastos': gastos, 'sin_grupos': bool(card and not ok_), 'n_cuenta': len(cuenta)}
     if ok_:
         a = {x['id']: x['a'] for x in grp}
@@ -139,34 +145,68 @@ def quincena87(est, hoy, mp, m):
     exacta = mp['debt'] == 0
     q1 = a1 - (e1 + y1); q2 = a2 - (e2 + y2 + mp['fund'])
     h = 1 if hoy.day <= 15 else 2
-    G = m['G']
+    G, G1, G2 = m['G'], m['G1'], m['G2']
     qh = q1 if h == 1 else q2
-    qhp = qh - G
-    q1p = qhp if h == 1 else q1
-    q2p = qhp if h == 2 else q2
+    # 6ad.2 nota E (Wilmer, 1 nov 11:16:56Z «Arreglalo ok»): cada cajita resta lo suyo: q1' = q1 − G1 y q2' = q2 − G2 (del 1 al 15, G1 = G y G2 = 0: lo de siempre).
+    # La frase es pl(q1', q2') todos los días; «Esta quincena no alcanza…» solo del 1 al 15, como siempre. Siguen sumando free − G.
+    q1p, q2p = q1 - G1, q2 - G2
+    qhp = q1p if h == 1 else q2p       # la cajita de hoy
 
     def pl(u, v):
         return -u if (u < 0 and v >= -u) else (-v if (v < 0 and u >= -v) else None)
-    if h == 1:
-        move = pl(q1p, q2) if G > 0 else pl(q1, q2)                      # del 1 al 15 no cambia (N9 y N10 de 6q.3)
-        short = (-qhp) if (move is None and qh >= 0 and qhp < 0) else None
-    else:
-        # 6ad.2 «La frase de la quincena desde el 16» (Wilmer, tarjeta 1 nov 10:11:41Z, «A: usar la cajita»): del 16 al fin de mes «Pasá…» sale de los
-        # números de las cajitas, q1 y q2' (= q2 − G), con la regla de N9; y «Esta quincena no alcanza…» (N10) no sale (arriba ya dice «No alcanza por»)
-        move = pl(q1, q2p)
-        short = None
-    # lo que decía la regla vieja (6bb544dd: desde el 16 con q1 y q2 del plan, más «no alcanza»), solo para medir la cobertura de la prueba
+    move = pl(q1p, q2p)
+    short = (-qhp) if (h == 1 and move is None and qh >= 0 and qhp < 0) else None
+    # lo que decía la regla A (2883cd89: desde el 16 q1 y q2 - G) y la B (2b880849), solo para medir la cobertura de la prueba
+    move_A = pl(q1, q2 - G) if h == 2 else move
     move_viejo = pl(q1p, q2) if (G > 0 and h == 1) else pl(q1, q2)
-    short_viejo = (-qhp) if (move_viejo is None and qh >= 0 and qhp < 0) else None
-    return dict(a1=a1, a2=a2, e1=e1, e2=e2, q1=q1, q2=q2, h=h, G=G, qh=qh, qhp=qhp, q1p=q1p, q2p=q2p, move=move, short=short, move_viejo=move_viejo, short_viejo=short_viejo,
-                suma=q1 + q2, exacta=exacta, queda=m['queda'])
+    short_viejo = (-(qh - G)) if (move_viejo is None and qh >= 0 and qh - G < 0) else None
+    return dict(a1=a1, a2=a2, e1=e1, e2=e2, q1=q1, q2=q2, h=h, G=G, G1=G1, G2=G2, O1=m['O1'], O2=m['O2'], O=m['O'], qh=qh, qhp=qhp, q1p=q1p, q2p=q2p, move=move, short=short,
+                move_A=move_A, move_viejo=move_viejo, short_viejo=short_viejo, suma=q1 + q2, exacta=exacta, queda=m['queda'])
 
 
-def nombre_g(m, D, lang):
-    """El nombre de la fila de G (B7): «Otros», «Lo que te pasaste» u «Otros y lo que te pasaste»."""
-    exceso = m['G'] - m['O']
-    clave = 'bg_more_row' if (m['O'] > 0 and exceso > 0) else ('bg_other' if m['O'] > 0 else 'bg_over_row')
+def nombre_g(m, D, lang, k=None):
+    """El nombre de la fila de G (B7): «Otros», «Lo que te pasaste» u «Otros y lo que te pasaste». Con k = 1 o 2 (nota E, la hoja de la quincena) el de esa
+    quincena, calculado con su parte (G1 y O1, o G2 y O2)."""
+    G, O = (m['G'], m['O']) if k is None else ((m['G1'], m['O1']) if k == 1 else (m['G2'], m['O2']))
+    exceso = G - O
+    clave = 'bg_more_row' if (O > 0 and exceso > 0) else ('bg_other' if O > 0 else 'bg_over_row')
     return tx(D, lang, clave)
+
+
+# ---------------------------------------------------------------- la hoja de la quincena, caja por caja (nota E de 6ad.2)
+HOJA_CAJAS_JS = r"""()=>{const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
+ return [1,2].map(k=>{const bx=document.getElementById('pfQB'+k);return bx?[...bx.querySelectorAll('.runway')].map(r=>[N(r.querySelector('span')&&r.querySelector('span').textContent),N(r.querySelector('strong')&&r.querySelector('strong').textContent)]):null})}"""
+
+
+async def hoja_cajas(pg):
+    """Las filas [nombre, monto] de las dos cajas (#pfQB1, #pfQB2) de la hoja de la quincena abierta, o None donde no hay caja."""
+    return await pg.evaluate(HOJA_CAJAS_JS)
+
+
+def revisar_hoja_cajas(R, cajas, m, Q, D, etq, pref='hoja', lang='es'):
+    """6ad.2 nota E: cada quincena lleva en la hoja su fila de G (con el nombre de B7 calculado con su parte: G1 y O1 la primera, G2 y O2 la segunda) solo si
+    es más de 0, y «Queda» con q1' o q2'. Entra − Sale − (G) = Queda en cada caja. Del 1 al 15, G2 = 0: la segunda no trae la fila."""
+    nombres = {tx(D, lang, 'bg_other'), tx(D, lang, 'bg_over_row'), tx(D, lang, 'bg_more_row')}
+    for k in (1, 2):
+        filas = cajas[k - 1] if cajas and len(cajas) >= k else None
+        ok(R, f'{pref}_hay_caja_{k}', filas is not None, f'{etq}la hoja no tiene la caja {k} (#pfQB{k})')
+        if filas is None:
+            continue
+        Gk, qk, ak = (Q['G1'], Q['q1p'], Q['a1']) if k == 1 else (Q['G2'], Q['q2p'], Q['a2'])
+        nums = [a_num(f[1]) for f in filas]
+        n = 4 if Gk > 0 else 3
+        ok(R, f'{pref}_filas_caja_{k}', len(filas) == n, lambda: f'{etq}caja {k}: {len(filas)} filas ({filas}) y G{k} = {Gk} pide {n}')
+        if len(filas) != n:
+            continue
+        ok(R, f'{pref}_entra_caja_{k}', nums[0] == ak, lambda: f'{etq}caja {k}: Entra {filas[0]} ≠ {ak}')
+        ok(R, f'{pref}_queda_caja_{k}', nums[-1] == qk, lambda: f'{etq}caja {k}: Queda {filas[-1]} ≠ {sg(qk)} (la cajita)')
+        ok(R, f'{pref}_cuenta_caja_{k}', sum(nums[:-1]) == nums[-1], lambda: f'{etq}caja {k}: Entra − Sale − G no da Queda: {filas}')
+        gf = [f for f in filas if f[0] in nombres]
+        if Gk > 0:
+            ok(R, f'{pref}_fila_G_caja_{k}', len(gf) == 1 and gf[0][0] == nombre_g(m, D, lang, k) and a_num(gf[0][1]) == -Gk,
+               lambda: f'{etq}caja {k}: fila de G {gf} y debe ser «{nombre_g(m, D, lang, k)}» −{Gk}')
+        else:
+            ok(R, f'{pref}_sin_fila_G_caja_{k}', gf == [], lambda: f'{etq}caja {k}: con G{k} = 0 sale una fila de G: {gf}')
 
 
 # ---------------------------------------------------------------- lectores extra (solo leen)
