@@ -61,7 +61,10 @@ SUPUESTOS sobre la app (lo que quien construye tiene que cumplir; 6ac no nombra 
   S7 · Deslizar = toques de verdad por CDP (Input.dispatchTouchEvent: touchStart, 12 touchMove, touchEnd) en Chromium; tocar = touchscreen.tap en
        el botón donde se ve, sin desplazar la fila antes. Salir sin guardar = el botón de atrás (historial), como el gesto del iPhone.
   S8 · «Más grande» = el texto del botón del centro mide (alto del Range del texto, con transform) un 4 % más que el de un emoji vecino; con
-       reducir movimiento, entre 0,97 y 1,03 veces. «Salta directo» = a menos de 80 ms del toque ya está en el centro.
+       reducir movimiento, entre 0,97 y 1,03 veces. «Salta directo» = desde el click del toque (fase de captura) hasta el primer cuadro
+       (requestAnimationFrame) con el emoji a 2 px o menos del centro pasan menos de 80 ms (unos 5 cuadros a 60 Hz; un deslizamiento suave del
+       navegador tarda cientos de ms). Se mide dentro de la página, con performance.now(); sin reducir movimiento solo se informa
+       (info_no-preference_ms_hasta_el_centro), porque 6ac no dice cuánto tiene que tardar.
   S9 · «De borde a borde de la hoja» = la fila empieza a 2 px o menos del borde izquierdo de #sheet y termina a 2 px o menos del derecho.
        «Los bordes se desvanecen» = mask-image con gradiente en la fila o hasta 2 de sus padres, o un elemento con gradiente sobre cada borde.
        «Imán» = scroll-snap-type con x (o inline o both) y scroll-snap-align center en cada botón (o en lo que lo envuelve).
@@ -775,13 +778,16 @@ async def e10(b):
         f = await fila(pg)
         if not ok(R, f'{mov}_fila_existe', f['ok']):
             R[f'errores_{mov}'] = errs; await ctx.close(); continue
+        await pg.evaluate("()=>window.__e789.cronometro()")
         toco = await tocar_boton(pg, '🍚')   # el segundo a la derecha del «?»: entero en la pantalla desde 320 px
-        f1 = await fila(pg)
         await esperar(pg, 1200)
+        cr = await pg.evaluate("()=>window.__e789t||null")
+        ms = round(cr['t1'] - cr['t0'], 1) if cr and cr.get('t1') is not None else None
+        R[f'info_{mov}_ms_hasta_el_centro'] = {'ms': ms, 'cuadros': cr and cr.get('cuadros')}
         t, dx, pr, f2 = await escogido(pg)
         ok(R, f'{mov}_tocar_lo_escoge', toco and centro_ok(f2, '🍚'), {'toco': toco, 't': t, 'dx': dx, 'pressed': pr})
         if mov == 'reduce':
-            ok(R, 'reduce_salta_directo', toco and f1['ok'] and abs(f1['botones'][2]['cx'] - f1['cx']) <= 2, f1.get('ok') and {'toco': toco, 'dx_inmediato': f1['botones'][2]['cx'] - f1['cx']})
+            ok(R, 'reduce_salta_directo_menos_de_80_ms', toco and ms is not None and ms < 80, {'toco': toco, 'cronometro': cr})
         i = f2['centro']
         cen, vec = f2['botones'][i], f2['botones'][i + 1]
         r = max(cen['txt_h'] / max(vec['txt_h'], 0.1), cen['txt_w'] / max(vec['txt_w'], 0.1))

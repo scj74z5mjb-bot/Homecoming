@@ -22,7 +22,7 @@ pruebas/v789/viejas.sh [carpeta]  # las pruebas viejas de la última viñeta de 
 | e07-lector | 7 | En ES y EN: 21 botones en el árbol del lector; el «?» se llama «Sin emoji» / «No emoji»; cada emoji por su nombre; `[pressed]` solo en el escogido; Tab desde «Otro emoji» entra a la fila; flecha derecha y dos izquierdas mueven el escogido (y el círculo de arriba) |
 | e08-anchos | 8 | Las 8 claves de 6ac.1 con el texto exacto en ES y EN; paridad de claves; `bg_edit`, `bg_split_b`, el título, `bg_color_b`, la fila chica, `bg_emo_f` en pantalla; orden de arriba abajo de la hoja de color; la fila chica en un renglón; a 320, 390 y 440, de día y de noche, ES y EN: nada se sale ni se corta y nada se desliza de lado (página, `#sheet`, `#sheetBody`) en «Cuánto va a cada grupo», la hoja de color (con la fila al final, después de arrastrar el dedo de lado sobre el título y con «Otro emoji» abierto), Tu plata y la hoja del grupo; los emojis dentro de los círculos |
 | e09-colores | (6ac 2) | Dos grupos con el mismo color: el círculo muestra el del grupo que se edita si es el suyo, si no el primero en el orden de D1; un color sin grupo queda vacío; el círculo del centro es del color del grupo; tocar otro color arriba lo cambia (también en píxeles) sin perder el emoji, y el círculo de ese color muestra lo que se escoge |
-| e10-movimiento | (6ac «Reducir movimiento») | Con reducir movimiento, tocar 🍚 lo deja en el centro a menos de 80 ms y el del centro mide lo mismo que un vecino; sin reducir, el del centro es más grande |
+| e10-movimiento | (6ac «Reducir movimiento») | Con reducir movimiento, tocar 🍚 lo deja en el centro en menos de 80 ms, medidos de verdad dentro de la página (del click, en fase de captura, al primer cuadro con 🍚 a 2 px o menos del centro; con b6375347: 24 ms, 2 cuadros), y el del centro mide lo mismo que un vecino; sin reducir, el del centro es más grande y el tiempo solo se informa (162 ms, 12 cuadros), porque 6ac no dice cuánto tiene que tardar |
 | e11-otro-de-la-fila | (6ac.2 «el campo se cierra y el teclado se va») | Un emoji que ya está en la fila (🏠) escrito en «Otro emoji», a 320 y 390, ES y EN: el campo se cierra (sin campo ni `bg_emo_f`), nada editable con el foco, «Otro emoji» sin `aria-expanded="true"` (6ac no nombra `aria-expanded`; se pide que no diga «abierto»), 🏠 en el centro y escogido, la fila con los 21 de siempre, el círculo violeta y la muestra con 🏠. Falla con 3aafa5e1 (el campo queda abierto, con el foco y `aria-expanded="true"`) y pasa con b6375347 |
 | — | 9 | Tiene que fallar con la v7.88: ver abajo |
 | — | 10 | Todos los casos fallan con errores de consola o de página (`errores_*`). Las viejas, con `viejas.sh` |
@@ -33,7 +33,7 @@ Se corrió con `APP=/tmp/claude-0/w788-fin/app` (v7.88 congelada). Fallan los 10
 
 ## Mutantes (la prueba tiene que poder fallar)
 
-`mutantes.sh <nombre> '<js>'` hace una copia de la app con un guion pegado antes de `</body>`. Ninguno lee el código de la v7.89: cambian el CSS, atributos de `#sheet`, localStorage o ponen algo encima. Se corrieron sobre la v7.89 de `proto/v789` (96e2e765), cada uno con el caso que lo tiene que atrapar. Los 9 mueren.
+`mutantes.sh <nombre> '<js>'` hace una copia de la app con un guion pegado antes de `</body>`. Ninguno lee el código de la v7.89: cambian el CSS, atributos de `#sheet`, localStorage o ponen algo encima. Se corrieron sobre la v7.89 de `proto/v789` (96e2e765), cada uno con el caso que lo tiene que atrapar. Los 11 mueren (M10 y M11 se corrieron con b6375347).
 
 | # | El error | Guion (resumido) | Lo atrapa |
 |---|---|---|---|
@@ -45,6 +45,8 @@ Se corrió con `APP=/tmp/claude-0/w788-fin/app` (v7.88 congelada). Fallan los 10
 | M06-sin-aria-pressed | sin `aria-pressed` en la fila | quita `aria-pressed` en `#sheet` salvo `.bg-c` | e07 (pressed y flechas) |
 | M07-no-guarda-e | `e` no llega a localStorage | `Storage.setItem` borra `pro.grp[i].e` | e03 (`guardar_en_S_y_localStorage`, todo `recargado_*`, `respaldo_lo_lleva`) |
 | M08-pagina-ancha | la hoja más ancha que la pantalla | CSS `#sheet .bg-cs{min-width:420px}` | e08 (`*_nada_se_sale`, `*_no_se_desliza`, `*_no_mueve_la_hoja`) |
+| M10-suave-con-reducir | con reducir movimiento, el salto se desliza suave | CSS `#sheet *{scroll-behavior:smooth!important}` | e10 (`reduce_salta_directo_menos_de_80_ms`: 163 ms) |
+| M11-salto-tarde | el salto llega 200 ms tarde | `scrollTo`, `scrollBy` y `scrollIntoView` con `setTimeout` de 200 ms | e10 (`reduce_salta_directo_menos_de_80_ms`: 209 ms) |
 | M09-circulo-encima | el círculo del centro tapa los emojis | un círculo violeta fijo encima del centro de la fila | e02 (`pixeles_circulo_violeta_y_interrogacion_blanca`, `pixeles_el_emoji_va_encima_del_circulo`) |
 
 ## Contra la v7.89 construida

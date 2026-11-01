@@ -334,7 +334,16 @@ function sacudidas(){/* cuenta las veces que un campo (o lo que lo envuelve) rec
   if(window.__e789sh)return;window.__e789sh={n:0,quien:[]};
   new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(m.attributeName==='class'&&t.classList&&t.classList.contains('shake')&&!String(m.oldValue||'').split(/\s+/).includes('shake')){window.__e789sh.n++;window.__e789sh.quien.push(t.tagName)}}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
   document.addEventListener('animationstart',e=>{if(/shake/i.test(e.animationName)){window.__e789sh.n++;window.__e789sh.quien.push('anim:'+e.target.tagName)}},true)}
-window.__e789={N,F,vis,fila,arriba,circulosSplit,cajitaPlata,muestra,tituloHoja,fuera,orden,sacudidas,menor,puntitos,color,etiqueta};
+function cronometro(){/* mide de verdad cuánto tarda el toque en dejar el emoji en el centro: t0 = el click (fase de captura, antes que la app),
+  t1 = el primer cuadro (requestAnimationFrame) con ese emoji a 2 px o menos del centro de la fila. La fila y el botón se buscan otra vez en cada
+  cuadro, por si la app vuelve a pintar la hoja */
+  if(window.__e789cr)return;window.__e789cr=1;
+  document.addEventListener('click',e=>{const fl0=laFila();if(!fl0)return;const b0=e.target&&e.target.closest?e.target.closest('button,[role=button]'):null;if(!b0||!fl0.contains(b0))return;
+    const txt=F(b0.textContent),T={t0:performance.now(),t1:null,cuadros:0,txt};window.__e789t=T;
+    const paso=()=>{T.cuadros++;const fl=laFila();if(fl){const b=botonesDe(fl).find(x=>F(x.textContent)===txt);if(b){const rf=fl.getBoundingClientRect(),r=b.getBoundingClientRect();
+      if(Math.abs(r.left+r.width/2-(rf.left+rf.width/2))<=2){T.t1=performance.now();return}}}
+      if(performance.now()-T.t0<3000)requestAnimationFrame(paso)};paso()},true)}
+window.__e789={N,F,vis,fila,cronometro,arriba,circulosSplit,cajitaPlata,muestra,tituloHoja,fuera,orden,sacudidas,menor,puntitos,color,etiqueta};
 })();""" % json.dumps(LISTA, ensure_ascii=False)
 
 
