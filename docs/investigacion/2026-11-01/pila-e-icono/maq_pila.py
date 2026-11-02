@@ -6,7 +6,7 @@ APP='file://'+os.path.abspath('app/index.html'); OUT='pila'; os.makedirs(OUT,exi
 def uri(k,v): return 'data:image/webp;base64,'+base64.b64encode(open(f'art/{k}-{v}.webp','rb').read()).decode()
 import os
 W=os.environ.get('WEAVE')=='1'
-PAY=[('Tarjeta BAC','₡140,000','5','w_tarjeta','50% 76%'),('Préstamo Popular','₡165,000','15','w_prestamo','50% 52%'),('Carro','₡215,000','20','w_prestamo','50% 52%'),('Refri a cuotas','₡45,000','10','w_cuotas','50% 50%')] if W else [('Tarjeta BAC','₡140,000','5','cards','50% 42%'),('Préstamo Popular','₡165,000','15','house','50% 48%'),('Carro','₡215,000','20','key','50% 40%')]
+PAY=[('Tarjeta BAC','₡140,000','5','w_tarjeta','50% 66%'),('Préstamo Popular','₡165,000','15','w_prestamo','50% 52%'),('Carro','₡215,000','20','w_prestamo','50% 52%'),('Licuadora a cuotas','₡18,000','10','w_cuotas','50% 60%')] if W else [('Tarjeta BAC','₡140,000','5','cards','50% 42%'),('Préstamo Popular','₡165,000','15','house','50% 48%'),('Carro','₡215,000','20','key','50% 40%')]
 CSS='''
 .mk-wrap{position:relative;margin:0 0 20px}
 .mk-wrap .focus-card{margin:0;position:relative;z-index:3}
@@ -45,9 +45,9 @@ def card(i,dark,extra_cls='',ok=False,door=True,n=3):
   return f'''<div class="focus-card mk-pad {extra_cls}">{'<span class="mk-ok">Pagado ✓</span>' if ok else ''}<div class="mk-band"><img src="{uri(k,'night' if dark else 'day')}" style="object-position:{pos}"></div><div class="eyebrow">Tu próximo pago</div><div class="big">{amt}</div><p class="linea">{name}<br>Toca pagar el {day}.</p>{'' if ok else '<button class="btn wide apricot">Ya pagué</button>'}{'' if ok else d}</div>'''
 def done(dark):
   return f'''<div class="focus-card mk-pad"><div class="mk-band" style="height:128px"><img src="{uri('sunrise','night' if dark else 'day')}" style="object-position:50% 46%"></div><div class="eyebrow">Tu próximo pago</div><div class="focus-title">Todo lo de este mes está pagado</div><p class="focus-body">₡520,000 en total. Nada más que hacer hasta tu día de pago, el 24.</p><button class="door"><span>Ver los 3 pagos del mes</span><span class="chev">›</span></button></div>'''
-def A(dk,first=0,left=2,top_cls='',ok=False):
+def A(dk,first=0,left=2,top_cls='',ok=False,n=3):
   e=''.join(f'<div class="mk-edge e{j+1}"></div>' for j in range(left))
-  return f'<div class="mk-wrap mk-A" style="margin-bottom:{20+9*left}px">{e}{card(first,dk,top_cls,ok)}</div>'
+  return f'<div class="mk-wrap mk-A" style="margin-bottom:{20+9*left}px">{e}{card(first,dk,top_cls,ok,n=n)}</div>'
 def B(dk):
   thumbs=''.join(f'<div class="mk-peek p{j}"><img src="{uri(PAY[j][3],"night" if dk else "day")}" style="object-position:{PAY[j][4]}"><div class="n">{PAY[j][0]}<small>Toca pagar el {PAY[j][2]}.</small></div><div class="a">{PAY[j][1]}</div></div>' for j in (1,2))
   return f'<div class="mk-wrap">{card(0,dk)}{thumbs}</div>'
@@ -56,7 +56,7 @@ def PAYF(dk,step):
   if step==1: # la de arriba se va de lado, la siguiente sube
     return f'<div class="mk-wrap" style="margin-bottom:29px"><div class="mk-edge e1"></div><div style="position:relative;z-index:2">{card(1,dk,"mk-rise")}</div><div style="position:absolute;inset:0;z-index:4">{card(0,dk,"mk-half",ok=True)}</div></div>'
   if step==2: return A(dk,1,1)
-SCW={'W-tarjeta':lambda dk:A(dk,0,2),'W-prestamo':lambda dk:A(dk,1,1),'W-cuotas':lambda dk:A(dk,3,0),'W-pago-1':lambda dk:PAYF(dk,1)}
+SCW={'W-tarjeta':lambda dk:A(dk,0,2),'W-prestamo':lambda dk:A(dk,1,1),'W-cuotas':lambda dk:A(dk,3,0,n=4),'W-pago-1':lambda dk:PAYF(dk,1)}
 SC={'A':lambda dk:A(dk),'B':B,'C':C,'A-pago-1':lambda dk:PAYF(dk,1),'A-pago-2':lambda dk:PAYF(dk,2),'A-todo-pagado':lambda dk:'<div class="mk-wrap">'+done(dk)+'</div>'}
 async def main():
   async with async_playwright() as p:
