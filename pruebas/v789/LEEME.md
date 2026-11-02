@@ -7,6 +7,7 @@ CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python pruebas/v789/
 cd pruebas && FONTCONFIG_FILE=$PWD/letra-angosta.conf SOLO=e08,e02,e10 python v789/emoji.py ../app            # con la letra angosta
 V788=<carpeta>/app                # la v7.88 congelada, para e01 («se ve como en la v7.88») y e05 («la v7.88 abre un archivo con e»)
 pruebas/v789/viejas.sh [carpeta]  # las pruebas viejas de la última viñeta de 6ac.3 (LETRA=angosta también corre botonestest y margenestest con la otra letra)
+cd pruebas && python v789/rev4.py ../app   # revisión 4 (H-A, H-B, H-C, H-E): un caso por hallazgo, SOLO=h_a; falla con 368f711c y pasa con 13c6ab6a (la escribió otro agente; ver su encabezado sobre el reloj fijo)
 ```
 
 ## La v7.88 que usan e01 y e05
