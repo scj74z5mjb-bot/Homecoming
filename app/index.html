@@ -3155,8 +3155,8 @@ const amtGroup=s=>{let o='';for(let k=s.length;k>0;k-=3)o=(k>3?',':'')+s.slice(M
 const amtIn=x=>x==null||x===''||!isFinite(+x)?'':Number(x).toLocaleString('en-US',{useGrouping:true,maximumFractionDigits:20});
 /* un texto pegado o dictado se lee como lo lee num() (coma o punto de miles, coma decimal, símbolos e invisibles) pero devuelve dígitos, sin pasar por un Number: así 25 cifras no se redondean */
 /* v7.90 · 6ah D1 y D2 · si el texto trae un solo número, se lee solo ese número: sin «CRC», «colones», «Total:» ni el punto o la coma del final («₡350.000.» es ₡350,000). Un espacio entre miles cuenta si lo siguen tres cifras. Con dos números o ninguno, el texto queda como estaba (como hoy) */
-function amtOne(x){const s=String(x==null?'':x),m=s.match(/\d(?:[\d.,]|[\s\u00A0\u202F\u2009](?=\d{3}(?!\d)))*/g);return m&&m.length===1?m[0].replace(/[.,]+$/,''):s;}
-function amtNorm(raw){let v=amtOne(raw).trim().replace(/[\s₡¢$€£\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069]/g,'');
+function amtOne(x,k){const s=String(x==null?'':x),m=s.match(/\d(?:[\d.,]|[\s\u00A0\u202F\u2009](?=\d{3}(?!\d)))*/g);return m&&m.length===1?(k?m[0]:m[0].replace(/[.,]+$/,'')):s;} /* Revisión xhigh de D1–D3 (2 nov, C1) · k: lo que entra tecleado (varias teclas juntas) conserva el punto del final; solo lo pegado lo pierde */
+function amtNorm(raw,k){let v=amtOne(raw,k).trim().replace(/[\s₡¢$€£\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069]/g,'');
   if(/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(v))v=v.replace(/\./g,'').replace(',','.');else if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');else v=v.replace(/,/g,'');
   if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return v;}
 /* old: el texto del campo antes del cambio · raw: el de ahora · caret: dónde quedó el cursor · kind: el inputType del navegador · col: (P8 b, en todas las monedas) tres números después del punto son miles ·
@@ -3187,7 +3187,7 @@ function amtEdit(old,raw,caret,kind,col,sel){old=String(old||'');raw=String(raw)
   if(old==='0'&&rem===''&&paste&&!sel&&!hist&&/\d/.test(ins)){raw=ins;caret=ins.length;old='';}
   const bulk=/[.,]/.test(ins)&&(ins.length>1||paste);
   let int,frac;
-  if(bulk){[int,frac]=split(amtNorm(raw));if(frac!=null)frac=frac.slice(0,2);}
+  if(bulk){[int,frac]=split(amtNorm(raw,!paste));if(frac!=null)frac=frac.slice(0,2);}
   else{[int,frac]=split(raw);if(frac!=null){if(col&&frac.length===3){int+=frac;frac=null;}else{const po=old.indexOf('.');
     /* cierre de v7.60 (H8, regla 3 de M) · con céntimos de un dato (col apagado), un número que entra dentro de los céntimos no entra: el campo queda igual y el cursor donde estaba.
        Antes se cortaba al segundo decimal: «4,876.32» con un 5 después del punto quedaba «4,876.53» (se perdía el 2). En la parte entera sí entra, y ahí los céntimos se cortan a dos como siempre */
