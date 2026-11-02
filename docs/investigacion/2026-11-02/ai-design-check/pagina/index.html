@@ -42,6 +42,7 @@ details{margin:0 0 12px}summary{cursor:pointer;font-weight:600;padding:6px 0}
 <body>
 <main>
 <h1>Menos cara de AI</h1>
+<div class="ojo" style="border-left:3px solid #9A4B12;padding:8px 12px;margin:0 0 14px">Corrección (2 nov, tarde): la primera versión de esta página decía que los rótulos quedaban «a 15 px, como las cajitas». Las cajitas tienen 14 px. La imagen de la propuesta 1 ya va a 14 px; las maquetas juntas de abajo siguen a 15. Detalle en la segunda página.</div>
 <p class="lead">Revisión de la v7.91 (la que está en beta-prueba) con la skill <code>ai-design-check</code>. 2 de noviembre de 2026. Son solo propuestas: no se tocó la app.</p>
 
 <div class="box">
@@ -57,7 +58,7 @@ details{margin:0 0 12px}summary{cursor:pointer;font-weight:600;padding:6px 0}
 <h3><span class="num">1</span>Rótulos de las tarjetas sin mayúsculas</h3>
 <div class="meta"><span class="tag">Impacto alto</span><span class="tag">Costo bajo: CSS en 4 selectores, sin texto nuevo</span><span class="tag no">Choca con lo aprobado</span></div>
 <p>Regla de la skill: <i>no-decorative-uppercase</i> («sin rótulos chicos en mayúscula con letras separadas»). Hay 12 en las 4 pestañas: «TU PRÓXIMO PAGO», «DEBÉS EN TOTAL», «TU PLAN», «LO QUE TE QUEDA», «TU MES», «TU LISTA», «AHORRO DE EMERGENCIA» y otros.</p>
-<p>Propuesta: escribirlos como en las cajitas, con mayúscula solo en la primera letra, a 15 px y peso 600. El diccionario no cambia (es solo CSS). La maqueta también cambia tres rótulos chicos de Progreso: los grupos de logros, el pie de cada sticker y el rótulo de «La próxima» en Tu lista.</p>
+<p>Propuesta: escribirlos como en las cajitas, con mayúscula solo en la primera letra, a 14 px y peso 650 (lo mismo que hoy, sin las mayúsculas). El diccionario no cambia (es solo CSS). La maqueta también cambia tres rótulos chicos de Progreso: los grupos de logros, el pie de cada sticker y el rótulo de «La próxima» en Tu lista.</p>
 <img src="img/p1-rotulos.jpg" alt="Tu plata antes y después: los rótulos LO QUE TE QUEDA y LO BÁSICO HASTA TU DÍA DE PAGO pasan a Lo que te queda y Lo básico hasta tu día de pago" loading="lazy">
 <div class="cap"><span>Antes</span><span>Después (maqueta)</span></div>
 <div class="choque"><b>Choca con:</b> spec 6m.7 («"TU PRÓXIMO PAGO" y los rótulos de las tarjetas siguen en mayúscula») y la base de v6.15 («los eyebrows en mayúsculas pequeñas»). Solo se hace si decidís reabrir 6m.7.</div>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menos cara de AI, tanda 2</title>
+<style>
+:root{--bg:#F6F1E7;--card:#FBF8F2;--text:#252B3A;--muted:#5C6272;--hair:#DDD6C8;--accent:#304DB5;--ok:#25664F;--okbg:#E2F0E8;--warn:#9A4B12;--warnbg:#FBE9DC;--chip:#ECE6DA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171A22;--card:#20242E;--text:#ECEAE4;--muted:#A6ABB8;--hair:#363B48;--accent:#9DB0F2;--ok:#8FD3B4;--okbg:#1F3A30;--warn:#F2B98E;--warnbg:#3D2A1C;--chip:#2A2F3B}}
+:root[data-theme="dark"]{--bg:#171A22;--card:#20242E;--text:#ECEAE4;--muted:#A6ABB8;--hair:#363B48;--accent:#9DB0F2;--ok:#8FD3B4;--okbg:#1F3A30;--warn:#F2B98E;--warnbg:#3D2A1C;--chip:#2A2F3B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+h1{font:400 2rem/1.15 Georgia,serif;margin:0 0 6px}
+h2{font:400 1.45rem/1.25 Georgia,serif;margin:40px 0 12px}
+h3{font-size:1.05rem;margin:18px 0 6px}
+p{margin:0 0 12px}
+.lead{color:var(--muted);margin-bottom:22px}
+.box{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:18px 18px 8px;margin:0 0 18px}
+img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--hair);margin:10px 0 6px}
+.cap{font-size:.875rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+.tag{display:inline-block;font-size:.8125rem;padding:2px 10px;border-radius:999px;background:var(--chip);margin:0 6px 6px 0}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}
+.reco{border-left:3px solid var(--ok);padding:8px 12px;background:var(--okbg);border-radius:0 10px 10px 0;margin:10px 0}
+.ojo{border-left:3px solid var(--warn);padding:8px 12px;background:var(--warnbg);border-radius:0 10px 10px 0;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid figure{margin:0}.grid figcaption{font-size:.875rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9375rem;margin-bottom:12px}
+td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:.875rem;color:var(--muted)}
+ul{padding-left:20px}li{margin:0 0 6px}
+details{margin:0 0 10px}summary{cursor:pointer;font-weight:600;padding:6px 0}
+@media (max-width:520px){h1{font-size:1.7rem}.grid{grid-template-columns:1fr}td,th{padding:6px 3px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Menos cara de AI, tanda 2</h1>
+<p class="lead">Lo que pediste el 2 de noviembre a las 3:47 p. m.: tus respuestas, los montos que no están centrados y los números con contexto. Son maquetas sobre una copia de la v7.91. La app no se tocó.</p>
+
+<div class="box">
+<h3 style="margin-top:0">Lo que necesito de vos</h3>
+<ul>
+<li><b>Montos centrados:</b> ¿los centramos como en la maqueta?</li>
+<li><b>Números con contexto:</b> ¿cuál de las 3 opciones? Recomiendo la A.</li>
+</ul>
+<p class="small">Te dejo las dos preguntas en tarjetas en el hilo. Todo lo de aquí está medido en Chromium a 440 px. Nada está comprobado en iPhone, y la letra de las capturas no es la del iPhone.</p>
+</div>
+
+<h2>1 · Rótulos sin mayúsculas: ¿se ven chicos?</h2>
+<p><b>Me corrijo primero:</b> en la primera página dije que el cambio los dejaba a 15 px «como las cajitas». Está mal: las cajitas tienen 14 px y peso 650, igual que los rótulos de hoy. Lo halló la revisión.</p>
+<p>Con la corrección, la propuesta es más simple: la misma letra de 14 px, pero con mayúscula solo en la primera letra, exactamente como las cajitas. Respuesta corta: <b>la letra es del mismo tamaño, pero la palabra se ve más chica</b>, porque las minúsculas son más bajas y más angostas que las mayúsculas.</p>
+<table>
+<tr><th></th><th>Hoy</th><th>A 14 px (como las cajitas)</th><th>A 15 px</th></tr>
+<tr><td>Letra</td><td class="n">14 px, MAYÚSCULA</td><td class="n">14 px, 650</td><td class="n">15 px, 600</td></tr>
+<tr><td>Ancho de «Debés en total»</td><td class="n">128 px</td><td class="n">96 px</td><td class="n">102 px</td></tr>
+</table>
+<img src="img/r-antes.jpg" alt="Debés en total en mayúscula, como está hoy" style="max-width:440px">
+<div class="cap"><span>Hoy: «DEBÉS EN TOTAL»</span></div>
+<img src="img/r-despues.jpg" alt="Debés en total a 14 px con mayúscula solo en la primera letra" style="max-width:440px">
+<div class="cap"><span>A 14 px, como las cajitas</span></div>
+<img src="img/r-15.jpg" alt="Debés en total a 15 px con mayúscula solo en la primera letra" style="max-width:440px">
+<div class="cap"><span>A 15 px</span></div>
+<img src="img/r-cajitas.jpg" alt="Rótulos de las cajitas de Hoy, a 14 px" style="max-width:440px">
+<div class="cap"><span>Las cajitas de Hoy, a 14 px</span></div>
+<p class="small">En una computadora las imágenes van a tamaño real. En tu Pro Max se ven al 93 % y en un teléfono de 390 px al 81 %.</p>
+<div class="reco">Recomiendo la de 14 px. Es la regla que ya usan las cajitas, y la escala del spec (F1) dice «14 px rótulos». La de 15 px rompería esa escala y haría los rótulos de las tarjetas distintos de los de las cajitas. Si en beta-prueba la de 14 te parece chica, se sube a 15 con una línea.</div>
+<div class="ojo">Tu sí reabre el spec 6m.7, que dice que «TU PRÓXIMO PAGO» y los rótulos de las tarjetas siguen en mayúscula. Primero se cambia el spec y después App.</div>
+
+<h2>2 · Montos que no están centrados</h2>
+<p>Tenés razón. Saqué del código la lista de todos los montos grandes de las 4 pestañas (19) y medí la tinta de los que tienen algo arriba y abajo, del rótulo de arriba a la línea de abajo. Los grandes tienen más del doble de aire arriba que abajo: 23 px arriba y 10 abajo. Por eso el monto se ve pegado a la línea de abajo y lejos del rótulo.</p>
+<table>
+<tr><th>Monto</th><th class="n">Arriba</th><th class="n">Abajo</th><th class="n">Con el cambio</th></tr>
+<tr><td>Debés en total, Tu plan, Lo básico, Ahorro de emergencia (Progreso)</td><td class="n">23</td><td class="n">10</td><td class="n">16 / 16</td></tr>
+<tr><td>Tu próximo pago (Hoy)</td><td class="n">15</td><td class="n">9,5</td><td class="n">12 / 12,5</td></tr>
+<tr><td>Cajitas (₡41,292, ₡1,800,000, ₡1,300…)</td><td class="n">13</td><td class="n">6</td><td class="n">13 / 13</td></tr>
+<tr><td>Deudas, una por una (₡620,000)</td><td class="n">13</td><td class="n">7</td><td class="n">10 / 10</td></tr>
+</table>
+<p class="small">En px de pantalla, medido por tinta en Chromium a 440 px. En las cajitas con palabras («22 días», «mar. 2027») queda una diferencia de 2,5 a 4 px por la forma de las letras. 4 de los 19 no se pudieron medir así porque no tienen línea arriba o abajo («1,935 h», el tercer préstamo del carrusel, el «56» del tarrito y el «4» de Entradas y salidas). «Lo que te queda» de Tu plata no tiene línea abajo. A los lados está bien: todos empiezan a 1 px o menos del rótulo.</p>
+<img src="img/c-deudas.jpg" alt="Debés en total antes y después: el monto queda a la misma distancia del rótulo y de En 3 deudas">
+<div class="cap"><span>Antes</span><span>Centrado</span></div>
+<img src="img/c-hoy.jpg" alt="Tu próximo pago antes y después">
+<div class="cap"><span>Antes</span><span>Centrado</span></div>
+<img src="img/c-cajitas.jpg" alt="Cajitas de Tu plata antes y después: la línea de abajo baja unos px">
+<div class="cap"><span>Antes</span><span>Centrado</span></div>
+<p><b>Costo:</b> bajo. Son 5 reglas de CSS y no cambia ningún texto. Las tarjetas grandes quedan casi del mismo alto (1 px menos); las cajitas crecen 7 px. Hay que correr las pruebas de márgenes y botones.</p>
+<div class="ojo">Esto choca un poco con lo aprobado: el spec 6m.2 dice «rótulo arriba y número debajo, a 12 px». Eso no cambia; lo que cambia es el aire de abajo, para que el número quede en el medio. Necesita tu sí.</div>
+
+<h2>3 · Espacios con ritmo</h2>
+<p>Medí los espacios entre todas las tarjetas. Casi todos ya son de 18 px, así que el cambio es chico. Se salen dos, de 22 px, que pasan a 18:</p>
+<ul>
+<li><b>Progreso:</b> debajo del tarrito.</li>
+<li><b>Tu plata:</b> antes de «Anotar a mano».</li>
+</ul>
+<img src="img/e-prog.jpg" alt="Progreso antes y después: 4 px menos entre el tarrito y Tu lista">
+<div class="cap"><span>Antes</span><span>Con ritmo</span></div>
+<img src="img/e-plata.jpg" alt="Tu plata antes y después: 4 px menos antes de Anotar a mano">
+<div class="cap"><span>Antes</span><span>Con ritmo</span></div>
+<p class="small">Me corrijo: en la primera página dije que debajo de la pila de Hoy sobraban 34 px. Lo medí a la vista y no es así: hay unos 29 px de la pila a «Anotar un pago extra» y unos 28 desde ahí hasta las cajitas. Ya está pareja, así que no se toca. La medida automática no veía los bordes claros de la pila. Dijiste «dale», así que van a App solo estos dos. Costo: muy bajo, 2 reglas de CSS. Es un cambio que casi no se ve.</p>
+
+<h2>5 · «Cajas dentro de tarjetas», explicado</h2>
+<p>Es cuando, dentro de una tarjeta, hay otra cajita con su propio borde. Por ejemplo, «Apartá al mes» dentro de «Gastos del año»:</p>
+<img src="img/p4-anidadas.jpg" alt="Gastos del año con la cajita Apartá al mes adentro" style="max-width:360px">
+<p>La skill dice que eso se ve a plantilla. Pero vos ya aprobaste esa forma en el spec 6m.2, el 17 de octubre. No la propongo, así que no tenés que hacer nada.</p>
+
+<h2>Números con contexto</h2>
+<p>Hoy, «1,935 h» está solo. No dice si eso es mucho, poco, ni si va bajando. Hice 3 opciones para la cajita de Hoy:</p>
+<div class="grid">
+<figure><img src="img/x-base.jpg" alt="Cajita de horas como está: 1,935 h solo"><figcaption>Hoy: el número solo</figcaption></figure>
+<figure><img src="img/x-ctxA.jpg" alt="Opción A: 1,935 h y debajo 56 h menos desde que empezaste"><figcaption><b>A</b> · «56 h menos desde que empezaste»</figcaption></figure>
+<figure><img src="img/x-ctxB.jpg" alt="Opción B: 1,935 h y debajo unos 11 meses de trabajo"><figcaption><b>B</b> · «unos 11 meses de trabajo»</figcaption></figure>
+<figure><img src="img/x-ctxC.jpg" alt="Opción C: 1,935 h con una línea que baja y 56 h menos desde junio"><figcaption><b>C</b> · una línea de los últimos 6 meses</figcaption></figure>
+</div>
+<table>
+<tr><th>Opción</th><th>De dónde sale</th><th>Matemática nueva</th></tr>
+<tr><td><b>A</b></td><td>Es el mismo número del tarrito de Progreso («56 h»): lo que tus pagos le bajaron a la deuda, sin los intereses, en horas. Lo comprobé: las dos dan 56.</td><td>No. Solo se muestra en otro lugar.</td></tr>
+<tr><td><b>B</b></td><td>1,935 ÷ 173 horas al mes = 11,2 meses. Usa el mismo 173 de toda la app.</td><td>Una división nueva y un redondeo.</td></tr>
+<tr><td><b>C</b></td><td>Rehace la deuda de cada fin de mes con los pagos anotados.</td><td>Sí, y tiene casos difíciles: deudas agregadas después, deudas quitadas, intereses.</td></tr>
+</table>
+<div class="reco"><b>Recomiendo la A.</b> Dice lo que importa (que vas bajando), cuadra con Progreso y no trae cuentas nuevas. La B es buena para alguien que recién empieza y todavía no tiene pagos. Podría ser la frase cuando A da 0 h. La C se ve bonita, pero es la que más se puede equivocar antes de la beta.</div>
+<p class="small">A 440 px, las frases de A y B ocupan dos renglones y esa cajita queda más alta que la de al lado; en un teléfono más angosto, más. Otra forma de decir A, con las palabras que ya usa la app: «56 horas más cerca de casa».</p>
+<p class="small">La línea de la C queda plana en octubre y noviembre porque los datos de ejemplo no tienen pagos esos meses. Con la A pasa algo parecido: con 0 pagos diría «0 h menos». Ese caso hay que decidirlo en el spec.</p>
+<h3>De noche y a 320 px</h3>
+<img src="img/x-A-noche.jpg" alt="Opción A de noche, antes y después">
+<div class="cap"><span>Antes</span><span>A, de noche</span></div>
+<img src="img/x-C-noche.jpg" alt="Opción C de noche, antes y después">
+<div class="cap"><span>Antes</span><span>C, de noche</span></div>
+<div class="grid">
+<figure><img src="img/x-A-320.jpg" alt="Opción A a 320 px, cajitas en columna"><figcaption>A a 320 px</figcaption></figure>
+<figure><img src="img/x-C-320.jpg" alt="Opción C a 320 px, cajitas en columna"><figcaption>C a 320 px</figcaption></figure>
+</div>
+<h3>Lo mismo en «Debés en total»</h3>
+<img src="img/x-deudas.jpg" alt="Debés en total antes y después: En 3 deudas. Ya le bajaste ₡475,051.">
+<div class="cap"><span>Antes</span><span>«En 3 deudas. Ya le bajaste ₡475,051.»</span></div>
+<p class="small">₡475,051 es lo que bajó la deuda: pagaste ₡825,000 y el resto se fue en intereses y en la póliza del carro. Podría ser una buena lección para la gente («de ₡825,000, ₡331,949 fueron intereses»), pero eso es otra frase y otra decisión.</p>
+<div class="ojo">Cualquier opción trae texto nuevo en español y en inglés. Primero va al spec, después a Revisión de la matemática (B y C) y después a App.</div>
+
+<h2>Todo junto</h2>
+<p>Rótulos a 14 px (1), montos centrados (2) y ritmo (3) a la vez. No incluye los títulos a peso normal: dijiste que no te mata, así que lo dejo fuera hasta que lo pidás.</p>
+<details open><summary>Hoy</summary><img src="img/j-tab0.jpg" alt="Hoy completo, antes y después con los tres cambios"><div class="cap"><span>Antes</span><span>Después</span></div></details>
+<details><summary>Hoy, de noche</summary><img src="img/j-tab0-noche.jpg" alt="Hoy completo de noche, antes y después"><div class="cap"><span>Antes</span><span>Después</span></div></details>
+<details><summary>Deudas</summary><img src="img/j-tab1.jpg" alt="Deudas completa, antes y después"><div class="cap"><span>Antes</span><span>Después</span></div></details>
+<details><summary>Tu plata</summary><img src="img/j-tab2.jpg" alt="Tu plata completa, antes y después"><div class="cap"><span>Antes</span><span>Después</span></div></details>
+<details><summary>Progreso</summary><img src="img/j-tab3.jpg" alt="Progreso completa, antes y después"><div class="cap"><span>Antes</span><span>Después</span></div></details>
+
+<h2>Tus respuestas, como las leí</h2>
+<table>
+<tr><th>#</th><th>Dijiste</th><th>Lo que hago</th></tr>
+<tr><td>1</td><td>Sí, si no se ve muy chico</td><td>No te lo puedo confirmar del todo: la letra es la misma, pero la palabra se ve más chica. Va a 14 px, y lo mirás en beta-prueba antes de que pase a la versión que usan los demás.</td></tr>
+<tr><td>2</td><td>Títulos: «no me mata»</td><td>Lo leí como «no». No va.</td></tr>
+<tr><td>3</td><td>Espacios: «dale»</td><td>Va a App.</td></tr>
+<tr><td>4</td><td>Esquinas: la recomendación</td><td>Se quedan como están.</td></tr>
+<tr><td>5</td><td>«No entendí»</td><td>Explicado arriba. No hay nada que hacer.</td></tr>
+<tr><td>6</td><td>Enlaces: la recomendación</td><td>Siguen en índigo.</td></tr>
+</table>
+<p class="small">Herramientas: <code>shots3.py</code> (maquetas), <code>montos.py</code>, <code>rotulos.py</code> y <code>huecos.py</code> (medidas por tinta), en el repo, en docs/investigacion/2026-11-02/ai-design-check/.</p>
+</main>
+</body>
+</html>
