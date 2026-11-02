@@ -4675,7 +4675,7 @@ Wilmer contestó la tanda del 2 nov con tarjetas: K016 «A» (18:41:54Z), R6 b �
 ### 6aj.3 · Atrás regresa a la pestaña de donde venías (P064 A)
 1. Excepción a la regla de «Atrás deslizando» (arriba, «desde Deudas, Ahorro o Progreso, vuelven a Hoy»): cuando una fila o un botón **dentro de una pestaña que no es Hoy** te lleva a **otra pestaña que no es Hoy** (por ejemplo la fila del ahorro de «Tu mes», de Tu plata a Progreso), la app recuerda la pestaña y la altura de donde venías, y eso cuenta como un paso más del historial.
 2. Atrás (el gesto del iPhone o el botón del navegador) te regresa a esa pestaña, a esa altura. Otro Atrás sigue la regla de siempre (vuelve a Hoy).
-3. Tocar una pestaña de abajo o el logo, o cualquier otro camino que cambie de pestaña (también «Borrar todo», restaurar o terminar Armá tu plan), borra lo recordado: las pestañas de abajo siguen como hoy. En el código, cada dibujo de la pantalla con otra pestaña lo borra (revisor de la v7.92, hallazgo 3).
+3. Tocar una pestaña de abajo o el logo, o cualquier otro camino que cambie de pestaña (también «Borrar todo», restaurar o terminar Armá tu plan), borra lo recordado: las pestañas de abajo siguen como hoy. En el código, cada dibujo de la pantalla con otra pestaña lo borra (revisor de la v7.92, hallazgo 3). Restaurar se queda en Progreso, así que lo borra aparte (2.º revisor de la v7.92, hallazgo 1).
 4. Recordar es un solo paso: si desde ahí otra fila salta a una tercera pestaña, Atrás regresa a la segunda.
 5. Al recargar no se recuerda nada: la app vuelve a Hoy, como ahora.
 6. Va primero a un enlace de prueba aparte. No comprobado con el gesto del iPhone hasta que Wilmer lo pruebe.
