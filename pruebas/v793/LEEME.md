@@ -91,3 +91,52 @@ Copias de la app de la v7.93 en el scratchpad, con un cambio cada una (no se sub
   ejemplo en inglés.
 - El 31 en noviembre («el 30 de noviembre», «November 30th») sale de la lectura de `dueThisMonth` en el spec; pasa con la v7.93.
 - No comprobado en iPhone ni con la letra de Apple.
+
+## pagodemas.py: lo pagado de más sale de «Lo que te queda» (spec 6ak.1, v7.93)
+
+`pagodemas.py` es la prueba independiente de 6ak.4 para 6ak.1 (K039 A). La escribió un agente que no construyó la v7.93, desde el texto de
+6ak.1 y 6ak.4 (con 6t.1, 6y.1 y 6q.2 N6/N8 de contexto) y la técnica de la Revisión xhigh del 2 nov
+(`/mnt/project-files/revision/k039-6ak1-revision-2026-11-02.md` y sus sondas). Lo esperado sale del spec, no del código. De la app se usa lo
+que ya existía en la v7.92 para llegar (estado en localStorage, `S`, `tab`, `render`, «Ya pagué» de Hoy) y para leer: «Tu mes» (`#payOrder`,
+`#mnTot`), Hoy (`#untilCard`, la tarjeta del pago), las cajitas y la hoja de la quincena del PRO (`#pfQ1`, `#pfQ2`, `#pfQB1`, `#pfQB2`) y, como
+la sonda de Revisión, `monthPayments()` (los campos `plan`, `amount`, `paid`, `all`, `rest` que nombra el spec), `dueThisMonth` y `d1State`.
+Lo pagado a cada deuda este mes (`paidR`) lo calcula la prueba desde los pagos que ella misma escribe.
+
+```
+cd pruebas
+export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+python v793/pagodemas.py                       # la app de ../app
+python v793/pagodemas.py /ruta/a/otra/app      # otra carpeta (la v7.92: git worktree add /tmp/claude-0/t793pm 02062f67)
+SOLO=ej25,ej40,todo,quincena,cubierto,azar python v793/pagodemas.py
+FONTCONFIG_FILE=$PWD/letra-angosta.conf python v793/pagodemas.py
+```
+
+La copia de la v7.92 para los controles de «no cambia» sale de `git archive 02062f67 app` (o `V792=<carpeta>`). Reloj fijo: 10 nov 2026,
+10:00 (Costa Rica); el caso `azar` usa además el 3, 20 y 30 nov. Ejemplo del spec: ₡1,000,000, lo básico ₡400,000, gastos del año ₡28,708 (uno
+de ₡344,496), sin ahorro, pago al mes ₡30,000 (Tarjeta A ₡10,000 el 5, Tarjeta B ₡20,000 el 20, al 24 %), día de pago 24. Cada caso imprime un
+JSON con lo que falla y termina con assert. `ok_control_*` pasan con la v7.92 y la v7.93; los demás `ok_*` son lo nuevo y fallan con la v7.92.
+
+| Caso | Qué comprueba |
+|---|---|
+| `ej25` | «Ya pagué» ₡25,000 a la Tarjeta A: «Pagado ✓ −₡25,000» (con ✓) y «Por pagar −₡20,000»; «Lo que te queda» ₡526,292; Hoy «Hasta tu día de pago» ₡526,292. ES a 390 y EN a 320. Controles: antes «Por pagar −₡30,000» y ₡541,292; el pago quedó anotado; partes del plan 10,000 y 20,000; la lista «Pagos de este mes» igual que la v7.92 con el mismo pago. |
+| `ej40` | ₡40,000: «Pagado ✓ −₡40,000» y «Por pagar −₡20,000» (la v7.92: «Pagadas 1 de 2 −₡30,000»); ₡511,292; Hoy igual. |
+| `todo` | Las dos pagadas, una de más (A ₡25,000 + B lo que propone = ₡45,000; A lo que propone + B ₡50,000 = ₡60,000): «Pagadas este mes ✓ −{total}», «Lo que te queda» = 1,000,000 − 400,000 − total − 28,708, y la tarjeta de Hoy «{total} en total» cuadra con «Hasta tu día de pago». |
+| `quincena` | PRO, «Por quincena» con ₡500,000 del 1 al 15. Deudas de cada caja = Sale − lo básico de la mitad − gastos del año de la mitad: con ₡25,000 a A, 25,000 y 20,000; con ₡40,000, 40,000 y 20,000; con B ₡50,000, 10,000 y 50,000; cajitas y «Lo que te queda» de 6ak.1. Controles: sin pagos 10,000 y 20,000; A con la marca «Sí, era todo» (₡6,000, escrito en el estado: la hoja no pregunta con un pago que es todo intereses) 6,000 y 20,000; las cajitas suman «Lo que te queda». |
+| `cubierto` | Pago de la bienvenida ₡15,000 (`pre`, sin deuda), Tarjeta A mínimo ₡10,000 el 20, pago al mes ₡10,000. Un pago de ₡12,000 a la A (estaba en `cov`): «Lo que te queda» ₡544,292 (D = 27,000) en Tu plata y Hoy. Controles: sin ese pago, modo «cubierto» con A en `cov`, ₡556,292; con ₡5,000, D = 25,000 («Pagado ✓ −₡20,000», «Por pagar −₡5,000»). |
+| `azar` | 240 estados (semilla 793): pagos de más, a medias, con marca, «extra», del mes pasado, deudas quitadas, pagos de la bienvenida, cuotas, deudas terminadas; PRO en ~35 %. Las filas «Tus deudas» suman D de 6ak.1 (±₡1); «Lo que te queda» = 600,000 − D (±₡1); «Por pagar» = Σ round(amount) de las filas sin pagar (±₡1, N1 de la Revisión; cuántos no son exactos se imprime en `por_pagar_exacto`); la cajita «Primera» = a1 − ⌊lo básico ÷ 2⌋ − dA. Controles: Hoy = «Tu mes»; las cajitas suman; sin pagos de más, D igual y «Tu mes», Hoy y las cajitas iguales a la v7.92 (sin el mes de «Toca pagar», que es 6ak.3); 24 estados recargados dan lo mismo. |
+
+Medido el 2 nov:
+
+| Caso | v7.93 (db3ea478) | v7.92 (02062f67) | mutante C1 (proQuin con `plan`) |
+|---|---|---|---|
+| `ej25` | pasa | falla 6 de 6 (la v7.92: «Por pagar −₡5,000», ₡541,292) | — |
+| `ej40` | pasa | falla 6 de 6 («Pagadas 1 de 2 −₡30,000», ₡541,292) | — |
+| `todo` | pasa | falla 6 de 6 («Pagadas este mes ✓ −₡30,000», ₡541,292 con «₡45,000 en total») | — |
+| `quincena` | pasa | falla 9 de 9 (10,000 y 20,000 siempre) | falla 4 (25,000 → 10,000 en la primera caja; la segunda 35,000) |
+| `cubierto` | pasa | falla 3 de 3 (₡546,292, «Pagadas este mes ✓ −₡25,000») | — |
+| `azar` | pasa (158 estados con pagos de más, 82 sin; «Por pagar» a ₡1 de lo que falta en 6) | falla las 4 (filas ≠ D en 152, «Por pagar» ≠ lo que falta en 98, cajita en 38) | — |
+
+En las dos versiones los controles pasan y no hay errores de consola. Las dos letras (la del contenedor y `letra-angosta.conf`) dan lo mismo.
+El mutante C1 es una copia de la v7.93 con `proQuin` sumando `plan` en vez de máx(plan, lo pagado) (solo para ver fallar la prueba; no se sube).
+
+**No comprobado:** iPhone; noche (esta prueba no mide colores ni anchos).
