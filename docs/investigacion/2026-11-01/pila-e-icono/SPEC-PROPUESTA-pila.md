@@ -91,7 +91,9 @@ La franja de la app no usa `object-position`, sino un margen negativo (`.franja>
 5. Tema: de noche, t3, t5 y t8 usan su recorte de noche; los otros 13 usan el de día.
 6. Los bordes llevan `aria-hidden`. Botones y márgenes (`botonestest.py`, `margenestest.py`) siguen en verde a 320, 360 y 390, de día y de noche.
 
-## Preguntas abiertas (con la recomendada)
+## Preguntas abiertas: DECIDIDAS como la recomendada
+
+Wilmer, 2 nov 18:40:03Z, en el chat del project: «Estoy de acuerdo» (punto 3 de su mensaje; la directora lo leyó como respuesta a estas 4). Los «supuestos de Diseño» de a.3, b.5 y d.3 quedan así decididos.
 
 1. **¿Cuántos bordes como máximo?** La maqueta dibujó 2 y la página decía «dos bordes finos». Recomendado: máximo 2, aunque falten más pagos. El número exacto está en «Ver los N pagos del mes».
 2. **¿Qué tamaño de dibujo entra a la app?** Recomendado: que App lo compare con el tamaño de la ventana que ya está en la app y elija el menor que se vea nítido en el iPhone. No comprobado en un iPhone.
