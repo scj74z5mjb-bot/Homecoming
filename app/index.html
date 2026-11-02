@@ -2345,7 +2345,7 @@ function bgPkInit(){const r=$('bgPR');if(!r||!bgCSel)return;const B=[...r.queryS
   ['pointerdown','touchstart','wheel'].forEach(n=>r.addEventListener(n,()=>{r.__skip=false;r.__to=null;r.__ptr=Date.now();},{passive:true}));
   r.addEventListener('focusin',ev=>{const b=ev.target.closest&&ev.target.closest('.bg-pe');if(!b||b.classList.contains('cen')||Date.now()-(r.__ptr||0)<600)return;go(+b.dataset.i,false);}); /* 6ac · el lector o Tab llevan el foco a uno: ese queda en el centro y escogido (2.ª revisión, H4; no comprobado con VoiceOver) */
   r.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.bg-pe');if(b)go(+b.dataset.i,true);});
-  r.addEventListener('keydown',ev=>{if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;ev.preventDefault();const k=B.findIndex(b=>b.classList.contains('cen')),i=(k<0?0:k)+(ev.key==='ArrowRight'?1:-1);go(i,true);const b=B[Math.max(0,Math.min(L.length-1,i))];if(b)b.focus();});
+  r.addEventListener('keydown',ev=>{if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;ev.preventDefault();const k=B.findIndex(b=>b.classList.contains('cen')),i=(k<0?0:k)+(ev.key==='ArrowRight'?1:-1);go(i,true);const b=B[Math.max(0,Math.min(L.length-1,i))];if(b)b.focus({preventScroll:true});}); /* revisión 4, H-B · sin preventScroll, el foco cortaba el deslizamiento suave y la fila no se movía */
   const o=$('bgEO'),f=$('bgEF'),inp=$('bgEI');
   if(o&&f&&inp){o.addEventListener('click',()=>{const on=!f.classList.contains('open');f.classList.toggle('open',on);o.setAttribute('aria-expanded',on?'true':'false');if(on)inp.focus();});
     inp.addEventListener('input',ev=>{if(ev.isComposing)return;const v=inp.value.trim();if(!v)return;
