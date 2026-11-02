@@ -2339,7 +2339,7 @@ function bgPkInit(){const r=$('bgPR');if(!r||!bgCSel)return;const B=[...r.queryS
     still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mark=i=>{i=Math.max(0,Math.min(L.length-1,i));B.forEach((b,k)=>{b.classList.toggle('cen',k===i);b.setAttribute('aria-pressed',k===i?'true':'false');b.tabIndex=k===i?0:-1;});
     if(bgCSel.e!==L[i]){bgCSel.e=L[i];bgEmoPaint();}};
-  const go=(i,smooth)=>{i=Math.max(0,Math.min(L.length-1,i));r.__skip=false;r.__to=smooth&&!still?i:null;try{r.scrollTo({left:i*W(),behavior:smooth&&!still?'smooth':'auto'});}catch(_){r.scrollLeft=i*W();}mark(i);};
+  const go=(i,smooth)=>{i=Math.max(0,Math.min(L.length-1,i));r.__skip=false;r.__to=smooth&&!still&&Math.round(r.scrollLeft/W())!==i?i:null; /* revisión 4, H-C · si ya está en el centro, no hay deslizamiento que esperar */try{r.scrollTo({left:i*W(),behavior:smooth&&!still?'smooth':'auto'});}catch(_){r.scrollLeft=i*W();}mark(i);};
   const i0=L.indexOf(bgCSel.e||'');r.__skip=i0<0;r.scrollLeft=i0<0?0:i0*W();if(i0>=0)B.forEach((b,k)=>b.classList.toggle('cen',k===i0));else B.forEach(b=>{b.setAttribute('aria-pressed','false');b.tabIndex=-1;}),B[0].tabIndex=0;
   let raf=0;r.addEventListener('scroll',()=>{if(raf||r.__skip)return;raf=requestAnimationFrame(()=>{raf=0;if(r.__skip)return;const k=Math.round(r.scrollLeft/W());if(r.__to!=null){if(k!==r.__to)return;r.__to=null;}mark(k);});},{passive:true}); /* 6ac · mientras la fila va sola al que tocaste, los que pasan por el centro no se escogen (2.ª revisión, H1) */
   ['pointerdown','touchstart','wheel'].forEach(n=>r.addEventListener(n,()=>{r.__skip=false;r.__to=null;r.__ptr=Date.now();},{passive:true}));
