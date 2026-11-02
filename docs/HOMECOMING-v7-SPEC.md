@@ -4610,3 +4610,38 @@ Origen: la ronda chica P059 (Wilmer, «Ok listo acepto», 30 oct 15:39:42Z), age
 
 ### 6ah.3 · Cómo se prueba
 Otro agente escribe una prueba por punto desde este texto, sin ver el código; cada una falla con la v7.89 y pasa con la v7.90. Después: pruebas viejas que miran hojas, Atrás y montos (v727test, v729test, journey, v751test, campostest, v780test, v770test, gratis, emoji), botones y márgenes con las dos letras, invariantes y mathcheck. Revisor Fable high y, para D1–D3, Revisión en xhigh.
+
+## 6ai, v7.91 (2 nov, borrador) · La pila de pagos de Hoy, con un dibujo por tipo de deuda (P068)
+Origen: propuesta de Diseño (`docs/investigacion/2026-11-01/pila-e-icono/SPEC-PROPUESTA-pila.md`, rama `claude/investigacion-finerd` @ 904d35f9, revisada por Fable high). Lo que aprobó Wilmer: la forma «A · Pila con bordes» (tarjeta, 2 nov 01:58:54Z); los 16 dibujos de día y de noche, «listo aprobado todo» (2 nov 09:18:33Z; `docs/DECISIONES.md`, PILA-ELEGIDOS); la rotación «Cada mes» (tarjeta, 2 nov 09:28:19Z). Página que vio: https://claude.ai/artifact/9eZEuYrJZjJMxxGF5w5Be7 (v10). No hay texto nuevo: «Pagado ✓» ya existe (`yv_row_paid`, ES y EN). El código no dibuja (regla 8): solo integra los archivos aprobados.
+
+### 6ai.1 · La forma
+1. La tarjeta grande de «Tu próximo pago» es la de arriba de la pila. Lo que dice y lo que abre no cambia. Los pagos que faltan son los de `monthPayments()` sin pagar, como hoy.
+2. Debajo asoman bordes finos, uno por cada pago que falta después del de arriba, **como máximo 2** (pregunta abierta 1, recomendada). El primero va 12 px más adentro que la tarjeta a cada lado y asoma 9 px; el segundo, 24 px adentro y asoma 18 px. Usan el fondo y el borde de la tarjeta, más oscuros: de día al 97 % y 94 % de brillo; de noche al 88 % y 78 %. Con un solo pago pendiente no hay bordes. La tarjeta de «Todo lo de este mes está pagado» va sin bordes y sigue como hoy (la ventana del amanecer en su franja).
+3. Los bordes son decorativos (`aria-hidden="true"`). «Ver los N pagos del mes ›» queda igual.
+
+### 6ai.2 · Al anotar un pago desde la tarjeta
+1. «Ya pagué» abre la hoja del pago como hoy. La pila se mueve **cuando el pago queda anotado y la hoja se cierra**, no al tocar el botón (también si en medio salió «¿Pagaste todo?»).
+2. La tarjeta pagada muestra «Pagado ✓» y sale hacia la derecha, corrida y girada +5° (sentido del reloj), con sombra, en menos de un segundo. Al mismo tiempo la siguiente sube a su lugar con su propio dibujo y queda un borde menos. La tarjeta que se va es una copia quieta (sin ids, inerte, `aria-hidden`); la pila nueva ya está dibujada debajo. Ese redibujo no lleva el fundido de `transition()`, así no se ven las dos animaciones a la vez.
+3. Solo se mueve si el pago se anotó desde la tarjeta de Hoy y al cerrar la hoja se sigue en Hoy. Desde la lista del mes, Deudas u otro lado, la pila se redibuja como hoy.
+4. Con «reducir movimiento» no hay movimiento: la siguiente aparece sin animación.
+5. **Deshacer** devuelve la tarjeta arriba sin animación y reaparece su borde (pregunta abierta 4, recomendada).
+6. El lector de pantalla anuncia lo mismo que hoy; la animación no agrega anuncios.
+
+### 6ai.3 · El dibujo de cada tarjeta
+1. La tarjeta de arriba lleva, en vez de la ventana, una banda con el dibujo del tipo de su deuda: tarjeta (`card`), préstamo (`loan`) o cuotas (`cuotas`).
+2. Tarjeta (6, en este orden): t3 cuaderno, t5 estado de cuenta, t6 billetera, t7 datáfono, t8 cuenta en la soda, t9b celular. Préstamo (6): p2 moto, p3 carro, p4 sala, j frente enrejado, k2 dos pisos con portón, l2 muro bajo con verja. Cuotas (4): cuotas (cocina con licuadora), c2 tele, c3 refri, c4 compu.
+3. De día, el dibujo de día; en modo oscuro, el de noche (el mismo mecanismo de la ventana).
+4. La banda es la de la maqueta que vio Wilmer: 118 px de alto, de borde a borde de la tarjeta, con la parte de abajo fundida al fondo de la tarjeta. Qué parte del dibujo se ve lo dice 6ai.5.
+
+### 6ai.4 · La rotación: cada mes
+1. El dibujo de cada tipo sale del mes de `today()` (hora del teléfono): índice = mes % n, con el mes de 0 (enero) a 11 y n la cantidad de dibujos del tipo. Todo el mes sale el mismo; el día 1 cambia. Enero da el primero de la lista.
+2. Dos deudas del mismo tipo llevan el mismo dibujo del mes (pregunta abierta 3, recomendada).
+3. **Cuotas por nombre.** Si el nombre de una deuda a cuotas dice tele, refri o compu, sale ese dibujo, en vez del del mes. El nombre se pasa a minúsculas, sin tildes, y se parte en palabras de letras y números; se mira de izquierda a derecha y gana la primera que calce. Tele (c2): «tele», «tv» o una palabra que empieza con «televis». Refri (c3): «refri» o una que empieza con «refrigerad». Compu (c4): «compu», «laptop» o una que empieza con «computador». Nunca un pedazo de adentro: «teléfono», «telecable», «refrigerio» y «cómputo» no calzan. «Televisora» da la tele (aceptado). El nombre solo se lee para elegir: no se muestra en ningún lado nuevo.
+4. Tarjeta y préstamo no miran el nombre.
+
+### 6ai.5 · Qué parte del dibujo se ve (recorte por tema)
+1. Cada dibujo tiene un recorte vertical, como `object-position` de la banda de 118 px con el dibujo a lo ancho de la tarjeta (los números de la maqueta, `final/recortes.json`). De noche cambian 3, para que se vea la lámpara: t3 56 % (día 78 %), t5 45 % (62 %), t8 30 % (66 %). Los otros 13 usan el mismo de día y de noche: t6 60, t7 64, t9b 80, p2 70, p3 75, p4 72, j 50, k2 50, l2 52, cuotas 60, c2 62, c3 52, c4 75.
+2. **Peso (pregunta abierta 2, la decide App).** La app ya pesa 8,4 MB. Cada dibujo entra solo con las filas que la banda puede mostrar entre 320 y 440 px de ancho con su recorte de ese tema (más un margen), a 1200 px de ancho (3 píxeles por punto en la tarjeta más ancha) y en WebP. La banda pone el pedazo en el mismo lugar que el dibujo entero: lo que se ve es igual. El peso medido se anota aquí al construir.
+
+### 6ai.6 · Cómo se prueba
+Otro agente escribe las pruebas desde este texto, y cada una falla con la v7.90: bordes con 1, 2, 3 y 5 pendientes y con todo pagado (0, 1, 2, 2, 0); anotar desde la tarjeta deja arriba la siguiente con su dibujo y un borde menos, y deshacer la devuelve; con «reducir movimiento» no hay transform ni transición; rotación con reloj fijo (enero el 0, febrero el 1, julio el 2 de cuotas y el 0 de tarjeta y préstamo; falla si el mes va de 1 a 12); cuotas por nombre con los casos de 6ai.4 y un nombre con HTML que no se ejecuta; de noche t3, t5 y t8 con su recorte; los bordes con `aria-hidden`; fotos de día y de noche a 320, 390 y 440, también con la densidad compacta. Después: botones y márgenes con las dos letras, hoytest, v780test, invariantes. Revisor Fable high.
