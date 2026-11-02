@@ -117,5 +117,7 @@
  "K053": "«El plan no termina» en planes que sí terminan",
  "K054": "Spec §5: falta la excepción H7 de intereses",
  "P084": "4 dibujos por tipo de deuda, que roten",
- "P085": "Revisar la app con ai-design-check: menos «cara de AI»"
+ "P085": "Revisar la app con ai-design-check: menos «cara de AI»",
+ "P086": "Montos que no están centrados («Debés en total» y otros)",
+ "P087": "Maqueta de números con contexto (contra qué comparar)"
 }
