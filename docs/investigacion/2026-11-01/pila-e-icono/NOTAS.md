@@ -15,3 +15,8 @@ Pedidos: P068 (Wil, 31 oct 01:52:25Z, tarjetas apiladas con imágenes de Weave) 
 - Medidas solo a 440 en Chromium: A +18 px de bordes, B +130 px sobre la A, C +10 px; esquinas de C a 10 px de la orilla a 440 y 320. La franja de la maqueta mide 118 px fijos; a 320 eso infla las medidas.
 - Página publicada: https://claude.ai/artifact/9eZEuYrJZjJMxxGF5w5Be7
 - `sheet.py`: arma hojas de contacto de las fotos para mirarlas.
+
+## Weave (2 nov)
+- Wil eligió «A · Pila con bordes» (tarjeta, 2 nov 01:58:54Z).
+- Prompts en `prompts-pila.json` (tarjeta, préstamo, cuotas; el texto común va primero). Referencias de estilo: ventana de Hoy y tarjetas (día), subidas a un archivo de Figma propio para tener una URL que Weave pueda leer (las URLs de Figma duran poco: se piden de nuevo antes de correr).
+- Cotización de Weave: 10 créditos por dibujo a 2K, 4:3 (7 a 1K). Tarjeta «Aprobar, 30 créditos» enviada a Wil. No se gastó nada todavía.
