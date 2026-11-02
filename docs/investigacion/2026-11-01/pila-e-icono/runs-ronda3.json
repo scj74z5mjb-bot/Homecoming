@@ -12,7 +12,7 @@
  "t9": "842b2c22-c408-4ddf-9e43-4a03eaab4b47",
  "p5": "7e161b93-4eb3-4d93-abc8-b6ea6c63ede6",
  "ronda4": {
-  "aprobado": "Wil 05:34:08Z \u00abA\u00bb (monta\u00f1as) y 05:34:16Z \u00abtodo credito que necesites\u00bb",
+  "aprobado": "Wil 05:34:08Z «A» (montañas) y 05:34:16Z «todo credito que necesites»",
   "p6_verja_lanzas": "e82bb3e6-1e3c-4f60-a766-17f5869fe8a5",
   "t9b_celular_apps": "83e0d27e-1623-49cf-a4bf-b69dd51a014c",
   "quedan": 2807.9
@@ -29,5 +29,12 @@
   "h2_dos_pisos": "8e530945-6fd5-41ed-bfd3-ddca9096288c",
   "i2_pegadas": "e4de21eb-b10a-4556-bfae-760d3b70bc0a",
   "quedan": 2757.9
+ },
+ "ronda6": {
+  "aprobado": "Wil 06:22:21Z, Aprobar 20 creditos (retoques G y H); pedido 06:12:14Z",
+  "g3_canal_motor": "76197337-dc42-4929-b17b-95692dc9695a",
+  "h3_solo_acera": "7989f9d0-0b37-4e6f-a5f6-28e5946152e9",
+  "referencias": "g2.png (Figma 4:2), h2 en jpg (Figma 5:2)",
+  "quedan": 2737.9
  }
 }
