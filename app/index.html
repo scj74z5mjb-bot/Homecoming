@@ -3953,11 +3953,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'way':shWay();break;
     case 'currency':S.cur=b.dataset.c;save();shCurrency();render(true);break;
     case 'cur-sheet':shCurrency();break; /* v7.64 · spec 6m.13 b */
-    case 'theme':{const keep={};const kn={};document.querySelectorAll('#view input').forEach(i=>{if(i.id){keep[i.id]=i.type==='checkbox'?i.checked:i.value;if(i.dataset.nt!=null)kn[i.id]=[i.dataset.n,i.dataset.nt];}}); /* cierre de v7.60 (H10) · kn: el dato que trae el campo (keepV) */const wt=document.querySelector('#wType .on');const wtv=wt?wt.dataset.v:null;const kerr={};['onbErr','wErr','syErr'].forEach(id=>{const e=$(id);if(e&&e.textContent&&!e.querySelector('.sr'))kerr[id]=e.textContent;}); /* revisión de v7.55 · el aviso de #wErr que es solo para el lector de pantalla no vuelve como texto a la vista */ /* v7.51 · EN-01-T4 · el aviso o el error que está en pantalla se guarda y se repone al cambiar el tema */
-      S.theme=isDark()?'light':'dark';save();applyTheme();render(true);
-      for(const id in keep){const el=$(id);if(!el)continue;if(el.type==='checkbox'){el.checked=keep[id];if(id==='wUnk'&&keep[id])el.dispatchEvent(new Event('change',{bubbles:true}));}else{el.value=keep[id];if(kn[id]){el.dataset.n=kn[id][0];el.dataset.nt=kn[id][1];}}}
-      if(wtv){const tb=document.querySelector(`#wType [data-v="${wtv}"]`);if(tb&&!tb.classList.contains('on'))tb.click();}
-      if($('wBudgetR'))wizBudgetPreview();if($('wFundR'))wizFundPreview();if($('wCuoR'))wizCuoPreview(); /* cierre de v7.56 (D7) · con el tipo ya puesto por «la siguiente compra», nadie volvía a calcular la línea de la compra a cuotas */for(const id in kerr){const e=$(id);if(e)e.textContent=kerr[id];}break;}
+    case 'theme':{keepView(()=>{S.theme=isDark()?'light':'dark';save();applyTheme();render(true);});break;}
     case 'theme-set':S.theme=b.dataset.t;save();applyTheme();if(SHCUR&&SHCUR.k==='set:theme')shSetField('theme');else shSettings();render(true);break; /* 16a · se queda en la hoja chica; al volver, Ajustes ya lo dice */
     case 'settings':shSettings(b.dataset.f);break;
     case 'sync-sheet':shSync();break; /* v7.52 · Ajustes B */
@@ -4022,7 +4018,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'yearly-remove':S.yearly=S.yearly.filter(x=>x.id!==id);save();closeSheet(true);render(true);break;
   }});
 document.addEventListener('change',e=>{ /* v7.66 · 6o.2 b · el aguinaldo ya no se guarda al salir del campo: lo guarda «Guardar» de la hoja del ingreso (ingSave) */if(e.target.id==='restoreFile'&&e.target.files[0]){restoreFromFile(e.target.files[0]);e.target.value='';}});
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{applyTheme();render(true);});
+/* v7.90 · 6ah B5 · lo de cambiar el tema guardando lo escrito (antes solo en el botón de tema) va en una función: también la usa el cambio de tema del teléfono */
+function keepView(go){const keep={};const kn={};document.querySelectorAll('#view input').forEach(i=>{if(i.id){keep[i.id]=i.type==='checkbox'?i.checked:i.value;if(i.dataset.nt!=null)kn[i.id]=[i.dataset.n,i.dataset.nt];}}); /* cierre de v7.60 (H10) · kn: el dato que trae el campo (keepV) */const wt=document.querySelector('#wType .on');const wtv=wt?wt.dataset.v:null;const kerr={};['onbErr','wErr','syErr'].forEach(id=>{const e=$(id);if(e&&e.textContent&&!e.querySelector('.sr'))kerr[id]=e.textContent;}); /* revisión de v7.55 · el aviso de #wErr que es solo para el lector de pantalla no vuelve como texto a la vista */ /* v7.51 · EN-01-T4 · el aviso o el error que está en pantalla se guarda y se repone al cambiar el tema */
+      go();
+      for(const id in keep){const el=$(id);if(!el)continue;if(el.type==='checkbox'){el.checked=keep[id];if(id==='wUnk'&&keep[id])el.dispatchEvent(new Event('change',{bubbles:true}));}else{el.value=keep[id];if(kn[id]){el.dataset.n=kn[id][0];el.dataset.nt=kn[id][1];}}}
+      if(wtv){const tb=document.querySelector(`#wType [data-v="${wtv}"]`);if(tb&&!tb.classList.contains('on'))tb.click();}
+      if($('wBudgetR'))wizBudgetPreview();if($('wFundR'))wizFundPreview();if($('wCuoR'))wizCuoPreview(); /* cierre de v7.56 (D7) · con el tipo ya puesto por «la siguiente compra», nadie volvía a calcular la línea de la compra a cuotas */for(const id in kerr){const e=$(id);if(e)e.textContent=kerr[id];}}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{keepView(()=>{applyTheme();render(true);});}); /* v7.90 · 6ah B5 · con el tema «Automático», que el teléfono pase a oscuro no borra lo escrito */
 
 
 /* ---------- boot ---------- */
