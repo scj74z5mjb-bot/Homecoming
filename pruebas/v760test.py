@@ -126,6 +126,8 @@ class Pagina:
     async def cerrar_hojas(s):
         for _ in range(6):
             if not await s.hoja_abierta(): break
+            if await s.ev("()=>askOpen()"):   # v7.90 (6ah B3): al volver, la hoja de abajo trae lo escrito y pregunta «¿Salir sin guardar?»: se sale
+                await s.pg.click('#confirmYes'); await s.esperar(450); continue
             await toca_afuera(s.pg, position={'x': 100, 'y': 8}); await s.esperar(450)
     async def cerrar(s): await s.ctx.close()
 
