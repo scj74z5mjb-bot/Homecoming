@@ -2,10 +2,14 @@
 # El arte es el que ya está en la app (no se dibuja nada). Fotos a 440x956, DPR 3, día y noche.
 import asyncio, os, base64, json, sys
 from playwright.async_api import async_playwright
-APP='file://'+os.path.abspath('app/index.html'); OUT='pila'; os.makedirs(OUT,exist_ok=True)
+APP='file://'+os.path.abspath('app/index.html'); OUT=os.environ.get('OUT','pila'); os.makedirs(OUT,exist_ok=True)
 def uri(k,v): return 'data:image/webp;base64,'+base64.b64encode(open(f'art/{k}-{v}.webp','rb').read()).decode()
 import os
-W=os.environ.get('WEAVE')=='1'
+W=os.environ.get('WEAVE') in ('1','2'); W2=os.environ.get('WEAVE')=='2'
+R2=[('r2_t1','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t2','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t3','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t4','Tarjeta BAC','₡140,000','5','50% 47%'),
+ ('r2_p1','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p2','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p3','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p4','Préstamo Popular','₡165,000','15','50% 47%'),
+ ('w_cuotas','Licuadora a cuotas','₡18,000','10','50% 60%'),('r2_c2','Tele a cuotas','₡18,000','10','50% 47%'),('r2_c3','Refri a cuotas','₡18,000','10','50% 47%'),('r2_c4','Compu a cuotas','₡18,000','10','50% 47%')]
+POS=dict(x.split('=') for x in os.environ.get('POS','').split(',') if '=' in x)
 PAY=[('Tarjeta BAC','₡140,000','5','w_tarjeta','50% 66%'),('Préstamo Popular','₡165,000','15','w_prestamo','50% 52%'),('Carro','₡215,000','20','w_prestamo','50% 52%'),('Licuadora a cuotas','₡18,000','10','w_cuotas','50% 60%')] if W else [('Tarjeta BAC','₡140,000','5','cards','50% 42%'),('Préstamo Popular','₡165,000','15','house','50% 48%'),('Carro','₡215,000','20','key','50% 40%')]
 CSS='''
 .mk-wrap{position:relative;margin:0 0 20px}
@@ -57,6 +61,9 @@ def PAYF(dk,step):
     return f'<div class="mk-wrap" style="margin-bottom:29px"><div class="mk-edge e1"></div><div style="position:relative;z-index:2">{card(1,dk,"mk-rise")}</div><div style="position:absolute;inset:0;z-index:4">{card(0,dk,"mk-half",ok=True)}</div></div>'
   if step==2: return A(dk,1,1)
 SCW={'W-tarjeta':lambda dk:A(dk,0,2),'W-prestamo':lambda dk:A(dk,1,1),'W-cuotas':lambda dk:A(dk,3,0,n=4),'W-pago-1':lambda dk:PAYF(dk,1)}
+if W2:
+  PAY=[(n,a,d,k,POS.get(k,p)) for k,n,a,d,p in R2]
+  SCW={k:(lambda i:(lambda dk:A(dk,i,2,n=4)))(i) for i,(k,*_) in enumerate(R2)}
 SC={'A':lambda dk:A(dk),'B':B,'C':C,'A-pago-1':lambda dk:PAYF(dk,1),'A-pago-2':lambda dk:PAYF(dk,2),'A-todo-pagado':lambda dk:'<div class="mk-wrap">'+done(dk)+'</div>'}
 async def main():
   async with async_playwright() as p:
