@@ -590,3 +590,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 22:06:11Z: «Justo así», el selector queda como en la maqueta.
 - 22:29:52Z: «Sip con la recomendación», los grupos empiezan sin emoji, con «?». Spec 6ac y v7.89 en proto/v789. En PENDIENTES, P075.
 - 22:53:00Z: «Ok, el usage está a 88%. Y gastémoslo. Ponte a correr procesos, no sé, ¿qué nos hace falta?»
+
+## 2 nov 2026 (UTC) · Decisiones del día
+- 01:58:54Z (7:58 p. m. CR del 1 nov), tarjeta de Diseño «¿Qué forma querés para las tarjetas apiladas en Hoy?»: eligió «A · Pila con bordes», la recomendada. Asoman dos bordes finos, uno por pago que falta, y ocupa 18 px más. Diseño hace en Weave los dibujos de día para tarjeta, préstamo y compra a cuotas, con el botón «Aprobar» antes de cada gasto. Los de noche van después, solo de los que elija. Todavía no pasa nada a App. Fotos: https://claude.ai/artifact/9eZEuYrJZjJMxxGF5w5Be7. En PENDIENTES, P068.
