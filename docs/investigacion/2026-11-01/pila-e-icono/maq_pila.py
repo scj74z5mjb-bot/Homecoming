@@ -9,7 +9,8 @@ W=os.environ.get('WEAVE') in ('1','2'); W2=os.environ.get('WEAVE')=='2'
 R2=[('r2_t1','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t2','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t3','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t4','Tarjeta BAC','₡140,000','5','50% 47%'),
  ('r2_p1','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p2','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p3','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p4','Préstamo Popular','₡165,000','15','50% 47%'),
  ('w_cuotas','Licuadora a cuotas','₡18,000','10','50% 60%'),('r2_c2','Tele a cuotas','₡18,000','10','50% 47%'),('r2_c3','Refri a cuotas','₡18,000','10','50% 47%'),('r2_c4','Compu a cuotas','₡18,000','10','50% 47%')]
-POS=dict(x.split('=') for x in os.environ.get('POS','').split(',') if '=' in x)
+POS={'r2_t1':'50% 72%','r2_t2':'50% 75%','r2_t3':'50% 78%','r2_t4':'50% 70%','r2_p1':'50% 55%','r2_p2':'50% 70%','r2_p3':'50% 75%','r2_p4':'50% 72%','r2_c2':'50% 62%','r2_c3':'50% 52%','r2_c4':'50% 75%'}  # recortes usados en la página del 2 nov
+POS.update(dict(x.split('=') for x in os.environ.get('POS','').split(',') if '=' in x))
 PAY=[('Tarjeta BAC','₡140,000','5','w_tarjeta','50% 66%'),('Préstamo Popular','₡165,000','15','w_prestamo','50% 52%'),('Carro','₡215,000','20','w_prestamo','50% 52%'),('Licuadora a cuotas','₡18,000','10','w_cuotas','50% 60%')] if W else [('Tarjeta BAC','₡140,000','5','cards','50% 42%'),('Préstamo Popular','₡165,000','15','house','50% 48%'),('Carro','₡215,000','20','key','50% 40%')]
 CSS='''
 .mk-wrap{position:relative;margin:0 0 20px}

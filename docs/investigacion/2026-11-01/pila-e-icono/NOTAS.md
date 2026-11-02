@@ -21,3 +21,10 @@ Pedidos: P068 (Wil, 31 oct 01:52:25Z, tarjetas apiladas con imágenes de Weave) 
 - Prompts en `prompts-pila.json` (tarjeta, préstamo, cuotas; el texto común va primero). Referencias de estilo: ventana de Hoy y tarjetas (día), subidas a un archivo de Figma propio para tener una URL que Weave pueda leer (las URLs de Figma duran poco: se piden de nuevo antes de correr).
 - Cotización de Weave: 10 créditos por dibujo a 2K, 4:3 (7 a 1K). Tarjeta «Aprobar, 30 créditos» enviada a Wil. No se gastó nada todavía.
 - 2 nov ~02:45Z: los 3 dibujos salieron (weave/*.png, 2400×1792). Revisor (02:47Z, el grande, high): sin verde, sin letras ni números; la tarjeta de crédito se ve poco (índigo sobre índigo) y los círculos del calendario son finos; detalles chicos (azulejo que falta, marco de la ventana). Arreglos sin gastar: recorte de la franja (tarjeta 50% 66%, cuotas 50% 60%), deuda de ejemplo «Licuadora a cuotas» (calza con el dibujo), «Ver los 4 pagos» en esa foto, y la página dice lo que no salió bien. Página v2 publicada en el mismo enlace. La página vieja (A, B, C y el ícono) queda en el historial de git.
+
+## Ronda 2 (2 nov, 03:30Z en adelante)
+- Pedido de Wil (03:30:45Z): «cambia la tarjeta de crédito y el préstamo, busca otros renders, podrías hacer un juego de 4 imágenes por categoría así las vamos rotando». Aprobó 110 créditos (03:41:37Z).
+- 11 dibujos nuevos: t1–t4 (tarjeta), p1–p4 (préstamo), c2–c4 (cuotas; la cocina de la ronda 1 es la cuarta). Prompts en `prompts-pila-ronda2.json`, corridas en `runs-ronda2.json`, WebP en `weave/ronda2/` (PNG 2400×1792 en /mnt/project-files/diseno/pila-icono-1nov/weave/ronda2/).
+- Maqueta: `WEAVE=2 OUT=r2 python3 maq_pila.py` desde la carpeta con `app/` y `art/` (art/r2_*-day.webp a 1200 px; t1 recortado a x≤1984 por una franja de papel). Los recortes usados están en `POS` dentro del script.
+- Fallas: t1 no muestra la tarjeta (solo billetera) y trae marco; t4 banca café y tarjeta de ~15 px; p2 la moto se pierde abajo; cuotas rotando no calzan con lo comprado.
+- Revisión regla 12 hecha antes de mostrar; arreglos de texto aplicados.
