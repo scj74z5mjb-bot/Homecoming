@@ -4338,7 +4338,7 @@ Los nombres de los grupos en `pp_ex_n` son los mismos de `g_casa`, `pf_g_com`, `
 - El ejemplo de la hoja del PRO sigue con puntitos.
 - Con un emoji válido en «Otro emoji», la hoja se vuelve a pintar con él en la fila: el campo se cierra y el teclado se va.
 - «Datos de ejemplo» conserva nombres y colores de los grupos, pero no el emoji.
-- «Con dibujo de emoji» quiere decir: uno de presentación de emoji, o un pictograma seguido de U+FE0F o de un tono de piel; también secuencias con ZWJ, banderas y teclas como 1️⃣. © o ™ solos no cuentan (revisor, 1 nov 22:46Z). Un navegador que no entienda esa regla solo acepta los 20 de la fila.
+- «Con dibujo de emoji» quiere decir: uno de presentación de emoji, o un pictograma seguido de U+FE0F o de un tono de piel; también secuencias con ZWJ, banderas y teclas como 1️⃣. © o ™ solos no cuentan (revisor, 1 nov 22:46Z). Un navegador que no entienda esa regla solo acepta los 20 de la fila. Después de la 2.ª revisión (2 nov 00:55Z, H2 y H3): el tono de piel solo va sobre un emoji que lo admite (🍚🏽 no); una letra de bandera sola (🇦) o un tono de piel solo no cuentan; como mucho 3 ZWJ (una familia de 4 sí; 🍚‍🍚‍🍚‍🍚‍🍚 no); las banderas de Escocia, Inglaterra y Gales sí; hasta 32 unidades de largo. El círculo recorta lo que se salga, para que nada tape a los vecinos.
 
 ### 6ac.3 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
 - Sin emoji: Tu plata y la hoja del grupo se ven como en la v7.88 (puntito); «Cuánto va a cada grupo» y la hoja de color muestran «?» en los 5 círculos.
