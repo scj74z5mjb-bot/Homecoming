@@ -53,7 +53,11 @@ async def main():
     # v7.64 · spec 6m.1 a y f: pago, fila de plata extra, las cuatro cajitas juntas en #hoyCajitas (horas, hasta tu día de pago, ahorro, camino, en ese orden); las tarjetas de horas y de «Hasta tu día de pago» ya no son hijas de la vista (6m.1 g)
     cajs=await pg.evaluate("[...document.querySelectorAll('#hoyCajitas > .cajita')].map(e=>e.id)")
     R['cajitas_order']=cajs
-    R['cards_order']=0<=pos('focus-card')<pos('extraCard')<pos('hoyCajitas') and pos('payList')==-1 and pos('stepsCard')==-1 and pos('hoursCard')==-1 and pos('untilCard')==-1 and cajs==['hoursCard','untilCard','fundMini','firstMini']   # v7.82 · spec 6w.7: con una deuda pendiente con fecha (el ejemplo), la cuarta es «Se va primero»
+    pasos=await pg.evaluate("stepsList().map(x=>x.k)")   # el paso del aguinaldo sale solo del 1 nov al 20 dic (v7.64, P21): en esas fechas es el único que vale
+    R['pasos_hoy']=pasos
+    pila_ok=await pg.evaluate("!!document.querySelector('#view > .pila > .focus-card')")   # v7.91 · spec 6ai: la tarjeta del pago va dentro de .pila
+    fc=pos('pila') if pila_ok else pos('focus-card')
+    R['cards_order']=0<=fc<pos('extraCard')<pos('hoyCajitas') and pos('payList')==-1 and (pos('stepsCard')==-1 or pasos==['agui']) and pos('hoursCard')==-1 and pos('untilCard')==-1 and cajs==['hoursCard','untilCard','fundMini','firstMini']   # v7.82 · spec 6w.7: con una deuda pendiente con fecha (el ejemplo), la cuarta es «Se va primero»
     R['month_list_in_sheet']=await pg.evaluate("(()=>{const n=monthPayments().length;const b=document.querySelector('#view [data-action=month]');if(!b||!b.textContent.includes('Ver los '+n+' pagos del mes'))return false;shMonth();const ok=sheetOpen()&&document.querySelectorAll('#payList .mp-row').length===n&&document.querySelectorAll('#payList .mp-row .mp-open').length===n&&!!document.querySelector('#sheetBody #mpPay')&&!!document.querySelector('#sheetBody [data-action=reminders]');closeSheet(true);return ok})()")
     # ronda 1 del adversario (F4): después de «Ya pagué» con dos pendientes, Hoy sigue mostrando el pago que sigue, su «Ya pagué» y la puerta a la lista
     await pg.evaluate("loadDemo('cards');S.name='Wilmer';S.nameAsked=true;save();tab='today';render()"); await pg.wait_for_timeout(300)
