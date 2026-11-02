@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 APP='file://'+os.path.abspath('app/index.html'); OUT=os.environ.get('OUT','pila'); os.makedirs(OUT,exist_ok=True)
 def uri(k,v): return 'data:image/webp;base64,'+base64.b64encode(open(f'art/{k}-{v}.webp','rb').read()).decode()
 import os
-W=os.environ.get('WEAVE') in ('1','2','3','4','5','6','7'); W2=os.environ.get('WEAVE') in ('2','3','4','5','6','7')
+W=os.environ.get('WEAVE') in ('1','2','3','4','5','6','7','8'); W2=os.environ.get('WEAVE') in ('2','3','4','5','6','7','8')
 R2=[('r2_t1','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t2','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t3','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t4','Tarjeta BAC','₡140,000','5','50% 47%'),
  ('r2_p1','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p2','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p3','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p4','Préstamo Popular','₡165,000','15','50% 47%'),
  ('w_cuotas','Licuadora a cuotas','₡18,000','10','50% 60%'),('r2_c2','Tele a cuotas','₡18,000','10','50% 47%'),('r2_c3','Refri a cuotas','₡18,000','10','50% 47%'),('r2_c4','Compu a cuotas','₡18,000','10','50% 47%')]
@@ -19,6 +19,10 @@ R6=[('r6_g3','Préstamo Popular','₡165,000','15','50% 38%'),('r6_h3','Préstam
 if os.environ.get('WEAVE')=='6': R2=R6
 R7=[('r7_j','Préstamo Popular','₡165,000','15','50% 50%'),('r7_k','Préstamo Popular','₡165,000','15','50% 50%'),('r7_l','Préstamo Popular','₡165,000','15','50% 52%')]  # ronda 7: casas con las fotos de Wil
 if os.environ.get('WEAVE')=='7': R2=R7
+R8=[('n_t3','Tarjeta BAC','₡140,000','5','50% 78%'),('n_t5','Tarjeta BAC','₡140,000','5','50% 62%'),('n_t6','Tarjeta BAC','₡140,000','5','50% 60%'),('n_t7','Tarjeta BAC','₡140,000','5','50% 64%'),('n_t8','Tarjeta BAC','₡140,000','5','50% 66%'),('n_t9b','Tarjeta BAC','₡140,000','5','50% 80%'),
+ ('n_p2','Préstamo Popular','₡165,000','15','50% 70%'),('n_p3','Préstamo Popular','₡165,000','15','50% 75%'),('n_p4','Préstamo Popular','₡165,000','15','50% 72%'),('n_j','Préstamo Popular','₡165,000','15','50% 50%'),('n_k2','Préstamo Popular','₡165,000','15','50% 50%'),('n_l2','Préstamo Popular','₡165,000','15','50% 52%'),
+ ('n_cuotas','Licuadora a cuotas','₡18,000','10','50% 60%'),('n_c2','Tele a cuotas','₡18,000','10','50% 62%'),('n_c3','Refri a cuotas','₡18,000','10','50% 52%'),('n_c4','Compu a cuotas','₡18,000','10','50% 75%')]  # noche de los 16 elegidos (recortes de la página)
+if os.environ.get('WEAVE')=='8': R2=R8
 POS={'r2_t1':'50% 72%','r2_t2':'50% 75%','r2_t3':'50% 78%','r2_t4':'50% 70%','r2_p1':'50% 55%','r2_p2':'50% 70%','r2_p3':'50% 75%','r2_p4':'50% 72%','r2_c2':'50% 62%','r2_c3':'50% 52%','r2_c4':'50% 75%'}  # recortes usados en la página del 2 nov
 POS.update(dict(x.split('=') for x in os.environ.get('POS','').split(',') if '=' in x))
 PAY=[('Tarjeta BAC','₡140,000','5','w_tarjeta','50% 66%'),('Préstamo Popular','₡165,000','15','w_prestamo','50% 52%'),('Carro','₡215,000','20','w_prestamo','50% 52%'),('Licuadora a cuotas','₡18,000','10','w_cuotas','50% 60%')] if W else [('Tarjeta BAC','₡140,000','5','cards','50% 42%'),('Préstamo Popular','₡165,000','15','house','50% 48%'),('Carro','₡215,000','20','key','50% 40%')]
@@ -79,7 +83,7 @@ SC={'A':lambda dk:A(dk),'B':B,'C':C,'A-pago-1':lambda dk:PAYF(dk,1),'A-pago-2':l
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium'); rep={}
-    for theme in (['light'] if W else ['light','dark']):
+    for theme in (['dark'] if os.environ.get('NOCHE') else ['light'] if W else ['light','dark']):  # NOCHE=1: solo la foto de noche
       c=await b.new_context(viewport={'width':440,'height':956},device_scale_factor=3,color_scheme=theme)
       pg=await c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(600)
