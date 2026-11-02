@@ -4649,3 +4649,35 @@ Origen: propuesta de Diseño (`docs/investigacion/2026-11-01/pila-e-icono/SPEC-P
 
 ### 6ai.6 · Cómo se prueba
 Otro agente escribe las pruebas desde este texto, y cada una falla con la v7.90: bordes con 1, 2, 3 y 5 pendientes y con todo pagado (0, 1, 2, 2, 0); anotar desde la tarjeta deja arriba la siguiente con su dibujo y un borde menos, y deshacer la devuelve; con «reducir movimiento» no hay transform ni transición; rotación con reloj fijo (enero el 0, febrero el 1, julio el 2 de cuotas y el 0 de tarjeta y préstamo; falla si el mes va de 1 a 12); cuotas por nombre con los casos de 6ai.4 y un nombre con HTML que no se ejecuta; de noche t3, t5 y t8 con su recorte; los bordes con `aria-hidden`; fotos de día y de noche a 320, 390 y 440, también con la densidad compacta. Después: botones y márgenes con las dos letras, hoytest, v780test, invariantes. Revisor independiente.
+
+## 6aj, v7.92 (2 nov, borrador) · Tres respuestas de Wilmer: pago igual a los intereses, la plata libre al terminar las deudas, y Atrás que regresa
+
+Wilmer contestó la tanda del 2 nov con tarjetas: K016 «A» (18:41:54Z), R6 b «A» (18:42:06Z) y P064 «A» (18:42:17Z). Los textos nuevos se le muestran con fotos antes de subir (regla 7: no hay texto por silencio). Diagnóstico de las tres: `/mnt/project-files/app/tablero-2026-11-01/filas.md` (K016, K013 c y P064).
+
+### 6aj.1 · Pago igual a los intereses dice «así la deuda no baja» (K016 A)
+1. Hoy el aviso sale cuando hay deudas con saldo y el pago al mes es menor o igual que los intereses (y las pólizas) del mes: `S.budget <= monthCost()`. Dice «son más que tu pago: así la deuda crece», también cuando son iguales, y en ese caso la deuda se queda igual.
+2. **Igual** quiere decir que los dos montos dan lo mismo redondeados como se ven en pantalla (`money()`, al colón): `Math.round(S.budget) === Math.round(monthCost())`. Ejemplo: intereses ₡20,000.40 y pago ₡20,000 cuentan como iguales.
+3. Si son iguales, el aviso usa textos propios. Si el pago es menor, sigue «así la deuda crece» como hoy. Si el pago es mayor, no hay aviso, como hoy. La cuenta (`simulate`) no cambia.
+4. Textos nuevos (ES / EN):
+   - `plan_eq` (Deudas › Tu plan): «Con <strong>{pay}</strong> al mes, los intereses (unos <strong>{interest}</strong>) se comen todo tu pago: <span class=warn>así la deuda no baja.</span> Subir el pago o hablar con el banco cambia eso.» / «With <strong>{pay}</strong> a month, the interest (about <strong>{interest}</strong>) takes all of your payment: <span class=warn>this way the debt does not go down.</span> Paying more or talking to the bank changes that.»
+   - `plan_eq_ins` (lo mismo con pólizas): «Con <strong>{pay}</strong> al mes, los intereses y las pólizas (unos <strong>{interest}</strong>) se comen todo tu pago: <span class=warn>así la deuda no baja.</span> Subir el pago o hablar con el banco cambia eso.» / «With <strong>{pay}</strong> a month, the interest and insurance (about <strong>{interest}</strong>) take all of your payment: <span class=warn>this way the debt does not go down.</span> Paying more or talking to the bank changes that.»
+   - `st_eq_t` (el paso de Hoy, título): «Tu pago solo cubre los intereses» / «Your payment only covers the interest».
+   - `st_eq_b` (el paso de Hoy, texto): «Así la deuda no baja. Mirá tu plan.» / «This way the debt does not go down. See your plan.»
+5. El paso de Hoy (`stepsList`, clave `under`) es el mismo paso y abre lo mismo; solo cambian el título y el texto en el caso igual.
+
+### 6aj.2 · Al terminar todas las deudas, una línea en «Tu mes» (R6 b A)
+1. Cuándo sale: hay deudas anotadas, ninguna tiene saldo (todas en ₡0 o menos de medio céntimo), y el pago al mes (`S.budget`) redondeado es ₡1 o más. Sin deudas anotadas nunca sale.
+2. Dónde: en la tarjeta «Tu mes» de Tu plata, en el lugar donde iba la fila «Tus deudas» (que ya no sale porque no hay nada que pagar), como una línea de texto que no se toca.
+3. Texto nuevo (ES / EN), `mn_free_b`: «Ya no tenés deudas: te quedan {amount} más cada mes. Te sugiero apartar una parte.» / «You have no debts left: you have {amount} more each month. I suggest setting part of it aside.» `{amount}` es `money(S.budget)`, lo que les pagabas al mes.
+4. No cambia ninguna cuenta: «Lo que te queda» sube como ya subía (ejemplo con los datos de muestra: de ₡41,292 a ₡561,292).
+
+### 6aj.3 · Atrás regresa a la pestaña de donde venías (P064 A)
+1. Excepción a la regla de «Atrás deslizando» (arriba, «desde Deudas, Ahorro o Progreso, vuelven a Hoy»): cuando una fila o un botón **dentro de una pestaña que no es Hoy** te lleva a **otra pestaña que no es Hoy** (por ejemplo la fila del ahorro de «Tu mes», de Tu plata a Progreso), la app recuerda la pestaña y la altura de donde venías, y eso cuenta como un paso más del historial.
+2. Atrás (el gesto del iPhone o el botón del navegador) te regresa a esa pestaña, a esa altura. Otro Atrás sigue la regla de siempre (vuelve a Hoy).
+3. Tocar una pestaña de abajo o el logo, o cualquier otro camino que cambie de pestaña, borra lo recordado: las pestañas de abajo siguen como hoy.
+4. Recordar es un solo paso: si desde ahí otra fila salta a una tercera pestaña, Atrás regresa a la segunda.
+5. Al recargar no se recuerda nada: la app vuelve a Hoy, como ahora.
+6. Va primero a un enlace de prueba aparte. No comprobado con el gesto del iPhone hasta que Wilmer lo pruebe.
+
+### 6aj.4 · Cómo se prueba
+Otro agente escribe las pruebas desde este texto, y cada una falla con la v7.91: (1) pago igual (₡1,000,000 al 24 %, pago ₡20,000) dice los textos de 6aj.1 en Deudas y en Hoy, ES y EN; pago ₡19,999 sigue «crece»; ₡20,001 sin aviso; préstamo con póliza igual usa `plan_eq_ins`; (2) todas las deudas en ₡0 con pago ₡520,000: la línea de 6aj.2 en «Tu mes», sin fila «Tus deudas», y «Lo que te queda» igual que en la v7.91; sin deudas anotadas no sale; (3) Tu plata → fila del ahorro → Progreso → Atrás: Tu plata a la misma altura; otro Atrás: Hoy; con la pestaña de abajo en vez de la fila, Atrás: Hoy; recargar en Progreso después de la fila: Hoy. A 320, 390 y 440 px, día y noche, con las dos letras para las medidas.
