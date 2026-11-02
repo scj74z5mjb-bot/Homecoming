@@ -61,7 +61,7 @@ Reglas:
 
 1. Sumar los pagos del mes en Hoy = presupuesto (S.budget), siempre. (Excepciones: con solo compras a cuotas, 6l S 8; y desde la v7.82.1, spec 6y.1, «Tu mes» resta la suma de «Pagos de este mes», que en el último mes puede ser distinta.)
 2. Cambiar el orden de ataque nunca cambia el presupuesto ni los mínimos.
-3. Más presupuesto nunca termina más tarde. Un pago extra nunca aumenta intereses totales.
+3. Más presupuesto nunca termina más tarde. Un pago extra nunca aumenta intereses totales, salvo con bola de nieve cuando la plata extra en una deuda barata cambia el orden (8e.8, H7; Wilmer aprobó el texto «más intereses» el 16 oct).
 4. Quitar una deuda pagada nunca alarga el plan.
 5. "Pierdo el trabajo" nunca muestra un pago mensual ni una fecha.
 6. Con la app en español, ningún nodo de texto contiene "month", "hours", "less", "plan" en inglés (test automático sobre el DOM renderizado).
@@ -4605,6 +4605,8 @@ Origen: la ronda chica P059 (Wilmer, «Ok listo acepto», 30 oct 15:39:42Z), age
 - **D3 · Espacio fino.** En «Pegar lo del banco», el espacio fino (U+2009) entre los miles cuenta como espacio, igual que el espacio y el espacio duro (R2): «₡12 500» es ₡12,500.
 - **D4 · Ids repetidos en un archivo.** Al restaurar un archivo, si dos gastos traen el mismo id, el segundo recibe uno nuevo. Así tocar uno abre ese y «Quitar» quita solo ese (R11).
 - **D5 · Nombre de puros invisibles.** Un nombre de grupo hecho solo de caracteres que no se ven (por ejemplo U+2060, U+3164, U+200B) queda vacío y se usa el de fábrica (B1, nota a7 de la v7.50). Lo mismo con nombres de deudas si hoy les pasa.
+
+- **D6 · Un respaldo que no cabe no se da por restaurado** (Revisión, ronda adversarial de la v7.87, 2 nov, R1: `/mnt/project-files/revision/ronda-adversarial-v787-2026-11-02.md`). Si al restaurar un archivo el teléfono no lo puede guardar (por ejemplo, trae un campo desconocido enorme), la app no cambia nada y muestra el mismo aviso que con un archivo que no sirve (sin texto nuevo). Antes decía «Respaldo restaurado.», mostraba lo del archivo y no guardaba nada, ni lo anotado después.
 
 ### 6ah.3 · Cómo se prueba
 Otro agente escribe una prueba por punto desde este texto, sin ver el código; cada una falla con la v7.89 y pasa con la v7.90. Después: pruebas viejas que miran hojas, Atrás y montos (v727test, v729test, journey, v751test, campostest, v780test, v770test, gratis, emoji), botones y márgenes con las dos letras, invariantes y mathcheck. Revisor Fable high y, para D1–D3, Revisión en xhigh.
