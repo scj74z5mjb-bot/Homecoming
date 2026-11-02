@@ -2342,7 +2342,8 @@ function bgPkInit(){const r=$('bgPR');if(!r||!bgCSel)return;const B=[...r.queryS
   const go=(i,smooth)=>{i=Math.max(0,Math.min(L.length-1,i));r.__skip=false;r.__to=smooth&&!still?i:null;try{r.scrollTo({left:i*W(),behavior:smooth&&!still?'smooth':'auto'});}catch(_){r.scrollLeft=i*W();}mark(i);};
   const i0=L.indexOf(bgCSel.e||'');r.__skip=i0<0;r.scrollLeft=i0<0?0:i0*W();if(i0>=0)B.forEach((b,k)=>b.classList.toggle('cen',k===i0));else B.forEach(b=>{b.setAttribute('aria-pressed','false');b.tabIndex=-1;}),B[0].tabIndex=0;
   let raf=0;r.addEventListener('scroll',()=>{if(raf||r.__skip)return;raf=requestAnimationFrame(()=>{raf=0;if(r.__skip)return;const k=Math.round(r.scrollLeft/W());if(r.__to!=null){if(k!==r.__to)return;r.__to=null;}mark(k);});},{passive:true}); /* 6ac · mientras la fila va sola al que tocaste, los que pasan por el centro no se escogen (2.ª revisión, H1) */
-  ['pointerdown','touchstart','wheel'].forEach(n=>r.addEventListener(n,()=>{r.__skip=false;r.__to=null;},{passive:true}));
+  ['pointerdown','touchstart','wheel'].forEach(n=>r.addEventListener(n,()=>{r.__skip=false;r.__to=null;r.__ptr=Date.now();},{passive:true}));
+  r.addEventListener('focusin',ev=>{const b=ev.target.closest&&ev.target.closest('.bg-pe');if(!b||b.classList.contains('cen')||Date.now()-(r.__ptr||0)<600)return;go(+b.dataset.i,false);}); /* 6ac · el lector o Tab llevan el foco a uno: ese queda en el centro y escogido (2.ª revisión, H4; no comprobado con VoiceOver) */
   r.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.bg-pe');if(b)go(+b.dataset.i,true);});
   r.addEventListener('keydown',ev=>{if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;ev.preventDefault();const k=B.findIndex(b=>b.classList.contains('cen')),i=(k<0?0:k)+(ev.key==='ArrowRight'?1:-1);go(i,true);const b=B[Math.max(0,Math.min(L.length-1,i))];if(b)b.focus();});
   const o=$('bgEO'),f=$('bgEF'),inp=$('bgEI');
