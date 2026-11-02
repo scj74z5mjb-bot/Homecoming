@@ -43,5 +43,13 @@
   "k_dos_pisos_porton": "e1d11fcd-b881-4236-9af7-0431f2eae6fc",
   "l_muro_y_verja": "03d04d2d-df37-41cc-b32b-794f0043fb19",
   "quedan": 2707.9
+ },
+ "ronda7b": {
+  "aprobado": "Wil 07:11:48Z, Aprobar 30 creditos (pulir J, K, L)",
+  "j2_sin_rueditas": "4a07783f-e00b-4d86-a8c4-90ba721186c8",
+  "k2_pared_lisa": "28bb7424-90d1-4064-a72d-d55c36579d1d",
+  "l2_pared_lisa_portoncito": "ab6fca5c-48c8-4825-84c3-c141f381c104",
+  "referencias": "Figma 7:2 j, 7:3 k, 7:4 l",
+  "quedan": 2677.9
  }
 }
