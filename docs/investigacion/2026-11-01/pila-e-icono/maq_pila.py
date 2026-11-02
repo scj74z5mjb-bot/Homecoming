@@ -4,7 +4,9 @@ import asyncio, os, base64, json, sys
 from playwright.async_api import async_playwright
 APP='file://'+os.path.abspath('app/index.html'); OUT='pila'; os.makedirs(OUT,exist_ok=True)
 def uri(k,v): return 'data:image/webp;base64,'+base64.b64encode(open(f'art/{k}-{v}.webp','rb').read()).decode()
-PAY=[('Tarjeta BAC','₡140,000','5','cards','50% 42%'),('Préstamo Popular','₡165,000','15','house','50% 48%'),('Carro','₡215,000','20','key','50% 40%')]
+import os
+W=os.environ.get('WEAVE')=='1'
+PAY=[('Tarjeta BAC','₡140,000','5','w_tarjeta','50% 76%'),('Préstamo Popular','₡165,000','15','w_prestamo','50% 52%'),('Carro','₡215,000','20','w_prestamo','50% 52%'),('Refri a cuotas','₡45,000','10','w_cuotas','50% 50%')] if W else [('Tarjeta BAC','₡140,000','5','cards','50% 42%'),('Préstamo Popular','₡165,000','15','house','50% 48%'),('Carro','₡215,000','20','key','50% 40%')]
 CSS='''
 .mk-wrap{position:relative;margin:0 0 20px}
 .mk-wrap .focus-card{margin:0;position:relative;z-index:3}
@@ -54,16 +56,17 @@ def PAYF(dk,step):
   if step==1: # la de arriba se va de lado, la siguiente sube
     return f'<div class="mk-wrap" style="margin-bottom:29px"><div class="mk-edge e1"></div><div style="position:relative;z-index:2">{card(1,dk,"mk-rise")}</div><div style="position:absolute;inset:0;z-index:4">{card(0,dk,"mk-half",ok=True)}</div></div>'
   if step==2: return A(dk,1,1)
+SCW={'W-tarjeta':lambda dk:A(dk,0,2),'W-prestamo':lambda dk:A(dk,1,1),'W-cuotas':lambda dk:A(dk,3,0),'W-pago-1':lambda dk:PAYF(dk,1)}
 SC={'A':lambda dk:A(dk),'B':B,'C':C,'A-pago-1':lambda dk:PAYF(dk,1),'A-pago-2':lambda dk:PAYF(dk,2),'A-todo-pagado':lambda dk:'<div class="mk-wrap">'+done(dk)+'</div>'}
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium'); rep={}
-    for theme in ['light','dark']:
+    for theme in (['light'] if W else ['light','dark']):
       c=await b.new_context(viewport={'width':440,'height':956},device_scale_factor=3,color_scheme=theme)
       pg=await c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m: errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(600)
       await pg.evaluate("()=>{const s=sample();s.theme='auto';localStorage.setItem(KEY,JSON.stringify(s));}")
-      for name,fn in SC.items():
+      for name,fn in (SCW if W else SC).items():
         await pg.reload(); await pg.wait_for_timeout(1400)
         await pg.evaluate("()=>{document.querySelectorAll('.toast,#toast').forEach(e=>e.remove())}")
         html=fn(theme=='dark')
