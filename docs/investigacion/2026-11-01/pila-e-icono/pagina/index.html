@@ -33,39 +33,66 @@ ul{margin:0;padding-left:20px;max-width:65ch}
 li+li{margin-top:4px}
 .cuadros{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-top:12px}
 .cuadros figure{margin:0;display:grid;gap:4px;justify-items:center;flex:0 0 auto}
-.cuadros img{width:170px;height:auto;border-radius:12px;border:1px solid var(--raya)}
-.cuadros figcaption{font-size:.8rem;color:var(--suave);max-width:170px;text-align:center}
+.cuadros img{width:190px;height:auto;border-radius:12px;border:1px solid var(--raya)}
+.cuadros figcaption{font-size:.8rem;color:var(--suave);max-width:190px;text-align:center}
 .ico{width:96px;height:96px;border-radius:22px;border:1px solid var(--raya)}
 .nota{background:var(--celeste);border-radius:12px;padding:14px 16px;margin-top:18px;max-width:none}
 .nota p+p{margin-top:6px}
 @media (max-width:640px){.op{grid-template-columns:minmax(0,1fr)}.fotos img{width:100%}.fotos figure{flex:1 1 0;min-width:0}h1{font-size:1.75rem}}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:12px}.grid4 figure{margin:0;display:grid;gap:4px}.grid4 img{width:100%;height:auto;border-radius:12px;border:1px solid var(--raya);display:block}.grid4 figcaption{font-size:.8rem;color:var(--suave)}
+h3.cat{margin-top:28px}
 </style>
 <div class="w">
 <h1>Tarjetas apiladas en Hoy</h1>
-<p class="lead">Elegiste la A, la pila con bordes. Estos son los 3 dibujos nuevos, hechos en Weave y puestos en la tarjeta. Las fotos son una maqueta de la tarjeta sobre la app real (v7.87), a 440 px. Por ahora solo de día: la noche la hago de los que te gusten.</p>
-
-<h2>En la tarjeta</h2>
-<p style="margin-top:8px">Cada tipo de deuda tiene su dibujo. Todos los préstamos usan el mismo: en el ejemplo, el Préstamo Popular y el Carro.</p>
-<div class="cuadros">
-  <figure><img src="f/W-tarjeta-dia.jpg" alt="Tarjeta de crédito arriba de la pila"><figcaption>Tarjeta de crédito</figcaption></figure>
-  <figure><img src="f/W-pago-1-dia.jpg" alt="La tarjeta pagada se va"><figcaption>Al tocar «Ya pagué», se va de lado</figcaption></figure>
-  <figure><img src="f/W-prestamo-dia.jpg" alt="Préstamo arriba de la pila"><figcaption>Préstamo</figcaption></figure>
-  <figure><img src="f/W-cuotas-dia.jpg" alt="Compra a cuotas arriba de la pila"><figcaption>Compra a cuotas (deuda inventada para la foto)</figcaption></figure>
+<p class="lead">Me pediste cambiar la tarjeta de crédito y el préstamo, y un juego de 4 dibujos por categoría para irlos rotando. Acá están los 12: 4 de tarjeta, 4 de préstamo y 4 de cuotas (la cocina se queda y hay 3 nuevos). Cada foto es la tarjeta de arriba de la pila, puesta sobre la app real de beta-prueba (v7.87) a 440 px. Solo de día: la versión de noche la hago de los que elijás.</p>
+<h3 class="cat">Tarjeta de crédito</h3>
+<p style="margin-top:6px">Ojo: en la 1 y la 4 la tarjeta casi no se ve en el teléfono. La 2 y la 3 sí se leen como tarjeta.</p>
+<div class="grid4">
+  <figure><img src="f2/r2_t1.jpg" alt="1 · Mesa de noche en la tarjeta"><figcaption><b>1 · Mesa de noche.</b> Una billetera junto a la lámpara. La tarjeta no se ve.</figcaption></figure>
+  <figure><img src="f2/r2_t2.jpg" alt="2 · La gaveta en la tarjeta"><figcaption><b>2 · La gaveta.</b> La tarjeta guardada en una cajita dentro de la gaveta.</figcaption></figure>
+  <figure><img src="f2/r2_t3.jpg" alt="3 · El cuaderno en la tarjeta"><figcaption><b>3 · El cuaderno.</b> La tarjeta prensada en un cuaderno abierto, como planeando el mes.</figcaption></figure>
+  <figure><img src="f2/r2_t4.jpg" alt="4 · Junto a la puerta en la tarjeta"><figcaption><b>4 · Junto a la puerta.</b> Una bolsa del mercado en una banca y la tarjeta al lado.</figcaption></figure>
 </div>
-
+<h3 class="cat">Préstamo</h3>
+<div class="grid4">
+  <figure><img src="f2/r2_p1.jpg" alt="1 · La casa en la tarjeta"><figcaption><b>1 · La casa.</b> Casita de un piso con portón, matas, tendedero y montañas.</figcaption></figure>
+  <figure><img src="f2/r2_p2.jpg" alt="2 · La moto en la tarjeta"><figcaption><b>2 · La moto.</b> Una moto pequeña frente al portón, con la sombra del palo de mango.</figcaption></figure>
+  <figure><img src="f2/r2_p3.jpg" alt="3 · El carro en la tarjeta"><figcaption><b>3 · El carro.</b> Un carro pequeño bajo la cochera, junto a la casa.</figcaption></figure>
+  <figure><img src="f2/r2_p4.jpg" alt="4 · La sala en la tarjeta"><figcaption><b>4 · La sala.</b> Sillón, alfombra, abanico y una ventana a las montañas.</figcaption></figure>
+</div>
+<h3 class="cat">Compra a cuotas</h3>
+<div class="grid4">
+  <figure><img src="f2/w_cuotas.jpg" alt="1 · La cocina (la de antes) en la tarjeta"><figcaption><b>1 · La cocina (la de antes).</b> La licuadora y el tostador, con el calendario.</figcaption></figure>
+  <figure><img src="f2/r2_c2.jpg" alt="2 · La tele en la tarjeta"><figcaption><b>2 · La tele.</b> Tele nueva apagada sobre un mueble, con la caja al lado.</figcaption></figure>
+  <figure><img src="f2/r2_c3.jpg" alt="3 · La refri en la tarjeta"><figcaption><b>3 · La refri.</b> Refri nueva con imanes redondos, sin letras.</figcaption></figure>
+  <figure><img src="f2/r2_c4.jpg" alt="4 · La compu en la tarjeta"><figcaption><b>4 · La compu.</b> Escritorio con compu nueva junto a la ventana.</figcaption></figure>
+</div>
 <h2>Los dibujos enteros</h2>
-<p style="margin-top:8px">La tarjeta muestra solo una franja de cada dibujo. En el de la tarjeta de crédito es la parte de abajo, donde está el plato.</p>
-<div class="pila">
-  <div class="op"><div class="txt"><h3>Tarjeta de crédito</h3><p>La tarjeta guardada en un plato con las llaves, junto a la ventana. La idea: la tarjeta descansa.</p></div><div class="fotos"><figure><img src="f/dibujo-tarjeta.jpg" alt="Dibujo de la tarjeta de crédito" style="width:360px"></figure></div></div>
-  <div class="op"><div class="txt"><h3>Préstamo</h3><p>El corredor de una casa tica: puerta índigo, mecedora y matas.</p></div><div class="fotos"><figure><img src="f/dibujo-prestamo.jpg" alt="Dibujo del préstamo" style="width:360px"></figure></div></div>
-  <div class="op"><div class="txt"><h3>Compra a cuotas</h3><p>Una cocina con licuadora y tostador nuevos, y un calendario con tres cuadros marcados: las cuotas.</p></div><div class="fotos"><figure><img src="f/dibujo-cuotas.jpg" alt="Dibujo de la compra a cuotas" style="width:360px"></figure></div></div>
+<p style="margin-top:8px">La tarjeta muestra solo una franja de cada dibujo. Estos son completos, para que veás qué queda fuera.</p>
+<div class="grid4">
+  <figure><img src="f2/dibujo-t1.jpg" alt="Dibujo completo: 1 · Mesa de noche"><figcaption>Tarjeta de crédito, 1 · mesa de noche</figcaption></figure>
+  <figure><img src="f2/dibujo-t2.jpg" alt="Dibujo completo: 2 · La gaveta"><figcaption>Tarjeta de crédito, 2 · la gaveta</figcaption></figure>
+  <figure><img src="f2/dibujo-t3.jpg" alt="Dibujo completo: 3 · El cuaderno"><figcaption>Tarjeta de crédito, 3 · el cuaderno</figcaption></figure>
+  <figure><img src="f2/dibujo-t4.jpg" alt="Dibujo completo: 4 · Junto a la puerta"><figcaption>Tarjeta de crédito, 4 · junto a la puerta</figcaption></figure>
+  <figure><img src="f2/dibujo-p1.jpg" alt="Dibujo completo: 1 · La casa"><figcaption>Préstamo, 1 · la casa</figcaption></figure>
+  <figure><img src="f2/dibujo-p2.jpg" alt="Dibujo completo: 2 · La moto"><figcaption>Préstamo, 2 · la moto</figcaption></figure>
+  <figure><img src="f2/dibujo-p3.jpg" alt="Dibujo completo: 3 · El carro"><figcaption>Préstamo, 3 · el carro</figcaption></figure>
+  <figure><img src="f2/dibujo-p4.jpg" alt="Dibujo completo: 4 · La sala"><figcaption>Préstamo, 4 · la sala</figcaption></figure>
+  <figure><img src="f2/dibujo-c2.jpg" alt="Dibujo completo: 2 · La tele"><figcaption>Compra a cuotas, 2 · la tele</figcaption></figure>
+  <figure><img src="f2/dibujo-c3.jpg" alt="Dibujo completo: 3 · La refri"><figcaption>Compra a cuotas, 3 · la refri</figcaption></figure>
+  <figure><img src="f2/dibujo-c4.jpg" alt="Dibujo completo: 4 · La compu"><figcaption>Compra a cuotas, 4 · la compu</figcaption></figure>
 </div>
-
 <div class="nota">
-  <p><b>Cuánto costó:</b> 30 créditos de Weave, los que aprobaste. Quedan 2.998.</p>
-  <p><b>Lo que revisé:</b> ninguno trae letras ni números, y no tienen verde. Están en los colores del arte de la app. El calendario tiene cuadros vacíos, sin números.</p>
-  <p><b>Lo que no salió bien:</b> en la tarjeta de crédito, la tarjeta es índigo sobre un plato índigo y se ve poco. Los tres círculos del calendario son finos y casi no se ven en el teléfono. Si querés, rehago uno o los dos (10 créditos cada uno).</p>
-  <p><b>Detalles chicos</b> que en la tarjeta no se ven: en la cocina falta un azulejo y la esquina del mueble no calza con la pared; en la tarjeta de crédito el marco de la ventana sigue por debajo de la repisa.</p>
-  <p><b>No comprobado en un iPhone.</b> La noche, el paso a App y el spec vienen después de tu sí.</p>
+  <p><b>Cuánto costó:</b> 110 créditos de Weave, los que aprobaste. Quedan 2.887,9.</p>
+  <p><b>Lo que revisé:</b> los miré enteros y de cerca. Ninguno trae letras ni números, y no tienen verde. Están en los colores del arte de la app.</p>
+  <p><b>Lo que no salió bien:</b></p>
+  <ul>
+    <li><b>Tarjeta 4 (junto a la puerta):</b> la banca es de madera café, que el arte evita, y la tarjeta se ve muy chiquita. Es la más floja.</li>
+    <li><b>Tarjeta 1 (mesa de noche):</b> en el teléfono no se ve la tarjeta, solo la billetera. Además el dibujo traía un marco y una franja de papel vacía a la derecha; la recorté para la foto.</li>
+    <li><b>Préstamo 2 (la moto):</b> la parte de abajo de la moto se pierde en la parte de la tarjeta que se aclara.</li>
+    <li><b>Cuotas:</b> si rotan, alguien que paga una refri puede ver la tele. Para que calce habría que preguntar qué compró, y eso es más trabajo. Con dibujos de la casa en general no pasa.</li>
+  </ul>
+  <p><b>La rotación:</b> te recomiendo cambiar de dibujo una vez al mes, no cada vez que abrís la app. Así cada mes se siente nuevo y no marea.</p>
+  <p><b>No comprobado en un iPhone.</b> La versión de noche y pasarlo a la app vienen después de que elijás.</p>
 </div>
 </div>
