@@ -106,7 +106,7 @@ h2,.section-title{font:700 1.35rem/1.3 var(--serif);letter-spacing:-.025em;margi
 .row-btn .amt{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}.row-btn .amt small{display:block;font-weight:400;color:var(--muted);font-size:.8125rem}
 .row-btn.done{color:var(--muted)}.row-btn.done .amt{text-decoration:line-through;font-weight:500}
 /* spec 6l R · el total de «Tu mes»: texto plano (no es fila ni se toca), raya de 2 px arriba (las filas se separan con 1 px) y el monto en la columna de las filas: la flecha guarda su lugar sin verse */
-#payOrder .nw{white-space:nowrap} /* spec 6l T6 · el «−» no se separa del monto */
+#payOrder .nw{white-space:nowrap}#payOrder #mnFree{margin:0;padding:14px 0;border-bottom:1px solid var(--hair)} /* v7.92 · spec 6aj.2.2 */ /* spec 6l T6 · el «−» no se separa del monto */
 #payOrder .amt .nw{margin-left:-.6em} /* spec 6l T6 · el «−» cuelga en el espacio entre columnas: las etiquetas conservan su ancho y sus renglones de antes (R4 a; a 320 en inglés «Each month, in total» bajaba de renglón; regla que salió al construir) */
 #payOrder .mn-tot{display:flex;align-items:center;gap:12px;padding:12px 0 2px;border-top:2px solid var(--line);font-weight:700;font-size:var(--t-lectura)}
 #payOrder .amt.mo{width:min-content}#payOrder .amt.mo.any{min-width:5em} /* spec 6l R (R4 a) · la fila del ahorro: el monto arriba y «al mes» abajo (el espacio duro los junta); «lo que puedas» no sale una palabra por renglón */
