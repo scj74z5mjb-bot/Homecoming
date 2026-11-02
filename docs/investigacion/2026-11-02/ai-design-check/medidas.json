@@ -1,0 +1,356 @@
+{
+ "tab0-light": {
+  "gaps": [
+   4,
+   20,
+   34,
+   14,
+   18,
+   18,
+   12
+  ],
+  "rad": {
+   "20px pila-e": 2,
+   "20px focus-card": 1,
+   "13px btn": 1,
+   "16px cajita": 4,
+   "20px card": 2
+  },
+  "up": [
+   "Tu próximo pago [0.98px]",
+   "¿Sabías que…? [0.98px]"
+  ],
+  "fw": [
+   "700 34.4px Hola",
+   "700 33.6px ₡140,000",
+   "700 22px 1,935 h",
+   "700 22px 1,935",
+   "700 22px ₡41,292",
+   "700 22px ₡1,800,000",
+   "700 22px mar. 2027",
+   "700 22px Tus próximos pasos"
+  ],
+  "fs": {
+   "34.4px": 1,
+   "17px": 9,
+   "14px": 10,
+   "33.6px": 1,
+   "22px": 13,
+   "16px": 1
+  }
+ },
+ "tab1-light": {
+  "gaps": [
+   4,
+   20,
+   18,
+   18,
+   18,
+   12
+  ],
+  "rad": {
+   "20px card": 3,
+   "20px dcar-card": 3,
+   "13px add": 1,
+   "13px btn": 3
+  },
+  "up": [
+   "Debés en total [0.98px]",
+   "Tu plan [0.98px]",
+   "Cuánto va a cada deuda este mes [0.98px]"
+  ],
+  "fw": [
+   "700 34.4px Deudas",
+   "700 33.6px ₡16,220,000",
+   "700 22px Tus deudas",
+   "700 32px ₡620,000",
+   "700 32px ₡6,400,000",
+   "700 32px ₡9,200,000",
+   "700 33.6px ₡520,000",
+   "700 17px ₡435,500",
+   "700 17px ₡84,500",
+   "700 17px Al mes, en total",
+   "900 17px ₡520,000",
+   "700 17px ₡140,000",
+   "700 17px ₡165,000",
+   "700 17px ₡215,000"
+  ],
+  "fs": {
+   "34.4px": 1,
+   "17px": 34,
+   "14px": 12,
+   "33.6px": 2,
+   "22px": 4,
+   "32px": 3
+  }
+ },
+ "tab2-light": {
+  "gaps": [
+   4,
+   20,
+   18,
+   18,
+   18,
+   18,
+   22,
+   0
+  ],
+  "rad": {
+   "20px card": 4,
+   "16px cajita": 3,
+   "13px btn": 1,
+   "13px add": 1
+  },
+  "up": [
+   "Lo que te queda [0.98px]",
+   "Lo básico hasta tu día de pago [0.98px]",
+   "Tu mes [0.98px]",
+   "Gastos del año [0.98px]"
+  ],
+  "fw": [
+   "700 34.4px Tu plata",
+   "700 33.6px ₡41,292",
+   "700 22px ₡1,300",
+   "700 22px 22 días",
+   "700 33.6px ₡800,000",
+   "700 17px Lo que te queda",
+   "700 17px ₡41,292",
+   "700 22px Los que llegan una vez al año",
+   "700 22px ₡28,708",
+   "800 15px PRO"
+  ],
+  "fs": {
+   "34.4px": 1,
+   "17px": 27,
+   "14px": 12,
+   "33.6px": 2,
+   "22px": 10,
+   "15px": 1
+  }
+ },
+ "tab3-light": {
+  "gaps": [
+   16,
+   22,
+   18,
+   18,
+   0,
+   12
+  ],
+  "rad": {
+   "22px jar-hero": 1,
+   "20px card": 3,
+   "14px tl-row": 1,
+   "13px btn": 2,
+   "16px cajita": 2
+  },
+  "up": [
+   "Tu lista [0.98px]",
+   "La próxima [0.56px]",
+   "Ahorro de emergencia [0.98px]"
+  ],
+  "fw": [
+   "700 34.4px Progreso",
+   "700 33.6px 560123456789012345678901234567",
+   "700 33.6px 56",
+   "700 33.6px 0",
+   "700 33.6px 1",
+   "700 33.6px 2",
+   "700 33.6px 3",
+   "700 33.6px 4",
+   "700 33.6px 5",
+   "700 33.6px 6",
+   "700 33.6px 7",
+   "700 33.6px 8",
+   "700 33.6px 9",
+   "700 15px 1",
+   "700 14px La próxima"
+  ],
+  "fs": {
+   "34.4px": 1,
+   "33.6px": 43,
+   "17px": 25,
+   "22px": 11,
+   "14px": 17,
+   "15px": 7
+  }
+ },
+ "err-light": [],
+ "tab0-dark": {
+  "gaps": [
+   4,
+   20,
+   34,
+   14,
+   18,
+   18,
+   12
+  ],
+  "rad": {
+   "20px pila-e": 2,
+   "20px focus-card": 1,
+   "13px btn": 1,
+   "16px cajita": 4,
+   "20px card": 2
+  },
+  "up": [
+   "Tu próximo pago [0.98px]",
+   "¿Sabías que…? [0.98px]"
+  ],
+  "fw": [
+   "700 34.4px Hola",
+   "700 33.6px ₡140,000",
+   "700 22px 1,935 h",
+   "700 22px 1,935",
+   "700 22px ₡41,292",
+   "700 22px ₡1,800,000",
+   "700 22px mar. 2027",
+   "700 22px Tus próximos pasos"
+  ],
+  "fs": {
+   "34.4px": 1,
+   "17px": 9,
+   "14px": 10,
+   "33.6px": 1,
+   "22px": 13,
+   "16px": 1
+  }
+ },
+ "tab1-dark": {
+  "gaps": [
+   4,
+   20,
+   18,
+   18,
+   18,
+   12
+  ],
+  "rad": {
+   "20px card": 3,
+   "20px dcar-card": 3,
+   "13px add": 1,
+   "13px btn": 3
+  },
+  "up": [
+   "Debés en total [0.98px]",
+   "Tu plan [0.98px]",
+   "Cuánto va a cada deuda este mes [0.98px]"
+  ],
+  "fw": [
+   "700 34.4px Deudas",
+   "700 33.6px ₡16,220,000",
+   "700 22px Tus deudas",
+   "700 32px ₡620,000",
+   "700 32px ₡6,400,000",
+   "700 32px ₡9,200,000",
+   "700 33.6px ₡520,000",
+   "700 17px ₡435,500",
+   "700 17px ₡84,500",
+   "700 17px Al mes, en total",
+   "900 17px ₡520,000",
+   "700 17px ₡140,000",
+   "700 17px ₡165,000",
+   "700 17px ₡215,000"
+  ],
+  "fs": {
+   "34.4px": 1,
+   "17px": 34,
+   "14px": 12,
+   "33.6px": 2,
+   "22px": 4,
+   "32px": 3
+  }
+ },
+ "tab2-dark": {
+  "gaps": [
+   4,
+   20,
+   18,
+   18,
+   18,
+   18,
+   22,
+   0
+  ],
+  "rad": {
+   "20px card": 4,
+   "16px cajita": 3,
+   "13px btn": 1,
+   "13px add": 1
+  },
+  "up": [
+   "Lo que te queda [0.98px]",
+   "Lo básico hasta tu día de pago [0.98px]",
+   "Tu mes [0.98px]",
+   "Gastos del año [0.98px]"
+  ],
+  "fw": [
+   "700 34.4px Tu plata",
+   "700 33.6px ₡41,292",
+   "700 22px ₡1,300",
+   "700 22px 22 días",
+   "700 33.6px ₡800,000",
+   "700 17px Lo que te queda",
+   "700 17px ₡41,292",
+   "700 22px Los que llegan una vez al año",
+   "700 22px ₡28,708",
+   "800 15px PRO"
+  ],
+  "fs": {
+   "34.4px": 1,
+   "17px": 27,
+   "14px": 12,
+   "33.6px": 2,
+   "22px": 10,
+   "15px": 1
+  }
+ },
+ "tab3-dark": {
+  "gaps": [
+   16,
+   22,
+   18,
+   18,
+   0,
+   12
+  ],
+  "rad": {
+   "22px jar-hero": 1,
+   "20px card": 3,
+   "14px tl-row": 1,
+   "13px btn": 2,
+   "16px cajita": 2
+  },
+  "up": [
+   "Tu lista [0.98px]",
+   "La próxima [0.56px]",
+   "Ahorro de emergencia [0.98px]"
+  ],
+  "fw": [
+   "700 34.4px Progreso",
+   "700 33.6px 560123456789012345678901234567",
+   "700 33.6px 56",
+   "700 33.6px 0",
+   "700 33.6px 1",
+   "700 33.6px 2",
+   "700 33.6px 3",
+   "700 33.6px 4",
+   "700 33.6px 5",
+   "700 33.6px 6",
+   "700 33.6px 7",
+   "700 33.6px 8",
+   "700 33.6px 9",
+   "700 15px 1",
+   "700 14px La próxima"
+  ],
+  "fs": {
+   "34.4px": 1,
+   "33.6px": 43,
+   "17px": 25,
+   "22px": 11,
+   "14px": 17,
+   "15px": 7
+  }
+ },
+ "err-dark": []
+}

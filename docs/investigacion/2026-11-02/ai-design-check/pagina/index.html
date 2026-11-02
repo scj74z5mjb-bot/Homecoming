@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menos cara de AI</title>
+<style>
+:root{--bg:#F6F1E7;--card:#FBF8F2;--text:#252B3A;--muted:#5C6272;--hair:#DDD6C8;--accent:#304DB5;--ok:#25664F;--okbg:#E2F0E8;--warn:#9A4B12;--warnbg:#FBE9DC;--no:#8A2F2A;--nobg:#F6E1DE;--chip:#ECE6DA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171A22;--card:#20242E;--text:#ECEAE4;--muted:#A6ABB8;--hair:#363B48;--accent:#9DB0F2;--ok:#8FD3B4;--okbg:#1F3A30;--warn:#F2B98E;--warnbg:#3D2A1C;--no:#F0A39C;--nobg:#3E2321;--chip:#2A2F3B}}
+:root[data-theme="dark"]{--bg:#171A22;--card:#20242E;--text:#ECEAE4;--muted:#A6ABB8;--hair:#363B48;--accent:#9DB0F2;--ok:#8FD3B4;--okbg:#1F3A30;--warn:#F2B98E;--warnbg:#3D2A1C;--no:#F0A39C;--nobg:#3E2321;--chip:#2A2F3B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+h1{font:400 2rem/1.15 Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+h2{font:400 1.45rem/1.25 Georgia,serif;margin:44px 0 12px}
+h3{font-size:1.05rem;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{color:var(--muted);margin-bottom:22px}
+.box{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:18px 18px 8px;margin:0 0 18px}
+.prop{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:18px;margin:0 0 22px}
+.prop img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--hair);margin:12px 0 6px}
+.cap{font-size:.875rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.tag{font-size:.8125rem;padding:2px 10px;border-radius:999px;background:var(--chip)}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+.tag.warn{background:var(--warnbg);color:var(--warn)}
+.tag.no{background:var(--nobg);color:var(--no)}
+.num{display:inline-block;min-width:1.6em;font-weight:600;color:var(--muted)}
+ul{padding-left:20px;margin:0 0 12px}li{margin:0 0 6px}
+.choque{border-left:3px solid var(--no);padding:8px 12px;background:var(--nobg);border-radius:0 10px 10px 0;margin:10px 0}
+.choque b{color:var(--no)}
+.reco{border-left:3px solid var(--ok);padding:8px 12px;background:var(--okbg);border-radius:0 10px 10px 0;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:.9375rem}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+code{font:.875em ui-monospace,Menlo,monospace;background:var(--chip);padding:1px 5px;border-radius:5px}
+.small{font-size:.875rem;color:var(--muted)}
+details{margin:0 0 12px}summary{cursor:pointer;font-weight:600;padding:6px 0}
+@media (max-width:520px){h1{font-size:1.7rem}td,th{padding:7px 4px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Menos cara de AI</h1>
+<p class="lead">Revisión de la v7.91 (la que está en beta-prueba) con la skill <code>ai-design-check</code>. 2 de noviembre de 2026. Son solo propuestas: no se tocó la app.</p>
+
+<div class="box">
+<h3>Lo corto</h3>
+<p>La skill encontró pocas cosas que se puedan cambiar sin tocar algo que ya aprobaste. Lo que más se repite en la app de lo que la skill llama «hecho con AI» son los rótulos en mayúscula con letras separadas («LO QUE TE QUEDA»). Esa es mi lectura de sus reglas: el revisor automático no los marcó, porque busca clases de Tailwind. Vienen de v6.15 y están en el spec como aprobados.</p>
+<p>Lo que sí recomiendo: <b>1</b> (rótulos de tarjeta en minúscula, pero eso es reabrir el spec 6m.7) y <b>2</b> (títulos con letra de peso normal). Las demás tienen poco efecto o chocan con algo aprobado.</p>
+<p class="small">Nada de esto está comprobado en iPhone: las capturas son de Chromium a 440 × 956, con los datos de ejemplo.</p>
+</div>
+
+<h2>Propuestas, de más a menos impacto</h2>
+
+<div class="prop">
+<h3><span class="num">1</span>Rótulos de las tarjetas sin mayúsculas</h3>
+<div class="meta"><span class="tag">Impacto alto</span><span class="tag">Costo bajo: CSS en 4 selectores, sin texto nuevo</span><span class="tag no">Choca con lo aprobado</span></div>
+<p>Regla de la skill: <i>no-decorative-uppercase</i> («sin rótulos chicos en mayúscula con letras separadas»). Hay 12 en las 4 pestañas: «TU PRÓXIMO PAGO», «DEBÉS EN TOTAL», «TU PLAN», «LO QUE TE QUEDA», «TU MES», «TU LISTA», «AHORRO DE EMERGENCIA» y otros.</p>
+<p>Propuesta: escribirlos como en las cajitas, con mayúscula solo en la primera letra, a 15 px y peso 600. El diccionario no cambia (es solo CSS). La maqueta también cambia tres rótulos chicos de Progreso: los grupos de logros, el pie de cada sticker y el rótulo de «La próxima» en Tu lista.</p>
+<img src="img/p1-rotulos.jpg" alt="Tu plata antes y después: los rótulos LO QUE TE QUEDA y LO BÁSICO HASTA TU DÍA DE PAGO pasan a Lo que te queda y Lo básico hasta tu día de pago" loading="lazy">
+<div class="cap"><span>Antes</span><span>Después (maqueta)</span></div>
+<div class="choque"><b>Choca con:</b> spec 6m.7 («"TU PRÓXIMO PAGO" y los rótulos de las tarjetas siguen en mayúscula») y la base de v6.15 («los eyebrows en mayúsculas pequeñas»). Solo se hace si decidís reabrir 6m.7.</div>
+<div class="reco">Recomiendo reabrirlo. Ya pasaste las cajitas a minúscula en 6m.7; esto lleva la misma regla a las tarjetas, y la app queda con un solo estilo de rótulo.</div>
+</div>
+
+<div class="prop">
+<h3><span class="num">2</span>Títulos con letra de peso normal</h3>
+<div class="meta"><span class="tag">Impacto medio</span><span class="tag">Costo muy bajo: 1 regla CSS</span><span class="tag warn">Cambia la tipografía de v6.15</span></div>
+<p>Regla: <i>no-heavy-headings</i> («la jerarquía sale del tamaño y del lugar, no del peso»). Hoy los títulos con serif («Hola», «Deudas», «Tus deudas», «Tus próximos pasos») van en negrita 700. Con peso normal se ven más editoriales y menos de plantilla. Los números grandes siguen en 700. La maqueta también pasa a peso normal el nombre de la próxima deuda en Tu lista.</p>
+<img src="img/p5-pesos.jpg" alt="Deudas antes y después: el título Deudas y el subtítulo Tus deudas pasan de negrita a peso normal" loading="lazy">
+<div class="cap"><span>Antes</span><span>Después (maqueta)</span></div>
+<p class="small">El spec (v6.15) fija la letra (Georgia con tracking cerrado) pero no dice el peso. No choca con texto escrito, pero cambia cómo se ve la base aprobada, así que necesita tu sí. Ojo: los dígitos de los títulos usan la letra «HC cifras», que solo existe en negrita; un título con números a peso normal cambiaría de letra en los números. Hay que mirarlo antes. No comprobado en iPhone.</p>
+</div>
+
+<div class="prop">
+<h3><span class="num">3</span>Espacios entre bloques con un ritmo</h3>
+<div class="meta"><span class="tag">Impacto medio-bajo</span><span class="tag">Costo medio: CSS por pantalla y correr margenestest y botonestest</span><span class="tag warn">Entre bloques no hay decisión; dentro sí</span></div>
+<p>Regla: <i>spacing-rhythm</i> («los espacios del mismo nivel tienen un solo valor»). Medidos en Hoy, de arriba abajo: 4, 20, 34, 14, 18, 18 y 12 px. En Tu plata: 4, 20, 18, 18, 18, 18 y 22 px.</p>
+<p>Propuesta: dos valores nada más, uno entre bloques (por ejemplo 20 px) y otro dentro de un bloque (12 px). Solo tocaría los espacios entre bloques. Dentro de los bloques hay espacios decididos que se quedan (6m.2: el número a 12 px del rótulo; 6m.2 d; 6n.7: 40 px sobre «Qué podés mover»). Ojo: el margen bajo la pila de Hoy crece con sus bordes (20 px + 9 px por borde, v7.91), así que a la vista el hueco es distinto del medido. No hice maqueta: hay que medir cada hueco a la vista antes de proponer números.</p>
+<img src="img/p2-espacio.jpg" alt="Hoy: Anotar un pago extra, las cuatro cajitas y Tus próximos pasos, con espacios distintos entre ellos" loading="lazy" style="max-width:360px">
+<div class="cap"><span>Hoy, como está</span></div>
+</div>
+
+<div class="prop">
+<h3><span class="num">4</span>Las cajitas con el mismo radio que las tarjetas</h3>
+<div class="meta"><span class="tag">Impacto bajo</span><span class="tag">Costo bajo: 1 regla CSS</span><span class="tag ok">No encontré decisión sobre el 16</span></div>
+<p>Regla: <i>one-surface-radius</i>. En Hoy las tarjetas tienen esquina de 20 px y las cajitas de al lado 16 px (en Progreso, el tarrito tiene 22). El 20 de las tarjetas y el 13 de los botones vienen de v6.15 (aprobados), así que no se tocan. El 16 de las cajitas no lo encontré decidido. La maqueta cambia solo las cajitas.</p>
+<img src="img/p3-radios.jpg" alt="Progreso, ahorro de emergencia: las cajitas pasan de esquina 16 a 20; la diferencia casi no se ve" loading="lazy">
+<div class="cap"><span>Antes</span><span>Después (maqueta)</span></div>
+<p class="small">Se ve muy poco. No lo recomiendo antes de la beta: el cambio no paga lo que cuesta probarlo.</p>
+</div>
+
+<div class="prop">
+<h3><span class="num">5</span>Cajas dentro de tarjetas</h3>
+<div class="meta"><span class="tag">Impacto bajo</span><span class="tag no">Choca con lo aprobado</span></div>
+<p>Regla: <i>no-nested-cards</i> («dentro de una tarjeta se agrupa con espacio, letra y rayas, no con otra caja con borde»). Pasa en «Apartá al mes» de Gastos del año y en las cajitas del ahorro en Progreso.</p>
+<img src="img/p4-anidadas.jpg" alt="Tu plata, Gastos del año: la caja Apartá al mes con borde dentro de la tarjeta" loading="lazy" style="max-width:360px">
+<div class="choque"><b>Choca con:</b> spec 6m.2 («dentro de una tarjeta: color papel con borde <code>--hair</code>», decisión «10A» del 17 oct). Las dos siguen esa regla. No la propongo.</div>
+</div>
+
+<div class="prop">
+<h3><span class="num">6</span>Enlaces «Ver…» en color tinta en vez de índigo</h3>
+<div class="meta"><span class="tag">Impacto bajo</span><span class="tag">Costo muy bajo</span><span class="tag no">Choca con lo aprobado</span></div>
+<p>Regla: <i>one-accent</i> («el color de acento queda para la acción principal»). Todos los «Ver los 3 pagos del mes ›», «Anotar un pago extra ›» y parecidos van en índigo.</p>
+<img src="img/p6-acento.jpg" alt="Hoy: el texto de Ver los 3 pagos del mes y Anotar un pago extra pasa de índigo a tinta; la flecha sigue índigo" loading="lazy">
+<div class="cap"><span>Antes</span><span>Después (maqueta)</span></div>
+<p class="small">En la maqueta cambia solo el texto; la flecha sigue índigo.</p>
+<div class="choque"><b>Choca con:</b> spec 6l F4 («Puerta única»: toda puerta va azul, con flecha y 44 px) y F1 («¿Qué es?» azul, para que se vea como puerta).</div>
+<p>Además te llevo la contraria a la skill aquí: para gente sin educación financiera, el índigo dice «esto se toca». Sin él, la flechita sola carga con todo. Lo dejaría como está.</p>
+</div>
+
+<div class="prop">
+<h3><span class="num">7</span>Cosas chicas</h3>
+<ul>
+<li><b>Etiqueta PRO en peso 800.</b> Regla <i>no-heavy-headings</i>. Bajarla a 700 es una línea de CSS y casi no se ve. La etiqueta en sí (aro de 2 px, sin relleno) está aprobada en Q5 y Q9.<br><img src="img/p5-pro.jpg" alt="La fila PRO Presupuesto por grupo en Tu plata" loading="lazy" style="max-width:360px;margin-top:8px"></li>
+<li><b>Signos de exclamación</b> (<i>no-exclamation-copy</i>): «¡Se llenó!» y «¡Ya tenés una semana de lo básico guardada!», en español y en inglés. Las dos están escritas en el spec (el tarrito que celebra y el primer escalón del ahorro). Son celebraciones, no texto de trabajo: recomiendo dejarlas. Un cambio de texto necesita tu sí.</li>
+</ul>
+</div>
+
+<h2>Las maquetas juntas</h2>
+<p>Las propuestas 1, 2, 4 y 6 a la vez, para ver el efecto total. Incluye la 1 y la 6 aunque chocan con lo aprobado, para que veás cómo se vería.</p>
+<details open><summary>Hoy, de día</summary><img src="img/todo-dia.jpg" alt="Hoy completo de día, antes y después con las cuatro maquetas" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--hair)"><div class="cap"><span>Antes</span><span>Después</span></div></details>
+<details><summary>Hoy, de noche</summary><img src="img/todo-noche.jpg" alt="Hoy completo de noche, antes y después con las cuatro maquetas" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--hair)"><div class="cap"><span>Antes</span><span>Después</span></div></details>
+<details><summary>Tu plata, de día</summary><img src="img/todo-plata-dia.jpg" alt="Tu plata completa de día, antes y después con las cuatro maquetas" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--hair)"><div class="cap"><span>Antes</span><span>Después</span></div></details>
+
+<h2>Lo que se queda, y por qué</h2>
+<table>
+<tr><th>Lo que la skill marca</th><th>Por qué se queda</th></tr>
+<tr><td>«Hola, {nombre}» como título de Hoy (<i>no-greeting-headline</i>)</td><td>Decisión tuya. Además, la skill sale de páginas de trabajo en inglés; un saludo en una app de finanzas personales en Costa Rica no es lo mismo.</td></tr>
+<tr><td>Los «01, 02, 03» de «Tus próximos pasos» (esto no lo marca la skill; lo vi yo, porque es común en plantillas)</td><td>Aprobado desde v6.15 (spec, la lista de lo que se tomó de v6.15).</td></tr>
+<tr><td>El tarrito que se llena en 1,2 s y la casa de la bienvenida que se mueve sin parar (<i>interface-speed</i>, <i>no-endless-loop</i>)</td><td>Aprobados (tarrito por niveles en v7.41; casa en v7.40). La regla de velocidad habla de respuestas a un toque, y la de movimiento sin fin acepta una pantalla de entrada mirada en pantalla.</td></tr>
+<tr><td>El círculo que late en el recorrido (<i>no-endless-loop</i>)</td><td>Solo sale mientras el recorrido muestra dónde tocar; se va al terminar. Es una guía aprobada (spec 6l T5), no un adorno permanente.</td></tr>
+<tr><td>El rebote del tarrito lleno y del sticker que cae (<i>no-bounce-easing</i>)</td><td>Son celebraciones aprobadas, no controles. La regla habla de controles, paneles y listas.</td></tr>
+<tr><td>Emojis del selector de grupos del PRO (<i>icons-not-emoji</i>)</td><td>Son contenido que elige la persona. La regla dice que esos se quedan.</td></tr>
+<tr><td>Los dibujos (<i>show-the-product</i>)</td><td>Pasan la regla: muestran cosas reales de la vida del usuario, no adornos genéricos. Siguen ARTE-SIN-POSTAL.</td></tr>
+<tr><td>«Por / día» en dos renglones en Tu plata</td><td>Creí que era un defecto, pero es a propósito (25 B y 70-Q24): el rótulo de una pareja va en los mismos renglones que el otro para que los números calcen.</td></tr>
+</table>
+
+<h2>Falsos positivos del revisor automático</h2>
+<ul>
+<li><i>no-layout-animation</i> en la línea 585: no anima el tamaño de nada que mueva la página.</li>
+<li><i>no-placeholder-data</i> en la línea 3301: el <code>[x]</code> es un índice de una lista en el código, no texto de relleno.</li>
+<li><i>interface-speed</i> en la barra de progreso (0,6 s), un brillo que aparece (0,8 s) y las rayas del tarrito (0,4 s): se mueven una vez al entrar, no responden a un toque. La hoja que se abre tarda 0,32 s, 20 ms más que la regla: no vale la pena tocarla.</li>
+</ul>
+
+<h2>Una idea para después de la beta</h2>
+<p><i>numbers-with-context</i>: «1,935 h» no dice contra qué compararlo (por ejemplo, el mes pasado). Es un número nuevo, así que lleva matemática en el spec y Revisión antes de construirlo.</p>
+
+<h2>Cómo se corrió</h2>
+<ul>
+<li>Skill: <code>enmerasoftware/ai-design-check</code>, versión 0.10.1, licencia MIT, commit <code>2ea648cb</code>. Es la original (194 estrellas, actualizada hoy). Hay copias en otros repos, y una con nombre parecido (<code>mutantoequipo/AI-Design-check</code>) que busca errores de AI en fotos y video, que no sirve para esto.</li>
+<li>Antes de correrla leí el código: no instala nada y no tiene dependencias. Otros comandos abren Chrome (<code>story</code>, <code>narrow</code>), llaman a internet (<code>story</code>) o escriben archivos (<code>init</code>, <code>system</code>, <code>baseline</code>). Corrí solo <code>check --json</code>, que solo lee, sobre una copia de la app.</li>
+<li>Tiene 95 reglas: 53 las revisó sola (encontró 20 cosas), 4 necesitan Chrome y no las corrí (nuestras pruebas de márgenes y botones cubren parte de eso), y 38 hay que mirarlas en pantalla. Esas las apliqué con capturas y medidas.</li>
+<li>Capturas: Chromium a 440 × 956 (tu iPhone 17 Pro Max), de día y de noche, las 4 pestañas, datos de ejemplo, v7.91 de beta-prueba. Las maquetas inyectan CSS en la copia; el archivo de la app no se tocó.</li>
+<li>Crucé cada propuesta con el spec, DECISIONES y lo aprobado del arte.</li>
+</ul>
+<p class="small">Sesgo de la herramienta: está escrita en inglés (y turco) y piensa sobre todo en sitios con Tailwind, aunque también cubre SwiftUI y Compose. Lo que allá se lee como «hecho con AI» no siempre se lee igual para alguien en Costa Rica. Por eso no la sigo a ciegas en las propuestas 5, 6 y 7.</p>
+</main>
+</body>
+</html>
