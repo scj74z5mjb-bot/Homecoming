@@ -4588,3 +4588,23 @@ No entra: casi-gano (near miss) artificial; pérdidas disfrazadas de ganancias; 
 ## 8b. Qué se conserva de v6.15 al portar
 
 El motor de amortización verificado (se porta sin cambiar la fórmula y se compara contra el del prototipo en 3 casos), el registro de pagos con intereses/pólizas, los logros y su copy, la lámpara, el chanchito y el resto del arte día/noche, exportación JSON/CSV, la guía del tester (se reescribe para 4 pantallas), el manifest y el service worker.
+
+## 6ah, v7.90 (2 nov, borrador) · Arreglos de la ronda adversarial P059 (sin texto nuevo)
+Origen: la ronda chica P059 (Wilmer, «Ok listo acepto», 30 oct 15:39:42Z), agentes B (hojas) y D (datos que entran), sobre la v7.89 (`proto/v789` @ 5b14a8b9). Informes: `/mnt/project-files/revision/p059/b-hojas-2026-11-02.md` y `d-datos-2026-11-02.md`. Cada punto hace cumplir una línea que el spec ya tiene; ninguno agrega ni cambia textos. Lo que lea montos (D1, D2, D3) pasa por Revisión en xhigh antes de subir. No comprobado en iPhone.
+
+### 6ah.1 · Hojas (agente B)
+- **B1 · Deslizar adentro no cierra.** Si el dedo empieza dentro de algo que se desliza por dentro (por ejemplo el cuadro de «Pegar lo del banco» con un aviso largo) y ese algo todavía puede subir, deslizar hacia abajo lo desliza a él; la hoja no se mueve ni se cierra, y lo escrito se queda. La hoja se cierra arrastrándola desde fuera de eso, o cuando eso ya está arriba del todo (como hoy en «Gestos», 6e…: «las hojas se cierran arrastrándolas hacia abajo»).
+- **B2 · Dos dedos no cierran.** Con dos dedos o más en la pantalla, la hoja no se arrastra ni se cierra («el zoom con dos dedos sigue funcionando»).
+- **B3 · Al volver, lo escrito se queda.** Cuando una hoja vuelve a la que la abrió («Volver a donde estabas», 6e8), los campos de la de abajo tienen lo que la persona había escrito y no había guardado todavía (por ejemplo «¿Cuánto gastaste?» en la hoja de Casa). Si lo que se guardó en la de arriba cambia un número de la de abajo, ese número se pone al día; lo que la persona escribió en un campo que no se tocó arriba se queda.
+- **B4 · Al volver, la pantalla no salta.** Al volver a «Cuánto va a cada grupo» desde el color de un grupo, la hoja queda en el mismo lugar en que estaba, y el foco vuelve al botón que la abrió (el círculo de ese grupo), sin mover la pantalla. Solo al abrir una hoja por primera vez el foco va al primer campo.
+- **B5 · El tema del teléfono no borra lo escrito.** Con el tema «Automático», si el teléfono pasa de claro a oscuro (o al revés) mientras se escribe en Armá tu plan o en una hoja, lo escrito se queda, igual que con el botón de tema («lo que el usuario escribió se conserva»).
+
+### 6ah.2 · Lo que entra (agente D)
+- **D1 · Un punto al final no cambia el monto.** Un punto o una coma al final de lo pegado o escrito (por ejemplo «₡350.000.» copiado del final de una frase) no cuenta: «₡350.000.» es ₡350,000 (P8 b). Vale en todos los campos de monto y en «Anotar a mano».
+- **D2 · Letras al lado del número.** Al pegar en un campo de monto, «CRC», «₡», «colones», «Total:» y espacios alrededor del número no cambian cómo se lee: «CRC 12.500,00», «12.500,00 colones» y «Total: 12.500,00» son ₡12,500; «CRC 12 500,00» también. Si lo pegado trae dos números, el campo no adivina: queda como hoy.
+- **D3 · Espacio fino.** En «Pegar lo del banco», el espacio fino (U+2009) entre los miles cuenta como espacio, igual que el espacio y el espacio duro (R2): «₡12 500» es ₡12,500.
+- **D4 · Ids repetidos en un archivo.** Al restaurar un archivo, si dos gastos traen el mismo id, el segundo recibe uno nuevo. Así tocar uno abre ese y «Quitar» quita solo ese (R11).
+- **D5 · Nombre de puros invisibles.** Un nombre de grupo hecho solo de caracteres que no se ven (por ejemplo U+2060, U+3164, U+200B) queda vacío y se usa el de fábrica (B1, nota a7 de la v7.50). Lo mismo con nombres de deudas si hoy les pasa.
+
+### 6ah.3 · Cómo se prueba
+Otro agente escribe una prueba por punto desde este texto, sin ver el código; cada una falla con la v7.89 y pasa con la v7.90. Después: pruebas viejas que miran hojas, Atrás y montos (v727test, v729test, journey, v751test, campostest, v780test, v770test, gratis, emoji), botones y márgenes con las dos letras, invariantes y mathcheck. Revisor Fable high y, para D1–D3, Revisión en xhigh.
