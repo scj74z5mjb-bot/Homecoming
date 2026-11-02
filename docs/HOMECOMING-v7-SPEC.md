@@ -4618,6 +4618,7 @@ Origen: propuesta de Diseño (`docs/investigacion/2026-11-01/pila-e-icono/SPEC-P
 1. La tarjeta grande de «Tu próximo pago» es la de arriba de la pila. Lo que dice y lo que abre no cambia. Los pagos que faltan son los de `monthPayments()` sin pagar, como hoy.
 2. Debajo asoman bordes finos, uno por cada pago que falta después del de arriba, **como máximo 2** (pregunta abierta 1, recomendada). El primero va 12 px más adentro que la tarjeta a cada lado y asoma 9 px; el segundo, 24 px adentro y asoma 18 px. Usan el fondo y el borde de la tarjeta, más oscuros: de día al 97 % y 94 % de brillo; de noche al 88 % y 78 %. Con un solo pago pendiente no hay bordes. La tarjeta de «Todo lo de este mes está pagado» va sin bordes y sigue como hoy (la ventana del amanecer en su franja).
 3. Los bordes son decorativos (`aria-hidden="true"`). «Ver los N pagos del mes ›» queda igual.
+4. Al hacer scroll la pila pasa **por debajo** de las pestañas de abajo, como las demás tarjetas, y las pestañas se pueden tocar siempre (hallado por la prueba q24 a 320×568: la tarjeta quedaba encima de las pestañas y tapaba «Hoy» y «Deudas»).
 
 ### 6ai.2 · Al anotar un pago desde la tarjeta
 1. «Ya pagué» abre la hoja del pago como hoy. La pila se mueve **cuando el pago queda anotado y la hoja se cierra**, no al tocar el botón (también si en medio salió «¿Pagaste todo?»).
