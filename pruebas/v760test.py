@@ -126,6 +126,8 @@ class Pagina:
     async def cerrar_hojas(s):
         for _ in range(6):
             if not await s.hoja_abierta(): break
+            if await s.ev("()=>askOpen()"):   # v7.90 (6ah B3): al volver, la hoja de abajo trae lo escrito y pregunta «¿Salir sin guardar?»: se sale
+                await s.pg.click('#confirmYes'); await s.esperar(450); continue
             await toca_afuera(s.pg, position={'x': 100, 'y': 8}); await s.esperar(450)
     async def cerrar(s): await s.ctx.close()
 
@@ -1193,11 +1195,11 @@ async def b_01(E, o):
 
 
 # ================================================================= caché (regla 3 de CLAUDE.md; 6l U «Orden de construcción», fila v7.60)
-@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.89 (spec 6ac; antes v7.88, spec 6ag; v7.87, spec 6ad; v7.86, spec 6af; v7.85, spec 6ab.2; antes v7.84, spec 6aa; antes v7.83.1, spec 6z.3; y solo uno)', pantalla=False)
+@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.90 (spec 6ah; antes v7.89, spec 6ac; antes v7.88, spec 6ag; v7.87, spec 6ad; v7.86, spec 6af; v7.85, spec 6ab.2; antes v7.84, spec 6aa; antes v7.83.1, spec 6z.3; y solo uno)', pantalla=False)
 async def s_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
     nombres = re.findall(r"const CACHE='([^']+)'", sw)
-    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.89'])   # regla 3; v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
+    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.90'])   # regla 3; v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
 
 
 # ================================================================= corredor

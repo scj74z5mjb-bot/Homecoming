@@ -113,9 +113,11 @@ async def tema_(pg, t):
 SOLO = set(os.environ.get('SOLO', '').replace(' ', '').split(',')) - {''}
 def quiere(g): return not SOLO or g in SOLO
 FRASE_AHORRO = {'es': 'Tu ahorro de emergencia está en Progreso.', 'en': 'Your emergency savings are in Progress.'}   # 6p.6: la frase, en un solo lugar; v7.83.1 · spec 6z.3: «está en Progreso.»
-AHORRO = {'es': {'ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. ' + FRASE_AHORRO['es'],
+AHORRO = {'es': {'ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, y cuánto es por día. ' + FRASE_AHORRO['es'],   # sin la tarjeta del presupuesto
+                 'pp_ct_mn1_b': 'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. ' + FRASE_AHORRO['es'],  # v7.80 (spec 6u): con la tarjeta del presupuesto (bgState().card)
                  'ct_mn1n_b': 'Anotá lo básico y te decimos cuánto te queda del mes y por día. ' + FRASE_AHORRO['es']},
           'en': {'ct_mn1_b': 'It is what is left of the month for what is not in your essentials, and how much that is per day. ' + FRASE_AHORRO['en'],
+                 'pp_ct_mn1_b': 'It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over. ' + FRASE_AHORRO['en'],  # v7.80 (spec 6u)
                  'ct_mn1n_b': 'Add your essentials and we will tell you what is left of the month and per day. ' + FRASE_AHORRO['en']}}
 CONSEJO = r"""()=>{if(tourI<0)return null;const c=document.getElementById('tour'),b=document.getElementById('tourB'),r=c.getBoundingClientRect(),rb=b.getBoundingClientRect();
  const enc=document.elementFromPoint((rb.left+rb.right)/2,(rb.top+rb.bottom)/2);
@@ -232,8 +234,8 @@ async def main():
             for lg in ('es', 'en'):
                 if tema == 'light':
                     ctx, pg, e7 = await abrir(b, tema, 0)
-                    txt = await pg.evaluate(f"({{a:I18N.{lg}.ct_mn1_b,b:I18N.{lg}.ct_mn1n_b}})")
-                    chk(f'T-{lg}-textos', txt['a'] == AHORRO[lg]['ct_mn1_b'] and txt['b'] == AHORRO[lg]['ct_mn1n_b'], {'v': txt})
+                    txt = await pg.evaluate(f"({{a:I18N.{lg}.ct_mn1_b,b:I18N.{lg}.ct_mn1n_b,p:I18N.{lg}.pp_ct_mn1_b}})")
+                    chk(f'T-{lg}-textos', txt['a'] == AHORRO[lg]['ct_mn1_b'] and txt['b'] == AHORRO[lg]['ct_mn1n_b'] and txt['p'] == AHORRO[lg]['pp_ct_mn1_b'], {'v': txt})
                     await ctx.close()
                 for w, h in ((440, 956), (320, 568)):
                     for ess in (True, False):
@@ -241,7 +243,8 @@ async def main():
                         await pg.evaluate(f"S=sample();{LISTO}S.lang='{lg}';" + ("" if ess else "S.essentials=0;") + "save(true);render()"); await tema_(pg, tema)
                         await pg.evaluate("tab='savings';render();startTour('savings')"); await pg.wait_for_timeout(1800)
                         c = await pg.evaluate(CONSEJO); k = 'ct_mn1_b' if ess else 'ct_mn1n_b'
-                        ok = c is not None and c['texto'] == AHORRO[lg][k] and c['adentro'] and not c['cortado'] and not c['encima'] and not e7
+                        kk = 'pp_ct_mn1_b' if ess and await pg.evaluate("!!bgState().card") else k   # el consejo usa pp_ct_mn1_b cuando hay tarjeta del presupuesto (v7.80)
+                        ok = c is not None and c['texto'] == AHORRO[lg][kk] and c['adentro'] and not c['cortado'] and not c['encima'] and not e7
                         chk(f'T-{tema}-{lg}-{w}-{k}', ok, {'v': c, 'errores': e7})
                         await ctx.close()
           if quiere('M'):
