@@ -101,5 +101,10 @@
  "K037": "«Toca pagar el 5» sin el mes",
  "K038": "Total en «Pagos de este mes»",
  "K039": "Pago de más: Hoy y «Tu mes» no cuadran",
- "K040": "Pago del 31 cae en la quincena de noviembre"
+ "K040": "Pago del 31 cae en la quincena de noviembre",
+ "K041": "«Pegar»: deslizar el texto cierra la hoja",
+ "K042": "Pellizcar con dos dedos cierra la hoja",
+ "K043": "Volver a la hoja de abajo borra lo escrito",
+ "K044": "Grupos a 320: salta arriba al volver del color",
+ "K045": "Tema Automático borra la deuda a medio escribir"
 }
