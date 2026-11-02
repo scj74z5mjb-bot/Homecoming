@@ -6,19 +6,24 @@ De la app solo se usa para LLEGAR y LEER lo que ya existía en la v7.91: el esta
 la fila del ahorro de «Tu mes» (`#payOrder [data-tab=progress][data-scroll=fundProg]`), la cajita de Hoy (`#fundMini`), `[data-step=under]`,
 S, I18N (solo para el nombre de la fila «Tus deudas»), tab, history y simulate()/monthCost() para los controles.
 
-Casos (SOLO=k016,libre,atras elige):
+Casos (SOLO=k016,libre,atras,borra_logo,borra_todo,borra_ejemplo,borra_arma,borra_restaurar,raya,desde elige):
   k016   6aj.1: pago igual a los intereses (al colón): Deudas (plan_eq / plan_eq_ins) y Hoy (st_eq_t / st_eq_b), ES y EN; ₡19,999 sigue «crece»; ₡20,001 sin aviso;
          préstamo con póliza igual; los redondeos del spec (₡20,000.40 igual; ₡20,000.50 no). 320, 390 y 440, día y noche, sin desbordes.
   libre  6aj.2: todas las deudas en ₡0 con pago ₡520,000: la línea de «Tu mes», sin fila «Tus deudas», «Lo que te queda» igual que en la v7.91 (₡561,292);
          sin deudas anotadas, o con pago de menos de ₡1, no sale. ES y EN, 320/390/440, día y noche.
   atras  6aj.3: Tu plata → fila del ahorro → Progreso → Atrás: Tu plata a la misma altura; otro Atrás: Hoy; con la pestaña de abajo, Atrás: Hoy;
          recargar en Progreso: Hoy; un solo paso; pestaña de abajo y logo borran lo recordado. 320/390/440, día y noche.
+  Agregados después (6aj.2.2, 6aj.2.5 y 6aj.3.3 corregidos por los revisores; otro agente que tampoco construyó la v7.92):
+  borra_logo, borra_todo, borra_ejemplo, borra_arma, borra_restaurar   6aj.3.3: Tu plata → fila → Progreso → logo / «Borrar todo» / «Datos de ejemplo» /
+         terminar Armá tu plan / restaurar un archivo (se queda en Progreso): Atrás nunca vuelve a Tu plata (y, salvo restaurar, con la sonda de abajo).
+  raya   6aj.2.2: la línea de la plata libre con el mismo padding, margen y raya de abajo (1 px) que las filas de «Tu mes», sin hueco. 320/390/440, día y noche.
+  desde  6aj.2.5: el mes en que pagás la última deuda sigue la fila «Tus deudas · Pagadas este mes ✓» sin la línea; desde el siguiente día de pago, la línea.
 
 Cada caso imprime un JSON con ok_* (lo nuevo: falla con la v7.91) y ok_control_* (pasan con las dos versiones). Termina con assert.
 Uso:  cd pruebas && CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python v792/aj.py [carpeta de la app]   (por defecto ../app)
       Las medidas se corren también con FONTCONFIG_FILE=$PWD/letra-angosta.conf.
 """
-import asyncio, json, math, os, re, sys, traceback
+import asyncio, json, math, os, re, shutil, sys, tempfile, traceback
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', 'v790'))
@@ -437,8 +442,261 @@ async def c_atras(b):
     return R
 
 
+# ================================================================ borra_* (6aj.3.3)
+# Agregado después (2 nov, otro agente que tampoco construyó la v7.92), desde 6aj.3.3: «Tocar una pestaña de abajo o el logo, o cualquier otro camino
+# que cambie de pestaña (también «Borrar todo», restaurar o terminar Armá tu plan), borra lo recordado. [...] cada dibujo de la pantalla con otra
+# pestaña lo borra. Restaurar se queda en Progreso, así que lo borra aparte.»
+# Cada caso: Tu plata → fila del ahorro → Progreso (Atrás recordaría Tu plata) → el camino X → dos lecturas en dos páginas distintas:
+#   (a) «directo»: Atrás hasta llegar a la base (h = 0); ninguna parada puede ser Tu plata.
+#   (b) «sonda» (logo, Borrar todo, ejemplo, Armá tu plan): justo después de X, otro dibujo de Progreso que no pasa por la pestaña de abajo ni por una
+#       fila (`tab='progress';render()`, lo que hace restaurar o el respaldo al redibujar la pestaña en la que estás), y Atrás: tiene que ser Hoy.
+#       Por qué la sonda: la única fila real que cruza de una pestaña a otra va a Progreso, y después del logo, «Borrar todo», el ejemplo o Armá tu plan
+#       la app no vuelve a Progreso sin la barra de abajo (que ya borraba lo recordado en la v7.91 y en la v7.92). Sin la sonda, lo recordado que quedó
+#       vivo no se ve con un Atrás real; con ella se ve si sigue vivo. No comprobado con un camino real de la app: no existe hoy.
+# Los clics son de verdad (logo del encabezado, Ajustes › Más › «Borrar todo y empezar de cero», «Datos de ejemplo», «Restaurar un respaldo» con el
+# selector de archivos, «Ver con datos de ejemplo» de la bienvenida). Armá tu plan se abre con wizOpen() (en Progreso no hay botón que lo abra) y
+# se recorre con sus botones (Siguiente, Listo); si los botones no lo terminan, wizFinish() y se dice en info.
+RUTA = "()=>typeof tab==='undefined'?{tab:null}:({tab,h:(history.state||{}).h,onb:typeof onb==='function'?onb():null,wiz:typeof wiz!=='undefined'&&!!wiz,set:typeof setScr!=='undefined'&&!!setScr})"
+
+
+async def si_confirma(pg):
+    if await pg.locator('#confirmYes').count() and await pg.is_visible('#confirmYes'):
+        await pg.click('#confirmYes'); await esperar(pg, 900)
+        return True
+    return False
+
+
+async def a_mas(pg):
+    """Ajustes (engranaje del encabezado) › Más."""
+    await pg.click('header [data-action=settings]'); await esperar(pg, 600)
+    await pg.click('#view [data-action=more]'); await esperar(pg, 700)
+
+
+async def x_logo(pg, info):
+    await pg.click('header [data-action=home]'); await esperar(pg, 700)
+
+
+async def x_borrar(pg, info):
+    await a_mas(pg)
+    await pg.click('#sheet [data-action=reset]'); await esperar(pg, 500)
+    info['confirmo'] = await si_confirma(pg)
+
+
+async def x_ejemplo(pg, info):
+    await a_mas(pg)
+    await pg.click('#sheet [data-action=demo-load][data-k=base]'); await esperar(pg, 600)
+    info['confirmo'] = await si_confirma(pg)
+
+
+async def x_arma(pg, info):
+    await pg.evaluate("()=>wizOpen()"); await esperar(pg, 700)
+    pasos = []
+    for _ in range(14):
+        if not await pg.evaluate("()=>!!wiz"):
+            break
+        fin = pg.locator('[data-action=wiz-finish]:visible')
+        if await fin.count():
+            pasos.append('wiz-finish'); await fin.first.click(); await esperar(pg, 900); continue
+        sig = pg.locator('[data-action=wiz-next]:visible, [data-action=wiz-choose]:visible')
+        if await sig.count():
+            pasos.append(await sig.first.get_attribute('data-action')); await sig.first.click(); await esperar(pg, 700); continue
+        break
+    info['pasos_arma'] = pasos
+    if await pg.evaluate("()=>!!wiz"):
+        info['arma_con_wizFinish'] = True
+        await pg.evaluate("()=>wizFinish()"); await esperar(pg, 900)
+    await si_confirma(pg)
+
+
+async def x_restaurar(pg, info):
+    datos = await pg.evaluate("()=>{const s=sample();s.onboarded=true;s.toured=true;s.tips={today:1,debts:1,savings:1,progress:1,money:1};s.name='';s.nameAsked=true;return JSON.stringify(s)}")
+    carpeta = tempfile.mkdtemp(prefix='aj-restaurar-')
+    ruta = os.path.join(carpeta, 'respaldo.json')
+    with open(ruta, 'w', encoding='utf-8') as f:
+        f.write(datos)
+    try:
+        await a_mas(pg)
+        try:
+            async with pg.expect_file_chooser(timeout=3000) as fc:
+                await pg.click('#sheet [data-action=restore]')
+            await (await fc.value).set_files(ruta)
+            info['selector_de_archivos'] = True
+        except Exception:
+            info['selector_de_archivos'] = False
+            await pg.set_input_files('#restoreFile', ruta)
+        await esperar(pg, 700)
+        info['confirmo'] = await si_confirma(pg)
+    finally:
+        shutil.rmtree(carpeta, True)
+
+
+async def atras_hasta_la_base(pg, n=5):
+    paradas = []
+    for _ in range(n):
+        st = await pg.evaluate(RUTA)
+        if (st.get('h') or 0) == 0:
+            break
+        await pg.go_back(); await esperar(pg, 900)
+        paradas.append(await pg.evaluate(RUTA))
+    return paradas
+
+
+async def despues_de_la_fila(b, x, info):
+    ctx, pg, errs = await preparar_atras(b, 390, 844, 'light')
+    await ir_tab(pg, 'savings')
+    await tocar_fila(pg)
+    info['antes'] = await pg.evaluate(RUTA)
+    await x(pg, info)
+    await cerrar_recorrido(pg)
+    info['despues'] = await pg.evaluate(RUTA)
+    return ctx, pg, errs
+
+
+def caso_borra(nombre, x, sonda=True, control=None):
+    async def c(b):
+        R = {}
+        # (a) directo
+        info = {}
+        ctx, pg, errs = await despues_de_la_fila(b, x, info)
+        try:
+            ok(R, f'control_{nombre}_la_fila_llevo_a_progreso', info['antes']['tab'] == 'progress' and (info['antes'].get('h') or 0) >= 2, info['antes'])
+            if control:
+                ok(R, f'control_{nombre}_{control[0]}', control[1](info['despues']), info)
+            paradas = await atras_hasta_la_base(pg)
+            info['atras'] = paradas
+            ok(R, f'{nombre}_atras_no_vuelve_a_tu_plata', all(p.get('tab') != 'savings' for p in paradas), info)
+            R[f'errores_{nombre}_directo'] = errs
+        finally:
+            await ctx.close()
+        R['info_' + nombre + '_directo'] = info
+        if not sonda:
+            return R
+        # (b) sonda: otro dibujo de Progreso y Atrás
+        info = {}
+        ctx, pg, errs = await despues_de_la_fila(b, x, info)
+        try:
+            if info['despues'].get('onb'):
+                # después de «Borrar todo» queda la bienvenida: se sale con «Ver con datos de ejemplo» (botón de la bienvenida)
+                await pg.click('#view [data-action=onb-demo]'); await esperar(pg, 900); await cerrar_recorrido(pg)
+                # «Borrar todo» también borra los consejos vistos: sin esto, dibujar Progreso abre sus consejos (un paso más de Atrás que no es el de 6aj.3)
+                await pg.evaluate("()=>{S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save()}")
+                info['salio_de_la_bienvenida'] = await pg.evaluate(RUTA)
+            await pg.evaluate("()=>{tab='progress';render()}"); await esperar(pg, 700)
+            info['sonda'] = await pg.evaluate(RUTA)
+            ok(R, f'control_{nombre}_sonda_en_progreso', info['sonda']['tab'] == 'progress' and not info['sonda'].get('onb'), info['sonda'])
+            await pg.go_back(); await esperar(pg, 900)
+            info['atras_sonda'] = await pg.evaluate(RUTA)
+            ok(R, f'{nombre}_sonda_atras_hoy_no_tu_plata', info['atras_sonda']['tab'] == 'today', info)
+            R[f'errores_{nombre}_sonda'] = errs
+        finally:
+            await ctx.close()
+        R['info_' + nombre + '_sonda'] = info
+        return R
+    return c
+
+
+# ================================================================ raya (6aj.2.2)
+# «como una línea de texto que no se toca, con el mismo aire y la misma raya de abajo que las filas». Se compara #mnFree (el nombre lo dio quien
+# pidió la prueba; si no está, el elemento de texto con la frase) con las filas de «Tu mes» que tienen raya (todas menos la última):
+# (la última fila de la lista no lleva raya y no cuenta) padding de arriba y de abajo iguales, margen de arriba y de abajo iguales, raya de abajo
+# de 1 px con el mismo estilo y color; y sin hueco:
+# el borde de abajo de la fila de antes toca el de arriba de la línea (como entre dos filas).
+RAYA = """()=>{const o=document.getElementById('payOrder');if(!o)return {hay:false};
+  let f=document.getElementById('mnFree');
+  if(!f){const c=[...o.querySelectorAll('*')].filter(x=>/(Ya no ten[eé]s deudas|You have no debts left)/.test(x.innerText||''));f=c.sort((a,b)=>b.innerText.length-a.innerText.length).find(x=>x.parentElement===o)||c[0]||null}
+  if(!f)return {hay:true,linea:null};
+  const kids=[...o.children],i=kids.indexOf(f);
+  const cs=e=>{const c=getComputedStyle(e),r=e.getBoundingClientRect();return {pt:c.paddingTop,pb:c.paddingBottom,mt:c.marginTop,mb:c.marginBottom,
+     bw:c.borderBottomWidth,bs:c.borderBottomStyle,bc:c.borderBottomColor,top:r.top,bot:r.bottom,cls:e.className,id:e.id}};
+  const rb=kids.filter(k=>k!==f&&k.classList.contains('row-btn')),filas=rb.slice(0,-1).map(cs);   /* la última fila no lleva raya */
+  return {hay:true,linea:cs(f),hijo_directo:f.parentElement===o,antes:i>0?cs(kids[i-1]):null,filas}}"""
+
+
+async def c_raya(b):
+    R = {}
+    for (W, H) in ANCHOS:
+        for tema in TEMAS:
+            for lang in (('es', 'en') if W == 390 else ('es',)):
+                pref = f'{lang}_{W}_{"n" if tema == "dark" else "d"}'
+                ctx, pg, errs = await con_muestra(b, W, H, tema, lang, "s.debts.forEach(d=>d.balance=0)")
+                await ir_tab(pg, 'savings')
+                m = await pg.evaluate(RAYA)
+                R[f'errores_raya_{pref}'] = errs
+                await ctx.close()
+                L = m.get('linea')
+                ok(R, f'control_raya_{pref}_hay_linea_y_filas', bool(L) and len(m.get('filas') or []) >= 2, m)
+                if not L or not m.get('filas'):
+                    continue
+                F = m['filas']
+                # las filas entre sí son iguales (si no, «el aire de las filas» no es uno solo)
+                ok(R, f'control_raya_{pref}_filas_parejas', all((x['pt'], x['pb'], x['bw'], x['bs'], x['bc']) == (F[0]['pt'], F[0]['pb'], F[0]['bw'], F[0]['bs'], F[0]['bc']) for x in F), F)
+                ok(R, f'control_raya_{pref}_filas_raya_1px', F[0]['bw'] == '1px' and F[0]['bs'] != 'none', F[0])
+                ok(R, f'raya_{pref}_mismo_padding', (L['pt'], L['pb']) == (F[0]['pt'], F[0]['pb']), [L, F[0]])
+                ok(R, f'raya_{pref}_mismo_margen', (L['mt'], L['mb']) == (F[0]['mt'], F[0]['mb']), [L, F[0]])
+                ok(R, f'raya_{pref}_raya_de_abajo_1px_igual', (L['bw'], L['bs'], L['bc']) == (F[0]['bw'], F[0]['bs'], F[0]['bc']), [L, F[0]])
+                A = m.get('antes')
+                ok(R, f'raya_{pref}_sin_hueco_con_la_fila_de_antes', bool(A) and abs(L['top'] - A['bot']) <= .5, [A, L])
+    return R
+
+
+# ================================================================ desde (6aj.2.5)
+# «el mes en que pagás la última deuda, «Tu mes» sigue con la fila «Tus deudas · Pagadas este mes ✓», porque ese pago cuenta en el mes. La línea sale
+# desde el siguiente día de pago». Datos: sample() (día de pago 24, pago al mes ₡520,000), las tres deudas en ₡0 y su último pago el 20 oct
+# (₡140,000 + ₡165,000 + ₡215,000 = ₡520,000), dentro del período 24 set – 23 oct. Relojes: 21 y 23 oct (mismo mes: fila, sin línea);
+# 24 oct, el día de pago, y 2 nov (mes siguiente: línea, sin fila). «Lo que te queda» el 21 oct: ₡41,292, como con deudas (el pago cuenta en el mes).
+PAGADAS = ("s.debts.forEach(d=>d.balance=0);const m={d1:140000,d2:165000,d3:215000};"
+           "s.debts.forEach((d,i)=>s.payments.push({id:'pz'+i,debt:d.id,date:'2026-10-20',total:m[d.id]||d.min,interest:0,ins:0}))")
+
+
+async def muestra_con_reloj(b, W, H, tema, lang, mods, reloj):
+    ctx, pg, errs = await abrir(b, W=W, H=H, est_=est(lang=lang), tema=tema, lang=lang, reloj=reloj)
+    e = await pg.evaluate(MUESTRA_JS, [mods, tema, lang])
+    await pg.goto(BASE + '/manifest.webmanifest')
+    await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [KEY_POR_DEFECTO, e])
+    await pg.goto(BASE + '/index.html')
+    await pg.wait_for_function("()=>{const v=document.getElementById('view');return v&&v.children.length>0}")
+    await esperar(pg, 500)
+    await cerrar_recorrido(pg)
+    return ctx, pg, errs
+
+
+async def c_desde(b):
+    R = {}
+    for lang in ('es', 'en'):
+        debts_n = 'Tus deudas' if lang == 'es' else 'Your debts'
+        for etiqueta, reloj, mismo_mes in (('21oct', '2026-10-21T10:00:00-06:00', True), ('23oct', '2026-10-23T22:00:00-06:00', True),
+                                           ('24oct', '2026-10-24T10:00:00-06:00', False), ('2nov', '2026-11-02T10:00:00-06:00', False)):
+            pref = f'{lang}_{etiqueta}'
+            ctx, pg, errs = await muestra_con_reloj(b, 390, 844, 'light', lang, PAGADAS, reloj)
+            m = await leer_tu_mes(pg)
+            st = await pg.evaluate("()=>({live:S.debts.filter(d=>d.balance>.005).length,pagos:S.payments.filter(p=>p.date==='2026-10-20').length,payday:S.payday,budget:S.budget})")
+            fila = await pg.evaluate("""(n)=>{const o=document.getElementById('payOrder');if(!o)return null;const r=[...o.querySelectorAll('.row-btn')].find(x=>(x.innerText||'').replace(/\\s+/g,' ').trim().startsWith(n));
+              return r?r.innerText.replace(/\\s+/g,' ').trim():null}""", debts_n)
+            R[f'errores_desde_{pref}'] = errs
+            await ctx.close()
+            ok(R, f'control_desde_{pref}_montaje', st['live'] == 0 and st['pagos'] == 3 and st['payday'] == 24 and st['budget'] == 520000, st)
+            if mismo_mes:
+                ok(R, f'desde_{pref}_mismo_mes_hay_fila_tus_deudas', bool(fila), m.get('filas'))
+                if lang == 'es':
+                    ok(R, f'desde_{pref}_mismo_mes_fila_pagadas_este_mes', bool(fila) and 'Pagadas este mes ✓' in fila, fila)
+                ok(R, f'desde_{pref}_mismo_mes_sin_linea', m['hay'] and m['linea'] is None, m.get('linea'))
+                if etiqueta == '21oct':
+                    ok(R, f'desde_{pref}_mismo_mes_te_queda_41292', digitos(m.get('total')) == 41292, m.get('total'))
+            else:
+                esp = MN_FREE[lang].replace('{amount}', '₡520,000')
+                ok(R, f'desde_{pref}_mes_siguiente_linea', bool(m.get('linea')) and n(m['linea']['texto']) == esp, [m.get('linea') and n(m['linea']['texto']), esp])
+                ok(R, f'desde_{pref}_mes_siguiente_sin_fila_tus_deudas', m['hay'] and not fila, fila)
+    return R
+
+
 # ================================================================ correr
-CASOS = [('k016', c_k016), ('libre', c_libre), ('atras', c_atras)]
+CASOS = [('k016', c_k016), ('libre', c_libre), ('atras', c_atras),
+         ('borra_logo', caso_borra('borra_logo', x_logo, control=('queda_en_hoy', lambda d: d['tab'] == 'today'))),
+         ('borra_todo', caso_borra('borra_todo', x_borrar, control=('queda_en_la_bienvenida', lambda d: bool(d.get('onb'))))),
+         ('borra_ejemplo', caso_borra('borra_ejemplo', x_ejemplo, control=('sale_de_progreso', lambda d: d['tab'] != 'progress' and not d.get('set')))),
+         ('borra_arma', caso_borra('borra_arma', x_arma, control=('arma_terminado', lambda d: not d.get('wiz')))),
+         ('borra_restaurar', caso_borra('borra_restaurar', x_restaurar, sonda=False, control=('se_queda_en_progreso', lambda d: d['tab'] == 'progress' and not d.get('set')))),
+         ('raya', c_raya), ('desde', c_desde)]
 
 
 async def correr():
