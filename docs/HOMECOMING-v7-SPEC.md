@@ -4667,7 +4667,7 @@ Wilmer contestó la tanda del 2 nov con tarjetas: K016 «A» (18:41:54Z), R6 b �
 
 ### 6aj.2 · Al terminar todas las deudas, una línea en «Tu mes» (R6 b A)
 1. Cuándo sale: hay deudas anotadas, ninguna tiene saldo (todas en ₡0 o menos de medio céntimo), y el pago al mes (`S.budget`) redondeado es ₡1 o más. Sin deudas anotadas nunca sale.
-2. Dónde: en la tarjeta «Tu mes» de Tu plata, en el lugar donde iba la fila «Tus deudas» (que ya no sale porque no hay nada que pagar), como una línea de texto que no se toca.
+2. Dónde: en la tarjeta «Tu mes» de Tu plata, en el lugar donde iba la fila «Tus deudas» (que ya no sale porque no hay nada que pagar), como una línea de texto que no se toca, con el mismo aire y la misma raya de abajo que las filas.
 3. Texto nuevo (ES / EN), `mn_free_b`: «Ya no tenés deudas: te quedan {amount} más cada mes. Te sugiero apartar una parte.» / «You have no debts left: you have {amount} more each month. I suggest setting part of it aside.» `{amount}` es `money(S.budget)`, lo que les pagabas al mes.
 4. No cambia ninguna cuenta: «Lo que te queda» sube como ya subía (ejemplo con los datos de muestra: de ₡41,292 a ₡561,292).
 5. **Desde cuándo** (revisor de la v7.92, hallazgo 1): el mes en que pagás la última deuda, «Tu mes» sigue con la fila «Tus deudas · Pagadas este mes ✓», porque ese pago cuenta en el mes. La línea sale desde el siguiente día de pago, cuando ya no queda nada de deudas en el mes. Es lo mismo que hace la cuenta: la plata queda libre desde ese día.
