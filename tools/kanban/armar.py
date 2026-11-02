@@ -4,7 +4,9 @@
 Uso: armar.py [salida.html] [--md PENDIENTES.md] [--titulos titulos.json]
 Salida: el argumento, o la variable KANBAN_OUT, o tools/kanban/kanban-salida/kanban.html.
 Solo librería estándar. Falla (código 1) si a alguna tarjeta le falta título, si un título
-pasa de 60 caracteres o si el HTML de salida nombra un modelo."""
+pasa de 60 caracteres o si el HTML de salida nombra un modelo.
+Las filas cerradas (hecho, descartado) van al HTML con su id, su título y la evidencia
+corta (hasta EV_CORTA caracteres); el texto completo sigue en docs/PENDIENTES.md."""
 import argparse, json, os, re, sys
 from pathlib import Path
 
@@ -12,6 +14,28 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent.parent
 COL_DE_ESTADO = {'abierto': 'por-hacer', 'sin comprobar': 'por-hacer', 'en curso': 'en-curso',
                  'después': 'despues', 'hecho': 'hecho', 'descartado': 'no-lo-quiero'}
+CERRADAS = ('hecho', 'descartado')
+EV_CORTA = 240
+
+def corta(ev, n=EV_CORTA):
+    """Evidencia corta: hasta n caracteres, cortada en un fin de frase si se puede."""
+    ev = re.sub(r'cmsg_[A-Za-z0-9]+', 'mensaje', ev)
+    if len(ev) <= n:
+        return ev
+    t = ev[:n]
+    k = t.rfind('. ')
+    if k >= n // 2:
+        t = t[:k + 1]
+    elif t.rfind(' ') >= n // 2:
+        t = t[:t.rfind(' ')]
+    # sin buen lugar para cortar (una ruta larga): se corta en n tal cual
+    # que no quede una negrita ni un código a medias en pantalla
+    if t.count('**') % 2:
+        t = t[:t.rfind('**')]
+    if t.count('`') % 2:
+        t = t[:t.rfind('`')]
+    return t.rstrip() + ' …'
+
 PROHIBIDAS = re.compile(r'sonnet|opus|haiku|fable|claude-', re.I)
 
 def leer_filas(md):
@@ -59,9 +83,13 @@ def main():
             t = f['ped'][:60]
         if len(t) > 60:
             largos.append(f['id'])
-        tarjetas.append(dict(id=f['id'], t=t, ped=f['ped'], hora=f['hora'], dueno=f['dueno'],
-                             estado=f['estado'], ev=f['ev'], col=COL_DE_ESTADO[f['estado']],
-                             junta=sorted(juntas.get(f['id'], []))))
+        cerrada = f['estado'] in CERRADAS
+        c = dict(id=f['id'], t=t, ped='' if cerrada else f['ped'], hora=f['hora'], dueno=f['dueno'],
+                 estado=f['estado'], ev=corta(f['ev']) if cerrada else f['ev'], col=COL_DE_ESTADO[f['estado']],
+                 junta=sorted(juntas.get(f['id'], [])))
+        if cerrada:
+            c['corta'] = 1
+        tarjetas.append(c)
     sobran = sorted(set(titulos) - {t['id'] for t in tarjetas})
     datos = json.dumps({'tarjetas': tarjetas}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     html = (AQUI / 'plantilla.html').read_text(encoding='utf-8').replace('{{DATOS}}', datos)
@@ -83,4 +111,5 @@ def main():
         print('Títulos de tarjetas que ya no existen: ' + ', '.join(sobran))
     sys.exit(1 if mal else 0)
 
-main()
+if __name__ == '__main__':
+    main()

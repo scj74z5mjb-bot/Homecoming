@@ -457,8 +457,10 @@ async function contraste(page) {
     ok('armar.py FALLA si falta un título', r2.status === 1 && /FALTA TÍTULO.*P005/.test(r2.stdout), r2.stdout);
     // nombre de modelo en el HTML: armar.py tiene que fallar y no dejar archivo
     for (const palabra of ['Sonnet', 'OPUS', 'haiku', 'Fable', 'claude-x']) {
-      const l2 = fs.readFileSync(MD, 'utf8').split('\n'); const j = l2.findIndex(l => /^\| P049 \|/.test(l));
-      l2[j] = l2[j].replace('| P049 |', '| P049 |  ' + palabra + ' ');
+      // En una fila abierta: de las cerradas el pedido ya no va al HTML.
+      const l2 = fs.readFileSync(MD, 'utf8').split('\n'); const j = l2.findIndex(l => /^\| [PK]\d{3} \|.*\| abierto \|/.test(l));
+      const idj = l2[j].slice(2, 6);
+      l2[j] = l2[j].replace('| ' + idj + ' |', '| ' + idj + ' |  ' + palabra + ' ');
       fs.writeFileSync(path.join(DIR, 'fx-modelo.md'), l2.join('\n'));
       const salida = path.join(DIR, 'fx-modelo.html'); fs.writeFileSync(salida, 'viejo');
       const r3 = spawnSync('python3', [path.join(AQUI, 'armar.py'), salida, '--md', path.join(DIR, 'fx-modelo.md')], { encoding: 'utf8' });
@@ -467,6 +469,62 @@ async function contraste(page) {
     const html = fs.readFileSync(OUT, 'utf8');
     ok('C10) el HTML de salida no nombra modelos', !/sonnet|opus|haiku|fable|claude-/i.test(html));
     ok('peso del HTML menor de 120 KB', Buffer.byteLength(html) < 120 * 1024, Buffer.byteLength(html));
+  }
+
+  console.log('\n== ninguna fila de la lista se pierde en el HTML (las cerradas van cortas)');
+  {
+    // Lo que dice la lista, leído aquí sin usar armar.py: id, columna y si trae evidencia.
+    const filasMd = {};
+    for (const l of fs.readFileSync(MD, 'utf8').split('\n')) {
+      if (!/^\| [PK]\d{3} \|/.test(l)) continue;
+      const c = l.split('|').slice(1, -1).map(s => s.trim());
+      if (c[5] !== 'unida') filasMd[c[0]] = { col: MAPA[c[5]], cerrada: c[5] === 'hecho' || c[5] === 'descartado', ev: c[6] };
+    }
+    const datosDe = h => JSON.parse(h.match(/<script type="application\/json" id="datos">([\s\S]*?)<\/script>/)[1]);
+    function revisar(h) {
+      const mal = [], tj = datosDe(h).tarjetas, vistas = {};
+      for (const t of tj) vistas[t.id] = t;
+      for (const id of Object.keys(filasMd)) {
+        const f = filasMd[id], t = vistas[id];
+        if (!t) { mal.push(id + ' falta'); continue; }
+        if (!t.t || !t.t.trim()) mal.push(id + ' sin título');
+        if (t.col !== f.col) mal.push(id + ' en otra columna');
+        if (f.ev && !(t.ev && t.ev.trim())) mal.push(id + ' sin evidencia');
+        if (f.cerrada && t.ev.length > 260) mal.push(id + ' evidencia larga');
+        // la evidencia corta tiene que ser el principio de la de ESTA fila, no la de otra
+        if (f.cerrada && f.ev && !f.ev.replace(/cmsg_[A-Za-z0-9]+/g, 'mensaje').startsWith(t.ev.replace(/ …$/, ''))) mal.push(id + ' evidencia de otra fila');
+      }
+      for (const id of Object.keys(vistas)) if (!filasMd[id]) mal.push(id + ' sobra');
+      return mal;
+    }
+    const html = fs.readFileSync(OUT, 'utf8');
+    const malas = revisar(html);
+    ok('las ' + Object.keys(filasMd).length + ' filas de la lista están en el HTML, con título, columna y evidencia', malas.length === 0, malas);
+    const cerr = datosDe(html).tarjetas.filter(t => filasMd[t.id] && filasMd[t.id].cerrada);
+    ok('las cerradas van sin el pedido y con la evidencia corta', cerr.length > 0 && cerr.every(t => t.ped === '' && t.corta === 1 && t.ev.length <= 260), cerr.length);
+    // Control: la misma revisión tiene que fallar si el HTML pierde una fila o un título.
+    const d = datosDe(html), quitada = d.tarjetas.find(t => filasMd[t.id] && filasMd[t.id].cerrada).id;
+    const sinUna = Object.assign({}, d, { tarjetas: d.tarjetas.filter(t => t.id !== quitada) });
+    const htmlSinUna = html.replace(/(<script type="application\/json" id="datos">)[\s\S]*?(<\/script>)/, (m, a, b) => a + JSON.stringify(sinUna) + b);
+    ok('control: la revisión FALLA si el HTML pierde la fila ' + quitada, revisar(htmlSinUna).includes(quitada + ' falta'), revisar(htmlSinUna));
+    const sinTit = JSON.parse(JSON.stringify(d)); sinTit.tarjetas[0].t = '';
+    const htmlSinTit = html.replace(/(<script type="application\/json" id="datos">)[\s\S]*?(<\/script>)/, (m, a, b) => a + JSON.stringify(sinTit) + b);
+    ok('control: la revisión FALLA si una tarjeta pierde el título', revisar(htmlSinTit).some(x => / sin título$/.test(x)), revisar(htmlSinTit));
+    const cambiada = JSON.parse(JSON.stringify(d)); const ic = cambiada.tarjetas.findIndex(t => t.corta === 1); cambiada.tarjetas[ic].ev = cambiada.tarjetas[(ic + 1) % cambiada.tarjetas.length].ev;
+    const htmlCambiada = html.replace(/(<script type="application\/json" id="datos">)[\s\S]*?(<\/script>)/, (m, a, b) => a + JSON.stringify(cambiada) + b);
+    ok('control: la revisión FALLA si una cerrada muestra la evidencia de otra fila', revisar(htmlCambiada).includes(cambiada.tarjetas[ic].id + ' evidencia de otra fila'), revisar(htmlCambiada));
+    // el corte no deja negritas ni códigos a medias
+    const CORTA = 'import sys; sys.path.insert(0, sys.argv[1]); from armar import corta as c; a = c("Palabra " * 25 + "**frase larga en negrita que sigue y sigue hasta el final**"); b = c("Ruta `" + "x" * 300 + "`"); d = c("a" * 300); print(a.count("**") % 2, b.count("`") % 2, len(d))';
+    const py = spawnSync('python3', ['-c', CORTA, AQUI], { encoding: 'utf8' });
+    ok('el corte no deja ** ni ` a medias, y una evidencia sin espacios no se pierde', py.stdout.trim() === '0 0 242', py.stdout + py.stderr);
+    // Detalle de una cerrada: id, título, evidencia corta y dónde está lo completo.
+    const { ctx, page, errores } = await abrir(browser, T, {});
+    await abrirDetalle(page, cerr[0].id);
+    const det = await page.evaluate(() => document.getElementById('hoja').textContent);
+    ok('el detalle de una cerrada muestra id, título, evidencia y dónde está lo completo', det.includes(cerr[0].id) && det.includes(cerr[0].t) && det.includes('Evidencia y qué sigue') && det.includes('docs/PENDIENTES.md'), det.slice(0, 300));
+    ok('el detalle de una cerrada no tiene la sección «Pedido»', await page.evaluate(() => ![...document.querySelectorAll('#hoja h3')].some(h => h.textContent === 'Pedido')));
+    ok('a) 0 errores (detalle de una cerrada)', errores.length === 0, errores);
+    await ctx.close();
   }
 
   console.log('\n== arrastrar (1280, día)');
