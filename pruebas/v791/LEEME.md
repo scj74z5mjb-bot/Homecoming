@@ -26,6 +26,24 @@ octubre, diciembre para los tres tipos; todo el mes igual, con la hora de Costa 
 118 px de borde a borde, fundida abajo; 92 px con `body.compacta` a 320×568 y 390×699), `medidas` («Ya pagué» entero a 320×568; sin
 desborde a 320/390/440 de día y de noche, quieto y durante la salida).
 
+Casos de la revisión del 2 nov (hallazgos H1, H2 y H4, y q24; arreglados en el código, se corren con `SOLO=parcial,compacta,nombre_largo,pestanas`):
+`parcial` (6ai.2.7, H1: un pago desde la tarjeta que no deja la fila del mes pagada, sea ₡10,000 con «No, me falta pagar», ₡10,000 cerrando
+«¿Pagaste todo?» con Esc o ₡1,000 bajo el mínimo, no saca la copia ni dice «Pagado ✓», y la misma deuda sigue arriba con sus 2 bordes; control:
+el pago se anotó, la fila sigue pendiente y un pago completo desde la misma tarjeta sí anima), `compacta` (6ai.5.3, H2: con `body.compacta`, a
+320×568 de día y de noche, 390×699 y 375×667, la banda arranca a 1 px o menos del borde de arriba de la tarjeta y `.focus-card.pila-top` tiene
+relleno 0; control: la clase `compacta` está puesta, la banda mide 92, y a 440×956 mide 118 y también cumple) y `nombre_largo` (6ai.5.3, H4: a
+320×568 compacta, con «Tarjeta Banco Nacional de Costa Rica» y con un nombre de 60 letras, «Ya pagué» termina arriba de las pestañas; control:
+compacta, el nombre largo ocupa más renglones que «Tarjeta Uno»). Contra la app de e3388c18 (antes de los arreglos) fallan los tres:
+`parcial` sale la copia con «Pagado ✓» y debajo queda «Tarjeta Uno» con 2 bordes; `compacta` da relleno 16 px y la banda a 17 px; `nombre_largo`
+da −3 px (botón en 491, pestañas en 488). Con la actual pasan, con la letra del contenedor y con `letra-angosta.conf`
+(`cd pruebas; FONTCONFIG_FILE=$PWD/letra-angosta.conf python v791/pila.py ../app`). Para ver el fallo: `git archive e3388c18 app | tar -x -C /tmp/x`
+y `python v791/pila.py /tmp/x/app`.
+`pestanas` (6ai.1.4, q24: `.pila{isolation:isolate}`; a 320×568 y 390×844, de día y de noche, con 3 pagos y con un nombre largo, se
+agrega un bloque alto arriba de la pila y se hace scroll hasta que la tarjeta de arriba, z-index 3, cubra las pestañas: en el centro de cada uno
+de los 4 botones de `nav.tabs`, `document.elementFromPoint` tiene que caer adentro de `nav.tabs`; controles: la página se desplazó, la tarjeta cubre el
+centro de cada botón y un punto de la tarjeta arriba de las pestañas cae en la tarjeta). Falla con 8dee08e1 (las 8 combinaciones: cae en
+`.focus-card.pila-top`, `.eyebrow` o `.pila-body`) y pasa con f1118dd8. Se corre contra el 8dee08e1 con `git archive 8dee08e1 app`.
+
 `ok_*` es lo nuevo (falla con la v7.90); `ok_control_*` pasa con las dos. Termina con `assert`.
 Salidas: `salida-v790.jsonl` (FALLA, controles pasan) y `salida-v791.jsonl` (PASA).
 

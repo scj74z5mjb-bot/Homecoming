@@ -692,8 +692,164 @@ async def c_medidas(b):
     return R
 
 
+async def pago_parcial(b, k, monto, que, W=440, H=956):
+    """Un pago desde la tarjeta que NO deja la fila del mes pagada (6ai.2.7, H1 de la revisión del 2 nov). `que`: 'no' = «No, me falta pagar»,
+    'esc' = cerrar «¿Pagaste todo?» sin contestar, None = sin pregunta (menos del mínimo). Devuelve (info, errores)."""
+    ctx, pg, errs = await abrir(b, W, H, est_n(3))
+    await pg.emulate_media(reduced_motion='no-preference')
+    a = await leer(pg)
+    await pagar_tarjeta(pg, monto)
+    await muestrear(pg, 3000)
+    await guardar_pago(pg); await esperar(pg, 700)
+    preg = await pg.locator('[data-action=pay-all][data-v="0"]').count()
+    if que == 'no' and preg:
+        await pg.click('[data-action=pay-all][data-v="0"]')
+    elif que == 'esc' and preg:
+        await pg.keyboard.press('Escape')
+    await esperar(pg, 900)
+    D = await muestras(pg, 3000)
+    cp = resumen_copia(D['m'])
+    d = await leer(pg)
+    pagos = await pg.evaluate("()=>S.payments.map(p=>[p.debt,p.total])")
+    await ctx.close()
+    return {'pregunta': preg, 'antes': a, 'despues': d, 'copia': cp, 'pagos': pagos, 'vt': D['vt']}, errs
+
+
+async def c_parcial(b):
+    """6ai.2.7 (H1): un pago parcial desde la tarjeta (la fila del mes NO queda pagada) no saca la copia ni dice «Pagado ✓», y la misma deuda
+    sigue arriba con sus 2 bordes. Tres caminos: ₡10,000 y «No, me falta pagar»; ₡10,000 y cerrar la pregunta sin contestar; ₡1,000 (menos del
+    mínimo, sin pregunta). Control: el pago se anotó, la fila sigue sin pagar, y un pago completo desde la misma tarjeta SÍ saca la copia."""
+    R = {'errores': []}
+    for k, monto, que in (('no_me_falta', 10000, 'no'), ('cerrar_pregunta', 10000, 'esc'), ('bajo_el_minimo', 1000, None)):
+        r, errs = await pago_parcial(b, k, monto, que)
+        R['errores'] += errs
+        a, d, cp = r['antes'], r['despues'], r['copia']
+        R['info_' + k] = {'pregunta': r['pregunta'], 'pagos': r['pagos'], 'antes': [a['nombre'], a['big'], len(a['bordes'])],
+                          'despues': [d['nombre'], d['big'], len(d['bordes'])], 'mp': d['mp'], 'copia': {x: cp.get(x) for x in ('vista', 'pill', 'debajo', 'tx_max')}}
+        ok(R, f'control_{k}_se_anoto', r['pagos'] == [['a', monto]], r['pagos'])
+        ok(R, f'control_{k}_la_fila_sigue_pendiente', ['a', False] in d['mp'] and all(not p for _, p in d['mp']), d['mp'])
+        ok(R, f'control_{k}_pregunta', (r['pregunta'] > 0) == (que is not None), r['pregunta'])
+        ok(R, f'control_{k}_antes_dos_bordes', a['nombre'] == 'Tarjeta Uno' and len(a['bordes']) == 2, [a['nombre'], len(a['bordes'])])
+        ok(R, f'{k}_sin_copia', not cp['vista'], cp)
+        ok(R, f'{k}_sin_pagado', not cp.get('pill'), cp.get('pill'))
+        ok(R, f'{k}_la_misma_deuda_arriba', d['nombre'] == 'Tarjeta Uno' and len(d['bordes']) == 2, [d['nombre'], len(d['bordes'])])
+    # control: el mismo camino con el pago completo SÍ anima (si no, la prueba de arriba pasaría por no animar nunca)
+    ctx, pg, errs = await abrir(b, 440, 956, est_n(3))
+    await pg.emulate_media(reduced_motion='no-preference')
+    await pagar_tarjeta(pg)
+    await muestrear(pg, 2400)
+    await guardar_pago(pg)
+    M = (await muestras(pg, 2400))['m']
+    cp = resumen_copia(M)
+    I = await pg.evaluate("()=>I18N.es.yv_row_paid")
+    L = await leer(pg)
+    await ctx.close(); R['errores'] += errs
+    ok(R, 'control_pago_completo_si_anima', cp['vista'] and cp['pill'] == [I] and I == 'Pagado ✓', cp)
+    ok(R, 'control_pago_completo_sube_la_siguiente', L['nombre'] == 'Préstamo Dos' and len(L['bordes']) == 1, [L['nombre'], len(L['bordes'])])
+    return R
+
+
+async def medir_compacta(pg):
+    return await pg.evaluate("""()=>{const c=document.querySelector('#view .focus-card.pila-top:not(.pila-out)');if(!c)return null;
+      const g=getComputedStyle(c),b=c.querySelector('.pila-band'),r=c.getBoundingClientRect(),q=b?b.getBoundingClientRect():null;
+      return {compacta:document.body.classList.contains('compacta'),iw:innerWidth,ih:innerHeight,pad:[g.paddingTop,g.paddingRight,g.paddingBottom,g.paddingLeft],
+        dy:q?+(q.top-r.top).toFixed(2):null,bh:q?q.height:null}}""")
+
+
+async def c_compacta(b):
+    """6ai.5.3 (H2): con la densidad compacta la banda también va de borde a borde: banda.top − tarjeta.top ≤ 1 px y la tarjeta
+    .focus-card.pila-top con relleno 0 (en la revisión eran 17 px y 16/32 px). Control: body tiene la clase compacta (se abre con
+    innerHeight < 700 o innerWidth < 375), la banda mide 92, y con la densidad normal (440×956) también se cumple y mide 118."""
+    R = {'errores': []}
+    for W, H, tema in ((320, 568, 'light'), (320, 568, 'dark'), (390, 699, 'light'), (375, 667, 'light')):
+        k = f'{W}x{H}_{"noche" if tema == "dark" else "dia"}'
+        ctx, pg, errs = await abrir(b, W, H, est_n(3), tema=tema)
+        m = await medir_compacta(pg)
+        await ctx.close(); R['errores'] += errs
+        R['info_' + k] = m
+        ok(R, f'control_{k}_es_compacta', bool(m) and m['compacta'] and m['bh'] is not None and abs(m['bh'] - 92) < .6, m)
+        ok(R, f'{k}_banda_pegada_arriba', bool(m) and m['dy'] is not None and m['dy'] <= 1, m and m['dy'])
+        ok(R, f'{k}_relleno_cero', bool(m) and all(x == '0px' for x in m['pad']), m and m['pad'])
+    ctx, pg, errs = await abrir(b, 440, 956, est_n(3))
+    m = await medir_compacta(pg)
+    await ctx.close(); R['errores'] += errs
+    R['info_normal_440'] = m
+    ok(R, 'control_normal_no_es_compacta', bool(m) and not m['compacta'] and abs(m['bh'] - 118) < .6, m)
+    ok(R, 'control_normal_banda_pegada_y_relleno_cero', bool(m) and m['dy'] <= 1 and all(x == '0px' for x in m['pad']), m)
+    return R
+
+
+async def c_nombre_largo(b):
+    """6ai.5.3 (H4): a 320×568 con la densidad compacta y un nombre largo («Tarjeta Banco Nacional de Costa Rica», de dos o tres renglones
+    según la letra) el botón «Ya pagué» queda entero arriba de las pestañas: botón.bottom < pestañas.top (en la revisión: −3 px).
+    Control: body.compacta, el nombre largo ocupa más renglones que «Tarjeta Uno», y con «Tarjeta Uno» también cabe."""
+    R = {'errores': []}
+    largos = ('Tarjeta Banco Nacional de Costa Rica', 'Tarjeta de crédito del Banco Nacional de Costa Rica Visa Oro')
+    renglones = {}
+    for tema in ('light', 'dark'):
+        for nombre in ('Tarjeta Uno',) + largos:
+            e = est_n(3)
+            e['debts'][0]['name'] = nombre
+            ctx, pg, errs = await abrir(b, 320, 568, e, tema=tema)
+            L = await leer(pg)
+            n = await pg.evaluate("""()=>{const l=document.querySelector('#view .focus-card:not(.pila-out) .linea');
+              return l?Math.round(l.getBoundingClientRect().height/parseFloat(getComputedStyle(l).lineHeight)):null}""")
+            await ctx.close(); R['errores'] += errs
+            k = f'{"noche" if tema == "dark" else "dia"}_{nombre[:14].replace(" ", "_")}_{len(nombre)}'
+            sobra = round(L['tabsTop'] - L['bot']['bottom'], 1) if L.get('bot') and L.get('tabsTop') is not None else None
+            renglones[(tema, nombre)] = n
+            R['info_' + k] = {'renglones': n, 'boton_bottom': L['bot'] and round(L['bot']['bottom'], 1), 'tabs_top': L['tabsTop'], 'sobra': sobra,
+                              'compacta': L['compacta'], 'nombre': L['nombre']}
+            ok(R, f'control_{k}_compacta_y_nombre', L['compacta'] and L['nombre'].startswith(nombre[:20]), [L['compacta'], L['nombre']])
+            ok(R, f'{k}_ya_pague_arriba_de_las_pestanas', sobra is not None and sobra > 0, sobra)
+    for tema in ('light', 'dark'):
+        corto = renglones[(tema, 'Tarjeta Uno')]
+        ok(R, f'control_{tema}_el_largo_ocupa_mas_renglones', renglones[(tema, largos[1])] > corto and renglones[(tema, largos[0])] >= corto,
+           [corto, renglones[(tema, largos[0])], renglones[(tema, largos[1])]])
+    return R
+
+
+async def c_pestanas(b):
+    """6ai.1.4 (q24): la pila crea su propio apilamiento (`.pila{isolation:isolate}`) y, al hacer scroll, pasa POR DEBAJO de las pestañas: en el
+    centro de cada botón de nav.tabs, document.elementFromPoint cae adentro de nav.tabs (con la v7.91 sin el arreglo, la tarjeta de arriba, z-index 3,
+    pintaba encima y no se podían tocar). A 320×568 y 390×844, de día y de noche, con 3 pagos y con un nombre largo. Se agrega un bloque alto ARRIBA de
+    la pila, dentro de Hoy, para poder hacer scroll hasta que la pila quede bajo las pestañas (sin él ya está arriba del todo). Controles: la tarjeta tapa de verdad la franja de las pestañas (rectángulos
+    que se cruzan en el centro de cada botón), la página sí se desplazó, y un punto de la tarjeta arriba de las pestañas cae en la tarjeta."""
+    R = {'errores': []}
+    largo = 'Tarjeta Banco Nacional de Costa Rica'
+    for W, H in ((320, 568), (390, 844)):
+        for tema in ('light', 'dark'):
+            for nombre in (None, largo):
+                e = est_n(3)
+                if nombre:
+                    e['debts'][0]['name'] = nombre
+                k = f'{W}x{H}_{"noche" if tema == "dark" else "dia"}_{"largo" if nombre else "corto"}'
+                ctx, pg, errs = await abrir(b, W, H, e, tema=tema)
+                await pg.evaluate("()=>{document.getElementById('view').insertAdjacentHTML('afterbegin','<div id=\"__sp\" style=\"height:900px\"></div>')}")
+                r = await pg.evaluate("""()=>{const c=document.querySelector('#view .pila>.focus-card:not(.pila-out)'),t=document.querySelector('nav.tabs');
+                  if(!c||!t)return {falta:true};const tr=t.getBoundingClientRect();const y0=c.getBoundingClientRect().top+scrollY;
+                  window.scrollTo(0,Math.max(0,y0-(tr.top-60)));return {falta:false}}""")
+                await esperar(pg, 300)
+                m = await pg.evaluate("""()=>{const c=document.querySelector('#view .pila>.focus-card:not(.pila-out)'),t=document.querySelector('nav.tabs');
+                  const cr=c.getBoundingClientRect(),tr=t.getBoundingClientRect(),z=getComputedStyle(c).zIndex,iso=getComputedStyle(c.parentElement).isolation;
+                  const bs=[...t.querySelectorAll('[data-tab]')].map(x=>{const q=x.getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2,el=document.elementFromPoint(cx,cy);
+                    return {tab:x.dataset.tab,cx:Math.round(cx),cy:Math.round(cy),dentro:!!el&&!!el.closest('nav.tabs'),el:el?(el.tagName+'.'+(el.className||'')).slice(0,40):null,
+                      cubre:cx>=cr.left&&cx<=cr.right&&cy>=cr.top&&cy<=cr.bottom}});
+                  const arriba=document.elementFromPoint(cr.left+cr.width/2,Math.max(cr.top+4,Math.min(tr.top-8,cr.bottom-4)));
+                  return {sy:scrollY,cr:[cr.top,cr.bottom],tabs:[tr.top,tr.bottom],z,iso,bs,arriba:arriba?!!arriba.closest('.pila>.focus-card'):null}}""")
+                await ctx.close(); R['errores'] += errs
+                R['info_' + k] = {'sy': m['sy'], 'tarjeta': m['cr'], 'pestanas': m['tabs'], 'z': m['z'], 'isolation': m['iso'],
+                                  'botones': [(x['tab'], x['dentro'], x['el']) for x in m['bs']]}
+                ok(R, f'control_{k}_se_desplazo', not r['falta'] and m['sy'] > 0, m['sy'])
+                ok(R, f'control_{k}_la_tarjeta_tapa_las_pestanas', len(m['bs']) == 4 and all(x['cubre'] for x in m['bs']), [m['cr'], m['tabs'], [x['tab'] for x in m['bs'] if not x['cubre']]])
+                ok(R, f'control_{k}_la_tarjeta_sigue_arriba_z3', m['z'] == '3' and m['arriba'] is True, [m['z'], m['arriba']])
+                ok(R, f'{k}_cuatro_pestanas_tocables', len(m['bs']) == 4 and all(x['dentro'] for x in m['bs']), [(x['tab'], x['el']) for x in m['bs'] if not x['dentro']])
+    return R
+
+
 CASOS = [('bordes', c_bordes), ('anotar', c_anotar), ('anotar_en', c_anotar_en), ('pagaste_todo', c_pagaste_todo), ('reducir', c_reducir),
-         ('otros_lados', c_otros_lados), ('rotacion', c_rotacion), ('nombres', c_nombres), ('recorte', c_recorte), ('medidas', c_medidas)]
+         ('otros_lados', c_otros_lados), ('rotacion', c_rotacion), ('nombres', c_nombres), ('recorte', c_recorte), ('medidas', c_medidas),
+         ('parcial', c_parcial), ('compacta', c_compacta), ('nombre_largo', c_nombre_largo), ('pestanas', c_pestanas)]
 
 
 async def correr():
