@@ -925,7 +925,7 @@ es:{
   rem_none:"Primero anotá tus deudas.",
   ob_warn_pay:"Pagás más de lo que te llega. Si está bien, tocá «Siguiente» otra vez.", /* v7.66 · U6: se queda en la pregunta del ingreso, con «Siguiente» */
   st_count:"{done} de {total} listos",
-  st_under_t:"Tu pago no cubre los intereses",
+  st_under_t:"Tu pago no cubre los intereses", st_eq_t:"Tu pago solo cubre los intereses", st_eq_b:"Así la deuda no baja. Mirá tu plan.",
   st_under_b:"Así la deuda crece. Mirá tu plan.",
   st_plan_t:"Armá tu plan",
   st_plan_b:"Anotá tus deudas una por una y elegí cómo pagarlas. Unos 5 minutos.",
@@ -1047,6 +1047,7 @@ es:{
   confirm_extra:"Anotar el pago extra", f_extra_rest:"¿A dónde va lo que sobra?", confirm_extra_pass:"Anotar y pasar lo que sobra", /* v7.84 · spec 6aa */
   step_plan_under:"Tu pago no cubre los intereses. Mirá tu plan.",
   plan_under:"Con <strong>{pay}</strong> al mes, los intereses (unos <strong>{interest}</strong>) son más que tu pago: <span class=warn>así la deuda crece.</span> Subir el pago o hablar con el banco cambia eso.",
+  plan_eq:"Con <strong>{pay}</strong> al mes, los intereses (unos <strong>{interest}</strong>) se comen todo tu pago: <span class=warn>así la deuda no baja.</span> Subir el pago o hablar con el banco cambia eso.", plan_eq_ins:"Con <strong>{pay}</strong> al mes, los intereses y las pólizas (unos <strong>{interest}</strong>) se comen todo tu pago: <span class=warn>así la deuda no baja.</span> Subir el pago o hablar con el banco cambia eso.", /* v7.92 · spec 6aj.1 (K016 A) */
   until_need_ess:"Anotá lo básico para ver cuánto te queda.",
   until_add_ess:"Anotar lo básico",
   ob_eyebrow:"Tu compañero financiero",
@@ -1346,7 +1347,7 @@ en:{
   rem_none:"First add your debts.",
   ob_warn_pay:"You pay more than what reaches you. If it is right, tap “Next” again.",
   st_count:"{done} of {total} done",
-  st_under_t:"Your payment does not cover the interest",
+  st_under_t:"Your payment does not cover the interest", st_eq_t:"Your payment only covers the interest", st_eq_b:"This way the debt does not go down. See your plan.",
   st_under_b:"This way the debt grows. See your plan.",
   st_plan_t:"Build your plan",
   st_plan_b:"Write down your debts one by one and choose how to pay them. About 5 minutes.",
@@ -1467,6 +1468,7 @@ en:{
   confirm_extra:"Save the extra payment", f_extra_rest:"Where does the rest go?", confirm_extra_pass:"Save and move the rest", /* v7.84 · spec 6aa */
   step_plan_under:"Your payment does not cover the interest. See your plan.",
   plan_under:"With <strong>{pay}</strong> a month, the interest (about <strong>{interest}</strong>) is more than your payment: <span class=warn>this way the debt grows.</span> Paying more or talking to the bank changes that.",
+  plan_eq:"With <strong>{pay}</strong> a month, the interest (about <strong>{interest}</strong>) takes all of your payment: <span class=warn>this way the debt does not go down.</span> Paying more or talking to the bank changes that.", plan_eq_ins:"With <strong>{pay}</strong> a month, the interest and insurance (about <strong>{interest}</strong>) take all of your payment: <span class=warn>this way the debt does not go down.</span> Paying more or talking to the bank changes that.", /* v7.92 · spec 6aj.1 (K016 A) */
   until_need_ess:"Add your essentials to see what you have left.",
   until_add_ess:"Add essentials",
   ob_eyebrow:"Your financial companion",
@@ -2102,7 +2104,7 @@ function vDebts(){
   const cuoSolo=S.debts.some(d=>d.balance>.005)&&S.debts.every(d=>d.balance<=.005||d.type==='cuotas');
   const noMore=extra>0&&!S.debts.some(d=>d.balance>.005); /* spec 8d.5: sin deudas con saldo, sin «Eso de más va a una sola deuda a la vez» */
   let budgetLine=extra>0?t(cuoSolo?(one?'plan_budget_cuo_one':'plan_budget_cuo'):noMore?'plan_budget_cuo':one?payKey('plan_budget_one',one):'plan_budget',{budget:money(S.budget),extra:money(extra)}):extra===0?t(cuoSolo?'plan_budget_min_cuo':'plan_budget_min',{budget:money(S.budget)}):t(one?payKey('plan_budget_short_one',one):'plan_budget_short',{budget:money(S.budget),mins:money(m),gap:money(-extra)});
-  const mi=monthCost(),under=S.debts.some(d=>d.balance>.005)&&S.budget<=mi;if(under&&extra>=0)budgetLine=t(S.debts.some(d=>d.balance>.005&&d.ins>0)?'plan_under_ins':'plan_under',{pay:money(S.budget),interest:money(mi)});
+  const mi=monthCost(),under=S.debts.some(d=>d.balance>.005)&&S.budget<=mi;if(under&&extra>=0)budgetLine=t((payEqInt(mi)?'plan_eq':'plan_under')+(S.debts.some(d=>d.balance>.005&&d.ins>0)?'_ins':''),{pay:money(S.budget),interest:money(mi)}); /* v7.92 · spec 6aj.1 (K016 A) · igual al colón, como se ve: «no baja» */
   const live=S.debts.filter(d=>d.balance>.005).length;
   /* v7.25 · cuánto va a cada deuda este mes (pedido 5): las mismas filas de Hoy */
   const split=P.ok&&!under&&S.debts.filter(d=>d.balance>.005).length>1?monthPayments():[],splitSum=split.reduce((a,x)=>a+x.amount+(x.part||0),0),B=Math.round(S.budget); /* v7.59 · P6: lo ya pagado de una fila a medias (part) también es del pago del mes */
@@ -3124,8 +3126,9 @@ function monthShort(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMont
 function monthDate(m,sh=0){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m-1+sh);return t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()});} /* v7.60.2 · solo el mes y el año de monthsLabel */
 function debtEndDate(d,R,mp){return monthDate(R.payoff[d.id],monthDone(d,mp)?1:0);}
 const hh=x=>hourly()>0?hrs(x/hourly()):'—';
+function payEqInt(mi){return Math.round(S.budget)===Math.round(mi);} /* v7.92 · spec 6aj.1.2 · el pago y los intereses (con pólizas) iguales redondeados como money() */
 function stepsList(){const L=[],mp=monthPayments(),pend=mp.filter(x=>!x.paid),mi=monthInterest(),now=today(),mo=now.getMonth(),dm=S.dismissed||{};
-  if(S.debts.some(d=>d.balance>.005)&&S.budget<=monthCost())L.push({k:'under',t:t('st_under_t'),b:t('st_under_b'),a:'data-action="tab" data-tab="debts"'});
+  if(S.debts.some(d=>d.balance>.005)&&S.budget<=monthCost()){const eq=payEqInt(monthCost());L.push({k:'under',t:t(eq?'st_eq_t':'st_under_t'),b:t(eq?'st_eq_b':'st_under_b'),a:'data-action="tab" data-tab="debts"'});} /* v7.92 · spec 6aj.1 */
   if(needsPlan())L.push({k:'plan',t:t('st_plan_t'),b:t('st_plan_b'),a:'data-action="wiz-open"'});
   if(!(S.essentials>0))L.push({k:'ess',t:t('st_ess_t'),b:t('st_ess_b'),a:'data-action="ess"'});
   if(!(S.fund.balance>0)&&!(S.fund.monthly>0))L.push({k:'fund',t:t('st_fund_t'),b:t('st_fund_b'),a:'data-action="fund" data-k="add"'});
