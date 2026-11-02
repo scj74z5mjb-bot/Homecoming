@@ -4682,3 +4682,42 @@ Wilmer contestó la tanda del 2 nov con tarjetas: K016 «A» (18:41:54Z), R6 b �
 
 ### 6aj.4 · Cómo se prueba
 Otro agente escribe las pruebas desde este texto, y cada una falla con la v7.91: (1) pago igual (₡1,000,000 al 24 %, pago ₡20,000) dice los textos de 6aj.1 en Deudas y en Hoy, ES y EN; pago ₡19,999 sigue «crece»; ₡20,001 sin aviso; préstamo con póliza igual usa `plan_eq_ins`; (2) todas las deudas en ₡0 con pago ₡520,000: la línea de 6aj.2 en «Tu mes», sin fila «Tus deudas», y «Lo que te queda» igual que en la v7.91; sin deudas anotadas no sale; (3) Tu plata → fila del ahorro → Progreso → Atrás: Tu plata a la misma altura; otro Atrás: Hoy; con la pestaña de abajo en vez de la fila, Atrás: Hoy; recargar en Progreso después de la fila: Hoy. A 320, 390 y 440 px, día y noche, con las dos letras para las medidas.
+
+## 6ak, v7.93 (2 nov, borrador) · Tres respuestas de Wilmer: pagar de más baja «Lo que te queda», un aviso el día 1 y el mes en «Toca pagar»
+
+Wilmer eligió en las tarjetas del hilo de App (2 nov, con la página de fotos https://claude.ai/artifact/VYLHpUpHucmSyR9SMNrycT): A en «¿Pagar de más a una deuda baja "Lo que te queda"?» (21:48:04Z), A en «¿Qué hace la app el día 1 con lo del mes pasado sin anotar?» (21:48:20Z) y A en «¿"Toca pagar el 5" lleva el mes?» (21:48:32Z). Filas del tablero: K039 (A-R1 de la ronda P059), K036 y K037. K038 (el total de «Pagos de este mes») espera: con 6ak.1 el total de las filas y «Tu mes» pasan a dar el mismo número, y se pregunta después.
+
+### 6ak.1 · Lo pagado de más a una deuda sale de «Lo que te queda» (K039 A) · REGLA DE LA CUENTA
+**Necesita Revisión xhigh antes de construir.**
+- **Antes (6y.1):** con deudas con saldo, la parte de deudas de «Tu mes» es la suma de las partes del plan de las filas de «Pagos de este mes» (`plan`), menos `rest`. «Una fila pagada de más cuenta su parte.» «Tus deudas» en dos filas (6t.1) usa `p = mín(P, D)`: lo pagado de más a una deuda se come lo que falta de otra.
+- **Ahora:** con deudas con saldo, la parte de deudas es **D = Σ por fila de «Pagos de este mes» de máx(`plan`, lo pagado a esa deuda este mes) − `rest`**. Lo pagado a esa deuda este mes es lo de hoy: la suma, redondeada, del total de sus pagos sin «extra» del mes de calendario (`paidR`). Las filas de deudas quitadas ya cuentan lo pagado (`plan` = lo pagado). Las filas con «Sí, era todo» o terminadas con menos de su parte siguen como en 6t.5 y 6t.7 (su `plan` − `rest` es lo pagado).
+- «Tus deudas» en dos filas (6t.1) no cambia de fórmula: «Pagado ✓» −round(p) y «Por pagar» −(D − round(p)), con `p = mín(P, D)`. Con la D nueva, «Por pagar» es lo que falta de verdad en «Pagos de este mes».
+- **Ejemplo** (el de la página): te llegan ₡1,000,000, lo básico ₡400,000, gastos del año ₡28,708, pago al mes ₡30,000 (Tarjeta A ₡10,000 el 5, Tarjeta B ₡20,000 el 20), sin ahorro al mes. Anotás ₡25,000 a la Tarjeta A: D = 25,000 + 20,000 = 45,000. «Tu mes»: «Pagado ✓ −₡25,000», «Por pagar −₡20,000», «Lo que te queda» ₡526,292 (antes ₡541,292 con «Por pagar −₡5,000»). Con ₡40,000: D = 60,000, dos filas (−₡40,000 y −₡20,000; antes una sola, «Pagadas 1 de 2 −₡30,000»), ₡511,292.
+- **Lo que cambia con eso** (todos leen `monthParts().debt`): «Lo que te queda», Hoy (la cajita «Hasta tu día de pago» y la tarjeta de todo pagado), el recibo, «Por día», la quincena y la barra del PRO. Es nuevo que anotar un pago baje «Lo que te queda»; un pago muy grande puede dar «No alcanza por…» (ya existe ese texto).
+- **No cambia:** `simulate`, «Terminás», la meta, «Lo de más va a», la lista «Pagos de este mes» (sus filas ya muestran lo pagado), Armá tu plan (paso 3 sigue con el pago al mes), y el caso sin deudas con saldo (R6 a, ya resta lo pagado).
+- **Reemplaza** en 6y.1: «Una fila pagada de más cuenta su parte, como antes.» por esta regla.
+- **Pregunta abierta para Revisión:** un pago al día 1–15 que en el plan del mes quedó con su parte cubierta por el modo «cubierto» (6y.1, los tres casos raros) y filas de deudas en `cov` (no salen en `rows`): ¿sus pagos de este mes entran en D? Decirlo antes de construir.
+
+### 6ak.2 · Un aviso el día 1 con lo del mes pasado sin anotar (K036 A)
+- **Cuándo sale:** en Hoy, desde el día 1 de un mes y hasta que lo cerrás, si hay al menos una deuda que cumple las tres: (a) tiene saldo hoy (más de `DEUDA_EN_CERO`); (b) no tiene ningún pago sin «extra» con fecha en el mes de calendario anterior; (c) tiene algún pago anotado con fecha antes de ese mes (ya la venías anotando; así una deuda que agregaste este mes, o una que nunca anotás, no da un aviso falso). Una vez por mes: al tocar cualquiera de sus dos botones se guarda la fecha y no vuelve hasta el mes siguiente.
+- **Dónde:** arriba de la tarjeta del pago, en el lugar de las tarjetas de instalar y de copia (`.card.nudge`). Mientras sale, esas otras no salen. No espera los 7 días entre tarjetas (`nudgeGate`). No sale en la bienvenida, en Armá tu plan, con el recorrido de Hoy abierto ni con «Datos de ejemplo» (`S.demo`).
+- **Textos (nuevos, ES aprobados por Wilmer con la maqueta; EN de quien construye):**
+  | Clave | ES | EN |
+  |---|---|---|
+  | `k36_1` | No anotaste lo de {month} de {debt}. Revisá su saldo con tu estado de cuenta. | You didn't log {month} for {debt}. Check its balance against your statement. |
+  | `k36_n` | No anotaste lo de {month} de {debts}. Revisá sus saldos con tu estado de cuenta. | You didn't log {month} for {debts}. Check their balances against your statements. |
+  | `k36_see1` | Ver la deuda | See the debt |
+  | `k36_seen` | Ver las deudas | See the debts |
+  - «Entendido» es `sheet_ok`, que ya existe. {month} es el mes anterior con `monthName` (en minúscula en español, «octubre»). {debts} se arma con `andList` («Tarjeta BAC, Préstamo Popular y Carro»). Cada nombre pasa por `esc()` (regla 6).
+- **Botones:** «Ver la deuda» abre la hoja de esa deuda (la de «Cambiar» y el historial); «Ver las deudas» lleva a la pestaña Deudas. Los dos y «Entendido» cierran el aviso por este mes.
+- **Dónde se guarda:** `S.nudge.k36` = la fecha de hoy (`localISO()`) al cerrarlo. Como las otras fechas de `S.nudge`, es de este teléfono: no viaja por el respaldo ni entra al restaurar un archivo (v7.62, U3 3A).
+- **No cambia ninguna cuenta.** No anota pagos ni mueve saldos.
+
+### 6ak.3 · «Toca pagar el {día}» con el mes (K037 A)
+- La tarjeta del pago de Hoy dice el día con el mes del calendario de hoy (el de «Pagos de este mes»): «Toca pagar el 5 de noviembre.» El 21 de octubre, con el del 5 sin anotar: «Toca pagar el 5 de octubre.»
+- `focus_body`: ES «Toca pagar el {date}.», EN «Due on {date}.»; {date} con `date_dm` (ES «{day} de {month}», EN «{month} {day}») y el día de `ordDay(dueThisMonth(d))` (EN «November 5th»). Solo cambia la tarjeta de Hoy.
+
+### 6ak.4 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
+- 6ak.1: el ejemplo de arriba con ₡25,000 y con ₡40,000 (los números exactos); «Por pagar» igual a lo que falta en «Pagos de este mes» en estados al azar con pagos de más; sin pagos de más, todo igual que la v7.92. Tiene que fallar con la v7.92.
+- 6ak.2: 1 nov con lo de octubre sin anotar (datos de ejemplo cargados como datos propios, sin `S.demo`): sale el aviso con las tres deudas; «Entendido» lo cierra y no vuelve al recargar ni el 15 nov; vuelve el 1 dic si sigue faltando lo de noviembre. Una deuda agregada en noviembre no sale. Con lo de octubre anotado no sale. Nombres con HTML se escapan. A 320 y 440, día y noche, sin desborde. Tiene que fallar con la v7.92.
+- 6ak.3: «Toca pagar el 5 de noviembre.» el 2 nov, «Toca pagar el 5 de octubre.» el 21 oct, EN «Due on November 5th.». Tiene que fallar con la v7.92.
