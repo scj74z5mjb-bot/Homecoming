@@ -5,14 +5,16 @@ from playwright.async_api import async_playwright
 APP='file://'+os.path.abspath('app/index.html'); OUT=os.environ.get('OUT','pila'); os.makedirs(OUT,exist_ok=True)
 def uri(k,v): return 'data:image/webp;base64,'+base64.b64encode(open(f'art/{k}-{v}.webp','rb').read()).decode()
 import os
-W=os.environ.get('WEAVE') in ('1','2','3','4'); W2=os.environ.get('WEAVE') in ('2','3','4')
+W=os.environ.get('WEAVE') in ('1','2','3','4','5'); W2=os.environ.get('WEAVE') in ('2','3','4','5')
 R2=[('r2_t1','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t2','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t3','Tarjeta BAC','₡140,000','5','50% 47%'),('r2_t4','Tarjeta BAC','₡140,000','5','50% 47%'),
  ('r2_p1','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p2','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p3','Préstamo Popular','₡165,000','15','50% 47%'),('r2_p4','Préstamo Popular','₡165,000','15','50% 47%'),
  ('w_cuotas','Licuadora a cuotas','₡18,000','10','50% 60%'),('r2_c2','Tele a cuotas','₡18,000','10','50% 47%'),('r2_c3','Refri a cuotas','₡18,000','10','50% 47%'),('r2_c4','Compu a cuotas','₡18,000','10','50% 47%')]
 R3=[('r3_t5','Tarjeta BAC','₡140,000','5','50% 62%'),('r3_t6','Tarjeta BAC','₡140,000','5','50% 60%'),('r3_t7','Tarjeta BAC','₡140,000','5','50% 64%'),('r3_t8','Tarjeta BAC','₡140,000','5','50% 66%'),('r3_t9','Tarjeta BAC','₡140,000','5','50% 66%'),('r3_p5','Préstamo Popular','₡165,000','15','50% 55%')]
 R4=[('r4_t9b','Tarjeta BAC','₡140,000','5','50% 80%'),('r4_p6','Préstamo Popular','₡165,000','15','50% 50%'),('r4_p7','Préstamo Popular','₡165,000','15','50% 50%'),('r4_p8','Préstamo Popular','₡165,000','15','50% 52%')]
 if os.environ.get('WEAVE')=='3': R2=R3
+R5=[('r5_g2','Préstamo Popular','₡165,000','15','50% 38%'),('r5_h2','Préstamo Popular','₡165,000','15','50% 28%'),('r5_i2','Préstamo Popular','₡165,000','15','50% 46%')]
 if os.environ.get('WEAVE')=='4': R2=R4
+if os.environ.get('WEAVE')=='5': R2=R5
 POS={'r2_t1':'50% 72%','r2_t2':'50% 75%','r2_t3':'50% 78%','r2_t4':'50% 70%','r2_p1':'50% 55%','r2_p2':'50% 70%','r2_p3':'50% 75%','r2_p4':'50% 72%','r2_c2':'50% 62%','r2_c3':'50% 52%','r2_c4':'50% 75%'}  # recortes usados en la página del 2 nov
 POS.update(dict(x.split('=') for x in os.environ.get('POS','').split(',') if '=' in x))
 PAY=[('Tarjeta BAC','₡140,000','5','w_tarjeta','50% 66%'),('Préstamo Popular','₡165,000','15','w_prestamo','50% 52%'),('Carro','₡215,000','20','w_prestamo','50% 52%'),('Licuadora a cuotas','₡18,000','10','w_cuotas','50% 60%')] if W else [('Tarjeta BAC','₡140,000','5','cards','50% 42%'),('Préstamo Popular','₡165,000','15','house','50% 48%'),('Carro','₡215,000','20','key','50% 40%')]
