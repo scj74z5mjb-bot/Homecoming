@@ -33,7 +33,7 @@ async def main():
     async def mira(pg):
       return await pg.evaluate("""({tab,justPaid,
         extra:document.querySelectorAll('#view [data-action=extra]').length,
-        focus:document.querySelectorAll('#view .focus-card').length,
+        focus:document.querySelectorAll('#view .focus-card:not(.pila-out)').length,   /* v7.91 · spec 6ai.2.2: la copia que sale (.pila-out, inerte y aria-hidden) vive 700 ms y no cuenta */
         focusPay:document.querySelectorAll('#view .focus-card [data-action=pay]').length,
         pendientes:(()=>{if(document.querySelector('#payList'))return document.querySelectorAll('#payList .mp-row:not(.done)').length;if(sheetOpen())return -1;shMonth();const n=document.querySelectorAll('#sheet #payList .mp-row:not(.done)').length;closeSheet(true);return n;})(),
         tip:!!document.getElementById('tipCard'),
