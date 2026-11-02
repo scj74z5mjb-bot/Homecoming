@@ -107,5 +107,10 @@
  "K043": "Volver a la hoja de abajo borra lo escrito",
  "K044": "Grupos a 320: salta arriba al volver del color",
  "K045": "Tema Automático borra la deuda a medio escribir",
- "K046": "Teclado abierto: bajar el dedo cierra la hoja"
+ "K046": "Teclado abierto: bajar el dedo cierra la hoja",
+ "K047": "«₡350.000.» con punto al final guarda ₡350",
+ "K048": "«CRC 350.000,00» guarda ₡350",
+ "K049": "Espacio fino en los miles anota ₡12",
+ "K050": "Dos gastos con el mismo id: «Quitar» borra los dos",
+ "K051": "Nombre de grupo invisible deja la cajita en blanco"
 }
