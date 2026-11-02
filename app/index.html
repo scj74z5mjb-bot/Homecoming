@@ -723,12 +723,12 @@ body.compacta #view .focus-card.franja>.fr-art{margin-top:-46%}body.compacta #vi
 /* v7.80 · spec 6u D4 · los colores de los grupos (paleta C; el azul queda para la barra grande) y la tarjeta de lo básico */
 :root{--g-dorado:#B17F21;--g-verde:#37875A;--g-celeste:#2794C6;--g-rosado:#D06C98;--g-violeta:#7B5FC3}
 :root[data-theme="light"],:root.light{--g-dorado:#A77612;--g-verde:#297A4F;--g-celeste:#3D93BF;--g-rosado:#C0688E;--g-violeta:#8867DA}
-.bg-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}.bg-emo{display:inline-block;flex:none;font-size:1.05em;line-height:1;margin-right:6px}
+.bg-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}.bg-emo{display:inline-block;flex:none;font-size:1.05em;line-height:1;margin-right:6px;max-width:1.5em;white-space:nowrap;clip-path:inset(-6px 0)}
 .bg-el{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8125rem;font-weight:600;color:var(--muted);margin:-4px 0 0}.bg-eo{background:none;border:0;padding:0 0 0 8px;min-height:44px;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
 .bg-ef{display:none;align-items:center;gap:12px;margin:0 0 8px}.bg-ef.open{display:flex}.bg-ef input{flex:none;width:64px;height:52px;text-align:center;font-size:28px;padding:0}.bg-ef .hint{margin:0}
 .bg-pk{position:relative;height:64px;margin:0 -22px 16px}.bg-pkw{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:var(--c)}
 .bg-pr{position:relative;display:flex;align-items:center;height:64px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}.bg-pr::-webkit-scrollbar{display:none}
-.bg-pp{flex:none;width:calc(50% - 28px)}.bg-pe{flex:none;width:56px;height:56px;scroll-snap-align:center;background:none;border:0;padding:0;font-size:32px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text);transition:transform .12s}.bg-pe.cen{transform:scale(1.12)}.bg-pe.q{color:var(--muted);font-size:26px;font-weight:700}.bg-pe.q.cen{color:#fff}
+.bg-pp{flex:none;width:calc(50% - 28px)}.bg-pe{flex:none;width:56px;height:56px;overflow:hidden;white-space:nowrap;scroll-snap-align:center;background:none;border:0;padding:0;font-size:32px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text);transition:transform .12s}.bg-pe.cen{transform:scale(1.12)}.bg-pe.q{color:var(--muted);font-size:26px;font-weight:700}.bg-pe.q.cen{color:#fff}
 @media (prefers-reduced-motion:reduce){.bg-pe{transition:none}.bg-pe.cen{transform:none}} /* v7.89 · spec 6ac · el selector de emoji */
 .bg-b{display:block;height:8px;border-radius:4px;background:var(--hair);overflow:hidden;margin-top:10px}.bg-b i{display:block;height:100%;background:var(--c);border-radius:4px}
 .bg-b.over{box-shadow:inset 0 0 0 1.5px var(--c)} /* 2B (29 oct): te pasaste = rayada, sin rojo */
@@ -742,7 +742,7 @@ body.compacta #view .focus-card.franja>.fr-art{margin-top:-46%}body.compacta #vi
 .bg-sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 0;font-weight:600}
 .bg-cs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 16px}
 .bg-c{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:4px 0;color:var(--text);font:inherit;font-size:.8125rem;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
-.bg-ci{display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;box-sizing:border-box;width:48px;height:48px;border-radius:50%;background:var(--c);border:3px solid transparent}.bg-c.on .bg-ci{border-color:var(--text)}
+.bg-ci{display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;box-sizing:border-box;width:48px;height:48px;border-radius:50%;background:var(--c);border:3px solid transparent;overflow:hidden;white-space:nowrap}.bg-c.on .bg-ci{border-color:var(--text)}
 .bg-cu{display:block;max-height:2.5em;overflow:hidden;max-width:100%;text-align:center;font-size:.75rem;line-height:1.25;color:var(--muted);overflow-wrap:normal;word-break:normal} /* v7.81.1 · 6x.2 (K007): «en {grupo}» bajo cada color que ya usa otro grupo */
 
 .pf-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.pf-two .btn{width:100%;margin:0}
