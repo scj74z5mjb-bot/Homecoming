@@ -1,0 +1,121 @@
+{
+ "categorias": {
+  "tarjeta": [
+   "t3",
+   "t5",
+   "t6",
+   "t7",
+   "t8",
+   "t9b"
+  ],
+  "prestamo": [
+   "p2",
+   "p3",
+   "p4",
+   "j",
+   "k2",
+   "l2"
+  ],
+  "cuotas": [
+   "cuotas",
+   "c2",
+   "c3",
+   "c4"
+  ]
+ },
+ "nombres": {
+  "t3": "cuaderno",
+  "t5": "estado de cuenta",
+  "t6": "billetera",
+  "t7": "datáfono",
+  "t8": "cuenta en la soda",
+  "t9b": "celular",
+  "p2": "moto",
+  "p3": "carro",
+  "p4": "sala",
+  "j": "casa J, frente enrejado",
+  "k2": "casa K, dos pisos con portón",
+  "l2": "casa L, muro bajo con verja",
+  "cuotas": "cocina (licuadora)",
+  "c2": "tele",
+  "c3": "refri",
+  "c4": "compu"
+ },
+ "tamano_webp": "1200x896",
+ "recorte_object_position": {
+  "dia": {
+   "t3": "50% 78%",
+   "t5": "50% 62%",
+   "t6": "50% 60%",
+   "t7": "50% 64%",
+   "t8": "50% 66%",
+   "t9b": "50% 80%",
+   "p2": "50% 70%",
+   "p3": "50% 75%",
+   "p4": "50% 72%",
+   "j": "50% 50%",
+   "k2": "50% 50%",
+   "l2": "50% 52%",
+   "cuotas": "50% 60%",
+   "c2": "50% 62%",
+   "c3": "50% 52%",
+   "c4": "50% 75%"
+  },
+  "noche": {
+   "t3": "50% 56%",
+   "t5": "50% 45%",
+   "t6": "50% 60%",
+   "t7": "50% 64%",
+   "t8": "50% 30%",
+   "t9b": "50% 80%",
+   "p2": "50% 70%",
+   "p3": "50% 75%",
+   "p4": "50% 72%",
+   "j": "50% 50%",
+   "k2": "50% 50%",
+   "l2": "50% 52%",
+   "cuotas": "50% 60%",
+   "c2": "50% 62%",
+   "c3": "50% 52%",
+   "c4": "50% 75%"
+  }
+ },
+ "png_2400": {
+  "dia": {
+   "t3": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda2/t3.png",
+   "t5": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda3/t5.png",
+   "t6": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda3/t6.png",
+   "t7": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda3/t7.png",
+   "t8": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda3/t8.png",
+   "t9b": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda4/t9b.png",
+   "p2": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda2/p2.png",
+   "p3": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda2/p3.png",
+   "p4": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda2/p4.png",
+   "j": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda7/j.png",
+   "k2": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda7/k2.png",
+   "l2": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda7/l2.png",
+   "cuotas": "/mnt/project-files/diseno/pila-icono-1nov/weave/cuotas.png",
+   "c2": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda2/c2.png",
+   "c3": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda2/c3.png",
+   "c4": "/mnt/project-files/diseno/pila-icono-1nov/weave/ronda2/c4.png"
+  },
+  "noche": {
+   "t3": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/t3.png",
+   "t5": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/t5.png",
+   "t6": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/t6.png",
+   "t7": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/t7.png",
+   "t8": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/t8.png",
+   "t9b": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/t9b.png",
+   "p2": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/p2.png",
+   "p3": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/p3.png",
+   "p4": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/p4.png",
+   "j": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/j.png",
+   "k2": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/k2.png",
+   "l2": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/l2.png",
+   "cuotas": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/cuotas.png",
+   "c2": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/c2.png",
+   "c3": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/c3.png",
+   "c4": "/mnt/project-files/diseno/pila-icono-1nov/weave/noche/c4.png"
+  }
+ }
+}
