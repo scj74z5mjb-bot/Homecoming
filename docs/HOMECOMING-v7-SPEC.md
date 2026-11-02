@@ -4267,6 +4267,36 @@ El resto (la tarjeta, «Pegar lo del banco», «Anotar a mano», la hoja de un g
 - **Pruebas viejas que cambian a propósito:** `pruebas/v7662/k21-arte-chico-nuevo.py`, `k22-calendario-noche.py` y `pruebas/v763/p14.py` (P14: su control pedía dibujo en 6 hojas; ahora las pantallas completas cuentan aparte, sin dibujo, y el control pide 3 hojas de abajo con dibujo; hoy hay 4) pedían que el dibujo de «Lo que debés, deuda por deuda», la hoja de una deuda, «Tus cuotas» y «Pagos de este mes» se viera; ahora piden que no se vea en pantalla completa y siguen revisando que el archivo sea el aprobado.
 - **Prueba (la escribe otro):** a 320, 390 y 440 px, de día y de noche: en cada pantalla completa que abre con dibujo, el dibujo no ocupa lugar (alto 0 o `display:none`) y lo primero visible de la pantalla empieza a 24 px o menos debajo de la barra; en dos hojas de abajo con dibujo (por ejemplo «Anotar un pago extra» y la hoja de lo básico) el dibujo sigue visible. Falla con la v7.85.
 
+## 6ag, v7.88 (1 nov) · La hoja del PRO dice qué trae, con un ejemplo
+**Pedido de Wilmer** (1 nov 10:12:24Z: «en lo del pro, no hay como que ponerle a la gente como qué es lo que van a obtener, en vez de solo decirle como quiere activarlo o no»; 10:12:58Z «Dale» a ver opciones con fotos). **Decisión** (tarjeta 1 nov 11:13:56Z: «P2: un ejemplo»; fotos en `/mnt/project-files/app/pro-hoja/` y página https://claude.ai/artifact/88qM3PE2pM6PoDVqjG7cFw).
+- **Cambia:** la hoja del PRO (`shPro`, la pantalla «Presupuesto PRO», 6q.4 3) lleva, entre la frase `pp_off_1` y el precio:
+  1. la etiqueta chica **«Un ejemplo»** (`pp_ex_t`, como las otras `.eyebrow`);
+  2. dos cajitas de ejemplo, lado a lado, iguales a las de la tarjeta «Lo básico hasta tu día de pago» (6u, `bgCaj`): **Casa** (color de Casa, dorado) con `money(100000)`, debajo «de {money(300000)}» (`bg_de`) y la barrita llena al 66,7 % (₡200,000 gastados de ₡300,000); **Gustitos** (color de Gustitos, violeta) con «−{money(8900)}», debajo **«te pasaste»** (`bg_over`, en negrita) y la barrita llena con rayas (la de pasarse);
+  3. la frase **«Son 5 grupos: Casa, Comida, Pasajes o gasolina, Familia y salud, y Gustitos.»** (`pp_ex_n`).
+- **Forma:** como toda pareja de cajitas (6m.2), lado a lado desde 360 px y una debajo de la otra por debajo de 360 (a 320 van en columna, del mismo ancho y alto). En la hoja tienen el fondo celeste de las cajitas en hojas (6m.2 c, `--accent-soft`), como en la foto P2; lo demás (punto, nombre, monto, «de …», barrita) es igual a la tarjeta.
+- **Las cajitas de ejemplo no se tocan:** no son botones, no llevan la flechita «›», no abren nada y no se enfocan con el teclado. El lector de pantalla las lee como texto, después de «Un ejemplo».
+- **Los nombres y colores del ejemplo son los de fábrica** (`g_casa`, `pf_g_gus`, dorado y violeta), aunque la persona haya cambiado el nombre o el color de sus grupos: es un ejemplo, no sus datos. La hoja no lee los gastos ni los grupos de la persona.
+- **La moneda:** con ₡ (o sin moneda guardada, que la app muestra como ₡), los montos de arriba. Con otra moneda (`$`, `€`, `£`, `MX$`), los mismos divididos entre 500: `money(200)`, «de {money(600)}» y «−{money(18)}» (₡100,000 en dólares sería un número absurdo). Decisión de quien construye; Wilmer la puede cambiar.
+- **Igual con el PRO prendido y apagado:** la hoja es la misma; solo cambia el botón («Activar el PRO» o «Apagar el PRO»), como hoy.
+- **No cambia:** el sello de 72, el título, `pp_off_1`, el precio, los botones, que es pantalla completa (`k:'pro'`), y el resto de la app. Nada de la cuenta cambia.
+
+### 6ag.1 · Textos nuevos (regla 7; Wilmer los vio en la foto de P2 y eligió P2)
+| Clave | ES | EN |
+|---|---|---|
+| `pp_ex_t` | Un ejemplo | An example |
+| `pp_ex_n` | Son 5 grupos: Casa, Comida, Pasajes o gasolina, Familia y salud, y Gustitos. | There are 5 groups: Home, Food, Bus fares or gas, Family and health, and Little treats. |
+
+Los nombres de los grupos en `pp_ex_n` son los mismos de `g_casa`, `pf_g_com`, `pf_g_pas`, `g_familia` y `pf_g_gus` en cada idioma; la prueba lo comprueba. El inglés lo escribe quien construye y lo ve Wilmer con la foto.
+
+### 6ag.2 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
+- Con el PRO apagado y prendido, ES y EN, de día y de noche, a 320, 390 y 440 px: la hoja trae «Un ejemplo», las dos cajitas (nombre, monto, «de …» o «te pasaste», barrita) y la frase, en ese orden, entre `pp_off_1` y el precio; nada se sale de la pantalla ni se corta; las dos cajitas tienen el mismo alto.
+- Las cajitas no son botones: sin `button`, sin `data-action`, sin «›», sin `tabindex`; tocarlas no cambia nada (la hoja sigue abierta y el estado guardado es el mismo).
+- Con grupos con nombre y color cambiados y con gastos, el ejemplo dice lo mismo (Casa, Gustitos, ₡100,000, de ₡300,000, −₡8,900).
+- Con `$`: $200, de $600, −$18. Con ₡: los de arriba. El «−» es U+2212.
+- Los nombres de `pp_ex_n` coinciden con los del diccionario en ES y en EN.
+- Tiene que fallar con la v7.87 (la hoja no trae el ejemplo).
+- Sin errores de consola. Las pruebas viejas que miran la hoja del PRO (`v770`, `v780`, `v787/gratis.py` g09 y g10) se corren; si alguna cambia a propósito, se lista aquí.
+
 ## 7. Proceso
 
 - Este spec se actualiza ANTES de tocar código. Cada decisión de Wilmer entra aquí con fecha.
