@@ -8,6 +8,7 @@ CHROME=_os.environ.get('CHROME') or None
 # Unión con el prototipo (spec 6l): «vence el» ahora dice «toca pagar el» (G0) y «Día que toca pagar» en Deudas; en Hoy A el
 # pago grande lleva el día en su línea (.focus-card .linea, después del nombre) y la lista del mes vive en su hoja (shMonth,
 # #payList). Los mismos días, el mismo acotado y el mismo dato guardado.
+# v7.93 · spec 6ak.3: el texto de la tarjeta de Hoy (.focus-card .linea) lleva el mes; las filas de la lista ("toca pagar el 30") no cambian.
 # v7.64 (spec P23, 6m.4 c y d): las filas de «Pagos de este mes» son .mp-row (el día va en .mp-l small); «Tus deudas» arranca en carrusel (.dcar-sub) y la lista (.row-btn) está en «Ver todas en lista».
 import asyncio,json
 from playwright.async_api import async_playwright
@@ -59,33 +60,33 @@ async def main():
     for k,clock in (('sep_sigue','2026-09-10T10:00:00-06:00'),('sep30_sigue','2026-09-30T21:30:00-06:00')):
       ctx,pg,errs=await nueva(clock,(31,))
       R[k]=await hoy(pg)
-      assert R[k]['focus'].startswith('Toca pagar el 30.') and R[k]['filas']==['toca pagar el 30'] and R[k]['dues']==[31],R[k]
+      assert R[k]['focus'].startswith('Toca pagar el 30 de setiembre.') and R[k]['filas']==['toca pagar el 30'] and R[k]['dues']==[31],R[k]   # v7.93 · spec 6ak.3
       allerr+=errs; await ctx.close()
 
     # 3 · febrero de 2027 (28 días): 31, 30 y 29 → todo «vence el 28»; el 29 de febrero de 2028 sí existe
     ctx,pg,errs=await nueva('2027-02-10T10:00:00-06:00',(31,30,29))
     R['feb']=await hoy(pg)
-    assert R['feb']['filas']==['toca pagar el 28']*3 and R['feb']['focus'].startswith('Toca pagar el 28.') and R['feb']['dues']==[31,30,29],R['feb']
+    assert R['feb']['filas']==['toca pagar el 28']*3 and R['feb']['focus'].startswith('Toca pagar el 28 de febrero.') and R['feb']['dues']==[31,30,29],R['feb']   # v7.93 · spec 6ak.3
     allerr+=errs; await ctx.close()
     ctx,pg,errs=await nueva('2028-02-10T10:00:00-06:00',(30,29))
     R['feb_bisiesto']=await hoy(pg)
-    assert R['feb_bisiesto']['filas']==['toca pagar el 29','toca pagar el 29'] and R['feb_bisiesto']['focus'].startswith('Toca pagar el 29.'),R['feb_bisiesto']
+    assert R['feb_bisiesto']['filas']==['toca pagar el 29','toca pagar el 29'] and R['feb_bisiesto']['focus'].startswith('Toca pagar el 29 de febrero.'),R['feb_bisiesto']   # v7.93 · spec 6ak.3
     allerr+=errs; await ctx.close()
 
     # 4 · en inglés el ordinal sale del día acotado: «due on the 28th», no «31st»
     ctx,pg,errs=await nueva('2027-02-10T10:00:00-06:00',(31,),lang='en')
     R['feb_en']=await hoy(pg)
-    assert R['feb_en']['filas']==['due on the 28th'] and R['feb_en']['focus'].startswith('Due on the 28th.'),R['feb_en']
+    assert R['feb_en']['filas']==['due on the 28th'] and R['feb_en']['focus'].startswith('Due on February 28th.'),R['feb_en']   # v7.93 · spec 6ak.3
     allerr+=errs; await ctx.close()
 
     # 5 · control: en un mes de 31 días no se recorta nada, y los días del 1 al 28 siguen igual
     ctx,pg,errs=await nueva('2026-10-10T10:00:00-06:00',(31,30,29))
     R['oct']=await hoy(pg)
-    assert R['oct']['filas']==['toca pagar el 29','toca pagar el 30','toca pagar el 31'] and R['oct']['focus'].startswith('Toca pagar el 29.'),R['oct']
+    assert R['oct']['filas']==['toca pagar el 29','toca pagar el 30','toca pagar el 31'] and R['oct']['focus'].startswith('Toca pagar el 29 de octubre.'),R['oct']   # v7.93 · spec 6ak.3
     allerr+=errs; await ctx.close()
     ctx,pg,errs=await nueva('2026-09-10T10:00:00-06:00',(5,28))
     R['sep_control']=await hoy(pg)
-    assert R['sep_control']['filas']==['toca pagar el 5','toca pagar el 28'] and R['sep_control']['focus'].startswith('Toca pagar el 5.'),R['sep_control']
+    assert R['sep_control']['filas']==['toca pagar el 5','toca pagar el 28'] and R['sep_control']['focus'].startswith('Toca pagar el 5 de setiembre.'),R['sep_control']   # v7.93 · spec 6ak.3
     allerr+=errs; await ctx.close()
 
     R['errores_consola']=allerr

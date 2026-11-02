@@ -69,7 +69,11 @@ async def main():
       'fund_balance_null':("d.fund.balance=null","S.fund.balance===null"),
       # v7.82.1 · spec 6y.1 (K003 A, «pago al mes menor que los mínimos»): el pago al mes en null cuenta como 0, pero «Tus deudas» resta
       # lo que pide la lista de «Pagos de este mes» (₡435,500 de mínimos en el ejemplo), no 0. Antes de la v7.82.1 esperaba ₡561,292.
-      'pago_null':("d.budget=null","S.budget===null&&monthParts().debt===monthPayments().reduce((a,x)=>a+(+x.plan||0),0)&&monthParts().debt===435500&&freeCash()===S.salary-S.essentials-S.fund.monthly-yearlyMonthly()-435500&&freeCash()===125792"),
+      # v7.93 · spec 6ak.1: la parte de deudas es Σ máx(plan, pagado a esa deuda este mes) − rest, no Σ plan − rest. En el ejemplo
+      # del 30 de setiembre la Tarjeta BAC lleva ₡140,000 pagados el 5 (p6) y su plan es ₡55,500: cuenta ₡140,000. A mano, del spec:
+      # máx(55,500; 140,000) + máx(165,000; 165,000) + máx(215,000; 0) − 0 = 520,000, y 1,450,000 − 800,000 − 60,000 − 28,708 − 520,000 = 41,292.
+      # Con la v7.92 daba ₡435,500 y ₡125,792 (Σ plan). El caso sigue probando que un presupuesto en null no rompe la cuenta y que freeCash es finito.
+      'pago_null':("d.budget=null","S.budget===null&&monthParts().debt===monthPayments().reduce((a,x)=>a+Math.max(+x.plan||0,+x.paidTotal||0),0)-monthParts().rest&&monthParts().debt===520000&&freeCash()===S.salary-S.essentials-S.fund.monthly-yearlyMonthly()-520000&&freeCash()===41292"),
       'salario_null':("d.salary=null","S.salary===null"),
       'basico_null':("d.essentials=null","S.essentials===null")}
     R['aceptados']={k:await restaurar(js,chk) for k,(js,chk) in buenos.items()}
