@@ -19,7 +19,7 @@ R6=[('r6_g3','Préstamo Popular','₡165,000','15','50% 38%'),('r6_h3','Préstam
 if os.environ.get('WEAVE')=='6': R2=R6
 R7=[('r7_j','Préstamo Popular','₡165,000','15','50% 50%'),('r7_k','Préstamo Popular','₡165,000','15','50% 50%'),('r7_l','Préstamo Popular','₡165,000','15','50% 52%')]  # ronda 7: casas con las fotos de Wil
 if os.environ.get('WEAVE')=='7': R2=R7
-R8=[('n_t3','Tarjeta BAC','₡140,000','5','50% 78%'),('n_t5','Tarjeta BAC','₡140,000','5','50% 62%'),('n_t6','Tarjeta BAC','₡140,000','5','50% 60%'),('n_t7','Tarjeta BAC','₡140,000','5','50% 64%'),('n_t8','Tarjeta BAC','₡140,000','5','50% 66%'),('n_t9b','Tarjeta BAC','₡140,000','5','50% 80%'),
+R8=[('n_t3','Tarjeta BAC','₡140,000','5','50% 56%'),('n_t5','Tarjeta BAC','₡140,000','5','50% 45%'),('n_t6','Tarjeta BAC','₡140,000','5','50% 60%'),('n_t7','Tarjeta BAC','₡140,000','5','50% 64%'),('n_t8','Tarjeta BAC','₡140,000','5','50% 30%'),('n_t9b','Tarjeta BAC','₡140,000','5','50% 80%'),
  ('n_p2','Préstamo Popular','₡165,000','15','50% 70%'),('n_p3','Préstamo Popular','₡165,000','15','50% 75%'),('n_p4','Préstamo Popular','₡165,000','15','50% 72%'),('n_j','Préstamo Popular','₡165,000','15','50% 50%'),('n_k2','Préstamo Popular','₡165,000','15','50% 50%'),('n_l2','Préstamo Popular','₡165,000','15','50% 52%'),
  ('n_cuotas','Licuadora a cuotas','₡18,000','10','50% 60%'),('n_c2','Tele a cuotas','₡18,000','10','50% 62%'),('n_c3','Refri a cuotas','₡18,000','10','50% 52%'),('n_c4','Compu a cuotas','₡18,000','10','50% 75%')]  # noche de los 16 elegidos (recortes de la página)
 if os.environ.get('WEAVE')=='8': R2=R8
