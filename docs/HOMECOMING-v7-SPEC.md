@@ -4722,3 +4722,37 @@ Wilmer eligió en las tarjetas del hilo de App (2 nov, con la página de fotos h
 - 6ak.1: el ejemplo de arriba con ₡25,000 y con ₡40,000 (los números exactos); la quincena del PRO con el mismo ejemplo (−₡25,000 y −₡20,000); un caso «cubierto» con un pago a una deuda que estaba en `cov`; «Por pagar» igual a lo que falta en «Pagos de este mes» en estados al azar con pagos de más; sin pagos de más, todo igual que la v7.92. Tiene que fallar con la v7.92.
 - 6ak.2: 1 nov con lo de octubre sin anotar (datos de ejemplo cargados como datos propios, sin `S.demo`): sale el aviso con las tres deudas; «Entendido» lo cierra y no vuelve al recargar ni el 15 nov; vuelve el 1 dic si sigue faltando lo de noviembre. Una deuda agregada en noviembre no sale. Con lo de octubre anotado no sale. Nombres con HTML se escapan. A 320 y 440, día y noche, sin desborde. Tiene que fallar con la v7.92.
 - 6ak.3: «Toca pagar el 5 de noviembre.» el 2 nov, «Toca pagar el 5 de octubre.» el 21 oct, EN «Due on November 5th.». Tiene que fallar con la v7.92.
+
+## 6al, v7.94 (3 nov, borrador) · Menos «hecho por AI»: rótulos en minúscula, montos centrados, ritmo y horas con propósito
+
+Wilmer aprobó en el hilo de Diseño (2 nov 21:47Z y 3 nov 01:47:36Z), con la página https://claude.ai/artifact/ByLE7ShUPjwjfqAj2uvaLA. Fuente de las medidas: rama de Diseño `claude/investigacion-finerd` @ d359f38c, `docs/investigacion/2026-11-02/ai-design-check/` (LEEME y `herramientas/shots3.py`, que tiene el CSS exacto de las maquetas). Quedan igual: «Hola» en negrita, los títulos, las esquinas, los enlaces y las cajas dentro de tarjetas (esto último espera que Wilmer lo confirme con Diseño).
+
+### 6al.1 · Rótulos de tarjeta en minúscula (reabre 6m.7)
+- **Antes (6m.7):** «TU PRÓXIMO PAGO» y los rótulos de las tarjetas van en mayúscula; solo los de las cajitas van con mayúscula en la primera letra.
+- **Ahora:** todos los rótulos van como están en el diccionario (mayúscula solo en la primera letra), incluido «Tu próximo pago»: `.eyebrow`, `.ach-g` (grupos de logros), `.stk-meta` (debajo del sticker) y `.tl-n small` (la lista «Cuando te pagan»). Sin espaciado extra entre letras. Tamaño `--t-rotulo` (14 px) y peso 650, como las cajitas (`.tl-n small` sigue en 700).
+- CSS de la maqueta: `text-transform:none; letter-spacing:normal`. El diccionario no cambia: sus textos ya van con minúscula.
+- Si a Wilmer le parece chico en beta-prueba, se pasa a 15 px (la otra maqueta, `ROT15`).
+
+### 6al.2 · Montos centrados en su tarjeta
+- Hoy el monto grande tiene 23 px de aire arriba y 10 abajo (medido por tinta a 440 px). Ahora queda con 16 y 16. Las cajitas crecen unos 7 px.
+- CSS de la maqueta (`CEN`): `.card .big{margin:7px 0 10px}`, `.focus-card .eyebrow{margin-bottom:3px}`, `.focus-card .big{margin:3px 0 5px}`, `.cajita .num+.sub{margin-top:7px}`, `.dcar-amt{margin:3px 0 5px}`.
+- Ningún botón sale de pantalla ni se corta a 320, 360, 390 y 440 (botonestest y margenestest, con las dos letras).
+
+### 6al.3 · Ritmo
+- Dos huecos de 22 px pasan a 18: debajo del tarrito (`#jarHero`, margen abajo) y arriba de las puertas de Progreso (`.doors.pf-doors`, margen arriba).
+
+### 6al.4 · Las horas con propósito (Hoy, cajita «Lo que debés en horas»)
+- Debajo del número de horas sale una línea: **«{n} h menos desde que empezaste.»** {n} = `hoursFloor()`, el mismo número del tarrito (capital pagado ÷ tu hora de trabajo, hacia abajo), con el formato de las horas (`hrs`).
+- Sale cuando {n} es 1 o más. Sin salario («—») no sale.
+- **Con {n} = 0 (ningún pago, o menos de una hora pagada): espera la tarjeta a Wilmer** (3 nov). Opciones: «unos {m} meses de trabajo» ({m} = horas ÷ 173, redondeado) o nada.
+- Textos nuevos:
+  | Clave | ES | EN |
+  |---|---|---|
+  | `h_down` | {n} h menos desde que empezaste | {n} h down since you started |
+- El EN es de quien construye. No cambia ninguna cuenta.
+
+### 6al.5 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
+- 6al.1: el texto que se ve en pantalla de cada rótulo es igual al del diccionario (sin mayúsculas puestas por CSS) en las 4 pestañas, a 440, día y noche. Falla con la v7.93.
+- 6al.2: aire arriba y abajo del monto (por tinta) dentro de 2 px de 16 en las tarjetas medidas por Diseño (`montos.py`). Falla con la v7.93.
+- 6al.3: los dos huecos miden 18 px. Falla con la v7.93.
+- 6al.4: con los datos de ejemplo, la línea dice el mismo {n} que el tarrito; sin pagos y sin salario no sale (o sale lo que Wilmer elija); en EN también; a 320 no desborda. Falla con la v7.93.
