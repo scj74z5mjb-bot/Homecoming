@@ -1,0 +1,17 @@
+{
+  "pedido": "Wil, 3 nov 20:33Z: «el tech de zinc tiene un bajante pero no hay canoa». Casa de la bienvenida (WEBP.houseBase) y su copia entera (WEBP.house, logro «Todas mis deudas» y respaldo de houseArt).",
+  "app_base": "origin/claude/dreamy-faraday-wt46rh fc758482",
+  "creditos": 40,
+  "corridas": [
+    {"id": "f03b3561-fd67-49b8-8671-5178d1e4aec3", "entrada": "houseBase de día sobre papel", "salida": "weave/canoa_fondo_dia.webp", "uso": "ELEGIDA: de aquí sale final/houseBase"},
+    {"id": "6f5dd0d8-cf34-411b-a1d9-9783e7fa469e", "entrada": "houseBase de día sobre papel", "salida": "weave/canoa_fondo_dia_b.webp", "uso": "segunda opción, no se usa"},
+    {"id": "6d38e217-9737-4007-8b44-42632e6a2edb", "entrada": "house sobre papel", "salida": "weave/canoa_casa.webp", "uso": "no se usa: dibujó una pieza rara en el alero izquierdo; final/house sale de la base nueva"},
+    {"id": "589ae52a-a372-4188-a96a-582956d077e8", "entrada": "houseBase de noche sobre #1E2232", "salida": "weave/canoa_fondo_noche.webp", "uso": "no se usa: la base de noche era igual a la de día (solo 23 px distintos, debajo del arbusto) y en fondo oscuro la línea tinta no se separa del fondo"}
+  ],
+  "como": [
+    "casa_canoa.py: toma el dibujo de Weave entero, alineado 0,0, con el color ajustado al original por mínimos cuadrados; el recorte es el del original, más la punta de la canoa que sale del recorte, menos la piecita suelta del alero izquierdo. El hueco del corredor sigue transparente.",
+    "final/house = house original + (base nueva con mecedora, arbusto y agave encima − base vieja con las mismas piezas). Las piezas siguen siendo las aprobadas.",
+    "Noche: el mismo archivo que de día (como ya pasa con house y las piezas)."
+  ],
+  "pesos_webp": {"houseBase": 95124, "house": 120120, "antes_houseBase_aprox": 105000, "antes_house_aprox": 116000}
+}
