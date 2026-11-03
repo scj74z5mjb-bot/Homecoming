@@ -235,3 +235,67 @@ Al sacar capturas reales de la v7.93 (`beta-prueba`, 747701c8) y con la revisió
 7. **«A ciegas» fue a medias:** a Fable le pasé hechos de la app, «horas a casa» entre ellos. Por eso su narrativa D se llama igual que B.
 
 Maquetas: https://claude.ai/artifact/B2KVhdRmTB5x37scfYKdCh
+
+## 11. Qué sirve de los skills de marketingskills (3 nov ~07:45Z)
+
+Fuente: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), licencia MIT, actualizado el 31 oct 2026. Leí cuatro `SKILL.md`: `product-marketing`, `copywriting`, `social` y `marketing-psychology`. No instalé nada. Estado de las narrativas: Wil sigue con E y E2; F quedó descartada.
+
+**Sesgo de la fuente:** está escrito para software de EE. UU. que se vende a empresas. Algunas tácticas no sirven para gente endeudada; por ejemplo «Don't miss out», escasez o urgencia. Esas no las uso.
+
+### 11.1 `product-marketing`: nos falta el documento base
+
+El skill arma un documento de contexto que leen todos los demás. Nosotros no lo tenemos. Las partes que más nos sirven son estas:
+- **Lenguaje del cliente:** frases textuales de la gente de la beta. Hoy usamos frases nuestras.
+- **Objeciones con respuesta:** «ChatGPT ya hace esto», «no quiero poner mis datos», «me da vergüenza ver el número».
+- **Las cuatro fuerzas para cambiar:**
+  - Empuje: no sé por dónde empezar.
+  - Atracción: ver la deuda en horas y que la app sugiera el orden.
+  - Hábito: el cuaderno, Excel o no hacer nada.
+  - Miedo: la privacidad y la vergüenza.
+- **Aprendizajes:** una tabla con lo que gana cada prueba. Sirve para la prueba de la beta.
+
+### 11.2 `copywriting`: tres preguntas para cada frase
+
+Cada frase pasa por tres preguntas:
+1. ¿Se puede imaginar?
+2. ¿Se puede probar si es verdad o mentira?
+3. ¿Podría decirla un competidor tal cual?
+
+| Frase | Imaginar | Probar | Solo nuestra | Lectura |
+|---|---|---|---|---|
+| ¿Cuántas horas de tu vida les debés a tus deudas? | sí | sí (la app la calcula) | sí | La más fuerte. Va de titular en E. |
+| Tus horas tienen dueño. Traelas a casa. | a medias | no | sí | Sirve de firma. El skill pide un solo golpe fuerte por pieza. |
+| No tenés que saber de finanzas | no | sí | **no** | Cualquier app para principiantes la dice. Siempre va seguida del hecho concreto: «Son 4 preguntas y te sugiere por cuál deuda empezar». |
+| Bajó la deuda ₡26,000 · Horas a casa 10 h | sí | sí | sí | Es la mejor imagen de prueba que tenemos. |
+
+El skill también prohíbe algunas formas que delatan texto hecho por una IA. Encontré dos en nuestras maquetas:
+- **Lista de negaciones.** «Gratis en la beta, sin cuenta.» y «Sin cuenta, sin banco.» (D2). Arreglo: una sola ausencia, junto al llamado, con la frase de la app: «Gratis en la beta. No necesitás cuenta.»
+- **Fragmentos pegados al final.** El final del feed de E: «…sin cuenta. Costa Rica.»
+
+### 11.3 `social`: el reel y la cuenta
+
+- **Los primeros 3 segundos.** Hay que mostrar algo, decir algo y escribir algo, todo a la vez. E y E2 abren con una escena de bus y solo texto. Mejor abrir con el «740 h» rodando, la pregunta en pantalla y una voz que la lea.
+- **Subtítulos.** Máximo 2 líneas, de 3 a 5 palabras cada una. Nuestras bandas tienen 3 líneas y hasta 10 palabras. Hay que partirlas.
+- **Llamado al final.** El skill pide verbo más lo que la persona recibe. «Homecoming · gratis en la beta» no es un llamado. Propuesta: «Abrí Homecoming y mirá tus horas.»
+- **Temas fijos de la cuenta.** El ejemplo del skill pone solo el 5 % en promoción. Para nosotros:
+  - Las horas: una deuda común pasada a horas.
+  - Cómo funciona: por cuál empezar.
+  - Pagos reales y horas a casa, con permiso de la persona.
+  - Costa Rica real.
+  - Promoción, poca.
+
+### 11.4 `marketing-psychology`: qué principios usamos sin decirlo
+
+- **Aversión a la pérdida.** «Tus horas tienen dueño» funciona por el miedo a perder. En gente endeudada puede dar vergüenza. Por eso siempre cierra con la ganancia: «Traelas a casa».
+- **Efecto del gratis.** Pasar de algo barato a algo gratis pesa más de lo que parece. «Gratis» va adelante.
+- **Efecto meta cerca.** Los logros de la app («40 horas de vuelta a casa») dan para una serie de posts de hitos.
+- **Admitir una debilidad.** Decir «es una beta» puede dar más confianza.
+- **Maldición del conocimiento.** Lo que a nosotros nos parece obvio confunde a quien no sabe de finanzas. Confirma la prueba con gente de la beta antes de pagar arte.
+
+### 11.5 Cambios que propongo para E y E2 (sin aplicar todavía)
+
+1. Titular de E: «¿Cuántas horas de tu vida les debés a tus deudas?»
+2. Cierre: «Gratis en la beta. No necesitás cuenta.» Quitar «Costa Rica.» suelto y «sin cuenta, sin banco».
+3. «No tenés que saber de finanzas» siempre seguido de «Son 4 preguntas y te sugiere por cuál deuda empezar».
+4. Reel: abrir con el 740 h rodando, bandas de máximo 2 líneas y terminar con «Abrí Homecoming y mirá tus horas».
+5. Antes de la beta, escribir el documento de contexto (11.1) con frases reales de 5 a 10 personas de la beta.
