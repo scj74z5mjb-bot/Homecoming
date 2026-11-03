@@ -1,24 +1,5 @@
 {
- "_nota": "11 dibujos nuevos que se suman a los 16 de docs/investigacion/2026-11-01/pila-e-icono/final/. Wilmer 3 nov: «11» (04:43:44Z), pulpería A (04:40:44Z), mesita sin tarjeta (04:24:19Z). Mismo formato que aquel recortes.json.",
- "categorias_nuevas": {
-  "cuotas": [
-   "c5",
-   "c6",
-   "c7",
-   "c8",
-   "c9"
-  ],
-  "tarjeta": [
-   "t10",
-   "t11",
-   "t12"
-  ],
-  "prestamo": [
-   "p7",
-   "p8",
-   "p9"
-  ]
- },
+ "_nota": "11 dibujos nuevos que se suman a los 16 de docs/investigacion/2026-11-01/pila-e-icono/final/. Wilmer 3 nov: «11» (04:43:44Z), pulpería A (04:40:44Z), mesita sin tarjeta (04:24:19Z). Mismo formato que aquel recortes.json. Claves iguales al viejo (categorias = solo las nuevas); extras: pila_completa_propuesta, bytes_*.",
  "nombres": {
   "c5": "caja abierta",
   "c6": "plan de pagos",
@@ -97,32 +78,75 @@
   ]
  },
  "png_2400": {
-  "dia": "/mnt/project-files/diseno/pila-mas-3nov/ (t12 = t12b_sin_tarjeta.png, p8 = p8b_pulperia_frente.png)",
-  "noche": "/mnt/project-files/diseno/pila-mas-3nov/noche/"
+  "dia": {
+   "c5": "/mnt/project-files/diseno/pila-mas-3nov/c5_caja.png",
+   "c6": "/mnt/project-files/diseno/pila-mas-3nov/c6_plan.png",
+   "c7": "/mnt/project-files/diseno/pila-mas-3nov/c7_bolsas.png",
+   "c8": "/mnt/project-files/diseno/pila-mas-3nov/c8_envuelto.png",
+   "c9": "/mnt/project-files/diseno/pila-mas-3nov/c9_carrito.png",
+   "t10": "/mnt/project-files/diseno/pila-mas-3nov/t10_farmacia.png",
+   "t11": "/mnt/project-files/diseno/pila-mas-3nov/t11_facturas.png",
+   "t12": "/mnt/project-files/diseno/pila-mas-3nov/t12b_sin_tarjeta.png",
+   "p7": "/mnt/project-files/diseno/pila-mas-3nov/p7_ampliacion.png",
+   "p8": "/mnt/project-files/diseno/pila-mas-3nov/p8b_pulperia_frente.png",
+   "p9": "/mnt/project-files/diseno/pila-mas-3nov/p9_techo.png"
+  },
+  "noche": {
+   "c5": "/mnt/project-files/diseno/pila-mas-3nov/noche/c5_caja.png",
+   "c6": "/mnt/project-files/diseno/pila-mas-3nov/noche/c6_plan.png",
+   "c7": "/mnt/project-files/diseno/pila-mas-3nov/noche/c7_bolsas.png",
+   "c8": "/mnt/project-files/diseno/pila-mas-3nov/noche/c8_envuelto.png",
+   "c9": "/mnt/project-files/diseno/pila-mas-3nov/noche/c9_carrito.png",
+   "t10": "/mnt/project-files/diseno/pila-mas-3nov/noche/t10_farmacia.png",
+   "t11": "/mnt/project-files/diseno/pila-mas-3nov/noche/t11_facturas.png",
+   "t12": "/mnt/project-files/diseno/pila-mas-3nov/noche/t12b_sin_tarjeta.png",
+   "p7": "/mnt/project-files/diseno/pila-mas-3nov/noche/p7_ampliacion.png",
+   "p8": "/mnt/project-files/diseno/pila-mas-3nov/noche/p8b_pulperia_frente.png",
+   "p9": "/mnt/project-files/diseno/pila-mas-3nov/noche/p9_techo.png"
+  }
  },
  "bytes_webp": {
   "dia/c5": 61136,
-  "noche/c5": 43588,
   "dia/c6": 50004,
-  "noche/c6": 36380,
   "dia/c7": 63322,
-  "noche/c7": 46092,
   "dia/c8": 53200,
-  "noche/c8": 50066,
-  "dia/c9": 51314,
-  "noche/c9": 43194,
+  "dia/c9": 49000,
   "dia/t10": 67284,
-  "noche/t10": 54208,
   "dia/t11": 55952,
-  "noche/t11": 41426,
   "dia/t12": 52042,
-  "noche/t12": 46090,
   "dia/p7": 97248,
-  "noche/p7": 76356,
   "dia/p8": 76044,
-  "noche/p8": 62840,
   "dia/p9": 89168,
+  "noche/c5": 43588,
+  "noche/c6": 36380,
+  "noche/c7": 46092,
+  "noche/c8": 50066,
+  "noche/c9": 36232,
+  "noche/t10": 54208,
+  "noche/t11": 41426,
+  "noche/t12": 46090,
+  "noche/p7": 76356,
+  "noche/p8": 62840,
   "noche/p9": 72174
  },
- "bytes_total": 1289128
+ "bytes_total": 1279852,
+ "categorias": {
+  "tarjeta": [
+   "t10",
+   "t11",
+   "t12"
+  ],
+  "prestamo": [
+   "p7",
+   "p8",
+   "p9"
+  ],
+  "cuotas": [
+   "c5",
+   "c6",
+   "c7",
+   "c8",
+   "c9"
+  ]
+ }
 }

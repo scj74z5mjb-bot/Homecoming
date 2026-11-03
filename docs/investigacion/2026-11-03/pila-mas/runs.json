@@ -42,12 +42,16 @@
   "c6_plan": "ae1fe0c5-4c3a-4bf2-8983-d90039df7063",
   "c7_bolsas": "b1c5c591-f6a2-47a7-870a-6d5c3f98136c",
   "c8_envuelto": "a201625b-a147-4134-a243-5f4f146bf317",
-  "c9_carrito": "25379537-1aed-4d25-9e33-b6b31258743f",
-  "t10_farmacia": "af0867c6-0697-4902-b20c-afef103b4e99",
+  "c9_carrito": "29378207-78ce-4d86-8d9c-96c480683cf6 (la 1.a agregaba una jardinera)",
+  "t10_farmacia": "6aac69d9-6ec9-45c0-a18f-c22b92254efc (la 1.a dejaba papel claro)",
   "t12b_sin_tarjeta": "12a1d29a-86f4-47e1-bacb-32b95f611bbe",
   "p7_ampliacion": "892af218-1fce-470a-93a6-e8ff085945df",
-  "p8b_pulperia_frente": "97e1a80e-2221-49e9-a675-ac07926117b6"
+  "p8b_pulperia_frente": "97e1a80e-2221-49e9-a675-ac07926117b6",
+  "c5_caja": "6f4eef43-109e-47c9-ab91-2a6a2d4eeaf7",
+  "t11_facturas": "0e68ad2b-2e20-4a94-9c9b-9ffcfbfa29b1",
+  "p9_techo": "d562a92b-e960-4b3a-8ad6-254c2208b6f4"
  },
- "creditos_noche": "80 (quedan 2257.9); prompt = prompts-noche.json del 2 nov, ref2 = Figma 8:2",
- "elegido": "p8b_pulperia_frente (Wil, tarjeta 04:40:44Z)"
+ "creditos_noche": "130 (11 + 2 repetidas; quedan 2207.9)",
+ "elegido": "p8b_pulperia_frente (Wil, tarjeta 04:40:44Z)",
+ "c9_dia_limpieza": "filas 0-470 de la franja de papel rellenas con el mismo papel (247,238,229) por un resto borroso de la generación; la escena no se toca"
 }
