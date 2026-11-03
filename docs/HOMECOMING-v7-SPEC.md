@@ -4775,3 +4775,32 @@ Wilmer probó la pila y vio el mismo dibujo dos veces seguidas (3 nov 03:45:17Z)
 - 6 tarjetas: los 6 dibujos, sin repetir, en cada mes del año; la 7.ª repite la del puesto 0.
 - Cuotas: «Tele Samsung», «Cocina» y «Lavadora»: la tele da c2 y las otras dos dan dibujos distintos entre sí y distintos de c2.
 - Falla con la v7.93. La prueba vieja de la pila que pedía el mismo dibujo para dos deudas del mismo tipo se cambia a esta regla.
+
+## 6an, v7.95 (3 nov, borrador) · La quincena en Tu plata: una cajita con un número, y el detalle al tocarla
+
+Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena en Tu plata?» del hilo de App (3 nov 03:56:53Z; la tarjeta se mandó el 2 nov 20:28Z y se repuso el 3 nov 03:55Z). Texto de la opción: «Una cajita con un solo número. Al tocarla abre la hoja en cajitas de A. No se pierde nada.» Maqueta que vio (B): `/mnt/project-files/app/quincena-simple/B-dia.png` y `B-noche.png`.
+
+### 6an.1 · Lo que cambia
+1. **Antes (6ad, v7.87):** debajo de «Tu mes», el rótulo «Por quincena», dos cajitas («Primera» y «Segunda», cada una con «queda») y, debajo, la frase «Pasá {amount} de la otra quincena.» o «Esta quincena no alcanza por {amount}.».
+2. **Ahora:** una sola cajita, la de la quincena de hoy (del 1 al 15, o del 16 al fin de mes, por la fecha de hoy, `Q.h`), sin el rótulo «Por quincena» encima y sin la frase debajo.
+   - Rótulo: «Esta quincena · del 1 al 15» o «Esta quincena · del 16 al fin de mes».
+   - Número: el de la cajita de hoy de 6ad (`q1'` o `q2'`, con `pfSigned`, como en la maqueta: «−₡100,000»).
+   - Línea chica: «te falta» si el número es menor que 0; si no, «te queda».
+   - Se toca y abre la hoja de la quincena de hoy (`shQuin`) sin cambios: las dos quincenas en sus cajas, con Entra, Sale, «Otros» o lo que te pasaste, Te queda, y la frase «Pasá…» o «Esta quincena no alcanza…». Así no se pierde nada.
+3. **No cambia ninguna cuenta.** Los números son los mismos de 6ad y 6ak.1; solo se muestra uno afuera.
+4. Sale en los mismos casos que hoy (`proQuin()` distinto de `null`: quincena encendida, salario y lo básico).
+
+### 6an.2 · Textos nuevos (ES de la maqueta que vio Wilmer; EN de quien construye)
+| Clave | ES | EN |
+|---|---|---|
+| `pf_qn1` | Esta quincena · del 1 al 15 | This half · 1st to 15th |
+| `pf_qn2` | Esta quincena · del 16 al fin de mes | This half · 16th to end of month |
+| `pf_q_falta` | te falta | short |
+| `pf_q_queda` | te queda | left |
+- Dejan de usarse afuera (siguen en el diccionario si otra parte los usa): `pp_q_eb` sobre las cajitas, `pp_q1s`, `pp_q2s`, `pf_q_left` y la frase debajo (`pfQPh`).
+
+### 6an.3 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
+- El 10 de un mes: una sola cajita, rótulo «Esta quincena · del 1 al 15», número igual a la caja «Del 1 al 15» de la hoja (su «Te queda»); el 20: «del 16 al fin de mes» y la caja de la segunda. Con número menor que 0, «te falta»; con 0 o más, «te queda». En EN también.
+- Tocarla abre la hoja con las dos cajas y la frase, si la hay. Fuera de la hoja no hay frase «Pasá…» ni «Esta quincena no alcanza…».
+- Sin quincena encendida, no hay cajita. A 320 y 440, día y noche, sin desborde y sin errores de consola. Falla con la v7.94.
+- Las pruebas viejas que buscan `#pfQ1`, `#pfQ2` o `#pfQPh` en Tu plata se ponen al día en el mismo commit, citando 6an.
