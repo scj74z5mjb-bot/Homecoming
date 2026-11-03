@@ -375,3 +375,4 @@ Pedidos de Wil (20:31–20:33Z) y lo hecho:
 - **Revisión independiente.** Sin bloqueos ni arreglos obligatorios. Encontró que la música de E2 estaba corrida 0,45 s respecto de v5; se corrigió. Niveles: E −14,9 LUFS, pico −3,1 dBTP; E2 −14,9 LUFS, pico −1,7 dBTP.
 - **Archivos.** `/mnt/project-files/narrativa/reels/reel-E-v6.mp4` y `reel-E2-v6.mp4`. También en el lienzo de maquetas.
 - **Créditos de Weave de esta vuelta:** 30 (tres imágenes) + 246 (tres animaciones) + 118 (Topaz) = 394.
+- **Respuestas de Wil (21:42Z).** Sí al arreglo de la canoa de la casita de la app: pasó al hilo de Diseño. «Descargá» se queda: estos reels son para cuando la app esté en la tienda, no para la beta web.
