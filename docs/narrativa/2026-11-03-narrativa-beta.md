@@ -238,7 +238,7 @@ Maquetas: https://claude.ai/artifact/B2KVhdRmTB5x37scfYKdCh
 
 ## 11. Qué sirve de los skills de marketingskills (3 nov ~07:45Z)
 
-Fuente: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), licencia MIT, actualizado el 31 oct 2026. Leí cuatro `SKILL.md`: `product-marketing`, `copywriting`, `social` y `marketing-psychology`. No instalé nada. Estado de las narrativas: Wil sigue con E y E2; F quedó descartada.
+Fuente: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), licencia MIT, actualizado el 31 oct 2026. Leí cuatro `SKILL.md`: `product-marketing`, `copywriting`, `social` y `marketing-psychology`. No instalé nada. Estado de las narrativas (maquetas en el lienzo https://claude.ai/artifact/B2KVhdRmTB5x37scfYKdCh): Wil sigue con E (junta A, C, D y D2: gancho «No tenés que saber de finanzas», horas como pregunta, escena del pago) y E2 (firma «Tus horas tienen dueño. Traelas a casa.»); F quedó descartada. «740 h» es el ejemplo de las capturas: ₡1,850,000 de deuda, ganando ₡2,500 la hora. Donde digo «de ahí saco», la idea es mía a partir del skill, no una regla del skill.
 
 **Sesgo de la fuente:** está escrito para software de EE. UU. que se vende a empresas. Algunas tácticas no sirven para gente endeudada; por ejemplo «Don't miss out», escasez o urgencia. Esas no las uso.
 
@@ -263,21 +263,21 @@ Cada frase pasa por tres preguntas:
 
 | Frase | Imaginar | Probar | Solo nuestra | Lectura |
 |---|---|---|---|---|
-| ¿Cuántas horas de tu vida les debés a tus deudas? | sí | sí (la app la calcula) | sí | La más fuerte. Va de titular en E. |
-| Tus horas tienen dueño. Traelas a casa. | a medias | no | sí | Sirve de firma. El skill pide un solo golpe fuerte por pieza. |
-| No tenés que saber de finanzas | no | sí | **no** | Cualquier app para principiantes la dice. Siempre va seguida del hecho concreto: «Con 4 preguntas ves tus horas, y después te sugiere por cuál deuda empezar» (las 4 preguntas son la bienvenida; la sugerencia sale después, en «Armá tu plan»). |
+| ¿Cuántas horas de tu vida les debés a tus deudas? | sí | sí (la app la calcula) | sí | La que más pasa las tres. Va justo después del gancho. Ojo: «a tus deudas» suena raro; con un ejemplo de una sola tarjeta, mejor tu frase «a tu tarjeta». |
+| Tus horas tienen dueño. Traelas a casa. | a medias | no | sí | Sirve de firma. El skill pide uno o dos golpes fuertes por pieza, no más. |
+| No tenés que saber de finanzas | no | sí | **no** | Es tu gancho y se queda. Aviso: sola, cualquier app para principiantes la podría decir. Por eso siempre va seguida del hecho concreto: «Con 4 preguntas ves tus horas, y después te sugiere por cuál deuda empezar» (las 4 preguntas son la bienvenida; la sugerencia sale después, en «Armá tu plan»). |
 | Bajó la deuda ₡26,000 · Horas a casa 10 h | sí | sí | sí | Es la mejor imagen de prueba que tenemos. |
 
 El skill también prohíbe algunas formas que delatan texto hecho por una IA. Encontré dos en nuestras maquetas:
-- **Lista de negaciones.** «Gratis en la beta, sin cuenta.» y «Sin cuenta, sin banco.» (D2). Arreglo: una sola ausencia, junto al llamado, con la frase de la app: «Gratis en la beta. No necesitás cuenta.»
-- **Fragmentos pegados al final.** El final del feed de E: «…sin cuenta. Costa Rica.»
+- **Lista de negaciones.** «Sin cuenta, sin banco.» (D2) son dos ausencias seguidas. El skill permite una sola, junto al llamado. Arreglo con la frase de la app: «No necesitás cuenta.»
+- **Fragmentos.** El skill permite uno por pieza. El final del feed de E suma «Gratis en la beta, sin cuenta. Costa Rica.»; «Costa Rica.» suelto sobra.
 
 ### 11.3 `social`: el reel y la cuenta
 
 - **Los primeros 3 segundos.** Hay que mostrar algo, decir algo y escribir algo, todo a la vez. E y E2 abren con una escena de bus y solo texto. Mejor abrir con el «740 h» rodando, la pregunta en pantalla y una voz que la lea.
 - **Subtítulos.** Máximo 2 líneas, de 3 a 5 palabras cada una. Nuestras bandas tienen 3 líneas y hasta 10 palabras. Hay que partirlas.
-- **Llamado al final.** El skill pide verbo más lo que la persona recibe. «Homecoming · gratis en la beta» no es un llamado. Propuesta: «Abrí Homecoming y mirá tus horas.»
-- **Temas fijos de la cuenta.** El ejemplo del skill pone solo el 5 % en promoción. Para nosotros:
+- **Llamado al final.** `social` pide un llamado; `copywriting` da la fórmula: verbo más lo que la persona recibe. «Homecoming · gratis en la beta» no es un llamado. Propuesta: «Abrí Homecoming y mirá tus horas.»
+- **Temas fijos de la cuenta.** El ejemplo del skill pone solo el 5 % en promoción. De ahí saco, para nosotros:
   - Las horas: una deuda común pasada a horas.
   - Cómo funciona: por cuál empezar.
   - Pagos reales y horas a casa, con permiso de la persona.
@@ -287,15 +287,15 @@ El skill también prohíbe algunas formas que delatan texto hecho por una IA. En
 ### 11.4 `marketing-psychology`: qué principios usamos sin decirlo
 
 - **Aversión a la pérdida.** «Tus horas tienen dueño» funciona por el miedo a perder. En gente endeudada puede dar vergüenza. Por eso siempre cierra con la ganancia: «Traelas a casa».
-- **Efecto del gratis.** Pasar de algo barato a algo gratis pesa más de lo que parece. «Gratis» va adelante.
-- **Efecto meta cerca.** Los logros de la app («40 horas de vuelta a casa») dan para una serie de posts de hitos.
+- **Efecto del gratis** (lo gratis atrae más de lo que su precio haría pensar). De ahí saco: «gratis» va adelante, si de verdad lo es.
+- **Efecto meta cerca** (la gente se esfuerza más cuando ve que está cerca de una meta). De ahí saco: los logros de la app («40 horas de vuelta a casa») dan para una serie de posts de hitos.
 - **Admitir una debilidad.** Decir «es una beta» puede dar más confianza.
-- **Maldición del conocimiento.** Lo que a nosotros nos parece obvio confunde a quien no sabe de finanzas. Confirma la prueba con gente de la beta antes de pagar arte.
+- **Maldición del conocimiento** (quien sabe del tema ya no ve lo que confunde a los demás). Lo que a nosotros nos parece obvio confunde a quien no sabe de finanzas. Confirma la prueba con gente de la beta antes de pagar arte.
 
 ### 11.5 Cambios que propongo para E y E2 (sin aplicar todavía)
 
-1. Titular de E: «¿Cuántas horas de tu vida les debés a tus deudas?»
-2. Cierre: «Gratis en la beta. No necesitás cuenta.» Quitar «Costa Rica.» suelto y «sin cuenta, sin banco».
+1. Se queda tu gancho «No tenés que saber de finanzas» de titular. La pregunta de las horas va justo después.
+2. Cierre: «[Gratis / Gratis en la beta]. No necesitás cuenta.» El primer pedazo depende de si la app base va a ser gratis siempre; eso lo decidís vos. Quitar «Costa Rica.» suelto y «sin cuenta, sin banco».
 3. «No tenés que saber de finanzas» siempre seguido de «Con 4 preguntas ves tus horas, y después te sugiere por cuál deuda empezar».
-4. Reel: abrir con el 740 h rodando, bandas de máximo 2 líneas y terminar con «Abrí Homecoming y mirá tus horas».
+4. Reel: abrir con el 740 h rodando, bandas de máximo 2 líneas y terminar con el llamado «Abrí Homecoming y mirá tus horas» y la firma «Tus horas tienen dueño. Traelas a casa.».
 5. Antes de la beta, escribir el documento de contexto (11.1) con frases reales de 5 a 10 personas de la beta.
