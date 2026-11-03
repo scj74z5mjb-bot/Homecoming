@@ -5,7 +5,7 @@ ya existía en la v7.93 para LLEGAR y LEER: el estado en localStorage, sample() 
 pestañas (`#nav [data-tab]`), `hoursFloor()` y `hrs()` (el spec las nombra: «{n} = hoursFloor()… con el formato de las horas (hrs)»), shAlbum() y
 shStk() (las hojas donde viven `.ach-g` y `.stk-meta`), closeSheet(). Los textos nuevos (h_down) van escritos aquí, copiados de la tabla del spec.
 
-Casos (SOLO=rotulos,montos,ritmo,horas elige):
+Casos (SOLO=rotulos,montos,tinta,ritmo,horas elige):
   rotulos  6al.1: en las 4 pestañas, a 440 px, día y noche, ES y EN: cada `.eyebrow`, `.ach-g`, `.stk-meta` y `.tl-n small` visible tiene
            text-transform none, letter-spacing normal, el peso del spec (650; `.tl-n small` 700), y su innerText no está todo en mayúscula si en el
            DOM (textContent) tiene minúsculas. `.ach-g` y `.stk-meta` no viven en una pestaña sino en la hoja del álbum y en la del sticker de cerca:
@@ -14,8 +14,10 @@ Casos (SOLO=rotulos,montos,ritmo,horas elige):
            `.focus-card .eyebrow` margin-bottom 5px; `.cajita .num+.sub` margin-top 7px.
   tinta    6al.2 y 6al.5 «por tinta»: a 440, día, ES, con los datos de ejemplo, el aire entre el rótulo y el monto y entre el monto y lo que sigue, medido en
            una captura (píxeles distintos del fondo; misma lógica que la herramienta de Diseño montos.py/tinta.py, copiada aquí). «Tu plan», «Debés en
-           total», «Lo que te queda», «Lo básico hasta tu día de pago» y «Ahorro de emergencia» (tarjeta de Progreso): arriba y abajo en 16 ± 2,5 (el
-           límite NO cuenta: 13,5 falla; la medida es de a 0,5 px); «Tu próximo pago»: arriba y abajo parejos ± 1. Las cajitas no entran.
+           total», «Lo que te queda», «Lo básico hasta tu día de pago» y «Ahorro de emergencia» (tarjeta de Progreso): arriba y abajo dentro de 2 px de
+           16, el borde adentro (|x − 16| <= 2; 13,5 falla; la medida es de a 0,5 px); «Tu próximo pago»: arriba y abajo parejos dentro de 1 px.
+           Las cajitas no entran. Se mide con la letra del contenedor (Inter): con FONTCONFIG_FILE puesto (la angosta) el caso no mide, lo dice en su JSON
+           («se salta…») y no cuenta como falla (spec 6al.5, 5a833d0d).
   ritmo    6al.3: `#jarHero` margin-bottom 18px; `.doors.pf-doors` margin-top 18px.
   horas    6al.4: `#hoursCard .sub` dice exactamente «{hrs(hoursFloor())} h menos desde que empezaste» (EN «… h down since you started»); el {n} es el del
            tarrito; con otro salario cambia con hoursFloor(); con n = 1 dice «1 h…»; sin pagos, con menos de una hora pagada y sin salario no sale esa
@@ -261,6 +263,9 @@ async def c_tinta(b):
     from PIL import Image
     import io
     R = {}
+    if os.environ.get('FONTCONFIG_FILE'):
+        R['se_salta'] = 'se salta: la tinta se mide con la letra del contenedor, spec 6al.5'
+        return R
     e = await muestra(b)
     ctx, pg, errs = await abrir(b, 440, 956, e, 'light', 'es')
     medidas = {}
@@ -291,9 +296,9 @@ async def c_tinta(b):
         if parejo:
             ok(R, f'tinta_{k}_parejo_1px', a is not None and d is not None and abs(a - d) <= 1, [a, d])
         else:
-            ok(R, f'tinta_{k}_arriba_16_mas_menos_2_5', a is not None and abs(a - 16) < 2.5, a)
+            ok(R, f'tinta_{k}_arriba_16_mas_menos_2', a is not None and abs(a - 16) <= 2, a)
             if d is not None:
-                ok(R, f'tinta_{k}_abajo_16_mas_menos_2_5', abs(d - 16) < 2.5, d)
+                ok(R, f'tinta_{k}_abajo_16_mas_menos_2', abs(d - 16) <= 2, d)
     fin(R, errs, 'tinta')
     await ctx.close()
     return R
