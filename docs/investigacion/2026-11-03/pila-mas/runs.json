@@ -37,5 +37,17 @@
   "p8b_pulperia_frente": "9218878b-bad5-4ba5-84ca-1658268dddd4",
   "p8c_pulperia_esquina": "fbc3ee1c-3b9d-4592-bd60-72250210e000"
  },
- "creditos_0425": "30 (quedan 2337.9)"
+ "creditos_0425": "30 (quedan 2337.9)",
+ "noche": {
+  "c6_plan": "ae1fe0c5-4c3a-4bf2-8983-d90039df7063",
+  "c7_bolsas": "b1c5c591-f6a2-47a7-870a-6d5c3f98136c",
+  "c8_envuelto": "a201625b-a147-4134-a243-5f4f146bf317",
+  "c9_carrito": "25379537-1aed-4d25-9e33-b6b31258743f",
+  "t10_farmacia": "af0867c6-0697-4902-b20c-afef103b4e99",
+  "t12b_sin_tarjeta": "12a1d29a-86f4-47e1-bacb-32b95f611bbe",
+  "p7_ampliacion": "892af218-1fce-470a-93a6-e8ff085945df",
+  "p8b_pulperia_frente": "97e1a80e-2221-49e9-a675-ac07926117b6"
+ },
+ "creditos_noche": "80 (quedan 2257.9); prompt = prompts-noche.json del 2 nov, ref2 = Figma 8:2",
+ "elegido": "p8b_pulperia_frente (Wil, tarjeta 04:40:44Z)"
 }

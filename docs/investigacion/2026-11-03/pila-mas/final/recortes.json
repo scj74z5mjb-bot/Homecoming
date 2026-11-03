@@ -1,0 +1,128 @@
+{
+ "_nota": "11 dibujos nuevos que se suman a los 16 de docs/investigacion/2026-11-01/pila-e-icono/final/. Wilmer 3 nov: «11» (04:43:44Z), pulpería A (04:40:44Z), mesita sin tarjeta (04:24:19Z). Mismo formato que aquel recortes.json.",
+ "categorias_nuevas": {
+  "cuotas": [
+   "c5",
+   "c6",
+   "c7",
+   "c8",
+   "c9"
+  ],
+  "tarjeta": [
+   "t10",
+   "t11",
+   "t12"
+  ],
+  "prestamo": [
+   "p7",
+   "p8",
+   "p9"
+  ]
+ },
+ "nombres": {
+  "c5": "caja abierta",
+  "c6": "plan de pagos",
+  "c7": "bolsas en la silla",
+  "c8": "paquete envuelto",
+  "c9": "caja entrando por la puerta",
+  "t10": "farmacia",
+  "t11": "pizarra de corcho",
+  "t12": "mesita de la entrada (sin tarjeta)",
+  "p7": "segundo piso",
+  "p8": "pulpería",
+  "p9": "techo nuevo"
+ },
+ "tamano_webp": "1200x896",
+ "recorte_object_position": {
+  "dia": {
+   "c5": "50% 66%",
+   "c6": "50% 88%",
+   "c7": "50% 62%",
+   "c8": "50% 72%",
+   "c9": "50% 55%",
+   "t10": "50% 68%",
+   "t11": "50% 50%",
+   "t12": "50% 55%",
+   "p7": "50% 30%",
+   "p8": "50% 72%",
+   "p9": "50% 38%"
+  },
+  "noche": {
+   "c5": "50% 66%",
+   "c6": "50% 88%",
+   "c7": "50% 62%",
+   "c8": "50% 72%",
+   "c9": "50% 55%",
+   "t10": "50% 68%",
+   "t11": "50% 50%",
+   "t12": "50% 55%",
+   "p7": "50% 30%",
+   "p8": "50% 72%",
+   "p9": "50% 38%"
+  }
+ },
+ "pila_completa_propuesta": {
+  "card": [
+   "t3",
+   "t5",
+   "t6",
+   "t7",
+   "t8",
+   "t9b",
+   "t10",
+   "t11",
+   "t12"
+  ],
+  "loan": [
+   "p2",
+   "p3",
+   "p4",
+   "j",
+   "k2",
+   "l2",
+   "p7",
+   "p8",
+   "p9"
+  ],
+  "cuotas": [
+   "cuotas",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6",
+   "c7",
+   "c8",
+   "c9"
+  ]
+ },
+ "png_2400": {
+  "dia": "/mnt/project-files/diseno/pila-mas-3nov/ (t12 = t12b_sin_tarjeta.png, p8 = p8b_pulperia_frente.png)",
+  "noche": "/mnt/project-files/diseno/pila-mas-3nov/noche/"
+ },
+ "bytes_webp": {
+  "dia/c5": 61136,
+  "noche/c5": 43588,
+  "dia/c6": 50004,
+  "noche/c6": 36380,
+  "dia/c7": 63322,
+  "noche/c7": 46092,
+  "dia/c8": 53200,
+  "noche/c8": 50066,
+  "dia/c9": 51314,
+  "noche/c9": 43194,
+  "dia/t10": 67284,
+  "noche/t10": 54208,
+  "dia/t11": 55952,
+  "noche/t11": 41426,
+  "dia/t12": 52042,
+  "noche/t12": 46090,
+  "dia/p7": 97248,
+  "noche/p7": 76356,
+  "dia/p8": 76044,
+  "noche/p8": 62840,
+  "dia/p9": 89168,
+  "noche/p9": 72174
+ },
+ "bytes_total": 1289128
+}
