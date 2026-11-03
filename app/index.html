@@ -2010,7 +2010,9 @@ function renderNav(){/* v7.51 · R10-06 · el lector sabe qué quedó elegido: a
 /* v7.91 · spec 6ai.3 y 6ai.4 · el dibujo de la tarjeta: por tipo de deuda y por mes (mes 0–11 % n); en cuotas, el nombre que dice tele, refri o compu manda */
 const PILA={card:['t3','t5','t6','t7','t8','t9b'],loan:['p2','p3','p4','j','k2','l2'],cuotas:['cuotas','c2','c3','c4']};let pilaArm=null;
 function pilaCuo(name){const w=String(name||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9]+/g)||[];for(const x of w){if(x==='tele'||x==='tv'||x.startsWith('televis'))return 'c2';if(x==='refri'||x.startsWith('refrigerad'))return 'c3';if(x==='compu'||x==='laptop'||x.startsWith('computador'))return 'c4';}return null;}
-function pilaKey(d){const ty=debtType(d),L=PILA[ty]||PILA.loan;return (ty==='cuotas'&&pilaCuo(d.name))||L[today().getMonth()%L.length];}
+function pilaKey(d){const g=x=>PILA[debtType(x)]?debtType(x):'loan',ty=g(d),m=today().getMonth(),D=(S.debts||[]).filter(x=>g(x)===ty);let L=PILA[ty],o=D; /* v7.94 · spec 6am (Wilmer, A, 3 nov) · dos deudas del mismo tipo, dibujos distintos: índice = (mes + puesto) % n */
+  if(ty==='cuotas'){const c=pilaCuo(d.name);if(c)return c;const tk=new Set(D.map(x=>pilaCuo(x.name)).filter(Boolean)),R=L.filter(k=>!tk.has(k));if(R.length)L=R;o=D.filter(x=>!pilaCuo(x.name));}
+  const i=Math.max(0,o.findIndex(x=>x.id===d.id));return L[(m+i)%L.length];}
 function pilaBand(d){const W=WEBP['pila_'+pilaKey(d)];if(!W||!W.cut)return '';const m=isDark()?'night':'day',c=W.cut[m];return `<span class="pila-band" aria-hidden="true"><img src="${W[m]}" alt="" style="--p:${c[0]};--a:${c[1]}"></span>`;}
 /* 6ai.2 · al cerrar la hoja del pago que salió de la tarjeta de Hoy: una copia quieta de la tarjeta, con «Pagado ✓», se va a la derecha girada +5°; la siguiente sube a su lugar */
 function pilaSnap(){const c=document.querySelector('#view .pila>.focus-card');if(!c)return null;const k=c.cloneNode(true);[k,...k.querySelectorAll('[id]')].forEach(x=>x.removeAttribute('id'));k.querySelectorAll('[data-action]').forEach(x=>x.removeAttribute('data-action'));return k;}
