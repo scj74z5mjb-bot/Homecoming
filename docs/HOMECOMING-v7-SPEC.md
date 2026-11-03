@@ -4829,3 +4829,14 @@ Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena e
 - Con 9 por tipo, la regla de 6am (mes + puesto) no repite en la pila hasta la 10.ª deuda de un tipo (la 7.ª en cuotas sin nombre), y de un mes a otro un dibujo vuelve cada 9 meses (6 en cuotas sin nombre).
 - Peso: los 11 nuevos suman unos 1,3 MB en la app; se mide al integrar.
 - Prueba: cada dibujo nuevo sale en la banda en su mes y puesto, de día y de noche, con su recorte; «Lavadora», «Cocina» y otras cuotas sin nombre nunca dan c2, c3 ni c4; las pruebas de la pila (`pila.py`, `am.py`) se ponen al día con las listas nuevas. Falla con la v7.94.
+
+## 6ar, v7.95 (3 nov) · Los pasos para instalar en iPhone, como en las grabaciones de Wilmer (P014)
+- Wilmer grabó los pasos en Chrome (3 nov 03:56:20Z) y en Safari (04:43:39Z), con el iPhone en inglés. En Safari el menú es ≡ dentro de la barra de la dirección (no «···»); en los dos, «Add to Home Screen» sale hasta después de «View More».
+- Eligió «Sí, así» (tarjeta, 07:46:02Z). Textos:
+  | Clave | ES | EN |
+  |---|---|---|
+  | `inst_s1` | 1. Tocá Compartir. Si no lo ves, tocá ≡ o «···» y después Compartir. | 1. Tap Share. If you don't see it, tap ≡ or “···”, then Share. |
+  | `inst_s2` | 2. Si no ves «Agregar a inicio», tocá «Ver más». Después tocá «Agregar a inicio». | 2. If you don't see “Add to Home Screen”, tap “View More”. Then tap “Add to Home Screen”. |
+  - El paso 2 es el de la primera tarjeta (la que se quitó para juntar los dos pasos); la segunda lo acortó por espacio. `inst_s3` no cambia.
+- Los nombres en español («Compartir», «Ver más», «Agregar a inicio») no se vieron en pantalla: las grabaciones son en inglés. No comprobado en iPhone en español.
+- Prueba: la hoja de «Cómo» de la tarjeta de instalar dice los pasos nuevos en ES y EN, a 320 sin desborde; falla con la v7.94.

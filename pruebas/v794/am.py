@@ -9,7 +9,7 @@ dibujo = lista[(mes + puesto) % n]; cuotas que el nombre manda (tele, refri, com
 las cuotas sin nombre que mande y rotan sobre la lista sin los dibujos de las que sí tienen nombre.
 
 Casos (SOLO=ejemplo,tarjetas_ui,meses_tarjeta,meses_otros,mezcla,cuotas elige):
-  ejemplo        6am.2 a: datos de ejemplo en noviembre, «Préstamo Popular» y «Carro» dan dibujos distintos (k2 y l2, tabla a mano); se anota el pago
+  ejemplo        6am.2 a: datos de ejemplo en noviembre, «Préstamo Popular» y «Carro» dan dibujos distintos (p3 y p4 desde 6aq, tabla a mano); se anota el pago
                  de la de arriba con la interfaz y la otra conserva su dibujo (el mismo que en un estado de referencia donde ya estaba arriba); 320 y 440, día y noche.
   tarjetas_ui    6am.2 b con la interfaz: 6 tarjetas pendientes en noviembre, se paga la de arriba una por una; cada una sale con su dibujo, sin repetir,
                  y la que sube conserva el suyo; 7 tarjetas: la 7.ª repite la del puesto 0. 320 y 440, día y noche.
@@ -20,6 +20,10 @@ Casos (SOLO=ejemplo,tarjetas_ui,meses_tarjeta,meses_otros,mezcla,cuotas elige):
   cuotas         6am.2 c: «Tele Samsung», «Cocina», «Lavadora» en cada mes: la tele da c2; las otras dos, dibujos distintos entre sí y distintos de c2.
                  Más: otro orden, nombres que mandan los tres dibujos, y que las cuotas con nombre no gastan puesto.
 Todo caso también exige cero errores de consola.
+
+v7.95 · spec 6aq: puesta al día con las listas nuevas (9 dibujos por tipo, 27 en total) y la regla nueva de las cuotas sin nombre que mande (rotan SIEMPRE
+sobre [cuotas, c5, c6, c7, c8, c9], 6 dibujos, ya no sobre «la lista sin los de las cuotas con nombre»). Las cuentas a mano de los casos cambian de módulo 6 a
+módulo 9 (tarjeta y préstamo) y de 4 a 6 (cuotas sin nombre); la tele, el refri y la compu siguen con c2, c3 y c4 por el nombre. Nada más se afloja.
 
 ok_control_* pasan con la v7.93 y con la v7.94 (el montaje es el correcto: la deuda que se mira está arriba, los datos llegaron enteros, el dibujo se
 reconoce); los demás ok_* son lo nuevo y fallan con la v7.93.
@@ -33,9 +37,11 @@ from _v790 import (abrir, est, esperar, cerrar_recorrido, deuda, ok, resultado, 
                    CHROME, SOLO, FUENTE, LETRA, BASE, KEY_POR_DEFECTO)
 
 # ---------------------------------------------------------------- lo que dice el spec, escrito a mano (6ai.3.2 y 6ai.4)
-LISTA = {'card': ['t3', 't5', 't6', 't7', 't8', 't9b'],
-         'loan': ['p2', 'p3', 'p4', 'j', 'k2', 'l2'],
-         'cuotas': ['cuotas', 'c2', 'c3', 'c4']}
+# v7.95 · spec 6aq: 9 por tipo; las cuotas sin nombre que mande rotan solo entre los dibujos sin aparato (SIN_APARATO)
+LISTA = {'card': ['t3', 't5', 't6', 't7', 't8', 't9b', 't10', 't11', 't12'],
+         'loan': ['p2', 'p3', 'p4', 'j', 'k2', 'l2', 'p7', 'p8', 'p9'],
+         'cuotas': ['cuotas', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9']}
+SIN_APARATO = ['cuotas', 'c5', 'c6', 'c7', 'c8', 'c9']
 RELOJ_NOV = '2026-11-15T10:00:00-06:00'
 
 
@@ -59,17 +65,15 @@ def cuota_por_nombre(nombre):
 
 
 def esperado_id(debts, d, mes0):
-    """6am.1 completo: qué dibujo le toca a la deuda `d` (de la lista `debts`, en el orden de S.debts) en el mes `mes0` (0 a 11)."""
+    """6am.1 con las listas de 6aq: qué dibujo le toca a la deuda `d` (de la lista `debts`, en el orden de S.debts) en el mes `mes0` (0 a 11)."""
     ty = d['type']
     if ty == 'cuotas':
         por_nombre = cuota_por_nombre(d['name'])
         if por_nombre:
             return por_nombre
-        mandados = {cuota_por_nombre(x['name']) for x in debts if x['type'] == 'cuotas'} - {None}
-        L = [k for k in LISTA['cuotas'] if k not in mandados] or LISTA['cuotas']
         sin_nombre = [x for x in debts if x['type'] == 'cuotas' and not cuota_por_nombre(x['name'])]
         puesto = [x['id'] for x in sin_nombre].index(d['id'])
-        return L[(mes0 + puesto) % len(L)]
+        return SIN_APARATO[(mes0 + puesto) % len(SIN_APARATO)]      # v7.95 (6aq): siempre la lista sin aparato
     L = LISTA[ty]
     del_tipo = [x['id'] for x in debts if x['type'] == ty]
     return L[(mes0 + del_tipo.index(d['id'])) % len(L)]
@@ -184,11 +188,11 @@ async def c_ejemplo(b):
     R['info_sample'] = [(d['name'], d['type']) for d in base['debts']]
     tipos = {d['name']: d['type'] for d in base['debts']}
     ok(R, 'control_sample_tiene_popular_y_carro_prestamos', tipos.get('Préstamo Popular') == 'loan' and tipos.get('Carro') == 'loan', tipos)
-    # tabla a mano (6am.1.2 con noviembre = mes 10, n = 6): puesto 0 → (10+0)%6 = 4 = k2; puesto 1 → (10+1)%6 = 5 = l2. En el orden de S.debts: Popular antes que Carro.
+    # tabla a mano (6am.1.2 con noviembre = mes 10, n = 9 desde 6aq): puesto 0 → (10+0)%9 = 1 = p3; puesto 1 → (10+1)%9 = 2 = p4. En el orden de S.debts: Popular antes que Carro.
     orden = [d['name'] for d in base['debts'] if d['type'] == 'loan']
-    a_mano = {nombre: LISTA['loan'][(10 + i) % 6] for i, nombre in enumerate(orden)}
+    a_mano = {nombre: LISTA['loan'][(10 + i) % 9] for i, nombre in enumerate(orden)}
     R['info_a_mano'] = a_mano
-    ok(R, 'control_tabla_a_mano_popular_k2_carro_l2', a_mano == {'Préstamo Popular': 'k2', 'Carro': 'l2'}, a_mano)
+    ok(R, 'control_tabla_a_mano_popular_p3_carro_p4', a_mano == {'Préstamo Popular': 'p3', 'Carro': 'p4'}, a_mano)
     for W, H in ((440, 956), (320, 568)):
         for tema in ('light', 'dark'):
             k = f'{W}_{"noche" if tema == "dark" else "dia"}'
@@ -206,7 +210,7 @@ async def c_ejemplo(b):
             if 'Préstamo Popular' in por_nombre and 'Carro' in por_nombre:
                 p, c = por_nombre['Préstamo Popular'], por_nombre['Carro']
                 ok(R, f'{k}_popular_y_carro_dibujos_distintos', p['id'] and c['id'] and p['id'] != c['id'] and p['h'] != c['h'], [p['id'], c['id']])
-                ok(R, f'{k}_popular_k2_y_carro_l2_tabla_a_mano', (p['id'], c['id']) == ('k2', 'l2'), [p['id'], c['id']])
+                ok(R, f'{k}_popular_p3_y_carro_p4_tabla_a_mano', (p['id'], c['id']) == ('p3', 'p4'), [p['id'], c['id']])
             quiero = [esperado_id(debts, next(d for d in debts if d['name'] == x['nombre']), 10) for x in vistas]
             ok(R, f'{k}_cada_tarjeta_el_dibujo_de_6am_1', [x['id'] for x in vistas] == quiero, [(x['nombre'], x['id'], q) for x, q in zip(vistas, quiero)])
             # la que sube al anotar el pago de la de arriba conserva el dibujo que le toca (el que daba pilaKey antes de pagar)
@@ -225,40 +229,40 @@ async def c_ejemplo(b):
     L = await leer(pg)
     R['info_referencia'] = {k: L.get(k) for k in ('nombre', 'id', 'nd')}
     ok(R, 'control_referencia_arriba_Carro_y_las_3_deudas_siguen', L['nombre'] == 'Carro' and L['nd'] == 3, [L['nombre'], L['nd']])
-    ok(R, 'referencia_Carro_l2_el_mismo_de_despues_de_pagar', L['id'] == 'l2', L['id'])
+    ok(R, 'referencia_Carro_p4_el_mismo_de_despues_de_pagar', L['id'] == 'p4', L['id'])
     R['errores'] += errs
     await ctx.close()
     return R
 
 
-# ================================================================ 6am.2 b · seis tarjetas, con la interfaz
+# ================================================================ 6am.2 b · nueve tarjetas (6aq), con la interfaz
 async def c_tarjetas_ui(b):
     R = {'errores': []}
-    nombres6 = ['Tarjeta Uno', 'Tarjeta Dos', 'Tarjeta Tres', 'Tarjeta Cuatro', 'Tarjeta Cinco', 'Tarjeta Seis']
+    nombres6 = ['Tarjeta Uno', 'Tarjeta Dos', 'Tarjeta Tres', 'Tarjeta Cuatro', 'Tarjeta Cinco', 'Tarjeta Seis', 'Tarjeta Siete', 'Tarjeta Ocho', 'Tarjeta Nueve']
     for W, H in ((440, 956), (320, 568)):
         for tema in ('light', 'dark'):
             k = f'{W}_{"noche" if tema == "dark" else "dia"}'
             ctx, pg, errs = await abrir(b, W, H, est_pend('card', nombres6), tema=tema, reloj=RELOJ_NOV)
-            vistas = await recorrer(pg, tope=7)
+            vistas = await recorrer(pg, tope=10)
             ids = [x['id'] for x in vistas]
-            quiero = [LISTA['card'][(10 + i) % 6] for i in range(6)]
+            quiero = [LISTA['card'][(10 + i) % 9] for i in range(9)]
             R['info_' + k] = resumir(vistas)
-            ok(R, f'control_{k}_pasaron_las_6_en_orden', [x['nombre'] for x in vistas] == nombres6, [x['nombre'] for x in vistas])
+            ok(R, f'control_{k}_pasaron_las_9_en_orden', [x['nombre'] for x in vistas] == nombres6, [x['nombre'] for x in vistas])
             ok(R, f'control_{k}_dibujo_reconocido_y_tema', all(x['id'] and x['tema'] == ('night' if tema == 'dark' else 'day') for x in vistas), resumir(vistas))
-            ok(R, f'{k}_6_dibujos_sin_repetir', len(set(ids)) == 6 and len(set(x['h'] for x in vistas)) == 6, ids)
+            ok(R, f'{k}_9_dibujos_sin_repetir', len(set(ids)) == 9 and len(set(x['h'] for x in vistas)) == 9, ids)
             ok(R, f'{k}_cada_una_el_de_su_puesto_noviembre', ids == quiero, [ids, quiero])
             ok(R, f'{k}_sin_desborde', all(x['sw'] <= x['iw'] + 0.5 for x in vistas), [x['sw'] for x in vistas])
             R['errores'] += errs
             await ctx.close()
-    # la 7.ª repite la del puesto 0
-    nombres7 = nombres6 + ['Tarjeta Siete']
+    # la 10.ª repite la del puesto 0 (6aq: antes la 7.ª)
+    nombres7 = nombres6 + ['Tarjeta Diez']
     ctx, pg, errs = await abrir(b, 440, 956, est_pend('card', nombres7), reloj=RELOJ_NOV)
-    vistas = await recorrer(pg, tope=8)
+    vistas = await recorrer(pg, tope=11)
     ids = [x['id'] for x in vistas]
-    R['info_siete'] = resumir(vistas)
-    ok(R, 'control_siete_pasaron_las_7_en_orden', [x['nombre'] for x in vistas] == nombres7, [x['nombre'] for x in vistas])
-    ok(R, 'siete_la_septima_repite_la_del_puesto_0', len(ids) == 7 and ids[6] == ids[0] and ids[0] is not None and len(set(ids[:6])) == 6, ids)
-    ok(R, 'siete_la_septima_con_la_misma_imagen_que_la_primera', len(vistas) == 7 and vistas[6]['h'] == vistas[0]['h'] and vistas[0]['h'] is not None, [x['h'] for x in vistas])
+    R['info_diez'] = resumir(vistas)
+    ok(R, 'control_diez_pasaron_las_10_en_orden', [x['nombre'] for x in vistas] == nombres7, [x['nombre'] for x in vistas])
+    ok(R, 'diez_la_decima_repite_la_del_puesto_0', len(ids) == 10 and ids[9] == ids[0] and ids[0] is not None and len(set(ids[:9])) == 9, ids)
+    ok(R, 'diez_la_decima_con_la_misma_imagen_que_la_primera', len(vistas) == 10 and vistas[9]['h'] == vistas[0]['h'] and vistas[0]['h'] is not None, [x['h'] for x in vistas])
     R['errores'] += errs
     await ctx.close()
     return R
@@ -277,7 +281,8 @@ async def meses_de(b, tipo, nombres, W, H, tema, R, etiqueta, n_lista):
                L['hay'] and L['nombre'] == nombres[k] and L['nd'] == len(nombres), [L.get('nombre'), L.get('nd')])
             ids.append((L.get('id'), L.get('h'), L.get('tema')))
         tabla[mes] = [x[0] for x in ids]
-        quiero = [LISTA[tipo][(mes - 1 + k) % len(LISTA[tipo])] for k in range(len(nombres))]
+        L9 = SIN_APARATO if tipo == 'cuotas' else LISTA[tipo]      # v7.95 (6aq): las cuotas sin nombre rotan sobre los 6 sin aparato
+        quiero = [L9[(mes - 1 + k) % len(L9)] for k in range(len(nombres))]
         primeros = ids[:n_lista]
         ok(R, f'{etiqueta}_mes{mes:02d}_cada_puesto_su_dibujo', [x[0] for x in ids] == quiero, [[x[0] for x in ids], quiero])
         ok(R, f'{etiqueta}_mes{mes:02d}_{n_lista}_distintos_sin_repetir',
@@ -293,18 +298,18 @@ async def meses_de(b, tipo, nombres, W, H, tema, R, etiqueta, n_lista):
 
 async def c_meses_tarjeta(b):
     R = {'errores': []}
-    n7 = [f'Tarjeta {i + 1}' for i in range(7)]
-    await meses_de(b, 'card', n7, 440, 956, 'light', R, 'card_440_dia', 6)
-    await meses_de(b, 'card', n7, 320, 568, 'dark', R, 'card_320_noche', 6)
+    n7 = [f'Tarjeta {i + 1}' for i in range(10)]      # v7.95 (6aq): 9 dibujos, la 10.ª repite
+    await meses_de(b, 'card', n7, 440, 956, 'light', R, 'card_440_dia', 9)
+    await meses_de(b, 'card', n7, 320, 568, 'dark', R, 'card_320_noche', 9)
     return R
 
 
 async def c_meses_otros(b):
     R = {'errores': []}
-    await meses_de(b, 'loan', [f'Préstamo {i + 1}' for i in range(7)], 440, 956, 'light', R, 'loan_440_dia', 6)
-    # cuatro cuotas sin nombre que mande: rotan sobre la lista entera de 4; la 5.ª repite la del puesto 0
-    await meses_de(b, 'cuotas', ['Cocina', 'Lavadora', 'Sillas', 'Cama', 'Mesa'], 440, 956, 'light', R, 'cuotas_440_dia', 4)
-    await meses_de(b, 'loan', [f'Préstamo {i + 1}' for i in range(7)], 320, 568, 'dark', R, 'loan_320_noche', 6)
+    await meses_de(b, 'loan', [f'Préstamo {i + 1}' for i in range(10)], 440, 956, 'light', R, 'loan_440_dia', 9)
+    # v7.95 (6aq): seis cuotas sin nombre que mande: rotan sobre los 6 sin aparato; la 7.ª repite la del puesto 0
+    await meses_de(b, 'cuotas', ['Cocina', 'Lavadora', 'Sillas', 'Cama', 'Mesa', 'Sala', 'Mueble'], 440, 956, 'light', R, 'cuotas_440_dia', 6)
+    await meses_de(b, 'loan', [f'Préstamo {i + 1}' for i in range(10)], 320, 568, 'dark', R, 'loan_320_noche', 9)
     return R
 
 
@@ -338,7 +343,7 @@ async def c_cuotas(b):
     R = {'errores': []}
     ctx, pg, errs = await abrir(b, 440, 956, est(), reloj=reloj_mes(1))
     nombres = ['Tele Samsung', 'Cocina', 'Lavadora']
-    sin_c2 = ['cuotas', 'c3', 'c4']
+    sin_c2 = SIN_APARATO      # v7.95 (6aq): las cuotas sin nombre rotan sobre [cuotas, c5…c9], con o sin tele, refri y compu en la lista
     for mes in range(1, 13):
         mes0 = mes - 1
         sale = []
@@ -351,9 +356,10 @@ async def c_cuotas(b):
         ok(R, f'mes{mes:02d}_tele_samsung_da_c2', tele[0] == 'c2', tele[0])
         ok(R, f'mes{mes:02d}_cocina_y_lavadora_distintas_entre_si', coc[0] is not None and lav[0] is not None and coc[0] != lav[0] and coc[1] != lav[1], [coc[0], lav[0]])
         ok(R, f'mes{mes:02d}_ninguna_de_las_dos_es_c2', coc[0] != 'c2' and lav[0] != 'c2' and coc[1] != tele[1] and lav[1] != tele[1], [coc[0], lav[0]])
-        # la tabla a mano: la lista sin c2 es [cuotas, c3, c4]; Cocina puesto 0, Lavadora puesto 1
-        ok(R, f'mes{mes:02d}_cocina_y_lavadora_con_la_lista_sin_c2', (coc[0], lav[0]) == (sin_c2[mes0 % 3], sin_c2[(mes0 + 1) % 3]),
-           [coc[0], lav[0], sin_c2[mes0 % 3], sin_c2[(mes0 + 1) % 3]])
+        ok(R, f'mes{mes:02d}_ninguna_de_las_dos_es_c2_c3_ni_c4', coc[0] not in ('c2', 'c3', 'c4') and lav[0] not in ('c2', 'c3', 'c4'), [coc[0], lav[0]])      # v7.95 (6aq)
+        # la tabla a mano (6aq): la lista sin aparato es [cuotas, c5, c6, c7, c8, c9]; Cocina puesto 0, Lavadora puesto 1
+        ok(R, f'mes{mes:02d}_cocina_y_lavadora_con_la_lista_sin_c2', (coc[0], lav[0]) == (sin_c2[mes0 % 6], sin_c2[(mes0 + 1) % 6]),
+           [coc[0], lav[0], sin_c2[mes0 % 6], sin_c2[(mes0 + 1) % 6]])
     # otro orden: la tele no gasta puesto (Cocina y Lavadora siguen siendo el 0 y el 1 de las cuotas sin nombre)
     for mes in (1, 6, 11):
         mes0 = mes - 1
@@ -362,19 +368,19 @@ async def c_cuotas(b):
         for k in range(3):
             await poner(pg, est_lista('cuotas', otro, k), reloj_mes(mes))
             L = await leer(pg); sale[otro[k]] = L.get('id')
-        ok(R, f'orden2_mes{mes:02d}', sale == {'Cocina': sin_c2[mes0 % 3], 'Tele Samsung': 'c2', 'Lavadora': sin_c2[(mes0 + 1) % 3]}, sale)
-    # con los tres nombres que mandan (tele, refri, compu) a las demás les queda solo «cuotas»: se repite y se acepta (6am.1.4)
+        ok(R, f'orden2_mes{mes:02d}', sale == {'Cocina': sin_c2[mes0 % 6], 'Tele Samsung': 'c2', 'Lavadora': sin_c2[(mes0 + 1) % 6]}, sale)
+    # con los tres nombres que mandan (tele, refri, compu) a las demás les quedan los 6 sin aparato (6aq; antes solo «cuotas» y se repetía): Cocina puesto 0, Lavadora puesto 1
     for mes in (1, 5):
         tres = ['Tele', 'Refri', 'Compu', 'Cocina', 'Lavadora']
         sale = {}
         for k in range(5):
             await poner(pg, est_lista('cuotas', tres, k), reloj_mes(mes))
             L = await leer(pg); sale[tres[k]] = L.get('id')
-        ok(R, f'tres_nombres_mes{mes:02d}', sale == {'Tele': 'c2', 'Refri': 'c3', 'Compu': 'c4', 'Cocina': 'cuotas', 'Lavadora': 'cuotas'}, sale)
-    # una cuota con nombre que manda (refri) antes de «Cocina»: no gasta puesto; la lista de las demás es [cuotas, c2, c4]; en febrero (mes 1) Cocina puesto 0 → c2
+        ok(R, f'tres_nombres_mes{mes:02d}', sale == {'Tele': 'c2', 'Refri': 'c3', 'Compu': 'c4', 'Cocina': SIN_APARATO[(mes - 1) % 6], 'Lavadora': SIN_APARATO[mes % 6]}, sale)
+    # una cuota con nombre que manda (refri) antes de «Cocina»: no gasta puesto; la lista de las demás es la sin aparato (6aq); en febrero (mes 1) Cocina puesto 0 → c5
     await poner(pg, est_lista('cuotas', ['Refrigeradora', 'Cocina'], 1), reloj_mes(2))
     L = await leer(pg)
-    ok(R, 'refri_antes_de_cocina_cocina_es_puesto_0', L['nombre'] == 'Cocina' and L['id'] == ['cuotas', 'c2', 'c4'][1 % 3], [L['nombre'], L['id']])
+    ok(R, 'refri_antes_de_cocina_cocina_es_puesto_0', L['nombre'] == 'Cocina' and L['id'] == SIN_APARATO[1 % 6], [L['nombre'], L['id']])
     R['errores'] += errs
     await ctx.close()
     return R
