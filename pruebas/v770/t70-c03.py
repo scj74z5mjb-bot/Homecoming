@@ -123,7 +123,8 @@ async def caso(nueva):
     q = await pg.evaluate("""()=>{const n=s=>{s=s.replace(/[^0-9−-]/g,'').replace('−','-');return +s;};return [...document.querySelectorAll('#sheetBody .pf-qbox')].map(b=>[...b.querySelectorAll('.runway strong')].map(x=>n(x.textContent)));}""")
     cj = await pg.evaluate("""()=>[...document.querySelectorAll('#view #pfQuin .cajita .num')].map(x=>+x.textContent.replace(/[^0-9−-]/g,'').replace('−','-'))""")
     R['info_quin'] = {'hoja': q, 'cajitas': cj}
-    R['ok_quin'] = (len(q) == 2 and all(sum(r[:-1]) == r[-1] for r in q) and [q[0][-1], q[1][-1]] == cj and len(q[0]) == 4 and len(q[1]) == 3
+    # v7.95 · spec 6an: afuera queda una sola cajita, la de la quincena de hoy (el 10, la primera); las dos siguen en la hoja
+    R['ok_quin'] = (len(q) == 2 and all(sum(r[:-1]) == r[-1] for r in q) and cj == [q[0][-1]] and len(q[0]) == 4 and len(q[1]) == 3
                     and q[0][2] == -35000)      # B9: hoy 10, lo gastado desde el 1 = «Otros» ₡35,000 (los grupos, 0): «Lo gastado −₡35,000»
     # apagar deja los gastos
     await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(300)
