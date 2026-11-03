@@ -4756,3 +4756,21 @@ Wilmer aprobó en el hilo de Diseño (2 nov 21:47Z y 3 nov 01:47:36Z), con la p�
 - 6al.2: aire arriba y abajo del monto (por tinta) dentro de 2 px de 16 en las tarjetas medidas por Diseño (`montos.py`). Falla con la v7.93.
 - 6al.3: los dos huecos miden 18 px. Falla con la v7.93.
 - 6al.4: con los datos de ejemplo, la línea dice el mismo {n} que el tarrito; sin pagos y sin salario no sale (o sale lo que Wilmer elija); en EN también; a 320 no desborda. Falla con la v7.93.
+
+## 6am, v7.94 (3 nov, borrador) · Pila: dos deudas del mismo tipo llevan dibujos distintos (reemplaza 6ai.4.2)
+
+Wilmer probó la pila y vio el mismo dibujo dos veces seguidas (3 nov 03:45:17Z). La causa era 6ai.4.2: con los datos de ejemplo, «Préstamo Popular» y «Carro» son préstamos y en noviembre los dos daban k2. Eligió A, «Distintos», en la tarjeta del hilo de App (3 nov 03:49:57Z: «A y quiero que generes más imágenes entonces, por que la verdad no quiero imágenes repetidas»). Los dibujos nuevos los hace Diseño (regla 8); esta regla funciona con los que haya en cada lista.
+
+### 6am.1 · La regla
+1. Cada deuda tiene un **puesto** dentro de su tipo: 0, 1, 2… en el orden de `S.debts` (el orden en que se anotaron), contando todas las deudas de ese tipo, con o sin saldo. El puesto no depende de qué está pagado este mes: al anotar un pago, la tarjeta que sube conserva su dibujo.
+2. El dibujo es el de índice (mes + puesto) % n, con el mes de `today()` de 0 a 11 y n la cantidad de dibujos de la lista del tipo. Con una sola deuda del tipo, sale lo mismo que en 6ai.4.1.
+3. **Cuotas.** Las que el nombre manda (tele, refri, compu; 6ai.4.3) siguen con ese dibujo. Las demás cuotas sacan su puesto contando solo las cuotas sin nombre que mande, y rotan sobre la lista de cuotas sin los dibujos que ya tienen las cuotas con nombre que mande (si así la lista queda vacía, usan la lista entera).
+4. Se repite solo si hay más deudas de un tipo que dibujos en su lista (hoy 6 de tarjeta, 6 de préstamo, 4 de cuotas), o con dos cuotas que el nombre manda al mismo dibujo (dos «tele»). Eso se acepta hasta que Diseño entregue más dibujos.
+5. Todo lo demás de 6ai queda igual: rotación cada mes, recorte por tema, la banda.
+- **Reemplaza** 6ai.4.2 («Dos deudas del mismo tipo llevan el mismo dibujo del mes»).
+
+### 6am.2 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
+- Con los datos de ejemplo en noviembre, «Préstamo Popular» y «Carro» dan dibujos distintos; anotar el pago de la de arriba deja la otra con su mismo dibujo de antes.
+- 6 tarjetas: los 6 dibujos, sin repetir, en cada mes del año; la 7.ª repite la del puesto 0.
+- Cuotas: «Tele Samsung», «Cocina» y «Lavadora»: la tele da c2 y las otras dos dan dibujos distintos entre sí y distintos de c2.
+- Falla con la v7.93. La prueba vieja de la pila que pedía el mismo dibujo para dos deudas del mismo tipo se cambia a esta regla.
