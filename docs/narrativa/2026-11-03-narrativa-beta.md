@@ -219,3 +219,19 @@ Spec §9 (sin rachas que se rompen ni escasez falsa); Tu plata con aguinaldo y g
 ### Lo que Fable no pudo revisar
 
 Qué es la tarjeta A/B/C de la quincena y si sigue abierta; precio de ChatGPT Go en CR y cifras de redes (no lo intentó); si el marchamo 2027 salió al cobro el 2 de noviembre; cómo suena cada frase a un tico de a pie.
+
+---
+
+## 10. Correcciones al armar las maquetas (3 nov ~06:00Z)
+
+Al sacar capturas reales de la v7.93 (`beta-prueba`, 747701c8) y con la revisión independiente de las maquetas, salieron errores en este documento:
+
+1. **La bienvenida hace 4 preguntas, no 3** (más el nombre, que es opcional): cuánto debés, cuánto pagás al mes, cuánto te llega y cómo es tu semana. Todo post de C dice «cuatro».
+2. **El evento del calendario se llama «Día de pago»** y su texto es «Abrí Homecoming y seguí la lista de Tu plata…». La frase «Hoy te pagan. Abrí Homecoming y seguí la lista.» salió del spec (línea 523), pero no está en el código. También se la pasé a Fable como si fuera un hecho.
+3. **El aviso real de «Ya pagué» es «Pago anotado. N horas a casa.»**, no «Pago registrado». La sección 9 cita lo que Fable creyó.
+4. **La bienvenida arranca con una tasa de 20 %**, no con el tope del BCCR. El tope solo se usa con «No la sé» en el formulario de una deuda. El post de C que lo mezclaba ya no se usa.
+5. **La frase de privacidad es «Tus datos financieros se quedan con vos».** La palabra «financieros» importa: con el calendario sincronizado, el nombre de cada deuda y su día van al servidor.
+6. **La quincena:** la v7.93 ya pregunta «¿Cada cuánto te pagan?». La premisa de la sección 4A («la app trabaja por mes») hay que confirmarla con App antes de publicar nada de A.
+7. **«A ciegas» fue a medias:** a Fable le pasé hechos de la app, «horas a casa» entre ellos. Por eso su narrativa D se llama igual que B.
+
+Maquetas: https://claude.ai/artifact/B2KVhdRmTB5x37scfYKdCh
