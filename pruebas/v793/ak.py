@@ -1,4 +1,4 @@
-"""v793/ak.py · prueba independiente de la v7.93 (spec «## 6ak, v7.93», 6ak.2 y 6ak.3; 6ak.1 todavía no está construido y no se prueba).
+"""v793/ak.py · prueba independiente de la v7.93 (spec «## 6ak, v7.93», 6ak.2 y 6ak.3; 6ak.1 lo prueba v793/pagodemas.py).
 
 Regla 12: la escribió un agente que NO construyó la v7.93, desde el texto de 6ak.2, 6ak.3 y 6ak.4. Los textos nuevos (k36_1, k36_n, k36_see1,
 k36_seen, focus_body) van escritos aquí, copiados de la tabla del spec: no se leen de la app. De la app se usa solo lo que ya existía en la v7.92
@@ -18,9 +18,10 @@ Casos (SOLO=varias,una,entendido,excluidas,donde_no,escape,tarjetas,medidas,toca
   excluidas   deuda agregada este mes (sin pagos, o con un pago solo de noviembre), deuda con octubre anotado (también el 31 oct), saldo de ₡0.99:
               no salen; saldo de ₡1, octubre solo con un pago «extra», o un pago el 1 nov sin octubre: sí salen. Todo anotado: no sale.
   donde_no    no sale con S.demo, con «Ver con datos de ejemplo» de la bienvenida, en la bienvenida, en Armá tu plan (y al recargar ahí),
-              ni a la vista en el recorrido de Hoy; al salir de ellos, sí.
+              ni en la página con el recorrido de Hoy abierto (vuelve al terminarlo con «Listo» o «Saltar»); al salir de ellos, sí.
   escape      nombres con HTML (<b id=…>, <svg onload=…>) en k36_1 y en k36_n: se ven como texto, ningún elemento nuevo, nada se ejecuta.
-  tarjetas    con el aviso no salen la de copia (bkAt viejo) ni la de instalar (iPhone): sin el aviso, sí (control); no espera los 7 días (nudgeGate).
+  tarjetas    con el aviso no salen la de copia (bkAt viejo) ni la de instalar (iPhone): sin el aviso, sí (control); no espera los 7 días (nudgeGate);
+              al cerrarlo el 1 nov, ellas sí: no el 1, 2 ni 7 nov, sí el 8 nov.
   medidas     320×568 y 440×956, día y noche, ES y EN, una y varias: sin desborde, el aviso y sus botones dentro de la pantalla y sin cortar.
   toca_pagar  6ak.3: «Toca pagar el 5 de noviembre.» el 2 nov, «Toca pagar el 5 de octubre.» el 21 oct, EN «Due on November 5th.» (y el 15, el 22
               con «22nd» y el 31 que en noviembre es el 30); Deudas sigue sin el mes.
@@ -441,29 +442,40 @@ async def c_donde_no(b):
     ok(R, 'donde_no_arma_tu_plan_al_recargar_no_se_ve', pos and not w2['texto'], w2)
     R['errores_donde_no_arma'] = errs
     await ctx.close()
-    # el recorrido de Hoy («¿Cómo funciona esta pantalla?»): en ningún paso el aviso queda a la vista (±4 px); al terminar, vuelve a verse
-    for W, H in ((390, 844), (320, 568)):
+    # el recorrido de Hoy («¿Cómo funciona esta pantalla?»): mientras está abierto, el aviso no está en la página (spec 6ak.2, 7f63ade9:
+    # «con el recorrido abierto … ni»); al terminarlo con «Listo» (el último «Siguiente») o con «Saltar», vuelve a estar, sin cambiar de pestaña
+    for W, H, fin_con in ((390, 844, 'listo'), (320, 568, 'listo'), (390, 844, 'saltar')):
         ctx, pg, errs = await abrir(b, W, H, base, 'light', 'es', R1N)
+        antes = await aviso(pg)
         await pg.click('#view [data-action=tour]'); await esperar(pg, 1200)
-        pasos = []
+        pasos, ultimo = [], None
         for _ in range(10):
             v = await pg.evaluate(r"""()=>{const t=document.getElementById('tour');const abierto=!!t&&getComputedStyle(t).display!=='none';
-              const c=[...document.querySelectorAll('#view .card.nudge')].find(x=>/^(No anotaste lo de)/.test(x.textContent.trim()));
-              if(!c)return {abierto,hay:false};const r=c.getBoundingClientRect();
-              return {abierto,hay:true,top:r.top,bottom:r.bottom,aLaVista:r.height>0&&r.bottom>4&&r.top<innerHeight-4,paso:(document.getElementById('tourT')||{}).innerText}}""")
+              const enPagina=[...document.querySelectorAll('.card.nudge,#view *')].some(x=>/^(No anotaste lo de)/.test((x.textContent||'').trim()));
+              const nx=document.getElementById('tourNext');
+              return {abierto,enPagina,paso:(document.getElementById('tourT')||{}).innerText,boton:nx?nx.innerText.trim():null}}""")
             if not v['abierto']:
                 break
             pasos.append(v)
+            if fin_con == 'saltar' and len(pasos) == 2:
+                await pg.click('#tourSkip'); await esperar(pg, 1100); ultimo = 'Saltar'
+                break
             nx = pg.locator('#tourNext')
             if not (await nx.count() and await nx.is_visible()):
                 break
+            ultimo = v['boton']
             await nx.click(); await esperar(pg, 1100)
-        ok(R, f'control_donde_no_recorrido_{W}_abre', len(pasos) >= 2, pasos)
-        ok(R, f'donde_no_recorrido_{W}_no_se_ve_en_ningun_paso', pos and not any(p.get('aLaVista') for p in pasos), pasos)
+        cerrado = await pg.evaluate("()=>{const t=document.getElementById('tour');return !t||getComputedStyle(t).display==='none'}")
+        pref = f'{W}_{fin_con}'
+        R[f'info_donde_no_recorrido_{pref}_ultimo_boton'] = ultimo
+        ok(R, f'control_donde_no_recorrido_{pref}_abre_y_termina', len(pasos) >= 2 and cerrado, [pasos, cerrado])
+        ok(R, f'donde_no_recorrido_{pref}_no_esta_en_la_pagina', ve(antes) and not any(p['enPagina'] for p in pasos), pasos)
         await esperar(pg, 400)
         fin = await aviso(pg)
-        ok(R, f'donde_no_recorrido_{W}_al_terminar_se_ve', ve(fin) and fin['texto'] == esp and fin['top'] >= 0 and fin['bottom'] <= H, fin)
-        R[f'errores_donde_no_recorrido_{W}'] = errs
+        ok(R, f'donde_no_recorrido_{pref}_al_terminar_vuelve', ve(fin) and fin['texto'] == esp and fin['top'] >= 0 and fin['bottom'] <= H
+           and fin['tab'] == 'today', fin)
+        ok(R, f'donde_no_recorrido_{pref}_al_terminar_no_lo_cierra', ve(fin) and fin['k36'] is None and (await ls_k36(pg)) is None, fin.get('k36'))
+        R[f'errores_donde_no_recorrido_{pref}'] = errs
         await ctx.close()
     # S.demo (los datos de ejemplo de Ajustes): no sale
     e = copy.deepcopy(base); e['demo'] = 'base'
@@ -543,11 +555,17 @@ async def c_tarjetas(b):
         a = await aviso(pg)
         ok(R, f'tarjetas_{k}_sale_el_aviso', ve(a) and a['texto'] == esp, a.get('texto'))
         ok(R, f'tarjetas_{k}_mientras_sale_la_otra_no', ve(a) and not a['otras'], a.get('otras'))
+        # al cerrarlo el 1 nov, la otra espera 7 días desde ese día (nudgeGate, spec 6ak.2, 7f63ade9): no el 1 (al tocar y al recargar), 2 ni
+        # 7 nov; sí el 8 nov. Con la v7.92 (sin aviso) sale todos esos días; con 3e0130d1 sale el 1 nov apenas se toca «Entendido».
         if ve(a):
             await tocar(pg, TXT['es']['ok'])
-            R[f'info_tarjetas_{k}_despues_de_entendido'] = (await aviso(pg))['otras']
-            await con_reloj(pg, R1N)
-            R[f'info_tarjetas_{k}_despues_de_entendido_y_recargar'] = (await aviso(pg))['otras']
+        dias = {'1nov_al_tocar': (await aviso(pg))['otras']}
+        for etq, r in (('1nov_recargar', R1N), ('2nov', R2N), ('7nov', reloj('2026-11-07')), ('8nov', reloj('2026-11-08'))):
+            await con_reloj(pg, r); dias[etq] = (await aviso(pg))['otras']
+        R[f'info_tarjetas_{k}_despues_de_entendido'] = dias
+        for etq in ('1nov_al_tocar', '1nov_recargar', '2nov', '7nov'):
+            ok(R, f'tarjetas_{k}_cerrado_el_1nov_no_sale_el_{etq}', ve(a) and not tiene(dias[etq], k), dias[etq])
+        ok(R, f'tarjetas_{k}_cerrado_el_1nov_sale_el_8nov', ve(a) and tiene(dias['8nov'], k), dias['8nov'])
         R[f'errores_tarjetas_{k}'] = errs
         await ctx.close()
     # no espera los 7 días entre tarjetas: la de instalar se cerró ayer y la de copia también

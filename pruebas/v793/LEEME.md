@@ -1,7 +1,8 @@
 # pruebas/v793 · el aviso del día 1 y el mes en «Toca pagar» (spec 6ak.2 y 6ak.3, v7.93)
 
 `ak.py` es la prueba independiente de 6ak.4 para 6ak.2 y 6ak.3. La escribió un agente que no construyó la v7.93, desde el texto de 6ak.2, 6ak.3 y
-6ak.4. 6ak.1 (lo pagado de más sale de «Lo que te queda») todavía no está construido y no se prueba aquí. Los textos nuevos (k36_1, k36_n,
+6ak.4 (al día con el spec de 7f63ade9: el recorrido y los 7 días de las otras tarjetas). 6ak.1 (lo pagado de más sale de «Lo que te queda»)
+no se prueba aquí: lo prueba `pagodemas.py` (abajo). Los textos nuevos (k36_1, k36_n,
 k36_see1, k36_seen, focus_body) están escritos en la prueba, copiados de la tabla del spec; no se leen de la app. De la app se usa lo que ya
 existía en la v7.92 para llegar y leer: el estado en localStorage, `sample()` (los datos de ejemplo cargados como datos propios, `S.demo` en
 false), las pestañas, `tab`, `S`, «Ya pagué» (`button[data-action=pay]`) para ubicar la tarjeta del pago, `.card.nudge`, las filas de Deudas
@@ -31,34 +32,34 @@ piden junto con el «sí sale» del mismo montaje sin la condición: si no, pasa
 | `una` | Solo la Tarjeta BAC sin octubre: k36_1 exacto, botones «Ver la deuda» y «Entendido»; «Ver la deuda» abre la misma hoja (título y texto) que su fila en Deudas, guarda k36 y al cerrar la hoja el aviso no está; al recargar tampoco. ES y EN. |
 | `entendido` | «Entendido» lo cierra y guarda k36 = 1 nov (en `S` y en localStorage); no vuelve al recargar ni el 2, 15 o 30 nov. El 1 dic, con noviembre sin anotar, vuelve con «noviembre» / «November» y las tres. El 1 dic con noviembre anotado en las tres: no sale. ES y EN. |
 | `excluidas` | Sobre las tres sin octubre: una deuda nueva sin pagos, o con un pago solo el 1 nov, no sale; el préstamo con octubre anotado no sale; la tarjeta con un pago el 31 oct no sale; la tarjeta con pagos el 30 set y el 1 nov, sin octubre, sí; el carro con saldo ₡0.99 no sale, con ₡1 sí; la tarjeta con octubre solo en un pago «extra» sí sale (6ak.2 b: «sin extra»). Con octubre anotado en las tres (también con una deuda nueva): no sale. |
-| `donde_no` | Mismo montaje que sale en Hoy: no sale con `S.demo`, ni en la bienvenida (`onboarded` false), ni después de «Ver con datos de ejemplo» de la bienvenida; no se ve en Armá tu plan (Deudas › «Revisar mi plan paso a paso») ni al recargar ahí; con el recorrido de Hoy abierto por «¿Cómo funciona esta pantalla?» no queda a la vista en ningún paso (±4 px), a 390 y 320, y al terminar el recorrido se ve. |
+| `donde_no` | Mismo montaje que sale en Hoy: no sale con `S.demo`, ni en la bienvenida (`onboarded` false), ni después de «Ver con datos de ejemplo» de la bienvenida; no se ve en Armá tu plan (Deudas › «Revisar mi plan paso a paso») ni al recargar ahí; con el recorrido de Hoy abierto por «¿Cómo funciona esta pantalla?» el aviso no está en la página en ningún paso (a 390 y 320 terminándolo con «Listo», a 390 con «Saltar» en el segundo paso), y al terminarlo vuelve a estar en Hoy, a la vista, sin cambiar de pestaña y sin quedar cerrado (k36 sigue vacío). |
 | `escape` | Nombres con HTML (`<b id=k36inj>`, `<i id=k36i>`, `<svg onload=__k36=1 id=k36svg>`) en k36_1 y en k36_n: el texto del aviso los muestra tal cual, en el aviso no hay ningún elemento con esos id y `window.__k36` no existe. Los nombres miden 40 caracteres o menos: la app ya los cortaba a 40 al cargar (v7.92). |
-| `tarjetas` | La de copia (`bkAt` 1 set, sin agente de iPhone) y la de instalar (agente de iPhone/Safari, `bkAt` 25 oct): con octubre anotado salen (control); con octubre sin anotar sale el aviso y ellas no. Con `S.nudge` de ayer (inst y bk el 31 oct) el aviso sale igual: no espera los 7 días. Lo que pasa con esas tarjetas después de «Entendido» va en `info_` (el spec no lo dice). |
+| `tarjetas` | La de copia (`bkAt` 1 set, sin agente de iPhone) y la de instalar (agente de iPhone/Safari, `bkAt` 25 oct): con octubre anotado salen (control); con octubre sin anotar sale el aviso y ellas no. Con `S.nudge` de ayer (inst y bk el 31 oct) el aviso sale igual: no espera los 7 días. Cerrado con «Entendido» el 1 nov, la de copia y la de instalar esperan 7 días desde ese día: no salen el 1 nov (al tocar y al recargar), el 2 ni el 7 nov; sí el 8 nov. |
 | `medidas` | 320×568 y 440×956, día y noche, ES y EN, una y varias (16 montajes): sin desborde horizontal, el texto exacto, el aviso dentro de la pantalla y sin texto cortado, los dos botones dentro de la pantalla (también de alto) y sin cortar, color del texto distinto del fondo. |
 | `toca_pagar` | 6ak.3, la línea de la tarjeta del pago de Hoy: el 2 nov «Toca pagar el 5 de noviembre.» / «Due on November 5th.»; el 21 oct (octubre sin anotar) «Toca pagar el 5 de octubre.» / «Due on October 5th.»; con la tarjeta anotada en noviembre, «… el 15 de noviembre.» / «November 15th»; una deuda el 22, «November 22nd»; una deuda el 31, en noviembre «el 30 de noviembre» / «November 30th» (`dueThisMonth`). Control: las filas de Deudas siguen sin el mes («Solo cambia la tarjeta de Hoy»). |
 
-## Medido el 2 nov
+## Medido el 3 nov (con el spec de 7f63ade9)
 
-Las dos letras: la del contenedor (Inter) y `FONTCONFIG_FILE=$PWD/letra-angosta.conf` (Liberation Sans).
+Las dos letras: la del contenedor (Inter) y `FONTCONFIG_FILE=$PWD/letra-angosta.conf` (Liberation Sans); dan lo mismo en todas las corridas.
+Se cuentan las nuevas (`ok_*` sin `control_`) que fallan, de las que hay. Los controles pasan en todas las corridas y no hay errores de consola.
+La punta de la rama es 14309aec. 3e0130d1 y dea7a589 se corrieron solo con `donde_no` y `tarjetas`, que son los casos que cambiaron después.
 
-Las nuevas (`ok_*` sin `control_`) que fallan, de las que hay; los controles pasan en las cuatro corridas y no hay errores de consola.
-Con las dos letras sale lo mismo.
-
-| Caso | v7.92 (02062f67) | v7.93 (3e0130d1) | controles |
-|---|---|---|---|
-| `varias` | FALLAN 22 de 22 (no hay aviso) | pasa | 4 |
-| `una` | FALLAN 16 de 16 | pasa | 2 |
-| `entendido` | FALLAN 20 de 20 | pasa | 2 |
-| `excluidas` | FALLAN 11 de 11 | pasa | 10 |
-| `donde_no` | FALLAN 10 de 10 (los «no sale» se piden con el «sí sale») | pasa | 6 |
-| `escape` | FALLAN 6 de 6 | pasa | 0 |
-| `tarjetas` | FALLAN 5 de 5 (la de copia y la de instalar salen, sin aviso) | pasa | 3 |
-| `medidas` | FALLAN 64 de 64 | pasa | 32 |
-| `toca_pagar` | FALLAN 10 de 10 («Toca pagar el 5.», «Due on the 5th.») | pasa | 12 |
+| Caso | v7.92 (02062f67) | 3e0130d1 | dea7a589 | 14309aec | controles |
+|---|---|---|---|---|---|
+| `varias` | FALLAN 22 de 22 (no hay aviso) | pasa (2 nov) | — | pasa | 4 |
+| `una` | FALLAN 16 de 16 | pasa (2 nov) | — | pasa | 2 |
+| `entendido` | FALLAN 20 de 20 | pasa (2 nov) | — | pasa | 2 |
+| `excluidas` | FALLAN 11 de 11 | pasa (2 nov) | — | pasa | 10 |
+| `donde_no` | FALLAN 15 de 15 (los «no sale» se piden con el «sí sale») | FALLAN 3 (el aviso sigue en la página durante el recorrido) | FALLAN 6 (al terminar el recorrido no vuelve) | pasa | 7 |
+| `escape` | FALLAN 6 de 6 | pasa (2 nov) | — | pasa | 0 |
+| `tarjetas` | FALLAN 15 de 15 (la de copia y la de instalar salen, sin aviso) | FALLAN 8 (cerrado el 1 nov, las dos salen el 1, 2 y 7 nov) | pasa | pasa | 3 |
+| `medidas` | FALLAN 64 de 64 | pasa (2 nov) | — | pasa | 32 |
+| `toca_pagar` | FALLAN 10 de 10 («Toca pagar el 5.», «Due on the 5th.») | pasa (2 nov) | — | pasa | 12 |
 
 ## Mutantes (para ver que cada caso puede fallar con el error que busca)
 
-Copias de la app de la v7.93 en el scratchpad, con un cambio cada una (no se suben). Resultado del caso que tiene que fallar:
+Copias de la app de la v7.93 (3e0130d1, 2 nov) en el scratchpad, con un cambio cada una (no se suben). Resultado del caso que tiene que fallar.
+Las comprobaciones del recorrido y de los 7 días, agregadas el 3 nov, se vieron fallar con 3e0130d1 y dea7a589 (tabla de arriba):
 
 | Mutante | Caso | Resultado |
 |---|---|---|
@@ -76,15 +77,11 @@ Copias de la app de la v7.93 en el scratchpad, con un cambio cada una (no se sub
 
 ## Lo que no se pudo comprobar o se comprobó de otra forma
 
-- 6ak.1 no se prueba (no está construido).
-- El recorrido: la app esconde el aviso cuando el recorrido de Hoy sale solo al entrar (`!S.toured` con `S.tourStep`); con el recorrido abierto
-  por «¿Cómo funciona esta pantalla?» el aviso queda en la página, fuera de la vista. La prueba comprueba lo que se ve (en ningún paso queda a
-  la vista, ±4 px) y no que no esté en la página. El recorrido que sale solo después de la bienvenida no se pudo armar con un aviso: después
-  de la bienvenida no hay pagos de meses anteriores.
+- 6ak.1 lo prueba `pagodemas.py`, no esta prueba.
+- El recorrido: se prueba el de «¿Cómo funciona esta pantalla?» (el aviso sale de la página y vuelve al terminar). El recorrido que sale solo
+  después de la bienvenida no se pudo armar con un aviso: después de la bienvenida no hay pagos de meses anteriores.
 - Armá tu plan: se comprueba que el texto no está en `innerText` (no se ve). El mutante sin `wiz` pasa igual (ver arriba).
 - Saldo menor que ₡1: ₡0.99 se lee como 0 al cargar desde la v7.92; la regla (a) no se pudo probar sola por el localStorage.
-- Después de «Entendido», las tarjetas de copia y de instalar vuelven a salir el mismo día (`info_tarjetas_*`). El spec no dice qué pasa
-  entonces («Mientras sale, esas otras no salen»).
 - Que `S.nudge.k36` no viaja por el respaldo ni entra al restaurar un archivo no se prueba aquí.
 - 320×568: el spec avisa que «Ya pagué» puede quedar debajo de la primera pantalla ese mes; no se mide.
 - Lo de EN con tres nombres sigue `list_and` de la v7.92: «Tarjeta BAC, Préstamo Popular and Carro», sin coma antes de «and». El spec no da el
