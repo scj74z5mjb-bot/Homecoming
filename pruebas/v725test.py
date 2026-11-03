@@ -72,7 +72,7 @@ async def main():
       suma=sum(a for _,a in hoy)
       ok_sum=suma+parts==budget
       ok_same=[list(x) for x in hoy]==[[n,a] for n,a,_ in mp] and (plan==hoy or vivas<2)
-      ok_cero=all(v or a>0 for _,a,v in mp) and not any(n=='Tarjeta BAC' for n,_ in hoy) if k in('deuda_en_cero','casi_cero') else True
+      ok_cero=all(v or a>0 for _,a,v in mp) and not any(n=='Tarjeta' for n,_ in hoy) if k in('deuda_en_cero','casi_cero') else True
       ok_poliza=not any(n=='Carro' for n,_ in hoy) if k=='prestamo_poliza_en_cero' else True
       inv[k]={'sum':suma,'budget':budget,'ok':ok_sum and ok_same and ok_cero and ok_poliza and limpio}
     R['inv1']=inv; R['inv1_ok']=all(v['ok'] for v in inv.values())
@@ -85,13 +85,13 @@ async def main():
     R['split_last_only_if_true']=('terminás de pagar todo' not in txt) and 'Tus deudas ya tienen su pago de este mes; los otros ₡299,500' in txt
     # dice dónde anotar lo que sobra (Hoy A, spec 6l B.2 a): la frase nombra la puerta de Hoy y esa puerta está en Hoy con estos datos
     R['split_left_says_where']='podés anotarlos en Hoy, con «Anotar un pago extra»' in txt and await pg.evaluate("(tab='today',render(),(document.querySelector('#extraCard .door')||{}).textContent||'').includes('Anotar un pago extra')")  # v7.58 · D10 and await pg.evaluate("(tab='debts',render(),true)")
-    R['libera_plan_amount']='Lo de más va a Tarjeta BAC. Terminás todo en unos 16 meses.' in txt0 and 'libera' not in txt0   # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡355,000 al mes» (520,000 − 165,000 del Popular: lo del plan, no los 140,000 que se pagaron); esa frase se fue; ahora la tarjeta nombra a quien recibe lo de más según la base del mes y los 16 meses salen del modelo independiente
+    R['libera_plan_amount']='Lo de más va a Tarjeta. Terminás todo en unos 16 meses.' in txt0 and 'libera' not in txt0   # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡355,000 al mes» (520,000 − 165,000 del Popular: lo del plan, no los 140,000 que se pagaron); esa frase se fue; ahora la tarjeta nombra a quien recibe lo de más según la base del mes y los 16 meses salen del modelo independiente
     await estado(pg,'S.payments.find(p=>p.id==="p6").total=400000',tb='debts')
     txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     R['split_over_says_why']='Suman ₡780,000: más que tu pago del mes (₡520,000)' in txt
     await estado(pg,'',tb='debts')
     txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
-    R['split_sum_base']='Suman ₡520,000, tu pago del mes' in txt and 'Lo de más va a Tarjeta BAC. Terminás todo en unos 42 meses.' in txt and 'libera' not in txt   # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡140,000 al mes»; Tarjeta BAC ya pagó este mes y sigue siendo a quien va lo de más (no cambia al pagar); 42 meses = modelo independiente
+    R['split_sum_base']='Suman ₡520,000, tu pago del mes' in txt and 'Lo de más va a Tarjeta. Terminás todo en unos 42 meses.' in txt and 'libera' not in txt   # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡140,000 al mes»; Tarjeta ya pagó este mes y sigue siendo a quien va lo de más (no cambia al pagar); 42 meses = modelo independiente
     # la lista del mes vive detrás de una puerta en Hoy (Hoy A): la frase nombra esa puerta con su número, y la puerta de Hoy dice lo mismo
     R['split_sum_names_door']='Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes».' in txt and await pg.evaluate("(tab='today',render(),(document.querySelector('#view [data-action=month]')||{}).textContent||'').includes('Ver los 3 pagos del mes')") and await pg.evaluate("(tab='debts',render(),true)")
     await estado(pg,'S.debts=[{...S.debts[0],balance:200000},{...S.debts[1],balance:150000}];S.payments=S.payments.filter(p=>!p.date.startsWith("2026-09"))',tb='debts')
@@ -172,7 +172,7 @@ async def main():
       const rows=[...sh.querySelectorAll('#dhList .row-btn')];return {{name:sh.querySelector('h3').textContent,tot,n:rows.length,amt:rows.reduce((a,r)=>a+m(r.querySelector('.amt').firstChild.textContent),0),
       hrs:rows.reduce((a,r)=>a+m(r.querySelector('.amt small').textContent),0),on:sh.querySelectorAll('.dh-on').length,onIsP3:!!rows.find(r=>r.classList.contains('dh-on')&&r.textContent.includes('agosto'))}}}})()""")
     R['hist']=dh
-    R['hist_ok']=dh['name']=='Tarjeta BAC' and dh['n']==2 and dh['tot'][0]==dh['amt']==280000 and dh['tot'][1]+dh['tot'][2]==dh['tot'][0] and dh['tot'][3]==dh['hrs'] and dh['tot'][4]==2 and dh['on']==1 and dh['onIsP3']
+    R['hist_ok']=dh['name']=='Tarjeta' and dh['n']==2 and dh['tot'][0]==dh['amt']==280000 and dh['tot'][1]+dh['tot'][2]==dh['tot'][0] and dh['tot'][3]==dh['hrs'] and dh['tot'][4]==2 and dh['on']==1 and dh['onIsP3']
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)  # v7.52 · cerrar el historial vuelve a la lista de pagos (6e8); aquí se cierra todo
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
     await pg.click('#view [data-action=month]'); await pg.wait_for_timeout(350)  # v7.52 · Hoy A: desde la hoja de la lista del mes
@@ -284,13 +284,13 @@ async def main():
     await pg.evaluate("shPay('d2',274100)"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','97050'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
     rows=await pg.evaluate(M)
     R['rev_due_min']=[r[1] for r in rows]==[30900,274100,215000] and await pg.evaluate("(tab='debts',render(),[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('Suman ₡520,000, tu pago del mes'))")
-    # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡305,000»; ahora la que queda en cero este mes (Tarjeta BAC, ₡30,900) no es a quien va lo de más: va a la que sigue en ese plan (Préstamo Popular); los meses, del modelo independiente
+    # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡305,000»; ahora la que queda en cero este mes (Tarjeta, ₡30,900) no es a quien va lo de más: va a la que sigue en ese plan (Préstamo Popular); los meses, del modelo independiente
     ord_=await pg.evaluate("tab='debts';render();document.getElementById('planOrder').textContent"); S_=await pg.evaluate("JSON.parse(JSON.stringify(S))")
-    R['rev_libera_skips_cleared']=ord_==f'Lo de más va a Préstamo Popular. Terminás todo en unos {n_ref(S_,"2026-09-27")} meses.' and 'Tarjeta BAC' not in ord_
+    R['rev_libera_skips_cleared']=ord_==f'Lo de más va a Préstamo Popular. Terminás todo en unos {n_ref(S_,"2026-09-27")} meses.' and 'Tarjeta' not in ord_
     # pagos de este mes de una deuda quitada siguen contando
-    await estado(pg,"S.payments.forEach(p=>{if(p.debt==='d1')p.name='Tarjeta BAC'});S.debts=S.debts.filter(d=>d.id!=='d1')")
+    await estado(pg,"S.payments.forEach(p=>{if(p.debt==='d1')p.name='Tarjeta'});S.debts=S.debts.filter(d=>d.id!=='d1')")
     rows=await pg.evaluate(M)
-    R['rev_removed_debt_counts']=sum(r[1] for r in rows)==520000 and ['Tarjeta BAC',140000,True] in rows
+    R['rev_removed_debt_counts']=sum(r[1] for r in rows)==520000 and ['Tarjeta',140000,True] in rows
     # céntimos: la suma no se pasa por ₡1
     await estado(pg,SIN_SEP+";S.payments.push({id:'pc',debt:'d1',date:'2026-09-05',total:55500.5,interest:17000,ins:0})")
     R['rev_cents_sum']=await pg.evaluate("monthPayments().reduce((a,x)=>a+x.amount+(x.part||0),0)")==520000   # v7.59 (P6 a): la tarjeta queda pendiente por lo que falta (amount) y lo ya pagado (part, redondeado) completa el pago del mes
@@ -360,7 +360,7 @@ async def main():
       return b2,s4[1],s5
     b2,s4,s5=await wiz("S.debts[0].balance=0",400000)
     R['rev_wiz_mins_live']='₡380,000' in b2 and ('Tus pagos' in b2 or 'Tu cuota' in b2 or 'Tu mínimo' in b2) and s5[2]  # v7.33 · texto del paso 2 nuevo; v7.52 · «pagos», «cuota» o «mínimo» según el tipo (spec 6l A); v7.65 · 6n.9 f (65-P4 A): la cajita «Tus pagos» / «Tu cuota» / «Tu mínimo» del paso 2 (la frase wz2_fact salió)
-    R['rev_wiz_first_has_balance']='Primera en caer: Tarjeta BAC' not in s4 and 'Tarjeta BAC queda en cero' not in s5[1]
+    R['rev_wiz_first_has_balance']='Primera en caer: Tarjeta' not in s4 and 'Tarjeta queda en cero' not in s5[1]
     b2,s4,s5=await wiz("S.debts.forEach(d=>d.balance=0)")
     R['rev_wiz_all_zero']='no hay plan que armar' in s5[1]
     b2,s4,s5=await wiz("S.payments.find(p=>p.id==='p6').total=55500")

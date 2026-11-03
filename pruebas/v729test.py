@@ -117,7 +117,8 @@ async def main():
     await pg.fill('#'+inp,'1000000'); await pg.dispatch_event('#'+inp,'input'); await w(pg,250)
     wi=await pg.inner_text('#sheetBody')
     need=await pg.evaluate("(()=>{const d=S.debts[0],x=monthPayments().find(y=>y.d.id===d.id);return money(x&&x.paid?Math.ceil(d.balance):Math.ceil(d.balance+Math.round(d.balance*d.apr/1200)+(d.ins||0)-(x?x.amount:0)))})()")  # v7.29 E: ya pagada este mes → su saldo
-    R['whatif_spill']='Tarjeta BAC queda pagada' in wi and 'van a Préstamo Popular' in wi and f'una vez por deuda: {need} a Tarjeta BAC' in wi   # v7.65 · 6n.11 (T5): wi_c_paid1_next sin «Con ₡X»; el monto va en la instrucción
+    import re as _re   # v7.96 · para la búsqueda de abajo (aquí todavía no se había importado)
+    R['whatif_spill']='Tarjeta queda pagada' in wi and 'van a Préstamo Popular' in wi and bool(_re.search('una vez por deuda: '+_re.escape(need)+r' a Tarjeta(?=[.,;]|\s+y\s|\s*$)',wi))   # v7.96 · spec 6as: la d1 del ejemplo es «Tarjeta»; termina ahí (no «Tarjeta BAC» ni «Tarjeta Uno»)   # v7.65 · 6n.11 (T5): wi_c_paid1_next sin «Con ₡X»; el monto va en la instrucción
     await pg.fill('#'+inp,'100000'); await pg.dispatch_event('#'+inp,'input'); await w(pg,250)
     R['whatif_small_says_interest']='Menos intereses' in await pg.inner_text('#sheetBody')   # v7.65 · 6n.11: la cajita «Menos intereses»  # spec 6l A (F3): «Pagás {interest} menos de intereses», en plata y sin horas
     await pg.evaluate("closeSheet(true);S.fund.balance=0;S.essentials=520000;save();tab='progress';render()"); await w(pg)   # v7.82 · spec 6w.7: «Siguiente paso» del ahorro pasó a Progreso
@@ -191,10 +192,10 @@ async def main():
       pr=_re.findall(r'₡([\d,]+) (?:a|y) ([^,.]+?)(?=,| y |\.$|\.\s)',txt.split('una vez por deuda:')[-1]) if 'una vez por deuda:' in txt else []
       return pr
     tx1=await wi_need('base',620000)
-    R['whatif_exact_one']='Tarjeta BAC queda pagada' in tx1 and 'Los otros' not in tx1 and 'una vez por deuda' in tx1
+    R['whatif_exact_one']='Tarjeta queda pagada' in tx1 and 'Los otros' not in tx1 and 'una vez por deuda' in tx1
     n2=await pg.evaluate("(()=>{const mp=monthPayments();return S.debts.slice(0,2).reduce((a,d)=>{const x=mp.find(y=>y.d.id===d.id);return a+(x&&x.paid?Math.ceil(d.balance):Math.ceil(d.balance+Math.round(d.balance*d.apr/1200)+(d.ins||0)-(x?x.amount:0)))},0)})()")
     tx2=await wi_need('base',n2)
-    R['whatif_exact_two']='Quedan pagadas Tarjeta BAC y Préstamo Popular' in tx2 and '₡620,000 a Tarjeta BAC' in tx2 and 'a Préstamo Popular' in tx2
+    R['whatif_exact_two']='Quedan pagadas Tarjeta y Préstamo Popular' in tx2 and bool(_re.search(r'₡620,000 a Tarjeta(?=[.,;]|\s+y\s|\s*$)',tx2)) and 'a Préstamo Popular' in tx2
     # seguir la instrucción: una vez por deuda, con los montos que dice
     ok=await pg.evaluate("(txt)=>{const m=txt.split('una vez por deuda:')[1]||'';const re=/₡([\\d,]+) a ([^,]+?)(?=,| y |\\.$)/g;let r,okk=true,n=0;while((r=re.exec(m.trim()))){n++;const amt=+r[1].replace(/,/g,''),d=S.debts.find(x=>x.name===r[2].trim());if(!d){okk=false;break;}if(amt>d.balance+.5)okk=false;d.balance=Math.max(0,d.balance-amt);}return okk&&n===2&&S.debts[0].balance<1&&S.debts[1].balance<1}",tx2)
     R['whatif_follow_two_clears_both']=ok
