@@ -363,3 +363,15 @@ Pedidos de Wil (18:52–18:54Z) y lo hecho:
 - **Wil (20:22Z): «creo que con eso estaríamos».** Falta que los pruebe en el iPhone y diga si quedan aprobados.
 - **Revisión independiente.** Cinco chequeos en verde: imagen idéntica a v4, la canción de E2 es exactamente la de E v4, la de E es otra, dura los 22,6 s sin huecos, niveles sin saturar.
 - **Créditos de Weave de esta vuelta:** 5 (una canción).
+
+## 17. Reels, sexta vuelta: los 4 pasos, el cierre y las canoas (3 nov 20:31–21:15Z)
+
+Pedidos de Wil (20:31–20:33Z) y lo hecho:
+
+- **Pasos del teléfono.** Wil escribió «metamos el paso 3»; el teléfono mostraba los pasos 1, 3 y 4. En la tarjeta eligió (20:33Z) «Paso 2: cuánto pagás al mes» y luego escribió «quiero meter, los 4 pasos». Ahora se ven los 4 pasos de la bienvenida: deuda 4,900,000; pago al mes 149,000 (65,000 + 84,000 de los mínimos del ejemplo); ingreso 605,500; semana «40 h». Después sigue «Te sugiero empezar por Tarjeta de crédito». A esa pantalla se le quitó la etiqueta «Paso 4 de 4 · Cómo pagar», porque «Paso 4 de 4» salía dos veces (es de otra parte de la app, «Armá tu plan»). Los reels duran 24,8 s (2,2 s más).
+- **Cierre (20:31–20:32Z).** Solo el logo, centrado (medido: centro en 539,5 de 1080 px). Texto: «Descargá Homecoming y empezá a recuperar tus horas.» y «No necesitás cuenta.».
+- **Canoas (20:33Z).** El techo de zinc tenía bajantes pero no canoa. Calle de E: imagen nueva con canoa a lo largo de todo el techo; animación nueva donde camina derecho a su puerta y entra. Casita de «Ya pagué» en E: versión con canoa solo para el reel. **Ojo:** la ilustración de la casa en la app (`arte/aprobadas/1-nuevas-11-dia/house-day.png`) tiene el mismo problema; no se tocó.
+- **Música.** Las mismas canciones de la quinta vuelta, alargadas a 24,8 s. En E2 la canción arranca 2,2 s antes para que siga cayendo igual con la imagen.
+- **Revisión independiente.** Sin bloqueos ni arreglos obligatorios. Encontró que la música de E2 estaba corrida 0,45 s respecto de v5; se corrigió. Niveles: E −14,9 LUFS, pico −3,1 dBTP; E2 −14,9 LUFS, pico −1,7 dBTP.
+- **Archivos.** `/mnt/project-files/narrativa/reels/reel-E-v6.mp4` y `reel-E2-v6.mp4`. También en el lienzo de maquetas.
+- **Créditos de Weave de esta vuelta:** 30 (tres imágenes) + 246 (tres animaciones) + 118 (Topaz) = 394.
