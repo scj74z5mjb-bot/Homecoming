@@ -353,3 +353,13 @@ Pedidos de Wil (18:52–18:54Z) y lo hecho:
 - **Error encontrado por la revisión.** El motor redondeaba mal el tiempo de los videos y repetía o saltaba la mitad de los cuadros. Era la causa principal de que se viera poco fluida desde la primera versión. Arreglado (0 cuadros repetidos). La música de E se pasaba de volumen y terminaba 1 s antes; arreglada (−14,7 LUFS, pico −1,0 dBTP).
 - **Archivos.** `/mnt/project-files/narrativa/reels/reel-E-v4.mp4` y `reel-E2-v4.mp4`.
 - **Créditos de Weave de esta vuelta:** unos 340 (dos animaciones, Topaz, cinco imágenes, dos canciones).
+
+## 16. Reels, quinta vuelta: cambio de música (3 nov 20:22–20:40Z)
+
+- **Frase de las preguntas.** **Wil eligió (20:22Z): «Decís cuánto debés y cuánto ganás.»** Es la que ya llevaban los reels v4.
+- **Música (pedido de Wil, 20:22Z).** «cambia la canción del video E al E2 y al E dale otra canción». La canción que tenía E pasa a E2. E lleva una canción nueva (Lyria en Weave). La imagen no cambia: es la misma de la cuarta vuelta.
+- **Niveles.** E: −14,9 LUFS, pico −3,1 dBTP. E2: −14,7 LUFS, pico −1,0 dBTP. Nadie del equipo puede oír las canciones; solo se midieron niveles. Wil decide si suenan bien.
+- **Archivos.** `/mnt/project-files/narrativa/reels/reel-E-v5.mp4` y `reel-E2-v5.mp4`. También en el lienzo de maquetas.
+- **Wil (20:22Z): «creo que con eso estaríamos».** Falta que los pruebe en el iPhone y diga si quedan aprobados.
+- **Revisión independiente.** Cinco chequeos en verde: imagen idéntica a v4, la canción de E2 es exactamente la de E v4, la de E es otra, dura los 22,6 s sin huecos, niveles sin saturar.
+- **Créditos de Weave de esta vuelta:** 5 (una canción).
