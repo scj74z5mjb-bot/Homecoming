@@ -610,3 +610,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 04:46:07Z, chat del project: pide pensar la narrativa y la diferenciación para redes antes de cerrar la beta (P089). Se abre el hilo «Definir la narrativa para lanzar la beta».
 - 06:31:14Z, 06:32:15Z y 06:33:05Z, hilo de la narrativa: le gustan A, C y D, «No tenés que saber de finanzas es un gran hook», «Añade A C D y D2», y la escena «bajó la deuda y horas a casa»; el «nunca mueve plata» sale. Duda con un nombre en español para LatAm (P089).
 - 14:29Z, tarjeta de App: A, la segunda quincena arrastra lo que faltó (P083). 16:19:23Z, hilo de App: «Seguí». Cubre la v7.93, que cierra K039, K036 y K037. App sube la v7.94 (7706d4f5, 16:22Z).
+- 16:54:42Z, tarjeta de App: la deuda de los datos de ejemplo se llama «Tarjeta», sin marca (B). Va en la v7.96 (K056).
