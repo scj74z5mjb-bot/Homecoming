@@ -4850,3 +4850,10 @@ Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena e
   - El paso 2 es el de la primera tarjeta (la que se quitó para juntar los dos pasos); la segunda lo acortó por espacio. `inst_s3` no cambia.
 - Los nombres en español («Compartir», «Ver más», «Agregar a inicio») no se vieron en pantalla: las grabaciones son en inglés. No comprobado en iPhone en español.
 - Prueba: la hoja de «Cómo» de la tarjeta de instalar dice los pasos nuevos en ES y EN, a 320 sin desborde; falla con la v7.94.
+
+## 6as, v7.96 (3 nov) · La tarjeta de los datos de ejemplo, sin marca (K056)
+Wilmer eligió «B · «Tarjeta», sin marca» en la tarjeta «¿La tarjeta de los datos de ejemplo se llama «Tarjeta BAC» o «Tarjeta»?» del hilo de App (3 nov 16:54:42Z), con las fotos de https://claude.ai/artifact/EK5c5hRxVMgAAqpvJ587fx. Antes, quien construye había dejado el nombre sin preguntar (6ap); el tablero lo vio (K056).
+- **Qué cambia:** la deuda `d1` de los datos de ejemplo (`sample()`) se llama «Tarjeta» en vez de «Tarjeta BAC». Es un dato, no una frase del diccionario: sale igual en español y en inglés.
+- **Qué no cambia:** los montos, la tasa, el mínimo, el día de pago y el id `d1`; los otros dos ejemplos («Préstamo Popular» y «Carro»); los escenarios de ejemplo de Ajustes. Quien ya cargó los datos de ejemplo guarda su copia con el nombre viejo hasta que los cargue otra vez.
+- Los ejemplos de este spec que dicen «Tarjeta BAC» son de antes y no se reescriben.
+- **Pruebas:** las que buscan «Tarjeta BAC» en pantalla con los datos de ejemplo se ponen al día en el mismo cambio (otro agente). Una prueba nueva: con `loadDemo('base')`, en Hoy, Deudas, Tu plan, Tu plata y Progreso no aparece «BAC» y sí «Tarjeta», en ES y EN; falla con la v7.95.
