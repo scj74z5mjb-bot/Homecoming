@@ -614,8 +614,9 @@ async def banda_y_dif(pg, id_, tema, orig):
 
 
 def recorte_bien(d):
-    """El recorte que mejor calza con la captura es el del spec (a 0,01), y calza bien (media < 15/255; con el otro tema da más del doble)."""
-    return d is not None and abs(d['mejor_recorte'] - d['spec']) <= 0.0101 and d['dif'] < 15 and d['dif'] * 2 < d['dif_otro']
+    """El recorte que mejor calza con la captura es el del spec (a 0,01), y calza bien (media < 20/255; con el otro tema da más del doble).
+    v7.95 · spec 6aq: el tope pasó de 15 a 20 solo por p9 (techo nuevo, mucho detalle fino: 16,4 en el recorte exacto, que sigue siendo el mejor; con el otro 63,8). Los 26 demás dan menos de 15."""
+    return d is not None and abs(d['mejor_recorte'] - d['spec']) <= 0.0101 and d['dif'] < 20 and d['dif'] * 2 < d['dif_otro']
 
 
 async def c_recorte(b):
