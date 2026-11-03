@@ -4810,3 +4810,8 @@ Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena e
 - Ahora, en `jar_left` y `jar_left_one` (la frase debajo del tarrito), el nombre de la meta (`ms_*`) entra con la primera letra en minúscula: «Faltan 117 h para un mes de trabajo.», «117 h to go for a month of work.». El diccionario no cambia: los nombres siguen con mayúscula donde van solos (la cajita «Siguiente logro», los logros).
 - Se buscó el mismo error en las otras frases que meten un nombre de meta o de logro: «Logro nuevo: {name}» y «¡Se llenó! Ganaste: {name}.» van después de dos puntos, como título, y se quedan con mayúscula; `next_ms` no se usa. Los nombres de deudas los escribe la persona y no se tocan.
 - Prueba: con los datos de ejemplo, en Progreso, la frase dice «para un mes de trabajo» en ES y «for a month of work» en EN; falla con la v7.94.
+
+## 6ap, v7.95 (3 nov) · El ejemplo gris del nombre de la deuda, sin marca (K056)
+- Wilmer eligió «Sí, sin marca» (tarjeta del hilo de App, 3 nov 06:46:17Z). `name_ph`: ES «Tarjeta, préstamo, carro…» (antes «Tarjeta BAC, préstamo, carro…»), EN «Card, loan, car…» (antes «BAC card, loan, car…»).
+- No cambia la deuda «Tarjeta BAC» de los datos de ejemplo (la hoja que Wilmer aprobó). Esa, si se cambia, va con su propia propuesta y foto.
+- Prueba: el campo de nombre de una deuda nueva muestra el ejemplo nuevo en ES y EN; falla con la v7.94.
