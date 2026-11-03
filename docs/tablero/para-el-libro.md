@@ -602,3 +602,9 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 ## 3 nov 2026 (UTC) · Decisiones del día
 - 01:47:36Z (7:47 p. m. CR del 2 nov), hilo de Diseño: aprueba la revisión «menos cara de AI» (P085): «Ok, entonces sí me parece lo que me estás ofreciendo». Rótulos en minúscula, montos centrados («Centrado me gusta cómo se ve»), ritmo 18 px y un propósito para las horas («me gusta que a las horas le agreguemos un propósito»). El «Hola» grande «no se ve mal». Sobre las cajas dentro de tarjetas pregunta qué dice la skill: si se ve «más aesthetic… son otros 100 pesos», si solo cambia el esquema, no vale el esfuerzo. Diseño lo anotó en d359f38c y hace la maqueta sin borde. Va a App.
 - 03:16:45Z, hilo de Diseño: «sip dejemoslo». Las cajas dentro de tarjetas se quedan como están (P085).
+- 2 nov 21:48:04Z, 21:48:20Z y 21:48:32Z (anotado tarde, el 3 nov; sale del spec 6ak), tarjetas del hilo de App: A en las tres. Pagar de más a una deuda baja «Lo que te queda» (K039), un aviso el día 1 con lo del mes pasado sin anotar (K036) y «Toca pagar el {día} de {mes}» (K037). Van en la v7.93.
+- 03:54:43Z, tarjeta de App: «Meses de trabajo». Sin pagos, bajo las horas dice «unos {m} meses de trabajo» (P087).
+- 03:55:20Z, chat del project: «1. segui» para la v7.92. Cierra K016, K013 y P064. App sube la v7.93 (747701c8, 03:56:09Z).
+- 03:56:53Z, tarjeta de App: la quincena va «B con detalle» (P083).
+- 03:49:57Z y 04:43:44Z: dibujos distintos para deudas del mismo tipo («A»), y entran los 11 dibujos nuevos («11»): 27 en total, 9 por tipo (P088). 03:52:11Z: permiso abierto para los créditos de Weave.
+- 04:46:07Z, chat del project: pide pensar la narrativa y la diferenciación para redes antes de cerrar la beta (P089). Se abre el hilo «Definir la narrativa para lanzar la beta».

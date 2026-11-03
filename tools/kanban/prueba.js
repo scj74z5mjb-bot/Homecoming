@@ -29,7 +29,7 @@ function leerLista(texto) {
 }
 function esperados(lista) {
   const cols = {}, tabs = { 'por-hacer': 0, 'en-curso': 0, 'despues': 0, 'hecho': 0, 'no-lo-quiero': 0 };
-  const chips = { 'Todos': 0, 'Te toca': 0, 'App': 0, 'Diseño': 0, 'Tablero': 0, 'Revisión': 0, 'Directora': 0 };
+  const chips = { 'Todos': 0, 'Te toca': 0, 'App': 0, 'Diseño': 0, 'Tablero': 0, 'Revisión': 0, 'Directora': 0, 'Narrativa': 0 };
   let faltan = 0, tocan = 0;
   for (const t of lista) {
     cols[t.id] = t.col; tabs[t.col]++;
