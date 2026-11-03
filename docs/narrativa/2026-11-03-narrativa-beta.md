@@ -299,3 +299,15 @@ El skill también prohíbe algunas formas que delatan texto hecho por una IA. En
 3. «No tenés que saber de finanzas» siempre seguido de «Con 4 preguntas ves tus horas, y después te sugiere por cuál deuda empezar».
 4. Reel: abrir con el 740 h rodando, bandas de máximo 2 líneas y terminar con el llamado «Abrí Homecoming y mirá tus horas» y la firma «Tus horas tienen dueño. Traelas a casa.».
 5. Antes de la beta, escribir el documento de contexto (11.1) con frases reales de 5 a 10 personas de la beta.
+
+## 12. Reels animados de E y E2 (primera iteración, 3 nov de madrugada)
+
+Pedido de Wil (07:45Z): darle movimiento a E y E2, «algo hermoso y catchy y dinámico», con permiso de usar los créditos de Weave y Figma.
+
+- **Dónde están.** Arriba del lienzo de maquetas (tablero «Reels animados · E y E2») y en `/mnt/project-files/narrativa/reels/` (`reel-E.mp4`, `reel-E2.mp4`, `motor-reels.tgz` con el código para volver a sacarlos).
+- **Formato.** 1080×1920, 30 cuadros por segundo, 18,5 s, música incluida.
+- **Arte.** Tres escenas nuevas con modelo de imagen (calle de block al atardecer, parada de bus, corredor con café), siguiendo ARTE-SIN-POSTAL, y animadas con modelo de video. El resto es arte y capturas de la app. El código no dibuja: solo mueve, recorta y compone.
+- **Cómo se hizo.** Una página HTML con una función `render(t)` que dibuja cada cuadro sin depender del reloj; Playwright saca 555 capturas y ffmpeg las une. Así cada cuadro sale igual cada vez.
+- **Revisión independiente.** Encontró: llamado final ilegible (pasó de 15 a 18,5 s), titulares que se encimaban, monedas sobre el «10 h», frases muy cortas en pantalla, puntos de pasos que no coincidían con la pantalla, una frase suelta («Lo que pagás por encima de los intereses» → «La mitad se fue en intereses.») y textos muy pegados al borde de arriba. Todo corregido. Arte: pasa la regla.
+- **Créditos de Weave gastados.** 30 (imágenes) + 246 (video) + 10 (música) = 286.
+- **Pendiente.** Oír la música (no la pude oír), decidir si va voz en off, y probar los dos reels en el iPhone.
