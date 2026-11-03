@@ -1,4 +1,41 @@
-{"modelo_weave":"bebebed5-50c1-4701-98b3-86929db21585","creditos":"10 c/u, 110 en total (2477.9 -> 2367.9)","fecha":"2026-11-03T03:56Z",
-"dia":{"c5_caja":"8ef55f82-3aa5-4dcb-a61c-5d78905c5045","c6_plan":"b4acebbd-1650-4275-93e3-6318a55bf503","c7_bolsas":"f95af722-ef26-425c-b70d-67058b3d21ba","c8_envuelto":"e3e0688c-ca2f-4700-b0d2-ee7e648d99b0","c9_carrito":"1f310575-0283-4f59-a53f-591693d8ad07","t10_farmacia":"bf05307c-17bd-4bea-b3b3-bdadb99c0a4b","t11_facturas":"b24b3949-86d8-4232-a223-78ad55b9d87b","t12_entrada":"7e0764ec-c526-42cd-b440-714eda136d76","p7_ampliacion":"20e4c93b-6301-4bca-b96b-6c2191cd322a","p8_negocio":"9903d875-ea68-4e61-bc6b-1b1ee34c9c0c","p9_techo":"68a554bc-138b-40c1-b26e-f66e0d832d73"},
-"recorte_dia_propuesto":{"c5_caja":"50% 66%","c6_plan":"50% 88%","c7_bolsas":"50% 62%","c8_envuelto":"50% 72%","c9_carrito":"50% 55%","t10_farmacia":"50% 68%","t11_facturas":"50% 50%","t12_entrada":"50% 55%","p7_ampliacion":"50% 30%","p8_negocio":"50% 60%","p9_techo":"50% 38%"},
-"png_2400":"/mnt/project-files/diseno/pila-mas-3nov/"}
+{
+ "modelo_weave": "bebebed5-50c1-4701-98b3-86929db21585",
+ "creditos": "10 c/u, 110 en total (2477.9 -> 2367.9)",
+ "fecha": "2026-11-03T03:56Z",
+ "dia": {
+  "c5_caja": "8ef55f82-3aa5-4dcb-a61c-5d78905c5045",
+  "c6_plan": "b4acebbd-1650-4275-93e3-6318a55bf503",
+  "c7_bolsas": "f95af722-ef26-425c-b70d-67058b3d21ba",
+  "c8_envuelto": "e3e0688c-ca2f-4700-b0d2-ee7e648d99b0",
+  "c9_carrito": "1f310575-0283-4f59-a53f-591693d8ad07",
+  "t10_farmacia": "bf05307c-17bd-4bea-b3b3-bdadb99c0a4b",
+  "t11_facturas": "b24b3949-86d8-4232-a223-78ad55b9d87b",
+  "t12_entrada": "7e0764ec-c526-42cd-b440-714eda136d76",
+  "p7_ampliacion": "20e4c93b-6301-4bca-b96b-6c2191cd322a",
+  "p8_negocio": "9903d875-ea68-4e61-bc6b-1b1ee34c9c0c",
+  "p9_techo": "68a554bc-138b-40c1-b26e-f66e0d832d73"
+ },
+ "recorte_dia_propuesto": {
+  "c5_caja": "50% 66%",
+  "c6_plan": "50% 88%",
+  "c7_bolsas": "50% 62%",
+  "c8_envuelto": "50% 72%",
+  "c9_carrito": "50% 55%",
+  "t10_farmacia": "50% 68%",
+  "t11_facturas": "50% 50%",
+  "t12_entrada": "50% 55%",
+  "p7_ampliacion": "50% 30%",
+  "p8_negocio": "50% 60%",
+  "p9_techo": "50% 38%",
+  "t12b_sin_tarjeta": "50% 55%",
+  "p8b_pulperia_frente": "50% 72%",
+  "p8c_pulperia_esquina": "50% 72%"
+ },
+ "png_2400": "/mnt/project-files/diseno/pila-mas-3nov/",
+ "dia_0425": {
+  "t12b_sin_tarjeta": "152d78f5-8e43-4e1d-9575-1e49d3fda8ce",
+  "p8b_pulperia_frente": "9218878b-bad5-4ba5-84ca-1658268dddd4",
+  "p8c_pulperia_esquina": "fbc3ee1c-3b9d-4592-bd60-72250210e000"
+ },
+ "creditos_0425": "30 (quedan 2337.9)"
+}
