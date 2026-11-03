@@ -6,6 +6,9 @@ de m29.py (versión 6 del borrador):
   ₡50,000 / ₡500,000; sin_tarjeta −₡200,000 / ₡500,000.
   S1 y S3: pagar la última deuda por la hoja de pago (shPay + payConfirm) no mueve las cajitas; S4 ₡50,000 / ₡500,000 → ₡20,000 / ₡500,000;
   S5 ₡70,000 / ₡480,000 → ₡60,000 / ₡480,000.
+  v7.94 · spec 6ak.1 reemplaza 6y.1: en S5 el Celular (parte ₡30,000, vence el 5) terminó pagando ₡40,000, y una fila sin marca pagada de más pesa lo pagado:
+  antes de pagar la Tarjeta ya es dA = 40,000 + 0 → q1 = 300,000 − (200,000 + 40,000) = ₡60,000, q2 = 700,000 − (200,000 + 20,000) = ₡480,000; después de pagar la Tarjeta
+  (₡20,000, su parte) sigue igual: ₡60,000 / ₡480,000. Con la v7.92 (y 6y.1) «antes» era ₡70,000 / ₡480,000.
 Más: sin cajitas con a = 0, a = inc, a > inc, q apagada, inc = 0; a con céntimos (redondeo); y 150 al azar contra pro_ref.quincena.
 6ad.1 y 6ad.4 (1 A, v7.87: «La quincena es gratis»): con el PRO apagado y la quincena prendida, las cajitas salen con el mismo plan (antes: sin cajitas).
 Invariante: q1 + q2 = free.
@@ -67,7 +70,7 @@ S5_P = {"id": "p1", "debt": "d1", "date": "2026-10-05", "total": 40000, "interes
 PAGAR = [('S1', D(2026, 10, 10), [S1_D], [], 'd1', 50000, (50000, 500000), (50000, 500000)),
          ('S3', D(2026, 10, 20), [S3_C, S3_T], [S3_P], 'd2', 20000, (70000, 480000), (70000, 480000)),
          ('S4', D(2026, 10, 10), [S4_D], [], 'd1', 80000, (50000, 500000), (20000, 500000)),
-         ('S5', D(2026, 10, 20), [dict(S5_C, balance=0), S3_T], [S5_P], 'd2', 20000, (70000, 480000), (60000, 480000))]
+         ('S5', D(2026, 10, 20), [dict(S5_C, balance=0), S3_T], [S5_P], 'd2', 20000, (60000, 480000), (60000, 480000))]   # v7.94 · spec 6ak.1 reemplaza 6y.1: «antes» era (70000, 480000)
 
 QUIN = "()=>{const q=typeof proQuin==='function'?proQuin():'sin proQuin';return {q:q&&q.q1!==undefined?[q.q1,q.q2]:q,free:freeCash()}}"
 

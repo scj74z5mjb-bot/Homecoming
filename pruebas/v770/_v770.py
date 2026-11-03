@@ -55,7 +55,7 @@ def est_pro(g=(), on=True, q=None, debts=(), payments=(), grp=None, **k):
 LEER = r"""()=>{const p=monthParts(),f=freeCash(),has=typeof proQuin==='function',hb=typeof bgState==='function';
   return {parts:{inc:p.inc,ess:p.ess,debt:p.debt,fund:p.fund,yr:p.yr,live:p.live,free:f},has,hb,bg:hb?bgState():null,day:typeof dayAmount==='function'?dayAmount():null,
     quin:has?proQuin():null,list:typeof proList==='function'?proList().length:null,
-    rows:(p.debt>0?monthPayments():[]).map(x=>({due:dueThisMonth(x.d),gone:!!x.d.gone,plan:x.plan,paidTotal:x.paidTotal||0,part:x.part||0,paid:!!x.paid}))}}"""
+    rows:(p.debt>0?monthPayments():[]).map(x=>({due:dueThisMonth(x.d),gone:!!x.d.gone,plan:x.plan,paidTotal:x.paidTotal||0,part:x.part||0,paid:!!x.paid,all:!!x.all /* v7.94 · spec 6ak.1: la marca («Sí, era todo» o terminada) */}))}}"""
 
 
 async def leer_con(pg, est, hoy, hora=None):
@@ -65,10 +65,15 @@ async def leer_con(pg, est, hoy, hora=None):
 
 
 def filas_peso(app):
-    """Las filas de «Pagos de este mes» con su peso para la quincena (N6, T10 A): con deudas con saldo, la parte del plan (x.plan, K5) en las de
-    deudas vivas y lo pagado en las quitadas; sin deudas con saldo, lo pagado."""
+    """Las filas de «Pagos de este mes» con su peso para la quincena (N6, T10 A): con deudas con saldo, v7.94 · spec 6ak.1 (C1 de Revisión, la quincena del PRO) reemplaza 6y.1:
+    máx(la parte del plan, lo pagado) en las filas de deudas vivas SIN marca y lo pagado (paidTotal) en las que tienen marca («Sí, era todo» o terminada con menos de su parte)
+    y en las quitadas; sin deudas con saldo, lo pagado. Antes (6q K5 / 6y.1): la parte del plan (x.plan) en las vivas, aunque se hubiera pagado de más."""
     live = app['parts']['live']
-    return [(x['due'], (x['plan'] or 0) if (live and not x['gone']) else x['paidTotal']) for x in app['rows']]
+    def peso(x):
+        if live and not x['gone']:
+            return x['paidTotal'] if x['all'] else max(x['plan'] or 0, x['paidTotal'])
+        return x['paidTotal']
+    return [(x['due'], peso(x)) for x in app['rows']]
 
 
 def dia(s):

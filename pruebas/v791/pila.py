@@ -467,14 +467,14 @@ async def c_rotacion(b):
     R['info_seq'] = seq
     ok(R, 'octubre_todo_el_mes_y_al_recargar', seq[:3] == ['t7'] * 3, seq)
     ok(R, 'el_dia_1_cambia', seq[3] == esperado_mes('card', 10) == 't8', seq)
-    # 6ai.4.2: dos deudas del mismo tipo, el mismo dibujo del mes
+    # 6am.1 (reemplaza 6ai.4.2): dos deudas del mismo tipo, dibujos distintos: índice = (mes + puesto) % n; en octubre (mes 9) la 1.ª tarjeta t7 y la 2.ª t8
     e = est(); e['debts'] = [deuda('a', 'Tarjeta BCR', 'card', 50000, 10000, 3), deuda('b', 'Tarjeta BAC', 'card', 300000, 12000, 8)]; e['budget'] = 30000
     await poner(pg, e, RELOJ)
     a = await leer(pg)
     await pagar_tarjeta(pg); await guardar_pago(pg); await esperar(pg, 900); await cerrar_hojas(pg)
     bb = await leer(pg)
     ok(R, 'control_dos_tarjetas_pasa_a_la_segunda', a['nombre'] == 'Tarjeta BCR' and bb['nombre'] == 'Tarjeta BAC', [a['nombre'], bb['nombre']])
-    ok(R, 'dos_tarjetas_mismo_dibujo', a['id'] == bb['id'] == 't7', [a['id'], bb['id']])
+    ok(R, 'dos_tarjetas_dibujos_distintos', a['id'] == 't7' and bb['id'] == 't8' and a['id'] != bb['id'], [a['id'], bb['id']])
     await ctx.close()
     R['errores'] = errs
     return R

@@ -314,7 +314,8 @@ def repartir(ess):
 
 # ---------------------------------------------------------------- R10, R10b (N6–N10)
 def quincena(est, hoy, parts, filas):
-    """filas: [(vence este mes, peso)] de «Pagos de este mes» (el peso: la parte del plan con deudas con saldo; lo pagado en las quitadas y sin deudas con saldo).
+    """filas: [(vence este mes, peso)] de «Pagos de este mes» (el peso: v7.94 · spec 6ak.1 reemplaza 6y.1: con deudas con saldo, máx(la parte del plan, lo pagado) en las filas sin marca
+    y lo pagado en las filas con marca («Sí, era todo» o terminada) y en las quitadas; sin deudas con saldo, lo pagado; lo calcula filas_peso de _v770.py).
     Devuelve None (sin cajitas) o un dict con q1, q2, la de hoy, la frase.
     6ad.2 (DECIDIDO, Wilmer 1 nov 00:17:46Z, «Sí, que sumen siempre igual»): la cajita de hoy resta el mismo G que «Lo que te queda» (qh' = qh − G,
     con G de bg(): el período de B4 y todo lo básico), no Gh desde el 1 o el 16; reemplaza la resta de Gh de B9 (6u.2) y la regla de N7. Así
