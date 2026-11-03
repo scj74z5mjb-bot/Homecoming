@@ -608,3 +608,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 03:56:53Z, tarjeta de App: la quincena va «B con detalle» (P083).
 - 03:49:57Z y 04:43:44Z: dibujos distintos para deudas del mismo tipo («A»), y entran los 11 dibujos nuevos («11»): 27 en total, 9 por tipo (P088). 03:52:11Z: permiso abierto para los créditos de Weave.
 - 04:46:07Z, chat del project: pide pensar la narrativa y la diferenciación para redes antes de cerrar la beta (P089). Se abre el hilo «Definir la narrativa para lanzar la beta».
+- 06:31:14Z, 06:32:15Z y 06:33:05Z, hilo de la narrativa: le gustan A, C y D, «No tenés que saber de finanzas es un gran hook», «Añade A C D y D2», y la escena «bajó la deuda y horas a casa»; el «nunca mueve plata» sale. Duda con un nombre en español para LatAm (P089).
