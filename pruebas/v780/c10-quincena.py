@@ -60,8 +60,10 @@ def cmp_quin(dif, est, hoy, mp, m, rd, D, lang, e):
     ah = q.get('ahora') or {}
     hoy_n = a_num(q['q1']) if Q['h'] == 1 else a_num(q['q2'])
     dif.verifica('cajitas', ah.get('eb') == tx(D, lang, 'pf_qn1' if Q['h'] == 1 else 'pf_qn2'), lambda: f"{e}la cajita de hoy dice {ah.get('eb')!r} (h={Q['h']})")
-    dif.verifica('cajitas', a_num(ah.get('num')) == (Q['q1p'] if Q['h'] == 1 else Q['q2p']) == hoy_n, lambda: f"{e}la cajita de hoy dice {ah.get('num')} y el modelo {sg(Q['qhp'], cur)}")
-    dif.verifica('cajitas', ah.get('sub') == tx(D, lang, 'pf_q_falta' if Q['qhp'] < 0 else 'pf_q_queda'), lambda: f"{e}la cajita de hoy dice {ah.get('sub')!r} con {Q['qhp']}")
+    # v7.95 · spec 6an.4.1 (Wilmer, 3 nov 14:29:15Z, «A · Arrastra lo que faltó»): del 16 en adelante la cajita es q2' + mín(0, q1'); la caja de hoy de la hoja sigue en q2'
+    caj = Q['q1p'] if Q['h'] == 1 else Q['q2p'] + min(0, Q['q1p'])
+    dif.verifica('cajitas', a_num(ah.get('num')) == caj and hoy_n == (Q['q1p'] if Q['h'] == 1 else Q['q2p']), lambda: f"{e}la cajita de hoy dice {ah.get('num')} y el modelo {sg(caj, cur)} (caja de hoy de la hoja {hoy_n}, modelo {sg(Q['qhp'], cur)})")
+    dif.verifica('cajitas', ah.get('sub') == tx(D, lang, 'pf_q_falta' if caj < 0 else 'pf_q_queda'), lambda: f"{e}la cajita de hoy dice {ah.get('sub')!r} con {caj}")
     dif.verifica('frase', q.get('fraseFuera') is False, f'{e}sigue la frase debajo de la cajita (#pfQPh)')
     dif.verifica('cajitas', a_num(q['q1']) == Q['q1p'], lambda: f"{e}Primera dice {q['q1']} y el modelo {sg(Q['q1p'], cur)} (h={Q['h']}, Gh={Q['Gh']}, q1={Q['q1']})")
     dif.verifica('cajitas', a_num(q['q2']) == Q['q2p'], lambda: f"{e}Segunda dice {q['q2']} y el modelo {sg(Q['q2p'], cur)} (h={Q['h']}, Gh={Q['Gh']}, q2={Q['q2']})")

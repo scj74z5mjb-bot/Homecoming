@@ -4,12 +4,14 @@ Regla 12: la escribió un agente que NO construyó la v7.95, solo desde el texto
 ya existía en la v7.94 para LLEGAR y LEER: el estado en localStorage (est_base de pruebas/v780/_v780.py, con la quincena encendida), la pestaña Tu plata
 (`.tabs [data-tab=savings]`), la hoja de la quincena de antes (cajas `#pfQB1` y `#pfQB2`, que el spec dice que no cambia), closeSheet() y el diccionario
 I18N (para armar las frases «Pasá…» y «Esta quincena no alcanza…» y los rótulos viejos, que el spec nombra). Los textos nuevos (pf_qn1, pf_qn2,
-pf_q_falta, pf_q_queda) van escritos aquí, copiados de la tabla de 6an.2. La cajita nueva se ubica por su rótulo («Esta quincena · …» / «This half · …»),
+pf_q_falta, pf_q_queda) van escritos aquí, copiados de la tabla de 6an.2 (y el inglés de pf_qn1 y pf_qn2, de 6an.4.2). La cajita nueva se ubica por su rótulo
+(«Esta quincena · …» / «This paycheck · …»; también «This half · …», el inglés de antes de 6an.4, para encontrarla y que falle en el rótulo),
 porque el spec no le da id.
 
 Casos (SOLO=hoy,fuera,sin,medidas elige):
   hoy      6an.1 y 6an.3: el 10 y el 20 (más 1, 15, 16 y 31) hay UNA sola cajita con el rótulo de 6an.2 que toca; su número es el «Queda» de la caja de la hoja
-           de la quincena de hoy («Del 1 al 15» o «Del 16 al fin de mes»), con signo (−₡100,000); «te falta» si es menor que 0, «te queda» con 0 o más;
+           de la quincena de hoy («Del 1 al 15» o «Del 16 al fin de mes»), con signo (−₡100,000), salvo del 16 en adelante con la primera en negativo, donde es
+           el «Queda» de la segunda más el de la primera (6an.4.1, «Arrastra lo que faltó»); «te falta» si es menor que 0, «te queda» con 0 o más;
            en ES y EN. Escenarios con la quincena de hoy en positivo, justo en 0, en negativo con «Pasá», en negativo con «no alcanza», en negativo sin
            frase, y positiva con la otra negativa.
   fuera    6an.1 y 6an.3: tocarla abre la hoja (#sheet.open) con las dos cajas (#pfQB1, #pfQB2) con Entra, Sale y Queda, y con la frase si la hay (la tabla de
@@ -37,10 +39,10 @@ LANGS = ['es', 'en']
 
 # ---------------------------------------------------------------- lo que dice el spec (6an.2), escrito a mano
 QN = {'es': {1: 'Esta quincena · del 1 al 15', 2: 'Esta quincena · del 16 al fin de mes'},
-      'en': {1: 'This half · 1st to 15th', 2: 'This half · 16th to end of month'}}
+      'en': {1: 'This paycheck · 1st to 15th', 2: 'This paycheck · 16th to end of month'}}   # 6an.4.2 (Wilmer, 3 nov 14:29Z): «This paycheck»; antes «This half»
 FALTA = {'es': 'te falta', 'en': 'short'}
 QUEDA = {'es': 'te queda', 'en': 'left'}
-RE_ROTULO = r'^(Esta quincena|This half)'
+RE_ROTULO = r'^(Esta quincena|This paycheck|This half)'   # 6an.4.2: con «This half» también, para que el rótulo viejo se encuentre (y falle) y no vuelva
 
 # ---------------------------------------------------------------- escenarios (salario ₡1,150,000, lo básico ₡800,000, ahorro ₡100,000; día de pago 30)
 # (nombre, hoy, lo que entra la primera quincena, gasto (monto, fecha) o None, h esperada, signo, frase en la hoja, número esperado en ES)
@@ -56,7 +58,8 @@ ESC = [
     ('d20_cero',       '2026-10-20', 500000, (150000, '2026-10-18'), 2, '0', None,    None),
     ('d20_neg_pasa',   '2026-10-20', 500000, (200000, '2026-10-18'), 2, '-', 'move',  '−₡50,000'),
     ('d20_neg_nada',   '2026-10-20', 500000, (400000, '2026-10-18'), 2, '-', None,    '−₡250,000'),
-    ('d20_pos_otra_neg', '2026-10-20', 300000, None,                 2, '+', 'move',  '₡350,000'),
+    # 6an.4.1 (Wilmer, 3 nov 14:29:15Z, «A · Arrastra lo que faltó»): aquí q1' = −₡100,000 y q2' = ₡350,000 → la cajita da ₡250,000 (antes ₡350,000)
+    ('d20_pos_otra_neg', '2026-10-20', 300000, None,                 2, '+', 'move',  '₡250,000'),
 ]
 # bordes del reloj: el rótulo cambia entre el 15 y el 16 (Costa Rica), y el 1 y el 31 son los extremos
 BORDES = [('d01', '2026-10-01', 1), ('d15', '2026-10-15', 1), ('d16', '2026-10-16', 2), ('d31', '2026-10-31', 2)]
@@ -115,6 +118,30 @@ HOJA_JS = r"""()=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').t
   return {abierta:!!s&&s.classList.contains('open'),texto:N(s?s.innerText:''),c1:caja(1),c2:caja(2),sw:de.scrollWidth,cw:de.clientWidth}}"""
 
 
+def _cifra(s):
+    m = re.search(r'(\d[\d,]*)', s or '')
+    if not m:
+        return None
+    v = int(m.group(1).replace(',', ''))
+    return -v if (s or '').strip().startswith(('−', '-')) else v
+
+
+def esperado_cajita(h, c1, c2):
+    """6an.4.1: del 1 al 15, el «Queda» de la primera caja; del 16 en adelante, el de la segunda más mín(0, el de la primera). Leído de la hoja, escrito
+    como pfSigned («−₡100,000»). Del 16 con la primera en 0 o más, es el texto de la segunda caja tal cual (lo de 6an.1)."""
+    q1 = c1['queda']['b'] if c1 and c1.get('queda') else None
+    q2 = c2['queda']['b'] if c2 and c2.get('queda') else None
+    if h == 1:
+        return q1
+    n1, n2 = _cifra(q1), _cifra(q2)
+    if n1 is None or n2 is None:
+        return None
+    if n1 >= 0:
+        return q2
+    v = n2 + n1
+    return ('−' if v < 0 else '') + '₡' + f'{abs(v):,}'
+
+
 def re_frase(plantilla):
     """La frase del diccionario con {amount} → cualquier monto, como expresión regular."""
     return re.escape(plantilla).replace(re.escape('{amount}'), r'\S+')
@@ -160,7 +187,9 @@ async def revisar_hoy(R, pre, pg, lang, h_esperada, signo, num_es=None):
     caja = hj['c1'] if h_esperada == 1 else hj['c2']
     q = caja['queda']['b'] if caja and caja['queda'] else None
     ok(R, f'control_{pre}_caja_de_hoy_dice_Queda', bool(caja and caja['queda'] and caja['queda']['a'] == d['dic']['rest']), caja and caja['queda'])
-    ok(R, f'{pre}_numero_igual_al_Queda_de_la_caja_de_hoy', d['num'] is not None and d['num'] == q, [d['num'], q])
+    # 6an.4.1: del 16 en adelante con la primera en negativo, la cajita no es el «Queda» de la caja de hoy sino ese más el de la primera
+    qe = esperado_cajita(h_esperada, hj['c1'], hj['c2'])
+    ok(R, f'{pre}_numero_igual_al_Queda_de_la_caja_de_hoy', d['num'] is not None and d['num'] == qe, [d['num'], qe, q])
     otra = hj['c2'] if h_esperada == 1 else hj['c1']
     if signo == '-' and otra and otra['queda'] and otra['queda']['b'] != q:
         ok(R, f'{pre}_no_es_el_de_la_otra_quincena', d['num'] != otra['queda']['b'], [d['num'], otra['queda']['b']])
@@ -224,7 +253,8 @@ async def c_fuera(b):
             ok(R, f'{pre}_caja2_titulo', bool(hj['c2']) and hj['c2']['texto'].startswith(d['dic']['q2']), hj['c2'] and hj['c2']['texto'][:40])
             # el número de la cajita es el «Queda» de la caja de hoy
             caja = hj['c1'] if h == 1 else hj['c2']
-            ok(R, f'{pre}_numero_de_la_cajita_igual_al_Queda_de_la_hoja', bool(caja and caja['queda']) and d['num'] == caja['queda']['b'], [d['num'], caja and caja['queda']])
+            # 6an.4.1: del 16 en adelante con la primera en negativo, el «Queda» de la segunda más el de la primera
+            ok(R, f'{pre}_numero_de_la_cajita_igual_al_Queda_de_la_hoja', bool(caja and caja['queda']) and d['num'] == esperado_cajita(h, hj['c1'], hj['c2']), [d['num'], caja and caja['queda'], esperado_cajita(h, hj['c1'], hj['c2'])])
             # la frase de la hoja abierta tocando la cajita: la que corresponde a este escenario, y solo esa
             hf = hay_frase(hj['texto'], d['dic'])
             ok(R, f'{pre}_tocarla_muestra_la_frase_{frase or "ninguna"}', hf['move'] == (frase == 'move') and hf['short'] == (frase == 'short'), [frase, hf, hj['texto'][-200:]])
