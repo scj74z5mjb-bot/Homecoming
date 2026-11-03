@@ -42,7 +42,8 @@ def hacer(orig, weave, out, fondo='246,241,231'):
     y0,y1,x0,x1=[round(v*f) for v,f in zip((385,425,60,107),(H/900,H/900,W/1200,W/1200))]
     caja=np.zeros((H,W),bool); caja[y0:y1,x0:x1]=True
     a=np.where(caja&fuera,0,a)
-    gris=caja&~fuera&(w.mean(2)>60)                       # la orilla de la pared donde estaba la pieza: tinta con alfa
+    caja2=caja.copy(); caja2[:round(389*H/900)]=False         # sin tocar el sofito gris de arriba
+    gris=caja2&~fuera&(w.mean(2)>60)                       # la orilla de la pared donde estaba la pieza: tinta con alfa
     a[gris]=255*al[gris]; rgb[gris]=TINTA
     Image.fromarray(np.dstack([rgb,a]).clip(0,255).astype(np.uint8),'RGBA').save(out)
     print(out,'ajuste',int(ok.sum()),'nuevos',int((dentro&(o[...,3]==0)).sum()),'halo',int(halo.sum()))

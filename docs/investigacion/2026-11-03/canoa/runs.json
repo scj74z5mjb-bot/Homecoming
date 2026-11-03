@@ -3,15 +3,44 @@
   "app_base": "origin/claude/dreamy-faraday-wt46rh fc758482",
   "creditos": 40,
   "corridas": [
-    {"id": "f03b3561-fd67-49b8-8671-5178d1e4aec3", "entrada": "houseBase de día sobre papel", "salida": "weave/canoa_fondo_dia.webp", "uso": "ELEGIDA: de aquí sale final/houseBase"},
-    {"id": "6f5dd0d8-cf34-411b-a1d9-9783e7fa469e", "entrada": "houseBase de día sobre papel", "salida": "weave/canoa_fondo_dia_b.webp", "uso": "segunda opción, no se usa"},
-    {"id": "6d38e217-9737-4007-8b44-42632e6a2edb", "entrada": "house sobre papel", "salida": "weave/canoa_casa.webp", "uso": "no se usa: dibujó una pieza rara en el alero izquierdo; final/house sale de la base nueva"},
-    {"id": "589ae52a-a372-4188-a96a-582956d077e8", "entrada": "houseBase de noche sobre #1E2232", "salida": "weave/canoa_fondo_noche.webp", "uso": "no se usa: la base de noche era igual a la de día (solo 23 px distintos, debajo del arbusto) y en fondo oscuro la línea tinta no se separa del fondo"}
+    {
+      "id": "f03b3561-fd67-49b8-8671-5178d1e4aec3",
+      "entrada": "houseBase de día sobre papel",
+      "salida": "weave/canoa_fondo_dia.webp",
+      "uso": "ELEGIDA: de aquí sale final/houseBase"
+    },
+    {
+      "id": "6f5dd0d8-cf34-411b-a1d9-9783e7fa469e",
+      "entrada": "houseBase de día sobre papel",
+      "salida": "weave/canoa_fondo_dia_b.webp",
+      "uso": "segunda opción, no se usa"
+    },
+    {
+      "id": "6d38e217-9737-4007-8b44-42632e6a2edb",
+      "entrada": "house sobre papel",
+      "salida": "weave/canoa_casa.webp",
+      "uso": "no se usa: dibujó una pieza rara en el alero izquierdo; final/house sale de la base nueva"
+    },
+    {
+      "id": "589ae52a-a372-4188-a96a-582956d077e8",
+      "entrada": "houseBase de noche sobre #1E2232",
+      "salida": "weave/canoa_fondo_noche.webp",
+      "uso": "no se usa: la base de noche casi no difiere de la de día (23 px con diferencia >20; 1.943 px con >8, de 1–2 niveles) y en fondo oscuro la línea tinta no se separa del fondo"
+    }
   ],
   "como": [
-    "casa_canoa.py: toma el dibujo de Weave entero, alineado 0,0, con el color ajustado al original por mínimos cuadrados; el recorte es el del original, más la punta de la canoa que sale del recorte, menos la piecita suelta del alero izquierdo. El hueco del corredor sigue transparente.",
+    "Paso 1, casa_canoa.py: toma el dibujo de Weave entero con el color ajustado al original por mínimos cuadrados; el recorte es el del original, más la punta de la canoa, menos la piecita suelta del alero izquierdo. El hueco del corredor sigue transparente.",
+    "Paso 2, zona_canoa.py: de ese resultado solo se queda lo que cambió de verdad (canoa, bajante, piecita quitada) con 8 px de margen y un fundido de 3 px; todo lo demás vuelve al píxel original aprobado (azulejos, planta, rejas, techo). Lo pidió la revisión: en el paso 1 solo cambiaban azulejos y planta.",
     "final/house = house original + (base nueva con mecedora, arbusto y agave encima − base vieja con las mismas piezas). Las piezas siguen siendo las aprobadas.",
-    "Noche: el mismo archivo que de día (como ya pasa con house y las piezas)."
+    "Noche: el mismo archivo que de día, como ya pasa con house y las piezas.",
+    "Alineación: Weave devuelve 2400×1792 (no 4:3 exacto); se encoge a 1200×900. Las líneas quedan corridas hasta 1–2 px en la parte baja; por eso el paso 2 deja el original fuera de la zona de la canoa.",
+    "El codo de abajo del bajante queda detrás del agave en la app (se ve el tubo hasta media pared)."
   ],
-  "pesos_webp": {"houseBase": 95124, "house": 120120, "antes_houseBase_aprox": 105000, "antes_house_aprox": 116000}
+  "pesos_webp": {
+    "houseBase": 111022,
+    "house": 127016,
+    "antes_houseBase": 105134,
+    "antes_house": 116492
+  },
+  "revision": "Revisor independiente sobre la versión del paso 1: nada bloquea; arreglados los azulejos y la planta (paso 2), las 3 filas del sofito y estas cifras."
 }
