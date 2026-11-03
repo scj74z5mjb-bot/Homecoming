@@ -4804,3 +4804,9 @@ Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena e
 - Tocarla abre la hoja con las dos cajas y la frase, si la hay. Fuera de la hoja no hay frase «Pasá…» ni «Esta quincena no alcanza…».
 - Sin quincena encendida, no hay cajita. A 320 y 440, día y noche, sin desborde y sin errores de consola. Falla con la v7.94.
 - Las pruebas viejas que buscan `#pfQ1`, `#pfQ2` o `#pfQPh` en Tu plata se ponen al día en el mismo commit, citando 6an.
+
+## 6ao, v7.95 (3 nov) · Arreglo: el nombre de la meta va en minúscula a media frase
+- Hallado en la v7.93 (beta-prueba, datos de ejemplo, Progreso; revisor de las maquetas de narrativa, 3 nov): «Faltan 117 h para Un mes de trabajo.». En inglés pasaba lo mismo: «117 h to go for A month of work.».
+- Ahora, en `jar_left` y `jar_left_one` (la frase debajo del tarrito), el nombre de la meta (`ms_*`) entra con la primera letra en minúscula: «Faltan 117 h para un mes de trabajo.», «117 h to go for a month of work.». El diccionario no cambia: los nombres siguen con mayúscula donde van solos (la cajita «Siguiente logro», los logros).
+- Se buscó el mismo error en las otras frases que meten un nombre de meta o de logro: «Logro nuevo: {name}» y «¡Se llenó! Ganaste: {name}.» van después de dos puntos, como título, y se quedan con mayúscula; `next_ms` no se usa. Los nombres de deudas los escribe la persona y no se tocan.
+- Prueba: con los datos de ejemplo, en Progreso, la frase dice «para un mes de trabajo» en ES y «for a month of work» en EN; falla con la v7.94.
