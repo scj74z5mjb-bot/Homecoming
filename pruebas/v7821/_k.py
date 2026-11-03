@@ -356,12 +356,15 @@ QUIN_JS = "(L)=>{" + N_JS + r"""
 async def quincena(pg):
     """PRO «Por quincena» en Tu plata: las cajitas «Primera» y «Segunda» (#pfQ1, #pfQ2) y la hoja que abren («Entra», «Sale», «Queda»)."""
     await ir(pg, 'savings')
+    # v7.95 · spec 6an: afuera hay una sola cajita (#pfQNow); las dos quincenas (antes #pfQ1, #pfQ2) se leen en la hoja que abre: el «Queda» de cada caja
     caj = []
-    for s in ('#pfQ1 .num', '#pfQ2 .num'):
-        caj.append(await pg.evaluate("(s)=>{const e=document.querySelector(s);return e?e.textContent.replace(/\\s+/g,' ').trim():null}", s))
     hoja_ = None
-    if await pg.locator('#pfQ1').count():
-        await pg.locator('#pfQ1').scroll_into_view_if_needed(); await pg.click('#pfQ1'); await esperar(pg, 600)
+    if await pg.locator('#pfQNow').count():
+        await pg.locator('#pfQNow').scroll_into_view_if_needed(); await pg.click('#pfQNow'); await esperar(pg, 600)
+        caj = await pg.evaluate("()=>[1,2].map(k=>{const b=document.getElementById('pfQB'+k);const st=b?[...b.querySelectorAll('.runway strong')]:[];return st.length?st[st.length-1].textContent.replace(/\\s+/g,' ').trim():null})")
+    else:
+        caj = [None, None]
+    if await pg.locator('#pfQNow').count():
         lab = await pg.evaluate("()=>{const L=I18N[S.lang];const c=s=>String(s||'').replace(/<[^>]+>/g,'').trim();return {entra:c(L.pp_in),sale:c(L.pp_out),queda:c(L.pp_rest)}}")
         hoja_ = await pg.evaluate(QUIN_JS, lab)
         await cerrar_hoja(pg)

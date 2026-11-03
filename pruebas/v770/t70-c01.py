@@ -66,9 +66,11 @@ LEE = r"""()=>{const v=document.getElementById('view'),q=s=>v.querySelector(s),t
     more:tx(q('#bgMore')),moreBottom:bot(q('#bgMore')),totTop:y(tot),tot:tx(tot),totAmt:tx(q('#mnTot .amt')),totName:tx(q('#mnTot .name')),
     okh:ok?{t:tx(ok),top:y(ok),antesMover:!mv||bot(ok)<=y(mv)+.5,trasTotal:!!tot&&y(ok)>=bot(tot)-.5,enTuMes:!!ok.closest('#payOrder')}:null,mover:!!mv,
     quin:[...v.querySelectorAll('#pfQuin .cajita')].map(tx),qph:tx(q('#pfQPh')),qeb:tx(q('#pfQuin > .eyebrow')),
+    /* v7.95 · spec 6an: afuera hay una sola cajita (#pfQNow) y ni rótulo encima ni frase debajo; la frase vive en la hoja (shQuin): se abre, se lee y se cierra */
+    qfrase:(()=>{if(!document.getElementById('pfQNow'))return null;const abrio=!sheetOpen();if(abrio)shQuin();const p=document.querySelector('#sheetBody p.body');const r=p?tx(p):'';if(abrio)closeSheet(true);return r})(),
     doors:[...v.querySelectorAll('.doors .door')].map(tx),seal:(()=>{const s=q('.door .pf-seal-44');return s?[Math.round(s.getBoundingClientRect().width),Math.round(s.getBoundingClientRect().height)]:null;})(),
     hand:!!q('[data-action=pf-hand]'),tour:(TIPS.savings()[0]||{}).b,
-    T:{okh:t('mn_o_hint'),day:t('day_eb'),left:t('mn_left_eb'),short:t('mn_short'),q1s:t('pp_q1s'),q2s:t('pp_q2s'),qleft:t('pf_q_left'),qeb:t('pp_q_eb'),pro:t('pp_off_t'),act:t('pf_active'),
+    T:{okh:t('mn_o_hint'),day:t('day_eb'),left:t('mn_left_eb'),short:t('mn_short'),q1s:t('pp_q1s'),q2s:t('pp_q2s'),qleft:t('pf_q_left'),qeb:t('pp_q_eb'),qn1:t('pf_qn1'),qn2:t('pf_qn2'),qfalta:t('pf_q_falta'),qqueda:t('pf_q_queda'),pro:t('pp_off_t'),act:t('pf_active'),
       row:t('pf_row'),tag:t('pf_tag'),hand:t('pf_hand'),paste:t('pf_paste'),com:t('pf_g_com'),pas:t('pf_g_pas'),gus:t('pf_g_gus')},
     ox:document.documentElement.scrollWidth-innerWidth};}"""
 
@@ -172,10 +174,12 @@ async def una(nueva, lang, W, R, pref):
     Q = M.quincena(est, H, parts, filas_peso(app))
     primera = Q['q1p']   # 6ad.2 nota E: la Primera es q1' todos los días
     segunda = Q['q2p']
-    R[f'info_{pref}quin'] = {'app': a['quin'], 'frase': a['qph'], 'modelo': Q and [Q['q1'], Q['qhp'], Q['move'], Q['short']]}
-    R[f'ok_{pref}quin'] = (Q is not None and a['qeb'].lower() == Tt['qeb'].lower() and a['quin'] == [
-        f"{Tt['q1s']} {sg(primera)} {Tt['qleft']} ›", f"{Tt['q2s']} {sg(segunda)} {Tt['qleft']} ›"] and (
-        (Q['move'] is not None and money(Q['move'], cur) in (a['qph'] or '')) or (Q['move'] is None and Q['short'] is None and a['qph'] is None)))
+    R[f'info_{pref}quin'] = {'app': a['quin'], 'frase': a['qfrase'], 'modelo': Q and [Q['q1'], Q['qhp'], Q['move'], Q['short']]}
+    # v7.95 · spec 6an: una sola cajita, la de hoy («Esta quincena · …», el número de q1' o q2' de hoy, «te falta» / «te queda»), sin rótulo encima ni frase debajo; la frase, en la hoja
+    hoy_q = primera if Q['h'] == 1 else segunda
+    R[f'ok_{pref}quin'] = (Q is not None and a['qeb'] is None and a['qph'] is None and a['quin'] == [
+        f"{Tt['qn1'] if Q['h'] == 1 else Tt['qn2']} {sg(hoy_q)} {Tt['qfalta'] if hoy_q < 0 else Tt['qqueda']} ›"] and (
+        (Q['move'] is not None and money(Q['move'], cur) in (a['qfrase'] or '')) or (Q['move'] is None and Q['short'] is None and not a['qfrase'])))
     R[f'ok_{pref}filas'] = a['hand'] and any(Tt['pro'] in d and Tt['act'] in d for d in a['doors']) and a['seal'] is None
     R[f'ok_{pref}recorrido'] = a['tour'] == 'pp_ct_mn1_b'
     R[f'ok_{pref}sin_desborde'] = a['ox'] <= 0
@@ -232,8 +236,8 @@ async def una(nueva, lang, W, R, pref):
     Qo = M.quincena(eo, H, parts, filas_peso(app))
     R[f'info_{pref}apagado'] = {'cajitas': o['cajitas'], 'doors': o['doors'], 'seal': o['seal'], 'card': o['card'], 'more': o['more'], 'quin': o['quin'],
                                 'modelo': {k: mo[k] for k in ('ok', 'on', 'card', 'M', 'X', 'Sg', 'O', 'G')}}
-    quin_o = Qo is not None and o['quin'] == [f"{Tt['q1s']} {sg(Qo['q1p'])} {Tt['qleft']} ›",
-                                              f"{Tt['q2s']} {sg(Qo['q2p'])} {Tt['qleft']} ›"]
+    hoy_o = Qo['q1p'] if Qo and Qo['h'] == 1 else Qo['q2p'] if Qo else None   # v7.95 · spec 6an: una sola cajita, la de hoy
+    quin_o = Qo is not None and o['quin'] == [f"{Tt['qn1'] if Qo['h'] == 1 else Tt['qn2']} {sg(hoy_o)} {Tt['qfalta'] if hoy_o < 0 else Tt['qqueda']} ›"]
     R[f'ok_{pref}apagado'] = (o['seal'] == [44, 44] and any(d == f"{Tt['tag']} {Tt['row']} ›" for d in o['doors']) and o['paste']
                               and mo['ok'] is False and mo['on'] is False and mo['card'] is True and mo['G'] == 8000
                               and o['card'] is not None and not o['card']['caj'] and o['card']['door'] is None and o['card']['big'] == sg(mo['X'])

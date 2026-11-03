@@ -24,7 +24,7 @@ Para cada deuda viva con un pago all: 1 de este mes: resto = máx(0, round(parte
 """
 import copy, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v7702 import (base, deuda, pro, modelo_mes, leer_todo, textos, revisar_mes, fecha, solo_este, RELOJ, num_de, a_num, money)  # noqa: E402
+from _v7702 import (base, deuda, pro, modelo_mes, leer_todo, textos, revisar_mes, fecha, solo_este, RELOJ, num_de, a_num, money, quin_nums)  # noqa: E402
 
 HOY = fecha(RELOJ)
 PARTES = {'x': 30000, 'y': 45000, 'z': 25000}
@@ -112,7 +112,7 @@ async def caso(nueva):
     TX = await textos(pg)
     L = await leer_todo(pg)
     revisar_mes(R, 'i_quincena', L, M, TX)
-    v1, v2 = await num_de(pg, '#pfQ1 .num'), await num_de(pg, '#pfQ2 .num')
+    v1, v2 = await quin_nums(pg)   # v7.95 · spec 6an: las dos quincenas, de la hoja de la quincena (antes #pfQ1 y #pfQ2)
     R['info_i_quincena'] = {'vista': [v1, v2], 'modelo': [money(q1), money(q2)]}
     R['ok_i_quincena_como_el_modelo'] = [v1, v2] == [money(q1), money(q2)]
     R['ok_i_quincena_suma_lo_que_te_queda'] = None not in (a_num(v1), a_num(v2)) and a_num(v1) + a_num(v2) == M['queda']

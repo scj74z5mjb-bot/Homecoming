@@ -119,7 +119,9 @@ HOY_JS = "()=>{" + N_JS + r"""
  const f=document.querySelector('#view .focus-card');
  return {hasta:d?n(d.textContent):null,foco:f?n(f.innerText).slice(0,400):null}}"""
 
-CAJITAS_JS = "()=>{" + N_JS + "return ['#pfQ1 .num','#pfQ2 .num'].map(s=>{const e=document.querySelector(s);return e?n(e.textContent):null})}"
+# v7.95 · spec 6an: afuera hay una sola cajita (#pfQNow); las dos quincenas (antes #pfQ1 y #pfQ2) se leen en la hoja que abre: el «Queda» de cada caja (#pfQB1, #pfQB2).
+# Sin #pfQNow (la copia de la v7.92 con la que se compara «igual_v792_sin_de_mas») se leen las cajitas de antes, que ahí sí existen.
+CAJITAS_JS = "()=>{" + N_JS + "if(!document.getElementById('pfQNow'))return ['#pfQ1 .num','#pfQ2 .num'].map(s=>{const e=document.querySelector(s);return e?n(e.textContent):null});const abrio=!sheetOpen();if(abrio)shQuin();const r=[1,2].map(k=>{const b=document.getElementById('pfQB'+k);const st=b?[...b.querySelectorAll('.runway strong')]:[];return st.length?n(st[st.length-1].textContent):null});if(abrio)closeSheet(true);return r}"
 
 # la hoja de la quincena (6q.2 N8): dos cajas («Del 1 al 15» y «Del 16 al fin de mes», pp_q1/pp_q2) con Entra, Sale y Queda (pp_in, pp_out, pp_rest)
 QUIN_HOJA_JS = "()=>{" + N_JS + r"""
@@ -201,8 +203,8 @@ async def quincena(pg):
     await ir(pg, 'savings')
     caj = await pg.evaluate(CAJITAS_JS)
     hoja_ = None
-    if await pg.locator('#pfQ1').count():
-        await pg.locator('#pfQ1').scroll_into_view_if_needed(); await pg.click('#pfQ1'); await esperar(pg, 650)
+    if await pg.locator('#pfQNow').count():   # v7.95 · spec 6an: la cajita de hoy abre la hoja con las dos cajas
+        await pg.locator('#pfQNow').scroll_into_view_if_needed(); await pg.click('#pfQNow'); await esperar(pg, 650)
         hoja_ = await pg.evaluate(QUIN_HOJA_JS)
         await cerrar_hoja(pg)
     return caj, hoja_

@@ -318,6 +318,15 @@ async def num_de(pg, sel):
     return await pg.evaluate("(s)=>{const e=document.querySelector(s);return e?String(e.textContent).replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim():null}", sel)
 
 
+async def quin_nums(pg):
+    """v7.95 · spec 6an: antes '#pfQ1 .num' y '#pfQ2 .num'; ahora afuera hay una sola cajita (#pfQNow) y las dos quincenas están en la hoja (shQuin). Abre la hoja,
+    lee el «Queda» de cada caja (#pfQB1, #pfQB2; el mismo q1' y q2' de las cajitas de antes, con el mismo formato) y la cierra. Sin cajita de hoy: [None, None]."""
+    return await pg.evaluate("""()=>{if(!document.getElementById('pfQNow'))return [null,null];const abrio=!sheetOpen();if(abrio)shQuin();
+      const r=[1,2].map(k=>{const b=document.getElementById('pfQB'+k);const st=b?[...b.querySelectorAll('.runway strong')]:[];
+        return st.length?String(st[st.length-1].textContent).replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim():null});
+      if(abrio)closeSheet(true);return r}""")
+
+
 async def en_la_lista_anual(pg):
     """v7.82 · spec 6w.7 y 6e8: la hoja de arriba es la lista de los gastos del año (abierta con #yrSee), no la hoja de un gasto."""
     return await pg.evaluate("""()=>{const s=document.getElementById('sheet');if(!s||!s.classList.contains('open'))return false;

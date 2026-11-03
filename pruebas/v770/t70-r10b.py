@@ -201,7 +201,8 @@ async def caso(nueva):
                 else:
                     fila_g = fila_g and filas_g == [] and len(caja) == 3
                 fila_g = fila_g and bool(caja) and caja[-1][1] == (('−' + v['money'][str(-qk)]) if qk < 0 else v['money'][str(qk)])
-            R[f'ok_{k}_hoja'] = (v['abajo'] == v['hoja'] == (ph and ph.replace('{amount}', v['money'][str(want[3] if want[3] is not None else want[4])]))
+            # v7.95 · spec 6an: la frase ya no va debajo de la cajita (v['abajo'], #pfQPh, tiene que ser None); la hoja trae la misma frase de siempre
+            R[f'ok_{k}_hoja'] = (v['abajo'] is None and v['hoja'] == (ph and ph.replace('{amount}', v['money'][str(want[3] if want[3] is not None else want[4])]))
                                  and sin_desde and fila_g)
     vistos, malos = await al_azar(pg, 7711, comparar)
     R['info_azar'] = {'vistos': vistos, 'malos': malos[:6]}

@@ -216,10 +216,14 @@ LEER2_JS = r"""()=>{const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').repl
  const v=document.getElementById('view'),bc=document.getElementById('bgCard');
  const btns=v?[...v.querySelectorAll('button,[data-action]')].filter(vis).map(b=>({t:N(b.textContent),a:b.getAttribute('data-action'),r:R(b),en:bc?bc.contains(b):false})):[];
  const q=document.getElementById('pfQuin');
- let frase=null;
- if(q){const c=q.cloneNode(true);c.querySelectorAll('#pfQ1,#pfQ2,.eyebrow').forEach(e=>e.remove());frase=N(c.textContent)}
  const bar=bc?bc.querySelector('.bg-big'):null;
- return {btns,frase,barra:bar?R(bar):null,card:bc?R(bc):null,vista:v?N(v.innerText):''}}"""
+ const vista=v?N(v.innerText):'';
+ /* v7.95 · spec 6an: la frase ya no va debajo de la cajita; vive en la hoja de la quincena (shQuin), que se abre y se lee aquí. `fuera` es todo lo que hay en #pfQuin (no debe traer frase) */
+ let frase=null,fuera=null;
+ if(q){fuera=N(q.textContent);frase='';const abrio=!sheetOpen();if(abrio)shQuin();
+   if(abrio||document.getElementById('pfQB1')){const ph=document.querySelector('#sheetBody p.body');frase=ph?N(ph.textContent):''}
+   if(abrio)closeSheet(true)}
+ return {btns,frase,fuera,barra:bar?R(bar):null,card:bc?R(bc):null,vista}}"""
 
 
 async def leer2(pg):
@@ -351,10 +355,10 @@ def comparar87(dif, m, Q, rd, r2, hoy_rd, D, lang, e=''):
     if Q is None:
         if m['card']:      # sin tarjeta (sin salario o sin lo básico) el spec no dice si hay cajitas: no se exige nada
             dif.verifica('quincena', q is None, lambda: f'{e}hay cajitas de la quincena y el modelo dice que no: {q}')
-            dif.verifica('quincena', r2['frase'] is None, f"{e}hay #pfQuin sin cajitas")
+            dif.verifica('quincena', r2['frase'] is None, f"{e}hay #pfQuin sin cajita")
     else:
         if q is None:
-            dif.mal('quincena', f'{e}faltan las cajitas de la quincena (#pfQ1, #pfQ2)')
+            dif.mal('quincena', f'{e}falta la cajita de la quincena (#pfQNow) o las dos cajas de su hoja (#pfQB1, #pfQB2)')
         else:
             v1, v2 = a_num(q['q1']), a_num(q['q2'])
             if Q['exacta']:
@@ -362,8 +366,15 @@ def comparar87(dif, m, Q, rd, r2, hoy_rd, D, lang, e=''):
                 dif.verifica('quincena', v2 == Q['q2p'], lambda: f"{e}Segunda dice {q['q2']} y el modelo {sg(Q['q2p'], cur)} (h {Q['h']}, G {Q['G']}, q2 {Q['q2']})")
             dif.verifica('suma', v1 is not None and v2 is not None and abs((v1 + v2) - Q['queda']) <= 0.5,
                          lambda: f"{e}las cajitas suman {v1}+{v2}={None if v1 is None or v2 is None else v1 + v2} y «Lo que te queda» es {Q['queda']}")
-            dif.verifica('quincena', hay(T('pp_q1s'), q['t1']) and hay(T('pp_q2s'), q['t2']), f"{e}las cajitas no dicen Primera / Segunda: {q['t1']!r} {q['t2']!r}")
-            dif.verifica('quincena', hay(T('pf_q_left'), q['t1']) and hay(T('pf_q_left'), q['t2']), f"{e}las cajitas no dicen «{T('pf_q_left')}»")
+            # v7.95 · spec 6an: las cajas de la hoja dicen «Del 1 al 15» / «Del 16 al fin de mes» y «Queda»; afuera, la cajita de hoy dice «Esta quincena · …» y «te queda» / «te falta»
+            dif.verifica('quincena', hay(T('pp_q1'), q['t1']) and hay(T('pp_q2'), q['t2']), f"{e}las cajas de la hoja no dicen Del 1 al 15 / Del 16 al fin de mes: {q['t1']!r} {q['t2']!r}")
+            dif.verifica('quincena', hay(T('pp_rest'), q['t1']) and hay(T('pp_rest'), q['t2']), f"{e}las cajas de la hoja no dicen «{T('pp_rest')}»")
+            ah = q.get('ahora') or {}
+            vh = v1 if Q['h'] == 1 else v2
+            dif.verifica('quincena', ah.get('eb') == T('pf_qn1' if Q['h'] == 1 else 'pf_qn2'), lambda: f"{e}la cajita de hoy dice {ah.get('eb')!r} (h {Q['h']})")
+            dif.verifica('quincena', a_num(ah.get('num')) == vh and ah.get('sub') == T('pf_q_falta' if (vh is not None and vh < 0) else 'pf_q_queda'),
+                         lambda: f"{e}la cajita de hoy dice {ah.get('num')} / {ah.get('sub')!r} y la caja de hoy de la hoja {vh}")
+            dif.verifica('quincena', not frases_en(r2.get('fuera') or '', D, lang), lambda: f"{e}hay una frase de la quincena fuera de la hoja: {r2.get('fuera')!r}")
             if Q['exacta']:
                 fr = frases_en(r2['frase'], D, lang)
                 esp = {}

@@ -408,14 +408,19 @@ if(po){const tot=document.getElementById('mnTot'),bm=document.getElementById('bg
     barras:$$('.pfbar,.bar',po).length,tline:!!document.getElementById('pfTLine'),hint:hint?{ok:true,despues_del_total:!!tot&&(tot.nextElementSibling===hint||(tot.nextElementSibling&&tot.nextElementSibling.contains(hint)))}:null,
     mover:!!po.querySelector('.mv-row'),gastaste:$$('*',po).some(e=>e.children.length===0&&/^(Gastaste|You spent) /.test(N(e.textContent)))};
 }else out.mes=null;
-// quincena
-const q1=document.getElementById('pfQ1'),q2=document.getElementById('pfQ2');
-out.quin=q1&&q2?{q1:N((q1.querySelector('.num')||{}).textContent),q2:N((q2.querySelector('.num')||{}).textContent),t1:N(q1.textContent),t2:N(q2.textContent),fraseTexto:(document.getElementById('pfQPh')||{}).textContent?N(document.getElementById('pfQPh').textContent):null}:null;
+// quincena · v7.95 · spec 6an: afuera queda una sola cajita (#pfQNow, la de hoy); las dos quincenas y la frase viven en la hoja (shQuin), que se abre y se lee al final de esta lectura
+const qNow=document.getElementById('pfQNow');out.quin=null;
 // posiciones
 const pos=id=>{const e=document.getElementById(id);return e?R(e):null};
 out.pos={mnTop:pos('mnTop'),moneyCard:pos('moneyCard'),bgCard:pos('bgCard'),payOrder:pos('payOrder'),bgOther:pos('bgOther')};
 out.pagina=N((document.getElementById('view')||{}).innerText);
 out.filaPro=$$('#view [data-action]').map(b=>N(b.textContent)).filter(t=>/Presupuesto PRO|PRO budget/.test(t));
+// v7.95 · spec 6an: las dos cajas de la hoja (los mismos números de antes: q1' y q2') y la frase; q.ahora es la cajita nueva de afuera; q.fraseFuera: ya no hay frase debajo de la cajita
+if(qNow){const abrio=!sheetOpen();if(abrio)shQuin();
+  const cj=k=>{const b=document.getElementById('pfQB'+k);if(!b)return null;const st=[...b.querySelectorAll('.runway strong')];return {num:N((st[st.length-1]||{}).textContent),t:N(b.textContent)}};
+  const c1=cj(1),c2=cj(2),ph=document.querySelector('#sheetBody p.body'),g=s=>{const e=qNow.querySelector(s);return e?N(e.textContent):null};
+  out.quin=c1&&c2?{q1:c1.num,q2:c2.num,t1:c1.t,t2:c2.t,fraseTexto:ph?N(ph.textContent):null,fraseFuera:!!document.getElementById('pfQPh'),ahora:{eb:g('.eyebrow'),num:g('.num'),sub:g('.sub')}}:null;
+  if(abrio)closeSheet(true);}
 return out}"""
 
 HOY_JS = r"""()=>{const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();

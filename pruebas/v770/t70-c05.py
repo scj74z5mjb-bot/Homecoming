@@ -202,7 +202,7 @@ async def caso(nueva):
                     R[f'info_{p}c_tuplata'] = f
                 gv = await pg.evaluate(CAJ, '#view')
                 mv = ok_pares_vista(gv, W)
-                R[f'ok_{p}c_tuplata_pares'] = mv == [] and any(len(g['c']) == 2 and g['c'][0]['id'] == 'pfQ1' for g in gv)
+                R[f'ok_{p}c_tuplata_pares'] = mv == [] and any(len(g['c']) == 1 and g['c'][0]['id'] == 'pfQNow' and 0 <= g['c'][0]['l'] and g['c'][0]['r'] <= W for g in gv)   # v7.95 · spec 6an: la quincena es una sola cajita (#pfQNow), no un par (#pfQ1, #pfQ2)
                 if mv:
                     R[f'info_{p}c_tuplata_pares'] = mv
                 # (b) la tarjeta de lo básico: 5 grupos y la sexta en 2 × 3 pareja (a 320 se mide si caben 2 columnas)
