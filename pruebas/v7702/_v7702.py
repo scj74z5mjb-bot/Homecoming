@@ -191,8 +191,15 @@ def modelo_mes(est, hoy, todas_pagadas=None, partes=None):
             if not partes or d['id'] not in partes:
                 raise ValueError('falta la parte de ' + d['id'])
             restos[d['id']] = max(0, jsround(partes[d['id']] - sum(p['total'] for p in mias)))
+    # v7.94 · spec 6ak.1 reemplaza 6y.1: la parte de deudas es Σ máx(plan, lo pagado a esa deuda este mes) − rest; lo pagado de más a una deuda con parte
+    # conocida (partes) sube D en lo que se pasó. Antes (6y.1): D = D0 − Σ rest («una fila pagada de más cuenta su parte»).
+    de_mas = 0
+    for d in est['debts']:
+        if d['balance'] > .005 and partes and d['id'] in partes:
+            pagado = jsround(sum(p['total'] for p in est['payments'] if p['debt'] == d['id'] and not p.get('extra') and mes1 <= p['date'] <= hoy_s))
+            de_mas += max(0, pagado - partes[d['id']])
     if live:
-        D = D0 - sum(restos.values())
+        D = D0 - sum(restos.values()) + de_mas
     deuda_parte = D if live else P_ciclo
     F = [('brk_income', None, inc, False), ('mn_o_ess', None, -ess, False)]
     # Tus deudas
