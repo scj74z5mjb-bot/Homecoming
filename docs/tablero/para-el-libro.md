@@ -601,3 +601,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 
 ## 3 nov 2026 (UTC) · Decisiones del día
 - 01:47:36Z (7:47 p. m. CR del 2 nov), hilo de Diseño: aprueba la revisión «menos cara de AI» (P085): «Ok, entonces sí me parece lo que me estás ofreciendo». Rótulos en minúscula, montos centrados («Centrado me gusta cómo se ve»), ritmo 18 px y un propósito para las horas («me gusta que a las horas le agreguemos un propósito»). El «Hola» grande «no se ve mal». Sobre las cajas dentro de tarjetas pregunta qué dice la skill: si se ve «más aesthetic… son otros 100 pesos», si solo cambia el esquema, no vale el esfuerzo. Diseño lo anotó en d359f38c y hace la maqueta sin borde. Va a App.
+- 03:16:45Z, hilo de Diseño: «sip dejemoslo». Las cajas dentro de tarjetas se quedan como están (P085).
