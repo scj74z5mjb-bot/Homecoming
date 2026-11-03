@@ -329,3 +329,14 @@ Gancho de «ajá» con datos de Costa Rica (pedido 15:33Z). **Wil eligió (16:20
 - **Revisión independiente.** Arreglados: portón que se movía al final, rótulo SABANA cortado, pie de la encuesta muy pequeño y corto, destello del llavero, tarjeta fantasma. Queda menor: el anillo del toque se corta un poco al crecer.
 - **Créditos de Weave de esta vuelta.** ~346.
 - **Pendiente.** El cable del poste a la pared en la parada es una acometida real; se puede quitar si Wil quiere (otra animación). Probar los reels en el iPhone.
+
+## 14. Reels, tercera vuelta (3 nov 16:51–18:25Z)
+
+Pedidos de Wil y lo hecho:
+
+- **Sol e idioma (16:51Z).** Se quitaron el botón del tema y el de idioma de las capturas de la app dentro del teléfono. **Wil eligió (16:52Z): solo en los reels.** La app beta los conserva hasta la versión nativa.
+- **Más fluidez al caminar (16:51Z).** Los videos venían a 24 cuadros por segundo y en cámara lenta se veían a saltos. Parada y corredor: interpolación con ffmpeg a 75 cuadros por segundo (sin problemas en la revisión). Calle: la interpolación con ffmpeg dejaba pies y barrotes fantasma, así que se rehizo con Topaz en Weave a 50 cuadros por segundo (176 créditos). Ahora cada cuadro del reel es distinto. El video de la calle se congela en su último cuadro limpio, porque el original emborrona el portón al final.
+- **Llamado final (16:53Z, texto de Wil).** «Abrí Homecoming y empezá a recuperar tus horas.» en E y E2. Queda quieto unos 2,4 s; los reels duran 22,6 s.
+- **Archivos.** `/mnt/project-files/narrativa/reels/reel-E-v3.mp4` y `reel-E2-v3.mp4`; `motor-reels.tgz` (código y videos fuente). También en el lienzo de maquetas.
+- **Revisión independiente (dos pasadas).** Primera: fantasmas en la calle y llamado final corto; se arreglaron los dos. Segunda: sin bloqueos ni arreglos pendientes; queda un rastro leve bajo el zapato en 4 cuadros (0,13 s).
+- **Créditos de Weave de esta vuelta:** 176.
