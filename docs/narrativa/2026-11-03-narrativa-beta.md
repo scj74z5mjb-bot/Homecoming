@@ -265,7 +265,7 @@ Cada frase pasa por tres preguntas:
 |---|---|---|---|---|
 | ¿Cuántas horas de tu vida les debés a tus deudas? | sí | sí (la app la calcula) | sí | La más fuerte. Va de titular en E. |
 | Tus horas tienen dueño. Traelas a casa. | a medias | no | sí | Sirve de firma. El skill pide un solo golpe fuerte por pieza. |
-| No tenés que saber de finanzas | no | sí | **no** | Cualquier app para principiantes la dice. Siempre va seguida del hecho concreto: «Son 4 preguntas y te sugiere por cuál deuda empezar». |
+| No tenés que saber de finanzas | no | sí | **no** | Cualquier app para principiantes la dice. Siempre va seguida del hecho concreto: «Con 4 preguntas ves tus horas, y después te sugiere por cuál deuda empezar» (las 4 preguntas son la bienvenida; la sugerencia sale después, en «Armá tu plan»). |
 | Bajó la deuda ₡26,000 · Horas a casa 10 h | sí | sí | sí | Es la mejor imagen de prueba que tenemos. |
 
 El skill también prohíbe algunas formas que delatan texto hecho por una IA. Encontré dos en nuestras maquetas:
@@ -296,6 +296,6 @@ El skill también prohíbe algunas formas que delatan texto hecho por una IA. En
 
 1. Titular de E: «¿Cuántas horas de tu vida les debés a tus deudas?»
 2. Cierre: «Gratis en la beta. No necesitás cuenta.» Quitar «Costa Rica.» suelto y «sin cuenta, sin banco».
-3. «No tenés que saber de finanzas» siempre seguido de «Son 4 preguntas y te sugiere por cuál deuda empezar».
+3. «No tenés que saber de finanzas» siempre seguido de «Con 4 preguntas ves tus horas, y después te sugiere por cuál deuda empezar».
 4. Reel: abrir con el 740 h rodando, bandas de máximo 2 líneas y terminar con «Abrí Homecoming y mirá tus horas».
 5. Antes de la beta, escribir el documento de contexto (11.1) con frases reales de 5 a 10 personas de la beta.
