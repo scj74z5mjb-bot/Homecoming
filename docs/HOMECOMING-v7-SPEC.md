@@ -4739,7 +4739,7 @@ Wilmer aprobó en el hilo de Diseño (2 nov 21:47Z y 3 nov 01:47:36Z), con la p�
 - Ningún botón sale de pantalla ni se corta a 320, 360, 390 y 440 (botonestest y margenestest, con las dos letras).
 
 ### 6al.3 · Ritmo
-- Dos huecos de 22 px pasan a 18: debajo del tarrito (`#jarHero`, margen abajo) y arriba de las puertas de Progreso (`.doors.pf-doors`, margen arriba).
+- Dos huecos de 22 px pasan a 18: debajo del tarrito (`#jarHero`, margen abajo) y arriba de las puertas de Tu plata (`.doors.pf-doors`, margen arriba; la página de Diseño decía Progreso, pero esas puertas están en Tu plata).
 
 ### 6al.4 · Las horas con propósito (Hoy, cajita «Tu deuda, en horas de trabajo»)
 - Debajo del número de horas sale una línea: **«{n} h menos desde que empezaste»** (sin punto, como las otras líneas de las cajitas) {n} = `hoursFloor()`, el mismo número del tarrito (capital pagado ÷ tu hora de trabajo, hacia abajo), con el formato de las horas (`hrs`).
