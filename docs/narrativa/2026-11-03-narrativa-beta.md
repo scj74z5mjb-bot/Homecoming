@@ -376,3 +376,4 @@ Pedidos de Wil (20:31–20:33Z) y lo hecho:
 - **Archivos.** `/mnt/project-files/narrativa/reels/reel-E-v6.mp4` y `reel-E2-v6.mp4`. También en el lienzo de maquetas.
 - **Créditos de Weave de esta vuelta:** 30 (tres imágenes) + 246 (tres animaciones) + 118 (Topaz) = 394.
 - **Respuestas de Wil (21:42Z).** Sí al arreglo de la canoa de la casita de la app: pasó al hilo de Diseño. «Descargá» se queda: estos reels son para cuando la app esté en la tienda, no para la beta web.
+- **Aprobados (Wil, 22:15Z):** «si ya quedaron». Los reels v6 de E y E2 son los finales, para cuando la app esté en la tienda.
