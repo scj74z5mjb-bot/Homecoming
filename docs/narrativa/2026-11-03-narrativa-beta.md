@@ -311,3 +311,21 @@ Pedido de Wil (07:45Z): darle movimiento a E y E2, «algo hermoso y catchy y din
 - **Revisión independiente.** Encontró: llamado final ilegible (pasó de 15 a 18,5 s), titulares que se encimaban, monedas sobre el «10 h», frases muy cortas en pantalla, puntos de pasos que no coincidían con la pantalla, una frase suelta («Lo que pagás por encima de los intereses» → «La mitad se fue en intereses.») y textos muy pegados al borde de arriba. Todo corregido. Arte: pasa la regla.
 - **Créditos de Weave gastados.** 30 (imágenes) + 246 (video) + 10 (música) = 286.
 - **Pendiente.** Oír la música (no la pude oír), decidir si va voz en off, y probar los dos reels en el iPhone.
+
+## 13. Reels, segunda vuelta (3 nov 15:30–16:20Z)
+
+Correcciones de Wil (15:30Z), todas aplicadas:
+
+- Se quitó «Gratis en la beta». Queda «No necesitás cuenta.».
+- Pregunta nueva: «¿Cuántas horas de tu vida se llevan tus deudas?» (ya no se repite «debés… deudas»).
+- Se quitó «La mitad se fue en intereses».
+- Deudas del ejemplo: «Tarjeta de crédito» y «Préstamo de la asociación» (no «del súper»).
+- Ejemplo nuevo, verificado en la app (beta-prueba v7.93): ₡4,900,000 (tarjeta ₡1,300,000 al 34 %, asociación ₡3,600,000 al 14 %), salario ₡605,500 = ₡3,500 la hora → 1,400 h. Pago de ₡85,000 → bajó ₡48,167 → 13 h a casa.
+- Arte rehecho: gente en la acera de la parada, con audífonos o viendo el teléfono; bus que dice SABANA; una sola verja (la de afuera) con perspectiva recta; sin intercomunicador; ella llega y entra por el portón, de espaldas.
+
+Gancho de «ajá» con datos de Costa Rica (pedido 15:33Z). **Wil eligió (16:20Z): «De cada 3 días que trabajás, 1 se va en deudas.»** Pie en pantalla: «Promedio entre quienes pagan deudas. Encuesta de Endeudamiento, OCF 2025.» (34 % del ingreso a deudas en promedio). Quedan descartados «Tu aguinaldo todavía no llega y ya tiene dueño» y «1,400 h = 8 meses».
+
+- **Archivos.** `/mnt/project-files/narrativa/reels/reel-E-v2.mp4` (21,7 s) y `reel-E2-v2.mp4` (22 s), ya con ese gancho; `motor-reels.tgz` con el código. También en el lienzo de maquetas.
+- **Revisión independiente.** Arreglados: portón que se movía al final, rótulo SABANA cortado, pie de la encuesta muy pequeño y corto, destello del llavero, tarjeta fantasma. Queda menor: el anillo del toque se corta un poco al crecer.
+- **Créditos de Weave de esta vuelta.** ~346.
+- **Pendiente.** El cable del poste a la pared en la parada es una acometida real; se puede quitar si Wil quiere (otra animación). Probar los reels en el iPhone.
