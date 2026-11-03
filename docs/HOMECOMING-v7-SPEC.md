@@ -4817,3 +4817,15 @@ Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena e
 - Wilmer eligió «Sí, sin marca» (tarjeta del hilo de App, 3 nov 06:46:17Z). `name_ph`: ES «Tarjeta, préstamo, carro…» (antes «Tarjeta BAC, préstamo, carro…»), EN «Card, loan, car…» (antes «BAC card, loan, car…»).
 - No cambia la deuda «Tarjeta BAC» de los datos de ejemplo (la hoja que Wilmer aprobó). Esa, si se cambia, va con su propia propuesta y foto.
 - Prueba: el campo de nombre de una deuda nueva muestra el ejemplo nuevo en ES y EN; falla con la v7.94.
+
+## 6aq, v7.95 (3 nov) · Pila: 11 dibujos nuevos, 9 por tipo (P088)
+- Wilmer pidió más dibujos para que no se repitan (3 nov 03:49:57Z) y eligió el paquete de Diseño: «11» (04:43:44Z), la pulpería A (04:40:44Z) y la mesita de la entrada sin tarjeta (04:24:19Z). Origen: rama `claude/investigacion-finerd` @ 59e1f731, `docs/investigacion/2026-11-03/pila-mas/final/` (día y noche a 1200×896, `recortes.json`). El código no dibuja (regla 8): solo integra con `herramientas/pila_v791.py`, con los 16 de antes y los 11 nuevos juntos.
+- Listas (reemplazan las de 6ai.3):
+  - tarjeta: t3, t5, t6, t7, t8, t9b, **t10** (farmacia), **t11** (pizarra de corcho), **t12** (mesita de la entrada).
+  - préstamo: p2, p3, p4, j, k2, l2, **p7** (segundo piso), **p8** (pulpería), **p9** (techo nuevo).
+  - cuotas: cuotas, c2 (tele), c3 (refri), c4 (compu), **c5** (caja abierta), **c6** (plan de pagos), **c7** (bolsas en la silla), **c8** (paquete envuelto), **c9** (caja entrando por la puerta).
+- Recortes: los de `recortes.json` de cada paquete (los 11 nuevos usan el mismo de día y de noche).
+- **Cuotas sin nombre que mande (cambia 6am.1.3):** rotan solo entre los dibujos sin aparato (cuotas, c5, c6, c7, c8, c9). Así una «Lavadora» ya no sale con la tele, que es para lo que se hicieron los nuevos. Las cuotas con nombre (tele, refri, compu) siguen con su dibujo.
+- Con 9 por tipo, la regla de 6am (mes + puesto) no repite en la pila hasta la 10.ª deuda de un tipo (la 7.ª en cuotas sin nombre), y de un mes a otro un dibujo vuelve cada 9 meses (6 en cuotas sin nombre).
+- Peso: los 11 nuevos suman unos 1,3 MB en la app; se mide al integrar.
+- Prueba: cada dibujo nuevo sale en la banda en su mes y puesto, de día y de noche, con su recorte; «Lavadora», «Cocina» y otras cuotas sin nombre nunca dan c2, c3 ni c4; las pruebas de la pila (`pila.py`, `am.py`) se ponen al día con las listas nuevas. Falla con la v7.94.
