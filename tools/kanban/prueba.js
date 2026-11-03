@@ -493,6 +493,12 @@ async function contraste(page) {
         if (f.cerrada && t.ev.length > 260) mal.push(id + ' evidencia larga');
         // la evidencia corta tiene que ser el principio de la de ESTA fila, no la de otra
         if (f.cerrada && f.ev && !f.ev.replace(/cmsg_[A-Za-z0-9]+/g, 'mensaje').startsWith(t.ev.replace(/ …$/, ''))) mal.push(id + ' evidencia de otra fila');
+        // una abierta larga: el principio y el final son de ESTA fila, y lo último nunca se pierde
+        if (!f.cerrada && t.corta === 2) {
+          const e = f.ev.replace(/cmsg_[A-Za-z0-9]+/g, 'mensaje'), p = t.ev.split(' […] ');
+          if (p.length !== 2 || !e.startsWith(p[0]) || !e.endsWith(p[1]) || t.ev.length > 960) mal.push(id + ' evidencia abierta mal cortada');
+        }
+        if (!f.cerrada && t.corta !== 2 && t.ev !== f.ev) mal.push(id + ' evidencia abierta cambiada');
       }
       for (const id of Object.keys(vistas)) if (!filasMd[id]) mal.push(id + ' sobra');
       return mal;
@@ -510,6 +516,11 @@ async function contraste(page) {
     const sinTit = JSON.parse(JSON.stringify(d)); sinTit.tarjetas[0].t = '';
     const htmlSinTit = html.replace(/(<script type="application\/json" id="datos">)[\s\S]*?(<\/script>)/, (m, a, b) => a + JSON.stringify(sinTit) + b);
     ok('control: la revisión FALLA si una tarjeta pierde el título', revisar(htmlSinTit).some(x => / sin título$/.test(x)), revisar(htmlSinTit));
+    const larg = datosDe(html).tarjetas.filter(t => t.corta === 2);
+    ok('las abiertas largas van con el principio y lo último', larg.length > 0 && larg.every(t => t.ped && t.ev.includes(' […] ')), larg.map(t => t.id));
+    const sinCola = JSON.parse(JSON.stringify(d)); const ia = sinCola.tarjetas.findIndex(t => t.corta === 2); sinCola.tarjetas[ia].ev = sinCola.tarjetas[ia].ev.slice(0, -40);
+    const htmlSinCola = html.replace(/(<script type="application\/json" id="datos">)[\s\S]*?(<\/script>)/, (m, a, b) => a + JSON.stringify(sinCola) + b);
+    ok('control: la revisión FALLA si a una abierta le falta lo último', revisar(htmlSinCola).some(x => x.endsWith('evidencia abierta mal cortada')), revisar(htmlSinCola));
     const cambiada = JSON.parse(JSON.stringify(d)); const ic = cambiada.tarjetas.findIndex(t => t.corta === 1); cambiada.tarjetas[ic].ev = cambiada.tarjetas[(ic + 1) % cambiada.tarjetas.length].ev;
     const htmlCambiada = html.replace(/(<script type="application\/json" id="datos">)[\s\S]*?(<\/script>)/, (m, a, b) => a + JSON.stringify(cambiada) + b);
     ok('control: la revisión FALLA si una cerrada muestra la evidencia de otra fila', revisar(htmlCambiada).includes(cambiada.tarjetas[ic].id + ' evidencia de otra fila'), revisar(htmlCambiada));

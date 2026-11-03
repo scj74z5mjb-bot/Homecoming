@@ -36,6 +36,27 @@ def corta(ev, n=EV_CORTA):
         t = t[:t.rfind('`')]
     return t.rstrip() + ' …'
 
+EV_CABEZA, EV_COLA = 300, 600
+
+def media(ev, cab=EV_CABEZA, cola=EV_COLA):
+    """Evidencia de una fila abierta larga: el principio (qué es) y el final (lo último que pasó).
+    Las filas se van escribiendo al final, así que lo más nuevo nunca se corta."""
+    e = re.sub(r'cmsg_[A-Za-z0-9]+', 'mensaje', ev)
+    if len(e) <= cab + cola + 60:
+        return None
+    a = corta(e, cab)[:-2].rstrip()
+    t = e[-cola:]
+    k = t.find('. ')
+    if 0 <= k < cola // 2:
+        t = t[k + 2:]
+    elif 0 <= t.find(' ') < cola // 2:
+        t = t[t.find(' ') + 1:]
+    if t.count('**') % 2:
+        t = t[t.find('**') + 2:]
+    if t.count('`') % 2:
+        t = t[t.find('`') + 1:]
+    return a + ' […] ' + t.lstrip()
+
 PROHIBIDAS = re.compile(r'sonnet|opus|haiku|fable|claude-', re.I)
 
 def leer_filas(md):
@@ -89,6 +110,9 @@ def main():
                  junta=sorted(juntas.get(f['id'], [])))
         if cerrada:
             c['corta'] = 1
+        elif media(f['ev']):
+            c['ev'] = media(f['ev'])
+            c['corta'] = 2
         tarjetas.append(c)
     sobran = sorted(set(titulos) - {t['id'] for t in tarjetas})
     datos = json.dumps({'tarjetas': tarjetas}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')

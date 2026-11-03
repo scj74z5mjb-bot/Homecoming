@@ -264,7 +264,8 @@ function pintarHoja(){
   if(mov&&e.nota)h+='<h3>Nota</h3><p>'+esc(String(e.nota).slice(0,200))+'</p>';
   if(c.ped)h+='<h3>Pedido</h3><p>'+md(c.ped)+'</p>';
   if(c.ev)h+='<h3>Evidencia y qué sigue</h3><p class="ev">'+md(c.ev)+'</p>';
-  if(c.corta)h+='<p class="ev">Cerrada: el pedido y la evidencia completos están en docs/PENDIENTES.md.</p>';
+  if(c.corta===1)h+='<p class="ev">Cerrada: el pedido y la evidencia completos están en docs/PENDIENTES.md.</p>';
+  if(c.corta===2)h+='<p class="ev">Se ve el principio y lo último; la evidencia completa está en docs/PENDIENTES.md.</p>';
   if(c.junta&&c.junta.length)h+='<h3>Junta</h3><p class="ev">Junta: '+c.junta.map(esc).join(", ")+'</p>';
   if(elegida){
     h+='<h3>Moverla a «'+esc(COLT[elegida])+'»</h3><div class="conf"><label for="nota">¿Por qué? (opcional)</label><input id="nota" type="text" maxlength="200" autocomplete="off"><div class="btns"><button type="button" class="ok" data-confirmar>Mover a '+esc(COLT[elegida])+'</button><button type="button" data-volver>Volver</button></div></div>';
