@@ -35,11 +35,14 @@ Casos (SOLO=k3_b_marca corre uno; varios con comas):
    k3_quitada_grande      una deuda quitada («Visa vieja») con ₡95,000 pagados el 1; Tarjeta A ₡200,000 y Préstamo B ₡300,000:
                           «Pagado ✓ −₡95,000» y «Por pagar −₡25,000»; ₡380,000
    k3_corto               pago al mes ₡100,000 con mínimos de ₡120,000: «Por pagar −₡120,000»; ₡380,000
-  Controles (no cambian con 6y.1; pasan con la v7.82 y con la v7.82.1):
+  Controles (no cambian con 6y.1; pasan con la v7.82 y con la v7.82.1; k3c_sobrepago ya no es control desde la v7.94, ver abajo):
    k3c_normal             mes normal: «Por pagar −₡100,000»; ₡400,000
-   k3c_sobrepago          mes normal, A pagada con ₡20,000 de más: «Pagadas 1 de 2 −₡100,000»; ₡400,000
+   k3c_sobrepago          mes normal, A pagada con ₡20,000 de más (su parte es ₡85,000, paga ₡105,000):
+                          v7.94 · spec 6ak.1 reemplaza 6y.1: D = máx(85,000, 105,000) + 15,000 = 120,000, «Pagado ✓ −₡105,000» y «Por pagar −₡15,000»; ₡380,000
+                          (antes, 6y.1: «Pagadas 1 de 2 −₡100,000»; ₡400,000; con la v7.92 falla por esas dos filas y por lo que te queda)
   La regla en estados al azar:
-   k3_regla_azar          240 estados (semilla 7821) con deudas con saldo: monthParts().debt = Σ plan − Σ rest de las filas con all (dentro de ₡1);
+   k3_regla_azar          240 estados (semilla 7821) con deudas con saldo: monthParts().debt = Σ máx(plan, lo pagado este mes) − Σ rest de las filas con all
+                          (v7.94 · spec 6ak.1 reemplaza 6y.1; antes Σ plan − Σ rest) (dentro de ₡1);
                           la suma de las filas «Tus deudas» de «Tu mes» en pantalla es esa parte (dentro de ₡1); Hoy = el total de «Tu mes»; y
                           monthPayments(), simulate y planEndQ son iguales a los de la copia congelada. Además ~12 % de los estados no tienen
                           deudas con saldo: ahí la parte de deudas es la de la copia congelada (R6 a, no cambia) y la fila «Tus deudas», si se
@@ -110,7 +113,8 @@ CASOS = {
     'k3_corto': (estado([deuda('a', 'Tarjeta A', 'card', 500000, 60000, 5, apr=36), deuda('b', 'Préstamo B', 'loan', 500000, 60000, 15, apr=20)]), [],
                  [('Por pagar −₡120,000', False)], 380000),
     'k3c_normal': (NORMAL(), [], [('Por pagar −₡100,000', False)], 400000),
-    'k3c_sobrepago': (NORMAL(), [('Tarjeta A', 105000, None)], [('Pagadas 1 de 2 −₡100,000', None)], 400000),
+    # v7.94 · spec 6ak.1 reemplaza 6y.1: lo pagado de más a una deuda baja «Lo que te queda» (antes: [('Pagadas 1 de 2 −₡100,000', None)] y 400000)
+    'k3c_sobrepago': (NORMAL(), [('Tarjeta A', 105000, None)], [('Pagado ✓ −₡105,000', True), ('Por pagar −₡15,000', False)], 380000),
 }
 
 
@@ -248,7 +252,9 @@ def estado_azar(r, i):
 RELOJ_AZAR = '2026-10-20T10:00:00-06:00'
 REGLA_JS = "(st)=>{S=JSON.parse(st);tab='savings';render(true);" + K.N_JS + r"""
  const r2=x=>Math.round((+x||0)*100)/100;
- const mp=monthPayments();const suma=mp.reduce((a,x)=>a+(+x.plan||0),0)-mp.filter(x=>x.all).reduce((a,x)=>a+(+x.rest||0),0);
+ const mp=monthPayments();
+ /* v7.94 · spec 6ak.1 reemplaza 6y.1: Σ máx(plan, lo pagado este mes sin «extra», redondeado) − Σ rest; lo pagado = paidTotal en las filas pagadas y part (lo ya pagado) en las pendientes. Antes: Σ plan − Σ rest */
+ const suma=mp.reduce((a,x)=>a+Math.max(+x.plan||0,Math.round(+x.paidTotal||0),Math.round(+x.part||0)),0)-mp.filter(x=>x.all).reduce((a,x)=>a+(+x.rest||0),0);
  const p=monthParts();
  const filas=[...document.querySelectorAll('#payOrder .row-btn')].filter(b=>{const nm=b.querySelector('.name');return nm&&/^(Tus deudas|Your debts)$/.test(n([...nm.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('')))}).map(b=>({m:n((b.querySelector('.amt')||{}).textContent),ok:b.classList.contains('ok')}));
  const tot=document.querySelector('#mnTot');
@@ -274,7 +280,7 @@ async def k3_regla_azar(b):
         if con_saldo and not (a['debt'] is not None and abs(a['debt'] - a['suma']) <= 1):
             malos_regla.append(i)
             if len(ejemplos) < 5:
-                ejemplos.append({'i': i, 'debt': a['debt'], 'suma_plan_menos_rest': a['suma'], 'filas': a['filas'], 'mp': a['mp']})
+                ejemplos.append({'i': i, 'debt': a['debt'], 'suma_maxplanpagado_menos_rest': a['suma'], 'filas': a['filas'], 'mp': a['mp']})
         vistas = sum(abs(K.dinero(x['m']) or 0) for x in a['filas'])
         if con_saldo and not abs(vistas - a['suma']) <= 1:
             malos_pantalla.append(i)
@@ -298,7 +304,7 @@ async def k3_regla_azar(b):
         await pg.goto(K.URL_APP + '/index.html'); await K.esperar(pg, 700)
         await K.cerrar_avisos(pg)
         tm = await K.tu_mes(pg); h = await K.hoy(pg)
-        d = await pg.evaluate("()=>{const mp=monthPayments();return {debt:monthParts().debt,suma:mp.reduce((a,x)=>a+(+x.plan||0),0)-mp.filter(x=>x.all).reduce((a,x)=>a+(+x.rest||0),0)}}")
+        d = await pg.evaluate("()=>{const mp=monthPayments();return {debt:monthParts().debt,suma:mp.reduce((a,x)=>a+Math.max(+x.plan||0,Math.round(+x.paidTotal||0),Math.round(+x.part||0)),0)-mp.filter(x=>x.all).reduce((a,x)=>a+(+x.rest||0),0)}}")  # v7.94 · spec 6ak.1 reemplaza 6y.1: máx(plan, lo pagado)
         con_saldo = any(x['balance'] >= 1 for x in estados[i]['debts'])
         if tm['queda'] != h['queda'] or (con_saldo and abs(d['debt'] - d['suma']) > 1):
             malos_hoy.append({'i': i, 'tu_mes': tm['total'], 'hoy': h['hasta'], 'debt': d['debt'], 'suma': d['suma']})

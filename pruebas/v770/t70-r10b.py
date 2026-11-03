@@ -31,7 +31,7 @@ Al día con 6ad (v7.87, «anotar gratis»), a propósito:
 De la revisión de la matemática del 21 oct (C1), con la hoja de la quincena abierta (*_hoja): M41 (la hoja con «Pasá…» del plan) y M42 («desde el 16» en la primera).
 """
 import datetime
-from _v770 import solo_este, est_pro, gasto, leer_con, filas_peso, M
+from _v770 import solo_este, est_pro, gasto, leer_con, filas_peso, M, deuda, pago
 from _azar import al_azar
 
 D = datetime.date
@@ -53,6 +53,17 @@ def foto(g=(), **k):
 def n3(g=(), **k):
     # q1 = 450,000 − 200,000 = 250,000 y q2 = 550,000 − (200,000 + 200,000) = 150,000
     return est_pro(g, q={'on': True, 'a': 450000}, **dict(dict(salary=1000000, essentials=400000, fund={'balance': 0, 'monthly': 200000, 'log': []}, grp='auto'), **k))
+
+
+def k39(pagado, marca=False):
+    """v7.94 · spec 6ak.1 (el ejemplo de la página): te llegan ₡1,000,000, lo básico ₡400,000, gastos del año ₡28,708 (₡344,496 en diciembre), pago al mes ₡30,000
+    (Tarjeta A ₡10,000 el 5, Tarjeta B ₡20,000 el 20), sin ahorro; PRO «Por quincena» ₡700,000. Se anota `pagado` a la Tarjeta A el 6 (con «Sí, era todo» si marca)."""
+    ds = [deuda('dA', 'Tarjeta A', 'card', 500000 - pagado, 10000, 5, apr=0), deuda('dB', 'Tarjeta B', 'card', 500000, 20000, 20, apr=0)]
+    pg = pago('k39', 'dA', '2026-10-06', pagado)
+    if marca:
+        pg['all'] = 1
+    return est_pro((), q={'on': True, 'a': 700000}, debts=ds, payments=[pg], salary=1000000, essentials=400000, budget=30000, payday=30,
+                   yearly=[{'id': 'y1', 'name': 'Marchamo', 'amount': 344496, 'month': 12}], grp='auto')
 
 
 G = lambda i, d, a, k='otros': gasto(i, d, a, k)
@@ -118,7 +129,17 @@ FIJOS = [
     ('E_pasarse_con_lo_de_despues', D(2026, 10, 19), n2([G(1, '2026-10-03', 300000, 'casa'), G(2, '2026-10-17', 250000, 'comida')]), (2, 150000, -250000, 250000, None)),
     # los dos nombres a la vez (B7): G1 = 150,000 (pasado) + 30,000 (Otros) = 180,000 «Otros y lo que te pasaste»; G2 = 20,000 «Otros»: Primera 320,000, Segunda −120,000
     ('E_nombres', D(2026, 10, 20), n2([G(1, '2026-10-05', 30000), G(2, '2026-10-06', 300000, 'casa'), G(3, '2026-10-07', 250000, 'comida'), G(4, '2026-10-18', 20000)]), (2, 20000, -120000, 120000, None)),
+    # ---- v7.94 · spec 6ak.1 reemplaza 6y.1 (C1 de Revisión: la quincena del PRO), a mano desde el ejemplo del spec; hoy 20 oct, G = 0.
+    # Primera = 700,000 − (200,000 lo básico + dA + 14,354 gastos del año) y Segunda = 300,000 − (200,000 + dB + 14,354), con D = dA + dB y «Lo que te queda» = 1,000,000 − 400,000 − D − 28,708.
+    # ₡25,000 a la Tarjeta A (día 5): «Del 1 al 15» −₡25,000 y «Del 16» −₡20,000 (D = 45,000, lo que te queda ₡526,292): Primera 460,646, Segunda 65,646 (con 6y.1: dA = 10,000 y 475,646 / 50,646)
+    ('k039_25', D(2026, 10, 20), k39(25000), (2, 0, 65646, None, None)),
+    # ₡40,000 a la Tarjeta A: D = 60,000 (₡511,292), dA = 40,000 y dB = 20,000: Primera 445,646, Segunda 65,646
+    ('k039_40', D(2026, 10, 20), k39(40000), (2, 0, 65646, None, None)),
+    # control: ₡5,000 con «Sí, era todo» (la fila con marca sigue con lo pagado, no con su parte): D = 25,000, dA = 5,000 y dB = 20,000: Primera 480,646, Segunda 65,646
+    ('k039_marca', D(2026, 10, 20), k39(5000, True), (2, 0, 65646, None, None)),
 ]
+# v7.94 · spec 6ak.1: la Primera de cada caso k039 (q1'), escrita a mano; con la regla vieja (6y.1) los dos primeros darían 475,646 (la Primera no se movía con lo pagado de más)
+PRIMERA_K039 = {'k039_25': 460646, 'k039_40': 445646, 'k039_marca': 480646}
 
 
 # 6ad.2 nota E: la hoja de la quincena trae en cada caja su fila de G solo si es > 0, con el nombre de B7 de su parte: (G1, clave del nombre), (G2, clave)
@@ -176,6 +197,10 @@ async def caso(nueva):
         got = None if not q else (q['h'], (q['q1'] - q['q1p']) if q['h'] == 1 else (q['q2'] - q['q2p']), q['q1p'] if q['h'] == 1 else q['q2p'], q['move'], q['short'])
         R[f'info_{k}'] = got if app['has'] else 'sin proQuin'
         R[f'ok_{k}'] = app['has'] and got == want and comparar(est, hoy, app) == []
+        if k in PRIMERA_K039:   # v7.94 · spec 6ak.1: el número de la Primera, escrito a mano, y «Lo que te queda» = 1,000,000 − 400,000 − D − 28,708 con la D del spec
+            D_ = {'k039_25': 45000, 'k039_40': 60000, 'k039_marca': 25000}[k]
+            R[f'info_{k}_primera'] = q and q['q1p']
+            R[f'ok_{k}_primera_a_mano'] = bool(q) and q['q1p'] == PRIMERA_K039[k] and app['parts']['debt'] == D_ and app['parts']['free'] == 571292 - D_
         if k in HOJA_QUIN:
             # (C1, M41 y M42) con la hoja de la quincena abierta: la frase de la hoja es la de debajo de las cajitas (N8, T20 A: «la misma frase»)
             # y la fila «Lo gastado» dice «desde el 1» del 1 al 15 y «desde el 16» después (70-Q21)

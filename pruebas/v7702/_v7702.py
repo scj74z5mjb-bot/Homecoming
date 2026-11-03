@@ -169,7 +169,8 @@ def modelo_mes(est, hoy, todas_pagadas=None, partes=None):
     todas_pagadas: si «debtsDone» (todas las filas del mes pagadas y lo pagado ≥ el pago al mes); el caso lo sabe por cómo armó los pagos.
     partes: {id de deuda: su parte del plan del mes}, para las deudas vivas con un pago «Sí, era todo» (all: 1) de este mes (6t.5 puntos 1 y 2):
     resto = máx(0, round(parte − lo pagado este mes sin «extra»)); D' = D − Σ resto; con deudas con saldo, 6t.1 y lo que te queda usan D'.
-    El caso escribe cada parte a mano (de la regla de bola de nieve, con deudas al 0 %); sin la parte de una deuda marcada, el modelo se niega."""
+    El caso escribe cada parte a mano (de la regla de bola de nieve, con deudas al 0 %); sin la parte de una deuda marcada, el modelo se niega.
+    Sin partes tampoco modela un pago de más (6ak.1): si lo pagado este mes a las deudas vivas pasa del pago al mes, se niega (ValueError)."""
     corte = iso(ultimo_dia_pago(hoy, est['payday']))
     hoy_s = iso(hoy)
     inc, ess = jsround(est['salary']), jsround(est['essentials'])
@@ -191,8 +192,24 @@ def modelo_mes(est, hoy, todas_pagadas=None, partes=None):
             if not partes or d['id'] not in partes:
                 raise ValueError('falta la parte de ' + d['id'])
             restos[d['id']] = max(0, jsround(partes[d['id']] - sum(p['total'] for p in mias)))
+    # v7.94 · spec 6ak.1: sin `partes` el modelo no sabe la parte de cada deuda, solo que las de las deudas vivas suman a lo más el pago al mes (D0). Si lo
+    # pagado este mes (sin «extra») a las deudas vivas pasa de D0, alguna pagó más que su parte y D sube en lo que se pasó (6ak.1): el modelo no puede
+    # decir cuánto, y modelar la regla vieja de 6y.1 daría un «Lo que te queda» que la app ya no da. Se niega, como con la marca.
+    if not partes:
+        pagado_vivas = {d['id']: jsround(sum(p['total'] for p in est['payments'] if p['debt'] == d['id'] and not p.get('extra') and mes1 <= p['date'] <= hoy_s))
+                        for d in est['debts'] if d['balance'] > .005}
+        if sum(pagado_vivas.values()) > D0:
+            raise ValueError('falta partes: las deudas vivas pagaron ' + str(pagado_vivas) + ' este mes, más que el pago al mes (' + str(D0) +
+                             '); alguna pagó más que su parte (6ak.1) y el modelo no sabe cuánto: pasá partes={id de deuda: su parte}')
+    # v7.94 · spec 6ak.1 reemplaza 6y.1: la parte de deudas es Σ máx(plan, lo pagado a esa deuda este mes) − rest; lo pagado de más a una deuda con parte
+    # conocida (partes) sube D en lo que se pasó. Antes (6y.1): D = D0 − Σ rest («una fila pagada de más cuenta su parte»).
+    de_mas = 0
+    for d in est['debts']:
+        if partes and d['id'] in partes:   # también la que terminó este mes (saldo en ₡0): sin marca pesa máx(parte, pagado)
+            pagado = jsround(sum(p['total'] for p in est['payments'] if p['debt'] == d['id'] and not p.get('extra') and mes1 <= p['date'] <= hoy_s))
+            de_mas += max(0, pagado - partes[d['id']])
     if live:
-        D = D0 - sum(restos.values())
+        D = D0 - sum(restos.values()) + de_mas
     deuda_parte = D if live else P_ciclo
     F = [('brk_income', None, inc, False), ('mn_o_ess', None, -ess, False)]
     # Tus deudas

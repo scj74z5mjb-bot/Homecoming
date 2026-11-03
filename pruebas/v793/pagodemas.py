@@ -584,7 +584,7 @@ async def caso_azar(b):
                 if bpg is not None:
                     v = await leer_estado(bpg, st)
                     keys = ('deudas', 'deudas_ok', 'total', 'cajitas', 'hoy', 'foco')
-                    cf = lambda k_, x: x.casefold() if k_ == 'foco' and isinstance(x, str) else x   # v7.94 · spec 6al.1: «Tu próximo pago» ya no sale en mayúscula; innerText lo veía distinto de la v7.92
+                    cf = lambda k_, x: (x[len('tu próximo pago'):] if x[:len('tu próximo pago')].casefold() == 'tu próximo pago' else x) if k_ == 'foco' and isinstance(x, str) else x   # v7.94 · spec 6al.1: solo el rótulo «Tu próximo pago» cambia de mayúsculas (revisor, hallazgo 6: el resto se compara tal cual)
                     if any(cf(k_, a[k_]) != cf(k_, v[k_]) for k_ in keys) or a['F']['filas'] != v['F']['filas']:
                         malos['igual_v792_sin_de_mas'].append(tag)
                         if len(ejemplos) < 14:

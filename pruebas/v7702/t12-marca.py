@@ -17,8 +17,10 @@ Para cada deuda viva con un pago all: 1 de este mes: resto = máx(0, round(parte
   i) con el PRO y «Por quincena» ₡450,000: dA = mín(D', partes de lo que vence hasta el 15 = Tarjeta A 30,000), dB = D' − dA = 45,000;
      «Primera» ₡211,250, «Segunda» ₡176,250 (suman ₡387,500)                                                                      (falla)
   h) el mes siguiente vuelve D: el pago de a con reloj 3 nov 2026 → una fila −₡100,000                                         (como hoy)
-  k) marca y después de más: Tarjeta B ₡20,000 all y ₡30,000 (50,000 de 45,000) → resto máx(0, −5,000) = 0, D' = D: −₡50,000 / −₡50,000
-                                                                         (falla por las dos filas de 6t.1; lo que te queda ya da)
+  k) marca y después de más: Tarjeta B ₡20,000 all y ₡30,000 (50,000 de 45,000) → resto máx(0, −5,000) = 0.
+     v7.94 · spec 6ak.1 reemplaza 6y.1: D' = Σ máx(parte, pagado) − resto = 30,000 + 50,000 + 25,000 = 105,000 (antes D' = D = 100,000):
+     −₡50,000 / −₡55,000; lo que te queda ₡357,500 (antes −₡50,000 / −₡50,000; ₡362,500)
+                                                                         (falla con la v7.92: dos filas −₡50,000 / −₡50,000 y ₡362,500)
   j) validadores (6t.5 punto 6): okShared y okFile aceptan y.next = 1 y p.all = 1, y rechazan next 2, «1» o true y all 2, «1» o true
      (control: el mismo estado sin esos datos pasa)                                                                                 (falla)
 """
@@ -65,7 +67,7 @@ ESC = [   # (clave, estado, todas pagadas, D' esperado, reloj)
     ('a_pro', lambda: pro(con(('y', '2026-10-28', 20000, 1))), False, 75000, RELOJ),
     ('g_pro', lambda: pro(con(('x', '2026-10-10', 30000), ('z', '2026-10-25', 25000), ('y', '2026-10-20', 20000, 1))), True, 75000, RELOJ),
     ('h_mes_siguiente', lambda: con(('y', '2026-10-28', 20000, 1)), False, 100000, '2026-11-03T10:00:00-06:00'),
-    ('k_marca_y_de_mas', lambda: con(('y', '2026-10-05', 20000, 1), ('y', '2026-10-20', 30000)), False, 100000, RELOJ),
+    ('k_marca_y_de_mas', lambda: con(('y', '2026-10-05', 20000, 1), ('y', '2026-10-20', 30000)), False, 105000, RELOJ),   # v7.94 · spec 6ak.1 reemplaza 6y.1: era 100000 (D' = D)
 ]
 BARRA = {'a_pro': 20000 / 75000, 'g_pro': 1.0}
 
