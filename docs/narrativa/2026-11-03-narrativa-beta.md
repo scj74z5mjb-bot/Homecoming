@@ -340,3 +340,16 @@ Pedidos de Wil y lo hecho:
 - **Archivos.** `/mnt/project-files/narrativa/reels/reel-E-v3.mp4` y `reel-E2-v3.mp4`; `motor-reels.tgz` (código y videos fuente). También en el lienzo de maquetas.
 - **Revisión independiente (dos pasadas).** Primera: fantasmas en la calle y llamado final corto; se arreglaron los dos. Segunda: sin bloqueos ni arreglos pendientes; queda un rastro leve bajo el zapato en 4 cuadros (0,13 s).
 - **Créditos de Weave de esta vuelta:** 176.
+
+## 15. Reels, cuarta vuelta (3 nov 18:52–19:35Z)
+
+Pedidos de Wil (18:52–18:54Z) y lo hecho:
+
+- **«h» del contador.** Estaba 53 px más alta que los números; ahora comparte la línea base (medido al píxel en E y E2).
+- **Bolsito con el logo viejo.** Imagen nueva del colgador con el logo vigente (la «h» abstracta de la app), en crema y albaricoque sobre el bolso azul.
+- **Frase «Con 4 preguntas ves tus horas».** Consulta con Fable: «¿qué horas?» ya lo responde el contador; «¿qué preguntas?» no, porque solo se ve una. Propuesta recomendada: «Decís cuánto debés y cuánto ganás.», y el teléfono muestra también la pregunta del salario (605,500). Segunda opción: «Cuatro preguntas que ya sabés contestar.» Tarjeta a Wil; los reels v4 llevan la recomendada mientras tanto.
+- **Caminata lenta y hacia la derecha; sin muro con el vecino.** Imagen de la calle con un muro y un pilar entre su casa y la de la izquierda; animación nueva (Kling) donde camina derecho a su puerta y la abre, a velocidad real; interpolada a 30 cuadros por segundo con Topaz.
+- **Canción de E2.** Nueva, en el estilo de la de E.
+- **Error encontrado por la revisión.** El motor redondeaba mal el tiempo de los videos y repetía o saltaba la mitad de los cuadros. Era la causa principal de que se viera poco fluida desde la primera versión. Arreglado (0 cuadros repetidos). La música de E se pasaba de volumen y terminaba 1 s antes; arreglada (−14,7 LUFS, pico −1,0 dBTP).
+- **Archivos.** `/mnt/project-files/narrativa/reels/reel-E-v4.mp4` y `reel-E2-v4.mp4`.
+- **Créditos de Weave de esta vuelta:** unos 340 (dos animaciones, Topaz, cinco imágenes, dos canciones).
