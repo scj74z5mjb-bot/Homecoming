@@ -4,6 +4,8 @@
 
 Es un análisis. No se construye ni se publica nada. Los ejemplos de posts son borradores para discutir, no textos aprobados.
 
+**Cambio después de la revisión de Fable (3 nov ~05:00Z).** Fable encontró que mi primera recomendación, «Tu compañero de quincena», prometía algo que la beta no hace: la app trabaja por mes y la quincena completa va después de la beta (spec, línea 529); las cajitas de la quincena son del PRO (línea 1393). Lo comprobé en el spec y tiene razón. Cambié la narrativa A a **«Cuando te pagan»**: el evento de calendario del día de pago y la lista «Cuando te pagan» sí existen (línea 523). También pasé los posts al lenguaje de la app («horas a casa», montos con coma). La opinión de Fable va completa y aparte al final (sección 9), sin fundirla con la mía.
+
 ---
 
 ## 1. La objeción «ChatGPT o Claude ya hacen esto»
@@ -29,7 +31,7 @@ La frase que resume la diferencia: **el chatbot te contesta si sabés qué pregu
 ### Lo que hay que vigilar
 
 - OpenAI compró en octubre de 2025 a Roi, una app que se vendía como compañero financiero con IA (TechCrunch, 3 oct 2025). Fue para quedarse con el equipo; Roi cerró. No encontré ninguna función de finanzas anunciada en ChatGPT por eso. Pero es una señal: la palabra «compañero» y las finanzas personales son terreno al que va la IA grande. La ventaja de Homecoming no puede ser «hacemos lo que la IA no puede». Tiene que ser «hacemos esto para esta gente, en este país, y lo hacemos fácil».
-- **Homecoming está hecho con IA.** Si la narrativa ataca a la IA y alguien lo descubre, se ve hipócrita. No hay que posicionarse contra la IA. Hay que hablar de lo que la app hace.
+- **No hay que posicionarse contra la IA.** Hay que hablar de lo que la app hace. La razón principal es de tamaño y de marca: pelear contra ChatGPT te pone a su lado en la comparación. (Primero escribí que también sería hipócrita porque Homecoming se construye con IA. Fable dice que eso exagera, y tiene razón: usar IA para construir no impide decir que un chat no es un plan.)
 
 ---
 
@@ -50,7 +52,7 @@ La frase que resume la diferencia: **el chatbot te contesta si sabés qué pregu
 En orden de fuerza. Cada una con lo que la respalda hoy.
 
 1. **No hay que saber de finanzas para empezar.** Tres preguntas y un plan. Ni tasa, ni amortización, ni «¿qué le pregunto?». Respaldo: onboarding de 3 preguntas; «No la sé» usa la tasa tope legal. Es la respuesta más honesta a la objeción, porque ataca la caja en blanco del chatbot sin nombrarlo.
-2. **Vive al ritmo del pago tico.** Quincena, aguinaldo, marchamo, Riteve, salario escolar. Respaldo: Tu plata reparte el aguinaldo y aparta los gastos del año. Ojo: la quincena en un solo número todavía espera tu elección (tarjeta A/B/C abierta).
+2. **Vive al ritmo del pago tico.** Quincena, aguinaldo, marchamo, Riteve, salario escolar. Respaldo: Tu plata reparte el aguinaldo y aparta los gastos del año. Ojo: en la beta la app trabaja por mes; la quincena completa va después (spec, línea 529). Hoy se puede prometer el día de pago, no la quincena.
 3. **Se acuerda y aparece.** «Ya pagué», «Me cayó plata extra», recordatorios en el calendario, Progreso. El chatbot olvida el contexto o no lo tiene; esta app es la libreta.
 4. **No te regaña y no te engancha con trucos.** Sin rachas que se rompen, sin escasez falsa, sin avisos a la hora de la ansiedad (spec §9). Esto es raro en apps de plata y se puede decir en una frase.
 5. **Tus números no salen del teléfono.** Sin cuenta, sin banco conectado. Mint cerró en 2024 y sus usuarios perdieron su historial (de memoria). Ojo: con el respaldo automático del PRO los datos salen cifrados; la frase solo vale para la versión gratis. App tiene que confirmar la frase exacta antes de publicarla.
@@ -62,34 +64,34 @@ Las horas siguen siendo el mejor **gancho**: una cifra que nadie te dio antes. P
 
 ## 4. Tres narrativas
 
-### A (recomendada). «Tu compañero de quincena»
+### A (recomendada). «Cuando te pagan» (antes: «Tu compañero de quincena»)
 
-**Idea:** Homecoming aparece cuando te pagan y te dice, en una frase, qué hacer con esa plata. Vos decidís. Las horas son el gancho; la quincena es la promesa.
+**Idea:** el día de pago, Homecoming te dice en una frase qué hacer con esa plata. Vos decidís. Las horas son el gancho; el día de pago es la promesa. La palabra «quincena» se usa como escena («llegó la quincena»), nunca como función, hasta que la app la tenga.
 
-**Por qué primero:** es local, concreta y repetible (hay un momento cada quincena para publicar). Contesta la objeción sin nombrar a la IA. Y la fecha calza: el marchamo 2027 salió al cobro el 2 de noviembre y el aguinaldo llega a más tardar el 20 de diciembre. La beta sale justo en la temporada de más plata y más presión del año.
+**Por qué primero:** es local, concreta y repetible (hay un momento cada pago para publicar). Contesta la objeción sin nombrar a la IA. Y la fecha calza: el marchamo 2027 salió al cobro el 2 de noviembre y el aguinaldo llega a más tardar el 20 de diciembre. La beta sale justo en la temporada de más plata y más presión del año.
 
-**Riesgo:** depende de que la quincena se entienda en la app. Si la tarjeta A/B/C queda en algo que la gente no entiende, esta narrativa promete lo que la pantalla no cumple.
+**Riesgo:** el aviso del día de pago es un evento de calendario, no una notificación de la app. Solo llega si la persona agregó el calendario. Los posts no pueden insinuar que la app «te avisa sola».
 
 Posts de ejemplo:
 
 > **Facebook, imagen + texto**
 > Llegó la quincena.
 > Ya salió el alquiler, la luz y el súper.
-> Te quedan ₡85.000 y tenés tres deudas.
+> Te quedan ₡85,000 y tenés tres deudas.
 > ¿A cuál le pagás primero?
 > Homecoming te lo dice en una frase. Vos decidís.
 > El plan es gratis.
 
 > **Reel / TikTok, 15 s** (escena: parada de bus en Desamparados, 6:10 p. m., block pintado y verja de lanzas atrás)
-> Cuadro 1: alguien ve el teléfono: «Hoy te pagan».
-> Cuadro 2: abre Homecoming. Pantalla Hoy: «Este mes: ₡40.000 a la tarjeta».
-> Cuadro 3: toca «Ya pagué». El tarrito se llena. «Te devolviste 11 horas.»
-> Texto final: «Tu compañero de quincena.»
+> Cuadro 1: alguien ve su calendario: «Hoy te pagan. Abrí Homecoming y seguí la lista.»
+> Cuadro 2: abre Homecoming. Pantalla Hoy: qué pagar este mes.
+> Cuadro 3: toca «Ya pagué». El tarrito se llena. «Pago registrado. 11 horas a casa.»
+> Texto final: «Cuando te pagan, Homecoming te dice qué sigue.»
 
 > **Diciembre, carrusel de 3**
 > 1. «El aguinaldo llega una vez al año. Las deudas, cada mes.»
-> 2. «Homecoming te dice cuánto apartar para el marchamo y cuánto puede ir a la deuda.»
-> 3. «Lo demás es tuyo. Disfrutalo.»
+> 2. «Homecoming te muestra cuánto apartar para el marchamo y cuánto podría ir a la deuda.»
+> 3. «Vos decidís cuánto. El resto también es tuyo.»
 
 ### B. «Las horas que te devolvés»
 
@@ -100,14 +102,14 @@ Posts de ejemplo:
 **Lo bueno:** explica el nombre en inglés, que para buena parte del público necesita explicación.
 
 > **Facebook / Instagram, imagen con un número grande**
-> Tu tarjeta no te cuesta ₡1.200.000.
-> Si ganás ₡600.000, te cuesta 346 horas de trabajo.
-> Cada pago te devuelve horas.
+> Tu tarjeta no te cuesta ₡1,200,000.
+> Si ganás ₡600,000, te cuesta 346 horas de trabajo.
+> Cada pago trae horas a casa.
 > Homecoming las cuenta por vos.
 
 > **TikTok, 20 s** (alguien en la cocina de una casa de block con techo de zinc, sacando la cuenta en una libreta)
 > «Hice la cuenta. Le debo 346 horas a la tarjeta.»
-> «Este mes pagué ₡25.000 de más. Son 7 horas que vuelven a ser mías.»
+> «Este mes pagué ₡25,000 de más. Son 7 horas a casa.»
 > Texto final: «Homecoming. Volver a casa.»
 
 ### C. «Sin saber de finanzas»
@@ -119,7 +121,7 @@ Posts de ejemplo:
 > **Post corto**
 > No sabés tu tasa de interés. No pasa nada: casi nadie la sabe.
 > Homecoming te hace 3 preguntas y arma tu plan.
-> Si no sabés la tasa, usa el tope legal del BCCR para no quedarse corto.
+> Si no sabés la tasa, la app usa la más alta que permite la ley. Así tu plan no se queda corto.
 
 > **Respuesta lista para el comentario «eso lo hace ChatGPT»**
 > Sí, ChatGPT te hace la cuenta si sabés qué preguntarle y le volvés a escribir tus números cada mes. Homecoming te pregunta a vos, se acuerda de lo que pagaste, te avisa el día de pago y la cuenta está revisada. Y el plan es gratis. Son cosas distintas: una contesta, la otra acompaña.
@@ -146,9 +148,17 @@ Posts de ejemplo:
 
 ---
 
+## 6b. La imagen (qué se ve)
+
+Fable marcó que esto quedó corto. Mi propuesta, para discutir:
+- **La cara de la marca es el tarrito** (ya es el compañero en la app). La casa tica es el escenario, no el protagonista.
+- **Dos tipos de pieza:** ilustración del barrio con el tarrito para el gancho, y capturas reales de la app para la prueba («esto es lo que ves»). Nunca una captura retocada que la app no muestre.
+- **Formatos:** vertical 9:16 para reels y TikTok; 4:5 para el feed de Facebook e Instagram; una imagen cuadrada simple que se lea bien reenviada por WhatsApp.
+- El arte sale de un modelo de imagen con prompt y referencias, como el resto de la app (regla 7 de CLAUDE.md). Diseño haría los prompts cuando elijás la narrativa.
+
 ## 7. Lo que recomiendo
 
-Narrativa A, «Tu compañero de quincena», con las horas como gancho de los posts y la respuesta de C fija para los comentarios sobre la IA. Sacar del discurso el argumento «más barato que Claude o GPT» y cambiarlo por «el plan es gratis». Mostrar el compañerismo con lo que la app hace, no con la palabra. Antes de invertir en arte o en anuncios, probar las tres frases con 10 personas de la beta.
+Narrativa A, «Cuando te pagan», con las horas como gancho de los posts y la respuesta de C fija para los comentarios sobre la IA. Sacar del discurso el argumento «más barato que Claude o GPT» y cambiarlo por «el plan es gratis». Mostrar el compañerismo con lo que la app hace, no con la palabra. Antes de invertir en arte o en anuncios, probar las tres frases con 10 personas de la beta.
 
 ---
 
@@ -172,3 +182,40 @@ Narrativa A, «Tu compañero de quincena», con las horas como gancho de los pos
 | Verificación 4-tico (28 set 2026), interna | Marchamo al cobro el 2 nov 2026; aguinaldo a más tardar el 20 dic | Basada en La República y La Nación; algunas notas de La Nación llevan la marca «nota ia». Cifras cruzadas en la verificación. |
 | Verificación 6-apps (28 set 2026), interna | Datos de deuda de hogares (El Financiero, 13 jun 2026) | La misma nota de El Financiero tiene errores de precios de apps; sus cifras de deuda vienen de UCR, INEC y Sugef, que no se abrieron. |
 | De memoria, sin comprobar hoy | ChatGPT gratis; Claude Pro US$20; Mint cerró en 2024 | Lo marco así porque no lo abrí. |
+
+---
+
+## 9. La opinión de Fable, aparte y completa
+
+Revisor independiente: Fable, contexto nuevo, esfuerzo high, 3 nov 2026 ~04:52–04:55Z. Primero escribió su opinión sin leer este documento; después lo revisó. Va tal cual, sin editar. Sus puntos 1, 2, 4, 5 y 6 ya se aplicaron arriba; el 3 se aplicó en parte (la conclusión se mantiene, el argumento de la hipocresía se quitó).
+
+### Su opinión propia (antes de leer el documento)
+
+(a) La objeción es medio válida. Un chat sí calcula horas de vida y arma una bola de nieve si uno sabe pedirlo. El punto es que este público no sabe pedirlo, no vuelve cada mes solo y el chat no guarda las deudas ni avisa. Respuesta honesta: «un chat te explica; Homecoming te acompaña con tu plan guardado». No negar que alguien disciplinado con ChatGPT llega al mismo lugar.
+
+(b) Fuerte: hecho para Costa Rica (aguinaldo, marchamo, tope BCCR, colones), estado + recordatorios, no da órdenes. Débil: «sale más barato que Claude/GPT», porque ChatGPT gratis existe y además mete a los chatbots en la conversación, que es lo que Wil no quiere. «Construida con IA» no le importa al usuario y puede restar confianza.
+
+(c) Diferenciación: el calendario tico, privacidad (nada en servidor), 3 preguntas, tono sin culpa (sin rachas, tarrito).
+
+(d) Narrativa: no mencionar ChatGPT/Claude. Hablar del problema en lenguaje de barrio. Post 1: «¿Cuántas horas de tu vida le debés a la tarjeta? Metés el salario, metés lo que debés, y te lo dice en horas. Gratis, sin cuenta, todo queda en tu teléfono.» Post 2: «En diciembre cae el aguinaldo. Homecoming te dice cuánto se lleva la tarjeta y cuánto te queda si pagás primero la más chiquitica.» No prometer «salís de deudas».
+
+### Veredicto
+
+Se puede entregar diciendo X: el análisis es sólido y honesto, pero la narrativa recomendada (A, «compañero de quincena») promete algo que la app gratis no hace hoy. Hay que entregarlo con esa advertencia arriba, no escondida en un «riesgo».
+
+### Dónde no estuvo de acuerdo (del más grande al más chico)
+
+1. Narrativa A promete quincena; la app trabaja por mes. Spec líneas 513, 529 y 1393. Recomienda «día de pago» o «cuando te pagan», que sí existe (línea 523), o mezclar B + C: horas como gancho, 3 preguntas como promesa.
+2. «Aparece cuando te pagan» es más de lo que hay: la app no manda notificaciones; manda un .ics al calendario.
+3. Sesgo Claude, suave pero está: el argumento de la hipocresía protege a la IA más de lo necesario. La tabla de la sección 1 es justa. «Yo también soy Claude y también concluí que no hay que comparar precios; desconfiá de los dos en ese punto y que Wil lo decida con la beta.»
+4. Los posts no usaban el lenguaje de la app: el toast real dice «Pago registrado. {hours} horas a casa.» y la app escribe los montos con coma (₡90,000). «Horas a casa» además explica el nombre sin decirlo en inglés.
+5. Suenan a Costa Rica, con dos excepciones: «usa el tope legal del BCCR para no quedarse corto» (sujeto ambiguo) y «Lo demás es tuyo. Disfrutalo.» (puede leerse como permiso para gastar).
+6. «Cómo pelotear la imagen» quedó corto: no decía qué se ve (tarrito o casa, capturas o ilustración, formatos).
+
+### Dónde estuvo de acuerdo (verificado por Fable)
+
+Spec §9 (sin rachas que se rompen ni escasez falsa); Tu plata con aguinaldo y gastos del año; el tarrito como compañero (DECISIONES, línea 281); la cuenta del post B (346 h y 7 h); «más barato que Claude/GPT» es débil y «el plan es gratis» es mejor; las fuentes están bien evaluadas; el sesgo occidental está declarado y la prueba con 10 personas de la beta lo compensa.
+
+### Lo que Fable no pudo revisar
+
+Qué es la tarjeta A/B/C de la quincena y si sigue abierta; precio de ChatGPT Go en CR y cifras de redes (no lo intentó); si el marchamo 2027 salió al cobro el 2 de noviembre; cómo suena cada frase a un tico de a pie.
