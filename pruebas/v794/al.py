@@ -16,6 +16,8 @@ Casos (SOLO=rotulos,montos,ritmo,horas elige):
   horas    6al.4: `#hoursCard .sub` dice exactamente «{hrs(hoursFloor())} h menos desde que empezaste» (EN «… h down since you started»); el {n} es el del
            tarrito; con otro salario cambia con hoursFloor(); con n = 1 dice «1 h…»; sin pagos, con menos de una hora pagada y sin salario no sale esa
            línea; a 320 no hay scroll horizontal y la línea cabe.
+           6al.4 (c3f80f56): sin pagos, «unos {m} meses de trabajo» / «about {m} months of work» con {m} = round(horas de la cajita ÷ 173), solo si {m} >= 2:
+           datos de ejemplo sin pagos (1,935 h → 11), el borde (m = 0 y 1 no sacan nada; m = 2 sale), sin salario y sin saldo no salen, 320 px.
 Todo caso también exige cero errores de consola.
 
 ok_control_* pasan con la v7.93 y con la v7.94 (prueban que el montaje es el correcto: la pestaña, el elemento, los datos); los demás ok_* son lo nuevo
@@ -38,10 +40,21 @@ PESTANAS = ['today', 'debts', 'savings', 'progress']
 # ---------------------------------------------------------------- lo que dice el spec (6al.4), escrito a mano
 H_DOWN = {'es': '{n} h menos desde que empezaste', 'en': '{n} h down since you started'}
 SIN_LINEA = {'es': 'desde que empezaste', 'en': 'since you started'}
+H_MONTHS = {'es': 'unos {m} meses de trabajo', 'en': 'about {m} months of work'}   # 6al.4 (c3f80f56): sin pagos, {m} = round(horas de la cajita ÷ 173), solo si {m} >= 2
+MESES = {'es': 'meses de trabajo', 'en': 'months of work'}
 
 
 def esperado(lang, n):
     return H_DOWN[lang].replace('{n}', n)
+
+
+def meses(lang, m):
+    return H_MONTHS[lang].replace('{m}', str(m))
+
+
+def redondeo(x):
+    """Math.round de JavaScript (la mitad hacia arriba); round() de Python redondea la mitad al par."""
+    return int(x + 0.5)
 
 
 def hrs_py(x):
@@ -246,7 +259,8 @@ HORAS_JS = r"""()=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' 
         corta:x.scrollWidth>x.clientWidth+1})).filter(x=>x.t):[];
   const de=document.documentElement;
   let n=null,h=null;try{n=hoursFloor();h=hrs(n)}catch(e){}
-  return {hay:!!hc&&vis(hc),subs,n,hrs:h,textoCaja:hc?N(hc.innerText).slice(0,200):null,sw:de.scrollWidth,cw:de.clientWidth,
+  const rl=hc?hc.querySelector('[data-roll]'):null;
+  return {hay:!!hc&&vis(hc),subs,n,roll:rl?+rl.getAttribute('data-roll'):null,hrs:h,textoCaja:hc?N(hc.innerText).slice(0,200):null,sw:de.scrollWidth,cw:de.clientWidth,
           cardR:hc?hc.getBoundingClientRect().right:null}}"""
 JAR_JS = r"""()=>{const j=document.getElementById('jarHero');const t=j?j.textContent.replace(/\s+/g,' ').trim():'';const m=t.match(/^([\d,]+)/);return {t:t.slice(0,60),n:m?m[1]:null}}"""
 
@@ -265,6 +279,24 @@ async def lee_horas(b, e, lang, tema='light', W=440, H=956):
     j = await pg.evaluate(JAR_JS)
     await ir_tab(pg, 'today')
     return ctx, pg, errs, h, j
+
+
+def meses_lineas(h, lang):
+    """Las líneas `.sub` de la cajita que dicen «meses de trabajo»."""
+    return [x['t'] for x in h['subs'] if MESES[lang] in x['t']]
+
+
+def con_horas(e, horas):
+    """Los datos de ejemplo sin pagos y con los saldos escalados para que la cajita muestre ~`horas` h (deuda ÷ hora de trabajo)."""
+    e = con_pagos(e, [])
+    hora = e['salary'] / (e.get('hours') or 173)
+    f = horas * hora / sum(d['balance'] for d in e['debts'])
+    for d in e['debts']:
+        d['balance'] = d['balance'] * f
+        for k in ('orig', 'original', 'start', 'principal'):
+            if k in d and isinstance(d[k], (int, float)):
+                d[k] = d[k] * f
+    return e
 
 
 def linea(h, lang):
@@ -309,13 +341,93 @@ async def c_horas(b):
         fin(R, errs, f'horas_{lang}_una_hora')
         await ctx.close()
 
-    # --- sin pagos y con menos de una hora pagada: no sale (lo que Wilmer elija para n = 0 queda pendiente; aquí solo se pide que no salga ESTA línea)
+    # --- sin pagos y con menos de una hora pagada: no sale la línea de «h menos» (la de meses se prueba aparte, abajo)
     for nombre, ee in (('sin_pagos', con_pagos(e, [])), ('menos_de_una_hora', con_pagos(e, [(d1, '2026-10-05', round(hora * 0.4))]))):
         for lang in LANGS:
             ctx, pg, errs, h, j = await lee_horas(b, ee, lang)
             ok(R, f'control_horas_{lang}_{nombre}_hoursFloor_0', h['n'] == 0 and h['hay'], h)
             ok(R, f'horas_{lang}_{nombre}_no_sale', h['hay'] and not linea(h, lang), [h['subs'], h['textoCaja']])
             fin(R, errs, f'horas_{lang}_{nombre}')
+            await ctx.close()
+
+    # --- 6al.4 (c3f80f56) · sin pagos: «unos {m} meses de trabajo», {m} = round(horas de la cajita ÷ 173), solo con {m} >= 2
+    for lang in LANGS:
+        ctx, pg, errs, h, j = await lee_horas(b, con_pagos(e, []), lang)
+        ok(R, f'control_meses_{lang}_sin_pagos_cajita', h['hay'] and h['n'] == 0 and h['roll'] is not None, h)
+        ok(R, f'meses_{lang}_sin_pagos_1935_h', h['roll'] == 1935, h['roll'])           # el spec dice que los datos de ejemplo sin pagos dan 1,935 h
+        ok(R, f'meses_{lang}_sin_pagos_unos_11_meses', h['subs'] and [x['t'] for x in h['subs']] == [meses(lang, 11)], [meses(lang, 11), h['subs']])
+        ok(R, f'meses_{lang}_sin_pagos_no_sale_h_menos', not linea(h, lang), h['subs'])
+        fin(R, errs, f'meses_{lang}_sin_pagos')
+        await ctx.close()
+    # con pagos (n >= 1) sale la línea de h menos, no la de meses
+    for lang in LANGS:
+        ctx, pg, errs, h, j = await lee_horas(b, e, lang)
+        ok(R, f'control_meses_{lang}_con_pagos_n_1_o_mas', h['n'] >= 1, h)
+        ok(R, f'meses_{lang}_con_pagos_no_sale_meses', not meses_lineas(h, lang) and bool(linea(h, lang)), h['subs'])
+        fin(R, errs, f'meses_{lang}_con_pagos')
+        await ctx.close()
+    # menos de una hora pagada (n = 0): también meses (de las horas que quedan en la cajita)
+    ee = con_pagos(e, [(d1, '2026-10-05', round(hora * 0.4))])
+    for lang in LANGS:
+        ctx, pg, errs, h, j = await lee_horas(b, ee, lang)
+        m = redondeo(h['roll'] / 173) if h['roll'] is not None else None
+        ok(R, f'control_meses_{lang}_menos_de_una_hora_n_0', h['n'] == 0 and m is not None and m >= 2, h)
+        ok(R, f'meses_{lang}_menos_de_una_hora_dice_meses', [x['t'] for x in h['subs']] == [meses(lang, m)], [meses(lang, m), h['subs']])
+        fin(R, errs, f'meses_{lang}_menos_de_una_hora')
+        await ctx.close()
+    # el borde: {m} 0, 1 (no sale nada), 2 (sale; 262 h = 1.51 meses) y más; 256 h = 1.48 meses dan 1. Cada caso lee las horas que la cajita muestra
+    # y calcula {m} de ahí (no del objetivo); el "sale / no sale" depende de ese {m}.
+    for horas in (0, 50, 86, 120, 200, 256, 262, 300, 520, 2500):
+        for lang in LANGS:
+            ctx, pg, errs, h, j = await lee_horas(b, con_horas(e, horas), lang)
+            roll = h['roll']
+            ok(R, f'control_meses_{lang}_{horas}h_cajita', h['hay'] and h['n'] == 0 and roll is not None and abs(roll - horas) <= 1, [roll, h])
+            if roll is None or horas == 0:
+                m = 0
+            else:
+                m = redondeo(roll / 173)
+            if m >= 2:
+                ok(R, f'meses_{lang}_{horas}h_m{m}_sale', [x['t'] for x in h['subs']] == [meses(lang, m)], [meses(lang, m), roll, h['subs']])
+            else:
+                ok(R, f'meses_{lang}_{horas}h_m{m}_no_sale_nada', not h['subs'], [m, roll, h['subs']])
+            fin(R, errs, f'meses_{lang}_{horas}h')
+            await ctx.close()
+    # los tres bordes que pide el spec tienen que haberse dado de verdad (m = 0, m = 1 y m = 2): si los saldos escalados no los dieron, falla acá
+    for lang in LANGS[:1]:
+        vistos = set()
+        for horas in (50, 200, 262):
+            ctx, pg, errs, h, j = await lee_horas(b, con_horas(e, horas), lang)
+            vistos.add(redondeo(h['roll'] / 173) if h['roll'] is not None else -1)
+            await ctx.close()
+        ok(R, 'control_meses_bordes_m0_m1_m2_armados', vistos == {0, 1, 2}, sorted(vistos))
+    # sin deudas con saldo: no sale
+    sd = con_pagos(e, [])
+    for d in sd['debts']:
+        d['balance'] = 0
+    for lang in LANGS:
+        ctx, pg, errs, h, j = await lee_horas(b, sd, lang)
+        ok(R, f'control_meses_{lang}_sin_saldo_cajita', h['hay'], h)
+        ok(R, f'meses_{lang}_sin_saldo_no_sale', not meses_lineas(h, lang) and not linea(h, lang), h['subs'])
+        fin(R, errs, f'meses_{lang}_sin_saldo')
+        await ctx.close()
+    # sin pagos y sin salario: no sale
+    ssp = con_pagos(e, []); ssp['salary'] = 0
+    for lang in LANGS:
+        ctx, pg, errs, h, j = await lee_horas(b, ssp, lang)
+        ok(R, f'control_meses_{lang}_sin_salario_cajita', h['hay'] and '—' in (h['textoCaja'] or ''), h)
+        ok(R, f'meses_{lang}_sin_pagos_sin_salario_no_sale', not meses_lineas(h, lang) and not linea(h, lang), h['subs'])
+        fin(R, errs, f'meses_{lang}_sin_pagos_sin_salario')
+        await ctx.close()
+    # 320 px, sin pagos: la línea de meses cabe y no hay scroll horizontal
+    for lang in LANGS:
+        for tema in TEMAS:
+            ctx, pg, errs, h, j = await lee_horas(b, con_pagos(e, []), lang, tema, 320, 568)
+            ok(R, f'control_meses_{lang}_{tema}_320_cajita', h['hay'], h)
+            ok(R, f'meses_{lang}_{tema}_320_linea', [x['t'] for x in h['subs']] == [meses(lang, 11)], h['subs'])
+            ok(R, f'meses_{lang}_{tema}_320_sin_scroll_horizontal', h['sw'] <= 320, [h['sw'], h['cw']])
+            ok(R, f'meses_{lang}_{tema}_320_linea_dentro_de_la_cajita', bool(h['subs']) and all(x['r'] <= h['cardR'] + .5 and x['l'] >= 0 and not x['corta']
+                                                                                               for x in h['subs']), [h['subs'], h['cardR']])
+            fin(R, errs, f'meses_{lang}_{tema}_320')
             await ctx.close()
 
     # --- sin salario: no sale (la cajita muestra «—»)
@@ -361,7 +473,7 @@ async def correr():
             malos = resultado(R)
             ctl = [k for k in malos if es_control(k)]
             arr = [k for k in malos if not es_control(k)]
-            R['_resultado'] = 'PASA' if not malos else 'FALLA: ' + ', '.join(malos[:12]) + (f' (y {len(malos) - 12} más)' if len(malos) > 12 else '')
+            R['_resultado'] = 'PASA' if not malos else 'FALLA: ' + ', '.join(malos[:60]) + (f' (y {len(malos) - 60} más)' if len(malos) > 60 else '')
             R['_controles'] = 'pasan' if not ctl else 'FALLAN: ' + ', '.join(ctl)
             R['_comprobaciones'] = sum(1 for k in R if k.startswith('ok_'))
             R['_nuevas_que_fallan'] = len(arr)
