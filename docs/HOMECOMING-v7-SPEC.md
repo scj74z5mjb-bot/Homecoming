@@ -4778,7 +4778,7 @@ Wilmer probó la pila y vio el mismo dibujo dos veces seguidas (3 nov 03:45:17Z)
 - Cuotas: «Tele Samsung», «Cocina» y «Lavadora»: la tele da c2 y las otras dos dan dibujos distintos entre sí y distintos de c2.
 - Falla con la v7.93. La prueba vieja de la pila que pedía el mismo dibujo para dos deudas del mismo tipo se cambia a esta regla.
 
-## 6an, v7.95 (3 nov, borrador) · La quincena en Tu plata: una cajita con un número, y el detalle al tocarla
+## 6an, v7.95 (3 nov) · La quincena en Tu plata: una cajita con un número, y el detalle al tocarla
 
 Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena en Tu plata?» del hilo de App (3 nov 03:56:53Z; la tarjeta se mandó el 2 nov 20:28Z y se repuso el 3 nov 03:55Z). Texto de la opción: «Una cajita con un solo número. Al tocarla abre la hoja en cajitas de A. No se pierde nada.» Maqueta que vio (B): `/mnt/project-files/app/quincena-simple/B-dia.png` y `B-noche.png`.
 
@@ -4795,8 +4795,8 @@ Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena e
 ### 6an.2 · Textos nuevos (ES de la maqueta que vio Wilmer; EN de quien construye)
 | Clave | ES | EN |
 |---|---|---|
-| `pf_qn1` | Esta quincena · del 1 al 15 | This half · 1st to 15th |
-| `pf_qn2` | Esta quincena · del 16 al fin de mes | This half · 16th to end of month |
+| `pf_qn1` | Esta quincena · del 1 al 15 | This half · 1st to 15th (cambia en 6an.4: This paycheck) |
+| `pf_qn2` | Esta quincena · del 16 al fin de mes | This half · 16th to end of month (cambia en 6an.4: This paycheck) |
 | `pf_q_falta` | te falta | short |
 | `pf_q_queda` | te queda | left |
 - Dejan de usarse afuera (siguen en el diccionario si otra parte los usa): `pp_q_eb` sobre las cajitas, `pp_q1s`, `pp_q2s`, `pf_q_left` y la frase debajo (`pfQPh`).
@@ -4806,6 +4806,16 @@ Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena e
 - Tocarla abre la hoja con las dos cajas y la frase, si la hay. Fuera de la hoja no hay frase «Pasá…» ni «Esta quincena no alcanza…».
 - Sin quincena encendida, no hay cajita. A 320 y 440, día y noche, sin desborde y sin errores de consola. Falla con la v7.94.
 - Las pruebas viejas que buscan `#pfQ1`, `#pfQ2` o `#pfQPh` en Tu plata se ponen al día en el mismo commit, citando 6an.
+
+### 6an.4 · Cambios después de las revisiones (Wilmer, 3 nov 14:29:15Z y 14:29:17Z, dos tarjetas del hilo de App)
+1. **La segunda quincena arrastra lo que faltó en la primera** (tarjeta «¿Qué dice la cajita de la quincena si la primera quedó corta?», opción «A · Arrastra lo que faltó»). Lo halló el revisor 2 de la v7.95: con ₡600,000 en «Otros» el día 10, arriba decía «No alcanza por ₡30,000» y la cajita del 16 en adelante decía «₡280,000 te queda».
+   - Del 1 al 15 (`Q.h` = 1): el número es `q1'`, como en 6an.1.
+   - Del 16 al fin de mes (`Q.h` = 2): el número es `q2' + mín(0, q1')`. Solo se arrastra lo que faltó; lo que sobró en la primera no se suma. Ejemplo de la tarjeta: `q1'` = −₡310,000 y `q2'` = ₡280,000 dan −₡30,000, «te falta».
+   - «te falta» si el número es menor que 0; si no, «te queda» (igual que 6an.1).
+   - La hoja (`shQuin`) no cambia: cada caja sigue con su propio «Te queda» y la frase de 6ad. Por eso, del 16 en adelante y con la primera corta, la cajita y la caja «Del 16 al fin de mes» de la hoja dan números distintos; la diferencia es la caja de la primera, que se ve al lado.
+   - Es regla de cálculo: pasa por Revisión (xhigh) después de construir.
+2. **Inglés** (tarjeta «¿Cambio «This half» por «This paycheck» en inglés?», «Sí»): `pf_qn1` = «This paycheck · 1st to 15th» y `pf_qn2` = «This paycheck · 16th to end of month», como el resto de la quincena en inglés («By paycheck», «This paycheck is short»). El español no cambia.
+3. **Cómo se prueba** (otro agente, desde este texto): el 20 con `q1'` < 0 la cajita da `q2' + q1'` con «te falta» o «te queda» según el signo; con `q1'` ≥ 0 da `q2'`; el 10 da `q1'` aunque la segunda esté corta; el 15 y el 16 en el borde; la hoja sigue con sus dos «Te queda» sin cambio; los dos textos EN. Falla con la v7.95 de antes de este cambio.
 
 ## 6ao, v7.95 (3 nov) · Arreglo: el nombre de la meta va en minúscula a media frase
 - Hallado en la v7.93 (beta-prueba, datos de ejemplo, Progreso; revisor de las maquetas de narrativa, 3 nov): «Faltan 117 h para Un mes de trabajo.». En inglés pasaba lo mismo: «117 h to go for A month of work.».
