@@ -32,15 +32,15 @@
     "Paso 1, casa_canoa.py: toma el dibujo de Weave entero con el color ajustado al original por mínimos cuadrados; el recorte es el del original, más la punta de la canoa, menos la piecita suelta del alero izquierdo. El hueco del corredor sigue transparente.",
     "Paso 2, zona_canoa.py: de ese resultado solo se queda lo que cambió de verdad (canoa, bajante, piecita quitada) con 8 px de margen y un fundido de 3 px; todo lo demás vuelve al píxel original aprobado (azulejos, planta, rejas, techo). Lo pidió la revisión: en el paso 1 solo cambiaban azulejos y planta.",
     "final/house = house original + (base nueva con mecedora, arbusto y agave encima − base vieja con las mismas piezas). Las piezas siguen siendo las aprobadas.",
-    "Noche: el mismo archivo que de día, como ya pasa con house y las piezas.",
+    "Noche: el mismo archivo que de día, como ya pasa con house y las piezas. Se deja de usar la variante de noche de houseBase que hoy existe (difiere en 23 px con >20 niveles).",
     "Alineación: Weave devuelve 2400×1792 (no 4:3 exacto); se encoge a 1200×900. Las líneas quedan corridas hasta 1–2 px en la parte baja; por eso el paso 2 deja el original fuera de la zona de la canoa.",
     "El codo de abajo del bajante queda detrás del agave en la app (se ve el tubo hasta media pared)."
   ],
   "pesos_webp": {
-    "houseBase": 111022,
-    "house": 127016,
+    "houseBase": 110974,
+    "house": 127008,
     "antes_houseBase": 105134,
     "antes_house": 116492
   },
-  "revision": "Revisor independiente sobre la versión del paso 1: nada bloquea; arreglados los azulejos y la planta (paso 2), las 3 filas del sofito y estas cifras."
+  "revision": "Dos revisiones independientes. 1.ª (paso 1): nada bloqueaba; se arreglaron azulejos y planta (paso 2), 3 filas del sofito y cifras. 2.ª (paso 2): nada bloqueaba; 0 px cambiados fuera del alero y el bajante; filito gris de 16 px en la punta derecha sobre fondo oscuro, arreglado después (la orilla clara dentro de la zona pasa a tinta; 0 px claros en la orilla, medido). La muesca bajo la punta de la canoa es del dibujo de Weave."
 }

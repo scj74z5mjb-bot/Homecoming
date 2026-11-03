@@ -19,6 +19,12 @@ def hacer(orig, integrada, out, margen=8):
     zona=ndimage.binary_dilation(zona,iterations=2)
     t=np.clip(ndimage.distance_transform_edt(zona)/3,0,1)[...,None]   # fundido de 3 px en el borde
     r=n*t+o*(1-t)
+    # orilla de afuera dentro de la zona: si quedó clara (fondo de Weave mezclado), se vuelve tinta
+    # con la misma opacidad, para que sobre el fondo oscuro no se vea un filito gris
+    orilla=zona&(r[...,3]>0)&ndimage.binary_dilation(r[...,3]<10,iterations=1)
+    lum=r[...,:3].mean(2); clara=orilla&(lum>100)
+    r[clara,:3]=[37,43,58]
+    print('orilla clara a tinta',int(clara.sum()))
     Image.fromarray(r.clip(0,255).astype(np.uint8),'RGBA').save(out)
     print(out,'zona px',int(zona.sum()))
 if __name__=='__main__': hacer(*sys.argv[1:4])
