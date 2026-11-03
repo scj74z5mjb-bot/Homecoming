@@ -611,3 +611,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:31:14Z, 06:32:15Z y 06:33:05Z, hilo de la narrativa: le gustan A, C y D, «No tenés que saber de finanzas es un gran hook», «Añade A C D y D2», y la escena «bajó la deuda y horas a casa»; el «nunca mueve plata» sale. Duda con un nombre en español para LatAm (P089).
 - 14:29Z, tarjeta de App: A, la segunda quincena arrastra lo que faltó (P083). 16:19:23Z, hilo de App: «Seguí». Cubre la v7.93, que cierra K039, K036 y K037. App sube la v7.94 (7706d4f5, 16:22Z).
 - 16:54:42Z, tarjeta de App: la deuda de los datos de ejemplo se llama «Tarjeta», sin marca (B). Va en la v7.96 (K056).
+- 20:22Z, hilo de la narrativa: la frase de las preguntas es «Decís cuánto debés y cuánto ganás.» (P094). 22:15:20Z: aprueba los reels v6 de E y E2, «si ya quedaron, gracias por ahora»; se publican cuando la app esté en la tienda (P096).
