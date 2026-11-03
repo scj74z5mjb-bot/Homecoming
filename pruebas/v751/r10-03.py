@@ -19,6 +19,15 @@ async def main():
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
     async def ejemplo(pg):
       await pg.evaluate("loadDemo('base');S.toured=true;save();render()"); await pg.wait_for_timeout(300)
+    async def sin_logros(pg):
+      # spec 6at.1: un aviso que no es de logro no tapa al de logro; este vuelve a la fila y se muestra después.
+      # loadDemo('base') muestra «Logro nuevo: Tu plan armado»; se deja pasar entero (reloj falso) antes de medir lo del test.
+      for _ in range(20):
+        await pg.clock.run_for(1000); await pg.wait_for_timeout(60)
+        if await pg.evaluate("!$('toast').classList.contains('on')&&!achLater.length"): break
+      await pg.clock.run_for(1000); await pg.wait_for_timeout(600)  # deja terminar el fundido (CSS, tiempo real)
+      hid=await pg.evaluate("[$('toast').className,getComputedStyle($('toast')).visibility,achLater.length]")
+      assert hid[0]=='toast' and hid[1]=='hidden' and hid[2]==0,hid
     async def estado(pg):
       cs="getComputedStyle($('toast'))"
       return await pg.evaluate(f"[$('toast').className,{cs}.visibility,{cs}.opacity,$('toast').textContent]")
@@ -39,7 +48,7 @@ async def main():
 
     # c2 · Progreso → «Deshacer el último pago» → «Deshacer»: sale «Último pago deshecho.»; 3,5 s después está escondido y fuera del árbol
     if quiero('c2'):
-      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      ctx,pg,errs=await nueva(); await ejemplo(pg); await sin_logros(pg)
       await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(300)
       await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(200); await pg.click('#confirmYes'); await pg.wait_for_timeout(150)
       msg=await pg.evaluate("t('undo_done')"); on=await estado(pg)
@@ -65,7 +74,7 @@ async def main():
 
     # c4 · dos avisos seguidos: el segundo vuelve a mostrarse (visible) y luego los dos quedan escondidos; con el tema de noche igual
     if quiero('c4'):
-      ctx,pg,errs=await nueva(); await ejemplo(pg)
+      ctx,pg,errs=await nueva(); await ejemplo(pg); await sin_logros(pg)
       await pg.evaluate("toast('Primero')"); await pg.clock.run_for(3500); await pg.wait_for_timeout(500); a=await estado(pg)
       await pg.evaluate("toast('Segundo')"); await pg.wait_for_timeout(400); b2=await estado(pg)
       await pg.evaluate("S.theme='dark';applyTheme()"); await pg.wait_for_timeout(100); c=await estado(pg)
