@@ -4736,6 +4736,7 @@ Wilmer aprobó en el hilo de Diseño (2 nov 21:47Z y 3 nov 01:47:36Z), con la p�
 ### 6al.2 · Montos centrados en su tarjeta
 - Hoy el monto grande tiene 23 px de aire arriba y 10 abajo (medido por tinta a 440 px). Ahora queda con 16 y 16. Las cajitas crecen unos 7 px.
 - CSS de la maqueta (`CEN`): `.card .big{margin:7px 0 10px}`, `.focus-card .eyebrow{margin-bottom:3px}`, `.focus-card .big{margin:3px 0 5px}`, `.cajita .num+.sub{margin-top:7px}`, `.dcar-amt{margin:3px 0 5px}`.
+- **Corrección (revisor de la v7.94, 3 nov 04:38Z):** la maqueta se midió con los rótulos todavía en mayúscula. En minúscula, las letras con rabo («p», «g», «q») bajan la tinta del rótulo y el aire de arriba quedaba en 13,5 (y 9,5 en «Tu próximo pago»). Por eso: `.card .big{margin:9px 0 10px}` y `.focus-card .eyebrow{margin-bottom:5px}`. Medido por tinta con `montos.py` a 440, día: «Tu plan», «Lo que te queda», «Lo básico…», «Ahorro de emergencia» 15,5/15,5–16; «Debés en total» 18/16 (sin rabo); «Tu próximo pago» 11,5/11,5 (la maqueta de Diseño daba 12/12,5: ahí no es 16, es parejo). El criterio de 6al.5 queda: tarjetas a 16 ± 2,5 y «Tu próximo pago» parejo ± 1.
 - Ningún botón sale de pantalla ni se corta a 320, 360, 390 y 440 (botonestest y margenestest, con las dos letras).
 
 ### 6al.3 · Ritmo
@@ -4754,7 +4755,7 @@ Wilmer aprobó en el hilo de Diseño (2 nov 21:47Z y 3 nov 01:47:36Z), con la p�
 
 ### 6al.5 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
 - 6al.1: el texto que se ve en pantalla de cada rótulo es igual al del diccionario (sin mayúsculas puestas por CSS) en las 4 pestañas, a 440, día y noche. Falla con la v7.93.
-- 6al.2: aire arriba y abajo del monto (por tinta) dentro de 2 px de 16 en las tarjetas medidas por Diseño (`montos.py`). Falla con la v7.93.
+- 6al.2: aire arriba y abajo del monto (por tinta) con el criterio corregido de 6al.2 en las tarjetas medidas por Diseño (`montos.py`). Falla con la v7.93.
 - 6al.3: los dos huecos miden 18 px. Falla con la v7.93.
 - 6al.4: con los datos de ejemplo, la línea dice el mismo {n} que el tarrito; sin pagos dice «unos {m} meses de trabajo» con {m} = round(horas ÷ 173) (1,935 h dan 11), y no sale con {m} menor que 2; sin salario no sale; en EN también; a 320 no desborda. Falla con la v7.93.
 
@@ -4767,7 +4768,8 @@ Wilmer probó la pila y vio el mismo dibujo dos veces seguidas (3 nov 03:45:17Z)
 2. El dibujo es el de índice (mes + puesto) % n, con el mes de `today()` de 0 a 11 y n la cantidad de dibujos de la lista del tipo. Con una sola deuda del tipo, sale lo mismo que en 6ai.4.1.
 3. **Cuotas.** Las que el nombre manda (tele, refri, compu; 6ai.4.3) siguen con ese dibujo. Las demás cuotas sacan su puesto contando solo las cuotas sin nombre que mande, y rotan sobre la lista de cuotas sin los dibujos que ya tienen las cuotas con nombre que mande (si así la lista queda vacía, usan la lista entera).
 4. Se repite solo si hay más deudas de un tipo que dibujos en su lista (hoy 6 de tarjeta, 6 de préstamo, 4 de cuotas), o con dos cuotas que el nombre manda al mismo dibujo (dos «tele»). Eso se acepta hasta que Diseño entregue más dibujos.
-5. Todo lo demás de 6ai queda igual: rotación cada mes, recorte por tema, la banda.
+5. **Orden (revisor de la v7.94):** el puesto sale del orden de `S.debts`. Una deuda que entra al principio de la lista («Faltan de anotar» la pone primero) o una fusión del respaldo pueden mover el puesto de las otras y cambiarles el dibujo ese mes. Se acepta: no cambia ninguna cuenta y vuelve a ser estable con el orden nuevo. Los tipos que no tienen lista propia cuentan como préstamo, puesto incluido.
+6. Todo lo demás de 6ai queda igual: rotación cada mes, recorte por tema, la banda.
 - **Reemplaza** 6ai.4.2 («Dos deudas del mismo tipo llevan el mismo dibujo del mes»).
 
 ### 6am.2 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
