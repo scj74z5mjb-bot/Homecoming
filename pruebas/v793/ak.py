@@ -18,7 +18,8 @@ Casos (SOLO=varias,una,entendido,excluidas,donde_no,escape,tarjetas,medidas,toca
   excluidas   deuda agregada este mes (sin pagos, o con un pago solo de noviembre), deuda con octubre anotado (también el 31 oct), saldo de ₡0.99:
               no salen; saldo de ₡1, octubre solo con un pago «extra», o un pago el 1 nov sin octubre: sí salen. Todo anotado: no sale.
   donde_no    no sale con S.demo, con «Ver con datos de ejemplo» de la bienvenida, en la bienvenida, en Armá tu plan (y al recargar ahí),
-              ni en la página con el recorrido de Hoy abierto (vuelve al terminarlo con «Listo» o «Saltar»); al salir de ellos, sí.
+              ni en la página con un recorrido abierto (el de «¿Cómo funciona esta pantalla?» y el de Hoy retomado); al terminarlo no vuelve
+              y la página no salta, vuelve al dibujar Hoy otra vez (pestaña o recargar) y no cuenta como «Entendido».
   escape      nombres con HTML (<b id=…>, <svg onload=…>) en k36_1 y en k36_n: se ven como texto, ningún elemento nuevo, nada se ejecuta.
   tarjetas    con el aviso no salen la de copia (bkAt viejo) ni la de instalar (iPhone): sin el aviso, sí (control); no espera los 7 días (nudgeGate);
               al cerrarlo el 1 nov, ellas sí: no el 1, 2 ni 7 nov, sí el 8 nov.
@@ -135,10 +136,10 @@ _IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1
 UA_IPHONE = _IOS + ' Version/17.5 Mobile/15E148 Safari/604.1'
 
 
-async def abrir(b, W, H, e, tema, lang, r, ua=None, cerrar=True):
+async def abrir(b, W, H, e, tema, lang, r, ua=None, cerrar=True, rm='reduce'):
     o = dict(viewport={'width': W, 'height': H}, device_scale_factor=2, is_mobile=True, has_touch=True,
              locale='en-US' if lang == 'en' else 'es-CR', timezone_id='America/Costa_Rica', service_workers='block',
-             reduced_motion='reduce', color_scheme=tema)
+             reduced_motion=rm, color_scheme=tema)
     if ua:
         o['user_agent'] = ua
     ctx = await b.new_context(**o)
@@ -442,41 +443,12 @@ async def c_donde_no(b):
     ok(R, 'donde_no_arma_tu_plan_al_recargar_no_se_ve', pos and not w2['texto'], w2)
     R['errores_donde_no_arma'] = errs
     await ctx.close()
-    # el recorrido de Hoy («¿Cómo funciona esta pantalla?»): mientras está abierto, el aviso no está en la página (spec 6ak.2, 7f63ade9:
-    # «con el recorrido abierto … ni»); al terminarlo con «Listo» (el último «Siguiente») o con «Saltar», vuelve a estar, sin cambiar de pestaña
-    for W, H, fin_con in ((390, 844, 'listo'), (320, 568, 'listo'), (390, 844, 'saltar')):
-        ctx, pg, errs = await abrir(b, W, H, base, 'light', 'es', R1N)
-        antes = await aviso(pg)
-        await pg.click('#view [data-action=tour]'); await esperar(pg, 1200)
-        pasos, ultimo = [], None
-        for _ in range(10):
-            v = await pg.evaluate(r"""()=>{const t=document.getElementById('tour');const abierto=!!t&&getComputedStyle(t).display!=='none';
-              const enPagina=[...document.querySelectorAll('.card.nudge,#view *')].some(x=>/^(No anotaste lo de)/.test((x.textContent||'').trim()));
-              const nx=document.getElementById('tourNext');
-              return {abierto,enPagina,paso:(document.getElementById('tourT')||{}).innerText,boton:nx?nx.innerText.trim():null}}""")
-            if not v['abierto']:
-                break
-            pasos.append(v)
-            if fin_con == 'saltar' and len(pasos) == 2:
-                await pg.click('#tourSkip'); await esperar(pg, 1100); ultimo = 'Saltar'
-                break
-            nx = pg.locator('#tourNext')
-            if not (await nx.count() and await nx.is_visible()):
-                break
-            ultimo = v['boton']
-            await nx.click(); await esperar(pg, 1100)
-        cerrado = await pg.evaluate("()=>{const t=document.getElementById('tour');return !t||getComputedStyle(t).display==='none'}")
-        pref = f'{W}_{fin_con}'
-        R[f'info_donde_no_recorrido_{pref}_ultimo_boton'] = ultimo
-        ok(R, f'control_donde_no_recorrido_{pref}_abre_y_termina', len(pasos) >= 2 and cerrado, [pasos, cerrado])
-        ok(R, f'donde_no_recorrido_{pref}_no_esta_en_la_pagina', ve(antes) and not any(p['enPagina'] for p in pasos), pasos)
-        await esperar(pg, 400)
-        fin = await aviso(pg)
-        ok(R, f'donde_no_recorrido_{pref}_al_terminar_vuelve', ve(fin) and fin['texto'] == esp and fin['top'] >= 0 and fin['bottom'] <= H
-           and fin['tab'] == 'today', fin)
-        ok(R, f'donde_no_recorrido_{pref}_al_terminar_no_lo_cierra', ve(fin) and fin['k36'] is None and (await ls_k36(pg)) is None, fin.get('k36'))
-        R[f'errores_donde_no_recorrido_{pref}'] = errs
-        await ctx.close()
+    # los recorridos (spec 6ak.2 de 13c5f18f y 6l G): mientras hay un recorrido abierto, el aviso no está en la página; al terminarlo con «Listo»
+    # o «Saltar» NO vuelve y la página no salta («Ya pagué» queda donde queda Hoy sin el aviso, y quieto); vuelve la próxima vez que se dibuja
+    # Hoy (otra pestaña y Hoy, o recargar), sin que cuente como «Entendido» (k36 vacío). El de «¿Cómo funciona esta pantalla?» y el de Hoy que
+    # quedó a medias para retomarlo (S.toured false, S.tourStep {t:'today'}), que sale solo al abrir. 390 y 320, con y sin reducir movimiento.
+    for W, H, rm, fin_con, como, vuelta in RECORRIDOS:
+        await recorrido(b, R, base, esp, pos, W, H, rm, fin_con, como, vuelta)
     # S.demo (los datos de ejemplo de Ajustes): no sale
     e = copy.deepcopy(base); e['demo'] = 'base'
     ctx, pg, errs = await abrir(b, 390, 844, e, 'light', 'es', R1N)
@@ -502,6 +474,85 @@ async def c_donde_no(b):
     R['errores_donde_no_bienvenida'] = errs
     await ctx.close()
     return R
+
+
+RECORRIDOS = [   # (ancho, alto, reducir movimiento, cómo termina, cuál recorrido, cómo se vuelve a dibujar Hoy)
+    (390, 844, 'reduce', 'listo', 'boton', 'pestana'), (390, 844, 'no-preference', 'listo', 'boton', 'pestana'),
+    (320, 568, 'reduce', 'listo', 'boton', 'recargar'), (320, 568, 'no-preference', 'listo', 'boton', 'pestana'),
+    (390, 844, 'reduce', 'saltar', 'boton', 'recargar'), (390, 844, 'no-preference', 'saltar', 'boton', 'pestana'),
+    (320, 568, 'reduce', 'saltar', 'boton', 'pestana'), (320, 568, 'no-preference', 'saltar', 'boton', 'recargar'),
+    (390, 844, 'reduce', 'listo', 'retomado0', 'pestana'), (390, 844, 'no-preference', 'saltar', 'retomado2', 'recargar'),
+    (320, 568, 'reduce', 'saltar', 'retomado0', 'pestana'), (320, 568, 'no-preference', 'listo', 'retomado2', 'pestana'),
+]
+_REF = {}
+PAY_JS = r"""()=>{const p=document.querySelector('#view button[data-action=pay]');const t=document.getElementById('tour');
+  const enPagina=[...document.querySelectorAll('.card.nudge,#view *')].some(x=>/^(No anotaste lo de)/.test((x.textContent||'').trim()));
+  return {sy:Math.round(scrollY),pay:p?Math.round(p.getBoundingClientRect().top*10)/10:null,enPagina,abierto:!!t&&getComputedStyle(t).display!=='none',
+          paso:(document.getElementById('tourT')||{}).innerText||null,boton:(document.getElementById('tourNext')||{}).innerText||null}}"""
+
+
+async def ref_sin_aviso(b, W, H, rm):
+    """Dónde queda «Ya pagué» en Hoy sin el aviso (mismos datos con octubre anotado), arriba de todo."""
+    if (W, rm) not in _REF:
+        e = await muestra(b, R1N); pagos(e, OCT)
+        ctx, pg, errs = await abrir(b, W, H, e, 'light', 'es', R1N, rm=rm)
+        _REF[(W, rm)] = (await pg.evaluate(PAY_JS), await aviso(pg))
+        await ctx.close()
+    return _REF[(W, rm)]
+
+
+async def recorrido(b, R, base, esp, pos, W, H, rm, fin_con, como, vuelta):
+    pref = f'{como}_{W}_{"rm" if rm == "reduce" else "mov"}_{fin_con}'
+    ref, ref_aviso = await ref_sin_aviso(b, W, H, rm)
+    ok(R, f'control_donde_no_rec_{pref}_referencia_sin_aviso', ref['pay'] is not None and not ve(ref_aviso) and ref['sy'] == 0, [ref, ref_aviso.get('texto')])
+    e = copy.deepcopy(base)
+    if como == 'boton':
+        ctx, pg, errs = await abrir(b, W, H, e, 'light', 'es', R1N, rm=rm)
+        antes = await aviso(pg)
+        await pg.click('#view [data-action=tour]'); await esperar(pg, 1300)
+        salta_en = 2
+    else:
+        e['toured'] = False; e['tips'] = {}; e['tourStep'] = {'t': 'today', 'i': int(como[-1])}
+        ctx, pg, errs = await abrir(b, W, H, e, 'light', 'es', R1N, rm=rm, cerrar=False)
+        await esperar(pg, 900)
+        antes = {'hay': pos}   # al abrir ya está el recorrido: el «sí sale» es el del montaje de 390 sin recorrido
+        salta_en = 1
+    pasos = []
+    for _ in range(12):
+        v = await pg.evaluate(PAY_JS)
+        if not v['abierto']:
+            break
+        pasos.append(v)
+        if fin_con == 'saltar' and len(pasos) == salta_en:
+            await pg.click('#tourSkip')
+            break
+        nx = pg.locator('#tourNext')
+        if not (await nx.count() and await nx.is_visible()):
+            break
+        if (v['boton'] or '').strip() in ('Listo', 'Done'):
+            await nx.click()
+            break
+        await nx.click(); await esperar(pg, 1100)
+    tras = []
+    for ms in (150, 450, 900):   # a los 150, 600 y 1500 ms de tocar «Listo» o «Saltar»
+        await esperar(pg, ms); tras.append(await pg.evaluate(PAY_JS))
+    k36_fin = await ls_k36(pg)
+    R[f'info_donde_no_rec_{pref}'] = {'ultimo_boton': pasos[-1]['boton'] if pasos else None, 'pasos': len(pasos), 'tras': tras, 'ref': ref['pay']}
+    ok(R, f'control_donde_no_rec_{pref}_abre_y_termina', len(pasos) >= 1 and not tras[-1]['abierto'], [pasos[-1:], tras[-1]])
+    ok(R, f'donde_no_rec_{pref}_no_esta_en_la_pagina', ve(antes) and not any(p['enPagina'] for p in pasos), pasos)
+    ok(R, f'donde_no_rec_{pref}_al_terminar_no_vuelve', ve(antes) and not any(t['enPagina'] for t in tras), tras)
+    ok(R, f'donde_no_rec_{pref}_al_terminar_no_salta', ve(antes) and tras[-1]['sy'] == 0 and tras[1]['pay'] is not None
+       and abs(tras[1]['pay'] - tras[2]['pay']) <= 1 and abs(tras[2]['pay'] - ref['pay']) <= 2, [tras, ref['pay']])
+    ok(R, f'donde_no_rec_{pref}_terminar_no_es_entendido', ve(antes) and k36_fin is None, k36_fin)
+    if vuelta == 'pestana':
+        await ir_tab(pg, 'debts'); await ir_tab(pg, 'today')
+    else:
+        await con_reloj(pg, R1N)
+    otra = await aviso(pg)
+    ok(R, f'donde_no_rec_{pref}_vuelve_al_dibujar_hoy_{vuelta}', ve(otra) and otra['texto'] == esp and otra['tab'] == 'today', otra)
+    ok(R, f'donde_no_rec_{pref}_sigue_sin_k36', ve(otra) and (await ls_k36(pg)) is None, await ls_k36(pg))
+    R[f'errores_donde_no_rec_{pref}'] = errs
+    await ctx.close()
 
 
 # ================================================================ escape
