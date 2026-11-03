@@ -195,7 +195,7 @@ def modelo_mes(est, hoy, todas_pagadas=None, partes=None):
     # conocida (partes) sube D en lo que se pasó. Antes (6y.1): D = D0 − Σ rest («una fila pagada de más cuenta su parte»).
     de_mas = 0
     for d in est['debts']:
-        if d['balance'] > .005 and partes and d['id'] in partes:
+        if partes and d['id'] in partes:   # también la que terminó este mes (saldo en ₡0): sin marca pesa máx(parte, pagado)
             pagado = jsround(sum(p['total'] for p in est['payments'] if p['debt'] == d['id'] and not p.get('extra') and mes1 <= p['date'] <= hoy_s))
             de_mas += max(0, pagado - partes[d['id']])
     if live:

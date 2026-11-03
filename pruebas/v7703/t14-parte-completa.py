@@ -12,6 +12,12 @@ su parte sigue siendo ₡1,033):
      (control). Visa pesa su parte, no lo pagado: dA = Tarjeta BAC + la parte de Visa = D − Préstamo = ₡60,000, dB = ₡40,000; Sale
      ₡268,750 / ₡268,750; Queda ₡181,250 / ₡181,250. Con la marca siempre, dA sería Tarjeta BAC + ₡30,000.
 Es lo que no debe cambiar: pasa con la v7.70.2.
+
+v7.94 · spec 6ak.1 reemplaza 6y.1: una fila sin marca pagada de más cuenta lo pagado (D = Σ máx(parte, pagado) − rest) y pesa lo pagado en la quincena:
+  b) Visa ₡1,200: D = 100,000 − 1,033 + 1,200 = ₡100,167 → «Pagadas este mes ✓ −₡100,167»; lo que te queda 362,500 − 167 = ₡362,333;
+  c) Visa pagó ₡30,000 de una parte de ₡8,000 (su mínimo; Tarjeta BAC 52,000 y Préstamo 40,000): D = 52,000 + 40,000 + 30,000 = ₡122,000, lo que te queda ₡340,500;
+     dA = 52,000 + 30,000 = ₡82,000, dB = ₡40,000; Sale ₡290,750 / ₡268,750; Queda ₡159,250 / ₡181,250 (suman 340,500).
+  (con la v7.92: b ₡100,000 y ₡362,500; c dA = 60,000 y 268,750 / 268,750, 181,250 / 181,250)
 """
 import importlib.util, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -30,12 +36,13 @@ def visa(e, total, interes):
 
 async def caso(nueva):
     R = {}
-    for k, tot, it, done in (('a_justa', 1033, 33, '−₡100,000'), ('b_de_mas', 1200, 200, '−₡100,000')):
+    # v7.94 · spec 6ak.1 reemplaza 6y.1: b_de_mas era D = 100,000 y ₡362,500 (la fila pagada de más contaba su parte); ahora cuenta lo pagado
+    for k, tot, it, done, D_, queda_ in (('a_justa', 1033, 33, '−₡100,000', 100000, 362500), ('b_de_mas', 1200, 200, '−₡100,167', 100167, 362333)):
         est = visa(x29(), tot, it)
         ctx, pg, errs = await nueva(est=est, reloj=RELOJ67)
         TX = await textos(pg)
         M, L = await revisar_67(R, k, pg, est, HOY67, PARTES_X29, todas=True)
-        R[f'ok_control_{k}_modelo'] = M['D'] == 100000 and M['queda'] == 362500 and M['restos67'] == {}
+        R[f'ok_control_{k}_modelo'] = M['D'] == D_ and M['queda'] == queda_ and M['restos67'] == {}
         R[f'ok_{k}_una_fila_pagadas_este_mes'] = filas_deudas_vistas(L, TX) == [(TX['mn_o_debts_done'], done, True)]
         R[f'errores_{k}'] = errs
         await ctx.close()
@@ -48,11 +55,12 @@ async def caso(nueva):
     parte_visa = 100000 - (m.get('a') or (0,))[0] - (m.get('b') or (0,))[0] if m.get('a') and m.get('b') else None
     R['info_c_parte_visa'] = parte_visa
     R['ok_control_c_visa_pago_mas_que_su_parte'] = m.get('c') == (30000, True) and m.get('b') == (40000, False) and m.get('a', (0, True))[1] is False \
-        and parte_visa is not None and 0 < parte_visa < 30000
+        and parte_visa == 8000 and m.get('a') == (52000, False)   # v7.94: la parte de Visa es su mínimo (₡8,000), la de Tarjeta BAC ₡52,000 (avalancha)
     R['errores_c_pagos'] = errs
     await ctx.close()
     partes = {'a': (m.get('a') or (0,))[0], 'b': 40000, 'c': parte_visa or 0}
-    await t09.una(R, 'c_quincena', nueva, est, False, 60000, (60000, 40000, 268750, 268750, 181250, 181250), partes=partes)
+    # v7.94 · spec 6ak.1 reemplaza 6y.1: Visa pesa lo pagado (30,000), no su parte (8,000): dA = 52,000 + 30,000 = 82,000 (antes 60,000 y 268,750 / 268,750, 181,250 / 181,250)
+    await t09.una(R, 'c_quincena', nueva, est, False, 82000, (82000, 40000, 290750, 268750, 159250, 181250), partes=partes)
     return R
 
 
