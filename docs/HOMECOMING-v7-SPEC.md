@@ -4741,8 +4741,8 @@ Wilmer aprobó en el hilo de Diseño (2 nov 21:47Z y 3 nov 01:47:36Z), con la p�
 ### 6al.3 · Ritmo
 - Dos huecos de 22 px pasan a 18: debajo del tarrito (`#jarHero`, margen abajo) y arriba de las puertas de Progreso (`.doors.pf-doors`, margen arriba).
 
-### 6al.4 · Las horas con propósito (Hoy, cajita «Lo que debés en horas»)
-- Debajo del número de horas sale una línea: **«{n} h menos desde que empezaste.»** {n} = `hoursFloor()`, el mismo número del tarrito (capital pagado ÷ tu hora de trabajo, hacia abajo), con el formato de las horas (`hrs`).
+### 6al.4 · Las horas con propósito (Hoy, cajita «Tu deuda, en horas de trabajo»)
+- Debajo del número de horas sale una línea: **«{n} h menos desde que empezaste»** (sin punto, como las otras líneas de las cajitas) {n} = `hoursFloor()`, el mismo número del tarrito (capital pagado ÷ tu hora de trabajo, hacia abajo), con el formato de las horas (`hrs`).
 - Sale cuando {n} es 1 o más. Sin salario («—») no sale.
 - **Con {n} = 0 (ningún pago, o menos de una hora pagada): espera la tarjeta a Wilmer** (3 nov). Opciones: «unos {m} meses de trabajo» ({m} = horas ÷ 173, redondeado) o nada.
 - Textos nuevos:
