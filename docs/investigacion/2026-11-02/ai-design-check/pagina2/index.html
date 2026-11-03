@@ -32,7 +32,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .small{font-size:.875rem;color:var(--muted)}
 ul{padding-left:20px}li{margin:0 0 6px}
 details{margin:0 0 10px}summary{cursor:pointer;font-weight:600;padding:6px 0}
-@media (max-width:520px){h1{font-size:1.7rem}.grid{grid-template-columns:1fr}td,th{padding:6px 3px}}
+@media (max-width:520px){h1{font-size:1.7rem}.grid{grid-template-columns:1fr}td,th{padding:6px 3px}td.n{white-space:normal}}
 </style>
 </head>
 <body>
@@ -103,7 +103,32 @@ details{margin:0 0 10px}summary{cursor:pointer;font-weight:600;padding:6px 0}
 <h2>5 · «Cajas dentro de tarjetas», explicado</h2>
 <p>Es cuando, dentro de una tarjeta, hay otra cajita con su propio borde. Por ejemplo, «Apartá al mes» dentro de «Gastos del año»:</p>
 <img src="img/p4-anidadas.jpg" alt="Gastos del año con la cajita Apartá al mes adentro" style="max-width:360px">
-<p>La skill dice que eso se ve a plantilla. Pero vos ya aprobaste esa forma en el spec 6m.2, el 17 de octubre. No la propongo, así que no tenés que hacer nada.</p>
+<p>La skill dice que eso se ve a plantilla. Vos ya aprobaste esa forma en el spec 6m.2, el 17 de octubre.</p>
+<h3>Cómo se vería sin la caja (pedido del 3 nov)</h3>
+<p>Lo que pide la skill: dentro de una tarjeta, agrupar con espacio, letra y rayas, no con otra caja con borde. Su arreglo da dos salidas: una raya en vez de la caja, o un fondo apagado sin borde. Hice las dos.</p>
+<h3>Salida 1: sin caja, con una raya arriba</h3>
+<img src="img/s-gastos.jpg" alt="Gastos del año antes y después: Apartá al mes sin caja, con una raya arriba">
+<div class="cap"><span>Hoy</span><span>Sin caja</span></div>
+<img src="img/s-ahorro.jpg" alt="Ahorro de emergencia en Progreso antes y después: Siguiente paso y Entradas y salidas sin caja">
+<div class="cap"><span>Hoy</span><span>Sin caja</span></div>
+<img src="img/s-ahorro-noche.jpg" alt="Ahorro de emergencia de noche, antes y después sin caja">
+<div class="cap"><span>Hoy, de noche</span><span>Sin caja</span></div>
+<div class="grid"><figure><img src="img/s-ahorro-320.jpg" alt="Ahorro sin caja a 320 px, una debajo de la otra"><figcaption>Sin caja a 320 px</figcaption></figure></div>
+<h3>Salida 2: el mismo fondo, sin borde</h3>
+<img src="img/s2-gastos.jpg" alt="Gastos del año antes y después: Apartá al mes con fondo papel y sin borde">
+<div class="cap"><span>Hoy</span><span>Sin borde</span></div>
+<img src="img/s2-ahorro.jpg" alt="Ahorro de emergencia antes y después: cajitas con fondo y sin borde">
+<div class="cap"><span>Hoy</span><span>Sin borde</span></div>
+<img src="img/s2-ahorro-noche.jpg" alt="Ahorro de emergencia de noche, antes y después sin borde">
+<div class="cap"><span>Hoy, de noche</span><span>Sin borde</span></div>
+<table>
+<tr><th></th><th>Gana</th><th>Pierde</th></tr>
+<tr><td>Salida 1</td><td>Menos líneas y capas; la tarjeta se ve más tranquila.</td><td>Ya no se ve que cada una es un botón. Solo la flechita dice que se puede tocar.</td></tr>
+<tr><td>Salida 2</td><td>Una línea menos; sigue viéndose como algo que se toca.</td><td>Casi no se nota la diferencia.</td></tr>
+</table>
+<p><b>Costo:</b> bajo en CSS, pero toca 6 lugares: Gastos del año, Ahorro de emergencia y 4 del PRO. Los del PRO no salen en la maqueta, porque los datos de ejemplo no tienen el PRO prendido.</p>
+<div class="ojo">Algo que olvidé decirte en la primera versión: «Apartá al mes» va en cajita porque vos lo pediste el 20 de octubre («veo cosas que no tienen cajitas y mucho texto»; spec 6r.4 j). Quitarle la caja deshace esa decisión.</div>
+<div class="reco">Mi opinión: es un cambio de esquema, no de estilo. La salida 1 se ve un poco más limpia, pero no más bonita, y pierde lo de «esto se toca». La salida 2 casi no se nota. Ninguna vale el esfuerzo antes de la beta. Lo dejaría como está.</div>
 
 <h2>Números con contexto</h2>
 <p>Hoy, «1,935 h» está solo. No dice si eso es mucho, poco, ni si va bajando. Hice 3 opciones para la cajita de Hoy:</p>

@@ -14,3 +14,11 @@ Pedido de Wilmer (2 nov, 20:36Z): correr la skill `ai-design-check` en la app y 
 - `herramientas/montos.py` y `huecos.py` miden por tinta (`tinta.py`); `rotulos.py` mide los rótulos; `shots3.py` hace las maquetas (CSS ROT, CEN, RIT y la inyección CTX).
 - `montos-mk2.json` = medida con el CSS CEN de shots3.py. `huecos-base.json` sin maqueta.
 - Revisión independiente hecha; sus 7 hallazgos arreglados.
+
+## Decisiones de Wilmer (3 nov, 01:47:36Z)
+- «Hola» en negrita: se queda. Títulos a peso normal: no.
+- Rótulos de tarjeta en minúscula, incluido «Tu próximo pago»: sí (14 px/650, como las cajitas; reabre spec 6m.7).
+- Montos centrados: sí (CSS CEN de shots3.py).
+- Horas con propósito: sí. Leído como la opción A, «56 h menos desde que empezaste» (el mismo número del tarrito, hoursFloor). Es texto nuevo: va al spec en ES y EN.
+- Ritmo: 2 huecos de 22→18 («dale» del 2 nov).
+- Cajas dentro de tarjetas: preguntó cómo se vería. Maquetas con dos salidas (raya o fondo sin borde). Recomendación: dejarlas, porque es un cambio de esquema y deshace 6r.4 j (pedido de Wilmer del 20 oct). Espera que Wilmer lo confirme.

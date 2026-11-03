@@ -7,7 +7,9 @@ ROT=".eyebrow,.ach-g,.stk-meta,.tl-n small{text-transform:none!important;letter-
 CEN=".card .big{margin:7px 0 10px}.focus-card .eyebrow{margin-bottom:3px}.focus-card .big{margin:3px 0 5px}.cajita .num+.sub{margin-top:7px}.dcar-amt{margin:3px 0 5px}"
 RIT="#jarHero{margin-bottom:18px}.doors.pf-doors{margin-top:18px}"
 ROT15=".eyebrow,.ach-g,.stk-meta,.tl-n small{text-transform:none!important;letter-spacing:0!important;font-size:.9375rem!important;font-weight:600!important}"  # la de la primera página
-CSS={'base':'','rotulos':ROT,'rotulos15':ROT15,'centrar':CEN,'ritmo':RIT,'juntos':ROT+CEN+RIT}
+SINB=".cajitas.papel{gap:0 16px}.cajitas.papel .cajita{background:transparent!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;padding:12px 0 4px!important;min-height:0}.cajitas.papel .cajita>.chev{right:0!important;top:9px!important}"  # cajas dentro de tarjetas sin caja: raya arriba, como la skill
+SINBO=".cajitas.papel .cajita{border-color:transparent!important}"  # la otra salida de la skill: fondo apagado sin borde
+CSS={'base':'','sinbox':SINB,'sinborde':SINBO,'rotulos':ROT,'rotulos15':ROT15,'centrar':CEN,'ritmo':RIT,'juntos':ROT+CEN+RIT}
 # números con contexto: el mismo cálculo del tarrito (capital de los pagos anotados ÷ la hora de trabajo)
 CTX=r"""(v)=>{const hr=hourly();if(!(hr>0))return null;const P=S.payments.reduce((a,x)=>a+principalOf(x),0),down=Math.floor(P/hr);
  const bal=S.debts.reduce((a,d)=>a+Math.max(0,d.balance),0),th=bal/hr;
@@ -31,6 +33,8 @@ for v in ('base','juntos'):
   for t in range(4): JOBS.append((v,t,'dark',440))
 for v in ('A','B','C'):
   JOBS+= [('ctx'+v,0,'light',440),('ctx'+v,0,'dark',440),('ctx'+v,0,'light',320)]
+JOBS+=[('sinborde',2,'light',440),('sinborde',3,'light',440),('sinborde',3,'dark',440)]
+JOBS+=[('sinbox',2,'light',440),('sinbox',3,'light',440),('sinbox',2,'dark',440),('sinbox',3,'dark',440),('sinbox',3,'light',320)]
 JOBS+=[('ctxdeudas',1,'light',440),('ctxdeudas',1,'dark',440),('base',0,'light',320),('base',0,'dark',440),('base',1,'light',440)]
 JOBS=list(dict.fromkeys(JOBS))
 if os.environ.get('SOLO'): JOBS=[j for j in JOBS if j[0] in os.environ['SOLO'].split(',')]

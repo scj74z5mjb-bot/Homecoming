@@ -28,3 +28,11 @@ solo('x-A-320','ctxA-tab0-light-320',1100,1900,480); solo('x-C-320','ctxC-tab0-l
 # juntos
 for t in range(4): pair(f'j-tab{t}','base-tab%d-light-440'%t,'juntos-tab%d-light-440'%t,0,4400)
 pair('j-tab0-noche','base-tab0-dark-440','juntos-tab0-dark-440',0,4400,bg='#555')
+# cajas dentro de tarjetas (3 nov)
+pair('s-gastos','base-tab2-light-440','sinbox-tab2-light-440',2600,3340)
+pair('s-ahorro','base-tab3-light-440','sinbox-tab3-light-440',1990,2960)
+pair('s-ahorro-noche','base-tab3-dark-440','sinbox-tab3-dark-440',1990,2960,bg='#555')
+solo('s-ahorro-320','sinbox-tab3-light-320',1900,3000,480)
+pair('s2-gastos','base-tab2-light-440','sinborde-tab2-light-440',2600,3340)
+pair('s2-ahorro','base-tab3-light-440','sinborde-tab3-light-440',1990,2960)
+pair('s2-ahorro-noche','base-tab3-dark-440','sinborde-tab3-dark-440',1990,2960,bg='#555')
