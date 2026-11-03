@@ -4744,18 +4744,19 @@ Wilmer aprobó en el hilo de Diseño (2 nov 21:47Z y 3 nov 01:47:36Z), con la p�
 ### 6al.4 · Las horas con propósito (Hoy, cajita «Tu deuda, en horas de trabajo»)
 - Debajo del número de horas sale una línea: **«{n} h menos desde que empezaste»** (sin punto, como las otras líneas de las cajitas) {n} = `hoursFloor()`, el mismo número del tarrito (capital pagado ÷ tu hora de trabajo, hacia abajo), con el formato de las horas (`hrs`).
 - Sale cuando {n} es 1 o más. Sin salario («—») no sale.
-- **Con {n} = 0 (ningún pago, o menos de una hora pagada): espera la tarjeta a Wilmer** (3 nov). Opciones: «unos {m} meses de trabajo» ({m} = horas ÷ 173, redondeado) o nada.
+- **Con {n} = 0 (ningún pago, o menos de una hora pagada):** «unos {m} meses de trabajo», con {m} = las horas de la cajita ÷ 173, redondeado (Wilmer, tarjeta «Meses de trabajo», 3 nov 03:54:43Z). Solo sale con {m} de 2 o más: con 0 o 1 la frase no calza («unos 1 meses») y no sale nada; un texto para un mes sería texto nuevo y espera a Wilmer. Sin salario o sin deudas con saldo no sale.
 - Textos nuevos:
   | Clave | ES | EN |
   |---|---|---|
   | `h_down` | {n} h menos desde que empezaste | {n} h down since you started |
+  | `h_months` | unos {m} meses de trabajo | about {m} months of work |
 - El EN es de quien construye. No cambia ninguna cuenta.
 
 ### 6al.5 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
 - 6al.1: el texto que se ve en pantalla de cada rótulo es igual al del diccionario (sin mayúsculas puestas por CSS) en las 4 pestañas, a 440, día y noche. Falla con la v7.93.
 - 6al.2: aire arriba y abajo del monto (por tinta) dentro de 2 px de 16 en las tarjetas medidas por Diseño (`montos.py`). Falla con la v7.93.
 - 6al.3: los dos huecos miden 18 px. Falla con la v7.93.
-- 6al.4: con los datos de ejemplo, la línea dice el mismo {n} que el tarrito; sin pagos y sin salario no sale (o sale lo que Wilmer elija); en EN también; a 320 no desborda. Falla con la v7.93.
+- 6al.4: con los datos de ejemplo, la línea dice el mismo {n} que el tarrito; sin pagos dice «unos {m} meses de trabajo» con {m} = round(horas ÷ 173) (1,935 h dan 11), y no sale con {m} menor que 2; sin salario no sale; en EN también; a 320 no desborda. Falla con la v7.93.
 
 ## 6am, v7.94 (3 nov, borrador) · Pila: dos deudas del mismo tipo llevan dibujos distintos (reemplaza 6ai.4.2)
 
