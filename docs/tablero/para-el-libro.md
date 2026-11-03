@@ -612,3 +612,5 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 14:29Z, tarjeta de App: A, la segunda quincena arrastra lo que faltó (P083). 16:19:23Z, hilo de App: «Seguí». Cubre la v7.93, que cierra K039, K036 y K037. App sube la v7.94 (7706d4f5, 16:22Z).
 - 16:54:42Z, tarjeta de App: la deuda de los datos de ejemplo se llama «Tarjeta», sin marca (B). Va en la v7.96 (K056).
 - 20:22Z, hilo de la narrativa: la frase de las preguntas es «Decís cuánto debés y cuánto ganás.» (P094). 22:15:20Z: aprueba los reels v6 de E y E2, «si ya quedaron, gracias por ahora»; se publican cuando la app esté en la tienda (P096).
+- 20:23:26Z, tarjeta de App: «Ya pagué» a 320 queda «B · Como está»; el dibujo se queda y el spec se corrige (K059).
+- 22:28:00Z, chat del project: el nombre para LatAm va como dos preguntas en la encuesta de la beta; sí a los plugins de narrativa; el post de las horas al mes, «podemos dejarlo para después» (P089, P097). Pide guardar capacidad para la ronda adversarial grande antes de cerrar la beta (P059) y pregunta qué falta para la beta, «Ojalá esta semana».
