@@ -10,8 +10,12 @@ Casos (SOLO=rotulos,montos,ritmo,horas elige):
            text-transform none, letter-spacing normal, el peso del spec (650; `.tl-n small` 700), y su innerText no está todo en mayúscula si en el
            DOM (textContent) tiene minúsculas. `.ach-g` y `.stk-meta` no viven en una pestaña sino en la hoja del álbum y en la del sticker de cerca:
            se miden ahí (shAlbum(), shStk()).
-  montos   6al.2: márgenes calculados: `.card .big` 7px / 10px; `.focus-card .big` 3px / 5px; `.focus-card .eyebrow` margin-bottom 3px;
-           `.cajita .num+.sub` margin-top 7px. (El spec pide también «por tinta» dentro de 2 px de 16; eso no se mide aquí.)
+  montos   6al.2 (con la corrección del revisor, 75930a68): márgenes calculados: `.card .big` 9px / 10px; `.focus-card .big` 3px / 5px;
+           `.focus-card .eyebrow` margin-bottom 5px; `.cajita .num+.sub` margin-top 7px.
+  tinta    6al.2 y 6al.5 «por tinta»: a 440, día, ES, con los datos de ejemplo, el aire entre el rótulo y el monto y entre el monto y lo que sigue, medido en
+           una captura (píxeles distintos del fondo; misma lógica que la herramienta de Diseño montos.py/tinta.py, copiada aquí). «Tu plan», «Debés en
+           total», «Lo que te queda», «Lo básico hasta tu día de pago» y «Ahorro de emergencia» (tarjeta de Progreso): arriba y abajo en 16 ± 2,5 (el
+           límite NO cuenta: 13,5 falla; la medida es de a 0,5 px); «Tu próximo pago»: arriba y abajo parejos ± 1. Las cajitas no entran.
   ritmo    6al.3: `#jarHero` margin-bottom 18px; `.doors.pf-doors` margin-top 18px.
   horas    6al.4: `#hoursCard .sub` dice exactamente «{hrs(hoursFloor())} h menos desde que empezaste» (EN «… h down since you started»); el {n} es el del
            tarrito; con otro salario cambia con hoursFloor(); con n = 1 dice «1 h…»; sin pagos, con menos de una hora pagada y sin salario no sale esa
@@ -198,8 +202,8 @@ MONTOS_JS = r"""()=>{const vis=x=>{const r=x.getBoundingClientRect(),c=getComput
 async def c_montos(b):
     R = {}
     e = await muestra(b)
-    esp = {'cardBig': ['7px', '10px'], 'focusBig': ['3px', '5px'], 'focusEy': ['3px'], 'cajSub': ['7px']}
-    nombre = {'cardBig': '.card .big (arriba 7 / abajo 10)', 'focusBig': '.focus-card .big (3 / 5)', 'focusEy': '.focus-card .eyebrow (abajo 3)',
+    esp = {'cardBig': ['9px', '10px'], 'focusBig': ['3px', '5px'], 'focusEy': ['5px'], 'cajSub': ['7px']}   # 6al.2 corregido por el revisor: 9 y 5 (no 7 y 3)
+    nombre = {'cardBig': '.card .big (arriba 9 / abajo 10)', 'focusBig': '.focus-card .big (3 / 5)', 'focusEy': '.focus-card .eyebrow (abajo 5)',
               'cajSub': '.cajita .num+.sub (arriba 7)'}
     for lang in LANGS:
         ctx, pg, errs = await abrir(b, 440, 956, e, 'light', lang)
@@ -216,6 +220,82 @@ async def c_montos(b):
             ok(R, f'montos_{lang}_{k}_{nombre[k]}', not mal[k], mal[k][:4])
         fin(R, errs, f'montos_{lang}')
         await ctx.close()
+    return R
+
+
+# ================================================================ 6al.2 / 6al.5 · montos por tinta
+def tinta_caja(img, rect, dpr=2):
+    """Caja de la tinta (píxeles que difieren del fondo, el de la esquina de arriba a la derecha del recuadro) dentro de un rectángulo de la captura.
+    Misma lógica que tinta.py de Diseño."""
+    if not rect:
+        return None
+    x0, y0, x1, y1 = [round(v * dpr) for v in rect]
+    c = img.crop((max(0, x0), max(0, y0), x1, y1)).convert('RGB'); w, h = c.size
+    if w < 2 or h < 2:
+        return None
+    bg = c.getpixel((w - 1, 0)); px = c.load(); ys = []; xs = []
+    for y in range(h):
+        for x in range(w):
+            p = px[x, y]
+            if sum(abs(p[i] - bg[i]) for i in range(3)) > 90:
+                ys.append(y); xs.append(x)
+    if not ys:
+        return None
+    return [(x0 + min(xs)) / dpr, (y0 + min(ys)) / dpr, (x0 + max(xs) + 1) / dpr, (y0 + max(ys) + 1) / dpr]
+
+
+TINTA_JS = r"""()=>{const out=[];const all=[...document.querySelectorAll('#view *')].filter(e=>e.offsetParent);
+  for(const e of all){const own=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();
+    const fs=parseFloat(getComputedStyle(e).fontSize); if(fs<20||!/\d/.test(own))continue;
+    const prev=e.previousElementSibling,next=e.nextElementSibling;
+    const R=x=>x&&x.offsetParent?(()=>{const g=document.createRange();g.selectNodeContents(x);const q=g.getBoundingClientRect();return [q.left,q.top+scrollY,q.right,q.bottom+scrollY]})():null;
+    const box=e.closest('.card,.cajita,.focus-card,.jar-hero,.pila-e');
+    out.push({txt:e.textContent.trim().slice(0,30),me:R(e),prev:R(prev),prevTxt:prev?prev.textContent.trim().slice(0,40):'',next:R(next),boxCls:box?box.className:''})}
+  return out}"""
+# (pestaña, rótulo que va justo encima del monto, si es «parejo» en vez de 16)
+TINTA_TARJETAS = [('today', 'Tu próximo pago', True), ('debts', 'Debés en total', False), ('debts', 'Tu plan', False),
+                  ('savings', 'Lo que te queda', False), ('savings', 'Lo básico hasta tu día de pago', False), ('progress', 'Ahorro de emergencia', False)]
+
+
+async def c_tinta(b):
+    from PIL import Image
+    import io
+    R = {}
+    e = await muestra(b)
+    ctx, pg, errs = await abrir(b, 440, 956, e, 'light', 'es')
+    medidas = {}
+    for t_ in PESTANAS:
+        await pg.evaluate("t=>document.querySelector('#nav [data-tab=' + t + ']').click()", t_)   # la barra queda escondida (como en montos.py): se toca por código
+        await esperar(pg, 1800)
+        await pg.evaluate("()=>{let s=document.getElementById('hidenav');if(!s){s=document.createElement('style');s.id='hidenav';document.head.appendChild(s)}"
+                          "s.textContent='nav.tabs{display:none!important}'}")
+        await esperar(pg, 250)
+        lista = await pg.evaluate(TINTA_JS)
+        img = Image.open(io.BytesIO(await pg.screenshot(full_page=True)))
+        for m in lista:
+            mi, pi, ni = tinta_caja(img, m['me']), tinta_caja(img, m['prev']), tinta_caja(img, m['next'])
+            m['arriba'] = round(mi[1] - pi[3], 1) if mi and pi and pi[3] <= mi[1] + 1 else None
+            m['abajo'] = round(ni[1] - mi[3], 1) if mi and ni and ni[1] >= mi[3] - 1 else None
+        medidas[t_] = lista
+    for t_, rotulo, parejo in TINTA_TARJETAS:
+        # la tarjeta (no la cajita) cuyo monto trae ese rótulo encima
+        c = [m for m in medidas[t_] if m['prevTxt'].startswith(rotulo) and 'cajita' not in m['boxCls']]
+        k = f'{t_}_{rotulo}'
+        ok(R, f'control_tinta_{k}_se_midio_arriba', len(c) == 1 and c[0]['arriba'] is not None, [m['prevTxt'] + '|' + m['boxCls'] for m in medidas[t_] if rotulo[:6] in m['prevTxt']])
+        if len(c) != 1:
+            continue
+        a, d = c[0]['arriba'], c[0]['abajo']
+        R.setdefault('medidas', {})[k] = [a, d]
+        if rotulo != 'Lo que te queda':   # esa tarjeta no tiene nada debajo del monto que se pueda medir
+            ok(R, f'control_tinta_{k}_se_midio_abajo', d is not None, c[0])
+        if parejo:
+            ok(R, f'tinta_{k}_parejo_1px', a is not None and d is not None and abs(a - d) <= 1, [a, d])
+        else:
+            ok(R, f'tinta_{k}_arriba_16_mas_menos_2_5', a is not None and abs(a - 16) < 2.5, a)
+            if d is not None:
+                ok(R, f'tinta_{k}_abajo_16_mas_menos_2_5', abs(d - 16) < 2.5, d)
+    fin(R, errs, 'tinta')
+    await ctx.close()
     return R
 
 
@@ -454,7 +534,7 @@ async def c_horas(b):
 
 
 # ================================================================ correr
-CASOS = [('rotulos', c_rotulos), ('montos', c_montos), ('ritmo', c_ritmo), ('horas', c_horas)]
+CASOS = [('rotulos', c_rotulos), ('montos', c_montos), ('tinta', c_tinta), ('ritmo', c_ritmo), ('horas', c_horas)]
 
 
 async def correr():
