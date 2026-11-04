@@ -3719,7 +3719,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
 4. **«Color de {grupo}»:** 5 círculos con su nombre debajo, el elegido con un borde de 3 px en `--text`, una cajita de muestra y «Listo».
 5. **Al activar el PRO** se abre «Cuánto va a cada grupo» (B0).
 6. **Las puertas:** tocar «Lo básico» en Hoy, o la fila «Anotá lo que gastás» de su hoja, lleva a la tarjeta. Con el PRO apagado, todo queda como hoy.
-7. **El recorrido del PRO** sale al guardar los montos la primera vez, en 3 pasos: la tarjeta, una cajita y «Pegar lo del banco». Sus textos van en una tanda aparte, con fotos.
+7. **El recorrido del PRO** sale al guardar los montos la primera vez, en 4 pasos: la tarjeta, una cajita, «Cambiar montos» y «Pegar lo del banco» (cambiado por 6az.4, v7.100; eran 3). Los textos son los aprobados el 29 oct (3A).
 
 ### 6u.5 · Los textos nuevos (regla 7; Wilmer los aprueba con las fotos de lo construido)
 | Clave | Español | Inglés |
@@ -4049,7 +4049,7 @@ Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Log
 - **Ahora, Tu plata:** sale la tarjeta del ahorro entera (y con ella la fila «Cómo va tu ahorro ›»). Queda la fila «Ahorro de emergencia» de «Tu mes» (`mn_o_fund`, con «Apartado ✓» / «Por apartar» y el monto del mes), que desde ahora lleva a Progreso, a la tarjeta del ahorro (`data-tab="progress" data-scroll="fundProg"`), en sus dos formas (una fila o las dos filas de 6t.1).
 - **Subtítulo de Tu plata (`sav_lead`):** «Lo que te queda y tu ahorro.» → **«Lo que te queda este mes.»**; en inglés «What you have left and your savings.» → **«What you have left this month.»** [aprobado: tarjeta 20:06:03Z].
 - **Texto que sale:** `sav_how` («Cómo va tu ahorro» / «How your savings are going») ya no se usa; se quita del diccionario en los dos idiomas (paridad 1:1).
-- **No cambia:** las cuentas (saldo, meses, escalones, entradas y salidas, «Lo que te queda», la fila de «Tu mes»), las hojas de «Agregué», «Usé», «Siguiente paso» y «Entradas y salidas», los próximos pasos que abren «Agregué», los logros del ahorro, el recorrido (ningún paso apunta a la tarjeta del ahorro) y los gastos del año de Tu plata.
+- **No cambia:** las cuentas (saldo, meses, escalones, entradas y salidas, «Lo que te queda», la fila de «Tu mes»), las hojas de «Agregué», «Usé», «Siguiente paso» y «Entradas y salidas», los próximos pasos que abren «Agregué», los logros del ahorro, el recorrido (ningún paso apunta a la tarjeta del ahorro; desde la v7.100 el paso 3 de Progreso sí, 6az.3) y los gastos del año de Tu plata.
 
 ### 6z.2 · Prueba (la escribe otro, desde este texto)
 Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, ES y EN: en Tu plata no hay tarjeta del ahorro, ni saldo del ahorro, ni «Agregué»/«Usé», ni «Cómo va tu ahorro»; el subtítulo dice el texto nuevo; la fila «Ahorro de emergencia» de «Tu mes» lleva a Progreso con la tarjeta del ahorro a la vista (también con la forma de dos filas). En Progreso hay una sola tarjeta del ahorro, con el chanchito, el saldo, la línea de meses, la barra, «Agregué», «Usé», «Siguiente paso» y «Entradas y salidas», en ese orden; «Agregué» y «Usé» abren sus hojas, guardar cambia el saldo en la tarjeta y al cerrar la hoja se vuelve a Progreso; sin lo básico, la frase y el botón. El saldo grande del ahorro sale una sola vez en toda la app fuera de las hojas. Nada fuera de pantalla a 320. Paridad ES/EN sin `sav_how`. Falla con la v7.82.1.
@@ -5013,6 +5013,11 @@ No cambian.
 | 4 | Con pagos anotados, «Deshacer el último pago»; sin pagos, la fila «Tus logros» (`#stkCard`) | Los de hoy: `ct_prog2_t` / `ct_prog2_b`, o `ct_prog2b_t` / `ct_prog2b_b` |
 
 - **El paso que ilumina algo del final de la página no deja la tarjeta flotando.** Entre la tarjeta del paso y el marco hay 24 px o menos, y la tarjeta no tapa el marco. Vale para todos los pasos de las cuatro pestañas, a 320, 390 y 440, de día y de noche.
+- **Nota de construcción (v7.100, sin cambio de texto).** Cómo se cumple la regla de arriba:
+  - **Al final de la página:** si para subir lo iluminado al tope hiciera falta agregar espacio vacío debajo de la página, la página baja hasta el final y la tarjeta va justo encima del marco (o debajo, si ahí cabe), a 10 px. No se agrega espacio gris.
+  - **Más alto que la pantalla** (lo iluminado y la tarjeta no caben entre el encabezado y las pestañas, por ejemplo a 320 × 568): el marco se sigue cortando entre dos filas, como en 6l G, y la tarjeta va 10 px debajo del corte, en vez de quedar pegada a las pestañas. Lo que sigue de lo iluminado debajo de la tarjeta queda oscuro, como antes.
+  - **El paso 3** ilumina desde el rótulo «Ahorro de emergencia» hasta «Agregué» y «Usé»; las cajitas de abajo («Siguiente paso», «Entradas y salidas») quedan fuera del marco. Para eso esa parte de la tarjeta va dentro de una caja sin estilo (no cambia cómo se ve).
+  - **«Con lo básico anotado»** es lo básico mayor que 0, la misma condición de la tarjeta del ahorro (las marcas de 1, 2 y 3 meses solo salen así).
 
 ### 6az.4 · El recorrido del PRO: 4 pasos (cambia 6u.4, pantalla 7: eran 3)
 - **Cuándo sale:** una vez, después de guardar los montos de los grupos la primera vez («Guardar» en «Cuánto va a cada grupo»), en Tu plata, al volver de la pantalla. Se puede ver otra vez con «Ver el recorrido otra vez»: allí sale después del de Tu plata si el PRO está activo con grupos.
@@ -5029,6 +5034,8 @@ No cambian.
 - Quien ya había visto el recorrido de Progreso ve el nuevo una vez, la próxima vez que abra Progreso.
 - Quien ya tenía los montos de los grupos guardados ve el del PRO una vez, la próxima vez que abra Tu plata con el PRO activo.
 - Se guarda una marca en los datos del teléfono para que no salga dos veces. No toca el respaldo de otro teléfono más que como cualquier otra marca de recorrido.
+- **Cómo se guarda (v7.100):** como las demás, en las marcas de los consejos de este teléfono (`S.tips`, que no viajan al otro teléfono). Progreso cambia de nombre de marca (`progress2`; la vieja, `progress`, ya no cuenta), igual que Tu plata en la v7.34 (`money`). El PRO tiene la suya (`pro`). «Ver el recorrido otra vez» las borra todas, como hoy, y «Borrar todo» también.
+- **Cuándo sale el del PRO:** en Tu plata, con el PRO activo y los grupos guardados, cuando el recorrido de Tu plata ya se vio y el del PRO todavía no. Por eso sale al volver de «Guardar» la primera vez, la próxima vez que se abra Tu plata (quien ya tenía grupos), y después del de Tu plata cuando se ve otra vez.
 
 ### 6az.6 · Textos
 Frases nuevas, ES y EN: `ct_prog_tl_t`, `ct_prog_tl_b`, `ct_prog_fd_t`, `ct_prog_fd_b`, `ct_prog_fdn_b` (aprobadas con la propuesta) y `pro_t1_t` a `pro_t4_b` (3A, 29 oct). `ct_prog1_*` y `ct_prog2*` se quedan.
