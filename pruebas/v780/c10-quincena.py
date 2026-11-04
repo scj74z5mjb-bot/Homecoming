@@ -235,7 +235,8 @@ async def caso(nueva):
     # (d) del 1 al 15 igual: n2 el 10 con Gustitos ₡1,000,000: G = 600,000, q1' = −100,000 y q2 = −100,000: ninguna cubre a la otra y hoy está en negativo → «Esta quincena no alcanza…»
     await aplicar_estado(pg, qest(gastos=gs(('gustos', 1000000, '2026-11-02'))), dia(2026, 11, 10))
     rd = await leer(pg, D, 'es')
-    R['ok_10_no_alcanza_sigue'] = rd['quin'] is not None and 'no alcanza' in (rd['quin']['fraseTexto'] or '')
+    # v7.97 · spec 6an.6: del 1 al 15 la frase N10 sale solo si q2' ≥ 0; aquí q2' < 0 y arriba la cajita ya dice «No alcanza por», así que la hoja no la repite
+    R['ok_10_no_alcanza_sigue'] = rd['quin'] is not None and 'no alcanza' not in (rd['quin']['fraseTexto'] or '')
 
     # ---------------- sin_cajitas
     for nombre, kw in (('apagada', dict(a=700000)), ('a_igual_inc', dict(a=1000000)), ('a_mayor_inc', dict(a=1500000)), ('a_cero', dict(a=0))):
