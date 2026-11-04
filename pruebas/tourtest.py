@@ -100,8 +100,9 @@ def tapa(f):
   if f['side']=='tall':
     big=f['big']
     # ronda 1 del adversario: «muy alto» tiene que ser de verdad (lo iluminado y la tarjeta no caben juntos entre el tope y las pestañas),
-    # y con la tarjeta compacta: 230 px como mucho (la de siempre mide 241–320; la compacta, 152–223 en español y en inglés)
-    if not muy_alto(f) or (c[3]-c[1])>230 or m is None: return True
+    # v7.87 · spec 6ad.3 (v7.95: la tarjeta compacta de Tu plata mide 247 px por el texto de pp_ct_mn1_b; el spec, líneas 350 y 825, no pone un alto máximo a la tarjeta):
+    # se quitó el tope de 230 px. Lo que pide el spec sigue midiéndose abajo: la tarjeta no toca el marco, el monto queda dentro y se ven 120 px de marco
+    if not muy_alto(f) or m is None: return True
     return r[1]<-1 or m[3]>c[1]+0.5 or m[3]-max(m[1],0)<120 or (big is not None and big[3]>m[3]-3)
   oy=min(c[3],r[3]+P)-max(c[1],r[1]-P); ox=min(c[2],r[2]+P)-max(c[0],r[0]-P)
   return oy>0.5 and ox>0.5
