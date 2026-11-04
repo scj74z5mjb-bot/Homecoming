@@ -55,7 +55,7 @@ async def caso(nueva):
                     for _ in range(3):
                         await cerrar_recorrido(pg)
                     await cerrar_hoja(pg)
-                    await pg.evaluate("()=>{try{S.tips={today:true,debts:true,money:true,savings:true,progress:true};S.toured=true;save(true);}catch(e){}}")
+                    await pg.evaluate("()=>{try{S.tips={today:true,debts:true,money:true,pro:true,savings:true,progress:true,progress2:true};S.toured=true;save(true);}catch(e){}}")
                     await pg.evaluate("()=>document.querySelectorAll('[data-v763]').forEach(e=>e.removeAttribute('data-v763'))")
             R[f'errores_{W}_{lang}'] = errs; await ctx.close()
     return R

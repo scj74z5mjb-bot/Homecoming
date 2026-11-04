@@ -33,7 +33,7 @@ async def main():
 
     # 1) teléfono A: activar
     ca,A=await tel()
-    await A.evaluate("S=sample();S.onboarded=true;S.toured=true;S.name='Ana';S.tips={today:1,debts:1,savings:1,progress:1,money:1};save();render()"); await w(A)
+    await A.evaluate("S=sample();S.onboarded=true;S.toured=true;S.name='Ana';S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save();render()"); await w(A)
     await settings(A)
     R['off_block']=await A.evaluate("!!document.querySelector('[data-action=sync-on]')&&!!document.querySelector('[data-action=sync-join]')&&document.body.innerText.includes('Tu respaldo')")
     await A.click('[data-action=sync-on]'); await w(A)
@@ -130,7 +130,7 @@ async def main():
 
     # 7) a 320 px la clave no se sale de la pantalla
     ce,E=await tel(320)
-    await E.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save();render();shSettings();shSync()"); await w(E)
+    await E.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save();render();shSettings();shSync()"); await w(E)
     await E.click('[data-action=sync-on]'); await w(E)
     R['key_fits_320']=await E.evaluate("(()=>{const r=$('syncKey').getBoundingClientRect();return r.right<=innerWidth&&r.left>=0&&document.documentElement.scrollWidth<=innerWidth})()")
     await ce.close()

@@ -81,7 +81,7 @@ def estado_viejo(debts, payments=(), budget=60000, lang='es', planDone=False):
     return {'lang': lang, 'theme': 'auto', 'cur': '₡', 'onboarded': True, 'name': '', 'salary': 900000, 'hours': 173, 'essentials': 0,
             'payday': 30, 'budget': budget, 'method': 'snowball', 'planDone': planDone, 'debts': list(debts),
             'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': list(payments), 'toured': True,
-            'tips': {'debts': True, 'money': True, 'progress': True}}
+            'tips': {'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}}
 
 
 def pago_a_bienvenida():   # 20 000 anotados a «Todas mis deudas» (saldo 100 000 → 80 000)
@@ -110,7 +110,7 @@ async def bienvenida(pg, debt='100000', pay='50000', sal='900000'):
     sk = pg.locator('#tourSkip')
     if await sk.count() and await sk.first.is_visible():
         await sk.first.click(); await esperar(pg, 400)
-    await pg.evaluate("S.tips={debts:true,money:true,progress:true};save(true)")   # preparar: sin consejos que tapen (como wiztest.py)
+    await pg.evaluate("S.tips={debts:true,money:true,pro:true,progress:true,progress2:true};save(true)")   # preparar: sin consejos que tapen (como wiztest.py)
 
 
 async def ir(pg, tab):
@@ -1051,7 +1051,7 @@ async def k3(nueva):
         # B se conecta desde la bienvenida con el código
         ctxB, B, errB = await nueva(init=init); ctxs.append(ctxB)
         await unirse(B, codigo)
-        await B.evaluate("S.tips={debts:true,money:true,progress:true};S.toured=true;save(true);closeSheet(true);render()"); await esperar(B, 500)
+        await B.evaluate("S.tips={debts:true,money:true,pro:true,progress:true,progress2:true};S.toured=true;save(true);closeSheet(true);render()"); await esperar(B, 500)
         for pg_ in (A, B):
             await pg_.evaluate("syncSoon=function(){}")       # preparar: el caso decide cuándo sube cada teléfono (igual que syncfix.py)
         R['conectados'] = {'A': await nombres_ui(A), 'B': await nombres_ui(B)}

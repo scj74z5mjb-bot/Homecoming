@@ -41,7 +41,7 @@ async def main():
         await ctx.add_init_script("window.HC_RESPALDO=true")  # v7.62 · U1: mide también la hoja «Tu respaldo» (shSync), que en la beta está apagada
         pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(APP);await pg.wait_for_timeout(300)
-        await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';save(true);applyTheme();render()"%('dark' if tema=='dark' else 'light'))
+        await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};S.theme='%s';save(true);applyTheme();render()"%('dark' if tema=='dark' else 'light'))
         vistas=[]
         for tab in ('today','debts','savings','progress'):
           vistas.append(('tab:'+tab,"closeSheet(true);tab='%s';render()"%tab))

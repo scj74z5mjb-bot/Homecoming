@@ -19,7 +19,7 @@ async def main():
       await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
       await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
       # los consejos de cada pestaña salen a los 700 ms y, con la máquina lenta, tapaban el encabezado: se dan por vistos (como journey.py)
-      await pg.evaluate("S.tips={debts:true,savings:true,money:true,progress:true};save()")
+      await pg.evaluate("S.tips={debts:true,savings:true,money:true,pro:true,progress:true,progress2:true};save()")
     LABELS="({tema:document.querySelector('[data-action=theme]').getAttribute('aria-label'),ajustes:document.querySelector('[data-action=settings]').getAttribute('aria-label'),oscuro:isDark(),lang:document.documentElement.lang})"
     ESP={'light':'Tema: Claro','dark':'Tema: Oscuro'}; ING={'light':'Theme: Light','dark':'Theme: Dark'}
     def espera(l,dic): return dic['dark' if l['oscuro'] else 'light']

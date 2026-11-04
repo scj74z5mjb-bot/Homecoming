@@ -25,7 +25,7 @@ from _v766 import (correr_casos, solo_este, js, a_pestana, abrir_ajustes, texto_
                    HOJA_CAJ_JS, campos_hoja)
 import pro_ref as M  # noqa: E402
 
-TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
+TIPS = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
 
 
 def pro(g=(), on=True, q=None):

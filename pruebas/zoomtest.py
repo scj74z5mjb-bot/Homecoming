@@ -31,7 +31,7 @@ async def main():
             pg = await ctx.new_page(); errs = []
             pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
             await pg.goto(APP); await pg.wait_for_timeout(400)
-            await pg.evaluate(f"S=sample();S.theme='{tema}';S.onboarded=true;S.toured=true;S.tips={{today:true,money:true,progress:true,debts:true}};save();render()")
+            await pg.evaluate(f"S=sample();S.theme='{tema}';S.onboarded=true;S.toured=true;S.tips={{today:true,money:true,pro:true,progress:true,progress2:true,debts:true}};save();render()")
             await pg.wait_for_timeout(500)
             malos = {}
             for tab in ('today', 'debts', 'savings', 'progress'):

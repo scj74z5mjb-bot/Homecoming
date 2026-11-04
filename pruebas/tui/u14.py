@@ -11,7 +11,7 @@ import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _tui import *
 
-EST = lambda: estado(tres_deudas(), tips={'today': True, 'debts': False, 'money': True, 'progress': True})
+EST = lambda: estado(tres_deudas(), tips={'today': True, 'debts': False, 'money': True, 'pro': True, 'progress': True, 'progress2': True})
 
 
 # 12 oct (noche), spec punto 22 · el dedo se apoya donde no hay nada tocable: con una letra más ancha, (200, 420) caía sobre un botón,

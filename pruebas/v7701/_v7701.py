@@ -57,7 +57,7 @@ def base(**k):
     Las filas de la lista van en el orden de S.debts: Tarjeta BAC (pagada), Préstamo (pendiente), Visa (pendiente).
     → la PRIMERA fila con pago pendiente es «Préstamo» (no la primera fila de la lista). Consejos de Deudas ya vistos (se abren a pedido)."""
     e = EST_PAGOS(**k)
-    e.setdefault('tips', {'today': True, 'debts': True, 'money': True, 'progress': True})
+    e.setdefault('tips', {'today': True, 'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True})
     e.setdefault('swHint', True)   # la pista vieja ya vista: en la v7.70 su meneo (44 px) movería la fila; la pista vieja se prueba aparte (y10)
     return e
 

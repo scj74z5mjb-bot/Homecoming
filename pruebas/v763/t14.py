@@ -37,7 +37,7 @@ PASO2_T = 'A cuál le toca primero'
 PASO2_B = 'Todas reciben sus pagos. Cuando una se termina, va a la siguiente.'
 DOS = [deuda('a', 'Tarjeta', 'card', 300000, 15000, 5, apr=36), deuda('b', 'Banco', 'loan', 500000, 20000, 10, apr=24)]   # mínimos: ₡35,000
 CUOTAS = [deuda('r', 'Ropa', 'cuotas', 240000, 20000, 10), deuda('t', 'Tele', 'cuotas', 480000, 20000, 10)]
-SIN_DEUDAS_TIP = {'today': True, 'money': True, 'progress': True}   # sin «debts»: el recorrido de Deudas sale al entrar
+SIN_DEUDAS_TIP = {'today': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}   # sin «debts»: el recorrido de Deudas sale al entrar
 
 TOUR_JS = """()=>{const t=document.getElementById('tour');if(!t||t.hidden)return null;const r=t.getBoundingClientRect();
  if(r.width===0||r.height===0||getComputedStyle(t).visibility==='hidden')return null;const n=s=>(s||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim();

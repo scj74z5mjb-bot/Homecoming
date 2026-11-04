@@ -19,7 +19,7 @@ def libre():
 PORT=int(_os.environ.get('PORT') or libre()); API=f'http://127.0.0.1:{PORT}'
 RELOJ='2026-09-30T10:00:00-06:00'
 RAROS=('NaN','undefined','Infinity','null')
-TIPS="S.tips={today:1,debts:1,savings:1,progress:1,money:1}"
+TIPS="S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1}"
 SOLO=_os.environ.get('SOLO')
 def quiero(k): return not SOLO or SOLO==k
 

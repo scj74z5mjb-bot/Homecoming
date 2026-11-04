@@ -144,7 +144,7 @@ async def en_pantalla(R, nueva):
     for W, H in ((320, 568), (360, 640), (390, 844), (440, 956)):
         for tema in ('light', 'dark'):
             ctx, pg, errs = await nueva(W=W, H=H, est=EST(theme=tema))
-            await pg.evaluate("()=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);tab='savings';render()}")
+            await pg.evaluate("()=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,pro:1,progress:1,progress2:1};save(true);tab='savings';render()}")
             await esperar(pg, 700)
             # 6r.10 · Deudas: las matas del tema (las tiras, el velo y el contraste se miden abajo, como en Tu plata)
             await pg.evaluate("()=>{tab='debts';render();window.scrollTo(0,0)}"); await esperar(pg, 600)

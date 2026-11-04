@@ -27,7 +27,7 @@ async def caso(nueva):
                 ctx, pg, errs = await nueva(W, Hh, reloj=reloj_de(H))
                 extra = {'essentials': 0} if modo == 'pro_sin_basico' else {}
                 await poner(pg, est_pro([], on=(modo != 'sinpro'), lang=lang, **extra))
-                await pg.evaluate("()=>{S.tips={today:true,debts:true,progress:true};delete S.tourStep;save(true);tab='savings';render();startTour('savings',1)}")
+                await pg.evaluate("()=>{S.tips={today:true,debts:true,progress:true,progress2:true};delete S.tourStep;save(true);tab='savings';render();startTour('savings',1)}")
                 await pg.wait_for_timeout(900)
                 a = await pg.evaluate(LEE)
                 R[f'info_{k}'] = a

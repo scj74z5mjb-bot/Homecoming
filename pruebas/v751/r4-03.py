@@ -18,7 +18,7 @@ FZ=r"""window.FZ={wait:ms=>new Promise(r=>setTimeout(r,ms)),
  async sync(){while(syncBusy)await FZ.wait(10);await syncNow();while(syncBusy)await FZ.wait(10);return{msg:syncMsg,on:!!SY,ver:SY&&SY.ver};},
  abierta(){return $('sheet').classList.contains('open');},
  state(){return JSON.stringify(shared());}};"""
-LISTO="S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save(true)"
+LISTO="S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save(true)"
 
 class Tel:
   def __init__(s,ctx,pg): s.ctx,s.pg=ctx,pg

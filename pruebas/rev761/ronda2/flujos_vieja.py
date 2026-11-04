@@ -21,7 +21,7 @@ threading.Thread(target=srv.serve_forever, daemon=True).start(); BASE = f'http:/
 def deuda(id, name, type, bal, mn, apr): return {'id': id, 'onb': False, 'name': name, 'type': type, 'balance': bal, 'apr': apr, 'min': mn, 'due': 15, 'ins': 0}
 def estado(debts, pays, bud, met='snowball'):
     return {'lang': 'es', 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173, 'essentials': 400000, 'payday': 30, 'budget': bud, 'method': met,
-            'planDone': True, 'debts': debts, 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': pays, 'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}}
+            'planDone': True, 'debts': debts, 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': pays, 'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}}
 LEE = "()=>{const P=plan(),mp=monthPayments(),e={...planEnd(S.debts,P,mp),q:false},D={mode:'-'};const t=document.querySelector('#planCard');return {rows:mp.map(x=>({id:x.d.id,gone:!!x.d.gone,amount:x.amount,paid:!!x.paid})),m:e.m+e.sh,q:e.q,modo:D.mode,txt:t?t.innerText.replace(/\\s+/g,' ').trim():''}}"
 def mes_abs(ym, m): y, mm = map(int, ym.split('-')); k = mm - 1 + m - 1; return '%04d-%02d' % (y + k // 12, k % 12 + 1)
 async def leer(b, st, cuando):

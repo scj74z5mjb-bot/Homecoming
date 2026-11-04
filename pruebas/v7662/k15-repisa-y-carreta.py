@@ -56,7 +56,7 @@ IMGS_JS = r"""()=>{const vis=e=>{const r=e.getBoundingClientRect();if(!(r.width>
    const re=/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/g;let m;while((m=re.exec(b)))pon(e,(m[1]||m[2]||m[3]||'').trim(),'fondo'+(ps||''))}}
  return out}"""
 
-PREP = ("()=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);"
+PREP = ("()=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,pro:1,progress:1,progress2:1};save(true);"
         "if(typeof applyTheme==='function')applyTheme();tab='today';render();window.scrollTo(0,0)}")
 
 

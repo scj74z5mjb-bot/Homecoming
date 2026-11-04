@@ -211,7 +211,7 @@ def est_base(grp=None, gastos=(), on=True, q=None, **k):
     """Salario ₡1,150,000, lo básico ₡800,000, sin deudas, ahorro ₡100,000 al mes, día de pago 24 → lo que te queda ₡250,000 (free).
     PRO prendido; si se pasa `grp`, esos grupos. Reloj por defecto: 28 oct (período 24 oct a 24 nov, 31 días)."""
     e = estado([], fund={'balance': 0, 'monthly': 100000}, salary=1150000, essentials=800000, payday=24, name='Ana')
-    e['tips'] = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
+    e['tips'] = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
     e['toured'] = True
     p = {'on': on, 'g': list(gastos), 'q': q or {'on': False, 'a': 0}}
     if grp is not None:

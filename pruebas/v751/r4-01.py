@@ -22,7 +22,7 @@ FZ=r"""window.FZ={wait:ms=>new Promise(r=>setTimeout(r,ms)),
  log(){return S.fund.log.map(x=>x.amount);},
  yaTenias(){return S.fund.balance-S.fund.log.reduce((a,x)=>a+x.amount,0);},
  state(){return JSON.stringify(shared());}};"""
-LISTO="S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save(true)"
+LISTO="S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save(true)"
 
 class Tel:
   def __init__(s,ctx,pg): s.ctx,s.pg=ctx,pg

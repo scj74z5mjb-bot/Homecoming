@@ -100,7 +100,7 @@ TRES = ['Tarjeta', 'Préstamo Popular', 'Carro']   # los nombres de sample() (d1
 OCT = [('d1', '2026-10-05', 140000), ('d2', '2026-10-15', 165000), ('d3', '2026-10-20', 215000)]
 NOV = [('d1', '2026-11-05', 140000), ('d2', '2026-11-15', 165000), ('d3', '2026-11-20', 215000)]
 _MUESTRA = {}
-MUESTRA_JS = """()=>{const s=sample();s.onboarded=true;s.toured=true;s.tips={today:1,debts:1,savings:1,progress:1,money:1};
+MUESTRA_JS = """()=>{const s=sample();s.onboarded=true;s.toured=true;s.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};
   s.name='';s.nameAsked=true;s.demo=false;return JSON.stringify(s)}"""
 
 

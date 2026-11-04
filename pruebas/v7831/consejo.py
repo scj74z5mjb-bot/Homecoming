@@ -93,7 +93,7 @@ DIC_JS = """(arg)=>{const [L,k]=arg;const dic=I18N[L]||{};const o={i18n:dic[k]==
   const antes=S.lang;try{S.lang=L;o.t=t(k)}finally{S.lang=antes}return o}"""
 VIEJAS_JS = """(arg)=>{const out={};for(const L of ['es','en']){out[L]=Object.keys(I18N[L]).filter(k=>String(I18N[L][k]).includes(arg[L]))}return out}"""
 MONTAR_JS = """(c)=>{S=sample();S.onboarded=true;S.toured=true;S.nameAsked=true;S.planDone=true;S.lang=c.lang;S.theme='light';
-  S.tips={today:true,debts:true,savings:true,progress:true};   /* sin la llave money: el recorrido de Tu plata no se ha visto */
+  S.tips={today:true,debts:true,savings:true,progress:true,progress2:true};   /* sin la llave money: el recorrido de Tu plata no se ha visto */
   if(c.forma==='sin_basico')S.essentials=0;
   if(c.forma==='sin_salario')S.salary=0;   /* v7.87 · 6ad.3: sin salario no hay tarjeta */
   if(c.forma==='pro')S.pro={on:true,g:[],q:{on:false,a:0}};

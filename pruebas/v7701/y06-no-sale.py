@@ -93,7 +93,7 @@ async def caso(nueva):
 
     # e) primera vez sin pendientes; al mes siguiente, con «¿Cómo funciona esta pantalla?»
     k = 'e_despues_con_pendientes'
-    ctx, pg, errs = await nueva(est=todo_pagado(tips={'today': True, 'money': True, 'progress': True}))
+    ctx, pg, errs = await nueva(est=todo_pagado(tips={'today': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}))
     await ir(pg, 'debts')
     R[f'ok_control_{k}_salen_solos'] = await tarjeta_quieta(pg)
     L = await pasos(pg)

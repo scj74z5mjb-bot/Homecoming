@@ -56,7 +56,7 @@ async def main():
         return await pg.evaluate("$('toast').textContent")
       finally: _os.unlink(f.name)
     async def ejemplo(pg):
-      await pg.evaluate("loadDemo('base');S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save();render()"); await pg.wait_for_timeout(300)
+      await pg.evaluate("loadDemo('base');S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save();render()"); await pg.wait_for_timeout(300)
     def quiero(k): return not SOLO or SOLO==k
     deudas="S.debts.map(d=>[d.name,d.onb===undefined?'(sin)':d.onb])"
     allerr=[]

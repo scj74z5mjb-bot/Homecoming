@@ -59,7 +59,7 @@ INSET = int(os.environ.get('INSET', '62'))
 AIRE = 48   # 6p.1, A2
 W, H = 440, 956
 UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
-LISTO = "S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};"
+LISTO = "S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};"
 LIMPIO = "S=sample();" + LISTO + "save(true);render();"
 MED = r"""()=>{const R=e=>{const r=e.getBoundingClientRect();return [+r.left.toFixed(1),+r.top.toFixed(1),+r.right.toFixed(1),+r.bottom.toFixed(1)]};
  const vis=e=>e&&e.offsetParent!==null&&getComputedStyle(e).display!=='none';

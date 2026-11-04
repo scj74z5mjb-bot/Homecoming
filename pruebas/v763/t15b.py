@@ -22,7 +22,7 @@ async def abrir(b):
     pg = await ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     await pg.goto(APP); await pg.wait_for_timeout(900)
-    await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={debts:1,money:1,progress:1};save();tab='today';render()")
+    await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={debts:1,money:1,pro:1,progress:1,progress2:1};save();tab='today';render()")
     await pg.wait_for_timeout(600)
     return ctx, pg, errs
 

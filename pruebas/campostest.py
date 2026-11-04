@@ -264,7 +264,7 @@ async def main():
     if quiero('a12'):
       ctx,pg,errs=await nueva(); await bienvenida(pg)
       # los consejos de cada pestaña no son de este caso: el de Tu plata sale a los 700 ms y, con la máquina cargada, su capa (spec 6l A) atajaba un clic (como wiztest en 579a08d)
-      await pg.evaluate("S.essentials=800000;S.tips={debts:true,money:true,progress:true};save();tab='progress';render()"); await pg.wait_for_timeout(300)  # v7.83 · spec 6z.1: «Agregué» y «Usé» están en la tarjeta del ahorro de Progreso
+      await pg.evaluate("S.essentials=800000;S.tips={debts:true,money:true,pro:true,progress:true,progress2:true};save();tab='progress';render()"); await pg.wait_for_timeout(300)  # v7.83 · spec 6z.1: «Agregué» y «Usé» están en la tarjeta del ahorro de Progreso
       antes=await pg.evaluate("JSON.stringify((S.earned||[]).slice().sort())")
       await pg.click('[data-action=fund][data-k=add]'); await pg.wait_for_timeout(350)
       await pg.fill('#fAmt','2400000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(500)

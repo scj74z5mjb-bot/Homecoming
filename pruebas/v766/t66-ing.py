@@ -28,7 +28,7 @@ from _v766 import (solo_este, estado, deuda, poner, a_pestana, tx, money, espera
 from _v764 import cajitas_hoy  # noqa: E402
 
 DEMOS = ['base', 'cards', 'small', 'house', 'tight', 'split', 'cuotas']
-TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
+TIPS = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
 FUERA = ['mes flojo', 'negocio', 'Diciembre también es para vivir', 'Llega a más tardar el 20 de diciembre', 'Salario escolar', 'Horas']
 
 

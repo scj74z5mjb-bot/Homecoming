@@ -70,7 +70,7 @@ def pago(id, debt, date, total, interest=0, ins=0, extra=False, name=None):
 def estado(debts, pays, bud, met='snowball', lang='es'):
     return {'lang': lang, 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173, 'essentials': 400000, 'payday': 30,
             'budget': bud, 'method': met, 'planDone': True, 'debts': debts, 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': pays,
-            'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}}
+            'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}}
 def a_modelo(debts): return [F.deuda(d['id'], d['balance'], d['apr'], d['min'], d['ins'], cuota=d['type'] == 'cuotas') for d in debts]
 def pagos_modelo(pays): return [F.pago_normal(p['debt'], p['date'], p['total'], p['interest'], p['ins'], p.get('extra', False)) for p in pays]
 def mes_abs(ym, n): y, m = map(int, ym.split('-')); k = m - 1 + n - 1; return '%04d-%02d' % (y + k // 12, k % 12 + 1)

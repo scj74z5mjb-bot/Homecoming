@@ -193,7 +193,7 @@ def servir():
 
 
 MONTAR = """(a)=>{loadDemo('base');S.lang=a.lang;S.theme='light';S.onboarded=true;S.toured=true;S.nameAsked=true;S.planDone=true;
-  S.tips={today:true,debts:true,money:true,savings:true,progress:true};S.cur='₡';S.salary=a.salary;S.hours=a.hours;S.budget=100000;
+  S.tips={today:true,debts:true,money:true,pro:true,savings:true,progress:true,progress2:true};S.cur='₡';S.salary=a.salary;S.hours=a.hours;S.budget=100000;
   S.method='snowball';S.debts=a.debts;S.payments=a.payments;S.earned=[];save(true);try{applyTheme()}catch(e){}
   try{if(sheetOpen())closeSheet(true)}catch(e){}tab='today';render();window.scrollTo(0,0);return true}"""
 

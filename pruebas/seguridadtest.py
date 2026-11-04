@@ -44,7 +44,7 @@ try:
         def atacante(mut_js, r_js='b32(rnd(20))'):
             """A arma el plan (sample + cambios), activa el respaldo con la clave r y crea un código para conectar."""
             ca, A = tel()
-            code = A.evaluate("""async (mut)=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,progress:1};
+            code = A.evaluate("""async (mut)=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,pro:1,progress:1,progress2:1};
               (new Function(mut))();save(true);
               SY={r:%s,ver:null,base:null};syncSave();await syncNow();
               if(!SY||!SY.ver)return 'ERR '+syncMsg;
@@ -129,8 +129,8 @@ try:
 
         # 7) Restaurar desde archivo: el log del ahorro con una fecha con HTML
         cc, C = tel()
-        C.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,progress:1};save(true);render()")
-        d = C.evaluate("(()=>{const d=sample();d.onboarded=true;d.toured=true;d.tips={today:1,debts:1,money:1,progress:1};return d;})()")
+        C.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,pro:1,progress:1,progress2:1};save(true);render()")
+        d = C.evaluate("(()=>{const d=sample();d.onboarded=true;d.toured=true;d.tips={today:1,debts:1,money:1,pro:1,progress:1,progress2:1};return d;})()")
         d['fund']['log'][0]['date'] = img('ahorro')
         f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False)
         json.dump(d, f); f.close()
@@ -169,7 +169,7 @@ try:
 
         # 10) v7.45 · restaurar un archivo con un idioma que no existe: dice que no es un respaldo y la app sigue (también al recargar)
         cc, C = tel()
-        C.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,progress:1};save(true);render()")
+        C.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,pro:1,progress:1,progress2:1};save(true);render()")
         d = C.evaluate("(()=>{const d=sample();d.onboarded=true;d.lang='xx';return d;})()")
         f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False)
         json.dump(d, f); f.close()
@@ -184,7 +184,7 @@ try:
 
         # 12) segunda capa: aunque un dato malo ya esté adentro (sin pasar por la validación), esc() no deja que se ejecute
         cd, Dp = tel()
-        Dp.evaluate("""(x)=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,progress:1};
+        Dp.evaluate("""(x)=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,pro:1,progress:1,progress2:1};
           S.cur=x.a;S.debts[1].id=x.b;S.payments.forEach(p=>{if(p.debt==='d2')p.debt=x.b;});S.payments[0].date=x.c;S.aguinaldo=x.d;S.method=x.e;S.debts[0].apr=x.f;S.debts[0].due=x.g;S.yearly[0].paid=x.h;save(true);render();}""",
             {'a': img('c_cur'), 'b': 'x">' + img('c_id') + '<b x="', 'c': img('c_fecha'), 'd': '"><img src=x onerror="__h(\'c_agui\')">',
              'e': '"><img src=x onerror="__h(\'c_method\')">', 'f': img('c_apr'), 'g': img('c_due'), 'h': img('c_pagado')})
@@ -197,7 +197,7 @@ try:
 
         # 13) v7.46 · lo que encontró la verificación de v7.45
         ce, E = tel()
-        E.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,progress:1};save(true);render()")
+        E.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,pro:1,progress:1,progress2:1};save(true);render()")
         R['13_validador'] = E.evaluate("""(x)=>{const b=shared(),c=o=>JSON.parse(JSON.stringify(o)),v=f=>{const o=c(b);f(o);return okShared(o);};return{
           tipo_con_html:v(o=>o.debts[0].type=x.t), id_constructor:v(o=>o.payments[0].debt='constructor'), id_tostring:v(o=>o.debts[0].id='toString'),
           fecha_a_mano:v(o=>o.payments[0].date='29/09/2026'), moneda_futura:v(o=>o.cur='Q'), camino_futuro:v(o=>o.method='mixto'),
@@ -215,7 +215,7 @@ try:
         ce.close()
         # B1) un dato viejo propio (nombre null) ya no traba el respaldo del mismo teléfono
         cf, F = tel()
-        F.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,progress:1};S.debts[0].name=null;save(true);render()")
+        F.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,pro:1,progress:1,progress2:1};S.debts[0].name=null;save(true);render()")
         R['13_b1'] = F.evaluate("""async()=>{SY={r:b32(rnd(20)),ver:null,base:null};syncSave();await syncNow();const a=syncMsg;S.salary=1500001;save(true);await syncNow();const b=syncMsg;S.salary=1500002;save(true);await syncNow();return [a,b,syncMsg,SY.ver];}""")
         cf.close()
 

@@ -47,7 +47,7 @@ async def caso(nueva):
         R[f'ok_{L}_campo_con_nota'] = U6[L]['ob_h_note'] in v and U6[L]['ob_h_label'] in await pg.evaluate("()=>[...document.querySelectorAll('#view label')].map(l=>l.textContent).join(' | ')")
         R[f'errores_{L}'] = errs; await ctx.close()
     ctx, pg, errs = await nueva(390, 844, est=estado([deuda('a', 'Tarjeta', 'card', 300000, 15000, 15)], [], name='Ana', toured=True,
-                                                     tips={'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}))
+                                                     tips={'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}))
     await abrir_ajustes(pg)
     v = await vista(pg)
     R['ok_ajustes_a_la_semana'] = U6['es']['f_hours_w'] in v and 'Horas que trabajás al mes' not in v

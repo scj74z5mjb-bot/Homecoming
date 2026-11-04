@@ -576,7 +576,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
         for tema in TEMAS:
           ctx,pg,errs,cdp=await nueva(W,H,tema)
           # sin los logros ya ganados (como quien llega con el tarrito recién lleno): así el tarrito entra con jarPop mientras se abre el paso
-          await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,savings:1,progress:1};save();tab='today';render()"); await pg.wait_for_timeout(300)
+          await pg.evaluate("loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,money:1,pro:1,savings:1,progress:1,progress2:1};save();tab='today';render()"); await pg.wait_for_timeout(300)
           # v7.70 · el recorrido se abre en el momento en que el tarrito llega a lleno (jar-pop), no a hora fija. El tarrito se llena con una cadena de
           # setTimeout (600 + 3 × 420 + 380 ms ≈ 1,9 s desde Progreso) y rebosa (.full, jarBurst) 430 ms después; abrir el recorrido redibuja la pantalla
           # (startTour → render). Antes se tocaba «¿Cómo funciona esta pantalla?» a los ~2,2 s: con la máquina cargada el rebose caía entre el toque y el
@@ -620,7 +620,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           ctx,pg,errs,cdp=await nueva(W,H,tema,mov)
           await pg.evaluate("S.tips={today:1};save()")
           for tb,como in (('debts','listo'),('savings','listo'),('progress','listo'),('progress','saltar')):
-            if como=='saltar': await pg.evaluate("delete S.tips.progress;save();tab='today';render();scrollTo(0,0)"); await pg.wait_for_timeout(300)
+            if como=='saltar': await pg.evaluate("delete S.tips.progress2;save();tab='today';render();scrollTo(0,0)"); await pg.wait_for_timeout(300)
             await pg.click(f'.tabs [data-tab={tb}]'); await pg.wait_for_timeout(2200)
             n=await pg.evaluate("tourL.length"); abierto=await pg.evaluate("tourI")==0
             termina=[await quieto(pg)]
@@ -674,7 +674,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
         for tema in TEMAS:
           for f in ('D','E'):   # v7.61 (W23): D, y una E guardada que ya no rueda
             ctx,pg,errs,cdp=await nueva(W,H,tema)
-            await pg.evaluate("v=>{localStorage.setItem('homecoming.proto.resalte',v);S.tips={today:true,money:true,progress:true};save()}",f)
+            await pg.evaluate("v=>{localStorage.setItem('homecoming.proto.resalte',v);S.tips={today:true,money:true,pro:true,progress:true,progress2:true};save()}",f)
             await pg.evaluate(BORDE); await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(5200)
             rec=await pg.evaluate("(__on=false,__b)")
             # desde que terminó de abrir: 500 ms después del primer cuadro (la página sube 300 ms), sin animación en la esquina

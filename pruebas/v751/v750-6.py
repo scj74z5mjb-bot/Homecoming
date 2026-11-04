@@ -67,7 +67,7 @@ async def main():
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
     async def ejemplo(pg):
-      await pg.evaluate("loadDemo('base');delete S.demo;delete S.demoSig;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save(true);render()"); await pg.wait_for_timeout(250)
+      await pg.evaluate("loadDemo('base');delete S.demo;delete S.demoSig;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save(true);render()"); await pg.wait_for_timeout(250)
     def quiero(k): return not SOLO or SOLO==k
     allerr=[]
 
@@ -129,7 +129,7 @@ async def main():
         assert 'listo' in srv.stdout.readline()
         init=f"window.HC_RESPALDO=true;window.HC_API='{API}';"  # v7.62 · U1: respaldo encendido
         ca,A,ea=await nueva(init=init)
-        code=await A.evaluate("""async ()=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};
+        code=await A.evaluate("""async ()=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};
           S.payday=15.5;S.debts[0].due=8.5;S.yearly[0].month=13;save(true);
           SY={r:b32(rnd(20)),ver:null,base:null};syncSave();await syncNow();if(!SY||!SY.ver)return 'ERR '+syncMsg;
           const code=[...rnd(10)].map(x=>B32[x&31]).join(''),P=await pairKey(code);

@@ -187,7 +187,7 @@ def cerca_rgb(a, b, tol=3):
 MONTAR = """(cfg)=>{
   loadDemo(cfg.demo||'base');
   S.lang=cfg.lang;S.theme=cfg.theme;S.onboarded=true;S.toured=true;S.nameAsked=true;S.planDone=true;
-  S.tips={today:1,debts:1,money:1,savings:1,progress:1};
+  S.tips={today:1,debts:1,money:1,pro:1,savings:1,progress:1,progress2:1};
   if(cfg.method)S.method=cfg.method;
   if(cfg.js)eval(cfg.js);
   save();try{applyTheme()}catch(e){}tab=cfg.tab||'progress';render();return true}"""

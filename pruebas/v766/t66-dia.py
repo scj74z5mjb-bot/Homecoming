@@ -18,7 +18,7 @@ from _v766 import (filas_mes, solo_este, estado, deuda, pago, poner, cajita, toc
                    fecha, reloj_de, plano, esperar, js)
 
 N = int(os.environ.get('N', '400'))
-TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
+TIPS = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
 
 
 def est_k1(sal, ess, budget=0, payday=30, cur='₡', fm=0, yearly=(), live=True, pays=(), lang='es', debts=None):

@@ -28,7 +28,7 @@ async def caso(nueva):
     for W, H, tema, lang in vueltas:
         k = f'{W}x{H}_{tema}_{lang}'
         ctx, pg, errs = await nueva(W=W, H=H, est=EST(theme=tema))
-        await pg.evaluate("(l)=>{loadDemo('base');S.lang=l;S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);tab='progress';render();shWay()}", lang)
+        await pg.evaluate("(l)=>{loadDemo('base');S.lang=l;S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,pro:1,progress:1,progress2:1};save(true);tab='progress';render();shWay()}", lang)
         await esperar(pg, 1200)
         m = await pg.evaluate(MIDE)
         R[f'info_{k}'] = m

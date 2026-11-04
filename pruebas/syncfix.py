@@ -26,7 +26,7 @@ FZ=r"""window.FZ={wait:ms=>new Promise(r=>setTimeout(r,ms)),
  async add(name,bal,apr,min,due){FZ.clean();shDebt('');$('dName').value=name;$('dBal').value=bal;$('dApr').value=apr;$('dMin').value=min;$('dDue').value=due;FZ.click('[data-action=debt-save]');FZ.clean();return S.debts[S.debts.length-1].id;},
  async ess(v){FZ.clean();shEss();$('eEss').value=v;FZ.click('[data-action=ess-save]');FZ.clean();return S.essentials;},
  state(){return JSON.stringify(shared());}};"""
-LISTO="S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save(true)"
+LISTO="S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save(true)"
 NUEVO="onbData.debt=500000;onbData.pay=30000;onbData.sal=800000;onbData.name='';S.onboarded=false;onbFinish();"+LISTO+";FZ.clean();if(tourI>=0)endTour();render()"
 IGNORAR=('Failed to load resource','ERR_INTERNET_DISCONNECTED','ERR_FAILED')
 

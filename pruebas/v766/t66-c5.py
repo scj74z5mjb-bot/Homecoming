@@ -12,7 +12,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v766 import solo_este, estado, deuda, poner, cajita, ancho_tarjeta, a_pestana, tx, reloj_de, fecha  # noqa: E402
 
-TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
+TIPS = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
 
 
 def est(sal, ess, budget=0):

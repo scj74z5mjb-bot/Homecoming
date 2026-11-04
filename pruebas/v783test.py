@@ -113,7 +113,7 @@ const enVista=(e,card)=>{if(!e)return false;const r=e.getBoundingClientRect();if
 MONTAR = """(cfg)=>{
   loadDemo('base');
   S.lang=cfg.lang;S.theme=cfg.theme;S.onboarded=true;S.toured=true;S.nameAsked=true;S.planDone=true;
-  S.tips={today:1,debts:1,money:1,savings:1,progress:1};
+  S.tips={today:1,debts:1,money:1,pro:1,savings:1,progress:1,progress2:1};
   if(cfg.js)eval(cfg.js);
   save();try{applyTheme()}catch(e){}
   try{if(typeof sheetOpen==='function'&&sheetOpen())closeSheet(true)}catch(e){}

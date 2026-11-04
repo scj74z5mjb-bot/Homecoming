@@ -70,7 +70,7 @@ def hrs_py(x):
 
 # ---------------------------------------------------------------- abrir
 _MUESTRA = {}
-MUESTRA_JS = """()=>{const s=sample();s.onboarded=true;s.toured=true;s.tips={today:1,debts:1,savings:1,progress:1,money:1};
+MUESTRA_JS = """()=>{const s=sample();s.onboarded=true;s.toured=true;s.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};
   s.name='';s.nameAsked=true;s.demo=false;return JSON.stringify(s)}"""
 
 

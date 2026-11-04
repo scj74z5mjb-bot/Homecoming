@@ -44,7 +44,7 @@ async def caso(nueva):
         for k, ess in (('con', 400000), ('sin', 0)):
             ctx, pg, errs = await nueva(390, 844)
             e = estado([deuda('a', 'Tarjeta', 'card', 300000, 15000, 15)], [], salary=900000, essentials=ess, budget=100000, payday=30, lang=L, name='Ana',
-                       tips={'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}, toured=True)
+                       tips={'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}, toured=True)
             await poner(pg, e)
             await a_pestana(pg, 'savings')
             txt = plano(await pg.evaluate("()=>document.getElementById('view').innerText")).lower()

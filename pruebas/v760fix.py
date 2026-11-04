@@ -52,7 +52,7 @@ LISTA_JS = "()=>{try{return typeof S!=='undefined'&&!!S&&typeof render==='functi
 def estado(**k):
     e = {'lang': 'es', 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173, 'essentials': 400000,
          'payday': 30, 'budget': 100000, 'method': 'snowball', 'planDone': True, 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': [],
-         'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'progress': True},
+         'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True},
          'debts': [{'id': 'd1', 'onb': False, 'name': 'Tarjeta', 'type': 'card', 'balance': 500000, 'apr': 30, 'min': 20000, 'due': 15, 'ins': 0}]}
     e.update(k); return e
 

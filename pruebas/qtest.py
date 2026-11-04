@@ -284,7 +284,7 @@ async def q10(nueva):
         codigo = await respaldo_y_codigo(A)
         ctxB, B, errB = await nueva(init=init); ctxs.append(ctxB)
         await unirse(B, codigo)
-        await B.evaluate("S.tips={debts:true,money:true,progress:true};S.toured=true;save(true);closeSheet(true);render()"); await esperar(B, 500)
+        await B.evaluate("S.tips={debts:true,money:true,pro:true,progress:true,progress2:true};S.toured=true;save(true);closeSheet(true);render()"); await esperar(B, 500)
         for pg_ in (A, B):
             await pg_.evaluate("syncSoon=function(){}")
         await agregar_deuda(A, 'Tarjeta', '300000', '15000')
@@ -996,7 +996,7 @@ async def q35(nueva):
         codigo = await respaldo_y_codigo(A)
         ctxB, B, errB = await nueva(init=init); ctxs.append(ctxB)
         await unirse(B, codigo)
-        await B.evaluate("S.tips={debts:true,money:true,progress:true};S.toured=true;save(true);closeSheet(true);render()"); await esperar(B, 500)
+        await B.evaluate("S.tips={debts:true,money:true,pro:true,progress:true,progress2:true};S.toured=true;save(true);closeSheet(true);render()"); await esperar(B, 500)
         for pg_ in (A, B):
             await pg_.evaluate("syncSoon=function(){}")
         await agregar_deuda(A, 'Tarjeta', '50000', '10000', '30', '10', 'card')
@@ -1163,7 +1163,7 @@ async def q39(nueva):
         ctxB, B, errB = await nueva(init=init); ctxs.append(ctxB)
         await B.goto(vieja + '/index.html'); await esperar(B, 800)
         await unirse(B, codigo)
-        await B.evaluate("S.tips={debts:true,money:true,progress:true};S.toured=true;save(true);closeSheet(true);render()"); await esperar(B, 500)
+        await B.evaluate("S.tips={debts:true,money:true,pro:true,progress:true,progress2:true};S.toured=true;save(true);closeSheet(true);render()"); await esperar(B, 500)
         await A.evaluate("syncSoon=function(){}")
         await agregar_deuda(A, 'Tarjeta BAC', '300000', '15000', '36', '10')
         await sincronizar(A)
@@ -1285,7 +1285,7 @@ async def q43(nueva):
     for nom in IPHONES:
         for tema in ('light', 'dark'):
             ctx, pg, errs = await nueva_iphone(nueva, nom, tema)
-            await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';save(true);applyTheme();render();shSettings()" % tema); await esperar(pg, 600)
+            await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};S.theme='%s';save(true);applyTheme();render();shSettings()" % tema); await esperar(pg, 600)
             m = await pg.evaluate(J)
             R[f'{nom}_{tema}'] = {'raya': m['raya'], 'arte_abajo': m['arte_abajo'], 'raya_a_texto': m['filas'][:3]}
             if abs(m['filas'][0] - m['filas'][1]) > 3 or m['raya'] < m['arte_abajo'] - 1:
@@ -1310,7 +1310,7 @@ async def q44(nueva):
     for nom in IPHONES:
         for tema in ('light', 'dark'):
             ctx, pg, errs = await nueva_iphone(nueva, nom, tema)
-            await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';%s save(true);applyTheme();render();wizOpen();wiz.step=2;wizDir='none';render()" % (tema, POCO2))
+            await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};S.theme='%s';%s save(true);applyTheme();render();wizOpen();wiz.step=2;wizDir='none';render()" % (tema, POCO2))
             await esperar(pg, 1600)
             await pg.type('#wBudget', '1000', delay=80); await esperar(pg, 1600)
             m = await pg.evaluate(M)

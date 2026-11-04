@@ -27,7 +27,7 @@ FRASE = {'es': 'Cuánto pagás al mes, si seguís así.', 'en': 'How much you pa
 TITULO = {'es': 'Tu plan', 'en': 'Your plan'}
 UNO = {'es': '1 de', 'en': '1 of'}
 DOS = [deuda('a', 'Tarjeta', 'card', 300000, 15000, 5, apr=36), deuda('b', 'Banco', 'loan', 500000, 20000, 10, apr=24)]   # mínimos: ₡35,000
-SIN_DEUDAS_TIP = {'today': True, 'money': True, 'progress': True}
+SIN_DEUDAS_TIP = {'today': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}
 
 TOUR_JS = """()=>{const t=document.getElementById('tour');if(!t||t.hidden)return null;const r=t.getBoundingClientRect();
  if(r.width===0||r.height===0||getComputedStyle(t).visibility==='hidden')return null;const n=s=>(s||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim();
