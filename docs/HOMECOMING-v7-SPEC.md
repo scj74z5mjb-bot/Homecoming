@@ -2463,6 +2463,7 @@ Lo marcado [aparte] sigue sin construirse. Lo que dice [Revisión R…] se const
 ### 6n.2 · «36%» sin espacio (P31; N58-5 «b»; O10 A)
 
 - **a.** En español, el porcentaje va pegado al número: «36%», «20% al año», «36,48%». [aprobado: N58-5, Wilmer: «b — 36% es lo que habíamos decidido, no sé por que el porcentaje tiene ese espacio»; O10 A, 13 oct, tarjeta `dis-o10-36`: «sin espacio en todos».]
+  - 4 nov 2026 (hilo de narrativa, Wilmer: «pegalo se ve feo»): se confirma también para la app. La v7.98 ya cumple (en el diccionario solo «Tasa anual %», que no lleva número, tiene espacio). Una prueba nueva, `pruebas/v798/pct.py` (de otro agente), mira el texto que se ve en las cuatro pestañas, las hojas, Armá tu plan, la guía y la encuesta, en español y en inglés, y falla si un número va seguido de un espacio (normal, U+00A0 o U+202F) y «%». No cambia ningún texto.
 - **b.** Son **13 claves** en la v7.64 (el plan dice 19; medí 13, porque algunas cambiaron después): `apr_note`, `demo_cards_b`, `demo_cuotas_b`, `demo_house_b`, `ob_reveal_hint`, `pay_int_est_assumed`, `pay_int_est_card`, `pay_int_est_guess`, `pay_int_est_loan`, `st_rate_b`, `tip05`, `tip23`, `wz_rate_unknown_h`. En inglés ya no hay ninguna.
 - **c.** Cuenta cualquier espacio antes del «%»: el normal, U+00A0 y U+202F.
 - **d.** `f_apr` («Tasa anual %») es un rótulo sin número: se queda.
