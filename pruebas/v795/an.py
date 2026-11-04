@@ -53,7 +53,8 @@ ESC = [
     ('d10_neg_pasa',   '2026-10-10', 300000, None,                   1, '-', 'move',  '−₡100,000'),
     ('d10_neg_alcanza', '2026-10-10', 500000, (400000, '2026-10-08'), 1, '-', 'short', '−₡300,000'),
     ('d10_neg_nada',   '2026-10-10', 300000, (400000, '2026-10-08'), 1, '-', None,    '−₡500,000'),
-    ('d10_pos_otra_neg', '2026-10-10', 900000, None,                 1, '+', 'move',  '₡500,000'),
+    # spec 6an.5: q1' = ₡500,000 y q2' = −₡250,000 → la cajita da ₡250,000 (antes ₡500,000)
+    ('d10_pos_otra_neg', '2026-10-10', 900000, None,                 1, '+', 'move',  '₡250,000'),
     ('d20_pos',        '2026-10-20', 500000, None,                   2, '+', None,    '₡150,000'),
     ('d20_cero',       '2026-10-20', 500000, (150000, '2026-10-18'), 2, '0', None,    None),
     ('d20_neg_pasa',   '2026-10-20', 500000, (200000, '2026-10-18'), 2, '-', 'move',  '−₡50,000'),
@@ -127,13 +128,17 @@ def _cifra(s):
 
 
 def esperado_cajita(h, c1, c2):
-    """6an.4.1: del 1 al 15, el «Queda» de la primera caja; del 16 en adelante, el de la segunda más mín(0, el de la primera). Leído de la hoja, escrito
-    como pfSigned («−₡100,000»). Del 16 con la primera en 0 o más, es el texto de la segunda caja tal cual (lo de 6an.1)."""
+    """6an.4.1: del 16 en adelante, el «Queda» de la segunda caja más mín(0, el de la primera). Spec 6an.5: del 1 al 15, el de la primera más mín(0, el de la
+    segunda). Leído de la hoja, escrito como pfSigned («−₡100,000»). Con la otra caja en 0 o más, es el texto de la caja de hoy tal cual (lo de 6an.1)."""
     q1 = c1['queda']['b'] if c1 and c1.get('queda') else None
     q2 = c2['queda']['b'] if c2 and c2.get('queda') else None
-    if h == 1:
-        return q1
     n1, n2 = _cifra(q1), _cifra(q2)
+    if h == 1:
+        # spec 6an.5: q1' + mín(0, q2')
+        if n1 is None or n2 is None or n2 >= 0:
+            return q1
+        v = n1 + n2
+        return ('−' if v < 0 else '') + '₡' + f'{abs(v):,}'
     if n1 is None or n2 is None:
         return None
     if n1 >= 0:
