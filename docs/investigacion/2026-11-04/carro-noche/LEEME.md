@@ -24,7 +24,7 @@ Prueba: `armar_prueba.py` copia la app, mete un segundo bloque del carro con las
 - `piezas_noche.py` reescala la salida al lienzo de entrada, la alinea (escala y corrimiento medidos por bordes con `alinea2.py`) y recorta cada pieza con el alfa de su pieza de día. La luz es lo que Weave pintó fuera del carro, convertido a capa con alfa contra el fondo plano de Weave. Solo quedan las piezas grandes (haz y charco, y brillo del stop).
 - Alineación usada: carro (1; 0,9925; 0; −4), ruedas (0,995; 0,9876; −6; −8), salpicada (1; 0,9925; 0; −5), en px del lienzo 2400×1350 (el carro va al doble de tamaño).
 - Se eligió la versión c del carro: entrada corregida, el charco cae a la altura de las llantas, la luz no se pinta encima del carro y quedan las líneas de la carrocería. La b tenía las ruedas mal puestas en la entrada. En la a el haz iba al aire y el carro quedaba del mismo color que la calle.
-- Capa de luz: el carro se tapa con la silueta de la caja de día (ensanchada 3 px) y solo quedan manchas de 3000 px o más (haz y charco, y brillo del stop).
+- Capa de luz: el carro se tapa con la silueta de la caja de día (ensanchada 3 px) y solo quedan manchas de 3000 px o más, ensanchadas 6 px (haz y charco, y brillo del stop). La silueta es `carro_dia_caja.png` (pozo, ruedas y cuerpo de día armados en la caja 683×310). `piezas_noche.py` necesita Pillow, numpy y scipy.
 - Las gotas verdes de la salpicada 2 de día quedaron azules de noche.
 
 ## Sin comprobar
