@@ -116,7 +116,7 @@ async def main():
     R['draft_cleared']=await pg.evaluate("localStorage.getItem(KEY+'.wiz')===null")
     # Cambiar mi pago: la frase dice el mínimo y no sale si ya no está incluido
     await pg.evaluate("loadDemo('base');S.lang='es';S.debts[0].balance=0;save();tab='debts';render();shBudget()"); await w(pg)
-    fb=await pg.inner_text('#sheetBody'); R['freed_says_minimum']='Incluye ₡55,500 de Tarjeta BAC' in fb  # v7.52 · sin la palabra «mínimo»: «Incluye los {freed} de {name}» (spec 6l A)
+    fb=await pg.inner_text('#sheetBody'); R['freed_says_minimum']='Incluye ₡55,500 de Tarjeta, que ya está en cero' in fb  # v7.96 · spec 6as: la d1 del ejemplo es «Tarjeta» (sh_budget_freed: «… de {name}, que ya está en cero.»); v7.52 · sin la palabra «mínimo»: «Incluye los {freed} de {name}» (spec 6l A)
     await pg.evaluate("S.budget=mins();save();closeSheet(true);shBudget()"); await w(pg)
     R['freed_hidden_when_not_included']='Incluye' not in await pg.inner_text('#sheetBody')
     await pg.evaluate("closeSheet(true)")

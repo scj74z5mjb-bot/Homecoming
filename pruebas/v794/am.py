@@ -223,7 +223,7 @@ async def c_ejemplo(b):
     ctx, pg, errs = await abrir(b, 440, 956, base, reloj=RELOJ_NOV)
     ref = copy.deepcopy(base)
     for d in ref['debts']:
-        if d['name'] in ('Tarjeta BAC', 'Préstamo Popular'):
+        if d['name'] in ('Tarjeta', 'Préstamo Popular'):   # v7.96 · spec 6as: la d1 del ejemplo es «Tarjeta»
             d['balance'] = 0
     await poner(pg, ref)
     L = await leer(pg)

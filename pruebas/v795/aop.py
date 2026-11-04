@@ -12,7 +12,8 @@ Casos (SOLO=meta,ejemplo,nombre elige):
            siguiente meta (hoursFloor() justo debajo de la anterior... y también a 1 h de ella, para «Falta 1 h para …»), y la frase lleva el nombre con la
            primera letra en minúscula y el resto igual. La cajita «Siguiente logro» / «Next milestone» sigue con el nombre en mayúscula.
   nombre   6ap: el campo de nombre de una deuda nueva (hoja de Deudas y Armá tu plan) tiene de ejemplo gris «Tarjeta, préstamo, carro…» (ES) y
-           «Card, loan, car…» (EN); ya no sale «BAC» ahí; la deuda de los datos de ejemplo sigue llamándose «Tarjeta BAC».
+           «Card, loan, car…» (EN); ya no sale «BAC» ahí; la deuda de los datos de ejemplo sigue llamándose «Tarjeta BAC» (así en la v7.95;
+           desde la v7.96, spec 6as, se llama «Tarjeta»: estas comprobaciones dicen «Tarjeta», exacto).
 Todo caso también exige cero errores de consola. ok_control_* pasan con la v7.94 y con la v7.95 (el montaje es el correcto); los demás ok_* son lo
 nuevo y fallan con la v7.94.
 Uso:  cd pruebas && CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python v795/aop.py [carpeta de la app]   (por defecto ../app; o APP=carpeta)
@@ -261,7 +262,7 @@ async def ph_armar_plan(pg):
 async def c_nombre(b):
     R = {}
     e = await muestra(b)
-    ok(R, 'control_nombre_la_deuda_de_ejemplo', e['debts'][0]['name'] == 'Tarjeta BAC', e['debts'][0]['name'])
+    ok(R, 'control_nombre_la_deuda_de_ejemplo', e['debts'][0]['name'] == 'Tarjeta', e['debts'][0]['name'])   # v7.96 · spec 6as: «Tarjeta» (antes «Tarjeta BAC», 6ap)
     sin = copy.deepcopy(e); sin['debts'] = []; sin['payments'] = []; sin['planDone'] = False
     for lang in LANGS:
         for tema in TEMAS:
@@ -269,7 +270,8 @@ async def c_nombre(b):
             ctx, pg, errs = await abrir(b, 390, 844, e, tema, lang)
             await ir_tab(pg, 'debts')
             txt = N(await pg.evaluate("()=>document.getElementById('view').innerText"))
-            ok(R, f'nombre_{lang}_{tema}_la_deuda_de_ejemplo_sigue_llamandose_tarjeta_bac', 'Tarjeta BAC' in txt, txt[:200])
+            # v7.96 · spec 6as: «Tarjeta» sola (no seguida de otra palabra: ni «Tarjeta BAC» ni «Tarjeta Uno»)
+            ok(R, f'nombre_{lang}_{tema}_la_deuda_de_ejemplo_se_llama_tarjeta', bool(re.search(r'(^|\W)Tarjeta(?![ \u00a0]*\w)', txt)), txt[:200])
             h = await ph_hoja_deuda(pg)
             ok(R, f'control_nombre_{lang}_{tema}_hoja_campo_vacio', h is not None and h['v'] == '', h)
             ok(R, f'nombre_{lang}_{tema}_hoja_ejemplo_gris', h is not None and h['ph'] == PH[lang], [h, PH[lang]])
@@ -278,7 +280,7 @@ async def c_nombre(b):
             await pg.evaluate("()=>{try{closeSheet()}catch(e){}}"); await esperar(pg, 500)
             await pg.evaluate("(id)=>shDebt(id)", e['debts'][0]['id']); await esperar(pg, 700)
             v = await pg.evaluate("()=>{const i=document.getElementById('dName');return i?i.value:null}")
-            ok(R, f'nombre_{lang}_{tema}_hoja_de_la_existente_sigue_tarjeta_bac', v == 'Tarjeta BAC', v)
+            ok(R, f'nombre_{lang}_{tema}_hoja_de_la_existente_sigue_tarjeta', v == 'Tarjeta', v)   # v7.96 · spec 6as
             fin(R, errs, f'nombre_{lang}_{tema}_hoja')
             await ctx.close()
             # Armá tu plan · sin deudas (la primera es nueva)

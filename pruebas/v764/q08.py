@@ -8,6 +8,10 @@ Qué mide, a 320 × 568, arriba del todo (scrollY 0), de día y de noche, en esp
   - «Tu próximo pago» (eb_next), el monto grande de la tarjeta (el texto con «₡» de letra más grande), y «Ya pagué» (paid_btn) están enteros
     entre los 47 px de arriba y el borde de arriba de las pestañas, y en el centro de «Ya pagué» está el botón (nada lo tapa).
   - También a 375 × 667 (solo se anota).
+v7.96 · spec 6au (Wilmer, «B · Como está», 3 nov 20:23:26Z): a 320 de ancho la pila de Hoy se queda con su dibujo y «Ya pagué» puede quedar en
+parte bajo las pestañas. A 320 × 568 se siguen pidiendo enteros «Tu próximo pago» y el monto, sin bajar, y que «Ya pagué» esté en la tarjeta;
+que «Ya pagué» quepa entero y nada lo tape solo se anota (info_..._ya_pague_entero). De 360 de ancho en adelante sigue valiendo entero: se mide
+también a 360 × 640, con las mismas áreas seguras, y ahí se pide todo (el pago, el monto y «Ya pagué» enteros, y nada tapa el botón).
 Control: la simulación movió las pestañas (34 px más altas).
 v7.65 · spec 6n.15 (NOMBRE, Wilmer 14 oct): la tarjeta del nombre salió de Hoy. Con los datos de ejemplo ya no sale (se pide que ob_name_q no esté
 en Hoy) y, medido otra vez a 320 × 568 (6n.15 f), el pago y «Ya pagué» se ven enteros sin bajar también con los ejemplos.
@@ -32,7 +36,7 @@ return {scrollY,limite:lim,nav_alto:nav?nav.getBoundingClientRect().height:null,
 
 async def caso(nueva):
     R = {}
-    for W, H in ((320, 568), (375, 667)):
+    for W, H in ((320, 568), (360, 640), (375, 667)):   # 360 × 640: spec 6au, de 360 en adelante «Ya pagué» cabe entero
         for lang in ('es', 'en'):
             for tema in ('light', 'dark'):
                 for var in ('mis_datos', 'ejemplos'):
@@ -51,6 +55,11 @@ async def caso(nueva):
                         R[f'ok_{k}_no_sale_la_tarjeta_del_nombre'] = not await pg.evaluate(js("return busca(view(),arg,'igual').length>0"), await t(pg, 'ob_name_q'))
                     todo = d['ok_eb'] and d['ok_monto'] and d['ok_boton'] and d['scrollY'] == 0
                     if W == 320:   # v7.65 · spec 6n.15 f: sin la tarjeta del nombre, también con los ejemplos
+                        # v7.96 · spec 6au: a 320 de ancho «Ya pagué» puede quedar en parte bajo las pestañas (se queda el dibujo de la pila);
+                        # el pago y el monto siguen enteros sin bajar, y el botón tiene que estar. Lo de «Ya pagué» entero solo se anota.
+                        R[f'ok_{k}_pago_sin_bajar_y_ya_pague_esta'] = d['ok_eb'] and d['ok_monto'] and d['boton'] is not None and d['scrollY'] == 0
+                        R[f'info_{k}_ya_pague_entero'] = d['ok_boton']
+                    elif W == 360:   # v7.96 · spec 6au: de 360 de ancho en adelante sigue valiendo 6m.1 c entero
                         R[f'ok_{k}_pago_y_ya_pague_sin_bajar'] = todo
                     else:
                         R[f'info_{k}_sin_bajar'] = todo

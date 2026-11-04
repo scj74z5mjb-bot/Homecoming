@@ -900,7 +900,7 @@ async def caso_ingles(b, R):
         await (await T.boton(TX['cal_ask_ok'][1])).click(); await T.pg.wait_for_timeout(1500)
         cid = idde(T.puts()[0][1]) if T.puts() else ''
     L = lineas(http('GET', f'/api/cal/{cid}.ics')[2]) if cid else []
-    R['ok_en_calendario'] = 'SUMMARY:Pay Tarjeta BAC' in L and 'DESCRIPTION:' + TX['cal_desc'][1] in L and 'X-WR-CALNAME:Homecoming' in L
+    R['ok_en_calendario'] = 'SUMMARY:Pay Tarjeta' in L and 'DESCRIPTION:' + TX['cal_desc'][1] in L and 'X-WR-CALNAME:Homecoming' in L
     R['ok_en_hint'] = q(TX['cal_on_hint'][1]) in q(await T.hint_mes())
     R['errores_ingles'] = T.errs
     await T.cerrar()

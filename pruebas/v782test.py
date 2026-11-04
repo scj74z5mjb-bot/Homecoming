@@ -15,7 +15,7 @@ Cómo se lee el spec (dudas y decisiones; ver también el informe):
   · «Cuánto falta» = meses de calendario entre el mes de hoy (reloj fijo) y ese mes. 0 → «este mes» (sin «en»); 1..11 → «en N mes(es)»; 12 o más → «en A año(s)» y, si sobran,
     «y M mes(es)» («and» en inglés). El ejemplo de 6w.2 («en 1 año y 11 meses · feb. 2029») no cuadra con el mes de hoy de la prueba: es un ejemplo, no un dato; se mide la regla.
   · «Del color de la deuda» = el color del anillo de «Debés en total» (--ring-1..5 por saldo, de mayor a menor entre las deudas con saldo): es lo que dicen las fotos de la maqueta
-    (Carro azul, Préstamo naranja, Tarjeta BAC verde). Solo se mide con el ejemplo base (ahí el puesto por saldo y por saldo inicial coinciden). El resaltado se mide por el tono (±30°).
+    (Carro azul, Préstamo naranja, Tarjeta verde). Solo se mide con el ejemplo base (ahí el puesto por saldo y por saldo inicial coinciden). El resaltado se mide por el tono (±30°).
   · «En el orden del plan» = rank(S.debts, S.method) de la app (el orden en que el plan ataca); no se exige un orden entre compras a cuotas (solo se imprime).
   · «Pagada» = no quitada y saldo 0 con pagos anotados. «Quitada» = sacada de S.debts (como hace «Quitar»), con sus pagos todavía en el historial.
     El orden de las tachadas = el del último pago de cada deuda (fecha y, si empata, el orden en que se anotó); los casos los hacen coincidir.
@@ -30,7 +30,7 @@ Casos (SOLO=c03 o SOLO=c03,c05 corre algunos):
   c02_fila         cada fila (ejemplo base): mes = el de debtEndDate, cuánto falta, negrita contra gris, un solo renglón, círculo con el color del anillo, resaltado suave de la primera, serif grande
   c03_falta        una deuda a 0, 1, 2, 3, 11, 12, 13, 23, 24, 25 y 35 meses: «este mes», singular, plural, «y» entre años y meses, en español y en inglés (el mes sale de debtEndDate)
   c04_avalancha    avalancha: el orden del plan no es el de las fechas; cada fila con su propia fecha
-  c05_una_pagada   la Tarjeta BAC pagada: «Ya se fue 1 de 3», pastilla tachada con ✓, números 2 y 3, raya y «Tachadas»
+  c05_una_pagada   la Tarjeta pagada: «Ya se fue 1 de 3», pastilla tachada con ✓, números 2 y 3, raya y «Tachadas»
   c06_dos_pagadas  Carro y luego BAC: «Ya se fueron 2 de 3», pastillas en el orden en que se pagaron, la deuda que queda es el 3
   c07_pago_en_app  el pago hecho con payCommit (el de «Ya pagué») cambia la tarjeta sin recargar
   c08_todas        todas pagadas: sin filas pendientes ni frase de abajo, «Ya se fueron 3 de 3», tres pastillas
@@ -500,7 +500,7 @@ async def c01_lugar(b):
         E, M, exp = await leer(pg, 'es')
         G, I = generales(E, M, 'es', exp)
         # control: el localizador del tarrito y de Logros funciona y la tarjeta se busca por su texto (no por un id)
-        G['ok_control_localizador'] = M['i_jar'] >= 0 and M['i_pays'] > M['i_jar'] and len(E['pend']) == 3 and E['pend'][0]['name'] == 'Tarjeta BAC'
+        G['ok_control_localizador'] = M['i_jar'] >= 0 and M['i_pays'] > M['i_jar'] and len(E['pend']) == 3 and E['pend'][0]['name'] == 'Tarjeta'
         med = {'indices': [M['i_jar'], M.get('i_card'), M['i_ahorro'], M['i_logros'], M['i_pays']], 'orden_esperado': [d['name'] for d in E['pend']], 'texto': M.get('texto')}
         return caso('c01_lugar', G, med, errs)
     finally:
@@ -631,7 +631,7 @@ async def c05_una_pagada(b):
             g, I = generales(E, M, lang, exp)
             for k, v in g.items():
                 G[f'{k}_{lang}'] = v
-            ok_ctrl = [d['name'] for d in E['paid']] == ['Tarjeta BAC'] and [d['name'] for d in E['pend']] == ['Préstamo Popular', 'Carro'] and E['total'] == 3
+            ok_ctrl = [d['name'] for d in E['paid']] == ['Tarjeta'] and [d['name'] for d in E['pend']] == ['Préstamo Popular', 'Carro'] and E['total'] == 3
             G[f'ok_control_estado_{lang}'] = ok_ctrl
             med[lang] = {'contador': (M.get('contador') or {}).get('txt'), 'pastillas': [(p['name'], p['texto'], p['tachado']) for p in M.get('pastillas', [])],
                          'numeros': [f.get('num') for f in M.get('filas', [])], 'esperado_contador': contador(1, 3, lang)}
@@ -651,7 +651,7 @@ async def c06_dos_pagadas(b):
             for k, v in g.items():
                 G[f'{k}_{lang}'] = v
             # control: el orden en que se pagaron (Carro, BAC) es el contrario al de la lista (BAC, Popular, Carro)
-            G[f'ok_control_orden_de_pago_{lang}'] = [d['name'] for d in E['paid']] == ['Carro', 'Tarjeta BAC'] and [d['name'] for d in E['pend']] == ['Préstamo Popular']
+            G[f'ok_control_orden_de_pago_{lang}'] = [d['name'] for d in E['paid']] == ['Carro', 'Tarjeta'] and [d['name'] for d in E['pend']] == ['Préstamo Popular']
             med[lang] = {'contador': (M.get('contador') or {}).get('txt'), 'pastillas': [(p['name'], p['rect'][:2]) for p in M.get('pastillas', [])],
                          'numeros': [f.get('num') for f in M.get('filas', [])]}
         return caso('c06_dos_pagadas', G, med, errs)
@@ -669,7 +669,7 @@ async def c07_pago_en_app(b):
         await pg.wait_for_timeout(1200)
         E, M, exp = await leer(pg, 'es')
         G, I = generales(E, M, 'es', exp)
-        G['ok_control_se_pago'] = [d['name'] for d in E['paid']] == ['Tarjeta BAC'] and not E0['paid'] and await pg.evaluate("()=>tab") == 'progress'
+        G['ok_control_se_pago'] = [d['name'] for d in E['paid']] == ['Tarjeta'] and not E0['paid'] and await pg.evaluate("()=>tab") == 'progress'
         # sin recargar: sigue siendo la misma página (el reloj fijo y el estado no se perdieron)
         G['ok_sin_recargar'] = await pg.evaluate("()=>S.payments.some(p=>p.date==='2026-10-28'&&p.debt==='d1')")
         return caso('c07_pago_en_app', G, {'contador': (M.get('contador') or {}).get('txt'), 'numeros': [f.get('num') for f in M.get('filas', [])]}, errs)
@@ -687,7 +687,7 @@ async def c08_todas(b):
             g, I = generales(E, M, lang, exp)
             for k, v in g.items():
                 G[f'{k}_{lang}'] = v
-            G[f'ok_control_todas_pagadas_{lang}'] = len(E['pend']) == 0 and [d['name'] for d in E['paid']] == ['Préstamo Popular', 'Carro', 'Tarjeta BAC']
+            G[f'ok_control_todas_pagadas_{lang}'] = len(E['pend']) == 0 and [d['name'] for d in E['paid']] == ['Préstamo Popular', 'Carro', 'Tarjeta']
             G[f'ok_solo_contador_y_tachadas_{lang}'] = bool(M.get('hay_tarjeta')) and M['n_frase'] == 0 and not M['filas'] and M['n_tachadas'] == 1 and len(M['pastillas']) == 3
             med[lang] = {'contador': (M.get('contador') or {}).get('txt'), 'texto': M.get('texto')}
         return caso('c08_todas', G, med, errs)
@@ -714,7 +714,7 @@ async def c09_quitada(b):
         g, I = generales(E, M, 'es', exp)
         for k, v in g.items():
             G[f'{k}_b'] = v
-        G['ok_b_sin_contador_ni_tachadas'] = bool(M.get('hay_tarjeta')) and M['n_contador'] == 0 and M['n_tachadas'] == 0 and 'Tarjeta BAC' not in (M.get('texto') or '') and [f.get('num') for f in M['filas']] == [1, 2]
+        G['ok_b_sin_contador_ni_tachadas'] = bool(M.get('hay_tarjeta')) and M['n_contador'] == 0 and M['n_tachadas'] == 0 and 'Tarjeta' not in (M.get('texto') or '') and [f.get('num') for f in M['filas']] == [1, 2]
         G['ok_control_b_bac_quitada'] = await pg.evaluate("()=>!S.debts.some(d=>d.id==='d1')&&S.payments.some(p=>p.debt==='d1')") and E['total'] == 2 and len(E['paid']) == 0
         med['b'] = {'texto': M.get('texto')}
         return caso('c09_quitada', G, med, errs)
@@ -882,18 +882,18 @@ async def c15_movimiento(b):
     errs += e
     try:
         await montar(pg, 'es', 'light', js=PAGAR('d1', '2026-10-20'), espera=60)
-        m1 = await pg.evaluate(LEER, {'pend': ['Préstamo Popular', 'Carro'], 'paid': ['Tarjeta BAC'], 'exp': {}, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']})
+        m1 = await pg.evaluate(LEER, {'pend': ['Préstamo Popular', 'Carro'], 'paid': ['Tarjeta'], 'exp': {}, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']})
         await pg.wait_for_timeout(500)
-        m2 = await pg.evaluate(LEER, {'pend': ['Préstamo Popular', 'Carro'], 'paid': ['Tarjeta BAC'], 'exp': {}, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']})
+        m2 = await pg.evaluate(LEER, {'pend': ['Préstamo Popular', 'Carro'], 'paid': ['Tarjeta'], 'exp': {}, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']})
         await pg.wait_for_timeout(700)
-        m3 = await pg.evaluate(LEER, {'pend': ['Préstamo Popular', 'Carro'], 'paid': ['Tarjeta BAC'], 'exp': {}, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']})
+        m3 = await pg.evaluate(LEER, {'pend': ['Préstamo Popular', 'Carro'], 'paid': ['Tarjeta'], 'exp': {}, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']})
         G['ok_reducir_hay_tarjeta'] = bool(m1.get('hay_tarjeta'))
         G['ok_reducir_sin_animaciones'] = bool(m1.get('hay_tarjeta')) and all((m.get('anims') == []) for m in (m1, m2, m3))
         G['ok_reducir_no_se_mueve'] = bool(m1.get('hay_tarjeta')) and m1['card_rect'] == m2['card_rect'] == m3['card_rect']
         # una deuda más se tacha con la tarjeta ya a la vista: tampoco hay animación
         await pg.evaluate("()=>{payCommit('d2',9000000,0,0,'2026-10-28',0)}")
         await pg.wait_for_timeout(120)
-        m4 = await pg.evaluate(LEER, {'pend': ['Carro'], 'paid': ['Tarjeta BAC', 'Préstamo Popular'], 'exp': {}, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']})
+        m4 = await pg.evaluate(LEER, {'pend': ['Carro'], 'paid': ['Tarjeta', 'Préstamo Popular'], 'exp': {}, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']})
         G['ok_reducir_al_tachar_sin_animaciones'] = bool(m4.get('hay_tarjeta')) and m4.get('anims') == [] and len(m4['pastillas']) == 2
         # control: el detector de animaciones ve una animación puesta a propósito dentro de la tarjeta
         s = await pg.evaluate(SONDAS)
@@ -906,7 +906,7 @@ async def c15_movimiento(b):
     errs += e
     try:
         await montar(pg, 'es', 'light', js=PAGAR('d1', '2026-10-20'), espera=100)
-        args = {'pend': ['Préstamo Popular', 'Carro'], 'paid': ['Tarjeta BAC'], 'exp': {}, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']}
+        args = {'pend': ['Préstamo Popular', 'Carro'], 'paid': ['Tarjeta'], 'exp': {}, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']}
         await pg.wait_for_timeout(2600)   # se asientan el fundido de la pestaña y los carretes del tarrito
         a = await pg.evaluate(LEER, args)
         await pg.wait_for_timeout(1200)
@@ -1421,7 +1421,7 @@ async def c00_control_lector(b):
             E, _, _ = await leer(pg, 'es')
             exp = {d['name']: {'falta': falta(d['diff'], 'es'), 'fecha': d['fecha']} for d in E['pend'] if d.get('fecha') is not None}
             await inyectar(pg, E, 'es', exp, pill_color=color)
-            M = await pg.evaluate(LEER, {'pend': [d['name'] for d in E['pend']], 'paid': ['Tarjeta BAC'], 'exp': exp, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']})
+            M = await pg.evaluate(LEER, {'pend': [d['name'] for d in E['pend']], 'paid': ['Tarjeta'], 'exp': exp, 'proxima': 'La próxima', 'tachadas': 'Tachadas', 'frase': TXT['es']['frase']})
             pa = M['pastillas'][0]
             esperado = contraste(txt_rgb, (214, 208, 196))
             medido = contraste(pa['eff_nombre']['text'], pa['eff_nombre']['bg'])

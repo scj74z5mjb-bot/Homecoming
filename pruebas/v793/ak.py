@@ -11,7 +11,7 @@ y #sheet / #sheetBody para leer la hoja.
 Casos (SOLO=varias,una,entendido,excluidas,donde_no,escape,tarjetas,medidas,toca_pagar elige):
   varias      1 nov, octubre sin anotar en las tres deudas: texto k36_n exacto (ES y EN, con «y» / «and»), botones «Ver las deudas» y «Entendido»,
               arriba de la tarjeta del pago; el 2 nov y el 15 nov sin cerrarlo sigue; «Ver las deudas» lleva a Deudas y lo cierra por este mes.
-  una         1 nov, solo la Tarjeta BAC sin octubre: texto k36_1 exacto, «Ver la deuda» abre la hoja de esa deuda (la misma que abre su fila en Deudas)
+  una         1 nov, solo la Tarjeta sin octubre: texto k36_1 exacto, «Ver la deuda» abre la hoja de esa deuda (la misma que abre su fila en Deudas)
               y lo cierra.
   entendido   «Entendido» lo cierra, guarda S.nudge.k36 = hoy; no vuelve al recargar, ni el 2, 15 ni 30 nov; vuelve el 1 dic si falta noviembre
               (con «noviembre»); con noviembre anotado, el 1 dic no sale.
@@ -96,7 +96,7 @@ def n(s):
 
 
 # ---------------------------------------------------------------- estados: sample() de la app como datos propios
-TRES = ['Tarjeta BAC', 'Préstamo Popular', 'Carro']   # los nombres de sample() (d1 el 5, d2 el 15, d3 el 20); se comprueba en cada montaje
+TRES = ['Tarjeta', 'Préstamo Popular', 'Carro']   # los nombres de sample() (d1 el 5, d2 el 15, d3 el 20); se comprueba en cada montaje
 OCT = [('d1', '2026-10-05', 140000), ('d2', '2026-10-15', 165000), ('d3', '2026-10-20', 215000)]
 NOV = [('d1', '2026-11-05', 140000), ('d2', '2026-11-15', 165000), ('d3', '2026-11-20', 215000)]
 _MUESTRA = {}
@@ -265,7 +265,7 @@ async def c_varias(b):
 
 # ================================================================ una
 def una_sola(e):
-    """Préstamo Popular y Carro con octubre anotado: falta solo la Tarjeta BAC."""
+    """Préstamo Popular y Carro con octubre anotado: falta solo la Tarjeta."""
     return pagos(e, OCT[1:])
 
 
@@ -274,15 +274,15 @@ async def c_una(b):
     for lang in ('es', 'en'):
         e = una_sola(await muestra(b, R1N))
         ctx, pg, errs = await abrir(b, 390, 844, e, 'light', lang, R1N)
-        # la hoja de referencia: la que abre la fila de la Tarjeta BAC en Deudas (la de «Cambiar» y el historial)
+        # la hoja de referencia: la que abre la fila de la Tarjeta en Deudas (la de «Cambiar» y el historial)
         await ir_tab(pg, 'debts')
-        fila = pg.locator('#view [data-action=dhist]').filter(has_text=re.compile('^\\s*Tarjeta BAC')).first
+        fila = pg.locator('#view [data-action=dhist]').filter(has_text=re.compile('^\\s*Tarjeta(?![ \\u00a0]*[A-Za-zÁÉÍÓÚÑáéíóúñ0-9])')).first
         await fila.click(); await esperar(pg, 700)
         ref = await hoja(pg)
         await cerrar_hoja(pg); await ir_tab(pg, 'today')
-        ok(R, f'control_una_{lang}_hoja_de_la_deuda_desde_deudas', ref['abierta'] and 'Tarjeta BAC' in (ref['titulo'] + ref['texto']), ref)
+        ok(R, f'control_una_{lang}_hoja_de_la_deuda_desde_deudas', ref['abierta'] and (ref['titulo'] == 'Tarjeta' or bool(re.search(r'(^|\W)Tarjeta(?![ \u00a0]*\w)', ref['texto']))), ref)
         a = await aviso(pg)
-        esp = aviso_esperado(lang, 'oct', ['Tarjeta BAC'])
+        esp = aviso_esperado(lang, 'oct', ['Tarjeta'])
         ok(R, f'una_{lang}_sale', ve(a), a)
         ok(R, f'una_{lang}_texto_exacto', ve(a) and a['texto'] == esp, [a.get('texto'), esp, a.get('suelto')])
         ok(R, f'una_{lang}_botones', ve(a) and sorted(x['t'] for x in a['botones']) == sorted([TXT[lang]['see1'], TXT[lang]['ok']]), a.get('botones'))
@@ -358,7 +358,7 @@ def m_d1_31oct(e):
 
 
 def m_d1_30sep_y_1nov(e):
-    """Tarjeta BAC: un pago el 30 set y otro el 1 nov, ninguno en octubre (los dos bordes del mes)."""
+    """Tarjeta: un pago el 30 set y otro el 1 nov, ninguno en octubre (los dos bordes del mes)."""
     return pagos(e, [('d1', '2026-09-30', 1000), ('d1', '2026-11-01', 140000)])
 
 
@@ -388,10 +388,10 @@ def m_todo_oct_mas_nueva(e):
 EXCLUIDAS = [   # (clave, mods, nombres esperados en el aviso; [] = no sale)
     ('nueva_sin_pagos', m_nueva_sin_pagos, TRES),
     ('nueva_pago_solo_noviembre', m_nueva_pago_nov, TRES),
-    ('prestamo_con_octubre', m_d2_oct, ['Tarjeta BAC', 'Carro']),
+    ('prestamo_con_octubre', m_d2_oct, ['Tarjeta', 'Carro']),
     ('tarjeta_pago_31oct', m_d1_31oct, ['Préstamo Popular', 'Carro']),
     ('tarjeta_30sep_y_1nov_sin_octubre', m_d1_30sep_y_1nov, TRES),
-    ('carro_saldo_0_99', m_d3_099, ['Tarjeta BAC', 'Préstamo Popular']),
+    ('carro_saldo_0_99', m_d3_099, ['Tarjeta', 'Préstamo Popular']),
     ('carro_saldo_1', m_d3_1, TRES),
     ('tarjeta_octubre_solo_extra', m_d1_extra_oct, TRES),
     ('todo_octubre_anotado', m_todo_oct, []),
@@ -639,7 +639,7 @@ async def c_medidas(b):
                     e = await muestra(b, R1N)
                     if etq == 'una':
                         una_sola(e)
-                    nombres = ['Tarjeta BAC'] if etq == 'una' else TRES
+                    nombres = ['Tarjeta'] if etq == 'una' else TRES
                     ctx, pg, errs = await abrir(b, W, H, e, tema, lang, R1N)
                     a = await aviso(pg)
                     oscuro = await pg.evaluate("()=>({S:S.theme,dark:typeof isDark==='function'?isDark():null})")
