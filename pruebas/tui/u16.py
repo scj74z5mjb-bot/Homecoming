@@ -5,7 +5,7 @@ Cómo se mide: un guion de inicio envuelve document.startViewTransition y anota,
 confirmación (#confirm.open) o recorrido (tourI ≥ 0). Escena: Hoy → «Ver los 3 pagos del mes» → «Ya pagué» de una fila → «Anotar el pago» → vuelve a la
 hoja del mes; se espera 1,5 s.
 Chromium con dedo y WebKit.
-CONTROL: «Ya pagué» desde Hoy (la hoja se cierra del todo) sigue animando con la transición: al menos una llamada, todas sin nada abierto (pasa con 1ab6204).
+CONTROL: «Ya pagué» desde Hoy (la hoja se cierra del todo): desde la v7.91 (spec 6ai.2.2) ninguna llamada a startViewTransition y sale la copia de la tarjeta pagada hacia la derecha (antes, al menos una llamada, todas sin nada abierto, con 1ab6204).
 Falla con 1ab6204: payConfirm() llama transition() a los 260 ms con la hoja del mes abierta (startViewTransition con hoja = true)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -33,11 +33,15 @@ async def caso(nueva, motor):
     # CONTROL: desde Hoy
     await pg.evaluate("()=>{window.__vt=[]}")
     await tocar(pg, '#view [data-action=pay]', 700)
-    await tocar(pg, '#sheet [data-action=pay-confirm]', 1500)
+    # v7.91 · spec 6ai.2.2: el redibujo de la pila no lleva el fundido de transition(); la tarjeta pagada sale como una copia quieta (.pila-out) hacia la
+    # derecha. El control ahora pide lo contrario: ninguna startViewTransition y la copia que sale (a los 350 ms su borde izquierdo ya va corrido a la derecha).
+    await pg.evaluate("()=>{const c=document.querySelector('#view .pila .focus-card');window.__izq0=c?c.getBoundingClientRect().left:null}")
+    await tocar(pg, '#sheet [data-action=pay-confirm]', 350)
+    sale = await pg.evaluate("()=>{const o=document.querySelector('#view .pila-out');return o?{izq:Math.round(o.getBoundingClientRect().left*10)/10,izq0:window.__izq0,aria:o.getAttribute('aria-hidden')}:null}")
+    await esperar(pg, 1200)
     V2 = await pg.evaluate("()=>window.__vt||[]")
-    R['desde_hoy'] = V2
-    if R['info_hay_startViewTransition']:
-        R['ok_control_desde_hoy_sigue_animando'] = len(V2) >= 1 and not any(v['hoja'] or v['confirm'] or v['recorrido'] for v in V2)
+    R['desde_hoy'] = dict(llamadas=V2, copia_que_sale=sale)
+    R['ok_control_desde_hoy_sin_fundido_y_sale_la_copia_a_la_derecha'] = len(V2) == 0 and bool(sale) and sale['aria'] == 'true' and sale['izq'] > sale['izq0']
     R['errores'] = errs; await ctx.close()
     # crítica: GUARDA del recorrido (T8 E01 dice «o el recorrido abiertos»). Recorrido de Hoy, paso 2 → «Ya pagué» → «Anotar el pago». Con 1ab6204
     # openSheet() termina el recorrido y tourBack() lo vuelve a abrir después, así que transition() corre con tourI=-1 y esto PASA; con T4c el
