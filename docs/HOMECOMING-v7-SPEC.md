@@ -4366,6 +4366,12 @@ Wilmer eligió «A · v7.98, después de la v7.97» en la tarjeta «¿En qué ve
 - Las pruebas viejas que miraban la casa se ponen al día otra vez (los parches del ensayo no calzan después de 30 versiones), con las mismas reglas del texto de abajo («Pruebas»).
 - Las preguntas de VIVA-17 que quedaron para el teléfono («Abierto», abajo) se le hacen a Wilmer cuando esta versión esté en beta-prueba (P011).
 - El nombre «6p» se repite con «6p, v7.66.1 · Arriba». El texto de abajo se deja igual para no romper las referencias del código y de las pruebas.
+- Notas de App después de la revisión (4 nov, `revision/v798-revisor-2026-11-04.md`):
+  - El port se probó sobre la v7.96 y se puso sobre la v7.97 (8807aa86); el revisor lo reprodujo byte a byte sobre la v7.97.
+  - El texto de abajo es copia del ensayo. Donde dice «Falta construir 2 B» y «`--calle` … lo confirma Wilmer», ya no es así: 2 B se construye en esta versión y 1 A (`--calle`) está aprobado (20 oct 21:39:29Z).
+  - 2 B solo se ve cuando el texto no cabe y «Empezar» queda pegado abajo. Depende de la letra: en Chromium con la letra del contenedor pasa a 320 × 568; con la letra angosta solo a 320 × 480; a 360 × 640 hoy no pasa. Las medidas de octubre de abajo son de otra letra. En iPhone (SF Pro) no está comprobado. La clase se prende y se apaga sin transición.
+  - Prueba de 2 B: `pruebas/v798/pega2b.py` (de otro agente; falla sin 2 B).
+  - **Precarga del arte (lo decide App, punto «Sin internet» de abajo):** el service worker guarda los 49 archivos `stk/barrio-*` al instalarse, junto con la app. Así «Borrar todo» sin internet muestra la calle con su arte. Cuesta unos 1,46 MB más en la primera instalación (se bajan dos veces esa vez: la bienvenida los pide antes de que el service worker controle la página). Si falta uno, la instalación falla igual que hoy con los íconos, y se queda la versión anterior. No es texto nuevo ni cambia lo que se ve con internet.
 
 ### 6p. La bienvenida viva (v7.72) · el texto del ensayo
 
