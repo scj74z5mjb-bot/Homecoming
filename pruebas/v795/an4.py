@@ -17,7 +17,7 @@ El número esperado se calcula de DOS maneras, ninguna con la función que usa l
 Casos (SOLO=numero,hoja,medidas elige):
   numero   6an.4.3: el 20 con q1' < 0 da q2' + q1' (suma ≥ 0 → «te queda»; suma < 0 → «te falta»; suma = 0 → «te queda»; con las dos cortas también; el
            ejemplo de la tarjeta: q1' −₡310,000 y q2' ₡280,000 → −₡30,000); con q1' ≥ 0 da q2' sin sumar lo que sobró (también q1' = 0 y la segunda corta);
-           el 10 da q1' aunque la segunda esté corta; bordes: el 15 da q1', el 16 da q2' + q1', un gasto del 15 cuenta en la primera y uno del 16 en la
+           el 10 da q1' + mín(0, q2') (spec 6an.5; antes q1'); bordes: el 15 da q1', el 16 da q2' + q1', un gasto del 15 cuenta en la primera y uno del 16 en la
            segunda. ES y EN: rótulo de 6an.2 (ES sin cambio) y de 6an.4.2 (EN «This paycheck · …»), número, «te falta» / «te queda».
   hoja     6an.4.1: tocar la cajita abre la hoja con las dos cajas y cada una con su propio «Te queda» (q1' y q2' del modelo); del 16 en adelante con la
            primera corta, la cajita y la caja «Del 16 al fin de mes» difieren justo en la caja de la primera. Y la hoja (todo su texto) es igual a la de la
@@ -61,12 +61,13 @@ def modelo(hoy, a1, gastos):
         g1 = sum(m for m, d in en_periodo if int(d[8:10]) < 16)
         g2 = sum(m for m, d in en_periodo if int(d[8:10]) >= 16)
     q1p, q2p = q1 - g1, q2 - g2
-    caj = q1p if h == 1 else q2p + min(0, q1p)
+    caj = q1p + min(0, q2p) if h == 1 else q2p + min(0, q1p)    # spec 6an.5: del 1 al 15 también resta lo que falta en la otra quincena
     return {'h': h, 'q1': q1, 'q2': q2, 'q1p': q1p, 'q2p': q2p, 'caj': caj}
 
 
 def cajita_de(h, q1p, q2p):
-    return q1p if h == 1 else q2p + min(0, q1p)
+    # spec 6an.5: del 1 al 15, q1' + mín(0, q2'); del 16, q2' + mín(0, q1')
+    return q1p + min(0, q2p) if h == 1 else q2p + min(0, q1p)
 
 
 def plata(n):
@@ -97,8 +98,8 @@ ESC = [
     ('d20_primera_sobra',    '2026-10-20', 500000, [(50000, '2026-10-08')],  "q1' 50,000: no se suma, da q2' 150,000"),
     ('d20_primera_cero',     '2026-10-20', 500000, [(100000, '2026-10-08')], "q1' 0: da q2' 150,000"),
     ('d20_sobra_y_corta',    '2026-10-20', 900000, [],                       "q1' 500,000 y q2' −250,000: da −250,000, sin sumar lo que sobró"),
-    ('d10_segunda_corta',    '2026-10-10', 900000, [],                       "el 10: q1' 500,000 aunque q2 −250,000"),
-    ('d10_las_dos_cortas',   '2026-10-10', 900000, [(600000, '2026-10-05')], "el 10: q1' −100,000, sin sumar q2 −250,000"),
+    ('d10_segunda_corta',    '2026-10-10', 900000, [],                       "el 10 (spec 6an.5): q1' 500,000 y q2 −250,000 → 250,000"),
+    ('d10_las_dos_cortas',   '2026-10-10', 900000, [(600000, '2026-10-05')], "el 10 (spec 6an.5): q1' −100,000 y q2 −250,000 → −350,000"),
     ('d15_primera_corta',    '2026-10-15', 500000, [(150000, '2026-10-08')], "el 15 (borde): q1' −50,000"),
     ('d15_gasto_del_15',     '2026-10-15', 500000, [(150000, '2026-10-15')], "el 15 con el gasto del 15: q1' −50,000"),
     ('d16_primera_corta',    '2026-10-16', 500000, [(150000, '2026-10-08')], "el 16 (borde): 150,000 − 50,000 = 100,000"),
@@ -205,7 +206,8 @@ async def c_numero(b):
             if M['h'] == 2 and M['q1p'] >= 0:
                 ok(R, f'{pre}_lo_que_sobro_no_se_suma', n == M['q2p'] and (M['q1p'] == 0 or n != M['q2p'] + M['q1p']), [n, M['q2p'], M['q1p']])
             if M['h'] == 1:
-                ok(R, f'{pre}_el_10_no_mira_la_segunda', n == M['q1p'] and (M['q2p'] >= 0 or n != M['q1p'] + min(0, M['q2p'])), [n, M['q1p'], M['q2p']])
+                # spec 6an.5 (invierte «el 10 no mira la segunda»): del 1 al 15 el número es q1' + mín(0, q2'); con q2' ≥ 0 sigue siendo q1'
+                ok(R, f'{pre}_el_10_resta_lo_que_falta_en_la_segunda', n == M['q1p'] + min(0, M['q2p']) and (M['q2p'] < 0 or n == M['q1p']), [n, M['q1p'], M['q2p']])
             fin(R, errs, pre)
             await ctx.close()
     ok(R, 'control_hay_casos_que_cambian_y_que_no', len(CAMBIAN) >= 5 and len(CAMBIAN) < len(ESC), sorted(CAMBIAN))
@@ -266,6 +268,10 @@ async def c_hoja(b):
                 # 6an.4.1: la cajita y la caja «Del 16 al fin de mes» difieren; la diferencia es la caja de la primera
                 ok(R, f'{pre}_cajita_distinta_de_la_caja2', n is not None and h2 is not None and n != h2, [n, h2])
                 ok(R, f'{pre}_la_diferencia_es_la_caja1', n is not None and h2 is not None and h1 is not None and n - h2 == h1, [n, h2, h1])
+            elif M['h'] == 1 and M['q2p'] < 0:
+                # spec 6an.5: del 1 al 15 con la segunda corta, la cajita y la caja «Del 1 al 15» difieren; la diferencia es la caja de la segunda
+                ok(R, f'{pre}_cajita_distinta_de_la_caja1', n is not None and h1 is not None and n != h1, [n, h1])
+                ok(R, f'{pre}_la_diferencia_es_la_caja2', n is not None and h1 is not None and h2 is not None and n - h1 == h2, [n, h1, h2])
             else:
                 ok(R, f'{pre}_cajita_igual_a_la_caja_de_hoy', n is not None and n == (h1 if M['h'] == 1 else h2), [n, h1, h2])
             texto_nuevo = hj['texto']
