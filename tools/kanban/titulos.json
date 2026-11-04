@@ -139,5 +139,7 @@
  "K061": "Pegar un gasto en el PRO no cambia nada (B0)",
  "P098": "Porcentaje pegado al número («34%»)",
  "K062": "Cómo pasa la versión final a main",
- "P099": "Quitar «tu compañero financiero» de la bienvenida"
+ "P099": "Quitar «tu compañero financiero» de la bienvenida",
+ "P100": "Bienvenida en español: la calle con zoom, sin postes",
+ "P101": "El carro no sale en la bienvenida"
 }
