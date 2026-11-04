@@ -14,6 +14,8 @@ Pieza nueva: `barrio-carro-luz-noche.png` (1131×196). Es el haz del foco, el ch
 
 Ojo de diseño: el charco de luz es parte del salto de `.bz-carro-c`, así que en el hueco (0,3 s) sube y baja con el carro, y gira con él los 3,9° de la subida. Si se prefiere fijo en la calle, App lo saca de `.bz-carro-c`; Wil decide.
 
+Ojo 2: el centro del charco es casi opaco (5.790 px con alfa ≥ 240) y al pasar tapa la poza y las rajaduras del parche. Con `mix-blend-mode:screen` en `.bz-carro-luz` la luz suma y la poza se sigue viendo (`capturas/charco_opaco_vs_screen.jpg`, 5,1 s: izquierda sin, derecha con). Recomendado: screen. `.bz-carro-luz` no necesita más CSS: lo cubre `.bz-carro img`.
+
 Prueba: `armar_prueba.py` copia la app, mete un segundo bloque del carro con las piezas de noche al final de `.bz-capa.bz-noche` y deja el de día igual. `shot.py` congela las animaciones y saca capturas a 440×956.
 
 ## Cómo se hizo (regla 8: el código no dibuja)
