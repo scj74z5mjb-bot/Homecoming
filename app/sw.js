@@ -6,7 +6,7 @@ const BARRIO=["./stk/barrio-calle-dia.png","./stk/barrio-calle-noche.png","./stk
 /* v7.51 · R9-05 · la app (5,3 MB) solo se vuelve a guardar en la caché si cambió: con el mismo ETag (o misma fecha y mismo tamaño) que la copia guardada no se escribe otra vez en cada apertura */
 const mismaCopia=(h,res)=>{if(!h)return false;const g=n=>[h.headers.get(n),res.headers.get(n)];const [a,b]=g('etag');if(a&&b)return a===b;const [c,d]=g('last-modified'),[e,f]=g('content-length');return !!(c&&d&&e&&f&&c===d&&e===f);};
 /* v7.42 · la app se baja una sola vez por versión y se guarda como ./index.html, que es la llave que usa la navegación (art-05) */
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>fetch('./').then(res=>{if(!res.ok)throw new Error('index '+res.status);return c.put('./index.html',res);}).then(()=>c.addAll(CORE.concat(BARRIO)))).then(()=>self.skipWaiting()));});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>fetch('./').then(res=>{if(!res.ok)throw new Error('index '+res.status);return c.put('./index.html',res);}).then(()=>c.addAll(CORE)).then(()=>Promise.all(BARRIO.map(u=>c.add(u).catch(()=>{})))) /* v7.98 · spec 6av · el arte va archivo por archivo: si uno falla, la versión se instala igual */).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin||new URL(r.url).pathname.startsWith('/api/'))return; /* v7.37 · el respaldo nunca sale de la caché (6j) */
