@@ -3,7 +3,7 @@
 # c1 · después de instalar y activar el SW, la caché homecoming-v7.98 tiene cada archivo de app/stk/barrio-*.
 # c2 · sin internet, borrados los datos, la bienvenida (#view .onb-barrio) muestra todo su arte stk/barrio-* cargado, sin errores de consola salvo los de red.
 # c3 · control: index.html y los archivos de siempre (guía, manifiesto, íconos) siguen en la caché.
-# falta_uno · si un dibujo de la calle da 404, el SW nuevo se instala y se activa igual y guarda los otros 48; con la app o el CORE caído sigue sin instalarse (spec 6av).
+# falta_uno · si un dibujo de la calle da 404, el SW nuevo se instala y se activa igual y guarda los otros 48 (spec 6av). Que la app o el CORE caído sigan frenando la instalación no lo prueba este archivo (lo comprobó a mano la segunda revisión, revision/v798-revisor2-2026-11-04.md).
 # Uso: python v798/precarga.py ../app  (usa assert, imprime JSON por caso; CHROME=/ruta/chrome)
 import os,sys,json,asyncio,shutil,tempfile,threading,random,hashlib,http.server
 from playwright.async_api import async_playwright
