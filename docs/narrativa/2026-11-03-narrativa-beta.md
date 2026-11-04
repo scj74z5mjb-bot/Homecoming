@@ -386,3 +386,13 @@ Pedidos de Wil (20:31–20:33Z) y lo hecho:
 - **El «52 % en 2020».** Lo repite CRHoy, pero choca con lo publicado en 2021 (52 % de los encuestados debía menos del 30 % de su ingreso). No usarlo.
 - **Pie nuevo (Wil, 05:56Z: «pegalo»).** «En promedio, el 34% del ingreso va a deudas.» / «Encuesta de Endeudamiento, OCF 2025.» El porcentaje va pegado, igual que en la app desde la v7.65.
 - **Reels v7.** Solo cambia el pie: difieren los cuadros de 2,1 a 3,9 s; el resto, la música y los niveles son los de v6. Sin créditos. Archivos: `/mnt/project-files/narrativa/reels/reel-E-v7.mp4` y `reel-E2-v7.mp4`.
+
+## 19. Reels v8 y v9: pago de ₡206,000 y más tiempo para leer (4 nov 06:10–06:50Z)
+
+- **Pago al mes (Wil, 06:10Z: «149 se aleja de la realidad costarricense»).** ₡149,000 era el 25 % del salario y chocaba con el 34 % del gancho. **Wil eligió ₡206,000** (34 % de ₡605,500). Motor de la app (beta v7.93, plan con extra de ₡57,000): a la tarjeta ₡122,000, intereses ₡36,833, bajó ₡85,167, 24 h a casa. Capturas nuevas de «Ya pagué» sacadas de la app.
+- **Parada de bus.** Wil pidió poner a la señora de traje en la parada y luego paró (06:16Z: «DETENTE Y SOLO ARREGLA LOS NUMEROS»). No se gastó ningún crédito. La señora de traje es de E y la muchacha de la parada es de E2.
+- **Ritmo (06:20–06:25Z).** Cuatro personas dijeron que iba muy rápido y con mucha información. Wil eligió «menos ideas y más tiempo» y aprobó el guion de 5 momentos («me gusta dale»): gancho; horas (1,400 h); «No tenés que saber de finanzas.» con dos pasos (4,900,000 y 206,000); el pago (E: «Ya pagué» +24 h; E2: «Tus horas tienen dueño. Traelas a casa.»); cierre.
+- **Se quitó:** «₡4,900,000 a ₡3,500 la hora de trabajo», «Decís cuánto debés y cuánto ganás.», los pasos del salario y de «40 h», y «Después te sugiere por cuál empezar.».
+- **Duración:** 30,6 s cada uno (la canción no da para más). Regla de lectura: palabras ÷ 3 + 1 s quieto en pantalla. La cumplen todos los textos principales. Quedan cortos el pie del gancho, el texto chico de las pantallas del teléfono y «No necesitás cuenta.» (0,3–0,7 s).
+- **Revisión independiente:** dos pasadas; la segunda LISTO. Niveles: E −15,1 LUFS, pico −3,9 dBTP; E2 −15,2 LUFS, pico −1,5 dBTP.
+- **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v9.mp4` y `reel-E2-v9.mp4`. Lienzo actualizado. Sin créditos de Weave.
