@@ -61,6 +61,22 @@ ENTERO, MEDIAS = 100000, 1000
 ESPECIAL = {'un_centimo': ('total', None, None),   # v7.70.2 · X29 ya no es especial: con 6t.1 da 'dos' (lo calcula el modelo)
             'visa_en_0_pagada_corta': ('done', 3, 3)}   # v7.70.3 · 6t.7: X29 vuelve a ser especial: el modelo no sabe la parte de cada deuda; con D' = 99,967 las tres pagadas dan «Pagadas este mes ✓»
 
+# v7.93 · spec 6ak.1: la parte de las filas de «Pagos de este mes» (el plan de cada deuda) para el estado EST, a mano desde el spec 6y.1: mínimos
+# 15,000 / 40,000 / 8,000 y lo de más (100,000 - 63,000 = 37,000) a la que se lleva el plan (Visa, 45,000). Con Visa quitada el pago al mes que queda
+# (100,000 - lo pagado a Visa) se reparte entre las otras dos: Préstamo 40,000 y Tarjeta BAC el resto.
+PLAN = {'a': 15000, 'b': 40000, 'c': 45000}
+PLAN_SIN_C = {'a': 40000, 'b': 40000}
+
+
+def parte_deudas(est):
+    """D de 6ak.1 con lo que sabe el modelo: Σ máx(plan, pagado este mes) de las deudas con saldo + lo pagado a las quitadas (su fila trae lo pagado)."""
+    ym = HOY.isoformat()[:7]
+    ids = {d['id'] for d in est['debts']}
+    del_mes = [p for p in est['payments'] if not p.get('extra') and p['date'][:7] == ym]
+    plan = PLAN if 'c' in ids else PLAN_SIN_C
+    pag = lambda i: sum(p['total'] for p in del_mes if p['debt'] == i)
+    return sum(max(plan[d['id']], pag(d['id'])) for d in est['debts'] if d['balance'] > .005) + sum(p['total'] for p in del_mes if p['debt'] not in ids)
+
 
 def modelo_deudas(est, nombre=None):
     """('done'|'nm'|'to_pay'|'total'|'s', n, m) desde el estado crudo, con las reglas de 6n.4 a y b."""
@@ -77,12 +93,13 @@ def modelo_deudas(est, nombre=None):
     pagadas = [d for d in vivas if sum(p['total'] for p in del_mes if p['debt'] == d['id']) >= ENTERO]
     n, m = len(pagadas) + len(quitadas), len(vivas) + len(quitadas)
     total = sum(p['total'] for p in del_mes)
+    D = parte_deudas(est)   # v7.93 · spec 6ak.1: D = Σ por fila de máx(su parte, lo pagado a esa deuda este mes), no el pago al mes
     if n == m and total >= round(est['budget']) - .5:
         return ('done', n, m)
-    P, D = round(total), round(est['budget'])   # v7.70.2 · 6t.1: P del mes de calendario hasta hoy (del_mes es el mes de HOY, y los pagos del caso son del 1 o antes de hoy)
+    P = round(total)   # v7.70.2 · 6t.1: P del mes de calendario hasta hoy (del_mes es el mes de HOY, y los pagos del caso son del 1 o antes de hoy)
     if 0 < P < D and round(min(P, D)) >= 1:
-        return ('dos', P, D)
-    return ('nm', n, m) if n > 0 else ('to_pay', n, m)
+        return ('dos', P, D)   # v7.93 · 6ak.1: «Por pagar» = D − P con la D nueva (antes, con D = pago al mes, «Pagadas {n} de {m}» o el pago al mes)
+    return ('to_pay', n, m)   # v7.93 · 6ak.1: con P ≥ D todas las filas están pagadas (D ya incluye lo pagado de más), así que «Pagadas {n} de {m}» ya no sale
 
 
 def modelo_ahorro(est):
@@ -217,7 +234,7 @@ async def caso(nueva):
                     if not any(dd['balance'] > .005 for dd in e['debts']):
                         R[f'ok_{k}_sin_saldo_ni_por_pagar_ni_n_de_m'] = X['to_pay'] not in (fila['chica'] or '') and not re.search(NM_RE[lang], fila['chica'] or '')
                     if any(dd['balance'] > .005 for dd in e['debts']) and est_d != 'dos' and nombre != 'visa_en_0_pagada_corta':   # v7.70.3 · 6t.7: en X29 el monto es D' (su clave X29_una_fila_pagadas_este_mes)
-                        R[f'ok_{k}_deudas_monto_igual'] = fila['monto'] == '−' + money(e['budget'])
+                        R[f'ok_{k}_deudas_monto_igual'] = fila['monto'] == '−' + money(parte_deudas(e))   # v7.93 · spec 6ak.1: la parte de deudas es D, no el pago al mes
                     if W == 320:
                         R[f'ok_{k}_deudas_linea_chica_dentro'] = bool(fila['chica_dentro'])
                 a = d['ahorro']
