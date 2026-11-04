@@ -14,6 +14,8 @@ hoja de Casa del PRO:
   · ok_*_sin_teclado_vuelve      al quitar el teclado (height = innerHeight, 'resize'), la hoja termina otra vez abajo (H ± 1) y arriba donde estaba (± 1)
   · ok_*_zoom_no_mueve           con scale 2 (acercar con dos dedos: lo visible mide la mitad) y el foco en el campo, la hoja no se mueve (± 1)
   · ok_pantalla_deuda_*          6aw.2 c: una pantalla (la de una deuda) también termina encima del teclado, y al quitarlo vuelve
+  · ok_*_corrido_100_*           a 390 y 440, con lo visible corrido (offsetTop 100, alto H − teclado): la hoja termina en 100 + alto ± 1, su borde de
+                                 arriba no queda arriba de 100 y el botón principal entero entre 100 y 100 + alto («Ya pagué», «Anotar un pago extra», Casa)
   · ok_control_*                 el visualViewport falso está puesto, la hoja abre sin teclado de borde a borde abajo, el campo recibe el foco
 A 320, 390 y 440, de día y de noche, ES y EN. Uso: python v799/aw-b.py ../app
 """
@@ -59,6 +61,18 @@ async def medir(pg, R, t, W, H, kb, sel, es_pantalla=False):
     await pg.evaluate("()=>document.activeElement&&document.activeElement.blur()")
 
 
+async def medir_corrido(pg, R, t, H, kb, sel, off):
+    await pg.locator(sel).first.click(); await esperar(pg, 250)
+    await pg.evaluate("([px,o])=>__teclado(px,o)", [kb, off]); await esperar(pg, 600)
+    h = await leer(pg); bt = await pg.evaluate(BOTON)
+    arriba, abajo = off, off + (H - kb)
+    ok(R, f'{t}_abajo_en_el_teclado', h['abierta'] and cerca(h['bottom'], abajo, 1), {'esperado': abajo, 'hoja': h, 'offsetTop': off})
+    ok(R, f'{t}_arriba_a_la_vista', h['top'] >= arriba - 0.5, {'desde': arriba, 'hoja': h})
+    ok(R, f'{t}_boton_entero', bool(bt) and bt['top'] >= arriba - 0.5 and bt['bottom'] <= abajo + 0.5, {'boton': bt, 'visible': [arriba, abajo]})
+    await pg.evaluate("()=>__teclado(0)"); await esperar(pg, 500)
+    await pg.evaluate("()=>document.activeElement&&document.activeElement.blur()")
+
+
 async def caso(b):
     R = {'errores': []}
     for W, H, tema, lang in combos():
@@ -75,6 +89,13 @@ async def caso(b):
             r = await pg.evaluate(CAMBIAR); await esperar(pg, 500)
             ok(R, f'control_{k}_cambiar_intereses_abre', r == 'ok' and await pg.locator('#pInt').is_visible(), r)
             await medir(pg, R, f'{k}_ya_pague_cambiar', W, H, kb, '#pInt')
+            # lo visible corrido hacia abajo (offsetTop 100, como cuando Safari corre lo visible al tocar un campo): la hoja termina donde empieza
+            # el teclado (offsetTop + alto) y el botón principal queda entero en [offsetTop, offsetTop + alto]
+            if W in (390, 440):
+                for nom in ('ya_pague', 'pago_extra', 'grupo_casa'):
+                    js, sel, _m = HOJAS[nom]
+                    await abrir_hoja(pg, js)
+                    await medir_corrido(pg, R, f'{k}_{nom}_corrido_100', H, kb, sel, 100)
             # una pantalla con campos (6aw.2 c)
             await abrir_hoja(pg, "()=>{tab='debts';render(true);shDebt('d1')}")
             await medir(pg, R, f'{k}_pantalla_deuda', W, H, kb, '#dBal', es_pantalla=True)
