@@ -23,7 +23,12 @@ async def caso(nueva):
         for tema in ('light', 'dark'):
             k = f'{W}x{H}_{tema}'
             ctx, pg, errs = await nueva(W=W, H=H, est=EST(theme=tema))
+            # v7.91 · spec 6ai.3.1: con pagos pendientes la tarjeta de arriba de Hoy lleva la banda con el dibujo (.pila-top), no la ventana (.franja);
+            # la ventana sigue en «Todo lo de este mes está pagado». Hoy se mide en ese estado: se anotan en la página los pagos de todas las filas de este mes.
             await pg.evaluate("()=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);tab='today';render()}")
+            await esperar(pg, 400)
+            R[f'ok_control_{k}_con_pendientes_hoy_lleva_banda_no_ventana'] = await pg.evaluate("()=>!!document.querySelector('#view .focus-card.pila-top')&&!document.querySelector('#view .focus-card.franja')")
+            await pg.evaluate("()=>{monthPayments().forEach((r,i)=>{S.payments.push({id:'k16p'+i,debt:r.d.id,date:localISO(),total:r.amount,interest:0,ins:0})});save(true);tab='today';render()}")
             await esperar(pg, 700)
             m = {}
             for tab, sel, nm in PANT:
