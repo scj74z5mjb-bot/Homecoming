@@ -991,8 +991,12 @@ G11_FIJOS = [
     ('borde: ₡50,000 el 16, hoy el 16: es de la segunda (G2): Primera −₡100,000, Segunda ₡650,000, «Pasá ₡100,000»', T16, _p(PLAN_B), [('2026-10-16', 50000)],
      (-100000, 650000, ('move', 100000), 550000), ((0, None), (50000, O_))),
     # ---- del 1 al 15 como siempre (con «Esta quincena no alcanza…»)
-    ('del 1 al 15: «Esta quincena no alcanza por ₡100,000»', T10, _p(PLAN_A), [('2026-10-05', 700000)],
-     (-100000, -350000, ('short', 100000), -450000), ((700000, O_), (0, None))),
+    # spec 6an.6: con q2' < 0 la hoja ya no dice «Esta quincena no alcanza…» (arriba ya dice «No alcanza por»)
+    ('del 1 al 15, las dos cortas (q1\' −₡100,000 y q2\' −₡350,000): sin frase (6an.6)', T10, _p(PLAN_A), [('2026-10-05', 700000)],
+     (-100000, -350000, None, -450000), ((700000, O_), (0, None))),
+    # spec 6an.6: con q1 ≥ 0, q1' < 0 y 0 ≤ q2' < −q1' la frase sigue y dice −q1' (q1 300,000, q2 300,000; ₡700,000 el 5: q1' −₡400,000, q2' ₡300,000)
+    ('del 1 al 15: «Esta quincena no alcanza por ₡400,000» con q2\' ≥ 0 (6an.6)', T10, _p(dict(inc=1000000, a=500000, ess=400000, fund=0)), [('2026-10-05', 700000)],
+     (-400000, 300000, ('short', 400000), -100000), ((700000, O_), (0, None))),
     ('del 1 al 15: «Pasá ₡350,000» con q1\' y q2', T10, _p(PLAN_A), [('2026-10-05', 100000)],
      (500000, -350000, ('move', 350000), 150000), ((100000, O_), (0, None))),
 ]
@@ -1109,7 +1113,7 @@ async def g11(nueva):
         cob1['n'] += 1
         fr = frases_en(r2['frase'], D, e['lang'])
         esp = {'move': Q['move']} if Q['move'] is not None else ({'short': Q['short']} if Q['short'] is not None else {})
-        ok(R, 'azar_1a15_sigue_igual', fr == esp and Q['move'] == Q['move_viejo'] and Q['short'] == Q['short_viejo'] and Q['G1'] == Q['G'] and Q['G2'] == 0, lambda: f'{etq}{fr} ≠ {esp}')
+        ok(R, 'azar_1a15_sigue_igual', fr == esp and Q['move'] == Q['move_viejo'] and Q['short'] == (Q['short_viejo'] if Q['q2p'] >= 0 else None) and Q['G1'] == Q['G'] and Q['G2'] == 0, lambda: f'{etq}{fr} ≠ {esp}')
         cob1['move' if Q['move'] is not None else ('short' if Q['short'] is not None else 'sin_frase')] += 1
     R['info_cobertura_1a15'] = cob1
     if meta >= 100:
