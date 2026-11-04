@@ -410,7 +410,6 @@ body.compacta.onb-barrio main{padding:0} /* v7.72 · la app (v7.63, P15) le pone
 .onb.onb-barrio.bz-entra{animation:none}
 .bz-entra.bz-listo .bz-cuadro{animation:bzEntraEsc .6s cubic-bezier(.22,1,.36,1) both}
 .bz-entra .bz-texto h1{animation:bzEntraTit .6s cubic-bezier(.22,1,.36,1) .3s both}
-.bz-entra .bz-texto .eyebrow{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .3s both}
 .bz-entra .bz-texto .lead{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .5s both}
 .bz-entra .bz-texto .onb-promise{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .58s both}
 .bz-entra .bz-texto .onb-priv{animation:bzEntraTxt .6s cubic-bezier(.22,1,.36,1) .66s both}
@@ -1164,7 +1163,6 @@ es:{
   plan_eq:"Con <strong>{pay}</strong> al mes, los intereses (unos <strong>{interest}</strong>) se comen todo tu pago: <span class=warn>así la deuda no baja.</span> Subir el pago o hablar con el banco cambia eso.", plan_eq_ins:"Con <strong>{pay}</strong> al mes, los intereses y las pólizas (unos <strong>{interest}</strong>) se comen todo tu pago: <span class=warn>así la deuda no baja.</span> Subir el pago o hablar con el banco cambia eso.", /* v7.92 · spec 6aj.1 (K016 A) */
   until_need_ess:"Anotá lo básico para ver cuánto te queda.",
   until_add_ess:"Anotar lo básico",
-  ob_eyebrow:"Tu compañero financiero",
   ob_h1:"Tu ritmo. Tu plan.",
   ob_lead:"Entendé tu deuda, planeá según tu vida y mirá tu progreso. Sin juicios, sean como sean tus números.",
   ob_promise:"Un plan puede cambiar. Tu valor no.",
@@ -1585,7 +1583,6 @@ en:{
   plan_eq:"With <strong>{pay}</strong> a month, the interest (about <strong>{interest}</strong>) takes all of your payment: <span class=warn>this way the debt does not go down.</span> Paying more or talking to the bank changes that.", plan_eq_ins:"With <strong>{pay}</strong> a month, the interest and insurance (about <strong>{interest}</strong>) take all of your payment: <span class=warn>this way the debt does not go down.</span> Paying more or talking to the bank changes that.", /* v7.92 · spec 6aj.1 (K016 A) */
   until_need_ess:"Add your essentials to see what you have left.",
   until_add_ess:"Add essentials",
-  ob_eyebrow:"Your financial companion",
   ob_h1:"Your pace. Your plan.",
   ob_lead:"Understand your debt, plan around your life, and see your progress. No judgment, whatever your numbers look like.",
   ob_promise:"A plan can change. Your worth does not.",
@@ -2071,7 +2068,7 @@ const $=id=>document.getElementById(id);
 function renderOnb(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';document.body.classList.add('onb-mode','onb-first');document.body.classList.toggle('onb-barrio',onbStep===0); /* v7.72 */{const lp=$('langPill'),o=S.lang==='es'?'en':'es';if(lp){lp.textContent=t('ob_lang_pill');lp.dataset.l=o;lp.lang=o==='es'?'es-CR':'en';}} /* spec 6l A (F2) · la píldora dice el otro idioma */headLabels();const v=$('view'),bzV=v.querySelector('.onb-barrio .bz-escena'); /* v7.72 */
   /* spec 6l N (Wilmer, 3 oct: «volvamos a poner la pantalla del nombre en la bienvenida») · 0 bienvenida, 1 nombre (opcional, como en v7.51), 2–4 preguntas de plata, 5 tus horas */
   const Q=[null,null,['ob_q1','ob_h1hint','debt'],['ob_q2','ob_h2hint','pay'],['ob_q3','ob_h3hint','sal']];
-  if(onbStep===0){bzPon(v,`<section class="onb onb-barrio" data-dir="${onbDir}">${bzEscena()}<div class="bz-calle"><div class="bz-texto"><div class="eyebrow">${t('ob_eyebrow')}</div><h1>${t('ob_h1')}</h1><p class="lead">${t('ob_lead')}</p><p class="body onb-promise">${t('ob_promise')}</p>
+  if(onbStep===0){bzPon(v,`<section class="onb onb-barrio" data-dir="${onbDir}">${bzEscena()}<div class="bz-calle"><div class="bz-texto"><h1>${t('ob_h1')}</h1><p class="lead">${t('ob_lead')}</p><p class="body onb-promise">${t('ob_promise')}</p>
     <button class="btn wide" data-action="onb-next">${t('ob_start')}</button><button class="btn soft wide onb-2nd" data-action="onb-demo">${t('ob_demo')}</button>${SW_RESPALDO&&/^https?:/.test(API)?`<button class="linkbtn" data-action="sync-join">${t('ob_join')}</button>`:''}
     <p class="hint onb-priv">${t('ob_privacy')}</p></div></div></section>`,bzV);} /* v7.72 */
   else if(onbStep===1){v.innerHTML=`<section class="onb" data-dir="${onbDir}"><button class="onb-back" data-action="onb-back">‹ ${t('ob_back')}</button><h1 class="onb-q">${t('ob_name_q')}</h1><p class="lead">${t('ob_name_hint')}</p>

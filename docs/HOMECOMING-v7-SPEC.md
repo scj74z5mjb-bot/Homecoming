@@ -4973,3 +4973,10 @@ No hay frases nuevas.
 - **d.** El nombre del grupo sin foco: sin borde visible y fondo transparente, raya de puntos debajo, y su ancho no pasa del ancho del texto más 16 px. Con el foco, el borde se ve. Escribir otro nombre y «Guardar» lo guarda, como hoy.
 - **e.** Cada prueba falla con la v7.98. Se mide a 320, 390 y 440, de día y de noche, en español y en inglés. Al día: `botonestest`, `margenestest`, `v710` y las que midan estas hojas. Caché `homecoming-v7.99`.
 - **No comprobado en iPhone:** el teclado de verdad (alto, la barra de arriba con ∧ ∨ ✓, y cómo Safari corre lo visible al tocar un campo), ni en Android.
+
+## 6ax, v7.99 (4 nov) · La bienvenida sin «Tu compañero financiero»
+- **Decidido:** Wilmer, 4 nov, 15:43:49Z, probando la v7.98: «en la bienvenida vida el texto de tu compañero financiero está cortado, creo que es mejor quitarlo y ya».
+- **Qué cambia:** el paso 0 de la bienvenida ya no muestra la línea de arriba del título (`ob_eyebrow`, «Tu compañero financiero» / «Your financial companion»). El título «Tu ritmo. Tu plan.» queda primero en la calle. Las claves `ob_eyebrow` salen del diccionario en español y en inglés, porque ningún otro lugar las usa, y sale su regla de animación. La escena toma el alto que queda (6p Q, `bzMide`), sin otro cambio.
+- **No hay frases nuevas.**
+- **Cómo se prueba (la escribe otro):** en el paso 0, a 320, 390 y 440, de día y de noche, en español y en inglés, no hay `.eyebrow` en `.bz-texto` ni el texto de la clave vieja en pantalla; el diccionario no tiene `ob_eyebrow`; «Empezar» se ve entero; falla con la v7.98. Al día: `v772test` (su lista de claves de la bienvenida).
+- **No comprobado en iPhone:** en Chromium la línea no salía cortada (foto a 440 y 320 del 4 nov); Wilmer la vio cortada en su iPhone.
