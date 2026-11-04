@@ -59,7 +59,7 @@ def servir():
 
 
 MONTAR = """()=>{loadDemo('base');S.lang='es';S.theme='light';S.onboarded=true;S.toured=true;S.nameAsked=true;S.planDone=true;
-  S.tips={today:true,debts:true,money:true,pro:true,savings:true,progress:true,progress2:true};save(true);try{applyTheme()}catch(e){}
+  S.tips={today:true,debts:true,money:true,savings:true,progress:true};save(true);try{applyTheme()}catch(e){}
   try{if(sheetOpen())closeSheet(true)}catch(e){}tab='today';render();window.scrollTo(0,0);return true}"""
 
 # registro de #toast: cada cambio (MutationObserver) y una muestra cada 25 ms con la opacidad, visibility y si está dentro de la pantalla

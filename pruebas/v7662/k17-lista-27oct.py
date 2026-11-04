@@ -20,7 +20,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7662 import esperar, solo_este, EST  # noqa: E402
 
-PREP = "()=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,pro:1,progress:1,progress2:1};save(true);tab='today';render()}"
+PREP = "()=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);tab='today';render()}"
 ARO = r"""()=>{const s=document.querySelector('#sheet svg.ring');if(!s)return null;const c=s.querySelector('#ringC'),cx=+c.dataset.cx,cy=+c.dataset.cy,seg=s.querySelector('.ring-seg'),
  R=+seg.getAttribute('r'),sw=+seg.getAttribute('stroke-width'),ro=R+sw/2;
  const cerca=b=>{const nx=Math.max(b.x,Math.min(cx,b.x+b.width)),ny=Math.max(b.y,Math.min(cy,b.y+b.height));return Math.hypot(nx-cx,ny-cy)};
@@ -43,7 +43,7 @@ RAYAS = r"""()=>{const rs=[...document.querySelectorAll('#payList .mp-row')];con
 DIEZ = """()=>{loadDemo('base');const N=['Tarjeta BAC','Préstamo Popular','Carro','Tarjeta Promerica','Préstamo Coopenae','Tarjeta Davivienda','Celular a cuotas','Préstamo del BN','Tarjeta Scotia','Refri a cuotas'];
  const base=S.debts[0];S.debts=N.map((n,i)=>Object.assign({},base,{id:'x'+i,name:n,balance:300000+i*150000,min:20000+i*7000,due:((i*3)%28)+1,type:n.startsWith('Préstamo')?'loan':(n.includes('cuotas')?'cuotas':'card'),apr:n.includes('cuotas')?0:24,ins:0,left:n.includes('cuotas')?6:undefined}));
  const hoy=localISO();S.payments=[0,1,2].map(i=>({id:'pp'+i,debt:'x'+i,date:hoy.slice(0,8)+String(Math.min(27,1+i*3)).padStart(2,'0'),total:20000+i*7000,interest:0,ins:0}));
- S.budget=S.debts.reduce((a,d)=>a+d.min,0)+50000;S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,pro:1,progress:1,progress2:1};save(true);render()}"""
+ S.budget=S.debts.reduce((a,d)=>a+d.min,0)+50000;S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);render()}"""
 
 
 def rayas_ok(lst):

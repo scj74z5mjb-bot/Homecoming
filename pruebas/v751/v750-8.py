@@ -22,7 +22,7 @@ def libre():
 PORT=int(_os.environ.get('PORT') or libre()); API=f'http://127.0.0.1:{PORT}'
 RELOJ='2026-09-30T10:00:00-06:00'
 RAROS=('NaN','undefined','Infinity','null')
-LISTO="S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1}"
+LISTO="S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1}"
 # los dos pagos que dejaban las versiones viejas (c6 de la verificación: v7.49 con 308 nueves; censo: v7.44 o antes con 320 nueves)
 VIEJOS="[{id:'pv1',debt:'d3',date:'2026-09-02',total:1e308,interest:null,ins:0},{id:'pv2',debt:'d2',date:'2026-09-03',total:null,interest:null,ins:null}]"
 LIMPIOS={'pv1':[1e308,0,0],'pv2':[0,0,0]}

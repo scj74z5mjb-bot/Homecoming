@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v766 import (solo_este, estado, deuda, pago, poner, tx, money, sugerencia, abrir_ingreso_desde_tu_mes, texto_hoja, plano, cerrar_hoja,  # noqa: E402
                    reloj_de, fecha, a_pestana, tocar_texto, esperar)
 
-TIPS = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
+TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
 
 
 def est(ag, ess, fondo, debts, budget, method='snowball', pays=()):

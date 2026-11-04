@@ -108,7 +108,7 @@ def estado(debts, payments=(), **k):
     e = {'lang': 'es', 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': 'Ana', 'nameAsked': True, 'salary': 1450000, 'hours': 173,
          'essentials': 800000, 'payday': 24, 'budget': 160000, 'method': 'snowball', 'planDone': True, 'debts': list(debts),
          'fund': {'balance': 0, 'monthly': 60000}, 'yearly': [], 'aguinaldo': 0, 'payments': list(payments), 'toured': True,
-         'tips': {'today': True, 'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}, 'earned': []}
+         'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}, 'earned': []}
     e.update(k); return e
 
 

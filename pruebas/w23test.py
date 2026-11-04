@@ -50,7 +50,7 @@ def medir(app):
                     if forma: pg.add_init_script("try{localStorage.setItem('homecoming.proto.resalte','%s')}catch(e){}" % forma)
                     pg.clock.set_fixed_time('2026-10-05T15:00:00')
                     pg.goto('file://' + os.path.join(app, 'index.html')); pg.wait_for_timeout(400)
-                    pg.evaluate("loadDemo('base');S.lang='es';S.name='Wilmer';S.toured=true;S.tips={debts:1,progress:1,progress2:1,money:1,pro:1};save();applyTheme();tab='debts';render()")
+                    pg.evaluate("loadDemo('base');S.lang='es';S.name='Wilmer';S.toured=true;S.tips={debts:1,progress:1,money:1};save();applyTheme();tab='debts';render()")
                     if una: pg.evaluate("S.debts=S.debts.slice(0,1);save();render()")
                     pg.wait_for_timeout(400); pg.evaluate("startTour('debts',0)"); pg.wait_for_timeout(1500)
                     r = pg.evaluate(J); casos += 1

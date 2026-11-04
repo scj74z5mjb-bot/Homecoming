@@ -22,7 +22,7 @@ PASO5 = r"""()=>{const r=document.getElementById('wSum');if(!r)return null;const
   return {margen:[e.marginLeft,e.marginRight],cambiar:Math.round(ed.getBoundingClientRect().left*10)/10,
           peor_sale_px:Math.max(...[...r.querySelectorAll('strong')].map(s=>Math.round((s.getBoundingClientRect().right-R)*10)/10))}}"""
 PREP = """([l,th,g])=>{S=sample();S.lang=l;S.theme=th;if(g){S.salary=20000000;S.essentials=10000000;S.debts.forEach(d=>{d.balance*=40;d.min*=40});S.budget*=40;}
-  S.onboarded=true;S.toured=true;S.tips={today:true,debts:true,money:true,pro:true,progress:true,progress2:true};save(true);applyTheme();render();}"""   # spec 6l T6: sin shUntil (el recibo se quitó)
+  S.onboarded=true;S.toured=true;S.tips={today:true,debts:true,money:true,progress:true};save(true);applyTheme();render();}"""   # spec 6l T6: sin shUntil (el recibo se quitó)
 
 
 async def medir(nueva, W, lang, th='light', grandes=False):

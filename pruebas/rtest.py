@@ -86,7 +86,7 @@ else:
 
 
 # ---------- estados escritos a mano ----------
-TIPS = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
+TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
 _BASE = {
     'lang': 'es', 'theme': 'auto', 'cur': '₡', 'onboarded': True, 'name': 'Ana', 'nameAsked': True,
     'salary': 1450000, 'hours': 173, 'essentials': 800000, 'payday': 24, 'budget': 520000, 'method': 'snowball', 'planDone': True,
@@ -832,7 +832,7 @@ async def bienvenida(pg, debt, pay, sal):
     sk = pg.locator('#tourSkip')
     if await sk.count() and await sk.first.is_visible():
         await sk.first.click(); await quieto(pg, 300, 3000)
-    await pg.evaluate("S.tips={today:true,debts:true,money:true,pro:true,savings:true,progress:true,progress2:true};save(true)")   # preparar: sin consejos que tapen
+    await pg.evaluate("S.tips={today:true,debts:true,money:true,savings:true,progress:true};save(true)")   # preparar: sin consejos que tapen
 
 
 async def r14(nueva):

@@ -52,7 +52,7 @@ def sin_pantalla(R):
 # El src de la primera imagen visible dentro de `sel` (con su tamaño en pantalla).
 SRC_JS = r"""(sel)=>{const im=[...document.querySelectorAll(sel+' img')].find(i=>{const r=i.getBoundingClientRect(),q=getComputedStyle(i);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'});
  if(!im)return null;const r=im.getBoundingClientRect();return {src:im.getAttribute('src')||'',ancho:Math.round(r.width*10)/10,alto:Math.round(r.height*10)/10}}"""
-PREP = "(t)=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,pro:1,progress:1,progress2:1};save(true);tab=t;render();window.scrollTo(0,0)}"
+PREP = "(t)=>{loadDemo('base');S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save(true);tab=t;render();window.scrollTo(0,0)}"
 
 LUGARES = [  # (nombre, cómo llegar, selector, clave, viejo o nuevo)
     ('bienvenida_paso4', "()=>{S.onboarded=false;onbStep=5;onbData.debt=1500000;onbData.pay=100000;onbData.sal=600000;render();window.scrollTo(0,0)}", '.onb-hg', 'hourglass', VIEJO),

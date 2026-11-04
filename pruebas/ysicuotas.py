@@ -45,7 +45,7 @@ def tj(id, name, balance, min, due, apr=36): return {'id': id, 'onb': False, 'na
 def estado(debts, lang, budget, method='snowball'):
     return {'lang': lang, 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173, 'essentials': 400000, 'payday': 30,
             'budget': budget, 'method': method, 'planDone': True, 'debts': debts, 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': [], 'toured': True,
-            'tips': {'today': True, 'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}}
+            'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}}
 
 ROPA = lambda: cu('ropa', 'Ropa', 60000, 20000, 5)
 TELE = lambda: cu('tele', 'Tele', 100000, 50000, 20)

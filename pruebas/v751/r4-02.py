@@ -12,7 +12,7 @@ PUERTO=random.randint(20000,59999); API=f'http://127.0.0.1:{PUERTO}'
 RELOJ='2026-09-30T10:00:00-06:00'
 SOLO=_os.environ.get('SOLO')
 IGNORAR=('Failed to load resource','ERR_INTERNET_DISCONNECTED','ERR_FAILED')
-LISTO="S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save(true)"
+LISTO="S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save(true)"
 FZ=r"""window.FZ={wait:ms=>new Promise(r=>setTimeout(r,ms)),
  clean(){try{if(askOpen())answer(false);}catch(e){}try{closeSheet(true);}catch(e){}},
  async sync(){while(syncBusy)await FZ.wait(10);await syncNow();while(syncBusy)await FZ.wait(10);return{msg:syncMsg,on:!!SY,ver:SY&&SY.ver};},

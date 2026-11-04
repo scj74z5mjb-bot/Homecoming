@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v766 import (solo_este, estado, deuda, poner, tx, esperar, abrir_ajustes, tocar_texto, estado_app, campos_hoja, U6, cajita, t, abierta,  # noqa: E402
                    horas_semana)
 
-TIPS = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
+TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
 L = U6['es']['f_hours_w']
 
 

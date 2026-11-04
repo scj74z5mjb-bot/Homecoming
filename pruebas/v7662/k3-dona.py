@@ -50,7 +50,7 @@ async def caso(nueva):
         for demo in ('base', 'cards'):
             k = f'{demo}_{W}x{H}_{lang}_{tema}'
             ctx, pg, errs = await nueva(W=W, H=H, est=EST(lang=lang, theme=tema))
-            await pg.evaluate("(d)=>{loadDemo(d);S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save(true);tab='debts';render()}", demo)
+            await pg.evaluate("(d)=>{loadDemo(d);S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save(true);tab='debts';render()}", demo)
             await esperar(pg, 700)
             await pg.evaluate("()=>shTotal()"); await esperar(pg, 1700)
             m = await pg.evaluate(MIDE_JS, 0)

@@ -24,7 +24,7 @@ def libre():
 PORT=int(_os.environ.get('PORT') or libre()); API=f'http://127.0.0.1:{PORT}'
 RELOJ='2026-09-30T10:00:00-06:00'
 RAROS=('NaN','undefined','Infinity')
-TIPS="S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1}"
+TIPS="S.tips={today:1,debts:1,savings:1,progress:1,money:1}"
 PLAN=f"S=sample();S.onboarded=true;S.toured=true;S.name='Ana';{TIPS};save(true)"   # un plan de verdad (no de ejemplo: con ejemplo no se respalda igual)
 # lo que falta (rc-06). Los cuatro primeros se ven como NaN en pantalla; los demás dañan el plan por dentro.
 FALTAN={'pago_sin_interest':"delete d.payments[0].interest",'pago_sin_ins':"delete d.payments[0].ins",

@@ -298,7 +298,7 @@ async def cargar_ejemplo(pg, k):
     if await yes.count() and await yes.first.is_visible():
         await yes.first.click(); await esperar(pg, 700)
     await cerrar_hoja(pg)
-    await pg.evaluate("()=>{try{S.tips={today:true,debts:true,money:true,pro:true,savings:true,progress:true,progress2:true};S.toured=true;save(true);}catch(e){}}")
+    await pg.evaluate("()=>{try{S.tips={today:true,debts:true,money:true,savings:true,progress:true};S.toured=true;save(true);}catch(e){}}")
     await a_pestana(pg, 'today')
 
 

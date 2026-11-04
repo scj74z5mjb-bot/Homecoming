@@ -67,7 +67,7 @@ def v795():
 
 
 # ---------------------------------------------------------------- montar: los datos de ejemplo como los carga Ajustes
-MONTAR = """(a)=>{S.lang=a.lang;loadDemo('base');S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,pro:1,progress:1,progress2:1};
+MONTAR = """(a)=>{S.lang=a.lang;loadDemo('base');S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};
   save(true);try{if(sheetOpen())closeSheet(true)}catch(e){}tab=a.tab;render();window.scrollTo(0,0);return true}"""
 
 # Cada pantalla: (clave, pestaña, toques en orden, qué se lee, ¿la v7.95 nombra ahí la «Tarjeta BAC»?)

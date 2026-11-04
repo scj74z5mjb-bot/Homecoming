@@ -37,7 +37,7 @@ async def main():
         await ctx.add_init_script("window.HC_RESPALDO=true")  # v7.62 · U1: mide también la hoja «Tu respaldo», que en la beta está apagada
         pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(APP);await pg.wait_for_timeout(300)
-        await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};S.theme='%s';save(true);applyTheme();render()"%('dark' if tema=='dark' else 'light'))
+        await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';save(true);applyTheme();render()"%('dark' if tema=='dark' else 'light'))
         # spec 6l T4d: Ajustes es una pantalla dentro de la página (como Armá tu plan), no una hoja; se mide como pantalla (nada fuera, filas de borde a borde)
         # y sus hojas chicas (un dato, Idioma) como hojas
         vistas=[('pantalla:ajustes',"wiz=null;closeSheet(true);setScr=null;render();shSettings()")]+[('hoja:'+s,"wiz=null;closeSheet(true);setScr=null;render();"+s) for s in SHEETS]+[('wiz:%d'%i,"closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<%d;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}"%i) for i in range(6)]  # cierre de v7.60 (revisor de pantallas, 3): del paso 4 al 5 se elige un camino (wizNext no pasa del 4); antes «wiz:5» medía el paso 4

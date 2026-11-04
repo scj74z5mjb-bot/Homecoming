@@ -14,7 +14,7 @@ async def main():
       pg=await ctx.new_page(); errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.clock.set_fixed_time(HOY); await pg.goto(APP); await pg.wait_for_timeout(300)
-      await pg.evaluate("loadDemo('base');S.lang='es';S.toured=true;S.tips={debts:1,progress:1,progress2:1,money:1,pro:1};save();tab='savings';render()"); await pg.wait_for_timeout(400)
+      await pg.evaluate("loadDemo('base');S.lang='es';S.toured=true;S.tips={debts:1,progress:1,money:1};save();tab='savings';render()"); await pg.wait_for_timeout(400)
       return ctx,pg,errs
     async def w(pg,ms=300): await pg.wait_for_timeout(ms)
 
@@ -79,7 +79,7 @@ async def main():
     await pg.evaluate("closeSheet(true);shSettings('sSal')"); await w(pg); R['settings_salary_hint']='por quincena, sumá las dos' in await pg.inner_text('#sheetBody')
     await pg.evaluate("closeSheet(true)")
     ics=await pg.evaluate("remindersICS()"); R['ics_payday']='UID:homecoming-payday' in ics and 'SUMMARY:Día de pago' in ics and ics.count('BEGIN:VEVENT')==await pg.evaluate("S.debts.filter(d=>d.balance>0).length")+1
-    await pg.evaluate("S.tips={debts:1,progress:1,progress2:1,savings:true};save();tab='today';render()"); await w(pg)
+    await pg.evaluate("S.tips={debts:1,progress:1,savings:true};save();tab='today';render()"); await w(pg)
     await pg.evaluate("tab='savings';render();tipsMaybe()"); await w(pg,1500)
     R['new_tips_even_if_old_seen']='Lo que te queda' in await pg.evaluate("(document.getElementById('tour')||{}).innerText||''")
     R['errors_misc']=errs; await ctx.close()
@@ -94,7 +94,7 @@ async def main():
     # 7) arreglos de la revisión adversarial (6e9 D)
     ctx,pg,errs=await nueva()
     # grave: después de la bienvenida el pago no se duplica
-    await pg.evaluate("localStorage.clear();S=sample();S.lang='es';S.onboarded=false;Object.assign(onbData,{name:'',debt:3000000,pay:200000,sal:900000});onbFinish();S.toured=true;S.tips={debts:1,progress:1,progress2:1,money:1,pro:1};save();wizOpen()"); await w(pg)
+    await pg.evaluate("localStorage.clear();S=sample();S.lang='es';S.onboarded=false;Object.assign(onbData,{name:'',debt:3000000,pay:200000,sal:900000});onbFinish();S.toured=true;S.tips={debts:1,progress:1,money:1};save();wizOpen()"); await w(pg)
     R['onb_more_empty']=await pg.evaluate("wiz.more===null")
     await pg.evaluate("wiz.debts=[{id:'a',name:'Tarjeta A',type:'card',balance:900000,apr:36,min:120000,due:5,ins:0},{id:'b',name:'Préstamo B',type:'loan',balance:2100000,apr:20,min:80000,due:15,ins:0}];wiz.step=1;render()"); await w(pg)
     await pg.click('.wiz [data-action=wiz-next]'); await w(pg)

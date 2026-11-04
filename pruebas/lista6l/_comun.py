@@ -70,7 +70,7 @@ def estado(debts, payments=(), **k):
     e = {'lang': 'es', 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173,
          'essentials': 400000, 'payday': 30, 'budget': 100000, 'method': 'snowball', 'planDone': True, 'debts': list(debts),
          'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': list(payments), 'toured': True,
-         'tips': {'today': True, 'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}}
+         'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}}
     e.update(k); return e
 
 
@@ -100,7 +100,7 @@ async def txt(pg, sel):
 
 async def sin_consejos(pg):
     """Preparar: que los consejos del recorrido no tapen los clics (como wiztest.py)."""
-    await pg.evaluate("()=>{try{S.tips={today:true,debts:true,money:true,pro:true,progress:true,progress2:true};S.toured=true;save(true);}catch(e){}}")
+    await pg.evaluate("()=>{try{S.tips={today:true,debts:true,money:true,progress:true};S.toured=true;save(true);}catch(e){}}")
 
 
 async def cerrar_recorrido(pg):

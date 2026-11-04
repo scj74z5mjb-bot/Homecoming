@@ -19,7 +19,7 @@ threading.Thread(target=srv.serve_forever, daemon=True).start(); BASE = f'http:/
 def deuda(id, name, type, bal, mn, apr): return {'id': id, 'onb': False, 'name': name, 'type': type, 'balance': bal, 'apr': apr, 'min': mn, 'due': 15, 'ins': 0}
 def estado(debts, pays, bud, met):
     return {'lang': 'es', 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173, 'essentials': 400000, 'payday': 30, 'budget': bud, 'method': met,
-            'planDone': True, 'debts': debts, 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': pays, 'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}}
+            'planDone': True, 'debts': debts, 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': pays, 'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}}
 LEE = "()=>{const P=plan(),mp=monthPayments(),e=planEndQ(S.debts,S.budget,S.method,P,mp);const t=document.querySelector('#planCard');return {rows:mp.map(x=>[x.d.id,x.amount,!!x.paid]),m:e.m,sh:e.sh,q:e.q,txt:t?t.innerText.replace(/\\s+/g,' ').trim():''}}"
 async def leer(b, st, cuando):
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block', timezone_id='America/Costa_Rica'); pg = await ctx.new_page(); errs = []

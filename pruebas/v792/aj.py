@@ -200,7 +200,7 @@ async def c_k016(b):
 
 
 # ================================================================ libre
-MUESTRA_JS = """([mods,tema,lang])=>{const s=sample();s.onboarded=true;s.toured=true;s.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};s.theme=tema;s.lang=lang;
+MUESTRA_JS = """([mods,tema,lang])=>{const s=sample();s.onboarded=true;s.toured=true;s.tips={today:1,debts:1,savings:1,progress:1,money:1};s.theme=tema;s.lang=lang;
   s.name='';s.nameAsked=true;(new Function('s',mods))(s);return JSON.stringify(s)}"""
 
 TU_MES = """()=>{const o=document.getElementById('payOrder');if(!o)return {hay:false};
@@ -509,7 +509,7 @@ async def x_arma(pg, info):
 
 
 async def x_restaurar(pg, info):
-    datos = await pg.evaluate("()=>{const s=sample();s.onboarded=true;s.toured=true;s.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};s.name='';s.nameAsked=true;return JSON.stringify(s)}")
+    datos = await pg.evaluate("()=>{const s=sample();s.onboarded=true;s.toured=true;s.tips={today:1,debts:1,savings:1,progress:1,money:1};s.name='';s.nameAsked=true;return JSON.stringify(s)}")
     carpeta = tempfile.mkdtemp(prefix='aj-restaurar-')
     ruta = os.path.join(carpeta, 'respaldo.json')
     with open(ruta, 'w', encoding='utf-8') as f:
@@ -579,7 +579,7 @@ def caso_borra(nombre, x, sonda=True, control=None):
                 # después de «Borrar todo» queda la bienvenida: se sale con «Ver con datos de ejemplo» (botón de la bienvenida)
                 await pg.click('#view [data-action=onb-demo]'); await esperar(pg, 900); await cerrar_recorrido(pg)
                 # «Borrar todo» también borra los consejos vistos: sin esto, dibujar Progreso abre sus consejos (un paso más de Atrás que no es el de 6aj.3)
-                await pg.evaluate("()=>{S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save()}")
+                await pg.evaluate("()=>{S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save()}")
                 info['salio_de_la_bienvenida'] = await pg.evaluate(RUTA)
             await pg.evaluate("()=>{tab='progress';render()}"); await esperar(pg, 700)
             info['sonda'] = await pg.evaluate(RUTA)

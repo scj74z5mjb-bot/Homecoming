@@ -26,7 +26,7 @@ async def main():
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(400)
       await pg.evaluate("""()=>{loadDemo('base');S.lang='es';S.theme='light';S.onboarded=true;S.toured=true;S.nameAsked=true;S.planDone=true;
-        S.tips={today:true,debts:true,money:true,pro:true,savings:true,progress:true,progress2:true};save(true);try{if(sheetOpen())closeSheet(true)}catch(e){}tab='today';render();window.scrollTo(0,0)}""")
+        S.tips={today:true,debts:true,money:true,savings:true,progress:true};save(true);try{if(sheetOpen())closeSheet(true)}catch(e){}tab='today';render();window.scrollTo(0,0)}""")
       await pg.wait_for_timeout(300)
       for _ in range(30):  # que pasen los avisos del ejemplo
         await pg.clock.run_for(1000); await pg.wait_for_timeout(40)

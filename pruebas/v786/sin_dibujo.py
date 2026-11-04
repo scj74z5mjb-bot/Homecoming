@@ -86,13 +86,13 @@ def servir():
 
 
 MONTAR = """(c)=>{loadDemo('base');S.lang='es';S.theme=c.theme;S.onboarded=true;S.toured=true;S.nameAsked=true;S.planDone=true;
-  S.tips={today:true,debts:true,money:true,pro:true,savings:true,progress:true,progress2:true};save(true);try{applyTheme()}catch(e){}
+  S.tips={today:true,debts:true,money:true,savings:true,progress:true};save(true);try{applyTheme()}catch(e){}
   try{if(sheetOpen())closeSheet(true)}catch(e){}tab='today';render();window.scrollTo(0,0);return true}"""
 
 # si el ejemplo base no trae cuotas, se carga el de cuotas (solo para «Tus cuotas»)
 SIN_CUOTAS = """(c)=>{if(S.debts.some(d=>d.type==='cuotas'&&d.balance>.005))return false;
   loadDemo('cuotas');S.lang='es';S.theme=c.theme;S.onboarded=true;S.toured=true;S.nameAsked=true;S.planDone=true;
-  S.tips={today:true,debts:true,money:true,pro:true,savings:true,progress:true,progress2:true};save(true);try{applyTheme()}catch(e){}render();return true}"""
+  S.tips={today:true,debts:true,money:true,savings:true,progress:true};save(true);try{applyTheme()}catch(e){}render();return true}"""
 
 MEDIR = """(clave)=>{
   const sh=document.getElementById('sheet'),body=document.getElementById('sheetBody'),bar=document.getElementById('fullBar'),fT=document.getElementById('fullT');

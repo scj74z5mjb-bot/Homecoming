@@ -37,7 +37,7 @@ async def main():
                 ctx = await b.new_context(viewport={'width': W, 'height': 800}, locale='es-CR'); pg = await ctx.new_page(); errs = []
                 pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
                 await pg.goto(APP); await pg.wait_for_timeout(300)
-                await pg.evaluate(f"S=sample();S.lang='{lang}';S.onboarded=true;S.toured=true;S.nameAsked=true;S.tips={{today:true,debts:true,money:true,pro:true,progress:true,progress2:true}};save();tab='savings';render()")
+                await pg.evaluate(f"S=sample();S.lang='{lang}';S.onboarded=true;S.toured=true;S.nameAsked=true;S.tips={{today:true,debts:true,money:true,progress:true}};save();tab='savings';render()")
                 await pg.wait_for_timeout(500)
                 r = await pg.evaluate(MIDE); k = f'{W}-{lang}'; R[k] = r; R[k + '_errores'] = errs
                 ok1 = bool(r) and r['total'] and len(r['bordes']) >= 3 and max(r['bordes']) - min(r['bordes']) <= 1.0   # la fila del ahorro queda 0,8 px corta con Inter en todos los anchos, igual en la v7.59.1 (d525276): menos de un píxel, de antes

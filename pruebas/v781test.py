@@ -134,7 +134,7 @@ VIS = ("e=>{if(!e)return false;const r=e.getBoundingClientRect(),q=getComputedSt
 
 PREPARAR = """(cfg)=>{
   S.lang=cfg.lang;S.theme=cfg.theme;S.onboarded=true;S.toured=true;S.nameAsked=true;
-  S.tips={today:1,debts:1,money:1,pro:1,savings:1,progress:1,progress2:1};
+  S.tips={today:1,debts:1,money:1,savings:1,progress:1};
   S.pro={on:true,g:cfg.gastos,q:{on:false,a:0},grp:cfg.grp};
   save();try{applyTheme()}catch(e){}tab='today';render();}"""
 

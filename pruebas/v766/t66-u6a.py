@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v766 import (solo_este, estado, deuda, pago, poner, tx, esperar, abrir_ajustes, tocar_texto, estado_app, campos_hoja, hasta_horas, vista,  # noqa: E402
                    boton, horas_mes, horas_semana, rnd, lr_round, horas_pagos, cajita, t, a_pestana, texto_hoja, plano, cerrar_hoja, U6, tocar_cajita_txt)
 
-TIPS = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
+TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
 CLAVES_V765 = sorted(['aguinaldo', 'budget', 'cur', 'debts', 'essentials', 'fund', 'hours', 'lang', 'method', 'name', 'nameAsked', 'onboarded', 'payday',
                       'payments', 'planDone', 'salary', 'theme', 'yearly'])
 

@@ -16,7 +16,7 @@ async def caso(b, port, lang):
     pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.clock.set_fixed_time('2026-10-15T10:00:00')
     await pg.goto(f'http://127.0.0.1:{port}/index.html'); await pg.wait_for_timeout(400)
-    await pg.evaluate("(l)=>{S=sample();S.lang=l;S.onboarded=true;S.tourDone=true;S.toured=true;S.tips={progress:true,progress2:true};S.essentials=0;"
+    await pg.evaluate("(l)=>{S=sample();S.lang=l;S.onboarded=true;S.tourDone=true;S.toured=true;S.tips={progress:true};S.essentials=0;"
                       "S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()}", lang)
     await pg.wait_for_timeout(400)
     R = {'lang': lang, 'ok_control_sin_ess': not await pg.evaluate("S.earned.includes('ess')"),

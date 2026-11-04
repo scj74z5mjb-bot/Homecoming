@@ -54,7 +54,7 @@ def estado_azar(rng, i):
     yearly = [{'id': f'y{j}', 'name': f'Gasto {j}', 'amount': rng.randint(12, 360) * k, 'month': rng.randint(1, 12)} for j in range(rng.choice([0, 0, 1, 2]))]
     e = estado(debts, [], fund={'balance': 0, 'monthly': fund, 'log': []}, yearly=yearly, salary=salary, essentials=ess, payday=payday,
                budget=budget, name='Ana', lang=lang, theme=tema, cur='$' if dolar else '₡')
-    e['tips'] = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
+    e['tips'] = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
     e['toured'] = True
     # el PRO
     on = rng.random() < 0.85

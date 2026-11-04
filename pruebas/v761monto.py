@@ -26,7 +26,7 @@ else:
     open(_p,'wb').write(subprocess.check_output(['git','-C',AQUI,'show',VIEJO_REF+':app/index.html']))
     OLD='file://'+_p
 BASE={'cur':'₡','onboarded':True,'name':'','nameAsked':True,'salary':900000,'hours':173,'essentials':400000,'payday':30,'method':'snowball','planDone':True,
- 'fund':{'balance':0,'monthly':0},'yearly':[],'aguinaldo':0,'payments':[],'toured':True,'tips':{'today':True,'debts':True,'money':True,'pro':True,'progress':True,'progress2':True}}
+ 'fund':{'balance':0,'monthly':0},'yearly':[],'aguinaldo':0,'payments':[],'toured':True,'tips':{'today':True,'debts':True,'money':True,'progress':True}}
 JS_PASO5="closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<5;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}"
 def deuda(bal,mn): return [{'id':'g1','onb':False,'name':'Popular','type':'loan','balance':bal,'apr':22,'min':mn,'due':20,'ins':0}]
 # nombre: (saldo, mínimo, presupuesto al mes, grupo). Lo de más = presupuesto − mínimo. Saldo ≈ 25 veces el presupuesto para que el plan termine.

@@ -23,7 +23,7 @@ async def main():
       await pg.clock.install(time='2026-09-30T10:00:00-06:00')
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(400)
-      await pg.evaluate("loadDemo('base');S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,pro:1,progress:1,progress2:1};save();render()"); await pg.wait_for_timeout(300)
+      await pg.evaluate("loadDemo('base');S.toured=true;S.tips={today:1,debts:1,savings:1,money:1,progress:1};save();render()"); await pg.wait_for_timeout(300)
       for _ in range(20):  # que pasen los avisos propios del ejemplo
         await pg.clock.run_for(1000); await pg.wait_for_timeout(40)
         if await pg.evaluate("!$('toast').classList.contains('on')&&!achLater.length"): break

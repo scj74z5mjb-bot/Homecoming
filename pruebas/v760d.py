@@ -59,7 +59,7 @@ def deuda(id, name, type, balance, min, due, apr=None, **k):
 def estado(debts, payments=(), **k):
     e = {'lang': 'es', 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173, 'essentials': 400000,
          'payday': 30, 'budget': 100000, 'method': 'snowball', 'planDone': True, 'debts': list(debts), 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [],
-         'aguinaldo': 0, 'payments': list(payments), 'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}}
+         'aguinaldo': 0, 'payments': list(payments), 'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}}
     e.update(k); return e
 
 
@@ -113,7 +113,7 @@ async def abrir(b, est, lang='es', W=390, H=844, tema='light'):
     except Exception: pass
     await pg.wait_for_timeout(900)
     p = P(pg, errs, ctx)
-    await p.ev("()=>{try{S.tips={today:true,debts:true,money:true,pro:true,progress:true,progress2:true};S.toured=true;save(true);}catch(e){}}")
+    await p.ev("()=>{try{S.tips={today:true,debts:true,money:true,progress:true};S.toured=true;save(true);}catch(e){}}")
     sk = pg.locator('#tourSkip')
     if await sk.count() and await sk.first.is_visible():
         await sk.first.click(); await p.esp(400)
@@ -498,7 +498,7 @@ async def x8_01(b, errs_out):
     for archivo in ('margenestest.py', 'botonestest.py'):
         js = _vista_wiz(archivo)
         p = await abrir(b, estado([deuda('t1', 'Tarjeta', 'card', 1000, 100, 1)]))
-        await p.ev("()=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save(true);render()}"); await p.esp(300)
+        await p.ev("()=>{S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save(true);render()}"); await p.esp(300)
         pasos = []
         for n in range(6):
             await p.ev("(js)=>{(0,eval)(js)}", js % n); await p.esp(300)

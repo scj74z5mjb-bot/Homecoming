@@ -86,7 +86,7 @@ IPAD_INIT = ("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'Mac
 MAC_INIT = ("Object.defineProperty(Navigator.prototype,'platform',{get:()=>'MacIntel',configurable:true});"
             "Object.defineProperty(Navigator.prototype,'maxTouchPoints',{get:()=>0,configurable:true});")
 # Lo que la app no puede saber de antemano: el ejemplo de siempre, ya con el plan hecho y sin recorrido ni consejos.
-DATOS = "S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};S.lang=%s;save();render()"
+DATOS = "S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.lang=%s;save();render()"
 
 
 def q(s):

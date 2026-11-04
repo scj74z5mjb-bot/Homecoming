@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v766 import (solo_este, estado, deuda, poner, tx, esperar, abrir_ajustes, abrir_ingreso_desde_tu_mes, campos_hoja, tocar_texto, estado_app,  # noqa: E402
                    cerrar_hoja)
 
-TIPS = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
+TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
 PARES = [('1.234.567', '15,5', 1234567, 16), ('₡700,000', '31', 700000, 31), ('0', '15,5', 650000, 16)]
 
 

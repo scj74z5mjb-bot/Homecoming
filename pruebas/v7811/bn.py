@@ -48,7 +48,7 @@ SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
 URL = ''
 SODA = 'SODA LA ESQUINA'
 N = "s=>String(s==null?'':s).replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim()"
-LISTO = """()=>{S.cur='₡';S.onboarded=true;S.toured=true;S.tips={debts:1,money:1,pro:1,progress:1,progress2:1};S.nameAsked=true;S.pro=Object.assign({},S.pro||{},{on:true});save();tab='savings';render();}"""
+LISTO = """()=>{S.cur='₡';S.onboarded=true;S.toured=true;S.tips={debts:1,money:1,progress:1};S.nameAsked=true;S.pro=Object.assign({},S.pro||{},{on:true});save();tab='savings';render();}"""
 LEER = """()=>{const N=%s;const sh=document.getElementById('sheet');const b=document.getElementById('sheetBody');
   const h=b&&b.querySelector('h3');
   return {abierta:!!sh&&sh.classList.contains('open'),titulo:h?h.textContent.replace(/\\s+/g,' ').trim():'',texto:b?N(b.innerText):'',

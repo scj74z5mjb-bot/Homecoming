@@ -58,7 +58,7 @@ def servir():
 
 
 MONTAR = """(c)=>{loadDemo('base');S.lang='es';S.theme=c.theme;S.onboarded=true;S.toured=true;S.nameAsked=true;S.planDone=true;
-  S.tips={today:true,debts:true,money:true,pro:true,savings:true,progress:true,progress2:true};save(true);try{applyTheme()}catch(e){}
+  S.tips={today:true,debts:true,money:true,savings:true,progress:true};save(true);try{applyTheme()}catch(e){}
   try{if(sheetOpen())closeSheet(true)}catch(e){}tab='progress';render();window.scrollTo(0,0);return true}"""
 
 ESTADO = """()=>{const sh=document.getElementById('sheet'),st=document.getElementById('stkCard'),h=sh&&sh.querySelector('h3');

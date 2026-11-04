@@ -168,7 +168,7 @@ async def onboard(pg, e, M, sal):
     if await pg.evaluate("!!document.getElementById('onbIn')"):   # aviso de salario bajo: segundo toque
         await pg.evaluate("H.click('onb-next')")
     await pg.evaluate("H.click('onb-finish')"); await wait(pg, 50)
-    await pg.evaluate("try{if(tourI>=0)endTour();}catch(x){};S.toured=true;S.tips={debts:true,money:true,pro:true,progress:true,progress2:true,today:true};save(true);")
+    await pg.evaluate("try{if(tourI>=0)endTour();}catch(x){};S.toured=true;S.tips={debts:true,money:true,progress:true,today:true};save(true);")
     if M.cur != '₡':
         await pg.evaluate("c=>{H.click('currency',{c});closeSheet(true);render(true);}", M.cur)
     S = await state(pg)

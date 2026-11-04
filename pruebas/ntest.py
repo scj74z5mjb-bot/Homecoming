@@ -316,7 +316,7 @@ async def n06(nueva):
     sk = pg.locator('#tourSkip')
     if await sk.count() and await sk.first.is_visible():
         await sk.first.click(); await esperar(pg, 400)
-    await pg.evaluate("S.tips={debts:true,money:true,pro:true,progress:true,progress2:true};save(true)")
+    await pg.evaluate("S.tips={debts:true,money:true,progress:true};save(true)")
     # Ajustes: nombre
     await pg.click('header [data-action=settings]'); await esperar(pg, 450)
     await pg.click('#view .door[data-k=name]'); await esperar(pg, 450)   # 16a (6l Q): «Cómo te llamo» abre su hoja chica
@@ -407,7 +407,7 @@ async def n07(nueva):
     sk = pg.locator('#tourSkip')
     if await sk.count() and await sk.first.is_visible():
         await sk.first.click(); await esperar(pg, 400)
-    await pg.evaluate("S.tips={debts:true,money:true,pro:true,progress:true,progress2:true};save(true)")
+    await pg.evaluate("S.tips={debts:true,money:true,progress:true};save(true)")
     await ir(pg, 'debts')
     await pg.click('#view [data-action=edit]'); await esperar(pg, 500)
     await pg.evaluate(OBS, 'dName')

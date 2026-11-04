@@ -65,7 +65,7 @@ async def main():
     assert await pg.evaluate("window.__r")==False,'la confirmación no devolvió «no»'
 
     # 5 · control: fuera de la bienvenida, la misma hoja («Tengo un código o una clave», desde Ajustes) se sigue cerrando con atrás como antes
-    await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,progress2:1,money:1,pro:1};save();tab='today';render()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save();tab='today';render()"); await pg.wait_for_timeout(300)
     # unión con el prototipo (spec 6l F5, Ajustes B): «Tengo un código o una clave» está en la hoja «Tu respaldo ›»
     await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.click('#view [data-action=sync-sheet]'); await pg.wait_for_timeout(300); await pg.click('#sheet [data-action=sync-join]'); await pg.wait_for_timeout(400)
     R['control_hoja']=await pg.evaluate(ST)

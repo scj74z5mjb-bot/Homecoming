@@ -141,7 +141,7 @@ async def caso(nueva):
     # ---- archivos: grupos que suman 0; grupos buenos que no suman lo básico
     async def restaurar(pro, ess=800000, nombre='archivo'):
         await aplicar_estado(pg, est_base(on=False), RELOJ)
-        d = await pg.evaluate("()=>{const d=sample();d.onboarded=true;d.toured=true;d.tips={today:1,debts:1,money:1,pro:1,progress:1,progress2:1,savings:1};return d}")
+        d = await pg.evaluate("()=>{const d=sample();d.onboarded=true;d.toured=true;d.tips={today:1,debts:1,money:1,progress:1,savings:1};return d}")
         d['essentials'] = ess; d['salary'] = 1150000; d['payday'] = 24; d['budget'] = 0; d['debts'] = []; d['payments'] = []
         d['fund'] = {'balance': 0, 'monthly': 100000, 'log': []}; d['yearly'] = []
         d['pro'] = pro

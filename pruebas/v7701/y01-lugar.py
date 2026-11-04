@@ -24,7 +24,7 @@ ATAJO = TX['es']['ct_debts3_t']
 async def caso(nueva):
     R = {}
     # a) primera vez
-    ctx, pg, errs = await nueva(est=base(tips={'today': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}), reducir=True)
+    ctx, pg, errs = await nueva(est=base(tips={'today': True, 'money': True, 'progress': True}), reducir=True)
     T1, T2, T2b = await tx_app(pg, 'ct_debts1_t'), await tx_app(pg, 'ct_debts2_t'), await tx_app(pg, 'ct_debts2one_t')
     await ir(pg, 'debts')
     R['ok_control_a_salen_solos'] = await tarjeta_quieta(pg)

@@ -63,7 +63,7 @@ TXT = "s=>{const e=document.querySelector(s);return e?e.innerText.replace(/\\s+/
 def estado(c):
     return {'lang': 'es', 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173, 'essentials': 400000, 'payday': 30,
             'budget': c['budget'], 'method': c['method'], 'planDone': True, 'debts': c['debts'], 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': c['payments'],
-            'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}}
+            'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}}
 
 def leer(b, c):
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block', timezone_id='America/Costa_Rica'); pg = ctx.new_page(); errs = []

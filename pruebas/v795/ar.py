@@ -102,7 +102,7 @@ async def dic_v794(b):
 # ---------------------------------------------------------------- abrir la app y la hoja de «Cómo»
 def est_(lang, tema):
     e = estado([deuda('a', 'Tarjeta', 'card', 300000, 15000, 20, apr=30)], lang=lang, theme=tema)
-    e['tips'] = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
+    e['tips'] = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
     return e
 
 

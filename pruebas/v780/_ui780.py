@@ -117,7 +117,7 @@ async def restaurar_archivo(pg, cambios, tocar_texto=None, espera=700):
     (ya sirve para okFile) con `cambios` encima; `tocar_texto(texto_json)` puede cambiar el JSON ya escrito (por ejemplo para meter un «__proto__»
     propio, que json.dumps de un dict no puede escribir). Devuelve {'aviso': el toast, 'confirmo': si la app pidió confirmar}."""
     import json, tempfile
-    d = await pg.evaluate("()=>{const d=sample();d.onboarded=true;d.toured=true;d.tips={today:1,debts:1,money:1,pro:1,progress:1,progress2:1,savings:1};return d}")
+    d = await pg.evaluate("()=>{const d=sample();d.onboarded=true;d.toured=true;d.tips={today:1,debts:1,money:1,progress:1,savings:1};return d}")
     d.update(cambios)
     texto = json.dumps(d, ensure_ascii=False)
     if tocar_texto:

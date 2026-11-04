@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v766 import (solo_este, estado, deuda, poner, a_pestana, tocar_cajita_txt, tx, money, por_dia, fecha, esperar, js, abierta)  # noqa: E402
 from _v764 import RELOJ  # noqa: E402
 
-TIPS = {'today': True, 'debts': True, 'money': True, 'pro': True, 'savings': True, 'progress': True, 'progress2': True}
+TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
 ANCHOS = [(320, 568), (360, 740), (390, 844), (440, 956)]
 
 

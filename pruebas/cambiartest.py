@@ -160,7 +160,7 @@ async def bienvenida(pg, deuda='1000000'):
     await pg.wait_for_timeout(150)
     await pg.click('#tourSkip')
     await pg.wait_for_timeout(300)
-    await pg.evaluate("S.tips={debts:true,money:true,pro:true,progress:true,progress2:true};save()")  # los consejos de cada pestaña no tapan el clic
+    await pg.evaluate("S.tips={debts:true,money:true,progress:true};save()")  # los consejos de cada pestaña no tapan el clic
 
 
 async def anotar(pg, d):
