@@ -11,6 +11,7 @@
 #  - acercar con dos dedos (Emulation.setPageScaleFactor 2 en Chromium; no comprobado en el iPhone) no cambia el alto ni el grupo de la escena.
 # Parte 2: las pruebas de Diseño (pruebas/v772/: medir, chk_carro, chk_cielo, chk_cola), corridas sobre app/index.html, y el arte de app/stk/barrio-*
 # igual byte por byte al de Diseño (pruebas/v772/arte-md5.txt, de docs/investigacion/2026-10-17/bienvenida-app/stk/ en 9e6e57a; sin barrio-carro-labio.png desde bb51916, PARA-APP §5e).
+# v7.99 · spec 6ay: más las 8 piezas del carro de noche (barrio-carro-*-noche.png), con el md5 de docs/investigacion/2026-11-04/carro-noche/piezas/ en b95eba4a.
 # SOLO=app corre solo la parte 1; SOLO=diseno solo la 2. No mide: Safari de iOS ni el iPhone (no comprobado ahí), si el arte se ve bien.
 import os, sys, json, subprocess, hashlib, re
 from playwright.sync_api import sync_playwright
@@ -20,7 +21,7 @@ APP = 'file://' + INDEX
 CHROME = os.environ.get('CHROME') or '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'
 SOLO = os.environ.get('SOLO', '')
 R = {}
-CLAVES = ['ob_eyebrow', 'ob_h1', 'ob_lead', 'ob_promise', 'ob_start', 'ob_demo', 'ob_privacy']
+CLAVES = ['ob_h1', 'ob_lead', 'ob_promise', 'ob_start', 'ob_demo', 'ob_privacy']   # v7.99 · spec 6ax: sale ob_eyebrow («Tu compañero financiero»)
 ESTADO = """(()=>{const s=document.querySelector('#view .onb-barrio'),hd=document.querySelector('header.brand-bar'),es=s&&s.querySelector('.bz-escena'),
  st=document.querySelector('#view [data-action=onb-next]'),r=st?st.getBoundingClientRect():null,imgs=es?[...es.querySelectorAll('img')]:[];
  return {onb:onb(),paso:onbStep,cls:document.body.classList.contains('onb-barrio'),calle:!!s,casa:!!document.querySelector('#view .onb-art'),
@@ -70,7 +71,7 @@ def parte_app():
                     if lang == 'en':
                         pg.evaluate("window.__esc=document.querySelector('#view .bz-escena')"); pg.click('#langPill'); pg.wait_for_timeout(400)
                     tx = pg.evaluate("(K)=>{const q=s=>{const e=document.querySelector('#view .bz-texto '+s);return e?e.textContent.trim():null};return {lang:S.lang,"
-                                     "got:[q('.eyebrow'),q('h1'),q('.lead'),q('.onb-promise'),q('[data-action=onb-next]'),q('[data-action=onb-demo]'),q('.onb-priv')],want:K.map(k=>t(k).trim())}}", CLAVES)
+                                     "got:[q('h1'),q('.lead'),q('.onb-promise'),q('[data-action=onb-next]'),q('[data-action=onb-demo]'),q('.onb-priv')],want:K.map(k=>t(k).trim())}}", CLAVES)
                     R[f'textos_{lang}_{k}'] = tx['lang'] == lang and tx['got'] == tx['want']
                 R[f'idioma_no_rearma_{k}'] = pg.evaluate("!!window.__esc&&document.querySelector('#view .bz-escena')===window.__esc&&onbStep===0")
                 pg.click('#langPill'); pg.wait_for_timeout(300)
