@@ -16,6 +16,9 @@ reemplaza: del más nuevo al más viejo, con el título «Otros», el total, y c
 Falla con la v7.70.4 (los grupos de la hoja del gasto son otros y no hay #bgOther). Mutantes: m47 (sin esc() en el título), m48 (el grupo no viene marcado), m49 (Quitar sin
 preguntar), b14 (tocar el marcado no lo deja en «Otros»).
 """
+import os as _o_pegar  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; esta prueba lo enciende con window.HC_PEGAR
+for _k in ('V764_INIT', 'V780_INIT', 'V790_INIT'):
+    _o_pegar.environ.setdefault(_k, _o_pegar.path.join(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__)), *(['..'] if _o_pegar.path.basename(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__))) != 'pruebas' else []), 'pegar_init.js'))
 import datetime
 from _v770 import solo_este, est_pro, gasto, poner, reloj_de, money
 

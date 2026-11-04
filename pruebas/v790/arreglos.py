@@ -8,6 +8,9 @@ que la prueba mide lo que dice; los otros `ok_*` son el arreglo y fallan con la 
 Regla 12: la escribió quien no construye la v7.90, desde el texto de 6ah, sin ver el código que arregla. Supuestos y lecturas en LEEME.md.
 Reloj fijo (28 oct 2026, 10:00 en Costa Rica), reducir movimiento, toques de verdad (CDP). No comprobado en iPhone.
 """
+import os as _o_pegar  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; esta prueba lo enciende con window.HC_PEGAR
+for _k in ('V764_INIT', 'V780_INIT', 'V790_INIT'):
+    _o_pegar.environ.setdefault(_k, _o_pegar.path.join(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__)), *(['..'] if _o_pegar.path.basename(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__))) != 'pruebas' else []), 'pegar_init.js'))
 import asyncio, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

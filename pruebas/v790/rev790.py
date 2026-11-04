@@ -1,6 +1,9 @@
 """Escrita por el revisor independiente de la v7.90 (2 nov 2026; /mnt/project-files/revision/v790-revisor-2026-11-02-pruebas/rev790.py), copiada a pruebas/v790 con la ruta relativa.
 Revisión independiente de la v7.90: casos que arreglos.py no mide. Corre sobre la v7.90 (../app del worktree) y la v7.89 congelada.
 Uso: CHROME=... python rev790.py <app v7.90> <app v7.89>"""
+import os as _o_pegar  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; esta prueba lo enciende con window.HC_PEGAR
+for _k in ('V764_INIT', 'V780_INIT', 'V790_INIT'):
+    _o_pegar.environ.setdefault(_k, _o_pegar.path.join(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__)), *(['..'] if _o_pegar.path.basename(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__))) != 'pruebas' else []), 'pegar_init.js'))
 import asyncio, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
