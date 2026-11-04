@@ -19,6 +19,10 @@ CLAVES = ['day_eb', 'day_sub', 'day_about', 'day_days', 'day_per', 'day_round', 
 PERMITIDAS = {'ob_h_q', 'ob_h_label', 'f_hours_w', 'ob_reveal_hint_h', 'tip11', 'ob_h_err', 'ob_h_lead',
               'pp_off_1', 'px_wk_eb', 'pp_ct_mn1_b'}   # v7.70, spec 6q: «Por semana» vuelve solo con el PRO prendido
 
+# v7.87 · spec 6ad.3: el consejo con tarjeta (pp_ct_mn1_b, spec 6z.3 con lo de «Otros»), tal cual
+PP = {'es': 'Es lo que te queda del mes para lo que no está en lo básico, menos lo que anotaste en «Otros» y lo que te pasaste. Tu ahorro de emergencia está en Progreso.',
+      'en': 'It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over. Your emergency savings are in Progress.'}
+
 
 async def caso(nueva):
     R = {}
@@ -50,7 +54,8 @@ async def caso(nueva):
             tour = plano(await pg.evaluate("()=>{const c=document.getElementById('tour');return c&&!c.hidden?c.innerText:''}"))
             R[f'ok_control_{L}_{k}_recorrido'] = tx(L, 'mn_left_eb') in tour
             R[f'info_{L}_{k}_recorrido'] = tour[:220]
-            R[f'ok_{L}_{k}_consejo'] = TX[L]['ct_mn1_b' if ess else 'ct_mn1n_b'] in tour
+            # v7.87 · spec 6ad.3: con lo básico y el salario hay tarjeta (bgState().card), y el consejo es pp_ct_mn1_b también sin el PRO; ct_mn1_b solo sale sin salario
+            R[f'ok_{L}_{k}_consejo'] = (PP[L] if ess else TX[L]['ct_mn1n_b']) in tour
             R[f'errores_{L}_{k}'] = errs; await ctx.close()
     return R
 
