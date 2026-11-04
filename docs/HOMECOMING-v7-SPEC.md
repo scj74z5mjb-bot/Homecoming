@@ -4992,3 +4992,51 @@ No hay frases nuevas.
 - **Peso:** 586 KB más de PNG, que se bajan solo con la bienvenida.
 - **Cómo se prueba (la escribe otro):** de noche, a 440, 390 y 320, con las animaciones congeladas durante la pasada (por ejemplo a los 6 y 7 s de abrir): el carro de noche se ve, con las piezas `-noche` y la luz con `screen`; el de día no se ve. De día, al revés. Con «reducir movimiento», ninguno. Las 8 piezas son iguales byte por byte a las del paquete de Diseño, y están en la lista del service worker. Falla con la v7.98.
 - **No comprobado en iPhone.**
+
+## 6az, v7.100 (4 nov) · El recorrido de Progreso y el del PRO (P103 y P045 paso 4)
+
+### 6az.1 · Decidido (con la hora)
+- Propuesta: `/mnt/project-files/app/tour-propuesta-v799/PROPUESTA.md` (revisada por Fable en dos rondas: `/mnt/project-files/revision/tour-propuesta-revisor-2026-11-04.md`). Wilmer, chat del project: «Ok aprobado todo esto» (4 nov 18:05:11Z) y, al preguntarle si incluía el tour, «Sip incluso» (19:15:11Z), con lo recomendado. «Prefiero ver el tour vivo que leerlo» (19:15:23Z): se sube a beta-prueba para que lo vea, y lo que cambie va en la versión siguiente.
+- Los textos del PRO son los aprobados el 29 oct (3A), en español y en inglés (página de Diseño https://claude.ai/artifact/AZDMhUpT1ApyaVVi49dktH y `PARA-APP.md`, punto 4).
+- **Pendiente (tarjeta en el hilo de App, 19:15Z):** volver a mostrar una vez los recorridos nuevos a quien ya vio los viejos. Se construye con lo recomendado («Sí, una vez», 6az.4). Si Wilmer elige «No», sale.
+- **Pendiente (tarjeta P102):** esconder «Pegar lo del banco» en la beta. Mientras no conteste, el paso 4 del PRO sale (el botón existe).
+
+### 6az.2 · Hoy, Deudas y Tu plata
+No cambian.
+
+### 6az.3 · Progreso: 4 pasos
+| Paso | Ilumina | Texto |
+|---|---|---|
+| 1 | La tarjeta del tarrito entera (`#jarHero`: dibujo, horas, «Faltan…» y la barra) | El de hoy: `ct_prog1_t` / `ct_prog1_b` |
+| 2 | «Tu lista» (`#tuLista`). Si no hay (sin deudas), el paso no sale | **Nuevo** `ct_prog_tl_t`: «Tu lista» / «Your list»; `ct_prog_tl_b`: «Tus deudas en el orden de tu plan, y cuándo terminás cada una.» / «Your debts in your plan's order, and when you finish each one.» |
+| 3 | La tarjeta «Ahorro de emergencia» entera, desde el rótulo hasta «Agregué» y «Usé» | **Nuevo** `ct_prog_fd_t`: «Tu ahorro de emergencia» / «Your emergency savings»; con lo básico anotado, `ct_prog_fd_b`: «Cuando metás o saqués plata del ahorro, anotalo aquí. Las marcas son 1, 2 y 3 meses de lo básico.» / «When you add or take money from your savings, record it here. The marks are 1, 2 and 3 months of your essentials.»; sin lo básico, `ct_prog_fdn_b`: «Cuando metás o saqués plata del ahorro, anotalo aquí.» / «When you add or take money from your savings, record it here.» |
+| 4 | Con pagos anotados, «Deshacer el último pago»; sin pagos, la fila «Tus logros» (`#stkCard`) | Los de hoy: `ct_prog2_t` / `ct_prog2_b`, o `ct_prog2b_t` / `ct_prog2b_b` |
+
+- **El paso que ilumina algo del final de la página no deja la tarjeta flotando.** Entre la tarjeta del paso y el marco hay 24 px o menos, y la tarjeta no tapa el marco. Vale para todos los pasos de las cuatro pestañas, a 320, 390 y 440, de día y de noche.
+
+### 6az.4 · El recorrido del PRO: 4 pasos (cambia 6u.4, pantalla 7: eran 3)
+- **Cuándo sale:** una vez, después de guardar los montos de los grupos la primera vez («Guardar» en «Cuánto va a cada grupo»), en Tu plata, al volver de la pantalla. Se puede ver otra vez con «Ver el recorrido otra vez»: allí sale después del de Tu plata si el PRO está activo con grupos.
+- **Pasos:**
+  | Paso | Ilumina | Texto (aprobado 3A) |
+  |---|---|---|
+  | 1 | La tarjeta de los grupos (`#bgCard`) | `pro_t1_t` «Tus grupos» / «Your groups»; `pro_t1_b` «Cada cajita con punto de color es un grupo. El número es lo que te queda hasta tu día de pago.» / «Each box with a colored dot is a group. The number is what you have left until payday.» |
+  | 2 | La cajita de Comida (o la primera cajita, si Comida no tiene monto), con el puntito que late, como «Ya pagué» en Hoy | `pro_t2_t` «Anotá un gasto» / «Log a purchase»; `pro_t2_b` «Tocá el grupo y escribí cuánto gastaste. Se resta solo.» / «Tap the group and type what you spent. It's subtracted for you.» |
+  | 3 | Lo que abre «Cuánto va a cada grupo» desde Tu plata | `pro_t3_t` «Cambiá los montos» / «Change the amounts»; `pro_t3_b` «Acá decidís cuánto va a cada grupo y de qué color.» / «Here you choose how much goes to each group and its color.» |
+  | 4 | «Pegar lo del banco». Si el botón no está, el paso no sale | `pro_t4_t` «Pegá lo del banco» / «Paste from your bank»; `pro_t4_b` «Cuando pagás con tarjeta, el banco te manda un mensaje o un correo. Copialo, tocá acá y pegalo en el cuadro. La app saca el monto y el comercio.» / «When you pay by card, your bank sends you a text or an email. Copy it, tap here and paste it in the box. The app picks out the amount and the store.» |
+- El motor del recorrido hoy solo hace latir «Ya pagué». Se generaliza: cada paso puede decir qué elemento late. Nada más cambia en el motor.
+
+### 6az.5 · Una vez más a quien ya los vio (con lo recomendado, ver 6az.1)
+- Quien ya había visto el recorrido de Progreso ve el nuevo una vez, la próxima vez que abra Progreso.
+- Quien ya tenía los montos de los grupos guardados ve el del PRO una vez, la próxima vez que abra Tu plata con el PRO activo.
+- Se guarda una marca en los datos del teléfono para que no salga dos veces. No toca el respaldo de otro teléfono más que como cualquier otra marca de recorrido.
+
+### 6az.6 · Textos
+Frases nuevas, ES y EN: `ct_prog_tl_t`, `ct_prog_tl_b`, `ct_prog_fd_t`, `ct_prog_fd_b`, `ct_prog_fdn_b` (aprobadas con la propuesta) y `pro_t1_t` a `pro_t4_b` (3A, 29 oct). `ct_prog1_*` y `ct_prog2*` se quedan.
+
+### 6az.7 · Cómo se prueba (la escribe otro, desde este texto)
+- Progreso, con datos de ejemplo y sin deudas, con y sin pagos, con y sin lo básico: el número de pasos, lo que ilumina cada uno y su texto, ES y EN.
+- El PRO: sale una vez al guardar los montos la primera vez; no sale la segunda; sus 4 pasos (3 si no está «Pegar lo del banco»); el paso 2 late.
+- 6az.5: con una marca vieja de recorrido visto, el nuevo sale una vez y después no.
+- Ningún paso de ninguna pestaña deja la tarjeta a más de 24 px del marco, ni lo tapa, a 320, 390 y 440, de día y de noche.
+- Cada prueba falla con la v7.99. Caché `homecoming-v7.100`.
+- **No comprobado en iPhone.**
