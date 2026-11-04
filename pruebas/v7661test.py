@@ -69,8 +69,14 @@ ANC = r"""()=>{const o=[];for(let e=document.querySelector('.brand-bar');e;e=e.p
  if(s.filter!=='none')m.filter=s.filter;const bd=s.backdropFilter||s.webkitBackdropFilter;if(bd&&bd!=='none')m.backdrop=bd;
  if(s.transform!=='none')m.transform=s.transform;if(s.willChange!=='auto')m.willChange=s.willChange;
  if(Object.keys(m).length)o.push([e.tagName+'.'+e.className,m]);}return o;}"""
-DER = r"""()=>{const o=new Set();for(let y=290;y<=360;y+=10)for(const e of document.elementsFromPoint(innerWidth-8,y)){const s=getComputedStyle(e);
- if(s.position!=='static'||/^(BUTTON|A|IMG|svg|INPUT)$/.test(e.tagName))o.add((e.id||e.className||e.tagName).toString().slice(0,30)+':'+s.position);}return [...o];}"""
+DER = r"""()=>{const o=new Set(),ig=new Set();for(let y=290;y<=360;y+=10)for(const e of document.elementsFromPoint(innerWidth-8,y)){const s=getComputedStyle(e);
+ const nom=(e.id||e.className||e.tagName).toString().slice(0,30)+':'+s.position;
+ if(s.position!=='static'||/^(BUTTON|A|IMG|svg|INPUT)$/.test(e.tagName)){
+  /* spec 6av = 6p: la bienvenida viva dibuja la calle con capas de imagen puestas (position) dentro de .bz-escena[aria-hidden=true]; es arte, no un control.
+     Solo se ignora lo que no es botón, enlace ni campo y está dentro de esa escena (o es ella); un control o una capa puesta fuera de la escena sigue contando. */
+  const arte=!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&!e.closest('button,a,input,select,textarea,[tabindex],[role=button]')&&(e.matches('.bz-escena')||(e.closest('.bz-escena[aria-hidden=true]')&&true));
+  if(arte)ig.add(nom);else o.add(nom);}}
+ return {v:[...o],ignora:[...ig]};}"""
 HUECO = r"""()=>{if(tourI<0)return null;const el=tourEl(),h=document.getElementById('tourHole');if(!el||!h)return null;const a=el.getBoundingClientRect(),b=h.getBoundingClientRect();
  return {objetivo:[+a.top.toFixed(1),+a.bottom.toFixed(1)],hueco:[+b.top.toFixed(1),+b.bottom.toFixed(1)],dCentro:+(((b.top+b.bottom)-(a.top+a.bottom))/2).toFixed(1)};}"""
 HOJAS = ["shMonth()","shTotal()","shSettings()","shSync()","shMore()","shDebt('d1')","shDebt('')","shPay('d1')","shExtra()","shEss()","shBudget()","shFund('add')",
@@ -322,7 +328,7 @@ async def main():
             await tema_(pg, tema)
             m = await pg.evaluate(MED); chk(f'A-{tema}-bienvenida', m['arribaDeControles'] - INSET >= AIRE, {'aire': m['arribaDeControles'] - INSET, **m})
             anc = await pg.evaluate(ANC); chk(f'C-{tema}-antepasados-bienvenida', not anc, {'v': anc})
-            d = await pg.evaluate(DER); chk(f'D-{tema}-borde-derecho-bienvenida', not d, {'v': d})
+            d = await pg.evaluate(DER); chk(f'D-{tema}-borde-derecho-bienvenida', not d['v'], {'v': d['v'], 'ignora_arte_de_la_escena': d['ignora']})
             await pg.evaluate(LIMPIO); await tema_(pg, tema); await pg.wait_for_timeout(300)
             anc = await pg.evaluate(ANC); chk(f'C-{tema}-antepasados-hoy', not anc, {'v': anc})
             m = await pg.evaluate(MED); chk(f'A-{tema}-hoy', m['arribaDeControles'] - INSET >= AIRE, {'aire': m['arribaDeControles'] - INSET, **m})
