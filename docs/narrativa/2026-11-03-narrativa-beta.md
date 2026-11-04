@@ -377,3 +377,12 @@ Pedidos de Wil (20:31–20:33Z) y lo hecho:
 - **Créditos de Weave de esta vuelta:** 30 (tres imágenes) + 246 (tres animaciones) + 118 (Topaz) = 394.
 - **Respuestas de Wil (21:42Z).** Sí al arreglo de la canoa de la casita de la app: pasó al hilo de Diseño. «Descargá» se queda: estos reels son para cuando la app esté en la tienda, no para la beta web.
 - **Aprobados (Wil, 22:15Z):** «si ya quedaron». Los reels v6 de E y E2 son los finales, para cuando la app esté en la tienda.
+
+## 18. Prueba de plugins y pie del gancho (4 nov 04:31–06:05Z)
+
+- **Plugins.** Wil pidió probarlos («probemos a ver que», 05:06Z). `content-research-and-sourcing` (Social Media Skills) sirve: obliga a buscar la fuente original. `positioning-messaging` (Product Marketing) sirve solo como lista de control: está hecho para ventas entre empresas. Informe completo: `/mnt/project-files/narrativa/prueba-plugins-2026-11-04.md`.
+- **Hallazgo.** El pie del gancho decía «Promedio entre quienes pagan deudas.». Ninguna nota de prensa sobre la Encuesta Nacional de Endeudamiento 2025 de la OCF dice sobre qué base sale el 34 %. El gancho («De cada 3 días que trabajás, 1 se va en deudas.») sí está respaldado.
+- **Fuente original.** El sitio de la OCF es `www.ocf.fi.cr` (no `ocf.go.cr`). La encuesta de 2025 no está publicada ahí. La OCF es «una instancia privada de autorregulación» con convenio con las entidades financieras. La nota de la UCR (13 feb 2026) tampoco da la base del 34 %.
+- **El «52 % en 2020».** Lo repite CRHoy, pero choca con lo publicado en 2021 (52 % de los encuestados debía menos del 30 % de su ingreso). No usarlo.
+- **Pie nuevo (Wil, 05:56Z: «pegalo»).** «En promedio, el 34% del ingreso va a deudas.» / «Encuesta de Endeudamiento, OCF 2025.» El porcentaje va pegado, igual que en la app desde la v7.65.
+- **Reels v7.** Solo cambia el pie: difieren los cuadros de 2,1 a 3,9 s; el resto, la música y los niveles son los de v6. Sin créditos. Archivos: `/mnt/project-files/narrativa/reels/reel-E-v7.mp4` y `reel-E2-v7.mp4`.
