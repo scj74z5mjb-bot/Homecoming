@@ -155,7 +155,7 @@ def quincena87(est, hoy, mp, m):
     def pl(u, v):
         return -u if (u < 0 and v >= -u) else (-v if (v < 0 and u >= -v) else None)
     move = pl(q1p, q2p)
-    short = (-qhp) if (h == 1 and move is None and qh >= 0 and qhp < 0) else None
+    short = (-qhp) if (h == 1 and move is None and qh >= 0 and qhp < 0 and q2p >= 0) else None  # spec 6an.6: del 1 al 15 también q2' >= 0
     # lo que decía la regla A (2883cd89: desde el 16 q1 y q2 - G) y la B (2b880849), solo para medir la cobertura de la prueba
     move_A = pl(q1, q2 - G) if h == 2 else move
     move_viejo = pl(q1p, q2) if (G > 0 and h == 1) else pl(q1, q2)
