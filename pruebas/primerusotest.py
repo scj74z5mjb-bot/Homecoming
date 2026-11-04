@@ -78,7 +78,7 @@ async def main():
       R['nombre_saltar_primera_pregunta']=await pg.evaluate("!!document.getElementById('onbIn')&&onbStep===2&&document.querySelector('.onb .eyebrow').textContent==='Paso 1 de 4'&&onbData.name===''")
       for _ in range(2):
         if await pg.locator('#view [data-action=onb-back]').count(): await pg.click('#view [data-action=onb-back]'); await pg.wait_for_timeout(300)
-      R['nombre_atras_bienvenida']=await pg.evaluate("onbStep===0&&!!document.querySelector('.onb-art')")
+      R['nombre_atras_bienvenida']=await pg.evaluate("onbStep===0&&!!document.querySelector('#view .onb-barrio')")  # v7.98 (spec 6av = 6p): la bienvenida es la calle, sin .onb-art
       R['nombre_errores']=errs; await ctx.close()
 
     # 3) pregunta 3: salario, pensión, alquileres o negocio; sin «salario neto»; quincena y mes flojo debajo del campo; avisos cortos

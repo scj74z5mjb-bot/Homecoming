@@ -12,6 +12,12 @@ AVISOS = """()=>{const out=[];document.querySelectorAll('[role=alert],.onb-err')
   [...rg.getClientRects()].forEach(q=>{if(q.width>0&&q.height>0)out.push([Math.round(q.top),Math.round(q.bottom),Math.round(q.left),Math.round(q.right)])});});return {texto:[...document.querySelectorAll('[role=alert],.onb-err')].map(e=>e.textContent.trim()).filter(Boolean),renglones:out}}"""
 
 
+# Con la bienvenida viva (spec 6av = 6p) la página no se corre: el scroll es por dentro de .bz-calle (clase bz-apretado, cuando el texto no cabe).
+# «Sigue más abajo» = lo que hace scroll (la calle, o la página si algún día vuelve a correrse) tiene más contenido que su alto.
+SIGUE = """()=>{const c=document.querySelector('.bz-calle'),d=document.documentElement;
+  return c?c.scrollHeight>c.clientHeight+4:d.scrollHeight>innerHeight+4;}"""
+
+
 def tapa(p, renglones):
     if not p: return False
     return any(p[0] < q[1] and q[0] < p[1] and p[2] < q[3] and q[2] < p[3] for q in renglones)
@@ -25,7 +31,7 @@ async def caso(nueva):
             await pg.click('#langPill'); await esperar(pg, 400)
         # v7.66.2 · spec 6r.2: en la primera pantalla, aunque siga más abajo, la píldora no sale
         R[f'{lang}_primera_pantalla_pildora'] = await esperar_pildora(pg, 3000)
-        R[f'ok_control_{lang}_primera_pantalla_sigue'] = await pg.evaluate("()=>document.documentElement.scrollHeight>innerHeight+4")
+        R[f'ok_control_{lang}_primera_pantalla_sigue'] = await pg.evaluate(SIGUE)
         R[f'ok_{lang}_no_sale_en_la_primera_pantalla'] = R[f'{lang}_primera_pantalla_pildora'] is None
         await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
         if await pg.locator('#onbName').count():

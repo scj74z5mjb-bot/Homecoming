@@ -93,7 +93,7 @@ async def caso(nueva):
     sw = await pg.request.get(BASE + '/sw.js')
     swt = await sw.text()
     R['ok_control_sw_se_baja'] = sw.ok and 'homecoming-v7.' in swt
-    R['ok_cache_de_esta_version'] = "'homecoming-v7.97'" in swt   # v7.97 (spec 6an.5); v7.96 (spec 6as); v7.95 (spec 6an); v7.94 (spec 6al); v7.92 (spec 6aj); v7.91 (spec 6ai); v7.90 (spec 6ah); v7.89 (spec 6ac; antes v7.85 a v7.88); v7.70.4 (spec 6t.8; antes v7.70.3, v7.70 y v7.66): la batería de la v7.64 sigue corriendo con la versión nueva (con las comillas, como en la v7.65.1)
+    R['ok_cache_de_esta_version'] = "'homecoming-v7.98'" in swt   # v7.98 (el caché sube con cada versión); v7.97 (spec 6an.5); v7.96 (spec 6as); v7.95 (spec 6an); v7.94 (spec 6al); v7.92 (spec 6aj); v7.91 (spec 6ai); v7.90 (spec 6ah); v7.89 (spec 6ac; antes v7.85 a v7.88); v7.70.4 (spec 6t.8; antes v7.70.3, v7.70 y v7.66): la batería de la v7.64 sigue corriendo con la versión nueva (con las comillas, como en la v7.65.1)
     raiz = await pg.evaluate(js(RAIZ_JS))
     base = json.load(open(os.path.join(AQUI, 'raiz_v763.json'), encoding='utf-8'))['tokens']
     R['ok_control_raiz'] = len(raiz) > 20
@@ -113,6 +113,10 @@ async def caso(nueva):
     # v7.81.1 (spec 6x.1, K007; Wilmer «A · Rojo más claro en palabras», 29 oct 20:54:14Z): --red-text #F47C7C de noche (de día var(--red))
     NUEVOS_APROBADOS[' :root --red-text'] = '#F47C7C'
     color = {p: v for p, v in nuevos.items() if (v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')) and NUEVOS_APROBADOS.get(p) != v}
+    # v7.98 (spec 6av = 6p, 1 A; Wilmer 20 oct 21:39:29Z): --calle, el color de la calle del arte, va solo en la bienvenida (regla body.onb-barrio; la de día empieza
+    # con :root.light). Solo con sus dos valores (#C7DFF7 de día, #323D5B de noche); se informa y no cuenta. Otro valor u otro lugar sigue fallando.
+    R['info_raiz_calle_v798'] = {p: v for p, v in color.items() if 'body.onb-barrio' in p and p.endswith(' --calle') and v in ('#C7DFF7', '#323D5B')}
+    color = {p: v for p, v in color.items() if p not in R['info_raiz_calle_v798']}
     R['info_raiz_cambiados'] = cambiados
     R['info_raiz_nuevos'] = nuevos
     R['ok_raiz_igual_a_la_v763'] = not cambiados

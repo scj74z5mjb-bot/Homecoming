@@ -12,7 +12,7 @@ async def main():
             pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
             await pg.goto(URL); await pg.wait_for_timeout(500); return ctx,pg,errs
         ctx,pg,errs=await newpage()
-        R['welcome_shown']=await pg.evaluate("document.body.classList.contains('onb-mode')&&!!document.querySelector('.onb-art img')&&getComputedStyle(document.querySelector('.tabs')).display==='none'")
+        R['welcome_shown']=await pg.evaluate("document.body.classList.contains('onb-mode')&&!!document.querySelector('#view .onb-barrio .bz-escena img')&&getComputedStyle(document.querySelector('.tabs')).display==='none'")
         await pg.screenshot(path='o-es-light-0.png')
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
         R['name_screen']=await pg.evaluate("!!document.getElementById('onbName')&&!!document.querySelector('[data-action=onb-skip]')")   # spec 6l N (Wilmer, 3 oct): vuelve la pantalla del nombre, con «Saltar»
