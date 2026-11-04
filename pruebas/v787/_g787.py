@@ -371,7 +371,8 @@ def comparar87(dif, m, Q, rd, r2, hoy_rd, D, lang, e=''):
             dif.verifica('quincena', hay(T('pp_rest'), q['t1']) and hay(T('pp_rest'), q['t2']), f"{e}las cajas de la hoja no dicen «{T('pp_rest')}»")
             ah = q.get('ahora') or {}
             # v7.95 · spec 6an.4.1 (Wilmer, 3 nov 14:29:15Z, «A · Arrastra lo que faltó»): del 16 en adelante la cajita es la caja de la segunda más mín(0, la de la primera)
-            vh = v1 if Q['h'] == 1 else (None if v1 is None or v2 is None else v2 + min(0, v1))
+            # v7.97 · spec 6an.5: del 1 al 15 también arrastra lo que falta de la segunda: la caja de la primera más mín(0, la de la segunda)
+            vh = (None if v1 is None or v2 is None else v1 + min(0, v2)) if Q['h'] == 1 else (None if v1 is None or v2 is None else v2 + min(0, v1))
             dif.verifica('quincena', ah.get('eb') == T('pf_qn1' if Q['h'] == 1 else 'pf_qn2'), lambda: f"{e}la cajita de hoy dice {ah.get('eb')!r} (h {Q['h']})")
             dif.verifica('quincena', a_num(ah.get('num')) == vh and ah.get('sub') == T('pf_q_falta' if (vh is not None and vh < 0) else 'pf_q_queda'),
                          lambda: f"{e}la cajita de hoy dice {ah.get('num')} / {ah.get('sub')!r} y la regla de 6an.4 con las cajas de la hoja {vh}")
