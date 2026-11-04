@@ -20,9 +20,9 @@ blk = s[w:k]
 n = blk
 for nom in ['cuerpo', 'rueda-tras', 'rueda-del', 'salpica-1', 'salpica-2', 'salpica-3', 'salpica-4']:
     n = n.replace(f'stk/barrio-carro-{nom}.png', f'stk/barrio-carro-{nom}-noche.png')
-L = info['luz']; alto_caja = 683 * 1140 / 2509
+c = info['luz']['css_en_caja_bz_carro']
 luz = (f'<div class="bz-carro-c"><img class="bz-carro-luz" src="stk/barrio-carro-luz-noche.png" alt="" '
-       f'style="left:{L["left_pct_cuerpo"]}%;top:{round(L["y_px_en_cuerpo"]/alto_caja*100,3)}%;width:{L["width_pct_cuerpo"]}%"></div>')
+       f'style="left:{c["left"]};top:{c["top"]};width:{c["width"]}"></div>')
 car = n.find('<div class="bz-carro"'); car = n.find('>', car) + 1
 n = n[:car] + luz + n[car:]
 # al final de la capa de noche

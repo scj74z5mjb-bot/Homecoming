@@ -1,24 +1,31 @@
 {
  "luz": {
-  "x_px_en_cuerpo": -19.0,
-  "y_px_en_cuerpo": 130.5,
-  "w_px": 1121,
-  "h_px": 147,
-  "left_pct_cuerpo": -2.782,
-  "top_pct_cuerpo": 49.809,
-  "width_pct_cuerpo": 164.129
+  "px_en_caja": [
+   -28.0,
+   114.0
+  ],
+  "tamano_px": [
+   1131,
+   196
+  ],
+  "css_en_caja_bz_carro": {
+   "left": "-4.1%",
+   "top": "36.774%",
+   "width": "165.593%"
+  },
+  "nota": "left y width en % del ancho de .bz-carro; top en % del alto de .bz-carro (aspect-ratio 2509/1140 = 683x310)"
  },
  "fondo_weave": [
-  47.0,
-  58.0,
-  88.0
+  31.0,
+  36.0,
+  56.0
  ],
  "alineacion": [
   [
    1.0,
    0.9925,
    0.0,
-   -5.0
+   -4.0
   ],
   [
    0.995,

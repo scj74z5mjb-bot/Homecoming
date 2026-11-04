@@ -22,9 +22,10 @@ def pieza(C, x, y, w, h, alfa_png, nombre, tam):
     im = np.dstack([np.asarray(reg), a])
     Image.fromarray(im, 'RGBA').save(os.path.join(out, nombre)); return im
 info = {}
-# carro: entrada X0=120, Y0=560, escala 2
+# carro: la caja del carro (683x310, con las ruedas donde las pone la app) va en X0=120, Y0=520, escala 2
+X0, Y0, HC = 120, 520, 310
 Cc = lienzo(wc, al[0])
-cuerpo = pieza(Cc, 120, 560, 1366, 524, f'{dia}/barrio-carro-cuerpo.png', 'barrio-carro-cuerpo-noche.png', (683, 262))
+cuerpo = pieza(Cc, X0, Y0, 1366, 524, f'{dia}/barrio-carro-cuerpo.png', 'barrio-carro-cuerpo-noche.png', (683, 262))
 # ruedas: tras en (400,375) 600px -> 120; del en (1400,375) 600px -> 118
 Cr = lienzo(wr, al[1])
 pieza(Cr, 400, 375, 600, 600, f'{dia}/barrio-carro-rueda-tras.png', 'barrio-carro-rueda-tras-noche.png', (120, 120))
@@ -36,10 +37,8 @@ for i in range(4):
 # luz: lo que Weave pintó fuera del carro (haz, brillo del foco y del stop), como capa con alfa
 bg = np.median(np.concatenate([Cc[:40].reshape(-1,3), Cc[-40:].reshape(-1,3)]), axis=0)
 sil = np.zeros((H, W), bool)
-car = Image.open(f'{dia}/barrio-carro-cuerpo.png').convert('RGBA'); pozo = Image.open(f'{dia}/barrio-carro-pozo.png').convert('RGBA')
-for p in [car, pozo]:
-    a = np.asarray(p.resize((1366, 524), Image.LANCZOS))[..., 3] > 128
-    sil[560:1084, 120:1486] |= a
+caja = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'carro_dia_caja.png')).convert('RGBA')
+sil[Y0:Y0+2*HC, X0:X0+1366] = np.asarray(caja.resize((1366, 2*HC), Image.LANCZOS))[..., 3] > 128
 from scipy import ndimage
 sil = ndimage.binary_dilation(sil, iterations=3)
 lum = lambda c: c @ np.array([0.299, 0.587, 0.114])
@@ -58,8 +57,9 @@ luz = np.dstack([rgb, al_*255])[y0:y1, x0:x1]
 # a la escala de las piezas (÷2), posición relativa a la caja del cuerpo (683x262 en 0,0)
 L = Image.fromarray(luz.astype(np.uint8), 'RGBA').resize(((x1-x0)//2, (y1-y0)//2), Image.LANCZOS)
 L.save(os.path.join(out, 'barrio-carro-luz-noche.png'))
-info['luz'] = {'x_px_en_cuerpo': (x0-120)/2, 'y_px_en_cuerpo': (y0-560)/2, 'w_px': L.size[0], 'h_px': L.size[1],
-               'left_pct_cuerpo': round((x0-120)/1366*100, 3), 'top_pct_cuerpo': round((y0-560)/524*100, 3), 'width_pct_cuerpo': round(L.size[0]/683*100, 3)}
+info['luz'] = {'px_en_caja': [(x0-X0)/2, (y0-Y0)/2], 'tamano_px': list(L.size),
+               'css_en_caja_bz_carro': {'left': f"{round((x0-X0)/1366*100, 3)}%", 'top': f"{round((y0-Y0)/(2*HC)*100, 3)}%", 'width': f"{round(L.size[0]/683*100, 3)}%"},
+               'nota': 'left y width en % del ancho de .bz-carro; top en % del alto de .bz-carro (aspect-ratio 2509/1140 = 683x310)'}
 info['fondo_weave'] = bg.round(1).tolist(); info['alineacion'] = al
 json.dump(info, open(os.path.join(out, 'colocacion.json'), 'w'), indent=1)
 print(json.dumps(info))
