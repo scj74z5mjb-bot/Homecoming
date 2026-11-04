@@ -4825,6 +4825,13 @@ Tarjeta del hilo de App «¿Del 1 al 15 la cajita también toma en cuenta la seg
 4. Es regla de cálculo: pasa por Revisión (xhigh) después de construir.
 5. Cómo se prueba (otro agente, desde este texto): el 10 con `q2'` < 0 la cajita da `q1' + q2'` con «te falta» o «te queda» según el signo; con `q2'` ≥ 0 da `q1'`; el 15 y el 16 en el borde; del 16 en adelante igual que 6an.4; la hoja sin cambio; ES y EN. Falla con la v7.96.
 
+### 6an.6 · v7.97 · Del 1 al 15, con la segunda corta, la hoja no dice «Esta quincena no alcanza…» (Wilmer, 4 nov 02:28:02Z)
+Tarjeta del hilo de App «¿Qué hacemos con la frase de la hoja cuando las dos quincenas quedan cortas?», opción «A · Quitar la frase en ese caso» (página https://claude.ai/artifact/MMmnZn9goQeHwvWBEywmps). Lo halló la Revisión de 6an.5 (`revision/v797-6an5-revision-2026-11-04.md`, hallazgo 1): el 10 de octubre, con ₡1,150,000 al mes (₡700,000 en la primera), lo básico ₡800,000, ahorro ₡100,000 y ₡400,000 en «Otros» el 8, la cajita decía «−₡150,000 te falta» y la frase de la hoja «Esta quincena no alcanza por ₡100,000.».
+1. Del 1 al 15, la frase N10 (`pf_q_short`, 6ad.2) sale solo si `q2'` ≥ 0. Si `q2'` < 0 no sale: arriba ya dice «No alcanza por», con el mismo número que la cajita. Es el único caso en que la frase chocaba con la cajita.
+2. No cambia: «Pasá…» (`move`), las dos cajas de la hoja, la cajita, el número de arriba, del 16 en adelante (la frase no sale nunca, 6ad.2). No hay texto nuevo.
+3. Cómo se prueba (otro agente, desde este texto): el 10 con `q1'` < 0 y `q2'` < 0 la hoja no tiene la frase; con `q1'` < 0 y `q2'` ≥ 0 sin «Pasá» la frase sigue y dice `−q1'`; con «Pasá» no cambia; del 16 nunca sale; ES y EN. Falla con la v7.97 de antes de este cambio (8807aa86).
+4. Pasa por Revisión (xhigh).
+
 ## 6ao, v7.95 (3 nov) · Arreglo: el nombre de la meta va en minúscula a media frase
 - Hallado en la v7.93 (beta-prueba, datos de ejemplo, Progreso; revisor de las maquetas de narrativa, 3 nov): «Faltan 117 h para Un mes de trabajo.». En inglés pasaba lo mismo: «117 h to go for A month of work.».
 - Ahora, en `jar_left` y `jar_left_one` (la frase debajo del tarrito), el nombre de la meta (`ms_*`) entra con la primera letra en minúscula: «Faltan 117 h para un mes de trabajo.», «117 h to go for a month of work.». El diccionario no cambia: los nombres siguen con mayúscula donde van solos (la cajita «Siguiente logro», los logros).
