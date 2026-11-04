@@ -396,3 +396,12 @@ Pedidos de Wil (20:31–20:33Z) y lo hecho:
 - **Duración:** 30,6 s cada uno (la canción no da para más). Regla de lectura: palabras ÷ 3 + 1 s quieto en pantalla. La cumplen todos los textos principales. Quedan cortos el pie del gancho, el texto chico de las pantallas del teléfono y «No necesitás cuenta.» (0,3–0,7 s).
 - **Revisión independiente:** dos pasadas; la segunda LISTO. Niveles: E −15,1 LUFS, pico −3,9 dBTP; E2 −15,2 LUFS, pico −1,5 dBTP.
 - **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v9.mp4` y `reel-E2-v9.mp4`. Lienzo actualizado. Sin créditos de Weave.
+
+## 20. Reels v10: las horas como pregunta abierta (4 nov 07:02–07:20Z)
+
+- **Pedido de Wil (07:02Z y 07:03Z).** «1,400 h» salía del ejemplo de ₡4,900,000, pero la v9 ya no muestra ese cálculo. Wil propuso dejar la pregunta abierta con horas de ejemplo (100, 200, 500, 1000).
+- **Opinión de Fable.** La idea vale a medias: cuatro números juntos parecen una lista de precios y suman información. Propuso un solo carrete que para en «¿?», o dejar 1,400 con la línea «Ejemplo: ₡4,9 millones de deuda».
+- **Wil eligió (07:04Z):** carrete que rueda 100 h → 200 h → 500 h → 1,000 h y para en «¿?». El rótulo «Tu deuda en horas de tu vida» y la duración no cambian. Lo único nuevo en pantalla es «¿?».
+- **Tiempos.** Cada valor queda unos 0,4 s y «¿?» queda quieto unos 2 s antes del teléfono. En E2 el carrete arranca después de que la tarjeta se asienta.
+- **Revisión independiente.** E: LISTO en la primera pasada. E2: el 100 h quedaba quieto 0,1 s; se corrió 0,25 s y se volvió a revisar. Fuera del momento 2, los cuadros son iguales a v9 (PSNR ≥ 47 dB). Mismo audio que v9.
+- **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v10.mp4` y `reel-E2-v10.mp4`. Sin créditos de Weave.
