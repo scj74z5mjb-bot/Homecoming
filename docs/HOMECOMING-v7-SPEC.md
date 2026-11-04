@@ -4980,3 +4980,14 @@ No hay frases nuevas.
 - **No hay frases nuevas.**
 - **Cómo se prueba (la escribe otro):** en el paso 0, a 320, 390 y 440, de día y de noche, en español y en inglés, no hay `.eyebrow` en `.bz-texto` ni el texto de la clave vieja en pantalla; el diccionario no tiene `ob_eyebrow`; «Empezar» se ve entero; falla con la v7.98. Al día: `v772test` (su lista de claves de la bienvenida).
 - **No comprobado en iPhone:** en Chromium la línea no salía cortada (foto a 440 y 320 del 4 nov); Wilmer la vio cortada en su iPhone.
+
+## 6ay, v7.99 (4 nov) · El carro pasa también de noche, con los focos (P101)
+- **Decidido:** Wilmer, 4 nov, 15:50:42Z: «alguien que nunca lo use en modo día, no va a ver el carro». Eligió «Carro de noche con focos» en la tarjeta de App (15:58:31Z). Cambia 6p («de noche… no pasa el carro»).
+- **Arte:** Diseño, con Weave (regla 8), rama `claude/investigacion-finerd` b95eba4a, `docs/investigacion/2026-11-04/carro-noche/`. Ocho piezas nuevas en `app/stk/`: `barrio-carro-{cuerpo,rueda-tras,rueda-del,salpica-1..4}-noche.png`, cada una del mismo tamaño y recorte que la de día, y `barrio-carro-luz-noche.png` (el haz de los focos, el charco de luz en la calle y el brillo del stop). El pozo de los guardabarros es el mismo de día. Las piezas van igual byte por byte a las de Diseño.
+- **Qué se ve:** de noche, el carro pasa igual que de día: una vez por minuto, en 6,9 s, de derecha a izquierda, cae en el hueco y salpica. La luz va delante del carro, hacia donde va. Con «reducir movimiento» no pasa, de día ni de noche.
+- **Cómo está hecho:** al final de la capa de noche (`.bz-capa.bz-noche`) va una copia del bloque del carro de día (`.bz-espejo` con `.bz-carro` y las salpicadas), con las piezas `-noche`. La luz es el primer hijo de `.bz-carro`, en su propio `.bz-carro-c` (`left:-4.1%;top:36.774%;width:165.593%`), así que salta con el carro en el hueco. Lleva `mix-blend-mode:screen`, para que la poza se siga viendo debajo (recomendación de Diseño).
+- **Decisiones abiertas de Wilmer (hilo de Diseño):** si el charco de luz salta con el carro en el hueco (hoy sí) y si va con `screen` (hoy sí). Si elige otra cosa, se cambia.
+- **El service worker** guarda también las 8 piezas nuevas, cada una por separado, como las demás de la calle (6av).
+- **Peso:** 586 KB más de PNG, que se bajan solo con la bienvenida.
+- **Cómo se prueba (la escribe otro):** de noche, a 440, 390 y 320, en el segundo 5,1 de la pasada (animaciones congeladas): el carro de noche se ve, con las piezas `-noche` y la luz con `screen`; el de día no se ve. De día, al revés. Con «reducir movimiento», ninguno. Las 8 piezas son iguales byte por byte a las del paquete de Diseño, y están en la lista del service worker. Falla con la v7.98.
+- **No comprobado en iPhone.**
