@@ -289,18 +289,18 @@ async function contraste(page) {
     await ctx.close();
   }
   {
-    const seed = { P009: { col: 'no-lo-quiero', desde: 'por-hacer', at: '2026-10-29T12:00:00.000Z', nota: 'ya no va' } };
+    const seed = { P007: { col: 'no-lo-quiero', desde: 'por-hacer', at: '2026-10-29T12:00:00.000Z', nota: 'ya no va' } };
     const { ctx, page, errores } = await abrir(browser, T, { seed });
-    ok('e) con la base sembrada, P009 sale en Ya no lo quiero', (await colDe(page, 'P009')) === 'no-lo-quiero');
-    const marca = await page.evaluate(() => { const m = document.querySelector('.card[data-id="P009"] .mov'); return m && m.textContent; });
-    ok('e) P009 lleva la marquita', marca === 'movida, falta anotarla', marca);
-    await abrirDetalle(page, 'P009');
+    ok('e) con la base sembrada, P007 sale en Ya no lo quiero', (await colDe(page, 'P007')) === 'no-lo-quiero');
+    const marca = await page.evaluate(() => { const m = document.querySelector('.card[data-id="P007"] .mov'); return m && m.textContent; });
+    ok('e) P007 lleva la marquita', marca === 'movida, falta anotarla', marca);
+    await abrirDetalle(page, 'P007');
     ok('A2) el detalle muestra la nota guardada', (await page.textContent('#hoja')).includes('ya no va'));
     await page.click('#hoja [data-mover="por-hacer"]');
     await page.waitForTimeout(150);
     const L = await ops(page);
-    ok('f) devolver P009 a Por hacer borra el documento', L.some(x => x.op === 'delete' && x.path === 'movidas/P009'), L);
-    ok('f) P009 vuelve a Por hacer y sin marquita', (await colDe(page, 'P009')) === 'por-hacer' && !(await page.$('.card[data-id="P009"] .mov')));
+    ok('f) devolver P007 a Por hacer borra el documento', L.some(x => x.op === 'delete' && x.path === 'movidas/P007'), L);
+    ok('f) P007 vuelve a Por hacer y sin marquita', (await colDe(page, 'P007')) === 'por-hacer' && !(await page.$('.card[data-id="P007"] .mov')));
     ok('a) 0 errores (sembrada)', errores.length === 0, errores);
     await ctx.close();
   }
