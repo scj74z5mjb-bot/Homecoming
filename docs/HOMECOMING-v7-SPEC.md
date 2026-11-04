@@ -4786,10 +4786,10 @@ Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena e
 1. **Antes (6ad, v7.87):** debajo de «Tu mes», el rótulo «Por quincena», dos cajitas («Primera» y «Segunda», cada una con «queda») y, debajo, la frase «Pasá {amount} de la otra quincena.» o «Esta quincena no alcanza por {amount}.».
 2. **Ahora:** una sola cajita, la de la quincena de hoy (del 1 al 15, o del 16 al fin de mes, por la fecha de hoy, `Q.h`), sin el rótulo «Por quincena» encima y sin la frase debajo.
    - Rótulo: «Esta quincena · del 1 al 15» o «Esta quincena · del 16 al fin de mes».
-   - Número: el de la cajita de hoy de 6ad (`q1'` o `q2'`, con `pfSigned`, como en la maqueta: «−₡100,000»). Del 16 en adelante cambia en 6an.4.
+   - Número: el de la cajita de hoy de 6ad (`q1'` o `q2'`, con `pfSigned`, como en la maqueta: «−₡100,000»). Del 16 en adelante cambia en 6an.4; del 1 al 15, en 6an.5.
    - Línea chica: «te falta» si el número es menor que 0; si no, «te queda».
    - Se toca y abre la hoja de la quincena de hoy (`shQuin`) sin cambios: las dos quincenas en sus cajas, con Entra, Sale, «Otros» o lo que te pasaste, Te queda, y la frase «Pasá…» o «Esta quincena no alcanza…». Así no se pierde nada.
-3. **No cambia ninguna cuenta.** Los números son los mismos de 6ad y 6ak.1; solo se muestra uno afuera. (Cambia en 6an.4: del 16 en adelante la cajita resta lo que faltó en la primera.)
+3. **No cambia ninguna cuenta.** Los números son los mismos de 6ad y 6ak.1; solo se muestra uno afuera. (Cambia en 6an.4: del 16 en adelante la cajita resta lo que faltó en la primera. Cambia en 6an.5: del 1 al 15 resta lo que va a faltar en la segunda.)
 4. Sale en los mismos casos que hoy (`proQuin()` distinto de `null`: quincena encendida, salario y lo básico).
 
 ### 6an.2 · Textos nuevos (ES de la maqueta que vio Wilmer; EN de quien construye)
@@ -4802,20 +4802,20 @@ Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena e
 - Dejan de usarse afuera (siguen en el diccionario si otra parte los usa): `pp_q_eb` sobre las cajitas, `pp_q1s`, `pp_q2s`, `pf_q_left` y la frase debajo (`pfQPh`).
 
 ### 6an.3 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
-- El 10 de un mes: una sola cajita, rótulo «Esta quincena · del 1 al 15», número igual a la caja «Del 1 al 15» de la hoja (su «Te queda»); el 20: «del 16 al fin de mes» y la caja de la segunda (cambia en 6an.4 si la primera quedó corta). Con número menor que 0, «te falta»; con 0 o más, «te queda». En EN también.
+- El 10 de un mes: una sola cajita, rótulo «Esta quincena · del 1 al 15», número igual a la caja «Del 1 al 15» de la hoja (su «Te queda»; cambia en 6an.5 si la segunda va a quedar corta); el 20: «del 16 al fin de mes» y la caja de la segunda (cambia en 6an.4 si la primera quedó corta). Con número menor que 0, «te falta»; con 0 o más, «te queda». En EN también.
 - Tocarla abre la hoja con las dos cajas y la frase, si la hay. Fuera de la hoja no hay frase «Pasá…» ni «Esta quincena no alcanza…».
 - Sin quincena encendida, no hay cajita. A 320 y 440, día y noche, sin desborde y sin errores de consola. Falla con la v7.94.
 - Las pruebas viejas que buscan `#pfQ1`, `#pfQ2` o `#pfQPh` en Tu plata se ponen al día en el mismo commit, citando 6an.
 
 ### 6an.4 · Cambios después de las revisiones (Wilmer, 3 nov 14:29:15Z y 14:29:17Z, dos tarjetas del hilo de App)
 1. **La segunda quincena arrastra lo que faltó en la primera** (tarjeta «¿Qué dice la cajita de la quincena si la primera quedó corta?», opción «A · Arrastra lo que faltó»). Lo halló el revisor 2 de la v7.95: con ₡600,000 en «Otros» el día 10, arriba decía «No alcanza por ₡30,000» y la cajita del 16 en adelante decía «₡280,000 te queda».
-   - Del 1 al 15 (`Q.h` = 1): el número es `q1'`, como en 6an.1.
+   - Del 1 al 15 (`Q.h` = 1): el número es `q1'`, como en 6an.1 (cambia en 6an.5: `q1' + mín(0, q2')`).
    - Del 16 al fin de mes (`Q.h` = 2): el número es `q2' + mín(0, q1')`. Solo se arrastra lo que faltó; lo que sobró en la primera no se suma. Ejemplo de la tarjeta: `q1'` = −₡310,000 y `q2'` = ₡280,000 dan −₡30,000, «te falta».
    - «te falta» si el número es menor que 0; si no, «te queda» (igual que 6an.1).
    - La hoja (`shQuin`) no cambia: cada caja sigue con su propio «Te queda» y la frase de 6ad. Por eso, del 16 en adelante y con la primera corta, la cajita y la caja «Del 16 al fin de mes» de la hoja dan números distintos; la diferencia es la caja de la primera, que se ve al lado.
    - Es regla de cálculo: pasa por Revisión (xhigh) después de construir.
 2. **Inglés** (tarjeta «¿Cambio «This half» por «This paycheck» en inglés?», «Sí»): `pf_qn1` = «This paycheck · 1st to 15th» y `pf_qn2` = «This paycheck · 16th to end of month», como el resto de la quincena en inglés («By paycheck», «This paycheck is short»). El español no cambia.
-3. **Cómo se prueba** (otro agente, desde este texto): el 20 con `q1'` < 0 la cajita da `q2' + q1'` con «te falta» o «te queda» según el signo; con `q1'` ≥ 0 da `q2'`; el 10 da `q1'` aunque la segunda esté corta; el 15 y el 16 en el borde; la hoja sigue con sus dos «Te queda» sin cambio; los dos textos EN. Falla con la v7.95 de antes de este cambio.
+3. **Cómo se prueba** (otro agente, desde este texto): el 20 con `q1'` < 0 la cajita da `q2' + q1'` con «te falta» o «te queda» según el signo; con `q1'` ≥ 0 da `q2'`; el 10 da `q1'` aunque la segunda esté corta (cambia en 6an.5); el 15 y el 16 en el borde; la hoja sigue con sus dos «Te queda» sin cambio; los dos textos EN. Falla con la v7.95 de antes de este cambio.
 
 ### 6an.5 · v7.97 · Del 1 al 15 la cajita también toma en cuenta la segunda quincena (Wilmer, 4 nov 00:46:23Z)
 Tarjeta del hilo de App «¿Del 1 al 15 la cajita también toma en cuenta la segunda quincena?», opción «A · Sí, igual que del 16». Lo halló la Revisión de 6an.4 (`revision/v795-6an4-revision-2026-11-03.md`, hallazgo 1): del 1 al 15, con la segunda quincena corta, arriba decía «No alcanza por ₡150,000» y la cajita «₡150,000 te queda».
