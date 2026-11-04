@@ -423,3 +423,13 @@ Pedidos de Wil (20:31–20:33Z) y lo hecho:
 - **Duración:** 36,7 s. La canción (30,8 s) va estirada pareja: 17 % más lenta que la original y con el mismo tono. Sin artefactos medibles; falta oírla.
 - **Revisión independiente:** primera pasada ARREGLAR (el título quedaba 2,4 s, el 206,000 se recortaba a 0,9 s y los anillos se salían de la pantalla). Se arreglaron los tres puntos y la segunda pasada dio LISTO. Fuera del inserto, los cuadros son idénticos a v11. Audio: E −15,2 LUFS y pico −3,9 dBTP; E2 −15,2 LUFS y pico −1,5 dBTP.
 - **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v12.mp4` y `reel-E2-v12.mp4`. Sin créditos de Weave.
+
+## 23. Reels v12.1: dos canciones nuevas (4 nov 22:44–23:10Z)
+
+- **Wil (22:44Z):** la música de la v12 «sí se siente en efecto más arrastrada»; se mantiene la v12 y se hace una v12.1 con otras dos canciones.
+- **Por qué canciones nuevas.** Las cuatro canciones que había duran 30,8 s; cualquiera quedaba estirada a 36,7 s. Wil aprobó 18 créditos de Weave (tarjeta, 22:44:55Z). Lyria 3 Pro hizo dos de unos 73 s; se usan los primeros 36,7 s con fundido. Quedan unos 546 créditos.
+- **E:** canción nueva a 100 BPM, piano, glockenspiel y guitarra. **E2:** canción nueva a 105 BPM, piano, guitarra punteada y palmas. Las dos van a tempo normal, sin estirar (la v12 medía 83 y 90 BPM).
+- **Imagen:** idéntica a la v12 (PSNR infinito en los 1.101 cuadros).
+- **Revisión independiente:** LISTO. Sin voces (medido por espectro), sin clics, true peak bajo −1 dBTP. Se aplicaron sus dos notas opcionales: quitar los 77 ms de silencio del inicio del mp3 y cerrar el fundido de E2 antes de un golpe final. Niveles: −14,9 LUFS; pico E −1,7 dBTP, E2 −1,9 dBTP.
+- **Ojo en E2:** la canción hace una pausa de 0,5 s a los 8,7 s (parte del arreglo) y entra fuerte a los 9,2 s. Cae durante el carrete de horas.
+- **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v12.1.mp4` y `reel-E2-v12.1.mp4`; canciones completas en la misma carpeta. La v12 se mantiene.
