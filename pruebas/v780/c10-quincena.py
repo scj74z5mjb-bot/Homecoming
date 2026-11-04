@@ -232,11 +232,14 @@ async def caso(nueva):
     rd = await leer(pg, D, 'es')
     R['ok_E3_solo_antes_del_16_300000_menos_100000_pasa_100000'] = (rd['quin'] is not None and (a_num(rd['quin']['q1']), a_num(rd['quin']['q2'])) == (300000, -100000)
                                                                    and rd['quin']['fraseTexto'] == tx(D, 'es', 'pp_move', amount='₡100,000'))
-    # (d) del 1 al 15 igual: n2 el 10 con Gustitos ₡1,000,000: G = 600,000, q1' = −100,000 y q2 = −100,000: ninguna cubre a la otra y hoy está en negativo → «Esta quincena no alcanza…»
+    # (d) del 1 al 15 igual: n2 el 10 con Gustitos ₡1,000,000: G = 600,000, q1' = −100,000 y q2 = −100,000: ninguna cubre a la otra y hoy está en negativo → desde 6an.6 sin frase (q2' < 0)
     await aplicar_estado(pg, qest(gastos=gs(('gustos', 1000000, '2026-11-02'))), dia(2026, 11, 10))
     rd = await leer(pg, D, 'es')
     # v7.97 · spec 6an.6: del 1 al 15 la frase N10 sale solo si q2' ≥ 0; aquí q2' < 0 y arriba la cajita ya dice «No alcanza por», así que la hoja no la repite
-    R['ok_10_no_alcanza_sigue'] = rd['quin'] is not None and 'no alcanza' not in (rd['quin']['fraseTexto'] or '')
+    # (ni «no alcanza» ni «Pasá…»: sin frase)
+    pasa_pre = tx(D, 'es', 'pp_move', amount='@@').split('@@')[0]
+    fr10 = (rd['quin']['fraseTexto'] or '') if rd['quin'] is not None else None
+    R['ok_10_las_dos_cortas_sin_frase'] = fr10 is not None and fr10 == '' and 'no alcanza' not in fr10 and pasa_pre not in fr10
 
     # ---------------- sin_cajitas
     for nombre, kw in (('apagada', dict(a=700000)), ('a_igual_inc', dict(a=1000000)), ('a_mayor_inc', dict(a=1500000)), ('a_cero', dict(a=0))):
