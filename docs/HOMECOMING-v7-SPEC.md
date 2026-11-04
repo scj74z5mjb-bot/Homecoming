@@ -4999,7 +4999,7 @@ No hay frases nuevas.
 - Propuesta: `/mnt/project-files/app/tour-propuesta-v799/PROPUESTA.md` (revisada por Fable en dos rondas: `/mnt/project-files/revision/tour-propuesta-revisor-2026-11-04.md`). Wilmer, chat del project: «Ok aprobado todo esto» (4 nov 18:05:11Z) y, al preguntarle si incluía el tour, «Sip incluso» (19:15:11Z), con lo recomendado. «Prefiero ver el tour vivo que leerlo» (19:15:23Z): se sube a beta-prueba para que lo vea, y lo que cambie va en la versión siguiente.
 - Los textos del PRO son los aprobados el 29 oct (3A), en español y en inglés (página de Diseño https://claude.ai/artifact/AZDMhUpT1ApyaVVi49dktH y `PARA-APP.md`, punto 4).
 - **Volver a mostrar los recorridos nuevos a quien ya vio los viejos:** Wilmer eligió «No» (4 nov 21:09:07Z, tarjeta en el hilo de App). Ver 6az.5.
-- **Pendiente (tarjeta P102):** esconder «Pegar lo del banco» en la beta. Mientras no conteste, el paso 4 del PRO sale (el botón existe).
+- **«Pegar lo del banco» en la beta (tarjeta P102):** Wilmer eligió «Esconderlo hasta después» (4 nov 21:19:02Z, hilo de App). Se esconde en Tu plata, con el PRO y sin él (6az.8). Con el botón escondido el recorrido del PRO tiene 3 pasos (el 4 no sale) y ningún recorrido habla de pegar.
 
 ### 6az.2 · Hoy, Deudas y Tu plata
 No cambian.
@@ -5033,6 +5033,11 @@ No cambian.
 ### 6az.5 · A quien ya los vio: no se vuelven a mostrar (Wilmer, «No», 4 nov 21:09:07Z)
 - No se vuelve a mostrar. Quien ya vio el recorrido de Progreso de antes no ve el nuevo solo; quien ya tenía los montos de los grupos guardados no ve el del PRO solo. Los dos se ven solo con «Ver el recorrido otra vez» o «¿Cómo funciona esta pantalla?».
 - **Cómo se construye (v7.100):** la marca de Progreso es la misma de antes (`S.tips.progress`): quien la tiene, ya lo vio. El del PRO sale solo una vez, al volver de «Guardar» la primera vez que se guardan los montos (antes no había grupos guardados); queda pendiente en este teléfono (`S.proTour`, que no viaja al otro teléfono) hasta que se ve o se salta. Y sale después del de Tu plata cuando ese se ve hasta el último paso con el PRO activo y grupos guardados: así lo trae «Ver el recorrido otra vez» (6az.4) y también «¿Cómo funciona esta pantalla?» en Tu plata. «Borrar todo» quita lo pendiente.
+
+### 6az.8 · «Pegar lo del banco» escondido en la beta (Wilmer, P102, 4 nov 21:19:02Z)
+- Como el respaldo (U1, `window.HC_RESPALDO`): el botón «Pegar lo del banco» de Tu plata y todo lo que abre la hoja de pegar salen solo con `window.HC_PEGAR===true`. En lo que se publica no está, con el PRO y sin él. El código se queda entero para que vuelva después de la beta.
+- Sin el botón, el paso 4 del recorrido del PRO no sale (6az.4: «si el botón no está, el paso no sale»): son 3 pasos. Las frases `pf_paste`, `pf_paste_hint`, `pf_noread`, `pro_t4_t` y `pro_t4_b` se quedan en el diccionario, sin usarse en la beta.
+- No cambia ningún texto: «Presupuesto PRO» (la hoja del PRO) no habla de pegar.
 
 ### 6az.6 · Textos
 Frases nuevas, ES y EN: `ct_prog_tl_t`, `ct_prog_tl_b`, `ct_prog_fd_t`, `ct_prog_fd_b`, `ct_prog_fdn_b` (aprobadas con la propuesta) y `pro_t1_t` a `pro_t4_b` (3A, 29 oct). `ct_prog1_*` y `ct_prog2*` se quedan.
