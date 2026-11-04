@@ -4817,6 +4817,14 @@ Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena e
 2. **Inglés** (tarjeta «¿Cambio «This half» por «This paycheck» en inglés?», «Sí»): `pf_qn1` = «This paycheck · 1st to 15th» y `pf_qn2` = «This paycheck · 16th to end of month», como el resto de la quincena en inglés («By paycheck», «This paycheck is short»). El español no cambia.
 3. **Cómo se prueba** (otro agente, desde este texto): el 20 con `q1'` < 0 la cajita da `q2' + q1'` con «te falta» o «te queda» según el signo; con `q1'` ≥ 0 da `q2'`; el 10 da `q1'` aunque la segunda esté corta; el 15 y el 16 en el borde; la hoja sigue con sus dos «Te queda» sin cambio; los dos textos EN. Falla con la v7.95 de antes de este cambio.
 
+### 6an.5 · v7.97 · Del 1 al 15 la cajita también toma en cuenta la segunda quincena (Wilmer, 4 nov 00:46:23Z)
+Tarjeta del hilo de App «¿Del 1 al 15 la cajita también toma en cuenta la segunda quincena?», opción «A · Sí, igual que del 16». Lo halló la Revisión de 6an.4 (`revision/v795-6an4-revision-2026-11-03.md`, hallazgo 1): del 1 al 15, con la segunda quincena corta, arriba decía «No alcanza por ₡150,000» y la cajita «₡150,000 te queda».
+1. Del 1 al 15 (`Q.h` = 1): el número es `q1' + mín(0, q2')`. Es lo mismo que el menor entre esta quincena y el mes: la cajita nunca dice más de lo que queda en el mes. Ejemplo de la tarjeta: `q1'` = ₡150,000 y `q2'` = −₡300,000 dan −₡150,000, «te falta». Con `q2'` ≥ 0 el número sigue siendo `q1'`, como antes.
+2. Del 16 al fin de mes no cambia (6an.4: `q2' + mín(0, q1')`). Lo que sobra en una quincena no se suma a la otra en ninguna de las dos mitades.
+3. «te falta» si el número es menor que 0; si no, «te queda». No hay texto nuevo. La hoja (`shQuin`) no cambia: cada caja sigue con su «Te queda». Del 1 al 15, con la segunda corta, la cajita y la caja «Del 1 al 15» de la hoja dan números distintos; la diferencia es la caja de la segunda, que se ve al lado.
+4. Es regla de cálculo: pasa por Revisión (xhigh) después de construir.
+5. Cómo se prueba (otro agente, desde este texto): el 10 con `q2'` < 0 la cajita da `q1' + q2'` con «te falta» o «te queda» según el signo; con `q2'` ≥ 0 da `q1'`; el 15 y el 16 en el borde; del 16 en adelante igual que 6an.4; la hoja sin cambio; ES y EN. Falla con la v7.96.
+
 ## 6ao, v7.95 (3 nov) · Arreglo: el nombre de la meta va en minúscula a media frase
 - Hallado en la v7.93 (beta-prueba, datos de ejemplo, Progreso; revisor de las maquetas de narrativa, 3 nov): «Faltan 117 h para Un mes de trabajo.». En inglés pasaba lo mismo: «117 h to go for A month of work.».
 - Ahora, en `jar_left` y `jar_left_one` (la frase debajo del tarrito), el nombre de la meta (`ms_*`) entra con la primera letra en minúscula: «Faltan 117 h para un mes de trabajo.», «117 h to go for a month of work.». El diccionario no cambia: los nombres siguen con mayúscula donde van solos (la cajita «Siguiente logro», los logros).
