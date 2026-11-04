@@ -26,7 +26,7 @@ ES_TOUR = 'Tocá para abrir tu álbum y ver cómo se gana cada sticker.'   # 6w.
 EN_TOUR = 'Tap to open your album and see how each sticker is earned.'
 
 # Que no salga ningún recorrido solo ni la bienvenida.
-SIN_TOUR = "S.onboarded=true;S.tourDone=true;S.toured=true;S.tips={today:true,debts:true,money:true,pro:true,progress:true,progress2:true};"
+SIN_TOUR = "S.onboarded=true;S.tourDone=true;S.toured=true;S.tips={today:true,debts:true,money:true,progress:true};"
 
 # Lee «Tu lista» y la cajita «Se va primero» tal como se ven. Cada mes se pasa a número (año*12+mes) con la lista de
 # meses cortos del idioma (t('months_abbr')), sin usar la cuenta de la app.

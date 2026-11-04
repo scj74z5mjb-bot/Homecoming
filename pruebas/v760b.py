@@ -88,7 +88,7 @@ def deuda(id, name, type, balance, min, due, apr=None, **k):
 def estado(debts, payments=(), **k):
     e = {'lang': 'es', 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173, 'essentials': 400000,
          'payday': 30, 'budget': 100000, 'method': 'snowball', 'planDone': True, 'debts': list(debts), 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [],
-         'aguinaldo': 0, 'payments': list(payments), 'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'pro': True, 'progress': True, 'progress2': True}}
+         'aguinaldo': 0, 'payments': list(payments), 'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}}
     e.update(k); return e
 
 
@@ -143,7 +143,7 @@ class Entorno:
         await pg.goto(APP); await lista(pg)
         P = Pagina(pg, errs, ctx); s.abiertas.append(P)
         if sin_tips and est.get('onboarded'):
-            await P.ev("()=>{try{S.tips={today:true,debts:true,money:true,pro:true,progress:true,progress2:true};S.toured=true;save(true);}catch(e){}}")
+            await P.ev("()=>{try{S.tips={today:true,debts:true,money:true,progress:true};S.toured=true;save(true);}catch(e){}}")
             sk = pg.locator('#tourSkip')
             if await sk.count() and await sk.first.is_visible():
                 await sk.first.click(); await P.esperar(400)

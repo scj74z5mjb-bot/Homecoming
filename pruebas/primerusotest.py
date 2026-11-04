@@ -243,7 +243,7 @@ async def main():
       await pg.wait_for_timeout(1100)   # spec 6l T5 (Wilmer, 6 oct: el viaje de 0,5 s): «Siguiente» apaga 120 ms, la página viaja 550 ms y el paso enciende en 200 ms; con 500 ms el toque caía en lo oscuro con la página todavía andando (11 de 16 veces no abría la confirmación)
       q=await pg.evaluate("(()=>{const e=tourEl(),r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [e.dataset.action,r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2]})()")
       await pg.mouse.click(q[1],q[2]); await pg.wait_for_timeout(500)
-      pide=await pg.evaluate("askOpen()&&tourI<0&&S.tips.progress2===true&&!S.tourStep")
+      pide=await pg.evaluate("askOpen()&&tourI<0&&S.tips.progress===true&&!S.tourStep")
       await pg.click('#confirmNo'); await pg.wait_for_timeout(900)
       R['consejos_ultimo_iluminado_listo']=[q[0],pide,await pg.evaluate("tourI<0&&!askOpen()")]==['undo-pay',True,True]
       # en un consejo que no es el último, lo iluminado que abre una hoja (Tu plata sin gastos básicos) sigue en el siguiente al cerrarla
@@ -271,7 +271,7 @@ async def main():
           await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()"); await pg.wait_for_timeout(1600); pant.append(('tus_horas',await pg.evaluate(SIN_CUE)))   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
           await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(700); await pg.click('#tourSkip'); await pg.wait_for_timeout(1400); pant.append(('hoy_nuevo',await pg.evaluate(SIN_CUE)))
           for demo in ('base','cards'):
-            await pg.evaluate(f"loadDemo('{demo}');S.onboarded=true;S.toured=true;S.tips={{debts:1,money:1,pro:1,progress:1,progress2:1}};save();tab='today';render()")
+            await pg.evaluate(f"loadDemo('{demo}');S.onboarded=true;S.toured=true;S.tips={{debts:1,money:1,progress:1}};save();tab='today';render()")
             for tb in ('today','debts','savings','progress'):
               await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(1400); pant.append((f'{demo}_{tb}',await pg.evaluate(SIN_CUE)))
           await pg.evaluate("shSettings()"); await pg.wait_for_timeout(1300); pant.append(('hoja',await pg.evaluate(SIN_CUE)))
