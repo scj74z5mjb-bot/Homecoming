@@ -57,7 +57,7 @@ ESTADO_JS = r"""()=>{const N=s=>String(s||'').replace(/[  ]/g,' ').replace(/\
   return {hoja_abierta:abierta,fondo_abierto:!!sd&&sd.classList.contains('open'),titulo:h?N(h.textContent):null,
     pregunta_en_pantalla:(abierta&&/¿Pagaste todo/.test(N(sh.innerText)))||btnPA.some(vis),
     formulario_ya_pague:!!document.querySelector('#pTotal')&&vis(document.querySelector('#pTotal'))&&abierta,
-    aviso:T?N(T.textContent):null,url:location.href,
+    aviso:T?N(T.textContent):null,avisos:(window.__avisos7704||[]).map(N),url:location.href,
     hc_h:(history.state&&history.state.hc)?history.state.h:0}}"""
 
 
@@ -82,7 +82,12 @@ def saldo(g, did):
 
 
 async def vaciar_aviso(pg):
-    await pg.evaluate("()=>{const e=document.getElementById('toast');if(e){e.textContent='';e.classList.remove('on')}}")
+    """Vacía el aviso y empieza a anotar TODO texto que salga a la vista (clase `on`) en window.__avisos7704. Spec 6at.1 (v7.96): un aviso de logro
+    tapado por otro vuelve a la fila y sale cuando el otro se va; leer solo el texto de #toast al final (el último) ya no dice qué se mostró."""
+    await pg.evaluate("""()=>{const e=document.getElementById('toast');if(e){e.textContent='';e.classList.remove('on')}
+      window.__avisos7704=[];if(window.__obs7704)window.__obs7704.disconnect();
+      if(e){const reg=()=>{const t=e.textContent;if(e.classList.contains('on')&&t&&window.__avisos7704[window.__avisos7704.length-1]!==t)window.__avisos7704.push(t)};
+        window.__obs7704=new MutationObserver(reg);window.__obs7704.observe(e,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']})}}""")
 
 
 async def boton_pregunta(pg, texto):
@@ -199,8 +204,11 @@ async def revisar_como_no(R, k, pg, nueva, esc, est, P=None):
     R[f'ok_{k}_igual_que_con_no'] = regs == ref['registros']
     R[f'ok_{k}_saldo_bajo_una_vez'] = saldo(g, E['did']) == E['saldo0'] - E['monto'] == ref['saldo']
     pre = ((await tx_app(pg, 'pay_toast', hours='§')) or '§').split('§')[0].strip()
-    R[f'ok_{k}_aviso_de_las_horas'] = bool(P['aviso']) and bool(pre) and P['aviso'].startswith(pre)
-    R[f'ok_{k}_aviso_igual_que_con_no'] = bool(P['aviso']) and P['aviso'] == ref['pantalla'].get('aviso')
+    # spec 6at.1: el aviso de las horas SALIÓ (aunque después vuelva a la vista el de un logro que él tapó): se mira todo lo que se mostró, no solo el último texto
+    R[f'ok_{k}_aviso_de_las_horas'] = bool(pre) and any(a.startswith(pre) for a in P.get('avisos', []))
+    # spec 6at.1: los avisos de las horas que salieron son los mismos que con «No» (el de logro que vuelve después depende del tiempo y no se compara)
+    hs = [a for a in P.get('avisos', []) if pre and a.startswith(pre)]
+    R[f'ok_{k}_aviso_igual_que_con_no'] = bool(hs) and hs == [a for a in ref['pantalla'].get('avisos', []) if a.startswith(pre)]
     R[f'ok_{k}_la_pregunta_no_queda'] = not P['pregunta_en_pantalla']
     R[f'ok_{k}_sin_formulario_de_ya_pague'] = not P['formulario_ya_pague']
     if E['desde'] == 'tarjeta':
@@ -284,7 +292,8 @@ async def revisar_uno(R, k, pg, nueva, esc, est):
         R[f'ok_{k}_sigue_en_la_app'] = False
         return
     pre = ((await tx_app(pg, 'pay_toast', hours='§')) or '§').split('§')[0].strip()
-    R[f'ok_{k}_aviso_de_las_horas'] = bool(P['aviso']) and bool(pre) and P['aviso'].startswith(pre)
+    # spec 6at.1: el aviso de las horas SALIÓ (aunque después vuelva a la vista el de un logro que él tapó): se mira todo lo que se mostró, no solo el último texto
+    R[f'ok_{k}_aviso_de_las_horas'] = bool(pre) and any(a.startswith(pre) for a in P.get('avisos', []))
     R[f'ok_{k}_la_pregunta_no_queda'] = not P['pregunta_en_pantalla']
     R[f'ok_{k}_sin_formulario_de_ya_pague'] = not P['formulario_ya_pague']
     await cerrar_hoja(pg)

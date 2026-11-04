@@ -354,6 +354,6 @@ def quincena(est, hoy, parts, filas):
     # N9 con q1' y q2' todos los días (nota E); «Esta quincena no alcanza…» (N10) solo del 1 al 15 y como siempre: sin «Pasá», cajita de hoy en
     # positivo antes de restar y en negativo después. Desde el 16 no sale nunca.
     move = pasa(q1p, q2p)
-    short = -qhp if (h == 1 and move is None and qh >= 0 and qhp < 0) else None
+    short = -qhp if (h == 1 and move is None and qh >= 0 and qhp < 0 and q2p >= 0) else None  # spec 6an.6: del 1 al 15 también q2' >= 0
     return dict(a1=a1, a2=a2, e1=e1, e2=e2, y1=y1, y2=y2, dA=dA, dB=dB, s1=e1 + dA + y1, s2=e2 + dB + y2 + fund, q1=q1, q2=q2, h=h, I=I,
                 Gh=G, G=G, G1=G1, G2=G2, O1=b['O1'], O2=b['O2'], O=b['O'], qh=qh, qhp=qhp, q1p=q1p, q2p=q2p, move=move, short=short)
