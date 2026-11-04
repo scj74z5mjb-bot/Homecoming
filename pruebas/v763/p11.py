@@ -1,4 +1,6 @@
-"""p11 · P11 (LENGUAJE 8; L32 3a; spec propuesto 6m.7): los rótulos de las cajitas van con mayúscula solo en la primera letra; «TU PRÓXIMO PAGO»
+"""[v7.94 · spec 6al.1 reabre 6m.7: los rótulos de las tarjetas ya NO van en mayúscula; se piden como en el diccionario (claves ok_*_como_en_el_diccionario). Lo que sigue describe la v7.63.]
+
+p11 · P11 (LENGUAJE 8; L32 3a; spec propuesto 6m.7): los rótulos de las cajitas van con mayúscula solo en la primera letra; «TU PRÓXIMO PAGO»
 y los rótulos de las tarjetas siguen en mayúscula. Es CSS: el diccionario no cambia.
 
 Qué mide, a 390×844, de día, en español y en inglés, el texto como se VE (innerText, que ya trae el text-transform):
@@ -84,7 +86,8 @@ async def caso(nueva):
                 d, L = await rotulo(k, True)
                 R[f'info_{lang}_{tab}_{k}'] = d
                 R[f'ok_control_{lang}_{tab}_{k}_esta'] = bool(L)
-                R[f'ok_{lang}_{tab}_{k}_en_mayuscula'] = bool(L) and all(mayus(x['visto']) for x in L)
+                # v7.94 · spec 6al.1 (reabre 6m.7): todos los rótulos van como en el diccionario, sin mayúsculas puestas por CSS (antes: todo en mayúscula)
+                R[f'ok_{lang}_{tab}_{k}_como_en_el_diccionario'] = bool(L) and all(x['visto'] == d['dic'] and not mayus(x['visto']) for x in L)
         # v7.64 (L32 7c-a): en Tu plata ya no hay tarjeta «Tu aguinaldo» (ni su rótulo en mayúscula); el aguinaldo vive en la hoja «Lo que te llega al mes»
         await a_pestana(pg, 'savings')
         # v7.66 (spec 6o.2 a): agui_t se borró; el rótulo del aguinaldo es ahora la cajita ing_agui («Aguinaldo») de la hoja del ingreso
@@ -107,7 +110,8 @@ async def caso(nueva):
                 d, L = await rotulo(k, True)
                 R[f'info_{lang}_hoja_deuda_{k}'] = d
                 R[f'ok_control_{lang}_hoja_deuda_{k}_esta'] = bool(L)
-                R[f'ok_{lang}_hoja_deuda_{k}_en_mayuscula'] = bool(L) and all(mayus(x['visto']) for x in L)
+                # v7.94 · spec 6al.1: como en el diccionario, sin mayúsculas puestas por CSS
+                R[f'ok_{lang}_hoja_deuda_{k}_como_en_el_diccionario'] = bool(L) and all(x['visto'] == d['dic'] and not mayus(x['visto']) for x in L)
         else:
             R[f'ok_control_{lang}_hoja_deuda_abre'] = False
         await cerrar_hoja(pg)
