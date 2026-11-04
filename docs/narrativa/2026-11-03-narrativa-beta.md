@@ -405,3 +405,12 @@ Pedidos de Wil (20:31–20:33Z) y lo hecho:
 - **Tiempos.** Cada valor queda unos 0,4 s y «¿?» queda quieto unos 2 s antes del teléfono. En E2 el carrete arranca después de que la tarjeta se asienta.
 - **Revisión independiente.** E: LISTO en la primera pasada. E2: el 100 h quedaba quieto 0,1 s; se corrió 0,25 s y se volvió a revisar. Fuera del momento 2, los cuadros son iguales a v9 (PSNR ≥ 47 dB). Mismo audio que v9.
 - **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v10.mp4` y `reel-E2-v10.mp4`. Sin créditos de Weave.
+
+## 21. Reels v11: cada número quieto 0,8 s (4 nov 15:02–15:20Z)
+
+- **Pedido de Wil (15:02Z).** El carrete pasaba muy rápido. Mismos valores (100, 200, 500 y 1,000 h, luego «¿?»), pero cada uno quieto unos 0,8 s en vez de unos 0,4 s.
+- **Cómo.** Se insertaron 2,1 s en el segundo momento. El resto de la escena queda quieto mientras corre el carrete; en E2 el bus sigue moviéndose. Después de ese momento, todo es igual a v10, 2,1 s más tarde.
+- **Duración:** 32,7 s. La canción dura 30,8 s, así que se estiró igual en todo el reel (6 % más lenta, mismo tono).
+- **Tiempos medidos.** E: 0,80 / 0,83 / 0,80 / 0,80 s y «¿?» 1,47 s. E2: 0,80 / 0,87 / 0,87 / 0,83 s y «¿?» 1,13 s.
+- **Revisión independiente.** LISTO. En E2, el primer valor quedaba en 0,63 s; se corrigió y se revisó otra vez. Los cuadros fuera del momento 2 son idénticos a v10. Audio: E −15,1 LUFS y pico −3,0 dBTP; E2 −15,2 LUFS y pico −1,3 dBTP.
+- **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v11.mp4` y `reel-E2-v11.mp4`. Sin créditos de Weave.
