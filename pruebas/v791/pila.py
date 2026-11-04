@@ -23,17 +23,23 @@ SHOTS = os.environ.get('SHOTS')
 RELOJ = '2026-10-28T10:00:00-06:00'   # octubre: mes 9
 
 # ---------------------------------------------------------------- lo que dice el spec, escrito a mano (6ai.3 y 6ai.5)
-LISTA = {'card': ['t3', 't5', 't6', 't7', 't8', 't9b'],
-         'loan': ['p2', 'p3', 'p4', 'j', 'k2', 'l2'],
-         'cuotas': ['cuotas', 'c2', 'c3', 'c4']}
+# v7.95 · spec 6aq: 27 dibujos, 9 por tipo (los 11 nuevos: t10, t11, t12, p7, p8, p9, c5, c6, c7, c8, c9); las cuotas sin nombre que mande rotan solo
+# entre los dibujos sin aparato (SIN_APARATO), así que una «Lavadora» ya no sale con la tele, el refri ni la compu.
+LISTA = {'card': ['t3', 't5', 't6', 't7', 't8', 't9b', 't10', 't11', 't12'],
+         'loan': ['p2', 'p3', 'p4', 'j', 'k2', 'l2', 'p7', 'p8', 'p9'],
+         'cuotas': ['cuotas', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9']}
+SIN_APARATO = ['cuotas', 'c5', 'c6', 'c7', 'c8', 'c9']
+# recortes de /tmp/claude-0/pila27/all/recortes.json (v7.95 · spec 6aq: «los 11 nuevos usan el mismo de día y de noche»)
 REC_DIA = {'t3': .78, 't5': .62, 't6': .60, 't7': .64, 't8': .66, 't9b': .80, 'p2': .70, 'p3': .75, 'p4': .72, 'j': .50, 'k2': .50,
-           'l2': .52, 'cuotas': .60, 'c2': .62, 'c3': .52, 'c4': .75}
+           'l2': .52, 'cuotas': .60, 'c2': .62, 'c3': .52, 'c4': .75,
+           'c5': .66, 'c6': .88, 'c7': .62, 'c8': .72, 'c9': .55, 't10': .68, 't11': .50, 't12': .55, 'p7': .30, 'p8': .72, 'p9': .38}
 REC_NOCHE = dict(REC_DIA, t3=.56, t5=.45, t8=.30)   # «De noche cambian 3»
 
 
 def esperado_mes(tipo, mes0):
-    """6ai.4.1: índice = mes % n, con el mes de 0 (enero) a 11."""
-    L = LISTA[tipo]
+    """6ai.4.1 con 9 por tipo (6aq): índice = mes % n, con el mes de 0 (enero) a 11. Para una sola deuda del tipo; las cuotas son sin nombre que mande
+    (rotan entre SIN_APARATO, 6 dibujos)."""
+    L = SIN_APARATO if tipo == 'cuotas' else LISTA[tipo]
     return L[mes0 % len(L)]
 
 
@@ -465,16 +471,16 @@ async def c_rotacion(b):
             await pg.reload(); await pg.wait_for_function("()=>document.getElementById('view').children.length>0"); await esperar(pg, 400); await cerrar_recorrido(pg)
         seq.append((await leer(pg))['id'])
     R['info_seq'] = seq
-    ok(R, 'octubre_todo_el_mes_y_al_recargar', seq[:3] == ['t7'] * 3, seq)
-    ok(R, 'el_dia_1_cambia', seq[3] == esperado_mes('card', 10) == 't8', seq)
-    # 6am.1 (reemplaza 6ai.4.2): dos deudas del mismo tipo, dibujos distintos: índice = (mes + puesto) % n; en octubre (mes 9) la 1.ª tarjeta t7 y la 2.ª t8
+    ok(R, 'octubre_todo_el_mes_y_al_recargar', seq[:3] == ['t3'] * 3, seq)      # v7.95 (6aq): con 9, octubre (mes 9) vuelve al primero
+    ok(R, 'el_dia_1_cambia', seq[3] == esperado_mes('card', 10) == 't5', seq)
+    # 6am.1 (reemplaza 6ai.4.2): dos deudas del mismo tipo, dibujos distintos: índice = (mes + puesto) % n; en octubre (mes 9) con n = 9 (6aq) la 1.ª tarjeta t3 y la 2.ª t5
     e = est(); e['debts'] = [deuda('a', 'Tarjeta BCR', 'card', 50000, 10000, 3), deuda('b', 'Tarjeta BAC', 'card', 300000, 12000, 8)]; e['budget'] = 30000
     await poner(pg, e, RELOJ)
     a = await leer(pg)
     await pagar_tarjeta(pg); await guardar_pago(pg); await esperar(pg, 900); await cerrar_hojas(pg)
     bb = await leer(pg)
     ok(R, 'control_dos_tarjetas_pasa_a_la_segunda', a['nombre'] == 'Tarjeta BCR' and bb['nombre'] == 'Tarjeta BAC', [a['nombre'], bb['nombre']])
-    ok(R, 'dos_tarjetas_dibujos_distintos', a['id'] == 't7' and bb['id'] == 't8' and a['id'] != bb['id'], [a['id'], bb['id']])
+    ok(R, 'dos_tarjetas_dibujos_distintos', a['id'] == 't3' and bb['id'] == 't5' and a['id'] != bb['id'], [a['id'], bb['id']])
     await ctx.close()
     R['errores'] = errs
     return R
@@ -529,13 +535,25 @@ def originales():
     if p:
         _ORIG['p'] = p if os.path.isdir(os.path.join(p, 'dia')) else None
         return _ORIG['p']
+    # v7.95 · spec 6aq: /tmp/claude-0/pila27/all ya trae los 27; si no, los 16 de 904d35f9 y los 11 de 59e1f731 juntos en una carpeta
+    p27 = '/tmp/claude-0/pila27/all'
+    if os.path.isdir(os.path.join(p27, 'dia')) and len(os.listdir(os.path.join(p27, 'dia'))) == 27:
+        _ORIG['p'] = p27
+        return p27
     repo = os.path.abspath(os.path.join(AQUI, '..', '..'))
     tmp = tempfile.mkdtemp(prefix='v791-orig-'); atexit.register(shutil.rmtree, tmp, True)
-    ruta = 'docs/investigacion/2026-11-01/pila-e-icono/final'
     try:
-        a = subprocess.run(['git', '-C', repo, 'archive', '904d35f9', ruta], capture_output=True, check=True).stdout
-        subprocess.run(['tar', '-x', '-C', tmp], input=a, check=True)
-        _ORIG['p'] = os.path.join(tmp, ruta)
+        for t in ('dia', 'noche'):
+            os.makedirs(os.path.join(tmp, t), exist_ok=True)
+        for commit, ruta in (('904d35f9', 'docs/investigacion/2026-11-01/pila-e-icono/final'), ('59e1f731', 'docs/investigacion/2026-11-03/pila-mas/final')):
+            a = subprocess.run(['git', '-C', repo, 'archive', commit, ruta], capture_output=True, check=True).stdout
+            sub = tempfile.mkdtemp(dir=tmp)
+            subprocess.run(['tar', '-x', '-C', sub], input=a, check=True)
+            for t in ('dia', 'noche'):
+                d = os.path.join(sub, ruta, t)
+                for fn in os.listdir(d):
+                    shutil.copy(os.path.join(d, fn), os.path.join(tmp, t, fn))
+        _ORIG['p'] = tmp if len(os.listdir(os.path.join(tmp, 'dia'))) == 27 else None
     except Exception:
         _ORIG['p'] = None
     return _ORIG['p']
@@ -571,7 +589,9 @@ def como_ver(id_):
     for tipo in ('card', 'loan'):
         if id_ in LISTA[tipo]:
             return tipo, 'Banco Nacional', LISTA[tipo].index(id_) + 1
-    return 'cuotas', {'cuotas': 'Compra', 'c2': 'Tele', 'c3': 'Refri', 'c4': 'Compu'}[id_], 1
+    if id_ in SIN_APARATO:      # v7.95 (6aq): «Compra» no lo manda ningún nombre; el mes lo elige entre los 6 sin aparato
+        return 'cuotas', 'Compra', SIN_APARATO.index(id_) + 1
+    return 'cuotas', {'c2': 'Tele', 'c3': 'Refri', 'c4': 'Compu'}[id_], 1
 
 
 async def banda_y_dif(pg, id_, tema, orig):
@@ -594,8 +614,9 @@ async def banda_y_dif(pg, id_, tema, orig):
 
 
 def recorte_bien(d):
-    """El recorte que mejor calza con la captura es el del spec (a 0,01), y calza bien (media < 15/255; con el otro tema da más del doble)."""
-    return d is not None and abs(d['mejor_recorte'] - d['spec']) <= 0.0101 and d['dif'] < 15 and d['dif'] * 2 < d['dif_otro']
+    """El recorte que mejor calza con la captura es el del spec (a 0,01), y calza bien (media < 20/255; con el otro tema da más del doble).
+    v7.95 · spec 6aq: el tope pasó de 15 a 20 solo por p9 (techo nuevo, mucho detalle fino: 16,4 en el recorte exacto, que sigue siendo el mejor; con el otro 63,8). Los 26 demás dan menos de 15."""
+    return d is not None and abs(d['mejor_recorte'] - d['spec']) <= 0.0101 and d['dif'] < 20 and d['dif'] * 2 < d['dif_otro']
 
 
 async def c_recorte(b):

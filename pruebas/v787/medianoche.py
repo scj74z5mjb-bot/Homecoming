@@ -24,10 +24,13 @@ async def main():
             e = est_base(on=False, gastos=[gasto(2, dia, 300000, 'otros')], q={'on': True, 'a': 500000}); e['payday'] = 30
             ctx, pg, errs = await nueva(est=e, reloj=reloj)
             await pg.evaluate("()=>{tab='savings';render(true)}"); await esperar(pg, 300)
-            v = await pg.evaluate("()=>{const q=s=>{const e=document.querySelector(s);return e?e.innerText.replace(/\\s+/g,' ').trim():''};return {q1:q('#pfQ1'),q2:q('#pfQ2'),ph:q('#pfQPh'),txt:document.body.innerText.replace(/\\s+/g,' '),hoy:localISO()}}")
-            # «sí sale»: debajo de las cajitas (#pfQPh); «no sale»: en ningún lado de la página (revisor, 4a)
-            frase = FRASE in v['ph'] if es15 else FRASE in v['txt']
-            ok1 = v['q1'].startswith(P1 + ' ') and v['q2'].startswith(P2 + ' ')
+            # v7.95 · spec 6an: afuera hay una sola cajita (#pfQNow) y la frase y las dos quincenas están en la hoja (shQuin): se abre, se lee «Queda» de cada caja y la frase, y se cierra
+            v = await pg.evaluate("""()=>{const N=s=>(s||'').replace(/\\s+/g,' ').trim();const txt=N(document.body.innerText);shQuin();
+              const cj=k=>{const b=document.getElementById('pfQB'+k);const st=b?[...b.querySelectorAll('.runway strong')]:[];return st.length?N(st[st.length-1].textContent):''};
+              const ph=document.querySelector('#sheetBody p.body');const r={q1:cj(1),q2:cj(2),ph:ph?N(ph.textContent):'',txt,ahora:N((document.getElementById('pfQNow')||{}).innerText),hoy:localISO()};closeSheet(true);return r}""")
+            # «sí sale»: en la hoja de la quincena; «no sale»: en ningún lado de la página, ni afuera de la hoja ni dentro de ella (revisor, 4a)
+            frase = FRASE in v['ph'] if es15 else (FRASE in v['txt'] or FRASE in v['ph'])
+            ok1 = P1.split(' ')[1] == v['q1'] and P2.split(' ')[1] == v['q2'] and not (FRASE in v['txt'])
             ok2 = frase == es15
             R[nom] = {'reloj': reloj, 'hoy_en_la_app': v['hoy'], 'primera': v['q1'], 'segunda': v['q2'], 'no_alcanza': frase, 'ok_cajitas': ok1, 'ok_frase_del_dia': ok2}
             R['errores'] += errs

@@ -124,8 +124,10 @@ async def main():
     await pg.evaluate("loadDemo('base');S.lang='es';monthPayments().filter(x=>!x.paid).forEach((x,i)=>S.payments.push({id:'q'+i,debt:x.d.id,date:localISO(),total:Math.round(x.amount/2),interest:0,ins:0}));save();tab='savings';render()"); await w(pg)
     R['partial_no_check']='Pagadas este mes ✓' not in await pg.inner_text('#payOrder')
     # por día en dólares (v7.66 · 6o.1 C2: a la unidad; antes por semana)
-    await pg.evaluate("S.cur='$';S.salary=3000;S.essentials=1500;S.budget=600;S.fund.monthly=100;S.yearly=[];S.debts.forEach(d=>{d.min=Math.min(d.min,150)});save();render()"); await w(pg)
-    R['week_in_dollars']=await pg.evaluate("dayAmount()>0&&dayAmount()===Math.floor(freeCash()/paydays().days)&&!!document.getElementById('mnDay')")
+    await pg.evaluate("S.cur='$';S.salary=3000;S.essentials=1500;S.budget=600;S.fund.monthly=100;S.yearly=[];S.debts.forEach(d=>{d.min=Math.min(d.min,150)});S.payments=[];save();render()"); await w(pg)
+    # v7.95 · sin los pagos en colones del ejemplo: desde la v7.93 (spec 6ak.1) cada fila de deudas cuenta máx(su parte, lo pagado), y los pagos del ejemplo (₡305,000 este mes) dejaban «Lo que te queda» en negativo
+    # v7.95 · desde la v7.80 (spec 6u B7) el por día sale de leftNow() (lo que te queda menos lo gastado), no de freeCash(); en dólares, a la unidad
+    R['week_in_dollars']=await pg.evaluate("dayAmount()>0&&dayAmount()===Math.floor(leftNow()/paydays().days)&&!!document.getElementById('mnDay')")
     R['errors_fixes']=errs; await ctx.close()
 
     # 6) inglés

@@ -4777,3 +4777,76 @@ Wilmer probó la pila y vio el mismo dibujo dos veces seguidas (3 nov 03:45:17Z)
 - 6 tarjetas: los 6 dibujos, sin repetir, en cada mes del año; la 7.ª repite la del puesto 0.
 - Cuotas: «Tele Samsung», «Cocina» y «Lavadora»: la tele da c2 y las otras dos dan dibujos distintos entre sí y distintos de c2.
 - Falla con la v7.93. La prueba vieja de la pila que pedía el mismo dibujo para dos deudas del mismo tipo se cambia a esta regla.
+
+## 6an, v7.95 (3 nov) · La quincena en Tu plata: una cajita con un número, y el detalle al tocarla
+
+Wilmer eligió «B con detalle» en la tarjeta «¿Cómo mostramos la quincena en Tu plata?» del hilo de App (3 nov 03:56:53Z; la tarjeta se mandó el 2 nov 20:28Z y se repuso el 3 nov 03:55Z). Texto de la opción: «Una cajita con un solo número. Al tocarla abre la hoja en cajitas de A. No se pierde nada.» Maqueta que vio (B): `/mnt/project-files/app/quincena-simple/B-dia.png` y `B-noche.png`.
+
+### 6an.1 · Lo que cambia
+1. **Antes (6ad, v7.87):** debajo de «Tu mes», el rótulo «Por quincena», dos cajitas («Primera» y «Segunda», cada una con «queda») y, debajo, la frase «Pasá {amount} de la otra quincena.» o «Esta quincena no alcanza por {amount}.».
+2. **Ahora:** una sola cajita, la de la quincena de hoy (del 1 al 15, o del 16 al fin de mes, por la fecha de hoy, `Q.h`), sin el rótulo «Por quincena» encima y sin la frase debajo.
+   - Rótulo: «Esta quincena · del 1 al 15» o «Esta quincena · del 16 al fin de mes».
+   - Número: el de la cajita de hoy de 6ad (`q1'` o `q2'`, con `pfSigned`, como en la maqueta: «−₡100,000»). Del 16 en adelante cambia en 6an.4.
+   - Línea chica: «te falta» si el número es menor que 0; si no, «te queda».
+   - Se toca y abre la hoja de la quincena de hoy (`shQuin`) sin cambios: las dos quincenas en sus cajas, con Entra, Sale, «Otros» o lo que te pasaste, Te queda, y la frase «Pasá…» o «Esta quincena no alcanza…». Así no se pierde nada.
+3. **No cambia ninguna cuenta.** Los números son los mismos de 6ad y 6ak.1; solo se muestra uno afuera. (Cambia en 6an.4: del 16 en adelante la cajita resta lo que faltó en la primera.)
+4. Sale en los mismos casos que hoy (`proQuin()` distinto de `null`: quincena encendida, salario y lo básico).
+
+### 6an.2 · Textos nuevos (ES de la maqueta que vio Wilmer; EN de quien construye)
+| Clave | ES | EN |
+|---|---|---|
+| `pf_qn1` | Esta quincena · del 1 al 15 | This half · 1st to 15th (cambia en 6an.4: This paycheck) |
+| `pf_qn2` | Esta quincena · del 16 al fin de mes | This half · 16th to end of month (cambia en 6an.4: This paycheck) |
+| `pf_q_falta` | te falta | short |
+| `pf_q_queda` | te queda | left |
+- Dejan de usarse afuera (siguen en el diccionario si otra parte los usa): `pp_q_eb` sobre las cajitas, `pp_q1s`, `pp_q2s`, `pf_q_left` y la frase debajo (`pfQPh`).
+
+### 6an.3 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
+- El 10 de un mes: una sola cajita, rótulo «Esta quincena · del 1 al 15», número igual a la caja «Del 1 al 15» de la hoja (su «Te queda»); el 20: «del 16 al fin de mes» y la caja de la segunda (cambia en 6an.4 si la primera quedó corta). Con número menor que 0, «te falta»; con 0 o más, «te queda». En EN también.
+- Tocarla abre la hoja con las dos cajas y la frase, si la hay. Fuera de la hoja no hay frase «Pasá…» ni «Esta quincena no alcanza…».
+- Sin quincena encendida, no hay cajita. A 320 y 440, día y noche, sin desborde y sin errores de consola. Falla con la v7.94.
+- Las pruebas viejas que buscan `#pfQ1`, `#pfQ2` o `#pfQPh` en Tu plata se ponen al día en el mismo commit, citando 6an.
+
+### 6an.4 · Cambios después de las revisiones (Wilmer, 3 nov 14:29:15Z y 14:29:17Z, dos tarjetas del hilo de App)
+1. **La segunda quincena arrastra lo que faltó en la primera** (tarjeta «¿Qué dice la cajita de la quincena si la primera quedó corta?», opción «A · Arrastra lo que faltó»). Lo halló el revisor 2 de la v7.95: con ₡600,000 en «Otros» el día 10, arriba decía «No alcanza por ₡30,000» y la cajita del 16 en adelante decía «₡280,000 te queda».
+   - Del 1 al 15 (`Q.h` = 1): el número es `q1'`, como en 6an.1.
+   - Del 16 al fin de mes (`Q.h` = 2): el número es `q2' + mín(0, q1')`. Solo se arrastra lo que faltó; lo que sobró en la primera no se suma. Ejemplo de la tarjeta: `q1'` = −₡310,000 y `q2'` = ₡280,000 dan −₡30,000, «te falta».
+   - «te falta» si el número es menor que 0; si no, «te queda» (igual que 6an.1).
+   - La hoja (`shQuin`) no cambia: cada caja sigue con su propio «Te queda» y la frase de 6ad. Por eso, del 16 en adelante y con la primera corta, la cajita y la caja «Del 16 al fin de mes» de la hoja dan números distintos; la diferencia es la caja de la primera, que se ve al lado.
+   - Es regla de cálculo: pasa por Revisión (xhigh) después de construir.
+2. **Inglés** (tarjeta «¿Cambio «This half» por «This paycheck» en inglés?», «Sí»): `pf_qn1` = «This paycheck · 1st to 15th» y `pf_qn2` = «This paycheck · 16th to end of month», como el resto de la quincena en inglés («By paycheck», «This paycheck is short»). El español no cambia.
+3. **Cómo se prueba** (otro agente, desde este texto): el 20 con `q1'` < 0 la cajita da `q2' + q1'` con «te falta» o «te queda» según el signo; con `q1'` ≥ 0 da `q2'`; el 10 da `q1'` aunque la segunda esté corta; el 15 y el 16 en el borde; la hoja sigue con sus dos «Te queda» sin cambio; los dos textos EN. Falla con la v7.95 de antes de este cambio.
+
+## 6ao, v7.95 (3 nov) · Arreglo: el nombre de la meta va en minúscula a media frase
+- Hallado en la v7.93 (beta-prueba, datos de ejemplo, Progreso; revisor de las maquetas de narrativa, 3 nov): «Faltan 117 h para Un mes de trabajo.». En inglés pasaba lo mismo: «117 h to go for A month of work.».
+- Ahora, en `jar_left` y `jar_left_one` (la frase debajo del tarrito), el nombre de la meta (`ms_*`) entra con la primera letra en minúscula: «Faltan 117 h para un mes de trabajo.», «117 h to go for a month of work.». El diccionario no cambia: los nombres siguen con mayúscula donde van solos (la cajita «Siguiente logro», los logros).
+- Se buscó el mismo error en las otras frases que meten un nombre de meta o de logro: «Logro nuevo: {name}» y «¡Se llenó! Ganaste: {name}.» van después de dos puntos, como título, y se quedan con mayúscula; `next_ms` no se usa. Los nombres de deudas los escribe la persona y no se tocan.
+- Prueba: con los datos de ejemplo, en Progreso, la frase dice «para un mes de trabajo» en ES y «for a month of work» en EN; falla con la v7.94.
+
+## 6ap, v7.95 (3 nov) · El ejemplo gris del nombre de la deuda, sin marca (K056)
+- Wilmer eligió «Sí, sin marca» (tarjeta del hilo de App, 3 nov 06:46:17Z). `name_ph`: ES «Tarjeta, préstamo, carro…» (antes «Tarjeta BAC, préstamo, carro…»), EN «Card, loan, car…» (antes «BAC card, loan, car…»).
+- No cambia la deuda «Tarjeta BAC» de los datos de ejemplo (la hoja que Wilmer aprobó). Esa, si se cambia, va con su propia propuesta y foto.
+- Prueba: el campo de nombre de una deuda nueva muestra el ejemplo nuevo en ES y EN; falla con la v7.94.
+
+## 6aq, v7.95 (3 nov) · Pila: 11 dibujos nuevos, 9 por tipo (P088)
+- Wilmer pidió más dibujos para que no se repitan (3 nov 03:49:57Z) y eligió el paquete de Diseño: «11» (04:43:44Z), la pulpería A (04:40:44Z) y la mesita de la entrada sin tarjeta (04:24:19Z). Origen: rama `claude/investigacion-finerd` @ 59e1f731, `docs/investigacion/2026-11-03/pila-mas/final/` (día y noche a 1200×896, `recortes.json`). El código no dibuja (regla 8): solo integra con `herramientas/pila_v791.py`, con los 16 de antes y los 11 nuevos juntos.
+- Listas (reemplazan las de 6ai.3):
+  - tarjeta: t3, t5, t6, t7, t8, t9b, **t10** (farmacia), **t11** (pizarra de corcho), **t12** (mesita de la entrada).
+  - préstamo: p2, p3, p4, j, k2, l2, **p7** (segundo piso), **p8** (pulpería), **p9** (techo nuevo).
+  - cuotas: cuotas, c2 (tele), c3 (refri), c4 (compu), **c5** (caja abierta), **c6** (plan de pagos), **c7** (bolsas en la silla), **c8** (paquete envuelto), **c9** (caja entrando por la puerta).
+- Recortes: los de `recortes.json` de cada paquete (los 11 nuevos usan el mismo de día y de noche).
+- **Cuotas sin nombre que mande (cambia 6am.1.3):** rotan solo entre los dibujos sin aparato (cuotas, c5, c6, c7, c8, c9). Así una «Lavadora» ya no sale con la tele, que es para lo que se hicieron los nuevos. Las cuotas con nombre (tele, refri, compu) siguen con su dibujo.
+- Con 9 por tipo, la regla de 6am (mes + puesto) no repite en la pila hasta la 10.ª deuda de un tipo (la 7.ª en cuotas sin nombre), y de un mes a otro un dibujo vuelve cada 9 meses (6 en cuotas sin nombre).
+- Peso: los 11 nuevos suman unos 1,3 MB en la app; se mide al integrar.
+- Prueba: cada dibujo nuevo sale en la banda en su mes y puesto, de día y de noche, con su recorte; «Lavadora», «Cocina» y otras cuotas sin nombre nunca dan c2, c3 ni c4; las pruebas de la pila (`pila.py`, `am.py`) se ponen al día con las listas nuevas. Falla con la v7.94.
+
+## 6ar, v7.95 (3 nov) · Los pasos para instalar en iPhone, como en las grabaciones de Wilmer (P014)
+- Wilmer grabó los pasos en Chrome (3 nov 03:56:20Z) y en Safari (04:43:39Z), con el iPhone en inglés. En Safari el menú es ≡ dentro de la barra de la dirección (no «···»); en los dos, «Add to Home Screen» sale hasta después de «View More».
+- Eligió «Sí, así» (tarjeta, 07:46:02Z). Textos:
+  | Clave | ES | EN |
+  |---|---|---|
+  | `inst_s1` | 1. Tocá Compartir. Si no lo ves, tocá ≡ o «···» y después Compartir. | 1. Tap Share. If you don't see it, tap ≡ or “···”, then Share. |
+  | `inst_s2` | 2. Si no ves «Agregar a inicio», tocá «Ver más». Después tocá «Agregar a inicio». | 2. If you don't see “Add to Home Screen”, tap “View More”. Then tap “Add to Home Screen”. |
+  - El paso 2 es el de la primera tarjeta (la que se quitó para juntar los dos pasos); la segunda lo acortó por espacio. `inst_s3` no cambia.
+- Los nombres en español («Compartir», «Ver más», «Agregar a inicio») no se vieron en pantalla: las grabaciones son en inglés. No comprobado en iPhone en español.
+- Prueba: la hoja de «Cómo» de la tarjeta de instalar dice los pasos nuevos en ES y EN, a 320 sin desborde; falla con la v7.94.

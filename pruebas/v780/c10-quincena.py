@@ -54,8 +54,17 @@ def cmp_quin(dif, est, hoy, mp, m, rd, D, lang, e):
         dif.verifica('cajitas', q is None, lambda: f'{e}hay cajitas de quincena y el modelo dice que no: {q}')
         return None
     if q is None:
-        dif.mal('cajitas', f'{e}no hay cajitas de quincena (#pfQ1, #pfQ2) y el modelo dice que sí')
+        dif.mal('cajitas', f'{e}no hay cajita de quincena (#pfQNow) ni hoja con las dos y el modelo dice que sí')
         return Q
+    # v7.95 · spec 6an: afuera hay UNA cajita, la de hoy (rótulo, número igual a la caja de hoy de la hoja, «te falta» / «te queda»), y ya no hay frase debajo; las dos quincenas se leen en la hoja
+    ah = q.get('ahora') or {}
+    hoy_n = a_num(q['q1']) if Q['h'] == 1 else a_num(q['q2'])
+    dif.verifica('cajitas', ah.get('eb') == tx(D, lang, 'pf_qn1' if Q['h'] == 1 else 'pf_qn2'), lambda: f"{e}la cajita de hoy dice {ah.get('eb')!r} (h={Q['h']})")
+    # v7.95 · spec 6an.4.1 (Wilmer, 3 nov 14:29:15Z, «A · Arrastra lo que faltó»): del 16 en adelante la cajita es q2' + mín(0, q1'); la caja de hoy de la hoja sigue en q2'
+    caj = Q['q1p'] if Q['h'] == 1 else Q['q2p'] + min(0, Q['q1p'])
+    dif.verifica('cajitas', a_num(ah.get('num')) == caj and hoy_n == (Q['q1p'] if Q['h'] == 1 else Q['q2p']), lambda: f"{e}la cajita de hoy dice {ah.get('num')} y el modelo {sg(caj, cur)} (caja de hoy de la hoja {hoy_n}, modelo {sg(Q['qhp'], cur)})")
+    dif.verifica('cajitas', ah.get('sub') == tx(D, lang, 'pf_q_falta' if caj < 0 else 'pf_q_queda'), lambda: f"{e}la cajita de hoy dice {ah.get('sub')!r} con {caj}")
+    dif.verifica('frase', q.get('fraseFuera') is False, f'{e}sigue la frase debajo de la cajita (#pfQPh)')
     dif.verifica('cajitas', a_num(q['q1']) == Q['q1p'], lambda: f"{e}Primera dice {q['q1']} y el modelo {sg(Q['q1p'], cur)} (h={Q['h']}, Gh={Q['Gh']}, q1={Q['q1']})")
     dif.verifica('cajitas', a_num(q['q2']) == Q['q2p'], lambda: f"{e}Segunda dice {q['q2']} y el modelo {sg(Q['q2p'], cur)} (h={Q['h']}, Gh={Q['Gh']}, q2={Q['q2']})")
     dif.verifica('invariante', Q['q1'] + Q['q2'] == mp['inc'] - mp['ess'] - mp['debt'] - mp['fund'] - mp['yr'], lambda: f"{e}q1 + q2 del plan no suma lo que te queda")
@@ -85,10 +94,10 @@ async def revisar_q(pg, est, reloj, D, abrir_hoja=False, e=''):
     dif = Dif()
     Q = cmp_quin(dif, est, hoy, mp, m, rd, D, lang, e)
     if abrir_hoja and Q is not None and rd['quin'] is not None:
-        await pg.evaluate("()=>{const c=document.getElementById('pfQ1');if(c){c.scrollIntoView({block:'center'})}}")
-        await pg.click('#pfQ1'); await esperar(pg, 500)
+        await pg.evaluate("()=>{const c=document.getElementById('pfQNow');if(c){c.scrollIntoView({block:'center'})}}")   # v7.95 · spec 6an: la cajita de hoy abre la hoja
+        await pg.click('#pfQNow'); await esperar(pg, 500)
         h = await hoja(pg)
-        dif.verifica('hoja', h.get('abierta') is True, f'{e}«Primera» no abre la hoja de la quincena')
+        dif.verifica('hoja', h.get('abierta') is True, f'{e}la cajita de hoy no abre la hoja de la quincena')
         if h.get('abierta'):
             cur = est.get('cur', '₡')
             hecho = await pg.evaluate("""()=>{const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').replace(/\\s+/g,' ').trim();

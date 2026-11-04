@@ -435,7 +435,7 @@ async def g05(nueva):
             m = modelo87(e, hoy, mp)
             Q = quincena87(e, hoy, mp, m)
             h_ = 1 if hoy.day <= 15 else 2
-            sel_q = '#pfQ1' if h_ == 1 else '#pfQ2'
+            sel_q = '#pfQNow'   # v7.95 · spec 6an: la cajita de hoy (la quincena de h_) abre la hoja
             if not await pg.query_selector(sel_q):
                 ok(R, 'hoja_hay_cajita_de_hoy', False, f'{etq}no hay {sel_q}')
                 continue
@@ -867,7 +867,7 @@ async def g10(nueva):
         T = lambda k, **v: tx6(D, 'es', k, **v)   # noqa: E731
         hojas = [('lo-que-anotaste', lambda: U.tocar(pg, 'Lo que anotaste', exacto=False, dentro='#view')),
                  ('pro', lambda: U.tocar(pg, T('pf_row'), exacto=False, dentro='#view')),
-                 ('quincena', lambda: pg.click('#pfQ2', timeout=3000)),
+                 ('quincena', lambda: pg.click('#pfQNow', timeout=3000)),   # v7.95 · spec 6an
                  ('lo-basico', lambda: pg.evaluate("()=>{shEss();return true}")),
                  ('anotar-a-mano', lambda: U.tocar(pg, 'Anotar a mano', exacto=False, dentro='#view')),
                  ('pegar', lambda: U.tocar(pg, 'Pegar lo del banco', exacto=False, dentro='#view'))]
@@ -1035,7 +1035,7 @@ async def g11(nueva):
             ok(R, 'fijo_sin_no_alcanza_desde_el_16', not (hoy_de(reloj).day >= 16 and 'short' in fr), lambda: f"{etq}desde el 16 sale «Esta quincena no alcanza»: {r2['frase']!r}")
             # la hoja de la quincena: la frase es la misma y cada caja trae su fila de G (a mano: monto y nombre) solo si es > 0, con «Queda» = la cajita
             h_ = 1 if hoy_de(reloj).day <= 15 else 2
-            await pg.click('#pfQ1' if h_ == 1 else '#pfQ2'); await esperar(pg, 450)
+            await pg.click('#pfQNow'); await esperar(pg, 450)   # v7.95 · spec 6an: la cajita de hoy
             hh = await U.hoja(pg)
             frh = frases_en(hh.get('texto', ''), D, 'es')
             ok(R, 'fijo_hoja_misma_frase', frh == esp, lambda: f"{etq}la hoja dice {frh} ({hh.get('texto')!r}) y debe ser {esp}")
@@ -1079,7 +1079,7 @@ async def g11(nueva):
         ok(R, 'azar_la_frase_sale_de_q1p_y_q2p', fr == ({'move': Q['move']} if Q['move'] is not None else {}), lambda: f'{etq}{fr} ≠ move {Q["move"]} (q1p {Q["q1p"]}, q2p {Q["q2p"]})')
         ok(R, 'azar_G1_mas_G2_es_G', Q['G1'] + Q['G2'] == Q['G'] and Q['G1'] >= 0 and Q['G2'] >= 0, f'{etq}G1 {Q["G1"]} + G2 {Q["G2"]} ≠ G {Q["G"]}')
         if cob['n'] % 2 == 0:       # la hoja de la quincena (las dos cajas) en la mitad de los estados
-            await pg.click('#pfQ2'); await esperar(pg, 450)
+            await pg.click('#pfQNow'); await esperar(pg, 450)   # v7.95 · spec 6an: la cajita de hoy abre la hoja con las dos cajas
             revisar_hoja_cajas(R, await hoja_cajas(pg), m, Q, D, etq, 'azar_hoja', e['lang'])
             await cerrar(pg)
         cob['move' if Q['move'] is not None else 'sin_frase'] += 1

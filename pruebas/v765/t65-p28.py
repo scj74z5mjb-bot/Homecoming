@@ -134,6 +134,7 @@ async def caso(nueva):
                 if d['jar'] is not None:
                     if sig:
                         nm = await t(pg, f'ms_{sig}')
+                        nm = nm[:1].lower() + nm[1:]   # v7.95 · spec 6ao: a media frase el nombre de la meta va con la primera letra en minúscula («para un mes de trabajo»)
                         frase = (X['jar1'] if sig - h == 1 else X['jar'].replace('{n}', f'{sig - h:,}')).replace('{name}', nm)
                         R[f'ok_{k}_tarrito_dice_lo_que_falta'] = frase in d['jar']
                     else:

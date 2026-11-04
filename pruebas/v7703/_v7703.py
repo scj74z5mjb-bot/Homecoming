@@ -13,7 +13,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', 'v7702'))
 from _v7702 import (base, modelo_mes, leer_todo, textos, revisar_mes, fecha, money, jsround, anual_estado, abrir_gasto,  # noqa: E402,F401
                     hoja_apartar, cerrar_hoja, un_toque_al_fondo, hoja_abierta, tx_app, ir, guardado_js, guardado_todo_js, boton_de_hoja,
-                    pregunta, tocar_texto_hoja, correr_casos, solo_este, esperar, anual, pago, deuda, num_de, a_num, leer_mes, pro, en_la_lista_anual)
+                    pregunta, tocar_texto_hoja, correr_casos, solo_este, esperar, anual, pago, deuda, num_de, a_num, leer_mes, pro, en_la_lista_anual, quin_nums)
 
 _s = importlib.util.spec_from_file_location('t03_v7702', os.path.join(AQUI, '..', 'v7702', 't03-anio.py'))
 t03 = importlib.util.module_from_spec(_s); _s.loader.exec_module(t03)
@@ -301,10 +301,10 @@ async def leer_quincena(pg):
     «Queda» de cada mitad, por su texto en el diccionario: pp_in, pp_out, pp_rest)."""
     await cerrar_hoja(pg)
     await ir(pg, 'savings')
-    caj = [await num_de(pg, '#pfQ1 .num'), await num_de(pg, '#pfQ2 .num')]
+    caj = await quin_nums(pg)   # v7.95 · spec 6an: las dos quincenas, de la hoja de la quincena (antes #pfQ1 y #pfQ2)
     hoja_ = None
-    if await pg.locator('#pfQ1').count():
-        await pg.locator('#pfQ1').scroll_into_view_if_needed(); await pg.click('#pfQ1'); await esperar(pg, 500)
+    if await pg.locator('#pfQNow').count():   # v7.95 · spec 6an: la cajita de hoy abre la hoja con las dos cajas
+        await pg.locator('#pfQNow').scroll_into_view_if_needed(); await pg.click('#pfQNow'); await esperar(pg, 500)
         lab = {k: await tx_app(pg, k) for k in ('pp_in', 'pp_out', 'pp_rest')}
         hoja_ = await pg.evaluate(r"""(L)=>{const N=s=>String(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
           return [1,2].map(k=>{const b=document.getElementById('pfQB'+k);if(!b)return null;const o={};

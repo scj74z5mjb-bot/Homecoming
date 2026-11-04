@@ -7,13 +7,13 @@ de diciembre ₡120,000.
   a) nada pagado: yr = 17,500 + 7,917 + 10,000 = 35,417 → y1 17,708, y2 17,709 → «Primera» ₡232,292, «Segunda» ₡212,291          (como hoy)
   b) «Ya lo pagué» en Regalos: yr = 25,417 → y1 12,708, y2 12,709 → ₡237,292 y ₡217,291                                        (falla)
   c) «Todavía no lo pagué»: vuelve a a                                                                                         (como hoy)
-Las cajitas son #pfQ1 y #pfQ2 de «Tu mes» (6q N7, ya en la v7.70). En cada paso también q1 + q2 = lo que te queda (invariante de 6q N6),
+Las cajitas son #pfQ1 y #pfQ2 de «Tu mes» (6q N7, ya en la v7.70); desde la v7.95 (spec 6an) se leen en la hoja de la quincena (quin_nums). En cada paso también q1 + q2 = lo que te queda (invariante de 6q N6),
 y «Tu mes», arriba y Hoy como el modelo.
 """
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7702 import (base, modelo_mes, leer_todo, textos, revisar_mes, fecha, solo_este, RELOJ, num_de, a_num, money, cerrar_hoja,  # noqa: E402
-                    abrir_gasto)
+                    abrir_gasto, quin_nums)
 
 HOY = fecha(RELOJ)
 Q_A = 450000
@@ -36,7 +36,7 @@ async def paso(R, k, pg, est, TX):
     M = modelo_mes(est, HOY)
     revisar_mes(R, k, L, M, TX)
     q1, q2 = quincena(M)
-    v1, v2 = await num_de(pg, '#pfQ1 .num'), await num_de(pg, '#pfQ2 .num')
+    v1, v2 = await quin_nums(pg)   # v7.95 · spec 6an: las dos quincenas, de la hoja que abre la cajita de hoy (antes #pfQ1 y #pfQ2)
     R[f'info_{k}_quincena'] = {'vista': [v1, v2], 'modelo': [signo(q1), signo(q2)], 'yr': M['yr']}
     R[f'ok_{k}_quincena_como_el_modelo'] = [v1, v2] == [signo(q1), signo(q2)]
     R[f'ok_{k}_quincena_suma_lo_que_te_queda'] = None not in (a_num(v1), a_num(v2)) and a_num(v1) + a_num(v2) == M['queda']
@@ -61,7 +61,7 @@ async def caso(nueva):
     ctx, pg, errs = await nueva(est=est)
     TX = await textos(pg)
     await paso(R, 'a_nada_pagado', pg, est, TX)
-    R['ok_control_a_hay_quincena'] = (await num_de(pg, '#pfQ1 .num')) is not None
+    R['ok_control_a_hay_quincena'] = (await quin_nums(pg))[0] is not None   # v7.95 · spec 6an
     R['ok_b_toca'] = await tocar(pg, 'r1', 'yearly-paid')
     est['yearly'][2]['paid'] = '2026-10-28'
     await paso(R, 'b_regalos_pagado', pg, est, TX)
