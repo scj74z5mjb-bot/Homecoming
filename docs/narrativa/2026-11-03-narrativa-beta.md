@@ -414,3 +414,12 @@ Pedidos de Wil (20:31–20:33Z) y lo hecho:
 - **Tiempos medidos.** E: 0,80 / 0,83 / 0,80 / 0,80 s y «¿?» 1,47 s. E2: 0,80 / 0,87 / 0,87 / 0,83 s y «¿?» 1,13 s.
 - **Revisión independiente.** LISTO. En E2, el primer valor quedaba en 0,63 s; se corrigió y se revisó otra vez. Los cuadros fuera del momento 2 son idénticos a v10. Audio: E −15,1 LUFS y pico −3,0 dBTP; E2 −15,2 LUFS y pico −1,3 dBTP.
 - **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v11.mp4` y `reel-E2-v11.mp4`. Sin créditos de Weave.
+
+## 22. Reels v12: vuelve la pantalla de la sugerencia (4 nov 15:27–16:10Z)
+
+- **Wil (15:27Z):** «desapareció la pantalla más importante la que contiene la recomendación de por cual deuda empezar! esa no puede irse!». Se había quitado en la v9 al recortar a 5 momentos. Fue un error: era el valor central de la app.
+- **Qué vuelve (igual que en la v6).** Después de los dos pasos (4,900,000 y 206,000), el teléfono se desliza a «Te sugiero empezar por Tarjeta de crédito». El título cambia a «Después te sugiere por cuál empezar.» (texto ya aprobado en la v6). Dos anillos y un toque en «Por Tarjeta de crédito». La pantalla no tiene montos, así que sirve con el ejemplo nuevo.
+- **Tiempos:** se insertaron 4,0 s. El 206,000 queda quieto igual que en v11, y el título queda quieto 2,9–3,0 s (regla de lectura: 3,0 s).
+- **Duración:** 36,7 s. La canción (30,8 s) va estirada pareja: 17 % más lenta que la original y con el mismo tono. Sin artefactos medibles; falta oírla.
+- **Revisión independiente:** primera pasada ARREGLAR (el título quedaba 2,4 s, el 206,000 se recortaba a 0,9 s y los anillos se salían de la pantalla). Se arreglaron los tres puntos y la segunda pasada dio LISTO. Fuera del inserto, los cuadros son idénticos a v11. Audio: E −15,2 LUFS y pico −3,9 dBTP; E2 −15,2 LUFS y pico −1,5 dBTP.
+- **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v12.mp4` y `reel-E2-v12.mp4`. Sin créditos de Weave.
