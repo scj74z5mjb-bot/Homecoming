@@ -42,5 +42,6 @@
     "antes_houseBase": 105134,
     "antes_house": 116492
   },
-  "revision": "Dos revisiones independientes. 1.ª (paso 1): nada bloqueaba; se arreglaron azulejos y planta (paso 2), 3 filas del sofito y cifras. 2.ª (paso 2): nada bloqueaba; 0 px cambiados fuera del alero y el bajante; filito gris de 16 px en la punta derecha sobre fondo oscuro, arreglado después (la orilla clara dentro de la zona pasa a tinta; 0 px claros en la orilla, medido). La muesca bajo la punta de la canoa es del dibujo de Weave."
+  "revision": "Dos revisiones independientes. 1.ª (paso 1): nada bloqueaba; se arreglaron azulejos y planta (paso 2), 3 filas del sofito y cifras. 2.ª (paso 2): nada bloqueaba; 0 px cambiados fuera del alero y el bajante; filito gris de 16 px en la punta derecha sobre fondo oscuro, arreglado después (la orilla clara dentro de la zona pasa a tinta; 0 px claros en la orilla, medido). La muesca bajo la punta de la canoa es del dibujo de Weave.",
+  "estado": "NO SE USA (Wil, 4 nov 00:47Z). La casita vieja se va: la app tiene que llevar la bienvenida viva (v7.72, proto/v772-sobre-766). Wil revisó la canoa de la casa viva y dijo: «Esta está bien, entonces no hay nada que cambiar»."
 }
