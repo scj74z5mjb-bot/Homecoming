@@ -2,7 +2,7 @@
 Escrita desde el texto de «### 6z.3» del spec (y el contexto de 6p.6 y 6r.2) por otro agente, sin mirar cómo está hecho el cambio.
 
 Qué mide (6z.3): el primer consejo del recorrido de Tu plata, en sus tres formas, en español y en inglés:
-    ct_mn1_b      con lo básico anotado
+    ct_mn1_b      con lo básico anotado y sin salario (v7.87, 6ad.3: con salario hay tarjeta y sale pp_ct_mn1_b, también sin el PRO)
     ct_mn1n_b     sin lo básico
     pp_ct_mn1_b   con el PRO listo (PRO prendido, lo básico y el salario anotados)
   - termina con la oración nueva: «Tu ahorro de emergencia está en Progreso.» / «Your emergency savings are in Progress.»;
@@ -58,7 +58,10 @@ PREFIJO = {
            'ct_mn1n_b': 'Add your essentials and we will tell you what is left of the month and per day.',
            'pp_ct_mn1_b': 'It is what is left of the month for what is not in your essentials, minus what you logged in Other and what you went over.'}}
 LLAVES = ('ct_mn1_b', 'ct_mn1n_b', 'pp_ct_mn1_b')
-FORMAS = {'ct_mn1_b': 'basico', 'ct_mn1n_b': 'sin_basico', 'pp_ct_mn1_b': 'pro'}   # llave -> forma de la pantalla
+# v7.87 · spec 6ad.3 (línea ~4199): la tarjeta de «Tu mes» sale con salario y lo básico, con el PRO o sin él (bgState().card), así que con lo básico y el
+# salario el consejo de la pantalla es pp_ct_mn1_b, también sin el PRO; ct_mn1_b solo sale con lo básico y SIN salario (sin tarjeta).
+# (llave que se espera en pantalla, forma de la pantalla). Antes: {'ct_mn1_b': 'basico', 'ct_mn1n_b': 'sin_basico', 'pp_ct_mn1_b': 'pro'}
+PANTALLAS = (('pp_ct_mn1_b', 'basico'), ('ct_mn1n_b', 'sin_basico'), ('pp_ct_mn1_b', 'pro'), ('ct_mn1_b', 'sin_salario'))
 MARCA = {'es': {'ct_mn1_b': 'cuánto es por día', 'ct_mn1n_b': 'Anotá lo básico', 'pp_ct_mn1_b': '«Otros»'},
          'en': {'ct_mn1_b': 'how much that is per day', 'ct_mn1n_b': 'Add your essentials', 'pp_ct_mn1_b': 'logged in Other'}}
 
@@ -92,6 +95,7 @@ VIEJAS_JS = """(arg)=>{const out={};for(const L of ['es','en']){out[L]=Object.ke
 MONTAR_JS = """(c)=>{S=sample();S.onboarded=true;S.toured=true;S.nameAsked=true;S.planDone=true;S.lang=c.lang;S.theme='light';
   S.tips={today:true,debts:true,savings:true,progress:true};   /* sin la llave money: el recorrido de Tu plata no se ha visto */
   if(c.forma==='sin_basico')S.essentials=0;
+  if(c.forma==='sin_salario')S.salary=0;   /* v7.87 · 6ad.3: sin salario no hay tarjeta */
   if(c.forma==='pro')S.pro={on:true,g:[],q:{on:false,a:0}};
   save(true);try{applyTheme()}catch(e){}tab='savings';render();
   return {sinLlave:!S.tips.money,ess:S.essentials,sal:S.salary,pro:!!(S.pro&&S.pro.on),pfReady:typeof pfReady==='function'?!!pfReady():null,tourI:tourI}}"""
@@ -144,8 +148,7 @@ async def main():
 
         # ---------------------------------------------------------------- (2) en pantalla: el consejo de verdad
         for L in ('es', 'en'):
-            for k in LLAVES:
-                forma = FORMAS[k]
+            for k, forma in PANTALLAS:
                 n = f'{L}_{forma}'
                 e0 = len(errs)
                 ctx, pg = await pagina(b, 390, 844, errs)
