@@ -4939,3 +4939,37 @@ Wilmer eligió «B · Como está» en la tarjeta «¿Quitamos el dibujo de la pi
 - A 320 de ancho (en la práctica, el iPhone SE de primera generación) la pila de Hoy sigue con su dibujo, y «Ya pagué» puede quedar en parte bajo las pestañas: hay que bajar un poco para tocarlo. Medido en Chromium con la app instalada (20 px arriba, 0 abajo): 9 px tapados con los datos de ejemplo; con la medida de 6m.1 c (47 arriba y 34 abajo), 70. Viene del dibujo (v7.91) y de «Toca pagar el {día} de {mes}» en dos renglones (v7.93).
 - Esto reemplaza, solo a 320 de ancho y solo para «Ya pagué» en la pila de Hoy, lo que pedían 6m.1 c («cabe entero arriba de las pestañas») y 6ai.1.3 («a 320 × 568 «Ya pagué» queda entero»). De 360 de ancho en adelante sigue valiendo: tiene que caber entero.
 - Pruebas: `v764/q08` y `v765/t65-nombre` dejan de exigirlo a 320 y lo siguen exigiendo de 360 en adelante (otro agente; se cita 6au).
+
+## 6aw, v7.99 (4 nov) · Hojas con campos y el teclado; el nombre del grupo como texto (navegación, pasos 3 y 5)
+
+### 6aw.1 · Decidido (con la hora)
+- Wilmer aprobó el paquete de navegación (29 oct, 17:50:34Z y 18:21:59Z: «Sí, estoy de acuerdo con la propuesta… hagámoslo y luego decidimos»). Sus pasos 3 y 5 (`PARA-APP.md`, rama de Diseño): «Toda hoja con campos: no se cierra al arrastrar si hay algo escrito; si con teclado no cabe, sube hasta arriba con «Guardar» y el total encima del teclado» y «En «Cuánto va a cada grupo»: el nombre del grupo se ve como texto y no como segunda caja (maqueta m-1-nuevo)».
+- El total encima del teclado: Wilmer eligió A (29 oct, 15:48:00Z; fotos en `/mnt/project-files/app/teclado-29oct/`).
+- Orden después de la v7.98 (relevado por la directora, 4 nov 15:38Z): navegación, después Progreso, después la ronda adversarial.
+
+### 6aw.2 · Qué cambia
+- **a. Una hoja con algo escrito no se cierra al arrastrar.** Vale para toda hoja que no es pantalla (6v) y tiene campos (`input`, `textarea` o `select`). «Algo escrito» quiere decir que el valor de algún campo es distinto del que tenía cuando la hoja se abrió o se volvió a dibujar. Al arrastrar, la hoja sigue al dedo y al soltar vuelve a su lugar, aunque se haya arrastrado más de 90 px. Sin nada escrito, se cierra como hoy. La X, «‹ Atrás», Esc y tocar afuera cierran como hoy.
+- **b. Con el teclado abierto, la hoja termina encima del teclado.** El teclado está abierto cuando un campo de la hoja tiene el foco y lo visible (`visualViewport`) es al menos 120 px más bajo que la pantalla. Entonces:
+  - el borde de abajo de la hoja queda en el borde de arriba del teclado;
+  - si la hoja no cabe, sube hasta arriba de lo visible (con 8 px de aire) y se desliza por dentro;
+  - la fila del botón principal (la última fila de botones de la hoja, por ejemplo «Guardar») queda pegada abajo, encima del teclado, mientras se escribe;
+  - el campo con el foco queda a la vista, entre el título y esa fila.
+  Al cerrar el teclado, la hoja vuelve a como estaba. Con acercamiento de dos dedos (`visualViewport.scale` distinto de 1) no se mueve nada, como en 6m (P15).
+- **c. Las pantallas (6v) también terminan encima del teclado.** En «Cuánto va a cada grupo» la fila «Lo básico al mes» con el total queda pegada encima del teclado, como en la foto A. «Guardar» se queda en su lugar, al final, como en la foto A.
+- **d. El nombre del grupo, como texto.** En «Cuánto va a cada grupo» el nombre se ve como texto, con una raya de puntos debajo, del ancho del nombre, y sin caja (sin borde y sin fondo). Es el mismo campo de hoy: se toca, se escribe y se guarda igual (máximo 30 letras; vacío, muestra el nombre de siempre en gris). Con el foco, se ve como los otros campos, con borde y anillo, para que se note que se está escribiendo. Esto reemplaza, solo para el nombre, la 3A de la v7.80.1 (Wilmer, 29 oct, 08:14:42Z: el borde y el fondo de los otros campos).
+
+### 6aw.3 · Decisiones de quien construye [99-Q] (sin pregunta; Wilmer las puede cambiar)
+- **99-Q1. Tocar afuera sigue cerrando** una hoja con algo escrito. Lo aprobado habla solo de arrastrar. Si Wilmer quiere que tampoco cierre tocar afuera, es otra pregunta.
+- **99-Q2. En «Cuánto va a cada grupo», solo el total va encima del teclado**, como en la foto A que eligió Wilmer. Con el teclado abierto quedan unos 578 px a 440 × 956; con el total y «Guardar» juntos pegados abajo se perderían unos 80 px más de grupos.
+- **99-Q3. La línea «Hoy tenés … de lo básico»** se queda (6v.2 f: el contenido no cambia). La maqueta no la muestra porque en sus datos los grupos ya suman lo básico, y entonces la app tampoco la muestra.
+
+### 6aw.4 · Textos
+No hay frases nuevas.
+
+### 6aw.5 · Cómo se prueba (la prueba la escribe otro, desde este texto y sin ver el código)
+- **a.** En «Ya pagué», «Anotar un pago extra», «Gasto del año» y la de un grupo del PRO: con un monto escrito, arrastrar 200 px hacia abajo deja la hoja abierta y en su lugar; sin escribir nada, la cierra. Escribir y volver al valor de antes cuenta como nada escrito. Una pantalla no se cierra al arrastrar, como en 6v.
+- **b.** Con un teclado simulado de 378 px a 440 × 956 (un `visualViewport` falso con `height` 578 y su evento `resize`) y el foco en un campo: el borde de abajo de la hoja está a 378 px ± 1 del borde de abajo de la pantalla; su borde de arriba no queda arriba de 0; el botón principal se ve entero entre 0 y 578; en «Ya pagué» con «Cambiar intereses o fecha» abierto, también. Al quitar el teclado simulado, la hoja vuelve a terminar abajo.
+- **c.** En «Cuánto va a cada grupo» con el teclado simulado y el foco en el primer monto: la fila de `#bgSum` se ve entera justo encima del teclado; al escribir un monto, el total cambia ahí.
+- **d.** El nombre del grupo sin foco: sin borde visible y fondo transparente, raya de puntos debajo, y su ancho no pasa del ancho del texto más 16 px. Con el foco, el borde se ve. Escribir otro nombre y «Guardar» lo guarda, como hoy.
+- **e.** Cada prueba falla con la v7.98. Se mide a 320, 390 y 440, de día y de noche, en español y en inglés. Al día: `botonestest`, `margenestest`, `v710` y las que midan estas hojas. Caché `homecoming-v7.99`.
+- **No comprobado en iPhone:** el teclado de verdad (alto, la barra de arriba con ∧ ∨ ✓, y cómo Safari corre lo visible al tocar un campo), ni en Android.
