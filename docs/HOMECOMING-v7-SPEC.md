@@ -4998,7 +4998,7 @@ No hay frases nuevas.
 ### 6az.1 · Decidido (con la hora)
 - Propuesta: `/mnt/project-files/app/tour-propuesta-v799/PROPUESTA.md` (revisada por Fable en dos rondas: `/mnt/project-files/revision/tour-propuesta-revisor-2026-11-04.md`). Wilmer, chat del project: «Ok aprobado todo esto» (4 nov 18:05:11Z) y, al preguntarle si incluía el tour, «Sip incluso» (19:15:11Z), con lo recomendado. «Prefiero ver el tour vivo que leerlo» (19:15:23Z): se sube a beta-prueba para que lo vea, y lo que cambie va en la versión siguiente.
 - Los textos del PRO son los aprobados el 29 oct (3A), en español y en inglés (página de Diseño https://claude.ai/artifact/AZDMhUpT1ApyaVVi49dktH y `PARA-APP.md`, punto 4).
-- **Pendiente (tarjeta en el hilo de App, 19:15Z):** volver a mostrar una vez los recorridos nuevos a quien ya vio los viejos. Se construye con lo recomendado («Sí, una vez», 6az.4). Si Wilmer elige «No», sale.
+- **Volver a mostrar los recorridos nuevos a quien ya vio los viejos:** Wilmer eligió «No» (4 nov 21:09:07Z, tarjeta en el hilo de App). Ver 6az.5.
 - **Pendiente (tarjeta P102):** esconder «Pegar lo del banco» en la beta. Mientras no conteste, el paso 4 del PRO sale (el botón existe).
 
 ### 6az.2 · Hoy, Deudas y Tu plata
@@ -5030,12 +5030,9 @@ No cambian.
   | 4 | «Pegar lo del banco». Si el botón no está, el paso no sale | `pro_t4_t` «Pegá lo del banco» / «Paste from your bank»; `pro_t4_b` «Cuando pagás con tarjeta, el banco te manda un mensaje o un correo. Copialo, tocá acá y pegalo en el cuadro. La app saca el monto y el comercio.» / «When you pay by card, your bank sends you a text or an email. Copy it, tap here and paste it in the box. The app picks out the amount and the store.» |
 - El motor del recorrido hoy solo hace latir «Ya pagué». Se generaliza: cada paso puede decir qué elemento late. Nada más cambia en el motor.
 
-### 6az.5 · Una vez más a quien ya los vio (con lo recomendado, ver 6az.1)
-- Quien ya había visto el recorrido de Progreso ve el nuevo una vez, la próxima vez que abra Progreso.
-- Quien ya tenía los montos de los grupos guardados ve el del PRO una vez, la próxima vez que abra Tu plata con el PRO activo.
-- Se guarda una marca en los datos del teléfono para que no salga dos veces. No toca el respaldo de otro teléfono más que como cualquier otra marca de recorrido.
-- **Cómo se guarda (v7.100):** como las demás, en las marcas de los consejos de este teléfono (`S.tips`, que no viajan al otro teléfono). Progreso cambia de nombre de marca (`progress2`; la vieja, `progress`, ya no cuenta), igual que Tu plata en la v7.34 (`money`). El PRO tiene la suya (`pro`). «Ver el recorrido otra vez» las borra todas, como hoy, y «Borrar todo» también.
-- **Cuándo sale el del PRO:** en Tu plata, con el PRO activo y los grupos guardados, cuando el recorrido de Tu plata ya se vio y el del PRO todavía no. Por eso sale al volver de «Guardar» la primera vez, la próxima vez que se abra Tu plata (quien ya tenía grupos), y después del de Tu plata cuando se ve otra vez.
+### 6az.5 · A quien ya los vio: no se vuelven a mostrar (Wilmer, «No», 4 nov 21:09:07Z)
+- No se vuelve a mostrar. Quien ya vio el recorrido de Progreso de antes no ve el nuevo solo; quien ya tenía los montos de los grupos guardados no ve el del PRO solo. Los dos se ven solo con «Ver el recorrido otra vez» o «¿Cómo funciona esta pantalla?».
+- **Cómo se construye (v7.100):** la marca de Progreso es la misma de antes (`S.tips.progress`): quien la tiene, ya lo vio. El del PRO sale solo una vez, al volver de «Guardar» la primera vez que se guardan los montos (antes no había grupos guardados); queda pendiente en este teléfono (`S.proTour`, que no viaja al otro teléfono) hasta que se ve o se salta. Y sale después del de Tu plata cuando ese se ve hasta el último paso con el PRO activo y grupos guardados: así lo trae «Ver el recorrido otra vez» (6az.4) y también «¿Cómo funciona esta pantalla?» en Tu plata. «Borrar todo» quita lo pendiente.
 
 ### 6az.6 · Textos
 Frases nuevas, ES y EN: `ct_prog_tl_t`, `ct_prog_tl_b`, `ct_prog_fd_t`, `ct_prog_fd_b`, `ct_prog_fdn_b` (aprobadas con la propuesta) y `pro_t1_t` a `pro_t4_b` (3A, 29 oct). `ct_prog1_*` y `ct_prog2*` se quedan.
@@ -5043,7 +5040,6 @@ Frases nuevas, ES y EN: `ct_prog_tl_t`, `ct_prog_tl_b`, `ct_prog_fd_t`, `ct_prog
 ### 6az.7 · Cómo se prueba (la escribe otro, desde este texto)
 - Progreso, con datos de ejemplo y sin deudas, con y sin pagos, con y sin lo básico: el número de pasos, lo que ilumina cada uno y su texto, ES y EN.
 - El PRO: sale una vez al guardar los montos la primera vez; no sale la segunda; sus 4 pasos (3 si no está «Pegar lo del banco»); el paso 2 late.
-- 6az.5: con una marca vieja de recorrido visto, el nuevo sale una vez y después no.
 - Ningún paso de ninguna pestaña deja la tarjeta a más de 24 px del marco, ni lo tapa, a 320, 390 y 440, de día y de noche.
 - Cada prueba falla con la v7.99. Caché `homecoming-v7.100`.
 - **No comprobado en iPhone.**
