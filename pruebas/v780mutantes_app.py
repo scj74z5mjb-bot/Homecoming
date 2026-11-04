@@ -43,7 +43,7 @@ M = {
     # ---- bg_all_one
     # ---- 80-Q9 · «Cuánto va a cada grupo»
     'q9_sin_placeholder': ('placeholder="${t(BG_NK[g.id])}" maxlength="30"', 'maxlength="30"', ['c11']),
-    'q9_sin_foco_en_el_monto': ("{k:'bgsplit',f:()=>shBgSplit(true)},'input[id^=bgA_]');}", "{k:'bgsplit',f:()=>shBgSplit(true)});}", ['c11']),
+    'q9_sin_foco_en_el_monto': ("{k:'bgsplit',f:()=>shBgSplit(true)},'input[id^=bgA_]');", "{k:'bgsplit',f:()=>shBgSplit(true)});", ['c11']),  # v7.99: el ancla ya no termina en «}» (6aw.2 d mide los nombres después de abrir); edición del hilo de App, solo el ancla
     'q9_nombre_de_fabrica_como_valor': ('value="${esc(g.n)}" placeholder', 'value="${esc(g.n||t(BG_NK[g.id]))}" placeholder', ['c11']),
     # ---- 80-Q10 · botones de color
     'q10_boton_de_color_cuadrado': (".bg-cbtn{flex:none;width:48px;height:48px;border-radius:50%", ".bg-cbtn{flex:none;width:48px;height:48px;border-radius:8px", ['c11']),
