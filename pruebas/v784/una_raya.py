@@ -82,7 +82,7 @@ MONTAR = """(c)=>{loadDemo('base');S.lang='es';S.theme=c.theme;S.onboarded=true;
 
 MEDIR = """(c)=>{const q=s=>document.querySelector(s);const card=q('#payOrder');if(!card)return {card:null};
   const tot=q('#payOrder #mnTot'),hint=q('#payOrder #pfOkHint'),fila=q('#payOrder .doors.mv-row .door'),dl=fila?fila.querySelector('.dl'):null;
-  const arriba=c.pro?hint:tot;if(arriba)arriba.scrollIntoView({block:'center'});
+  const arriba=hint||tot;   /* v7.87 · 6ad.3: la frase del ✓ sale con tarjeta, con el PRO o sin él */if(arriba)arriba.scrollIntoView({block:'center'});
   const R=e=>{if(!e)return null;const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom}};
   const cs=getComputedStyle(card);
   return {card:R(card),pad_l:parseFloat(cs.paddingLeft),pad_r:parseFloat(cs.paddingRight),bw:parseFloat(cs.borderLeftWidth),
@@ -171,7 +171,8 @@ async def caso(b, URL, errs, w, tema, pro, R):
 
     R[f'ok_{nombre}_no_alcanza'] = M.get('total_txt') == TX['mn_short']
     R[f'ok_{nombre}_fila'] = M.get('texto_txt') == TX['mv_h']
-    R[f'ok_{nombre}_pro'] = M.get('pro') is pro[1] and M.get('hay_hint') is pro[1]
+    # v7.87 · spec 6ad.3 (línea ~4199): #pfOkHint sale con tarjeta (salario y lo básico), no con el PRO: hay frase del ✓ también sin el PRO; pfReady() sigue siendo el PRO
+    R[f'ok_{nombre}_pro'] = M.get('pro') is pro[1] and M.get('hay_hint') is True
     oscuro = tema[1] == 'dark'
     R[f'ok_{nombre}_tema'] = M.get('tema_oscuro') is oscuro and X.get('lum') is not None and ((X['lum'] < 90) if oscuro else (X['lum'] > 200))
     R[f'ok_{nombre}_una'] = X.get('rayas') == 1
