@@ -5118,6 +5118,11 @@ Frases nuevas, ES y EN: `ct_prog_tl_t`, `ct_prog_tl_b`, `ct_prog_fd_t`, `ct_prog
 - **Textos:** ninguno nuevo; las claves de arriba ya existen en español y en inglés.
 - **Prueba:** fotos antes y después a 320 × 568 y 440 × 956, de día y de noche, en español y en inglés: `/mnt/project-files/app/cajitas-v7101/ronda3/`. Medidas de la regla de espacio con `getBoundingClientRect`. **No comprobado en iPhone.**
 
+### 6ba.10 · Aire del número grande — DECIDIDO (Wilmer, 5 nov 16:24:38Z: «La 2 me gusta y si revisa todo lo que se vea tallado»)
+- Siguiente paso, versión 2: es la regla de 6ba.9 3 (`#sheet h3+.big`, 14 px arriba y 16 px abajo). Ya estaba.
+- Número grande sin cajita con rótulo arriba (`.mx-hero .mx-lab+.big`): 12 px de tinta entre el rótulo y el número y entre el número y lo que sigue (margen 5 px arriba y 6 px abajo, antes 2 y 4). Lo midió Diseño con la tinta de la captura (claude/investigacion-finerd 766b43c6, `tallado/`). Aplica a Pagos de este mes, Qué podés mover, Historial de pagos, el historial de tarjeta y cuotas y Otros.
+- Por día (`#dayHero`) y el encabezado 3 del préstamo (sin rótulo arriba) quedan igual: ya medían unos 12 px.
+
 ### 6ba.4 · Para Wilmer: necesita texto nuevo (no se hizo)
 1. **Lo que debés, deuda por deuda:** «Carro es más de la mitad de lo que debés.» / «La más grande: {name}, con el {pct}…» podría ser una cajita «La más grande · Carro · 57% de lo que debés». Pide el rótulo «La más grande» solo, y la frase cambia al tocar la dona.
 2. **Gasto del año ya pagado:** «Ya anotaste el de dic. 2026 el 10 de octubre de 2026. ¿Es otro pago?» podría ser una cajita «Pagado ✓ · 10 oct. 2026» y la pregunta sola «¿Es otro pago?». Pide la pregunta sola.
