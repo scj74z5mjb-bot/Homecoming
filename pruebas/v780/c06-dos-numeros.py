@@ -15,6 +15,9 @@ G = máx(0, Sg − ess) + O resta de «Lo que te queda» (aquí la tele de ₡30
   respaldo       llega lo básico de otro teléfono (SH_KEYS lleva essentials y no S.pro): B0, y los gastos y los grupos siguen
 Con la v7.70.4 falla: «bgState no existe».
 """
+import os as _o_pegar  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; esta prueba lo enciende con window.HC_PEGAR
+for _k in ('V764_INIT', 'V780_INIT', 'V790_INIT'):
+    _o_pegar.environ.setdefault(_k, _o_pegar.path.join(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__)), *(['..'] if _o_pegar.path.basename(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__))) != 'pruebas' else []), 'pegar_init.js'))
 import os, sys, json, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v780 import *  # noqa: E402,F401,F403

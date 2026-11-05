@@ -54,6 +54,9 @@ Uso (desde pruebas/ o desde cualquier lado):
   SOLO=g04 python v787/gratis.py /tmp/claude-0/w787-antes/app        # uno o varios (coma) · V787_N=40 V787_N2=30 para algo más corto (la cobertura se exige desde 100)
 Cada caso imprime un JSON (ok_* booleanos, info_* datos, _resultado, _comprobaciones); al final, un resumen y `assert` (código de salida distinto de 0 si algo falla).
 """
+import os as _o_pegar  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; esta prueba lo enciende con window.HC_PEGAR
+for _k in ('V764_INIT', 'V780_INIT', 'V790_INIT'):
+    _o_pegar.environ.setdefault(_k, _o_pegar.path.join(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__)), *(['..'] if _o_pegar.path.basename(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__))) != 'pruebas' else []), 'pegar_init.js'))
 import asyncio, copy, json, os, random, sys, time, traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

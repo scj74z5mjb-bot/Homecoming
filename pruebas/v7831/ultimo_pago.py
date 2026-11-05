@@ -1,4 +1,12 @@
 """ultimo_pago.py · prueba de la v7.83.1, spec 6z.8 «Al pagar lo último del mes, Hoy no brinca ni el consejo tapa las pestañas».
+
+PUESTA AL DÍA (v7.91, spec 6ai.2.2): ya no hay transición de vistas; el redibujo de la pila no lleva transition(). Lo que se mide es lo mismo, pero durante la
+salida de la pila: la tarjeta pagada sale como una copia quieta (.pila-out, 700 ms, hacia la derecha) y (1) la franja de las pestañas queda igual que con la
+pantalla quieta, (2) los píxeles del «Ya pagué» viejo (magenta) no salen del rectángulo de esa copia (su getBoundingClientRect en cada cuadro, en vez de la caja de
+vt-focus). Donde abajo dice «transición», «vt-focus» o «vt-tip», léase esa salida. Controles nuevos: salió la copia y no se pidió ninguna startViewTransition.
+(B) pausa las animaciones de la pila (no las ::view-transition-*) y salta el plazo de 1200 ms con que la app quita la copia. Falla con la v7.90 (que aún usa
+la transición: los controles de la copia) y con copias de la v7.95 con el consejo fijo encima de las pestañas, o con un rectángulo magenta que se queda atrás.
+Lo que sigue es el texto original de la v7.83.1.
 Escrita desde el texto de «### 6z.8» del spec por otro agente, sin mirar cómo está hecho el cambio (del código solo saqué selectores e ids).
 
 Qué mide (6z.8, «Prueba (la escribe otro)»): en Hoy, con los datos de ejemplo, se pagan los tres pagos del mes con «Ya pagué» de la tarjeta
@@ -92,20 +100,20 @@ def servir():
 
 # anota cada transición; registra la caja de vt-focus en cada requestAnimationFrame hasta el fin;
 # con window.__pausar, al estar lista pausa las animaciones de ::view-transition-* (B)
-GANCHO = """(()=>{const o=Document.prototype.startViewTransition;window.__vts=[];window.__vt=null;if(!o)return;
+GANCHO = """(()=>{window.__vts=[];window.__vt=null;window.__nvt=0;
  const T=()=>performance.timeOrigin+performance.now();
- window.__caja=()=>{const s=getComputedStyle(document.documentElement,'::view-transition-group(vt-focus)');const w=parseFloat(s.width),h=parseFloat(s.height);
-   if(!(w>0&&h>0))return null;let x=0,y=0;const m=(s.transform||'').match(/matrix\\(([^)]*)\\)/);if(m){const v=m[1].split(',').map(Number);x=v[4];y=v[5]}
-   return [x,y,x+w,y+h]};
- window.__vtAnims=()=>document.getAnimations().filter(a=>a.effect&&(a.effect.pseudoElement||'').indexOf('::view-transition')===0);
- Document.prototype.startViewTransition=function(...a){const r={n:window.__vts.length+1,t0:T(),cajas:[]};window.__vts.push(r);window.__vt=r;
-  const v=o.apply(this,a);let fin=false;
-  v.ready.then(()=>{r.tr=T();const A=window.__vtAnims();
-    r.anims=A.map(x=>({pe:x.effect.pseudoElement,name:x.animationName||''}));
-    if(window.__pausar&&!window.__pausado){window.__pausado=true;A.forEach(x=>x.pause());r.pausado=true}
-    const f=()=>{if(fin)return;const c=window.__caja();if(c)r.cajas.push([T(),c]);requestAnimationFrame(f)};f();
-  }).catch(e=>{r.err=String(e)});
-  v.finished.then(()=>{fin=true;r.tf=T()}).catch(e=>{r.err=String(e)});return v}})()"""
+ const o=Document.prototype.startViewTransition;
+ if(o)Document.prototype.startViewTransition=function(...a){window.__nvt++;return o.apply(this,a)};   /* v7.91 · 6ai.2.2: solo se cuenta; ya no hay transición de vistas */
+ window.__caja=()=>{const e=document.querySelector('#view .pila-out');if(!e)return null;const b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom]};
+ window.__vtAnims=()=>document.getAnimations().filter(a=>{const e=a.effect&&a.effect.target;return e&&e.closest&&e.closest('#view .pila')});
+ const esCopia=n=>n.nodeType===1&&(n.matches('.pila-out')||!!n.querySelector('.pila-out'));
+ const ob=new MutationObserver(ms=>{for(const m of ms){
+   for(const n of m.addedNodes){if(esCopia(n)&&!window.__vt){const r={n:window.__vts.length+1,t0:T(),cajas:[]};r.tr=r.t0;window.__vts.push(r);window.__vt=r;
+     if(window.__pausar&&!window.__pausado){window.__pausado=true;window.__vtAnims().forEach(x=>x.pause());r.pausado=true}
+     let fin=false;r.stop=()=>{fin=true};
+     const f=()=>{if(fin)return;const c=window.__caja();if(c)r.cajas.push([T(),c]);requestAnimationFrame(f)};f();}}
+   for(const n of m.removedNodes){if(esCopia(n)&&window.__vt){window.__vt.tf=T();window.__vt.stop&&window.__vt.stop();window.__vt=null}}}});
+ ob.observe(document,{childList:true,subtree:true});})()"""
 
 MONTAR = """(c)=>{loadDemo('base');S.lang='es';S.theme=c.theme;S.onboarded=true;S.toured=true;S.nameAsked=true;S.planDone=true;
   S.tips={today:true,debts:true,money:true,savings:true,progress:true};save(true);try{applyTheme()}catch(e){}
@@ -211,9 +219,9 @@ def controles(R, n, W, tema, E0, E1, vt, antes, desp):
         sum(1 for x in mp0 if not x['paid']) == 1 and sum(1 for x in mp1 if not x['paid']) == 0 and \
         bool(E0['boton']) and not E1['boton'] and E1['tab'] == 'today' and not E1['hoja']
     R[f'ok_control_{n}_consejo_cruza_las_pestanas'] = cruza(E1['tip'], E1['tabs'])
-    pes = [a.get('pe') or '' for a in vt.get('anims', [])]
-    R[f'ok_control_{n}_hubo_transicion_con_tarjeta_y_consejo'] = bool(vt.get('t0')) and 'tf' in vt and not vt.get('err') and \
-        any('vt-focus' in p for p in pes) and any('vt-tip' in p for p in pes)
+    # v7.91 · spec 6ai.2.2: ya no hay transición de vistas (vt-focus / vt-tip). El último pago saca la tarjeta pagada como una copia quieta (.pila-out)
+    # que se va hacia la derecha; el control es que esa copia salió (con su principio y su fin) y que no se pidió ninguna startViewTransition.
+    R[f'ok_control_{n}_salio_la_copia_y_ninguna_transicion_de_vistas'] = bool(vt.get('t0')) and 'tf' in vt and len(vt.get('cajas') or []) >= 5 and vt.get('nvt') == 0
     bx0, by0, bx1, by1 = recorte(E0['boton'] or [0, 0, 0, 0], W, 10 ** 6)
     area = max(1, (bx1 - bx0) * (by1 - by0))
     R[f'ok_control_{n}_marca_se_ve_antes_y_no_despues'] = int(magenta(antes[by0:by1, bx0:bx1]).sum()) >= .6 * area and \
@@ -259,7 +267,7 @@ async def main():
                 ahora = await pg.evaluate("()=>performance.timeOrigin+performance.now()")
                 t2 = time.time() * 1000
                 desfase = ahora - (t1 + t2) / 2
-                vt = await pg.evaluate("(k)=>window.__vts[k]||{}", k)
+                vt = await pg.evaluate("(k)=>({...(window.__vts[k]||{}),stop:undefined,nvt:window.__nvt})", k)
                 n_vt = await pg.evaluate("(k)=>window.__vts.length-k", k)
                 E1, desp = await despues_quieto(pg)
                 ref_estable = controles(R, n, W, tema, E0, E1, vt, antes, desp)
@@ -324,7 +332,9 @@ async def main():
                 n = f'{t}_cuadro_por_cuadro'
                 e0 = len(errs)
                 ctx, pg, E0, antes, k = await preparar(b, URL, W, H, tema, errs)
-                await pg.evaluate("()=>{window.__pausar=true}")
+                # la app quita la copia a los 1200 ms por si falla onfinish; con las animaciones pausadas (33 fotos tardan más) se salta ese plazo, y al seguir la quita onfinish.
+                # Se envuelve aquí y no en el script de inicio porque pg.clock lo reemplaza al cargar.
+                await pg.evaluate("()=>{window.__pausar=true;const st=window.setTimeout;window.setTimeout=function(f,ms,...r){if(window.__pausar&&ms===1200)return 0;return st.call(this,f,ms,...r)}}")
                 await pg.click('#sheet [data-action=pay-confirm]')
                 ok_pausa = True
                 try:
@@ -341,7 +351,7 @@ async def main():
                     await pg.wait_for_function("(k)=>window.__vts[k]&&window.__vts[k].tf", arg=k, timeout=6000)
                 except Exception:
                     pass
-                vt = await pg.evaluate("(k)=>window.__vts[k]||{}", k)
+                vt = await pg.evaluate("(k)=>({...(window.__vts[k]||{}),stop:undefined,nvt:window.__nvt})", k)
                 n_vt = await pg.evaluate("(k)=>window.__vts.length-k", k)
                 E1, desp = await despues_quieto(pg)
                 ref_estable = controles(R, n, W, tema, E0, E1, vt, antes, desp)

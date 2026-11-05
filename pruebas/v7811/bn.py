@@ -59,6 +59,7 @@ async def pagina(b):
     ctx = await b.new_context(viewport={'width': 440, 'height': 956}, device_scale_factor=2, is_mobile=True, has_touch=True,
                               locale='es-CR', timezone_id='America/Costa_Rica', service_workers='block', reduced_motion='reduce')
     ctx.set_default_timeout(10000); ctx.set_default_navigation_timeout(60000)
+    await ctx.add_init_script('window.HC_PEGAR=true')  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; esta prueba lo enciende
     pg = await ctx.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)[:300]))

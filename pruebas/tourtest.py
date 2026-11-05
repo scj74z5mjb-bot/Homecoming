@@ -24,7 +24,8 @@ CHROME=_os.environ.get('CHROME') or None
 #   chica:  a 320 × 568 y acostado (932 × 430), cada paso y consejo: la tarjeta no tapa lo iluminado salvo que sea muy alto de verdad (no caben
 #           juntos ni con la tarjeta compacta); a 320 el paso 3 de Hoy deja la cajita «Hasta tu día de pago» entera a la vista (ronda 1 del adversario; v7.64: «Ver de dónde sale» se fue, 6m.1 g)
 #   tarrito: Progreso desde el fondo de la página: el tarrito llega con jarPop mientras se coloca el marco; pegado en cada cuadro, 9 px en reposo,
-#           la página no vuelve para atrás (ronda 1 del adversario)
+#           la página no vuelve para atrás (ronda 1 del adversario). v7.100 (spec 6az.3): el marco va alrededor de #jarHero entero; si no cabe con la
+#           tarjeta, cortado y la tarjeta 10 px debajo del corte
 #   aparece: la tarjeta del recorrido (con más de 5 % de opacidad) nunca pasa por encima del marco, tampoco al abrir ni al pasar de paso (ronda 3);
 #           la copia de la que se va (140 ms desvaneciéndose) se cuenta aparte
 #   girar: girar el teléfono con un paso abierto: el marco va de una vez a su lugar, pegado en cada cuadro como se pinta (ronda 3).
@@ -100,8 +101,9 @@ def tapa(f):
   if f['side']=='tall':
     big=f['big']
     # ronda 1 del adversario: «muy alto» tiene que ser de verdad (lo iluminado y la tarjeta no caben juntos entre el tope y las pestañas),
-    # y con la tarjeta compacta: 230 px como mucho (la de siempre mide 241–320; la compacta, 152–223 en español y en inglés)
-    if not muy_alto(f) or (c[3]-c[1])>230 or m is None: return True
+    # v7.87 · spec 6ad.3 (v7.95: la tarjeta compacta de Tu plata mide 247 px por el texto de pp_ct_mn1_b; el spec, líneas 350 y 825, no pone un alto máximo a la tarjeta):
+    # se quitó el tope de 230 px. Lo que pide el spec sigue midiéndose abajo: la tarjeta no toca el marco, el monto queda dentro y se ven 120 px de marco
+    if not muy_alto(f) or m is None: return True
     return r[1]<-1 or m[3]>c[1]+0.5 or m[3]-max(m[1],0)<120 or (big is not None and big[3]>m[3]-3)
   oy=min(c[3],r[3]+P)-max(c[1],r[1]-P); ox=min(c[2],r[2]+P)-max(c[0],r[0]-P)
   return oy>0.5 and ox>0.5
@@ -569,8 +571,30 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
 
     # 9) el tarrito (ronda 1 del adversario): Progreso, al fondo de la página, «¿Cómo funciona esta pantalla?». El tarrito llega con jarPop (lo agranda 3 %)
     #    mientras el marco se coloca: en cada cuadro el marco a ≤ 1 px, al final a 9 px por cada lado, y la página nunca vuelve para atrás (antes: 3–7 px corrido y un salto de 7–8 px)
+    #    v7.100 · spec 6az.3: el paso 1 ilumina la tarjeta entera (#jarHero: dibujo, horas, «Faltan…» y la barra), no solo el dibujo. Se mide contra #jarHero
+    #    (no contra lo que la app dice que ilumina): a 9 px a la izquierda, arriba y a la derecha en cada cuadro; abajo, a 9 px si #jarHero, su marco, los 10 px
+    #    y la tarjeta caben entre el tope y las pestañas, y si no (nota «Más alto que la pantalla»), cortado antes del final de #jarHero, con al menos 120 px de
+    #    marco a la vista y la tarjeta 10 px (±1) debajo del corte; el borde de abajo no se mueve respecto de #jarHero (≤ 1 px) entre cuadros, y la tarjeta
+    #    nunca se monta sobre el marco. Con la v7.99 falla (el marco iba alrededor del dibujo)
     if not SOLO or SOLO=='tarrito':
       res={}
+      RECJ=REC.replace("r:box(el),","r:box(el),j:(q=>q?box(q):null)(document.getElementById('jarHero')),co:c.hidden?0:+getComputedStyle(c).opacity,",1)   # el mismo grabador, con la caja de #jarHero y la opacidad de la tarjeta
+      assert RECJ!=REC
+      def cabe_j(f):
+        # nota de 6az.3 «Más alto que la pantalla»: #jarHero con su marco (9 px arriba y abajo), los 10 px y la tarjeta caben entre el tope (8 px) y 10 px sobre las pestañas
+        c,j=f['c'],f['j']
+        return c is not None and (j[3]-j[1])+2*P+10+(c[3]-c[1]) <= (f['tabs']-10)-8+0.5
+      def lados_j(f):
+        # la raya a 9 px de #jarHero a la izquierda, a la derecha y arriba (si cae en la pantalla)
+        j,m,vh,vw=f['j'],f['m'],f['vh'],f['vw']
+        e=[max(0,j[0]-P),j[1]-P,min(vw,j[2]+P)]
+        d=max(abs(m[0]-e[0]),abs(m[2]-e[2]))
+        if 0<=e[1]<=vh: d=max(d,abs(m[1]-e[1]))
+        return round(d,2)
+      def tapa_j(f):
+        # la tarjeta encima del marco, con los dos a la vista (más de 5 % de opacidad, como «aparece»: con SW_VIAJE la tarjeta viaja apagada)
+        c,m=f['c'],f['m']
+        return c is not None and f.get('co',1)>0.05 and f.get('op',1)>0.05 and min(c[3],m[3])-max(c[1],m[1])>0.5 and min(c[2],m[2])-max(c[0],m[0])>0.5
       for W,H in TAMANOS:
         for tema in TEMAS:
           ctx,pg,errs,cdp=await nueva(W,H,tema)
@@ -583,7 +607,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           # de la serie, a 430). Ahora, en la misma tarea en que llega jar-pop, la página baja al fondo y se toca «¿Cómo funciona esta pantalla?»: el redibujo va
           # antes y el rebose cae 430 ms después, con el marco colocándose, que es lo que esta parte quiere ver. Quien mira jar-pop se pone antes de tocar
           # Progreso (si se pone después, con la máquina cargada jar-pop puede haber llegado ya). Si jar-pop no llega en 6 s, falla (al_llenarse: false). Mismas medidas
-          await pg.evaluate(REC)
+          await pg.evaluate(RECJ)
           await pg.evaluate("""(()=>{window.__pop=null;const v=document.getElementById('view');
             const mo=new MutationObserver(()=>{if(window.__pop||tab!=='progress'||!document.querySelector('#jarHero .jar-pop'))return;mo.disconnect();window.__pop=performance.now();
               scrollTo(0,document.documentElement.scrollHeight);document.querySelector('[data-tt=progress]').click();});
@@ -593,14 +617,26 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           try: await pg.wait_for_function("window.__pop!==null",timeout=6000); al_llenarse=await pg.evaluate("typeof window.__pop==='number'&&tourI>=0")
           except Exception: al_llenarse=False
           await pg.wait_for_timeout(2500)
-          rec=[f for f in await pg.evaluate("(window.__on=false,__rec)") if 'err' not in f]
-          fin=await pg.evaluate("(()=>{if(tourI<0||!tourEl())return null;const r=tourEl().getBoundingClientRect(),a=document.querySelector('.tour-c0').getBoundingClientRect(),b=document.querySelector('.tour-c3').getBoundingClientRect();return [r.left-a.left,r.top-a.top,b.right-r.right,b.bottom-r.bottom].map(x=>Math.round(x*10)/10)})()")
+          rec=[f for f in await pg.evaluate("(window.__on=false,__rec)") if 'err' not in f and f.get('j') and f.get('m')]
+          # al final: de #jarHero a la raya de afuera, [izquierda, arriba, derecha, abajo], y de la raya de abajo a la tarjeta
+          fin=await pg.evaluate("(()=>{const j=document.getElementById('jarHero');if(tourI<0||!j)return null;const r=j.getBoundingClientRect(),a=document.querySelector('.tour-c0').getBoundingClientRect(),b=document.querySelector('.tour-c3').getBoundingClientRect(),c=document.getElementById('tour').getBoundingClientRect();return {lados:[r.left-a.left,r.top-a.top,b.right-r.right,b.bottom-r.bottom].map(x=>Math.round(x*10)/10),a_la_tarjeta:Math.round((c.top-b.bottom)*10)/10,marco_visible:Math.round((b.bottom-Math.max(a.top,0))*10)/10,alto:Math.round(r.height)}})()")
+          u=rec[-1] if rec else None
+          cabe=bool(u) and cabe_j(u)
+          if fin is None: reposo_bien=False
+          elif cabe: reposo_bien=all(abs(x-P)<=1 for x in fin['lados'])
+          else: reposo_bien=(all(abs(x-P)<=1 for x in fin['lados'][:3]) and fin['lados'][3]<P-1 and abs(fin['a_la_tarjeta']-10)<=1
+                             and fin['marco_visible']>=min(120,fin['alto']+2*P)-1)
+          abajo=[round(f['m'][3]-f['j'][1],1) for f in rec]   # la raya de abajo medida desde el tope de #jarHero: quieta entre cuadros
+          if cabe: abajo_mal=max(abs(f['m'][3]-(f['j'][3]+P)) for f in rec) if rec else 999
+          else: abajo_mal=(max(abajo)-min(abajo)) if abajo else 999
           popo=await pg.evaluate("!!document.querySelector('#jarHero.full')")
           ys=[f['sy'] for f in rec]; dirs=[b-a for a,b in zip(ys,ys[1:]) if abs(b-a)>=1]
           vuelve=any((x>0)!=(dirs[0]>0) for x in dirs) if dirs else False
-          ds=[desfase(f) for f in rec] or [999]   # sin cuadros (el recorrido no se abrió): falla, no se cae
-          res[f'{W}_{tema}']={'cuadros':len(rec),'peor_desfase_px':max(ds) if ds else None,'reposo':fin,'pagina_vuelve':vuelve,'tarrito_lleno':popo,'tapa':sum(1 for f in rec if tapa(f)),'al_llenarse':al_llenarse}
-          if not popo or not al_llenarse or not rec or max(ds)>1 or fin is None or any(abs(x-P)>1 for x in fin) or vuelve or res[f'{W}_{tema}']['tapa'] or errs: malos.append(('tarrito',W,tema,res[f'{W}_{tema}'],errs))
+          ds=[lados_j(f) for f in rec] or [999]   # sin cuadros (el recorrido no se abrió): falla, no se cae
+          R.setdefault('tarrito_tapa_cuadros',{})[f'{W}_{tema}']=[{'t':round(f['t']-rec[0]['t']),'m':[round(x) for x in f['m']],'c':[round(x) for x in f['c']],'co':f.get('co'),'op':f.get('op')} for f in rec if tapa_j(f)][:4]
+          res[f'{W}_{tema}']={'cuadros':len(rec),'peor_desfase_px':max(ds) if ds else None,'abajo':'entero' if cabe else 'cortado (no cabe)','peor_abajo_px':round(abajo_mal,2),
+                              'reposo':fin,'reposo_bien':reposo_bien,'pagina_vuelve':vuelve,'tarrito_lleno':popo,'tapa':sum(1 for f in rec if tapa_j(f)),'al_llenarse':al_llenarse}
+          if not popo or not al_llenarse or not rec or max(ds)>1 or abajo_mal>1 or not reposo_bien or vuelve or res[f'{W}_{tema}']['tapa'] or errs: malos.append(('tarrito',W,tema,res[f'{W}_{tema}'],errs))
           await ctx.close()
       R['tarrito']=res
 

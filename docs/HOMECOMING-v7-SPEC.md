@@ -3719,7 +3719,7 @@ Reemplaza la forma del PRO de la v7.70 (6q) en Tu plata. Lo de 6q que no se nomb
 4. **«Color de {grupo}»:** 5 círculos con su nombre debajo, el elegido con un borde de 3 px en `--text`, una cajita de muestra y «Listo».
 5. **Al activar el PRO** se abre «Cuánto va a cada grupo» (B0).
 6. **Las puertas:** tocar «Lo básico» en Hoy, o la fila «Anotá lo que gastás» de su hoja, lleva a la tarjeta. Con el PRO apagado, todo queda como hoy.
-7. **El recorrido del PRO** sale al guardar los montos la primera vez, en 3 pasos: la tarjeta, una cajita y «Pegar lo del banco». Sus textos van en una tanda aparte, con fotos.
+7. **El recorrido del PRO** sale al guardar los montos la primera vez, en 4 pasos: la tarjeta, una cajita, «Cambiar montos» y «Pegar lo del banco» (cambiado por 6az.4, v7.100; eran 3). Los textos son los aprobados el 29 oct (3A).
 
 ### 6u.5 · Los textos nuevos (regla 7; Wilmer los aprueba con las fotos de lo construido)
 | Clave | Español | Inglés |
@@ -4049,7 +4049,7 @@ Con los datos de ejemplo y reloj fijo: la tarjeta está entre el tarrito y «Log
 - **Ahora, Tu plata:** sale la tarjeta del ahorro entera (y con ella la fila «Cómo va tu ahorro ›»). Queda la fila «Ahorro de emergencia» de «Tu mes» (`mn_o_fund`, con «Apartado ✓» / «Por apartar» y el monto del mes), que desde ahora lleva a Progreso, a la tarjeta del ahorro (`data-tab="progress" data-scroll="fundProg"`), en sus dos formas (una fila o las dos filas de 6t.1).
 - **Subtítulo de Tu plata (`sav_lead`):** «Lo que te queda y tu ahorro.» → **«Lo que te queda este mes.»**; en inglés «What you have left and your savings.» → **«What you have left this month.»** [aprobado: tarjeta 20:06:03Z].
 - **Texto que sale:** `sav_how` («Cómo va tu ahorro» / «How your savings are going») ya no se usa; se quita del diccionario en los dos idiomas (paridad 1:1).
-- **No cambia:** las cuentas (saldo, meses, escalones, entradas y salidas, «Lo que te queda», la fila de «Tu mes»), las hojas de «Agregué», «Usé», «Siguiente paso» y «Entradas y salidas», los próximos pasos que abren «Agregué», los logros del ahorro, el recorrido (ningún paso apunta a la tarjeta del ahorro) y los gastos del año de Tu plata.
+- **No cambia:** las cuentas (saldo, meses, escalones, entradas y salidas, «Lo que te queda», la fila de «Tu mes»), las hojas de «Agregué», «Usé», «Siguiente paso» y «Entradas y salidas», los próximos pasos que abren «Agregué», los logros del ahorro, el recorrido (ningún paso apunta a la tarjeta del ahorro; desde la v7.100 el paso 3 de Progreso sí, 6az.3) y los gastos del año de Tu plata.
 
 ### 6z.2 · Prueba (la escribe otro, desde este texto)
 Con los datos de ejemplo y reloj fijo, a 320, 390 y 440 px, de día y de noche, ES y EN: en Tu plata no hay tarjeta del ahorro, ni saldo del ahorro, ni «Agregué»/«Usé», ni «Cómo va tu ahorro»; el subtítulo dice el texto nuevo; la fila «Ahorro de emergencia» de «Tu mes» lleva a Progreso con la tarjeta del ahorro a la vista (también con la forma de dos filas). En Progreso hay una sola tarjeta del ahorro, con el chanchito, el saldo, la línea de meses, la barra, «Agregué», «Usé», «Siguiente paso» y «Entradas y salidas», en ese orden; «Agregué» y «Usé» abren sus hojas, guardar cambia el saldo en la tarjeta y al cerrar la hoja se vuelve a Progreso; sin lo básico, la frase y el botón. El saldo grande del ahorro sale una sola vez en toda la app fuera de las hojas. Nada fuera de pantalla a 320. Paridad ES/EN sin `sav_how`. Falla con la v7.82.1.
@@ -4939,3 +4939,112 @@ Wilmer eligió «B · Como está» en la tarjeta «¿Quitamos el dibujo de la pi
 - A 320 de ancho (en la práctica, el iPhone SE de primera generación) la pila de Hoy sigue con su dibujo, y «Ya pagué» puede quedar en parte bajo las pestañas: hay que bajar un poco para tocarlo. Medido en Chromium con la app instalada (20 px arriba, 0 abajo): 9 px tapados con los datos de ejemplo; con la medida de 6m.1 c (47 arriba y 34 abajo), 70. Viene del dibujo (v7.91) y de «Toca pagar el {día} de {mes}» en dos renglones (v7.93).
 - Esto reemplaza, solo a 320 de ancho y solo para «Ya pagué» en la pila de Hoy, lo que pedían 6m.1 c («cabe entero arriba de las pestañas») y 6ai.1.3 («a 320 × 568 «Ya pagué» queda entero»). De 360 de ancho en adelante sigue valiendo: tiene que caber entero.
 - Pruebas: `v764/q08` y `v765/t65-nombre` dejan de exigirlo a 320 y lo siguen exigiendo de 360 en adelante (otro agente; se cita 6au).
+
+## 6aw, v7.99 (4 nov) · Hojas con campos y el teclado; el nombre del grupo como texto (navegación, pasos 3 y 5)
+
+### 6aw.1 · Decidido (con la hora)
+- Wilmer aprobó el paquete de navegación (29 oct, 17:50:34Z y 18:21:59Z: «Sí, estoy de acuerdo con la propuesta… hagámoslo y luego decidimos»). Sus pasos 3 y 5 (`PARA-APP.md`, rama de Diseño): «Toda hoja con campos: no se cierra al arrastrar si hay algo escrito; si con teclado no cabe, sube hasta arriba con «Guardar» y el total encima del teclado» y «En «Cuánto va a cada grupo»: el nombre del grupo se ve como texto y no como segunda caja (maqueta m-1-nuevo)».
+- El total encima del teclado: Wilmer eligió A (29 oct, 15:48:00Z; fotos en `/mnt/project-files/app/teclado-29oct/`).
+- Orden después de la v7.98 (relevado por la directora, 4 nov 15:38Z): navegación, después Progreso, después la ronda adversarial.
+
+### 6aw.2 · Qué cambia
+- **a. Una hoja con algo escrito no se cierra al arrastrar.** Vale para toda hoja que no es pantalla (6v) y tiene campos (`input`, `textarea` o `select`). «Algo escrito» quiere decir que el valor de algún campo es distinto del que tenía cuando la hoja se abrió o se volvió a dibujar. Al arrastrar, la hoja sigue al dedo y al soltar vuelve a su lugar, aunque se haya arrastrado más de 90 px. Sin nada escrito, se cierra como hoy. La X, «‹ Atrás», Esc y tocar afuera cierran como hoy.
+- **b. Con el teclado abierto, la hoja termina encima del teclado.** El teclado está abierto cuando un campo de la hoja tiene el foco y lo visible (`visualViewport`) es al menos 120 px más bajo que la pantalla. Entonces:
+  - el borde de abajo de la hoja queda en el borde de arriba del teclado;
+  - si la hoja no cabe, sube hasta arriba de lo visible (con 8 px de aire) y se desliza por dentro;
+  - la fila del botón principal (la primera fila de botones que se ve y tiene un botón lleno, no uno suave; por ejemplo «Guardar», no «Quitar») queda pegada abajo, encima del teclado, mientras se escribe;
+  - el campo con el foco queda a la vista, entre el título y esa fila: al abrir el teclado, al pasar a otro campo y al escribir (si algo de arriba lo empujó, como el aviso de intereses en «Ya pagué»). Un aviso de `visualViewport` sin cambio de campo no mueve la hoja, para que la persona pueda subirla y ver otra cosa (revisor 2, 4 nov).
+  Al cerrar el teclado, la hoja vuelve a como estaba. Con acercamiento de dos dedos (`visualViewport.scale` distinto de 1) no se mueve nada, como en 6m (P15).
+- **c. Las pantallas (6v) también terminan encima del teclado.** En «Cuánto va a cada grupo» la fila «Lo básico al mes» con el total queda pegada encima del teclado, como en la foto A. «Guardar» se queda en su lugar, al final, como en la foto A.
+- **d. El nombre del grupo, como texto.** En «Cuánto va a cada grupo» el nombre se ve como texto gris (`--muted`, como en la maqueta), con una raya de puntos debajo, del ancho del nombre, y sin caja (sin borde y sin fondo). Se puede tocar en 44 px de alto aunque el texto mida menos. Si el nombre no cabe (30 letras a 320), termina en «…» hasta que se toca. El ancho se vuelve a medir cuando llega la letra. Es el mismo campo de hoy: se toca, se escribe y se guarda igual (máximo 30 letras; vacío, muestra el nombre de siempre en gris). Con el foco, se ve como los otros campos, con borde y anillo, para que se note que se está escribiendo. Esto reemplaza, solo para el nombre, la 3A de la v7.80.1 (Wilmer, 29 oct, 08:14:42Z: el borde y el fondo de los otros campos).
+
+### 6aw.3 · Decisiones de quien construye [99-Q] (sin pregunta; Wilmer las puede cambiar)
+- **99-Q1. Tocar afuera sigue cerrando** una hoja con algo escrito. Lo aprobado habla solo de arrastrar. Si Wilmer quiere que tampoco cierre tocar afuera, es otra pregunta.
+- **99-Q2. En «Cuánto va a cada grupo», solo el total va encima del teclado**, como en la foto A que eligió Wilmer. Con el teclado abierto quedan unos 578 px a 440 × 956; con el total y «Guardar» juntos pegados abajo se perderían unos 80 px más de grupos.
+- **99-Q3. La línea «Hoy tenés … de lo básico»** se queda (6v.2 f: el contenido no cambia). La maqueta no la muestra porque en sus datos los grupos ya suman lo básico, y entonces la app tampoco la muestra.
+
+### 6aw.4 · Textos
+No hay frases nuevas.
+
+### 6aw.5 · Cómo se prueba (la prueba la escribe otro, desde este texto y sin ver el código)
+- **a.** En «Ya pagué», «Anotar un pago extra», «Gasto del año» y la de un grupo del PRO: con un monto escrito, arrastrar 200 px hacia abajo deja la hoja abierta y en su lugar; sin escribir nada, la cierra. Escribir y volver al valor de antes cuenta como nada escrito. Un `select` cuenta solo si la persona lo cambió: el valor de antes se toma cuando lo toca (recibe el foco), porque algunas hojas eligen la opción desde el código al abrirse (en «Anotar un pago extra» la deuda ya viene elegida y eso no es «algo escrito»). Una pantalla no se cierra al arrastrar, como en 6v.
+- **b.** Con un teclado simulado de 378 px a 440 × 956 (un `visualViewport` falso con `height` 578 y su evento `resize`) y el foco en un campo: el borde de abajo de la hoja está a 378 px ± 1 del borde de abajo de la pantalla; su borde de arriba no queda arriba de 0; el botón principal se ve entero entre 0 y 578; en «Ya pagué» con «Cambiar intereses o fecha» abierto, también. Al quitar el teclado simulado, la hoja vuelve a terminar abajo.
+- **c.** En «Cuánto va a cada grupo» con el teclado simulado y el foco en el primer monto: la fila de `#bgSum` se ve entera justo encima del teclado; al escribir un monto, el total cambia ahí.
+- **d.** El nombre del grupo sin foco: sin borde visible y fondo transparente, raya de puntos debajo, y su ancho no pasa del ancho del texto más 16 px. Con el foco, el borde se ve. Escribir otro nombre y «Guardar» lo guarda, como hoy.
+- **e.** Cada prueba falla con la v7.98. Se mide a 320, 390 y 440, de día y de noche, en español y en inglés. Al día: `botonestest`, `margenestest`, `v710` y las que midan estas hojas. Caché `homecoming-v7.99`.
+- **No comprobado en iPhone:** el teclado de verdad (alto, la barra de arriba con ∧ ∨ ✓, y cómo Safari corre lo visible al tocar un campo), ni en Android.
+
+## 6ax, v7.99 (4 nov) · La bienvenida sin «Tu compañero financiero»
+- **Decidido:** Wilmer, 4 nov, 15:43:49Z, probando la v7.98: «en la bienvenida vida el texto de tu compañero financiero está cortado, creo que es mejor quitarlo y ya».
+- **Qué cambia:** el paso 0 de la bienvenida ya no muestra la línea de arriba del título (`ob_eyebrow`, «Tu compañero financiero» / «Your financial companion»). El título «Tu ritmo. Tu plan.» queda primero en la calle. Las claves `ob_eyebrow` salen del diccionario en español y en inglés, porque ningún otro lugar las usa, y sale su regla de animación. La escena toma el alto que queda (6p Q, `bzMide`), sin otro cambio.
+- **Arreglo que va con esto (revisor 2, 4 nov):** la calle medía el texto una sola vez y lo centraba sin holgura. Si el texto crecía después (por ejemplo, cuando la letra del teléfono llega tarde), se cortaba la primera línea por arriba. Esa pudo ser la causa del corte que vio Wilmer; no está comprobado en el iPhone. Ahora el texto se centra con margen automático, así que si crece se corta abajo y no arriba, y un `ResizeObserver` vuelve a medir la escena cuando el texto cambia de alto. Con la letra del contenedor no cambia nada (medido a 320, 390 y 440).
+- **No hay frases nuevas.**
+- **Cómo se prueba (la escribe otro):** en el paso 0, a 320, 390 y 440, de día y de noche, en español y en inglés, no hay `.eyebrow` en `.bz-texto` ni el texto de la clave vieja en pantalla; el diccionario no tiene `ob_eyebrow`; «Empezar» se ve entero; falla con la v7.98. Al día: `v772test` (su lista de claves de la bienvenida).
+- **No comprobado en iPhone:** en Chromium la línea no salía cortada (foto a 440 y 320 del 4 nov); Wilmer la vio cortada en su iPhone.
+
+## 6ay, v7.99 (4 nov) · El carro pasa también de noche, con los focos (P101)
+- **Decidido:** Wilmer, 4 nov, 15:50:42Z: «alguien que nunca lo use en modo día, no va a ver el carro». Eligió «Carro de noche con focos» en la tarjeta de App (15:58:31Z). Cambia 6p («de noche… no pasa el carro»).
+- **Arte:** Diseño, con Weave (regla 8), rama `claude/investigacion-finerd` b95eba4a, `docs/investigacion/2026-11-04/carro-noche/`. Ocho piezas nuevas en `app/stk/`: `barrio-carro-{cuerpo,rueda-tras,rueda-del,salpica-1..4}-noche.png`, cada una del mismo tamaño y recorte que la de día, y `barrio-carro-luz-noche.png` (el haz de los focos, el charco de luz en la calle y el brillo del stop). El pozo de los guardabarros es el mismo de día. Las piezas van igual byte por byte a las de Diseño.
+- **Qué se ve:** de noche, el carro pasa igual que de día: una vez por minuto, en 6,9 s, de derecha a izquierda, cae en el hueco y salpica. La luz va delante del carro, hacia donde va. Con «reducir movimiento» no pasa, de día ni de noche.
+- **Cómo está hecho:** al final de la capa de noche (`.bz-capa.bz-noche`) va una copia del bloque del carro de día (`.bz-espejo` con `.bz-carro` y las salpicadas), con las piezas `-noche`. La luz va en su propia copia del espejo y del carro (`.bz-espejo.bz-luz-e`, con el mismo movimiento y el mismo recorte), justo antes del carro de noche, en un `.bz-carro-c` (`left:-4.1%;top:36.774%;width:165.593%`), así que salta con el carro en el hueco. Ese espejo lleva `mix-blend-mode:screen`, para que la poza se siga viendo debajo (recomendación de Diseño). Dentro del carro la mezcla no funcionaba: los `transform` la aislaban y la luz tapaba la poza (lo encontró el revisor el 4 nov; medido en Chromium, de noche a 440 × 956 con la animación congelada a los 5,3 s: con la luz aparte, «screen» y «normal» difieren en unos 12 600 píxeles de la foto; dentro del carro, en unos 740, solo en una franja al pie del carro). La entrada de la bienvenida no espera al carro de noche, que pasa a los 4 s.
+- **Decidido también:** el charco de luz salta con el carro en el hueco y la luz va con `screen`, como recomendó Diseño (Wilmer, chat del project, 4 nov 18:05:11Z: «Ok aprobado todo esto», después de ver el carro de noche; lo relevó la directora).
+- **El service worker** guarda también las 8 piezas nuevas, cada una por separado, como las demás de la calle (6av).
+- **Peso:** 586 KB más de PNG, que se bajan solo con la bienvenida.
+- **Cómo se prueba (la escribe otro):** de noche, a 440, 390 y 320, con las animaciones congeladas durante la pasada (por ejemplo a los 6 y 7 s de abrir): el carro de noche se ve, con las piezas `-noche` y la luz con `screen`; el de día no se ve. De día, al revés. Con «reducir movimiento», ninguno. Las 8 piezas son iguales byte por byte a las del paquete de Diseño, y están en la lista del service worker. Falla con la v7.98.
+- **No comprobado en iPhone.**
+
+## 6az, v7.100 (4 nov) · El recorrido de Progreso y el del PRO (P103 y P045 paso 4)
+
+### 6az.1 · Decidido (con la hora)
+- Propuesta: `/mnt/project-files/app/tour-propuesta-v799/PROPUESTA.md` (revisada por Fable en dos rondas: `/mnt/project-files/revision/tour-propuesta-revisor-2026-11-04.md`). Wilmer, chat del project: «Ok aprobado todo esto» (4 nov 18:05:11Z) y, al preguntarle si incluía el tour, «Sip incluso» (19:15:11Z), con lo recomendado. «Prefiero ver el tour vivo que leerlo» (19:15:23Z): se sube a beta-prueba para que lo vea, y lo que cambie va en la versión siguiente.
+- Los textos del PRO son los aprobados el 29 oct (3A), en español y en inglés (página de Diseño https://claude.ai/artifact/AZDMhUpT1ApyaVVi49dktH y `PARA-APP.md`, punto 4).
+- **Volver a mostrar los recorridos nuevos a quien ya vio los viejos:** Wilmer eligió «No» (4 nov 21:09:07Z, tarjeta en el hilo de App). Ver 6az.5.
+- **«Pegar lo del banco» en la beta (tarjeta P102):** Wilmer eligió «Esconderlo hasta después» (4 nov 21:19:02Z, hilo de App). Se esconde en Tu plata, con el PRO y sin él (6az.8). Con el botón escondido el recorrido del PRO tiene 3 pasos (el 4 no sale) y ningún recorrido habla de pegar.
+
+### 6az.2 · Hoy, Deudas y Tu plata
+No cambian.
+
+### 6az.3 · Progreso: 4 pasos
+| Paso | Ilumina | Texto |
+|---|---|---|
+| 1 | La tarjeta del tarrito entera (`#jarHero`: dibujo, horas, «Faltan…» y la barra) | El de hoy: `ct_prog1_t` / `ct_prog1_b` |
+| 2 | «Tu lista» (`#tuLista`). Si no hay (sin deudas), el paso no sale | **Nuevo** `ct_prog_tl_t`: «Tu lista» / «Your list»; `ct_prog_tl_b`: «Tus deudas en el orden de tu plan, y cuándo terminás cada una.» / «Your debts in your plan's order, and when you finish each one.» |
+| 3 | La tarjeta «Ahorro de emergencia» entera, desde el rótulo hasta «Agregué» y «Usé» | **Nuevo** `ct_prog_fd_t`: «Tu ahorro de emergencia» / «Your emergency savings»; con lo básico anotado, `ct_prog_fd_b`: «Cuando metás o saqués plata del ahorro, anotalo aquí. Las marcas son 1, 2 y 3 meses de lo básico.» / «When you add or take money from your savings, record it here. The marks are 1, 2 and 3 months of your essentials.»; sin lo básico, `ct_prog_fdn_b`: «Cuando metás o saqués plata del ahorro, anotalo aquí.» / «When you add or take money from your savings, record it here.» |
+| 4 | Con pagos anotados, «Deshacer el último pago»; sin pagos, la fila «Tus logros» (`#stkCard`) | Los de hoy: `ct_prog2_t` / `ct_prog2_b`, o `ct_prog2b_t` / `ct_prog2b_b` |
+
+- **El paso que ilumina algo del final de la página no deja la tarjeta flotando.** Entre la tarjeta del paso y el marco hay 24 px o menos, y la tarjeta no tapa el marco. Vale para todos los pasos de las cuatro pestañas, a 320, 390 y 440, de día y de noche.
+- **Nota de construcción (v7.100, sin cambio de texto).** Cómo se cumple la regla de arriba:
+  - **Al final de la página:** si para subir lo iluminado al tope hiciera falta agregar espacio vacío debajo de la página, la página baja hasta el final y la tarjeta va justo encima del marco (o debajo, si ahí cabe), a 10 px. No se agrega espacio gris.
+  - **Más alto que la pantalla** (lo iluminado y la tarjeta no caben entre el encabezado y las pestañas, por ejemplo a 320 × 568): el marco se sigue cortando entre dos filas, como en 6l G, y la tarjeta va 10 px debajo del corte, en vez de quedar pegada a las pestañas. Lo que sigue de lo iluminado debajo de la tarjeta queda oscuro, como antes. A 320 × 568 pasa en el paso 1 del PRO (el marco se corta antes de la primera fila de cajitas) y en el paso 3 de Progreso («Agregué» y «Usé» quedan debajo de la tarjeta). En el paso 2 de Hoy, con los datos de ejemplo, «Ya pagué» sí queda dentro del marco (revisión 1 de la v7.100). Wilmer lo decide con la foto. A 440 × 956 el paso 3 de Progreso va entero; el paso 1 del PRO también se corta, pero con dos filas de cajitas a la vista (la tercera, Gustos y «Cambiar montos», queda oscura) (ronda 2 de la revisión 1).
+  - **El paso 3** ilumina desde el rótulo «Ahorro de emergencia» hasta «Agregué» y «Usé»; las cajitas de abajo («Siguiente paso», «Entradas y salidas») quedan fuera del marco. Para eso esa parte de la tarjeta va dentro de una caja sin estilo (no cambia cómo se ve).
+  - **«Con lo básico anotado»** es lo básico mayor que 0, la misma condición de la tarjeta del ahorro (las marcas de 1, 2 y 3 meses solo salen así).
+
+### 6az.4 · El recorrido del PRO: 4 pasos (cambia 6u.4, pantalla 7: eran 3)
+- **Cuándo sale:** una vez, después de guardar los montos de los grupos la primera vez («Guardar» en «Cuánto va a cada grupo»), en Tu plata, al volver de la pantalla. Se puede ver otra vez con «Ver el recorrido otra vez»: allí sale después del de Tu plata si el PRO está activo con grupos.
+- **Pasos:**
+  | Paso | Ilumina | Texto (aprobado 3A) |
+  |---|---|---|
+  | 1 | La tarjeta de los grupos (`#bgCard`) | `pro_t1_t` «Tus grupos» / «Your groups»; `pro_t1_b` «Cada cajita con punto de color es un grupo. El número es lo que te queda hasta tu día de pago.» / «Each box with a colored dot is a group. The number is what you have left until payday.» |
+  | 2 | La cajita de Comida (o la primera cajita, si Comida no tiene monto), con el puntito que late, como «Ya pagué» en Hoy | `pro_t2_t` «Anotá un gasto» / «Log a purchase»; `pro_t2_b` «Tocá el grupo y escribí cuánto gastaste. Se resta solo.» / «Tap the group and type what you spent. It's subtracted for you.» |
+  | 3 | Lo que abre «Cuánto va a cada grupo» desde Tu plata | `pro_t3_t` «Cambiá los montos» / «Change the amounts»; `pro_t3_b` «Acá decidís cuánto va a cada grupo y de qué color.» / «Here you choose how much goes to each group and its color.» |
+  | 4 | «Pegar lo del banco». Si el botón no está, el paso no sale | `pro_t4_t` «Pegá lo del banco» / «Paste from your bank»; `pro_t4_b` «Cuando pagás con tarjeta, el banco te manda un mensaje o un correo. Copialo, tocá acá y pegalo en el cuadro. La app saca el monto y el comercio.» / «When you pay by card, your bank sends you a text or an email. Copy it, tap here and paste it in the box. The app picks out the amount and the store.» |
+- El motor del recorrido hoy solo hace latir «Ya pagué». Se generaliza: cada paso puede decir qué elemento late. Nada más cambia en el motor.
+
+### 6az.5 · A quien ya los vio: no se vuelven a mostrar (Wilmer, «No», 4 nov 21:09:07Z)
+- No se vuelve a mostrar. Quien ya vio el recorrido de Progreso de antes no ve el nuevo solo; quien ya tenía los montos de los grupos guardados no ve el del PRO solo. Los dos se ven solo con «Ver el recorrido otra vez» o «¿Cómo funciona esta pantalla?».
+- **Cómo se construye (v7.100):** la marca de Progreso es la misma de antes (`S.tips.progress`): quien la tiene, ya lo vio. El del PRO sale solo una vez, al volver de «Guardar» la primera vez que se guardan los montos (antes no había grupos guardados); queda pendiente en este teléfono (`S.proTour`, que no viaja al otro teléfono) hasta que se ve o se salta. Y sale después del de Tu plata cuando ese se ve hasta el último paso con el PRO activo y grupos guardados: así lo trae «Ver el recorrido otra vez» (6az.4) y también «¿Cómo funciona esta pantalla?» en Tu plata. «Borrar todo» quita lo pendiente.
+
+### 6az.8 · «Pegar lo del banco» escondido en la beta (Wilmer, P102, 4 nov 21:19:02Z)
+- Como el respaldo (U1, `window.HC_RESPALDO`): el botón «Pegar lo del banco» de Tu plata y todo lo que abre la hoja de pegar salen solo con `window.HC_PEGAR===true`. En lo que se publica no está, con el PRO y sin él. El código se queda entero para que vuelva después de la beta.
+- Sin el botón, el paso 4 del recorrido del PRO no sale (6az.4: «si el botón no está, el paso no sale»): son 3 pasos. Las frases `pf_paste`, `pf_paste_hint`, `pf_noread`, `pro_t4_t` y `pro_t4_b` se quedan en el diccionario, sin usarse en la beta.
+- No cambia ningún texto: «Presupuesto PRO» (la hoja del PRO) no habla de pegar.
+
+### 6az.6 · Textos
+Frases nuevas, ES y EN: `ct_prog_tl_t`, `ct_prog_tl_b`, `ct_prog_fd_t`, `ct_prog_fd_b`, `ct_prog_fdn_b` (aprobadas con la propuesta) y `pro_t1_t` a `pro_t4_b` (3A, 29 oct). `ct_prog1_*` y `ct_prog2*` se quedan.
+
+### 6az.7 · Cómo se prueba (la escribe otro, desde este texto)
+- Progreso, con datos de ejemplo y sin deudas, con y sin pagos, con y sin lo básico: el número de pasos, lo que ilumina cada uno y su texto, ES y EN.
+- El PRO: sale una vez al guardar los montos la primera vez; no sale la segunda; sus 4 pasos (3 si no está «Pegar lo del banco»); el paso 2 late.
+- Ningún paso de ninguna pestaña deja la tarjeta a más de 24 px del marco, ni lo tapa, a 320, 390 y 440, de día y de noche.
+- Cada prueba falla con la v7.99. Caché `homecoming-v7.100`.
+- **No comprobado en iPhone.**

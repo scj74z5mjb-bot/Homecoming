@@ -10,6 +10,9 @@ Uso (desde pruebas/):
   python v780mutantes_app.py <carpeta app> [mutante ...]       (PARALELO=3 corre tres a la vez; LISTAR=1 solo los nombra)
 Las copias quedan en una carpeta temporal que se borra al final.
 """
+import os as _o_pegar  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; esta prueba lo enciende con window.HC_PEGAR
+for _k in ('V764_INIT', 'V780_INIT', 'V790_INIT'):
+    _o_pegar.environ.setdefault(_k, _o_pegar.path.join(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__)), *(['..'] if _o_pegar.path.basename(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__))) != 'pruebas' else []), 'pegar_init.js'))
 import os, re, shutil, subprocess, sys, tempfile, concurrent.futures
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -43,7 +46,7 @@ M = {
     # ---- bg_all_one
     # ---- 80-Q9 · «Cuánto va a cada grupo»
     'q9_sin_placeholder': ('placeholder="${t(BG_NK[g.id])}" maxlength="30"', 'maxlength="30"', ['c11']),
-    'q9_sin_foco_en_el_monto': ("{k:'bgsplit',f:()=>shBgSplit(true)},'input[id^=bgA_]');}", "{k:'bgsplit',f:()=>shBgSplit(true)});}", ['c11']),
+    'q9_sin_foco_en_el_monto': ("{k:'bgsplit',f:()=>shBgSplit(true)},'input[id^=bgA_]');", "{k:'bgsplit',f:()=>shBgSplit(true)});", ['c11']),  # v7.99: el ancla ya no termina en «}» (6aw.2 d mide los nombres después de abrir); edición del hilo de App, solo el ancla
     'q9_nombre_de_fabrica_como_valor': ('value="${esc(g.n)}" placeholder', 'value="${esc(g.n||t(BG_NK[g.id]))}" placeholder', ['c11']),
     # ---- 80-Q10 · botones de color
     'q10_boton_de_color_cuadrado': (".bg-cbtn{flex:none;width:48px;height:48px;border-radius:50%", ".bg-cbtn{flex:none;width:48px;height:48px;border-radius:8px", ['c11']),

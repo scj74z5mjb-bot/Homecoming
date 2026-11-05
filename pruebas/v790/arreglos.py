@@ -8,6 +8,9 @@ que la prueba mide lo que dice; los otros `ok_*` son el arreglo y fallan con la 
 Regla 12: la escribió quien no construye la v7.90, desde el texto de 6ah, sin ver el código que arregla. Supuestos y lecturas en LEEME.md.
 Reloj fijo (28 oct 2026, 10:00 en Costa Rica), reducir movimiento, toques de verdad (CDP). No comprobado en iPhone.
 """
+import os as _o_pegar  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; esta prueba lo enciende con window.HC_PEGAR
+for _k in ('V764_INIT', 'V780_INIT', 'V790_INIT'):
+    _o_pegar.environ.setdefault(_k, _o_pegar.path.join(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__)), *(['..'] if _o_pegar.path.basename(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__))) != 'pruebas' else []), 'pegar_init.js'))
 import asyncio, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,6 +41,23 @@ async def abrir_pegar(b, W, H, texto, abajo=True):
     return ctx, pg, errs, m
 
 
+async def arrastra_y_vuelve(pg, x, y, dy=200):
+    """v7.100 · spec 6aw.2 a: una hoja con algo escrito sigue al dedo y al soltar vuelve a su lugar (no se cierra). Un dedo baja dy px desde (x, y);
+    se lee dónde está la hoja a la mitad y al final del gesto, con el dedo abajo. Devuelve cuánto bajó la hoja con el dedo (movio), si quedó abierta
+    y cuánto quedó corrida de donde estaba (vuelve, px). El control pide movio > 20 (el gesto de verdad arrastra la hoja: si no la mueve, el control
+    no sirve y falla) y después abierta y de vuelta (≤ 3 px)."""
+    h0 = await hoja(pg)
+    lect = await Dedos(pg).gesto([(1, x, y, x, y + dy)], pasos=14, leer=lambda: hoja(pg))
+    await esperar(pg, 800)
+    h1 = await hoja(pg)
+    movio = round(max(z['top'] - h0['top'] for z in lect), 1) if lect else None
+    return {'movio': movio, 'abierta': h1['abierta'], 'vuelve': round(abs(h1['top'] - h0['top']), 1) if h1['abierta'] else None, 'top_antes': h0['top']}
+
+
+def bien_arrastrada(a):
+    return a['movio'] is not None and a['movio'] > 20 and a['abierta'] and a['vuelve'] is not None and a['vuelve'] <= 3
+
+
 async def b1(b):
     R = {'errores': []}
     for W, H in ANCHOS:
@@ -59,27 +79,26 @@ async def b1(b):
         ok(R, f'{t}_el_cuadro_se_desliza', bool(t1) and t1['st'] < m['st'] - 20, {'antes': m['st'], 'despues': t1})
         R['errores'] += errs; await ctx.close()
 
-        # control: el mismo gesto con un texto corto (el cuadro no se desliza) es arrastrar la hoja: se cierra
+        # control: el mismo gesto con un texto corto (el cuadro no se desliza) es arrastrar la hoja. v7.100 · spec 6aw.2 a: con algo escrito (lo pegado)
+        # la hoja sigue al dedo y al soltar vuelve a su lugar, ya no se cierra
         ctx, pg, errs, m = await abrir_pegar(b, W, H, 'Compra ₡1,000 en SODA')
-        await Dedos(pg).gesto([(1, m['x'], m['y'], m['x'], m['y'] + 200)], pasos=14)
-        await esperar(pg, 800)
-        ok(R, f'control_{t}_corto_cierra', not (await hoja(pg))['abierta'], m)
+        a = await arrastra_y_vuelve(pg, m['x'], m['y'])
+        ok(R, f'control_{t}_corto_arrastra_y_vuelve', bien_arrastrada(a), {**a, 'cuadro': m})
         R['errores'] += errs; await ctx.close()
 
-        # control: texto largo pero el cuadro ya arriba del todo: arrastrar desde adentro cierra («cuando eso ya está arriba del todo»)
+        # control: texto largo pero el cuadro ya arriba del todo: arrastrar desde adentro arrastra la hoja («cuando eso ya está arriba del todo»);
+        # v7.100 · spec 6aw.2 a: con lo pegado, vuelve a su lugar en vez de cerrarse
         ctx, pg, errs, m = await abrir_pegar(b, W, H, LARGO, abajo=False)
-        await Dedos(pg).gesto([(1, m['x'], m['y'], m['x'], m['y'] + 200)], pasos=14)
-        await esperar(pg, 800)
-        ok(R, f'control_{t}_arriba_del_todo_cierra', m['st'] == 0 and not (await hoja(pg))['abierta'], m)
+        a = await arrastra_y_vuelve(pg, m['x'], m['y'])
+        ok(R, f'control_{t}_arriba_del_todo_arrastra_y_vuelve', m['st'] == 0 and bien_arrastrada(a), {**a, 'cuadro': m})
         R['errores'] += errs; await ctx.close()
 
         # control: texto largo, cuadro abajo, pero el dedo empieza fuera del cuadro (el título de la hoja): se cierra
         ctx, pg, errs, m = await abrir_pegar(b, W, H, LARGO)
         y = await pg.evaluate("()=>{const h=document.querySelector('#sheetBody h3,#sheetBody h2');const r=(h||document.getElementById('sheet')).getBoundingClientRect();return r.top+r.height/2}")
         ok(R, f'control_{t}_titulo_fuera_del_cuadro', y < m['top'] - 4, {'y': y, 'cuadro': m['top']})
-        await Dedos(pg).gesto([(1, W / 2, y, W / 2, y + 200)], pasos=14)
-        await esperar(pg, 800)
-        ok(R, f'control_{t}_desde_afuera_cierra', not (await hoja(pg))['abierta'])
+        a = await arrastra_y_vuelve(pg, W / 2, y)
+        ok(R, f'control_{t}_desde_afuera_arrastra_y_vuelve', bien_arrastrada(a), a)   # v7.100 · spec 6aw.2 a: antes se cerraba
         R['errores'] += errs; await ctx.close()
 
     # control del método: con nada encima, un dedo que baja dentro de un cuadro que se desliza lo desliza (CDP produce el deslizamiento de verdad)
@@ -141,12 +160,17 @@ async def b2(b):
                             peor = max(peor, (await hoja(pg))['top'])
                     await d.mandar('touchEnd', [])
                     movio = peor - al_entrar
-                else:                          # control: un dedo que baja 200 px arrastra la hoja y la cierra («Gestos»)
+                elif escrito is not None:      # control: un dedo que baja 200 px arrastra la hoja; v7.100 · spec 6aw.2 a: con el monto escrito, vuelve a su lugar
+                    arr = await arrastra_y_vuelve(pg, cx, cy)
+                    movio = None
+                else:                          # control: un dedo que baja 200 px arrastra la hoja y la cierra («Gestos»; sin nada escrito, 6aw.2 a: como hoy)
                     await d.gesto([(1, cx, cy, cx, cy + 200)], pasos=14)
                     movio = None
                 await esperar(pg, 900)
                 h1 = await hoja(pg)
-                if gesto == 'un_dedo':
+                if gesto == 'un_dedo' and escrito is not None:
+                    ok(R, f'control_{t}_arrastra_y_vuelve', bien_arrastrada(arr) and await valor(pg, '#bgAmt') == escrito, {**arr, 'escrito': escrito})
+                elif gesto == 'un_dedo':
                     ok(R, f'control_{t}_cierra', not h1['abierta'], h1)
                 else:
                     ok(R, f'{t}_no_se_cierra', h1['abierta'], h1)

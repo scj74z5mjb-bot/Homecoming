@@ -17,6 +17,9 @@ Falla con 0a2f2ed: (a) el aguinaldo va a lo ancho y «Del 1 al 15» sola. Falla 
 
 v7.80, hallazgo: «ok_*_b_rotulos» (cada rótulo de la tarjeta de lo básico en 1 o 2 renglones y sin una palabra partida, 70-Q7 y 25 B) falla con la v7.80 en inglés a 375 y 390:
 «Essentials a month» sale «Essential / s a / month». Es del app, no de la prueba; la llave está aparte de «ok_*_b_tarjeta» (la forma 2 × 3) para que se vea sola."""
+import os as _o_pegar  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; esta prueba lo enciende con window.HC_PEGAR
+for _k in ('V764_INIT', 'V780_INIT', 'V790_INIT'):
+    _o_pegar.environ.setdefault(_k, _o_pegar.path.join(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__)), *(['..'] if _o_pegar.path.basename(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__))) != 'pruebas' else []), 'pegar_init.js'))
 import datetime
 from _v770 import solo_este, reloj_de, cargar_ejemplo, a_pestana, poner, est_pro
 

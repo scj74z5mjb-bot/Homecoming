@@ -76,7 +76,7 @@ def sin_pantalla(R):
             R[f'ok_mapa_{k}_1200x900_rgba'] = tam == (1200, 900) and modo == 'RGBA'
             R[f'ok_mapa_{k}_es_el_aprobado'] = d <= TOPE and d < dif(arr, png(clave, 'night' if hora == 'day' else 'day'))
         R[f'ok_control_{clave}_dia_y_noche_distintos'] = dif(png(clave, 'day'), png(clave, 'night')) > TOPE
-    otras = {k: v for k, v in mapa.items() if k not in PIEZAS and k not in ('calendar', 'window')}
+    otras = {k: v for k, v in mapa.items() if k not in PIEZAS and k not in ('calendar', 'window') and not k.startswith('pila_')}   # v7.91 · spec 6ai.3 y 6ai.5 (16 dibujos de la pila) y 6am: las claves pila_* son nuevas y no eran de la v7.66.7
     R['ok_window_quitada_81q5'] = 'window' not in mapa
     R['info_otras_claves'] = len(otras)
     R['ok_otras_58_claves_sin_cambios'] = hashlib.md5(json.dumps(otras, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest() == OTRAS_MD5

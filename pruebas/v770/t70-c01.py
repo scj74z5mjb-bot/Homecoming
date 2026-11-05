@@ -22,6 +22,9 @@ Falla con la v7.70.4 (no hay #bgCard, ni #bgMore, y «Por día» no restaba nada
 b12 (la barra grande sin tope), b13 (el 3er cajita sin «te pasaste» en negrita).
 El celeste de «Pegar» (70-Q19) falla con 0a2f2ed (era «btn wide», azul).
 """
+import os as _o_pegar  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; esta prueba lo enciende con window.HC_PEGAR
+for _k in ('V764_INIT', 'V780_INIT', 'V790_INIT'):
+    _o_pegar.environ.setdefault(_k, _o_pegar.path.join(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__)), *(['..'] if _o_pegar.path.basename(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__))) != 'pruebas' else []), 'pegar_init.js'))
 import datetime, json
 from _v770 import solo_este, est_pro, gasto, poner, reloj_de, leer_con, filas_peso, deuda, money, M
 

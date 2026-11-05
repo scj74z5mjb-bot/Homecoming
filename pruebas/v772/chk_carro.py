@@ -44,7 +44,9 @@
 #    (19 oct: la REV-U halló una costura fija del labio siempre puesto. 20 oct: el hilo Bienvenida halló que en la app, con la escena a
 #    282 px de alto, el labio PNG se notaba: el navegador escala distinto la pieza y el fondo desvanecido.)
 #    (Las medidas del giro, la carrocería y el labio se agregaron el 18 oct porque la revisión armó una copia sin carrocería que se mueve, sin giro y sin labio, y la prueba pasaba.)
-# De noche: el carro no se ve (la capa de día está apagada y no hay carro en la de noche).
+# De noche: el carro de día no se ve (la capa de día está apagada) y la capa de noche trae su copia del carro (v7.99, spec 6ay; hasta la v7.98 no había
+# carro en la de noche). Lo de día (imágenes, carro, espejo, salpicadas) se mide dentro de .bz-capa.bz-dia. Que el carro de noche se vea y lleve
+# las piezas «-noche» lo mide pruebas/v799/ay.py.
 # Con reducir movimiento: el carro y la salpicada no se muestran. Sin errores de consola.
 # No mide: si se ve bien (eso, en las capturas y el GIF), Safari de iOS.
 import sys, os, json, math, io, re
@@ -66,7 +68,8 @@ BORDE_PX = 2      # se mide desde 2 px (de pantalla) debajo del borde de arriba 
                   # Ojo: si en el iPhone ese filito aparece, esta prueba no lo ve.
 R_LADO = 217 / 441          # radio de la llanta entre el lado de la imagen de la rueda (carro.json)
 MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) return {err:'sin bienvenida'};
- const car=s.querySelector('.bz-carro'); if(!car) return {err:'sin carro'};
+ const D=s.querySelector('.bz-capa.bz-dia')||s;   /* v7.99 · spec 6ay: la capa de noche trae una copia del bloque del carro; lo de día se mide en la capa de día */
+ const car=D.querySelector('.bz-carro'); if(!car) return {err:'sin carro'};
  const esc=car.parentElement, er=esc.getBoundingClientRect(), dia=car.closest('.bz-dia');
  const R=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};
  const rueda=n=>{const e=car.querySelector('.bz-rueda-'+n), m=new DOMMatrix(getComputedStyle(e).transform==='none'?undefined:getComputedStyle(e).transform), r=e.getBoundingClientRect(),
@@ -74,11 +77,11 @@ MIDE = """()=>{const s=document.querySelector('#view .onb-barrio'); if(!s) retur
  const cc=car.querySelector('.bz-carro-c'); if(!cc) return {err:'sin la caja de la carrocería (.bz-carro-c)'};
  const cm=new DOMMatrix(getComputedStyle(cc).transform==='none'?undefined:getComputedStyle(cc).transform), lb=s.querySelector('.bz-labio');
  const lbImgs=lb?(lb.tagName==='IMG'?[lb]:[...lb.querySelectorAll('img')]):[];
- const imgs=[...s.querySelectorAll('.bz-carro img,.bz-salpica img,.bz-hueco'),...lbImgs], hu=s.querySelector('.bz-hueco');
- const esp=s.querySelector('.bz-espejo'), ecs=esp&&getComputedStyle(esp), capaD=s.querySelector('.bz-capa.bz-dia');
+ const imgs=[...D.querySelectorAll('.bz-carro img,.bz-salpica img,.bz-hueco'),...lbImgs], hu=s.querySelector('.bz-hueco');
+ const esp=D.querySelector('.bz-espejo'), ecs=esp&&getComputedStyle(esp), capaD=s.querySelector('.bz-capa.bz-dia');
  const recorte=esp?{cp:ecs.clipPath||ecs.webkitClipPath||'none', r:R(esp)}:null;
  const labioR=()=>{if(!lb) return null; const r=lb.getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom]};
- const spv=[...s.querySelectorAll('.bz-salpica img')].filter(i=>parseFloat(getComputedStyle(i).opacity)>.5&&getComputedStyle(i.parentElement).display!=='none'), sp=spv.length;
+ const spv=[...D.querySelectorAll('.bz-salpica img')].filter(i=>parseFloat(getComputedStyle(i).opacity)>.5&&getComputedStyle(i.parentElement).display!=='none'), sp=spv.length;
  const spx=spv.map(i=>{const r=i.parentElement.getBoundingClientRect();return (r.left+r.right)/2});
  let op=1; for(let e=car;e&&e!==document.body;e=e.parentElement){op*=parseFloat(getComputedStyle(e).opacity)}
  return {esc:[er.left,er.top,er.width,er.height], n:imgs.length, cargan:imgs.filter(i=>i.complete&&i.naturalWidth>0).length,
@@ -106,7 +109,7 @@ with sync_playwright() as p:
                 a = en(pg, 0)
                 if a.get('err'): mal.append(a['err'])
                 elif noche:
-                    if a['enNoche']: mal.append('hay carro en la capa de noche')
+                    if not a['enNoche']: mal.append('no hay carro en la capa de noche (spec 6ay)')   # hasta la v7.98: «hay carro en la capa de noche» era falla
                     if a['op'] > .01: mal.append(f'el carro se ve de noche (opacidad {a["op"]:.2f})')
                 elif red == 'reduce':
                     if a['display'] != 'none' or any(d != 'none' for d in a['dsp']): mal.append('el carro o la salpicada se muestran con reducir movimiento')

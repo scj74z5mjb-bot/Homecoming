@@ -17,6 +17,9 @@ Las hojas no tienen ids en 6u.6: se reconocen por sus textos de 6u.5 (que la pru
   puertas      6: la fila «Anotá lo que gastás» de la hoja «Lo básico» lleva a la tarjeta; con el PRO apagado sigue como hoy («Activar el PRO»)
 Con la v7.70.4 falla: «bgState no existe».
 """
+import os as _o_pegar  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; esta prueba lo enciende con window.HC_PEGAR
+for _k in ('V764_INIT', 'V780_INIT', 'V790_INIT'):
+    _o_pegar.environ.setdefault(_k, _o_pegar.path.join(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__)), *(['..'] if _o_pegar.path.basename(_o_pegar.path.dirname(_o_pegar.path.abspath(__file__))) != 'pruebas' else []), 'pegar_init.js'))
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v780 import *  # noqa: E402,F401,F403
@@ -377,12 +380,14 @@ async def caso(nueva):
       const nom=ins.filter(e=>!e.hasAttribute('data-amt')).map(f),mon=ins.filter(e=>e.hasAttribute('data-amt')).map(f);return {nom,mon}}""")
     nom_s, mon_s = estilo['nom'], estilo['mon']
     con_borde = lambda x: x['s'] not in ('none', 'hidden') and float(x['w'][:-2] or 0) > 0   # noqa: E731
-    R['ok_repartir_80Q9_3A_los_cinco_nombres_tienen_borde'] = len(nom_s) == 5 and all(con_borde(x) for x in nom_s)
-    R['ok_repartir_80Q9_3A_borde_y_fondo_iguales_a_los_del_campo_de_monto'] = len(nom_s) == 5 and bool(mon_s) and all(
-        x['w'] == mon_s[-1]['w'] and x['s'] == mon_s[-1]['s'] and x['c'] == mon_s[-1]['c'] and x['bg'] == mon_s[-1]['bg'] for x in nom_s)
-    R['ok_repartir_80Q9_3A_el_fondo_del_nombre_no_es_transparente'] = len(nom_s) == 5 and all(x['bg'] not in ('rgba(0, 0, 0, 0)', 'transparent') for x in nom_s)
-    if not R['ok_repartir_80Q9_3A_borde_y_fondo_iguales_a_los_del_campo_de_monto']:
-        R['info_repartir_80Q9_3A_nombre_y_monto'] = {'nombre': nom_s[:1], 'monto': mon_s[-1:]}
+    # v7.99, spec 6aw (reemplaza 3A del 29 oct): el nombre del grupo, sin foco, es texto gris con una raya de puntos debajo, sin caja (sin borde
+    # ni fondo propio); la caja sale al tocarlo. Puesto al día por el hilo de App (no por otro agente): la prueba vieja pedía el borde de 3A.
+    sin_borde = lambda x: x['s'] in ('none', 'hidden') or float(x['w'][:-2] or 0) == 0   # noqa: E731
+    R['ok_repartir_6aw_los_cinco_nombres_sin_borde'] = len(nom_s) == 5 and all(sin_borde(x) for x in nom_s)
+    R['ok_repartir_6aw_los_cinco_nombres_con_la_raya_de_puntos'] = len(nom_s) == 5 and all('gradient' in (x['bgi'] or '') for x in nom_s)
+    R['ok_repartir_6aw_el_monto_sigue_con_borde'] = bool(mon_s) and all(not sin_borde(x) for x in mon_s)
+    if not (R['ok_repartir_6aw_los_cinco_nombres_sin_borde'] and R['ok_repartir_6aw_los_cinco_nombres_con_la_raya_de_puntos']):
+        R['info_repartir_6aw_nombre_y_monto'] = {'nombre': nom_s[:1], 'monto': mon_s[-1:]}
     R['ok_repartir_titulo_y_frase'] = hay(T('bg_split_t'), h.get('titulo', '')) and hay(T('bg_split_b'), h.get('texto', ''))
     valores = [a_num('₡' + c['valor']) if c['valor'] else None for c in h.get('campos', []) if c['amt']]
     R['ok_repartir_cinco_campos_con_lo_guardado'] = valores == [300000, 250000, 100000, 60000, 90000]

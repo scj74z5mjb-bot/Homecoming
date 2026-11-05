@@ -237,7 +237,9 @@ async def main():
       await pg.click('#tourNext'); await pg.wait_for_timeout(500)
       R['consejos_listo']=await pg.evaluate("tourI<0&&S.tips.debts===true&&!S.tourStep")
       # en el último consejo, tocar lo iluminado («Deshacer el último pago» en Progreso) los da por vistos, aunque abra una confirmación
-      await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(1400); await pg.click('#tourNext')
+      await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(1400)
+      for _ in range(await pg.evaluate('tourL.length-1')-1): await pg.click('#tourNext'); await pg.wait_for_timeout(1100)   # v7.100 · spec 6az.3: Progreso tiene 4 pasos; el último sigue siendo «Deshacer el último pago»
+      await pg.click('#tourNext')
       await pg.wait_for_timeout(1100)   # spec 6l T5 (Wilmer, 6 oct: el viaje de 0,5 s): «Siguiente» apaga 120 ms, la página viaja 550 ms y el paso enciende en 200 ms; con 500 ms el toque caía en lo oscuro con la página todavía andando (11 de 16 veces no abría la confirmación)
       q=await pg.evaluate("(()=>{const e=tourEl(),r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [e.dataset.action,r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2]})()")
       await pg.mouse.click(q[1],q[2]); await pg.wait_for_timeout(500)

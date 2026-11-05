@@ -515,7 +515,7 @@ async def r04(nueva):
     if abrio and R['cajitas']:
         await tocar(pg, "document.querySelector('#sheetBody [data-action=ing-edit]')", 'cambiar')
     R['campos'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody input')].filter(i=>i.type!=='hidden').map(i=>i.id)")
-    R['ok_abre_la_hoja_del_ingreso'] = abrio and hj['abierta'] and 'Lo que te llega al mes' in hj['texto'] and R['cajitas'] and R['campos'] == ['sSal', 'sPay', 'sAgui']
+    R['ok_abre_la_hoja_del_ingreso'] = abrio and hj['abierta'] and 'Lo que te llega al mes' in hj['texto'] and R['cajitas'] and R['campos'] == ['sSal', 'sQ1', 'sPay', 'sAgui']   # spec 6ad.1 y 6ad.3 (v7.87): la quincena es gratis y la hoja pregunta «¿Cada cuánto te pagan?» a todos: sQ1 va entre sSal y sPay
     R['ok_encima_de_tu_plata'] = abrio and await pg.evaluate("__rt.pestana()") == 'savings'
     if R['ok_abre_la_hoja_del_ingreso']:
         await pg.fill('#sSal', '1500000')
@@ -943,8 +943,10 @@ async def r17(nueva):
        A 390 × 844 (ES y EN) las 5 filas y el total quedan dentro del marco. Más bajo, 6l G corta lo muy alto entre dos filas: solo se imprime."""
     R = {}; E = []
     # v7.70, spec 6q.8 23 A: la frase del ✓ pasa de «Tu mes» al consejo (ct_mn2_b)
-    TXT = {'es': ('Tu mes', 'Lo que te llega, menos lo que sale, es lo que te queda. El ✓ aparece solo cuando anotás el pago o lo que apartaste.'),
-           'en': ('Your month', 'What comes in, minus what goes out, is what you have left. The ✓ appears only when you record the payment or what you set aside.')}
+    # v7.87, spec 6ad.3 (línea ~4199) y 70-Q1 (27 oct): la frase del ✓ y ct_mn2p_b dependen de que haya tarjeta, no del PRO, y sale una sola vez;
+    # con lo básico y el ingreso anotados el paso 2 trae solo la frase corta
+    TXT = {'es': ('Tu mes', 'Lo que te llega, menos lo que sale, es lo que te queda.'),
+           'en': ('Your month', 'What comes in, minus what goes out, is what you have left.')}
     for W, H, lang in ((390, 844, 'es'), (360, 740, 'es'), (320, 568, 'es'), (390, 844, 'en'), (320, 568, 'en')):
         k = f'{W}x{H}_{lang}'
         ctx, pg, errs = await nueva(W=W, H=H, estado=BASE(lang=lang))

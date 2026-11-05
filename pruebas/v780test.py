@@ -11,6 +11,7 @@ Uso (desde pruebas/):
   V780_N=50 python v780test.py                menos estados al azar en c02 (la cobertura solo se exige con 500)
 """
 import asyncio, importlib, os, sys
+os.environ.setdefault('V780_INIT', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pegar_init.js'))  # v7.100 (spec 6az.8): «Pegar lo del banco» escondido en la beta; los casos de la v7.80 se escribieron con el botón
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v780'))
