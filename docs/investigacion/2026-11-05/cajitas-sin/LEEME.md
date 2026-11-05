@@ -26,3 +26,9 @@ Sin comprobar: no se probó en el iPhone, ni a 320 o 360, ni con nombres largos.
 - Propuestas de la revisión (falta el sí de Wil): con `window.FILAS`, las cajitas que solo se leen pasan a filas (Siguiente paso, Cuánto del camino llevás, Sus datos del gasto del año, Lo que te llega, Sus datos de una deuda). Las cajitas que se tocan (button) se quedan. Fotos en `ronda2/mas-hojas-*.jpg`.
 - Para después: en las pestañas, la cuadrícula 2×2 de Hoy, las dos de Tu plata y las tarjetas dentro de tarjetas (Gastos del año, Ahorro). Wil dijo el 3 nov que las cajas dentro de tarjetas se quedan.
 - Dibujo nuevo de «Qué podés mover» (Weave, 2 corridas, 20 créditos): sobres (tres sobres, una moneda pasa de uno a otro) y monedas (de la pila alta a la baja). Recortados a 1200×900 con fondo transparente (`ronda2/*_1200.png`). Falta: la elección de Wil y la versión de noche.
+
+## Ronda 3 (Wil 5 nov 07:33:37Z)
+- Por día: aprobado.
+- Préstamo, encabezado del historial: 4 variantes (`window.HV`). Fable recomienda la 3 (título, número y «Pagaste en total» debajo) y dice que centrar no ayuda.
+- Otros: 4 variantes (`window.OV`). Fable recomienda la 4 (barra y «de ₡X» del total del período). Texto nuevo propuesto: «de {amount} que gastaste en total» + «Hasta tu día de pago». Falta el sí de Wil y el inglés.
+- Cinco hojas con cajitas o con filas: Wil se inclina por las cajitas. Fable, a ciegas en pares A/B con el orden mezclado, eligió filas en las cinco (`ronda3/par-*.jpg`; A son filas en Siguiente paso, Gasto del año y Sus datos; B en Camino y Lo que te llega). Espera a Wil.

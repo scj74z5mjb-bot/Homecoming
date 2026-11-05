@@ -27,6 +27,7 @@ const css=`
 #sheet .mx-why p.body{padding:12px 0;margin:0;border-top:1px solid var(--hair)}
 #sheet .mx-day{font-size:clamp(1.9rem,8vw,2.5rem)}
 #sheet .mx-runs .mx-sub{display:block;color:var(--muted);font-size:.8125rem}
+#sheet .mx-sec{margin:22px 0 2px;font-size:1rem}
 #sheet .mx-plan{clear:both;font-size:1.125rem;margin:14px 0 8px}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -76,6 +77,10 @@ window.shHist=function(id,pid){oHist(id,pid);const sh=document.getElementById('s
   const num=x=>Number(String(x).replace(/[^0-9]/g,''))||0,[T,K,C,H]=cj.map(x=>x[1]),cl=cj[2][0],h=H,cnt=sh.querySelector('.dh-runs'),pk=num(T)>0?num(K)/num(T)*100:0,L={length:cnt?cnt.querySelector('strong').textContent:''};
   caj.outerHTML=`<div class="mx-hero" style="margin-top:4px"><p class="mx-lab">${t('dh_paid')}</p><div class="big">${T}</div></div><div class="mx-split" aria-hidden="true"><i style="width:${pk.toFixed(1)}%;background:var(--accent)"></i><i style="flex:1;background:var(--apricot)"></i></div><div class="mx-key" style="--k:var(--accent)"><span>${t('dh_principal')}</span><strong>${K}</strong></div><div class="mx-key" style="--k:var(--apricot)"><span>${cl}</span><strong>${C}</strong></div><div class="mx-runs" style="margin-top:12px">${run(t('dh_hours'),h)}${run(t('pay_count'),L.length)}</div>`;
   if(cnt)cnt.remove();const dl=sh.querySelector('#dhList');if(dl)dl.style.marginTop='14px';
+  const hv=window.HV||1,eb=[...sh.querySelectorAll('.eyebrow')].find(e=>e.textContent.trim()===t('history')),hh=sh.querySelector('#dhList')&&sh.querySelector('.mx-hero');
+  if(hv>=2&&eb){eb.outerHTML=`<div class="mx-sec"><strong>${t('history')}</strong></div>`;}
+  if(hv===3&&hh){const lab=hh.querySelector('.mx-lab');const big=hh.querySelector('.big');if(lab&&big){big.insertAdjacentHTML('afterend',`<p class="hint" style="margin:0">${lab.textContent}</p>`);lab.remove();}}
+  if(hv===4&&hh){hh.style.textAlign='center';}
 };
 
 /* Ronda 2 (Wil 5 nov 07:16Z, «revisá si hay que cambiar algo más»): con window.FILAS, las cajitas que solo se leen pasan a filas (rótulo a la izquierda, número a la derecha, raya fina). Las cajitas que se tocan (button) se quedan. */
@@ -86,5 +91,12 @@ const oOpen=openSheet;
 window.openSheet=function(){const r=oOpen.apply(this,arguments);if(window.FILAS){const sh=document.getElementById('sheet');if(sh)aFilas(sh);}return r;};
 /* Otros y la lista de un grupo: «Lo gastado» arriba del número, sin caja (Fable 2.ª ronda) */
 const oBgl=shBgList;
-window.shBgList=function(k){oBgl(k);const sh=document.getElementById('sheet');const caj=sh&&sh.querySelector('#bglCaj');if(!caj||!window.HERO)return;const c=caj.querySelector('.cajita');caj.outerHTML=hero(c.querySelector('.eyebrow').innerHTML,c.querySelector('.num').innerHTML,'','');};
+window.shBgList=function(k){oBgl(k);const sh=document.getElementById('sheet');const caj=sh&&sh.querySelector('#bglCaj');if(!caj||!window.HERO)return;const c=caj.querySelector('.cajita');const lab=c.querySelector('.eyebrow').innerHTML,num=c.querySelector('.num').innerHTML,ov=window.OV||1;
+  const all=bgList('all').reduce((u,x)=>u+x.a,0),mine=bgList(k).reduce((u,x)=>u+x.a,0),h=sh.querySelector('h3');
+  if(ov===1)caj.outerHTML=hero(lab,num,'','');
+  if(ov===2)caj.outerHTML=hero(lab,num,t('eb_until'),'');
+  if(ov===3){caj.remove();const L=sh.querySelector('#bgList');L.insertAdjacentHTML('afterend',`<div class="mx-sum">${run(lab,num,'mx-due')}</div>`);}
+  if(ov===4){caj.outerHTML=hero(lab,num,t('bg_de',{amount:money(all)})+' · '+t('bg_all_row').toLowerCase(),bar(all>0?mine/all*100:0,'var(--g-otros, var(--muted))'));}
+  if(ov>=2&&h&&typeof bgMark==='function'&&PF_K.includes(k)){try{const g=bgState().grp.find(x=>x.id===k);if(g)h.innerHTML=bgMark(g.c,g.e)+h.innerHTML;h.classList.add('bg-h');}catch(e){}}
+};
 })();
