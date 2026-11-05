@@ -61,3 +61,9 @@ Medí el aire con la tinta de la captura, no con las cajas de los elementos (`ta
 - Préstamo se probó con y sin el arreglo. La revisión a ciegas prefirió el de antes («ninguno apretado»), así que queda igual.
 - Revisión a ciegas (otro modelo, sin contexto, orden cambiado en un par): Pagos, el de después; «el izquierdo se ve un poco apretado». Préstamo, el de antes por poco.
 - CSS para App: `tallado/tallado-arreglo.css`. Las clases `.mx-*` son de la maqueta; App las cambia por las suyas.
+
+## Otros: texto aprobado (Wil 5 nov 17:52:09Z, «si dale»)
+
+- ES: «de {amount} que gastaste en total», con «Hasta tu día de pago» debajo (eb_until, ya existe).
+- EN: «of {amount} you spent in total», with «Until payday» below (eb_until).
+- Clave nueva sugerida: bg_de_total. bg_de («de {amount}» / «of {amount}») sigue igual para donde ya se usa.
