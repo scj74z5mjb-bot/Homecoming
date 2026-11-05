@@ -28,7 +28,7 @@ async def main():
       lead=await pg.evaluate("document.querySelector('#view .lead').textContent.trim()")
       await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(300)  # v7.82 · spec 6w.6: el ahorro pasó a Progreso
       await pg.click('#savNext'); await pg.wait_for_timeout(400)
-      goal=await pg.evaluate("[...document.querySelectorAll('#sheetBody .cajita')].map(c=>c.querySelector('.num')).filter(Boolean).map(e=>e.textContent).find(x=>/2026|2027|2028/.test(x))||''")
+      goal=await pg.evaluate("[...document.querySelectorAll('#sheetBody #snRows .runway strong')].map(e=>e.textContent).find(x=>/2026|2027|2028/.test(x))||''")
       await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
       rows=await pg.evaluate("tab='savings';render();shYrList();[...document.querySelectorAll('#sheet .row-btn[data-action=yearly-view] .amt small')].map(e=>e.textContent.trim())")  # v7.82 · spec 6w.7: las filas, en su pantalla
       await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
