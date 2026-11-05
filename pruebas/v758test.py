@@ -468,7 +468,8 @@ async def p09(nueva, mo):
                 await pg.click('#confirmYes'); await esperar(pg, 700)
                 pr4 = await pg.evaluate(ASK); R[f'{lang}_salir'] = pr4
                 # v7.66 · spec 6o.2 b: «Atrás» de los campos vuelve a las cajitas (la hoja sigue abierta, sin guardar); otro atrás la cierra
-                caj = await pg.evaluate("()=>!!document.querySelector('#sheet #ingCajitas')")
+                # v7.101 · spec 6ba.9 1 d: la hoja del ingreso es de filas (#ingRows), ya no de cajitas (#ingCajitas); «Atrás» vuelve a las filas
+                caj = await pg.evaluate("()=>!!document.querySelector('#sheet #ingRows')")
                 await pg.go_back(); await esperar(pg, 800)
                 pr4b = await pg.evaluate(ASK); R[f'{lang}_salir_y_atras'] = pr4b
                 R[f'ok_{lang}_salir_cierra_sin_guardar'] = (not pr4['ask']) and pr4['sheet'] and caj and pr4['sal'] == 900000 and (not pr4b['ask']) and (not pr4b['sheet']) and pr4b['sal'] == 900000
@@ -859,7 +860,9 @@ async def p19(nueva, mo):
     ruta = os.path.join(os.path.dirname(os.path.abspath(os.environ['APP'])) if os.environ['APP'].endswith('.html') else os.path.abspath(os.environ['APP']), 'sw.js')
     s = open(ruta, encoding='utf-8').read()
     R['info_cache'] = re.findall(r'homecoming-v7\.\d+', s)
-    R['ok_sw_cache_v7_58'] = bool(re.search(r'homecoming-v7\.(58|59|[6-9]\d)', s)) and 'homecoming-v7.57' not in s   # v7.59: el caché sube con cada versión, así que esta prueba acepta v7.58 o una posterior (no la de antes de v7.58)
+    # v7.101 (regla 3): el caché de la versión de hoy, leído como lo leen v760test s-01 y v760b: la constante CACHE de sw.js. Antes (v7.59) la regex aceptaba v7.58 o una posterior, pero solo con dos cifras ((58|59|[6-9]\d)): «v7.101» no la cumplía. Se sigue exigiendo que no quede el caché de antes de v7.58
+    R['info_cache_const'] = re.findall(r"const CACHE='([^']+)'", s)
+    R['ok_sw_cache_v7_58'] = R['info_cache_const'] == ['homecoming-v7.101'] and 'homecoming-v7.57' not in s
     return R
 
 
