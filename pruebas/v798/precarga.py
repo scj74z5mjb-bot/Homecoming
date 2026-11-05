@@ -12,7 +12,7 @@ if APP.endswith('.html'):APP=os.path.dirname(APP)
 CHROME=os.environ.get('CHROME') or None
 SITE=tempfile.mkdtemp(prefix='pre798-'); shutil.copytree(APP,SITE,dirs_exist_ok=True,ignore=shutil.ignore_patterns('stk-*'))
 BARRIOS=sorted(f for f in os.listdir(os.path.join(APP,'stk')) if f.startswith('barrio-'))
-assert len(BARRIOS)==49,len(BARRIOS)
+assert len(BARRIOS)==57,len(BARRIOS)  # v7.99 (spec 6ay): 49 + los 8 dibujos del carro de noche
 class H(http.server.SimpleHTTPRequestHandler):
   def __init__(s,*a,**k):super().__init__(*a,directory=SITE,**k)
   def log_message(s,*a):pass
@@ -63,7 +63,7 @@ async def falta_uno(b,chk):
     chk('ok_falta_uno_404_real',r404.status==404,{'status':r404.status})
     chk('ok_falta_uno_activo_y_controla',ctl=='activated' and NOMBRE in claves,{'controller':ctl,'caches':claves})
     pres=[f for f in BARRIOS if f!=FALTA and '/stk/'+f in g]
-    chk('ok_falta_uno_guarda_los_otros_48',len(pres)==48,{'guardados':len(pres)})
+    chk('ok_falta_uno_guarda_los_otros',len(pres)==len(BARRIOS)-1,{'guardados':len(pres)})
     chk('ok_falta_uno_el_que_falta_no_esta','/stk/'+FALTA not in g,{'en_cache':'/stk/'+FALTA in g})
     chk('ok_falta_uno_app_y_core',all(x in g for x in ['/index.html','/guia.html','/manifest.webmanifest','/icons/icon-192-v2.png']),{'total':len(g)})
     await ctx.close()
@@ -88,7 +88,7 @@ async def falta_uno(b,chk):
     claves=await pg.evaluate("caches.keys()"); g=await pg.evaluate(JS_CACHE,nuevo)
     est=await pg.evaluate("navigator.serviceWorker.getRegistration().then(r=>({a:r.active&&r.active.state,w:!!r.waiting,i:!!r.installing}))")
     chk('ok_falta_uno_update_activa',est['a']=='activated' and not est['w'] and nuevo in claves and NOMBRE not in claves,{'estado':est,'caches':claves,'antes':sum(1 for f in BARRIOS if '/stk/'+f in antes)})
-    chk('ok_falta_uno_update_guarda_48',sum(1 for f in BARRIOS if f!=FALTA and '/stk/'+f in g)==48 and '/stk/'+FALTA not in g and '/index.html' in g,{'total':len(g)})
+    chk('ok_falta_uno_update_guarda_los_otros',sum(1 for f in BARRIOS if f!=FALTA and '/stk/'+f in g)==len(BARRIOS)-1 and '/stk/'+FALTA not in g and '/index.html' in g,{'total':len(g)})
     await ctx.close()
   finally:srv.shutdown();shutil.rmtree(d,ignore_errors=True)
 

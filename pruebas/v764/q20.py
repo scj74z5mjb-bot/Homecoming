@@ -79,11 +79,17 @@ async def caso(nueva):
         vis = await pg.evaluate("()=>{const c=document.getElementById('tour');return !!c&&!c.hidden}")
         R[f'ok_control_{k}_recorrido_abre'] = abre and vis
         if vis:
-            await pg.click('#tourNext'); await esperar(pg, 1100)
+            # v7.100 (spec 6az.3): «Deshacer el último pago» es el último paso del recorrido de Progreso (antes el 2). Puesto al día por el hilo de App
+            for _ in range(6):
+                nn = await pg.evaluate("()=>{const m=((document.getElementById('tourN')||{}).textContent||'').match(/(\\d+)\\D+(\\d+)/);return m?[+m[1],+m[2]]:null}")
+                if not nn or nn[0] >= nn[1]:
+                    break
+                await pg.click('#tourNext'); await esperar(pg, 1100)
+            R[f'info_{k}_paso_final'] = nn
             m = await pg.evaluate(js("""const h=document.getElementById('tourHole');const u=busca(view(),arg,'igual')[0];const b=u&&(botonDe(u)||u);if(!h||h.hidden||!b)return {hoyo:h&&!h.hidden?R(h):null,boton:b?R(b):null};return {hoyo:R(h),boton:R(b)}"""), await t(pg, 'undo_pay'))
             R[f'info_{k}_recorrido'] = m
             ho, bo = m.get('hoyo'), m.get('boton')
-            R[f'ok_{k}_paso_2_ilumina_deshacer'] = bool(ho and bo) and ho[0] <= bo[0] + 1 and ho[1] <= bo[1] + 1 and ho[2] >= bo[2] - 1 and ho[3] >= bo[3] - 1 and \
+            R[f'ok_{k}_ultimo_paso_ilumina_deshacer'] = bool(ho and bo) and ho[0] <= bo[0] + 1 and ho[1] <= bo[1] + 1 and ho[2] >= bo[2] - 1 and ho[3] >= bo[3] - 1 and \
                 (bo[0] - ho[0]) <= 12 and (bo[1] - ho[1]) <= 12 and (ho[2] - bo[2]) <= 12 and (ho[3] - bo[3]) <= 12
         R[f'errores_{k}_recorrido'] = errs; await ctx.close()
     return R
