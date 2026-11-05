@@ -65,5 +65,5 @@ Medí el aire con la tinta de la captura, no con las cajas de los elementos (`ta
 ## Otros: texto aprobado (Wil 5 nov 17:52:09Z, «si dale»)
 
 - ES: «de {amount} que gastaste en total», con «Hasta tu día de pago» debajo (eb_until, ya existe).
-- EN: «of {amount} you spent in total», with «Until payday» below (eb_until).
+- EN: «of {amount} you spent in total», with «Until payday» below (eb_until). Aprobado por Wil en tarjeta, 5 nov 18:41:24Z.
 - Clave nueva sugerida: bg_de_total. bg_de («de {amount}» / «of {amount}») sigue igual para donde ya se usa.
