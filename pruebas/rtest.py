@@ -511,7 +511,7 @@ async def r04(nueva):
     R['hoja'] = {'abierta': hj['abierta'], 'h3': hj['h3'], 'texto': hj['texto'][:120]}
     # v7.66 · spec 6o.2 (Wilmer 20 oct, «2A»): la hoja abre con tres cajitas y «Cambiar»; «Cambiar» abre los campos: el ingreso (#sSal) primero, el día y el aguinaldo
     # (antes de la v7.66: dos campos, #sSal y #agui, a la vista al abrir)
-    R['cajitas'] = await pg.evaluate("!!document.querySelector('#sheetBody #ingCajitas')&&!document.querySelector('#sheetBody input')")
+    R['cajitas'] = await pg.evaluate("!!document.querySelector('#sheetBody #ingRows')&&!document.querySelector('#sheetBody input')")   # v7.101 · spec 6ba.9 1 d: la hoja abre con filas (#ingRows), ya no con cajitas (#ingCajitas); sigue sin campos hasta «Cambiar»
     if abrio and R['cajitas']:
         await tocar(pg, "document.querySelector('#sheetBody [data-action=ing-edit]')", 'cambiar')
     R['campos'] = await pg.evaluate("[...document.querySelectorAll('#sheetBody input')].filter(i=>i.type!=='hidden').map(i=>i.id)")
@@ -522,7 +522,7 @@ async def r04(nueva):
         await tocar(pg, "[...document.querySelectorAll('#sheetBody button')].find(b=>/^(Guardar|Save)$/.test(__rt.N(b.textContent)))", 'g', 900)
     R['pestana_despues'] = await pg.evaluate("__rt.pestana()")
     # v7.66 · 6o.2 b: «Guardar» vuelve a las cajitas (la hoja sigue abierta, con el monto nuevo); su «Atrás» cierra y queda Tu plata (antes «Guardar» cerraba la hoja)
-    R['ok_guardar_vuelve_a_tu_plata'] = abrio and await pg.evaluate("__rt.abierta()&&!!document.querySelector('#sheetBody #ingCajitas')&&__rt.N(document.getElementById('ingMonth').textContent).includes('₡1,500,000')")
+    R['ok_guardar_vuelve_a_tu_plata'] = abrio and await pg.evaluate("__rt.abierta()&&!!document.querySelector('#sheetBody #ingRows')&&__rt.N(document.querySelector('#ingRows .runway').textContent).includes('₡1,500,000')")
     await tocar(pg, "document.querySelector('#sheetBody [data-action=sheet-back]')", 'atras', 700)
     R['ok_guardar_vuelve_a_tu_plata'] = R['ok_guardar_vuelve_a_tu_plata'] and not await pg.evaluate("__rt.abierta()") and await pg.evaluate("__rt.pestana()") == 'savings'
     R['despues'] = await leer_lista(pg) if abrio else None
@@ -888,8 +888,8 @@ async def r15(nueva):
             await pg.evaluate(f"loadDemo('{k}');S.toured=true;S.tips={json.dumps(TIPS)};save(true);tab='savings';render()"); await quieto(pg, 200, 2000)   # preparar: el ejemplo
             # v7.64 · spec L32 7c-a: la tarjeta «Tu aguinaldo» se fue de Tu plata; el campo vive en la hoja «Lo que te llega al mes» (se abre con la fila «Te llega al mes»)
             R[f'abrio_{k}'] = await tocar(pg, fila_js(INGRESO_RE), 'ing')
-            # v7.66 · spec 6o.2: la hoja abre con las cajitas («Aguinaldo —» sin monto de este año); el campo sale con «Cambiar»
-            R[f'cajita_{k}'] = await pg.evaluate("(()=>{const c=document.getElementById('ingAgui');return c?__rt.N(c.textContent):null})()")
+            # v7.101 · spec 6ba.9 1 d: la hoja abre con filas (la fila «Aguinaldo» con «—» sin monto de este año; antes la cajita #ingAgui); el campo sale con «Cambiar»
+            R[f'cajita_{k}'] = await pg.evaluate("(()=>{const c=[...document.querySelectorAll('#ingRows .runway')].find(r=>/^(Aguinaldo|Christmas bonus|Bonus)/i.test(__rt.N(r.textContent)));return c?__rt.N(c.textContent):null})()")
             await tocar(pg, "document.querySelector('#sheet [data-action=ing-edit]')", 'cambiar', 500)
             vals[k] = await pg.evaluate("""(()=>{const l=[...document.querySelectorAll('#sheetBody label')].find(x=>/^(Monto del aguinaldo|Aguinaldo amount)/i.test(__rt.N(x.textContent)));
               const i=l&&l.htmlFor?document.getElementById(l.htmlFor):null;return i?i.value:null})()""")
