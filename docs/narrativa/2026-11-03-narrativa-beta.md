@@ -433,3 +433,12 @@ Pedidos de Wil (20:31–20:33Z) y lo hecho:
 - **Revisión independiente:** LISTO. Sin voces (medido por espectro), sin clics, true peak bajo −1 dBTP. Se aplicaron sus dos notas opcionales: quitar los 77 ms de silencio del inicio del mp3 y cerrar el fundido de E2 antes de un golpe final. Niveles: −14,9 LUFS; pico E −1,7 dBTP, E2 −1,9 dBTP.
 - **Ojo en E2:** la canción hace una pausa de 0,5 s a los 8,7 s (parte del arreglo) y entra fuerte a los 9,2 s. Cae durante el carrete de horas.
 - **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v12.1.mp4` y `reel-E2-v12.1.mp4`; canciones completas en la misma carpeta. La v12 se mantiene.
+
+## 24. Reels v12.2: la música termina con la imagen (5 nov 00:00–00:40Z)
+
+- **Wil (4 nov 23:57Z):** las canciones nuevas le gustan, pero al final «el video se detiene y la música está siguiendo». En v12.1 la imagen de E quedaba quieta desde 34,6 s y la llave de E2 desde 33,2 s, hasta 36,7 s.
+- **Arreglo.** Los dos reels duran 36,2 s y la música termina con el último cuadro. En E, el fondo de la calle hace un acercamiento lento hasta el final; en E2, la llave crece despacio hasta el final. Ya no queda ningún tramo quieto al cerrar.
+- **Lectura del cierre:** E 3,7 s, E2 3,3 s. Un primer intento a 35,3 s dejaba solo 2,4–2,8 s y se descartó.
+- **Revisión independiente:** LISTO. Sin cortes secos; true peak E −1,7 dBTP, E2 −1,9 dBTP; −14,9 LUFS. El fundido se oye corto, de unos 0,7 s. Hasta los 32 s todo es igual a v12.1.
+- **Pendiente:** el portón de la escena del café (tarjeta a Wil). Wil prefiere la canción vieja que pasó de E a E2 (m1, «uplifting»); por ahora se quedan las nuevas.
+- **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v12.2.mp4` y `reel-E2-v12.2.mp4`.
