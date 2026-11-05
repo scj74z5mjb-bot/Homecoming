@@ -110,7 +110,7 @@ async def main():
     guardadas=await pg.evaluate("n=>caches.open(n).then(c=>c.keys()).then(ks=>ks.map(k=>new URL(k.url).pathname))",NOMBRE)
     # c1
     faltan=[f for f in BARRIOS if '/stk/'+f not in guardadas]
-    chk('ok_nombre_cache',NOMBRE=='homecoming-v7.101',{'cache_en_sw':NOMBRE,'caches':claves})
+    chk('ok_nombre_cache',NOMBRE=='homecoming-v7.102',{'cache_en_sw':NOMBRE,'caches':claves})
     chk('ok_c1_barrio_en_cache',not faltan and NOMBRE in claves,{'esperados':len(BARRIOS),'guardados':sum(1 for f in BARRIOS if '/stk/'+f in guardadas),'faltan':faltan[:5]})
     # c3 control
     rutas=['/index.html','/guia.html','/manifest.webmanifest','/icons/icon-192-v2.png','/icons/icon-512-v2.png']
