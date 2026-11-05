@@ -167,6 +167,8 @@ def revisar(R, pre, cur, ref, sel, nombra):
     con_bac = {k: v for k, v in donde.items() if 'BAC' in (v or '')}
     ok(R, f'{pre}_sin_BAC', not con_bac, {k: v[max(0, v.find('BAC') - 60):v.find('BAC') + 40] for k, v in con_bac.items()})
     esperado = ref['texto'].replace(VIEJO, NUEVO)
+    # v7.100 (spec 6az.8): «Pegar lo del banco» está escondido en la beta; la v7.95 lo traía. Puesto al día por el hilo de App
+    esperado = '\n'.join(x for x in esperado.split('\n') if x not in ('Pegar lo del banco', 'Paste from your bank'))
     if cur['texto'] != esperado:
         i = next((k for k, (x, y) in enumerate(zip(cur['texto'], esperado)) if x != y), min(len(cur['texto']), len(esperado)))
         info = {'aqui': cur['texto'][max(0, i - 80):i + 80], 'v795_con_el_nombre_nuevo': esperado[max(0, i - 80):i + 80]}
