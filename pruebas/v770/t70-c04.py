@@ -1,6 +1,6 @@
 """t70-c04 · spec 6q.8 (la tanda de cajitas fuera del PRO, para todos) y 6q.6, en español y en inglés, a 320 y 390:
 
-  1 A «Por día» sin «unos» en la cajita (la hoja sigue con «unos»); 4 A sav_lead; 5 A «Gastos del año» vacío sin título, con la línea de ejemplos;
+  1 A «Por día» sin «unos» en la cajita (la hoja sigue con «unos» hasta la v7.100; desde la v7.101, 6ba.8 4, titular «Redondeado» con «{amount} por día», sin «unos»); 4 A sav_lead; 5 A «Gastos del año» vacío sin título, con la línea de ejemplos;
   7 A «Monthly income»; 13 A el ahorro sin ahorro al mes: «Por apartar, lo que puedas» y la columna vacía; 23 A sin «Casa, comida…», sin
   «Una parte cada mes», sin «al mes» debajo del ahorro y sin la frase del ✓ en «Tu mes», que pasa al consejo «Tu mes» (ct_mn2_b);
   22 A «Ya pagué» de una compra a cuotas: solo la fecha; 24 A la sugerencia del aguinaldo sin «A {name}» cuando da ₡0;
@@ -79,8 +79,11 @@ async def caso(nueva):
             if lang == 'es' and W == 390:
                 R[f'ok_control_{p}25b_hay_dos_renglones'] = any(max(x['n'] for x in f) >= 2 for f in fp)
             # 1 A: la hoja «Por día» sigue con «unos»
+            # v7.101 · spec 6ba.8 4 (Wilmer, 5 nov 07:16:17Z): la hoja «Por día» ya no dice «unos»: titular «Redondeado» con «{amount} por día» (el monto de dayAmount(), el mismo de la cajita de Tu plata) grande, sin «unos»; la cajita de Tu plata sigue sin «unos» (1 A de arriba)
             await pg.evaluate("()=>shPerDay()"); await pg.wait_for_timeout(500)
-            R[f'ok_{p}1a_hoja'] = T['about'] in await pg.evaluate("()=>document.getElementById('sheetBody').innerText")
+            hj = await pg.evaluate("()=>({txt:document.getElementById('sheetBody').innerText,big:(document.querySelector('#dayHero .big')||{}).textContent||'',round:(document.querySelector('#dayHero .mx-lab')||{}).textContent||'',want:t('day_per',{amount:money(dayAmount())}),wantRound:t('day_round')})")
+            R[f'info_{p}1a_hoja'] = {'big': hj['big'], 'round': hj['round']}
+            R[f'ok_{p}1a_hoja'] = hj['big'].strip() == hj['want'] and hj['round'].strip() == hj['wantRound'] and T['about'] not in hj['txt']
             await pg.evaluate("()=>closeSheet(true)")
             # 23 A con gastos del año y ahorro al mes: sin «Una parte cada mes» ni «al mes»
             await pg.evaluate("()=>{S.yearly=[{id:'y1',name:'Marchamo',amount:120000,month:12}];S.fund.monthly=60000;save();render();}"); await pg.wait_for_timeout(500)
