@@ -42,7 +42,7 @@ async def caso(nueva, motor):
         # «Salir»: vuelve a Ajustes sin guardar
         hay2 = await tocar_atras_dato(pg)
         sal = hay2 and await tocar_texto(pg, '^' + re.escape(SAL) + '$', '#confirm')
-        if await pg.locator('#sheet #ingCajitas').count():   # v7.66 · 6o.2 b: «Salir» vuelve a las cajitas sin guardar; su «Atrás» vuelve a Ajustes
+        if await pg.locator('#sheet #ingRows').count():   # v7.101 · spec 6ba.9 1 d: #ingRows (las filas) en lugar de #ingCajitas; v7.66 · 6o.2 b: «Salir» vuelve a las cajitas sin guardar; su «Atrás» vuelve a Ajustes
             await pg.click('#sheet [data-action=sheet-back]'); await esperar(pg, 600)
         f = await fila_ajuste(pg, rot)
         s = await pg.evaluate("()=>S.salary")
@@ -56,7 +56,7 @@ async def caso(nueva, motor):
         await ajustes_abrir(pg); await tocar_fila_ajuste(pg, rot)
         await pg.click('#sheet [data-action=ing-edit]'); await esperar(pg, 500)
         await pg.fill('#sSal', '1600000'); await tocar_texto(pg, r'^(Guardar|Save)$'); await esperar(pg, 400)
-        if await pg.locator('#sheet #ingCajitas').count():   # v7.66 · 6o.2 b: «Guardar» vuelve a las cajitas; su «Atrás», a Ajustes
+        if await pg.locator('#sheet #ingRows').count():   # v7.101 · spec 6ba.9 1 d: #ingRows (las filas) en lugar de #ingCajitas; v7.66 · 6o.2 b: «Guardar» vuelve a las cajitas; su «Atrás», a Ajustes
             await pg.click('#sheet [data-action=sheet-back]'); await esperar(pg, 600)
         f2 = await fila_ajuste(pg, rot)
         R[f'ok_{idioma}_control_guardar_guarda'] = await pg.evaluate("()=>S.salary") == 1600000 and bool(f2) and '1,600,000' in f2['texto']
