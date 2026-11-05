@@ -2360,9 +2360,9 @@ function shTotal(){const live=S.debts.filter(d=>d.balance>.005).sort((a,b)=>b.ba
   const rows=live.map((d,i)=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><span class="ring-dot" style="background:${i<5||live.length<=6?'var(--ring-'+(i+1)+')':'var(--line)'}"></span><div class="name">${esc(d.name)}<small>${t(d.aprUnknown?'tot_row_guess':'tot_row',{pct:pctTxt(i),apr:esc(d.apr)})}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`).join('');
   const say=bp>.5?t('tot_half',{name:esc(big.name)}):t('tot_biggest',{name:esc(big.name),pct:pctTxt(0)});RING.say=say;
   /* v7.64 · spec 6m.5 c (LENGUAJE 9) · sin «DEBÉS EN TOTAL» arriba del título. 6m.5 d · con dona, un solo total: el del centro (sin la fila tot_total); con una sola deuda no hay dona y la fila se queda */
-  openSheet(`<span class="card-art">${art('tendedero')}</span><h3>${t('tot_title')}</h3>${ring}
+  openSheet(`<span class="card-art">${art('tendedero')}</span><h3>${t('tot_title')}</h3>${ring}${live.length>1?'':`<div class="cajitas uno" id="totCaj">${cajita('','','',t('eb_total'),money(total),'')}</div>` /* v7.101 · spec 6ba.3 (2) · con una sola deuda (sin dona), «Total: {amount}» pasa a la cajita «Debés en total», arriba de la fila */}
   ${live.length>1?`<p class="body ring-say" id="ringSay">${say}</p>`:''}
-  <div class="ring-rows">${rows}${live.length>1?'':`<div class="ring-total">${t('tot_total',{amount:money(total)})}</div>`}</div><p class="hint">${t('tot_tap')}</p>`,{k:'total',f:shTotal});}
+  <div class="ring-rows">${rows}</div><p class="hint">${t('tot_tap')}</p>`,{k:'total',f:shTotal});}
 /* v7.64 · spec 6m.5 d · el centro de la dona: el monto, una línea (tot_center o tot_center_pct) y las horas (tot_center_h, sin salario no sale). Una línea larga va en dos, como el rótulo de la v7.52 */
 let RING=null;
 function ringCenter(o,cx,cy){const sp=c=>{const i=c.length>16?(m=>m<0?-1:m)(c.indexOf(' ',Math.floor(c.length/2)-2)):-1;return i>0?[c.slice(0,i),c.slice(i+1)]:[c];};
