@@ -5137,3 +5137,24 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 - Al día: `invariantes`, `botonestest` y `margenestest` (con las dos letras), `v710`, `hoytest`, `v734test`, `v729test`, `v725test`, `achtest` y las que leen estas hojas. Las que leían lo de antes (la frase `why_mine` en la hoja, `.steps-count` del álbum, `.bg-left`, `.ring-total`) se anotan en la nota de la entrega con lo que cambió; no se editan en esta tanda.
 - Caché `homecoming-v7.101`.
 - **No comprobado en iPhone** (letra SF Pro).
+
+## 6bb, v7.102 (5 nov) · Otros, opción 4
+
+### 6bb.1 · Decidido (con la hora)
+- Opción 4 de Otros (maqueta de Diseño, `window.OV=4`, foto `diseno/cajitas-revision-5nov/ronda3/otros-4-versiones.jpg`): Wilmer eligió la 4 el 5 nov 07:41:27Z («usamos la 4? … me inclino por esa»), aprobó el texto en español a las 17:52:09Z («si dale») y el inglés en la tarjeta de Diseño a las 18:41:24Z («Sí, así»). Paquete: claude/investigacion-finerd eedc7b84, LEEME «Otros: texto aprobado».
+
+### 6bb.2 · La hoja de un grupo (`shBgList(k)`, «Otros» y los demás grupos)
+- Igual que 6ba.8 6: «Lo gastado» arriba y el número grande (lo gastado en ese grupo).
+- Debajo del número, dos líneas `.hint` (con el color del texto, como en 6ba.9 2): «de {amount} que gastaste en total» (clave nueva `bg_de_total`; {amount} es lo gastado en todos los grupos, la misma suma que «Lo que anotaste») y «Hasta tu día de pago» (`eb_until`, ya existe).
+- Debajo, la barra: lo del grupo entre lo de todos, de 6 px, en `--muted` (como la maqueta: `var(--g-otros, var(--muted))`, y `--g-otros` no existe).
+- En la hoja de todo lo anotado (`k='all'`, «Lo que anotaste») no van las dos líneas ni la barra: el número sería el mismo y la barra estaría llena. Queda como 6ba.8 6. (La maqueta no hacía esa excepción; la hace App y se le dice a Wilmer.)
+- Textos nuevos: `bg_de_total` ES «de {amount} que gastaste en total», EN «of {amount} you spent in total». `bg_de` sigue igual donde ya se usa.
+
+### 6bb.3 · El encabezado del historial, igual en todas partes (Wilmer, 5 nov 18:46:17Z: «quiero que sea como B y así donde sea que esté ese view, tiene que ser igual a B»; tarjeta 18:46:47Z, «B, igual que el préstamo»)
+- Cambia 6ba.9 2: el encabezado 3 ya no es solo del préstamo. En la hoja de toda deuda (tarjeta, préstamo, cuotas y una deuda quitada), «Historial de pagos» va de título (negrita, 16 px, 22 px arriba) y «Pagaste en total» va debajo del número grande, con el color de `.hint`.
+- En el Historial de pagos de Progreso (`shPays`), «Historial de pagos» ya es el título de la hoja; «Pagaste en total» pasa también debajo del número.
+- Foto que vio Wilmer: `app/cajitas-v7101/encabezado-A-B.jpg` (B).
+
+### 6bb.4 · Cómo se prueba
+- Prueba de otro agente que falle con la v7.101: el encabezado B en tarjeta, cuotas, deuda quitada y `shPays`; en Otros, las dos líneas, el monto total igual a la suma de todos los grupos, la barra con el ancho del grupo entre el total, nada de eso en «Lo que anotaste», paridad ES/EN, sin desbordes a 320 en día y noche.
+- Caché `homecoming-v7.102`.
