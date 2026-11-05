@@ -5145,7 +5145,7 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 
 ### 6bb.2 · La hoja de un grupo (`shBgList(k)`, «Otros» y los demás grupos)
 - Igual que 6ba.8 6: «Lo gastado» arriba y el número grande (lo gastado en ese grupo).
-- Debajo del número, dos líneas grises (`.hint`): «de {amount} que gastaste en total» (clave nueva `bg_de_total`; {amount} es lo gastado en todos los grupos, la misma suma que «Lo que anotaste») y «Hasta tu día de pago» (`eb_until`, ya existe).
+- Debajo del número, dos líneas `.hint` (con el color del texto, como en 6ba.9 2): «de {amount} que gastaste en total» (clave nueva `bg_de_total`; {amount} es lo gastado en todos los grupos, la misma suma que «Lo que anotaste») y «Hasta tu día de pago» (`eb_until`, ya existe).
 - Debajo, la barra: lo del grupo entre lo de todos, de 6 px, en `--muted` (como la maqueta: `var(--g-otros, var(--muted))`, y `--g-otros` no existe).
 - En la hoja de todo lo anotado (`k='all'`, «Lo que anotaste») no van las dos líneas ni la barra: el número sería el mismo y la barra estaría llena. Queda como 6ba.8 6. (La maqueta no hacía esa excepción; la hace App y se le dice a Wilmer.)
 - Textos nuevos: `bg_de_total` ES «de {amount} que gastaste en total», EN «of {amount} you spent in total». `bg_de` sigue igual donde ya se usa.
