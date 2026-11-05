@@ -32,3 +32,9 @@ Sin comprobar: no se probó en el iPhone, ni a 320 o 360, ni con nombres largos.
 - Préstamo, encabezado del historial: 4 variantes (`window.HV`). Fable recomienda la 3 (título, número y «Pagaste en total» debajo) y dice que centrar no ayuda.
 - Otros: 4 variantes (`window.OV`). Fable recomienda la 4 (barra y «de ₡X» del total del período). Texto nuevo propuesto: «de {amount} que gastaste en total» + «Hasta tu día de pago». Falta el sí de Wil y el inglés.
 - Cinco hojas con cajitas o con filas: Wil se inclina por las cajitas. Fable, a ciegas en pares A/B con el orden mezclado, eligió filas en las cinco (`ronda3/par-*.jpg`; A son filas en Siguiente paso, Gasto del año y Sus datos; B en Camino y Lo que te llega). Espera a Wil.
+
+## Decidido (Wil 5 nov 07:41:27Z)
+- Las cinco hojas van con filas (`window.FILAS`).
+- Préstamo: encabezado 3 (`window.HV=3`).
+- Otros: la 4. El texto nuevo espera el sí de Wil.
+- «¿Se ve muy tallado?» (Siguiente paso): medido, hay 6 px entre el título y el número (`shSavNext` pone `margin-top:4px` en línea) y casi nada entre el número y la primera fila. Fable: la 1 se ve apretada; la 2 es la mejor (14 px arriba, 16 px abajo); soltar las letras (3) no aporta. Para App: `.big` justo después del `h3` de una hoja lleva 14 px arriba y 16 px abajo. Fable sugiere bajar el chanchito un par de píxeles. Foto: `ronda3/siguiente-paso-3-espacios.jpg`.
