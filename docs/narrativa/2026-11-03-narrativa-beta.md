@@ -442,3 +442,12 @@ Pedidos de Wil (20:31–20:33Z) y lo hecho:
 - **Revisión independiente:** LISTO. Sin cortes secos; true peak E −1,7 dBTP, E2 −1,9 dBTP; −14,9 LUFS. El fundido se oye corto, de unos 0,7 s. Hasta los 32 s todo es igual a v12.1.
 - **Pendiente:** el portón de la escena del café (tarjeta a Wil). Wil prefiere la canción vieja que pasó de E a E2 (m1, «uplifting»); por ahora se quedan las nuevas.
 - **Archivos:** `/mnt/project-files/narrativa/reels/reel-E-v12.2.mp4` y `reel-E2-v12.2.mp4`.
+
+## 25. E2 v12.3: la verja sin portón (5 nov 01:32–01:55Z)
+
+- **Wil (01:32Z):** en la escena de la muchacha con el café, quitar el portón que está a su derecha y que la verja siga por ese lado. El caminito de concreto se queda.
+- **Cómo.** Nano Banana 2.1 editó la imagen del corredor (10 créditos): sin portón, la verja de lanzas sigue continua. Kling 3 volvió a animar la escena con el mismo guion (82 créditos). El paso a 75 cuadros por segundo se hizo con ffmpeg, gratis, igual que antes. Quedan unos 454 créditos.
+- **Revisión independiente:** LISTO. No hay portón ni hueco en ningún cuadro, ni saltos. La mano y la taza se deforman un poco a los 28–29 s, pero se leen. Fuera de la escena, E2 es idéntico a la v12.2; el audio también. El sol se ve un poco más pequeño que antes.
+- **E no cambia** (la v12.2 sigue vigente).
+- **Archivos:** `/mnt/project-files/narrativa/reels/reel-E2-v12.3.mp4` y la imagen `corredor-sin-porton.png`.
+- **Uso (coordinadora, Wil 01:46Z «mantente como vamos»):** no hay más renders hasta que Wil vea los reels en el iPhone y los pida.
