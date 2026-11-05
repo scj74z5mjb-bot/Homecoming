@@ -41,7 +41,7 @@ async def caso(nueva):
                 # v7.82 · spec 6w.7: las filas están detrás de «Ver los {n} gastos del año ›» (#yrSee), que es lo que se mide de ancho arriba
                 await pg.locator('#yrSee').scroll_into_view_if_needed(); await pg.click('#yrSee'); await esperar(pg, 800)
                 await pg.click('#sheet .yr-rows .row-btn >> nth=0'); await esperar(pg, 800)
-                R[f'ok_{k}_la_fila_abre_su_hoja'] = await pg.evaluate("()=>!!document.getElementById('yvCajitas')")
+                R[f'ok_{k}_la_fila_abre_su_hoja'] = await pg.evaluate("()=>!!document.getElementById('yvRows')")   # v7.101 · spec 6ba.9 1 c: la hoja del gasto abre con sus datos en filas (#yvRows), ya no en cajitas (#yvCajitas)
             else:
                 R[f'ok_{k}_sin_cajitas'] = bool(m) and m['caj'] == []
                 R[f'ok_{k}_la_frase_de_siempre'] = x['vacia'] in txt
