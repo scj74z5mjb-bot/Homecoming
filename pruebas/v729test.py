@@ -32,11 +32,11 @@ async def main():
     await pg.click('#payOrder [data-f=sSal]'); await w(pg,500)
     # v7.66 · spec 6o.2 a, b: «Te llega al mes» abre la hoja con las tres cajitas; «Cambiar» abre los campos con el foco en el monto;
     #   «Guardar» vuelve a las cajitas (no cierra) y «Atrás» de las cajitas cierra. Antes: el campo directo y «Guardar» cerraba
-    R['income_opens_cajitas']=await pg.evaluate("!!document.querySelector('#sheet #ingCajitas')&&!document.querySelector('#sheet #sSal')")
+    R['income_opens_cajitas']=await pg.evaluate("!!document.querySelector('#sheet #ingRows')&&!document.querySelector('#sheet #sSal')")   # v7.101 · spec 6ba.9 1 d: la hoja abre con filas (#ingRows), ya no con cajitas (#ingCajitas)
     await pg.click('#sheet [data-action=ing-edit]'); await w(pg,500)
     R['income_focuses_salary']=await pg.evaluate("document.activeElement&&document.activeElement.id")=='sSal'
     await pg.click('[data-action=ing-save]'); await w(pg)
-    R['settings_save_back_to_cajitas']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheet #ingCajitas')")
+    R['settings_save_back_to_cajitas']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheet #ingRows')")   # v7.101 · spec 6ba.9 1 d: «Guardar» vuelve a las filas
     await pg.click('#sheet [data-action=sheet-back]'); await w(pg)
     R['settings_save_closes']=not (await st(pg))['sheet']
     R['errors_receipt']=errs; await ctx.close()
