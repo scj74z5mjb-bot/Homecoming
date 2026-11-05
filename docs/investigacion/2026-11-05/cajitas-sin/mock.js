@@ -57,7 +57,7 @@ window.shPays=function(){oPays();const sh=document.getElementById('sheet');const
 /* 11 · ¿Cuál me conviene? */
 const oWhy=shWhy;
 window.shWhy=function(){oWhy();const sh=document.getElementById('sheet');const caj=sh&&sh.querySelector('#whyCaj');if(!caj)return;const nm=caj.querySelector('.cajita').textContent.replace(t('wz5_k_start'),'').trim();
-  if(V()===1){caj.outerHTML=`<div class="mx-hero"><p class="mx-lab">${t('wz5_k_start')}</p><div class="mx-name">${esc(nm)}</div></div>`;}
+  if(V()===1||V()===3){caj.outerHTML=`<div class="mx-hero"><p class="mx-lab">${t('wz5_k_start')}</p><div class="mx-name">${esc(nm)}</div></div>`;if(V()===3){const ps=[...sh.querySelectorAll('p.body')];const w=document.createElement('div');w.className='mx-why';ps[0].before(w);ps.forEach(p=>w.appendChild(p));}}
   else{caj.outerHTML=`<p class="mx-plan">${t('why_mine',{name:esc(nm)})}</p>`;const ps=[...sh.querySelectorAll('p.body')];const w=document.createElement('div');w.className='mx-why';ps[0].before(w);ps.forEach(p=>w.appendChild(p));}
 };
 })();

@@ -12,3 +12,10 @@ Son solo maquetas. `mock.js` redefine las cuatro hojas sobre una copia de la app
 Opinión de un revisor sin contexto (Fable): Pagos V2, Mover V1, Historial V2, Cuál V2. Regla que propone: el celeste solo marca algo que se toca o que está elegido. Esa regla choca con 6m.2 c (las cajitas celestes de las hojas solo muestran).
 
 Sin comprobar: no se probó en el iPhone, ni a 320 o 360, ni con nombres largos.
+
+## Lo que eligió Wil (5 nov, 07:02:39Z)
+- Pagos de este mes: versión 1.
+- Qué podés mover: versión 1. Pidió revisar la ilustración. Fable sin contexto: «se ve bien… no le cambiaría nada».
+- Historial: versión 2.
+- ¿Cuál me conviene?: versión 1 con las rayas de la versión 2. En `mock.js` es `MV=3`; la foto es `why-v1-con-rayas.jpg`.
+- Para que quede igual en toda la app, falta decidir: el grupo del PRO, el álbum y el historial de una deuda (shHist), que tiene las mismas cuatro cajitas 2×2 que Historial.
