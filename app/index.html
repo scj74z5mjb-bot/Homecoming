@@ -2502,7 +2502,7 @@ function shBgGroup(id){const B=bgState(),g=B.grp.find(x=>x.id===id);if(!B.ok||!g
 function bgLog(id){const f=$('bgAmt'),v=f?Math.round(numS(f.value)):0;if(!BG_IDS.includes(id))return;if(!(v>=1&&v<1e12)){if(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');f.focus();}return;} /* N1, R15, R16 */
   proAdd(v,id,'','mano');closeSheet(true);render(true);toast(t('pp_added',{amount:money(v)}));}
 function shBgList(k){if(!PF_K.includes(k)&&k!=='all'){closeSheet();return;}const L=bgList(k);if(!L.length){closeSheet();return;}
-  openSheet(`<h3>${k==='all'?t('bg_all_row'):bgKName(k)}</h3><div class="big pf-big">${money(L.reduce((u,x)=>u+x.a,0))}</div><div id="bgList">${L.map(bgRow).join('')}</div>`,{k:'bgl:'+k,f:()=>shBgList(k)});}
+  openSheet(`<h3>${k==='all'?t('bg_all_row'):bgKName(k)}</h3><div class="cajitas uno" id="bglCaj">${cajita('','','',t('pp_spent_k'),money(L.reduce((u,x)=>u+x.a,0)),'') /* v7.101 · spec 6ba.3 (5) · el monto grande, con su rótulo */}</div><div id="bgList">${L.map(bgRow).join('')}</div>`,{k:'bgl:'+k,f:()=>shBgList(k)});}
 /* 6u.4 3 y 4 · «Cuánto va a cada grupo» y «Color de {grupo}». Lo escrito vive en bgDraft hasta «Guardar»: el color vuelve a la hoja de los montos sin perder nada */
 let bgDraft=null,bgCSel=null;
 function bgDraftSum(){return bgDraft?bgDraft.reduce((u,g)=>u+(Math.round(numS(String(g.v||'')))||0),0):0;}
@@ -2561,7 +2561,7 @@ function pfToggle(){const P=proS(),was=P.on===true;P.on=!was;save();closeSheet(t
 /* 6q.4 4 · la hoja de un gasto (R11): el comercio o el grupo de título (70-Q13), el monto, la fecha, los grupos 2 × 2, la frase y «Quitar» / «Listo» */
 function pfFind(id){return proList().find(x=>x.id===id);}
 function shGasto(id){const x=pfFind(id);if(!x){closeSheet();return;}
-  openSheet(`<h3>${x.m?esc(x.m):pfKName(x.k)}</h3><div class="big pf-big">${money(x.a)}</div><p class="hint pf-date">${dateWords(x.d)}</p><div class="eyebrow">${t('pf_grp')}</div>
+  openSheet(`<h3>${x.m?esc(x.m):pfKName(x.k)}</h3><div class="cajitas uno" id="gastoCaj">${cajita('','','',t('f_amount'),money(x.a),dateWords(x.d)) /* v7.101 · spec 6ba.3 (7) · el monto y la fecha, en una cajita */}</div><div class="eyebrow">${t('pf_grp')}</div>
   <div class="pf-grid">${PF_K.map(k=>`<button class="chip${x.k===k?' on':''}" data-action="pf-k" data-id="${esc(x.id)}" data-k="${k}" aria-pressed="${x.k===k}">${bgKName(k)}</button>`).join('')}</div>
   <p class="hint pf-ghint">${t(x.k!=='otros'?'pf_a_hint_g':'pf_a_hint')}</p><div class="pf-two"><button class="btn soft" data-action="pf-rm" data-id="${esc(x.id)}" aria-label="${t('pp_rm_aria',{amount:money(x.a)})}">${t('remove_short')}</button><button class="btn" data-action="sheet-back">${t('tour_done')}</button></div>`,{k:'pfg:'+x.id,f:()=>shGasto(id)});}
 function pfSetK(id,k){const x=(S.pro&&Array.isArray(S.pro.g)?S.pro.g:[]).find(y=>y&&y.id===id);if(!x)return;x.k=x.k===k?'otros':k;x.g=proGrp(x.k);save();render(true);shGasto(id);} /* v7.80 · spec 6u.3 · tocar el marcado lo deja en «Otros» (antes, Sin grupo) */
