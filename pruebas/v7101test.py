@@ -19,13 +19,14 @@ Casos (uno por punto del spec; SOLO=id,id corre esos):
   porque         6ba.7   ¿Cuál me conviene?: «Empezás por» y el nombre (700, 30–42 px, con esc()); rayas arriba de cada explicación; una deuda: como antes
   deuda-hist     6ba.8 1 + 6ba.9 2  historial de una deuda (tarjeta, préstamo, cuotas): título 16 px negrita, 22 px arriba; «Pagaste en total» debajo
                  del número; las cuentas de la v7.100 y de Python
-  pagaste-gris   6ba.9 2    en el historial de una deuda, «Pagaste en total» debajo del número va en gris (--muted)
+  pagaste-color  6ba.9 2    en el historial de una deuda, «Pagaste en total» debajo del número, con el color de las demás .hint (corregido 5 nov)
   deuda-datos    6ba.9 1 e  «Sus datos» en filas (4; 5 en el préstamo); «No la sé» a 320 sin salirse y a 12 px del rótulo
   ahorro         6ba.9 1 a  Siguiente paso en filas (con ahorro al mes, sin él con la frase, con los tres meses)
   camino         6ba.9 1 b  Cuánto del camino llevás: dos filas; la barra, la frase y la línea de abajo se quedan
   gasto-anio     6ba.9 1 c  Sus datos de un gasto del año en filas
   te-llega       6ba.9 1 d  Lo que te llega en filas (con y sin quincena); «llega en diciembre» debajo de «Aguinaldo»
   rayas          6ba.9 1    filas: rótulo a la izquierda, número a la derecha, raya arriba y abajo; la última sin raya solo si es lo último de la hoja
+  filas-12       6ba.9      en cada fila, 12 px o más entre el rótulo y el número a 320 (como #dayRows de la v7.100)
   espacio        6ba.9 3    `h3` + `.big`: 14 px arriba y 16 px abajo, a 320 y 440 (Siguiente paso, los tres casos)
   por-dia        6ba.8 4    «Redondeado» con «{amount} por día» (el de Tu plata, 30–40 px) y dos filas; day_close se queda; sin «unos»
   otros          6ba.8 6    «Lo gastado» arriba del número, sin caja; el número es la suma de las filas
@@ -267,6 +268,7 @@ class Sesion:
     async def cerrar(self):
         for ctx, _, _ in self.pags.values():
             await ctx.close()
+        self.pags = {}
 
 
 async def hoja(pg, js, espera=450):
@@ -465,17 +467,39 @@ async def c_deuda_hist(S, R):
             await _hist_una(S, R, pg, pr, did, f'{nom}_{lang}_{tema}', lang)
 
 
-async def c_pagaste_gris(S, R):
-    """6ba.9 2: «Pagaste en total» va debajo del número grande, EN GRIS (el gris de los rótulos, --muted, como «Empezás por» o «Por pagar»)."""
+async def c_pagaste_color(S, R):
+    """6ba.9 2 (corregido el 5 nov, 904a81de): «Pagaste en total» va debajo del número grande, con el color de las demás líneas .hint de la hoja
+    (la regla .hint{color:var(--text)}), como en la maqueta. El color esperado se lee de un <p class="hint"> de prueba puesto en la misma hoja."""
     for lang, tema in (('es', 'light'), ('en', 'dark')):
-        pg = await S.pagina(lang=lang, tema=tema, caso='pagaste-gris')
-        C = await colores(pg); paid = await i18n(pg, 'dh_paid', lang)
+        pg = await S.pagina(lang=lang, tema=tema, caso='pagaste-color')
+        paid = await i18n(pg, 'dh_paid', lang)
         for did, nom in (('d1', 'tarjeta'), ('d2', 'prestamo'), ('d3', 'cuotas')):
             await hoja(pg, f'shHist({json.dumps(did)})')
             bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
             nx = big and big['next']
-            ok(R, f'{nom}_{lang}_{tema}', nx and nx['t'] == paid and nx['c'] == C['muted'],
-               {'texto': nx and nx['t'], 'color': nx and nx['c'], 'gris_muted': C['muted'], 'color_del_texto': C['text']})
+            hint = await pg.evaluate("()=>{const p=document.createElement('p');p.className='hint';p.textContent='x';document.getElementById('sheetBody').appendChild(p);"
+                                     "const c=getComputedStyle(p).color;p.remove();const otras=Array.from(document.querySelectorAll('#sheetBody .hint')).map(e=>getComputedStyle(e).color);return {c,otras}}")
+            ok(R, f'{nom}_{lang}_{tema}', nx and nx['t'] == paid and nx['r']['t'] >= big['r']['b'] - 1 and nx['c'] == hint['c'] and all(c == hint['c'] for c in hint['otras']),
+               {'texto': nx and nx['t'], 'color': nx and nx['c'], 'hint': hint})
+
+
+async def c_filas_12(S, R):
+    """6ba.9 (904a81de, 6c28a692): en toda fila (.runway de las hojas en filas) quedan al menos 12 px entre el rótulo y el número, como #dayRows de
+    la v7.100. Se mide el hueco entre los elementos y entre el texto, a 320, ES y EN, día y noche (correr también con la letra angosta)."""
+    for tema in ('light', 'dark'):
+        for lang in ('es', 'en'):
+            malos, n = [], 0
+            for nom, v, js in HOJAS_FILAS:
+                pg = await S.pagina(v, W=320, H=568, tema=tema, lang=lang, caso='filas-12')
+                await hoja(pg, js)
+                fl = await V(pg, 'filas()')
+                if not fl:
+                    malos.append((nom, 'sin filas')); continue
+                for f in fl:
+                    n += 1
+                    if f['elGap'] is None or f['elGap'] < 11.5 or (f['gap'] is not None and f['gap'] < 11.5):
+                        malos.append((nom, f['lab'], f['val'], f['elGap'], f['gap'] and round(f['gap'], 1)))
+            ok(R, f'320_{tema}_{lang}', not malos and n > 0, malos[:8])
 
 
 async def c_deuda_datos(S, R):
@@ -773,8 +797,8 @@ async def c_idioma(S, R):
 
 
 CASOS = [('mes', c_mes), ('mover', c_mover), ('mover-dibujo', c_mover_dibujo), ('historial', c_historial), ('porque', c_porque),
-         ('deuda-hist', c_deuda_hist), ('pagaste-gris', c_pagaste_gris), ('deuda-datos', c_deuda_datos), ('ahorro', c_ahorro), ('camino', c_camino), ('gasto-anio', c_gasto_anio),
-         ('te-llega', c_te_llega), ('rayas', c_rayas), ('espacio', c_espacio), ('por-dia', c_por_dia), ('otros', c_otros), ('grupo-igual', c_grupo_igual),
+         ('deuda-hist', c_deuda_hist), ('pagaste-color', c_pagaste_color), ('deuda-datos', c_deuda_datos), ('ahorro', c_ahorro), ('camino', c_camino), ('gasto-anio', c_gasto_anio),
+         ('te-llega', c_te_llega), ('rayas', c_rayas), ('filas-12', c_filas_12), ('espacio', c_espacio), ('por-dia', c_por_dia), ('otros', c_otros), ('grupo-igual', c_grupo_igual),
          ('album-igual', c_album_igual), ('total-igual', c_total_igual), ('gasto-pro', c_gasto_pro), ('sin-cajitas', c_sin_cajitas), ('desborde', c_desborde),
          ('idioma', c_idioma), ('consola', None)]
 
@@ -799,6 +823,7 @@ async def main():
                         await fn(S, R)
                     except Exception as ex:
                         R['ok_sin_excepcion'] = False; R['excepcion'] = (type(ex).__name__ + ': ' + str(ex))[:400]; R['traza'] = traceback.format_exc()[-600:]
+                    await S.cerrar()   # cada caso con sus páginas: con todas abiertas a la vez, Chromium se queda sin memoria («Page crashed»)
                     if len(ERRS) > n0:
                         R['errores_consola'] = [e[1:] for e in ERRS[n0:n0 + 5]]
                 pasa = all(v for k, v in R.items() if k.startswith('ok_')) and any(k.startswith('ok_') for k in R)
