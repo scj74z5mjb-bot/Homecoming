@@ -12,15 +12,17 @@ Los oráculos no salen del código nuevo:
 La v7.100 sale de `git show 258cef43:app/index.html` (o V7100_REF=archivo).
 
 Casos (uno por punto del spec; SOLO=id,id corre esos):
-  mes            6ba.7   Pagos de este mes V1: «Por pagar» gris, el número (suma de las pendientes), «Pagaste {monto}» (suma de las pagadas), barra --cta
+  mes            6ba.7   Pagos de este mes V1: «Por pagar» gris, el número (suma de las pendientes), «Pagaste {monto}» (las pagadas más lo ya pagado
+                         de una fila a medias), barra --cta; con y sin pago a medias; las filas iguales a la v7.100
   mover          6ba.7   Qué podés mover V1: «No alcanza por» con el número de Tu plata, sin barra, puertas a 40 px; si alcanza, sin titular
   mover-dibujo   6ba.8 7 coins_move en shMove (día y noche); wallet_mini sigue en Por día y lo básico
   historial      6ba.7   Historial de pagos V2: total = bajó + intereses = suma de los pagos; barra partida --accent/--apricot; leyenda; filas; lista a 14 px
   porque         6ba.7   ¿Cuál me conviene?: «Empezás por» y el nombre (700, 30–42 px, con esc()); rayas arriba de cada explicación; una deuda: como antes
-  deuda-hist     6ba.8 1 + 6ba.9 2  historial de una deuda (tarjeta, préstamo, cuotas): título 16 px negrita, 22 px arriba; «Pagaste en total» debajo
-                 del número; las cuentas de la v7.100 y de Python
-  pagaste-color  6ba.9 2    en el historial de una deuda, «Pagaste en total» debajo del número, con el color de las demás .hint (corregido 5 nov)
-  deuda-datos    6ba.9 1 e  «Sus datos» en filas (4; 5 en el préstamo); «No la sé» a 320 sin salirse y a 12 px del rótulo
+  deuda-hist     6ba.8 1 + 6ba.9 2 (abb65cad)  historial de una deuda. Préstamo: encabezado 3 (título 16 px negrita, 22 px arriba; «Pagaste en
+                 total» debajo del número). Tarjeta, cuotas y una deuda quitada: el de 6ba.8 1 (rótulo gris como la v7.100; «Pagaste en total» arriba).
+                 Las cuentas de la v7.100 y de Python
+  pagaste-color  6ba.9 2    préstamo: «Pagaste en total» debajo, con el color de las demás .hint; tarjeta y cuotas: arriba, en gris
+  deuda-datos    6ba.9 1 e  «Sus datos» en filas (4; 5 en el préstamo); «No la sé» a 320 sin salirse y a 12 px del rótulo (12 ± 1,5; no 24)
   ahorro         6ba.9 1 a  Siguiente paso en filas (con ahorro al mes, sin él con la frase, con los tres meses)
   camino         6ba.9 1 b  Cuánto del camino llevás: dos filas; la barra, la frase y la línea de abajo se quedan
   gasto-anio     6ba.9 1 c  Sus datos de un gasto del año en filas
@@ -147,6 +149,11 @@ def estado(v='base', lang='es'):
             p['ins'] = 0
     elif v == 'quin':       # te pagan por quincena
         e['pro']['q'] = {'on': True, 'a': 400000}
+    elif v == 'medias':     # un pago a medias este mes: Cuotas celular recibe ₡8,000.40 de su cuota
+        e['payments'].append(pago('p6', 'd3', '2026-10-12', 8000.40))
+    elif v == 'quitada':    # pagos de una deuda que ya no está (el historial de una deuda quitada)
+        e['payments'].append(pago('p9', 'dx', '2026-09-02', 15000, 3000, name='Tarjeta vieja'))
+        e['payments'].append(pago('p8', 'dx', '2026-08-02', 15000, 3200, name='Tarjeta vieja'))
     return e
 
 
@@ -310,13 +317,25 @@ def filas_de_runway(fl):
 
 
 # ---------------------------------------------------------------- casos
+PARTE = {'medias': {'d3': round(8000.40)}}   # lo ya pagado este mes de una fila a medias (los pagos sembrados de ese mes, redondeados como money())
+
+
 async def c_mes(S, R):
-    for tema in ('light', 'dark'):
-        pg = await S.pagina(tema=tema, caso='mes'); tg = tema
-        await hoja(pg, 'shMonth()')
-        filas = await pg.evaluate("()=>Array.from(document.querySelectorAll('#payList .mp-row')).map(r=>({done:r.classList.contains('done'),amt:__V.N(r.querySelector('.amt').innerText)}))")
-        pend = sum(cifra(f['amt']) for f in filas if not f['done']); pag = sum(cifra(f['amt']) for f in filas if f['done'])
+    """«Pagaste» = las filas pagadas (lo que muestran) + lo ya pagado de las filas a medias (de los pagos sembrados); «Por pagar» = lo que muestran
+    las filas pendientes (en una a medias, lo que falta). Las filas son las mismas de la v7.100."""
+    for v, tema in (('base', 'light'), ('base', 'dark'), ('medias', 'light'), ('medias', 'dark')):
+        pg = await S.pagina(v, tema=tema, caso='mes'); pr = await S.pagina(v, tema=tema, ref=True, caso='mes'); tg = f'{v}_{tema}'
+        await hoja(pr, 'shMonth()'); await hoja(pg, 'shMonth()')
+        qf = "()=>Array.from(document.querySelectorAll('#payList .mp-row')).map(r=>({id:r.dataset.id,done:r.classList.contains('done'),amt:__V.N(r.querySelector('.amt').innerText),sm:__V.N(r.querySelector('.mp-r small').innerText)}))"
+        filas = await pg.evaluate(qf)
+        ok(R, f'filas_como_v7100_{tg}', filas == await pr.evaluate(qf), filas)
+        parte = PARTE.get(v, {})
+        pend = sum(cifra(f['amt']) for f in filas if not f['done']); pag = sum(cifra(f['amt']) for f in filas if f['done']) + sum(parte.values())
         ok(R, f'control_filas_{tg}', any(f['done'] for f in filas) and any(not f['done'] for f in filas), filas)
+        if parte:
+            med = [f for f in filas if f['id'] in parte]
+            dice = norm((await i18n(pg, 'mp_left')).replace('{amount}', med[0]['amt'])) if med else None
+            ok(R, f'control_fila_a_medias_{tg}', med and not med[0]['done'] and med[0]['sm'] == dice and cifra(med[0]['amt']) > 0, {'fila': med, 'esperado': dice})
         C = await colores(pg); bigs = await V(pg, 'bigs()')
         big = bigs[0] if bigs else None
         lab = await i18n(pg, 'mp_to_pay'); paid_k = await i18n(pg, 'pa_paid')
@@ -428,18 +447,27 @@ async def c_porque(S, R):
     ok(R, 'control_una_deuda_igual_a_v7100', await V(pg, 'html()') == await V(pr, 'html()'))
 
 
-async def _hist_una(S, R, pg, pr, did, tg, lang='es'):
-    E = cuentas(estado('base')['payments'], did)
+async def _hist_una(S, R, pg, pr, did, tg, lang='es', v='base', loan=False):
+    """loan=True: el encabezado 3 de 6ba.9 2 (solo el préstamo). loan=False: el de 6ba.8 1 (tarjeta, cuotas, deuda quitada): «Historial de pagos»
+    como el rótulo gris de la v7.100 y «Pagaste en total» arriba del número, en gris."""
+    E = cuentas(estado(v)['payments'], did)
     await hoja(pg, f'shHist({json.dumps(did)})'); await hoja(pr, f'shHist({json.dumps(did)})')
     C = await colores(pg)
     tit = await i18n(pg, 'history', lang)
     h = await V(pg, 'porTexto(a[0])', tit)
-    ok(R, f'titulo_negrita_16_{tg}', h and h['fw'] >= 600 and cerca(h['fs'], 16, 0.6) and 'uppercase' not in h['tt'] and h['c'] != C['muted'], h)
-    ok(R, f'titulo_22_arriba_{tg}', h and h['prevB'] is not None and cerca(h['r']['t'] - h['prevB'], 22, 2), h)
     bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
     paid = await i18n(pg, 'dh_paid', lang)
-    ok(R, f'pagaste_debajo_del_numero_{tg}', big and big['next'] and big['next']['t'] == paid and big['next']['r']['t'] >= big['r']['b'] - 1
-       and not (big['prev'] and big['prev']['t'] == paid) and h and big['r']['t'] >= h['r']['b'] - 1, big)
+    if loan:
+        ok(R, f'titulo_negrita_16_{tg}', h and h['fw'] >= 600 and cerca(h['fs'], 16, 0.6) and 'uppercase' not in h['tt'] and h['c'] != C['muted'], h)
+        ok(R, f'titulo_22_arriba_{tg}', h and h['prevB'] is not None and cerca(h['r']['t'] - h['prevB'], 22, 2), h)
+        ok(R, f'pagaste_debajo_del_numero_{tg}', big and big['next'] and big['next']['t'] == paid and big['next']['r']['t'] >= big['r']['b'] - 1
+           and not (big['prev'] and big['prev']['t'] == paid) and h and big['r']['t'] >= h['r']['b'] - 1, big)
+    else:
+        hv = await V(pr, 'porTexto(a[0])', tit)   # el rótulo de la v7.100, con el mismo estado
+        ok(R, f'rotulo_gris_como_v7100_{tg}', h and hv and h['c'] == C['muted'] and (h['fs'], h['fw'], h['tt'], h['c']) == (hv['fs'], hv['fw'], hv['tt'], hv['c'])
+           and not (h['fw'] >= 600 and cerca(h['fs'], 16, 0.6)), {'v7101': h, 'v7100': hv})
+        ok(R, f'pagaste_arriba_del_numero_gris_{tg}', big and big['prev'] and big['prev']['t'] == paid and big['prev']['c'] == C['muted'] and big['prev']['r']['b'] <= big['r']['t'] + 1
+           and not (big['next'] and big['next']['t'] == paid) and h and big['prev']['r']['t'] >= h['r']['b'] - 1, big)
     lista = await pg.evaluate("()=>Array.from(document.querySelectorAll('#sheetBody .row-btn')).map(r=>{const a=r.querySelector('.amt'),c=a.cloneNode(true);const s=c.querySelector('small');const h=s?__V.N(s.innerText):'';if(s)s.remove();return {amt:__V.N(c.textContent),h}})")
     suma = sum(cifra(x['amt']) for x in lista); horas = sum(cifra(x['h']) or 0 for x in lista)
     viejo = [c['num'] for c in await V(pr, 'cajitas()') if c['lab'] in (await i18n(pr, 'dh_paid', lang), await i18n(pr, 'dh_principal', lang), await i18n(pr, 'dh_cost', lang),
@@ -464,23 +492,31 @@ async def c_deuda_hist(S, R):
     for lang, tema in (('es', 'light'), ('en', 'dark')):
         pg = await S.pagina(lang=lang, tema=tema, caso='deuda-hist'); pr = await S.pagina(lang=lang, tema=tema, ref=True, caso='deuda-hist')
         for did, nom in (('d1', 'tarjeta'), ('d2', 'prestamo'), ('d3', 'cuotas')):
-            await _hist_una(S, R, pg, pr, did, f'{nom}_{lang}_{tema}', lang)
+            await _hist_una(S, R, pg, pr, did, f'{nom}_{lang}_{tema}', lang, loan=did == 'd2')
+        pg = await S.pagina('quitada', lang=lang, tema=tema, caso='deuda-hist'); pr = await S.pagina('quitada', lang=lang, tema=tema, ref=True, caso='deuda-hist')
+        await _hist_una(S, R, pg, pr, 'dx', f'quitada_{lang}_{tema}', lang, v='quitada')
+        ok(R, f'quitada_nombre_{lang}_{tema}', await V(pg, 'titulo()') == 'Tarjeta vieja', await V(pg, 'titulo()'))
 
 
 async def c_pagaste_color(S, R):
-    """6ba.9 2 (corregido el 5 nov, 904a81de): «Pagaste en total» va debajo del número grande, con el color de las demás líneas .hint de la hoja
-    (la regla .hint{color:var(--text)}), como en la maqueta. El color esperado se lee de un <p class="hint"> de prueba puesto en la misma hoja."""
+    """6ba.9 2 (abb65cad): en el préstamo, «Pagaste en total» va debajo del número con el color de las demás .hint de la hoja (.hint{color:var(--text)},
+    como la maqueta; se lee de un <p class="hint"> de prueba en la misma hoja). En la tarjeta y las cuotas (6ba.8 1) va arriba del número, en gris (--muted)."""
     for lang, tema in (('es', 'light'), ('en', 'dark')):
         pg = await S.pagina(lang=lang, tema=tema, caso='pagaste-color')
-        paid = await i18n(pg, 'dh_paid', lang)
+        paid = await i18n(pg, 'dh_paid', lang); C = await colores(pg)
         for did, nom in (('d1', 'tarjeta'), ('d2', 'prestamo'), ('d3', 'cuotas')):
             await hoja(pg, f'shHist({json.dumps(did)})')
             bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
-            nx = big and big['next']
             hint = await pg.evaluate("()=>{const p=document.createElement('p');p.className='hint';p.textContent='x';document.getElementById('sheetBody').appendChild(p);"
                                      "const c=getComputedStyle(p).color;p.remove();const otras=Array.from(document.querySelectorAll('#sheetBody .hint')).map(e=>getComputedStyle(e).color);return {c,otras}}")
-            ok(R, f'{nom}_{lang}_{tema}', nx and nx['t'] == paid and nx['r']['t'] >= big['r']['b'] - 1 and nx['c'] == hint['c'] and all(c == hint['c'] for c in hint['otras']),
-               {'texto': nx and nx['t'], 'color': nx and nx['c'], 'hint': hint})
+            if did == 'd2':
+                nx = big and big['next']
+                ok(R, f'{nom}_debajo_color_hint_{lang}_{tema}', nx and nx['t'] == paid and nx['r']['t'] >= big['r']['b'] - 1 and nx['c'] == hint['c'] and all(c == hint['c'] for c in hint['otras']),
+                   {'texto': nx and nx['t'], 'color': nx and nx['c'], 'hint': hint})
+            else:
+                pv = big and big['prev']
+                ok(R, f'{nom}_arriba_gris_{lang}_{tema}', pv and pv['t'] == paid and pv['r']['b'] <= big['r']['t'] + 1 and pv['c'] == C['muted'],
+                   {'texto': pv and pv['t'], 'color': pv and pv['c'], 'muted': C['muted']})
 
 
 async def c_filas_12(S, R):
@@ -520,7 +556,7 @@ async def c_deuda_datos(S, R):
                [(f['lab'], f['val'], f['gap'], f['elGap'], f['row'], f['valR']) for f in datos])
             if did == 'd4':
                 tasa = datos[1] if len(datos) > 1 else None
-                ok(R, f'no_la_se_a_la_derecha_{tg}', tasa and cerca(tasa['valR'], tasa['row']['r'], 1) and tasa['elGap'] is not None and tasa['elGap'] >= 11.5, tasa)
+                ok(R, f'no_la_se_a_la_derecha_{tg}', tasa and cerca(tasa['valR'], tasa['row']['r'], 1) and cerca(tasa['elGap'], 12, 1.5), tasa)   # 42d055f8: 12 px, no 24
             ok(R, f'sin_cajitas_{tg}', not await V(pg, 'cajitas()'))
 
 
