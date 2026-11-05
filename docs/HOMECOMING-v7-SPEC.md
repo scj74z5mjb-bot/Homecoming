@@ -5048,3 +5048,50 @@ Frases nuevas, ES y EN: `ct_prog_tl_t`, `ct_prog_tl_b`, `ct_prog_fd_t`, `ct_prog
 - Ningún paso de ninguna pestaña deja la tarjeta a más de 24 px del marco, ni lo tapa, a 320, 390 y 440, de día y de noche.
 - Cada prueba falla con la v7.99. Caché `homecoming-v7.100`.
 - **No comprobado en iPhone.**
+
+## 6ba, v7.101 (5 nov) · Las hojas en cajitas (navegación, paso 6)
+
+### 6ba.1 · Decidido (con la hora)
+- Paquete de navegación de Diseño, paso 6 (`PARA-APP.md`, rama `claude/investigacion-finerd`): «Las 16 hojas de la lista rehacer en cajitas. Los formularios quedan como campos (4A).» Wilmer, 29 oct, 17:50:34Z (1B 2A 3A **4A**) y 18:21:59Z: «Sí, estoy de acuerdo con la propuesta… hagámoslo y luego decidimos». Lo pidió antes así: «hay que diseñar todo lo que se haga con el diseño de cajitas… Cuidado al detalle, no quiero sloppyness» (20 oct, 6r.4) y «Siguen apareciendo bottom sheets sin cajitas… sigo viendo sorpresas».
+- La lista de las 16 sale del inventario de Diseño de la v7.80.1 (`pagina/inv.json`, filas con `cj: rehacer`). Se revisó cada una en la v7.100 con fotos a 440 × 956 y 320 × 568, de día y de noche (`/mnt/project-files/app/cajitas-v7101/antes/`).
+
+### 6ba.2 · La regla de esta tanda
+- **La forma es la de 6m.2 y 6r.4, sin forma nueva:** rótulo arriba, número debajo, lo que sigue en la línea chica; en las hojas y pantallas, celestes y sin «›» (solo muestran). Dos en una fila; debajo de 360 px, en columna; una sola, a todo el ancho (`.uno`). Las filas aprobadas (`.row-btn`, `.door`, las de «Pagos de este mes») se quedan como están (6r.4 n 8).
+- **Los textos no cambian.** Cada rótulo es una clave que ya existe y dice lo mismo en ese lugar. No hay claves nuevas. Lo que pediría una frase nueva o un pedazo nuevo no se hace: va en 6ba.4.
+- **Los números son los de la misma pantalla:** una cajita que suma filas suma lo que las filas muestran (cada fila redondeada como `money()`), o es el mismo número de otra pantalla, calculado con la misma función.
+- **Los formularios quedan como campos (4A).** No se pasa ningún campo a cajita.
+- Fuera de estas hojas no cambia nada. Las pantallas completas siguen como en 6v.2 (salvo lo que dice 6ba.3, 6v.2 f).
+
+### 6ba.3 · Hoja por hoja
+| # | Hoja (función) | Qué cambia | Qué se queda | Por qué |
+|---|---|---|---|---|
+| 1 | Pagos de este mes (`shMonth`, pantalla) | Arriba de las filas, dos cajitas: «Pagaste» (`pa_paid`) · lo pagado este mes en esas filas (el total de las pagadas más lo ya pagado de las que van a medias) / «Por pagar» (`mp_to_pay`) · la suma de lo que falta en las filas pendientes. Las dos suman el pago del mes (la suma de las filas, como dice `monthPayments`). | Las filas, el «Ya pagué», «Recordármelos en el calendario» y su línea. | Es la lista con más plata de la app y no decía cuánto falta en total. |
+| 2 | Lo que debés, deuda por deuda (`shTotal`, pantalla) | Con una sola deuda (sin dona), la línea «Total: {amount}» pasa a una cajita a todo el ancho: «Debés en total» (`eb_total`) · el total. | Con dos o más deudas, igual: la dona ya muestra el total y las horas en el centro, y repetirlos en cajitas iría contra LENGUAJE 9. Las filas, la frase de la más grande y «Tocá una deuda…». | La frase «{name} es más de la mitad…» pediría pedazos nuevos (6ba.4). |
+| 3 | Por día (`shPerDay`, hoja) | Las tres filas pasan a tres cajitas, una debajo de otra, a todo el ancho y en el mismo orden: «Lo que te queda» (`mn_left_eb`) · lo que te queda / «Entre {n} días, de un pago al siguiente» (`day_days`) · «{amount} por día» (`day_per`) / «Redondeado» (`day_round`) · «unos {amount}» (`day_about`). | La frase de abajo (`day_close`). | En columna y no 2 + 1: el número de la segunda («₡1,332 por día») no cabe a 22 px en media cajita y quedaría más chico que el de al lado. Leídas de arriba abajo son la cuenta. |
+| 4 | Un grupo del PRO, como «Comida» (`shBgGroup`, hoja con campo) | «Te quedan {left} de {amount}» y la barra pasan a una cajita a todo el ancho, la misma de ese grupo en Tu plata (mismo número, misma línea chica y la barra del color del grupo): rótulo «Hasta tu día de pago» (`eb_until`), porque el nombre ya es el título (LENGUAJE 9) y el número es lo que te queda hasta tu día de pago (6az.4, `pro_t1_b`). Te pasaste: el número con «−» y «te pasaste» (`bg_over`) debajo, como en Tu plata; sin monto: «sin monto» (`bg_none`). | El campo «¿Cuánto gastaste?», «Anotar en {group}», «Lo último», sus filas y «Ver los {n} gastos». | 4A: el campo queda como campo. |
+| 5 | Otros, y la lista de un grupo (`shBgList`, pantalla; dos filas del inventario) | El monto grande sin rótulo pasa a una cajita a todo el ancho: «Lo gastado» (`pp_spent_k`) · la suma de las filas. | Las filas. | El número grande no decía qué era. |
+| 6 | Cuánto va a cada grupo (`shBgSplit`, pantalla con campos) | Nada. | Todo. | 4A. La fila «Lo básico al mes» con el total queda encima del teclado (6aw.2 c); pasarla a cajita la saca de ahí. |
+| 7 | Un gasto anotado, como «Súper» (`shGasto`, hoja) | El monto grande y la fecha suelta pasan a una cajita a todo el ancho: «Monto» (`f_amount`) · el monto · la fecha en la línea chica (`dateWords`, la misma de hoy). | El título, «Grupo» y sus botones, «Ya cuenta.» / «Si no elegís grupo…», «Quitar» y «Listo». | Los botones de grupo son para elegir (4A), no datos. |
+| 8 | Qué podés mover (`shMove`, hoja) | Arriba de las puertas, una cajita a todo el ancho con lo mismo que dice la fila de Tu plata que la abre: «No alcanza por» (`mn_short`) · el faltante (`−leftNow()`, el número de esa fila). Si al volver a dibujarse ya alcanza, la cajita no sale. | Las tres puertas y «Si ni así alcanza…». | Las puertas son puertas (6m.2 c: en las hojas, las cajitas no abren nada). |
+| 9 | Historial de pagos (`shPays`, pantalla) | Arriba de las filas, las mismas cuatro cajitas y la línea «Pagos anotados» del historial de una deuda (`shHist`, 6m.2 c), con todos los pagos: «Pagaste en total», «Bajó la deuda», «Intereses» (o «Intereses y pólizas»), «Horas a casa». Mismas cuentas que `shHist`. | Las filas. | Es la misma lista que el historial de una deuda, con todas las deudas. |
+| 10 | Ponela en tu inicio (`shInst`, hoja) | Nada. | Todo. | Son pasos para seguir, sin datos; 6ar los dejó como en las grabaciones de Wilmer. |
+| 11 | ¿Cuál me conviene? (`shWhy`, hoja) | «Tu plan empieza por {name}.» pasa a una cajita a todo el ancho: «Empezás por» (`wz5_k_start`) · el nombre, como hizo la v7.60.2 en el paso 5 de Armá tu plan. Un nombre largo va en dos renglones. | Las dos líneas de los caminos y «Entendido». | — |
+| 12 | Tu álbum (`shAlbum`, pantalla) | «{done} de {total}» con la barra pasa a una cajita a todo el ancho: «Tus logros» (`ach_row`) · «{done} de {total}» (`ach_count`) · la barra (la de las cajitas de los grupos, color `--cta`). | «Cada logro te pega un sticker…», los grupos y los stickers (sus cajitas «homecoming No. NN» son las del álbum, 6i). | — |
+| 13 | Gasto del año ya pagado (`shYearlyAgain`, hoja) | Nada. | Todo. | Es una pregunta; la fecha va dentro de la pregunta (`yv_again_q`). Partirla pide texto nuevo (6ba.4). |
+| 14 | Lo básico (`shEss`, hoja con campo) | Nada. | Todo. | 4A: un campo y su ayuda; no hay datos que mostrar aparte del campo. |
+| 15 | Más, en Ajustes (`shMore`, pantalla) | Nada. | Todo. | Son filas para elegir un ejemplo y botones; no hay datos. Lo que sobra es texto, y acortarlo es texto nuevo (6ba.4). |
+
+### 6ba.4 · Para Wilmer: necesita texto nuevo (no se hizo)
+1. **Lo que debés, deuda por deuda:** «Carro es más de la mitad de lo que debés.» / «La más grande: {name}, con el {pct}…» podría ser una cajita «La más grande · Carro · 57% de lo que debés». Pide el rótulo «La más grande» solo, y la frase cambia al tocar la dona.
+2. **Gasto del año ya pagado:** «Ya anotaste el de dic. 2026 el 10 de octubre de 2026. ¿Es otro pago?» podría ser una cajita «Pagado ✓ · 10 oct. 2026» y la pregunta sola «¿Es otro pago?». Pide la pregunta sola.
+3. **Más (Ajustes):** las frases de «Datos de ejemplo» y «Tus datos» son largas (`set_demo_hint`, `set_demo_hint_own`, `data_hint`). Acortarlas es texto nuevo.
+4. **Ponela en tu inicio:** los tres pasos podrían ir numerados en cajitas, pero no hay rótulos para eso y los pasos son de 6ar.
+
+### 6ba.5 · Textos
+No hay frases nuevas. Las claves de las cajitas ya existen en español y en inglés: `pa_paid`, `mp_to_pay`, `eb_total`, `mn_left_eb`, `day_days`, `day_per`, `day_round`, `day_about`, `eb_until`, `bg_de`, `bg_over`, `bg_none`, `pp_spent_k`, `f_amount`, `mn_short`, `dh_paid`, `dh_principal`, `dh_cost`, `dh_cost_ins`, `dh_hours`, `pay_count`, `wz5_k_start`, `ach_row`, `ach_count`. Las frases que salen de una hoja (`bg_left_of`, `tot_total`, `why_mine`) se quedan en el diccionario hasta que Wilmer vea esto.
+
+### 6ba.6 · Cómo se prueba
+- Fotos antes y después con los mismos nombres, a 440 × 956 y 320 × 568, de día y de noche, con los datos de ejemplo (y el PRO con cinco grupos y cinco gastos): `/mnt/project-files/app/cajitas-v7101/antes/` y `despues/`. Ningún texto cortado, nada fuera de la pantalla, las cajitas de una fila del mismo tamaño y con el número a la misma altura.
+- Al día: `invariantes`, `botonestest` y `margenestest` (con las dos letras), `v710`, `hoytest`, `v734test`, `v729test`, `v725test`, `achtest` y las que leen estas hojas. Las que leían lo de antes (la frase `why_mine` en la hoja, `.steps-count` del álbum, `.bg-left`, `.ring-total`) se anotan en la nota de la entrega con lo que cambió; no se editan en esta tanda.
+- Caché `homecoming-v7.101`.
+- **No comprobado en iPhone** (letra SF Pro).
