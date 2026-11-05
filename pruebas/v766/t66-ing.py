@@ -23,7 +23,7 @@ Mutantes: el aguinaldo sin mirar aguiYear (D); el salario + 1 al guardar (E); k0
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v766 import (solo_este, estado, deuda, poner, a_pestana, tx, money, esperar, plano, texto_hoja, cerrar_hoja, cargar_ejemplo, estado_app,  # noqa: E402
-                   abrir_ajustes, caj_hoja, boton_hoja, abrir_ingreso_desde_tu_mes, campos_hoja, tocar_texto, confirmacion_abierta, abierta, reloj_de,
+                   abrir_ajustes, fila_hoja, boton_hoja, abrir_ingreso_desde_tu_mes, campos_hoja, tocar_texto, confirmacion_abierta, abierta, reloj_de,
                    fecha, cajita, dia_txt)
 from _v764 import cajitas_hoy  # noqa: E402
 
@@ -53,19 +53,17 @@ async def fila_tu_mes(pg, lang='es'):
 
 
 def forma(c, W):
-    """Las tres cajitas: «Cada mes» y «Día de pago» lado a lado y «Aguinaldo» ancha abajo (a 360 o más); en columna y del mismo ancho (menos de 360)."""
+    """v7.101 · spec 6ba.9 1 d: las tres filas («Cada mes», «Día de pago», «Aguinaldo»), una debajo de otra, del mismo ancho y a cualquier ancho (antes: tres cajitas, dos lado a lado y la tercera ancha desde 360, y en columna debajo)."""
     a, b, g = (c.get(k) for k in ('m', 'p', 'g'))
     if not (a and b and g):
         return False
     w = lambda x: x['rect'][2] - x['rect'][0]
-    if W >= 360:
-        return (abs(a['rect'][1] - b['rect'][1]) <= 1 and a['rect'][0] < b['rect'][0] and abs(w(a) - w(b)) <= 1 and g['rect'][1] >= a['rect'][3] - 1
-                and abs(g['rect'][0] - a['rect'][0]) <= 1 and abs(g['rect'][2] - b['rect'][2]) <= 1)
-    return a['rect'][3] <= b['rect'][1] + 1 and b['rect'][3] <= g['rect'][1] + 1 and abs(w(a) - w(b)) <= 1 and abs(w(b) - w(g)) <= 1
+    return (a['rect'][3] <= b['rect'][1] + 1 and b['rect'][3] <= g['rect'][1] + 1 and abs(w(a) - w(b)) <= 1 and abs(w(b) - w(g)) <= 1
+            and abs(a['rect'][0] - b['rect'][0]) <= 1 and abs(b['rect'][0] - g['rect'][0]) <= 1)
 
 
 async def leer_hoja(pg, L):
-    c = await caj_hoja(pg, [tx(L, 'ing_month'), tx(L, 'f_payday'), tx(L, 'ing_agui')])
+    c = await fila_hoja(pg, [tx(L, 'ing_month'), tx(L, 'f_payday'), tx(L, 'ing_agui')])
     return {'m': c[tx(L, 'ing_month')], 'p': c[tx(L, 'f_payday')], 'g': c[tx(L, 'ing_agui')], 'txt': plano(await texto_hoja(pg)),
             'cambiar': await boton_hoja(pg, tx(L, 'r_change'))}
 
@@ -87,8 +85,8 @@ async def caso(nueva):
                           'agui': h['g'] and h['g']['texto']}
         R[f'ok_{k}_cada_mes_igual'] = aj == esp and tm == esp and bool(h['m']) and h['m']['texto'] == tx('es', 'ing_month') + ' ' + esp
         R[f'ok_{k}_dia_escrito'] = bool(h['p']) and h['p']['texto'] == tx('es', 'f_payday') + ' ' + str(max(1, min(31, round(S['payday']))))
-        R[f'ok_{k}_tres_cajitas'] = forma(h, 390)
-        R[f'ok_{k}_agui_cuando'] = bool(h['g']) and h['g']['texto'].endswith(tx('es', 'ing_agui_when'))
+        R[f'ok_{k}_tres_cajitas'] = forma(h, 390)   # v7.101: el nombre de la clave se queda; ahora son tres filas
+        R[f'ok_{k}_agui_cuando'] = bool(h['g']) and tx('es', 'ing_agui_when') in h['g']['texto']   # v7.101 · 6ba.9 1 d: «llega en diciembre» va debajo del rótulo, antes del monto
         R[f'ok_{k}_quincena'] = tx('es', 'ing_quin') in h['txt']
         R[f'ok_{k}_cambiar'] = bool(h['cambiar']) and h['m'] is not None and h['cambiar'][3] <= h['m']['rect'][1] + 1 and h['cambiar'][3] - h['cambiar'][1] >= 44 - .5
         R[f'ok_{k}_sin_lo_que_sale'] = not [x for x in FUERA if x in h['txt']]
@@ -133,7 +131,7 @@ async def caso(nueva):
             R['info_D_campos'] = cs
             R['ok_D_otro_anio_campo_vacio'] = bool(ag) and ag[0]['valor'] == ''
         else:
-            R['ok_control_D_este_anio'] = bool(h['g']) and h['g']['texto'].startswith(tx('es', 'ing_agui') + ' ₡650,000') and tx('es', 'ing_sug_h') in h['txt']
+            R['ok_control_D_este_anio'] = bool(h['g']) and h['g']['texto'].startswith(tx('es', 'ing_agui')) and '₡650,000' in h['g']['texto'] and tx('es', 'ing_sug_h') in h['txt']
         R[f'errores_D_{nom}'] = errs; await ctx.close()
     # E · «Cambiar», «Guardar», «Atrás»
     ctx, pg, errs = await nueva(390, 844, est=est(aguinaldo=0))

@@ -94,7 +94,7 @@ async def caso(nueva):
             R[f'ok_control_{k}_abre_f_salary'] = ok and await abierta(pg) and await titulo_hoja(pg) == await t(pg, 'f_salary')
             txt = plano(await texto_hoja(pg))
             R[f'info_{k}_texto'] = txt[:400]
-            R[f'ok_{k}_esta_el_aguinaldo'] = (await t(pg, 'ing_agui') + ' ' + money(ag) + ' ' + await t(pg, 'ing_agui_when')) in txt
+            R[f'ok_{k}_esta_el_aguinaldo'] = (await t(pg, 'ing_agui') + ' ' + await t(pg, 'ing_agui_when') + ' ' + money(ag)) in txt   # v7.101 · spec 6ba.9 1 d: el aguinaldo es una fila: «Aguinaldo», «llega en diciembre» debajo y el monto a la derecha (antes la cajita: rótulo, monto, línea chica)
             sg = sugerencia(EST(**{x: est[x] for x in ('debts', 'essentials')}, fund=est['fund']), ag)
             R[f'ok_{k}_misma_sugerencia_que_la_v763'] = all(f in txt for f in await filas_esperadas(pg, sg)) and _PL[lang].format(**sg) == V763[(lang, c)]
             d = await pg.evaluate(js(ALAS_JS)) or {}

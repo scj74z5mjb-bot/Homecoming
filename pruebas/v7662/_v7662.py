@@ -85,3 +85,59 @@ async def control_alineado(pg, sel):
     m = await medir_cajitas(pg, sel)
     await pg.evaluate("(s)=>{const r=document.querySelector(s);const e=r&&r.querySelector('.cajita .eyebrow[data-k]');if(e){e.style.marginTop='';delete e.dataset.k}}", sel)
     return bool(m and m['desalineadas'])
+
+
+# ---------------------------------------------------------------- v7.101 · spec 6ba.9 1: las filas que reemplazan a las cajitas celestes (Siguiente paso, Cuánto del camino,
+# Sus datos del gasto del año, Lo que te llega, Sus datos de una deuda). Cada fila es `.runway` (rótulo a la izquierda con su línea chica `.mx-sub` debajo, número
+# en <strong> a la derecha) con una raya fina `--hair` abajo (y arriba la primera); sin caja ni color de fondo; una debajo de otra, a todo el ancho de la hoja.
+FIL_JS = r"""(sel)=>{const root=typeof sel==='string'?document.querySelector(sel):sel;if(!root)return null;
+ const n=s=>String(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
+ const vis=e=>{const r=e.getBoundingClientRect(),q=getComputedStyle(e);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'};
+ const hair=(()=>{const d=document.createElement('div');d.style.borderTop='1px solid var(--hair)';document.body.appendChild(d);const c=getComputedStyle(d).borderTopColor;d.remove();return c})();
+ const filas=[...root.querySelectorAll('.runway')].filter(vis).map(f=>{const r=f.getBoundingClientRect(),q=getComputedStyle(f),sp=f.firstElementChild,st=f.querySelector('strong'),sb=f.querySelector('.mx-sub');
+   const cl=sp.cloneNode(true);cl.querySelectorAll('.mx-sub').forEach(x=>x.remove());const sr=st.getBoundingClientRect();
+   return {rot:n(cl.textContent),sub:sb?n(sb.textContent):'',num:n(st.textContent),rect:[r.left,r.top,r.right,r.bottom].map(x=>Math.round(x*10)/10),
+     num_der:Math.round(sr.right*10)/10,num_cortado:st.scrollWidth>st.clientWidth+1,rot_cortado:sp.scrollWidth>sp.clientWidth+1,
+     raya_abajo:parseFloat(q.borderBottomWidth)>0&&q.borderBottomStyle!=='none'&&q.borderBottomColor===hair,raya_arriba:parseFloat(q.borderTopWidth)>0&&q.borderTopStyle!=='none'&&q.borderTopColor===hair,
+     fondo:q.backgroundColor,boton:f.tagName==='BUTTON'||!!f.closest('button'),chev:!!f.querySelector('.chev'),dentro:r.left>=-.5&&r.right<=innerWidth+.5&&sr.right<=innerWidth+.5}});
+ const en_columna=filas.every((f,i)=>i===0||f.rect[1]>=filas[i-1].rect[3]-1.5);
+ const num_der=filas.map(f=>f.num_der);const alineados=!filas.length||Math.max(...num_der)-Math.min(...num_der)<=1.5;
+ const ancho=filas.length?filas.map(f=>f.rect[2]-f.rect[0]):[];
+ return {filas,en_columna,alineados,mismo_ancho:!ancho.length||Math.max(...ancho)-Math.min(...ancho)<=1.5,vw:innerWidth,desborda:document.documentElement.scrollWidth>innerWidth+.5,texto:n(root.innerText)}}"""
+
+
+async def medir_filas(pg, sel):
+    return await pg.evaluate(FIL_JS, sel)
+
+
+def revisar_filas(R, k, m, esperado, raya_final=True):
+    """Pone en R las claves ok_ de una medida de filas: las que se esperan (lista de (rótulo, número, línea chica o None) en orden), sin caja ni color de fondo,
+    con raya fina abajo (arriba la primera; la última sin raya abajo si raya_final es False: cuando es lo último de la hoja, 6ba.9 1), una debajo de otra, que no abren
+    nada (sin «›»), dentro de la pantalla, sin cortarse, con los números en la misma columna a la derecha y sin desborde de la página."""
+    if not m:
+        R[f'ok_{k}_hay_raiz'] = False
+        return
+    vistas = [(f['rot'], f['num'], f['sub']) for f in m['filas']]
+    R[f'info_{k}'] = {'filas': vistas, 'vw': m['vw']}
+    bien = len(vistas) == len(esperado) and all(v[0].lower() == e[0].lower() and v[1] == e[1] and (e[2] is None or v[2] == e[2]) for v, e in zip(vistas, esperado))
+    R[f'ok_{k}_filas_{"_".join(e[0].split()[0].lower() for e in esperado) or "ninguna"}'] = bien
+    if not bien:
+        R[f'info_{k}_esperado'] = esperado
+    if esperado:
+        fs = m['filas']
+        R[f'ok_{k}_una_debajo_de_otra'] = m['en_columna']
+        R[f'ok_{k}_sin_caja_ni_fondo'] = all(f['fondo'] in ('rgba(0, 0, 0, 0)', 'transparent') for f in fs)
+        R[f'ok_{k}_rayas'] = fs[0]['raya_arriba'] and all(f['raya_abajo'] for f in fs[:-1]) and (fs[-1]['raya_abajo'] == bool(raya_final))
+        R[f'ok_{k}_sin_flechita_ni_boton'] = not any(f['chev'] or f['boton'] for f in fs)
+        R[f'ok_{k}_dentro_de_la_pantalla'] = all(f['dentro'] for f in fs) and not m['desborda']
+        R[f'ok_{k}_nada_cortado'] = not any(f['num_cortado'] or f['rot_cortado'] for f in fs)
+        R[f'ok_{k}_numeros_en_la_misma_columna'] = m['alineados']
+        R[f'ok_{k}_mismo_ancho'] = m['mismo_ancho']
+
+
+async def control_filas(pg, sel):
+    """Control: si a un número se le corre el borde derecho 14 px, la medida ve los números desalineados (así «numeros_en_la_misma_columna» mide algo)."""
+    await pg.evaluate("(s)=>{const r=document.querySelector(s);const e=r&&r.querySelector('.runway strong');if(e){e.dataset.k='1';e.style.marginRight='14px'}}", sel)
+    m = await medir_filas(pg, sel)
+    await pg.evaluate("(s)=>{const r=document.querySelector(s);const e=r&&r.querySelector('.runway strong[data-k]');if(e){e.style.marginRight='';delete e.dataset.k}}", sel)
+    return bool(m and not m['alineados'])

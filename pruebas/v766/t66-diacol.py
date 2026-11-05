@@ -1,5 +1,5 @@
 """t66-diacol · spec 6o.1 c, nota de alineación (N4 de la revisión de la matemática del 20 oct): en la hoja «Por día», los tres montos
-(«Lo que te queda», «… por día» y «unos …») van en la misma columna.
+(«Lo que te queda», «… por día» y, desde la v7.101, el titular «Redondeado» con «… por día») ; las dos filas van en la misma columna.
 
 Qué mide, a 320, 360, 390 y 440 px, de día y de noche, en español y en inglés (y, corrido con FONTCONFIG_FILE=$PWD/letra-angosta.conf, con la
 otra letra):
@@ -50,7 +50,7 @@ async def caso(nueva):
                 k = f'{L}_{"dia" if tema == "light" else "noche"}_{W}'
                 e = est(L, tema)
                 free, d, per, dy = por_dia(e, hoy)
-                montos = [money(free), tx(L, 'day_per', amount=money(per)), tx(L, 'day_about', amount=money(dy))]
+                montos = [money(free), tx(L, 'day_per', amount=money(per)), tx(L, 'day_per', amount=money(dy))]   # v7.101 · spec 6ba.8 4: el redondeado es el titular «{a} por día» (antes «unos {a}» en una fila); las otras dos son filas
                 ctx, pg, errs = await nueva(W, Hh, tema=tema)
                 await poner(pg, e)
                 await a_pestana(pg, 'savings')
@@ -60,10 +60,12 @@ async def caso(nueva):
                 ok = bool(m) and all(m['montos'])
                 R[f'ok_control_{k}_hoja_con_los_tres'] = ok
                 if ok:
-                    der = [x['texto'][2] for x in m['montos']]
-                    fil = [x['fila'][2] for x in m['montos'] if x['fila']]
+                    # v7.101 · 6ba.8 4: la columna y el ancho se miden en las DOS filas (lo que te queda y por día); el titular redondeado va grande arriba, solo se mide que esté dentro y sin cortar
+                    der = [x['texto'][2] for x in m['montos'][:2]]
+                    fil = [x['fila'][2] for x in m['montos'][:2] if x['fila']]
                     R[f'ok_{k}_montos_en_columna'] = max(der) - min(der) <= 1
-                    R[f'ok_{k}_filas_del_mismo_ancho'] = len(fil) == 3 and max(fil) - min(fil) <= 1
+                    R[f'ok_{k}_filas_del_mismo_ancho'] = len(fil) == 2 and max(fil) - min(fil) <= 1
+                    R[f'ok_{k}_titular_arriba_de_las_filas'] = m['montos'][2]['texto'][3] <= m['montos'][0]['texto'][1] + .5
                     R[f'ok_{k}_dentro_y_sin_cortar'] = all(x['texto'][2] <= m['hoja'][1] + .5 and x['texto'][0] >= m['hoja'][0] - .5 and not x['corta'] for x in m['montos'])
                 R[f'errores_{k}'] = errs
                 await ctx.close()

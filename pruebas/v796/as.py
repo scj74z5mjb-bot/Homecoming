@@ -150,6 +150,28 @@ def cuenta(s, x):
     return (s or '').count(x)
 
 
+def sin_titular(R, pre, cur, ref):
+    """v7.101 · spec 6ba.7: «Pagos de este mes» trae arriba un titular que la v7.95 no tenía: el rótulo «Por pagar» / «To pay», el monto grande y la línea «Pagaste {monto}» / «You paid {monto}», entre el título y las filas. Se quita de `cur['texto']` de forma explícita y se comprueba que sea lo que dice 6ba.7: son tres renglones seguidos y los dos montos suman lo mismo que las filas de la v7.95 (por pagar + pagado = el pago del mes). Si el titular no está, el texto queda igual (y la comparación con la v7.95 decide)."""
+    L = cur['texto'].split('\n')
+    num = lambda x: float(re.sub(r'[^0-9.]', '', x) or 0)
+    # «Todos los pagos» (shPays, 6ba.7): «Pagaste en total» / «Total paid» con el monto, la barra con dos renglones («Bajó la deuda», «Intereses…»), «Horas a casa» y «Pagos anotados»: diez renglones entre el título y la lista. Se comprueba que el total, lo que bajó la deuda más los intereses, las horas y la cuenta salen de las filas de la v7.95
+    j = next((k for k, x in enumerate(L) if x in ('Pagaste en total', 'Total paid')), None)
+    if j is not None and j + 9 < len(L) and L[j] not in ref['texto'].split('\n'):   # solo si la v7.95 no lo traía: la hoja de cada deuda ya tenía esos rótulos en sus cajitas y se compara entera
+        t = L[j:j + 10]
+        montos = [num(m) for m in RE_MONTO.findall(ref['texto']) if '₡' in m or '$' in m]
+        horas = [num(m) for m in RE_MONTO.findall(ref['texto']) if m.endswith('h')]
+        ok(R, f'{pre}_titular_6ba7_suma_las_filas', abs(num(t[1]) - sum(montos)) < 1 and abs(num(t[3]) + num(t[5]) - num(t[1])) < 1 and abs(num(t[7]) - sum(horas)) < 1 and num(t[9]) == len(montos),
+           {'titular': t, 'filas_v795': montos, 'horas_v795': horas})
+        return '\n'.join(L[:j] + L[j + 10:])
+    i = next((k for k, x in enumerate(L) if x in ('Por pagar', 'To pay')), None)
+    if i is None or any(x.startswith(('Pagaste ', 'You paid ')) for x in ref['texto'].split('\n')) or i + 2 >= len(L) or not (L[i + 2].startswith('Pagaste ') or L[i + 2].startswith('You paid ')):
+        return cur['texto']
+    por, pagado = num(L[i + 1]), num(L[i + 2])
+    filas = sum(num(m) for m in RE_MONTO.findall(ref['texto']) if '₡' in m or '$' in m)
+    ok(R, f'{pre}_titular_6ba7_suma_las_filas', abs((por + pagado) - filas) < 1, {'por_pagar': por, 'pagaste': pagado, 'filas_v795': filas, 'titular': L[i:i + 3]})
+    return '\n'.join(L[:i] + L[i + 3:])
+
+
 def revisar(R, pre, cur, ref, sel, nombra):
     # ---- montaje (pasa con las dos)
     if sel == 'sheet':
@@ -167,6 +189,7 @@ def revisar(R, pre, cur, ref, sel, nombra):
     con_bac = {k: v for k, v in donde.items() if 'BAC' in (v or '')}
     ok(R, f'{pre}_sin_BAC', not con_bac, {k: v[max(0, v.find('BAC') - 60):v.find('BAC') + 40] for k, v in con_bac.items()})
     esperado = ref['texto'].replace(VIEJO, NUEVO)
+    cur = dict(cur, texto=sin_titular(R, pre, cur, ref)) if sel == 'sheet' else cur   # v7.101 · spec 6ba.7: el titular de «Pagos de este mes» (sale del texto y se comprueba aparte)
     # v7.100 (spec 6az.8): «Pegar lo del banco» está escondido en la beta; la v7.95 lo traía. Puesto al día por el hilo de App
     esperado = '\n'.join(x for x in esperado.split('\n') if x not in ('Pegar lo del banco', 'Paste from your bank'))
     if cur['texto'] != esperado:

@@ -40,6 +40,12 @@ ROTULO_JS = "(k)=>{" + N_JS + VIS_JS + RAIZ_JS + """const L=(S&&S.lang)||'es';co
    const c=caja(e);out.push({visto:n(e.innerText),primero:!!c&&primero(e,c),en_boton:!!e.closest('button,[role=button],a')})}
  return {dic:t,hay:out}}"""
 
+# v7.101 · spec 6ba.9 1 d: la hoja «Lo que te llega» es de filas; el rótulo «Aguinaldo» es el texto propio de la fila (#ingRows .runway), con «llega en diciembre» debajo en .mx-sub, así que ningún elemento tiene exactamente ese texto. Se lee el rótulo de la fila sin su línea chica y se aplica la misma regla (una vez, igual al diccionario, en letra normal)
+ROTULO_FILA_JS = "(k)=>{" + N_JS + """const L=(S&&S.lang)||'es';const t=I18N[L][k];if(typeof t!=='string')return {falta_clave:true};const T=n(t).toLowerCase();
+ const out=[];for(const f of document.querySelectorAll('#sheet #ingRows .runway')){const sp=f.firstElementChild.cloneNode(true);sp.querySelectorAll('.mx-sub').forEach(x=>x.remove());
+  if(n(sp.textContent).toLowerCase()!==T)continue;out.push({visto:n(sp.textContent),primero:true,en_boton:!!f.closest('button,[role=button],a')})}
+ return {dic:t,hay:out}}"""
+
 
 def mayus(s):
     return s == s.upper() and s != s.lower()
@@ -54,8 +60,8 @@ async def caso(nueva):
         R[f'ok_{lang}_diccionario_sin_cambiar'] = dic == ({'eb_hours': 'Tu deuda, en horas de trabajo', 'eb_until': 'Hasta tu día de pago', 'eb_next': 'Tu próximo pago'} if lang == 'es'
                                                          else {'eb_hours': 'Your debt, in hours of work', 'eb_until': 'Until payday', 'eb_next': 'Your next payment'})
 
-        async def rotulo(k, tarjeta=False):
-            d = await pg.evaluate(ROTULO_JS, k)
+        async def rotulo(k, tarjeta=False, fila=False):
+            d = await pg.evaluate(ROTULO_FILA_JS if fila else ROTULO_JS, k)
             if not tarjeta:
                 return d, [x for x in d.get('hay', []) if x['primero']]
             L = [x for x in d.get('hay', []) if not x['en_boton']]
@@ -96,7 +102,7 @@ async def caso(nueva):
         R[f'ok_{lang}_savings_sin_tarjeta_del_aguinaldo'] = L == []
         await abrir_ajustes(pg)
         R[f'ok_control_{lang}_hoja_ingreso_abre'] = await tocar(pg, '#view [data-action=set-f][data-k=sal]')
-        d, L = await rotulo('ing_agui', True)   # v7.66: ing_agui en vez de agui_t (ver arriba); misma regla: una vez y en letra normal
+        d, L = await rotulo('ing_agui', True, True)   # v7.101: la fila de la hoja (ROTULO_FILA_JS); v7.66: ing_agui en vez de agui_t (ver arriba); misma regla: una vez y en letra normal
         R[f'info_{lang}_hoja_ingreso_agui_t'] = d
         R[f'ok_control_{lang}_hoja_ingreso_agui_t_esta'] = bool(L)
         # «Tu aguinaldo» (agui_t) se ve UNA vez y tal como está en el diccionario: el título de siempre, sin el rótulo en mayúscula (agui_h, «TU AGUINALDO») que dejó de usarse en la hoja

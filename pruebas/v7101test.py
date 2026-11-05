@@ -1,0 +1,879 @@
+"""v7101test.py · prueba de aceptación de la v7.101 (spec 6ba.7, 6ba.8 y 6ba.9: hojas que pasan de cajitas a filas o a un titular).
+
+Regla 12: la escribió un agente que NO construyó la v7.101, desde el texto de 6ba.7–6ba.9. De la app se usa solo lo que ya existía en la v7.100
+para LLEGAR (el estado en localStorage, las funciones que abren cada hoja: shMonth, shMove, shPays, shWhy, shHist, shPerDay, shBgList, shBgGroup,
+shAlbum, shTotal, shSavNext, shWay, shYearlyView, shIng, shGasto, closeSheet, targetDebt) y para LEER (#sheetBody, I18N, WEBP, las clases que ya
+existían: .big, .runway, .cajita, .row-btn, .mp-row, .doors, .card-art). Las cajitas de la v7.100 son `.cajita` (función cajita()).
+
+Los oráculos no salen del código nuevo:
+  · los números de las filas son los de las cajitas de la v7.100 con el mismo estado (6ba.9 1: «mismos rótulos, mismos números y el mismo orden»);
+  · las sumas del historial se calculan aquí, en Python, desde los pagos sembrados (principal = total − intereses − póliza; horas como payHours);
+  · lo que «vuelve a la v7.100» (shBgGroup, shAlbum, shTotal con una deuda) se compara con el innerHTML de la v7.100 (sin las data: URL).
+La v7.100 sale de `git show 258cef43:app/index.html` (o V7100_REF=archivo).
+
+Casos (uno por punto del spec; SOLO=id,id corre esos):
+  mes            6ba.7   Pagos de este mes V1: «Por pagar» gris, el número (suma de las pendientes), «Pagaste {monto}» (las pagadas más lo ya pagado
+                         de una fila a medias), barra --cta; con y sin pago a medias; las filas iguales a la v7.100
+  mover          6ba.7   Qué podés mover V1: «No alcanza por» con el número de Tu plata, sin barra, puertas a 40 px; si alcanza, sin titular
+  mover-dibujo   6ba.8 7 coins_move en shMove (día y noche); wallet_mini sigue en Por día y lo básico
+  historial      6ba.7   Historial de pagos V2: total = bajó + intereses = suma de los pagos; barra partida --accent/--apricot; leyenda; filas; lista a 14 px
+  porque         6ba.7   ¿Cuál me conviene?: «Empezás por» y el nombre (700, 30–42 px, con esc()); rayas arriba de cada explicación; una deuda: como antes
+  deuda-hist     6ba.8 1 + 6ba.9 2 (abb65cad)  historial de una deuda. Préstamo: encabezado 3 (título 16 px negrita, 22 px arriba; «Pagaste en
+                 total» debajo del número). Tarjeta, cuotas y una deuda quitada: el de 6ba.8 1 (rótulo gris como la v7.100; «Pagaste en total» arriba).
+                 Las cuentas de la v7.100 y de Python
+  pagaste-color  6ba.9 2    préstamo: «Pagaste en total» debajo, con el color de las demás .hint; tarjeta y cuotas: arriba, en gris
+  deuda-datos    6ba.9 1 e  «Sus datos» en filas (4; 5 en el préstamo); «No la sé» a 320 sin salirse y a 12 px del rótulo (12 ± 1,5; no 24)
+  ahorro         6ba.9 1 a  Siguiente paso en filas (con ahorro al mes, sin él con la frase, con los tres meses)
+  camino         6ba.9 1 b  Cuánto del camino llevás: dos filas; la barra, la frase y la línea de abajo se quedan
+  gasto-anio     6ba.9 1 c  Sus datos de un gasto del año en filas
+  te-llega       6ba.9 1 d  Lo que te llega en filas (con y sin quincena); «llega en diciembre» debajo de «Aguinaldo»
+  rayas          6ba.9 1    filas: rótulo a la izquierda, número a la derecha, raya arriba y abajo; la última sin raya solo si es lo último de la hoja
+  filas-12       6ba.9      en cada fila, 12 px o más entre el rótulo y el número a 320 (como #dayRows de la v7.100)
+  espacio        6ba.9 3    `h3` + `.big`: 14 px arriba y 16 px abajo, a 320 y 440 (Siguiente paso, los tres casos)
+  por-dia        6ba.8 4    «Redondeado» con «{amount} por día» (el de Tu plata, 30–40 px) y dos filas; day_close se queda; sin «unos»
+  otros          6ba.8 6    «Lo gastado» arriba del número, sin caja; el número es la suma de las filas
+  grupo-igual    6ba.8 2    shBgGroup igual a la v7.100 (con gastos, pasado y sin monto)
+  album-igual    6ba.8 3    shAlbum igual a la v7.100
+  total-igual    6ba.8 5    shTotal con una deuda igual a la v7.100 (y con varias, control)
+  gasto-pro      6ba.8      shGasto se queda con su cajita de 6ba.3 7 («Monto», el monto, la fecha)
+  sin-cajitas    6ba.7–9    ninguna `.cajita` en las hojas que pasaron a filas o titular (control: Hoy sí tiene)
+  desborde       6ba.7–9    a 320 × 568, día y noche, ES y EN: nada fuera de la hoja; rótulo y número de una fila sin tocarse
+  idioma         6ba.5      ninguna clave nueva; ES y EN con las mismas claves; las claves de 6ba.5 dicen lo mismo que en la v7.100
+  consola        —          sin errores de consola ni de página en todo lo que se corrió
+
+Uso (desde pruebas/):
+  export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome MOTORES=chromium
+  python v7101test.py                         (la app de ../app)
+  V7101_HTML=/ruta/index.html python v7101test.py   (otra versión; o el primer argumento)
+  SOLO=mes,historial python v7101test.py
+  FONTCONFIG_FILE=$PWD/letra-angosta.conf python v7101test.py
+Imprime un JSON por caso (ok_* tienen que ser verdaderos; info_* es lo que se vio) y un resumen; termina con assert. Reloj fijo: 28 oct 2026, 10:00
+en Costa Rica. Solo Chromium. No comprobado en iPhone (letra SF Pro) ni en WebKit.
+"""
+import asyncio, atexit, functools, json, os, random, re, shutil, socket, subprocess, sys, tempfile, threading, traceback
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from playwright.async_api import async_playwright
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(AQUI, '..'))
+_h = os.environ.get('V7101_HTML') or (sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, 'app', 'index.html'))
+HTML = os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(_h)
+REF_COMMIT = '258cef43'
+_CH = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'
+CHROME = os.environ.get('CHROME') or (_CH if os.path.exists(_CH) else None)
+SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
+RELOJ = '2026-10-28T10:00:00-06:00'
+KEY = 'homecoming.v7.proto'
+LETRA = os.environ.get('FONTCONFIG_FILE', 'la del contenedor')
+TOL = 1.5     # px, para medidas
+ERRS = []     # (caso, error) de todas las páginas
+
+# ---------------------------------------------------------------- servir la app (index.html cambiado; el resto de app/ igual)
+def _puerto():
+    for _ in range(200):
+        p = random.randint(20000, 60000)
+        with socket.socket() as s:
+            try:
+                s.bind(('127.0.0.1', p)); return p
+            except OSError:
+                continue
+    raise RuntimeError('sin puerto libre')
+
+
+def servir_html(html):
+    d = tempfile.mkdtemp(prefix='v7101-'); atexit.register(shutil.rmtree, d, True)
+    app = os.path.join(REPO, 'app')
+    for n in os.listdir(app):
+        if n != 'index.html':
+            os.symlink(os.path.join(app, n), os.path.join(d, n))
+    shutil.copyfile(html, os.path.join(d, 'index.html'))
+
+    class H(SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = ThreadingHTTPServer(('127.0.0.1', _puerto()), functools.partial(H, directory=d))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return f'http://127.0.0.1:{srv.server_address[1]}'
+
+
+def html_ref():
+    p = os.environ.get('V7100_REF')
+    if p:
+        return os.path.abspath(p)
+    d = tempfile.mkdtemp(prefix='v7101-ref-'); atexit.register(shutil.rmtree, d, True)
+    out = os.path.join(d, 'index.html')
+    with open(out, 'wb') as f:
+        f.write(subprocess.run(['git', '-C', REPO, 'show', REF_COMMIT + ':app/index.html'], capture_output=True, check=True).stdout)
+    return out
+
+
+# ---------------------------------------------------------------- estados
+def deuda(id, name, type, balance, mn, due, apr=30, **k):
+    d = {'id': id, 'onb': False, 'name': name, 'type': type, 'balance': balance, 'apr': 0 if type == 'cuotas' else apr, 'min': mn, 'due': due, 'ins': 0}
+    d.update(k); return d
+
+
+def pago(id, debt, date, total, interest=0, ins=0, **k):
+    p = {'id': id, 'debt': debt, 'date': date, 'total': total, 'interest': interest, 'ins': ins}
+    p.update(k); return p
+
+
+PAGOS = [pago('p1', 'd1', '2026-09-14', 30000, 9500), pago('p4', 'd3', '2026-09-20', 20000), pago('p5', 'd1', '2026-09-25', 50000, extra=True),
+         pago('p2', 'd1', '2026-10-05', 30000, 9000), pago('p3', 'd2', '2026-10-06', 65000, 12000, 5000)]
+GRP = [('casa', 190000, 'dorado'), ('comida', 120000, 'verde'), ('pasajes', 50000, 'celeste'), ('familia', 0, 'rosado'), ('gustos', 40000, 'violeta')]
+GASTOS = [('x1', '2026-10-02', 35000, 'comida', 'Súper'), ('x2', '2026-10-10', 22500, 'comida', ''), ('x3', '2026-10-20', 9000, 'comida', 'Feria'),
+          ('x4', '2026-10-12', 45000, 'gustos', ''), ('x5', '2026-10-15', 12000, 'otros', 'Farmacia'), ('x6', '2026-10-25', 3500, 'otros', '')]
+
+
+def estado(v='base', lang='es'):
+    e = {'lang': lang, 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': 'Ana', 'nameAsked': True, 'salary': 900000, 'hours': 173,
+         'essentials': 400000, 'payday': 30, 'budget': 100000, 'method': 'snowball', 'planDone': True,
+         'debts': [deuda('d1', 'Tarjeta BAC', 'card', 300000, 25000, 15, 42), deuda('d2', 'Préstamo carro', 'loan', 900000, 60000, 5, 18, ins=5000),
+                   deuda('d3', 'Cuotas celular', 'cuotas', 120000, 20000, 20, n=6), deuda('d4', 'Tienda', 'card', 150000, 12000, 25, 36.48, aprUnknown=True)],
+         'fund': {'balance': 80000, 'monthly': 50000}, 'yearly': [{'id': 'y1', 'name': 'Marchamo', 'amount': 210000, 'month': 12}],
+         'aguinaldo': 450000, 'aguiYear': 2026, 'payments': [dict(p) for p in PAGOS], 'toured': True,
+         'tips': {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True},
+         'pro': {'on': True, 'g': [{'id': i, 'd': d, 'a': a, 'k': k, 'm': m, 'src': 'mano'} for i, d, a, k, m in GASTOS], 'q': {'on': False, 'a': 0},
+                 'grp': [{'id': i, 'n': '', 'a': a, 'c': c} for i, a, c in GRP]}}
+    if v == 'corto':        # no alcanza: «No alcanza por»
+        e.update(salary=500000, essentials=450000); e['pro'] = {'on': False, 'g': [], 'q': {'on': False, 'a': 0}}
+    elif v == 'nomo':       # Siguiente paso sin ahorro al mes
+        e['fund'] = {'balance': 80000, 'monthly': 0}
+    elif v == 'tres':       # Siguiente paso con los tres meses
+        e['fund'] = {'balance': 1300000, 'monthly': 50000}
+    elif v == 'uno':        # una sola deuda viva
+        e['debts'] = [e['debts'][0]]; e['payments'] = [p for p in e['payments'] if p['debt'] == 'd1']
+    elif v == 'sinpol':     # ningún pago con póliza: «Intereses»
+        e['debts'][1]['ins'] = 0
+        for p in e['payments']:
+            p['ins'] = 0
+    elif v == 'quin':       # te pagan por quincena
+        e['pro']['q'] = {'on': True, 'a': 400000}
+    elif v == 'medias':     # un pago a medias este mes: Cuotas celular recibe ₡8,000.40 de su cuota
+        e['payments'].append(pago('p6', 'd3', '2026-10-12', 8000.40))
+    elif v == 'quitada':    # pagos de una deuda que ya no está (el historial de una deuda quitada)
+        e['payments'].append(pago('p9', 'dx', '2026-09-02', 15000, 3000, name='Tarjeta vieja'))
+        e['payments'].append(pago('p8', 'dx', '2026-08-02', 15000, 3200, name='Tarjeta vieja'))
+    return e
+
+
+def cuentas(pagos, deuda_id=None, salary=900000, hours=173):
+    """T, K, C, H como 6ba.3 9 y shHist: total, lo que bajó la deuda (total − intereses − póliza), intereses y pólizas, horas (payHours)."""
+    h = salary / hours
+    orden = sorted(enumerate(pagos), key=lambda x: (x[1]['date'], x[0]))
+    ph, c, prev = {}, 0.0, 0
+    for _, p in orden:
+        c += max(0, p['total'] - p['interest'] - p['ins'])
+        f = int(c / h + 1e-9); ph[p['id']] = f - prev; prev = f
+    L = [p for p in pagos if deuda_id is None or p['debt'] == deuda_id]
+    T = sum(round(p['total']) for p in L); K = sum(round(max(0, p['total'] - p['interest'] - p['ins'])) for p in L)
+    return {'T': T, 'K': K, 'C': T - K, 'H': sum(ph[p['id']] for p in L), 'n': len(L), 'ins': any(p['ins'] > 0 for p in L)}
+
+
+def cifra(s):
+    """«₡1,234» → 1234; «−₡8,900» → −8900; None si no hay número."""
+    if s is None:
+        return None
+    m = re.search(r'\d[\d,]*(\.\d+)?', s)
+    if not m:
+        return None
+    v = float(m.group(0).replace(',', ''))
+    return -v if ('−' in s[:m.start()] or '-' in s[:m.start()]) else v
+
+
+def money(n):
+    return '₡' + f'{round(n):,}'
+
+
+def norm(s):
+    return re.sub(r'\s+', ' ', (s or '').replace(' ', ' ').replace(' ', ' ').replace(' ', ' ')).strip()
+
+
+# ---------------------------------------------------------------- lo que se mide en la página (no usa código de la app, solo el DOM)
+MEDIR = r"""(()=>{if(window.__V)return;
+const N=s=>(s||'').replace(/[   ]/g,' ').replace(/\s+/g,' ').trim();
+const B=()=>document.getElementById('sheetBody');
+const R=el=>{const r=el.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,w:r.width,h:r.height};};
+const vis=el=>{if(!el||!el.getBoundingClientRect)return false;const r=el.getBoundingClientRect();if(r.width<0.5||r.height<0.5)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&cs.display!=='none'&&parseFloat(cs.opacity)>0;};
+const res=(prop,v)=>{const s=document.getElementById('sheet')||document.body,d=document.createElement('div');d.style[prop]=v;s.appendChild(d);const c=getComputedStyle(d)[prop];d.remove();return c;};
+const txtRects=(el,skip)=>{const out=[];if(!el)return out;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(!n.textContent.trim())continue;if(skip&&n.parentElement&&n.parentElement.closest(skip)&&el.contains(n.parentElement.closest(skip)))continue;const rg=document.createRange();rg.selectNodeContents(n);for(const r of rg.getClientRects())if(r.width>0.5)out.push({l:r.left,r:r.right,t:r.top,b:r.bottom});}return out;};
+const sigue=el=>{const b=B();for(const x of b.querySelectorAll('*')){if(x===el||el.contains(x)||x.contains(el))continue;if((el.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING)&&vis(x))return (x.tagName+'.'+(x.className||'')+' '+N(x.innerText).slice(0,30));}return null;};
+const own=el=>{const c=el.cloneNode(true);c.querySelectorAll('small').forEach(s=>s.remove());return N(c.textContent);};
+window.__V={
+ N, res,
+ abierta:()=>{const s=document.getElementById('sheet');return !!s&&s.classList.contains('open')&&N(B().innerText).length>0;},
+ titulo:()=>{const h=B().querySelector('h3');return h?N(h.innerText):'';},
+ texto:()=>N(B().innerText),
+ html:()=>B().innerHTML.replace(/data:[^"')\s]+/g,'data:'),
+ cajitas:()=>Array.from(B().querySelectorAll('.cajita')).map(c=>({lab:N((c.querySelector('.eyebrow')||{}).innerText),num:N((c.querySelector('.num')||{}).innerText),sub:N((c.querySelector('.sub')||{}).innerText)})),
+ filas:()=>Array.from(B().querySelectorAll('.runway')).filter(vis).map((r,i,A)=>{const k=r.children,a=k[0],v=k[k.length-1],sm=a?a.querySelector('small'):null,cs=getComputedStyle(r),p=r.parentElement,pcs=getComputedStyle(p);
+   const lt=txtRects(a,'small'),vt=txtRects(v);let gap=null;for(const x of lt)for(const y of vt){if(Math.min(x.b,y.b)-Math.max(x.t,y.t)>2){const g=y.l-x.r;gap=gap==null?g:Math.min(gap,g);}}
+   const prev=r.previousElementSibling,arriba=parseFloat(cs.borderTopWidth)>=1||(prev&&prev.classList.contains('runway')&&parseFloat(getComputedStyle(prev).borderBottomWidth)>=1)||(!prev&&parseFloat(pcs.borderTopWidth)>=1);
+   return {lab:a?own(a):'',sub:sm?N(sm.innerText):'',val:v?N(v.innerText):'',bt:parseFloat(cs.borderTopWidth),bb:parseFloat(cs.borderBottomWidth),arriba,
+     row:R(r),par:R(p),labL:lt.length?Math.min(...lt.map(x=>x.l)):null,valR:vt.length?Math.max(...vt.map(x=>x.r)):null,gap,elGap:v&&a?R(v).l-R(a).r:null,
+     subColor:sm?getComputedStyle(sm).color:null,subFs:sm?parseFloat(getComputedStyle(sm).fontSize):null,labFs:a?parseFloat(getComputedStyle(a).fontSize):null,sigue:sigue(r),grupo:Array.from(B().querySelectorAll('*')).indexOf(p)};}),
+ bigs:()=>Array.from(B().querySelectorAll('.big')).filter(vis).map(b=>{const cs=getComputedStyle(b),p=b.previousElementSibling,n=b.nextElementSibling,inf=e=>e&&vis(e)?{t:N(e.innerText),c:getComputedStyle(e).color,r:R(e),tag:e.tagName,fw:getComputedStyle(e).fontWeight}:null;
+   return {t:N(b.innerText),r:R(b),fs:parseFloat(cs.fontSize),fw:cs.fontWeight,mt:parseFloat(cs.marginTop),mb:parseFloat(cs.marginBottom),prev:inf(p),next:inf(n),
+     afterH3:!!(p&&p.tagName==='H3'),h3:p&&p.tagName==='H3'?R(p):null,nextSib:n&&vis(n)?{r:R(n),cls:n.className,mt:parseFloat(getComputedStyle(n).marginTop)}:null,
+     parentCls:b.parentElement===B()?'':b.parentElement.className};}),
+ porTexto:(t)=>{let hondo=null;for(const e of B().querySelectorAll('*')){if(!vis(e))continue;if(N(e.innerText)===t){hondo=e;}}if(!hondo)return null;let e=hondo,best=hondo;
+   while(best.parentElement&&best.parentElement!==B()&&N(best.parentElement.innerText)===t)best=best.parentElement;const cs=getComputedStyle(e),cb=getComputedStyle(best),pr=best.previousElementSibling;
+   return {r:R(best),fs:parseFloat(cs.fontSize),fw:parseInt(cs.fontWeight),tt:cs.textTransform+'/'+cb.textTransform,c:cs.color,prevB:pr&&vis(pr)?R(pr).b:null,prevCls:pr?pr.className:null,tag:best.tagName+'.'+best.className};},
+ colorDe:(t)=>{for(const e of B().querySelectorAll('*')){if(vis(e)&&N(e.innerText)===t&&e.children.length===0)return getComputedStyle(e).color;}return null;},
+ partida:()=>{const ac=res('backgroundColor','var(--accent)'),ap=res('backgroundColor','var(--apricot)');for(const e of B().querySelectorAll('*')){if(!vis(e)||e.children.length<2)continue;
+   const k=Array.from(e.children);const a=k.find(x=>getComputedStyle(x).backgroundColor===ac),b=k.find(x=>getComputedStyle(x).backgroundColor===ap);
+   if(a&&b&&k.length===2){const r=R(e);return {w:r.w,k:R(a).w,c:R(b).w,ratio:R(a).w/r.w,top:r.t,bottom:r.b,orden:R(a).l<=R(b).l};}}return null;},
+ leyenda:(lab)=>{for(const e of B().querySelectorAll('*')){if(!vis(e)||e.classList.contains('runway')||e.children.length<2)continue;const k=e.children;if(N(k[0].innerText)!==lab)continue;
+   const dots=[getComputedStyle(e,'::before').backgroundColor,getComputedStyle(e,'::after').backgroundColor].concat(...Array.from(e.querySelectorAll('*')).map(x=>[getComputedStyle(x).backgroundColor,getComputedStyle(x,'::before').backgroundColor,getComputedStyle(x,'::after').backgroundColor]));
+   return {val:N(k[k.length-1].innerText),dots,r:R(e)};}return null;},
+ barraEn:(desde,hasta)=>{/* una barra (contenedor con un hijo) entre dos elementos: el ancho del hijo sobre el del contenedor y su color */
+   for(const e of B().querySelectorAll('*')){if(!vis(e)||e.children.length!==1)continue;const r=R(e);if(r.h>14||r.h<2||r.w<100)continue;if(desde!=null&&r.t<desde-1)continue;if(hasta!=null&&r.b>hasta+1)continue;
+     const i=e.children[0];return {ratio:i.getBoundingClientRect().width/r.w,bg:getComputedStyle(i).backgroundColor,h:r.h};}return null;},
+ arte:()=>{const i=B().querySelector('.card-art img');if(!i)return null;const s=i.getAttribute('src');const W=(typeof WEBP!=='undefined')?WEBP:{};for(const k of Object.keys(W)){if(W[k].day===s)return k+':day';if(W[k].night===s)return k+':night';}return 'otro';},
+ caja:(el)=>{const out=[];let e=el;while(e&&e!==B()){const cs=getComputedStyle(e);out.push({bg:cs.backgroundColor,bw:parseFloat(cs.borderTopWidth)+parseFloat(cs.borderLeftWidth),cls:e.className});e=e.parentElement;}return out;},
+ desborde:()=>{const s=document.getElementById('sheet'),sr=R(s),W=innerWidth,out=[];for(const e of B().querySelectorAll('*')){if(!vis(e)||e.closest('.sr'))continue;const r=R(e);
+   if(r.r>Math.min(sr.r,W)+0.5||r.l<Math.max(sr.l,0)-0.5)out.push(e.tagName+'.'+e.className+' '+N(e.innerText).slice(0,24)+' ['+r.l.toFixed(1)+','+r.r.toFixed(1)+']');}
+   return {sw:s.scrollWidth,cw:s.clientWidth,bsw:B().scrollWidth,bcw:B().clientWidth,out:out.slice(0,6)};},
+ orden:(a,b)=>{const x=a(),y=b();return x&&y?!!(x.compareDocumentPosition(y)&Node.DOCUMENT_POSITION_FOLLOWING):null;},
+};})()"""
+
+
+# ---------------------------------------------------------------- páginas
+class Sesion:
+    def __init__(self, b, base, base_ref):
+        self.b, self.base, self.base_ref, self.pags = b, base, base_ref, {}
+
+    async def pagina(self, v='base', W=390, H=844, tema='light', lang='es', ref=False, caso=''):
+        k = (v, W, H, tema, lang, ref)
+        if k in self.pags:
+            self.pags[k][2][0] = caso
+            return self.pags[k][1]
+        o = dict(viewport={'width': W, 'height': H}, device_scale_factor=2, is_mobile=True, has_touch=True,
+                 locale='en-US' if lang == 'en' else 'es-CR', timezone_id='America/Costa_Rica', service_workers='block',
+                 reduced_motion='reduce', color_scheme=tema)
+        ctx = await self.b.new_context(**o)
+        ctx.set_default_timeout(15000); ctx.set_default_navigation_timeout(90000)
+        await ctx.add_init_script(MEDIR)
+        pg = await ctx.new_page(); quien = [caso]
+        etiqueta = ('v7.100 ' if ref else '') + f'{v} {W} {tema} {lang}'
+        pg.on('pageerror', lambda e: ERRS.append((quien[0], etiqueta, 'pageerror: ' + str(e)[:200])))
+        pg.on('console', lambda m: ERRS.append((quien[0], etiqueta, 'console: ' + m.text[:200] + ' ' + (m.location or {}).get('url', ''))) if m.type == 'error' and not (m.location or {}).get('url', '').endswith('/favicon.ico') else None)
+        await pg.clock.set_fixed_time(RELOJ)
+        base = self.base_ref if ref else self.base
+        e = estado(v, lang); e['theme'] = tema
+        await pg.goto(base + '/manifest.webmanifest')
+        await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [KEY, json.dumps(e, ensure_ascii=False)])
+        await pg.goto(base + '/index.html')
+        await pg.wait_for_function("()=>{const v=document.getElementById('view');return v&&v.children.length>0}")
+        await pg.wait_for_timeout(500)
+        sk = pg.locator('#tourSkip')
+        if await sk.count() and await sk.first.is_visible():
+            await sk.first.click(); await pg.wait_for_timeout(300)
+        self.pags[k] = (ctx, pg, quien)
+        return pg
+
+    async def cerrar(self):
+        for ctx, _, _ in self.pags.values():
+            await ctx.close()
+        self.pags = {}
+
+
+async def hoja(pg, js, espera=450):
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}"); await pg.wait_for_timeout(200)
+    await pg.evaluate("()=>{%s}" % js); await pg.wait_for_timeout(espera)
+    if not await pg.evaluate("()=>__V.abierta()"):
+        raise AssertionError('la hoja no se abrió: ' + js)
+
+
+async def V(pg, expr, *args):
+    return await pg.evaluate("(a)=>__V.%s" % expr, list(args)) if args else await pg.evaluate("()=>__V.%s" % expr)
+
+
+async def i18n(pg, k, lang='es'):
+    return norm(await pg.evaluate("([k,l])=>I18N[l][k]", [k, lang]))
+
+
+def ok(R, k, cond, info=None):
+    R['ok_' + k] = bool(cond)
+    if not cond and info is not None:
+        R['info_' + k] = info
+
+
+def cerca(a, b, tol=TOL):
+    return a is not None and b is not None and abs(a - b) <= tol
+
+
+async def colores(pg):
+    return await pg.evaluate("()=>({muted:__V.res('color','var(--muted)'),ink:__V.res('color','var(--ink)'),cta:__V.res('backgroundColor','var(--cta)'),"
+                             "accent:__V.res('backgroundColor','var(--accent)'),text:__V.res('color','var(--text)'),apricot:__V.res('backgroundColor','var(--apricot)')})")
+
+
+def filas_de_cajitas(caj):
+    return [(c['lab'], c['sub'], c['num']) for c in caj]
+
+
+def filas_de_runway(fl):
+    return [(f['lab'], f['sub'], f['val']) for f in fl]
+
+
+# ---------------------------------------------------------------- casos
+PARTE = {'medias': {'d3': round(8000.40)}}   # lo ya pagado este mes de una fila a medias (los pagos sembrados de ese mes, redondeados como money())
+
+
+async def c_mes(S, R):
+    """«Pagaste» = las filas pagadas (lo que muestran) + lo ya pagado de las filas a medias (de los pagos sembrados); «Por pagar» = lo que muestran
+    las filas pendientes (en una a medias, lo que falta). Las filas son las mismas de la v7.100."""
+    for v, tema in (('base', 'light'), ('base', 'dark'), ('medias', 'light'), ('medias', 'dark')):
+        pg = await S.pagina(v, tema=tema, caso='mes'); pr = await S.pagina(v, tema=tema, ref=True, caso='mes'); tg = f'{v}_{tema}'
+        await hoja(pr, 'shMonth()'); await hoja(pg, 'shMonth()')
+        qf = "()=>Array.from(document.querySelectorAll('#payList .mp-row')).map(r=>({id:r.dataset.id,done:r.classList.contains('done'),amt:__V.N(r.querySelector('.amt').innerText),sm:__V.N(r.querySelector('.mp-r small').innerText)}))"
+        filas = await pg.evaluate(qf)
+        ok(R, f'filas_como_v7100_{tg}', filas == await pr.evaluate(qf), filas)
+        parte = PARTE.get(v, {})
+        pend = sum(cifra(f['amt']) for f in filas if not f['done']); pag = sum(cifra(f['amt']) for f in filas if f['done']) + sum(parte.values())
+        ok(R, f'control_filas_{tg}', any(f['done'] for f in filas) and any(not f['done'] for f in filas), filas)
+        if parte:
+            med = [f for f in filas if f['id'] in parte]
+            dice = norm((await i18n(pg, 'mp_left')).replace('{amount}', med[0]['amt'])) if med else None
+            ok(R, f'control_fila_a_medias_{tg}', med and not med[0]['done'] and med[0]['sm'] == dice and cifra(med[0]['amt']) > 0, {'fila': med, 'esperado': dice})
+        C = await colores(pg); bigs = await V(pg, 'bigs()')
+        big = bigs[0] if bigs else None
+        lab = await i18n(pg, 'mp_to_pay'); paid_k = await i18n(pg, 'pa_paid')
+        ok(R, f'titular_{tg}', big and big['prev'] and big['prev']['t'] == lab and big['prev']['c'] == C['muted'] and big['fs'] >= 28, big)
+        ok(R, f'por_pagar_es_la_suma_{tg}', big and cifra(big['t']) == pend, {'big': big and big['t'], 'suma_pendientes': pend})
+        linea = f'{paid_k} {money(pag)}'
+        el = await V(pg, 'porTexto(a[0])', linea)
+        ok(R, f'pagaste_debajo_{tg}', el and big and el['r']['t'] >= big['r']['b'] - 1, {'buscado': linea, 'visto': el})
+        lista_top = await pg.evaluate("()=>document.getElementById('payList').getBoundingClientRect().top")
+        bar = await V(pg, 'barraEn(a[0],a[1])', big['r']['b'] if big else None, lista_top) if big else None
+        esp = pag / (pag + pend) if pag + pend else 0
+        ok(R, f'barra_cta_{tg}', bar and abs(bar['ratio'] - esp) < 0.015 and bar['bg'] == C['cta'], {'barra': bar, 'esperado': esp, 'cta': C['cta']})
+        ok(R, f'sin_cajitas_{tg}', not await V(pg, 'cajitas()'))
+        ok(R, f'se_quedan_{tg}', await pg.evaluate("()=>!!document.querySelector('#sheetBody #mpPay')&&!!document.querySelector('#sheetBody [data-action=reminders]')"))
+
+
+async def c_mover(S, R):
+    for tema in ('light', 'dark'):
+        pg = await S.pagina('corto', tema=tema, caso='mover')
+        await pg.click('.tabs [data-tab=savings]'); await pg.wait_for_timeout(500)
+        tp = await pg.evaluate("()=>{const c=document.getElementById('moneyCard');return c?{eb:__V.N(c.querySelector('.eyebrow').innerText),big:__V.N(c.querySelector('.big').innerText)}:null}")
+        lab = await i18n(pg, 'mn_short')
+        ok(R, f'control_tu_plata_no_alcanza_{tema}', tp and tp['eb'] == lab, tp)
+        await hoja(pg, 'shMove()')
+        C = await colores(pg); bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
+        ok(R, f'titular_{tema}', big and big['prev'] and big['prev']['t'] == lab and big['prev']['c'] == C['muted'], big)
+        ok(R, f'numero_de_tu_plata_{tema}', big and tp and cifra(big['t']) == cifra(tp['big']) and cifra(big['t']) > 0, {'hoja': big and big['t'], 'tu_plata': tp})
+        doors = await pg.evaluate("()=>{const d=document.querySelector('#sheetBody .doors');return d?d.getBoundingClientRect().top:null}")
+        ok(R, f'puertas_a_40_{tema}', big and doors is not None and cerca(doors - big['r']['b'], 40), {'puertas_top': doors, 'big_bottom': big and big['r']['b']})
+        bar = await V(pg, 'barraEn(a[0],a[1])', big['r']['b'] if big else 0, doors)
+        ok(R, f'sin_barra_{tema}', bar is None, bar)
+    pg = await S.pagina('base', caso='mover')
+    await hoja(pg, 'shMove()')
+    t = await V(pg, 'texto()'); lab = await i18n(pg, 'mn_short')
+    h3b = await pg.evaluate("()=>document.querySelector('#sheetBody h3').getBoundingClientRect().bottom")
+    doors = await pg.evaluate("()=>document.querySelector('#sheetBody .doors').getBoundingClientRect().top")
+    ok(R, 'control_si_alcanza_sin_titular', lab not in t and not await V(pg, 'bigs()'), t[:200])
+    ok(R, 'control_si_alcanza_puertas_a_40', cerca(doors - h3b, 40), doors - h3b)
+
+
+async def c_mover_dibujo(S, R):
+    for tema in ('light', 'dark'):
+        modo = 'day' if tema == 'light' else 'night'
+        pg = await S.pagina(tema=tema, caso='mover-dibujo')
+        tiene = await pg.evaluate("()=>!!(typeof WEBP!=='undefined'&&WEBP.coins_move&&WEBP.coins_move.day&&WEBP.coins_move.night&&WEBP.coins_move.day!==WEBP.coins_move.night)")
+        ok(R, f'coins_move_dia_y_noche_{tema}', tiene)
+        await hoja(pg, 'shMove()'); a = await V(pg, 'arte()')
+        ok(R, f'shMove_monedas_{tema}', a == f'coins_move:{modo}', a)
+        await hoja(pg, 'shPerDay()'); a = await V(pg, 'arte()')
+        ok(R, f'por_dia_billetera_{tema}', a == f'wallet_mini:{modo}', a)
+        await hoja(pg, 'shEss()'); a = await V(pg, 'arte()')
+        ok(R, f'lo_basico_billetera_{tema}', a == f'wallet_mini:{modo}', a)
+
+
+async def c_historial(S, R):
+    for v, lang, tema in (('base', 'es', 'light'), ('sinpol', 'en', 'dark')):
+        tg = f'{v}_{lang}_{tema}'
+        pg = await S.pagina(v, lang=lang, tema=tema, caso='historial')
+        await hoja(pg, 'shPays()')
+        E = cuentas(estado(v)['payments'])
+        C = await colores(pg)
+        lista = await pg.evaluate("()=>Array.from(document.querySelectorAll('#paysList .row-btn')).map(r=>{const a=r.querySelector('.amt'),c=a.cloneNode(true);const s=c.querySelector('small');const h=s?__V.N(s.innerText):'';if(s)s.remove();return {amt:__V.N(c.textContent),h}})")
+        suma = sum(cifra(x['amt']) for x in lista); horas = sum(cifra(x['h']) or 0 for x in lista)
+        ok(R, f'control_lista_{tg}', len(lista) == E['n'] and suma == E['T'] and horas == E['H'], {'lista': len(lista), 'suma': suma, 'horas': horas, 'E': E})
+        bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
+        ok(R, f'titular_{tg}', big and big['prev'] and big['prev']['t'] == await i18n(pg, 'dh_paid', lang) and big['prev']['c'] == C['muted'], big)
+        ok(R, f'total_es_la_suma_{tg}', big and cifra(big['t']) == E['T'] == suma, {'big': big and big['t'], 'E': E['T'], 'suma_lista': suma})
+        sp = await V(pg, 'partida()')
+        ok(R, f'barra_partida_{tg}', sp and sp['orden'] and abs(sp['ratio'] - E['K'] / E['T']) < 0.012 and (not big or sp['top'] >= big['r']['b'] - 1), {'barra': sp, 'esperado': E['K'] / E['T']})
+        kp = await V(pg, 'leyenda(a[0])', await i18n(pg, 'dh_principal', lang))
+        kc_k = 'dh_cost_ins' if E['ins'] else 'dh_cost'
+        kc = await V(pg, 'leyenda(a[0])', await i18n(pg, kc_k, lang))
+        ok(R, f'leyenda_{tg}', kp and kc and cifra(kp['val']) == E['K'] and cifra(kc['val']) == E['C'] and C['accent'] in kp['dots'] and C['apricot'] in kc['dots']
+           and kp['r']['t'] >= sp['bottom'] - 1 and kc['r']['t'] >= kp['r']['b'] - 1, {'principal': kp, 'costo': kc, 'clave_costo': kc_k, 'E': E})
+        ok(R, f'bajo_mas_intereses_es_el_total_{tg}', kp and kc and big and cifra(kp['val']) + cifra(kc['val']) == cifra(big['t']))
+        fl = await V(pg, 'filas()')
+        esp = [(await i18n(pg, 'dh_hours', lang), '', f"{E['H']} h"), (await i18n(pg, 'pay_count', lang), '', str(E['n']))]
+        ok(R, f'filas_horas_y_pagos_{tg}', filas_de_runway(fl) == esp, {'visto': filas_de_runway(fl), 'esperado': esp})
+        gap = await pg.evaluate("()=>{const l=document.getElementById('paysList'),p=l.previousElementSibling;return [l.getBoundingClientRect().top,p?p.getBoundingClientRect().bottom:null]}")
+        ok(R, f'lista_a_14_{tg}', gap[1] is not None and cerca(gap[0] - gap[1], 14), gap)
+        ok(R, f'sin_cajitas_{tg}', not await V(pg, 'cajitas()'))
+
+
+async def c_porque(S, R):
+    for W, H in ((320, 568), (440, 956)):
+        pg = await S.pagina(W=W, H=H, caso='porque')
+        nombre = 'Tarjeta <b>BCR</b> & Banco Nacional de Costa Rica Internacional'
+        await pg.evaluate("(n)=>{targetDebt().name=n}", nombre)
+        await hoja(pg, 'shWhy()')
+        C = await colores(pg)
+        lab = await i18n(pg, 'wz5_k_start')
+        x = await pg.evaluate("""([lab,n])=>{const B=document.getElementById('sheetBody');let L=null,M=null;for(const e of B.querySelectorAll('*')){if(__V.N(e.innerText)===lab&&e.children.length===0)L=e;}
+          if(L){let s=L.nextElementSibling;M=s;}if(!L||!M)return {L:!!L};const cs=getComputedStyle(M),r=M.getBoundingClientRect(),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.2;
+          return {L:true,lc:getComputedStyle(L).color,lb:L.getBoundingClientRect().bottom,t:__V.N(M.innerText),fw:parseInt(cs.fontWeight),fs:parseFloat(cs.fontSize),top:r.top,h:r.height,lh,
+            r:r.right,sheetR:document.getElementById('sheet').getBoundingClientRect().right,inyectado:!!M.querySelector('b'),sw:M.scrollWidth,cw:M.clientWidth}}""", [lab, nombre])
+        ok(R, f'empezas_por_{W}', x.get('L') and x.get('lc') == C['muted'], x)
+        ok(R, f'nombre_grande_{W}', x.get('t') == norm(nombre) and x.get('fw', 0) >= 700 and 29.5 <= x.get('fs', 0) <= 42.5 and x.get('top', 0) >= x.get('lb', 1e9) - 1, x)
+        ok(R, f'nombre_escapado_{W}', x.get('L') and not x.get('inyectado'), x)
+        ok(R, f'nombre_largo_se_parte_{W}', x.get('L') and x['h'] > x['lh'] * 1.5 and x['r'] <= x['sheetR'] + 0.5 and x['sw'] <= x['cw'] + 1, x)
+        ps = await pg.evaluate("()=>Array.from(document.querySelectorAll('#sheetBody p.body')).map(p=>{const cs=getComputedStyle(p);return {t:__V.N(p.innerText).slice(0,30),bt:parseFloat(cs.borderTopWidth),style:cs.borderTopStyle,top:p.getBoundingClientRect().top}})")
+        nb = x.get('top', 0) + x.get('h', 0)
+        ok(R, f'rayas_arriba_de_cada_explicacion_{W}', len(ps) == 2 and all(p['bt'] >= 1 and p['style'] != 'none' and p['top'] >= nb - 1 for p in ps), ps)
+    pg = await S.pagina('uno', caso='porque')
+    await hoja(pg, 'shWhy()')
+    t = await V(pg, 'texto()'); lab = await i18n(pg, 'wz5_k_start')
+    ps = await pg.evaluate("()=>Array.from(document.querySelectorAll('#sheetBody p.body')).map(p=>parseFloat(getComputedStyle(p).borderTopWidth))")
+    ok(R, 'control_una_deuda_como_antes', lab not in t and ps and all(b == 0 for b in ps), {'texto': t[:160], 'rayas': ps})
+    pr = await S.pagina('uno', ref=True, caso='porque'); await hoja(pr, 'shWhy()')
+    ok(R, 'control_una_deuda_igual_a_v7100', await V(pg, 'html()') == await V(pr, 'html()'))
+
+
+async def _hist_una(S, R, pg, pr, did, tg, lang='es', v='base', loan=False):
+    """loan=True: el encabezado 3 de 6ba.9 2 (solo el préstamo). loan=False: el de 6ba.8 1 (tarjeta, cuotas, deuda quitada): «Historial de pagos»
+    como el rótulo gris de la v7.100 y «Pagaste en total» arriba del número, en gris."""
+    E = cuentas(estado(v)['payments'], did)
+    await hoja(pg, f'shHist({json.dumps(did)})'); await hoja(pr, f'shHist({json.dumps(did)})')
+    C = await colores(pg)
+    tit = await i18n(pg, 'history', lang)
+    h = await V(pg, 'porTexto(a[0])', tit)
+    bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
+    paid = await i18n(pg, 'dh_paid', lang)
+    if loan:
+        ok(R, f'titulo_negrita_16_{tg}', h and h['fw'] >= 600 and cerca(h['fs'], 16, 0.6) and 'uppercase' not in h['tt'] and h['c'] != C['muted'], h)
+        ok(R, f'titulo_22_arriba_{tg}', h and h['prevB'] is not None and cerca(h['r']['t'] - h['prevB'], 22, 2), h)
+        ok(R, f'pagaste_debajo_del_numero_{tg}', big and big['next'] and big['next']['t'] == paid and big['next']['r']['t'] >= big['r']['b'] - 1
+           and not (big['prev'] and big['prev']['t'] == paid) and h and big['r']['t'] >= h['r']['b'] - 1, big)
+    else:
+        hv = await V(pr, 'porTexto(a[0])', tit)   # el rótulo de la v7.100, con el mismo estado
+        ok(R, f'rotulo_gris_como_v7100_{tg}', h and hv and h['c'] == C['muted'] and (h['fs'], h['fw'], h['tt'], h['c']) == (hv['fs'], hv['fw'], hv['tt'], hv['c'])
+           and not (h['fw'] >= 600 and cerca(h['fs'], 16, 0.6)), {'v7101': h, 'v7100': hv})
+        ok(R, f'pagaste_arriba_del_numero_gris_{tg}', big and big['prev'] and big['prev']['t'] == paid and big['prev']['c'] == C['muted'] and big['prev']['r']['b'] <= big['r']['t'] + 1
+           and not (big['next'] and big['next']['t'] == paid) and h and big['prev']['r']['t'] >= h['r']['b'] - 1, big)
+    lista = await pg.evaluate("()=>Array.from(document.querySelectorAll('#sheetBody .row-btn')).map(r=>{const a=r.querySelector('.amt'),c=a.cloneNode(true);const s=c.querySelector('small');const h=s?__V.N(s.innerText):'';if(s)s.remove();return {amt:__V.N(c.textContent),h}})")
+    suma = sum(cifra(x['amt']) for x in lista); horas = sum(cifra(x['h']) or 0 for x in lista)
+    viejo = [c['num'] for c in await V(pr, 'cajitas()') if c['lab'] in (await i18n(pr, 'dh_paid', lang), await i18n(pr, 'dh_principal', lang), await i18n(pr, 'dh_cost', lang),
+                                                                          await i18n(pr, 'dh_cost_ins', lang), await i18n(pr, 'dh_hours', lang))]
+    ok(R, f'control_v7100_{tg}', [cifra(x) for x in viejo] == [E['T'], E['K'], E['C'], E['H']], {'v7100': viejo, 'E': E})
+    ok(R, f'total_{tg}', big and cifra(big['t']) == E['T'] == suma, {'big': big and big['t'], 'E': E, 'suma_lista': suma})
+    sp = await V(pg, 'partida()')
+    ok(R, f'barra_partida_{tg}', sp and sp['orden'] and abs(sp['ratio'] - E['K'] / E['T']) < 0.012, {'barra': sp, 'esperado': E['K'] / E['T']})
+    kp = await V(pg, 'leyenda(a[0])', await i18n(pg, 'dh_principal', lang))
+    kc = await V(pg, 'leyenda(a[0])', await i18n(pg, 'dh_cost_ins' if E['ins'] else 'dh_cost', lang))
+    ok(R, f'leyenda_{tg}', kp and kc and cifra(kp['val']) == E['K'] and cifra(kc['val']) == E['C'] and big and cifra(kp['val']) + cifra(kc['val']) == cifra(big['t'])
+       and C['accent'] in kp['dots'] and C['apricot'] in kc['dots'], {'principal': kp, 'costo': kc, 'E': E})
+    fl = [f for f in await V(pg, 'filas()') if f['lab'] in (await i18n(pg, 'dh_hours', lang), await i18n(pg, 'pay_count', lang))]
+    esp = [(await i18n(pg, 'dh_hours', lang), '', f"{E['H']} h"), (await i18n(pg, 'pay_count', lang), '', str(E['n']))]
+    ok(R, f'filas_{tg}', filas_de_runway(fl) == esp and horas == E['H'], {'visto': filas_de_runway(fl), 'esperado': esp, 'horas_lista': horas})
+    gap = await pg.evaluate("()=>{const l=document.getElementById('dhList');if(!l)return null;const p=l.previousElementSibling;return [l.getBoundingClientRect().top,p?p.getBoundingClientRect().bottom:null]}")
+    ok(R, f'lista_a_14_{tg}', gap and gap[1] is not None and cerca(gap[0] - gap[1], 14), gap)
+    ok(R, f'sin_cajitas_{tg}', not await V(pg, 'cajitas()'), await V(pg, 'cajitas()'))
+
+
+async def c_deuda_hist(S, R):
+    for lang, tema in (('es', 'light'), ('en', 'dark')):
+        pg = await S.pagina(lang=lang, tema=tema, caso='deuda-hist'); pr = await S.pagina(lang=lang, tema=tema, ref=True, caso='deuda-hist')
+        for did, nom in (('d1', 'tarjeta'), ('d2', 'prestamo'), ('d3', 'cuotas')):
+            await _hist_una(S, R, pg, pr, did, f'{nom}_{lang}_{tema}', lang, loan=did == 'd2')
+        pg = await S.pagina('quitada', lang=lang, tema=tema, caso='deuda-hist'); pr = await S.pagina('quitada', lang=lang, tema=tema, ref=True, caso='deuda-hist')
+        await _hist_una(S, R, pg, pr, 'dx', f'quitada_{lang}_{tema}', lang, v='quitada')
+        ok(R, f'quitada_nombre_{lang}_{tema}', await V(pg, 'titulo()') == 'Tarjeta vieja', await V(pg, 'titulo()'))
+
+
+async def c_pagaste_color(S, R):
+    """6ba.9 2 (abb65cad): en el préstamo, «Pagaste en total» va debajo del número con el color de las demás .hint de la hoja (.hint{color:var(--text)},
+    como la maqueta; se lee de un <p class="hint"> de prueba en la misma hoja). En la tarjeta y las cuotas (6ba.8 1) va arriba del número, en gris (--muted)."""
+    for lang, tema in (('es', 'light'), ('en', 'dark')):
+        pg = await S.pagina(lang=lang, tema=tema, caso='pagaste-color')
+        paid = await i18n(pg, 'dh_paid', lang); C = await colores(pg)
+        for did, nom in (('d1', 'tarjeta'), ('d2', 'prestamo'), ('d3', 'cuotas')):
+            await hoja(pg, f'shHist({json.dumps(did)})')
+            bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
+            hint = await pg.evaluate("()=>{const p=document.createElement('p');p.className='hint';p.textContent='x';document.getElementById('sheetBody').appendChild(p);"
+                                     "const c=getComputedStyle(p).color;p.remove();const otras=Array.from(document.querySelectorAll('#sheetBody .hint')).map(e=>getComputedStyle(e).color);return {c,otras}}")
+            if did == 'd2':
+                nx = big and big['next']
+                ok(R, f'{nom}_debajo_color_hint_{lang}_{tema}', nx and nx['t'] == paid and nx['r']['t'] >= big['r']['b'] - 1 and nx['c'] == hint['c'] and all(c == hint['c'] for c in hint['otras']),
+                   {'texto': nx and nx['t'], 'color': nx and nx['c'], 'hint': hint})
+            else:
+                pv = big and big['prev']
+                ok(R, f'{nom}_arriba_gris_{lang}_{tema}', pv and pv['t'] == paid and pv['r']['b'] <= big['r']['t'] + 1 and pv['c'] == C['muted'],
+                   {'texto': pv and pv['t'], 'color': pv and pv['c'], 'muted': C['muted']})
+
+
+async def c_filas_12(S, R):
+    """6ba.9 (904a81de, 6c28a692): en toda fila (.runway de las hojas en filas) quedan al menos 12 px entre el rótulo y el número, como #dayRows de
+    la v7.100. Se mide el hueco entre los elementos y entre el texto, a 320, ES y EN, día y noche (correr también con la letra angosta)."""
+    for tema in ('light', 'dark'):
+        for lang in ('es', 'en'):
+            malos, n = [], 0
+            for nom, v, js in HOJAS_FILAS:
+                pg = await S.pagina(v, W=320, H=568, tema=tema, lang=lang, caso='filas-12')
+                await hoja(pg, js)
+                fl = await V(pg, 'filas()')
+                if not fl:
+                    malos.append((nom, 'sin filas')); continue
+                for f in fl:
+                    n += 1
+                    if f['elGap'] is None or f['elGap'] < 11.5 or (f['gap'] is not None and f['gap'] < 11.5):
+                        malos.append((nom, f['lab'], f['val'], f['elGap'], f['gap'] and round(f['gap'], 1)))
+            ok(R, f'320_{tema}_{lang}', not malos and n > 0, malos[:8])
+
+
+async def c_deuda_datos(S, R):
+    for W, H, lang, tema in ((390, 844, 'es', 'light'), (320, 568, 'en', 'dark'), (320, 568, 'es', 'light')):
+        pg = await S.pagina(W=W, H=H, lang=lang, tema=tema, caso='deuda-datos'); pr = await S.pagina(W=W, H=H, lang=lang, tema=tema, ref=True, caso='deuda-datos')
+        for did, n in (('d1', 4), ('d2', 5), ('d3', 4), ('d4', 4)):
+            tg = f'{did}_{W}_{lang}_{tema}'
+            await hoja(pr, f'shHist({json.dumps(did)})'); await hoja(pg, f'shHist({json.dumps(did)})')
+            hist = [await i18n(pr, k, lang) for k in ('dh_paid', 'dh_principal', 'dh_cost', 'dh_cost_ins', 'dh_hours')]
+            viejo = [c for c in filas_de_cajitas(await V(pr, 'cajitas()')) if c[0] not in hist]
+            fl = await V(pg, 'filas()')
+            hl = [await i18n(pg, k, lang) for k in ('dh_hours', 'pay_count')]
+            datos = [f for f in fl if f['lab'] not in hl]
+            ok(R, f'control_v7100_{tg}', len(viejo) == n, viejo)
+            ok(R, f'filas_como_v7100_{tg}', filas_de_runway(datos) == viejo and len(datos) == n, {'visto': filas_de_runway(datos), 'v7100': viejo})
+            ok(R, f'dentro_y_separado_{tg}', datos and all(f['valR'] is not None and f['valR'] <= f['row']['r'] + 0.6 and f['labL'] >= f['row']['l'] - 0.6
+                                                          and (f['gap'] is None or f['gap'] >= 11.5) and (f['elGap'] is None or f['elGap'] >= -0.5) for f in datos),
+               [(f['lab'], f['val'], f['gap'], f['elGap'], f['row'], f['valR']) for f in datos])
+            if did == 'd4':
+                tasa = datos[1] if len(datos) > 1 else None
+                ok(R, f'no_la_se_a_la_derecha_{tg}', tasa and cerca(tasa['valR'], tasa['row']['r'], 1) and cerca(tasa['elGap'], 12, 1.5), tasa)   # 42d055f8: 12 px, no 24
+            ok(R, f'sin_cajitas_{tg}', not await V(pg, 'cajitas()'))
+
+
+async def c_ahorro(S, R):
+    for v, n in (('base', 4), ('nomo', 2), ('tres', 2)):
+        for lang, tema in (('es', 'light'), ('en', 'dark')):
+            tg = f'{v}_{lang}_{tema}'
+            pg = await S.pagina(v, lang=lang, tema=tema, caso='ahorro'); pr = await S.pagina(v, lang=lang, tema=tema, ref=True, caso='ahorro')
+            await hoja(pr, 'shSavNext()'); await hoja(pg, 'shSavNext()')
+            viejo = filas_de_cajitas(await V(pr, 'cajitas()')); fl = await V(pg, 'filas()')
+            ok(R, f'control_v7100_{tg}', len(viejo) == n, viejo)
+            ok(R, f'filas_como_v7100_{tg}', filas_de_runway(fl) == viejo, {'visto': filas_de_runway(fl), 'v7100': viejo})
+            C = await colores(pg)
+            subs = [f for f in fl if f['sub']]
+            ok(R, f'linea_chica_gris_y_menor_{tg}', all(f['subColor'] == C['muted'] and f['subFs'] < f['labFs'] for f in subs) and (v != 'tres' or len(subs) == 1),
+               [(f['lab'], f['sub'], f['subColor'], f['subFs'], f['labFs']) for f in fl])
+            st = estado(v)
+            if v == 'base':
+                bigs = await V(pg, 'bigs()')
+                ok(R, f'numeros_{tg}', fl and len(fl) == 4 and cifra(fl[0]['val']) == st['fund']['balance'] and bigs and cifra(fl[1]['val']) == cifra(bigs[0]['t']) - st['fund']['balance']
+                   and cifra(fl[2]['val']) == st['fund']['monthly'], {'filas': filas_de_runway(fl), 'big': bigs and bigs[0]['t']})
+            if v == 'nomo':
+                tip = await i18n(pg, 'sn_nomo_tip', lang)
+                pos = await pg.evaluate("(t)=>{const p=Array.from(document.querySelectorAll('#sheetBody p')).find(p=>__V.N(p.innerText)===t);const r=Array.from(document.querySelectorAll('#sheetBody .runway')).pop();return p&&r?p.getBoundingClientRect().top-r.getBoundingClientRect().bottom:null}", tip)
+                ok(R, f'frase_se_queda_debajo_{tg}', pos is not None and pos >= 0, pos)
+            ok(R, f'sin_cajitas_{tg}', not await V(pg, 'cajitas()'))
+
+
+async def _como_v7100(S, R, caso, js, tg, v='base', lang='es', tema='light', n=None, extra=None):
+    pg = await S.pagina(v, lang=lang, tema=tema, caso=caso); pr = await S.pagina(v, lang=lang, tema=tema, ref=True, caso=caso)
+    await hoja(pr, js); await hoja(pg, js)
+    viejo = filas_de_cajitas(await V(pr, 'cajitas()')); fl = await V(pg, 'filas()')
+    ok(R, f'control_v7100_{tg}', n is None or len(viejo) == n, viejo)
+    ok(R, f'filas_como_v7100_{tg}', filas_de_runway(fl) == viejo and len(fl) > 0, {'visto': filas_de_runway(fl), 'v7100': viejo})
+    ok(R, f'sin_cajitas_{tg}', not await V(pg, 'cajitas()'))
+    return pg, pr, fl
+
+
+async def c_camino(S, R):
+    for lang, tema in (('es', 'light'), ('en', 'dark')):
+        tg = f'{lang}_{tema}'
+        pg, pr, fl = await _como_v7100(S, R, 'camino', 'shWay()', tg, lang=lang, tema=tema, n=2)
+        ok(R, f'pagos_anotados_{tg}', len(fl) == 2 and fl[1]['lab'] == await i18n(pg, 'pay_count', lang) and fl[1]['val'] == str(len(PAGOS)), filas_de_runway(fl))
+        q = "()=>{const B=document.getElementById('sheetBody');return {bar:!!B.querySelector('.bar.thick'),body:Array.from(B.querySelectorAll('p.body')).map(p=>__V.N(p.innerText)),hint:Array.from(B.querySelectorAll('p.hint')).map(p=>__V.N(p.innerText))}}"
+        a, b = await pg.evaluate(q), await pr.evaluate(q)
+        ok(R, f'barra_frase_y_linea_se_quedan_{tg}', a == b and a['bar'] and a['body'] and a['hint'], {'v7101': a, 'v7100': b})
+
+
+async def c_gasto_anio(S, R):
+    for lang, tema in (('es', 'light'), ('en', 'dark')):
+        tg = f'{lang}_{tema}'
+        pg, pr, fl = await _como_v7100(S, R, 'gasto-anio', "shYearlyView('y1')", tg, lang=lang, tema=tema, n=4)
+        ok(R, f'aparta_al_mes_{tg}', len(fl) == 4 and cifra(fl[3]['val']) == round(210000 / 12), filas_de_runway(fl))
+
+
+async def c_te_llega(S, R):
+    for v, n in (('base', 3), ('quin', 4)):
+        for lang, tema in (('es', 'light'), ('en', 'dark')):
+            tg = f'{v}_{lang}_{tema}'
+            pg, pr, fl = await _como_v7100(S, R, 'te-llega', 'shIng()', tg, v=v, lang=lang, tema=tema, n=n)
+            ag = [f for f in fl if f['lab'] == await i18n(pg, 'ing_agui', lang)]
+            ok(R, f'aguinaldo_con_diciembre_debajo_{tg}', ag and ag[0]['sub'] == await i18n(pg, 'ing_agui_when', lang) and cifra(ag[0]['val']) == 450000, ag)
+            ok(R, f'cada_mes_{tg}', fl and fl[0]['lab'] == await i18n(pg, 'ing_month', lang) and cifra(fl[0]['val']) == 900000, filas_de_runway(fl))
+
+
+HOJAS_FILAS = [('ahorro_base', 'base', 'shSavNext()'), ('ahorro_nomo', 'nomo', 'shSavNext()'), ('ahorro_tres', 'tres', 'shSavNext()'), ('camino', 'base', 'shWay()'),
+               ('gasto_anio', 'base', "shYearlyView('y1')"), ('te_llega', 'base', 'shIng()'), ('te_llega_quin', 'quin', 'shIng()'),
+               ('datos_tarjeta', 'base', "shHist('d1')"), ('datos_prestamo', 'base', "shHist('d2')"), ('datos_no_la_se', 'base', "shHist('d4')"),
+               ('por_dia', 'base', 'shPerDay()'), ('historial', 'base', 'shPays()')]
+
+
+async def c_rayas(S, R):
+    vistos = {'ultima_sin_raya': 0, 'ultima_con_raya': 0}
+    for W, H in ((320, 568), (440, 956)):
+        for nom, v, js in HOJAS_FILAS:
+            pg = await S.pagina(v, W=W, H=H, caso='rayas')
+            await hoja(pg, js)
+            fl = await V(pg, 'filas()'); tg = f'{nom}_{W}'
+            if not fl:
+                ok(R, f'hay_filas_{tg}', False, 'sin .runway'); continue
+            grupos = {}
+            for f in fl:
+                grupos.setdefault(f['grupo'], []).append(f)
+            malos = []
+            for g in grupos.values():
+                for i, f in enumerate(g):
+                    if not f['arriba']:
+                        malos.append(('sin raya arriba', f['lab']))
+                    if not cerca(f['labL'], f['par']['l'], 1) or not cerca(f['valR'], f['par']['r'], 1):
+                        malos.append(('no va de borde a borde', f['lab'], f['labL'], f['valR'], f['par']))
+                    ultima = i == len(g) - 1
+                    if not ultima and f['bb'] < 1:
+                        malos.append(('sin raya abajo', f['lab']))
+                    if ultima:
+                        if f['sigue'] is None:
+                            vistos['ultima_sin_raya'] += 1
+                            if f['bb'] != 0:
+                                malos.append(('raya colgando al final de la hoja', f['lab']))
+                        else:
+                            vistos['ultima_con_raya'] += 1
+                            if f['bb'] < 1:
+                                malos.append(('sin raya abajo y sigue algo', f['lab'], f['sigue']))
+            ok(R, tg, not malos, malos)
+    ok(R, 'control_hay_de_las_dos', vistos['ultima_sin_raya'] > 0 and vistos['ultima_con_raya'] > 0, vistos)
+
+
+async def c_espacio(S, R):
+    for W, H in ((320, 568), (440, 956)):
+        for v in ('base', 'nomo', 'tres'):
+            pg = await S.pagina(v, W=W, H=H, caso='espacio')
+            await hoja(pg, 'shSavNext()')
+            bigs = [b for b in await V(pg, 'bigs()') if b['afterH3']]
+            b = bigs[0] if bigs else None
+            tg = f'{v}_{W}'
+            arriba = b['r']['t'] - b['h3']['b'] if b else None
+            abajo = b['nextSib']['r']['t'] - b['r']['b'] if b and b['nextSib'] else None
+            ok(R, f'arriba_14_{tg}', cerca(arriba, 14, 1), {'arriba': arriba})
+            ok(R, f'abajo_16_{tg}', cerca(abajo, 16, 1), {'abajo': abajo, 'siguiente': b and b['nextSib']})
+    # cualquier otra hoja de esta tanda con un número grande justo debajo del título
+    otros = []
+    for nom, v, js in HOJAS_FILAS + [('mes', 'base', 'shMonth()'), ('otros', 'base', "shBgList('otros')")]:
+        for W, H in ((320, 568), (440, 956)):
+            pg = await S.pagina(v, W=W, H=H, caso='espacio'); await hoja(pg, js)
+            for b in await V(pg, 'bigs()'):
+                if b['afterH3']:
+                    a = b['r']['t'] - b['h3']['b']; d = b['nextSib']['r']['t'] - b['r']['b'] if b['nextSib'] else None
+                    if not (cerca(a, 14, 1) and (d is None or cerca(d, 16, 1))):
+                        otros.append((nom, W, a, d))
+    ok(R, 'las_demas_hojas', not otros, otros)
+
+
+async def c_por_dia(S, R):
+    for W, H, lang, tema in ((320, 568, 'es', 'light'), (440, 956, 'en', 'dark')):
+        tg = f'{W}_{lang}_{tema}'
+        pg = await S.pagina(W=W, H=H, lang=lang, tema=tema, caso='por-dia'); pr = await S.pagina(W=W, H=H, lang=lang, tema=tema, ref=True, caso='por-dia')
+        await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}")
+        await pg.click('.tabs [data-tab=savings]'); await pg.wait_for_timeout(500)
+        tp = await pg.evaluate("()=>{const c=document.getElementById('mnDay');return c?__V.N(c.querySelector('.num').innerText):null}")
+        await hoja(pr, 'shPerDay()'); await hoja(pg, 'shPerDay()')
+        viejo = filas_de_runway(await V(pr, 'filas()'))
+        ok(R, f'control_v7100_{tg}', len(viejo) == 3, viejo)
+        C = await colores(pg); bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
+        redondo = cifra(viejo[2][2]) if len(viejo) == 3 else None
+        esperado = norm((await i18n(pg, 'day_per', lang)).replace('{amount}', money(redondo or 0)))
+        ok(R, f'titular_redondeado_{tg}', big and big['prev'] and big['prev']['t'] == await i18n(pg, 'day_round', lang) and big['prev']['c'] == C['muted'], big)
+        ok(R, f'numero_por_dia_{tg}', big and big['t'] == esperado and cifra(big['t']) == cifra(tp), {'big': big and big['t'], 'esperado': esperado, 'tu_plata': tp})
+        ok(R, f'numero_30_a_40_{tg}', big and 29.5 <= big['fs'] <= 40.5, big and big['fs'])
+        fl = filas_de_runway(await V(pg, 'filas()'))
+        ok(R, f'dos_filas_{tg}', len(viejo) == 3 and fl == viejo[:2], {'visto': fl, 'v7100': viejo[:2]})
+        t = await V(pg, 'texto()'); about = (await i18n(pg, 'day_about', lang)).split('{amount}')[0].strip()
+        ok(R, f'sin_unos_{tg}', about not in t, about)
+        close = await i18n(pg, 'day_close', lang)
+        pos = await pg.evaluate("(t)=>{const p=Array.from(document.querySelectorAll('#sheetBody p')).find(p=>__V.N(p.innerText)===t);const r=Array.from(document.querySelectorAll('#sheetBody .runway')).pop();return p&&r?p.getBoundingClientRect().top-r.getBoundingClientRect().bottom:null}", close)
+        ok(R, f'day_close_se_queda_{tg}', pos is not None and pos >= 0, pos)
+        ok(R, f'sin_cajitas_{tg}', not await V(pg, 'cajitas()'))
+
+
+async def c_otros(S, R):
+    for k in ('otros', 'comida'):
+        for lang, tema in (('es', 'light'), ('en', 'dark')):
+            tg = f'{k}_{lang}_{tema}'
+            pg = await S.pagina(lang=lang, tema=tema, caso='otros'); pr = await S.pagina(lang=lang, tema=tema, ref=True, caso='otros')
+            js = f'shBgList({json.dumps(k)})'
+            await hoja(pr, js); await hoja(pg, js)
+            vb = await V(pr, 'bigs()')
+            esp = sum(a for _, _, a, kk, _ in GASTOS if kk == k)
+            ok(R, f'control_v7100_{tg}', vb and cifra(vb[0]['t']) == esp, vb and vb[0]['t'])
+            C = await colores(pg); bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
+            ok(R, f'lo_gastado_arriba_{tg}', big and big['prev'] and big['prev']['t'] == await i18n(pg, 'pp_spent_k', lang) and big['prev']['c'] == C['muted'], big)
+            ok(R, f'suma_{tg}', big and cifra(big['t']) == esp, {'big': big and big['t'], 'esperado': esp})
+            caja = await pg.evaluate("()=>{const b=Array.from(document.querySelectorAll('#sheetBody .big'))[0];return b?__V.caja(b):null}")
+            ok(R, f'sin_caja_{tg}', caja is not None and all(c['bg'] in ('rgba(0, 0, 0, 0)', 'transparent') and c['bw'] == 0 for c in caja), caja)
+            ok(R, f'sin_cajitas_{tg}', not await V(pg, 'cajitas()'))
+
+
+async def _igual(S, R, caso, js, tg, v='base', W=390, H=844, lang='es', tema='light'):
+    pg = await S.pagina(v, W=W, H=H, lang=lang, tema=tema, caso=caso); pr = await S.pagina(v, W=W, H=H, lang=lang, tema=tema, ref=True, caso=caso)
+    await hoja(pr, js); await hoja(pg, js)
+    a, b = await V(pg, 'html()'), await V(pr, 'html()')
+    if a != b:
+        i = next((j for j in range(min(len(a), len(b))) if a[j] != b[j]), min(len(a), len(b)))
+        ok(R, tg, False, {'v7101': a[max(0, i - 80):i + 160], 'v7100': b[max(0, i - 80):i + 160]})
+    else:
+        ok(R, tg, True)
+    return pg
+
+
+async def c_grupo_igual(S, R):
+    for W, H, lang, tema in ((390, 844, 'es', 'light'), (320, 568, 'en', 'dark')):
+        for g in ('comida', 'gustos', 'familia', 'pasajes'):
+            await _igual(S, R, 'grupo-igual', f'shBgGroup({json.dumps(g)})', f'{g}_{W}_{lang}_{tema}', W=W, H=H, lang=lang, tema=tema)
+
+
+async def c_album_igual(S, R):
+    for W, H, lang, tema in ((390, 844, 'es', 'light'), (320, 568, 'en', 'dark')):
+        await _igual(S, R, 'album-igual', 'shAlbum()', f'album_{W}_{lang}_{tema}', W=W, H=H, lang=lang, tema=tema)
+
+
+async def c_total_igual(S, R):
+    for W, H, lang, tema in ((390, 844, 'es', 'light'), (320, 568, 'en', 'dark')):
+        pg = await _igual(S, R, 'total-igual', 'shTotal()', f'una_deuda_{W}_{lang}_{tema}', v='uno', W=W, H=H, lang=lang, tema=tema)
+        tot = norm((await i18n(pg, 'tot_total', lang)).replace('{amount}', money(300000)))
+        ok(R, f'total_debajo_de_la_deuda_{W}_{lang}_{tema}', tot in await V(pg, 'texto()') and not await V(pg, 'cajitas()'), tot)
+        await _igual(S, R, 'total-igual', 'shTotal()', f'control_varias_deudas_{W}_{lang}_{tema}', W=W, H=H, lang=lang, tema=tema)
+
+
+async def c_gasto_pro(S, R):
+    for lang, tema in (('es', 'light'), ('en', 'dark')):
+        pg = await S.pagina(lang=lang, tema=tema, caso='gasto-pro')
+        await hoja(pg, "shGasto('x1')")
+        caj = await V(pg, 'cajitas()')
+        dw = await pg.evaluate("()=>dateWords('2026-10-02')")
+        ok(R, f'cajita_monto_{lang}_{tema}', len(caj) == 1 and caj[0]['lab'] == await i18n(pg, 'f_amount', lang) and cifra(caj[0]['num']) == 35000 and caj[0]['sub'] == norm(dw),
+           {'cajitas': caj, 'fecha': dw})
+
+
+SIN_CAJITAS = [('mes', 'base', 'shMonth()'), ('mover', 'corto', 'shMove()'), ('historial', 'base', 'shPays()'), ('porque', 'base', 'shWhy()'),
+               ('deuda_tarjeta', 'base', "shHist('d1')"), ('deuda_prestamo', 'base', "shHist('d2')"), ('deuda_cuotas', 'base', "shHist('d3')"),
+               ('deuda_no_la_se', 'base', "shHist('d4')"), ('por_dia', 'base', 'shPerDay()'), ('otros', 'base', "shBgList('otros')"),
+               ('ahorro', 'base', 'shSavNext()'), ('ahorro_nomo', 'nomo', 'shSavNext()'), ('ahorro_tres', 'tres', 'shSavNext()'), ('camino', 'base', 'shWay()'),
+               ('gasto_anio', 'base', "shYearlyView('y1')"), ('te_llega', 'base', 'shIng()'), ('te_llega_quin', 'quin', 'shIng()')]
+
+
+async def c_sin_cajitas(S, R):
+    pg = await S.pagina(caso='sin-cajitas')
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}")
+    await pg.click('.tabs [data-tab=today]'); await pg.wait_for_timeout(500)
+    ok(R, 'control_hoy_tiene_cajitas', await pg.evaluate("()=>document.querySelectorAll('#view .cajita').length") > 0)
+    malos = {}
+    for nom, v, js in SIN_CAJITAS:
+        pg = await S.pagina(v, caso='sin-cajitas'); await hoja(pg, js)
+        c = await V(pg, 'cajitas()')
+        if c:
+            malos[nom] = c[:3]
+    ok(R, 'ninguna', not malos, malos)
+
+
+async def c_desborde(S, R):
+    hojas = SIN_CAJITAS + [('grupo', 'base', "shBgGroup('comida')"), ('album', 'base', 'shAlbum()'), ('total_uno', 'uno', 'shTotal()'),
+                           ('gasto', 'base', "shGasto('x1')"), ('mover_alcanza', 'base', 'shMove()')]
+    for tema in ('light', 'dark'):
+        for lang in ('es', 'en'):
+            malos = []
+            for nom, v, js in hojas:
+                pg = await S.pagina(v, W=320, H=568, tema=tema, lang=lang, caso='desborde')
+                if nom == 'porque':
+                    await pg.evaluate("()=>{targetDebt().name='Tarjeta del Banco Nacional de Costa Rica Internacional Platino'}")
+                await hoja(pg, js)
+                d = await V(pg, 'desborde()')
+                if d['sw'] > d['cw'] + 1 or d['out']:
+                    malos.append((nom, d))
+                for f in await V(pg, 'filas()'):
+                    if (f['gap'] is not None and f['gap'] < 6) or (f['elGap'] is not None and f['elGap'] < -0.5):
+                        malos.append((nom, 'rótulo y número se tocan', f['lab'], f['val'], f['gap'], f['elGap']))
+                if nom == 'porque':
+                    await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}"); await pg.reload(); await pg.wait_for_timeout(600)
+            ok(R, f'320_{tema}_{lang}', not malos, malos[:8])
+
+
+CLAVES_6BA5 = ['pa_paid', 'mp_to_pay', 'eb_total', 'mn_left_eb', 'day_days', 'day_per', 'day_round', 'day_about', 'eb_until', 'bg_de', 'bg_over', 'bg_none',
+               'pp_spent_k', 'f_amount', 'mn_short', 'dh_paid', 'dh_principal', 'dh_cost', 'dh_cost_ins', 'dh_hours', 'pay_count', 'wz5_k_start', 'ach_row', 'ach_count']
+
+
+async def c_idioma(S, R):
+    pg = await S.pagina(caso='idioma'); pr = await S.pagina(ref=True, caso='idioma')
+    q = "()=>JSON.parse(JSON.stringify({es:I18N.es,en:I18N.en}))"
+    a, b = await pg.evaluate(q), await pr.evaluate(q)
+    ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
+    ok(R, 'ninguna_clave_nueva', set(a['es']) == set(b['es']) and set(a['en']) == set(b['en']), {'nuevas': sorted(set(a['es']) - set(b['es']))[:10], 'quitadas': sorted(set(b['es']) - set(a['es']))[:10]})
+    cambian = [(l, k) for l in ('es', 'en') for k in CLAVES_6BA5 if a[l].get(k) != b[l].get(k) or not a[l].get(k)]
+    ok(R, 'claves_6ba5_iguales', not cambian, cambian)
+    distintas = [k for k in a['es'] if k in b['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k))]
+    ok(R, 'ningun_texto_cambiado', not distintas, distintas[:10])
+
+
+CASOS = [('mes', c_mes), ('mover', c_mover), ('mover-dibujo', c_mover_dibujo), ('historial', c_historial), ('porque', c_porque),
+         ('deuda-hist', c_deuda_hist), ('pagaste-color', c_pagaste_color), ('deuda-datos', c_deuda_datos), ('ahorro', c_ahorro), ('camino', c_camino), ('gasto-anio', c_gasto_anio),
+         ('te-llega', c_te_llega), ('rayas', c_rayas), ('filas-12', c_filas_12), ('espacio', c_espacio), ('por-dia', c_por_dia), ('otros', c_otros), ('grupo-igual', c_grupo_igual),
+         ('album-igual', c_album_igual), ('total-igual', c_total_igual), ('gasto-pro', c_gasto_pro), ('sin-cajitas', c_sin_cajitas), ('desborde', c_desborde),
+         ('idioma', c_idioma), ('consola', None)]
+
+
+async def main():
+    assert os.path.isfile(HTML), HTML
+    base = servir_html(HTML); base_ref = servir_html(html_ref())
+    resumen, fallan = {}, []
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=CHROME) if CHROME else await p.chromium.launch()
+        S = Sesion(b, base, base_ref)
+        try:
+            for nom, fn in CASOS:
+                if SOLO and nom not in SOLO:
+                    continue
+                R = {'caso': nom}
+                if fn is None:   # consola: todo lo que se corrió
+                    ok(R, 'sin_errores', not ERRS, ERRS[:8])
+                else:
+                    n0 = len(ERRS)
+                    try:
+                        await fn(S, R)
+                    except Exception as ex:
+                        R['ok_sin_excepcion'] = False; R['excepcion'] = (type(ex).__name__ + ': ' + str(ex))[:400]; R['traza'] = traceback.format_exc()[-600:]
+                    await S.cerrar()   # cada caso con sus páginas: con todas abiertas a la vez, Chromium se queda sin memoria («Page crashed»)
+                    if len(ERRS) > n0:
+                        R['errores_consola'] = [e[1:] for e in ERRS[n0:n0 + 5]]
+                pasa = all(v for k, v in R.items() if k.startswith('ok_')) and any(k.startswith('ok_') for k in R)
+                R['pasa'] = pasa
+                print(json.dumps(R, ensure_ascii=False, default=str)); sys.stdout.flush()
+                resumen[nom] = 'pasa' if pasa else 'falla'
+                if not pasa:
+                    fallan.append(nom)
+        finally:
+            await S.cerrar(); await b.close()
+    print(json.dumps({'resumen': 'v7101test', 'html': HTML, 'motor': os.environ.get('MOTORES', 'chromium'), 'letra': LETRA, 'casos': resumen, 'fallan': fallan},
+                     ensure_ascii=False))
+    assert resumen and not fallan, f'fallan: {fallan}'
+
+
+if __name__ == '__main__':
+    asyncio.run(main())

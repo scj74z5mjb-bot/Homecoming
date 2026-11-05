@@ -2,8 +2,9 @@
 desde la pantalla (Ajustes › Datos de ejemplo «base», Tu plata › «Anotá lo que gastás» › «Activar el PRO», «Cuánto va a cada grupo», el ingreso › «Cambiar» › «Por quincena»).
 A 320, 375, 390 y 440 px, de día y de noche, en español y en inglés. Correrla con las dos letras (la del contenedor y FONTCONFIG_FILE=letra-angosta.conf).
 
-  (a) La hoja del ingreso con la quincena: 4 cajitas en 2 × 2 («Cada mes», «Día de pago» arriba; «Del 1 al 15», «Aguinaldo» abajo), el mismo
-      ancho en cada columna y ninguna a lo ancho. Control: sin la quincena (3 cajitas) el aguinaldo va a lo ancho, como en la v7.66.
+  (a) La hoja del ingreso con la quincena: 4 filas (#ingRows .runway: «Cada mes», «Día de pago», «Del 1 al 15», «Aguinaldo», en ese orden), una debajo de otra, todas a todo el ancho del
+      grupo y con los números en la misma columna a la derecha. (v7.101, spec 6ba.9 1 d: antes eran 4 cajitas en 2 × 2 sin ninguna a lo ancho, y en columna a 320.)
+      Control: sin la quincena son 3 filas («Cada mes», «Día de pago», «Aguinaldo») con las mismas reglas (antes: 3 cajitas y el aguinaldo a lo ancho, como en la v7.66).
   (b) (6u.4 punto 1 y 6u.6 «Pantalla») La tarjeta de lo básico: las 5 cajitas de grupo y la sexta («Lo básico al mes») en 2 × 3 a 375, 390 y 440 —cada fila con las dos del mismo
       borde de arriba, alto y ancho, y llenando la tarjeta—; a 320 el spec dice «se mide si caben 2 columnas», así que se acepta 2 × 3 pareja o una columna, y se anota
       cuál (`info_*b_columnas`). Con un grupo pasado («te pasaste» en negrita) y la fila de «Otros». Ningún rótulo en más de 2 renglones (el spec de las cajitas no deja 3).
@@ -38,6 +39,13 @@ CAJ = r"""(sel)=>{const root=document.querySelector(sel);if(!root)return null;
     return {id:g.id||'',cls:g.className,l:+G.left.toFixed(1),r:+G.right.toFixed(1),w:+G.width.toFixed(1),
       c:[...g.children].filter(x=>x.classList.contains('cajita')).map(c=>{const R=c.getBoundingClientRect(),e=c.querySelector('.eyebrow');
         return {t:e?e.innerText.replace(/\s+/g,' ').trim():'',id:c.id||'',l:+R.left.toFixed(1),r:+R.right.toFixed(1),w:+R.width.toFixed(1),top:+R.top.toFixed(1),h:+R.height.toFixed(1),n:lines(e),rotas:rotas(e)};})};});}"""
+
+# v7.101 · spec 6ba.9 1 d: las filas de la hoja del ingreso (#ingRows .runway), con el orden esperado que sale de las claves del diccionario
+FILAS = r"""(sel)=>{const root=document.querySelector(sel);if(!root)return null;const g=root.querySelector('#ingRows');if(!g||g.offsetParent===null)return [];const G=g.getBoundingClientRect();
+  const n=s=>String(s||'').replace(/\s+/g,' ').trim();
+  return [{id:'ingRows',l:+G.left.toFixed(1),r:+G.right.toFixed(1),w:+G.width.toFixed(1),esp:[t('ing_month'),t('f_payday'),t('pp_q1'),t('ing_agui')],esp3:[t('ing_month'),t('f_payday'),t('ing_agui')],
+    c:[...g.querySelectorAll('.runway')].map(c=>{const R=c.getBoundingClientRect(),sp=c.firstElementChild.cloneNode(true),st=c.querySelector('strong');sp.querySelectorAll('.mx-sub').forEach(x=>x.remove());
+      return {t:n(sp.textContent),l:+R.left.toFixed(1),r:+R.right.toFixed(1),w:+R.width.toFixed(1),top:+R.top.toFixed(1),h:+R.height.toFixed(1),numR:+st.getBoundingClientRect().right.toFixed(1)};})}];}"""
 
 # nada fuera de la pantalla ni cortado (como botonestest): todo lo que se ve dentro de la raíz, de lado; un elemento que recorta (overflow no
 # visible) con contenido más ancho; un número, botón, rótulo o chip cuyo texto no cabe; texto de una cajita o de un botón que se sale de su caja
@@ -83,26 +91,21 @@ def fila_pareja(x, y, g):
             and y['l'] > x['r'])
 
 
-def ok_ingreso(gs, W):
-    g = next((g for g in gs or [] if g['id'] == 'ingCajitas'), None)
-    if not g or len(g['c']) != 4:
-        return False
+def filas_ok(g, esperado):
+    """Las filas del ingreso (6ba.9 1 d): las que se esperan y en ese orden, una debajo de otra, todas a todo el ancho del grupo (sin 2 × 2), con los números en la misma columna."""
     c = g['c']
-    if W < 360:
-        return en_columna(g)
-    return (fila_pareja(c[0], c[1], g) and fila_pareja(c[2], c[3], g) and iguales(c[0]['w'], c[2]['w']) and iguales(c[1]['w'], c[3]['w'])
-            and iguales(c[0]['l'], c[2]['l']) and iguales(c[1]['l'], c[3]['l']) and all(x['w'] < g['w'] * 0.6 for x in c)
-            and [x['id'] for x in c] == ['ingMonth', 'ingPay', 'ingQ1', 'ingAgui'])
+    return ([x['t'] for x in c] == esperado and all(iguales(x['l'], g['l']) and iguales(x['w'], g['w']) for x in c)
+            and all(c[i + 1]['top'] >= c[i]['top'] + c[i]['h'] - 1 for i in range(len(c) - 1)) and all(iguales(x['numR'], c[0]['numR']) for x in c))
+
+
+def ok_ingreso(gs, W):
+    g = next((g for g in gs or [] if g['id'] == 'ingRows'), None)
+    return bool(g) and len(g['c']) == 4 and filas_ok(g, g['esp'])
 
 
 def ok_ingreso3(gs, W):
-    g = next((g for g in gs or [] if g['id'] == 'ingCajitas'), None)
-    if not g or len(g['c']) != 3:
-        return False
-    c = g['c']
-    if W < 360:
-        return en_columna(g)
-    return fila_pareja(c[0], c[1], g) and iguales(c[2]['w'], g['w']) and iguales(c[2]['l'], g['l']) and c[2]['id'] == 'ingAgui'
+    g = next((g for g in gs or [] if g['id'] == 'ingRows'), None)
+    return bool(g) and len(g['c']) == 3 and filas_ok(g, g['esp3'])
 
 
 def renglones_ok(gs):
@@ -227,13 +230,13 @@ async def caso(nueva):
                     if not limpio(f):
                         R[f'info_{p}c_{nom}'] = f
                     if nom == 'ingreso':
-                        g = await pg.evaluate(CAJ, '#sheetBody')
+                        g = await pg.evaluate(FILAS, '#sheetBody')
                         R[f'ok_{p}a_ingreso'] = ok_ingreso(g, W)
-                        R[f'info_{p}a_ingreso'] = [[(x['t'], x['l'], x['w'], x['top']) for x in gg['c']] for gg in g]
+                        R[f'info_{p}a_ingreso'] = [[(x['t'], x['l'], x['w'], x['top'], x['numR']) for x in gg['c']] for gg in g]
                 # control de (a): sin la quincena, 3 cajitas y el aguinaldo a lo ancho (la v7.66)
                 await pg.evaluate("()=>{closeSheet(true);S.pro.q.on=false;save();render();}"); await pg.wait_for_timeout(400)
                 await hoja(pg, "shIng(false)")
-                g = await pg.evaluate(CAJ, '#sheetBody')
+                g = await pg.evaluate(FILAS, '#sheetBody')
                 R[f'ok_control_{p}a_ingreso_3'] = ok_ingreso3(g, W)
                 await pg.evaluate("()=>{closeSheet(true);S.pro.q.on=true;save();render();}"); await pg.wait_for_timeout(300)
                 # cuando no alcanza (G > free): «Lo que te queda» en rojo / «No alcanza por», sin «Por día» (B7, C5); la pantalla sigue dentro

@@ -155,9 +155,30 @@ def caso_tabla(k):
             ctx, pg, errs_b, _ = await preparar(b, est, pagos, K.URL_BASE)
             vieja = await lo_que_no_cambia(pg)
             await ctx.close()
+            # v7.101 · spec 6ba.7: «Pagos de este mes» empieza con un titular nuevo («Por pagar ₡… Pagaste ₡…», con su barra); se quita de forma explícita y el resto (las filas, desde #payList) se compara igual con la v7.82. El titular se comprueba aparte: «Por pagar» = la suma de las filas sin pagar y «Pagaste» = la suma de lo pagado (filas con ✓ y lo que falta de las pagadas a medias, tal como las cuenta la v7.82)
+            ok_titular = True
+            lt = nueva.get('lista_txt') or ''
+            if lt:
+                import re as _re
+                mt = _re.match(r'^Por pagar (₡[\d,]+) Pagaste (₡[\d,]+) (.*)$', lt)
+                n_ = lambda x: int(_re.sub(r'[^0-9]', '', x))
+                if mt:
+                    resto = mt.group(3)
+                    filas = vieja['lista_txt']
+                    por = sum(n_(m) for m in _re.findall(r'(₡[\d,]+) Por pagar', filas))
+                    pagado = sum(n_(m) for m in _re.findall(r'(₡[\d,]+) ✓', filas))
+                    # pagada a medias («No, me falta pagar»): lo que falta (la fila dice «Faltan ₡…») cuenta en «Por pagar» y lo que se anotó, que la lista de la v7.82 ya no muestra, en «Pagaste»
+                    por += sum(n_(f_) for f_ in _re.findall(r'Faltan (₡[\d,]+)', filas))
+                    pagado += sum(int(mo_) for (_, mo_, todo_) in pagos if todo_ is False and mo_)
+                    ok_titular = n_(mt.group(1)) == por and n_(mt.group(2)) == pagado
+                    o['titular'] = {'por_pagar': mt.group(1), 'pagaste': mt.group(2), 'esperado': [por, pagado]}
+                    nueva = dict(nueva, lista_txt=resto)
+                else:
+                    ok_titular = False
+                    o['titular'] = 'la lista no empieza con «Por pagar ₡… Pagaste ₡…»: ' + lt[:80]
             dif = {x: {'app': nueva[x], 'v782': vieja[x]} for x in nueva if nueva[x] != vieja[x]}
             o['no_cambia_diferencias'] = dif
-            ok_igual = not dif
+            ok_igual = not dif and ok_titular
         else:
             o['no_cambia_diferencias'] = 'sin copia congelada (BASE_DIR)'; ok_igual = False
         o['info_deudas'] = nueva['deudas_txt']

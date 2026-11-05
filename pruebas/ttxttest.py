@@ -203,10 +203,11 @@ async def tocar_texto(pg, raiz, texto):
 
 
 # ===================== T1 · «¿Cuál me conviene?» opción A =====================
-T1_ES = {'mine': 'Tu plan empieza por {name}.', 'aval': 'Primero la que cobra más intereses: casi siempre pagás menos.',
+# v7.101 · spec 6ba.7 (Wilmer, 5 nov 07:02:39Z): «Tu plan empieza por {name}.» sale de la hoja «¿Cuál me conviene?» cuando hay dos o más deudas vivas: en su lugar, el rótulo gris «Empezás por» (wz5_k_start) y el nombre de la deuda grande en negrita (#whyHero .mx-name, 700), con las dos explicaciones debajo. `mine` queda solo para el diccionario (why_mine sigue existiendo en t1d); `start` es el rótulo nuevo
+T1_ES = {'start': 'Empezás por', 'mine': 'Tu plan empieza por {name}.', 'aval': 'Primero la que cobra más intereses: casi siempre pagás menos.',
          'snow': 'Primero la más pequeña: la ves en cero antes.', 'aval_b': 'Primero la que cobra más intereses:', 'snow_b': 'Primero la más pequeña:',
          'h': '¿Cuál me conviene?', 'door': '¿Por qué este orden?'}
-T1_EN = {'mine': 'Your plan starts with {name}.', 'aval': 'Highest interest first: you usually pay less.',
+T1_EN = {'start': 'You start with', 'mine': 'Your plan starts with {name}.', 'aval': 'Highest interest first: you usually pay less.',
          'snow': 'Smallest first: you see it at zero sooner.', 'aval_b': 'Highest interest first:', 'snow_b': 'Smallest first:',
          'h': 'Which one is better for me?', 'door': None}
 DOS = [deuda('a1', 'Tarjeta', 'card', 80000, 10000, apr=36), deuda('b1', 'Préstamo', 'loan', 600000, 30000, apr=12)]
@@ -229,7 +230,8 @@ async def lee_why(pg):
       const ps=[...B.querySelectorAll('p')].filter(p=>p.offsetParent!==null).map(p=>p.innerText.replace(/\\s+/g,' ').trim()).filter(Boolean);
       const st=[...B.querySelectorAll('strong,b')].map(s=>s.innerText.replace(/\\s+/g,' ').trim());
       const h=(B.querySelector('h3,h2')||{}).innerText||'',btn=[...B.querySelectorAll('button')].filter(b=>b.offsetParent!==null).map(b=>b.innerText.trim());
-      return {ps,st,h:h.trim(),btn,todo:B.innerText}}""")
+      const nm=B.querySelector('#whyHero .mx-name');   /* v7.101 · 6ba.7: el nombre grande de «Empezás por» */
+      return {ps,st,h:h.trim(),btn,todo:B.innerText,nombre:nm?nm.innerText.trim():null,peso:nm?+getComputedStyle(nm).fontWeight:null}}""")
 
 
 async def t1_hoja(nueva, lang, T):
@@ -237,12 +239,12 @@ async def t1_hoja(nueva, lang, T):
     await inyectar(pg, estado(DOS_DIF, lang=lang, budget=60000, method='snowball'))   # v7.61 (spec cierre de v7.60, punto 9): con DOS la puerta de Deudas ya no sale; DOS_DIF sí
     R['ok_abre'] = await abrir_why(pg)
     w = await lee_why(pg); R['info_parrafos'] = w['ps']; R['info_negritas'] = w['st']
-    mine = T['mine'].format(name='Tarjeta')
-    R['ok_tres_lineas_en_orden'] = w['ps'][:3] == [mine, T['aval'], T['snow']]
-    R['ok_negrita_del_diccionario'] = w['st'][:3] == [mine, T['aval_b'], T['snow_b']]
+    # v7.101 · 6ba.7: antes «Tu plan empieza por Tarjeta.» (con negrita); ahora el rótulo «Empezás por» y el nombre grande en negrita (700) arriba de las dos explicaciones, en ese orden
+    R['ok_tres_lineas_en_orden'] = w['ps'][:3] == [T['start'], T['aval'], T['snow']] and w['nombre'] == 'Tarjeta'
+    R['ok_negrita_del_diccionario'] = w['st'][:2] == [T['aval_b'], T['snow_b']] and (w['peso'] or 0) >= 700
     R['ok_sin_ejemplo_why_ex'] = not re.search(r'₡\s?90,000|1,000|\b36\s?%', w['todo'])
     R['ok_sin_regla_semana'] = not re.search(r'semana de trabajo|week of work', w['todo'])
-    total = palabras(w['h']) + sum(palabras(p) for p in w['ps']) + sum(palabras(b) for b in w['btn'])
+    total = palabras(w['h']) + sum(palabras(p) for p in w['ps']) + palabras(w['nombre'] or '') + sum(palabras(b) for b in w['btn'])   # v7.101: el nombre grande ya no está en un párrafo; se cuenta aparte
     R['info_palabras'] = total
     R['ok_hasta_30_palabras'] = total <= 30
     R['errores'] = errs; await ctx.close(); return R
@@ -323,7 +325,7 @@ async def t1g(nueva):
     if R['ok_abre_desde_paso4']:
         await b.first.scroll_into_view_if_needed(); await b.first.click(); await esperar(pg, 600)
     w = await lee_why(pg); R['info_parrafos'] = w['ps']
-    R['ok_tres_lineas_en_orden'] = w['ps'][:3] == [T1_ES['mine'].format(name='Tarjeta'), T1_ES['aval'], T1_ES['snow']] and len(w['ps']) == 3
+    R['ok_tres_lineas_en_orden'] = w['ps'][:3] == [T1_ES['start'], T1_ES['aval'], T1_ES['snow']] and len(w['ps']) == 3 and w['nombre'] == 'Tarjeta'   # v7.101 · 6ba.7: el rótulo y el nombre grande, en lugar de la frase «Tu plan empieza por Tarjeta."
     R['ok_sin_ejemplo_ni_regla'] = not re.search(r'₡\s?90,000|semana de trabajo', w['todo'])
     R['errores'] = errs; await ctx.close(); return R
 
@@ -338,7 +340,7 @@ async def t1h(nueva):
         R['info_primera_' + m] = await pg.evaluate(f"S.debts[rank(S.debts,'{m}')[0]].name")
         await abrir_why(pg)
         w = await lee_why(pg); R['info_parrafos_' + m] = w['ps']
-        R['ok_why_mine_' + m] = bool(w['ps']) and w['ps'][0] == T1_ES['mine'].format(name=nombre)
+        R['ok_why_mine_' + m] = bool(w['ps']) and w['ps'][0] == T1_ES['start'] and w['nombre'] == nombre   # v7.101 · 6ba.7: «Empezás por» y el nombre grande de la que empieza con el camino elegido (antes la frase «Tu plan empieza por {nombre}.»)
         await cerrar_hoja(pg)
     R['errores'] = errs; await ctx.close(); return R
 

@@ -5,7 +5,7 @@ Sin pantalla (el mapa WEBP de index.html):
   - cada clave (mug, tendedero, envelope, receipt, cards, lamp), de día y de noche, es 1200 × 900 RGBA y es el PNG aprobado de
     arte/aprobadas/arte-chico-v7668/ (diferencia media por canal, con el color multiplicado por la transparencia, ≤ 1,5 sobre 255 contra el PNG llevado a 1200 × 900, y menor que contra el PNG del otro tema);
   - control: el día y la noche de cada PNG son distintos entre sí por más de 1,5 (así «el del tema» mide algo);
-  - las otras 59 claves (sin `calendar`, que cambia su noche en 6r.18 y mide k22) son las de la v7.66.7 (7b966da): md5 del JSON ordenado anotado aquí (la prueba no lee git).
+  - las otras 58 claves (sin `calendar`, que cambia su noche en 6r.18 y mide k22, ni `coins_move`, nueva en la v7.101, 6ba.8 7) son las de la v7.66.7 (7b966da): md5 del JSON ordenado anotado aquí (la prueba no lee git).
 En pantalla (datos de EST, 440 × 956, de día y de noche): en cada lugar que usa la clave, la imagen visible es la del PNG aprobado del tema
 (se decodifica el src que muestra la app y se compara con el PNG, no con el mapa):
   taza: consejo de Hoy después de «Ya pagué» (#tipCard) · libreta: hoja «Debés en total» · sobre: hoja de cada deuda · recibos: tarjeta y hoja
@@ -76,8 +76,9 @@ def sin_pantalla(R):
             R[f'ok_mapa_{k}_1200x900_rgba'] = tam == (1200, 900) and modo == 'RGBA'
             R[f'ok_mapa_{k}_es_el_aprobado'] = d <= TOPE and d < dif(arr, png(clave, 'night' if hora == 'day' else 'day'))
         R[f'ok_control_{clave}_dia_y_noche_distintos'] = dif(png(clave, 'day'), png(clave, 'night')) > TOPE
-    otras = {k: v for k, v in mapa.items() if k not in PIEZAS and k not in ('calendar', 'window') and not k.startswith('pila_')}   # v7.91 · spec 6ai.3 y 6ai.5 (16 dibujos de la pila) y 6am: las claves pila_* son nuevas y no eran de la v7.66.7
+    otras = {k: v for k, v in mapa.items() if k not in PIEZAS and k not in ('calendar', 'window', 'coins_move') and not k.startswith('pila_')}   # v7.101 · spec 6ba.8 7: `coins_move` (las monedas de «Qué podés mover», día y noche) es una clave nueva y no era de la v7.66.7; las 58 de antes siguen igual (el md5 no cambia)   # v7.91 · spec 6ai.3 y 6ai.5 (16 dibujos de la pila) y 6am: las claves pila_* son nuevas y no eran de la v7.66.7
     R['ok_window_quitada_81q5'] = 'window' not in mapa
+    R['ok_coins_move_nueva_dia_y_noche'] = all((mapa.get('coins_move') or {}).get(h, '').startswith('data:') for h in ('day', 'night'))   # v7.101 · 6ba.8 7: la clave nueva está, con su día y su noche (k14 mira que sea la de la hoja)
     R['info_otras_claves'] = len(otras)
     R['ok_otras_58_claves_sin_cambios'] = hashlib.md5(json.dumps(otras, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest() == OTRAS_MD5
 

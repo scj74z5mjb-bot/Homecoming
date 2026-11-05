@@ -43,9 +43,9 @@ async def caso(nueva):
     await pg.evaluate("(st)=>{S=Object.assign(sample(),JSON.parse(st));shSavNext();}", json.dumps(est(30321.12)))
     await pg.wait_for_timeout(600)
     txt = await pg.evaluate("()=>document.getElementById('sheet').innerText")
-    # desde la v7.66.2 (spec 6r.4 a) la hoja va en cajitas: con los tres meses, «Tenés hoy» y «Siguiente meta · 6 meses», sin «Te faltan»
-    want = await pg.evaluate("()=>({h:t('goal_done'),hoy:t('fl_now'),meta:t('sn_next_goal'),falta:t('sn_miss'),caj:[...document.querySelectorAll('#snCajitas .cajita .eyebrow')].map(e=>e.textContent.trim())})")
-    R['info_hoja'] = {'texto': txt[:300], 'cajitas': want['caj']}
+    # desde la v7.66.2 (spec 6r.4 a) la hoja va en cajitas y desde la v7.101 (spec 6ba.9 1 a) en filas (#snRows .runway): con los tres meses, «Tenés hoy» y «Siguiente meta · 6 meses», sin «Te faltan»
+    want = await pg.evaluate("()=>({h:t('goal_done'),hoy:t('fl_now'),meta:t('sn_next_goal'),falta:t('sn_miss'),caj:[...document.querySelectorAll('#snRows .runway')].map(e=>e.firstElementChild.firstChild.textContent.trim())})")
+    R['info_hoja'] = {'texto': txt[:300], 'filas': want['caj']}
     R['ok_hoja'] = want['caj'] == [want['hoy'], want['meta']] and want['falta'] not in txt and want['h'] in txt
     R['errores'] = errs
     await ctx.close()

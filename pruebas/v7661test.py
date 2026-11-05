@@ -130,7 +130,8 @@ CONSEJO = r"""()=>{if(tourI<0)return null;const c=document.getElementById('tour'
  return {texto:b.textContent,tarjeta:[r.left,r.top,r.right,r.bottom].map(Math.round),adentro:r.top>=0&&r.left>=0&&r.right<=innerWidth+0.5&&r.bottom<=innerHeight+0.5,
    cortado:b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1,encima:enc&&!c.contains(enc)?(enc.id||enc.className||enc.tagName).toString().slice(0,30):null};}"""
 RELOJ = '2026-10-21T10:00:00-06:00'   # 21 oct 2026 en Costa Rica
-ANUAL = r"""(lab)=>{const c=[...document.querySelectorAll('#yvCajitas .eyebrow')].find(e=>e.textContent===lab);const n=c&&c.parentElement.querySelector('.num');
+# v7.101 · spec 6ba.9 1 c: «Sus datos» del gasto del año en filas (#yvRows .runway: rótulo y valor), ya no en cajitas (#yvCajitas .eyebrow / .num)
+ANUAL = r"""(lab)=>{const c=[...document.querySelectorAll('#yvRows .runway')].find(e=>e.firstElementChild.textContent===lab);const n=c&&c.querySelector('strong');
  const h=document.querySelector('#sheet .hint'),b=[...document.querySelectorAll('#sheet p.body')].map(e=>e.textContent);return {mes:n?n.textContent:null,arriba:h?h.textContent:null,linea:b};}"""
 RITEVE = 'Si empezás hoy de cero: ₡2,417 al mes durante 6 meses, hasta marzo.'   # 6p.8, con RELOJ: 14,500 ÷ 6
 INICIO = {'es': 'Si empezás hoy de cero:', 'en': 'If you start from zero today:'}

@@ -141,7 +141,7 @@ def revisar(nombre, e, hoy, o, filas=None):
                 malos.append('la cajita no abre')
             h = o['hoja'] or ''
             for fila in (f"{tx(L, 'mn_left_eb')} {m(X['free'])}", f"{tx(L, 'day_days', n=X['dias'])} {tx(L, 'day_per', amount=m(X['div']))}",
-                         f"{tx(L, 'day_round')} {tx(L, 'day_about', amount=m(X['a']))}", tx(L, 'day_close')):
+                         f"{tx(L, 'day_round')} {tx(L, 'day_per', amount=m(X['a']))}", tx(L, 'day_close')):   # v7.101 · spec 6ba.8 4: la hoja dice «Redondeado» y el número grande «{a} por día», sin «unos» (antes «Redondeado · unos {a}»)
                 if fila not in h:
                     malos.append(f'hoja sin {fila!r}')
         # la regla de 6o.1 a, con lo que dice la pantalla

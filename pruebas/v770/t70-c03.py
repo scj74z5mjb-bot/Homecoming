@@ -19,8 +19,9 @@ import datetime
 from _v770 import solo_este, est_pro, gasto, poner, reloj_de, money
 
 H = datetime.date(2026, 10, 10)
+# v7.101 · spec 6ba.9 1 d: en `caj` entran también las filas de la hoja del ingreso (#ingRows .runway: «Cada mes», «Día de pago», «Del 1 al 15», «Aguinaldo»), que antes eran cajitas; el texto es el mismo (rótulo y monto)
 HOJA = r"""()=>{const b=document.getElementById('sheetBody');return {open:document.getElementById('sheet').classList.contains('open'),h3:(b.querySelector('h3')||{}).textContent,txt:b.innerText.replace(/\s+/g,' ').trim(),
-  caj:[...b.querySelectorAll('.cajita')].map(x=>x.innerText.replace(/\s+/g,' ').trim()),seal:!!b.querySelector('.pf-seal-72'),
+  caj:[...b.querySelectorAll('.cajita,#ingRows .runway')].map(x=>x.innerText.replace(/\s+/g,' ').trim()),seal:!!b.querySelector('.pf-seal-72'),
   btns:[...b.querySelectorAll('.pf-two .btn')].map(x=>{const r=x.getBoundingClientRect();return [x.textContent,Math.round(r.width),Math.round(r.height),x.className];}),
   shake:!!b.querySelector('.shake'),pro:S.pro?JSON.parse(JSON.stringify(S.pro)):null,tab,
   T:{on:t('pf_on'),off:t('pf_off'),no:t('pp_off_no'),t:t('pp_off_t'),q1:t('pp_q1'),quin:t('ing_quin'),ask:t('pp_q_ask'),spent:t('pp_spent_k')}};}"""

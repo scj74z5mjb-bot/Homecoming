@@ -168,10 +168,11 @@ async def main():
     sh=await pg.inner_text('#sheetBody')
     # D3-A (spec 6l): una sola hoja «¿Cuál me conviene?», sin apodos, con el ejemplo de números redondos y la regla en plata; sugiere, no ordena (6e9 E)
     # la explicación (sin el título ni «Entendido») tiene 70 palabras como máximo; «%» no es palabra y el nombre de la deuda cuenta como una
-    body=await pg.evaluate("[...document.querySelectorAll('#sheetBody .body')].map(p=>p.textContent).join(' ')"); nm=await pg.evaluate("(wizTarget(wiz.pick)||{name:''}).name")
-    nwords=len([w for w in body.split() if w.strip('%.;,():')])-max(0,len(nm.split())-1); R['method_sheet_words']=nwords
+    # v7.101 · spec 6ba.7: «Tu plan empieza por {name}.» sale del cuerpo: el rótulo «Empezás por» (#whyHero .mx-lab) y el nombre grande (#whyHero .mx-name) van aparte. Se cuentan las mismas palabras de siempre: el cuerpo, más el rótulo, y el nombre como una sola (antes: se le restaban al cuerpo las demás palabras del nombre)
+    body=await pg.evaluate("[...document.querySelectorAll('#sheetBody #whyHero .mx-lab, #sheetBody .body')].map(p=>p.textContent).join(' ')"); nm=await pg.evaluate("(wizTarget(wiz.pick)||{name:''}).name")
+    nwords=len([w for w in body.split() if w.strip('%.;,():')])+(1 if nm else 0); R['method_sheet_words']=nwords
     # spec 6l T1 opción A (6 oct): la hoja corta, sin el ejemplo con números (why_ex) ni la regla de la semana; tope 30 palabras con título y botón (antes: '₡360', 'Te sugiero la más cara' y ≤ 70)
-    R['method_sheet']=await pg.evaluate("sheetOpen()") and '¿Cuál me conviene?' in sh and 'Tu plan empieza por' in sh and 'casi siempre pagás menos' in sh and '₡360' not in sh and 'Te sugiero la más cara' not in sh and not any(w in sh for w in ('Bola de nieve','Avalancha','camino','Orden de ataque')) and nwords<=30 and await pg.evaluate("new Set([...document.querySelectorAll('#sheetBody h3,#sheetBody .body')].map(e=>getComputedStyle(e).fontSize)).size")<=2
+    R['method_sheet']=await pg.evaluate("sheetOpen()") and '¿Cuál me conviene?' in sh and 'Empezás por' in sh and await pg.evaluate("(n=>{const e=document.querySelector('#sheetBody #whyHero .mx-name');return !!e&&e.textContent===n})", nm) and 'casi siempre pagás menos' in sh and '₡360' not in sh and 'Te sugiero la más cara' not in sh and not any(w in sh for w in ('Bola de nieve','Avalancha','camino','Orden de ataque')) and nwords<=30 and await pg.evaluate("new Set([...document.querySelectorAll('#sheetBody h3,#sheetBody .body')].map(e=>getComputedStyle(e).fontSize)).size")<=2
     R['method_sheet_keeps_pick']=await pg.evaluate("wiz.pick")==other
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
@@ -444,7 +445,7 @@ async def main():
     await pg.evaluate("""S=sample();S.onboarded=true;S.toured=true;S.method='snowball';S.budget=100000;S.debts=[{id:'a',name:'Tarjeta A',type:'card',balance:500000,apr:24,min:20000,due:25,ins:0},{id:'b',name:'Préstamo B',type:'loan',balance:495000,apr:24,min:20000,due:5,ins:0}];
       S.payments=[{id:'p1',debt:'b',date:'2026-09-05',total:20000,interest:10200,ins:0}];save();tab='debts';render();shWhy()"""); await pg.wait_for_timeout(400)
     tg=await pg.evaluate("targetDebt().name"); sh=await pg.inner_text('#sheetBody')
-    R['method_sheet_matches_plan']=f'empieza por {tg}' in sh
+    R['method_sheet_matches_plan']='Empezás por' in sh and await pg.evaluate("(n=>{const e=document.querySelector('#sheetBody #whyHero .mx-name');return !!e&&e.textContent===n})", tg)   # v7.101 · 6ba.7: el nombre grande de «Empezás por» es el mismo que el de Tu plan
     R['errors_safety']=errs; await ctx.close()
 
     await b.close()

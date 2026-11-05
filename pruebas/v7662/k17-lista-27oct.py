@@ -6,7 +6,7 @@ Qué mide, a 440 × 956, 390 × 844 y 320 × 568, de día y de noche, con los da
       margen de 16 px de la hoja (≥ 15.5 px de cada borde). Antes, 9 px estimados y ~2 px reales a la izquierda: «Está muy pegado». Se mide lo más cerca del centro que llega el punto o la caja del número, menos el radio de afuera.
       Mide las dos formas: a la derecha el punto va pegado al aro; a la izquierda, el número (revisor, 27 oct: medir solo el punto dejaba pasar
       un arreglo hecho solo a la derecha).
-  b · en la hoja de una deuda con pagos (shHist), «Pagos anotados» lleva raya abajo (borde de 1 px o más, color --hair) y la primera fila
+  b · (v7.101, 6ba.8 1 y 6ba.9 2: «Pagos anotados» es una fila .runway del historial y no la línea .dh-runs de antes; se la busca por su rótulo t('pay_count')) en la hoja de una deuda con pagos (shHist), «Pagos anotados» lleva raya abajo (borde de 1 px o más, color --hair) y la primera fila
       de pagos empieza debajo de esa raya.
   c · los títulos (h1 del paso «Deuda 4» de Armá tu plan) usan primero la letra «HC cifras», y esa letra existe en la hoja de estilos solo para
       los números 0–9 (unicode-range), en 400 y 700. El dibujo no se puede medir aquí: el contenedor no tiene Georgia ni Palatino.
@@ -26,7 +26,7 @@ ARO = r"""()=>{const s=document.querySelector('#sheet svg.ring');if(!s)return nu
  const cerca=b=>{const nx=Math.max(b.x,Math.min(cx,b.x+b.width)),ny=Math.max(b.y,Math.min(cy,b.y+b.height));return Math.hypot(nx-cx,ny-cy)};
  return [...s.querySelectorAll('.ring-lab')].map(g=>{const k=g.querySelector('circle'),x=+k.getAttribute('cx'),y=+k.getAttribute('cy'),r=+k.getAttribute('r'),tb=g.querySelector('text').getBBox();
   return Math.round(Math.min(Math.hypot(x-cx,y-cy)-r,cerca(tb))*10)/10-Math.round(ro*10)/10})}"""
-RUNS = r"""()=>{const r=document.querySelector('#sheet .dh-runs'),f=document.querySelector('#dhList .row-btn');if(!r||!f)return null;const q=getComputedStyle(r),
+RUNS = r"""()=>{const r=[...document.querySelectorAll('#sheet .mx-runs .runway')].find(e=>e.firstElementChild.textContent.trim()===t('pay_count')),f=document.querySelector('#dhList .row-btn');if(!r||!f)return null;const q=getComputedStyle(r),
  d=document.createElement('div');d.style.borderTop='1px solid var(--hair)';document.body.appendChild(d);const hair=getComputedStyle(d).borderTopColor;d.remove();
  return {ancho:parseFloat(q.borderBottomWidth),estilo:q.borderBottomStyle,color_hair:q.borderBottomColor===hair,abajo:r.getBoundingClientRect().bottom,fila:f.getBoundingClientRect().top}}"""
 LETRA = r"""()=>{const h=document.querySelector('.onb-q');const caras=[];for(const ss of document.styleSheets){let rs;try{rs=ss.cssRules}catch(e){continue}

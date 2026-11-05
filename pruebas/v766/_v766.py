@@ -216,6 +216,12 @@ async def caj_hoja(pg, rotulos):
     return await pg.evaluate(js(HOJA_CAJ_JS + "const o={};for(const L of arg)o[L]=hojaCaj(L);return o"), list(rotulos))
 
 
+async def fila_hoja(pg, rotulos):
+    """{rótulo: {texto, rect, boton} o None} para las filas (#sheet .runway) de la hoja abierta: la que empieza por el rótulo. v7.101 · spec 6ba.9 1 d: «Lo que te llega» pasa de cajitas a filas (rótulo a la izquierda, su línea chica debajo y el número a la derecha); `texto` es el texto de la fila ya sin espacios dobles, como el de caj_hoja."""
+    return await pg.evaluate(js("""const o={};for(const L of arg){o[L]=null;for(const e of hoja().querySelectorAll('.runway')){if(vis(e)&&lo(e.textContent).startsWith(lo(L))){o[L]={texto:n(e.innerText),rect:R(e),boton:!!e.closest('button')||e.tagName==='BUTTON'};break}}}return o"""
+                                 .replace('hoja()', "document.getElementById('sheet')")), list(rotulos))
+
+
 async def boton_hoja(pg, texto):
     """El rect del botón de la hoja que dice exactamente texto (o None)."""
     return await pg.evaluate(js("const s=document.getElementById('sheet');for(const b of s.querySelectorAll('button')){if(vis(b)&&lo(b.textContent)===lo(arg))return R(b)}return null"), texto)
