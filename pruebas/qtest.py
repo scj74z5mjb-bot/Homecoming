@@ -391,7 +391,7 @@ async def q13(nueva):
             await pg.click('#sheetBody [data-action=ing-edit]'); await esperar(pg, 450)
         ok = await pg.locator('#' + campo).count() == 1 and await titulo(pg) == rotulo
         await pg.fill('#' + campo, valor); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
-        if campo == 'sSal' and await pg.locator('#sheetBody #ingCajitas').count():   # v7.66 · «Guardar» vuelve a las cajitas; su «Atrás», a Ajustes
+        if campo == 'sSal' and await pg.locator('#sheetBody #ingRows').count():   # v7.101 · spec 6ba.9 1 d: «Guardar» vuelve a las filas (antes, las cajitas #ingCajitas, v7.66); su «Atrás», a Ajustes
             await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 500)
         return ok and await titulo(pg) == 'Ajustes'
     R['ok_sal0'] = await poner('Lo que te llega al mes', 'sSal', '0') and await pg.evaluate("S.salary") == 1450000
