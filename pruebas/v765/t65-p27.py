@@ -128,7 +128,7 @@ async def caso(nueva):
                 R[f'ok_{k}_punto_sin_cursiva'] = await pg.evaluate("()=>{const s=document.querySelector('#savNext .sub');return !!s&&!!s.querySelector('.mw-dot')&&!s.querySelector('i,em')&&[s,...s.querySelectorAll('*')].every(x=>getComputedStyle(x).fontStyle==='normal')}")
             if nombre == 'nov':   # g, con 6r.4 a (v7.66.2): la hoja lleva las cajitas con lo de la frase larga (sav_goal), el mes en corto con mayúscula
                 await pg.click('#savNext'); await esperar(pg, 650)
-                caj = await pg.evaluate("()=>{const s=document.getElementById('sheet');if(!s||!s.classList.contains('open'))return [];return [...s.querySelectorAll('.cajita')].map(c=>[...c.querySelectorAll('.eyebrow,.num')].map(e=>e.textContent.replace(/[\\u00a0\\u202f]/g,' ').trim()))}")
+                caj = await pg.evaluate("()=>{const s=document.getElementById('sheet');if(!s||!s.classList.contains('open'))return [];return [...s.querySelectorAll('#snRows .runway')].map(c=>[c.firstElementChild.firstChild.textContent,c.querySelector('strong').textContent].map(x=>x.replace(/[\\u00a0\\u202f]/g,' ').trim()))}")   # v7.101 · spec 6ba.9 1 a: la hoja «Siguiente paso» es de filas (#snRows .runway: rótulo y número), ya no de cajitas (.eyebrow y .num); mismas cuatro, mismo orden
                 corto = {'es': 'Nov. 2027', 'en': 'Nov 2027'}[lang]
                 R[f'info_{k}_hoja'] = caj
                 R[f'ok_{k}_hoja_cajitas_con_lo_de_la_frase'] = [money(250000), money(20000), corto] == [c[1] for c in caj if len(c) > 1][1:4] and await t(pg, 'sav_goal') is not None
