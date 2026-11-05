@@ -48,7 +48,7 @@ async def caso(nueva, motor):
                     malos_lector_arbol.append(k)
             if d['atras']:
                 await tocar_atras_dato(pg)
-                if k == 'f_salary' and await pg.locator('#sheet #ingCajitas').count():   # v7.66 · 6o.2 b: el «Atrás» de los campos vuelve a las cajitas; el de las cajitas, a Ajustes
+                if k == 'f_salary' and await pg.locator('#sheet #ingRows').count():   # v7.101 · spec 6ba.9 1 d: #ingRows (las filas) en lugar de #ingCajitas; v7.66 · 6o.2 b: el «Atrás» de los campos vuelve a las cajitas; el de las cajitas, a Ajustes
                     await pg.click('#sheet [data-action=sheet-back]'); await esperar(pg, 600)
                 v = await pg.evaluate("(id)=>{const e=id&&document.getElementById(id);const c=document.getElementById('confirm');return {campo:!!e&&e.getClientRects().length>0,confirm:!!c&&c.classList.contains('open')}}", cid)
                 mas = await fila_ajuste(pg, await pg.evaluate("I18N.es.set_more"))
