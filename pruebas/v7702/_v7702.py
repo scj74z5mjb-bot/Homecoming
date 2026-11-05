@@ -494,10 +494,11 @@ def guardado_js(yid):
 
 
 async def hoja_apartar(pg):
-    """La cajita «Apartá al mes» (yv_monthly) de la hoja del gasto del año abierta: su número, o None si no está."""
+    """La fila «Apartá al mes» (yv_monthly) de la hoja del gasto del año abierta: su número, o None si no está.
+    v7.101 · spec 6ba.9 1 c: «Sus datos» del gasto del año son filas (#yvRows .runway: rótulo a la izquierda y valor en <strong>), ya no cajitas (.eyebrow + .num)."""
     lab = await tx_app(pg, 'yv_monthly')
     return await pg.evaluate("""(lab)=>{const N=s=>String(s||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim();const sh=document.getElementById('sheet');
-      if(!sh||!sh.classList.contains('open'))return null;for(const e of sh.querySelectorAll('.eyebrow')){if(N(e.textContent)===lab){const n=e.parentElement.querySelector('.num');return n?N(n.textContent):''}}return null}""", lab)
+      if(!sh||!sh.classList.contains('open'))return null;for(const e of sh.querySelectorAll('#yvRows .runway')){if(N(e.firstElementChild.textContent)===lab){const n=e.querySelector('strong');return n?N(n.textContent):''}}return null}""", lab)
 
 
 async def abrir_gasto(pg, yid):
