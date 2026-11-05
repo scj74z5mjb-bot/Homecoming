@@ -1,5 +1,8 @@
 """v7101test.py · prueba de aceptación de la v7.101 (spec 6ba.7, 6ba.8 y 6ba.9: hojas que pasan de cajitas a filas o a un titular).
 
+Desde la v7.102 sigue también 6bb (el encabezado B en todo historial, «Otros» opción 4, la clave bg_de_total): con la v7.101 fallan historial,
+deuda-hist, pagaste-color, otros e idioma, que es lo que 6bb cambió.
+
 Regla 12: la escribió un agente que NO construyó la v7.101, desde el texto de 6ba.7–6ba.9. De la app se usa solo lo que ya existía en la v7.100
 para LLEGAR (el estado en localStorage, las funciones que abren cada hoja: shMonth, shMove, shPays, shWhy, shHist, shPerDay, shBgList, shBgGroup,
 shAlbum, shTotal, shSavNext, shWay, shYearlyView, shIng, shGasto, closeSheet, targetDebt) y para LEER (#sheetBody, I18N, WEBP, las clases que ya
@@ -16,12 +19,11 @@ Casos (uno por punto del spec; SOLO=id,id corre esos):
                          de una fila a medias), barra --cta; con y sin pago a medias; las filas iguales a la v7.100
   mover          6ba.7   Qué podés mover V1: «No alcanza por» con el número de Tu plata, sin barra, puertas a 40 px; si alcanza, sin titular
   mover-dibujo   6ba.8 7 coins_move en shMove (día y noche); wallet_mini sigue en Por día y lo básico
-  historial      6ba.7   Historial de pagos V2: total = bajó + intereses = suma de los pagos; barra partida --accent/--apricot; leyenda; filas; lista a 14 px
+  historial      6ba.7 + 6bb.3  Historial de pagos V2 («Pagaste en total» debajo del número, color de .hint): total = bajó + intereses = suma de los pagos; barra partida --accent/--apricot; leyenda; filas; lista a 14 px
   porque         6ba.7   ¿Cuál me conviene?: «Empezás por» y el nombre (700, 30–42 px, con esc()); rayas arriba de cada explicación; una deuda: como antes
-  deuda-hist     6ba.8 1 + 6ba.9 2 (abb65cad)  historial de una deuda. Préstamo: encabezado 3 (título 16 px negrita, 22 px arriba; «Pagaste en
-                 total» debajo del número). Tarjeta, cuotas y una deuda quitada: el de 6ba.8 1 (rótulo gris como la v7.100; «Pagaste en total» arriba).
-                 Las cuentas de la v7.100 y de Python
-  pagaste-color  6ba.9 2    préstamo: «Pagaste en total» debajo, con el color de las demás .hint; tarjeta y cuotas: arriba, en gris
+  deuda-hist     6ba.8 1 + 6bb.3  historial de una deuda (tarjeta, préstamo, cuotas y una quitada): el encabezado B en todas (título 16 px negrita,
+                 22 px arriba; «Pagaste en total» debajo del número). Las cuentas de la v7.100 y de Python
+  pagaste-color  6bb.3      en toda deuda, «Pagaste en total» debajo, con el color de las demás .hint
   deuda-datos    6ba.9 1 e  «Sus datos» en filas (4; 5 en el préstamo); «No la sé» a 320 sin salirse y a 12 px del rótulo (12 ± 1,5; no 24)
   ahorro         6ba.9 1 a  Siguiente paso en filas (con ahorro al mes, sin él con la frase, con los tres meses)
   camino         6ba.9 1 b  Cuánto del camino llevás: dos filas; la barra, la frase y la línea de abajo se quedan
@@ -31,14 +33,15 @@ Casos (uno por punto del spec; SOLO=id,id corre esos):
   filas-12       6ba.9      en cada fila, 12 px o más entre el rótulo y el número a 320 (como #dayRows de la v7.100)
   espacio        6ba.9 3    `h3` + `.big`: 14 px arriba y 16 px abajo, a 320 y 440 (Siguiente paso, los tres casos)
   por-dia        6ba.8 4    «Redondeado» con «{amount} por día» (el de Tu plata, 30–40 px) y dos filas; day_close se queda; sin «unos»
-  otros          6ba.8 6    «Lo gastado» arriba del número, sin caja; el número es la suma de las filas
+  otros          6ba.8 6 + 6bb.2  «Lo gastado» arriba del número, sin caja; el número es la suma de las filas; debajo, «de {total} que gastaste
+                 en total»; ningún texto de código a la vista
   grupo-igual    6ba.8 2    shBgGroup igual a la v7.100 (con gastos, pasado y sin monto)
   album-igual    6ba.8 3    shAlbum igual a la v7.100
   total-igual    6ba.8 5    shTotal con una deuda igual a la v7.100 (y con varias, control)
   gasto-pro      6ba.8      shGasto se queda con su cajita de 6ba.3 7 («Monto», el monto, la fecha)
   sin-cajitas    6ba.7–9    ninguna `.cajita` en las hojas que pasaron a filas o titular (control: Hoy sí tiene)
   desborde       6ba.7–9    a 320 × 568, día y noche, ES y EN: nada fuera de la hoja; rótulo y número de una fila sin tocarse
-  idioma         6ba.5      ninguna clave nueva; ES y EN con las mismas claves; las claves de 6ba.5 dicen lo mismo que en la v7.100
+  idioma         6ba.5 + 6bb.2  la única clave nueva es bg_de_total; ES y EN con las mismas claves; las claves de 6ba.5 dicen lo mismo que en la v7.100
   consola        —          sin errores de consola ni de página en todo lo que se corrió
 
 Uso (desde pruebas/):
@@ -401,7 +404,10 @@ async def c_historial(S, R):
         suma = sum(cifra(x['amt']) for x in lista); horas = sum(cifra(x['h']) or 0 for x in lista)
         ok(R, f'control_lista_{tg}', len(lista) == E['n'] and suma == E['T'] and horas == E['H'], {'lista': len(lista), 'suma': suma, 'horas': horas, 'E': E})
         bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
-        ok(R, f'titular_{tg}', big and big['prev'] and big['prev']['t'] == await i18n(pg, 'dh_paid', lang) and big['prev']['c'] == C['muted'], big)
+        hint = await pg.evaluate("()=>{const p=document.createElement('p');p.className='hint';document.getElementById('sheetBody').appendChild(p);const c=getComputedStyle(p).color;p.remove();return c}")
+        # 6bb.3 (v7.102): «Pagaste en total» debajo del número, con el color de .hint (en la v7.101 iba arriba, en gris)
+        ok(R, f'titular_{tg}', big and big['next'] and big['next']['t'] == await i18n(pg, 'dh_paid', lang) and big['next']['c'] == hint
+           and big['next']['r']['t'] >= big['r']['b'] - 1 and not (big['prev'] and big['prev']['t'] == await i18n(pg, 'dh_paid', lang)), big)
         ok(R, f'total_es_la_suma_{tg}', big and cifra(big['t']) == E['T'] == suma, {'big': big and big['t'], 'E': E['T'], 'suma_lista': suma})
         sp = await V(pg, 'partida()')
         ok(R, f'barra_partida_{tg}', sp and sp['orden'] and abs(sp['ratio'] - E['K'] / E['T']) < 0.012 and (not big or sp['top'] >= big['r']['b'] - 1), {'barra': sp, 'esperado': E['K'] / E['T']})
@@ -492,9 +498,9 @@ async def c_deuda_hist(S, R):
     for lang, tema in (('es', 'light'), ('en', 'dark')):
         pg = await S.pagina(lang=lang, tema=tema, caso='deuda-hist'); pr = await S.pagina(lang=lang, tema=tema, ref=True, caso='deuda-hist')
         for did, nom in (('d1', 'tarjeta'), ('d2', 'prestamo'), ('d3', 'cuotas')):
-            await _hist_una(S, R, pg, pr, did, f'{nom}_{lang}_{tema}', lang, loan=did == 'd2')
+            await _hist_una(S, R, pg, pr, did, f'{nom}_{lang}_{tema}', lang, loan=True)   # 6bb.3: el encabezado B en toda deuda
         pg = await S.pagina('quitada', lang=lang, tema=tema, caso='deuda-hist'); pr = await S.pagina('quitada', lang=lang, tema=tema, ref=True, caso='deuda-hist')
-        await _hist_una(S, R, pg, pr, 'dx', f'quitada_{lang}_{tema}', lang, v='quitada')
+        await _hist_una(S, R, pg, pr, 'dx', f'quitada_{lang}_{tema}', lang, v='quitada', loan=True)
         ok(R, f'quitada_nombre_{lang}_{tema}', await V(pg, 'titulo()') == 'Tarjeta vieja', await V(pg, 'titulo()'))
 
 
@@ -509,7 +515,7 @@ async def c_pagaste_color(S, R):
             bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
             hint = await pg.evaluate("()=>{const p=document.createElement('p');p.className='hint';p.textContent='x';document.getElementById('sheetBody').appendChild(p);"
                                      "const c=getComputedStyle(p).color;p.remove();const otras=Array.from(document.querySelectorAll('#sheetBody .hint')).map(e=>getComputedStyle(e).color);return {c,otras}}")
-            if did == 'd2':
+            if True:   # 6bb.3 (v7.102): en toda deuda, debajo y con el color de .hint (la rama de abajo era la de 6ba.9 2, solo hasta la v7.101)
                 nx = big and big['next']
                 ok(R, f'{nom}_debajo_color_hint_{lang}_{tema}', nx and nx['t'] == paid and nx['r']['t'] >= big['r']['b'] - 1 and nx['c'] == hint['c'] and all(c == hint['c'] for c in hint['otras']),
                    {'texto': nx and nx['t'], 'color': nx and nx['c'], 'hint': hint})
@@ -730,6 +736,11 @@ async def c_otros(S, R):
             caja = await pg.evaluate("()=>{const b=Array.from(document.querySelectorAll('#sheetBody .big'))[0];return b?__V.caja(b):null}")
             ok(R, f'sin_caja_{tg}', caja is not None and all(c['bg'] in ('rgba(0, 0, 0, 0)', 'transparent') and c['bw'] == 0 for c in caja), caja)
             ok(R, f'sin_cajitas_{tg}', not await V(pg, 'cajitas()'))
+            t = await V(pg, 'texto()')
+            ok(R, f'sin_codigo_a_la_vista_{tg}', not any(x in t for x in ('/*', '*/', '${', '}')), t[:240])
+            # 6bb.2 (v7.102): debajo del número de un grupo, «de {total} que gastaste en total» (bg_de_total; total = todos los grupos)
+            linea = norm((await i18n(pg, 'bg_de_total', lang) or '').replace('{amount}', money(sum(a for _, _, a, _, _ in GASTOS))))
+            ok(R, f'de_total_debajo_{tg}', big and big['next'] and big['next']['t'] == linea, {'visto': big and big['next'] and big['next']['t'], 'esperado': linea})
 
 
 async def _igual(S, R, caso, js, tg, v='base', W=390, H=844, lang='es', tema='light'):
@@ -825,7 +836,7 @@ async def c_idioma(S, R):
     q = "()=>JSON.parse(JSON.stringify({es:I18N.es,en:I18N.en}))"
     a, b = await pg.evaluate(q), await pr.evaluate(q)
     ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
-    ok(R, 'ninguna_clave_nueva', set(a['es']) == set(b['es']) and set(a['en']) == set(b['en']), {'nuevas': sorted(set(a['es']) - set(b['es']))[:10], 'quitadas': sorted(set(b['es']) - set(a['es']))[:10]})
+    ok(R, 'ninguna_clave_nueva', set(a['es']) - set(b['es']) == {'bg_de_total'} and set(a['en']) - set(b['en']) == {'bg_de_total'} and not set(b['es']) - set(a['es']), {'nuevas': sorted(set(a['es']) - set(b['es']))[:10], 'quitadas': sorted(set(b['es']) - set(a['es']))[:10]})
     cambian = [(l, k) for l in ('es', 'en') for k in CLAVES_6BA5 if a[l].get(k) != b[l].get(k) or not a[l].get(k)]
     ok(R, 'claves_6ba5_iguales', not cambian, cambian)
     distintas = [k for k in a['es'] if k in b['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k))]
