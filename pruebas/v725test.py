@@ -168,7 +168,8 @@ async def main():
     await estado(pg,tb='progress')
     await pg.evaluate("shPays()"); await pg.wait_for_timeout(400)  # v7.52 · Progreso B: p3 puede no estar entre los tres de la pantalla; la lista entera vive en su hoja
     await pg.click('#paysList [data-action=dhist][data-p=p3]'); await pg.wait_for_timeout(700)
-    dh=await pg.evaluate(f"""(()=>{{const m={MONEY},sh=document.getElementById('sheet');const tot=[...sh.querySelectorAll('#dhCajitas .num, .dh-runs strong')].map(e=>m(e.textContent));
+    # v7.101 · spec 6ba.8 1 y 6ba.9 2: el historial de una deuda ya no tiene las cuatro cajitas (#dhCajitas) ni la línea .dh-runs: «Pagaste en total» es el titular (#dhHero .big), «Bajó la deuda» e «Intereses» son las dos líneas de la leyenda (.mx-key strong) y «Horas a casa» y «Pagos anotados» dos filas (.runway); mismo orden y mismos números
+    dh=await pg.evaluate(f"""(()=>{{const m={MONEY},sh=document.getElementById('sheet');const tot=[...sh.querySelectorAll('#dhHero .big, .mx-key strong, .mx-key ~ .mx-runs .runway strong')].map(e=>m(e.textContent));
       const rows=[...sh.querySelectorAll('#dhList .row-btn')];return {{name:sh.querySelector('h3').textContent,tot,n:rows.length,amt:rows.reduce((a,r)=>a+m(r.querySelector('.amt').firstChild.textContent),0),
       hrs:rows.reduce((a,r)=>a+m(r.querySelector('.amt small').textContent),0),on:sh.querySelectorAll('.dh-on').length,onIsP3:!!rows.find(r=>r.classList.contains('dh-on')&&r.textContent.includes('agosto'))}}}})()""")
     R['hist']=dh
