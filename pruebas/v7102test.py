@@ -1,0 +1,220 @@
+"""v7102test.py · prueba de aceptación de la v7.102 (spec 6bb: «Otros», opción 4, y el encabezado B del historial en todas partes).
+
+Regla 12: la escribió un agente que NO construyó la v7.102, desde el texto de 6bb (6bb.4 dice qué probar). Usa la misma armazón que v7101test.py
+(estado sembrado, reloj fijo 28 oct 2026, Chromium, medidas con getBoundingClientRect, un JSON por caso, assert al final). Los oráculos no salen del
+código nuevo: lo gastado por grupo y en total se suma aquí desde los gastos sembrados (y se cruza con el número de «Lo que anotaste», shBgList('all')); los
+textos de bg_de_total se copian del spec; «Lo que anotaste» (k='all') se compara con el innerHTML de la v7.101 (e78cfe2c, o V7101_REF=archivo).
+
+Casos (SOLO=id,id):
+  otros-lineas   6bb.2  shBgList(k) de un grupo (comida, otros, gustos): debajo del número, «de {total} que gastaste en total» y «Hasta tu día de pago»
+                        (.hint, con su color), después la barra de 6 px en --muted con lo del grupo entre el total; {total} = la suma de todos los grupos
+                        = el número de «Lo que anotaste»; en la hoja no se ve texto de código («/*», «*/», «}»)
+  otros-todo     6bb.2  shBgList('all'): sin las dos líneas ni la barra; igual a la v7.101
+  encabezado-b   6bb.3  historial de tarjeta, préstamo, cuotas y una deuda quitada: «Historial de pagos» de título (negrita, 16 px, 22 px arriba) y
+                        «Pagaste en total» debajo del número, con el color de .hint (nunca arriba); el total sigue siendo la suma de los pagos
+  pays-b         6bb.3  shPays (Progreso): «Historial de pagos» es el título de la hoja y «Pagaste en total» va debajo del número, color de .hint
+  idioma         6bb.2  bg_de_total en ES y EN con el texto del spec; ES y EN con las mismas claves; la única clave nueva frente a la v7.101 es
+                        bg_de_total y ningún otro texto cambia
+  desborde       6bb    a 320 × 568, día y noche, ES y EN: las hojas de 6bb sin nada fuera de la hoja
+  consola        —      sin errores de consola ni de página
+(La caché homecoming-v7.102 de 6bb.4 no se prueba aquí: sw.js no viaja con el index.html que se prueba.)
+
+Uso (desde pruebas/):
+  export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome MOTORES=chromium
+  python v7102test.py                         (la app de ../app)
+  V7102_HTML=/ruta/index.html python v7102test.py     (otra versión; o el primer argumento)
+  FONTCONFIG_FILE=$PWD/letra-angosta.conf python v7102test.py
+No comprobado en iPhone (letra SF Pro) ni en WebKit.
+"""
+import asyncio, json, os, subprocess, sys, tempfile, atexit, shutil, traceback
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+import v7101test as T  # noqa: E402  (la armazón: estado, Sesion, MEDIR, medidas)
+from v7101test import ok, cerca, cifra, money, norm, hoja, V, i18n, colores, async_playwright  # noqa: E402
+
+REPO = T.REPO
+_h = os.environ.get('V7102_HTML') or (sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO, 'app', 'index.html'))
+HTML = os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(_h)
+REF_COMMIT = 'e78cfe2c'   # la v7.101 (proto/v7101)
+SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
+
+TEXTO = {'es': 'de {amount} que gastaste en total', 'en': 'of {amount} you spent in total'}   # 6bb.2
+
+
+def html_ref():
+    p = os.environ.get('V7101_REF')
+    if p:
+        return os.path.abspath(p)
+    d = tempfile.mkdtemp(prefix='v7102-ref-'); atexit.register(shutil.rmtree, d, True)
+    out = os.path.join(d, 'index.html')
+    with open(out, 'wb') as f:
+        f.write(subprocess.run(['git', '-C', REPO, 'show', REF_COMMIT + ':app/index.html'], capture_output=True, check=True).stdout)
+    return out
+
+
+def gastado(k=None):
+    return sum(a for _, _, a, kk, _ in T.GASTOS if k in (None, kk))
+
+
+HINT_JS = """()=>{const p=document.createElement('p');p.className='hint';p.textContent='x';document.getElementById('sheetBody').appendChild(p);
+  const c=getComputedStyle(p).color;p.remove();return c}"""
+
+# lo que sigue al número grande, en orden: cada hermano visible (texto, color, clase, caja) y, si es una barra, su relleno
+DEBAJO_JS = r"""()=>{const b=document.querySelector('#sheetBody .big');if(!b)return null;const out=[];let e=b.nextElementSibling;
+  while(e){const r=e.getBoundingClientRect();if(r.height>0.5){const cs=getComputedStyle(e),i=e.children.length===1&&!__V.N(e.innerText)?e.children[0]:null;
+    out.push({t:__V.N(e.innerText),c:cs.color,cls:e.className,tag:e.tagName,t0:r.top,b0:r.bottom,w:r.width,h:r.height,
+      fill:i?{w:i.getBoundingClientRect().width,bg:getComputedStyle(i).backgroundColor}:null,bg:cs.backgroundColor});}e=e.nextElementSibling;}
+  const r=b.getBoundingClientRect();return {big:__V.N(b.innerText),bb:r.bottom,sig:out};}"""
+
+
+# ---------------------------------------------------------------- casos
+async def c_otros_lineas(S, R):
+    total = gastado()
+    for lang, tema, W, H in (('es', 'light', 390, 844), ('en', 'dark', 320, 568)):
+        pg = await S.pagina(lang=lang, tema=tema, W=W, H=H, caso='otros-lineas')
+        await hoja(pg, "shBgList('all')")
+        anotaste = await pg.evaluate("()=>{const e=document.querySelector('#sheetBody .big');return e?__V.N(e.innerText):null}")
+        ok(R, f'control_lo_que_anotaste_{lang}_{tema}', cifra(anotaste) == total, {'lo_que_anotaste': anotaste, 'suma_gastos': total})
+        C = await colores(pg)
+        for k in ('comida', 'otros', 'gustos'):
+            tg = f'{k}_{lang}_{tema}'
+            await hoja(pg, f'shBgList({json.dumps(k)})')
+            hint = await pg.evaluate(HINT_JS); C['muted_bg'] = await pg.evaluate("()=>__V.res('backgroundColor','var(--muted)')")
+            d = await pg.evaluate(DEBAJO_JS)
+            mio = gastado(k)
+            t = await V(pg, 'texto()')
+            ok(R, f'sin_codigo_a_la_vista_{tg}', not any(x in t for x in ('/*', '*/', '${', '}')), t[:240])
+            ok(R, f'numero_del_grupo_{tg}', d and cifra(d['big']) == mio, {'big': d and d['big'], 'esperado': mio})
+            sig = (d or {}).get('sig', [])
+            l1 = norm(TEXTO[lang].replace('{amount}', money(total))); l2 = await i18n(pg, 'eb_until', lang)
+            ok(R, f'dos_lineas_{tg}', len(sig) >= 2 and sig[0]['t'] == l1 and sig[1]['t'] == l2 and sig[0]['t0'] >= d['bb'] - 1 and sig[1]['t0'] >= sig[0]['b0'] - 1,
+               {'visto': [s['t'] for s in sig[:3]], 'esperado': [l1, l2]})
+            ok(R, f'lineas_color_hint_{tg}', len(sig) >= 2 and sig[0]['c'] == hint and sig[1]['c'] == hint, {'colores': [s['c'] for s in sig[:2]], 'hint': hint})
+            bar = sig[2] if len(sig) > 2 else None
+            esp = mio / total
+            ok(R, f'barra_{tg}', bar and bar['fill'] and cerca(bar['h'], 6, 0.6) and bar['t0'] >= sig[1]['b0'] - 1 and abs(bar['fill']['w'] / bar['w'] - esp) < 0.012
+               and bar['fill']['bg'] == C['muted_bg'], {'barra': bar, 'esperado': esp, 'muted': C['muted_bg']})
+
+
+async def c_otros_todo(S, R):
+    for lang, tema, W, H in (('es', 'light', 390, 844), ('en', 'dark', 320, 568)):
+        tg = f'{lang}_{tema}'
+        pg = await S.pagina(lang=lang, tema=tema, W=W, H=H, caso='otros-todo'); pr = await S.pagina(lang=lang, tema=tema, W=W, H=H, ref=True, caso='otros-todo')
+        await hoja(pr, "shBgList('all')"); await hoja(pg, "shBgList('all')")
+        d = await pg.evaluate(DEBAJO_JS)
+        t = await V(pg, 'texto()')
+        l1 = norm(TEXTO[lang].split('{amount}')[-1]); l2 = await i18n(pg, 'eb_until', lang)
+        ok(R, f'total_{tg}', d and cifra(d['big']) == gastado(), d and d['big'])
+        ok(R, f'sin_codigo_a_la_vista_{tg}', not any(x in t for x in ('/*', '*/', '${', '}')), t[:240])
+        ok(R, f'sin_lineas_ni_barra_{tg}', l1 not in t and l2 not in t and not any(s['fill'] for s in (d or {}).get('sig', [])), t[:200])
+        a, b = await V(pg, 'html()'), await V(pr, 'html()')
+        ok(R, f'igual_a_v7101_{tg}', a == b, {'v7102': a[:300], 'v7101': b[:300]})
+
+
+async def _b(pg, R, tg, lang, E, titulo_hoja=False):
+    """El encabezado B: «Historial de pagos» de título (en shHist, .mx-sec con 22 px arriba; en shPays, el h3 de la hoja) y «Pagaste en total» debajo
+    del número con el color de .hint."""
+    C = await colores(pg); hint = await pg.evaluate(HINT_JS)
+    tit = await i18n(pg, 'history', lang); paid = await i18n(pg, 'dh_paid', lang)
+    h = await V(pg, 'porTexto(a[0])', tit)
+    if titulo_hoja:
+        ok(R, f'titulo_de_la_hoja_{tg}', await V(pg, 'titulo()') == tit, await V(pg, 'titulo()'))
+    else:
+        ok(R, f'titulo_negrita_16_{tg}', h and h['fw'] >= 600 and cerca(h['fs'], 16, 0.6) and 'uppercase' not in h['tt'] and h['c'] != C['muted'], h)
+        ok(R, f'titulo_22_arriba_{tg}', h and h['prevB'] is not None and cerca(h['r']['t'] - h['prevB'], 22, 2), h)
+    bigs = await V(pg, 'bigs()'); big = bigs[0] if bigs else None
+    ok(R, f'pagaste_debajo_{tg}', big and big['next'] and big['next']['t'] == paid and big['next']['r']['t'] >= big['r']['b'] - 1
+       and not (big['prev'] and big['prev']['t'] == paid) and (titulo_hoja or (h and big['r']['t'] >= h['r']['b'] - 1)), big)
+    ok(R, f'pagaste_color_hint_{tg}', big and big['next'] and big['next']['c'] == hint, {'color': big and big['next'] and big['next']['c'], 'hint': hint})
+    ok(R, f'total_{tg}', big and cifra(big['t']) == E['T'], {'big': big and big['t'], 'E': E})
+
+
+async def c_encabezado_b(S, R):
+    for lang, tema in (('es', 'light'), ('en', 'dark')):
+        for v, did, nom in (('base', 'd1', 'tarjeta'), ('base', 'd2', 'prestamo'), ('base', 'd3', 'cuotas'), ('quitada', 'dx', 'quitada')):
+            pg = await S.pagina(v, lang=lang, tema=tema, caso='encabezado-b')
+            await hoja(pg, f'shHist({json.dumps(did)})')
+            await _b(pg, R, f'{nom}_{lang}_{tema}', lang, T.cuentas(T.estado(v)['payments'], did))
+
+
+async def c_pays_b(S, R):
+    for v, lang, tema in (('base', 'es', 'light'), ('sinpol', 'en', 'dark')):
+        pg = await S.pagina(v, lang=lang, tema=tema, caso='pays-b')
+        await hoja(pg, 'shPays()')
+        await _b(pg, R, f'{v}_{lang}_{tema}', lang, T.cuentas(T.estado(v)['payments']), titulo_hoja=True)
+
+
+async def c_idioma(S, R):
+    pg = await S.pagina(caso='idioma'); pr = await S.pagina(ref=True, caso='idioma')
+    q = "()=>JSON.parse(JSON.stringify({es:I18N.es,en:I18N.en}))"
+    a, b = await pg.evaluate(q), await pr.evaluate(q)
+    ok(R, 'bg_de_total_es_en', a['es'].get('bg_de_total') == TEXTO['es'] and a['en'].get('bg_de_total') == TEXTO['en'],
+       {'es': a['es'].get('bg_de_total'), 'en': a['en'].get('bg_de_total')})
+    ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
+    ok(R, 'solo_bg_de_total_es_nueva', set(a['es']) - set(b['es']) == {'bg_de_total'} and set(a['en']) - set(b['en']) == {'bg_de_total'} and not set(b['es']) - set(a['es']),
+       {'nuevas': sorted(set(a['es']) - set(b['es'])), 'quitadas': sorted(set(b['es']) - set(a['es']))})
+    dist = [k for k in b['es'] if k in a['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k))]
+    ok(R, 'ningun_texto_cambiado', not dist, dist[:10])
+
+
+HOJAS = [('grupo_comida', 'base', "shBgList('comida')"), ('grupo_otros', 'base', "shBgList('otros')"), ('todo', 'base', "shBgList('all')"),
+         ('hist_tarjeta', 'base', "shHist('d1')"), ('hist_prestamo', 'base', "shHist('d2')"), ('hist_cuotas', 'base', "shHist('d3')"),
+         ('hist_quitada', 'quitada', "shHist('dx')"), ('pays', 'base', 'shPays()')]
+
+
+async def c_desborde(S, R):
+    for tema in ('light', 'dark'):
+        for lang in ('es', 'en'):
+            malos = []
+            for nom, v, js in HOJAS:
+                pg = await S.pagina(v, W=320, H=568, tema=tema, lang=lang, caso='desborde')
+                await hoja(pg, js)
+                d = await V(pg, 'desborde()')
+                if d['sw'] > d['cw'] + 1 or d['out']:
+                    malos.append((nom, d))
+            ok(R, f'320_{tema}_{lang}', not malos, malos[:6])
+
+
+CASOS = [('otros-lineas', c_otros_lineas), ('otros-todo', c_otros_todo), ('encabezado-b', c_encabezado_b), ('pays-b', c_pays_b),
+         ('idioma', c_idioma), ('desborde', c_desborde), ('consola', None)]
+
+
+async def main():
+    assert os.path.isfile(HTML), HTML
+    base = T.servir_html(HTML); base_ref = T.servir_html(html_ref())
+    resumen, fallan = {}, []
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=T.CHROME) if T.CHROME else await p.chromium.launch()
+        S = T.Sesion(b, base, base_ref)
+        try:
+            for nom, fn in CASOS:
+                if SOLO and nom not in SOLO:
+                    continue
+                R = {'caso': nom}
+                if fn is None:
+                    ok(R, 'sin_errores', not T.ERRS, T.ERRS[:8])
+                else:
+                    n0 = len(T.ERRS)
+                    try:
+                        await fn(S, R)
+                    except Exception as ex:
+                        R['ok_sin_excepcion'] = False; R['excepcion'] = (type(ex).__name__ + ': ' + str(ex))[:400]; R['traza'] = traceback.format_exc()[-600:]
+                    await S.cerrar()
+                    if len(T.ERRS) > n0:
+                        R['errores_consola'] = [e[1:] for e in T.ERRS[n0:n0 + 5]]
+                pasa = all(v for k, v in R.items() if k.startswith('ok_')) and any(k.startswith('ok_') for k in R)
+                R['pasa'] = pasa
+                print(json.dumps(R, ensure_ascii=False, default=str)); sys.stdout.flush()
+                resumen[nom] = 'pasa' if pasa else 'falla'
+                if not pasa:
+                    fallan.append(nom)
+        finally:
+            await S.cerrar(); await b.close()
+    print(json.dumps({'resumen': 'v7102test', 'html': HTML, 'motor': os.environ.get('MOTORES', 'chromium'), 'letra': T.LETRA, 'casos': resumen, 'fallan': fallan},
+                     ensure_ascii=False))
+    assert resumen and not fallan, f'fallan: {fallan}'
+
+
+if __name__ == '__main__':
+    asyncio.run(main())
