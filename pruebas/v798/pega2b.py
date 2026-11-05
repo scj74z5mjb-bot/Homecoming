@@ -98,7 +98,11 @@ def caso(b, W, H, tema, rm, esperaPegado):
                tuple(int(x) for x in col[0][col[0].index('(') + 1:-1].split(',')[:3]) == calle and
                col[1].replace(' ', '') in ('rgba(0,0,0,0)', 'transparent') , {'grad': g, 'calle': m['calle']})
             # en píxeles: a 2 px del halo (la última franjita) queda casi del color de la calle, y sin el fundido ahí se veía texto
-            if sc <= 20:
+            # v7.99 (spec 6ax, sin «Tu compañero financiero»): el texto quedó más corto y a 320×568 con sc 20 ya no pasa por las últimas franjitas;
+            # sin texto ahí no hay qué tapar, y los tres controles solo se miden cuando lo hay (se informa). Puesto al día por el hilo de App
+            if sc <= 20 and max(d_sin[-3:]) < 40:
+                R[f'info_sin_texto_detras_{k}_sc{int(m["sc"])}'] = {'dev_sin': d_sin, 'dev_con': d_con}
+            elif sc <= 20:
                 # el texto de «Un plan puede cambiar. Tu valor no.» pasa por detrás de la franja: sin el fundido hay texto en ella
                 ok(f'prueba_ve_texto_sin_fundido_{k}_sc{int(m["sc"])}', max(d_sin[-3:]) >= 40, fila)
                 ok(f'fundido_tapa_el_texto_{k}_sc{int(m["sc"])}', d_con[-1] <= max(10, 0.2 * max(d_sin[-3:])) and d_con[-1] < max(d_sin[-3:]), fila)

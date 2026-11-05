@@ -50,6 +50,7 @@ Uso (desde pruebas/):
   También con la otra letra:  FONTCONFIG_FILE=$PWD/letra-angosta.conf python v770test.py ...   (nunca FONTCONFIG_FILE vacío)
 """
 import asyncio, importlib, os, sys
+os.environ.setdefault('V764_INIT', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pegar_init.js'))  # v7.100 (spec 6az.8): los casos de la v7.70 se escribieron con «Pegar lo del banco»
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v770'))
