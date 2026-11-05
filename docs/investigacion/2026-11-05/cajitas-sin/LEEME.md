@@ -38,3 +38,26 @@ Sin comprobar: no se probó en el iPhone, ni a 320 o 360, ni con nombres largos.
 - Préstamo: encabezado 3 (`window.HV=3`).
 - Otros: la 4. El texto nuevo espera el sí de Wil.
 - «¿Se ve muy tallado?» (Siguiente paso): medido, hay 6 px entre el título y el número (`shSavNext` pone `margin-top:4px` en línea) y casi nada entre el número y la primera fila. Fable: la 1 se ve apretada; la 2 es la mejor (14 px arriba, 16 px abajo); soltar las letras (3) no aporta. Para App: `.big` justo después del `h3` de una hoja lleva 14 px arriba y 16 px abajo. Fable sugiere bajar el chanchito un par de píxeles. Foto: `ronda3/siguiente-paso-3-espacios.jpg`.
+
+## Tallado (Wil 5 nov 16:24:38Z: «La 2 me gusta y si revisa todo lo que se vea tallado»)
+
+Medí el aire con la tinta de la captura, no con las cajas de los elementos (`tallado/tinta.py`, 440×956, dsf 2). La norma es la del spec 6m.2: 12 px entre rótulo y número.
+
+| Lugar | Antes | Después |
+|---|---|---|
+| Hoy: rótulo → ₡140,000 → Tarjeta | 12,0 / 11,8 | igual |
+| Deudas: Debés en total | 19,0 | igual |
+| Deudas, tarjeta: nombre → monto → «toca pagar» | 10,9 / 11,4 | igual |
+| Progreso: 56 h → horas a casa | 14,3 | igual |
+| Progreso: Ahorro de emergencia | 13,0 | igual |
+| **Siguiente paso: título → número** | **6,4** | 14,4 (versión 2, aprobada) |
+| Siguiente paso: número → primera fila | 22,8 | 34,8 (versión 2) |
+| Maqueta Pagos: «Por pagar» → número → «Pagaste» | 9,0 / 10,3 | 12,0 / 12,3 |
+| Maqueta Préstamo (opción 3) | 10,5 / 11,8 | igual |
+| Maqueta Por día | 12,5 | igual |
+
+- Lo único apretado de verdad era Siguiente paso. La versión 2 lo arregla.
+- El número grande sin cajita de las maquetas (Pagos y las hojas con el mismo patrón) quedaba 2–3 px corto. Se sube a 12 px solo cuando hay rótulo arriba.
+- Préstamo se probó con y sin el arreglo. La revisión a ciegas prefirió el de antes («ninguno apretado»), así que queda igual.
+- Revisión a ciegas (otro modelo, sin contexto, orden cambiado en un par): Pagos, el de después; «el izquierdo se ve un poco apretado». Préstamo, el de antes por poco.
+- CSS para App: `tallado/tallado-arreglo.css`. Las clases `.mx-*` son de la maqueta; App las cambia por las suyas.

@@ -1,0 +1,7 @@
+/* Siguiente paso (versión 2, aprobada por Wil 5 nov 16:24Z) */
+#sheet h3+.big{margin-top:14px!important;margin-bottom:16px!important}
+/* Número grande sin cajita con rótulo arriba: 12 px de tinta arriba y abajo */
+#sheet .mx-hero .mx-lab+.big{margin:5px 0 6px}
+/* Por día ya tenía 12 px arriba: no se mueve */
+#sheet .mx-hero .mx-lab+.big.mx-day{margin-top:2px}
+/* Préstamo (encabezado opción 3, sin rótulo arriba): queda igual */
