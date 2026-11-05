@@ -150,6 +150,22 @@ def cuenta(s, x):
     return (s or '').count(x)
 
 
+def orden_6bb3(R, pre, cur):
+    """v7.102 · spec 6bb.3: en toda vista del historial de pagos, «Pagaste en total» / «Total paid» va DEBAJO del número grande (antes, rótulo gris arriba del número, como en la v7.95). Se comprueba el orden nuevo (el renglón de arriba es solo un monto) y se vuelve al orden de la v7.95 para que lo demás se siga comparando entero con ella."""
+    L = cur['texto'].split('\n')
+    solo_monto = lambda x: bool(re.fullmatch(r'[−-]?[₡$]\s?\d[\d,]*(?:\.\d+)?', x.strip()))
+    baja = ('Bajó la deuda', 'Lowered the debt')
+    # solo el rótulo del historial (después del título «Historial de pagos» y seguido de «Bajó la deuda», con o sin el monto en medio): «Total paid» también es un rótulo de la hoja «Ya pagué», que 6bb.3 no toca
+    idx = [k for k, x in enumerate(L) if x in ('Pagaste en total', 'Total paid') and any(y in ('Historial de pagos', 'Payment history') for y in L[:k]) and (L[k + 1] in baja or (k + 2 < len(L) and L[k + 2] in baja))]
+    if not idx:
+        return cur
+    ok(R, f'{pre}_6bb3_pagaste_en_total_debajo_del_numero', all(k > 0 and solo_monto(L[k - 1]) for k in idx), [L[max(0, k - 1):k + 1] for k in idx])
+    for k in idx:
+        if k > 0 and solo_monto(L[k - 1]):
+            L[k - 1], L[k] = L[k], L[k - 1]
+    return dict(cur, texto='\n'.join(L))
+
+
 def sin_titular(R, pre, cur, ref):
     """v7.101 · spec 6ba.7: «Pagos de este mes» trae arriba un titular que la v7.95 no tenía: el rótulo «Por pagar» / «To pay», el monto grande y la línea «Pagaste {monto}» / «You paid {monto}», entre el título y las filas. Se quita de `cur['texto']` de forma explícita y se comprueba que sea lo que dice 6ba.7: son tres renglones seguidos y los dos montos suman lo mismo que las filas de la v7.95 (por pagar + pagado = el pago del mes). Si el titular no está, el texto queda igual (y la comparación con la v7.95 decide)."""
     L = cur['texto'].split('\n')
@@ -188,6 +204,7 @@ def revisar(R, pre, cur, ref, sel, nombra):
     donde = {'texto': cur['texto'], 'textContent': cur['crudo'], 'atributos': ' | '.join(cur['atributos']), 'opciones': ' | '.join(cur['opciones'])}
     con_bac = {k: v for k, v in donde.items() if 'BAC' in (v or '')}
     ok(R, f'{pre}_sin_BAC', not con_bac, {k: v[max(0, v.find('BAC') - 60):v.find('BAC') + 40] for k, v in con_bac.items()})
+    cur = orden_6bb3(R, pre, cur)   # v7.102 · 6bb.3
     esperado = ref['texto'].replace(VIEJO, NUEVO)
     cur = dict(cur, texto=sin_titular(R, pre, cur, ref)) if sel == 'sheet' else cur   # v7.101 · spec 6ba.7: el titular de «Pagos de este mes» (sale del texto y se comprueba aparte)
     # v7.100 (spec 6az.8): «Pegar lo del banco» está escondido en la beta; la v7.95 lo traía. Puesto al día por el hilo de App
