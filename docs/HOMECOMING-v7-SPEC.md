@@ -5150,6 +5150,11 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 - En la hoja de todo lo anotado (`k='all'`, «Lo que anotaste») no van las dos líneas ni la barra: el número sería el mismo y la barra estaría llena. Queda como 6ba.8 6. (La maqueta no hacía esa excepción; la hace App y se le dice a Wilmer.)
 - Textos nuevos: `bg_de_total` ES «de {amount} que gastaste en total», EN «of {amount} you spent in total». `bg_de` sigue igual donde ya se usa.
 
-### 6bb.3 · Cómo se prueba
-- Prueba de otro agente que falle con la v7.101: las dos líneas, el monto total igual a la suma de todos los grupos, la barra con el ancho del grupo entre el total, nada de eso en «Lo que anotaste», paridad ES/EN, sin desbordes a 320 en día y noche.
+### 6bb.3 · El encabezado del historial, igual en todas partes (Wilmer, 5 nov 18:46:17Z: «quiero que sea como B y así donde sea que esté ese view, tiene que ser igual a B»; tarjeta 18:46:47Z, «B, igual que el préstamo»)
+- Cambia 6ba.9 2: el encabezado 3 ya no es solo del préstamo. En la hoja de toda deuda (tarjeta, préstamo, cuotas y una deuda quitada), «Historial de pagos» va de título (negrita, 16 px, 22 px arriba) y «Pagaste en total» va debajo del número grande, con el color de `.hint`.
+- En el Historial de pagos de Progreso (`shPays`), «Historial de pagos» ya es el título de la hoja; «Pagaste en total» pasa también debajo del número.
+- Foto que vio Wilmer: `app/cajitas-v7101/encabezado-A-B.jpg` (B).
+
+### 6bb.4 · Cómo se prueba
+- Prueba de otro agente que falle con la v7.101: el encabezado B en tarjeta, cuotas, deuda quitada y `shPays`; en Otros, las dos líneas, el monto total igual a la suma de todos los grupos, la barra con el ancho del grupo entre el total, nada de eso en «Lo que anotaste», paridad ES/EN, sin desbordes a 320 en día y noche.
 - Caché `homecoming-v7.102`.
