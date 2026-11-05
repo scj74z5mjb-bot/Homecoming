@@ -19,3 +19,10 @@ Sin comprobar: no se probó en el iPhone, ni a 320 o 360, ni con nombres largos.
 - Historial: versión 2.
 - ¿Cuál me conviene?: versión 1 con las rayas de la versión 2. En `mock.js` es `MV=3`; la foto es `why-v1-con-rayas.jpg`.
 - Para que quede igual en toda la app, falta decidir: el grupo del PRO, el álbum y el historial de una deuda (shHist), que tiene las mismas cuatro cajitas 2×2 que Historial.
+
+## Ronda 2 (Wil 5 nov 07:16:17Z: «vamos cambiando las que me dijiste del 1 al 4 y revisá si hay que cambiar algo más»)
+- Aprobadas: (1) historial de una deuda igual que Historial V2 (`shHist` en mock.js); (2) grupo del PRO y (3) álbum como antes de la v7.101; (4) Por día con «Redondeado / ₡1,300 por día» grande y dos filas.
+- «Tal cual» (dona, Por día y Otros como App), salvo que los skills o Fable digan otra cosa. Fable sin contexto: dona con una deuda → A, la de antes («la cajita repite el mismo número»); Otros → «Lo gastado» arriba del número, sin caja (`window.HERO`).
+- Propuestas de la revisión (falta el sí de Wil): con `window.FILAS`, las cajitas que solo se leen pasan a filas (Siguiente paso, Cuánto del camino llevás, Sus datos del gasto del año, Lo que te llega, Sus datos de una deuda). Las cajitas que se tocan (button) se quedan. Fotos en `ronda2/mas-hojas-*.jpg`.
+- Para después: en las pestañas, la cuadrícula 2×2 de Hoy, las dos de Tu plata y las tarjetas dentro de tarjetas (Gastos del año, Ahorro). Wil dijo el 3 nov que las cajas dentro de tarjetas se quedan.
+- Dibujo nuevo de «Qué podés mover» (Weave, 2 corridas, 20 créditos): sobres (tres sobres, una moneda pasa de uno a otro) y monedas (de la pila alta a la baja). Recortados a 1200×900 con fondo transparente (`ronda2/*_1200.png`). Falta: la elección de Wil y la versión de noche.

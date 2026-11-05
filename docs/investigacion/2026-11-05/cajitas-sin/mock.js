@@ -25,6 +25,8 @@ const css=`
 #sheet .mx-row strong{font-size:1.5rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 #sheet .mx-name{font:700 clamp(1.9rem,5vw,2.6rem)/1.15 var(--ui);letter-spacing:-.03em;margin:2px 0 0;overflow-wrap:anywhere}
 #sheet .mx-why p.body{padding:12px 0;margin:0;border-top:1px solid var(--hair)}
+#sheet .mx-day{font-size:clamp(1.9rem,8vw,2.5rem)}
+#sheet .mx-runs .mx-sub{display:block;color:var(--muted);font-size:.8125rem}
 #sheet .mx-plan{clear:both;font-size:1.125rem;margin:14px 0 8px}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -60,4 +62,29 @@ window.shWhy=function(){oWhy();const sh=document.getElementById('sheet');const c
   if(V()===1||V()===3){caj.outerHTML=`<div class="mx-hero"><p class="mx-lab">${t('wz5_k_start')}</p><div class="mx-name">${esc(nm)}</div></div>`;if(V()===3){const ps=[...sh.querySelectorAll('p.body')];const w=document.createElement('div');w.className='mx-why';ps[0].before(w);ps.forEach(p=>w.appendChild(p));}}
   else{caj.outerHTML=`<p class="mx-plan">${t('why_mine',{name:esc(nm)})}</p>`;const ps=[...sh.querySelectorAll('p.body')];const w=document.createElement('div');w.className='mx-why';ps[0].before(w);ps.forEach(p=>w.appendChild(p));}
 };
+
+/* 3 · Por día (Wil 5 nov 07:16Z, punto 4): el número grande y las otras dos en filas */
+const oDay=shPerDay;
+window.shPerDay=function(){oDay();const sh=document.getElementById('sheet');const caj=sh&&sh.querySelector('#dayCaj');if(!caj)return;
+  const free=leftNow(),pd=paydays(),dy=dayAmount();
+  caj.outerHTML=`<div class="mx-hero"><p class="mx-lab">${t('day_round')}</p><div class="big mx-day">${t('day_per',{amount:money(dy)})}</div></div><div class="mx-runs">${run(t('mn_left_eb'),money(free))}${run(t('day_days',{n:pd.days}),t('day_per',{amount:money(Math.floor(free/pd.days))}))}</div>`;
+};
+/* Historial de una deuda (punto 1): igual que Historial V2 */
+const oHist=shHist;
+window.shHist=function(id,pid){oHist(id,pid);const sh=document.getElementById('sheet');const caj=sh&&sh.querySelector('#dhCajitas');if(!caj)return;
+  const cj=[...caj.querySelectorAll('.cajita')].map(c=>{const e=c.querySelector('.eyebrow');const lab=e?e.textContent.trim():'';return [lab,c.textContent.replace(lab,'').trim()];});
+  const num=x=>Number(String(x).replace(/[^0-9]/g,''))||0,[T,K,C,H]=cj.map(x=>x[1]),cl=cj[2][0],h=H,cnt=sh.querySelector('.dh-runs'),pk=num(T)>0?num(K)/num(T)*100:0,L={length:cnt?cnt.querySelector('strong').textContent:''};
+  caj.outerHTML=`<div class="mx-hero" style="margin-top:4px"><p class="mx-lab">${t('dh_paid')}</p><div class="big">${T}</div></div><div class="mx-split" aria-hidden="true"><i style="width:${pk.toFixed(1)}%;background:var(--accent)"></i><i style="flex:1;background:var(--apricot)"></i></div><div class="mx-key" style="--k:var(--accent)"><span>${t('dh_principal')}</span><strong>${K}</strong></div><div class="mx-key" style="--k:var(--apricot)"><span>${cl}</span><strong>${C}</strong></div><div class="mx-runs" style="margin-top:12px">${run(t('dh_hours'),h)}${run(t('pay_count'),L.length)}</div>`;
+  if(cnt)cnt.remove();const dl=sh.querySelector('#dhList');if(dl)dl.style.marginTop='14px';
+};
+
+/* Ronda 2 (Wil 5 nov 07:16Z, «revisá si hay que cambiar algo más»): con window.FILAS, las cajitas que solo se leen pasan a filas (rótulo a la izquierda, número a la derecha, raya fina). Las cajitas que se tocan (button) se quedan. */
+function aFilas(root){root.querySelectorAll('.cajitas').forEach(cs=>{if(cs.querySelector('button')||['dhCajitas','bglCaj','mpCajitas','mvCaj','paysCaj','whyCaj','dayCaj','totCaj','gastoCaj','bgGCaj','achCaj'].includes(cs.id))return;const items=[...cs.querySelectorAll(':scope>.cajita')];if(!items.length)return;
+  const rows=items.map(c=>{const lab=(c.querySelector('.eyebrow')||{}).innerHTML||'',num=(c.querySelector('.num')||{}).innerHTML||'',sub=c.querySelector('.sub');const st=sub&&sub.textContent.trim()&&!sub.querySelector('.bg-b')?`<small class="mx-sub">${sub.innerHTML}</small>`:'';return `<div class="runway"><span>${lab}${st}</span><strong>${num}</strong></div>`;}).join('');
+  cs.outerHTML=`<div class="mx-runs">${rows}</div>`;});}
+const oOpen=openSheet;
+window.openSheet=function(){const r=oOpen.apply(this,arguments);if(window.FILAS){const sh=document.getElementById('sheet');if(sh)aFilas(sh);}return r;};
+/* Otros y la lista de un grupo: «Lo gastado» arriba del número, sin caja (Fable 2.ª ronda) */
+const oBgl=shBgList;
+window.shBgList=function(k){oBgl(k);const sh=document.getElementById('sheet');const caj=sh&&sh.querySelector('#bglCaj');if(!caj||!window.HERO)return;const c=caj.querySelector('.cajita');caj.outerHTML=hero(c.querySelector('.eyebrow').innerHTML,c.querySelector('.num').innerHTML,'','');};
 })();
