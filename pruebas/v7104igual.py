@@ -6,6 +6,9 @@ Cambios que se permiten (y nada más):
   · el texto de `wi_no_plan` (6bd.1, K053): en ¿Y si…? se compara con la frase de cada versión cambiada por «[wi_no_plan]»;
   · el aviso del pago extra que se pasa (`#xPrev`: extra_pass / extra_pass_n, 6bd.3 P074) con céntimos: en los estados sin céntimos
     tiene que ser igual letra por letra; con céntimos se compara solo que exista en las dos o en ninguna.
+  · spec 6bg (propuesta K038, proto/k038): «Tus deudas» de Tu mes partida en dos («Pagado ✓» y «Por pagar») no se compara con la v7.103 sino
+    con la hoja de la misma versión: sus dos números tienen que ser «Pagaste» y «Por pagar» de «Pagos de este mes». Se parte en los mismos
+    estados que la v7.103, salvo cuando la hoja dice ₡0 pagado (una sola fila).
 Todo lo demás se compara contra la v7.103 (f08eda38) en el mismo estado, el mismo reloj y el mismo Math.random:
   números   simulate() del plan (plan()) y con el otro camino, monthParts(), monthPayments(), freeCash() y leftNow() («Lo que te queda»),
             proQuin() (la quincena del PRO), bgState().G
@@ -165,10 +168,14 @@ LEER = r"""([wiAmt,xAmt])=>{
  const out={M:J(monthParts()),sim:J(plan()),simO:J(simulate(S.debts,S.budget,S.method==='snowball'?'avalanche':'snowball')),
    mp:J(mp.map(x=>({id:x.d.id,gone:!!x.d.gone,due:x.d.due,amount:x.amount,paid:x.paid?x.paid.id:null,paidTotal:x.paidTotal,part:x.part,target:x.target,clears:x.clears,plan:x.plan,all:!!x.all,rest:x.rest,fin:!!x.fin}))),
    free:J(freeCash()),left:J(leftNow()),quin:J(typeof proQuin==='function'?proQuin():null),G:J(bgState().G),tabs:{},hojas:{}};
- for(const tb of ['today','debts','savings','progress']){cerrar();tab=tb;render(true);const v=document.getElementById('view');out.tabs[tb]=N(v?v.innerText:'');}
+ for(const tb of ['today','debts','savings','progress']){cerrar();tab=tb;render(true);const v=document.getElementById('view');
+   if(tb==='savings'){/* spec 6bg (K038): «Tus deudas» partida en dos se compara con la hoja (abajo), no con la v7.103 */const dl=N(I18N[S.lang].mn_o_debts),rs=[...document.querySelectorAll('#payOrder .row-btn')].filter(r=>{const n=r.querySelector('.name').cloneNode(true),s=n.querySelector('small');if(s)s.remove();return N(n.textContent)===dl;});
+     if(rs.length===2){out.split=rs.map(r=>N(r.querySelector('.amt').innerText).replace(/[^0-9]/g,'')).map(Number);rs.forEach(r=>r.style.display='none');}}
+   out.tabs[tb]=N(v?v.innerText:'');}
  out.pfQuin=(e=>e?N(e.innerText):null)(document.getElementById('pfQuin'));
  tab='savings';render(true);out.pfQuin=(e=>e?N(e.innerText):null)(document.getElementById('pfQuin'));
- if(mp.length){cerrar();shMonth();out.hojas.month=hoja();}
+ if(mp.length){cerrar();shMonth();out.hojas.month=hoja();const h=document.getElementById('mpHero'),pk=N(I18N[S.lang].pa_paid),pl=h?[...h.querySelectorAll('p')].map(p=>N(p.innerText)).find(x=>x.startsWith(pk)):null;
+   out.hojaSplit=h&&pl?[Number(pl.slice(pk.length).replace(/[^0-9]/g,'')),Number(N(h.querySelector('.big').innerText).replace(/[^0-9]/g,''))]:null;}
  cerrar();try{shPerDay();out.hojas.perday=hoja();}catch(e){out.hojas.perday='error:'+e.message;}
  if(typeof proQuin==='function'&&proQuin()){cerrar();try{shQuin();out.hojas.quin=hoja();}catch(e){out.hojas.quin='error:'+e.message;}}
  const np=I18N[S.lang]&&I18N[S.lang].wi_no_plan;
@@ -261,6 +268,12 @@ async def main():
                 L.append({'ls0': ls0, **(await pg.evaluate(LEER, [wiAmt, xAmt]))})
             a, b = L
             dif = {}
+            # spec 6bg (propuesta K038): con «Tus deudas» partida en dos, sus dos números son los de la hoja («Pagaste», «Por pagar»), en la nueva;
+            # la v7.103 puede no cuadrar (K038). Se parte en los mismos estados en las dos, salvo cuando la hoja dice ₡0 pagado (6bg.3).
+            if a.get('split') is not None and a['split'] != a.get('hojaSplit'):
+                dif['tu_mes_distinto_de_la_hoja'] = {'nueva': a['split'], 'hoja': a.get('hojaSplit')}
+            if (a.get('split') is None) != (b.get('split') is None) and not (b.get('split') and (b.get('hojaSplit') or [1])[0] == 0):
+                dif['tu_mes_partida_distinta'] = {'nueva': a.get('split'), 'v7103': b.get('split')}
             for c in ('ls0', 'M', 'sim', 'simO', 'mp', 'free', 'left', 'quin', 'G', 'pfQuin'):
                 x = primera_dif(a[c], b[c])
                 if x: dif[c] = x
