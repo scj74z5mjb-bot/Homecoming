@@ -83,21 +83,27 @@ def cobro_mes1(debts,budget):
     for i,d in enumerate(ds):
         p=cents(min(d['balance'],max(0,d['min']-d['ins']),pot)); d['balance']=cents(d['balance']-p); pot=cents(pot-p); c[i]=cents(c[i]+p)
     return c
-def split(alloc,c=None):
+def split(alloc,c=None,clears=None):
     """Colones enteros; la suma es la de antes (round de la suma exacta). Hasta la v7.108: cada parte hacia abajo y los colones que
-    faltan, de a uno, a las de más fracción. spec 6bh.3 (K064, v7.109): además, ninguna parte queda bajo c hacia arriba al colón (c: lo
-    que cobra el banco, cobro_mes1); cada colón que eso pide sale de la que recibe lo de más (alloc − c), la de más lo de más primero,
-    sin bajarla de su propio c hacia arriba. Escrito desde el texto de 6bh.3, no desde el código. Sin c, la regla de antes."""
+    faltan, de a uno, a las de más fracción. spec 6bh.3 (K064, v7.109, con las correcciones de 8d6e0ab8): ninguna parte queda bajo
+    c hacia arriba al colón (c: lo que cobra el banco, cobro_mes1), y la de una deuda que el plan deja en cero este mes (clears) no
+    baja de lo que falta para terminarla (su parte exacta) hacia arriba. Cada colón que eso pide sale de otra que recibe lo de más
+    (alloc − c) y no termina este mes, la de más lo de más primero, sin bajarla de su piso. Si nadie puede darlo, el total sube
+    (como mucho ₡1 por deuda). Escrito desde el texto de 6bh.3, no desde el código. Sin c, la regla de antes."""
     r=[math.floor(x+1e-9) for x in alloc]; left=round(sum(alloc))-sum(r)
     for i in sorted([i for i in range(len(alloc)) if alloc[i]>0],key=lambda i:-(alloc[i]-r[i])):
         if left>0: r[i]+=1; left-=1
     if c is None: return r
-    lo=[math.ceil(x-1e-9) for x in c]; falta=0
+    clears=clears or [False]*len(alloc)
+    lo=[max(math.ceil(c[i]-1e-9),math.ceil(alloc[i]-1e-9) if clears[i] else 0) if alloc[i]>0 else 0 for i in range(len(alloc))]; falta=0
     for i in range(len(r)):
         if alloc[i]>0 and r[i]<lo[i]: falta+=lo[i]-r[i]; r[i]=lo[i]
-    for i in sorted([i for i in range(len(alloc)) if alloc[i]-c[i]>.005],key=lambda i:-(alloc[i]-c[i])):
+    for i in sorted([i for i in range(len(alloc)) if alloc[i]-c[i]>.005 and not clears[i]],key=lambda i:-(alloc[i]-c[i])):
         while falta>0 and r[i]>lo[i]: r[i]-=1; falta-=1
     return r
+def termina(ds,payoff):
+    """Las que el plan deja en cero en el mes 1 (para el piso de split)."""
+    return [d['balance']>.005 and payoff.get(d['id'])==1 for d in ds]
 random.seed(7); cases=[]
 for k in range(120):
     n=random.randint(1,5); debts=[]
@@ -226,7 +232,7 @@ for k in range(80):
     budget=sum(d['min'] for d in ds)+random.choice([0,15000,60000,120000]); method=random.choice(['snowball','avalanche'])
     if budget<sum(due_min(d) for d in ds): continue
     # saldos de inicio: los de la lista; después de los pagos, los de hoy bajan en el capital pagado
-    ref=sim(ds,budget,method); cuota=split(ref[5],cobro_mes1(ds,budget)) if ref[5] else [due_min(d) for d in ds]
+    ref=sim(ds,budget,method); cuota=split(ref[5],cobro_mes1(ds,budget),termina(ds,ref[3])) if ref[5] else [due_min(d) for d in ds]
     pays=[]; today_ds=[]
     for i,d in enumerate(ds):
         paid=0
@@ -326,11 +332,11 @@ async def main():
         for m,(ok,months,interest,payoff,short,alloc,target,amount) in zip(['snowball','avalanche'],r):
             pok,pm,pi,pp,ps,pa,pt=sim(debts,budget,m,one); n2+=1
             wrong = ok!=pok or short!=ps or (ok and (months!=pm or payoff!=pp or abs(interest-pi)>.5))
-            if not ps and one==0: wrong = wrong or target!=pt or any(abs(a-b)>.01 for a,b in zip(alloc,pa)) or amount!=split(pa,cobro_mes1(debts,budget))
+            if not ps and one==0: wrong = wrong or target!=pt or any(abs(a-b)>.01 for a,b in zip(alloc,pa)) or amount!=split(pa,cobro_mes1(debts,budget),termina(debts,pp))
             if kind=='bajo_minimos' and not ps: wrong=True          # el spec dice que no se simula
             if kind=='bajo_su_minimo' and ps: wrong=True            # lo que se cobra está cubierto: sí se simula
             if ps and amount!=[round(due_min(d)) for d in debts]: wrong=True   # sin plan, Hoy lista lo que se cobra
-            if one==0 and not ps and sum(amount)!=round(sum(pa)): split_bad+=1
+            if one==0 and not ps and sum(amount)!=sum(split(pa,cobro_mes1(debts,budget),termina(debts,pp))): split_bad+=1   # 6bh.3: si nadie puede dar el colón, el total sube
             if wrong: bad2[kind]=bad2.get(kind,0)+1
     # cuotas: el motor coincide con la reimplementación y, además, el extra del mes 1 nunca cae en una compra a cuotas si hay una deuda con interés con saldo
     bad3=0; n3=0; extra_to_cuota=0; only_cuotas_smallest=0
@@ -382,9 +388,9 @@ async def main():
     # P6: para cada deuda, lo que pide la app = max(0, su parte del plan (saldos de inicio de mes) − lo pagado); con la parte cubierta sale pagada
     p6_n=0; p6_bad=0; p6_partial=0
     for (today_ds,pays,budget,method,start_ds),rows in zip(p6_cases,res7):
-        inicio=[dict(d) for d in start_ds]; ref=sim(inicio,budget,method); plan=split(ref[5],cobro_mes1(inicio,budget)) if ref[5] else [due_min(d) for d in inicio]; por={r[0]:r for r in rows}
+        inicio=[dict(d) for d in start_ds]; ref=sim(inicio,budget,method); cob=cobro_mes1(inicio,budget); plan=split(ref[5],cob,termina(inicio,ref[3])) if ref[5] else [due_min(d) for d in inicio]; por={r[0]:r for r in rows}
         for i,d in enumerate(start_ds):
-            T=sum(p['total'] for p in pays if p['debt']==d['id'] and not p.get('extra') and p['date']=='@mes'); falta=max(0,plan[i]-T); r=por.get(d['id']); p6_n+=1
+            T=sum(p['total'] for p in pays if p['debt']==d['id'] and not p.get('extra') and p['date']=='@mes'); u=math.ceil(cob[i]-1e-9)-cob[i]; falta=max(0,plan[i]-math.floor(T+u+.5),math.ceil(cob[i]-T-1e-9)); r=por.get(d['id'])   # 6bh.3: Faltan = máx(0, parte − (pagado + u) redondeado, c − pagado hacia arriba); p6_n+=1
             if T>0 and falta>0: p6_partial+=1
             if falta>0: good=r is not None and not r[2] and abs(r[1]-falta)<=1 and abs(r[3]-T)<=1
             elif T>0: good=r is not None and r[2]
@@ -403,19 +409,19 @@ async def main():
     u2b_bad=0
     for (bal,apr,unk,pT,pP,monto),(campo,okk,mal) in zip(u2b_cases,res8b):
         if campo!=est_interest(bal+pT+pP,apr,'₡') or not okk or (unk and mal): u2b_bad+=1
-    u2_rows_bad=0; u2_rows_n=0
+    u2_rows_bad=0; u2_rows_n=0; u2_rows_ex=[]
     for (cur,ds,b),(c2,antes,done,after) in zip(u2_rows,res9):
         fin=dict(after); apr={d['id']:d['apr'] for d in ds}
         for did,m in done:
-            u2_rows_n+=1; esp=antes[did]+est_interest(antes[did],apr[did],cur)-m
-            if abs(fin[did]-esp)>(1.01 if cur=='₡' else 0.011): u2_rows_bad+=1
+            u2_rows_n+=1; esp=max(0,antes[did]+est_interest(antes[did],apr[did],cur)-m)   # 6bh.3: la fila de una deuda que termina pide su saldo hacia arriba; lo de más no deja saldo negativo
+            if abs(fin[did]-esp)>(1.01 if cur=='₡' else 0.011): u2_rows_bad+=1; u2_rows_ex.append([cur,did,antes[did],apr[did],m,fin[did],round(esp,2),b]) if len(u2_rows_ex)<3 else None
     # D1: lo que pide cada deuda este mes contra el modelo de arriba
     d1_n=0; d1_bad=0; d1_modes={'covered':0,'share':0,'ask':0,'ask_to':0}; d1_ex=[]
     for (cur,ds,budget,method,P,to),rows in zip(d1_cases,res10):
         d1_n+=1; B=round(budget); cu=[d for d in ds if d['type']=='cuotas']; A=[d for d in ds if d['type']!='cuotas']
         NC=B-sum(due_min(d) for d in cu); sumA=sum(due_min(d) for d in A); R=NC-P; got={r[0]:r for r in rows}; want={}
         if to:
-            d1_modes['ask_to']+=1; ref=sim(ds,B,method); plan=split(ref[5],cobro_mes1(ds,B)) if ref[5] else [due_min(d) for d in ds]
+            d1_modes['ask_to']+=1; ref=sim(ds,B,method); plan=split(ref[5],cobro_mes1(ds,B),termina(ds,ref[3])) if ref[5] else [due_min(d) for d in ds]
             for i,d in enumerate(ds): want[d['id']]=max(0,plan[i]-(P if d['id']==to else 0))
         elif R<=0:
             d1_modes['covered']+=1
@@ -423,7 +429,7 @@ async def main():
             for d in A: want[d['id']]=0
         elif R>=sumA:
             d1_modes['share']+=1; bud=B-P; ref=sim(ds,bud,method)
-            plan=split(ref[5],cobro_mes1(ds,bud)) if ref[5] else [due_min(d) for d in ds]
+            plan=split(ref[5],cobro_mes1(ds,bud),termina(ds,ref[3])) if ref[5] else [due_min(d) for d in ds]
             for i,d in enumerate(ds): want[d['id']]=plan[i]
         else:
             d1_modes['ask']+=1
@@ -431,7 +437,7 @@ async def main():
         for d in ds:
             g=got.get(d['id']); a=0 if g is None or g[2] else g[1]   # una fila pagada (la parte cubierta, o pagada de más) no pide nada
             if abs(a-want[d['id']])>1: d1_bad+=1; d1_ex.append([cur,d['id'],a,want[d['id']],R,sumA,P,to]) if len(d1_ex)<3 else None
-    out={'d1_scenarios':d1_n,'d1_mismatches':d1_bad,'d1_modes':d1_modes,'d1_examples':d1_ex,'u2_fields':u2_n,'u2_field_mismatches':u2_bad,'u2_trap_mismatches':u2b_bad,'u2_rows':u2_rows_n,'u2_row_mismatches':u2_rows_bad,'p6_debts':p6_n,'p6_partial':p6_partial,'p6_mismatches':p6_bad,'p6_zero_mismatches':p6z_bad,'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes,'hits_mismatches':hits_bad,'hits_months':hits_months,
+    out={'d1_scenarios':d1_n,'d1_mismatches':d1_bad,'d1_modes':d1_modes,'d1_examples':d1_ex,'u2_fields':u2_n,'u2_field_mismatches':u2_bad,'u2_trap_mismatches':u2b_bad,'u2_rows':u2_rows_n,'u2_row_mismatches':u2_rows_bad,'u2_row_examples':u2_rows_ex,'p6_debts':p6_n,'p6_partial':p6_partial,'p6_mismatches':p6_bad,'p6_zero_mismatches':p6z_bad,'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes,'hits_mismatches':hits_bad,'hits_months':hits_months,
          'faltan_scenarios':faltan_n,'faltan_mismatches':faltan_bad,'faltan_first_in_rank':faltan_first,'faltan_extra_while_own_debts':faltan_extra,
          'fecha_quieta_scenarios':fq_n,'fecha_quieta_mismatches':fq_bad,'fecha_quieta_pagos':fq_kinds,'fecha_quieta_examples':fq_ex}
     print(json.dumps(out,ensure_ascii=False))

@@ -20,21 +20,25 @@ Dudas del spec y cómo las leí (la lectura más literal):
   R1 · «el pago del mes al colón» (6bh.3): el total de las partes es redondear (₡0.50 hacia arriba) la suma exacta de las partes.
        El pago del mes que se reparte es el pago al mes redondeado al colón, menos lo pagado a deudas quitadas (redondeado).
   R2 · La parte de hoy (antes de 6bh) es la de 6bg/A1: cada parte hacia abajo y los colones que faltan para el total, de a uno, a
-       las de fracción más grande (en empate, la primera de la lista). Encima va 6bh.3: cada parte que queda bajo c hacia arriba
-       sube a eso, y cada colón sale de la que recibe lo de más, «la de más lo de más primero», sin bajarla de su propio c hacia
-       arriba. (Otra lectura: poner primero c hacia arriba y repartir después. Casi siempre dan lo mismo; solo difieren con dos o
-       más deudas que reciben lo de más en el mes.)
+       las de fracción más grande (en empate, la primera de la lista). Encima va 6bh.3 (con la corrección de 8d6e0ab8): el piso de
+       cada parte es c hacia arriba, y el de una deuda que el plan deja en cero este mes (su parte exacta llega a lo que debe:
+       base + interés + póliza) es además su parte exacta hacia arriba. Cada parte bajo su piso sube a él, y cada colón sale de otra
+       que recibe lo de más y no termina este mes, «la de más lo de más primero», sin bajarla de su piso. (Otra lectura: poner
+       primero los pisos y repartir después. Casi siempre dan lo mismo; solo difieren con dos o más deudas que reciben lo de más.)
   R3 · El orden de lo de más en el mes 1 (8e.9, H8): se decide con la base F1 más el capital de la plata extra del mes, después de
        sumar el interés y pagar el mínimo; el monto que recibe cada una sale de la base F1. Bola de nieve: el saldo menor; avalancha:
        la tasa mayor y, con la misma tasa, el saldo menor; en empate, la primera de la lista. La deuda de la bienvenida va al final.
-  R4 · «Faltan» de una fila pendiente: máx(la parte − lo pagado redondeado, c − lo pagado hacia arriba al colón). Es «la regla de
-       siempre» y el piso de 6bh.3, al pie de la letra.
-  R5 · Cuándo una fila sale ✓: la regla de estados de antes (le falta ₡0.50 o menos de su parte: lo pagado redondeado llega a la
-       parte) y, por 6bh.4 punto 1, además lo pagado llega a c al céntimo. Las filas con «Sí, era todo» y las deudas que quedaron
+  R4 · «Faltan» (6bh.3 con la precisión de 8d6e0ab8): máx(0, parte − (lo pagado + u, redondeado al colón), c − lo pagado hacia
+       arriba al colón), con u = c hacia arriba − c. Al pie de la letra, también sin nada pagado: una fila que recibe lo de más, con
+       u de ₡0.50 o más, pide su parte menos ₡1 (ver R12).
+  R5 · Cuándo una fila sale ✓: cuando «Faltan» de R4 da 0 (lo pagado + u, redondeado, llega a la parte, y lo pagado llega a c
+       al céntimo). Pagar lo exacto del banco (₡67,089.25 en una fila de ₡67,090) la cierra; ₡67,089 no. Las filas con «Sí, era todo» y las deudas que quedaron
        en ₡0 con pagos del mes (DEUDA_EN_CERO = ₡1) salen ✓ con lo que se pagó: el punto 1 no se les aplica (la persona dijo
        que era todo, o ya no se debe nada).
-  R6 · Cuánto cuenta cada fila en T: pendiente, lo pagado redondeado más «Faltan» (6bh.3); pagada, máx(su parte, lo pagado)
-       (6ak.1); con «Sí, era todo» o terminada con menos, lo pagado (6t.5, 6t.7); deuda quitada, lo pagado.
+  R6 · Cuánto cuenta cada fila en T: pendiente, lo pagado redondeado más «Faltan» (6bh.3); pagada, lo pagado redondeado. Con la
+       regla de antes eso era máx(su parte, lo pagado) (6ak.1), porque una fila pagada siempre tenía lo pagado redondeado ≥ su parte;
+       con R5 una fila se cierra con ₡1 menos que su parte (el banco cobraba ₡67,089.25), y «"Pagaste" y "Por pagar" siguen sumando
+       T» (6bh.3) pide contar lo pagado. Con «Sí, era todo» o terminada con menos, lo pagado (6t.5, 6t.7); deuda quitada, lo pagado.
   R7 · Tu mes (6bg.4, 6t.1, 6bh.1): todas las filas ✓ → una fila «Pagadas este mes ✓» con T; si lo pagado del mes (pagos
        normales del mes, también con fecha futura de este mes, también de deudas quitadas; redondeado una vez) está entre ₡1 y
        T − 1 y la hoja dice «Pagaste» entre ₡1 y T − 1 → dos filas («Pagado ✓» = «Pagaste», «Por pagar» = T − eso); si no, una
@@ -42,9 +46,13 @@ Dudas del spec y cómo las leí (la lectura más literal):
   R8 · «lo que el motor reparte» (6bh.4 punto 4) es la parte exacta al céntimo (c + lo de más). La diferencia con lo que la app
        pide es de menos de ₡1 en cada deuda que no recibe lo de más; la que recibe lo de más carga los colones de las demás, así
        que se le pide menos de ₡1 por cada deuda del mes (lectura: «menos de ₡1 por deuda» en total del mes).
-  R10 · «el colón que hace falta sale de la deuda que recibe lo de más … siempre alcanza» (6bh.3): no alcanza cuando ninguna deuda
-       recibe lo de más este mes (solo compras a cuotas, o las que reciben ya quedan en cero con su parte). Ahí la referencia deja
-       cada parte en c hacia arriba y el total sube (`sin_colon` dice cuántos colones). T sube lo mismo.
+  R10 · Si nadie puede dar el colón (6bh.3, corrección de 8d6e0ab8: solo compras a cuotas con céntimos, o todas terminan este
+       mes), cada parte queda en su piso y el total sube (`sin_colon` dice cuántos colones; como mucho ₡1 por deuda). T sube lo mismo.
+  R12 · Consecuencia del texto de R4 que el spec no dice: sin nada pagado, la fila que recibe lo de más con u ≥ ₡0.50 pide su parte
+       menos ₡1 (en T cuenta así), y pagar eso abre «¿Pagaste todo?» (6t.4: queda ₡1 o más bajo su parte). Se sigue el texto.
+  R13 · Otra consecuencia del texto de R4: en una deuda que termina este mes, descontar u puede dejar saldo. Mínimo de ₡500.01
+       (u = ₡0.99), saldo de ₡1,001 sin interés, termina con lo de más: sin pagos, «Faltan» = ₡1,000 y queda ₡1; con ₡200.60 a
+       medias, «Faltan» = ₡799 y queda ₡1.40. La referencia sigue el texto; nadie_queda_debiendo (v7109test) lo hace fallar.
   R11 · Lo pagado este mes a una deuda (para «Faltan» y para el punto 1) es la suma del total de sus pagos normales del mes, con
        los de fecha futura de este mes (6bh.2); los de «Me cayó plata extra» no cuentan.
   R9 · Fuera de este modelo (la referencia lo dice con `modelo` = False y la prueba no compara números contra ella): pagos de la
@@ -150,11 +158,14 @@ def reparto(S, hoy):
         if left > 0:
             x['r'] += 1; left -= 1
     falta = 0
+    for x in rows:
+        x['limpia'] = x['B'] > 0.005 and x['a'] >= x['debe'] - 0.005
+        x['piso'] = max(up(x['c']), up(x['a']) if x['limpia'] else 0) if x['a'] > 0.005 else 0
     for x in act:
-        if x['r'] < up(x['c']):
-            falta += up(x['c']) - x['r']; x['r'] = up(x['c'])
-    for x in sorted([y for y in act if y['x'] > 0.005], key=lambda y: -y['x']):
-        while falta > 0 and x['r'] > up(x['c']):
+        if x['r'] < x['piso']:
+            falta += x['piso'] - x['r']; x['r'] = x['piso']
+    for x in sorted([y for y in act if y['x'] > 0.005 and not y['limpia']], key=lambda y: -y['x']):
+        while falta > 0 and x['r'] > x['piso']:
             x['r'] -= 1; falta -= 1
     out['sin_colon'] = falta   # colones que no se pudieron sacar de nadie (no debería pasar)
     out['total_partes'] = total
@@ -164,19 +175,19 @@ def reparto(S, hoy):
         paidR = r0(x['p'])
         tiene = len(x['reg']) > 0
         f = {'id': x['id'], 'name': x['name'], 'c': x['c'], 'a': x['a'], 'r': x['r'], 'p': x['p'], 'paidR': paidR, 'x': x['x'], 'B': x['B'],
-             'debe': x['debe'], 'limpia': x['B'] > 0.005 and x['a'] >= x['debe'] - 0.005}
+             'debe': x['debe'], 'limpia': x['limpia']}
         if not (x['r'] > 0 or tiene):
             continue
         if tiene and x['bal'] < DEUDA_EN_CERO:
             f.update(estado='fin', ok=True, muestra=paidR, cuenta=paidR if x['r'] - paidR >= 1 else max(x['r'], paidR))
         elif tiene and x['all']:
             f.update(estado='todo', ok=True, muestra=paidR, cuenta=paidR if x['r'] > paidR else max(x['r'], paidR))
-        elif tiene and x['p'] >= x['r'] - 0.5 - 1e-9 and x['p'] >= x['c'] - 0.005:
-            f.update(estado='pagada', ok=True, muestra=paidR, cuenta=max(x['r'], paidR))
         else:
-            fal = max(x['r'] - paidR, up(x['c'] - x['p']))
+            u = up(x['c']) - x['c']
+            fal = max(0, x['r'] - r0(x['p'] + u), up(x['c'] - x['p']))
+            f['u'] = round(u, 2)
             if fal <= 0:
-                f.update(estado='pagada', ok=True, muestra=paidR, cuenta=max(x['r'], paidR))
+                f.update(estado='pagada', ok=True, muestra=paidR, cuenta=paidR)
             else:
                 f.update(estado='pendiente', ok=False, muestra=fal, cuenta=paidR + fal)
         filas.append(f)
