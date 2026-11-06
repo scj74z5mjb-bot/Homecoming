@@ -3208,7 +3208,7 @@ function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=localIS
   const upd=()=>{const tot=numK('pTotal'),i=$('pInt')?numK('pInt'):0,ins=$('pIns')?numK('pIns'):0,pr=cents(tot-i-ins) /* v7.109 · intereses y póliza que suman justo el pago dan 0, no −0.00000001 */,k=Math.min(pr,d.balance),bad=pr<0,dt=okDate($('pDate').value);
     const over=ty==='cuotas'&&pr>cuoTop(d); /* v7.70 · spec 6q.9 a (P6 A) · una compra a cuotas con un pago mayor que el saldo no se anota: «—» en las dos cajitas y sin la frase de abajo; queda el aviso rojo */
     $('pWarn').innerHTML=bad?t('pay_bad'):over?overMsg(d,pr):'';
-    setN('ypB',bad||over?'—':money(k));setN('ypH',bad||over?'—':hrs(hoursAdd(k))+' h'); /* 6n.10 e · con intereses y pólizas más que el pago, «—» en las dos */
+    const kV=pr-k>.005&&(ty==='cuotas'||pr-k<1-1e-9)?pr:k; /* v7.109 · Revisión B4 · con el redondeo, como el historial */setN('ypB',bad||over?'—':money(kV));setN('ypH',bad||over?'—':hrs(hoursAdd(kV))+' h'); /* 6n.10 e · con intereses y pólizas más que el pago, «—» en las dos */
     const r=ty==='cuotas'?null:payInt(d,tot,ins,dt.slice(0,7));$('pOver').innerHTML=r&&r.key==='pay_int_over'?payIntText(d,r):over?'':t(ty==='cuotas'?'pay_hint_cuo':'pay_hint'); /* 65-P1 A · una de las dos, nunca las dos */
     $('ypSum').innerHTML=t(ty==='cuotas'?'yp_sum_cuo':ins>0?'yp_sum_ins':'yp_sum',{interes:money(i+ins),date:fmtLong(dt)});};
   /* v7.59 · U2 reglas 4 y 5 · si la persona no escribió en «Intereses incluidos», la app lo recalcula al cambiar el monto, la póliza o la fecha (con okDate: vacía o futura es hoy); al hacerlo actualiza también defaultValue, para que edited() no crea que lo escribió ella */
