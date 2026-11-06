@@ -5217,6 +5217,8 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
   - con los grupos ya guardados: el recorrido del PRO (6az.4) sale enseguida, aunque ya se haya visto. Cada vez que se prende;
   - sin grupos: se abre «Cuánto va a cada grupo», como hoy (6u.4 5). Al guardar la primera vez, el recorrido del PRO sale enseguida al volver a Tu plata, sin esperar el de Tu plata (ese sale después, la próxima vez que se llegue a Tu plata sin haberlo visto).
 - Si el recorrido de Hoy no se ha terminado (la persona todavía no lo vio), no sale: queda pendiente (`S.proTour`), también al prenderlo con grupos ya guardados (hallazgo de la prueba de la v7.105: ahí no quedaba pendiente).
+- Con grupos guardados que ya no suman lo básico (lo básico cambió con el PRO apagado, o llegó cambiado de otro teléfono), «Activar» abre «Cuánto va a cada grupo» como sin grupos, y al guardar el recorrido sale igual (revisor 2 de la v7.105, H2: antes solo salía si era la primera vez).
+- El nombre del grupo no se mueve al tocarlo: la fila tiene la misma altura con foco y sin foco (revisor 2, H1: el lápiz subía 6–8 px sobre la fila y al esconderse con el foco todo saltaba). El área que se toca del lápiz cubre todo el alto del nombre.
 - Sin texto nuevo: los mismos pasos de 6az.4.
 - **Prueba (la escribe otro):** con el recorrido de Hoy visto: (a) con grupos guardados y el PRO apagado, prenderlo muestra el paso 1 del PRO en Tu plata en 1,5 s o menos; también si ya se había visto; (b) sin grupos, prenderlo abre «Cuánto va a cada grupo»; guardar muestra el paso 1 del PRO en 1,5 s o menos, aunque no se haya visto el de Tu plata; (c) con el de Hoy sin ver, no sale; (d) apagar el PRO no muestra nada. A 390, de día y de noche. Falla con la v7.104.
 
