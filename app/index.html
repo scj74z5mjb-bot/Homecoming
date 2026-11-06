@@ -2736,7 +2736,7 @@ function payRow(p,PH){const d=S.debts.find(x=>x.id===p.debt);return `<button cla
 function paysCardHTML(){const L=paysSorted(),n=L.length,PH=payHours();
   return `<section class="card" id="paysCard"><h2>${t('history')}</h2>${n?`${L.slice(0,3).map(p=>payRow(p,PH)).join('')}${n>3?door('pays',t('pays_all',{n})):''}${door('undo-pay',t('undo_pay'))}` /* v7.64 · spec P20 (L32 14b) · «Deshacer el último pago» al final, como fila, con la misma confirmación */:`<p class="body">${t('history_empty')}</p>`}</section>`;}
 /* v7.106 · spec 6bf.3 · la fila «Intereses en 2026 › ₡…» debajo de «Historial de pagos», como «Tus logros»; sale si hay deudas o pagos */
-function intRowHTML(){if(!S.debts.length&&!S.payments.length)return '';const Y=yearInt();return `<div class="doors" id="intRow">${door('intereses',t('int_row',{year:Y.y}),'','',money(Y.T))}</div>`;}
+function intRowHTML(){if(window.HC_INTERESES!==true)return ''; /* v7.107 · spec 6bf.3: escondida hasta el sí de Wilmer a la muestra */ if(!S.debts.length&&!S.payments.length)return '';const Y=yearInt();return `<div class="doors" id="intRow">${door('intereses',t('int_row',{year:Y.y}),'','',money(Y.T))}</div>`;}
 /* la hoja: lo pagado en intereses este año (6bf.1) y lo que te ahorrás con tu plan frente a solo el mínimo (6bf.2), como «Historial de pagos» (titular y filas, sin cajitas) */
 function shInt(){const Y=yearInt(),V=minVsPlan();
   const top=Y.n?`${mxHero(t('int_lab'),money(Y.T),'','','intHero','',true)}${Y.rows.length?`<div class="mx-runs" id="intRows">${Y.rows.map(r=>mxRun(esc(r.name),money(r.v))).join('')}</div>`:''}`:mxHero(t('int_none'),money(Y.T),'','','intHero','',true); /* A2: con pagos este año sin intereses, ₡0 con su rótulo, sin filas */
