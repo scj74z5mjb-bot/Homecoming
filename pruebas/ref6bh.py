@@ -28,13 +28,12 @@ Dudas del spec y cómo las leí (la lectura más literal):
   R3 · El orden de lo de más en el mes 1 (8e.9, H8): se decide con la base F1 más el capital de la plata extra del mes, después de
        sumar el interés y pagar el mínimo; el monto que recibe cada una sale de la base F1. Bola de nieve: el saldo menor; avalancha:
        la tasa mayor y, con la misma tasa, el saldo menor; en empate, la primera de la lista. La deuda de la bienvenida va al final.
-  R4 · «Faltan» (6bh.3 con las precisiones de 8d6e0ab8 y daf0c08b): máx(0, parte − (lo pagado + u, al colón), c − lo pagado hacia
-       arriba, y si la deuda termina este mes lo que falta para terminarla hacia arriba: lo que debe − lo pagado). u = c hacia
-       arriba − c, y solo se descuenta cuando lo pagado ya llega a c y la deuda no termina este mes; si no, u = 0.
-  R5 · Cuándo una fila sale ✓: cuando «Faltan» de R4 da 0 (lo pagado + u, redondeado, llega a la parte, y lo pagado llega a c
-       al céntimo). Pagar lo exacto del banco (₡67,089.25 en una fila de ₡67,090) la cierra; ₡67,089 no. Las filas con «Sí, era todo» y las deudas que quedaron
-       en ₡0 con pagos del mes (DEUDA_EN_CERO = ₡1) salen ✓ con lo que se pagó: el punto 1 no se les aplica (la persona dijo
-       que era todo, o ya no se debe nada).
+  R4 · «Faltan» (6bh.3, texto final de 588077e1): máx(0, parte − lo pagado al colón, c − lo pagado hacia arriba, y si la deuda
+       termina este mes lo que falta para terminarla hacia arriba: lo que debe − lo pagado). Ya no se descuenta u: pagar lo exacto
+       del banco (₡67,089.25 en una fila de ₡67,090) deja «Faltan ₡1».
+  R5 · Cuándo una fila sale ✓: cuando «Faltan» de R4 da 0. Las filas con «Sí, era todo» y las deudas que quedaron en ₡0 con pagos
+       del mes (DEUDA_EN_CERO = ₡1) salen ✓ con lo que se pagó: el punto 1 no se les aplica (la persona dijo que era todo, o ya no
+       se debe nada).
   R6 · Cuánto cuenta cada fila en T: pendiente, lo pagado redondeado más «Faltan» (6bh.3); pagada, lo pagado redondeado. Con la
        regla de antes eso era máx(su parte, lo pagado) (6ak.1), porque una fila pagada siempre tenía lo pagado redondeado ≥ su parte;
        con R5 una fila se cierra con ₡1 menos que su parte (el banco cobraba ₡67,089.25), y «"Pagaste" y "Por pagar" siguen sumando
@@ -48,10 +47,13 @@ Dudas del spec y cómo las leí (la lectura más literal):
        que se le pide menos de ₡1 por cada deuda del mes (lectura: «menos de ₡1 por deuda» en total del mes).
   R10 · Si nadie puede dar el colón (6bh.3, corrección de 8d6e0ab8: solo compras a cuotas con céntimos, o todas terminan este
        mes), cada parte queda en su piso y el total sube (`sin_colon` dice cuántos colones; como mucho ₡1 por deuda). T sube lo mismo.
-  R12 · (8d6e0ab8, ya no rige con daf0c08b) sin nada pagado, la fila que recibía lo de más con u ≥ ₡0.50 pedía su parte − ₡1.
-  R13 · (8d6e0ab8, ya no rige con daf0c08b) en una deuda que terminaba este mes, descontar u dejaba ₡1 o ₡1.40 de saldo.
-  R14 · 6bh.3 b (7abce4bf): la última cuota con céntimos se paga con su saldo hacia arriba; lo que pasa del saldo va en `red` y no
-       baja la deuda (principal() lo resta). Lo pagado (R11) sigue siendo el total.
+  R12 y R13 · (de 8d6e0ab8 y daf0c08b, ya no rigen: eran efectos de descontar u.)
+  R14 · 6bh.3 b (7abce4bf y 588077e1): lo que pasa del saldo con menos de ₡1 (la última cuota con céntimos, y también tarjetas y
+       préstamos) va en `red` y no baja la deuda (principal() lo resta). Lo pagado (R11) sigue siendo el total. En lo que se ve
+       (historial, camino, horas, P111, CSV) va como capital.
+  R15 · Modo corto (6bh.3, 588077e1): con el pago del mes, menos lo que va a deudas quitadas o a la bienvenida sin deuda, bajo los
+       mínimos, cada fila pide su mínimo hacia arriba y «Faltan» usa c y lo que falta para terminar. La referencia no reparte ese
+       modo (modelo = False); `cobro()` da c y lo que debe de cada deuda, que no dependen del reparto.
   R11 · Lo pagado este mes a una deuda (para «Faltan» y para el punto 1) es la suma del total de sus pagos normales del mes, con
        los de fecha futura de este mes (6bh.2); los de «Me cayó plata extra» no cuentan.
   R9 · Fuera de este modelo (la referencia lo dice con `modelo` = False y la prueba no compara números contra ella): pagos de la
@@ -91,6 +93,19 @@ def mes_de(hoy):
 def pagos_normales(S, did, ym):
     """Pagos normales (no «Me cayó plata extra») con fecha en el mes ym, también después de hoy (6bh.2)."""
     return [p for p in S.get('payments', []) if p.get('debt') == did and not p.get('extra') and str(p.get('date', '')).startswith(ym)]
+
+
+def cobro(S, d, ym):
+    """c (lo que cobra el banco este mes, al céntimo) y lo que debe este mes (base + interés + póliza), sin el reparto (C4, 8e.5, F1)."""
+    reg = pagos_normales(S, d['id'], ym)
+    B = cents(d['balance'] + sum(principal(p) for p in reg))
+    apr = 0 if d.get('type') == 'cuotas' else (d.get('apr') or 0)
+    logged = cents(sum(p.get('interest') or 0 for p in reg))
+    I = cents(max(cents(B * apr / 1200), logged)) if B > 0.005 else 0.0
+    ins = (d.get('ins') or 0) if B > 0.005 else 0.0
+    mn = max(0.0, (d.get('min') or 0) - (d.get('ins') or 0))
+    c = cents(ins + min(cents(B + I), mn)) if B > 0.005 else 0.0
+    return {'B': B, 'I': I, 'c': c, 'debe': cents(B + I + ins)}
 
 
 def reparto(S, hoy):
@@ -184,10 +199,8 @@ def reparto(S, hoy):
         elif tiene and x['all']:
             f.update(estado='todo', ok=True, muestra=paidR, cuenta=paidR if x['r'] > paidR else max(x['r'], paidR))
         else:
-            # R4 (daf0c08b, precisión 2): u solo con c pagado y sin terminar; la que termina pide por lo menos lo que falta para terminar
-            u = up(x['c']) - x['c'] if x['p'] >= x['c'] - 0.005 and not x['limpia'] else 0.0
-            fal = max(0, x['r'] - r0(x['p'] + u), up(x['c'] - x['p']), up(x['debe'] - x['p']) if x['limpia'] else 0)
-            f['u'] = round(u, 2)
+            # R4 (texto final, 588077e1): sin descontar u; la que termina pide por lo menos lo que falta para terminar
+            fal = max(0, x['r'] - paidR, up(x['c'] - x['p']), up(x['debe'] - x['p']) if x['limpia'] else 0)
             if fal <= 0:
                 f.update(estado='pagada', ok=True, muestra=paidR, cuenta=paidR)
             else:
@@ -257,6 +270,8 @@ def interes_sugerido(S, d, total, hoy):
     reg = pagos_normales(S, d['id'], ym)
     B = cents(d['balance'] + sum(principal(p) for p in reg))
     apr = 0 if d.get('type') == 'cuotas' else (d.get('apr') or 0)
-    pol = max(0.0, cents((d.get('ins') or 0) - sum(p.get('ins') or 0 for p in reg))) if d.get('type') == 'loan' else 0.0
+    # la póliza que falta (8e.4), menos lo que un pago de la bienvenida de este mes le pasó a la deuda (6bh.2, e3a4633a)
+    att = sum(p.get('total') or 0 for p in S.get('payments', []) if p.get('pre') and p.get('to') == d['id'] and str(p.get('date', '')).startswith(ym))
+    pol = max(0.0, cents((d.get('ins') or 0) - sum(p.get('ins') or 0 for p in reg) - att)) if d.get('type') == 'loan' else 0.0
     i = max(0, r0(B * apr / 1200) - sum(p.get('interest') or 0 for p in reg))
     return max(0.0, min(i, total - pol)), pol

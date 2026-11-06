@@ -47,14 +47,27 @@ Lo que mide (6bh.4, puntos 1 a 6):
   Casos fijos de 8d6e0ab8 (6bh.2 y 6bh.3), todos hacen fallar:
      c8d_termina_colon: d1 termina con lo de más; las cuotas con céntimos piden un colón; la fila de d1 pide ₡50,000, el colón sale
        de d2 (₡29,999), y pagar lo que pide deja d1 en ₡0.
-     c8d_banco_exacto_cierra y c8d_banco_sin_centimos_no: en e124, pagar ₡67,089.25 en la fila de ₡67,090 la cierra; ₡67,089 la deja
-       en «Faltan ₡1». Las dos _b son lo mismo con el préstamo en ₡1,000,000 (el interés del mes cabe en la cuota).
+     c588_banco_exacto_falta_1 y c588_banco_sin_centimos_falta_1 (texto final de 6bh.3, 588077e1): en e124, pagar ₡67,089.25 o
+       ₡67,089 en la fila de ₡67,090 deja «Faltan ₡1». Las dos _b son lo mismo con el préstamo en ₡1,000,000.
      c6bh3b_* (7abce4bf, la última cuota con céntimos): «Ya pagué» acepta ₡5,073 sobre ₡5,072.38, guarda ₡0.62 en `red` (no
        interés) y deja ₡0; el historial dice ₡5,073 sin intereses; P111 («Intereses en {año}», con window.HC_INTERESES) da ₡0;
        «Deshacer» deja ₡5,072.38 exacto.
      c8d_yapague_mes_siguiente: con un pago del mes que viene, la fila pide ₡30,900; pagarlo anota ₡900 de interés y deja ₡0.
-  Aparte (se imprime, no hace fallar salvo con V7109_ESTRICTO=1): cada fila, T, «Pagaste», «Por pagar» y Tu mes contra la referencia
-  (ref_*); el interés que trae «Ya pagué» contra 8e.6 (ref_interes_yapague). En `medidas`, sin hacer fallar, la diferencia más grande
+  Lo que la Revisión xhigh de la v7.109 halló y la prueba no veía (cada uno falla con 04aee1bf):
+     A1 · modo corto: el pago al azar a una deuda quitada que deja el pago del mes bajo los mínimos (`serie.corto`), y
+       nadie_queda_debiendo también fuera del reparto de la referencia (c y lo que debe con REF.cobro), también con pagos de antes
+       este mes; casos fijos a1_corto_quitada (₡12,737.50 a medias: pide ₡12,738) y a1_corto_614 (bienvenida sin deuda y ₡613.50 con
+       fecha futura: pide ₡53,616).
+     M1 · m1_pregunta_sin_faltar: cada vez que sale «¿Pagaste todo?» y se contesta «No», la fila no puede quedar ✓; en la corrida,
+       lo exacto del banco y después lo que trae «Ya pagué» (`serie.banco_y_resto`); caso fijo m1_banco_y_resto.
+     M2 · m2_quincena_mitad1_filas y _mitad2_: con la quincena, lo de deudas de cada mitad («Sale» menos el «Sale» del mismo estado
+       sin deudas) = la suma de sus filas por su día de pago, contadas como T; caso fijo m2_quincena_c_quin.
+     M3 · m3_camino_red: con `red`, «Cuánto del camino llevás» = «Bajó la deuda» del historial (₡5,073).
+     B1 · b1_tasa0_red: tarjeta al 0 % que termina con céntimos: `red`, no interés; historial «intereses ₡0»; P111 ₡0.
+  Cada fila, T, «Pagaste», «Por pagar» y Tu mes contra la referencia (ref_*) hacen fallar (desde la Revisión: una pareja que falla
+  no puede salir como «pasa»). Solo informativo, en `informativo` y fuera de «pasa»: el interés que trae «Ya pagué» contra la regla
+  (8e.4 y la línea del spec «el interés que falta es el que trae «Ya pagué»», con la base de 6l U2 y 6bh.2; la persona puede
+  cambiarlo y la app redondea al colón: N2 de la Revisión). En `medidas`, sin hacer fallar, la diferencia más grande
   de lo que se ve contra lo exacto del motor (al céntimo), en todos los meses: fila_vs_parte_exacta (filas sin pagos), T_vs_suma_exacta
   (T de Tu mes contra la suma de máx(parte exacta, lo pagado)) y queda_vs_exacto («Lo que te queda» contra te llega − lo básico −
   esa suma − el ahorro). En `serie`, cuántas veces pagar lo que pide la app abrió «¿Pagaste todo?» (con daf0c08b tendría que dar 0; ref6bh R12).
@@ -86,7 +99,7 @@ N = int(os.environ.get('V7109_N', '200'))
 MESES = int(os.environ.get('V7109_MESES', '6'))
 SEMILLA = int(os.environ.get('V7109_SEMILLA', '7109'))
 BASE = os.environ.get('V7109_BASE', '1') != '0'
-ESTRICTO = os.environ.get('V7109_ESTRICTO') == '1'
+ESTRICTO = os.environ.get('V7109_ESTRICTO') == '1'   # ya no cambia nada: ref_* hacen fallar siempre
 ERRS, TMP = [], []
 
 
@@ -227,7 +240,25 @@ def fijos():
     tu = estado([deuda('t', 'Tarjeta', 'card', 1001, 500.01, 20, 0), deuda('g', 'Tarjeta grande', 'card', 400000, 20000, 20, 0)], [], 21501)
     # 6bh.3 b (7abce4bf): la última cuota con céntimos (₡5,072.38) y una tarjeta sin pagos
     red = estado([deuda('q', 'Celular', 'cuotas', 5072.38, 5072.38, 20, n=1), deuda('k', 'Tarjeta', 'card', 200000, 10000, 20, 36)], [], 21073)
-    return {'cuota_red': (red, '2026-10-10'), 'nq_solo_cuotas': (cuo, '2026-10-10'), 'nq_todas_terminan': (tod, '2026-10-10'), 'nq_termina_u': (tu, '2026-10-10'),
+    def base(debts, budget, payments=(), **k):
+        return estado(debts, list(payments), budget, **{'fund': {'balance': 0, 'monthly': 0}, **k})
+    # A1 · modo corto, estado 1 de la Revisión (c_short2): un pago de ₡30,000 a una deuda quitada deja el pago del mes bajo el mínimo
+    short2 = base(budget=40000, debts=[deuda('A', 'Tarjeta A', 'card', 300000, 25475, 20, 0)],
+                  payments=[pago('b1', 'B', '2026-10-03', 30000, name='Tarjeta B')])
+    # A1 · estado 2 de la Revisión (c_d51_pay): bienvenida sin deuda y ₡613.50 con fecha futura en una cuota de ₡54,229
+    d51 = estado([deuda('d1', 'loan 1', 'loan', 189347.4, 256603.49, 7, 18, ins=13583), deuda('d2', 'cuotas 2', 'cuotas', 541676.5, 54229, 19, n=10),
+                  deuda('d3', 'card 3', 'card', 3677.02, 750, 21, 42)],
+                 [pago('fu510', 'd2', '2026-10-19', 613.5), pago('pre51_0', 'onb0', '2026-10-01', 40977.75, pre=1, name='Todas mis deudas')], 261750.4,
+                 salary=450000, essentials=350000.75, payday=15, fund={'balance': 80000, 'monthly': 12500},
+                 pro={'on': False, 'g': [], 'q': {'on': False, 'a': 225000.5}})
+    # M1 (c_ask) y M2 (c_quin): el préstamo de ₡67,089.25 con póliza que lleva lo de más
+    L = lambda: deuda('L', 'Préstamo', 'loan', 1000000, 67089.25, 5, 24, ins=11408.45)
+    ask = base(budget=120000, debts=[L(), deuda('C', 'Tarjeta', 'card', 3000000, 15000, 20, 36)])
+    quin = base(budget=100000, debts=[L(), deuda('C', 'Tarjeta', 'card', 300000, 15000, 20, 36)], pro={'on': True, 'g': [], 'q': {'on': True, 'a': 400000}})
+    # B1 (c_cero): tarjeta al 0 % que termina con céntimos
+    cero = base(budget=20000, debts=[deuda('z', 'Tarjeta tasa 0', 'card', 700.4, 500, 20, 0), deuda('k', 'Tarjeta', 'card', 300000, 15000, 25, 36)])
+    return {'a1_short2': (short2, '2026-10-05'), 'a1_d51': (d51, '2026-10-01'), 'm1_ask': (ask, '2026-10-06'), 'm2_quin': (quin, '2026-10-06'),
+            'b1_cero': (cero, '2026-10-10'), 'cuota_red': (red, '2026-10-10'), 'nq_solo_cuotas': (cuo, '2026-10-10'), 'nq_todas_terminan': (tod, '2026-10-10'), 'nq_termina_u': (tu, '2026-10-10'),
             'nq_termina_u_parcial': (copy.deepcopy(tu), '2026-10-10'), 'nq_e124b_parcial': (copy.deepcopy(e124b), '2026-10-24'),
             'e124b': (e124b, '2026-10-24'), 'azar18': az18, 'spec6bd3': (spec, '2026-10-28'), 'e124': (e124, '2026-10-24'), 'futuro_solo': (fut, '2026-10-28'),
             'termina_colon': (term, '2026-10-10'), 'yapague_mes_siguiente': (sig, '2026-10-28')}
@@ -357,6 +388,7 @@ def cifras(V):
 
 MED = {}
 NQC = {}
+INFO = None   # Par de lo que solo se imprime (se crea abajo)
 
 
 def medir(nom, dif, ej):
@@ -401,6 +433,9 @@ class Par:
             if e['ej'] is None: e['ej'] = ej
             elif len(e.setdefault('otros', [])) < 5: e['otros'].append(ej)
         return ok
+
+
+INFO = Par()
 
 
 def revisar(P, V, S, hoy, ej, rf):
@@ -468,6 +503,8 @@ def revisar(P, V, S, hoy, ej, rf):
         # la fila del historial con la fecha de ese pago (el día y el año en el texto de la fecha; la fecha va en letras)
         hr = [x for x in h['rows'] if re.search(r'(?<!\d)%d(?!\d)' % h['day'], x['fecha']) and h['year'] in x['fecha']]
         att = any(p.get('pre') and p.get('to') == did and p['date'][:7] == hoy[:7] for p in S['payments'])   # «¿A qué deuda fue?» suma a la fila
+        # otro pago de esa deuda con el mismo día y el mismo año en otro mes (la fecha va en letras): no se sabe cuál es la fila
+        att = att or any(p['debt'] == did and p['date'][:7] != hoy[:7] and int(p['date'][8:10]) == h['day'] and p['date'][:4] == h['year'] for p in S['payments'])
         if r and r['done'] and len(hr) >= 1 and not att:
             P.ver('p2_historial_fila', mon(hr[0]['amt']), mon(r['amt']), {**ej, 'deuda': did, 'hist': hr[0]})
     # --- 3
@@ -501,7 +538,7 @@ def revisar(P, V, S, hoy, ej, rf):
             if f: P.cumple('ref_fila_estado', r['done'] == f['ok'], 0, {**ej, 'deuda': r['id'], 'app_ok': r['done'], 'ref': f})
         P.cumple('ref_mismas_filas', sorted(r['id'] for r in rows) == sorted(fil), 0, {**ej, 'app': [r['id'] for r in rows], 'ref': list(fil)})
         P.ver('ref_hoja_pagaste', pg, rf['pagaste'], ej); P.ver('ref_hoja_porpagar', pp, rf['por_pagar'], ej)
-        if td: P.ver('ref_T', sum(a for _, a in td), rf['T'], ej)
+        if td and live: P.ver('ref_T', sum(a for _, a in td), rf['T'], ej)   # sin deudas con saldo, Tu mes cuenta desde el día de pago (6l R)
         tm = REF.tu_mes(S, hoy, rf)
         if tm['deudas'] is not None:
             P.cumple('ref_tumes_filas', [round(a) for _, a in td] == [a for _, a in tm['deudas']], 0, {**ej, 'app': td, 'ref': tm['deudas']})
@@ -561,11 +598,64 @@ def aplicar_nuevos(refbal, antes, despues, P, ej):
         refbal[p['debt']] = REF.saldo_tras_pago(refbal[p['debt']], p)
 
 
+FILA = r"""(id)=>{try{closeSheet(true)}catch(e){};shMonth();const r=document.querySelector('#payList .mp-row[data-id="'+id+'"]');
+ const o=r?{done:r.classList.contains('done'),amt:r.querySelector('.mp-r .amt').innerText.trim(),sm:r.querySelector('.mp-r small').innerText.trim()}:null;
+ try{closeSheet(true)}catch(e){};return o;}"""
+
+
+async def contestar(pg, P, R, did, si, ej, serie):
+    """Contesta «¿Pagaste todo?» si salió y cierra la hoja. M1 (Revisión xhigh): si con «No, me falta pagar» la fila queda ✓, la
+    pregunta no tenía que salir (la fila ya no pedía nada)."""
+    if R.get('pregunta'):
+        if ej.get('acc') == 'propuesto':
+            serie['pregunta_con_lo_propuesto'] += 1
+            if len(serie['pregunta_ej']) < 3: serie['pregunta_ej'].append({**ej, 'deuda': did, 'pide': R.get('prop')})
+        await pg.evaluate(TODO, si)
+        if not si:
+            f = await pg.evaluate(FILA, did)
+            P.cumple('m1_pregunta_sin_faltar', not (f and f['done']), 0, {**ej, 'deuda': did, 'pagado': R.get('v') or R.get('v0'), 'fila_despues': f})
+        R['pregunta'] = False
+    elif R.get('abierta'):
+        await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}")
+
+
+def mitades(qs):
+    """Lo que sale en cada mitad de la hoja «Por quincena» (Entra, Sale, Queda de cada una); None si la hoja trae otras filas."""
+    m = mons(qs)
+    return (-m[1], -m[4]) if len(m) == 6 and m[1] <= 0 and m[4] <= 0 else None
+
+
+async def ver_quincena(pg, P, V, S, dia, rf, ej, serie):
+    """M2 (Revisión xhigh): con la quincena prendida, lo de deudas de cada mitad = la suma de sus filas (las que tocan del 1 al 15 y
+    del 16 al fin de mes, por su día de pago), contadas como T (ref6bh R6). Lo de deudas de una mitad = su «Sale» menos el «Sale» del
+    mismo estado sin deudas ni pagos (lo básico, el ahorro y los gastos no dependen de las deudas)."""
+    if not V.get('qsheet') or not rf['modelo'] or any(f['estado'] in ('quitada', 'todo', 'fin') for f in rf['filas']):
+        return
+    con = mitades(V['qsheet'])
+    if con is None: return
+    Sn = copy.deepcopy(S); Sn['debts'] = []; Sn['payments'] = []
+    Vn = await cargar_leer(pg, Sn, dia)
+    # la página vuelve al estado de verdad (lo que sigue lee y paga sobre ella)
+    _CARGAS[0] += 1
+    await pg.evaluate(SEMBRAR_N, 7109 * 1000 + _CARGAS[0])
+    await pg.evaluate(CARGAR, [KEY, json.dumps(S, ensure_ascii=False)])
+    await pg.evaluate(SEMBRAR_N, 7109 * 1000 + _CARGAS[0] + 500000)
+    sin = mitades(Vn.get('qsheet'))
+    if sin is None: return
+    due = {d['id']: d.get('due') or 1 for d in S['debts']}
+    h1 = sum(f['cuenta'] for f in rf['filas'] if due.get(f['id'], 1) <= 15)
+    h2 = sum(f['cuenta'] for f in rf['filas'] if due.get(f['id'], 1) > 15)
+    serie['m2_lecturas'] += 1
+    P.ver('m2_quincena_mitad1_filas', round(con[0] - sin[0], 2), h1, {**ej, 'sale': con[0], 'sale_sin_deudas': sin[0]})
+    P.ver('m2_quincena_mitad2_filas', round(con[1] - sin[1], 2), h2, {**ej, 'sale': con[1], 'sale_sin_deudas': sin[1]})
+
+
 def nadie_queda_debiendo(P, f0, Sy, did, ym, ej):
     """La condición de Wilmer (6 nov): quien paga justo lo que pide la app en cada fila (y después de un pago a medias, justo lo que
     dice «Faltan») (a) le paga a esa deuda este mes por lo menos lo que cobra el banco (c, al céntimo) y (b) si el motor la deja en
     cero este mes, no queda debiendo nada (saldo ₡0.00). f0: la fila de la referencia al empezar el mes, sin pagos todavía."""
-    pag = round(sum(p['total'] for p in Sy['payments'] if p['debt'] == did and not p.get('extra') and not p.get('pre') and str(p['date'])[:7] == ym), 2)
+    pag = round(sum(p['total'] for p in Sy['payments'] if not p.get('extra') and str(p['date'])[:7] == ym
+                    and ((p['debt'] == did and not p.get('pre')) or (p.get('pre') and p.get('to') == did))), 2)
     d = next((z for z in Sy['debts'] if z['id'] == did), None)
     saldo = d['balance'] if d else 0.0
     corto = max(0.0, round(f0['c'] - pag, 2))
@@ -616,11 +706,18 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
             ids = [d['id'] for d in st['debts'] if d['type'] != 'cuotas']
             if ids and rng.random() < .5: p['to'] = rng.choice(ids)
             st['payments'].append(p)
+        if live and rng.random() < .06:
+            mins = sum(math.ceil(d['min'] - 1e-9) for d in live)
+            de_mas = (st.get('budget') or 0) - mins
+            t = round(max(500, de_mas + rng.randint(1, 15000)) + rng.choice([0, .5, .25]), 2)
+            st['payments'].append(pago(f'gq{k}_{m}', f'zq{k}_{m}', f'{ym}-{rng.randint(1, day):02d}', t, name='Deuda quitada'))
+            serie['corto'] += 1
         # antes de pagar
         V = await cargar_leer(pg, st, dia)
         S = json.loads(await pg.evaluate(GUARDADO, KEY))
         rf = REF.reparto(S, dia)
         revisar(P, V, S, dia, {**ej, 'cuando': 'antes'}, rf)
+        await ver_quincena(pg, P, V, S, dia, rf, {**ej, 'cuando': 'antes'}, serie)
         ver_saldos(P, refbal, S, {**ej, 'cuando': 'antes'})
         if BASE:
             comparar_base(B, V, await cargar_leer(pgb, S, dia), {**ej, 'cuando': 'antes'})
@@ -658,24 +755,16 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
                     banco = None
                 a1 = 'parcial' if acc == 'parcial_faltan' else acc
                 R = await pg.evaluate(PAGAR, [r['id'], a1, rng.uniform(.1, .9) if a1 == 'parcial' else rng.uniform(.01, .3), banco])
-                if acc == 'parcial_faltan':
-                    # a medias, «No» a «¿Pagaste todo?», y después justo lo que dice «Faltan» en la fila
-                    if R.get('pregunta'): await pg.evaluate(TODO, False)
-                    if R.get('abierta') and not R.get('pregunta'): await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}")
+                resto = acc == 'parcial_faltan' or (acc == 'banco' and rng.random() < .6)
+                await contestar(pg, P, R, r['id'], False if (resto or acc == 'propuesto') else rng.random() < .4, {**ej, 'acc': acc, 'paso': 1}, serie)
+                if resto:
+                    # después, justo lo que trae «Ya pagué» (a medias y el resto; lo exacto del banco y el resto: M1)
+                    if acc == 'banco': serie['banco_y_resto'] += 1
                     R = await pg.evaluate(PAGAR, [r['id'], 'propuesto', 0, None])
                     if R.get('skip'):
                         R = {}
-                    elif R.get('pregunta'):
-                        await pg.evaluate(TODO, False); R['pregunta'] = False
-                if R.get('pregunta') and acc == 'propuesto':
-                    # «No» (la persona pagó lo que se le pidió; «Sí, era todo» cambiaría la fila)
-                    serie['pregunta_con_lo_propuesto'] += 1
-                    if len(serie['pregunta_ej']) < 3: serie['pregunta_ej'].append({**ej, 'deuda': r['id'], 'pide': R.get('prop')})
-                    await pg.evaluate(TODO, False); R['pregunta'] = False
-                if R.get('pregunta'):
-                    await pg.evaluate(TODO, rng.random() < .4)
-                if R.get('abierta') and not R.get('pregunta'):
-                    await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}")
+                    else:
+                        await contestar(pg, P, R, r['id'], False, {**ej, 'acc': acc, 'paso': 2}, serie)
                 serie['pagos'] += 1
                 Sy = json.loads(await pg.evaluate(GUARDADO, KEY))
                 nuevos = [p for p in Sy['payments'] if p['id'] not in {q['id'] for q in Sx['payments']}]
@@ -694,13 +783,25 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
                 # números que se arrastran: pagar lo que pide la app en una deuda que el motor deja en cero este mes no la deja en ₡0
                 fr = next((f for f in rf['filas'] if f['id'] == r['id']), None)
                 dy = next((z for z in Sy['debts'] if z['id'] == r['id']), None)
-                if acc in ('propuesto', 'parcial_faltan') and rf['modelo'] and fr and fr['p'] == 0 and fr['estado'] == 'pendiente':
-                    nadie_queda_debiendo(P, fr, Sy, r['id'], ym, {**ej, 'acc': acc, 'pide': R.get('prop')})
+                # nadie_queda_debiendo: también en modo corto y con la bienvenida (fuera del reparto de la referencia: c y lo que debe
+                # salen de REF.cobro); también con pagos de antes este mes (fecha futura de este mes, a medias)
+                if (acc in ('propuesto', 'parcial_faltan') or (acc == 'banco' and resto)) and not R.get('skip') and dd:
+                    todo_ = any(p.get('all') == 1 and p['debt'] == dd['id'] and p['date'][:7] == ym for p in Sx['payments'])
+                    if rf['modelo'] and fr and fr['estado'] == 'pendiente':
+                        f0 = fr
+                    elif not rf['modelo'] and not todo_:
+                        d0 = next((z for z in S['debts'] if z['id'] == dd['id']), dd)
+                        co = REF.cobro(S, d0, ym)
+                        f0 = {**co, 'limpia': co['B'] > 0.005 and co['c'] >= co['debe'] - 0.005, 'r': None, 'x': None}
+                    else:
+                        f0 = None
+                    if f0 is not None:
+                        nadie_queda_debiendo(P, f0, Sy, r['id'], ym, {**ej, 'acc': acc, 'pide': R.get('prop'), 'modelo': rf['modelo'], 'motivo': rf['motivo']})
                 if acc == 'propuesto' and rf['modelo'] and fr and fr['limpia'] and fr['p'] == 0 and dy and nuevos:
                     P.cumple('arrastre_queda_en_cero', dy['balance'] == 0, dy['balance'], {**ej, 'deuda': r['id'], 'motor': fr['a'], 'debe': fr['debe'], 'pide': R.get('prop'), 'pagado': nuevos[0]['total'], 'queda': dy['balance']})
                 if acc == 'propuesto' and nuevos and dd:
                     ii, pol_ = REF.interes_sugerido(Sx, dd, nuevos[0]['total'], dia)
-                    P.ver('ref_interes_yapague', nuevos[0]['interest'], ii, {**ej, 'deuda': dd['id'], 'total': nuevos[0]['total']}, tol=0.004)
+                    INFO.ver('info_interes_yapague', nuevos[0]['interest'], ii, {**ej, 'deuda': dd['id'], 'total': nuevos[0]['total']}, tol=0.004)
             if rng.random() < .07:
                 await pg.evaluate(EXTRA, [rng.uniform(.02, .4)])
                 serie['extras'] += 1
@@ -721,6 +822,7 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
         S = json.loads(await pg.evaluate(GUARDADO, KEY))
         rf = REF.reparto(S, dia)
         revisar(P, V, S, dia, {**ej, 'cuando': 'despues'}, rf)
+        await ver_quincena(pg, P, V, S, dia, rf, {**ej, 'cuando': 'despues'}, serie)
         ver_saldos(P, refbal, S, {**ej, 'cuando': 'despues'})
         if BASE:
             comparar_base(B, V, await cargar_leer(pgb, S, dia), {**ej, 'cuando': 'despues'})
@@ -747,12 +849,12 @@ async def nq_fijo(pg, P, nom, st, dia, parcial=None):
     rf = REF.reparto(S, dia); fil = {f['id']: f for f in rf['filas']}
     pedido = {}
     for f in rf['filas']:
-        if f['estado'] != 'pendiente' or f['p'] > 0: continue
+        if f['estado'] != 'pendiente': continue
         if parcial and f['id'] in parcial:
             Rp = await pg.evaluate(PAGAR, [f['id'], 'banco', 0, parcial[f['id']]])
-            if Rp.get('pregunta'): await pg.evaluate(TODO, False)
+            await contestar(pg, P, Rp, f['id'], False, {'estado': nom, 'mes': 0, 'dia': dia, 'acc': 'parcial'}, SERIE)
         Rp = await pg.evaluate(PAGAR, [f['id'], 'propuesto', 0, None])
-        if Rp.get('pregunta'): await pg.evaluate(TODO, False)
+        await contestar(pg, P, Rp, f['id'], False, {'estado': nom, 'mes': 0, 'dia': dia, 'acc': 'propuesto'}, SERIE)
         pedido[f['id']] = Rp.get('prop') if not Rp.get('skip') else Rp.get('skip')
     Sy = json.loads(await pg.evaluate(GUARDADO, KEY))
     res = {}
@@ -761,17 +863,87 @@ async def nq_fijo(pg, P, nom, st, dia, parcial=None):
         d = next((z for z in Sy['debts'] if z['id'] == did), {})
         res[did] = {'ok': ok, 'pide': pedido[did], 'c': fil[did]['c'], 'termina': fil[did]['limpia'], 'saldo_despues': d.get('balance'),
                     'pagado': round(sum(p['total'] for p in Sy['payments'] if p['debt'] == did and str(p['date'])[:7] == ym), 2)}
-    return {'ok': all(x['ok'] for x in res.values()) and bool(res), 'filas': res, 'ref_sin_colon': rf['sin_colon']}
+    return {'ok': all(x['ok'] for x in res.values()) and bool(res), 'filas': res, 'ref_sin_colon': rf['sin_colon'], 'modelo': rf['modelo'], 'motivo': rf['motivo']}
+
+
+SERIE = {'pregunta_con_lo_propuesto': 0, 'pregunta_ej': [], 'm2_lecturas': 0}
+
+
+async def leer_hoja(pg, js):
+    return await pg.evaluate("()=>{try{closeSheet(true)}catch(e){};" + js + ";const s=document.getElementById('sheet');const t=sheetOpen()&&s?s.innerText.replace(/\\s+/g,' '):null;try{closeSheet(true)}catch(e){};return t;}")
+
+
+async def fijos_revision(pg, P, R, F):
+    """Los hallazgos de la Revisión xhigh de la v7.109 que la prueba no veía (A1, M1, M2, M3, B1). Cada uno falla con 04aee1bf."""
+    NQ = R['nadie_queda_debiendo_fijos']
+    # A1 · modo corto con una deuda quitada: ₡12,737.50 a medias; la fila tiene que pedir ₡12,738 y, pagado eso, el banco recibe ₡25,475
+    st, dia = F['a1_short2']
+    await cargar_leer(pg, st, dia)
+    Rp = await pg.evaluate(PAGAR, ['A', 'banco', 0, 12737.5]); await contestar(pg, P, Rp, 'A', False, {'estado': 'a1_short2', 'acc': 'parcial'}, SERIE)
+    f1 = await pg.evaluate(FILA, 'A')
+    R['a1_corto_quitada'] = {'ok': NQ['a1_short2']['ok'] and bool(f1) and mon(f1['amt']) == 12738, 'fila_tras_12737_50': f1, 'nadie': NQ['a1_short2']}
+    # A1 · el patrón de los ₡613.50 (bienvenida sin deuda): la cuota pide ₡53,616 y, pagado eso, la tienda recibe ₡54,229
+    st, dia = F['a1_d51']
+    V = await cargar_leer(pg, st, dia)
+    f2 = next((r for r in (V.get('month') or {}).get('rows', []) if r['id'] == 'd2'), None)
+    R['a1_corto_614'] = {'ok': NQ['a1_d51']['ok'] and bool(f2) and mon(f2['amt']) == 53616, 'fila_d2': f2, 'nadie': NQ['a1_d51']}
+    # M1 · lo exacto del banco (₡67,089.25) y después lo que trae «Ya pagué»: no sale «¿Pagaste todo?» y la fila queda ✓
+    st, dia = F['m1_ask']
+    await cargar_leer(pg, st, dia)
+    Rp = await pg.evaluate(PAGAR, ['L', 'banco', 0, 67089.25]); p1 = bool(Rp.get('pregunta')); await contestar(pg, P, Rp, 'L', False, {'estado': 'm1_ask', 'acc': 'banco'}, SERIE)
+    fa = await pg.evaluate(FILA, 'L')
+    Rp = await pg.evaluate(PAGAR, ['L', 'propuesto', 0, None]); p2 = bool(Rp.get('pregunta')); pide2 = Rp.get('prop')
+    await contestar(pg, P, Rp, 'L', False, {'estado': 'm1_ask', 'acc': 'propuesto'}, SERIE)
+    fb = await pg.evaluate(FILA, 'L')
+    R['m1_banco_y_resto'] = {'ok': not p1 and not p2 and bool(fa) and mon(fa['amt']) == 37911 and pide2 == 37911 and bool(fb) and fb['done'],
+                             'pregunta_1': p1, 'fila_tras_banco': fa, 'pide_2': pide2, 'pregunta_2': p2, 'fila_final': fb}
+    # M2 · c_quin: lo exacto del banco en L (vence el 5); la primera mitad lleva lo pagado + Faltan de L, la segunda la fila de C
+    st, dia = F['m2_quin']
+    await cargar_leer(pg, st, dia)
+    Rp = await pg.evaluate(PAGAR, ['L', 'banco', 0, 67089.25]); await contestar(pg, P, Rp, 'L', False, {'estado': 'm2_quin', 'acc': 'banco'}, SERIE)
+    S2 = json.loads(await pg.evaluate(GUARDADO, KEY))
+    V = await cargar_leer(pg, S2, dia); S2 = json.loads(await pg.evaluate(GUARDADO, KEY)); rf = REF.reparto(S2, dia)
+    antes = {k: dict(v) for k, v in P.d.items() if k.startswith('m2_')}
+    await ver_quincena(pg, P, V, S2, dia, rf, {'estado': 'm2_quin', 'mes': 0, 'dia': dia}, SERIE)
+    m2 = {k: P.d[k]['fallan'] - antes.get(k, {'fallan': 0})['fallan'] for k in ('m2_quincena_mitad1_filas', 'm2_quincena_mitad2_filas') if k in P.d}
+    R['m2_quincena_c_quin'] = {'ok': len(m2) == 2 and not any(m2.values()), 'fallan': m2, 'hoja': V.get('qsheet'), 'filas': (V.get('month') or {}).get('rows'),
+                               'ref': {f['id']: f['cuenta'] for f in rf['filas']}}
+    # M3 · con `red`, «Cuánto del camino llevás» = «Bajó la deuda» del historial (₡5,073)
+    st, dia = F['cuota_red']
+    await cargar_leer(pg, st, dia)
+    Rp = await pg.evaluate(PAGAR, ['q', 'propuesto', 0, None]); await contestar(pg, P, Rp, 'q', False, {'estado': 'm3', 'acc': 'propuesto'}, SERIE)
+    S2 = json.loads(await pg.evaluate(GUARDADO, KEY)); await cargar_leer(pg, S2, dia)
+    cam = await leer_hoja(pg, "tab='progress';render(true);const L=I18N[S.lang]||I18N.es;const e=[...document.querySelectorAll('#view *')].find(x=>x.children.length===0&&x.textContent.trim()===L.eb_way);const b=e&&(e.closest('[data-action]')||e.closest('button')||e.parentElement);if(b)b.click()")
+    his = await leer_hoja(pg, "shHist('q')")
+    mc = re.search(r'₡([\d,]+)\s*(?:pagados|paid)', cam or ''); mh = re.search(r'(?:Bajó la deuda|Lowered the debt)\s*₡([\d,]+)', his or '')
+    vc = float(mc.group(1).replace(',', '')) if mc else None; vh = float(mh.group(1).replace(',', '')) if mh else None
+    R['m3_camino_red'] = {'ok': vc is not None and vc == vh == 5073, 'camino': vc, 'historial': vh, 'hoja_camino': (cam or '')[:200]}
+    # B1 · tarjeta al 0 % que termina con céntimos: paga lo que pide (₡701), `red` y no interés, historial «intereses ₡0», P111 ₡0
+    st, dia = F['b1_cero']
+    await cargar_leer(pg, st, dia)
+    Rp = await pg.evaluate(PAGAR, ['z', 'propuesto', 0, None]); await contestar(pg, P, Rp, 'z', False, {'estado': 'b1', 'acc': 'propuesto'}, SERIE)
+    S2 = json.loads(await pg.evaluate(GUARDADO, KEY)); await cargar_leer(pg, S2, dia)
+    pz = [p for p in S2['payments'] if p['debt'] == 'z']
+    his = await leer_hoja(pg, "shHist('z')")
+    p111 = await pg.evaluate("""()=>{try{closeSheet(true)}catch(e){};window.HC_INTERESES=true;tab='progress';render(true);
+      const L=I18N[S.lang]||I18N.es,pre=(L.int_row||'').split('{')[0].trim();
+      const b=[...document.querySelectorAll('#view button,#view [data-action],#view .row-btn')].find(x=>pre&&x.innerText.trim().startsWith(pre));
+      if(!b)return null;b.click();const sh=document.getElementById('sheet');const t=sheetOpen()&&sh?sh.innerText.replace(/\\s+/g,' '):null;
+      try{closeSheet(true)}catch(e){};window.HC_INTERESES=false;tab='today';render(true);return t;}""")
+    ints = [float(x.replace(',', '')) for x in re.findall(r'(?:[Ii]ntereses|[Ii]nterest)\s*₡([\d,]+)', his or '')]
+    R['b1_tasa0_red'] = {'ok': len(pz) == 1 and (pz[0].get('interest') or 0) == 0 and (pz[0].get('red') or 0) > 0 and bool(ints) and all(x == 0 for x in ints)
+                               and p111 is not None and mon(p111) == 0, 'pago': pz, 'intereses_historial': ints, 'p111': (p111 or '')[:160]}
 
 
 async def fijos_correr(pg, pgb, P, R):
     F = fijos()
     NQ = {}
-    for nom, par in (('nq_solo_cuotas', None), ('nq_todas_terminan', None), ('nq_termina_u', None), ('nq_termina_u_parcial', {'t': 200.60}),
+    for nom, par in (('a1_short2', {'A': 12737.5}), ('a1_d51', None), ('nq_solo_cuotas', None), ('nq_todas_terminan', None), ('nq_termina_u', None), ('nq_termina_u_parcial', {'t': 200.60}),
                      ('nq_e124b_parcial', {'d1': 30000.40, 'd3': 5000.55}), ('termina_colon', None), ('e124', None), ('e124b', None)):
         st, dia = F[nom]
         NQ[nom] = await nq_fijo(pg, P, nom, st, dia, par)
     R['nadie_queda_debiendo_fijos'] = NQ
+    await fijos_revision(pg, P, R, F)
     # 5 · azar18
     st, dia = F['azar18']
     V = await cargar_leer(pg, st, dia, 1)
@@ -841,9 +1013,9 @@ async def fijos_correr(pg, pgb, P, R):
     R['c8d_termina_colon'] = {'ok': fl.get('d1') == 50000 and fl.get('d2') == 29999 and Rp.get('prop') == 50000 and b1 == 0,
                               'filas': fl, 'pide': Rp.get('prop'), 'saldo_d1_despues': b1,
                               'ref': {f['id']: f['muestra'] for f in rf['filas']}, 'ref_sin_colon': rf['sin_colon']}
-    # 6bh.3 · pagar lo exacto del banco (₡67,089.25 en la fila de ₡67,090 de e124) cierra la fila; ₡67,089 no (Faltan ₡1)
-    for nom, cas, monto, quiere in (('c8d_banco_exacto_cierra', 'e124', 67089.25, True), ('c8d_banco_sin_centimos_no', 'e124', 67089, False),
-                                    ('c8d_banco_exacto_cierra_b', 'e124b', 67089.25, True), ('c8d_banco_sin_centimos_no_b', 'e124b', 67089, False)):
+    # 6bh.3 (texto final, 588077e1) · pagar lo exacto del banco (₡67,089.25 en la fila de ₡67,090 de e124) deja «Faltan ₡1»; ₡67,089 también
+    for nom, cas, monto, quiere in (('c588_banco_exacto_falta_1', 'e124', 67089.25, False), ('c588_banco_sin_centimos_falta_1', 'e124', 67089, False),
+                                    ('c588_banco_exacto_falta_1_b', 'e124b', 67089.25, False), ('c588_banco_sin_centimos_falta_1_b', 'e124b', 67089, False)):
         st, dia = F[cas]
         await cargar_leer(pg, st, dia)
         Rp = await pg.evaluate(PAGAR, ['d1', 'banco', 0, monto])
@@ -920,7 +1092,7 @@ async def main():
     rng = random.Random(SEMILLA)
     P, B = Par(), {}
     R = {'resumen': 'v7109test', 'html': HTML, 'base': vbn, 'semilla': SEMILLA, 'n': N, 'meses': MESES}
-    serie = {'pagos': 0, 'extras': 0, 'quitadas': 0, 'lecturas': 0, 'fuera_modelo': 0, 'pregunta_con_lo_propuesto': 0, 'pregunta_ej': [], 'p0_tipos': {}}
+    serie = {'pagos': 0, 'extras': 0, 'quitadas': 0, 'lecturas': 0, 'fuera_modelo': 0, 'pregunta_con_lo_propuesto': 0, 'pregunta_ej': [], 'p0_tipos': {}, 'corto': 0, 'banco_y_resto': 0, 'm2_lecturas': 0}
     maxs = []
     async with async_playwright() as p:
         br = await p.chromium.launch(executable_path=CHROME)
@@ -950,7 +1122,8 @@ async def main():
                                  'casos_fijos': {k: v['ok'] for k, v in R['nadie_queda_debiendo_fijos'].items()}}
     R['errores'] = ERRS[:10]
     puntos = {
-        '0': ['p0_pago_se_anota', 'nadie_queda_debiendo'],
+        '0': ['p0_pago_se_anota', 'nadie_queda_debiendo', 'm1_pregunta_sin_faltar', 'm2_quincena_mitad1_filas', 'm2_quincena_mitad2_filas'],
+        'ref': [k for k in P.d if k.startswith('ref_')],
         '1': ['p1_falta_banco', 'p1_ok_banco'],
         '2': [k for k in P.d if k.startswith('p2_')],
         '3': [k for k in P.d if k.startswith('p3_')],
@@ -960,13 +1133,17 @@ async def main():
     R['puntos']['5'] = R['p5_azar18']['ok']
     R['puntos']['6'] = R['p6_e124']['ok'] and R['p6_spec6bd3']['ok']
     R['puntos']['k065'] = R['k065_futuro_solo']['ok']
-    nuevos = ('c6bh3b_cuota_red', 'c6bh3b_historial_sin_interes', 'c6bh3b_p111_cero', 'c6bh3b_deshacer_exacto', 'c8d_termina_colon', 'c8d_banco_exacto_cierra', 'c8d_banco_sin_centimos_no', 'c8d_banco_exacto_cierra_b', 'c8d_banco_sin_centimos_no_b', 'c8d_yapague_mes_siguiente')
+    nuevos = ('c6bh3b_cuota_red', 'c6bh3b_historial_sin_interes', 'c6bh3b_p111_cero', 'c6bh3b_deshacer_exacto', 'c8d_termina_colon',
+              'c588_banco_exacto_falta_1', 'c588_banco_sin_centimos_falta_1', 'c588_banco_exacto_falta_1_b', 'c588_banco_sin_centimos_falta_1_b',
+              'c8d_yapague_mes_siguiente', 'a1_corto_quitada', 'a1_corto_614', 'm1_banco_y_resto', 'm2_quincena_c_quin', 'm3_camino_red', 'b1_tasa0_red')
     for c in nuevos: R['puntos'][c] = R[c]['ok']
     ok = all(P.d.get(n, {'fallan': 0})['fallan'] == 0 for v in puntos.values() for n in v) and R['puntos']['5'] and R['puntos']['6'] and R['puntos']['k065']
     ok = ok and all(R['puntos'][c] for c in nuevos)
     ok = ok and all(P.d[n]['n'] > 0 for n in ('p1_falta_banco', 'p1_ok_banco', 'p4_saldos', 'p4_pedido_vs_motor', 'p2_tumes_pagado_vs_hoja', 'p2_hoy_fila') if True) if N >= 20 else ok
     ref_fallan = {k: v['fallan'] for k, v in P.d.items() if k.startswith('ref_')}
     R['ref_fallan'] = ref_fallan
+    R['informativo'] = {'nota': 'no hace fallar ni cuenta para «pasa»: el interés que trae «Ya pagué» contra 8e.4/1431 con la base de 6l U2 y 6bh.2 (la persona puede cambiarlo; ver N2 de la Revisión)',
+                        **INFO.d}
     R['arrastre'] = P.d.get('arrastre_queda_en_cero')
     if ESTRICTO:
         ok = ok and not any(ref_fallan.values())

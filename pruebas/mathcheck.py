@@ -390,7 +390,7 @@ async def main():
     for (today_ds,pays,budget,method,start_ds),rows in zip(p6_cases,res7):
         inicio=[dict(d) for d in start_ds]; ref=sim(inicio,budget,method); cob=cobro_mes1(inicio,budget); plan=split(ref[5],cob,termina(inicio,ref[3])) if ref[5] else [due_min(d) for d in inicio]; por={r[0]:r for r in rows}
         for i,d in enumerate(start_ds):
-            T=sum(p['total'] for p in pays if p['debt']==d['id'] and not p.get('extra') and p['date']=='@mes'); tm=termina(inicio,ref[3])[i] if ref[5] else False; u=(math.ceil(cob[i]-1e-9)-cob[i]) if T>=cob[i]-.005 and not tm else 0; falta=max(0,plan[i]-math.floor(T+u+.5),math.ceil(cob[i]-T-1e-9),math.ceil(ref[5][i]-T-1e-9) if tm else 0); r=por.get(d['id']); p6_n+=1   # 6bh.3 (daf0c08b, precisión 2): Faltan = máx(0, parte − (pagado + u) al colón, c − pagado hacia arriba, lo que falta para terminar hacia arriba); u solo con c pagado y sin terminar
+            T=sum(p['total'] for p in pays if p['debt']==d['id'] and not p.get('extra') and p['date']=='@mes'); tm=termina(inicio,ref[3])[i] if ref[5] else False; falta=max(0,plan[i]-math.floor(T+.5),math.ceil(cob[i]-T-1e-9),math.ceil(ref[5][i]-T-1e-9) if tm else 0); r=por.get(d['id']); p6_n+=1   # 6bh.3 (texto final, 588077e1): Faltan = máx(0, parte − pagado al colón, c − pagado hacia arriba, lo que falta para terminar hacia arriba), sin descontar u
             if T>0 and falta>0: p6_partial+=1
             if falta>0: good=r is not None and not r[2] and abs(r[1]-falta)<=1 and abs(r[3]-T)<=1
             elif T>0: good=r is not None and r[2]
