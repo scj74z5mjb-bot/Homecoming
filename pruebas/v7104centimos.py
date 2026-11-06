@@ -18,21 +18,22 @@ Casos (SOLO=id,id):
   p074-igual   sin céntimos (B ₡1,400, monto ₡52,400): el aviso es el mismo de la v7.103, letra por letra, ES y EN
   p074-guarda  lo que se guarda al confirmar es exacto (₡50,000 + ₡1,400.40 + ₡0.40, mismo grp, extra) y es lo mismo que guarda la v7.103;
                «Deshacer el último pago» deja los tres saldos exactos y quita las tres partes
-  k038         «Pagos de este mes» (shMonth) con datos reales con céntimos (cuotas de ₡100.50 y ₡200.50, una pagada, otra a medias con ₡50.50) y
-               sin céntimos: «Pagaste» + «Por pagar» = el total de «Tus deudas» de Tu mes; «Por pagar» = la suma de las filas pendientes; «Pagaste» =
-               las filas pagadas + lo ya pagado de la fila a medias; sin céntimos, la hoja igual a la v7.103
-  k038-filas   las filas de «Pagos de este mes» con céntimos (inyectadas: con datos reales monthPayments() ya da colones enteros, ver abajo): las filas
-               y el titular son los de reparto() con T = el total de Tu mes, y suman ese total; ES y EN
+  k038         «Pagos de este mes» (shMonth), spec 6bd.3 corregido el 6 nov (99301349), ES y EN, día y noche, con datos reales:
+               · «k», el ejemplo del spec: cuotas de ₡100.50 (pagada con ₡100.50) y ₡200.50 (₡50.50 pagado) y una tarjeta;
+               · «k3»: tres cuotas, una pagada con ₡100.50 y dos a medias con ₡0.70 y ₡99.70 (la de ₡0 con céntimos va primero);
+               · «kn»: lo mismo que «k» sin céntimos.
+               «Pagaste» = «Pagado ✓» de Tu mes y «Por pagar» = «Por pagar» de Tu mes; cada fila muestra lo de reparto(): lo pagado de cada fila
+               (lo anotado en los pagos sembrados, sin redondear por deuda) repartido para sumar el «Pagado» de Tu mes, y lo que falta (las
+               filas pendientes de la v7.103, que son colones enteros) para sumar su «Por pagar»; «Faltan» dice lo de su fila; Tu mes no cambia
+               desde la v7.103; sin céntimos, la hoja igual a la v7.103
   desborde     a 320 × 568, día y noche, ES y EN: nada fuera de la hoja ni de la pantalla, y ni el aviso ni los montos cortados, en «Anotar un pago
                extra» con el aviso del ejemplo y en «Pagos de este mes»
   consola      sin errores de consola ni de página
 
-Lo que se encontró al escribirla (barrido de 12,000 estados al azar en la v7.103, con céntimos en saldos, mínimos, pagos, intereses, pólizas,
-deudas quitadas, pagos «pre», «Sí, era todo» y pago al mes): monthPayments() siempre da colones enteros (paidR se redondea por deuda y monthSplit
-reparte en enteros), y la suma de la hoja ya era igual al total de Tu mes en todos. Por eso k038 pasa también con la v7.103 y k038-filas inyecta
-filas con céntimos (window.monthPayments sin argumentos) para probar el reparto en la hoja. La diferencia de ₡1 que sí se ve con datos reales es
-otra: la hoja dice «Pagaste ₡152» (₡101 + ₡51, redondeado por deuda) y Tu mes «Pagado ✓ −₡151» (₡151, redondeado una vez); sale en info_ y no se
-exige, porque 6bd.3 no lo pide.
+De dónde sale k038 así (barrido de 12,000 estados al azar en la v7.103): monthPayments() siempre da colones enteros y la suma de la hoja ya era
+el total de Tu mes; el ₡1 que se ve está en cómo se parte: la hoja decía «Pagaste ₡152» (₡101 + ₡51, redondeado por deuda) y Tu mes «Pagado ✓
+−₡151» (₡151, redondeado una vez). El spec se corrigió (6bd.3, K038) y esta prueba pide que los dos digan lo mismo.
+Nota: si una fila tiene pagos que redondean a ₡0 (menos de ₡0.50), el código de 7600732c le cuenta 0 pagado; el spec dice «lo anotado». No se prueba.
 
 Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome MOTORES=chromium
@@ -40,7 +41,7 @@ Uso (desde pruebas/):
   V7104C_HTML=/ruta/index.html python v7104centimos.py  (otra versión; o el primer argumento)
   V7103_REF=/ruta/index.html  (la v7.103 para comparar; si no, `git show f08eda38:app/index.html`)
   FONTCONFIG_FILE=$PWD/letra-angosta.conf python v7104centimos.py
-Falla con la v7.103 (regla, p074, k038-filas). No comprobado en iPhone (letra SF Pro) ni en WebKit.
+Falla con la v7.103 (regla, p074, k038). No comprobado en iPhone (letra SF Pro) ni en WebKit.
 """
 import asyncio, atexit, json, os, shutil, subprocess, sys, tempfile, traceback
 
@@ -82,12 +83,13 @@ def reparto(partes, T_):
     c = [cts(x) for x in partes]
     o = [x // 100 for x in c]
     d = T_ - sum(o)
-    cand = [i for i, x in enumerate(c) if x > 0 and x % 100 > 0]
+    # las que reciben: las que tienen algo (una parte en ₡0 exacto no recibe); primero las de ₡0 con céntimos, después mayor fracción, en empate
+    # la que va primero (también entre partes sin céntimos, cuando T es de otro lado: el «Por pagar» de Tu mes), de a uno
+    cand = [i for i, x in enumerate(c) if x > 0]
     cand.sort(key=lambda i: (0 if o[i] == 0 else 1, -(c[i] % 100), i))
-    if d > len(cand):
-        raise AssertionError(('el oráculo no sabe repartir más colones que partes con céntimos', partes, T_))
-    for i in cand[:max(d, 0)]:
-        o[i] += 1
+    k = 0
+    while d > 0 and cand:
+        o[cand[k % len(cand)]] += 1; d -= 1; k += 1
     i = len(o) - 1
     while d < 0:
         if o[i] > 0:
@@ -104,13 +106,15 @@ VECTORES = [  # (partes, T, lo que tiene que dar, para qué)
     ([1000.40, 0.40, 0.40], 1001, [1000, 1, 0], 'más partes de céntimos que colones: una sigue en ₡0'),
     ([0.30, 0.30, 0.30], 1, [1, 0, 0], 'solo céntimos, empate: la primera'),
     ([100.50, 0, 50.50, 150, 0, 25000], 25301, [101, 0, 50, 150, 0, 25000], 'empate de fracción: la que va primero'),
-    ([100.40, 0, 0.40, 200.70, 0, 25000.50], 25302, [100, 0, 1, 201, 0, 25000], 'K038 inyectada 2'),
+    ([100.40, 0, 0.40, 200.70, 0, 25000.50], 25302, [100, 0, 1, 201, 0, 25000], 'la de ₡0 con céntimos, después la de mayor fracción (seis partes)'),
     ([10.25, 20.25, 30.25, 40.25], 101, [11, 20, 30, 40], 'empate de cuatro, un colón'),
     ([10.25, 20.25, 30.25, 40.25], 102, [11, 21, 30, 40], 'empate de cuatro, dos colones'),
     ([5.99, 5.01], 11, [6, 5], 'T igual a la suma exacta'),
     ([12, 0, 7], 19, [12, 0, 7], 'enteros con ceros'),
     ([10.20, 20.30], 29, [10, 19], 'sobra un colón: se quita de la última'),
     ([0.60], 1, [1], 'una sola parte de céntimos'),
+    ([149, 25001], 25151, [150, 25001], 'sin céntimos y falta un colón (el Por pagar de Tu mes): la primera'),
+    ([100.50, 0.70, 99.70], 201, [100, 1, 100], 'k3: la de ₡0 con céntimos, después la de mayor fracción'),
 ]
 for _v, _t, _e, _m in VECTORES:
     assert reparto(_v, _t) == _e, (_m, reparto(_v, _t), _e)   # la propia cuenta de la prueba
@@ -139,6 +143,13 @@ def estado(v='p3', lang='es'):
         e['debts'] = [D(i, n, 'card', b, 5000 if b >= 5000 else 1, 10 + k, 30) for k, (i, n, b) in enumerate(DEUDAS_P[v])]
         e['budget'] = sum(d['min'] for d in e['debts']) + 10000
         e['payments'] = []
+    elif v == 'k3':
+        e['debts'] = [D('d1', 'Tarjeta Azul', 'card', 300000, 25000, 15, 42),
+                      D('d2', 'Celular', 'cuotas', 1000, 100.50, 5, n=10),
+                      D('d3', 'Tele', 'cuotas', 2000, 200.70, 10, n=10),
+                      D('d4', 'Radio', 'cuotas', 3000, 300.30, 12, n=10)]
+        e['payments'] = [P('k1', 'd2', '2026-10-05', 100.50), P('k2', 'd3', '2026-10-06', 0.70), P('k3', 'd4', '2026-10-07', 99.70)]
+        e['budget'] = 25603
     elif v in ('k', 'kn'):
         cen = v == 'k'
         e['debts'] = [D('d1', 'Tarjeta Azul', 'card', 300000, 25000, 15, 42),
@@ -299,73 +310,56 @@ async def leer_mes(pg, lang):
     return m
 
 
+def pagado_anotado(v):
+    """Lo anotado este mes por deuda (pagos normales sembrados), sin redondear."""
+    out = {}
+    for p in estado(v)['payments']:
+        if not p.get('extra') and p['date'].startswith(HOY[:7]) and p['date'] <= HOY:
+            out[p['debt']] = out.get(p['debt'], 0) + cts(p['total'])
+    return {k: x / 100 for k, x in out.items()}
+
+
+def partes_tu_mes(tm, paid_k):
+    pag = sum(abs(cifra(x['amt'])) for x in tm if x['sm'] == paid_k)
+    return pag, sum(abs(cifra(x['amt'])) for x in tm if x['sm'] != paid_k)
+
+
 async def c_k038(S, R):
-    # lo ya pagado de la fila a medias (Tele): sus pagos de este mes, redondeados como un monto que se muestra
-    medias = {'k': redondeo(50.50), 'kn': 50}
-    for v in ('k', 'kn'):
-        for lang, tema in (('es', 'light'), ('en', 'dark')):
+    for v in ('k', 'k3', 'kn'):
+        anot = pagado_anotado(v)
+        for lang, tema in (('es', 'light'), ('en', 'dark'), ('es', 'dark'), ('en', 'light')):
             tg = f'{v}_{lang}_{tema}'
-            pg = await S.pagina(v, lang=lang, tema=tema, caso='k038')
-            m = await leer_mes(pg, lang)
-            pend = [cifra(f['amt']) for f in m['filas'] if not f['done']]
-            pag = [cifra(f['amt']) for f in m['filas'] if f['done']]
-            ok(R, f'control_filas_{tg}', len(m['filas']) == 3 and len(pag) == 1 and len(pend) == 2 and m['tu_mes'], m)
-            ok(R, f'pagaste_mas_por_pagar_es_tu_mes_{tg}', m['pagaste'] is not None and m['por_pagar'] is not None
-               and m['pagaste'] + m['por_pagar'] == m['tu_mes_total'], m)
-            ok(R, f'por_pagar_es_la_suma_de_las_filas_{tg}', m['por_pagar'] == sum(pend), m)
-            ok(R, f'pagaste_es_filas_mas_lo_de_la_fila_a_medias_{tg}', m['pagaste'] == sum(pag) + medias[v], {'pagaste': m['pagaste'], 'filas_pagadas': pag, 'a_medias': medias[v]})
-            pagado_tm = [abs(cifra(x['amt'])) for x in m['tu_mes'] if x['sm'] == norm(await tx(pg, 'yv_row_paid', lang))]
-            R[f'visto_{tg}'] = {'por_pagar': m['por_pagar'], 'pagaste': m['pagaste'], 'filas': [(f['id'], f['amt'], f['sm']) for f in m['filas']],
-                                'tu_mes': m['tu_mes'], 'tu_mes_total': m['tu_mes_total']}
-            if pagado_tm and pagado_tm[0] != m['pagaste']:
-                R[f'info_pagado_de_tu_mes_distinto_de_pagaste_{tg}'] = {'tu_mes_pagado': pagado_tm[0], 'hoja_pagaste': m['pagaste'], 'nota': 'no lo pide 6bd.3; se informa'}
+            pg = await S.pagina(v, lang=lang, tema=tema, caso='k038'); pr = await S.pagina(v, lang=lang, tema=tema, ref=True, caso='k038')
+            m, mr = await leer_mes(pg, lang), await leer_mes(pr, lang)
+            paid_k = norm(await tx(pg, 'yv_row_paid', lang))
+            tm_pag, tm_pend = partes_tu_mes(m['tu_mes'], paid_k)
+            ids = [f['id'] for f in m['filas']]
+            ok(R, f'control_filas_{tg}', ids == [f['id'] for f in mr['filas']] and len(ids) >= 3 and any(f['done'] for f in m['filas'])
+               and any(not f['done'] and f['id'] in anot for f in m['filas']) and tm_pag > 0, {'v7104': m, 'v7103': mr})
+            ok(R, f'tu_mes_igual_a_v7103_{tg}', m['tu_mes'] == mr['tu_mes'], {'v7104': m['tu_mes'], 'v7103': mr['tu_mes']})
+            # el oráculo: lo pagado de cada fila (lo anotado) para sumar «Pagado» de Tu mes; lo que falta (filas pendientes de la v7.103) para su «Por pagar»
+            pid = [i for i in ids if anot.get(i, 0) > 0]
+            pend_ref = {f['id']: cifra(f['amt']) for f in mr['filas'] if not f['done']}
+            lid = [i for i in ids if i in pend_ref]
+            ep = dict(zip(pid, reparto([anot[i] for i in pid], tm_pag)))
+            el = dict(zip(lid, reparto([pend_ref[i] for i in lid], tm_pend)))
+            esp = [ep[f['id']] if f['done'] else el[f['id']] for f in m['filas']]
+            vis = [cifra(f['amt']) for f in m['filas']]
+            info = {'hoja': {'pagaste': m['pagaste'], 'por_pagar': m['por_pagar'], 'filas': list(zip(ids, vis))},
+                    'tu_mes': {'pagado': tm_pag, 'por_pagar': tm_pend}, 'esperado_filas': list(zip(ids, esp)),
+                    'v7103': {'pagaste': mr['pagaste'], 'por_pagar': mr['por_pagar'], 'filas': [(f['id'], cifra(f['amt'])) for f in mr['filas']]}}
+            ok(R, f'pagaste_es_pagado_de_tu_mes_{tg}', m['pagaste'] == tm_pag, info)
+            ok(R, f'por_pagar_es_el_de_tu_mes_{tg}', m['por_pagar'] == tm_pend, info)
+            ok(R, f'filas_del_reparto_{tg}', vis == esp, info)
+            ok(R, f'filas_suman_el_titular_{tg}', m['por_pagar'] == sum(x for x, f in zip(vis, m['filas']) if not f['done'])
+               and m['pagaste'] == sum(x for x, f in zip(vis, m['filas']) if f['done']) + sum(ep[i] for i in pid if i in el), info)
+            faltan = [(f['sm'], norm((await tx(pg, 'mp_left', lang)).replace('{amount}', f['amt']))) for f in m['filas'] if not f['done'] and f['id'] in anot]
+            ok(R, f'faltan_dice_lo_de_su_fila_{tg}', faltan and all(a == b for a, b in faltan), faltan)
             if v == 'kn':
-                pr = await S.pagina(v, lang=lang, tema=tema, ref=True, caso='k038')
-                mr = await leer_mes(pr, lang)
                 ok(R, f'sin_centimos_igual_a_v7103_{tg}', {k: m[k] for k in ('big', 'lineas', 'filas', 'tu_mes')} == {k: mr[k] for k in ('big', 'lineas', 'filas', 'tu_mes')},
                    {'v7104': m, 'v7103': mr})
-
-
-# filas con céntimos que monthPayments() no da con datos reales (ver el encabezado). Solo sin argumentos: Armá tu plan y monthEnd usan la de verdad.
-INYECTA = r"""(F)=>{if(!window.__mpReal)window.__mpReal=monthPayments;const real=window.__mpReal;
-  window.monthPayments=function(){if(arguments.length)return real.apply(this,arguments);const D=id=>S.debts.find(d=>d.id===id);
-    const r=F.map(x=>({d:D(x.id),amount:x.amount,paid:x.paid?S.payments.find(p=>p.debt===x.id):undefined,paidTotal:x.paidTotal,part:x.part,target:false,clears:false,plan:x.plan}));
-    r.covered=new Set();r.done=new Set(F.filter(x=>x.paid).map(x=>x.id));return r;};try{closeSheet(true)}catch(e){}render(true);}"""
-FILAS_INY = {
-    # (id, pagada, lo pagado o ya pagado, lo que falta) en el orden de la hoja (día de pago: Celular 5, Tele 10, Tarjeta 15)
-    'iny1': [('d2', True, 100.50, 0), ('d3', False, 50.50, 150.00), ('d1', False, 0, 25000.00)],
-    'iny2': [('d2', True, 100.40, 0), ('d3', False, 0.40, 200.70), ('d1', False, 0, 25000.50)],
-}
-
-
-async def c_k038_filas(S, R):
-    for nom, F in FILAS_INY.items():
-        J = [{'id': i, 'paid': p, 'paidTotal': a if p else 0, 'part': 0 if p else a, 'amount': a if p else b, 'plan': a + b} for i, p, a, b in F]
-        partes = [x for i, p, a, b in F for x in ((a, 0) if p else (a, b))]
-        T_ = redondeo(sum(cts(a + b) for _, _, a, b in F) / 100)     # Tu mes: lo de cada fila (máx(parte, pagado)), redondeado una vez
-        esp = reparto(partes, T_)
-        e_pag = sum(esp[0::2]); e_pend = sum(esp[1::2])
-        e_filas = [esp[2 * k] if p else esp[2 * k + 1] for k, (_, p, _, _) in enumerate(F)]
-        for lang, tema in (('es', 'light'), ('en', 'dark')):
-            tg = f'{nom}_{lang}_{tema}'
-            for ref in ((False, True) if lang == 'es' else (False,)):
-                pg = await S.pagina('k', lang=lang, tema=tema, ref=ref, caso='k038-filas')
-                await pg.evaluate(INYECTA, J); await pg.wait_for_timeout(300)
-                m = await leer_mes(pg, lang)
-                filas = [cifra(f['amt']) for f in m['filas']]
-                info = {'visto': {'pagaste': m['pagaste'], 'por_pagar': m['por_pagar'], 'filas': filas, 'tu_mes_total': m['tu_mes_total']},
-                        'esperado': {'pagaste': e_pag, 'por_pagar': e_pend, 'filas': e_filas, 'tu_mes_total': T_}}
-                if ref:
-                    R[f'v7103_{tg}'] = info['visto']
-                    continue
-                ok(R, f'control_inyeccion_{tg}', [f['id'] for f in m['filas']] == [x[0] for x in F] and m['tu_mes_total'] == T_, info)
-                ok(R, f'pagaste_mas_por_pagar_es_tu_mes_{tg}', m['pagaste'] is not None and m['por_pagar'] is not None and m['pagaste'] + m['por_pagar'] == m['tu_mes_total'], info)
-                ok(R, f'filas_y_titular_del_reparto_{tg}', filas == e_filas and m['pagaste'] == e_pag and m['por_pagar'] == e_pend, info)
-                med = [f for f, x in zip(m['filas'], F) if not x[1] and x[2] > 0]
-                dice = norm((await tx(pg, 'mp_left', lang)).replace('{amount}', med[0]['amt'])) if med else None
-                ok(R, f'fila_a_medias_dice_lo_mismo_{tg}', med and med[0]['sm'] == dice, {'fila': med, 'esperado': dice})
-                ok(R, f'por_pagar_es_la_suma_de_las_filas_{tg}', m['por_pagar'] == sum(c for c, f in zip(filas, m['filas']) if not f['done']), info)
-                R[f'visto_{tg}'] = info['visto']
+            if lang == 'es' and tema == 'light':
+                R[f'visto_{v}'] = info
 
 
 async def c_desborde(S, R):
@@ -391,7 +385,7 @@ async def c_desborde(S, R):
 
 
 CASOS = [('regla', c_regla), ('p074', c_p074), ('p074-igual', c_p074_igual), ('p074-guarda', c_p074_guarda), ('k038', c_k038),
-         ('k038-filas', c_k038_filas), ('desborde', c_desborde), ('consola', None)]
+         ('desborde', c_desborde), ('consola', None)]
 
 
 async def main():
