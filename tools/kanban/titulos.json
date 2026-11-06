@@ -154,5 +154,7 @@
  "P111": "Total de intereses del año, gratis, en la beta",
  "P112": "Mensaje: ahorrar, pagar menos intereses, vivir mejor",
  "P113": "Cuánto te ahorrás con tu plan frente al mínimo",
- "K063": "Garantía: toda cifra visible tiene su prueba"
+ "K063": "Garantía: toda cifra visible tiene su prueba",
+ "K064": "El reparto no baja del mínimo del banco",
+ "K065": "Pagos con fecha futura no cuentan hasta su fecha"
 }
