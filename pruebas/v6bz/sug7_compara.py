@@ -5,6 +5,7 @@ y compara monto, renglón, escalón, n y mes con la referencia. Reloj de la app 
 import os, sys, json, random, http.server, threading, functools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sug7_ref import sugerencia
+from sug7_ref2 import sugerencia2  # segunda referencia, escrita desde cero con el spec final (otro modelo); recibe lo que se ve en Hoy, no D
 from playwright.sync_api import sync_playwright
 APP = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '..', 'app'))
 N = int(os.environ.get('N', 2000)); rnd = random.Random(67)
@@ -36,7 +37,7 @@ with sync_playwright() as p:
     res = pg.evaluate("""(cs)=>cs.map(c=>{S.cur=c.cur;S.essentials=c.e;S.fund.balance=c.f;S.fund.monthly=c.m;S.salary=c.sal;
       if(S.pro&&Array.isArray(S.pro.g))S.pro.g=[];if(c.G>0)proAdd(c.G,'otros','','mano');const p=monthParts(),D=leftNow()+p.fund,g=savSug();let after=null;
       if(g){const m0=S.fund.monthly;S.fund.monthly=g.S;after=leftNow();S.fund.monthly=m0;}
-      return {D,g,m:p.fund,ess:p.ess,after};})""", CASOS)
+      return {D,g,m:p.fund,ess:p.ess,after,hoy:leftNow()};})""", CASOS)
     b.close()
 mal = []; cnt = {}
 for c, r in zip(CASOS, res):
@@ -44,7 +45,8 @@ for c, r in zip(CASOS, res):
     cnt[ref['caso']] = cnt.get(ref['caso'], 0) + 1
     g = r['g']
     if ref['caso'] != 'sugiere':
-        if g is not None: mal.append((c, r, ref))
+        r2 = sugerencia2(c['e'], c['f'], c['m'], r['hoy'], cur=c['cur'], hoy=(2026, 11))
+        if g is not None or r2['caso'] != ref['caso']: mal.append((c, r, ref))
         continue
     fecha = None
     if ref['fecha']:
@@ -52,8 +54,10 @@ for c, r in zip(CASOS, res):
     ok = g is not None and g['S'] == ref['S'] and g['line'] == ref['linea'] and g['step'] == ref['escalon'] and g['F'] == ref['F'] and g['n'] == ref['n'] and g['when'] == fecha
     # Hoy después de guardar S = D − S al colón, y nunca debajo de la mitad de D (6bz.7, L = C)
     if ok and not (abs(r['after'] - (r['D'] - g['S'])) < 1e-6 and r['after'] >= r['D'] / 2 - 1e-6): ok = False
+    r2 = sugerencia2(c['e'], c['f'], c['m'], r['hoy'], cur=c['cur'], hoy=(2026, 11))
+    if r2['caso'] != ref['caso'] or (ok and (r2['S'] != g['S'] or r2['linea'] != g['line'] or r2['escalon'] != g['step'] or r2['n'] != g['n'] or abs(r2['hoy_despues'] - r['after']) > 1e-6)): ok = False
     if not ok: mal.append((c, r, ref))
 print(json.dumps({'casos': N, 'por_caso': cnt, 'difieren': len(mal), 'errores': errs}, ensure_ascii=False))
 for x in mal[:10]: print(json.dumps(x, ensure_ascii=False))
 assert not errs and not mal
-print('OK: savSug de la app == sug7_ref en', N, 'estados al azar')
+print("OK: savSug de la app == sug7_ref y sug7_ref2 en", N, "estados al azar")
