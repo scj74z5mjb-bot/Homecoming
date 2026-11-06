@@ -1,49 +1,26 @@
-# Lo que falta para abrir la beta (6 nov, 18:05Z)
+# Lo que falta para la beta (6 nov, 19:00Z)
 
-Sale de `docs/PENDIENTES.md` en `claude/tablero` (commit 690bcbe3) y de las ramas de hoy. La puerta está **cerrada: faltan 41 filas.** A las 18:05Z se cerraron P052, P053, P054 y P083, porque ya están en beta-prueba, y K061 pasó a «después» porque «Pegar lo del banco» está escondido en la beta. En beta-prueba está la v7.107 (4b5032aa). Lo que viene después está en ramas aparte: v7.108, intereses (3f34b9df); v7.109, K038, K064 y K065 (decd8b67, 17:14Z); hoja de ahorro (209f0e11).
+Sale de `docs/PENDIENTES.md` (claude/tablero) y de las ramas a las 19:00Z. **Faltan 36 filas.** En beta-prueba está la v7.107.
 
-## Ya decidido, solo falta que suba (App, con prueba y revisión)
-- **P111 y P113**, intereses: armar con los 9 textos de Diseño, esconder la nota del final y quitar la bandera.
-- **K038, K064 y K065**, Tu mes y la hoja con los mismos números, el mínimo del banco y los pagos con fecha futura: están en v7.109, en prueba y Revisión.
-- **P110**, sugerencia de ahorro (Ahorro): 6bz.7 con 1b y 2c, en prueba. Querés verla probada.
-- **K063**, la garantía: k063test todavía no está en beta-prueba, y falta que Revisión revise el inventario.
-- **P114 y P115**: el recorrido del PRO sale siempre completo, y H7. Ya están en la v7.109.
-- **P109**: los íconos que cambiaron solos. Fue un error de la app; App busca la causa y te manda fotos.
-- **P068 y P084**, tarjetas apiladas y dibujos que rotan: faltan los 4 detalles.
-- **K007**: colores ya usados y el rojo de noche.
-- **P006**: «¿Ya pagaste?» con recordatorio a 3 días. Queda una duda.
-- **P007**: colores de las deudas en sus barritas.
-- **P010**: la v7.74 «Lista» no está construida.
-- **K060**: 17 pruebas viejas al día.
+## Te toca a vos
+- **Tarjeta X o Y** (en App): si pagás lo exacto del banco con céntimos, ¿la fila pide ₡1 más (X, recomendada) o se cierra con ✓ (Y)? Frena la v7.109.
+- **Probar en el iPhone, en la v7.107:** que «Cuánto va a cada grupo» ya no se parte con el teclado (K046 y P107).
 
-## Diseño
-- **P117**, Progreso en Y2: falta la maqueta del tarrito con logro (G) y el «Deshacer» al final del historial (R).
-- **P104**, cajitas: quedan cuatro hojas que necesitan texto nuevo (6ba.4), con tu sí.
-- **P045**, navegación: el paso 6 sigue parado desde el 5 nov.
+## La v7.109 (en pruebas, no subida)
+K038, K064, K065, P114, P115 y K005 (los 9 en inglés). Revisión sin ALTO. Faltan tu X o Y, dos pruebas, la revisión antes de subir y el informe.
 
-## Te lo traen con la pregunta lista
-- **K001**: «no alcanza» falso en la quincena (cambia N7).
-- **K004**: la pregunta del gasto del año que le sale a quien ya pagó.
-- **K017**: la fila «A {name}» con ₡0, con foto.
-- **K023**: lo que pidió el revisor de la v7.70.2, con foto.
-- **K025**: el número de «Por día», con foto.
-- **K040**: el pago del 31 en la quincena de noviembre. App lo confirma primero.
-- **P038**: textos de error de la v7.50, con fotos.
-- **P105**: la ayuda de «Compra a cuotas».
-- **P116**: el PRO que llega de otro teléfono y «Restaurar compras».
-- **P118**: la segunda quincena cuando las quincenas son desiguales. Es una regla nueva.
-- **K062**: cómo pasa la versión final a `main`.
-- **P005**: queda quizás la pregunta 3 de Progreso.
+## Después de la v7.109
+- P110: el ahorro, con fotos de 1b para vos.
+- P111 y P113: los intereses con los 9 textos.
+- P117: Progreso Y2. P118: la quincena desigual.
+- K063: la garantía (la prueba todavía no está en beta-prueba).
 
-## Tuyo
-- **P016**: probar la copia en archivo y contar qué dijo Marco de Android.
-- **K046**: un video del teclado cerrando la hoja.
-- **K005**: leer los textos en inglés.
-- **K027**: ¿la pareja con dos salarios queda para después?
-- **P039**: ¿querés que «Me cayó plata extra» reparta sola?
-- **P059**: qué querés decir con «tracer bullets».
-- **P089**: instalar los plugins.
+## Otros de App
+P005, P006, P007, P010, P038, P068, P084, P105, P116, K001, K004, K007, K017, K023, K025, K040, K060, K062. Los que necesitan tu sí te llegan con la pregunta lista.
 
-## Otros
-- **P112** (Narrativa): el mensaje de ahorrar y pagar menos intereses.
-- **P047** (la directora y Tablero): cerrar lo que dejaron abierto los hilos.
+## Diseño, Narrativa y cierre
+- Diseño: P045 (navegación) y P104 (cajitas).
+- Narrativa: P112 y P119 (las preguntas del nombre en la encuesta).
+- Cierre: P059, la ronda grande con tracer bullets, cuando esté la versión final. P047, lo que dejaron abierto los hilos.
+
+Hoy se cerraron P016, P039, P089 y P109; K027 pasó a «después», y K046 se unió a P107.
