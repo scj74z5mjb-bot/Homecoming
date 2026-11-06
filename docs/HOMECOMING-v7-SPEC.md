@@ -5289,6 +5289,40 @@ Wilmer, 6 nov 05:42:18Z: «quiero que parte del pro ofrezcamos el calculo de cua
 - **C8 (corregir):** las dos cuentas empiezan en el inicio de este mes (con el interés ya anotado este mes), no hoy. `int_note`: «Desde el inicio de este mes hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.» / «From the start of this month until you finish. “Only the minimum” means paying today’s minimums every month, without moving what frees up to another debt.» Los números no cambian.
 - **Prueba (la escribe otro):** las frases nuevas, letra por letra, en ES y EN; `int_guess` con una deuda «No la sé», con la de la bienvenida y con las dos (`int_guess_n`); sin tasas supuestas, no sale; a 320 y 440, día y noche, nada se sale. Falla con la v7.107.
 
+### 6bf.6 · La hoja de intereses con menos texto (reemplaza 6bf.3 y los textos de 6bf.5)
+
+Orden de la hoja:
+1. Título `int_h`.
+2. El total del año en grande, debajo `int_lab` (sin cambio). Sin pagos este año: `int_none` (sin cambio). Las filas por deuda, sin cambio.
+3. Sección del ahorro, sin cajita (el número grande sin caja, como lo aprobado el 5 nov):
+   - ahorro > 0: `int_save` arriba, el ahorro en grande;
+   - ahorro ₡0 (mismas condiciones que hoy: el plan dura más de un mes y tiene intereses después de este): `int_same` en negrita, en vez del número;
+   - una o varias deudas no terminan con solo el mínimo: `int_never` o `int_never_n` en negrita, sin filas de comparación.
+4. Filas «Con tu plan» (`int_plan`) y «Solo el mínimo» (`int_min`) con los intereses a la derecha; debajo del rótulo, en gris chico, `int_end` con `tlIn(meses)`. No van en el caso «no termina».
+5. Nota gris: `int_from` + espacio + `int_def`. **En el caso «no termina» no sale ninguna nota** (Wil, 16:43:26Z: «Sí, y esconder la nota C8»).
+6. Si hay tasas supuestas (`aprAssumed`), en su propia línea gris: `int_guess` o `int_guess_n`. Sale también en «no termina».
+
+Se van: `int_sec`, `int_slab`, `int_note` y el bloque «Terminás» con sus dos renglones.
+
+| Clave | ES | EN |
+|---|---|---|
+| `int_h` | Tus intereses | Your interest |
+| `int_save` (nueva) | Con tu plan te ahorrás en intereses | Interest your plan saves you |
+| `int_end` (cambia) | terminás {t} | you finish {t} |
+| `int_from` (nueva) | Desde el 1 de {month} hasta terminar. | From {month} 1 until you finish. |
+| `int_def` (nueva) | Solo el mínimo: cada deuda paga su mínimo de hoy, nada más. | Only the minimum: each debt pays today's minimum, nothing more. |
+| `int_guess` | La tasa de {name} la supusimos ({rate}% al año). Con la real, los números cambian. | We assumed the rate for {name} ({rate}% a year). With the real one, the numbers change. |
+| `int_guess_n` | Las tasas de {names} las supusimos. Con las reales, los números cambian. | We assumed the rates of {names}. With the real ones, the numbers change. |
+| `int_never` | Con solo el mínimo, {name} no termina. Tu plan sí. | With only the minimum, {name} never gets paid off. With your plan, it does. |
+| `int_never_n` | Con solo el mínimo, {names} no terminan. Tu plan sí. | With only the minimum, {names} never get paid off. With your plan, they do. |
+| `int_same` | Hoy pagás lo mismo que con solo el mínimo. Subí el pago y ahorrás. | Right now you pay the same as the minimum only. Pay more and you save. |
+
+- `{t}` es `tlIn(n)` («en 3 años y 5 meses» / «in 3 years and 5 months»).
+- `{month}`: el mes de la base del plan (el mes de hoy, fecha local con `localISO()`), con su nombre en el idioma de la app («noviembre» / «November»). Con reloj fijo en las pruebas.
+- «Tu plan sí» es cierto porque la sección del ahorro solo sale si tu plan termina (6bf.2).
+- Los números no cambian.
+- Origen: Diseño, `docs/investigacion/2026-11-06/intereses-progreso/SPEC-PARA-APP.md` (rama claude/investigacion-finerd @ d3fda2ca), copiado tal cual. Aprobado por Wilmer: 16:41:36Z «Sí, los 9», 16:43:26Z «Sí, y esconder la nota C8».
+
 ### 6bf.4 · tip37 en el orden de la hoja de ahorro (Wilmer, 6 nov 06:05:52Z: «apruebo el texto»)
 - `tip37` dice en español «El día de pago, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.» y en inglés «On payday, after the basics and your debts, set your savings aside before spending on anything else. Even a little.» (antes: «Apartá el ahorro el día de pago, antes de gastar. Aunque sea poco.»). Sigue el orden del paso 1 de la hoja de ahorro: primero lo básico y las deudas, después el ahorro.
 - `tip37_nf` (6p, cobro libre) no está en el código: el cobro libre no se construyó. Su texto nuevo ya está aprobado (Wilmer, 6 nov 06:07:04Z: «dale») y quedó en la tabla de 6p: «Apenas te entra la plata, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.» / «As soon as money comes in, after the basics and your debts, set your savings aside before spending on anything else. Even a little.» Entra al código cuando se construya el cobro libre.
@@ -5476,6 +5510,51 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 | ahorro al mes de ₡50,999.60 (corrección) | 480,000 | 40,000 | 51,000 (redondeado) | 103,333 | 51,000 | nada: la fila 1 dice ₡51,000 y ya aparta eso |
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
+
+## 6bj, v7.111 (6 nov) · La hoja de intereses con menos texto (6bf.6), la fila de intereses visible (P111 y P113, Wilmer 16:43:26Z) y Progreso Y2 (6cb)
+- Se quita la llave `HC_INTERESES`: la fila y la hoja se ven para todos. Antes de subir: prueba de otro agente, Revisión xhigh y Fable (Wilmer 16:43:26Z).
+- Caché `homecoming-v7.111`.
+
+## 6cb, v7.111 (6 nov) · Progreso «Y» (Wil 16:41:47Z)
+
+Orden de Progreso:
+1. Título.
+2. La tarjeta de las horas (`#jarHero`) **sin el dibujo del tarrito**: «91 h», «horas a casa», la frase y «Cuánto del camino llevás» con su barra, igual que hoy.
+3. Tarjeta nueva «Tus intereses» (`#intCard`), donde hoy estaba el tarrito: rótulo, el total del año en grande, debajo «pagaste este año»; una fila «Con tu plan te ahorrás» con el ahorro a la derecha (solo con ahorro > 0); al final «Ver tus intereses ›», que abre la hoja de 6bf.6. Reemplaza la fila «Intereses en 2026».
+4. Tu lista (igual).
+5. Ahorro de emergencia (igual).
+6. Fila «Tus logros · 6 de 26 ›» (igual; los stickers se quedan).
+7. Fila «Historial de pagos ›» en vez de la tarjeta: abre la hoja de todos los pagos (`shPays`).
+8. «¿Cómo funciona esta pantalla?» (igual).
+
+**«Deshacer el último pago»:** hoy solo está en la tarjeta del historial de Progreso (`paysCardHTML`). En Y pasa al final de la hoja «Historial de pagos» (`shPays`), debajo de la lista, con el mismo botón y la misma confirmación. Queda a un toque más que hoy.
+
+**El tarrito:** ya no está fijo. Sale chico solo cuando se gana un logro y después se va. Ese momento (tamaño, lugar, cuánto dura, reducir movimiento) todavía no tiene diseño: Diseño hace la maqueta aparte.
+
+**Textos de la tarjeta (salieron en la foto que Wil eligió; falta confirmar el EN):** «Tus intereses» / «Your interest» · «pagaste este año» / «you paid this year» · «Con tu plan te ahorrás» / «Your plan saves you» · «Ver tus intereses» / «See your interest». Fila del historial: «Historial de pagos» (`history`, ya existe) con la cuenta a la derecha usando una clave que ya exista, si la hay.
+
+**Otras cosas que cambian por esto:**
+- El recorrido de Progreso (6az) usa `#jarHero` y `#stkCard`. Hay que revisar sus pasos.
+- La animación del tarrito que se llena por niveles ya no se ve en Progreso.
+- Fable sugiere que toda la tarjeta de intereses sea tocable, en vez del enlace «Ver tus intereses ›». No está decidido.
+
+Medido en la maqueta, a 440 px: Progreso pasa de 2,229 a 1,785 px.
+
+### 6cb.1 · El tarrito con el logro (Wil 16:59:30Z, «G»: hacé la maqueta)
+- El aviso de logro nuevo (`ach_new`, el texto que ya existe) lleva el tarrito chico a la izquierda, dentro de la pastilla: unos 26 × 36 px, sin pasarse del alto del aviso. Sale y se va con el aviso.
+- El aviso de logro dura 4 s (los otros siguen en 2.6 s): quien lee despacio tiene que leerlo y ver el tarrito (Fable).
+- Con «reducir movimiento», aparece sin salto.
+- Fotos: tarrito-logro-dia.jpg y -noche.jpg.
+
+### 6cb.2 · Y2: ELEGIDA por Wil (6 nov 17:36:26Z). Reemplaza el orden de 6cb donde difiere
+- «91 h» es el único número grande. Los montos de «Tus intereses» y de «Ahorro de emergencia» bajan un tamaño (1.625rem).
+- En Ahorro de emergencia, las dos cajitas pasan a dos filas finas con ›: «Siguiente paso · faltan ₡12,308 ›» y «Entradas y salidas · 0 ›». La tarjeta baja de 507 a 418 px, y Progreso de 1,799 a 1,701 px.
+- Sin texto nuevo. Fable: «Entradas y salidas 0» se ve raro en las dos versiones.
+- Fotos: progreso-Y-vs-Y2-dia.jpg y -noche.jpg (izquierda Y, derecha Y2).
+- Origen: el mismo archivo de Diseño. Y2 elegida por Wilmer el 6 nov a las 17:36:26Z. El inglés de la tarjeta «Tus intereses» espera su sí (tarjeta del 6 nov, 23:3xZ).
+- Lo que App decide (sin texto nuevo): la cuenta de la fila «Historial de pagos» usa `n_pays` si existe; si no, la fila va sin cuenta. El recorrido 6az se revisa contra la pantalla nueva.
+
+
 
 ## 6bi, v7.110 (6 nov) · La sugerencia del ahorro (6bz.7, P110: 1b y 2c) sobre la v7.109
 - Entra 6bz.7 tal como la aprobó Wilmer (6 nov 13:28:59Z; 1b y 2c el 14:57:29Z). No cambia nada de 6bh. Caché `homecoming-v7.110`.
