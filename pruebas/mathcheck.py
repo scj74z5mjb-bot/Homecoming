@@ -71,11 +71,32 @@ def sim(debts,budget,method,one_time=0,seq=None,hits=None):
         if bal<=.005: return (True,month,interest,payoff,False,alloc,target)
         if full and carry==0 and month>2 and bal>=opening-.005: return (False,None,interest,payoff,False,alloc,target)
     return (False,None,interest,payoff,False,alloc,target)
-def split(alloc):
-    """Colones enteros; el sobrante va a las filas con más fracción; la suma es exacta."""
+def cobro_mes1(debts,budget):
+    """spec 6bh.3 (K064) · c de cada deuda: lo que el motor le paga en el mes 1 antes de lo de más (la póliza y el mínimo, sin pasar de lo
+    que se debe), con las mismas vueltas de sim(): primero el interés del mes, después las pólizas y después los mínimos, del pago del mes."""
+    ds=[dict(d) for d in debts]; c=[0]*len(ds); pot=cents(budget)
+    for d in ds:
+        d['balance']=cents(d['balance']+cents(max(d['balance'],0)*d['apr']/1200))
+    for i,d in enumerate(ds):
+        if d['balance']>.005 and d['ins']>0:
+            f=cents(min(d['ins'],pot)); pot=cents(pot-f); c[i]=cents(c[i]+f)
+    for i,d in enumerate(ds):
+        p=cents(min(d['balance'],max(0,d['min']-d['ins']),pot)); d['balance']=cents(d['balance']-p); pot=cents(pot-p); c[i]=cents(c[i]+p)
+    return c
+def split(alloc,c=None):
+    """Colones enteros; la suma es la de antes (round de la suma exacta). Hasta la v7.108: cada parte hacia abajo y los colones que
+    faltan, de a uno, a las de más fracción. spec 6bh.3 (K064, v7.109): además, ninguna parte queda bajo c hacia arriba al colón (c: lo
+    que cobra el banco, cobro_mes1); cada colón que eso pide sale de la que recibe lo de más (alloc − c), la de más lo de más primero,
+    sin bajarla de su propio c hacia arriba. Escrito desde el texto de 6bh.3, no desde el código. Sin c, la regla de antes."""
     r=[math.floor(x+1e-9) for x in alloc]; left=round(sum(alloc))-sum(r)
     for i in sorted([i for i in range(len(alloc)) if alloc[i]>0],key=lambda i:-(alloc[i]-r[i])):
         if left>0: r[i]+=1; left-=1
+    if c is None: return r
+    lo=[math.ceil(x-1e-9) for x in c]; falta=0
+    for i in range(len(r)):
+        if alloc[i]>0 and r[i]<lo[i]: falta+=lo[i]-r[i]; r[i]=lo[i]
+    for i in sorted([i for i in range(len(alloc)) if alloc[i]-c[i]>.005],key=lambda i:-(alloc[i]-c[i])):
+        while falta>0 and r[i]>lo[i]: r[i]-=1; falta-=1
     return r
 random.seed(7); cases=[]
 for k in range(120):
@@ -205,7 +226,7 @@ for k in range(80):
     budget=sum(d['min'] for d in ds)+random.choice([0,15000,60000,120000]); method=random.choice(['snowball','avalanche'])
     if budget<sum(due_min(d) for d in ds): continue
     # saldos de inicio: los de la lista; después de los pagos, los de hoy bajan en el capital pagado
-    ref=sim(ds,budget,method); cuota=split(ref[5]) if ref[5] else [due_min(d) for d in ds]
+    ref=sim(ds,budget,method); cuota=split(ref[5],cobro_mes1(ds,budget)) if ref[5] else [due_min(d) for d in ds]
     pays=[]; today_ds=[]
     for i,d in enumerate(ds):
         paid=0
@@ -305,7 +326,7 @@ async def main():
         for m,(ok,months,interest,payoff,short,alloc,target,amount) in zip(['snowball','avalanche'],r):
             pok,pm,pi,pp,ps,pa,pt=sim(debts,budget,m,one); n2+=1
             wrong = ok!=pok or short!=ps or (ok and (months!=pm or payoff!=pp or abs(interest-pi)>.5))
-            if not ps and one==0: wrong = wrong or target!=pt or any(abs(a-b)>.01 for a,b in zip(alloc,pa)) or amount!=split(pa)
+            if not ps and one==0: wrong = wrong or target!=pt or any(abs(a-b)>.01 for a,b in zip(alloc,pa)) or amount!=split(pa,cobro_mes1(debts,budget))
             if kind=='bajo_minimos' and not ps: wrong=True          # el spec dice que no se simula
             if kind=='bajo_su_minimo' and ps: wrong=True            # lo que se cobra está cubierto: sí se simula
             if ps and amount!=[round(due_min(d)) for d in debts]: wrong=True   # sin plan, Hoy lista lo que se cobra
@@ -361,7 +382,7 @@ async def main():
     # P6: para cada deuda, lo que pide la app = max(0, su parte del plan (saldos de inicio de mes) − lo pagado); con la parte cubierta sale pagada
     p6_n=0; p6_bad=0; p6_partial=0
     for (today_ds,pays,budget,method,start_ds),rows in zip(p6_cases,res7):
-        inicio=[dict(d) for d in start_ds]; ref=sim(inicio,budget,method); plan=split(ref[5]) if ref[5] else [due_min(d) for d in inicio]; por={r[0]:r for r in rows}
+        inicio=[dict(d) for d in start_ds]; ref=sim(inicio,budget,method); plan=split(ref[5],cobro_mes1(inicio,budget)) if ref[5] else [due_min(d) for d in inicio]; por={r[0]:r for r in rows}
         for i,d in enumerate(start_ds):
             T=sum(p['total'] for p in pays if p['debt']==d['id'] and not p.get('extra') and p['date']=='@mes'); falta=max(0,plan[i]-T); r=por.get(d['id']); p6_n+=1
             if T>0 and falta>0: p6_partial+=1
@@ -394,7 +415,7 @@ async def main():
         d1_n+=1; B=round(budget); cu=[d for d in ds if d['type']=='cuotas']; A=[d for d in ds if d['type']!='cuotas']
         NC=B-sum(due_min(d) for d in cu); sumA=sum(due_min(d) for d in A); R=NC-P; got={r[0]:r for r in rows}; want={}
         if to:
-            d1_modes['ask_to']+=1; ref=sim(ds,B,method); plan=split(ref[5]) if ref[5] else [due_min(d) for d in ds]
+            d1_modes['ask_to']+=1; ref=sim(ds,B,method); plan=split(ref[5],cobro_mes1(ds,B)) if ref[5] else [due_min(d) for d in ds]
             for i,d in enumerate(ds): want[d['id']]=max(0,plan[i]-(P if d['id']==to else 0))
         elif R<=0:
             d1_modes['covered']+=1
@@ -402,7 +423,7 @@ async def main():
             for d in A: want[d['id']]=0
         elif R>=sumA:
             d1_modes['share']+=1; bud=B-P; ref=sim(ds,bud,method)
-            plan=split(ref[5]) if ref[5] else [due_min(d) for d in ds]
+            plan=split(ref[5],cobro_mes1(ds,bud)) if ref[5] else [due_min(d) for d in ds]
             for i,d in enumerate(ds): want[d['id']]=plan[i]
         else:
             d1_modes['ask']+=1
