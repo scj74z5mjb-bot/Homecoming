@@ -5379,6 +5379,12 @@ Decisiones de Wilmer (6 nov 13:14:19Z): «2. D, lo acepto solo si no pasa lo de 
 - **Versiones viejas (Revisión B3):** la v7.108 y anteriores leen `red` como capital: Deshacer ahí deja ₡0.62 de más. Solo pasa con un archivo abierto en una versión vieja (el respaldo está escondido). Se acepta.
 - Sin texto nuevo.
 
+### 6bh.5 · K005: el inglés de 6t.4 y 6t.6, menos traducido (Wilmer, 6 nov 18:31:49Z: «si a los 9»)
+El español no cambia. Inglés nuevo (propuesta en `/mnt/project-files/app/k005-ingles.md`, skill design:ux-copy):
+- `pa_q` «Is that everything for {name} this month?» · `pa_plan` «Planned» · `pa_paid` «Paid» · `pa_yes` «Yes, that's it» · `pa_no` «No, there's more to pay» · `pa_line` «If that's it, you've got {amount} extra to spend this month.»
+- `yv_again_q` «You already marked {month} {year} as paid on {date}. Is this a new payment?» · `yv_again_yes` «Yes, it's new» · `yv_again_no` «No, same one»
+- Los botones se miden a 320: en un renglón, dentro de la pantalla.
+
 ### 6bh.4 · Lo que tiene que medir la prueba (la escribe otro, con una referencia independiente escrita desde este texto)
 - **Estados al azar** (deudas con y sin céntimos en saldo, mínimo, cuota y póliza; tarjetas, préstamos, cuotas; pagos completos, a medias, de más, «Sí, era todo», extra, de deudas quitadas, de la bienvenida, con fecha futura de este mes y del mes que viene; días 1, 15, 28 y el último; ES y EN; PRO con quincena) y **varios meses seguidos (al menos 6)**: cada mes la persona paga lo que la app le dice en «Ya pagué» (lo que trae la hoja), a veces a medias o de más, y el reloj avanza al mes siguiente.
 - **En cada estado y cada mes:**
