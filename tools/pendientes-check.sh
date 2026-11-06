@@ -37,7 +37,7 @@ for r in RAMAS:
     if not git('rev-parse', '--verify', '-q', r).strip():
         print(f'FALLA: falta la rama {r}'); sys.exit(1)
 
-DUENOS = {'App', 'Diseño', 'Tablero', 'Revisión', 'Wil', 'Directora', 'Narrativa'}
+DUENOS = {'App', 'Diseño', 'Tablero', 'Revisión', 'Wil', 'Directora', 'Narrativa', 'Ahorro'}
 ESTADOS = {'abierto', 'en curso', 'hecho', 'unida', 'después', 'descartado', 'sin comprobar'}
 ABIERTOS = {'abierto', 'en curso'}
 
