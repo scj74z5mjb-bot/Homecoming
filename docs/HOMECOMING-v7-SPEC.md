@@ -5340,7 +5340,7 @@ El inglés es «para ver». «Anotalo acá» (antes «aquí») va con el título
   - el botón abre «Agregué a mi ahorro»; nada se sale por los lados, ningún error de consola;
   - el paso 3 del recorrido de Progreso no incluye la fila.
 - Falla con la v7.105 (no hay fila).
-## 6bh, v7.109 (7 nov) · K038 (D), K064 (el mínimo del banco) y K065 (pagos con fecha futura): todas las pantallas dicen lo mismo y ninguna fila pide menos de lo que cobra el banco
+## 6bh, v7.109 (6 nov) · K038 (D), K064 (el mínimo del banco) y K065 (pagos con fecha futura): todas las pantallas dicen lo mismo y ninguna fila pide menos de lo que cobra el banco
 
 Decisiones de Wilmer (6 nov 13:14:19Z): «2. D, lo acepto solo si no pasa lo de los 614 colones» · «3. Si, lo acepto solo si no pasa lo de los 614 colones o que haya un problema de redondeo o numeración o que hayan numeros inconclusos que luego se arrastren y que afecten la mate, recordá el compromiso» · 13:29:41Z «T ok» (K065: los pagos con fecha futura cuentan en todas las pantallas). Coordinación 13:14Z: antes de subir, una prueba al azar de varios meses seguidos que compare cada cifra entre pantallas, sin deriva acumulada ni fila bajo su mínimo, vista fallar con la v7.108; referencia independiente; Revisión xhigh; diferencia máxima medida.
 
