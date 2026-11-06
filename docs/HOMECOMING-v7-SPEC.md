@@ -5210,13 +5210,13 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 - **Ahora:** al prender el PRO («Activar» en la hoja del PRO, de apagado a prendido) la app pasa a Tu plata, como hoy, y:
   - con los grupos ya guardados: el recorrido del PRO (6az.4) sale enseguida, aunque ya se haya visto. Cada vez que se prende;
   - sin grupos: se abre «Cuánto va a cada grupo», como hoy (6u.4 5). Al guardar la primera vez, el recorrido del PRO sale enseguida al volver a Tu plata, sin esperar el de Tu plata (ese sale después, la próxima vez que se llegue a Tu plata sin haberlo visto).
-- Si el recorrido de Hoy no se ha terminado (la persona todavía no lo vio), no sale: queda pendiente como hoy (`S.proTour`).
+- Si el recorrido de Hoy no se ha terminado (la persona todavía no lo vio), no sale: queda pendiente (`S.proTour`), también al prenderlo con grupos ya guardados (hallazgo de la prueba de la v7.105: ahí no quedaba pendiente).
 - Sin texto nuevo: los mismos pasos de 6az.4.
 - **Prueba (la escribe otro):** con el recorrido de Hoy visto: (a) con grupos guardados y el PRO apagado, prenderlo muestra el paso 1 del PRO en Tu plata en 1,5 s o menos; también si ya se había visto; (b) sin grupos, prenderlo abre «Cuánto va a cada grupo»; guardar muestra el paso 1 del PRO en 1,5 s o menos, aunque no se haya visto el de Tu plata; (c) con el de Hoy sin ver, no sale; (d) apagar el PRO no muestra nada. A 390, de día y de noche. Falla con la v7.104.
 
 ### 6be.3 · El nombre del grupo: un lápiz en lugar de los puntitos (Wilmer, 6 nov 04:35:22Z: «El lápiz, pero que esté un poquito más centradito… Si lo subes tal vez un par de píxeles»)
 - Cambia 6aw.2 d. En «Cuánto va a cada grupo» el nombre del grupo pierde la raya de puntos. A su derecha, a 6 px, va un lápiz de 16 px: ícono de línea, trazo 1.9, puntas redondas (como el sol de arriba), color `--muted`. Maqueta de Diseño: `diseno/puntitos-grupo-6nov/lapiz-final-*.jpg` (commit f8f30443 de `claude/investigacion-finerd`).
-- Altura: el centro del lápiz queda 2 px más arriba que el centro de las letras del nombre.
+- Altura: el centro del lápiz queda 2 px más arriba que el centro de las letras del nombre. El lápiz se apoya en la línea base de las letras (su borde de abajo en la línea base), no en una medida fija desde el campo: así queda igual con cualquier letra del teléfono (la prueba halló que con una medida fija, en la letra angosta, quedaba 0 a 1 px arriba en vez de 2).
 - Tocar el lápiz es tocar el nombre (el área que se toca es el nombre y el lápiz juntos, 44 px de alto). Con el nombre en edición (con el foco), el lápiz no se ve. Un nombre largo termina en «…» antes del lápiz; el lápiz nunca se sale de su fila.
 - El lápiz no lo lee el lector de pantalla (el campo ya se nombra solo). Sin texto nuevo.
 - **Prueba (la escribe otro):** a 320, 390 y 440, de día y de noche: sin puntitos (sin fondo en el campo), el lápiz a 6 ± 1 px del nombre, su centro 2 ± 1 px arriba del de las letras, dentro de su fila; tocar el lápiz pone el foco en el nombre y el lápiz se esconde; con 30 letras a 320, «…» y el lápiz adentro. Falla con la v7.104.
