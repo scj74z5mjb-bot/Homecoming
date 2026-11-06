@@ -5454,6 +5454,8 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 | small con ₡30,000 de más pagados este mes | 480,000 | 40,000 | 10,000 | 73,333 | 36,000 | «subir a ₡36,000»; al guardar, Hoy dice ₡37,333 |
 | sin fecha | 1,000,000 | 0 | 0 | 2,000 | 1,000 | «Te sugiero apartar ₡1,000 al mes.» sin renglón de fecha (n = 231) |
 | small mes a mes con ₡51,000 | 480,000 | 40,000 → 397,000 | 51,000 − 1 | 103,333 | 51,000 | el mismo monto los 8 meses |
+| small con ₡60,000 anotados en «Otros» (corrección) | 480,000 | 40,000 | 10,000 | 43,333 | 21,000 | «subir a ₡21,000»; una semana en mar. 2027; al guardar, Hoy dice ₡22,333 |
+| ahorro al mes de ₡50,999.60 (corrección) | 480,000 | 40,000 | 51,000 (redondeado) | 103,333 | 51,000 | nada: la fila 1 dice ₡51,000 y ya aparta eso |
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
