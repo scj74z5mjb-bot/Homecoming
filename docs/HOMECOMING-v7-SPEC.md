@@ -1934,7 +1934,7 @@ Ya existen y se reusan: `name_later` («Ahora no» / «Not now») en las tarjeta
 | `focus_done_b_nf` | {total} en total. Nada más que hacer este mes. | {total} in total. Nothing else to do this month. |
 | `sav_lead_nf` | Lo que te queda, tu mes y tu ahorro de emergencia. | What you have left, your month and your emergency savings. |
 | `sav_goal_nomo_nf` | Te faltan <strong>{missing}</strong> para el siguiente paso. Cuando te entre plata, apartá lo que puedas. | You need <strong>{missing}</strong> more for the next step. When money comes in, set aside what you can. |
-| `tip37_nf` | Apartá el ahorro apenas te entra la plata, antes de gastar. Aunque sea poco. | Set your savings aside as soon as money comes in, before spending. Even a little. |
+| `tip37_nf` | Apenas te entra la plata, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco. | As soon as money comes in, after the basics and your debts, set your savings aside before spending on anything else. Even a little. |
 | `rem_hint_nf` | Agregá a tu calendario un recordatorio para cada deuda (2 días antes y el mismo día, todos los meses). Si cambiás tus deudas, tocalo otra vez. | Add a reminder for each debt to your calendar (2 days before and on the day, every month). If you change your debts, tap it again. |
 
 Nota: `rem_hint` de hoy dice «Agrega…» / «Adds…» porque describe el botón. La clave nueva va en imperativo en los dos idiomas («Agregá» / «Add»), con voseo.
@@ -5228,3 +5228,97 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 - Tocar el lápiz es tocar el nombre (el área que se toca es el nombre y el lápiz juntos, 44 px de alto). Con el nombre en edición (con el foco), el lápiz no se ve. Un nombre largo termina en «…» antes del lápiz; el lápiz nunca se sale de su fila.
 - El lápiz no lo lee el lector de pantalla (el campo ya se nombra solo). Sin texto nuevo.
 - **Prueba (la escribe otro):** a 320, 390 y 440, de día y de noche: sin puntitos (sin fondo en el campo), el lápiz a 6 ± 1 px del nombre, su centro 2 ± 1 px arriba del de las letras, dentro de su fila; tocar el lápiz pone el foco en el nombre y el lápiz se esconde; con 30 letras a 320, «…» y el lápiz adentro. Falla con la v7.104.
+
+## 6bf, v7.106 (propuesta, 6 nov) · Intereses: lo que pagaste este año y lo que te ahorrás con tu plan (P111 y P113)
+
+Wilmer, 6 nov 05:42:18Z: «quiero que parte del pro ofrezcamos el calculo de cuanto te costó en intereses este año y como parte del producto de homecoming es mostrar que se puede ahorrar, pagar intereses y vivir mejor»; 05:45:52Z: «como puedo con el plan de pagos que homecoming le de, como ahorrar esos intereses»; 05:46:01Z: «metámoslo en la beta». Las dos partes van gratis (tarjeta, 05:46:40Z) y las dos entran en la beta (05:49:49Z: «las dos entran de una»). Reglas aprobadas el 05:52:06Z («si. ya cuando tengamos la muestra lista me avisas para verlas, aprobar y construir»). **Lugar, diseño y textos: esperan la muestra y el sí de Wilmer. No se programa antes.**
+
+### 6bf.1 · P111: «Cuánto pagaste en intereses este año» (reglas aprobadas)
+- **Período:** el año calendario de hoy (fecha local del teléfono): del 1 de enero a hoy, los dos incluidos. Un pago con fecha de años pasados o con fecha después de hoy no cuenta.
+- **Qué cuenta:** solo los intereses (`interest` de cada pago). Las pólizas y los cargos (`ins`) no entran. Un pago de «Me cayó plata extra» tiene 0 de intereses. Una compra a cuotas no tiene intereses.
+- **De dónde sale:** de los pagos anotados, tal como quedaron guardados (lo que la persona escribió o lo que la app estimó con la tasa y la persona dejó). Los meses sin pagos anotados no se inventan: la frase dice «de lo que anotaste».
+- **Deudas quitadas:** sus pagos también cuentan, con el nombre que tenían.
+- **Cuenta que cuadra con el historial (Revisión xhigh, B3):** cada pago aporta los intereses que ya se ven en su fila del historial de la deuda: `round(total − pólizas) − round(capital)` (sin pólizas es el mismo «intereses {cost}» de esa fila: `round(total) − round(capital)`). El total del año y cada fila son sumas de esos números enteros, así que las filas suman el total sin repartir nada y nadie ve ₡1 de diferencia entre esta hoja y el historial (con una suma exacta y un solo redondeo, tres pagos de ₡1,000.50 con ₡10.50 de interés daban ₡32 aquí y ₡33 en el historial).
+- Sin pagos este año: el total es ₡0 y se dice que todavía no hay pagos anotados este año. Con pagos este año pero ninguno con intereses (cuotas, «Me cayó plata extra», tasa 0): ₡0 con «en intereses este año, de lo que anotaste», sin filas (Revisión, A2).
+- **Filas:** una por deuda con intereses mayores que ₡0 este año (las de hoy en su orden, después las quitadas por su primer pago), con el nombre guardado en el pago si la deuda ya no está. Una compra a cuotas no lleva fila.
+
+### 6bf.2 · P113: «Cuánto te ahorrás con tu plan frente a pagar solo el mínimo» (reglas aprobadas)
+- **Tu plan:** el mismo cálculo que ya compara los dos caminos en «¿Cuál me conviene?» (`simulate` con las deudas de hoy, tu pago al mes y tu camino), desde hoy hasta terminar. Sus intereses (`interest`) sin pólizas.
+- **Solo el mínimo:** cada deuda paga, cada mes, el mínimo de hoy, tal como lo paga el motor en tu plan (`d.min`, con sus céntimos; Revisión xhigh, A1: con `dueMin`, redondeado hacia arriba, un mínimo como ₡25,000.01 hacía que «solo el mínimo» pagara más que tu plan y el ahorro salía negativo), hasta terminar. Cuando una deuda termina, lo que pagaba **no pasa** a otra (en tu plan sí pasa). Lo que sobra el último mes de una deuda tampoco pasa. Los intereses se calculan igual que en el motor (tasa ÷ 1200 sobre el saldo, en céntimos; pólizas primero). Una tarjeta real baja su mínimo cuando baja el saldo; aquí el mínimo queda fijo: «solo el mínimo» es «pagar cada mes los mínimos de hoy». La frase lo dice.
+- **El ahorro:** intereses de «solo el mínimo» menos intereses de tu plan. Se redondea cada uno de los dos una vez y el ahorro es la resta de los dos números que se muestran: así cuadra a la vista.
+- **Cuándo no hay número:**
+  - si tu plan no termina (`ok` falso) o el pago no cubre los mínimos: no se muestra la comparación (ya hay su aviso);
+  - si con solo el mínimo alguna deuda no termina (los intereses le ganan al mínimo, o pasa de 1200 meses): no se da un número; se dice cuál no termina;
+  - si el ahorro es ₡0 (por ejemplo, una sola deuda y el pago igual a su mínimo): se dice que con tu pago de hoy el plan paga lo mismo que el mínimo, solo si tu plan dura más de un mes y tiene intereses después de este mes (Revisión, B2 y B2-bis); si no (todo a tasa 0 o todo termina este mes), solo las filas, sin frase ni número grande. (Con céntimos en el mínimo, el pago tiene que llegar al mínimo redondeado hacia arriba, el que la app muestra; si no, es el caso de arriba: no cubre los mínimos.)
+- **Meses de «solo el mínimo»:** los de la deuda que termina de última.
+- **La base de los dos (decidido al construir, 6 nov; lo revisa Revisión):** la hoja tiene que decir lo mismo que Tu plan. Por eso:
+  - **Tu plan** es el plan de «Terminás todo en unos {n} meses» de Tu plan (`planEndQ`, F2: la base del mes, con lo de este mes ya anotado). Sus meses son esos {n} y sus intereses, los de ese mismo cálculo (este mes incluido). No es el cálculo de «¿Cuál me conviene?», que corre desde los saldos de hoy; con un pago normal ya anotado este mes, ese daría otro número.
+  - **Solo el mínimo** sale de la misma base del mes (`Q.E`: los saldos con que empezó el mes, donde lo de «Me cayó plata extra» y lo pagado de más este mes no vuelven a la base, como en F3 y F5 A), con solo los mínimos también este mes y con los intereses de este mes iguales en los dos lados, deuda por deuda (lo anotado más lo que falta, como en `monthEnd`; segunda vuelta de la Revisión, A1-bis: con el interés anotado distinto del estimado el ahorro salía negativo) (Revisión xhigh, B1, opción ii: si este mes fuera igual en los dos, el ahorro bajaba ₡36,668 en el ejemplo al anotar el pago que pide el plan; así queda quieto mientras seguís el plan). Si Tu plan usa el cálculo de antes (`planEndQ` cae en `old`), los dos salen de los saldos de hoy. Sus meses: los de la deuda que termina de última, contados desde este mes.
+  - Corrige lo de arriba: «el mismo cálculo que ya compara los dos caminos en "¿Cuál me conviene?"» pasa a «el mismo cálculo de "Terminás" de Tu plan». La regla aprobada («desde hoy hasta terminar») no cambia.
+- **Referencia independiente:** una cuenta aparte escrita desde este texto, sin leer el código de la app, en `pruebas/` (como `mathcheck.py`), con casos de una y varias deudas, tarjetas, préstamos con pólizas, compras a cuotas, deudas que no terminan y céntimos. La app tiene que dar el mismo número al colón. Revisión (Opus xhigh) revisa la matemática.
+
+### 6bf.3 · Dónde y cómo se ve (propuesta para la muestra; espera a Wilmer)
+- Wilmer, 6 nov 06:04:33Z: P111 y P113 suben a beta-prueba esta noche si Revisión (xhigh) y `mathcheck` dan verde; los ve ahí.
+- **Escondida hasta el sí de Wilmer (6 nov 08:25Z, coordinación):** Wilmer pidió ver la muestra antes («ya cuando tengamos la muestra lista me avisas para verlas, aprobar y construir», 05:52:06Z) y los textos de 6bf.3 no los ha aprobado. Mientras tanto la fila de Progreso no sale si no está `window.HC_INTERESES===true` (como `HC_RESPALDO`, 6j). La hoja ahorro (6bz) y tip37 sí salen. La muestra se rehace con el código real a 440×956 en `/mnt/project-files/app/intereses-muestra/v7107/`. Con su sí se quita la condición. Lo de abajo es la muestra (`/mnt/project-files/app/intereses-muestra/`, imágenes de día, de noche, 320 e inglés); si algo no le gusta, se cambia. Diseño 5 nov: el dato que importa en grande, el resto en filas, sin cajitas.
+- **Progreso:** debajo de «Historial de pagos», una fila como «Tus logros»: «Intereses en 2026 › ₡331,949» (`int_row`, con espacio fijo antes del año). Sale si hay deudas o pagos anotados. Abre la hoja (pantalla completa, `PANT`).
+- **La hoja «Lo que pagaste en intereses»** (`int_h`), como «Historial de pagos»:
+  - el total del año en grande y debajo «en intereses este año, de lo que anotaste» (`int_lab`); sin pagos este año, ₡0 y «Todavía no anotaste pagos este año.» (`int_none`); las filas de 6bf.1;
+  - el título «Lo que te ahorrás con tu plan» (`int_sec`); el ahorro en grande y debajo «menos en intereses que pagando solo el mínimo» (`int_slab`); filas «Con tu plan» y «Solo el mínimo» (`int_plan`, `int_min`) con los intereses; «Terminás» (`int_end`) con dos renglones, cada uno con cuánto falta (`tlIn`, como «Tu lista»): el de Tu plan es el mismo {n} de «Terminás todo en unos {n} meses»;
+  - la nota gris «Desde hoy hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.» (`int_note`);
+  - una que no termina con el mínimo: en lugar del ahorro y las filas, «Con solo el mínimo, {name} no termina: los intereses le ganan al pago.» (`int_never`; con varias, `int_never_n`, «{names} no terminan: los intereses le ganan a los pagos.»);
+  - ahorro ₡0: en lugar del número, «Con tu pago de hoy, tu plan paga lo mismo que el mínimo. Si subís el pago, pagás menos intereses.» (`int_same`); entre esa frase y las filas, el mismo aire que entre el ahorro en grande y las filas (18 px de la letra a la raya);
+  - sin deudas con saldo, o el plan no termina o no cubre los mínimos: no hay sección del ahorro (esas pantallas ya tienen su aviso).
+- Inglés: `int_row` «Interest in {year}»; `int_h` «What you paid in interest»; `int_lab` «in interest this year, from what you logged»; `int_none` «You haven't logged any payments this year yet.»; `int_sec` «What your plan saves you»; `int_slab` «less interest than paying only the minimum»; `int_plan` «With your plan»; `int_min` «Only the minimum»; `int_end` «You finish»; `int_note` «From today until you finish. "Only the minimum" means paying today's minimums every month, without moving what frees up to another debt.»; `int_never` «With only the minimum, {name} never ends: the interest beats the payment.»; `int_never_n` «With only the minimum, {names} never end: the interest beats the payments.»; `int_same` «With your current payment, your plan costs the same as the minimum. If you raise your payment, you pay less interest.»
+- **Prueba (la escribe otro):** la app da los números de `pruebas/v7106intereses_ref.py` al colón en sus casos y en estados al azar (también con pagos de este mes, donde la base del mes importa); las filas suman el total; «Con tu plan» meses = «Terminás todo en unos {n} meses» de Tu plan; el ahorro = la resta de los dos números que se ven; los cuatro casos de borde; a 320, 390 y 440, día y noche, ES y EN, sin nada fuera de la pantalla. Falla con la v7.105.
+
+### 6bf.4 · tip37 en el orden de la hoja de ahorro (Wilmer, 6 nov 06:05:52Z: «apruebo el texto»)
+- `tip37` dice en español «El día de pago, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.» y en inglés «On payday, after the basics and your debts, set your savings aside before spending on anything else. Even a little.» (antes: «Apartá el ahorro el día de pago, antes de gastar. Aunque sea poco.»). Sigue el orden del paso 1 de la hoja de ahorro: primero lo básico y las deudas, después el ahorro.
+- `tip37_nf` (6p, cobro libre) no está en el código: el cobro libre no se construyó. Su texto nuevo ya está aprobado (Wilmer, 6 nov 06:07:04Z: «dale») y quedó en la tabla de 6p: «Apenas te entra la plata, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.» / «As soon as money comes in, after the basics and your debts, set your savings aside before spending on anything else. Even a little.» Entra al código cuando se construya el cobro libre.
+
+## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; entra en la versión que siga a la v7.105, App le pone el número al unir)
+
+Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
+
+### 6bz.1 · La fila en la tarjeta del ahorro (Progreso)
+- Al final de la tarjeta «Ahorro de emergencia» de Progreso (`#fundProg`), debajo de «Siguiente paso» y «Entradas y salidas» (o debajo de «Agregué» y «Usé» cuando no hay cajitas), una fila puerta (6l F4): «¿Querés ahorrar? Acá te ayudo ›» (`cah_h`). Raya arriba, como «Ver los {n} pagos» en el historial.
+- Sale siempre: con o sin ahorro, con o sin lo básico, con o sin ahorro al mes. Solo en Progreso: Tu plata no cambia.
+- El recorrido de Progreso no cambia: el paso 3 (6az.3) ilumina de «Ahorro de emergencia» a «Agregué» y «Usé»; la fila queda fuera de lo iluminado.
+
+### 6bz.2 · La hoja
+- Arriba, como «Siguiente paso»: el chanchito (`piggy`) a la derecha, el título `cah_h` y debajo «Cualquier monto cuenta.» (`sh_fund_add_sub`, ya existe).
+- Cinco filas, sin cajitas (filas como 6ba.9 1), cada una con su rótulo y su línea chica gris:
+  1. `cah_1` «1. Apartalo cuando te pagan» · `cah_1s` «Después de lo básico y tus deudas, antes de gastar en lo demás.» · a la derecha, lo que la persona aparta al mes (`S.fund.monthly`, con `money()`, el mismo número de Ajustes › «Ahorro al mes» y de la fila del ahorro de «Tu mes»).
+     - Con ahorro al mes en 0: la fila es una puerta azul con «›»: `cah_1` y debajo `cah_1z` «Elegí cuánto, aunque sea poco.»; sin número. Tocarla abre Ajustes en el campo del ahorro al mes, como «Bajar el ahorro al mes» (`data-action="settings"`, `data-f="sFund"`).
+  2. `cah_2` «2. Guardalo aparte» · `cah_2s` «En otra cuenta que podás sacar el mismo día.»
+  3. `cah_3` «3. Anotalo acá» · `cah_3s` «Tocá «Agregué» y la barra sube.»
+  4. `cah_4` «4. Una meta a la vez» · `cah_4s` «Primero una semana de lo básico. Después 1, 2 y 3 meses.» Sin número: los montos de cada escalón ya están en «Siguiente paso», en la misma tarjeta.
+  5. `cah_5` «5. Usarlo no es fallar» · `cah_5s` «Para eso está: cuando algo se rompe o alguien se enferma.»
+- Abajo, el botón ancho «Agregué» (`sav_add`), que abre «Agregué a mi ahorro» (`shFund('add')`) encima de esta hoja; al guardar o cerrar, se vuelve a esta hoja como en cualquier hoja abierta desde otra (6e8).
+- Por qué el paso 1 dice «después de lo básico y tus deudas»: es el orden aprobado de Tu plata y del recordatorio del día de pago (`rem_pay_desc`). Apartar antes de la cuota puede dejar a alguien en mora (hallazgo del revisor de la propuesta). Por qué el paso 2 pide sacarlo el mismo día: un ahorro bloqueado (plazo, programado) no sirve para una emergencia.
+
+### 6bz.3 · Textos nuevos (12 claves, español e inglés)
+| Clave | Español | Inglés |
+|---|---|---|
+| `cah_h` | ¿Querés ahorrar? Acá te ayudo | Want to save? I can help |
+| `cah_1` | 1. Apartalo cuando te pagan | 1. Set it aside when you get paid |
+| `cah_1s` | Después de lo básico y tus deudas, antes de gastar en lo demás. | After your essentials and debts, before spending on anything else. |
+| `cah_1z` | Elegí cuánto, aunque sea poco. | Choose how much, even a little. |
+| `cah_2` | 2. Guardalo aparte | 2. Keep it separate |
+| `cah_2s` | En otra cuenta que podás sacar el mismo día. | In another account you can withdraw from the same day. |
+| `cah_3` | 3. Anotalo acá | 3. Record it here |
+| `cah_3s` | Tocá «Agregué» y la barra sube. | Tap “I added” and the bar goes up. |
+| `cah_4` | 4. Una meta a la vez | 4. One goal at a time |
+| `cah_4s` | Primero una semana de lo básico. Después 1, 2 y 3 meses. | First one week of your essentials. Then 1, 2 and 3 months. |
+| `cah_5` | 5. Usarlo no es fallar | 5. Using it isn’t a failure |
+| `cah_5s` | Para eso está: cuando algo se rompe o alguien se enferma. | That is what it is for: when something breaks or someone gets sick. |
+
+El inglés es «para ver». «Anotalo acá» (antes «aquí») va con el título de Wilmer, para no mezclar «acá» y «aquí» en la misma hoja: lo confirma Wilmer al probar.
+
+### 6bz.4 · Prueba (la escribe otro, desde este texto)
+- A 320, 390 y 440, de día y de noche, en español y en inglés, con los datos de ejemplo (`loadDemo('base')`) y con `tight` (ahorro al mes 0):
+  - la fila `cah_h` está dentro de `#fundProg`, después de las cajitas, y no hay otra en Tu plata ni en Hoy;
+  - tocarla abre la hoja: título `cah_h`, `sh_fund_add_sub`, cinco filas en orden con sus textos exactos, botón `sav_add`;
+  - con ahorro al mes > 0, el número de la fila 1 es `money(S.fund.monthly)` y es igual al de Ajustes › «Ahorro al mes»; con 0, la fila 1 no tiene número, dice `cah_1z` y tocarla abre Ajustes con el campo del ahorro al mes;
+  - el botón abre «Agregué a mi ahorro»; nada se sale por los lados, ningún error de consola;
+  - el paso 3 del recorrido de Progreso no incluye la fila.
+- Falla con la v7.105 (no hay fila).
