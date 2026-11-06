@@ -1934,7 +1934,7 @@ Ya existen y se reusan: `name_later` («Ahora no» / «Not now») en las tarjeta
 | `focus_done_b_nf` | {total} en total. Nada más que hacer este mes. | {total} in total. Nothing else to do this month. |
 | `sav_lead_nf` | Lo que te queda, tu mes y tu ahorro de emergencia. | What you have left, your month and your emergency savings. |
 | `sav_goal_nomo_nf` | Te faltan <strong>{missing}</strong> para el siguiente paso. Cuando te entre plata, apartá lo que puedas. | You need <strong>{missing}</strong> more for the next step. When money comes in, set aside what you can. |
-| `tip37_nf` | Apartá el ahorro apenas te entra la plata, antes de gastar. Aunque sea poco. | Set your savings aside as soon as money comes in, before spending. Even a little. |
+| `tip37_nf` | Apenas te entra la plata, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco. | As soon as money comes in, after the basics and your debts, set your savings aside before spending on anything else. Even a little. |
 | `rem_hint_nf` | Agregá a tu calendario un recordatorio para cada deuda (2 días antes y el mismo día, todos los meses). Si cambiás tus deudas, tocalo otra vez. | Add a reminder for each debt to your calendar (2 days before and on the day, every month). If you change your debts, tap it again. |
 
 Nota: `rem_hint` de hoy dice «Agrega…» / «Adds…» porque describe el botón. La clave nueva va en imperativo en los dos idiomas («Agregá» / «Add»), con voseo.
@@ -5265,4 +5265,4 @@ Wilmer, 6 nov 05:42:18Z: «quiero que parte del pro ofrezcamos el calculo de cua
 
 ### 6bf.4 · tip37 en el orden de la hoja de ahorro (Wilmer, 6 nov 06:05:52Z: «apruebo el texto»)
 - `tip37` dice en español «El día de pago, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.» y en inglés «On payday, after the basics and your debts, set your savings aside before spending on anything else. Even a little.» (antes: «Apartá el ahorro el día de pago, antes de gastar. Aunque sea poco.»). Sigue el orden del paso 1 de la hoja de ahorro: primero lo básico y las deudas, después el ahorro.
-- `tip37_nf` (6p, cobro libre) no está en el código: el cobro libre no se construyó. Cuando se construya, su texto se ajusta al mismo orden y va a Wilmer (propuesta: «Apenas te entra la plata, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.»).
+- `tip37_nf` (6p, cobro libre) no está en el código: el cobro libre no se construyó. Su texto nuevo ya está aprobado (Wilmer, 6 nov 06:07:04Z: «dale») y quedó en la tabla de 6p: «Apenas te entra la plata, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.» / «As soon as money comes in, after the basics and your debts, set your savings aside before spending on anything else. Even a little.» Entra al código cuando se construya el cobro libre.
