@@ -21,7 +21,7 @@ Ninguna de estas cosas está comprobada en iPhone. Lo que más importa probar en
 2. **Ahorro (P110), tres decisiones:**
    - si no anotaste lo básico, la hoja dice que la barra sube, pero en la tarjeta no hay barra: ¿se deja así?;
    - el ₡60,000 de la fila 1 no dice «al mes» y se puede leer como una sugerencia;
-   - sugerir cuánto ahorrar: las decisiones C1 a C7 que trae el hilo de Ahorro. Todavía no están en el spec publicado. Esto es una regla de cálculo, así que necesita tu sí explícito.
+   - sugerir cuánto ahorrar: las decisiones C1 a C7 de la propuesta del hilo de Ahorro (spec 6bz.5 y 6bz.6, en su rama; no pasan a beta-prueba sin tu sí). Esto es una regla de cálculo, así que necesita tu sí explícito.
 3. **K038, «Pagado» de Tu mes.** Hay una propuesta nueva en la rama `proto/k038`, spec 6bg. «Pagado ✓» de Tu mes pasaría a ser la suma de las filas de «Pagos de este mes». Cambia solo esas dos filas, y solo donde hoy no cuadran: en los casos realistas que se midieron es el 2,2 %, siempre por ₡1. No mueve ningún otro número. El spec también midió la otra forma (C1, «céntimos exactos») y explica por qué no la recomienda; está en 6bg.8.
 4. **P109, los íconos repetidos.** La prueba no logró repetir la falla. Hace falta saber qué tocaste antes de la captura.
 
