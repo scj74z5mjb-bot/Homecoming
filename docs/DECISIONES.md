@@ -1,5 +1,9 @@
 # Homecoming — registro de decisiones de arte (2026-09-24 → 25)
 
+## 0. Principios obligatorios
+
+- **La garantía** (Wil, 6 nov 2026 06:05:40Z, cmsg_0133ZathTTJuAGqCPyYETvPGE2KBVpqNfVNZC61mYEL2u2): «nuestra garantía para el usuario es que no importa que, probamos la matemática y ellos van a poder confiar en nosotros». 06:07:54Z (cmsg_0133ZathTTJuAGqCPyYETvPGUHXo3cA4Knr651fuJjaqKu): «la garantía no la tomes subjetiva o solo marketing, es algo que we have to abide». Es regla, no frase de marketing: ninguna cifra visible sale sin una prueba en verde que pueda fallar (redacción de la directora). Se sigue en `docs/PENDIENTES.md`, regla 8 y fila K063.
+
 ## Aprobado
 - Paleta, tipografía y tarjetas de v6: se conservan tal cual. No hay rediseño.
 - Logo: el 01 de v6 (h serif índigo con puerta albaricoque). Se probaron 9 variantes; ninguna lo reemplaza.
