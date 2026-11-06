@@ -66,6 +66,8 @@ sys.path.insert(0, AQUI)
 import v7101test as T  # noqa: E402  (la armazón: servir la app, Sesion, __V)
 from v7101test import ok, norm, hoja, cifra, async_playwright  # noqa: E402
 import v7106intereses_ref as REF  # noqa: E402  (el oráculo; importarlo no corre sus pruebas)
+# v7.107 · spec 6bf.3: la fila sale solo con window.HC_INTERESES (hasta el sí de Wilmer); la prueba la prende
+T.MEDIR = 'window.HC_INTERESES=true;' + T.MEDIR
 
 _h = os.environ.get('V7106_HTML') or (sys.argv[1] if len(sys.argv) > 1 else os.path.join(T.REPO, 'app', 'index.html'))
 HTML = os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(_h)
