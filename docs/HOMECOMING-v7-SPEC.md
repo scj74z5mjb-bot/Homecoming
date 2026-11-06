@@ -5304,3 +5304,37 @@ El inglés es «para ver». «Anotalo acá» (antes «aquí») va con el título
 | cards | 650,000 | 150,000 | 20,000 | 113,750 | un mes · 500,000 | 84,000 | 56,000 | 56,000 | ₡56,000: el tope manda, 9 meses, ago. 2027 |
 
 **Lo que no hace:** no mira el saldo de las deudas ni sus tasas (no compite con el plan: lo de más a deudas ya está en el pago del plan); no sugiere en Tu plata ni en Hoy; no cambia nada solo.
+
+### 6bz.6 · Lo que encontró la referencia independiente de 6bz.5 (6 nov) y cómo quedaría la propuesta
+Sigue siendo **PROPUESTA, sin aprobar, sin construir** (Wilmer, 6 nov 06:04:33Z: «2. propuesta»). La referencia la escribió otro modelo solo desde el texto de 6bz.5, en fracciones exactas: `pruebas/v6bz/sugerencia_ref.py`. `pruebas/v6bz/sugerencia_compara.py` la compara con `sugerencia_regla.py`: las 7 filas de la tabla y 20,000 entradas al azar (semilla 60205) dan lo mismo, salvo 36 bordes a medio céntimo de un escalón donde la cuenta exacta y la de la app (flotantes, `Math.ceil`) difieren en ₡1 de `F`. Lo que mueve la propuesta son los huecos que encontró en el texto:
+
+| # | Hueco | Ejemplo | Propuesta |
+|---|---|---|---|
+| H1 | La sugerencia salta al cruzar un escalón: «6 meses» se reinicia en cada meta | small con ₡109,000: «Te sugiero ₡1,000»; un mes después, ya con la semana, «₡51,000» | **C2 b (recomendada):** un monto fijo, `B = ⌈e ÷ 6 ÷ U⌉ × U` («un mes de lo básico cada 6 meses»), con el mismo tope `T`. No cambia mientras no cambien lo básico ni lo que te queda. El escalón solo decide la fecha. C2 a (la de 6bz.5) queda como alternativa |
+| H2 | `n` sin tope: fechas absurdas | e ₡1,000,000, f 0, D ₡2,000: «llegás en feb. 2046» | **C7:** si `n > 12`, la línea de la fecha no sale; queda solo el monto |
+| H3 | Con `m > 0`, «Te sugiero {S} al mes» se lee como algo de más | small aparta ₡10,000 y lee «₡12,000» | Dos textos: `m = 0` «Te sugiero apartar {S} al mes.»; `m > 0` «Te sugiero subir a {S} al mes.» |
+| H4 | `D` es el del plan; «Lo que te queda» de Hoy no (Hoy cuenta lo pagado de más) | pagar de más este mes deja Hoy por debajo de `D − S` | **`D = freeCash() + m`**: lo que te queda en Hoy más lo que ya apartás. Medido en la v7.105: da lo mismo que `monthParts({budget, fund:0})` en los 7 ejemplos. Así, después de tocar el botón, Hoy muestra `D − S ≥ D ÷ 2`: la promesa vale contra la pantalla |
+| H5 | Con todas las deudas pagadas, `S.budget` se queda con el plan viejo y `D` lo sigue restando | (leído en el código: `monthParts` con `budget` usa el plan aunque no queden deudas) | Lo arregla H4: `freeCash()` ya usa lo pagado cuando no hay deudas con saldo |
+| H6 | Monedas: solo dice ₡ y $ | la app tiene ₡, $, €, £ y MX$ | `U` = ₡1,000 en colones; 1 en las demás |
+| H7 | «No alcanza» sin texto | D = ₡1,999 da tope 0 | Sin línea ni botón. La fila 1 sigue igual; con `D < 0` Hoy ya lo dice en rojo |
+| H8 | Un toque cambia el ahorro al mes sin confirmación | de ₡1,000 a ₡51,000 de un toque | **C6 (recomendada):** el botón abre la hoja chica de Ajustes «Ahorro al mes» con `S` ya escrito; la persona toca «Guardar» o sale. Es la confirmación que ya existe, sin texto nuevo |
+| H9 | No dice si la cuenta es exacta o la de la app | 36 bordes a medio céntimo | La cuenta es la de la app (flotantes, `Math.ceil`, como `savNext`). La comparación acepta esos bordes y los cuenta |
+
+**Textos que pediría (nuevos, ES y EN, ninguno aprobado):** «Te sugiero apartar {S} al mes.» · «Te sugiero subir a {S} al mes.» · «Así llegás a una semana de lo básico en {mes}.» · «Así llegás a un mes de lo básico en {mes}.» · «Así llegás a dos meses de lo básico en {mes}.» · «Así llegás a tres meses de lo básico en {mes}.» Son 6 claves enteras: el monto y la fecha van en dos renglones, sin pegar pedazos. El botón usa `wz3_use_max` («Apartar {max}»), que ya existe.
+
+**Ejemplos con C2 b y `D = freeCash() + m`** (v7.105, hoy = noviembre 2026; los `D` medidos con `loadDemo`):
+| Ejemplo | e | f | m | D | B = e ÷ 6 | T | S | Resultado |
+|---|---|---|---|---|---|---|---|---|
+| base | 800,000 | 1,800,000 | 60,000 | 101,292 | 134,000 | 50,000 | 50,000 | ya aparta ₡60,000: sin sugerencia |
+| small | 480,000 | 40,000 | 10,000 | 103,333 | 80,000 | 51,000 | 51,000 | «subir a ₡51,000»; una semana en ene. 2027 (n = 2) |
+| house | 1,100,000 | 600,000 | 50,000 | 237,083 | 184,000 | 118,000 | 118,000 | «subir a ₡118,000»; un mes en abr. 2027 (n = 5) |
+| split | 480,000 | 30,000 | 10,000 | 150,000 | 80,000 | 75,000 | 75,000 | «subir a ₡75,000»; una semana en ene. 2027 (n = 2) |
+| tight | 450,000 | 0 | 0 | −43,000 | 75,000 | 0 | 0 | no alcanza: sin línea |
+| cuotas | 430,000 | 20,000 | 10,000 | 120,000 | 72,000 | 60,000 | 60,000 | «subir a ₡60,000»; una semana en ene. 2027 (n = 2) |
+| cards | 650,000 | 150,000 | 20,000 | 113,750 | 109,000 | 56,000 | 56,000 | «subir a ₡56,000»; un mes en ago. 2027 (n = 9) |
+
+Con C2 b, small mes a mes con ₡51,000: la sugerencia se queda en ₡51,000 los 8 meses medidos (la fecha va de ene. 2027 a la siguiente meta, sin saltos).
+
+**Lo que C2 b cambia y hay que decir:** en 6 de los 7 ejemplos el tope (la mitad de lo que te queda) es el que manda. Para quien tiene poco espacio, la sugerencia es casi siempre «la mitad de lo que te queda». Si a Wilmer le parece mucho, la palanca es C3 (la mitad), no C2.
+
+**Para construirla, si Wilmer dice que sí:** la referencia y su comparación se rehacen con las convenciones aprobadas (otro modelo, desde el texto, sin ver el código), y Revisión en xhigh antes de subir.
