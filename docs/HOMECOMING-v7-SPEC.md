@@ -5271,3 +5271,51 @@ Wilmer, 6 nov 05:42:18Z: «quiero que parte del pro ofrezcamos el calculo de cua
 ### 6bf.4 · tip37 en el orden de la hoja de ahorro (Wilmer, 6 nov 06:05:52Z: «apruebo el texto»)
 - `tip37` dice en español «El día de pago, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.» y en inglés «On payday, after the basics and your debts, set your savings aside before spending on anything else. Even a little.» (antes: «Apartá el ahorro el día de pago, antes de gastar. Aunque sea poco.»). Sigue el orden del paso 1 de la hoja de ahorro: primero lo básico y las deudas, después el ahorro.
 - `tip37_nf` (6p, cobro libre) no está en el código: el cobro libre no se construyó. Su texto nuevo ya está aprobado (Wilmer, 6 nov 06:07:04Z: «dale») y quedó en la tabla de 6p: «Apenas te entra la plata, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.» / «As soon as money comes in, after the basics and your debts, set your savings aside before spending on anything else. Even a little.» Entra al código cuando se construya el cobro libre.
+
+## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; entra en la versión que siga a la v7.105, App le pone el número al unir)
+
+Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
+
+### 6bz.1 · La fila en la tarjeta del ahorro (Progreso)
+- Al final de la tarjeta «Ahorro de emergencia» de Progreso (`#fundProg`), debajo de «Siguiente paso» y «Entradas y salidas» (o debajo de «Agregué» y «Usé» cuando no hay cajitas), una fila puerta (6l F4): «¿Querés ahorrar? Acá te ayudo ›» (`cah_h`). Raya arriba, como «Ver los {n} pagos» en el historial.
+- Sale siempre: con o sin ahorro, con o sin lo básico, con o sin ahorro al mes. Solo en Progreso: Tu plata no cambia.
+- El recorrido de Progreso no cambia: el paso 3 (6az.3) ilumina de «Ahorro de emergencia» a «Agregué» y «Usé»; la fila queda fuera de lo iluminado.
+
+### 6bz.2 · La hoja
+- Arriba, como «Siguiente paso»: el chanchito (`piggy`) a la derecha, el título `cah_h` y debajo «Cualquier monto cuenta.» (`sh_fund_add_sub`, ya existe).
+- Cinco filas, sin cajitas (filas como 6ba.9 1), cada una con su rótulo y su línea chica gris:
+  1. `cah_1` «1. Apartalo cuando te pagan» · `cah_1s` «Después de lo básico y tus deudas, antes de gastar en lo demás.» · a la derecha, lo que la persona aparta al mes (`S.fund.monthly`, con `money()`, el mismo número de Ajustes › «Ahorro al mes» y de la fila del ahorro de «Tu mes»).
+     - Con ahorro al mes en 0: la fila es una puerta azul con «›»: `cah_1` y debajo `cah_1z` «Elegí cuánto, aunque sea poco.»; sin número. Tocarla abre Ajustes en el campo del ahorro al mes, como «Bajar el ahorro al mes» (`data-action="settings"`, `data-f="sFund"`).
+  2. `cah_2` «2. Guardalo aparte» · `cah_2s` «En otra cuenta que podás sacar el mismo día.»
+  3. `cah_3` «3. Anotalo acá» · `cah_3s` «Tocá «Agregué» y la barra sube.»
+  4. `cah_4` «4. Una meta a la vez» · `cah_4s` «Primero una semana de lo básico. Después 1, 2 y 3 meses.» Sin número: los montos de cada escalón ya están en «Siguiente paso», en la misma tarjeta.
+  5. `cah_5` «5. Usarlo no es fallar» · `cah_5s` «Para eso está: cuando algo se rompe o alguien se enferma.»
+- Abajo, el botón ancho «Agregué» (`sav_add`), que abre «Agregué a mi ahorro» (`shFund('add')`) encima de esta hoja; al guardar o cerrar, se vuelve a esta hoja como en cualquier hoja abierta desde otra (6e8).
+- Por qué el paso 1 dice «después de lo básico y tus deudas»: es el orden aprobado de Tu plata y del recordatorio del día de pago (`rem_pay_desc`). Apartar antes de la cuota puede dejar a alguien en mora (hallazgo del revisor de la propuesta). Por qué el paso 2 pide sacarlo el mismo día: un ahorro bloqueado (plazo, programado) no sirve para una emergencia.
+
+### 6bz.3 · Textos nuevos (12 claves, español e inglés)
+| Clave | Español | Inglés |
+|---|---|---|
+| `cah_h` | ¿Querés ahorrar? Acá te ayudo | Want to save? I can help |
+| `cah_1` | 1. Apartalo cuando te pagan | 1. Set it aside when you get paid |
+| `cah_1s` | Después de lo básico y tus deudas, antes de gastar en lo demás. | After your essentials and debts, before spending on anything else. |
+| `cah_1z` | Elegí cuánto, aunque sea poco. | Choose how much, even a little. |
+| `cah_2` | 2. Guardalo aparte | 2. Keep it separate |
+| `cah_2s` | En otra cuenta que podás sacar el mismo día. | In another account you can withdraw from the same day. |
+| `cah_3` | 3. Anotalo acá | 3. Record it here |
+| `cah_3s` | Tocá «Agregué» y la barra sube. | Tap “I added” and the bar goes up. |
+| `cah_4` | 4. Una meta a la vez | 4. One goal at a time |
+| `cah_4s` | Primero una semana de lo básico. Después 1, 2 y 3 meses. | First one week of your essentials. Then 1, 2 and 3 months. |
+| `cah_5` | 5. Usarlo no es fallar | 5. Using it isn’t a failure |
+| `cah_5s` | Para eso está: cuando algo se rompe o alguien se enferma. | That is what it is for: when something breaks or someone gets sick. |
+
+El inglés es «para ver». «Anotalo acá» (antes «aquí») va con el título de Wilmer, para no mezclar «acá» y «aquí» en la misma hoja: lo confirma Wilmer al probar.
+
+### 6bz.4 · Prueba (la escribe otro, desde este texto)
+- A 320, 390 y 440, de día y de noche, en español y en inglés, con los datos de ejemplo (`loadDemo('base')`) y con `tight` (ahorro al mes 0):
+  - la fila `cah_h` está dentro de `#fundProg`, después de las cajitas, y no hay otra en Tu plata ni en Hoy;
+  - tocarla abre la hoja: título `cah_h`, `sh_fund_add_sub`, cinco filas en orden con sus textos exactos, botón `sav_add`;
+  - con ahorro al mes > 0, el número de la fila 1 es `money(S.fund.monthly)` y es igual al de Ajustes › «Ahorro al mes»; con 0, la fila 1 no tiene número, dice `cah_1z` y tocarla abre Ajustes con el campo del ahorro al mes;
+  - el botón abre «Agregué a mi ahorro»; nada se sale por los lados, ningún error de consola;
+  - el paso 3 del recorrido de Progreso no incluye la fila.
+- Falla con la v7.105 (no hay fila).
