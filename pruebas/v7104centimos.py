@@ -24,15 +24,17 @@ Casos (SOLO=id,id):
   p074-igual   sin céntimos (B ₡1,400, monto ₡52,400): el aviso es el mismo de la v7.103, letra por letra, ES y EN
   p074-guarda  lo que se guarda al confirmar es exacto (₡50,000 + ₡1,400.40 + ₡0.40, mismo grp, extra) y es lo mismo que guarda la v7.103;
                «Deshacer el último pago» deja los tres saldos exactos y quita las tres partes
-  k038         K038 salió de la v7.104 (6bd.3, 9d5209e6): «Pagos de este mes» (shMonth) y Tu mes iguales a la v7.103, letra por letra, ES y EN,
-               día y noche, en tres estados: «k» (cuotas de ₡100.50 pagada y ₡200.50 con ₡50.50), «k3» (₡100.50 pagada, ₡0.70 y ₡99.70 a
-               medias) y «kn» (sin céntimos)
+  k038         K038 salió de la v7.104 (6bd.3, 9d5209e6) y vuelve con la propuesta 6bg: «Pagos de este mes» (shMonth) igual a la v7.103, letra
+               por letra, y Tu mes con los dos números de la hoja («Pagado ✓» = «Pagaste», «Por pagar» = «Por pagar»), ES y EN, día y noche,
+               en tres estados: «k» (cuotas de ₡100.50 pagada y ₡200.50 con ₡50.50), «k3» (₡100.50 pagada, ₡0.70 y ₡99.70 a medias) y «kn»
+               (sin céntimos: Tu mes también igual a la v7.103)
   desborde     a 320 × 568, día y noche, ES y EN: nada fuera de la hoja ni de la pantalla, y ni el aviso ni los montos cortados, en «Anotar un pago
                extra» con el aviso del ejemplo y en «Pagos de este mes»
   consola      sin errores de consola ni de página
 
 Historia de k038: la hoja dice «Pagaste ₡152» (₡101 + ₡51, redondeado por deuda) y Tu mes «Pagado ✓ −₡151» (₡151, redondeado una vez). Se probó
 igualarlos (7600732c, 5673aa5b) y la revisión 2 encontró que rompía el mes ya pagado; vuelve a Wilmer. Mientras tanto la hoja es la de la v7.103.
+Propuesta 6bg (proto/k038): la hoja sigue igual y Tu mes toma sus dos números («Pagado ✓ −₡152», «Por pagar −₡25,150» en «k»).
 
 Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome MOTORES=chromium
@@ -326,15 +328,21 @@ async def leer_mes(pg, lang):
 
 
 async def c_k038(S, R):
-    """K038 salió de la v7.104: la hoja y Tu mes, iguales a la v7.103."""
-    claves = ('big', 'lineas', 'filas', 'tu_mes', 'pagaste', 'por_pagar')
+    """K038 salió de la v7.104 (6bd.3) y vuelve con la propuesta 6bg: la hoja «Pagos de este mes» sigue igual a la v7.103, letra por letra; Tu mes
+    parte «Tus deudas» con los dos números de la hoja («Pagado ✓» = «Pagaste», «Por pagar» = «Por pagar»). Sin céntimos («kn»), Tu mes también igual
+    a la v7.103. (Antes de 6bg este caso pedía Tu mes igual a la v7.103 también con céntimos; 6bg lo cambia a propósito.)"""
+    hoja_k = ('big', 'lineas', 'filas', 'pagaste', 'por_pagar')
     for v in ('k', 'k3', 'kn'):
         for lang, tema in (('es', 'light'), ('en', 'dark'), ('es', 'dark'), ('en', 'light')):
             tg = f'{v}_{lang}_{tema}'
             pg = await S.pagina(v, lang=lang, tema=tema, caso='k038'); pr = await S.pagina(v, lang=lang, tema=tema, ref=True, caso='k038')
             m, mr = await leer_mes(pg, lang), await leer_mes(pr, lang)
             ok(R, f'control_filas_{tg}', len(m['filas']) >= 3 and any(f['done'] for f in m['filas']) and any(not f['done'] for f in m['filas']) and m['tu_mes'], m)
-            ok(R, f'hoja_y_tu_mes_iguales_a_v7103_{tg}', {k: m[k] for k in claves} == {k: mr[k] for k in claves}, {'v7104': m, 'v7103': mr})
+            ok(R, f'hoja_igual_a_v7103_{tg}', {k: m[k] for k in hoja_k} == {k: mr[k] for k in hoja_k}, {'v7104': m, 'v7103': mr})
+            tm = [abs(cifra(x['amt'])) for x in m['tu_mes']]
+            ok(R, f'tu_mes_igual_a_la_hoja_{tg}', tm == [m['pagaste'], m['por_pagar']], {'tu_mes': m['tu_mes'], 'hoja': [m['pagaste'], m['por_pagar']]})
+            if v == 'kn':
+                ok(R, f'tu_mes_igual_a_v7103_sin_centimos_{tg}', m['tu_mes'] == mr['tu_mes'], {'v7104': m['tu_mes'], 'v7103': mr['tu_mes']})
             if lang == 'es' and tema == 'light':
                 R[f'visto_{v}'] = {'pagaste': m['pagaste'], 'por_pagar': m['por_pagar'], 'filas': [(f['id'], f['amt']) for f in m['filas']], 'tu_mes': m['tu_mes']}
 
