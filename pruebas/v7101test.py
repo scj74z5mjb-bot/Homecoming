@@ -859,7 +859,9 @@ CAMBIOS_DESPUES = {
 # 6bf.5 C5 (v7.108, spec 4544b351: int_guess e int_guess_n, la línea de la tasa supuesta)
 CLAVES_DESPUES = {'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_3s', 'cah_4', 'cah_4s', 'cah_5', 'cah_5s', 'cah_h',
                   'int_end', 'int_h', 'int_lab', 'int_min', 'int_never', 'int_never_n', 'int_none', 'int_note', 'int_plan', 'int_row',
-                  'int_same', 'int_sec', 'int_slab', 'int_guess', 'int_guess_n'}
+                  'int_same', 'int_sec', 'int_slab', 'int_guess', 'int_guess_n',
+                  # 6bz.7 (v7.110, spec 6bi; Wilmer 6 nov 13:28:59Z, Q): la sugerencia del ahorro; el texto lo mide v6bz/sugerir.py
+                  'cah_sug0', 'cah_sug1', 'cah_llw', 'cah_ll1', 'cah_ll2', 'cah_ll3'}
 
 
 def cambio_aceptado(k, a, b):
