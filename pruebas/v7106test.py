@@ -35,6 +35,10 @@ Casos (SOLO=id,id corre esos):
                resta, el año al colón, «Solo el mínimo» al colón desde la base del mes y el ahorro del ejemplo quieto en ₡2,340,015 (B1)
   azar         150 estados al azar (semilla 71060; mínimos con céntimos que apenas pasan los intereses, préstamos al 0 % de turno, totales
                con céntimos), sin pagos de este mes, contra la referencia; los que no cuadran, con su estado
+               Segunda vuelta (spec 74f25e06, A1-bis y B2-bis): R3 (interés del banco ₡9,500 contra ₡9,000 estimado) y R4 (₡9,001 prellenado),
+               al colón y ahorro ₡0 con la frase; R1 (₡50,000 de más), propiedades; B2-bis con la Tarjeta pagada este mes: ₡240 y ₡240 sin frase
+  azar-mes     160 estados al azar CON pagos de este mes (normales, del banco, a medias, de más, plata extra, a deudas quitadas; semilla 71062):
+               el año al colón; el ahorro nunca negativo y es la resta; meses de tu plan = {n} de Deudas; la frase solo cuando va (B2-bis)
   bordes       no termina con una y con dos deudas (int_never, int_never_n con list_and), ahorro ₡0 (int_same), ₡0 sin la frase (todo termina
                este mes; préstamo al 0 %; B2), mínimo con céntimos sin ahorro negativo (A1), sin pagos este año (int_none, ₡0), pagos de este año
                sin intereses (₡0 con int_lab, A2), pago bajo los mínimos y plan que no termina (sin sección), sin saldo (sin sección), sin deudas
@@ -55,7 +59,7 @@ Uso (desde pruebas/):
 Imprime un JSON por caso (ok_* tienen que ser verdaderos; info_* es lo que se vio) y un resumen; termina con assert. Reloj fijo: 6 nov 2026,
 12:00 en Costa Rica. Solo Chromium. No comprobado en iPhone (letra SF Pro) ni en WebKit.
 """
-import asyncio, copy, json, os, random, re, sys, traceback
+import asyncio, copy, json, math, os, random, re, sys, traceback
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -67,6 +71,7 @@ _h = os.environ.get('V7106_HTML') or (sys.argv[1] if len(sys.argv) > 1 else os.p
 HTML = os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(_h)
 SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
 N_AZAR = int(os.environ.get('AZAR', '150'))
+N_AZAR_MES = int(os.environ.get('AZAR_MES', os.environ.get('AZAR', '160')))
 HOY = '2026-11-06'
 T.RELOJ = HOY + 'T12:00:00-06:00'
 REF.HOY = HOY
@@ -185,11 +190,111 @@ MES_BASE = {
     'mes_parte': (EJ, True, True),
     'mes_medias': (EJ, True, True),
     'mes_todos': (EJ, True, True),
-    'mes_demas': (ej_base({'d3': 9200000 - 85000}), False, True),        # 85,000 de más que su parte (215,000): plata extra
+    'mes_demas': (ej_base({'d3': 9200000 - 85000}), False, True),        # 85,000 de más que su parte (215,000): plata extra; el mes 1 del Carro abajo
     'mes_extra': (ej_base({'d1': 570000}), False, True),                 # la plata extra no vuelve a la base
     'mes_dos': (CASOS_REF['dos_deudas_minimos'], True, True),
 }
+# A1-bis (spec 74f25e06): el interés de este mes es el de tu plan en los dos lados, deuda por deuda (lo anotado más lo que falta). Donde el
+# interés anotado no es saldo de la base × tasa ÷ 1200 (el Carro de «mes_demas»: anotado ₡88,166.67 sobre ₡9,200,000, base ₡9,115,000),
+# «solo el mínimo» usa ese interés en su mes 1. En los demás «mes» el interés anotado ES el estimado sobre la base, así que no cambia nada.
+MES1 = {'mes_demas': {'d3': 88166.67}}
+
+
+def b_con_mes1(bc, mes1):
+    """«Solo el mínimo» (B y sus meses) desde la base bc, con el interés del mes 1 de las deudas de mes1 dado (A1-bis)."""
+    tot = 0; meses = 0
+    for d in bc['debts']:
+        if d['balance'] <= .005:
+            continue
+        if d['id'] in mes1:
+            it = REF.cents(mes1[d['id']]); b1 = REF.cents(d['balance'] + it)
+            pot = REF.cents(d['min'] - min(d['ins'], d['min'])); b1 = REF.cents(b1 - min(b1, pot))
+            if b1 <= .005:
+                tot += REF.to_c(it); meses = max(meses, 1); continue
+            okk, n, I = REF.solo_minimo_una(dict(d, balance=b1), d['min'])
+            assert okk
+            tot += REF.to_c(it) + REF.to_c(I); meses = max(meses, 1 + n)
+        else:
+            okk, n, I = REF.solo_minimo_una(d, d['min'])
+            assert okk
+            tot += REF.to_c(I); meses = max(meses, n)
+    return REF.show(tot), meses
+
+
 QUIETO = {'mes_parte': 2340015, 'mes_medias': 2340015, 'mes_todos': 2340015}   # B1: anotar lo que pide el plan no cambia el ahorro del ejemplo
+
+# Segunda vuelta de la Revisión (spec 74f25e06): A1-bis (el interés de este mes es el mismo en los dos lados, deuda por deuda) y B2-bis (la
+# frase solo si tu plan dura más de un mes y tiene intereses después de este mes). R3 y R4: una tarjeta, pago al mes = su mínimo = lo que se
+# anotó este mes; como la fila del mes quedó pagada, tu plan y «solo el mínimo» son el interés anotado más lo de la referencia desde el saldo
+# de hoy (el mes que viene en adelante), y son iguales: ahorro ₡0 (nunca negativo) y la frase (dura más de un mes y tiene intereses después).
+VUELTA2 = {
+    # R3: el banco cobró ₡9,500 de interés; la app estimaba 300,000 × 3 % = ₡9,000
+    'r3_banco': ({'debts': [D('t', 'Tarjeta', 'card', 300000 - (15000 - 9500), 15000, 36)], 'budget': 15000, 'method': 'snowball',
+                  'payments': [P('q1', 't', '2026-11-03', 15000, 9500)]}, 'pagado'),
+    # R4: 300,017 × 3 % = 9,000.51 → la app prellena ₡9,001 (Math.round)
+    'r4_prellenado': ({'debts': [D('t', 'Tarjeta', 'card', 300017 - (15000 - 9001), 15000, 36)], 'budget': 15000, 'method': 'snowball',
+                       'payments': [P('q2', 't', '2026-11-03', 15000, 9001)]}, 'pagado'),
+    # R1: la parte de la Tarjeta (₡140,000) más ₡50,000 de más (F5 A)
+    'r1_de_mas': (ej_con({'d1': 620000 - (190000 - 18600)}, [P('q3', 'd1', '2026-11-03', 190000, 18600)]), 'propiedades'),
+    # B2-bis con el pago de este mes: la Tarjeta (₡8,000 + ₡240) pagada; lo demás al 0 %: ₡240 y ₡240, sin la frase
+    'b2bis_pagada': ({'debts': [D('t', 'Tarjeta', 'card', 0, 10000, 36), D('a', 'Préstamo mamá', 'loan', 200000, 5000, 0)], 'budget': 15000,
+                      'method': 'snowball', 'payments': [P('q4', 't', '2026-11-03', 8240, 240)]}, 'b2bis'),
+}
+
+
+def pagado(c):
+    """Toda fila de este mes pagada con la parte del plan: tu plan = interés anotado este mes + el plan desde el saldo de hoy (el mes que viene en
+    adelante); «solo el mínimo» = el mismo interés anotado (A1-bis) + cada deuda sola desde el saldo de hoy. Meses: 1 (este mes) + los de después."""
+    ym = HOY[:7]
+    rec = sum(REF.to_c(p['interest']) for p in c['payments'] if str(p['date']).startswith(ym) and not p.get('extra'))
+    k = REF.plan_vs_minimum(c['debts'], c['budget'], c['method'])
+    A = REF.show(rec + k['plan']['intereses_c']); B = REF.show(rec + k['minimo']['intereses_c'])
+    return {'A': A, 'B': B, 'mA': 1 + k['plan']['meses'], 'mB': 1 + k['minimo']['meses'], 'despues': k['plan']['intereses_c'] > 0}
+
+
+def azar_mes(n, seed=71062):
+    """Estados al azar CON pagos de este mes (6 nov): normales (la cuota con el interés que prellena la app, o el del banco, distinto), a medias,
+    de más, «Me cayó plata extra» y a deudas quitadas. Se arman desde la base del mes: el saldo de hoy es la base menos lo que fue a capital."""
+    rnd = random.Random(seed); out = []
+    for k in range(n):
+        ds = []
+        for j in range(rnd.randint(1, 4)):
+            ty = rnd.choice(['card', 'card', 'loan', 'cuotas'])
+            if ty == 'cuotas':
+                cuota = rnd.randint(5, 40) * 1000; ds.append(D(f'c{j}', f'Cuotas {j}', 'cuotas', cuota * rnd.randint(1, 12), cuota)); continue
+            b = rnd.randint(5, 2500) * 1000 + rnd.choice([0, 0, .75, 17])
+            apr = rnd.choice([0, 18, 24, 36, 36.48, 45, round(rnd.uniform(1, 52), 2)])
+            ins = rnd.choice([0, 0, 1500]) if ty == 'loan' else 0
+            mn = max(ins + 1000, round(b * rnd.choice([.03, .05, .1]), -2) + rnd.choice([0, 0, .01]))
+            if ty == 'card' and apr > 0 and rnd.random() < .3:
+                mn = int(b * apr / 1200) + rnd.choice([1, 100, 1000, 5000]) + rnd.choice([0, .01])
+            ds.append(D(f'd{j}', f'Deuda {j}', ty, b, mn, apr, ins))
+            if rnd.random() < .15:
+                ds.append(D(f'z{j}', f'Cero {j}', 'loan', rnd.randint(10, 200) * 1000, rnd.choice([500, 1000, 5000]), 0))
+        bud = sum(REF.due_min(d) for d in ds) + rnd.choice([0, 0, 1000, 20000, 150000])
+        ps = []
+        for i, d in enumerate(ds):
+            if rnd.random() < .45:
+                continue
+            kind = rnd.choice(['normal', 'normal', 'medias', 'demas', 'extra', 'banco'])
+            est = 0 if d['type'] == 'cuotas' else math.floor(d['balance'] * d['apr'] / 1200 + .5)
+            dm = REF.due_min(d)
+            if kind == 'extra':
+                tot = min(d['balance'], rnd.randint(1, 50) * 1000)
+                ps.append(P(f'x{i}', d['id'], '2026-11-0' + str(rnd.randint(1, 6)), tot, 0, extra=True)); d['balance'] = round(d['balance'] - tot, 2); continue
+            it = est if kind != 'banco' else max(0, est + rnd.choice([-500, -1, 1, 250, 500]))
+            tot = {'normal': dm, 'banco': dm, 'medias': max(it + d['ins'] + 1, round(dm * rnd.uniform(.3, .9))), 'demas': dm + rnd.randint(1, 80) * 1000}[kind]
+            tot = min(tot, math.floor(d['balance'] + it + d['ins']))       # nunca más de lo que se debe
+            cap = tot - it - d['ins']
+            if cap < 0:
+                continue
+            ps.append(P(f'm{i}', d['id'], '2026-11-0' + str(rnd.randint(1, 6)), tot, it, d['ins']))
+            d['balance'] = round(max(0, d['balance'] - cap), 2)
+        if rnd.random() < .25:                                            # un pago este mes a una deuda quitada
+            ps.append(P('mq', 'dq', '2026-11-02', 20000, 3000, name='Quitada'))
+        ps.append(P('old', ds[0]['id'], '2026-03-03', 12000.5, 2000.25))
+        out.append({'debts': ds, 'budget': bud, 'method': rnd.choice(['snowball', 'avalanche']), 'payments': ps})
+    return out
 BORDES = {
     'never1': CASOS_REF['minimo_no_termina'],
     'never2': {'debts': [D('a', 'Tarjeta Davivienda', 'card', 1000000, 25000, 36), D('b', 'Tienda El Gallo', 'card', 500000, 15000, 48),
@@ -493,6 +598,57 @@ async def _uno(pg, c, lang, Dc, con_n=True):
     return e, vi, comparar(e, vi, lang, Dc, con_n), cambio, st
 
 
+def seccion(h, lang):
+    cmp_ = [r for r in h['runs'] if r['after']]
+    rp = next((cifra(r['val']) for r in cmp_ if not r['end'] and r['lab'] == sx(lang, 'int_plan')), None)
+    rm = next((cifra(r['val']) for r in cmp_ if not r['end'] and r['lab'] == sx(lang, 'int_min')), None)
+    sb = [b for b in h['bigs'] if b['after']]
+    en = next((r for r in cmp_ if r['end']), None)
+    linea = dict((q(a), q(b)) for a, b in en['lines']) if en else {}
+    return rp, rm, sb, linea, sx(lang, 'int_same') in q(h['text'])
+
+
+def meses_de(Dc, texto):
+    for n in range(0, 1500):
+        if tl_in(Dc, n) == texto:
+            return n
+    return None
+
+
+def propiedades(vi, lang, Dc, c):
+    """Lo que tiene que cumplirse con cualquier pago de este mes (6bf.2, A1-bis y B2-bis), sin saber los números: el ahorro nunca negativo y
+    es la resta de lo que se ve; los meses de tu plan = {n} de Deudas; la frase de «lo mismo» solo con ahorro ₡0, tu plan de más de un mes y
+    con intereses después de este mes. «Intereses después de este mes» se sabe sin la app en dos casos: SÍ si una deuda con tasa debe hoy más que
+    todo el pago al mes (no termina este mes); NO si ninguna deuda con tasa debe algo hoy. Si no, la frase no se juzga (se cuenta aparte)."""
+    h = vi['hoja']; mal = []; juzgada = True
+    if not h or not h['sec']:
+        return mal, juzgada
+    rp, rm, sb, linea, frase = seccion(h, lang)
+    if rp is None or rm is None:
+        return mal, juzgada                                                # «no termina»: sin números
+    if rm < rp:
+        mal.append(('ahorro_negativo', rp, rm))
+    if rm > rp and not (sb and cifra(sb[0]['t']) == rm - rp):
+        mal.append(('ahorro_no_es_la_resta', rp, rm, sb[0]['t'] if sb else None))
+    if rm == rp and sb:
+        mal.append(('ahorro_0_en_grande', sb[0]['t']))
+    mA = meses_de(Dc, linea.get(sx(lang, 'int_plan')))
+    if vi.get('n_deudas') is not None and mA != vi['n_deudas']:
+        mal.append(('meses_no_son_los_de_deudas', mA, vi['n_deudas']))
+    con_tasa = [d for d in c['debts'] if d['apr'] > 0 and d['type'] != 'cuotas']
+    if rm != rp or (mA is not None and mA <= 1) or not any(d['balance'] > .005 for d in con_tasa):
+        debe = False
+    elif any(d['balance'] > c['budget'] for d in con_tasa):
+        debe = True
+    else:
+        debe = None; juzgada = False
+    if debe is True and not frase:
+        mal.append(('falta_int_same', rp, rm, mA))
+    if (debe is False or rm != rp) and frase:
+        mal.append(('int_same_que_no_va', rp, rm, mA))
+    return mal, juzgada
+
+
 async def c_referencia(S, R):
     for lang in ('es', 'en'):
         pg = await S.pagina('vacio', lang=lang, caso='referencia')
@@ -519,12 +675,34 @@ async def c_referencia(S, R):
             bc, exA, exB = MES_BASE[mid]
             k = REF.plan_vs_minimum(bc['debts'], bc['budget'], bc['method'])
             info['ref_base'] = {'A': k['plan']['intereses'], 'mA': k['plan']['meses'], 'B': k['minimo']['intereses'], 'mB': k['minimo']['meses']}
+            if mid in MES1:
+                info['ref_base']['B'], info['ref_base']['mB'] = b_con_mes1(bc, MES1[mid])
+                k = copy.deepcopy(k); k['minimo']['intereses'], k['minimo']['meses'] = info['ref_base']['B'], info['ref_base']['mB']
             if exA:
                 ok(R, f'{mid}_A_al_colon_{lang}', rp == k['plan']['intereses'] and linea.get(sx(lang, 'int_plan')) == tl_in(Dc, k['plan']['meses']), info)
             if exB:
                 ok(R, f'{mid}_B_al_colon_{lang}', rm == k['minimo']['intereses'] and linea.get(sx(lang, 'int_min')) == tl_in(Dc, k['minimo']['meses']), info)
             if mid in QUIETO:
                 ok(R, f'{mid}_ahorro_quieto_{lang}', sb and cifra(sb[0]['t']) == QUIETO[mid], info)
+        # segunda vuelta de la Revisión: R3, R4, R1 y B2-bis con el pago de este mes
+        for vid, (c, modo) in VUELTA2.items():
+            await cargar(pg, de(c, lang))
+            vi = await mirar(pg, lang, Dc)
+            h = vi['hoja'] or {'runs': [], 'bigs': [], 'sec': False, 'text': ''}
+            rp, rm, sb, linea, frase = seccion(h, lang)
+            mal, _ = propiedades(vi, lang, Dc, c)
+            info = {'plan': rp, 'min': rm, 'ahorro': sb[0]['t'] if sb else None, 'frase': frase, 'terminas': linea, 'n_deudas': vi.get('n_deudas'), 'mal': mal}
+            y = REF.year_interest(c['payments'], c['debts'], HOY)
+            ok(R, f'{vid}_anio_{lang}', vi['fila'] and cifra(vi['fila']['val']) == y['total'], {'ref': y['total'], 'fila': vi['fila']})
+            ok(R, f'{vid}_propiedades_{lang}', h['sec'] and rp is not None and not mal, info)
+            if modo == 'pagado':
+                e = pagado(c); info['esperado'] = e
+                ok(R, f'{vid}_al_colon_{lang}', rp == e['A'] and rm == e['B'] and linea.get(sx(lang, 'int_plan')) == tl_in(Dc, e['mA'])
+                   and linea.get(sx(lang, 'int_min')) == tl_in(Dc, e['mB']), info)
+                ok(R, f'{vid}_ahorro_0_con_frase_{lang}', e['A'] == e['B'] and e['despues'] and rp == rm and not sb and frase, info)
+            elif modo == 'b2bis':
+                ok(R, f'{vid}_240_y_240_sin_frase_{lang}', rp == 240 and rm == 240 and not sb and not frase and (vi.get('n_deudas') or 0) > 1, info)
+            R[f'info_{vid}_{lang}'] = info
             ok(R, f'{mid}_anio_{lang}', vi['fila'] and cifra(vi['fila']['val']) == y['total'] and h['bigs'] and cifra(h['bigs'][0]['t']) == y['total'],
                {'ref': y['total'], **info})
             ok(R, f'{mid}_a_meses_{lang}', vi.get('n_deudas') is not None and linea.get(sx(lang, 'int_plan')) == tl_in(Dc, vi['n_deudas']), info)
@@ -559,6 +737,35 @@ async def c_azar(S, R):
     ok(R, 'numeros_cuadran_al_colon', not num, {'cuantos': len(num), 'primeros': num[:4]})
     ok(R, 'etiqueta_del_anio', not eti, {'cuantos': len(eti), 'primeros': eti[:2]})
     ok(R, 'hay_de_cada_tipo', all(tipos.get(k, 0) > 0 for k in ('ahorro', 'never', 'sin_seccion')) or N_AZAR < 60, tipos)
+
+
+async def c_azar_mes(S, R):
+    pg = await S.pagina('vacio', lang='es', caso='azar-mes')
+    Dc = await dic(pg, 'es')
+    malos, n_sec, n_cero, no_juzgadas, anio_mal = [], 0, 0, 0, []
+    for i, c in enumerate(azar_mes(N_AZAR_MES)):
+        try:
+            await cargar(pg, de(c, 'es'))
+            st = await estado_app(pg)
+            vi = await mirar(pg, 'es', Dc)
+        except Exception as ex:
+            malos.append({'i': i, 'excepcion': str(ex)[:200], 'estado': c}); continue
+        y = REF.year_interest(st['payments'], st['debts'], HOY)
+        if not vi['fila'] or cifra(vi['fila']['val']) != y['total']:
+            anio_mal.append({'i': i, 'fila': vi['fila'], 'ref': y['total']})
+        mal, juz = propiedades(vi, 'es', Dc, st)
+        h = vi['hoja'] or {}
+        if h.get('sec'):
+            n_sec += 1
+            rp, rm, _, _, _ = seccion(h, 'es')
+            n_cero += 1 if rp is not None and rp == rm else 0
+        no_juzgadas += 0 if juz else 1
+        if mal:
+            malos.append({'i': i, 'mal': mal, 'estado': {k: st[k] for k in ('debts', 'budget', 'method', 'payments')}})
+    R['info_estados'] = N_AZAR_MES; R['info_con_seccion'] = n_sec; R['info_ahorro_0'] = n_cero; R['info_frase_sin_juzgar'] = no_juzgadas
+    ok(R, 'ahorro_nunca_negativo_y_frase_cuando_va', not malos, {'cuantos': len(malos), 'primeros': malos[:4]})
+    ok(R, 'anio_al_colon', not anio_mal, anio_mal[:4])
+    ok(R, 'hay_secciones', n_sec >= N_AZAR_MES // 3, n_sec)
 
 
 async def c_bordes(S, R):
@@ -689,7 +896,7 @@ async def c_idioma(S, R):
     ok(R, 'espacio_fijo_antes_del_anio', all(' {year}' in (a[l].get('int_row') or '') for l in ('es', 'en')), [a['es'].get('int_row'), a['en'].get('int_row')])
 
 
-CASOS = [('ejemplo', c_ejemplo), ('referencia', c_referencia), ('azar', c_azar), ('bordes', c_bordes), ('tip37', c_tip37), ('desborde', c_desborde),
+CASOS = [('ejemplo', c_ejemplo), ('referencia', c_referencia), ('azar', c_azar), ('azar-mes', c_azar_mes), ('bordes', c_bordes), ('tip37', c_tip37), ('desborde', c_desborde),
          ('idioma', c_idioma), ('consola', None)]
 
 
