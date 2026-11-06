@@ -5226,12 +5226,13 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 Wilmer, 6 nov 05:42:18Z: «quiero que parte del pro ofrezcamos el calculo de cuanto te costó en intereses este año y como parte del producto de homecoming es mostrar que se puede ahorrar, pagar intereses y vivir mejor»; 05:45:52Z: «como puedo con el plan de pagos que homecoming le de, como ahorrar esos intereses»; 05:46:01Z: «metámoslo en la beta». Las dos partes van gratis (tarjeta, 05:46:40Z) y las dos entran en la beta (05:49:49Z: «las dos entran de una»). Reglas aprobadas el 05:52:06Z («si. ya cuando tengamos la muestra lista me avisas para verlas, aprobar y construir»). **Lugar, diseño y textos: esperan la muestra y el sí de Wilmer. No se programa antes.**
 
 ### 6bf.1 · P111: «Cuánto pagaste en intereses este año» (reglas aprobadas)
-- **Período:** el año calendario de hoy (fecha local del teléfono): del 1 de enero a hoy. Un pago con fecha de este año cuenta; uno de años pasados, no.
+- **Período:** el año calendario de hoy (fecha local del teléfono): del 1 de enero a hoy, los dos incluidos. Un pago con fecha de años pasados o con fecha después de hoy no cuenta.
 - **Qué cuenta:** solo los intereses (`interest` de cada pago). Las pólizas y los cargos (`ins`) no entran. Un pago de «Me cayó plata extra» tiene 0 de intereses. Una compra a cuotas no tiene intereses.
 - **De dónde sale:** de los pagos anotados, tal como quedaron guardados (lo que la persona escribió o lo que la app estimó con la tasa y la persona dejó). Los meses sin pagos anotados no se inventan: la frase dice «de lo que anotaste».
 - **Deudas quitadas:** sus pagos también cuentan, con el nombre que tenían.
 - **Cuenta exacta:** la suma se hace en céntimos y se redondea una sola vez para mostrarla. Si se muestra deuda por deuda, las filas suman el total que se muestra (repartido como en 6bd.3, `fitRound`).
 - Sin pagos este año: el total es ₡0 y se dice que todavía no hay pagos anotados este año.
+- **Filas:** una por deuda con intereses mayores que ₡0 este año (las de hoy en su orden, después las quitadas por su primer pago), con el nombre guardado en el pago si la deuda ya no está. Una compra a cuotas no lleva fila.
 
 ### 6bf.2 · P113: «Cuánto te ahorrás con tu plan frente a pagar solo el mínimo» (reglas aprobadas)
 - **Tu plan:** el mismo cálculo que ya compara los dos caminos en «¿Cuál me conviene?» (`simulate` con las deudas de hoy, tu pago al mes y tu camino), desde hoy hasta terminar. Sus intereses (`interest`) sin pólizas.
@@ -5240,7 +5241,9 @@ Wilmer, 6 nov 05:42:18Z: «quiero que parte del pro ofrezcamos el calculo de cua
 - **Cuándo no hay número:**
   - si tu plan no termina (`ok` falso) o el pago no cubre los mínimos: no se muestra la comparación (ya hay su aviso);
   - si con solo el mínimo alguna deuda no termina (los intereses le ganan al mínimo, o pasa de 1200 meses): no se da un número; se dice cuál no termina;
-  - si el ahorro es ₡0 (por ejemplo, una sola deuda y el pago igual a su mínimo): se dice que con tu pago de hoy el plan paga lo mismo que el mínimo.
+  - si el ahorro es ₡0 (por ejemplo, una sola deuda y el pago igual a su mínimo): se dice que con tu pago de hoy el plan paga lo mismo que el mínimo. (Con céntimos en el mínimo, el pago tiene que llegar al mínimo redondeado hacia arriba, el que la app muestra; si no, es el caso de arriba: no cubre los mínimos.)
+- **Meses de «solo el mínimo»:** los de la deuda que termina de última.
+- **Por resolver al construir, con Revisión (hallazgo 1 de la referencia, 6 nov):** «¿Cuál me conviene?» corre desde los saldos de hoy; «Terminás» de Tu plan corre desde la base del mes (F2, `planEndQ`). Con un pago normal ya anotado este mes, los dos dan meses e intereses distintos. Los meses y la fecha que muestre esta hoja tienen que ser los mismos que «Terminás» de Tu plan, y «solo el mínimo» tiene que salir de la misma base. En los datos de ejemplo dan igual.
 - **Referencia independiente:** una cuenta aparte escrita desde este texto, sin leer el código de la app, en `pruebas/` (como `mathcheck.py`), con casos de una y varias deudas, tarjetas, préstamos con pólizas, compras a cuotas, deudas que no terminan y céntimos. La app tiene que dar el mismo número al colón. Revisión (Opus xhigh) revisa la matemática.
 
 ### 6bf.3 · Dónde y cómo se ve (propuesta para la muestra; espera a Wilmer)
