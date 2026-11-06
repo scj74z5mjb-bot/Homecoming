@@ -5280,7 +5280,7 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 ### 6bg.6 · Lo que se midió y no se propone
 - **C1, «céntimos exactos»** (T y lo pagado redondeados una vez; la hoja con `fitRound`; estados como hoy). Arregla K038 cuando no hay fecha futura, pero:
   - mueve «Lo que te queda» ₡1 en 156 estados: 44 de los 3,000 realistas (2.5 % de los que tienen pagos con céntimos), arriba, en Tu mes y en Hoy. También la quincena (29) y «Lo que sigue» de Hoy con «Ya pagué» (21). Cambia alguna fila de la hoja en 315;
-  - deja «Faltan ₡0» en una fila pendiente en 15 estados (9 realistas; por ejemplo, dos cuotas de ₡22,264.49 pagadas exactas);
+  - deja «Faltan ₡0» en una fila pendiente en 15 estados (9 realistas; por ejemplo, una cuota de ₡22,264.49 pagada exacta: la fila sigue pendiente y dice «Faltan ₡0», y Hoy dice que lo que sigue es ₡1);
   - Hoy y «Ya pagué» dicen ₡1 distinto que la fila de la hoja en 85 (27 realistas; por ejemplo, Hoy ₡23,196 y la fila ₡23,197);
   - una fila pagada puede decir ₡1 menos que el historial de su deuda (₡200 por un pago de ₡200.50 que el historial muestra como ₡201);
   - no arregla los 83 con fecha futura.
