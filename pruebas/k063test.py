@@ -11,7 +11,8 @@ texto y no números). Ningún número esperado se lee de una función de la app.
 Las cuentas de aquí (todas en céntimos enteros, sin coma flotante):
   money()      Math.round a colones (las mitades suben), con «,» de miles (spec 6l T6: todo monto se muestra con money()).
   minimo()     spec C4 y 6e5 B: el mínimo que se cobra, hacia arriba a colones enteros (₡96,859.45 cuenta como ₡96,860).
-  reparto()    spec 151 (invariante 1) y C4: en el mes 1 cada deuda recibe su mínimo con los céntimos que se escribieron (o lo que debe,
+  reparto()    spec 151 (invariante 1), C4 y 6bh.3 (v7.109: ninguna fila bajo lo que cobra el banco, c, hacia arriba; piso_del_banco()):
+               en el mes 1 cada deuda recibe su mínimo con los céntimos que se escribieron (o lo que debe,
                si es menos); lo que sobra del pago al mes va a la meta (bola de nieve: la de menos saldo) y, si esa queda en cero, a la
                siguiente en el mismo mes. En pantalla, colones enteros y «la suma es exacta»: cada fila es su parte hacia abajo y los
                colones que faltan para llegar al pago al mes van a las de mayor resto (las de más céntimos). Todas las deudas son al 0 %
@@ -34,10 +35,14 @@ Casos (SOLO=id,id corre esos; un SOLO que no nombra ningún caso FALLA, no pasa 
   k5-pct       Deudas › carrusel, «{pct}% pagado» (37.6 → 37, 12.5 → 12, 0.6 → 0, 99.7 → 99)
   k6-armar     Armá tu plan: paso 2 «Terminás unos {n} meses antes que pagando solo {mins}»; paso 5 «Tus pagos», «Lo de más», «{min} pasan a {next}»
   k7-centimos  «Pagos de este mes» y las filas del paso 5: el reparto con céntimos (hacia abajo + mayor resto, suma exacta) y los mínimos hacia arriba
+               (desde la v7.109, spec 6bh.3: ninguna fila bajo su c hacia arriba; el colón sale de la que recibe lo de más)
   k8-texto     en cada pantalla que se visita (4 pestañas, Ajustes y las hojas de arriba) no hay «NaN», «undefined», «/*», «${» ni «Infinity»
   (más) consola: ningún error de consola ni de página en todo lo que se corrió
 
 Anchos: 320, 390 y 440; español e inglés; día y noche. Reloj fijo: 28 oct 2026, 10:00 en Costa Rica. Sin azar (no hay semilla que fijar).
+
+Puesta al día con la v7.109 (spec 6bh.3, K064): reparto() lleva piso_del_banco(); con la v7.107 (K063_HTML=copia) fallan k1 (proximo_C ×2) y
+k7 (pagos_del_mes y paso5_filas ×2), porque ahí el Préstamo C pide ₡30,000 de un c de ₡30,000.50. La tabla de abajo se midió antes, con la v7.107.
 
 Prueba de que puede fallar (mutantes de app/index.html en una copia: un cambio que sale UNA vez, K063_HTML=copia; 6 nov 2026, v7.107 2302b53d,
 Chromium 1243, letra del contenedor). «falla» = la prueba se pone roja con el mutante y en esas claves; con la app sin cambio, verde:
@@ -171,9 +176,35 @@ def enteros(a_cent, total_colones):
     return r
 
 
+def piso_del_banco(debts, a_cent, r):
+    """spec 6bh.3 (K064, v7.109; 88dd1e5e, 8d6e0ab8): «La parte que se muestra de cada deuda nunca es menor que c redondeado hacia arriba al
+    colón» (c = lo que el banco cobra este mes: la póliza y el mínimo, sin pasar de lo que se debe; aquí al 0 % y sin póliza, mín(mínimo, saldo)),
+    y una que termina este mes nunca baja de lo que falta para terminarla, hacia arriba. «El colón que hace falta sale de la deuda que recibe lo
+    de más (la de más "lo de más" primero)», que no termina este mes y sin bajar de su propio piso; «si no hay, el total sube».
+    a_cent: lo que recibe cada una (céntimos); r: las filas de enteros(). Devuelve las filas con la regla."""
+    r = list(r)
+    cc = [min(c(d['min']), c(d['balance'])) for d in debts]
+    termina = [a_cent[i] > 0 and a_cent[i] >= c(d['balance']) for i, d in enumerate(debts)]
+    piso = [-(-(a_cent[i] if termina[i] else cc[i]) // 100) if a_cent[i] > 0 else 0 for i in range(len(debts))]
+    for i in range(len(debts)):
+        while r[i] < piso[i]:
+            r[i] += 1
+            dan = sorted([j for j in range(len(debts)) if j != i and not termina[j] and a_cent[j] - cc[j] > 0 and r[j] - 1 >= piso[j]],
+                         key=lambda j: (-(a_cent[j] - cc[j]), j))
+            if dan:
+                r[dan[0]] -= 1
+    return r
+
+
 def reparto(debts, pago_colones, metodo='snowball'):
-    """las filas del mes 1 en colones enteros (sin pagos este mes)."""
+    """las filas del mes 1 en colones enteros (sin pagos este mes): spec 151 (suma exacta) y, desde la v7.109, 6bh.3 (ninguna bajo c hacia arriba)."""
     a = mes_de([c(d['balance']) for d in debts], [c(d['min']) for d in debts], c(pago_colones), metodo)
+    return piso_del_banco(debts, a, enteros(a, colones_redondo(sum(a))))
+
+
+def enteros_v7108():
+    """control: la regla de antes (solo spec 151) en el caso C, para que la prueba vea que 6bh.3 cambia algo."""
+    a = mes_de([c(d['balance']) for d in DEUDAS_C], [c(d['min']) for d in DEUDAS_C], c(PAGO_C), 'snowball')
     return enteros(a, colones_redondo(sum(a)))
 
 
@@ -252,6 +283,8 @@ def pago(id, debt, date, total, interest=0, ins=0, **k):
 # C: tres deudas al 0 % con mínimos con céntimos. Mínimos C4: 10,001 + 20,001 + 30,001 = 60,003. Pago al mes 70,003.
 # Mes 1: Tarjeta A (la meta, menos saldo) 10,000.10 + 10,001.70 = 20,001.80; B 20,000.70; C 30,000.50 → restos .80/.70/.50, suma 2:
 # filas 20,002 / 20,001 / 30,000 (con Math.round darían 20,002 / 20,001 / 30,001 = 70,004).
+# Desde la v7.109 (spec 6bh.3, K064): C no puede pedir menos que su c hacia arriba (₡30,000.50 → ₡30,001); el colón sale de A, la que recibe
+# lo de más (₡10,001.70): filas 20,001 / 20,001 / 30,001 = 70,003.
 DEUDAS_C = [deuda('a', 'Tarjeta A', 50000, 10000.10, 12), deuda('b', 'Tarjeta B', 400000, 20000.70, 20),
             deuda('k', 'Préstamo C', 900000, 30000.50, 3, type='loan')]
 PAGO_C = 70003
@@ -363,7 +396,7 @@ JS_PASO = ("n=>{closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.s
 # ---------------------------------------------------------------- casos
 async def c_proximo(N, R):
     """Hoy › «Tu próximo pago»: el monto grande es la parte del mes de la primera deuda sin pagar (por día de pago)."""
-    esp_c = reparto(DEUDAS_C, PAGO_C)                       # [20002, 20001, 30000]
+    esp_c = reparto(DEUDAS_C, PAGO_C)                       # [20001, 20001, 30001] (6bh.3; hasta la v7.108, [20002, 20001, 30000])
     sig_c = min(range(3), key=lambda i: DEUDAS_C[i]['due'])  # el Préstamo C (día 3)
     esp_i = reparto(BASE_I, PAGO_I)                         # [45000, 25000]; la A ya se pagó con 45,000
     casos = [('C', estado('es', 'light'), 390, DEUDAS_C[sig_c]['name'], esp_c[sig_c]),
@@ -492,9 +525,10 @@ async def c_armar(N, R):
 
 
 async def c_centimos(N, R):
-    """El reparto con céntimos (hacia abajo + mayor resto, suma exacta) en «Pagos de este mes» y en las filas del paso 5."""
+    """El reparto con céntimos (hacia abajo + mayor resto, suma exacta; piso del banco de 6bh.3) en «Pagos de este mes» y en las filas del paso 5."""
     esp = reparto(DEUDAS_C, PAGO_C)
-    ok(R, 'modelo_suma_exacta', sum(esp) == PAGO_C and esp == [20002, 20001, 30000], esp)
+    # 6bh.3 (K064, v7.109): C sube a su c hacia arriba (30,001) y A, la que recibe lo de más, da el colón; hasta la v7.108, [20002, 20001, 30000]
+    ok(R, 'modelo_suma_exacta', sum(esp) == PAGO_C and esp == [20001, 20001, 30001] and enteros_v7108() == [20002, 20001, 30000], esp)
     porid = {d['id']: money(esp[i]) for i, d in enumerate(DEUDAS_C)}
     for lang, tema, W in (('es', 'light', 390), ('en', 'dark', 440)):
         pg = await N.abrir(estado(lang, tema), W, caso='k7-centimos'); tg = f'{W}_{lang}_{tema}'
