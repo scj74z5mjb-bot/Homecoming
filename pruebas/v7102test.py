@@ -15,7 +15,7 @@ Casos (SOLO=id,id):
                         «Pagaste en total» debajo del número, con el color de .hint (nunca arriba); el total sigue siendo la suma de los pagos
   pays-b         6bb.3  shPays (Progreso): «Historial de pagos» es el título de la hoja y «Pagaste en total» va debajo del número, color de .hint
   idioma         6bb.2  bg_de_total en ES y EN con el texto del spec; ES y EN con las mismas claves; la única clave nueva frente a la v7.101 es
-                        bg_de_total y ningún otro texto cambia
+                        bg_de_total y ningún otro texto cambia, salvo los de CAMBIOS_DESPUES con el texto exacto de su spec (wi_no_plan, 6bd.1)
   desborde       6bb    a 320 × 568, día y noche, ES y EN: las hojas de 6bb sin nada fuera de la hoja
   consola        —      sin errores de consola ni de página
 (La caché homecoming-v7.102 de 6bb.4 no se prueba aquí: sw.js no viaja con el index.html que se prueba.)
@@ -149,6 +149,20 @@ async def c_pays_b(S, R):
         await _b(pg, R, f'{v}_{lang}_{tema}', lang, T.cuentas(T.estado(v)['payments']), titulo_hoja=True)
 
 
+# textos que cambiaron después, con su spec: un cambio de estos se acepta solo si dice exactamente lo del spec (en los dos idiomas); cualquier otro
+# texto distinto de la referencia sigue fallando
+CAMBIOS_DESPUES = {
+    'wi_no_plan': {'spec': '6bd.1 (v7.104, Wilmer 6 nov 02:22:13Z y 02:28:30Z)',
+                   'es': 'Con tu pago de ahora la deuda no empieza a bajar. Primero hay que subir el pago.',
+                   'en': "With your current payment, the debt won't start going down. You need to raise your payment first."},
+}
+
+
+def cambio_aceptado(k, a):
+    c = CAMBIOS_DESPUES.get(k)
+    return bool(c) and a['es'].get(k) == c['es'] and a['en'].get(k) == c['en']
+
+
 async def c_idioma(S, R):
     pg = await S.pagina(caso='idioma'); pr = await S.pagina(ref=True, caso='idioma')
     q = "()=>JSON.parse(JSON.stringify({es:I18N.es,en:I18N.en}))"
@@ -158,8 +172,9 @@ async def c_idioma(S, R):
     ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
     ok(R, 'solo_bg_de_total_es_nueva', set(a['es']) - set(b['es']) == {'bg_de_total'} and set(a['en']) - set(b['en']) == {'bg_de_total'} and not set(b['es']) - set(a['es']),
        {'nuevas': sorted(set(a['es']) - set(b['es'])), 'quitadas': sorted(set(b['es']) - set(a['es']))})
-    dist = [k for k in b['es'] if k in a['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k))]
+    dist = [k for k in b['es'] if k in a['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and not cambio_aceptado(k, a)]
     ok(R, 'ningun_texto_cambiado', not dist, dist[:10])
+    R['info_cambios_aceptados'] = [k for k in b['es'] if k in a['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and cambio_aceptado(k, a)]
 
 
 HOJAS = [('grupo_comida', 'base', "shBgList('comida')"), ('grupo_otros', 'base', "shBgList('otros')"), ('todo', 'base', "shBgList('all')"),
