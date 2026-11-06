@@ -66,7 +66,7 @@ Medido en la maqueta, a 440 px: Progreso pasa de 2,229 a 1,785 px.
 - Con «reducir movimiento», aparece sin salto.
 - Fotos: tarrito-logro-dia.jpg y -noche.jpg.
 
-## 6cb.2 · Opción Y2 (para que Wil compare con Y; Fable la prefiere)
+## 6cb.2 · Y2: ELEGIDA por Wil (6 nov 17:36:26Z). Reemplaza el orden de 6cb donde difiere
 - «91 h» es el único número grande. Los montos de «Tus intereses» y de «Ahorro de emergencia» bajan un tamaño (1.625rem).
 - En Ahorro de emergencia, las dos cajitas pasan a dos filas finas con ›: «Siguiente paso · faltan ₡12,308 ›» y «Entradas y salidas · 0 ›». La tarjeta baja de 507 a 418 px, y Progreso de 1,799 a 1,701 px.
 - Sin texto nuevo. Fable: «Entradas y salidas 0» se ve raro en las dos versiones.
