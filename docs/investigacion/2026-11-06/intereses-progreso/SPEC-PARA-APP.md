@@ -1,6 +1,6 @@
 # Para el spec de App: textos de la hoja de intereses y Progreso «Y»
 
-Decidido por Wil en el hilo de fotos, 6 nov: 16:41:36Z «Sí, los 9» (reemplazan los textos de C3, C5 y C8 de 6bf.5) y 16:41:47Z Progreso = Y. Diseño no escribe en proto/*; App copia esto a su spec (propuesta de número: 6bf.6 y 6cb) y lo construye. Maqueta de referencia: `int2.js` y `lay.js` en esta carpeta.
+Decidido por Wil en el hilo de fotos, 6 nov: 16:41:36Z «Sí, los 9» (reemplazan los textos de C3, C5 y C8 de 6bf.5); 16:41:47Z Progreso = Y; 16:43:26Z sí definitivo a P111 y P113 con «Sí, y esconder la nota C8». Diseño no escribe en proto/*; App copia esto a su spec (propuesta de número: 6bf.6 y 6cb) y lo construye. Maqueta de referencia: `int2.js` y `lay.js` en esta carpeta.
 
 ## 6bf.6 · La hoja de intereses con menos texto (reemplaza 6bf.3 y los textos de 6bf.5)
 
@@ -12,7 +12,7 @@ Orden de la hoja:
    - ahorro ₡0 (mismas condiciones que hoy: el plan dura más de un mes y tiene intereses después de este): `int_same` en negrita, en vez del número;
    - una o varias deudas no terminan con solo el mínimo: `int_never` o `int_never_n` en negrita, sin filas de comparación.
 4. Filas «Con tu plan» (`int_plan`) y «Solo el mínimo» (`int_min`) con los intereses a la derecha; debajo del rótulo, en gris chico, `int_end` con `tlIn(meses)`. No van en el caso «no termina».
-5. Nota gris: `int_from` + espacio + `int_def`. En el caso «no termina», solo `int_def`.
+5. Nota gris: `int_from` + espacio + `int_def`. **En el caso «no termina» no sale ninguna nota** (Wil, 16:43:26Z: «Sí, y esconder la nota C8»).
 6. Si hay tasas supuestas (`aprAssumed`), en su propia línea gris: `int_guess` o `int_guess_n`. Sale también en «no termina».
 
 Se van: `int_sec`, `int_slab`, `int_note` y el bloque «Terminás» con sus dos renglones.
