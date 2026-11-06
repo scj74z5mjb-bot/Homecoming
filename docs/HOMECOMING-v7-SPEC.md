@@ -5268,3 +5268,39 @@ El inglés es «para ver». «Anotalo acá» (antes «aquí») va con el título
   - el botón abre «Agregué a mi ahorro»; nada se sale por los lados, ningún error de consola;
   - el paso 3 del recorrido de Progreso no incluye la fila.
 - Falla con la v7.105 (no hay fila).
+
+### 6bz.5 · PROPUESTA, sin aprobar: la app sugiere cuánto apartar (Wilmer, 6 nov 05:44:43Z: «el app tiene que sugerir con los numeros que el usuario meta»)
+**No se construye sin el sí de Wilmer a cada convención (C1 a C6).** Es matemática nueva: sigue el proceso de 13 oct (convenciones aprobadas antes; el grande construye; otro modelo escribe una referencia desde este texto sin ver el código; una prueba compara las dos con entradas al azar; Revisión en xhigh).
+
+**Datos de entrada (ya existen; ninguno nuevo):**
+- `e` = lo básico al mes (`S.essentials`); `f` = el ahorro hoy (`S.fund.balance`); `m` = el ahorro al mes (`S.fund.monthly`).
+- `D` = lo que te queda al mes sin apartar nada: te llega − lo básico − gastos del año al mes − pago a deudas del plan. Es la misma cuenta del «podés apartar hasta {max}» del paso 3 de Armá tu plan: `monthParts({budget:S.budget, fund:0})`, `D = inc − ess − yr − debt`, con su mismo redondeo. Usa el pago del plan, no lo pagado este mes, para que la sugerencia no cambie a lo largo del mes.
+- La meta y lo que falta salen de `savNext()` tal cual: el siguiente escalón (una semana = e × 12 ÷ 52, después e, 2e, 3e) y `F` = `Math.ceil(escalón − f)`.
+
+**La regla:**
+1. Sin lo básico (`e` ≤ 0): no hay sugerencia (ya sale `sav_need_ess`).
+2. Con los tres meses (`f` ≥ 3e − 0,005, el margen de 6q.9 b): no hay sugerencia.
+3. `U` = la unidad de redondeo: ₡1,000 en colones; $1 en dólares. **[C1]**
+4. `B` = lo que hace falta para llegar al escalón en **6 meses** **[C2]**: `B = ⌈F ÷ 6 ÷ U⌉ × U` (hacia arriba, para que en 6 meses se llegue).
+5. `T` = el tope: **la mitad** de `D` **[C3]**, hacia abajo: `T = ⌊máx(0, D) × 0,5 ÷ U⌋ × U`. La mitad es la misma regla del aguinaldo (6o.2 c: «al ahorro, hasta la mitad»). Así la sugerencia nunca se come todo lo que te queda.
+6. `S = mín(B, T)`.
+7. Si `S < U`: no alcanza para sugerir; la app no dice monto **[C4: texto]**.
+8. Si `m ≥ S`: ya apartás eso o más; no hay sugerencia (la app nunca sugiere bajar el ahorro).
+9. Si no: la sugerencia es `S` al mes, y el mes en que llegás al escalón es el de `savNext` con `S` en vez de `m`: `n = ⌈F ÷ S⌉` meses desde el mes de hoy (día 1 del mes de hoy + n meses), en el formato corto de la app.
+
+**Dónde y cómo [C5]:** en la hoja «¿Querés ahorrar? Acá te ayudo», debajo de la fila 1, una línea y un botón:
+- «Te sugiero {S} al mes: llegás a {escalón} en {mes}.» (texto nuevo; {escalón} = «una semana de lo básico», «un mes de lo básico», «dos meses…», «tres meses…»: cuatro claves enteras, sin pegar pedazos).
+- Botón «Apartar {S}» (`wz3_use_max`, ya existe). Al tocarlo, `S.fund.monthly = S`, se guarda y sale el aviso de siempre. **[C6: ¿pide confirmación?]** Cambia «Lo que te queda» en Hoy y en Tu plata, como cambiar el ahorro al mes en Ajustes.
+
+**Ejemplos (datos de ejemplo de la app, medidos en la v7.105 el 6 nov 2026; hoy = noviembre 2026; salen de `pruebas/v6bz/sugerencia_regla.py`):**
+| Ejemplo | e | f | m | D | Escalón · F | B | T | S | Resultado |
+|---|---|---|---|---|---|---|---|---|---|
+| base | 800,000 | 1,800,000 | 60,000 | 101,292 | tres meses · 600,000 | 100,000 | 50,000 | 50,000 | ya aparta 60,000: sin sugerencia |
+| small | 480,000 | 40,000 | 10,000 | 103,333 | una semana · 70,770 | 12,000 | 51,000 | 12,000 | «Te sugiero ₡12,000»: llegás en 6 meses, may. 2027 |
+| house | 1,100,000 | 600,000 | 50,000 | 237,083 | un mes · 500,000 | 84,000 | 118,000 | 84,000 | ₡84,000: 6 meses, may. 2027 |
+| split | 480,000 | 30,000 | 10,000 | 150,000 | una semana · 80,770 | 14,000 | 75,000 | 14,000 | ₡14,000: 6 meses, may. 2027 |
+| tight | 450,000 | 0 | 0 | −43,000 | una semana · 103,847 | 18,000 | 0 | 0 | no alcanza: sin monto |
+| cuotas | 430,000 | 20,000 | 10,000 | 120,000 | una semana · 79,231 | 14,000 | 60,000 | 14,000 | ₡14,000: 6 meses, may. 2027 |
+| cards | 650,000 | 150,000 | 20,000 | 113,750 | un mes · 500,000 | 84,000 | 56,000 | 56,000 | ₡56,000: el tope manda, 9 meses, ago. 2027 |
+
+**Lo que no hace:** no mira el saldo de las deudas ni sus tasas (no compite con el plan: lo de más a deudas ya está en el pago del plan); no sugiere en Tu plata ni en Hoy; no cambia nada solo.
