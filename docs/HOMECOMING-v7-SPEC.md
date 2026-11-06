@@ -2569,7 +2569,7 @@ En «Cuando te pagan, en este orden» (`moneyTop()`), cada fila tiene un nombre 
 - **b.** Qué cajita lleva cada caso y el rótulo nuevo «Más intereses» para cuando la plata extra sube los intereses (8e.8; la maqueta no tiene ese caso): tabla T5, decidida con la A de [65-P2] (Wilmer, 20 oct).
 - **c.** Donde la maqueta pega dos frases, la app usa una clave entera (6n.1 e). Son tres: `wi_c_paid1_next`, `wi_c_paidn_next` y `wi_c_all_fund` (tabla T2).
 - **d.** Los números salen de lo mismo que hoy: `dm`, `di`, `amt`, `half`, `f − v` y los meses de `shWhatIf()`, con 17c y 8e.8 (la maqueta usa la cuenta de la v7.57). Ninguna cuenta nueva. **[Revisión R5]**
-- **e.** Sin cambios: el caso sin «Pongo un pago extra» (8d.5), «Primero hay que cubrir tus pagos…» (`wi_short`), «Con tu pago de ahora el plan no termina…» (`wi_no_plan`), «Sin ingreso y sin ahorro…» (`wi_job_zero`), la falta de lo básico (`until_need_ess`) y la instrucción de cómo anotarlo (`wi_extra_how`, 6n.12 b).
+- **e.** Sin cambios: el caso sin «Pongo un pago extra» (8d.5), «Primero hay que cubrir tus pagos…» (`wi_short`), «Con tu pago de ahora el plan no termina…» (`wi_no_plan`; desde 6bd.1, «…la deuda no empieza a bajar…»), «Sin ingreso y sin ahorro…» (`wi_job_zero`), la falta de lo básico (`until_need_ess`) y la instrucción de cómo anotarlo (`wi_extra_how`, 6n.12 b).
 - **f.** Las frases largas que las cajitas reemplazan se borran (unas 24 claves: `wi_extra_paid1`, `wi_extra_paidn`, `wi_extra_gain*`, `wi_extra_all*`, `wi_extra_spill*`, `wi_extra_r*`, `wi_extra_none*`, `wi_raise_r`, `wi_surprise_cover`, `wi_surprise_part`, `wi_surprise_same`, `wi_job_r`), cada una solo si ya nadie la usa.
 - **g.** Commit propio, después de todo lo demás.
 
@@ -5174,3 +5174,15 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 ### 6bc.4 · Cómo se prueba
 - Prueba de otro agente que falle con la v7.102: el color de la barra por grupo y gris en Otros; la fila con grupos, su monto igual al total de las hojas, que abre la hoja de todo; sin desbordes a 320 en día y noche, ES y EN.
 - Caché `homecoming-v7.103`. No comprobado en el iPhone.
+
+## 6bd, v7.104 (6 nov) · K053, P074 y K038
+
+### 6bd.1 · K053: «el plan no termina» pasa a «la deuda no empieza a bajar»
+- Decidido: Wilmer, 6 nov 02:22:13Z, eligió la B de la maqueta de Diseño (`diseno/k053-plan-no-termina/B.jpg`, commit e34604a4): «Ok, entonces la B es hacer el cambio».
+- `wi_no_plan` (¿Y si…?: plata extra, me sube el salario y gasto sorpresa) dice en español «Con tu pago de ahora la deuda no empieza a bajar. Primero hay que subir el pago.» Inglés propuesto, espera el sí de Wilmer: «With your current payment the debt doesn't start going down. First the payment has to go up.» No se sube sin ese sí.
+- No cambia: la matemática (`simulate`, su regla de `ok:false` cuando el saldo no baja en un mes con el pago completo), cuándo sale el aviso, `wz2_never` de Armá tu plan, y lo que dicen Hoy y Deudas. Corrige 6n.e (punto «Sin cambios»), que nombraba la frase vieja.
+- Por qué: en planes que crecen unos meses y después bajan (D1 de Revisión: termina en 278 meses), «no termina» era falso. «No empieza a bajar» describe lo que el motor mira.
+
+### 6bd.2 · Un plan largo y normal no lleva el aviso (Wilmer, 02:22:13Z: «digamos que sea una hipoteca a 23 años, entonces ahí tenemos que cubrir ese escenario»)
+- Una hipoteca de unos 276 meses (23 años) cuya cuota cubre los intereses y la póliza baja desde el mes 1. El plan termina (`ok:true`) y ninguna pantalla dice «no termina», «no empieza a bajar», «no termina de bajar» ni «no cubre los intereses»: ¿Y si…? (las tres opciones), Armá tu plan, Hoy, Deudas, Tu plata y Progreso, en español y en inglés.
+- Prueba fija de otro agente, con reloj fijo. Tiene que fallar si el aviso sale para ese plan (por ejemplo, con un motor que marque `ok:false` en planes de más de 240 meses).
