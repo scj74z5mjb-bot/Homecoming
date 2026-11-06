@@ -5305,7 +5305,7 @@ Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con e
 ### 6bz.2 · La hoja
 - Arriba, como «Siguiente paso»: el chanchito (`piggy`) a la derecha, el título `cah_h` y debajo «Cualquier monto cuenta.» (`sh_fund_add_sub`, ya existe).
 - Cinco filas, sin cajitas (filas como 6ba.9 1), cada una con su rótulo y su línea chica gris:
-  1. `cah_1` «1. Apartalo cuando te pagan» · `cah_1s` «Después de lo básico y tus deudas, antes de gastar en lo demás.» · a la derecha, lo que la persona aparta al mes (`S.fund.monthly`, con `money()`, el mismo número de Ajustes › «Ahorro al mes» y de la fila del ahorro de «Tu mes»).
+  1. `cah_1` «1. Apartalo el día de pago» (v7.109, 6bh.7; antes «1. Apartalo cuando te pagan») · `cah_1s` «Después de lo básico y tus deudas, antes de gastar en lo demás.» · a la derecha, lo que la persona aparta al mes (`S.fund.monthly`, con `money()`, el mismo número de Ajustes › «Ahorro al mes» y de la fila del ahorro de «Tu mes»).
      - Con ahorro al mes en 0: la fila es una puerta azul con «›»: `cah_1` y debajo `cah_1z` «Elegí cuánto, aunque sea poco.»; sin número. Tocarla abre Ajustes en el campo del ahorro al mes, como «Bajar el ahorro al mes» (`data-action="settings"`, `data-f="sFund"`).
   2. `cah_2` «2. Guardalo aparte» · `cah_2s` «En otra cuenta que podás sacar el mismo día.»
   3. `cah_3` «3. Anotalo acá» · `cah_3s` «Tocá «Agregué» y la barra sube.»
@@ -5318,7 +5318,7 @@ Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con e
 | Clave | Español | Inglés |
 |---|---|---|
 | `cah_h` | ¿Querés ahorrar? Acá te ayudo | Want to save? I can help |
-| `cah_1` | 1. Apartalo cuando te pagan | 1. Set it aside when you get paid |
+| `cah_1` | 1. Apartalo el día de pago | 1. Set it aside on payday |
 | `cah_1s` | Después de lo básico y tus deudas, antes de gastar en lo demás. | After your essentials and debts, before spending on anything else. |
 | `cah_1z` | Elegí cuánto, aunque sea poco. | Choose how much, even a little. |
 | `cah_2` | 2. Guardalo aparte | 2. Keep it separate |
@@ -5391,6 +5391,10 @@ El español no cambia. Inglés nuevo (propuesta en `/mnt/project-files/app/k005-
 - Lugares, para que ninguna pantalla diga otro número de la misma cuota: «Sus datos» de la hoja de la deuda (cuota, pago mínimo, pago al mes); la fila de cada deuda en Deudas (`cuo_row`, `per_mo_amt` y el mínimo de tarjetas y préstamos); el aviso de Hoy «Desde {month} te quedan {amount} más al mes» (suma de `minUp`); y el recordatorio de calendario (`rem_desc`).
 - No cambia: lo guardado (d.min sigue con céntimos), la matemática del motor, lo que pide la fila (6bh.3), el campo al editar (muestra lo que la persona escribió) ni el encabezado «Tus cuotas», que ya suma lo que pide cada fila (`dueMin`). Sin texto nuevo.
 - Prueba (la escribe otro): con d.min de ₡5,072.38 y ₡67,089.25, la hoja, la fila de Deudas y la fila de «Pagos de este mes» dicen el mismo número; sin céntimos, igual que la v7.109 antes de esto; falla con 671e86f9.
+
+### 6bh.7 · `cah_1` dice «día de pago» (Wilmer, 6 nov 20:33:46Z: «me parece», la recomendada)
+- `cah_1` «1. Apartalo cuando te pagan» / «1. Set it aside when you get paid» chocaba con 6l S D3 (palabras que sirven sin salario: «tu día de pago»); lo encontró `v758test` p06.
+- Ahora: ES «1. Apartalo el día de pago» · EN «1. Set it aside on payday». Nada más cambia.
 
 ### 6bh.4 · Lo que tiene que medir la prueba (la escribe otro, con una referencia independiente escrita desde este texto)
 - **Estados al azar** (deudas con y sin céntimos en saldo, mínimo, cuota y póliza; tarjetas, préstamos, cuotas; pagos completos, a medias, de más, «Sí, era todo», extra, de deudas quitadas, de la bienvenida, con fecha futura de este mes y del mes que viene; días 1, 15, 28 y el último; ES y EN; PRO con quincena) y **varios meses seguidos (al menos 6)**: cada mes la persona paga lo que la app le dice en «Ya pagué» (lo que trae la hoja), a veces a medias o de más, y el reloj avanza al mes siguiente.
