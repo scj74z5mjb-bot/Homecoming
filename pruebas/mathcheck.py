@@ -390,7 +390,7 @@ async def main():
     for (today_ds,pays,budget,method,start_ds),rows in zip(p6_cases,res7):
         inicio=[dict(d) for d in start_ds]; ref=sim(inicio,budget,method); cob=cobro_mes1(inicio,budget); plan=split(ref[5],cob,termina(inicio,ref[3])) if ref[5] else [due_min(d) for d in inicio]; por={r[0]:r for r in rows}
         for i,d in enumerate(start_ds):
-            T=sum(p['total'] for p in pays if p['debt']==d['id'] and not p.get('extra') and p['date']=='@mes'); u=math.ceil(cob[i]-1e-9)-cob[i]; falta=max(0,plan[i]-math.floor(T+u+.5),math.ceil(cob[i]-T-1e-9)); r=por.get(d['id'])   # 6bh.3: Faltan = máx(0, parte − (pagado + u) redondeado, c − pagado hacia arriba); p6_n+=1
+            T=sum(p['total'] for p in pays if p['debt']==d['id'] and not p.get('extra') and p['date']=='@mes'); tm=termina(inicio,ref[3])[i] if ref[5] else False; u=(math.ceil(cob[i]-1e-9)-cob[i]) if T>=cob[i]-.005 and not tm else 0; falta=max(0,plan[i]-math.floor(T+u+.5),math.ceil(cob[i]-T-1e-9),math.ceil(ref[5][i]-T-1e-9) if tm else 0); r=por.get(d['id']); p6_n+=1   # 6bh.3 (daf0c08b, precisión 2): Faltan = máx(0, parte − (pagado + u) al colón, c − pagado hacia arriba, lo que falta para terminar hacia arriba); u solo con c pagado y sin terminar
             if T>0 and falta>0: p6_partial+=1
             if falta>0: good=r is not None and not r[2] and abs(r[1]-falta)<=1 and abs(r[3]-T)<=1
             elif T>0: good=r is not None and r[2]
@@ -441,5 +441,5 @@ async def main():
          'faltan_scenarios':faltan_n,'faltan_mismatches':faltan_bad,'faltan_first_in_rank':faltan_first,'faltan_extra_while_own_debts':faltan_extra,
          'fecha_quieta_scenarios':fq_n,'fecha_quieta_mismatches':fq_bad,'fecha_quieta_pagos':fq_kinds,'fecha_quieta_examples':fq_ex}
     print(json.dumps(out,ensure_ascii=False))
-    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0 and fq_bad==0 and fq_n>200 and min(fq_kinds.values())>10 and faltan_n>0 and faltan_bad==0 and faltan_first==0 and faltan_extra==0 and p6_bad==0 and p6z_bad==0 and p6_partial>20 and u2_bad==0 and u2b_bad==0 and u2_rows_bad==0 and d1_bad==0 and min(d1_modes.values())>10 and u2_n>60 and u2_rows_n>20, out
+    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0 and fq_bad==0 and fq_n>200 and min(fq_kinds.values())>10 and faltan_n>0 and faltan_bad==0 and faltan_first==0 and faltan_extra==0 and p6_bad==0 and p6z_bad==0 and p6_partial>20 and p6_n>p6_partial and u2_bad==0 and u2b_bad==0 and u2_rows_bad==0 and d1_bad==0 and min(d1_modes.values())>10 and u2_n>60 and u2_rows_n>20, out
 asyncio.run(main())
