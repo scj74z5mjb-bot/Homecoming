@@ -155,7 +155,14 @@ CAMBIOS_DESPUES = {
     'wi_no_plan': {'spec': '6bd.1 (v7.104, Wilmer 6 nov 02:22:13Z y 02:28:30Z)',
                    'es': 'Con tu pago de ahora la deuda no empieza a bajar. Primero hay que subir el pago.',
                    'en': "With your current payment, the debt won't start going down. You need to raise your payment first."},
+    'tip37': {'spec': '6bf.4 (v7.106, Wilmer 6 nov 06:05:52Z: «apruebo el texto»)',
+              'es': 'El día de pago, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.',
+              'en': 'On payday, after the basics and your debts, set your savings aside before spending on anything else. Even a little.'},
 }
+# claves nuevas después, con su spec (cada una nombrada con `clave` en el spec): 6bz (v7.107, hoja de ahorro) y 6bf.3 (v7.106, intereses)
+CLAVES_DESPUES = {'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_3s', 'cah_4', 'cah_4s', 'cah_5', 'cah_5s', 'cah_h',
+                  'int_end', 'int_h', 'int_lab', 'int_min', 'int_never', 'int_never_n', 'int_none', 'int_note', 'int_plan', 'int_row',
+                  'int_same', 'int_sec', 'int_slab'}
 
 
 def cambio_aceptado(k, a):
@@ -170,7 +177,7 @@ async def c_idioma(S, R):
     ok(R, 'bg_de_total_es_en', a['es'].get('bg_de_total') == TEXTO['es'] and a['en'].get('bg_de_total') == TEXTO['en'],
        {'es': a['es'].get('bg_de_total'), 'en': a['en'].get('bg_de_total')})
     ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
-    ok(R, 'solo_bg_de_total_es_nueva', set(a['es']) - set(b['es']) == {'bg_de_total'} and set(a['en']) - set(b['en']) == {'bg_de_total'} and not set(b['es']) - set(a['es']),
+    ok(R, 'solo_bg_de_total_es_nueva', set(a['es']) - set(b['es']) - CLAVES_DESPUES == {'bg_de_total'} and set(a['en']) - set(b['en']) - CLAVES_DESPUES == {'bg_de_total'} and not set(b['es']) - set(a['es']),
        {'nuevas': sorted(set(a['es']) - set(b['es'])), 'quitadas': sorted(set(b['es']) - set(a['es']))})
     dist = [k for k in b['es'] if k in a['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and not cambio_aceptado(k, a)]
     ok(R, 'ningun_texto_cambiado', not dist, dist[:10])

@@ -37,7 +37,8 @@ CASOS (6aa.4; SOLO=<caso> corre uno):
                             cero:0.40; deshacer vuelve exacto (con su cero).
   otra_en_campo_dos (390, ES) ₡1,400 de más con otra deuda elegida en el campo: extra_pass nombra la del campo ({next}) y la parte 2 va a esa.
   mas_que_todo   (390, ES)  más que todo: extra_over_all en rojo y no se anota; justo todo + ₡0,50 sí se anota, sin parte de céntimos.
-  centimos       (390, ES)  lo que sobra es ₡0,60: la tercera parte es de céntimos y se anota.
+  centimos       (390, ES)  lo que sobra es ₡0,60: la tercera parte es de céntimos y se anota. Desde la v7.104 (spec 6bd.3) el aviso dice
+                            «los otros ₡120,001 así: ₡120,000 a … y ₡1 a …» (las partes suman el {rest}); antes, ₡120,001 + ₡1.
   una_deuda      (320, ES)  una sola deuda, y tres con dos en ₡0: extra_over_one, sin campo, no se anota.
   ingles         (390, EN)  dos partes en inglés: extra_pass, f_extra_rest, confirm_extra_pass y pay_toast_n de 6aa.3.
 
@@ -158,12 +159,34 @@ def horas_modelo(E0, rep):
     return piso_horas(c0 + sum(k for _, k, _ in rep['partes'])) - piso_horas(c0)
 
 
+def repartir_6bd3(partes, T):
+    """Spec 6bd.3 (v7.104), en céntimos enteros: cada parte con su parte entera; los colones que faltan para T, de a uno, primero a las que
+    mostrarían ₡0 teniendo céntimos, después a las de mayor fracción, en empate la que va primero; si sobran, se quitan desde la última."""
+    c = [int(math.floor(x * 100 + .5 + 1e-7)) for x in partes]
+    o = [x // 100 for x in c]
+    d = T - sum(o)
+    cand = sorted((i for i, x in enumerate(c) if x > 0), key=lambda i: (0 if o[i] == 0 else 1, -(c[i] % 100), i))
+    k = 0
+    while d > 0 and cand:
+        o[cand[k % len(cand)]] += 1; d -= 1; k += 1
+    i = len(o) - 1
+    while d < 0 and any(o):
+        if o[i] > 0:
+            o[i] -= 1; d += 1
+        i = (i - 1) % len(o)
+    return o
+
+
 def aviso_esperado(lang, nombres, elegida, rep, monto):
+    """Desde la v7.104 (spec 6bd.3, P074): {rest} es lo que se anota en las otras deudas (lo que sobra hasta ₡0,50 no se anota) y las partes
+    que se muestran suman ese {rest} redondeado (repartir_6bd3). Antes (v7.84–v7.103): {rest} = monto − saldo y cada parte redondeada sola."""
     P = rep['partes']
-    kw = dict(name=nombres[elegida], balance=plata(P[0][1]), rest=plata(rep['rest']))
+    rest = cents(sum(k for _, k, _ in P[1:]))
+    kw = dict(name=nombres[elegida], balance=plata(P[0][1]), rest=plata(rest))
     if len(P) == 2:
         return tx(lang, 'extra_pass', next=nombres[P[1][0]], **kw)
-    piezas = [tx(lang, 'wi_part', amount=plata(k), name=nombres[i]) for i, k, _ in P[1:]]
+    vis = repartir_6bd3([k for _, k, _ in P[1:]], int(math.floor(rest + .5 + 1e-7)))
+    piezas = [tx(lang, 'wi_part', amount=f'₡{a:,}', name=nombres[i]) for (i, _, _), a in zip(P[1:], vis)]
     partes = piezas[0] if len(piezas) == 1 else tx(lang, 'list_and', a=', '.join(piezas[:-1]), b=piezas[-1])
     return tx(lang, 'extra_pass_n', parts=partes, **kw)
 

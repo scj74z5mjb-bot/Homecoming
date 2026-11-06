@@ -9,31 +9,30 @@ se quitan de a uno desde la última). Las partes del pago extra salen de 6aa.2 (
 que muestra la hoja). Los textos se arman con las claves del diccionario (extra_pass_n, wi_part, list_and), no con el código de la hoja.
 
 Casos (SOLO=id,id):
-  regla        la función fitRound(v,T) que nombra el spec da lo mismo que reparto() en 14 vectores (el ejemplo de P074, empates, partes de ₡0 con
-               céntimos, más partes de céntimos que colones, sin céntimos igual a la parte entera, colones de más)
-  p074         «Anotar un pago extra» (shExtra), ES y EN: el ejemplo del spec (A ₡50,000; B ₡1,400.40; C ₡80,000; monto ₡51,400.80 → «los otros
-               ₡1,401 … ₡1,400 a B y ₡1 a C»); cuatro deudas (B ₡1,000.60, C ₡500.70, D ₡80,000; monto ₡51,501.50); más partes de céntimos que
-               colones (C y D de ₡0.40); el texto entero igual al armado aquí; las partes mostradas suman el {rest} mostrado; ninguna en ₡0 con
-               céntimos si hay colones para dárselos
+  regla        la función fitRound(v,T) que nombra el spec da lo mismo que reparto() en 17 vectores (el ejemplo de P074, empates, partes de ₡0 con
+               céntimos, más partes de céntimos que colones, sin céntimos igual a la parte entera, colones de más, y A3 de la revisión 2:
+               ₡38,800.70 y ₡32,010.70 empatan en céntimos enteros, la primera gana)
+  p074         «Anotar un pago extra» (shExtra), ES y EN; {rest} es lo que se anota en las otras deudas (6bd.3, revisión 2):
+               · p3: el ejemplo del spec (A ₡50,000; B ₡1,400.40; C ₡80,000; monto ₡51,400.80 → «los otros ₡1,401 … ₡1,400 a B y ₡1 a C»);
+               · p4: cuatro deudas (B ₡1,000.60, C ₡500.70, D ₡80,000; monto ₡51,501.50);
+               · p4z: más partes de céntimos que colones (C y D de ₡0.40);
+               · a3 (A3): B ₡38,800.70 y C ₡32,010.70, monto ₡120,811.40 → ₡38,801 a B y ₡32,010 a C;
+               · a4 (A4): B ₡1,000 y C ₡500, monto ₡51,500.50 (₡0.50 no se anota) → «los otros ₡1,500 … ₡1,000 a B y ₡500 a C», no «₡1,001»;
+               · p2: dos deudas (extra_pass), B ₡1,000.30, monto ₡51,000.70 (₡0.40 no se anota) → «los otros ₡1,000», no «₡1,001».
+               El texto entero igual al armado aquí; las partes mostradas suman el {rest} mostrado; ninguna en ₡0 con céntimos si hay colones para
+               dárselos; una parte en colones enteros dice ese monto (no más de lo que la deuda debe)
   p074-igual   sin céntimos (B ₡1,400, monto ₡52,400): el aviso es el mismo de la v7.103, letra por letra, ES y EN
   p074-guarda  lo que se guarda al confirmar es exacto (₡50,000 + ₡1,400.40 + ₡0.40, mismo grp, extra) y es lo mismo que guarda la v7.103;
                «Deshacer el último pago» deja los tres saldos exactos y quita las tres partes
-  k038         «Pagos de este mes» (shMonth), spec 6bd.3 corregido el 6 nov (99301349), ES y EN, día y noche, con datos reales:
-               · «k», el ejemplo del spec: cuotas de ₡100.50 (pagada con ₡100.50) y ₡200.50 (₡50.50 pagado) y una tarjeta;
-               · «k3»: tres cuotas, una pagada con ₡100.50 y dos a medias con ₡0.70 y ₡99.70 (la de ₡0 con céntimos va primero);
-               · «kn»: lo mismo que «k» sin céntimos.
-               «Pagaste» = «Pagado ✓» de Tu mes y «Por pagar» = «Por pagar» de Tu mes; cada fila muestra lo de reparto(): lo pagado de cada fila
-               (lo anotado en los pagos sembrados, sin redondear por deuda) repartido para sumar el «Pagado» de Tu mes, y lo que falta (las
-               filas pendientes de la v7.103, que son colones enteros) para sumar su «Por pagar»; «Faltan» dice lo de su fila; Tu mes no cambia
-               desde la v7.103; sin céntimos, la hoja igual a la v7.103
+  k038         K038 salió de la v7.104 (6bd.3, 9d5209e6): «Pagos de este mes» (shMonth) y Tu mes iguales a la v7.103, letra por letra, ES y EN,
+               día y noche, en tres estados: «k» (cuotas de ₡100.50 pagada y ₡200.50 con ₡50.50), «k3» (₡100.50 pagada, ₡0.70 y ₡99.70 a
+               medias) y «kn» (sin céntimos)
   desborde     a 320 × 568, día y noche, ES y EN: nada fuera de la hoja ni de la pantalla, y ni el aviso ni los montos cortados, en «Anotar un pago
                extra» con el aviso del ejemplo y en «Pagos de este mes»
   consola      sin errores de consola ni de página
 
-De dónde sale k038 así (barrido de 12,000 estados al azar en la v7.103): monthPayments() siempre da colones enteros y la suma de la hoja ya era
-el total de Tu mes; el ₡1 que se ve está en cómo se parte: la hoja decía «Pagaste ₡152» (₡101 + ₡51, redondeado por deuda) y Tu mes «Pagado ✓
-−₡151» (₡151, redondeado una vez). El spec se corrigió (6bd.3, K038) y esta prueba pide que los dos digan lo mismo.
-Nota: si una fila tiene pagos que redondean a ₡0 (menos de ₡0.50), el código de 7600732c le cuenta 0 pagado; el spec dice «lo anotado». No se prueba.
+Historia de k038: la hoja dice «Pagaste ₡152» (₡101 + ₡51, redondeado por deuda) y Tu mes «Pagado ✓ −₡151» (₡151, redondeado una vez). Se probó
+igualarlos (7600732c, 5673aa5b) y la revisión 2 encontró que rompía el mes ya pagado; vuelve a Wilmer. Mientras tanto la hoja es la de la v7.103.
 
 Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome MOTORES=chromium
@@ -41,7 +40,7 @@ Uso (desde pruebas/):
   V7104C_HTML=/ruta/index.html python v7104centimos.py  (otra versión; o el primer argumento)
   V7103_REF=/ruta/index.html  (la v7.103 para comparar; si no, `git show f08eda38:app/index.html`)
   FONTCONFIG_FILE=$PWD/letra-angosta.conf python v7104centimos.py
-Falla con la v7.103 (regla, p074, k038). No comprobado en iPhone (letra SF Pro) ni en WebKit.
+Falla con la v7.103 (regla, p074) y con 5673aa5b (regla: A3; p074: a3, a4, p2; k038). No comprobado en iPhone (letra SF Pro) ni en WebKit.
 """
 import asyncio, atexit, json, os, shutil, subprocess, sys, tempfile, traceback
 
@@ -113,8 +112,9 @@ VECTORES = [  # (partes, T, lo que tiene que dar, para qué)
     ([12, 0, 7], 19, [12, 0, 7], 'enteros con ceros'),
     ([10.20, 20.30], 29, [10, 19], 'sobra un colón: se quita de la última'),
     ([0.60], 1, [1], 'una sola parte de céntimos'),
-    ([149, 25001], 25151, [150, 25001], 'sin céntimos y falta un colón (el Por pagar de Tu mes): la primera'),
-    ([100.50, 0.70, 99.70], 201, [100, 1, 100], 'k3: la de ₡0 con céntimos, después la de mayor fracción'),
+    ([149, 25001], 25151, [150, 25001], 'sin céntimos y falta un colón: la primera'),
+    ([100.50, 0.70, 99.70], 201, [100, 1, 100], 'la de ₡0 con céntimos, después la de mayor fracción'),
+    ([38800.70, 32010.70], 70811, [38801, 32010], 'A3: fracciones en céntimos enteros, empate: la primera'),
 ]
 for _v, _t, _e, _m in VECTORES:
     assert reparto(_v, _t) == _e, (_m, reparto(_v, _t), _e)   # la propia cuenta de la prueba
@@ -131,8 +131,13 @@ DEUDAS_P = {
     'p3n': [('a', 'Tarjeta Azul', 50000), ('b', 'Préstamo Beto', 1400), ('c', 'Tienda Cora', 80000)],
     'p4':  [('a', 'Tarjeta Azul', 50000), ('b', 'Préstamo Beto', 1000.60), ('c', 'Tienda Cora', 500.70), ('e', 'Banco Eme', 80000)],
     'p4z': [('a', 'Tarjeta Azul', 50000), ('b', 'Préstamo Beto', 1000.40), ('c', 'Tienda Cora', 0.40), ('e', 'Banco Eme', 0.40)],
+    'a3':  [('a', 'Tarjeta Azul', 50000), ('b', 'Préstamo Beto', 38800.70), ('c', 'Tienda Cora', 32010.70)],
+    'a4':  [('a', 'Tarjeta Azul', 50000), ('b', 'Préstamo Beto', 1000), ('c', 'Tienda Cora', 500)],
+    'p2':  [('a', 'Tarjeta Azul', 50000), ('b', 'Préstamo Beto', 1000.30)],
 }
-MONTO_P = {'p3': '51400.80', 'p3n': '52400', 'p4': '51501.50', 'p4z': '51001.20'}
+MONTO_P = {'p3': '51400.80', 'p3n': '52400', 'p4': '51501.50', 'p4z': '51001.20', 'a3': '120811.40', 'a4': '51500.50', 'p2': '51000.70'}
+# lo que el spec dice a mano para la revisión 2 (además del oráculo): (rest mostrado, {id: parte mostrada})
+A_MANO = {'a3': (70811, {'b': 38801, 'c': 32010}), 'a4': (1500, {'b': 1000, 'c': 500}), 'p2': (1000, {'b': 1000})}
 
 
 def estado(v='p3', lang='es'):
@@ -172,7 +177,10 @@ async def tx(pg, k, lang):
 
 
 async def aviso_esperado(pg, lang, nombre, saldo, rest_t, partes):
-    """extra_pass_n con {parts} = wi_part unidas con list_and (6aa.1), cada monto ya entero."""
+    """extra_pass_n con {parts} = wi_part unidas con list_and (6aa.1), cada monto ya entero; con una sola otra deuda, extra_pass con {next}."""
+    if len(partes) == 1:
+        tpl = await tx(pg, 'extra_pass', lang)
+        return norm(tpl.replace('{name}', nombre).replace('{balance}', saldo).replace('{rest}', money(rest_t)).replace('{next}', partes[0][0]))
     wi, la, tpl = await tx(pg, 'wi_part', lang), await tx(pg, 'list_and', lang), await tx(pg, 'extra_pass_n', lang)
     L = [wi.replace('{amount}', money(a)).replace('{name}', n) for n, a in partes]
     pa = L[0] if len(L) < 2 else la.replace('{a}', ', '.join(L[:-1])).replace('{b}', L[-1])
@@ -218,7 +226,7 @@ async def c_regla(S, R):
 
 async def c_p074(S, R):
     for lang in ('es', 'en'):
-        for v in ('p3', 'p4', 'p4z'):
+        for v in ('p3', 'p4', 'p4z', 'a3', 'a4', 'p2'):
             tg = f'{v}_{lang}'
             pg = await S.pagina(v, lang=lang, caso='p074')
             h = await abrir_extra(pg, v)
@@ -235,13 +243,20 @@ async def c_p074(S, R):
             ok(R, f'aviso_{tg}', h['t'] == texto, {'visto': h['t'], 'esperado': texto})
             # lo que muestra la hoja, leído del texto: cada «₡N a Nombre» y el {rest}
             vistos = []
-            for i, _ in P6:
+            for i, _ in (P6 if len(P6) > 1 else []):
                 wi = (await tx(pg, 'wi_part', lang)).replace('{name}', nombres[i])
                 pre, post = wi.split('{amount}')
                 j = h['t'].find(post) if post else -1
                 k = h['t'].rfind('₡', 0, j) if j >= 0 else -1
                 vistos.append(cifra(h['t'][k:j]) if k >= 0 else None)
+            if len(P6) == 1:
+                vistos = [cifra(h['t'][h['t'].find(money(rest_t)):])] if money(rest_t) in h['t'] else [None]
             ok(R, f'partes_suman_rest_{tg}', None not in vistos and sum(vistos) == rest_t and money(rest_t) in h['t'], {'partes': vistos, 'rest': rest_t})
+            enteras = [(i, x) for x, (i, k) in zip(vistos, P6) if cts(k) % 100 == 0 and x != round(k)]
+            ok(R, f'parte_entera_dice_su_monto_{tg}', not enteras, {'distintas': enteras, 'partes_exactas': P6})
+            if v in A_MANO:
+                rt, por = A_MANO[v]
+                ok(R, f'como_dice_el_spec_{tg}', rest_t == rt and dict(zip([i for i, _ in P6], vistos)) == por, {'rest': rest_t, 'partes': dict(zip([i for i, _ in P6], vistos)), 'spec': A_MANO[v], 'aviso': h['t']})
             sin_cero = [x for x, (_, k) in zip(vistos, P6) if x == 0 and k > 0]
             if v != 'p4z':
                 ok(R, f'ninguna_en_0_con_centimos_{tg}', not sin_cero, vistos)
@@ -310,56 +325,18 @@ async def leer_mes(pg, lang):
     return m
 
 
-def pagado_anotado(v):
-    """Lo anotado este mes por deuda (pagos normales sembrados), sin redondear."""
-    out = {}
-    for p in estado(v)['payments']:
-        if not p.get('extra') and p['date'].startswith(HOY[:7]) and p['date'] <= HOY:
-            out[p['debt']] = out.get(p['debt'], 0) + cts(p['total'])
-    return {k: x / 100 for k, x in out.items()}
-
-
-def partes_tu_mes(tm, paid_k):
-    pag = sum(abs(cifra(x['amt'])) for x in tm if x['sm'] == paid_k)
-    return pag, sum(abs(cifra(x['amt'])) for x in tm if x['sm'] != paid_k)
-
-
 async def c_k038(S, R):
+    """K038 salió de la v7.104: la hoja y Tu mes, iguales a la v7.103."""
+    claves = ('big', 'lineas', 'filas', 'tu_mes', 'pagaste', 'por_pagar')
     for v in ('k', 'k3', 'kn'):
-        anot = pagado_anotado(v)
         for lang, tema in (('es', 'light'), ('en', 'dark'), ('es', 'dark'), ('en', 'light')):
             tg = f'{v}_{lang}_{tema}'
             pg = await S.pagina(v, lang=lang, tema=tema, caso='k038'); pr = await S.pagina(v, lang=lang, tema=tema, ref=True, caso='k038')
             m, mr = await leer_mes(pg, lang), await leer_mes(pr, lang)
-            paid_k = norm(await tx(pg, 'yv_row_paid', lang))
-            tm_pag, tm_pend = partes_tu_mes(m['tu_mes'], paid_k)
-            ids = [f['id'] for f in m['filas']]
-            ok(R, f'control_filas_{tg}', ids == [f['id'] for f in mr['filas']] and len(ids) >= 3 and any(f['done'] for f in m['filas'])
-               and any(not f['done'] and f['id'] in anot for f in m['filas']) and tm_pag > 0, {'v7104': m, 'v7103': mr})
-            ok(R, f'tu_mes_igual_a_v7103_{tg}', m['tu_mes'] == mr['tu_mes'], {'v7104': m['tu_mes'], 'v7103': mr['tu_mes']})
-            # el oráculo: lo pagado de cada fila (lo anotado) para sumar «Pagado» de Tu mes; lo que falta (filas pendientes de la v7.103) para su «Por pagar»
-            pid = [i for i in ids if anot.get(i, 0) > 0]
-            pend_ref = {f['id']: cifra(f['amt']) for f in mr['filas'] if not f['done']}
-            lid = [i for i in ids if i in pend_ref]
-            ep = dict(zip(pid, reparto([anot[i] for i in pid], tm_pag)))
-            el = dict(zip(lid, reparto([pend_ref[i] for i in lid], tm_pend)))
-            esp = [ep[f['id']] if f['done'] else el[f['id']] for f in m['filas']]
-            vis = [cifra(f['amt']) for f in m['filas']]
-            info = {'hoja': {'pagaste': m['pagaste'], 'por_pagar': m['por_pagar'], 'filas': list(zip(ids, vis))},
-                    'tu_mes': {'pagado': tm_pag, 'por_pagar': tm_pend}, 'esperado_filas': list(zip(ids, esp)),
-                    'v7103': {'pagaste': mr['pagaste'], 'por_pagar': mr['por_pagar'], 'filas': [(f['id'], cifra(f['amt'])) for f in mr['filas']]}}
-            ok(R, f'pagaste_es_pagado_de_tu_mes_{tg}', m['pagaste'] == tm_pag, info)
-            ok(R, f'por_pagar_es_el_de_tu_mes_{tg}', m['por_pagar'] == tm_pend, info)
-            ok(R, f'filas_del_reparto_{tg}', vis == esp, info)
-            ok(R, f'filas_suman_el_titular_{tg}', m['por_pagar'] == sum(x for x, f in zip(vis, m['filas']) if not f['done'])
-               and m['pagaste'] == sum(x for x, f in zip(vis, m['filas']) if f['done']) + sum(ep[i] for i in pid if i in el), info)
-            faltan = [(f['sm'], norm((await tx(pg, 'mp_left', lang)).replace('{amount}', f['amt']))) for f in m['filas'] if not f['done'] and f['id'] in anot]
-            ok(R, f'faltan_dice_lo_de_su_fila_{tg}', faltan and all(a == b for a, b in faltan), faltan)
-            if v == 'kn':
-                ok(R, f'sin_centimos_igual_a_v7103_{tg}', {k: m[k] for k in ('big', 'lineas', 'filas', 'tu_mes')} == {k: mr[k] for k in ('big', 'lineas', 'filas', 'tu_mes')},
-                   {'v7104': m, 'v7103': mr})
+            ok(R, f'control_filas_{tg}', len(m['filas']) >= 3 and any(f['done'] for f in m['filas']) and any(not f['done'] for f in m['filas']) and m['tu_mes'], m)
+            ok(R, f'hoja_y_tu_mes_iguales_a_v7103_{tg}', {k: m[k] for k in claves} == {k: mr[k] for k in claves}, {'v7104': m, 'v7103': mr})
             if lang == 'es' and tema == 'light':
-                R[f'visto_{v}'] = info
+                R[f'visto_{v}'] = {'pagaste': m['pagaste'], 'por_pagar': m['por_pagar'], 'filas': [(f['id'], f['amt']) for f in m['filas']], 'tu_mes': m['tu_mes']}
 
 
 async def c_desborde(S, R):
