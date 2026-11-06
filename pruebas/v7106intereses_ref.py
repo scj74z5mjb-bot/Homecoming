@@ -5,12 +5,21 @@ Regla 12: la escribió un agente que NO va a construir la v7.106, solo desde el 
 la app (simulate, dueMin, fitRound). Del motor reusa `pruebas/mathcheck.py` (ya es una reimplementación aparte): cents, rank, rank_x, due_min
 y sim, que se toman de ese archivo sin correr sus pruebas. La parte «solo el mínimo» está escrita aquí, aparte de sim.
 
-Qué calcula:
-  year_interest(payments, debts, today)  6bf.1 · total en céntimos de `interest` de los pagos con fecha de este año (del 1 de enero a hoy),
-        deudas quitadas incluidas (con el `name` del pago), `ins` fuera; se redondea una vez; filas por deuda repartidas con fit_round (6bd.3).
+Qué calcula (spec 6bf después de la Revisión xhigh del 6 nov, commit 1f756c84; ver «Cambios» abajo):
+  year_interest(payments, debts, today)  6bf.1 · pagos con fecha de este año (del 1 de enero a hoy), deudas quitadas incluidas (con el `name`
+        del pago). Cada pago aporta lo que se ve en su fila del historial: round(total − pólizas) − round(capital), con capital =
+        max(0, total − intereses − pólizas) y round = la mitad hacia arriba (B3). El total y cada fila son sumas de esos enteros (sin fitRound).
+        Filas: deudas con más de ₡0. Sin pagos este año: `sin_pagos_este_anio`; con pagos pero ₡0, no (A2).
   plan_vs_minimum(debts, budget, method) 6bf.2 · intereses de tu plan (sim, con lo que pasa de una deuda a otra) y de «solo el mínimo»
-        (cada deuda sola paga su due_min de hoy cada mes; nada pasa a otra; lo que sobra el último mes se pierde; tope 1200 meses;
-        si el saldo no baja en un mes, no termina). Cada uno se redondea una vez; el ahorro es la resta de los dos números mostrados.
+        (cada deuda sola paga cada mes su `min` de hoy tal cual, con céntimos, como el motor en tu plan (A1); nada pasa a otra; lo que sobra
+        el último mes se pierde; tope 1200 meses; si el saldo no baja en un mes, no termina). Cada uno se redondea una vez; el ahorro es la
+        resta de los dos números mostrados. `frase_mismo`: ahorro ₡0 con intereses (tu plan > ₡0) y más de un mes por delante (B2).
+        Los dos salen de los saldos que se le pasan: para la base del mes (B1), quien llama pasa los saldos con que empezó el mes.
+
+Cambios del 6 nov (Revisión xhigh, /mnt/project-files/revision/v7106-revision-xhigh-2026-11-06.md): B3 (el año como el historial; antes
+suma en céntimos y fitRound), A1 (`min` con céntimos; antes due_min hacia arriba, y la propiedad «mínimo ≥ plan» fallaba con un mínimo como
+₡25,000.01 y una deuda al 0 % de turno, caso que el generador nunca armaba: ahora lo arma), A2, B2, y la fila de ₡0 de la compra a cuotas
+(C2/C4: ya no sale). Los casos nuevos: minimo_centimos (A1), tres_pagos_centimos (B3), solo_cuotas (B2).
 
 Casos: los datos de ejemplo (sample() de la app, volcados con el reloj fijo en 2026-11-06 12:00 de Costa Rica; VOLCAR=1 vuelve a volcarlos
 de la app y comprueba que no cambiaron), ocho casos hechos a mano y 400 al azar (semilla fija) para las propiedades.
@@ -92,35 +101,40 @@ def fit_round(parts_c, T):
 
 
 # ---------------------------------------------------------------- 6bf.1 · P111
+def interes_del_pago(p):
+    """Lo que se ve en la fila del historial (6bf.1, B3): round(total − pólizas) − round(capital), capital = max(0, total − intereses − pólizas)."""
+    tot, it, ins = to_c(p.get('total', 0)), to_c(p.get('interest', 0)), to_c(p.get('ins', 0))
+    return show(tot - ins) - show(max(0, tot - it - ins))     # show: Math.round, la mitad hacia arriba (también con negativos)
+
+
 def year_interest(payments, debts, today=HOY):
     y = today[:4]
     names = {d['id']: d.get('name', d['id']) for d in debts}
     order = [d['id'] for d in debts]
-    rows = {}; total = 0; futuros = 0; ins_fuera = 0; otros_anios = 0
+    rows = {}; total = 0; futuros = 0; ins_fuera = 0; otros_anios = 0; n = 0; first = {}
     for p in payments:
         dt = str(p.get('date', ''))
         if dt[:4] != y:
             otros_anios += 1
             continue
-        if dt > today:                                    # «del 1 de enero a hoy»: uno de este año con fecha después de hoy no cuenta
-            futuros += to_c(p.get('interest', 0))
+        if dt[:10] > today:                               # «del 1 de enero a hoy»: uno de este año con fecha después de hoy no cuenta
+            futuros += interes_del_pago(p)
             continue
+        n += 1
         did = p.get('debt')
-        if did not in rows:
-            rows[did] = 0
-            if did not in names:
-                names[did] = p.get('name') or did         # deuda quitada: el nombre que tenía (lo trae el pago)
-                order.append(did)
-        it = to_c(p.get('interest', 0))
-        rows[did] += it; total += it
+        if did not in names:
+            names[did] = p.get('name') or did             # deuda quitada: el nombre que tenía (lo trae el pago)
+        if did not in first or dt < first[did]:
+            first[did] = dt
+        it = interes_del_pago(p)
+        rows[did] = rows.get(did, 0) + it; total += it
         ins_fuera += to_c(p.get('ins', 0))
-    ids = [i for i in order if i in rows]
-    T = show(total)
-    shown = fit_round([rows[i] for i in ids], T)
-    return {'total_c': total, 'total': T, 'sin_pagos_este_anio': not ids,
-            'filas': [{'debt': i, 'name': names[i], 'quitada': i not in {d['id'] for d in debts}, 'exacto_c': rows[i], 'muestra': s}
-                      for i, s in zip(ids, shown)],
-            'polizas_fuera_c': ins_fuera, 'pagos_de_otros_anios': otros_anios, 'intereses_con_fecha_despues_de_hoy_c': futuros}
+    hoy_ids = [d['id'] for d in debts]
+    quitadas = sorted([i for i in rows if i not in hoy_ids], key=lambda i: first[i])   # las quitadas por su primer pago (sort estable)
+    ids = [i for i in hoy_ids + quitadas if rows.get(i, 0) > 0]
+    return {'total': total, 'sin_pagos_este_anio': n == 0, 'pagos_este_anio': n,
+            'filas': [{'debt': i, 'name': names[i], 'quitada': i not in hoy_ids, 'muestra': rows[i]} for i in ids],
+            'polizas_fuera_c': ins_fuera, 'pagos_de_otros_anios': otros_anios, 'intereses_con_fecha_despues_de_hoy': futuros}
 
 
 # ---------------------------------------------------------------- 6bf.2 · P113
@@ -146,7 +160,7 @@ def solo_minimo_una(d, pago):
 
 def solo_minimo(debts):
     vivas = [d for d in debts if d['balance'] > .005]
-    pagos = {d['id']: due_min(d) for d in vivas}
+    pagos = {d['id']: d['min'] for d in vivas}          # A1: el mínimo tal cual, con céntimos (como lo paga el motor en tu plan)
     if MUTANTE == 'rollover':                             # MAL a propósito: lo que pagaba la que terminó pasa a la siguiente
         ok, n, I, _, _, _, _ = sim(vivas, sum(pagos.values()), 'snowball')
         return {'filas': [{'debt': d['id'], 'name': d['name'], 'pago': pagos[d['id']], 'termina': ok, 'meses': n, 'intereses': I} for d in vivas],
@@ -177,6 +191,7 @@ def plan_vs_minimum(debts, budget, method):
     else:
         a = r['minimo']['intereses'] - r['plan']['intereses']
         r['ahorro'] = a; r['caso'] = 'mismo' if a == 0 else 'ahorro'
+        r['frase_mismo'] = a == 0 and r['plan']['intereses'] > 0 and (r['plan']['meses'] or 0) > 1     # B2
     if r['ahorro'] is not None and r['plan']['meses'] is not None and r['minimo']['meses'] is not None:
         r['meses_antes'] = r['minimo']['meses'] - r['plan']['meses']
     return r
@@ -240,6 +255,15 @@ CASOS = [
     ('dos_deudas_minimos', 'Dos deudas y el pago igual a la suma de los mínimos: solo tu plan pasa lo de la que termina a la otra', {
         'debts': [D('t1', 'Tarjeta', 'card', 60000, 15000, 36), D('l1', 'Préstamo', 'loan', 900000, 30000, 18)],
         'budget': 45000, 'method': 'snowball', 'payments': []}),
+    ('minimo_centimos', 'A1: mínimo de ₡25,000.01 y un préstamo al 0 % de turno; pago = los mínimos que muestra la app (₡26,001): ahorro ≥ 0', {
+        'debts': [D('l1', 'Préstamo mamá', 'loan', 50000, 1000, 0), D('t1', 'Tarjeta', 'card', 500000, 25000.01, 45)],
+        'budget': 26001, 'method': 'snowball', 'payments': []}),
+    ('tres_pagos_centimos', 'B3: tres pagos de ₡1,000.50 con ₡10.50 de interés: ₡33, lo mismo que el historial (no ₡32)', {
+        'debts': [D('t1', 'Tarjeta', 'card', 30000, 1000.50, 24)], 'budget': 1001, 'method': 'snowball',
+        'payments': [P('k1', 't1', '2026-08-02', 1000.50, 10.50), P('k2', 't1', '2026-09-02', 1000.50, 10.50), P('k3', 't1', '2026-10-02', 1000.50, 10.50)]}),
+    ('solo_cuotas', 'B2: solo compras a cuotas: tu plan y el mínimo ₡0, sin la frase de «lo mismo»; pagos este año sin intereses: ₡0 con pagos', {
+        'debts': [D('c1', 'Cuotas tele', 'cuotas', 180000, 30000), D('c2', 'Cuotas cel', 'cuotas', 60000, 10000)], 'budget': 80000, 'method': 'snowball',
+        'payments': [P('j1', 'c1', '2026-10-01', 30000, 0)]}),
 ]
 
 # Números sacados a mano (cuentas en el comentario), no con este archivo.
@@ -247,10 +271,12 @@ ESPERADO = {
     'ejemplo': {'anio': 331949, 'filas': [47705, 195044, 89200]},          # 25569+22136 ; 98024+97020 ; 89200
     'una_tarjeta': {'anio': 37500},                                        # 14000+12500+11000 (el de 2025 no)
     'prestamo_poliza': {'anio': 90400, 'polizas_fuera': 24000},            # 40500+40100+9800 ; 12000×2 fuera
-    'cuotas': {'anio': 9000, 'filas': [0, 9000]},
     'mismo_que_minimo': {'anio': 0, 'ahorro': 0},
-    'centimos_quitada': {'anio': 3401, 'filas': [1400, 2000, 1]},          # 1400.40+2000.40+0.30 = 3401.10 → 3401; falta ₡1 → a la que diría ₡0
+    'centimos_quitada': {'anio': 3400, 'filas': [1400, 2000]},             # (12500−11800)×2 ; 48500−46500 ; 15000−round(14999.70)=0: sin fila
     'minimo_no_termina': {'no_termina': ['Tarjeta Davivienda']},           # 1,000,000×36/1200 = 30,000 > 25,000
+    'tres_pagos_centimos': {'anio': 33, 'filas': [33]},                    # (round(1000.50)=1001 − round(990)=990) × 3
+    'solo_cuotas': {'anio': 0, 'filas': [], 'ahorro': 0, 'frase_mismo': False, 'sin_pagos': False},
+    'cuotas': {'anio': 9000, 'filas': [9000]},                             # la compra a cuotas no lleva fila (6bf.1)
 }
 
 
@@ -268,7 +294,11 @@ def azar(n=400, seed=7106):
                 q = rnd.randint(5, 60) * 1000 + rnd.choice([0, 0, .5]); ds.append(D(f'c{j}', f'C{j}', 'cuotas', q * rnd.randint(1, 24), q)); continue
             b = rnd.randint(20, 3000) * 1000 + rnd.choice([0, 0, .75]); apr = rnd.choice([0, 12, 18, 24, 30, 36.48, round(rnd.uniform(1, 45), 2)])
             ins = rnd.choice([0, 0, 1500, 3200.25]) if ty == 'loan' else 0
-            mn = max(ins + 1000, round(b * rnd.choice([.02, .03, .05, .1]), -2) + rnd.choice([0, 0, .45]))
+            mn = max(ins + 1000, round(b * rnd.choice([.02, .03, .05, .1]), -2) + rnd.choice([0, 0, .45, .01, .99]))
+            if ty == 'card' and apr > 0 and rnd.random() < .3:              # A1: un mínimo con céntimos que apenas pasa los intereses
+                mn = math.floor(b * apr / 1200) + rnd.choice([1, 100, 1000, 5000]) + .01
+            if rnd.random() < .2:                                           # A1: préstamo al 0 % de turno con mínimo chico
+                ds.append(D(f'z{j}', f'Z{j}', 'loan', rnd.randint(10, 200) * 1000, rnd.choice([500, 1000, 2500]), 0))
             if rnd.random() < .15:
                 b = rnd.randint(2, 9) * 1000; mn = max(mn, b + ins + 500)   # debe menos que su mínimo
             ds.append(D(f'd{j}', f'D{j}', ty, b, mn, apr, ins))
@@ -318,9 +348,12 @@ def main():
         if 'polizas_fuera' in e and a['polizas_fuera_c'] != e['polizas_fuera'] * 100: fallas.append((cid, 'pólizas', a['polizas_fuera_c']))
         if 'ahorro' in e and k['ahorro'] != e['ahorro']: fallas.append((cid, 'ahorro', k['ahorro'], e['ahorro']))
         if 'no_termina' in e and (k['caso'] != 'minimo_no_termina' or k['minimo']['no_termina'] != e['no_termina']): fallas.append((cid, 'no termina', k['caso'], k['minimo']['no_termina']))
+        if 'frase_mismo' in e and k.get('frase_mismo') != e['frase_mismo']: fallas.append((cid, 'frase_mismo', k.get('frase_mismo')))
+        if 'sin_pagos' in e and a['sin_pagos_este_anio'] != e['sin_pagos']: fallas.append((cid, 'sin pagos este año', a['sin_pagos_este_anio']))
     k = {r['caso']: r['salida']['comparacion'] for r in res}
     if k['pago_bajo_minimos']['caso'] != 'sin_comparacion_plan': fallas.append(('pago_bajo_minimos', k['pago_bajo_minimos']['caso']))
     if not (k['dos_deudas_minimos']['ahorro'] or 0) > 0: fallas.append(('dos_deudas_minimos', 'con el pago = mínimos, tu plan tiene que ahorrar (lo que pasa de una a otra)', k['dos_deudas_minimos']['ahorro']))
+    if k['minimo_centimos']['ahorro'] is None or k['minimo_centimos']['ahorro'] < 0: fallas.append(('minimo_centimos', 'A1: ahorro negativo o sin número', k['minimo_centimos']['ahorro']))
     # propiedades al azar
     n_ok = n_no = n_sin = 0; indep_bad = []; menor_bad = []
     for ds, bud, met in azar():
@@ -334,7 +367,8 @@ def main():
         if len(vivas) > 1:
             junto = solo_minimo(vivas)
             sola = [solo_minimo([d]) for d in vivas]
-            if junto['termina'] and (to_c(junto['intereses']) != sum(to_c(s['intereses']) for s in sola) or junto['meses'] != max(s['meses'] for s in sola)):
+            if junto['termina'] and (not all(s['termina'] for s in sola) or to_c(junto['intereses']) != sum(to_c(s['intereses']) for s in sola)
+                                     or junto['meses'] != max(s['meses'] for s in sola)):
                 indep_bad.append([d['id'] for d in vivas])
     if menor_bad: fallas.append(('azar', 'solo el mínimo < tu plan', len(menor_bad), str(menor_bad[0])[:300]))
     if indep_bad: fallas.append(('azar', 'solo el mínimo de varias ≠ suma de cada una sola', len(indep_bad)))

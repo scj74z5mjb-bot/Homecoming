@@ -3340,8 +3340,8 @@ function yearInt(){const td=localISO(),y=td.slice(0,4),by={},nm={},f0={};let T=0
     if(!(isFinite(k)&&k>0))return;T+=k;by[p.debt]=(by[p.debt]||0)+k;if(!(p.debt in f0)||p.date<f0[p.debt])f0[p.debt]=p.date;if(p.name&&!nm[p.debt])nm[p.debt]=p.name;});
   const rows=S.debts.filter(d=>by[d.id]>0).map(d=>({id:d.id,name:d.name,v:by[d.id]})).concat(Object.keys(by).filter(id=>!S.debts.some(d=>d.id===id)).sort((a,b)=>f0[a]<f0[b]?-1:f0[a]>f0[b]?1:0).map(id=>({id,name:nm[id]||t('dh_gone_name'),gone:1,v:by[id]})));
   return{T,rows,n,y};}
-/* v7.106 · spec 6bf.2 (P113) · tu plan (el de «Terminás» de Tu plan, planEndQ) contra «solo el mínimo» desde la misma base: este mes igual en los dos (F, monthEnd);
-   desde el mes que viene cada deuda sola con su dueMin, sin pasar nada a otra. Los dos se redondean una vez y el ahorro es la resta de los dos números que se muestran.
+/* v7.106 · spec 6bf.2 (P113) · tu plan (el de «Terminás» de Tu plan, planEndQ) contra «solo el mínimo» desde la base del mes (Q.E): cada deuda sola con su d.min
+   (soloMin) desde este mes, sin pasar nada a otra. Los dos se redondean una vez y el ahorro es la resta de los dos números que se muestran.
    null: sin deudas con saldo, o el plan no termina o no cubre los mínimos (ya tienen su aviso). never: las que con su mínimo no terminan (sin número) */
 function minVsPlan(){const ds=S.debts;if(!ds.some(d=>d.balance>.005))return null;const P=plan();if(!P.ok)return null;
   const mp=monthPayments(),Q=planEndQ(ds,S.budget,S.method,P,mp),R=Q.R,E=Q.q?Q.E:ds;if(!R||!R.ok)return null;
