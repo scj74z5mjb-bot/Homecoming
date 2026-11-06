@@ -3216,7 +3216,7 @@ function shPay(id,amount){const d=S.debts.find(x=>x.id===id);const today=localIS
 /* spec 8e.4 · la póliza que falta este mes: la del préstamo menos la ya anotada en sus pagos normales de ese mes, sin bajar de 0 */
 function insLeft(d,ym){const r=monthRegular(d,ym).reduce((t,p)=>t+(+p.ins||0),0);return r>0?Math.max(0,cents((d.ins||0)-r)):(d.ins||0);} /* sin pagos este mes, la póliza tal cual (con 1.125 no se redondea: v760d x1-01) */
 function estInterest(balance,apr,cur){const x=balance*(+apr||0)/1200;return (cur||'₡')==='₡'?Math.round(x):cents(x);}
-function payInt(d,tot,ins,ym){const regs=S.payments.filter(p=>p.debt===d.id&&!p.extra),base=cents(d.balance+regs.filter(p=>p.date>=ym+'-01').reduce((a,p)=>a+principalOf(p),0)),est=estInterest(base,d.apr,S.cur),
+function payInt(d,tot,ins,ym){const regs=S.payments.filter(p=>p.debt===d.id&&!p.extra),base=cents(d.balance+regs.filter(p=>p.date.startsWith(ym)).reduce( /* v7.109 · spec 6bh.2 · la base del mes como el plan: solo los pagos de este mes */(a,p)=>a+principalOf(p),0)),est=estInterest(base,d.apr,S.cur),
     here=regs.filter(p=>p.date.startsWith(ym)),pend=Math.max(0,cents(est-here.reduce((a,p)=>a+(+p.interest||0),0))),avail=cents(tot-ins),r={est,pend,avail,field:0,key:null};
   if(!(avail>.005)||!(est>0))return r; /* disponible ≤ 0 (se mira primero) o tasa 0: la hoja queda como antes */
   if(pend<=.005){r.key='pay_int_done';r.date=here.map(p=>p.date).sort().pop();return r;}
