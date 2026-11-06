@@ -9,6 +9,10 @@ Estados: abierta · contestada · construida en maqueta · construida en la app 
 
 109 filas. Lo que no pude confirmar: si Wilmer contestó algo en el otro chat que no quedó escrito en esa rama; si lo «construido» está de verdad en el código; y qué contestó en la página de pendientes (guarda en su teléfono, no en el repo).
 
+## 0. Principios obligatorios
+
+- **La garantía** (Wil, 6 nov 2026 06:05:40Z, cmsg_0133ZathTTJuAGqCPyYETvPGE2KBVpqNfVNZC61mYEL2u2): «nuestra garantía para el usuario es que no importa que, probamos la matemática y ellos van a poder confiar en nosotros». 06:07:54Z (cmsg_0133ZathTTJuAGqCPyYETvPGUHXo3cA4Knr651fuJjaqKu): «la garantía no la tomes subjetiva o solo marketing, es algo que we have to abide». Es regla, no frase de marketing: ninguna cifra visible sale sin una prueba en verde que pueda fallar (redacción de la directora). Se sigue en `docs/PENDIENTES.md`, regla 8 y fila K063.
+
 ## 1. Preguntas de hoy (maqueta O y demás), abiertas
 | Código | Pregunta | Estado | Respuesta de Wilmer | Fuente | Qué sigue |
 |---|---|---|---|---|---|
