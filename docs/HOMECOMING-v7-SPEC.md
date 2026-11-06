@@ -5477,6 +5477,10 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6bi, v7.110 (6 nov) · La sugerencia del ahorro (6bz.7, P110: 1b y 2c) sobre la v7.109
+- Entra 6bz.7 tal como la aprobó Wilmer (6 nov 13:28:59Z; 1b y 2c el 14:57:29Z). No cambia nada de 6bh. Caché `homecoming-v7.110`.
+- No sube a beta-prueba hasta que Wilmer vea las fotos de 1b.
+
 ## 6bh, v7.109 (6 nov) · K038 (D), K064 (el mínimo del banco) y K065 (pagos con fecha futura): todas las pantallas dicen lo mismo y ninguna fila pide menos de lo que cobra el banco
 
 Decisiones de Wilmer (6 nov 13:14:19Z): «2. D, lo acepto solo si no pasa lo de los 614 colones» · «3. Si, lo acepto solo si no pasa lo de los 614 colones o que haya un problema de redondeo o numeración o que hayan numeros inconclusos que luego se arrastren y que afecten la mate, recordá el compromiso» · 13:29:41Z «T ok» (K065: los pagos con fecha futura cuentan en todas las pantallas). Coordinación 13:14Z: antes de subir, una prueba al azar de varios meses seguidos que compare cada cifra entre pantallas, sin deriva acumulada ni fila bajo su mínimo, vista fallar con la v7.108; referencia independiente; Revisión xhigh; diferencia máxima medida.
