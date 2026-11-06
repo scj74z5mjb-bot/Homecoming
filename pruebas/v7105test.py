@@ -813,9 +813,9 @@ async def iconos(b):
     return R
 
 
-CASOS = [('teclado', teclado), ('pro-a', pro_a), ('pro-b', pro_b), ('pro-c', pro_c), ('pro-d', pro_d), ('lapiz', lapiz), ('iconos', iconos)]
-# hallazgos que fallan con la v7.105 (no corren solos: SOLO=pro-c-pendiente)
-HALLAZGOS = [('pro-c-pendiente', pro_c_pendiente)]
+CASOS = [('teclado', teclado), ('pro-a', pro_a), ('pro-b', pro_b), ('pro-c', pro_c), ('pro-c-pendiente', pro_c_pendiente), ('pro-d', pro_d), ('lapiz', lapiz), ('iconos', iconos)]
+# pro-c-pendiente falló con c56b46c8 y pasa desde 49e96ec4: ya corre con los demás (revisor v7.105, punto 2)
+HALLAZGOS = []
 
 if __name__ == '__main__':
     _solo = [x for x in os.environ.get('SOLO', '').split(',') if x]
