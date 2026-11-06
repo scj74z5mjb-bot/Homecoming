@@ -5385,6 +5385,13 @@ El español no cambia. Inglés nuevo (propuesta en `/mnt/project-files/app/k005-
 - `yv_again_q` «You already marked {month} {year} as paid on {date}. Is this a new payment?» · `yv_again_yes` «Yes, it's new» · `yv_again_no` «No, same one»
 - Los botones se miden a 320: en un renglón, dentro de la pantalla.
 
+### 6bh.6 · La cuota y el mínimo con céntimos se muestran hacia arriba (Wilmer, 6 nov 20:28:02Z: «hacia arriba mejor»; hallazgo C1 de Fable)
+- Hallazgo: con una cuota de ₡5,072.38, la hoja de la deuda decía «Cuota al mes ₡5,072» y la fila de «Pagos de este mes», Hoy y «Ya pagué» pedían ₡5,073 (6bh.3).
+- Regla: donde la app muestra la cuota o el pago mínimo de una deuda (d.min), lo muestra en colones enteros **hacia arriba**: `minUp(d) = ceil(d.min − 0.005)`. ₡5,072.38 → ₡5,073; ₡67,089.25 → ₡67,090; ₡5,072 → ₡5,072.
+- Lugares, para que ninguna pantalla diga otro número de la misma cuota: «Sus datos» de la hoja de la deuda (cuota, pago mínimo, pago al mes); la fila de cada deuda en Deudas (`cuo_row`, `per_mo_amt` y el mínimo de tarjetas y préstamos); el aviso de Hoy «Desde {month} te quedan {amount} más al mes» (suma de `minUp`); y el recordatorio de calendario (`rem_desc`).
+- No cambia: lo guardado (d.min sigue con céntimos), la matemática del motor, lo que pide la fila (6bh.3), el campo al editar (muestra lo que la persona escribió) ni el encabezado «Tus cuotas», que ya suma lo que pide cada fila (`dueMin`). Sin texto nuevo.
+- Prueba (la escribe otro): con d.min de ₡5,072.38 y ₡67,089.25, la hoja, la fila de Deudas y la fila de «Pagos de este mes» dicen el mismo número; sin céntimos, igual que la v7.109 antes de esto; falla con 671e86f9.
+
 ### 6bh.4 · Lo que tiene que medir la prueba (la escribe otro, con una referencia independiente escrita desde este texto)
 - **Estados al azar** (deudas con y sin céntimos en saldo, mínimo, cuota y póliza; tarjetas, préstamos, cuotas; pagos completos, a medias, de más, «Sí, era todo», extra, de deudas quitadas, de la bienvenida, con fecha futura de este mes y del mes que viene; días 1, 15, 28 y el último; ES y EN; PRO con quincena) y **varios meses seguidos (al menos 6)**: cada mes la persona paga lo que la app le dice en «Ya pagué» (lo que trae la hoja), a veces a medias o de más, y el reloj avanza al mes siguiente.
 - **En cada estado y cada mes:**
