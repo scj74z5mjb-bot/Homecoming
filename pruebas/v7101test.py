@@ -41,7 +41,8 @@ Casos (uno por punto del spec; SOLO=id,id corre esos):
   gasto-pro      6ba.8      shGasto se queda con su cajita de 6ba.3 7 («Monto», el monto, la fecha)
   sin-cajitas    6ba.7–9    ninguna `.cajita` en las hojas que pasaron a filas o titular (control: Hoy sí tiene)
   desborde       6ba.7–9    a 320 × 568, día y noche, ES y EN: nada fuera de la hoja; rótulo y número de una fila sin tocarse
-  idioma         6ba.5 + 6bb.2  la única clave nueva es bg_de_total; ES y EN con las mismas claves; las claves de 6ba.5 dicen lo mismo que en la v7.100
+  idioma         6ba.5 + 6bb.2  la única clave nueva es bg_de_total; ES y EN con las mismas claves; las claves de 6ba.5 dicen lo mismo que en la v7.100;
+                 ningún otro texto cambia, salvo los de CAMBIOS_DESPUES con el texto exacto de su spec (wi_no_plan, 6bd.1)
   consola        —          sin errores de consola ni de página en todo lo que se corrió
 
 Uso (desde pruebas/):
@@ -831,6 +832,20 @@ CLAVES_6BA5 = ['pa_paid', 'mp_to_pay', 'eb_total', 'mn_left_eb', 'day_days', 'da
                'pp_spent_k', 'f_amount', 'mn_short', 'dh_paid', 'dh_principal', 'dh_cost', 'dh_cost_ins', 'dh_hours', 'pay_count', 'wz5_k_start', 'ach_row', 'ach_count']
 
 
+# textos que cambiaron después, con su spec: un cambio de estos se acepta solo si dice exactamente lo del spec (en los dos idiomas); cualquier otro
+# texto distinto de la referencia sigue fallando
+CAMBIOS_DESPUES = {
+    'wi_no_plan': {'spec': '6bd.1 (v7.104, Wilmer 6 nov 02:22:13Z y 02:28:30Z)',
+                   'es': 'Con tu pago de ahora la deuda no empieza a bajar. Primero hay que subir el pago.',
+                   'en': "With your current payment, the debt won't start going down. You need to raise your payment first."},
+}
+
+
+def cambio_aceptado(k, a):
+    c = CAMBIOS_DESPUES.get(k)
+    return bool(c) and a['es'].get(k) == c['es'] and a['en'].get(k) == c['en']
+
+
 async def c_idioma(S, R):
     pg = await S.pagina(caso='idioma'); pr = await S.pagina(ref=True, caso='idioma')
     q = "()=>JSON.parse(JSON.stringify({es:I18N.es,en:I18N.en}))"
@@ -839,8 +854,9 @@ async def c_idioma(S, R):
     ok(R, 'ninguna_clave_nueva', set(a['es']) - set(b['es']) == {'bg_de_total'} and set(a['en']) - set(b['en']) == {'bg_de_total'} and not set(b['es']) - set(a['es']), {'nuevas': sorted(set(a['es']) - set(b['es']))[:10], 'quitadas': sorted(set(b['es']) - set(a['es']))[:10]})
     cambian = [(l, k) for l in ('es', 'en') for k in CLAVES_6BA5 if a[l].get(k) != b[l].get(k) or not a[l].get(k)]
     ok(R, 'claves_6ba5_iguales', not cambian, cambian)
-    distintas = [k for k in a['es'] if k in b['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k))]
+    distintas = [k for k in a['es'] if k in b['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and not cambio_aceptado(k, a)]
     ok(R, 'ningun_texto_cambiado', not distintas, distintas[:10])
+    R['info_cambios_aceptados'] = [k for k in a['es'] if k in b['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and cambio_aceptado(k, a)]
 
 
 CASOS = [('mes', c_mes), ('mover', c_mover), ('mover-dibujo', c_mover_dibujo), ('historial', c_historial), ('porque', c_porque),
