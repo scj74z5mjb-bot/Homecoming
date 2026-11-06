@@ -5424,7 +5424,7 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 - Renglón 2. Sale solo si `n ≤ 12`. Usa `cah_llw`, `cah_ll1`, `cah_ll2` o `cah_ll3`, según el escalón.
 - Botón «Apartar {S}» (`wz3_use_max`, ya existe). Abre la hoja chica de Ajustes «Ahorro al mes» con `S` escrito en el campo. «Guardar» guarda como en Ajustes, y salir sin guardar no cambia nada. Después vuelve a la hoja de ahorro.
 
-**Textos (aprobados con Q, 6 nov 13:28:59Z):**
+**Textos (aprobados con Q, 6 nov 13:28:59Z):** En el chat, Wilmer leyó enteros `cah_sug0`, `cah_sug1` y `cah_llw`. `cah_ll1`, `cah_ll2` y `cah_ll3` le llegaron como «lo mismo para un mes, dos meses y tres meses de lo básico». Por eso esos tres van en las fotos que se le mandan antes de subir.
 | Clave | ES | EN |
 |---|---|---|
 | cah_sug0 | Te sugiero apartar {amt} al mes. | I suggest setting aside {amt} a month. |
