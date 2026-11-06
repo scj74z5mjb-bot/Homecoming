@@ -13,6 +13,8 @@ Casos (SOLO=id,id):
   fila-anotaste   6bc.3  con los grupos armados, en Tu plata la fila «Lo que anotaste {total} ›» va justo debajo de «Otros, hasta tu día de pago»
                          (dentro de la tarjeta); {total} = la suma de los gastos = el total de las hojas de grupo; tocarla abre «Lo que anotaste» con
                          ese número. Sin gastos en Otros, la fila sale igual (debajo de las cajitas)
+  aire-anotaste   6bc.3  el aire: sin Otros, #bgAll a 12 ±1 px bajo .bg-caj; con Otros, #bgOther a 12 ±1 px bajo .bg-caj y #bgAll pegado a #bgOther (0 ±1);
+                         a 320 y 390, día y noche, ES y EN
   fila-sin-nada   6bc.3  con los grupos armados y nada anotado en el período, la fila no sale
   desborde        6bc    a 320 × 568, día y noche, ES y EN: Tu plata y las hojas de grupo sin nada fuera de la pantalla ni de la hoja
   consola         —      sin errores de consola ni de página
@@ -163,6 +165,28 @@ async def c_fila_anotaste(S, R):
                 ok(R, f'abre_lo_que_anotaste_{tg}', False, 'no hay fila')
 
 
+async def c_aire_anotaste(S, R):
+    """Spec 6bc.3: sin Otros, #bgAll va 12 px (±1) bajo .bg-caj; con Otros, #bgOther va 12 px bajo .bg-caj y #bgAll pegado a #bgOther (sin aire extra)."""
+    for v in ('sinotros', 'fabrica'):
+        for W, H in ((320, 568), (390, 844)):
+            for tema in ('light', 'dark'):
+                for lang in ('es', 'en'):
+                    tg = f'{v}_{W}_{tema}_{lang}'
+                    pg = await S.pagina(v, lang=lang, tema=tema, W=W, H=H, caso='aire-anotaste')
+                    await tu_plata(pg)
+                    m = await pg.evaluate(r"""()=>{const c=document.querySelector('#bgCard .bg-caj'),a=document.getElementById('bgAll'),o=document.getElementById('bgOther');
+                      const b=e=>e?e.getBoundingClientRect():null;const C=b(c),A=b(a),O=b(o);
+                      return {hayCaj:!!c,hayAll:!!a,hayOtros:!!o,cajaB:C&&C.bottom,gapCajAll:C&&A?A.top-C.bottom:null,gapCajOtros:C&&O?O.top-C.bottom:null,gapOtrosAll:O&&A?A.top-O.bottom:null,
+                        allSigueAOtros:!!o&&!!a&&a.previousElementSibling===o,allSigueACaj:!!c&&!!a&&a.previousElementSibling===c};}""")
+                    if v == 'sinotros':
+                        ok(R, f'sin_otros_12px_bajo_las_cajitas_{tg}', m['hayCaj'] and m['hayAll'] and not m['hayOtros'] and m['allSigueACaj'] and m['gapCajAll'] is not None and abs(m['gapCajAll'] - 12) <= 1,
+                           {**m, 'esperado': '#bgAll a 12 ±1 px del fondo de .bg-caj'})
+                    else:
+                        ok(R, f'con_otros_12px_y_all_pegado_{tg}', m['hayCaj'] and m['hayAll'] and m['hayOtros'] and m['allSigueAOtros'] and m['gapCajOtros'] is not None and abs(m['gapCajOtros'] - 12) <= 1
+                           and m['gapOtrosAll'] is not None and abs(m['gapOtrosAll']) <= 1,
+                           {**m, 'esperado': '#bgOther a 12 ±1 px de .bg-caj; #bgAll a 0 ±1 px de #bgOther'})
+
+
 async def c_fila_sin_nada(S, R):
     for lang, tema in (('es', 'light'), ('en', 'dark')):
         pg = await S.pagina('nada', lang=lang, tema=tema, caso='fila-sin-nada')
@@ -195,7 +219,7 @@ async def c_desborde(S, R):
             ok(R, f'320_{tema}_{lang}', not malos, malos[:6])
 
 
-CASOS = [('barra-color', c_barra_color), ('otros-gris', c_otros_gris), ('fila-anotaste', c_fila_anotaste), ('fila-sin-nada', c_fila_sin_nada),
+CASOS = [('barra-color', c_barra_color), ('otros-gris', c_otros_gris), ('fila-anotaste', c_fila_anotaste), ('aire-anotaste', c_aire_anotaste), ('fila-sin-nada', c_fila_sin_nada),
          ('desborde', c_desborde), ('consola', None)]
 
 
