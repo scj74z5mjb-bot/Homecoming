@@ -7,7 +7,8 @@ textos de bg_de_total se copian del spec; «Lo que anotaste» (k='all') se compa
 
 Casos (SOLO=id,id):
   otros-lineas   6bb.2  shBgList(k) de un grupo (comida, otros, gustos): debajo del número, «de {total} que gastaste en total» y «Hasta tu día de pago»
-                        (.hint, con su color), después la barra de 6 px en --muted con lo del grupo entre el total; {total} = la suma de todos los grupos
+                        (.hint, con su color), después la barra de 6 px con lo del grupo entre el total, en el color del grupo
+                        (var(--g-{color}), 6bc.2 de la v7.103; en «Otros», --muted); {total} = la suma de todos los grupos
                         = el número de «Lo que anotaste»; en la hoja no se ve texto de código («/*», «*/», «}»)
   otros-todo     6bb.2  shBgList('all'): sin las dos líneas ni la barra; igual a la v7.101
   encabezado-b   6bb.3  historial de tarjeta, préstamo, cuotas y una deuda quitada: «Historial de pagos» de título (negrita, 16 px, 22 px arriba) y
@@ -93,8 +94,11 @@ async def c_otros_lineas(S, R):
             ok(R, f'lineas_color_hint_{tg}', len(sig) >= 2 and sig[0]['c'] == hint and sig[1]['c'] == hint, {'colores': [s['c'] for s in sig[:2]], 'hint': hint})
             bar = sig[2] if len(sig) > 2 else None
             esp = mio / total
+            # 6bc.2 (v7.103): la barra de un grupo con color va en var(--g-{su color}); «Otros» sigue en --muted (6bb.2)
+            col = next((c for i, _, c in T.GRP if i == k), None)
+            esp_bg = await pg.evaluate("(c)=>__V.res('backgroundColor','var(--g-'+c+')')", col) if col else C['muted_bg']
             ok(R, f'barra_{tg}', bar and bar['fill'] and cerca(bar['h'], 6, 0.6) and bar['t0'] >= sig[1]['b0'] - 1 and abs(bar['fill']['w'] / bar['w'] - esp) < 0.012
-               and bar['fill']['bg'] == C['muted_bg'], {'barra': bar, 'esperado': esp, 'muted': C['muted_bg']})
+               and bar['fill']['bg'] == esp_bg, {'barra': bar, 'esperado': esp, 'color_esperado': esp_bg, 'color_del_grupo': col})
 
 
 async def c_otros_todo(S, R):
