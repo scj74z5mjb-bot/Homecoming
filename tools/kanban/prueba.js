@@ -371,7 +371,7 @@ async function contraste(page) {
     await mover(page, 'P006', 'despues', '');
     const w2 = (await ops(page)).filter(x => x.op === 'set')[1];
     ok('A2) Después sin nota: el documento no trae `nota`', !!w2 && w2.data.col === 'despues' && !('nota' in w2.data) && JSON.stringify(Object.keys(w2.data).sort()) === '["at","col","desde"]', w2);
-    await mover(page, 'P014', 'despues', '  por ahora no  ');
+    await mover(page, 'P016', 'despues', '  por ahora no  ');
     const w3 = (await ops(page)).filter(x => x.op === 'set')[2];
     ok('A2) la nota se recorta de espacios', !!w3 && w3.data.nota === 'por ahora no', w3);
     await abrirDetalle(page, 'P007');
@@ -392,14 +392,14 @@ async function contraste(page) {
       Z999: { col: 'hecho', desde: 'por-hacer' },
       __proto__: { col: 'hecho', desde: 'por-hacer' },
       P045: { col: 'hecho', desde: 'por-hacer', at: 'x' }, // la lista ya la tiene en curso: documento viejo
-      P014: { col: 'hecho', desde: 'por-hacer', at: 'x' } // este sí vale
+      P016: { col: 'hecho', desde: 'por-hacer', at: 'x' } // este sí vale
     };
     const { ctx, page, errores } = await abrir(browser, T, { seed });
     const got = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.card')].map(c => [c.dataset.id, c.closest('.col').dataset.col])));
-    const difs = Object.keys(EXP.cols).filter(k => got[k] !== (k === 'P014' ? 'hecho' : EXP.cols[k]));
+    const difs = Object.keys(EXP.cols).filter(k => got[k] !== (k === 'P016' ? 'hecho' : EXP.cols[k]));
     ok('col desconocida, toString, __proto__, constructor, número y sin col se ignoran; el documento viejo (C2) también; el bueno sí', difs.length === 0 && Object.keys(got).length === LISTA.length, { difs, tarjetas: Object.keys(got).length });
     const marcadas = await page.evaluate(() => [...document.querySelectorAll('.card .mov')].map(m => m.closest('.card').dataset.id));
-    ok('solo la tarjeta bien movida lleva marquita', JSON.stringify(marcadas) === '["P014"]', marcadas);
+    ok('solo la tarjeta bien movida lleva marquita', JSON.stringify(marcadas) === '["P016"]', marcadas);
     ok('a) 0 errores (datos raros)', errores.length === 0, errores);
     await ctx.close();
   }
