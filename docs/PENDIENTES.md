@@ -25,7 +25,7 @@ Lo aprobó Wil el 29 oct («Ok, eso está bien», 15:33:01Z; «Ok si dale», 15:
 2. Ningún hilo achica ni pospone un pedido sin las palabras de Wil (regla 3).
 3. Trabajo a medias escondido en un archivo → el barrido de la prueba (regla 7).
 4. «Revisé todo» sin prueba → toda frase con «todo» o «todas» trae la lista sacada del código y el script que la comprueba; si no, se dice «revisé X de Y».
-5. Estados raros sin probar → una galería fija con datos de prueba para cada estado («No alcanza», PRO, sin datos, con error). Cada versión saca fotos a 440 de todos, de día y de noche, antes de subir, y el revisor mira la galería entera (P034).
+5. Estados raros sin probar → una galería fija con datos de prueba para cada estado («No alcanza», PRO, sin datos, con error). Cada versión saca fotos a 440 de todos, de día y de noche, antes de subir, y el revisor mira la galería entera (P034). **Ajuste, Wil 6 nov 19:38:34Z** (cmsg_0133ZathTTJuAGqCPyYETvPGUddH6rurHeSKPDFVvVUXiN, «tomo tu recomendacion», sobre «Solo al subir» de la directora, 19:16:17Z): la galería entera se saca solo antes de subir a beta-prueba; en los pasos intermedios, solo fotos de lo que cambió.
 6. Versiones apiladas sin probar → cada versión trae una lista corta de «probá esto» (3 a 5 cosas) y la siguiente no sube a beta-prueba mientras la anterior no tenga la prueba de Wil o su «seguí» (P035).
 7. Afirmar sin leer la fuente → antes de decir «hecho», «está» o «no está», se abre el archivo o el registro y se nombra. Revisión audita esta lista contra git una vez por semana (P033).
 
