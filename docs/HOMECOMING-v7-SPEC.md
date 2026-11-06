@@ -5179,7 +5179,7 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 
 ### 6bd.1 · K053: «el plan no termina» pasa a «la deuda no empieza a bajar»
 - Decidido: Wilmer, 6 nov 02:22:13Z, eligió la B de la maqueta de Diseño (`diseno/k053-plan-no-termina/B.jpg`, commit e34604a4): «Ok, entonces la B es hacer el cambio».
-- `wi_no_plan` (¿Y si…?: plata extra, me sube el salario y gasto sorpresa) dice en español «Con tu pago de ahora la deuda no empieza a bajar. Primero hay que subir el pago.» Inglés propuesto, espera el sí de Wilmer: «With your current payment the debt doesn't start going down. First the payment has to go up.» No se sube sin ese sí.
+- `wi_no_plan` (¿Y si…?: plata extra, me sube el salario y gasto sorpresa) dice en español «Con tu pago de ahora la deuda no empieza a bajar. Primero hay que subir el pago.» En inglés: «With your current payment, the debt won't start going down. You need to raise your payment first.» (Wilmer, 6 nov 02:28:30Z: «Dale bb me gusta», sobre el inglés que le recomendó la directora).
 - No cambia: la matemática (`simulate`, su regla de `ok:false` cuando el saldo no baja en un mes con el pago completo), cuándo sale el aviso, `wz2_never` de Armá tu plan, y lo que dicen Hoy y Deudas. Corrige 6n.e (punto «Sin cambios»), que nombraba la frase vieja.
 - Por qué: en planes que crecen unos meses y después bajan (D1 de Revisión: termina en 278 meses), «no termina» era falso. «No empieza a bajar» describe lo que el motor mira.
 
