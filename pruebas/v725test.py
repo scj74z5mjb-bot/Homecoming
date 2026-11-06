@@ -121,7 +121,7 @@ async def main():
       await pg.evaluate(f"shWhatIf('{k}')"); await pg.wait_for_timeout(300)
       if v: await pg.fill('#wAmt',v); await pg.wait_for_timeout(100)
       salida[k]=await pg.evaluate("$('wRes').textContent")
-    R['whatif_no_plan']=all('el plan no termina' in salida[k] for k in ('extra','raise','surprise'))
+    R['whatif_no_plan']=all('Con tu pago de ahora la deuda no empieza a bajar. Primero hay que subir el pago.' in salida[k] for k in ('extra','raise','surprise'))
     R['whatif_clean']=await pg.evaluate(LIMPIO) and all(not any(z in v for z in ('Infinity','NaN','undefined')) for v in salida.values())
     await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
     # sin gastos básicos: se piden, no «NaN»
