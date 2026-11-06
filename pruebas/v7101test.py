@@ -42,7 +42,8 @@ Casos (uno por punto del spec; SOLO=id,id corre esos):
   sin-cajitas    6ba.7–9    ninguna `.cajita` en las hojas que pasaron a filas o titular (control: Hoy sí tiene)
   desborde       6ba.7–9    a 320 × 568, día y noche, ES y EN: nada fuera de la hoja; rótulo y número de una fila sin tocarse
   idioma         6ba.5 + 6bb.2  la única clave nueva es bg_de_total; ES y EN con las mismas claves; las claves de 6ba.5 dicen lo mismo que en la v7.100;
-                 ningún otro texto cambia, salvo los de CAMBIOS_DESPUES con el texto exacto de su spec (wi_no_plan, 6bd.1)
+                 ningún otro texto cambia, salvo los de CAMBIOS_DESPUES con el texto exacto de su spec (wi_no_plan, 6bd.1; tip37, 6bf.4;
+                 el inglés de K005, 6bh.5, también pa_paid de 6ba.5); claves nuevas de su spec en CLAVES_DESPUES (6bz, 6bf.3, 6bf.5)
   consola        —          sin errores de consola ni de página en todo lo que se corrió
 
 Uso (desde pruebas/):
@@ -841,16 +842,33 @@ CAMBIOS_DESPUES = {
     'tip37': {'spec': '6bf.4 (v7.106, Wilmer 6 nov 06:05:52Z: «apruebo el texto»)',
               'es': 'El día de pago, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.',
               'en': 'On payday, after the basics and your debts, set your savings aside before spending on anything else. Even a little.'},
+    # 6bh.5 (v7.109, spec 27e588b2, Wilmer 6 nov 18:31:49Z: «si a los 9»): K005, el inglés de 6t.4 y 6t.6. «El español no cambia»:
+    # 'es': None pide el español igual al de la referencia
+    'pa_q': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'Is that everything for {name} this month?'},
+    'pa_plan': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'Planned'},
+    'pa_paid': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'Paid'},
+    'pa_yes': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': "Yes, that's it"},
+    'pa_no': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': "No, there's more to pay"},
+    'pa_line': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': "If that's it, you've got {amount} extra to spend this month."},
+    # entre {month} y {year} va el espacio duro (\u00a0) que ya tenía la clave en la referencia, en ES y EN (el spec lo escribe como espacio; no se ve)
+    'yv_again_q': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'You already marked {month}\u00a0{year} as paid on {date}. Is this a new payment?'},
+    'yv_again_yes': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': "Yes, it's new"},
+    'yv_again_no': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'No, same one'},
 }
-# claves nuevas después, con su spec (cada una nombrada con `clave` en el spec): 6bz (v7.107, hoja de ahorro) y 6bf.3 (v7.106, intereses)
+# claves nuevas después, con su spec (cada una nombrada con `clave` en el spec): 6bz (v7.107, hoja de ahorro), 6bf.3 (v7.106, intereses) y
+# 6bf.5 C5 (v7.108, spec 4544b351: int_guess e int_guess_n, la línea de la tasa supuesta)
 CLAVES_DESPUES = {'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_3s', 'cah_4', 'cah_4s', 'cah_5', 'cah_5s', 'cah_h',
                   'int_end', 'int_h', 'int_lab', 'int_min', 'int_never', 'int_never_n', 'int_none', 'int_note', 'int_plan', 'int_row',
-                  'int_same', 'int_sec', 'int_slab'}
+                  'int_same', 'int_sec', 'int_slab', 'int_guess', 'int_guess_n'}
 
 
-def cambio_aceptado(k, a):
+def cambio_aceptado(k, a, b):
+    """el texto de `a` es el del spec en los dos idiomas; con 'es': None, el español es el de la referencia `b` (no cambia)"""
     c = CAMBIOS_DESPUES.get(k)
-    return bool(c) and a['es'].get(k) == c['es'] and a['en'].get(k) == c['en']
+    if not c:
+        return False
+    es = b['es'].get(k) if c['es'] is None else c['es']
+    return a['es'].get(k) == es and a['en'].get(k) == c['en']
 
 
 async def c_idioma(S, R):
@@ -858,12 +876,13 @@ async def c_idioma(S, R):
     q = "()=>JSON.parse(JSON.stringify({es:I18N.es,en:I18N.en}))"
     a, b = await pg.evaluate(q), await pr.evaluate(q)
     ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
-    ok(R, 'ninguna_clave_nueva', set(a['es']) - set(b['es']) - CLAVES_DESPUES == {'bg_de_total'} and set(a['en']) - set(b['en']) - CLAVES_DESPUES == {'bg_de_total'} and not set(b['es']) - set(a['es']), {'nuevas': sorted(set(a['es']) - set(b['es']))[:10], 'quitadas': sorted(set(b['es']) - set(a['es']))[:10]})
-    cambian = [(l, k) for l in ('es', 'en') for k in CLAVES_6BA5 if a[l].get(k) != b[l].get(k) or not a[l].get(k)]
+    ok(R, 'ninguna_clave_nueva', set(a['es']) - set(b['es']) - CLAVES_DESPUES == {'bg_de_total'} and set(a['en']) - set(b['en']) - CLAVES_DESPUES == {'bg_de_total'} and not set(b['es']) - set(a['es']), {'sin_spec': sorted(set(a['es']) - set(b['es']) - CLAVES_DESPUES - {'bg_de_total'}), 'nuevas': sorted(set(a['es']) - set(b['es']))[:10], 'quitadas': sorted(set(b['es']) - set(a['es']))[:10]})
+    # pa_paid (inglés) cambia por 6bh.5 (K005, spec 27e588b2): se acepta solo con el texto exacto de CAMBIOS_DESPUES; cualquier otro cambio falla
+    cambian = [(l, k) for l in ('es', 'en') for k in CLAVES_6BA5 if (a[l].get(k) != b[l].get(k) and not cambio_aceptado(k, a, b)) or not a[l].get(k)]
     ok(R, 'claves_6ba5_iguales', not cambian, cambian)
-    distintas = [k for k in a['es'] if k in b['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and not cambio_aceptado(k, a)]
+    distintas = [k for k in a['es'] if k in b['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and not cambio_aceptado(k, a, b)]
     ok(R, 'ningun_texto_cambiado', not distintas, distintas[:10])
-    R['info_cambios_aceptados'] = [k for k in a['es'] if k in b['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and cambio_aceptado(k, a)]
+    R['info_cambios_aceptados'] = [k for k in a['es'] if k in b['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and cambio_aceptado(k, a, b)]
 
 
 CASOS = [('mes', c_mes), ('mover', c_mover), ('mover-dibujo', c_mover_dibujo), ('historial', c_historial), ('porque', c_porque),
