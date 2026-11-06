@@ -32,7 +32,7 @@ Casos (SOLO=id,id):
 Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
   python k038test.py                         (../app contra la v7.105)
-  K038_HTML=/ruta/index.html python k038test.py   (otra versión; con la v7.105 fallan spec, cuatro, tres049, pagadas050, futuro, cero y azar)
+  K038_HTML=/ruta/index.html python k038test.py   (otra versión; con la v7.105 fallan spec, cuatro, tres049, pagadas050, futuro, cero, azar y 320)
   K038_REF=/ruta/index.html                  (la v7.105 para comparar; si no, `git show 2b8dc652:app/index.html`)
 JSON por caso y assert al final. No comprobado en iPhone ni en WebKit.
 """
