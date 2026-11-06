@@ -5170,6 +5170,7 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 
 ### 6bc.3 · «Lo que anotaste» también con los grupos armados
 - En Tu plata, con los grupos armados (`B.ok`), debajo de «Otros, hasta tu día de pago» va la fila «Lo que anotaste {total} ›», la misma de 6ad.3 sin grupos (`bg_all_row`, `#bgAll`, abre la hoja de todo lo anotado). {total} = todo lo anotado del período (`B.Sg+B.O`), el mismo número de «de {amount} que gastaste en total». Sale solo si hay algo anotado. Sin texto nuevo.
+- Sin nada en Otros, la fila va 12 px debajo de las cajitas, el mismo aire que lleva Otros (hallazgo 2 de la revisión de Fable de la v7.103).
 
 ### 6bc.4 · Cómo se prueba
 - Prueba de otro agente que falle con la v7.102: el color de la barra por grupo y gris en Otros; la fila con grupos, su monto igual al total de las hojas, que abre la hoja de todo; sin desbordes a 320 en día y noche, ES y EN.
