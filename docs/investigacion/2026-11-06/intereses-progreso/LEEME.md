@@ -30,3 +30,6 @@ Acomodos (progreso-hoy-X-Y-Z.jpg, primera pantalla; -completa.jpg, página enter
 - Z: Y sin la fila de stickers. 1,722 px.
 
 Fable (llamada aparte, contexto nuevo, esfuerzo high, 6 nov 13:35Z): elige Y; no matar los stickers (45 px, no es lo que abruma; que la fila diga el último logro); tarrito solo cuando pasa algo; lo pesado que queda es Ahorro de emergencia (507 px); toda la tarjeta de intereses tocable en vez de «Ver tus intereses ›».
+
+## Inglés (revisado por otro agente, fable high, 13:40Z; corregidos 2, 6, 8 y 9)
+1. «Your interest» · 2. «Interest your plan saves you» · 3. «you finish {t}» · 4. «From {month} 1 until you finish.» · 5. «Only the minimum: each debt pays today's minimum, nothing more.» · 6. «We assumed the rate for {name} ({rate}% a year). With the real one, the numbers change.» · 7. «We assumed the rates of {names}. With the real ones, the numbers change.» · 8. «With only the minimum, {name} never gets paid off. With your plan, it does.» / «… {names} never get paid off. With your plan, they do.» · 9. «Right now you pay the same as the minimum only. Pay more and you save.»
