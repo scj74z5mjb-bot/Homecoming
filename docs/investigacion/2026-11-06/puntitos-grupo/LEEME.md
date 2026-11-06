@@ -12,3 +12,9 @@ Wil, 6 nov 04:04Z: «Algo diferente a esos puntitos? Se ven feos».
 No hay texto nuevo. El lápiz es un ícono de línea, con el mismo trazo que el sol de arriba.
 
 **Para App, si gana la 1:** el lápiz va dentro del área que se toca (nombre + lápiz, 44 px de alto). Se esconde cuando el nombre tiene el foco. De noche se ve algo tenue (--muted), así que hay que mirarlo en el iPhone.
+
+## Decidido (Wil 6 nov 04:35:22Z)
+«El lápiz, pero que esté un poquito más centradito… Si lo subes tal vez un par de píxeles».
+- Lápiz de 16 px, trazo 1.9, color --muted, 6 px a la derecha del nombre.
+- Altura: el centro del lápiz queda 2 px más arriba que el centro de las letras del nombre (medido con la tinta: letras 136.3–147.8, lápiz 134.3–145.8 a 440 px).
+- Fotos: lapiz-2px-dia.jpg y lapiz-2px-noche.jpg (antes y después), lapiz-final-dia.jpg y lapiz-final-noche.jpg.
