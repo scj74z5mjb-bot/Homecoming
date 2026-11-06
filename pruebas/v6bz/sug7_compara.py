@@ -1,5 +1,6 @@
 """v6bz/sug7_compara.py · spec 6bz.7: savSug() de la app contra la referencia independiente sug7_ref.py (otro modelo, desde el spec).
-Pone estados al azar en la app (lo básico, ahorro, ahorro al mes, lo que te llega, moneda), lee D de la app (freeCash() + la parte de ahorro)
+Pone estados al azar en la app (lo básico, ahorro, ahorro al mes, lo que te llega, moneda, gastos en «Otros»), lee D de la app (Hoy = leftNow() + la parte de ahorro)
+y comprueba además que después de guardar S, Hoy dice D − S al colón y nunca menos de la mitad de D,
 y compara monto, renglón, escalón, n y mes con la referencia. Reloj de la app fijo en noviembre de 2026. Uso: python v6bz/sug7_compara.py [carpeta-app] (N=2000)."""
 import os, sys, json, random, http.server, threading, functools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,8 +20,9 @@ def caso():
     f = rnd.choice([0, rnd.uniform(0, 3.3 * e), rnd.choice(st) + rnd.choice([-0.01, 0, 0.01, -1, 1, -1000 * k])])
     f = max(0, round(f, 2))
     sal = round(rnd.uniform(0.6, 2.5) * max(e, 300000 * k), 0)
-    m = rnd.choice([0, 0, round(rnd.uniform(0, 150000) * k), round(rnd.uniform(0, 500000) * k)])
-    return dict(cur=cur, e=e, f=f, m=m, sal=sal)
+    m = rnd.choice([0, 0, round(rnd.uniform(0, 150000) * k), round(rnd.uniform(0, 500000) * k), round(rnd.uniform(0, 150000) * k, 2)])
+    G = rnd.choice([0, 0, round(rnd.uniform(1, 200000) * k)])  # «Otros» anotados a mano este período (se llega sin el PRO)
+    return dict(cur=cur, e=e, f=f, m=m, sal=sal, G=G)
 CASOS = [caso() for _ in range(N)]
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME', '/opt/pw-browsers/chromium'))
@@ -32,11 +34,13 @@ with sync_playwright() as p:
     pg.evaluate("()=>{loadDemo('small');S.toured=true;save(true)}")
     MES = pg.evaluate("()=>{S.lang='es';return t('months_abbr').split(',')}")
     res = pg.evaluate("""(cs)=>cs.map(c=>{S.cur=c.cur;S.essentials=c.e;S.fund.balance=c.f;S.fund.monthly=c.m;S.salary=c.sal;
-      const p=monthParts(),D=p.inc-p.ess-p.debt-p.yr,g=savSug();return {D,g};})""", CASOS)
+      if(S.pro&&Array.isArray(S.pro.g))S.pro.g=[];if(c.G>0)proAdd(c.G,'otros','','mano');const p=monthParts(),D=leftNow()+p.fund,g=savSug();let after=null;
+      if(g){const m0=S.fund.monthly;S.fund.monthly=g.S;after=leftNow();S.fund.monthly=m0;}
+      return {D,g,m:p.fund,ess:p.ess,after};})""", CASOS)
     b.close()
 mal = []; cnt = {}
 for c, r in zip(CASOS, res):
-    ref = sugerencia(c['e'], c['f'], c['m'], r['D'], cur=c['cur'], hoy=(2026, 11))
+    ref = sugerencia(c['e'], c['f'], r['m'], r['D'], cur=c['cur'], hoy=(2026, 11), ess=r['ess'], m_raw=c['m'])
     cnt[ref['caso']] = cnt.get(ref['caso'], 0) + 1
     g = r['g']
     if ref['caso'] != 'sugiere':
@@ -46,6 +50,8 @@ for c, r in zip(CASOS, res):
     if ref['fecha']:
         y, mo = ref['fecha'].split('-'); fecha = f"{MES[int(mo) - 1]} {y}"
     ok = g is not None and g['S'] == ref['S'] and g['line'] == ref['linea'] and g['step'] == ref['escalon'] and g['F'] == ref['F'] and g['n'] == ref['n'] and g['when'] == fecha
+    # Hoy después de guardar S = D − S al colón, y nunca debajo de la mitad de D (6bz.7, L = C)
+    if ok and not (abs(r['after'] - (r['D'] - g['S'])) < 1e-6 and r['after'] >= r['D'] / 2 - 1e-6): ok = False
     if not ok: mal.append((c, r, ref))
 print(json.dumps({'casos': N, 'por_caso': cnt, 'difieren': len(mal), 'errores': errs}, ensure_ascii=False))
 for x in mal[:10]: print(json.dumps(x, ensure_ascii=False))

@@ -1,12 +1,19 @@
 # -*- coding: utf-8 -*-
 """sug7_ref.py — referencia independiente de la regla 6bz.7 (la app sugiere cuánto apartar).
 
-Escrita solo desde el texto de docs/HOMECOMING-v7-SPEC.md, sección «6bz.7», más las
-convenciones de `savNext` que cita (6q.9 b: margen de medio céntimo; punto 14: una semana
-= lo básico × 12 ÷ 52). Sin ver app/index.html ni las referencias viejas de 6bz.5.
+Escrita solo desde el texto de docs/HOMECOMING-v7-SPEC.md, sección «6bz.7» (con la
+«Corrección de la Revisión», commit 915c8227), más las convenciones de `savNext` que cita
+(6q.9 b: margen de medio céntimo; punto 14: una semana = lo básico × 12 ÷ 52). Sin ver
+app/index.html ni las referencias viejas de 6bz.5.
 
 Firma (la usa otra prueba):
-    sugerencia(e, f, m, D, cur='₡', hoy=(2026, 11)) -> dict
+    sugerencia(e, f, m, D, cur='₡', hoy=(2026, 11), ess=None, m_raw=None) -> dict
+        e    = S.essentials crudo: decide «sin lo básico» (regla 1), los escalones y F (regla 9).
+        ess  = ē, lo básico redondeado que se ve (round(S.essentials)); solo entra en B (regla 4).
+               Si no viene, B usa e (las llamadas viejas con 4 argumentos siguen igual).
+        m    = lo que ya apartás, YA redondeado (round(S.fund.monthly)): regla 8 y el renglón sug0/sug1.
+        m_raw= el crudo, opcional; la función no lo usa (solo las comprobaciones de abajo).
+        D    = leftNow() + m, ya calculado por quien llama: la función no lo cambia.
         'caso': 'sin_basico' | 'tres_meses' | 'no_alcanza' | 'ya_aparta' | 'sugiere'
         'B', 'T', 'S' (enteros) cuando la regla llega al paso 4 (no_alcanza, ya_aparta, sugiere)
         y, con 'sugiere': 'linea' ('cah_sug0' si m == 0, 'cah_sug1' si m > 0),
@@ -45,9 +52,15 @@ def _mes_mas(hoy, n):
 ESCALONES = ('cah_llw', 'cah_ll1', 'cah_ll2', 'cah_ll3')
 
 
-def sugerencia(e, f, m, D, cur='₡', hoy=(2026, 11)):
+def js_round(x):
+    """Math.round de JavaScript: el medio sube (0,5 → 1; −0,5 → 0). Python redondea al par."""
+    return math.floor(float(x) + 0.5)
+
+
+def sugerencia(e, f, m, D, cur='₡', hoy=(2026, 11), ess=None, m_raw=None):
     """La regla de 6bz.7 con la aritmética de la app (flotantes, Math.ceil, Math.floor)."""
     e = float(e); f = float(f); m = float(m); D = float(D)
+    eB = e if ess is None else float(ess)   # ē solo para B
     # 1. Sin lo básico
     if not (e > 0):
         return {'caso': 'sin_basico'}
@@ -56,8 +69,8 @@ def sugerencia(e, f, m, D, cur='₡', hoy=(2026, 11)):
         return {'caso': 'tres_meses'}
     # 3. Unidad
     U = float(_unidad(cur))
-    # 4. B = ⌈e ÷ 6 ÷ U⌉ × U  (de izquierda a derecha, como se lee)
-    B = math.ceil(e / 6 / U) * U
+    # 4. B = ⌈ē ÷ 6 ÷ U⌉ × U  (de izquierda a derecha, como se lee)
+    B = math.ceil(eB / 6 / U) * U
     # 5. T = ⌊máx(0, D) × 0,5 ÷ U⌋ × U
     T = math.floor(max(0.0, D) * 0.5 / U) * U
     # 6.
@@ -93,15 +106,16 @@ def sugerencia(e, f, m, D, cur='₡', hoy=(2026, 11)):
     return out
 
 
-def sugerencia_exacta(e, f, m, D, cur='₡', hoy=(2026, 11)):
+def sugerencia_exacta(e, f, m, D, cur='₡', hoy=(2026, 11), ess=None, m_raw=None):
     """La misma regla con fracciones exactas. Solo para contar bordes de flotante."""
     e = Fraction(e); f = Fraction(f); m = Fraction(m); D = Fraction(D)
+    eB = e if ess is None else Fraction(ess)
     if not (e > 0):
         return {'caso': 'sin_basico'}
     if f >= 3 * e - MARGEN_EXACTO:
         return {'caso': 'tres_meses'}
     U = Fraction(_unidad(cur))
-    B = math.ceil(e / 6 / U) * U
+    B = math.ceil(eB / 6 / U) * U
     T = math.floor(max(Fraction(0), D) / 2 / U) * U
     S = min(B, T)
     out = {'B': int(B), 'T': int(T), 'S': int(S)}
@@ -182,6 +196,21 @@ def _casos_fijos():
             sugerencia(480000, f, 51000 - 1, 103333, '₡', hoy_k),
             caso='sugiere', S=51000)
     assert 40000 + 51000 * 7 == 397000, 'la tabla dice 40,000 → 397,000'
+    # Corrección de la Revisión (915c8227):
+    # a) small con ₡60,000 anotados en «Otros»: Hoy ₡33,333 + m 10,000 = D 43,333 → S 21,000; Hoy después 22,333
+    r = sugerencia(480000, 40000, 10000, 43333, '₡', hoy, ess=480000, m_raw=10000)
+    ver('small con ₡60,000 en Otros', r, caso='sugiere', S=21000, linea='cah_sug1')
+    assert 43333 - r['S'] == 22333, 'Hoy después de guardar: D − S'
+    # b) m crudo 50,999.60 → m 51,000 con small: S 51,000 y m ≥ S → nada
+    m_raw = 50999.60
+    assert js_round(m_raw) == 51000
+    ver('small con m crudo 50,999.60', sugerencia(480000, 40000, js_round(m_raw), 103333, '₡', hoy, ess=480000, m_raw=m_raw),
+        caso='ya_aparta', S=51000)
+    # c) lo básico en ₡480,000.40: ē = 480,000 y B no sube (80,000, no 81,000); escalón y F con el e crudo
+    r = sugerencia(480000.40, 40000, 10000, 103333, '₡', hoy, ess=js_round(480000.40))
+    ver('small con lo básico 480,000.40', r, caso='sugiere', B=80000, S=51000, escalon='cah_llw')
+    assert r['F'] == math.ceil(480000.40 * 12 / 52 - 40000) == 70770
+    assert sugerencia(480000.40, 40000, 10000, 103333, '₡', hoy)['B'] == 81000, 'sin ē, B subía ₡1,000 (lo que corrige la Revisión)'
 
 
 # ---------------------------------------------------------------------------
@@ -230,12 +259,13 @@ def _entradas(n_total, semilla=6207):
             D = _cent(rng, 0, max(1, float(1.5 * e)) if e > 0 else 500 * escala)
         else:
             D = Fraction(rng.randint(0, int(max(1, 1.5 * e)) if e > 0 else 500 * escala))
-        # m: S, S ± 1, S ± 0,01, 0 o al azar (S no depende de m)
-        prev = sugerencia(e, f, 0, D, cur)
+        ess = js_round(e) if rng.random() < 0.85 else None   # ē; a veces sin ē (llamada vieja)
+        # m crudo: S, S ± 1, S ± 0,01, S ± 0,5 (el redondeo lo decide), 0 o al azar (S no depende de m)
+        prev = sugerencia(e, f, 0, D, cur, ess=ess)
         S = prev.get('S', 0)
         p = rng.random()
         if p < 0.40 and 'S' in prev:
-            m = Fraction(S) + rng.choice([0, 1, -1, Fraction(1, 100), -Fraction(1, 100), 0])
+            m = Fraction(S) + rng.choice([0, 1, -1, Fraction(1, 100), -Fraction(1, 100), Fraction(1, 2), -Fraction(1, 2), -Fraction(2, 5), 0])
             if m < 0:
                 m = Fraction(0)
         elif p < 0.60:
@@ -245,7 +275,7 @@ def _entradas(n_total, semilla=6207):
         else:
             m = Fraction(rng.randint(0, int(max(1, e / 4)) if e > 0 else 100 * escala))
         hoy = (rng.randint(2026, 2028), rng.randint(1, 12))
-        yield e, f, m, D, cur, hoy
+        yield e, f, m, D, cur, hoy, ess
 
 
 def _al_azar(n_total=20000, semilla=6207):
@@ -255,10 +285,11 @@ def _al_azar(n_total=20000, semilla=6207):
     difieren = 0
     campos = {}
     ejemplos = []
-    bordes_f = bordes_D = bordes_m = 0
-    for e, f, m, D, cur, hoy in _entradas(n_total, semilla):
-        r = sugerencia(e, f, m, D, cur, hoy)
-        x = sugerencia_exacta(e, f, m, D, cur, hoy)
+    sug0_con_crudo = [0]
+    for e, f, m_raw, D, cur, hoy, ess in _entradas(n_total, semilla):
+        m = js_round(m_raw)                     # la app pasa el redondeado
+        r = sugerencia(e, f, m, D, cur, hoy, ess=ess, m_raw=m_raw)
+        x = sugerencia_exacta(e, f, m, D, cur, hoy, ess=ess, m_raw=m_raw)
         casos[r['caso']] = casos.get(r['caso'], 0) + 1
         por_moneda.setdefault(cur, {}).setdefault(r['caso'], 0)
         por_moneda[cur][r['caso']] += 1
@@ -269,12 +300,18 @@ def _al_azar(n_total=20000, semilla=6207):
                     campos[k] = campos.get(k, 0) + 1
             if len(ejemplos) < 6:
                 ejemplos.append((e, f, m, D, cur, hoy, r, x))
+        # Con ē: B sale del redondeado; sin ē, del crudo
+        if 'B' in r:
+            eB = ess if ess is not None else e
+            assert r['B'] == math.ceil(float(eB) / 6 / _unidad(cur)) * _unidad(cur)
         # Comprobaciones de forma del resultado (invariantes de la regla)
         if r['caso'] == 'sugiere':
             assert r['S'] >= _unidad(cur) and float(m) < r['S']
             assert r['F'] >= 1 and r['n'] >= 1
             assert (r['fecha'] is None) == (r['n'] > 12)
-            assert r['linea'] == ('cah_sug0' if float(m) == 0 else 'cah_sug1')
+            assert r['linea'] == ('cah_sug0' if m == 0 else 'cah_sug1')   # con el m redondeado
+            if m == 0 and float(m_raw) > 0:
+                sug0_con_crudo[0] += 1
             assert r['S'] == min(r['B'], r['T'])
             assert r['S'] % _unidad(cur) == 0
         elif r['caso'] == 'no_alcanza':
@@ -287,6 +324,7 @@ def _al_azar(n_total=20000, semilla=6207):
     print('Por moneda:')
     for cur in sorted(por_moneda):
         print('  %-4s %r' % (cur, por_moneda[cur]))
+    print('«apartar» (sug0) con m crudo > 0 redondeado a 0: %d' % sug0_con_crudo[0])
     print('Difieren entre flotante y exacto: %d de %d' % (difieren, n_total))
     if campos:
         print('  campos que difieren:', campos)
