@@ -5220,3 +5220,28 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 - Tocar el lápiz es tocar el nombre (el área que se toca es el nombre y el lápiz juntos, 44 px de alto). Con el nombre en edición (con el foco), el lápiz no se ve. Un nombre largo termina en «…» antes del lápiz; el lápiz nunca se sale de su fila.
 - El lápiz no lo lee el lector de pantalla (el campo ya se nombra solo). Sin texto nuevo.
 - **Prueba (la escribe otro):** a 320, 390 y 440, de día y de noche: sin puntitos (sin fondo en el campo), el lápiz a 6 ± 1 px del nombre, su centro 2 ± 1 px arriba del de las letras, dentro de su fila; tocar el lápiz pone el foco en el nombre y el lápiz se esconde; con 30 letras a 320, «…» y el lápiz adentro. Falla con la v7.104.
+
+## 6bf, v7.106 (propuesta, 6 nov) · Intereses: lo que pagaste este año y lo que te ahorrás con tu plan (P111 y P113)
+
+Wilmer, 6 nov 05:42:18Z: «quiero que parte del pro ofrezcamos el calculo de cuanto te costó en intereses este año y como parte del producto de homecoming es mostrar que se puede ahorrar, pagar intereses y vivir mejor»; 05:45:52Z: «como puedo con el plan de pagos que homecoming le de, como ahorrar esos intereses»; 05:46:01Z: «metámoslo en la beta». Las dos partes van gratis (tarjeta, 05:46:40Z) y las dos entran en la beta (05:49:49Z: «las dos entran de una»). Reglas aprobadas el 05:52:06Z («si. ya cuando tengamos la muestra lista me avisas para verlas, aprobar y construir»). **Lugar, diseño y textos: esperan la muestra y el sí de Wilmer. No se programa antes.**
+
+### 6bf.1 · P111: «Cuánto pagaste en intereses este año» (reglas aprobadas)
+- **Período:** el año calendario de hoy (fecha local del teléfono): del 1 de enero a hoy. Un pago con fecha de este año cuenta; uno de años pasados, no.
+- **Qué cuenta:** solo los intereses (`interest` de cada pago). Las pólizas y los cargos (`ins`) no entran. Un pago de «Me cayó plata extra» tiene 0 de intereses. Una compra a cuotas no tiene intereses.
+- **De dónde sale:** de los pagos anotados, tal como quedaron guardados (lo que la persona escribió o lo que la app estimó con la tasa y la persona dejó). Los meses sin pagos anotados no se inventan: la frase dice «de lo que anotaste».
+- **Deudas quitadas:** sus pagos también cuentan, con el nombre que tenían.
+- **Cuenta exacta:** la suma se hace en céntimos y se redondea una sola vez para mostrarla. Si se muestra deuda por deuda, las filas suman el total que se muestra (repartido como en 6bd.3, `fitRound`).
+- Sin pagos este año: el total es ₡0 y se dice que todavía no hay pagos anotados este año.
+
+### 6bf.2 · P113: «Cuánto te ahorrás con tu plan frente a pagar solo el mínimo» (reglas aprobadas)
+- **Tu plan:** el mismo cálculo que ya compara los dos caminos en «¿Cuál me conviene?» (`simulate` con las deudas de hoy, tu pago al mes y tu camino), desde hoy hasta terminar. Sus intereses (`interest`) sin pólizas.
+- **Solo el mínimo:** cada deuda paga, cada mes, el mínimo de hoy (`dueMin`, el mismo número que la app ya muestra y acepta), hasta terminar. Cuando una deuda termina, lo que pagaba **no pasa** a otra (en tu plan sí pasa). Lo que sobra el último mes de una deuda tampoco pasa. Los intereses se calculan igual que en el motor (tasa ÷ 1200 sobre el saldo, en céntimos; pólizas primero). Una tarjeta real baja su mínimo cuando baja el saldo; aquí el mínimo queda fijo: «solo el mínimo» es «pagar cada mes los mínimos de hoy». La frase lo dice.
+- **El ahorro:** intereses de «solo el mínimo» menos intereses de tu plan. Se redondea cada uno de los dos una vez y el ahorro es la resta de los dos números que se muestran: así cuadra a la vista.
+- **Cuándo no hay número:**
+  - si tu plan no termina (`ok` falso) o el pago no cubre los mínimos: no se muestra la comparación (ya hay su aviso);
+  - si con solo el mínimo alguna deuda no termina (los intereses le ganan al mínimo, o pasa de 1200 meses): no se da un número; se dice cuál no termina;
+  - si el ahorro es ₡0 (por ejemplo, una sola deuda y el pago igual a su mínimo): se dice que con tu pago de hoy el plan paga lo mismo que el mínimo.
+- **Referencia independiente:** una cuenta aparte escrita desde este texto, sin leer el código de la app, en `pruebas/` (como `mathcheck.py`), con casos de una y varias deudas, tarjetas, préstamos con pólizas, compras a cuotas, deudas que no terminan y céntimos. La app tiene que dar el mismo número al colón. Revisión (Opus xhigh) revisa la matemática.
+
+### 6bf.3 · Dónde y cómo se ve (propuesta para la muestra; espera a Wilmer)
+- Lo decide Wilmer al ver la muestra (`/mnt/project-files/app/intereses-muestra/`). Textos nuevos en español e inglés, todos en el diccionario (regla 7). Diseño 5 nov: el dato que importa en grande, el resto en filas, sin cajitas.
