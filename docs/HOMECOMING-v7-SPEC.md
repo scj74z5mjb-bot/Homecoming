@@ -5406,13 +5406,15 @@ Wilmer contestó «J, L, N, Q, siempre y cuando los numeros y escenarios probado
 
 Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
-**Datos (ninguno nuevo):** `e` = `S.essentials`, `f` = `S.fund.balance`, `m` = `S.fund.monthly`. `D` = `freeCash() + m` (`m` es la parte de ahorro de `monthParts()`): lo que te queda en Hoy más lo que ya apartás al mes. La cuenta es la de la app: flotantes, `Math.ceil` y `Math.floor`, como `savNext`.
+**Datos (ninguno nuevo):** `f` = `S.fund.balance`. `m` = la parte de ahorro de `monthParts()` (`round(S.fund.monthly)`): el mismo número que se ve en la fila 1 y en Ajustes. `ē` = la parte de lo básico de `monthParts()` (`round(S.essentials)`): la que se ve. `D` = `leftNow() + m`, o sea **el número de «Lo que te queda» en Hoy** más lo que ya apartás al mes. `leftNow()` ya resta lo anotado en «Otros» y lo que te pasaste de lo básico en este período (`bgState().G`). Los escalones y lo que falta se cuentan con `e` = `S.essentials` crudo, como hace `savNext`, para que la fecha sea la misma de «Siguiente paso». La cuenta es la de la app: flotantes, `Math.ceil` y `Math.floor`, como `savNext`.
+
+**Corrección de la Revisión (6 nov, ~14:30Z), sin cambiar lo que eligió Wilmer.** La primera versión de esta sección decía `D = freeCash() + m`. Eso no es lo que Wilmer aprobó en L (= C): «el mismo número de Hoy más lo que ya apartás. Cuadra con Hoy al colón». Hoy muestra `leftNow() = freeCash() − G`. Con gastos anotados en «Otros» (se llega sin el PRO, con «Anotar a mano»), la fórmula vieja sugería de más. Ejemplo medido con small y ₡60,000 anotados: sugería «subir a ₡51,000» y después Hoy quedaba en «No alcanza por ₡7,667». Con la fórmula corregida sugiere ₡21,000 y Hoy queda en ₡22,333. Efecto que Wilmer no vio: la sugerencia baja cuando anotás gastos en «Otros» y vuelve a subir el día de pago, porque es el mismo número de Hoy. Además, `m` y `ē` pasan a ser los redondeados que se ven en pantalla. Antes, con «50,999.60» al mes, la fila decía ₡51,000 y la sugerencia «subir a ₡51,000»; y con lo básico en ₡480,000.40, B subía ₡1,000. Los 10 casos fijos no cambian, porque en ninguno hay gastos anotados ni céntimos.
 
 **La regla:**
 1. Si `e ≤ 0`, no hay sugerencia (ya sale `sav_need_ess`).
 2. Si `f ≥ 3e − 0,005`, no hay sugerencia.
 3. `U` vale ₡1,000 en colones y 1 en cualquier otra moneda.
-4. `B = ⌈e ÷ 6 ÷ U⌉ × U`: lo básico de un mes repartido en 6 meses, hacia arriba.
+4. `B = ⌈ē ÷ 6 ÷ U⌉ × U`: lo básico de un mes repartido en 6 meses, hacia arriba.
 5. `T = ⌊máx(0, D) × 0,5 ÷ U⌋ × U`: la mitad de lo que te queda, hacia abajo.
 6. `S = mín(B, T)`.
 7. Si `S < U`, no sale línea ni botón.
