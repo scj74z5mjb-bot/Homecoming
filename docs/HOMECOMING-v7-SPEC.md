@@ -5196,7 +5196,7 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 - No cambia: ¿Y si…? (`wi_extra_how`), que ya deja fuera lo que sobra de menos de ₡1.
 - **Prueba (la escribe otro):** P074 con el ejemplo de arriba y con partes sin céntimos (igual que hoy); K038 con el ejemplo de arriba: «Pagaste» = «Pagado» de Tu mes y «Por pagar» = el de Tu mes, y las filas suman eso. Sin céntimos, igual que la v7.103. Falla con la v7.103.
 
-### 6bd.4 · K038: «Pagado» de Tu mes suma lo pagado de cada fila (Wilmer, 6 nov 05:11:33Z: «ok siempre y cuando no afecte la matemática o los resultados»)
+### 6bd.4 · RETIRADO (Wilmer, 6 nov 05:13:24Z: «no, necesito que la matematica sea impecable»; no acepta el margen de ₡0,50 por fila). Tu mes queda como en la v7.103. Lo de abajo queda solo como registro. · K038: «Pagado» de Tu mes suma lo pagado de cada fila (Wilmer, 6 nov 05:11:33Z: «ok siempre y cuando no afecte la matemática o los resultados»)
 - En Tu mes (Tu plata), cuando la fila de deudas se parte en «Pagado» y «Por pagar», «Pagado» = la suma de lo pagado de cada fila de «Pagos de este mes», cada una redondeada como la muestra la hoja (antes: todo lo pagado del mes, redondeado una vez). «Por pagar» = el total de deudas menos eso, como antes. Así «Pagado» = «Pagaste» de la hoja y «Por pagar» = su «Por pagar», con o sin céntimos, a medias o con todo pagado.
 - Solo cambia ese número que se ve. No cambia nada guardado, ni `simulate`, ni el plan, ni fechas, ni «Lo que te queda», ni el total de deudas de Tu mes, ni ninguna otra cuenta. Sin céntimos es el mismo número de antes. Con céntimos puede subir o bajar hasta ₡0,50 por cada fila con céntimos (con una o dos filas, ₡1 como mucho).
 - Sin deudas con saldo (la fila lleva a «Pagos»), queda como antes.
