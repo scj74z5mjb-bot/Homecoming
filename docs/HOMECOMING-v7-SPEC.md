@@ -5226,3 +5226,85 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 - Tocar el lápiz es tocar el nombre (el área que se toca es el nombre y el lápiz juntos, 44 px de alto). Con el nombre en edición (con el foco), el lápiz no se ve. Un nombre largo termina en «…» antes del lápiz; el lápiz nunca se sale de su fila.
 - El lápiz no lo lee el lector de pantalla (el campo ya se nombra solo). Sin texto nuevo.
 - **Prueba (la escribe otro):** a 320, 390 y 440, de día y de noche: sin puntitos (sin fondo en el campo), el lápiz a 6 ± 1 px del nombre, su centro 2 ± 1 px arriba del de las letras, dentro de su fila; tocar el lápiz pone el foco en el nombre y el lápiz se esconde; con 30 letras a 320, «…» y el lápiz adentro. Falla con la v7.104.
+
+## 6bg (propuesta K038, 6 nov) · «Pagado» de Tu mes y «Pagaste» de «Pagos de este mes»: los dos salen de las filas
+
+**Estado: propuesta para Wilmer.** Construida en `proto/k038` para que la vea y la revise otro agente. No va a `beta-prueba` sin su sí.
+
+### 6bg.1 · De dónde sale
+- **K038.** Con céntimos, «Pagaste» de «Pagos de este mes» y «Pagado ✓» de Tu mes dicen números distintos. La hoja suma lo pagado de cada fila, cada fila redondeada (6ba.3 1). Tu mes redondea una sola vez todo lo pagado del mes (6t.1). En el ejemplo de 6bd.3 (₡100.50 y ₡50.50 pagados) la hoja dice ₡152 (₡101 + ₡51) y Tu mes ₡151; «Por pagar», al revés (₡150 y ₡151).
+- **Lo que ya se probó y no sirvió:** que la hoja copie a Tu mes (v7.104, 6bd.3) rompió el mes ya pagado (A1 de la revisión 2: la hoja ₡1 abajo) y dejó filas con «Faltan ₡0» (A2). Que Tu mes copie a la hoja (6bd.4) se retiró: Wilmer, 6 nov 05:13:24Z, «no, necesito que la matematica sea impecable». Además, la prueba de la revisión 2 vio a Tu mes moverse ₡614 en un estado con un pago de fecha futura; 6bd.4 decía «₡1 como mucho».
+- **Decisión de Wilmer (6 nov, chat del proyecto):** «ok revisa el 3 bien con la matematica. decido que aunque atrase uno o dos días, tenemos que resolver».
+- **Esta vez se midió primero, sin tocar la app.** Un arnés (scratchpad `k038/`: `gen.py`, `medir.py`, `variants.py`, `ana.py`, `ana2.py`, salida `med1.jsonl`) abre la app en Chromium, con el reloj fijo a las 10:00 de Costa Rica, y lee cada número que se ve. Lo hace en 5,510 estados al azar con semilla fija (38):
+  - 3,000 realistas: tarjetas, préstamos con póliza y compras a cuotas; céntimos donde aparecen de verdad (cuotas, mínimos y pólizas de banco, no siempre); pagos con el monto que trae «Ya pagué», con el monto exacto del banco, a medias, en dos partes, de más, «Sí, era todo», extra, de deudas quitadas, de la deuda de la bienvenida, del mes anterior, y deudas que terminaron este mes. Diez días distintos del mes (1, 5, 10, 15, 20, 28 y 31 de octubre; 6, 15 y 30 de noviembre).
+  - 1,000 iguales sin un solo céntimo.
+  - 1,500 del barrido de estrés de la revisión 2 (muchos céntimos y, en 141, pagos con fecha futura, que solo llegan de otro teléfono o de un archivo).
+  - 10 conocidos de las revisiones.
+- Se midió la v7.105 y tres arreglos metidos en copias de la app: **C1** («céntimos exactos»: lo pagado de cada fila en céntimos, redondeado una vez al mostrar, y la hoja repartida con `fitRound`; los estados de las filas, como hoy), **C2** (Tu mes toma los números de la hoja) y **C3** (la hoja toma los números de Tu mes).
+
+### 6bg.2 · Lo que pasa hoy (v7.105, medido)
+- Se comparó cada pareja que tiene que cuadrar: Tu mes contra la hoja; «Por pagar» contra la suma de las filas pendientes; «Faltan» contra su fila; Hoy («Lo que sigue» y «Ya pagué») contra su fila; «Lo que te queda» arriba, en el total de Tu mes y en Hoy; «Te llega al mes» menos las filas de Tu mes contra el total; el mes ya pagado contra la hoja.
+- **La única que falla es K038:** «Pagado ✓» y «Por pagar» de Tu mes contra «Pagaste» y «Por pagar» de la hoja. Todas las demás cuadran en los 5,510.
+- **Cuánto pasa:**
+  - Realistas: 65 de 3,000 (2.2 %). De los 1,731 con algún pago con céntimos ese mes, 3.8 %. Siempre ₡1.
+  - Sin céntimos: 0 de 1,000.
+  - Estrés: 190 de 1,500. Sin fecha futura, 108: ₡1 (106) o ₡2 (2). Con un pago de fecha futura, 82: de ₡1 a ₡30,348 (la hoja cuenta ese pago como hecho y Tu mes no).
+  - Sin pagos de fecha futura, la diferencia más grande es ₡2.
+
+### 6bg.3 · Por qué no hay forma de que todo sea «el exacto redondeado una vez» y además todo sume
+- El total de «Tus deudas» del mes (T, `monthParts().debt`) es la suma de las filas de «Pagos de este mes», cada una redondeada (6l R «La cuenta cuadra siempre», 6y.1). De T salen «Lo que te queda» (arriba de Tu plata, el total de Tu mes, Hoy), «Por día» y la quincena. Está aprobado («Con céntimos cambia ₡1»).
+- **Contraejemplo 1** (A2 de la revisión 2). Tres cuotas de ₡1,000.49, pagadas con ₡1,000.49 cada una. Cada fila sigue pendiente, «Faltan ₡1»: le tocan ₡1,001 y quedan ₡0.51, más de ₡0.50 (la regla de estados). Lo pagado exacto es ₡3,001.47, o sea ₡3,001. T = ₡3,003.
+  - Si «Pagado» es ₡3,001, «Por pagar» es ₡2. Pero son tres filas pendientes: para que sumen ₡2, una tendría que decir «Faltan ₡0».
+  - Con las tres en ₡1, «Por pagar» es ₡3 y «Pagado» ₡3,000.
+- **Contraejemplo 2** (la fila que saldría mal no tiene céntimos). Tres cuotas de ₡100.50 pagadas con ₡100.50 (cada fila ✓ ₡101) y una tarjeta con ₡100 pagados de los ₡151 que le tocan. Lo pagado exacto es ₡401.50, o sea ₡402. T = ₡454.
+  - Si «Pagado» es ₡402, «Por pagar» tiene que ser ₡52. Pero a la tarjeta le faltan ₡51 exactos. La fila diría ₡52 (₡1 de más, en una fila sin céntimos, y Hoy diría ₡51), o la hoja no sumaría.
+  - Para tener ₡402 y ₡51 a la vez, T tendría que ser ₡453. Eso mueve «Lo que te queda» ₡1.
+- **Conclusión:** con T como está aprobado, la única forma de que la hoja y Tu mes digan lo mismo sin mover ningún otro número es que los dos usen lo que muestra cada fila. Que todo sea «el exacto redondeado una vez» pide cambiar T (C1), y aun así el contraejemplo 1 deja una fila en «Faltan ₡0».
+
+### 6bg.4 · La propuesta (C2): Tu mes usa los números de la hoja
+- **«Pagos de este mes»:** no cambia nada (6ba.3 1, 6ba.7). Cada fila redondeada como `money()`. «Pagaste» es la suma de lo pagado de cada fila. «Por pagar» es la suma de lo que falta en las pendientes. Juntos dan T.
+- **Tu mes, «Tus deudas» partida en dos (a medias, 6t.1):** «Pagado ✓ −{«Pagaste» de la hoja}» y «Por pagar −{T menos eso}», que es el «Por pagar» de la hoja. Los dos salen de una sola cuenta (`mpSplit`), la misma que usa la hoja, para que no puedan volver a separarse.
+- **Cuándo se parte en dos:** en los mismos casos que hoy (6t.1: lo pagado del mes, redondeado una vez, entre ₡1 y T, y no todo pagado). Además, solo si la hoja dice ₡1 o más pagado. Si dice ₡0 (por ejemplo, dos pagos de ₡0.40 a dos deudas), va una sola fila «Por pagar» con T, como cuando no hay pagos. Hoy ahí decía «Pagado ✓ −₡1» y la hoja «Pagaste ₡0».
+  - Por qué no se decide solo con la hoja: en 10 de los 5,510 estados eso pasaría de una fila a dos sin que hoy haya nada que no cuadre (con una sola fila, Tu mes no muestra «Pagado»). Por ejemplo, una tarjeta pagada con el mínimo exacto del banco, ₡66,684.33, queda «Faltan ₡1»; lo pagado del mes, redondeado una vez, ya llega al total, y Tu mes dice «Pagadas 3 de 4 · −₡169,875». Sigue así.
+- **Todo pagado:** como hoy, una fila «Pagadas este mes ✓» con T. Es el «Pagaste» de la hoja, y su «Por pagar» es ₡0. A1 no vuelve.
+- **Lo que no cambia:** T; «Lo que te queda» (arriba, el total de Tu mes, Hoy); «Por día»; la quincena; Hoy («Lo que sigue» y lo que trae «Ya pagué»); las filas de la hoja y sus estados (pagada o pendiente, `DEUDA_EN_CERO`); lo guardado; `simulate`, `monthPayments`, `monthParts`. Ninguna clave nueva, ningún texto nuevo.
+- **Lo que hay que saber:** con céntimos, «Pagado» puede ser ₡1 (₡2 en 2 de los 5,510) más o menos que «todos tus pagos sumados y redondeados una vez»: ₡152 por ₡151.00 en el ejemplo. Es la suma de lo que muestra cada fila, y cada fila muestra su propio pago redondeado, igual que el historial de esa deuda (₡101 y ₡51). Es la misma regla con la que T ya suma las filas.
+
+### 6bg.5 · Qué cambia contra la v7.105 (medido con C2 en los 5,510 estados)
+- **Desajustes:** 0 (antes 261). Ninguna pareja de 6bg.2 deja de cuadrar.
+- **Lo que se mueve:** solo las dos filas de «Tus deudas» en Tu mes, y solo en los 261 estados donde hoy no cuadraban con la hoja (en los 261 se mueven; en ningún otro).
+  - Sin fecha futura (178): «Pagado» ₡1 arriba (84), ₡1 abajo (91) o ₡2 arriba (3). «Por pagar», lo contrario.
+  - Con un pago de fecha futura (83): «Pagado» sube lo que la hoja ya contaba como pagado (de ₡1 a ₡30,348; ₡614 en el caso de la revisión 2). Ese pago ya estaba en T y en la hoja como hecho; ahora Tu mes dice lo mismo. Solo llega de otro teléfono con otro reloj o de un archivo: desde la app, la fecha de «Ya pagué» no pasa de hoy (`okDate`).
+- **Lo que no se movió en ningún estado:** Hoy, Deudas, Progreso, Tu plata sin esas dos filas, la hoja «Pagos de este mes» entera, «Por día» (hoja y cajita), la quincena, `monthParts`, `monthPayments`, `freeCash`, `leftNow`, `dayAmount`, `proQuin`.
+
+### 6bg.6 · Lo que se midió y no se propone
+- **C1, «céntimos exactos»** (T y lo pagado redondeados una vez; la hoja con `fitRound`; estados como hoy). Arregla K038 cuando no hay fecha futura, pero:
+  - mueve «Lo que te queda» ₡1 en 156 estados: 44 de los 3,000 realistas (2.5 % de los que tienen pagos con céntimos), arriba, en Tu mes y en Hoy. También la quincena (29) y «Lo que sigue» de Hoy con «Ya pagué» (21). Cambia alguna fila de la hoja en 315;
+  - deja «Faltan ₡0» en una fila pendiente en 15 estados (9 realistas; por ejemplo, dos cuotas de ₡22,264.49 pagadas exactas);
+  - Hoy y «Ya pagué» dicen ₡1 distinto que la fila de la hoja en 85 (27 realistas; por ejemplo, Hoy ₡23,196 y la fila ₡23,197);
+  - una fila pagada puede decir ₡1 menos que el historial de su deuda (₡200 por un pago de ₡200.50 que el historial muestra como ₡201);
+  - no arregla los 83 con fecha futura.
+- **C3, la hoja toma los números de Tu mes:** Hoy y «Ya pagué» no son la fila de la hoja en 207 estados; «Faltan ₡0» en 9; «Por pagar» no es la suma de las filas en 80 (fecha futura). Es la v7.104 que se retiró.
+
+### 6bg.7 · Prueba
+- `pruebas/k038test.py`. La escribió quien construyó (no es independiente; regla 12: la revisa otro agente). Compara contra la v7.105 (2b8dc652) en el mismo estado, el mismo reloj y el mismo `Math.random`. Casos:
+  - el ejemplo de 6bd.3 con y sin la tarjeta (ES y EN, día y noche): Tu mes ₡152 y ₡25,150, iguales a la hoja;
+  - M1 de la revisión 1 de la v7.104 (cuatro cuotas a medias): ₡44 y ₡25,761;
+  - A2 (tres cuotas de ₡1,000.49): ₡3,000 y ₡3, las tres filas en ₡1, ninguna en ₡0;
+  - el contraejemplo 2: ₡403 y ₡51; la tarjeta dice ₡51 en la hoja, en Hoy y en «Ya pagué»;
+  - A1 (todo pagado): igual a la v7.105;
+  - un pago de fecha futura: ₡10,614 y ₡15,000, como la hoja;
+  - dos pagos de ₡0.40: una sola fila «Por pagar»;
+  - la tarjeta de ₡66,684.33 (una sola fila «Pagadas 3 de 4», como la v7.105);
+  - sin céntimos: igual a la v7.105;
+  - 240 estados al azar: Tu mes igual a la hoja; todo lo demás igual a la v7.105; las filas de «Tus deudas» cambian solo donde la v7.105 no cuadraba (control: al menos 8 de esos);
+  - 320 × 568, día y noche, ES y EN; consola sin errores.
+- Tiene que fallar con la v7.105, con C1, con C3, con C2 sin la regla de la hoja en ₡0 y con C2 decidido solo con la hoja.
+- Dos pruebas viejas pedían Tu mes letra por letra igual a la v7.103 y se ponen al día: `v7104centimos.py` (caso k038: la hoja igual a la v7.103 y Tu mes igual a la hoja; sin céntimos, Tu mes igual a la v7.103) y `v7104igual.py` («Tus deudas» partida se compara con la hoja de la misma versión).
+- Caché `homecoming-v7.105-k038`.
+- **No comprobado en el iPhone.**
+
+### 6bg.8 · Para Wilmer
+- **La pregunta:** ¿«Pagado ✓» de Tu mes pasa a ser el «Pagaste» de «Pagos de este mes», la suma de lo que muestra cada fila? Es la idea de 6bd.4, ahora medida. Cambia solo esas dos filas, solo donde hoy no cuadran (2.2 % de los estados realistas, siempre ₡1). No mueve ningún otro número. Con céntimos, «Pagado» puede quedar ₡1 arriba o abajo de tus pagos sumados y redondeados una vez.
+- **La otra forma (C1, «céntimos exactos»):** «Pagado» sería siempre tus pagos redondeados una vez, pero «Lo que te queda» se mueve ₡1 en 1.5 % de los estados realistas, y aparecen «Faltan ₡0» y filas que no cuadran con Hoy (6bg.6).
+- **Aparte (viene de antes, no lo toca esto):** una cuota o un mínimo con céntimos menores de .50, pagado exacto, puede quedar «Faltan ₡1». Lo que le toca se redondea hacia arriba (`dueMin`) y la regla de estados pide que falten ₡0.50 o menos. Es la raíz de A2 y del contraejemplo 1. Arreglarlo cambia estados: es otra decisión.
