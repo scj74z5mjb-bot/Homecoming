@@ -1,7 +1,6 @@
 import os as _os
 APP=_os.environ.get('APP') or 'file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..','app','index.html'))
 PRES=_os.environ.get('PRES') or 'file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..','app','presupuesto.html'))
-PRES_HAY=bool(_os.environ.get('PRES')) or _os.path.exists(PRES[7:])
 CHROME=_os.environ.get('CHROME') or None
 # v7.51 · V750-1: los emojis compuestos (familia, persona con compu, corazón en llamas, bandera arcoíris) llevan U+200D, el «pegamento» que los une.
 # v7.50 lo borraba en cleanName e icsEsc (app/index.html) y en cleanName de app/presupuesto.html, y el emoji se partía
@@ -119,9 +118,7 @@ async def main():
       allerr+=errs; await ctx.close()
 
     # 7 · borrador del presupuesto (app/presupuesto.html): nombre, concepto y CSV
-    if quiero('presupuesto') and not PRES_HAY:
-      print('SALTADO presupuesto: no hay app/presupuesto.html (se quitó de la beta, spec 6l U1)')
-    elif quiero('presupuesto'):
+    if quiero('presupuesto'):
       ctx,pg,errs=await nueva(url=PRES)
       await pg.click('[data-a=example]'); await pg.click('[data-a=tab][data-t=build]'); await pg.wait_for_timeout(150)
       await pg.evaluate("OPEN=D.g.casa[0].id;render()"); await pg.wait_for_timeout(150)

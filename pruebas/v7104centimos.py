@@ -24,9 +24,10 @@ Casos (SOLO=id,id):
   p074-igual   sin céntimos (B ₡1,400, monto ₡52,400): el aviso es el mismo de la v7.103, letra por letra, ES y EN
   p074-guarda  lo que se guarda al confirmar es exacto (₡50,000 + ₡1,400.40 + ₡0.40, mismo grp, extra) y es lo mismo que guarda la v7.103;
                «Deshacer el último pago» deja los tres saldos exactos y quita las tres partes
-  k038         K038 salió de la v7.104 (6bd.3, 9d5209e6): «Pagos de este mes» (shMonth) y Tu mes iguales a la v7.103, letra por letra, ES y EN,
-               día y noche, en tres estados: «k» (cuotas de ₡100.50 pagada y ₡200.50 con ₡50.50), «k3» (₡100.50 pagada, ₡0.70 y ₡99.70 a
-               medias) y «kn» (sin céntimos)
+  k038         puesto al día con la v7.109 (6bg.7, 6bh.1, 6bh.3, 6bh.5): «Pagos de este mes» (shMonth) con las filas de la regla de 6bh.3
+               (K064; sin céntimos, la de la v7.103) y Tu mes igual a la hoja; sin céntimos, Tu mes igual a la v7.103. ES y EN, día y noche,
+               en tres estados: «k» (cuotas de ₡100.50 pagada y ₡200.50 con ₡50.50), «k3» (₡100.50 pagada, ₡0.70 y ₡99.70 a medias) y «kn»
+               (sin céntimos). Hasta la v7.108 pedía la hoja y Tu mes iguales a la v7.103 (K038 había salido de la v7.104, 9d5209e6)
   desborde     a 320 × 568, día y noche, ES y EN: nada fuera de la hoja ni de la pantalla, y ni el aviso ni los montos cortados, en «Anotar un pago
                extra» con el aviso del ejemplo y en «Pagos de este mes»
   consola      sin errores de consola ni de página
@@ -325,8 +326,47 @@ async def leer_mes(pg, lang):
     return m
 
 
+# K038 volvió con la v7.109 (spec 6bh.1, 88dd1e5e: «Es 6bg.4 (C2) tal cual») y 6bg.7 pide poner este caso al día: «la hoja igual a la v7.103 y
+# Tu mes igual a la hoja; sin céntimos, Tu mes igual a la v7.103». La hoja con céntimos ya no es la de la v7.103 por 6bh.3 (K064, 88dd1e5e,
+# 8d6e0ab8, 588077e1): «La parte que se muestra de cada deuda nunca es menor que c redondeado hacia arriba al colón … el colón que hace falta
+# sale de la deuda que recibe lo de más» y «Faltan = máx(0, parte − lo pagado al colón (la regla de siempre), c − lo pagado hacia arriba, …)».
+# Las filas esperadas salen de esa regla, a mano (no de la app):
+#   «k»:  Celular c=₡100.50 → 101; Tele c=₡200.50 → 201; Tarjeta (recibe lo de más, ₡25,001 exactos) da el colón → 25,000; total 25,302 = el pago.
+#         Tele pagó ₡50.50: máx(201 − 51, ⌈200.50 − 50.50⌉) = ₡150 (6bh.4 6: «₡200.50 con ₡50.50 pagado pide ₡150»). Pagaste 101 + 51 = ₡152;
+#         Por pagar 150 + 25,000 = ₡25,150 (6bg.7: «Tu mes ₡152 y ₡25,150, iguales a la hoja»).
+#   «k3»: Celular 101; Tele c=₡200.70 → 201, pagó ₡0.70: máx(201 − 1, ⌈200⌉) = ₡200; Radio c=₡300.30 → 301, pagó ₡99.70: máx(301 − 100,
+#         ⌈200.60⌉) = ₡201; Tarjeta (₡25,001.50 exactos) da ₡1.50 → 25,000; total 25,603 = el pago. Pagaste 101 + 1 + 100 = ₡202; Por pagar ₡25,401.
+#   «kn» (sin céntimos): 6bh.3 «Lo que se mueve: la parte de las deudas con mínimo con céntimos … y la de la deuda que recibe lo de más, que da
+#         esos colones»: nada se mueve, la hoja y Tu mes iguales a la v7.103.
+# En inglés, el rótulo de «Pagaste» de la hoja es pa_paid, que 6bh.5 (K005, 27e588b2) cambia de «You paid» a «Paid»; el español no cambia.
+K064_FILAS = {'k': ([('d2', True, 101), ('d3', False, 150), ('d1', False, 25000)], 152, 25150),
+              'k3': ([('d2', True, 101), ('d3', False, 200), ('d4', False, 201), ('d1', False, 25000)], 202, 25401)}
+PA_PAID_6BH5 = {'en': 'Paid'}     # 6bh.5; el español, el de la v7.103
+
+
+def esperado_6bh(v, lang, mr):
+    """la hoja y Tu mes que pide el spec, armados desde la v7.103 (`mr`, misma página con la v7.103) y las filas de K064_FILAS."""
+    e = json.loads(json.dumps({k: mr[k] for k in ('big', 'lineas', 'filas', 'tu_mes', 'pagaste', 'por_pagar')}))
+    if v in K064_FILAS:
+        filas, pagaste, por_pagar = K064_FILAS[v]
+        assert [f['id'] for f in e['filas']] == [i for i, _, _ in filas], (v, e['filas'])
+        for f, (i, done, amt) in zip(e['filas'], filas):
+            viejo = f['amt']; f['done'] = done; f['amt'] = money(amt)
+            if viejo in f['sm']:
+                f['sm'] = f['sm'].replace(viejo, money(amt))      # «Faltan ₡149» → «Faltan ₡150»; «✓» y «Por pagar» no llevan monto
+        e['big'] = money(por_pagar); e['pagaste'] = float(pagaste); e['por_pagar'] = float(por_pagar)
+    # «Pagaste ₡N» / «Paid ₡N»: el número es el «Pagaste» esperado
+    pref = PA_PAID_6BH5.get(lang) or e['lineas'][1].rsplit(' ', 1)[0]
+    e['lineas'] = [e['lineas'][0], f"{pref} {money(int(e['pagaste']))}"]
+    # Tu mes = la hoja (6bh.1 / 6bg.4): «Pagado ✓ −{Pagaste}» y «Por pagar −{Por pagar}», con los rótulos de la v7.103
+    if v in K064_FILAS:
+        assert len(e['tu_mes']) == 2, e['tu_mes']
+        e['tu_mes'][0]['amt'] = '−' + money(int(e['pagaste'])); e['tu_mes'][1]['amt'] = '−' + money(int(e['por_pagar']))
+    return e
+
+
 async def c_k038(S, R):
-    """K038 salió de la v7.104: la hoja y Tu mes, iguales a la v7.103."""
+    """K038 con la v7.109: la hoja con la regla de 6bh.3 (sin céntimos, la de la v7.103) y Tu mes igual a la hoja."""
     claves = ('big', 'lineas', 'filas', 'tu_mes', 'pagaste', 'por_pagar')
     for v in ('k', 'k3', 'kn'):
         for lang, tema in (('es', 'light'), ('en', 'dark'), ('es', 'dark'), ('en', 'light')):
@@ -334,7 +374,12 @@ async def c_k038(S, R):
             pg = await S.pagina(v, lang=lang, tema=tema, caso='k038'); pr = await S.pagina(v, lang=lang, tema=tema, ref=True, caso='k038')
             m, mr = await leer_mes(pg, lang), await leer_mes(pr, lang)
             ok(R, f'control_filas_{tg}', len(m['filas']) >= 3 and any(f['done'] for f in m['filas']) and any(not f['done'] for f in m['filas']) and m['tu_mes'], m)
-            ok(R, f'hoja_y_tu_mes_iguales_a_v7103_{tg}', {k: m[k] for k in claves} == {k: mr[k] for k in claves}, {'v7104': m, 'v7103': mr})
+            esp = esperado_6bh(v, lang, mr)
+            ok(R, f'hoja_como_6bh3_{tg}', {k: m[k] for k in claves if k != 'tu_mes'} == {k: esp[k] for k in claves if k != 'tu_mes'}, {'visto': m, 'esperado': esp})
+            ok(R, f'tu_mes_igual_a_la_hoja_{tg}', m['tu_mes'] == esp['tu_mes'] and len(m['tu_mes']) == 2
+               and [abs(cifra(x['amt'])) for x in m['tu_mes']] == [m['pagaste'], m['por_pagar']], {'visto': m['tu_mes'], 'esperado': esp['tu_mes'], 'hoja': [m['pagaste'], m['por_pagar']]})
+            if v == 'kn':
+                ok(R, f'sin_centimos_tu_mes_igual_a_v7103_{tg}', m['tu_mes'] == mr['tu_mes'], {'visto': m['tu_mes'], 'v7103': mr['tu_mes']})
             if lang == 'es' and tema == 'light':
                 R[f'visto_{v}'] = {'pagaste': m['pagaste'], 'por_pagar': m['por_pagar'], 'filas': [(f['id'], f['amt']) for f in m['filas']], 'tu_mes': m['tu_mes']}
 

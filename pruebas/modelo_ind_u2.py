@@ -3,6 +3,8 @@
 # Cambio del 15 oct (spec 8e.4, «Ya pagué» no repite la póliza en el segundo pago del mes): lo hizo desde el spec un agente que no construyó el arreglo.
 # Antes el modelo llenaba «Pólizas y cargos incluidos» con la póliza entera del préstamo; ahora con la póliza que falta: la del préstamo menos la ya anotada
 # en sus pagos normales (no «extra») del mes de la fecha del pago, sin bajar de 0 (`poliza_falta`). Además compara ese campo con la app (antes no se miraba).
+# Cambio del 6 nov (spec 6t.8 A, v7.70.4): cerrar «¿Pagaste todo?» guarda el pago; el caso anterior podía dejar esa pregunta abierta y closeSheet(true) guardaba su pago
+# en el caso siguiente (misma deuda d0). Se descarta la pregunta pendiente antes de armar cada caso. Sin cambio en el modelo (revision/modelos-u2-rojo-2026-11-06.md).
 # SUPUESTO: «el mes de la fecha del pago» es el del campo de fecha después de cambiarlo (como el interés de U2), no el del día en que se abre la hoja.
 # Uso: python modelo_ind_u2.py [N [SEMILLA]]   APP_HTML=ruta para otra versión.
 import asyncio,os,sys,json,random,math
@@ -70,7 +72,7 @@ async def main():
             total=round(rng.choice([0,1,3600,15000,18600,30000,121400,140000,500000,rng.randint(1,900000)])*(1 if cur=='₡' else .01),2)
             datev=rng.choice([TODAY,TODAY,'2026-09-25','2026-08-10','','2026-11-15','2026-10-01'])
             if datev=='' or datev>TODAY: pass
-            r=await pg.evaluate("""([d,pays,cur,total])=>{S.cur=cur;S.lang='es';S.debts=[{...d}];S.payments=pays.map(p=>({...p}));S.budget=Math.max(d.min*2,1000);S.planDone=true;closeSheet&&closeSheet(true);shPay('d0',total);
+            r=await pg.evaluate("""([d,pays,cur,total])=>{if(typeof payPend!=='undefined')payPend=null;S.cur=cur;S.lang='es';S.debts=[{...d}];S.payments=pays.map(p=>({...p}));S.budget=Math.max(d.min*2,1000);S.planDone=true;closeSheet&&closeSheet(true);shPay('d0',total);
               return {has:!!document.getElementById('pInt'),f:$('pInt')?num('pInt'):null,ins:$('pIns')?num('pIns'):null}}""",[d,pays,cur,total])
             if d['type']=='cuotas':
                 if r['has']: bad.append(('cuotas con campo',d)); 

@@ -19,6 +19,9 @@ año sin intereses (A2), int_same solo con intereses y más de un mes por delant
 con que empezó el mes; lo pagado de más y la plata extra no vuelven, F5 A y F3), «Solo el mínimo» también se compara al colón con pagos de
 este mes, y «Con tu plan» cuando lo anotado es la parte del plan (o menos) con el interés que estima la app.
 
+Desde la v7.108 sigue también 6bf.5 (spec 4544b351): int_note, int_never e int_never_n con el texto nuevo (C8, C3) y las claves int_guess e
+int_guess_n (C5). Los números no cambian (C8: «Los números no cambian»). La línea de int_guess la mide su propia prueba (6bf.5, «la escribe otro»).
+
 Lo que este archivo decide donde el spec no es explícito (va en el informe):
   · «hay intereses» de B2 = «Con tu plan» mayor que ₡0 (lo que se ve); «más de un mes por delante» = los meses de tu plan mayores que 1;
   · con ahorro ₡0 sin la frase (B2) no se pide la nota int_note («solo las filas»);
@@ -46,7 +49,8 @@ Casos (SOLO=id,id corre esos):
   tip37        6bf.4: tip37 en ES y EN con el texto exacto; el texto viejo (ES del spec, EN de la v7.105) en ningún lado; tip37_nf no está
   desborde     la hoja y Progreso a 320, 390 y 440, día y noche, ES y EN (tres estados: ejemplo, dos que no terminan con nombres largos, ₡0):
                scrollWidth ≤ clientWidth en el documento y en la hoja, nada fuera, ≥ 8 px entre rótulo y número en cada fila
-  idioma       las 13 claves int_* de 6bf.3 en ES y EN, con el texto del spec; ES y EN con las mismas claves (1:1)
+  idioma       las 13 claves int_* de 6bf.3 y las 2 de 6bf.5 (int_guess, int_guess_n) en ES y EN, con el texto del spec (int_note,
+               int_never e int_never_n con el de 6bf.5); ES y EN con las mismas claves (1:1)
   consola      sin errores de consola ni de página en todo lo que se corrió
 
 Uso (desde pruebas/):
@@ -84,16 +88,25 @@ SPEC = {
     'es': {'int_row': 'Intereses en {year}', 'int_h': 'Lo que pagaste en intereses', 'int_lab': 'en intereses este año, de lo que anotaste',
            'int_none': 'Todavía no anotaste pagos este año.', 'int_sec': 'Lo que te ahorrás con tu plan',
            'int_slab': 'menos en intereses que pagando solo el mínimo', 'int_plan': 'Con tu plan', 'int_min': 'Solo el mínimo', 'int_end': 'Terminás',
-           'int_note': 'Desde hoy hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.',
-           'int_never': 'Con solo el mínimo, {name} no termina: los intereses le ganan al pago.',
-           'int_never_n': 'Con solo el mínimo, {names} no terminan: los intereses le ganan a los pagos.',
+           # 6bf.5 C8 y C3 (v7.108, spec 4544b351, Wilmer 13:16:36Z «C3. Hay que corregir · C8. Si confirmo»): int_note, int_never e int_never_n
+           # pasan al texto de 6bf.5; antes «Desde hoy hasta terminar…» y «…los intereses le ganan al pago / a los pagos.» (6bf.3)
+           'int_note': 'Desde el inicio de este mes hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.',
+           'int_never': 'Con solo el mínimo, {name} no termina: el pago no alcanza para que baje.',
+           'int_never_n': 'Con solo el mínimo, {names} no terminan: los pagos no alcanzan para que bajen.',
+           # 6bf.5 C5 (v7.108, spec 4544b351): la línea gris de la tasa supuesta
+           'int_guess': 'Los números de {name} salen de una tasa que supusimos ({rate}% al año). Con tu tasa real pueden cambiar.',
+           'int_guess_n': 'Los números de {names} salen de tasas que supusimos. Con tus tasas reales pueden cambiar.',
            'int_same': 'Con tu pago de hoy, tu plan paga lo mismo que el mínimo. Si subís el pago, pagás menos intereses.'},
     'en': {'int_row': 'Interest in {year}', 'int_h': 'What you paid in interest', 'int_lab': 'in interest this year, from what you logged',
            'int_none': "You haven't logged any payments this year yet.", 'int_sec': 'What your plan saves you',
            'int_slab': 'less interest than paying only the minimum', 'int_plan': 'With your plan', 'int_min': 'Only the minimum', 'int_end': 'You finish',
-           'int_note': 'From today until you finish. "Only the minimum" means paying today\'s minimums every month, without moving what frees up to another debt.',
-           'int_never': 'With only the minimum, {name} never ends: the interest beats the payment.',
-           'int_never_n': 'With only the minimum, {names} never end: the interest beats the payments.',
+           # 6bf.5 C8 y C3 (v7.108, spec 4544b351); antes «From today until you finish…» y «…the interest beats the payment(s).» (6bf.3)
+           'int_note': 'From the start of this month until you finish. "Only the minimum" means paying today\'s minimums every month, without moving what frees up to another debt.',
+           'int_never': 'With only the minimum, {name} never ends: the payment isn\'t enough to bring it down.',
+           'int_never_n': 'With only the minimum, {names} never end: the payments aren\'t enough to bring them down.',
+           # 6bf.5 C5 (v7.108, spec 4544b351)
+           'int_guess': 'The numbers for {name} come from a rate we assumed ({rate}% a year). With your real rate they may change.',
+           'int_guess_n': 'The numbers for {names} come from rates we assumed. With your real rates they may change.',
            'int_same': 'With your current payment, your plan costs the same as the minimum. If you raise your payment, you pay less interest.'},
 }
 TIP37 = {'es': 'El día de pago, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.',
@@ -882,7 +895,9 @@ async def c_desborde(S, R):
                 await S.cerrar()
 
 
-CLAVES = ['int_row', 'int_h', 'int_lab', 'int_none', 'int_sec', 'int_slab', 'int_plan', 'int_min', 'int_end', 'int_note', 'int_never', 'int_never_n', 'int_same']
+# 6bf.5 C5 (v7.108, spec 4544b351) agrega int_guess e int_guess_n a las 13 de 6bf.3: son 15
+CLAVES = ['int_row', 'int_h', 'int_lab', 'int_none', 'int_sec', 'int_slab', 'int_plan', 'int_min', 'int_end', 'int_note', 'int_never', 'int_never_n', 'int_same',
+          'int_guess', 'int_guess_n']
 
 
 async def c_idioma(S, R):
@@ -890,7 +905,7 @@ async def c_idioma(S, R):
     a = await pg.evaluate("()=>JSON.parse(JSON.stringify({es:I18N.es,en:I18N.en}))")
     ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
     ies = sorted(k for k in a['es'] if k.startswith('int_')); ien = sorted(k for k in a['en'] if k.startswith('int_'))
-    ok(R, 'int_las_13_del_spec_en_los_dos', ies == ien == sorted(CLAVES), {'es': ies, 'en': ien})
+    ok(R, 'int_las_15_del_spec_en_los_dos', ies == ien == sorted(CLAVES), {'es': ies, 'en': ien})
     for l in ('es', 'en'):
         dif = [(k, a[l].get(k), SPEC[l][k]) for k in CLAVES if q(a[l].get(k)) != q(SPEC[l][k])]
         ok(R, f'textos_del_spec_{l}', not dif, dif)

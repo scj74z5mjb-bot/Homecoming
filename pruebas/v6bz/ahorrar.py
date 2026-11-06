@@ -57,7 +57,7 @@ from _pant781 import toca_afuera  # noqa: E402
 TX = {
     'es': {
         'cah_h': '¿Querés ahorrar? Acá te ayudo',
-        'cah_1': '1. Apartalo cuando te pagan',
+        'cah_1': '1. Apartalo el día de pago',   # v7.109 · spec 6bh.7 (antes «1. Apartalo cuando te pagan»)
         'cah_1s': 'Después de lo básico y tus deudas, antes de gastar en lo demás.',
         'cah_1z': 'Elegí cuánto, aunque sea poco.',
         'cah_2': '2. Guardalo aparte',
@@ -76,7 +76,7 @@ TX = {
     },
     'en': {
         'cah_h': 'Want to save? I can help',
-        'cah_1': '1. Set it aside when you get paid',
+        'cah_1': '1. Set it aside on payday',   # v7.109 · spec 6bh.7 (antes «1. Set it aside when you get paid»)
         'cah_1s': 'After your essentials and debts, before spending on anything else.',
         'cah_1z': 'Choose how much, even a little.',
         'cah_2': '2. Keep it separate',

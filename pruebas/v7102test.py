@@ -15,7 +15,8 @@ Casos (SOLO=id,id):
                         «Pagaste en total» debajo del número, con el color de .hint (nunca arriba); el total sigue siendo la suma de los pagos
   pays-b         6bb.3  shPays (Progreso): «Historial de pagos» es el título de la hoja y «Pagaste en total» va debajo del número, color de .hint
   idioma         6bb.2  bg_de_total en ES y EN con el texto del spec; ES y EN con las mismas claves; la única clave nueva frente a la v7.101 es
-                        bg_de_total y ningún otro texto cambia, salvo los de CAMBIOS_DESPUES con el texto exacto de su spec (wi_no_plan, 6bd.1)
+                        bg_de_total y ningún otro texto cambia, salvo los de CAMBIOS_DESPUES con el texto exacto de su spec (wi_no_plan, 6bd.1;
+                        tip37, 6bf.4; el inglés de K005, 6bh.5); claves nuevas de su spec en CLAVES_DESPUES (6bz, 6bf.3, 6bf.5)
   desborde       6bb    a 320 × 568, día y noche, ES y EN: las hojas de 6bb sin nada fuera de la hoja
   consola        —      sin errores de consola ni de página
 (La caché homecoming-v7.102 de 6bb.4 no se prueba aquí: sw.js no viaja con el index.html que se prueba.)
@@ -158,16 +159,33 @@ CAMBIOS_DESPUES = {
     'tip37': {'spec': '6bf.4 (v7.106, Wilmer 6 nov 06:05:52Z: «apruebo el texto»)',
               'es': 'El día de pago, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.',
               'en': 'On payday, after the basics and your debts, set your savings aside before spending on anything else. Even a little.'},
+    # 6bh.5 (v7.109, spec 27e588b2, Wilmer 6 nov 18:31:49Z: «si a los 9»): K005, el inglés de 6t.4 y 6t.6. «El español no cambia»:
+    # 'es': None pide el español igual al de la referencia
+    'pa_q': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'Is that everything for {name} this month?'},
+    'pa_plan': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'Planned'},
+    'pa_paid': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'Paid'},
+    'pa_yes': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': "Yes, that's it"},
+    'pa_no': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': "No, there's more to pay"},
+    'pa_line': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': "If that's it, you've got {amount} extra to spend this month."},
+    # entre {month} y {year} va el espacio duro (\u00a0) que ya tenía la clave en la referencia, en ES y EN (el spec lo escribe como espacio; no se ve)
+    'yv_again_q': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'You already marked {month}\u00a0{year} as paid on {date}. Is this a new payment?'},
+    'yv_again_yes': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': "Yes, it's new"},
+    'yv_again_no': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'No, same one'},
 }
-# claves nuevas después, con su spec (cada una nombrada con `clave` en el spec): 6bz (v7.107, hoja de ahorro) y 6bf.3 (v7.106, intereses)
+# claves nuevas después, con su spec (cada una nombrada con `clave` en el spec): 6bz (v7.107, hoja de ahorro), 6bf.3 (v7.106, intereses) y
+# 6bf.5 C5 (v7.108, spec 4544b351: int_guess e int_guess_n, la línea de la tasa supuesta)
 CLAVES_DESPUES = {'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_3s', 'cah_4', 'cah_4s', 'cah_5', 'cah_5s', 'cah_h',
                   'int_end', 'int_h', 'int_lab', 'int_min', 'int_never', 'int_never_n', 'int_none', 'int_note', 'int_plan', 'int_row',
-                  'int_same', 'int_sec', 'int_slab'}
+                  'int_same', 'int_sec', 'int_slab', 'int_guess', 'int_guess_n'}
 
 
-def cambio_aceptado(k, a):
+def cambio_aceptado(k, a, b):
+    """el texto de `a` es el del spec en los dos idiomas; con 'es': None, el español es el de la referencia `b` (no cambia)"""
     c = CAMBIOS_DESPUES.get(k)
-    return bool(c) and a['es'].get(k) == c['es'] and a['en'].get(k) == c['en']
+    if not c:
+        return False
+    es = b['es'].get(k) if c['es'] is None else c['es']
+    return a['es'].get(k) == es and a['en'].get(k) == c['en']
 
 
 async def c_idioma(S, R):
@@ -178,10 +196,10 @@ async def c_idioma(S, R):
        {'es': a['es'].get('bg_de_total'), 'en': a['en'].get('bg_de_total')})
     ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
     ok(R, 'solo_bg_de_total_es_nueva', set(a['es']) - set(b['es']) - CLAVES_DESPUES == {'bg_de_total'} and set(a['en']) - set(b['en']) - CLAVES_DESPUES == {'bg_de_total'} and not set(b['es']) - set(a['es']),
-       {'nuevas': sorted(set(a['es']) - set(b['es'])), 'quitadas': sorted(set(b['es']) - set(a['es']))})
-    dist = [k for k in b['es'] if k in a['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and not cambio_aceptado(k, a)]
+       {'sin_spec': sorted(set(a['es']) - set(b['es']) - CLAVES_DESPUES - {'bg_de_total'}), 'nuevas': sorted(set(a['es']) - set(b['es'])), 'quitadas': sorted(set(b['es']) - set(a['es']))})
+    dist = [k for k in b['es'] if k in a['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and not cambio_aceptado(k, a, b)]
     ok(R, 'ningun_texto_cambiado', not dist, dist[:10])
-    R['info_cambios_aceptados'] = [k for k in b['es'] if k in a['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and cambio_aceptado(k, a)]
+    R['info_cambios_aceptados'] = [k for k in b['es'] if k in a['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and cambio_aceptado(k, a, b)]
 
 
 HOJAS = [('grupo_comida', 'base', "shBgList('comida')"), ('grupo_otros', 'base', "shBgList('otros')"), ('todo', 'base', "shBgList('all')"),
