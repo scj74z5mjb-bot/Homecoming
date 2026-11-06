@@ -3,11 +3,11 @@
 Sale de `docs/PENDIENTES.md` (claude/tablero) y de las ramas a las 19:00Z. **Faltan 36 filas.** En beta-prueba está la v7.107.
 
 ## Te toca a vos
-- **Tarjeta X o Y** (en App): si pagás lo exacto del banco con céntimos, ¿la fila pide ₡1 más (X, recomendada) o se cierra con ✓ (Y)? Frena la v7.109.
+- **X o Y: elegiste X** (19:09Z). La fila pide ₡1 más con céntimos.
 - **Probar en el iPhone, en la v7.107:** que «Cuánto va a cada grupo» ya no se parte con el teclado (K046 y P107).
 
 ## La v7.109 (en pruebas, no subida)
-K038, K064, K065, P114, P115 y K005 (los 9 en inglés). Revisión sin ALTO. Faltan tu X o Y, dos pruebas, la revisión antes de subir y el informe.
+K038, K064, K065, P114, P115 y K005 (los 9 en inglés). Revisión sin ALTO. Faltan dos pruebas, la revisión antes de subir y el informe.
 
 ## Después de la v7.109
 - P110: el ahorro, con fotos de 1b para vos.
