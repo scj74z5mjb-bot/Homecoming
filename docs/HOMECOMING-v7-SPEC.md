@@ -5366,6 +5366,13 @@ Decisiones de Wilmer (6 nov 13:14:19Z): «2. D, lo acepto solo si no pasa lo de 
 - **Sin arrastre:** cada mes el reparto sale otra vez de los saldos guardados; lo que se pagó de más por el redondeo hacia arriba (menos de ₡1 por deuda) baja el saldo de esa deuda, como cualquier pago. Nada se guarda aparte ni pasa al mes siguiente.
 - **Lo que se mueve (a medir):** la parte de las deudas con mínimo con céntimos (₡1 arriba) y la de la deuda que recibe lo de más (lo mismo abajo). T no cambia, salvo la fila a medias de arriba. «Lo que te queda» no cambia salvo ahí.
 
+### 6bh.3 b · La última cuota con céntimos (Wilmer, 6 nov 15:52:51Z: «M sipi», la opción A)
+- **El caso:** una compra a cuotas con céntimos en lo que falta (₡5,072.38). Con 6bh.3 la fila pide ₡5,073, pero «Ya pagué» no lo aceptaba porque es más que el saldo.
+- **La regla:** «Ya pagué» acepta en una compra a cuotas hasta su saldo redondeado hacia arriba al colón (antes, hasta el saldo + ₡0.50). Lo que pasa del saldo (menos de ₡1) se guarda en el pago como **redondeo** (`red`): no es interés ni póliza. La deuda queda en ₡0. La tienda recibe todo lo que se le debe.
+- **Cómo se ve:** en el historial y en las cuentas de los pagos, el redondeo va con el capital de ese pago (₡5,073 de capital, ₡0 de intereses), así la fila cuadra a la vista y los intereses del año (6bf.1) no suben. Para el saldo, «Deshacer» y las horas cuenta solo lo que bajó la deuda (₡5,072.38): «Deshacer» vuelve exacto.
+- Préstamos y tarjetas siguen como antes (v7.25: lo que pasa del saldo cuenta como intereses).
+- Sin texto nuevo.
+
 ### 6bh.4 · Lo que tiene que medir la prueba (la escribe otro, con una referencia independiente escrita desde este texto)
 - **Estados al azar** (deudas con y sin céntimos en saldo, mínimo, cuota y póliza; tarjetas, préstamos, cuotas; pagos completos, a medias, de más, «Sí, era todo», extra, de deudas quitadas, de la bienvenida, con fecha futura de este mes y del mes que viene; días 1, 15, 28 y el último; ES y EN; PRO con quincena) y **varios meses seguidos (al menos 6)**: cada mes la persona paga lo que la app le dice en «Ya pagué» (lo que trae la hoja), a veces a medias o de más, y el reloj avanza al mes siguiente.
 - **En cada estado y cada mes:**
