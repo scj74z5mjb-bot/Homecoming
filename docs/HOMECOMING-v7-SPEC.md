@@ -5333,6 +5333,41 @@ El inglés es «para ver». «Anotalo acá» (antes «aquí») va con el título
   - el botón abre «Agregué a mi ahorro»; nada se sale por los lados, ningún error de consola;
   - el paso 3 del recorrido de Progreso no incluye la fila.
 - Falla con la v7.105 (no hay fila).
+## 6bh, v7.109 (7 nov) · K038 (D), K064 (el mínimo del banco) y K065 (pagos con fecha futura): todas las pantallas dicen lo mismo y ninguna fila pide menos de lo que cobra el banco
+
+Decisiones de Wilmer (6 nov 13:14:19Z): «2. D, lo acepto solo si no pasa lo de los 614 colones» · «3. Si, lo acepto solo si no pasa lo de los 614 colones o que haya un problema de redondeo o numeración o que hayan numeros inconclusos que luego se arrastren y que afecten la mate, recordá el compromiso» · 13:29:41Z «T ok» (K065: los pagos con fecha futura cuentan en todas las pantallas). Coordinación 13:14Z: antes de subir, una prueba al azar de varios meses seguidos que compare cada cifra entre pantallas, sin deriva acumulada ni fila bajo su mínimo, vista fallar con la v7.108; referencia independiente; Revisión xhigh; diferencia máxima medida.
+
+**Los ₡614 (qué fueron).** Estado `azar18` de `pruebas/v7104igual.py` (semilla 7104), 15 oct 2026: Tu plata › Tu mes › «Tus deudas · Pagado ✓» decía −₡47,724 con 6bd.4 y −₡47,110 con la v7.103. La diferencia es un pago de ₡613.50 a «Deuda 4» con fecha 23 oct: un pago con fecha futura. 6bd.4 lo contaba como la hoja y el saldo; la v7.103 no. No es redondeo. Con K065 (abajo) cuenta en todas las pantallas.
+
+### 6bh.1 · K038, D: Tu mes usa los números de la hoja
+- Es 6bg.4 (C2) tal cual: «Pagado ✓» y «Por pagar» de «Tus deudas» en Tu mes son el «Pagaste» y el «Por pagar» de «Pagos de este mes» (`mpSplit`).
+- Con K065, lo pagado del mes que decide si la fila se parte (`pm`) también cuenta los pagos de este mes con fecha futura. Así B1 de la Revisión K038 (Tu mes «Por pagar −T» y la hoja «Por pagar» = T menos ese pago) no vuelve.
+
+### 6bh.2 · K065 (T): un pago de este mes con fecha después de hoy cuenta como hecho en todas las pantallas
+- El saldo de la deuda ya bajó con ese pago (así entra de un archivo o de otro teléfono), y la hoja, Hoy y T ya lo cuentan. Ahora también Tu mes (`pm` en `monthParts`) y lo pagado desde el último día de pago (`paid`, sin deudas con saldo): pagos con fecha del mes de hoy, aunque sea después de hoy.
+- Un pago con fecha de un mes que todavía no empieza no cuenta en el mes de hoy en ninguna pantalla (ya es así en la hoja: `monthRegular` mira el mes).
+- «Intereses en {año}» (6bf.1) sigue contando solo pagos con fecha hasta hoy (pendiente de la muestra; no se cambia aquí).
+- Desde la app no cambia nada: la fecha de «Ya pagué» no pasa de hoy.
+
+### 6bh.3 · K064: ninguna fila pide menos de lo que cobra el banco este mes
+- **El problema (en vivo, Revisión K038 A1):** el reparto del mes (`monthSplit`) redondea hacia abajo la parte de cada deuda y reparte los colones que sobran por los decimales más grandes. Una deuda que solo paga su mínimo de ₡67,089.25 puede quedar en ₡67,089. Si la persona paga lo que dice la app, le queda debiendo ₡0.25 al banco y la fila sale ✓.
+- **La regla nueva del reparto:** sea c la parte que el banco cobra este mes a esa deuda (lo que el motor le paga antes de lo de más: la póliza y el mínimo, sin pasar de lo que se debe; con el interés ya anotado, 8e.5). La parte que se muestra de cada deuda nunca es menor que c redondeado hacia arriba al colón. El total de las partes sigue siendo el mismo de hoy (el pago del mes al colón): el colón que hace falta sale de la deuda que recibe lo de más (la de más «lo de más» primero). Como el plan solo existe si el pago cubre los mínimos al colón (`dueMin`, §3), siempre alcanza.
+- **Pago a medias:** lo que falta de una fila pendiente nunca es menor que lo que de verdad falta para llegar a lo que cobra el banco: Faltan ≥ c − lo pagado este mes a esa deuda (al céntimo, redondeado hacia arriba). Si con la regla de siempre (la parte menos lo pagado redondeado) da menos, la fila pide lo que falta redondeado hacia arriba, y esa fila cuenta así en T (como ya cuenta máx(su parte, lo pagado), 6ak.1). En la hoja, «Pagaste» y «Por pagar» siguen sumando T.
+- **Sin arrastre:** cada mes el reparto sale otra vez de los saldos guardados; lo que se pagó de más por el redondeo hacia arriba (menos de ₡1 por deuda) baja el saldo de esa deuda, como cualquier pago. Nada se guarda aparte ni pasa al mes siguiente.
+- **Lo que se mueve (a medir):** la parte de las deudas con mínimo con céntimos (₡1 arriba) y la de la deuda que recibe lo de más (lo mismo abajo). T no cambia, salvo la fila a medias de arriba. «Lo que te queda» no cambia salvo ahí.
+
+### 6bh.4 · Lo que tiene que medir la prueba (la escribe otro, con una referencia independiente escrita desde este texto)
+- **Estados al azar** (deudas con y sin céntimos en saldo, mínimo, cuota y póliza; tarjetas, préstamos, cuotas; pagos completos, a medias, de más, «Sí, era todo», extra, de deudas quitadas, de la bienvenida, con fecha futura de este mes y del mes que viene; días 1, 15, 28 y el último; ES y EN; PRO con quincena) y **varios meses seguidos (al menos 6)**: cada mes la persona paga lo que la app le dice en «Ya pagué» (lo que trae la hoja), a veces a medias o de más, y el reloj avanza al mes siguiente.
+- **En cada estado y cada mes:**
+  1. ninguna fila pendiente pide menos de lo que falta para lo que cobra el banco este mes, y ninguna fila sale ✓ con menos de eso pagado (al céntimo);
+  2. cada cifra que aparece en dos pantallas es la misma al colón: Tu mes («Pagado», «Por pagar», «Pagadas este mes») = la hoja («Pagaste», «Por pagar»); Hoy y «Ya pagué» = la primera fila pendiente; «Lo que te queda» igual arriba, en Tu mes, en Hoy y en el recibo; «Por día» cajita = hoja; la quincena; el historial de cada deuda con un solo pago = su fila;
+  3. «Te llega» menos las filas de Tu mes = «Lo que te queda»; las filas de la hoja suman T;
+  4. sin deriva: los saldos de cada mes son los de la referencia al céntimo (con los mismos pagos), y la diferencia entre lo que la app pidió y lo que el motor reparte es de menos de ₡1 por deuda en ese mes, sin crecer de un mes a otro;
+  5. el caso fijo `azar18` (₡613.50 con fecha futura): «Pagado» de Tu mes = «Pagaste» de la hoja = ₡47,724, y la diferencia con la v7.108 es exactamente ese pago redondeado (₡614) en «Pagado» y lo contrario en «Por pagar», nada más;
+  6. el caso de la Revisión: un mínimo de ₡67,089.25 que solo paga su mínimo pide ₡67,090; el ejemplo de 6bd.3 (₡200.50 con ₡50.50 pagado) pide ₡150.
+- **Tiene que fallar con la v7.108** (las filas bajo el mínimo y los desajustes de Tu mes con fecha futura) y pasar con la v7.109. Imprime la diferencia más grande medida para cada pareja y cada cifra frente a la v7.108.
+- **No comprobado en el iPhone.**
+
 ## 6bg (propuesta K038, 6 nov) · «Pagado» de Tu mes y «Pagaste» de «Pagos de este mes»: los dos salen de las filas
 
 **Estado: propuesta para Wilmer.** Construida en `proto/k038` para que la vea y la revise otro agente. No va a `beta-prueba` sin su sí.
