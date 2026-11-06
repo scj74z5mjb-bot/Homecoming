@@ -674,6 +674,7 @@ body.compacta #mnTop{margin-bottom:12px}
 .tl-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;border-radius:999px;background:var(--hair);color:var(--text);padding:4px 11px;margin:6px 6px 0 0;font-size:.9375rem;line-height:1.3}
 .tl-chip s{overflow-wrap:anywhere}
 #yrSee{margin-top:14px}
+#intRow{margin-top:18px;margin-bottom:12px}#intRow .door>.chev{margin-right:23px}#sheet .mx-runs .int-endrow{flex-direction:column;align-items:stretch;gap:6px}#sheet .int-l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.9375rem}#sheet .int-l>span{color:var(--muted);white-space:nowrap;flex:none}#sheet .mx-runs .runway .int-l>strong{font-variant-numeric:tabular-nums;text-align:right;white-space:normal} /* más fuerte que #sheet .mx-runs .runway strong (nowrap): «in 5 years and 3 months» se parte a 320 */#sheet .int-note{color:var(--muted);margin:14px 0 0}#sheet .int-never{margin:10px 0 0} /* v7.106 · spec 6bf.3 · la fila de los intereses y su hoja, como la muestra */
 #stkCard.logros-row{margin-top:18px}#stkCard.logros-row .door{border-bottom:0} /* v7.83.1 · spec 6z.4 (Wilmer, 31 oct 01:52:25Z) · sin la raya de abajo */#stkCard.logros-row .door>.chev{margin-right:23px} /* la flechita en la línea de las demás filas (ancho − 43, 6m.9), como «¿Cómo funciona esta pantalla?» */
 #yearlyCaj{clear:both;margin:14px 0 8px}
 .result.wz3-plain{background:none;border:0;padding:0}.result.wz3-plain .cajitas{margin:0} /* v7.66.2 · spec 6r.4 k · paso 3: con la cajita, sin la caja de color */ /* v7.66.2 · spec 6r.4 j · debajo del dibujo de la esquina, del ancho de las filas */
@@ -1285,6 +1286,7 @@ es:{
   prog_sub:"Solo cuenta lo que baja tu saldo, sin intereses ni pólizas.",
   prog_paid:"<strong>{paid}</strong> pagados de <strong>{total}</strong> · {pct}% pagado",
   milestones:"Logros", next_ms:"Siguiente: {name}, a {left} horas.",
+  int_row:"Intereses en\u00a0{year}", int_h:"Lo que pagaste en intereses", int_lab:"en intereses este año, de lo que anotaste", int_none:"Todavía no anotaste pagos este año.", int_sec:"Lo que te ahorrás con tu plan", int_slab:"menos en intereses que pagando solo el mínimo", int_plan:"Con tu plan", int_min:"Solo el mínimo", int_end:"Terminás", int_note:"Desde hoy hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.", int_never:"Con solo el mínimo, {name} no termina: los intereses le ganan al pago.", int_never_n:"Con solo el mínimo, {names} no terminan: los intereses le ganan a los pagos.", int_same:"Con tu pago de hoy, tu plan paga lo mismo que el mínimo. Si subís el pago, pagás menos intereses.", /* v7.106 · spec 6bf.3 */
   history:"Historial de pagos", history_empty:"Tu primer pago anotado empieza el historial.",
   pays_all:"Ver los {n} pagos", album_door:"Tu álbum", stk_have:"Ya lo tenés", way_pct:"{pct}%", date_dmy:"{day} de {month} de {year}",
    dh_paid:"Pagaste en total", dh_principal:"Bajó la deuda", dh_cost:"Intereses", dh_cost_ins:"Intereses y pólizas", dh_hours:"Horas a casa",
@@ -1704,6 +1706,7 @@ en:{
   prog_sub:"Only what lowers your balance counts, not interest or insurance.",
   prog_paid:"<strong>{paid}</strong> paid of <strong>{total}</strong> · {pct}% paid",
   milestones:"Milestones", next_ms:"Next: {name}, {left} hours away.",
+  int_row:"Interest in\u00a0{year}", int_h:"What you paid in interest", int_lab:"in interest this year, from what you logged", int_none:"You haven't logged any payments this year yet.", int_sec:"What your plan saves you", int_slab:"less interest than paying only the minimum", int_plan:"With your plan", int_min:"Only the minimum", int_end:"You finish", int_note:"From today until you finish. “Only the minimum” means paying today’s minimums every month, without moving what frees up to another debt.", int_never:"With only the minimum, {name} never ends: the interest beats the payment.", int_never_n:"With only the minimum, {names} never end: the interest beats the payments.", int_same:"With your current payment, your plan costs the same as the minimum. If you raise your payment, you pay less interest.", /* v7.106 · spec 6bf.3 */
   history:"Payment history", history_empty:"Your first saved payment starts the history.",
   pays_all:"See all {n} payments", album_door:"Your album", stk_have:"You have it", way_pct:"{pct}%", date_dmy:"{month} {day}, {year}",
    dh_paid:"Total paid", dh_principal:"Lowered the debt", dh_cost:"Interest", dh_cost_ins:"Interest and insurance", dh_hours:"Hours home",
@@ -2717,7 +2720,7 @@ function vProgress(){
     ${next?`<p class="body" style="margin-top:10px">${(left=>t(left===1?'jar_left_one':'jar_left',{n:hrs(left),name:(m=>m.charAt(0).toLocaleLowerCase()+m.slice(1))(t('ms_'+next)) /* v7.95 · spec 6ao · a media frase, en minúscula */}))(J.need-J.have) /* v7.65.1 · spec 6n.6 a (L32 12b; 8f 14 A) · una frase con lo que falta, el mismo left de jarState(); reemplaza a jar_l + jar_sub (borradas) */}</p>`:''}
     ${door('way',t('eb_way'),'wbar','',t('way_pct',{pct:pct.toFixed(0)})).replace(/<\/button>$/,`<span class="bar thick" aria-hidden="true"><i data-w="${Math.min(100,pct).toFixed(1)}%"></i></span></button>`) /* v7.64 · spec P20 (L32 12b) · la barra de 18 px dentro de la fila, debajo del texto; el mismo % (wayPct) */}</section>
   ${tlCardHTML()}${fundProgHTML()}<div class="doors logros-row" id="stkCard">${door('album',t('ach_row'),'','',t('ach_count',{done:stkPick().got,total:ACH.length}))}</div>${'' /* v7.82 · spec 6w.8 · la tira de stickers (stkCardHTML) se cambia por la fila «Tus logros › {have} de {need}» que abre el álbum */}
-  ${paysCardHTML()}
+  ${paysCardHTML()}${intRowHTML()}
   ${door('tour',t('ct_help'),'how',' data-tt="progress"')}`; /* v7.63 · spec 6m.11 */
 }
 /* «Cuánto del camino llevás», en su hoja: lo que antes era la tarjeta de Progreso, igual */
@@ -2728,6 +2731,14 @@ function paysSorted(){return S.payments.map((p,i)=>({p,i})).sort((a,b)=>b.p.date
 function payRow(p,PH){const d=S.debts.find(x=>x.id===p.debt);return `<button class="row-btn" data-action="dhist" data-id="${esc(p.debt)}" data-p="${esc(p.id)}"><div class="name">${esc(d?d.name:(p.name||t('dh_gone_name')))}<small>${dateWords(p.date)}</small></div><div class="amt">${money(p.total)}<small>${hourly()>0?hrs(PH[p.id]||0):'—'} h</small></div><span class="chev">›</span></button>`;}
 function paysCardHTML(){const L=paysSorted(),n=L.length,PH=payHours();
   return `<section class="card" id="paysCard"><h2>${t('history')}</h2>${n?`${L.slice(0,3).map(p=>payRow(p,PH)).join('')}${n>3?door('pays',t('pays_all',{n})):''}${door('undo-pay',t('undo_pay'))}` /* v7.64 · spec P20 (L32 14b) · «Deshacer el último pago» al final, como fila, con la misma confirmación */:`<p class="body">${t('history_empty')}</p>`}</section>`;}
+/* v7.106 · spec 6bf.3 · la fila «Intereses en 2026 › ₡…» debajo de «Historial de pagos», como «Tus logros»; sale si hay deudas o pagos */
+function intRowHTML(){if(!S.debts.length&&!S.payments.length)return '';const Y=yearInt();return `<div class="doors" id="intRow">${door('intereses',t('int_row',{year:Y.y}),'','',money(Y.T))}</div>`;}
+/* la hoja: lo pagado en intereses este año (6bf.1) y lo que te ahorrás con tu plan frente a solo el mínimo (6bf.2), como «Historial de pagos» (titular y filas, sin cajitas) */
+function shInt(){const Y=yearInt(),V=minVsPlan();
+  const top=Y.rows.length?`${mxHero(t('int_lab'),money(Y.T),'','','intHero','',true)}<div class="mx-runs" id="intRows">${Y.rows.map(r=>mxRun(esc(r.name),money(r.v))).join('')}</div>`:mxHero(t('int_none'),money(Y.T),'','','intHero','',true);
+  let sav='';if(V){sav=`<div class="mx-sec"><strong>${t('int_sec')}</strong></div>`+(V.never.length?`<p class="body int-never" id="intNever">${V.never.length===1?t('int_never',{name:esc(V.never[0])}):t('int_never_n',{names:andList(V.never.map(esc))})}</p>`
+    :`${V.save>0?mxHero(t('int_slab'),money(V.save),'','','intSave','margin-top:4px',true):`<p class="body int-never" id="intSame">${t('int_same')}</p>`}<div class="mx-runs" id="intCmp">${mxRun(t('int_plan'),money(V.A))}${mxRun(t('int_min'),money(V.B))}<div class="runway int-endrow"><span>${t('int_end')}</span><div class="int-l"><span>${t('int_plan')}</span><strong>${tlIn(V.mA)}</strong></div><div class="int-l"><span>${t('int_min')}</span><strong>${tlIn(V.mB)}</strong></div></div></div>`)+`<p class="hint int-note">${t('int_note')}</p>`;}
+  openSheet(`<h3>${t('int_h')}</h3>${top}${sav}`,{k:'intereses',f:shInt});}
 /* «Ver los 18 pagos»: la lista entera en su hoja; tocar un pago abre el historial de su deuda y al cerrarlo vuelve aquí (6e8) */
 function shPays(){const L=paysSorted(),PH=payHours();if(!L.length)return;const hr=hourly()>0;let T=0,K=0,C=0,H=0,ins=false;L.forEach(p=>{const tt=Math.round(p.total),k=Math.round(principalOf(p));T+=tt;K+=k;C+=tt-k;H+=PH[p.id]||0;if(p.ins>0)ins=true;}); /* v7.101 · spec 6ba.3 (9) · las mismas cuentas que el historial de una deuda (shHist), con todos los pagos */
   /* v7.101 · spec 6ba.7 (Wilmer, 5 nov 07:02:39Z: versión 2) · «Pagaste en total» de titular; la barra partida en lo que bajó la deuda (índigo) y los intereses (albaricoque), con su leyenda; «Horas a casa» y «Pagos anotados» en filas */
@@ -3066,7 +3077,7 @@ addEventListener('resize',()=>{if(tourI>=0)tourGo();});try{const ro=new ResizeOb
    una hoja abría donde había quedado la anterior (Ajustes abajo → el álbum sin su título). Ahora una hoja distinta abre arriba; la misma hoja que se vuelve a dibujar
    (el mismo k, o sin k y el mismo título) se queda donde estaba; y al volver a una hoja de la pila, closeSheet la deja donde la dejaste (SHCUR.y) */
 /* v7.81 · spec 6v.3 · LA lista de las pantallas completas. Pasar una hoja a pantalla, o al revés, es poner o quitar su nombre aquí (Wilmer puede cambiarlas, 29 oct 18:21:59Z) */
-const PANT=['month','total','cuotas','pays','fundlog','bgl','album','bgsplit','debt','ing','more','settings','hist','whatif','pro','yrlist'];
+const PANT=['month','total','cuotas','pays','intereses','fundlog','bgl','album','bgsplit','debt','ing','more','settings','hist','whatif','pro','yrlist'];
 /* 81-Q2 · el nombre: el que se pasa (las hojas sin k), o re.n, o lo de antes de «:» en re.k */
 function shName(re,nm){if(nm)return nm;if(!re||re.k==null)return '';if(re.n!=null)return String(re.n);return String(re.k).split(':')[0];}
 const scrQuiet=()=>document.documentElement.classList.contains('nav-instant')||matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4218,6 +4229,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'stk-zoom':shStk(id);break;
     case 'album':shAlbum();break;
     case 'pays':shPays();break;
+    case 'intereses':shInt();break; /* v7.106 · spec 6bf.3 */
     case 'way':shWay();break;
     case 'currency':S.cur=b.dataset.c;save();shCurrency();render(true);break;
     case 'cur-sheet':shCurrency();break; /* v7.64 · spec 6m.13 b */
