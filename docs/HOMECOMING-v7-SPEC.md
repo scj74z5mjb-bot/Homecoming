@@ -5269,7 +5269,7 @@ El inglés es «para ver». «Anotalo acá» (antes «aquí») va con el título
   - el paso 3 del recorrido de Progreso no incluye la fila.
 - Falla con la v7.105 (no hay fila).
 
-### 6bz.5 · PROPUESTA, sin aprobar: la app sugiere cuánto apartar (Wilmer, 6 nov 05:44:43Z: «el app tiene que sugerir con los numeros que el usuario meta»)
+### 6bz.5 · (Reemplazada por 6bz.7, aprobada el 6 nov a las 13:28:59Z; esto queda como historia) PROPUESTA: la app sugiere cuánto apartar (Wilmer, 6 nov 05:44:43Z: «el app tiene que sugerir con los numeros que el usuario meta»)
 **No se construye sin el sí de Wilmer a cada convención (C1 a C6).** Es matemática nueva: sigue el proceso de 13 oct (convenciones aprobadas antes; el grande construye; otro modelo escribe una referencia desde este texto sin ver el código; una prueba compara las dos con entradas al azar; Revisión en xhigh).
 
 **Datos de entrada (ya existen; ninguno nuevo):**
@@ -5306,7 +5306,7 @@ El inglés es «para ver». «Anotalo acá» (antes «aquí») va con el título
 **Lo que no hace:** no mira el saldo de las deudas ni sus tasas (no compite con el plan: lo de más a deudas ya está en el pago del plan); no sugiere en Tu plata ni en Hoy; no cambia nada solo.
 
 ### 6bz.6 · Lo que encontró la referencia independiente de 6bz.5 (6 nov) y cómo quedaría la propuesta
-Sigue siendo **PROPUESTA, sin aprobar, sin construir** (Wilmer, 6 nov 06:04:33Z: «2. propuesta»). La referencia la escribió otro modelo solo desde el texto de 6bz.5, en fracciones exactas: `pruebas/v6bz/sugerencia_ref.py`. `pruebas/v6bz/sugerencia_compara.py` la compara con `sugerencia_regla.py`: las 7 filas de la tabla y 20,000 entradas al azar (semilla 60205) dan lo mismo, salvo 36 bordes a medio céntimo de un escalón donde la cuenta exacta y la de la app (flotantes, `Math.ceil`) difieren en ₡1 de `F`. Lo que mueve la propuesta son los huecos que encontró en el texto:
+**Decidido el 6 nov a las 13:28:59Z: la regla aprobada está en 6bz.7.** Esta sección queda como historia. Antes era PROPUESTA (Wilmer, 6 nov 06:04:33Z: «2. propuesta»). La referencia la escribió otro modelo solo desde el texto de 6bz.5, en fracciones exactas: `pruebas/v6bz/sugerencia_ref.py`. `pruebas/v6bz/sugerencia_compara.py` la compara con `sugerencia_regla.py`: las 7 filas de la tabla y 20,000 entradas al azar (semilla 60205) dan lo mismo, salvo 36 bordes a medio céntimo de un escalón donde la cuenta exacta y la de la app (flotantes, `Math.ceil`) difieren en ₡1 de `F`. Lo que mueve la propuesta son los huecos que encontró en el texto:
 
 | # | Hueco | Ejemplo | Propuesta |
 |---|---|---|---|
@@ -5338,3 +5338,61 @@ Con C2 b, small mes a mes con ₡51,000: la sugerencia se queda en ₡51,000 los
 **Lo que C2 b cambia y hay que decir:** en 6 de los 7 ejemplos el tope (la mitad de lo que te queda) es el que manda. Para quien tiene poco espacio, la sugerencia es casi siempre «la mitad de lo que te queda». Si a Wilmer le parece mucho, la palanca es C3 (la mitad), no C2.
 
 **Para construirla, si Wilmer dice que sí:** la referencia y su comparación se rehacen con las convenciones aprobadas (otro modelo, desde el texto, sin ver el código), y Revisión en xhigh antes de subir.
+
+### 6bz.7 · APROBADA CON CONDICIÓN: la app sugiere cuánto apartar (Wilmer, 6 nov 13:28:59Z)
+Wilmer contestó «J, L, N, Q, siempre y cuando los numeros y escenarios probados cuadren» (cmsg_0133ZathTTJuAGqCPyYETvPGC7CgBeSbvRme5549iJi7Wa). Las letras son las que le dio el coordinador en el chat. Equivalen a las de `/mnt/project-files/diseno/ahorro-ensenar-6nov/p110-preguntas.md` así: J = A (monto fijo, C2 b), L = C (lo que te queda de Hoy más lo que ya apartás), N = E (el botón abre «Ahorro al mes» con el monto escrito, C6) y Q = G (los 6 textos tal cual y sin fecha si falta más de 12 meses, C7).
+
+**La condición es parte del sí:** no se sube nada hasta que estén en verde, en este orden:
+1. Una referencia nueva, escrita por otro modelo solo desde 6bz.7, sin ver el código.
+2. Una comparación con entradas al azar y con los casos fijos de abajo.
+3. `mathcheck.py` igual que antes.
+4. Una prueba de pantalla escrita por otro agente.
+5. Revisión en xhigh.
+6. Fable antes de subir.
+
+Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
+
+**Datos (ninguno nuevo):** `e` = `S.essentials`, `f` = `S.fund.balance`, `m` = `S.fund.monthly`. `D` = `freeCash() + m` (`m` es la parte de ahorro de `monthParts()`): lo que te queda en Hoy más lo que ya apartás al mes. La cuenta es la de la app: flotantes, `Math.ceil` y `Math.floor`, como `savNext`.
+
+**La regla:**
+1. Si `e ≤ 0`, no hay sugerencia (ya sale `sav_need_ess`).
+2. Si `f ≥ 3e − 0,005`, no hay sugerencia.
+3. `U` vale ₡1,000 en colones y 1 en cualquier otra moneda.
+4. `B = ⌈e ÷ 6 ÷ U⌉ × U`: lo básico de un mes repartido en 6 meses, hacia arriba.
+5. `T = ⌊máx(0, D) × 0,5 ÷ U⌋ × U`: la mitad de lo que te queda, hacia abajo.
+6. `S = mín(B, T)`.
+7. Si `S < U`, no sale línea ni botón.
+8. Si `m ≥ S`, no hay sugerencia: la app nunca sugiere bajar.
+9. Si no, el escalón y `F` salen de `savNext` tal cual (semana = e × 12 ÷ 52, después e, 2e, 3e; margen 0,005; `F = Math.ceil(escalón − f)`). `n = ⌈F ÷ S⌉`. El mes es el día 1 del mes de hoy más `n` meses, en el formato corto de la app.
+
+**Dónde:** en la hoja «¿Querés ahorrar? Acá te ayudo», debajo de la fila 1. Primero un renglón con el monto, después el renglón de la fecha y después el botón:
+- Renglón 1. Con `m = 0` dice `cah_sug0`; con `m > 0`, `cah_sug1`.
+- Renglón 2. Sale solo si `n ≤ 12`. Usa `cah_llw`, `cah_ll1`, `cah_ll2` o `cah_ll3`, según el escalón.
+- Botón «Apartar {S}» (`wz3_use_max`, ya existe). Abre la hoja chica de Ajustes «Ahorro al mes» con `S` escrito en el campo. «Guardar» guarda como en Ajustes, y salir sin guardar no cambia nada. Después vuelve a la hoja de ahorro.
+
+**Textos (aprobados con Q, 6 nov 13:28:59Z):**
+| Clave | ES | EN |
+|---|---|---|
+| cah_sug0 | Te sugiero apartar {amt} al mes. | I suggest setting aside {amt} a month. |
+| cah_sug1 | Te sugiero subir a {amt} al mes. | I suggest going up to {amt} a month. |
+| cah_llw | Así llegás a una semana de lo básico en {month}. | That way you reach one week of your essentials by {month}. |
+| cah_ll1 | Así llegás a un mes de lo básico en {month}. | That way you reach one month of your essentials by {month}. |
+| cah_ll2 | Así llegás a dos meses de lo básico en {month}. | That way you reach two months of your essentials by {month}. |
+| cah_ll3 | Así llegás a tres meses de lo básico en {month}. | That way you reach three months of your essentials by {month}. |
+
+**Casos fijos (hoy = noviembre 2026; los `D` de los ejemplos se midieron en la v7.105 con `loadDemo`):**
+| Caso | e | f | m | D | S | Lo que se ve |
+|---|---|---|---|---|---|---|
+| base | 800,000 | 1,800,000 | 60,000 | 101,292 | 50,000 | nada (ya aparta ₡60,000) |
+| small | 480,000 | 40,000 | 10,000 | 103,333 | 51,000 | «Te sugiero subir a ₡51,000 al mes.» «Así llegás a una semana de lo básico en ene. 2027.» |
+| house | 1,100,000 | 600,000 | 50,000 | 237,083 | 118,000 | «subir a ₡118,000»; un mes en abr. 2027 |
+| split | 480,000 | 30,000 | 10,000 | 150,000 | 75,000 | «subir a ₡75,000»; una semana en ene. 2027 |
+| tight | 450,000 | 0 | 0 | −43,000 | 0 | nada |
+| cuotas | 430,000 | 20,000 | 10,000 | 120,000 | 60,000 | «subir a ₡60,000»; una semana en ene. 2027 |
+| cards | 650,000 | 150,000 | 20,000 | 113,750 | 56,000 | «subir a ₡56,000»; un mes en ago. 2027 |
+| small con ₡30,000 de más pagados este mes | 480,000 | 40,000 | 10,000 | 73,333 | 36,000 | «subir a ₡36,000»; al guardar, Hoy dice ₡37,333 |
+| sin fecha | 1,000,000 | 0 | 0 | 2,000 | 1,000 | «Te sugiero apartar ₡1,000 al mes.» sin renglón de fecha (n = 231) |
+| small mes a mes con ₡51,000 | 480,000 | 40,000 → 397,000 | 51,000 − 1 | 103,333 | 51,000 | el mismo monto los 8 meses |
+
+**Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
+
