@@ -13,7 +13,8 @@ Qué calcula (spec 6bf después de la Revisión xhigh del 6 nov, commit 1f756c84
   plan_vs_minimum(debts, budget, method) 6bf.2 · intereses de tu plan (sim, con lo que pasa de una deuda a otra) y de «solo el mínimo»
         (cada deuda sola paga cada mes su `min` de hoy tal cual, con céntimos, como el motor en tu plan (A1); nada pasa a otra; lo que sobra
         el último mes se pierde; tope 1200 meses; si el saldo no baja en un mes, no termina). Cada uno se redondea una vez; el ahorro es la
-        resta de los dos números mostrados. `frase_mismo`: ahorro ₡0 con intereses (tu plan > ₡0) y más de un mes por delante (B2).
+        resta de los dos números mostrados. `frase_mismo`: ahorro ₡0, tu plan dura más de un mes y tiene intereses después de este mes
+        (B2 y B2-bis, spec 74f25e06).
         Los dos salen de los saldos que se le pasan: para la base del mes (B1), quien llama pasa los saldos con que empezó el mes.
 
 Cambios del 6 nov (Revisión xhigh, /mnt/project-files/revision/v7106-revision-xhigh-2026-11-06.md): B3 (el año como el historial; antes
@@ -191,7 +192,11 @@ def plan_vs_minimum(debts, budget, method):
     else:
         a = r['minimo']['intereses'] - r['plan']['intereses']
         r['ahorro'] = a; r['caso'] = 'mismo' if a == 0 else 'ahorro'
-        r['frase_mismo'] = a == 0 and r['plan']['intereses'] > 0 and (r['plan']['meses'] or 0) > 1     # B2
+        # B2 y B2-bis (spec 74f25e06): la frase solo si tu plan dura más de un mes y tiene intereses después de este mes. El mes 1 del motor
+        # cobra a cada deuda viva saldo × tasa ÷ 1200 a céntimos; lo que queda de los intereses de tu plan después de eso es «después de este mes»
+        mes1 = sum(to_c(cents(max(d['balance'], 0) * d['apr'] / 1200)) for d in debts if d['balance'] > .005)
+        r['plan']['intereses_despues_de_este_mes_c'] = r['plan']['intereses_c'] - mes1
+        r['frase_mismo'] = a == 0 and (r['plan']['meses'] or 0) > 1 and r['plan']['intereses_despues_de_este_mes_c'] > 0
     if r['ahorro'] is not None and r['plan']['meses'] is not None and r['minimo']['meses'] is not None:
         r['meses_antes'] = r['minimo']['meses'] - r['plan']['meses']
     return r
@@ -261,6 +266,10 @@ CASOS = [
     ('tres_pagos_centimos', 'B3: tres pagos de ₡1,000.50 con ₡10.50 de interés: ₡33, lo mismo que el historial (no ₡32)', {
         'debts': [D('t1', 'Tarjeta', 'card', 30000, 1000.50, 24)], 'budget': 1001, 'method': 'snowball',
         'payments': [P('k1', 't1', '2026-08-02', 1000.50, 10.50), P('k2', 't1', '2026-09-02', 1000.50, 10.50), P('k3', 't1', '2026-10-02', 1000.50, 10.50)]}),
+    ('b2bis_termina_este_mes', 'B2-bis: tu plan termina este mes (tarjeta ₡8,000 al 36 % y préstamo ₡20,000 al 0 %, pago ₡60,000): sin la frase', {
+        'debts': [D('t', 'Tarjeta', 'card', 8000, 10000, 36), D('a', 'Préstamo mamá', 'loan', 20000, 5000, 0)], 'budget': 60000, 'method': 'snowball', 'payments': []}),
+    ('b2bis_cero_despues', 'B2-bis: intereses solo este mes y lo demás al 0 % (tarjeta ₡8,000, préstamo ₡200,000 al 0 %, pago ₡15,000): sin la frase', {
+        'debts': [D('t', 'Tarjeta', 'card', 8000, 10000, 36), D('a', 'Préstamo mamá', 'loan', 200000, 5000, 0)], 'budget': 15000, 'method': 'snowball', 'payments': []}),
     ('solo_cuotas', 'B2: solo compras a cuotas: tu plan y el mínimo ₡0, sin la frase de «lo mismo»; pagos este año sin intereses: ₡0 con pagos', {
         'debts': [D('c1', 'Cuotas tele', 'cuotas', 180000, 30000), D('c2', 'Cuotas cel', 'cuotas', 60000, 10000)], 'budget': 80000, 'method': 'snowball',
         'payments': [P('j1', 'c1', '2026-10-01', 30000, 0)]}),
@@ -271,11 +280,13 @@ ESPERADO = {
     'ejemplo': {'anio': 331949, 'filas': [47705, 195044, 89200]},          # 25569+22136 ; 98024+97020 ; 89200
     'una_tarjeta': {'anio': 37500},                                        # 14000+12500+11000 (el de 2025 no)
     'prestamo_poliza': {'anio': 90400, 'polizas_fuera': 24000},            # 40500+40100+9800 ; 12000×2 fuera
-    'mismo_que_minimo': {'anio': 0, 'ahorro': 0},
     'centimos_quitada': {'anio': 3400, 'filas': [1400, 2000]},             # (12500−11800)×2 ; 48500−46500 ; 15000−round(14999.70)=0: sin fila
     'minimo_no_termina': {'no_termina': ['Tarjeta Davivienda']},           # 1,000,000×36/1200 = 30,000 > 25,000
     'tres_pagos_centimos': {'anio': 33, 'filas': [33]},                    # (round(1000.50)=1001 − round(990)=990) × 3
     'solo_cuotas': {'anio': 0, 'filas': [], 'ahorro': 0, 'frase_mismo': False, 'sin_pagos': False},
+    'b2bis_termina_este_mes': {'ahorro': 0, 'frase_mismo': False},          # tu plan: 240 + 0, en 1 mes; solo el mínimo: 240 (el préstamo al 0 % tarda 4)
+    'b2bis_cero_despues': {'ahorro': 0, 'frase_mismo': False},              # 240 este mes y después todo al 0 %
+    'mismo_que_minimo': {'anio': 0, 'ahorro': 0, 'frase_mismo': True},
     'cuotas': {'anio': 9000, 'filas': [9000]},                             # la compra a cuotas no lleva fila (6bf.1)
 }
 

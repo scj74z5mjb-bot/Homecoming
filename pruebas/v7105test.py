@@ -29,7 +29,7 @@ cambia); los demás son lo nuevo y fallan con la v7.104.
   pro-c    6be.2 c  con el de Hoy sin ver (S.toured falso y sin S.tips, como queda la app mientras no se termina), «Activar» con grupos
                   no muestra el del PRO; sin grupos, «Guardar» no lo muestra y queda pendiente (`S.proTour`, que 6be.2 nombra). Para
                   que falle con la v7.104 lleva un contraste: lo mismo con el de Hoy visto sí lo muestra.
-  pro-c-pendiente  HALLAZGO (falla con la v7.105, c56b46c8; no corre solo: SOLO=pro-c-pendiente): con grupos guardados y el de Hoy sin
+  pro-c-pendiente  (falló con c56b46c8; pasa desde 49e96ec4 y corre con los demás): con grupos guardados y el de Hoy sin
                   ver, «Activar» no lo deja pendiente (S.proTour sin poner), y 6be.2 dice «queda pendiente como hoy (`S.proTour`)».
   pro-d    6be.2 d  apagar el PRO no muestra nada (4,5 s), después de haberlo prendido y visto el paso 1 (esa parte es la que falla con la
                   v7.104: «apagar no muestra nada» solo también pasa con la v7.104, que nunca lo muestra al prender).
@@ -410,7 +410,7 @@ async def pro_c(b):
 async def pro_c_pendiente(b):
     """6be.2: «Si el recorrido de Hoy no se ha terminado …, no sale: queda pendiente como hoy (`S.proTour`)». Con grupos guardados,
     «Activar» con el de Hoy sin ver tiene que dejarlo pendiente. HALLAZGO: en la v7.105 (c56b46c8) no queda pendiente (S.proTour sin
-    poner): al terminar el de Hoy el del PRO no sale solo. Falla con la v7.105; no corre con el resto (SOLO=pro-c-pendiente)."""
+    poner): al terminar el de Hoy el del PRO no sale solo. Falló con c56b46c8; corre con los demás desde 919dc013."""
     R = {'errores': []}
     for tema in TEMAS:
         k = f'390_{tema}'
@@ -813,9 +813,9 @@ async def iconos(b):
     return R
 
 
-CASOS = [('teclado', teclado), ('pro-a', pro_a), ('pro-b', pro_b), ('pro-c', pro_c), ('pro-d', pro_d), ('lapiz', lapiz), ('iconos', iconos)]
-# hallazgos que fallan con la v7.105 (no corren solos: SOLO=pro-c-pendiente)
-HALLAZGOS = [('pro-c-pendiente', pro_c_pendiente)]
+CASOS = [('teclado', teclado), ('pro-a', pro_a), ('pro-b', pro_b), ('pro-c', pro_c), ('pro-c-pendiente', pro_c_pendiente), ('pro-d', pro_d), ('lapiz', lapiz), ('iconos', iconos)]
+# pro-c-pendiente falló con c56b46c8 y pasa desde 49e96ec4: ya corre con los demás (revisor v7.105, punto 2)
+HALLAZGOS = []
 
 if __name__ == '__main__':
     _solo = [x for x in os.environ.get('SOLO', '').split(',') if x]
