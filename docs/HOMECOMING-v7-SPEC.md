@@ -5158,3 +5158,20 @@ No hay frases nuevas. Las claves de las cajitas ya existen en español y en ingl
 ### 6bb.4 · Cómo se prueba
 - Prueba de otro agente que falle con la v7.101: el encabezado B en tarjeta, cuotas, deuda quitada y `shPays`; en Otros, las dos líneas, el monto total igual a la suma de todos los grupos, la barra con el ancho del grupo entre el total, nada de eso en «Lo que anotaste», paridad ES/EN, sin desbordes a 320 en día y noche.
 - Caché `homecoming-v7.102`.
+
+## 6bc, v7.103 (6 nov) · Lo que decidió Wilmer viendo la v7.102
+
+### 6bc.1 · Decidido (con la hora)
+- Wilmer, 6 nov 01:24:29Z, sobre las tres cosas de `v7102-proba-esto.md`: «La barra de cada grupo queda gris… la línea gris es la única que no me mató. Me gustó más la de colores». A las 01:26:26Z mandó dos capturas («Lo que estoy adjuntando es lo que me gustó. Con esto ya respondí todo»): la hoja de Comida con la barra verde y Tu plata con la fila «Lo que anotaste ₡127,000 ›» debajo de «Otros, hasta tu día de pago». Maqueta: `app/v7102-decidir/3-cambiado.png`.
+- Punto 1 (la hoja «Lo que anotaste» sin las dos líneas ni la barra): queda como 6bb.2.
+
+### 6bc.2 · La barra de un grupo, con su color
+- En la hoja de un grupo (`shBgList(k)`, k uno de los cinco grupos con color: casa, comida, pasajes, familia, gustos), la barra de 6bb.2 va con el color del grupo (`var(--g-{color})`, el mismo de su puntito y de su barrita en la cajita). Otros no tiene color: su barra sigue en `--muted`.
+
+### 6bc.3 · «Lo que anotaste» también con los grupos armados
+- En Tu plata, con los grupos armados (`B.ok`), debajo de «Otros, hasta tu día de pago» va la fila «Lo que anotaste {total} ›», la misma de 6ad.3 sin grupos (`bg_all_row`, `#bgAll`, abre la hoja de todo lo anotado). {total} = todo lo anotado del período (`B.Sg+B.O`), el mismo número de «de {amount} que gastaste en total». Sale solo si hay algo anotado. Sin texto nuevo.
+- Sin nada en Otros, la fila va 12 px debajo de las cajitas, el mismo aire que lleva Otros (hallazgo 2 de la revisión de Fable de la v7.103).
+
+### 6bc.4 · Cómo se prueba
+- Prueba de otro agente que falle con la v7.102: el color de la barra por grupo y gris en Otros; la fila con grupos, su monto igual al total de las hojas, que abre la hoja de todo; sin desbordes a 320 en día y noche, ES y EN.
+- Caché `homecoming-v7.103`. No comprobado en el iPhone.
