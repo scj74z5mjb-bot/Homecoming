@@ -59,3 +59,15 @@ Orden de Progreso:
 - Fable sugiere que toda la tarjeta de intereses sea tocable, en vez del enlace «Ver tus intereses ›». No está decidido.
 
 Medido en la maqueta, a 440 px: Progreso pasa de 2,229 a 1,785 px.
+
+## 6cb.1 · El tarrito con el logro (Wil 16:59:30Z, «G»: hacé la maqueta)
+- El aviso de logro nuevo (`ach_new`, el texto que ya existe) lleva el tarrito chico a la izquierda, dentro de la pastilla: unos 26 × 36 px, sin pasarse del alto del aviso. Sale y se va con el aviso.
+- El aviso de logro dura 4 s (los otros siguen en 2.6 s): quien lee despacio tiene que leerlo y ver el tarrito (Fable).
+- Con «reducir movimiento», aparece sin salto.
+- Fotos: tarrito-logro-dia.jpg y -noche.jpg.
+
+## 6cb.2 · Opción Y2 (para que Wil compare con Y; Fable la prefiere)
+- «91 h» es el único número grande. Los montos de «Tus intereses» y de «Ahorro de emergencia» bajan un tamaño (1.625rem).
+- En Ahorro de emergencia, las dos cajitas pasan a dos filas finas con ›: «Siguiente paso · faltan ₡12,308 ›» y «Entradas y salidas · 0 ›». La tarjeta baja de 507 a 418 px, y Progreso de 1,799 a 1,701 px.
+- Sin texto nuevo. Fable: «Entradas y salidas 0» se ve raro en las dos versiones.
+- Fotos: progreso-Y-vs-Y2-dia.jpg y -noche.jpg (izquierda Y, derecha Y2).

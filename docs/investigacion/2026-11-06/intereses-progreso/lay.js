@@ -21,3 +21,15 @@ window.LAY=function(k){const v=document.getElementById('view');const jar=documen
  if(k!=='X'){const pc=document.getElementById('paysCard');if(pc){const r=document.getElementById('stkCard').cloneNode(true);r.id='paysRow';r.querySelector('span')&&(r.querySelector('span').textContent='Historial de pagos');const n=r.querySelectorAll('span');if(n[1])n[1].textContent=S.payments.length+' pagos';pc.replaceWith(r);}}
  if(k==='Z')document.getElementById('stkCard')?.remove();
 };
+/* Y2: Y más lo que pidió Fable para el equilibrio (6 nov 17:01Z): un solo número grande (las horas), Ahorro más compacto. */
+window.LAY2=function(){LAY('Y');const st=document.createElement('style');st.textContent=`
+ #intCard .big,#fundProg #fundTop .big{font-size:1.625rem}
+ #fundProg .y2-row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:10px 0;border:0;border-top:1px solid var(--hair);background:none;font:inherit;color:var(--text);text-align:left}
+ #fundProg .y2-row strong{margin-left:auto;margin-right:10px;font-variant-numeric:tabular-nums}
+ #fundProg .y2-row .chev{color:var(--accent);font-weight:700}
+ #fundProg #fundBtns{margin-bottom:6px}`;document.head.appendChild(st);
+ const c=document.getElementById('fundCajitas');const sn=document.getElementById('savNext'),fl=document.getElementById('flOpen');
+ const txt=(b)=>[b.querySelector('.eyebrow').textContent.trim(),b.querySelector('.num').textContent.trim()];
+ const [a1]=txt(sn),[a2,b2]=txt(fl);const b1=(sn.querySelector('.sub')?.innerText||'').split('\n')[0].trim()||txt(sn)[1];
+ c.outerHTML=`<div id="y2Rows"><button class="y2-row"><span>${a1}</span><strong>${b1}</strong><span class="chev">›</span></button><button class="y2-row"><span>${a2}</span><strong>${b2}</strong><span class="chev">›</span></button></div>`;
+};
