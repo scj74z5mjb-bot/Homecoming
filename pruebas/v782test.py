@@ -735,8 +735,10 @@ async def c10_sin_deudas(b):
             await montar(pg, lang, 'light', js="S.debts=[];S.budget=0;S.payments=[];")
             E, M, _ = await leer(pg, lang)
             G[f'ok_sin_tarjeta_{lang}'] = M.get('hay_tarjeta') is False and TXT[lang]['lista'].lower() not in (await pg.evaluate("()=>document.getElementById('view').innerText")).lower()
-            # control: sin deudas Progreso sí se dibuja (tarrito e historial) y con el ejemplo la tarjeta se encuentra
-            G[f'ok_control_progreso_se_dibuja_{lang}'] = M['i_jar'] >= 0 and M['i_pays'] >= 0 and E['total'] == 0
+            # control: sin deudas Progreso sí se dibuja. v7.111 · spec 6cb: se pide lo que siempre está, la tarjeta de las horas y la fila «Tus logros»;
+            # el historial ya no es una tarjeta sino la fila «Historial de pagos ›», que con 0 pagos no sale (lo que hace la app hoy; 6cb no dice otra cosa)
+            G[f'ok_control_progreso_se_dibuja_{lang}'] = M['i_jar'] >= 0 and M['i_logros'] > M['i_jar'] and E['total'] == 0
+            G[f'ok_sin_pagos_no_sale_la_fila_del_historial_{lang}'] = M['i_pays'] == -1 and await pg.evaluate("()=>S.payments.length") == 0
         return caso('c10_sin_deudas', G, {}, errs)
     finally:
         await ctx.close()
@@ -973,8 +975,12 @@ async def c17_escape(b):
           return {hay_img:!!card.querySelector('img'),hay_b:!!card.querySelector('b')&&[...card.querySelectorAll('b')].some(x=>x.textContent==='Hola'),xss:window.__xss,texto:card.textContent.replace(/\s+/g,' ')}}""")
         G['ok_nombre_como_texto'] = bool(r) and not r['hay_img'] and not r['hay_b'] and r['xss'] == 0 and r['texto'].count('<img src=x') >= 2
         # control: el nombre sale en la tarjeta (en la fila y, pagado, en la pastilla): el texto con «<» está dos veces
-        h = await pg.evaluate("()=>{const p=document.getElementById('paysCard');return p?{img:!!p.querySelector('img'),txt:p.textContent}:null}")
-        G['ok_control_el_nombre_sale_escapado_en_el_historial'] = bool(h) and not h['img'] and '<img src=x' in h['txt'] and await pg.evaluate("()=>window.__xss") == 0
+        # v7.111 · spec 6cb: los pagos ya no están en Progreso; se abre la hoja de todos los pagos con la fila «Historial de pagos ›» y se mira ahí
+        abrio = await tocar(pg, NT['es']['hist'], eq=True)
+        await pg.wait_for_timeout(500)
+        h = await pg.evaluate("()=>{const s=document.getElementById('sheet'),p=s&&s.classList.contains('open')&&document.getElementById('paysList');return p?{img:!!p.querySelector('img'),b:!!p.querySelector('b'),txt:p.textContent}:null}")
+        G['ok_control_el_nombre_sale_escapado_en_el_historial'] = abrio and bool(h) and not h['img'] and not h['b'] and '<img src=x' in h['txt'] and await pg.evaluate("()=>window.__xss") == 0
+        await cerrar_hoja(pg)
         return caso('c17_escape', G, {'texto': (r or {}).get('texto')}, errs)
     finally:
         await ctx.close()
