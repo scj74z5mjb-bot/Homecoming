@@ -5515,6 +5515,15 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 - Se quita la llave `HC_INTERESES`: la fila y la hoja se ven para todos. Antes de subir: prueba de otro agente, Revisión xhigh y Fable (Wilmer 16:43:26Z).
 - Caché `homecoming-v7.111`.
 
+### 6bj.1 · A1 de la Revisión xhigh: «Solo el mínimo» no cuenta dos veces el pago de este mes
+- Arreglo contra 6bf.2 («solo el mínimo» desde la base del mes, con solo mínimos también este mes). No es regla nueva.
+- Cuándo fallaba: hay pagos este mes y la plata del mes no cubre los mínimos de la base (`short`). La base de F5 A toma todo lo pagado como «pagado de más», y «solo el mínimo» restaba el mínimo de este mes otra vez. Caso k558: «Solo el mínimo terminás en 1 mes · ₡4,092» contra tu plan, 2 meses · ₡4,946.
+- Ahora, solo para «solo el mínimo» (`minVsPlan`): con `short`, lo pagado de más es lo pagado menos el mínimo de la deuda (`dueMin` de la base). Lo pagado se suma al céntimo (`cents`), no redondeado (caso k291: ₡0.50 contaba como pagado de más).
+- No cambia: tu plan, «Terminás», «Lo de más va a», «Esa plata va a» ni el paso 5 (siguen con la base de F5 A).
+
+### 6bj.2 · A2 de la Revisión xhigh: la hoja del historial se dibuja otra vez al deshacer
+- «Deshacer el último pago», dentro de la hoja «Historial de pagos», deja la hoja al día: sin la fila deshecha y con «Pagaste en total» nuevo. Si ya no quedan pagos, la hoja se cierra. Sin texto nuevo.
+
 ## 6cb, v7.111 (6 nov) · Progreso «Y» (Wil 16:41:47Z)
 
 Orden de Progreso:
@@ -5552,7 +5561,7 @@ Medido en la maqueta, a 440 px: Progreso pasa de 2,229 a 1,785 px.
 - Sin texto nuevo. Fable: «Entradas y salidas 0» se ve raro en las dos versiones.
 - Fotos: progreso-Y-vs-Y2-dia.jpg y -noche.jpg (izquierda Y, derecha Y2).
 - Origen: el mismo archivo de Diseño. Y2 elegida por Wilmer el 6 nov a las 17:36:26Z. El inglés de la tarjeta «Tus intereses» espera su sí (tarjeta del 6 nov, 23:3xZ).
-- Lo que App decide (sin texto nuevo): la cuenta de la fila «Historial de pagos» usa `n_pays` si existe; si no, la fila va sin cuenta. El recorrido 6az se revisa contra la pantalla nueva.
+- Lo que App decide (sin texto nuevo): la fila «Historial de pagos» lleva a la derecha cuántos pagos hay, solo el número («3»), como «Entradas y salidas · 0». Corrige lo escrito antes («`n_pays` si existe»): esa llave no existe (N1 de la Revisión xhigh). El recorrido 6az se revisa contra la pantalla nueva.
 
 
 
