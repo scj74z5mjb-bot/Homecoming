@@ -10,7 +10,8 @@ Casos (SOLO=rotulos,montos,tinta,ritmo,horas elige):
            text-transform none, letter-spacing normal, el peso del spec (650; `.tl-n small` 700), y su innerText no está todo en mayúscula si en el
            DOM (textContent) tiene minúsculas. `.ach-g` y `.stk-meta` no viven en una pestaña sino en la hoja del álbum y en la del sticker de cerca:
            se miden ahí (shAlbum(), shStk()).
-  montos   6al.2 (con la corrección del revisor, 75930a68): márgenes calculados: `.card .big` 9px / 10px; `.focus-card .big` 3px / 5px;
+  montos   6al.2 (con la corrección del revisor, 75930a68): márgenes calculados: `.card .big` 9px / 10px (salvo `#intCard .big`, 0 / 0, de la maqueta Y2 de 6cb.2);
+           `.focus-card .big` 3px / 5px;
            `.focus-card .eyebrow` margin-bottom 5px; `.cajita .num+.sub` margin-top 7px.
   tinta    6al.2 y 6al.5 «por tinta»: a 440, día, ES, con los datos de ejemplo, el aire entre el rótulo y el monto y entre el monto y lo que sigue, medido en
            una captura (píxeles distintos del fondo; misma lógica que la herramienta de Diseño montos.py/tinta.py, copiada aquí). «Tu plan», «Debés en
@@ -195,7 +196,8 @@ MONTOS_JS = r"""()=>{const vis=x=>{const r=x.getBoundingClientRect(),c=getComput
   const m=(x,l)=>{const c=getComputedStyle(x);return l.map(k=>c['margin'+k])};
   const q=(s,f)=>[...document.querySelectorAll(s)].filter(vis).filter(f||(()=>true));
   return {
-    cardBig:q('.card .big',x=>!x.closest('.focus-card')).map(x=>({t:x.textContent.trim().slice(0,20),m:m(x,['Top','Bottom'])})),
+    cardBig:q('.card .big',x=>!x.closest('.focus-card')&&!x.closest('#intCard')).map(x=>({t:x.textContent.trim().slice(0,20),m:m(x,['Top','Bottom'])})),
+    intBig:q('#intCard .big').map(x=>({t:x.textContent.trim().slice(0,20),m:m(x,['Top','Bottom'])})),
     focusBig:q('.focus-card .big').map(x=>({t:x.textContent.trim().slice(0,20),m:m(x,['Top','Bottom'])})),
     focusEy:q('.focus-card .eyebrow').map(x=>({t:x.textContent.trim().slice(0,20),m:m(x,['Bottom'])})),
     cajSub:q('.cajita .num+.sub').map(x=>({t:x.textContent.trim().slice(0,20),m:m(x,['Top'])}))}}"""
@@ -205,7 +207,11 @@ async def c_montos(b):
     R = {}
     e = await muestra(b)
     esp = {'cardBig': ['9px', '10px'], 'focusBig': ['3px', '5px'], 'focusEy': ['5px'], 'cajSub': ['7px']}   # 6al.2 corregido por el revisor: 9 y 5 (no 7 y 3)
-    nombre = {'cardBig': '.card .big (arriba 9 / abajo 10)', 'focusBig': '.focus-card .big (3 / 5)', 'focusEy': '.focus-card .eyebrow (abajo 5)',
+    # v7.111 · spec 6cb y 6cb.2 (Y2, elegida por Wilmer el 6 nov 17:36:26Z): la tarjeta «Tus intereses» (#intCard) es nueva, con el espacio de la maqueta Y2
+    # (rótulo, el total «un tamaño más chico», 1.625rem, pegado, y «pagaste este año» debajo): su .big va sin margen, 0 / 0. Las demás .card .big siguen en 9 / 10.
+    # El número 0 no está escrito en el texto de 6cb: es el de la maqueta que Wilmer eligió, como quedó en la app (K063, 7 nov).
+    esp['intBig'] = ['0px', '0px']
+    nombre = {'cardBig': '.card .big (arriba 9 / abajo 10)', 'intBig': '#intCard .big (6cb Y2: 0 / 0)', 'focusBig': '.focus-card .big (3 / 5)', 'focusEy': '.focus-card .eyebrow (abajo 5)',
               'cajSub': '.cajita .num+.sub (arriba 7)'}
     for lang in LANGS:
         ctx, pg, errs = await abrir(b, 440, 956, e, 'light', lang)
