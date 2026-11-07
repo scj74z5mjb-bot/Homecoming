@@ -1,6 +1,6 @@
-# Lo que falta para la beta (7 nov, 09:25Z)
+# Lo que falta para la beta (7 nov, 13:40Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero) y de las ramas a las 09:25Z. **Faltan 23 filas.** En beta-prueba está la v7.111 (06:49Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero) y de las ramas a las 13:40Z. **Faltan 24 filas.** En beta-prueba está la v7.111 (06:49Z).
 
 ## Te toca a vos (domingo 8 nov, 01:00Z)
 Las preguntas están en `/mnt/project-files/app/preguntas-domingo/LEEME.md`:
@@ -22,6 +22,7 @@ Las preguntas están en `/mnt/project-files/app/preguntas-domingo/LEEME.md`:
 3. P007: el color de cada deuda en sus barritas (ya decidido).
 4. P010: la v7.74 «Lista» (U4 del spec: «Contanos», la guía y la encuesta; ya decidido).
 5. K060: 17 pruebas viejas al día con el spec.
+6. K067: dos restos de los céntimos con montos enormes. No entra en la v7.112.
 
 ## App, con pregunta para vos más adelante
 K001, K004, K017, K023, K025, K040, P005, P038, K062, P118 y P006 («¿Ya pagaste?»: no hay código; ¿antes o después de la beta?). Te llegan con la pregunta lista.
