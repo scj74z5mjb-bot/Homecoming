@@ -5561,7 +5561,7 @@ Medido en la maqueta, a 440 px: Progreso pasa de 2,229 a 1,785 px.
 - En Ahorro de emergencia, las dos cajitas pasan a dos filas finas con ›: «Siguiente paso · faltan ₡12,308 ›» y «Entradas y salidas · 0 ›». La tarjeta baja de 507 a 418 px, y Progreso de 1,799 a 1,701 px.
 - Sin texto nuevo. Fable: «Entradas y salidas 0» se ve raro en las dos versiones.
 - Fotos: progreso-Y-vs-Y2-dia.jpg y -noche.jpg (izquierda Y, derecha Y2).
-- Origen: el mismo archivo de Diseño. Y2 elegida por Wilmer el 6 nov a las 17:36:26Z. El inglés de la tarjeta «Tus intereses» espera su sí (tarjeta del 6 nov, 23:3xZ).
+- Origen: el mismo archivo de Diseño. Y2 elegida por Wilmer el 6 nov a las 17:36:26Z. El inglés de la tarjeta «Tus intereses» («Your interest», «you paid this year», «Your plan saves you», «See your interest») lo aprobó Wilmer el 7 nov a las 01:04:19Z («Sí, así»).
 - Lo que App decide (sin texto nuevo): la fila «Historial de pagos» lleva a la derecha cuántos pagos hay, solo el número («3»), como «Entradas y salidas · 0». Corrige lo escrito antes («`n_pays` si existe»): esa llave no existe (N1 de la Revisión xhigh). El recorrido 6az se revisa contra la pantalla nueva.
 
 
