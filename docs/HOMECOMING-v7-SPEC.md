@@ -5595,6 +5595,7 @@ Medido en la maqueta, a 440 px: Progreso pasa de 2,229 a 1,785 px.
 - Regla de Wilmer (7 nov 01:24:07Z): cada función nueva cambia el recorrido. Los intereses son parte del gancho y llevan paso; el ahorro de emergencia se queda como está.
 - **Paso 2** (después de «Tus horas»), ilumina la tarjeta `#intCard` entera. `ct_prog_int_t` «Tus intereses» / «Your interest»; `ct_prog_int_b` «Lo que te cobró el banco este año. Tocá para ver cuánto te ahorrás.» / «What the bank charged you this year. Tap to see what you save.» Wilmer eligió B en la tarjeta del 7 nov 01:44:23Z.
 - Sin deudas ni pagos la tarjeta no sale y el paso tampoco, como «Tu lista».
+- **Corrección (Wilmer, 7 nov 04:46:15Z, «con promesa SOLO si hay monto para ahorrar pero si no, sin promesa»):** la Revisión xhigh vio que el texto promete un ahorro que la tarjeta muestra solo en 781 de 1,800 estados. Ahora: si la tarjeta muestra «Con tu plan te ahorrás» (la misma condición: el plan termina, ninguna deuda deja de terminar con el mínimo y el ahorro es mayor que 0), el paso dice `ct_prog_int_b` como arriba; si no, `ct_prog_int_b0` (nueva): «Lo que te cobró el banco este año. Tocá para ver más.» / «What the bank charged you this year. Tap to see more.» Fotos: `/mnt/project-files/app/intereses-paso/`.
 - Progreso queda con 5 pasos: «Tus horas», «Tus intereses», «Tu lista», «Tu ahorro de emergencia», «Tu álbum».
 
 
