@@ -4,15 +4,17 @@ Desde el texto de 6az.3 (sin leer el código nuevo). Datos de ejemplo (loadDemo(
 Progreso no: al abrir Progreso, el recorrido sale solo (como en la v7.99). Se recorre con «Siguiente» hasta «Listo»:
   · ok_*_sale            el recorrido sale solo al abrir Progreso
   · ok_*_cuatro_pasos    4 pasos, y «1 de 4» … «4 de 4»
-  · ok_*_textos          título y texto de cada paso, exactos (ES o EN): ct_prog1, ct_prog_tl, ct_prog_fd (con lo básico), ct_prog2
-  · ok_*_p1_tarrito      el marco del paso 1 contiene #jarHero entero (dibujo, horas, «Faltan…», la barra)
+  · ok_*_textos          título y texto de cada paso, exactos (ES o EN): ct_prog1 («Tus horas», 6cb.3), ct_prog_tl, ct_prog_fd (con lo
+                         básico), ct_prog2b («Tu álbum», 6cb.3: el paso 4 es siempre ese, aunque haya pagos)
+  · ok_*_p1_tarrito      el marco del paso 1 contiene #jarHero entero (desde 6cb.3 sin dibujo: las horas, «Faltan…», la barra)
   · ok_*_p2_tu_lista     el marco del paso 2 es #tuLista
   · ok_*_p3_ahorro       el marco del paso 3 va desde el rótulo de la tarjeta del ahorro hasta «Agregué» y «Usé», y no pasa de la tarjeta
-  · ok_*_p4_deshacer     el marco del paso 4 es «Deshacer el último pago»
+  · ok_*_p4_album        el marco del paso 4 es #stkCard (6cb.3; hasta la v7.110 era «Deshacer el último pago», que 6cb saca de Progreso)
   · ok_*_distancia       en cada paso, la tarjeta a 24 px o menos del marco y sin taparlo
   · ok_*_no_otra_vez     después de «Listo», ir a Hoy y volver a Progreso no lo muestra (sale una vez)
   · ok_*_no_al_recargar  recargar y abrir Progreso no lo muestra
-  · ok_control_*         los datos de ejemplo traen deudas, pagos, lo básico, #tuLista, «Deshacer el último pago» y «Agregué»/«Usé»
+  · ok_control_*         los datos de ejemplo traen deudas, pagos, lo básico, #tuLista, #stkCard y «Agregué»/«Usé», y en Progreso no está
+                         «Deshacer el último pago» (6cb: va al final de la hoja del historial)
 «Contiene … entero» se exige cuando lo iluminado, su marco y la tarjeta caben entre el encabezado y las pestañas; si no caben, se acepta el
 corte del motor (6l G) y se anota en info_*_modo (ver _v7100.ilumina).
 A 320 × 568, 390 × 844 y 440 × 956, de día, en español y en inglés. Uso: python v7100/prog-ejemplo.py ../app
@@ -22,7 +24,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7100 import (abrir, base_vacia, ejemplo, ir, sale, no_sale, recargar, recorrer, ilumina, region, dist_ok, resumen, pares, cuenta, norm, num,
                     ok, combos, correr_uno)  # noqa: E402
 
-CLAVES = [('ct_prog1_t', 'ct_prog1_b'), ('ct_prog_tl_t', 'ct_prog_tl_b'), ('ct_prog_fd_t', 'ct_prog_fd_b'), ('ct_prog2_t', 'ct_prog2_b')]
+# v7.111 · spec 6cb.3: el paso 4 es siempre «Tu álbum» (ct_prog2b); antes, con pagos, «Si te equivocaste» (ct_prog2)
+CLAVES = [('ct_prog1_t', 'ct_prog1_b'), ('ct_prog_tl_t', 'ct_prog_tl_b'), ('ct_prog_fd_t', 'ct_prog_fd_b'), ('ct_prog2b_t', 'ct_prog2b_b')]
 
 
 async def caso(b):
@@ -34,7 +37,8 @@ async def caso(b):
             await ejemplo(pg)
             c = await pg.evaluate("""()=>({deudas:S.debts.length,pagos:S.payments.length,basico:S.essentials,pro:!!(S.pro&&S.pro.on)})""")
             await ir(pg, 'progress')
-            v = await pg.evaluate("""()=>({lista:!!document.getElementById('tuLista'),deshacer:!!document.querySelector('#view [data-action=undo-pay]'),
+            v = await pg.evaluate("""()=>({lista:!!document.getElementById('tuLista'),stk:!!document.getElementById('stkCard'),
+              sin_deshacer:!document.querySelector('#view [data-action=undo-pay]'),
               agregue:!!document.querySelector('#view [data-action=fund][data-k=add]'),use:!!document.querySelector('#view [data-action=fund][data-k=use]')})""")
             ok(R, f'control_{k}_datos', c['deudas'] > 0 and c['pagos'] > 0 and c['basico'] > 0 and not c['pro'] and all(v.values()), {'S': c, 'pantalla': v})
             p0 = await sale(pg)
@@ -50,7 +54,7 @@ async def caso(b):
                     ('p1_tarrito', lambda p: p['obj']['jar'], None),
                     ('p2_tu_lista', lambda p: p['obj']['tl'], None),
                     ('p3_ahorro', lambda p: region(p['obj']['fund'], p['obj']['fundBtns']), lambda p: p['obj']['fund']),
-                    ('p4_deshacer', lambda p: p['obj']['undo'], None)]):
+                    ('p4_album', lambda p: p['obj']['stk'], None)]):   # 6cb.3
                 p = P[i]
                 if p is None:
                     ok(R, f'{k}_{nombre}', False, 'no hay paso'); continue
