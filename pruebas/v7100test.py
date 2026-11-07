@@ -20,6 +20,8 @@ ok_control_* pasan con la v7.99 y con la v7.100 (muestran que la prueba llega a 
                           «¿Cómo funciona esta pantalla?» de Progreso abre el nuevo de 4 pasos
   v7.111 · spec 6cb.3 (7 nov): el paso 1 dice «Tus horas» / «Your hours» y el 4 es siempre «Tu álbum» (#stkCard, ct_prog2b), sin el paso de
                           Deshacer; los textos esperados (TX de v7100/_v7100.py) son los del spec. Falla con b672fa5b, pasa con d3a7d3a0.
+  v7.111 · spec 6cb.4 (7 nov): paso 2 «Tus intereses» (#intCard, ct_prog_int): 5 pasos con deudas o pagos; sin deudas ni pagos no sale.
+                          Falla con dc1176b7, pasa con 7800f7b4.
   pegar-oculto     P102   decisión del 4 nov 21:19Z: sin HC_PEGAR no hay «Pegar lo del banco» en Tu plata (sin PRO, PRO sin grupos, PRO con
                           grupos); con HC_PEGAR=true está y abre su hoja
   distancia        6az.3  todos los pasos de Hoy, Deudas, Tu plata, Progreso (con y sin pagos) y el PRO (sin HC_PEGAR: 3 pasos): tarjeta a
