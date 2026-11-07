@@ -1,7 +1,7 @@
 """k063test.py · cifras que se ven y que ninguna prueba cubría (huecos de la auditoría K063, /mnt/project-files/app/k063-inventario.md).
 
 Regla de Wilmer: toda cifra que la app enseña tiene una prueba que la cubre y que puede fallar. La auditoría K063 halló cifras con
-pruebas que siguen verdes con la cifra mala. Esta prueba cierra siete de esos huecos.
+pruebas que siguen verdes con la cifra mala. Esta prueba cierra los huecos 1 a 7 y el 10.
 
 Regla 12: la escribió un agente que no construyó esas pantallas. Cada número esperado sale del spec (docs/HOMECOMING-v7-SPEC.md) o de
 una cuenta en Python escrita aquí desde el spec. De la app solo se usa lo que hace falta para LLEGAR (el estado en localStorage, las
@@ -37,6 +37,10 @@ Casos (SOLO=id,id corre esos; un SOLO que no nombra ningún caso FALLA, no pasa 
   k7-centimos  «Pagos de este mes» y las filas del paso 5: el reparto con céntimos (hacia abajo + mayor resto, suma exacta) y los mínimos hacia arriba
                (desde la v7.109, spec 6bh.3: ninguna fila bajo su c hacia arriba; el colón sale de la que recibe lo de más)
   k8-texto     en cada pantalla que se visita (4 pestañas, Ajustes y las hojas de arriba) no hay «NaN», «undefined», «/*», «${» ni «Infinity»
+  k10-*        hueco 10 (cifras que solo se comparaban con la v7.100), en k063/hueco10.py, con su tabla de mutantes:
+               k10-siguiente «Siguiente paso» del ahorro y su hoja; k10-camino «% del camino» (Hoy, Progreso, hoja), «{paid} pagados de {total}»
+               y «Semanas con pagos»; k10-porpagar «Por pagar» y «Pagaste» de «Pagos de este mes»; k10-historial el Historial de pagos
+               (fila de Progreso y la hoja: filas con nombre, fecha, monto y horas, y lo de arriba)
   (más) consola: ningún error de consola ni de página en todo lo que se corrió
 
 Anchos: 320, 390 y 440; español e inglés; día y noche. Reloj fijo: 28 oct 2026, 10:00 en Costa Rica. Sin azar (no hay semilla que fijar).
@@ -562,6 +566,10 @@ async def c_texto(N, R):
 
 CASOS = [('k1-proximo', c_proximo), ('k2-ahorrar', c_ahorrar), ('k3-historial', c_historial), ('k4-meses', c_meses), ('k5-pct', c_pct),
          ('k6-armar', c_armar), ('k7-centimos', c_centimos), ('k8-texto', c_texto)]
+# hueco 10 (las cifras que solo se comparaban con la v7.100): sus casos viven en k063/hueco10.py y usan las ayudas de aquí
+from k063 import hueco10 as _h10
+_h10.K = sys.modules[__name__]
+CASOS += _h10.CASOS
 
 
 async def main():
