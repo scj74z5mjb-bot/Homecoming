@@ -5,7 +5,8 @@
   · ok_se_quedan         ct_prog2_* y ct_prog2b_* siguen con el texto de la v7.99 (6az.6: «se quedan»; 6cb.3: ct_prog2_* en el
                          diccionario sin uso)
   · ok_6cb3_<lang>_<clave>  ct_prog1_t y ct_prog1_b con el texto de 6cb.3 («Tus horas» / «Your hours»; falla con b672fa5b)
-  · ok_6cb4_<lang>_<clave>  ct_prog_int_t y ct_prog_int_b con el texto de 6cb.4, en los dos idiomas (falla con dc1176b7: no existen)
+  · ok_6cb4_<lang>_<clave>  ct_prog_int_t, ct_prog_int_b y ct_prog_int_b0 con el texto de 6cb.4, en los dos idiomas (falla con dc1176b7: no
+                         existen; ct_prog_int_b0, de la corrección, falla con d4027621)
 Uso: python v7100/textos.py ../app
 """
 import os, sys
@@ -14,7 +15,7 @@ from _v7100 import abrir, base_vacia, TX, NUEVAS, norm, ok, correr_uno  # noqa: 
 
 QUEDAN = ['ct_prog2_t', 'ct_prog2_b', 'ct_prog2b_t', 'ct_prog2b_b']
 CB3 = ['ct_prog1_t', 'ct_prog1_b']   # v7.111 · spec 6cb.3: el paso 1 cambia de texto (antes «se quedaban»)
-CB4 = ['ct_prog_int_t', 'ct_prog_int_b']   # v7.111 · spec 6cb.4: claves nuevas del paso «Tus intereses»
+CB4 = ['ct_prog_int_t', 'ct_prog_int_b', 'ct_prog_int_b0']   # v7.111 · spec 6cb.4: claves nuevas del paso «Tus intereses» (b0: la corrección del 7 nov 04:46:15Z)
 
 
 async def caso(b):
