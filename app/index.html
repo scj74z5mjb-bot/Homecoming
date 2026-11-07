@@ -3368,7 +3368,7 @@ function yearInt(){const td=localISO(),y=td.slice(0,4),by={},nm={},f0={};let T=0
    (soloMin) desde este mes, sin pasar nada a otra. Los dos se redondean una vez y el ahorro es la resta de los dos números que se muestran.
    null: sin deudas con saldo, o el plan no termina o no cubre los mínimos (ya tienen su aviso). never: las que con su mínimo no terminan (sin número) */
 function minVsPlan(){const ds=S.debts;if(!ds.some(d=>d.balance>.005))return null;const P=plan();if(!P.ok)return null;
-  const mp=monthPayments(),Q=planEndQ(ds,S.budget,S.method,P,mp),R=Q.R,E=Q.q?Q.E:ds,F=Q.q&&Q.F&&Q.F.ii?Q.F:null;if(!R||!R.ok)return null;
+  const mp=monthPayments(),Q=planEndQ(ds,S.budget,S.method,P,mp),R=Q.R,E=Q.q?f5Base(ds,S.budget,S.method,goneSum(ds,S.budget),1):ds /* v7.111 · 6bj.1 (A1): con base corta no resta dos veces el pago de este mes */,F=Q.q&&Q.F&&Q.F.ii?Q.F:null;if(!R||!R.ok)return null;
   /* B1 (Revisión xhigh, opción ii): «solo el mínimo» desde la base del mes con solo mínimos también este mes; A1: paga d.min (soloMin), como el motor en tu plan;
      A1-bis: con pagos este mes, el interés de este mes de cada deuda es el mismo de tu plan (F.ii, de monthEnd); desde el mes que viene, soloMin */
   let I=0,M=0,I1=0;const never=[];
@@ -3396,7 +3396,7 @@ function monthEnd(ds,budget,method,opt,E,g){const ym=localISO().slice(0,7);if(!S
     const a=x.amount,pf=insLeft(d,ym);fee+=Math.min(pf,a);return x.clears?0:cents(Math.max(0,d.balance-(a-pi-pf)));}); /* corrección del 15 oct (revisión del código, N2 y F3): el interés no se corta en lo que falta; si lo que falta no lo cubre, el saldo sube como en el plan de siempre */ /* una fila que dice «con esto queda en cero» termina el mes en ₡0, aunque redondear la fila a colones deje céntimos */
   return{bal,int:cents(int),fee:cents(fee),hit:hh[0]||[],ii};}
 /* v7.61 · la base del mes con F5 A: lo pagado este mes de más que la parte del plan no vuelve a la base (nunca por debajo del saldo de hoy). De aquí salen «Terminás» (F2), «Lo de más va a» (F6), «Esa plata va a» (17c) y el paso 5 */
-function f5Base(ds,budget,method,g=goneSum(ds,budget)){const B=monthBase(ds),sp=monthSplit(B,bud1(B,budget,g),method,recInt(ds)); /* 8d.1: la parte de cada deuda con el pago del mes menos lo de las deudas quitadas */return B.map((d,i)=>{const own=Math.round(monthRegular(d).reduce((t,p)=>t+(+p.total||0),0)),over=own-(sp.short?0:sp.amount[i]||0);
+function f5Base(ds,budget,method,g=goneSum(ds,budget),mn){const B=monthBase(ds),sp=monthSplit(B,bud1(B,budget,g),method,recInt(ds)); /* 8d.1: la parte de cada deuda con el pago del mes menos lo de las deudas quitadas */return B.map((d,i)=>{const sum=monthRegular(d).reduce((t,p)=>t+(+p.total||0),0),own=mn?cents(sum):Math.round(sum),over=own-(sp.short?(mn?dueMin(d):0):sp.amount[i]||0); /* v7.111 · 6bj.1 (A1): mn, la base de «solo el mínimo»: con short la parte de cada deuda es su mínimo, y lo pagado va al céntimo */
     if(!(over>0))return d;const nb=cents(Math.max(ds[i].balance,d.balance-over));return{...d,balance:nb,xc:cents((d.xc||0)+d.balance-nb)};});} /* 8e.9: lo pagado de más (F5 A) cuenta como plata extra también para el orden */
 function planEndQ(ds,budget,method,R,mp,opt){const D=d1State(ds,budget,opt),old=()=>({...planEnd(ds,R,mp),R,q:false});
   if(D.mode==='covered'||D.att.length)return old();
