@@ -5561,6 +5561,11 @@ Wilmer (08:38Z): «por que no hay monto para poder ahorrar?… se volvió una ta
 - **La regla:** «Capital» se escribe redondeado al céntimo. El valor no cambia (los montos ya son al céntimo); solo se quita el ruido. Las otras columnas no cambian. Sin texto nuevo.
 - **Prueba (otro agente):** `pruebas/v7112/csv_pagos.py` exige como mucho dos decimales en «Capital» y que la suma de Capital + Intereses + Póliza dé el Total al céntimo; falla con la v7.111.
 
+### 6bk.5 · Montos enormes: el céntimo no se come el último dígito (V750-4, hallado al correr la lista completa, 7 nov)
+- **El problema:** desde la v7.109 (K064), «lo que cobra el banco» pasa por el redondeo al céntimo. Con montos de 16 cifras o más ese redondeo pierde precisión: un mínimo de ₡1e21 da ₡999,999,999,999,999,900,000 en «Ya pagué», menos que el mínimo. Rompe 6bh.3 («ninguna fila pide menos de lo que cobra el banco»). Pasa desde la v7.109; ningún monto real llega ahí.
+- **La regla:** un monto de ₡1,000,000,000,000,000 (10^15) o más no se redondea al céntimo: a ese tamaño la computadora ya no guarda céntimos. Abajo de eso, nada cambia.
+- **Prueba:** `pruebas/v751/v750-4.py` (de otro agente, v7.51) ya la pide: falla con la v7.109 a la v7.111 y pasa con esta. `mathcheck.py` sigue en verde.
+
 ## 6bj, v7.111 (6 nov) · La hoja de intereses con menos texto (6bf.6), la fila de intereses visible (P111 y P113, Wilmer 16:43:26Z) y Progreso Y2 (6cb)
 - Se quita la llave `HC_INTERESES`: la fila y la hoja se ven para todos. Antes de subir: prueba de otro agente, Revisión xhigh y Fable (Wilmer 16:43:26Z).
 - Caché `homecoming-v7.111`.
