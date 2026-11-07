@@ -171,6 +171,10 @@ CAMBIOS_DESPUES = {
     'yv_again_q': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'You already marked {month}\u00a0{year} as paid on {date}. Is this a new payment?'},
     'yv_again_yes': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': "Yes, it's new"},
     'yv_again_no': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'No, same one'},
+    # 6cb.3 (v7.111, spec c032cf88; Wilmer 7 nov 01:04:27Z, «Tus horas»): el paso 1 del recorrido de Progreso cambia de texto en los dos idiomas
+    'ct_prog1_t': {'spec': '6cb.3 (v7.111)', 'es': 'Tus horas', 'en': 'Your hours'},
+    'ct_prog1_b': {'spec': '6cb.3 (v7.111)', 'es': 'Las horas que traés de vuelta a casa. Cada logro trae un sticker.',
+                   'en': 'The hours you bring back home. Each milestone earns a sticker.'},
 }
 # claves nuevas después, con su spec (cada una nombrada con `clave` en el spec): 6bz (v7.107, hoja de ahorro), 6bf.3 (v7.106, intereses) y
 # 6bf.5 C5 (v7.108, spec 4544b351: int_guess e int_guess_n, la línea de la tasa supuesta)
@@ -181,7 +185,9 @@ CLAVES_DESPUES = {'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_
                   'cah_sug0', 'cah_sug1', 'cah_llw', 'cah_ll1', 'cah_ll2', 'cah_ll3',
                   # v7.111 · spec 6bf.6: int_save, int_from e int_def son «(nueva)» en su tabla; 6cb, 3: los textos de la tarjeta «Tus intereses»
                   # («pagaste este año», «Con tu plan te ahorrás», «Ver tus intereses»; el spec no nombra sus claves). Los textos los mide v7106test
-                  'int_save', 'int_from', 'int_def', 'int_paid_y', 'int_saves', 'int_see'}
+                  'int_save', 'int_from', 'int_def', 'int_paid_y', 'int_saves', 'int_see',
+                  # v7.111 · spec 6cb.4 (Wilmer 7 nov 01:44:23Z, B): el paso «Tus intereses» del recorrido de Progreso; el texto lo mide v7100/textos.py
+                  'ct_prog_int_t', 'ct_prog_int_b'}
 
 
 def cambio_aceptado(k, a, b):
