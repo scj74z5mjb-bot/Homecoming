@@ -15,19 +15,25 @@ te queda; regla 10: total = Hoy). En cada caso se compara también con la copia 
 («Terminás todo en …» y «Lo de más va a …») y el texto de la hoja «Pagos de este mes».
 
 Casos (SOLO=k3_b_marca corre uno; varios con comas):
-  Último mes: Tarjeta A ₡10,000 (36 %, vence el 5) y Préstamo B ₡20,000 (20 %, el 15); pago al mes ₡100,000; la lista pide ₡10,300 + ₡20,333.
-   k3_sin_pagos           «Por pagar −₡30,633»; lo que te queda ₡469,367
-   k3_a_pagada            «Pagado ✓ −₡10,300» y «Por pagar −₡20,333»; ₡469,367
-   k3_b_a_medias          A pagada y B con ₡10,000 («No, me falta pagar»): «Pagado ✓ −₡20,300» y «Por pagar −₡10,333»; ₡469,367
-   k3_b_marca             A pagada y B con ₡15,000 y «Sí, era todo»: «Pagadas este mes ✓ −₡25,300» con ✓; ₡474,700
-   k3_las_dos             las dos pagadas: «Pagadas este mes ✓ −₡30,633» con ✓; ₡469,367
+  Último mes: Tarjeta A ₡10,000 (36 %, vence el 5) y Préstamo B ₡20,000 (20 %, el 15); pago al mes ₡100,000; la lista pide ₡10,300 + ₡20,334.
+  (v7.109 · spec 6bh.3, K064: «Una deuda que termina este mes: su parte nunca baja de lo que falta para terminarla, redondeado hacia arriba al
+  colón»; «si no hay [otra que reciba lo de más y no termine], el total sube». B termina con 20,000 + 20,000 × 20 ÷ 1200 = ₡20,333.33 → ₡20,334;
+  A, ₡10,300 exactos; las dos terminan, así que nadie da el colón: T = ₡30,634 y lo que te queda 500,000 − 30,634 = ₡469,366. Antes de la
+  v7.109: ₡20,333, ₡30,633 y ₡469,367. Lo que cambia frente a la v7.82 se aplica a la copia congelada con ajuste_6bh3, ver abajo.)
+   k3_sin_pagos           «Por pagar −₡30,634»; lo que te queda ₡469,366
+   k3_a_pagada            «Pagado ✓ −₡10,300» y «Por pagar −₡20,334»; ₡469,366
+   k3_b_a_medias          A pagada y B con ₡10,000 («No, me falta pagar»): «Pagado ✓ −₡20,300» y «Por pagar −₡10,334» (6bh.3, pago a medias:
+                          máx(20,334 − 10,000, ⌈20,333.33 − 10,000⌉) = ₡10,334); ₡469,366
+   k3_b_marca             A pagada y B con ₡15,000 y «Sí, era todo»: «Pagadas este mes ✓ −₡25,300» con ✓; ₡474,700 (el resto de B es
+                          20,334 − 15,000 = ₡5,334: D' = 10,300 + 20,334 − 5,334 = ₡25,300, igual que antes)
+   k3_las_dos             las dos pagadas (B con lo que trae «Ya pagué», ₡20,334): «Pagadas este mes ✓ −₡30,634» con ✓; ₡469,366
   Solo cuotas: Tele en cuotas (₡20,000 al mes, quedan 6, el 10); pago al mes ₡100,000.
    k3_solo_cuotas         «Por pagar −₡20,000»; ₡480,000
    k3_solo_cuotas_pagada  «Pagadas este mes ✓ −₡20,000» con ✓; ₡480,000
    k3_tarjeta_y_cuotas    Tarjeta A ₡5,000 (36 %, mín. ₡2,000) y la Tele: «Por pagar −₡25,150»; ₡474,850
   PRO:
-   k3_pro_quincena        el último mes con B el 20 y «Por quincena» (la primera ₡450,000): deudas de la segunda mitad ₡20,333 (no ₡89,700),
-                          de la primera ₡10,300; «Queda» ₡239,700 y ₡229,667, que suman lo que te queda (₡469,367)
+   k3_pro_quincena        el último mes con B el 20 y «Por quincena» (la primera ₡450,000): deudas de la segunda mitad ₡20,334 (no ₡89,700;
+                          6bh.3, antes ₡20,333), de la primera ₡10,300; «Queda» ₡239,700 y ₡229,666, que suman lo que te queda (₡469,366)
   Los tres casos raros (A: «Tus deudas» resta lo que pide la lista y lo que te queda baja a eso):
    k3_cubierto            pago de antes del plan (₡95,000, «Todas mis deudas», el 1) en modo «cubierto»; Tarjeta A ₡200,000 y Tele ₡60,000 en
                           cuotas de ₡10,000: «Pagado ✓ −₡95,000» y «Por pagar −₡10,000»; ₡395,000
@@ -44,7 +50,15 @@ Casos (SOLO=k3_b_marca corre uno; varios con comas):
    k3_regla_azar          240 estados (semilla 7821) con deudas con saldo: monthParts().debt = Σ máx(plan, lo pagado este mes) − Σ rest de las filas con all
                           (v7.94 · spec 6ak.1 reemplaza 6y.1; antes Σ plan − Σ rest) (dentro de ₡1);
                           la suma de las filas «Tus deudas» de «Tu mes» en pantalla es esa parte (dentro de ₡1); Hoy = el total de «Tu mes»; y
-                          monthPayments(), simulate y planEndQ son iguales a los de la copia congelada. Además ~12 % de los estados no tienen
+                          monthPayments(), simulate y planEndQ son iguales a los de la copia congelada. (v7.109 · spec 6bh.3, K064, cambió el
+                          reparto del mes: «La parte que se muestra de cada deuda nunca es menor que c redondeado hacia arriba al colón», la que
+                          termina pide lo que falta hacia arriba y «Faltan» usa c; 55 de los 240 estados piden otra cosa que la v7.82. Desde
+                          entonces simulate se compara con la v7.82 (el motor no cambió) y monthPayments() y planEndQ, que usa esa lista, con la
+                          copia de la v7.111, que ya tiene 6bh.3. planEndQ cambió con 6bh.3 en 3 estados (57, 135 y 201, desde 7d6c79de): una
+                          cuota de ₡33,333.33 pide ₡33,334 este mes y «Terminás» cae un mes antes, en el mismo mes que dice simulate. Copia:
+                          BASE6BH_DIR, o app/index.html y app/sw.js del commit BASE6BH_REV, 2a312312, sacados con git. Y lo que se mueve frente
+                          a la v7.82 queda dentro de lo que dice 6bh.3: las mismas filas en el mismo orden y Σ partes sube de ₡0 a ₡1 por fila,
+                          «como mucho ₡1 por deuda»; nunca baja.) Además ~12 % de los estados no tienen
                           deudas con saldo: ahí la parte de deudas es la de la copia congelada (R6 a, no cambia) y la fila «Tus deudas», si se
                           ve, lleva el ✓ (6y.1: «El ✓ sale siempre que la fila se vea»).
 
@@ -65,7 +79,7 @@ Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome MOTORES=chromium MOTOR=chromium
   APP_DIR=/ruta/a/app python v7821/k003.py      (sin APP_DIR: ../app; BASE_DIR: la copia congelada, por omisión /tmp/claude-0/s7821-base/app)
 """
-import asyncio, copy, json, os, random, sys
+import asyncio, copy, json, os, random, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _k as K  # noqa: E402
 from _k import deuda, estado, pago  # noqa: E402
@@ -99,11 +113,12 @@ def QUITADA():
 
 # (estado, pagos [(nombre de la hoja, monto o None, era_todo)], filas «Tus deudas» esperadas [(texto, con ✓)], lo que te queda)
 CASOS = {
-    'k3_sin_pagos': (U(), [], [('Por pagar −₡30,633', False)], 469367),
-    'k3_a_pagada': (U(), [('Tarjeta A', None, None)], [('Pagado ✓ −₡10,300', True), ('Por pagar −₡20,333', False)], 469367),
-    'k3_b_a_medias': (U(), [('Tarjeta A', None, None), ('Préstamo B', 10000, False)], [('Pagado ✓ −₡20,300', True), ('Por pagar −₡10,333', False)], 469367),
+    # v7.109 · spec 6bh.3: B pide ⌈20,333.33⌉ = ₡20,334 y T sube a ₡30,634 (antes 30,633 / 20,333 / 10,333 y 469,367)
+    'k3_sin_pagos': (U(), [], [('Por pagar −₡30,634', False)], 469366),
+    'k3_a_pagada': (U(), [('Tarjeta A', None, None)], [('Pagado ✓ −₡10,300', True), ('Por pagar −₡20,334', False)], 469366),
+    'k3_b_a_medias': (U(), [('Tarjeta A', None, None), ('Préstamo B', 10000, False)], [('Pagado ✓ −₡20,300', True), ('Por pagar −₡10,334', False)], 469366),
     'k3_b_marca': (U(), [('Tarjeta A', None, None), ('Préstamo B', 15000, True)], [('Pagadas este mes ✓ −₡25,300', True)], 474700),
-    'k3_las_dos': (U(), [('Tarjeta A', None, None), ('Préstamo B', None, None)], [('Pagadas este mes ✓ −₡30,633', True)], 469367),
+    'k3_las_dos': (U(), [('Tarjeta A', None, None), ('Préstamo B', None, None)], [('Pagadas este mes ✓ −₡30,634', True)], 469366),
     'k3_solo_cuotas': (estado([TELE()]), [], [('Por pagar −₡20,000', False)], 480000),
     'k3_solo_cuotas_pagada': (estado([TELE()]), [('Tele', None, None)], [('Pagadas este mes ✓ −₡20,000', True)], 480000),
     'k3_tarjeta_y_cuotas': (estado([deuda('a', 'Tarjeta A', 'card', 5000, 2000, 5, apr=36), TELE()]), [], [('Por pagar −₡25,150', False)], 474850),
@@ -116,6 +131,35 @@ CASOS = {
     # v7.94 · spec 6ak.1 reemplaza 6y.1: lo pagado de más a una deuda baja «Lo que te queda» (antes: [('Pagadas 1 de 2 −₡100,000', None)] y 400000)
     'k3c_sobrepago': (NORMAL(), [('Tarjeta A', 105000, None)], [('Pagado ✓ −₡105,000', True), ('Por pagar −₡15,000', False)], 380000),
 }
+
+
+# v7.109 · spec 6bh.3 (K064): la copia congelada es la v7.82, de antes de 6bh.3. En los casos del último mes (U()) Préstamo B termina con
+# ₡20,333.33 y 6bh.3 lo hace pedir ⌈20,333.33⌉ = ₡20,334 («su parte nunca baja de lo que falta para terminarla, redondeado hacia arriba al
+# colón»; las dos terminan, nadie da el colón y el total sube). La v7.82 pedía ₡20,333. ajuste_6bh3 suma ese colón, y nada más, en lo que
+# sale de la parte de B en la copia congelada: su parte (plan), lo que falta (₡20,333 o, a medias con ₡10,000, ₡10,333), lo pagado cuando
+# se paga lo que trae «Ya pagué» (₡20,333) y el resto de la marca (₡20,333 − 15,000 = ₡5,333); y lo mismo en el texto de la lista. Después la
+# comparación sigue exacta. Si en un caso U() no hay nada que ajustar, la comparación falla (ajuste_6bh3_hecho).
+CASOS_U = ('k3_sin_pagos', 'k3_a_pagada', 'k3_b_a_medias', 'k3_b_marca', 'k3_las_dos')
+COLON_6BH3 = {20333: 20334, 10333: 10334, 5333: 5334}
+
+
+def ajuste_6bh3(vieja, k, o):
+    if k not in CASOS_U:
+        return vieja
+    v = copy.deepcopy(vieja)
+    hecho = []
+    for x in v['mp']:
+        if x['id'] == 'b':
+            for c in ('plan', 'amount', 'paidTotal', 'rest'):
+                if x.get(c) in COLON_6BH3:
+                    hecho.append((c, x[c])); x[c] = COLON_6BH3[x[c]]
+    for a_, b_ in (('₡20,333', '₡20,334'), ('₡10,333', '₡10,334')):
+        if a_ in (v.get('lista_txt') or ''):
+            hecho.append(('lista', a_)); v['lista_txt'] = v['lista_txt'].replace(a_, b_)
+    o['info_ajuste_6bh3'] = hecho
+    if not any(c == 'plan' for c, _ in hecho):
+        v['ajuste_6bh3_hecho'] = False   # la copia no pedía ₡20,333 a B: algo cambió y la comparación tiene que fallar
+    return v
 
 
 async def preparar(b, est, pagos, url):
@@ -153,7 +197,7 @@ def caso_tabla(k):
         # lo que no cambia, contra la copia congelada
         if K.URL_BASE:
             ctx, pg, errs_b, _ = await preparar(b, est, pagos, K.URL_BASE)
-            vieja = await lo_que_no_cambia(pg)
+            vieja = ajuste_6bh3(await lo_que_no_cambia(pg), k, o)
             await ctx.close()
             # v7.101 · spec 6ba.7: «Pagos de este mes» empieza con un titular nuevo («Por pagar ₡… Pagaste ₡…», con su barra); se quita de forma explícita y el resto (las filas, desde #payList) se compara igual con la v7.82. El titular se comprueba aparte: «Por pagar» = la suma de las filas sin pagar y «Pagaste» = la suma de lo pagado (filas con ✓ y lo que falta de las pagadas a medias, tal como las cuenta la v7.82)
             ok_titular = True
@@ -176,7 +220,7 @@ def caso_tabla(k):
                 else:
                     ok_titular = False
                     o['titular'] = 'la lista no empieza con «Por pagar ₡… Pagaste ₡…»: ' + lt[:80]
-            dif = {x: {'app': nueva[x], 'v782': vieja[x]} for x in nueva if nueva[x] != vieja[x]}
+            dif = {x: {'app': nueva.get(x), 'v782': vieja.get(x)} for x in set(nueva) | set(vieja) if nueva.get(x) != vieja.get(x)}
             o['no_cambia_diferencias'] = dif
             ok_igual = not dif and ok_titular
         else:
@@ -200,7 +244,7 @@ async def k3_pro_quincena(b):
     o['errores'] = errs
     await ctx.close()
     # 6q (como v7703/t09): a1 = 450,000, a2 = 450,000; lo básico 200,000 y 200,000; sin ahorro ni gastos del año.
-    dA_esp, dB_esp = 10300, 20333
+    dA_esp, dB_esp = 10300, 20334   # v7.109 · spec 6bh.3: B termina con ₡20,333.33 y pide ₡20,334 (antes 20,333)
     q1, q2 = 450000 - 200000 - dA_esp, 450000 - 200000 - dB_esp
     o['esperado'] = {'dA': dA_esp, 'dB': dB_esp, 'queda1': q1, 'queda2': q2}
     vis = [K.dinero(x) for x in caj]
@@ -209,9 +253,9 @@ async def k3_pro_quincena(b):
     dA = sale[0] - 200000 if sale[0] is not None else None
     dB = sale[1] - 200000 if sale[1] is not None else None
     o['deudas_por_mitad_vistas'] = [dA, dB]
-    o['oks'] = {'segunda_mitad_20333': dB == dB_esp, 'primera_mitad_10300': dA == dA_esp, 'cajitas_queda': vis == [q1, q2],
-                'mitades_suman_lo_que_te_queda': sum(v or 0 for v in vis) == tm['queda'] == 469367,
-                'tu_mes': tm['deudas'] == ['Por pagar −₡30,633']}
+    o['oks'] = {'segunda_mitad_20334': dB == dB_esp, 'primera_mitad_10300': dA == dA_esp, 'cajitas_queda': vis == [q1, q2],
+                'mitades_suman_lo_que_te_queda': sum(v or 0 for v in vis) == tm['queda'] == 469366,
+                'tu_mes': tm['deudas'] == ['Por pagar −₡30,634']}
     o['ok'] = all(o['oks'].values())
     return o
 
@@ -271,6 +315,25 @@ def estado_azar(r, i):
 
 
 RELOJ_AZAR = '2026-10-20T10:00:00-06:00'
+BASE6BH_REV = os.environ.get('BASE6BH_REV') or '2a312312'   # v7.111: la última versión antes de esta, ya con 6bh.3 (v7.109)
+
+
+def copia_6bh():
+    """La copia con la que se compara monthPayments() en la regla al azar: BASE6BH_DIR o, sin eso, la app que se prueba con index.html y
+    sw.js del commit BASE6BH_REV (git show). None si no se puede armar (y la comparación falla)."""
+    if os.environ.get('BASE6BH_DIR'):
+        d = os.path.abspath(os.environ['BASE6BH_DIR'])
+        return d if os.path.isfile(os.path.join(d, 'index.html')) else None
+    raiz = os.path.abspath(os.path.join(K.AQUI, '..', '..'))
+    d = os.path.join(tempfile.mkdtemp(prefix='k003-6bh-'), 'app')
+    try:
+        shutil.copytree(K.APP_DIR, d)
+        for f in ('index.html', 'sw.js'):
+            out = subprocess.run(['git', '-C', raiz, 'show', BASE6BH_REV + ':app/' + f], capture_output=True, check=True).stdout
+            open(os.path.join(d, f), 'wb').write(out)
+    except Exception:  # noqa: BLE001
+        return None
+    return d
 REGLA_JS = "(st)=>{S=JSON.parse(st);tab='savings';render(true);" + K.N_JS + r"""
  const r2=x=>Math.round((+x||0)*100)/100;
  const mp=monthPayments();
@@ -292,6 +355,12 @@ async def k3_regla_azar(b):
     base = None
     if K.URL_BASE:
         bctx, base, berrs = await K.nueva(b, copy.deepcopy(estados[0]), url=K.URL_BASE, reloj=RELOJ_AZAR)
+    d6 = copia_6bh()
+    o['info_copia_6bh'] = {'carpeta': d6, 'rev': None if os.environ.get('BASE6BH_DIR') else BASE6BH_REV}
+    b6 = None
+    if d6:
+        b6ctx, b6, b6errs = await K.nueva(b, copy.deepcopy(estados[0]), url=K.servir(d6), reloj=RELOJ_AZAR)
+    malos_6bh, malos_cota, distintos_v782, fin_distinto_v782 = [], [], [], []
     malos_regla, malos_pantalla, malos_igual, malos_hoy, ejemplos = [], [], [], [], []
     malos_sin_ok, malos_sin_igual, n_sin = [], [], 0
     for i, e in enumerate(estados):
@@ -314,10 +383,24 @@ async def k3_regla_azar(b):
             v = await base.evaluate(REGLA_JS, st)
             if not con_saldo and a['debt'] != v['debt']:
                 malos_sin_igual.append(i)
-            if (a['mp'], a['sim'], a['fin']) != (v['mp'], v['sim'], v['fin']):
+            # v7.109 · 6bh.3: simulate no cambia frente a la v7.82; monthPayments() y planEndQ sí pueden (ver arriba)
+            if a['sim'] != v['sim']:
                 malos_igual.append(i)
                 if len(ejemplos) < 8:
-                    ejemplos.append({'i': i, 'no_cambia': {'app': [a['mp'], a['sim'], a['fin']], 'v782': [v['mp'], v['sim'], v['fin']]}})
+                    ejemplos.append({'i': i, 'no_cambia': {'app': a['sim'], 'v782': v['sim']}})
+            if a['fin'] != v['fin']:
+                fin_distinto_v782.append(i)
+            if a['mp'] != v['mp']:
+                distintos_v782.append(i)
+                dsum = sum(x['plan'] for x in a['mp']) - sum(x['plan'] for x in v['mp'])
+                if [x['id'] for x in a['mp']] != [x['id'] for x in v['mp']] or not (-1e-6 <= dsum <= len(a['mp']) + 1e-6):
+                    malos_cota.append({'i': i, 'suba_de_las_partes': dsum, 'app': a['mp'], 'v782': v['mp']})
+        if b6 is not None:
+            v6 = await b6.evaluate(REGLA_JS, st)
+            if (a['mp'], a['fin']) != (v6['mp'], v6['fin']):
+                malos_6bh.append(i)
+                if len(ejemplos) < 10:
+                    ejemplos.append({'i': i, 'mp_no_cambia': {'app': [a['mp'], a['fin']], 'copia_6bh': [v6['mp'], v6['fin']]}})
     # 40 estados con carga nueva de la página: Hoy = total de «Tu mes» y la regla igual que sin recargar
     for i in range(0, 240, 6):
         await pg.goto(K.URL_APP + '/manifest.webmanifest')
@@ -333,10 +416,16 @@ async def k3_regla_azar(b):
     await ctx.close()
     if base is not None:
         await bctx.close()
+    if b6 is not None:
+        o['errores'] += b6errs
+        await b6ctx.close()
+    o['fallan_mp_copia_6bh'] = malos_6bh if b6 is not None else 'sin copia'; o['fallan_cota_6bh3_frente_a_v782'] = malos_cota[:6]
+    o['info_mp_distinto_de_v782'] = {'n': len(distintos_v782), 'estados': distintos_v782, 'termina_distinto': fin_distinto_v782}
     o['fallan_regla'] = malos_regla; o['fallan_pantalla'] = malos_pantalla; o['fallan_no_cambia'] = malos_igual if base is not None else 'sin copia'
     o['fallan_recargando'] = malos_hoy[:6]; o['ejemplos'] = ejemplos
     o['estados_sin_deudas_con_saldo'] = n_sin; o['fallan_sin_saldo_ok'] = malos_sin_ok; o['fallan_sin_saldo_igual_v782'] = malos_sin_igual
-    o['oks'] = {'regla': not malos_regla, 'pantalla': not malos_pantalla, 'lista_y_motor_sin_cambio': base is not None and not malos_igual,
+    o['oks'] = {'regla': not malos_regla, 'pantalla': not malos_pantalla, 'motor_sin_cambio': base is not None and not malos_igual,
+                'lista_y_termina_igual_a_la_copia_6bh': b6 is not None and not malos_6bh, 'cambio_frente_a_v782_dentro_de_6bh3': base is not None and not malos_cota,
                 'recargando_hoy_igual_y_regla': not malos_hoy, 'sin_saldo_con_ok': not malos_sin_ok,
                 'sin_saldo_parte_igual_v782': base is not None and not malos_sin_igual, 'control_hay_estados_sin_saldo': n_sin >= 10}
     o['ok'] = all(o['oks'].values())
