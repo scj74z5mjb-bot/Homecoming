@@ -5547,6 +5547,15 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 - `pro` roto o con `__proto__` en lo que llega se limpia o no se aplica (como `seguridadtest`).
 - Falla con la v7.111.
 
+### 6bk.3 · Hoja de ahorro: sin sugerencia, dice por qué (Wilmer eligió T, 7 nov 08:59:28Z; textos esperan su sí)
+Wilmer (08:38Z): «por que no hay monto para poder ahorrar?… se volvió una tarjeta sin acción». La regla de 6bz.7 no cambia (ninguna cifra nueva). Cuando `savSug()` no da monto, en el lugar de la sugerencia (debajo de la fila 1) sale una línea que dice por qué:
+1. **Ya apartás lo sugerido o más** (`m ≥ S`, con `S ≥ U`): «Vas bien: ya apartás {amt} al mes» (`cah_ok`), con `{amt}` = `m`, el mismo número de la fila 1. Línea sin botón; lo que se hace es «Agregué», abajo.
+2. **No alcanza** (`S < U`: la mitad de lo que te queda, más lo que ya apartás, no llega a ₡1,000): un botón suave de borde a borde, igual al de la sugerencia (6bj.4), con «Este mes no alcanza para apartar» (`cah_no`) y abajo, chico, «Mirá Tu plata» (`cah_no_go`), con «›». Lleva a Tu plata, a «Lo que te queda».
+3. **Ya tenés tres meses** (`f ≥ 3e − 0,005`): «Ya tenés tres meses de lo básico» (`cah_done`). Línea sin botón.
+4. Sin lo básico (`e ≤ 0`): como hoy.
+- Textos nuevos (ES / EN), sin punto final como `cah_sug0/1`: `cah_ok` «Vas bien: ya apartás {amt} al mes» / «You're on track: you set aside {amt} a month»; `cah_no` «Este mes no alcanza para apartar» / «Nothing left to set aside this month»; `cah_no_go` «Mirá Tu plata» / «See Money»; `cah_done` «Ya tenés tres meses de lo básico» / «You already have three months of your essentials».
+- Prueba (otro agente): «Tarjeta, préstamo y carro» → `cah_ok` con ₡60,000; «Pago apretado» → `cah_no`, y el botón lleva a Tu plata; un ahorro de 3 × lo básico → `cah_done`; los 5 ejemplos que sí sugieren siguen igual; a 320/390/440, día y noche, ES y EN. Falla con la v7.111.
+
 ## 6bj, v7.111 (6 nov) · La hoja de intereses con menos texto (6bf.6), la fila de intereses visible (P111 y P113, Wilmer 16:43:26Z) y Progreso Y2 (6cb)
 - Se quita la llave `HC_INTERESES`: la fila y la hoja se ven para todos. Antes de subir: prueba de otro agente, Revisión xhigh y Fable (Wilmer 16:43:26Z).
 - Caché `homecoming-v7.111`.
