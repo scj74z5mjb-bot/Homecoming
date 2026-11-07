@@ -13,7 +13,8 @@ código nuevo de app/index.html. De la app se usa solo lo que ya existía en la 
     tiene «Agregué», [data-action=fund][data-k=add]), «Pegar lo del banco» (#view [data-action=pf-paste]).
   · No se lee ninguna marca guardada nueva (6az.5 no dice su nombre): se prueba lo que se ve (sale / no sale).
 Los textos esperados se copian aquí del spec (6az.3, 6az.4) y, los que «se quedan», de la v7.99 (origin/proto/v799). Nunca de la app nueva.
-v7.111 · spec 6cb.3 (7 nov): ct_prog1_* con el texto nuevo («Tus horas»), del spec.
+v7.111 · spec 6cb.3 (7 nov): ct_prog1_* con el texto nuevo («Tus horas»), del spec. Spec 6cb.4 (7 nov): paso 2 «Tus intereses» (#intCard,
+ct_prog_int_*), 5 pasos con datos; sin deudas ni pagos la tarjeta y el paso no salen. obj['int'] es #intCard.
 
 Decisiones de Wilmer del 4 nov que cambian 6az: 21:09Z «No» a volver a mostrar los recorridos nuevos a quien vio los viejos (revista.py
 prueba que NO salen solos); 21:19Z «Pegar lo del banco» escondido en la beta: solo existe con window.HC_PEGAR===true (abrir(pegar=True)).
@@ -53,6 +54,9 @@ TX = {
         # v7.111 · spec 6cb.3 (Wilmer, 7 nov 01:04:27Z, «Tus horas»): el paso 1 cambia de texto; antes «Tu tarrito» / «Se llena con…»
         'ct_prog1_t': 'Tus horas',
         'ct_prog1_b': 'Las horas que traés de vuelta a casa. Cada logro trae un sticker.',
+        # v7.111 · spec 6cb.4 (Wilmer, 7 nov 01:44:23Z, B): paso 2 nuevo, «Tus intereses» en #intCard
+        'ct_prog_int_t': 'Tus intereses',
+        'ct_prog_int_b': 'Lo que te cobró el banco este año. Tocá para ver cuánto te ahorrás.',
         'ct_prog_tl_t': 'Tu lista',
         'ct_prog_tl_b': 'Tus deudas en el orden de tu plan, y cuándo terminás cada una.',
         'ct_prog_fd_t': 'Tu ahorro de emergencia',
@@ -76,6 +80,8 @@ TX = {
     'en': {
         'ct_prog1_t': 'Your hours',   # 6cb.3
         'ct_prog1_b': 'The hours you bring back home. Each milestone earns a sticker.',
+        'ct_prog_int_t': 'Your interest',   # 6cb.4
+        'ct_prog_int_b': 'What the bank charged you this year. Tap to see what you save.',
         'ct_prog_tl_t': 'Your list',
         'ct_prog_tl_b': "Your debts in your plan's order, and when you finish each one.",
         'ct_prog_fd_t': 'Your emergency savings',
@@ -179,7 +185,7 @@ LEER = r"""()=>{const c=document.getElementById('tour'),L=document.getElementByI
   const hd=q('header'),tb=q('.tabs');
   return {n:tx('#tourN'),t:tx('#tourT'),b:tx('#tourB'),next:tx('#tourNext'),card:R(c),hole:h&&!h.hidden?R(h):null,W:innerWidth,H:innerHeight,
     hdr:hd?hd.getBoundingClientRect().bottom:0,tabs:tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().top:innerHeight,
-    obj:{jar:R(q('#jarHero')),tl:R(q('#tuLista')),fund:R(fc),fundRot:R(fe),fundBtns:R(fb),undo:R(q('#view [data-action=undo-pay]')),stk:R(q('#stkCard')),
+    obj:{jar:R(q('#jarHero')),int:R(q('#intCard')),tl:R(q('#tuLista')),fund:R(fc),fundRot:R(fe),fundBtns:R(fb),undo:R(q('#view [data-action=undo-pay]')),stk:R(q('#stkCard')),
       bg:R(q('#bgCard')),comida:R(q('#bgCard [data-g=comida]')),primera:R(q('#bgCard [data-g]')),edit:R(q('#view [data-action=bg-split]')),
       paste:R(q('#view [data-action=pf-paste]'))}}}"""
 
