@@ -456,8 +456,12 @@ async def c_historial(N, R):
     for lang, tema, W in (('es', 'light', 320), ('en', 'dark', 440)):
         pg = await N.abrir(estado(lang, tema, payments=PAGOS_H), W, caso='k3-historial'); tg = f'{W}_{lang}_{tema}'
         await tab(pg, 'progress')
-        filas = await pg.evaluate("()=>Array.from(document.querySelectorAll('#paysCard .row-btn')).map(r=>{const a=r.querySelector('.amt'),cl=a.cloneNode(true),s=cl.querySelector('small');"
-                                  "const h=s?s.innerText:'';if(s)s.remove();return {id:r.dataset.p,amt:cl.textContent,h}})")
+        # v7.111 · spec 6cb, 7: la tarjeta del historial pasa a una fila que abre la hoja de todos los pagos (shPays); los 3 últimos son las 3
+        # primeras filas de esa hoja. Si la tarjeta sigue en Progreso (versiones de antes), se lee ahí
+        filas = await pg.evaluate("()=>{let rs=[...document.querySelectorAll('#paysCard .row-btn')];if(!rs.length){const h=document.querySelector('#view [data-action=pays]');"
+                                  "if(h){h.click();rs=[...document.querySelectorAll('#sheetBody [data-action=dhist]')].slice(0,3);}}"
+                                  "const o=rs.map(r=>{const a=r.querySelector('.amt'),cl=a.cloneNode(true),s=cl.querySelector('small');"
+                                  "const h=s?s.innerText:'';if(s)s.remove();return {id:r.dataset.p,amt:cl.textContent,h}});try{closeSheet(true)}catch(e){}return o;}")
         ok(R, f'tres_filas_{tg}', len(filas) == 3 and [f['id'] for f in filas] == [PAGOS_H[i]['id'] for i in ult], filas)
         for k, i in enumerate(ult):
             p = PAGOS_H[i]; f = filas[k] if k < len(filas) else None
