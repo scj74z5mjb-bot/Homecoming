@@ -14,7 +14,8 @@ código nuevo de app/index.html. De la app se usa solo lo que ya existía en la 
   · No se lee ninguna marca guardada nueva (6az.5 no dice su nombre): se prueba lo que se ve (sale / no sale).
 Los textos esperados se copian aquí del spec (6az.3, 6az.4) y, los que «se quedan», de la v7.99 (origin/proto/v799). Nunca de la app nueva.
 v7.111 · spec 6cb.3 (7 nov): ct_prog1_* con el texto nuevo («Tus horas»), del spec. Spec 6cb.4 (7 nov): paso 2 «Tus intereses» (#intCard,
-ct_prog_int_*), 5 pasos con datos; sin deudas ni pagos la tarjeta y el paso no salen. obj['int'] es #intCard.
+ct_prog_int_*), 5 pasos con datos; sin deudas ni pagos la tarjeta y el paso no salen. obj['int'] es #intCard. Corrección de 6cb.4 (7 nov
+04:46:15Z): el cuerpo es ct_prog_int_b si la tarjeta muestra «Con tu plan te ahorrás» (int_saves) y ct_prog_int_b0 si no (con_ahorro()).
 
 Decisiones de Wilmer del 4 nov que cambian 6az: 21:09Z «No» a volver a mostrar los recorridos nuevos a quien vio los viejos (revista.py
 prueba que NO salen solos); 21:19Z «Pegar lo del banco» escondido en la beta: solo existe con window.HC_PEGAR===true (abrir(pegar=True)).
@@ -57,6 +58,9 @@ TX = {
         # v7.111 · spec 6cb.4 (Wilmer, 7 nov 01:44:23Z, B): paso 2 nuevo, «Tus intereses» en #intCard
         'ct_prog_int_t': 'Tus intereses',
         'ct_prog_int_b': 'Lo que te cobró el banco este año. Tocá para ver cuánto te ahorrás.',
+        # 6cb.4, corrección (Wilmer, 7 nov 04:46:15Z): sin «Con tu plan te ahorrás» en la tarjeta, el paso dice ct_prog_int_b0
+        'ct_prog_int_b0': 'Lo que te cobró el banco este año. Tocá para ver más.',
+        'int_saves': 'Con tu plan te ahorrás',   # 6cb: la fila de la tarjeta «Tus intereses» (solo con ahorro > 0)
         'ct_prog_tl_t': 'Tu lista',
         'ct_prog_tl_b': 'Tus deudas en el orden de tu plan, y cuándo terminás cada una.',
         'ct_prog_fd_t': 'Tu ahorro de emergencia',
@@ -82,6 +86,8 @@ TX = {
         'ct_prog1_b': 'The hours you bring back home. Each milestone earns a sticker.',
         'ct_prog_int_t': 'Your interest',   # 6cb.4
         'ct_prog_int_b': 'What the bank charged you this year. Tap to see what you save.',
+        'ct_prog_int_b0': 'What the bank charged you this year. Tap to see more.',   # 6cb.4, corrección
+        'int_saves': 'Your plan saves you',
         'ct_prog_tl_t': 'Your list',
         'ct_prog_tl_b': "Your debts in your plan's order, and when you finish each one.",
         'ct_prog_fd_t': 'Your emergency savings',
@@ -192,6 +198,12 @@ LEER = r"""()=>{const c=document.getElementById('tour'),L=document.getElementByI
 
 async def leer(pg):
     return await pg.evaluate(LEER)
+
+
+async def con_ahorro(pg, lang):
+    """6cb.4 (corrección): ¿la tarjeta «Tus intereses» (#intCard) muestra «Con tu plan te ahorrás»? None si no hay tarjeta."""
+    return await pg.evaluate("(t)=>{const c=document.getElementById('intCard');if(!c)return null;"
+                             "return c.textContent.replace(/\\s+/g,' ').includes(t)}", TX[lang]['int_saves'])
 
 
 def _clave(x):
