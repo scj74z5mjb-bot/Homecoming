@@ -14,6 +14,7 @@ Progreso no: al abrir Progreso, el recorrido sale solo (como en la v7.99). Se re
   · ok_*_distancia       en cada paso, la tarjeta a 24 px o menos del marco y sin taparlo
   · ok_*_no_otra_vez     después de «Listo», ir a Hoy y volver a Progreso no lo muestra (sale una vez)
   · ok_*_no_al_recargar  recargar y abrir Progreso no lo muestra
+  · ok_control_*_tarjeta_ahorro  #intCard muestra «Con tu plan te ahorrás» (6cb.4, corrección: por eso el paso 2 dice ct_prog_int_b)
   · ok_control_*         los datos de ejemplo traen deudas, pagos, lo básico, #intCard, #tuLista, #stkCard y «Agregué»/«Usé», y en Progreso no está
                          «Deshacer el último pago» (6cb: va al final de la hoja del historial)
 «Contiene … entero» se exige cuando lo iluminado, su marco y la tarjeta caben entre el encabezado y las pestañas; si no caben, se acepta el
@@ -23,7 +24,7 @@ A 320 × 568, 390 × 844 y 440 × 956, de día, en español y en inglés. Uso: p
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7100 import (abrir, base_vacia, ejemplo, ir, sale, no_sale, recargar, recorrer, ilumina, region, dist_ok, resumen, pares, cuenta, norm, num,
-                    ok, combos, correr_uno)  # noqa: E402
+                    ok, combos, correr_uno, con_ahorro)  # noqa: E402
 
 # v7.111 · spec 6cb.3: el paso 4 es siempre «Tu álbum» (ct_prog2b); antes, con pagos, «Si te equivocaste» (ct_prog2)
 # 6cb.4: el paso 2 es «Tus intereses» (ct_prog_int)
@@ -43,6 +44,9 @@ async def caso(b):
               sin_deshacer:!document.querySelector('#view [data-action=undo-pay]'),
               agregue:!!document.querySelector('#view [data-action=fund][data-k=add]'),use:!!document.querySelector('#view [data-action=fund][data-k=use]')})""")
             ok(R, f'control_{k}_datos', c['deudas'] > 0 and c['pagos'] > 0 and c['basico'] > 0 and not c['pro'] and all(v.values()), {'S': c, 'pantalla': v})
+            # 6cb.4, corrección: con los datos de ejemplo la tarjeta muestra «Con tu plan te ahorrás», así que el paso 2 dice ct_prog_int_b
+            a = await con_ahorro(pg, lang)
+            ok(R, f'control_{k}_tarjeta_ahorro', a is True, a)
             p0 = await sale(pg)
             ok(R, f'{k}_sale', p0 is not None)
             pasos = await recorrer(pg, p0) if p0 else []
