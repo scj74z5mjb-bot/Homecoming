@@ -129,6 +129,16 @@ async def tocar_y_soltar(p, raiz):
     return ids
 
 
+async def falta_pagar(p):
+    """v7.70 · spec 6t.4 B: si el pago deja la deuda pendiente este mes, la hoja pregunta «¿Pagaste todo lo de {nombre} este mes?» y «el pago
+    todavía no se guardó». Se toca «No, me falta pagar» (lo de antes: el pago se guarda como se escribió). Devuelve si salió la pregunta."""
+    no = p.pg.locator('#sheet.open [data-action=pay-all][data-v="0"]')
+    if await no.count():
+        await no.first.click(); await p.esp(700)
+        return True
+    return False
+
+
 async def wiz_editar(p, i):
     """Deudas → Revisar mi plan → paso 1 → «Cambiar» la deuda i."""
     await p.ir('debts')
@@ -167,6 +177,8 @@ async def x1_01(b, errs_out):
     o.eq('b · la póliza dice', await p.ev("()=>document.getElementById('pIns').value"), '1.125')
     await tocar_y_soltar(p, '#sheet')
     await p.pg.click('#sheet [data-action=pay-confirm]'); await p.esp(700)
+    # 6t.4 B: $150 de $200 que le tocan deja a Carro pendiente: sale «¿Pagaste todo?» y se contesta «No, me falta pagar»
+    o.si('b · pregunta «¿Pagaste todo?» (6t.4 B)', await falta_pagar(p))
     r = await p.ev("()=>{const x=S.payments.find(q=>q.debt==='l');return x?{total:x.total,ins:x.ins}:null}")
     o.si('b · se anotó un pago', r is not None, r)
     if r: o.eq('b · póliza anotada', r['ins'], 1.125)
