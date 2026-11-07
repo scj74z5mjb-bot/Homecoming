@@ -324,7 +324,9 @@ async def c_anotar(b):
     # 6ai.2.5: Deshacer devuelve la tarjeta arriba, sin animación, y su borde
     await ir(pg, 'progress')
     await muestrear(pg, 3000)
-    await pg.click('#view [data-action=undo-pay]'); await esperar(pg, 500)
+    # desde la v7.111 (spec 6cb.2 y 6bj.2) el botón está al final de la hoja «Historial de pagos»
+    await pg.click('#view [data-action=pays]'); await esperar(pg, 600)
+    await pg.click('#sheetBody [data-action=undo-pay]'); await esperar(pg, 500)
     await pg.click('#confirmYes'); await esperar(pg, 700)
     await ir(pg, 'today')
     M = (await muestras(pg, 3000))['m']
