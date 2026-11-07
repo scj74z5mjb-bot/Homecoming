@@ -6,7 +6,7 @@ imprime un JSON con sus ok_* (tienen que ser verdaderos), info_* (lo que se vio 
 ok_control_* pasan con la v7.99 y con la v7.100 (muestran que la prueba llega a donde dice); los demás son lo nuevo y fallan con la v7.99.
 
   prog-ejemplo     6az.3  datos de ejemplo (pagos y lo básico): 4 pasos; marcos #jarHero entero, #tuLista, la tarjeta del ahorro del rótulo a
-                          «Agregué»/«Usé», «Deshacer el último pago»; textos exactos; hueco ≤ 24 px
+                          «Agregué»/«Usé», #stkCard (6cb.3: el paso 4 es siempre «Tu álbum»); textos exactos; hueco ≤ 24 px
   prog-sin-basico  6az.3  sin lo básico: el paso 3 dice ct_prog_fdn_b
   prog-sin-pagos   6az.3  sin pagos: el paso 4 es #stkCard con ct_prog2b
   prog-sin-deudas  6az.3  sin deudas: 3 pasos, sin «Tu lista»
@@ -18,6 +18,8 @@ ok_control_* pasan con la v7.99 y con la v7.100 (muestran que la prueba llega a 
   pro-de-nuevo     6az.4  «Ver el recorrido otra vez»: el del PRO (3 pasos) sale después del de Tu plata
   revista          6az.5  decisión «No» (4 nov 21:09Z): con la marca vieja de la v7.99 ni el de Progreso ni el del PRO salen solos; el botón
                           «¿Cómo funciona esta pantalla?» de Progreso abre el nuevo de 4 pasos
+  v7.111 · spec 6cb.3 (7 nov): el paso 1 dice «Tus horas» / «Your hours» y el 4 es siempre «Tu álbum» (#stkCard, ct_prog2b), sin el paso de
+                          Deshacer; los textos esperados (TX de v7100/_v7100.py) son los del spec. Falla con b672fa5b, pasa con d3a7d3a0.
   pegar-oculto     P102   decisión del 4 nov 21:19Z: sin HC_PEGAR no hay «Pegar lo del banco» en Tu plata (sin PRO, PRO sin grupos, PRO con
                           grupos); con HC_PEGAR=true está y abre su hoja
   distancia        6az.3  todos los pasos de Hoy, Deudas, Tu plata, Progreso (con y sin pagos) y el PRO (sin HC_PEGAR: 3 pasos): tarjeta a
