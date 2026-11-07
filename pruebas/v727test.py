@@ -8,7 +8,9 @@ from playwright.async_api import async_playwright
 HOY='2026-09-28T10:00:00-06:00'
 ST="(()=>({tab,sheet:sheetOpen(),ask:askOpen(),wiz:wiz?wiz.step:null,onb:onb()?onbStep:null,tour:tourI,h:NAV.h,state:history.state&&history.state.h}))()"
 
-JARM="""(async(f)=>{const h=document.getElementById('jarHero');h.querySelector('.jar-r').outerHTML=jarArt(f);const b=h.querySelector('.jar-r .jar-body');await b.decode();const c=document.createElement('canvas');c.width=b.naturalWidth;c.height=b.naturalHeight;const x=c.getContext('2d');x.drawImage(b,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bb=d[i+2];if(r+g+bb<200)dark++;else if(r>235&&g>228&&bb>215)cream++;else if(r>225&&g>150&&g<200&&bb<150)apr++;}return {p:b.complete&&b.naturalWidth>0,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid'),lv:+h.querySelector('.jar-r').dataset.lv}})"""  # v7.41: cuenta píxeles del nivel del tarrito
+# v7.111 · spec 6cb, 2: #jarHero ya no tiene el dibujo del tarrito; el mismo jarArt sale en el aviso de logro (6cb.1). Si #jarHero no lo tiene, se dibuja
+# en una caja aparte dentro de #view (mismos estilos y tema) y se mide igual (como en v725test)
+JARM="""(async(f)=>{let h=document.getElementById('jarHero');if(!h||!h.querySelector('.jar-r')){h=document.createElement('div');h.innerHTML='<div class="jar-r"></div>';(document.getElementById('view')||document.body).appendChild(h);}h.querySelector('.jar-r').outerHTML=jarArt(f);const b=h.querySelector('.jar-r .jar-body');await b.decode();const c=document.createElement('canvas');c.width=b.naturalWidth;c.height=b.naturalHeight;const x=c.getContext('2d');x.drawImage(b,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bb=d[i+2];if(r+g+bb<200)dark++;else if(r>235&&g>228&&bb>215)cream++;else if(r>225&&g>150&&g<200&&bb<150)apr++;}return {p:b.complete&&b.naturalWidth>0,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid'),lv:+h.querySelector('.jar-r').dataset.lv}})"""  # v7.41: cuenta píxeles del nivel del tarrito
 async def main():
   R={}
   async with async_playwright() as p:
@@ -33,9 +35,16 @@ async def main():
     s=await atras(pg); R['back_tab_to_today']=s['tab']=='today' and s['h']==0
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(300)   # spec 6l T4d: Ajustes es una pantalla; su «‹ Atrás» es el cierre visible (antes la X de la hoja)
     R['x_lowers_history']=(await pg.evaluate(ST))['state']==0
-    await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(300); await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300)
+    # v7.111 · spec 6cb: «Deshacer el último pago» ya no está en Progreso; va al final de la hoja «Historial de pagos» (la fila
+    # [data-action=pays] de Progreso la abre). Atrás cancela la confirmación y deja la hoja; un atrás más la cierra (una hoja abierta desde otra vuelve a ella, 6e8)
+    await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(300)
+    R['undo_no_en_progreso']=await pg.locator('#view [data-action=undo-pay]').count()==0
+    await pg.click('#view [data-action=pays]'); await pg.wait_for_timeout(400); await pg.click('#sheetBody [data-action=undo-pay]'); await pg.wait_for_timeout(300)
+    R['info_undo_confirma']=await pg.evaluate(ST)
     n=await pg.evaluate("S.payments.length"); s=await atras(pg)
-    R['back_cancels_confirm']=not s['ask'] and s['tab']=='progress' and await pg.evaluate("S.payments.length")==n
+    R['back_cancels_confirm']=R['info_undo_confirma']['ask'] and not s['ask'] and s['tab']=='progress' and await pg.evaluate("S.payments.length")==n
+    R['info_back_cancels_confirm']=s
+    if s['sheet']: await atras(pg)
     await atras(pg)
     await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(250); await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
     for i in range(3): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
@@ -117,9 +126,12 @@ async def main():
     await pg.evaluate("window.__jc=[];window.__jt='';const h=document.getElementById('jarHero'),tt=document.getElementById('toast');window.__ji=setInterval(()=>{const g=h.querySelector('.jar-r');if(g)window.__jc.push(g.getAttribute('class')||'');if(tt.classList.contains('on'))window.__jt=tt.textContent},60);jarDemo('Prueba')")
     await pg.wait_for_timeout(5600)
     seen=await pg.evaluate("clearInterval(window.__ji);window.__jc.join(' ')")
-    fin=await pg.evaluate("document.querySelector('#jarHero .jar-r').getAttribute('class')||''")
-    R['jar_anim_sequence']=all(c in seen for c in ('jar-pop','jar-out','jar-new')) and seen.index('jar-pop')<seen.index('jar-out')<seen.index('jar-new') and fin=='jar-r'
-    R['jar_toast']='Prueba' in await pg.evaluate("window.__jt")  # v7.51 · R10-03: el aviso ya se fue a los 5,6 s y sale del árbol; se mira mientras está puesto
+    # v7.111 · spec 6cb («La animación del tarrito que se llena por niveles ya no se ve en Progreso»; #jarHero sin el dibujo): antes se pedía la
+    # secuencia jar-pop → jar-out → jar-new en #jarHero y el aviso con el nombre. Ahora: #jarHero está, sin tarrito, y nada se anima ahí
+    fin=await pg.evaluate("(()=>{const h=document.getElementById('jarHero');return h?{hero:true,tarrito:!!h.querySelector('.jar-r,svg')}:{hero:false}})()")
+    R['jar_sin_animacion_en_progreso']=fin=={'hero':True,'tarrito':False} and not seen.strip()
+    R['info_jar_anim']={'clases_vistas':seen[:200],'jarHero':fin}
+    R['info_jar_toast']=await pg.evaluate("window.__jt")  # el aviso «¡Se llenó!» de jarDemo: 6cb no lo nombra; se anota, no se exige
     R['errors_jar']=errs; await ctx.close()
 
     # 5) escenarios de ejemplo, Tu plan tocable y elegir camino
