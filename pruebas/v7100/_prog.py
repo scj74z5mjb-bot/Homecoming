@@ -6,7 +6,7 @@ Qué ilumina: 'jar' (#jarHero), 'int' (#intCard, spec 6cb.4), 'tl' (#tuLista), '
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v7100 import (abrir, ejemplo, ir, sale, recorrer, ilumina, region, dist_ok, resumen, pares, cuenta, norm, ok, combos)  # noqa: E402
+from _v7100 import (abrir, ejemplo, ir, sale, recorrer, ilumina, region, dist_ok, resumen, pares, cuenta, norm, ok, combos, con_ahorro)  # noqa: E402
 
 
 def objeto(p, que):
@@ -16,8 +16,10 @@ def objeto(p, que):
     return o[que], None
 
 
-async def variante(b, R, k, W, H, tema, lang, est_, ajuste, esperado, control_js, control_ok, demo=True):
-    """est_: el estado de arranque; con demo=True encima se cargan los datos de ejemplo y luego `ajuste` (JS sobre S)."""
+async def variante(b, R, k, W, H, tema, lang, est_, ajuste, esperado, control_js, control_ok, demo=True, int_ahorro=None):
+    """est_: el estado de arranque; con demo=True encima se cargan los datos de ejemplo y luego `ajuste` (JS sobre S).
+    int_ahorro (6cb.4, corrección): True/False = la tarjeta #intCard tiene que mostrar / no mostrar «Con tu plan te ahorrás» (control del caso:
+    de eso depende si el paso 2 dice ct_prog_int_b o ct_prog_int_b0)."""
     ctx, pg, errs = await abrir(b, W, H, est_, tema, lang)
     try:
         if demo:
@@ -25,6 +27,9 @@ async def variante(b, R, k, W, H, tema, lang, est_, ajuste, esperado, control_js
         await ir(pg, 'progress')
         c = await pg.evaluate(control_js)
         ok(R, f'control_{k}', control_ok(c), c)
+        if int_ahorro is not None:
+            a = await con_ahorro(pg, lang)
+            ok(R, f'control_{k}_tarjeta_ahorro', a is int_ahorro, {'muestra_con_tu_plan_te_ahorras': a, 'el_caso_pide': int_ahorro})
         p0 = await sale(pg)
         ok(R, f'{k}_sale', p0 is not None)
         pasos = await recorrer(pg, p0) if p0 else []
