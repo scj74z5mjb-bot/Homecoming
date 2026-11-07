@@ -8,10 +8,12 @@ código nuevo de app/index.html. De la app se usa solo lo que ya existía en la 
     (#view [data-action=bg-split]), los montos de «Cuánto va a cada grupo» (#bgA_<grupo>) y su «Guardar» ([data-action=bg-save]);
   · leer: la tarjeta del recorrido (#tour, #tourN, #tourT, #tourB, #tourNext) y su marco (#tourHole, la caja que dibujan las esquinas y
     rayas: lo iluminado + 9 px), I18N (solo en el caso «textos»), y lo que 6az nombra: #jarHero, #tuLista, #stkCard, #bgCard,
-    #bgCard [data-g=…] (contrato de 6u.6), «Deshacer el último pago» (#view [data-action=undo-pay]), la tarjeta del ahorro (la sección que
+    #bgCard [data-g=…] (contrato de 6u.6), «Deshacer el último pago» (#view [data-action=undo-pay]; desde 6cb ya no está en Progreso y
+    6cb.3 saca su paso: se lee solo para comprobar que no está), la tarjeta del ahorro (la sección que
     tiene «Agregué», [data-action=fund][data-k=add]), «Pegar lo del banco» (#view [data-action=pf-paste]).
   · No se lee ninguna marca guardada nueva (6az.5 no dice su nombre): se prueba lo que se ve (sale / no sale).
 Los textos esperados se copian aquí del spec (6az.3, 6az.4) y, los que «se quedan», de la v7.99 (origin/proto/v799). Nunca de la app nueva.
+v7.111 · spec 6cb.3 (7 nov): ct_prog1_* con el texto nuevo («Tus horas»), del spec.
 
 Decisiones de Wilmer del 4 nov que cambian 6az: 21:09Z «No» a volver a mostrar los recorridos nuevos a quien vio los viejos (revista.py
 prueba que NO salen solos); 21:19Z «Pegar lo del banco» escondido en la beta: solo existe con window.HC_PEGAR===true (abrir(pegar=True)).
@@ -48,13 +50,15 @@ EXTRA_INIT = [open(x, encoding='utf-8').read() for x in os.environ.get('V7100_IN
 # ---------------------------------------------------------------- los textos (6az.3, 6az.4; los que se quedan, de la v7.99)
 TX = {
     'es': {
-        'ct_prog1_t': 'Tu tarrito',
-        'ct_prog1_b': 'Se llena con las horas que traés de vuelta, hacia tu siguiente logro. Cada logro trae un sticker.',
+        # v7.111 · spec 6cb.3 (Wilmer, 7 nov 01:04:27Z, «Tus horas»): el paso 1 cambia de texto; antes «Tu tarrito» / «Se llena con…»
+        'ct_prog1_t': 'Tus horas',
+        'ct_prog1_b': 'Las horas que traés de vuelta a casa. Cada logro trae un sticker.',
         'ct_prog_tl_t': 'Tu lista',
         'ct_prog_tl_b': 'Tus deudas en el orden de tu plan, y cuándo terminás cada una.',
         'ct_prog_fd_t': 'Tu ahorro de emergencia',
         'ct_prog_fd_b': 'Cuando metás o saqués plata del ahorro, anotalo aquí. Las marcas son 1, 2 y 3 meses de lo básico.',
         'ct_prog_fdn_b': 'Cuando metás o saqués plata del ahorro, anotalo aquí.',
+        # 6cb.3: ct_prog2_* quedan en el diccionario sin uso (ningún paso los muestra); el paso 4 es siempre ct_prog2b_*
         'ct_prog2_t': 'Si te equivocaste',
         'ct_prog2_b': 'Tocá «Deshacer el último pago». El saldo vuelve a como estaba.',
         'ct_prog2b_t': 'Tu álbum',
@@ -70,8 +74,8 @@ TX = {
         'cuenta': '{n} de {total}',
     },
     'en': {
-        'ct_prog1_t': 'Your jar',
-        'ct_prog1_b': 'It fills with the hours you bring back, toward your next milestone. Each milestone brings a sticker.',
+        'ct_prog1_t': 'Your hours',   # 6cb.3
+        'ct_prog1_b': 'The hours you bring back home. Each milestone earns a sticker.',
         'ct_prog_tl_t': 'Your list',
         'ct_prog_tl_b': "Your debts in your plan's order, and when you finish each one.",
         'ct_prog_fd_t': 'Your emergency savings',
