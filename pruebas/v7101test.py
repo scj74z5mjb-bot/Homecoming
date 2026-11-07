@@ -861,7 +861,10 @@ CLAVES_DESPUES = {'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_
                   'int_end', 'int_h', 'int_lab', 'int_min', 'int_never', 'int_never_n', 'int_none', 'int_note', 'int_plan', 'int_row',
                   'int_same', 'int_sec', 'int_slab', 'int_guess', 'int_guess_n',
                   # 6bz.7 (v7.110, spec 6bi; Wilmer 6 nov 13:28:59Z, Q): la sugerencia del ahorro; el texto lo mide v6bz/sugerir.py
-                  'cah_sug0', 'cah_sug1', 'cah_llw', 'cah_ll1', 'cah_ll2', 'cah_ll3'}
+                  'cah_sug0', 'cah_sug1', 'cah_llw', 'cah_ll1', 'cah_ll2', 'cah_ll3',
+                  # v7.111 · spec 6bf.6: int_save, int_from e int_def son «(nueva)» en su tabla; 6cb, 3: los textos de la tarjeta «Tus intereses»
+                  # («pagaste este año», «Con tu plan te ahorrás», «Ver tus intereses»; el spec no nombra sus claves). Los textos los mide v7106test
+                  'int_save', 'int_from', 'int_def', 'int_paid_y', 'int_saves', 'int_see'}
 
 
 def cambio_aceptado(k, a, b):
