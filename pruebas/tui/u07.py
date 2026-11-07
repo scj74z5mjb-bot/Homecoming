@@ -46,11 +46,13 @@ async def caso(nueva, motor):
     R['ok_al_cerrar_la_hoja_suelta_en_Y'] = suelto_en(c_0, Y) and (fijo_en(c_h2, Y))
     # confirmación sola
     await ir(pg, 'progress')
-    Y2 = await bajar_hasta(pg, '#view [data-action=undo-pay]', 360)
+    # v7.111 (spec 6cb.2 y 6bj.2): «Deshacer el último pago» pasó a la hoja «Historial de pagos»; ya no hay en la pantalla una confirmación sin hoja.
+    # Se baja la página hasta la fila del historial y se abre la misma confirmación (ask) a mano, sin hoja: se mide el mismo candado.
+    Y2 = await bajar_hasta(pg, '#view [data-action=pays]', 360)
     R['Y_progreso'] = Y2
-    hay2 = Y2 >= 0 and await pg.locator('#view [data-action=undo-pay]').count()
+    hay2 = Y2 >= 0 and await pg.locator('#view [data-action=pays]').count()
     if hay2:
-        await tocar(pg, '#view [data-action=undo-pay]', 500)
+        await pg.evaluate("()=>{ask(t('undo_confirm',{amount:money(30000)}),t('undo'));}"); await esperar(pg, 500)
     c_c = await candado(pg); conf2 = await confirm_abierta(pg) and not await hoja_abierta(pg)
     if conf2:
         await tocar(pg, '#confirmNo', 500)
