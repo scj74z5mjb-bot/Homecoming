@@ -5511,6 +5511,24 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6bk, v7.112 (7 nov) · El PRO viaja con el respaldo entre teléfonos (6be.4; P116)
+
+### 6bk.1 · Lo que cambia
+6be.4 dice «PRO que llega con un respaldo o de otro teléfono: el PRO ya queda prendido solo». Con un archivo ya pasaba (v7.109). Entre teléfonos no: `pro` no estaba en `SH_KEYS`, así que el PRO no viajaba (lo halló la revisión de P116, `revision/p116-revisor-2026-11-07.md`, hallazgo 1). El respaldo sigue apagado en la beta (`window.HC_RESPALDO`); esto deja listo lo que dice 6be.4 para cuando se prenda.
+1. `pro` entra a `SH_KEYS`: lo que se comparte lleva `S.pro` entero (prendido, grupos, gastos anotados, quincena). Se junta con la misma fusión de tres vías (`merge3`; los gastos por `id`).
+2. Lo que llega de otro teléfono pasa por `cleanPro`, igual que un archivo (6q.2 R14), antes de `okShared`: en `syncNow`, al rotar la clave y en «Conectar» (`syncJoin`).
+3. Lo que llega **sin** `pro` (un teléfono con una versión vieja, o uno que nunca tuvo PRO) no borra el PRO de este teléfono: se toma como si no hubiera cambiado. Vale en `syncNow`, al rotar y en «Conectar» (ahí el plan del otro reemplaza el tuyo, pero tu PRO se queda). Así el PRO nunca se apaga ni se pierden gastos por conectar otro teléfono; apagar el PRO en un teléfono (`on:false`) sí viaja.
+4. Si el PRO llega prendido a un teléfono donde estaba apagado, su recorrido queda pendiente (`S.proTour=1`) y sale en Tu plata, igual que con un archivo (6be.4).
+5. Sin texto nuevo. Sin cambio en ninguna cuenta.
+
+### 6bk.2 · Cómo se prueba (otro agente, desde este texto; con `servidor/local.mjs` y `window.HC_RESPALDO=true`)
+- A con el PRO prendido, grupos y 2 gastos activa el respaldo; B (PRO apagado) conecta con el código: en B el PRO queda prendido, con los mismos grupos y gastos, y el recorrido del PRO sale en Tu plata.
+- Un gasto nuevo en A llega a B; dos gastos anotados a la vez en A y en B quedan los dos en los dos teléfonos; apagar el PRO en A lo apaga en B.
+- Un teléfono que sube lo compartido sin `pro` (como la v7.111) no le borra el PRO ni los gastos al otro.
+- B con su propio PRO y gastos conecta a A sin PRO: B conserva su PRO.
+- `pro` roto o con `__proto__` en lo que llega se limpia o no se aplica (como `seguridadtest`).
+- Falla con la v7.111.
+
 ## 6bj, v7.111 (6 nov) · La hoja de intereses con menos texto (6bf.6), la fila de intereses visible (P111 y P113, Wilmer 16:43:26Z) y Progreso Y2 (6cb)
 - Se quita la llave `HC_INTERESES`: la fila y la hoja se ven para todos. Antes de subir: prueba de otro agente, Revisión xhigh y Fable (Wilmer 16:43:26Z).
 - Caché `homecoming-v7.111`.
