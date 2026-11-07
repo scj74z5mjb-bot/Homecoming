@@ -1,6 +1,6 @@
-# Lo que falta para la beta (7 nov, 07:30Z)
+# Lo que falta para la beta (7 nov, 07:50Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero) y de las ramas a las 07:30Z. **Faltan 27 filas.** En beta-prueba está la v7.111 (06:49Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero) y de las ramas a las 07:50Z. **Faltan 24 filas.** En beta-prueba está la v7.111 (06:49Z).
 
 ## Te toca a vos (domingo 8 nov, 01:00Z)
 Las preguntas están en `/mnt/project-files/app/preguntas-domingo/LEEME.md`:
@@ -11,19 +11,18 @@ Las preguntas están en `/mnt/project-files/app/preguntas-domingo/LEEME.md`:
 
 ## Subió desde ayer
 - **v7.109:** K038, K064, K065, K005, P114 y P115.
+- **Ya estaban en beta-prueba (comprobado hoy):** K007 (colores ya usados y rojo de noche) y P068 y P084 (la pila de tarjetas).
 - **v7.110:** P110, la sugerencia del ahorro (la probaste: ₡51,000).
 - **v7.111:** P111 y P113 (intereses), P117 (Progreso Y2) y P120 a P122 (la hoja de ahorro Q). Trae otro arreglo de P107.
 
 ## App, sin esperarte (en orden)
 1. K063: la Revisión del inventario completo (el hueco 10 ya tiene prueba).
-2. K066: el PRO no viaja en el respaldo. Antes de prender el respaldo.
-3. K007: marcar los colores ya usados y el rojo de noche (ya elegiste).
-4. P068 y P084: los 4 detalles de la pila de tarjetas (ya aceptaste).
-5. P007: el color de cada deuda en sus barritas (ya decidido).
-6. P006: «¿Ya pagaste?» con recordatorio a 3 días (decidido; queda una duda chica).
-7. P010: la v7.74 «Lista».
-8. K060: 17 pruebas viejas al día con el spec.
-9. P105: revisar la ayuda de «Compra a cuotas» (si cambia un texto, te llega).
+2. K066: el PRO no viaja en el respaldo. Arreglado en la v7.112; falta su prueba.
+3. P007: el color de cada deuda en sus barritas (ya decidido).
+4. P006: «¿Ya pagaste?» con recordatorio a 3 días (decidido; queda una duda chica).
+5. P010: la v7.74 «Lista».
+6. K060: 17 pruebas viejas al día con el spec.
+7. P105: revisar la ayuda de «Compra a cuotas» (si cambia un texto, te llega).
 
 ## App, con pregunta para vos más adelante
 K001, K004, K017, K023, K025, K040, P005, P038, K062 y P118. Te llegan con la pregunta lista.
