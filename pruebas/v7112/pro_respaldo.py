@@ -36,8 +36,9 @@ del otro entra, B con PRO propio lo conserva: en la v7.111 el PRO nunca viaja) o
 Todo el caso «propio» es control con la v7.111 (ahí nada borra el PRO de B); se prueba porque el arreglo, al meter `pro` en lo compartido,
 lo podría borrar.
 
-Supuestos donde el spec no decide: (1) no se exige que A vuelva a subir su PRO a la bóveda cuando lo que llegó sin `pro` no trae otro
-cambio suyo (info_servidor_trae_pro_despues_de_A); sí que la bóveda nueva al rotar lo traiga (6bk.1 1). (2) Un `pro` que llega roto entero
+Supuesto 1, decidido después en el spec (022d7427, 6bk.1 3): si lo que estaba en el respaldo no traía `pro`, A lo vuelve a subir en esa
+misma vuelta sin cambiar nada suyo (ok_servidor_vuelve_a_traer_pro) y un teléfono C que conecta entonces recibe el PRO (ok_c_recibe_pro,
+ok_c_tu_plata); la bóveda nueva al rotar también lo trae (6bk.1 1). Supuestos donde el spec no decide: (2) Un `pro` que llega roto entero
 (texto, lista, null, `__proto__` propio) cuenta como «sin `pro`»: este teléfono conserva el suyo (6bk.1 3 con R14). (3) Un grupo con HTML en
 el nombre queda con el nombre de fábrica (bgGrpClean, como un archivo). (4) Lo «a la vez» es: los dos anotan antes de que ninguno suba.
 Prueba de la prueba (7 nov): pasa entera con una maqueta del arreglo hecha aparte (no se sube) y cada mutante de esa maqueta (sin cleanPro en
@@ -468,6 +469,20 @@ async def c_viejo(b):
         await V.evaluate("()=>{S.salary=1200000;save(true)}")
         R['info_sync_vieja'] = await sync(V)
         ok(R, 'control_servidor_sin_pro', await servidor_trae_pro(A) is False, 'la v7.111 tenía que subir sin pro')
+        # 6bk.1 3 (spec 022d7427): si lo del respaldo no traía `pro`, A lo vuelve a subir en esa misma vuelta, sin cambiar nada suyo,
+        # y un teléfono C que conecta en ese momento recibe el PRO
+        R['info_sync_a_tras_vieja'] = await sync(A)
+        ok(R, 'servidor_vuelve_a_traer_pro', await servidor_trae_pro(A) is True, 'una vuelta de A sin cambios suyos')
+        code = await codigo(A)
+        cc, C, ec = await tel(b); ctxs.append((cc, ec))
+        err = await conectar(C, code, desde_bienvenida=True)
+        sc = await S_(C)
+        ok(R, 'control_c_conectado', not err and sc['sy'] and 'Tarjeta Ana' in sc['debts'], {'err': err, 'S': sc})
+        ok(R, 'c_recibe_pro', sc['on'] and sc['g'] == ['x1', 'x2'] and sc['grp'] == ','.join(f'{g}:{a}:' for g, a in MAQUETA_A.items()), sc)
+        # C acaba de conectar desde la bienvenida: su recorrido de Hoy está pendiente y taparía las pestañas; se dibuja Tu plata sin tocarlas
+        await C.evaluate("()=>{tab='savings';render(true)}"); await esperar(C, 500)
+        PC = await C.evaluate(PANT)
+        ok(R, 'c_tu_plata', grupos_ok(PC, {'comida': 12500, 'gustos': 8000}), PC)
         for pg in (A, B, A, B):
             await sync(pg)
         sa, sb = await S_(A), await S_(B)
@@ -477,8 +492,7 @@ async def c_viejo(b):
         PA, PB = await tu_plata(A), await tu_plata(B)
         ok(R, 'control_a_tu_plata', grupos_ok(PA, {'comida': 12500, 'gustos': 8000}), PA)
         ok(R, 'b_tu_plata', grupos_ok(PB, {'comida': 12500, 'gustos': 8000}), PB)
-        # el spec no dice si A vuelve a subir su PRO cuando lo que llegó sin `pro` no cambió nada más: solo se anota
-        R['info_servidor_trae_pro_despues_de_A'] = await servidor_trae_pro(A)
+        ok(R, 'servidor_sigue_con_pro', await servidor_trae_pro(A) is True)
         # después de la vieja, un gasto nuevo de A sigue llegando a B
         ok(R, 'control_a_pudo_anotar', await anotar(A, 'comida', 5000))
         await sync(A); await sync(B)
