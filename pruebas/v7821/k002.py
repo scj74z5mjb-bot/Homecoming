@@ -13,14 +13,19 @@ de «Me cayó plata extra», extraConfirm). «Deshacer» es Progreso › «Desha
 El gemelo es el control: tiene que dar los stickers, no ir al calendario, etc. (claves control_*); si no, la prueba está mal, no la app.
 
 Casos (SOLO=k2_040 corre uno; varios con comas):
-  k2_040           Tarjeta A ₡10,000.40 (36 %, vence el 5), sola; «Ya pagué» con lo que propone (₡10,300, interés ₡300): saldo 0, el pago guarda
-                   `cero` = 0.40 (0 < cero < 1) y su capital y su interés son los que se escribieron (sus horas, las de la v7.82: mismo aviso); salen
+  k2_040           Tarjeta A ₡10,000.40 (36 %, vence el 5), sola; «Ya pagué» con ₡10,300 escrito (6y.2: «₡10,000.40 pagando ₡10,300 con ₡300 de
+                   interés»; el interés, el que propone, ₡300): saldo 0, el pago guarda `cero` = 0.40 (0 < cero < 1) y su capital y su interés son los que se escribieron (sus horas, las de la v7.82: mismo aviso); salen
                    los stickers debt1 y debtall; «Terminás» (Deudas y planEndQ), el calendario (.ics), «Tu mes» (±₡1) igual que el gemelo; Hoy sin «₡1»;
                    el 2 nov: «Pagos de este mes», «Tu mes», Hoy, «Terminás» y el calendario iguales al gemelo y sin fila ni pago de «₡1»;
                    «Deshacer» devuelve ₡10,000.40 exacto y quita los dos stickers.
+                   v7.109 · spec 6bh.3 (K064, «Una deuda que termina este mes: su parte nunca baja de lo que falta para terminarla, redondeado
+                   hacia arriba al colón»): la hoja ya no trae ₡10,300 sino ⌈10,000.40 + 300.01⌉ = ₡10,301 (se comprueba: propone_10301_6bh3), y
+                   pagar eso deja ₡0.60 de más, que 6bh.3 b guarda como `red`, no como `cero`. Por eso el monto se escribe, como dice 6y.2.
   k2_060           ₡10,000.60 pagando ₡10,300 escrito (quedarían ₡0.60): lo mismo.
   k2_060_con_b     lo mismo con Préstamo B ₡50,000 (20 %, el 15) vivo: B sigue en el calendario; el 2 nov Hoy no pone «₡1 · Tarjeta A» y «Tu mes» dice
-                   «Por pagar −₡50,833» (Revisión); el sticker debtall NO sale (queda B) y debt1 sí.
+                   «Por pagar −₡50,834» (la Revisión decía ₡50,833; v7.109 · spec 6bh.3: B termina en noviembre con 50,000 + 833.33 = ₡50,833.33
+                   y su parte «nunca baja de lo que falta para terminarla, redondeado hacia arriba al colón»; no hay otra que dé el colón, «el total
+                   sube»); el sticker debtall NO sale (queda B) y debt1 sí.
   k2_dolares       Card A $1,000.60 pagando $1,030 escrito (quedarían $0.62): lo mismo, en dólares (menos de $1).
   k2_extra         «Anotar un pago extra» de ₡10,000 a Tarjeta A ₡10,000.40 (sola): saldo 0, `cero` 0.40, stickers; «Deshacer» exacto y los quita.
   k2_respaldo_malo un respaldo (el archivo de «Respaldo» de la app, con un pago) al que se le pone `cero` 0, −0.4, 1, 1.5, 2 o "0.4" no se restaura
@@ -72,7 +77,7 @@ def DOL(bal):
 
 # (estado con céntimos, saldo con céntimos, gemelo, nombre, monto escrito o None, otra deuda viva)
 CASOS = {
-    'k2_040': (SOLA(10000.40), 10000.40, SOLA(10000), 'Tarjeta A', None, None),
+    'k2_040': (SOLA(10000.40), 10000.40, SOLA(10000), 'Tarjeta A', 10300, None),   # v7.109 · 6bh.3: lo que propone es ₡10,301 (antes None)
     'k2_060': (SOLA(10000.60), 10000.60, SOLA(10000), 'Tarjeta A', 10300, None),
     'k2_060_con_b': (CON_B(10000.60), 10000.60, CON_B(10000), 'Tarjeta A', 10300, 'Préstamo B'),
     'k2_dolares': (DOL(1000.60), 1000.60, DOL(1000), 'Card A', 1030, None),
@@ -166,7 +171,9 @@ def caso_pago(k):
         if otra:
             oks['otra_sigue_en_el_calendario'] = bool(A['oct']['calendario']) and any(otra in s for s in A['oct']['calendario'])
         if k == 'k2_060_con_b':
-            oks['nov_tu_mes_50833'] = A['nov']['tu_mes'] == ['Por pagar −₡50,833']
+            oks['nov_tu_mes_50834'] = A['nov']['tu_mes'] == ['Por pagar −₡50,834']   # v7.109 · 6bh.3 (antes 50,833, de la Revisión del 30 oct)
+        if k == 'k2_040':   # v7.109 · 6bh.3: la que termina pide lo que falta hacia arriba: ⌈10,000.40 + 10,000.40 × 36 ÷ 1200 (300.01)⌉ = ₡10,301
+            oks['propone_10301_6bh3'] = A['pago_ui'].get('propone') == '10,301'
         # controles: el gemelo hace lo que 6y.2 pide de «la deuda en ₡0»
         oks['control_gemelo_stickers'] = {s: G['oct']['stickers'][s]['hecho'] for s in st_esp} == st_esp
         oks['control_gemelo_calendario'] = sin_nombre(G['oct']['calendario'], nombre) and sin_nombre(G['nov']['calendario'], nombre)
