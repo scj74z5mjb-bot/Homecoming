@@ -5556,6 +5556,11 @@ Wilmer (08:38Z): «por que no hay monto para poder ahorrar?… se volvió una ta
 - Textos nuevos (ES / EN), sin punto final como `cah_sug0/1`: `cah_ok` «Vas bien: ya apartás {amt} al mes» / «You're on track: you set aside {amt} a month»; `cah_no` «Este mes no alcanza para apartar» / «Nothing left to set aside this month»; `cah_no_go` «Mirá Tu plata» / «See Money»; `cah_done` «Ya tenés tres meses de lo básico» / «You already have three months of your essentials».
 - Prueba (otro agente): «Tarjeta, préstamo y carro» → `cah_ok` con ₡60,000; «Pago apretado» → `cah_no`, y el botón lleva a Tu plata; un ahorro de 3 × lo básico → `cah_done`; los 5 ejemplos que sí sugieren siguen igual; a 320/390/440, día y noche, ES y EN. Falla con la v7.111.
 
+### 6bk.4 · CSV: el capital al céntimo (K063, hallazgo del agente de pruebas, 7 nov)
+- **El problema:** la columna «Capital» del CSV de pagos sale de una resta con decimales y puede quedar con ruido de la computadora: «36339.130000000005» en vez de «36339.13» (₡67,089.25 − ₡26,250.12 − ₡4,500).
+- **La regla:** «Capital» se escribe redondeado al céntimo. El valor no cambia (los montos ya son al céntimo); solo se quita el ruido. Las otras columnas no cambian. Sin texto nuevo.
+- **Prueba (otro agente):** `pruebas/v7112/csv_pagos.py` exige como mucho dos decimales en «Capital» y que la suma de Capital + Intereses + Póliza dé el Total al céntimo; falla con la v7.111.
+
 ## 6bj, v7.111 (6 nov) · La hoja de intereses con menos texto (6bf.6), la fila de intereses visible (P111 y P113, Wilmer 16:43:26Z) y Progreso Y2 (6cb)
 - Se quita la llave `HC_INTERESES`: la fila y la hoja se ven para todos. Antes de subir: prueba de otro agente, Revisión xhigh y Fable (Wilmer 16:43:26Z).
 - Caché `homecoming-v7.111`.
