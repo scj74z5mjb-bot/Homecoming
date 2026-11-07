@@ -34,47 +34,75 @@ textarea{min-height:76px;resize:vertical}
 <body>
 <main>
   <h1>Cinco minutos para mejorar Homecoming</h1>
-  <p class="lede">Contestá lo que querás. Al final, tocá <b>Enviar por WhatsApp</b> y las respuestas se mandan solas. No se guarda nada en ningún servidor.</p>
+  <p class="lede">Contestá lo que querás. Al final, tocá <b>Enviar por WhatsApp</b>. Las respuestas me llegan por WhatsApp, con tu nombre. Si preferís que no, tocá <b>Copiar las respuestas</b> y mandalas desde otro lado, o no contestés las que no querés. No se guarda nada en ningún servidor.</p>
 
   <form id="f">
     <fieldset><legend>Sobre vos</legend>
       <div class="q"><span>¿En qué celular la usaste?</span>
         <div class="opts"><label><input type="radio" name="tel" value="iPhone"> iPhone</label><label><input type="radio" name="tel" value="Android"> Android</label><label><input type="radio" name="tel" value="Computadora"> Computadora</label></div></div>
-      <div class="q"><span>¿Cómo te pagan?</span>
-        <div class="opts"><label><input type="radio" name="pago" value="mensual"> Mensual</label><label><input type="radio" name="pago" value="quincenal"> Quincenal</label><label><input type="radio" name="pago" value="semanal"> Semanal</label><label><input type="radio" name="pago" value="variable"> Variable</label></div></div>
+      <div class="q"><span>¿Cada cuánto te pagan?</span>
+        <div class="opts"><label><input type="radio" name="pago" value="una vez al mes"> Una vez al mes</label><label><input type="radio" name="pago" value="por mes, con adelanto a la quincena"> Por mes, con adelanto a la quincena</label><label><input type="radio" name="pago" value="cada quincena"> Cada quincena</label><label><input type="radio" name="pago" value="cada semana"> Cada semana</label><label><input type="radio" name="pago" value="cambia: no tengo un día fijo"> Cambia: no tengo un día fijo</label><label><input type="radio" name="pago" value="no tengo salario"> No tengo salario</label></div></div>
       <div class="q"><span>¿Cuántos días la usaste, más o menos?</span><input type="number" name="dias" min="0" max="90" inputmode="numeric" placeholder="por ejemplo 12"></div>
+      <div class="q"><span>¿Te rebajan algún préstamo del salario antes de que te llegue? (asociación, cooperativa, Banco Popular u otro)</span>
+        <div class="opts"><label><input type="radio" name="rebajo" value="sí"> Sí</label><label><input type="radio" name="rebajo" value="no"> No</label><label><input type="radio" name="rebajo" value="no sé"> No sé</label></div></div>
+      <div class="q"><span>¿Con qué banco te llegan los avisos de SINPE Móvil o de compras? (marcá todos)</span>
+        <div class="opts"><label><input type="checkbox" name="bancos" value="BAC"> BAC</label><label><input type="checkbox" name="bancos" value="BN"> BN</label><label><input type="checkbox" name="bancos" value="BCR"> BCR</label><label><input type="checkbox" name="bancos" value="Banco Popular"> Banco Popular</label><label><input type="checkbox" name="bancos" value="Una cooperativa"> Una cooperativa</label><label><input type="checkbox" name="bancos" value="Otro"> Otro</label><label><input type="checkbox" name="bancos" value="No me llegan"> No me llegan</label></div></div>
+      <div class="q"><span>Los números que pusiste en la app, ¿son los tuyos?</span>
+        <div class="opts"><label><input type="radio" name="reales" value="sí, más o menos"> Sí, más o menos</label><label><input type="radio" name="reales" value="no, son inventados"> No, son inventados</label></div></div>
     </fieldset>
 
     <fieldset><legend>Al empezar</legend>
       <div class="q"><span>¿Lograste terminar de configurarla con tus números reales?</span>
         <div class="opts"><label><input type="radio" name="config" value="sí"> Sí</label><label><input type="radio" name="config" value="a medias"> A medias</label><label><input type="radio" name="config" value="no"> No</label></div></div>
-      <div class="q"><span>Cuando viste tu deuda en horas, ¿qué sentiste?</span>
+      <div class="q"><span>Cuando viste tu deuda en horas de trabajo, ¿qué sentiste?</span>
         <div class="opts"><label><input type="radio" name="horas" value="me abrió los ojos"> Me abrió los ojos</label><label><input type="radio" name="horas" value="me desanimó"> Me desanimó</label><label><input type="radio" name="horas" value="me dio igual"> Me dio igual</label><label><input type="radio" name="horas" value="no lo entendí"> No lo entendí</label></div></div>
       <div class="q"><span>¿Hubo algo que no entendiste o una palabra que te sonó rara?</span><textarea name="confuso"></textarea></div>
+    </fieldset>
+
+    <fieldset><legend>Armá tu plan</legend>
+      <div class="q"><span>En el paso 2 («¿Cuánto más podés pagar cada mes…?»), ¿qué escribiste?</span>
+        <div class="opts"><label><input type="radio" name="paso2" value="lo que puedo pagar además de lo que ya pago"> Lo que puedo pagar además de lo que ya pago</label><label><input type="radio" name="paso2" value="todo lo que pago al mes, junto"> Todo lo que pago al mes, junto</label><label><input type="radio" name="paso2" value="lo de una quincena"> Lo de una quincena</label><label><input type="radio" name="paso2" value="nada (0)"> Nada (0)</label><label><input type="radio" name="paso2" value="no me acuerdo"> No me acuerdo</label></div></div>
+      <div class="q"><span>Con tus palabras, ¿qué quiere decir «Tus pagos»?</span><textarea name="tuspagos"></textarea></div>
+      <div class="q"><span>Cuando la app dice «la más cara», ¿cuál deuda es?</span>
+        <div class="opts"><label><input type="radio" name="cara" value="la que más debo"> La que más debo</label><label><input type="radio" name="cara" value="la que cobra más intereses"> La que cobra más intereses</label><label><input type="radio" name="cara" value="la que tiene el pago del mes más alto"> La que tiene el pago del mes más alto</label><label><input type="radio" name="cara" value="no sé"> No sé</label></div></div>
+    </fieldset>
+
+    <fieldset><legend>Tu plata</legend>
+      <div class="q"><span>¿Qué es «Lo que te queda»?</span>
+        <div class="opts"><label><input type="radio" name="queda" value="lo que tengo en el banco ahora"> Lo que tengo en el banco ahora</label><label><input type="radio" name="queda" value="lo del mes para lo que no es básico"> Lo del mes para lo que no es básico</label><label><input type="radio" name="queda" value="lo que tengo que ahorrar"> Lo que tengo que ahorrar</label><label><input type="radio" name="queda" value="no sé"> No sé</label></div></div>
+      <div class="q"><span>El día que te pagaron, ¿abriste «Tu mes»?</span>
+        <div class="opts"><label><input type="radio" name="tumes" value="sí"> Sí</label><label><input type="radio" name="tumes" value="no"> No</label><label><input type="radio" name="tumes" value="no me han pagado desde que la tengo"> No me han pagado desde que la tengo</label></div></div>
+      <div class="q"><span>¿Sabés copiar un número de una foto o de una captura (mantener el dedo sobre el texto y tocar Copiar)?</span>
+        <div class="opts"><label><input type="radio" name="copiar" value="sí, lo hago"> Sí, lo hago</label><label><input type="radio" name="copiar" value="sé que se puede, pero no lo hago"> Sé que se puede, pero no lo hago</label><label><input type="radio" name="copiar" value="no sabía"> No sabía</label><label><input type="radio" name="copiar" value="no sé"> No sé</label></div></div>
     </fieldset>
 
     <fieldset><legend>Usándola</legend>
       <div class="q"><span>¿Qué usaste? (marcá todo lo que aplique)</span>
         <div class="opts">
           <label><input type="checkbox" name="uso" value="registré pagos"> Registré pagos</label>
-          <label><input type="checkbox" name="uso" value="presupuesto"> Presupuesto</label>
+          <label><input type="checkbox" name="uso" value="tu mes (en Tu plata)"> Tu mes (en Tu plata)</label>
           <label><input type="checkbox" name="uso" value="ahorro de emergencia"> Ahorro de emergencia</label>
           <label><input type="checkbox" name="uso" value="¿te alcanza hasta que te paguen?"> ¿Te alcanza?</label>
           <label><input type="checkbox" name="uso" value="gastos del año"> Gastos del año</label>
           <label><input type="checkbox" name="uso" value="aguinaldo"> Aguinaldo</label>
           <label><input type="checkbox" name="uso" value="deuda por deuda"> Deuda por deuda</label>
-          <label><input type="checkbox" name="uso" value="explorar"> Explorar</label>
+          <label><input type="checkbox" name="uso" value="compra a cuotas"> Compra a cuotas</label>
+          <label><input type="checkbox" name="uso" value="¿Y si…?"> ¿Y si…?</label>
+          <label><input type="checkbox" name="uso" value="álbum de stickers"> Álbum de stickers</label>
+          <label><input type="checkbox" name="uso" value="Contanos"> Contanos</label>
         </div></div>
-      <div class="q"><span>¿Algún número se vio mal o no coincidió con tu realidad?</span><textarea name="numeros" placeholder="Decinos cuál y qué esperabas ver"></textarea></div>
+      <div class="q"><span>¿Algún número se vio mal o no coincidió con tu realidad?</span><textarea name="numeros" placeholder="No hace falta el monto: decinos cuál número y en qué pantalla."></textarea></div>
       <div class="q"><span>¿Algo se vio desordenado, cortado o fuera de la pantalla?</span><textarea name="pantalla"></textarea></div>
       <div class="q"><span>¿Volviste a abrirla después de la primera semana?</span>
         <div class="opts"><label><input type="radio" name="volvio" value="varias veces"> Varias veces</label><label><input type="radio" name="volvio" value="una o dos"> Una o dos</label><label><input type="radio" name="volvio" value="no"> No</label></div></div>
       <div class="q"><span>¿Qué te hizo volver, o qué te dio pereza?</span><textarea name="volver"></textarea></div>
+      <div class="q"><span>¿La pusiste en la pantalla de inicio?</span>
+        <div class="opts"><label><input type="radio" name="inicio" value="sí"> Sí</label><label><input type="radio" name="inicio" value="no"> No</label><label><input type="radio" name="inicio" value="no sabía cómo"> No sabía cómo</label></div></div>
+      <div class="q"><span>¿Descargaste un respaldo?</span>
+        <div class="opts"><label><input type="radio" name="respaldo" value="sí"> Sí</label><label><input type="radio" name="respaldo" value="no"> No</label><label><input type="radio" name="respaldo" value="no sabía que existía"> No sabía que existía</label></div></div>
     </fieldset>
 
     <fieldset><legend>Para el futuro</legend>
-      <div class="q"><span>PRO va a agregar un asistente el día de pago y el registro automático de tus correos del banco. ¿Pagarías US$2.99 al mes por eso?</span>
-        <div class="opts"><label><input type="radio" name="pro" value="sí"> Sí</label><label><input type="radio" name="pro" value="tal vez"> Tal vez</label><label><input type="radio" name="pro" value="no"> No</label></div></div>
       <div class="q"><span>¿Qué le falta para que la usés todos los meses?</span><textarea name="falta"></textarea></div>
       <div class="q"><span>Del 1 al 10, ¿la recomendarías a alguien con deudas?</span><input type="number" name="nps" min="1" max="10" inputmode="numeric"></div>
     </fieldset>
@@ -88,9 +116,10 @@ textarea{min-height:76px;resize:vertical}
 <script>
 (function(){
   var PHONE='50687010673';
-  var LABELS={tel:'Celular',pago:'Cómo me pagan',dias:'Días de uso',config:'Terminé de configurar',horas:'Ver la deuda en horas',confuso:'No entendí',uso:'Usé',numeros:'Números raros',pantalla:'Pantalla',volvio:'Volví después de una semana',volver:'Qué me hizo volver / pereza',pro:'Pagaría PRO',falta:'Qué falta',nps:'Recomendaría (1-10)'};
+  var LABELS={tel:'Celular',pago:'Cómo me pagan',dias:'Días de uso',rebajo:'¿Te rebajan algún préstamo del salario antes de que te llegue? (asociación, cooperativa, Banco Popular u otro)',bancos:'¿Con qué banco te llegan los avisos de SINPE Móvil o de compras? (marcá todos)',reales:'Los números que pusiste en la app, ¿son los tuyos?',config:'Terminé de configurar',horas:'Ver la deuda en horas',confuso:'No entendí',paso2:'En el paso 2 («¿Cuánto más podés pagar cada mes…?»), ¿qué escribiste?',tuspagos:'Con tus palabras, ¿qué quiere decir «Tus pagos»?',cara:'Cuando la app dice «la más cara», ¿cuál deuda es?',queda:'¿Qué es «Lo que te queda»?',tumes:'El día que te pagaron, ¿abriste «Tu mes»?',copiar:'¿Sabés copiar un número de una foto o de una captura (mantener el dedo sobre el texto y tocar Copiar)?',uso:'Usé',numeros:'Números raros',pantalla:'Pantalla',volvio:'Volví después de una semana',volver:'Qué me hizo volver / pereza',inicio:'¿La pusiste en la pantalla de inicio?',respaldo:'¿Descargaste un respaldo?',falta:'Qué falta',nps:'Recomendaría (1-10)'}; /* spec U4, E7: cada pregunta nueva entra aquí, si no, se pierde sin aviso */
+  var VER=(new URLSearchParams(location.search).get('v')||'');if(!/^[0-9]{1,2}(\.[0-9]{1,4}){1,3}$/.test(VER))VER='beta'; /* spec U4, E1: el enlace que manda Wilmer lleva ?v=7.112; sin ?v=, «beta» */
   function collect(){
-    var f=document.getElementById('f'),out=['Encuesta Homecoming (alpha 6.15)'],data={};
+    var f=document.getElementById('f'),out=['Encuesta Homecoming ('+VER+')'],data={};
     Array.prototype.forEach.call(f.elements,function(el){
       if(!el.name)return;
       if(el.type==='radio'||el.type==='checkbox'){if(el.checked){data[el.name]=(data[el.name]?data[el.name]+', ':'')+el.value;}}
