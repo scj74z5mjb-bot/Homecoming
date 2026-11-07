@@ -187,7 +187,9 @@ CLAVES_DESPUES = {'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_
                   # («pagaste este año», «Con tu plan te ahorrás», «Ver tus intereses»; el spec no nombra sus claves). Los textos los mide v7106test
                   'int_save', 'int_from', 'int_def', 'int_paid_y', 'int_saves', 'int_see',
                   # v7.111 · spec 6cb.4 (Wilmer 7 nov 01:44:23Z, B): el paso «Tus intereses» del recorrido de Progreso; el texto lo mide v7100/textos.py
-                  'ct_prog_int_t', 'ct_prog_int_b'}
+                  'ct_prog_int_t', 'ct_prog_int_b',
+                  # 6cb.4, corrección (Wilmer 7 nov 04:46:15Z): el paso sin la promesa del ahorro
+                  'ct_prog_int_b0'}
 
 
 def cambio_aceptado(k, a, b):
