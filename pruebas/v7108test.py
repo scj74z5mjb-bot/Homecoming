@@ -13,6 +13,12 @@ Casos (SOLO=id,id corre esos):
   desborde   la hoja a 320 y 440, día y noche, ES y EN, con la línea de una y de varias deudas (nombres largos): nada se sale de la hoja ni de la pantalla
   consola    sin errores de consola ni de página
 
+Desde la v7.111 (spec 6bf.6, que reemplaza los textos de 6bf.5): int_never, int_never_n, int_guess e int_guess_n con el texto de la tabla de
+6bf.6; la nota int_note se va y es int_from + espacio + int_def ({month} = «noviembre» / «November», el mes de hoy con el reloj fijo); la línea
+de la tasa supuesta va en su propia línea DESPUÉS de la nota (6bf.6, 5 y 6; antes, 6bf.5: «justo antes de la nota gris»); en «no termina» no
+sale ninguna nota (6bf.6, 5) y la línea sí. La sección del ahorro ya no tiene título (int_sec se va): se reconoce por int_save, int_same o
+int_never(_n). La hoja se abre desde la tarjeta #intCard, «Ver tus intereses ›» (6cb, 3), y sin window.HC_INTERESES (6bj).
+
 Uso (desde pruebas/):  export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
   python v7108test.py                               (la app de ../app)
   V7108_HTML=/ruta/index.html python v7108test.py   (otra versión, por ejemplo la v7.107)
@@ -23,7 +29,7 @@ import asyncio, copy, json, os, sys, traceback
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-import v7106test as V  # noqa: E402  (la armazón: estados, cargar, leer la hoja; prende window.HC_INTERESES y fija el reloj)
+import v7106test as V  # noqa: E402  (la armazón: estados, cargar, leer la hoja; fija el reloj; desde 6bj ya no prende window.HC_INTERESES)
 import v7101test as T  # noqa: E402
 from v7101test import ok, norm, async_playwright  # noqa: E402
 
@@ -32,21 +38,29 @@ HTML = os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(
 SOLO = [x for x in os.environ.get('SOLO', '').split(',') if x]
 D, P = V.D, V.P
 
-# ---------------------------------------------------------------- textos del spec 6bf.5, copiados del spec, no de la app
+# ---------------------------------------------------------------- textos del spec, copiados del spec, no de la app
+# v7.111 · spec 6bf.6 (la tabla, «reemplaza 6bf.3 y los textos de 6bf.5»): int_never, int_never_n, int_guess e int_guess_n cambian; int_note
+# se va y la nota es int_from + espacio + int_def (6bf.6, 5)
 SPEC = {
-    'es': {'int_never': 'Con solo el mínimo, {name} no termina: el pago no alcanza para que baje.',
-           'int_never_n': 'Con solo el mínimo, {names} no terminan: los pagos no alcanzan para que bajen.',
-           'int_guess': 'Los números de {name} salen de una tasa que supusimos ({rate}% al año). Con tu tasa real pueden cambiar.',
-           'int_guess_n': 'Los números de {names} salen de tasas que supusimos. Con tus tasas reales pueden cambiar.',
-           'int_note': 'Desde el inicio de este mes hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.'},
-    'en': {'int_never': "With only the minimum, {name} never ends: the payment isn't enough to bring it down.",
-           'int_never_n': "With only the minimum, {names} never end: the payments aren't enough to bring them down.",
-           'int_guess': 'The numbers for {name} come from a rate we assumed ({rate}% a year). With your real rate they may change.',
-           'int_guess_n': 'The numbers for {names} come from rates we assumed. With your real rates they may change.',
-           'int_note': 'From the start of this month until you finish. “Only the minimum” means paying today’s minimums every month, without moving what frees up to another debt.'},
+    'es': {'int_never': 'Con solo el mínimo, {name} no termina. Tu plan sí.',
+           'int_never_n': 'Con solo el mínimo, {names} no terminan. Tu plan sí.',
+           'int_guess': 'La tasa de {name} la supusimos ({rate}% al año). Con la real, los números cambian.',
+           'int_guess_n': 'Las tasas de {names} las supusimos. Con las reales, los números cambian.',
+           'int_from': 'Desde el 1 de {month} hasta terminar.',
+           'int_def': 'Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.'},
+    'en': {'int_never': 'With only the minimum, {name} never gets paid off. With your plan, it does.',
+           'int_never_n': 'With only the minimum, {names} never get paid off. With your plan, they do.',
+           'int_guess': 'We assumed the rate for {name} ({rate}% a year). With the real one, the numbers change.',
+           'int_guess_n': 'We assumed the rates of {names}. With the real ones, the numbers change.',
+           'int_from': 'From {month} 1 until you finish.',
+           'int_def': "Only the minimum: each debt pays today's minimum, nothing more."},
 }
-CLAVES = ['int_never', 'int_never_n', 'int_guess', 'int_guess_n', 'int_note']
-VIEJAS = ['los intereses le ganan', 'the interest beats', 'Desde hoy hasta terminar', 'From today until you finish']
+CLAVES = ['int_never', 'int_never_n', 'int_guess', 'int_guess_n', 'int_from', 'int_def']
+# las de 6bf.3 y, desde la v7.111, también las de 6bf.5 (6bf.6 las reemplaza)
+VIEJAS = ['los intereses le ganan', 'the interest beats', 'Desde hoy hasta terminar', 'From today until you finish',
+          'no alcanza para que baje', 'no alcanzan para que bajen', "isn't enough to bring", "aren't enough to bring",
+          'Desde el inicio de este mes', 'From the start of this month', 'salen de una tasa que supusimos', 'come from a rate we assumed']
+MES_HOY = {'es': 'noviembre', 'en': 'November'}     # 6bf.6: {month} = el mes de hoy (reloj fijo 6 nov 2026)
 
 
 def sx(lang, k, **v):
@@ -54,6 +68,20 @@ def sx(lang, k, **v):
     for a, b in v.items():
         s = s.replace('{' + a + '}', str(b))
     return norm(s)
+
+
+def nota(lang):
+    """6bf.6, 5: la nota gris es int_from + espacio + int_def."""
+    return sx(lang, 'int_from', month=MES_HOY[lang]) + ' ' + sx(lang, 'int_def')
+
+
+def hay_seccion(v, lang):
+    """6bf.6, 3: sin título (int_sec se va); la sección del ahorro tiene int_save, int_same o int_never(_n)."""
+    if v is None:
+        return False
+    t = norm(v['text'])
+    return (V.sx(lang, 'int_save') in t or V.sx(lang, 'int_same') in t
+            or sx(lang, 'int_never', name='\x00').split('\x00')[0] in t or sx(lang, 'int_never_n', names='\x00').split('\x00')[0] in t)
 
 
 # ---------------------------------------------------------------- estados (todos con pagos de 2025 para que la hoja tenga algo; reloj 6 nov 2026)
@@ -116,8 +144,7 @@ async def ver(pg, e, lang):
     """Carga el estado, abre la hoja de intereses y lee sus párrafos."""
     await V.cargar(pg, e)
     await V.ir(pg, 'progress')
-    lab = V.sx(lang, 'int_row', year=V.HOY[:4])
-    if not await pg.evaluate(V.ABRIR, lab):
+    if not await pg.evaluate(V.ABRIR, V.q(V.CARD[lang]['see'])):     # 6cb, 3: «Ver tus intereses ›» de #intCard
         return None
     await pg.wait_for_timeout(450)
     if not await pg.evaluate("()=>__V.abierta()"):
@@ -148,7 +175,7 @@ async def c_idioma(S, R):
     for l in ('es', 'en'):
         pg2 = await S.pagina('vacio', lang=l, caso='idioma-hoja')
         v = await ver(pg2, estado(UNA, lang=l), l)
-        ok(R, f'hoja_nota_{l}', v is not None and sx(l, 'int_note') in [norm(p) for p in v['ps']], v and v['ps'])
+        ok(R, f'hoja_nota_{l}', v is not None and nota(l) in [norm(p) for p in v['ps']], v and v['ps'])       # 6bf.6, 5
         ok(R, f'hoja_guess_una_{l}', v is not None and sx(l, 'int_guess', name='Tarjeta Mía', rate='36.48') in [norm(p) for p in v['ps']], v and v['ps'])
         await S.cerrar()
 
@@ -159,21 +186,22 @@ async def c_supuesta(S, R):
         Dc = await V.dic(pg, lang)
         for cid, (ds, bud, names, rates) in CASOS.items():
             v = await ver(pg, estado(ds, bud, lang=lang), lang)
-            hay_sec = v is not None and V.sx(lang, 'int_sec') in norm(v['text'])
+            hay_sec = hay_seccion(v, lang)
             ps = [norm(p) for p in (v or {'ps': []})['ps']]
             names = [OB[lang] if n == 'OB' else n for n in names]
             esperada = (sx(lang, 'int_guess', name=names[0], rate=rates[0]) if len(names) == 1 else sx(lang, 'int_guess_n', names=lista(Dc, names)))
-            antes = False
-            if v and sx(lang, 'int_note') in ps:
-                i = ps.index(sx(lang, 'int_note'))
-                antes = i > 0 and ps[i - 1] == esperada
-            ok(R, f'{cid}_{lang}', hay_sec and esperada in ps and antes, {'esperada': esperada, 'ps': ps})
+            # 6bf.6, 5 y 6: la nota y después, en su propia línea, la tasa supuesta (6bf.5 la ponía justo antes)
+            despues = False
+            if v and nota(lang) in ps:
+                i = ps.index(nota(lang))
+                despues = i + 1 < len(ps) and ps[i + 1] == esperada
+            ok(R, f'{cid}_{lang}', hay_sec and esperada in ps and despues, {'esperada': esperada, 'ps': ps})
             if len(names) > 1:
                 ok(R, f'{cid}_sin_int_guess_de_una_{lang}', not any(p.startswith(sx(lang, 'int_guess', name='', rate='')[:12]) and '(' in p for p in ps), ps)
         for cid, (ds, bud) in SIN.items():
             v = await ver(pg, estado(ds, bud, lang=lang), lang)
             ps = [norm(p) for p in (v or {'ps': []})['ps']]
-            ok(R, f'sin_{cid}_{lang}', v is not None and V.sx(lang, 'int_sec') in norm(v['text']) and not v['guessId'] and not any('supus' in p or 'assumed' in p for p in ps), ps)
+            ok(R, f'sin_{cid}_{lang}', hay_seccion(v, lang) and not v['guessId'] and not any('supus' in p or 'assumed' in p for p in ps), ps)
 
 
 async def c_sin(S, R):
@@ -184,7 +212,7 @@ async def c_sin(S, R):
         ok(R, f'ahorro_0_sin_supuesta_{lang}', v is not None and not v['guessId'], v and v['ps'])
         # sin sección del ahorro: no sale aunque haya tasa supuesta
         v = await ver(pg, estado(CORTO[0], CORTO[1], lang=lang), lang)
-        ok(R, f'sin_seccion_no_sale_{lang}', v is not None and V.sx(lang, 'int_sec') not in norm(v['text']) and not v['guessId']
+        ok(R, f'sin_seccion_no_sale_{lang}', v is not None and not hay_seccion(v, lang) and not v['guessId']
            and not any('supus' in p or 'assumed' in p for p in v['ps']), v and v['ps'])
         # sin deudas, solo pagos quitados: tampoco
         v = await ver(pg, estado([], 0, lang=lang, pagos=[P('q1', 'dx', '2026-03-02', 15000, 2500, name='Tarjeta vieja')]), lang)
@@ -199,13 +227,13 @@ async def c_notermina(S, R):
         ps = [norm(p) for p in (v or {'ps': []})['ps']]
         g1 = sx(lang, 'int_guess', name='Tarjeta Davivienda', rate='36.48')
         ok(R, f'una_{lang}', v is not None and sx(lang, 'int_never', name='Tarjeta Davivienda') in ps and g1 in ps, ps)
-        if g1 in ps and sx(lang, 'int_note') in ps:
-            ok(R, f'una_guess_antes_de_nota_{lang}', ps.index(g1) == ps.index(sx(lang, 'int_note')) - 1, ps)
+        # 6bf.6, 5: «En el caso "no termina" no sale ninguna nota» (6bf.5 ponía la línea justo antes de la nota)
+        ok(R, f'una_sin_nota_{lang}', v is not None and not any(sx(lang, 'int_def') in p or p.startswith(sx(lang, 'int_from', month=MES_HOY[lang])) for p in ps), ps)
         v = await ver(pg, estado(NT2, 150000, 'avalanche', lang=lang), lang)
         ps = [norm(p) for p in (v or {'ps': []})['ps']]
         nombres = ['Tarjeta Davivienda', 'Tienda El Gallo']
         gn = sx(lang, 'int_guess_n', names=lista(Dc, nombres))
-        ok(R, f'dos_{lang}', v is not None and sx(lang, 'int_never_n', names=lista(Dc, nombres)) in ps and gn in ps, ps)
+        ok(R, f'dos_{lang}', v is not None and sx(lang, 'int_never_n', names=lista(Dc, nombres)) in ps and gn in ps and nota(lang) not in ps, ps)
 
 
 async def c_desborde(S, R):

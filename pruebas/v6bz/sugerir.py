@@ -9,8 +9,10 @@ De la app se usa solo lo que ya existía antes de 6bz.7 (v7.105 / proto/v7107) p
     cerrar tocando afuera (_pant781.toca_afuera), la confirmación de siempre (#confirm, #confirmYes);
   · leer: #untilCard de Hoy («Hasta tu día de pago»: lo que te queda, o «No alcanza por {amount}»), #sheet / #sheetBody (su h3), #sFund
     (el campo de la hoja chica «Ahorro al mes»), S.fund.monthly, S.essentials, S.fund.balance, S.cur; y, solo como control, freeCash().
-Lo nuevo (los dos renglones y el botón) se busca por su TEXTO exacto (6bz.7 «Textos»; el botón es wz3_use_max, que ya existe), no por
-clases ni ids: 6bz.7 no les pone nombre. Los textos se copian aquí del spec; los que ya existen, de la v7.105. Nunca del I18N nuevo.
+Lo nuevo (los dos renglones y el botón) se busca por su TEXTO exacto (6bz.7 «Textos»), no por clases ni ids: 6bz.7 no les pone nombre.
+v7.111 · spec 6bj.4 (Wilmer eligió Q, 7 nov 04:17:14Z): cah_sug0 y cah_sug1 sin punto final; la sugerencia entera (renglón, fecha y «›») es
+un solo botón, que abre «Ahorro al mes» con S como el de antes; ya no hay botón «Apartar {S}» (wz3_use_max) en la hoja. Lo demás de 6bj.4
+(de borde a borde, suave, el pie con «Atrás» y «Agregué») lo mide v7111/q_ahorro.py. Los textos se copian aquí del spec; los que ya existen, de la v7.105. Nunca del I18N nuevo.
 
 D (6bz.7 «Datos», con la «Corrección de la Revisión» de 915c8227): `D = leftNow() + m`, «el número de “Lo que te queda” en Hoy más lo
 que ya apartás». Se lee de la PANTALLA, no de la fórmula: el número de #untilCard en Hoy (negativo si dice «No alcanza por …») + m, con
@@ -41,11 +43,12 @@ elige). Los de azar se reparten entre las 8 combinaciones (uno a cada una, en ro
 Qué se exige (ok_*; info_* solo cuando algo falla, o para contar):
   · ok_{c}_{k}_ve_ref      lo que se ve en la hoja = la referencia: renglón 1 (cah_sug0 con m = 0, cah_sug1 con m > 0) con money(S), renglón 2
                            (cah_llw/ll1/ll2/ll3 con el mes corto de la app, «ene. 2027» / «Jan 2027») solo si n ≤ 12, y el botón
-                           «Apartar {S}» (wz3_use_max); sin sugerencia, ninguno de los seis renglones ni el botón
+                           que el renglón 1 (y la fecha, si la hay) estén dentro de un solo botón que termina en «›» (6bj.4), y ningún
+                           «Apartar {S}»; sin sugerencia, ninguno de los seis renglones ni ese botón
   · ok_{c}_{k}_ve_tabla    lo mismo contra los números escritos en la tabla de 6bz.7 (S, la clave, el mes cuando la tabla lo da)
   · ok_ref_tabla_{k}       la referencia da lo de la tabla (si no, 6bz.7: «se para y se le pregunta a Wilmer»)
-  · ok_{c}_{k}_orden       debajo de la fila 1 (y de su línea chica), primero el monto, después la fecha, después el botón, y antes de la fila 2
-  · ok_{c}_{k}_btn_abre    el botón abre la hoja chica «Ahorro al mes» (h3 = f_fundm) con #sFund visible y S escrito (el número)
+  · ok_{c}_{k}_orden       debajo de la fila 1 (y de su línea chica) el botón; dentro, primero el monto y después la fecha; y antes de la fila 2
+  · ok_{c}_{k}_btn_abre    el botón de la sugerencia abre la hoja chica «Ahorro al mes» (h3 = f_fundm) con #sFund visible y S escrito (el número)
   · ok_{c}_{k}_salir_no_cambia / _salir_vuelve   «Atrás» (y «Salir» si pregunta «¿Salir sin guardar?») deja S.fund.monthly como estaba y
                            vuelve a la hoja de ahorro (h3 = cah_h)
   · ok_{c}_{k}_guardar_cambia / _guardar_vuelve  «Guardar» pone S.fund.monthly = S y vuelve a la hoja de ahorro
@@ -89,8 +92,9 @@ TIPS = {'today': True, 'debts': True, 'money': True, 'progress': True}   # ning�
 # ---------------------------------------------------------------- textos: 6bz.7 (nuevos) y v7.105 (los que ya existen)
 TX7 = {
     'es': {
-        'cah_sug0': 'Te sugiero apartar {amt} al mes.',
-        'cah_sug1': 'Te sugiero subir a {amt} al mes.',
+        # v7.111 · spec 6bj.4 (Wilmer eligió Q, 7 nov 04:17:14Z): cah_sug0 y cah_sug1 pierden el punto final, en español y en inglés
+        'cah_sug0': 'Te sugiero apartar {amt} al mes',
+        'cah_sug1': 'Te sugiero subir a {amt} al mes',
         'cah_llw': 'Así llegás a una semana de lo básico en {month}.',
         'cah_ll1': 'Así llegás a un mes de lo básico en {month}.',
         'cah_ll2': 'Así llegás a dos meses de lo básico en {month}.',
@@ -104,8 +108,8 @@ TX7 = {
         'months_abbr': 'ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,set.,oct.,nov.,dic.'.split(','),
     },
     'en': {
-        'cah_sug0': 'I suggest setting aside {amt} a month.',
-        'cah_sug1': 'I suggest going up to {amt} a month.',
+        'cah_sug0': 'I suggest setting aside {amt} a month',   # 6bj.4: sin punto
+        'cah_sug1': 'I suggest going up to {amt} a month',
         'cah_llw': 'That way you reach one week of your essentials by {month}.',
         'cah_ll1': 'That way you reach one month of your essentials by {month}.',
         'cah_ll2': 'That way you reach two months of your essentials by {month}.',
@@ -152,12 +156,16 @@ def patron(plantilla):
 
 
 def esperado_de(r, lang, cur):
-    """Lo que se tiene que ver según un resultado (dict de la referencia o de la tabla): {'linea': texto|None, 'fecha': texto|None, 'boton': texto|None}."""
+    """Lo que se tiene que ver según un resultado (dict de la referencia o de la tabla): {'linea': texto|None, 'fecha': texto|None, 'boton': BOTON|None}.
+    v7.111 · spec 6bj.4: el botón es la sugerencia misma (BOTON: un solo botón con el renglón, la fecha si la hay, y «›»); ya no hay «Apartar {S}»."""
     if r.get('caso') != 'sugiere':
         return {'linea': None, 'fecha': None, 'boton': None}
     return {'linea': norm(txt_linea(lang, r['linea'], r['S'], cur)),
             'fecha': norm(txt_fecha(lang, r['escalon'], r['fecha'])) if r.get('fecha') else None,
-            'boton': norm(txt_boton(lang, r['S'], cur))}
+            'boton': BOTON}
+
+
+BOTON = 'la sugerencia es el botón'   # 6bj.4
 
 
 # ---------------------------------------------------------------- la tabla de 6bz.7 («Casos fijos», hoy = noviembre 2026)
@@ -206,16 +214,26 @@ SUG_JS = "(X)=>{" + A.N_JS + r"""
   const sb=document.getElementById('sheetBody'),sh=document.getElementById('sheet');if(!sb||!sh)return {abierta:false};
   const h=sb.querySelector('h3,h2');const all=[...sb.querySelectorAll('*')].filter(vis);
   const deep=re=>all.filter(e=>re.test(N(e.textContent))&&![...e.children].some(c=>re.test(N(c.textContent))));
-  const lineas=[];for(const k of Object.keys(X.re)){const re=new RegExp('^'+X.re[k]+'$');for(const e of deep(re))lineas.push({k,txt:N(e.textContent),r:R(e)});}
+  // v7.111 · spec 6bj.4: el renglón y la fecha pueden ser texto suelto dentro del botón (con otros hijos): se buscan también como nodos de texto
+  const lineas=[];for(const k of Object.keys(X.re)){const re=new RegExp('^'+X.re[k]+'$');const vistos=new Set();
+    for(const e of deep(re)){lineas.push({k,txt:N(e.textContent),r:R(e),el:e});vistos.add(e);}
+    const w=document.createTreeWalker(sb,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){const p=n.parentElement;if(!p||vistos.has(p)||!vis(p)||!re.test(N(n.data)))continue;const rg=document.createRange();rg.selectNodeContents(n);
+      const q=rg.getBoundingClientRect();if(q.width<1)continue;lineas.push({k,txt:N(n.data),r:{l:q.left,t:q.top,r:q.right,b:q.bottom,w:q.width,h:q.height},el:p});}}
+  const clic='button,a,[role=button]';
+  // el botón de la sugerencia (6bj.4): lo tocable que tiene el renglón 1; «Apartar {S}» (wz3_use_max) ya no tiene que estar
   const reB=new RegExp('^'+X.reb+'$');
-  const btns=[...sb.querySelectorAll('button,a,[role=button],[data-action]')].filter(e=>vis(e)&&reB.test(N(e.textContent))&&!e.parentElement.closest('button,a,[role=button]'));
+  const apartar=[...sb.querySelectorAll('button,a,[role=button],[data-action]')].filter(e=>vis(e)&&reB.test(N(e.textContent))&&!e.parentElement.closest(clic)).map(e=>N(e.textContent));
+  const btns=[];for(const x of lineas){if(!X.lin.includes(x.k))continue;const b=x.el.closest(clic);if(b&&!btns.includes(b))btns.push(b);}
   btns.forEach((e,i)=>e.setAttribute('data-t6bz7','btn'+i));
+  const dentroDe=new Map(btns.map(b=>[b,lineas.filter(x=>b.contains(x.el)).map(x=>x.k)]));const dentro=b=>dentroDe.get(b)||[];
+  for(const x of lineas)delete x.el;
   const lab=s=>{const t=N(s);const c=all.filter(e=>N(e.textContent).includes(t)&&![...e.children].some(x=>N(x.textContent).includes(t)));return c[0]?R(c[0]):null};
   const rs=/sugier|suggest|llegás a|you reach/i;
   const sus=all.filter(e=>rs.test(N(e.textContent))&&![...e.children].some(c=>rs.test(N(c.textContent)))).map(e=>N(e.textContent).slice(0,90)).slice(0,6);
   const f1=[...sb.querySelectorAll('*')].filter(e=>N(e.textContent).includes(N(X.l1))&&!N(e.textContent).includes(N(X.l2))).pop();
   let fila1=null;if(f1){let e=f1;while(e.parentElement&&e.parentElement!==sb&&!N(e.parentElement.textContent).includes(N(X.l2)))e=e.parentElement;fila1=N(e.textContent);}
-  return {abierta:sh.classList.contains('open'),titulo:h?N(h.textContent):'',lineas,btns:btns.map(e=>({txt:N(e.textContent),r:R(e),act:e.getAttribute('data-action')})),
+  return {abierta:sh.classList.contains('open'),titulo:h?N(h.textContent):'',lineas,apartar,btns:btns.map(e=>({txt:N(e.textContent),r:R(e),act:e.getAttribute('data-action'),dentro:dentro(e),flecha:N(e.textContent).endsWith('›')})),
     l1:lab(X.l1),l1s:X.l1s.map(lab).filter(Boolean)[0]||null,l2:lab(X.l2),sus,fila1,W:innerWidth}}"""
 
 VISTA_JS = "(X)=>{" + A.N_JS + r"""
@@ -240,7 +258,7 @@ def patrones(lang):
 
 async def leer_sug(pg, lang):
     T, T0 = TX7[lang], A.TX[lang]
-    return await pg.evaluate(SUG_JS, {'re': patrones(lang), 'reb': patron(T['wz3_use_max']), 'l1': T0['cah_1'], 'l1s': [T0['cah_1s'], T0['cah_1z']],
+    return await pg.evaluate(SUG_JS, {'re': patrones(lang), 'lin': LINEAS, 'reb': patron(T['wz3_use_max']), 'l1': T0['cah_1'], 'l1s': [T0['cah_1s'], T0['cah_1z']],
                                       'l2': T0['cah_2']})
 
 
@@ -318,18 +336,22 @@ def comparar(v, esp, lang):
             mal.append({'sobra_renglon_fecha': [x['txt'] for x in Fc]})
     elif len(Fc) != 1 or Fc[0]['txt'] != esp['fecha']:
         mal.append({'renglon_fecha': [x['txt'] for x in Fc], 'esperado': esp['fecha']})
+    # 6bj.4: ningún «Apartar {S}»; con sugerencia, un solo botón que trae el renglón 1, la fecha (si la hay) y termina en «›»
+    if v.get('apartar'):
+        mal.append({'sobra_apartar': v['apartar']})
     if esp['boton'] is None:
         if B:
             mal.append({'sobra_boton': [x['txt'] for x in B]})
-    elif len(B) != 1 or B[0]['txt'] != esp['boton']:
-        mal.append({'boton': [x['txt'] for x in B], 'esperado': esp['boton']})
+    elif (len(B) != 1 or not B[0].get('flecha') or not any(k in LINEAS for k in B[0].get('dentro', []))
+          or (esp['fecha'] is not None and not any(k in FECHAS for k in B[0].get('dentro', [])))):
+        mal.append({'boton': [{'txt': x['txt'], 'dentro': x.get('dentro'), 'flecha': x.get('flecha')} for x in B], 'esperado': esp['boton']})
     if mal and v.get('sus'):
         mal.append({'parecidos_en_la_hoja': v['sus']})
     return mal
 
 
 def orden_ok(v, esp):
-    """Debajo de la fila 1 y su línea chica: renglón 1 < renglón de la fecha < botón < fila 2. Sin sugerencia: nada que ordenar (True)."""
+    """Debajo de la fila 1 y su línea chica: el botón (6bj.4: con el renglón 1 arriba y la fecha debajo, dentro) < fila 2. Sin sugerencia: True."""
     if esp['linea'] is None:
         return True, None
     L = [x for x in v.get('lineas', []) if x['k'] in LINEAS]
@@ -337,8 +359,8 @@ def orden_ok(v, esp):
     B = v.get('btns', [])
     if not (L and B and v.get('l1') and v.get('l2') and (Fc or esp['fecha'] is None)):
         return False, 'falta algo'
-    tops = [v['l1']['t'], (v['l1s'] or v['l1'])['b'] - 1, L[0]['r']['t']] + ([Fc[0]['r']['t']] if Fc else []) + [B[0]['r']['t'], v['l2']['t']]
-    bien = v['l1']['t'] < L[0]['r']['t'] and all(tops[j] <= tops[j + 1] + 0.01 for j in range(1, len(tops) - 1)) and B[0]['r']['b'] <= v['l2']['t'] + 1
+    tops = [v['l1']['t'], (v['l1s'] or v['l1'])['b'] - 1, B[0]['r']['t'], L[0]['r']['t']] + ([Fc[0]['r']['t']] if Fc else []) + [B[0]['r']['b'], v['l2']['t']]
+    bien = v['l1']['t'] < L[0]['r']['t'] and all(tops[j] <= tops[j + 1] + 1 for j in range(1, len(tops) - 1))
     return bien, [round(x) for x in tops]
 
 
@@ -358,7 +380,7 @@ async def boton(pg, lang, S, cur, m0, guardar):
     out = {}
     v = await leer_sug(pg, lang)
     if not v.get('btns'):
-        out['btn_abre'] = (False, 'no hay botón «' + txt_boton(lang, S, cur) + '»')
+        out['btn_abre'] = (False, 'no hay botón con la sugerencia (6bj.4)')
         return out
     await A.tocar(pg, '#sheetBody [data-t6bz7=btn0]')
     c = await pg.evaluate(CAMPO_JS)
@@ -427,7 +449,7 @@ async def uno_fijo(b, R, nombre, F, W, H, tema, lang, reloj=RELOJ, ajuste_pg=Non
             linea, esc_, mes = F['ve']
             est = {'linea': norm(txt_linea(lang, linea, F['S'], cur)),
                    'fecha': None if mes is None else esp['fecha'] if mes == '?' else norm(txt_fecha(lang, esc_, mes)),
-                   'boton': norm(txt_boton(lang, F['S'], cur))}
+                   'boton': BOTON}
         no = await en_vista(pg, lang)
         await ir(pg, 'savings'); no += await en_vista(pg, lang)
         await ir(pg, 'progress'); no += await en_vista(pg, lang)

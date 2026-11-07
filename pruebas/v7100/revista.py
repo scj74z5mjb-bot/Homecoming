@@ -5,8 +5,9 @@ Desde el texto de 6az y de esa decisión (sin leer el código nuevo). No se lee 
 Progreso: datos de ejemplo (PRO apagado) con la marca vieja de la v7.99 (S.toured y S.tips.progress = true), guardado y la página recargada
 (como quien abre la versión nueva):
   · ok_*_prog_no_sale_solo     al abrir Progreso no sale ningún recorrido solo (pasa también con la v7.99)
-  · ok_*_prog_boton_cuatro     «¿Cómo funciona esta pantalla?» abre el recorrido nuevo: 4 pasos, ct_prog1_t, ct_prog_tl_t, ct_prog_fd_t,
-                               ct_prog2_t (falla con la v7.99: 2 pasos)
+  · ok_*_prog_boton_cinco      «¿Cómo funciona esta pantalla?» abre el recorrido nuevo: 5 pasos (spec 6cb.4), ct_prog1_t, ct_prog_int_t, ct_prog_tl_t, ct_prog_fd_t,
+                               ct_prog2b_t (falla con la v7.99: 2 pasos; v7.111 · spec 6cb.3: «Tus horas» y el paso 4 siempre «Tu álbum»,
+                               falla con b672fa5b)
 PRO: el estado de _v790.est (PRO prendido con los montos de los grupos ya guardados, todos los recorridos vistos), sin HC_PEGAR:
   · ok_*_pro_no_sale_solo      al abrir Tu plata no sale ningún recorrido solo, ni después de recargar (pasa también con la v7.99)
   · ok_control_*               las marcas viejas están puestas (y en Tu plata, los grupos con montos)
@@ -17,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7100 import (abrir, base_vacia, ejemplo, est, ir, sale, no_sale, recorrer, recargar, resumen, norm, TX, TIPS_TODOS, ok, correr_uno)  # noqa: E402
 
 COMBOS = [(390, 844, 'light', 'es'), (320, 568, 'light', 'en')]
-NUEVO = ['ct_prog1_t', 'ct_prog_tl_t', 'ct_prog_fd_t', 'ct_prog2_t']
+NUEVO = ['ct_prog1_t', 'ct_prog_int_t', 'ct_prog_tl_t', 'ct_prog_fd_t', 'ct_prog2b_t']   # 6cb.3: antes terminaba en ct_prog2_t
 
 
 async def progreso(b, R, k, W, H, tema, lang):
@@ -32,7 +33,7 @@ async def progreso(b, R, k, W, H, tema, lang):
         p0 = await sale(pg)
         pasos = await recorrer(pg, p0) if p0 else []
         R[f'info_{k}_prog_pasos'] = resumen(pasos)
-        ok(R, f'{k}_prog_boton_cuatro', [norm(p['t']) for p in pasos] == [norm(TX[lang][x]) for x in NUEVO], [p['t'] for p in pasos])
+        ok(R, f'{k}_prog_boton_cinco', [norm(p['t']) for p in pasos] == [norm(TX[lang][x]) for x in NUEVO], [p['t'] for p in pasos])
     finally:
         R['errores'] += errs[:3]
         await ctx.close()

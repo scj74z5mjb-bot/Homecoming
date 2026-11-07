@@ -22,11 +22,28 @@ este mes, y «Con tu plan» cuando lo anotado es la parte del plan (o menos) con
 Desde la v7.108 sigue también 6bf.5 (spec 4544b351): int_note, int_never e int_never_n con el texto nuevo (C8, C3) y las claves int_guess e
 int_guess_n (C5). Los números no cambian (C8: «Los números no cambian»). La línea de int_guess la mide su propia prueba (6bf.5, «la escribe otro»).
 
+Desde la v7.111 sigue 6bf.6 (la hoja con menos texto, que reemplaza 6bf.3 y los textos de 6bf.5), 6bj (sin la llave HC_INTERESES) y 6cb
+(Progreso «Y»: la tarjeta «Tus intereses», #intCard, en lugar de la fila «Intereses en {year}»). Lo que cambió aquí, cada cosa con su cita:
+  · los textos y las claves de la tabla de 6bf.6; se van int_sec, int_slab, int_note e int_row (6bf.6 «Se van», 6cb «Reemplaza la fila»);
+  · la hoja se abre desde #intCard por su puerta «Ver tus intereses ›» (data-action=intereses) y el total del año se lee en la tarjeta (6cb, 3);
+  · int_save va ARRIBA del ahorro en grande (6bf.6, 3); int_same e int_never(_n) en negrita (6bf.6, 3);
+  · «Terminás» con dos renglones se va: cada fila «Con tu plan» / «Solo el mínimo» lleva debajo del rótulo int_end con tlIn(meses) (6bf.6, 4);
+  · la nota es int_from + espacio + int_def, con {month} = el mes de hoy («noviembre» / «November», reloj fijo 6 nov 2026) (6bf.6, 5);
+    en «no termina» no sale ninguna nota (6bf.6, 5); int_guess va en su propia línea gris, también en «no termina» (6bf.6, 6);
+  · la fila «Con tu plan te ahorrás» de la tarjeta = el ahorro de la hoja, y solo con ahorro > 0 (6cb, 3).
+Los números no cambian (6bf.6: «Los números no cambian»): la referencia y las cuentas de abajo son las mismas.
+Arreglo de la prueba (no del spec): desde 66af2682 los chequeos (a), (b), (c) y el año de los seis estados «mes» quedaron dentro del bucle de
+VUELTA2 con el `mid` del último estado «mes»; vuelven a su bucle, uno por estado.
+
 Lo que este archivo decide donde el spec no es explícito (va en el informe):
   · «hay intereses» de B2 = «Con tu plan» mayor que ₡0 (lo que se ve); «más de un mes por delante» = los meses de tu plan mayores que 1;
   · con ahorro ₡0 sin la frase (B2) no se pide la nota int_note («solo las filas»);
   · sin deudas con saldo: no hay sección del ahorro (6bf.3), aunque la referencia diga «mismo»;
-  · el inglés de int_note se compara sin distinguir comillas rectas de tipográficas (“ ” ’ frente a " ').
+  · el inglés de int_note se compara sin distinguir comillas rectas de tipográficas (“ ” ’ frente a " ');
+  · 6cb no dice si la tarjeta «Tus intereses» sale sin deudas ni pagos (6bf.3 decía que la fila no; 6bf.6 reemplaza 6bf.3): sin deudas ni
+    pagos solo se informa (info_vacio_tarjeta), no se juzga;
+  · con ahorro ₡0 sin la frase (B2) tampoco se pide la nota int_from + int_def (como antes con int_note);
+  · «en negrita» = font-weight 600 o más en el elemento más hondo que tiene la frase entera.
 
 Casos (SOLO=id,id corre esos):
   ejemplo      «Datos de ejemplo» desde Ajustes, reloj 6 nov 2026: la fila de Progreso y la hoja con los números de la referencia (total, filas,
@@ -45,12 +62,13 @@ Casos (SOLO=id,id corre esos):
   bordes       no termina con una y con dos deudas (int_never, int_never_n con list_and), ahorro ₡0 (int_same), ₡0 sin la frase (todo termina
                este mes; préstamo al 0 %; B2), mínimo con céntimos sin ahorro negativo (A1), sin pagos este año (int_none, ₡0), pagos de este año
                sin intereses (₡0 con int_lab, A2), pago bajo los mínimos y plan que no termina (sin sección), sin saldo (sin sección), sin deudas
-               ni pagos (sin fila en Progreso), solo una deuda quitada (fila y su nombre)
+               ni pagos (desde 6cb: sin la fila vieja; la tarjeta solo se informa), solo una deuda quitada (fila y su nombre); desde 6bf.6:
+               int_guess en su propia línea en «no termina» (sin nota) y con ahorro (después de la nota)
   tip37        6bf.4: tip37 en ES y EN con el texto exacto; el texto viejo (ES del spec, EN de la v7.105) en ningún lado; tip37_nf no está
   desborde     la hoja y Progreso a 320, 390 y 440, día y noche, ES y EN (tres estados: ejemplo, dos que no terminan con nombres largos, ₡0):
                scrollWidth ≤ clientWidth en el documento y en la hoja, nada fuera, ≥ 8 px entre rótulo y número en cada fila
-  idioma       las 13 claves int_* de 6bf.3 y las 2 de 6bf.5 (int_guess, int_guess_n) en ES y EN, con el texto del spec (int_note,
-               int_never e int_never_n con el de 6bf.5); ES y EN con las mismas claves (1:1)
+  idioma       desde 6bf.6: las 14 claves int_* de la hoja en ES y EN con el texto de la tabla de 6bf.6; int_sec, int_slab, int_note e int_row
+               no están; otra int_* solo si es un texto de la tarjeta de 6cb; ES y EN con las mismas claves (1:1)
   consola      sin errores de consola ni de página en todo lo que se corrió
 
 Uso (desde pruebas/):
@@ -70,8 +88,8 @@ sys.path.insert(0, AQUI)
 import v7101test as T  # noqa: E402  (la armazón: servir la app, Sesion, __V)
 from v7101test import ok, norm, hoja, cifra, async_playwright  # noqa: E402
 import v7106intereses_ref as REF  # noqa: E402  (el oráculo; importarlo no corre sus pruebas)
-# v7.107 · spec 6bf.3: la fila sale solo con window.HC_INTERESES (hasta el sí de Wilmer); la prueba la prende
-T.MEDIR = 'window.HC_INTERESES=true;' + T.MEDIR
+# v7.111 · spec 6bj: «Se quita la llave HC_INTERESES: la fila y la hoja se ven para todos». La prueba ya no la prende (antes, 6bf.3, sí),
+# así que también comprueba que se ve sin ella.
 
 _h = os.environ.get('V7106_HTML') or (sys.argv[1] if len(sys.argv) > 1 else os.path.join(T.REPO, 'app', 'index.html'))
 HTML = os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(_h)
@@ -83,32 +101,45 @@ T.RELOJ = HOY + 'T12:00:00-06:00'
 REF.HOY = HOY
 assert REF.HOY == HOY
 
-# ---------------------------------------------------------------- textos del spec (6bf.3 y 6bf.4), copiados del spec, no de la app
+# ---------------------------------------------------------------- textos del spec, copiados del spec, no de la app
+# v7.111 · spec 6bf.6 (tabla «Clave | ES | EN», que reemplaza 6bf.3 y los textos de 6bf.5): int_h, int_end, int_guess, int_guess_n, int_never,
+# int_never_n e int_same cambian; int_save, int_from e int_def son nuevas; int_lab, int_none, int_plan e int_min siguen como en 6bf.3
+# («sin cambio»). Se van int_sec, int_slab, int_note (6bf.6 «Se van») e int_row (6cb, 3: la tarjeta «Reemplaza la fila "Intereses en 2026"»).
 SPEC = {
-    'es': {'int_row': 'Intereses en {year}', 'int_h': 'Lo que pagaste en intereses', 'int_lab': 'en intereses este año, de lo que anotaste',
-           'int_none': 'Todavía no anotaste pagos este año.', 'int_sec': 'Lo que te ahorrás con tu plan',
-           'int_slab': 'menos en intereses que pagando solo el mínimo', 'int_plan': 'Con tu plan', 'int_min': 'Solo el mínimo', 'int_end': 'Terminás',
-           # 6bf.5 C8 y C3 (v7.108, spec 4544b351, Wilmer 13:16:36Z «C3. Hay que corregir · C8. Si confirmo»): int_note, int_never e int_never_n
-           # pasan al texto de 6bf.5; antes «Desde hoy hasta terminar…» y «…los intereses le ganan al pago / a los pagos.» (6bf.3)
-           'int_note': 'Desde el inicio de este mes hasta terminar. «Solo el mínimo» es pagar cada mes los mínimos de hoy, sin pasar a otra deuda lo que queda libre.',
-           'int_never': 'Con solo el mínimo, {name} no termina: el pago no alcanza para que baje.',
-           'int_never_n': 'Con solo el mínimo, {names} no terminan: los pagos no alcanzan para que bajen.',
-           # 6bf.5 C5 (v7.108, spec 4544b351): la línea gris de la tasa supuesta
-           'int_guess': 'Los números de {name} salen de una tasa que supusimos ({rate}% al año). Con tu tasa real pueden cambiar.',
-           'int_guess_n': 'Los números de {names} salen de tasas que supusimos. Con tus tasas reales pueden cambiar.',
-           'int_same': 'Con tu pago de hoy, tu plan paga lo mismo que el mínimo. Si subís el pago, pagás menos intereses.'},
-    'en': {'int_row': 'Interest in {year}', 'int_h': 'What you paid in interest', 'int_lab': 'in interest this year, from what you logged',
-           'int_none': "You haven't logged any payments this year yet.", 'int_sec': 'What your plan saves you',
-           'int_slab': 'less interest than paying only the minimum', 'int_plan': 'With your plan', 'int_min': 'Only the minimum', 'int_end': 'You finish',
-           # 6bf.5 C8 y C3 (v7.108, spec 4544b351); antes «From today until you finish…» y «…the interest beats the payment(s).» (6bf.3)
-           'int_note': 'From the start of this month until you finish. "Only the minimum" means paying today\'s minimums every month, without moving what frees up to another debt.',
-           'int_never': 'With only the minimum, {name} never ends: the payment isn\'t enough to bring it down.',
-           'int_never_n': 'With only the minimum, {names} never end: the payments aren\'t enough to bring them down.',
-           # 6bf.5 C5 (v7.108, spec 4544b351)
-           'int_guess': 'The numbers for {name} come from a rate we assumed ({rate}% a year). With your real rate they may change.',
-           'int_guess_n': 'The numbers for {names} come from rates we assumed. With your real rates they may change.',
-           'int_same': 'With your current payment, your plan costs the same as the minimum. If you raise your payment, you pay less interest.'},
+    'es': {'int_h': 'Tus intereses', 'int_lab': 'en intereses este año, de lo que anotaste',
+           'int_none': 'Todavía no anotaste pagos este año.',
+           'int_save': 'Con tu plan te ahorrás en intereses',
+           'int_plan': 'Con tu plan', 'int_min': 'Solo el mínimo', 'int_end': 'terminás {t}',
+           'int_from': 'Desde el 1 de {month} hasta terminar.',
+           'int_def': 'Solo el mínimo: cada deuda paga su mínimo de hoy, nada más.',
+           'int_guess': 'La tasa de {name} la supusimos ({rate}% al año). Con la real, los números cambian.',
+           'int_guess_n': 'Las tasas de {names} las supusimos. Con las reales, los números cambian.',
+           'int_never': 'Con solo el mínimo, {name} no termina. Tu plan sí.',
+           'int_never_n': 'Con solo el mínimo, {names} no terminan. Tu plan sí.',
+           'int_same': 'Hoy pagás lo mismo que con solo el mínimo. Subí el pago y ahorrás.'},
+    'en': {'int_h': 'Your interest', 'int_lab': 'in interest this year, from what you logged',
+           'int_none': "You haven't logged any payments this year yet.",
+           'int_save': 'Interest your plan saves you',
+           'int_plan': 'With your plan', 'int_min': 'Only the minimum', 'int_end': 'you finish {t}',
+           'int_from': 'From {month} 1 until you finish.',
+           'int_def': "Only the minimum: each debt pays today's minimum, nothing more.",
+           'int_guess': 'We assumed the rate for {name} ({rate}% a year). With the real one, the numbers change.',
+           'int_guess_n': 'We assumed the rates of {names}. With the real ones, the numbers change.',
+           'int_never': 'With only the minimum, {name} never gets paid off. With your plan, it does.',
+           'int_never_n': 'With only the minimum, {names} never get paid off. With your plan, they do.',
+           'int_same': 'Right now you pay the same as the minimum only. Pay more and you save.'},
 }
+# 6bf.6: «{month}: el mes de la base del plan (el mes de hoy, fecha local con localISO()), con su nombre en el idioma de la app («noviembre» /
+# «November»). Con reloj fijo en las pruebas.» El reloj de esta prueba es el 6 nov 2026.
+MES_HOY = {'es': 'noviembre', 'en': 'November'}
+# 6cb, 3 (textos de la tarjeta, «salieron en la foto que Wil eligió»): el rótulo, «pagaste este año», la fila del ahorro y la puerta
+CARD = {'es': {'eyebrow': 'Tus intereses', 'paid': 'pagaste este año', 'saves': 'Con tu plan te ahorrás', 'see': 'Ver tus intereses'},
+        'en': {'eyebrow': 'Your interest', 'paid': 'you paid this year', 'saves': 'Your plan saves you', 'see': 'See your interest'}}
+# Lo que ya no tiene que estar (6bf.3 y 6bf.5; 6bf.6 «Se van»): sus textos, para que la hoja vieja no pase por la nueva
+VIEJAS = {'es': ['Lo que te ahorrás con tu plan', 'menos en intereses que pagando solo el mínimo', 'Desde el inicio de este mes hasta terminar',
+                 'Desde hoy hasta terminar', 'Intereses en 2026', 'Lo que pagaste en intereses'],
+          'en': ['What your plan saves you', 'less interest than paying only the minimum', 'From the start of this month until you finish',
+                 'From today until you finish', 'Interest in 2026', 'What you paid in interest']}
 TIP37 = {'es': 'El día de pago, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.',
          'en': 'On payday, after the basics and your debts, set your savings aside before spending on anything else. Even a little.'}
 TIP37_VIEJO_ES = 'Apartá el ahorro el día de pago, antes de gastar. Aunque sea poco.'    # «(antes: …)» de 6bf.4
@@ -125,6 +156,20 @@ def sx(lang, k, **v):
     for a, b in v.items():
         s = s.replace('{' + a + '}', str(b))
     return q(s)
+
+
+def nota(lang):
+    """6bf.6, 5: «Nota gris: int_from + espacio + int_def», con {month} = el mes de hoy."""
+    return sx(lang, 'int_from', month=MES_HOY[lang]) + ' ' + sx(lang, 'int_def')
+
+
+def t_de(lang, sub):
+    """6bf.6, 4: debajo del rótulo va int_end con tlIn(meses). Devuelve el {t} que se ve, o None si el renglón no es int_end."""
+    pre, _, pos = SPEC[lang]['int_end'].partition('{t}')
+    sub = q(sub)
+    if not sub or not sub.startswith(q(pre)) or not sub.endswith(q(pos)):
+        return None
+    return q(sub[len(q(pre)):len(sub) - len(q(pos))] if q(pos) else sub[len(q(pre)):])
 
 
 # ---------------------------------------------------------------- estados
@@ -335,6 +380,12 @@ BORDES = {
     'solo_quitada': {'debts': [], 'budget': 0, 'method': 'snowball',
                      'payments': [P('w1', 'dx', '2026-03-02', 15000, 2500.40, name='Tarjeta vieja'), P('w2', 'dx', '2026-04-02', 15000, 2400.30, name='Tarjeta vieja')]},
 }
+# 6bf.6, 6: int_guess con una deuda «No la sé» (aprUnknown, el máximo legal 36.48 %), en «no termina» y con ahorro
+GUESS_NAME = 'Tarjeta Davivienda'
+BORDES['guess_never'] = {'debts': [D('a', GUESS_NAME, 'card', 1000000, 25000, 36.48, aprUnknown=True), D('c', 'Préstamo', 'loan', 400000, 20000, 18)],
+                         'budget': 120000, 'method': 'avalanche', 'payments': [P('g1', 'a', '2026-10-08', 25000, 30000)]}
+BORDES['guess_ahorro'] = {'debts': [D('a', GUESS_NAME, 'card', 300000, 15000, 36.48, aprUnknown=True), D('c', 'Préstamo', 'loan', 400000, 20000, 18)],
+                          'budget': 80000, 'method': 'avalanche', 'payments': [P('g2', 'a', '2026-10-08', 15000, 9000)]}
 LARGO = {'debts': [D('a', 'Préstamo de la Cooperativa de Ahorro y Crédito', 'loan', 3000000, 95000, 16, 12000),
                    D('b', 'Tarjeta Platino Internacional Davivienda', 'card', 1000000, 25000, 36),
                    D('c', 'Tienda de electrodomésticos del barrio', 'card', 500000, 15000, 48)],
@@ -413,23 +464,37 @@ def esperado(c):
 # ---------------------------------------------------------------- lo que se lee en la página
 LEER = r"""(sec)=>{const N=__V.N,B=document.getElementById('sheetBody');if(!B)return null;
  const vis=e=>{const r=e.getBoundingClientRect();return r.width>0.5&&r.height>0.5&&getComputedStyle(e).visibility!=='hidden';};
- let S=null;for(const e of B.querySelectorAll('*')){if(vis(e)&&N(e.innerText)===sec)S=e;}
- const after=e=>!!S&&!!(S.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING)&&!S.contains(e);
  const own=e=>{const c=e.cloneNode(true);c.querySelectorAll('small').forEach(s=>s.remove());return N(c.textContent);};
+ /* v7.111 · 6bf.6, 3: la sección del ahorro no tiene título; empieza en int_save (ahorro > 0), en int_same o en int_never(_n) (por su
+    comienzo, antes de {name}); sin ninguna de las tres (ahorro ₡0 sin la frase, B2) empieza en la fila int_plan. sec: {eq,pre,plan} */
+ if(typeof sec==='string')sec={eq:[sec],pre:[],plan:null};
+ let S=null,desde=false;for(const e of B.querySelectorAll('*')){if(!vis(e))continue;const t=N(e.innerText);if(sec.eq.includes(t)||sec.pre.some(p=>t.startsWith(p)))S=e;}
+ if(!S&&sec.plan){for(const r of B.querySelectorAll('.runway')){if(vis(r)&&r.firstElementChild&&own(r.firstElementChild)===sec.plan){S=r;desde=true;break;}}}
+ const after=e=>!!S&&(e===S&&desde||!!(S.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING)&&!S.contains(e));
  const bigs=[...B.querySelectorAll('.big')].filter(vis).map(b=>({t:N(b.innerText),next:b.nextElementSibling?N(b.nextElementSibling.innerText):'',
    prev:b.previousElementSibling?N(b.previousElementSibling.innerText):'',after:after(b)}));
  const runs=[...B.querySelectorAll('.runway')].filter(vis).map(r=>{
    const ls=[...r.querySelectorAll(':scope > *')].filter(x=>x.children.length>=2&&x!==r.firstElementChild);
    if(ls.length>=2)return {end:true,lab:N(r.firstElementChild.innerText),lines:ls.map(l=>[N(l.firstElementChild.innerText),N(l.lastElementChild.innerText)]),after:after(r)};
-   return {end:false,lab:own(r.firstElementChild),val:N(r.lastElementChild.innerText),after:after(r)};});
+   const sm=r.firstElementChild.querySelector('small');
+   return {end:false,lab:own(r.firstElementChild),sub:sm&&vis(sm)?N(sm.innerText):'',val:N(r.lastElementChild.innerText),after:after(r)};});
  const h3=B.querySelector('h3');
- return {title:h3?N(h3.innerText):'',sec:!!S,bigs,runs,ps:[...B.querySelectorAll('p')].filter(vis).map(p=>N(p.innerText)),text:N(B.innerText)};}"""
+ /* 6bf.6, 3 y 6: negrita y «su propia línea»: para cada texto, el elemento más hondo que lo tiene entero (peso y si es un elemento solo) */
+ const hondo={};for(const e of B.querySelectorAll('*')){if(!vis(e))continue;const t=N(e.innerText);if(t.length<12)continue;hondo[t]={fw:parseInt(getComputedStyle(e).fontWeight),tag:e.tagName};}
+ const orden=[...B.querySelectorAll('*')].filter(vis).map(e=>N(e.innerText)).filter(t=>t.length>=12);
+ return {title:h3?N(h3.innerText):'',sec:!!S,bigs,runs,ps:[...B.querySelectorAll('p')].filter(vis).map(p=>N(p.innerText)),text:N(B.innerText),hondo,orden};}"""
 
-FILA_PROG = r"""(lab)=>{const N=__V.N;for(const b of document.querySelectorAll('#view button, #view [role=button], #view a')){const r=b.getBoundingClientRect();
-  if(r.width<1||r.height<1)continue;const t=N(b.innerText);if(t.startsWith(lab)){const v=b.querySelector('.val');return {t,val:v?N(v.innerText):t.slice(lab.length)};}}
-  return null;}"""
-ABRIR = r"""(lab)=>{const N=__V.N;for(const b of document.querySelectorAll('#view button, #view [role=button], #view a')){const r=b.getBoundingClientRect();
-  if(r.width<1||r.height<1)continue;if(N(b.innerText).startsWith(lab)){b.click();return true;}}return false;}"""
+# v7.111 · spec 6cb, 3: la tarjeta «Tus intereses» (#intCard) reemplaza la fila «Intereses en {year}»: rótulo, el total del año en grande,
+# «pagaste este año», la fila «Con tu plan te ahorrás» (solo con ahorro > 0) y la puerta «Ver tus intereses ›» que abre la hoja de 6bf.6.
+# Se lee: el total (el monto en grande), la fila del ahorro por su rótulo del spec y la puerta (data-action=intereses).
+FILA_PROG = r"""(sv)=>{const N=__V.N,c=document.getElementById('intCard');if(!c)return null;const r=c.getBoundingClientRect();if(r.width<1||r.height<1)return null;
+  const vis=e=>{const q=e.getBoundingClientRect();return q.width>0.5&&q.height>0.5&&getComputedStyle(e).visibility!=='hidden';};
+  const big=[...c.querySelectorAll('.big')].filter(vis)[0];let ahorro=null;
+  for(const e of c.querySelectorAll('*')){if(!vis(e)||e.children.length<2)continue;const k=[...e.children];if(N(k[0].innerText)===sv){ahorro=N(k[k.length-1].innerText);}}
+  const d=c.querySelector('[data-action=intereses]');
+  return {t:N(c.innerText),val:big?N(big.innerText):null,ahorro,puerta:d&&vis(d)?N(d.innerText):null};}"""
+ABRIR = r"""(see)=>{const N=__V.N,c=document.getElementById('intCard');if(!c)return false;const d=c.querySelector('[data-action=intereses]');
+  if(!d||!N(d.innerText).startsWith(see))return false;d.click();return true;}"""
 HAY_TEXTO = r"""(s)=>__V.N(document.getElementById('view').innerText).includes(s)"""
 
 
@@ -484,20 +549,26 @@ async def n_deudas(pg, Dc):
     return int(m.group(1)) if m else None
 
 
+def sec_de(lang):
+    """Dónde empieza la sección del ahorro (6bf.6, 3): int_save, int_same, el comienzo de int_never / int_never_n, o la fila int_plan."""
+    pre = [q(SPEC[lang][k].split('{')[0]) for k in ('int_never', 'int_never_n')]
+    return {'eq': [sx(lang, 'int_save'), sx(lang, 'int_same')], 'pre': sorted(set(pre)), 'plan': sx(lang, 'int_plan')}
+
+
 async def mirar(pg, lang, Dc, deudas_n=True):
     """Progreso (la fila), la hoja abierta desde la fila, y el {n} de Deudas."""
     out = {}
     if deudas_n:
         out['n_deudas'] = await n_deudas(pg, Dc)
     await ir(pg, 'progress')
-    lab = sx(lang, 'int_row', year=HOY[:4])
-    out['fila'] = await pg.evaluate(FILA_PROG, lab)
+    # 6cb, 3: la tarjeta #intCard y su puerta «Ver tus intereses ›»; 6bf.6, 3: la sección del ahorro empieza en int_save
+    out['fila'] = await pg.evaluate(FILA_PROG, q(CARD[lang]['saves']))
     out['hoja'] = None
     if out['fila']:
-        if await pg.evaluate(ABRIR, lab):
+        if await pg.evaluate(ABRIR, q(CARD[lang]['see'])):
             await pg.wait_for_timeout(450)
             if await pg.evaluate("()=>__V.abierta()"):
-                out['hoja'] = await pg.evaluate(LEER, sx(lang, 'int_sec'))
+                out['hoja'] = await pg.evaluate(LEER, sec_de(lang))
     return out
 
 
@@ -506,13 +577,18 @@ def comparar(e, vi, lang, Dc, con_n=True):
     mal = []
     f = vi['fila']; h = vi['hoja']
     if f is None:
-        return ['sin fila «%s» en Progreso' % sx(lang, 'int_row', year=HOY[:4])]
+        return ['sin la tarjeta #intCard en Progreso (6cb, 3)']
     if cifra(f['val']) != e['total']:
-        mal.append(('fila_progreso', f['val'], e['total']))
+        mal.append(('tarjeta_total', f['val'], e['total']))
+    if not f['puerta'] or not f['puerta'].startswith(q(CARD[lang]['see'])):
+        mal.append(('tarjeta_sin_puerta', f['puerta']))                 # 6cb, 3: «al final "Ver tus intereses ›"»
     if h is None:
-        return mal + ['la hoja no abre desde la fila']
+        return mal + ['la hoja no abre desde «Ver tus intereses ›» (6cb, 3)']
     if h['title'] != sx(lang, 'int_h'):
         mal.append(('titulo', h['title'], sx(lang, 'int_h')))
+    viejas = [v for v in VIEJAS[lang] if q(v) in q(h['text'])]
+    if viejas:
+        mal.append(('textos_que_se_fueron', viejas))                    # 6bf.6 «Se van»
     top = [b for b in h['bigs'] if not b['after']]
     if not top:
         return mal + ['sin el total del año en grande']
@@ -527,26 +603,42 @@ def comparar(e, vi, lang, Dc, con_n=True):
     if fy and sum(v or 0 for _, v in fy) != cifra(top[0]['t']):
         mal.append(('filas_no_suman', fy, top[0]['t']))
     s = e['sec']
+    # 6cb, 3: la fila «Con tu plan te ahorrás» de la tarjeta, «solo con ahorro > 0», con el ahorro de la hoja
+    if s and s['tipo'] == 'ahorro' and s['ahorro'] > 0:
+        if cifra(f['ahorro']) != s['ahorro']:
+            mal.append(('tarjeta_ahorro', f['ahorro'], s['ahorro']))
+    elif f['ahorro'] is not None:
+        mal.append(('tarjeta_ahorro_que_no_va', f['ahorro'], s and s['tipo']))
+    nt = nota(lang)
+    hay_nota = nt in q(h['text'])
+    pedazos = [x for x in (sx(lang, 'int_from', month=MES_HOY[lang]), sx(lang, 'int_def')) if x in q(h['text'])]
     if s is None:
-        if h['sec'] or sx(lang, 'int_sec') in q(h['text']):
+        if h['sec'] or sx(lang, 'int_save') in q(h['text']) or pedazos:
             mal.append(('seccion_que_no_va', h['text'][-200:]))
         return mal
     if not h['sec']:
         return mal + [('sin_seccion', s['tipo'], h['text'][-200:])]
     sb = [b for b in h['bigs'] if b['after']]
     cmp_ = [r for r in h['runs'] if r['after']]
+    negrita = lambda fr: (h.get('hondo') or {}).get(fr, {}).get('fw', 0) >= 600
     if s['tipo'] == 'never':
         names = s['names']
         frase = sx(lang, 'int_never', name=names[0]) if len(names) == 1 else sx(lang, 'int_never_n', names=y_lista(Dc, names))
         if frase not in q(h['text']):
             mal.append(('frase_no_termina', frase, h['text'][-260:]))
+        elif not negrita(frase):
+            mal.append(('no_termina_sin_negrita', (h.get('hondo') or {}).get(frase)))     # 6bf.6, 3: «en negrita»
         if sb or any(r['lab'] in (sx(lang, 'int_plan'), sx(lang, 'int_min')) for r in cmp_ if not r['end']):
             mal.append(('no_termina_con_numeros', sb, cmp_))
+        if pedazos:
+            mal.append(('no_termina_con_nota', pedazos))                  # 6bf.6, 5: «En el caso "no termina" no sale ninguna nota»
         return mal
     if s['tipo'] == 'mismo':
         # B2: la frase solo con intereses y más de un mes por delante; si no, solo las filas (sin frase ni número grande)
         if s['frase'] and sx(lang, 'int_same') not in q(h['text']):
             mal.append(('sin_int_same', h['text'][-260:]))
+        elif s['frase'] and not negrita(sx(lang, 'int_same')):
+            mal.append(('int_same_sin_negrita', (h.get('hondo') or {}).get(sx(lang, 'int_same'))))   # 6bf.6, 3
         if not s['frase'] and sx(lang, 'int_same') in q(h['text']):
             mal.append(('int_same_que_no_va', s['plan'], s['mA'], h['text'][-260:]))
         if sb:
@@ -554,8 +646,8 @@ def comparar(e, vi, lang, Dc, con_n=True):
     else:
         if not sb or cifra(sb[0]['t']) != s['ahorro']:
             mal.append(('ahorro', sb[0]['t'] if sb else None, s['ahorro']))
-        elif sx(lang, 'int_slab') not in (q(sb[0]['next']), q(sb[0]['prev'])):
-            mal.append(('etiqueta_ahorro', sb[0]))
+        elif q(sb[0]['prev']) != sx(lang, 'int_save'):
+            mal.append(('int_save_no_esta_arriba', sb[0]))                # 6bf.6, 3: «int_save arriba, el ahorro en grande»
     rp = [r for r in cmp_ if not r['end'] and r['lab'] == sx(lang, 'int_plan')]
     rm = [r for r in cmp_ if not r['end'] and r['lab'] == sx(lang, 'int_min')]
     vp = cifra(rp[0]['val']) if rp else None; vm = cifra(rm[0]['val']) if rm else None
@@ -569,12 +661,15 @@ def comparar(e, vi, lang, Dc, con_n=True):
         ah = cifra(sb[0]['t']) if sb else 0
         if ah != vm - vp:
             mal.append(('ahorro_no_es_la_resta', ah, vm, vp))
-    en = [r for r in cmp_ if r['end']]
-    esp = [[sx(lang, 'int_plan'), tl_in(Dc, s['mA'])], [sx(lang, 'int_min'), tl_in(Dc, s['mB'])]]
-    if not en or en[0]['lab'] != sx(lang, 'int_end') or [[q(a), q(b)] for a, b in en[0]['lines']] != esp:
-        mal.append(('terminas', en[0] if en else None, esp))
-    if (s['tipo'] != 'mismo' or s['frase']) and sx(lang, 'int_note') not in q(h['text']):
-        mal.append(('sin_nota', h['text'][-200:]))
+    # 6bf.6, 4: «debajo del rótulo, en gris chico, int_end con tlIn(meses)»; el bloque «Terminás» de dos renglones se va
+    if any(r['end'] for r in h['runs']):
+        mal.append(('bloque_terminas_que_se_fue', [r for r in h['runs'] if r['end']]))
+    vistos = [rp[0]['sub'] if rp else None, rm[0]['sub'] if rm else None]
+    esp = [sx(lang, 'int_end', t=tl_in(Dc, s['mA'])), sx(lang, 'int_end', t=tl_in(Dc, s['mB']))]
+    if [q(x) for x in vistos] != esp:
+        mal.append(('terminas_bajo_el_rotulo', vistos, esp))
+    if (s['tipo'] != 'mismo' or s['frase']) and not hay_nota:
+        mal.append(('sin_nota', nt, h['text'][-200:]))                    # 6bf.6, 5: int_from + espacio + int_def
     if con_n and vi.get('n_deudas') is not None and vi['n_deudas'] != s['mA']:
         mal.append(('n_de_deudas_distinto', vi['n_deudas'], s['mA']))
     return mal
@@ -618,8 +713,8 @@ def seccion(h, lang):
     rp = next((cifra(r['val']) for r in cmp_ if not r['end'] and r['lab'] == sx(lang, 'int_plan')), None)
     rm = next((cifra(r['val']) for r in cmp_ if not r['end'] and r['lab'] == sx(lang, 'int_min')), None)
     sb = [b for b in h['bigs'] if b['after']]
-    en = next((r for r in cmp_ if r['end']), None)
-    linea = dict((q(a), q(b)) for a, b in en['lines']) if en else {}
+    # 6bf.6, 4: los meses van debajo de cada rótulo (int_end con tlIn); linea = {rótulo: el tlIn que se ve}
+    linea = {r['lab']: t_de(lang, r.get('sub')) for r in cmp_ if not r['end'] and r['lab'] in (sx(lang, 'int_plan'), sx(lang, 'int_min'))}
     return rp, rm, sb, linea, sx(lang, 'int_same') in q(h['text'])
 
 
@@ -680,13 +775,8 @@ async def c_referencia(S, R):
             y = REF.year_interest(st['payments'], st['debts'], HOY)
             vi = await mirar(pg, lang, Dc)
             h = vi['hoja'] or {'runs': [], 'bigs': [], 'sec': False, 'text': ''}
-            cmp_ = [r for r in h['runs'] if r['after']]
-            rp = next((cifra(r['val']) for r in cmp_ if not r['end'] and r['lab'] == sx(lang, 'int_plan')), None)
-            rm = next((cifra(r['val']) for r in cmp_ if not r['end'] and r['lab'] == sx(lang, 'int_min')), None)
-            sb = [b for b in h['bigs'] if b['after']]
-            en = next((r for r in cmp_ if r['end']), None)
-            linea = dict((q(a), q(b)) for a, b in en['lines']) if en else {}
-            info = {'n_deudas': vi.get('n_deudas'), 'plan': rp, 'min': rm, 'ahorro': sb[0]['t'] if sb else None, 'terminas': en, 'fila': vi['fila']}
+            rp, rm, sb, linea, _ = seccion(h, lang)                     # 6bf.6, 4: los meses bajo cada rótulo
+            info = {'n_deudas': vi.get('n_deudas'), 'plan': rp, 'min': rm, 'ahorro': sb[0]['t'] if sb else None, 'terminas': linea, 'fila': vi['fila']}
             bc, exA, exB = MES_BASE[mid]
             k = REF.plan_vs_minimum(bc['debts'], bc['budget'], bc['method'])
             info['ref_base'] = {'A': k['plan']['intereses'], 'mA': k['plan']['meses'], 'B': k['minimo']['intereses'], 'mB': k['minimo']['meses']}
@@ -699,6 +789,14 @@ async def c_referencia(S, R):
                 ok(R, f'{mid}_B_al_colon_{lang}', rm == k['minimo']['intereses'] and linea.get(sx(lang, 'int_min')) == tl_in(Dc, k['minimo']['meses']), info)
             if mid in QUIETO:
                 ok(R, f'{mid}_ahorro_quieto_{lang}', sb and cifra(sb[0]['t']) == QUIETO[mid], info)
+            # (devueltos a este bucle: desde 66af2682 corrían en el de VUELTA2 con el `mid` del último estado «mes»)
+            ok(R, f'{mid}_anio_{lang}', vi['fila'] and cifra(vi['fila']['val']) == y['total'] and h['bigs'] and cifra(h['bigs'][0]['t']) == y['total'],
+               {'ref': y['total'], **info})
+            ok(R, f'{mid}_a_meses_{lang}', vi.get('n_deudas') is not None and linea.get(sx(lang, 'int_plan')) == tl_in(Dc, vi['n_deudas']), info)
+            ok(R, f'{mid}_b_minimo_mayor_o_igual_{lang}', rp is not None and rm is not None and rm >= rp, info)
+            ok(R, f'{mid}_c_ahorro_es_la_resta_{lang}', rp is not None and rm is not None and (
+                (rm - rp > 0 and sb and cifra(sb[0]['t']) == rm - rp) or (rm == rp and not sb)), info)
+            R[f'info_{mid}_{lang}'] = info
         # segunda vuelta de la Revisión: R3, R4, R1 y B2-bis con el pago de este mes
         for vid, (c, modo) in VUELTA2.items():
             await cargar(pg, de(c, lang))
@@ -718,13 +816,6 @@ async def c_referencia(S, R):
             elif modo == 'b2bis':
                 ok(R, f'{vid}_240_y_240_sin_frase_{lang}', rp == 240 and rm == 240 and not sb and not frase and (vi.get('n_deudas') or 0) > 1, info)
             R[f'info_{vid}_{lang}'] = info
-            ok(R, f'{mid}_anio_{lang}', vi['fila'] and cifra(vi['fila']['val']) == y['total'] and h['bigs'] and cifra(h['bigs'][0]['t']) == y['total'],
-               {'ref': y['total'], **info})
-            ok(R, f'{mid}_a_meses_{lang}', vi.get('n_deudas') is not None and linea.get(sx(lang, 'int_plan')) == tl_in(Dc, vi['n_deudas']), info)
-            ok(R, f'{mid}_b_minimo_mayor_o_igual_{lang}', rp is not None and rm is not None and rm >= rp, info)
-            ok(R, f'{mid}_c_ahorro_es_la_resta_{lang}', rp is not None and rm is not None and (
-                (rm - rp > 0 and sb and cifra(sb[0]['t']) == rm - rp) or (rm == rp and not sb)), info)
-            R[f'info_{mid}_{lang}'] = info
 
 
 async def c_azar(S, R):
@@ -804,7 +895,9 @@ async def c_bordes(S, R):
                 extra.append(not e['none'] and e['total'] == 0 and vi['fila'] and cifra(vi['fila']['val']) == 0)
                 extra.append(sx(lang, 'int_lab') in q(h['text']) and sx(lang, 'int_none') not in q(h['text']))
             elif bid in ('corto', 'no_termina_plan', 'sin_saldo'):
-                extra.append(e['sec'] is None and vi['fila'] is not None and vi['hoja'] is not None and sx(lang, 'int_sec') not in q(h['text']))
+                # 6bf.6: sin sección del ahorro, ni int_save ni la nota (int_from, int_def)
+                extra.append(e['sec'] is None and vi['fila'] is not None and vi['hoja'] is not None and sx(lang, 'int_save') not in q(h['text'])
+                             and sx(lang, 'int_def') not in q(h['text']))
             elif bid in ('todo_este_mes', 'cero'):
                 extra.append(e['sec'] and e['sec']['tipo'] == 'mismo' and not e['sec']['frase'] and sx(lang, 'int_same') not in q(h['text'])
                              and not [b for b in h['bigs'] if b['after']] and sx(lang, 'int_plan') in q(h['text']))
@@ -813,16 +906,29 @@ async def c_bordes(S, R):
                 extra.append(e['sec'] and e['sec']['ahorro'] is not None and e['sec']['ahorro'] >= 0 and (not vis_ or cifra(vis_[0]['t']) >= 0))
             elif bid == 'solo_quitada':
                 extra.append(vi['fila'] is not None and cifra(vi['fila']['val']) == e['total'] == 4900 and 'Tarjeta vieja' in h['text'])
+            elif bid in ('guess_never', 'guess_ahorro'):
+                # 6bf.6, 6: «Si hay tasas supuestas (aprAssumed), en su propia línea gris: int_guess. Sale también en "no termina".»
+                # «su propia línea» = un elemento cuyo texto es la frase sola; con nota, va después de ella (5, después 6)
+                g = sx(lang, 'int_guess', name=GUESS_NAME, rate='36.48')
+                sola = g in (h.get('hondo') or {})
+                orden = h.get('orden') or []
+                despues = (bid == 'guess_never') or (nota(lang) in orden and g in orden and orden.index(nota(lang)) < orden.index(g))
+                extra.append(sola and despues)
+                if bid == 'guess_never':
+                    extra.append(e['sec'] and e['sec']['tipo'] == 'never' and nota(lang) not in q(h['text']))
+                else:
+                    extra.append(e['sec'] and e['sec']['tipo'] == 'ahorro')
             ok(R, f'{bid}_{lang}', not mal and all(extra), {'mal': mal, 'extra': extra, 'esperado': e, 'fila': vi['fila'], 'texto': h['text'][-300:]})
-        # sin deudas y sin pagos: no hay fila
+        # sin deudas y sin pagos: 6cb no dice si la tarjeta sale (6bf.3 decía que la fila no, y 6bf.6 reemplaza 6bf.3): solo se informa.
+        # La fila vieja «Intereses en {year}» no está en ningún caso (6cb, 3: «Reemplaza la fila»).
         await cargar(pg, base(lang)); await ir(pg, 'progress')
-        lab = sx(lang, 'int_row', year=HOY[:4])
-        fila = await pg.evaluate(FILA_PROG, lab)
-        palabra = sx(lang, 'int_row', year='').strip()
-        ok(R, f'vacio_sin_fila_{lang}', fila is None and not await pg.evaluate(HAY_TEXTO, palabra), {'fila': fila})
-        # control: el detector de la fila sí la ve con datos (que «sin fila» no sea por no saber buscar)
+        R[f'info_vacio_tarjeta_{lang}'] = await pg.evaluate(FILA_PROG, q(CARD[lang]['saves']))
+        vieja = {'es': 'Intereses en', 'en': 'Interest in'}[lang]
+        ok(R, f'vacio_sin_fila_vieja_{lang}', not await pg.evaluate(HAY_TEXTO, vieja + ' ' + HOY[:4]))
+        # control: el detector de la tarjeta sí la ve con datos (que «sin tarjeta» no sea por no saber buscar), y la fila vieja tampoco está
         await cargar(pg, de(BORDES['mismo'], lang)); await ir(pg, 'progress')
-        ok(R, f'control_detector_ve_la_fila_{lang}', await pg.evaluate(FILA_PROG, lab) is not None)
+        ok(R, f'control_detector_ve_la_tarjeta_{lang}', await pg.evaluate(FILA_PROG, q(CARD[lang]['saves'])) is not None
+           and not await pg.evaluate(HAY_TEXTO, vieja + ' ' + HOY[:4]))
 
 
 async def c_tip37(S, R):
@@ -853,8 +959,10 @@ GAPS = r"""(lab)=>{const N=__V.N,out=[];
  const B=document.getElementById('sheetBody');
  if(lab===null){for(const r of B.querySelectorAll('.runway')){const ls=[...r.querySelectorAll(':scope > *')].filter(x=>x.children.length>=2&&x!==r.firstElementChild);
    if(ls.length>=2)ls.forEach(l=>par(l.firstElementChild,l.lastElementChild,'terminas'));else par(r.firstElementChild,r.lastElementChild,'fila');}}
- else{for(const b of document.querySelectorAll('#view button')){if(N(b.innerText).startsWith(lab)){par(b.querySelector('.dl')||b.firstElementChild,b.querySelector('.val'),'progreso');}}}
- return {filas:out,W:innerWidth,dsw:document.documentElement.scrollWidth,dcw:document.documentElement.clientWidth};}"""
+ else{/* 6cb, 3: la tarjeta #intCard (rótulo y monto de cada fila de dos) en vez de la fila «Intereses en {year}» */
+   const c=document.getElementById('intCard');if(c){for(const e of c.querySelectorAll('*')){const k=e.children;if(k.length>=2&&k.length<=3&&!e.querySelector('.big')&&N(k[0].innerText)&&N(k[k.length-1].innerText)&&e.getBoundingClientRect().width>0.5)par(k[0],k[k.length-1],'progreso');}
+     const cr=c.getBoundingClientRect();out.card={l:cr.left,r:cr.right};}}
+ return {filas:out,card:out.card||null,W:innerWidth,dsw:document.documentElement.scrollWidth,dcw:document.documentElement.clientWidth};}"""
 
 
 async def c_desborde(S, R):
@@ -867,16 +975,15 @@ async def c_desborde(S, R):
                 for sid in ('ejemplo', 'largo', 'never2', 'mismo'):
                     e = de(EJ if sid == 'ejemplo' else LARGO if sid == 'largo' else BORDES[sid], lang); e['theme'] = tema
                     await cargar(pg, e); await ir(pg, 'progress')
-                    lab = sx(lang, 'int_row', year=HOY[:4])
-                    g = await pg.evaluate(GAPS, lab)
-                    if not g['filas']:
-                        malos.append({'estado': sid, 'sin_fila_progreso': True})
+                    g = await pg.evaluate(GAPS, 'card')                   # 6cb, 3: la tarjeta #intCard
+                    if not g['card'] or g['card']['r'] > g['W'] + .5 or g['card']['l'] < -.5:
+                        malos.append({'estado': sid, 'sin_tarjeta_o_fuera': g['card']})
                     for f in g['filas']:
-                        if f['gap'] is None or f['gap'] < 8 or f['valR'] > g['W'] + .5:
+                        if (f['gap'] is not None and f['gap'] < 8) or (f['valR'] is not None and f['valR'] > g['W'] + .5):
                             malos.append({'estado': sid, 'progreso': f})
                     if g['dsw'] > g['dcw'] + .5:
                         malos.append({'estado': sid, 'progreso_scroll': [g['dsw'], g['dcw']]})
-                    if not await pg.evaluate(ABRIR, lab):
+                    if not await pg.evaluate(ABRIR, q(CARD[lang]['see'])):
                         malos.append({'estado': sid, 'no_abre': True}); continue
                     await pg.wait_for_timeout(450)
                     if not await pg.evaluate("()=>__V.abierta()"):
@@ -888,16 +995,19 @@ async def c_desborde(S, R):
                     for f in g['filas']:
                         if (f['gap'] is not None and f['gap'] < 8) or (f['valR'] is not None and f['valR'] > g['W'] + .5):
                             malos.append({'estado': sid, 'fila': f})
-                    if len(g['filas']) < {'ejemplo': 7, 'largo': 3, 'never2': 1, 'mismo': 4}[sid]:   # filas del año + Con tu plan, Solo el mínimo y Terminás (dos renglones)
+                    # filas del año + Con tu plan y Solo el mínimo (6bf.6, 4: el bloque «Terminás» de dos renglones se va)
+                    if len(g['filas']) < {'ejemplo': 5, 'largo': 3, 'never2': 1, 'mismo': 2}[sid]:
                         malos.append({'estado': sid, 'pocas_filas': g['filas']})
                     R.setdefault('info_gap_minimo', {})[tg] = min([f['gap'] for f in g['filas'] if f['gap'] is not None] or [None]) if g['filas'] else None
                 ok(R, tg, not malos, malos[:6])
                 await S.cerrar()
 
 
-# 6bf.5 C5 (v7.108, spec 4544b351) agrega int_guess e int_guess_n a las 13 de 6bf.3: son 15
-CLAVES = ['int_row', 'int_h', 'int_lab', 'int_none', 'int_sec', 'int_slab', 'int_plan', 'int_min', 'int_end', 'int_note', 'int_never', 'int_never_n', 'int_same',
+# v7.111 · spec 6bf.6: las 14 claves int_* de la hoja (la tabla y las que siguen «sin cambio»); se van int_sec, int_slab, int_note (6bf.6
+# «Se van») e int_row (6cb, 3). Otras int_* solo pueden ser las de la tarjeta de 6cb, 3 (el spec no les da nombre: se juzgan por su texto).
+CLAVES = ['int_h', 'int_lab', 'int_none', 'int_save', 'int_plan', 'int_min', 'int_end', 'int_from', 'int_def', 'int_never', 'int_never_n', 'int_same',
           'int_guess', 'int_guess_n']
+SE_VAN = ['int_sec', 'int_slab', 'int_note', 'int_row']
 
 
 async def c_idioma(S, R):
@@ -905,12 +1015,19 @@ async def c_idioma(S, R):
     a = await pg.evaluate("()=>JSON.parse(JSON.stringify({es:I18N.es,en:I18N.en}))")
     ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
     ies = sorted(k for k in a['es'] if k.startswith('int_')); ien = sorted(k for k in a['en'] if k.startswith('int_'))
-    ok(R, 'int_las_15_del_spec_en_los_dos', ies == ien == sorted(CLAVES), {'es': ies, 'en': ien})
+    ok(R, 'int_las_14_de_6bf6_en_los_dos', all(k in ies and k in ien for k in CLAVES), {'faltan_es': [k for k in CLAVES if k not in ies], 'faltan_en': [k for k in CLAVES if k not in ien]})
+    ok(R, 'se_van_int_sec_slab_note_row', not [k for k in SE_VAN if k in a['es'] or k in a['en']], [k for k in SE_VAN if k in a['es'] or k in a['en']])
+    otras = [k for k in ies if k not in CLAVES]
+    tarjeta = {l: {q(v) for v in CARD[l].values()} for l in ('es', 'en')}
+    ok(R, 'otras_int_son_las_de_la_tarjeta_6cb', ies == ien and all(q(a[l][k]) in tarjeta[l] for k in otras for l in ('es', 'en')),
+       {k: (a['es'].get(k), a['en'].get(k)) for k in otras})
     for l in ('es', 'en'):
         dif = [(k, a[l].get(k), SPEC[l][k]) for k in CLAVES if q(a[l].get(k)) != q(SPEC[l][k])]
         ok(R, f'textos_del_spec_{l}', not dif, dif)
         R[f'info_comillas_tipograficas_{l}'] = [k for k in CLAVES if a[l].get(k) is not None and a[l].get(k) != SPEC[l][k] and q(a[l].get(k)) == q(SPEC[l][k])]
-    ok(R, 'espacio_fijo_antes_del_anio', all(' {year}' in (a[l].get('int_row') or '') for l in ('es', 'en')), [a['es'].get('int_row'), a['en'].get('int_row')])
+        # 6cb, 3: los cuatro textos de la tarjeta están en el diccionario (alguna clave los tiene)
+        vals = {q(v) for v in a[l].values() if isinstance(v, str)}
+        ok(R, f'textos_de_la_tarjeta_{l}', all(q(v) in vals for v in CARD[l].values()), [v for v in CARD[l].values() if q(v) not in vals])
 
 
 CASOS = [('ejemplo', c_ejemplo), ('referencia', c_referencia), ('azar', c_azar), ('azar-mes', c_azar_mes), ('bordes', c_bordes), ('tip37', c_tip37), ('desborde', c_desborde),

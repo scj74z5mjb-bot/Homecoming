@@ -259,21 +259,22 @@ async def caso_empate_paso5(b, port, nombre, js, quieta):
 async def caso_tour(b, port, lang):
     """Punto 3: el texto del paso 2 del recorrido de Progreso, exacto y en pantalla."""
     ctx, pg, errs = await pagina(b, port)
-    # sin pagos, Progreso no tiene «Deshacer el último pago» y el último paso es el del álbum (ct_prog2b); desde la v7.100 (spec 6az.3) es el 4 de 4
+    # sin pagos, Progreso no tiene «Deshacer el último pago» y el último paso es el del álbum (ct_prog2b); desde la v7.100 (spec 6az.3) era el 4 de 4;
+    # v7.111 · spec 6cb.4: con deudas sale el paso 2 «Tus intereses» y Progreso tiene 5 pasos: el del álbum es el 5 de 5
     await cargar(pg, "S=sample();S.payments=[]", lang)
     R = {'caso': 'tour-' + lang}
     R['texto_dicc'] = await pg.evaluate("(l)=>I18N[l].ct_prog2b_b", lang)
     R['ok_texto_exacto'] = R['texto_dicc'] == (ES_TOUR if lang == 'es' else EN_TOUR)
     R['ok_dicc_es_y_en'] = await pg.evaluate("(a)=>I18N.es.ct_prog2b_b===a[0]&&I18N.en.ct_prog2b_b===a[1]", [ES_TOUR, EN_TOUR])
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(500)
-    await pg.evaluate("startTour('progress',3)"); await pg.wait_for_timeout(1500)   # v7.100 · spec 6az.3: el del álbum es el paso 4 de 4
+    await pg.evaluate("startTour('progress',4)"); await pg.wait_for_timeout(1500)   # spec 6cb.4: el del álbum es el paso 5 de 5 (antes 4 de 4)
     vis = await pg.evaluate("""()=>{const e=document.getElementById('tourB');if(!e)return null;const r=e.getBoundingClientRect(),cs=getComputedStyle(e),
         tt=document.getElementById('tour');return{txt:e.textContent.trim(),t:(document.getElementById('tourT')||{}).textContent,
         visible:r.width>0&&r.height>0&&cs.visibility!=='hidden'&&+getComputedStyle(tt).opacity>0.5&&r.bottom<=innerHeight&&r.top>=0,
         n:(document.getElementById('tourN')||{}).textContent}}""")
     R['en_pantalla'] = vis
     R['ok_control_paso_del_album'] = bool(vis) and vis['t'] == await pg.evaluate("t('ct_prog2b_t')")
-    R['ok_se_ve_en_el_paso2'] = bool(vis) and vis['visible'] and vis['txt'] == (ES_TOUR if lang == 'es' else EN_TOUR) and vis['n'].startswith('4')
+    R['ok_se_ve_en_el_paso2'] = bool(vis) and vis['visible'] and vis['txt'] == (ES_TOUR if lang == 'es' else EN_TOUR) and vis['n'].startswith('5')
     R['errores'] = errs
     await ctx.close()
     return R
