@@ -236,16 +236,18 @@ async def main():
       for _ in range(R['info_consejos_deudas_pasos']-2): await pg.click('#tourNext'); await pg.wait_for_timeout(1100)
       await pg.click('#tourNext'); await pg.wait_for_timeout(500)
       R['consejos_listo']=await pg.evaluate("tourI<0&&S.tips.debts===true&&!S.tourStep")
-      # en el último consejo, tocar lo iluminado («Deshacer el último pago» en Progreso) los da por vistos, aunque abra una confirmación
+      # en el último consejo, tocar lo iluminado los da por vistos, aunque abra una hoja o una confirmación. v7.111 · spec 6cb.3: el último
+      # paso de Progreso es siempre «Tu álbum» (#stkCard, su fila abre la hoja del álbum); hasta la v7.110 era «Deshacer el último pago»
       await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(1400)
-      for _ in range(await pg.evaluate('tourL.length-1')-1): await pg.click('#tourNext'); await pg.wait_for_timeout(1100)   # v7.100 · spec 6az.3: Progreso tiene 4 pasos; el último sigue siendo «Deshacer el último pago»
+      for _ in range(await pg.evaluate('tourL.length-1')-1): await pg.click('#tourNext'); await pg.wait_for_timeout(1100)   # v7.100 · spec 6az.3: Progreso tiene 4 pasos; desde 6cb.3 el último es «Tu álbum»
       await pg.click('#tourNext')
       await pg.wait_for_timeout(1100)   # spec 6l T5 (Wilmer, 6 oct: el viaje de 0,5 s): «Siguiente» apaga 120 ms, la página viaja 550 ms y el paso enciende en 200 ms; con 500 ms el toque caía en lo oscuro con la página todavía andando (11 de 16 veces no abría la confirmación)
-      q=await pg.evaluate("(()=>{const e=tourEl(),r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [e.dataset.action,r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2]})()")
-      await pg.mouse.click(q[1],q[2]); await pg.wait_for_timeout(500)
-      pide=await pg.evaluate("askOpen()&&tourI<0&&S.tips.progress===true&&!S.tourStep")
-      await pg.click('#confirmNo'); await pg.wait_for_timeout(900)
-      R['consejos_ultimo_iluminado_listo']=[q[0],pide,await pg.evaluate("tourI<0&&!askOpen()")]==['undo-pay',True,True]
+      q=await pg.evaluate("(()=>{const L=tourEl(),e=L&&(L.matches('[data-action]')?L:L.querySelector('[data-action]'));if(!e)return [L&&L.id,null,null];const r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [L.id||e.dataset.action,r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2,e.dataset.action]})()")
+      if q[1] is not None: await pg.mouse.click(q[1],q[2]); await pg.wait_for_timeout(500)
+      pide=await pg.evaluate("(sheetOpen()||askOpen())&&tourI<0&&S.tips.progress===true&&!S.tourStep")
+      R['info_consejos_ultimo']=[q[0],q[3] if len(q)>3 else None,pide]
+      await pg.evaluate("if(askOpen())document.getElementById('confirmNo').click();else if(sheetOpen())closeSheet()"); await pg.wait_for_timeout(900)
+      R['consejos_ultimo_iluminado_listo']=[q[0],q[3] if len(q)>3 else None,pide,await pg.evaluate("tourI<0&&!askOpen()&&!sheetOpen()")]==['stkCard','album',True,True]
       # en un consejo que no es el último, lo iluminado que abre una hoja (Tu plata sin gastos básicos) sigue en el siguiente al cerrarla
       await pg.evaluate("S.essentials=0;save();render()"); await pg.click('.tabs [data-tab=savings]'); await pg.wait_for_timeout(1400)
       q=await pg.evaluate("(()=>{const L=tourEl(),e=L.matches('[data-action]')?L:L.querySelector('[data-action]');if(!e)return null;const r=e.getBoundingClientRect(),h=document.getElementById('tourHole').getBoundingClientRect();return [e.dataset.action,r.left+r.width/2,(Math.max(r.top,h.top)+Math.min(r.bottom,h.bottom))/2,tourI]})()")
