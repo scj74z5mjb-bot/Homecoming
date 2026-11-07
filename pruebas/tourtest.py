@@ -614,6 +614,11 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             mo.observe(v,{attributes:true,attributeFilter:['class'],subtree:true});})()""")
           await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(1500)
           await pg.evaluate("if(tourI<0&&window.__pop===null)window.scrollTo(0,document.documentElement.scrollHeight)")   # como antes: la página espera al fondo
+          # v7.111 · spec 6cb («#jarHero sin el dibujo del tarrito»; «La animación del tarrito que se llena por niveles ya no se ve en Progreso»): sin tarrito no
+          # hay jar-pop que esperar; se toca «¿Cómo funciona esta pantalla?» desde el fondo, igual que antes, y se mide lo mismo (marco pegado a #jarHero
+          # mientras se abre el paso, en reposo, sin tapar, sin vaivén). «tarrito_lleno» ya no aplica (queda None)
+          sin_tarrito=await pg.evaluate("!document.querySelector('#jarHero .jar-r,#jarHero svg')")
+          if sin_tarrito: await pg.evaluate("if(window.__pop===null){window.__pop=performance.now();document.querySelector('[data-tt=progress]').click()}")
           try: await pg.wait_for_function("window.__pop!==null",timeout=6000); al_llenarse=await pg.evaluate("typeof window.__pop==='number'&&tourI>=0")
           except Exception: al_llenarse=False
           await pg.wait_for_timeout(2500)
@@ -629,14 +634,14 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
           abajo=[round(f['m'][3]-f['j'][1],1) for f in rec]   # la raya de abajo medida desde el tope de #jarHero: quieta entre cuadros
           if cabe: abajo_mal=max(abs(f['m'][3]-(f['j'][3]+P)) for f in rec) if rec else 999
           else: abajo_mal=(max(abajo)-min(abajo)) if abajo else 999
-          popo=await pg.evaluate("!!document.querySelector('#jarHero.full')")
+          popo=None if sin_tarrito else await pg.evaluate("!!document.querySelector('#jarHero.full')")
           ys=[f['sy'] for f in rec]; dirs=[b-a for a,b in zip(ys,ys[1:]) if abs(b-a)>=1]
           vuelve=any((x>0)!=(dirs[0]>0) for x in dirs) if dirs else False
           ds=[lados_j(f) for f in rec] or [999]   # sin cuadros (el recorrido no se abrió): falla, no se cae
           R.setdefault('tarrito_tapa_cuadros',{})[f'{W}_{tema}']=[{'t':round(f['t']-rec[0]['t']),'m':[round(x) for x in f['m']],'c':[round(x) for x in f['c']],'co':f.get('co'),'op':f.get('op')} for f in rec if tapa_j(f)][:4]
           res[f'{W}_{tema}']={'cuadros':len(rec),'peor_desfase_px':max(ds) if ds else None,'abajo':'entero' if cabe else 'cortado (no cabe)','peor_abajo_px':round(abajo_mal,2),
                               'reposo':fin,'reposo_bien':reposo_bien,'pagina_vuelve':vuelve,'tarrito_lleno':popo,'tapa':sum(1 for f in rec if tapa_j(f)),'al_llenarse':al_llenarse}
-          if not popo or not al_llenarse or not rec or max(ds)>1 or abajo_mal>1 or not reposo_bien or vuelve or res[f'{W}_{tema}']['tapa'] or errs: malos.append(('tarrito',W,tema,res[f'{W}_{tema}'],errs))
+          if (popo is False) or not al_llenarse or not rec or max(ds)>1 or abajo_mal>1 or not reposo_bien or vuelve or res[f'{W}_{tema}']['tapa'] or errs: malos.append(('tarrito',W,tema,res[f'{W}_{tema}'],errs))
           await ctx.close()
       R['tarrito']=res
 
@@ -661,6 +666,12 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             termina=[await quieto(pg)]
             if como=='listo':
               for k in range(n-1): await pg.click('#tourNext'); await pg.wait_for_timeout(700); termina.append(await quieto(pg))   # v7.70: el viaje al paso siguiente terminó antes de grabar
+            else:
+              # v7.111 · spec 6cb: #jarHero sin el tarrito es bajo, y a 430 × 751 el paso 1 de Progreso cabe sin bajar la página (antes=0: no hay qué medir).
+              # «Saltar» se toca en el primer paso que dejó la página bajada (con «Siguiente», sin llegar al último); si ninguno, falla como antes (antes>0)
+              k=0
+              while await pg.evaluate(PY)<=0 and k<n-2: await pg.click('#tourNext'); await pg.wait_for_timeout(700); termina.append(await quieto(pg)); k+=1
+            paso=await pg.evaluate("tourI")
             await pg.evaluate(CUADROS); antes=await pg.evaluate(PY)
             await pg.click('#tourNext' if como=='listo' else '#tourSkip'); await pg.wait_for_timeout(1300)
             s_=await pg.evaluate("__s"); d=[abs(y-x) for x,y in zip(s_,s_[1:])]
@@ -670,7 +681,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             await pg.evaluate("new Promise(r=>{const f=()=>{if(scrollY<=0)return r();scrollBy(0,-20);requestAnimationFrame(f);};requestAnimationFrame(f)})"); await pg.wait_for_timeout(200)
             t_=await pg.evaluate("__t"); sube=max([x-y for x,y in zip(t_,t_[1:])] or [0]); pad=await pg.evaluate("document.getElementById('view').style.paddingBottom")
             clave=f'{W}_{tema}_{mov}_{tb}_{como}'
-            res[clave]={'antes':antes,'abierto':abierto,'max_por_cuadro':max(d),'total':round(abs(s_[-1]-s_[0]),1),'cerrado':cerrado,'subir_max_por_cuadro':sube,'relleno_al_final':pad,'termina':termina}
+            res[clave]={'antes':antes,'paso':paso,'abierto':abierto,'max_por_cuadro':max(d),'total':round(abs(s_[-1]-s_[0]),1),'cerrado':cerrado,'subir_max_por_cuadro':sube,'relleno_al_final':pad,'termina':termina}
             if not (abierto and cerrado and antes>0 and max(d)<2 and abs(s_[-1]-s_[0])<2 and sube<=20.5 and pad=='' and all(termina)): malos.append(('final',clave,res[clave]))
           # Hoy: desde el paso 3 bajado, «Siguiente» al 4 (la pestaña) y «Listo»
           # v7.70 · abierto, sin arreglar (de la app, no de la prueba; el límite no se toca): «Listo» sube 600 px en 300 ms con la curva (.25,.8,.25,1), que arranca
