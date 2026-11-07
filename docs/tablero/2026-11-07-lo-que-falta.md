@@ -1,6 +1,6 @@
-# Lo que falta para la beta (7 nov, 08:00Z)
+# Lo que falta para la beta (7 nov, 09:25Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero) y de las ramas a las 08:00Z. **Faltan 23 filas.** En beta-prueba está la v7.111 (06:49Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero) y de las ramas a las 09:25Z. **Faltan 23 filas.** En beta-prueba está la v7.111 (06:49Z).
 
 ## Te toca a vos (domingo 8 nov, 01:00Z)
 Las preguntas están en `/mnt/project-files/app/preguntas-domingo/LEEME.md`:
@@ -17,7 +17,7 @@ Las preguntas están en `/mnt/project-files/app/preguntas-domingo/LEEME.md`:
 - **v7.111:** P111 y P113 (intereses), P117 (Progreso Y2) y P120 a P122 (la hoja de ahorro Q). Trae otro arreglo de P107.
 
 ## App, sin esperarte (en orden)
-1. K063: la Revisión del inventario completo (el hueco 10 ya tiene prueba).
+1. K063: la Revisión cerró el inventario. Faltan pruebas para 9 cifras y arreglar 10 pruebas en rojo.
 2. K066: el PRO no viaja en el respaldo. Arreglado en la v7.112, con prueba; falta la revisión.
 3. P007: el color de cada deuda en sus barritas (ya decidido).
 4. P010: la v7.74 «Lista» (U4 del spec: «Contanos», la guía y la encuesta; ya decidido).
