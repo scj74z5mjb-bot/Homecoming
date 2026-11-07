@@ -5522,6 +5522,16 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 - También solo para «solo el mínimo», con o sin `short`: lo pagado se suma al céntimo (`cents`), no redondeado (caso k291: ₡0.50 contaba como pagado de más). Sin `short` puede mover «Solo el mínimo» ₡1 a ₡3 (Fable: 11 de 318 estados); es el número exacto.
 - No cambia: tu plan, «Terminás», «Lo de más va a», «Esa plata va a» ni el paso 5 (siguen con la base de F5 A).
 
+### 6bj.3 · K046 otra vez: el arreglo de 6be.1 no funciona en el iPhone (Wilmer, 7 nov 02:18:30Z, «Se sigue partiendo»)
+- **Lo vio Wilmer** con la v7.110, iOS 26, de noche, foco en «Gustitos» con el teclado numérico: la hoja termina en la barra flotante (˄ ˅ ✓); entre la barra y el teclado se ve Tu plata («Lo que te queda ₡41,292») y detrás del teclado, que es transparente, «₡23,708».
+- **Por qué (hipótesis, no comprobada en el iPhone):** el relleno de 6be.1 va pegado al borde de abajo de la pantalla con el alto del teclado (`innerHeight` menos lo visible). Si en iOS 26 la pantalla misma se achica con el teclado, ese alto da casi 0 y lo que se ve debajo es la página, que sigue más abajo.
+- **Arreglo, sin depender de esa medida:**
+  - el relleno empieza donde termina lo visible (`visualViewport`) y baja un alto de pantalla entero, aunque se salga;
+  - con una hoja de pantalla entera (las de `PANT`, como «Cuánto va a cada grupo») y el teclado abierto, la página de atrás (`.app`, las pestañas y la sombra) se esconde y el fondo de la página es el de la hoja (`--card`). Con la hoja encima no se ve la diferencia; al cerrar el teclado vuelve todo.
+- No cambia el tamaño ni el lugar de la hoja, ni 6aw.2 b y c. Sin texto nuevo.
+- **Prueba (la escribe otro):** en WebKit y en Chromium, a 440 × 956 con el teclado simulado de dos formas: (a) como 6aw.5 (`visualViewport` más chico, la pantalla igual) y (b) la pantalla misma más baja. En las dos: el relleno va desde el borde de abajo de lo visible hasta al menos un alto de pantalla más abajo; con «Cuánto va a cada grupo», `.app` y las pestañas no se ven y el fondo de la página es `--card`; al cerrar el teclado todo vuelve. Tiene que fallar con la v7.110.
+- **No queda hecho** hasta otra captura de Wilmer en su iPhone.
+
 ### 6bj.2 · A2 de la Revisión xhigh: la hoja del historial se dibuja otra vez al deshacer
 - «Deshacer el último pago», dentro de la hoja «Historial de pagos», deja la hoja al día: sin la fila deshecha y con «Pagaste en total» nuevo. Si ya no quedan pagos, la hoja se cierra. Sin texto nuevo.
 
