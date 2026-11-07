@@ -5518,7 +5518,8 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 ### 6bj.1 · A1 de la Revisión xhigh: «Solo el mínimo» no cuenta dos veces el pago de este mes
 - Arreglo contra 6bf.2 («solo el mínimo» desde la base del mes, con solo mínimos también este mes). No es regla nueva.
 - Cuándo fallaba: hay pagos este mes y la plata del mes no cubre los mínimos de la base (`short`). La base de F5 A toma todo lo pagado como «pagado de más», y «solo el mínimo» restaba el mínimo de este mes otra vez. Caso k558: «Solo el mínimo terminás en 1 mes · ₡4,092» contra tu plan, 2 meses · ₡4,946.
-- Ahora, solo para «solo el mínimo» (`minVsPlan`): con `short`, lo pagado de más es lo pagado menos el mínimo de la deuda (`dueMin` de la base). Lo pagado se suma al céntimo (`cents`), no redondeado (caso k291: ₡0.50 contaba como pagado de más).
+- Ahora, solo para «solo el mínimo» (`minVsPlan`): con `short`, lo pagado de más es lo pagado menos el mínimo de la deuda (`dueMin` de la base).
+- También solo para «solo el mínimo», con o sin `short`: lo pagado se suma al céntimo (`cents`), no redondeado (caso k291: ₡0.50 contaba como pagado de más). Sin `short` puede mover «Solo el mínimo» ₡1 a ₡3 (Fable: 11 de 318 estados); es el número exacto.
 - No cambia: tu plan, «Terminás», «Lo de más va a», «Esa plata va a» ni el paso 5 (siguen con la base de F5 A).
 
 ### 6bj.2 · A2 de la Revisión xhigh: la hoja del historial se dibuja otra vez al deshacer
