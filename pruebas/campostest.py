@@ -73,6 +73,8 @@ async def main():
       await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(300); await pg.fill('#pTotal','100000'); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','0'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)   # v7.59 (U2): «Intereses incluidos» trae el interés del mes; aquí se quiere todo a capital
       pagado=await pg.evaluate("S.debts[0].balance")
       await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(400)
+      # v7.111 · spec 6cb: «Deshacer el último pago» pasa al final de la hoja «Historial de pagos» (shPays); antes estaba en la tarjeta de Progreso
+      await pg.evaluate("(()=>{const b=document.querySelector('#view [data-action=pays]');if(b&&!document.querySelector('#view [data-action=undo-pay]'))b.click()})()"); await pg.wait_for_timeout(400)
       await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
       vuelta=await pg.evaluate("S.debts[0].balance"); await pg.reload(); await pg.wait_for_timeout(500); recarga=await pg.evaluate("S.debts[0].balance")
       R['a2_normal']={'antes':antes['bal'],'pagado':pagado,'deshacer':vuelta,'recargar':recarga}
