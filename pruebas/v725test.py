@@ -18,7 +18,9 @@ MONEY="s=>+String(s).replace(/[^\\d]/g,'')"
 # v7.64 · spec 6m.4 g: «Tu plan» (#planCard) y «Cuánto va a cada deuda este mes» (#splitCard) son dos tarjetas; las frases de la suma y del reparto viven en la segunda, las del plan en la primera. El texto se lee de las dos juntas
 LIMPIO="""()=>{const x=document.body.innerText;return !/Infinity|NaN|undefined|\\{[a-z_]+\\}/.test(x)}"""
 
-JARM="""(async(f)=>{const h=document.getElementById('jarHero');h.querySelector('.jar-r').outerHTML=jarArt(f);const b=h.querySelector('.jar-r .jar-body');await b.decode();const c=document.createElement('canvas');c.width=b.naturalWidth;c.height=b.naturalHeight;const x=c.getContext('2d');x.drawImage(b,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bb=d[i+2];if(r+g+bb<200)dark++;else if(r>235&&g>228&&bb>215)cream++;else if(r>225&&g>150&&g<200&&bb<150)apr++;}return {p:b.complete&&b.naturalWidth>0,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid'),lv:+h.querySelector('.jar-r').dataset.lv}})"""  # v7.41: cuenta píxeles del nivel del tarrito
+# v7.111 · spec 6cb, 2: #jarHero ya no tiene el dibujo del tarrito; el mismo jarArt sale en el aviso de logro (6cb.1). Si #jarHero no lo tiene, se dibuja
+# en una caja aparte dentro de #view (mismos estilos y tema) y se mide igual
+JARM="""(async(f)=>{let h=document.getElementById('jarHero');if(!h||!h.querySelector('.jar-r')){h=document.createElement('div');h.innerHTML='<div class="jar-r"></div>';(document.getElementById('view')||document.body).appendChild(h);}h.querySelector('.jar-r').outerHTML=jarArt(f);const b=h.querySelector('.jar-r .jar-body');await b.decode();const c=document.createElement('canvas');c.width=b.naturalWidth;c.height=b.naturalHeight;const x=c.getContext('2d');x.drawImage(b,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bb=d[i+2];if(r+g+bb<200)dark++;else if(r>235&&g>228&&bb>215)cream++;else if(r>225&&g>150&&g<200&&bb<150)apr++;}return {p:b.complete&&b.naturalWidth>0,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid'),lv:+h.querySelector('.jar-r').dataset.lv}})"""  # v7.41: cuenta píxeles del nivel del tarrito
 async def main():
   R={}
   async with async_playwright() as p:
@@ -153,12 +155,16 @@ async def main():
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
     R['hours']={'floor':h,'payHours':rows,'hoy_deuda':hoy_h,'suma_horas_por_deuda':hoy_deuda,**prog}
     R['hours_match']=h==rows==prog['jar']==prog['rows'] and hoy_h==hoy_deuda>0
+    # v7.111 · spec 6cb: «Deshacer el último pago» pasa al final de la hoja «Historial de pagos» (shPays); si sigue en Progreso (antes), se usa ahí
+    await pg.evaluate("(()=>{if(!document.querySelector('#view [data-action=undo-pay]')){const h=document.querySelector('#view [data-action=pays]');if(h)h.click();}})()"); await pg.wait_for_timeout(400)
     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     R['undo_exact']=await pg.evaluate("S.debts[0].balance===620000&&S.payments.length===5")
     # con céntimos: 6,874,207.80 − 1,753,398.23 y deshacer vuelve exacto (sumar sin redondear daba 6874207.800000001)
     await estado(pg,'S.debts[0].balance=6874207.8')
     await pg.evaluate("shPay('d1',0)"); await pg.wait_for_timeout(350); await pg.fill('#pTotal','1753398.23'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(200)
+    # v7.111 · spec 6cb: «Deshacer el último pago» pasa al final de la hoja «Historial de pagos» (shPays); si sigue en Progreso (antes), se usa ahí
+    await pg.evaluate("(()=>{if(!document.querySelector('#view [data-action=undo-pay]')){const h=document.querySelector('#view [data-action=pays]');if(h)h.click();}})()"); await pg.wait_for_timeout(400)
     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     R['undo_exact_cents']=await pg.evaluate("S.debts[0].balance")==6874207.8
     R['errors_4']=errs; await ctx.close()
@@ -316,6 +322,8 @@ async def main():
     R['rev_earned_before']=await pg.evaluate("['fund2','h40'].every(id=>S.earned.includes(id))") is False  # con estos datos no se ganan al entrar
     await estado(pg,"",tb='progress')
     await pg.evaluate("S.fund.balance=800000;S.salary=5000000;save();render()"); await pg.wait_for_timeout(200)
+    # v7.111 · spec 6cb: «Deshacer el último pago» pasa al final de la hoja «Historial de pagos» (shPays); si sigue en Progreso (antes), se usa ahí
+    await pg.evaluate("(()=>{if(!document.querySelector('#view [data-action=undo-pay]')){const h=document.querySelector('#view [data-action=pays]');if(h)h.click();}})()"); await pg.wait_for_timeout(400)
     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     R['rev_undo_keeps_stickers']=await pg.evaluate("['fund2','h40'].every(id=>S.earned.includes(id))")
     # fecha vacía o futura: hoy; aviso de horas = vista previa = lo que suben las horas en casa (también con fecha vieja); no sube la página
@@ -413,6 +421,8 @@ async def main():
     await pg.evaluate("S.salary=2500000;save();render()"); await pg.wait_for_timeout(200)
     await pg.evaluate("shPay('d3',215000)"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','88000'); await pg.fill('#pIns','18000'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(200)
+    # v7.111 · spec 6cb: «Deshacer el último pago» pasa al final de la hoja «Historial de pagos» (shPays); si sigue en Progreso (antes), se usa ahí
+    await pg.evaluate("(()=>{if(!document.querySelector('#view [data-action=undo-pay]')){const h=document.querySelector('#view [data-action=pays]');if(h)h.click();}})()"); await pg.wait_for_timeout(400)
     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     R['rev2_undo_gave']=await pg.evaluate("S.earned.includes('h40')&&achievements().find(a=>a.id==='h40').ok")
     # el pago nuevo anota qué stickers trajo y deshacerlo los quita
@@ -420,6 +430,8 @@ async def main():
     await pg.evaluate("shPay('d2',165000)"); await pg.wait_for_timeout(300); await pg.evaluate("document.querySelectorAll('#sheet details').forEach(x=>x.open=true)"); await pg.fill('#pInt','96000'); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
     gave=await pg.evaluate("S.payments[S.payments.length-1].gave")
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(200)
+    # v7.111 · spec 6cb: «Deshacer el último pago» pasa al final de la hoja «Historial de pagos» (shPays); si sigue en Progreso (antes), se usa ahí
+    await pg.evaluate("(()=>{if(!document.querySelector('#view [data-action=undo-pay]')){const h=document.querySelector('#view [data-action=pays]');if(h)h.click();}})()"); await pg.wait_for_timeout(400)
     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     R['rev2_gave']=gave
     R['rev2_gave_undone']='pay1' in gave and await pg.evaluate("!S.earned.includes('pay1')")
