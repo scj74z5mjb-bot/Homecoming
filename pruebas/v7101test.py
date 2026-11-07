@@ -869,6 +869,10 @@ CLAVES_DESPUES = {'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_
                   # v7.111 · spec 6bf.6: int_save, int_from e int_def son «(nueva)» en su tabla; 6cb, 3: los textos de la tarjeta «Tus intereses»
                   # («pagaste este año», «Con tu plan te ahorrás», «Ver tus intereses»; el spec no nombra sus claves). Los textos los mide v7106test
                   'int_save', 'int_from', 'int_def', 'int_paid_y', 'int_saves', 'int_see',
+                  # v7.112 · spec U4 («Contanos», textos aprobados por Wilmer; nota en el spec, línea ~1789): las claves fb_*; el texto lo mide v7112/u4_contanos.py
+                  'fb_auto', 'fb_auto_off', 'fb_copied', 'fb_copy', 'fb_day', 'fb_door', 'fb_door_sub', 'fb_empty', 'fb_h', 'fb_hint', 'fb_night', 'fb_q', 'fb_wa',
+                  # v7.112 · spec 6bk.3 (Wilmer eligió T, 7 nov 08:59:28Z): el motivo de la hoja de ahorro; el texto lo mide v7112/t_ahorro_motivo.py
+                  'cah_ok', 'cah_no', 'cah_no_go', 'cah_done',
                   # v7.111 · spec 6cb.4 (Wilmer 7 nov 01:44:23Z, B): el paso «Tus intereses» del recorrido de Progreso; el texto lo mide v7100/textos.py
                   'ct_prog_int_t', 'ct_prog_int_b',
                   # 6cb.4, corrección (Wilmer 7 nov 04:46:15Z): el paso sin la promesa del ahorro
