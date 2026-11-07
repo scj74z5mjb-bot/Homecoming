@@ -652,3 +652,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 02:21:21Z (cmsg_0133ZathTTJuAGqCPyYETvPG3N4wkHYLbwAHdpMkCkNpY7): hoja de ahorro: el botón sin cifra, botón de atrás, la cifra repetida (P120–P122).
 - 04:17:14Z (cmsg_0133ZathTTJuAGqCPyYETvPG41X9fJGfU2mqwA3fo7kaGd): «q». La sugerencia entera como caja tocable, con el ₡10,000 arriba.
 - 04:35:43Z (cmsg_0133ZathTTJuAGqCPyYETvPG9CfYvyZztw7HTaDGFqj2zr): «perfecto», sobre las fotos de la Q construida (Chromium, no iPhone).
+- 04:46:15Z (cmsg_0133ZathTTJuAGqCPyYETvPGLxGwtCxCtZtpmzTbRsD6gd): «con promesa SOLO si hay monto para ahorrar pero si no, sin promesa». Paso «Tus intereses» del recorrido de Progreso.
