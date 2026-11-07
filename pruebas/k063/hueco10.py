@@ -29,7 +29,8 @@ Las cuentas (en céntimos enteros; reloj fijo 28 oct 2026, 10:00 en Costa Rica):
 
 Casos:
   k10-siguiente  Progreso › «Siguiente paso · faltan …» y su hoja (título, monto grande, Tenés hoy, Te faltan, Ahorro al mes, Llegás):
-                 semana, un mes, el margen de ₡0,005, sin ahorro al mes, a más de 50 años, con los tres meses
+                 semana, un mes, el margen de ₡0,005, sin ahorro al mes, a más de 50 años, con los tres meses, con ₡0,50 al mes (menos de ₡1)
+                 y con el reloj el 31 de octubre (el mes cuenta desde el día 1)
   k10-camino     Hoy › cajita del % (con un pago al mes que no alcanza), Progreso › «Cuánto del camino llevás › {pct}%» y su hoja: «{paid} pagados de {total} · {pct}% pagado», «Semanas con pagos»,
                  «Pagos anotados» (13.59999 % → 14, hacia abajo 13; 6 pagos en 4 semanas)
   k10-porpagar   «Pagos de este mes»: «Por pagar» grande, «Pagaste {monto}» y las filas, con una fila pagada, una a medias (₡5,000.70) y una sin
@@ -37,19 +38,21 @@ Casos:
   k10-historial  Progreso › «Historial de pagos · {n}» y su hoja: cada fila (nombre, fecha, monto, horas) y lo de arriba, con céntimos,
                  intereses, póliza, un pago de 2025 y uno de una deuda quitada
 
-Prueba de que puede fallar (7 nov 2026, v7.111 2a312312, Chromium 1243, letra del contenedor; un cambio por copia, que sale UNA vez en
+Prueba de que puede fallar (7 nov 2026, v7.111 2a312312; n2 y n7 agregados por la revisión del 7 nov, Chromium 1243, letra del contenedor; un cambio por copia, que sale UNA vez en
 index.html; «rojo» = la prueba falla con el mutante en esas claves, y con la app sin cambio pasa):
   | #   | mutante (antes → después)                                                                  | resultado (claves en false)                       |
   |-----|--------------------------------------------------------------------------------------------|---------------------------------------------------|
-  | s1  | savNext: `const miss=Math.ceil(nxt[0]-f)` → `Math.round(…)`                                | rojo: fila y hoja_filas de semana, sin_mes, lejos (6) |
-  | s2  | savNext: `d.setMonth(d.getMonth()+n)` → `…+n+1)` (+1 mes)                                  | rojo: hoja_filas de semana, mes, margen (3)       |
+  | s1  | savNext: `const miss=Math.ceil(nxt[0]-f)` → `Math.round(…)`                                | rojo: fila y hoja_filas de semana, sin_mes, lejos, menos_de_1, dia31 (10) |
+  | s2  | savNext: `d.setMonth(d.getMonth()+n)` → `…+n+1)` (+1 mes)                                  | rojo: hoja_filas de semana, mes, margen, dia31 (4) |
   | s3  | savNext: `f<x[0]-.005` → `f<x[0]` (sin el margen)                                          | rojo: fila, hoja_titulo y hoja_filas de margen (3) |
   | s4  | savNext: `amt:Math.ceil(nxt?nxt[0]:goal)` → `Math.round(…)`                                | rojo: hoja_titulo de margen y listo, fila de listo (3) |
-  | s5  | hoja: `c(t('sn_miss'),money(x.miss))` → `money(x.miss+1)`                                  | rojo: hoja_filas de los 5 con faltan (5)          |
-  | s6  | hoja: `c(t('f_fundm'),money(S.fund.monthly))` → `…+1`                                      | rojo: hoja_filas de semana, mes, margen (3)       |
-  | s7  | Progreso: `t('sav_miss',{amount:money(sn.miss)})` → `money(sn.miss+1)`                     | rojo: fila de los 5 con faltan (5)                |
-  | s8  | savNext: `Math.ceil(miss/S.fund.monthly)` → `Math.round(…)`                                | rojo: hoja_filas de semana (1)                    |
-  | s9  | hoja: `c(t('fl_now'),money(f))` → `money(f+1)`                                             | rojo: hoja_filas de los 5 con faltan (5)          |
+  | s5  | hoja: `c(t('sn_miss'),money(x.miss))` → `money(x.miss+1)`                                  | rojo: hoja_filas de los 7 con faltan (7)          |
+  | s6  | hoja: `c(t('f_fundm'),money(S.fund.monthly))` → `…+1`                                      | rojo: hoja_filas de semana, mes, margen, dia31 (4) |
+  | s7  | Progreso: `t('sav_miss',{amount:money(sn.miss)})` → `money(sn.miss+1)`                     | rojo: fila de los 7 con faltan (7)                |
+  | s8  | savNext: `Math.ceil(miss/S.fund.monthly)` → `Math.round(…)`                                | rojo: hoja_filas de semana y dia31 (2)            |
+  | s9  | hoja: `c(t('fl_now'),money(f))` → `money(f+1)`                                             | rojo: hoja_filas de los 7 con faltan (7)          |
+  | n2  | savNext: `S.fund.monthly>=1?` → `S.fund.monthly>0?` (₡0,50 al mes daría mes)               | rojo: hoja_filas y hoja_frase de menos_de_1 (2)    |
+  | n7  | savNext: `d=today();d.setDate(1);if(n<=600)` → sin `d.setDate(1);` (reloj el 31)           | rojo: hoja_filas de dia31 (1)                     |
   | c1  | wayPct: `paid/start*100` → `Math.floor(paid/start*100)`                                    | rojo: fila_pct ×4 y hoy_pct ×2 (6)                 |
   | c2  | shWay: `pct:pct.toFixed(0)` → `pct:Math.floor(pct)`                                        | rojo: hoja_linea ×4                               |
   | c3  | shWay: `paid:money(paid)` → `money(paid+1)`                                                | rojo: hoja_linea ×4                               |
@@ -75,7 +78,17 @@ index.html; «rojo» = la prueba falla con el mutante en esas claves, y con la a
   | h11 | payRow: `d?d.name:(p.name||t('dh_gone_name'))` → `d?d.name:t('dh_gone_name')`              | rojo: nombre de h6 ×3                             |
   Con la v7.111 sin cambio (2a312312) pasa todo k063test (k1–k8 y los cuatro k10), con la letra del contenedor (Inter) y con la angosta
   (FONTCONFIG_FILE=$PWD/letra-angosta.conf, Liberation Sans), sin errores de consola. El modelo y la app coinciden en todo: ninguna
-  diferencia que anotar. La corrida de mutantes: scratchpad mut10.py (copia de index.html por mutante, K063_HTML, SOLO=caso; 4 a la vez, 87 s).
+  diferencia que anotar (el «100%» de abajo es lo que el modelo también da: es un supuesto por decidir, no una diferencia). La corrida de mutantes: scratchpad mut10.py (copia de index.html por mutante, K063_HTML, SOLO=caso; 4 a la vez; 34 mutantes en 108 s).
+
+Supuestos sin decidir (revisión del 7 nov, /mnt/project-files/revision/k063-hueco10-revisor-2026-11-07.md):
+  - el % del camino se redondea al entero (del ejemplo de l. 3259) y no tiene tope: con deuda pendiente puede decir «100%», mientras el
+    carrusel de la misma deuda tiene tope de 99 % (spec 2390; y spec 160: «nunca se muestra un logro antes de ganarlo»). Queda para Wil.
+    La prueba no lo esconde: k10-camino anota en info_camino_100_con_deuda lo que muestra la app (Progreso, la hoja y el carrusel) con
+    ₡300,000 pagados y ₡1,000 por pagar. Medido el 7 nov con la v7.111: Progreso «100%», la hoja «₡300,000 pagados de ₡301,000 · 100%
+    pagado» y el carrusel «99% pagado»;
+  - «Semanas con pagos»: la app cuenta semanas desde el 1 de enero de cada año (en 2026, de jueves a miércoles); el spec no define la semana;
+  - el modelo ignora el redondeo `red` de la última cuota (6bh.3 b), las deudas que terminan este mes y los pagos con `all:1` («Sí, era
+    todo»): los datos no los traen.
 
 No comprobado: iPhone (SF Pro), WebKit. Las mitades exactas del % del camino (x.5): no hay dato que caiga ahí. Dónde empieza la semana (el spec no lo dice; la app cuenta semanas desde el 1 de enero de cada año:
 el 31 dic 2025 y el 1 ene 2026 dan 2 semanas, y con semanas ISO darían 1; aquí no hay fechas así).
@@ -96,7 +109,7 @@ def techo(num, den):
     return -(-num // den)
 
 
-def siguiente(f, e, m, I, lang):
+def siguiente(f, e, m, I, lang, reloj):
     """lo que tiene que decir «Siguiente paso» (la fila de Progreso y la hoja). f, e, m en colones con céntimos."""
     cf = K.c(f)
     nx = None
@@ -119,8 +132,8 @@ def siguiente(f, e, m, I, lang):
     if K.c(m) >= 100:                                    # ahorro al mes de ₡1 o más
         n = techo(miss * 100, K.c(m))                    # ⌈faltan ÷ ahorro al mes⌉
         if n <= 600:
-            mi = 9 + n                                   # octubre (índice 9) + n meses
-            mes, anio = mi % 12, 2026 + mi // 12
+            mi = int(reloj[5:7]) - 1 + n                 # día 1 del mes de hoy (el del reloj) + n meses (6bz.7)
+            mes, anio = mi % 12, int(reloj[:4]) + mi // 12
             corto = I['months_abbr'].split(',')[mes]
             txt = I['date_my_short'].replace('{month}', corto).replace('{year}', str(anio))
             filas += [(I['f_fundm'], K.money(m), ''), (I['sn_when'], txt[:1].upper() + txt[1:], '')]
@@ -173,20 +186,23 @@ def por_pagar(debts_inicio, pago_mes, pagos_mes):
 def fecha_palabras(iso, I):
     y, m, d = (int(x) for x in iso.split('-'))
     mes = I['month_names'].split(',')[m - 1]
-    if y == 2026:
+    if y == int(K.RELOJ[:4]):                          # el año de hoy, el del reloj
         return I['date_dm'].replace('{day}', str(d)).replace('{month}', mes)
     return I['date_dmy'].replace('{day}', str(d)).replace('{month}', mes).replace('{year}', str(y))
 
 
 # ---------------------------------------------------------------- datos
 E_ = 412345.67    # lo básico, con céntimos: la semana es ₡95,156.69307…
-AHORRO = [   # (id, ahorro, ahorro al mes, lang, tema, ancho)
+AHORRO = [   # (id, ahorro, ahorro al mes, lang, tema, ancho[, reloj si no es el de k063test])
     ('semana', 40000.35, 7450.60, 'es', 'light', 390),        # faltan ⌈55,156.34⌉ = 55,157; ⌈55,157 ÷ 7,450.60⌉ = 8 → jun. 2027
     ('mes', 150000.80, 37550.60, 'en', 'dark', 320),          # paso 1 mes: faltan 262,345; 7 meses → May 2027
     ('margen', 412345.667, 60000, 'es', 'dark', 440),         # a ₡0,003 del mes: cuenta como cumplido; paso 2 meses, faltan 412,346
     ('sin_mes', 300000.40, 0, 'es', 'light', 390),            # sin ahorro al mes: sin «Ahorro al mes» ni «Llegás», con la frase
     ('lejos', 40000.35, 50, 'en', 'light', 390),              # 1,104 meses: más de 50 años, como sin ahorro al mes
     ('listo', 1238037.26, 20000, 'es', 'light', 390),         # tres meses: «Tres meses: listo», ⌈1,237,037.01⌉ = 1,237,038
+    ('menos_de_1', 95000.40, 0.50, 'es', 'light', 390),       # ₡0,50 al mes: menos de ₡1, sin mes (nota v7.50, l. 4580); faltan ₡157:
+                                                              # con ₡0,50 serían 314 meses (menos de 50 años), así que solo el tope de ₡1 lo deja sin mes
+    ('dia31', 40000.35, 7450.60, 'en', 'dark', 390, '2026-10-31T10:00:00-06:00'),   # el 31: día 1 de oct. + 8 = Jun 2027 (desde el 31 daría Jul)
 ]
 
 def _datos():
@@ -210,11 +226,17 @@ def _datos():
 # ---------------------------------------------------------------- casos
 async def c_siguiente(N, R):
     _datos()
-    for cid, f, m, lang, tema, W in AHORRO:
+    for cid, f, m, lang, tema, W, *rl in AHORRO:
         e = K.estado(lang, tema, fund={'balance': f, 'monthly': m}, essentials=E_)
-        pg = await N.abrir(e, W, caso='k10-siguiente'); tg = f'{cid}_{W}_{lang}_{tema}'
+        reloj0 = K.RELOJ; reloj = rl[0] if rl else reloj0
+        K.RELOJ = reloj                                   # Nav.abrir fija el reloj con K.RELOJ; se devuelve enseguida
+        try:
+            pg = await N.abrir(e, W, caso='k10-siguiente')
+        finally:
+            K.RELOJ = reloj0
+        tg = f'{cid}_{W}_{lang}_{tema}'
         I = await K.I18N(pg, lang)
-        esp = siguiente(f, E_, m, I, lang)
+        esp = siguiente(f, E_, m, I, lang, reloj)
         await K.tab(pg, 'progress')
         fila = await pg.evaluate("()=>{const b=document.getElementById('savNext');if(!b)return null;const l=b.querySelector('.dl'),v=b.querySelector('.val');return {lab:l&&l.innerText,val:v&&v.innerText}}")
         ok(R, f'fila_{tg}', fila and K.norm(fila['lab']) == K.norm(esp['fila_lab']) and K.norm(fila['val']) == K.norm(esp['fila_val']),
@@ -260,6 +282,20 @@ async def c_camino(N, R):
         fv = [[K.norm(a), K.norm(b)] for a, b in (h['filas'] if h else [])]
         ok(R, f'hoja_semanas_y_pagos_{tg}', fv == fe, {'visto': fv, 'esperado': fe})
         await K.texto_limpio(pg, R, 'hoja_camino')
+    # SIN DECIDIR (para Wilmer; revisión del 7 nov, hallazgo 1): una deuda de ₡1,000 con ₡300,000 de capital pagado (99.67 %). El camino se
+    # redondea (l. 3259) y daría «100%» con deuda pendiente; el carrusel de la misma deuda tiene tope de 99 (spec 2390). No es ok_: solo se
+    # anota lo que muestra la app, para que se vea.
+    du = [K.deuda('u', 'Tienda', 1000, 1000, 15)]; pu = [K.pago('u1', 'u', '2026-10-05', 300000)]
+    _, _, pct_u = camino(du, pu)
+    pg = await N.abrir(K.estado('es', 'light', du, 1000, pu), 390, caso='k10-camino')
+    await K.tab(pg, 'progress')
+    fila_u = await pg.evaluate("()=>{const b=document.querySelector('#jarHero [data-action=way] .val');return b&&b.innerText}")
+    await pg.click('#jarHero [data-action=way]'); await pg.wait_for_timeout(500)
+    hoja_u = await pg.evaluate("()=>{const b=document.querySelector('#sheet p.body');return b&&b.innerText}")
+    await K.tab(pg, 'debts')
+    car_u = await pg.evaluate("()=>{const c=document.querySelector('.dcar-card[data-id=u] .dcar-pct');return c&&c.innerText}")
+    R['info_camino_100_con_deuda'] = {'app_progreso': fila_u, 'app_hoja': hoja_u, 'app_carrusel': car_u,
+                                      'modelo_camino_redondeado': pct_u, 'modelo_carrusel_tope_99': K.pct(300000, 1000)}
 
 
 async def c_porpagar(N, R):
