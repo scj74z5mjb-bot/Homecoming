@@ -20,10 +20,15 @@ préstamos con y sin céntimos (uno de cada 4 sin céntimos), pagos a medias, co
 bienvenida, del mes anterior y con fecha futura, PRO con quincena, ES y EN; días 1, 15, 28 y 31 de octubre y 6 de noviembre de 2026.
 Cualquier diferencia, aunque sea ₡1, hace fallar la prueba y nombra el estado y qué cambió.
 
+Por defecto compara la versión para la que se escribió: la v7.104 final (`git show 1f1acecd:app/index.html`, caché homecoming-v7.104;
+es la que 2b8dc652 une como «la v7.104 final» a la v7.105; el commit del caché, c61bed0a, todavía traía K038) contra la v7.103. Antes comparaba
+../app, y con cada versión aprobada después de la v7.104 fallaba sin que hubiera error.
+
 Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
-  python v7104igual.py                              (../app contra la v7.103)
+  python v7104igual.py                              (la v7.104, 1f1acecd, contra la v7.103)
   V7104IGUAL_HTML=/ruta/index.html python v7104igual.py   (otra versión: con la de 43c3f233, el 6bd.4 retirado, falla)
+  APP=/carpeta/de/la/app python v7104igual.py       (lo mismo, con la carpeta: APP=../app compara la app de hoy, como antes)
 JSON de resumen al final y assert. No comprobado en iPhone ni en WebKit.
 """
 import asyncio, functools, json, os, random, shutil, socket, subprocess, tempfile, threading
@@ -32,8 +37,9 @@ from playwright.async_api import async_playwright
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(AQUI, '..'))
-_h = os.environ.get('V7104IGUAL_HTML') or os.path.join(REPO, 'app', 'index.html')
-HTML = os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(_h)
+_h = os.environ.get('V7104IGUAL_HTML') or os.environ.get('APP')
+HTML = (os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(_h)) if _h else None
+NUEVA = '1f1acecd'   # la v7.104 final (la que se compara si no se pide otra)
 REF = 'f08eda38'   # la v7.103
 _CH = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'
 CHROME = os.environ.get('CHROME') or (_CH if os.path.exists(_CH) else None)
@@ -220,7 +226,7 @@ def primera_dif(a, b):
 
 
 async def main():
-    nuevo = open(HTML, 'rb').read()
+    nuevo = open(HTML, 'rb').read() if HTML else subprocess.run(['git', '-C', REPO, 'show', NUEVA + ':app/index.html'], capture_output=True, check=True).stdout
     viejo = subprocess.run(['git', '-C', REPO, 'show', REF + ':app/index.html'], capture_output=True, check=True).stdout
     rng = random.Random(SEMILLA)
     casos = list(fijos())
@@ -228,7 +234,7 @@ async def main():
         dia = DIAS[i % len(DIAS)]; con = (i % 4) != 3
         casos.append((f'azar{i}', azar(rng, dia, con), dia, con))
     nf = len(fijos())
-    R = {'resumen': 'v7104igual', 'html': HTML, 'ref': REF, 'semilla': SEMILLA, 'casos': 0, 'acciones': 0, 'avisos_extra_distintos': 0,
+    R = {'resumen': 'v7104igual', 'html': HTML or NUEVA + ':app/index.html', 'ref': REF, 'semilla': SEMILLA, 'casos': 0, 'acciones': 0, 'avisos_extra_distintos': 0,
          'wi_no_plan_visto': 0, 'quincena_vista': 0, 'fallan': []}
     async with async_playwright() as p:
         br = await p.chromium.launch(executable_path=CHROME)

@@ -29,10 +29,16 @@ Estados: 11 fijos (los 9 de v7104igual, sin deudas ni pagos, solo pagos de una d
 al azar con semilla fija (V7107IGUAL_SEMILLA, 7107); días 1, 15, 28 y 31 de octubre y 6 y 13 de noviembre de 2026.
 Cualquier diferencia, aunque sea ₡1, hace fallar la prueba y nombra el estado y qué cambió.
 
+Por defecto compara la versión para la que se escribió: la v7.107 final (`git show ba2d74e5:app/index.html` y su sw.js, caché
+homecoming-v7.107; index.html no cambia hasta la v7.108, 34af4cef; el commit del caché, 7703180e, todavía no traía la llave de 6bf.3) contra
+la v7.105. Antes comparaba ../app, y con cada versión aprobada después de la v7.107 fallaba sin que hubiera error.
+
 Uso (desde pruebas/):
   export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
-  python v7107igual.py                                   (../app contra la v7.105)
+  python v7107igual.py                                   (la v7.107, ba2d74e5, contra la v7.105)
   V7107IGUAL_HTML=/ruta/index.html python v7107igual.py  (otra versión: con la de 2e38447d, la fila de intereses sin llave, falla)
+  APP=/carpeta/de/la/app python v7107igual.py            (lo mismo, con la carpeta: APP=../app compara la app de hoy, como antes)
+El sw.js que se revisa es el que está junto a ese index.html; si no hay, el de ba2d74e5.
 Correr también con FONTCONFIG_FILE=$PWD/letra-angosta.conf. JSON de resumen al final y assert. No comprobado en iPhone ni en WebKit.
 """
 import asyncio, functools, json, os, random, shutil, socket, subprocess, tempfile, threading
@@ -41,8 +47,9 @@ from playwright.async_api import async_playwright
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(AQUI, '..'))
-_h = os.environ.get('V7107IGUAL_HTML') or os.path.join(REPO, 'app', 'index.html')
-HTML = os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(_h)
+_h = os.environ.get('V7107IGUAL_HTML') or os.environ.get('APP')
+HTML = (os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(_h)) if _h else None
+NUEVA = 'ba2d74e5'   # la v7.107 final (la que se compara si no se pide otra)
 REF = '7bc93633'   # la v7.105
 _CH = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'
 CHROME = os.environ.get('CHROME') or (_CH if os.path.exists(_CH) else None)
@@ -278,13 +285,17 @@ def revisar_diccionario(dn, dv):
 
 
 def revisar_sw():
-    nuevo = open(os.path.join(REPO, 'app', 'sw.js'), encoding='utf-8').read()
+    junto = os.path.join(os.path.dirname(HTML), 'sw.js') if HTML else None
+    if junto and os.path.exists(junto):
+        nuevo = open(junto, encoding='utf-8').read()
+    else:
+        nuevo = subprocess.run(['git', '-C', REPO, 'show', NUEVA + ':app/sw.js'], capture_output=True, check=True).stdout.decode()
     viejo = subprocess.run(['git', '-C', REPO, 'show', REF + ':app/sw.js'], capture_output=True, check=True).stdout.decode()
     return "const CACHE='homecoming-v7.107';" in nuevo and nuevo == viejo.replace("homecoming-v7.105", "homecoming-v7.107", 1)
 
 
 async def main():
-    nuevo = open(HTML, 'rb').read()
+    nuevo = open(HTML, 'rb').read() if HTML else subprocess.run(['git', '-C', REPO, 'show', NUEVA + ':app/index.html'], capture_output=True, check=True).stdout
     viejo = subprocess.run(['git', '-C', REPO, 'show', REF + ':app/index.html'], capture_output=True, check=True).stdout
     rng = random.Random(SEMILLA)
     F = fijos(); nf = len(F)
@@ -292,7 +303,7 @@ async def main():
     for i in range(N):
         dia = DIAS[i % len(DIAS)]; con = (i % 4) != 3
         casos.append((f'azar{i}', azar(rng, dia, con), dia, con))
-    R = {'resumen': 'v7107igual', 'html': HTML, 'ref': REF, 'semilla': SEMILLA, 'casos': 0, 'acciones': 0, 'avisos_extra_distintos': 0,
+    R = {'resumen': 'v7107igual', 'html': HTML or NUEVA + ':app/index.html', 'ref': REF, 'semilla': SEMILLA, 'casos': 0, 'acciones': 0, 'avisos_extra_distintos': 0,
          'tip37_visto': 0, 'quincena_vista': 0, 'cah_vista': 0, 'intRow_sin_bandera': 0, 'textos_revisados': 0,
          'fallan': []}
     async with async_playwright() as p:
