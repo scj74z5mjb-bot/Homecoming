@@ -240,6 +240,7 @@ LEER = r"""(args)=>{
   const hasLeaf=(k,rx)=>[...k.querySelectorAll('*')].some(e=>vis(e)&&rx.test(L(e.textContent))&&![...e.children].some(c=>rx.test(L(c.textContent))));
   out.i_ahorro=kids.findIndex(k=>hasLeaf(k,rxAh));
   out.i_logros=kids.findIndex(k=>[...k.querySelectorAll('*')].some(e=>vis(e)&&rxLg.test(L(e.textContent))));
+  const rxInt=/^(tus intereses|your interest)$/;out.i_int=kids.findIndex(k=>hasLeaf(k,rxInt)); /* v7.111 · spec 6cb: «Tus intereses» va entre el tarrito y Tu lista */
   const stk=kids[out.i_ahorro];out.stk_rect=stk?R2(stk.getBoundingClientRect()):null;
   const jar=kids[out.i_jar];out.jar_rect=jar?R2(jar.getBoundingClientRect()):null;
   const rxLab=/^(tu lista|your list)$/;
@@ -427,7 +428,9 @@ def generales(E, M, lang, exp, con_fecha=True):
     if not M.get('hay_tarjeta'):
         return G, I
     n_pend, n_paid, total = len(E['pend']), len(E['paid']), E['total']
-    G['ok_lugar_entre_tarrito_y_ahorro'] = M['i_jar'] >= 0 and M['i_ahorro'] >= 0 and M['i_card'] == M['i_jar'] + 1 and M['i_ahorro'] == M['i_card'] + 1
+    # v7.111 · spec 6cb (orden de Progreso): 2. la tarjeta de las horas (#jarHero), 3. «Tus intereses» (sale si hay deudas o pagos, 6cb.4), 4. Tu lista,
+    # 5. Ahorro de emergencia. Antes (6w.7) Tu lista iba justo después del tarrito; ahora entre «Tus intereses» y el ahorro (la clave conserva su nombre)
+    G['ok_lugar_entre_tarrito_y_ahorro'] = M['i_jar'] >= 0 and M['i_ahorro'] >= 0 and M.get('i_int', -1) == M['i_jar'] + 1 and M['i_card'] == M['i_int'] + 1 and M['i_ahorro'] == M['i_card'] + 1
     G['ok_mismo_ancho_que_la_tarjeta_del_ahorro'] = bool(M['stk_rect']) and abs((M['card_rect'][2] - M['card_rect'][0]) - (M['stk_rect'][2] - M['stk_rect'][0])) <= 2 and abs(M['card_rect'][0] - M['stk_rect'][0]) <= 2
     G['ok_rotulo_arriba_izquierda'] = bool(M['rotulo']['es_el_primero']) and M['rotulo']['txt'].lower() == T['lista'].lower() and M['rotulo']['rect'][0] < (M['card_rect'][0] + M['card_rect'][2]) / 2
     # contador
@@ -978,8 +981,10 @@ async def c17_escape(b):
 
 # ---------------------------------------------------------------------------------------------- 6w.7 y 6w.8 (equilibrio y «Tus logros»)
 NT = {
-    'es': {'fila': 'Cómo va tu ahorro', 'ver_n': 'Ver los {n} gastos del año', 'ver_1': 'Ver el gasto del año', 'primero': 'Se va primero', 'logros': 'Tus logros'},
-    'en': {'fila': 'How your savings are going', 'ver_n': 'See the {n} yearly expenses', 'ver_1': 'See the yearly expense', 'primero': 'Goes first', 'logros': 'Your achievements'},
+    'es': {'fila': 'Cómo va tu ahorro', 'ver_n': 'Ver los {n} gastos del año', 'ver_1': 'Ver el gasto del año', 'primero': 'Se va primero', 'logros': 'Tus logros',
+           'hist': 'Historial de pagos', 'int_h': 'Tus intereses'},   # v7.111 · 6cb: «Historial de pagos» (`history`, ya existía) y «Tus intereses»
+    'en': {'fila': 'How your savings are going', 'ver_n': 'See the {n} yearly expenses', 'ver_1': 'See the yearly expense', 'primero': 'Goes first', 'logros': 'Your achievements',
+           'hist': 'Payment history', 'int_h': 'Your interest'},
 }
 
 H = r"""
@@ -1289,7 +1294,17 @@ async def c22_tus_logros(b):
     ctx, pg, e = await nueva(b, 390)
     errs += e
     try:
-        for lang, est, js in (('es', 'base', ''), ('es', 'bac_pagada', PAGAR('d1', '2026-10-20')), ('en', 'base', '')):
+        # v7.112 · K063 (Revisión del inventario, 7 nov, sección 2c y 3.7): además de compararla con el álbum, la cuenta «{have} de {need}» se compara con una
+        # cuenta hecha aquí desde 6h en estados propios: 26 logros; «plan armado» (S.planDone), «gastos básicos» (S.essentials > 0), «primer ahorro» (ahorro > 0),
+        # 1, 2 y 3 meses de lo básico cubiertos; sin pagos no hay «primer pago», «al día», horas, extra, deudas en cero ni sorpresas; y lo ganado (S.earned)
+        # no se pierde (§ «Stickers ganados se quedan»). p1 = 1 (el plan); p2 = 5 (plan, básicos, primer ahorro, 1 y 2 meses: ₡250,000 de ₡100,000);
+        # p3 = 9 (p2 y cuatro ganados antes: primer pago, un extra, 8 horas y diciembre)
+        P0 = ("S.debts=[{id:'p1',name:'Tarjeta',type:'card',balance:500000,apr:30,min:20000,due:15,ins:0}];S.payments=[];S.yearly=[];S.essentials=0;"
+              "S.fund={balance:0,monthly:0};S.earned=[];S.budget=50000;S.salary=500000;S.hours=173;")
+        P2 = P0 + "S.essentials=100000;S.fund={balance:250000,monthly:0};"
+        PROPIOS = {'propio_1': 1, 'propio_2': 5, 'propio_3': 9}
+        for lang, est, js in (('es', 'base', ''), ('es', 'bac_pagada', PAGAR('d1', '2026-10-20')), ('en', 'base', ''),
+                              ('es', 'propio_1', P0), ('es', 'propio_2', P2), ('en', 'propio_3', P2 + "S.earned=['pay1','extra1','h8','s_dec'];")):
             k = f'{lang}_{est}'
             await montar(pg, lang, 'light', js=js)
             X = await pg.evaluate(AHORRO)
@@ -1305,16 +1320,29 @@ async def c22_tus_logros(b):
               o.encabezado_logros=[...view.querySelectorAll('h1,h2,h3,.eyebrow')].filter(vis).filter(e=>/^(logros|milestones)$/i.test(N(e.textContent))).length;
               o.puerta_album_vieja=eqT(view,a.album).length;
               const j=view.querySelector('.jar-hero');o.tarrito=!!j&&eqT(j,a.way).length>0&&/%/.test(N(j.textContent));
-              o.historial=!!view.querySelector('#paysCard');o.fuera=fuera(view);
+              /* v7.111 · spec 6cb (7) y 6cb.2: la tarjeta del historial pasa a la fila «Historial de pagos ›» con cuántos pagos hay a la derecha, solo el número */
+              const hf=eqT(view,a.hist)[0],hb=hf&&tocable(hf);o.historial=!!hb&&!view.querySelector('#paysCard');o.hist_txt=hb?N(hb.textContent):null;o.n_pagos=S.payments.length;
+              const kids=[...view.children],ix=e=>{if(!e)return -1;let x=e;while(x&&x.parentElement!==view)x=x.parentElement;return kids.indexOf(x)};
+              o.orden=[ix(j),ix(eqT(view,a.int_h)[0]),ix(eqT(view,a.lista)[0]),ix(eqT(view,a.eb_fund)[0]),ix(f),ix(hf)];
+              o.fuera=fuera(view);
               // sonda (control): el detector ve una tira de stickers puesta a propósito
               const p=document.createElement('div');p.innerHTML='<div id="stkTira" class="stk-tira"><figure><button class="ach-slot"></button></figure></div>';view.appendChild(p);
               o.sonda_tira=view.querySelectorAll('.ach-slot,#stkTira,.stk-tira,.ach-stk').length-o.tira;p.remove();
-              return o}""", {'logros': NT[lang]['logros'], 'album': X['l']['album'], 'way': X['l']['way']})
+              return o}""", {'logros': NT[lang]['logros'], 'album': X['l']['album'], 'way': X['l']['way'], 'hist': NT[lang]['hist'], 'int_h': NT[lang]['int_h'],
+                          'lista': TXT[lang]['lista'], 'eb_fund': X['l']['eb_fund']})
             G[f'ok_{k}_fila_tus_logros'] = bool(V['fila']) and bool(V.get('tocable')) and norm(V.get('txt', '')).lower().startswith(NT[lang]['logros'].lower())
             n = rx.search(V.get('txt', '')) if V['fila'] else None
             G[f'ok_{k}_dice_lo_mismo_que_el_album'] = bool(n) and have is not None and (n.group(1), n.group(2)) == (have, need)
             G[f'ok_{k}_sin_tira_de_stickers'] = V['tira'] == 0 and V['figuras'] == 0 and V['slots_homecoming'] == 0 and V['encabezado_logros'] == 0
-            G[f'ok_{k}_tarrito_y_historial_siguen'] = V['tarrito'] and V['historial']
+            hay_pagos = V['n_pagos'] > 0
+            G[f'ok_{k}_tarrito_y_historial_siguen'] = V['tarrito'] and (V['historial'] if hay_pagos else not V['historial'])
+            if hay_pagos:
+                G[f'ok_{k}_historial_dice_cuantos_pagos'] = (V['hist_txt'] or '').replace(' ', '') == (NT[lang]['hist'] + str(V['n_pagos']) + '›').replace(' ', '')
+            # 6cb: horas, «Tus intereses», Tu lista, Ahorro de emergencia, «Tus logros», «Historial de pagos» (sin pagos, la fila del historial no sale)
+            o_ = [i for i in V['orden'] if i >= 0]
+            G[f'ok_{k}_orden_de_progreso_6cb'] = o_ == sorted(o_) and len(set(o_)) == len(o_) and V['orden'][:5].count(-1) == 0 and (V['orden'][5] >= 0) == hay_pagos
+            if est in PROPIOS:
+                G[f'ok_{k}_cuenta_propia'] = bool(n) and (n.group(1), n.group(2)) == (str(PROPIOS[est]), '26')
             G[f'ok_{k}_nada_fuera'] = not V['fuera']
             # control: el detector de la tira ve una tira (sonda) y el álbum de referencia trae la cuenta «N de M» y las cajitas de stickers
             G[f'ok_control_{k}_detector_y_cuenta'] = V['sonda_tira'] >= 2 and have is not None and int(need) >= 20 and 'homecoming' in ref['txt'].lower()
@@ -1325,7 +1353,7 @@ async def c22_tus_logros(b):
                 await cerrar_hoja(pg)
             else:
                 G[f'ok_{k}_tocar_abre_el_album'] = False
-            med[k] = {'fila': V.get('txt'), 'album': [have, need]}
+            med[k] = {'fila': V.get('txt'), 'album': [have, need], 'propia': PROPIOS.get(est), 'historial': V.get('hist_txt'), 'orden': V.get('orden')}
         # el estado cambia la cuenta: con la tarjeta BAC pagada hay más (o igual) logros que sin pagar, y la fila lo sigue (control de que la cuenta no es una constante)
         return caso('c22_tus_logros', G, med, errs)
     finally:
