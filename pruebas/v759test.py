@@ -388,7 +388,10 @@ async def u2_11(E, o):
     await confirmar_pago(P)
     o.cerca('saldo tras pagar', await saldo(P, 't1'), 498600, 0.001)
     await P.ir('progress')
-    await P.pg.click('[data-action=undo-pay]'); await P.esperar(600)
+    # v7.111 · spec 6cb (Y): «Deshacer el último pago» ya no está en Progreso: va al final de la hoja «Historial de pagos» (la fila de Progreso la abre),
+    # con el mismo botón y la misma confirmación
+    await P.pg.click('#view [data-action=pays]'); await P.esperar(600)
+    await P.pg.click('#sheet [data-action=undo-pay]'); await P.esperar(600)
     await P.pg.click('#confirmYes'); await P.esperar(700)
     o.cerca('saldo tras Deshacer', await saldo(P, 't1'), 620000, 0.001)
     o.eq('pagos tras Deshacer', await P.ev("()=>S.payments.length"), 0)
