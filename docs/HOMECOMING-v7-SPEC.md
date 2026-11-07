@@ -5533,6 +5533,13 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 - **Prueba (la escribe otro):** en WebKit y en Chromium, a 440 × 956 con el teclado simulado de dos formas: (a) como 6aw.5 (`visualViewport` más chico, la pantalla igual) y (b) la pantalla misma más baja. En las dos: el relleno va desde el borde de abajo de lo visible hasta al menos un alto de pantalla más abajo; con «Cuánto va a cada grupo», `.app` y las pestañas no se ven y el fondo de la página es `--card`; al cerrar el teclado todo vuelve. Tiene que fallar con la v7.110.
 - **No queda hecho** hasta otra captura de Wilmer en su iPhone.
 
+### 6bj.4 · Hoja de ahorro: la sugerencia es el botón, y «Atrás» abajo (Wilmer eligió Q, 7 nov 04:17:14Z)
+- Pedido de Wilmer (7 nov 02:21:21Z y 02:23:46Z): el botón no repite la cifra de arriba, y la hoja lleva «Atrás» abajo, junto a «Agregué». Opciones en `/mnt/project-files/app/ahorro-boton/` (Q de Fable sin contexto; S y W con contexto). Eligió Q.
+- **Punto 1:** la fila «1. Apartalo el día de pago» con su monto (o la fila tocable sin monto) queda igual. Debajo, la sugerencia entera es un solo botón suave, de borde a borde: arriba, en azul, `cah_sug0` / `cah_sug1` sin punto final («Te sugiero subir a ₡51,000 al mes»); abajo, chico y gris, la fecha (`cah_llw`…`cah_ll3`) si la hay; a la derecha «›». Tocarlo hace lo mismo que el botón de antes: abre «Ahorro al mes» con la cifra escrita (`cah-sug`). Ya no hay botón «Apartar ₡X» en esta hoja.
+- **Pie:** dos botones del mismo ancho: «Atrás» (`ob_back`, suave, a la izquierda; cierra la hoja) y «Agregué» (a la derecha, como hoy). No se parten en dos renglones a 320.
+- Texto: `cah_sug0` y `cah_sug1` pierden el punto final, en español y en inglés. Nada más nuevo.
+- Las cifras de 6bz.7 no cambian.
+
 ### 6bj.2 · A2 de la Revisión xhigh: la hoja del historial se dibuja otra vez al deshacer
 - «Deshacer el último pago», dentro de la hoja «Historial de pagos», deja la hoja al día: sin la fila deshecha y con «Pagaste en total» nuevo. Si ya no quedan pagos, la hoja se cierra. Sin texto nuevo.
 
