@@ -337,7 +337,7 @@ async def fila(pg, texto):
 
 async def q11(nueva):
     """(16a) la hoja de Ajustes: una fila por dato con el valor a la derecha y «›», en este orden; nombre vacío «—»; montos con money();
-       sin campos en la hoja; después «Tu respaldo» y «Más». De noche igual."""
+       sin campos en la hoja; después «Tu respaldo», «Moneda» y «Más», y en la beta «Contanos» de última (U4). De noche igual."""
     ctx, pg, errs = await nueva(init='window.HC_RESPALDO=true'); R = {}   # v7.62 · U1: con «Tu respaldo ›», que en la beta está apagado
     await inyectar(pg, est_ajustes())
     await abrir_ajustes(pg)
@@ -345,7 +345,10 @@ async def q11(nueva):
     R['ok_filas'] = R['filas'][:8] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,450,000', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡800,000',
                                        'Día de pago 24', 'Ahorro al mes ₡60,000', 'Idioma Español', 'Tema Claro']
     # v7.64 · spec 6m.13 b y c: «Moneda ₡ ›» (con el símbolo elegido a la derecha) va justo encima de «Más», con el aspecto de Idioma y Tema
-    R['ok_respaldo_y_mas'] = len(R['filas']) == 11 and R['filas'][8] == 'Tu respaldo' and R['filas'][9] == 'Moneda ₡' and R['filas'][10].startswith('Más')
+    # v7.112 · spec U4: con BETA=true, «Contanos ›» con la bajada «¿Algo no se entiende? Escribinos.» va de última, debajo de «Más ›»; con BETA=false no se dibuja
+    R['info_beta'] = await pg.evaluate("typeof BETA!=='undefined'&&BETA===true")
+    cola = ['Contanos ¿Algo no se entiende? Escribinos.'] if R['info_beta'] else []
+    R['ok_respaldo_y_mas'] = len(R['filas']) == 11 + len(cola) and R['filas'][8] == 'Tu respaldo' and R['filas'][9] == 'Moneda ₡' and R['filas'][10].startswith('Más') and R['filas'][11:] == cola
     R['ok_sin_campos'] = await pg.evaluate("document.querySelectorAll('#view input').length") == 0 and not await pg.evaluate("sheetOpen()")   # spec 6l T4d
     R['ok_flechas'] = await pg.evaluate("[...document.querySelectorAll('#view .set-scr .door')].every(b=>b.querySelector('.chev'))")
     await pg.evaluate("S.theme='dark';save();applyTheme();shSettings()"); await esperar(pg, 400)
@@ -1365,9 +1368,10 @@ CASOS_Q.update({'q43': q43, 'q44': q44, 'q45': q45, 'q46': q46})
 
 # ---------- cierre de la revisión de v7.55: lo que hallaron las tres verificaciones de los arreglos (revq/trabajo-rep, trabajo-caza, trabajo-rev2) ----------
 async def deshacer(pg):
-    """Progreso › «Deshacer el último pago» › «Sí» (clics de verdad)."""
-    await ir(pg, 'progress')
-    await pg.click('#view [data-action=undo-pay]'); await esperar(pg, 500)
+    """Progreso › «Historial de pagos ›» › «Deshacer el último pago» › «Sí» (clics de verdad).
+       v7.111 · spec 6cb: Deshacer ya no está en Progreso: va al final de la hoja «Historial de pagos», con el mismo botón y la misma confirmación."""
+    assert await abrir_historial(pg) is not None, 'sin la fila «Historial de pagos» en Progreso'
+    await pg.click('#sheet.open [data-action=undo-pay]'); await esperar(pg, 500)
     await pg.click('#confirmYes'); await esperar(pg, 900); await cerrar_hoja(pg)
 
 
