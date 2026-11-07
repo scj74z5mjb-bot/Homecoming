@@ -16,6 +16,9 @@ Lo esperado sale de un modelo escrito aquí desde el spec (pasos: lo básico × 
 alcanza, con media centésima de tolerancia, como siguiente_escalon de la v7.64). Los meses cortos se copian del spec (8e 11 B).
 Con 015aad1 falla: la cajita no tiene línea debajo del monto.
 Mutantes que tiene que agarrar: {amount} = el paso entero; Math.floor en vez de Math.ceil; el mes largo; siempre una línea.
+v7.111 · spec 6cb.2 (Y2): la cajita pasó a una fila fina («Siguiente paso · faltan ₡12,308 ›»): sin monto grande, sin el mes y sin los dos
+renglones. Lo que se mide de la fila está en LEER_JS y revisar(); la hoja (g) no cambia. Con la v7.111 y la v7.112 la versión de antes falla
+(no hay .num ni .sub); con Math.floor en savNext fallan semana, centimos y lo_basico_con_centimos (7 nov 2026).
 """
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,7 +30,7 @@ HOY = (2026, 10)
 
 
 def modelo(e, lang):
-    """(monto grande, línea de abajo o '' ) según 6n.5."""
+    """(monto grande, línea de abajo o '' ) según 6n.5. Desde la v7.111 (6cb.2) la fila muestra fila(...) de esto."""
     ess, f, mo = e['essentials'], e['fund']['balance'], e['fund'].get('monthly', 0)
     pasos = [ess * 12 / 52, ess, ess * 2, ess * 3]
     sig = next((x for x in pasos if f < x - .005), None)
@@ -72,38 +75,33 @@ def est(nombre):
     return e
 
 
+def fila(grande, linea, lang):
+    """v7.111 · 6cb.2: el dato de la fila. Con lo que falta: «faltan {amount}» (la línea de 6n.5 sin « · {month}»); en el último paso, la meta cumplida
+    (el monto grande de antes)."""
+    return linea.split(' · ')[0] if linea else grande
+
+
 CASOS = ['nov', 'ago', 'sept', 'semana', 'centimos', 'lo_basico_con_centimos', 'dic_a_ene', 'sin_al_mes', 'al_mes_menos_de_1', 'mas_de_600', 'ultimo_paso', 'paso_2']
 
+# v7.111 · spec 6cb.2 (Y2, elegida por Wilmer el 6 nov 17:36:26Z): «En Ahorro de emergencia, las dos cajitas pasan a dos filas finas con ›:
+# «Siguiente paso · faltan ₡12,308 ›» y «Entradas y salidas · 0 ›».» La cajita (rótulo, monto grande y la línea «faltan {amount} · {month}» en uno o
+# dos renglones, 6n.5 a–f y 65-Q13/Q20) ya no existe: #savNext es una fila (door: .dl el rótulo, .val el dato, .chev la flechita). Lo que se mide
+# ahora: el rótulo de siempre; el dato, «faltan {amount}» (sav_miss) con {amount} = Math.ceil(paso − ahorro) como en 6n.5, sin el mes (la fila no
+# lo lleva; el mes queda en la hoja, 6n.5 g / 6r.4 a / 6ba.9); con el ahorro en el último paso, la meta cumplida (goal_done y el monto de los tres
+# meses, lo que la cajita mostraba en grande, 6n.5 h); el dato en un renglón y dentro de la fila, a 320, 375, 390 y 440 y al cambiar el ancho.
 LEER_JS = RENGLONES_JS + r"""
 const c=document.getElementById('savNext');if(!c)return null;c.scrollIntoView({block:'center'});
-const num=c.querySelector('.num'),sub=c.querySelector('.sub');
-const visTxt=e=>{let s='';const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let tn;while(tn=w.nextNode()){const p=tn.parentElement;if(!vis(p))continue;s+=tn.textContent}return n(s)};
-let partes=null,cabia=null;
-if(sub){const tops=[];const L=[];const w=document.createTreeWalker(sub,NodeFilter.SHOW_TEXT);let tn;
-  while(tn=w.nextNode()){if(!vis(tn.parentElement))continue;const s=tn.textContent;for(let i=0;i<s.length;i++){const rg=document.createRange();rg.setStart(tn,i);rg.setEnd(tn,i+1);const q=[...rg.getClientRects()].find(q=>q.width>0);if(!q)continue;
-    let k=tops.findIndex(t=>Math.abs(t-q.top)<3);if(k<0){tops.push(q.top);L.push('');k=tops.length-1}L[k]+=s[i]}}
-  const ord=tops.map((t,i)=>[t,n(L[i])]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);partes=ord;
-  const prueba=document.createElement('span');prueba.textContent=arg;prueba.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';sub.appendChild(prueba);
-  cabia=prueba.getBoundingClientRect().width<=sub.clientWidth+.5;prueba.remove()}
-return {rotulo:n((c.querySelector('.eyebrow')||{}).textContent||''),monto:num?n(num.textContent):null,linea:sub?visTxt(sub):'',renglones:sub?renglones(sub):0,partes,
-  cabia_en_una:cabia,dentro:sub?(sub.scrollWidth<=sub.clientWidth+1&&sub.getBoundingClientRect().right<=c.getBoundingClientRect().right+.5):true,desborda:desbordaPagina()}"""
+const dl=c.querySelector('.dl'),val=c.querySelector('.val'),chev=c.querySelector('.chev');
+const cr=c.getBoundingClientRect();
+return {fila:c.tagName==='BUTTON'&&c.classList.contains('door'),rotulo:dl?n(dl.textContent):null,valor:val?n(val.textContent):null,renglones_valor:val?renglones(val):0,
+  dentro:!!val&&!!chev&&c.scrollWidth<=c.clientWidth+1&&val.getBoundingClientRect().right<=chev.getBoundingClientRect().left+.5&&chev.getBoundingClientRect().right<=cr.right+.5,
+  desborda:desbordaPagina()}"""
 
 
-def revisar(R, k, d, linea, lang):
-    """La línea de abajo: el texto, y una o dos líneas según quepa (6n.5 b, 65-Q13, 65-Q20)."""
-    if not linea:
-        R[f'ok_{k}_sin_faltan'] = d['linea'] == ''
-        return
-    if ' · ' not in linea:
-        R[f'ok_{k}_linea'] = d['linea'] == linea and d['renglones'] == 1
-        return
-    a, b = linea.split(' · ')
-    if d['renglones'] == 1:
-        R[f'ok_{k}_una_linea_con_punto'] = d['linea'] == linea
-        R[f'ok_{k}_una_linea_cabe'] = bool(d['cabia_en_una'])
-    else:
-        R[f'ok_{k}_dos_renglones_sin_punto'] = d['renglones'] == 2 and d['partes'] == [a, b]
-        R[f'ok_{k}_dos_porque_no_cabia'] = d['cabia_en_una'] is False
+def revisar(R, k, d, valor):
+    """La fila de 6cb.2: el dato exacto, en un renglón y dentro de la fila (antes de la v7.111: la línea de la cajita, en uno o dos renglones)."""
+    R[f'ok_{k}_fila_valor'] = d['valor'] == valor
+    R[f'ok_{k}_fila_un_renglon'] = d['renglones_valor'] == 1
     R[f'ok_{k}_no_se_sale'] = bool(d['dentro'])
 
 
@@ -114,18 +112,17 @@ async def caso(nueva):
             k = f'{lang}_{nombre}'
             e = est(nombre); e['lang'] = lang
             grande, linea = modelo(e, lang)
-            R[f'info_{k}_modelo'] = [grande, linea]
+            valor = fila(grande, linea, lang)
+            R[f'info_{k}_modelo'] = [grande, linea, valor]
             ctx, pg, errs = await nueva(390, 844, est=e)
             await a_pestana(pg, 'progress')  # v7.82 · spec 6w.7: «Siguiente paso» pasó a Progreso
-            d = await pg.evaluate(js(LEER_JS), linea)
+            d = await pg.evaluate(js(LEER_JS))
             R[f'info_{k}'] = d
-            R[f'ok_control_{k}_cajita'] = d is not None
+            R[f'ok_control_{k}_fila'] = d is not None and d['fila']
             if d:
                 R[f'ok_{k}_rotulo'] = d['rotulo'] == await t(pg, 'goal_done' if nombre == 'ultimo_paso' else 'sav_next_eb')
-                R[f'ok_{k}_monto_grande'] = d['monto'] == grande
-                revisar(R, k, d, linea, lang)
-            if nombre == 'nov':   # el «·» de la línea va derecho, como el resto (revisión de la v7.65.1: salía en cursiva por un <i>)
-                R[f'ok_{k}_punto_sin_cursiva'] = await pg.evaluate("()=>{const s=document.querySelector('#savNext .sub');return !!s&&!!s.querySelector('.mw-dot')&&!s.querySelector('i,em')&&[s,...s.querySelectorAll('*')].every(x=>getComputedStyle(x).fontStyle==='normal')}")
+                revisar(R, k, d, valor)
+            # v7.111 · 6cb.2: la fila no lleva el «·» ni el mes de la cajita (el «·» sin cursiva de la v7.65.1 ya no aplica): lo cubre ok_*_fila_valor
             if nombre == 'nov':   # g, con 6r.4 a (v7.66.2): la hoja lleva las cajitas con lo de la frase larga (sav_goal), el mes en corto con mayúscula
                 await pg.click('#savNext'); await esperar(pg, 650)
                 caj = await pg.evaluate("()=>{const s=document.getElementById('sheet');if(!s||!s.classList.contains('open'))return [];return [...s.querySelectorAll('#snRows .runway')].map(c=>[c.firstElementChild.firstChild.textContent,c.querySelector('strong').textContent].map(x=>x.replace(/[\\u00a0\\u202f]/g,' ').trim()))}")   # v7.101 · spec 6ba.9 1 a: la hoja «Siguiente paso» es de filas (#snRows .runway: rótulo y número), ya no de cajitas (.eyebrow y .num); mismas cuatro, mismo orden
@@ -137,15 +134,16 @@ async def caso(nueva):
         for nombre in ('nov', 'sept', 'paso_2'):
             e = est(nombre); e['lang'] = lang
             grande, linea = modelo(e, lang)
+            valor = fila(grande, linea, lang)
             vistos = {}
             for W, H in ((320, 568), (375, 667), (390, 844), (440, 956)):
                 k = f'{lang}_{nombre}_{W}'
                 ctx, pg, errs = await nueva(W, H, est=e)
                 await a_pestana(pg, 'progress')  # v7.82 · spec 6w.7: «Siguiente paso» pasó a Progreso
-                d = await pg.evaluate(js(LEER_JS), linea)
-                R[f'info_{k}'] = d; vistos[W] = d and d['renglones']
+                d = await pg.evaluate(js(LEER_JS))
+                R[f'info_{k}'] = d; vistos[W] = d and d['renglones_valor']
                 if d:
-                    revisar(R, k, d, linea, lang)
+                    revisar(R, k, d, valor)
                 R[f'ok_{k}_sin_desborde'] = bool(d) and d['desborda'] is False
                 R[f'errores_{k}'] = errs; await ctx.close()
             R[f'info_{lang}_{nombre}_renglones_por_ancho'] = vistos
@@ -154,11 +152,11 @@ async def caso(nueva):
                 ctx, pg, errs = await nueva(W0, 568 if W0 == 320 else 956, est=e)
                 await a_pestana(pg, 'progress')  # v7.82 · spec 6w.7: «Siguiente paso» pasó a Progreso
                 await pg.set_viewport_size({'width': W1, 'height': 568 if W1 == 320 else 956}); await esperar(pg, 500)
-                d = await pg.evaluate(js(LEER_JS), linea)
+                d = await pg.evaluate(js(LEER_JS))
                 R[f'info_{k}'] = d
                 if d:
-                    revisar(R, k, d, linea, lang)
-                    R[f'ok_{k}_igual_que_abriendo_en_{W1}'] = d['renglones'] == vistos.get(W1)
+                    revisar(R, k, d, valor)
+                    R[f'ok_{k}_igual_que_abriendo_en_{W1}'] = d['renglones_valor'] == vistos.get(W1)
                 R[f'errores_{k}'] = errs; await ctx.close()
     return R
 

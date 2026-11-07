@@ -160,9 +160,11 @@ async def caso(nueva):
                 if nombre == 'base' and W == 390:
                     # d: el mismo monto que «Siguiente paso» en Tu plata (el paso de un mes)
                     await a_pestana(pg, 'progress')  # v7.82 · spec 6w.7: «Siguiente paso» pasó a Progreso
-                    sub = await pg.evaluate("()=>{const s=document.querySelector('#savNext .sub');return s?s.textContent.replace(/[\\u00a0\\u202f]/g,' '):null}")
+                    # v7.111 · spec 6cb.2: «Siguiente paso» es una fila fina («Siguiente paso · faltan ₡12,308 ›»): el dato está en .val (antes, la línea .sub de
+                    # la cajita, «faltan {amount} · {month}»); la fila no lleva el mes, así que se pide el texto exacto
+                    sub = await pg.evaluate("()=>{const s=document.querySelector('#savNext .val');return s?s.textContent.replace(/[\\u00a0\\u202f]/g,' ').trim():null}")
                     R[f'info_{k}_siguiente_paso'] = sub
-                    R[f'ok_{k}_ahorro_igual_que_siguiente_paso'] = bool(sub) and money(250000) in sub and esp['fund1'] == X['amt'].replace('{amount}', money(250000))
+                    R[f'ok_{k}_ahorro_igual_que_siguiente_paso'] = sub == X['amt'].replace('{amount}', money(250000)) and esp['fund1'] == sub
                     # f: el álbum sigue con «{have} de {need} h»
                     await a_pestana(pg, 'progress')
                     await pg.click('#view [data-action=album]'); await esperar(pg, 700)
