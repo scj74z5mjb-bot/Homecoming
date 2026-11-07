@@ -700,7 +700,9 @@ async def m_10(E, o):
         await P.pg.click('#sheet [data-action=pay-all][data-v="0"]'); await P.esperar(700)
     o.eq('Ya pagué · el saldo baja lo que dicen los números', await P.ev("()=>S.debts.find(x=>x.id==='t1').balance"), antes - 121400)
     await P.ev("()=>{tab='progress';render()}"); await P.esperar(400)
-    await P.pg.click('[data-action=undo-pay]'); await P.esperar(300); await P.pg.click('#confirmYes'); await P.esperar(500)
+    # v7.111 · spec 6cb: «Deshacer el último pago» va al final de la hoja «Historial de pagos», que abre la fila de Progreso; la misma confirmación
+    await P.pg.click('#view [data-action=pays]'); await P.esperar(500)
+    await P.pg.click('#sheet.open [data-action=undo-pay]'); await P.esperar(300); await P.pg.click('#confirmYes'); await P.esperar(500)
     o.eq('Ya pagué · Deshacer deja el saldo exacto', await P.ev("()=>S.debts.find(x=>x.id==='t1').balance"), antes)
     o.eq('hojas · sin errores de consola', P.errs, [])
     await P.cerrar()
@@ -787,7 +789,9 @@ async def m_11(E, o):
     await P.pg.click('[data-action=pay-confirm]'); await P.esperar(700)
     o.eq('Ya pagué con céntimos · el saldo baja exacto', await P.ev("()=>S.debts[0].balance"), 100000.75 - 1234.5)
     await P.ev("()=>{tab='progress';render()}"); await P.esperar(400)
-    await P.pg.click('[data-action=undo-pay]'); await P.esperar(300); await P.pg.click('#confirmYes'); await P.esperar(500)
+    # v7.111 · spec 6cb: «Deshacer el último pago» va al final de la hoja «Historial de pagos», que abre la fila de Progreso; la misma confirmación
+    await P.pg.click('#view [data-action=pays]'); await P.esperar(500)
+    await P.pg.click('#sheet.open [data-action=undo-pay]'); await P.esperar(300); await P.pg.click('#confirmYes'); await P.esperar(500)
     o.eq('Deshacer deja el saldo exacto', await P.ev("()=>S.debts[0].balance"), 100000.75)
     await P.pg.reload(); await lista(P.pg); await P.esperar(200)
     o.eq('recargar deja todo exacto', await P.ev(quiero), exacto)
