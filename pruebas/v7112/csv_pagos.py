@@ -14,7 +14,11 @@ Lo que dice el spec (y nada más):
     guardaron), Capital = total − intereses − póliza (el redondeo `red` cuenta como capital, 6bh.3 b), y las horas enteras repartidas por
     fecha: las de una fila = piso(capital acumulado hasta ella ÷ la hora) − piso(capital acumulado hasta la anterior ÷ la hora), que suman
     piso(capital total ÷ la hora). El orden por fecha sale de «reparte por fecha»; se exige porque sin él el reparto no es el de la app.
-    Los números se comparan como números (a ₡0.000001); cómo se escriben se anota en info_formato y no se exige.
+    Los números se comparan como números (a ₡0.000001); cómo se escriben se anota en info_formato.
+  · 6bk.4 (7 nov, por el hallazgo de esta misma prueba): «“Capital” se escribe redondeado al céntimo. El valor no cambia (…); solo se
+    quita el ruido. Las otras columnas no cambian.» y la prueba «exige como mucho dos decimales en “Capital” y que la suma de Capital +
+    Intereses + Póliza dé el Total al céntimo». Eso se exige en cada fila (`_capital_dos_decimales`, `_suma_al_centimo`, leyendo el
+    texto de cada celda como número decimal exacto, sin coma flotante).
 Lo esperado sale de cuentas hechas aquí (Fraction, céntimos), con los pagos que esta prueba escribe; nada sale de funciones de la app.
 El archivo se lee como baja: Ajustes › «Más» › «Exportar pagos (CSV)».
 
@@ -36,8 +40,11 @@ Prueba de que puede fallar (copias de app/index.html con UN cambio, APP=copia; 7
   | `p.date` → `p.date.slice(0,7)` (solo año y mes)                           | la fecha de cada fila                              |
   | `S.debts.find(x=>x.id===p.debt)` → `S.debts[0]` (el nombre de otra deuda) | colones filas 2, 3 y 6                             |
   | en payHours, `Math.floor(c/h+1e-9)` → `Math.round(c/h)`                   | colones filas 1, 2, 4; horas filas 1 y 2           |
-Con la v7.112 sin cambio pasa. Lo que se ve y el spec no fija (info_*_formato): el capital puede salir con ruido de coma flotante
-(«36339.130000000005» para 67,089.25 − 26,250.12 − 4,500); no se exige nada del formato.
+  | (6bk.4) la app de antes de c58002ac (5bbf58c0): Capital sin redondear       | colones y sin_salario, fila 6:                  |
+  |                                                                              | «36339.130000000005» (_capital_dos_decimales)    |
+  | (6bk.4) `Math.round(capOf(p)*100)/100` → `Math.round(capOf(p))` (al colón)   | colones y sin_salario, filas 2, 5 y 6           |
+  |                                                                              | (_suma_al_centimo y _capital)                    |
+Con la v7.112 de c58002ac pasa.
 
 Uso (desde pruebas/):  export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
   python v7112/csv_pagos.py            APP=/ruta/copia/index.html python v7112/csv_pagos.py            SOLO=horas
@@ -134,6 +141,11 @@ async def un_caso(N, R, tg, debts, pagos, lang, tema, W, salary, hours):
         et = f'{tg}_fila{k + 1}'
         ok(R, et + '_fecha', v[0] == m[0], {'visto': v[0], 'esperado': m[0]})
         ok(R, et + '_deuda', v[1] == m[1], {'visto': v[1], 'esperado': m[1]})
+        cap = v[5].strip()
+        ok(R, et + '_capital_dos_decimales', bool(re.fullmatch(r'-?\d+([.,]\d{1,2})?', cap)), {'visto': cap})
+        partes = [num(v[j]) for j in (5, 3, 4, 2)]
+        ok(R, et + '_suma_al_centimo', None not in partes and abs(partes[0] + partes[1] + partes[2] - partes[3]) < Fraction(1, 200),
+           {'capital': v[5], 'intereses': v[3], 'poliza': v[4], 'total': v[2]})
         for j, nom in ((2, 'total'), (3, 'intereses'), (4, 'poliza'), (5, 'capital')):
             ok(R, f'{et}_{nom}', cerca(num(v[j]), m[j]), {'visto': v[j], 'esperado': str(float(m[j]))})
         if m[6] is None:
