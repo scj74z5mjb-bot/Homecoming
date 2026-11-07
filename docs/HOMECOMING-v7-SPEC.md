@@ -5540,6 +5540,10 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 - Texto: `cah_sug0` y `cah_sug1` pierden el punto final, en español y en inglés. Nada más nuevo.
 - Las cifras de 6bz.7 no cambian.
 
+### 6bj.5 · Las rayitas de la barra del ahorro se veían encima de las pestañas (error, visto en las fotos del 7 nov)
+- En Progreso, cuando la barra de «Ahorro de emergencia» queda detrás de las pestañas, sus rayitas de 1, 2 y 3 meses (z-index 1) se pintan encima: «Deudas» se ve «De.udas». Viene de antes (también en la v7.110). Lo vio el hilo de fotos en una captura del recorrido; se comprobó con `elementsFromPoint` (la barra sale encima del botón de la pestaña).
+- Arreglo: las pestañas van por encima de todo lo de la página (`z-index: 10`), y debajo de la sombra, las hojas, el recorrido y los avisos (20 o más). Sin texto nuevo.
+
 ### 6bj.2 · A2 de la Revisión xhigh: la hoja del historial se dibuja otra vez al deshacer
 - «Deshacer el último pago», dentro de la hoja «Historial de pagos», deja la hoja al día: sin la fila deshecha y con «Pagaste en total» nuevo. Si ya no quedan pagos, la hoja se cierra. Sin texto nuevo.
 
