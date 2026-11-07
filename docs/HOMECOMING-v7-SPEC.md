@@ -1861,6 +1861,24 @@ Ya existen y se reusan: `name_later` («Ahora no» / «Not now») en las tarjeta
 
 **No comprobado:** `whatsapp://` y `wa.me` desde la app instalada en iPhone y en Android; los 5 minutos de la encuesta; el tope de 1.000 caracteres; que la fila quepa a 320 px con Ajustes a pantalla completa (v7.57 todavía no existe).
 
+**Lo que U4 no decide y se construye así (v7.112, App, 7 nov).** Lectura de quien construye; Wilmer la puede cambiar. Sin texto nuevo: todo lo visible sale de la tabla de arriba o de claves que ya existen.
+- **`APP_V`** es la versión sin «v» (`'7.112'` con `CACHE='homecoming-v7.112'`), como el `?v=7.57` de E1. La línea queda `Homecoming 7.112 · 390 × 844 · día`.
+- **{ancho} × {alto}:** `innerWidth × innerHeight` en px de CSS, leídos **al abrir la hoja**, antes de que salga el teclado (en Android el teclado achica el alto). La línea que se ve es la misma que se manda.
+- **{día o noche}:** el tema que se ve (`isDark()`), también con «Automático».
+- **Datos que esperan el sí de Wilmer** (iPhone o Android, instalada, idioma, pestaña) **no entran**, ni `fb_wa_note`.
+- **La fila** sale en Ajustes a pantalla completa y en la hoja de Ajustes que se abre desde la bienvenida o Armá tu plan, de última, debajo de «Más ›». Con `BETA=false` no se dibuja y su acción no abre nada.
+- **La hoja:** título `fb_h`; `fb_q` es el rótulo del cuadro y `fb_hint` va debajo en gris; después `fb_auto`, la línea en gris y «Quitar esta línea»; «Abrir WhatsApp», «Copiar» y, al final, «Atrás» (`ob_back`), como las otras hojas de Ajustes (6l T4b). Hoja normal, no pantalla completa.
+- **«Quitar esta línea»** esconde `fb_auto`, la línea y el botón, y el mensaje va sin la línea. No hay texto para ponerla otra vez: vuelve la próxima vez que se abre la hoja.
+- **Vacío** (solo espacios cuenta como vacío): «Abrir WhatsApp» y «Copiar» solo sacuden el cuadro y avisan `fb_empty` (el aviso de abajo, como `sy_copied`).
+- **«Copiar»** copia el mensaje entero (texto, línea en blanco y la línea, si está) y avisa `fb_copied`. Si el teléfono no deja copiar, no avisa nada (no hay texto para eso) y el borrador se queda.
+- **El borrador** se guarda en `homecoming.v7.proto.fb` con cada letra. Al tocar «Abrir WhatsApp» o al copiar bien, se borra la clave; lo escrito sigue en el cuadro mientras la hoja esté abierta, y si se vuelve a escribir, se guarda otra vez. «Borrar todo» también la borra.
+- **Cómo se abre WhatsApp:** la página va a `whatsapp://send?phone=…&text=…`; si a los 1,5 s la página sigue a la vista (no se escondió ni perdió el foco), va a `https://wa.me/…?text=…`. Las dos en la misma pestaña: un `window.open` que no sale del toque lo bloquea el navegador. En Safari, sin WhatsApp, puede salir el aviso de dirección no válida antes del respaldo: no comprobado.
+- **El número** se copia en `index.html` (`FB_PHONE`, junto a `BETA`); lo mantiene igual a `PHONE` de `encuesta.html` la prueba 9 (la escribe otro).
+- **El tope de 1.000** usa el mismo manejador de `beforeinput`, ahora para `INPUT` y `TEXTAREA`; un salto de línea cuenta como un carácter. `textarea.shake` ya estaba en el CSS y en reducir movimiento desde la v7.80.2 (6u.8).
+- **Guía (6z.10 la dejó corta y aprobada tal cual):** de G1–G18 queda vivo lo que no hablaba de la guía larga. G1 y G16 ya están; los pasos de instalar ya dicen «abrí el enlace en Safari». Entran al pie, debajo del enlace a la encuesta, G17 («Para algo puntual, en cualquier momento: Ajustes → Contanos.») y «Si te trabaste, escribile a Wilmer igual.». **No entra G15** (cambiar «anotalo» por «tocá Contanos en Ajustes» en la tarjeta 5): cambia una frase que Wilmer aprobó el 31 oct; espera su sí.
+- **Encuesta, lo que no entra por falta de texto al día:** E6 («Hasta que te paguen» ya no está en la app; la casilla «¿Te alcanza?» se queda como estaba); de E13, «¿Te cayó plata extra?» (la app dice «Anotar un pago extra»); la nueva 10 («por semana» ya no está, 6o.7). E8 tenía dos caminos: entra el primero, «Con tus palabras, ¿qué quiere decir "Tus pagos"?». E15 va en «Usándola». Esperan a Wilmer.
+- **Plan de pruebas** (P1–P18, R1–R6): no lo toca esta versión.
+
 ---
 
 #### U5 · Ingreso sin día de pago fijo
