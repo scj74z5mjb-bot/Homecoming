@@ -8,7 +8,9 @@ from playwright.async_api import async_playwright
 HOY='2026-09-28T10:00:00-06:00'
 ST="(()=>({tab,sheet:sheetOpen(),stack:SH.length,cur:SHCUR&&SHCUR.k,h:NAV.h,body:document.getElementById('sheetBody').innerText.slice(0,80)}))()"
 
-JARM="""(async(f)=>{const h=document.getElementById('jarHero');h.querySelector('.jar-r').outerHTML=jarArt(f);const b=h.querySelector('.jar-r .jar-body');await b.decode();const c=document.createElement('canvas');c.width=b.naturalWidth;c.height=b.naturalHeight;const x=c.getContext('2d');x.drawImage(b,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bb=d[i+2];if(r+g+bb<200)dark++;else if(r>235&&g>228&&bb>215)cream++;else if(r>225&&g>150&&g<200&&bb<150)apr++;}return {p:b.complete&&b.naturalWidth>0,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid'),lv:+h.querySelector('.jar-r').dataset.lv}})"""  # v7.41: cuenta píxeles del nivel del tarrito
+# v7.111 · spec 6cb, 2: #jarHero ya no tiene el dibujo del tarrito; el mismo jarArt sale en el aviso de logro (6cb.1). Si #jarHero no lo tiene, se dibuja
+# en una caja aparte dentro de #view (mismos estilos y tema) y se mide igual (como en v725test y v727test)
+JARM="""(async(f)=>{let h=document.getElementById('jarHero');if(!h||!h.querySelector('.jar-r')){h=document.createElement('div');h.innerHTML='<div class="jar-r"></div>';(document.getElementById('view')||document.body).appendChild(h);}h.querySelector('.jar-r').outerHTML=jarArt(f);const b=h.querySelector('.jar-r .jar-body');await b.decode();const c=document.createElement('canvas');c.width=b.naturalWidth;c.height=b.naturalHeight;const x=c.getContext('2d');x.drawImage(b,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bb=d[i+2];if(r+g+bb<200)dark++;else if(r>235&&g>228&&bb>215)cream++;else if(r>225&&g>150&&g<200&&bb<150)apr++;}return {p:b.complete&&b.naturalWidth>0,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid'),lv:+h.querySelector('.jar-r').dataset.lv}})"""  # v7.41: cuenta píxeles del nivel del tarrito
 async def main():
   R={}
   async with async_playwright() as p:
@@ -128,7 +130,10 @@ async def main():
     await pg.evaluate("closeSheet(true)"); await w(pg)
     await pg.evaluate("S.fund.balance=130000;save();render()"); await w(pg)
     cj=await pg.inner_text('#savNext'); await pg.click('#savNext'); await w(pg)
-    R['fund_next_step_month']='Siguiente paso' in cj and '₡520,000' in cj and 'Siguiente paso: un mes' in await pg.inner_text('#sheetBody h3')
+    # v7.111 · spec 6cb.2 (Y2): la fila fina dice «Siguiente paso · faltan ₡X ›», lo que falta (520,000 − 130,000 = ₡390,000), no la meta; la meta
+    # sigue en la hoja. Antes la cajita decía ₡520,000
+    R['info_fund_next_step_month']=cj
+    R['fund_next_step_month']='Siguiente paso' in cj and '₡390,000' in cj and '₡520,000' not in cj and 'Siguiente paso: un mes' in await pg.inner_text('#sheetBody h3')
     await pg.evaluate("closeSheet(true)"); await w(pg)
     coin=await pg.evaluate("burstCoin(0)")
     R['burst_coins_are_jar_coins']=await pg.evaluate("WEBP.coin.day") in coin and '¢' in coin and '₡' not in coin  # v7.38: la moneda sola de ChatGPT con ¢ encima (v7.31: ¢ solo en estas monedas)
