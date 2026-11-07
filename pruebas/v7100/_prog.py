@@ -2,7 +2,7 @@
 
 Cada variante abre Progreso con el recorrido de Progreso sin ver (sale solo), lo recorre y compara, paso por paso, el texto exacto y lo que
 ilumina el marco (ver _v7100.ilumina) con una lista esperada: [(clave_título, clave_cuerpo, qué ilumina)].
-Qué ilumina: 'jar' (#jarHero), 'tl' (#tuLista), 'fund' (del rótulo de la tarjeta del ahorro hasta «Agregué»/«Usé»), 'undo', 'stk'.
+Qué ilumina: 'jar' (#jarHero), 'int' (#intCard, spec 6cb.4), 'tl' (#tuLista), 'fund' (del rótulo de la tarjeta del ahorro hasta «Agregué»/«Usé»), 'undo', 'stk'.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
