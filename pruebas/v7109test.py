@@ -981,9 +981,10 @@ async def fijos_revision(pg, P, R, F):
     S2 = json.loads(await pg.evaluate(GUARDADO, KEY)); await cargar_leer(pg, S2, dia)
     pz = [p for p in S2['payments'] if p['debt'] == 'z']
     his = await leer_hoja(pg, "shHist('z')")
+    # v7.111 · spec 6cb, 3: la fila «Intereses en {año}» se va; la hoja se abre desde «Ver tus intereses ›» de la tarjeta #intCard (y 6bj quita la llave)
     p111 = await pg.evaluate("""()=>{try{closeSheet(true)}catch(e){};window.HC_INTERESES=true;tab='progress';render(true);
       const L=I18N[S.lang]||I18N.es,pre=(L.int_row||'').split('{')[0].trim();
-      const b=[...document.querySelectorAll('#view button,#view [data-action],#view .row-btn')].find(x=>pre&&x.innerText.trim().startsWith(pre));
+      const b=document.querySelector('#intCard [data-action=intereses]')||[...document.querySelectorAll('#view button,#view [data-action],#view .row-btn')].find(x=>pre&&x.innerText.trim().startsWith(pre));
       if(!b)return null;b.click();const sh=document.getElementById('sheet');const t=sheetOpen()&&sh?sh.innerText.replace(/\\s+/g,' '):null;
       try{closeSheet(true)}catch(e){};window.HC_INTERESES=false;tab='today';render(true);return t;}""")
     ints = [float(x.replace(',', '')) for x in re.findall(r'(?:[Ii]ntereses|[Ii]nterest)\s*₡([\d,]+)', his or '')]
@@ -1017,6 +1018,7 @@ async def fijos_correr(pg, pgb, P, R):
         otros = []
         nums = [x for x in (td.get('pagado'), td.get('por_pagar'), tb.get('pagado'), tb.get('por_pagar')) if x is not None]
         for t in V['tabs']:
+            if t == 'progress': continue   # v7.111 · spec 6cb: Progreso «Y2» cambia contra la v7.108 por su lado (las cifras de abajo sí se comparan)
             if tapar(V['tabs'][t], nums) != tapar(Vb['tabs'][t], nums): otros.append('tab_' + t)
         for t in V['texts']:
             if tapar(V['texts'][t] or '', nums) != tapar(Vb['texts'][t] or '', nums): otros.append('hoja_' + t)
@@ -1099,18 +1101,22 @@ async def fijos_correr(pg, pgb, P, R):
     hist = await pg.evaluate("""()=>{try{closeSheet(true)}catch(e){};shHist('q');const sh=document.getElementById('sheet');
       return [...sh.querySelectorAll('.row-btn')].filter(r=>r.querySelector('.amt')).map(r=>r.innerText.replace(/\\s+/g,' '));}""")
     # P111, por la interfaz: Progreso con la fila «Intereses en {año}» (escondida sin window.HC_INTERESES), tocarla y leer la hoja
+    # v7.111 · spec 6cb, 3: la fila se va; el total del año está en la tarjeta #intCard (su primer monto) y la hoja abre con «Ver tus intereses ›»
     p111 = await pg.evaluate("""()=>{try{closeSheet(true)}catch(e){};window.HC_INTERESES=true;tab='progress';render(true);
-      const L=I18N[S.lang]||I18N.es,pre=(L.int_row||'').split('{')[0].trim();
-      const b=[...document.querySelectorAll('#view button,#view [data-action],#view .row-btn')].find(x=>pre&&x.innerText.trim().startsWith(pre));
-      if(!b)return {sin_fila:true,pre};b.click();const sh=document.getElementById('sheet');const t=sheetOpen()&&sh?sh.innerText.replace(/\\s+/g,' '):null;
-      try{closeSheet(true)}catch(e){};window.HC_INTERESES=false;tab='today';render(true);return {fila:b.innerText.replace(/\\s+/g,' '),hoja:t};}""")
+      const L=I18N[S.lang]||I18N.es,pre=(L.int_row||'').split('{')[0].trim(),c=document.getElementById('intCard');
+      const b=c?c.querySelector('[data-action=intereses]'):[...document.querySelectorAll('#view button,#view [data-action],#view .row-btn')].find(x=>pre&&x.innerText.trim().startsWith(pre));
+      const tot=c?[...c.querySelectorAll('*')].find(e=>e.children.length===0&&/₡/.test(e.innerText)):null;
+      if(!b)return {sin_fila:true,pre};const fila=(tot||b).innerText.replace(/\\s+/g,' ');b.click();const sh=document.getElementById('sheet');const t=sheetOpen()&&sh?sh.innerText.replace(/\\s+/g,' '):null;
+      try{closeSheet(true)}catch(e){};window.HC_INTERESES=false;tab='today';render(true);return {fila,hoja:t};}""")
     # «Deshacer»: pagar otra vez desde el mismo estado y tocar el botón que sale después de anotar
     await cargar_leer(pg, st, dia)
     Rp2 = await pg.evaluate(PAGAR, ['q', 'propuesto', 0, None])
     if Rp2.get('pregunta'): await pg.evaluate(TODO, False)
     # Progreso › «Deshacer el último pago» y la confirmación
     des = await pg.evaluate("""()=>{try{closeSheet(true)}catch(e){};tab='progress';render(true);const L=I18N[S.lang]||I18N.es;
-      const u=document.querySelector('#view [data-action="undo-pay"]');if(!u)return null;u.click();
+      /* v7.111 · spec 6cb: «Deshacer el último pago» pasa al final de la hoja «Historial de pagos» (shPays); antes, en la tarjeta de Progreso */
+      let u=document.querySelector('#view [data-action="undo-pay"]');if(!u){const h=document.querySelector('#view [data-action="pays"]');if(h){h.click();u=document.querySelector('#sheetBody [data-action="undo-pay"]');}}
+      if(!u)return null;u.click();
       const sh=document.getElementById('sheet'),txt=sh?sh.innerText.replace(/\\s+/g,' '):'';
       const b=[...document.querySelectorAll('#sheet button,#sheet [data-action],.confirm button,[role=dialog] button')].find(x=>x.innerText.trim()===L.undo);
       if(!b)return {pregunta:txt.slice(0,200),boton:null};const bt=b.innerText.trim();b.click();try{closeSheet(true)}catch(e){};tab='today';render(true);return {pregunta:txt.slice(0,200),boton:bt};}""")
