@@ -5564,6 +5564,12 @@ Medido en la maqueta, a 440 px: Progreso pasa de 2,229 a 1,785 px.
 - Origen: el mismo archivo de Diseño. Y2 elegida por Wilmer el 6 nov a las 17:36:26Z. El inglés de la tarjeta «Tus intereses» («Your interest», «you paid this year», «Your plan saves you», «See your interest») lo aprobó Wilmer el 7 nov a las 01:04:19Z («Sí, así»).
 - Lo que App decide (sin texto nuevo): la fila «Historial de pagos» lleva a la derecha cuántos pagos hay, solo el número («3»), como «Entradas y salidas · 0». Corrige lo escrito antes («`n_pays` si existe»): esa llave no existe (N1 de la Revisión xhigh). El recorrido 6az se revisa contra la pantalla nueva.
 
+### 6cb.3 · El recorrido de Progreso (6az.3) con la pantalla Y2 (A3 de la Revisión xhigh)
+- **Paso 1** (`#jarHero`, ahora sin dibujo): `ct_prog1_t` «Tus horas» / «Your hours»; `ct_prog1_b` «Las horas que traés de vuelta a casa. Cada logro trae un sticker.» / «The hours you bring back home. Each milestone earns a sticker.» Wilmer, tarjeta del 7 nov 01:04:27Z («Tus horas»).
+- **Paso 4:** siempre «Tu álbum» (`#stkCard`, `ct_prog2b_t` / `ct_prog2b_b`, textos de antes). «Deshacer el último pago» ya no está en Progreso (6cb: va al final de la hoja del historial), así que el paso «Si te equivocaste» no tiene qué iluminar. Decisión de App, sin texto nuevo; `ct_prog2_t` y `ct_prog2_b` quedan en el diccionario sin uso.
+- Sin paso para la tarjeta «Tus intereses»: sería texto nuevo y lo decide Wilmer.
+
+
 
 
 ## 6bi, v7.110 (6 nov) · La sugerencia del ahorro (6bz.7, P110: 1b y 2c) sobre la v7.109
