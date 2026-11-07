@@ -4,7 +4,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero) y de las ramas a las 02:30Z. **Fal
 
 ## Te toca a vos
 - Ninguna tarjeta abierta. Las dos de las 01:04Z ya las contestaste.
-- **Cuando App lo traiga:** el texto nuevo del botón de ahorro (P120).
+- La hoja de ahorro: elegiste Q (04:17Z). App la construye (P120 a P122).
 - Ya probaste la v7.110: el ahorro dice ₡51,000, bien (P110). La hoja se sigue partiendo con el teclado (P107): App la arregla.
 - **Si querés:** un paso del recorrido para la tarjeta de intereses. Sería texto nuevo, y App te lo propone si se lo pedís.
 

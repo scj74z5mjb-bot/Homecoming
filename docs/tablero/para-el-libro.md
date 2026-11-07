@@ -645,3 +645,9 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 19:38:34Z (cmsg_0133ZathTTJuAGqCPyYETvPGUddH6rurHeSKPDFVvVUXiN): «tomo tu recomendacion», sobre «Solo al subir» (19:16:17Z). Ajusta la salvaguarda de la galería (la 5 en PENDIENTES.md): galería entera solo antes de subir a beta-prueba; en los pasos intermedios, solo fotos de lo que cambió.
 - 19:38:56Z (cmsg_0133ZathTTJuAGqCPyYETvPGHsCFY7VxTs7WKipmVbTDkN): «pidamosle a fable on-demand». A Fable se le pide opinión de diseño solo cuando Wil lo pide. La directora preguntó (19:38:59Z) si Fable sigue revisando antes de cada subida. 19:39:26Z (cmsg_0133ZathTTJuAGqCPyYETvPGAVhyNpcz2VxpEwMzuoooCu): «sip eso si se queda, perdón por no ser especifico, on-demand solo para diseño para lo demás sigamos normal». Fable bajo pedido solo para opiniones de diseño; la revisión de Fable antes de cada subida (regla 12) y lo demás siguen igual.
 - 20:28:02Z (cmsg_0133ZathTTJuAGqCPyYETvPGVKdVxPfZhF6y7E7Ax1fHEF): «hacia arriba mejor». K064: con céntimos, la hoja de la deuda muestra la cuota con el colón de arriba, igual que la fila (₡5.073).
+
+## 7 nov, Wil
+- 02:18:30Z (cmsg_0133ZathTTJuAGqCPyYETvPGB4QYYkUYvdNrGZxQmoiLo6): «Se sigue partiendo». P107 reabierta.
+- 02:20:33Z (cmsg_0133ZathTTJuAGqCPyYETvPGDE3iSBHgHZPYPDyb8hcQTA): «Si dice 51000 todo bien». P110 probada en su iPhone.
+- 02:21:21Z (cmsg_0133ZathTTJuAGqCPyYETvPG3N4wkHYLbwAHdpMkCkNpY7): hoja de ahorro: el botón sin cifra, botón de atrás, la cifra repetida (P120–P122).
+- 04:17:14Z (cmsg_0133ZathTTJuAGqCPyYETvPG41X9fJGfU2mqwA3fo7kaGd): «q». La sugerencia entera como caja tocable, con el ₡10,000 arriba.
