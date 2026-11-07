@@ -298,6 +298,8 @@ async def c_p074_guarda(S, R):
     ok(R, 'igual_que_v7103', sin_grp(g) == sin_grp(gr), {'v7104': g, 'v7103': gr})
     await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}")
     await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(700)
+    # v7.111 · spec 6cb: «Deshacer el último pago» pasa al final de la hoja «Historial de pagos» (shPays); si sigue en Progreso (antes), se usa ahí
+    await pg.evaluate("(()=>{if(!document.querySelector('#view [data-action=undo-pay]')){const h=document.querySelector('#view [data-action=pays]');if(h)h.click();}})()"); await pg.wait_for_timeout(400)
     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(400)
     await pg.click('#confirmYes'); await pg.wait_for_timeout(800)
     d = await pg.evaluate(GUARDA_JS)
