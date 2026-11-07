@@ -886,6 +886,7 @@ body.compacta #view .focus-card.franja>.fr-art{margin-top:-46%}body.compacta #vi
 
 .pf-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.pf-two .btn{width:100%;margin:0}
 .pf-qbox{background:var(--ink);border:1px solid var(--hair);border-radius:14px;padding:12px 14px;margin:0 0 12px}.pf-qbox>.eyebrow{margin-bottom:4px}.pf-qbox .runway small{display:block;color:var(--muted);font-size:.8125rem;font-weight:400}
+#sheet .fb-line{color:var(--muted);margin:4px 0 0} /* v7.112 · spec U4 · la línea técnica de «Contanos», en gris (.hint en las hojas va en --text desde la piel) */
 .pf-txt{display:block;width:100%;min-height:120px;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:1rem;margin:10px 0 14px;resize:vertical}
 .pf-big{margin:2px 0 6px}.pf-date{margin:0 0 14px}.pf-qask{margin:10px 0 4px}.pf-qask .chips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:6px 0 10px}.pf-qask .chip{width:100%;margin:0}
 /* v7.94 · spec 6al.1–6al.3 (Wilmer, 2 y 3 nov): rótulos en minúscula, montos centrados, ritmo */
@@ -4043,7 +4044,7 @@ const FB_KEY=KEY+'.fb';let fbLine='',fbOff=false;
 function fbDraft(v){try{if(v)localStorage.setItem(FB_KEY,v);else localStorage.removeItem(FB_KEY);}catch(e){}}
 function shFb(){if(!BETA)return;let d='';try{d=localStorage.getItem(FB_KEY)||'';}catch(e){}fbOff=false;fbLine=`Homecoming ${APP_V} · ${innerWidth} × ${innerHeight} · ${t(isDark()?'fb_night':'fb_day')}`;
   openSheet(`<h3>${t('fb_h')}</h3><p><label for="fbTxt">${t('fb_q')}</label></p><textarea id="fbTxt" class="pf-txt" maxlength="1000">${esc(d)}</textarea><p class="hint">${t('fb_hint')}</p>
-  <div id="fbAuto"><p class="hint">${t('fb_auto')}</p><p class="hint" id="fbLine">${esc(fbLine)}</p><button class="linkbtn" data-action="fb-off">${t('fb_auto_off')}</button></div>
+  <div id="fbAuto"><p class="hint">${t('fb_auto')}</p><p class="hint fb-line" id="fbLine">${esc(fbLine)}</p><button class="linkbtn" data-action="fb-off">${t('fb_auto_off')}</button></div>
   <div class="btnrow"><button class="btn wide" data-action="fb-wa">${t('fb_wa')}</button></div><div class="btnrow"><button class="btn soft wide" data-action="fb-copy">${t('fb_copy')}</button></div>
   <div class="btnrow set-back"><button class="btn soft wide" data-action="sheet-back">${t('ob_back')}</button></div>`,{k:'fb',f:shFb});
   const x=$('fbTxt');if(x)x.addEventListener('input',()=>fbDraft(x.value));}
