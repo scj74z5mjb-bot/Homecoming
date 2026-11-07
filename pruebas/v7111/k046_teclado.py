@@ -34,7 +34,7 @@ Uso (desde pruebas/):  export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux
   python v7111/k046_teclado.py [carpeta-de-la-app | index.html]    (o APP=carpeta; sin nada: ../app)
   K046_MOTORES=chromium,webkit   K046_TAM=440,390,320   K046_TEMAS=light,dark   K046_MODOS=a,b   (para elegir; por defecto todo)
 Un JSON por motor y un resumen; termina con assert (sale con 1 si algún ok_ es falso, hay excepción o errores de consola).
-Falla con la v7.110 (4f826336) y pasa con b58afeb6.
+Falla con la v7.110 (4f826336) y con b58afeb6 (la forma (b): la pantalla misma más baja no se tomaba como teclado); pasa con f5808fe1 (6bj.3, kbBase).
 """
 import asyncio, json, os, sys, traceback
 
