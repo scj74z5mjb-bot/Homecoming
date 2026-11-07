@@ -1,8 +1,8 @@
 """v7100/prog-sin-basico.py · spec 6az.3, paso 3 sin lo básico: el cuerpo es ct_prog_fdn_b.
 
 Datos de ejemplo (PRO apagado) con lo básico en 0 (S.essentials=0, como quien no lo anotó). El recorrido de Progreso sale solo y tiene 4 pasos:
-ct_prog1 (#jarHero), ct_prog_tl (#tuLista), ct_prog_fd_t + ct_prog_fdn_b (la tarjeta del ahorro, del rótulo a «Agregué»/«Usé») y ct_prog2
-(«Deshacer el último pago»). Mismas comprobaciones que prog-ejemplo (ok_*_sale, ok_*_4_pasos, ok_*_textos, ok_*_pN_*, ok_*_distancia).
+ct_prog1 (#jarHero), ct_prog_tl (#tuLista), ct_prog_fd_t + ct_prog_fdn_b (la tarjeta del ahorro, del rótulo a «Agregué»/«Usé») y ct_prog2b
+(#stkCard; v7.111 · spec 6cb.3: el paso 4 es siempre «Tu álbum», antes era ct_prog2 en «Deshacer el último pago»). Mismas comprobaciones que prog-ejemplo (ok_*_sale, ok_*_4_pasos, ok_*_textos, ok_*_pN_*, ok_*_distancia).
   · ok_control_*   lo básico en 0, con deudas y pagos, y la tarjeta del ahorro con «Agregué» y «Usé»
 A 320, 390 y 440, de día, ES y EN. Uso: python v7100/prog-sin-basico.py ../app
 """
@@ -12,7 +12,7 @@ from _v7100 import base_vacia, combos, correr_uno  # noqa: E402
 from _prog import variante, TAM_VAR  # noqa: E402
 
 ESPERADO = [('ct_prog1_t', 'ct_prog1_b', 'jar'), ('ct_prog_tl_t', 'ct_prog_tl_b', 'tl'), ('ct_prog_fd_t', 'ct_prog_fdn_b', 'fund'),
-            ('ct_prog2_t', 'ct_prog2_b', 'undo')]
+            ('ct_prog2b_t', 'ct_prog2b_b', 'stk')]   # 6cb.3
 CONTROL = """()=>({basico:S.essentials,deudas:S.debts.length,pagos:S.payments.length,
   agregue:!!document.querySelector('#view [data-action=fund][data-k=add]'),use:!!document.querySelector('#view [data-action=fund][data-k=use]')})"""
 
