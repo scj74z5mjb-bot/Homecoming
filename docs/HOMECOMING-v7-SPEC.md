@@ -5567,7 +5567,13 @@ Medido en la maqueta, a 440 px: Progreso pasa de 2,229 a 1,785 px.
 ### 6cb.3 · El recorrido de Progreso (6az.3) con la pantalla Y2 (A3 de la Revisión xhigh)
 - **Paso 1** (`#jarHero`, ahora sin dibujo): `ct_prog1_t` «Tus horas» / «Your hours»; `ct_prog1_b` «Las horas que traés de vuelta a casa. Cada logro trae un sticker.» / «The hours you bring back home. Each milestone earns a sticker.» Wilmer, tarjeta del 7 nov 01:04:27Z («Tus horas»).
 - **Paso 4:** siempre «Tu álbum» (`#stkCard`, `ct_prog2b_t` / `ct_prog2b_b`, textos de antes). «Deshacer el último pago» ya no está en Progreso (6cb: va al final de la hoja del historial), así que el paso «Si te equivocaste» no tiene qué iluminar. Decisión de App, sin texto nuevo; `ct_prog2_t` y `ct_prog2_b` quedan en el diccionario sin uso.
-- Sin paso para la tarjeta «Tus intereses»: sería texto nuevo y lo decide Wilmer.
+- ~~Sin paso para la tarjeta «Tus intereses»~~ → ver 6cb.4.
+
+### 6cb.4 · Paso nuevo del recorrido: «Tus intereses» (Wilmer, 7 nov)
+- Regla de Wilmer (7 nov 01:24:07Z): cada función nueva cambia el recorrido. Los intereses son parte del gancho y llevan paso; el ahorro de emergencia se queda como está.
+- **Paso 2** (después de «Tus horas»), ilumina la tarjeta `#intCard` entera. `ct_prog_int_t` «Tus intereses» / «Your interest»; `ct_prog_int_b` «Lo que te cobró el banco este año. Tocá para ver cuánto te ahorrás.» / «What the bank charged you this year. Tap to see what you save.» Wilmer eligió B en la tarjeta del 7 nov 01:44:23Z.
+- Sin deudas ni pagos la tarjeta no sale y el paso tampoco, como «Tu lista».
+- Progreso queda con 5 pasos: «Tus horas», «Tus intereses», «Tu lista», «Tu ahorro de emergencia», «Tu álbum».
 
 
 
