@@ -1,7 +1,8 @@
 """v782test.py · prueba independiente de la v7.82: spec 6w, «Progreso: Tu lista, lo que se va tachando» (P005).
 Escrita desde el texto de «## 6w, v7.82» del spec (6w.1 a 6w.9) y las fotos de la maqueta, SIN ver el código nuevo (no existía). De la app de hoy solo se usa lo que ya expone:
   S, save(), render(), applyTheme(), tab, loadDemo(), t(), monthName(), plan(), rank(), monthPayments(), monthDone(), debtEndDate(), payCommit(),
-  y de la pestaña Progreso: #view, la clase .jar-hero (el tarrito) y #paysCard (Historial de pagos), que ya existen.
+  y de la pestaña Progreso: #view, la clase .jar-hero (el tarrito) y #paysCard (Historial de pagos), que ya existen. Desde la v7.111 (spec 6cb) el historial es la fila
+  «Historial de pagos ›» y se busca por ese rótulo.
 No se supone ningún id ni clase de la tarjeta nueva: se busca por su texto («Tu lista» / «Your list»), por su lugar en #view y por lo que se ve (color calculado, peso, renglones).
 
 Cada comprobación es una llave `ok_*` de un caso; `ok_control_*` demuestran que lo que se mide se puede medir (localizador, escenario, fórmula, detector).
@@ -75,7 +76,7 @@ Uso (desde pruebas/):
   SOLO=c03,c05 python v782test.py
 Chromium sin service worker, reloj fijo (28 oct 2026, 10:00 en Costa Rica), con toque. No comprobado en iPhone (Safari): la letra y el subrayado «tachado» pueden verse distinto.
 """
-import asyncio, functools, http.server, json, os, sys, threading
+import asyncio, functools, http.server, json, math, os, sys, threading
 
 from playwright.async_api import async_playwright
 
@@ -235,9 +236,10 @@ LEER = r"""(args)=>{
   const view=document.getElementById('view'),kids=[...view.children];
   const out={W:document.documentElement.clientWidth,H:innerHeight,doc_sw:document.documentElement.scrollWidth};
   out.i_jar=kids.findIndex(e=>e.classList.contains('jar-hero'));
-  out.i_pays=kids.findIndex(e=>e.id==='paysCard');
   const rxAh=/^(ahorro de emergencia|emergency savings)$/,rxLg=/^(tus logros|your achievements)/;
   const hasLeaf=(k,rx)=>[...k.querySelectorAll('*')].some(e=>vis(e)&&rx.test(L(e.textContent))&&![...e.children].some(c=>rx.test(L(c.textContent))));
+  /* v7.111 · spec 6cb (7): la tarjeta #paysCard pasa a la fila «Historial de pagos ›» (`history`, texto que ya existía); se busca por su rótulo */
+  out.i_pays=kids.findIndex(k=>hasLeaf(k,/^(historial de pagos|payment history)$/));
   out.i_ahorro=kids.findIndex(k=>hasLeaf(k,rxAh));
   out.i_logros=kids.findIndex(k=>[...k.querySelectorAll('*')].some(e=>vis(e)&&rxLg.test(L(e.textContent))));
   const rxInt=/^(tus intereses|your interest)$/;out.i_int=kids.findIndex(k=>hasLeaf(k,rxInt)); /* v7.111 · spec 6cb: «Tus intereses» va entre el tarrito y Tu lista */
@@ -1140,9 +1142,22 @@ async def c20_progreso_ahorro(b):
                 await montar(pg, lang, 'light', js=js)
                 X = await pg.evaluate(AHORRO)
                 _, M, _ = await leer(pg, lang)
+                # v7.112 · K063: lo que dicen las dos filas (6cb.2: «Siguiente paso · faltan ₡12,308 ›» y «Entradas y salidas · 0 ›»), contra un modelo propio
+                # desde el estado (lo básico y el ahorro): escalones lo básico × 12 ÷ 52, 1, 2 y 3 meses (6l y 6q.9 b: cumplido con medio céntimo de margen);
+                # lo que falta = hacia arriba (escalón − ahorro) con «faltan {amount}» (sav_miss, 6n.5 d); con los tres meses, la meta cumplida (goal_done) y su
+                # monto; «Entradas y salidas» = cuántas hay anotadas en el ahorro
+                Z = await pg.evaluate("()=>({e:S.essentials,f:S.fund.balance,n:(S.fund.log||[]).length,cur:S.cur||'₡',sav_next_eb:t('sav_next_eb'),goal_done:t('goal_done'),sav_miss:t('sav_miss'),fl_open:t('fl_open')})")
+                pl = lambda v: Z['cur'] + f"{int(math.floor(v + 0.5)):,}"
+                esc_ = next((x for x in (Z['e'] * 12 / 52, Z['e'], Z['e'] * 2, Z['e'] * 3) if Z['f'] < x - .005), None) if Z['e'] > 0 else None
+                if Z['e'] > 0:
+                    sig_esp = (Z['sav_next_eb'] + Z['sav_miss'].replace('{amount}', pl(math.ceil(esc_ - Z['f'])))) if esc_ is not None else (Z['goal_done'] + pl(math.ceil(Z['e'] * 3)))
+                else:
+                    sig_esp = None
+                ent_esp = Z['fl_open'] + str(Z['n'])
                 P = await pg.evaluate("(a)=>{" + H + r"""const l=a.l;const kids=[...view.children];const o={};
                   const idx=rx=>kids.findIndex(k=>[...k.querySelectorAll('*')].some(e=>vis(e)&&rx.test(L(e.textContent))&&![...e.children].some(c=>rx.test(L(c.textContent)))));
-                  o.i_lista=idx(/^(tu lista|your list)$/);o.i_ahorro=idx(new RegExp('^'+L(l.eb_fund)+'$'));o.i_logros=idx(/^(tus logros|your achievements)/);o.i_pays=kids.findIndex(k=>k.id==='paysCard');o.i_jar=kids.findIndex(k=>k.classList.contains('jar-hero'));
+                  o.i_lista=idx(/^(tu lista|your list)$/);o.i_ahorro=idx(new RegExp('^'+L(l.eb_fund)+'$'));o.i_logros=idx(/^(tus logros|your achievements)/);o.i_pays=idx(/^(historial de pagos|payment history)$/);o.i_jar=kids.findIndex(k=>k.classList.contains('jar-hero'));
+                  o.i_int=idx(/^(tus intereses|your interest)$/); /* v7.111 · 6cb: «Tus intereses» entre las horas y Tu lista; el historial es una fila */
                   const card=kids[o.i_ahorro];o.hay=!!card;if(!card)return o;
                   o.rect=R2(card.getBoundingClientRect());
                   o.saldo=incT(card,a.saldo).length>0;o.meses=a.meses?incT(card,a.meses).length>0:true;
@@ -1150,24 +1165,28 @@ async def c20_progreso_ahorro(b):
                   const up=(e,s)=>{for(let x=e,k=0;x&&x!==card.parentElement&&k<4;x=x.parentElement,k++){if(N(x.textContent).includes(s))return true}return false};
                   const sg=eqT(card,l.sig)[0],en=eqT(card,l.ent)[0];
                   o.sig=!!sg;o.sig_monto=sg&&a.sig_amt?up(sg,a.sig_amt):null;o.ent=!!en;o.ent_numero=en?up(en,String(a.mov)):null;
+                  const fila=e=>{const b=e&&tocable(e);return b?N(b.textContent).replace(/›/g,'').replace(/\s+/g,''):null};o.sig_fila=fila(sg);o.ent_fila=fila(en);
                   o.agregue=eqT(card,l.agregue).length+eqT(card,l.use).length;
                   o.necesita_basico=incT(card,l.need_ess).length>0;
                   o.fuera=fuera(card);o.texto=N(card.textContent).slice(0,260);return o}""",
                                       {'l': X['l'], 'saldo': X['saldo'], 'meses': X['meses'], 'sig_amt': X['sig_amt'], 'mov': X['mov']})
-                G[f'ok_{k}_tarjeta_entre_tu_lista_y_logros'] = P['hay'] and P['i_lista'] >= 0 and P['i_ahorro'] == P['i_lista'] + 1 and P['i_logros'] == P['i_ahorro'] + 1 and P['i_jar'] == P['i_lista'] - 1 and P['i_pays'] > P['i_logros']
+                # v7.111 · 6cb: horas, «Tus intereses», Tu lista, Ahorro de emergencia, «Tus logros», «Historial de pagos» (antes, 6w.7: tarrito, Tu lista, …)
+                G[f'ok_{k}_tarjeta_entre_tu_lista_y_logros'] = P['hay'] and P['i_lista'] >= 0 and P['i_ahorro'] == P['i_lista'] + 1 and P['i_logros'] == P['i_ahorro'] + 1 and \
+                    P['i_int'] == P['i_jar'] + 1 and P['i_lista'] == P['i_int'] + 1 and P['i_pays'] > P['i_logros']
                 if P['hay']:
                     G[f'ok_{k}_saldo_y_meses'] = P['saldo'] and P['meses']
                     if X['hay_barra']:
                         G[f'ok_{k}_barra_1_2_3'] = P['marcas'] == [1, 1, 1] and P['fundbar']
-                        G[f'ok_{k}_siguiente_paso_con_su_monto'] = P['sig'] and bool(P['sig_monto'])
+                        G[f'ok_{k}_siguiente_paso_con_su_monto'] = P['sig'] and (P['sig_fila'] or '') == (sig_esp or '').replace(' ', '')
                     else:
                         G[f'ok_{k}_sin_basico_sin_barra_ni_siguiente'] = P['marcas'] == [0, 0, 0] and not P['sig'] and P['necesita_basico']
                     if X['hay_ent']:
-                        G[f'ok_{k}_entradas_y_salidas_con_su_numero'] = P['ent'] and bool(P['ent_numero'])
+                        G[f'ok_{k}_entradas_y_salidas_con_su_numero'] = P['ent'] and (P['ent_fila'] or '') == ent_esp.replace(' ', '')
                     else:
                         G[f'ok_{k}_sin_movimientos_sin_entradas_y_salidas'] = not P['ent']
                     G[f'ok_{k}_nada_fuera'] = not P['fuera']
-                    med[k] = {'texto': P['texto'], 'agregue_y_use_en_progreso': P['agregue']}
+                    med[k] = {'texto': P['texto'], 'agregue_y_use_en_progreso': P['agregue'], 'siguiente': [P.get('sig_fila'), sig_esp], 'entradas': [P.get('ent_fila'), ent_esp],
+                              'indices': [P['i_jar'], P['i_int'], P['i_lista'], P['i_ahorro'], P['i_logros'], P['i_pays']]}
                 else:
                     G[f'ok_{k}_hay_tarjeta_del_ahorro'] = False
                 if est == 'base' and lang == 'es':
@@ -1382,15 +1401,18 @@ MOCK = r"""(m)=>{
   #view .pt-pill s{overflow-wrap:anywhere}`;
   document.head.appendChild(st);
   let h='<section class="jar-hero" style="height:60px">tarrito</section>';
+  /* v7.111 · spec 6cb: «Tus intereses» va entre las horas y Tu lista (mut intereses_despues: después de Tu lista, para ver que el lector lo nota) */
+  const intc='<section class="pt-card"><div class="pt-eb">'+esc(m.t.int_h)+'</div><div>₡12,345</div></section>';
+  if(m.mut!=='intereses_despues')h+=intc;
   h+='<section class="pt-card"><div class="pt-head"><span class="pt-eb">'+esc(m.t.lista)+'</span>'+(m.contador?'<span>'+esc(m.contador)+'</span>':'')+'</div>';
   m.filas.forEach((f,i)=>{const first=i===0,ring=f.ring?'rgb('+f.ring.join(',')+')':'#888';
     h+='<div class="pt-row" style="'+(first&&f.ring&&m.mut!=='sin_resaltado'?'background:rgba('+f.ring.join(',')+',.18)':'')+'"><span class="pt-num" style="border-color:'+ring+'">'+f.n+'</span><div style="min-width:0">'+(first?'<div class="pt-eb">'+esc(m.t.proxima)+'</div>':'')+'<div class="pt-nm'+(first?' grande':'')+'">'+esc(f.name)+'</div>'+(f.falta?'<div class="pt-ln'+(m.mut==='mes_igual_estilo'?' igual':'')+'"><b>'+esc(f.falta)+'</b> <span>· '+esc(f.fecha)+'</span></div>':'')+'</div></div>'});
   const paid=m.mut==='pastillas_al_reves'?m.paid.slice().reverse():m.paid;
   if(m.paid.length){if(m.filas.length)h+='<div class="pt-sep"></div>';h+='<div class="pt-eb">'+esc(m.t.tachadas)+'</div><div class="pt-pills">'+paid.map(n=>'<span class="pt-pill"><span>✓</span><s>'+esc(n)+'</s></span>').join('')+'</div>'}
-  h+='</section>';
+  h+='</section>';if(m.mut==='intereses_despues')h+=intc;
   h+='<section class="pt-card"><div class="pt-eb">'+esc(m.t.ahorro)+'</div><div>₡1,800,000</div></section>';
   h+='<button class="pt-card" data-action="album">'+esc(m.t.logros)+' · 8 / 26 ›</button>';
-  h+='<section id="paysCard" class="pt-card">Historial</section>';
+  h+='<div class="pt-card"><button data-action="pays"><span>'+esc(m.t.hist)+'</span> 3 ›</button></div>'; /* v7.111 · 6cb: el historial es una fila */
   view.innerHTML=h;return true}"""
 
 
@@ -1405,7 +1427,8 @@ async def inyectar(pg, E, lang, exp, mut=None, pill_color='rgb(74,70,56)'):
             f_txt = falta(d['diff'] + 1, lang)
         filas.append({'name': d['name'], 'ring': d.get('ring'), 'n': n_paid + i + 1, 'falta': f_txt, 'fecha': e['fecha'] if e else None})
     X = await pg.evaluate(AHORRO)
-    await pg.evaluate(MOCK, {'t': {'lista': T['lista'], 'proxima': T['proxima'], 'tachadas': T['tachadas'], 'ahorro': X['l']['eb_fund'], 'logros': NT[lang]['logros']},
+    await pg.evaluate(MOCK, {'t': {'lista': T['lista'], 'proxima': T['proxima'], 'tachadas': T['tachadas'], 'ahorro': X['l']['eb_fund'], 'logros': NT[lang]['logros'],
+                                   'int_h': NT[lang]['int_h'], 'hist': NT[lang]['hist']},
                              'filas': filas, 'paid': [d['name'] for d in E['paid']], 'contador': contador(n_paid, E['total'], lang) if n_paid else None, 'mut': mut, 'pillColor': pill_color})
     await pg.wait_for_timeout(150)
 
@@ -1434,7 +1457,8 @@ async def c00_control_lector(b):
                 med[f'{lang}_{est}'] = malos
         # errores puestos a propósito: cada uno tiene que hacer fallar la comprobación que le toca
         for mut, clave, js in (('falta_mal', 'ok_cuanto_falta_correcto', ''), ('pastillas_al_reves', 'ok_pastillas_en_el_orden_en_que_se_pagaron', PAGAR('d3', '2026-10-10') + PAGAR('d1', '2026-10-20')),
-                               ('mes_igual_estilo', 'ok_falta_en_negrita_mes_mas_liviano', ''), ('sin_resaltado', 'ok_primera_resaltada_con_tono_de_su_deuda', '')):
+                               ('mes_igual_estilo', 'ok_falta_en_negrita_mes_mas_liviano', ''), ('sin_resaltado', 'ok_primera_resaltada_con_tono_de_su_deuda', ''),
+                               ('intereses_despues', 'ok_lugar_entre_tarrito_y_ahorro', '')):   # v7.111 · 6cb
             await montar(pg, 'es', 'light', js=js)
             E, _, _ = await leer(pg, 'es')
             exp = {d['name']: {'falta': falta(d['diff'], 'es'), 'fecha': d['fecha']} for d in E['pend'] if d.get('fecha') is not None}
