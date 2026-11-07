@@ -10,7 +10,7 @@
      el aviso de las horas y se vuelve a «Pagos de este mes», ya al día (en g, abierto desde la tarjeta de Hoy, no queda hoja); lo mismo con
      «No» en b, c2 y g; el pago se guarda como se escribió, con all: 1; D' = 75,000: «Tus deudas»
      «Pagado ✓» −₡20,000 y «Por pagar» −₡55,000; lo que te queda sube ₡25,000 (₡387,500) en «Tu mes», arriba y Hoy               (falla)
-  f) sigue de a: «Deshacer el último pago» (Progreso) → el pago y la marca se van; vuelve D (una fila −₡100,000; ₡362,500)
+  f) sigue de a: «Deshacer el último pago» (desde la v7.111, spec 6cb: Progreso → «Historial de pagos ›» → al final de la hoja) → el pago y la marca se van; vuelve D (una fila −₡100,000; ₡362,500)
      (falla porque en a no hubo marca; lo de después de Deshacer ya da con la v7.70.1)
   b) lo mismo con «No, me falta pagar» → el pago se guarda sin marca; «Pagado ✓» −₡20,000 y «Por pagar» −₡80,000; ₡362,500     (falla)
   c) Tarjeta B por ₡5,000 (menos que su mínimo de ₡10,000) → no hay pregunta; se guarda; −₡5,000 y −₡95,000          (la pregunta: pasa)
@@ -220,9 +220,14 @@ async def caso(nueva):
     est_a = con_pago(est0, 'y', '2026-10-28', 20000, all=1)
     M = await mes(R, 'a_si', pg, est_a, TX, partes=PARTES)
     R['ok_control_a_modelo'] = M['D'] == 75000 and M['queda'] == 387500
-    # f) Deshacer
+    # f) Deshacer · v7.111, spec 6cb (Y): «Deshacer el último pago» ya no está en Progreso; va al final de la hoja «Historial de pagos» (shPays),
+    # que abre la fila «Historial de pagos ›», «con el mismo botón y la misma confirmación»
     await ir(pg, 'progress')
-    ub = pg.locator('#view [data-action=undo-pay]')
+    hp = pg.locator('#view [data-action=pays]')
+    R['ok_f_hay_fila_historial'] = await hp.count() == 1
+    if await hp.count():
+        await hp.scroll_into_view_if_needed(); await hp.click(); await esperar(pg, 600)
+    ub = pg.locator('#sheet [data-action=undo-pay]')
     R['ok_f_habia_marca'] = R['ok_a_guardado_con_marca']   # sin la marca de a, Deshacer no prueba nada
     R['ok_f_hay_deshacer'] = await ub.count() == 1
     if await ub.count():
