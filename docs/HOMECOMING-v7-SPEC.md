@@ -4621,7 +4621,7 @@ Prueba nueva `pruebas/campostest.py` (cada caso falla con v7.49). Lo que cambia 
 - R2-04: «vence el {día}» se acota al último día del mes de hoy (línea nueva en 6e7 E). **Se ve:** con día 31, en setiembre dice «vence el 30». El dato guardado y el .ics no cambian.
 - R2-03: si cambia el día con la app abierta, Hoy se pone al día al volver a la app o pasada la medianoche; con algo abierto espera para no perder lo escrito.
 - R2-08: el paso «Tu aguinaldo» vuelve cada año (línea nueva en 6f). **Se ve; falta que Wilmer lo apruebe.**
-- R2-09: el historial de Progreso dice «15 de septiembre de 2026», como la hoja de la deuda, en vez de «2026-09-15». **Se ve.**
+- R2-09: el historial de Progreso dice «15 de setiembre de 2026», como la hoja de la deuda, en vez de «2026-09-15». **Se ve.** (Nota del 9 nov: decía «septiembre»; vale 6r.6, «setiembre», Wilmer 26 oct. Sin año si el pago es de este año, F4.)
 - R2-10 (y R6-06): la fecha de Hoy, el mes de la meta del ahorro y «₡17,500 al mes» salen de tres claves nuevas del diccionario con el mismo texto (regla 7).
 - R6-01 (y R10-05): los botones Tema y Ajustes se nombran para el lector de pantalla en el idioma de la app, y el del tema dice cuál está puesto (dos claves nuevas que solo se oyen: «Tema: {state}», «Ajustes»).
 - R10-03: el aviso de abajo se anuncia al lector y, al irse, sale del árbol de accesibilidad.

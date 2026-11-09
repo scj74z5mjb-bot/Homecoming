@@ -1916,7 +1916,7 @@ function jarState(){const h=hoursFloor(),next=MS.find(m=>m>h),prev=[...MS].rever
 const startingDebt=()=>totalDebt()+principalPaid();
 function monthName(i){return t('month_names').split(',')[i];}
 function fmtDate(d){const days=t('days').split(',');const w=days[(d.getDay()+6)%7];const m=monthName(d.getMonth());return t('date_wdm',{wd:w,day:d.getDate(),month:m});} /* v7.51 · R2-10 · el orden y el «de» viven en el diccionario (R6-06) */
-/* v7.52 · la fecha de un pago en palabras (spec 6l A, F4): «12 de septiembre», «September 12»; de otro año, con el año. R2-09 (v7.51) en Progreso B: nunca la fecha cruda «2026-09-15»;
+/* v7.52 · la fecha de un pago en palabras (spec 6l A, F4): «12 de setiembre» (6r.6), «September 12»; de otro año, con el año. R2-09 (v7.51) en Progreso B: nunca la fecha cruda «2026-09-15»;
    el año en curso no lo lleva porque 6l F4 lo decidió así (la hoja de la deuda sigue con fmtLong, con el año). Se lee solo la parte buena de una fecha con basura atrás y lo demás sale escapado (regla 6) */
 function dateWords(iso){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||'')),mo=m?+m[2]-1:-1;if(!m||mo<0||mo>11||!(+m[3]>=1&&+m[3]<=31))return esc(iso); /* v7.51 · F1 · un día imposible se muestra tal cual, como fmtLong */return t(+m[1]===today().getFullYear()?'date_dm':'date_dmy',{day:+m[3],month:monthName(mo),year:+m[1]});}
 function ordDay(n){n=esc(n);return S.lang==='es'?n:n+(['th','st','nd','rd'][((n%100)>20||(n%100)<10)?n%10<4?n%10:0:0]);}
