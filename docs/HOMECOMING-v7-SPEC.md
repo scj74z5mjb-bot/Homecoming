@@ -5566,6 +5566,11 @@ Wilmer (08:38Z): «por que no hay monto para poder ahorrar?… se volvió una ta
 - **La regla:** un monto de ₡1,000,000,000,000,000 (10^15) o más no se redondea al céntimo: a ese tamaño la computadora ya no guarda céntimos. Abajo de eso, nada cambia.
 - **Prueba:** `pruebas/v751/v750-4.py` (de otro agente, v7.51) ya la pide: falla con la v7.109 a la v7.111 y pasa con esta. `mathcheck.py` sigue en verde.
 
+### 6bk.6 · Progreso: dos reglas viejas que la v7.111 (6cb) dejó de cumplir (hallado al poner al día v763 y v7661, 9 nov)
+- **La flechita de «Historial de pagos ›»** terminaba en ancho − 20 en vez de ancho − 43 como las demás filas (6m.9). Lleva el mismo margen que la de «Tus logros ›».
+- **La tarjeta del ahorro** tenía rayas dobles a 13 px (6p.9: «ninguna raya doble»): entre «Agregué / Usé» y «Siguiente paso», entre «Siguiente paso» y «Entradas y salidas», y entre esa y «¿Querés ahorrar? Acá te ayudo». Ahora cada fila lleva una sola raya, como el resto de las filas.
+- Nada más cambia. Sin texto nuevo. Pruebas que ya lo piden: `v763test.py` p08 y `v7661test.py` L (de otro agente), que fallan con la v7.111.
+
 ## 6bj, v7.111 (6 nov) · La hoja de intereses con menos texto (6bf.6), la fila de intereses visible (P111 y P113, Wilmer 16:43:26Z) y Progreso Y2 (6cb)
 - Se quita la llave `HC_INTERESES`: la fila y la hoja se ven para todos. Antes de subir: prueba de otro agente, Revisión xhigh y Fable (Wilmer 16:43:26Z).
 - Caché `homecoming-v7.111`.
