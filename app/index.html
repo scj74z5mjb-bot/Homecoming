@@ -1924,7 +1924,7 @@ function monthsText(m){if(m<1)return t('less_month');const r=Math.floor(m*10+1e-
 
 /* v7 engine: ported from v6.15 simulate() — same allocation rules (interest first, insurance as a fee from the pot,
    minimum principal = min - insurance, remainder to one debt by method, unused minimums roll over in the same month). */
-const cents=n=>{n=Number(n);return Math.abs(n)>=1e15?n:Math.round((n+Number.EPSILON)*100)/100;}; /* v7.112 · 6bk.5 · con 16 cifras o más ya no hay céntimos: redondear perdía el último dígito (V750-4) */
+const cents=n=>{n=Number(n);return Math.abs(n)>=1e15&&isFinite(n*100)?n:Math.round((n+Number.EPSILON)*100)/100;}; /* v7.112 · 6bk.5 · con 16 cifras o más ya no hay céntimos: redondear perdía el último dígito (V750-4); si ×100 desborda, sigue como antes (Infinity: no se guarda) */
 /* spec 6l (D1 = no): lo de más no va a una compra a cuotas (type:'cuotas') mientras haya otra deuda con interés, en los dos órdenes; si solo quedan compras a cuotas, va a la más chica */
 /* spec 6l Q (decidido 5 oct, «dale a todo»): lo de más nunca va a «Faltan de anotar» (la deuda de la bienvenida, onb:true) mientras quede una deuda tuya con saldo:
    va de última, después de tus compras a cuotas aunque cobre intereses, y recibe solo su pago (la vuelta de los mínimos). mathcheck.py hace lo mismo */
