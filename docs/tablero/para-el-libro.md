@@ -653,3 +653,10 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 04:17:14Z (cmsg_0133ZathTTJuAGqCPyYETvPG41X9fJGfU2mqwA3fo7kaGd): «q». La sugerencia entera como caja tocable, con el ₡10,000 arriba.
 - 04:35:43Z (cmsg_0133ZathTTJuAGqCPyYETvPG9CfYvyZztw7HTaDGFqj2zr): «perfecto», sobre las fotos de la Q construida (Chromium, no iPhone).
 - 04:46:15Z (cmsg_0133ZathTTJuAGqCPyYETvPGLxGwtCxCtZtpmzTbRsD6gd): «con promesa SOLO si hay monto para ahorrar pero si no, sin promesa». Paso «Tus intereses» del recorrido de Progreso.
+- 08:38:24Z (cmsg_0133ZathTTJuAGqCPyYETvPGSUnYhVesGN7Y2s78GiFwda): «por que no hay monto para poder ahorrar?… solo veo 60mil en uno de los escenarios»; 08:39:16Z: «es que si solo se volvio una tarjeta sin accion» (P123).
+- 08:59:28Z (cmsg_0133ZathTTJuAGqCPyYETvPGQpw8BwWFCiAqkox2P1Ydk4): «T». La hoja de ahorro dice por qué no hay monto.
+- 16:00:42Z (cmsg_0133ZathTTJuAGqCPyYETvPGPwxobTKaDuwaKhMJjbiNnD): «Estamos al 99% creo que es momento de pausar antes de perder cosas».
+- 16:13:03Z (cmsg_0133ZathTTJuAGqCPyYETvPG99baSz5dhB2QfKGDTxVx35): «Sip esos». Aprueba los textos T1 a T3.
+
+## 9 nov
+- 07:09:18Z (cmsg_0133ZathTTJuAGqCPyYETvPGV5m55vmkfjbUNaBfUnoELw): «Retomemos todo… tener lista la aplicación de beta esta semana… no hay vuelta atrás». Revisión final con su otro LLM: antes de arreglar, decirle qué sí y qué no (P124). «quiero entregar un producto bastante pulido». 07:09:39Z: «Lunes 7 am, no pm».
