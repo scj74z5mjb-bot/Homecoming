@@ -5567,7 +5567,7 @@ Wilmer (08:38Z): «por que no hay monto para poder ahorrar?… se volvió una ta
 
 ### 6bk.5 · Montos enormes: el céntimo no se come el último dígito (V750-4, hallado al correr la lista completa, 7 nov)
 - **El problema:** desde la v7.109 (K064), «lo que cobra el banco» pasa por el redondeo al céntimo. Con montos de 16 cifras o más ese redondeo pierde precisión: un mínimo de ₡1e21 da ₡999,999,999,999,999,900,000 en «Ya pagué», menos que el mínimo. Rompe 6bh.3 («ninguna fila pide menos de lo que cobra el banco»). Pasa desde la v7.109; ningún monto real llega ahí.
-- **La regla:** un monto de ₡1,000,000,000,000,000 (10^15) o más no se redondea al céntimo: a ese tamaño la computadora ya no guarda céntimos. Abajo de eso, nada cambia.
+- **La regla:** un monto de ₡1,000,000,000,000,000 (10^15) o más no se redondea al céntimo: a ese tamaño la computadora ya no guarda céntimos. Abajo de eso, nada cambia. Si el monto es tan grande que al pasarlo a céntimos desborda (unas 307 cifras), sigue como antes: no se guarda (`iniciotest.py` c6, hallado en la segunda vuelta de la lista completa, 9 nov).
 - **Prueba:** `pruebas/v751/v750-4.py` (de otro agente, v7.51) ya la pide: falla con la v7.109 a la v7.111 y pasa con esta. `mathcheck.py` sigue en verde.
 
 ### 6bk.6 · Progreso: dos reglas viejas que la v7.111 (6cb) dejó de cumplir (hallado al poner al día v763 y v7661, 9 nov)
