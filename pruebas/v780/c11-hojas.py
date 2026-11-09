@@ -384,9 +384,11 @@ async def caso(nueva):
     # ni fondo propio); la caja sale al tocarlo. Puesto al día por el hilo de App (no por otro agente): la prueba vieja pedía el borde de 3A.
     sin_borde = lambda x: x['s'] in ('none', 'hidden') or float(x['w'][:-2] or 0) == 0   # noqa: E731
     R['ok_repartir_6aw_los_cinco_nombres_sin_borde'] = len(nom_s) == 5 and all(sin_borde(x) for x in nom_s)
-    R['ok_repartir_6aw_los_cinco_nombres_con_la_raya_de_puntos'] = len(nom_s) == 5 and all('gradient' in (x['bgi'] or '') for x in nom_s)
+    # v7.105 · spec 6be.3 (Wilmer, 6 nov 04:35:22Z, «El lápiz…») cambia 6aw.2 d: «el nombre del grupo pierde la raya de puntos» y lleva un lápiz a su
+    # derecha; su prueba pide «sin puntitos (sin fondo en el campo)». Antes aquí se pedía la raya (un gradient de fondo). El lápiz lo mide v799/aw-d.py.
+    R['ok_repartir_6be3_los_cinco_nombres_sin_raya_de_puntos'] = len(nom_s) == 5 and all((x['bgi'] or 'none') == 'none' for x in nom_s)
     R['ok_repartir_6aw_el_monto_sigue_con_borde'] = bool(mon_s) and all(not sin_borde(x) for x in mon_s)
-    if not (R['ok_repartir_6aw_los_cinco_nombres_sin_borde'] and R['ok_repartir_6aw_los_cinco_nombres_con_la_raya_de_puntos']):
+    if not (R['ok_repartir_6aw_los_cinco_nombres_sin_borde'] and R['ok_repartir_6be3_los_cinco_nombres_sin_raya_de_puntos']):
         R['info_repartir_6aw_nombre_y_monto'] = {'nombre': nom_s[:1], 'monto': mon_s[-1:]}
     R['ok_repartir_titulo_y_frase'] = hay(T('bg_split_t'), h.get('titulo', '')) and hay(T('bg_split_b'), h.get('texto', ''))
     valores = [a_num('₡' + c['valor']) if c['valor'] else None for c in h.get('campos', []) if c['amt']]

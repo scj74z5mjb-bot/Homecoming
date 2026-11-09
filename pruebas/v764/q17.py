@@ -1,5 +1,7 @@
 """q17 · L32 4b-a (LENGUAJE 23; 6m.2; 8e 10 A; Revisión 3; Q1, Q12): el ahorro en Tu plata, con «Agregué» y «Usé» debajo de la barra y dos
 cajitas en color papel con borde --hair: «Siguiente paso ›» y «Entradas y salidas ›». Desde la v7.83 (spec 6z.1) la tarjeta está solo en Progreso.
+Desde la v7.111 (spec 6cb.2, Y2): las dos cajitas pasan a dos filas finas con ›, una debajo de la otra: «Siguiente paso · faltan ₡X ›» (lo que falta, de mi
+modelo) y «Entradas y salidas · N ›»; se mide eso en vez del papel, el borde por los cuatro lados, el lado a lado y el monto del escalón.
 
 Qué mide (390, 375 y 320 en español, 375 y 440×956 en inglés, 390 de noche; y el ejemplo «base» de Ajustes a 390):
   - en la tarjeta del ahorro (la del rótulo eb_fund en Tu plata): la barra de 18 px (±1), y «Agregué»/«Usé» (sav_add, sav_use) debajo de ella;
@@ -76,19 +78,25 @@ async def medir(pg, R, k, est, lang, W):
         if not c:
             continue
         R[f'ok_{k}_{nm}_una_flechita'] = c['chev'] == 1
-        R[f'ok_{k}_{nm}_papel'] = mismo_color(c['fondo'], papel)
-        R[f'ok_{k}_{nm}_borde_hair'] = all(w > 0 and s != 'none' and mismo_color(col, pelo) for w, s, col in c['borde'])
+        # v7.111 · spec 6cb.2 (Y2): «las dos cajitas pasan a dos filas finas con ›»: ya no son cajitas (sin fondo papel ni borde por los cuatro lados);
+        # una fila fina: sin fondo propio y sin borde a los lados, con su raya --hair arriba o abajo, como las demás filas con ›
+        R[f'ok_{k}_{nm}_fila_sin_fondo'] = c['fondo'] in ('rgba(0, 0, 0, 0)', 'transparent')
+        R[f'ok_{k}_{nm}_fila_raya_hair'] = not any(w > 0 and s != 'none' for w, s, _ in (c['borde'][1], c['borde'][3])) and \
+            any(w > 0 and s != 'none' and mismo_color(col, pelo) for w, s, col in (c['borde'][0], c['borde'][2]))
         R[f'ok_{k}_{nm}_debajo_de_la_barra'] = bool(bar) and c['rect'][1] >= bar[3] - 1
         R[f'ok_{k}_{nm}_debajo_de_agregue_y_use'] = bool(d.get('add') and d.get('use')) and c['rect'][1] >= max(d['add'][3], d['use'][3]) - 1   # v7.83 · 6z.1: el orden de la v7.81
     s, f = d.get('sig'), d.get('fl')
     if s and f:
-        if W >= 360:
-            R[f'ok_{k}_lado_a_lado'] = abs(s['rect'][1] - f['rect'][1]) <= 2 and (s['rect'][2] <= f['rect'][0] + 1 or f['rect'][2] <= s['rect'][0] + 1)
-        else:
-            R[f'ok_{k}_en_columna'] = s['rect'][3] <= f['rect'][1] + 1 or f['rect'][3] <= s['rect'][1] + 1
+        # v7.111 · 6cb.2: dos filas, una debajo de la otra, en todos los anchos (antes, 6m.2: lado a lado a 360 o más), del mismo ancho (±2)
+        R[f'ok_{k}_en_columna'] = s['rect'][3] <= f['rect'][1] + 1 and abs((s['rect'][2] - s['rect'][0]) - (f['rect'][2] - f['rect'][0])) <= 2
     esc = siguiente_escalon(est)
     if s:
-        R[f'ok_{k}_siguiente_paso_dice_el_escalon'] = esc is not None and money(esc, est.get('cur', '₡')) in s['resto']
+        # v7.111 · 6cb.2: la fila dice «Siguiente paso · faltan ₡12,308 ›»: lo que falta para el siguiente escalón de mi modelo (hacia arriba), con el texto que ya
+        # existía (sav_miss, 6n.5 d); con el escalón ya cumplido (falta 0), el monto del escalón. Antes la cajita traía el monto del escalón y «faltan…»
+        fm0 = falta_y_mes(est)
+        esp_sig = (await t(pg, 'sav_miss', amount=money(fm0[0], est.get('cur', '₡')))) if fm0 and fm0[0] > 0 else (money(esc, est.get('cur', '₡')) if esc is not None else None)
+        R[f'info_{k}_siguiente_paso_esperado'] = esp_sig
+        R[f'ok_{k}_siguiente_paso_dice_cuanto_falta'] = esp_sig is not None and s['resto'] == esp_sig
     if f:
         R[f'ok_{k}_entradas_y_salidas_dice_cuantas'] = numero(f['resto']) == entradas_salidas(est)
     # las hojas

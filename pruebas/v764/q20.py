@@ -1,5 +1,7 @@
 """q20 · L32 12b-a, 14b-a y 14b-b (LENGUAJE 23; 6e8 C): Progreso con la barra de 18 px dentro de la fila «Cuánto del camino llevás › {pct}%», y
 «Deshacer el último pago» al final de la tarjeta de pagos, como fila, con la misma confirmación; el paso 2 del recorrido lo sigue iluminando.
+Desde la v7.111 (spec 6cb, 6cb.3 y 6cb.4): la tarjeta de pagos pasó a la fila «Historial de pagos ›»; «Deshacer» va al final de esa hoja, con la misma
+confirmación (lo que se mide abajo es lo mismo, en la hoja); en Progreso ya no está, y el último paso del recorrido (5 de 5) es «Tu álbum».
 
 Qué mide, con EST (dos pagos de septiembre; el último anotado es el del Préstamo, ₡45,000), a 390 y 320 en español, 375 y 440×956 en inglés,
 390 de noche:
@@ -26,10 +28,17 @@ const [eb,wp]=arg;const L=busca(view(),eb,'empieza');const e=L.find(x=>botonDe(x
 const barras=[...b.querySelectorAll('*')].filter(x=>{if(!vis(x))return false;const r=x.getBoundingClientRect();return r.height>=17&&r.height<=19&&r.width>=br.width*.5&&!n(x.textContent)}).map(R);
 b.setAttribute('data-q20','way');return {texto:n(b.textContent),rotulo:R(e),barras,trae_pct:lo(b.textContent).includes(lo(wp))}"""
 
+# v7.111 · spec 6cb (Y): la tarjeta del historial de Progreso pasa a una fila «Historial de pagos ›» que abre la hoja de todos los pagos (shPays), y
+# «Deshacer el último pago» pasa «al final de la hoja "Historial de pagos", debajo de la lista, con el mismo botón y la misma confirmación».
+# FILA_HIST_JS: la fila en Progreso (botón que empieza con history) y que «Deshacer» ya no esté en Progreso.
+FILA_HIST_JS = r"""
+const [h,u]=arg;const e=busca(view(),h,'empieza').find(x=>botonDe(x));const b=e&&botonDe(e);if(b)b.setAttribute('data-q20','hist');
+return {fila:b?n(b.textContent):null,deshacer_en_progreso:busca(view(),u,'igual').length}"""
+# PAGOS_JS: en la hoja abierta, «Deshacer» es lo último (ningún botón de la hoja queda más abajo) y es una fila (70 % del ancho de la hoja o más)
 PAGOS_JS = r"""
-const [h,u]=arg;const T=busca(view(),h,'igual')[0];const card=T&&tarjetaDe(T);if(!card)return null;const cr=card.getBoundingClientRect();
-const ue=busca(card,u,'igual')[0];const ub=ue&&(botonDe(ue)||ue);if(ub)ub.setAttribute('data-q20','undo');
-const bts=[...card.querySelectorAll('button,[role=button],a[href]')].filter(x=>vis(x)&&x!==ub&&!(ub&&ub.contains(x)));
+const [h,u]=arg;const card=document.getElementById('sheet');if(!card||!hojaAbierta())return null;const cr=card.getBoundingClientRect();
+const ue=busca(card,u,'igual')[0];const ub=ue&&(botonDe(ue)||ue);if(ub){ub.setAttribute('data-q20','undo');ub.scrollIntoView({block:'center'})}
+const bts=[...card.querySelectorAll('button,[role=button],a[href]')].filter(x=>vis(x)&&x!==ub&&!(ub&&ub.contains(x))&&!x.closest('.sheet-top,.grab'));
 const ur=ub?ub.getBoundingClientRect():null;
 return {card:R(card),undo:ub?R(ub):null,ancho:ur?Math.round(ur.width/cr.width*100)/100:null,despues:ur?bts.filter(x=>x.getBoundingClientRect().bottom>ur.bottom+1).map(x=>n(x.textContent).slice(0,30)):null,n:bts.length}"""
 
@@ -52,6 +61,12 @@ async def caso(nueva):
             await tocar_marcado(pg, "return document.querySelector('#view [data-q20=way]')")
             R[f'ok_{k}_abre_su_hoja'] = await abierta(pg) and await titulo_hoja(pg) == await t(pg, 'eb_way')
             await cerrar_hoja(pg)
+        fh = await pg.evaluate(js(FILA_HIST_JS), [await t(pg, 'history'), await t(pg, 'undo_pay')])
+        R[f'info_{k}_fila_historial'] = fh
+        R[f'ok_{k}_deshacer_no_esta_en_progreso'] = fh['deshacer_en_progreso'] == 0
+        R[f'ok_control_{k}_fila_historial'] = bool(fh['fila'])
+        await tocar_marcado(pg, "return document.querySelector('#view [data-q20=hist]')")
+        R[f'ok_{k}_fila_abre_el_historial'] = await abierta(pg) and await titulo_hoja(pg) == await t(pg, 'history')
         d = await pg.evaluate(js(PAGOS_JS), [await t(pg, 'history'), await t(pg, 'undo_pay')])
         R[f'info_{k}_pagos'] = d
         R[f'ok_control_{k}_tarjeta_de_pagos'] = bool(d and d['n'] >= 2)
@@ -59,14 +74,14 @@ async def caso(nueva):
         R[f'ok_{k}_deshacer_es_fila'] = bool(d and d['ancho']) and d['ancho'] >= 0.7
         if d and d['undo']:
             n0 = len((await estado_app(pg))['payments'])
-            await tocar_marcado(pg, "return document.querySelector('#view [data-q20=undo]')", espera=500)
+            await tocar_marcado(pg, "return document.querySelector('#sheet [data-q20=undo]')", espera=500)
             txt = await pg.evaluate("()=>{const c=document.getElementById('confirmText');return c?c.textContent:''}")
             R[f'info_{k}_pregunta'] = txt
             R[f'ok_{k}_misma_confirmacion'] = await confirmacion_abierta(pg) and txt == await t(pg, 'undo_confirm', amount=money(45000))
             await pg.click('[data-action=confirm-no]'); await esperar(pg, 500)
             R[f'ok_{k}_no_no_cambia_nada'] = len((await estado_app(pg))['payments']) == n0
             await pg.evaluate(js(PAGOS_JS), [await t(pg, 'history'), await t(pg, 'undo_pay')])
-            await tocar_marcado(pg, "return document.querySelector('#view [data-q20=undo]')", espera=500)
+            await tocar_marcado(pg, "return document.querySelector('#sheet [data-q20=undo]')", espera=500)
             if await confirmacion_abierta(pg):
                 await pg.click('[data-action=confirm-yes]'); await esperar(pg, 800)
             ps = (await estado_app(pg))['payments']
@@ -86,11 +101,15 @@ async def caso(nueva):
                     break
                 await pg.click('#tourNext'); await esperar(pg, 1100)
             R[f'info_{k}_paso_final'] = nn
-            m = await pg.evaluate(js("""const h=document.getElementById('tourHole');const u=busca(view(),arg,'igual')[0];const b=u&&(botonDe(u)||u);if(!h||h.hidden||!b)return {hoyo:h&&!h.hidden?R(h):null,boton:b?R(b):null};return {hoyo:R(h),boton:R(b)}"""), await t(pg, 'undo_pay'))
+            # v7.111 · spec 6cb.3 y 6cb.4: «Deshacer» ya no está en Progreso, así que el último paso es siempre «Tu álbum» (ct_prog2b_t) e ilumina la fila
+            # «Tus logros» (ach_row); Progreso queda con 5 pasos (horas, intereses, Tu lista, ahorro, álbum; con EST hay deudas, así que salen los 5)
+            m = await pg.evaluate(js("""const h=document.getElementById('tourHole');const u=busca(view(),arg[0],'empieza').find(x=>botonDe(x));const b=u&&botonDe(u);
+              const tt=n((document.getElementById('tourT')||{}).textContent||'');if(!h||h.hidden||!b)return {hoyo:h&&!h.hidden?R(h):null,boton:b?R(b):null,titulo:tt};return {hoyo:R(h),boton:R(b),titulo:tt}"""),
+                                  [await t(pg, 'ach_row')])
             R[f'info_{k}_recorrido'] = m
             ho, bo = m.get('hoyo'), m.get('boton')
-            R[f'ok_{k}_ultimo_paso_ilumina_deshacer'] = bool(ho and bo) and ho[0] <= bo[0] + 1 and ho[1] <= bo[1] + 1 and ho[2] >= bo[2] - 1 and ho[3] >= bo[3] - 1 and \
-                (bo[0] - ho[0]) <= 12 and (bo[1] - ho[1]) <= 12 and (ho[2] - bo[2]) <= 12 and (ho[3] - bo[3]) <= 12
+            R[f'ok_{k}_ultimo_paso_ilumina_el_album'] = bool(ho and bo) and ho[0] <= bo[0] + 1 and ho[1] <= bo[1] + 1 and ho[2] >= bo[2] - 1 and ho[3] >= bo[3] - 1 and \
+                (bo[0] - ho[0]) <= 12 and (bo[1] - ho[1]) <= 12 and (ho[2] - bo[2]) <= 12 and (ho[3] - bo[3]) <= 12 and m.get('titulo') == await t(pg, 'ct_prog2b_t') and nn == [5, 5]
         R[f'errores_{k}_recorrido'] = errs; await ctx.close()
     return R
 

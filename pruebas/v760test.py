@@ -700,7 +700,9 @@ async def m_10(E, o):
         await P.pg.click('#sheet [data-action=pay-all][data-v="0"]'); await P.esperar(700)
     o.eq('Ya pagué · el saldo baja lo que dicen los números', await P.ev("()=>S.debts.find(x=>x.id==='t1').balance"), antes - 121400)
     await P.ev("()=>{tab='progress';render()}"); await P.esperar(400)
-    await P.pg.click('[data-action=undo-pay]'); await P.esperar(300); await P.pg.click('#confirmYes'); await P.esperar(500)
+    # v7.111 · spec 6cb: «Deshacer el último pago» va al final de la hoja «Historial de pagos», que abre la fila de Progreso; la misma confirmación
+    await P.pg.click('#view [data-action=pays]'); await P.esperar(500)
+    await P.pg.click('#sheet.open [data-action=undo-pay]'); await P.esperar(300); await P.pg.click('#confirmYes'); await P.esperar(500)
     o.eq('Ya pagué · Deshacer deja el saldo exacto', await P.ev("()=>S.debts.find(x=>x.id==='t1').balance"), antes)
     o.eq('hojas · sin errores de consola', P.errs, [])
     await P.cerrar()
@@ -787,7 +789,9 @@ async def m_11(E, o):
     await P.pg.click('[data-action=pay-confirm]'); await P.esperar(700)
     o.eq('Ya pagué con céntimos · el saldo baja exacto', await P.ev("()=>S.debts[0].balance"), 100000.75 - 1234.5)
     await P.ev("()=>{tab='progress';render()}"); await P.esperar(400)
-    await P.pg.click('[data-action=undo-pay]'); await P.esperar(300); await P.pg.click('#confirmYes'); await P.esperar(500)
+    # v7.111 · spec 6cb: «Deshacer el último pago» va al final de la hoja «Historial de pagos», que abre la fila de Progreso; la misma confirmación
+    await P.pg.click('#view [data-action=pays]'); await P.esperar(500)
+    await P.pg.click('#sheet.open [data-action=undo-pay]'); await P.esperar(300); await P.pg.click('#confirmYes'); await P.esperar(500)
     o.eq('Deshacer deja el saldo exacto', await P.ev("()=>S.debts[0].balance"), 100000.75)
     await P.pg.reload(); await lista(P.pg); await P.esperar(200)
     o.eq('recargar deja todo exacto', await P.ev(quiero), exacto)
@@ -1195,11 +1199,11 @@ async def b_01(E, o):
 
 
 # ================================================================= caché (regla 3 de CLAUDE.md; 6l U «Orden de construcción», fila v7.60)
-@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.111 (spec 6bj; antes v7.110, spec 6bi; antes v7.109, spec 6bh; antes v7.107, spec 6be; antes v7.104, spec 6bd; antes v7.103, spec 6bc; antes v7.102, spec 6bb; antes v7.101, spec 6ba; antes v7.100, spec 6az; antes v7.99, spec 6ay; antes v7.98, spec 6av; antes v7.97, spec 6an.5; antes v7.96, spec 6as; antes v7.95, spec 6an; antes v7.94, spec 6al; antes v7.93, spec 6ak; antes v7.91, spec 6ai; antes v7.90, spec 6ah; antes v7.89, spec 6ac; antes v7.88, spec 6ag; v7.87, spec 6ad; v7.86, spec 6af; v7.85, spec 6ab.2; antes v7.84, spec 6aa; antes v7.83.1, spec 6z.3; y solo uno)', pantalla=False)
+@caso('s-01', 'Regla 3 · app/sw.js sube el caché a homecoming-v7.112 (spec 6bj; antes v7.110, spec 6bi; antes v7.109, spec 6bh; antes v7.107, spec 6be; antes v7.104, spec 6bd; antes v7.103, spec 6bc; antes v7.102, spec 6bb; antes v7.101, spec 6ba; antes v7.100, spec 6az; antes v7.99, spec 6ay; antes v7.98, spec 6av; antes v7.97, spec 6an.5; antes v7.96, spec 6as; antes v7.95, spec 6an; antes v7.94, spec 6al; antes v7.93, spec 6ak; antes v7.91, spec 6ai; antes v7.90, spec 6ah; antes v7.89, spec 6ac; antes v7.88, spec 6ag; v7.87, spec 6ad; v7.86, spec 6af; v7.85, spec 6ab.2; antes v7.84, spec 6aa; antes v7.83.1, spec 6z.3; y solo uno)', pantalla=False)
 async def s_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
     nombres = re.findall(r"const CACHE='([^']+)'", sw)
-    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.111'])   # regla 3; v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
+    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.112'])   # regla 3; v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
 
 
 # ================================================================= corredor

@@ -19,6 +19,9 @@
 #  R8 (Q arreglos) Armá tu plan: los pasos 2, 4 y 5 cuentan con ella; el paso 5 la muestra como fila con su pago; lo que se guarda es lo que dice
 #     el paso 5 (total, pago de cada deuda, fecha). «Usar {need}» la cuenta: un plan aprobado siempre termina.
 #  R9 (Q arreglos) «Revisar mi plan»: el paso 2 trae lo de más guardado; pasar sin tocar nada no cambia el plan.
+#  R11 (6bh.3 K064, 6bh.3 b) las filas del mes: ninguna parte bajo lo que cobra el banco (c) hacia arriba; la que termina este mes, no bajo lo que falta
+#     para terminarla hacia arriba; el colón sale de la que recibe más lo de más y no termina (split de mathcheck.py con c y clears); si nadie puede, el
+#     total sube. Pago a medias: Faltan = máx(0, parte − pagado al colón, c − pagado hacia arriba, lo que falta para terminar hacia arriba). (7 nov)
 #  R10 (6e5: el saldo vuelve exacto; cierre de la revisión de v7.55) «Deshacer» el pago que dejó «Faltan de anotar» en cero la trae de vuelta con lo que
 #     falta, como si ese pago no hubiera pasado (si lo anotado ya la alcanza, se va otra vez). Quitada a mano: no vuelve.
 import math, datetime, importlib.util, os
@@ -179,6 +182,27 @@ def need(W, mins, method, cur):
     return hi * u
 
 
+def _arriba(x):
+    """Hacia arriba al colón (o al dólar), con la tolerancia de un monto que ya viene en céntimos."""
+    return math.ceil(x - 1e-6)
+
+
+def cobro_8e5(start):
+    """spec 6bh.3 (K064) · c de cada deuda: «la parte que el banco cobra este mes a esa deuda (lo que el motor le paga antes de lo de más: la póliza y
+       el mínimo, sin pasar de lo que se debe; con el interés ya anotado, 8e.5)». Lo que se debe = saldo de inicio de mes + el interés del mes (el mayor
+       entre el de su saldo y el ya anotado, 8e.5). Sin tope del pago del mes: con el pago que cubre los mínimos es lo mismo, y en modo corto («cada fila
+       pide su mínimo hacia arriba … Faltan usa c (lo que cobra el banco al céntimo)») es lo que cobra el banco. Escrito desde el texto, no desde la app."""
+    out = []
+    for d in start:
+        if d['balance'] <= .005:
+            out.append(0); continue
+        it = max(cents(d['balance'] * d['apr'] / 1200), d.get('int1', 0))
+        owed = cents(d['balance'] + it)
+        ins = d.get('ins', 0) or 0
+        out.append(cents(ins + min(owed, max(0, d['min'] - ins))))
+    return out
+
+
 def mes_pagos(W, budget, method, pays, ym):
     """Lo de este mes, deuda por deuda. v7.59 (6l S, pago a medias P6 a): el plan del mes se calcula una vez con los saldos de INICIO del mes (lo de hoy + el
        capital de lo pagado este mes) y a cada deuda le toca su parte; lo que falta = su parte - la suma del total de sus pagos regulares del mes, sin bajar de 0.
@@ -199,10 +223,15 @@ def mes_pagos(W, budget, method, pays, ym):
         d['ord0'] = cents(d['balance'] + sum(principal(p) for p in pays if p['debt'] == d['id'] and p.get('extra') and p['date'].startswith(ym)))
     B = max(0, round_half_up(budget) - sum(r['amount'] for r in gone_rows))
     R = sim_8e9(start, B, method)
-    amt = [due_min_8e5(d) for d in start] if R[4] else split(R[5])
+    c = cobro_8e5(start)
+    tm = [False] * len(start) if R[4] else [d['balance'] > .005 and R[3].get(d['id']) == 1 for d in start]   # spec 6bh.3: las que el plan deja en cero este mes
+    amt = [due_min_8e5(d) for d in start] if R[4] else split(R[5], c, tm)   # spec 6bh.3 (K064): ninguna parte bajo c hacia arriba; la que termina, no bajo lo que falta
     rows = []
-    for d, r, pr, plan in zip(W, reg, paidR, amt):
-        pend = max(0, plan - pr)
+    for i, (d, r, pr, plan) in enumerate(zip(W, reg, paidR, amt)):
+        T = sum(p['total'] for p in r)
+        # spec 6bh.3, «Pago a medias» (texto final) y «Modo corto»: Faltan = máx(0, parte − lo pagado al colón, c − lo pagado hacia arriba,
+        # y si la deuda termina este mes: lo que falta para terminarla hacia arriba)
+        pend = max(0, plan - pr, _arriba(c[i] - T), _arriba(R[5][i] - T) if tm[i] else 0)
         if r and pend <= 0:
             rows.append({'id': d['id'], 'amount': pr, 'paid': True, 'part': 0, 'due': d['due']})
         else:

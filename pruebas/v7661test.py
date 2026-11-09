@@ -309,7 +309,10 @@ async def main():
                 chk(f'L-{tema}-{w}-rayas', not malos, {'malos': malos, 'nVistas': len(vistas), 'ultimaFilaConRayaInfo': info})
                 # el Préstamo Popular abierto desde su pago del 15 de setiembre en Progreso (como en la captura de Wilmer)
                 await pg.evaluate("closeSheet(true);tab='progress';render()"); await pg.wait_for_timeout(400)
-                await pg.click('#paysCard [data-p="p4"]'); await pg.wait_for_timeout(700)
+                # v7.111 · spec 6cb (7) y 6cb.2: el historial ya no es la tarjeta #paysCard: es la fila «Historial de pagos ›», que abre la hoja de todos los
+                # pagos (shPays, #paysList); el pago del 15 de setiembre se toca ahí y abre la misma hoja de la deuda con ese pago marcado
+                await pg.click('#view [data-action=pays]'); await pg.wait_for_timeout(700)
+                await pg.click('#sheet.open #paysList [data-p="p4"]'); await pg.wait_for_timeout(700)
                 m = await pg.evaluate(FILAS, '#dhList .row-btn')
                 mal = filas_bien(m); n_on = sum(f['on'] for f in m['filas'])
                 chk(f'L-{tema}-{w}-pago-marcado', n_on == 1 and len(m['filas']) >= 2 and not mal, {'malo': mal, 'marcadas': n_on, **m})

@@ -1,6 +1,7 @@
 """k20-ajustes-fondo · spec 6r.16 (v7.66.8, Wilmer «3 A»): en Ajustes, la hoja de un dato sale abajo y Ajustes se queda atrás, oscurecido.
 
-Qué mide, con los datos de EST, a 440 × 956 y 320 × 568, de día y de noche, en cada una de las 10 filas de Ajustes:
+Qué mide, con los datos de EST, a 440 × 956 y 320 × 568, de día y de noche, en cada una de las 10 filas de Ajustes (11 con «Contanos» de última
+en la beta, v7.112, spec U4):
   · control: antes de tocar, las filas se ven; al tocar, se abre la hoja; en las 8 filas de un dato (hojas «set:») la app pone body.set-dato,
     que es justo el caso en que antes se escondían las filas (en «Moneda» y «Más» no: ahí nunca se escondían);
   · con la hoja abierta, la lista de filas y la fila tocada siguen visibles (visibility, display y tamaño), en su lugar;
@@ -48,7 +49,12 @@ async def caso(nueva):
             await ajustes(pg)
             filas = await pg.evaluate(FILAS)
             R[f'info_{g}_filas'] = [f['txt'] for f in filas]
-            R[f'ok_control_{g}_diez_filas'] = len(filas) == 10
+            # v7.112 · spec U4: «Contanos ›» es «una fila al final de Ajustes, solo en la beta (BETA=true) … de última, debajo de «Más ›». Es una puerta
+            # como las demás»: con BETA son 11 filas y la última es «Contanos» (abre su hoja, que se mide igual que las otras); sin BETA, las 10 de antes
+            beta = await pg.evaluate("typeof BETA!=='undefined'&&BETA===true")
+            R[f'info_{g}_beta'] = beta
+            R[f'ok_control_{g}_diez_filas'] = len(filas) == 10 + (1 if beta else 0) and [f['txt'] for f in filas][9].startswith('Más') and \
+                ([f['txt'] for f in filas][10:] == (['Contanos'] if beta else []))
             n_set = 0
             for f in filas:
                 i = f['i']; k = f'{g}_{i}'

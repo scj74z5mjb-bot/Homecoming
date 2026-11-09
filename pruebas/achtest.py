@@ -111,12 +111,14 @@ async def main():
     # ronda 1 del adversario (menor 4) · la puerta y su hoja escriben el porcentaje igual («10%» y «10% pagado», como prog_paid), no «10 %» arriba y «10%» abajo
     R['way_same_text_ok']=bool(way) and (way+' pagado') in R['way']['sheet']
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
-    R['pays_card']=await pg.evaluate("({rows:[...document.querySelectorAll('#paysCard .row-btn')].map(r=>r.querySelector('.name small').textContent),door:(document.querySelector('#paysCard [data-action=pays]')||{}).textContent||''})")
-    await pg.click('#paysCard [data-action=pays]'); await pg.wait_for_timeout(500)
+    # v7.111 · spec 6cb (Y) y 6cb.2: la tarjeta del historial (tres pagos y «Ver los 18 pagos ›») pasa a la fila «Historial de pagos ›» con cuántos pagos hay
+    # a la derecha, solo el número («como Entradas y salidas · 0»); en Progreso ya no hay filas de pagos
+    R['pays_card']=await pg.evaluate("(()=>{const d=document.querySelector('#paysRow [data-action=pays]');return {filas_en_progreso:document.querySelectorAll('#view [data-action=dhist]').length,label:d?((d.querySelector('.dl')||{}).textContent||'').trim():'',val:d?((d.querySelector('.val')||{}).textContent||'').trim():'',n:S.payments.length}})()")
+    await pg.click('#paysRow [data-action=pays]'); await pg.wait_for_timeout(500)
     R['pays_sheet_rows']=await pg.evaluate("document.querySelectorAll('#paysList .row-btn').length")
     await pg.click('#paysList .row-btn >> nth=4'); await pg.wait_for_timeout(500); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(500)
     R['pays_back_after_hist']=await pg.evaluate("sheetOpen()&&!!document.getElementById('paysList')")
-    R['pays_ok']=len(R['pays_card']['rows'])==3 and R['pays_card']['door'].strip().startswith('Ver los 18 pagos') and R['pays_sheet_rows']==18 and all(' de ' in x for x in R['pays_card']['rows'])
+    R['pays_ok']=R['pays_card']=={'filas_en_progreso':0,'label':'Historial de pagos','val':'18','n':18} and R['pays_sheet_rows']==18
     # ronda 2 del adversario (N1 y M-N3) · #sheet guardaba su scrollTop de una hoja a otra: con Ajustes abajo (como cuando se carga un ejemplo), «Tu álbum ›» abría
     # sin su título ni el «9 de 26», y con el álbum abajo «Ver los 18 pagos ›» abría en mayo. Ahora una hoja nueva abre arriba; la misma hoja que se vuelve a dibujar
     # no se mueve; y al volver de una hoja a la de antes (la cajita de cerca → el álbum; el historial de una deuda → la lista), queda donde estaba.
@@ -160,7 +162,7 @@ async def main():
       for _ in range(8): await pg.mouse.wheel(0,250); await pg.wait_for_timeout(20)
       await pg.wait_for_timeout(300); h['album_antes_de_pagos']=await pg.evaluate(SY)
       await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(500)
-      await pg.click('#paysCard [data-action=pays]'); await pg.wait_for_timeout(600)
+      await pg.click('#paysRow [data-action=pays]'); await pg.wait_for_timeout(600)   # v7.111 · 6cb: la fila «Historial de pagos ›»
       h['pagos_primera']=await pg.evaluate(VE,'#paysList .row-btn'); await pg.mouse.move(W_/2,H_/2)
       for _ in range(3): await pg.mouse.wheel(0,200); await pg.wait_for_timeout(20)
       await pg.wait_for_timeout(300); h['pagos_abajo']=await pg.evaluate(SY)
@@ -196,7 +198,7 @@ async def main():
     # v7.52 · regla 6: una fecha rota o con HTML que ya esté adentro sale escapada en las filas de Progreso y en «Ver los N pagos» (dateWords → esc);
     # una fecha buena con basura atrás se lee solo por su parte buena
     await pg.evaluate("closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};loadDemo('cards');S.payments[0].date='<img src=x id=inyectado>';S.payments[1].date='2026-09-19<img src=x id=inyectado2>';save();tab='progress';render();shPays()"); await pg.wait_for_timeout(300)
-    R['date_html_escaped']=await pg.evaluate("({img:!!document.getElementById('inyectado')||!!document.getElementById('inyectado2'),texto:[...document.querySelectorAll('[data-action=dhist] .name small')].some(e=>e.textContent==='<img src=x id=inyectado>'),cola:(document.querySelector('#view [data-p='+S.payments[1].id+'] .name small')||{}).textContent})")
+    R['date_html_escaped']=await pg.evaluate("({img:!!document.getElementById('inyectado')||!!document.getElementById('inyectado2'),texto:[...document.querySelectorAll('[data-action=dhist] .name small')].some(e=>e.textContent==='<img src=x id=inyectado>'),cola:(document.querySelector('#sheet [data-p='+S.payments[1].id+'] .name small')||{}).textContent})")   # v7.111 · 6cb: las filas viven en la hoja (shPays), no en Progreso
     # spec 6l F4: un pago del año en curso dice el día y el mes («19 de setiembre»), sin el año
     R['date_html_escaped_ok']=R['date_html_escaped']=={'img':False,'texto':True,'cola':'19 de setiembre'}
     await pg.evaluate("closeSheet(true)")
@@ -204,11 +206,11 @@ async def main():
     DOY={}
     for lang in ('es','en'):
       await pg.evaluate(f"closeSheet(true);S=sample();S.toured=true;S.tips={{progress:true}};loadDemo('cards');S.lang='{lang}';S.payments.forEach(p=>p.date='2025-12-20');S.payments[0].date='2026-09-19';S.payments[1].date='2026-01-05';save();tab='progress';render();shPays()"); await pg.wait_for_timeout(300)
-      DOY[lang]=await pg.evaluate("(()=>{const f=id=>(document.querySelector('#sheet [data-p='+id+'] .name small')||{}).textContent||null;const P=S.payments;return {hoy:f(P[0].id),enero:f(P[1].id),viejo:f(P[2].id),progreso:[...document.querySelectorAll('#view [data-action=dhist] .name small')].map(e=>e.textContent)};})()")
+      DOY[lang]=await pg.evaluate("(()=>{const f=id=>(document.querySelector('#sheet [data-p='+id+'] .name small')||{}).textContent||null;const P=S.payments;return {hoy:f(P[0].id),enero:f(P[1].id),viejo:f(P[2].id),progreso:[...document.querySelectorAll('#view [data-action=dhist] .name small')].map(e=>e.textContent),hoja:[...document.querySelectorAll('#sheet [data-action=dhist] .name small')].slice(0,3).map(e=>e.textContent)};})()")   # v7.111 · 6cb: Progreso ya no tiene filas de pagos; las tres primeras de la hoja, del más nuevo al más viejo
     await pg.evaluate("closeSheet(true);S.lang='es';save();render()")
     R['date_other_year']=DOY
-    R['date_other_year_ok']=DOY=={'es':{'hoy':'19 de setiembre','enero':'5 de enero','viejo':'20 de diciembre de 2025','progreso':['19 de setiembre','5 de enero','20 de diciembre de 2025']},
-                                  'en':{'hoy':'September 19','enero':'January 5','viejo':'December 20, 2025','progreso':['September 19','January 5','December 20, 2025']}}
+    R['date_other_year_ok']=DOY=={'es':{'hoy':'19 de setiembre','enero':'5 de enero','viejo':'20 de diciembre de 2025','progreso':[],'hoja':['19 de setiembre','5 de enero','20 de diciembre de 2025']},
+                                  'en':{'hoy':'September 19','enero':'January 5','viejo':'December 20, 2025','progreso':[],'hoja':['September 19','January 5','December 20, 2025']}}
     R['errors_siguen']=e3; await ctx.close()
     # v7.52 · a 320 × 568 (iPhone SE) hay algo de Progreso que se toca al abrir: la puerta «Cuánto del camino llevás» entera sobre la barra de pestañas (spec 6l A, F4).
     # Solo a 320 el tarrito va a la derecha y más chico. En los demás tamaños, también los bajos de Safari (360 × 640, 375 × 667, 390 × 664), queda el tarrito aprobado
@@ -220,10 +222,11 @@ async def main():
         pg.on('pageerror',lambda e:e4.append(str(e)))
         await pg.clock.set_fixed_time('2026-09-20T10:00:00-06:00'); await pg.goto(APP); await pg.wait_for_timeout(300)
         await pg.evaluate("S=sample();S.toured=true;S.tips={progress:true};"+js+";S.nameAsked=true;S.toured=true;S.tips={progress:true};S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='progress';render()"); await pg.wait_for_timeout(300)
-        r=await pg.evaluate("(()=>{const nav=document.querySelector('.tabs').getBoundingClientRect().top,d=document.querySelector('#jarHero [data-action=way]').getBoundingClientRect(),j=document.querySelector('#jarHero .jar-r,#jarHero>svg').getBoundingClientRect();return {ve:d.top>=0&&d.bottom<=nav,abajo:Math.round(d.bottom),barra:Math.round(nav),tarrito:Math.round(j.width),ancho:document.documentElement.scrollWidth}})()")
+        r=await pg.evaluate("(()=>{const nav=document.querySelector('.tabs').getBoundingClientRect().top,d=document.querySelector('#jarHero [data-action=way]').getBoundingClientRect(),j=document.querySelector('#jarHero .jar-r,#jarHero>svg');return {ve:d.top>=0&&d.bottom<=nav,abajo:Math.round(d.bottom),barra:Math.round(nav),tarrito:j?Math.round(j.getBoundingClientRect().width):0,ancho:document.documentElement.scrollWidth}})()")
         r['errores']=e4; T320[f'{W_}x{H_}-{nom}']=r; await ctx.close()
     R['tocable_al_abrir']=T320
-    R['tocable_al_abrir_ok']=all(not v['errores'] and v['ancho']<=int(k.split('x')[0]) for k,v in T320.items()) and all(v['ve'] and v['tarrito']<190 for k,v in T320.items() if k.startswith('320x568')) and all(v['tarrito']==190 for k,v in T320.items() if not k.startswith('320x')) \
+    # v7.111 · spec 6cb (Y): «La tarjeta de las horas (#jarHero) sin el dibujo del tarrito»: no hay tarrito en ningún tamaño (antes 190 px, y más chico a 320)
+    R['tocable_al_abrir_ok']=all(not v['errores'] and v['ancho']<=int(k.split('x')[0]) for k,v in T320.items()) and all(v['ve'] for k,v in T320.items() if k.startswith('320x568')) and all(v['tarrito']==0 for k,v in T320.items()) \
       and all(v['ve'] for k,v in T320.items() if k.startswith(('390x844','430x932')))  # ronda 2 del adversario (M-N2) · en las pantallas altas la puerta también se ve al abrir, y se sigue exigiendo
     # ronda 2 del adversario (M-N1) · en la fila de tres, ningún nombre de logro se parte a media palabra sin guion (a 320 y 340, «Madrugador» medía 81 px en una
     # columna de 70 y quedaba «Madrugad / or»). Se pone cada uno de los 26 nombres, en español y en inglés, en la primera cajita de la fila y se busca, letra por letra,
@@ -240,6 +243,42 @@ async def main():
       TC[W_]={'out':['hay tira'] if await pg.evaluate("!!document.querySelector('.stk-tira figcaption')") else []}; TC[W_]['errores']=e5; await ctx.close()
     R['tira_cortes']=TC
     R['tira_cortes_ok']=all(v['out']==[] and not v['errores'] for v in TC.values())
+    # v7.112 · K063 (Revisión del inventario, 7 nov, sección 3, puntos 2 y 8): el «N h» de la tarjeta de las horas, «Faltan N h para {name}.» y el
+    # «{have} de {need} h» de cada logro de horas en el álbum, contra una cuenta hecha aquí desde el spec, con estados propios (no los de ejemplo):
+    #   horas a casa = capital pagado ÷ (salario ÷ horas al mes), hacia abajo (§ Qué es y §9: «nunca se muestra un logro antes de ganarlo»);
+    #   capital de un pago = total − intereses − póliza; metas de horas 8, 40, 173, 346, 519, 1038 y 2076 (6h);
+    #   el tarrito: Faltan {meta siguiente − horas} h para {la meta}, «Falta 1 h» con 1 (6n.6 a); el álbum: «{have} de {need} h» con have = mín(meta, horas) (6n.6 f);
+    #   las horas con separador de miles («1,038», como la app escribe las horas en todos lados). Con «reducir movimiento» los números no ruedan (6h).
+    HM=[8,40,173,346,519,1038,2076]
+    def horas_propias(sal,hm,pagos): return int(sum(max(0.0,t-i-s) for t,i,s in pagos)/(sal/hm)+1e-9)
+    HP={'a':(173000,173,[(140000,2000,600)],'es'),                                   # 137 h: «Faltan 36 h», «137 de 173 h»
+        'b':(950000,173,[(600000,15000,0),(450000.5,0,1200)],'en'),                   # 188 h (hora de ₡5,491.33): «158 h to go», «188 of 346 h»
+        'c':(1250000,160,[(5000000,0,0),(3113000,0,0)],'es')}                         # 1,038 h justo en la meta: «Faltan 1,038 h», «1,038 de 2,076 h»
+    ctx=await b.new_context(viewport={'width':390,'height':844},locale='es-CR',timezone_id='America/Costa_Rica',reduced_motion='reduce'); pg=await ctx.new_page(); e6=[]
+    pg.on('pageerror',lambda e:e6.append(str(e))); pg.on('console',lambda m:e6.append(m.text) if m.type=='error' else None)
+    await pg.clock.set_fixed_time('2026-09-20T10:00:00-06:00'); await pg.goto(APP); await pg.wait_for_timeout(300)
+    HPR={}; HPOK=[]; HPALB=[]
+    for k,(sal,hm,pagos,lang) in HP.items():
+      H=horas_propias(sal,hm,pagos); nxt=next(m for m in HM if m>H)
+      P=[{'id':f'hp{i}','debt':'d1','date':f'2026-08-{10+i:02d}','total':t,'interest':it,'ins':ins} for i,(t,it,ins) in enumerate(pagos)]
+      await pg.evaluate("(a)=>{closeSheet(true);S=sample();S.toured=true;S.tips={progress:true};S.nameAsked=true;S.debts=[{id:'d1',name:'Tarjeta',type:'card',balance:9000000,apr:30,min:20000,due:15,ins:0}];"
+                        "S.yearly=[];S.planDone=true;S.salary=a.sal;S.hours=a.hm;S.payments=a.P;S.earned=[];S.lang=a.lang;save();tab='progress';render()}",{'sal':sal,'hm':hm,'P':P,'lang':lang})
+      await pg.wait_for_timeout(300)
+      v=await pg.evaluate("(n)=>({big:document.querySelector('#jarHero .big').textContent.trim(),txt:document.querySelector('#jarHero p.body').textContent.trim(),name:t('ach_h'+n)})",nxt)
+      left=nxt-H; nm=v['name'][0].lower()+v['name'][1:]
+      esp_big=f'{H:,} h'
+      esp_txt=(('Falta 1 h para ' if left==1 else f'Faltan {left:,} h para ')+nm+'.') if lang=='es' else (('1 h to go for ' if left==1 else f'{left:,} h to go for ')+nm+'.')
+      await pg.evaluate("shAlbum()"); await pg.wait_for_timeout(300)
+      alb=await pg.evaluate("[...document.querySelectorAll('#sheet .ach-row')].map(r=>{const b=r.querySelector('[data-id]'),e=r.querySelector('.ach-t em');return [b?b.dataset.id:null,e?e.textContent:null]}).filter(x=>/^h\\d+$/.test(x[0]))")
+      esp_alb=[['h'+str(m),None if H>=m else (f'{min(m,H):,} de {m:,} h' if lang=='es' else f'{min(m,H):,} of {m:,} h')] for m in HM]
+      alb_n=[[i,(x or '').replace('\u00a0',' ') or None] for i,x in alb]
+      HPR[k]={'horas':H,'meta':nxt,'tarjeta':[v['big'],v['txt']],'esperado':[esp_big,esp_txt],'album':alb_n,'album_esperado':esp_alb}
+      HPOK.append(v['big'].replace('\u00a0',' ')==esp_big and v['txt'].replace('\u00a0',' ')==esp_txt); HPALB.append(alb_n==esp_alb)
+    await pg.evaluate("closeSheet(true);S.lang='es';save();render()")
+    R['horas_propias']=HPR
+    R['jar_horas_propias_ok']=all(HPOK) and [HPR[k]['horas'] for k in HP]==[137,188,1038]   # control: el modelo da lo que dice cada comentario
+    R['album_horas_propias_ok']=all(HPALB)
+    R['errors_horas']=e6; await ctx.close()
     await b.close(); R['layout']=lay; print(json.dumps(R,ensure_ascii=False,indent=0))
     # v7.52 · lo de Progreso B se verifica con assert (lo de antes se sigue leyendo en el JSON)
     CHEQUEOS=[k for k in R if k.endswith('_ok') and k.startswith(('siguen_','album_','way','pays_','drop_','jar_','tocable_','date_','prog_h','hoja_','tira_'))]+['reduced_motion_no_reels','album_back_after_zoom','pays_back_after_hist','drop_all_fall_once']

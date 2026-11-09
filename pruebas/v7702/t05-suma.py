@@ -6,7 +6,9 @@ suman exacto lo que te queda»), con céntimos y en los bordes.
                                de Revisión 1) ni redondear cada uno por su lado (₡8,001 + ₡12,000 = ₡20,001)                         (falla)
   b) A = ₡19,999.40         → dos filas (19,999.40 < 20,000 − 0,5): «Apartado ✓» −₡19,999 y «Por apartar» −₡1                    (falla)
   c) A = ₡19,999.60         → una fila «Apartado ✓» −₡20,000 (dentro del margen de 0,5)                                           (como hoy)
-  d) pagos con céntimos: Tarjeta ₡15,000.40 y Préstamo ₡9,999.70 → P = round(25,000.10) = ₡25,000: −₡25,000 y −₡75,000            (falla)
+  d) pagos con céntimos: Tarjeta ₡15,000.40 y Préstamo ₡9,999.70 → P = round(25,000.10) = ₡25,000: −₡25,000 y −₡75,001            (falla)
+     (v7.109 · spec 6bh.3, K064, pago a medias: el Préstamo, parte ₡40,000 y c = su mínimo ₡40,000, pide máx(40,000 − 10,000,
+     ⌈40,000 − 9,999.70⌉) = ₡30,001 y cuenta así en T: T = ₡100,001 y lo que te queda ₡362,499. Antes de la v7.109: −₡75,000)
   e) todo junto, con ahorro al mes ₡20,000.40 (fm = ₡20,000) y pago al mes ₡100,000.40 (D = ₡100,000): A = ₡8,000, P = ₡40,000,
      Regalos de diciembre (₡120,000) pagado el 28 oct y Marchamo sin pagar → deudas −40,000/−60,000, ahorro −8,000/−12,000,
      gastos del año −₡17,500; lo que te queda 900,000 − 400,000 − 100,000 − 20,000 − 17,500 = ₡362,500                            (falla)
@@ -17,6 +19,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7702 import base, con_ahorro, con_pagos, modelo_mes, leer_todo, textos, revisar_mes, fecha, RELOJ, solo_este  # noqa: E402
 
 HOY = fecha(RELOJ)
+# v7.109 · spec 6bh.3 (K064): parte del plan del mes y c (lo que cobra el banco) de las deudas con pagos a medias, a mano desde DEUDAS3 y la bola de
+# nieve (mínimos 15,000 + 40,000 + 8,000; lo de más, 37,000, a Visa): Tarjeta BAC 15,000 y c 15,000; Préstamo 40,000 y c 40,000 (debe más que el mínimo)
+COBROS = {'d_pagos_con_centimos': {'a': (15000, 15000), 'b': (40000, 40000)}}
 
 
 def todo():
@@ -44,7 +49,7 @@ async def caso(nueva):
         ctx, pg, errs = await nueva(est=est)
         TX = await textos(pg)
         L = await leer_todo(pg)
-        M = modelo_mes(est, HOY)
+        M = modelo_mes(est, HOY, cobros=COBROS.get(k))
         revisar_mes(R, k, L, M, TX)
         if k == 'a_medio_colon':
             fa = [f['monto'] for f in ((L['mes'] or {}).get('filas') or []) if f['titulo'] == TX['mn_o_fund']]
@@ -52,6 +57,8 @@ async def caso(nueva):
         if k == 'b_casi_justo_abajo':
             fa = [f['monto'] for f in ((L['mes'] or {}).get('filas') or []) if f['titulo'] == TX['mn_o_fund']]
             R[f'ok_{k}_montos'] = fa == ['−₡19,999', '−₡1']
+        if k == 'd_pagos_con_centimos':
+            R[f'ok_control_{k}_modelo_k064'] = M['D'] == 100001 and M['queda'] == 362499   # 6bh.3: el Préstamo pide ₡30,001
         if k == 'e_todo_junto':
             R[f'ok_control_{k}_modelo'] = M['queda'] == 362500 and M['yr'] == 17500
         R[f'errores_{k}'] = errs

@@ -13,10 +13,12 @@ quincena siguen (B9), con un gasto en «Otros» para que «Lo gastado» no sea 0
     «Una vez al mes» apaga la quincena y deja el monto.
   - (retirado, 6u.3) La hoja «Por semana» (N3): ya no hay; en su lugar, que no haya ninguna puerta `pf-week` ni `pf-wk` en Tu plata.
   - La hoja de la quincena (N8): Entra − Sale − Lo gastado = Queda = la cajita, en las dos cajas.
+v7.112 (7 nov): la fila «Lo básico» de «Tu mes» quedaba debajo del recorrido del PRO (6az.4), que sale solo; se cierra con «Saltar» antes de
+tocarla (ok_toques estaba en rojo desde la v7.100 por eso: `#payOrder [data-action=ess]` sí existe, pero la página estaba quieta).
 Falla con la v7.70.4 (al activar no se abre «Cuánto va a cada grupo» y «Lo básico» no lleva a la tarjeta). Mutantes: m50 (la quincena guarda aunque a ≥ lo de todo el mes), m51 (sin la cuarta cajita).
 """
 import datetime
-from _v770 import solo_este, est_pro, gasto, poner, reloj_de, money
+from _v770 import solo_este, est_pro, gasto, poner, reloj_de, money, cerrar_recorrido
 
 H = datetime.date(2026, 10, 10)
 # v7.101 · spec 6ba.9 1 d: en `caj` entran también las filas de la hoja del ingreso (#ingRows .runway: «Cada mes», «Día de pago», «Del 1 al 15», «Aguinaldo»), que antes eran cajitas; el texto es el mismo (rótulo y monto)
@@ -83,6 +85,10 @@ async def caso(nueva):
     puertas = {}
     for nom, abrir, sel in (('hoja', "()=>{tab='today';render();shEss();}", '#sheetBody .doors .door'), ('tumes', "()=>{tab='savings';render();}", '#payOrder [data-action=ess]')):
         await pg.evaluate(abrir); await pg.wait_for_timeout(500)
+        # v7.112 · desde la v7.100 (spec 6az.4) la tarjeta con grupos abre sola el recorrido del PRO la primera vez que se ve en Tu plata: la
+        # página queda quieta (body.touring) y la fila «Lo básico» de «Tu mes» no se puede tocar. Se cierra como la cierra la persona
+        # («Saltar», #tourSkip) y después se toca la fila. No cambia lo que se mide.
+        await cerrar_recorrido(pg)
         await tocar(pg, sel, 900)
         puertas[nom] = await pg.evaluate("()=>({sheet:document.getElementById('sheet').classList.contains('open'),tab,card:!!document.getElementById('bgCard'),ess:S.essentials})")
         await pg.evaluate("()=>{closeSheet(true);tab='today';render();}"); await pg.wait_for_timeout(400)

@@ -169,10 +169,30 @@ async def cuenta_ui(pg):   # la línea «En 2 deudas.» de la tarjeta «Debés e
     return await pg.evaluate("(()=>{const e=document.querySelector('#totalCard .money');return e?e.textContent.trim():null})()")
 
 
-async def historial_ui(pg):
+async def abrir_historial(pg):
+    """v7.111 · spec 6cb (7) y 6cb.2: el historial ya no es una tarjeta de Progreso: es la fila «Historial de pagos ›» (con cuántos pagos hay a la
+       derecha), que abre la hoja de todos los pagos; sin pagos la fila no sale. Devuelve el número de la fila (None si no hay fila)."""
     await ir(pg, 'progress')
-    return await pg.evaluate("""[...document.querySelectorAll('#view [data-action=dhist][data-p]')].map(e=>[e.querySelector('.name').childNodes[0].textContent.trim(),
+    fila = pg.locator('#view [data-action=pays]')
+    if not await fila.count():
+        return None
+    n = await pg.evaluate("(document.querySelector('#view [data-action=pays] .val')||{}).textContent||''")
+    await fila.first.click(); await esperar(pg, 600)
+    return n
+
+
+async def historial_ui(pg):
+    """Los pagos como se ven en la hoja «Historial de pagos» ([nombre, monto]). Sin fila (sin pagos) es []. Si el número de la fila de Progreso
+       no es cuántos pagos lista la hoja, se agrega ['cuenta de la fila', n] para que ninguna comparación pase."""
+    n = await abrir_historial(pg)
+    if n is None:
+        return []
+    filas = await pg.evaluate("""[...document.querySelectorAll('#sheet.open #paysList [data-action=dhist][data-p]')].map(e=>[e.querySelector('.name').childNodes[0].textContent.trim(),
       +e.querySelector('.amt').childNodes[0].textContent.replace(/\\D/g,'')])""")
+    await cerrar_hoja(pg)
+    if n.strip() != str(len(filas)):
+        filas.append(['cuenta de la fila', n])
+    return filas
 
 
 async def plan_ui(pg):   # el monto grande de «Tu plan» en Deudas = lo que se paga al mes
@@ -386,7 +406,9 @@ async def c4(nueva):
     R['historial_despues'] = await historial_ui(pg)
     R['ok_historial_con_su_nombre'] = R['historial_despues'] == [['Todas mis deudas', 50000]]
     # al tocar la fila abre la hoja de esa deuda quitada con el nombre y el pago
-    await pg.click('#view [data-action=dhist][data-p]'); await esperar(pg, 600)
+    # v7.111 · spec 6cb: la fila del pago está en la hoja «Historial de pagos» (la abre la fila de Progreso); al tocarla abre la hoja de esa deuda quitada
+    await abrir_historial(pg)
+    await pg.click('#sheet.open #paysList [data-action=dhist][data-p]'); await esperar(pg, 600)
     hoja = await pg.evaluate("document.getElementById('sheet').innerText")
     R['hoja_texto'] = re.sub(r'\s+', ' ', hoja)[:160]
     R['ok_hoja_con_nombre_y_pago'] = 'Todas mis deudas' in hoja and '50,000' in hoja
@@ -896,11 +918,14 @@ async def k7(nueva):
     await inyectar(pg, est)
     R['C_al_abrir'] = await nombres_ui(pg)
     R['ok_C_al_abrir_las_dos'] = R['C_al_abrir'] == ['Tarjeta', 'Todas mis deudas']
-    await ir(pg, 'progress')
-    R['ok_C_hay_boton_deshacer'] = await pg.locator('#view [data-action=undo-pay]').count() > 0
+    # v7.111 · spec 6cb: «Deshacer el último pago» pasó al final de la hoja «Historial de pagos» (la abre la fila de Progreso), con la misma confirmación
+    await abrir_historial(pg)
+    R['ok_C_hay_boton_deshacer'] = await pg.locator('#sheet.open [data-action=undo-pay]').count() > 0
     if R['ok_C_hay_boton_deshacer']:
-        await pg.click('#view [data-action=undo-pay]'); await esperar(pg, 500)
+        await pg.click('#sheet.open [data-action=undo-pay]'); await esperar(pg, 500)
         await pg.click('#confirmYes'); await esperar(pg, 900); await cerrar_hoja(pg)
+    else:
+        await cerrar_hoja(pg)      # sin el botón, la hoja del historial no tapa lo que sigue: el caso falla por ok_C_hay_boton_deshacer
     R['C_ui_sin_reabrir'] = await nombres_ui(pg)
     R['ok_C_se_quito_en_el_momento'] = R['C_ui_sin_reabrir'] == sorted([REST, 'Tarjeta'])   # 6l N: Deshacer le devuelve 30 000 a la tarjeta: faltan 70 000, no se cuentan 130 000
     R['C_total'] = await total_ui(pg)

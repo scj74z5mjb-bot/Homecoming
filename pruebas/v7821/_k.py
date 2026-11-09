@@ -250,6 +250,7 @@ async def pagar_ui(pg, nombre, monto=None, era_todo=None):
     await pg.click('#view [data-action=pay]'); await esperar(pg, 700)
     h = await hoja_texto(pg)
     o = {'deuda': nombre, 'hoja_es_de_la_deuda': nombre in h}
+    o['propone'] = await pg.input_value('#pTotal')   # lo que trae la hoja antes de escribir nada
     if monto is not None:
         await pg.fill('#pTotal', str(monto)); await esperar(pg, 250)
     o['total'] = await pg.input_value('#pTotal')
@@ -281,10 +282,17 @@ async def extra_ui(pg, monto, deuda_id):
 
 
 async def deshacer_ui(pg):
-    """Progreso › «Deshacer el último pago» › confirmar."""
+    """Progreso › «Historial de pagos ›» › «Deshacer el último pago» (al final de la hoja) › confirmar.
+       v7.111 · spec 6cb: «Deshacer el último pago» ya no está en Progreso: va al final de la hoja «Historial de pagos» (`shPays`), que abre
+       la fila de Progreso, «con el mismo botón y la misma confirmación». Sin la fila o sin el botón en la hoja: {'boton': False}."""
     await ir(pg, 'progress')
-    loc = pg.locator('#view [data-action=undo-pay]')
+    fila = pg.locator('#view [data-action=pays]')
+    if not await fila.count():
+        return {'boton': False}
+    await fila.first.scroll_into_view_if_needed(); await fila.first.click(); await esperar(pg, 700)
+    loc = pg.locator('#sheet.open [data-action=undo-pay]')
     if not await loc.count():
+        await cerrar_avisos(pg)
         return {'boton': False}
     await loc.first.scroll_into_view_if_needed(); await loc.first.click(); await esperar(pg, 600)
     ok = False

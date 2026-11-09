@@ -115,9 +115,12 @@ def periodo(hoy, P):
 
 
 def pagado_periodo(est, hoy):
+    """Lo pagado desde el último día de pago (sin deudas con saldo). v7.109 · spec 6bh.2 (K065, «T»): «lo pagado desde el último día de pago (`paid`,
+    sin deudas con saldo): pagos con fecha del mes de hoy, aunque sea después de hoy»; «un pago con fecha de un mes que todavía no empieza no cuenta
+    en el mes de hoy en ninguna pantalla». Antes: solo hasta hoy."""
     last, _, _ = periodo(hoy, est['payday'])
-    a, b = last.isoformat(), hoy.isoformat()
-    return rnd(sum(p['total'] for p in est['payments'] if not p.get('extra') and a <= p['date'] <= b))
+    a, b, ym = last.isoformat(), hoy.isoformat(), hoy.isoformat()[:7]
+    return rnd(sum(p['total'] for p in est['payments'] if not p.get('extra') and a <= p['date'] and (p['date'] <= b or p['date'][:7] == ym)))
 
 
 def libre(est, hoy, filas=None):

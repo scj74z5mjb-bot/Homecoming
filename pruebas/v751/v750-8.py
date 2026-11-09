@@ -140,9 +140,11 @@ async def main(R):
       m=[await ronda(C),await ronda(A)]
       r={'vueltas':m,'A_recibe_limpio':pagos(await sh(A))}
       # A deshace el último pago (el viejo de ₡0) desde Progreso, como c6b de la verificación
+      # v7.111 · spec 6cb: «Deshacer el último pago» va al final de la hoja «Historial de pagos», que abre la fila de Progreso; la misma confirmación
       await A.evaluate("closeSheet(true);tab='progress';render()"); await w(A,400)
       r['ultimo_de_A']=await A.evaluate("S.payments[S.payments.length-1].id")
-      await A.click('[data-action=undo-pay]'); await w(A); await A.click('#confirmYes'); await w(A,500)
+      await A.click('#view [data-action=pays]'); await w(A)
+      await A.click('#sheet.open [data-action=undo-pay]'); await w(A); await A.click('#confirmYes'); await w(A,500)
       # A anota un pago normal y C un gasto del año
       await A.evaluate("closeSheet(true);shPay('d1',0)"); await w(A); await A.fill('#pTotal','50000'); await A.click('[data-action=pay-confirm]'); await w(A,700)
       await C.evaluate("S.yearly.push({id:'yc',name:'Útiles',amount:60000,month:2});save(true)")

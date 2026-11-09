@@ -1837,6 +1837,7 @@ Ya existen y se reusan: `name_later` («Ahora no» / «Not now») en las tarjeta
 - **E3:** se quita el PRO a US$2.99.
 - **E9:** se quita la nota «un solo lugar»; «la más cara» sale en unas 24 claves.
 - **E7:** cada pregunta nueva entra también a `LABELS`.
+- **E4 (aplicada en la v7.112):** la pregunta `pago` dice «¿Cada cuánto te pagan?», con las 6 opciones de la pregunta 1 de la sección 12 del plan, como pide E4.
 - **Recorte (5 minutos):** sin E16 ni la pregunta de facturas. La pregunta `pago` («Cómo me pagan») se queda (U5, «Corrige 6e9 B»). El largo final se mide: una persona que no la escribió la contesta con cronómetro y tarda 5 minutos o menos.
 - **E18:** solo en español.
 
@@ -1860,6 +1861,24 @@ Ya existen y se reusan: `name_later` («Ahora no» / «Not now») en las tarjeta
 | 12 | **En el iPhone de Wilmer y en el Android del ensayo,** con la app instalada desde la URL de beta: ¿abre WhatsApp? ¿se vuelve a la app? | solo la hace una persona |
 
 **No comprobado:** `whatsapp://` y `wa.me` desde la app instalada en iPhone y en Android; los 5 minutos de la encuesta; el tope de 1.000 caracteres; que la fila quepa a 320 px con Ajustes a pantalla completa (v7.57 todavía no existe).
+
+**Lo que U4 no decide y se construye así (v7.112, App, 7 nov).** Lectura de quien construye; Wilmer la puede cambiar. Sin texto nuevo: todo lo visible sale de la tabla de arriba o de claves que ya existen.
+- **`APP_V`** es la versión sin «v» (`'7.112'` con `CACHE='homecoming-v7.112'`), como el `?v=7.57` de E1. La línea queda `Homecoming 7.112 · 390 × 844 · día`.
+- **{ancho} × {alto}:** `innerWidth × innerHeight` en px de CSS, leídos **al abrir la hoja**, antes de que salga el teclado (en Android el teclado achica el alto). La línea que se ve es la misma que se manda.
+- **{día o noche}:** el tema que se ve (`isDark()`), también con «Automático».
+- **Datos que esperan el sí de Wilmer** (iPhone o Android, instalada, idioma, pestaña) **no entran**, ni `fb_wa_note`.
+- **La fila** sale en Ajustes a pantalla completa y en la hoja de Ajustes que se abre desde la bienvenida o Armá tu plan, de última, debajo de «Más ›». Con `BETA=false` no se dibuja y su acción no abre nada.
+- **La hoja:** título `fb_h`; `fb_q` es el rótulo del cuadro y `fb_hint` va debajo en gris; después `fb_auto`, la línea en gris y «Quitar esta línea»; «Abrir WhatsApp», «Copiar» y, al final, «Atrás» (`ob_back`), como las otras hojas de Ajustes (6l T4b). Hoja normal, no pantalla completa.
+- **«Quitar esta línea»** esconde `fb_auto`, la línea y el botón, y el mensaje va sin la línea. No hay texto para ponerla otra vez: vuelve la próxima vez que se abre la hoja.
+- **Vacío** (solo espacios cuenta como vacío): «Abrir WhatsApp» y «Copiar» solo sacuden el cuadro y avisan `fb_empty` (el aviso de abajo, como `sy_copied`).
+- **«Copiar»** copia el mensaje entero (texto, línea en blanco y la línea, si está) y avisa `fb_copied`. Si el teléfono no deja copiar, no avisa nada (no hay texto para eso) y el borrador se queda.
+- **El borrador** se guarda en `homecoming.v7.proto.fb` con cada letra. Al tocar «Abrir WhatsApp» o al copiar bien, se borra la clave; lo escrito sigue en el cuadro mientras la hoja esté abierta, y si se vuelve a escribir, se guarda otra vez. «Borrar todo» también la borra.
+- **Cómo se abre WhatsApp:** la página va a `whatsapp://send?phone=…&text=…`; si a los 1,5 s la página sigue a la vista (no se escondió ni perdió el foco), va a `https://wa.me/…?text=…`. Las dos en la misma pestaña: un `window.open` que no sale del toque lo bloquea el navegador. En Safari, sin WhatsApp, puede salir el aviso de dirección no válida antes del respaldo: no comprobado.
+- **El número** se copia en `index.html` (`FB_PHONE`, junto a `BETA`); lo mantiene igual a `PHONE` de `encuesta.html` la prueba 9 (la escribe otro).
+- **El tope de 1.000** usa el mismo manejador de `beforeinput`, ahora para `INPUT` y `TEXTAREA`; un salto de línea cuenta como un carácter. `textarea.shake` ya estaba en el CSS y en reducir movimiento desde la v7.80.2 (6u.8).
+- **Guía (6z.10 la dejó corta y aprobada tal cual):** de G1–G18 queda vivo lo que no hablaba de la guía larga. G1 y G16 ya están; los pasos de instalar ya dicen «abrí el enlace en Safari». Entran al pie, debajo del enlace a la encuesta, G17 («Para algo puntual, en cualquier momento: Ajustes → Contanos.») y «Si te trabaste, escribile a Wilmer igual.». **No entra G15** (cambiar «anotalo» por «tocá Contanos en Ajustes» en la tarjeta 5): cambia una frase que Wilmer aprobó el 31 oct; espera su sí.
+- **Encuesta, lo que no entra por falta de texto al día:** E6 («Hasta que te paguen» ya no está en la app; la casilla «¿Te alcanza?» se queda como estaba); de E13, «¿Te cayó plata extra?» (la app dice «Anotar un pago extra»); la nueva 10 («por semana» ya no está, 6o.7). E8 tenía dos caminos: entra el primero, «Con tus palabras, ¿qué quiere decir "Tus pagos"?». E15 va en «Usándola». Esperan a Wilmer.
+- **Plan de pruebas** (P1–P18, R1–R6): no lo toca esta versión.
 
 ---
 
@@ -4602,7 +4621,7 @@ Prueba nueva `pruebas/campostest.py` (cada caso falla con v7.49). Lo que cambia 
 - R2-04: «vence el {día}» se acota al último día del mes de hoy (línea nueva en 6e7 E). **Se ve:** con día 31, en setiembre dice «vence el 30». El dato guardado y el .ics no cambian.
 - R2-03: si cambia el día con la app abierta, Hoy se pone al día al volver a la app o pasada la medianoche; con algo abierto espera para no perder lo escrito.
 - R2-08: el paso «Tu aguinaldo» vuelve cada año (línea nueva en 6f). **Se ve; falta que Wilmer lo apruebe.**
-- R2-09: el historial de Progreso dice «15 de septiembre de 2026», como la hoja de la deuda, en vez de «2026-09-15». **Se ve.**
+- R2-09: el historial de Progreso dice «15 de setiembre de 2026», como la hoja de la deuda, en vez de «2026-09-15». **Se ve.** (Nota del 9 nov: decía «septiembre»; vale 6r.6, «setiembre», Wilmer 26 oct. Sin año si el pago es de este año, F4.)
 - R2-10 (y R6-06): la fecha de Hoy, el mes de la meta del ahorro y «₡17,500 al mes» salen de tres claves nuevas del diccionario con el mismo texto (regla 7).
 - R6-01 (y R10-05): los botones Tema y Ajustes se nombran para el lector de pantalla en el idioma de la app, y el del tema dice cuál está puesto (dos claves nuevas que solo se oyen: «Tema: {state}», «Ajustes»).
 - R10-03: el aviso de abajo se anuncia al lector y, al irse, sale del árbol de accesibilidad.
@@ -5510,6 +5529,51 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 | ahorro al mes de ₡50,999.60 (corrección) | 480,000 | 40,000 | 51,000 (redondeado) | 103,333 | 51,000 | nada: la fila 1 dice ₡51,000 y ya aparta eso |
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
+
+## 6bk, v7.112 (7 nov) · El PRO viaja con el respaldo entre teléfonos (6be.4; P116)
+
+### 6bk.1 · Lo que cambia
+6be.4 dice «PRO que llega con un respaldo o de otro teléfono: el PRO ya queda prendido solo». Con un archivo ya pasaba (v7.109). Entre teléfonos no: `pro` no estaba en `SH_KEYS`, así que el PRO no viajaba (lo halló la revisión de P116, `revision/p116-revisor-2026-11-07.md`, hallazgo 1). El respaldo sigue apagado en la beta (`window.HC_RESPALDO`); esto deja listo lo que dice 6be.4 para cuando se prenda.
+1. `pro` entra a `SH_KEYS`: lo que se comparte lleva `S.pro` entero (prendido, grupos, gastos anotados, quincena). Se junta con la misma fusión de tres vías (`merge3`; los gastos por `id`).
+2. Lo que llega de otro teléfono pasa por `cleanPro`, igual que un archivo (6q.2 R14), antes de `okShared`: en `syncNow`, al rotar la clave y en «Conectar» (`syncJoin`).
+3. Lo que llega **sin** `pro` (un teléfono con una versión vieja, o uno que nunca tuvo PRO) no borra el PRO de este teléfono: se toma como si no hubiera cambiado. Vale en `syncNow`, al rotar y en «Conectar» (ahí el plan del otro reemplaza el tuyo, pero tu PRO se queda). Así el PRO nunca se apaga ni se pierden gastos por conectar otro teléfono; apagar el PRO en un teléfono (`on:false`) sí viaja. Si lo que estaba en el respaldo no traía `pro`, este teléfono lo vuelve a subir en esa misma vuelta: así un teléfono que conecte después recibe el PRO.
+4. Si el PRO llega prendido a un teléfono donde estaba apagado, su recorrido queda pendiente (`S.proTour=1`) y sale en Tu plata, igual que con un archivo (6be.4).
+5. Sin texto nuevo. Sin cambio en ninguna cuenta.
+
+- **Limitación conocida (Fable, revisión de entrega de la v7.112, 9 nov):** mientras un teléfono siga en la v7.111 o antes, puede perderse un gasto del PRO con tres teléfonos. El teléfono viejo sube el paquete sin `pro`. Otro teléfono nuevo, que todavía no vio el gasto, vuelve a subir su propio PRO, y «lo borrado gana» quita el gasto en todos. Pasaría igual con cualquier regla mientras conviva una versión que no conoce `pro`. Hoy no toca a nadie, porque el respaldo está apagado en la beta (`HC_RESPALDO`). Antes de prenderlo, todos los teléfonos tienen que estar en la v7.112 o después, o hay que pedir esa versión para conectar.
+- **«Conectar otro teléfono»:** el teléfono que se conecta guarda como base el paquete con su PRO adentro, pero ese PRO no sube hasta que llegue algo nuevo del otro teléfono. No se pierde nada; solo tarda. Se anota para cuando se prenda el respaldo.
+
+### 6bk.2 · Cómo se prueba (otro agente, desde este texto; con `servidor/local.mjs` y `window.HC_RESPALDO=true`)
+- A con el PRO prendido, grupos y 2 gastos activa el respaldo; B (PRO apagado) conecta con el código: en B el PRO queda prendido, con los mismos grupos y gastos, y el recorrido del PRO sale en Tu plata.
+- Un gasto nuevo en A llega a B; dos gastos anotados a la vez en A y en B quedan los dos en los dos teléfonos; apagar el PRO en A lo apaga en B.
+- Un teléfono que sube lo compartido sin `pro` (como la v7.111) no le borra el PRO ni los gastos al otro.
+- B con su propio PRO y gastos conecta a A sin PRO: B conserva su PRO.
+- `pro` roto o con `__proto__` en lo que llega se limpia o no se aplica (como `seguridadtest`).
+- Falla con la v7.111.
+
+### 6bk.3 · Hoja de ahorro: sin sugerencia, dice por qué (Wilmer eligió T, 7 nov 08:59:28Z; textos aprobados por Wilmer, 7 nov 16:13:03Z: «Sip esos»)
+Wilmer (08:38Z): «por que no hay monto para poder ahorrar?… se volvió una tarjeta sin acción». La regla de 6bz.7 no cambia (ninguna cifra nueva). Cuando `savSug()` no da monto, en el lugar de la sugerencia (debajo de la fila 1) sale una línea que dice por qué:
+1. **Ya apartás lo sugerido o más** (`m ≥ S`, con `S ≥ U`): «Vas bien: ya apartás {amt} al mes» (`cah_ok`), con `{amt}` = `m`, el mismo número de la fila 1. Línea sin botón; lo que se hace es «Agregué», abajo.
+2. **No alcanza** (`S < U`: la mitad de lo que te queda, más lo que ya apartás, no llega a ₡1,000): un botón suave de borde a borde, igual al de la sugerencia (6bj.4), con «Este mes no alcanza para apartar» (`cah_no`) y abajo, chico, «Mirá Tu plata» (`cah_no_go`), con «›». Lleva a Tu plata, a «Lo que te queda».
+3. **Ya tenés tres meses** (`f ≥ 3e − 0,005`): «Ya tenés tres meses de lo básico» (`cah_done`). Línea sin botón.
+4. Sin lo básico (`e ≤ 0`): como hoy.
+- Textos nuevos (ES / EN), sin punto final como `cah_sug0/1`: `cah_ok` «Vas bien: ya apartás {amt} al mes» / «You're on track: you set aside {amt} a month»; `cah_no` «Este mes no alcanza para apartar» / «Nothing left to set aside this month»; `cah_no_go` «Mirá Tu plata» / «See Money»; `cah_done` «Ya tenés tres meses de lo básico» / «You already have three months of your essentials».
+- Prueba (otro agente): «Tarjeta, préstamo y carro» → `cah_ok` con ₡60,000; «Pago apretado» → `cah_no`, y el botón lleva a Tu plata; un ahorro de 3 × lo básico → `cah_done`; los 5 ejemplos que sí sugieren siguen igual; a 320/390/440, día y noche, ES y EN. Falla con la v7.111.
+
+### 6bk.4 · CSV: el capital al céntimo (K063, hallazgo del agente de pruebas, 7 nov)
+- **El problema:** la columna «Capital» del CSV de pagos sale de una resta con decimales y puede quedar con ruido de la computadora: «36339.130000000005» en vez de «36339.13» (₡67,089.25 − ₡26,250.12 − ₡4,500).
+- **La regla:** «Capital» se escribe redondeado al céntimo. El valor no cambia (los montos ya son al céntimo); solo se quita el ruido. Las otras columnas no cambian. Sin texto nuevo.
+- **Prueba (otro agente):** `pruebas/v7112/csv_pagos.py` exige como mucho dos decimales en «Capital» y que la suma de Capital + Intereses + Póliza dé el Total al céntimo; falla con la v7.111.
+
+### 6bk.5 · Montos enormes: el céntimo no se come el último dígito (V750-4, hallado al correr la lista completa, 7 nov)
+- **El problema:** desde la v7.109 (K064), «lo que cobra el banco» pasa por el redondeo al céntimo. Con montos de 16 cifras o más ese redondeo pierde precisión: un mínimo de ₡1e21 da ₡999,999,999,999,999,900,000 en «Ya pagué», menos que el mínimo. Rompe 6bh.3 («ninguna fila pide menos de lo que cobra el banco»). Pasa desde la v7.109; ningún monto real llega ahí.
+- **La regla:** un monto de ₡1,000,000,000,000,000 (10^15) o más no se redondea al céntimo: a ese tamaño la computadora ya no guarda céntimos. Abajo de eso, nada cambia. Si el monto es tan grande que al pasarlo a céntimos desborda (unas 307 cifras), sigue como antes: no se guarda (`iniciotest.py` c6, hallado en la segunda vuelta de la lista completa, 9 nov).
+- **Prueba:** `pruebas/v751/v750-4.py` (de otro agente, v7.51) ya la pide: falla con la v7.109 a la v7.111 y pasa con esta. `mathcheck.py` sigue en verde.
+
+### 6bk.6 · Progreso: dos reglas viejas que la v7.111 (6cb) dejó de cumplir (hallado al poner al día v763 y v7661, 9 nov)
+- **La flechita de «Historial de pagos ›»** terminaba en ancho − 20 en vez de ancho − 43 como las demás filas (6m.9). Lleva el mismo margen que la de «Tus logros ›».
+- **La tarjeta del ahorro** tenía rayas dobles a 13 px (6p.9: «ninguna raya doble»): entre «Agregué / Usé» y «Siguiente paso», entre «Siguiente paso» y «Entradas y salidas», y entre esa y «¿Querés ahorrar? Acá te ayudo». Ahora cada fila lleva una sola raya, como el resto de las filas.
+- Nada más cambia. Sin texto nuevo. Pruebas que ya lo piden: `v763test.py` p08 y `v7661test.py` L (de otro agente), que fallan con la v7.111.
 
 ## 6bj, v7.111 (6 nov) · La hoja de intereses con menos texto (6bf.6), la fila de intereses visible (P111 y P113, Wilmer 16:43:26Z) y Progreso Y2 (6cb)
 - Se quita la llave `HC_INTERESES`: la fila y la hoja se ven para todos. Antes de subir: prueba de otro agente, Revisión xhigh y Fable (Wilmer 16:43:26Z).

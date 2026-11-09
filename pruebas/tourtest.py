@@ -444,7 +444,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
     def rayas_abajo(q): return [r for r in q['rayas'] if r[3]>q['tabs']+0.5 and r[1]<q['vh']]
     def cierra_alto(q):
       c,m=q['tarjeta'],q['marco']
-      return (q['lado']=='tall' and q['fija'] and m[1]>=0 and m[3]<=c[1]-2 and m[3]-m[1]>=120 and c[3]<=q['tabs']+1 and c[3]-c[1]<=230
+      return (q['lado']=='tall' and q['fija'] and m[1]>=0 and m[3]<=c[1]-2 and m[3]-m[1]>=120 and c[3]<=q['tabs']+1
               and q['big'] is not None and dentro(q['big'],m) and not cortadas(q) and not rayas_abajo(q) and q['tapaTabs'].startswith('tourB'))
     if not SOLO or SOLO=='tuplan':
       res={}

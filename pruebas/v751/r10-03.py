@@ -27,7 +27,8 @@ async def main():
         if await pg.evaluate("!$('toast').classList.contains('on')&&!achLater.length"): break
       await pg.clock.run_for(1000); await pg.wait_for_timeout(600)  # deja terminar el fundido (CSS, tiempo real)
       hid=await pg.evaluate("[$('toast').className,getComputedStyle($('toast')).visibility,achLater.length]")
-      assert hid[0]=='toast' and hid[1]=='hidden' and hid[2]==0,hid
+      # v7.111 · spec 6cb.1: el aviso de logro lleva el tarrito (clase «ach»); la clase se queda hasta el aviso siguiente que no es de logro, pero ya sin «on»
+      assert set(hid[0].split()) in ({'toast'},{'toast','ach'}) and hid[1]=='hidden' and hid[2]==0,hid
     async def estado(pg):
       cs="getComputedStyle($('toast'))"
       return await pg.evaluate(f"[$('toast').className,{cs}.visibility,{cs}.opacity,$('toast').textContent]")
@@ -46,11 +47,13 @@ async def main():
       assert R['c1']==['status','polite'],R['c1']
       allerr+=errs; await ctx.close()
 
-    # c2 · Progreso → «Deshacer el último pago» → «Deshacer»: sale «Último pago deshecho.»; 3,5 s después está escondido y fuera del árbol
+    # c2 · Progreso → «Historial de pagos» → «Deshacer el último pago» → «Deshacer»: sale «Último pago deshecho.»; 3,5 s después está escondido y fuera del árbol
     if quiero('c2'):
       ctx,pg,errs=await nueva(); await ejemplo(pg); await sin_logros(pg)
       await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(300)
-      await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(200); await pg.click('#confirmYes'); await pg.wait_for_timeout(150)
+      # v7.111 · spec 6cb: «Deshacer el último pago» va al final de la hoja «Historial de pagos» (la abre la fila de Progreso), con la misma confirmación
+      await pg.click('#view [data-action=pays]'); await pg.wait_for_timeout(300)
+      await pg.click('#sheet.open [data-action=undo-pay]'); await pg.wait_for_timeout(200); await pg.click('#confirmYes'); await pg.wait_for_timeout(150)
       msg=await pg.evaluate("t('undo_done')"); on=await estado(pg)
       await pg.clock.run_for(3500); await pg.wait_for_timeout(500)
       off=await estado(pg); arbol=await en_arbol(ctx,pg,msg[:12])

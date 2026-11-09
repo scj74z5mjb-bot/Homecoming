@@ -1,7 +1,7 @@
 """pago_extra.py · prueba de la v7.84, spec 6aa «El pago extra que se pasa de la deuda pasa lo que sobra a otra».
 Escrita desde el texto de «## 6aa» (6aa.1 a 6aa.4) por otro agente, sin mirar cómo está hecho el cambio: del código solo saqué ids y
-selectores (#extraCard .door, #xAmt, #xDebt, #xRest, #xRestW, #xPrev, [data-action=extra-confirm], #xB/#xH .num, #nav [data-tab], #paysCard [data-action=undo-pay],
-[data-action=dhist], #confirmText/#confirmYes, #toast), llaves de textos que ya existían (pay_toast, confirm_extra, undo_confirm, dh_row_extra)
+selectores (#extraCard .door, #xAmt, #xDebt, #xRest, #xRestW, #xPrev, [data-action=extra-confirm], #xB/#xH .num, #nav [data-tab], #paysCard [data-action=undo-pay] (desde la v7.111, spec 6cb: #paysRow [data-action=pays] → la hoja
+#paysList y su [data-action=undo-pay]), [data-action=dhist], #confirmText/#confirmYes, #toast), llaves de textos que ya existían (pay_toast, confirm_extra, undo_confirm, dh_row_extra)
 y cómo leer el estado (S.debts, S.payments, S.earned, S.salary, S.hours). No leí extraRest, extraParts, extraWarn ni extraConfirm.
 El orden del plan se le pide a la app con wiOrder() (6aa no lo define); la sugerida y las partes se calculan aquí desde el spec.
 
@@ -307,13 +307,24 @@ async def confirmar(pg):
     return T, E
 
 
-async def deshacer(pg):
-    """Progreso → «Deshacer el último pago» → la pregunta → Sí. Devuelve (texto de la pregunta, estado después)."""
+async def abrir_historial(pg):
+    """v7.111 · spec 6cb (Y): la tarjeta del historial de Progreso pasa a una fila «Historial de pagos ›» que abre la hoja de todos los pagos (shPays)."""
     await aviso_fuera(pg)
-    await pg.click('#nav [data-tab="progress"]')
-    await pg.wait_for_selector('#paysCard [data-action="undo-pay"]', state='visible')
+    if await pg.evaluate("()=>tab") != 'progress':
+        await pg.click('#nav [data-tab="progress"]')
+        await pg.wait_for_timeout(400)
+    await pg.click('#paysRow [data-action="pays"]')
+    await pg.wait_for_selector('#sheet #paysList', state='visible')
     await pg.wait_for_timeout(400)
-    await pg.click('#paysCard [data-action="undo-pay"]')
+
+
+async def deshacer(pg):
+    """Progreso → «Historial de pagos ›» → «Deshacer el último pago» (al final de la hoja, spec 6cb: «con el mismo botón y la misma
+    confirmación») → la pregunta → Sí. Devuelve (texto de la pregunta, estado después)."""
+    await abrir_historial(pg)
+    await pg.locator('#sheet [data-action="undo-pay"]').scroll_into_view_if_needed()
+    await pg.wait_for_timeout(200)
+    await pg.click('#sheet [data-action="undo-pay"]')
     await pg.wait_for_selector('#confirm.open', state='visible')
     await pg.wait_for_timeout(200)
     preg = await pg.evaluate("()=>document.getElementById('confirmText').textContent")
@@ -323,12 +334,9 @@ async def deshacer(pg):
 
 
 async def historial(pg, pid):
-    """Progreso → la fila del pago pid en «Historial de pagos» → la hoja de esa deuda. Devuelve la fila marcada."""
-    await aviso_fuera(pg)
-    if await pg.evaluate("()=>tab") != 'progress':
-        await pg.click('#nav [data-tab="progress"]')
-        await pg.wait_for_timeout(400)
-    sel = f'#paysCard [data-action="dhist"][data-p="{pid}"]'
+    """Progreso → «Historial de pagos ›» (la hoja, spec 6cb) → la fila del pago pid → la hoja de esa deuda. Devuelve la fila marcada."""
+    await abrir_historial(pg)
+    sel = f'#paysList [data-action="dhist"][data-p="{pid}"]'
     if not await pg.query_selector(sel):
         return None
     await pg.click(sel)

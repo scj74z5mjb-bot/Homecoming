@@ -159,7 +159,7 @@ def anual_al_mes(est, hoy):
     return sum(0 if anual_pagado(y, hoy) else jsround(y['amount'] / 12) for y in est.get('yearly', []))
 
 
-def modelo_mes(est, hoy, todas_pagadas=None, partes=None):
+def modelo_mes(est, hoy, todas_pagadas=None, partes=None, cobros=None):
     """Las filas de «Tu mes» como las pide 6t.1 (y 6l R para lo que no cambia) y lo que te queda.
     Devuelve {'filas': [(clave_titulo, clave_linea|None|'*', monto|None, ok|None)], 'queda': n, 'yr': n, 'fm': n, 'A': x, 'D': n, 'P': n}.
     clave_linea '*' = cualquier línea (6t: «con su línea de hoy»); None = sin línea. monto: lo que se resta (negativo) o lo que llega (positivo);
@@ -170,7 +170,12 @@ def modelo_mes(est, hoy, todas_pagadas=None, partes=None):
     partes: {id de deuda: su parte del plan del mes}, para las deudas vivas con un pago «Sí, era todo» (all: 1) de este mes (6t.5 puntos 1 y 2):
     resto = máx(0, round(parte − lo pagado este mes sin «extra»)); D' = D − Σ resto; con deudas con saldo, 6t.1 y lo que te queda usan D'.
     El caso escribe cada parte a mano (de la regla de bola de nieve, con deudas al 0 %); sin la parte de una deuda marcada, el modelo se niega.
-    Sin partes tampoco modela un pago de más (6ak.1): si lo pagado este mes a las deudas vivas pasa del pago al mes, se niega (ValueError)."""
+    Sin partes tampoco modela un pago de más (6ak.1): si lo pagado este mes a las deudas vivas pasa del pago al mes, se niega (ValueError).
+    cobros: {id de deuda: (su parte del plan del mes, c)} para las deudas vivas con pagos de este mes sin la marca (v7.109 · spec 6bh.3, K064, «Pago a
+    medias», texto final): «Faltan = máx(0, parte − lo pagado al colón (la regla de siempre), c − lo pagado hacia arriba, …)» y «Si con la regla de
+    siempre da menos, la fila pide lo que falta hacia arriba, y esa fila cuenta así en T». c = lo que cobra el banco este mes (la póliza y el mínimo,
+    sin pasar de lo que se debe). D sube en lo que esa fila pide de más. El caso escribe parte y c a mano. Solo puede cambiar algo si lo pagado a la
+    deuda tiene céntimos que se redondean hacia arriba (≥ 0.50) o su mínimo tiene céntimos: ahí, sin cobros, el modelo se niega (ValueError)."""
     corte = iso(ultimo_dia_pago(hoy, est['payday']))
     hoy_s = iso(hoy)
     inc, ess = jsround(est['salary']), jsround(est['essentials'])
@@ -208,8 +213,22 @@ def modelo_mes(est, hoy, todas_pagadas=None, partes=None):
         if partes and d['id'] in partes:   # también la que terminó este mes (saldo en ₡0): sin marca pesa máx(parte, pagado)
             pagado = jsround(sum(p['total'] for p in est['payments'] if p['debt'] == d['id'] and not p.get('extra') and mes1 <= p['date'] <= hoy_s))
             de_mas += max(0, pagado - partes[d['id']])
+    # v7.109 · spec 6bh.3 (K064), pago a medias: la fila pendiente pide máx(parte − pagado al colón, c − pagado hacia arriba); T sube en la diferencia
+    sube = 0
+    for d in est['debts']:
+        if d['balance'] <= .005 or d['id'] in restos:
+            continue
+        T = sum(p['total'] for p in est['payments'] if p['debt'] == d['id'] and not p.get('extra') and mes1 <= p['date'] <= hoy_s)
+        if T <= 0:
+            continue
+        if cobros and d['id'] in cobros:
+            parte, c = cobros[d['id']]
+            antes = max(0, parte - jsround(T))
+            sube += max(antes, math.ceil(c - T - 1e-9)) - antes
+        elif (T - math.floor(T) >= .5 - 1e-9) or abs(d['min'] - round(d['min'])) > .001:
+            raise ValueError('falta cobros de ' + d['id'] + ': lo pagado (' + str(T) + ') o el mínimo tienen céntimos y 6bh.3 (K064) puede pedir ₡1 más')
     if live:
-        D = D0 - sum(restos.values()) + de_mas
+        D = D0 - sum(restos.values()) + de_mas + sube
     deuda_parte = D if live else P_ciclo
     F = [('brk_income', None, inc, False), ('mn_o_ess', None, -ess, False)]
     # Tus deudas
