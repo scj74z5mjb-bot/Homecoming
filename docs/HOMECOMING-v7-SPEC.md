@@ -1837,6 +1837,7 @@ Ya existen y se reusan: `name_later` («Ahora no» / «Not now») en las tarjeta
 - **E3:** se quita el PRO a US$2.99.
 - **E9:** se quita la nota «un solo lugar»; «la más cara» sale en unas 24 claves.
 - **E7:** cada pregunta nueva entra también a `LABELS`.
+- **E4 (aplicada en la v7.112):** la pregunta `pago` dice «¿Cada cuánto te pagan?», con las 6 opciones de la pregunta 1 de la sección 12 del plan, como pide E4.
 - **Recorte (5 minutos):** sin E16 ni la pregunta de facturas. La pregunta `pago` («Cómo me pagan») se queda (U5, «Corrige 6e9 B»). El largo final se mide: una persona que no la escribió la contesta con cronómetro y tarda 5 minutos o menos.
 - **E18:** solo en español.
 
@@ -5539,6 +5540,9 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 4. Si el PRO llega prendido a un teléfono donde estaba apagado, su recorrido queda pendiente (`S.proTour=1`) y sale en Tu plata, igual que con un archivo (6be.4).
 5. Sin texto nuevo. Sin cambio en ninguna cuenta.
 
+- **Limitación conocida (Fable, revisión de entrega de la v7.112, 9 nov):** mientras un teléfono siga en la v7.111 o antes, puede perderse un gasto del PRO con tres teléfonos. El teléfono viejo sube el paquete sin `pro`. Otro teléfono nuevo, que todavía no vio el gasto, vuelve a subir su propio PRO, y «lo borrado gana» quita el gasto en todos. Pasaría igual con cualquier regla mientras conviva una versión que no conoce `pro`. Hoy no toca a nadie, porque el respaldo está apagado en la beta (`HC_RESPALDO`). Antes de prenderlo, todos los teléfonos tienen que estar en la v7.112 o después, o hay que pedir esa versión para conectar.
+- **«Conectar otro teléfono»:** el teléfono que se conecta guarda como base el paquete con su PRO adentro, pero ese PRO no sube hasta que llegue algo nuevo del otro teléfono. No se pierde nada; solo tarda. Se anota para cuando se prenda el respaldo.
+
 ### 6bk.2 · Cómo se prueba (otro agente, desde este texto; con `servidor/local.mjs` y `window.HC_RESPALDO=true`)
 - A con el PRO prendido, grupos y 2 gastos activa el respaldo; B (PRO apagado) conecta con el código: en B el PRO queda prendido, con los mismos grupos y gastos, y el recorrido del PRO sale en Tu plata.
 - Un gasto nuevo en A llega a B; dos gastos anotados a la vez en A y en B quedan los dos en los dos teléfonos; apagar el PRO en A lo apaga en B.
@@ -5547,7 +5551,7 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 - `pro` roto o con `__proto__` en lo que llega se limpia o no se aplica (como `seguridadtest`).
 - Falla con la v7.111.
 
-### 6bk.3 · Hoja de ahorro: sin sugerencia, dice por qué (Wilmer eligió T, 7 nov 08:59:28Z; textos esperan su sí)
+### 6bk.3 · Hoja de ahorro: sin sugerencia, dice por qué (Wilmer eligió T, 7 nov 08:59:28Z; textos aprobados por Wilmer, 7 nov 16:13:03Z: «Sip esos»)
 Wilmer (08:38Z): «por que no hay monto para poder ahorrar?… se volvió una tarjeta sin acción». La regla de 6bz.7 no cambia (ninguna cifra nueva). Cuando `savSug()` no da monto, en el lugar de la sugerencia (debajo de la fila 1) sale una línea que dice por qué:
 1. **Ya apartás lo sugerido o más** (`m ≥ S`, con `S ≥ U`): «Vas bien: ya apartás {amt} al mes» (`cah_ok`), con `{amt}` = `m`, el mismo número de la fila 1. Línea sin botón; lo que se hace es «Agregué», abajo.
 2. **No alcanza** (`S < U`: la mitad de lo que te queda, más lo que ya apartás, no llega a ₡1,000): un botón suave de borde a borde, igual al de la sugerencia (6bj.4), con «Este mes no alcanza para apartar» (`cah_no`) y abajo, chico, «Mirá Tu plata» (`cah_no_go`), con «›». Lleva a Tu plata, a «Lo que te queda».
