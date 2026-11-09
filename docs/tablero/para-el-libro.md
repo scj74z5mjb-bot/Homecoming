@@ -660,3 +660,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 
 ## 9 nov
 - 07:09:18Z (cmsg_0133ZathTTJuAGqCPyYETvPGV5m55vmkfjbUNaBfUnoELw): «Retomemos todo… tener lista la aplicación de beta esta semana… no hay vuelta atrás». Revisión final con su otro LLM: antes de arreglar, decirle qué sí y qué no (P124). «quiero entregar un producto bastante pulido». 07:09:39Z: «Lunes 7 am, no pm».
+- 19:22:49Z (cmsg_0133ZathTTJuAGqCPyYETvPG6Rku9WongbSKPCwoQ8VEeX): «por dios, no estas leyendo ya eso estaba corregido!!!». K068 (setiembre) ya estaba decidido en 6r.6 el 26 oct. Lección: antes de abrir una fila que pide decisión de Wil, buscar en el spec si ya la tomó.
