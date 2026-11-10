@@ -375,10 +375,12 @@ def comparar87(dif, m, Q, rd, r2, hoy_rd, D, lang, e=''):
             ah = q.get('ahora') or {}
             # v7.95 · spec 6an.4.1 (Wilmer, 3 nov 14:29:15Z, «A · Arrastra lo que faltó»): del 16 en adelante la cajita es la caja de la segunda más mín(0, la de la primera)
             # v7.97 · spec 6an.5: del 1 al 15 también arrastra lo que falta de la segunda: la caja de la primera más mín(0, la de la segunda)
-            vh = (None if v1 is None or v2 is None else v1 + min(0, v2)) if Q['h'] == 1 else (None if v1 is None or v2 is None else v2 + min(0, v1))
+            # v7.113 · spec 6bl.1 (Wilmer eligió «L», 10 nov 02:20:17Z): del 16 al fin de mes la cajita es «Lo que te queda» (Q['queda'], el modelo, no las cajas de la hoja);
+            # el 6an.4 de arriba ya no vale del 16 en adelante. Del 1 al 15 sigue lo de 6an.5.
+            vh = (None if v1 is None or v2 is None else v1 + min(0, v2)) if Q['h'] == 1 else Q['queda']
             dif.verifica('quincena', ah.get('eb') == T('pf_qn1' if Q['h'] == 1 else 'pf_qn2'), lambda: f"{e}la cajita de hoy dice {ah.get('eb')!r} (h {Q['h']})")
             dif.verifica('quincena', a_num(ah.get('num')) == vh and ah.get('sub') == T('pf_q_falta' if (vh is not None and vh < 0) else 'pf_q_queda'),
-                         lambda: f"{e}la cajita de hoy dice {ah.get('num')} / {ah.get('sub')!r} y la regla de 6an.4 con las cajas de la hoja {vh}")
+                         lambda: f"{e}la cajita de hoy dice {ah.get('num')} / {ah.get('sub')!r} y la regla esperada (6an.5 del 1 al 15; 6bl.1 «Lo que te queda» del 16 en adelante) {vh}")
             dif.verifica('quincena', not frases_en(r2.get('fuera') or '', D, lang), lambda: f"{e}hay una frase de la quincena fuera de la hoja: {r2.get('fuera')!r}")
             if Q['exacta']:
                 fr = frases_en(r2['frase'], D, lang)
