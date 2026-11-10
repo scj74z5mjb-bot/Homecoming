@@ -62,7 +62,9 @@ def cmp_quin(dif, est, hoy, mp, m, rd, D, lang, e):
     dif.verifica('cajitas', ah.get('eb') == tx(D, lang, 'pf_qn1' if Q['h'] == 1 else 'pf_qn2'), lambda: f"{e}la cajita de hoy dice {ah.get('eb')!r} (h={Q['h']})")
     # v7.95 · spec 6an.4.1 (Wilmer, 3 nov 14:29:15Z, «A · Arrastra lo que faltó»): del 16 en adelante la cajita es q2' + mín(0, q1'); la caja de hoy de la hoja sigue en q2'
     # v7.97 · spec 6an.5: del 1 al 15 también es q1' + mín(0, q2') (antes q1'); la caja de hoy de la hoja sigue en q1'
-    caj = Q['q1p'] + min(0, Q['q2p']) if Q['h'] == 1 else Q['q2p'] + min(0, Q['q1p'])
+    # v7.113 · spec 6bl.1 (Wilmer eligió «L», 10 nov 02:20:17Z): del 16 al fin de mes la cajita es «Lo que te queda» de Tu plata (= q1' + q2'; la caja de hoy de la hoja no cambia);
+    # del 1 al 15 sigue q1' + mín(0, q2') (6an.5)
+    caj = Q['q1p'] + min(0, Q['q2p']) if Q['h'] == 1 else m['queda']
     dif.verifica('cajitas', a_num(ah.get('num')) == caj and hoy_n == (Q['q1p'] if Q['h'] == 1 else Q['q2p']), lambda: f"{e}la cajita de hoy dice {ah.get('num')} y el modelo {sg(caj, cur)} (caja de hoy de la hoja {hoy_n}, modelo {sg(Q['qhp'], cur)})")
     dif.verifica('cajitas', ah.get('sub') == tx(D, lang, 'pf_q_falta' if caj < 0 else 'pf_q_queda'), lambda: f"{e}la cajita de hoy dice {ah.get('sub')!r} con {caj}")
     dif.verifica('frase', q.get('fraseFuera') is False, f'{e}sigue la frase debajo de la cajita (#pfQPh)')
