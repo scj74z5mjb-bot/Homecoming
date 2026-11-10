@@ -41,6 +41,12 @@ PANTALLA = {'es': {'aval': 'Cobra más intereses (40% al año). Ahorrás ₡', '
 VIEJO = {'es': {'aval': 'Es la que cobra más intereses', 'tiny': 'Es la que cobra más intereses'}, 'en': {'aval': 'It saves you', 'tiny': None}}   # en inglés «tiny» ya era igual
 
 
+def m6bl3(texto):
+    """v7.113 · spec 6bl.3 (Wilmer, 10 nov 02:20:32Z): «el “en” pasa de la frase al número»: {m} ahora es «en 21 meses», «en 1 mes» o «este mes», así que la
+    frase dice «la ves en cero {m}» («you see it at zero {m}»). Es el único cambio de texto de 6bl.3 en el paso 4; el resto de la frase no cambia."""
+    return texto.replace('la ves en cero en {m}', 'la ves en cero {m}').replace('you see it at zero in {m}', 'you see it at zero {m}')
+
+
 async def caso(nueva):
     R = {}
     base = json.load(open(os.path.join(AQUI, 'paso4_40_v764.json'), encoding='utf-8'))
@@ -49,10 +55,11 @@ async def caso(nueva):
     R['ok_control_diccionario'] = bool(d)
     if d:
         for lang, A in (('es', PASO4_ES), ('en', PASO4_EN)):
+            A = {k: m6bl3(v) for k, v in A.items()}
             dist = {k: [v, d[lang].get(k)] for k, v in A.items() if d[lang].get(k) != v}
             R[f'info_{lang}_siete_distintas'] = dist
             R[f'ok_{lang}_siete_como_T1b'] = not dist
-            otras = {k: [v, d[lang].get(k)] for k, v in base[lang].items() if d[lang].get(k) != v}
+            otras = {k: [m6bl3(v), d[lang].get(k)] for k, v in base[lang].items() if d[lang].get(k) != m6bl3(v)}
             R[f'info_{lang}_40_cambiadas'] = otras
             R[f'ok_{lang}_las_otras_40_iguales'] = not otras and len(base[lang]) == 40
     R['errores_dic'] = errs; await ctx.close()
