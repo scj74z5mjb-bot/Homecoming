@@ -12,6 +12,8 @@ Casos (SOLO=hoy,fuera,sin,medidas elige):
   hoy      6an.1 y 6an.3: el 10 y el 20 (más 1, 15, 16 y 31) hay UNA sola cajita con el rótulo de 6an.2 que toca; su número es el «Queda» de la caja de la hoja
            de la quincena de hoy («Del 1 al 15» o «Del 16 al fin de mes»), con signo (−₡100,000), salvo del 16 en adelante con la primera en negativo, donde es
            el «Queda» de la segunda más el de la primera (6an.4.1, «Arrastra lo que faltó»); «te falta» si es menor que 0, «te queda» con 0 o más;
+           spec 6bl.1, v7.113: del 16 en adelante el número es «Lo que te queda» del mes, del modelo de esta prueba (salario − lo básico − ahorro −
+           lo gastado desde el día de pago; = la suma de los dos «Queda» de la hoja), en ES y EN, y «te falta»/«te queda» siguen su signo;
            en ES y EN. Escenarios con la quincena de hoy en positivo, justo en 0, en negativo con «Pasá», en negativo con «no alcanza», en negativo sin
            frase, y positiva con la otra negativa.
   fuera    6an.1 y 6an.3: tocarla abre la hoja (#sheet.open) con las dos cajas (#pfQB1, #pfQB2) con Entra, Sale y Queda, y con la frase si la hay (la tabla de
@@ -64,6 +66,21 @@ ESC = [
 ]
 # bordes del reloj: el rótulo cambia entre el 15 y el 16 (Costa Rica), y el 1 y el 31 son los extremos
 BORDES = [('d01', '2026-10-01', 1), ('d15', '2026-10-15', 1), ('d16', '2026-10-16', 2), ('d31', '2026-10-31', 2)]
+# Spec 6bl.1, v7.113: del 16 en adelante la cajita es «Lo que te queda» del mes. En la tabla de arriba, las columnas «signo» y «número» de las filas
+# del 20 son las de la caja de la segunda quincena de la hoja (con la regla vieja, 6an.4); la cajita del 16 en adelante se espera con este modelo:
+# lo que entra (₡1,150,000) − lo básico (₡800,000) − el ahorro (₡100,000) − lo de «Otros» desde el día de pago (30 del mes anterior) hasta hoy.
+# d20_pos ₡250,000; d20_cero ₡100,000; d20_neg_pasa ₡50,000; d20_neg_nada −₡150,000; d20_pos_otra_neg ₡250,000; d16 y d31 ₡250,000.
+INC, BASICO, AHORRO = 1150000, 800000, 100000
+
+
+def queda_modelo(hoy, gasto_=None):
+    """«Lo que te queda» del mes (spec 6bl.1), sin pasar por la app ni por las quincenas."""
+    g = gasto_[0] if gasto_ and gasto_[1] <= hoy else 0
+    return INC - BASICO - AHORRO - g
+
+
+def plata(n):
+    return ('−' if n < 0 else '') + '₡' + f'{abs(n):,}'
 
 
 def estado(lang, q_a=500000, gasto_=None, q_on=True, **k):
@@ -141,8 +158,7 @@ def esperado_cajita(h, c1, c2):
         return ('−' if v < 0 else '') + '₡' + f'{abs(v):,}'
     if n1 is None or n2 is None:
         return None
-    if n1 >= 0:
-        return q2
+    # spec 6bl.1, v7.113: del 16 en adelante, «Lo que te queda» = la suma de los dos «Queda» (antes, 6an.4: q2 si la primera no faltó; si faltó, q2 + q1)
     v = n2 + n1
     return ('−' if v < 0 else '') + '₡' + f'{abs(v):,}'
 
@@ -183,7 +199,7 @@ async def revisar_hoy(R, pre, pg, lang, h_esperada, signo, num_es=None):
     else:
         ok(R, f'{pre}_te_queda', d['sub'] == QUEDA[lang], d['sub'])
         ok(R, f'{pre}_numero_no_negativo', not (d['num'] or '').startswith(('−', '-')), d['num'])
-    if num_es and lang == 'es':
+    if num_es and (lang == 'es' or h_esperada == 2):   # del 16 en adelante, el del modelo (spec 6bl.1), en ES y EN
         ok(R, f'{pre}_numero_esperado', d['num'] == num_es, [d['num'], num_es])
     # la hoja de la quincena: se abre por el motor de antes para tener la caja de hoy (control), y después, tocando la cajita
     await pg.evaluate("()=>shQuin()"); await esperar(pg, 700)
@@ -192,7 +208,8 @@ async def revisar_hoy(R, pre, pg, lang, h_esperada, signo, num_es=None):
     caja = hj['c1'] if h_esperada == 1 else hj['c2']
     q = caja['queda']['b'] if caja and caja['queda'] else None
     ok(R, f'control_{pre}_caja_de_hoy_dice_Queda', bool(caja and caja['queda'] and caja['queda']['a'] == d['dic']['rest']), caja and caja['queda'])
-    # 6an.4.1: del 16 en adelante con la primera en negativo, la cajita no es el «Queda» de la caja de hoy sino ese más el de la primera
+    # 6an.4.1: del 16 en adelante con la primera en negativo, la cajita no es el «Queda» de la caja de hoy sino ese más el de la primera.
+    # Spec 6bl.1, v7.113: del 16 en adelante, la suma de los dos «Queda», también con la primera en positivo
     qe = esperado_cajita(h_esperada, hj['c1'], hj['c2'])
     ok(R, f'{pre}_numero_igual_al_Queda_de_la_caja_de_hoy', d['num'] is not None and d['num'] == qe, [d['num'], qe, q])
     otra = hj['c2'] if h_esperada == 1 else hj['c1']
@@ -207,6 +224,10 @@ async def c_hoy(b):
     nueva = hacer_nueva(b)
     for lang in LANGS:
         for nombre, hoy, qa, g, h, signo, frase, num_es in ESC:
+            if h == 2:
+                # spec 6bl.1, v7.113: del 16 en adelante, «Lo que te queda» del modelo; el signo de «te falta»/«te queda» sale de ese número
+                q = queda_modelo(hoy, g)
+                signo, num_es = ('-' if q < 0 else '+'), plata(q)
             e = estado(lang, qa, g)
             ctx, pg, errs = await abrir(nueva, e, hoy, 440, 956, 'light', lang)
             await revisar_hoy(R, f'hoy_{lang}_{nombre}', pg, lang, h, signo, num_es)
@@ -215,7 +236,8 @@ async def c_hoy(b):
         for nombre, hoy, h in BORDES:
             e = estado(lang, 500000)
             ctx, pg, errs = await abrir(nueva, e, hoy, 440, 956, 'light', lang)
-            await revisar_hoy(R, f'hoy_{lang}_{nombre}', pg, lang, h, '+')
+            # spec 6bl.1, v7.113: el 16 y el 31, «Lo que te queda» del modelo (₡250,000; con la v7.112, ₡150,000)
+            await revisar_hoy(R, f'hoy_{lang}_{nombre}', pg, lang, h, '+', plata(queda_modelo(hoy)) if h == 2 else None)
             fin(R, errs, f'hoy_{lang}_{nombre}')
             await ctx.close()
     return R
@@ -260,6 +282,9 @@ async def c_fuera(b):
             caja = hj['c1'] if h == 1 else hj['c2']
             # 6an.4.1: del 16 en adelante con la primera en negativo, el «Queda» de la segunda más el de la primera
             ok(R, f'{pre}_numero_de_la_cajita_igual_al_Queda_de_la_hoja', bool(caja and caja['queda']) and d['num'] == esperado_cajita(h, hj['c1'], hj['c2']), [d['num'], caja and caja['queda'], esperado_cajita(h, hj['c1'], hj['c2'])])
+            if h == 2:
+                # spec 6bl.1, v7.113: del 16 en adelante, «Lo que te queda» del modelo de esta prueba
+                ok(R, f'{pre}_numero_de_la_cajita_es_lo_que_te_queda', d['num'] == plata(queda_modelo(hoy, g)), [d['num'], plata(queda_modelo(hoy, g))])
             # la frase de la hoja abierta tocando la cajita: la que corresponde a este escenario, y solo esa
             hf = hay_frase(hj['texto'], d['dic'])
             ok(R, f'{pre}_tocarla_muestra_la_frase_{frase or "ninguna"}', hf['move'] == (frase == 'move') and hf['short'] == (frase == 'short'), [frase, hf, hj['texto'][-200:]])
