@@ -12,8 +12,9 @@ Las cuentas (en céntimos enteros; reloj fijo 28 oct 2026, 10:00 en Costa Rica):
   siguiente()  6n.5 a y e, 65-Q22, 6bz.7 (l. 5384 y 5395): el monto grande es el escalón hacia arriba; «Te faltan» = ⌈escalón − ahorro⌉;
                el mes = día 1 del mes de hoy + ⌈faltan ÷ ahorro al mes⌉ meses (600 meses = 50 años); sin ahorro al mes o más lejos, sin mes (6n.5 d, l. 2498; nota v7.50, l. 4580: «con menos de ₡1 al mes o más de 50 años»). Con los tres meses, «Tenés hoy» con «{n} de lo básico» y «Siguiente meta · 6 meses» (6r.4 a).
                «Llegás» va en corto y con mayúscula («Jun. 2027», 6r.4 a / 6p.7). La fila de Progreso: «Siguiente paso · faltan {amount}» (6cb.2).
-  camino()     capital pagado (total − intereses − póliza, spec 160 y 6bh.3 b) ÷ (eso + lo que se debe hoy). El % redondeado al entero: el
-               ejemplo del spec (l. 3259) dice «₡492,000 pagados de ₡16,712,000 · 3% pagado» (2.94 % → 3; hacia abajo daría 2).
+  camino()     capital pagado (total − intereses − póliza, spec 160 y 6bh.3 b) ÷ (eso + lo que se debe hoy). Desde la v7.113 (spec 6bl.2): el %
+               va hacia abajo en céntimos enteros, nunca más de 99 si queda alguna deuda con saldo > ₡0.005 y 100 si no queda ninguna
+               (el ejemplo de l. 3259, «₡492,000 pagados de ₡16,712,000 · 3% pagado» con 2.94 %, es de antes de 6bl.2).
   semanas()    «Semanas con pagos»: cuántas semanas distintas tienen algún pago (l. 4640: «solo suma»). El spec no dice dónde empieza la
                semana: las fechas de aquí dan lo mismo con semanas que empiezan el lunes (ISO), el domingo o el 1 de enero (jueves a sábado
                de la misma semana, y una semana o más entre grupos). Ver «No comprobado».
@@ -81,11 +82,7 @@ index.html; «rojo» = la prueba falla con el mutante en esas claves, y con la a
   diferencia que anotar (el «100%» de abajo es lo que el modelo también da: es un supuesto por decidir, no una diferencia). La corrida de mutantes: scratchpad mut10.py (copia de index.html por mutante, K063_HTML, SOLO=caso; 4 a la vez; 34 mutantes en 108 s).
 
 Supuestos sin decidir (revisión del 7 nov, /mnt/project-files/revision/k063-hueco10-revisor-2026-11-07.md):
-  - el % del camino se redondea al entero (del ejemplo de l. 3259) y no tiene tope: con deuda pendiente puede decir «100%», mientras el
-    carrusel de la misma deuda tiene tope de 99 % (spec 2390; y spec 160: «nunca se muestra un logro antes de ganarlo»). Queda para Wil.
-    La prueba no lo esconde: k10-camino anota en info_camino_100_con_deuda lo que muestra la app (Progreso, la hoja y el carrusel) con
-    ₡300,000 pagados y ₡1,000 por pagar. Medido el 7 nov con la v7.111: Progreso «100%», la hoja «₡300,000 pagados de ₡301,000 · 100%
-    pagado» y el carrusel «99% pagado»;
+  - (resuelto en la v7.113, spec 6bl.2: el % del camino va hacia abajo y con tope de 99 si queda saldo; k10-camino lo exige con ₡300,000 pagados y ₡1,000 por pagar);
   - «Semanas con pagos»: la app cuenta semanas desde el 1 de enero de cada año (en 2026, de jueves a miércoles); el spec no define la semana;
   - el modelo ignora el redondeo `red` de la última cuota (6bh.3 b), las deudas que terminan este mes y los pagos con `all:1` («Sí, era
     todo»): los datos no los traen.
@@ -151,7 +148,14 @@ def camino(debts, pagos):
     pag = sum(capital(p) for p in pagos)
     sal = sum(K.c(d['balance']) for d in debts)
     tot = pag + sal
-    pct = (pag * 200 + tot) // (2 * tot) if tot else 0   # round(pag/tot × 100)
+    # v7.113 · spec 6bl.2 (K063, Wilmer eligió «Hacia abajo, como cada deuda», 10 nov 02:20:20Z): un solo número para Hoy, Progreso y la hoja:
+    # sin deuda de partida 0; con alguna deuda con saldo de más de ₡0.005 el % exacto hacia abajo (céntimos enteros) y nunca más de 99; sin ninguna, 100
+    if not tot:
+        pct = 0
+    elif any(K.c(d['balance']) >= 1 for d in debts):
+        pct = min(99, pag * 100 // tot)
+    else:
+        pct = 100
     return pag / 100, tot / 100, pct
 
 
@@ -260,7 +264,7 @@ async def c_camino(N, R):
     _datos()
     pag, tot, pct = camino(DEUDAS_W, PAGOS_W)
     nsem = semanas(PAGOS_W)
-    ok(R, 'modelo_camino', (K.money(pag), K.money(tot), pct, nsem) == ('₡219,502', '₡1,613,985', 14, 4), [K.money(pag), K.money(tot), pct, nsem])
+    ok(R, 'modelo_camino', (K.money(pag), K.money(tot), pct, nsem) == ('₡219,502', '₡1,613,985', 13, 4), [K.money(pag), K.money(tot), pct, nsem])
     # con ₡1,000 al mes (no alcanza los mínimos: el plan no termina) Hoy no tiene «Se va primero» y su cajita es la del % (spec l. 3940)
     for lang, tema, W, pago_mes in (('es', 'light', 390, 70000), ('en', 'dark', 320, 70000), ('es', 'dark', 440, 1000), ('en', 'light', 390, 1000)):
         pg = await N.abrir(K.estado(lang, tema, DEUDAS_W, pago_mes, PAGOS_W), W, caso='k10-camino'); tg = f'{W}_{lang}_{tema}_{pago_mes}'
@@ -282,20 +286,23 @@ async def c_camino(N, R):
         fv = [[K.norm(a), K.norm(b)] for a, b in (h['filas'] if h else [])]
         ok(R, f'hoja_semanas_y_pagos_{tg}', fv == fe, {'visto': fv, 'esperado': fe})
         await K.texto_limpio(pg, R, 'hoja_camino')
-    # SIN DECIDIR (para Wilmer; revisión del 7 nov, hallazgo 1): una deuda de ₡1,000 con ₡300,000 de capital pagado (99.67 %). El camino se
-    # redondea (l. 3259) y daría «100%» con deuda pendiente; el carrusel de la misma deuda tiene tope de 99 (spec 2390). No es ok_: solo se
-    # anota lo que muestra la app, para que se vea.
+    # v7.113 · spec 6bl.2 caso 1 (decidido por Wilmer, 10 nov 02:20:20Z; antes «SIN DECIDIR»): una deuda de ₡301,000 con ₡300,000 de capital pagado (queda ₡1,000):
+    # 99 % en Progreso, en la hoja y en Deudas (antes la fila y la hoja decían 100 % y el carrusel 99 %). Los números salen del modelo hacia abajo, no de la app.
     du = [K.deuda('u', 'Tienda', 1000, 1000, 15)]; pu = [K.pago('u1', 'u', '2026-10-05', 300000)]
     _, _, pct_u = camino(du, pu)
+    ok(R, 'modelo_camino_99_con_saldo', pct_u == 99 and K.pct(300000, 1000) == 99, [pct_u, K.pct(300000, 1000)])
     pg = await N.abrir(K.estado('es', 'light', du, 1000, pu), 390, caso='k10-camino')
+    I = await K.I18N(pg, 'es')
     await K.tab(pg, 'progress')
     fila_u = await pg.evaluate("()=>{const b=document.querySelector('#jarHero [data-action=way] .val');return b&&b.innerText}")
     await pg.click('#jarHero [data-action=way]'); await pg.wait_for_timeout(500)
     hoja_u = await pg.evaluate("()=>{const b=document.querySelector('#sheet p.body');return b&&b.innerText}")
     await K.tab(pg, 'debts')
     car_u = await pg.evaluate("()=>{const c=document.querySelector('.dcar-card[data-id=u] .dcar-pct');return c&&c.innerText}")
-    R['info_camino_100_con_deuda'] = {'app_progreso': fila_u, 'app_hoja': hoja_u, 'app_carrusel': car_u,
-                                      'modelo_camino_redondeado': pct_u, 'modelo_carrusel_tope_99': K.pct(300000, 1000)}
+    lin_u = K.sin_tags(I['prog_paid'].replace('{paid}', K.money(300000)).replace('{total}', K.money(301000)).replace('{pct}', '99'))
+    ok(R, 'camino_99_progreso', fila_u is not None and K.norm(fila_u) == I['way_pct'].replace('{pct}', '99'), fila_u)
+    ok(R, 'camino_99_hoja', hoja_u is not None and K.norm(hoja_u) == lin_u, {'visto': hoja_u, 'esperado': lin_u})
+    ok(R, 'camino_99_deudas', car_u is not None and '99' in car_u and '100' not in car_u, car_u)
 
 
 async def c_porpagar(N, R):
