@@ -5532,7 +5532,7 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 ## 6bl, v7.113 (10 nov) · Cierre de la beta: la cajita de la quincena, el porcentaje del camino, los meses que faltan, «Súper» sin cajita y el sitio
 
-De dónde sale: el plan de cierre de Fable (`/mnt/project-files/fable-cierre/decisiones.md`, sexta versión, y `HANDOFF-APP.md`). Wilmer contestó cuatro tarjetas el 10 nov 02:20Z (lunes 9, 8:20 p. m. en Costa Rica) y el 10 nov 02:28:02Z dijo que sí a sacar la función del respaldo del sitio y a «Súper» sin cajita en esta versión («si metelo con opus… solo quiero terminar»).
+De dónde sale: el plan de cierre de Fable (`/mnt/project-files/fable-cierre/decisiones.md`, sexta versión, y `HANDOFF-APP.md`). Wilmer contestó cuatro tarjetas el 10 nov 02:20Z (lunes 9, 8:20 p. m. en Costa Rica) y el 10 nov 02:28:02Z dijo que sí a sacar la función del respaldo del sitio y a «Súper» sin cajita en esta versión («si metelo con […]… solo quiero terminar»).
 
 Lo que toca una cifra (6bl.1, 6bl.2 y 6bl.3) lleva la garantía: una referencia escrita por otro modelo desde este texto, una prueba que falla con la v7.112 y Revisión (xhigh) después de construir.
 
