@@ -314,7 +314,9 @@ def rx_cero(lang, nombre, n):
 
 def rx_termina(lang, n):
     """«Terminás {mes de año} en {n} meses» / «You finish {Month year} in {n} months» (las dos cajitas de arriba del paso 5, v7.60.2): cuándo termina el plan. Con una sola deuda es también cuándo termina esa."""
-    return rf'Terminás {re.escape(fecha_corta(lang, n))} en {n} meses?' if lang == 'es' else rf'You finish {re.escape(fecha_corta(lang, n))} in {n} months?'
+    # 6bl.3 (v7.113): el «en N meses» cuenta meses de calendario hasta la fecha mostrada (N = n − 1, con n = el mes del plan que la fecha dice); la fecha no cambia
+    c = n - 1
+    return rf'Terminás {re.escape(fecha_corta(lang, n))} en {c} meses?' if lang == 'es' else rf'You finish {re.escape(fecha_corta(lang, n))} in {c} months?'
 
 
 async def sin_frases_de_primero(o, P, et, lang, texto, nombre):
