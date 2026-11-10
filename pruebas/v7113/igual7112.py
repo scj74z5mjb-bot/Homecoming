@@ -16,9 +16,9 @@ distinto, y cada cosa se comprueba exacta:
     fecha, justo después del título y en ese orden, cero cajitas; con eso quitado de cada lado, el texto de la hoja es el mismo letra por letra.
   · 6bl.3 (meses de calendario, con la opción A del último mes; sube solo con el sí de Wilmer): la referencia lleva la regla del spec escrita
     aquí: N = m - 1 + sh en Deudas («Terminás todo en unos N meses», con «este mes» y «1 mes» para 0 y 1), el paso 2 de Armá tu plan
-    (wz_in y el «en» pasado de wz2_zero y wz2_ends al número), el paso 4 (N = mes en que queda en cero - 1; «en 21 meses» / «en 1 mes» /
+    (wz_in y el «en» pasado de wz2_zero y wz2_ends al número), el paso 4 (N = el mes en que queda en cero en la misma cuenta que el paso 5 - 1: planEndQ desde la base del mes y, en el camino viejo, el plan desde los saldos de hoy + 1 si su pago ya está; «en 21 meses» / «en 1 mes» /
     «este mes» con tl_in, wi_months, tl_m1 y tl_now), el paso 5 (con 0 y 1, tlIn: «este mes», «en 1 mes») y «Tus intereses» (mA = m - 1 + sh,
-    mB = el más largo - 1, int_same con mA > 0). El diccionario cambia exactamente: 4 claves nuevas por idioma (plan_end_now, plan_end_one,
+    mB = el más largo de solo el mínimo - 1 y, en el camino viejo, +1 por cada deuda con su pago de este mes ya anotado; int_same con mA > 0). El diccionario cambia exactamente: 4 claves nuevas por idioma (plan_end_now, plan_end_one,
     wz_in_now, wz_in_one) con el texto del spec y wz2_zero, wz2_ends, wz_in y las wz4_why_* con «cero {m}» / «zero {m}»; nada más. Los
     pasos 2, 4 y 5 de Armá tu plan se leen aquí (a 0, 30000 y 600000 de lo de más, los dos caminos). IGUAL7112_MESES=1 (que antes no permitía
     nada) ya no hace falta: la permisión está siempre; el interruptor se deja y no cambia nada.
@@ -86,15 +86,20 @@ M1_SPEC = ("{const Qe=planEndQ(S.debts,S.budget,S.method,P,monthPayments()),ne=Q
            "parts.push(t(ne===0?'plan_end_now':ne===1?'plan_end_one':'plan_end_about',{n:ne}));}")
 M2_VIEJO = "return t('wz_in',{n:m,date:t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()})});}"
 M2_SPEC = ("const n=Math.max(0,m-1+sh) /* el spec no dice nada de m=0 (sin nada que pagar: la fecha cae antes de este mes); un N negativo no se lee, se toma 0 */;return t(n===0?'wz_in_now':n===1?'wz_in_one':'wz_in',{n,date:t('date_my',{month:monthName(d.getMonth()),year:d.getFullYear()})});}"
-           "function igMes(p){if(!(p>0))return t('tl_in',{time:t('wi_months',{n:'?'})});const n=p-1;"
+           "function igMes(pick,me,R){const W=wizAll(),mp=R.ok?wizMP(W,wiz.budget,pick):null,e=planEndQ(W,wiz.budget,pick,R,mp,{to:wizTo()}),"
+           "p=e.q?e.R.payoff[me.id]:R.payoff[me.id];if(!(p>0))return t('tl_in',{time:t('wi_months',{n:'?'})});"
+           "const n=p-1+(e.q?0:(monthDone(me,mp)?1:0));"
            "return n===0?t('tl_now'):n===1?t('tl_in',{time:t('tl_m1',{n:1})}):t('tl_in',{time:t('wi_months',{n})});}"
            "function igFin(n){return n<=1?tlIn(Math.max(0,n)):t('wz5_k_end_in',{n});} /* igual7112: 6bl.3 desde el spec */")
 M3_VIEJO = "m=t('wi_months',{n:R.payoff[me.id]||'?'}),K=k=>"
-M3_SPEC = "m=igMes(R.payoff[me.id]),K=k=>"
+M3_SPEC = "m=igMes(pick,me,R),K=k=>"
 M4_VIEJO = "${t('wz5_k_end_in',{n:e5.m})}"
 M4_SPEC = "${igFin(e5.m-1+(e5.sh||0))}"
 M5_VIEJO = "mA:Q.m,mB:M,"
-M5_SPEC = "mA:Math.max(0,Q.m-1+(Q.sh||0)),mB:Math.max(0,M-1),"
+M5_SPEC = "mA:Math.max(0,Q.m-1+(Q.sh||0)),mB:M,"
+M5B_VIEJO = "I=cents(I+r.interest);M=Math.max(M,r.months);});"
+# 6bl.3 punto 5: el más largo de los planes de solo el mínimo, menos 1; con la fecha por el camino viejo, cada deuda con su corrimiento (+1 si su pago de este mes ya está)
+M5B_SPEC = "I=cents(I+r.interest);M=Math.max(M,r.months-1+(Q.q?0:(monthDone(d,mp)?1:0)));});"
 M6_VIEJO = "V.save===0&&V.mA>1&&V.later"
 M6_SPEC = "V.save===0&&V.mA>0&&V.later"
 # el diccionario de 6bl.3 (textos del spec)
@@ -623,10 +628,10 @@ async def main():
     nuevo = open(HTML, 'rb').read()
     viejo_crudo = git('show', REF + ':app/index.html')
     vs = viejo_crudo.decode('utf-8')
-    for x in (P1_VIEJO, P2A_VIEJO, P2B_VIEJO, P2C_VIEJO, M1_VIEJO, M2_VIEJO, M3_VIEJO, M4_VIEJO, M5_VIEJO, M6_VIEJO) + tuple(a for a, _ in CAMBIA_EN_ES + CAMBIA_EN_EN):
+    for x in (P1_VIEJO, P2A_VIEJO, P2B_VIEJO, P2C_VIEJO, M1_VIEJO, M2_VIEJO, M3_VIEJO, M4_VIEJO, M5_VIEJO, M5B_VIEJO, M6_VIEJO) + tuple(a for a, _ in CAMBIA_EN_ES + CAMBIA_EN_EN):
         assert vs.count(x) == 1, 'la v7.112 no tiene esto como se esperaba (una sola vez): ' + x[:70]
     pv = vs.replace(P1_VIEJO, P1_SPEC).replace(P2A_VIEJO, P2A_SPEC).replace(P2B_VIEJO, P2B_SPEC).replace(P2C_VIEJO, P2C_SPEC)
-    pv = pv.replace(M1_VIEJO, M1_SPEC).replace(M2_VIEJO, M2_SPEC).replace(M3_VIEJO, M3_SPEC).replace(M4_VIEJO, M4_SPEC).replace(M5_VIEJO, M5_SPEC).replace(M6_VIEJO, M6_SPEC)
+    pv = pv.replace(M1_VIEJO, M1_SPEC).replace(M2_VIEJO, M2_SPEC).replace(M3_VIEJO, M3_SPEC).replace(M4_VIEJO, M4_SPEC).replace(M5_VIEJO, M5_SPEC).replace(M5B_VIEJO, M5B_SPEC).replace(M6_VIEJO, M6_SPEC)
     for a, b in CAMBIA_EN_ES + CAMBIA_EN_EN: pv = pv.replace(a, b)
     # las wz4_why_*: «cero en {m}» pasa a «cero {m}» (ES) y «zero in {m}» a «zero {m}» (EN)
     n4 = {'es': 0, 'en': 0}
