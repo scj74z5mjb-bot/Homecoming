@@ -9,7 +9,7 @@ from fractions import Fraction as F
 from playwright.sync_api import sync_playwright
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-PAGINA = 'file://' + os.path.abspath(os.path.join(AQUI, '..', 'app', 'presupuesto.html'))
+PAGINA = 'file://' + os.path.abspath(os.path.join(AQUI, '..', 'borradores', 'presupuesto.html'))
 _CR = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'
 CHROME = os.environ.get('CHROME') or (_CR if os.path.exists(_CR) else None)
 HOY = '2026-09-29T10:00:00-06:00'        # reloj fijo: los 6 meses van de octubre 2026 a marzo 2027
