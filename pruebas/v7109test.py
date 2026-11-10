@@ -869,10 +869,20 @@ async def un_estado(pg, pgb, P, B, st, ym0, k, rng, serie):
     return maxp
 
 
+CAMINO = re.compile(r'((?:Cuánto del camino llevás|How far you have come)\s*)(\d+)%')
+
+
+def camino_pct(s):
+    m = CAMINO.search(s or '')
+    return int(m.group(2)) if m else None
+
+
 def tapar(s, nums):
     for n in nums:
         s = s.replace(f'₡{n:,.0f}', '₡[x]')
-    return s
+    # v7.113 · spec 6bl.2: «Cuánto del camino llevás» se redondea hacia abajo (la v7.108 al más cercano): ese número se tapa aquí y
+    # se comprueba aparte (camino_pct: con la v7.113 es igual al de la base o uno menos; nunca más)
+    return CAMINO.sub(r'\1[%]', s)
 
 
 async def nq_fijo(pg, P, nom, st, dia, parcial=None):
@@ -1026,6 +1036,10 @@ async def fijos_correr(pg, pgb, P, R):
         for c in set(ca) | set(cb):
             if c in ('tumes_pagado', 'tumes_por_pagar'): continue
             if ca.get(c) != cb.get(c): otros.append(c)
+        # 6bl.2: hacia abajo del exacto, la base redondea al más cercano: igual o uno menos, y solo en Hoy
+        pa, pb = camino_pct(V['tabs'].get('today')), camino_pct(Vb['tabs'].get('today'))
+        f5['camino_pct'] = {'ahora': pa, 'base': pb}
+        if pa is None or pb is None or not (0 <= pb - pa <= 1): otros.append('camino_pct')
         f5['cambia_algo_mas'] = otros
         ok5 = ok5 and not otros
     R['p5_azar18'] = {'ok': ok5, **f5}

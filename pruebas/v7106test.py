@@ -309,7 +309,7 @@ def pagado(c):
     rec = sum(REF.to_c(p['interest']) for p in c['payments'] if str(p['date']).startswith(ym) and not p.get('extra'))
     k = REF.plan_vs_minimum(c['debts'], c['budget'], c['method'])
     A = REF.show(rec + k['plan']['intereses_c']); B = REF.show(rec + k['minimo']['intereses_c'])
-    return {'A': A, 'B': B, 'mA': 1 + k['plan']['meses'], 'mB': 1 + k['minimo']['meses'], 'despues': k['plan']['intereses_c'] > 0}
+    return {'A': A, 'B': B, 'mA': k['plan']['meses'], 'mB': k['minimo']['meses'], 'despues': k['plan']['intereses_c'] > 0}
 
 
 def azar_mes(n, seed=71062):
@@ -457,7 +457,7 @@ def esperado(c):
             e['sec'] = {'tipo': 'never', 'names': k['minimo']['no_termina']}
         else:
             e['sec'] = {'tipo': k['caso'], 'plan': k['plan']['intereses'], 'min': k['minimo']['intereses'], 'ahorro': k['ahorro'],
-                        'mA': k['plan']['meses'], 'mB': k['minimo']['meses'], 'frase': bool(k.get('frase_mismo'))}
+                        'mA': cal(k['plan']['meses']), 'mB': cal(k['minimo']['meses']), 'frase': bool(k.get('frase_mismo'))}
     return e
 
 
@@ -521,6 +521,12 @@ async def estado_app(pg):
 
 async def dic(pg, lang):
     return await pg.evaluate("(l)=>JSON.parse(JSON.stringify(I18N[l]))", lang)
+
+
+def cal(m):
+    """v7.113 · spec 6bl.3 (Wilmer, 10 nov 02:20:32Z): «terminás en …» cuenta meses de calendario = los meses del plan − 1 (este mes es 0). La referencia
+    (v7106intereses_ref.py) sigue contando los meses del plan; aquí se pasa a los de calendario antes de compararlo con lo que se ve."""
+    return max(0, m - 1)
 
 
 def tl_in(Dc, n):
@@ -746,7 +752,7 @@ def propiedades(vi, lang, Dc, c):
     if vi.get('n_deudas') is not None and mA != vi['n_deudas']:
         mal.append(('meses_no_son_los_de_deudas', mA, vi['n_deudas']))
     con_tasa = [d for d in c['debts'] if d['apr'] > 0 and d['type'] != 'cuotas']
-    if rm != rp or (mA is not None and mA <= 1) or not any(d['balance'] > .005 for d in con_tasa):
+    if rm != rp or (mA is not None and mA <= 0) or not any(d['balance'] > .005 for d in con_tasa):
         debe = False
     elif any(d['balance'] > c['budget'] for d in con_tasa):
         debe = True
@@ -784,9 +790,9 @@ async def c_referencia(S, R):
                 info['ref_base']['B'], info['ref_base']['mB'] = b_con_mes1(bc, MES1[mid])
                 k = copy.deepcopy(k); k['minimo']['intereses'], k['minimo']['meses'] = info['ref_base']['B'], info['ref_base']['mB']
             if exA:
-                ok(R, f'{mid}_A_al_colon_{lang}', rp == k['plan']['intereses'] and linea.get(sx(lang, 'int_plan')) == tl_in(Dc, k['plan']['meses']), info)
+                ok(R, f'{mid}_A_al_colon_{lang}', rp == k['plan']['intereses'] and linea.get(sx(lang, 'int_plan')) == tl_in(Dc, cal(k['plan']['meses'])), info)
             if exB:
-                ok(R, f'{mid}_B_al_colon_{lang}', rm == k['minimo']['intereses'] and linea.get(sx(lang, 'int_min')) == tl_in(Dc, k['minimo']['meses']), info)
+                ok(R, f'{mid}_B_al_colon_{lang}', rm == k['minimo']['intereses'] and linea.get(sx(lang, 'int_min')) == tl_in(Dc, cal(k['minimo']['meses'])), info)
             if mid in QUIETO:
                 ok(R, f'{mid}_ahorro_quieto_{lang}', sb and cifra(sb[0]['t']) == QUIETO[mid], info)
             # (devueltos a este bucle: desde 66af2682 corrían en el de VUELTA2 con el `mid` del último estado «mes»)

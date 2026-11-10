@@ -1,7 +1,7 @@
 import os as _os
 _RAIZ=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..','app'))
 APP=_os.environ.get('APP') or 'file://'+_os.path.join(_RAIZ,'index.html')
-PRES=_os.environ.get('PRES') or 'file://'+_os.path.join(_RAIZ,'presupuesto.html')
+PRES=_os.environ.get('PRES') or 'file://'+_os.path.join(_RAIZ,'..','borradores','presupuesto.html')
 CHROME=_os.environ.get('CHROME') or None
 # v7.51 · V750-3 · un invisible pegado junto a un monto (U+200E de WhatsApp, U+202A/202C de Android, U+200B, U+2066/2069, U+00AD)
 # ya no divide entre mil. Antes «₡950.000» + U+200E de salario daba ₡950, «a ₡5 la hora», y regalaba h40–h2076 para siempre.

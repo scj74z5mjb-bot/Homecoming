@@ -1,6 +1,6 @@
 import os as _os
 APP=_os.environ.get('APP') or 'file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..','app','index.html'))
-PRES=_os.environ.get('PRES') or 'file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..','app','presupuesto.html'))
+PRES=_os.environ.get('PRES') or 'file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..','borradores','presupuesto.html'))
 CHROME=_os.environ.get('CHROME') or None
 # v7.51 · V750-1: los emojis compuestos (familia, persona con compu, corazón en llamas, bandera arcoíris) llevan U+200D, el «pegamento» que los une.
 # v7.50 lo borraba en cleanName e icsEsc (app/index.html) y en cleanName de app/presupuesto.html, y el emoji se partía

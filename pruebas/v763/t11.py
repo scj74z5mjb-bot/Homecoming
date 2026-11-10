@@ -36,6 +36,15 @@ CORTO = {'es': ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 
          'en': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
 NOMBRE = {'es': 'Terminás', 'en': 'You finish'}
 MESES = {'es': 'en {n} meses', 'en': 'in {n} months'}
+# v7.113, spec 6bl.3: «en N meses» es N = meses de calendario entre este mes y el de la fecha (m − 1 + sh), no los meses del plan.
+# Con el reloj de octubre de 2026 y sin pagos, un plan de k meses dice N = k − 1; 0 y 1 usan los textos nuevos de Tu lista.
+CAL0 = {'es': 'este mes', 'en': 'this month'}
+CAL1 = {'es': 'en 1 mes', 'en': 'in 1 month'}
+
+
+def en_meses(lang, k):
+    n = max(k - 1, 0)
+    return CAL0[lang] if n == 0 else CAL1[lang] if n == 1 else MESES[lang].format(n=n)
 CERO = {'es': 'Ropa queda en cero en setiembre de 2027', 'en': 'Ropa reaches zero in September 2027'}
 
 
@@ -103,7 +112,7 @@ async def meses(nueva, lang):
         await inyectar(pg, e)
         R[f'ok_control_{pre}_paso5'] = await paso5(pg)
         c = await pg.evaluate(CAJA_JS)
-        medir(R, pre, c, mes_k(lang, k), NOMBRE[lang], MESES[lang].format(n=k) if k > 1 else None)
+        medir(R, pre, c, mes_k(lang, k), NOMBRE[lang], en_meses(lang, k))
     R['errores'] = errs
     await ctx.close()
     return R
@@ -126,7 +135,7 @@ async def caso_largo(nueva):
         await inyectar(pg, e)
         R[f'ok_control_{pre}_paso5'] = await paso5(pg)
         c = await pg.evaluate(CAJA_JS)
-        medir(R, pre, c, mes_k(lang, 24), NOMBRE[lang], MESES[lang].format(n=24))
+        medir(R, pre, c, mes_k(lang, 24), NOMBRE[lang], en_meses(lang, 24))
         R[f'ok_{pre}_nombre_largo'] = c.get('cero') == CERO[lang]
         R[f'errores_{lang}'] = errs
         await ctx.close()

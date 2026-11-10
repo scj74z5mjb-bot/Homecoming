@@ -65,7 +65,7 @@ async def main():
     # la fila de la tarjeta queda arriba, fuera del grupo
     # con una sola deuda que no es compra a cuotas, no se dice «la más pequeña» de la más grande (M17); las compras a cuotas terminan antes que la tarjeta (M18)
     R['plan_order']=await pg.evaluate("$('planOrder').textContent")
-    assert R['plan_order']=='Lo de más va a Tarjeta Credix. Terminás todo en unos 11 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.' and 'Primero' not in R['plan_order'] and 'la más pequeña' not in R['plan_order'], R['plan_order']  # v7.61 (spec cierre de v7.60, punto 9): Tu plan dice solo lo que hace el motor (antes: «Primero Tarjeta Credix, la única que cobra intereses. Queda en cero en unos 11 meses»)
+    assert R['plan_order']=='Lo de más va a Tarjeta Credix. Terminás todo en unos 10 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.' and 'Primero' not in R['plan_order'] and 'la más pequeña' not in R['plan_order'], R['plan_order']  # v7.61 (spec cierre de v7.60, punto 9): Tu plan dice solo lo que hace el motor (antes: «Primero Tarjeta Credix, la única que cobra intereses. Queda en cero en unos 11 meses»)
     R['cmp']=await pg.evaluate("(pc=>(pc.querySelector('.chips.order + .hint')||{textContent:''}).textContent+'|'+pc.querySelectorAll('.chips.order').length+'|'+pc.querySelectorAll('[data-action=\"method-info\"]').length+'|'+(pc.textContent.includes('Cuál va primero')?1:0))($('planCard'))")  # v7.61 (spec cierre de v7.60, punto 9): sin hint, sin chips, sin puerta «¿Por qué este orden?» y sin «Cuál va primero»
     assert R['cmp']=='|0|0|0', R['cmp']  # v7.61 (spec cierre de v7.60, punto 9): con los dos órdenes iguales (lo de más va a la única con intereses) no sale nada del orden (antes: «Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta Credix…»)
     # v7.64 · spec 6m.4 c: «Tus deudas» es un carrusel con una tarjeta por deuda que no es compra a cuotas: queda la tarjeta de crédito sola, y las 4 compras en el grupo «Tus cuotas»
@@ -134,23 +134,23 @@ async def main():
     for m in ('snowball','avalanche'):
       r=await tuplan(L1,105000,m); R[f'b8_{m}']=r
       assert r['hits'][0]==[] and any(x.startswith('Zapatoscuota · toca pagar el 15₡15,000') for x in r['rows']) and any(x.startswith('Teleacuota') or x.startswith('Telecuota · toca pagar el 20₡20,000') for x in r['rows']), r
-      assert r['order']=='Terminás todo en unos 10 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.', r['order']  # v7.61 (spec cierre de v7.60, punto 9): sin «Primero…» ni «Queda en cero en 1 mes»; lo de más no va a nadie (hits[0]==[]), así que no sale «Lo de más va a»; el fin es el de Tele (10 cuotas)
+      assert r['order']=='Terminás todo en unos 9 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.', r['order']  # v7.61 (spec cierre de v7.60, punto 9): sin «Primero…» ni «Queda en cero en 1 mes»; lo de más no va a nadie (hits[0]==[]), así que no sale «Lo de más va a»; el fin es el de Tele (10 cuotas)
       assert r['cmp']=='' and r['first']==0, r  # v7.61 (spec cierre de v7.60, punto 9): los dos órdenes dan el mismo plan: sin hint, chips, puerta, «Cuál va primero» ni «Primero»
     # B8 con un préstamo de la mamá al 0 %: después de Zapatos lo de más va a Tele (la más pequeña), no a Mamá como diría el orden de hoy
     r=await tuplan(L1[:1]+[D('m','Mamá','loan',300000,0,20000,5)]+L1[1:],125000); R['b8_mama']=r
     # v7.59 (P2 b): después del préstamo del carro, lo de más va a Mamá (préstamo al 0 %, NO es compra a cuotas) y nunca a Zapatos ni a Tele
     assert r['hits'][:4]==[['Mamá']]*4 and r['hits'][4:]==[[]]*6 and not any(x in ('Zapatos','Tele') for l in r['hits'] for x in l), r['hits']
-    assert r['order']=='Lo de más va a Mamá. Terminás todo en unos 10 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.', r['order']  # v7.61 (spec cierre de v7.60, punto 9): antes: «Primero Mamá, la más pequeña sin contar las compras a cuotas…»
+    assert r['order']=='Lo de más va a Mamá. Terminás todo en unos 9 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.', r['order']  # v7.61 (spec cierre de v7.60, punto 9): antes: «Primero Mamá, la más pequeña sin contar las compras a cuotas…»
     assert r['cmp']=='' and r['first']==0, r  # v7.61 (spec cierre de v7.60, punto 9): los dos órdenes dan el mismo plan: nada del orden
     # M18: la tarjeta termina antes que Tele; v7.59 (P2 b): después lo de más queda libre, nunca va a Tele: las compras a cuotas «se terminan solas, con su cuota»
     r=await tuplan([D('t','Tarjeta','card',100000,36,5000,10),D('c','Tele','cuotas',200000,0,10000,20)],40000); R['m18_then']=r
-    assert not any('Tele' in l for l in r['hits']) and r['hits'][4]==[] and r['order']=='Lo de más va a Tarjeta. Terminás todo en unos 20 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.', r  # v7.61 (spec cierre de v7.60, punto 9): antes: «Primero Tarjeta, la única que cobra intereses. Queda en cero en unos 4 meses.»; ahora el fin es el de Tele (20 cuotas)
+    assert not any('Tele' in l for l in r['hits']) and r['hits'][4]==[] and r['order']=='Lo de más va a Tarjeta. Terminás todo en unos 19 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.', r  # v7.61 (spec cierre de v7.60, punto 9): antes: «Primero Tarjeta, la única que cobra intereses. Queda en cero en unos 4 meses.»; ahora el fin es el de Tele (20 cuotas)
     assert r['cmp']=='' and r['first']==0, r['cmp']  # v7.61 (spec cierre de v7.60, punto 9): nada del orden
     # B1 (verificación 7): la tarjeta termina en el mes 13. v7.59 (P2 b): lo que sobra ese mes ya no va a Refri y Tele; las compras a cuotas «se terminan solas, con su cuota»
     L4=[D('t','Tarjeta Credix','card',800000,30,60135,15),D('z','Zapatos','cuotas',105000,0,15000,5),D('v','Tele','cuotas',160000,0,10000,20),D('r','Refri','cuotas',140000,0,10000,20),D('l','Lentes','cuotas',80000,0,10000,20)]
     for m in ('snowball','avalanche'):
       r=await tuplan(L4,111957,m); R[f'b1_{m}']=r
-      assert not any(x in ('Refri','Tele','Zapatos','Lentes') for l in r['hits'] for x in l) and r['hits'][:12]==[['Tarjeta Credix']]*12 and len(r['hits'])==16 and r['order']=='Lo de más va a Tarjeta Credix. Terminás todo en unos 16 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.', r  # v7.61 (spec cierre de v7.60, punto 9): antes: «Primero Tarjeta Credix, …»; el fin es el de Tele (16 cuotas)
+      assert not any(x in ('Refri','Tele','Zapatos','Lentes') for l in r['hits'] for x in l) and r['hits'][:12]==[['Tarjeta Credix']]*12 and len(r['hits'])==16 and r['order']=='Lo de más va a Tarjeta Credix. Terminás todo en unos 15 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.', r  # v7.61 (spec cierre de v7.60, punto 9): antes: «Primero Tarjeta Credix, …»; el fin es el de Tele (16 cuotas)
       assert r['cmp']=='' and r['first']==0, r['cmp']  # v7.61 (spec cierre de v7.60, punto 9): nada del orden
     # y cuando ninguna compra recibe lo de más (todas terminan con su cuota antes que la tarjeta), sí «se terminan solas»
     r=await tuplan(L4[:2]+L4[4:],100000); R['b1_solas']=r
@@ -162,7 +162,7 @@ async def main():
     assert r['cmp']=='' and r['first']==0, r['cmp']  # v7.61 (spec cierre de v7.60, punto 9): nada del orden
     await pg.evaluate("S.lang='en';save();render()")
     r=await tuplan([D('t','Card','card',100000,36,5000,10),D('c','TV','cuotas',200000,0,10000,20)],40000); R['m18_then_en']=r
-    assert r['order']=='What you add on top goes to Card. Everything is paid in about 20 months. Your installment purchases charge no interest: they end on their own, with their installment.' and r['cmp']=='' and r['first']==0, r  # v7.61 (spec cierre de v7.60, punto 9): antes «First Card, the only one that charges interest…» y cmp_cuo_one; el fin es el de TV (20 cuotas)
+    assert r['order']=='What you add on top goes to Card. Everything is paid in about 19 months. Your installment purchases charge no interest: they end on their own, with their installment.' and r['cmp']=='' and r['first']==0, r  # v7.61 (spec cierre de v7.60, punto 9): antes «First Card, the only one that charges interest…» y cmp_cuo_one; el fin es el de TV (20 cuotas)
     R['errs_1b']=errs; assert not errs, errs
     await ctx.close()
 
@@ -287,11 +287,11 @@ async def main():
       r['ics']=await pg.evaluate("["+ICS+"('Zapatos'),"+ICS+"('Lentes')]")
       r['lista']=await pg.evaluate("monthPayments().filter(x=>x.d.type==='cuotas'&&!x.paid).map(x=>[x.d.name,x.amount])")
       R['b5_c_'+clk]=r
-      assert r['Lentes']=={'pagada':0,'falta':4,'hoja':'Te faltan ₡100,000. Termina en enero de 2027.','motor':'4 meses (enero de 2027)'}, r
+      assert r['Lentes']=={'pagada':0,'falta':4,'hoja':'Te faltan ₡100,000. Termina en enero de 2027.','motor':'en 3 meses (enero de 2027)'}, r
       assert r['ics'][1]=='DTSTART:20261120T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=20;COUNT=3' and ics_last(r['ics'][1])==(2027,1), r
       assert ['Lentes',25000] in r['lista'] and ['Zapatos',15000] in r['lista'] and r['aviso']==['Zapatos'], r
       if clk=='2026-10-29':
-        assert r['Zapatos']=={'pagada':0,'falta':1,'hoja':'Te faltan ₡15,000. Termina en octubre de 2026.','motor':'1 mes (octubre de 2026)'} and r['ics'][0]=='', r
+        assert r['Zapatos']=={'pagada':0,'falta':1,'hoja':'Te faltan ₡15,000. Termina en octubre de 2026.','motor':'este mes (octubre de 2026)'} and r['ics'][0]=='', r
       else:
         assert r['Zapatos']['hoja']=='Te faltan ₡15,000. Termina en octubre de 2026.' and r['ics'][0]=='DTSTART:20261028T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1', r   # su día todavía no llegó
       R['errs_b5c_'+clk]=errs; assert not errs, errs
@@ -306,7 +306,7 @@ async def main():
       ('prestamo',"[{id:'l1',name:'Préstamo',type:'loan',balance:30000,apr:0,min:15000,due:5,ins:0},{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0}]","[{id:'p1',debt:'l1',date:'2026-10-05',total:15000,interest:0,ins:0}]",30000,
        None,['Préstamo queda en cero en diciembre de 2026']),
       ('ultima_pagada',"[{id:'q1',name:'Tele',type:'cuotas',balance:45000,apr:0,min:15000,due:5,ins:0},{id:'q2',name:'Lentes',type:'cuotas',balance:50000,apr:0,min:25000,due:20,ins:0}]","[{id:'p1',debt:'q1',date:'2026-10-05',total:15000,interest:0,ins:0}]",40000,
-       'Te faltan ₡45,000. Termina en enero de 2027.',['Lentes queda en cero en noviembre de 2026','Terminás ene. 2027 en 4 meses'])]:   # v7.60.2 · mismas fechas, en las cajitas nuevas · v7.61 (F2, fecha quieta): N cuenta este mes (oct., nov., dic. y ene.: 4), la fecha no cambia
+       'Te faltan ₡45,000. Termina en enero de 2027.',['Lentes queda en cero en noviembre de 2026','Terminás ene. 2027 en 3 meses'])]:   # v7.60.2 · mismas fechas, en las cajitas nuevas · v7.61 (F2, fecha quieta): N cuenta este mes (oct., nov., dic. y ene.: 4), la fecha no cambia
       await pg.evaluate(f"closeSheet(true);wiz=null;S.debts={debts};S.payments={pays};S.budget={budget};S.planDone=true;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
       r={}
@@ -330,15 +330,15 @@ async def main():
     Q="{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:25,ins:0}"
     for caso,debts,pays,budget,mes,esp5 in [
       ('cuotas_cero',"[{id:'q0',name:'Zapatos',type:'cuotas',balance:0,apr:0,min:15000,due:5,ins:0},"+Q+"]","[{id:'p0',debt:'q0',date:'2026-10-05',total:15000,interest:0,ins:0}]",45000,'octubre',
-       ['Tele queda en cero en octubre de 2026','Terminás oct. 2026 en 1 mes']),
+       ['Tele queda en cero en octubre de 2026','Terminás oct. 2026 este mes']),
       ('cuotas_cero_una',"[{id:'q0',name:'Zapatos',type:'cuotas',balance:0,apr:0,min:15000,due:5,ins:0},{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0}]",
-       "[{id:'p0',debt:'q0',date:'2026-10-05',total:15000,interest:0,ins:0}]",25000,'octubre',['Terminás oct. 2026 en 1 mes']),   # v7.60.2 · con UNA sola deuda con saldo no sale la cajita «queda en cero» (la de arriba, «Terminás», dice lo mismo: octubre, 1 mes)
+       "[{id:'p0',debt:'q0',date:'2026-10-05',total:15000,interest:0,ins:0}]",25000,'octubre',['Terminás oct. 2026 este mes']),   # v7.60.2 · con UNA sola deuda con saldo no sale la cajita «queda en cero» (la de arriba, «Terminás», dice lo mismo: octubre, 1 mes)
       ('tarjeta_cero',"[{id:'t0',name:'Tarjeta',type:'card',balance:0,apr:36,min:20000,due:3,ins:0},"+Q+"]","[{id:'p0',debt:'t0',date:'2026-10-03',total:20000,interest:0,ins:0}]",45000,'octubre',
-       ['Tele queda en cero en octubre de 2026','Terminás oct. 2026 en 1 mes']),
+       ['Tele queda en cero en octubre de 2026','Terminás oct. 2026 este mes']),
       ('prestamo_cero',"[{id:'l0',name:'Préstamo',type:'loan',balance:0,apr:18,min:30000,due:2,ins:0},{id:'t1',name:'Tarjeta',type:'card',balance:20000,apr:36,min:20600,due:22,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:25,ins:0}]",
-       "[{id:'p0',debt:'l0',date:'2026-10-02',total:30000,interest:400,ins:0}]",40600,'octubre',['Tarjeta queda en cero en octubre de 2026','Terminás oct. 2026 en 1 mes']),
+       "[{id:'p0',debt:'l0',date:'2026-10-02',total:30000,interest:400,ins:0}]",40600,'octubre',['Tarjeta queda en cero en octubre de 2026','Terminás oct. 2026 este mes']),
       ('control_con_saldo',"[{id:'q1',name:'Lentes',type:'cuotas',balance:25000,apr:0,min:25000,due:20,ins:0},{id:'q2',name:'Tele',type:'cuotas',balance:20000,apr:0,min:20000,due:5,ins:0}]",
-       "[{id:'p0',debt:'q2',date:'2026-10-05',total:20000,interest:0,ins:0}]",45000,'noviembre',['Lentes queda en cero en octubre de 2026','Terminás nov. 2026 en 2 meses'])]:   # v7.61 (spec cierre de v7.60, punto 6 y F2): la base es el 1.º del mes (Tele debía ₡40,000: octubre y noviembre) y N cuenta este mes: «en 2 meses», no «en 1 mes»
+       "[{id:'p0',debt:'q2',date:'2026-10-05',total:20000,interest:0,ins:0}]",45000,'noviembre',['Lentes queda en cero en octubre de 2026','Terminás nov. 2026 en 1 mes'])]:   # v7.61 (spec cierre de v7.60, punto 6 y F2): la base es el 1.º del mes (Tele debía ₡40,000: octubre y noviembre) y N cuenta este mes: «en 2 meses», no «en 1 mes»
       await pg.evaluate(f"closeSheet(true);wiz=null;S.debts={debts};S.payments={pays};S.budget={budget};S.planDone=true;save();tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
       r={}
@@ -352,7 +352,7 @@ async def main():
       r['paso5']=await pg.evaluate(P5)
       R['b6_'+caso]=r
       solo_cuotas=caso in ('cuotas_cero','cuotas_cero_una','tarjeta_cero','control_con_saldo')   # tarjeta_cero: la tarjeta ya está en ₡0, lo único vivo son compras a cuotas
-      assert r['step']==5 and (r['paso2'] is None if solo_cuotas else r['paso2']==f'Pagando ₡{budget:,} al mes, terminás en 1 mes ({mes} de 2026).'), r
+      assert r['step']==5 and (r['paso2'] is None if solo_cuotas else r['paso2']==f'Pagando ₡{budget:,} al mes, terminás este mes ({mes} de 2026).'), r
       # cierre de v7.60 (D1, 8 oct): con solo compras a cuotas y DOS que quedan en cero el mismo mes, ninguna es «la primera»: «{name} queda en cero en…» no sale (solo «Terminás todo…»).
       # Con una sola viva (cuotas_cero_una) se queda; el empate se mira en el motor, no en el orden en que aparecen
       # v7.60.2: «Terminás {mes} en N meses» (la cajita de arriba) sale siempre; «{name} queda en cero…» (la cajita final) no sale con una sola deuda con saldo (cuotas_cero_una) ni con el empate
@@ -360,7 +360,7 @@ async def main():
       esp=[x for x in esp5 if not empate or x.startswith('Terminás ')]
       assert all(any(x in s for s in r['paso5']) for x in esp) and (len(esp)>1 or empate or not any('queda en cero' in s for s in r['paso5'])), r
       assert not empate or not any('queda en cero' in s for s in r['paso5']), r
-      assert any(s.startswith('Terminás ') and ({'octubre':'oct.','noviembre':'nov.'}[mes]+' 2026 en '+('2 meses' if caso=='control_con_saldo' else '1 mes')) in s for s in r['paso5']), r   # v7.61 (F2): el control cuenta este mes (octubre y noviembre = 2 meses); en los otros cuatro todo termina este mes: 1 mes   # v7.60.2 · «Terminás todo» dice el mes de la última deuda con saldo (octubre, o noviembre si su pago de este mes ya está anotado)
+      assert any(s.startswith('Terminás ') and ({'octubre':'oct.','noviembre':'nov.'}[mes]+' 2026 '+('en 1 mes' if caso=='control_con_saldo' else 'este mes')) in s for s in r['paso5']), r   # v7.61 (F2): el control cuenta este mes (octubre y noviembre = 2 meses del plan); en los otros cuatro todo termina este mes · v7.113 (6bl.3): N de calendario, «en 1 mes» y «este mes»   # v7.60.2 · «Terminás todo» dice el mes de la última deuda con saldo (octubre, o noviembre si su pago de este mes ya está anotado)
       await pg.evaluate("wiz=null;render()")
     R['errs_b6']=errs; assert not errs, errs
     await ctx.close()
@@ -386,8 +386,8 @@ async def main():
       await pg.evaluate("closeSheet(true);tab='today';render();shPay('k4',15000)"); await pg.wait_for_timeout(400)
       await pg.fill('#pTotal',str(monto)); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
     # v7.59 (6l S, P6 a, cambia 6l F): con la última cuota pagada a medias, el resto es de ESTE mes: Hoy sigue avisando que termina este mes, y la hoja, el motor, el .ics y el paso 5 dicen octubre
-    for lang,aviso,mes5,hoja in [('es','Zapatos: última cuota este mes.','1 mes (octubre de 2026)','Te faltan ₡7,500. Termina en octubre de 2026.'),
-                                 ('en','Zapatos: last installment this month.','1 month (October 2026)','You still owe ₡7,500. It ends in October 2026.')]:
+    for lang,aviso,mes5,hoja in [('es','Zapatos: última cuota este mes.','este mes (octubre de 2026)','Te faltan ₡7,500. Termina en octubre de 2026.'),
+                                 ('en','Zapatos: last installment this month.','this month (October 2026)','You still owe ₡7,500. It ends in October 2026.')]:
       ctx,pg,errs=await nueva(430,900,lang,clock='2026-10-15T10:00:00-06:00')
       r=await leer_b7(pg); assert aviso in r['hoy'] and r['saldo']==[15000,1,0], r   # antes de pagar: termina este mes
       await media(pg); r=await leer_b7(pg); R['b7_media_'+lang]=r
@@ -401,7 +401,7 @@ async def main():
     ctx,pg,errs=await nueva(430,900,clock='2026-10-15T10:00:00-06:00')
     await media(pg); await pg.clock.set_system_time('2026-11-03T10:00:00-06:00'); await pg.evaluate("render()"); await pg.wait_for_timeout(200)
     r=await leer_b7(pg); R['b7_noviembre']=r   # la otra mitad no se anotó: en noviembre es la última, en todas partes
-    assert r['saldo']==[7500,1,0] and 'Zapatos: última cuota este mes. Desde diciembre' in r['hoy'] and r['hoja']=='Te faltan ₡7,500. Termina en noviembre de 2026.' and r['motor']=='1 mes (noviembre de 2026)', r
+    assert r['saldo']==[7500,1,0] and 'Zapatos: última cuota este mes. Desde diciembre' in r['hoy'] and r['hoja']=='Te faltan ₡7,500. Termina en noviembre de 2026.' and r['motor']=='este mes (noviembre de 2026)', r
     assert r['ics']=='DTSTART:20261128T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any('noviembre de 2026' in s for s in r['paso5']), r   # v7.60.2 · antes «1 mes (noviembre de 2026)»
     R['errs_b7_nov']=errs; assert not errs, errs
     await ctx.close()

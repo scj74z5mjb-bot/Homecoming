@@ -21,7 +21,8 @@ def si_y_cero():
     return e
 
 
-ESP = [('a_x29', x29, 15, 'Tarjeta BAC'), ('b_prestamo', lambda: sin_pago(x29(), 'q2'), 15, 'Tarjeta BAC'), ('c_si_y_cero', si_y_cero, 13, 'Visa')]
+# v7.113 · spec 6bl.3 (meses de calendario): «Terminás todo en unos {n} meses» dice los meses del plan − 1: 15 → 14 y 13 → 12 (el plan, planEndQ.m, sigue siendo de 15 y 13 meses)
+ESP = [('a_x29', x29, 14, 'Tarjeta BAC'), ('b_prestamo', lambda: sin_pago(x29(), 'q2'), 14, 'Tarjeta BAC'), ('c_si_y_cero', si_y_cero, 12, 'Visa')]
 
 
 async def caso(nueva):

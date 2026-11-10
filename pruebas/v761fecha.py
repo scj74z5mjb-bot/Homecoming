@@ -39,6 +39,12 @@ CASOS = [
 def estado(debts, pays, bud, met, lang):
     return {'lang': lang, 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173, 'essentials': 400000, 'payday': 30, 'budget': bud, 'method': met, 'planDone': True, 'debts': debts, 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': pays, 'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}}
 JS_PASO = "n=>{closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<n;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose][data-m='+S.method+']')||document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}return wiz&&wiz.step}"
+def en_cal(r, lang):
+    """v7.113 · spec 6bl.3 (opción A): «este mes» / «en 1 mes» / «en N meses» con N = meses del plan − 1 (los meses de calendario hasta la fecha)."""
+    n = FQ.n_calendario(r)
+    return ('este mes' if n == 0 else 'en 1 mes' if n == 1 else f'en {n} meses') if lang == 'es' else ('this month' if n == 0 else 'in 1 month' if n == 1 else f'in {n} months')
+
+
 def fecha(fin, lang, corta):
     y, m = map(int, fin.split('-'))
     return f"{ABR[lang][m-1]} {y}" if corta else (f"{MES[lang][m-1]} de {y}" if lang == 'es' else f"{MES[lang][m-1]} {y}")
@@ -58,7 +64,7 @@ async def main():
                 st = await pg.evaluate(JS_PASO, 5); await pg.wait_for_timeout(400)
                 v = await pg.evaluate("()=>{const c=document.querySelectorAll('.wz-top .wz-stat')[1],z=document.querySelector('.wz-zero .wz-k');return {v:c&&c.querySelector('.wz-v').textContent.trim(),h:c&&c.querySelector('.wz-h').textContent.trim(),z:z&&z.textContent.trim()}}")
                 r = FQ.terminas(rh, rp, '2026-10-14', bud, met)
-                want_v, want_h = fecha(r['fin'], lang, True), (f"en {r['N']} meses" if lang == 'es' else f"in {r['N']} months")
+                want_v, want_h = fecha(r['fin'], lang, True), en_cal(r, lang)   # v7.113 · spec 6bl.3: N de calendario
                 ok5 = st == 5 and v['v'] == want_v and v['h'] == want_h
                 # «{name} queda en cero en {date}»: la primera en quedar en cero, con su mes del modelo
                 rs = FQ.simular(FQ.base_del_mes(rh, rp, '2026-10-14'), bud, met); prim = None
@@ -74,7 +80,7 @@ async def main():
                 st2 = await pg.evaluate(JS_PASO, 2); await pg.fill('#wBudget', '0'); await pg.wait_for_timeout(300)
                 t2 = await pg.evaluate("()=>document.getElementById('wBudgetR').textContent.trim()"); mins = await pg.evaluate("()=>wizMins(wizAll())")
                 r2 = FQ.terminas(rh, rp, '2026-10-14', mins, met)
-                want2 = f"{r2['N']} meses ({fecha(r2['fin'], lang, False)})" if lang == 'es' else f"{r2['N']} months ({fecha(r2['fin'], lang, False)})"
+                want2 = f"{en_cal(r2, lang)} ({fecha(r2['fin'], lang, False)})"   # v7.113 · spec 6bl.3
                 ok2 = st2 == 2 and want2 in t2
                 res = {'caso': nombre, 'lang': lang, 'paso5': [v['v'], v['h'], v['z']], 'quiero5': [want_v, want_h, want_z], 'paso2': t2, 'quiero2': want2, 'errores': errs}
                 print(json.dumps(res, ensure_ascii=False), 'PASA' if ok5 and ok2 and not errs else 'FALLA')

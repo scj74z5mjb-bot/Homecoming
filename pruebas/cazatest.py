@@ -615,10 +615,10 @@ async def op_wiz(pg, e, M):
             e.D('paso5_faltan_tocable', donde=tag)
         fin_m = fin_plan(W, budget, method, M.pays, YM, HOY)
         # v7.60.2 · «Terminás todo en N meses (mes de año)» es ahora la cajita «Terminás» ({mes de año} y debajo «en N meses»); sale siempre, también con una sola deuda
-        mfin = re.fullmatch(r'(\d+) (?:mes|meses) \((.*)\)', fin_m or '')
+        mfin = re.fullmatch(r'(este mes|en 1 mes|en \d+ meses) \((.*)\)', fin_m or '')   # v7.113 · spec 6bl.3: N de calendario; con 0 y 1 la cajita dice «este mes» y «en 1 mes» (tlIn)
         if mfin:
             mm_ = re.fullmatch(r'(\w+) de (\d{4})', mfin.group(2))
-            esp_fin = [Mo.CORTOS[mm_.group(1)] + ' ' + mm_.group(2), 'en %s %s' % (mfin.group(1), 'mes' if mfin.group(1) == '1' else 'meses')]
+            esp_fin = [Mo.CORTOS[mm_.group(1)] + ' ' + mm_.group(2), mfin.group(1)]
             if len(top) != 2 or top[1][:1] != ['Terminás'] or top[1][1:] != esp_fin:
                 e.D('paso5_fecha', donde=tag, app=top[1:] if top else top, modelo=esp_fin)
         return app_rows, fin_m, names, live

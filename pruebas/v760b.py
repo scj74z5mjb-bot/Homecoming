@@ -314,7 +314,9 @@ def rx_cero(lang, nombre, n):
 
 def rx_termina(lang, n):
     """«Terminás {mes de año} en {n} meses» / «You finish {Month year} in {n} months» (las dos cajitas de arriba del paso 5, v7.60.2): cuándo termina el plan. Con una sola deuda es también cuándo termina esa."""
-    return rf'Terminás {re.escape(fecha_corta(lang, n))} en {n} meses?' if lang == 'es' else rf'You finish {re.escape(fecha_corta(lang, n))} in {n} months?'
+    # 6bl.3 (v7.113): el «en N meses» cuenta meses de calendario hasta la fecha mostrada (N = n − 1, con n = el mes del plan que la fecha dice); la fecha no cambia
+    c = n - 1
+    return rf'Terminás {re.escape(fecha_corta(lang, n))} en {c} meses?' if lang == 'es' else rf'You finish {re.escape(fecha_corta(lang, n))} in {c} months?'
 
 
 async def sin_frases_de_primero(o, P, et, lang, texto, nombre):
@@ -1056,7 +1058,7 @@ async def t2_01(E, o):
 @caso('t3-01', 'Tarea · el caché es homecoming-v7.112 (spec 6bj; antes v7.110, spec 6bi; antes v7.109, spec 6bh; antes v7.107, spec 6be; antes v7.104, spec 6bd; antes v7.103, spec 6bc; antes v7.102, spec 6bb; antes v7.101, spec 6ba; antes v7.100, spec 6az; antes v7.99, spec 6aw–6ay, y v7.98, spec 6av; antes v7.97, spec 6an.5; antes v7.96, spec 6as; antes v7.95, spec 6an; antes v7.94, spec 6al; antes v7.93, spec 6ak; antes v7.91, spec 6ai; antes v7.90, spec 6ah; antes v7.89, spec 6ac; antes v7.88, spec 6ag; v7.87, spec 6ad; v7.86, spec 6af; v7.85, spec 6ab.2; antes v7.84, spec 6aa; antes v7.83.1, spec 6z.3; antes v7.83, spec 6z; v7.82.1, spec 6y; antes v7.82 y v7.81.1, spec 6x; antes v7.81, spec 6v; antes v7.80.2, v7.80.1 y v7.80)')
 async def t3_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
-    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.112'])   # regla 3; v7.70.4 (spec 6t.8; antes v7.70.3, spec 6t.6 y 6t.7)
+    o.eq('app/sw.js · CACHE', re.findall(r"const CACHE='([^']+)'", sw), ['homecoming-v7.113'])   # regla 3; v7.70.4 (spec 6t.8; antes v7.70.3, spec 6t.6 y 6t.7)
 
 
 @caso('t3-02', 'Regla 5 de CLAUDE.md · nada de expresiones regulares con lookbehind «(?<» en app/index.html (rompen Safari viejo) · control: pasa con la base')

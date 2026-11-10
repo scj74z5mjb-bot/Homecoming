@@ -847,7 +847,7 @@ async def e8_02(E, o):
         o.eq(f'{etq}: COUNT del .ics (+1 si su día pasó sin anotar) = N', (cnt or 0) + (1 if dia < 3 else 0), 9)
         if dia == 5:
             meses, mes_txt = await terminas_todo(P)
-            o.eq('«Terminás todo en N meses» (paso 5 de Revisar mi plan)', meses, 9)
+            o.eq('«Terminás todo en N meses» (paso 5 de Revisar mi plan; 6bl.3: meses de calendario hasta la fecha, 9 cuotas con la primera este mes = 8)', meses, 8)
             filas = await filas_mes(P) if False else None
         await P.cerrar()
     # el mes 1: la compra paga su cuota; la tarjeta, lo que le toca (saldo + interés), y lo que sobra queda libre

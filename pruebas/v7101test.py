@@ -38,7 +38,7 @@ Casos (uno por punto del spec; SOLO=id,id corre esos):
   grupo-igual    6ba.8 2    shBgGroup igual a la v7.100 (con gastos, pasado y sin monto)
   album-igual    6ba.8 3    shAlbum igual a la v7.100
   total-igual    6ba.8 5    shTotal con una deuda igual a la v7.100 (y con varias, control)
-  gasto-pro      6ba.8      shGasto se queda con su cajita de 6ba.3 7 («Monto», el monto, la fecha)
+  gasto-pro      6bl.4      (v7.113) shGasto sin cajita, como en la v7.100: `.big.pf-big` con el monto, `.pf-date` con la fecha, cero cajitas (antes: 6ba.8, con la cajita «Monto»)
   sin-cajitas    6ba.7–9    ninguna `.cajita` en las hojas que pasaron a filas o titular (control: Hoy sí tiene)
   desborde       6ba.7–9    a 320 × 568, día y noche, ES y EN: nada fuera de la hoja; rótulo y número de una fila sin tocarse
   idioma         6ba.5 + 6bb.2  la única clave nueva es bg_de_total; ES y EN con las mismas claves; las claves de 6ba.5 dicen lo mismo que en la v7.100;
@@ -610,7 +610,15 @@ async def c_camino(S, R):
         ok(R, f'pagos_anotados_{tg}', len(fl) == 2 and fl[1]['lab'] == await i18n(pg, 'pay_count', lang) and fl[1]['val'] == str(len(PAGOS)), filas_de_runway(fl))
         q = "()=>{const B=document.getElementById('sheetBody');return {bar:!!B.querySelector('.bar.thick'),body:Array.from(B.querySelectorAll('p.body')).map(p=>__V.N(p.innerText)),hint:Array.from(B.querySelectorAll('p.hint')).map(p=>__V.N(p.innerText))}}"
         a, b = await pg.evaluate(q), await pr.evaluate(q)
-        ok(R, f'barra_frase_y_linea_se_quedan_{tg}', a == b and a['bar'] and a['body'] and a['hint'], {'v7101': a, 'v7100': b})
+        # 6bl.2 (v7.113, K063; Wilmer 10 nov 02:20:20Z): «Cuánto del camino llevás» se redondea hacia abajo, como cada deuda; la v7.100 lo redondeaba al más
+        # cercano (10%). El porcentaje esperado se calcula aquí, con enteros, de los montos que dice la misma frase (159,500 de 1,629,500 = 9,78 % -> 9);
+        # lo demás (barra, resto de la frase, línea chica) sigue igual a la v7.100
+        pct = lambda t: re.sub(r'\d+%', '#%', t)
+        mm = re.search(r'₡([\d,]+) \D+ ₡([\d,]+) · (\d+)%', a['body'][0]) if a['body'] else None
+        piso = (int(mm.group(1).replace(',', '')) * 100) // int(mm.group(2).replace(',', '')) if mm else None
+        igual = [pct(x) for x in a['body']] == [pct(x) for x in b['body']] and a['bar'] == b['bar'] and a['hint'] == b['hint']
+        ok(R, f'barra_frase_y_linea_se_quedan_{tg}', igual and a['bar'] and a['body'] and a['hint'] and mm is not None and int(mm.group(3)) == piso == 9
+           and re.search(r'(\d+)%', b['body'][0]).group(1) == '10', {'v7101': a, 'v7100': b, 'piso': piso})
 
 
 async def c_gasto_anio(S, R):
@@ -777,13 +785,18 @@ async def c_total_igual(S, R):
 
 
 async def c_gasto_pro(S, R):
+    # v7.113 · spec 6bl.4 (Wilmer, 5 nov 06:47:34Z y 10 nov 02:28:02Z): la hoja de un gasto anotado vuelve a como era en la v7.100, sin cajita
+    # (reemplaza 6ba.3 fila 7, que pedía la cajita «Monto»): el monto grande en `.big.pf-big` y la fecha de dateWords en `.pf-date`, cero cajitas.
+    # La prueba nueva y más completa es v7113/super.py
     for lang, tema in (('es', 'light'), ('en', 'dark')):
         pg = await S.pagina(lang=lang, tema=tema, caso='gasto-pro')
         await hoja(pg, "shGasto('x1')")
         caj = await V(pg, 'cajitas()')
         dw = await pg.evaluate("()=>dateWords('2026-10-02')")
-        ok(R, f'cajita_monto_{lang}_{tema}', len(caj) == 1 and caj[0]['lab'] == await i18n(pg, 'f_amount', lang) and cifra(caj[0]['num']) == 35000 and caj[0]['sub'] == norm(dw),
-           {'cajitas': caj, 'fecha': dw})
+        big = await pg.evaluate("()=>{const e=document.querySelector('#sheetBody .big.pf-big');return e?e.innerText:null}")
+        fe = await pg.evaluate("()=>{const e=document.querySelector('#sheetBody .pf-date');return e?e.innerText:null}")
+        ok(R, f'monto_grande_sin_cajita_{lang}_{tema}', len(caj) == 0 and big is not None and cifra(big) == 35000 and fe is not None and norm(fe) == norm(dw),
+           {'cajitas': caj, 'big': big, 'fecha': fe, 'dateWords': dw})
 
 
 SIN_CAJITAS = [('mes', 'base', 'shMonth()'), ('mover', 'corto', 'shMove()'), ('historial', 'base', 'shPays()'), ('porque', 'base', 'shWhy()'),
@@ -858,10 +871,50 @@ CAMBIOS_DESPUES = {
     'ct_prog1_t': {'spec': '6cb.3 (v7.111)', 'es': 'Tus horas', 'en': 'Your hours'},
     'ct_prog1_b': {'spec': '6cb.3 (v7.111)', 'es': 'Las horas que traés de vuelta a casa. Cada logro trae un sticker.',
                    'en': 'The hours you bring back home. Each milestone earns a sticker.'},
+    # 6bl.3 (v7.113, Wilmer 10 nov 03:30:25Z, «este mes» y «1 mes»): el «en» pasa de la frase al número, para que el último mes no diga «en este mes».
+    # Lo que se lee con 2 o más meses no cambia. Los textos son los del spec 6bl.3 (wz2_zero y wz2_ends «terminás {m}», wz_in «en {n} meses ({date})»,
+    # las 12 wz4_why_* con «la ves en cero {m}»); {m} = «en 21 meses», «en 1 mes» o «este mes».
+    'wz2_zero': {'spec': '6bl.3 (v7.113)', 'es': 'Pagando {mins} al mes, terminás {m}.',
+        'en': 'Paying {mins} a month, you finish {m}.'},
+    'wz2_ends': {'spec': '6bl.3 (v7.113)', 'es': 'Con eso terminás {m}.',
+        'en': 'With that you finish {m}.'},
+    'wz_in': {'spec': '6bl.3 (v7.113)', 'es': 'en {n} meses ({date})',
+        'en': 'in {n} months ({date})'},
+    'wz4_why_snow': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña: la ves en cero {m}. La más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.',
+        'en': 'It is the smallest: you see it at zero {m}. The most expensive would save you {amount} in interest, less than a week of your work.'},
+    'wz4_why_snow_costs': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña: la ves en cero {m}. La más cara te ahorraría {amount} de intereses.',
+        'en': 'It is the smallest: you see it at zero {m}. The most expensive would save you {amount} in interest.'},
+    'wz4_why_equal': {'spec': '6bl.3 (v7.113)', 'es': 'Da casi igual por cuál empecés. Es la más pequeña: la ves en cero {m}.',
+        'en': 'It hardly matters which one you start with. It is the smallest: you see it at zero {m}.'},
+    'wz4_why_snow_cuo': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña, sin contar las compras a cuotas: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.',
+        'en': 'It is the smallest, not counting installment purchases: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest, less than a week of your work.'},
+    'wz4_why_snow_costs_cuo': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña, sin contar las compras a cuotas: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses.',
+        'en': 'It is the smallest, not counting installment purchases: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest.'},
+    'wz4_why_equal_cuo': {'spec': '6bl.3 (v7.113)', 'es': 'Da casi igual por cuál empecés. Es la más pequeña, sin contar las compras a cuotas: la ves en cero {m}.',
+        'en': 'It hardly matters which one you start with. It is the smallest, not counting installment purchases: you see it at zero {m}.'},
+    'wz4_why_snow_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña de las que anotaste: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.',
+        'en': 'It is the smallest of the ones you logged: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest, less than a week of your work.'},
+    'wz4_why_snow_costs_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña de las que anotaste: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses.',
+        'en': 'It is the smallest of the ones you logged: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest.'},
+    'wz4_why_equal_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Da casi igual por cuál empecés. Es la más pequeña de las que anotaste: la ves en cero {m}.',
+        'en': 'It hardly matters which one you start with. It is the smallest of the ones you logged: you see it at zero {m}.'},
+    'wz4_why_snow_cuo_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña de las que anotaste, sin contar las compras a cuotas: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.',
+        'en': 'It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest, less than a week of your work.'},
+    'wz4_why_snow_costs_cuo_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña de las que anotaste, sin contar las compras a cuotas: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses.',
+        'en': 'It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest.'},
+    'wz4_why_equal_cuo_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Da casi igual por cuál empecés. Es la más pequeña de las que anotaste, sin contar las compras a cuotas: la ves en cero {m}.',
+        'en': 'It hardly matters which one you start with. It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}.'},
 }
+
+# 6bl.3 (v7.113): las cuatro claves nuevas del último mes (textos del spec, aprobados por Wilmer el 10 nov 03:30:25Z)
+TEXTOS_6BL3 = {'plan_end_now': ('Terminás todo este mes.', 'Everything is paid this month.'),
+               'plan_end_one': ('Terminás todo en 1 mes.', 'Everything is paid in 1 month.'),
+               'wz_in_now': ('este mes ({date})', 'this month ({date})'),
+               'wz_in_one': ('en 1 mes ({date})', 'in 1 month ({date})')}
 # claves nuevas después, con su spec (cada una nombrada con `clave` en el spec): 6bz (v7.107, hoja de ahorro), 6bf.3 (v7.106, intereses) y
 # 6bf.5 C5 (v7.108, spec 4544b351: int_guess e int_guess_n, la línea de la tasa supuesta)
-CLAVES_DESPUES = {'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_3s', 'cah_4', 'cah_4s', 'cah_5', 'cah_5s', 'cah_h',
+CLAVES_DESPUES = {'plan_end_now', 'plan_end_one', 'wz_in_now', 'wz_in_one',   # 6bl.3 (v7.113)
+                  'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_3s', 'cah_4', 'cah_4s', 'cah_5', 'cah_5s', 'cah_h',
                   'int_end', 'int_h', 'int_lab', 'int_min', 'int_never', 'int_never_n', 'int_none', 'int_note', 'int_plan', 'int_row',
                   'int_same', 'int_sec', 'int_slab', 'int_guess', 'int_guess_n',
                   # 6bz.7 (v7.110, spec 6bi; Wilmer 6 nov 13:28:59Z, Q): la sugerencia del ahorro; el texto lo mide v6bz/sugerir.py
@@ -893,6 +946,7 @@ async def c_idioma(S, R):
     q = "()=>JSON.parse(JSON.stringify({es:I18N.es,en:I18N.en}))"
     a, b = await pg.evaluate(q), await pr.evaluate(q)
     ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
+    ok(R, 'textos_6bl3_del_spec', all((a['es'].get(k), a['en'].get(k)) == v for k, v in TEXTOS_6BL3.items()), {k: (a['es'].get(k), a['en'].get(k)) for k in TEXTOS_6BL3})   # 6bl.3
     ok(R, 'ninguna_clave_nueva', set(a['es']) - set(b['es']) - CLAVES_DESPUES == {'bg_de_total'} and set(a['en']) - set(b['en']) - CLAVES_DESPUES == {'bg_de_total'} and not set(b['es']) - set(a['es']), {'sin_spec': sorted(set(a['es']) - set(b['es']) - CLAVES_DESPUES - {'bg_de_total'}), 'nuevas': sorted(set(a['es']) - set(b['es']))[:10], 'quitadas': sorted(set(b['es']) - set(a['es']))[:10]})
     # pa_paid (inglés) cambia por 6bh.5 (K005, spec 27e588b2): se acepta solo con el texto exacto de CAMBIOS_DESPUES; cualquier otro cambio falla
     cambian = [(l, k) for l in ('es', 'en') for k in CLAVES_6BA5 if (a[l].get(k) != b[l].get(k) and not cambio_aceptado(k, a, b)) or not a[l].get(k)]

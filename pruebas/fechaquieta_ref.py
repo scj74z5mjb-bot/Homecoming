@@ -481,6 +481,12 @@ def terminas(deudas_hoy, pagos, hoy, pago_mes, metodo, f5='A', h1='B', detalle=F
     return out
 
 
+def n_calendario(out):
+    """v7.113 · spec 6bl.3 (Wilmer, 10 nov 02:20:32Z, «Meses de calendario en todo»): el «en N meses» que se ve es N = meses del plan − 1 (los meses de
+    calendario entre este mes y el mes de la fecha «Terminás»). `terminas()` sigue devolviendo en 'N' los meses del plan (F2 antes de 6bl.3)."""
+    return max(0, out['N'] - 1) if out['ok'] else out['N']
+
+
 # --------------------------------------------------------------------------- C7
 def caso_banco(monto, tasa, cuota_con_centimos, plazo):
     """C7: monto, tasa y cuota con céntimos del banco, sin mínimo redondeado.

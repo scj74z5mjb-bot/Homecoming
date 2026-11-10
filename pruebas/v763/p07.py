@@ -28,7 +28,11 @@ BARRAS_JS = "()=>{" + N_JS + VIS_JS + """const s=document.getElementById('sheet'
 async def caso(nueva):
     R = {}
     for W, H in ((390, 844), (320, 568)):
-        ctx, pg, errs = await nueva(W=W, H=H, est=EST())
+        # v7.113 · spec 6bl.2: el camino va hacia abajo; con el pago de EST (₡10,000 de capital de ₡1,360,000, 0.7 %) dice 0 % y su parte llena mide 0, así que la
+        # prueba no mediría nada. Aquí el pago es de ₡60,000 (₡55,000 de capital, 3.9 % → 3 %); lo que se comprueba (18 px, parte llena del mismo alto) no cambia
+        est = EST()
+        est['payments'] = [dict(est['payments'][0], total=60000, interest=5000)]
+        ctx, pg, errs = await nueva(W=W, H=H, est=est)
         lugares = {}
         await a_pestana(pg, 'progress')   # v7.82 · spec 6w.7: la barra del ahorro está en Progreso
         lugares['ahorro'] = await pg.evaluate(BARRAS_JS)

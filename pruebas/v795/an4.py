@@ -11,7 +11,10 @@ El número esperado se calcula de DOS maneras, ninguna con la función que usa l
     en la segunda; a1 = lo que entra del 1 al 15. q1 = a1 − 400,000; q2 = (inc − a1) − 400,000 − 100,000. G = lo de «Otros» desde el día de pago (30 del
     mes anterior) hasta hoy; del 1 al 15, G1 = G y G2 = 0; desde el 16, G1 = lo de antes del 16 y G2 = lo del 16 en adelante. q1' = q1 − G1, q2' = q2 − G2.
     La cajita (6an.4.1): h = 1 → q1'; h = 2 → q2' + mín(0, q1').
-  · la hoja: q1' y q2' leídos del «Te queda» de cada caja de shQuin(), y la misma regla de 6an.4.1 aplicada a esos dos números.
+    Desde la v7.113 (spec 6bl.1, v7.113): del 16 al fin de mes la cajita es «Lo que te queda» del mes. El modelo lo calcula aparte, sin pasar por las
+    quincenas: queda = inc − lo básico − ahorro − G (todo lo de «Otros» desde el día de pago); 6bl.1 dice que es lo mismo que q1' + q2', y el modelo lo
+    comprueba. Del 1 al 15 no cambia (6an.5: q1' + mín(0, q2')).
+  · la hoja: q1' y q2' leídos del «Te queda» de cada caja de shQuin(), y la misma regla aplicada a esos dos números (del 16, desde la v7.113, q1' + q2').
   Control: la hoja dice lo mismo que el modelo (prueba que el estado se montó como se quería; pasa antes y después del cambio, porque la hoja no cambia).
 
 Casos (SOLO=numero,hoja,medidas elige):
@@ -19,8 +22,11 @@ Casos (SOLO=numero,hoja,medidas elige):
            ejemplo de la tarjeta: q1' −₡310,000 y q2' ₡280,000 → −₡30,000); con q1' ≥ 0 da q2' sin sumar lo que sobró (también q1' = 0 y la segunda corta);
            el 10 da q1' + mín(0, q2') (spec 6an.5; antes q1'); bordes: el 15 da q1', el 16 da q2' + q1', un gasto del 15 cuenta en la primera y uno del 16 en la
            segunda. ES y EN: rótulo de 6an.2 (ES sin cambio) y de 6an.4.2 (EN «This paycheck · …»), número, «te falta» / «te queda».
+           Spec 6bl.1, v7.113: del 16 en adelante el número es «Lo que te queda» (el del modelo, y además igual a la fila «Lo que te queda» que se ve);
+           «lo que sobró no se suma» del 16 ya no aplica y se quitó. Los casos con q1' > 0 del 16 en adelante fallan con la v7.112.
   hoja     6an.4.1: tocar la cajita abre la hoja con las dos cajas y cada una con su propio «Te queda» (q1' y q2' del modelo); del 16 en adelante con la
-           primera corta, la cajita y la caja «Del 16 al fin de mes» difieren justo en la caja de la primera. Y la hoja (todo su texto) es igual a la de la
+           primera corta, la cajita y la caja «Del 16 al fin de mes» difieren justo en la caja de la primera (desde la v7.113, spec 6bl.1: del 16 en
+           adelante la cajita es la suma de las dos cajas, haya faltado o sobrado en la primera). Y la hoja (todo su texto) es igual a la de la
            v7.95 de antes del cambio (git 1d63529f; ANTES=<carpeta> para otra).
   medidas  a 320 y 440 px, día y noche, ES y EN: la cajita (con el rótulo inglés más largo) y la hoja sin desborde, nada cortado, sin scroll horizontal.
 Todo caso exige cero errores de consola.
@@ -42,6 +48,7 @@ QN = {'es': {1: 'Esta quincena · del 1 al 15', 2: 'Esta quincena · del 16 al f
       'en': {1: 'This paycheck · 1st to 15th', 2: 'This paycheck · 16th to end of month'}}      # 6an.4.2
 FALTA = {'es': 'te falta', 'en': 'short'}
 QUEDA = {'es': 'te queda', 'en': 'left'}
+FILA_QUEDA = {'es': 'Lo que te queda', 'en': 'What you have left'}   # rótulo de la fila de arriba de Tu plata (mn_left_eb); si no, «te falta» del mes
 RE_ROTULO = r'^(Esta quincena|This half|This paycheck)'   # la de antes decía «This half»: se encuentra igual y falla en el rótulo
 
 INC, E1, E2, FONDO = 1150000, 400000, 400000, 100000
@@ -61,13 +68,18 @@ def modelo(hoy, a1, gastos):
         g1 = sum(m for m, d in en_periodo if int(d[8:10]) < 16)
         g2 = sum(m for m, d in en_periodo if int(d[8:10]) >= 16)
     q1p, q2p = q1 - g1, q2 - g2
-    caj = q1p + min(0, q2p) if h == 1 else q2p + min(0, q1p)    # spec 6an.5: del 1 al 15 también resta lo que falta en la otra quincena
-    return {'h': h, 'q1': q1, 'q2': q2, 'q1p': q1p, 'q2p': q2p, 'caj': caj}
+    # «Lo que te queda» del mes, sin pasar por las quincenas: lo que entra, menos lo básico, menos el ahorro, menos lo gastado desde el día de pago
+    queda = INC - (E1 + E2) - FONDO - sum(m for m, _ in en_periodo)
+    assert queda == q1p + q2p, (queda, q1p, q2p)                  # spec 6bl.1: es lo mismo que q1' + q2' (6ad)
+    # spec 6an.5: del 1 al 15 también resta lo que falta en la otra quincena.
+    # spec 6bl.1, v7.113: del 16 al fin de mes, «Lo que te queda» (antes, 6an.4: q2' + mín(0, q1'))
+    caj = q1p + min(0, q2p) if h == 1 else queda
+    return {'h': h, 'q1': q1, 'q2': q2, 'q1p': q1p, 'q2p': q2p, 'queda': queda, 'caj': caj}
 
 
 def cajita_de(h, q1p, q2p):
-    # spec 6an.5: del 1 al 15, q1' + mín(0, q2'); del 16, q2' + mín(0, q1')
-    return q1p + min(0, q2p) if h == 1 else q2p + min(0, q1p)
+    # spec 6an.5: del 1 al 15, q1' + mín(0, q2'); del 16, desde la v7.113 (spec 6bl.1), lo que te queda = q1' + q2' (antes q2' + mín(0, q1'))
+    return q1p + min(0, q2p) if h == 1 else q1p + q2p
 
 
 def plata(n):
@@ -141,7 +153,9 @@ LEE_JS = r"""(re)=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').
   cs.forEach((x,i)=>x.setAttribute('data-an4',String(i)));
   const c=cs[0]||null;const q=s=>{const e=c&&c.querySelector(s);return e?N(e.textContent):null};
   let quin=null;try{quin=proQuin()!==null}catch(e){}
-  return {quin,n:cs.length,visible:cs.map(vis),eb:q('.eyebrow'),num:q('.num'),sub:q('.sub'),lang:(typeof S!=='undefined'&&S.lang)||null}}"""
+  const mc=document.getElementById('moneyCard');const fe=mc&&mc.querySelector('.eyebrow'),fb=mc&&mc.querySelector('.big');
+  return {quin,n:cs.length,visible:cs.map(vis),eb:q('.eyebrow'),num:q('.num'),sub:q('.sub'),lang:(typeof S!=='undefined'&&S.lang)||null,
+    fila_eb:fe?N(fe.textContent):null,fila_num:fb?N(fb.textContent):null}}"""
 
 HOJA_JS = r"""()=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
   const s=document.getElementById('sheet');
@@ -203,8 +217,15 @@ async def c_numero(b):
             ok(R, f'{pre}_numero_igual_a_la_regla_con_la_hoja', n is not None and n == desde_hoja, [d['num'], desde_hoja, h1, h2])
             ok(R, f'{pre}_numero_escrito', d['num'] == plata(esperado), [d['num'], plata(esperado)])
             ok(R, f'{pre}_te_falta_o_te_queda', d['sub'] == (FALTA if esperado < 0 else QUEDA)[lang], [d['sub'], esperado])
-            if M['h'] == 2 and M['q1p'] >= 0:
-                ok(R, f'{pre}_lo_que_sobro_no_se_suma', n == M['q2p'] and (M['q1p'] == 0 or n != M['q2p'] + M['q1p']), [n, M['q2p'], M['q1p']])
+            # (Quitada: «{pre}_lo_que_sobro_no_se_suma», del 16 con q1' ≥ 0 la cajita era q2'. Spec 6bl.1, v7.113: del 16 al fin de mes la cajita es
+            #  «Lo que te queda», y lo que sobró en la primera sí cuenta. La reemplaza la comprobación de abajo.)
+            if M['h'] == 2:
+                # spec 6bl.1, v7.113: del 16 al fin de mes, «Lo que te queda» del modelo (inc − lo básico − ahorro − lo gastado), = q1' + q2'
+                ok(R, f'{pre}_del_16_es_lo_que_te_queda', n == M['queda'] and n == M['q1p'] + M['q2p'], [n, M['queda'], M['q1p'], M['q2p']])
+                # y es el mismo número que la fila «Lo que te queda» de arriba (el texto que se ve, al colón; el signo por su rótulo)
+                fv = cifra(d['fila_num'])
+                fila = None if fv is None else (abs(fv) if d['fila_eb'] == FILA_QUEDA[lang] else -abs(fv))
+                ok(R, f'{pre}_del_16_igual_a_la_fila_lo_que_te_queda', fila is not None and n == fila and fila == M['queda'], [d['fila_eb'], d['fila_num'], n, M['queda']])
             if M['h'] == 1:
                 # spec 6an.5 (invierte «el 10 no mira la segunda»): del 1 al 15 el número es q1' + mín(0, q2'); con q2' ≥ 0 sigue siendo q1'
                 ok(R, f'{pre}_el_10_resta_lo_que_falta_en_la_segunda', n == M['q1p'] + min(0, M['q2p']) and (M['q2p'] < 0 or n == M['q1p']), [n, M['q1p'], M['q2p']])
@@ -264,9 +285,12 @@ async def c_hoja(b):
             ok(R, f'{pre}_caja1_su_propio_Te_queda', h1 == M['q1p'], [h1, M['q1p']])
             ok(R, f'{pre}_caja2_su_propio_Te_queda', h2 == M['q2p'], [h2, M['q2p']])
             n = cifra(d['num'])
-            if M['h'] == 2 and M['q1p'] < 0:
-                # 6an.4.1: la cajita y la caja «Del 16 al fin de mes» difieren; la diferencia es la caja de la primera
-                ok(R, f'{pre}_cajita_distinta_de_la_caja2', n is not None and h2 is not None and n != h2, [n, h2])
+            if M['h'] == 2:
+                # 6an.4.1: la cajita y la caja «Del 16 al fin de mes» difieren; la diferencia es la caja de la primera.
+                # Spec 6bl.1, v7.113: del 16 en adelante la cajita es «Lo que te queda» = la suma de las dos cajas, también cuando la primera sobró
+                # (antes, con q1' ≥ 0, era igual a la caja 2 y caía en el «else» de abajo). Con q1' = 0 las dos dan lo mismo.
+                if M['q1p'] != 0:
+                    ok(R, f'{pre}_cajita_distinta_de_la_caja2', n is not None and h2 is not None and n != h2, [n, h2])
                 ok(R, f'{pre}_la_diferencia_es_la_caja1', n is not None and h2 is not None and h1 is not None and n - h2 == h1, [n, h2, h1])
             elif M['h'] == 1 and M['q2p'] < 0:
                 # spec 6an.5: del 1 al 15 con la segunda corta, la cajita y la caja «Del 1 al 15» difieren; la diferencia es la caja de la segunda
