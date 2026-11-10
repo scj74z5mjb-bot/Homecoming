@@ -49,7 +49,13 @@ from playwright.async_api import async_playwright
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(AQUI, '..', '..'))
-_h = os.environ.get('IGUAL7111_HTML') or os.environ.get('APP') or os.path.join(REPO, 'app', 'index.html')
+NUEVA = '86723f82'   # la v7.112 subida (v7.113 · como v7104igual y v7107igual: sin APP ni IGUAL7111_HTML compara la versión para la que se escribió)
+def _nueva():
+    d = tempfile.mkdtemp(prefix='igual7111_')
+    for f in ('index.html', 'sw.js'):
+        open(os.path.join(d, f), 'wb').write(subprocess.run(['git', '-C', REPO, 'show', f'{NUEVA}:app/{f}'], capture_output=True, check=True).stdout)
+    return os.path.join(d, 'index.html')
+_h = os.environ.get('IGUAL7111_HTML') or os.environ.get('APP') or _nueva()
 HTML = os.path.join(_h, 'index.html') if os.path.isdir(_h) else os.path.abspath(_h)
 REF = '2a312312'   # la v7.111
 _CH = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'
