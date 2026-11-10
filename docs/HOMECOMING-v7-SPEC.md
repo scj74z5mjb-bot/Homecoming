@@ -5592,7 +5592,8 @@ Lo que toca una cifra (6bl.1, 6bl.2 y 6bl.3) lleva la garantía: una referencia 
 - Cómo se prueba: antes de subir, `git ls-tree -r` del commit no lista `app/presupuesto.html` ni `netlify/functions/sync.mjs`, y `netlify.toml` tiene las tres. Después de subir, `curl -sI` a la portada devuelve las tres cabeceras, `/presupuesto.html` da 404, `/api/sync/x` da 404 sin `x-hc-boveda` y `/api/cal/` sigue respondiendo como antes. Antes del cambio (10 nov): la portada no trae `x-robots-tag` ni `x-frame-options`, y `/presupuesto.html` da 200. **No comprobado:** cómo trata Netlify real una función que se quita (se mira con el `curl` después de subir).
 
 ### 6bl.6 · Código muerto (K069; sin cambio visible)
-- Se borran `stkCardHTML` (la tira de stickers que 6w.8 cambió por una fila), `achMissText` y las siete claves `ach_miss_*` en ES y EN, y el CSS `#gastoCaj` que deja 6bl.4. Dos commits.
+- Se borran `stkCardHTML` (la tira de stickers que 6w.8 cambió por una fila) y el CSS `#gastoCaj` que deja 6bl.4 (este, en el commit de 6bl.4).
+- `achMissText` y las siete claves `ach_miss_*` se quedan por ahora: dos pruebas viejas las leen (`v770/t70-p8.py` y `v765/t65-p28.py`). Se borran con esas pruebas después de la beta; tocarlas ahora es riesgo sin nada que se vea.
 - Cómo se prueba: `igual7112.py` (en los mismos estados que `igual7111.py`, la v7.113 muestra lo mismo que la v7.112, salvo 6bl.1 a 6bl.4) y la paridad del diccionario.
 
 ## 6bk, v7.112 (7 nov) · El PRO viaja con el respaldo entre teléfonos (6be.4; P116)
