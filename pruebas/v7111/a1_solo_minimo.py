@@ -16,7 +16,7 @@ La regla (6bf.2 «La base de los dos» + 6bj.1):
 Casos (reloj fijo en el día de cada uno):
   k558      el estado k558 de la Revisión (10 oct 2026; /mnt/project-files/revision/v7111-revision-xhigh-2026-11-06-guiones/tarjeta_estados.json.gz,
             k=558): dos préstamos con póliza, presupuesto ₡182,404 = mínimos de la base − ₡1, el préstamo 1 ya pagó su cuota (₡109,804).
-            «Solo el mínimo» = la referencia (₡4,946 en 2 meses); no termina antes ni cuesta menos que tu plan; sale int_same, sin ahorro
+            «Solo el mínimo» = la referencia (₡4,946 en 2 meses del plan = «en 1 mes» de calendario, v7.113 · 6bl.3: la referencia cuenta meses del plan y la prueba los pasa a calendario con V.cal); no termina antes ni cuesta menos que tu plan; sale int_same, sin ahorro
   k558_nov  los mismos números el 6 nov 2026 (el pago el 5 nov), con nombres propios: lo mismo
   k291      el estado k291 de la Revisión (31 ene 2027, k=291): una tarjeta, tu plan es solo el mínimo y un pago de ₡37,783.50 hoy: sale int_same
             (el número exacto no se juzga: ahí lo anotado, ₡22,705, es menor que lo estimado, ₡22,705.19)
@@ -139,7 +139,7 @@ async def main():
                            and rm >= rp and mB >= mA, vis)
                         ok(R, f'sale_int_same_sin_ahorro_{lang}', frase and not sb and rp == rm, vis)
                         if exacto:
-                            ok(R, f'solo_el_minimo_igual_a_la_referencia_{lang}', rm == Bref and mB == mBref, {'visto': [rm, mB], 'ref': [Bref, mBref]})
+                            ok(R, f'solo_el_minimo_igual_a_la_referencia_{lang}', rm == Bref and mB == V.cal(mBref), {'visto': [rm, mB], 'ref': [Bref, mBref]})
                         await S.cerrar()
                 except Exception as ex:
                     R['ok_sin_excepcion'] = False; R['excepcion'] = (type(ex).__name__ + ': ' + str(ex))[:400]; R['traza'] = traceback.format_exc()[-800:]
