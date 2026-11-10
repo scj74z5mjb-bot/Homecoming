@@ -665,3 +665,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 ## 10 nov
 - 00:54:23Z (cmsg_0133ZathTTJuAGqCPyYETvPGQA3beZ5pDtoShBeDypiDAN): «probé la 7.112 y funciona bien en el iPhone. Se comporta como yo espero».
 - 00:54:48Z (cmsg_0133ZathTTJuAGqCPyYETvPGGeiwFRVbV7MrXg7BcaN5mv): «Esa captura ya quedó bien, ya la probé y todo funcionó bien». Cierra P107 (la hoja con el teclado), sin captura.
+- 01:11:59Z (cmsg_0133ZathTTJuAGqCPyYETvPGNaymi8LTWoHM62fQVfcPLs): «Sip y todo 10/10». Probó «Contanos» por WhatsApp desde la app instalada (P010).
