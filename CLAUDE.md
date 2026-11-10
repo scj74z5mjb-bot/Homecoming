@@ -17,7 +17,7 @@ Prueba la app en su iPhone y manda capturas o grabaciones; leelas cuadro por cua
 - `docs/` — spec y decisiones.
 - `arte/aprobadas/` — las 20 ilustraciones finales (resolución completa). `arte/referencias-stickers/` — referencias de los stickers (las de Astra, 01–08; los 09–26 se hicieron con Weave).
 - `pruebas/` — scripts Playwright (ver abajo).
-- `servidor/boveda.mjs` — el servidor del respaldo cifrado (spec 6j): solo guarda paquetes cerrados. `netlify/functions/sync.mjs` lo publica en Netlify con Netlify Blobs (`package.json` en la raíz solo trae `@netlify/blobs`). `servidor/local.mjs` es la misma lógica en memoria para las pruebas.
+- `servidor/boveda.mjs` — el servidor del respaldo cifrado (spec 6j): solo guarda paquetes cerrados. `servidor/pausa/sync.mjs` lo publicaba en Netlify con Netlify Blobs; desde la v7.113 (spec 6bl.5) está fuera del sitio hasta que se encienda el respaldo (`package.json` en la raíz solo trae `@netlify/blobs`). `servidor/local.mjs` es la misma lógica en memoria para las pruebas.
 
 ## Reglas que no se rompen
 1. **El spec se actualiza antes que el código.** Todo cambio visual o de comportamiento se propone y Wilmer lo aprueba.
@@ -59,7 +59,7 @@ python v729test.py       # volver a donde estabas, hoja de deuda y de gasto del 
 python v734test.py       # Tu plata: lo que te queda y por semana cuadran con Hoy y el recibo, el orden cuando te pagan con ✓ de lo anotado, lo básico, quincena, calendario, consejos (usa assert, reloj fijo)
 python synctest.py       # respaldo cifrado: servidor, activar con clave de rescate, conectar con código, cambios a la vez en dos teléfonos, sin internet, sacar teléfonos, borrar (usa assert; levanta servidor/local.mjs con node)
 python v740test.py       # la casa de la bienvenida se mueve: piezas de día y de noche, reducir movimiento, 320/360 px, y fondo más piezas igual a la casa aprobada (usa assert)
-python presupuestocheck.py # borrador del presupuesto (app/presupuesto.html): matemática contra un modelo escrito desde el spec 6k, 512 escenarios; lo que espera decisión de Wilmer (D2, D7, D9) se lista aparte (usa assert)
+python presupuestocheck.py # borrador del presupuesto (borradores/presupuesto.html desde la v7.113; antes app/): matemática contra un modelo escrito desde el spec 6k, 512 escenarios; lo que espera decisión de Wilmer (D2, D7, D9) se lista aparte (usa assert)
 python presupuestotest.py  # borrador del presupuesto: montos con decimales, primer toque, un porcentaje, «Empezar con mis números», 320 px, etiquetas, CSV (usa assert)
 python syncfix.py        # arreglos del respaldo (v7.42–v7.43): la cuenta cuadra con la subida cortada, 404 que no es de la bóveda, logros, rotar la clave con respaldo en camino, Armá tu plan y hojas abiertas mientras llega lo del otro, lo borrado gana, service worker con errores, sin internet y con redirecciones (usa assert; cada caso falla con la versión anterior; SOLO=caso para uno)
 python seguridadtest.py  # datos de otro teléfono o de un archivo: planes con HTML, __proto__ o fechas rotas no se conectan ni se aplican, un plan bueno después sí; restaurar un idioma raro; montos infinitos; y aunque un dato malo ya esté adentro, esc() no lo ejecuta (usa assert; levanta servidor/local.mjs)
@@ -114,6 +114,7 @@ python v763/t14b.py      # v7.63, 14 A con céntimos: ₡35,000.40 al mes con m�
 python v763/t15b.py      # v7.63, P15: la densidad no cambia al acercar con dos dedos (visualViewport.scale 2 en Chromium; no comprobado en iPhone); sin zoom sí cambia (usa assert)
 python v763/t16.py       # v7.63, spec 8e 16 A: ct_debts1_b dice «Cuánto pagás al mes, si seguís así.» y en inglés «How much you pay each month, if you keep going.» (usa assert)
 python v763/t17.py       # v7.63, spec 8e 17 A: deshacer y rehacer en un campo de monto no pasan por la regla D3 («500» → «0» → deshacer da «500») (usa assert)
+python v7113/quincena16.py v7113/camino.py v7113/super.py v7113/k001_quincena.py v7113/k025_por_dia.py v7113/k040_pagadas.py v7113/igual7112.py v7113/pctdown.py v7113/meses.py  # v7.113 (spec 6bl): cajita del 16, camino hacia abajo, Súper, K001/K025/K040, igual a la v7.112 salvo 6bl, pctDown, meses de calendario (usan assert; se corren una por una)
 python v782test.py       # v7.82 (spec 6w): «Tu lista» en Progreso, el ahorro en Progreso, «Ver los {n} gastos del año», «Se va primero» en Hoy y la fila «Tus logros»; la escribió otro agente desde la spec, falla con la v7.81 (usa assert, reloj fijo; correr también con la letra angosta)
 python v782/aviso_logro.py # v7.82 (6w.11): un logro ganado en Progreso avisa con «Logro nuevo»; falla con 0b16d3dc (usa assert)
 python v782/fechaquieta.py # v7.82 (6w.12): fecha quieta en «Tu lista», la lista por fecha y «Se va primero» = la que termina antes, texto nuevo del recorrido; de otro agente, falla con fca724d8 (usa assert, reloj fijo)
