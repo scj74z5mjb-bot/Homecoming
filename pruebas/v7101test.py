@@ -38,7 +38,7 @@ Casos (uno por punto del spec; SOLO=id,id corre esos):
   grupo-igual    6ba.8 2    shBgGroup igual a la v7.100 (con gastos, pasado y sin monto)
   album-igual    6ba.8 3    shAlbum igual a la v7.100
   total-igual    6ba.8 5    shTotal con una deuda igual a la v7.100 (y con varias, control)
-  gasto-pro      6ba.8      shGasto se queda con su cajita de 6ba.3 7 («Monto», el monto, la fecha)
+  gasto-pro      6bl.4      (v7.113) shGasto sin cajita, como en la v7.100: `.big.pf-big` con el monto, `.pf-date` con la fecha, cero cajitas (antes: 6ba.8, con la cajita «Monto»)
   sin-cajitas    6ba.7–9    ninguna `.cajita` en las hojas que pasaron a filas o titular (control: Hoy sí tiene)
   desborde       6ba.7–9    a 320 × 568, día y noche, ES y EN: nada fuera de la hoja; rótulo y número de una fila sin tocarse
   idioma         6ba.5 + 6bb.2  la única clave nueva es bg_de_total; ES y EN con las mismas claves; las claves de 6ba.5 dicen lo mismo que en la v7.100;
@@ -777,13 +777,18 @@ async def c_total_igual(S, R):
 
 
 async def c_gasto_pro(S, R):
+    # v7.113 · spec 6bl.4 (Wilmer, 5 nov 06:47:34Z y 10 nov 02:28:02Z): la hoja de un gasto anotado vuelve a como era en la v7.100, sin cajita
+    # (reemplaza 6ba.3 fila 7, que pedía la cajita «Monto»): el monto grande en `.big.pf-big` y la fecha de dateWords en `.pf-date`, cero cajitas.
+    # La prueba nueva y más completa es v7113/super.py
     for lang, tema in (('es', 'light'), ('en', 'dark')):
         pg = await S.pagina(lang=lang, tema=tema, caso='gasto-pro')
         await hoja(pg, "shGasto('x1')")
         caj = await V(pg, 'cajitas()')
         dw = await pg.evaluate("()=>dateWords('2026-10-02')")
-        ok(R, f'cajita_monto_{lang}_{tema}', len(caj) == 1 and caj[0]['lab'] == await i18n(pg, 'f_amount', lang) and cifra(caj[0]['num']) == 35000 and caj[0]['sub'] == norm(dw),
-           {'cajitas': caj, 'fecha': dw})
+        big = await pg.evaluate("()=>{const e=document.querySelector('#sheetBody .big.pf-big');return e?e.innerText:null}")
+        fe = await pg.evaluate("()=>{const e=document.querySelector('#sheetBody .pf-date');return e?e.innerText:null}")
+        ok(R, f'monto_grande_sin_cajita_{lang}_{tema}', len(caj) == 0 and big is not None and cifra(big) == 35000 and fe is not None and norm(fe) == norm(dw),
+           {'cajitas': caj, 'big': big, 'fecha': fe, 'dateWords': dw})
 
 
 SIN_CAJITAS = [('mes', 'base', 'shMonth()'), ('mover', 'corto', 'shMove()'), ('historial', 'base', 'shPays()'), ('porque', 'base', 'shWhy()'),
