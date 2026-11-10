@@ -179,7 +179,7 @@ async def una(nueva, lang, W, R, pref):
     segunda = Q['q2p']
     R[f'info_{pref}quin'] = {'app': a['quin'], 'frase': a['qfrase'], 'modelo': Q and [Q['q1'], Q['qhp'], Q['move'], Q['short']]}
     # v7.95 · spec 6an: una sola cajita, la de hoy («Esta quincena · …», el número de q1' o q2' de hoy, «te falta» / «te queda»), sin rótulo encima ni frase debajo; la frase, en la hoja
-    hoy_q = primera + min(0, segunda) if Q['h'] == 1 else segunda + min(0, primera)   # spec 6an.5: del 1 al 15, q1' + mín(0, q2'); v7.95 · spec 6an.4.1 (Wilmer, 3 nov 14:29:15Z): del 16 en adelante arrastra lo que faltó en la primera
+    hoy_q = primera + min(0, segunda) if Q['h'] == 1 else queda   # spec 6bl.1, v7.113: del 16 al fin de mes la cajita es «Lo que te queda» (free − G, el mismo `queda` del modelo que compara el total); v7.95 · spec 6an.4.1 era segunda + mín(0, primera)   # spec 6an.5: del 1 al 15, q1' + mín(0, q2'); v7.95 · spec 6an.4.1 (Wilmer, 3 nov 14:29:15Z): del 16 en adelante arrastra lo que faltó en la primera
     R[f'ok_{pref}quin'] = (Q is not None and a['qeb'] is None and a['qph'] is None and a['quin'] == [
         f"{Tt['qn1'] if Q['h'] == 1 else Tt['qn2']} {sg(hoy_q)} {Tt['qfalta'] if hoy_q < 0 else Tt['qqueda']} ›"] and (
         (Q['move'] is not None and money(Q['move'], cur) in (a['qfrase'] or '')) or (Q['move'] is None and Q['short'] is None and not a['qfrase'])))
@@ -239,7 +239,7 @@ async def una(nueva, lang, W, R, pref):
     Qo = M.quincena(eo, H, parts, filas_peso(app))
     R[f'info_{pref}apagado'] = {'cajitas': o['cajitas'], 'doors': o['doors'], 'seal': o['seal'], 'card': o['card'], 'more': o['more'], 'quin': o['quin'],
                                 'modelo': {k: mo[k] for k in ('ok', 'on', 'card', 'M', 'X', 'Sg', 'O', 'G')}}
-    hoy_o = Qo['q1p'] + min(0, Qo['q2p']) if Qo and Qo['h'] == 1 else Qo['q2p'] + min(0, Qo['q1p']) if Qo else None   # spec 6an.5: del 1 al 15, q1' + mín(0, q2'); v7.95 · spec 6an: una sola cajita, la de hoy; 6an.4.1: del 16 en adelante, q2' + mín(0, q1')
+    hoy_o = Qo['q1p'] + min(0, Qo['q2p']) if Qo and Qo['h'] == 1 else qo if Qo else None   # spec 6bl.1, v7.113: del 16 al fin de mes es «Lo que te queda» (qo del modelo); antes q2' + mín(0, q1')   # spec 6an.5: del 1 al 15, q1' + mín(0, q2'); v7.95 · spec 6an: una sola cajita, la de hoy; 6an.4.1: del 16 en adelante, q2' + mín(0, q1')
     quin_o = Qo is not None and o['quin'] == [f"{Tt['qn1'] if Qo['h'] == 1 else Tt['qn2']} {sg(hoy_o)} {Tt['qfalta'] if hoy_o < 0 else Tt['qqueda']} ›"]
     R[f'ok_{pref}apagado'] = (o['seal'] == [44, 44] and any(d == f"{Tt['tag']} {Tt['row']} ›" for d in o['doors']) and o['paste']
                               and mo['ok'] is False and mo['on'] is False and mo['card'] is True and mo['G'] == 8000
