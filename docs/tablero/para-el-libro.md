@@ -661,3 +661,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 ## 9 nov
 - 07:09:18Z (cmsg_0133ZathTTJuAGqCPyYETvPGV5m55vmkfjbUNaBfUnoELw): «Retomemos todo… tener lista la aplicación de beta esta semana… no hay vuelta atrás». Revisión final con su otro LLM: antes de arreglar, decirle qué sí y qué no (P124). «quiero entregar un producto bastante pulido». 07:09:39Z: «Lunes 7 am, no pm».
 - 19:22:49Z (cmsg_0133ZathTTJuAGqCPyYETvPG6Rku9WongbSKPCwoQ8VEeX): «por dios, no estas leyendo ya eso estaba corregido!!!». K068 (setiembre) ya estaba decidido en 6r.6 el 26 oct. Lección: antes de abrir una fila que pide decisión de Wil, buscar en el spec si ya la tomó.
+
+## 10 nov
+- 00:54:23Z (cmsg_0133ZathTTJuAGqCPyYETvPGQA3beZ5pDtoShBeDypiDAN): «probé la 7.112 y funciona bien en el iPhone. Se comporta como yo espero».
+- 00:54:48Z (cmsg_0133ZathTTJuAGqCPyYETvPGGeiwFRVbV7MrXg7BcaN5mv): «Esa captura ya quedó bien, ya la probé y todo funcionó bien». Cierra P107 (la hoja con el teclado), sin captura.
