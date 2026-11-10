@@ -1,6 +1,6 @@
 # Lo que falta para la beta (10 nov, 06:50Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero) a las 06:50Z. **Faltan 27 filas.** La beta cierra la semana que viene (Wil, 06:47Z). En beta-prueba está la v7.112; la probaste y funciona.
+Sale de `docs/PENDIENTES.md` (claude/tablero) a las 06:50Z. **Faltan 28 filas.** La beta cierra la semana que viene (Wil, 06:47Z). En beta-prueba está la v7.112; la probaste y funciona.
 
 ## Ya decidiste (10 nov, 02:20Z)
 - P006 («¿Ya pagaste?») y P007 (el color) entran antes de la beta (06:47Z; cambia lo de las 02:20Z).
@@ -13,7 +13,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero) a las 06:50Z. **Faltan 27 filas.**
 
 ## App, sin esperarte
 1. La v7.113: P118, K063, K071, K072 y K073 (sacar la función del respaldo y el presupuesto viejo) y «Súper» sin cajita (P045).
-2. Después de la v7.113: P007 (el color) y P006 («¿Ya pagaste?»).
+2. Después de la v7.113: P125 (el aguinaldo, a fondo), P007 (el color) y P006 («¿Ya pagaste?»).
 3. K070: la prueba roja (el recorrido corrido 3 px con el teléfono acostado).
 4. K067 y K069: céntimos con montos enormes y código muerto.
 

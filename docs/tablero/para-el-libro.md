@@ -675,3 +675,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 03:29:42Z (cmsg_0133ZathTTJuAGqCPyYETvPGUJ9uJzjXWx7YvqVaiHUNzh): «A». Con menos de 1 % pagado, la barra del camino queda vacía y dice 0 % (K063; pregunta de la directora de las 03:29:16Z).
 - 03:30:25Z (cmsg_0133ZathTTJuAGqCPyYETvPGMMx1UtTYSCZBBYfR3QJNR8): «… y E». En el último mes del plan, «este mes» y «1 mes» (K071; pregunta de la directora de las 03:30:10Z).
 - 06:47:00Z (cmsg_0133ZathTTJuAGqCPyYETvPGX71zBiExC6f1UPhxBfNKA5): «dale a lo de los colores y todo bien metamos las dos cosas igual vamos a terminar la otra semana». P006 («¿Ya pagaste?») y P007 (el color) vuelven a antes de la beta; reemplaza su tarjeta de las 02:20:08Z. La beta cierra la semana del 16 nov.
+- 06:54:18Z (cmsg_0133ZathTTJuAGqCPyYETvPG8F2xR8yLabbFexGJgmRz82): «pongamos buen detalle en la parte y números del aguinaldo, el beta va a estar apenas para esas fechas» (P125).
