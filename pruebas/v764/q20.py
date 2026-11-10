@@ -5,7 +5,7 @@ confirmación (lo que se mide abajo es lo mismo, en la hoja); en Progreso ya no 
 
 Qué mide, con EST (dos pagos de septiembre; el último anotado es el del Préstamo, ₡45,000), a 390 y 320 en español, 375 y 440×956 en inglés,
 390 de noche:
-  - la fila de eb_way (botón) trae way_pct con el % de mi modelo (3 %) y, dentro, una barra de 17 a 19 px de alto y de la mitad del ancho de la
+  - la fila de eb_way (botón) trae way_pct con el % de mi modelo (2 % desde la v7.113, spec 6bl.2: 2.94 % hacia abajo; antes 3 %) y, dentro, una barra de 17 a 19 px de alto y de la mitad del ancho de la
     fila o más, debajo del texto del rótulo; tocarla abre su hoja (título eb_way);
   - en la tarjeta de pagos (título history), «Deshacer el último pago» (undo_pay) es lo último de la tarjeta (ningún botón de la tarjeta queda
     más abajo) y es una fila: el 70 % del ancho de la tarjeta o más;
@@ -20,7 +20,7 @@ Supuestos: la barra es un elemento sin texto con ese alto; la caja del recorrido
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v764 import (EST, a_pestana, abierta, cerrar_hoja, confirmacion_abierta, esperar, estado_app, js, money, pct_camino, solo_este, t,  # noqa: E402
+from _v764 import (EST, a_pestana, abierta, cerrar_hoja, confirmacion_abierta, esperar, estado_app, js, money, pct_camino_entero, solo_este, t,  # noqa: E402
                    titulo_hoja, tocar_marcado)
 
 FILA_JS = r"""
@@ -50,7 +50,7 @@ async def caso(nueva):
         est = EST(lang=lang, theme=tema)
         ctx, pg, errs = await nueva(W=W, H=H, est=est)
         await a_pestana(pg, 'progress')
-        wp = await t(pg, 'way_pct', pct=round(pct_camino(est)))
+        wp = await t(pg, 'way_pct', pct=pct_camino_entero(est))   # v7.113 · spec 6bl.2: hacia abajo (antes round(): 2.94 % daba 3)
         f = await pg.evaluate(js(FILA_JS), [await t(pg, 'eb_way'), wp])
         R[f'info_{k}_fila'] = f
         R[f'ok_control_{k}_fila_del_camino'] = f is not None
