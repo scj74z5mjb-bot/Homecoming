@@ -2,3 +2,12 @@
 [build]
   publish = "app"
   command = ""
+
+# v7.113 · spec 6bl.5 punto 3 (U1, prueba 6) · solo en beta-prueba y lo que sale de ella: el noindex NO viaja a main (spec, «Antes de pasar cualquier cosa a main»).
+# Sin [headers.values] Netlify descarta la regla sin avisar.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
