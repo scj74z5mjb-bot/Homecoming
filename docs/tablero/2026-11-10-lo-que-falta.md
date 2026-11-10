@@ -1,6 +1,6 @@
 # Lo que falta para la beta (10 nov, 02:30Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero) a las 02:30Z. **Faltan 23 filas.** En beta-prueba está la v7.112; la probaste y funciona.
+Sale de `docs/PENDIENTES.md` (claude/tablero) a las 02:30Z. **Faltan 24 filas.** En beta-prueba está la v7.112; la probaste y funciona.
 
 ## Ya decidiste (10 nov, 02:20Z)
 - P006 y P007 van justo después de la beta.
@@ -12,7 +12,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero) a las 02:30Z. **Faltan 23 filas.**
 - Al final: P124, tu revisión con el otro LLM.
 
 ## App, sin esperarte
-1. La v7.113: P118, K063 y K071.
+1. La v7.113: P118, K063, K071, K072 (sacar la función del respaldo) y «Súper» sin cajita (P045).
 2. K070: la prueba roja (el recorrido corrido 3 px con el teléfono acostado).
 3. K067 y K069: céntimos con montos enormes y código muerto.
 

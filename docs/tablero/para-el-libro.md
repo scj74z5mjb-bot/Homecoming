@@ -671,3 +671,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
   - 02:20:17Z (cmsg_0133ZathTTJuAGqCPyYETvPG1kv34tC7KAJArYLYCLouS5): «L · Lo que te queda del mes» para la cajita «Esta quincena» (P118).
   - 02:20:20Z (cmsg_0133ZathTTJuAGqCPyYETvPGVhFCP7BZ4Z2VnR17H5DecN): «Hacia abajo, como cada deuda» para «Cuánto del camino llevás» (K063).
   - 02:20:32Z (cmsg_0133ZathTTJuAGqCPyYETvPGSKx9s13sTvHx2pfLKJafdF): «Meses de calendario en todo» (K071). Cambia la regla F2 del 14 oct.
+- 02:28:02Z (cmsg_0133ZathTTJuAGqCPyYETvPGVPTF9UZEfJUDpcrRJDT3Hg): «si metelo con opus, llevamos 27 de usage entonces da igual solo quiero terminar». Sí a la pregunta de las 02:25:48Z: la función del respaldo sale del sitio (K072; cambia una línea de U1 del 6 oct) y «Súper» queda sin cajita (P045, P104). Las dos en la v7.113, construida por App.
