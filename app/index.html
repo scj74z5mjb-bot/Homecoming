@@ -4066,7 +4066,7 @@ function shMore(){openSheet(`<h3>${t('set_more')}</h3>
 
 /* ---------- respaldo cifrado (spec 6j, v7.37) ----------
    La clave de rescate (20 bytes al azar, 32 letras y números) es la llave: de ella salen con HKDF el número de la bóveda, la contraseña
-   del servidor y la llave AES-GCM. El servidor (netlify/functions/sync.mjs) solo guarda el paquete cerrado. Dos teléfonos que cambian a la
+   del servidor y la llave AES-GCM. El servidor (servidor/pausa/sync.mjs; fuera del sitio desde la v7.113, spec 6bl.5) solo guarda el paquete cerrado. Dos teléfonos que cambian a la
    vez se juntan con la última versión común (fusión de tres vías): registros uno por uno, saldos que suman lo que bajó en cada uno. */
 const SYNC_KEY=KEY+'.sync',API=(window.HC_API||(/^https?:$/.test(location.protocol)?location.origin:''))+'/api/sync';
 const SH_KEYS=['salary','hours','essentials','payday','budget','method','planDone','debts','fund','yearly','aguinaldo','aguiYear','payments','cur','earned','dismissed','onbGone','onbNo','pro'] /* v7.112 · spec 6bk.1 (6be.4) · el PRO viaja entre teléfonos */; /* 23 · cómo era la de la bienvenida, para el error de dedo en los dos teléfonos; onbNo: la quitaste a mano (revisión de v7.55, e23-05) */ /* v7.51 · R2-08 · el año del aguinaldo viaja con el monto */
