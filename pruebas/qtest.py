@@ -689,16 +689,32 @@ _CORTO = {'enero': 'ene.', 'febrero': 'feb.', 'marzo': 'mar.', 'abril': 'abr.', 
 
 
 def _fin5(fin):
-    """«3 meses (diciembre de 2026)» (planEndLabel) → «Terminás dic. 2026 en 3 meses» (la cajita «Terminás» del paso 5; fecha corta desde v7.60.2 p21 B, la tabla de meses está aquí, no sale del código)."""
-    m = re.fullmatch(r'(\d+) (mes|meses) \((\w+) de (\d{4})\)', fin or '')
-    return f'Terminás {_CORTO[m.group(3)]} {m.group(4)} en {m.group(1)} {m.group(2)}' if m else '\u0000sin fecha'
+    """«en 3 meses (diciembre de 2026)» (planEndLabel) → «Terminás dic. 2026 en 3 meses» (la cajita «Terminás» del paso 5; fecha corta desde v7.60.2 p21 B, la tabla de meses está aquí, no sale del código)."""
+    # v7.113 · spec 6bl.3: planEndLabel ya dice «en 3 meses (…)», «en 1 mes (…)» o «este mes (…)» (N de calendario) y la cajita «Terminás» del paso 5 lo repite igual
+    m = re.fullmatch(r'(este mes|en 1 mes|en \d+ meses) \((\w+) de (\d{4})\)', fin or '')
+    return f'Terminás {_CORTO[m.group(2)]} {m.group(3)} {m.group(1)}' if m else '\u0000sin fecha'
+
+
+def _n_de_calendario(texto):
+    """v7.113 · spec 6bl.3: el N de «Terminás {mes corto} {año} en N meses» es (mes de esa fecha) − (este mes), contado aquí con el reloj de la máquina
+    (esta prueba no fija el reloj); «este mes» es 0 y «en 1 mes» es 1. Así la prueba falla con N = meses del plan (uno de más), aunque la fecha y el N
+    salgan de la misma cuenta equivocada."""
+    import datetime
+    m = re.search(r'Terminás (\S+) (\d{4}) (este mes|en 1 mes|en (\d+) meses)', texto or '')
+    if not m or m.group(1) not in _CORTO.values():
+        return False
+    i = list(_CORTO.values()).index(m.group(1))
+    hoy = datetime.date.today()
+    n = 0 if m.group(3) == 'este mes' else 1 if m.group(3) == 'en 1 mes' else int(m.group(4))
+    return int(m.group(2)) * 12 + i - (hoy.year * 12 + hoy.month - 1) == n
 
 
 def cuadra(p5, g):
     """Regla 10: lo que dijo el paso 5 es lo que queda guardado (total, cada deuda, fecha de fin)."""
     return {'ok_total_igual': p5['total'] == g['budget'] == g['plan_ui'],
             'ok_cada_deuda_igual': sorted(f[:2] for f in p5['filas']) == sorted(g['filas']),
-            'ok_fecha_igual': bool(g['fin']) and _fin5(g['fin']) in p5['texto']}   # v7.60.2 · «Terminás {mes de año} en N meses» (la cajita) dice lo mismo que planEndLabel «N meses ({mes de año})»
+            'ok_fecha_igual': bool(g['fin']) and _fin5(g['fin']) in p5['texto'],
+            'ok_n_de_calendario': _n_de_calendario(p5['texto'])}   # v7.60.2 · «Terminás {mes de año} en N meses» (la cajita) dice lo mismo que planEndLabel «N meses ({mes de año})»
 
 
 async def plan_k22(pg, bien, deudas, mas, fondo='0'):
