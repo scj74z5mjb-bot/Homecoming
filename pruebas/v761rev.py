@@ -77,6 +77,12 @@ HOY = '2026-10-14'
 NOTAS = []  # observaciones que no hacen fallar la prueba (el spec no las fija)
 MES = {'es': 'enero febrero marzo abril mayo junio julio agosto setiembre octubre noviembre diciembre'.split(), 'en': 'January February March April May June July August September October November December'.split()}
 ABR = {'es': 'ene. feb. mar. abr. may. jun. jul. ago. set. oct. nov. dic.'.split(), 'en': 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()}
+def en_cal(r, lang):
+    """v7.113 · spec 6bl.3 (opción A): «este mes» / «en 1 mes» / «en N meses» con N = meses del plan − 1 (los meses de calendario hasta la fecha)."""
+    n = FQ.n_calendario(r)
+    return ('este mes' if n == 0 else 'en 1 mes' if n == 1 else f'en {n} meses') if lang == 'es' else ('this month' if n == 0 else 'in 1 month' if n == 1 else f'in {n} months')
+
+
 def fecha(ym, lang, corta):  # ym = 'AAAA-MM'
     y, m = map(int, ym.split('-'))
     return f"{ABR[lang][m-1]} {y}" if corta else (f"{MES[lang][m-1]} de {y}" if lang == 'es' else f"{MES[lang][m-1]} {y}")
@@ -259,9 +265,10 @@ async def leer_tuplan(pg, lang):
     cand = re.findall(r'Lo de más va a (.+?)\. ' if lang == 'es' else r'What you add on top goes to (.+?)\. ', t + ' ')
     cand = [x for x in cand if x not in ('one debt at a time', 'una sola deuda a la vez')]  # en inglés la frase de arriba («...goes to one debt at a time.») empieza igual
     va = re.match(r'(.*)', cand[-1]) if cand else None
-    n = re.search(r'Terminás todo en unos (\d+) meses' if lang == 'es' else r'Everything is paid in about (\d+) months', t)
+    # v7.113 · spec 6bl.3 (opción A): N de calendario; con 0 y 1 la frase no lleva número: «Terminás todo este mes.» / «Terminás todo en 1 mes.»
+    n = re.search(r'Terminás todo (?:en unos (\d+) meses|(este mes)|en (1) mes)' if lang == 'es' else r'Everything is paid (?:in about (\d+) months|(this month)|in (1) month)', t)
     nombres = re.split(r' y | and |, ', va.group(1)) if va else []  # Tu plan puede nombrar dos: «Lo de más va a A y B» (la primera se paga este mes y lo que sobra pasa a la segunda)
-    return dict(txt=t, va_a=va.group(1) if va else None, nombres=nombres, n=int(n.group(1)) if n else None)
+    return dict(txt=t, va_a=va.group(1) if va else None, nombres=nombres, n=(int(n.group(1) or n.group(3) or 0) if n else None))
 async def leer_ysi(pg, monto):
     await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(450)
     await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(300)
@@ -411,7 +418,7 @@ async def caso_paso5(b, c, lang):
     # el mes y los meses de «Terminás» (F2), con el modelo aparte
     r = FQ.terminas([FQ.deuda(d['id'], d['balance'], d['apr'], d['min']) for d in est['hoy']], [FQ.pago_normal(x['debt'], x['date'], x['total'], x['interest'], 0, x['extra']) for x in est['ps']], HOY, est['bud'], est['met'], h4=True, h8=True)   # h4: 8e.5; h8: 8e.9
     if r['ok'] and r['N']:
-        qv, qh = fecha(r['fin'], lang, True), (f"en {r['N']} meses" if lang == 'es' else f"in {r['N']} months")
+        qv, qh = fecha(r['fin'], lang, True), en_cal(r, lang)   # v7.113 · spec 6bl.3: N de calendario (meses del plan − 1); «este mes» y «en 1 mes» con 0 y 1
         out['quiero_terminas'] = [qv, qh]; ok([v['end'], v['endh']] == [qv, qh], f'«Terminás»: la app dice {v["end"]} {v["endh"]} y el modelo da {qv} {qh}')
     ok(not errs, f'errores de consola: {errs}')
     out['ok'] = not fallas; out['fallas'] = fallas; out['notas'] = notas; NOTAS.extend((c['id'] + '/' + lang, n) for n in notas); print(json.dumps(out, ensure_ascii=False)); return fallas
@@ -439,8 +446,8 @@ async def caso_f5a(b, c, lang, control=False):
     t2 = await pg.evaluate("()=>document.getElementById('wBudgetR').textContent.trim()"); mins = await pg.evaluate("()=>wizMins(wizAll())")
     A2 = FQ.terminas(hoy, pgs, HOY, mins, est['met'], f5='A', h4=True, h8=True); B2 = FQ.terminas(hoy, pgs, HOY, mins, est['met'], f5='B')
     errs = list(pg.errs); await pg.context.close()
-    f5 = lambda r, l: (fecha(r['fin'], l, True), f"en {r['N']} meses" if l == 'es' else f"in {r['N']} months")
-    f2 = lambda r, l: f"{r['N']} meses ({fecha(r['fin'], l, False)})" if l == 'es' else f"{r['N']} months ({fecha(r['fin'], l, False)})"
+    f5 = lambda r, l: (fecha(r['fin'], l, True), en_cal(r, l))   # v7.113 · spec 6bl.3: meses de calendario
+    f2 = lambda r, l: f"{en_cal(r, l)} ({fecha(r['fin'], l, False)})"
     out = dict(caso=c['id'], lang=lang, paso5=[v['v'], v['h']], A5=[A5['N'], A5['fin']], B5=[B5['N'], B5['fin']], paso2=t2, A2=[A2['N'], A2['fin']], B2=[B2['N'], B2['fin']], mins=mins); fallas = []
     def ok(cond, msg):
         if not cond: fallas.append(msg)
