@@ -666,7 +666,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 00:54:23Z (cmsg_0133ZathTTJuAGqCPyYETvPGQA3beZ5pDtoShBeDypiDAN): «probé la 7.112 y funciona bien en el iPhone. Se comporta como yo espero».
 - 00:54:48Z (cmsg_0133ZathTTJuAGqCPyYETvPGGeiwFRVbV7MrXg7BcaN5mv): «Esa captura ya quedó bien, ya la probé y todo funcionó bien». Cierra P107 (la hoja con el teclado), sin captura.
 - 01:11:59Z (cmsg_0133ZathTTJuAGqCPyYETvPGNaymi8LTWoHM62fQVfcPLs): «Sip y todo 10/10». Probó «Contanos» por WhatsApp desde la app instalada (P010).
-- 02:20:08Z a 02:20:32Z, las 4 tarjetas del hilo «Terminar la beta con Fable», todas en la recomendada (comprobado en el hilo, elegidas por Wil):
+- 02:20:08Z a 02:20:32Z, las 4 tarjetas del hilo «Terminar la beta», todas en la recomendada (comprobado en el hilo, elegidas por Wil):
   - 02:20:08Z (cmsg_0133ZathTTJuAGqCPyYETvPGAB6bBtBCo5a8WjyhpoG3GX): «Las dos justo después de la beta». P006 («¿Ya pagaste?») y P007 (el color) pasan a después.
   - 02:20:17Z (cmsg_0133ZathTTJuAGqCPyYETvPG1kv34tC7KAJArYLYCLouS5): «L · Lo que te queda del mes» para la cajita «Esta quincena» (P118).
   - 02:20:20Z (cmsg_0133ZathTTJuAGqCPyYETvPGVhFCP7BZ4Z2VnR17H5DecN): «Hacia abajo, como cada deuda» para «Cuánto del camino llevás» (K063).

@@ -241,7 +241,7 @@ async function contraste(page) {
     if (W === 440) {
       const y = await page.evaluate(() => document.querySelector('.card').getBoundingClientRect().top + scrollY);
       ok('C7) la primera tarjeta empieza antes de y=260 (440)', y < 260, { y: Math.round(y) });
-      await page.click('.card[data-id="P007"]');
+      await page.click('.card[data-id="K001"]');
       await page.waitForSelector('#velo:not([hidden])');
       const b2 = await botones(page, W);
       ok('h) botones del detalle enteros, de 40 px o más (440)', b2.malos.length === 0, b2);
@@ -264,13 +264,13 @@ async function contraste(page) {
   console.log('\n== mover y guardar (440, día)');
   {
     const { ctx, page, errores } = await abrir(browser, T);
-    await mover(page, 'P006', 'hecho');
+    await mover(page, 'K017', 'hecho');
     const L = await ops(page);
-    const w = L.find(x => x.op === 'set' && x.path === 'movidas/P006');
-    ok('d) la base recibió movidas/P006 con col hecho', !!w && w.data.col === 'hecho' && w.data.desde === 'por-hacer' && /^\d{4}-\d\d-\d\dT.*Z$/.test(w.data.at) && !('nota' in w.data), w);
-    ok('d) P006 está ahora en Hecho', (await colDe(page, 'P006')) === 'hecho');
+    const w = L.find(x => x.op === 'set' && x.path === 'movidas/K017');
+    ok('d) la base recibió movidas/K017 con col hecho', !!w && w.data.col === 'hecho' && w.data.desde === 'por-hacer' && /^\d{4}-\d\d-\d\dT.*Z$/.test(w.data.at) && !('nota' in w.data), w);
+    ok('d) K017 está ahora en Hecho', (await colDe(page, 'K017')) === 'hecho');
     ok('una sola suscripción y ninguna escritura al cargar', (await nSnap(page)) === 1 && L.filter(x => x.op === 'set' || x.op === 'delete').length === 1, L.map(x => x.op));
-    ok('C6) aviso «P006 pasó a Hecho» con Deshacer', (await toastVisible(page)) === 'P006 pasó a Hecho' && (await page.textContent('#toast-b')) === 'Deshacer');
+    ok('C6) aviso «K017 pasó a Hecho» con Deshacer', (await toastVisible(page)) === 'K017 pasó a Hecho' && (await page.textContent('#toast-b')) === 'Deshacer');
     const t0 = Date.now();
     await page.waitForFunction(() => document.getElementById('toast').hidden, null, { timeout: 9000 });
     const dur = Date.now() - t0;
@@ -280,27 +280,27 @@ async function contraste(page) {
   }
   {
     const { ctx, page, errores } = await abrir(browser, T);
-    await mover(page, 'P006', 'hecho');
+    await mover(page, 'K017', 'hecho');
     await page.click('#toast-b');
     await page.waitForTimeout(250);
     const L = await ops(page);
-    ok('C6) Deshacer devuelve la tarjeta y borra el documento', (await colDe(page, 'P006')) === 'por-hacer' && L.some(x => x.op === 'delete' && x.path === 'movidas/P006'), L.map(x => x.op));
+    ok('C6) Deshacer devuelve la tarjeta y borra el documento', (await colDe(page, 'K017')) === 'por-hacer' && L.some(x => x.op === 'delete' && x.path === 'movidas/K017'), L.map(x => x.op));
     ok('a) 0 errores (deshacer)', errores.length === 0, errores);
     await ctx.close();
   }
   {
-    const seed = { P007: { col: 'no-lo-quiero', desde: 'por-hacer', at: '2026-10-29T12:00:00.000Z', nota: 'ya no va' } };
+    const seed = { K001: { col: 'no-lo-quiero', desde: 'por-hacer', at: '2026-10-29T12:00:00.000Z', nota: 'ya no va' } };
     const { ctx, page, errores } = await abrir(browser, T, { seed });
-    ok('e) con la base sembrada, P007 sale en Ya no lo quiero', (await colDe(page, 'P007')) === 'no-lo-quiero');
-    const marca = await page.evaluate(() => { const m = document.querySelector('.card[data-id="P007"] .mov'); return m && m.textContent; });
-    ok('e) P007 lleva la marquita', marca === 'movida, falta anotarla', marca);
-    await abrirDetalle(page, 'P007');
+    ok('e) con la base sembrada, K001 sale en Ya no lo quiero', (await colDe(page, 'K001')) === 'no-lo-quiero');
+    const marca = await page.evaluate(() => { const m = document.querySelector('.card[data-id="K001"] .mov'); return m && m.textContent; });
+    ok('e) K001 lleva la marquita', marca === 'movida, falta anotarla', marca);
+    await abrirDetalle(page, 'K001');
     ok('A2) el detalle muestra la nota guardada', (await page.textContent('#hoja')).includes('ya no va'));
     await page.click('#hoja [data-mover="por-hacer"]');
     await page.waitForTimeout(150);
     const L = await ops(page);
-    ok('f) devolver P007 a Por hacer borra el documento', L.some(x => x.op === 'delete' && x.path === 'movidas/P007'), L);
-    ok('f) P007 vuelve a Por hacer y sin marquita', (await colDe(page, 'P007')) === 'por-hacer' && !(await page.$('.card[data-id="P007"] .mov')));
+    ok('f) devolver K001 a Por hacer borra el documento', L.some(x => x.op === 'delete' && x.path === 'movidas/K001'), L);
+    ok('f) K001 vuelve a Por hacer y sin marquita', (await colDe(page, 'K001')) === 'por-hacer' && !(await page.$('.card[data-id="K001"] .mov')));
     ok('a) 0 errores (sembrada)', errores.length === 0, errores);
     await ctx.close();
   }
@@ -308,11 +308,11 @@ async function contraste(page) {
   console.log('\n== A1: lo que no se guardó no parece guardado');
   {
     const { ctx, page, errores } = await abrir(browser, T, { failCode: 'invalid_argument' });
-    await mover(page, 'P006', 'hecho');
+    await mover(page, 'K017', 'hecho');
     await page.waitForTimeout(300);
-    ok('A1) la escritura falla: la tarjeta vuelve a su columna', (await colDe(page, 'P006')) === 'por-hacer');
+    ok('A1) la escritura falla: la tarjeta vuelve a su columna', (await colDe(page, 'K017')) === 'por-hacer');
     const av = await textoAviso(page);
-    ok('A1) aviso «No se guardó: P006 a Hecho.»', av.length === 1 && av[0] === 'No se guardó: P006 a Hecho.', av);
+    ok('A1) aviso «No se guardó: K017 a Hecho.»', av.length === 1 && av[0] === 'No se guardó: K017 a Hecho.', av);
     ok('A1) con botón Reintentar', (await page.locator('#avisos [data-accion]').textContent()) === 'Reintentar');
     ok('A1) el aviso del «pasó a» no queda', (await toastVisible(page)) === null);
     await page.waitForTimeout(6500);
@@ -321,18 +321,18 @@ async function contraste(page) {
     await page.click('#avisos [data-accion]');
     await page.waitForTimeout(300);
     const L = await ops(page);
-    ok('A1) Reintentar guarda: la tarjeta pasa a Hecho y el aviso se va', (await colDe(page, 'P006')) === 'hecho' && (await textoAviso(page)).length === 0 && L.filter(x => x.op === 'set-ok').length === 1, L.map(x => x.op));
+    ok('A1) Reintentar guarda: la tarjeta pasa a Hecho y el aviso se va', (await colDe(page, 'K017')) === 'hecho' && (await textoAviso(page)).length === 0 && L.filter(x => x.op === 'set-ok').length === 1, L.map(x => x.op));
     ok('a) 0 errores (A1)', errores.length === 0, errores);
     await ctx.close();
   }
   {
     const { ctx, page, errores } = await abrir(browser, T, { failCode: 'unavailable' });
-    await mover(page, 'P006', 'hecho');
+    await mover(page, 'K017', 'hecho');
     await page.waitForTimeout(300);
-    ok('A1) unavailable: al principio la tarjeta se queda y hay un solo intento', (await colDe(page, 'P006')) === 'hecho' && (await ops(page)).filter(x => x.op === 'set').length === 1);
+    ok('A1) unavailable: al principio la tarjeta se queda y hay un solo intento', (await colDe(page, 'K017')) === 'hecho' && (await ops(page)).filter(x => x.op === 'set').length === 1);
     await page.waitForTimeout(3400);
     const L = await ops(page);
-    ok('A1) unavailable: un solo reintento solo, y después la tarjeta vuelve con aviso', L.filter(x => x.op === 'set').length === 2 && (await colDe(page, 'P006')) === 'por-hacer' && (await textoAviso(page))[0] === 'No se guardó: P006 a Hecho.', L.map(x => x.op));
+    ok('A1) unavailable: un solo reintento solo, y después la tarjeta vuelve con aviso', L.filter(x => x.op === 'set').length === 2 && (await colDe(page, 'K017')) === 'por-hacer' && (await textoAviso(page))[0] === 'No se guardó: K017 a Hecho.', L.map(x => x.op));
     await ctx.close();
   }
   {
@@ -340,9 +340,9 @@ async function contraste(page) {
     ok('g) con use = null la página se dibuja', (await page.locator('.card').count()) === LISTA.length);
     const av0 = await textoAviso(page);
     ok('A1) use = null: aviso fijo «Esta vista no guarda. Abrila en claude.ai.»', av0.length === 1 && av0[0] === 'Esta vista no guarda. Abrila en claude.ai.', av0);
-    await mover(page, 'P006', 'en-curso');
+    await mover(page, 'K017', 'en-curso');
     await page.waitForTimeout(200);
-    ok('A1) use = null: la tarjeta no se queda movida', (await colDe(page, 'P006')) === 'por-hacer');
+    ok('A1) use = null: la tarjeta no se queda movida', (await colDe(page, 'K017')) === 'por-hacer');
     ok('A1) use = null: el aviso sigue y no hay escrituras', (await textoAviso(page)).length === 1 && (await ops(page)).length === 0);
     ok('g) no hay errores', errores.length === 0, errores);
     await ctx.close();
@@ -357,7 +357,7 @@ async function contraste(page) {
   console.log('\n== A2: el porqué de Después y Ya no lo quiero');
   {
     const { ctx, page, errores } = await abrir(browser, T);
-    await abrirDetalle(page, 'P007');
+    await abrirDetalle(page, 'K001');
     await page.click('#hoja [data-mover="no-lo-quiero"]');
     ok('A2) aparece el campo «¿Por qué? (opcional)»', (await page.textContent('#hoja label')) === '¿Por qué? (opcional)' && (await page.locator('#nota').count()) === 1);
     ok('A2) el botón dice «Mover a Ya no lo quiero» y todavía no se guardó nada', (await page.textContent('#hoja [data-confirmar]')) === 'Mover a Ya no lo quiero' && (await ops(page)).length === 0);
@@ -368,13 +368,13 @@ async function contraste(page) {
     await page.waitForTimeout(150);
     const w = (await ops(page)).find(x => x.op === 'set');
     ok('A2) la nota llega en el set, recortada a 200', !!w && w.data.col === 'no-lo-quiero' && w.data.desde === 'por-hacer' && w.data.nota === larga.slice(0, 200) && w.data.nota.length === 200, w);
-    await mover(page, 'P006', 'despues', '');
+    await mover(page, 'K017', 'despues', '');
     const w2 = (await ops(page)).filter(x => x.op === 'set')[1];
     ok('A2) Después sin nota: el documento no trae `nota`', !!w2 && w2.data.col === 'despues' && !('nota' in w2.data) && JSON.stringify(Object.keys(w2.data).sort()) === '["at","col","desde"]', w2);
     await mover(page, 'P059', 'despues', '  por ahora no  ');
     const w3 = (await ops(page)).filter(x => x.op === 'set')[2];
     ok('A2) la nota se recorta de espacios', !!w3 && w3.data.nota === 'por ahora no', w3);
-    await abrirDetalle(page, 'P007');
+    await abrirDetalle(page, 'K001');
     ok('A2) «Volver» deja la hoja como estaba', true);
     await page.click('#hoja [data-cerrar]');
     ok('a) 0 errores (A2)', errores.length === 0, errores);
@@ -384,8 +384,8 @@ async function contraste(page) {
   console.log('\n== datos raros, lista que cambió, conexión, cola');
   {
     const seed = {
-      P006: { col: 'archivada', desde: 'por-hacer', at: 'x' },
-      P007: { col: 'toString', desde: 'por-hacer', at: 'x' },
+      K017: { col: 'archivada', desde: 'por-hacer', at: 'x' },
+      K001: { col: 'toString', desde: 'por-hacer', at: 'x' },
       P009: { col: '__proto__', desde: 'por-hacer', at: 'x' },
       P010: { col: 'constructor', desde: 'por-hacer' },
       P013: { col: 5 }, P031: { foo: 1 },
@@ -418,13 +418,13 @@ async function contraste(page) {
   }
   {
     const { ctx, page, errores } = await abrir(browser, T, { writeDelay: 1600 });
-    await mover(page, 'P006', 'hecho');
-    await mover(page, 'P006', 'en-curso');
-    await mover(page, 'P006', 'por-hacer');
+    await mover(page, 'K017', 'hecho');
+    await mover(page, 'K017', 'en-curso');
+    await mover(page, 'K017', 'por-hacer');
     await page.waitForTimeout(4200);
     const L = (await ops(page)).map(x => x.op + (x.data ? ' ' + x.data.col : ''));
     ok('C4) una escritura a la vez y solo la última (set, set-ok, delete, delete-ok)', JSON.stringify(L) === JSON.stringify(['set hecho', 'set-ok', 'delete', 'delete-ok']), L);
-    ok('C4) la tarjeta quedó en su columna de la lista y sin errores', (await colDe(page, 'P006')) === 'por-hacer' && errores.length === 0, errores);
+    ok('C4) la tarjeta quedó en su columna de la lista y sin errores', (await colDe(page, 'K017')) === 'por-hacer' && errores.length === 0, errores);
     await ctx.close();
   }
 
