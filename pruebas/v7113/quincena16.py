@@ -19,6 +19,9 @@ Casos (salario ₡1,000,000; días 1, 10, 15, 16, 20 y 31 de oct 2026, reloj fij
   dos_cortas    las dos cortas (básico 800,000, a1 300,000, ahorro 400,000): q1' −100,000, q2' −100,000; queda −200,000.
   dos_sobra     las dos con sobra (a1 500,000, ahorro 100,000): q1' 300,000, q2' 200,000; queda 500,000.
   impar         lo básico impar (400,001: e1 200,000, e2 200,001), a1 700,000, ahorro 150,000: q1' 500,000, q2' −50,001; queda 449,999.
+  cero          «Lo que te queda» en ₡0 exacto (básico 400,000, a1 700,000, ahorro 600,000): q1' 500,000, q2' −500,000; queda 0. Del 16 en adelante la cajita
+                dice «₡0» y «te queda» (6an.1: «te falta» solo si el número es menor que 0); el 1, 10 y 15 q1' + mín(0, q2') también da 0.
+                Cierra el hueco mq5 de la Revisión del 10 nov («te falta» también con ₡0 no hacía fallar nada).
   noche_en      el caso sobra_corta en inglés, de noche, a 320 (el resto, en español de día a 390). Los días 10 y 20 en inglés.
 
 Falla con la v7.112 del 16 en adelante donde la primera tuvo sobra (q1' > 0): v7.112 da q2' + mín(0, q1') = q2', no lo que te queda (sobra_corta,
@@ -41,6 +44,7 @@ CASOS_DATOS = {
     'dos_cortas':  (800000, 300000, 400000),
     'dos_sobra':   (400000, 500000, 100000),
     'impar':       (400001, 700000, 150000),
+    'cero':        (400000, 700000, 600000),
 }
 TX = {
     'es': {'eb1': 'Esta quincena · del 1 al 15', 'eb2': 'Esta quincena · del 16 al fin de mes', 'falta': 'te falta', 'queda': 'te queda'},
@@ -111,6 +115,9 @@ async def un_dia(N, R, id_, dia, lang='es', tema='light', W=390, H=844, hoja=Tru
     ok(R, k + '_eb', v['cajita']['eb'] == L['eb1' if dia <= 15 else 'eb2'], info)
     ok(R, k + '_num', v['cajita']['num'] == firmado(esp), info)
     ok(R, k + '_sub', v['cajita']['sub'] == L['falta' if esp < 0 else 'queda'], info)
+    if esp == 0:
+        # 6an.1: con ₡0 exacto dice «te queda», no «te falta» (y el número es «₡0», sin signo)
+        ok(R, k + '_cero_te_queda', v['cajita']['num'] == '₡0' and v['cajita']['sub'] == L['queda'], info)
     if dia >= 16:
         ok(R, k + '_igual_a_la_fila', v['cajita']['num'] == fila_txt, info)      # 6bl.1: el mismo texto de número que la fila
     if hoja:
@@ -132,6 +139,7 @@ def caso(id_, dias=DIAS, **kw):
 
 
 async def c_noche_en(N, R):
+    await un_dia(N, R, 'cero', 20, lang='en', tema='dark', W=320, H=568)
     for d in (10, 20):
         await un_dia(N, R, 'sobra_corta', d, lang='en', tema='dark', W=320, H=568)
         await un_dia(N, R, 'impar', d, lang='en', tema='light', W=390)

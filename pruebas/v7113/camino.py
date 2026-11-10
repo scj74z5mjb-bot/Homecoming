@@ -25,7 +25,11 @@ Casos (spec 6bl.2, los seis de decisiones.md más míos):
   c9  todo pagado (saldo ₡0): 100
   c10 una deuda sin ningún pago: 0
   c11 sin deudas ni pagos: 0 (la fila de Progreso, si sale; si no sale se anota)
-Cómo se anota el pago (c5 y los demás): como lo hace «Me cayó plata extra» de la app: {debt, date, total: monto, interest: 0, ins: 0, extra: true}.
+  c12 un pago con intereses y póliza en céntimos: ₡76,858.59 − ₡29,319.83 − ₡778.76 = ₡46,760 de capital (a mano), saldo ₡70,140 → 40 % exacto (46,760 ÷ 116,900);
+      la resta con coma flotante da ruido (46759.99999999999 o 46760.00000000001) y, sin pasar a céntimos enteros con Math.round, saldría 39
+  c13 lo mismo con ₡45,240.77 − ₡16,343.34 − ₡347.43 = ₡28,550 de capital y saldo ₡85,650 → 25 % exacto (28,550 ÷ 114,200)
+  (c12 y c13 cierran el hueco mc4 de la Revisión del 10 nov: «sin Math.round al pasar a céntimos» en pctDown tiene que hacer fallar la prueba)
+Cómo se anota el pago (c5 y los demás; c12 y c13 con intereses y póliza, sin «extra»): como lo hace «Me cayó plata extra» de la app: {debt, date, total: monto, interest: 0, ins: 0, extra: true}.
 
 Falla con la v7.112 en c1, c5 y c6 (spec). Uso (desde pruebas/):  export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
   python v7113/camino.py          SOLO=c1,c5 python v7113/camino.py          APP=/ruta/index.html …
@@ -41,8 +45,13 @@ CERO = F('0.005')
 
 
 # ---------------------------------------------------------------- la referencia (fracciones exactas)
+def cap_(p):
+    """Capital de un pago (debt, total[, intereses[, póliza]]) = total − intereses − póliza, con fracciones exactas (spec 6bh.3 b)."""
+    return F(str(p[1])) - (F(str(p[2])) if len(p) > 2 else 0) - (F(str(p[3])) if len(p) > 3 else 0)
+
+
 def ref_camino(debts, pays):
-    paid = sum((F(str(p[1])) for p in pays), F(0))
+    paid = sum((cap_(p) for p in pays), F(0))
     bal = sum((F(str(d[2])) for d in debts), F(0))
     start = bal + paid
     if start <= 0:
@@ -56,7 +65,7 @@ def ref_deuda(d, pays):
     bal = F(str(d[2]))
     if not bal > CERO:
         return 100
-    p = sum((F(str(x[1])) for x in pays if x[0] == d[0]), F(0))
+    p = sum((cap_(x) for x in pays if x[0] == d[0]), F(0))
     tt = p + bal
     return min(99, math.floor(p * 100 / tt)) if tt > 0 else 0
 
@@ -74,6 +83,8 @@ CASOS_DATOS = {
     'c9': ([('A', 'Tarjeta', 0, 36)], [('A', 1000)]),
     'c10': ([('A', 'Tarjeta', 1000, 36)], []),
     'c11': ([], []),
+    'c12': ([('A', 'Tarjeta', 70140, 36)], [('A', 76858.59, 29319.83, 778.76)]),
+    'c13': ([('A', 'Tarjeta', 85650, 36)], [('A', 45240.77, 16343.34, 347.43)]),
 }
 
 
@@ -90,7 +101,8 @@ def estado_c(id_, lang='es', tema='light'):
     mn = 100000 if id_ == 'c5' else 1
     ds = [deuda(i, n, b, mn, 10, type='card' if i == 'A' else 'loan', apr=a) for (i, n, b, a) in debts]
     e = estado(ds, mn if ds else 0, lang=lang, tema=tema)
-    e['payments'] = [{'id': f'p{k}', 'debt': d, 'date': '2026-10-10', 'total': m, 'interest': 0, 'ins': 0, 'extra': True} for k, (d, m) in enumerate(pays)]
+    e['payments'] = [{'id': f'p{k}', 'debt': q[0], 'date': '2026-10-10', 'total': q[1], 'interest': q[2] if len(q) > 2 else 0, 'ins': q[3] if len(q) > 3 else 0, 'extra': len(q) <= 2}
+                     for k, q in enumerate(pays)]
     return e
 
 
@@ -173,7 +185,7 @@ def caso(id_, extra=()):
     return f
 
 
-EXTRA = {'c1': [('en', 'dark', 320, 568)], 'c5': [('en', 'dark', 320, 568)], 'c6': [('en', 'light', 390, 844)], 'c8': [('en', 'dark', 320, 568)]}
+EXTRA = {'c12': [('en', 'dark', 320, 568)], 'c1': [('en', 'dark', 320, 568)], 'c5': [('en', 'dark', 320, 568)], 'c6': [('en', 'light', 390, 844)], 'c8': [('en', 'dark', 320, 568)]}
 CASOS = [(i, caso(i, EXTRA.get(i, ()))) for i in CASOS_DATOS]
 
 if __name__ == '__main__':

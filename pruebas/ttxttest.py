@@ -351,7 +351,7 @@ async def t1f(nueva):
     ctx, pg, errs = await nueva(); R = {}
     await inyectar(pg, estado(DOS, budget=60000, method='avalanche'))
     R['orden'] = await plan_orden(pg)
-    R['ok_dice_cobra_mas_intereses'] = R['orden'] == 'Lo de más va a Tarjeta. Terminás todo en unos 13 meses.' and 'cobra más intereses' not in R['orden'] and 'Primero' not in R['orden']   # v7.61 (spec cierre de v7.60, punto 9): antes «Tarjeta» y «cobra más intereses» tenían que estar
+    R['ok_dice_cobra_mas_intereses'] = R['orden'] == 'Lo de más va a Tarjeta. Terminás todo en unos 12 meses.' and 'cobra más intereses' not in R['orden'] and 'Primero' not in R['orden']   # v7.113 (spec 6bl.3): los meses son de calendario, N = m − 1 + sh; el mismo plan de 13 meses decía 13 en la v7.112 y ahora 12. v7.61 (spec cierre de v7.60, punto 9): antes «Tarjeta» y «cobra más intereses» tenían que estar
     R['errores'] = errs; await ctx.close(); return R
 
 

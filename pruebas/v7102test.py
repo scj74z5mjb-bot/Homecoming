@@ -175,10 +175,50 @@ CAMBIOS_DESPUES = {
     'ct_prog1_t': {'spec': '6cb.3 (v7.111)', 'es': 'Tus horas', 'en': 'Your hours'},
     'ct_prog1_b': {'spec': '6cb.3 (v7.111)', 'es': 'Las horas que traés de vuelta a casa. Cada logro trae un sticker.',
                    'en': 'The hours you bring back home. Each milestone earns a sticker.'},
+    # 6bl.3 (v7.113, Wilmer 10 nov 03:30:25Z, «este mes» y «1 mes»): el «en» pasa de la frase al número, para que el último mes no diga «en este mes».
+    # Lo que se lee con 2 o más meses no cambia. Los textos son los del spec 6bl.3 (wz2_zero y wz2_ends «terminás {m}», wz_in «en {n} meses ({date})»,
+    # las 12 wz4_why_* con «la ves en cero {m}»); {m} = «en 21 meses», «en 1 mes» o «este mes».
+    'wz2_zero': {'spec': '6bl.3 (v7.113)', 'es': 'Pagando {mins} al mes, terminás {m}.',
+        'en': 'Paying {mins} a month, you finish {m}.'},
+    'wz2_ends': {'spec': '6bl.3 (v7.113)', 'es': 'Con eso terminás {m}.',
+        'en': 'With that you finish {m}.'},
+    'wz_in': {'spec': '6bl.3 (v7.113)', 'es': 'en {n} meses ({date})',
+        'en': 'in {n} months ({date})'},
+    'wz4_why_snow': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña: la ves en cero {m}. La más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.',
+        'en': 'It is the smallest: you see it at zero {m}. The most expensive would save you {amount} in interest, less than a week of your work.'},
+    'wz4_why_snow_costs': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña: la ves en cero {m}. La más cara te ahorraría {amount} de intereses.',
+        'en': 'It is the smallest: you see it at zero {m}. The most expensive would save you {amount} in interest.'},
+    'wz4_why_equal': {'spec': '6bl.3 (v7.113)', 'es': 'Da casi igual por cuál empecés. Es la más pequeña: la ves en cero {m}.',
+        'en': 'It hardly matters which one you start with. It is the smallest: you see it at zero {m}.'},
+    'wz4_why_snow_cuo': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña, sin contar las compras a cuotas: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.',
+        'en': 'It is the smallest, not counting installment purchases: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest, less than a week of your work.'},
+    'wz4_why_snow_costs_cuo': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña, sin contar las compras a cuotas: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses.',
+        'en': 'It is the smallest, not counting installment purchases: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest.'},
+    'wz4_why_equal_cuo': {'spec': '6bl.3 (v7.113)', 'es': 'Da casi igual por cuál empecés. Es la más pequeña, sin contar las compras a cuotas: la ves en cero {m}.',
+        'en': 'It hardly matters which one you start with. It is the smallest, not counting installment purchases: you see it at zero {m}.'},
+    'wz4_why_snow_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña de las que anotaste: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.',
+        'en': 'It is the smallest of the ones you logged: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest, less than a week of your work.'},
+    'wz4_why_snow_costs_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña de las que anotaste: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses.',
+        'en': 'It is the smallest of the ones you logged: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest.'},
+    'wz4_why_equal_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Da casi igual por cuál empecés. Es la más pequeña de las que anotaste: la ves en cero {m}.',
+        'en': 'It hardly matters which one you start with. It is the smallest of the ones you logged: you see it at zero {m}.'},
+    'wz4_why_snow_cuo_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña de las que anotaste, sin contar las compras a cuotas: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses, menos de una semana de tu trabajo.',
+        'en': 'It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest, less than a week of your work.'},
+    'wz4_why_snow_costs_cuo_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Es la más pequeña de las que anotaste, sin contar las compras a cuotas: la ves en cero {m}. Empezar por la más cara te ahorraría {amount} de intereses.',
+        'en': 'It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest.'},
+    'wz4_why_equal_cuo_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Da casi igual por cuál empecés. Es la más pequeña de las que anotaste, sin contar las compras a cuotas: la ves en cero {m}.',
+        'en': 'It hardly matters which one you start with. It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}.'},
 }
+
+# 6bl.3 (v7.113): las cuatro claves nuevas del último mes (textos del spec, aprobados por Wilmer el 10 nov 03:30:25Z)
+TEXTOS_6BL3 = {'plan_end_now': ('Terminás todo este mes.', 'Everything is paid this month.'),
+               'plan_end_one': ('Terminás todo en 1 mes.', 'Everything is paid in 1 month.'),
+               'wz_in_now': ('este mes ({date})', 'this month ({date})'),
+               'wz_in_one': ('en 1 mes ({date})', 'in 1 month ({date})')}
 # claves nuevas después, con su spec (cada una nombrada con `clave` en el spec): 6bz (v7.107, hoja de ahorro), 6bf.3 (v7.106, intereses) y
 # 6bf.5 C5 (v7.108, spec 4544b351: int_guess e int_guess_n, la línea de la tasa supuesta)
-CLAVES_DESPUES = {'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_3s', 'cah_4', 'cah_4s', 'cah_5', 'cah_5s', 'cah_h',
+CLAVES_DESPUES = {'plan_end_now', 'plan_end_one', 'wz_in_now', 'wz_in_one',   # 6bl.3 (v7.113)
+                  'cah_1', 'cah_1s', 'cah_1z', 'cah_2', 'cah_2s', 'cah_3', 'cah_3s', 'cah_4', 'cah_4s', 'cah_5', 'cah_5s', 'cah_h',
                   'int_end', 'int_h', 'int_lab', 'int_min', 'int_never', 'int_never_n', 'int_none', 'int_note', 'int_plan', 'int_row',
                   'int_same', 'int_sec', 'int_slab', 'int_guess', 'int_guess_n',
                   # 6bz.7 (v7.110, spec 6bi; Wilmer 6 nov 13:28:59Z, Q): la sugerencia del ahorro; el texto lo mide v6bz/sugerir.py
@@ -212,6 +252,7 @@ async def c_idioma(S, R):
     ok(R, 'bg_de_total_es_en', a['es'].get('bg_de_total') == TEXTO['es'] and a['en'].get('bg_de_total') == TEXTO['en'],
        {'es': a['es'].get('bg_de_total'), 'en': a['en'].get('bg_de_total')})
     ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
+    ok(R, 'textos_6bl3_del_spec', all((a['es'].get(k), a['en'].get(k)) == v for k, v in TEXTOS_6BL3.items()), {k: (a['es'].get(k), a['en'].get(k)) for k in TEXTOS_6BL3})   # 6bl.3
     ok(R, 'solo_bg_de_total_es_nueva', set(a['es']) - set(b['es']) - CLAVES_DESPUES == {'bg_de_total'} and set(a['en']) - set(b['en']) - CLAVES_DESPUES == {'bg_de_total'} and not set(b['es']) - set(a['es']),
        {'sin_spec': sorted(set(a['es']) - set(b['es']) - CLAVES_DESPUES - {'bg_de_total'}), 'nuevas': sorted(set(a['es']) - set(b['es'])), 'quitadas': sorted(set(b['es']) - set(a['es']))})
     dist = [k for k in b['es'] if k in a['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and not cambio_aceptado(k, a, b)]
