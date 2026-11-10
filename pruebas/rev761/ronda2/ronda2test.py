@@ -135,8 +135,14 @@ async def abrir(b, st, cuando):
 
 async def leer_fecha(b, st, cuando):
     ctx, pg, errs = await abrir(b, st, cuando); r = await pg.evaluate(LEE_PLAN); await ctx.close()
-    n = re.search(r'(?:Terminás todo en unos|Everything is paid in about) (\d+)', r['txt'])
-    r['N'] = int(n.group(1)) if n else None; r['fecha'] = mes_abs(cuando[:7], r['N']) if r['N'] else None; r['errs'] = errs
+    # Spec 6bl.3, v7.113: «en N meses» son meses de calendario: N = el mes de «Terminás» menos este mes (antes, F2: N = meses del plan, y la
+    # fecha era este mes + N − 1). Con N = 0 dice «Terminás todo este mes.» y con 1 «Terminás todo en 1 mes.» (y en inglés igual).
+    if re.search(r'Terminás todo este mes|Everything is paid this month', r['txt']):
+        r['N'] = 0
+    else:
+        n = re.search(r'(?:Terminás todo en unos|Terminás todo en|Everything is paid in about|Everything is paid in) (\d+)', r['txt'])
+        r['N'] = int(n.group(1)) if n else None
+    r['fecha'] = mes_abs(cuando[:7], r['N'] + 1) if r['N'] is not None else None; r['errs'] = errs
     return r
 
 async def leer_nombres(b, st, monto):
