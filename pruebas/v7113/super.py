@@ -10,7 +10,10 @@ el spec nombra; el monto se escribe aquí con el formato del spec 6l T6):
   · cero cajitas en la hoja: nada con clase `cajita` ni `cajitas`, y no existe #gastoCaj;
   · el título es la nota («Súper») o, sin nota, el nombre del grupo; «Quitar» y «Listo» siguen; los botones de grupo siguen (5 y «Otros»);
   · nada fuera de pantalla a 320 y 390 (ningún elemento de la hoja pasa del borde derecho o izquierdo, y la hoja no se desborda por dentro);
-  · en español y en inglés, de día y de noche, y sin errores de consola.
+  · en español y en inglés, de día y de noche, y sin errores de consola;
+  · los espacios «como en la v7.100» (6bl.4): de día, a 320 y 390, del borde de abajo del título (h3) al de arriba del monto (.pf-big) 6 px, y del
+    borde de abajo del monto al de arriba de la fecha (.pf-date) 6 px, ±1 px (getBoundingClientRect). Son los de la v7.100 (039af0cf). Falla con
+    818b9c14 (la regla de 14/16 px del título agarraba .pf-big: 14 y 16 px) y pasa desde 6fe76599.
 Gastos: x1 «Súper» ₡35,000 (2 oct), x2 sin nota ₡22,500, x3 con monto enorme ₡1,234,567 y una nota larga (el caso más ancho).
 
 Falla con la v7.112: la hoja tiene la cajita «Monto» (#gastoCaj, `.cajita`) y ni `.pf-big` ni `.pf-date`.
@@ -29,6 +32,7 @@ GASTOS = {
     'x2': ('2026-10-10', 22500, 'gustos', ''),
     'x3': ('2026-10-20', 1234567, 'otros', 'Compra grande en la feria del agricultor de Zapote con la familia'),
 }
+ESPACIO_V7100 = 6   # px, medido en la v7.100 (039af0cf) a 320 y 390: título → monto y monto → fecha
 GRP = [('casa', 190000, 'dorado'), ('comida', 120000, 'verde'), ('pasajes', 50000, 'celeste'), ('familia', 0, 'rosado'), ('gustos', 40000, 'violeta')]
 
 
@@ -53,7 +57,8 @@ MEDIR = """()=>{const N=s=>String(s==null?'':s).replace(/[\\u00a0\\u202f]/g,' ')
    chips:b?b.querySelectorAll('.pf-grid .chip').length:0,
    quitar:!![...(b?b.querySelectorAll('button'):[])].find(x=>x.dataset.action==='pf-rm'),
    listo:!![...(b?b.querySelectorAll('button'):[])].find(x=>x.dataset.action==='sheet-back'),
-   fuera,sw:b?b.scrollWidth:null,cw:b?b.clientWidth:null,W}}"""
+   fuera,sw:b?b.scrollWidth:null,cw:b?b.clientWidth:null,W,
+   h3b:b&&b.querySelector('h3')?b.querySelector('h3').getBoundingClientRect().bottom:null,bigT:rb?rb.top:null,bigB:rb?rb.bottom:null,dtT:rd?rd.top:null}}"""
 
 
 def monto(n, cur='₡'):
@@ -86,6 +91,14 @@ async def un_gasto(N, R, id_, lang, tema, W, H):
     ok(R, key + '_titulo', (v['titulo'] == m) if m else bool(v['titulo']), info)
     ok(R, key + '_lo_demas', v['chips'] == 6 and v['quitar'] and v['listo'], {'chips': v['chips'], 'quitar': v['quitar'], 'listo': v['listo']})
     ok(R, key + '_sin_desborde', not v['fuera'] and v['sw'] <= v['cw'] + 1, {'fuera': v['fuera'][:5], 'sw': v['sw'], 'cw': v['cw']})
+    if tema == 'light':
+        # spec 6bl.4 «como en la v7.100» (039af0cf): título → monto 6 px y monto → fecha 6 px, ±1 px, a 320 y 390, de día
+        e1 = None if v['h3b'] is None or v['bigT'] is None else round(v['bigT'] - v['h3b'], 2)
+        e2 = None if v['bigB'] is None or v['dtT'] is None else round(v['dtT'] - v['bigB'], 2)
+        esp = {'titulo_a_monto': e1, 'monto_a_fecha': e2}
+        ok(R, key + '_espacio_titulo_a_monto_6px', e1 is not None and abs(e1 - ESPACIO_V7100) <= 1, esp)
+        ok(R, key + '_espacio_monto_a_fecha_6px', e2 is not None and abs(e2 - ESPACIO_V7100) <= 1, esp)
+        R['espacios_' + key] = esp
     R['visto_' + key] = {'titulo': v['titulo'], 'big': v['big'], 'fecha': v['fecha'], 'cajitas': v['cajitas'], 'gastoCaj': v['gastoCaj']}
 
 
