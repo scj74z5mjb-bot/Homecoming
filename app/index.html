@@ -3381,8 +3381,8 @@ function minVsPlan(){const ds=S.debts;if(!ds.some(d=>d.balance>.005))return null
     if(F){const m1=cents(F.ii[i]||0);I1=cents(I1+m1);if(!(x.balance>.005)){I=cents(I+m1);return;}const b1=cents(x.balance+m1),b2=cents(b1-Math.min(b1,Math.max(0,x.min-(x.ins||0))));
       r=simulate([x],dueMin(x),S.method,{soloMin:1,first:{bal:[b2],int:m1,fee:0,hit:[]}});}
     else{if(!(x.balance>.005))return;I1=cents(I1+cents(Math.max(x.balance,0)*(x.apr||0)/1200));r=simulate([x],dueMin(x),S.method,{soloMin:1});}
-    if(!r.ok){never.push(d.name);return;}I=cents(I+r.interest);M=Math.max(M,r.months);});
-  if(never.length)return{never};const A=Math.round(R.interest),B=Math.round(I);return{A,B,save:B-A,mA:calN(Q.m,Q.sh),mB:calN(M,Q.sh) /* v7.113 · spec 6bl.3 · meses de calendario, como Tu lista; con el mismo corrimiento que mA (Revisión F2, 10 nov) */,later:Math.round(R.interest-I1)>0,never};}
+    if(!r.ok){never.push(d.name);return;}I=cents(I+r.interest);M=Math.max(M,r.months+(!Q.q&&monthDone(d,mp)?1:0));}); /* v7.113 · spec 6bl.3 (Revisión F2b) · con el arreglo de antes, cada deuda con su propio corrimiento, como su fecha */
+  if(never.length)return{never};const A=Math.round(R.interest),B=Math.round(I);return{A,B,save:B-A,mA:calN(Q.m,Q.sh),mB:calN(M) /* v7.113 · spec 6bl.3 · meses de calendario, como Tu lista; el corrimiento de cada deuda ya va en M (Revisión F2 y F2b, 10 nov) */,later:Math.round(R.interest-I1)>0,never};}
 function planEnd(ds,R,mp){let m=R.months,sh=0;ds.forEach(d=>{const p=R.payoff[d.id];if(d.balance>.005&&p>0&&monthDone(d,mp)&&p+1>m+sh){m=p;sh=1;}});return{m,sh};}
 function planEndLabel(ds,R,mp){const e=planEnd(ds,R,mp);return monthsLabel(e.m,e.sh);}
 /* v7.61 · la fecha quieta (spec, «Reglas exactas de la fecha quieta», F1 y F2, Wilmer 14 oct): «Terminás» sale de la base del mes (el saldo de hoy + el capital de los pagos normales de este mes, monthStart),
