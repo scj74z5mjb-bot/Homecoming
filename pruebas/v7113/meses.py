@@ -383,6 +383,17 @@ async def libre(N, R, tg, reloj, hoy_am, deudas_guardadas, budget, pagos, lang='
             ok(R, f'{tg}_plan_igual_al_minimo', len(ints) == 2 and ints[0] == ints[1], {'con_tu_plan': ints[:1], 'solo_el_minimo': ints[1:]})
             ok(R, f'{tg}_tus_intereses_igual_a_deudas_y_p5_y_tu_lista', len(ints) == 2 and ints[0] == nd == n5 == n5f == tlN['Tarjeta'][0] == tlN['Tarjeta'][1],
                {'tus_intereses': ints, 'deudas': nd, 'p5': [n5, n5f], 'tu_lista': tlN['Tarjeta']})
+        elif que == 'f2b':
+            # F2b (Revisión 10 nov, att_A): un pago de este mes a una deuda borrada, asignado a Tarjeta; Chica sin pago. Con la asignación la fecha va por el
+            # camino viejo (planEndQ → planEnd, corrimiento 1 por Tarjeta). «Solo el mínimo» = el mes en que Chica queda en cero con solo su mínimo, menos este
+            # mes: no se le suma el corrimiento de otra deuda (Chica no pagó este mes). Chica sola con ₡2,000 al 12 %: 29 meses, marzo de 2029, N = 28
+            ints = [n_de_texto(x['sub']) for x in cmp_] if cmp_ else []
+            nmin = solo_min(base) - 1
+            ok(R, f'{tg}_premisa_28', nmin == 28 and n_de_fecha(fecha_larga(28, lang), lang) == 28, {'solo_min_meses': nmin + 1, 'fecha': fecha_larga(28, lang)})
+            ok(R, f'{tg}_tus_intereses_hay', len(ints) == 2, cmp_)
+            ok(R, f'{tg}_solo_el_minimo_N28', len(ints) == 2 and ints[1] == nmin, {'tus_intereses': ints, 'esperado': nmin})
+            txt = norm(cmp_[1]['sub']) if cmp_ and len(cmp_) > 1 else ''
+            ok(R, f'{tg}_dice_2_anios_4_meses', ('2 años y 4 meses' if lang == 'es' else '2 years and 4 months') in txt, txt)
         elif que == 'same':
             # plan de 1 mes igual al mínimo: «Hoy pagás lo mismo que con solo el mínimo» sale (mA = 1 > 0) y los dos dicen «en 1 mes»
             ints = [n_de_texto(x['sub']) for x in cmp_] if cmp_ else []
@@ -406,10 +417,14 @@ F1 = ('p4_pagada_grande', '2026-11-20T10:00:00-06:00', 2026 * 12 + 10,
       [_pago('p1', 'a', '2026-11-10', 10000, 2500), _pago('p0', 'b', '2026-10-05', 30000, 24000)])
 F2 = ('huerfano', '2026-11-20T10:00:00-06:00', 2026 * 12 + 10, [deuda('a', 'Tarjeta', 289000, 20000, 10, apr=36)], 20000,
       [_pago('p1', 'a', '2026-11-10', 20000, 9000), _pago('p2', 'x', '2026-11-12', 50000, 0, pre=True, name='Vieja')])
+F4 = ('att_A', '2026-11-20T10:00:00-06:00', 2026 * 12 + 10,
+      [deuda('a', 'Tarjeta', 300000, 30000, 10, apr=24), deuda('b', 'Chica', 50000, 2000, 25, apr=12)], 50000,
+      [_pago('p9', 'x', '2026-11-12', 30000, 0, pre=True, name='Vieja', to='a')])
 F3 = ('same_1_mes', '2026-11-05T10:00:00-06:00', 2026 * 12 + 10, [deuda('a', 'Tarjeta', 35000, 20000, 10, apr=36)], 20000,
       [_pago('p0', 'a', '2026-10-05', 20000, 900)])
 LIBRES = [('p4_pagada_grande_es', (F1, {'que': 'p4'})), ('p4_pagada_grande_en', (F1, {'que': 'p4', 'lang': 'en', 'tema': 'dark', 'W': 360})),
           ('huerfano_es', (F2, {'que': 'huerfano'})), ('huerfano_en', (F2, {'que': 'huerfano', 'lang': 'en', 'W': 360})),
+          ('f2b_att_A_es', (F4, {'que': 'f2b'})), ('f2b_att_A_en', (F4, {'que': 'f2b', 'lang': 'en', 'tema': 'dark', 'W': 360})),
           ('same_1_mes_es', (F3, {'que': 'same'})), ('same_1_mes_en', (F3, {'que': 'same', 'lang': 'en', 'tema': 'dark'}))]
 
 
