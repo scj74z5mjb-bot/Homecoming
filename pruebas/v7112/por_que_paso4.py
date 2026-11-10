@@ -38,6 +38,7 @@ Prueba de que puede fallar (copias de app/index.html con UN cambio, APP=copia; 7
   | M27f: `t(K('wz4_why_snow'),{m,amount:money(diff)})` → `money(diff-1)`                             | snow                               |
   | M27g: `t(KA('wz4_why_aval'),{apr,amount:money(diff)})` → `money(diff+1)`                          | aval                               |
   | M27h: `rest=t('wz4_why_then_snow_costs',{prev:p,amount:money(diff)})` → `money(diff+1)`           | then_snow_costs                    |
+  | v7.113 (6bl.3): `calN(p)` → `calN(p)+1` en `wizWhy` (un mes de más) o la v7.112 (N = meses del plan)       | snow                               |
   Cada mutante deja en verde los demás casos (y el control).
 Con la v7.112 sin cambio pasa. Solo Chromium; no comprobado en iPhone.
 
@@ -108,7 +109,10 @@ def esperado(I, clave, debts, K, cur):
     if clave in ('wz4_why_aval',):
         v['apr'] = str(me['apr'])
     if clave in ('wz4_why_snow', 'wz4_why_snow_costs'):
-        v['m'] = llenar(I['wi_months'], n=K['mio']['fin'][me['id']])
+        # v7.113 · spec 6bl.3: «la ves en cero {m}» con {m} = meses de calendario hasta esa fecha (N = meses del plan − 1, sin pagos este mes):
+        # «este mes» con 0, «en 1 mes» con 1 y «en N meses» con 2 o más. Antes (v7.112) era «{n} meses» con N = meses del plan.
+        n = max(K['mio']['fin'][me['id']] - 1, 0)
+        v['m'] = I['tl_now'] if n == 0 else llenar(I['tl_in'], time=I['month_one'] if n == 1 else llenar(I['wi_months'], n=n))
     rest = llenar(I[clave], **v)
     if clave.startswith(('wz4_why_then', 'wz4_why_gen')):
         # 6l: cuando los dos órdenes empiezan por la misma deuda van dos frases enteras del diccionario: la primera dice por qué es ella
