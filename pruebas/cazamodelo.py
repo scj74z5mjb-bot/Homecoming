@@ -255,5 +255,5 @@ def fin_plan(W, budget, method, pays, ym, hoy):
     r = FQ.terminas(ds, ps, hoy.isoformat()[:10], budget, method, h8=True)   # spec 8e.9 (H8): el mes 1 del plan de «Terminás» se ordena con los saldos con que empezó el mes
     if not r['ok'] or not r['N']:
         return None
-    y, mo = map(int, r['fin'].split('-')); m = r['N']
-    return f"{m} {'mes' if m == 1 else 'meses'} ({MESES[mo - 1]} de {y})"
+    y, mo = map(int, r['fin'].split('-')); m = FQ.n_calendario(r)   # v7.113 · spec 6bl.3: N de calendario (meses del plan − 1); «este mes» y «en 1 mes» con 0 y 1 (opción A)
+    return f"{'este mes' if m == 0 else 'en 1 mes' if m == 1 else 'en %d meses' % m} ({MESES[mo - 1]} de {y})"
