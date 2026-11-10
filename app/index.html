@@ -3382,7 +3382,7 @@ function minVsPlan(){const ds=S.debts;if(!ds.some(d=>d.balance>.005))return null
       r=simulate([x],dueMin(x),S.method,{soloMin:1,first:{bal:[b2],int:m1,fee:0,hit:[]}});}
     else{if(!(x.balance>.005))return;I1=cents(I1+cents(Math.max(x.balance,0)*(x.apr||0)/1200));r=simulate([x],dueMin(x),S.method,{soloMin:1});}
     if(!r.ok){never.push(d.name);return;}I=cents(I+r.interest);M=Math.max(M,r.months);});
-  if(never.length)return{never};const A=Math.round(R.interest),B=Math.round(I);return{A,B,save:B-A,mA:calN(Q.m,Q.sh),mB:calN(M) /* v7.113 · spec 6bl.3 · meses de calendario, como Tu lista */,later:Math.round(R.interest-I1)>0,never};}
+  if(never.length)return{never};const A=Math.round(R.interest),B=Math.round(I);return{A,B,save:B-A,mA:calN(Q.m,Q.sh),mB:calN(M,Q.sh) /* v7.113 · spec 6bl.3 · meses de calendario, como Tu lista; con el mismo corrimiento que mA (Revisión F2, 10 nov) */,later:Math.round(R.interest-I1)>0,never};}
 function planEnd(ds,R,mp){let m=R.months,sh=0;ds.forEach(d=>{const p=R.payoff[d.id];if(d.balance>.005&&p>0&&monthDone(d,mp)&&p+1>m+sh){m=p;sh=1;}});return{m,sh};}
 function planEndLabel(ds,R,mp){const e=planEnd(ds,R,mp);return monthsLabel(e.m,e.sh);}
 /* v7.61 · la fecha quieta (spec, «Reglas exactas de la fecha quieta», F1 y F2, Wilmer 14 oct): «Terminás» sale de la base del mes (el saldo de hoy + el capital de los pagos normales de este mes, monthStart),
@@ -3663,7 +3663,8 @@ function renderWiz(){document.documentElement.lang=S.lang==='es'?'es-CR':'en';do
       const plain=me===W[rank(W,'snowball')[0]]&&me===W[rank(W,'avalanche')[0]]; /* a la vista es la más pequeña y la más cara */
       const onbHides=W.some(o=>o!==me&&o.onb===true&&o.balance>.005&&(o.balance<me.balance||(+o.apr||0)>(+me.apr||0))); /* spec 6l Q (1) · «Faltan de anotar» nunca va primera, pero puede ser más pequeña o más cara: entonces no se dice que esta lo es (regla que salió al construir) */
       const cuo=cuoLast(W); /* spec 6l · con compras a cuotas al final del orden, «la más pequeña, sin contar las compras a cuotas» (B5 de la verificación 4, B7 de la 5) */
-      const why=same&&onbHides?t('wz4_why_either'):wizWhy(pick,me,pick==='avalanche'?A:Sn,diff,dh,same,nx,prev,plain,gen,cuo,topUnclear(W),pick==='snowball'&&W.some(o=>o!==me&&!o.onb&&o.type!=='cuotas'&&o.balance>.005&&o.balance<me.balance),onbHides);
+      const P4=pick==='avalanche'?A:Sn,mp4=P4.ok?wizMP(W,wiz.budget,pick):null,e4=P4.ok?planEndQ(W,wiz.budget,pick,P4,mp4,{to:wizTo()}):null,p4=P4.payoff[me.id],R4={payoff:{[me.id]:e4&&e4.q?e4.R.payoff[me.id]:(p4>0&&mp4&&monthDone(me,mp4)?p4+1:p4)}}; /* v7.113 · spec 6bl.3 (Revisión F1, 10 nov) · «la ves en cero …» sale de la misma cuenta que el paso 5 (desde la base del mes; con el arreglo de antes, corrido un mes si ya se pagó), no del plan desde los saldos de hoy */
+      const why=same&&onbHides?t('wz4_why_either'):wizWhy(pick,me,R4,diff,dh,same,nx,prev,plain,gen,cuo,topUnclear(W),pick==='snowball'&&W.some(o=>o!==me&&!o.onb&&o.type!=='cuotas'&&o.balance>.005&&o.balance<me.balance),onbHides);
       /* spec 6l S (D5, T8) · dos botones del mismo tamaño que nombran cada camino; un toque elige y pasa al paso 5. «Por {name}» si los dos órdenes empiezan por deudas distintas;
          «Después, por {name}» si empiezan por la misma y se separan después de ella; «Siempre por la más cara» / «Pasarme a la más pequeña» si se separan con la primera todavía viva.
          Si son el mismo orden, un solo botón. Arriba va el tuyo (con el plan armado) o el sugerido (la primera vez), relleno; el otro, suave. */
