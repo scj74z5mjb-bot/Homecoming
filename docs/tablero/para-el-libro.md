@@ -673,3 +673,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
   - 02:20:32Z (cmsg_0133ZathTTJuAGqCPyYETvPGSKx9s13sTvHx2pfLKJafdF): «Meses de calendario en todo» (K071). Cambia la regla F2 del 14 oct.
 - 02:28:02Z (cmsg_0133ZathTTJuAGqCPyYETvPGVPTF9UZEfJUDpcrRJDT3Hg): «si metelo con […], llevamos 27 de usage entonces da igual solo quiero terminar». Sí a la pregunta de las 02:25:48Z: la función del respaldo sale del sitio (K072; cambia una línea de U1 del 6 oct) y «Súper» queda sin cajita (P045, P104). Las dos en la v7.113, construida por App con el modelo grande.
 - 03:29:42Z (cmsg_0133ZathTTJuAGqCPyYETvPGUJ9uJzjXWx7YvqVaiHUNzh): «A». Con menos de 1 % pagado, la barra del camino queda vacía y dice 0 % (K063; pregunta de la directora de las 03:29:16Z).
+- 03:30:25Z (cmsg_0133ZathTTJuAGqCPyYETvPGMMx1UtTYSCZBBYfR3QJNR8): «… y E». En el último mes del plan, «este mes» y «1 mes» (K071; pregunta de la directora de las 03:30:10Z).

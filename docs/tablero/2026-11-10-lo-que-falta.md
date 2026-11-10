@@ -4,10 +4,9 @@ Sale de `docs/PENDIENTES.md` (claude/tablero) a las 02:30Z. **Faltan 25 filas.**
 
 ## Ya decidiste (10 nov, 02:20Z)
 - P006 y P007 van justo después de la beta.
-- P118: L. K063: hacia abajo. K071: meses de calendario. Las tres van a la v7.113.
+- P118: L. K063: hacia abajo. K071: meses de calendario y E para el último mes. Las tres van a la v7.113.
 
 ## Te toca a vos (tandas 2 y 3, con fotos)
-- K071: la frase del último mes.
 - Con la pregunta lista: K001, K004, K017, K023, K025, K040, P005, P038 y K062.
 - Al final: P124, tu revisión con el otro LLM.
 
