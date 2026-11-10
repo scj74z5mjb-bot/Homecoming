@@ -25,6 +25,11 @@ def fecha(lang,n):   # mes y año en que cae el mes número n (1 = este mes), ca
 T={'es':{'d1':'1 deuda','dn':'{n} deudas','mes':'Al mes','fin':'Terminás','en':'en {n} meses','emp':'Empezás por','nota':'Lo que debés y todavía no anotaste','lbl':'Este mes','cero':'{name} queda en cero en {date}','pasan':'{min} pasan a {next}','cambio':'Podés cambiarlo en Deudas.','tot':'Al mes, en total','pagos':'Tus pagos','mas':'Lo de más'},
    'en':{'d1':'1 debt','dn':'{n} debts','mes':'Each month','fin':'You finish','en':'in {n} months','emp':'You start with','nota':"What you owe and haven't written down yet",'lbl':'This month','cero':'{name} reaches zero in {date}','pasan':'{min} move to {next}','cambio':'You can change it in Debts.','tot':'Each month, in total','pagos':'Your payments','mas':'On top'}}
 # cada caso: deudas; n: meses del plan (de la pantalla de la v7.60.1); emp: nombre de «Empezás por» o None; nota: bool; cero: (nombre, meses, 'sigue' o None) o None
+def hint_cal(lang,n):
+    """v7.113 · spec 6bl.3: lo que dice la cajita «Terminás» del paso 5 debajo de la fecha, con n = los meses del plan de la columna 'n' de CASOS (N = n − 1)."""
+    k=n-1
+    if lang=='es': return 'este mes' if k==0 else 'en 1 mes' if k==1 else f'en {k} meses'
+    return 'this month' if k==0 else 'in 1 month' if k==1 else f'in {k} months'
 CASOS={
  'onb-con-cuotas':{'debts':{'es':[ONB,ROPA,TELE],'en':[EN_ONB,ROPA,TELE]},'n':25,'emp':{'es':'Faltan de anotar','en':'Still to write down'},'nota':True,'cero':('Ropa',2,{'es':'Faltan de anotar','en':'Still to write down'}),'pagos':'₡146,267'},
  'una-sola-deuda':{'debts':{'es':[BANCO],'en':[BANCO]},'n':None,'emp':{'es':'Banco','en':'Banco'},'nota':False,'cero':None},
@@ -92,7 +97,7 @@ async def main():
                     assert r['mas'] and r['mas']['ln']==1 and r['mas']['h']<=48,(id_,'«Lo de más» en más de un renglón',r['mas'])
                     if c['n']:
                         assert bb['v']==corta(lang,c['n']),(id_,'fecha de fin',bb['v'],corta(lang,c['n']))
-                        assert bb['h']==t['en'].format(n=c['n']),(id_,bb['h'])
+                        assert bb['h']==hint_cal(lang,c['n']),(id_,bb['h'],hint_cal(lang,c['n']))   # v7.113 · spec 6bl.3: N de calendario = n del plan − 1; con 0 «este mes» y con 1 «en 1 mes» (opción A)
                     else: assert bb['v'] and bb['h'],(id_,'fecha de fin vacía')
                     # --- Empezás por
                     if c['emp']:
