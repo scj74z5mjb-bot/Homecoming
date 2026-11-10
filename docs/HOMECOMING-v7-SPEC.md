@@ -5564,7 +5564,7 @@ Lo que toca una cifra (6bl.1, 6bl.2 y 6bl.3) lleva la garantía: una referencia 
 - Falla con la v7.112 (casos 1, 5 y 6).
 
 ### 6bl.3 · Los meses que faltan son meses de calendario en todas las pantallas (Wilmer eligió «Meses de calendario en todo», 10 nov 02:20:32Z)
-- **Cambia F2** («Reglas exactas de la fecha quieta», aprobada el 14 oct 20:19Z): «en N meses» ya no es N = meses del plan. **N = los meses de calendario entre este mes y el mes de la fecha que la app muestra para esa misma cosa.** En la cuenta: N = `m − 1 + sh`, con el mismo `m` y el mismo `sh` que dan la fecha (`monthsLabel`, `monthShort`, `monthDate`). «Terminás» (la fecha) no cambia.
+- **Cambia F2** («Reglas exactas de la fecha quieta», aprobada el 14 oct 20:19Z): «en N meses» ya no es N = meses del plan. **N = los meses de calendario entre este mes y el mes de la fecha que la app muestra para esa misma cosa.** En la cuenta: N = `m − 1 + sh`, nunca menos de 0 (sin deudas con saldo el plan tiene 0 meses, C6: dice «este mes»), con el mismo `m` y el mismo `sh` que dan la fecha (`monthsLabel`, `monthShort`, `monthDate`). «Terminás» (la fecha) no cambia.
 - Ejemplo: con «Terminás · ago. 2028» el 10 nov 2026, hoy Deudas y el paso 5 dicen «22 meses», Progreso «1 año y 9 meses» y la hoja «Tus intereses» «1 año y 10 meses». Ahora todos dicen 21 («1 año y 9 meses» donde se cuenta en años).
 - **Dónde cambia** (inventario del 10 nov sobre la v7.112):
   1. Deudas, Tu plan: «Terminás todo en unos {n} meses.» (`plan_end_about`, `planEndQ().m`).
