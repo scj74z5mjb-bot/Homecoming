@@ -162,6 +162,21 @@ def ajuste_6bh3(vieja, k, o):
     return v
 
 
+def _a_calendario(d, sh=0):
+    """v7.113 · spec 6bl.3: «Terminás todo en unos {n} meses.» de la v7.82 (n = meses del plan) → lo que dice la v7.113 con N = n − 1 + sh. sh = 1 solo en el caso
+    de la cuota de la Tele pagada este mes (el arreglo de antes, `planEnd`, que corre la fecha un mes con una compra a cuotas ya pagada: F2, «Se va el arreglo de hoy
+    …» no aplica donde la base no se sabe): ahí la fecha corre un mes y N = n."""
+    import re as _re
+    if not d or not d.get('termina_txt'):
+        return d
+    m = _re.fullmatch(r'Terminás todo en (?:unos )?(\d+) mes(?:es)?\.', d['termina_txt'])
+    if not m:
+        return d
+    n = int(m.group(1)) - 1 + sh
+    txt = 'Terminás todo este mes.' if n == 0 else 'Terminás todo en 1 mes.' if n == 1 else f'Terminás todo en unos {n} meses.'
+    return dict(d, termina_txt=txt, meses=None if n == 0 else n)
+
+
 async def preparar(b, est, pagos, url):
     ctx, pg, errs = await K.nueva(b, copy.deepcopy(est), url=url)
     hechos = [await K.pagar_ui(pg, nm, monto, todo) for (nm, monto, todo) in pagos]
@@ -220,6 +235,9 @@ def caso_tabla(k):
                 else:
                     ok_titular = False
                     o['titular'] = 'la lista no empieza con «Por pagar ₡… Pagaste ₡…»: ' + lt[:80]
+            # v7.113 · spec 6bl.3: «Terminás todo» de Deudas ya cuenta meses de calendario (N = meses del plan − 1; opción A con 0 y 1); la copia congelada de la v7.82
+            # cuenta los del plan. Es el único cambio que se permite en la frase: se pasa a calendario antes de comparar; lo demás tiene que seguir igual.
+            vieja = dict(vieja, deudas_txt=_a_calendario(vieja.get('deudas_txt'), 1 if k == 'k3_cubierto_tele_pagada' else 0))
             dif = {x: {'app': nueva.get(x), 'v782': vieja.get(x)} for x in set(nueva) | set(vieja) if nueva.get(x) != vieja.get(x)}
             o['no_cambia_diferencias'] = dif
             ok_igual = not dif and ok_titular
