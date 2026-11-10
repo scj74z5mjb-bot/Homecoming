@@ -2,7 +2,7 @@
 # con Decimal), para que las pruebas no lean el número de la propia app. v7.61 (spec cierre de v7.60, puntos 6, 7 y 9): la base es el 1.º del mes y N cuenta este mes.
 # Uso: from mesesref import meses, fin_tu_plan
 #   meses(debts, budget, method='snowball', hoy='2026-10-03', payments=())    # debts y payments con la forma que guarda la app (balance, apr, min, ins, type; debt, date, total…)
-#   fin_tu_plan(debts, budget, method, ...) -> 'Terminás todo en unos N meses.' / 'Everything is paid in about N months.' (con «1 mes» si N es 1)
+#   fin_tu_plan(debts, budget, method, ...) -> 'Terminás todo en unos N meses.' / 'Everything is paid in about N months.' (N de calendario, 6bl.3: «este mes» si N es 0, «en 1 mes» si N es 1)
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fechaquieta_ref as FQ
@@ -11,13 +11,14 @@ import fechaquieta_ref as FQ
 def meses(debts, budget, method='snowball', hoy='2026-10-03', payments=()):
     rh = [FQ.deuda(d['id'], d['balance'], d['apr'], d['min'], ins=d.get('ins', 0), cuota=d['type'] == 'cuotas') for d in debts if d['balance'] > 0.005]
     rp = [FQ.pago_normal(q['debt'], q['date'], q['total'], q.get('interest', 0), q.get('ins', 0), bool(q.get('extra'))) for q in payments]
-    return FQ.terminas(rh, rp, hoy, budget, method)['N']
+    return FQ.n_calendario(FQ.terminas(rh, rp, hoy, budget, method))   # v7.113 · 6bl.3: meses de calendario (antes ['N'], los meses del plan)
 
 
 def fin_tu_plan(debts, budget, method='snowball', lang='es', hoy='2026-10-03', payments=()):
     n = meses(debts, budget, method, hoy, payments)
-    if lang == 'es': return 'Terminás todo en 1 mes.' if n == 1 else f'Terminás todo en unos {n} meses.'
-    return 'Everything is paid in about 1 month.' if n == 1 else f'Everything is paid in about {n} months.'
+    # v7.113 · spec 6bl.3 (opción A): N = 0 «este mes», N = 1 «en 1 mes»
+    if lang == 'es': return 'Terminás todo este mes.' if n == 0 else 'Terminás todo en 1 mes.' if n == 1 else f'Terminás todo en unos {n} meses.'
+    return 'Everything is paid this month.' if n == 0 else 'Everything is paid in 1 month.' if n == 1 else f'Everything is paid in about {n} months.'
 
 
 def fin_estado(S, lang='es', hoy='2026-10-03'):

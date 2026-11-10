@@ -400,7 +400,7 @@ async def meses_ref(pg, hoy='2026-10-02'):
     S_ = await pg.evaluate("JSON.parse(JSON.stringify(S))")
     rh = [FQ.deuda(d['id'], d['balance'], d['apr'], d['min'], ins=d.get('ins', 0), cuota=d['type'] == 'cuotas') for d in S_['debts'] if d['balance'] > 0.005]
     rp = [FQ.pago_normal(q['debt'], q['date'], q['total'], q.get('interest', 0), q.get('ins', 0), bool(q.get('extra'))) for q in S_['payments']]
-    return FQ.terminas(rh, rp, hoy, S_['budget'], S_['method'])['N']
+    return FQ.n_calendario(FQ.terminas(rh, rp, hoy, S_['budget'], S_['method']))   # v7.113 · 6bl.3: meses de calendario
 
 
 async def orden_oculto(pg):
@@ -420,7 +420,8 @@ async def orden_dice(pg, nombre, cuotas=False, lang='es'):
     """#planOrder dice exactamente «Lo de más va a {nombre}. Terminás todo en unos {n} meses.» (n del modelo independiente; «en 1 mes» si n es 1) y, con compras a cuotas, su nota. En inglés, las frases en inglés."""
     n = await meses_ref(pg)
     es = lang == 'es'
-    fin = ('Terminás todo en 1 mes.' if n == 1 else f'Terminás todo en unos {n} meses.') if es else ('Everything is paid in about 1 month.' if n == 1 else f'Everything is paid in about {n} months.')
+    # v7.113 · spec 6bl.3 (opción A): N = 0 «este mes», N = 1 «en 1 mes»
+    fin = ('Terminás todo este mes.' if n == 0 else 'Terminás todo en 1 mes.' if n == 1 else f'Terminás todo en unos {n} meses.') if es else ('Everything is paid this month.' if n == 0 else 'Everything is paid in 1 month.' if n == 1 else f'Everything is paid in about {n} months.')
     nota = ' Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.' if es else ' Your installment purchases charge no interest: they end on their own, with their installment.'
     quiero = ((f'Lo de más va a {nombre}. ' if es else f'What you add on top goes to {nombre}. ') if nombre else '') + fin + (nota if cuotas else '')
     return await linea_orden(pg) == quiero
