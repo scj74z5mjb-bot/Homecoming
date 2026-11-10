@@ -11,7 +11,7 @@ def n_ref(S,hoy):
   # v7.61 (spec cierre de v7.60, punto 9): los meses de «Terminás todo en unos N meses» de Tu plan, del modelo independiente fechaquieta_ref (escrito aparte, solo desde el spec)
   rh=[FQ.deuda(d['id'],d['balance'],d['apr'],d['min'],ins=d.get('ins',0),cuota=d['type']=='cuotas') for d in S['debts'] if d['balance']>0.005]
   rp=[FQ.pago_normal(q['debt'],q['date'],q['total'],q.get('interest',0),q.get('ins',0),bool(q.get('extra'))) for q in S['payments']]
-  return FQ.terminas(rh,rp,hoy,S['budget'],S['method'])['N']
+  return FQ.n_calendario(FQ.terminas(rh,rp,hoy,S['budget'],S['method']))   # v7.113 · spec 6bl.3: meses de calendario (antes ['N'], los meses del plan)
 
 HOY='2026-09-27T20:30:00-06:00'   # 8:30 p. m. en Costa Rica = 02:30 del 28 en UTC
 MONEY="s=>+String(s).replace(/[^\\d]/g,'')"
@@ -87,13 +87,13 @@ async def main():
     R['split_last_only_if_true']=('terminás de pagar todo' not in txt) and 'Tus deudas ya tienen su pago de este mes; los otros ₡299,500' in txt
     # dice dónde anotar lo que sobra (Hoy A, spec 6l B.2 a): la frase nombra la puerta de Hoy y esa puerta está en Hoy con estos datos
     R['split_left_says_where']='podés anotarlos en Hoy, con «Anotar un pago extra»' in txt and await pg.evaluate("(tab='today',render(),(document.querySelector('#extraCard .door')||{}).textContent||'').includes('Anotar un pago extra')")  # v7.58 · D10 and await pg.evaluate("(tab='debts',render(),true)")
-    R['libera_plan_amount']='Lo de más va a Tarjeta. Terminás todo en unos 16 meses.' in txt0 and 'libera' not in txt0   # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡355,000 al mes» (520,000 − 165,000 del Popular: lo del plan, no los 140,000 que se pagaron); esa frase se fue; ahora la tarjeta nombra a quien recibe lo de más según la base del mes y los 16 meses salen del modelo independiente
+    R['libera_plan_amount']='Lo de más va a Tarjeta. Terminás todo en unos 15 meses.' in txt0 and 'libera' not in txt0   # v7.113 (spec 6bl.3): meses de calendario, uno menos que los meses del plan (16 → 15) · v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡355,000 al mes» (520,000 − 165,000 del Popular: lo del plan, no los 140,000 que se pagaron); esa frase se fue; ahora la tarjeta nombra a quien recibe lo de más según la base del mes y los 16 meses salen del modelo independiente
     await estado(pg,'S.payments.find(p=>p.id==="p6").total=400000',tb='debts')
     txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
     R['split_over_says_why']='Suman ₡780,000: más que tu pago del mes (₡520,000)' in txt
     await estado(pg,'',tb='debts')
     txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
-    R['split_sum_base']='Suman ₡520,000, tu pago del mes' in txt and 'Lo de más va a Tarjeta. Terminás todo en unos 42 meses.' in txt and 'libera' not in txt   # v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡140,000 al mes»; Tarjeta ya pagó este mes y sigue siendo a quien va lo de más (no cambia al pagar); 42 meses = modelo independiente
+    R['split_sum_base']='Suman ₡520,000, tu pago del mes' in txt and 'Lo de más va a Tarjeta. Terminás todo en unos 41 meses.' in txt and 'libera' not in txt   # v7.113 (spec 6bl.3): 42 → 41, meses de calendario · v7.61 (spec cierre de v7.60, punto 9): antes «libera ₡140,000 al mes»; Tarjeta ya pagó este mes y sigue siendo a quien va lo de más (no cambia al pagar); 42 meses = modelo independiente
     # la lista del mes vive detrás de una puerta en Hoy (Hoy A): la frase nombra esa puerta con su número, y la puerta de Hoy dice lo mismo
     R['split_sum_names_door']='Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes».' in txt and await pg.evaluate("(tab='today',render(),(document.querySelector('#view [data-action=month]')||{}).textContent||'').includes('Ver los 3 pagos del mes')") and await pg.evaluate("(tab='debts',render(),true)")
     await estado(pg,'S.debts=[{...S.debts[0],balance:200000},{...S.debts[1],balance:150000}];S.payments=S.payments.filter(p=>!p.date.startsWith("2026-09"))',tb='debts')
@@ -311,7 +311,7 @@ async def main():
     # una sola deuda con saldo: sin «para la siguiente»
     await estado(pg,"S.debts=[{id:'o',name:'Todas mis deudas',type:'loan',balance:3000000,apr:24,min:150000,due:10,ins:0}];S.payments=[];S.budget=150000",tb='debts')
     txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
-    R['rev_one_debt']='Terminás todo en unos 26 meses.' in txt and 'queda en cero en unos' not in txt and 'Lo de más va a' not in txt and 'para la siguiente' not in txt  # v7.61 (spec cierre de v7.60, punto 9): una sola deuda dice solo cuándo terminás (3,000,000 al 24 % con ₡150,000 al mes: 25,8 meses, 26), sin «queda en cero en unos» ni «Lo de más va a»
+    R['rev_one_debt']='Terminás todo en unos 25 meses.' in txt and 'queda en cero en unos' not in txt and 'Lo de más va a' not in txt and 'para la siguiente' not in txt  # v7.113 (spec 6bl.3): 26 → 25, meses de calendario · v7.61 (spec cierre de v7.60, punto 9): una sola deuda dice solo cuándo terminás (3,000,000 al 24 % con ₡150,000 al mes: 25,8 meses, 26), sin «queda en cero en unos» ni «Lo de más va a»
     # pago en 0: la frase del faltante; con pólizas: «los intereses y las pólizas»
     await estado(pg,"S.budget=0",tb='debts')
     R['rev_budget0_gap']=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ').includes('Faltan ₡435,500')")
@@ -441,7 +441,7 @@ async def main():
     # «queda en cero en 1 mes», sin «unos 1 mes»
     await estado(pg,"S.debts=[{id:'t',name:'Tarjeta',type:'card',balance:100000,apr:24,min:50000,due:10,ins:0}];S.payments=[];S.budget=150000",tb='debts')
     txt=await pg.evaluate("[...document.querySelectorAll('#planCard,#splitCard')].map(e=>e.textContent).join(' ')")
-    R['rev2_plural']='Terminás todo en 1 mes.' in txt and 'unos 1 mes' not in txt and 'queda en cero' not in txt   # v7.61 (spec cierre de v7.60, punto 9): antes «Tarjeta queda en cero en 1 mes»; ahora «Terminás todo en 1 mes.», sin «unos 1 mes»
+    R['rev2_plural']='Terminás todo este mes.' in txt and 'unos 1 mes' not in txt and 'queda en cero' not in txt   # v7.113 (spec 6bl.3): el plan de 1 mes termina este mes: N = 0, «Terminás todo este mes.» (opción A) · v7.61 (spec cierre de v7.60, punto 9): antes «Tarjeta queda en cero en 1 mes»; ahora «Terminás todo en 1 mes.», sin «unos 1 mes»
     # Armá tu plan: la primera en caer que no es la meta suma lo que se le cobra
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.payments=[];S.debts[1].balance=100000;save();tab='debts';render();wizOpen();wiz.budget=520000;wiz.method='avalanche';wiz.step=5;render()"); await pg.wait_for_timeout(250)
     R['rev2_wiz_su_pago_nontarget']=await pg.evaluate("document.getElementById('view').textContent.includes('₡101,500 pasan a')")   # v7.60.2 · antes «los ₡101,500 que le pagabas pasan a…»
