@@ -137,6 +137,18 @@ def pct_camino(est):
     return pag / ini * 100 if ini > 0 else 0
 
 
+def pct_camino_entero(est):
+    """v7.113 · spec 6bl.2: el número entero que dicen Hoy, Progreso y la hoja. Hacia abajo, en céntimos enteros; sin deuda de partida 0; con alguna deuda con
+    saldo de más de ₡0.005 nunca más de 99; sin ninguna, 100."""
+    pag = sum(round(capital(p) * 100) for p in est['payments'])
+    ini = pag + sum(round(d['balance'] * 100) for d in est['debts'])
+    if ini <= 0:
+        return 0
+    if any(round(d['balance'] * 100) >= 1 for d in est['debts']):
+        return min(99, pag * 100 // ini)
+    return 100
+
+
 def pct_pagado(d, est):
     """Revisión 1: capital pagado de los pagos anotados de esa deuda ÷ (eso + saldo). Devuelve el valor sin redondear."""
     pag = sum(capital(p) for p in est['payments'] if p['debt'] == d['id'])
