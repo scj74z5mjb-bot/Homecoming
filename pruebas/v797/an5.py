@@ -11,9 +11,13 @@ mes anterior) hasta hoy; del 1 al 15, G1 = G y G2 = 0; desde el 16, G1 = lo de a
 Ejemplo de la tarjeta (6an.5): q1' = 150,000 y q2' = −300,000 salen de a1 = 950,000 (q1 = 550,000; q2 = −300,000) y ₡400,000 en «Otros» el 8 (q1' = 150,000).
 Cajita esperada: h = 1 → q1' + mín(0, q2')  (6an.5.1); h = 2 → q2' + mín(0, q1')  (6an.4.1). Segundo control: la misma regla sobre los «Te queda» que
 muestra la hoja (shQuin), que no cambia.
+Spec 6bl.1, v7.113: del 16 al fin de mes la cajita es «Lo que te queda» del mes. El modelo lo calcula aparte, sin pasar por las quincenas:
+queda = inc − lo básico − ahorro − lo de «Otros» desde el día de pago (6bl.1: es lo mismo que q1' + q2', y el modelo lo comprueba). La regla sobre la hoja,
+del 16, es q1' + q2'. Del 1 al 15 no cambia. «Desde el 16 lo que sobró no se suma» ya no aplica y se reemplazó por «desde el 16 es lo que te queda».
 
 Casos: numero (cajita contra el modelo y contra la hoja, ES y EN) y hoja (tocar la cajita abre la hoja con sus dos «Te queda» sin cambio).
-Falla con la v7.96 solo en los del 1 al 15 con q2' < 0. Todo caso exige cero errores de consola.
+Falla con la v7.96 solo en los del 1 al 15 con q2' < 0. Desde la v7.113 (spec 6bl.1) también falla con la v7.112 en los del 16 en adelante con q1' > 0.
+Todo caso exige cero errores de consola.
 Uso:  cd pruebas && CHROME=... python v797/an5.py [carpeta de la app]   (por defecto ../app; o APP=ruta/index.html o carpeta; mismo manejo que _v790)
 """
 import asyncio, json, os, re, sys, traceback
@@ -41,11 +45,16 @@ def modelo(hoy, a1, gastos):
     else:
         g1 = sum(m for m, d in en_per if int(d[8:10]) < 16); g2 = sum(m for m, d in en_per if int(d[8:10]) >= 16)
     q1p, q2p = q1 - g1, q2 - g2
-    return {'h': h, 'q1p': q1p, 'q2p': q2p, 'caj': cajita_de(h, q1p, q2p)}
+    # «Lo que te queda» del mes, sin pasar por las quincenas: lo que entra − lo básico − el ahorro − lo gastado desde el día de pago
+    queda = INC - (E1 + E2) - FONDO - sum(m for m, _ in en_per)
+    assert queda == q1p + q2p, (queda, q1p, q2p)        # spec 6bl.1: es lo mismo que q1' + q2' (6ad)
+    # spec 6an.5: del 1 al 15, q1' + mín(0, q2'). Spec 6bl.1, v7.113: del 16 al fin de mes, «Lo que te queda» (antes, 6an.4: q2' + mín(0, q1'))
+    return {'h': h, 'q1p': q1p, 'q2p': q2p, 'queda': queda, 'caj': q1p + min(0, q2p) if h == 1 else queda}
 
 
 def cajita_de(h, q1p, q2p):
-    return q1p + min(0, q2p) if h == 1 else q2p + min(0, q1p)
+    # la regla aplicada a los dos «Te queda» de la hoja; del 16, desde la v7.113 (spec 6bl.1), q1' + q2' (antes q2' + mín(0, q1'))
+    return q1p + min(0, q2p) if h == 1 else q1p + q2p
 
 
 def plata(n):
@@ -73,11 +82,12 @@ ESC = [
     ('d10_segunda_cero',   '2026-10-10', 650000, [],                       "q1' 250,000 y q2' 0 → 250,000"),
     ('d15_tarjeta',        '2026-10-15', 950000, [(400000, '2026-10-08')], "el 15 (borde, sigue en la primera): −150,000 «te falta»"),
     ('d15_gasto_del_15',   '2026-10-15', 950000, [(400000, '2026-10-15')], "el 15 con el gasto del 15: −150,000"),
-    ('d16_tarjeta',        '2026-10-16', 950000, [(400000, '2026-10-08')], "el 16 (borde): q2' + mín(0, q1') = −300,000 + 0 (NO −150,000)"),
-    ('d16_gasto_del_16',   '2026-10-16', 950000, [(400000, '2026-10-16')], "el 16, gasto del 16 en la segunda: q1' 550,000, q2' −700,000 → −700,000"),
-    ('d16_arrastra',       '2026-10-16', 500000, [(150000, '2026-10-08')], "el 16, 6an.4: q1' −50,000 y q2' 150,000 → 100,000 «te queda»"),
-    ('d20_segunda_corta',  '2026-10-20', 950000, [],                       "el 20: q1' 550,000 y q2' −300,000 → −300,000 (no se suma lo que sobró)"),
-    ('d20_arrastra_falta', '2026-10-20', 500000, [(400000, '2026-10-08')], "el 20, 6an.4: q1' −300,000 y q2' 150,000 → −150,000 «te falta»"),
+    # del 16 en adelante, spec 6bl.1 (v7.113): «Lo que te queda» = q1' + q2' (con la v7.112, q2' + mín(0, q1'), lo que va entre paréntesis)
+    ('d16_tarjeta',        '2026-10-16', 950000, [(400000, '2026-10-08')], "el 16 (borde): q1' 150,000 y q2' −300,000 → −150,000 (v7.112: −300,000)"),
+    ('d16_gasto_del_16',   '2026-10-16', 950000, [(400000, '2026-10-16')], "el 16, gasto del 16 en la segunda: q1' 550,000, q2' −700,000 → −150,000 (v7.112: −700,000)"),
+    ('d16_arrastra',       '2026-10-16', 500000, [(150000, '2026-10-08')], "el 16: q1' −50,000 y q2' 150,000 → 100,000 «te queda» (igual en la v7.112)"),
+    ('d20_segunda_corta',  '2026-10-20', 950000, [],                       "el 20: q1' 550,000 y q2' −300,000 → 250,000 «te queda» (v7.112: −300,000)"),
+    ('d20_arrastra_falta', '2026-10-20', 500000, [(400000, '2026-10-08')], "el 20: q1' −300,000 y q2' 150,000 → −150,000 «te falta» (igual en la v7.112)"),
 ]
 # los que cambian con 6an.5: del 1 al 15 con q2' < 0 (la v7.96 daba q1')
 CAMBIAN = {n for n, hoy, a, g, _ in ESC if modelo(hoy, a, g)['h'] == 1 and modelo(hoy, a, g)['q2p'] < 0}
@@ -142,8 +152,11 @@ async def c_numero(b):
             ok(R, f'{pre}_te_falta_o_te_queda', d['sub'] == (FALTA if esp < 0 else QUEDA)[lang], [d['sub'], esp])
             if M['h'] == 1 and M['q2p'] >= 0:
                 ok(R, f'{pre}_con_q2_sin_faltar_da_q1', n == M['q1p'], [n, M['q1p']])
-            if M['h'] == 2 and M['q1p'] >= 0:
-                ok(R, f'{pre}_desde_el_16_lo_que_sobro_no_se_suma', n == M['q2p'], [n, M['q2p']])
+            # (Quitada: «{pre}_desde_el_16_lo_que_sobro_no_se_suma», del 16 con q1' ≥ 0 la cajita era q2'. Spec 6bl.1, v7.113: del 16 al fin de mes
+            #  la cajita es «Lo que te queda» y lo que sobró en la primera sí cuenta.)
+            if M['h'] == 2:
+                # spec 6bl.1, v7.113: del 16 al fin de mes, «Lo que te queda» del modelo = q1' + q2'
+                ok(R, f'{pre}_desde_el_16_es_lo_que_te_queda', n == M['queda'] and n == M['q1p'] + M['q2p'], [n, M['queda'], M['q1p'], M['q2p']])
             if errs:
                 R.setdefault('errores_' + pre, []).extend(errs[:3])
             await ctx.close()
