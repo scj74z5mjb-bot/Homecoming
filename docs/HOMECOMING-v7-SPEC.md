@@ -5552,7 +5552,7 @@ Lo que toca una cifra (6bl.1, 6bl.2 y 6bl.3) lleva la garantía: una referencia 
   - Si no queda ninguna deuda con saldo de más de ₡0.005: 100.
   - El número y la barra usan ese mismo entero, en los tres lugares.
   - Con menos de 1 % pagado, el número dice «0%» y la barra queda vacía (antes salía una rayita). Lo vio Revisión (10 nov); Wilmer eligió «A», que quede así, el 10 nov 03:29:42Z.
-- **Hacia abajo del valor exacto:** la cuenta se hace con céntimos enteros, para que 29 % exacto no salga 28 % por cómo la computadora guarda los decimales (0.29 × 100 = 28.999…). La misma regla vale para el porcentaje de cada deuda en Deudas (`debtPaidPct`, «{pct}% pagado»): hoy usa `Math.floor(p/tt*100)` y una deuda con 29 % pagado exacto dice «28%». Se arregla en el mismo cambio. No cambia la regla de Deudas (hacia abajo, 99 como tope con saldo, 100 sin saldo): solo quita ese error.
+- **Hacia abajo del valor exacto:** la cuenta se hace con céntimos enteros, para que 29 % exacto no salga 28 % por cómo la computadora guarda los decimales (0.29 × 100 = 28.999…). La misma regla vale para el porcentaje de cada deuda en Deudas (`debtPaidPct`, «{pct}% pagado»): hoy usa `Math.floor(p/tt*100)` y una deuda con 29 % pagado exacto dice «28%». Con montos que no caben en céntimos (un dato roto de 10^306 o más, V750-8), la cuenta se hace sin pasar a céntimos y nunca da «NaN». Se arregla en el mismo cambio. No cambia la regla de Deudas (hacia abajo, 99 como tope con saldo, 100 sin saldo): solo quita ese error.
 - No hay texto nuevo.
 - Casos que la prueba tiene que tener (de `decisiones.md`, fila «K063 · Cuánto del camino llevás»):
   1. Una deuda de ₡301,000, ₡300,000 pagados (queda ₡1,000): 99 % en Hoy, Progreso, la hoja y Deudas.
