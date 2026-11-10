@@ -3854,12 +3854,6 @@ function achMissText(a,jn){const pr=a.prog?a.prog():null;if(!pr||a.ok||a.secret|
   if(a.g==='hours')return t(m===1?'ach_miss_h_one':'ach_miss_h',{n:hrs(m)});
   if(a.g==='ontime')return t(m===1?'ach_miss_mo_one':'ach_miss_mo',{n:m});
   return t(m===1?'ach_miss_pay_one':'ach_miss_pay',{n:m});}
-function stkCardHTML(){const k=stkPick(),total=ACH.length,jn=jarState().next,L=achievements(),got=achEarnedOrder(L),all=[...got,...achFollow(L),...L.filter(a=>!a.ok&&a.secret)],vis=new Set([...k.last,...k.next].map(a=>a.id)),start=Math.max(0,all.findIndex(a=>vis.has(a.id)));stkDropNow=false;
-  const fig=a=>{const no=String(a.i+1).padStart(2,'0');if(a.secret&&!a.ok)return `<figure><button class="ach-slot" data-action="stk-zoom" data-id="${a.id}" aria-label="${t('ach_zoom_aria_empty',{name:t('ach_secret')})}"><span class="slot-wm">homecoming</span><span class="slot-no">${t('ach_no',{n:no})}</span></button><figcaption>${t('ach_secret')}</figcaption></figure>`;
-    if(a.ok){const drop=vis.has(a.id)&&achDrop.has(a.id);if(drop){achDrop.delete(a.id);stkDropNow=true;}const rot=((a.i*37)%13)-6;
-      return `<figure><button class="ach-slot on" data-action="stk-zoom" data-id="${a.id}" aria-label="${t('ach_zoom_aria',{name:t('ach_'+a.id)})}"><span class="ach-stk ${drop?'drop':''}" style="--r:${rot}deg">${stickerFR(a,a.i,'t')}</span></button><figcaption>${t('ach_'+a.id)}<span>${t('stk_have')}</span></figcaption></figure>`;}
-    const prt=achMissText(a,jn);return `<figure><button class="ach-slot" data-action="stk-zoom" data-id="${a.id}" aria-label="${t('ach_zoom_aria_empty',{name:t('ach_'+a.id)})}"><span class="slot-wm">homecoming</span><span class="slot-no">${t('ach_no',{n:no})}</span></button><figcaption>${t('ach_'+a.id)}${prt?`<span>${prt}</span>`:''}</figcaption></figure>`;};
-  return `<section class="card" id="stkCard"><h2>${t('milestones')}</h2><div class="stk-tira" id="stkTira" data-start="${start}">${all.map(fig).join('')}</div>${door('album',t('album_door'),'','',t('ach_count',{done:k.got,total}))}</section>`;}
 /* v7.64 · al dibujar Progreso, la tira arranca en el primero de los tres de antes; con render(true) se queda donde estaba, salvo que caiga un sticker (cae en la cajita que se ve) */
 function stkLeft(){const s=$('stkTira');return s?s.scrollLeft:null;}
 function stkInit(v,keepL){const s=v.querySelector('#stkTira');if(!s)return;if(keepL!=null&&!stkDropNow){s.scrollLeft=keepL;return;}const f=s.children[+s.dataset.start||0];if(f)s.scrollLeft=f.offsetLeft-s.firstElementChild.offsetLeft;}
