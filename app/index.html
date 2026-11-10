@@ -2258,7 +2258,8 @@ function missHTML(s){const i=(s||'').indexOf(' · ');return i<0?(s||''):`<span c
 function fitMiss(root){if(!root)return;root.querySelectorAll('.mw').forEach(e=>{e.classList.remove('two');const a=e.firstElementChild,b=e.lastElementChild;if(!a||!b)return;const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();if(!A.height||!B.height)return;if(B.top-A.top>4||A.height>B.height+4)e.classList.add('two');});}
 addEventListener('resize',()=>{fitPairs(document.getElementById('view'));fitPairs(document.getElementById('sheetBody'));fitMiss(document.getElementById('view'));fitCu(document.getElementById('sheetBody'));});
 /* el porcentaje del camino: el mismo de Progreso y de su hoja (capital pagado ÷ deuda de partida) */
-function wayPct(){const paid=principalPaid(),start=startingDebt();return start>0?paid/start*100:0;}
+function pctDown(p,tt){const P=Math.round(p*100),T=Math.round(tt*100);return T>0?Math.floor(P*100/T):0;} /* v7.113 · spec 6bl.2 · hacia abajo del valor exacto, en céntimos enteros (0.29*100 da 28.999…) */
+function wayPct(){const start=startingDebt();if(!(start>0))return 0;if(!S.debts.some(d=>d.balance>.005))return 100;return Math.min(99,pctDown(principalPaid(),start));} /* v7.113 · spec 6bl.2 (K063, Wilmer «Hacia abajo, como cada deuda», 10 nov 02:20:20Z) · un solo número para Hoy, Progreso y su hoja: hacia abajo, 99 como tope con saldo, 100 solo con todo pagado */
 /* spec 6l S (5) · con todo lo del mes pagado: ¿alguna deuda viva (con saldo; en ₡0 o una compra a cuotas terminada no vence) toca el mes que viene antes del próximo día de pago?
    Entonces «Nada más que hacer hasta que te paguen» no es cierto: la tarjeta dice solo «Todo lo de este mes está pagado» (sin la frase ni el total) */
 function dueBeforePayday(){const n=today(),y=n.getFullYear(),m=n.getMonth()+1,pd=paydays().next;return S.debts.some(d=>d.balance>.005&&new Date(y,m,Math.min(Math.max(1,Math.round(+d.due)||1),daysIn(y,m)))<pd);}
@@ -2335,7 +2336,7 @@ function vDebts(){
 }
 /* v7.64 · Revisión 1 · «{pct}% pagado» de una deuda (carrusel de Deudas): el capital de sus pagos anotados ÷ (ese capital + el saldo de hoy). Hacia abajo, con tope de 99 mientras queda saldo;
    en ₡0, 100. Es la única cuenta: el número y la barra del carrusel salen de aquí */
-function debtPaidPct(d){if(!(d.balance>.005))return 100;const p=S.payments.filter(x=>x.debt===d.id).reduce((a,x)=>a+principalOf(x),0),tt=p+d.balance;return tt>0?Math.min(99,Math.floor(p/tt*100)):0;}
+function debtPaidPct(d){if(!(d.balance>.005))return 100;const p=S.payments.filter(x=>x.debt===d.id).reduce((a,x)=>a+principalOf(x),0),tt=p+d.balance;return tt>0?Math.min(99,pctDown(p,tt)):0;} /* v7.113 · spec 6bl.2 · la misma cuenta hacia abajo, sin el error de 0.29*100 */
 /* v7.64 · spec 6m.4 c, d y e · «Tus deudas»: carrusel (una tarjeta por deuda que no es compra a cuotas) o lista (las filas de la v7.63, sin ícono); las compras a cuotas como hoy (6l S D7, Q9).
    «Ver todas en lista ›» / «Ver de a una ›» con dos deudas o más. En la lista, la fila de una deuda con pago pendiente este mes lleva escondido «Ya pagué» (se ve al deslizar), con el monto de su fila del mes */
 function debtsBlock(){const nc=S.debts.filter(d=>d.type!=='cuotas'),cu=S.debts.filter(d=>d.type==='cuotas'),mp=dList?monthPayments():[];
@@ -2750,7 +2751,7 @@ function vProgress(){
   ${door('tour',t('ct_help'),'how',' data-tt="progress"')}`; /* v7.63 · spec 6m.11 */
 }
 /* «Cuánto del camino llevás», en su hoja: lo que antes era la tarjeta de Progreso, igual */
-function shWay(){const paid=principalPaid(),start=startingDebt(),pct=start>0?paid/start*100:0;
+function shWay(){const paid=principalPaid(),start=startingDebt(),pct=wayPct(); /* v7.113 · spec 6bl.2 · el mismo número de Hoy y Progreso */
   openSheet(`<span class="card-art">${art('lamp')}</span><h3>${t('eb_way')}</h3><div class="bar thick"><i style="width:${pct.toFixed(1)}%"></i></div><p class="body">${t('prog_paid',{paid:money(paid),total:money(start),pct:pct.toFixed(0)})}</p><div class="mx-runs" id="wayRows">${mxRun(t('active_weeks'),String(activeWeeks()))}${mxRun(t('pay_count'),String(S.payments.length))}</div> ${'' /* v7.101 · spec 6ba.9 1 b (Wilmer, 5 nov 07:41:27Z) · «Semanas con pagos» y «Pagos anotados» en filas (antes, dos cajitas de 6r.13) */}<p class="hint">${t('prog_sub')}</p>`,{k:'way',f:shWay});}
 /* los pagos, del más nuevo al más viejo (el mismo día: el último anotado primero, como en el historial de cada deuda) */
 function paysSorted(){return S.payments.map((p,i)=>({p,i})).sort((a,b)=>b.p.date.localeCompare(a.p.date)||b.i-a.i).map(o=>o.p);}
