@@ -35,6 +35,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 if os.environ.get('APPDIR') and not os.environ.get('APP'):
     os.environ['APP'] = os.environ['APPDIR']
 sys.path.insert(0, os.path.join(AQUI, '..', 'v7112'))
+import _k063cifras as K  # noqa: E402
 from _k063cifras import (deuda, estado, norm, ok, JS_PASO, correr, money)  # noqa: E402
 from _motor_propio import plan  # noqa: E402
 
@@ -319,6 +320,99 @@ async def un_caso(N, R, tg, M, paga, lang, tema, W, kind='zero'):
                       'tus_intereses_min': n_de_texto(cmp_[1]['sub']) if cmp_ else None, 'tu_lista': [x['en'] for x in tl], 'esperado_N': n}
 
 
+# ---------------------------------------------------------------- tres estados de la Revisión xhigh de 6bl.3 (10 nov): F1, F2 y el plan de 1 mes igual al mínimo
+def _pago(i, d, date, tot, it, **k):
+    return dict({'id': i, 'debt': d, 'date': date, 'total': tot, 'interest': it, 'ins': 0}, **k)
+
+
+def _con_reloj(reloj, anio_mes):
+    """el reloj fijo de _k063cifras (es una variable del módulo: Nav.abrir la lee al abrir) y el «hoy» de estas cuentas."""
+    global HOY
+    K.RELOJ = reloj
+    HOY = anio_mes
+
+
+async def libre(N, R, tg, reloj, hoy_am, deudas_guardadas, budget, pagos, lang='es', tema='light', W=390, que=''):
+    """Un estado escrito a mano, con su reloj. Lee las mismas pantallas que `un_caso` y exige que todas digan el mismo N y que sea el mes de su fecha
+    menos este mes. Las deudas son las guardadas hoy; la base del mes (F1) = saldo de hoy + el capital de los pagos normales de este mes."""
+    viejo = (K.RELOJ, HOY)
+    _con_reloj(reloj, hoy_am)
+    try:
+        mes = reloj[:7]
+        cap = {}
+        for p in pagos:
+            if p['date'].startswith(mes) and not p.get('extra') and not p.get('pre'):
+                cap[p['debt']] = cap.get(p['debt'], 0) + max(0, p['total'] - p['interest'] - p.get('ins', 0))
+        base = [dict(d, balance=round(d['balance'] + cap.get(d['id'], 0), 2)) for d in deudas_guardadas]
+        P = plan(base, budget, 'snowball')
+        e = estado(deudas_guardadas, budget, lang=lang, tema=tema)
+        e['payments'] = pagos
+        ok(R, f'{tg}_premisa', P['ok'], P)
+        n = P['meses'] - 1
+        nA = P['fin']['a'] - 1
+        R['v_diseno'] = {'hoy': reloj, 'base_del_mes': [d['balance'] for d in base], 'plan_meses': P['meses'], 'N_modelo': n, 'N_de_A': nA, 'cuando_cae_cada_una': P['fin']}
+        pg = await N.abrir(e, W, 844, caso=tg)
+        pc = await leer_deudas(pg)
+        mm = re.search(r'(Terminás todo[^.]*\.|Everything is paid[^.]*\.)', pc or '')
+        nd = n_de_texto(norm(mm.group(1))) if mm else None
+        R['v_deudas_n'] = nd
+        st, why = await leer_p4(pg)
+        mw = re.search(r'la ves en cero (.+?)\.' if lang == 'es' else r'you see it at zero (.+?)\.', norm(why))
+        n4 = n_de_texto(mw.group(1)) if mw else None
+        st5, d5 = await leer_p5(pg)
+        fin_s = next((x for x in d5['stats'] if x['k'] in ('Terminás', 'You finish')), None)
+        n5 = n_de_texto(fin_s['h']) if fin_s else None
+        n5f = n_de_fecha(fin_s['v'], lang, corta=True) if fin_s else None
+        mz = re.search(r'(Tarjeta|Préstamo) (?:queda en cero en|reaches zero in) (.+?)(?=\s*₡|\s+Podés|\s+You can|$)', d5['todo'])
+        nz = n_de_fecha(mz.group(2), lang) if mz else None
+        pg2 = await N.abrir(e, W, 844, caso=tg + '-prog')
+        tl, cmp_ = await leer_progreso(pg2)
+        tlN = {x['name']: (n_de_texto(x['en']), n_de_fecha(x['mo'], lang, True)) for x in tl}
+        R['v_pantallas'] = {'deudas': nd, 'p4': n4, 'p5_hint': n5, 'p5_fecha': n5f, 'p5_cero': [mz.group(1), nz] if mz else None, 'tu_lista': tlN,
+                            'tus_intereses': [n_de_texto(x['sub']) for x in cmp_] if cmp_ else None, 'p4_texto': norm(why)}
+        if que == 'p4':
+            # F1: el N del paso 4 es el mes en que el paso 5 dice que esa deuda queda en cero, menos este mes; y Tu lista dice lo mismo de esa deuda
+            ok(R, f'{tg}_p4_hay', n4 is not None and mz is not None and mz.group(1) == 'Tarjeta', {'p4': norm(why), 'p5': d5['todo'][-300:]})
+            ok(R, f'{tg}_p4_igual_al_cero_del_p5', n4 == nz, {'p4': n4, 'p5_cero': nz})
+            ok(R, f'{tg}_p4_igual_a_tu_lista', n4 == tlN.get('Tarjeta', (None,))[0] == tlN.get('Tarjeta', (None, None))[1], {'p4': n4, 'tu_lista': tlN.get('Tarjeta')})
+            ok(R, f'{tg}_p4_igual_al_modelo', n4 == nA, {'p4': n4, 'modelo': nA})
+        elif que == 'huerfano':
+            # F2: tu plan es el mínimo: «Con tu plan» y «Solo el mínimo» son el mismo plan y dicen lo mismo; y lo mismo que Deudas, el paso 5 y Tu lista
+            ints = [n_de_texto(x['sub']) for x in cmp_] if cmp_ else []
+            ok(R, f'{tg}_tus_intereses_hay', len(ints) == 2, cmp_)
+            ok(R, f'{tg}_plan_igual_al_minimo', len(ints) == 2 and ints[0] == ints[1], {'con_tu_plan': ints[:1], 'solo_el_minimo': ints[1:]})
+            ok(R, f'{tg}_tus_intereses_igual_a_deudas_y_p5_y_tu_lista', len(ints) == 2 and ints[0] == nd == n5 == n5f == tlN['Tarjeta'][0] == tlN['Tarjeta'][1],
+               {'tus_intereses': ints, 'deudas': nd, 'p5': [n5, n5f], 'tu_lista': tlN['Tarjeta']})
+        elif que == 'same':
+            # plan de 1 mes igual al mínimo: «Hoy pagás lo mismo que con solo el mínimo» sale (mA = 1 > 0) y los dos dicen «en 1 mes»
+            ints = [n_de_texto(x['sub']) for x in cmp_] if cmp_ else []
+            ok(R, f'{tg}_n_modelo_1', n == 1, n)
+            ok(R, f'{tg}_dicen_en_1_mes', ints == [1, 1] and nd == 1 and n5 == 1, {'tus_intereses': ints, 'deudas': nd, 'p5': n5})
+            hoja = await pg2.evaluate("()=>{const s=document.getElementById('sheet');return s?s.innerText.replace(/\\s+/g,' '):''}")
+            frase = 'Hoy pagás lo mismo' if lang == 'es' else 'Right now you pay the same as the minimum only'
+            ok(R, f'{tg}_sale_hoy_pagas_lo_mismo', frase in hoja, hoja[:400])
+    finally:
+        K.RELOJ, globals()['HOY'] = viejo
+
+
+def _hace_libre(args):
+    async def f(N, R):
+        await libre(N, R, *args[0], **args[1])
+    return f
+
+
+F1 = ('p4_pagada_grande', '2026-11-20T10:00:00-06:00', 2026 * 12 + 10,
+      [deuda('a', 'Tarjeta', 241500, 10000, 10, apr=12), deuda('b', 'Préstamo', 800000, 30000, 25, type='loan', apr=36)], 45000,
+      [_pago('p1', 'a', '2026-11-10', 10000, 2500), _pago('p0', 'b', '2026-10-05', 30000, 24000)])
+F2 = ('huerfano', '2026-11-20T10:00:00-06:00', 2026 * 12 + 10, [deuda('a', 'Tarjeta', 289000, 20000, 10, apr=36)], 20000,
+      [_pago('p1', 'a', '2026-11-10', 20000, 9000), _pago('p2', 'x', '2026-11-12', 50000, 0, pre=True, name='Vieja')])
+F3 = ('same_1_mes', '2026-11-05T10:00:00-06:00', 2026 * 12 + 10, [deuda('a', 'Tarjeta', 35000, 20000, 10, apr=36)], 20000,
+      [_pago('p0', 'a', '2026-10-05', 20000, 900)])
+LIBRES = [('p4_pagada_grande_es', (F1, {'que': 'p4'})), ('p4_pagada_grande_en', (F1, {'que': 'p4', 'lang': 'en', 'tema': 'dark', 'W': 360})),
+          ('huerfano_es', (F2, {'que': 'huerfano'})), ('huerfano_en', (F2, {'que': 'huerfano', 'lang': 'en', 'W': 360})),
+          ('same_1_mes_es', (F3, {'que': 'same'})), ('same_1_mes_en', (F3, {'que': 'same', 'lang': 'en', 'tema': 'dark'}))]
+
+
 def _hace(args):
     async def f(N, R):
         await un_caso(N, R, *args)
@@ -349,7 +443,7 @@ CASOS_M = {
     # los mínimos solos no terminan: la nota del paso 2 es «Con eso terminás …» (wz2_ends)
     'ends32_sin_es': (33, False, 'es', 'light', 390, 'ends'), 'ends32_con_en': (33, True, 'en', 'light', 390, 'ends'),
 }
-CASOS = [('control', control)] + [(k, _hace((k,) + v)) for k, v in CASOS_M.items()]
+CASOS = [('control', control)] + [(k, _hace((k,) + v)) for k, v in CASOS_M.items()] + [(k, _hace_libre((a[0], a[1]))) for k, a in LIBRES]
 
 if __name__ == '__main__':
     asyncio.run(correr(CASOS, 'meses'))
