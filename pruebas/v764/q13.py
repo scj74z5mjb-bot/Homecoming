@@ -6,6 +6,10 @@ Qué mide (390, 320, 375 y 440×956; de día y de noche; español, y a 390 en in
   - Tu plata: lo mismo en la tarjeta de «Lo que te queda» (mn_left_eb), con la billetera;
   - de noche, el dibujo de la franja de Hoy es otro que de día (la ventana de noche que ya existe, Q17): su src cambia;
   - el tarrito de Progreso no se recorta (solo se anota su caja).
+v7.114 · spec 6bq.5b 5 (M5-2: sin dibujos en Tu plata y Progreso) y 6bq.5b 6 (M5-1, Wilmer 11 nov 06:31:55Z: «si no definitivo m5 SIN imagenes»:
+se quita el dibujo de la tarjeta «Tu próximo pago» de Hoy, la franja del amanecer y la banda de la deuda de la pila). Las franjas de 6m.1 b y 6m.1 l ya
+no existen: se pide que la tarjeta del pago de Hoy y «Lo que te queda» NO tengan dibujo, de día y de noche (con la v7.113 falla: las dos lo traen).
+Que el texto quede a 22 px del borde lo mide v7114/mtest.py (m5_dibujos y m51_hoy_deudas).
 Control: las dos tarjetas se encuentran.
 Con la v7.63 falla: en las dos tarjetas el arte va chico arriba a la derecha (96 × 72).
 
@@ -34,7 +38,7 @@ async def caso(nueva):
                     d = await pg.evaluate(js(FRANJA_JS), [await t(pg, clave)])
                     R[f'info_{k}_{nm}'] = d and {x: d.get(x) for x in ('rect', 'arte', 'franja')}
                     R[f'ok_control_{k}_{nm}_tarjeta'] = bool(d and d.get('tarjeta'))
-                    R[f'ok_{k}_{nm}_arte_en_franja'] = bool(d and d.get('franja'))
+                    R[f'ok_{k}_{nm}_sin_dibujo'] = bool(d and d.get('tarjeta')) and d.get('arte') is None and not d.get('franja')   # v7.114 · spec 6bq.5b 5 y 6 (antes: ok_*_arte_en_franja)
                     if nm == 'hoy' and W == 390 and lang == 'es':
                         await pg.evaluate("()=>window.scrollTo(0,0)")
                         src[tema] = await pg.evaluate(js(SRC_JS), await t(pg, 'eb_next'))
@@ -42,7 +46,7 @@ async def caso(nueva):
                 R[f'info_{k}_tarrito'] = await pg.evaluate("()=>{const j=document.querySelector('#jarHero svg,#jarHero img');if(!j)return null;const r=j.getBoundingClientRect();return [r.width,r.height]}")
                 R[f'errores_{k}'] = errs; await ctx.close()
     R['info_src_hoy'] = src
-    R['ok_hoy_de_noche_otra_ventana'] = bool(src.get('light') and src.get('dark')) and src['light'] != src['dark']
+    R['ok_hoy_sin_ventana_de_dia_ni_de_noche'] = set(src) == {'light', 'dark'} and src['light'] is None and src['dark'] is None   # v7.114 · spec 6bq.5b 6 (antes: de noche, otra ventana)
     return R
 
 

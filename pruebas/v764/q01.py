@@ -11,6 +11,10 @@ Qué mide, con un estado que saca todo lo de la lista a la vez (390 y 320 en esp
   - Después, sin la tarjeta del nombre ni la de U3 (con nombre y en la computadora), el mismo orden con lo que queda.
   - v7.65 · spec 6n.15 (NOMBRE, Wilmer 14 oct): la tarjeta del nombre salió de Hoy. Sin nombre y sin haberlo preguntado ya no sale: el orden
     empieza con la tarjeta del pago, y se pide que la pregunta (ob_name_q) no esté en Hoy.
+  - v7.114 · spec 6bq.5b 2 (M2, Wilmer 11 nov 04:47:55Z): Hoy lleva 2 cajitas («Tu deuda, en horas de trabajo» y «Hasta tu día de pago»); se quitaron
+    «Ahorro de emergencia» y «Se va primero» (o «Tu camino»). Las cajitas del orden son esas dos, y se pide que las otras no estén en Hoy.
+  - v7.114 · spec 6bo.9 punto 3: mientras sale «¿Ya pagaste?», la tarjeta de instalar espera. Para medir el lugar de la de U3, el teléfono de la
+    prueba ya contestó «¿Ya pagaste?» (S.nudge.yp, la marca de 6bo.2 regla 6, más allá del reloj de la prueba).
 Control: cada pieza que ya existía se encuentra en la pantalla (si una falta, el orden no dice nada: ok_control_*_esta_*); las cajitas y el
 consejo son lo nuevo (ok_*_esta_cajitas, ok_*_esta_consejo).
 Con la v7.63 falla: no hay cajitas (las horas y «Hasta tu día de pago» son tarjetas), el consejo no sale en Hoy sin «Ya pagué», la tasa
@@ -40,7 +44,7 @@ def EST_TODO(**k):
     e = estado([deuda('a', 'Préstamo', 'loan', 500000, 30000, 15, apr=20, aprAssumed=True),
                 deuda('z', 'Zapatos', 'cuotas', 15000, 15000, 28, apr=0)],
                fund={'balance': 150000, 'monthly': 20000, 'log': [{'id': 'f1', 'date': '2026-09-10', 'amount': 150000}]},
-               yearly=[], budget=60000, name='', nameAsked=False)
+               yearly=[], budget=60000, name='', nameAsked=False, nudge={'yp': '2028-01-30'})   # v7.114 · spec 6bo.9 punto 3: «¿Ya pagaste?» ya contestada
     e.update(k)
     return e
 
@@ -62,7 +66,7 @@ def ordenar(p, nombres):
     out = []
     for nm in nombres:
         if nm == 'cajitas':
-            cs = [p.get(c) for c in ('c1', 'c2', 'c3', 'c4')]
+            cs = [p.get(c) for c in ('c1', 'c2')]   # v7.114 · spec 6bq.5b 2: quedan dos
             if all(cs):
                 out.append(('cajitas', [min(c['rect'][0] for c in cs), min(c['rect'][1] for c in cs), max(c['rect'][2] for c in cs), max(c['rect'][3] for c in cs)]))
             else:
@@ -97,6 +101,7 @@ async def caso(nueva):
             if 'u3' in nombres:
                 R[f'ok_{k}_u3_justo_debajo_del_pago'] = bool(p.get('u3') and p.get('pago')) and [nm for nm, _ in rs].index('u3') == [nm for nm, _ in rs].index('pago') + 1 \
                     and p['u3']['rect'][1] >= p['pago']['rect'][3] - 1
+            R[f'ok_{k}_sin_cajita_de_ahorro_ni_se_va_primero'] = p.get('c3') is None and p.get('c4') is None   # v7.114 · spec 6bq.5b 2
             if var == 'todo':
                 R[f'ok_{k}_sin_tarjeta_del_nombre'] = p.get('nombre') is None   # v7.65 · spec 6n.15
             ex = p.get('extra')

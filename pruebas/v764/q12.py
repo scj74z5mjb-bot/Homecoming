@@ -7,6 +7,9 @@ Qué mide en Deudas (390, 320, 375 y 440×956; de día y de noche; español, y a
     captura: se esconden las letras (color transparente), se fotografía la tarjeta y, en la caja de cada texto (1 px hacia adentro), se toma
     el píxel que da menos contraste con el color de la letra. Tiene que dar 4,5:1 o más.
   - el monto, debts_hero y tot_open siguen (6m.4 b: «como hoy»).
+v7.114 · spec 6bq.5b 6 (M5-1, Wilmer 11 nov 06:31:55Z: «si no definitivo m5 SIN imagenes»): se quita el dibujo de «Debés en total» en Deudas. La
+franja de 6m.4 b ya no existe: se pide que la tarjeta NO tenga dibujo (con la v7.113 falla: el reloj de arena está en franja). El contraste y los
+textos se siguen midiendo igual. Que el rótulo quede a 22 px del borde lo mide v7114/mtest.py (m51_hoy_deudas).
 Control: la tarjeta se encuentra y tiene al menos tres textos medidos; el monto es el total del modelo (₡1,360,000).
 Con la v7.63 falla la franja (el reloj va chico arriba a la derecha, 96 × 72); el contraste ya se cumple (el arte no está detrás del texto).
 
@@ -68,7 +71,7 @@ async def caso(nueva):
                 R[f'info_{k}'] = d and {x: d.get(x) for x in ('rect', 'arte', 'franja')}
                 R[f'ok_control_{k}_tarjeta'] = bool(d and d.get('tarjeta'))
                 if d and d.get('tarjeta'):
-                    R[f'ok_{k}_reloj_en_franja'] = d['franja']
+                    R[f'ok_{k}_sin_dibujo'] = d['arte'] is None and not d['franja']   # v7.114 · spec 6bq.5b 6 (antes: ok_*_reloj_en_franja)
                     txt = ' '.join(x['t'] for x in d['textos'])
                     R[f'ok_{k}_monto_hero_y_ver'] = money(1360000) in txt and (await t(pg, 'debts_hero', count=3)) in txt and (await t(pg, 'tot_open')) in txt
                     c = await peor_contraste(pg, d)
