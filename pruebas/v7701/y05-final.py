@@ -12,7 +12,7 @@ Con la v7.70 falla: no hay atajo.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v7701 import (TX, AHORA_JS, base, ir, a_lista, a_carrusel, reposo, como_funciona, al_paso, muestrear, parar, esperar_que, revisar_final,  # noqa: E402
+from _v7701 import (TX, AHORA_JS, base, ir, a_lista, solo_lista, reposo, como_funciona, al_paso, muestrear, parar, esperar_que, revisar_final,  # noqa: E402
                     guardado, iguales, tx_app, completar, solo_este)
 
 FINAL = ['tarjeta_se_va', 'fila_cerrada_y_sin_circulo', 'fila_sin_clase_de_la_demo', 'fila_sin_aria_hidden', 'sin_hoja']
@@ -20,16 +20,17 @@ FINAL = ['tarjeta_se_va', 'fila_cerrada_y_sin_circulo', 'fila_sin_clase_de_la_de
 
 async def caso(nueva):
     R = {}
-    for k, desde, boton, cuando in (('a_carrusel_saltar_a_medias', 'carrusel', '#tourSkip', 'abierta'),
-                                    ('b_lista_listo_al_final', 'lista', '#tourNext', 'vuelta'),
+    # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista; se quitaron el carrusel y el botón «Ver todas en lista» / «Ver de a una». El caso a)
+    # («desde el carrusel, vuelve el carrusel», 6s.2) ya no existe: salir desde la lista con «Saltar» a medias es el caso c). En cada caso se
+    # comprueba que antes y después del recorrido solo hay lista (ok_control_*_solo_lista_6bq5b y ok_*_solo_lista_al_terminar_6bq5b).
+    for k, desde, boton, cuando in (('b_lista_listo_al_final', 'lista', '#tourNext', 'vuelta'),
                                     ('c_lista_saltar_a_medias', 'lista', '#tourSkip', 'abierta')):
         ctx, pg, errs = await nueva(est=base())
         cfg = {'demo': 'Préstamo', 'ref': 'Tarjeta BAC', 'paid': await tx_app(pg, 'paid_btn'), 'title': TX['es']['ct_debts3_t']}
         await ir(pg, 'debts')
         await a_lista(pg)
         cfg['rest'] = await reposo(pg, cfg['demo'], cfg['ref']) or 0
-        if desde == 'carrusel':
-            await a_carrusel(pg)
+        R[f'ok_control_{k}_solo_lista_6bq5b'] = await solo_lista(pg)
         antes = await guardado(pg)
         R[f'ok_control_{k}_abre'] = await como_funciona(pg)
         await al_paso(pg, 2)
@@ -42,13 +43,14 @@ async def caso(nueva):
             await parar(pg)
             await pg.click(boton)
             await revisar_final(R, pg, cfg, desde, pre=k + '_')
+            R[f'ok_{k}_solo_lista_al_terminar_6bq5b'] = await solo_lista(pg)
         else:
             await parar(pg)
         despues = await guardado(pg)
         eq, otras = iguales(antes, despues)
         R[f'ok_{k}_datos_iguales'] = all(eq.values())
         R[f'info_{k}_datos'] = {'iguales': eq, 'otras_claves_que_cambiaron': otras}
-        completar(R, [f'ok_{k}_demo_llega_a_{cuando}', f'ok_{k}_vuelve_{desde}'] + [f'ok_{k}_{x}' for x in FINAL])
+        completar(R, [f'ok_{k}_demo_llega_a_{cuando}', f'ok_{k}_vuelve_{desde}', f'ok_{k}_solo_lista_al_terminar_6bq5b'] + [f'ok_{k}_{x}' for x in FINAL])
         R[f'errores_{k}'] = errs
         await ctx.close()
     return R
