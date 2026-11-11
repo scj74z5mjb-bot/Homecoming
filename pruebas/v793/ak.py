@@ -587,6 +587,13 @@ async def c_escape(b):
 TARJETA = {'bk': 'Guardá una copia de tus datos.', 'inst': 'Ponela en tu inicio para que tus datos estén más seguros.'}   # bk_card, inst_card (v7.62)
 
 
+def marca_yp(e):
+    """6bo.9 punto 3 (v7.114): mientras sale «¿Ya pagaste?» (desde el 1 con las filas del mes), las tarjetas de instalar y de copia esperan. Para probar solo el aviso del 1 y las dos tarjetas,
+    el estado ya contestó «¿Ya pagaste?» en este período: S.nudge.yp = el próximo día de pago (como lo guarda «Sí»)."""
+    d = int(e.get('payday') or 30)
+    return f'2026-11-{min(d, 30):02d}' if d > 1 else '2026-12-01'
+
+
 def tiene(otras, k):
     return any(TARJETA[k] in o for o in otras)
 
@@ -596,12 +603,12 @@ async def c_tarjetas(b):
     esp = aviso_esperado('es', 'oct', TRES)
     for k, extra, ua in (('bk', {'bkAt': '2026-09-01'}, None), ('inst', {'bkAt': '2026-10-25'}, UA_IPHONE)):
         # control: con octubre anotado (sin aviso), la otra tarjeta sale
-        e = await muestra(b, R1N); pagos(e, OCT); e.update(extra)
+        e = await muestra(b, R1N); pagos(e, OCT); e.update(extra); e['nudge'] = dict(e.get('nudge') or {}, yp=marca_yp(e))
         ctx, pg, errs = await abrir(b, 390, 844, e, 'light', 'es', R1N, ua=ua)
         a = await aviso(pg); R[f'errores_tarjetas_{k}_control'] = errs; await ctx.close()
         ok(R, f'control_tarjetas_{k}_sin_aviso_sale_la_tarjeta', tiene(a['otras'], k) and not ve(a), a)
         # con octubre sin anotar: el aviso, y la otra no
-        e = await muestra(b, R1N); e.update(extra)
+        e = await muestra(b, R1N); e.update(extra); e['nudge'] = dict(e.get('nudge') or {}, yp=marca_yp(e))
         ctx, pg, errs = await abrir(b, 390, 844, e, 'light', 'es', R1N, ua=ua)
         a = await aviso(pg)
         ok(R, f'tarjetas_{k}_sale_el_aviso', ve(a) and a['texto'] == esp, a.get('texto'))
@@ -620,7 +627,7 @@ async def c_tarjetas(b):
         R[f'errores_tarjetas_{k}'] = errs
         await ctx.close()
     # no espera los 7 días entre tarjetas: la de instalar se cerró ayer y la de copia también
-    e = await muestra(b, R1N); e['nudge'] = {'inst': '2026-10-31', 'bk': '2026-10-31'}; e['bkAt'] = '2026-10-31'
+    e = await muestra(b, R1N); e['nudge'] = {'inst': '2026-10-31', 'bk': '2026-10-31', 'yp': marca_yp(e)}; e['bkAt'] = '2026-10-31'
     ctx, pg, errs = await abrir(b, 390, 844, e, 'light', 'es', R1N, ua=UA_IPHONE)
     a = await aviso(pg); g = await pg.evaluate("()=>S.nudge")
     R['errores_tarjetas_puerta'] = errs; await ctx.close()
