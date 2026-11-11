@@ -69,7 +69,8 @@ async def main():
     R['cmp']=await pg.evaluate("(pc=>(pc.querySelector('.chips.order + .hint')||{textContent:''}).textContent+'|'+pc.querySelectorAll('.chips.order').length+'|'+pc.querySelectorAll('[data-action=\"method-info\"]').length+'|'+(pc.textContent.includes('Cuál va primero')?1:0))($('planCard'))")  # v7.61 (spec cierre de v7.60, punto 9): sin hint, sin chips, sin puerta «¿Por qué este orden?» y sin «Cuál va primero»
     assert R['cmp']=='|0|0|0', R['cmp']  # v7.61 (spec cierre de v7.60, punto 9): con los dos órdenes iguales (lo de más va a la única con intereses) no sale nada del orden (antes: «Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta Credix…»)
     # v7.64 · spec 6m.4 c: «Tus deudas» es un carrusel con una tarjeta por deuda que no es compra a cuotas: queda la tarjeta de crédito sola, y las 4 compras en el grupo «Tus cuotas»
-    R['tarjeta_fuera']=await pg.evaluate("(c=>c.length===1&&c[0].textContent.includes('Tarjeta Credix'))([...document.querySelectorAll('#view .dcar-card')])"); assert R['tarjeta_fuera']
+    # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista, sin carrusel: la misma comprobación con las filas de #dList (antes, '#view .dcar-card'); el carrusel ya no está
+    R['tarjeta_fuera']=await pg.evaluate("(c=>c.length===1&&c[0].textContent.includes('Tarjeta Credix')&&!document.querySelector('#view .dcar-card')&&!$('dList').contains($('cuoGroup')))([...document.querySelectorAll('#view #dList .row-btn')])"); assert R['tarjeta_fuera']
     # el pago del mes en Tu plan dice «cuota» para las compras y «mínimo» para la tarjeta
     R['plan_rows']=await pg.evaluate("[...document.querySelectorAll('#splitCard .wz-row')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
     assert any(r.startswith('Tarjeta Credixmínimo ₡60,000 + ₡20,000') for r in R['plan_rows']) and any(r.startswith('Celular en Gollocuota ·') for r in R['plan_rows']), R['plan_rows']
@@ -77,7 +78,10 @@ async def main():
     # 4 · la hoja de la compra: cuota, cuotas que faltan, sin tasa
     await pg.evaluate("shHist('k2')"); await pg.wait_for_timeout(300)
     R['hoja']=await pg.evaluate("[...document.querySelectorAll('#sheet .dv #dvRows .runway')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")   # v7.101 · spec 6ba.9 1 e: «Sus datos» otra vez en filas (rótulo y número en .runway), ya no en cajitas (v7.66.2, 6r.4 c)
-    assert R['hoja']==['Saldo₡400,000','Cuota al mes₡40,000','Cuotas que faltan10','Día que toca pagar5'], R['hoja']  # unión con el carril 1 (spec 6l A, F3 · G0): para la deuda, «toca pagar»; «día de pago» es el de la persona
+    # v7.114 · spec 6bp.1 regla 6: la hoja de la deuda trae además la fila «Color ›» con el nombre del color de esa deuda (uno de los 12, 6bp); los datos de la compra, igual que antes
+    R['hoja_color']=await pg.evaluate("(d=>({i:d.color,n:t('dcol_'+d.color)}))(S.debts.find(d=>d.id==='k2'))")
+    assert isinstance(R['hoja_color']['i'],int) and 0<=R['hoja_color']['i']<=11 and R['hoja_color']['n'] and not R['hoja_color']['n'].startswith('dcol_'), R['hoja_color']
+    assert R['hoja']==['Saldo₡400,000','Cuota al mes₡40,000','Cuotas que faltan10','Día que toca pagar5','Color'+R['hoja_color']['n']+'›'], R['hoja']  # unión con el carril 1 (spec 6l A, F3 · G0): para la deuda, «toca pagar»; «día de pago» es el de la persona
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
 
     # 5 · «Ya pagué» en una compra a cuotas: sin campo de intereses ni pólizas; pagar baja exactamente una cuota
