@@ -37,8 +37,8 @@ gastos anotados al azar. Cualquier otra diferencia, aunque sea ₡1 o una letra,
 pantalla.
 v7.114 (spec 6bn; puesta al día el 11 nov): la app ya trae el aguinaldo de 6bn, así que la referencia lleva además los parches de 6bn escritos desde
 el spec en v7113/igual7113.py (se importan de ahí, no se copian del código de la app): spec 6bn.1, 6bn.5 y 6bn.7 (aguiParts con el tope de «lo que falta»),
-spec 6bn.2 (wiNeed: un resto menor que ₡1 cuenta 0), spec 6bn.3 (tocar el paso no pone el año) y spec 6bn.8 (del 1 nov al 20 dic el paso del aguinaldo va
-primero en «Tus próximos pasos»). El diccionario permite exactamente una clave más por idioma, ing_sug_left («Podés ahorrar» / «You can save», spec 6bn.9).
+spec 6bn.2 (wiNeed: un resto menor que ₡1 cuenta 0), spec 6bn.3 (tocar el paso no pone el año) y spec 6bn.8 b (reemplaza a 6bn.8: del 1 nov al 20 dic el paso del
+aguinaldo va después de los urgentes y antes de los demás en «Tus próximos pasos», y Hoy pinta el urgente arriba y el del aguinaldo debajo). El diccionario permite exactamente una clave más por idioma, ing_sug_left («Podés ahorrar» / «You can save», spec 6bn.9).
 Nada más se permite: sin el parche de 6bn.8 fallan los estados de noviembre con un paso pendiente (125 de 384 el 11 nov). Los estados de esta prueba no
 traen aguinaldo, así que la sugerencia y el control de 6bn.9 no salen aquí: eso lo miden igual7113.py, v7114/aguinaldo.py y v7114/lo_que_sobra.py.
 Control: contra la referencia SIN los parches de 6bl.1 y 6bl.2, algún estado tiene que dar distinto en la cajita y algún otro en el camino o
@@ -152,7 +152,7 @@ def armar_ref(dest, ruta='app'):
 # (el código de esas funciones es el mismo; se comprueba abajo que cada trozo está una sola vez)
 import sys as _sys
 _sys.path.insert(0, AQUI)
-from igual7113 import (G_VIEJO_INICIO, G_SPEC, W_VIEJO, W_SPEC, S_VIEJO, S_SPEC, T_VIEJO, T_SPEC, NUEVAS as NUEVAS_6BN)  # noqa: E402
+from igual7113 import (G_VIEJO_INICIO, G_SPEC, W_VIEJO, W_SPEC, S_VIEJO, S_SPEC, H_VIEJO, H_SPEC, T_VIEJO, T_SPEC, NUEVAS as NUEVAS_6BN)  # noqa: E402
 assert NUEVAS_6BN == {'es': {'ing_sug_left': 'Podés ahorrar'}, 'en': {'ing_sug_left': 'You can save'}}   # el texto del spec 6bn.9, escrito aquí
 
 
@@ -643,10 +643,10 @@ async def main():
     vs = viejo_crudo.decode('utf-8')
     for x in (P1_VIEJO, P2A_VIEJO, P2B_VIEJO, P2C_VIEJO, M1_VIEJO, M2_VIEJO, M3_VIEJO, M4_VIEJO, M5_VIEJO, M5B_VIEJO, M6_VIEJO) + tuple(a for a, _ in CAMBIA_EN_ES + CAMBIA_EN_EN):
         assert vs.count(x) == 1, 'la v7.112 no tiene esto como se esperaba (una sola vez): ' + x[:70]
-    for x in (G_VIEJO_INICIO, W_VIEJO, S_VIEJO, T_VIEJO):   # spec 6bn
+    for x in (G_VIEJO_INICIO, W_VIEJO, S_VIEJO, H_VIEJO, T_VIEJO):   # spec 6bn (S y H: spec 6bn.8 b)
         assert vs.count(x) == 1, 'la v7.112 no tiene esto como se esperaba (una sola vez): ' + x[:70]
     _i = vs.index(G_VIEJO_INICIO); _j = vs.index('\n', _i)
-    vs6 = (vs[:_i] + G_SPEC + vs[_j:]).replace(W_VIEJO, W_SPEC).replace(S_VIEJO, S_SPEC).replace(T_VIEJO, T_SPEC)   # spec 6bn.1, .5, .7 · 6bn.2 · 6bn.8 · 6bn.3
+    vs6 = (vs[:_i] + G_SPEC + vs[_j:]).replace(W_VIEJO, W_SPEC).replace(S_VIEJO, S_SPEC).replace(H_VIEJO, H_SPEC).replace(T_VIEJO, T_SPEC)   # spec 6bn.1, .5, .7 · 6bn.2 · 6bn.8 b · 6bn.3
     for x in (P1_VIEJO, P2A_VIEJO, P2B_VIEJO, P2C_VIEJO, M1_VIEJO, M2_VIEJO, M3_VIEJO, M4_VIEJO, M5_VIEJO, M5B_VIEJO, M6_VIEJO):
         assert vs6.count(x) == 1, 'el parche de 6bn tocó un trozo de 6bl: ' + x[:70]
     pv = vs6.replace(P1_VIEJO, P1_SPEC).replace(P2A_VIEJO, P2A_SPEC).replace(P2B_VIEJO, P2B_SPEC).replace(P2C_VIEJO, P2C_SPEC)

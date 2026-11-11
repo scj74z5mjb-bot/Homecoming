@@ -10,7 +10,8 @@ igualdad total con la página nueva. Lo que se parchea en la referencia:
     con enteros (⌊(resto × 7 + 5) / 10⌋); deuda = mín(redondeo(saldo), tope, wiNeed(deuda)); «Para vos» = resto − deuda. La deuda es la de siempre (extraTarget() || targetDebt()).
   · 6bn.2 (wiNeed): con su fila de este mes, un resto menor que ₡1 cuenta 0.
   · 6bn.3 (el paso «Tu aguinaldo»): tocarlo ya no pone el año de hoy a un monto de otro año.
-  · 6bn.8: en noviembre y diciembre el paso del aguinaldo va primero.
+  · 6bn.8 b (Wilmer «q», 11 nov 14:30:34Z; reemplaza a 6bn.8, «va primero»): del 1 nov al 20 dic el paso del aguinaldo va después de los pasos urgentes («no cubre» y
+    «Armá tu plan») y antes de los demás; Hoy pinta el primer paso y, si ese no es el del aguinaldo y el del aguinaldo está en la lista, también el del aguinaldo debajo.
   · 6bn.9 («Lo que sobra»): la referencia no lo tiene. De la página nueva se quita el control (`.ing-pick`) antes de comparar el texto, y se comprueba aparte contra
     la cuenta del spec (sobra = tope − deuda; falta = redondeo(máx(0, cents(3 × lo básico − ahorro))) − ahorro sugerido; sale si las dos son > 0; el monto del rótulo
     es mín(sobra, falta); dos botones de 44 px o más, «Para vos» marcado). Tocar «A tu ahorro» mueve exactamente mín(sobra, falta) de «Para vos» al ahorro, guarda
@@ -69,9 +70,13 @@ G_SPEC = (
 W_VIEJO = "return x&&x.paid?Math.ceil(d.balance):Math.max(0,Math.ceil(cents(d.balance+int+ins-(x?x.amount:0))-.005));}"
 W_SPEC = ("if(x&&x.paid)return Math.ceil(d.balance);const rr=cents(d.balance+int+ins-(x?x.amount:0));if(x&&rr<1)return 0;return Math.max(0,Math.ceil(rr-.005));}"
           " /* igual7113: 6bn.2 desde el spec */")
-# 6bn.8: el paso del aguinaldo va primero
+# spec 6bn.8 b (reemplaza a 6bn.8, que decía «va primero» y era L.unshift): el paso del aguinaldo va después de los urgentes (under y plan, que la lista ya trae al
+# principio y en ese orden) y antes de los demás; y Hoy pinta el primer paso y, si ese no es el del aguinaldo, también el del aguinaldo debajo (01 y 02)
 S_VIEJO = "L.push({k:'agui',"
-S_SPEC = "L.unshift({k:'agui',"
+S_SPEC = "L.splice(L.filter(s=>s.k==='under'||s.k==='plan').length,0,{k:'agui',"
+H_VIEJO = "const L=stepsList().slice(0,1);if(!L.length)return '';"
+H_SPEC = ("const L0=stepsList(),L=L0.slice(0,1);if(L.length&&L[0].k!=='agui'){const g=L0.find(s=>s.k==='agui');if(g)L.push(g);}if(!L.length)return '';"
+          " /* igual7113: 6bn.8 b desde el spec */")
 # 6bn.3: tocar el paso no cuenta el monto de otro año como de este año
 T_VIEJO = "if(S.aguinaldo>0){S.aguiYear=today().getFullYear();save();render(true);}"
 T_SPEC = "/* igual7113: 6bn.3, el toque no guarda el año */"
@@ -217,7 +222,7 @@ def agui_fijos():
     e('agui_20_dic', base([t1], [], 60000, essentials=300000, fund=dict(sin)), '2026-12-20')
     e('agui_1_nov', base([t1], [], 60000, essentials=300000, fund=dict(sin)), '2026-11-01')
     e('agui_31_oct', base([t1], [], 60000, essentials=300000, fund=dict(sin)), '2026-10-31')
-    # 6bn.8: noviembre con varios pasos pendientes (sin ahorro, sin gastos básicos, sin plan)
+    # 6bn.8 b: noviembre con varios pasos pendientes (sin ahorro, sin gastos básicos, sin plan): «Armá tu plan» arriba y el aguinaldo debajo
     e('agui_varios_pasos', base([t1], [], 60000, essentials=0, fund=dict(sin), planDone=False), '2026-11-07')
     e('agui_varios_pasos_en', base([deuda('t', 'Card', 'card', 5000, 100, 20, 30)], [], 100, lang='en', cur='$', essentials=0, fund=dict(sin), planDone=False), '2026-12-02')
     return F
@@ -705,9 +710,9 @@ async def main():
     viejo_crudo = git('show', REF + ':app/index.html')
     vs = viejo_crudo.decode('utf-8')
     i = vs.index(G_VIEJO_INICIO); assert vs.count(G_VIEJO_INICIO) == 1; j = vs.index('\n', i)
-    assert vs.count(W_VIEJO) == 1 and vs.count(S_VIEJO) == 1 and vs.count(T_VIEJO) == 1, 'la v7.113 no tiene esto como se esperaba (una sola vez)'
+    assert vs.count(W_VIEJO) == 1 and vs.count(S_VIEJO) == 1 and vs.count(T_VIEJO) == 1 and vs.count(H_VIEJO) == 1, 'la v7.113 no tiene esto como se esperaba (una sola vez)'
     pv = vs[:i] + G_SPEC + vs[j:]
-    pv = pv.replace(W_VIEJO, W_SPEC).replace(S_VIEJO, S_SPEC).replace(T_VIEJO, T_SPEC)
+    pv = pv.replace(W_VIEJO, W_SPEC).replace(S_VIEJO, S_SPEC).replace(H_VIEJO, H_SPEC).replace(T_VIEJO, T_SPEC)   # S y H: spec 6bn.8 b
     viejo = pv.encode('utf-8')
     rng = random.Random(SEMILLA)
     F = fijos(); nf = len(F)
