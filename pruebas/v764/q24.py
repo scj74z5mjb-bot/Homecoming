@@ -2,26 +2,28 @@
 homecoming-v7.64, letra de 14 px o más y toques de 44 × 44 o más.
 
 Qué mide:
-  - esc (regla 6): con dos deudas de nombre «<b>BAC</b>» y «<img src=x onerror=…>Visa», en Hoy, en Deudas (el carrusel, que se busca como
-    lo que se desliza de lado, y la lista de «Ver todas en lista»), en «Pagos de este mes» y en Tu plata y Progreso: nada se ejecuta
-    (window.__q24 sigue sin definir), no aparece ningún <img src="x"> ni un <b> con «BAC», y el nombre se ve como texto en el carrusel, en
-    la lista y en las filas de «Pagos de este mes»;
+  - esc (regla 6): con dos deudas de nombre «<b>BAC</b>» y «<img src=x onerror=…>Visa», en Hoy, en Deudas (la lista de «Tus deudas»: desde la
+    v7.114, spec 6bq.5b 1, es lo único que hay; ya no existen el carrusel ni «Ver todas en lista»), en «Pagos de este mes» y en Tu plata y
+    Progreso: nada se ejecuta (window.__q24 sigue sin definir), no aparece ningún <img src="x"> ni un <b> con «BAC», y el nombre se ve como texto
+    en la lista (cada nombre es una fila que se toca, leer_lista de _v764.py) y en las filas de «Pagos de este mes»;
   - regla 5: el index.html servido no tiene «(?<»;
   - :root: todos los tokens que la v7.63 declara en reglas de :root (con su @media) siguen con el mismo valor (raiz_v763.json, sacado del CSSOM
-    de la v7.63 el 19 oct), y no hay tokens nuevos con valor de color en esas reglas (los nuevos que no son color se informan);
+    de la v7.63 el 19 oct), y no hay tokens nuevos con valor de color en esas reglas (los nuevos que no son color se informan). Desde la v7.114
+    (spec 6bp.4 punto 1, I2; Wilmer 11 nov 05:18:26Z) los 6 colores del anillo cambian de tono y hay 6 más: --ring-1 a --ring-12 con los valores
+    de la tabla del spec, de día y de noche; cualquier otro valor sigue fallando;
   - regla 3: sw.js trae «homecoming-v7.64»;
   - letra y toques, en Hoy, Deudas, Tu plata y Progreso a 320 y 390 con EST: todo texto visible de la pantalla (#view, sin encabezado ni
     pestañas) mide 14 px o más, y todo botón o enlace visible mide 44 × 44 o más (se listan los que no).
 Control: con el nombre «<b>BAC</b>», el texto se encuentra en Hoy; el CSSOM trae tokens de :root; sw.js se baja.
-Con la v7.63 falla: no hay carrusel ni lista (el nombre no se ve en ellos) y sw.js dice homecoming-v7.63. «(?<», :root y el esc de lo que
-existe ya pasan en la v7.63; una maqueta que pinta el nombre sin esc() en el carrusel hace fallar el esc (pruebas del agente, fuera del repo).
+Con la v7.63 falla: sw.js dice homecoming-v7.63. «(?<», :root y el esc de lo que existe ya pasan en la v7.63. Con la v7.113 falla: Deudas abre en
+carrusel (no en la lista), los --ring-1 a --ring-6 tienen los tonos de antes, faltan --ring-7 a --ring-12 y sw.js dice homecoming-v7.113.
 
-Supuestos: el carrusel es lo que tiene overflow-x auto o scroll y es más ancho por dentro, dentro de #view en Deudas; los toques se miden con
+Supuestos: un carrusel sería algo con overflow-x auto o scroll, más ancho por dentro, con el nombre de una deuda, dentro de #view en Deudas; los toques se miden con
 el rectángulo del botón (sin contar el relleno invisible que un botón pueda tener alrededor); un texto oculto para lector (clip 1 px) no cuenta.
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v764 import (AQUI, BASE, EST, a_pestana, abierta, cerrar_hoja, deuda, esperar, js, solo_este, t, tocar_marcado, tocar_texto, tx)  # noqa: E402
+from _v764 import (AQUI, BASE, EST, a_pestana, abierta, cerrar_hoja, deuda, esperar, js, leer_lista, solo_este, t, tocar_marcado)  # noqa: E402
 
 MALO_IMG = '<img src=x onerror="window.__q24=1">Visa'
 MALO_B = '<b>BAC</b>'
@@ -33,9 +35,7 @@ for(const s of document.styleSheets){try{walk(s.cssRules,'')}catch(e){}}return o
 
 ESC_JS = r"""
 const [b,img]=arg;const malos=[...document.querySelectorAll('img')].filter(i=>i.getAttribute('src')==='x').length+[...document.querySelectorAll('#view b,#sheet b')].filter(x=>x.textContent==='BAC').length;
-const sc=[...view().querySelectorAll('*')].filter(x=>{const q=getComputedStyle(x);return /(auto|scroll)/.test(q.overflowX)&&x.scrollWidth>x.clientWidth+1});
-const enCarr=sc.some(s=>s.textContent.includes(b)&&s.textContent.includes('Visa'));
-return {xss:window.__q24===1,malos,b_como_texto:busca(raiz(),b,'contiene').length>0,img_como_texto:busca(raiz(),'onerror','contiene').length>0,en_carrusel:enCarr}"""
+return {xss:window.__q24===1,malos,b_como_texto:busca(raiz(),b,'contiene').length>0,img_como_texto:busca(raiz(),'onerror','contiene').length>0}"""
 
 MEDIR_JS = r"""
 const V=view();const chicos=[],toques=[];
@@ -71,12 +71,11 @@ async def caso(nueva):
         R[f'ok_control_{k}_nombre_como_texto_en_hoy'] = d['b_como_texto'] or d['img_como_texto']
         await a_pestana(pg, 'debts')
         d = await esc_en(pg, R, k, 'deudas')
-        R[f'ok_{k}_nombre_como_texto_en_el_carrusel'] = d['en_carrusel']
-        if await tocar_texto(pg, tx(lang, 'f2_list'), 'empieza', 'view'):
-            d = await esc_en(pg, R, k, 'lista')
-            R[f'ok_{k}_nombre_como_texto_en_la_lista'] = d['b_como_texto'] and d['img_como_texto']
-        else:
-            R[f'ok_{k}_nombre_como_texto_en_la_lista'] = False
+        # v7.114 · spec 6bq.5b 1: «Tus deudas» es solo la lista (sin carrusel ni «Ver todas en lista»); cada nombre, como texto, es una fila
+        l = await leer_lista(pg, lang, [MALO_B, 'Préstamo', MALO_IMG])
+        R[f'info_{k}_lista'] = l
+        R[f'ok_{k}_deudas_solo_en_lista'] = l['lista']
+        R[f'ok_{k}_nombre_como_texto_en_la_lista'] = l['lista'] and d['b_como_texto'] and d['img_como_texto']
         await a_pestana(pg, 'today')
         if await tocar_marcado(pg, "const L=busca(view(),arg,'empieza');for(const e of L){const b=botonDe(e);if(b)return b}return null", await t(pg, 'focus_list', n=3), espera=800):
             d = await esc_en(pg, R, k, 'pagos_del_mes')
@@ -100,6 +99,13 @@ async def caso(nueva):
     # v7.65: el único token que cambió con aprobación de Wilmer (20 oct 03:04:04Z, «A: rojo vivo»; spec «Rojo de noche y peso (20 oct)»)
     # v7.66.6: --serif empieza con «HC cifras» (Wilmer, 27 oct 07:35:51Z, tarjeta «Cambiarla»; spec 6r.12 c)
     APROBADOS = {' :root --red': '#E32C1E', ' :root --serif': "'HC cifras',Georgia,'Iowan Old Style','Palatino Linotype',serif"}
+    # v7.114 (spec 6bp.4 punto 1, I2; Wilmer 11 nov 05:18:26Z: «usemos I2 en fila es la que vive»): 12 colores por deuda. Los 6 del anillo cambian de tono
+    # (--ring-1 a --ring-6) y entran 6 más (--ring-7 a --ring-12). La tabla del spec, copiada aquí: (día, noche). Otro valor sigue fallando.
+    ANILLO_6BP4 = [('#5277C7', '#7BA3F6'), ('#B95C3A', '#E98664'), ('#009276', '#21BFA0'), ('#9C5EAA', '#C889D7'), ('#9D7200', '#CA9D33'), ('#B25785', '#E181B0'),
+                   ('#4D8C3E', '#77B868'), ('#BB565A', '#EB8182'), ('#008AAF', '#09B7DC'), ('#B16512', '#DF8F48'), ('#8168BE', '#AB93ED'), ('#009192', '#00BDBE')]
+    for i, (dia, noche) in enumerate(ANILLO_6BP4[:6], 1):
+        APROBADOS[f' :root --ring-{i}'] = noche
+        APROBADOS[f' :root[data-theme="light"], :root.light --ring-{i}'] = dia
     R['ok_control_aprobado_existe'] = all(p in base for p in APROBADOS)
     cambiados = {p: [v, raiz.get(p)] for p, v in base.items() if raiz.get(p) != APROBADOS.get(p, v)}
     nuevos = {p: v for p, v in raiz.items() if p not in base}
@@ -112,6 +118,10 @@ async def caso(nueva):
         NUEVOS_APROBADOS[f' :root[data-theme="light"], :root.light --g-{k}'] = dia
     # v7.81.1 (spec 6x.1, K007; Wilmer «A · Rojo más claro en palabras», 29 oct 20:54:14Z): --red-text #F47C7C de noche (de día var(--red))
     NUEVOS_APROBADOS[' :root --red-text'] = '#F47C7C'
+    for i, (dia, noche) in enumerate(ANILLO_6BP4[6:], 7):          # v7.114 · spec 6bp.4 punto 1: los 6 colores nuevos
+        NUEVOS_APROBADOS[f' :root --ring-{i}'] = noche
+        NUEVOS_APROBADOS[f' :root[data-theme="light"], :root.light --ring-{i}'] = dia
+    R['ok_anillo_12_colores_del_spec'] = all(raiz.get(p) == v for p, v in list(APROBADOS.items()) + list(NUEVOS_APROBADOS.items()) if '--ring-' in p)
     color = {p: v for p, v in nuevos.items() if (v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')) and NUEVOS_APROBADOS.get(p) != v}
     # v7.98 (spec 6av = 6p, 1 A; Wilmer 20 oct 21:39:29Z): --calle, el color de la calle del arte, va solo en la bienvenida (regla body.onb-barrio; la de día empieza
     # con :root.light). Solo con sus dos valores (#C7DFF7 de día, #323D5B de noche); se informa y no cuenta. Otro valor u otro lugar sigue fallando.
