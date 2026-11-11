@@ -525,9 +525,9 @@ async function contraste(page) {
     const htmlCambiada = html.replace(/(<script type="application\/json" id="datos">)[\s\S]*?(<\/script>)/, (m, a, b) => a + JSON.stringify(cambiada) + b);
     ok('control: la revisión FALLA si una cerrada muestra la evidencia de otra fila', revisar(htmlCambiada).includes(cambiada.tarjetas[ic].id + ' evidencia de otra fila'), revisar(htmlCambiada));
     // el corte no deja negritas ni códigos a medias
-    const CORTA = 'import sys; sys.path.insert(0, sys.argv[1]); from armar import corta as c; a = c("Palabra " * 25 + "**frase larga en negrita que sigue y sigue hasta el final**"); b = c("Ruta `" + "x" * 300 + "`"); d = c("a" * 300); print(a.count("**") % 2, b.count("`") % 2, len(d))';
+    const CORTA = 'import sys; sys.path.insert(0, sys.argv[1]); from armar import corta as c, EV_CORTA as N; a = c("Palabra " * 25 + "**frase larga en negrita que sigue y sigue hasta el final**"); b = c("Ruta `" + "x" * 300 + "`"); d = c("a" * 300); print(a.count("**") % 2, b.count("`") % 2, len(d) - N)';
     const py = spawnSync('python3', ['-c', CORTA, AQUI], { encoding: 'utf8' });
-    ok('el corte no deja ** ni ` a medias, y una evidencia sin espacios no se pierde', py.stdout.trim() === '0 0 242', py.stdout + py.stderr);
+    ok('el corte no deja ** ni ` a medias, y una evidencia sin espacios no se pierde', py.stdout.trim() === '0 0 2', py.stdout + py.stderr);
     // Detalle de una cerrada: id, título, evidencia corta y dónde está lo completo.
     const { ctx, page, errores } = await abrir(browser, T, {});
     await abrirDetalle(page, cerr[0].id);

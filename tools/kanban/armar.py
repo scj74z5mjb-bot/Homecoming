@@ -15,7 +15,7 @@ RAIZ = AQUI.parent.parent
 COL_DE_ESTADO = {'abierto': 'por-hacer', 'sin comprobar': 'por-hacer', 'en curso': 'en-curso',
                  'después': 'despues', 'hecho': 'hecho', 'descartado': 'no-lo-quiero'}
 CERRADAS = ('hecho', 'descartado')
-EV_CORTA = 240
+EV_CORTA = 160
 
 def corta(ev, n=EV_CORTA):
     """Evidencia corta: hasta n caracteres, cortada en un fin de frase si se puede."""
