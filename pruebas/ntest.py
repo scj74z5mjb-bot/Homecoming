@@ -219,7 +219,9 @@ async def n05(nueva):
     await bienvenida(pg, '100000', '20000', '900000')
     await agregar_deuda(pg, 'Tarjeta A', '50000', '10000', '30', '5', 'card')
     await ir(pg, 'debts')
-    await pg.click(f'#view .dcar-card:has(.dcar-n:has-text("{LARGO}"))'); await esperar(pg, 500)
+    # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista: la hoja de la deuda se abre desde su fila de #dList (antes, desde su tarjeta del carrusel, '.dcar-card')
+    assert await pg.locator('#view .dcar-card').count() == 0 and await pg.locator(f'#view #dList .row-btn:has(.name:has-text("{LARGO}"))').count() == 1
+    await pg.click(f'#view #dList .row-btn:has(.name:has-text("{LARGO}"))'); await esperar(pg, 500)
     await pg.click('#sheet [data-action=edit]'); await esperar(pg, 500)
     await pg.fill('#dName', 'Lo del carro'); await pg.click('[data-action=debt-save]'); await esperar(pg, 600); await cerrar_hoja(pg)
     e = await estado(pg)
