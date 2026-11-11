@@ -6,7 +6,7 @@ CHROME=_os.environ.get('CHROME') or None
 # Caminos: Restaurar un .json, el otro teléfono (okShared → applyShared, conectar con código y recibir un cambio)
 # y lo que una versión vieja dejó guardado (v7.49 guardaba payday 15.5) al recargar.
 # Con v7.50: «Marchamo undefined ₡210,000», «Se paga en undefined: faltan 5.5 meses.» y Hoy dice 15 con el calendario en 16.
-# Control: los datos buenos (ejemplo y los 6 escenarios) quedan idénticos por los tres caminos.
+# Control: los datos buenos (ejemplo y los 6 escenarios) quedan idénticos por los tres caminos; desde v7.114 (spec 6bp.1 regla 5) al abrir se les agrega `color` (entero 0 a 5) y nada más.
 # Usa assert, reloj fijo (2026-09-30 10:00, Costa Rica). SOLO=archivo|otro|recargar|conectar|control corre uno.
 import asyncio,json,tempfile,subprocess,random
 from playwright.async_api import async_playwright
@@ -175,9 +175,9 @@ async def main():
     # 5) Control: datos buenos (el ejemplo y los 6 escenarios) quedan idénticos por los tres caminos
     if quiero('control'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
-      R['control']=await pg.evaluate("""()=>{const out={};const keep=JSON.stringify(S);
+      R['control']=await pg.evaluate("""()=>{const out={};const keep=JSON.stringify(S);const sc=x=>JSON.stringify(x,(k,v)=>k==='color'?undefined:v);
         for(const k of DEMOS){const G=demoData(k);G.onboarded=true;const g=JSON.stringify(G);
-          localStorage.setItem(KEY,g);load();if(G.aguiYear==null)delete S.aguiYear;/* R2-08 (v7.51) le pone el año al aguinaldo al cargar: eso no es de normPlan */const l=JSON.stringify(S)===g;
+          localStorage.setItem(KEY,g);load();if(G.aguiYear==null)delete S.aguiYear;/* R2-08 (v7.51) le pone el año al aguinaldo al cargar: eso no es de normPlan */const l=sc(S)===sc(JSON.parse(g))&&S.debts.every(d=>Number.isInteger(d.color)&&d.color>=0&&d.color<=5);/* v7.114 · spec 6bp.1 regla 5: al abrir, cada ejemplo queda igual salvo el campo `color`, que tiene que ser un entero de 0 a 5 */
           S=JSON.parse(g);const o=shared(),os=JSON.stringify(o);applyShared(JSON.parse(os));const a=JSON.stringify(shared())===os&&okShared(JSON.parse(os));
           S=Object.assign(sample(),JSON.parse(g));const f=JSON.stringify(S)===g;
           out[k]={load:l,applyShared:a,archivo:f};}
