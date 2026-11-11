@@ -253,6 +253,8 @@ TEXTOS = {
     'yp_sheet': ('Pagos hasta el {date}', 'Payments due by {date}', '6bo texto 6'), 'pd30_q': ('¿Te pagan el 30?', 'Is your payday the 30th?', '6bo texto 7'),
     # spec 6n.8 c (Wilmer «b», 11 nov 15:58:54Z): el espacio que no parte; las palabras no cambian
     'dh_zero': ('Esta deuda ya está en cero.', 'This debt is already at zero.', '6n.8 c'),
+    # spec 6bq.1 (H): español aprobado; inglés aprobado por Wilmer el 11 nov 19:20:06Z («si a la traduccion»)
+    'save_fail': ('No se pudo guardar en este teléfono.', "Couldn't save on this phone.", '6bq.1'),
 }
 # spec 6bq.1 (H): el español está aprobado; el inglés NO («Inglés: «Couldn't save on this phone.» Wilmer aprobó el español; el inglés va con foto para su sí.»).
 # Mientras el spec no diga que dio el sí, la clave en inglés se reporta como sin aprobar y la prueba falla por ella.
