@@ -1,4 +1,4 @@
-# Lo que falta para la beta (11 nov, 16:40Z)
+# Lo que falta para la beta (11 nov, 16:45Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 33 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
 
@@ -21,11 +21,11 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 33 filas.** En beta-prue
 
 ## App, sin esperarte
 - K063: inventario de la garantía, falta que lo revise Revisión.
-- K067 y K069: restos de los céntimos y código muerto (K069 sigue en el código).
+- K067 y K069: restos de los céntimos y código muerto (K069 a medias: lo que queda se borra después de la beta, según App).
 - K072 y K073: ya dan 404; falta cerrarlas con evidencia.
 - K074, K075, K077 y K078: pruebas viejas que fallan desde antes de la v7.113.
 - K076: nombres de modelo que ya estaban en el repo.
-- K067 y K074 a K078 no van en la v7.114 (lo decidió App). K075 es ₡1 de diferencia: necesita tu sí para dejarla fuera.
+- K067, K074, K076, K077 y K078 no van en la v7.114 (lo decidió App). K075 (₡1 de diferencia) tampoco, pero Revisión la mide antes de subir: nada sube con ese ₡1 sin resolver.
 
 ## Diseño, Narrativa y cierre
 - Diseño: P045 (navegación) y P104 (cajitas).
