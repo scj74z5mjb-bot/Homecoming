@@ -32,9 +32,9 @@ async def mundos(nueva, deudas, **k):
     ctx, pg, errs = await abrir(nueva, estado_base(deudas, **k), '2026-10-30')
     Ra, c, forma, t = await verificar(pg, None, 'a_', nudge={})
     R.update(Ra)
+    antes = await foto(pg)      # antes de abrir la hoja de «Sí»: foto() cierra la hoja que esté abierta (error de la prueba, corregido el 11 nov)
     h = await tocar_si(pg)
     R['ok_a_hoja'] = bool(h)
-    antes = await foto(pg)
     cap_a = await anotar_capturando(pg) if h else []
     await cerrar(pg); await cerrar(pg)
     despues = await foto(pg)

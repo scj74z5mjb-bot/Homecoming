@@ -84,7 +84,8 @@ async def extra_a_la_misma_deuda(nueva):
 
 def ejemplo():
     d = [deuda('a', 'Aguas', 'loan', 95000, 5000, 5, apr=0), deuda('b', 'Banco', 'loan', 103000, 10000, 31, apr=0)]
-    return est(d, [pago_mes('oa', 'a', '2026-10-05', 5000)], payday=30, budget=16000, method='snowball')
+    # el pago de octubre de A es completo (la fila de A en octubre es de ₡6,000: uno de ₡5,000 sería «a medias» y la tarjeta esperaría)
+    return est(d, [pago_mes('oa', 'a', '2026-10-05')], payday=30, budget=16000, method='snowball')
 
 
 async def cambio_de_meta_flujo(nueva, b_paga):
@@ -93,11 +94,11 @@ async def cambio_de_meta_flujo(nueva, b_paga):
     t = await tarjeta_espera(pg)
     fa = [r for r in (t or {}).get('rows', []) if r['id'] == 'a' and r['mes'] == '2026-11']
     R['ok_la_tarjeta_trae_la_fila_de_noviembre_de_A_en_5000'] = bool(fa) and monto(fa[0]['amt']) == 5000
+    antes = await foto(pg)      # antes de abrir la hoja de «Sí»: foto() cierra la hoja que esté abierta
     h = await tocar_si(pg)
     R['ok_hoja_abre'] = bool(h)
     if not h:
         await ctx.close(); return R
-    antes = await foto(pg)
     await anotar_fila(pg, 'a', '2026-11')
     await cerrar(pg); await cerrar(pg)
     despues = await foto(pg)

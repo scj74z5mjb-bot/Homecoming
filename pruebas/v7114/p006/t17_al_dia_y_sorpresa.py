@@ -21,7 +21,7 @@ LOGROS = "()=>ACH.filter(a=>{try{return a.done()}catch(e){return false}}).map(a=
 
 def visa(adelanto=None, nov1=False):
     d = [deuda('v', 'Visa', 'card', 300000, 25000, 20, apr=36)]
-    pagos = [pago_mes('s', 'v', '2026-09-10', 40000), pago_mes('o', 'v', '2026-10-10', 40000)]
+    pagos = [pago_mes('s', 'v', '2026-09-10'), pago_mes('o', 'v', '2026-10-10')]      # pagos completos: uno a medias frena la tarjeta (6bo.2 regla 4)
     if adelanto:
         pagos.append(pago_mes('a', 'v', '2026-10-30', 40000, mes='2026-11'))
     if nov1:
@@ -95,7 +95,7 @@ async def al_dia_flujo(nueva):
 def dos_deudas_oct():
     """A vence el 31 (su fila de octubre está en la ventana del 30 oct); B vence el 5 (octubre pagado; su fila de noviembre está en la ventana)."""
     d = [deuda('a', 'Agua', 'loan', 500000, 30000, 31, apr=18), deuda('b', 'Banco', 'card', 300000, 25000, 5, apr=36)]
-    return est(d, [pago_mes('ob', 'b', '2026-10-05', 40000)], payday=30, budget=90000)
+    return est(d, [pago_mes('ob', 'b', '2026-10-05')], payday=30, budget=90000)
 
 
 async def sorpresa_dos_de_un_solo(nueva):
@@ -123,7 +123,7 @@ async def sorpresa_dos_de_un_solo(nueva):
 
 def para_diciembre():
     d = [deuda('v', 'Visa', 'card', 300000, 25000, 5, apr=36)]
-    return est(d, [pago_mes('n', 'v', '2026-11-05', 40000)], payday=30, budget=65000)
+    return est(d, [pago_mes('n', 'v', '2026-11-05')], payday=30, budget=65000)
 
 
 async def sorpresa_diciembre(nueva):

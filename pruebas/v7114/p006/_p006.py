@@ -415,7 +415,8 @@ async def textos_pestanas(pg, tabs=TABS):
         await cerrar_hoja(pg)
         await ir(pg, tb)
         await pg.evaluate("()=>window.scrollTo(0,0)"); await esperar(pg, 500)
-        out[tb] = await pg.evaluate("()=>{const e=document.getElementById('view').cloneNode(true);e.querySelectorAll('.nudge,#stkCard,.tour,[data-yp-row]').forEach(x=>x.remove());return e.innerText.replace(/[\\u00a0\\u202f]/g,' ')}")
+        # el clon se pone en la página (fuera de pantalla, visible para el motor): el innerText de un nodo suelto es el textContent, sin saltos de línea («primeromar. 2027»)
+        out[tb] = await pg.evaluate("()=>{const e=document.getElementById('view').cloneNode(true);e.querySelectorAll('.nudge,#stkCard,.tour,[data-yp-row]').forEach(x=>x.remove());e.removeAttribute('id');e.style.cssText='position:fixed;left:-9999px;top:0;width:390px';document.body.appendChild(e);const t=e.innerText.replace(/[\\u00a0\\u202f]/g,' ');e.remove();return t}")
     await ir(pg, 'today'); await esperar(pg, 400)
     return out
 

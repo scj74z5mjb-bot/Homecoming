@@ -18,10 +18,11 @@ def estado(onb=True, pre=False):
     if onb:
         b['onb'] = True; b['aprAssumed'] = True
     v = deuda('v', 'Visa', 'card', 300000, 25000, 10, apr=36)
-    pagos = [pago_mes('ob', 'b', '2026-10-05', 30000), pago_mes('ov', 'v', '2026-10-10', 40000)]
+    pagos = [pago_mes('ob', 'b', '2026-10-05'), pago_mes('ov', 'v', '2026-10-10')]      # completos: uno a medias frena la tarjeta (6bo.2 regla 4)
     if pre:
         pagos.append({'id': 'pre1', 'debt': 'gone1', 'date': '2026-10-02', 'total': 15000, 'interest': 0, 'ins': 0, 'pre': True, 'to': 'b'})
-    return est([b, v], pagos, payday=30, budget=90000)
+    # `planDone: False` en los casos con `onb`: la deuda de la bienvenida está «sin plan armado» (6bo.3 regla 7); `est()` pone True
+    return est([b, v], pagos, payday=30, budget=90000, planDone=not onb)
 
 
 async def onb_sin_fila_sig(nueva):
