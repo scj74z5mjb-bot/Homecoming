@@ -5558,7 +5558,7 @@ Fuente: `/mnt/project-files/revision/2026-11-11-revision-externa-v7113-clasifica
 
 ### 6bq.5 · M: maquetas antes de decidir (W2, W3, W4, W5, W10)
 - No se construye nada de M. App hace maquetas con código real de la v7.114 (hoy | propuesta), con la marca M1… dentro de cada imagen, en `/mnt/project-files/app/maquetas-m/`.
-- X (peso): «solo si no se pierde calidad de imagenes». Bajar la resolución queda descartado. Opción a medir: sacar el arte de `index.html` a archivos aparte (mismos píxeles). No probado.
+- X (peso): «solo si no se pierde calidad de imagenes». Bajar la resolución queda descartado. Sacar el arte a archivos aparte no baja la descarga (comprimida, la línea del arte pesa lo mismo que las imágenes solas). No hay recorte seguro: el peso sigue después de la beta.
 
 ### 6bq.6 · Lo que la prueba tiene que tener (la escribe otro agente)
 - H: con `localStorage.setItem` que falla, «Ya pagué» → «Anotar el pago» muestra «No se pudo guardar en este teléfono.» y no «Pago anotado»; igual al guardar una deuda nueva y un gasto. Control: con el almacenamiento bien, sale el aviso de siempre. ES y EN. Falla con la v7.113.
