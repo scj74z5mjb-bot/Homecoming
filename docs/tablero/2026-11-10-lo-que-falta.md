@@ -9,7 +9,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero) el 11 nov a las 02:40Z. **Faltan 2
 ## Te toca a vos (tandas 2 y 3, con fotos)
 - Ya contestaste (11 nov, 01:46Z a 01:51Z): P006, título Q y los 6 textos; P007, W con 1a y 1b; P125, C y «restando».
 - P006: F1 sí (01:55Z). P125: «Lo que sobra», con «Para vos» o «A tu ahorro» (sí, 02:11Z).
-- Preguntas: `2026-11-11-preguntas-para-wil.md`. Contestaste K023 (la frase queda) y K004 (queda así) a las 02:31Z. Lista: K062 (cómo sale la beta), cuando App revise Netlify. Falta la parte b de K023 («−₡» en verde). Faltan prepararlas: P005, K001, K040 y P038. K017 y K025 ya las habías decidido el 20 oct: cerradas.
+- Preguntas: `2026-11-11-preguntas-para-wil.md`. Contestaste K023 (la frase queda) y K004 (queda así) a las 02:31Z. K062: decidiste que pasa a main sin salir en Google (02:33Z); falta que confirmés en Netlify la rama de producción. Falta la parte b de K023 («−₡» en verde). Faltan prepararlas: P005, K001, K040 y P038. K017 y K025 ya las habías decidido el 20 oct: cerradas.
 - Al final: P124, tu revisión con el otro LLM.
 
 ## App, sin esperarte
