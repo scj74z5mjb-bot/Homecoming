@@ -3,7 +3,7 @@
 Regla del spec (escrita aquí desde C15, 6bn.7 y 6bn.9, sin leer el JS de la app):
     ahorro = round(min(max(0, 3 × lo básico − ahorro de hoy), round(A / 2)));  resto = A − ahorro;  deuda = min(saldo, round(resto × 7/10), lo que falta);  vos = resto − deuda
     sobra = round(resto × 7/10) − deuda;   faltaAhorro = max(0, 3 × lo básico − ahorro de hoy) − ahorro
-    Sale el rótulo «Lo que sobra» («The rest» en inglés) con el monto de `sobra` a la derecha y dos botones de 44 px o más («Para vos», «A tu ahorro») si sobra > 0 y faltaAhorro > 0 (sin deudas con saldo, deuda = 0 y sobra todo el 70 %). Sin elegir: «Para vos» (las filas de 6bn.7).
+    Sale el rótulo «Lo que sobra» («The rest» en inglés) con a la derecha el monto que de verdad pasa al ahorro, mín(sobra, faltaAhorro) (Revisión J1), y dos botones de 44 px o más («Para vos», «A tu ahorro») si sobra > 0 y faltaAhorro > 0 (sin deudas con saldo, deuda = 0 y sobra todo el 70 %). Sin elegir: «Para vos» (las filas de 6bn.7).
     Con «A tu ahorro»: pasa = min(sobra, faltaAhorro); «A tu ahorro» suma pasa, «Para vos» resta pasa, «A {name}» igual; la suma sigue siendo el aguinaldo.
     Tocar el otro botón lo marca y rehace las filas en el momento con la hoja abierta; la elección se guarda (S.aguiSobra) y sigue después de recargar.
 «Lo que falta» de la deuda se calcula por cuenta propia: saldo + interés del mes − su fila del mes (las cuentas de restando.py; sin céntimos).
@@ -13,6 +13,8 @@ Casos (ES y EN; SOLO=nombre):
   ahorro_lleno    · ahorro de hoy ≥ 3 × lo básico: no sale.     sin_basico · lo básico en 0: no sale.     sobra_cero · la deuda se lleva el 70 % entero (falta ≥ 70 %): no sale.
   falta_menor     · a «ahorro» le falta menos que lo que sobra: pasa el tope (₡50,000), no todo lo que sobra. (El mutante «pasa todo lo que sobra» falla aquí.)
   igual           · sobra igual a lo que le falta al ahorro.     plan_termina · hay una deuda con saldo pero el plan del mes la termina: deuda ₡0 y sobra el 70 % entero.
+  rotulo_pasa     · (J1) lo básico ₡300,000, ahorro ₡570,000, aguinaldo ₡600,000, Tarjeta ₡150,000 al 36 % (mínimo ₡30,000, pago al mes ₡60,000): sobra ₡115,500 pero al ahorro le faltan ₡30,000;
+                    el rótulo dice ₡30,000 y «A tu ahorro» da ₡330,000 / ₡94,500 / ₡175,500. Mutante: el rótulo con `sobra` (₡115,500).
   dolares         · en $ (el ejemplo a otra escala).
   ancho_320       · el ejemplo y falta_menor a 320 px: los dos botones y el rótulo dentro de la pantalla, sin desborde, y las filas bien.
   tocar_y_recargar· «A tu ahorro» → filas nuevas con la hoja abierta → recargar → sigue marcado y con las mismas filas → «Para vos» → recargar → sigue «Para vos».
@@ -71,6 +73,8 @@ CASOS_DATOS = {
     'falta_menor': mk('falta_menor', [RE.D('t', 'Tarjeta', 100000, 5500)], 5500, 500000, 'Tarjeta', 5500, 100000, 0),
     'igual': mk('igual', [RE.D('t', 'Tarjeta', 130000, 5000)], 5000, 500000, 'Tarjeta', 5000, 100000, 0),
     'plan_termina': mk('plan_termina', [RE.D('c', 'Chica', 50000, 10000)], 60000, 200000, None, None, 100000, 0),
+    # J1: lo básico ₡300,000, ahorro ₡570,000, aguinaldo ₡600,000, Tarjeta ₡150,000 al 36 % con mínimo ₡30,000 y pago al mes ₡60,000: sobra ₡115,500 pero al ahorro le faltan ₡30,000
+    'rotulo_pasa': mk('rotulo_pasa', [RE.D('t', 'Tarjeta', 150000, 30000, 36)], 60000, 600000, 'Tarjeta', 60000, 300000, 570000),
     'dolares': mk('dolares', [RE.D('t', 'Tarjeta', 1000, 55)], 55, 6000, 'Tarjeta', 55, 3000, 0, cur='$'),
 }
 SELECTOR = r"""()=>{const g=document.getElementById('ingSug');if(!g)return null;const n=x=>x.replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
@@ -110,8 +114,9 @@ def revisar(c, L, eleccion, v, R, pref):
         tx = [b['t'] for b in v['botones']]
         if tx != [t['you'], t['fund']]:
             d.append(f'botones {tx} != {[t["you"], t["fund"]]}')
-        if v['monto'] != AG.cur_txt(c['cur'], num['sobra']):
-            d.append(f"monto del rótulo {v['monto']!r} != {AG.cur_txt(c['cur'], num['sobra'])!r} (sobra)")
+        pasa_ = min(num['sobra'], num['falta_ah'])      # 6bn.9 (Revisión J1): el monto del rótulo es lo que de verdad pasa al ahorro
+        if v['monto'] != AG.cur_txt(c['cur'], pasa_):
+            d.append(f"monto del rótulo {v['monto']!r} != {AG.cur_txt(c['cur'], pasa_)!r} (mín(sobra, falta))")
         marcados = [b['t'] for b in v['botones'] if b['on']]
         quiere = t['fund'] if eleccion == 'fund' else t['you']
         if marcados != [quiere]:
@@ -234,8 +239,10 @@ async def caso_modelo_propio(nueva):
     f = esperado(dict(CASOS_DATOS['falta_menor'], L='es'), 'fund')
     R['ok_falta_menor_tope'] = f[2]['sobra'] == 80500 and f[2]['falta_ah'] == 50000 and f[0][0] == ('A tu ahorro', '₡300,000')
     R['ok_sin_selector'] = not any(esperado(dict(CASOS_DATOS[k], L='es'), 'you')[1] for k in ('ahorro_lleno', 'sin_basico', 'sobra_cero'))
-    R['ok_con_selector'] = all(esperado(dict(CASOS_DATOS[k], L='es'), 'you')[1] for k in ('sin_deuda', 'ejemplo', 'falta_menor', 'igual', 'plan_termina', 'dolares'))
+    R['ok_con_selector'] = all(esperado(dict(CASOS_DATOS[k], L='es'), 'you')[1] for k in ('sin_deuda', 'ejemplo', 'falta_menor', 'igual', 'plan_termina', 'dolares', 'rotulo_pasa'))
     sd = esperado(dict(CASOS_DATOS['sin_deuda'], L='es'), 'fund')
+    rp = esperado(dict(CASOS_DATOS['rotulo_pasa'], L='es'), 'fund')
+    R['ok_rotulo_pasa_spec_J1'] = rp[2]['sobra'] == 115500 and rp[2]['falta_ah'] == 30000 and rp[0] == [('A tu ahorro', '₡330,000'), ('A Tarjeta', '₡94,500'), ('Para vos', '₡175,500')]
     R['ok_sin_deuda_pasa_210000'] = sd[2]['sobra'] == 210000 and sd[0] == [('A tu ahorro', '₡510,000'), ('Para vos', '₡90,000')]
     return R
 
