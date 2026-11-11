@@ -6,8 +6,11 @@ Salida: el argumento, o la variable KANBAN_OUT, o tools/kanban/kanban-salida/kan
 Solo librería estándar. Falla (código 1) si a alguna tarjeta le falta título, si un título
 pasa de 60 caracteres o si el HTML de salida nombra un modelo.
 Las filas cerradas (hecho, descartado) van al HTML con su id, su título y la evidencia
-corta (hasta EV_CORTA caracteres); el texto completo sigue en docs/PENDIENTES.md."""
-import argparse, json, os, re, sys
+corta (hasta EV_CORTA caracteres); el texto completo sigue en docs/PENDIENTES.md.
+Las cerradas cuya línea no cambia en git desde hace más de DIAS_FUERA días no van como tarjeta:
+van en la lista «fuera» (id y fecha) y el HTML dice que están en docs/PENDIENTES.md. Una línea
+que todavía no está en un commit cuenta como de hoy. KANBAN_HOY=AAAA-MM-DD fija el día."""
+import argparse, datetime, json, os, re, subprocess, sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -15,7 +18,7 @@ RAIZ = AQUI.parent.parent
 COL_DE_ESTADO = {'abierto': 'por-hacer', 'sin comprobar': 'por-hacer', 'en curso': 'en-curso',
                  'después': 'despues', 'hecho': 'hecho', 'descartado': 'no-lo-quiero'}
 CERRADAS = ('hecho', 'descartado')
-EV_CORTA = 160
+EV_CORTA = 240
 
 def corta(ev, n=EV_CORTA):
     """Evidencia corta: hasta n caracteres, cortada en un fin de frase si se puede."""
@@ -58,6 +61,25 @@ def media(ev, cab=EV_CABEZA, cola=EV_COLA):
     return a + ' […] ' + t.lstrip()
 
 PROHIBIDAS = re.compile(r'sonnet|opus|haiku|fable|claude-', re.I)
+DIAS_FUERA = 7
+
+def fechas_de_linea(md):
+    """{línea exacta: fecha (AAAA-MM-DD) del commit más nuevo que la escribió}, leído de git.
+    Si no hay git o el archivo no está en el repo, devuelve {} y nada queda fuera."""
+    try:
+        md = Path(md).resolve()
+        rel = md.relative_to(RAIZ)
+        out = subprocess.run(['git', '-C', str(RAIZ), 'log', '--format=@@%cI', '-p', '--unified=0', '--', str(rel)],
+                             capture_output=True, text=True, encoding='utf-8', timeout=120).stdout
+    except Exception:
+        return {}
+    fechas, cuando = {}, None
+    for l in out.split('\n'):
+        if l.startswith('@@20'):
+            cuando = l[2:12]
+        elif l.startswith('+| ') and cuando and l[1:] not in fechas:
+            fechas[l[1:]] = cuando
+    return fechas
 
 def leer_filas(md):
     filas = []
@@ -67,7 +89,7 @@ def leer_filas(md):
         c = [x.strip() for x in l.strip().strip('|').split('|')]
         if len(c) != 7:
             sys.exit('Fila con %d celdas: %s' % (len(c), c[0]))
-        filas.append(dict(id=c[0], ped=c[1], hora=c[2], dueno=c[4], estado=c[5], ev=c[6]))
+        filas.append(dict(id=c[0], ped=c[1], hora=c[2], dueno=c[4], estado=c[5], ev=c[6], linea=l))
     return filas
 
 def main():
@@ -92,9 +114,16 @@ def main():
     for f in filas:
         if f['estado'] == 'unida':
             juntas.setdefault(raiz(f['id']), []).append(f['id'])
-    tarjetas, faltan, largos = [], [], []
+    hoy = datetime.date.fromisoformat(os.environ.get('KANBAN_HOY') or datetime.datetime.now(datetime.timezone.utc).date().isoformat())
+    limite = (hoy - datetime.timedelta(days=DIAS_FUERA)).isoformat()
+    fechas = fechas_de_linea(a.md)
+    tarjetas, faltan, largos, fuera = [], [], [], []
     for f in filas:
         if f['estado'] == 'unida':
+            continue
+        cuando = fechas.get(f['linea'])
+        if f['estado'] in CERRADAS and cuando and cuando < limite and f['id'] not in juntas:
+            fuera.append(dict(id=f['id'], f=cuando))
             continue
         if f['estado'] not in COL_DE_ESTADO:
             sys.exit('Estado desconocido en %s: %s' % (f['id'], f['estado']))
@@ -114,8 +143,8 @@ def main():
             c['ev'] = media(f['ev'])
             c['corta'] = 2
         tarjetas.append(c)
-    sobran = sorted(set(titulos) - {t['id'] for t in tarjetas})
-    datos = json.dumps({'tarjetas': tarjetas}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    sobran = sorted(set(titulos) - {t['id'] for t in tarjetas} - {x['id'] for x in fuera})
+    datos = json.dumps({'tarjetas': tarjetas, 'fuera': fuera, 'dias': DIAS_FUERA}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     html = (AQUI / 'plantilla.html').read_text(encoding='utf-8').replace('{{DATOS}}', datos)
     mal = False
     prohibidas = sorted({m.group(0).lower() for m in PROHIBIDAS.finditer(html)})
@@ -126,7 +155,7 @@ def main():
     else:
         salida.parent.mkdir(parents=True, exist_ok=True)
         salida.write_text(html, encoding='utf-8')
-        print('%d tarjetas, %d unidas, %d bytes -> %s' % (len(tarjetas), sum(len(v) for v in juntas.values()), len(html.encode('utf-8')), salida))
+        print('%d tarjetas, %d unidas, %d fuera, %d bytes -> %s' % (len(tarjetas), sum(len(v) for v in juntas.values()), len(fuera), len(html.encode('utf-8')), salida))
     if faltan:
         print('FALTA TÍTULO (se cortó el pedido a 60): ' + ', '.join(faltan)); mal = True
     if largos:

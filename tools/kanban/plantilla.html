@@ -137,6 +137,7 @@ code{font-size:.85em;background:var(--papel);border-radius:4px;padding:0 3px}
   <div id="avisos"></div>
   <div class="fila" id="chips" role="group" aria-label="Filtrar por dueño"></div>
   <p class="nota">Los números de los chips cuentan lo que falta. Tocá una tarjeta para verla y moverla. En pantalla ancha también la podés arrastrar.</p>
+  <p class="nota" id="fuera" hidden></p>
   <div class="fila" id="tabs" role="tablist" aria-label="Columnas"></div>
   <div class="cols" id="cols"></div>
 </div>
@@ -150,6 +151,7 @@ code{font-size:.85em;background:var(--papel);border-radius:4px;padding:0 3px}
 (function(){
 "use strict";
 var DATA=JSON.parse(document.getElementById("datos").textContent);
+if(DATA.fuera&&DATA.fuera.length){var nf=document.getElementById("fuera");nf.textContent=DATA.fuera.length+" filas cerradas hace más de "+DATA.dias+" días no salen aquí. El texto completo está en docs/PENDIENTES.md.";nf.hidden=false}
 var CARDS=DATA.tarjetas;
 var COLS=[
  {k:"por-hacer",t:"Por hacer",est:"abierto"},

@@ -42,7 +42,26 @@ function esperados(lista) {
   }
   return { cols, tabs, chips, resumen: 'Faltan ' + faltan + ' (sin contar Después). Te tocan ' + tocan + '.' };
 }
-const LISTA = leerLista(fs.readFileSync(MD, 'utf8'));
+const LISTA_TODA = leerLista(fs.readFileSync(MD, 'utf8'));
+// Cerradas que no salen como tarjeta: su línea no cambia en git (git blame) desde hace más de 7 días,
+// salvo las que tienen filas unidas. Se calcula aquí con blame, no con el método de armar.py.
+const HOY = new Date((process.env.KANBAN_HOY || new Date().toISOString().slice(0, 10)) + 'T00:00:00Z');
+const LIMITE = new Date(HOY.getTime() - 7 * 86400000).toISOString().slice(0, 10);
+const FUERA = (() => {
+  const bl = spawnSync('git', ['-C', path.dirname(MD), 'blame', '--porcelain', '--', path.basename(MD)], { encoding: 'utf8', maxBuffer: 1 << 28 }).stdout || '';
+  const hora = {}, fechaDe = {}; let sha = null;
+  for (const l of bl.split('\n')) {
+    const h = l.match(/^([0-9a-f]{40}) \d+ \d+/);
+    if (h) { sha = h[1]; continue; }
+    if (l.startsWith('committer-time ')) { hora[sha] = new Date(+l.slice(15) * 1000).toISOString().slice(0, 10); continue; }
+    const m = l.match(/^\t\| ([PK]\d{3}) \|/);
+    if (m && sha && !/^0{40}$/.test(sha)) fechaDe[m[1]] = hora[sha];
+  }
+  const conUnidas = new Set();
+  for (const l of fs.readFileSync(MD, 'utf8').split('\n')) { const m = l.match(/\| unida \| Unida a ([PK]\d{3})/); if (m) conUnidas.add(m[1]); }
+  return new Set(LISTA_TODA.filter(t => (t.estado === 'hecho' || t.estado === 'descartado') && fechaDe[t.id] && fechaDe[t.id] < LIMITE && !conUnidas.has(t.id)).map(t => t.id));
+})();
+const LISTA = LISTA_TODA.filter(t => !FUERA.has(t.id));
 const EXP = esperados(LISTA);
 const NOMBRE = { 'por-hacer': 'Por hacer', 'en-curso': 'En curso', 'despues': 'Después', 'hecho': 'Hecho', 'no-lo-quiero': 'Ya no lo quiero' };
 const ORDEN = Object.keys(NOMBRE);
@@ -444,7 +463,7 @@ async function contraste(page) {
     const { ctx, page, errores } = await abrir(browser, T, {}, fxOut);
     await page.evaluate(() => { });
     ok('el HTML de una fila sale como texto y no se ejecuta', (await page.evaluate(() => window.__xss)) === undefined && (await page.locator('.card img').count()) === 0, errores);
-    ok('la tarjeta de prueba existe y el título es el texto literal', (await page.locator('.card').count()) === LISTA.length + 1 && (await page.locator('.card[data-id="P998"] .tit').textContent()) === tit.P998);
+    ok('la tarjeta de prueba existe y el título es el texto literal', (await page.locator('.card').count()) === LISTA_TODA.length + 1 && (await page.locator('.card[data-id="P998"] .tit').textContent()) === tit.P998);
     await abrirDetalle(page, 'P998');
     const det = await page.evaluate(() => ({ img: document.querySelectorAll('#hoja img').length, texto: document.getElementById('hoja').textContent, xss: window.__xss }));
     ok('el detalle también lo muestra como texto', det.img === 0 && det.xss === undefined && det.texto.includes('<img src=x onerror=') && det.texto.includes('</script>') && det.texto.includes('<b>negrita</b>'), det);
@@ -482,10 +501,17 @@ async function contraste(page) {
     }
     const datosDe = h => JSON.parse(h.match(/<script type="application\/json" id="datos">([\s\S]*?)<\/script>/)[1]);
     function revisar(h) {
-      const mal = [], tj = datosDe(h).tarjetas, vistas = {};
+      const mal = [], dd = datosDe(h), tj = dd.tarjetas, vistas = {}, fueraDe = {};
       for (const t of tj) vistas[t.id] = t;
+      for (const x of (dd.fuera || [])) fueraDe[x.id] = x;
+      for (const id of Object.keys(fueraDe)) {
+        if (!filasMd[id]) mal.push(id + ' fuera y no está en la lista');
+        else if (!filasMd[id].cerrada) mal.push(id + ' fuera sin estar cerrada');
+        if (vistas[id]) mal.push(id + ' fuera y también como tarjeta');
+      }
       for (const id of Object.keys(filasMd)) {
         const f = filasMd[id], t = vistas[id];
+        if (!t && fueraDe[id]) continue;
         if (!t) { mal.push(id + ' falta'); continue; }
         if (!t.t || !t.t.trim()) mal.push(id + ' sin título');
         if (t.col !== f.col) mal.push(id + ' en otra columna');
@@ -507,6 +533,20 @@ async function contraste(page) {
     const malas = revisar(html);
     ok('las ' + Object.keys(filasMd).length + ' filas de la lista están en el HTML, con título, columna y evidencia', malas.length === 0, malas);
     const cerr = datosDe(html).tarjetas.filter(t => filasMd[t.id] && filasMd[t.id].cerrada);
+    // Las que quedan fuera: cerradas cuya línea no cambia en git desde hace más de 7 días.
+    // La fecha se comprueba aparte con git log -S (no con el método de armar.py).
+    {
+      const dd = datosDe(html), fuera = dd.fuera || [];
+      const ids = fuera.map(x => x.id).sort(), mios = [...FUERA].sort();
+      ok('las ' + fuera.length + ' filas fuera son las cerradas sin cambios en git (blame) desde antes del ' + LIMITE, dd.dias === 7 && fuera.length > 0 && JSON.stringify(ids) === JSON.stringify(mios), { sobranEnHtml: ids.filter(x => !FUERA.has(x)), faltanEnHtml: mios.filter(x => !ids.includes(x)) });
+      ok('el HTML dice cuántas quedan fuera y dónde está el texto', fuera.length === 0 || /filas cerradas hace más de "\+DATA\.dias\+" días no salen aquí\. El texto completo está en docs\/PENDIENTES\.md\./.test(html));
+      if (fuera.length) {
+        const conAbierta = JSON.parse(JSON.stringify(dd)); const ab = conAbierta.tarjetas.find(t => filasMd[t.id] && !filasMd[t.id].cerrada);
+        conAbierta.tarjetas = conAbierta.tarjetas.filter(t => t.id !== ab.id); conAbierta.fuera.push({ id: ab.id, f: '2026-01-01' });
+        const htmlAb = html.replace(/(<script type="application\/json" id="datos">)[\s\S]*?(<\/script>)/, (m, a, b) => a + JSON.stringify(conAbierta) + b);
+        ok('control: la revisión FALLA si una abierta se va a «fuera» (' + ab.id + ')', revisar(htmlAb).includes(ab.id + ' fuera sin estar cerrada'), revisar(htmlAb));
+      }
+    }
     ok('las cerradas van sin el pedido y con la evidencia corta', cerr.length > 0 && cerr.every(t => t.ped === '' && t.corta === 1 && t.ev.length <= 260), cerr.length);
     // Control: la misma revisión tiene que fallar si el HTML pierde una fila o un título.
     const d = datosDe(html), quitada = d.tarjetas.find(t => filasMd[t.id] && filasMd[t.id].cerrada).id;
