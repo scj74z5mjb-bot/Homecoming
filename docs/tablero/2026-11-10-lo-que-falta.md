@@ -16,7 +16,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 30 filas.** En beta-prue
 4. Después la probás en el cel. Cada fila se cierra con tu prueba.
 
 ## Te toca a vos
-- Faltan prepararte: K001, K040 y P038. Contestaste «2 y 4» (22:13Z): P005 va después de la beta y K023 (el monto sin verde) la hace App.
+- Faltan prepararte: K001, K040 y P038. Contestaste «2 y 4» (22:13Z): P005 va después de la beta y K023 (el monto sin verde) ya va en la v7.114.
 - P124: tu revisión externa se cierra cuando lo que aprobaste esté arreglado y probado.
 
 ## App, sin esperarte
