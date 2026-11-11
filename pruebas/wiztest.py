@@ -73,6 +73,14 @@ async def main():
       # Desde Hoy A (spec 6l, F4) «Tus próximos pasos» pinta un solo paso y el paso «pay» ya no existe: steps_after_plan, after_ess, yearly_step y after_dismiss traen 0 o 1 elemento (antes 3, 3, 2 y 1); stepsList() entero sale en steps_all
       steps2=await pg.evaluate("[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)")
       if W==390: R['steps_all']=await pg.evaluate("typeof stepsList==='function'?stepsList().map(s=>s.k):null")
+      # v7.114 · spec 6bn.8: del 1 nov al 20 dic, sin el aguinaldo de este año, el paso «Tu aguinaldo» va primero (antes iba de último) y Hoy pinta solo ese, que no trae «No tengo».
+      # Se comprueba aquí, y después se anota el aguinaldo de este año para que lo que sigue (ess → rate → yearly → «No tengo» → sin pasos) compruebe lo mismo en cualquier fecha.
+      agui=await pg.evaluate("(n=>({en_fecha:n.getMonth()===10||(n.getMonth()===11&&n.getDate()<=20),lista:stepsList().map(s=>s.k),pinta:[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)}))(today())")
+      if W==390: R['agui_primero']=agui
+      assert (agui['lista'][0]=='agui' and agui['pinta']==['agui'] and agui['lista'].count('agui')==1) if agui['en_fecha'] else ('agui' not in agui['lista']), agui
+      await pg.evaluate("S.aguinaldo=S.salary;S.aguiYear=today().getFullYear();save();render()"); await pg.wait_for_timeout(250)
+      steps2=await pg.evaluate("[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)")
+      if W==390: R['steps_all']=await pg.evaluate("stepsList().map(s=>s.k)")
       if W==390: R['steps_after_plan']=steps2; R['counter2']=await pg.evaluate("(document.querySelector('.steps-count')||{}).textContent")
       await shot('9-hoy-pasos-despues'); await chk('hoy-steps-2')
       if W==390:
