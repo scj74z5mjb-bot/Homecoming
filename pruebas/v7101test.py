@@ -904,6 +904,9 @@ CAMBIOS_DESPUES = {
         'en': 'It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest.'},
     'wz4_why_equal_cuo_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Da casi igual por cuál empecés. Es la más pequeña de las que anotaste, sin contar las compras a cuotas: la ves en cero {m}.',
         'en': 'It hardly matters which one you start with. It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}.'},
+    # v7.114 · spec 6n.8 c (Wilmer «b», 11 nov 15:58:54Z): en dh_zero el espacio entre «en» y «cero.» (y entre «at» y «zero.») es un espacio que no parte
+    # (U+00A0, escrito aquí como \u00a0); «Las palabras no cambian». Dónde caen los renglones lo mide v765/t65-p32.py
+    'dh_zero': {'spec': '6n.8 c (v7.114)', 'es': 'Esta deuda ya está en\u00a0cero.', 'en': 'This debt is already at\u00a0zero.'},
 }
 
 # 6bl.3 (v7.113): las cuatro claves nuevas del último mes (textos del spec, aprobados por Wilmer el 10 nov 03:30:25Z)

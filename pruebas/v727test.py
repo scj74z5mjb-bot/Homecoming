@@ -73,7 +73,9 @@ async def main():
     FILAS="(()=>{const f=(sel,sub)=>[...document.querySelectorAll(sel)].map(b=>{const d=S.debts.find(x=>x.id===b.dataset.id);return [d.balance>.005,d.type,b.querySelector(sub).textContent]});render(true);const l=f('#view #dList .row-btn[data-action=dhist]','.name small');const c=document.querySelectorAll('#view #dcar,#view .dcar-card,#view [data-action=dmode]').length;return {l,c}})()"
     def filas_ok(fs,cero,toca):
       z=[f for f in fs if not f[0]]; v=[f for f in fs if f[0]]
-      return len(z)>=1 and len(v)>=1 and all(f[2]==cero for f in z) and all(toca in f[2] for f in v)
+      # v7.114 · spec 6n.8 c (Wilmer «b», 11 nov): en dh_zero el espacio entre «en» y «cero.» (y entre «at» y «zero.») es un espacio que no parte (U+00A0);
+      # «Las palabras no cambian». La fila se compara con la frase del spec leyendo U+00A0 como espacio; cualquier otra diferencia sigue fallando
+      return len(z)>=1 and len(v)>=1 and all(f[2].replace('\u00a0',' ')==cero for f in z) and all(toca in f[2] for f in v)
     fz=await pg.evaluate(FILAS)
     await pg.evaluate("S.debts.find(d=>d.type==='loan'&&d.balance>.005).balance=0;render()"); await pg.wait_for_timeout(200)
     fz2=await pg.evaluate(FILAS)
