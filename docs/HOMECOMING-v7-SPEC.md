@@ -2550,6 +2550,7 @@ En «Cuando te pagan, en este orden» (`moneyTop()`), cada fila tiene un nombre 
 
 - **a.** Ya se cumple en la v7.64: un renglón en la lista y en el carrusel a 320, 360, 390 y 440 px, español e inglés, con las dos letras (medido en Chromium; no comprobado en iPhone). No se construye nada. X23.
 - **b.** Queda una prueba de regresión, que no puede fallar con la v7.64 (se dice así).
+- **c. v7.114 (Wilmer, 11 nov 15:58:54Z: «b», con la foto `app/maquetas-m/cero-320/A-B-cero-320.png`):** con el punto de color de la lista (6bq.5b 1, M1), a 320 px la frase ya no cabe en un renglón en la lista de Deudas. Se acepta en 2 renglones solo ahí, con «en cero.» juntos abajo: en `dh_zero` el espacio entre «en» y «cero.» (y entre «at» y «zero.» en inglés) es un espacio que no parte (U+00A0). Las palabras no cambian. A 360, 390 y 440 px, y en la hoja de la deuda, sigue en un renglón. Prueba: a 320 px, 2 renglones como mucho y «en cero.» / «at zero.» en el mismo renglón; a 360 px o más, un renglón; falla con la v7.114 sin el espacio que no parte (medido en Chromium; no comprobado en iPhone).
 
 ### 6n.9 · Menos texto (P25; LENGUAJE 19)
 
