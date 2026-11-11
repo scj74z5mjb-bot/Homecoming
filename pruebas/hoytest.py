@@ -17,9 +17,10 @@ async def main():
   R={}
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
-    async def nueva(W=390,**kw):
+    async def nueva(W=390,reloj=None,**kw):
       ctx=await b.new_context(viewport={'width':W,'height':844},device_scale_factor=2,locale='es-CR',**kw); pg=await ctx.new_page(); errs=[]
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+      if reloj: await pg.clock.install(time=reloj)   # reloj fijo solo donde se pide (los pasos del aguinaldo, spec 6bn.8)
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
     ctx,pg,errs=await nueva()
     # logo: no hace nada en la bienvenida ni en Armá tu plan
@@ -95,7 +96,16 @@ async def main():
     await pg.fill('#eEss','350000'); await pg.press('#eEss','Enter'); await pg.wait_for_timeout(400)
     R['ess_saved']=await pg.evaluate("S.essentials")==350000 and not await pg.evaluate("document.getElementById('sheet').classList.contains('open')")
     await pg.evaluate("S.essentials=0;save();render()"); await pg.wait_for_timeout(200)
-    R['ess_step_uses_sheet']=await pg.evaluate("!!document.querySelector('#stepsCard [data-action=ess]')&&!document.querySelector('#stepsCard [data-action=settings]')")
+    # v7.114 · spec 6bn.8: del 1 nov al 20 dic, sin el aguinaldo de este año, el paso del aguinaldo va primero y Hoy muestra un solo paso: el de lo básico sigue en la
+    # lista, con su hoja, pero no se ve. Con el reloj real (esta parte no lo fija) se mide eso en esas fechas y, con el aguinaldo ya guardado, el paso de lo básico como siempre.
+    ESS_PASO="!!document.querySelector('#stepsCard [data-action=ess]')&&!document.querySelector('#stepsCard [data-action=settings]')"
+    AGUI_1RO="(()=>{const L=stepsList(),v=[...document.querySelectorAll('#stepsCard .step-row')].map(e=>e.dataset.step);return L.length>=2&&L[0].k==='agui'&&L[1].k==='ess'&&L[1].a==='data-action=\"ess\"'&&v.length===1&&v[0]==='agui'&&!!document.querySelector('#stepsCard [data-action=agui-step]')&&!document.querySelector('#stepsCard [data-action=settings]')})()"
+    FECHAS_AGUI="(()=>{const d=today(),m=d.getMonth();return m===10||(m===11&&d.getDate()<=20)})()"
+    GUARDA_AGUI="S.aguinaldo=500000;S.aguiYear=today().getFullYear();save();render()"
+    if await pg.evaluate(FECHAS_AGUI):
+      R['agui_step_first_real_clock']=await pg.evaluate(AGUI_1RO)
+      await pg.evaluate(GUARDA_AGUI); await pg.wait_for_timeout(200)
+    R['ess_step_uses_sheet']=await pg.evaluate(ESS_PASO)
     R['steps_after_cards_one_step']=await pg.evaluate("(()=>{const ids=[...document.getElementById('view').children].map(e=>e.id);return ids.indexOf('hoyCajitas')<ids.indexOf('stepsCard')&&document.querySelectorAll('#stepsCard .step').length===1})()")  # v7.52 · Hoy A: un paso, después de las tarjetas chicas
     # sin lo básico, «Hasta que te paguen» dice lo mismo que Tu plata («Anotá lo básico para ver cuánto te queda.») y su puerta abre la hoja de lo básico
     hoy_ess=await pg.evaluate("document.querySelector('#untilCard .sub').textContent")
@@ -106,6 +116,19 @@ async def main():
     R['until_no_ess_same_as_tu_plata']={'hoy':hoy_ess,'plata':plata_ess}
     R['until_no_ess_ok']=hoy_ess==plata_ess=='Anotá lo básico para ver cuánto te queda.' and await pg.evaluate("!!document.getElementById('eEss')")
     R['errors_ess']=errs; await ctx.close()
+    # v7.114 · spec 6bn.8, con reloj fijo (no depende del día en que se corra): fuera de las fechas (15 oct y 21 dic) el paso que se ve es el de lo básico, con su hoja;
+    # dentro (1 nov, 11 nov y 20 dic) va primero el del aguinaldo y el de lo básico sigue segundo en la lista; con el aguinaldo de este año guardado, vuelve el de lo básico
+    for dia,dentro in (('2026-10-15',False),('2026-11-01',True),('2026-11-11',True),('2026-12-20',True),('2026-12-21',False)):
+      ctx,pg,errs=await nueva(reloj=dia+'T10:00:00-06:00')
+      await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.essentials=0;save();tab='today';render()"); await pg.wait_for_timeout(300)
+      R[f'clock_{dia}']=await pg.evaluate("(()=>{const d=today();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})()")==dia
+      if dentro:
+        R[f'agui_step_first_{dia}']=await pg.evaluate(AGUI_1RO)
+        await pg.evaluate(GUARDA_AGUI); await pg.wait_for_timeout(200)
+        R[f'ess_step_uses_sheet_{dia}_agui_saved']=await pg.evaluate(ESS_PASO) and await pg.evaluate("stepsList().map(x=>x.k).join()")=='ess'
+      else:
+        R[f'ess_step_uses_sheet_{dia}']=await pg.evaluate(ESS_PASO) and await pg.evaluate("stepsList().map(x=>x.k).join()")=='ess'
+      R[f'errors_agui_{dia}']=errs; await ctx.close()
     # v7.24 · editar una deuda ya anotada en Armá tu plan
     ctx,pg,errs=await nueva()
     await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;save();tab='today';render();wizOpen()"); await pg.wait_for_timeout(300)

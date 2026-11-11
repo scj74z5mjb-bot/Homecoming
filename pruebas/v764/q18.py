@@ -55,6 +55,20 @@ def sugerencia(est, ag):
 
 _PL = {'es': 'Con {amount}, te sugiero: {fund} a tu ahorro, {debt} a {name}, y {you} para vos. Diciembre también es para vivir.',
        'en': 'With {amount}, I suggest: {fund} to your savings, {debt} to {name}, and {you} for you. December is for living too.'}
+# v7.114, spec 6bn.7 y 6bn.9: lo que el tope de «lo que falta» deja fuera del 70 % se ofrece al ahorro, «Podés ahorrar» con min(sobra, falta del ahorro).
+# A mano, sin el modelo de arriba ni la app (lo básico ₡400,000 → 3 meses ₡1,200,000; a Visa le faltan ₡110,000):
+#   A  ₡500,000 con ₡150,000 ahorrados: ahorro 250,000, resto 250,000, 70 % = 175,000 → sobra 175,000 − 110,000 = 65,000; al ahorro le faltan 1,200,000 − 150,000 − 250,000 = 800,000 → ₡65,000
+#   A2 ₡1,000,000 (el monto nuevo de A): ahorro 500,000, resto 500,000, 70 % = 350,000 → sobra 240,000; al ahorro le faltan 550,000 → ₡240,000
+#   B  ₡1,000,000 con ₡1,100,000 ahorrados: ahorro 100,000 y queda lleno (falta 0) → el control no sale
+# Sin el tope de 6bn.7 (Visa recibe su saldo, 150,000) darían ₡25,000 y ₡200,000.
+PODES = {'A': 65000, 'A2': 240000, 'B': None}
+
+
+def podes_ok(txt, rotulo, monto):
+    """El rótulo de 6bn.9 con su monto justo después de las tres filas; sin monto esperado, el rótulo no está."""
+    return (rotulo + ' ' + money(monto)) in txt if monto is not None else rotulo not in txt
+
+
 for (_l, _c), _v in V763.items():
     _e = EST(fund=FONDO_B) if _c == 'B' else EST()
     assert _PL[_l].format(**sugerencia(_e, 1000000 if _c == 'B' else 500000)) == _v, (_l, _c)
@@ -101,6 +115,7 @@ async def caso(nueva):
             R[f'ok_{k}_esta_el_aguinaldo'] = (await t(pg, 'ing_agui') + ' ' + await t(pg, 'ing_agui_when') + ' ' + money(ag)) in txt   # v7.101 · spec 6ba.9 1 d: el aguinaldo es una fila: «Aguinaldo», «llega en diciembre» debajo y el monto a la derecha (antes la cajita: rótulo, monto, línea chica)
             sg = sugerencia(EST(**{x: est[x] for x in ('debts', 'essentials')}, fund=est['fund']), ag)
             R[f'ok_{k}_sugerencia_restando'] = all(f in txt for f in await filas_esperadas(pg, sg)) and _PL[lang].format(**sg) == V763[(lang, c)]
+            R[f'ok_{k}_podes_ahorrar'] = podes_ok(txt, await t(pg, 'ing_sug_left'), PODES[c])   # spec 6bn.7 y 6bn.9
             d = await pg.evaluate(js(ALAS_JS)) or {}
             R[f'ok_{k}_sin_las_alas'] = d.get('alas') is False
             if c == 'A':
@@ -118,6 +133,7 @@ async def caso(nueva):
                 R[f'info_{k}_sugerencia_nueva'] = esp
                 txt2 = plano(await texto_hoja(pg))
                 R[f'ok_{k}_sugerencia_nueva_en_la_hoja'] = await abierta(pg) and all(f in txt2 for f in esp)
+                R[f'ok_{k}_podes_ahorrar_nueva'] = podes_ok(txt2, await t(pg, 'ing_sug_left'), PODES['A2'])   # spec 6bn.7 y 6bn.9
                 await boton_hoja(pg, await t(pg, 'ob_back'))
                 st = await estado_app(pg)
                 R[f'ok_{k}_atras_sin_preguntar'] = not await confirmacion_abierta(pg) and not await abierta(pg)
