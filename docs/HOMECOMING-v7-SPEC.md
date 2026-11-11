@@ -5807,6 +5807,9 @@ La fila de una deuda quitada toma su día de la fecha del pago (`goneOf`). Con u
    - d. **Fecha fuera de rango.** `okDate` la cambia por la de hoy y el pago se guarda, como pasa hoy con una fecha futura. No hay texto nuevo.
    - e. **«¿Pagaste todo?» en una fila del mes siguiente** compara con el monto de esa fila (6bo.4 regla 2), el que la persona ve. No compara con `monthPayments` del mes siguiente recalculado. Los dos pueden diferir en el caso de la condición c; manda lo que la persona vio.
    - f. **Pagos «Me cayó plata extra» y de la bienvenida (`pre`) que llegan con `mes` de un archivo:** `cleanPays` les borra `mes`. Nunca llevan `mes` (6bo.3 regla 7; `xcOf` va por la fecha).
+   - g. **Revisión K1, K2b y K3 (11 nov, 05:33Z; arreglados en 74f4c561, control de Revisión 0 de 85):** en modo «cubierto», la fecha de cada deuda (`tlData`), «Con tu plan te ahorrás» (`minVsPlan`), el mes en que termina una compra a cuotas (`cuoEndOf`) y las deudas cubiertas (`d1State`) usan `balAdv`, como «Terminás».
+   - h. **Un adelanto que deja una deuda en ₡0:** ese mismo día la deuda ya cuenta como pagada (lo que dice el plan de ella, Tu lista, logros), y el día 1 sigue igual: no rebota. No choca con la regla 9, que es para lo que sigue debiéndose. Lo que no cambia es lo del mes de hoy: su fila sigue cubierta (K3).
+   - i. **«faltan N» de las cuotas (K2a):** baja el día del adelanto (ya pagó una cuota más) y el día 1 sigue igual. Espera el sí de Wilmer (Revisión recomienda que sí).
 
 ### 6bo.8 · Las dos piezas que entran con ella
 
