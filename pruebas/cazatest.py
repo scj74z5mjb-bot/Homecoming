@@ -164,7 +164,7 @@ async def onboard(pg, e, M, sal):
     await pg.evaluate("H.click('onb-next')"); await wait(pg, 20)
     await pg.evaluate("H.click('onb-skip')"); await wait(pg, 20)
     for v in (M.o0, M.m0, sal):
-        await pg.evaluate("v=>{H.set('onbIn',v);H.click('onb-next')}", s(v)); await wait(pg, 20)
+        await pg.evaluate("v=>{H.set('onbIn',v);if(document.getElementById('onbDay'))H.set('onbDay','15');H.click('onb-next')}", s(v)); await wait(pg, 20)
     if await pg.evaluate("!!document.getElementById('onbIn')"):   # aviso de salario bajo: segundo toque
         await pg.evaluate("H.click('onb-next')")
     await pg.evaluate("H.click('onb-finish')"); await wait(pg, 50)
