@@ -5530,6 +5530,40 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6bp, v7.114 (11 nov) · El color de cada deuda (P007, opción W)
+
+De dónde sale: Wilmer pidió el 27 oct «que las personas puedan escoger» el color. Maquetas y medidas: `/mnt/project-files/app/p007-opciones/LEEME.md`. Wilmer eligió W el 11 nov 01:46:10Z («Quiero que el color se actualice en toda la aplicación… pero si no se elige, que hagan colores predeterminados»), 1b a las 01:50:48Z (se elige después, en la hoja de la deuda) y 1a a las 01:51:26Z («Si»: la barra grande del total sigue azul). W queda aprobada con sus textos.
+
+### 6bp.1 · La regla
+1. **Cada deuda tiene su color** (`d.color`, un entero de 0 a 5): uno de los 6 colores del anillo de «Debés en total» (`--ring-1` a `--ring-6`). Para todos, no solo PRO.
+2. **El mismo color en todas partes:** su barrita del carrusel de Deudas, su pedazo del anillo, Tu lista y la línea de su historial. No cambia cuando cambia el orden por saldo. Con «Otras» (más de 6 deudas en el anillo), ese pedazo sigue gris (`--line`), como hoy.
+3. **No cambian:** la barra grande de arriba (sigue azul) y los colores de los grupos de gastos (paleta aparte, Wilmer 28 oct «Otros colores»). Ningún token cambia.
+4. **Sin elegir, la app pone uno:** una deuda nueva toma el primer color, en el orden del anillo, que menos deudas usan (el primero que nadie usa; si están todos, el que menos se repite). Dos deudas pueden tener el mismo color.
+5. **Las deudas que ya existen** sin `d.color` toman color al abrir la app, en el orden de la lista, con la misma regla. Es una sola vez: después cada una guarda el suyo. Para quien ya usa la app, los colores pueden cambiar esa vez respecto del orden por saldo de hoy.
+6. **Elegirlo (1b):** en la hoja de la deuda, una fila «Color ›» abre la hoja «Color de {debt}» con los 6 colores con su nombre. Tocar uno lo marca; «Listo» guarda y vuelve a la hoja de la deuda. No se pregunta al crear la deuda: no hay paso nuevo en la bienvenida ni en Armá tu plan.
+7. **Con 0 % pagado** la barrita no muestra color (no hay parte pagada); el color se ve en el anillo y en Tu lista.
+8. **La barrita lleva un hueco de 3 px** antes del riel, para que el color llegue a 3:1 contra la tarjeta (medido: día 3,08 a 6,94; noche 3,18 a 4,25; sin el hueco, 2,0 a 2,7).
+9. **Lo que llega de otro teléfono o de un archivo:** `d.color` vale solo si es un entero de 0 a 5. Si no, se borra y la regla 4 le pone uno. Nunca rechaza el archivo. Con dos teléfonos, gana el último cambio, como los demás campos de la deuda.
+10. **Ninguna cifra cambia.** Solo cambia de qué color se pinta cada deuda.
+
+### 6bp.2 · Textos (aprobados con W)
+| Clave | ES | EN |
+|---|---|---|
+| fila | Color | Color |
+| hoja | Color de {debt} | {debt} color |
+| nombres | Azul · Naranja · Turquesa · Morado · Mostaza · Fucsia | Blue · Orange · Teal · Purple · Mustard · Fuchsia |
+Se reusan «Listo». `{debt}` pasa por `esc()`.
+
+### 6bp.3 · Lo que la prueba tiene que tener (la escribe otro agente)
+1. Una deuda conserva su color al cambiar el orden por saldo (pagar, «Me cayó plata extra»): barrita, anillo, Tu lista e historial iguales. Mutante: el color por puesto (el `ringColor` de hoy).
+2. La regla 4 con 1, 6, 7 y 13 deudas; una deuda quitada libera su color para la siguiente.
+3. La regla 5 con datos de la v7.113: cada deuda queda con color, una sola vez; recargar no lo cambia.
+4. Elegir en «Color de {debt}»: se ve en los 4 lugares; «Atrás» sin «Listo» no cambia nada.
+5. Archivos y otro teléfono: `color` 6, −1, 2.5, «"3"», `null` → se borra y se pone uno; el archivo entra.
+6. Contraste de la barrita con su hueco ≥ 3:1, día y noche, los 6 colores.
+7. 320, 390 y 440 px, día y noche, ES y EN, las dos letras: nada fuera de pantalla; nombres con HTML no se ejecutan; paridad del diccionario.
+8. Todas las cifras de Deudas, el anillo, Progreso y Hoy iguales a la v7.114 sin esto (comparación de estados, como `igual7112.py`).
+
 ## 6bo, v7.114 (11 nov) · «¿Ya pagaste?» (P006)
 
 > **Respuestas de Wilmer (11 nov):** título Q «¿Ya pagaste?» (01:46:10Z, «2 Q… está bien») y sí a los textos 2 a 7 (01:51:11Z, «si a los textos»). Falta su sí a 6bo.7 (la regla del mes, F1).
