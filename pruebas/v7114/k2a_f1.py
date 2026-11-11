@@ -30,13 +30,23 @@ Casos (cada uno en ES y en EN):
                         deja elegir (6bo.6). NO cubierto: llegar a «noviembre sin anotar + diciembre adelantada» borrando después el pago de noviembre.
   e_una_sola_compra   · (solo ES) una sola compra a cuotas: la fila sale directa en Deudas (sin «Tus cuotas»); con el adelanto «faltan 4» y su fecha en
                         «Tu lista» no se mueve.
+  f_a_medias_*        · (Revisión final C1; 10 i: «una cuota adelantada A MEDIAS (lo pagado con ese mes no llega a la cuota) se sigue avisando ese mes»)
+                        en la fila de diciembre de Tele se escribe ₡10,000 en vez de ₡20,000. La app no pregunta «¿Pagaste todo?». Ese día: el calendario
+                        (el archivo y el de suscripción) sigue de diciembre a abril, DTSTART 5 dic 2026 y COUNT 5; «faltan 5» (queda media cuota de
+                        diciembre: son 5 pagos por hacer) y «termina en abril», y las líneas de plan iguales que antes (regla 9). El 1 dic: lo mismo en
+                        el calendario, y la fila de Tele en «Pagos de este mes» dice lo que falta, ₡10,000 (regla 8 c).
+  g_dos_partes_*      · el adelanto completo en dos partes (₡10,000 + ₡10,000, las dos con diciembre, en la misma hoja de «Sí»): como el completo de
+                        una vez: DTSTART 5 ene 2027, COUNT 4 (enero a abril), «faltan 4», «termina en abril»; el 1 dic igual.
 Además, en cada lectura, tres cuentas hechas con lo que la app misma dice (no con el motor): el último aviso del calendario cae en el mes en que la app dice
-que termina; ningún aviso cae en un mes cuya cuota ya está anotada; los avisos son tantos como «faltan» (menos la de este mes si su día ya pasó sin anotarse).
+que termina; ningún aviso cae en un mes cuya cuota ya está anotada ENTERA (lo anotado
+con ese mes llega a la cuota; con media cuota el aviso sigue, C1); los avisos son tantos como «faltan» (menos la de este mes si su día ya pasó sin anotarse).
 
 Cómo se ve fallar (copias en /tmp, nunca en el repo; `python k2a_f1.py /carpeta/de/la/copia`):
   · mutante 1 · `cuoLeft` con `balAdv` («faltan N» no baja el día del adelanto: medido 5 → 5 en los cuatro lugares): fallan b_adelanto_pantallas (ES y EN),
     c_1_dic_pantallas (el 1 dic dice 4 y el día del adelanto decía 5) y e_una_sola_compra.
   · mutante 2 · `cuoEndOf` sin `balAdv` («La próxima termina en» pasa de abril a marzo el día del adelanto): falla b_adelanto_pantallas (ES y EN).
+  · C1 · la app de origin/proto/v7114-int (283132b9…2c392289, con 88ab05bf y sin 138b78d0): fallan f_a_medias_calendario y f_a_medias_1_dic (ES y EN):
+    con ₡10,000 de diciembre el .ics sale con DTSTART 5 ene 2027 y COUNT 5 (enero a mayo); los otros 15 casos pasan (g_dos_partes también: esa app ya saltaba el mes con cualquier pago). Con 138b78d0: 19 de 19.
 Medido con la app de 7c49c4c0 (11 nov): pantallas en verde; b_adelanto_calendario en ROJO en ES y EN: con la de diciembre adelantada el .ics de la compra sale
 con DTSTART 5 dic 2026 y COUNT 4 (avisa diciembre, ya pagada, y termina en marzo) y el spec pide DTSTART 5 ene 2027 y COUNT 4 (enero a abril). No se arregla aquí.
 Reloj fijo. Usa assert (correr_casos). SOLO=caso corre uno.
@@ -170,10 +180,14 @@ def resumen(L):
             'saldo': L['saldo'], 'pagos': L['pagos']}
 
 
-def cuentas_cal(L, pre):
-    """Tres cuentas del calendario con lo que la app dice en ese mismo estado."""
+def cuentas_cal(L, pre, cuota=20000):
+    """Tres cuentas del calendario con lo que la app dice en ese mismo estado. Un mes está «ya anotado» cuando lo anotado con ese mes llega a la cuota
+    (10 i: media cuota adelantada se sigue avisando)."""
     R, c, mo = {}, L['cal'] or {'meses': [], 'count': None}, L['motor']
-    anotados = {m for (_f, mes, _t) in L['pagos'] for m in [mes or _f[:7]]}
+    por_mes = {}
+    for (_f, mes, _t) in L['pagos']:
+        por_mes[mes or _f[:7]] = por_mes.get(mes or _f[:7], 0) + _t
+    anotados = {m for m, t in por_mes.items() if t >= cuota}
     R[f'ok_{pre}cal_ultimo_aviso_en_el_mes_en_que_termina'] = bool(c['meses']) and c['meses'][-1] == mo['termina']
     R[f'ok_{pre}cal_no_avisa_un_mes_ya_anotado'] = not (set(c['meses']) & anotados)
     R[f'ok_{pre}cal_tantos_avisos_como_faltan'] = c['count'] == L['faltan_fila'] - (1 if mo['dia_pasado'] and not mo['este_mes_anotada'] else 0)
@@ -181,8 +195,12 @@ def cuentas_cal(L, pre):
     return R
 
 
-async def adelantar(pg, id='t', mes='2026-12'):
-    """«Sí» en «¿Ya pagaste?», elegir la fila de diciembre de la compra, «Ya pagué» con la hoja sin tocar. Devuelve qué pasó."""
+async def adelantar(pg, id='t', mes='2026-12', montos=None):
+    """«Sí» en «¿Ya pagaste?», elegir la fila de diciembre de la compra, «Ya pagué» con la hoja sin tocar. Devuelve qué pasó.
+    `montos`: en vez de la hoja sin tocar, se escribe cada monto en «Ya pagué» (uno por pago, todos sin salir de la hoja de «Sí»: después de tocar «Sí» la
+    tarjeta ya no vuelve a salir ese día)."""
+    if montos:
+        return await adelantar_montos(pg, id, mes, montos)
     (si,) = await textos_app(pg, 'yp_yes')
     await ir(pg, 'today'); await esperar(pg, 300)
     if not await tarjeta_espera(pg, 1500) or not await clic_tarjeta(pg, si):
@@ -203,6 +221,42 @@ async def adelantar(pg, id='t', mes='2026-12'):
         await todo.first.click(); await esperar(pg, 800)
     await cerrar(pg); await cerrar(pg)
     return {'tarjeta': True, 'fila': True, 'bloqueada': False, 'elegida': list(sel)}
+
+
+async def adelantar_montos(pg, id, mes, montos):
+    (si,) = await textos_app(pg, 'yp_yes')
+    await ir(pg, 'today'); await esperar(pg, 300)
+    if not await tarjeta_espera(pg, 1500) or not await clic_tarjeta(pg, si):
+        return {'tarjeta': False}
+    await esperar(pg, 400)
+    O = {'tarjeta': True, 'pagos': []}
+    for monto in montos:
+        pick = pg.locator(f'#sheet .mp-pick[data-k="{mes}:{id}"]')
+        if not await pick.count() or await pick.first.is_disabled():
+            O['pagos'].append({'fila': False}); break
+        fila = await pg.evaluate("([i,m])=>{const r=document.querySelector(`#sheet .mp-row[data-id=\"${i}\"][data-mes=\"${m}\"] .amt`);return r?r.innerText.trim():null}", [id, mes])
+        await pick.first.click(); await esperar(pg, 400)
+        btn = pg.locator('#sheet #mpPay')
+        sel = [await btn.first.get_attribute('data-id'), await btn.first.get_attribute('data-mes')]
+        await btn.first.click(); await esperar(pg, 500)
+        pre = await pg.evaluate("()=>{const e=document.querySelector('#sheet #pTotal');return e?e.value:null}")
+        await pg.fill('#sheet #pTotal', str(monto)); await esperar(pg, 300)
+        await pg.locator('#sheet [data-action=pay-confirm]').first.click(); await esperar(pg, 800)
+        todo = pg.locator('#sheet [data-action=pay-all][data-v="1"]')
+        pregunto = await todo.count() > 0
+        if pregunto:
+            await todo.first.click(); await esperar(pg, 800)
+        O['pagos'].append({'fila_decia': fila, 'elegida': sel, 'ya_pague_traia': pre, 'escrito': monto, 'pregunto_pagaste_todo': pregunto})
+    await cerrar(pg); await cerrar(pg)
+    return O
+
+
+async def fila_del_mes(pg, id='t'):
+    """Lo que dice la fila de la compra en «Pagos de este mes» hoy: (monto, anotada)."""
+    for r in await filas_mes_de_hoy(pg):
+        if r['id'] == id:
+            return [r['amt'], r['done']]
+    return None
 
 
 # ---------------------------------------------------------------- el recorrido (una vez por idioma) y los casos
@@ -367,11 +421,105 @@ async def e_una_sola_compra(nueva):
     return R
 
 
+# ---------------------------------------------------------------- Revisión final C1: la cuota adelantada a medias, y entera en dos partes
+DIC_A_ABR = {'dtstart': '20261205', 'count': 5, 'meses': ['2026-12', '2027-01', '2027-02', '2027-03', '2027-04']}          # 10 i: a medias, se sigue avisando ese mes
+ENE_A_ABR = {'dtstart': '20270105', 'count': 4, 'meses': ['2027-01', '2027-02', '2027-03', '2027-04']}                     # 10 i: adelantada entera
+MEMO2 = {}
+
+
+async def recorrido_montos(nueva, lang, montos):
+    """11 nov sin adelanto → adelanto de diciembre con esos montos escritos → 1 dic."""
+    k = (lang, tuple(montos))
+    if k in MEMO2:
+        return MEMO2[k]
+    X = {}
+    ctx, pg, errs = await abrir(nueva, base(lang), HOY)
+    try:
+        X['a'] = await leer(nueva, pg, lang)
+        X['adelanto'] = await adelantar(pg, montos=montos)
+        X['b'] = await leer(nueva, pg, lang)
+        await mover(pg, DIA1)
+        X['c'] = await leer(nueva, pg, lang)
+        X['fila_1_dic'] = await fila_del_mes(pg)
+        X['errs'] = ruido(errs)
+    finally:
+        await ctx.close()
+    MEMO2[k] = X
+    return X
+
+
+def f_a_medias_calendario(lang):
+    async def f(nueva):
+        X = await recorrido_montos(nueva, lang, [10000]); a, b = X['a'], X['b']
+        R = {'info_adelanto': X['adelanto'], 'info_estado': {'hoy': HOY, 'saldo': b['saldo'], 'pagos': b['pagos'], 'faltan': cuatro(b), 'proxima': b['proxima'], 'motor': b['motor']},
+             'info_calendario_de_la_app': b['cal'], 'info_calendario_suscripcion': b['cal_sub'], 'info_calendario_que_pide_el_spec': DIC_A_ABR}
+        ps = X['adelanto'].get('pagos') or [{}]
+        R['ok_fue_media_cuota_de_diciembre'] = ps[0].get('elegida') == ['t', '2026-12'] and [tuple(p) for p in b['pagos']] == [('2026-11-05', '', 20000), (HOY, '2026-12', 10000)] and b['saldo'] == 90000
+        R['ok_no_pregunto_pagaste_todo'] = ps[0].get('pregunto_pagaste_todo') is False
+        R['ok_cal_sigue_avisando_diciembre'] = bool(b['cal']) and b['cal']['meses'][:1] == ['2026-12']
+        R['ok_cal_ultimo_aviso_en_abril_no_en_mayo'] = bool(b['cal']) and b['cal']['meses'][-1:] == ['2027-04']
+        R['ok_cal_archivo_5_dic_con_5_avisos'] = b['cal'] == DIC_A_ABR
+        R['ok_cal_suscripcion_5_dic_con_5_avisos'] = b['cal_sub'] == DIC_A_ABR
+        R['ok_faltan_5_en_los_cuatro_lugares'] = list(cuatro(b).values()) == [5, 5, 5, 5]          # queda media cuota de diciembre: 5 pagos por hacer
+        R['ok_proxima_termina_sigue_en_abril'] = b['proxima'] == ABRIL[lang] == a['proxima']
+        R['ok_tu_lista_no_se_mueve'] = bool(a['tu_lista']) and a['tu_lista'] == b['tu_lista'] and b['tu_lista'][1] == FECHA_ABR[lang]
+        R['ok_lineas_de_plan_iguales_en_las_cuatro_pestanas'] = a['plan'] == b['plan'] and sum(1 for v in a['plan'].values() if v) >= 2
+        if a['plan'] != b['plan']:
+            R['dif_plan'] = {k: {'antes': a['plan'][k], 'despues': b['plan'][k]} for k in a['plan'] if a['plan'][k] != b['plan'][k]}
+        R.update(cuentas_cal(b, ''))
+        R['errores'] = X['errs'] + b['errores_arma']
+        return R
+    return f
+
+
+def f_a_medias_1_dic(lang):
+    async def f(nueva):
+        X = await recorrido_montos(nueva, lang, [10000]); c = X['c']
+        R = {'info_estado': {'hoy': DIA1, 'saldo': c['saldo'], 'pagos': c['pagos'], 'faltan': cuatro(c), 'proxima': c['proxima'], 'motor': c['motor'], 'fila_de_Tele_en_Pagos_de_este_mes': X['fila_1_dic']},
+             'info_calendario_de_la_app': c['cal'], 'info_calendario_suscripcion': c['cal_sub'], 'info_calendario_que_pide_el_spec': DIC_A_ABR}
+        R['ok_sigue_siendo_media_cuota'] = (HOY, '2026-12', 10000) in [tuple(p) for p in c['pagos']] and c['saldo'] == 90000
+        R['ok_la_fila_de_diciembre_dice_lo_que_falta_10000'] = bool(X['fila_1_dic']) and monto(X['fila_1_dic'][0]) == 10000 and X['fila_1_dic'][1] is False          # regla 8 c
+        R['ok_cal_archivo_5_dic_con_5_avisos'] = c['cal'] == DIC_A_ABR
+        R['ok_cal_suscripcion_5_dic_con_5_avisos'] = c['cal_sub'] == DIC_A_ABR
+        R['ok_faltan_5_en_los_cuatro_lugares'] = list(cuatro(c).values()) == [5, 5, 5, 5]
+        R['ok_proxima_termina_en_abril'] = c['proxima'] == ABRIL[lang]
+        R['ok_tu_lista_dice_abril'] = bool(c['tu_lista']) and c['tu_lista'][1] == FECHA_ABR[lang]
+        R.update(cuentas_cal(c, ''))
+        R['errores'] = c['errores_arma']
+        return R
+    return f
+
+
+def g_dos_partes(lang):
+    async def f(nueva):
+        X = await recorrido_montos(nueva, lang, [10000, 10000]); a, b, c = X['a'], X['b'], X['c']
+        R = {'info_adelanto': X['adelanto'], 'info_dia_del_adelanto': resumen(b), 'info_1_dic': resumen(c), 'info_fila_1_dic': X['fila_1_dic'],
+             'info_calendario_que_pide_el_spec': ENE_A_ABR}
+        ps = X['adelanto'].get('pagos') or []
+        R['ok_fueron_dos_medias_cuotas_de_diciembre'] = [p.get('elegida') for p in ps] == [['t', '2026-12']] * 2 and \
+            [tuple(p) for p in b['pagos']] == [('2026-11-05', '', 20000), (HOY, '2026-12', 10000), (HOY, '2026-12', 10000)] and b['saldo'] == 80000
+        R['ok_la_fila_pedia_10000_la_segunda_vez'] = len(ps) == 2 and monto(ps[1].get('fila_decia')) == 10000
+        for pre, L in (('', b), ('1_dic_', c)):
+            R[f'ok_{pre}cal_archivo_5_ene_con_4_avisos'] = L['cal'] == ENE_A_ABR
+            R[f'ok_{pre}cal_suscripcion_5_ene_con_4_avisos'] = L['cal_sub'] == ENE_A_ABR
+            R[f'ok_{pre}faltan_4_en_los_cuatro_lugares'] = list(cuatro(L).values()) == [4, 4, 4, 4]
+            R[f'ok_{pre}proxima_termina_en_abril'] = L['proxima'] == ABRIL[lang]
+            R[f'ok_{pre}tu_lista_dice_abril'] = bool(L['tu_lista']) and L['tu_lista'][1] == FECHA_ABR[lang]
+            R.update(cuentas_cal(L, pre))
+        R['ok_lineas_de_plan_iguales_el_dia_del_adelanto'] = a['plan'] == b['plan']
+        R['ok_1_dic_la_fila_de_diciembre_sale_pagada'] = X['fila_1_dic'] is None or X['fila_1_dic'][1] is True
+        R['errores'] = X['errs'] + b['errores_arma'] + c['errores_arma']
+        return R
+    return f
+
+
 CASOS = []
 for _l in ('es', 'en'):
     CASOS += [(f'a_sin_adelanto_{_l}', a_sin_adelanto(_l)), (f'b_adelanto_pantallas_{_l}', b_pantallas(_l)), (f'b_adelanto_calendario_{_l}', b_calendario(_l)),
               (f'c_1_dic_pantallas_{_l}', c_pantallas(_l)), (f'c_1_dic_calendario_{_l}', c_calendario(_l)), (f'd_nov_sin_pagar_{_l}', d_nov_sin_pagar(_l))]
 CASOS.append(('e_una_sola_compra', e_una_sola_compra))
+for _l in ('es', 'en'):
+    CASOS += [(f'f_a_medias_calendario_{_l}', f_a_medias_calendario(_l)), (f'f_a_medias_1_dic_{_l}', f_a_medias_1_dic(_l)), (f'g_dos_partes_{_l}', g_dos_partes(_l))]
 
 if __name__ == '__main__':
     asyncio.run(correr_casos(CASOS, 'k2a_f1'))
