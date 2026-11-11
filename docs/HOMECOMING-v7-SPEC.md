@@ -5655,7 +5655,7 @@ Wilmer, 11 nov 05:18:26Z: «usemos I2 en fila es la que vive». Maqueta: `/mnt/p
 
 ## 6bo, v7.114 (11 nov) · «¿Ya pagaste?» (P006)
 
-> **Respuestas de Wilmer (11 nov):** título Q «¿Ya pagaste?» (01:46:10Z, «2 Q… está bien») y sí a los textos 2 a 7 (01:51:11Z, «si a los textos»). Falta su sí a 6bo.7 (la regla del mes, F1).
+> **Respuestas de Wilmer (11 nov):** título Q «¿Ya pagaste?» (01:46:10Z, «2 Q… está bien») y sí a los textos 2 a 7 (01:51:11Z, «si a los textos»). Falta su sí a 6bo.7 (la regla del mes, F1). **Sí a 6bo.7 y a K2a (Wilmer, 11 nov 14:33:08Z: «si recomendados», a la pregunta de las dos con la recomendada «sí»).**
 >
 > Estado (11 nov): todo lo de esta sección ya lo decidió Wilmer (6bo.0), salvo el título de la tarjeta: Q «¿Ya pagaste?» (recomendada) o U «¿Ya pagaste lo que vence hasta el {date}?», preguntado el 10 nov. Los demás textos nuevos (6bo, textos 2–7) también esperan su sí. Nada de esto sube sin su respuesta.
 >
@@ -5809,7 +5809,7 @@ La fila de una deuda quitada toma su día de la fecha del pago (`goneOf`). Con u
    - f. **Pagos «Me cayó plata extra» y de la bienvenida (`pre`) que llegan con `mes` de un archivo:** `cleanPays` les borra `mes`. Nunca llevan `mes` (6bo.3 regla 7; `xcOf` va por la fecha).
    - g. **Revisión K1, K2b y K3 (11 nov, 05:33Z; arreglados en 74f4c561, control de Revisión 0 de 85):** en modo «cubierto», la fecha de cada deuda (`tlData`), «Con tu plan te ahorrás» (`minVsPlan`), el mes en que termina una compra a cuotas (`cuoEndOf`) y las deudas cubiertas (`d1State`) usan `balAdv`, como «Terminás».
    - h. **Un adelanto que deja una deuda en ₡0:** ese mismo día la deuda ya cuenta como pagada (lo que dice el plan de ella, Tu lista, logros), y el día 1 sigue igual: no rebota. No choca con la regla 9, que es para lo que sigue debiéndose. Lo que no cambia es lo del mes de hoy: su fila sigue cubierta (K3).
-   - i. **«faltan N» de las cuotas (K2a):** baja el día del adelanto (ya pagó una cuota más) y el día 1 sigue igual. Espera el sí de Wilmer (Revisión recomienda que sí).
+   - i. **«faltan N» de las cuotas (K2a):** baja el día del adelanto (ya pagó una cuota más) y el día 1 sigue igual. Wilmer dijo que sí (11 nov 14:33:08Z, «si recomendados»).
 
 ### 6bo.8 · Las dos piezas que entran con ella
 
