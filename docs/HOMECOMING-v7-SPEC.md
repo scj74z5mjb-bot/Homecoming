@@ -5533,6 +5533,8 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 ## 6bo, v7.114 (11 nov) · «¿Ya pagaste?» (P006)
 
 > Estado (11 nov): todo lo de esta sección ya lo decidió Wilmer (6bo.0), salvo el título de la tarjeta: Q «¿Ya pagaste?» (recomendada) o U «¿Ya pagaste lo que vence hasta el {date}?», preguntado el 10 nov. Los demás textos nuevos (6bo, textos 2–7) también esperan su sí. Nada de esto sube sin su respuesta.
+>
+> Revisión (11 nov, 00:47Z, `revision/v7114-6bo-regla-revision-2026-11-11.md`) halló 2 fallas altas (A1, A2) y 4 medias (A3 a A6) en la regla 6bo.7. Se arreglan en este texto con lo que Revisión propuso: 6bo.3 regla 7, 6bo.6 regla 3, 6bo.7 reglas 2, 3, 6, 8 y 10, y 6bo.13 casos 16 a 23. Falta otra vuelta de Revisión sobre esto y el sí de Wilmer a 6bo.7 antes del código de 6bo.7.
 
 
 ### 6bo.0 · Lo que Wilmer ya decidió (con hora y palabras)
@@ -5593,6 +5595,7 @@ Cada cita la busqué en la fuente que se nombra. «Verificada» = leí el texto 
 4. **Una deuda puede tener dos filas** (febrero: con día de pago 30 y deuda del 28, vencen el 28 feb y el 28 mar). Van las dos, en orden de fecha.
 5. **Una fila pagada no sale.** Para el mes de hoy, «pagada» es la de `monthPayments()`. Para el siguiente, la de 6bo.4 regla 2.
 6. **Hueco conocido (aceptado en 4 B):** con día de pago del 29 al 31 y deudas del 28 al 30, alrededor de febrero, una deuda puede no tener fila en un período y dos en el siguiente (54 de 35,526 combinaciones, modelo del borrador).
+7. **La deuda de la bienvenida sin plan armado** (la que guarda pagos con `pre:1`) no tiene fila del mes siguiente. Solo sale su fila del mes de hoy. Así un pago `pre` nunca lleva `mes`, y `wizFinish` y F2 no cambian (Revisión A5).
 
 ### 6bo.4 · Los montos (de dónde sale cada número)
 
@@ -5619,7 +5622,7 @@ Cada cita la busqué en la fuente que se nombra. «Verificada» = leí el texto 
 **Con T (lo que va; D5 2 B·a con D6 «se va la tarjeta»):**
 1. La tarjeta se va (guarda la marca) y se abre la hoja «Pagos hasta el {date}» (texto 6). Es la hoja de «Pagos de este mes» con las filas de la ventana: arriba «Por pagar» y «Pagaste», después las filas, «Ya pagué» y «Recordármelos en el calendario».
 2. «Por pagar» = la suma de lo que muestran las filas sin pagar. «Pagaste» = la suma de lo anotado a las filas de la ventana. Juntas dan el total de las filas, como `mpSplit`.
-3. Cada «Ya pagué» abre la hoja de siempre **con el mes de la fila**. Si en esa hoja cambiás la fecha, manda el mes de la fila (D5, B·a): los intereses y la póliza siguen siendo los de ese mes.
+3. Cada «Ya pagué» abre la hoja de siempre **con el mes de la fila**. Si en esa hoja cambiás la fecha, manda el mes de la fila (D5, B·a): los intereses y la póliza siguen siendo los de ese mes. **En la hoja de una fila del mes siguiente, la fecha va del día 1 del mes de hoy a hoy** (`min` y `max` del campo; `okDate` lo revisa igual). Así `mes` siempre es el mes siguiente al de la fecha y la regla 7 de 6bo.7 nunca lo borra al abrir la app (Revisión A2: `cleanPays` corre en cada `load()`).
 4. **El orden:** el «Ya pagué» de una fila del mes siguiente sale cuando esa deuda no tiene ninguna fila del mes de hoy sin pagar (`monthDone`, que cuenta también el modo «cubierto»). Así el interés del adelanto se calcula sobre el saldo que queda.
 5. **Si cerrás la hoja sin anotar nada** (hueco 4a de la revisión): la tarjeta vuelve **una sola vez**, el día siguiente (fecha del teléfono), la primera vez que abrís Hoy. Trae el mismo título y las mismas cajitas, y un solo botón: «Anotar» (`pp_add`, ya existe: «Anotar» / «Log it»), que abre la misma hoja. Se guarda `S.nudge.ypS` = el día de «Sí». Vuelve solo si ninguna fila de la ventana se anotó desde ese día y si 6bo.2 regla 3 (c a f) se cumple; nunca después del fin del período. Si la volvés a cerrar sin anotar, no sale más en el período. Lo que falta se anota desde el día 1, como siempre.
 6. **Si anotaste una parte y cerrás**, la tarjeta no vuelve: lo que falta se anota desde el día 1. La hoja solo se abre desde «Sí» (o desde «Anotar» del punto 5).
@@ -5633,13 +5636,41 @@ Cada cita la busqué en la fuente que se nombra. «Verificada» = leí el texto 
 **Cambia F1 (aprobada el 14 oct, D8).** Wilmer aceptó el cambio al elegir 2 B·a: la opción decía «Cambia una regla que aprobaste el 14 oct («La base del mes»)».
 
 1. **El campo `mes`.** Un pago anotado desde la hoja de 6bo.6 para una fila del mes siguiente guarda `mes: 'AAAA-MM'`. La fecha es la de hoy.
-2. **`mesDe(p) = p.mes || p.date.slice(0,7)`.** Todo lo que agrupa pagos por mes usa `mesDe`: `monthRegular`, `goneOf`, `d1State`, `insLeft`, `payInt` (lo anotado del mes) y el aviso del día 1 (`k36`). `xcOf` no cambia: «Me cayó plata extra» no se adelanta y cuenta por su fecha.
-3. **La base del mes M (regla nueva):** el saldo de hoy más el capital de los pagos normales con `mesDe` igual a M **o después**. Sin adelantos da lo mismo que la regla del 14 oct. Va en `monthPayments`, `monthBase`, `d1State` y la base de `payInt`.
+2. **`mesDe(p) = p.mes || p.date.slice(0,7)`.** Cada lugar del código que agrupa o compara pagos por mes va en esta tabla, sacada del código de la v7.114 (`48424533`; Revisión A4). Lo que no está aquí no puede agrupar pagos por mes: si el código nuevo agrega uno, va primero a esta tabla.
+
+| Lugar | Cómo cuenta | Por qué |
+|---|---|---|
+| `monthRegular` | `mesDe` | La fila del mes y si está pagada. |
+| `d1State` | `mesDe` | El modo «cubierto» y lo asignado del mes. |
+| `goneOf` | `mesDe` | Las filas de deudas quitadas. |
+| `insLeft` | `mesDe` | La póliza que falta del mes. |
+| `payInt` | `mesDe` | Lo anotado del mes y la base del interés (regla 3). |
+| `k36Debts` | `mesDe` | El aviso del día 1. |
+| `monthParts`, `pm` | `mesDe` | La ✓ de «Tus deudas» en Tu mes (regla 5). |
+| `monthParts`, `paid` | fecha | Lo pagado desde el día de pago (6l R6 a). |
+| `onTimeStreak` | `mesDe` | «Al día» (regla 6; Revisión A1). |
+| `renderWiz`, `wz5_month` | `mesDe` | Un pago de noviembre no es «este mes» en el paso 5 (regla 5). |
+| `payAsk` | el mes de la fila | «¿Pagaste todo?» en una fila del mes siguiente (6bo.6 regla 7). |
+| `wiNeed` | `mesDe` | Usa la misma base de la regla 3. |
+| `monthEnd` | regla 4 | El fin del mes de hoy. |
+| `yearInt` | fecha | «Intereses en {año}» (regla 6). |
+| `xcOf` | fecha | «Me cayó plata extra» no se adelanta. |
+| `wizFinish` | sin cambio | Con 6bo.3 regla 7 un pago `pre` nunca lleva `mes`. |
+| `moneyTop` | no aplica | Es el ahorro, no pagos. |
+| historial, CSV | fecha | Regla 6. |
+
+La fila de una deuda quitada toma su día de la fecha del pago (`goneOf`). Con un adelanto del 30 oct, su fila de noviembre sale pagada con el día 30. Se acepta: solo pasa si quitás la deuda después de adelantar, y la fila ya está pagada.
+3. **La base del mes M (regla nueva):** el saldo de hoy más el capital de los pagos normales con `mesDe` igual a M, más el de los pagos **con `mes`** posterior a M. Un pago sin `mes` cuenta solo en el mes de su fecha, aunque su fecha sea futura (Revisión A6: un archivo de un teléfono con el reloj adelantado). Sin adelantos da lo mismo que la regla del 14 oct. Va en `monthPayments`, `monthBase`, `d1State` y la base de `payInt`.
 4. **El fin del mes de hoy** (`monthEnd`) parte del saldo de hoy más el capital de los adelantados de cada deuda. Sin esto «Terminás» se movería el día del adelanto.
 5. **6bh.2 se lee con `mesDe`:** un pago para un mes que todavía no empieza no cuenta en el mes de hoy en ninguna pantalla.
-6. **Por la fecha, como hoy:** el historial, el CSV, «Intereses en {año}», «Tus pagos de este mes» sin deudas con saldo (6l R6 a) y los logros. Un pago adelantado el 30 no gana «Madrugador» (Choques A).
+6. **Por la fecha, como hoy:** el historial, el CSV, «Intereses en {año}», «Tus pagos de este mes» sin deudas con saldo (6l R6 a) y los logros, **menos «Al día»**. Un pago adelantado el 30 no gana «Madrugador» (Choques A).
+   - **«Al día» (`onTimeStreak`, `ontime1` a `ontime12`) usa `mesDe`.** Si fuera por la fecha, quien paga antes perdería la racha: medido con la v7.114, una Visa con pagos el 10 sep, el 10 oct y el de noviembre anotado el 30 oct da racha 2 el 15 nov y 0 el 3 dic; anotado el 1 nov da 3 y 3 (Revisión A1).
+   - **Ojo, para que Wilmer lo sepa:** un adelanto del 30 dic para enero suma sus intereses a «Intereses en 2026», aunque son de enero de 2027 (Revisión N1).
 7. **Lo que llega de un archivo** (`okFile`, `cleanPays`): `mes` vale solo si es `AAAA-MM` y es el mes siguiente al de su fecha. Si no, se borra y el pago cuenta por su fecha. Nunca rechaza el archivo.
-8. **Invariante principal:** anotar el 30 lo de noviembre desde la hoja deja el 1 de noviembre los mismos saldos, filas, «Terminás», meses que faltan, horas, «Tu lista», «Cuánto del camino llevás» y logros (menos «Madrugador») que anotarlo el 1 con «Ya pagué». Solo cambian la fecha guardada y el campo `mes`.
+8. **Invariante principal:** anotar el 30 lo de noviembre desde la hoja deja el 1 de noviembre los mismos saldos, filas, «Terminás», meses que faltan, horas, «Tu lista», «Cuánto del camino llevás» y logros (menos «Madrugador») que anotarlo el 1 con «Ya pagué». Solo cambian la fecha guardada y el campo `mes`. **Vale con tres condiciones** (Revisión A3):
+   - a. **El mismo pago en los dos caminos:** mismo total, intereses y póliza, con la hoja sin tocar en los dos.
+   - b. **Nada más a esa deuda entre el adelanto y el día 1.** Si entre los dos días cae «Me cayó plata extra» a la misma deuda, los intereses del adelanto se quedan como se anotaron (regla A de 8e: gana el interés ya anotado). Ahí los dos caminos pueden dar distinto. Lo que sí vale: el 1 la fila de noviembre de esa deuda sale pagada y nada se pide dos veces.
+   - c. **Las demás filas del mes de hoy se anotan como dice la tarjeta.** El monto de noviembre (6bo.4 regla 2) supone que todas se pagan. Si una no se paga, el 1 la meta de lo de más puede ser otra. Entonces la app hace lo de siempre con un pago normal: si el adelanto se quedó corto, la fila dice lo que falta; si pasó la parte del mes, lo de más cuenta como F5 A y «Terminás» se puede mover **el 1**, nunca el día del adelanto (regla 9). Ejemplo de Revisión: bola de nieve, tasas en 0 %; A debe ₡95,000 (mínimo ₡5,000) y ya pagó octubre; B debe ₡103,000 (mínimo ₡10,000) y no ha pagado octubre. Si B paga, la meta de noviembre es B y A recibe solo su mínimo. Si B no paga, la meta es A.
 9. **El día del adelanto no se mueve** «Terminás», la fecha quieta ni los meses que faltan (F3 de la v7.61).
 
 ### 6bo.8 · Las dos piezas que entran con ella
@@ -5731,6 +5762,14 @@ Reloj fijo, hora de Costa Rica. Cada caso falla con la v7.113 (no hay tarjeta) y
 13. **Archivos raros:** `mes` mal formado, de otro año o de dos meses después → se borra y cuenta por la fecha; el archivo entra.
 14. **Pantalla:** a 320, 360, 390 y 440, día y noche, ES y EN, las dos letras: nada fuera de pantalla; nombres con HTML no se ejecutan; paridad del diccionario.
 15. Después: `mathcheck.py`, `invariantes.py`, `hoytest.py`, `v759test.py`, `onbtest.py`, `journey.py` y las pruebas de 6ak, 6bh y 6bl, sin errores de consola.
+16. **«Al día» con un adelanto (A1):** Visa con pagos el 10 sep y el 10 oct, y noviembre adelantado el 30 oct: racha 3 el 15 nov y el 3 dic, igual que anotado el 1 nov. Mutante: `onTimeStreak` por la fecha (da 2 y 0).
+17. **La fecha en la hoja de un adelanto (A2):** el campo no deja una fecha antes del 1 del mes de hoy ni después de hoy; un pago con `{date: '2026-09-28', mes: '2026-11'}` escrito a mano en los datos pierde `mes` al recargar y cuenta por su fecha. Mutante: sin `min` en el campo.
+18. **Adelanto y «Me cayó plata extra» a la misma deuda antes del día 1 (A3 b):** el 1 la fila de noviembre sale pagada; el interés del adelanto es el anotado; nada se pide dos veces.
+19. **Adelanto con otra deuda sin su fila de este mes, bola de nieve con cambio de meta (A3 c):** el ejemplo de 6bo.7 regla 8 c. Si B no paga octubre, el 1 la fila de A dice lo que falta. Al revés, lo de más cuenta como F5 A y «Terminás» no se mueve el día del adelanto.
+20. **La deuda de la bienvenida (A5):** sin plan, con la deuda de la bienvenida, la tarjeta no trae fila del mes siguiente; armar el plan el 3 nov da lo mismo que hoy.
+21. **Archivo con un pago de fecha futura sin `mes` (A6):** la base del mes de hoy da lo mismo que F1.
+22. **«¿Pagaste todo?» en una fila de noviembre (A4, `payAsk`):** sale con el mes de la fila, y «Sí, era todo» la deja pagada.
+23. **Una deuda quitada después de un adelanto (A4):** su fila de noviembre sale pagada con el día 30; los totales no cambian.
 
 ### 6bo.14 · Tamaño
 
