@@ -2,12 +2,16 @@
 
 Cada caso compara tres momentos del mismo estado: ANTES del adelanto (el 30), el MISMO DÍA después de anotar desde la hoja de «Sí» las filas del mes que viene, y el
 DÍA 1 (recargando con el reloj en el día 1; el estado guardado es el del adelanto). Las cifras que la regla 9 dice que no se mueven (y la regla 8, que el 1 vuelve a lo mismo):
-  K1  · Progreso, «Con tu plan te ahorrás» y las fechas de la lista; Hoy, «Se va primero». Casos a56 (préstamo con pago de la bienvenida de ₡900,000) y cub_300000 (dos deudas con un
+  K1  · Progreso, «Con tu plan te ahorrás», las fechas de la lista y la fila «La próxima» de «Tu lista» (la deuda que se va primero: nombre, cuánto falta y fecha).
+        Hasta la v7.113 esa fecha se leía también en Hoy, «Se va primero»; 6bq.5b 2 (M2) quitó esa cajita de Hoy («las cifras quitadas siguen en Progreso») y
+        6bq.5b 7 manda poner al día la prueba: es el mismo dato (`tlData().live[0]`), leído donde sigue. Casos a56 (préstamo con pago de la bienvenida de ₡900,000) y cub_300000 (dos deudas con un
         pago de la bienvenida de ₡300,000). Con 4391d9f6: ₡153,878 → ₡5,673 → ₡153,878 (a56); «jul. 2027» → «jun. 2027» → «jul. 2027» (cub_300000).
   K2b · Deudas, «La próxima termina en …» de las cuotas (caso a19, sin pago de la bienvenida: cuota de ₡290,667 con 5 pagos hasta abril, el 30 de noviembre). Con 4391d9f6: abril → marzo → abril.
   K3  · cub_cero: el pago de la bienvenida de ₡300,000 cubre octubre y el adelanto deja la Tarjeta A en ₡0. Hoy no pide otra fila de este mes («Tu próximo pago», «Toca pagar») y «Hasta tu día
         de pago» no baja; Tu plata no pierde «Pagadas este mes». (El día 1 es información: se arregla solo.)
 Cada caso falla con 4391d9f6 y pasa con 74f4c561.
+Medido el 11 nov con la v7.114 (138b78d0): 4 de 4. Mutante K1 (tlData con el plan del saldo de hoy y minVsPlan sin `balAdv`): fallan k1_a56 y k1_cub_300000
+(en cub_300000 «La próxima» pasa de «Tarjeta A · en 9 meses · jul. 2027» a «en 8 meses · jun. 2027» el día del adelanto; se mueven también «te ahorrás» y las fechas de la lista).
 Mutante: los lectores de la pantalla con el saldo de hoy (tlData y minVsPlan sin `balAdv`, cuoEndOf sin `balAdv`, d1State filtrando con el saldo de hoy): el caso de su hallazgo falla.
 """
 import asyncio, os, re, sys
@@ -26,11 +30,25 @@ def _tras(L, clave):
     return [(x, L[k + 1] if k + 1 < len(L) else None) for k, x in enumerate(L) if clave in x]
 
 
+def _proxima(pro):
+    """La fila «La próxima» de «Tu lista» (Progreso): [nombre, «en N meses», «jul. 2027»]. Vacío si no está."""
+    if 'La próxima' not in pro:
+        return []
+    k = pro.index('La próxima')
+    fila = pro[k + 1:k + 4]
+    return fila if len(fila) == 3 and MES_CORTO.match(fila[2]) else []
+
+
+def _sin_cuenta(v):
+    """De «La próxima», el nombre y la fecha: «en N meses» baja el día 1 (pasa un mes del calendario); la fecha no."""
+    return [v[0], v[2]] if len(v) == 3 else v
+
+
 def claves(tx):
     hoy, deu, sav, pro = _lin(tx, 'today'), _lin(tx, 'debts'), _lin(tx, 'savings'), _lin(tx, 'progress')
     return {
         'ahorras': _tras(pro, 'te ahorrás'),
-        'va_primero': _tras(hoy, 'Se va primero'),
+        'la_proxima': _proxima(pro),          # 6bq.5b 2 y 7: lo que Hoy decía en «Se va primero», donde sigue (Progreso, «Tu lista»)
         'fechas_progreso': [x for x in pro if MES_CORTO.match(x)],
         'proxima_termina': [x for x in deu if 'La próxima termina en' in x],
         'hoy_pagos': [x for x in hoy if re.search(r'Toca pagar|Ver los \d+ pagos|Todo lo de este mes|Faltan \d+ pagos', x)],
@@ -82,17 +100,19 @@ async def _caso(nueva, e, hoy, d1, claves_k, exige):
 async def k1_a56(nueva):
     # a56 de Revisión: un préstamo al 45 % con pago de la bienvenida de ₡900,000 que cubre octubre
     e = est([deuda('d0', 'Préstamo 0', 'loan', 2873000, 347154, 3, apr=45)], [pre(900000)], payday=30, budget=447154)
-    ks = ['ahorras', 'va_primero', 'fechas_progreso']
+    ks = ['ahorras', 'la_proxima', 'fechas_progreso']
     R, a, d, u = await _caso(nueva, e, '2026-10-30', '2026-11-01', ks, ['ahorras'])
-    R['ok_el_1_vuelve_a_lo_de_antes'] = all(a[k] == u[k] for k in ks)
+    R['ok_el_1_vuelve_a_lo_de_antes'] = all(a[k] == u[k] for k in ks if k != 'la_proxima') and _sin_cuenta(a['la_proxima']) == _sin_cuenta(u['la_proxima'])
     return R
 
 
 async def k1_cub_300000(nueva):
     e = est(d_cub(), [pre(300000)], payday=30, budget=100000)
-    ks = ['ahorras', 'va_primero', 'fechas_progreso']
-    R, a, d, u = await _caso(nueva, e, '2026-10-30', '2026-11-01', ks, ['ahorras', 'va_primero', 'fechas_progreso'])
-    R['ok_el_1_vuelve_a_lo_de_antes'] = all(a[k] == u[k] for k in ks)
+    ks = ['ahorras', 'la_proxima', 'fechas_progreso']
+    R, a, d, u = await _caso(nueva, e, '2026-10-30', '2026-11-01', ks, ['ahorras', 'la_proxima', 'fechas_progreso'])
+    R['info_antes'] = {k: a[k] for k in ks}
+    R['ok_la_proxima_es_Tarjeta_A_en_julio_de_2027'] = _sin_cuenta(a['la_proxima']) == ['Tarjeta A', 'jul. 2027']          # el valor de antes del adelanto (docstring, K1)
+    R['ok_el_1_vuelve_a_lo_de_antes'] = all(a[k] == u[k] for k in ks if k != 'la_proxima') and _sin_cuenta(a['la_proxima']) == _sin_cuenta(u['la_proxima'])
     return R
 
 
