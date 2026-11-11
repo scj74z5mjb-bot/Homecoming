@@ -5965,6 +5965,14 @@ Garantía: cada punto con cifra lleva una prueba que falla con la v7.113 y Revis
 - No hay texto nuevo.
 - Prueba escrita aparte: falla con `c9643d7c`.
 
+
+### 6bn.8 b · Lo urgente arriba y el aguinaldo debajo (Wilmer, 11 nov 14:30:34Z: «q», con las fotos N, P y Q)
+- Lo que 6bn.8 escondía: del 1 de noviembre al 20 de diciembre, con el paso del aguinaldo primero y un solo paso en Hoy, «Armá tu plan» y «Tu pago no cubre los intereses» (o «apenas cubre») no salían en Hoy.
+- **Orden de la lista:** el paso del aguinaldo va después de los dos pasos urgentes («Tu pago no cubre los intereses» o «apenas cubre», y «Armá tu plan», en ese orden, como ya estaban) y antes de todos los demás.
+- **Hoy:** muestra el primer paso de la lista y, si ese no es el del aguinaldo y el del aguinaldo está en la lista, también el del aguinaldo debajo, numerados 01 y 02. Si no hay paso urgente, se ve como 6bn.8: el aguinaldo solo. Con los dos urgentes a la vez, sale el primero («no cubre») y el aguinaldo; «Armá tu plan» queda tercero y no sale en Hoy (así se vio en la foto Q, «Las dos cosas»).
+- Fuera de esas fechas, o con el aguinaldo de este año ya anotado, Hoy sigue con un solo paso (6l A).
+- El contador «{done} de {total}» no cambia. No hay texto nuevo.
+- Prueba escrita aparte: falla con la v7.114 de 6bn.8 (N) en «recién llegado», «pago que no cubre» y «las dos cosas», y con un mutante que ponga el aguinaldo primero o que muestre dos pasos sin aguinaldo.
 ### 6bn.9 · «Lo que sobra»: la persona elige (Wilmer, 11 nov 01:55:36Z «ofrezcámosle a la persona si R o T por que depende de su escenario económico», y 02:11:46Z «Ok perfecto» a la forma)
 - **Cuándo sale:** en la sugerencia del aguinaldo, debajo de sus filas, cuando las dos cosas pasan: (a) a la parte de la deuda le sobra algo, `sobra = round(resto × 7 ÷ 10) − deuda` > 0 (lo que 6bn.7 o el saldo dejaron fuera; sin deudas con saldo, `deuda` es 0 y sobra todo el 70 %, así que dos pantallas iguales, sin fila «A …», se portan igual; revisor, 11 nov, hallazgo 1); y (b) al ahorro todavía le falta para 3 meses de lo básico después de su fila, `falta = max(0, cents(3 × lo básico − ahorro de hoy)) − ahorro sugerido`, redondeado, > 0.
 - **Qué es:** el rótulo «Lo que sobra» con el monto `min(sobra, falta)` a la derecha: lo que de verdad se mueve si se elige «A tu ahorro» (revisor, hallazgo 2; Revisión J1, 11 nov: con el ahorro cerca de su tope, `sobra` sola decía ₡115,500 y se movían ₡30,000) y dos botones de 44 px de alto o más: «Para vos» y «A tu ahorro» (los textos de sus filas). Uno está marcado. Tocar el otro lo marca, la sugerencia se rehace en el momento y la hoja sigue abierta.
