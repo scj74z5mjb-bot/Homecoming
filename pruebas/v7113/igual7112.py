@@ -35,6 +35,12 @@ Estados: fijos (los de igual7111 con gastos anotados en algunos, más seis de la
 ₡300,000 de ₡301,000, el 3,66 % del spec, ₡0.004 y ₡0.006 de saldo) y IGUAL7112_N (300) al azar con semilla fija (IGUAL7112_SEMILLA, 7113), con
 gastos anotados al azar. Cualquier otra diferencia, aunque sea ₡1 o una letra, hace fallar la prueba: imprime el estado, qué cambió y la
 pantalla.
+v7.114 (spec 6bn; puesta al día el 11 nov): la app ya trae el aguinaldo de 6bn, así que la referencia lleva además los parches de 6bn escritos desde
+el spec en v7113/igual7113.py (se importan de ahí, no se copian del código de la app): spec 6bn.1, 6bn.5 y 6bn.7 (aguiParts con el tope de «lo que falta»),
+spec 6bn.2 (wiNeed: un resto menor que ₡1 cuenta 0), spec 6bn.3 (tocar el paso no pone el año) y spec 6bn.8 (del 1 nov al 20 dic el paso del aguinaldo va
+primero en «Tus próximos pasos»). El diccionario permite exactamente una clave más por idioma, ing_sug_left («Podés ahorrar» / «You can save», spec 6bn.9).
+Nada más se permite: sin el parche de 6bn.8 fallan los estados de noviembre con un paso pendiente (125 de 384 el 11 nov). Los estados de esta prueba no
+traen aguinaldo, así que la sugerencia y el control de 6bn.9 no salen aquí: eso lo miden igual7113.py, v7114/aguinaldo.py y v7114/lo_que_sobra.py.
 Control: contra la referencia SIN los parches de 6bl.1 y 6bl.2, algún estado tiene que dar distinto en la cajita y algún otro en el camino o
 en Deudas; si no, la permisión no se estaría probando.
 
@@ -141,6 +147,13 @@ def armar_ref(dest, ruta='app'):
             armar_ref(os.path.join(dest, n), ruta + '/' + n)
         else:
             open(os.path.join(dest, n), 'wb').write(git('show', f'{REF}:{ruta}/{n}'))
+
+# v7.114 · spec 6bn (6bn.1, .2, .3, .5, .7, .8 y la clave de 6bn.9): los parches del spec que igual7113.py le pone a la v7.113 valen igual para la v7.112
+# (el código de esas funciones es el mismo; se comprueba abajo que cada trozo está una sola vez)
+import sys as _sys
+_sys.path.insert(0, AQUI)
+from igual7113 import (G_VIEJO_INICIO, G_SPEC, W_VIEJO, W_SPEC, S_VIEJO, S_SPEC, T_VIEJO, T_SPEC, NUEVAS as NUEVAS_6BN)  # noqa: E402
+assert NUEVAS_6BN == {'es': {'ing_sug_left': 'Podés ahorrar'}, 'en': {'ing_sug_left': 'You can save'}}   # el texto del spec 6bn.9, escrito aquí
 
 
 def servir(html_bytes, ref):
@@ -630,7 +643,13 @@ async def main():
     vs = viejo_crudo.decode('utf-8')
     for x in (P1_VIEJO, P2A_VIEJO, P2B_VIEJO, P2C_VIEJO, M1_VIEJO, M2_VIEJO, M3_VIEJO, M4_VIEJO, M5_VIEJO, M5B_VIEJO, M6_VIEJO) + tuple(a for a, _ in CAMBIA_EN_ES + CAMBIA_EN_EN):
         assert vs.count(x) == 1, 'la v7.112 no tiene esto como se esperaba (una sola vez): ' + x[:70]
-    pv = vs.replace(P1_VIEJO, P1_SPEC).replace(P2A_VIEJO, P2A_SPEC).replace(P2B_VIEJO, P2B_SPEC).replace(P2C_VIEJO, P2C_SPEC)
+    for x in (G_VIEJO_INICIO, W_VIEJO, S_VIEJO, T_VIEJO):   # spec 6bn
+        assert vs.count(x) == 1, 'la v7.112 no tiene esto como se esperaba (una sola vez): ' + x[:70]
+    _i = vs.index(G_VIEJO_INICIO); _j = vs.index('\n', _i)
+    vs6 = (vs[:_i] + G_SPEC + vs[_j:]).replace(W_VIEJO, W_SPEC).replace(S_VIEJO, S_SPEC).replace(T_VIEJO, T_SPEC)   # spec 6bn.1, .5, .7 · 6bn.2 · 6bn.8 · 6bn.3
+    for x in (P1_VIEJO, P2A_VIEJO, P2B_VIEJO, P2C_VIEJO, M1_VIEJO, M2_VIEJO, M3_VIEJO, M4_VIEJO, M5_VIEJO, M5B_VIEJO, M6_VIEJO):
+        assert vs6.count(x) == 1, 'el parche de 6bn tocó un trozo de 6bl: ' + x[:70]
+    pv = vs6.replace(P1_VIEJO, P1_SPEC).replace(P2A_VIEJO, P2A_SPEC).replace(P2B_VIEJO, P2B_SPEC).replace(P2C_VIEJO, P2C_SPEC)
     pv = pv.replace(M1_VIEJO, M1_SPEC).replace(M2_VIEJO, M2_SPEC).replace(M3_VIEJO, M3_SPEC).replace(M4_VIEJO, M4_SPEC).replace(M5_VIEJO, M5_SPEC).replace(M5B_VIEJO, M5B_SPEC).replace(M6_VIEJO, M6_SPEC)
     for a, b in CAMBIA_EN_ES + CAMBIA_EN_EN: pv = pv.replace(a, b)
     # las wz4_why_*: «cero en {m}» pasa a «cero {m}» (ES) y «zero in {m}» a «zero {m}» (EN)
@@ -664,6 +683,9 @@ async def main():
         pg_cruda = await abrir(br, viejo_crudo, True, 'v7.112 cruda', F0)
         dic = [json.loads(await pg.evaluate("()=>JSON.stringify({es:I18N.es,en:I18N.en})")) for pg in pgs]
         R['diccionario_malo'] = revisar_diccionario(*dic)
+        # spec 6bn.9: contra la referencia, exactamente una clave nueva por idioma (ing_sug_left) con el texto del spec; cualquier otra cosa es un fallo
+        R['ok_dic_6bn9'] = (R['diccionario_malo'] == {lg: {'nuevas': sorted(NUEVAS_6BN[lg]), 'quitadas': [], 'cambiadas': []} for lg in ('es', 'en')}
+                            and all(dic[0][lg][k] == v for lg in ('es', 'en') for k, v in NUEVAS_6BN[lg].items()))
         # 6bl.3: contra la v7.112 SIN parches el diccionario cambia exactamente lo que dice el spec y nada más
         dic_cruda = json.loads(await pg_cruda.evaluate("()=>JSON.stringify({es:I18N.es,en:I18N.en})"))
         R['dic_6bl3'] = {}
@@ -672,7 +694,7 @@ async def main():
             cambia = sorted(k for k in set(nv) & set(vj) if nv[k] != vj[k])
             R['dic_6bl3'][lg] = {'nuevas': sorted(set(nv) - set(vj)), 'quitadas': sorted(set(vj) - set(nv)), 'cambiadas_n': len(cambia),
                                  'cambiadas': [k for k in cambia if not k.startswith('wz4_why_')], 'wz4_cambiadas_n': len([k for k in cambia if k.startswith('wz4_why_')])}
-        R['ok_dic_6bl3'] = all(R['dic_6bl3'][lg]['nuevas'] == sorted(NUEVAS[lg]) and not R['dic_6bl3'][lg]['quitadas'] and R['dic_6bl3'][lg]['cambiadas'] == ['wz2_ends', 'wz2_zero', 'wz_in']
+        R['ok_dic_6bl3'] = all(R['dic_6bl3'][lg]['nuevas'] == sorted(list(NUEVAS[lg]) + list(NUEVAS_6BN[lg])) and not R['dic_6bl3'][lg]['quitadas'] and R['dic_6bl3'][lg]['cambiadas'] == ['wz2_ends', 'wz2_zero', 'wz_in']
                                and R['dic_6bl3'][lg]['wz4_cambiadas_n'] == 12 and all(dic[0][lg][k] == v for k, v in NUEVAS[lg].items()) for lg in ('es', 'en'))
         R['wz4_reemplazos_en_referencia'] = R_N4
         R['sw_solo_cache'] = revisar_sw()
@@ -745,7 +767,7 @@ async def main():
     R['errores_consola'] = ERRS[:10]
     R['ok_todo_igual'] = not R['fallan']; R['ok_dic_6bl3'] = R.get('ok_dic_6bl3', False)
     R['ok_sin_errores'] = not ERRS
-    R['ok_diccionario'] = not R['diccionario_malo']
+    R['ok_diccionario'] = R['ok_dic_6bn9']   # v7.114 · antes: sin ninguna diferencia; ahora solo la clave de 6bn.9
     R['ok_sw'] = R['sw_solo_cache']
     nq = lambda x: R[x] > 0
     R['ok_controles'] = (R['contanos_hoja'] == nf and R['camino_fijos_ok'] == 6 and R['gastos_vistos'] > 0 and all(nq(x) for x in (
