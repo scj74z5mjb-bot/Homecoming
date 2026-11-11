@@ -17,6 +17,9 @@ Casos (ES y EN; SOLO=nombre):
                     el rótulo dice ₡30,000 y «A tu ahorro» da ₡330,000 / ₡94,500 / ₡175,500. Mutante: el rótulo con `sobra` (₡115,500).
   dolares         · en $ (el ejemplo a otra escala).
   ancho_320       · el ejemplo y falta_menor a 320 px: los dos botones y el rótulo dentro de la pantalla, sin desborde, y las filas bien.
+  ultima_deuda_pagada · (Revisión P4; el ejemplo de la revisión del 11 nov) lo básico ₡300,000, ahorro ₡0, aguinaldo ₡600,000 y una sola deuda (Chica ₡50,000, mínimo ₡10,000, pago al mes ₡60,000) que el plan del
+                    mes termina: se elige «A tu ahorro» (₡510,000 / ₡90,000), se anota el pago de Chica con «Ya pagué» (queda en ₡0) y se abre la hoja otra vez: el ahorro sugerido NO baja solo
+                    (sigue ₡510,000 / ₡90,000, «A tu ahorro» sigue marcado, «Lo que sobra ₡210,000»). Con 71b0bb94 bajaba a ₡300,000 / ₡300,000. Mutante M5 (sin deudas no hay control): falla.
   tocar_y_recargar· «A tu ahorro» → filas nuevas con la hoja abierta → recargar → sigue marcado y con las mismas filas → «Para vos» → recargar → sigue «Para vos».
 Falla con 671535a1 (no existe el rótulo ni los botones; se corre contra 2cad764c); no debe pasar con un mutante donde «A tu ahorro» pasa sin el tope. Usa assert; imprime un JSON por caso. App: primer argumento o APP=.
 """
@@ -203,6 +206,44 @@ async def caso_ancho_320(nueva):
     return R
 
 
+async def caso_ultima_deuda_pagada(nueva):
+    R = {}
+    malos = []
+    d = RE.D('c', 'Chica', 50000, 10000)
+    c = mk('ultima', [d], 60000, 600000, None, None, 300000, 0)
+    for L in ('es', 'en'):
+        ctx, pg, errs = await nueva(390, 844, locale='es-CR' if L == 'es' else 'en-US', reloj=RELOJ)
+        await poner(pg, est_c(c, L), espera=300)
+        await AG.abrir_hoja(pg, L)
+        assert await tocar(pg, AG.T[L]['fund'])
+        antes = await leer(pg)
+        malos += [f'{L} antes: {x}' for x in revisar(c, L, 'fund', antes, R, f'{L}_antes')]
+        R[f'ok_{L}_antes_510000_90000'] = bool(antes) and [x['v'] for x in antes['filas']] == ['₡510,000', '₡90,000']
+        await cerrar_hoja(pg); await esperar(pg, 400)
+        # «Ya pagué» de la única deuda, desde «Pagos de este mes» (hoja sin tocar)
+        await pg.evaluate("()=>shMonth()"); await esperar(pg, 500)
+        await pg.locator('#sheet #mpPay').first.click(); await esperar(pg, 500)
+        await pg.locator('#sheet [data-action=pay-confirm]').first.click(); await esperar(pg, 900)
+        si = pg.locator('#sheet [data-action=pay-all][data-v="1"]')
+        if await si.count():
+            await si.first.click(); await esperar(pg, 800)
+        await cerrar_hoja(pg); await esperar(pg, 400)
+        saldo = await pg.evaluate("()=>S.debts.map(x=>x.balance)")
+        R[f'ok_{L}_la_deuda_quedo_en_cero'] = saldo == [0]
+        await AG.abrir_hoja(pg, L)
+        despues = await leer(pg)
+        c0 = dict(c, deudas=[dict(d, bal=0)])         # sin deudas con saldo: deuda = 0 y sobra todo el 70 %
+        malos += [f'{L} después: {x}' for x in revisar(c0, L, 'fund', despues, R, f'{L}_despues')]
+        R[f'ok_{L}_despues_sigue_510000_90000_y_marcado'] = bool(despues) and [x['v'] for x in despues['filas']] == ['₡510,000', '₡90,000'] and [b['t'] for b in despues['botones'] if b['on']] == [AG.T[L]['fund']]
+        R[f'ok_{L}_el_rotulo_dice_210000'] = bool(despues) and despues['monto'] == '₡210,000'
+        R[f'errores_{L}'] = errs
+        await ctx.close()
+    R['ok_la_eleccion_sobrevive_a_anotar_el_ultimo_pago'] = not malos
+    if malos:
+        R['diferencias'] = malos
+    return R
+
+
 async def caso_tocar_y_recargar(nueva):
     R = {}
     malos = []
@@ -227,7 +268,7 @@ async def caso_tocar_y_recargar(nueva):
     return R
 
 
-CASOS = [(n, hacer(n)) for n in CASOS_DATOS] + [('ancho_320', caso_ancho_320), ('tocar_y_recargar', caso_tocar_y_recargar)]
+CASOS = [(n, hacer(n)) for n in CASOS_DATOS] + [('ancho_320', caso_ancho_320), ('tocar_y_recargar', caso_tocar_y_recargar), ('ultima_deuda_pagada', caso_ultima_deuda_pagada)]
 
 
 async def caso_modelo_propio(nueva):
