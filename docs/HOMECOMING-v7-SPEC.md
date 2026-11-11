@@ -3498,6 +3498,8 @@ No hace clic, no abre la hoja «Ya pagué» y no escribe en los datos. Solo se g
 **Revisión 1** (28 oct, `/mnt/project-files/revision/v770-revision-6t-2026-10-28.md`, sobre 2ff39a4): F1 y F2 bloqueaban; F3 y F6 se arreglan. **Respuestas de Wilmer** (chat del proyecto, 06:47:31Z): «1. B pero como funciona, mejor un mes no? / 2. Mes pero si hay que preguntarle a la gente si pagaron todo y de ahí poder hacer lo que deseen no o acomodar? la mate tiene que ser impecable siempre, es parte de nuestra confianza al usuario / 3. 0». Entraron: F2 «Mes» (6t.1), F3 (6t.1), F6 «₡0» (6t.2). F1 (6t.2 b) espera el número de meses de gracia. La pregunta «¿Pagaste todo?» va en 6t.4 y espera su elección.
 
 ### 6t.1 · «Tu mes» en dos filas cuando va a medias (tarjeta 1, «Dos filas»)
+
+> **Cambia en 6bg.4 y 6bh.1:** la fórmula de «Tus deudas» de abajo es la de antes; la de hoy es la de esas secciones (nota del 11 nov, K075).
 Vale para **Ahorro de emergencia** y **Tus deudas**. «Lo que te queda» no cambia con esto: lo apartado o pagado ya salió del bolsillo, y la suma de las filas sigue siendo la misma que hoy.
 
 **Ahorro de emergencia.** `fm` = el ahorro al mes (`monthParts().fund`). `A` = lo apartado en este ciclo: la suma de las entradas positivas de `fundLog()` con fecha ≥ el último día de pago (`localISO(paydays().last)`), la misma que hoy usa `fundDone`. Con `a = min(A, fm)`:
@@ -4764,6 +4766,8 @@ Otro agente escribe las pruebas desde este texto, y cada una falla con la v7.91:
 Wilmer eligió en las tarjetas del hilo de App (2 nov, con la página de fotos https://claude.ai/artifact/VYLHpUpHucmSyR9SMNrycT): A en «¿Pagar de más a una deuda baja "Lo que te queda"?» (21:48:04Z), A en «¿Qué hace la app el día 1 con lo del mes pasado sin anotar?» (21:48:20Z) y A en «¿"Toca pagar el 5" lleva el mes?» (21:48:32Z). Filas del tablero: K039 (A-R1 de la ronda P059), K036 y K037. K038 (el total de «Pagos de este mes») espera: con 6ak.1 el total de las filas y «Tu mes» pasan a dar el mismo número, y se pregunta después.
 
 ### 6ak.1 · Lo pagado de más a una deuda sale de «Lo que te queda» (K039 A) · REGLA DE LA CUENTA
+
+> **Cambia en 6bh.3 (v7.109, K064; nota del 11 nov, K075):** con céntimos, la parte de cada deuda y su «Faltan» se redondean como dice 6bh.3 (la fila pide el ₡1). Desde ahí, «sin pagos de más, igual que la v7.92» deja de valer en esos estados. Revisión lo midió en `pruebas/v793/pagodemas.py` (caso azar, 11 estados con ₡1 o ₡2).
 **Necesita Revisión xhigh antes de construir.**
 - **Antes (6y.1):** con deudas con saldo, la parte de deudas de «Tu mes» es la suma de las partes del plan de las filas de «Pagos de este mes» (`plan`), menos `rest`. «Una fila pagada de más cuenta su parte.» «Tus deudas» en dos filas (6t.1) usa `p = mín(P, D)`: lo pagado de más a una deuda se come lo que falta de otra.
 - **Ahora:** con deudas con saldo, la parte de deudas es **D = Σ por fila de «Pagos de este mes» de máx(`plan`, lo pagado a esa deuda este mes) − `rest`**. Lo pagado a esa deuda este mes es lo de hoy: la suma, redondeada, del total de sus pagos sin «extra» del mes de calendario (`paidR`). Las filas de deudas quitadas ya cuentan lo pagado (`plan` = lo pagado). Las filas con «Sí, era todo» o terminadas con menos de su parte siguen como en 6t.5 y 6t.7 (su `plan` − `rest` es lo pagado).
@@ -4795,6 +4799,8 @@ Wilmer eligió en las tarjetas del hilo de App (2 nov, con la página de fotos h
 - `focus_body`: ES «Toca pagar el {date}.», EN «Due on {date}.»; {date} con `date_dm` (ES «{day} de {month}», EN «{month} {day}») y el día de `ordDay(dueThisMonth(d))` (EN «November 5th»). Solo cambia la tarjeta de Hoy.
 
 ### 6ak.4 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
+
+> **Cambia en 6bh.3 (v7.109):** los controles «igual que la v7.92» dejan fuera los estados que toca 6bh.3, y las sumas son exactas, sin ±₡1 (K075, 11 nov).
 - 6ak.1: el ejemplo de arriba con ₡25,000 y con ₡40,000 (los números exactos); la quincena del PRO con el mismo ejemplo (−₡25,000 y −₡20,000); un caso «cubierto» con un pago a una deuda que estaba en `cov`; «Por pagar» igual a lo que falta en «Pagos de este mes» en estados al azar con pagos de más; sin pagos de más, todo igual que la v7.92. Tiene que fallar con la v7.92.
 - 6ak.2: 1 nov con lo de octubre sin anotar (datos de ejemplo cargados como datos propios, sin `S.demo`): sale el aviso con las tres deudas; «Entendido» lo cierra y no vuelve al recargar ni el 15 nov; vuelve el 1 dic si sigue faltando lo de noviembre. Una deuda agregada en noviembre no sale. Con lo de octubre anotado no sale. Nombres con HTML se escapan. A 320 y 440, día y noche, sin desborde. Tiene que fallar con la v7.92.
 - 6ak.3: «Toca pagar el 5 de noviembre.» el 2 nov, «Toca pagar el 5 de octubre.» el 21 oct, EN «Due on November 5th.». Tiene que fallar con la v7.92.
@@ -5576,6 +5582,11 @@ Wilmer, 04:47:55Z: «El resto estoy de acuerdo M1 2 3 4 y 5-2». Las fotos está
 - «3. si»: con ninguna deuda, la hoja del aguinaldo también muestra «Lo que sobra» (ya está en el código, 6bn).
 - «5. si»: en inglés, «The rest» (ya está en el código).
 - «4. no entiendo, maqueta?»: J1 (qué número dice «Lo que sobra» cuando al ahorro le falta poco) espera su elección entre las fotos K (₡115,500) y V (₡30,000), en `/mnt/project-files/app/maquetas-m/j1/`. El código de hoy hace V.
+
+### 6bq.5d · K070: el marco del recorrido con el teléfono acostado (Wilmer, 10 nov: «S», va en la v7.114)
+- **Lo que pasa:** acostado (932 × 430), el paso 2 de Deudas ilumina «Lo de más va a {debt}. Terminás todo en unos N meses.», que ahí cabe en un renglón (26 px de alto). El marco tiene un alto mínimo de 50 px (las dos esquinas redondas de 21 px más 8), así que crece 3 px arriba y 3 abajo, centrado. `tourtest` («chica») pedía el marco a 9 px exactos de lo iluminado y daba 3,09 px de diferencia. De pie, ese texto va en dos renglones y no pasa.
+- **Decisión (App):** la app queda como está. El mínimo es parte del dibujo de 6l G: un marco más bajo deja las esquinas montadas. No hay cambio visible ni texto nuevo.
+- **Prueba:** `tourtest` mide el mínimo: si lo iluminado más 2 × 9 px es más bajo (o más angosto) que 50 px, el marco mide 50 y queda centrado (±1 px); si no, a 9 px como antes. Tiene que fallar con un mutante sin el mínimo y con uno que lo ponga sin centrar.
 
 ### 6bq.6 · Lo que la prueba tiene que tener (la escribe otro agente)
 - H: con `localStorage.setItem` que falla, «Ya pagué» → «Anotar el pago» muestra «No se pudo guardar en este teléfono.» y no «Pago anotado»; igual al guardar una deuda nueva y un gasto. Control: con el almacenamiento bien, sale el aviso de siempre. ES y EN. Falla con la v7.113.
