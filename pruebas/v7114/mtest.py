@@ -16,9 +16,13 @@ Casos (SOLO=nombre,nombre corre esos):
   m4_consejo  · 4  El consejo del día de Hoy sin caja: sin fondo, sin borde, sin sombra y sin relleno a los lados (estilo calculado y pixeles: el
                    borde de arriba y el relleno son del color de la página); el mismo rótulo y el mismo texto que la versión anterior. El consejo
                    de después de pagar (con la taza) sigue con su caja punteada. ES y EN, 320 y 440, día y noche.
-  m5_dibujos  · 5  Tu plata y Progreso sin dibujos (ninguna imagen grande visible; «Lo que te queda» sin hueco arriba); Hoy y Deudas siguen con
-                   el suyo (M5-1 espera). También con lo básico y los gastos del año vacíos (se informa, ver «info_vacio»). 320 y 440, día y noche.
-Cada caso falla con la app de 17bbb3cf (proto/v7114-color) y pasa con la de 3a1951a6. Usa assert; imprime un JSON por caso; reloj fijo.
+  m5_dibujos  · 5  Tu plata y Progreso sin dibujos (ninguna imagen grande visible; «Lo que te queda» sin hueco arriba). También con lo básico y
+                   los gastos del año vacíos (se informa, ver «info_vacio»). 320 y 440, día y noche.
+  m51_hoy_deudas · 6  Hoy y Deudas sin dibujo (M5-1, Wilmer 11 nov 06:31:55Z): la tarjeta «Tu próximo pago» (con un pago pendiente: la banda de la
+                   pila; con todo pagado: la franja) y «Debés en total», sin ninguna imagen visible, con el rótulo a 22 px del borde de adentro y sin
+                   desborde, a 440 y a 320 (compacta), día y noche, ES y EN. Siguen el dibujo de «Armá tu plan» (sin plan) y la taza del consejo de
+                   después de pagar. Falla con ba6589df~1 y pasa con ba6589df.
+Los casos 1 a 5 fallan con la app de 17bbb3cf (proto/v7114-color) y pasan con la de 3a1951a6. Usa assert; imprime un JSON por caso; reloj fijo.
 App: primer argumento o APP=. Correr también con FONTCONFIG_FILE=$PWD/letra-angosta.conf. No comprobado en iPhone.
 """
 import asyncio, io, os, sys
@@ -396,9 +400,9 @@ def hacer_m5(L, W, H, tema):
         R['ok_progreso_ningun_dibujo'] = not p['dibujos']
         R['info_progreso_tarrito_sigue'] = p['tarrito']
         R['ok_progreso_nada_fuera'] = not p['desborda']
-        # Hoy y Deudas siguen con dibujo (6bq.5b 6: M5-1 espera)
-        R['ok_hoy_sigue_con_dibujo'] = h['pila']['se_ve']
-        R['ok_deudas_sigue_con_dibujo'] = d['total']['se_ve']
+        # Hoy y Deudas: hasta 3a1951a6 este caso pedía que siguieran con dibujo (M5-1 esperaba). Wilmer decidió sin dibujos (spec 6bq.5b 6, 11 nov
+        # 06:31:55Z): eso lo mide el caso m51_hoy_deudas; aquí solo se informa.
+        R['info_hoy_y_deudas_con_dibujo'] = {'hoy': h['pila']['se_ve'], 'deudas': d['total']['se_ve']}
         # Lo vacío (sin lo básico, sin gastos del año, sin ahorro): el spec dice «siguen… en lo vacío»; lo construido también lo quita aquí. Se
         # comprueba lo construido (sin dibujo) y se informa para que Wilmer lo vea.
         await poner(pg, EST(lang=L, theme=tema, essentials=0, yearly=[], fund={'balance': 0, 'monthly': 0}))
@@ -409,6 +413,71 @@ def hacer_m5(L, W, H, tema):
         R['info_vacio'] = {'tu_plata': sv['dibujos'], 'progreso': pv['dibujos'],
                            'nota': 'con lo básico, los gastos del año y el ahorro vacíos tampoco hay dibujo en estas tarjetas; el spec dice que los dibujos «siguen en lo vacío»: decide Wilmer'}
         R['ok_vacio_tu_plata_y_progreso_sin_dibujo'] = not sv['money']['se_ve'] and not sv['yearly']['se_ve'] and not pv['fund']['se_ve']
+        R['errores'] = errs; await ctx.close()
+        return R
+    return caso
+
+
+# ================================================================ M5-1 · Hoy y Deudas sin dibujo (spec 6bq.5b 6)
+TX['es'].update({'eb_next': 'Tu próximo pago', 'eb_total': 'Debés en total', 'st_plan_t': 'Armá tu plan'})
+TX['en'].update({'eb_next': 'Your next payment', 'eb_total': 'You owe in total', 'st_plan_t': 'Build your plan'})
+# La tarjeta se busca por su rótulo (el texto que se ve), no por su clase. Un «dibujo»: imagen (img, svg, canvas) o fondo con url, visible, de 48×40 o más.
+M51_JS = js(r"""
+const grande=e=>{if(!vis(e))return false;const r=e.getBoundingClientRect();return r.width>=48&&r.height>=40};
+const cargado=e=>e.tagName!=='IMG'||(e.complete&&e.naturalWidth>0);
+const eb=[...view().querySelectorAll('*')].find(e=>vis(e)&&!e.children.length&&n(e.textContent)===arg);
+if(!eb)return {hay:false};
+const c=eb.closest('.focus-card,.card,section');const cs=getComputedStyle(c),rc=c.getBoundingClientRect();
+const dib=[...c.querySelectorAll('img,svg,canvas')].filter(e=>grande(e)&&cargado(e)).concat([...c.querySelectorAll('*')].filter(e=>{const b=getComputedStyle(e).backgroundImage;return b!=='none'&&b.slice(0,4)==='url('&&grande(e)}));
+const txt=[...c.querySelectorAll('*')].find(e=>vis(e)&&!e.children.length&&n(e.textContent));
+return {hay:true,caja:R(c),dibujos:dib.map(e=>(e.parentElement.className||e.parentElement.tagName)+' '+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height)),
+  primer_texto:n(txt.textContent).slice(0,40),primer_texto_es_el_rotulo:txt===eb,
+  del_borde_de_adentro:Math.round((eb.getBoundingClientRect().top-rc.top-parseFloat(cs.borderTopWidth))*10)/10,
+  compacta:document.body.classList.contains('compacta'),desborda:desbordaPagina(),fuera:rc.left<-0.5||rc.right>innerWidth+0.5,
+  alto:Math.round(rc.height)};
+""")
+
+
+def hacer_m51(L, W, H, tema):
+    async def caso(nueva):
+        R = {}
+        T = TX[L]
+        todo = EST(lang=L, theme=tema)    # los tres pagos de octubre hechos (15,000 + 40,000 + 45,000 = el pago al mes): «Tu próximo pago» en franja
+        todo['payments'] = todo['payments'] + [pago('q1', 'a', '2026-10-01', 15000, 9000), pago('q2', 'b', '2026-10-01', 40000, 15000), pago('q3', 'c', '2026-10-01', 45000, 5000)]
+        ctx, pg, errs = await nueva(W, H, reloj=RELOJ, tema=tema)
+
+        def mirar(pre, v):
+            R['info_' + pre] = v
+            R[f'ok_{pre}_control_esta_la_tarjeta'] = v['hay']
+            if not v['hay']:
+                return
+            R[f'ok_{pre}_ningun_dibujo'] = not v['dibujos']
+            R[f'ok_{pre}_rotulo_a_22_del_borde'] = v['primer_texto_es_el_rotulo'] and abs(v['del_borde_de_adentro'] - 22) <= 1
+            R[f'ok_{pre}_nada_fuera_de_pantalla'] = not v['desborda'] and not v['fuera']
+            R[f'ok_{pre}_control_densidad'] = v['compacta'] == (W < 375 or H < 700)   # 6m.3: a 320 × 568 la app va compacta; a 440 × 956, no
+
+        for nombre, e in (('pendiente', EST(lang=L, theme=tema)), ('todo_pagado', todo)):
+            await poner(pg, e); await a_pestana(pg, 'today')
+            if nombre == 'todo_pagado':
+                R['ok_todo_pagado_control_sin_ya_pague'] = await pg.evaluate("()=>!document.querySelector('#view .pila [data-action=pay]')")
+            else:
+                R['ok_pendiente_control_con_ya_pague'] = await pg.evaluate("()=>!!document.querySelector('#view .pila [data-action=pay]')")
+            mirar(f'hoy_{nombre}', await pg.evaluate(M51_JS, T['eb_next']))
+            await a_pestana(pg, 'debts')
+            mirar(f'deudas_{nombre}', await pg.evaluate(M51_JS, T['eb_total']))
+        # ---- siguen: el dibujo de «Armá tu plan» (sin plan) y la taza del consejo de después de pagar
+        await poner(pg, EST(lang=L, theme=tema, planDone=False)); await a_pestana(pg, 'debts')
+        v = await pg.evaluate(M51_JS, T['st_plan_t'])
+        R['info_arma_tu_plan'] = v
+        R['ok_arma_tu_plan_sigue_con_dibujo'] = v['hay'] and len(v['dibujos']) == 1
+        mirar('deudas_sin_plan', await pg.evaluate(M51_JS, T['eb_total']))
+        await poner(pg, EST(lang=L, theme=tema)); await a_pestana(pg, 'today')
+        await pg.click('.focus-card [data-action=pay]'); await esperar(pg, 700)
+        await pg.click('#sheet [data-action=pay-confirm]'); await esperar(pg, 1500)
+        taza = await pg.evaluate(js(r"""const c=document.getElementById('tipCard');if(!c||!vis(c))return null;const i=c.querySelector('.card-art img,.card-art svg');
+          return !!i&&vis(i)&&i.getBoundingClientRect().width>=40&&(i.tagName!=='IMG'||i.naturalWidth>0)"""))
+        R['ok_despues_de_pagar_sigue_la_taza'] = taza is True
+        mirar('hoy_despues_de_pagar', await pg.evaluate(M51_JS, T['eb_next']))
         R['errores'] = errs; await ctx.close()
         return R
     return caso
@@ -440,6 +509,7 @@ CASOS = [
     varios('m2_cajitas', [(f'{L}{W}_{c}', hacer_m2(L, W, H, c)) for L, W, H, _ in combos(PANT) for c in ('normal', 'no_alcanza')]),
     varios('m3_tema', [(f'{L}{W}', hacer_m3(L, W, H)) for L, W, H, _ in combos(PANT)]),
     varios('m4_consejo', [(f'{L}{W}{tm[0]}', hacer_m4(L, W, H, tm)) for L, W, H, tm in combos()]),
+    varios('m51_hoy_deudas', [(f'{L}{W}{tm[0]}', hacer_m51(L, W, H, tm)) for L, W, H, tm in combos(idiomas=('es',))] + [('en320l', hacer_m51('en', 320, 568, 'light')), ('en440d', hacer_m51('en', 440, 956, 'dark'))]),
     varios('m5_dibujos', [(f'{L}{W}{tm[0]}', hacer_m5(L, W, H, tm)) for L, W, H, tm in combos(idiomas=('es',))] + [('en440l', hacer_m5('en', 440, 956, 'light'))]),
 ]
 
