@@ -44,6 +44,16 @@ async def main():
     async def pagar(pg):
       await pg.click('#view .focus-card [data-action=pay]'); await pg.wait_for_timeout(300)
       await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700); return await mira(pg)
+    # v7.114 · spec 6bq.5b 3 (M3): con las pestañas ya no hay botón del tema arriba; el tema se cambia en Ajustes › Tema. Mismo cambio (claro ↔ oscuro), con toques, y de vuelta a la pestaña.
+    async def tema_por_ajustes(pg):
+      assert await pg.evaluate("(e=>!e||e.getClientRects().length===0)(document.querySelector('header [data-action=theme]'))"),'con las pestañas el botón del tema no se ve (6bq.5b 3)'
+      a=await pg.evaluate("isDark()")
+      await pg.click('[data-action=settings]'); await pg.wait_for_timeout(400)
+      await pg.click('[data-action=set-f][data-k=theme]'); await pg.wait_for_timeout(400)
+      await pg.click('#sheet [data-action=theme-set][data-t=%s]'%('light' if a else 'dark')); await pg.wait_for_timeout(300)
+      await pg.click('#sheet [data-action=set-back]'); await pg.wait_for_timeout(400)
+      await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(500)
+      assert await pg.evaluate("isDark()")!=a and not await pg.evaluate("sheetOpen()||!!setScr"),'el tema no cambió o Ajustes sigue abierto'
     calma=lambda pg: pg.wait_for_timeout(2100)  # deja aterrizar los carretes
     allerr=[]
     for lang in ('es','en'):
@@ -56,7 +66,7 @@ async def main():
       r['recien']=x=await pagar(pg)
       assert x['tip'] and x['focus']==1 and x['focusPay']==1 and x['extra']==1 and x['reels']>0 and x['pendientes']==antes['pendientes']-1>=1,x   # v7.64: la fila pagada queda con ✓ (.done) y ya no cuenta como pendiente
       # 2 · tocar el tema y un render(true) (como el del respaldo) no cambian de pestaña: el consejo se queda
-      await pg.click('[data-action=theme]'); await pg.wait_for_timeout(300); r['tema']=x=await mira(pg)
+      await tema_por_ajustes(pg); r['tema']=x=await mira(pg)   # v7.114 · spec 6bq.5b 3 (antes: toque en el botón del tema de arriba)
       assert x['tip'] and x['focus']==1,x
       await pg.evaluate("render(true)"); await pg.wait_for_timeout(200); r['render_true']=x=await mira(pg)
       assert x['tip'] and x['focus']==1,x

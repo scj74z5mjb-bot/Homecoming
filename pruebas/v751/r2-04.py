@@ -36,11 +36,11 @@ async def main():
     assert R['sep']['dues']==[31,30,29] and R['sep']['ancho'],R['sep']
     # el dato guardado no cambia (dues, y recargar tampoco lo toca). Spec 6l S (2, v7.56): Deudas y la hoja de la deuda también dicen el día del mes, 30 (antes decían el dato, 31)
     await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
-    R['sep_deudas']=await pg.evaluate("[...document.querySelectorAll('#view .dcar-card .dcar-sub')].map(e=>e.textContent)")
-    assert not any(s.endswith('toca pagar el 31') for s in R['sep_deudas']) and sum(s.endswith('toca pagar el 30') for s in R['sep_deudas'])==2 and any(s.endswith('toca pagar el 29') for s in R['sep_deudas']),R['sep_deudas']
-    R['sep_deudas_lista']=await pg.evaluate("(dList=true,render(true),[...document.querySelectorAll('#view .row-btn .name small')].map(e=>e.textContent))")
+    # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista, sin carrusel ni «Ver todas en lista»: el día se lee en las filas de #dList tal como abre la pestaña (antes, además, en '.dcar-card .dcar-sub' del carrusel)
+    R['sep_deudas']=await pg.evaluate("({carrusel:document.querySelectorAll('#view .dcar-card').length,lista:[...document.querySelectorAll('#view #dList .row-btn .name small')].map(e=>e.textContent)})")
+    assert R['sep_deudas']['carrusel']==0 and len(R['sep_deudas']['lista'])==3,R['sep_deudas']
+    R['sep_deudas_lista']=R['sep_deudas']['lista']
     assert not any(s.endswith('toca pagar el 31') for s in R['sep_deudas_lista']) and sum(s.endswith('toca pagar el 30') for s in R['sep_deudas_lista'])==2 and any(s.endswith('toca pagar el 29') for s in R['sep_deudas_lista']),R['sep_deudas_lista']
-    await pg.evaluate("dList=false;render(true)")
     # «Cuánto va a cada deuda» (Tu plan) es la tercera pantalla que dice «vence el»: también acotado
     R['sep_reparto']=await pg.evaluate("[...document.querySelectorAll('#view .wz-row small')].map(e=>e.textContent.split(' · ').pop())")
     assert R['sep_reparto']==['toca pagar el 29','toca pagar el 30','toca pagar el 30'],R['sep_reparto']

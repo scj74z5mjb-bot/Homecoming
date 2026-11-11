@@ -21,6 +21,16 @@ async def main():
       # los consejos de cada pestaña salen a los 700 ms y, con la máquina lenta, tapaban el encabezado: se dan por vistos (como journey.py)
       await pg.evaluate("S.tips={debts:true,savings:true,money:true,progress:true};save()")
     LABELS="({tema:document.querySelector('[data-action=theme]').getAttribute('aria-label'),ajustes:document.querySelector('[data-action=settings]').getAttribute('aria-label'),oscuro:isDark(),lang:document.documentElement.lang})"
+    # v7.114 · spec 6bq.5b 3 (M3): con las pestañas ya no hay botón del tema arriba; el tema se cambia en Ajustes › Tema. Mismo cambio (claro ↔ oscuro), con toques, y de vuelta a la pestaña.
+    async def tema_por_ajustes(pg):
+      assert await pg.evaluate("(e=>!e||e.getClientRects().length===0)(document.querySelector('header [data-action=theme]'))"),'con las pestañas el botón del tema no se ve (6bq.5b 3)'
+      a=await pg.evaluate("isDark()")
+      await pg.click('[data-action=settings]'); await pg.wait_for_timeout(400)
+      await pg.click('[data-action=set-f][data-k=theme]'); await pg.wait_for_timeout(400)
+      await pg.click('#sheet [data-action=theme-set][data-t=%s]'%('light' if a else 'dark')); await pg.wait_for_timeout(300)
+      await pg.click('#sheet [data-action=set-back]'); await pg.wait_for_timeout(400)
+      await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(500)
+      assert await pg.evaluate("isDark()")!=a and not await pg.evaluate("sheetOpen()||!!setScr"),'el tema no cambió o Ajustes sigue abierto'
     ESP={'light':'Tema: Claro','dark':'Tema: Oscuro'}; ING={'light':'Theme: Light','dark':'Theme: Dark'}
     def espera(l,dic): return dic['dark' if l['oscuro'] else 'light']
     allerr=[]
@@ -48,7 +58,8 @@ async def main():
       assert l['tema']==espera(l,ING) and l['ajustes']=='Settings',(tb,l)
 
     # 3 · tocar el tema cambia lo que dice el botón (claro ↔ oscuro)
-    antes=await pg.evaluate(LABELS); await pg.click('[data-action=theme]'); await pg.wait_for_timeout(300); despues=await pg.evaluate(LABELS)
+    # v7.114 · spec 6bq.5b 3 (M3): con las pestañas el tema se cambia en Ajustes › Tema (el botón de arriba no se ve); su nombre sigue al tema y se oye otra vez donde sí se ve (Armá tu plan, punto 4, con toque real)
+    antes=await pg.evaluate(LABELS); await tema_por_ajustes(pg); despues=await pg.evaluate(LABELS)
     R['toque_tema']={'antes':antes,'despues':despues}
     assert antes['oscuro']!=despues['oscuro'] and despues['tema']==espera(despues,ING) and antes['tema']!=despues['tema'],R['toque_tema']
     # sobrevive a recargar
@@ -58,6 +69,7 @@ async def main():
     # 4 · Armá tu plan (renderWiz)
     await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(300); R['wiz_en']=await pg.evaluate(LABELS)
     assert await pg.evaluate("!!wiz") and R['wiz_en']['tema']==espera(R['wiz_en'],ING) and R['wiz_en']['ajustes']=='Settings',R['wiz_en']
+    assert await pg.evaluate("(e=>!!e&&e.getClientRects().length>0)(document.querySelector('header [data-action=theme]'))"),'en Armá tu plan (sin engranaje) el botón del tema se ve (6bq.5b 3)'
     await pg.click('[data-action=theme]'); await pg.wait_for_timeout(300); R['wiz_toque']=await pg.evaluate(LABELS)
     assert await pg.evaluate("!!wiz") and R['wiz_toque']['oscuro']!=R['wiz_en']['oscuro'] and R['wiz_toque']['tema']==espera(R['wiz_toque'],ING),R['wiz_toque']
     await pg.evaluate("wiz=null;S.lang='es';save();render()"); await pg.wait_for_timeout(200); R['vuelta_es']=await pg.evaluate(LABELS)
