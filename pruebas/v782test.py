@@ -50,7 +50,7 @@ Casos (SOLO=c03 o SOLO=c03,c05 corre algunos):
   c18_tu_plata_ahorro   (6w.7; v7.83 · 6z.1) Tu plata: sin la tarjeta del ahorro (ni «Cómo va tu ahorro», saldo, «Agregué», «Usé», barra de meses, «Siguiente paso» ni «Entradas y salidas»); el saldo, «Agregué» y «Usé» están en Progreso
   c19_gastos_del_ano    (6w.7) las filas de gastos del año se esconden tras «Ver los {n} gastos del año» (singular «Ver el gasto del año»); al tocar salen los {n}
   c20_progreso_ahorro   (6w.7) Progreso: tarjeta «Ahorro de emergencia» entre «Tu lista» y «Tus logros» con las mismas cuentas de hoy; «Siguiente paso» y «Entradas y salidas» abren sus hojas
-  c21_hoy_se_va_primero (6w.7) Hoy: «Se va primero» con el mes y el nombre de «La próxima», lleva a Progreso; sin deuda con fecha queda el 3 %
+  c21_hoy_se_va_primero (v7.114 · spec 6bq.5b 2 y 7; antes 6w.7) Hoy con 2 cajitas: sin «Se va primero», sin «Tu camino» (el 3 %) y sin la del ahorro; quedan «Tu deuda, en horas de trabajo» y «Hasta tu día de pago»; «La próxima» y el ahorro siguen en Progreso
   c22_tus_logros        (6w.8) Progreso: sin tira de stickers, fila «Tus logros · N de M» que dice lo del álbum y lo abre
   c23_consola      sin errores de consola ni de página en todos los casos
 
@@ -1235,15 +1235,26 @@ async def c20_progreso_ahorro(b):
         await ctx.close()
 
 
+# v7.114 · spec 6bq.5b 2 (M2, Wilmer 11 nov 04:47:55Z): «Hoy con 2 cajitas. Se quitan "Ahorro de emergencia" y "Se va primero" (o "Tu camino", que sale en su
+# lugar). Quedan "Tu deuda, en horas de trabajo" y "Hasta tu día de pago". Las cifras quitadas siguen en Progreso.» Y 6bq.5b 7: «Las pruebas viejas que buscan
+# lo quitado se actualizan citando esta regla.» Antes (6w.7, v7.82 a v7.113) c21 pedía la cajita «Se va primero» con el mes y el nombre de «La próxima».
 HOY = "(a)=>{" + H + r"""
-  const o={};const lab=eqT(view,a.primero)[0];o.hay=!!lab;o.hay_camino=eqT(view,a.way).length>0;
-  if(lab){let c=lab;for(let k=0;k<4&&c&&c!==view&&!(c.classList&&c.classList.contains('cajita'));k++)c=c.parentElement;
-    if(!c||c===view)c=lab.parentElement;
-    o.cajita_txt=N(c.textContent);o.cajita_rect=R2(c.getBoundingClientRect());o.tocable=!!tocable(c);o.pct=/%/.test(o.cajita_txt);o.fuera=fuera(c);
-    const st=e=>{const q=getComputedStyle(e);return{txt:N(e.textContent),rect:R2(e.getBoundingClientRect()),fs:parseFloat(q.fontSize),fw:+q.fontWeight}};
-    const d=a.fecha?leaves(c,e=>L(e.textContent).includes(L(a.fecha)))[0]:null,n=a.nombre?leaves(c,e=>N(e.textContent).includes(a.nombre))[0]:null;
-    o.fecha=d?st(d):null;o.nombre=n?st(n):null;o.cajita_en_fila=[...view.querySelectorAll('.cajita')].filter(vis).length}
+  const o={tab};o.hay=eqT(view,a.primero).length>0;o.hay_camino=eqT(view,a.way).length>0;
+  const cs=[...view.querySelectorAll('.cajita')].filter(vis);
+  o.n=cs.length;o.ids=cs.map(c=>c.id||'');o.rotulos=cs.map(c=>{const e=c.querySelector('.eyebrow');return N(e?e.textContent:'')});
+  o.pct=cs.some(c=>/%/.test(N(c.textContent)));o.ahorro=cs.some(c=>eqT(c,a.fund).length>0);
+  o.fuera=cs.flatMap(c=>fuera(c));o.quedan=[t('eb_hours'),t('eb_until')];o.sw=document.documentElement.scrollWidth;
   return o}"""
+# control: una cajita «Se va primero» puesta a mano en Hoy; el lector tiene que verla (si no, «no está» no diría nada)
+SONDA_HOY = "(a)=>{const b=document.createElement('button');b.className='cajita';b.id='pt-sonda';b.innerHTML='<span class=\"eyebrow\">'+a.primero+'</span><span class=\"num\">ene. 2027</span><span class=\"sub\">X</span>';(document.getElementById('hoyCajitas')||view).appendChild(b)}"
+
+
+def hoy_m2(H1):
+    """Spec 6bq.5b 2: sin «Se va primero» ni «Tu camino» (ni su %), sin la cajita del ahorro, y justo las 2 cajitas que quedan, en su orden."""
+    return {'sin_se_va_primero_ni_tu_camino': H1['tab'] == 'today' and not H1['hay'] and not H1['hay_camino'] and not H1['pct'],
+            'sin_cajita_del_ahorro': H1['tab'] == 'today' and not H1['ahorro'],
+            'solo_las_2_cajitas_que_quedan': H1['n'] == 2 and H1['rotulos'] == H1['quedan'],
+            'cajitas_sin_desborde': H1['n'] >= 1 and not H1['fuera']}
 
 
 async def c21_hoy_se_va_primero(b):
@@ -1260,58 +1271,52 @@ async def c21_hoy_se_va_primero(b):
             E = await pg.evaluate(ESP)
             first = E['pend'][0] if E['pend'] else {}
             X = await pg.evaluate(AHORRO)
-            H1 = await pg.evaluate(HOY, {'primero': NT[lang]['primero'], 'way': X['l']['way'], 'fecha': first.get('fecha'), 'nombre': first.get('name')})
+            arg = {'primero': NT[lang]['primero'], 'way': X['l']['way'], 'fund': X['l']['eb_fund']}
+            H1 = await pg.evaluate(HOY, arg)
             G[f'ok_control_hay_deuda_con_fecha_{k}'] = bool(first.get('fecha'))
-            if est == 'pago_del_mes':
-                # 6w.12.1: con fecha quieta, en este ejemplo la primera deuda da el mismo mes quieto que el de hoy, así que el caso ya no distingue el corrimiento:
-                # queda como dato; lo que distingue la quieta de la de hoy lo mide v782/fechaquieta.py (ok_control_hoy_y_quieta_difieren)
-                G_info = {'shift': first.get('shift'), 'quieta': first.get('quieta'), 'fecha': first.get('endStr'), 'hoy': first.get('hoyStr')}
-                med[f'mes_corre_{k}'] = G_info
-            G[f'ok_{k}_cajita_se_va_primero'] = H1['hay'] and not H1['hay_camino'] and not H1['pct']
-            fe, no = H1.get('fecha'), H1.get('nombre')
-            G[f'ok_{k}_mes_corto_y_anio_de_la_proxima'] = bool(fe) and norm(fe['txt']).lower().strip(' ·') == first.get('fecha', '').lower()
-            G[f'ok_{k}_nombre_de_la_proxima_debajo'] = bool(no) and bool(fe) and norm(no['txt']) == first.get('name') and no['rect'][1] >= fe['rect'][3] - 3
-            G[f'ok_{k}_mes_en_grande'] = bool(no) and bool(fe) and fe['fs'] > no['fs'] and fe['fs'] >= 18
-            G[f'ok_{k}_cajita_tocable_y_sin_desborde'] = H1['hay'] and H1['tocable'] and not H1['fuera']
-            # tocarla lleva a Progreso, y «La próxima» de «Tu lista» es la misma deuda con la misma fecha
-            if H1['hay']:
-                await tocar(pg, NT[lang]['primero'], eq=True)
-                await pg.wait_for_timeout(500)
-                tab = await pg.evaluate("()=>tab")
-                _, M, _ = await leer(pg, lang)
-                f0 = (M.get('filas') or [{}])[0]
-                G[f'ok_{k}_al_tocar_va_a_progreso'] = tab == 'progress' and bool(M.get('hay_tarjeta'))
-                G[f'ok_{k}_misma_deuda_y_fecha_que_la_proxima'] = bool(f0.get('proxima')) and f0.get('name') == first.get('name') and norm((f0.get('fecha') or {}).get('txt', '')).strip(' ·').lower() == first.get('fecha', '').lower()
-            else:
-                G[f'ok_{k}_al_tocar_va_a_progreso'] = False
-                G[f'ok_{k}_misma_deuda_y_fecha_que_la_proxima'] = False
-            med[k] = {'cajita': H1.get('cajita_txt'), 'esperado': [first.get('fecha'), first.get('name')]}
-        # sin deuda pendiente con fecha: la cajita queda como hoy (el 3 %)
+            for kk, v in hoy_m2(H1).items():
+                G[f'ok_{k}_hoy_{kk}'] = v
+            # «Las cifras quitadas siguen en Progreso»: «La próxima» de «Tu lista» es la deuda y el mes que decía la cajita (6w.7), y el saldo del ahorro sale en su tarjeta
+            await pg.evaluate("()=>{tab='progress';render()}")
+            await pg.wait_for_timeout(500)
+            _, M, _ = await leer(pg, lang)
+            f0 = (M.get('filas') or [{}])[0]
+            G[f'ok_{k}_la_proxima_sigue_en_progreso'] = bool(M.get('hay_tarjeta')) and bool(f0.get('proxima')) and f0.get('name') == first.get('name') and norm((f0.get('fecha') or {}).get('txt', '')).strip(' ·').lower() == first.get('fecha', '').lower()
+            sal = await pg.evaluate("(a)=>{" + H + "const c=document.getElementById('fundProg');return !!c&&vis(c)&&eqT(c,a.fund).length===1&&eqT(c,a.saldo).length>=1}", {'fund': X['l']['eb_fund'], 'saldo': X['saldo']})
+            G[f'ok_{k}_el_ahorro_sigue_en_progreso'] = sal
+            med[k] = {'hoy': {kk: H1[kk] for kk in ('n', 'ids', 'rotulos', 'hay', 'hay_camino', 'pct', 'ahorro')}, 'la_proxima': [f0.get('name'), (f0.get('fecha') or {}).get('txt')], 'esperado': [first.get('name'), first.get('fecha')]}
+        # sin deuda pendiente con fecha: tampoco sale «Tu camino» (el 3 %), que era lo que quedaba en su lugar
         for nombre, js in (('todas_pagadas', PAGAR('d1', '2026-10-05') + PAGAR('d2', '2026-10-12') + PAGAR('d3', '2026-10-20')), ('sin_deudas', "S.debts=[];S.budget=0;S.payments=[];")):
             await montar(pg, 'es', 'light', js=js, tab='today')
             X = await pg.evaluate(AHORRO)
-            H2 = await pg.evaluate(HOY, {'primero': NT['es']['primero'], 'way': X['l']['way'], 'fecha': None, 'nombre': None})
-            G[f'ok_{nombre}_la_cajita_queda_como_hoy'] = not H2['hay'] and H2['hay_camino']
+            H2 = await pg.evaluate(HOY, {'primero': NT['es']['primero'], 'way': X['l']['way'], 'fund': X['l']['eb_fund']})
+            for kk, v in hoy_m2(H2).items():
+                G[f'ok_{nombre}_hoy_{kk}'] = v
+            med[nombre] = {kk: H2[kk] for kk in ('n', 'ids', 'rotulos', 'hay', 'hay_camino', 'pct', 'ahorro')}
         # el 3 % sigue en el tarrito de Progreso
         await montar(pg, 'es', 'light')
         X = await pg.evaluate(AHORRO)
         pj = await pg.evaluate("(a)=>{" + H + r"""const j=view.querySelector('.jar-hero');return !!j&&eqT(j,a.way).length>0&&/%/.test(N(j.textContent))}""", {'way': X['l']['way']})
         G['ok_el_3_por_ciento_sigue_en_el_tarrito'] = pj
-        # control: la fila de cajitas de Hoy se encuentra (horas, hasta tu día de pago, ahorro) y la cajita de camino existe hoy con su %
+        # control: las 2 cajitas de Hoy se encuentran con el texto del spec, y el lector ve una cajita «Se va primero» puesta a mano (y la cuenta como la tercera)
         await montar(pg, 'es', 'light', tab='today')
         c = await pg.evaluate("()=>{" + H + "return {n:[...view.querySelectorAll('.cajita')].filter(vis).length,txt:N(view.innerText)}}")
-        G['ok_control_hoy_tiene_sus_cajitas'] = c['n'] >= 3 and 'Ahorro de emergencia' in c['txt'] and 'Hasta tu día de pago' in c['txt']
-        # a 320: la cajita no se sale (día y noche, fecha larga: septiembre)
+        G['ok_control_hoy_tiene_sus_cajitas'] = c['n'] == 2 and 'tu deuda, en horas de trabajo' in c['txt'].lower() and 'hasta tu día de pago' in c['txt'].lower()
+        arg = {'primero': NT['es']['primero'], 'way': X['l']['way'], 'fund': X['l']['eb_fund']}
+        await pg.evaluate(SONDA_HOY, arg)
+        Hs = await pg.evaluate(HOY, arg)
+        Js = hoy_m2(Hs)
+        G['ok_control_el_lector_ve_una_cajita_se_va_primero'] = Hs['hay'] and Hs['n'] == 3 and not Js['sin_se_va_primero_ni_tu_camino'] and not Js['solo_las_2_cajitas_que_quedan']
+        # a 320: las cajitas no se salen (día y noche)
         ctx2, pg2, e2 = await nueva(b, 320)
         errs += e2
         try:
             for tema in ('light', 'dark'):
                 await montar(pg2, 'es', tema, tab='today')
-                E = await pg2.evaluate(ESP)
                 X = await pg2.evaluate(AHORRO)
-                H3 = await pg2.evaluate(HOY, {'primero': NT['es']['primero'], 'way': X['l']['way'], 'fecha': E['pend'][0]['fecha'], 'nombre': E['pend'][0]['name']})
-                d = await pg2.evaluate("()=>{" + H + "return {sw:document.documentElement.scrollWidth}}")
-                G[f'ok_320_{tema}_cajita_dentro_de_la_pantalla'] = H3['hay'] and not H3['fuera'] and d['sw'] <= 321
+                H3 = await pg2.evaluate(HOY, {'primero': NT['es']['primero'], 'way': X['l']['way'], 'fund': X['l']['eb_fund']})
+                J3 = hoy_m2(H3)
+                G[f'ok_320_{tema}_cajitas_dentro_de_la_pantalla'] = all(J3.values()) and H3['sw'] <= 321
         finally:
             await ctx2.close()
         return caso('c21_hoy_se_va_primero', G, med, errs)
