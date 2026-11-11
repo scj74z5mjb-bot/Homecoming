@@ -5530,6 +5530,42 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6bq, v7.114 (11 nov) · Arreglos de la revisión externa (P124)
+
+Fuente: `/mnt/project-files/revision/2026-11-11-revision-externa-v7113-clasificada.md` (S1–S4, W1–W11). Wilmer, 11 nov 03:12:56Z: «Si a H y L. M dame maquetas no tomo decisiones graficas sin ver». S2 y S4 no llevan texto ni cambian nada aprobado: los decide App.
+
+### 6bq.1 · H: si el teléfono no guardó, la app lo dice (S1)
+- Cuando `save()` no puede escribir, sale el aviso «No se pudo guardar en este teléfono.» y NO sale el aviso de éxito de esa acción («Pago anotado…», «Guardado», un logro, etc.). Vale para todo lo que se anota.
+- Cómo: `save()` que falla pone el aviso y marca la hora; durante 1,5 s `toast()` no muestra otro aviso que no sea ese. Así no importa si la acción llama `toast()` antes o después de `save()`.
+- Al arrancar la app no se avisa (no lo pidió Wilmer; la revisión lo anotó como aparte). Solo después de que la persona hace algo.
+- La pantalla sigue mostrando el cambio hasta recargar; el aviso dice la verdad sobre eso: no quedó en el teléfono. Deshacer el cambio en pantalla sería otra decisión (no se hace).
+- Inglés: «Couldn't save on this phone.» Wilmer aprobó el español; el inglés va con foto para su sí.
+- Restaurar (6ah D6) no cambia: sigue diciendo lo que dice.
+
+### 6bq.2 · L: Hoy sin ninguna deuda no muestra «Tu próximo pago» (S3)
+- Con `S.debts` vacío, la tarjeta «Tu próximo pago · Todo lo de este mes está pagado…» no sale. Queda «Armá tu plan». Sin texto nuevo.
+- Con deudas que ya llegaron a ₡0 la tarjeta sigue igual (ahí el texto es cierto).
+- «Cuánto del camino llevás 100 %» y «56 h menos» no los tocó la pregunta L: siguen. Si chocan, es otra pregunta.
+
+### 6bq.3 · S2: el aviso de abajo no tapa una hoja ni una confirmación
+- Al abrir una hoja o una confirmación, el aviso que esté a la vista se va.
+- Si era un logro o el aviso de 6bq.1, vuelve cuando no quede hoja ni confirmación abierta (la misma fila de `achFlush`). Los demás avisos no vuelven.
+- Sin texto nuevo. No cambia dónde ni cuánto dura el aviso cuando no hay hoja.
+
+### 6bq.4 · S4: con una confirmación abierta, el teclado no sale de ella
+- Mientras `#confirm` está abierta, la hoja de atrás, la app y las pestañas quedan inertes. Al contestar, vuelven como estaban (solo las que la confirmación volvió inertes).
+- Sin cambio visible.
+
+### 6bq.5 · M: maquetas antes de decidir (W2, W3, W4, W5, W10)
+- No se construye nada de M. App hace maquetas con código real de la v7.114 (hoy | propuesta), con la marca M1… dentro de cada imagen, en `/mnt/project-files/app/maquetas-m/`.
+- X (peso): «solo si no se pierde calidad de imagenes». Bajar la resolución queda descartado. Opción a medir: sacar el arte de `index.html` a archivos aparte (mismos píxeles). No probado.
+
+### 6bq.6 · Lo que la prueba tiene que tener (la escribe otro agente)
+- H: con `localStorage.setItem` que falla, «Ya pagué» → «Anotar el pago» muestra «No se pudo guardar en este teléfono.» y no «Pago anotado»; igual al guardar una deuda nueva y un gasto. Control: con el almacenamiento bien, sale el aviso de siempre. ES y EN. Falla con la v7.113.
+- L: quitar todas las deudas → Hoy sin «Tu próximo pago», con «Armá tu plan». Con deudas en ₡0: la tarjeta sigue. Falla con la v7.113.
+- S2: los dos caminos de la revisión (pagar y abrir el siguiente «Ya pagué»; deshacer dos pagos seguidos): ningún botón ni texto de la hoja o la confirmación queda bajo el aviso, a 320 y 390. Un logro tapado vuelve al cerrar. Falla con la v7.113.
+- S4: con «¿Deshacer el último pago?» abierta sobre el Historial, Tab nunca llega a un control de la hoja ni de la app. Al cancelar, Tab vuelve a la hoja. Falla con la v7.113.
+
 ## 6bp, v7.114 (11 nov) · El color de cada deuda (P007, opción W)
 
 De dónde sale: Wilmer pidió el 27 oct «que las personas puedan escoger» el color. Maquetas y medidas: `/mnt/project-files/app/p007-opciones/LEEME.md`. Wilmer eligió W el 11 nov 01:46:10Z («Quiero que el color se actualice en toda la aplicación… pero si no se elige, que hagan colores predeterminados»), 1b a las 01:50:48Z (se elige después, en la hoja de la deuda) y 1a a las 01:51:26Z («Si»: la barra grande del total sigue azul). W queda aprobada con sus textos.
