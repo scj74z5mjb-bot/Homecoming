@@ -42,6 +42,10 @@ async def main():
         R['done_state_extra']=await pg.evaluate("!!document.querySelector('#extraCard [data-action=extra]')&&!document.querySelector('.focus-card [data-action=pay]')")
         await pg.screenshot(path='x-today-done.png')
         await pg.evaluate("S=sample();S.debts=[{id:'u',name:'Todas mis deudas',type:'loan',balance:10000000,apr:20,min:50000,due:15,ins:0}];S.budget=50000;S.payments=[];save();tab='today';render()"); await pg.wait_for_timeout(200)
+        # v7.114 · spec 6bn.8: del 1 nov al 20 dic, sin el aguinaldo de este año, el paso «Tu aguinaldo» va primero y Hoy pinta solo ese: el aviso «no cubre los intereses» queda de segundo en la lista y no se ve.
+        # Se comprueba eso (next_step_agui), y después, con el aguinaldo de este año anotado, lo mismo de siempre en cualquier fecha (next_step_honest).
+        R['next_step_agui']=await pg.evaluate("((n,L,P)=>(n.getMonth()===10||(n.getMonth()===11&&n.getDate()<=20))?L[0]==='agui'&&L[1]==='under'&&P.join()==='agui':L[0]==='under'&&!L.includes('agui')&&P.join()==='under')(today(),stepsList().map(s=>s.k),[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step))")
+        await pg.evaluate("S.aguinaldo=S.salary;S.aguiYear=today().getFullYear();save();render()"); await pg.wait_for_timeout(200)
         R['next_step_honest']=await pg.evaluate("document.getElementById('view').textContent.includes('no cubre los intereses')&&!document.getElementById('view').textContent.includes('Agregá una deuda para armar')")
         await pg.evaluate("S=sample();S.debts.forEach(d=>delete d.type);save()"); R['legacy_types']=await pg.evaluate("S.debts.map(debtType).join(',')")
       R[f'errors_{W}']=errs; await ctx.close()
