@@ -1,6 +1,6 @@
-# Lo que falta para la beta (11 nov, 22:30Z)
+# Lo que falta para la beta (11 nov, 22:55Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 31 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 32 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
 
 ## La v7.114: qué ya trae
 - P006 «¿Ya pagaste?» (título Q, 6 textos, F1, 6bo.7 y K2a).
@@ -12,8 +12,9 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 31 filas.** En beta-prue
 ## La v7.114: qué falta para subirla a beta-prueba
 1. Pruebas: todas las de CLAUDE.md en verde, con «X de Y».
 2. Revisión de la matemática y revisión de entrega.
-3. K070 cerrada: el recorrido acostado queda igual; la prueba ahora mide bien el marco (17:25Z).
-4. Después la probás en el cel. Cada fila se cierra con tu prueba.
+3. K085: el error de ₡179 de «Faltan de anotar», con la opción A (elegiste «A ahora», 22:47Z): spec, unas 30 pruebas, mathcheck y Revisión.
+4. K070 cerrada: el recorrido acostado queda igual; la prueba ahora mide bien el marco (17:25Z).
+5. Después la probás en el cel. Cada fila se cierra con tu prueba.
 
 ## Te toca a vos
 - Faltan prepararte: K001, K040 y P038. Contestaste «2 y 4» (22:13Z): P005 va después de la beta y K023 (el monto sin verde) ya va en la v7.114.
