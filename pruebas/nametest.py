@@ -18,7 +18,7 @@ async def main():
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
     async def preguntas(pg):
       for v in ('3500000','180000','950000'):
-        await pg.fill('#onbIn',v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+        await pg.fill('#onbIn',v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
       await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     lead="document.querySelector('#view > p.lead').textContent"
     h1="document.querySelector('#view > h1').textContent"  # v7.23: el saludo es el título de Hoy
