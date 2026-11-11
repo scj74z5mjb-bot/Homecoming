@@ -11,6 +11,8 @@ Casos:
   e16_tope_hoja      · una deuda cuyo mínimo es más que su saldo: el capital nunca más que el saldo (`payConfirm`); lo que sobra no baja la deuda.
   e17_sin_fila       · una deuda que termina con la fila del mes de hoy no tiene fila el mes siguiente; su parte pasa a las otras, como el día 1.
   e18_pago_redondeado · pago al mes con céntimos (150,000.6): el mes 1 lo redondea una vez.
+Cambio por 6bo.3 regla 7 (Revisión A5): la deuda de la bienvenida (`onb`) no tiene fila del mes siguiente aunque el oráculo la traiga el día 1; el modelo (`REF.filas`) la deja fuera y
+la tarjeta tiene que dejarla fuera. Mutante nuevo: la fila del mes siguiente de la deuda de la bienvenida sale (`azar` y `t20`).
 Mutante: calcular el mes siguiente con el atajo de `monthEnd` (el saldo al final del mes) en vez de correr `monthPayments` con el mes M: los casos con pagos este mes (`azar`, `e17`)
 traen montos distintos al oráculo. Otro mutante: la tarjeta suma los montos del mes de hoy con los del mes siguiente (un solo reparto): `azar`.
 """

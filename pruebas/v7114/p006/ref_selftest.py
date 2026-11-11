@@ -126,5 +126,40 @@ pp, pg = R.por_pagar_y_pagaste([('₡60,000', False), ('₡65,000', False), ('�
 assert (pp, pg) == (125000, 55000)
 R_['hoja'] = True
 
+# 6bo.3 regla 7 (A5): la deuda de la bienvenida no tiene fila del mes siguiente; sí su fila del mes de hoy
+dob = [dict(deu('b', 5), onb=True), deu('v', 5)]
+cb = ctx(D(2026, 10, 30), 30, dob, {'b': {'amt': '₡10,000', 'done': False}, 'v': {'amt': '₡20,000', 'done': False}}, {'b': '₡10,000', 'v': '₡20,000'})
+assert [(f['id'], f['ym']) for f in R.filas(cb)] == [('v', '2026-11')]
+dob2 = [dict(deu('b', 31), onb=True), deu('v', 5)]
+cb2 = ctx(D(2026, 10, 30), 30, dob2, {'b': {'amt': '₡10,000', 'done': False}, 'v': {'amt': '₡20,000', 'done': True}}, {'b': '₡10,000', 'v': '₡20,000'})
+assert [(f['id'], f['ym']) for f in R.filas(cb2)] == [('b', '2026-10'), ('v', '2026-11')]
+R_['bienvenida_sin_fila_sig'] = True
+
+# 6bo.6 regla 3: la fecha de un adelanto va del día 1 del mes de hoy a hoy
+assert R.rango_fecha_adelanto(D(2026, 10, 30)) == (D(2026, 10, 1), D(2026, 10, 30))
+for f, esp in [('2026-10-01', True), ('2026-10-30', True), ('2026-09-30', False), ('2026-10-31', False), ('2026-11-01', False), ('', False), ('2026-13-01', False), ('basura', False)]:
+    assert R.fecha_vale_en_adelanto(f, D(2026, 10, 30)) == esp, f
+R_['rango_fecha'] = True
+
+# 6bo.7 regla 3: la base del mes M
+adel = {'debt': 'v', 'date': '2026-10-30', 'mes': '2026-11', 'total': 1}
+fut = {'debt': 'v', 'date': '2026-11-20', 'total': 1}
+assert R.cuenta_en_la_base(adel, '2026-11') and R.cuenta_en_la_base(adel, '2026-10')          # con `mes` posterior a M cuenta en M
+assert not R.cuenta_en_la_base(fut, '2026-10') and R.cuenta_en_la_base(fut, '2026-11')          # sin `mes` solo en el mes de su fecha, aunque sea futura (A6)
+assert not R.cuenta_en_la_base(dict(adel, extra=True), '2026-11')
+assert not R.cuenta_en_la_base({'debt': 'v', 'date': '2026-09-10', 'total': 1}, '2026-10')
+R_['base_del_mes'] = True
+
+# 6bo.7 regla 6 (A1): la racha de «Al día» por `mesDe`: Visa con pagos 10 sep y 10 oct y noviembre adelantado el 30 oct: 3 el 15 nov y el 3 dic; anotado el 1 nov: 3 y 3
+vi = [{'id': 'v', 'balance': 100000}]
+base = [{'debt': 'v', 'date': '2026-09-10'}, {'debt': 'v', 'date': '2026-10-10'}]
+for hoy in (D(2026, 11, 15), D(2026, 12, 3)):
+    assert R.racha_al_dia(vi, base + [{'debt': 'v', 'date': '2026-10-30', 'mes': '2026-11'}], hoy) == 3, hoy
+    assert R.racha_al_dia(vi, base + [{'debt': 'v', 'date': '2026-11-01'}], hoy) == 3, hoy
+# lo que da el mismo estado por la fecha (el mutante): 2 y 0
+assert R.racha_al_dia(vi, base + [{'debt': 'v', 'date': '2026-10-30'}], D(2026, 11, 15)) == 2
+assert R.racha_al_dia(vi, base + [{'debt': 'v', 'date': '2026-10-30'}], D(2026, 12, 3)) == 0
+R_['al_dia'] = True
+
 if __name__ == '__main__':
     print(json.dumps({'caso': 'ref_selftest', **R_, '_resultado': 'PASA'}, ensure_ascii=False))

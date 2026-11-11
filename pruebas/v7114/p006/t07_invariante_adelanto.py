@@ -1,6 +1,10 @@
 """t07 · 6bo.13 punto 7 · INVARIANTE DEL ADELANTO (solo con T; 6bo.7 regla 8; cifras 5 y 6): anotar el 30 oct lo de noviembre (desde la hoja de «Sí») deja el 1 de noviembre
-los MISMOS saldos, filas de «Pagos de este mes», «Terminás», meses que faltan, horas, «Tu lista», «Cuánto del camino llevás» y logros (menos «Madrugador», `s_early`) que anotarlo el
-1 de noviembre con «Ya pagué». Solo cambian la fecha guardada y el campo `mes`.
+los MISMOS saldos, filas de «Pagos de este mes», «Terminás», meses que faltan, horas, «Tu lista», «Cuánto del camino llevás» y logros (menos los tres logros sorpresa de la regla 6:
+«Madrugador» `s_early`, «Dos de un solo» `s_double` y «Diciembre con plan» `s_dec`, que van por la fecha) que anotarlo el 1 de noviembre con «Ya pagué». Solo cambian la fecha
+guardada y el campo `mes`. Vale con las tres condiciones de 6bo.7 regla 8 (Revisión A3): a) el mismo pago en los dos caminos (aquí: la hoja de «Ya pagué» sin tocar en los dos y
+se compara lo que trae cada fila al abrirse: `ok_hoja_ya_pague_igual_en_cada_fila`); b) nada más a esa deuda entre el adelanto y el día 1 (aquí no cae «Me cayó plata extra»;
+el caso con extra es `t19` `extra_a_la_misma_deuda`); c) las demás filas del mes de hoy se anotan como dice la tarjeta (aquí lo de octubre está pagado; el caso con una fila sin
+pagar es `t19` `cambio_de_meta`).
 
 Dos mundos con el mismo estado inicial (día de pago 30; Préstamo 10, Visa 20, Carro 25, lo de octubre pagado):
   A: 30 oct, «Sí» en la tarjeta, se anotan las tres filas de noviembre desde la hoja (con la hoja de «Ya pagué» sin tocar); se pasa al 1 nov.
@@ -62,8 +66,9 @@ async def mundos(nueva, deudas, **k):
     R['ok_saldos_pagos_filas_textos_iguales'] = not d
     if d:
         R['dif_mundos'] = d
-    la = [x for x in fa['logros'] if x != 's_early']; lb = [x for x in fb['logros'] if x != 's_early']
-    R['ok_logros_iguales_menos_madrugador'] = la == lb
+    SORPRESA = ('s_early', 's_double', 's_dec')     # 6bo.7 regla 6: van por la fecha
+    la = [x for x in fa['logros'] if x not in SORPRESA]; lb = [x for x in fb['logros'] if x not in SORPRESA]
+    R['ok_logros_iguales_menos_los_tres_sorpresa'] = la == lb
     R['ok_solo_B_gana_madrugador'] = 's_early' in fb['logros'] and 's_early' not in fa['logros']
     R['ok_B_sin_campo_mes'] = all('mes' not in p for p in sb['payments'])
     R['errores'] = sin_errores(errs) + sin_errores(errs2)

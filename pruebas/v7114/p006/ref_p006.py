@@ -6,7 +6,10 @@ Modela, en Python puro y con fechas de datetime (no con el JS de la app):
   · 6bo.5  «Recordame» (+3 días, una vez más, «Todavía no», período nuevo);
   · 6bo.6  punto 5, «Sí» y cerrar sin anotar (vuelve una vez, el día siguiente, solo «Anotar»);
   · 6bo.8 a  el día de pago de la bienvenida (1 a 31 en dígitos, sin espacios);
-  · 6bo.7 punto 7  el campo `mes` de un pago que llega de un archivo.
+  · 6bo.7 punto 7  el campo `mes` de un pago que llega de un archivo;
+  · 6bo.3 regla 7  la deuda de la bienvenida (`onb`) no tiene fila del mes siguiente;
+  · 6bo.6 regla 3  el rango de la fecha en la hoja de una fila del mes siguiente (del día 1 del mes de hoy a hoy);
+  · 6bo.7 reglas 2, 3 y 6  `mesDe`, la base del mes (qué pagos cuentan en el mes M) y «Al día» (`racha_al_dia`: por `mesDe`), los tres logros sorpresa (por la fecha).
 Los MONTOS no se calculan aquí: los de las filas del mes de hoy los da lo que ya muestra «Pagos de este mes» (6bo.4 regla 1), y los del mes siguiente
 los da el ORÁCULO de 6bo.13 punto 6 (anotar cada fila sin pagar con «Ya pagué», mover el reloj al día 1 del mes siguiente y leer «Pagos de este mes»).
 Aquí entran como texto (`filas_hoy`, `filas_sig`): el modelo decide cuáles filas salen y en qué orden; el monto es el del oráculo.
@@ -65,7 +68,7 @@ def marca_valida(s):
 
 class Ctx:
     """Todo lo que el modelo necesita de un día.
-    hoy: date · P: día de pago · deudas: [{id, name, due, balance}] · filas_hoy: {id: {'amt': texto, 'done': bool}} (lo que muestra «Pagos de este mes»)
+    hoy: date · P: día de pago · deudas: [{id, name, due, balance, onb?}] (`onb`: la deuda de la bienvenida, 6bo.3 regla 7) · filas_hoy: {id: {'amt': texto, 'done': bool}} (lo que muestra «Pagos de este mes»)
     filas_sig: {id: texto} (el oráculo: lo que «Pagos de este mes» pide el día 1 del mes siguiente; una deuda sin fila no está) · nudge: S.nudge
     pagos: los pagos del estado · onb, wiz, tour (abierto o a medias), demo, aviso1 (el aviso del día 1), te_pagan («¿Te pagan el 30?» en pantalla):
     lo que frena (6bo.2 regla 3 e y f) · anotar_cerrada: ya salió «Anotar» y se cerró sin anotar (6bo.6 punto 5)."""
@@ -113,6 +116,8 @@ def filas(c, forma='normal'):
             if not (ini <= f < nxt):
                 continue
             ym = f'{y}-{m:02d}'
+            if desp == 1 and d.get('onb'):
+                continue          # 6bo.3 regla 7 (Revisión A5): la deuda de la bienvenida sin plan armado solo tiene su fila del mes de hoy
             if desp == 0:
                 r = c.filas_hoy.get(d['id'])
                 if r is None or r['done'] or monto_num(r['amt']) <= 0:
@@ -263,3 +268,50 @@ def mes_de_archivo(fecha_pago, mes):
 def mes_de(p):
     """`mesDe(p) = p.mes || p.date.slice(0,7)`."""
     return p.get('mes') or p['date'][:7]
+
+
+# ---------------------------------------------------------------- 6bo.6 regla 3: la fecha en la hoja de una fila del mes siguiente
+def rango_fecha_adelanto(hoy):
+    """(mínimo, máximo) del campo de fecha de «Ya pagué» en la hoja de una fila del MES SIGUIENTE: del día 1 del mes de hoy a hoy. Así `mes` siempre es el mes
+    siguiente al de la fecha y `cleanPays` (6bo.7 regla 7) nunca lo borra al abrir la app (Revisión A2)."""
+    return datetime.date(hoy.year, hoy.month, 1), hoy
+
+
+def fecha_vale_en_adelanto(f, hoy):
+    d = marca_valida(f) if isinstance(f, str) and ISO.match(f) else None
+    lo, hi = rango_fecha_adelanto(hoy)
+    return d is not None and lo <= d <= hi
+
+
+# ---------------------------------------------------------------- 6bo.7 regla 3: la base del mes M
+def cuenta_en_la_base(p, M):
+    """¿El capital del pago `p` (un pago normal, no «extra») entra en la base del mes M ('AAAA-MM')? Sí si su `mesDe` es M, o si lleva `mes` y ese mes es
+    posterior a M. Un pago SIN `mes` cuenta solo en el mes de su fecha, aunque su fecha sea futura (Revisión A6)."""
+    if p.get('extra'):
+        return False
+    if mes_de(p) == M:
+        return True
+    return bool(p.get('mes')) and p['mes'] > M
+
+
+# ---------------------------------------------------------------- 6bo.7 regla 6: «Al día» por `mesDe`
+def racha_al_dia(debts, pagos, hoy):
+    """`onTimeStreak`: los meses seguidos hacia atrás (el de hoy cuenta si ya está completo, y si no, no corta) en los que cada deuda con saldo tuvo un pago normal
+    del mes. El mes de un pago es `mesDe` (6bo.7 regla 6, Revisión A1). debts = [{id, balance}], pagos = [{debt, date, mes?, extra?}]."""
+    vivas = [d['id'] for d in debts if d['balance'] > 0]
+    if not vivas or not pagos:
+        return 0
+    def completo(ym):
+        return all(any(p['debt'] == i and not p.get('extra') and mes_de(p) == ym for p in pagos) for i in vivas)
+    y, m = hoy.year, hoy.month
+    n = 0
+    ym = f'{y}-{m:02d}'
+    if completo(ym):
+        n += 1
+    for k in range(1, 61):
+        yy, mm = mas_meses(y, m, -k)
+        if completo(f'{yy}-{mm:02d}'):
+            n += 1
+        else:
+            break
+    return n

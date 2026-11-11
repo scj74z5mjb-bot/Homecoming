@@ -275,7 +275,7 @@ async def contexto_vivo(pg, orac=None, onb=False, wiz=False, tour=False, anotar_
     s = await estado_app(pg)
     hoy = fecha(hoy or await hoy_de_la_app(pg))
     fh = await filas_mes_de_hoy(pg)
-    deudas = [{'id': d['id'], 'name': d['name'], 'due': d['due'], 'balance': d['balance']} for d in s['debts']]
+    deudas = [{'id': d['id'], 'name': d['name'], 'due': d['due'], 'balance': d['balance'], 'onb': bool(d.get('onb'))} for d in s['debts']]   # `onb`: 6bo.3 regla 7
     aviso1 = await pg.evaluate("()=>{const e=document.getElementById('k36Card');return !!e&&e.getBoundingClientRect().height>0}")
     pro = isinstance(s.get('pro'), dict) and s['pro'].get('on') is True
     te_pagan = pro and int(s.get('payday') or 0) == 30 and s.get('diaOk') is not True
