@@ -592,7 +592,7 @@ Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía 
 - Arriba, «X de 4 listos» con una barra, contando los cuatro pasos de arranque (plan, gastos básicos, ahorro, gastos del año). Desaparece cuando están los cuatro.
 - Cuando un paso se cumple, desaparece y el siguiente sube. Si no queda ninguno, la tarjeta completa desaparece.
 - «Tu plan» y «Siguiente logro» salen de esta tarjeta: viven en Deudas y en Progreso.
-- **Tu aguinaldo vuelve cada año (v7.51, R2-08; falta que Wilmer lo apruebe):** el paso 8 sale del 1 de noviembre al 20 de diciembre si no hay monto **o si el monto es de otro año**. Antes, el monto del año pasado lo dejaba fuera para siempre. Se va al anotar el monto o al tocar el paso cuando ya hay uno (tocarlo lleva al aguinaldo en Tu plata y cuenta como revisado este año). El año viaja con el monto al otro teléfono. Si Wilmer prefiere que se confirme a propósito, hace falta un texto nuevo y lo decide él.
+- **Tu aguinaldo vuelve cada año (v7.51, R2-08; falta que Wilmer lo apruebe):** el paso 8 sale del 1 de noviembre al 20 de diciembre si no hay monto **o si el monto es de otro año**. Antes, el monto del año pasado lo dejaba fuera para siempre. Se va al anotar el monto o al tocar el paso cuando ya hay uno (tocarlo lleva al aguinaldo en Tu plata y cuenta como revisado este año). *(Desde la v7.114, 6bn.3: tocarlo ya no cuenta; solo guardar un monto.)* El año viaja con el monto al otro teléfono. Si Wilmer prefiere que se confirme a propósito, hace falta un texto nuevo y lo decide él.
 
 ## 6g. Armá tu plan (aprobado por Wilmer, 2026-09-26)
 
@@ -2779,7 +2779,7 @@ Se abre igual que hoy: la fila «Lo que te llega al mes» de Ajustes, la fila «
   - **C15 [24 h, A]:** las filas suman exacto el aguinaldo. Con `A = round(aguinaldo)`: `ahorro = round(min(max(0, 3 × lo básico − ahorro de hoy), round(A × 0,5)))`; `resto = A − ahorro`; `deuda = min(round(saldo de la deuda), round(resto × 0,7))`; «Para vos» = `resto − deuda`. La mitad es la del aguinaldo ya redondeado. Nunca da negativo. Frente a la frase de hoy cambia ₡1 en «A tu ahorro» o «A {name}» en algunos casos con céntimos. Ejemplos: aguinaldo ₡100,000, sin ahorro, lo básico ₡800,000, la meta con saldo ₡10,000.50 → 50,000 + 10,001 + 39,999 (hoy 40,000 y la suma daba 100,001); aguinaldo ₡2,270,446.61, sin ahorro, meta ₡2,805,031.50 → «A tu ahorro» ₡1,135,224 y «A {name}» ₡794,656. **El reparto en sí (hasta la mitad al ahorro, 70 % del resto a la deuda) queda como hoy**, pendiente de W43b (6e5 D, «Aguinaldo»).
   - **C33 [24 h, A]:** «A {name}» es la deuda que sugiere «Me cayó plata extra» (`extraTarget() || targetDebt()`), no `targetDebt()`: si el plan ya termina una deuda este mes, el aguinaldo va a la siguiente. **Excepción:** si las únicas deudas que quedan tienen solo céntimos y `extraTarget() || targetDebt()` no da ninguna, la sugerencia va sin fila «A …».
   - Sin deudas a las que ir (b): sin fila «A …» (hoy decía «₡0 a —»). Sin lo básico, nada al ahorro. Con el ahorro lleno, nada al ahorro. El nombre va con `esc()` (regla 6).
-- **d. Lo que no cambia:** dónde se guarda cada dato (`S.salary`, `S.payday`, `S.aguinaldo`, `S.aguiYear`); el paso «Tu aguinaldo» de Hoy sale cuando sale hoy (falta el monto o es de otro año, octubre al 20 de diciembre) y tocarlo con un monto ya anotado lo cuenta como de este año (v7.51 R2-08).
+- **d. Lo que no cambia:** dónde se guarda cada dato (`S.salary`, `S.payday`, `S.aguinaldo`, `S.aguiYear`); el paso «Tu aguinaldo» de Hoy sale cuando sale hoy (falta el monto o es de otro año, del 1 de noviembre al 20 de diciembre) y tocarlo con un monto ya anotado lo cuenta como de este año (v7.51 R2-08). *(Desde la v7.114, 6bn.3: tocarlo ya no lo cuenta; solo guardar un monto.)*
 
 ### 6o.3 · Las horas (N6; U6 con C25–C27, C29–C31)
 
@@ -5529,6 +5529,32 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 | ahorro al mes de ₡50,999.60 (corrección) | 480,000 | 40,000 | 51,000 (redondeado) | 103,333 | 51,000 | nada: la fila 1 dice ₡51,000 y ya aparta eso |
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
+
+## 6bn, v7.114 (11 nov) · Aguinaldo: dos errores de cuenta y el paso que se marca solo
+
+De dónde sale: Wilmer pidió el 10 nov 06:54:18Z «buen detalle en la parte y números del aguinaldo», porque la beta sale en diciembre. Inventario: `/mnt/project-files/app/aguinaldo/inventario.md`. Prueba nueva escrita aparte desde 6o.2: `pruebas/v7114/aguinaldo.py` (cfbc4e8b). Lo que pide decisión de Wilmer (el paso primero en noviembre y diciembre, el reparto W43b y el pago del mes en «A {name}») se le preguntó el 10 nov y no está en esta sección.
+
+Garantía: cada punto con cifra lleva una prueba que falla con la v7.113 y Revisión (xhigh) después de construir.
+
+### 6bn.1 · «A {name}» redondea bien la mitad (C15)
+- 6o.2 c dice `deuda = min(round(saldo), round(resto × 0,7))`. El código hace `Math.round(rest*.7)`, y la computadora guarda 45 × 0,7 como 31.4999…: da 31 en vez de 32. Pasa cuando `resto × 0,7` cae justo en ,5 (resto 45, 85, 165, 175, 325, 645…). «A {name}» sale ₡1 de menos y «Para vos» ₡1 de más; la suma sigue exacta.
+- Arreglo: la cuenta se hace con enteros, `round(resto × 7 ÷ 10)` (`resto` ya es entero). No cambia la regla; la cumple.
+- Prueba: el caso `empate_medio` de `v7114/aguinaldo.py` pasa a correr siempre. Falla con la v7.113.
+
+### 6bn.2 · Una deuda que su pago del mes deja en céntimos ya no recibe «lo de más» (C33, 8d.5, 8e.7)
+- `wiNeed` calcula lo que le falta a una deuda después de su fila del mes con el interés de «Ya pagué» (`estInterest`, al colón), y la fila sale del motor (interés al céntimo). Si el interés sube al colón, queda un resto de céntimos (por ejemplo ₡0.03) y `wiNeed` da ₡1. Entonces el aguinaldo, «Anotar un pago extra» y ¿Y si…? nombran a una deuda que el plan ya termina este mes («Chica»), solo con algunas tasas (25, 36, 40 y 42,52 % sí; 20, 30 y 49 % no).
+- Regla (la de 6t.7 punto 6 y 8e.7): **con su fila de este mes, un resto menor que ₡1 (`DEUDA_EN_CERO`) cuenta como 0.** Sin fila del mes, un resto de céntimos se sigue nombrando (H6).
+- Cambian juntas: la sugerencia del aguinaldo («A {name}»), la deuda marcada en «Anotar un pago extra», ¿Y si…? «Pongo un pago extra» (deja de decir «₡1 a Chica») y `moreNobody`. No cambian `targetDebt`, «Lo de más va a», las filas ni los montos.
+- Caso de la prueba (diciembre 2026, bola de nieve, sin pagos): «Grande» ₡14,449,122.95, mínimo ₡781,087.46; «Chica» ₡99,928.03, mínimo ₡6,798.80; pago al mes ₡1,733,349.77. Con la tasa de Chica en 0, 20, 25, 30, 36, 36,5, 40, 42,52 y 49 %, «A …» dice siempre «A Grande». Falla con la v7.113 en 25, 36, 40 y 42,52 %.
+
+### 6bn.3 · Tocar el paso «Tu aguinaldo» ya no cuenta el monto del año pasado como de este año (R2-08)
+- Hoy, tocar el paso con un monto de otro año lo marca como de este año aunque la persona salga con «Atrás» sin guardar, y la sugerencia sale con el monto viejo.
+- Ahora el paso abre «Cambiar» con el campo del aguinaldo vacío (como ya pide 6o.2 para un monto de otro año) y **solo guardar un monto lo cuenta como de este año**. Con «Atrás», nada cambia y el paso sigue en Hoy.
+- Lo decidí yo y se lo conté a Wilmer el 10 nov (la regla R2-08 nunca fue aprobada). No hay texto nuevo.
+
+### 6bn.4 · El spec al día
+- 6o.2 d decía que el paso sale desde «octubre»; sale del 1 de noviembre al 20 de diciembre (6f y el código). Corregido ahí.
+- Las líneas que hablan de la tarjeta del aguinaldo en Tu plata (ya no existe) quedan marcadas como historia.
 
 ## 6bl, v7.113 (10 nov) · Cierre de la beta: la cajita de la quincena, el porcentaje del camino, los meses que faltan, «Súper» sin cajita y el sitio
 
