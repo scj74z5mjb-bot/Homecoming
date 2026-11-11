@@ -3453,7 +3453,7 @@ function yearInt(){const td=localISO(),y=td.slice(0,4),by={},nm={},f0={};let T=0
    (soloMin) desde este mes, sin pasar nada a otra. Los dos se redondean una vez y el ahorro es la resta de los dos números que se muestran.
    null: sin deudas con saldo, o el plan no termina o no cubre los mínimos (ya tienen su aviso). never: las que con su mínimo no terminan (sin número) */
 function minVsPlan(){const ds=S.debts;if(!ds.some(d=>d.balance>.005))return null;const P=plan();if(!P.ok)return null;
-  const mp=monthPayments(),Q=planEndQ(ds,S.budget,S.method,P,mp),R=Q.R,E=Q.q?f5Base(ds,S.budget,S.method,goneSum(ds,S.budget),1):ds /* v7.111 · 6bj.1 (A1): con base corta no resta dos veces el pago de este mes */,F=Q.q&&Q.F&&Q.F.ii?Q.F:null;if(!R||!R.ok)return null;
+  const mp=monthPayments(),Q=planEndQ(ds,S.budget,S.method,P,mp),R=Q.R,E=Q.q?f5Base(ds,S.budget,S.method,goneSum(ds,S.budget),1):ds.some(d=>advP(d,localISO().slice(0,7))>.005)?ds.map(d=>({...d,balance:balAdv(d)})) /* v7.114 · 6bo.7 regla 9 (Revisión K1) · «solo el mínimo» desde la misma base que tu plan */:ds /* v7.111 · 6bj.1 (A1): con base corta no resta dos veces el pago de este mes */,F=Q.q&&Q.F&&Q.F.ii?Q.F:null;if(!R||!R.ok)return null;
   /* B1 (Revisión xhigh, opción ii): «solo el mínimo» desde la base del mes con solo mínimos también este mes; A1: paga d.min (soloMin), como el motor en tu plan;
      A1-bis: con pagos este mes, el interés de este mes de cada deuda es el mismo de tu plan (F.ii, de monthEnd); desde el mes que viene, soloMin */
   let I=0,M=0,I1=0;const never=[];
