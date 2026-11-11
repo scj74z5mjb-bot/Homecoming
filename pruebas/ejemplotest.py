@@ -16,13 +16,18 @@ Qué hace:
        py_cuadra     = resolver_hacia_atras: el único entero i con i = round(tasa/1200 × (saldo del mes con i adentro))
   4. Imprime JSON por pago y termina con assert: guardado == app_regla == app_ya_pague == py_regla == py_cuadra,
      app_regla == py_regla siempre (la app y Python leen igual la regla), saldos que cierran y sin errores de consola.
+  5. Lo guardado es sample(): los pagos enteros y las deudas campo por campo, menos `color`, que sample() no trae.
+     El color se comprueba aparte (v7.114, spec 6bp.1 reglas 4 y 5, y 6bp.4.1 y 4): cada deuda guardada tiene `color`
+     entero y la deuda número i de la lista tiene el color i (el primero, en el orden del anillo, que nadie usa); con eso
+     son distintos entre sí y van de 0 a n-1. Si la app es anterior a la v7.114 (lo dice el caché de sw.js) el color no
+     aplica y ninguna deuda debe traerlo; desde la v7.114 es obligatorio: sin color, FALLA.
 
 Uso (desde cualquier carpeta):
   python3 ejemplotest.py [carpeta de la app]      # o APP=carpeta python3 ejemplotest.py
   Sin carpeta: usa app/ de esta misma rama (la carpeta de al lado de pruebas/). Antes estaba en docs/investigacion/2026-10-21/intereses-ejemplo/.
   CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome por defecto.
 """
-import asyncio, json, os, sys
+import asyncio, json, os, re, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, 'v7662'))
@@ -40,6 +45,34 @@ def carpeta_app():
     if os.environ.get('APP'):
         return os.path.abspath(os.environ['APP']), 'APP'
     return os.path.join(os.path.dirname(AQUI), 'app'), 'app/ de esta rama'
+
+
+def version_app(app_dir):
+    """El número N de 'homecoming-v7.N' en sw.js, o None si no se puede leer."""
+    try:
+        m = re.search(r"homecoming-v7\.(\d+)", open(os.path.join(app_dir, 'sw.js'), encoding='utf-8').read())
+        return int(m.group(1)) if m else None
+    except OSError:
+        return None
+
+
+def revisar_color(deudas, version):
+    """spec 6bp.1 reglas 4 y 5 (v7.114): devuelve (estado, fallas). Sin versión legible se exige color."""
+    cols = [d.get('color') for d in deudas]
+    if version is not None and version < 114:
+        if all('color' not in d for d in deudas):
+            return 'no aplica: app anterior a la v7.114, ninguna deuda trae color', []
+        return 'FALLA', [f'app v7.{version}, anterior a la v7.114, y hay deudas con color: {cols}']
+    fallas = []
+    for i, d in enumerate(deudas):
+        c = d.get('color')
+        if type(c) is not int:
+            fallas.append(f"color: la deuda {i} ({d.get('id')}) no tiene color entero: {c!r}")
+        elif c != i:
+            fallas.append(f"color: la deuda {i} ({d.get('id')}) tiene el color {c}, tenía que ser {i} (el primero que nadie usa, en el orden de la lista)")
+    if len(set(map(repr, cols))) != len(cols):
+        fallas.append(f'color: hay colores repetidos entre las deudas: {cols}')
+    return ('OK' if not fallas else 'FALLA'), fallas
 
 
 EN_APP = """()=>{
@@ -75,7 +108,9 @@ async def correr(app_dir):
         await pg.locator('[data-action="onb-demo"]').click()
         await pg.wait_for_timeout(400)
         guardado = json.loads(await pg.evaluate("localStorage.getItem(KEY)"))
-        igual_sample = await pg.evaluate("JSON.stringify(sample().payments)===JSON.stringify(S.payments)&&JSON.stringify(sample().debts)===JSON.stringify(S.debts)")
+        # las deudas se comparan sin `color` (v7.114: la app se lo pone al guardar, sample() no lo trae); el color va aparte
+        igual_sample = await pg.evaluate("""()=>{const sin=L=>JSON.stringify(L.map(d=>{const c={...d};delete c.color;return c;}));
+          return JSON.stringify(sample().payments)===JSON.stringify(S.payments)&&sin(sample().debts)===sin(S.debts);}""")
         r = await pg.evaluate(EN_APP)
         await ctx.close()
         await b.close()
@@ -107,13 +142,17 @@ def main():
         if abs(r['fin'][k] - r['hoy'][k]) > .005:
             fallas.append(f"{k}: «Ya pagué» hacia adelante termina en {r['fin'][k]}, el saldo de hoy es {r['hoy'][k]}")
     if not igual_sample:
-        fallas.append('lo guardado después de «Ver con datos de ejemplo» no es sample()')
+        fallas.append('lo guardado después de «Ver con datos de ejemplo» no es sample() (pagos, o deudas sin contar `color`)')
+    version = version_app(app_dir)
+    color, f_color = revisar_color(guardado['debts'], version)
+    fallas += f_color
     if errs:
         fallas.append(f'errores de consola: {errs}')
     malos = [f['id'] for f in filas if not f['ok']]
     out = dict(app=app_dir, origen=origen, reloj=RELOJ, pagos=filas,
                saldos_fin_ya_pague=r['fin'], saldos_hoy=r['hoy'], saldos_fin_python=bal_py,
-               guardado_es_sample=igual_sample, errores_consola=errs, pagos_que_no_cuadran=malos,
+               guardado_es_sample=igual_sample, version_app=version, color=color,
+               colores=[d.get('color') for d in guardado['debts']], errores_consola=errs, pagos_que_no_cuadran=malos,
                resultado='OK' if not fallas else 'FALLA', fallas=fallas)
     print(json.dumps(out, ensure_ascii=False, indent=1))
     assert pays, 'el ejemplo no trae pagos'
