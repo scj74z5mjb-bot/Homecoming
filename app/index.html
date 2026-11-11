@@ -2042,7 +2042,7 @@ function d1State(debts,budget,opt){const ym=(opt&&opt.ym)||localISO().slice(0,7)
   const att=orph.filter(toOf),un=orph.filter(p=>!toOf(p)),P=Math.round(un.reduce((a,p)=>a+(+p.total||0),0));
   const r={orph,att,un,toOf,P,mode:'none',A:[],R:0};if(!(P>0))return r;
   const own=d=>monthRegular(d,ym),st=debts.map(d=>({...d,balance:cents(d.balance+own(d).reduce((t,p)=>t+principalOf(p),advP(d,ym) /* v7.114 · 6bo.7 regla 3 */))})),cuoMin=st.reduce((a,d)=>a+(d.type==='cuotas'?dueMin(d):0),0);
-  r.A=debts.filter((d,i)=>d.balance>.005&&d.type!=='cuotas'&&!own(d).length&&!att.some(p=>toOf(p)===d.id));
+  r.A=debts.filter((d,i)=>balAdv(d,ym)>.005 /* v7.114 · 6bo.7 regla 9 (Revisión K3) · una deuda que el adelanto dejó en ₡0 sigue cubierta */&&d.type!=='cuotas'&&!own(d).length&&!att.some(p=>toOf(p)===d.id));
   const sumA=r.A.reduce((a,d)=>a+dueMin(d),0);r.R=B-cuoMin-P;r.mode=r.R<=0?'covered':r.R>=sumA?'share':'ask';return r;}
 /* v7.61 · spec 8d.1 · los pagos regulares de este mes a deudas que ya no están en la lista (no los de la deuda de la bienvenida), por deuda; goneSum: su suma, cada deuda redondeada a colones como su fila en «Cuánto va a cada deuda» */
 function goneOf(debts,D1,ym=localISO().slice(0,7)){const gone=Object.create(null);S.payments.forEach(p=>{if(!p.extra&&inMes(p,ym)&&!debts.some(d=>d.id===p.debt)&&!D1.att.includes(p))(gone[p.debt]=gone[p.debt]||[]).push(p);});return gone;}
