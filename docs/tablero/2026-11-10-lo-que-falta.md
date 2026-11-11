@@ -1,6 +1,6 @@
-# Lo que falta para la beta (11 nov, 03:20Z)
+# Lo que falta para la beta (11 nov, 03:25Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero) el 11 nov a las 03:20Z. **Faltan 32 filas.** La beta cierra la semana que viene (Wil, 06:47Z). En beta-prueba está la v7.113 (eb7fd82d) desde hoy; la v7.112 la probaste y funciona.
+Sale de `docs/PENDIENTES.md` (claude/tablero) el 11 nov a las 03:25Z. **Faltan 31 filas.** La beta cierra la semana que viene (Wil, 06:47Z). En beta-prueba está la v7.113 (eb7fd82d) desde hoy; la v7.112 la probaste y funciona.
 
 ## Ya decidiste (10 nov, 02:20Z)
 - P006 («¿Ya pagaste?») y P007 (el color) entran antes de la beta (06:47Z; cambia lo de las 02:20Z).
@@ -19,7 +19,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero) el 11 nov a las 03:20Z. **Faltan 3
 4. K067 y K069: céntimos con montos enormes y código muerto.
 5. Pruebas viejas que fallan desde antes de la v7.113: K074 (¿Y si…? sin vigilar por un texto viejo), K075 (₡1 de diferencia en un caso al azar), K077 y K078.
 6. K076: nombres de modelo que ya estaban en el repo.
-7. De tu revisión externa: K079 (avisar cuando no se guardó), K080 (Hoy sin deudas), K081 (aviso que tapa botones y foco), K082 (maquetas) y P040 (el peso, sin perder calidad).
+7. De tu revisión externa: K079 (avisar cuando no se guardó), K080 (Hoy sin deudas), K081 (aviso que tapa botones y foco), K082 (maquetas). El peso (P040) sigue para después: no hay recorte que no pierda calidad.
 
 ## Diseño, Narrativa y cierre
 - Diseño: P045 (navegación) y P104 (cajitas).
