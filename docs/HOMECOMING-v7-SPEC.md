@@ -2210,7 +2210,7 @@ Cada versión cierra igual: el spec antes que el código (6l U); un commit por c
 - Tu plan y la fecha quieta (v7.61) van antes del rediseño: PM14 «a» (12 oct).
 - **Excepción:** los dólares cambian la matemática y van casi de últimos porque son flexibles (alcance de la beta, 12 oct). Si entran, el rediseño se revisa con montos en dólares; el formato de montos se decide antes de la piel (v7.63).
 
-**Antes de pasar cualquier cosa a `main`:** `BETA=false` (U4, prueba 2, sobre lo que va a `main`), mirar Usage en Netlify y revisar el diff de `netlify.toml`: el `noindex` de la beta está en el de `beta-prueba` y `beta` (U1, prueba 6), y no puede viajar a `main` (la página de producción saldría fuera de los buscadores).
+**Antes de pasar cualquier cosa a `main`:** `BETA=false` (U4, prueba 2, sobre lo que va a `main`), mirar Usage en Netlify y revisar el diff de `netlify.toml`. ~~el `noindex` de la beta … no puede viajar a `main`~~ **Cambia el 11 nov (Wilmer, 02:33:52Z: «la app no quiero que salga en google, dejala así, acordate que esto se va a migrar a nativo»): el `noindex` SÍ viaja a `main` y se queda.** La app no sale en los buscadores. La beta pasa a `main` desde `beta-prueba`, nunca uniendo el PR #1 (trae la v7.51).
 
 **Queda para después de la primera tanda** (al día el 12 oct con el alcance que confirmó Wilmer en el chat Tablero): el respaldo con los paquetes 3–4 y el abogado; la prueba con 5 parejas; la quincena y la semana con su propio día de pago; `payday:30` para todos al salir de la bienvenida; los otros 14 stickers y los de inglés; dominó o bolinchas; la letra del iPhone (W12 «b»); la app nativa; el pen test; cobrar. Ya no están aquí: W11 (entra con el rediseño), «septiembre» (W36 «a»: la app ya lo dice), el presupuesto PRO (entra, PF1–PF6) y la idea de colones y dólares (flexible).
 
@@ -5546,6 +5546,14 @@ De dónde sale: Wilmer pidió el 27 oct «que las personas puedan escoger» el c
 9. **Lo que llega de otro teléfono o de un archivo:** `d.color` vale solo si es un entero de 0 a 5. Si no, se borra y la regla 4 le pone uno. Nunca rechaza el archivo. Con dos teléfonos, gana el último cambio, como los demás campos de la deuda.
 10. **Ninguna cifra cambia.** Solo cambia de qué color se pinta cada deuda.
 
+11. **Lo que el texto no fijaba y se decidió al construir (11 nov, proto/v7114-color):**
+   - «La línea de su historial» es la parte «Bajó la deuda» de la barra partida de la hoja de la deuda y su punto. El historial de todas las deudas y el de una deuda quitada siguen en `--accent`.
+   - En la tabla bajo el anillo, con más de 6 deudas, las que van en «Otras» tienen el punto gris, como su pedazo. En los demás lugares cada una tiene su color.
+   - La hoja «Color de {debt}» muestra 3 colores por fila, como la foto aprobada, con «en {group}» (texto que ya existe) debajo del color que otra deuda usa, y una tarjeta de muestra de la deuda. No hay texto nuevo.
+   - La regla 4 cuenta todas las deudas guardadas, también las pagadas, las compras a cuotas y «Faltan de anotar».
+   - La regla 5 guarda sin disparar el respaldo; los colores viajan con el siguiente cambio.
+   - El color no cuenta para la huella de los datos (`dataSig`): poner color a datos viejos no reinicia Armá tu plan.
+
 ### 6bp.2 · Textos (aprobados con W)
 | Clave | ES | EN |
 |---|---|---|
@@ -5866,7 +5874,7 @@ Garantía: cada punto con cifra lleva una prueba que falla con la v7.113 y Revis
 
 ### 6bn.9 · «Lo que sobra»: la persona elige (Wilmer, 11 nov 01:55:36Z «ofrezcámosle a la persona si R o T por que depende de su escenario económico», y 02:11:46Z «Ok perfecto» a la forma)
 - **Cuándo sale:** en la sugerencia del aguinaldo, debajo de sus filas, cuando las dos cosas pasan: (a) a la parte de la deuda le sobra algo, `sobra = round(resto × 7 ÷ 10) − deuda` > 0 (lo que 6bn.7 o el saldo dejaron fuera; sin deudas con saldo, `deuda` es 0 y sobra todo el 70 %, así que dos pantallas iguales, sin fila «A …», se portan igual; revisor, 11 nov, hallazgo 1); y (b) al ahorro todavía le falta para 3 meses de lo básico después de su fila, `falta = max(0, cents(3 × lo básico − ahorro de hoy)) − ahorro sugerido`, redondeado, > 0.
-- **Qué es:** el rótulo «Lo que sobra» con el monto de `sobra` a la derecha (para que se vea cuánto se mueve; revisor, hallazgo 2) y dos botones de 44 px de alto o más: «Para vos» y «A tu ahorro» (los textos de sus filas). Uno está marcado. Tocar el otro lo marca, la sugerencia se rehace en el momento y la hoja sigue abierta.
+- **Qué es:** el rótulo «Lo que sobra» con el monto `min(sobra, falta)` a la derecha: lo que de verdad se mueve si se elige «A tu ahorro» (revisor, hallazgo 2; Revisión J1, 11 nov: con el ahorro cerca de su tope, `sobra` sola decía ₡115,500 y se movían ₡30,000) y dos botones de 44 px de alto o más: «Para vos» y «A tu ahorro» (los textos de sus filas). Uno está marcado. Tocar el otro lo marca, la sugerencia se rehace en el momento y la hoja sigue abierta.
 - **«Para vos» (R, el de siempre):** las filas son las de 6bn.7.
 - **«A tu ahorro» (T):** `pasa = min(sobra, falta)`. «A tu ahorro» suma `pasa`; «Para vos» resta `pasa`. «A {name}» no cambia. La suma sigue siendo el aguinaldo.
 - **Sin elegir:** «Para vos». La elección se guarda (`S.aguiSobra = 'fund'`; cualquier otro valor cuenta como «Para vos»). Vale para los años siguientes hasta que se cambie. Es de este teléfono: no está en `SH_KEYS`, así que no viaja por el respaldo a la pareja. Un archivo o un estado con otro valor cuenta como «Para vos» (no hace falta validarlo en `okFile`). «Borrar todo» lo borra con todo lo demás. Con «A tu ahorro» guardado pero sin el control a la vista (no sobra o al ahorro no le falta), las filas son las de 6bn.7.
@@ -5939,7 +5947,7 @@ Lo que toca una cifra (6bl.1, 6bl.2 y 6bl.3) lleva la garantía: una referencia 
 1. **La función del respaldo sale de lo publicado** (Wilmer, 10 nov 02:28:02Z). `netlify/functions/sync.mjs` pasa a `servidor/pausa/sync.mjs`, sin cambiar su contenido (la ruta de su `import` sigue sirviendo). Netlify publica solo lo que está en `netlify/functions/`. Razones: el respaldo no va en la beta («lo del respaldo nel», 14 oct) y la función acepta paquetes sin cuenta y sin límite. Vuelve con el respaldo, con `bovedatest.mjs`. **Cambia U1:** la bóveda ya no queda publicada «lista para cuando el respaldo vuelva»; sus pruebas 1 y 2 quedan en pausa. `cal.mjs` se queda: la app la usa en `/api/cal/`.
 2. **`presupuesto.html` sale de lo publicado** (U1, 6 oct). Pasa a `borradores/presupuesto.html`, sin cambios. Error: U1 lo quitaba de `beta-prueba` en la v7.57, pero `beta-prueba` lo sigue publicando (el 10 nov, `curl -sI …/presupuesto.html` da 200). Va al registro de errores. Las cuatro pruebas que lo abren (`presupuestocheck.py`, `presupuestotest.py`, `v751/v750-1.py` y `v751/v750-3.py`) pasan a la ruta nueva.
 3. **Tres cabeceras en `netlify.toml`** (solo en `beta-prueba` y lo que sale de ella; U1 prueba 6), en `[[headers]]` con `for = "/*"` y `[headers.values]`:
-   - `X-Robots-Tag = "noindex"`: que los buscadores no guarden el enlace de prueba. **No viaja a `main`** (l. 2213).
+   - `X-Robots-Tag = "noindex"`: que los buscadores no guarden el enlace de prueba. **Desde el 11 nov también va en `main`** (Wilmer: la app no sale en Google; ver «Antes de pasar cualquier cosa a `main`»).
    - `X-Frame-Options = "DENY"`: que otra página no pueda meter la app en un marco. La app no usa marcos (cero `<iframe>` en `app/`).
    - `X-Content-Type-Options = "nosniff"`: que el navegador no adivine el tipo de un archivo.
    - La CSP no entra: la decide Wilmer.
