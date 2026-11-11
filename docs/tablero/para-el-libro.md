@@ -700,3 +700,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 05:51:05Z (cmsg_0133ZathTTJuAGqCPyYETvPG7QCH83mftrnUckZqUN7Dmg): «j1 dale a la recomendacion que nos permita tener la la mate mas exacta correcta que usuario espere ver y no un monto inventado». V: «Lo que sobra» muestra lo que de verdad se mueve (P125).
 - 06:31:55Z (cmsg_0133ZathTTJuAGqCPyYETvPGFeGCzoyqpp11frietiQvSK): «si no definitivo m5 SIN imagenes / si a los nombres de los colores». M5 sin dibujos (K082); nombres de los 12 colores aprobados (P126).
 - 14:30:34Z (cmsg_0133ZathTTJuAGqCPyYETvPGGsWUvKwv4aXE8C7xG6wtZ6): «q». En Hoy, del 1 nov al 20 dic, primero el paso más urgente y debajo el aguinaldo (P125; reemplaza la C).
+- 14:33:08Z (cmsg_0133ZathTTJuAGqCPyYETvPG31mjx9GCN4S2a4THyNFr9M): «si recomendados». Aprueba la regla de los pagos adelantados (6bo.7) y que «faltan 5» pase a «faltan 4» el día que adelanta una cuota (P006).
