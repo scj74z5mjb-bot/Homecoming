@@ -1,4 +1,4 @@
-# Lo que falta para la beta (11 nov, 01:55Z)
+# Lo que falta para la beta (11 nov, 01:55Z; P125 01:52Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero) el 11 nov a las 01:55Z. **Faltan 33 filas.** La beta cierra la semana que viene (Wil, 06:47Z). En beta-prueba está la v7.113 (eb7fd82d) desde hoy; la v7.112 la probaste y funciona.
 
@@ -9,7 +9,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero) el 11 nov a las 01:55Z. **Faltan 3
 ## Te toca a vos (tandas 2 y 3, con fotos)
 - Ya contestaste: P006, el título Q «¿Ya pagaste?»; P007, el color en toda la app y uno predeterminado si no se elige (la directora lo lee como W).
 - P007: 1a (la barra del total sigue azul) y 1b (el color se elige en la hoja de la deuda).
-- P125, el aguinaldo: 3 (C o D, el consejo en Hoy) y 4 (restando o así).
+- P125, el aguinaldo: elegiste C en la 3. Falta la 4 (restando o así).
 - Con la pregunta lista: K001, K004, K017, K023, K025, K040, P005, P038 y K062.
 - Al final: P124, tu revisión con el otro LLM.
 

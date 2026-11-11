@@ -680,3 +680,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 
 ## 11 nov
 - 01:46:10Z (cmsg_0133ZathTTJuAGqCPyYETvPGNJrURui6ykAZuKuc3FAzCv): «2 Q … la 2Q, está bien». El título de «¿Ya pagaste?» es «¿Ya pagaste?» (P006). En el mismo mensaje: «La del color no la entendí. Quiero que el color se actualice en toda la aplicación y todo, en antes se elija, pero si no se elige, que hagan colores predeterminados. Creo que es lo más sencillo.» La directora lo lee como W (P007); quedan 1a y 1b. Del aguinaldo (3 y 4, P125): «no lo entendí tampoco».
+- 01:50:16Z (cmsg_0133ZathTTJuAGqCPyYETvPGEHBF2NfgqFKRfmNWWSHKBN): «C y que me recomiendas, restar?». En noviembre y diciembre, el consejo del aguinaldo sale primero en Hoy (P125, pregunta 3). La 4 todavía no tiene su sí.
