@@ -46,16 +46,18 @@ async def main():
     # 2) una sola hoja por deuda, desde todas partes, con «Cambiar» que vuelve
     ctx,pg,errs=await nueva()
     await pg.evaluate("tab='debts';render()"); await w(pg)
-    acts=await pg.evaluate("[...document.querySelectorAll('#view [data-id]')].filter(e=>S.debts.some(d=>d.id===e.dataset.id)).map(e=>e.dataset.action)")
+    # v7.114 · spec 6bq.5b 1 (M1): en la lista cada fila va dentro de .sw-row, que lleva data-id para deslizar y no se toca (sin data-action): solo cuentan los que tienen acción
+    acts=await pg.evaluate("[...document.querySelectorAll('#view [data-id][data-action]')].filter(e=>S.debts.some(d=>d.id===e.dataset.id)).map(e=>e.dataset.action)")
     R['debt_taps_all_dhist']=len(acts)>0 and all(a in ('dhist','pay') for a in acts)
-    await pg.click('#view .dcar-card >> nth=0'); await w(pg)   # v7.64 · 6m.4 c: la tarjeta del carrusel abre la hoja de la deuda; la fila de la lista abre la misma (abajo)
+    await pg.click('#view #dList .row-btn[data-action=dhist] >> nth=0'); await w(pg)   # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» solo en lista, la fila abre la hoja de la deuda (antes, v7.64 · 6m.4 c: la tarjeta del carrusel, .dcar-card)
     body=(await pg.inner_text('#sheetBody')).lower()
     R['debt_view_has_data']=all(x.lower() in body for x in ('Sus datos','Saldo','Tasa al año','Pago mínimo','Día que toca pagar','Historial de pagos'))  # spec 6l A (F3 · G0): para la deuda, «Día que toca pagar»   # v7.65 · spec 6n.9 d: sin el rótulo «Tu deuda» (dv_eb se quitó)
     await pg.evaluate("closeSheet(true);dList=true;render(true)"); await w(pg)
     await pg.click('#view .row-btn[data-action=dhist] >> nth=0'); await w(pg)
     R['list_row_opens_same_debt_view']=await pg.evaluate("SHCUR&&SHCUR.k.startsWith('hist:')&&!!document.querySelector('#sheetBody .dv')&&SH.length===0")
-    await pg.evaluate("closeSheet(true);dList=false;render(true)"); await w(pg)
-    await pg.click('#view .dcar-card >> nth=0'); await w(pg)
+    await pg.evaluate("closeSheet(true);render(true)"); await w(pg)   # v7.114 · spec 6bq.5b 1: ya no se vuelve al carrusel (antes: dList=false)
+    R['debts_list_only_6bq5b']=await pg.evaluate("!!document.querySelector('#view #dList')&&!document.querySelector('#view .dcar-card')")   # v7.114 · spec 6bq.5b 1: solo la lista
+    await pg.click('#view #dList .row-btn[data-action=dhist] >> nth=0'); await w(pg)   # v7.114 · spec 6bq.5b 1 (antes .dcar-card)
     await pg.click('#sheetBody .dv .rc-edit'); await w(pg)
     R['change_opens_form']=await pg.evaluate("!!document.querySelector('#sheetBody #dBal')")
     await pg.fill('#dBal','600000'); await pg.click('[data-action=debt-save]'); await w(pg)
@@ -292,7 +294,8 @@ async def main():
       await pg.evaluate("closeSheet(true);wiz=null")
       await pg.evaluate("closeSheet(true);tab='debts';render()"); await w(pg)
       # v7.66.4 · spec 6r.10 (Wilmer, 27 oct 01:15:21Z, «3 Matas»): «Debés en total» lleva las matas (clave deudas), ya no el reloj de arena
-      R[f'total_card_matas_{tema}']=await pg.evaluate("document.querySelector('#totalCard .fr-art img').src")==await src('deudas',v)
+      # v7.114 · spec 6bq.5b 6 (M5-1, Wilmer 11 nov 06:31:55Z): «Debés en total» ya no lleva dibujo (antes, 6r.10: las matas). Ninguna imagen visible en la tarjeta, y la tarjeta se ve con su cifra
+      R[f'total_card_sin_dibujo_6bq5b_{tema}']=await pg.evaluate("(()=>{const c=document.getElementById('totalCard');if(!c)return false;const r=c.getBoundingClientRect();const v=e=>{const q=e.getBoundingClientRect(),g=getComputedStyle(e);return q.width>0&&q.height>0&&g.visibility!=='hidden'&&g.display!=='none'};return r.width>100&&r.height>40&&!!c.querySelector('.big,.money')&&![...c.querySelectorAll('img,svg:not(.chev),.fr-art,.card-art')].some(v)})()")
       R[f'errors_art732_{tema}']=errs; await ctx.close()
     mapa=json.loads(linea[len('const WEBP='):-1])
     for k in ('tendedero','calc','domino','piggy'):
