@@ -5532,6 +5532,8 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 ## 6bo, v7.114 (11 nov) · «¿Ya pagaste?» (P006)
 
+> **Respuestas de Wilmer (11 nov):** título Q «¿Ya pagaste?» (01:46:10Z, «2 Q… está bien») y sí a los textos 2 a 7 (01:51:11Z, «si a los textos»). Falta su sí a 6bo.7 (la regla del mes, F1).
+>
 > Estado (11 nov): todo lo de esta sección ya lo decidió Wilmer (6bo.0), salvo el título de la tarjeta: Q «¿Ya pagaste?» (recomendada) o U «¿Ya pagaste lo que vence hasta el {date}?», preguntado el 10 nov. Los demás textos nuevos (6bo, textos 2–7) también esperan su sí. Nada de esto sube sin su respuesta.
 >
 > Revisión (11 nov, 00:47Z, `revision/v7114-6bo-regla-revision-2026-11-11.md`) halló 2 fallas altas (A1, A2) y 4 medias (A3 a A6) en la regla 6bo.7. Se arreglan en este texto con lo que Revisión propuso: 6bo.3 regla 7, 6bo.6 regla 3, 6bo.7 reglas 2, 3, 6, 8 y 10, y 6bo.13 casos 16 a 23. Falta otra vuelta de Revisión sobre esto y el sí de Wilmer a 6bo.7 antes del código de 6bo.7.
