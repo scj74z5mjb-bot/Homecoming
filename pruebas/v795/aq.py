@@ -15,6 +15,8 @@ recortes.json: el que menos difiere tiene que ser el esperado. `--p` es la posic
 guardado (fracción de la altura del dibujo entero). No se lee su valor de ningún lado: se exige que sea un número entre 0 y `--p`, y que lo que se ve calce con el
 original (si estuviera mal, la banda se vería corrida y la comparación de píxeles fallaría a 320 y a 440).
 
+v7.114 · spec 6bq.5b 6 (M5-1): la banda de la pila ya no se ve en Hoy. El caso «dibujos» pide que no se vea (0 × 0) y sigue leyendo de la página qué dibujo y qué
+recorte le toca a cada deuda; la comparación píxel por píxel no corre mientras no haya banda.
 Casos (SOLO=dibujos,tarjetas_ui,meses_tarjeta,meses_prestamo,cuotas_sin_nombre,cuotas_mezcla elige):
   dibujos           los 27 dibujos salen en la banda, cada uno en un mes y un puesto (con k deudas del tipo antes, en saldo 0), de día y de noche, a 440 y a 320:
                     su src es el WEBP de ese dibujo y tema, es otra imagen que la del otro tema, calza con el original, `--p` y `--a` según arriba.
@@ -221,7 +223,7 @@ async def leer(pg, con_pixeles=False):
     src = L.pop('src', '') if L.get('hay') else ''
     L['h'] = hash_de(src)
     L['largo'] = len(src)
-    if con_pixeles and L.get('hay') and L.get('rect'):
+    if con_pixeles and L.get('hay') and L.get('rect') and L['rect']['w'] > 0 and L['rect']['h'] > 0:   # v7.114 · spec 6bq.5b 6: sin banda a la vista no hay captura
         r = L['rect']
         L['png'] = await pg.screenshot(clip={'x': r['x'], 'y': r['y'], 'width': r['w'], 'height': r['h']}, full_page=True)
     return L
@@ -326,15 +328,20 @@ async def ver_dibujos(b, W, H, tema, variante, R, hashes):
         ok(R, f'control_{c}_arriba_la_pendiente', L['hay'] and L['nombre'] == nom and L['banda'] and L['img'], [L.get('nombre'), nom])
         hashes[et][id_] = L.get('h')
         ok(R, f'{c}_sale_en_la_banda', L.get('id') == id_ and L.get('tema') == tema, [L.get('id'), L.get('tema')])
-        if not L.get('png'):
-            ok(R, f'{c}_se_ve', False, 'sin captura de la banda')
-            continue
         p = pos_vertical(tema, id_)
+        pv, av = numero(L['p']), numero(L['a'])
+        # v7.114 · spec 6bq.5b 6 (M5-1, Wilmer 11 nov 06:31:55Z «definitivo m5 SIN imagenes»): la banda de la pila ya no se ve en Hoy. Antes aquí se pedía verla y
+        # se comparaba píxel por píxel; ahora se pide que no ocupe lugar (0 × 0). El dibujo que le toca a cada deuda (sale_en_la_banda, arriba) y su recorte
+        # (--p y --a) se siguen leyendo de la página. La comparación de píxeles de abajo queda para el día que la banda vuelva: sin captura no corre.
+        ok(R, f'{c}_la_banda_no_se_ve_6bq5b', bool(L.get('rect')) and L['rect']['w'] == 0 and L['rect']['h'] == 0, L.get('rect'))
+        if not L.get('png'):
+            ok(R, f'{c}_p_es_el_recorte', pv is not None and abs(pv - p) < 1e-4, [L['p'], p])
+            ok(R, f'{c}_a_entre_0_y_p', av is not None and -1e-9 <= av <= (pv if pv is not None else 0) + 1e-9, [L['a'], L['p']])
+            continue
         vis, dif, dif2 = el_que_se_ve(L['png'], tema, L['rect'], p)
         ok(R, f'{c}_se_ve_ese_dibujo_y_no_otro', vis == id_ and dif < 25 and dif * 2 < dif2, [vis, dif, dif2])
         mejor, dmejor = mejor_recorte(L['png'], id_, tema, L['rect'], p)
         ok(R, f'{c}_el_recorte_que_mejor_calza_es_el_de_recortes_json', abs(mejor - p) <= 0.0101, [mejor, p, dmejor, dif])
-        pv, av = numero(L['p']), numero(L['a'])
         ok(R, f'{c}_p_es_el_recorte', pv is not None and abs(pv - p) < 1e-4, [L['p'], p])
         ok(R, f'{c}_a_entre_0_y_p', av is not None and -1e-9 <= av <= (pv if pv is not None else 0) + 1e-9, [L['a'], L['p']])
     R['errores'].extend(errs)
