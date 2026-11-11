@@ -9,6 +9,12 @@ De la app solo se usa lo que ya expone la v7.82.1 y lo que 6z nombra:
 Cada comprobación es una llave `ok_*` de un caso; `ok_control_*` demuestran que el estado del caso es el que dice y que el lector ve lo que mide.
 Lo que no empieza con `ok_` es información (se imprime, no falla). Al final: {"resumen": "v783test", "fallan": [...]} y `assert`.
 
+v7.114 · spec 6bq.5b 5 (M5-2, Wilmer 11 nov 04:47:55Z): «Sin dibujos en Tu plata y Progreso. Se quitan los dibujos de esas dos pestañas [...]. Siguen en la
+bienvenida, en lo vacío, en las hojas y en los logros.» Y 6bq.5b 7: «Las pruebas viejas que buscan lo quitado se actualizan citando esta regla.» La tarjeta del
+ahorro de Progreso ya no lleva el chanchito: lo que 6z.2 pedía de él (uno solo, el del tema, arriba a la derecha, primero en el documento) pasa a «sin chanchito»
+(ok_*_sin_chanchito, ok_*_progreso_sin_chanchito: ninguna imagen de art('piggy') a la vista, ni de día ni de noche); el orden en el documento empieza en el rótulo.
+El resto de 6z (lugar, saldo grande, barra, botones, orden, Tu plata sin la tarjeta) no cambia.
+
 Cómo se lee 6z.2 (decisiones y dudas):
   · «Tarjeta del ahorro» en Tu plata = cualquier rótulo «Ahorro de emergencia» fuera de la tarjeta «Tu mes» (la fila mn_o_fund de «Tu mes» se queda y dice lo mismo),
     o la imagen del chanchito (la misma de art('piggy'), de día o de noche), o el saldo del ahorro (money(S.fund.balance)) en cualquier tamaño,
@@ -16,8 +22,8 @@ Cómo se lee 6z.2 (decisiones y dudas):
   · «Saldo grande» = un elemento visible con el texto money(S.fund.balance) y letra de 26 px o más (la tarjeta lo dice en 33,6 px; la cajita de Hoy, en 22 px o menos,
     y 6z.1 no la cambia: se imprime como información y no cuenta). Se cuenta en #view de las cuatro pestañas; las hojas (#sheet) y los avisos quedan fuera.
   · «En ese orden» = de arriba abajo y, en una misma fila, de izquierda a derecha (Agregué antes que Usé; Siguiente paso antes que Entradas y salidas), y también
-    en el orden del documento (lo que lee un lector de pantalla). El chanchito va primero en el documento y arriba a la derecha en la pantalla
-    (su centro a la derecha del centro de la tarjeta y su tope arriba del final del saldo). Las marcas 1, 2 y 3 meses cuentan como un bloque con la barra.
+    en el orden del documento (lo que lee un lector de pantalla). Hasta la v7.113 el chanchito iba primero en el documento y arriba a la derecha en la pantalla;
+    desde la v7.114 (spec 6bq.5b 5) no hay chanchito a la vista en la tarjeta. Las marcas 1, 2 y 3 meses cuentan como un bloque con la barra.
   · «La barra» = un elemento sin texto, ancho (≥ 50 % de la tarjeta), de 3 a 30 px de alto, con «bar» en la clase o role=progressbar.
   · «Lleva a Progreso con la tarjeta a la vista» = después de tocar la fila de verdad, tab == 'progress', sin hoja abierta, y el centro del rótulo y del saldo
     caen dentro de la tarjeta (elementFromPoint: la barra de pestañas de abajo no los tapa). Control a 320: sin bajar, la tarjeta no está a la vista.
@@ -31,7 +37,7 @@ Cómo se lee 6z.2 (decisiones y dudas):
   · Paridad: las llaves de I18N.es e I18N.en son las mismas, y ninguna de las dos tiene sav_how. Que nadie llame a t('sav_how') lo vigila la consola (t() avisa con console.error).
 
 Casos (SOLO=c01 o SOLO=c01,c04 corre algunos):
-  c00_control_lector   el lector de la tarjeta, con una tarjeta hecha aquí desde el spec, pasa; con Usé antes que Agregué, el chanchito a la izquierda y el saldo chico, falla justo en eso
+  c00_control_lector   el lector de la tarjeta, con una tarjeta hecha aquí desde el spec, pasa; con Usé antes que Agregué, el chanchito a la izquierda y el saldo chico, falla justo en eso (desde la v7.114 la tarjeta bien hecha no lleva chanchito y la mala sí: spec 6bq.5b 5)
   c01_matriz           320/390/440 × día/noche × es/en: Tu plata sin tarjeta del ahorro, subtítulo nuevo; Progreso con una tarjeta en su lugar, en orden; saldo grande una vez; nada fuera a 320
   c02_fila_tu_mes      la fila «Ahorro de emergencia» de «Tu mes» (una fila) lleva a Progreso con la tarjeta a la vista; 320/390/440 × día/noche × es/en
   c03_dos_filas        con un apartado a medias del mes: dos filas, y las dos llevan a Progreso con la tarjeta a la vista; 320/390/440 × es/en (día) y 390 noche
@@ -244,9 +250,8 @@ def juzgar(M, X, k, sin_basico=False):
         return G
     cw = c['rect'][2] - c['rect'][0]
     cx = (c['rect'][0] + c['rect'][2]) / 2
-    p = c['piggy']
-    G[f'ok_{k}_chanchito_del_tema'] = c['piggy_n'] == 1 and c['piggy_otro_tema'] == 0
-    G[f'ok_{k}_chanchito_arriba_a_la_derecha'] = bool(p and c['saldo']) and (p['r'][0] + p['r'][2]) / 2 > cx and p['r'][1] < c['saldo']['r'][3] and p['r'][2] <= c['rect'][2] + .5
+    # v7.114 · spec 6bq.5b 5 (M5-2): Progreso sin dibujos. Antes (6z.2): ok_*_chanchito_del_tema y ok_*_chanchito_arriba_a_la_derecha
+    G[f'ok_{k}_sin_chanchito'] = c['piggy_n'] == 0 and c['piggy_otro_tema'] == 0 and c['piggy'] is None
     G[f'ok_{k}_un_rotulo'] = c['n_rotulos'] == 1
     G[f'ok_{k}_saldo_grande'] = c['saldo'] is not None and (c['saldo_fs'] or 0) >= GRANDE
     if X['meses']:
@@ -270,7 +275,7 @@ def juzgar(M, X, k, sin_basico=False):
     pares = list(zip(seq, seq[1:]))
     malos = [f'{a[0]}>{b[0]}' for a, b in pares if not (_antes(a[1], b[1]) or (a[0] == 'barra' and b[0] == 'marcas' and a[1] and b[1] and a[1]['r'][1] <= b[1]['r'][1] + 2))]
     G[f'ok_{k}_en_orden_en_pantalla'] = not malos
-    dom = [('chanchito', p)] + seq
+    dom = seq   # v7.114 · spec 6bq.5b 5: sin chanchito, el orden del documento empieza en el rótulo
     malos_dom = [f'{a[0]}>{b[0]}' for a, b in zip(dom, dom[1:]) if not (a[1] and b[1] and a[1]['i'] < b[1]['i'])]
     G[f'ok_{k}_en_orden_en_el_documento'] = not malos_dom
     G[f'ok_{k}_nada_fuera_de_la_tarjeta'] = not c['fuera']
@@ -360,7 +365,7 @@ TARJETA_HECHA = "(a)=>{" + H + LEER_TARJETA + r"""
   const l=a.l,c=document.createElement('section');c.id='pt-sint';c.style.cssText='position:relative;margin:12px;padding:16px;background:#fff;color:#222;font:16px sans-serif';
   const pig=`<span style="position:absolute;${a.mal?'left':'right'}:12px;top:12px;width:56px;height:56px;display:block">${art('piggy').replace('<img','<img style="width:56px;height:56px"')}</span>`;
   const bA=`<button style="font:16px sans-serif">${l.add}</button>`,bU=`<button style="font:16px sans-serif">${l.use}</button>`;
-  c.innerHTML=pig+`<div>${l.eb_fund}</div><div style="font-size:${a.mal?16:34}px">${a.saldo}</div><p>${a.meses}</p>`+
+  c.innerHTML=(a.mal?pig:'')+`<div>${l.eb_fund}</div><div style="font-size:${a.mal?16:34}px">${a.saldo}</div><p>${a.meses}</p>`+
     (a.sinb?`<p>${l.need_ess}</p><button>${l.add_ess}</button>`:`<div class="bar" style="height:12px;width:100%;background:#ccc"></div><div style="display:flex;justify-content:space-between"><span>${l.m1}</span><span>${l.m2}</span><span>${l.m3}</span></div>`)+
     `<div style="display:flex;gap:8px">${a.mal?bU+bA:bA+bU}</div><div style="display:flex;gap:8px">${a.sinb?'':`<button>${a.sig}</button>`}<button>${l.ent}</button></div>`;
   view.appendChild(c);const o=leerTarjeta(c,a);c.remove();return o}"""
@@ -382,7 +387,7 @@ async def c00_control_lector(b):
             mal = await pg.evaluate(TARJETA_HECHA, dict(a, mal=True, sinb=False))
             J2, info2 = limpiar(juzgar(mal, X, 'x'))
             falla2 = sorted(k for k, v in J2.items() if not v)
-            esperado = sorted(['ok_x_chanchito_arriba_a_la_derecha', 'ok_x_saldo_grande', 'ok_x_en_orden_en_pantalla', 'ok_x_en_orden_en_el_documento'])
+            esperado = sorted(['ok_x_sin_chanchito', 'ok_x_saldo_grande', 'ok_x_en_orden_en_pantalla', 'ok_x_en_orden_en_el_documento'])
             G[f'ok_control_tarjeta_mala_falla_justo_en_eso_{tema}'] = falla2 == esperado
             med[f'mal_{tema}'] = {'falla': falla2, 'info': info2}
             sb = await pg.evaluate(TARJETA_HECHA, dict(a, mal=False, sinb=True))
@@ -432,7 +437,7 @@ async def revisar_progreso(pg, X, k, W, sin_basico=False):
     G[f'ok_{k}_progreso_una_sola_tarjeta'] = P['n_tarjetas'] == 1
     G[f'ok_{k}_progreso_entre_tu_lista_y_tus_logros'] = P['i_card'] >= 0 and P['i_card'] == P['i_lista'] + 1 and P['i_logros'] == P['i_card'] + 1
     G[f'ok_{k}_progreso_id_fundProg'] = bool(P['card']) and P['card']['id'] == 'fundProg'
-    G[f'ok_{k}_progreso_un_solo_chanchito'] = P['n_piggy_vista'] == 1
+    G[f'ok_{k}_progreso_sin_chanchito'] = P['n_piggy_vista'] == 0   # v7.114 · spec 6bq.5b 5 (antes, 6z.2: uno solo)
     J, info = limpiar(juzgar(P['card'], X, k, sin_basico=sin_basico))
     G.update(J)
     if W == 320:
