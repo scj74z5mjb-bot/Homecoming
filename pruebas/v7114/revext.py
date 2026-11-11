@@ -147,7 +147,7 @@ async def una_vez_h(nueva, lang, que, falla):
     despues = await pg.evaluate(GUARDADO[que])
     en_pantalla = await pg.evaluate("()=>({pays:S.payments.length,debts:S.debts.length,fund:S.fund.balance})")
     await ctx.close()
-    return {'vistos': vistos, 'log': [[x[0] - log[0][0]] + x[1:] for x in log], 'antes': antes, 'despues': despues, 'pantalla': en_pantalla, 'errores': errs}
+    return {'vistos': vistos, 'log': [[x[0] - (log[0][0] if log else 0)] + x[1:] for x in log], 'antes': antes, 'despues': despues, 'pantalla': en_pantalla, 'errores': errs}
 
 
 def caso_h(lang, que):
@@ -168,8 +168,11 @@ def caso_h(lang, que):
         t0 = next((x[0] for x in f['log'] if x[1] and x[3] == err), None)
         en_ventana = [x[3] for x in f['log'] if x[1] and t0 is not None and x[0] - t0 <= 1500]
         R['ok_falla_ningun_otro_aviso_en_1_5_s'] = t0 is not None and all(v == err for v in en_ventana)
-        # no es parte de la regla de 1,5 s del spec: lo que sale DESPUÉS de la ventana (un logro que se ganó solo en pantalla, no en el teléfono). Se informa, no se exige.
-        R['info_avisos_despues_de_la_ventana'] = [x[3] for x in f['log'] if x[1] and t0 is not None and x[0] - t0 > 1500 and x[3] != err]
+        # 6bq.1 (f2fdc361): un logro ganado mientras el teléfono no guarda no se anuncia, ni dentro de la ventana ni después (toda la espera, 4,8 s)
+        R['info_logros_vistos_con_falla'] = [x[3] for x in f['log'] if x[1] and x[2]]
+        R['ok_falla_ningun_logro_en_toda_la_espera'] = not any(x[1] and x[2] for x in f['log'])
+        if que == 'pago':   # control: sin la falla el mismo flujo sí anuncia su logro (si no, la condición de arriba no mediría nada)
+            R['ok_control_el_logro_si_sale'] = any(x[1] and x[2] for x in c['log'])
         if ok:
             R['ok_falla_sin_aviso_de_exito'] = not any(v.startswith(ok) for v in f['vistos'])
         R['errores'] = c['errores'] + f['errores']
