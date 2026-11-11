@@ -825,7 +825,7 @@ async def bienvenida(pg, debt, pay, sal):
     if await pg.locator('#onbName').count():
         await pg.click('[data-action=onb-skip]'); await quieto(pg, 250, 2500)
     for v in (debt, pay, sal):
-        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await quieto(pg, 250, 2500)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await quieto(pg, 250, 2500)
     await pg.click('[data-action=onb-h-skip]'); await quieto(pg, 250, 2500)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await quieto(pg, 250, 2500)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await quieto(pg, 400, 3000)

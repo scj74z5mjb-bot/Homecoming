@@ -28,7 +28,7 @@ async def main():
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
         # spec 6l A (F2) · la pregunta 3 dice salario, pensión, alquileres o negocio, sin «salario neto» ni «cargas sociales»; quincena y mes flojo en una línea debajo del campo
         R['q3_text']=await pg.evaluate("(()=>{const v=document.getElementById('view').innerText,n=document.querySelector('.onb-note3'),i=document.getElementById('onbIn');return v.includes('Salario, pensión, alquileres o tu negocio.')&&!/salario neto|cargas sociales/i.test(v)&&!!n&&n.textContent.includes('Quincena')&&n.getBoundingClientRect().top>i.getBoundingClientRect().bottom})()")
-        await pg.fill('#onbIn','1450000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
+        await pg.fill('#onbIn','1450000'); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
         # v7.66 · spec 6o.3 (U6): después de lo que te llega, «¿Cómo es tu semana de trabajo?» (Paso 4 de 4); 40 h son 173 al mes, las horas de antes
         R['hours_step']=await pg.evaluate("onbStep===5&&document.querySelector('.onb .eyebrow').textContent==='Paso 4 de 4'&&document.querySelectorAll('[data-action=onb-hw]').length===4")
         await pg.click('[data-action=onb-hw][data-h="40"]'); await pg.wait_for_timeout(250); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
@@ -49,6 +49,29 @@ async def main():
         R['demo_loads_sample']=await pg.evaluate("S.debts.length===3&&!document.body.classList.contains('onb-mode')")
         R['plural']=await pg.evaluate("[t('wi_months',{n:1}),t('n_months',{n:1}),t('n_months',{n:11}),(S.lang='en',t('n_months',{n:1})),(S.lang='es','')]")
         R['errors_es']=errs; await ctx.close()
+        # v7.114 · spec 6bo.8 a: «Día de pago» junto a lo que te llega; vacío o raro no deja seguir y dice wz_err_due; «15» sigue y queda en S.payday
+        ctx,pg,errs=await newpage()
+        await pg.evaluate("onbData.debt=1000000;onbData.pay=50000;onbStep=4;render()"); await pg.wait_for_timeout(400)
+        R['day_field']=await pg.evaluate("document.querySelectorAll('#onbDay').length===1&&document.querySelector('label[for=onbDay]').textContent.trim()===t('f_payday')")
+        await pg.fill('#onbIn','900000')
+        err_due=await pg.evaluate("t('wz_err_due')"); R['day_err_text']=err_due
+        R['day_err_text_ok']=err_due=='El día que toca pagar va del 1 al 31.'
+        R['day_rejected']={}
+        for dia in ('','0','32','1a'):
+            if await pg.locator('#onbDay').count(): await pg.fill('#onbDay',dia)
+            await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+            R['day_rejected'][repr(dia)]=await pg.evaluate("[onbStep,document.getElementById('onbErr').textContent]")
+        R['day_rejected_ok']=all(v[0]==4 and v[1]==err_due for v in R['day_rejected'].values())
+        R['day_rejected_ok']=R['day_rejected_ok'] and await pg.locator('#onbDay').count()==1
+        if await pg.locator('#onbDay').count(): await pg.fill('#onbDay','15')
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
+        R['day_15_advances']=await pg.evaluate("onbStep===5")
+        await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(400)
+        await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150)
+        if await pg.locator('#tourSkip').count(): await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
+        R['day_saved_15']=await pg.evaluate("S.payday===15&&JSON.parse(localStorage.getItem(KEY)).payday===15")
+        R['errors_day']=errs; await ctx.close()
+        assert R['day_field'] and R['day_err_text_ok'] and R['day_rejected_ok'] and R['day_15_advances'] and R['day_saved_15'] and not R['errors_day'],{k:v for k,v in R.items() if k.startswith('day_') or k=='errors_day'}   # v7.114 · spec 6bo.8 a
         # underwater edge: payment below the monthly interest
         ctx,pg,errs=await newpage()
         await pg.evaluate("onbData.debt=10000000;onbData.pay=50000;onbData.sal=600000;onbStep=6;render()"); await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(400)   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)

@@ -75,7 +75,7 @@ async def caso(nueva):
     pasos = []
     for v in ('1000000', '50000', '650000'):
         pasos.append(re.search(r'Paso \d de \d', await vista(pg), re.I) and re.search(r'Paso \d de \d', await vista(pg), re.I).group(0).capitalize())   # el rótulo va en mayúsculas por CSS
-        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
     pasos.append(re.search(r'Paso \d de \d', await vista(pg), re.I) and re.search(r'Paso \d de \d', await vista(pg), re.I).group(0).capitalize())   # el rótulo va en mayúsculas por CSS
     R['info_9'] = pasos
     R['ok_9_contador'] = pasos == ['Paso 1 de 4', 'Paso 2 de 4', 'Paso 3 de 4', 'Paso 4 de 4']
@@ -190,8 +190,8 @@ async def caso(nueva):
     ctx, pg, errs = await nueva(390, 844)
     await pg.click('[data-action=onb-next]'); await esperar(pg, 350); await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     for v in ('1000000', '90000'):
-        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
-    await pg.fill('#onbIn', '80000'); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.fill('#onbIn', '80000'); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
     t5 = await vista(pg)
     R['ok_5a_avisa_en_plata'] = E['ob_warn_pay'] in t5 and E['ob_h_q'] not in t5
     await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
@@ -258,7 +258,7 @@ async def caso(nueva):
     for hw in (113, 'abc', 'NaN', {'a': 1}):
         ctx, pg, errs = await nueva(390, 844)
         await pg.goto(BASE + '/manifest.webmanifest')
-        await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k+'.onb',v)}", [KEY_POR_DEFECTO, json.dumps({'s': 6, 'd': {'debt': 1000000, 'pay': 50000, 'sal': 650000, 'name': '', 'hw': hw}, 'l': 'es'})])
+        await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k+'.onb',v)}", [KEY_POR_DEFECTO, json.dumps({'s': 6, 'd': {'debt': 1000000, 'pay': 50000, 'sal': 650000, 'name': '', 'hw': hw, 'day': '15'}, 'l': 'es'})])   # v7.114 · spec 6bo.8 a.5: sin día el borrador vuelve a la pregunta del día; con el 15 sigue midiendo las horas raras
         await pg.goto(APP); await esperar(pg, 900)
         if await en_rev(pg) or E['ob_h_q'] not in await vista(pg):
             malos.append(str(hw))

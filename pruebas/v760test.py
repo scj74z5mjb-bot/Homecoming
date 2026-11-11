@@ -673,6 +673,7 @@ async def m_10(E, o):
     vistos = await teclear(P, '#onbIn', '40000'); o.eq('bienvenida · pago · se ve', vistos[-1], '40,000')
     await adelante(P)
     vistos = await teclear(P, '#onbIn', '1450000'); o.eq('bienvenida · salario · se ve', vistos[-1], '1,450,000')
+    await P.pg.fill('#onbDay', '15')   # v7.114 · spec 6bo.8 a: lo que te llega pide el día de pago
     await adelante(P, 600)
     await P.pg.click('[data-action=onb-h-skip]'); await P.esperar(600)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes)
     esperado_h = await P.ev("()=>hrs(400000/(1450000/173))")
