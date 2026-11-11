@@ -261,7 +261,8 @@ async def c_bordes(b):
     es = await pg.evaluate("()=>I18N.es")
     R['info_todo'] = {k: L.get(k) for k in ('titulo', 'bordes', 'ventana', 'imgs', 'mp')}
     ok(R, 'control_todo_pagado_titulo', L['titulo'] == es['focus_done_t'], L['titulo'])
-    ok(R, 'control_todo_pagado_ventana', bool(L['ventana']) and L['ventana']['h'] > 20 and L['ventana']['w'] > 100, L['ventana'])
+    # spec 6bq.5b 6 (M5-1, Wilmer 11 nov 06:31:55Z): «Tu próximo pago» sin dibujo. Antes aquí se pedía la ventana (.fr-art) de más de 20 × 100; ahora, que no se vea.
+    ok(R, 'todo_pagado_sin_ventana', not L['ventana'] or (L['ventana']['h'] == 0 and L['ventana']['w'] == 0), L['ventana'])
     ok(R, 'todo_pagado_sin_bordes', L['bordes'] == [] and L['banda'] is None, [L['bordes'], L['banda']])
     ok(R, 'todo_pagado_sin_dibujo', L['imgs'] == 0 or L['id'] is None, L['srcCorto'])
     await ctx.close()
@@ -625,6 +626,18 @@ async def c_recorte(b):
     """6ai.3.3, 6ai.3.4 y 6ai.5: de día el dibujo de día, de noche el de noche (otra imagen); t3, t5 y t8 con su recorte de noche, los otros
     13 con el de día; banda de 118 px de borde a borde, fundida abajo al fondo de la tarjeta; 92 px con body.compacta y el mismo recorte."""
     R = {}
+    # spec 6bq.5b 6 (M5-1, Wilmer 11 nov 06:31:55Z): la banda de la pila ya no se ve, así que el recorte (6ai.3.3, 6ai.3.4, 6ai.5) no se puede medir en la app. Lo que
+    # se comprueba ahora es que no se vea, de día y de noche, normal y compacta. Lo de abajo queda para el día que la banda vuelva: no corre.
+    R['errores'] = []
+    for W, H, tema in ((440, 956, 'light'), (440, 956, 'dark'), (320, 568, 'light'), (390, 699, 'dark')):
+        ctx, pg, errs = await abrir(b, W, H, est_n(3), tema=tema)
+        L = await leer(pg)
+        k = f'{W}x{H}_{"noche" if tema == "dark" else "dia"}'
+        R['info_' + k] = {'banda': L['banda'], 'id': L['id'], 'compacta': L['compacta']}
+        ok(R, f'control_{k}_hay_tarjeta_con_ya_pague', bool(L['hay']) and bool(L['bot']), L['bot'])
+        ok(R, f'{k}_la_banda_no_se_ve', not L['banda'] or (L['banda']['h'] == 0 and L['banda']['w'] == 0), L['banda'])
+        await ctx.close(); R['errores'] += errs
+    return R
     orig = originales()
     ok(R, 'control_originales_de_diseno', bool(orig), 'no se encontraron los dibujos originales (PILA_ORIG o git archive 904d35f9)')
     if not orig:
@@ -682,8 +695,8 @@ async def c_medidas(b):
     ctx, pg, errs = await abrir(b, 320, 568, est_n(3))
     L = await leer(pg)
     R['info_320'] = {'boton': L['bot'], 'tabs': L['tabsTop'], 'compacta': L['compacta'], 'banda': L['banda'] and L['banda']['h']}
-    ok(R, 'ya_pague_entero_a_320x568', bool(L['bot']) and L['bot']['top'] >= 0 and L['bot']['bottom'] <= L['tabsTop'] and L['id'] is not None and L['banda']['h'] > 0,
-       R['info_320'])
+    ok(R, 'ya_pague_entero_a_320x568', bool(L['bot']) and L['bot']['top'] >= 0 and L['bot']['bottom'] <= L['tabsTop'] and L['id'] is not None and (not L['banda'] or L['banda']['h'] == 0),
+       R['info_320'])   # spec 6bq.5b 6 (M5-1, Wilmer 11 nov 06:31:55Z): antes pedía además la banda a la vista (alto > 0); ahora, que no se vea
     await ctx.close(); R['errores'] = list(errs)
     for W, H in ((320, 568), (390, 844), (440, 956)):
         for tema in ('light', 'dark'):
@@ -790,15 +803,16 @@ async def c_compacta(b):
         m = await medir_compacta(pg)
         await ctx.close(); R['errores'] += errs
         R['info_' + k] = m
-        ok(R, f'control_{k}_es_compacta', bool(m) and m['compacta'] and m['bh'] is not None and abs(m['bh'] - 92) < .6, m)
-        ok(R, f'{k}_banda_pegada_arriba', bool(m) and m['dy'] is not None and m['dy'] <= 1, m and m['dy'])
+        # spec 6bq.5b 6 (M5-1, Wilmer 11 nov 06:31:55Z): la banda no se ve. Antes: banda de 92 y pegada arriba (dy <= 1); ahora: compacta y banda de 0 de alto.
+        ok(R, f'control_{k}_es_compacta', bool(m) and m['compacta'], m)
+        ok(R, f'{k}_sin_banda', bool(m) and not m['bh'], m and m['bh'])
         ok(R, f'{k}_relleno_cero', bool(m) and all(x == '0px' for x in m['pad']), m and m['pad'])
     ctx, pg, errs = await abrir(b, 440, 956, est_n(3))
     m = await medir_compacta(pg)
     await ctx.close(); R['errores'] += errs
     R['info_normal_440'] = m
-    ok(R, 'control_normal_no_es_compacta', bool(m) and not m['compacta'] and abs(m['bh'] - 118) < .6, m)
-    ok(R, 'control_normal_banda_pegada_y_relleno_cero', bool(m) and m['dy'] <= 1 and all(x == '0px' for x in m['pad']), m)
+    ok(R, 'control_normal_no_es_compacta', bool(m) and not m['compacta'], m)   # spec 6bq.5b 6 (M5-1, Wilmer 11 nov 06:31:55Z): antes, además, banda de 118
+    ok(R, 'control_normal_sin_banda_y_relleno_cero', bool(m) and not m['bh'] and all(x == '0px' for x in m['pad']), m)
     return R
 
 

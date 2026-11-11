@@ -70,7 +70,7 @@ HOJAS = [
     ('ya_pague', 'today', '#view [data-action=pay]'),
     ('plata_extra', 'today', '#view [data-action=extra]'),
     ('debes_en_total', 'debts', '#view [data-action=total]'),
-    ('una_deuda', 'debts', '#view .dcar-card'),   # v7.64 (6m.4 c): «Tus deudas» arranca en carrusel; la tarjeta de una deuda abre su hoja (antes: la fila .row-btn de la lista)
+    ('una_deuda', 'debts', '#view #dList .row-btn'),   # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» solo en lista; la fila de una deuda abre su hoja (antes, v7.64 · 6m.4 c: la tarjeta del carrusel, .dcar-card)
     ('y_si', 'debts', '#view [data-action=whatif]'),
     ('pago_al_mes', 'debts', '#view [data-action=budget]'),
     ('lo_basico', 'savings', '#view [data-action=ess]'),

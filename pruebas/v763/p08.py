@@ -3,7 +3,7 @@ en «Pagos de este mes», la flechita va pegada al nombre de la deuda.
 
 Qué mide: a 390, 360 y 320 px de ancho (alto 844), de día, cada «›» que se ve en:
   - las cuatro pestañas, Ajustes y la hoja «Más» de Ajustes;
-  - las hojas «Lo que debés, deuda por deuda» (data-action=total), una deuda (la tarjeta del carrusel de Deudas, .dcar-card; v7.64, 6m.4 c), ¿Y si…?, lo básico, entradas y salidas,
+  - las hojas «Lo que debés, deuda por deuda» (data-action=total), una deuda (la fila de la lista de Deudas, #dList .row-btn; v7.114, spec 6bq.5b 1: ya no hay carrusel), ¿Y si…?, lo básico, entradas y salidas,
     el gasto del año (yearly-view) y el camino (way).
   Fuera de una cajita: el borde derecho del «›» = ancho − 43 (±1 px). Esto incluye «¿Cómo funciona esta pantalla?», que hoy está fuera de una
   tarjeta, y las filas de «Cuánto va a cada deuda este mes», que hoy terminan en 332 (la caja que «pierde borde y relleno»).
