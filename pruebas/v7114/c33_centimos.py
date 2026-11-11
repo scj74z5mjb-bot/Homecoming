@@ -8,8 +8,9 @@ En cada caso se mira en pantalla (ES, 390 px, reloj fijo 5 dic 2026):
   (b) «Anotar un pago extra» (el botón «Me cayó plata extra» de Hoy) viene con Grande marcada en «¿A cuál deuda?»;
   (c) ¿Y si…? «Pongo un pago extra» con ₡300,000: no nombra a Chica ni dice «₡1»;
   (d) con Chica como única deuda (pago al mes ₡200,000: la termina este mes), «Pongo un pago extra» no sale (8d.5): ni la ficha ni el campo.
-Caso 'control_sigue_nombrada': una deuda a la que el plan del mes NO termina se sigue nombrando en los tres lugares (lo que 6bn.2 no puede cambiar). El caso
-literal de H6 (resto de céntimos SIN fila) no se puede armar con un estado guardado: toda deuda con saldo tiene su fila de ₡1 o más (ver la nota del caso).
+Caso 'control_sigue_nombrada': una deuda a la que el plan del mes NO termina se sigue nombrando en los tres lugares (lo que 6bn.2 no puede cambiar). El caso 'h6_sinfila'
+arma H6 (resto de céntimos SIN fila, Revisión P1): Cara ₡500,000 al 48 % y Centimos ₡0.40 al 10 % con pago del mes ₡0 (la hoja «Cambiar» de Deudas deja guardar ₡0 en una
+tarjeta), avalancha, ₡40,000 al mes; ¿Y si…? con ₡2,000,000 tiene que decir «₡1 a Centimos». Falla sin la guarda `x&&` de `wiNeed` (mutante m2b).
 Las expectativas vienen del spec 6bn.2, no del JS de la app. Falla con la v7.113 en las tasas de Chica de 25, 36, 40 y 42,52 %.
 Usa assert; imprime un JSON por caso; SOLO=caso (o varios, con coma) corre esos. App: primer argumento o APP=. Ayudantes de v766 y aguinaldo.py.
 """
@@ -104,8 +105,8 @@ async def caso_control_sigue_nombrada(nueva):
     """Control: una deuda a la que el plan de este mes NO termina sí se nombra (el arreglo de 6bn.2 no puede apagar el nombre de todas). Mismo caso del spec con el
     pago al mes apenas sobre los mínimos (₡800,000; los mínimos suman ₡787,886.26): Chica recibe solo su mínimo y le falta casi todo; con la tasa de Chica en 25, 36 y 42,52 % (las que fallan arriba)
     la hoja del aguinaldo dice «A Chica», «Anotar un pago extra» trae Chica marcada y ¿Y si…? la nombra.
-    Nota (H6 literal): con la app de hoy toda deuda con saldo tiene su fila de ₡1 o más este mes, así que «resto de céntimos SIN fila» no se arma con estado
-    guardado; el control prueba lo que sí se puede: que nombrar a una deuda con falta real sigue igual."""
+    Nota (H6): el resto de céntimos SIN fila sí se arma (la hoja «Cambiar» de Deudas guarda un pago del mes de ₡0 en una tarjeta; con avalancha lo de más va a la
+    de tasa más alta y la de céntimos queda sin fila): lo prueba el caso 'h6_sinfila'. Este control prueba que nombrar a una deuda con falta real sigue igual."""
     R = {}
     ctx, pg, errs = await nueva(390, 844, reloj=RELOJ)
     malos = {}
@@ -132,7 +133,37 @@ def tag(x):
     return ('%g' % x)
 
 
-CASOS = [(f'g{tag(g)}_c{tag(c)}', hacer_caso(g, c)) for g in TASAS_GRANDE for c in TASAS_CHICA] + [('control_sigue_nombrada', caso_control_sigue_nombrada)]
+async def caso_h6_sinfila(nueva):
+    """H6 (Revisión P1): Cara ₡500,000 al 48 % (mínimo ₡25,000) y Centimos ₡0.40 al 10 % con pago del mes ₡0; avalancha; ₡40,000 al mes. Lo de más va a Cara (tasa más
+    alta) y Centimos queda sin fila del mes; le faltan ₡0.40 más el interés, que se redondea a ₡1. ¿Y si…? con ₡2,000,000 tiene que decir «₡1 a Centimos». Se mira en dos
+    estados: (a) guardado con el pago del mes en ₡0; (b) llegando ahí por la hoja «Cambiar» de Deudas (pago del mes de ₡500 → ₡0 → Guardar), que es como se arma en la app."""
+    R = {}
+    ctx, pg, errs = await nueva(390, 844, reloj=RELOJ)
+
+    def e6(minimo):
+        return estado([deuda('a', 'Cara', 'card', 500000, 25000, 10, apr=48), deuda('b', 'Centimos', 'card', 0.4, minimo, 20, apr=10)], budget=40000,
+                      salary=3500000, essentials=400000, method='avalanche', payday=30, hours=173, fund={'balance': 0, 'monthly': 0}, lang='es', theme='light',
+                      cur='₡', name='Ana', tips=HOY_TIPS, toured=True)
+
+    await poner(pg, e6(0), espera=300)
+    chips, res = await abrir_ysi(pg, 2000000)
+    R['info_a_chips'] = chips; R['info_a_resultado'] = res
+    R['ok_a_ysi_dice_1_a_Centimos'] = bool(res) and '₡1 a Centimos' in res
+    await poner(pg, e6(500), espera=300)
+    await a_pestana(pg, 'debts'); await esperar(pg, 300)
+    await pg.evaluate("()=>shDebt('b')"); await esperar(pg, 400)
+    await pg.fill('#dMin', '0'); await pg.dispatch_event('#dMin', 'input')
+    await pg.click('[data-action="debt-save"]'); await esperar(pg, 500)
+    R['info_b_hoja_cerrada'] = not await pg.query_selector('#dMin')
+    chips, res = await abrir_ysi(pg, 2000000)
+    R['info_b_chips'] = chips; R['info_b_resultado'] = res
+    R['ok_b_ysi_dice_1_a_Centimos'] = bool(res) and '₡1 a Centimos' in res
+    R['errores'] = errs; await ctx.close()
+    return R
+
+
+CASOS = [(f'g{tag(g)}_c{tag(c)}', hacer_caso(g, c)) for g in TASAS_GRANDE for c in TASAS_CHICA] + [('control_sigue_nombrada', caso_control_sigue_nombrada),
+                                                                                                  ('h6_sinfila', caso_h6_sinfila)]
 
 if __name__ == '__main__':
     asyncio.run(correr_casos(CASOS, 'c33_centimos v7.114'))
