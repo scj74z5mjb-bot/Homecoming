@@ -126,7 +126,7 @@ async def main():
     ctx,pg,errs=await nueva()
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)  # spec 6l N: pantalla del nombre, Saltar
     for v in ('3500000','180000','950000'):
-      await pg.fill('#onbIn',v); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+      await pg.fill('#onbIn',v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
