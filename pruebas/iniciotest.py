@@ -243,8 +243,8 @@ async def restaurar(pg, ruta, aceptar=True):
 # ---------- casos ----------
 async def c1(nueva):
     """(1) bienvenida 100 000 → «+ Agregar una deuda» dos veces con 50 000 → «Todas mis deudas» ya no está y el total es 100 000, no 200 000."""
-    # v7.114 · spec 6bn.8: del 1 nov al 20 dic el paso «Tu aguinaldo» va primero en «Tus próximos pasos» y Hoy pinta uno solo, así que en esas fechas «Armá tu plan» no se ve en Hoy.
-    # El caso corre con reloj fijo fuera de esas fechas (6 oct) para seguir comprobando que la tarjeta «Armá tu plan» sigue en Hoy y en Deudas; 6bn.8 tiene su prueba aparte.
+    # v7.114 · spec 6bn.8 b (reemplaza a 6bn.8): del 1 nov al 20 dic «Armá tu plan» sigue primero en Hoy y el paso «Tu aguinaldo» sale debajo (dos pasos, 01 y 02).
+    # El caso corre con reloj fijo fuera de esas fechas (6 oct), donde Hoy pinta un solo paso, para comprobar que la tarjeta «Armá tu plan» sigue en Hoy y en Deudas; 6bn.8 b tiene su prueba aparte (v7114/agui_q.py).
     ctx, pg, errs = await nueva(reloj='2026-10-06T10:00:00-06:00'); R = {}
     await bienvenida(pg, '100000', '50000', '900000')
     R['antes'] = nombres((await estado(pg))['S'])
