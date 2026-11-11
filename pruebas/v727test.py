@@ -68,8 +68,9 @@ async def main():
     txt=await pg.inner_text('#view')
     R['plan_cmp_same_rule']=(cmp>=1)==('menos de intereses en total' in txt) and ('casi lo mismo' in txt)==(abs(cmp)<1)
     # v7.52 · ronda 2 de F3: en «Tus deudas», una deuda en ₡0 no dice «toca pagar el {día}» ni su cuota o mínimo; dice «Esta deuda ya está en cero.» (dh_zero). Las que tienen saldo siguen con «toca pagar el {día}» (spec 6l A, G0)
-    # v7.64 · spec 6m.4 c y d: «Tus deudas» arranca en carrusel (tarjetas .dcar-card, el día o «ya está en cero» en .dcar-sub) y «Ver todas en lista» trae las filas de siempre (.row-btn); la regla de F3 vale en las dos vistas
-    FILAS="(()=>{const f=(sel,sub)=>[...document.querySelectorAll(sel)].map(b=>{const d=S.debts.find(x=>x.id===b.dataset.id);return [d.balance>.005,d.type,b.querySelector(sub).textContent]});dList=true;render(true);const l=f('#view .row-btn[data-action=dhist]','.name small');dList=false;render(true);const c=f('#view .dcar-card','.dcar-sub');return {l,c}})()"
+    # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» muestra solo la lista (filas .row-btn de #dList); se quitaron el carrusel (.dcar-card) y el botón «Ver todas en lista» / «Ver de a una».
+    # La regla de F3 se lee en la lista tal como sale, sin tocar dList; «c» cuenta lo que quedara del carrusel o de su botón (tiene que ser 0). Antes (v7.64 · 6m.4 c y d) se leían las dos vistas
+    FILAS="(()=>{const f=(sel,sub)=>[...document.querySelectorAll(sel)].map(b=>{const d=S.debts.find(x=>x.id===b.dataset.id);return [d.balance>.005,d.type,b.querySelector(sub).textContent]});render(true);const l=f('#view #dList .row-btn[data-action=dhist]','.name small');const c=document.querySelectorAll('#view #dcar,#view .dcar-card,#view [data-action=dmode]').length;return {l,c}})()"
     def filas_ok(fs,cero,toca):
       z=[f for f in fs if not f[0]]; v=[f for f in fs if f[0]]
       return len(z)>=1 and len(v)>=1 and all(f[2]==cero for f in z) and all(toca in f[2] for f in v)
@@ -79,21 +80,23 @@ async def main():
     await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(200)
     fz_en=await pg.evaluate(FILAS)
     R['zero_debt_rows']={'es':fz2,'en':fz_en}
-    R['zero_debt_row_no_due']=all(filas_ok(fz[v],'Esta deuda ya está en cero.','toca pagar el ') and filas_ok(fz2[v],'Esta deuda ya está en cero.','toca pagar el ') and {f[1] for f in fz2[v] if not f[0]}=={'card','loan'} and not any('toca pagar' in f[2] for f in fz2[v] if not f[0]) for v in ('l','c'))
-    R['zero_debt_row_no_due_en']=all(filas_ok(fz_en[v],'This debt is already at zero.','due on the ') and not any('due on' in f[2] for f in fz_en[v] if not f[0]) for v in ('l','c'))
+    R['zero_debt_row_no_due']=all(filas_ok(fz[v],'Esta deuda ya está en cero.','toca pagar el ') and filas_ok(fz2[v],'Esta deuda ya está en cero.','toca pagar el ') and {f[1] for f in fz2[v] if not f[0]}=={'card','loan'} and not any('toca pagar' in f[2] for f in fz2[v] if not f[0]) for v in ('l',))
+    R['debts_solo_lista_6bq5b']=fz['c']==0 and fz2['c']==0 and fz_en['c']==0   # v7.114 · spec 6bq.5b 1 (M1): ni carrusel ni botón del modo, en español y en inglés
+    R['zero_debt_row_no_due_en']=all(filas_ok(fz_en[v],'This debt is already at zero.','due on the ') and not any('due on' in f[2] for f in fz_en[v] if not f[0]) for v in ('l',))
     # cierre (M1 del adversario 3 de F3): en inglés la fila de «Your debts» lleva el ordinal, como Tu plan, la lista del mes y la hoja («due on the 5th», no «due on the 5»),
     # también en las compras a cuotas; en español el número solo
-    await pg.evaluate("""S.debts=[1,2,3,11,12,13,21,22,23,31].map((n,i)=>({id:'o'+i,name:'D'+n,type:i===8?'cuotas':i%2?'loan':'card',balance:i===8?20000:90000,apr:i===8?0:24,min:10000,due:n,ins:0}));S.payments=[];S.budget=mins()+10000;dList=true;render()"""); await pg.wait_for_timeout(200)   # v7.64 · 6m.4 d: las filas de siempre están en «Ver todas en lista»
+    await pg.evaluate("""S.debts=[1,2,3,11,12,13,21,22,23,31].map((n,i)=>({id:'o'+i,name:'D'+n,type:i===8?'cuotas':i%2?'loan':'card',balance:i===8?20000:90000,apr:i===8?0:24,min:10000,due:n,ins:0}));S.payments=[];S.budget=mins()+10000;render()"""); await pg.wait_for_timeout(200)   # v7.114 · spec 6bq.5b 1 (M1): las filas de siempre son lo único que hay (antes, v7.64 · 6m.4 d: estaban en «Ver todas en lista» y se ponía dList=true)
     fo=await pg.evaluate("[...document.querySelectorAll('#view .row-btn[data-action=dhist]')].map(b=>{const d=S.debts.find(x=>x.id===b.dataset.id);return [d.due,d.type,b.querySelector('.name small').textContent]})")
     suf=lambda n:'th' if 10<=n%100<=20 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th')
     await pg.evaluate("S.lang='es';render()"); await pg.wait_for_timeout(200); fo_es=await pg.evaluate("[...document.querySelectorAll('#view .row-btn[data-action=dhist] .name small')].map(s=>s.textContent)")
-    await pg.evaluate("dList=false;render(true)"); fc_es=await pg.evaluate("[...document.querySelectorAll('#view .dcar-card .dcar-sub')].map(s=>s.textContent)")   # el carrusel (sin la compra a cuotas)
-    await pg.evaluate("S.lang='en';render(true)"); fc_en=await pg.evaluate("[...document.querySelectorAll('#view .dcar-card')].map(b=>[S.debts.find(x=>x.id===b.dataset.id).due,b.querySelector('.dcar-sub').textContent])")
+    # v7.114 · spec 6bq.5b 1 (M1): ya no hay carrusel; lo que decía su tarjeta («toca pagar el {día}» con el ordinal, v7.64 · 6m.4 c) lo dice solo la fila de la lista, que se comprueba abajo (debt_rows_ordinal_en)
+    fc_es=await pg.evaluate("document.querySelectorAll('#view #dcar,#view .dcar-card,#view [data-action=dmode]').length")
+    await pg.evaluate("S.lang='en';render(true)"); fc_en=await pg.evaluate("document.querySelectorAll('#view #dcar,#view .dcar-card,#view [data-action=dmode]').length")
     R['debt_rows_ordinal']={'en':fo,'es':fo_es}
     # spec 6l S (2, v7.56): la fila dice el día del mes; HOY es 28 de setiembre (30 días), así que la deuda del 31 dice «30th» / «el 30» (el dato sigue en 31)
     dm=lambda n:min(n,30)
     R['debt_rows_ordinal_en']=len(fo)==10 and any(f[1]=='cuotas' for f in fo) and all(f[2].endswith(f'due on the {dm(f[0])}{suf(dm(f[0]))}') for f in fo) and all(any(s.endswith(f'toca pagar el {dm(n)}') for s in fo_es) for n in (1,2,3,11,12,13,21,22,23,31))
-    R['debt_cards_ordinal']=len(fc_en)==9 and all(c.endswith(f'due on the {dm(d)}{suf(dm(d))}') for d,c in fc_en) and len(fc_es)==9 and all(any(s.endswith(f'toca pagar el {dm(n)}') for s in fc_es) for n in (1,2,3,11,12,13,21,22,31))   # v7.64 · 6m.4 c: la tarjeta del carrusel dice «toca pagar el {día}» con el mismo ordinal
+    R['debt_cards_ordinal']=fc_es==0 and fc_en==0 and await pg.evaluate("document.querySelectorAll('#view #dList .row-btn[data-action=dhist]').length")==9   # v7.114 · spec 6bq.5b 1 (M1): sin tarjetas del carrusel; las 9 deudas que no son compra a cuotas van en filas de #dList
     # ronda 2 (N3 del adversario): ¿Y si…? → Gasto sorpresa en inglés con un mes: «1 more month», no «1 more months»; con 2, plural; en español sigue «1 mes más»
     sp=await pg.evaluate("(()=>{const en=[wiMo(1),wiMo(2)];S.lang='es';const es=wiMo(1);S.lang='en';return [...en,es]})()")   # v7.65 · 6n.11 (T5): wi_surprise_part salió; los meses van en la cajita «Terminás después» (month_one con 1)
     R['surprise_one_more_month_en']=sp==['1 month','2 months','1 mes']
