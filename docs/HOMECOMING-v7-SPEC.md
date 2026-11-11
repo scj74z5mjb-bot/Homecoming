@@ -5792,12 +5792,24 @@ Garantía: cada punto con cifra lleva una prueba que falla con la v7.113 y Revis
 - `wiNeed` calcula lo que le falta a una deuda después de su fila del mes con el interés de «Ya pagué» (`estInterest`, al colón), y la fila sale del motor (interés al céntimo). Si el interés sube al colón, queda un resto de céntimos (por ejemplo ₡0.03) y `wiNeed` da ₡1. Entonces el aguinaldo, «Anotar un pago extra» y ¿Y si…? nombran a una deuda que el plan ya termina este mes («Chica»), solo con algunas tasas (25, 36, 40 y 42,52 % sí; 20, 30 y 49 % no).
 - Regla (la de 6t.7 punto 6 y 8e.7): **con su fila de este mes, un resto menor que ₡1 (`DEUDA_EN_CERO`) cuenta como 0.** Sin fila del mes, un resto de céntimos se sigue nombrando (H6).
 - Cambian juntas: la sugerencia del aguinaldo («A {name}»), la deuda marcada en «Anotar un pago extra», ¿Y si…? «Pongo un pago extra» (deja de decir «₡1 a Chica») y `moreNobody`. No cambian `targetDebt`, «Lo de más va a», las filas ni los montos.
+- **Lo que sí se mueve (Revisión, 11 nov, N1):** en ¿Y si…?, «Menos intereses» puede cambiar ₡1, para arriba o para abajo (3 de 1,032 estados, con ₡2,000,000). No es error: es 17c. ¿Y si…? calcula el plan después de anotar cada parte, y el ₡1 que ya no va a la deuda terminada va a la siguiente.
+- **El umbral vale 1 en las dos monedas (N2):** `DEUDA_EN_CERO` es 1. En dólares, un resto menor que $1 después de la fila del mes cuenta 0.
 - Caso de la prueba (diciembre 2026, bola de nieve, sin pagos): «Grande» ₡14,449,122.95, mínimo ₡781,087.46; «Chica» ₡99,928.03, mínimo ₡6,798.80; pago al mes ₡1,733,349.77. Con la tasa de Chica en 0, 20, 25, 30, 36, 36,5, 40, 42,52 y 49 %, «A …» dice siempre «A Grande». Falla con la v7.113 en 25, 36, 40 y 42,52 %.
 
 ### 6bn.3 · Tocar el paso «Tu aguinaldo» ya no cuenta el monto del año pasado como de este año (R2-08)
 - Hoy, tocar el paso con un monto de otro año lo marca como de este año aunque la persona salga con «Atrás» sin guardar, y la sugerencia sale con el monto viejo.
 - Ahora el paso abre «Cambiar» con el campo del aguinaldo vacío (como ya pide 6o.2 para un monto de otro año) y **solo guardar un monto lo cuenta como de este año**. Con «Atrás», nada cambia y el paso sigue en Hoy.
 - Lo decidí yo y se lo conté a Wilmer el 10 nov (la regla R2-08 nunca fue aprobada). No hay texto nuevo.
+
+### 6bn.5 · «A tu ahorro» redondea bien la mitad (C15; Revisión G1, 11 nov)
+- C15 dice `ahorro = round(min(max(0, 3 × lo básico − ahorro de hoy), round(A × 0,5)))`. Con céntimos, `3 × lo básico − ahorro` puede caer justo en ,5, y la computadora guarda 159,318.5 como 159,318.4999…: da 159,318 en vez de 159,319. Es la misma causa de 6bn.1. Revisión lo midió: 1,926 de 1,001,363 casos al azar en colones. La suma de las tres filas sigue exacta. Viene de antes de la v7.114.
+- Ejemplo: lo básico ₡95,624.45, ahorro ₡127,554.85, aguinaldo ₡400,000. Hoy: «A tu ahorro ₡159,318», «Para vos ₡72,205». Con C15: ₡159,319 y ₡72,204. En dólares (lo básico $1,527.80, ahorro $2,069.90, aguinaldo $6,000) cambian «A tu ahorro» ($2,513 → $2,514) y «A {name}» ($2,441 → $2,440).
+- Arreglo: la resta se lleva a céntimos antes de redondear, `max(0, cents(3 × lo básico − ahorro))`. No cambia la regla; la cumple.
+- Prueba: los dos casos de arriba, escrita aparte. Falla con la v7.114 de `48424533`.
+
+### 6bn.6 · Pregunta abierta para Wilmer (Revisión G2, 11 nov)
+- Si el plan de este mes ya termina todas las deudas que quedan, la hoja del aguinaldo igual sugiere «A {name}» a una de ellas. ¿Y si…? en el mismo estado no ofrece «Pongo un pago extra». Pasa en 36 de 1,032 estados de Revisión. Viene de antes.
+- Opciones: como hoy, o sin la fila «A …» (solo «A tu ahorro» y «Para vos», como ya pasa con una deuda de céntimos). Recomendada: sin la fila. No hay texto nuevo, pero «Para vos» crece. No se construye sin su respuesta.
 
 ### 6bn.4 · El spec al día
 - 6o.2 d decía que el paso sale desde «octubre»; sale del 1 de noviembre al 20 de diciembre (6f y el código). Corregido ahí.
