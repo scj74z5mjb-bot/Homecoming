@@ -5649,7 +5649,9 @@ Wilmer, 11 nov 05:18:26Z: «usemos I2 en fila es la que vive». Maqueta: `/mnt/p
 6. **Accesibilidad.** Cada color contra la tarjeta: de 3,62 a 4,31 de día y de 5,16 a 5,84 de noche (mínimo 3). Con daltonismo simulado algunos pares se confunden (Mostaza y Café, Azul y Lila, Morado y Celeste), por eso el color nunca va solo: el nombre de la deuda siempre va al lado del punto o del pedazo.
 7. **Textos nuevos:** los 6 nombres nuevos (filas 7 a 12) en ES y EN esperan el sí de Wilmer. Lo demás reusa textos.
 8. **Ninguna cifra cambia.**
-9. **Prueba (la escribe otro agente):** 6bp.3 con 12 en vez de 6 (1, 6, 7, 12, 13 y 25 deudas; `color` 12 y −1 se borran); con 8 deudas, la tabla sin ningún punto gris; contraste de los 12 día y noche ≥ 3:1 medido en pantalla; la fila de la hoja a 320, 390 y 440 deja un color cortado al abrir y con el elegido a la vista; datos de la v7.113 y de la v7.114 de 6 colores toman o conservan color sin cambiar de número.
+9. **Pendiente antes de encender el respaldo (Fable, 11 nov):** con dos teléfonos, un color que la app puso sola al abrir (regla 5) le puede ganar al que la persona eligió en el otro (`merge3` con la copia común sin color). Hoy no pasa: el respaldo está apagado en la beta. Se arregla con su prueba antes de ofrecer «Conectar otro teléfono».
+10. **«Listo» a 320 × 568:** con un nombre de deuda de dos renglones, el botón queda 5 px bajo el borde y la hoja se desliza para verlo. Se acepta así en la beta.
+11. **Prueba (la escribe otro agente):** 6bp.3 con 12 en vez de 6 (1, 6, 7, 12, 13 y 25 deudas; `color` 12 y −1 se borran); con 8 deudas, la tabla sin ningún punto gris; contraste de los 12 día y noche ≥ 3:1 medido en pantalla; la fila de la hoja a 320, 390 y 440 deja un color cortado al abrir y con el elegido a la vista; datos de la v7.113 y de la v7.114 de 6 colores toman o conservan color sin cambiar de número.
 
 ## 6bo, v7.114 (11 nov) · «¿Ya pagaste?» (P006)
 
