@@ -5577,6 +5577,11 @@ Wilmer, 04:47:55Z: «El resto estoy de acuerdo M1 2 3 4 y 5-2». Las fotos está
 - «5. si»: en inglés, «The rest» (ya está en el código).
 - «4. no entiendo, maqueta?»: J1 (qué número dice «Lo que sobra» cuando al ahorro le falta poco) espera su elección entre las fotos K (₡115,500) y V (₡30,000), en `/mnt/project-files/app/maquetas-m/j1/`. El código de hoy hace V.
 
+### 6bq.5d · K070: el marco del recorrido con el teléfono acostado (Wilmer, 10 nov: «S», va en la v7.114)
+- **Lo que pasa:** acostado (932 × 430), el paso 2 de Deudas ilumina «Lo de más va a {debt}. Terminás todo en unos N meses.», que ahí cabe en un renglón (26 px de alto). El marco tiene un alto mínimo de 50 px (las dos esquinas redondas de 21 px más 8), así que crece 3 px arriba y 3 abajo, centrado. `tourtest` («chica») pedía el marco a 9 px exactos de lo iluminado y daba 3,09 px de diferencia. De pie, ese texto va en dos renglones y no pasa.
+- **Decisión (App):** la app queda como está. El mínimo es parte del dibujo de 6l G: un marco más bajo deja las esquinas montadas. No hay cambio visible ni texto nuevo.
+- **Prueba:** `tourtest` mide el mínimo: si lo iluminado más 2 × 9 px es más bajo (o más angosto) que 50 px, el marco mide 50 y queda centrado (±1 px); si no, a 9 px como antes. Tiene que fallar con un mutante sin el mínimo y con uno que lo ponga sin centrar.
+
 ### 6bq.6 · Lo que la prueba tiene que tener (la escribe otro agente)
 - H: con `localStorage.setItem` que falla, «Ya pagué» → «Anotar el pago» muestra «No se pudo guardar en este teléfono.» y no «Pago anotado»; igual al guardar una deuda nueva y un gasto. Control: con el almacenamiento bien, sale el aviso de siempre. ES y EN. Falla con la v7.113.
 - L: quitar todas las deudas → Hoy sin «Tu próximo pago», con «Armá tu plan». Con deudas en ₡0: la tarjeta sigue. Falla con la v7.113.
