@@ -1,6 +1,6 @@
-# Lo que falta para la beta (11 nov, 22:20Z)
+# Lo que falta para la beta (11 nov, 22:30Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 30 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 31 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
 
 ## La v7.114: qué ya trae
 - P006 «¿Ya pagaste?» (título Q, 6 textos, F1, 6bo.7 y K2a).
@@ -28,7 +28,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 30 filas.** En beta-prue
 - K067, K074, K076, K077 y K078 no van en la v7.114 (lo decidió App). K075 (el ₡1) cerrada: la app estaba bien y la prueba era vieja.
 
 ## Diseño, Narrativa y cierre
-- Diseño: P045 (navegación) y P104 (cajitas).
+- Diseño: P045 (navegación), P104 (cajitas) y P127 (el rediseño para la v8, con Financy de base; no frena la v7.114).
 - Narrativa: P112 y P119.
 - Cierre: P047 (lo que dejaron abierto los hilos), P010 (tu ensayo y la `beta`) y P059 (la ronda grande).
 
