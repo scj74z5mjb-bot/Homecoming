@@ -1,7 +1,7 @@
 """t15 · 6bo.13 punto 15 · DESPUÉS: `mathcheck.py`, `invariantes.py`, `hoytest.py`, `v759test.py`, `onbtest.py`, `journey.py` y las pruebas de 6ak (`v793/ak.py`), 6bh (`v7109test.py`)
 y 6bl (`v7113/*.py`), sin errores de consola.
 
-Cada una corre en un proceso aparte, desde `pruebas/`, con CHROME y la app de la carpeta (o APP=). Pasa si sale con código 0, sin «Traceback»/«AssertionError» y sin errores de consola en lo
+Cada una corre en un proceso aparte, desde `pruebas/`, con CHROME y la app de `../app`; con T15_APP=carpeta, desde un espejo del repo donde `app` es esa carpeta (ver `espejo`). Pasa si sale con código 0, sin «Traceback»/«AssertionError» y sin errores de consola en lo
 que imprime (`pageerror`, `console:`). Las pruebas de la lista imprimen JSON y casi no usan assert (CLAUDE.md): aquí además se buscan los valores `false` en las claves `ok_*` y se cuentan.
 Son CONTROLES: no dependen de P006 y tienen que pasar con la v7.114 de hoy (sin la tarjeta) y con la que la trae; después del cambio de `monthPayments(…, mes)`, `mesDe` y la base nueva
 (6bo.4 regla 4 y 6bo.7) son las que dicen si algo de lo de hoy se movió. SOLO=nombre1,nombre2 corre algunas (por el nombre del archivo sin .py).
@@ -17,16 +17,33 @@ LISTA = ['mathcheck.py', 'invariantes.py', 'hoytest.py', 'v759test.py', 'onbtest
 TOPE = int(os.environ.get('T15_TOPE', '1500'))
 
 
+_ESPEJO = None
+
+
+def espejo():
+    """T15_APP=carpeta: una carpeta temporal con enlaces a todo lo del repo, menos `app`, que apunta a T15_APP. Las pruebas viejas se corren desde ahí
+    (ninguna usa realpath), así las que tienen `../app/index.html` fijo (mathcheck, invariantes, hoytest, onbtest, journey) también leen la app pedida."""
+    global _ESPEJO
+    if _ESPEJO is None:
+        import tempfile
+        raiz = os.path.abspath(os.path.join(PRUEBAS, '..'))
+        t = tempfile.mkdtemp(prefix='t15_espejo_')
+        for n in os.listdir(raiz):
+            os.symlink(os.path.abspath(os.environ['T15_APP']) if n == 'app' else os.path.join(raiz, n), os.path.join(t, n))
+        _ESPEJO = os.path.join(t, 'pruebas')
+    return _ESPEJO
+
+
 def correr(rel):
     env = dict(os.environ)
-    cmd = [sys.executable, rel]
-    if env.get('T15_APP'):
-        cmd.append(env['T15_APP'])
-        env['APP'] = env['T15_APP']   # meses, camino, quincena16, super y pctdown solo leen APP; las demás, el argumento
+    donde = espejo() if env.get('T15_APP') else PRUEBAS
+    for k in (('APP', 'APP_HTML', 'APPDIR', 'V7109_HTML', 'IGUAL7112_HTML') if env.get('T15_APP') else ()):
+        env.pop(k, None)   # cada prueba vieja busca la app a su manera (argumento, APP carpeta, APP archivo, APP_HTML o ../app fijo): con el espejo todas leen ../app
+    cmd = [sys.executable, os.path.join(donde, rel)]
     env.setdefault('MOTORES', 'chromium')   # v759test pide WebKit por defecto y el contenedor no lo tiene
     t0 = time.time()
     try:
-        p = subprocess.run(cmd, cwd=PRUEBAS, env=env, capture_output=True, text=True, timeout=TOPE)
+        p = subprocess.run(cmd, cwd=donde, env=env, capture_output=True, text=True, timeout=TOPE)
         out, rc = (p.stdout or '') + '\n' + (p.stderr or ''), p.returncode
     except subprocess.TimeoutExpired as e:
         out, rc = ((e.stdout or b'').decode() if isinstance(e.stdout, bytes) else (e.stdout or '')) + '\nTIMEOUT', 124
