@@ -22,6 +22,8 @@ def correr(rel):
     cmd = [sys.executable, rel]
     if env.get('T15_APP'):
         cmd.append(env['T15_APP'])
+        env['APP'] = env['T15_APP']   # meses, camino, quincena16, super y pctdown solo leen APP; las demás, el argumento
+    env.setdefault('MOTORES', 'chromium')   # v759test pide WebKit por defecto y el contenedor no lo tiene
     t0 = time.time()
     try:
         p = subprocess.run(cmd, cwd=PRUEBAS, env=env, capture_output=True, text=True, timeout=TOPE)
