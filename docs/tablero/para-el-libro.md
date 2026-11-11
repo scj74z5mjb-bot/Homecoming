@@ -677,3 +677,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:47:00Z (cmsg_0133ZathTTJuAGqCPyYETvPGX71zBiExC6f1UPhxBfNKA5): «dale a lo de los colores y todo bien metamos las dos cosas igual vamos a terminar la otra semana». P006 («¿Ya pagaste?») y P007 (el color) vuelven a antes de la beta; reemplaza su tarjeta de las 02:20:08Z. La beta cierra la semana del 16 nov.
 - 06:54:18Z (cmsg_0133ZathTTJuAGqCPyYETvPG8F2xR8yLabbFexGJgmRz82): «pongamos buen detalle en la parte y números del aguinaldo, el beta va a estar apenas para esas fechas» (P125).
 - 08:00:45Z (cmsg_0133ZathTTJuAGqCPyYETvPGAmHZsGaToPZorAQsGfbDfL): «N». Con saldos de ₡10^12 o más, el % del camino puede salir 1 punto de más o de menos; se acepta y el límite queda en el spec (K063; pregunta de la directora de las 07:32:39Z).
+
+## 11 nov
+- 01:46:10Z (cmsg_0133ZathTTJuAGqCPyYETvPGNJrURui6ykAZuKuc3FAzCv): «2 Q … la 2Q, está bien». El título de «¿Ya pagaste?» es «¿Ya pagaste?» (P006). En el mismo mensaje: «La del color no la entendí. Quiero que el color se actualice en toda la aplicación y todo, en antes se elija, pero si no se elige, que hagan colores predeterminados. Creo que es lo más sencillo.» La directora lo lee como W (P007); quedan 1a y 1b. Del aguinaldo (3 y 4, P125): «no lo entendí tampoco».
