@@ -1,4 +1,4 @@
-# Lo que falta para la beta (11 nov, 17:40Z)
+# Lo que falta para la beta (11 nov, 19:25Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 31 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
 
@@ -6,7 +6,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 31 filas.** En beta-prue
 - P006 «¿Ya pagaste?» (título Q, 6 textos, F1, 6bo.7 y K2a).
 - P007 y P126: el color, 12 colores en fila (I2) con sus nombres.
 - P125: el aguinaldo con «restando», «Lo que sobra» con el monto real (V) y el orden Q en Hoy.
-- De tu revisión externa: K079 (H), K080 (L), K081 (S2 y S4) y K082 (M1 a M4, M5 sin dibujos).
+- De tu revisión externa: K079 (H; «se queda» y el inglés, 19:20Z; «vuelve» es K084, para después), K080 (L), K081 (S2 y S4) y K082 (M1 a M4, M5 sin dibujos).
 - K083: «en cero.» juntos a 320 px (B).
 
 ## La v7.114: qué falta para subirla a beta-prueba
