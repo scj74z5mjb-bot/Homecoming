@@ -264,6 +264,15 @@ async def c_varias(b):
 
 
 # ================================================================ una
+NOMBRES_FILAS_JS = """()=>[...document.querySelectorAll('#view [data-action=dhist]')].map(b=>{const n=b.querySelector('.name');if(!n)return null;
+  return [...n.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join('').replace(/[\\u00a0\\s]+/g,' ').trim()})"""
+
+
+async def nombres_filas_deudas(pg):
+    """El nombre de cada fila de «Tus deudas», en el orden de `#view [data-action=dhist]`: el texto propio de `.name`, sin el <small> de abajo."""
+    return await pg.evaluate(NOMBRES_FILAS_JS)
+
+
 def una_sola(e):
     """Préstamo Popular y Carro con octubre anotado: falta solo la Tarjeta."""
     return pagos(e, OCT[1:])
@@ -276,8 +285,15 @@ async def c_una(b):
         ctx, pg, errs = await abrir(b, 390, 844, e, 'light', lang, R1N)
         # la hoja de referencia: la que abre la fila de la Tarjeta en Deudas (la de «Cambiar» y el historial)
         await ir_tab(pg, 'debts')
-        fila = pg.locator('#view [data-action=dhist]').filter(has_text=re.compile('^\\s*Tarjeta(?![ \\u00a0]*[A-Za-zÁÉÍÓÚÑáéíóúñ0-9])')).first
-        await fila.click(); await esperar(pg, 700)
+        # v7.114 · spec 6bq.5b 1 (M1) y 7: «Tus deudas» es siempre la lista, y en la fila el nombre y su renglón de abajo van pegados en el textContent
+        # («Tarjetamínimo ₡55,500 + …»): un regex sobre el texto de la fila ya no la encuentra. La fila se busca por sus elementos: el nombre es el texto
+        # propio de `.name` (sin su <small>), y tiene que ser «Tarjeta» exacto, en una sola fila.
+        filas = await nombres_filas_deudas(pg)
+        cuales = [k for k, n in enumerate(filas) if n == 'Tarjeta']
+        ok(R, f'control_una_{lang}_una_sola_fila_Tarjeta_en_deudas', len(cuales) == 1, filas)
+        if len(cuales) == 1:
+            await pg.locator('#view [data-action=dhist]').nth(cuales[0]).click()
+        await esperar(pg, 700)
         ref = await hoja(pg)
         await cerrar_hoja(pg); await ir_tab(pg, 'today')
         ok(R, f'control_una_{lang}_hoja_de_la_deuda_desde_deudas', ref['abierta'] and (ref['titulo'] == 'Tarjeta' or bool(re.search(r'(^|\W)Tarjeta(?![ \u00a0]*\w)', ref['texto']))), ref)
