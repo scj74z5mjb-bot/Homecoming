@@ -21,7 +21,7 @@ Casos (SOLO=nombre corre uno):
                 errores de consola; con 11 cifras, céntimos y un nombre de deuda de 40 letras (el tope al cargar).
   c8          · Hoy y Tu plata muestran los mismos montos con y sin aguinaldo (dic 15 y nov 10; colones y dólares).
   especiales  · casos del spec: los dos ejemplos de C15, céntimos con el 24 A, sin deudas, sin lo básico, ahorro lleno, C33 con Visa y Banco.
-  empate_medio · (NO corre por defecto; SOLO=empate_medio) montos donde round(resto × 0,7) cae justo en x,5 (resto = 45, 85, 165…): en JS
+  empate_medio · (corre siempre desde 6bn.1; falla con la v7.113) montos donde round(resto × 0,7) cae justo en x,5 (resto = 45, 85, 165…): en JS
                 45 × 0,7 da 31,499999999999996 y Math.round da 31; con la cuenta exacta del spec da 32. Hoy la app pierde ₡1 en «A {deuda}» y
                 lo regala a «Para vos» (suman igual). Es una diferencia entre la app y la fórmula escrita del spec: decide quien lleva el spec.
 Los escenarios de «azar» dejan fuera esos empates (que la app falla) y dejan los que la app resuelve bien (resto = 15, 25, 35…): así «quitar un
@@ -581,9 +581,9 @@ async def caso_empate_medio(nueva):
     return R
 
 
-CASOS = [('azar', caso_azar), ('fechas', caso_fechas), ('diseno', caso_diseno), ('c8', caso_c8), ('especiales', caso_especiales)]
-if SOLO and 'empate_medio' in SOLO:
-    CASOS.append(('empate_medio', caso_empate_medio))
+# v7.114 · spec 6bn.1: «el caso empate_medio pasa a correr siempre» (falla con la v7.113: ₡1 de menos en «A {name}»)
+CASOS = [('azar', caso_azar), ('fechas', caso_fechas), ('diseno', caso_diseno), ('c8', caso_c8), ('especiales', caso_especiales),
+         ('empate_medio', caso_empate_medio)]
 
 if __name__ == '__main__':
     asyncio.run(correr_casos(CASOS, 'aguinaldo v7.114'))
