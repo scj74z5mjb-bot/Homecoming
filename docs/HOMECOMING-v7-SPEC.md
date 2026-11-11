@@ -5755,6 +5755,14 @@ La fila de una deuda quitada toma su día de la fecha del pago (`goneOf`). Con u
    - c. **Las demás filas del mes de hoy se anotan como dice la tarjeta.** El monto de noviembre (6bo.4 regla 2) supone que todas se pagan. Si una no se paga, el 1 la meta de lo de más puede ser otra. Entonces la app hace lo de siempre con un pago normal: si el adelanto se quedó corto, la fila dice lo que falta; si pasó la parte del mes, lo de más cuenta como F5 A y «Terminás» se puede mover **el 1**, nunca el día del adelanto (regla 9). Ejemplo de Revisión: bola de nieve, tasas en 0 %, pago al mes ₡16,000 (₡1,000 de más); A debe ₡95,000 (mínimo ₡5,000) y ya pagó octubre; B debe ₡103,000 (mínimo ₡10,000) y no ha pagado octubre. Si B paga, la meta de noviembre es B: A ₡5,000 y B ₡11,000. Si B no paga, la meta es A: A ₡6,000 y B ₡10,000. Así el adelanto de A (₡5,000) queda corto por ₡1,000 (medido con la v7.114 el 1 nov, Revisión B3).
 9. **El día del adelanto no se mueve** «Terminás», la fecha quieta ni los meses que faltan (F3 de la v7.61).
 
+10. **Lo que el texto no fijaba y decidió App al construir (11 nov, 04:40Z; ninguna cambia un texto ni una regla aprobada):**
+   - a. **«Terminás» en todos lados, no solo en `monthEnd`.** La regla 9 manda: `planEnd` y `planEndQ` (modo «cubierto» y pago de la bienvenida asignado) también parten de `balAdv`, el saldo de hoy más el capital de los adelantados. Medido antes del arreglo: en modo «cubierto», «Terminás» pasaba de 31 a 30 meses el día del adelanto.
+   - b. **El piso de F5 A en `f5Base`** usa `balAdv` por la misma razón (regla 9). Revisión lo mira.
+   - c. **La fecha en la hoja de 6bo.6.** En las filas de este mes, el campo de fecha también va del día 1 del mes de hoy a hoy. Así ninguna fila de esa hoja cuenta para un mes que no es el suyo (6bo.6 regla 3, «manda el mes de la fila»).
+   - d. **Fecha fuera de rango.** `okDate` la cambia por la de hoy y el pago se guarda, como pasa hoy con una fecha futura. No hay texto nuevo.
+   - e. **«¿Pagaste todo?» en una fila del mes siguiente** compara con el monto de esa fila (6bo.4 regla 2), el que la persona ve. No compara con `monthPayments` del mes siguiente recalculado. Los dos pueden diferir en el caso de la condición c; manda lo que la persona vio.
+   - f. **Pagos «Me cayó plata extra» y de la bienvenida (`pre`) que llegan con `mes` de un archivo:** `cleanPays` les borra `mes`. Nunca llevan `mes` (6bo.3 regla 7; `xcOf` va por la fecha).
+
 ### 6bo.8 · Las dos piezas que entran con ella
 
 **a. «Día de pago» en la bienvenida (D4, 3bA; Choques A).**
