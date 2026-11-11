@@ -5567,7 +5567,7 @@ Wilmer, 04:47:55Z: «El resto estoy de acuerdo M1 2 3 4 y 5-2». Las fotos está
 3. **M3 · Sin el sol arriba.** El botón del tema sale solo donde no hay engranaje (la bienvenida). Con las pestañas, el tema se cambia en Ajustes › Tema.
 4. **M4 · El consejo sin caja.** El consejo del día al final de Hoy lleva el mismo rótulo y el mismo texto, sin la caja. El consejo que sale después de pagar (con la taza) no cambia: no estaba en la maqueta.
 5. **M5-2 · Sin dibujos en Tu plata y Progreso.** Se quitan los dibujos de esas dos pestañas, como en `M5-menos-dibujos-2.png`. Siguen en la bienvenida, en lo vacío, en las hojas y en los logros.
-6. **M5-1 (Hoy y Deudas) espera.** Wilmer pidió ver el dibujo detrás del texto (M5-1b). Hasta que elija, Hoy y Deudas siguen con su dibujo.
+6. **M5-1 · Hoy y Deudas sin dibujo (Wilmer, 11 nov 06:31:55Z: «si no definitivo m5 SIN imagenes»).** Después de ver M5-1b, M5-1c y M5-1d, eligió sin dibujos, como en `M5-menos-dibujos-1.png`. Se quitan el dibujo de la tarjeta «Tu próximo pago» de Hoy (la franja del amanecer y la banda de la deuda de la pila) y el de «Debés en total» en Deudas. El texto sube a 22 px del borde, como en Tu plata. Siguen el dibujo de la tarjeta de «Armá tu plan» (sale solo sin plan, como lo vacío) y la taza del consejo que sale después de pagar (no estaban en la foto). Las variantes M5-1b, M5-1c y M5-1d quedan descartadas.
 7. **Lo que decide App al construir:** si un paso del recorrido apuntaba a algo que se quita, ese paso pasa al lugar que queda (o se quita si no hay); se le cuenta a Wilmer. Las pruebas viejas que buscan lo quitado se actualizan citando esta regla.
 
 ### 6bq.5c · Respuestas de Wilmer a la Revisión del aguinaldo (11 nov, 04:49:13Z)
@@ -5647,7 +5647,7 @@ Wilmer, 11 nov 05:18:26Z: «usemos I2 en fila es la que vive». Maqueta: `/mnt/p
 4. **Sin elegir (regla 4)** cuenta los 12: la primera deuda sin color toma el primero que nadie usa; desde la 13.ª, el que menos se repite.
 5. **Lo que llega (regla 9):** vale un entero de 0 a 11.
 6. **Accesibilidad.** Cada color contra la tarjeta: de 3,62 a 4,31 de día y de 5,16 a 5,84 de noche (mínimo 3). Con daltonismo simulado algunos pares se confunden (Mostaza y Café, Azul y Lila, Morado y Celeste), por eso el color nunca va solo: el nombre de la deuda siempre va al lado del punto o del pedazo.
-7. **Textos nuevos:** los 6 nombres nuevos (filas 7 a 12) en ES y EN esperan el sí de Wilmer. Lo demás reusa textos.
+7. **Textos nuevos:** los 6 nombres nuevos (filas 7 a 12) en ES y EN, aprobados por Wilmer (11 nov 06:31:55Z: «si a los nombres de los colores», con la foto `color-i/I2-nombres.png`). Lo demás reusa textos.
 8. **Ninguna cifra cambia.**
 9. **Pendiente antes de encender el respaldo (Fable, 11 nov):** con dos teléfonos, un color que la app puso sola al abrir (regla 5) le puede ganar al que la persona eligió en el otro (`merge3` con la copia común sin color). Hoy no pasa: el respaldo está apagado en la beta. Se arregla con su prueba antes de ofrecer «Conectar otro teléfono».
 10. **«Listo» a 320 × 568:** con un nombre de deuda de dos renglones, el botón queda 5 px bajo el borde y la hoja se desliza para verlo. Se acepta así en la beta.
