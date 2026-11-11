@@ -9,7 +9,7 @@ ninguna cuenta (R1 a R7 van a la revisión de la matemática aparte):
   t65-p26a  6n.4 d (el nombre) «Ahorro de emergencia» en «Tu mes», un renglón a 375 y 390                             falla: «Apartá tu ahorro de emergencia»
   t65-p27i  6n.5 i «Cualquier monto cuenta.» en la hoja «Agregué»; «Para eso está.» en «Usé»                          falla: sin bajada en «Agregué»
   t65-p29   6n.7 a–c «Qué podés mover ›» y su hoja con tres puertas                                                   falla: no hay fila
-  t65-p32   6n.8   «Esta deuda ya está en cero.» en un renglón (solo regresión: ya pasa con la v7.64)
+  t65-p32   6n.8   «Esta deuda ya está en cero.»: a 360 px o más y en la hoja, un renglón; a 320 px en la lista, 2 renglones como mucho con «en cero.» / «at zero.» juntos (6n.8 c, v7.114; falla sin el espacio que no parte)
   t65-p25   6n.9 a, e  las 58 claves del anexo A (sin wz2_h, que espera 65-P4) y ess_sheet_b                            falla: textos largos
   t65-p25d  6n.9 d «Hoy todavía debés…» y «Tu deuda» fuera de la hoja de la deuda                                       falla: están
   t65-p25g  6n.9 g las 7 frases cortas del paso 4                                                                     falla: textos largos
