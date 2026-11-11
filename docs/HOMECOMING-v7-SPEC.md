@@ -5853,7 +5853,7 @@ Garantía: cada punto con cifra lleva una prueba que falla con la v7.113 y Revis
 
 ### 6bn.7 · El reparto del aguinaldo, «restando» (W43b; Wilmer, 11 nov 01:50:48Z: «Si la tomo»)
 - Wilmer aprobó el reparto que ya hacía la app (la mitad al ahorro hasta 3 meses de lo básico; del resto, 70 % a la deuda y 30 % para vos) con un cambio: **a la deuda nunca le sugiere más de lo que le queda después del pago del mes.** Antes la app podía sugerir pagar de más.
-- Regla: `deuda = min(round(saldo), round(resto × 7 ÷ 10), lo que falta)`, con «lo que falta» = `wiNeed` de esa deuda (lo que queda después de su fila de este mes, la misma cuenta de 6bn.2 y de ¿Y si…?). «Para vos» = `resto − deuda`. **Lo que sobra del tope va a «Para vos»**: no va a otra deuda ni al ahorro (así se le explicó a Wilmer antes de su sí). La suma sigue exacta.
+- Regla: `deuda = min(round(saldo), round(resto × 7 ÷ 10), lo que falta)`, con «lo que falta» = `wiNeed` de esa deuda (lo que queda después de su fila de este mes, la misma cuenta de 6bn.2 y de ¿Y si…?). «Para vos» = `resto − deuda`. **Lo que sobra del tope va a «Para vos»**: no va a otra deuda ni al ahorro (así se le explicó a Wilmer antes de su sí). Desde 6bn.9 la persona puede elegir mandarlo al ahorro; sin elegir, sigue yendo a «Para vos». La suma sigue exacta.
 - Si «lo que falta» es 0 (el plan de este mes ya termina esa deuda y ninguna otra tiene falta), la fila «A {name}» no sale, como ya pasa con una deuda de céntimos. Esto contesta la pregunta G2 de 6bn.6: con «restando» la app no sugiere pagarle a una deuda que el plan termina.
 - No hay texto nuevo.
 - Prueba escrita aparte: falla con la v7.114 de `c9643d7c` (sin el tope) y con un mutante que mande lo que sobra a otra deuda o al ahorro.
@@ -5865,13 +5865,14 @@ Garantía: cada punto con cifra lleva una prueba que falla con la v7.113 y Revis
 - Prueba escrita aparte: falla con `c9643d7c`.
 
 ### 6bn.9 · «Lo que sobra»: la persona elige (Wilmer, 11 nov 01:55:36Z «ofrezcámosle a la persona si R o T por que depende de su escenario económico», y 02:11:46Z «Ok perfecto» a la forma)
-- **Cuándo sale:** en la sugerencia del aguinaldo, debajo de sus filas, cuando las dos cosas pasan: (a) hay una deuda con saldo y a la parte de la deuda le sobra algo, `sobra = round(resto × 7 ÷ 10) − deuda` > 0 (lo que 6bn.7 o el saldo dejaron fuera); y (b) al ahorro todavía le falta para 3 meses de lo básico después de su fila, `falta = max(0, cents(3 × lo básico − ahorro de hoy)) − ahorro sugerido`, redondeado, > 0.
-- **Qué es:** el rótulo «Lo que sobra» y dos botones: «Para vos» y «A tu ahorro» (los textos de sus filas). Uno está marcado. Tocar el otro lo marca, la sugerencia se rehace en el momento y la hoja sigue abierta.
+- **Cuándo sale:** en la sugerencia del aguinaldo, debajo de sus filas, cuando las dos cosas pasan: (a) a la parte de la deuda le sobra algo, `sobra = round(resto × 7 ÷ 10) − deuda` > 0 (lo que 6bn.7 o el saldo dejaron fuera; sin deudas con saldo, `deuda` es 0 y sobra todo el 70 %, así que dos pantallas iguales, sin fila «A …», se portan igual; revisor, 11 nov, hallazgo 1); y (b) al ahorro todavía le falta para 3 meses de lo básico después de su fila, `falta = max(0, cents(3 × lo básico − ahorro de hoy)) − ahorro sugerido`, redondeado, > 0.
+- **Qué es:** el rótulo «Lo que sobra» con el monto de `sobra` a la derecha (para que se vea cuánto se mueve; revisor, hallazgo 2) y dos botones de 44 px de alto o más: «Para vos» y «A tu ahorro» (los textos de sus filas). Uno está marcado. Tocar el otro lo marca, la sugerencia se rehace en el momento y la hoja sigue abierta.
 - **«Para vos» (R, el de siempre):** las filas son las de 6bn.7.
 - **«A tu ahorro» (T):** `pasa = min(sobra, falta)`. «A tu ahorro» suma `pasa`; «Para vos» resta `pasa`. «A {name}» no cambia. La suma sigue siendo el aguinaldo.
-- **Sin elegir:** «Para vos». La elección se guarda (`S.aguiSobra = 'fund'`; cualquier otro valor cuenta como «Para vos»). Vale para los años siguientes hasta que se cambie. Es de este teléfono: no está en `SH_KEYS`.
+- **Sin elegir:** «Para vos». La elección se guarda (`S.aguiSobra = 'fund'`; cualquier otro valor cuenta como «Para vos»). Vale para los años siguientes hasta que se cambie. Es de este teléfono: no está en `SH_KEYS`, así que no viaja por el respaldo a la pareja. Un archivo o un estado con otro valor cuenta como «Para vos» (no hace falta validarlo en `okFile`). «Borrar todo» lo borra con todo lo demás. Con «A tu ahorro» guardado pero sin el control a la vista (no sobra o al ahorro no le falta), las filas son las de 6bn.7.
+- Sobra ₡1 o más: el control sale aunque sea para mover ₡1. Se acepta (caso raro).
 - Ejemplo (5 dic 2026): lo básico ₡300,000, ahorro ₡0, aguinaldo ₡600,000, a la Tarjeta le faltan ₡94,500 después de su fila de diciembre. Con «Para vos»: ahorro ₡300,000, Tarjeta ₡94,500, para vos ₡205,500. Con «A tu ahorro»: ₡415,500, ₡94,500 y ₡90,000.
-- **Texto nuevo:** «Lo que sobra» / «What's left» (aprobado el 11 nov 02:11:46Z).
+- **Texto nuevo:** «Lo que sobra» (aprobado el 11 nov 02:11:46Z) / «The rest» (la app ya dice «the rest» en `f_extra_rest`; revisor, hallazgo 3). Los botones a 320 px van en .875rem para que «To your savings» quepa en un renglón.
 - Prueba escrita aparte: falla con la app sin esto; casos con y sin deuda, ahorro lleno, sin lo básico, sobra 0, falta menor que sobra, dólares, ES y EN, 320 px; mutante: «A tu ahorro» pasa más que lo que le falta.
 
 ### 6bn.4 · El spec al día
