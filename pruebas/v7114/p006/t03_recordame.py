@@ -31,9 +31,9 @@ async def ciclo(nueva):
     R['ok_recordame_toca'] = pulso
     nd.update(REF.tras_recordame(c))
     R['ok_recordame_tarjeta_se_va'] = (await tarjeta(pg)) is None
-    yp_ok = (await textos_app(pg, 'yp_ok'))[0]
+    yp_toast = (await textos_app(pg, 'yp_toast'))[0]
     cuerpo = await pg.evaluate("()=>document.body.innerText.replace(/[\\u00a0\\u202f]/g,' ')")
-    R['ok_aviso_corto_visible'] = bool(yp_ok) and yp_ok.replace(' ', ' ') in cuerpo
+    R['ok_aviso_corto_visible'] = bool(yp_toast) and yp_toast.replace(' ', ' ') in cuerpo
     n = await nudge(pg)
     R['ok_guarda_ypR_ypP_sin_marca'] = n.get('ypR') == '2026-11-02' and n.get('ypP') == '2026-11-30' and 'yp' not in n
     for dia in ['2026-10-31', '2026-11-01']:

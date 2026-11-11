@@ -46,7 +46,7 @@ async def deuda_en_cero(nueva):
         Rk, ek = await no_sale(nueva, est(d, [pago_mes('o2', 'v', '2026-10-20')], payday=30), '2026-10-30', f'b{k}_')
         R.update(Rk); R[f'errores{k}'] = sin_errores(ek)
     d = [deuda('v', 'Visa', 'card', 100000, 25000, 20, apr=36)]
-    Rg, eg = await gemelo(nueva, est(d, [], payday=30, budget=40000), '2026-10-30')
+    Rg, eg = await gemelo(nueva, est(d, [pago_mes('o2', 'v', '2026-10-20')], payday=30, budget=40000), '2026-10-30')   # octubre pagado: con una fila vencida la tarjeta espera (regla 3 d)
     R.update(Rg)
     return R
 
@@ -125,7 +125,7 @@ async def armar_tu_plan(nueva):
 async def recorrido(nueva):
     R = {}
     # abierto: toured en falso (Hoy abre el recorrido solo)
-    e = base(toured=False)
+    e = base(toured=False, tourStep={'t': 'today', 'i': 0})   # sin `tourStep` la app no abre el recorrido sola
     e['tips'] = {}
     ctx, pg, errs = await sin_cerrar_recorrido(nueva, e, '2026-10-30')
     abierto = await pg.evaluate("()=>{const t=document.getElementById('tour');return !!t&&t.getBoundingClientRect().height>0}")

@@ -118,7 +118,7 @@ async def html(nueva):
     return R
 
 
-CLAVES = ['yp_yes', 'yp_later', 'yp_still', 'yp_ok', 'yp_sheet', 'yp_d30']      # + yp_t o yp_tU (al menos una); ver CONTRATO.md
+CLAVES = ['yp_yes', 'yp_later', 'yp_still', 'yp_toast', 'yp_sheet', 'pd30_q']      # + yp_t o yp_tU (al menos una); ver CONTRATO.md
 
 
 async def diccionario(nueva):
@@ -136,12 +136,12 @@ async def diccionario(nueva):
             malos.append((k, 'falta'))
         elif marc(a) != marc(b):
             malos.append((k, 'marcadores distintos', marc(a), marc(b)))
-        elif a == b and k not in ('yp_ok',):
+        elif a == b and k not in ('yp_toast',):
             malos.append((k, 'el EN es igual al ES'))
     R['ok_claves_nuevas_en_es_y_en'] = not malos
     if malos:
         R['dif_claves'] = malos
-    R['ok_textos_es_del_spec'] = es.get('yp_yes') == 'Sí' and es.get('yp_later') == 'Recordame' and es.get('yp_still') == 'Todavía no' and es.get('yp_d30') == '¿Te pagan el 30?'
+    R['ok_textos_es_del_spec'] = es.get('yp_yes') == 'Sí' and es.get('yp_later') == 'Recordame' and es.get('yp_still') == 'Todavía no' and es.get('pd30_q') == '¿Te pagan el 30?'
     q, u = es.get('yp_t'), es.get('yp_tU')
     R['ok_titulo_es_Q_o_U'] = q == '¿Ya pagaste?' or u == '¿Ya pagaste lo que vence hasta el {date}?'
     R['ok_hoja_es'] = (es.get('yp_sheet') or '').replace(' ', ' ') == 'Pagos hasta el {date}'

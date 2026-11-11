@@ -30,10 +30,10 @@ Lo que ya existe en la v7.114 sin P006 no se repite aquí (`monthPayments`, `pay
 | `yp_t` y/o `yp_tU` | «¿Ya pagaste?» / «¿Ya pagaste lo que vence hasta el {date}?» | 1 (Q / U) |
 | `yp_yes` | «Sí» | 2 |
 | `yp_later` | «Recordame» | 3 |
-| `yp_ok` | el aviso corto de «Recordame» (la prueba solo exige que, tras tocar «Recordame», `document.body` lo contenga: toast o línea) | 4 |
+| `yp_toast` | el aviso corto de «Recordame» (la prueba solo exige que, tras tocar «Recordame», `document.body` lo contenga: toast o línea) | 4 |
 | `yp_still` | «Todavía no» | 5 |
 | `yp_sheet` | «Pagos hasta el {date}» (`{date}` con `date_dm`: el día antes del siguiente día de pago) | 6 |
-| `yp_d30` | «¿Te pagan el 30?» | 7 **[acordar: el spec no numera cuál es]** |
+| `pd30_q` | «¿Te pagan el 30?» | 7 **[acordar: el spec no numera cuál es]** |
 Ya existen y se usan sin cambio: `pp_add`, `r_change`, `f_payday`, `wz_err_due`, `ob_err`, `paid_btn`, `rem_btn`, `mp_to_pay`, `pa_paid`, `save`.
 
 ## 4. La hoja de «Sí» («Pagos hasta el {date}»)
@@ -42,7 +42,7 @@ Ya existen y se usan sin cambio: `pp_add`, `r_change`, `f_payday`, `wz_err_due`,
 - Tocar «Sí» guarda `yp` y `ypS` **antes** de abrir la hoja; cerrar la hoja (tocar afuera, arrastrar, atrás) sin anotar no guarda nada más.
 
 ## 5. «¿Te pagan el 30?» (solo con el PRO: `S.pro.on === true`)
-- `<section class="card nudge" id="diaOkCard">` **[acordar]** en Hoy y en Tu plata (`savings`), con `[data-yp-t]` = `yp_d30` y dos botones: «Sí» (`yp_yes`) y «Cambiar» (`r_change`). «Cambiar» abre una hoja con el campo de `f_payday` (label con ese texto y `for`) y el botón «Guardar» (`save`).
+- `<section class="card nudge" id="pd30Card">` **[acordar]** en Hoy y en Tu plata (`savings`), con `[data-yp-t]` = `pd30_q` y dos botones: «Sí» (`yp_yes`) y «Cambiar» (`r_change`). «Cambiar» abre una hoja con el campo de `f_payday` (label con ese texto y `for`) y el botón «Guardar» (`save`).
 - «Sí» (o guardar, aunque sea el 30) → `S.diaOk = true`; las dos tarjetas se van; mientras está, la de «¿Ya pagaste?» espera.
 
 ## 6. La bienvenida: el campo «Día de pago»

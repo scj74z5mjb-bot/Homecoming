@@ -61,7 +61,7 @@ async def cierra_sin_anotar(nueva):
     R['ok_31oct_recarga_no_sale'] = (await tarjeta(pg)) is None
     for dia in ['2026-11-01', '2026-11-03', '2026-11-29']:
         await mover(pg, dia)
-        Rk, ck, fk, tk = await verificar(pg, None, f'd{dia[5:]}_', nudge=nd)
+        Rk, ck, fk, tk = await verificar(pg, None, f'd{dia[5:]}_', nudge=nd, anotar_cerrada=True)   # «Anotar» ya salió y se cerró: no vuelve en el período (6bo.6 punto 5)
         R.update(Rk)
         R[f'ok_modelo_no_sale_{dia}'] = fk is None
     R['errores'] = sin_errores(errs)

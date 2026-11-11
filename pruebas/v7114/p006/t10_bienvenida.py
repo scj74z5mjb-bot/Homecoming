@@ -199,7 +199,7 @@ async def borrador_raro(nueva):
         await pg.fill('#onbIn', '900000')
         await llenar_dia(pg, '15')
         await pg.click('[data-action=onb-next]'); await esperar(pg, 500)
-        quedo = await pg.evaluate("""([k,raro])=>{const o=JSON.parse(localStorage.getItem(k+'.onb')||'null');if(!o||!o.d)return null;let n=0;for(const f in o.d){if(o.d[f]===15){o.d[f]=raro;n++}}
+        quedo = await pg.evaluate("""([k,raro])=>{const o=JSON.parse(localStorage.getItem(k+'.onb')||'null');if(!o||!o.d)return null;let n=0;for(const f in o.d){if(o.d[f]===15||o.d[f]==='15'){o.d[f]=raro;n++}}
             localStorage.setItem(k+'.onb',JSON.stringify(o));return n}""", [KEY_POR_DEFECTO, raro])
         R[f'ok_{raro!r}_el_borrador_guardaba_el_dia'] = quedo == 1
         await recargar(pg)

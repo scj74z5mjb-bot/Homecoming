@@ -24,7 +24,7 @@ def base(**k):
 
 
 LEER_D30 = "()=>{" + JS_N + JS_VIS + r"""
- const c=[...document.querySelectorAll('#view #diaOkCard, #view .card.nudge')].filter(vis).find(x=>x.id==='diaOkCard');
+ const c=[...document.querySelectorAll('#view #pd30Card, #view .card.nudge')].filter(vis).find(x=>x.id==='pd30Card');
  if(!c)return null;
  const t=c.querySelector('[data-yp-t]')||c.querySelector('.nudge-q');
  return {title:t?n(t.innerText):n(c.innerText),buttons:[...c.querySelectorAll('button')].filter(vis).map(b=>n(b.innerText))}}"""
@@ -61,7 +61,7 @@ async def pro_prendido(nueva):
     s0 = dict(e); s0.pop('diaOk', None)
     ctx, pg, errs = await abrir(nueva, s0, '2026-10-30')
     R = {}
-    q = (await textos_app(pg, 'yp_d30'))[0]
+    q = (await textos_app(pg, 'pd30_q'))[0]
     R['ok_texto_es'] = q == '¿Te pagan el 30?'
     h = await d30(pg)
     R['ok_hoy_trae_te_pagan'] = h is not None and h['title'] == (q or '?')
@@ -74,7 +74,7 @@ async def pro_prendido(nueva):
     R['ok_tu_plata_trae_te_pagan'] = h2 is not None and h2['title'] == (q or '?')
     await en_pestana(pg, 'today')
     # «Sí» en Hoy: se van las dos, queda `diaOk` y sale «¿Ya pagaste?»
-    loc = pg.locator('#view #diaOkCard').get_by_role('button', name='Sí', exact=True)
+    loc = pg.locator('#view #pd30Card').get_by_role('button', name='Sí', exact=True)
     if await loc.count():
         await loc.first.click(); await esperar(pg, 700)
     s = await estado_app(pg)
@@ -99,7 +99,7 @@ async def contestar_en_tu_plata(nueva):
     R = {}
     await en_pestana(pg, 'savings')
     R['ok_hay_en_tu_plata'] = (await d30(pg)) is not None
-    loc = pg.locator('#view #diaOkCard').get_by_role('button', name='Sí', exact=True)
+    loc = pg.locator('#view #pd30Card').get_by_role('button', name='Sí', exact=True)
     if await loc.count():
         await loc.first.click(); await esperar(pg, 700)
     await en_pestana(pg, 'today')
@@ -113,7 +113,7 @@ async def cambiar(nueva, nuevo):
     e = base(pro=dict(PRO)); e.pop('diaOk', None)
     ctx, pg, errs = await abrir(nueva, e, '2026-10-30')
     R = {}
-    loc = pg.locator('#view #diaOkCard').get_by_role('button', name='Cambiar', exact=True)
+    loc = pg.locator('#view #pd30Card').get_by_role('button', name='Cambiar', exact=True)
     R['ok_hay_cambiar'] = await loc.count() > 0
     if await loc.count():
         await loc.first.click(); await esperar(pg, 700)
