@@ -5546,6 +5546,14 @@ De dónde sale: Wilmer pidió el 27 oct «que las personas puedan escoger» el c
 9. **Lo que llega de otro teléfono o de un archivo:** `d.color` vale solo si es un entero de 0 a 5. Si no, se borra y la regla 4 le pone uno. Nunca rechaza el archivo. Con dos teléfonos, gana el último cambio, como los demás campos de la deuda.
 10. **Ninguna cifra cambia.** Solo cambia de qué color se pinta cada deuda.
 
+11. **Lo que el texto no fijaba y se decidió al construir (11 nov, proto/v7114-color):**
+   - «La línea de su historial» es la parte «Bajó la deuda» de la barra partida de la hoja de la deuda y su punto. El historial de todas las deudas y el de una deuda quitada siguen en `--accent`.
+   - En la tabla bajo el anillo, con más de 6 deudas, las que van en «Otras» tienen el punto gris, como su pedazo. En los demás lugares cada una tiene su color.
+   - La hoja «Color de {debt}» muestra 3 colores por fila, como la foto aprobada, con «en {group}» (texto que ya existe) debajo del color que otra deuda usa, y una tarjeta de muestra de la deuda. No hay texto nuevo.
+   - La regla 4 cuenta todas las deudas guardadas, también las pagadas, las compras a cuotas y «Faltan de anotar».
+   - La regla 5 guarda sin disparar el respaldo; los colores viajan con el siguiente cambio.
+   - El color no cuenta para la huella de los datos (`dataSig`): poner color a datos viejos no reinicia Armá tu plan.
+
 ### 6bp.2 · Textos (aprobados con W)
 | Clave | ES | EN |
 |---|---|---|
