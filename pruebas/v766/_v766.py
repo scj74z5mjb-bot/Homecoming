@@ -255,7 +255,7 @@ async def hasta_horas(pg, debt='1000000', pay='50000', sal='650000', ingles=Fals
             await pg.click('[data-action=onb-skip]')
         await esperar(pg, 350)
     for v in (debt, pay, sal):
-        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
 
 
 async def vista(pg):
