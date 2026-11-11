@@ -1,6 +1,6 @@
-# Lo que falta para la beta (11 nov, 17:20Z)
+# Lo que falta para la beta (11 nov, 17:40Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 32 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 31 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
 
 ## La v7.114: qué ya trae
 - P006 «¿Ya pagaste?» (título Q, 6 textos, F1, 6bo.7 y K2a).
@@ -12,7 +12,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 32 filas.** En beta-prue
 ## La v7.114: qué falta para subirla a beta-prueba
 1. Pruebas: todas las de CLAUDE.md en verde, con «X de Y».
 2. Revisión de la matemática y revisión de entrega.
-3. K070 (el recorrido corrido 3 px con el teléfono acostado): App la está cerrando para la v7.114 (16:34Z).
+3. K070 cerrada: el recorrido acostado queda igual; la prueba ahora mide bien el marco (17:25Z).
 4. Después la probás en el cel. Cada fila se cierra con tu prueba.
 
 ## Te toca a vos
