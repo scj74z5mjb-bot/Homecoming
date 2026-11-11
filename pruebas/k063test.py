@@ -32,7 +32,7 @@ Casos (SOLO=id,id corre esos; un SOLO que no nombra ningún caso FALLA, no pasa 
                Ajustes guarda el ahorro redondeado a colones, así que ₡0.40 solo llega de un archivo o de otro teléfono.
   k3-historial Progreso › «Historial de pagos»: monto y horas de los 3 últimos pagos (con céntimos e intereses)
   k4-meses     Hoy › cajita del ahorro, «{n} de lo básico» (2.29 → 2.2, 2.5999 → 2.5, 1.05 → 1 mes, 0.97 → menos de un mes, 3 → 3 meses)
-  k5-pct       Deudas › carrusel, «{pct}% pagado» (37.6 → 37, 12.5 → 12, 0.6 → 0, 99.7 → 99)
+  k5-pct       Deudas › cada deuda › «Color ›» (tarjeta de muestra; v7.114 · 6bq.5b 1: ya no hay carrusel), «{pct}% pagado» (37.6 → 37, 12.5 → 12, 0.6 → 0, 99.7 → 99)
   k6-armar     Armá tu plan: paso 2 «Terminás unos {n} meses antes que pagando solo {mins}»; paso 5 «Tus pagos», «Lo de más», «{min} pasan a {next}»
   k7-centimos  «Pagos de este mes» y las filas del paso 5: el reparto con céntimos (hacia abajo + mayor resto, suma exacta) y los mínimos hacia arriba
                (desde la v7.109, spec 6bh.3: ninguna fila bajo su c hacia arriba; el colón sale de la que recibe lo de más)
@@ -489,15 +489,40 @@ async def c_meses(N, R):
         await texto_limpio(pg, R, 'hoy')
 
 
+SOLO_LISTA_JS = "()=>!!document.querySelector('#view #dList')&&!document.querySelector('#view #dcar,#view .dcar-card,#view .dcar-pct,#view [data-action=dmode]')"
+
+
+async def pct_muestra(pg, did):
+    """v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» muestra solo la lista; se quitaron el carrusel y su barrita con «% pagado». El «{pct}% pagado» de una
+    deuda sigue en la tarjeta de muestra de la hoja «Color de {debt}» (spec 6bp.1 regla 11): Deudas › la fila de la deuda › «Color ›». Devuelve ese
+    texto, o None si la fila, «Color ›» o la muestra no están. (Antes se leía de la tarjeta del carrusel, '.dcar-card .dcar-pct'.)"""
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}"); await pg.wait_for_timeout(250)
+    f = pg.locator(f'#view #dList .row-btn[data-action=dhist][data-id="{did}"]')
+    if not await f.count():
+        return None
+    await f.first.click(); await pg.wait_for_timeout(600)
+    c = pg.locator('#sheet [data-action=dcol]')
+    if not await c.count():
+        return None
+    await c.first.click(); await pg.wait_for_timeout(600)
+    x = await pg.evaluate("()=>{const c=document.querySelector('#sheet .dc-prev .dcar-card .dcar-pct');return c&&c.innerText}")
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}"); await pg.wait_for_timeout(250)
+    return x
+
+
 async def c_pct(N, R):
-    """Deudas › carrusel: «{pct}% pagado», hacia abajo y con tope de 99 (spec 2390)."""
+    """Deudas › cada deuda › «Color ›», tarjeta de muestra: «{pct}% pagado», hacia abajo y con tope de 99 (spec 2390). v7.114 · spec 6bq.5b 1 (M1): ya no hay carrusel en Deudas."""
     for lang, tema, W in (('es', 'light', 390), ('en', 'dark', 440)):
         e = estado(lang, tema, DEUDAS_P, 40000, PAGOS_P)
         pg = await N.abrir(e, W, caso='k5-pct'); tg = f'{W}_{lang}_{tema}'
         I = await I18N(pg, lang)
         await tab(pg, 'debts')
-        cards = await pg.evaluate("()=>Array.from(document.querySelectorAll('.dcar-card')).map(c=>({id:c.dataset.id,pct:c.querySelector('.dcar-pct').innerText}))")
-        vistos = {x['id']: norm(x['pct']) for x in cards}
+        ok(R, f'deudas_solo_lista_6bq5b_{tg}', await pg.evaluate(SOLO_LISTA_JS))   # v7.114 · spec 6bq.5b 1 (M1)
+        vistos = {}
+        for d in DEUDAS_P:
+            x = await pct_muestra(pg, d['id'])
+            if x is not None:
+                vistos[d['id']] = norm(x)
         for d in DEUDAS_P:
             esp = I['e3_pct'].replace('{pct}', str(pct(CAPITAL_P[d['id']], d['balance'])))
             ok(R, f'pct_{d["id"]}_{tg}', vistos.get(d['id']) == norm(esp), {'visto': vistos.get(d['id']), 'esperado': esp})
