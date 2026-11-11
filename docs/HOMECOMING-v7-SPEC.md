@@ -5546,8 +5546,8 @@ Fuente: `/mnt/project-files/revision/2026-11-11-revision-externa-v7113-clasifica
 - Cómo: `save()` que falla pone el aviso y marca la hora; durante 1,5 s `toast()` no muestra otro aviso que no sea ese. Así no importa si la acción llama `toast()` antes o después de `save()`.
 - Un logro que se gana mientras el teléfono no guarda no se anuncia, ni dentro de los 1,5 s ni después (la fila de logros sale ~3 s más tarde): no quedó guardado. Vuelve a anunciarse cuando un guardado funciona. Lo halló la prueba de otro agente (11 nov, «Madrugador» 3 s después del aviso).
 - Al arrancar la app no se avisa (no lo pidió Wilmer; la revisión lo anotó como aparte). Solo después de que la persona hace algo.
-- La pantalla sigue mostrando el cambio hasta recargar; el aviso dice la verdad sobre eso: no quedó en el teléfono. Deshacer el cambio en pantalla sería otra decisión (no se hace).
-- Inglés: «Couldn't save on this phone.» Wilmer aprobó el español; el inglés va con foto para su sí.
+- La pantalla sigue mostrando el cambio hasta recargar; el aviso dice la verdad sobre eso: no quedó en el teléfono. **Wilmer eligió «Se queda» (11 nov 19:20:06Z, «se queda y si a la traduccion»).** Que la pantalla vuelva sola a como estaba («Vuelve») queda para después de la beta.
+- Inglés: «Couldn't save on this phone.» Wilmer aprobó el español y, con la foto `app/revision-externa/h-ingles.png`, el inglés (11 nov 19:20:06Z, «si a la traduccion»).
 - Restaurar (6ah D6) no cambia: sigue diciendo lo que dice.
 
 ### 6bq.2 · L: Hoy sin ninguna deuda no muestra «Tu próximo pago» (S3)
