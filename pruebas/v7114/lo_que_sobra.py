@@ -1,0 +1,246 @@
+"""lo_que_sobra · v7.114 · spec 6bn.9 («Lo que sobra»; Wilmer 11 nov 01:55:36Z y 02:11:46Z): en la sugerencia del aguinaldo la persona elige a dónde va lo que sobra de la parte de la deuda.
+
+Regla del spec (escrita aquí desde C15, 6bn.7 y 6bn.9, sin leer el JS de la app):
+    ahorro = round(min(max(0, 3 × lo básico − ahorro de hoy), round(A / 2)));  resto = A − ahorro;  deuda = min(saldo, round(resto × 7/10), lo que falta);  vos = resto − deuda
+    sobra = round(resto × 7/10) − deuda;   faltaAhorro = max(0, 3 × lo básico − ahorro de hoy) − ahorro
+    Sale el rótulo «Lo que sobra» («The rest» en inglés) con el monto de `sobra` a la derecha y dos botones de 44 px o más («Para vos», «A tu ahorro») si sobra > 0 y faltaAhorro > 0 (sin deudas con saldo, deuda = 0 y sobra todo el 70 %). Sin elegir: «Para vos» (las filas de 6bn.7).
+    Con «A tu ahorro»: pasa = min(sobra, faltaAhorro); «A tu ahorro» suma pasa, «Para vos» resta pasa, «A {name}» igual; la suma sigue siendo el aguinaldo.
+    Tocar el otro botón lo marca y rehace las filas en el momento con la hoja abierta; la elección se guarda (S.aguiSobra) y sigue después de recargar.
+«Lo que falta» de la deuda se calcula por cuenta propia: saldo + interés del mes − su fila del mes (las cuentas de restando.py; sin céntimos).
+Casos (ES y EN; SOLO=nombre):
+  ejemplo         · el ejemplo del spec (lo básico ₡300,000, ahorro 0, aguinaldo ₡600,000, a la Tarjeta le faltan ₡94,500): «Para vos» ₡300,000 / ₡94,500 / ₡205,500 y «A tu ahorro» ₡415,500 / ₡94,500 / ₡90,000.
+  sin_deuda       · sin deudas: SÍ sale (sobra todo el 70 %: ₡210,000; con «A tu ahorro» pasa ₡210,000).
+  ahorro_lleno    · ahorro de hoy ≥ 3 × lo básico: no sale.     sin_basico · lo básico en 0: no sale.     sobra_cero · la deuda se lleva el 70 % entero (falta ≥ 70 %): no sale.
+  falta_menor     · a «ahorro» le falta menos que lo que sobra: pasa el tope (₡50,000), no todo lo que sobra. (El mutante «pasa todo lo que sobra» falla aquí.)
+  igual           · sobra igual a lo que le falta al ahorro.     plan_termina · hay una deuda con saldo pero el plan del mes la termina: deuda ₡0 y sobra el 70 % entero.
+  dolares         · en $ (el ejemplo a otra escala).
+  ancho_320       · el ejemplo y falta_menor a 320 px: los dos botones y el rótulo dentro de la pantalla, sin desborde, y las filas bien.
+  tocar_y_recargar· «A tu ahorro» → filas nuevas con la hoja abierta → recargar → sigue marcado y con las mismas filas → «Para vos» → recargar → sigue «Para vos».
+Falla con 671535a1 (no existe el rótulo ni los botones; se corre contra 2cad764c); no debe pasar con un mutante donde «A tu ahorro» pasa sin el tope. Usa assert; imprime un JSON por caso. App: primer argumento o APP=.
+"""
+import asyncio, os, re, sys
+from fractions import Fraction as F
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+sys.path.insert(0, os.path.join(AQUI, '..', 'v766'))
+from _v766 import estado, deuda, poner, a_pestana, reloj_de, fecha, esperar, cerrar_hoja  # noqa: E402,F401
+from _v764 import async_playwright, CHROME, hacer_nueva, correr_casos  # noqa: E402,F401
+import aguinaldo as AG  # noqa: E402
+import restando as RE  # noqa: E402  (D, est, falta)
+
+RELOJ = reloj_de(fecha('2026-12-05'))
+ROT = {'es': 'Lo que sobra', 'en': 'The rest'}     # 6bn.9 (revisor, hallazgo 3): en inglés «The rest»
+
+
+def esperado(c, eleccion):
+    """(filas esperadas [(rótulo, monto)], hay_selector) para la elección 'you' o 'fund'."""
+    t = AG.T[c['L']]
+    cur = c['cur']
+    d = next((x for x in c['deudas'] if x['name'] == c['nom']), None)
+    fal = RE.falta(d, c['fila']) if d else 0
+    A = c['agu']
+    ah = AG.rnd(min(max(F(0), 3 * F(c['ess']) - F(c['fund'])), F(AG.rnd(F(A, 2)))))
+    resto = A - ah
+    de = min(AG.rnd(F(d['bal'])), AG.rnd(F(resto) * F(7, 10)), fal) if d else 0
+    vos = resto - de
+    sobra = AG.rnd(F(resto) * F(7, 10)) - de      # sin deudas con saldo, deuda = 0 y sobra todo el 70 % (6bn.9, revisor, hallazgo 1)
+    falta_ah = max(0, int(3 * c['ess'] - c['fund'])) - ah
+    sale = sobra > 0 and falta_ah > 0
+    if sale and eleccion == 'fund':
+        pasa = min(sobra, falta_ah)
+        ah += pasa; vos -= pasa
+    filas = [(t['fund'], AG.cur_txt(cur, ah))]
+    if de > 0:
+        filas.append((t['debt'].replace('{name}', c['nom']), AG.cur_txt(cur, de)))
+    filas.append((t['you'], AG.cur_txt(cur, vos)))
+    return filas, sale, dict(ah=ah, de=de, vos=vos, sobra=sobra, falta_ah=falta_ah)
+
+
+def mk(nombre, deudas, budget, agu, nom, fila, ess, fund, cur='₡', quiere=None):
+    return dict(nombre=nombre, deudas=deudas, budget=budget, agu=agu, nom=nom, fila=fila, ess=ess, fund=fund, cur=cur, method='snowball', quiere=quiere)
+
+
+EJ = lambda **k: mk('ejemplo', [RE.D('t', 'Tarjeta', 100000, 5500)], 5500, 600000, 'Tarjeta', 5500, 300000, 0, **k)
+CASOS_DATOS = {
+    'ejemplo': EJ(),
+    'sin_deuda': mk('sin_deuda', [], 0, 600000, None, None, 300000, 0),
+    'ahorro_lleno': mk('ahorro_lleno', [RE.D('t', 'Tarjeta', 100000, 5500)], 5500, 600000, 'Tarjeta', 5500, 300000, 900000),
+    'sin_basico': mk('sin_basico', [RE.D('t', 'Tarjeta', 100000, 5500)], 5500, 600000, 'Tarjeta', 5500, 0, 0),
+    'sobra_cero': mk('sobra_cero', [RE.D('t', 'Tarjeta', 1000000, 20000)], 20000, 600000, 'Tarjeta', 20000, 300000, 0),
+    'falta_menor': mk('falta_menor', [RE.D('t', 'Tarjeta', 100000, 5500)], 5500, 500000, 'Tarjeta', 5500, 100000, 0),
+    'igual': mk('igual', [RE.D('t', 'Tarjeta', 130000, 5000)], 5000, 500000, 'Tarjeta', 5000, 100000, 0),
+    'plan_termina': mk('plan_termina', [RE.D('c', 'Chica', 50000, 10000)], 60000, 200000, None, None, 100000, 0),
+    'dolares': mk('dolares', [RE.D('t', 'Tarjeta', 1000, 55)], 55, 6000, 'Tarjeta', 55, 3000, 0, cur='$'),
+}
+SELECTOR = r"""()=>{const g=document.getElementById('ingSug');if(!g)return null;const n=x=>x.replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
+  const ps=[...g.querySelectorAll('button[aria-pressed]')];
+  const rot=g.querySelector('.ing-pick .ing-pl'),rs=rot&&rot.querySelector('span'),rm=rot&&rot.querySelector('strong');
+  const W=innerWidth;
+  return {rotulo:rs?n(rs.innerText):null,monto:rm?n(rm.innerText):null,ptxt:rot?n(rot.innerText):null,botones:ps.map(b=>({t:n(b.innerText),on:b.getAttribute('aria-pressed')==='true',h:b.getBoundingClientRect().height,l:Math.round(b.getBoundingClientRect().left),r:Math.round(b.getBoundingClientRect().right),w:b.getBoundingClientRect().width})),
+          W,hojaAbierta:!!document.querySelector('#sheet.open'),filas:[...g.querySelectorAll('.ing-r')].map(e=>({l:n(e.querySelector('span').innerText),v:n(e.querySelector('strong').innerText)}))}}"""
+
+
+async def leer(pg):
+    return await pg.evaluate(SELECTOR)
+
+
+async def tocar(pg, texto):
+    ok = await pg.evaluate("""(t)=>{const b=[...document.querySelectorAll('#ingSug button[aria-pressed]')].find(x=>x.innerText.replace(/\\s+/g,' ').trim()===t);if(!b)return false;b.click();return true}""", texto)
+    await esperar(pg, 350)
+    return ok
+
+
+def revisar(c, L, eleccion, v, R, pref):
+    """Compara lo que se ve con lo esperado; devuelve la lista de diferencias."""
+    t = AG.T[L]
+    cc = dict(c, L=L)
+    filas, sale, num = esperado(cc, eleccion)
+    d = []
+    if v is None:
+        return ['no hay sugerencia']
+    vistas = [(x['l'], x['v']) for x in v['filas']]
+    if vistas != filas:
+        d.append(f'filas {vistas} != {filas}')
+    if sum(AG.num(x[1]) for x in vistas) != c['agu']:
+        d.append('las filas no suman el aguinaldo')
+    if sale:
+        if v['rotulo'] != ROT[L]:
+            d.append(f"rótulo {v['rotulo']!r} != {ROT[L]!r}")
+        tx = [b['t'] for b in v['botones']]
+        if tx != [t['you'], t['fund']]:
+            d.append(f'botones {tx} != {[t["you"], t["fund"]]}')
+        if v['monto'] != AG.cur_txt(c['cur'], num['sobra']):
+            d.append(f"monto del rótulo {v['monto']!r} != {AG.cur_txt(c['cur'], num['sobra'])!r} (sobra)")
+        marcados = [b['t'] for b in v['botones'] if b['on']]
+        quiere = t['fund'] if eleccion == 'fund' else t['you']
+        if marcados != [quiere]:
+            d.append(f'marcado {marcados} != {[quiere]}')
+        for b in v['botones']:
+            if b['h'] < 43.5:
+                d.append(f"botón de menos de 44 px de alto {b}")
+            if b['l'] < 0 or b['r'] > v['W'] or b['w'] < 40:
+                d.append(f"botón fuera de pantalla o aplastado {b}")
+    else:
+        if v['botones'] or v['rotulo']:
+            d.append(f'sale «Lo que sobra» y no debía: {v["rotulo"]!r} {v["botones"]}')
+    R[f'{pref}_filas'] = vistas; R[f'{pref}_esperadas'] = filas; R[f'{pref}_sale_selector'] = sale
+    return d
+
+
+def est_c(c, L):
+    return RE.est(dict(c, cur=c['cur']), L)
+
+
+def hacer(nombre, anchos=((390, 844),)):
+    async def corre(nueva):
+        c = CASOS_DATOS[nombre]
+        R = {}
+        malos = {}
+        for W, H in anchos:
+            for L in ('es', 'en'):
+                ctx, pg, errs = await nueva(W, H, locale='es-CR' if L == 'es' else 'en-US', reloj=RELOJ)
+                await poner(pg, est_c(c, L), espera=300)
+                await AG.abrir_hoja(pg, L)
+                pref = f'{L}{W}'
+                v = await leer(pg)
+                d = revisar(c, L, 'you', v, R, pref + '_sin_elegir')
+                _, sale, _ = esperado(dict(c, L=L), 'you')
+                if sale and v:
+                    ds = await pg.evaluate(AG.DESBORDE)
+                    if ds['doc'] > ds['W'] or ds['bad'] or ds['sheetSW'] > ds['sheetCW'] + 1:
+                        d.append(f'desborde {ds}')
+                    # tocar «A tu ahorro»: las filas se rehacen en el momento y la hoja sigue abierta
+                    assert await tocar(pg, AG.T[L]['fund'])
+                    v2 = await leer(pg)
+                    d += [f'tras tocar A tu ahorro: {x}' for x in revisar(c, L, 'fund', v2, R, pref + '_fund')]
+                    if not v2 or not v2['hojaAbierta']:
+                        d.append('la hoja se cerró al tocar')
+                    assert await tocar(pg, AG.T[L]['you'])
+                    v3 = await leer(pg)
+                    d += [f'tras volver a Para vos: {x}' for x in revisar(c, L, 'you', v3, R, pref + '_vos')]
+                if d:
+                    malos[f'{pref}'] = d
+                R[f'errores_{pref}'] = errs
+                await ctx.close()
+        R['ok_cuadra'] = not malos
+        if malos:
+            R['diferencias'] = malos
+        return R
+    return corre
+
+
+async def caso_ancho_320(nueva):
+    R = {}
+    malos = {}
+    for nm in ('ejemplo', 'falta_menor'):
+        c = CASOS_DATOS[nm]
+        for L in ('es', 'en'):
+            ctx, pg, errs = await nueva(320, 568, locale='es-CR' if L == 'es' else 'en-US', reloj=RELOJ)
+            await poner(pg, est_c(c, L), espera=300)
+            await AG.abrir_hoja(pg, L)
+            v = await leer(pg)
+            d = revisar(c, L, 'you', v, R, f'{nm}_{L}')
+            assert await tocar(pg, AG.T[L]['fund'])
+            d += revisar(c, L, 'fund', await leer(pg), R, f'{nm}_{L}_fund')
+            ds = await pg.evaluate(AG.DESBORDE)
+            if ds['doc'] > ds['W'] or ds['cli'] > ds['W'] or ds['bad'] or ds['sheetSW'] > ds['sheetCW'] + 1:
+                d.append(f'desborde {ds}')
+            if v and v['botones'] and len(v['botones']) == 2 and v['botones'][0]['r'] > v['botones'][1]['l'] + 1:
+                d.append('los dos botones se pisan')
+            if d:
+                malos[f'{nm}_{L}'] = d
+            R[f'errores_{nm}_{L}'] = errs
+            await ctx.close()
+    R['ok_a_320_cuadra'] = not malos
+    if malos:
+        R['diferencias'] = malos
+    return R
+
+
+async def caso_tocar_y_recargar(nueva):
+    R = {}
+    malos = []
+    c = CASOS_DATOS['ejemplo']
+    for L in ('es', 'en'):
+        ctx, pg, errs = await nueva(390, 844, locale='es-CR' if L == 'es' else 'en-US', reloj=RELOJ)
+        await poner(pg, est_c(c, L), espera=300)
+        await AG.abrir_hoja(pg, L)
+        assert await tocar(pg, AG.T[L]['fund'])
+        malos += [f'{L} tras tocar: {x}' for x in revisar(c, L, 'fund', await leer(pg), R, f'{L}_t1')]
+        for paso, eleccion, boton in (('recargar', 'fund', AG.T[L]['you']), ('recargar2', 'you', None)):
+            await pg.reload(); await pg.wait_for_function("()=>document.getElementById('view').children.length>0"); await esperar(pg, 500)
+            await AG.abrir_hoja(pg, L)
+            malos += [f'{L} {paso}: {x}' for x in revisar(c, L, eleccion, await leer(pg), R, f'{L}_{paso}')]
+            if boton:
+                assert await tocar(pg, boton)
+        R[f'errores_{L}'] = errs
+        await ctx.close()
+    R['ok_la_eleccion_sigue_despues_de_recargar'] = not malos
+    if malos:
+        R['diferencias'] = malos
+    return R
+
+
+CASOS = [(n, hacer(n)) for n in CASOS_DATOS] + [('ancho_320', caso_ancho_320), ('tocar_y_recargar', caso_tocar_y_recargar)]
+
+
+async def caso_modelo_propio(nueva):
+    """El ejemplo del spec a mano, para que la prueba no pase con una referencia equivocada."""
+    R = {}
+    c = dict(CASOS_DATOS['ejemplo'], L='es')
+    R['ok_ejemplo_para_vos'] = esperado(c, 'you')[0] == [('A tu ahorro', '₡300,000'), ('A Tarjeta', '₡94,500'), ('Para vos', '₡205,500')]
+    R['ok_ejemplo_a_tu_ahorro'] = esperado(c, 'fund')[0] == [('A tu ahorro', '₡415,500'), ('A Tarjeta', '₡94,500'), ('Para vos', '₡90,000')]
+    f = esperado(dict(CASOS_DATOS['falta_menor'], L='es'), 'fund')
+    R['ok_falta_menor_tope'] = f[2]['sobra'] == 80500 and f[2]['falta_ah'] == 50000 and f[0][0] == ('A tu ahorro', '₡300,000')
+    R['ok_sin_selector'] = not any(esperado(dict(CASOS_DATOS[k], L='es'), 'you')[1] for k in ('ahorro_lleno', 'sin_basico', 'sobra_cero'))
+    R['ok_con_selector'] = all(esperado(dict(CASOS_DATOS[k], L='es'), 'you')[1] for k in ('sin_deuda', 'ejemplo', 'falta_menor', 'igual', 'plan_termina', 'dolares'))
+    sd = esperado(dict(CASOS_DATOS['sin_deuda'], L='es'), 'fund')
+    R['ok_sin_deuda_pasa_210000'] = sd[2]['sobra'] == 210000 and sd[0] == [('A tu ahorro', '₡510,000'), ('Para vos', '₡90,000')]
+    return R
+
+
+CASOS.insert(0, ('modelo_propio', caso_modelo_propio))
+
+if __name__ == '__main__':
+    asyncio.run(correr_casos(CASOS, 'lo_que_sobra v7.114'))
