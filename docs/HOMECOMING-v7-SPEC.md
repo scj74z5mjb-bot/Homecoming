@@ -3500,6 +3500,7 @@ No hace clic, no abre la hoja «Ya pagué» y no escribe en los datos. Solo se g
 ### 6t.1 · «Tu mes» en dos filas cuando va a medias (tarjeta 1, «Dos filas»)
 
 > **Cambia en 6bg.4 y 6bh.1:** la fórmula de «Tus deudas» de abajo es la de antes; la de hoy es la de esas secciones (nota del 11 nov, K075).
+> **Color de las filas con ✓ (K023b, Wil 11 nov 22:13:28Z, «2 y 4»; opción 4):** en las filas con ✓ de «Tu mes» (deudas y ahorro, a medias o completas, también la fila «Pagadas este mes ✓»), el monto y la flecha «›» van en el color normal del texto (`--text`). El nombre sigue en verde, la línea chica («Pagado ✓», «Apartado ✓») sigue gris y el «−» se queda. Por qué: el monto en verde con «−» «se lee como algo que falta» (revisor, 28 oct). Solo CSS; no cambia ninguna cifra. Contraste medido en Chromium: 13,33:1 de día y 12,08:1 de noche.
 Vale para **Ahorro de emergencia** y **Tus deudas**. «Lo que te queda» no cambia con esto: lo apartado o pagado ya salió del bolsillo, y la suma de las filas sigue siendo la misma que hoy.
 
 **Ahorro de emergencia.** `fm` = el ahorro al mes (`monthParts().fund`). `A` = lo apartado en este ciclo: la suma de las entradas positivas de `fundLog()` con fecha ≥ el último día de pago (`localISO(paydays().last)`), la misma que hoy usa `fundDone`. Con `a = min(A, fm)`:
