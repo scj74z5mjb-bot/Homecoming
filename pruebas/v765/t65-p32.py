@@ -6,10 +6,14 @@ Qué mide, en español y en inglés, a 320, 360, 390 y 440 px, con la letra que 
   - con una deuda en ₡0 (Visa) y dos con saldo: en el carrusel de Deudas, el texto dh_zero de la tarjeta de Visa ocupa un renglón y no se sale de
     su tarjeta; después de «Ver todas en lista» (f2_list), lo mismo en la fila de Visa.
 Control: el texto está en el carrusel y en la lista.
+
+v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» muestra solo la lista; se quitaron el carrusel y el botón «Ver todas en lista» / «Ver de a una». Desde entonces
+esta prueba mide solo la fila de Visa en la lista (#dList), tal como sale, y comprueba que no queda carrusel ni botón del modo
+(ok_control_*_solo_lista_6bq5b). Las claves del carrusel (ok_*_carrusel_un_renglon) ya no existen.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v765 import solo_este, EST, a_pestana, esperar, js, t, tocar_texto, RENGLONES_JS  # noqa: E402
+from _v765 import solo_este, EST, a_pestana, esperar, js, t, RENGLONES_JS  # noqa: E402
 
 MIDE_JS = RENGLONES_JS + r"""
 const T=arg;const L=busca(view(),T,'igual');return L.map(e=>{const r=e.getBoundingClientRect();const c=e.closest('button,.dcar-card,section,li')||e.parentElement;const rc=c.getBoundingClientRect();
@@ -26,13 +30,8 @@ async def caso(nueva):
             ctx, pg, errs = await nueva(W, H, est=est)
             await a_pestana(pg, 'debts')
             T = await t(pg, 'dh_zero')
-            # el carrusel: se lleva la tarjeta de Visa a la vista
-            await pg.evaluate("()=>{const e=[...document.querySelectorAll('#view .dcar-sub')].pop();if(e)e.scrollIntoView({inline:'center',block:'center'})}"); await esperar(pg, 400)
-            c = await pg.evaluate(js(MIDE_JS), T)
-            R[f'info_{k}_carrusel'] = c
-            R[f'ok_control_{k}_en_el_carrusel'] = len(c) >= 1
-            R[f'ok_{k}_carrusel_un_renglon'] = len(c) >= 1 and all(x['renglones'] == 1 and x['dentro'] for x in c)
-            await tocar_texto(pg, await t(pg, 'f2_list'), modo='empieza', donde='view')
+            # v7.114 · spec 6bq.5b 1 (M1): solo la lista, sin carrusel ni «Ver todas en lista» (antes se medía primero la tarjeta del carrusel y después se tocaba f2_list)
+            R[f'ok_control_{k}_solo_lista_6bq5b'] = await pg.evaluate("()=>!!document.querySelector('#view #dList')&&!document.querySelector('#view #dcar,#view .dcar-card,#view [data-action=dmode]')")
             l = await pg.evaluate(js(MIDE_JS), T)
             R[f'info_{k}_lista'] = l
             R[f'ok_control_{k}_en_la_lista'] = len(l) >= 1
