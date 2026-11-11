@@ -5,10 +5,11 @@ las 22 hojas, el CSV, el .ics, localStorage y lo guardado después de «Ya pagu�
 igual7112 llevaba reglas de 6bl; aquí no hay ninguna). Las dos páginas, en el mismo navegador, con el mismo estado, el mismo reloj y el mismo Math.random.
 
 Lo único que puede ser distinto, y se comprueba exacto:
-  · en lo guardado (localStorage al cargar, después de abrir hojas, después de tocar): el campo `color` de cada deuda, entero de 0 a 5 en la nueva (si hay
+  · en lo guardado (localStorage al cargar, después de abrir hojas, después de tocar): el campo `color` de cada deuda, entero de 0 a 11 en la nueva (si hay
     deudas) y ausente en la vieja; sin él, el JSON es idéntico;
   · en el texto de la hoja de cada deuda (shHist): la fila «Color» con el nombre del color y «›», una sola vez, y en ninguna otra hoja ni pantalla;
-  · en el diccionario: 8 claves nuevas por idioma (dcol_row, dcol_t, dcol_0 a dcol_5) y ninguna quitada ni cambiada.
+  · en el diccionario: 14 claves nuevas por idioma (dcol_row, dcol_t, dcol_0 a dcol_11; spec 6bp.4, I2: 12 colores) y ninguna quitada ni cambiada.
+  · control de la I2: en los estados fijos y al azar tiene que verse al menos un color de 6 a 11 guardado (si no, la comparación no pasó por los colores nuevos).
   · app/: solo cambia index.html (sw.js idéntico, nada más).
 Todo lo demás se compara letra por letra (números de plan(), simulate(), monthParts(), monthPayments(), freeCash(), etc.; Hoy, Deudas, Tu plata, Progreso
 y Ajustes enteros; hojas; CSV; .ics). Cualquier otra diferencia, aunque sea ₡1, hace fallar la prueba.
@@ -27,19 +28,34 @@ I.REF = os.environ.get('REF', '2cad764c')
 APP_V = re.search(r"APP_V='([0-9.]+)'", open(I.HTML, encoding='utf-8').read()).group(1)
 I.APP_V = I.APP_V_REF = APP_V
 N = int(os.environ.get('IGUAL_N', '60'))
-NUEVAS = ['dcol_0', 'dcol_1', 'dcol_2', 'dcol_3', 'dcol_4', 'dcol_5', 'dcol_row', 'dcol_t']
-FILA = re.compile(r'\nColor\n(?:Azul|Naranja|Turquesa|Morado|Mostaza|Fucsia|Blue|Orange|Teal|Purple|Mustard|Fuchsia)\n›')
+NUEVAS = sorted(['dcol_%d' % i for i in range(12)] + ['dcol_row', 'dcol_t'])   # spec 6bp.4 regla 1: 12 colores
+FILA = re.compile(r'\nColor\n(?:Azul|Naranja|Turquesa|Morado|Mostaza|Fucsia|Verde|Rojo|Celeste|Café|Lila|Agua|Blue|Orange|Teal|Purple|Mustard|Fuchsia|Green|Red|Sky blue|Brown|Lilac|Aqua)\n›')
 Q = r'\\"'   # una comilla escapada dentro de un texto guardado: barra y comilla
 COLOR_JSON = re.compile('[,]' + '(?:' + Q + '|")color(?:' + Q + '|")' + r':([^,}\\\]"]*)|(?:' + Q + '|")color(?:' + Q + '|")' + r':([^,}\\\]"]*),')
 
 
 def sin_color(s, cuenta):
-    """Quita el campo `color` de cualquier JSON que la página muestre o guarde (plano o escapado dentro de otro texto) y cuenta cuántos valores eran enteros 0-5 y cuántos raros."""
+    """Quita el campo `color` de cualquier JSON que la página muestre o guarde (plano o escapado dentro de otro texto) y cuenta cuántos valores eran enteros 0-11 (y cuántos de 6 a 11) y cuántos raros."""
     def f(m):
         v = m.group(1) if m.group(1) is not None else m.group(2)
-        cuenta['bien' if re.fullmatch(r'[0-5]', v) else 'raro'] += 1
+        cuenta['bien' if re.fullmatch(r'[0-9]|1[01]', v) else 'raro'] += 1
+        if re.fullmatch(r'[6-9]|1[01]', v):
+            cuenta['de_6_a_11'] += 1
         return ''
     return COLOR_JSON.sub(f, s)
+
+
+def muchas():
+    """I2 (spec 6bp.4): estados fijos con 7, 8, 13 y 25 deudas, para que la comparación pase por los colores 6 a 11 y por el anillo con «Otras».
+    Los estados de igual7112 tienen 4 deudas o menos: sin estos, ningún color de los nuevos entra en la comparación."""
+    out = []
+    for n, lang in ((7, 'es'), (8, 'es'), (8, 'en'), (13, 'es'), (25, 'en')):
+        tipo = lambda i: 'cuotas' if i % 3 == 2 and i % 5 else ('loan' if i % 3 == 1 else 'card')
+        ds = [I.deuda(f'm{i}', f'Deuda {i + 1}', tipo(i), 150000 + 37000.5 * ((i * 7) % n), 9000 + 500 * (i % 4), 1 + (i * 3) % 28, (18, 30, 42)[i % 3],
+                      **({'n': 6 + i} if tipo(i) == 'cuotas' else {})) for i in range(n)]
+        ps = [I.pago(f'k{i}', f'm{i}', '2026-10-%02d' % (2 + i % 20), 9000 + 500 * (i % 4), interest=(0 if tipo(i) == 'cuotas' else 1200.25)) for i in range(0, n, 2)]
+        out.append((f'muchas_{n}_{lang}', I.base(ds, ps, sum(d['min'] for d in ds) + 25000, lang=lang), '2026-10-28', True, False))
+    return out
 
 
 def normaliza(a, cuenta):
@@ -69,13 +85,13 @@ async def main():
     nuevo = open(I.HTML, 'rb').read()
     viejo = I.git('show', I.REF + ':app/index.html')
     rng = random.Random(I.SEMILLA)
-    F = I.fijos(); nf = len(F)
+    F = I.fijos() + muchas(); nf = len(F)
     casos = list(F)
     for i in range(N):
         dia = I.DIAS[i % len(I.DIAS)]; con = (i % 4) != 3
         casos.append((f'azar{i}', I.azar(rng, dia, con), dia, con, False))
     F0 = F[0][1]
-    cuenta = {'bien': 0, 'raro': 0, 'filas_color': 0, 'fila_en_otro_lado': []}
+    cuenta = {'bien': 0, 'raro': 0, 'de_6_a_11': 0, 'filas_color': 0, 'fila_en_otro_lado': []}
     R = {'resumen': 'igual_color', 'html': I.HTML, 'ref': I.REF, 'appv': APP_V, 'casos': 0, 'acciones': 0, 'hojas_leidas': 0, 'fallan': [],
          'vieja_con_color': 0, 'nueva_sin_color_en_estado_con_deudas': []}
     pantalla = None
@@ -123,10 +139,10 @@ async def main():
         await br.close()
     for d in I.TMP:
         shutil.rmtree(d, True)
-    R['colores_enteros_0_a_5_vistos'] = cuenta['bien']; R['colores_raros'] = cuenta['raro']
+    R['colores_enteros_0_a_11_vistos'] = cuenta['bien']; R['colores_de_6_a_11_vistos'] = cuenta['de_6_a_11']; R['colores_raros'] = cuenta['raro']
     R['filas_color_vistas'] = cuenta['filas_color']; R['fila_en_otro_lado'] = cuenta['fila_en_otro_lado'][:5]
     R['errores_consola'] = I.ERRS[:10]
-    R['ok_controles'] = cuenta['bien'] > 0 and cuenta['raro'] == 0 and cuenta['filas_color'] > 0 and not cuenta['fila_en_otro_lado'] and R['vieja_con_color'] == 0
+    R['ok_controles'] = cuenta['bien'] > 0 and cuenta['de_6_a_11'] > 0 and cuenta['raro'] == 0 and cuenta['filas_color'] > 0 and not cuenta['fila_en_otro_lado'] and R['vieja_con_color'] == 0
     R['fallan_n'] = len(R['fallan']); R['fallan'] = R['fallan'][:8]; R['pantalla_del_primero'] = pantalla
     R['pasa'] = not R['fallan_n'] and not I.ERRS and R['ok_diccionario'] and R['ok_sw_identico'] and R['ok_solo_index'] and R['ok_controles']
     print(json.dumps(R, ensure_ascii=False, indent=1))

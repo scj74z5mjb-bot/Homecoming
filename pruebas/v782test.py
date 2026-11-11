@@ -15,8 +15,11 @@ Cómo se lee el spec (dudas y decisiones; ver también el informe):
     gana lo que ya existe, como dice la misma frase).
   · «Cuánto falta» = meses de calendario entre el mes de hoy (reloj fijo) y ese mes. 0 → «este mes» (sin «en»); 1..11 → «en N mes(es)»; 12 o más → «en A año(s)» y, si sobran,
     «y M mes(es)» («and» en inglés). El ejemplo de 6w.2 («en 1 año y 11 meses · feb. 2029») no cuadra con el mes de hoy de la prueba: es un ejemplo, no un dato; se mide la regla.
-  · «Del color de la deuda» = el color del anillo de «Debés en total» (--ring-1..5 por saldo, de mayor a menor entre las deudas con saldo): es lo que dicen las fotos de la maqueta
-    (Carro azul, Préstamo naranja, Tarjeta verde). Solo se mide con el ejemplo base (ahí el puesto por saldo y por saldo inicial coinciden). El resaltado se mide por el tono (±30°).
+  · «Del color de la deuda» = desde la v7.114, spec 6bp.1 regla 2 («El mismo color en todas partes: su barrita del carrusel de Deudas, su pedazo del anillo, Tu lista y la línea de su
+    historial. No cambia cuando cambia el orden por saldo») con 6bp.4 regla 1: el color propio de la deuda, --ring-(d.color+1), con d.color entero de 0 a 11. Antes (v7.82 a v7.113) era el
+    color por puesto de saldo (--ring-1..5, de mayor a menor), que es lo que decían las fotos de la maqueta; c02 lo esperaba así y por eso quedó en rojo cuando entró el color.
+    Una deuda sin d.color válido no tiene color esperado y la fila falla. c02 trae un control: en el ejemplo base el color de la deuda NO es el de su puesto por saldo en al menos
+    una fila (si coincidieran en todas, la prueba no distinguiría las dos reglas). Solo se mide con el ejemplo base. El resaltado se mide por el tono (±30°).
   · «En el orden del plan» = rank(S.debts, S.method) de la app (el orden en que el plan ataca); no se exige un orden entre compras a cuotas (solo se imprime).
   · «Pagada» = no quitada y saldo 0 con pagos anotados. «Quitada» = sacada de S.debts (como hace «Quitar»), con sus pagos todavía en el historial.
     El orden de las tachadas = el del último pago de cada deuda (fecha y, si empata, el orden en que se anotó); los casos los hacen coincidir.
@@ -214,7 +217,8 @@ ESP = r"""()=>{
   const ringRgb=k=>{const e=document.createElement('i');e.style.color='var(--ring-'+k+')';document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();
     const m=c.match(/[\d.]+/g)||[];return m.length>=3?[+m[0],+m[1],+m[2]]:null};
   const info=d=>{const r={id:d.id,name:d.name,balance:d.balance,ringPos:byBal.indexOf(d)+1};
-    r.ring=r.ringPos>=1&&r.ringPos<=5?ringRgb(r.ringPos):null;
+    /* v7.114 · spec 6bp.1 regla 2 (y 6bp.4 regla 1): el color es el de la deuda (d.color, entero de 0 a 11), no el de su puesto por saldo */
+    r.color=d.color;r.ring=Number.isInteger(d.color)&&d.color>=0&&d.color<=11?ringRgb(d.color+1):null;r.ringDelPuesto=r.ringPos>=1&&r.ringPos<=12?ringRgb(r.ringPos):null;
     const qm=QP&&QP[d.id]>0?QP[d.id]:0,p=qm||(P.payoff&&P.payoff[d.id]);
     if(d.balance>.005&&p>0&&isFinite(p)){const s=(qm?monthDate(qm):debtEndDate(d,P,mp)).toLowerCase();let mi=-1;
       for(let i=0;i<12;i++){if(s.startsWith(monthName(i).toLowerCase())){mi=i;break}}
@@ -568,6 +572,9 @@ async def c02_fila(b):
         G.update(X2)
         # control: los meses de las tres filas salen de debtEndDate y son distintos (si no, comparar no mide nada)
         G['ok_control_meses_distintos'] = len({d.get('fecha') for d in E['pend']}) == 3 and all(d.get('fecha') for d in E['pend'])
+        # control (spec 6bp.1 regla 2): el color de la deuda y el de su puesto por saldo no son el mismo en todas las filas; si lo fueran, c02 no distinguiría «por deuda» de «por puesto»
+        G['ok_control_el_color_de_la_deuda_no_es_el_del_puesto'] = all(d.get('ring') for d in E['pend']) and any(d.get('ringDelPuesto') and not cerca_rgb(d['ring'], d['ringDelPuesto']) for d in E['pend'])
+        G['ok_cada_deuda_con_su_color_guardado_y_distinto'] = len({d.get('color') for d in E['pend']}) == 3 and all(isinstance(d.get('color'), int) and 0 <= d['color'] <= 11 for d in E['pend'])
         med = {'filas': [{'n': f.get('num'), 'nombre': f['name'], 'falta': (f.get('falta') or {}).get('txt'), 'fecha': (f.get('fecha') or {}).get('txt')} for f in M.get('filas', [])],
                'esperado': exp, 'familia_proxima': fam}
         return caso('c02_fila', G, med, errs)
