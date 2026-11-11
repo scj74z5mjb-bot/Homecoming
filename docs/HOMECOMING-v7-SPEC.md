@@ -5813,6 +5813,20 @@ Garantía: cada punto con cifra lleva una prueba que falla con la v7.113 y Revis
 ### 6bn.6 · Pregunta abierta para Wilmer (Revisión G2, 11 nov)
 - Si el plan de este mes ya termina todas las deudas que quedan, la hoja del aguinaldo igual sugiere «A {name}» a una de ellas. ¿Y si…? en el mismo estado no ofrece «Pongo un pago extra». Pasa en 36 de 1,032 estados de Revisión. Viene de antes.
 - Opciones: como hoy, o sin la fila «A …» (solo «A tu ahorro» y «Para vos», como ya pasa con una deuda de céntimos). Recomendada: sin la fila. No hay texto nuevo, pero «Para vos» crece. No se construye sin su respuesta.
+- **Contestada por 6bn.7:** con «restando», lo que falta es 0 y la fila «A …» no sale. Ya no hace falta preguntarla.
+
+### 6bn.7 · El reparto del aguinaldo, «restando» (W43b; Wilmer, 11 nov 01:50:48Z: «Si la tomo»)
+- Wilmer aprobó el reparto que ya hacía la app (la mitad al ahorro hasta 3 meses de lo básico; del resto, 70 % a la deuda y 30 % para vos) con un cambio: **a la deuda nunca le sugiere más de lo que le queda después del pago del mes.** Antes la app podía sugerir pagar de más.
+- Regla: `deuda = min(round(saldo), round(resto × 7 ÷ 10), lo que falta)`, con «lo que falta» = `wiNeed` de esa deuda (lo que queda después de su fila de este mes, la misma cuenta de 6bn.2 y de ¿Y si…?). «Para vos» = `resto − deuda`. **Lo que sobra del tope va a «Para vos»**: no va a otra deuda ni al ahorro (así se le explicó a Wilmer antes de su sí). La suma sigue exacta.
+- Si «lo que falta» es 0 (el plan de este mes ya termina esa deuda y ninguna otra tiene falta), la fila «A {name}» no sale, como ya pasa con una deuda de céntimos. Esto contesta la pregunta G2 de 6bn.6: con «restando» la app no sugiere pagarle a una deuda que el plan termina.
+- No hay texto nuevo.
+- Prueba escrita aparte: falla con la v7.114 de `c9643d7c` (sin el tope) y con un mutante que mande lo que sobra a otra deuda o al ahorro.
+
+### 6bn.8 · En noviembre y diciembre, el paso del aguinaldo va primero (Wilmer, 11 nov 01:50:16Z: «C»)
+- Antes el paso del aguinaldo iba de último en «Próximos pasos», y Hoy muestra uno solo: si faltaba otro paso, el del aguinaldo no se veía.
+- Ahora, cuando el paso del aguinaldo está en la lista (del 1 de noviembre al 20 de diciembre, sin el monto de este año), va primero. Los demás siguen en su orden. El contador «{done} de {total}» no cambia.
+- No hay texto nuevo.
+- Prueba escrita aparte: falla con `c9643d7c`.
 
 ### 6bn.4 · El spec al día
 - 6o.2 d decía que el paso sale desde «octubre»; sale del 1 de noviembre al 20 de diciembre (6f y el código). Corregido ahí.
