@@ -313,6 +313,7 @@ h1+.jar-hero{margin-top:16px} /* v7.63 · spec 6m.11 · Progreso no tiene bajada
 /* v7.8 · bienvenida y onboarding */
 body.onb-mode .tabs{display:none}
 body.onb-mode .icons [data-action=settings]{visibility:hidden}
+body:not(.onb-mode) .icons [data-action=theme]{display:none} /* v7.114 · spec 6bq.5b 3 (M3, Wilmer 11 nov 04:47:55Z) · el sol solo donde no hay engranaje (bienvenida y Armá tu plan); con las pestañas el tema va en Ajustes › Tema */
 body.onb-first .icons [data-action=settings]{display:none}
 body.onb-first .langpill{display:inline-flex}
 @media(max-width:359px){body.onb-first .brand{font-size:1.3rem;gap:8px}body.onb-first .icons{gap:6px}body.onb-first .langpill{padding:0 8px}} /* a 320 el nombre, el tema y la píldora caben sin tocarse */
