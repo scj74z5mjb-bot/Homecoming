@@ -27,7 +27,7 @@ def correr(nombre):
     cmd = [sys.executable, os.path.join(P, nombre)] + ARGS
     t0 = time.time()
     try:
-        p = subprocess.run(cmd, cwd=P, env=dict(os.environ), capture_output=True, text=True, timeout=TOPE)
+        p = subprocess.run(cmd, cwd=P, env=dict(os.environ), capture_output=True, text=True, timeout=max(TOPE, 6000) if nombre == 't15_regresion.py' else TOPE)   # t15 corre 17 pruebas viejas una tras otra: cerca de una hora
         out, rc = (p.stdout or ''), p.returncode
         err = (p.stderr or '')
     except subprocess.TimeoutExpired as e:
