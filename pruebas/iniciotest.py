@@ -152,10 +152,10 @@ def nombres_guardados(e):
 
 
 async def nombres_ui(pg):
-    # v7.64 · spec 6m.4 c: «Tus deudas» arranca en carrusel (una tarjeta por deuda que no es compra a cuotas: el nombre va en .dcar-n); una compra a cuotas sola sigue en su fila (.row-btn .name)
+    # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista: una fila por deuda (.row-btn .name), también las compras a cuotas solas. Ya no hay carrusel (.dcar-card);
+    # si lo hubiera (como en la v7.113), sus nombres no se leen y la comparación con lo guardado falla
     await ir(pg, 'debts')
-    return sorted(await pg.evaluate("""[...document.querySelectorAll('#view .dcar-card .dcar-n')].map(e=>e.textContent.trim())
-      .concat([...document.querySelectorAll('#view [data-action=dhist] .name')].map(e=>e.childNodes[0].textContent.trim()))"""))
+    return sorted(await pg.evaluate("""[...document.querySelectorAll('#view .row-btn[data-action=dhist] .name')].map(e=>e.childNodes[0].textContent.trim())"""))
 
 
 async def total_ui(pg):

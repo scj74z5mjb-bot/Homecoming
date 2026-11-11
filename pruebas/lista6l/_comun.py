@@ -167,44 +167,26 @@ async def inyectar(pg, est):
 
 
 async def en_lista(pg):
-    """v7.64 · spec 6m.4 c y d: «Tus deudas» arranca en carrusel; las filas de antes (con «₡150,000 al mes · 20% · toca pagar el 15») están en la lista, que se abre con
-    «Ver todas en lista ›» (sale con dos deudas o más). Con una sola deuda ese botón no sale, pero la app arma las mismas filas: se pone dList a la fuerza y se dibuja
-    (el mismo render que usa el botón). Devuelve True si quedó la lista."""
+    """v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» muestra solo la lista, con las filas de siempre («₡150,000 al mes · 20% · toca pagar el 15»); se quitaron el carrusel
+    y el botón «Ver todas en lista» / «Ver de a una». Va a Deudas y devuelve True si lo que hay es la lista, sin tocar nada (antes, 6m.4 c y d, había que abrirla
+    con ese botón o ponerla a la fuerza con dList)."""
     await ir(pg, 'debts')
-    if not await pg.locator('#dList').count():
-        if await pg.locator('#view [data-action=dmode]').count():
-            await pg.click('#view [data-action=dmode]')
-        else:
-            await pg.evaluate("()=>{dList=true;render(true)}")
-        await esperar(pg, 450)
-    return await pg.locator('#dList').count() > 0
+    return await pg.locator('#view #dList').count() > 0 and await sin_carrusel(pg)
 
 
-async def en_carrusel(pg):
-    """Deudas en carrusel (lo que la persona ve al abrir la pestaña). Devuelve True si hay carrusel (sin deudas que no sean compras a cuotas no lo hay)."""
-    await ir(pg, 'debts')
-    if await pg.locator('#dList').count():
-        if await pg.locator('#view [data-action=dmode]').count():
-            await pg.click('#view [data-action=dmode]')
-        else:
-            await pg.evaluate("()=>{dList=false;render(true)}")
-        await esperar(pg, 450)
-    return await pg.locator('#dcar').count() > 0
+async def sin_carrusel(pg):
+    """v7.114 · spec 6bq.5b 1: en la pantalla no hay carrusel de deudas (#dcar, .dcar-card) ni el botón que cambiaba entre carrusel y lista (dmode)."""
+    return await pg.locator('#view #dcar, #view .dcar-card, #view [data-action=dmode]').count() == 0
 
 
 async def filas_deudas(pg):
-    """Deudas, la lista y «Tus cuotas»: [nombre, texto chico de la fila] por cada fila de deuda (botón que abre su hoja). v7.64: las filas viven en la lista (en_lista)."""
-    await en_lista(pg)
+    """Deudas, la lista y «Tus cuotas»: [nombre, texto chico de la fila] por cada fila de deuda (botón que abre su hoja). v7.114 (spec 6bq.5b 1): la lista es lo único
+    que hay; si Deudas no abre en la lista (en_lista), no devuelve filas."""
+    if not await en_lista(pg):
+        return []
     return await pg.evaluate("""()=>[...document.querySelectorAll('#view .row-btn')].map(b=>{const n=b.querySelector('.name');if(!n)return null;
       const s=n.querySelector('small');const nm=[...n.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('').trim();
       return [nm,s?s.innerText.replace(/\\s+/g,' ').replace(/\\u00a0/g,' ').trim():'']}).filter(Boolean)""")
-
-
-async def tarjetas_deudas(pg):
-    """v7.64 · spec 6m.4 c: el carrusel. [nombre, día ('toca pagar el 15'), saldo, '{pct}% pagado'] por cada tarjeta (las compras a cuotas no tienen tarjeta)."""
-    await en_carrusel(pg)
-    return await pg.evaluate("""()=>[...document.querySelectorAll('#view .dcar-card')].map(b=>{const g=c=>{const e=b.querySelector(c);return e?e.innerText.replace(/\\s+/g,' ').replace(/\\u00a0/g,' ').trim():''};
-      return [g('.dcar-n'),g('.dcar-sub'),g('.dcar-amt'),g('.dcar-pct')]})""")
 
 
 async def fila_de(pg, nombre):
@@ -437,11 +419,10 @@ async def camino(pg, m):
 
 
 async def abrir_deuda_por_nombre(pg, nombre):
-    """Deudas: toca la tarjeta del carrusel (v7.64, 6m.4 c) o la fila de la lista de la deuda que se llama así (abre su hoja)."""
+    """Deudas: toca la fila de la lista de la deuda que se llama así (abre su hoja). v7.114 · spec 6bq.5b 1: ya no hay tarjeta de carrusel que tocar."""
     await ir(pg, 'debts')
     ok = await pg.evaluate("""(nm)=>{const txt=n=>[...n.childNodes].filter(y=>y.nodeType===3).map(y=>y.textContent).join('').trim();
-      const b=[...document.querySelectorAll('#view .row-btn')].find(x=>{const n=x.querySelector('.name');return n&&txt(n)===nm})
-        ||[...document.querySelectorAll('#view .dcar-card')].find(x=>{const n=x.querySelector('.dcar-n');return n&&n.textContent.trim()===nm});
+      const b=[...document.querySelectorAll('#view .row-btn')].find(x=>{const n=x.querySelector('.name');return n&&txt(n)===nm});
       if(b){b.setAttribute('data-l6l','1');return true}return false}""", nombre)
     if ok:
         await pg.click('#view [data-l6l="1"]'); await esperar(pg, 550)
