@@ -5623,6 +5623,34 @@ Se reusan «Listo». `{debt}` pasa por `esc()`.
 7. 320, 390 y 440 px, día y noche, ES y EN, las dos letras: nada fuera de pantalla; nombres con HTML no se ejecutan; paridad del diccionario.
 8. Todas las cifras de Deudas, el anillo, Progreso y Hoy iguales a la v7.114 sin esto (comparación de estados, como `igual7112.py`).
 
+### 6bp.4 · I2: 12 colores en una fila que se desliza (reemplaza la regla 11)
+Wilmer, 11 nov 05:18:26Z: «usemos I2 en fila es la que vive». Maqueta: `/mnt/project-files/app/maquetas-m/color-i/I2-doce-colores-en-fila.png` y `I2-doce-colores-tira.png`. Cambia las reglas 1, 3, 6, 8, 9 y 11 de 6bp.1; lo demás sigue.
+1. **12 colores.** `d.color` es un entero de 0 a 11 (tokens `--ring-1` a `--ring-12`). Los 6 de hoy cambian de tono, como en la maqueta (misma claridad para todos: oklch 0,58 de día y 0,72 de noche, croma 0,13); conservan su nombre y su número, así que una deuda que ya tiene color no cambia de nombre de color.
+
+| # | ES | EN | día | noche |
+|---|---|---|---|---|
+| 1 | Azul | Blue | #5277C7 | #7BA3F6 |
+| 2 | Naranja | Orange | #B95C3A | #E98664 |
+| 3 | Turquesa | Teal | #009276 | #21BFA0 |
+| 4 | Morado | Purple | #9C5EAA | #C889D7 |
+| 5 | Mostaza | Mustard | #9D7200 | #CA9D33 |
+| 6 | Fucsia | Fuchsia | #B25785 | #E181B0 |
+| 7 | Verde | Green | #4D8C3E | #77B868 |
+| 8 | Rojo | Red | #BB565A | #EB8182 |
+| 9 | Celeste | Sky blue | #008AAF | #09B7DC |
+| 10 | Café | Brown | #B16512 | #DF8F48 |
+| 11 | Lila | Lilac | #8168BE | #AB93ED |
+| 12 | Agua | Aqua | #009192 | #00BDBE |
+
+2. **Sin gris por cantidad (deja la regla 11).** En la tabla bajo el anillo cada fila lleva el color de su deuda. En el anillo, el pedazo «Otras» sigue gris (`--line`): junta varias deudas.
+3. **La hoja «Color de {debt}»** muestra los 12 en una fila que se desliza, en el orden de la tabla, cada uno con su nombre. Debajo del que otra deuda usa va «en {group}» (texto que ya existe; la maqueta no lo traía y se conserva). Al abrir, el elegido queda a la vista. El último color que se ve queda cortado a cualquier ancho, para que se note que hay más (a 390 cabían 4 exactos). Tocar marca; «Listo» guarda, como hoy.
+4. **Sin elegir (regla 4)** cuenta los 12: la primera deuda sin color toma el primero que nadie usa; desde la 13.ª, el que menos se repite.
+5. **Lo que llega (regla 9):** vale un entero de 0 a 11.
+6. **Accesibilidad.** Cada color contra la tarjeta: de 3,62 a 4,31 de día y de 5,16 a 5,84 de noche (mínimo 3). Con daltonismo simulado algunos pares se confunden (Mostaza y Café, Azul y Lila, Morado y Celeste), por eso el color nunca va solo: el nombre de la deuda siempre va al lado del punto o del pedazo.
+7. **Textos nuevos:** los 6 nombres nuevos (filas 7 a 12) en ES y EN esperan el sí de Wilmer. Lo demás reusa textos.
+8. **Ninguna cifra cambia.**
+9. **Prueba (la escribe otro agente):** 6bp.3 con 12 en vez de 6 (1, 6, 7, 12, 13 y 25 deudas; `color` 12 y −1 se borran); con 8 deudas, la tabla sin ningún punto gris; contraste de los 12 día y noche ≥ 3:1 medido en pantalla; la fila de la hoja a 320, 390 y 440 deja un color cortado al abrir y con el elegido a la vista; datos de la v7.113 y de la v7.114 de 6 colores toman o conservan color sin cambiar de número.
+
 ## 6bo, v7.114 (11 nov) · «¿Ya pagaste?» (P006)
 
 > **Respuestas de Wilmer (11 nov):** título Q «¿Ya pagaste?» (01:46:10Z, «2 Q… está bien») y sí a los textos 2 a 7 (01:51:11Z, «si a los textos»). Falta su sí a 6bo.7 (la regla del mes, F1).
