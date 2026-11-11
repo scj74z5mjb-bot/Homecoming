@@ -86,7 +86,7 @@ h2,.section-title{font:700 1.35rem/1.3 var(--serif);letter-spacing:-.025em;margi
 .btn:active{transform:scale(.99)}
 .btnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .btnrow .btn{flex:1;min-width:140px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips.order .chip{flex:1 1 auto;justify-content:center;text-align:center} /* v7.48 · orden de ataque: llenan el ancho; apilados, del mismo ancho */
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips.order .chip{flex:1 1 auto;justify-content:center;text-align:center}.ing-pick{margin-top:10px}.ing-pick .ing-pl{margin-bottom:6px}.ing-pick .seg{margin:0} /* v7.114 · 6bn.9 */ /* v7.48 · orden de ataque: llenan el ancho; apilados, del mismo ancho */
 .chip{border:1px solid var(--line);background:var(--card);font-size:.875rem;padding:9px 12px;min-height:44px;display:inline-flex;align-items:center;gap:6px;border-radius:10px;color:var(--muted)}
 .chip.on{color:var(--cta);background:var(--accent-soft);border-color:var(--cta)}
 .chip[data-action=currency]{min-width:44px;justify-content:center} /* v7.63 · spec 6m.13 (W7 «a») · las monedas miden 44 px de ancho o más (₡, $, € y £ medían 36 a 38) */
@@ -1287,7 +1287,7 @@ es:{
   add_yearly:"Agregar un gasto del año",
   agui_h:"Tu aguinaldo",
   ing_month:"Cada mes", ing_agui:"Aguinaldo", ing_agui_when:"llega en diciembre", ing_quin:"Si te pagan por quincena, sumá las dos.", /* v7.66 · spec 6o.2 (6o.7) */
-  ing_sug_h:"Con tu aguinaldo, te sugiero", ing_sug_fund:"A tu ahorro", ing_sug_debt:"A {name}", ing_sug_you:"Para vos",
+  ing_sug_h:"Con tu aguinaldo, te sugiero", ing_sug_fund:"A tu ahorro", ing_sug_debt:"A {name}", ing_sug_you:"Para vos", ing_sug_left:"Lo que sobra" /* v7.114 · 6bn.9 */,
   agui_amount:"Monto del aguinaldo",
   prog_hours:"horas a casa",
   prog_sub:"Solo cuenta lo que baja tu saldo, sin intereses ni pólizas.",
@@ -1707,7 +1707,7 @@ en:{
   add_yearly:"Add a yearly cost",
   agui_h:"Your aguinaldo",
   ing_month:"Each month", ing_agui:"Aguinaldo", ing_agui_when:"arrives in December", ing_quin:"If you are paid twice a month, add both.", /* v7.66 · spec 6o.2 (6o.7) */
-  ing_sug_h:"With your aguinaldo, I suggest", ing_sug_fund:"To your savings", ing_sug_debt:"To {name}", ing_sug_you:"For you",
+  ing_sug_h:"With your aguinaldo, I suggest", ing_sug_fund:"To your savings", ing_sug_debt:"To {name}", ing_sug_you:"For you", ing_sug_left:"What's left" /* v7.114 · 6bn.9 */,
   agui_amount:"Aguinaldo amount",
   prog_hours:"hours home",
   prog_sub:"Only what lowers your balance counts, not interest or insurance.",
@@ -2691,9 +2691,9 @@ function fundMoves(){return fundLog().length;}
    Solo con el aguinaldo de este año (S.aguiYear). El reparto (la mitad, el 70 %) queda como en la v7.63, pendiente de W43b */
 function aguiOk(){const yr=today().getFullYear();return S.aguinaldo>0&&(S.aguiYear==null?yr:S.aguiYear)===yr;}
 function aguiNeed(d){const pl={};monthPayments().forEach(x=>{pl[x.d.id]=x;});return wiNeed(d,pl);} /* v7.114 · spec 6bn.7 · lo que le falta a la deuda después de su fila de este mes, la cuenta de ¿Y si…? */
-function aguiParts(){if(!aguiOk())return null;const A=Math.round(S.aguinaldo),toFund=Math.round(Math.min(Math.max(0,cents(S.essentials*3-S.fund.balance)) /* v7.114 · spec 6bn.5 · la resta a céntimos antes de redondear: 159,318.5 no es 159,318.4999… */,Math.round(A*.5))),rest=A-toFund,tg=extraTarget()||targetDebt(),toDebt=tg?Math.min(Math.round(tg.balance),Math.round(rest*7/10),aguiNeed(tg)):0; /* v7.114 · spec 6bn.7 («restando», Wilmer 11 nov 01:50:48Z) · nunca más de lo que le falta después del pago del mes; lo que sobra va a «Para vos» */ /* v7.114 · spec 6bn.1 · con enteros: 45×0,7 daba 31.4999… y redondeaba a 31 */return {A,toFund,toDebt,you:rest-toDebt,tg};}
+function aguiParts(){if(!aguiOk())return null;const A=Math.round(S.aguinaldo),toFund=Math.round(Math.min(Math.max(0,cents(S.essentials*3-S.fund.balance)) /* v7.114 · spec 6bn.5 · la resta a céntimos antes de redondear: 159,318.5 no es 159,318.4999… */,Math.round(A*.5))),rest=A-toFund,tg=extraTarget()||targetDebt(),toDebt=tg?Math.min(Math.round(tg.balance),Math.round(rest*7/10),aguiNeed(tg)):0; /* v7.114 · spec 6bn.7 («restando», Wilmer 11 nov 01:50:48Z) · nunca más de lo que le falta después del pago del mes; lo que sobra va a «Para vos» */ /* v7.114 · spec 6bn.1 · con enteros: 45×0,7 daba 31.4999… y redondeaba a 31 */const sobra=tg?Math.round(rest*7/10)-toDebt:0,falta=Math.max(0,Math.round(Math.max(0,cents(S.essentials*3-S.fund.balance)))-toFund),pick=sobra>0&&falta>0,pasa=pick&&S.aguiSobra==='fund'?Math.min(sobra,falta):0; /* v7.114 · spec 6bn.9 · «Lo que sobra»: la persona elige; sin elegir, «Para vos» */return {A,toFund:toFund+pasa,toDebt,you:rest-toDebt-pasa,tg,pick};}
 function ingSug(){const p=aguiParts();if(!p)return '';const r=(l,v)=>`<div class="ing-r"><span>${l}</span><strong>${money(v)}</strong></div>`;
-  return `<div class="result ing-sug" id="ingSug"><div class="ing-sh">${t('ing_sug_h')}</div>${r(t('ing_sug_fund'),p.toFund)}${p.tg&&p.toDebt>0?r(t('ing_sug_debt',{name:esc(p.tg.name)}),p.toDebt):'' /* v7.70 · spec 6q.8 24 A */}${r(t('ing_sug_you'),p.you)}</div>`;}
+  return `<div class="result ing-sug" id="ingSug"><div class="ing-sh">${t('ing_sug_h')}</div>${r(t('ing_sug_fund'),p.toFund)}${p.tg&&p.toDebt>0?r(t('ing_sug_debt',{name:esc(p.tg.name)}),p.toDebt):'' /* v7.70 · spec 6q.8 24 A */}${r(t('ing_sug_you'),p.you)}${p.pick?`<div class="ing-pick"><div class="ing-pl">${t('ing_sug_left')}</div><div class="seg" role="group" aria-label="${t('ing_sug_left')}">${['you','fund'].map(v=>{const on=(S.aguiSobra==='fund')===(v==='fund');return `<button class="${on?'on':''}" aria-pressed="${on}" data-action="agui-sobra" data-v="${v}">${t(v==='fund'?'ing_sug_fund':'ing_sug_you')}</button>`;}).join('')}</div></div>`:'' /* v7.114 · spec 6bn.9 */}</div>`;}
 /* v7.64 · spec 6m.1 j (Q4) · el consejo del día ya no va en Tu plata: va al final de Hoy (dayTipHTML) */
 function vSavings(){
   const f=S.fund.balance,e=S.essentials,months=e>0?f/e:0,goal=e*3,pct=Math.min(100,goal>0?f/goal*100:0);
@@ -4300,6 +4300,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
     case 'perday':shPerDay();break;
     case 'pf-pro':shPro();break; case 'pf-toggle':pfToggle();break; case 'pf-paste':pfPaste();break; case 'pf-paste-add':pfPasteAdd();break; case 'pf-hand':shHand();break; case 'pf-hk':pfHandPick(b.dataset.k);break; case 'pf-hand-add':pfHandAdd();break;
     case 'pf-g':shGasto(b.dataset.id);break; case 'pf-k':pfSetK(b.dataset.id,b.dataset.k);break; case 'pf-rm':pfRemove(b.dataset.id);break; case 'bg-g':shBgGroup(b.dataset.g);break; case 'bg-list':shBgList(b.dataset.l);break; case 'bg-go':bgGo();break; case 'bg-log':bgLog(b.dataset.g);break; case 'bg-split':shBgSplit();break; case 'bg-color':bgCSel=null;shBgColor(b.dataset.g);break; /* revisor v7.80 H2: cerrar sin «Listo» no deja el color sin aplicar para la próxima vez */ case 'bg-c':bgPickC(b.dataset.c);break; case 'bg-c-ok':bgColorOk();break; case 'bg-save':bgSplitSave();break; /* v7.80 · spec 6u.4 */ case 'pf-quin':shQuin();break; case 'pf-qm':pfQPick(b.dataset.v);break; /* v7.70 · spec 6q.4 */ /* v7.66 · spec 6o.1 c */
+    case 'agui-sobra':{if(b.dataset.v==='fund')S.aguiSobra='fund';else delete S.aguiSobra;save();const g=$('ingSug');if(g)g.outerHTML=ingSug();break;} /* v7.114 · spec 6bn.9 · la hoja sigue abierta */
     case 'agui-step':if(tourI>=0)endTour(); /* v7.114 · spec 6bn.3 · tocar el paso ya no cuenta el monto de otro año como de este año; solo guardar uno (antes v7.51 R2-08) */shIng(true,'#sAgui');break; /* v7.66 · 66-Q4 · con los campos abiertos y el foco en el aguinaldo */ /* v7.64 · spec P21 (L32 7c-b) */
     case 'sav-next':shSavNext();break; case 'ahorrar':shAhorrar();break; /* spec 6bz */ case 'cah-sug':shSetField('fund',undefined,+b.dataset.v);break; /* spec 6bz.7 · abre «Ahorro al mes» con la sugerencia escrita */ /* v7.64 · spec P21 (L32 4b-a) */ /* 16a */
     case 'set-save':setSave(b.dataset.k);break;
