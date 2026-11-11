@@ -5560,6 +5560,21 @@ Fuente: `/mnt/project-files/revision/2026-11-11-revision-externa-v7113-clasifica
 - No se construye nada de M. App hace maquetas con código real de la v7.114 (hoy | propuesta), con la marca M1… dentro de cada imagen, en `/mnt/project-files/app/maquetas-m/`.
 - X (peso): «solo si no se pierde calidad de imagenes». Bajar la resolución queda descartado. Sacar el arte a archivos aparte no baja la descarga (comprimida, la línea del arte pesa lo mismo que las imágenes solas). No hay recorte seguro: el peso sigue después de la beta.
 
+### 6bq.5b · M: lo que Wilmer aprobó al ver las maquetas (11 nov)
+Wilmer, 04:47:55Z: «El resto estoy de acuerdo M1 2 3 4 y 5-2». Las fotos están en `/mnt/project-files/app/maquetas-m/`. Va en la beta. No hay texto nuevo ni cifra nueva.
+1. **M1 · Deudas en lista.** «Tus deudas» muestra solo la lista (la vista de «Ver todas en lista»), con el punto del color de cada deuda (6bp) junto al nombre. Se quitan el carrusel, su barrita con «% pagado» y el botón «Ver todas en lista» / «Ver de a una».
+2. **M2 · Hoy con 2 cajitas.** Se quitan «Ahorro de emergencia» y «Se va primero» (o «Tu camino», que sale en su lugar). Quedan «Tu deuda, en horas de trabajo» y «Hasta tu día de pago». Las cifras quitadas siguen en Progreso.
+3. **M3 · Sin el sol arriba.** El botón del tema sale solo donde no hay engranaje (la bienvenida). Con las pestañas, el tema se cambia en Ajustes › Tema.
+4. **M4 · El consejo sin caja.** El consejo del día al final de Hoy lleva el mismo rótulo y el mismo texto, sin la caja. El consejo que sale después de pagar (con la taza) no cambia: no estaba en la maqueta.
+5. **M5-2 · Sin dibujos en Tu plata y Progreso.** Se quitan los dibujos de esas dos pestañas, como en `M5-menos-dibujos-2.png`. Siguen en la bienvenida, en lo vacío, en las hojas y en los logros.
+6. **M5-1 (Hoy y Deudas) espera.** Wilmer pidió ver el dibujo detrás del texto (M5-1b). Hasta que elija, Hoy y Deudas siguen con su dibujo.
+7. **Lo que decide App al construir:** si un paso del recorrido apuntaba a algo que se quita, ese paso pasa al lugar que queda (o se quita si no hay); se le cuenta a Wilmer. Las pruebas viejas que buscan lo quitado se actualizan citando esta regla.
+
+### 6bq.5c · Respuestas de Wilmer a la Revisión del aguinaldo (11 nov, 04:49:13Z)
+- «3. si»: con ninguna deuda, la hoja del aguinaldo también muestra «Lo que sobra» (ya está en el código, 6bn).
+- «5. si»: en inglés, «The rest» (ya está en el código).
+- «4. no entiendo, maqueta?»: J1 (qué número dice «Lo que sobra» cuando al ahorro le falta poco) espera su elección entre las fotos K (₡115,500) y V (₡30,000), en `/mnt/project-files/app/maquetas-m/j1/`. El código de hoy hace V.
+
 ### 6bq.6 · Lo que la prueba tiene que tener (la escribe otro agente)
 - H: con `localStorage.setItem` que falla, «Ya pagué» → «Anotar el pago» muestra «No se pudo guardar en este teléfono.» y no «Pago anotado»; igual al guardar una deuda nueva y un gasto. Control: con el almacenamiento bien, sale el aviso de siempre. ES y EN. Falla con la v7.113.
 - L: quitar todas las deudas → Hoy sin «Tu próximo pago», con «Armá tu plan». Con deudas en ₡0: la tarjeta sigue. Falla con la v7.113.
