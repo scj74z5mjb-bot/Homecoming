@@ -9,7 +9,7 @@ Qué mide (a 390, español, el 5 nov 2026, la hoja abierta desde «Tu mes»):
     sí es la de «Anotar un pago extra» y lleva su fila (₡0);
   - casos: ₡100,000 con la meta en ₡10,000.50 (hoy suma 100,001); ₡2,270,446.61 con la meta en ₡2,805,031.50 (₡1,135,224 y ₡794,656; con la
     mitad del escrito daría ₡1,135,223 y ₡794,657); ₡1,22 con ₡0,50 de ahorro por llenar y la meta en ₡0,50; sin lo básico; ahorro lleno; sin deudas.
-Con la v7.65 falla: no hay filas (una frase).
+Con la v7.65 falla: no hay filas (una frase). v7.114 (6bn.7): el modelo topa la deuda en lo que le falta después de su fila (falla con c9643d7c en meta_50, sin_basico y ahorro_lleno).
 Mutantes: «Para vos» como hoy (ag − ahorro − meta, sin redondear: falla con ₡10,000.50); C15 de la versión 3 (la mitad del escrito); «A {name}» con
 targetDebt() (falla con Visa y Banco).
 """
@@ -42,6 +42,17 @@ CASOS = [
     # v7.70, spec 6q.8 24 A: con ₡0 para la deuda no hay fila «A {name}»
     ('centimos_sin_pago', est(650000, 200000, 0, [deuda('c', 'Centavitos', 'card', 0.4, 0.4, 15)], 0.4), None, None),
 ]
+
+
+def lo_que_falta(saldo, apr, fila):
+    """6bn.7 y 6bn.2: lo que le falta a la deuda después de su fila del mes = techo(saldo + interés al céntimo − fila); un resto menor que ₡1 cuenta 0."""
+    r = round(saldo + round(saldo * apr / 12 / 100 + 1e-9, 2) - fila, 2)
+    return 0 if r < 1 else math.ceil(r - .005)
+
+
+# v7.114, 6bn.7 «restando»: a la deuda nunca más de lo que le falta. (apr, fila del mes) de cada caso; los demás casos no llegan al tope
+FALTA = {'meta_50': (30, 5000), 'sin_basico': (30, 60000), 'ahorro_lleno': (30, 60000), 'mitad_redondeada': (20, 60000)}
+assert [lo_que_falta(10000.5, 30, 5000), lo_que_falta(300000, 30, 60000)] == [5251, 247500]
 
 
 def filas(txt, L='es'):
@@ -90,7 +101,7 @@ async def caso(nueva):
             R[f'ok_{k}_suma_y_sin_negativos'] = num(f['ahorro']) is not None and num(f['vos']) is not None and num(f['ahorro']) + de_p + num(f['vos']) == A and min(num(f['ahorro']), de_p, num(f['vos'])) >= 0
             R[f'info_{k}_modelo_sin_deuda'] = (ah, de, vos)
             continue
-        ah, de, vos = sugerencia(ag, e['essentials'], e['fund']['balance'], saldo)
+        ah, de, vos = sugerencia(ag, e['essentials'], e['fund']['balance'], saldo, lo_que_falta(saldo, *FALTA[k]) if k in FALTA else None)
         R[f'info_{k}_modelo'] = (ah, de, vos)
         R[f'ok_{k}_ahorro'] = f['ahorro'] == money(ah)
         R[f'ok_{k}_vos'] = f['vos'] == money(vos)
