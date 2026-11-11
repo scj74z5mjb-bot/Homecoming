@@ -5864,6 +5864,16 @@ Garantía: cada punto con cifra lleva una prueba que falla con la v7.113 y Revis
 - No hay texto nuevo.
 - Prueba escrita aparte: falla con `c9643d7c`.
 
+### 6bn.9 · «Lo que sobra»: la persona elige (Wilmer, 11 nov 01:55:36Z «ofrezcámosle a la persona si R o T por que depende de su escenario económico», y 02:11:46Z «Ok perfecto» a la forma)
+- **Cuándo sale:** en la sugerencia del aguinaldo, debajo de sus filas, cuando las dos cosas pasan: (a) hay una deuda con saldo y a la parte de la deuda le sobra algo, `sobra = round(resto × 7 ÷ 10) − deuda` > 0 (lo que 6bn.7 o el saldo dejaron fuera); y (b) al ahorro todavía le falta para 3 meses de lo básico después de su fila, `falta = max(0, cents(3 × lo básico − ahorro de hoy)) − ahorro sugerido`, redondeado, > 0.
+- **Qué es:** el rótulo «Lo que sobra» y dos botones: «Para vos» y «A tu ahorro» (los textos de sus filas). Uno está marcado. Tocar el otro lo marca, la sugerencia se rehace en el momento y la hoja sigue abierta.
+- **«Para vos» (R, el de siempre):** las filas son las de 6bn.7.
+- **«A tu ahorro» (T):** `pasa = min(sobra, falta)`. «A tu ahorro» suma `pasa`; «Para vos» resta `pasa`. «A {name}» no cambia. La suma sigue siendo el aguinaldo.
+- **Sin elegir:** «Para vos». La elección se guarda (`S.aguiSobra = 'fund'`; cualquier otro valor cuenta como «Para vos»). Vale para los años siguientes hasta que se cambie. Es de este teléfono: no está en `SH_KEYS`.
+- Ejemplo (5 dic 2026): lo básico ₡300,000, ahorro ₡0, aguinaldo ₡600,000, a la Tarjeta le faltan ₡94,500 después de su fila de diciembre. Con «Para vos»: ahorro ₡300,000, Tarjeta ₡94,500, para vos ₡205,500. Con «A tu ahorro»: ₡415,500, ₡94,500 y ₡90,000.
+- **Texto nuevo:** «Lo que sobra» / «What's left» (aprobado el 11 nov 02:11:46Z).
+- Prueba escrita aparte: falla con la app sin esto; casos con y sin deuda, ahorro lleno, sin lo básico, sobra 0, falta menor que sobra, dólares, ES y EN, 320 px; mutante: «A tu ahorro» pasa más que lo que le falta.
+
 ### 6bn.4 · El spec al día
 - 6o.2 d decía que el paso sale desde «octubre»; sale del 1 de noviembre al 20 de diciembre (6f y el código). Corregido ahí.
 - Las líneas que hablan de la tarjeta del aguinaldo en Tu plata (ya no existe) quedan marcadas como historia.
