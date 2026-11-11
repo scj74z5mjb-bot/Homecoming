@@ -3,7 +3,7 @@
 Regla del spec (escrita aquí desde C15, 6bn.7 y 6bn.9, sin leer el JS de la app):
     ahorro = round(min(max(0, 3 × lo básico − ahorro de hoy), round(A / 2)));  resto = A − ahorro;  deuda = min(saldo, round(resto × 7/10), lo que falta);  vos = resto − deuda
     sobra = round(resto × 7/10) − deuda;   faltaAhorro = max(0, 3 × lo básico − ahorro de hoy) − ahorro
-    Sale el rótulo «Lo que sobra» («The rest» en inglés) con a la derecha el monto que de verdad pasa al ahorro, mín(sobra, faltaAhorro) (Revisión J1), y dos botones de 44 px o más («Para vos», «A tu ahorro») si sobra > 0 y faltaAhorro > 0 (sin deudas con saldo, deuda = 0 y sobra todo el 70 %). Sin elegir: «Para vos» (las filas de 6bn.7).
+    Sale el rótulo «Podés ahorrar» («You can save» en inglés; Wilmer, 11 nov 06:01Z; antes «Lo que sobra» / «The rest») con a la derecha el monto que de verdad pasa al ahorro, mín(sobra, faltaAhorro) (Revisión J1), y dos botones de 44 px o más («Para vos», «A tu ahorro») si sobra > 0 y faltaAhorro > 0 (sin deudas con saldo, deuda = 0 y sobra todo el 70 %). Sin elegir: «Para vos» (las filas de 6bn.7).
     Con «A tu ahorro»: pasa = min(sobra, faltaAhorro); «A tu ahorro» suma pasa, «Para vos» resta pasa, «A {name}» igual; la suma sigue siendo el aguinaldo.
     Tocar el otro botón lo marca y rehace las filas en el momento con la hoja abierta; la elección se guarda (S.aguiSobra) y sigue después de recargar.
 «Lo que falta» de la deuda se calcula por cuenta propia: saldo + interés del mes − su fila del mes (las cuentas de restando.py; sin céntimos).
@@ -19,7 +19,10 @@ Casos (ES y EN; SOLO=nombre):
   ancho_320       · el ejemplo y falta_menor a 320 px: los dos botones y el rótulo dentro de la pantalla, sin desborde, y las filas bien.
   ultima_deuda_pagada · (Revisión P4; el ejemplo de la revisión del 11 nov) lo básico ₡300,000, ahorro ₡0, aguinaldo ₡600,000 y una sola deuda (Chica ₡50,000, mínimo ₡10,000, pago al mes ₡60,000) que el plan del
                     mes termina: se elige «A tu ahorro» (₡510,000 / ₡90,000), se anota el pago de Chica con «Ya pagué» (queda en ₡0) y se abre la hoja otra vez: el ahorro sugerido NO baja solo
-                    (sigue ₡510,000 / ₡90,000, «A tu ahorro» sigue marcado, «Lo que sobra ₡210,000»). Con 71b0bb94 bajaba a ₡300,000 / ₡300,000. Mutante M5 (sin deudas no hay control): falla.
+                    (sigue ₡510,000 / ₡90,000, «A tu ahorro» sigue marcado, «Podés ahorrar ₡210,000»). Con 71b0bb94 bajaba a ₡300,000 / ₡300,000. Mutante M5 (sin deudas no hay control): falla.
+  un_renglon      · (rótulo nuevo, 11 nov 06:01Z) rotulo_pasa, el ejemplo y sin_deuda a 320, 375 y 440 px, de día y de noche, ES y EN: el rótulo dice exactamente «Podés ahorrar» / «You can save», el grupo
+                    de botones tiene ese mismo aria-label, el monto es mín(sobra, falta) (₡30,000 en rotulo_pasa, no ₡115,500), y rótulo y monto van en un renglón cada uno, en el mismo renglón, sin
+                    tocarse (4 px o más entre los dos), sin que nada los tape (elementFromPoint en el centro de cada uno), dentro de la pantalla y de su caja, con el monto alineado a la derecha con los montos de las otras filas (±1 px). Falla con fc007bd9~1 (texto viejo).
   tocar_y_recargar· «A tu ahorro» → filas nuevas con la hoja abierta → recargar → sigue marcado y con las mismas filas → «Para vos» → recargar → sigue «Para vos».
 Falla con 671535a1 (no existe el rótulo ni los botones; se corre contra 2cad764c); no debe pasar con un mutante donde «A tu ahorro» pasa sin el tope. Usa assert; imprime un JSON por caso. App: primer argumento o APP=.
 """
@@ -35,7 +38,7 @@ import aguinaldo as AG  # noqa: E402
 import restando as RE  # noqa: E402  (D, est, falta)
 
 RELOJ = reloj_de(fecha('2026-12-05'))
-ROT = {'es': 'Lo que sobra', 'en': 'The rest'}     # 6bn.9 (revisor, hallazgo 3): en inglés «The rest»
+ROT = {'es': 'Podés ahorrar', 'en': 'You can save'}     # 6bn.9, rótulo nuevo (Wilmer, 11 nov 06:01Z); antes «Lo que sobra» / «The rest»
 
 
 def esperado(c, eleccion):
@@ -84,7 +87,13 @@ SELECTOR = r"""()=>{const g=document.getElementById('ingSug');if(!g)return null;
   const ps=[...g.querySelectorAll('button[aria-pressed]')];
   const rot=g.querySelector('.ing-pick .ing-pl'),rs=rot&&rot.querySelector('span'),rm=rot&&rot.querySelector('strong');
   const W=innerWidth;
-  return {rotulo:rs?n(rs.innerText):null,monto:rm?n(rm.innerText):null,ptxt:rot?n(rot.innerText):null,botones:ps.map(b=>({t:n(b.innerText),on:b.getAttribute('aria-pressed')==='true',h:b.getBoundingClientRect().height,l:Math.round(b.getBoundingClientRect().left),r:Math.round(b.getBoundingClientRect().right),w:b.getBoundingClientRect().width})),
+  if(rot)rot.scrollIntoView({block:'center'});
+  const grp=g.querySelector('.ing-pick [role=group]');
+  const B=e=>{if(!e)return null;const r=e.getBoundingClientRect();const rg=document.createRange();rg.selectNodeContents(e);const tops=[...new Set([...rg.getClientRects()].filter(q=>q.width>0).map(q=>Math.round(q.top)))];
+    const cs=getComputedStyle(e);const q0=[...rg.getClientRects()].filter(q=>q.width>0)[0]||r;const top=document.elementFromPoint((q0.left+q0.right)/2,(q0.top+q0.bottom)/2);
+    return {encima:!!top&&(top===e||e.contains(top)),en_pantalla:r.top>=0&&r.bottom<=innerHeight,l:+r.left.toFixed(1),r:+r.right.toFixed(1),t:+r.top.toFixed(1),b:+r.bottom.toFixed(1),renglones:tops.length,sw:e.scrollWidth,cw:e.clientWidth,color:cs.color,visible:cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>0}};
+  const fm=[...g.querySelectorAll('.ing-r strong')].map(e=>+e.getBoundingClientRect().right.toFixed(1));
+  return {aria:grp?grp.getAttribute('aria-label'):null,geo:{rot:B(rs),monto:B(rm),caja:B(rot),sug:B(g),filas_derecha:fm,fondo:getComputedStyle(document.body).backgroundColor},rotulo:rs?n(rs.innerText):null,monto:rm?n(rm.innerText):null,ptxt:rot?n(rot.innerText):null,botones:ps.map(b=>({t:n(b.innerText),on:b.getAttribute('aria-pressed')==='true',h:b.getBoundingClientRect().height,l:Math.round(b.getBoundingClientRect().left),r:Math.round(b.getBoundingClientRect().right),w:b.getBoundingClientRect().width})),
           W,hojaAbierta:!!document.querySelector('#sheet.open'),filas:[...g.querySelectorAll('.ing-r')].map(e=>({l:n(e.querySelector('span').innerText),v:n(e.querySelector('strong').innerText)}))}}"""
 
 
@@ -114,6 +123,8 @@ def revisar(c, L, eleccion, v, R, pref):
     if sale:
         if v['rotulo'] != ROT[L]:
             d.append(f"rótulo {v['rotulo']!r} != {ROT[L]!r}")
+        if v['aria'] != ROT[L]:
+            d.append(f"aria-label del grupo de botones {v['aria']!r} != {ROT[L]!r}")
         tx = [b['t'] for b in v['botones']]
         if tx != [t['you'], t['fund']]:
             d.append(f'botones {tx} != {[t["you"], t["fund"]]}')
@@ -131,7 +142,7 @@ def revisar(c, L, eleccion, v, R, pref):
                 d.append(f"botón fuera de pantalla o aplastado {b}")
     else:
         if v['botones'] or v['rotulo']:
-            d.append(f'sale «Lo que sobra» y no debía: {v["rotulo"]!r} {v["botones"]}')
+            d.append(f'sale «Podés ahorrar» y no debía: {v["rotulo"]!r} {v["botones"]}')
     R[f'{pref}_filas'] = vistas; R[f'{pref}_esperadas'] = filas; R[f'{pref}_sale_selector'] = sale
     return d
 
@@ -206,6 +217,88 @@ async def caso_ancho_320(nueva):
     return R
 
 
+def un_renglon(v):
+    """Rótulo y monto de «Podés ahorrar»: un renglón cada uno, el mismo renglón, sin tocarse, dentro de la pantalla y de su caja, monto a la derecha como las otras filas."""
+    g = v['geo']; ro, mo, caja, sug = g['rot'], g['monto'], g['caja'], g['sug']
+    if not (ro and mo and caja):
+        return ['no hay rótulo o monto que medir'], None
+    d = []
+    for nom, e in (('rótulo', ro), ('monto', mo)):
+        if not e['visible']:
+            d.append(f'{nom} no se ve')
+        if not e['en_pantalla'] or not e['encima']:
+            d.append(f'{nom} tapado por otra cosa o fuera de la pantalla a lo alto {e}')
+        if e['renglones'] != 1:
+            d.append(f"{nom} en {e['renglones']} renglones")
+        if e['l'] < caja['l'] - .5 or e['r'] > caja['r'] + .5:
+            d.append(f'{nom} fuera de su caja {e} {caja}')
+        if e['l'] < sug['l'] - .5 or e['r'] > sug['r'] + .5 or e['l'] < 0 or e['r'] > v['W']:
+            d.append(f'{nom} fuera de la sugerencia o de la pantalla {e}')
+        if e['r'] - e['l'] < 20:
+            d.append(f'{nom} aplastado {e}')
+    hueco = round(mo['l'] - ro['r'], 1)
+    if hueco < 4:
+        d.append(f'rótulo y monto se tocan o se pisan (hueco {hueco} px)')
+    if not (ro['b'] > mo['t'] and mo['b'] > ro['t']):
+        d.append(f'rótulo y monto no están en el mismo renglón {ro} {mo}')
+    if not g['filas_derecha'] or any(abs(mo['r'] - x) > 1 for x in g['filas_derecha']):
+        d.append(f"el monto no queda a la derecha como las otras filas: {mo['r']} y {g['filas_derecha']}")
+    return d, dict(rotulo=[ro['l'], ro['r']], monto=[mo['l'], mo['r']], hueco=hueco, caja=[caja['l'], caja['r']], filas_derecha=g['filas_derecha'][0] if g['filas_derecha'] else None)
+
+
+MONTO_FIJO = {'rotulo_pasa': '₡30,000', 'ejemplo': '₡115,500', 'sin_deuda': '₡210,000'}     # a mano desde el spec: mín(sobra, falta)
+
+
+async def caso_un_renglon(nueva):
+    R = {}
+    malos = {}
+    fondos = {}
+    for nm in ('rotulo_pasa', 'ejemplo', 'sin_deuda'):
+        c = CASOS_DATOS[nm]
+        for W, H in ((320, 568), (375, 667), (440, 956)):
+            for tema in ('light', 'dark'):
+                for L in ('es', 'en'):
+                    ctx, pg, errs = await nueva(W, H, locale='es-CR' if L == 'es' else 'en-US', reloj=RELOJ, tema=tema)
+                    await poner(pg, dict(est_c(c, L), theme=tema), espera=300)
+                    await AG.abrir_hoja(pg, L)
+                    k = f'{nm}_{W}_{tema}_{L}'
+                    d = []
+                    for eleccion in ('you', 'fund'):
+                        if eleccion == 'fund':
+                            assert await tocar(pg, AG.T[L]['fund'])
+                        v = await leer(pg)
+                        d += [f'{eleccion}: {x}' for x in revisar(c, L, eleccion, v, {}, 'x')]
+                        if not v or v['rotulo'] is None:
+                            d.append(f'{eleccion}: no sale el rótulo'); continue
+                        if v['rotulo'] != ROT[L] or v['aria'] != ROT[L]:
+                            d.append(f"{eleccion}: texto: rótulo {v['rotulo']!r} y aria-label {v['aria']!r}, se espera {ROT[L]!r}")
+                        if v['monto'] != MONTO_FIJO[nm]:
+                            d.append(f"{eleccion}: monto {v['monto']!r} != {MONTO_FIJO[nm]!r}")
+                        if v['ptxt'] != f'{ROT[L]} {MONTO_FIJO[nm]}':
+                            d.append(f"{eleccion}: se lee {v['ptxt']!r} y no {ROT[L] + ' ' + MONTO_FIJO[nm]!r}")
+                        dd, med = un_renglon(v)
+                        d += [f'{eleccion}: {x}' for x in dd]
+                        ds = await pg.evaluate(AG.DESBORDE)
+                        if ds['doc'] > ds['W'] or ds['cli'] > ds['W'] or ds['bad'] or ds['sheetSW'] > ds['sheetCW'] + 1:
+                            d.append(f'{eleccion}: desborde {ds}')
+                        if eleccion == 'you':
+                            R[f'medidas_{k}'] = med
+                            fondos.setdefault(tema, set()).add(v['geo']['fondo'])
+                            if v['geo']['rot']['color'] == v['geo']['fondo']:
+                                d.append('el rótulo tiene el color del fondo')
+                    if d:
+                        malos[k] = d
+                    if errs:
+                        R[f'errores_{k}'] = errs
+                    await ctx.close()
+    R['fondos'] = {k: sorted(x) for k, x in fondos.items()}
+    R['ok_de_dia_y_de_noche_son_distintos'] = bool(fondos.get('light')) and bool(fondos.get('dark')) and not (fondos['light'] & fondos['dark'])
+    R['ok_texto_exacto_monto_y_un_renglon'] = not malos
+    if malos:
+        R['diferencias'] = malos
+    return R
+
+
 async def caso_ultima_deuda_pagada(nueva):
     R = {}
     malos = []
@@ -268,7 +361,7 @@ async def caso_tocar_y_recargar(nueva):
     return R
 
 
-CASOS = [(n, hacer(n)) for n in CASOS_DATOS] + [('ancho_320', caso_ancho_320), ('tocar_y_recargar', caso_tocar_y_recargar), ('ultima_deuda_pagada', caso_ultima_deuda_pagada)]
+CASOS = [(n, hacer(n)) for n in CASOS_DATOS] + [('ancho_320', caso_ancho_320), ('un_renglon', caso_un_renglon), ('tocar_y_recargar', caso_tocar_y_recargar), ('ultima_deuda_pagada', caso_ultima_deuda_pagada)]
 
 
 async def caso_modelo_propio(nueva):

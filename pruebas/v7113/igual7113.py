@@ -15,7 +15,7 @@ igualdad total con la página nueva. Lo que se parchea en la referencia:
     la cuenta del spec (sobra = tope − deuda; falta = redondeo(máx(0, cents(3 × lo básico − ahorro))) − ahorro sugerido; sale si las dos son > 0; el monto del rótulo
     es mín(sobra, falta); dos botones de 44 px o más, «Para vos» marcado). Tocar «A tu ahorro» mueve exactamente mín(sobra, falta) de «Para vos» al ahorro, guarda
     S.aguiSobra = 'fund' y no toca nada más; tocar «Para vos» lo deshace. S.aguiSobra no está en SH_KEYS.
-  · el diccionario: una clave nueva por idioma, ing_sug_left («Lo que sobra» / «The rest»); nada más.
+  · el diccionario: una clave nueva por idioma, ing_sug_left («Podés ahorrar» / «You can save»; antes «Lo que sobra» / «The rest»); nada más.
   · APP_V y el caché de sw.js: solo esa palabra (la nueva puede ser 7.113 o 7.114).
 Todo lo demás se compara (como en igual7112): plan(), simulate(), planEndQ(), minVsPlan(), monthParts(), monthPayments(), freeCash(), leftNow(), savSug(),
 savNext(); Hoy, Deudas, Tu plata, Progreso y Ajustes enteros; las hojas, ¿Y si…?, el pago extra, el CSV y el .ics; todo localStorage al cargar, después de abrir las
@@ -75,7 +75,7 @@ S_SPEC = "L.unshift({k:'agui',"
 # 6bn.3: tocar el paso no cuenta el monto de otro año como de este año
 T_VIEJO = "if(S.aguinaldo>0){S.aguiYear=today().getFullYear();save();render(true);}"
 T_SPEC = "/* igual7113: 6bn.3, el toque no guarda el año */"
-NUEVAS = {'es': {'ing_sug_left': 'Lo que sobra'}, 'en': {'ing_sug_left': 'The rest'}}
+NUEVAS = {'es': {'ing_sug_left': 'Podés ahorrar'}, 'en': {'ing_sug_left': 'You can save'}}
 
 def git(*a):
     return subprocess.run(['git', '-C', REPO, *a], capture_output=True, check=True).stdout
