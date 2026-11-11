@@ -1995,7 +1995,15 @@ const soloOne=lv=>lv.length===1&&!isOnbDebt(lv[0])?lv[0]:null;
 function payWord(d,amount){const o=isOnbDebt(d),mn=dueMin(d);return amount>mn?t(o?'pay_more_all':payKey('pay_more',d),{min:money(mn),more:money(amount-mn)}):o?'':t(payKey('pay_w',d));}
 function debtType(d){return d.type||((d.ins>0||/pr[eé]stamo|carro|veh[ií]culo|hipoteca|loan|mortgage/i.test(d.name||''))?'loan':/tarjeta|card/i.test(d.name||'')?'card':'loan');}
 /* spec 6l · compra a cuotas: las cuotas que faltan se derivan del saldo (§2: no se guarda un total) y el mes en que cae la última */
-const cuoLeft=d=>d.min>0?Math.max(0,Math.ceil(d.balance/d.min-1e-9)):0;
+/* v7.114 · spec 6br.0 y 6br.1 (N3; Wil 11 nov «arregla mejor de una vez») · con el mes pagado a medias, lo que falta de ese mes es un pago aparte: N = a + ⌈(saldo − F) ÷ c⌉.
+   cuoPaid: p(M), lo pagado a la tienda con ese mes. cuoShut (6br.2, N4): ¿el mes de hoy está cerrado con la tienda (p ≥ c) o su fila ya cuenta como pagada?
+   cuoPlan: n (las que faltan), a (meses a medias), F y f (lo que falta del mes de hoy y del siguiente). r9: la cuenta de la regla 9 de 6bo.7 (balAdv y solo el mes de hoy), para «termina en». Sin mes a medias, la cuenta de antes */
+const cuoPaid=(d,ym)=>cents(monthRegular(d,ym).reduce((s,p)=>s+(+p.total||0),0));
+const cuoShut=(d,mp)=>cuoPaid(d,localISO().slice(0,7))>=cents(d.min)-.005||monthDone(d,mp);
+function cuoPlan(d,r9,mp){const ym=localISO().slice(0,7),c=cents(d.min),bal=r9?balAdv(d,ym):d.balance,f=[0,0];let rest=cents(bal),a=0;
+  if(d.id)(r9?[ym]:[ym,ymAdd(ym,1)]).forEach((M,i)=>{const p=cuoPaid(d,M);if(!(p>0)||p>=c-.005||(!i&&monthDone(d,mp)))return;const x=cents(Math.min(c-p,rest));if(x>.005){f[i]=x;a++;rest=cents(rest-x);}});
+  return{n:a?a+(rest>.005?Math.max(0,Math.ceil(rest/c-1e-9)):0):Math.max(0,Math.ceil(bal/d.min-1e-9)),a,F:cents(f[0]+f[1]),f};}
+const cuoLeft=(d,r9,mp)=>d.min>0?cuoPlan(d,r9,mp).n:0;
 /* paid: la cuota de este mes ya está anotada (monthRegular), así que la primera que falta es la del mes que viene, igual que el .ics (B2 de la verificación 7).
    Sin anotar, la cuota de este mes sigue pendiente aunque ya pasó su día, como en la lista del mes, el aviso de Hoy y el motor (B5 de la verificación 8): el día no mueve el mes */
 function cuoEnd(due,left,paid){const n=today();let m=n.getMonth()+(paid?1:0)+Math.max(0,left-1);const y=n.getFullYear()+Math.floor(m/12);return{m:m%12,y};}
@@ -2005,7 +2013,7 @@ function cuoEnd(due,left,paid){const n=today();let m=n.getMonth()+(paid?1:0)+Mat
    terminás una» y todo lo demás, el mes que viene. Al anotar la otra mitad queda en cero y el aviso sale */
 function andList(a){return a.length<2?(a[0]||''):t('list_and',{a:a.slice(0,-1).join(', '),b:a[a.length-1]});} /* v7.58 · nombres unidos con una frase del diccionario (regla 7): «A y B», «A, B y C» / «A and B», «A, B and C»; sin Intl.ListFormat, que en español pone «e» antes de «i» */
 function cuoEnding(){const ym=localISO().slice(0,7);let mp=null;return S.debts.filter(d=>{if(d.type!=='cuotas'||!(d.min>0))return false;const reg=monthRegular(d,ym);
-  if(d.balance<=.005)return reg.length>0;if(!mp)mp=monthPayments();if(monthDone(d,mp))return false;if(cents(d.balance)<=d.min+.005)return true; /* v7.59 · P6: con la última cuota a medias el resto es de este mes, así que también avisa */
+  if(d.balance<=.005)return reg.length>0;if(!mp)mp=monthPayments();if(cuoShut(d,mp))return false;if(cuoLeft(d,0,mp)===1)return true; /* v7.114 · spec 6br.1 punto 6 y 6br.2 · cerrado con la tienda, no sale; sale si falta un solo pago (antes: saldo ≤ cuota, y con el mes a medias podían faltar dos) */ /* v7.59 · P6: con la última cuota a medias el resto es de este mes, así que también avisa */
   return mp.some(x=>x.d===d&&x.clears);});} /* M3 de la verificación 7: o el plan de este mes la deja en cero con lo de más («con esto queda en cero» en la lista del mes) */
 function monthInterest(){return S.debts.reduce((s,d)=>s+d.balance*(d.apr||0)/1200,0);}
 /* v7.25 · lo que cuesta un mes sin bajar nada: intereses + pólizas de las deudas con saldo */
@@ -2320,7 +2328,7 @@ function transition(fn){if(sheetOpen()||askOpen()||tourI>=0){fn();return;} /* sp
 const cuoMonthly=cu=>cu.reduce((s,d)=>s+(d.balance>.005?dueMin(d):0),0);
 /* v7.59 (revisión) · «La próxima termina en {month}»: si el mes cae en otro año, lleva el año (con 14 cuotas, «noviembre» es el de 2027, no el que viene); la misma frase date_my que ya usa «Terminás en…» */
 const cuoMonthText=e=>e.y===today().getFullYear()?monthName(e.m):t('date_my',{month:monthName(e.m),year:e.y});
-function cuoEndOf(d,mp){const e=cuoEnd(d.due,cuoLeft({...d,balance:balAdv(d)}) /* v7.114 · 6bo.7 regla 9 (Revisión K2b) · el adelanto no corre el mes en que termina */,monthDone(d,mp));return e.y*12+e.m;}
+function cuoEndOf(d,mp){const e=cuoEnd(d.due,cuoLeft(d,1,mp) /* v7.114 · 6bo.7 regla 9 (Revisión K2b) · el adelanto no corre el mes en que termina · spec 6br.1 punto 4: N₉, con el mes de hoy a medias contado aparte */,cuoShut(d,mp) /* v7.114 · spec 6br.2 (N4) · cerrado con la tienda, no la ✓ de la fila */);return e.y*12+e.m;}
 function cuoNextEnd(cu){const mp=monthPayments(),L=cu.filter(d=>d.balance>.005&&d.min>0);if(!L.length)return null;const k=Math.min(...L.map(d=>cuoEndOf(d,mp)));return{m:k%12,y:Math.floor(k/12)};}
 const cuoRow=d=>`<button class="row-btn" data-action="dhist" data-id="${esc(d.id)}"><div class="name">${esc(d.name)}<small>${d.balance>.005?`${t('cuo_row',{cuota:money(minUp(d)),n:cuoLeft(d)})} · ${t('due_day',{day:ordDay(dueThisMonth(d))})}`:t('cuo_done')}</small></div><div class="amt">${money(d.balance)}</div><span class="chev">›</span></button>`;
 function shCuotas(){const cu=S.debts.filter(d=>d.type==='cuotas');if(!cu.length)return;const mp=monthPayments(),L=cu.map((d,i)=>({d,i,k:d.balance>.005&&d.min>0?cuoEndOf(d,mp):1e9})).sort((a,b)=>a.k-b.k||a.i-b.i).map(o=>o.d);
