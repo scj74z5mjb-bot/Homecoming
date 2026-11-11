@@ -73,7 +73,8 @@ async def main():
       # Desde Hoy A (spec 6l, F4) «Tus próximos pasos» pinta un solo paso y el paso «pay» ya no existe: steps_after_plan, after_ess, yearly_step y after_dismiss traen 0 o 1 elemento (antes 3, 3, 2 y 1); stepsList() entero sale en steps_all
       steps2=await pg.evaluate("[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)")
       if W==390: R['steps_all']=await pg.evaluate("typeof stepsList==='function'?stepsList().map(s=>s.k):null")
-      # v7.114 · spec 6bn.8: del 1 nov al 20 dic, sin el aguinaldo de este año, el paso «Tu aguinaldo» va primero (antes iba de último) y Hoy pinta solo ese, que no trae «No tengo».
+      # v7.114 · spec 6bn.8 b (reemplaza a 6bn.8): del 1 nov al 20 dic, sin el aguinaldo de este año, el paso «Tu aguinaldo» va después de los urgentes («no cubre», «Armá tu plan») y antes de los demás.
+      # Aquí el plan está recién armado y el pago cubre: no hay paso urgente, así que va primero y Hoy pinta solo ese, que no trae «No tengo» (con un urgente saldrían dos: v7114/agui_q.py).
       # Se comprueba aquí, y después se anota el aguinaldo de este año para que lo que sigue (ess → rate → yearly → «No tengo» → sin pasos) compruebe lo mismo en cualquier fecha.
       agui=await pg.evaluate("(n=>({en_fecha:n.getMonth()===10||(n.getMonth()===11&&n.getDate()<=20),lista:stepsList().map(s=>s.k),pinta:[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)}))(today())")
       if W==390: R['agui_primero']=agui
