@@ -703,3 +703,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 14:33:08Z (cmsg_0133ZathTTJuAGqCPyYETvPG31mjx9GCN4S2a4THyNFr9M): «si recomendados». Aprueba la regla de los pagos adelantados (6bo.7) y que «faltan 5» pase a «faltan 4» el día que adelanta una cuota (P006).
 - 06:01:29Z y 06:01:41Z (cmsg_0133ZathTTJuAGqCPyYETvPG7rJtmL3mZzY5DmxmpkbE4w, cmsg_0133ZathTTJuAGqCPyYETvPGGUH2VEUaCgZN2jvSbqqExS): «1 y el español cambiémoslo tamvb» y «1 ok». El rótulo de J1 queda «Podés ahorrar ₡30,000» / «You can save ₡30,000» (P125). Antes, 06:01:10Z: «se ve muy traducido Can go to your savings, otro texto mas coloquial».
 - 06:38:26Z (cmsg_0133ZathTTJuAGqCPyYETvPG93t7Le2g9oZQbFTt8Y1emf): «dejalos me parece». Se quedan la tarjeta «Armá tu plan» y la taza del consejo (K082).
+- 15:58:54Z (cmsg_0133ZathTTJuAGqCPyYETvPG33cCX16kPAjo9nJVkxPkno): «b». A 320 px, «Esta deuda ya está en cero.» baja «en cero.» junto (K083).
