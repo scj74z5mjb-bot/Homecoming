@@ -12,8 +12,9 @@ En pantalla (datos de ejemplo «base», 390×844, de día y de noche):
   - la bienvenida, paso 4 de 4 (.onb-hg): la imagen visible tiene el src del reloj de arena de la v7.66.1, el del tema que toca;
   - las hojas «Por día» (shPerDay) y lo básico (shEss), .card-art: el src de la billetera de la v7.66.1, del tema;
   - (v7.101, 6ba.8 7) la hoja «Qué podés mover» (shMove): el src de coins_move (las monedas que van de la pila alta a la baja), del tema, igual al PNG aprobado de arte/aprobadas/mover-v7101/ y distinto de la billetera;
-  - (6r.10) Deudas › «Debés en total» (#totalCard): el src de las matas (clave deudas), del tema; hourglass sigue siendo el reloj (bienvenida);
-  - Tu plata › «Lo que te queda» (#moneyCard): el src de la repisa de la v7.66.2, del tema;
+  - (v7.114, spec 6bq.5b 5 y 6: M5-2 y M5-1, Wilmer 11 nov) Deudas › «Debés en total» (#totalCard) y Tu plata › «Lo que te queda» (#moneyCard) ya no
+    llevan dibujo: ninguna imagen visible en la tarjeta, y la tarjeta se ve con su texto (control). Antes (6r.10 y 6r.7) se pedían ahí las matas y la
+    repisa; las dos siguen en el mapa (arriba, sin pantalla) y hourglass sigue siendo el reloj (bienvenida);
   - control: los md5 de día y de noche de cada dibujo son distintos (así «el del tema» mide algo) y cada lugar tiene una imagen visible.
 Los md5 son del texto data:… entero, sacados con `git show 6156226:app/index.html` y `git show 298cb8a:app/index.html` (la prueba no lee git).
 Con b6c6342 (6r.8, con hourglass_mini y la carreta en Deudas) falla. Con la v7.66.2 (298cb8a) falla: los cuatro lugares chicos muestran la carreta y la repisa, y el mapa no tiene las claves _mini.
@@ -82,9 +83,13 @@ LUGARES = [  # (nombre, cómo llegar, selector, clave, viejo o nuevo)
     ('hoja_por_dia', '()=>shPerDay()', '#sheet .card-art', 'wallet', VIEJO),
     ('hoja_mover', '()=>shMove()', '#sheet .card-art', 'coins_move', MONEDAS),   # v7.101 · 6ba.8 7: las monedas (antes la billetera de la v7.66.1); wallet_mini se queda en Por día y lo básico
     ('hoja_basicos', '()=>shEss()', '#sheet .card-art', 'wallet', VIEJO),
-    ('deudas_total', "()=>{tab='debts';render();window.scrollTo(0,0)}", '#totalCard .fr-art', 'deudas', MATAS),   # 6r.10: las matas (6r.9 era el reloj de arena)
-    ('tuplata_te_queda', "()=>{tab='savings';render();window.scrollTo(0,0)}", '#moneyCard .fr-art', 'wallet', NUEVO),
+    # v7.114 · spec 6bq.5b 6 (M5-1) y 5 (M5-2): estas dos tarjetas van sin dibujo (None). Antes: las matas de 6r.10 y la repisa de 6r.7
+    ('deudas_total', "()=>{tab='debts';render();window.scrollTo(0,0)}", '#totalCard', 'deudas', None),
+    ('tuplata_te_queda', "()=>{tab='savings';render();window.scrollTo(0,0)}", '#moneyCard', 'wallet', None),
 ]
+# La tarjeta se ve y tiene texto (control de «sin dibujo»: sin tarjeta tampoco habría imagen)
+CARTA_JS = r"""(sel)=>{const c=document.querySelector(sel);if(!c)return null;const r=c.getBoundingClientRect(),q=getComputedStyle(c);
+ return {se_ve:r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'&&r.top<innerHeight&&r.bottom>0,texto:String(c.innerText||'').replace(/\s+/g,' ').trim().slice(0,60)}}"""
 
 
 async def en_pantalla(R, nueva):
@@ -95,6 +100,14 @@ async def en_pantalla(R, nueva):
             await pg.evaluate(ir); await esperar(pg, 900)
             m = await pg.evaluate(SRC_JS, sel)
             k = f'{nm}_{hora}'
+            if ref is None:   # v7.114 · spec 6bq.5b 5 y 6: sin dibujo
+                c = await pg.evaluate(CARTA_JS, sel)
+                R[f'info_{k}'] = {'tarjeta': c, 'imagen_visible': [m['ancho'], m['alto']] if m else None}
+                R[f'ok_control_{k}_la_tarjeta_se_ve_con_texto'] = bool(c and c['se_ve'] and len(c['texto']) >= 10)
+                R[f'ok_{k}_sin_dibujo_6bq5b'] = m is None
+                R[f'errores_{k}'] = errs
+                await ctx.close()
+                continue
             R[f'ok_control_{k}_hay_imagen'] = bool(m and m['src'])
             h = md5(m['src']) if m else ''
             cual = next((f'{c}_{x}_{"v7661" if r is VIEJO else "v7664" if r is MATAS else "v7101" if r is MONEDAS else "v7662"}' for r in (VIEJO, NUEVO, MATAS, MONEDAS) for c in r for x in r[c] if r[c][x] == h), 'otra')
