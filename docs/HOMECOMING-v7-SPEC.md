@@ -5539,6 +5539,23 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6br, v7.115 (11 nov) · Arreglos de la búsqueda de errores de la v7.114 (K086–K089)
+
+Fuente: `/mnt/project-files/app/preparar-11nov/adversario/informe.md` (App, 11 nov, sobre proto/v7114-c1) y las filas K086 a K089 de `docs/PENDIENTES.md`. Wilmer, 11 nov 22:51:11Z: «después para que la 7114 esté lista hoy»; 22:51:33Z: «apenas la publiques, empecemos a arreglar esos bugs». Se construye en una rama propia que sale de proto/v7114-int y entra después de que la v7.114 esté en beta-prueba. Ninguno trae texto nuevo. V-1 (K090) y el aviso de la semana (K091) esperan una decisión de Wilmer y no están aquí.
+
+### 6br.1 · M-2 (K086): deshacer un adelanto quita «Al día» igual que deshacer el pago del día 1
+- **Qué pasaba:** un adelanto del 30 nov para diciembre (6bo.7) se guarda con `gave: []`, porque ese día todavía no gana nada. El 1 dic, al abrir la app, `checkAchievements` gana «Dos meses al día». «Deshacer el último pago» solo quita los logros que están en `gave` del pago, así que el logro se quedaba ganado con la racha en 1. Si el mismo pago se anota el 1 dic con «Ya pagué», «Deshacer» sí lo quita. Choca con 6bo.7 regla 8 (los mismos logros) y 6bo.6 regla 8 («Deshacer» es el de siempre).
+- **Regla:** cuando `checkAchievements` gana un logro «Al día» (`ontime1` a `ontime12`) y hay pagos con `mes` igual al mes de hoy (los adelantos de este mes), el id del logro se agrega a `gave` de cada uno de esos pagos y se guarda. Así «Deshacer» de cualquiera de ellos lo quita si deja de cumplirse (la regla de siempre: `!dio || a.done()`), como con el pago del día 1.
+- No cambia nada sin adelantos ni para los demás logros. No toca saldos ni cifras. Un logro ganado antes (por ejemplo «Un mes al día» en noviembre) no se agrega: solo los que se ganan ese día.
+- **Límite que queda:** un teléfono que ya ganó el logro con la v7.114 (adelanto con `gave: []` y el 1 ya pasado) no se repara. La v7.114 todavía no tiene usuarios fuera de Wilmer.
+- Prueba: `pruebas/v7115/m2_logro_adelanto.py` (falla con proto/v7114-int 43566bf3; el control con el pago del 1 dic pasa con las dos).
+
+### 6br.2 · B-1 (K087): un logro nunca se queda encima de una hoja
+- **Qué pasaba:** 6bq.3 deja quedarse un aviso de menos de 300 ms al abrir una hoja («uno de la misma acción», por ejemplo «Pago anotado…» al volver a la hoja de pagos). Un logro que esperaba en la fila (`achFlush`) sale 350 ms después de cerrar una hoja. Si la persona abre otra hoja justo entonces (medido: entre 0,33 y 0,45 s), el logro tenía menos de 300 ms y se quedaba 4 s encima de la hoja nueva.
+- **Regla:** la excepción de los 300 ms vale solo para avisos que no son logros. Un logro a la vista se va siempre al abrir una hoja o una confirmación y vuelve cuando no queda nada abierto (6bq.3, la misma fila de `achFlush`).
+- «Pago anotado…» al volver a la hoja de pagos no cambia.
+- Prueba: `pruebas/v7115/b1_logro_hoja.py` (falla con 43566bf3).
+
 ## 6bq, v7.114 (11 nov) · Arreglos de la revisión externa (P124)
 
 Fuente: `/mnt/project-files/revision/2026-11-11-revision-externa-v7113-clasificada.md` (S1–S4, W1–W11). Wilmer, 11 nov 03:12:56Z: «Si a H y L. M dame maquetas no tomo decisiones graficas sin ver». S2 y S4 no llevan texto ni cambian nada aprobado: los decide App.
