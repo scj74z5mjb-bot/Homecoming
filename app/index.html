@@ -2004,6 +2004,12 @@ function cuoPlan(d,r9,mp){const ym=localISO().slice(0,7),c=cents(d.min),bal=r9?b
   if(d.id)(r9?[ym]:[ym,ymAdd(ym,1)]).forEach((M,i)=>{const p=cuoPaid(d,M);if(!(p>0)||p>=c-.005||(!i&&monthDone(d,mp)))return;const x=cents(Math.min(c-p,rest));if(x>.005){f[i]=x;a++;rest=cents(rest-x);}});
   return{n:a?a+(rest>.005?Math.max(0,Math.ceil(rest/c-1e-9)):0):Math.max(0,Math.ceil(bal/d.min-1e-9)),a,F:cents(f[0]+f[1]),f};}
 const cuoLeft=(d,r9,mp)=>d.min>0?cuoPlan(d,r9,mp).n:0;
+/* v7.114 · spec 6br.1 punto 5 y 6br.3 · los pagos que faltan, para el calendario: head, los del mes de hoy y el siguiente ({k: meses desde hoy, x: monto, h: mes a medias}; un mes cerrado no sale);
+   después, n pagos seguidos desde el mes k, todos de una cuota menos el último (last). No arma la lista entera: las cuotas que faltan pueden ser un número enorme (V750-4) */
+function cuoSched(d,mp){const P=cuoPlan(d,0,mp),c=cents(d.min),ym=localISO().slice(0,7),head=[];let rest=cents(d.balance),n=P.n,k=cuoShut(d,mp)?1:0;
+  for(;k<2&&n>0;k++){if(k&&cuoPaid(d,ymAdd(ym,k))>=c-.005)continue;const x=P.f[k]>0?P.f[k]:Math.min(c,rest);head.push({k,x,h:P.f[k]>0});rest=cents(rest-x);n--;}
+  for(let j=0;j<12&&cuoPaid(d,ymAdd(ym,k))>=c-.005;j++)k++;
+  return{head,k,n,last:n>0?cents(rest-(n-1)*c):0};}
 /* paid: la cuota de este mes ya está anotada (monthRegular), así que la primera que falta es la del mes que viene, igual que el .ics (B2 de la verificación 7).
    Sin anotar, la cuota de este mes sigue pendiente aunque ya pasó su día, como en la lista del mes, el aviso de Hoy y el motor (B5 de la verificación 8): el día no mueve el mes */
 function cuoEnd(due,left,paid){const n=today();let m=n.getMonth()+(paid?1:0)+Math.max(0,left-1);const y=n.getFullYear()+Math.floor(m/12);return{m:m%12,y};}
@@ -3829,14 +3835,21 @@ function dueThisMonth(d){const n=today();return Math.min(d.due,daysIn(n.getFullY
 function remindersICS(sub){const ds=S.debts.filter(d=>d.balance>0);if(!ds.length&&!sub){toast(t('rem_none'));return '';} /* v7.85 · spec 6ab.2 · sub = el calendario por suscripción: sin deudas queda solo el día de pago */const mp0=monthPayments();
   const now=new Date(),today0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Homecoming//Recordatorios//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH'];if(sub)L.push('X-WR-CALNAME:Homecoming','REFRESH-INTERVAL;VALUE=DURATION:PT12H','X-PUBLISHED-TTL:PT12H'); /* spec 6ab.2 punto 3 */
   ds.forEach(d=>{const day=Math.min(31,Math.max(1,Math.round(d.due)||1));let y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,Math.min(day,daysIn(y,m)));
-    const C=d.type==='cuotas'&&cuoLeft(d)>0,paidM=d.type==='cuotas'&&monthDone(d,mp0),past=first<today0,cnt=C?cuoLeft(d)-(past&&!paidM?1:0):0;
-    if(C&&cnt<1)return; /* spec 6l (B5) · la única cuota que falta es la de este mes y su día ya pasó: no queda ninguna que recordar */
-    if(past||paidM||(mp0.covered&&mp0.covered.has(d.id))){m++;if(m>11){m=0;y++;}first=new Date(y,m,Math.min(day,daysIn(y,m)));}if(C){const ym=()=>y+'-'+String(m+1).padStart(2,'0');for(let k=0;k<12&&cents(S.payments.filter(p=>p.debt===d.id&&!p.extra&&p.mes&&p.mes===ym()).reduce((t,p)=>t+(+p.total||0),0))>=cents(d.min)-.005;k++){m++;if(m>11){m=0;y++;}}first=new Date(y,m,Math.min(day,daysIn(y,m)));} /* v7.114 · spec 6bo.7 punto 10 i (K2a; Revisión final C1: solo si lo adelantado de ese mes llega a la cuota, uno a medias se sigue avisando) · una cuota ya adelantada no se avisa: el aviso empieza después y COUNT (las que faltan) termina en el mismo mes que «La próxima termina en» */ /* spec 6l (B2) · si la cuota de este mes ya está anotada, una compra a cuotas empieza a avisar el mes que viene: si no, COUNT se comía la última */
-    const ymd=first.getFullYear()+String(first.getMonth()+1).padStart(2,'0')+String(first.getDate()).padStart(2,'0');
-    const rule=(day<=28?'FREQ=MONTHLY;BYMONTHDAY='+day:'FREQ=MONTHLY;BYMONTHDAY='+[28,29,30,31].filter(x=>x<=day).join(',')+';BYSETPOS=-1')+(C?';COUNT='+cnt:''); /* spec 6l · una compra a cuotas avisa solo las cuotas que faltan; si su día ya pasó y la de este mes no está anotada, esa ya no se puede recordar (B5) y se avisan las demás desde el mes que viene */
-    const title=t('rem_title',{name:d.name});
-    L.push('BEGIN:VEVENT','UID:homecoming-'+d.id+'@homecoming.app','DTSTAMP:'+stamp,'DTSTART:'+ymd+'T090000','DURATION:PT15M','RRULE:'+rule,'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(sub?t('cal_desc'):t('rem_desc',{amount:money(minUp(d))})), /* spec 6ab.2 · en el servidor nunca un monto */
-      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:-P2D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT');});
+    const C=d.type==='cuotas'&&cuoLeft(d,0,mp0)>0,paidM=d.type==='cuotas'&&cuoShut(d,mp0) /* v7.114 · spec 6br.2 (N4) · cerrado con la tienda */,past=first<today0;
+    const base=day<=28?'FREQ=MONTHLY;BYMONTHDAY='+day:'FREQ=MONTHLY;BYMONTHDAY='+[28,29,30,31].filter(x=>x<=day).join(',')+';BYSETPOS=-1',title=t('rem_title',{name:d.name}),full=money(minUp(d));
+    /* un aviso: k = meses desde hoy; cnt = null, aviso aparte de un solo mes, sin RRULE y con el mes en el UID (6br.3); 0, sin COUNT (tarjetas y préstamos); n, COUNT=n. spec 6ab.2 · en el servidor (sub) nunca un monto */
+    const ev=(k,cnt,amt)=>{const f=new Date(y,m+k,1),ym=f.getFullYear()+String(f.getMonth()+1).padStart(2,'0');
+      L.push('BEGIN:VEVENT','UID:homecoming-'+d.id+(cnt==null?'-'+ym:'')+'@homecoming.app','DTSTAMP:'+stamp,'DTSTART:'+ym+String(Math.min(day,daysIn(f.getFullYear(),f.getMonth()))).padStart(2,'0')+'T090000','DURATION:PT15M',...(cnt==null?[]:['RRULE:'+base+(cnt?';COUNT='+cnt:'')]),'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(sub?t('cal_desc'):t('rem_desc',{amount:amt})),
+        'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:-P2D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT');};
+    if(!C){ev(past||paidM||(mp0.covered&&mp0.covered.has(d.id))?1:0,0,full);return;}
+    /* v7.114 · spec 6br.1 punto 5 y 6br.3 (N3 y N5) · una compra a cuotas avisa los N pagos que faltan, un mes cada uno: los meses cerrados con la tienda se saltan (6l B2; 6bo.7 10 i, K2a y C1), uno a medias se avisa,
+       y si el día de este mes ya pasó sin cerrar el mes, ese pago ya no se puede recordar (6l B5). sub: un solo aviso con COUNT. El archivo: aviso aparte, con lo que falta, para cada mes a medias y para el último pago si es más corto */
+    const Q=cuoSched(d,mp0),c=cents(d.min),amt=x=>x>=c-.005?full:money(Math.ceil(x-.005)),H=past&&!paidM?Q.head.filter(e=>e.k>0):Q.head;
+    if(sub){if(H.length+Q.n>0)ev(H.length?H[0].k:Q.k,H.length+Q.n,full);return;}
+    let k0=Q.n>0||!H.length?Q.k:H[H.length-1].k+1,n=Q.n,cut=false;const A=[];
+    for(let i=H.length-1;i>=0;i--){const e=H[i];if(!cut&&!e.h&&amt(e.x)===full&&e.k===k0-1){k0=e.k;n++;}else{A.push({k:e.k,a:money(Math.ceil(e.x-.005))});if(n>0)cut=true;else k0=e.k;}}
+    if(Q.n>0&&Q.last>.005&&amt(Q.last)!==full){n--;A.push({k:Q.k+Q.n-1,a:amt(Q.last)});}
+    A.sort((p,q)=>p.k-q.k);A.filter(e=>e.k<k0).forEach(e=>ev(e.k,null,e.a));if(n>0)ev(k0,n,full);A.filter(e=>e.k>=k0).forEach(e=>ev(e.k,null,e.a));});
   {const day=Math.min(31,Math.max(1,Math.round(S.payday)||1));let y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,Math.min(day,daysIn(y,m)));if(first<today0){m++;if(m>11){m=0;y++;}first=new Date(y,m,Math.min(day,daysIn(y,m)));} /* v7.34 · el día que te pagan (6e9 B), sin montos para que no quede viejo */
     const ymd=first.getFullYear()+String(first.getMonth()+1).padStart(2,'0')+String(first.getDate()).padStart(2,'0'),rule=day<=28?'FREQ=MONTHLY;BYMONTHDAY='+day:'FREQ=MONTHLY;BYMONTHDAY='+[28,29,30,31].filter(x=>x<=day).join(',')+';BYSETPOS=-1',title=t('rem_pay_title');
     L.push('BEGIN:VEVENT','UID:homecoming-payday@homecoming.app','DTSTAMP:'+stamp,'DTSTART:'+ymd+'T080000','DURATION:PT15M','RRULE:'+rule,'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(t('rem_pay_desc')),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT');}
