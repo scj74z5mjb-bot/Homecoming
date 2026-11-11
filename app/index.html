@@ -2731,7 +2731,7 @@ function tlData(){const D=S.debts;if(!D.length)return null;const R=plan(),mp=mon
   const last=d=>S.payments.reduce((a,p)=>p.debt===d.id&&String(p.date)>a?String(p.date):a,'');
   const paid=D.map((d,i)=>({d,i,l:last(d)})).filter(x=>!liveName(x.d)).sort((a,b)=>a.l<b.l?-1:a.l>b.l?1:a.i-b.i);
   const Q=R.ok?planEndQ(D,S.budget,S.method,R,mp):null,QP=Q&&Q.q&&Q.R&&Q.R.payoff,L=D.map((d,i)=>i).filter(i=>liveName(D[i])),o=QP?rank(L.map(i=>({...Q.E[i]})),S.method).map(j=>L[j]):rank(D.map(d=>({...d})),S.method).filter(i=>liveName(D[i])); /* v7.82 · 6w.12.1: la fecha quieta, la misma cuenta que «Terminás» y el paso 5 (sin corrimiento) */
-  const live=o.map(i=>{const d=D[i],qm=QP&&QP[d.id]>0?QP[d.id]:0,m=qm||(R.payoff&&R.payoff[d.id])||0, /* 6w.3: la fecha es por deuda (como debtEndDate), aunque el plan no termine para otra */sh=!qm&&m>0&&monthDone(d,mp)?1:0;return {d,c:ringColor(d),m,sh,left:m>0?m-1+sh:null};});
+  const live=o.map(i=>{const d=D[i],qm=QP&&QP[d.id]>0?QP[d.id]:0,m=qm||((RR=>RR.payoff&&RR.payoff[d.id])(Q&&!Q.q&&Q.R?Q.R:R) /* v7.114 · 6bo.7 regla 9 (Revisión K1) · en modo cubierto, la misma cuenta de «Terminás» (con balAdv) */)||0, /* 6w.3: la fecha es por deuda (como debtEndDate), aunque el plan no termine para otra */sh=!qm&&m>0&&monthDone(d,mp)?1:0;return {d,c:ringColor(d),m,sh,left:m>0?m-1+sh:null};});
   live.sort((a,b)=>(a.m>0?a.m+a.sh:1e9)-(b.m>0?b.m+b.sh:1e9)); /* v7.82 · 6w.12.2: cuenta regresiva, la que termina antes primero; con la misma fecha (y sin fecha, al final) queda el orden del plan (sort estable) */
   return {total:D.length,paid,live};}
 function tlCardHTML(){const T=tlData();if(!T)return '';const k=T.paid.length;
