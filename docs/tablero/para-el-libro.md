@@ -705,3 +705,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:38:26Z (cmsg_0133ZathTTJuAGqCPyYETvPG93t7Le2g9oZQbFTt8Y1emf): «dejalos me parece». Se quedan la tarjeta «Armá tu plan» y la taza del consejo (K082).
 - 15:58:54Z (cmsg_0133ZathTTJuAGqCPyYETvPG33cCX16kPAjo9nJVkxPkno): «b». A 320 px, «Esta deuda ya está en cero.» baja «en cero.» junto (K083).
 - 19:20:06Z (cmsg_0133ZathTTJuAGqCPyYETvPGA8yk37eDJ2EwW1my27uFzZ): «se queda y si a la traduccion». El aviso en inglés queda «Couldn't save on this phone.». Si el teléfono no guarda, la pantalla sigue mostrando el cambio en la beta; que vuelva sola queda para después (K079, K084).
+- 22:13:28Z (cmsg_0133ZathTTJuAGqCPyYETvPG2BChKptvqriZSd6nyhp1FT): «2 y 4». «Este mes bajaste N h» va en Progreso debajo de «56 h · horas a casa», después de la beta (P005). «Pagado ✓ −₡20,000» deja el verde y va en el color normal (K023).

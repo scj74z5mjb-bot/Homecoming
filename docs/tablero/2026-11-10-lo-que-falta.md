@@ -1,6 +1,6 @@
-# Lo que falta para la beta (11 nov, 19:25Z)
+# Lo que falta para la beta (11 nov, 22:20Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 31 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 30 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
 
 ## La v7.114: qué ya trae
 - P006 «¿Ya pagaste?» (título Q, 6 textos, F1, 6bo.7 y K2a).
@@ -16,7 +16,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 31 filas.** En beta-prue
 4. Después la probás en el cel. Cada fila se cierra con tu prueba.
 
 ## Te toca a vos
-- Faltan prepararte: P005 (Progreso), K001, K040, P038 y la parte b de K023 («−₡» en verde).
+- Faltan prepararte: K001, K040 y P038. Contestaste «2 y 4» (22:13Z): P005 va después de la beta y K023 (el monto sin verde) la hace App.
 - P124: tu revisión externa se cierra cuando lo que aprobaste esté arreglado y probado.
 
 ## App, sin esperarte
