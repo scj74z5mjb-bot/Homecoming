@@ -13,6 +13,12 @@
 
 Los ok_control_* muestran que el caso sí distingue (el plan de hoy y el quieto difieren, el orden del plan no es el de
 las fechas, hay empate, hay deudas sin fecha). Tiene que fallar con fca724d8 y pasar con la versión que lo construye.
+v7.114 · spec 6bq.5b 2 (M2, Wilmer 11 nov 04:47:55Z: «Hoy con 2 cajitas. Se quitan "Ahorro de emergencia" y "Se va primero" (o "Tu camino",
+que sale en su lugar). Quedan "Tu deuda, en horas de trabajo" y "Hasta tu día de pago". Las cifras quitadas siguen en Progreso») y 6bq.5b 7
+(«Las pruebas viejas que buscan lo quitado se actualizan citando esta regla»): la cajita «Se va primero» ya no está en Hoy. Lo que se pedía de ella
+(ok_cajita_quieta, ok_cajita_misma_deuda_y_mes, ok_cajita_y_paso5_misma_deuda) pasa a ok_hoy_sin_cajita_se_va_primero: en Hoy no hay #firstMini ni
+#wayMini, no se lee «Se va primero» ni «Cuánto del camino llevás», y los rótulos de las cajitas son justo los dos que quedan. La matemática no cambia:
+la fecha quieta, el orden y «La próxima» = la que «queda en cero» primero en el paso 5 se siguen midiendo en «Tu lista» (Progreso), fila por fila.
 Uso (desde pruebas/): python v782/fechaquieta.py   ·   APP=/carpeta/app para otra copia   ·   CHROME=ruta del Chromium
 Reloj fijo: 2026-10-15 10:00 (mitad de mes)."""
 import asyncio, functools, http.server, json, os, threading
@@ -42,9 +48,14 @@ LEER = r"""async()=>{
            cd:(r.querySelector('.tl-cd b')||{}).textContent||null};}):null;
   tab='today';render();await espera();
   const c=document.getElementById('firstMini');
+  /* v7.114 · spec 6bq.5b 2: lo que Hoy muestra en sus cajitas (rótulos a la vista) y si se lee lo quitado */
+  const V=document.getElementById('view'),ve=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'};
+  const low=s=>String(s||'').toLowerCase(),txt=low(V.innerText);
+  const hoy={rotulos:[...V.querySelectorAll('#hoyCajitas .eyebrow')].filter(ve).map(e=>e.textContent.trim()),espera:[t('eb_hours'),t('eb_until')],
+             way:!!document.getElementById('wayMini'),lee_seva:txt.includes(low(t('hoy_first'))),lee_camino:txt.includes(low(t('eb_way'))),en_hoy:tab==='today'};
   const mini=c?{eyebrow:(c.querySelector('.eyebrow')||{}).textContent,num:(c.querySelector('.num')||{}).textContent,sub:(c.querySelector('.sub')||{}).textContent,
                 v:num((c.querySelector('.num')||{}).textContent),dest:c.dataset.tab}:null;
-  return{filas,mini,proxima:t('tl_next'),seva:t('hoy_first')};}"""
+  return{filas,mini,hoy,proxima:t('tl_next'),seva:t('hoy_first')};}"""
 
 # Lo que la app calcula hoy (control, no es lo que se compara con la pantalla): el mes de cada deuda con el plan de hoy
 # (debtEndDate: un mes más si el pago del mes de esa deuda ya está completo) y con el plan quieto (planEndQ, 6w.12.1).
@@ -123,15 +134,21 @@ def orden_esperado(filas, orden_plan):
 
 
 def revisar_lista(L):
-    """Lo que vale para cualquier «Tu lista»: la primera es «La próxima», la cajita dice lo mismo."""
+    """Lo que vale para cualquier «Tu lista»: la primera es «La próxima»; en Hoy ya no está la cajita «Se va primero» (v7.114, spec 6bq.5b 2)."""
     f = L['filas'] or []
     R = {}
     R['ok_hay_filas'] = bool(f)
     R['ok_meses_legibles'] = all(x['v'] is None or isinstance(x['v'], int) for x in f)
     R['ok_solo_la_primera_es_la_proxima'] = bool(f) and f[0]['next'] and (f[0]['small'] or '').strip() == L['proxima'] and not any(x['next'] for x in f[1:])
-    m = L['mini']
-    R['ok_cajita_misma_deuda_y_mes'] = bool(f) and m is not None and m['eyebrow'] == L['seva'] and m['sub'] == f[0]['name'] and m['num'] == f[0]['mo']
+    R['ok_hoy_sin_cajita_se_va_primero'] = hoy_sin_cajita(L)
     return R
+
+
+def hoy_sin_cajita(L):
+    """v7.114 · spec 6bq.5b 2 (M2): Hoy con 2 cajitas, sin «Se va primero» ni «Tu camino»; quedan «Tu deuda, en horas de trabajo» y «Hasta tu día de pago».
+    (Antes, 6w.7 y 6w.12.2: la cajita decía la misma deuda y el mismo mes que «La próxima». Esa cifra sigue en «Tu lista», que se mide aparte.)"""
+    h = L.get('hoy') or {}
+    return bool(h) and h['en_hoy'] and L['mini'] is None and not h['way'] and not h['lee_seva'] and not h['lee_camino'] and h['rotulos'] == h['espera'] and len(h['espera']) == 2
 
 
 async def caso_quieta(b, port, nombre, js):
@@ -168,8 +185,9 @@ async def caso_quieta(b, port, nombre, js):
     # Cada fila lleva el mes del plan quieto (6w.12.1: R.payoff de planEndQ, sin corrimiento).
     R['ok_filas_con_fecha_quieta_antes'] = all(x['mo'] == C0['quieta'].get(x['name']) for x in L0['filas'] or []) and bool(L0['filas'])
     R['ok_filas_con_fecha_quieta_despues'] = all(x['mo'] == C1['quieta'].get(x['name']) for x in L1['filas'] or []) and bool(L1['filas'])
-    # La cajita de Hoy tampoco salta y es la primera fila.
-    R['ok_cajita_quieta'] = bool(L0['mini']) and bool(L1['mini']) and (L0['mini']['sub'] != L1['mini']['sub'] or L0['mini']['num'] == L1['mini']['num'])
+    # v7.114 · spec 6bq.5b 2: la cajita «Se va primero» de Hoy se quitó (antes: ok_cajita_quieta); que no está, antes y después del pago, lo mide revisar_lista.
+    # control: «La próxima» de «Tu lista» sí lleva deuda y mes (la cifra quitada de Hoy sigue en Progreso)
+    R['ok_la_proxima_sigue_en_progreso'] = all(bool(L['filas']) and bool(L['filas'][0]['name']) and isinstance(L['filas'][0]['v'], int) for L in (L0, L1))
     for k, v in revisar_lista(L0).items():
         R[k + '_antes'] = v
     for k, v in revisar_lista(L1).items():
@@ -190,7 +208,7 @@ async def caso_orden(b, port, nombre, js, ctl):
     T = await pg.evaluate(TERMINAS) if C['ok'] else {'terminas': None, 'cero': None, 's_igual': True}
     f = L['filas'] or []
     R['filas'] = [(x['name'], x['mo']) for x in f]
-    R['cajita'] = L['mini']
+    R['cajita'] = L['mini']; R['hoy'] = L.get('hoy')
     R['orden_plan'] = C['orden_plan']
     R['paso5'] = T
     R.update(revisar_lista(L))
@@ -248,8 +266,9 @@ async def caso_empate_paso5(b, port, nombre, js, quieta):
     R['ok_control_hay_empate_o_vuelta'] = len(vs) == 2
     R['ok_control_paso5_lee_la_deuda'] = bool(T.get('cero'))
     R['ok_lista_y_paso5_misma_deuda'] = bool(f) and bool(T.get('cero')) and T['cero']['name'] == f[0]['name']
-    m = L['mini']
-    R['ok_cajita_y_paso5_misma_deuda'] = m is not None and bool(T.get('cero')) and m['sub'] == T['cero']['name']
+    # v7.114 · spec 6bq.5b 2: sin la cajita «Se va primero» en Hoy (antes: ok_cajita_y_paso5_misma_deuda); «La próxima» y el paso 5 se comparan arriba
+    R['ok_hoy_sin_cajita_se_va_primero'] = hoy_sin_cajita(L)
+    R['hoy'] = L.get('hoy')
     R['ok_control_s_igual'] = T.get('s_igual', True)
     R['errores'] = errs
     await ctx.close()
