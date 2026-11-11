@@ -6,7 +6,12 @@ Hoy ni Tu plata (C8). La app no calcula el aguinaldo: la persona escribe el mont
 
 La referencia está escrita APARTE, desde el texto de 6o.2 c (no desde el JS de la app), con fracciones exactas (sin decimales binarios):
     A = round(aguinaldo);  ahorro = round(min(max(0, 3 × lo básico − ahorro de hoy), round(A × 1/2)));  resto = A − ahorro
-    deuda = min(round(saldo de la deuda), round(resto × 7/10));  «Para vos» = resto − deuda;  «A {deuda}» no sale si da ₡0 (24 A).
+    deuda = min(round(saldo de la deuda), round(resto × 7/10), lo que falta);  «Para vos» = resto − deuda;  «A {deuda}» no sale si da ₡0 (24 A).
+    «lo que falta» (6bn.7, «restando»; v7.114) = saldo + interés del mes − su fila del mes, calculado AQUÍ por cuenta propia (sin leer la app): su fila es
+    el mínimo más lo que le queda del pago al mes después de terminar las deudas anteriores del camino; el interés es saldo × tasa ÷ 1200. El spec dice
+    «al colón» para el interés y no dice cómo se redondea lo que falta cuando tiene céntimos: se calculan las seis variantes (interés exacto o al
+    colón × redondeo al más cercano, hacia abajo o hacia arriba). Si dan lo mismo, esa es la referencia; si no, el escenario del azar se descarta
+    (queda sin medir) y en «especiales» basta con que la pantalla coincida con alguna variante. Sin póliza: los escenarios no las traen.
     «round» = el medio sube (la regla de money()). La deuda que se nombra (C33) es la que «Me cayó plata extra» sugiere: la primera del camino
     (bola de nieve: menor saldo; avalancha: mayor tasa) que el plan de este mes no termina (6o.2 c C33, F6): después de los mínimos, lo de más
     del pago al mes va en ese orden y una deuda que queda pagada pasa la suerte a la siguiente.
@@ -60,20 +65,20 @@ def cur_txt(cur, n):
     return cur + f'{rnd(n):,}'
 
 
-def ref_sug(agu, ess, fund, saldo):
-    """6o.2 c, C15. Entradas en fracciones exactas. saldo=None: sin deuda a la que ir. Devuelve (ahorro, deuda, vos)."""
+def ref_sug(agu, ess, fund, saldo, fal=None):
+    """6o.2 c, C15 y 6bn.7. Entradas en fracciones exactas. saldo=None: sin deuda a la que ir. fal: lo que falta (entero) o None sin tope. Devuelve (ahorro, deuda, vos)."""
     A = rnd(agu)
     ah = rnd(min(max(F(0), 3 * F(ess) - F(fund)), F(rnd(F(A) * F(1, 2)))))
     resto = A - ah
-    de = 0 if saldo is None else min(rnd(saldo), rnd(F(resto) * F(7, 10)))
+    de = 0 if saldo is None else min(rnd(saldo), rnd(F(resto) * F(7, 10)), *([] if fal is None else [fal]))
     return ah, de, resto - de
 
 
-def ref_float(agu, ess, fund, saldo):
+def ref_float(agu, ess, fund, saldo, fal=None):
     """Lo mismo con decimales binarios, solo para saber si un escenario cae en un empate que la aritmética de JS resuelve distinto (ver empate_medio)."""
     fl = lambda x: math.floor(x + .5)
     A = fl(float(agu)); ah = fl(min(max(0, float(ess) * 3 - float(fund)), fl(A * .5))); resto = A - ah
-    de = 0 if saldo is None else min(fl(float(saldo)), fl(resto * .7))
+    de = 0 if saldo is None else min(fl(float(saldo)), fl(resto * .7), *([] if fal is None else [fal]))
     return ah, de, resto - de
 
 
@@ -85,6 +90,11 @@ def nombrada(debts, budget, method):
         return None
     if method == 'snowball':
         key = lambda d: d[2]
+        # la app ordena la bola de nieve por el saldo DESPUÉS del interés y el mínimo del mes (8e.9); este modelo ordena por el saldo de hoy. Si los dos órdenes no
+        # coinciden, el escenario no se mide (la prueba no decide esa regla).
+        despues = lambda d: F(d[2], 100) + F(d[2], 100) * F(str(d[4])) / 1200 - F(min(d[3], d[2]), 100)
+        if [d[0] for d in sorted(live, key=key)] != [d[0] for d in sorted(live, key=despues)]:
+            return 'dudosa'
     else:
         key = lambda d: -d[4]
     ks = [key(d) for d in live]
@@ -111,6 +121,31 @@ def nombrada(debts, budget, method):
             continue
         return d
     return 'dudosa'   # todo queda pagado este mes: la app tiene otra regla (C33, excepción); fuera de la prueba
+
+
+def falta_vars(sc):
+    """6bn.7: las variantes de «lo que falta» de la deuda nombrada (enteros), calculadas desde los datos del escenario; None si no hay deuda nombrada.
+    sc['fal'] (lista) la fija a mano en los casos del spec donde el modelo de `nombrada` no aplica."""
+    if sc.get('saldo') is None:
+        return None
+    if 'fal' in sc:
+        return sc['fal']
+    live = [d for d in sc['deb'] if d[2] > 0]
+    key = (lambda d: d[2]) if sc['method'] == 'snowball' else (lambda d: -d[4])
+    extra = F(sc['budget'], 100) - sum(F(min(d[3], d[2]), 100) for d in live)
+    extra = max(F(0), extra)
+    for d in sorted(live, key=key):
+        bal, mn, apr = F(d[2], 100), F(min(d[3], d[2]), 100), F(str(d[4]))
+        if d[1] == sc['nom']:
+            row = mn + extra
+            out = set()
+            for inte in (bal * apr / 1200, F(rnd(bal * apr / 1200))):
+                raw = bal + inte - row
+                for fn in (rnd, math.floor, math.ceil):
+                    out.add(max(0, fn(raw)))
+            return sorted(out)
+        extra = max(F(0), extra - max(F(0), bal + bal * apr / 1200 - mn))
+    raise ValueError('la deuda nombrada no está en el escenario')
 
 
 # ---------------------------------------------------------------- escenarios al azar
@@ -150,15 +185,21 @@ def gen(rng, i):
             bal = int(bal * rng.uniform(300, 4000))
             bal = min(bal, int(topes * 100))
             mn = max(100, int(bal * rng.uniform(.01, .05)))
+        if i % 3 == 2:     # «limpio»: montos enteros y tasas con interés entero, para que «lo que falta» no tenga céntimos y el tope de 6bn.7 se pueda medir
+            bal = max(10000, bal - bal % 10000); mn = max(100, min(bal, mn - mn % 100)); apr = rng.choice([0, 12, 24, 36])
         deb.append((f'd{k}', nm, bal, mn, round(apr, 2)))
     method = rng.choice(['snowball', 'avalanche'])
     smin = sum(min(d[3], d[2]) for d in deb)
     extra = rng.choice([0, 0, int(smin * .3), int(smin * 1.2), int(smin * 3)]) if deb else 0
+    if i % 3 == 2:
+        extra -= extra % 100
     budget = (smin + extra) if deb else cents(rng, lo(50000), lo(400000))
     if len(deb) >= 2 and rng.random() < .4 and method == 'snowball':    # cascada: el plan termina la más chica y lo que sobra va a la siguiente
         deb = [(d[0], d[1], d[2], d[3], 0) for d in deb]
         pr = min(deb, key=lambda d: d[2])
         budget = smin + (pr[2] - min(pr[3], pr[2])) + int(smin * rng.uniform(.2, 2))
+        if i % 3 == 2:
+            budget -= budget % 100
     nom = nombrada(deb, budget, method) if deb else None
     if nom == 'dudosa':
         return None
@@ -179,12 +220,27 @@ def gen(rng, i):
                 nom=nom[1] if nom else None, payday=rng.choice([1, 5, 15, 20, 28, 30, 31]), i=i)
 
 
+def modelos(sc):
+    """Los resultados distintos de la referencia según las variantes de «lo que falta» (ver el docstring)."""
+    fv = falta_vars(sc)
+    out = {ref_sug(F(sc['agu'], 100), F(sc['ess'], 100), F(sc['fund'], 100), sc['saldo'], f) for f in (fv if fv else [None])}
+    return sorted(out)
+
+
 def modelo(sc):
+    """La referencia (tupla) si todas las variantes coinciden; si no, la lista de candidatas."""
+    ms = modelos(sc)
+    return ms[0] if len(ms) == 1 else ms
+
+
+def modelo_sin_tope(sc):
+    """La fórmula de C15 sin el tope de 6bn.7 (los números literales del spec 6o.2 c)."""
     return ref_sug(F(sc['agu'], 100), F(sc['ess'], 100), F(sc['fund'], 100), sc['saldo'])
 
 
 def modelo_f(sc):
-    return ref_float(F(sc['agu'], 100), F(sc['ess'], 100), F(sc['fund'], 100), sc['saldo'])
+    fv = falta_vars(sc)
+    return ref_float(F(sc['agu'], 100), F(sc['ess'], 100), F(sc['fund'], 100), sc['saldo'], fv[0] if fv else None)
 
 
 def a_estado(sc, lang, tema, agu_year=2026):
@@ -227,7 +283,10 @@ def num(s):
 
 
 def comparar(L, sc, lee, esperado_agui, cur, esp):
-    """Compara lo leído de la hoja con la referencia. Devuelve la lista de diferencias (vacía = bien)."""
+    """Compara lo leído de la hoja con la referencia. Devuelve la lista de diferencias (vacía = bien). esp puede ser una lista de candidatas (6bn.7): pasa si alguna cuadra."""
+    if isinstance(esp, list):
+        todas = [comparar(L, sc, lee, esperado_agui, cur, e) for e in esp]
+        return min(todas, key=len)
     malos = []
     if lee is None:
         return ['hoja sin abrir']
@@ -275,6 +334,8 @@ def escenarios():
         if sc is None:
             continue
         # empates de 0,7 o del ahorro donde JS y la cuenta exacta no coinciden: van a empate_medio, no aquí
+        if not isinstance(modelo(sc), tuple):      # «lo que falta» con céntimos y las variantes no coinciden: sin medir
+            continue
         if modelo(sc) != modelo_f(sc):
             empates.append(sc)
             continue
@@ -282,9 +343,12 @@ def escenarios():
         if i % 6 == 3 and sc['saldo'] is not None:
             for k in range(1, 400):
                 s2 = dict(sc, agu=sc['agu'] + k * 100)
-                _, de2, vos2 = modelo(s2)
+                m2 = modelo(s2)
+                if not isinstance(m2, tuple):
+                    continue
+                _, de2, vos2 = m2
                 resto = de2 + vos2
-                if resto % 10 == 5 and F(resto) * F(7, 10) < s2['saldo'] and modelo(s2) == modelo_f(s2):
+                if resto % 10 == 5 and F(resto) * F(7, 10) < s2['saldo'] and isinstance(modelo(s2), tuple) and modelo(s2) == modelo_f(s2) and de2 == rnd(F(resto) * F(7, 10)):
                     sc = s2; break
         out.append(sc)
     return out, empates
@@ -333,8 +397,8 @@ async def caso_azar(nueva):
             resto = de + vos
             if resto % 10 == 5 and de == rnd(F(resto) * F(7, 10)):
                 stats['empate_ok'] += 1
-            if de == rnd(sc['saldo']) and de < rnd(F(resto) * F(7, 10)) + 1:
-                stats['cap'] += 1
+            if de < rnd(F(resto) * F(7, 10)):
+                stats['cap'] += 1          # el tope de 6bn.7 (o el saldo) actúa
             if sc['nom'] and sc['deb'] and sc['nom'] != min(sc['deb'], key=lambda d: (d[2] if sc['method'] == 'snowball' else -d[4]))[1]:
                 stats['cascada'] += 1
     for c in ctxs.values():
@@ -351,7 +415,7 @@ async def caso_azar(nueva):
     # el azar tiene que haber tocado lo que dice: si no, la prueba no mide
     R['ok_cubre_cascada'] = stats['cascada'] >= 3
     R['ok_cubre_empate_bueno'] = stats['empate_ok'] >= 6
-    R['ok_cubre_tope_deuda'] = stats['cap'] >= 15
+    R['ok_cubre_tope_deuda'] = stats['cap'] >= 15      # el tope de «lo que falta» (6bn.7) actúa en al menos 15 escenarios
     R['ok_cubre_sin_deudas_y_dolares_y_grandes'] = stats['sin_deuda'] >= 5 and stats['dolares'] >= 30 and stats['grande'] >= 12
     return R
 
@@ -528,7 +592,7 @@ async def caso_especiales(nueva):
         'ahorro_lleno': sc_simple(agu=65000000, ess=10000000, fund=30000000, saldo=F(30000000, 100), nom='Tarjeta', deb=[D('t', 'Tarjeta', 30000000, 1500000)]),
         'sin_deudas': sc_simple(agu=65000000, ess=20000000),
         'saldo_cero': sc_simple(agu=65000000, ess=20000000, deb=[D('t', 'Tarjeta', 0, 1500000)]),
-        'chico': sc_simple(agu=122, ess=100, fund=250, saldo=F(50, 100), nom='Meta', deb=[D('m', 'Meta', 50, 50)], budget=50),
+        'chico': sc_simple(agu=122, ess=100, fund=250, saldo=F(50, 100), nom='Meta', deb=[D('m', 'Meta', 50, 50)], budget=50, fal=[0]),   # su fila (₡0.50) deja ₡0.0125: menos de ₡1 cuenta 0 (6bn.2)
         'visa_banco_c33': sc_simple(agu=40000000, ess=10000000, saldo=F(50000000, 100), nom='Banco', budget=6000000,
                                     deb=[D('v', 'Visa', 3000000, 500000), D('b', 'Banco', 50000000, 2000000, 20)]),
         'avalancha_alta_tasa': sc_simple(agu=40000000, ess=10000000, method='avalanche', saldo=F(50000000, 100), nom='Banco', budget=6000000,
@@ -551,8 +615,8 @@ async def caso_especiales(nueva):
             if d:
                 malos[f'{nm}-{L}'] = d
             R[f'info_{nm}_{L}'] = esp
-    R['ok_modelo_c15_meta_50'] = modelo(casos['c15_meta_50']) == (50000, 10001, 39999)          # spec 6o.2 c: 50,000 + 10,001 + 39,999
-    R['ok_modelo_c15_mitad'] = modelo(casos['c15_mitad'])[:2] == (1135224, 794656)              # spec 6o.2 c: ₡1,135,224 y ₡794,656
+    R['ok_modelo_c15_meta_50'] = modelo_sin_tope(casos['c15_meta_50']) == (50000, 10001, 39999)          # spec 6o.2 c (sin el tope de 6bn.7): 50,000 + 10,001 + 39,999
+    R['ok_modelo_c15_mitad'] = modelo_sin_tope(casos['c15_mitad'])[:2] == (1135224, 794656)              # spec 6o.2 c: ₡1,135,224 y ₡794,656
     R['ok_especiales_cuadran'] = not malos
     if malos:
         R['diferencias'] = malos

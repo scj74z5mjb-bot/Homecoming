@@ -2210,7 +2210,7 @@ Cada versión cierra igual: el spec antes que el código (6l U); un commit por c
 - Tu plan y la fecha quieta (v7.61) van antes del rediseño: PM14 «a» (12 oct).
 - **Excepción:** los dólares cambian la matemática y van casi de últimos porque son flexibles (alcance de la beta, 12 oct). Si entran, el rediseño se revisa con montos en dólares; el formato de montos se decide antes de la piel (v7.63).
 
-**Antes de pasar cualquier cosa a `main`:** `BETA=false` (U4, prueba 2, sobre lo que va a `main`), mirar Usage en Netlify y revisar el diff de `netlify.toml`: el `noindex` de la beta está en el de `beta-prueba` y `beta` (U1, prueba 6), y no puede viajar a `main` (la página de producción saldría fuera de los buscadores).
+**Antes de pasar cualquier cosa a `main`:** `BETA=false` (U4, prueba 2, sobre lo que va a `main`), mirar Usage en Netlify y revisar el diff de `netlify.toml`. ~~el `noindex` de la beta … no puede viajar a `main`~~ **Cambia el 11 nov (Wilmer, 02:33:52Z: «la app no quiero que salga en google, dejala así, acordate que esto se va a migrar a nativo»): el `noindex` SÍ viaja a `main` y se queda.** La app no sale en los buscadores. La beta pasa a `main` desde `beta-prueba`, nunca uniendo el PR #1 (trae la v7.51).
 
 **Queda para después de la primera tanda** (al día el 12 oct con el alcance que confirmó Wilmer en el chat Tablero): el respaldo con los paquetes 3–4 y el abogado; la prueba con 5 parejas; la quincena y la semana con su propio día de pago; `payday:30` para todos al salir de la bienvenida; los otros 14 stickers y los de inglés; dominó o bolinchas; la letra del iPhone (W12 «b»); la app nativa; el pen test; cobrar. Ya no están aquí: W11 (entra con el rediseño), «septiembre» (W36 «a»: la app ya lo dice), el presupuesto PRO (entra, PF1–PF6) y la idea de colones y dólares (flexible).
 
@@ -5530,6 +5530,84 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6bq, v7.114 (11 nov) · Arreglos de la revisión externa (P124)
+
+Fuente: `/mnt/project-files/revision/2026-11-11-revision-externa-v7113-clasificada.md` (S1–S4, W1–W11). Wilmer, 11 nov 03:12:56Z: «Si a H y L. M dame maquetas no tomo decisiones graficas sin ver». S2 y S4 no llevan texto ni cambian nada aprobado: los decide App.
+
+### 6bq.1 · H: si el teléfono no guardó, la app lo dice (S1)
+- Cuando `save()` no puede escribir, sale el aviso «No se pudo guardar en este teléfono.» y NO sale el aviso de éxito de esa acción («Pago anotado…», «Guardado», un logro, etc.). Vale para todo lo que se anota.
+- Cómo: `save()` que falla pone el aviso y marca la hora; durante 1,5 s `toast()` no muestra otro aviso que no sea ese. Así no importa si la acción llama `toast()` antes o después de `save()`.
+- Al arrancar la app no se avisa (no lo pidió Wilmer; la revisión lo anotó como aparte). Solo después de que la persona hace algo.
+- La pantalla sigue mostrando el cambio hasta recargar; el aviso dice la verdad sobre eso: no quedó en el teléfono. Deshacer el cambio en pantalla sería otra decisión (no se hace).
+- Inglés: «Couldn't save on this phone.» Wilmer aprobó el español; el inglés va con foto para su sí.
+- Restaurar (6ah D6) no cambia: sigue diciendo lo que dice.
+
+### 6bq.2 · L: Hoy sin ninguna deuda no muestra «Tu próximo pago» (S3)
+- Con `S.debts` vacío, la tarjeta «Tu próximo pago · Todo lo de este mes está pagado…» no sale. Queda «Armá tu plan». Sin texto nuevo.
+- Con deudas que ya llegaron a ₡0 la tarjeta sigue igual (ahí el texto es cierto).
+- «Cuánto del camino llevás 100 %» y «56 h menos» no los tocó la pregunta L: siguen. Si chocan, es otra pregunta.
+
+### 6bq.3 · S2: el aviso de abajo no tapa una hoja ni una confirmación
+- Al abrir una hoja o una confirmación, el aviso que esté a la vista se va.
+- Si era un logro o el aviso de 6bq.1, vuelve cuando no quede hoja ni confirmación abierta (la misma fila de `achFlush`). Los demás avisos no vuelven.
+- Sin texto nuevo. No cambia dónde ni cuánto dura el aviso cuando no hay hoja.
+
+### 6bq.4 · S4: con una confirmación abierta, el teclado no sale de ella
+- Mientras `#confirm` está abierta, la hoja de atrás, la app y las pestañas quedan inertes. Al contestar, vuelven como estaban (solo las que la confirmación volvió inertes).
+- Sin cambio visible.
+
+### 6bq.5 · M: maquetas antes de decidir (W2, W3, W4, W5, W10)
+- No se construye nada de M. App hace maquetas con código real de la v7.114 (hoy | propuesta), con la marca M1… dentro de cada imagen, en `/mnt/project-files/app/maquetas-m/`.
+- X (peso): «solo si no se pierde calidad de imagenes». Bajar la resolución queda descartado. Sacar el arte a archivos aparte no baja la descarga (comprimida, la línea del arte pesa lo mismo que las imágenes solas). No hay recorte seguro: el peso sigue después de la beta.
+
+### 6bq.6 · Lo que la prueba tiene que tener (la escribe otro agente)
+- H: con `localStorage.setItem` que falla, «Ya pagué» → «Anotar el pago» muestra «No se pudo guardar en este teléfono.» y no «Pago anotado»; igual al guardar una deuda nueva y un gasto. Control: con el almacenamiento bien, sale el aviso de siempre. ES y EN. Falla con la v7.113.
+- L: quitar todas las deudas → Hoy sin «Tu próximo pago», con «Armá tu plan». Con deudas en ₡0: la tarjeta sigue. Falla con la v7.113.
+- S2: los dos caminos de la revisión (pagar y abrir el siguiente «Ya pagué»; deshacer dos pagos seguidos): ningún botón ni texto de la hoja o la confirmación queda bajo el aviso, a 320 y 390. Un logro tapado vuelve al cerrar. Falla con la v7.113.
+- S4: con «¿Deshacer el último pago?» abierta sobre el Historial, Tab nunca llega a un control de la hoja ni de la app. Al cancelar, Tab vuelve a la hoja. Falla con la v7.113.
+
+## 6bp, v7.114 (11 nov) · El color de cada deuda (P007, opción W)
+
+De dónde sale: Wilmer pidió el 27 oct «que las personas puedan escoger» el color. Maquetas y medidas: `/mnt/project-files/app/p007-opciones/LEEME.md`. Wilmer eligió W el 11 nov 01:46:10Z («Quiero que el color se actualice en toda la aplicación… pero si no se elige, que hagan colores predeterminados»), 1b a las 01:50:48Z (se elige después, en la hoja de la deuda) y 1a a las 01:51:26Z («Si»: la barra grande del total sigue azul). W queda aprobada con sus textos.
+
+### 6bp.1 · La regla
+1. **Cada deuda tiene su color** (`d.color`, un entero de 0 a 5): uno de los 6 colores del anillo de «Debés en total» (`--ring-1` a `--ring-6`). Para todos, no solo PRO.
+2. **El mismo color en todas partes:** su barrita del carrusel de Deudas, su pedazo del anillo, Tu lista y la línea de su historial. No cambia cuando cambia el orden por saldo. Con «Otras» (más de 6 deudas en el anillo), ese pedazo sigue gris (`--line`), como hoy.
+3. **No cambian:** la barra grande de arriba (sigue azul) y los colores de los grupos de gastos (paleta aparte, Wilmer 28 oct «Otros colores»). Ningún token cambia.
+4. **Sin elegir, la app pone uno:** una deuda nueva toma el primer color, en el orden del anillo, que menos deudas usan (el primero que nadie usa; si están todos, el que menos se repite). Dos deudas pueden tener el mismo color.
+5. **Las deudas que ya existen** sin `d.color` toman color al abrir la app, en el orden de la lista, con la misma regla. Es una sola vez: después cada una guarda el suyo. Para quien ya usa la app, los colores pueden cambiar esa vez respecto del orden por saldo de hoy.
+6. **Elegirlo (1b):** en la hoja de la deuda, una fila «Color ›» abre la hoja «Color de {debt}» con los 6 colores con su nombre. Tocar uno lo marca; «Listo» guarda y vuelve a la hoja de la deuda. No se pregunta al crear la deuda: no hay paso nuevo en la bienvenida ni en Armá tu plan.
+7. **Con 0 % pagado** la barrita no muestra color (no hay parte pagada); el color se ve en el anillo y en Tu lista.
+8. **La barrita lleva un hueco de 3 px** antes del riel, para que el color llegue a 3:1 contra la tarjeta (medido: día 3,08 a 6,94; noche 3,18 a 4,25; sin el hueco, 2,0 a 2,7).
+9. **Lo que llega de otro teléfono o de un archivo:** `d.color` vale solo si es un entero de 0 a 5. Si no, se borra y la regla 4 le pone uno. Nunca rechaza el archivo. Con dos teléfonos, gana el último cambio, como los demás campos de la deuda.
+10. **Ninguna cifra cambia.** Solo cambia de qué color se pinta cada deuda.
+
+11. **Lo que el texto no fijaba y se decidió al construir (11 nov, proto/v7114-color):**
+   - «La línea de su historial» es la parte «Bajó la deuda» de la barra partida de la hoja de la deuda y su punto. El historial de todas las deudas y el de una deuda quitada siguen en `--accent`.
+   - En la tabla bajo el anillo, con más de 6 deudas, las que van en «Otras» tienen el punto gris, como su pedazo. En los demás lugares cada una tiene su color.
+   - La hoja «Color de {debt}» muestra 3 colores por fila, como la foto aprobada, con «en {group}» (texto que ya existe) debajo del color que otra deuda usa, y una tarjeta de muestra de la deuda. No hay texto nuevo.
+   - La regla 4 cuenta todas las deudas guardadas, también las pagadas, las compras a cuotas y «Faltan de anotar».
+   - La regla 5 guarda sin disparar el respaldo; los colores viajan con el siguiente cambio.
+   - El color no cuenta para la huella de los datos (`dataSig`): poner color a datos viejos no reinicia Armá tu plan.
+
+### 6bp.2 · Textos (aprobados con W)
+| Clave | ES | EN |
+|---|---|---|
+| fila | Color | Color |
+| hoja | Color de {debt} | {debt} color |
+| nombres | Azul · Naranja · Turquesa · Morado · Mostaza · Fucsia | Blue · Orange · Teal · Purple · Mustard · Fuchsia |
+Se reusan «Listo». `{debt}` pasa por `esc()`.
+
+### 6bp.3 · Lo que la prueba tiene que tener (la escribe otro agente)
+1. Una deuda conserva su color al cambiar el orden por saldo (pagar, «Me cayó plata extra»): barrita, anillo, Tu lista e historial iguales. Mutante: el color por puesto (el `ringColor` de hoy).
+2. La regla 4 con 1, 6, 7 y 13 deudas; una deuda quitada libera su color para la siguiente.
+3. La regla 5 con datos de la v7.113: cada deuda queda con color, una sola vez; recargar no lo cambia.
+4. Elegir en «Color de {debt}»: se ve en los 4 lugares; «Atrás» sin «Listo» no cambia nada.
+5. Archivos y otro teléfono: `color` 6, −1, 2.5, «"3"», `null` → se borra y se pone uno; el archivo entra.
+6. Contraste de la barrita con su hueco ≥ 3:1, día y noche, los 6 colores.
+7. 320, 390 y 440 px, día y noche, ES y EN, las dos letras: nada fuera de pantalla; nombres con HTML no se ejecutan; paridad del diccionario.
+8. Todas las cifras de Deudas, el anillo, Progreso y Hoy iguales a la v7.114 sin esto (comparación de estados, como `igual7112.py`).
+
 ## 6bo, v7.114 (11 nov) · «¿Ya pagaste?» (P006)
 
 > **Respuestas de Wilmer (11 nov):** título Q «¿Ya pagaste?» (01:46:10Z, «2 Q… está bien») y sí a los textos 2 a 7 (01:51:11Z, «si a los textos»). Falta su sí a 6bo.7 (la regla del mes, F1).
@@ -5677,6 +5755,14 @@ La fila de una deuda quitada toma su día de la fecha del pago (`goneOf`). Con u
    - c. **Las demás filas del mes de hoy se anotan como dice la tarjeta.** El monto de noviembre (6bo.4 regla 2) supone que todas se pagan. Si una no se paga, el 1 la meta de lo de más puede ser otra. Entonces la app hace lo de siempre con un pago normal: si el adelanto se quedó corto, la fila dice lo que falta; si pasó la parte del mes, lo de más cuenta como F5 A y «Terminás» se puede mover **el 1**, nunca el día del adelanto (regla 9). Ejemplo de Revisión: bola de nieve, tasas en 0 %, pago al mes ₡16,000 (₡1,000 de más); A debe ₡95,000 (mínimo ₡5,000) y ya pagó octubre; B debe ₡103,000 (mínimo ₡10,000) y no ha pagado octubre. Si B paga, la meta de noviembre es B: A ₡5,000 y B ₡11,000. Si B no paga, la meta es A: A ₡6,000 y B ₡10,000. Así el adelanto de A (₡5,000) queda corto por ₡1,000 (medido con la v7.114 el 1 nov, Revisión B3).
 9. **El día del adelanto no se mueve** «Terminás», la fecha quieta ni los meses que faltan (F3 de la v7.61).
 
+10. **Lo que el texto no fijaba y decidió App al construir (11 nov, 04:40Z; ninguna cambia un texto ni una regla aprobada):**
+   - a. **«Terminás» en todos lados, no solo en `monthEnd`.** La regla 9 manda: `planEnd` y `planEndQ` (modo «cubierto» y pago de la bienvenida asignado) también parten de `balAdv`, el saldo de hoy más el capital de los adelantados. Medido antes del arreglo: en modo «cubierto», «Terminás» pasaba de 31 a 30 meses el día del adelanto.
+   - b. **El piso de F5 A en `f5Base`** usa `balAdv` por la misma razón (regla 9). Revisión lo mira.
+   - c. **La fecha en la hoja de 6bo.6.** En las filas de este mes, el campo de fecha también va del día 1 del mes de hoy a hoy. Así ninguna fila de esa hoja cuenta para un mes que no es el suyo (6bo.6 regla 3, «manda el mes de la fila»).
+   - d. **Fecha fuera de rango.** `okDate` la cambia por la de hoy y el pago se guarda, como pasa hoy con una fecha futura. No hay texto nuevo.
+   - e. **«¿Pagaste todo?» en una fila del mes siguiente** compara con el monto de esa fila (6bo.4 regla 2), el que la persona ve. No compara con `monthPayments` del mes siguiente recalculado. Los dos pueden diferir en el caso de la condición c; manda lo que la persona vio.
+   - f. **Pagos «Me cayó plata extra» y de la bienvenida (`pre`) que llegan con `mes` de un archivo:** `cleanPays` les borra `mes`. Nunca llevan `mes` (6bo.3 regla 7; `xcOf` va por la fecha).
+
 ### 6bo.8 · Las dos piezas que entran con ella
 
 **a. «Día de pago» en la bienvenida (D4, 3bA; Choques A).**
@@ -5819,7 +5905,7 @@ Garantía: cada punto con cifra lleva una prueba que falla con la v7.113 y Revis
 
 ### 6bn.7 · El reparto del aguinaldo, «restando» (W43b; Wilmer, 11 nov 01:50:48Z: «Si la tomo»)
 - Wilmer aprobó el reparto que ya hacía la app (la mitad al ahorro hasta 3 meses de lo básico; del resto, 70 % a la deuda y 30 % para vos) con un cambio: **a la deuda nunca le sugiere más de lo que le queda después del pago del mes.** Antes la app podía sugerir pagar de más.
-- Regla: `deuda = min(round(saldo), round(resto × 7 ÷ 10), lo que falta)`, con «lo que falta» = `wiNeed` de esa deuda (lo que queda después de su fila de este mes, la misma cuenta de 6bn.2 y de ¿Y si…?). «Para vos» = `resto − deuda`. **Lo que sobra del tope va a «Para vos»**: no va a otra deuda ni al ahorro (así se le explicó a Wilmer antes de su sí). La suma sigue exacta.
+- Regla: `deuda = min(round(saldo), round(resto × 7 ÷ 10), lo que falta)`, con «lo que falta» = `wiNeed` de esa deuda (lo que queda después de su fila de este mes, la misma cuenta de 6bn.2 y de ¿Y si…?). «Para vos» = `resto − deuda`. **Lo que sobra del tope va a «Para vos»**: no va a otra deuda ni al ahorro (así se le explicó a Wilmer antes de su sí). Desde 6bn.9 la persona puede elegir mandarlo al ahorro; sin elegir, sigue yendo a «Para vos». La suma sigue exacta.
 - Si «lo que falta» es 0 (el plan de este mes ya termina esa deuda y ninguna otra tiene falta), la fila «A {name}» no sale, como ya pasa con una deuda de céntimos. Esto contesta la pregunta G2 de 6bn.6: con «restando» la app no sugiere pagarle a una deuda que el plan termina.
 - No hay texto nuevo.
 - Prueba escrita aparte: falla con la v7.114 de `c9643d7c` (sin el tope) y con un mutante que mande lo que sobra a otra deuda o al ahorro.
@@ -5829,6 +5915,17 @@ Garantía: cada punto con cifra lleva una prueba que falla con la v7.113 y Revis
 - Ahora, cuando el paso del aguinaldo está en la lista (del 1 de noviembre al 20 de diciembre, sin el monto de este año), va primero. Los demás siguen en su orden. El contador «{done} de {total}» no cambia.
 - No hay texto nuevo.
 - Prueba escrita aparte: falla con `c9643d7c`.
+
+### 6bn.9 · «Lo que sobra»: la persona elige (Wilmer, 11 nov 01:55:36Z «ofrezcámosle a la persona si R o T por que depende de su escenario económico», y 02:11:46Z «Ok perfecto» a la forma)
+- **Cuándo sale:** en la sugerencia del aguinaldo, debajo de sus filas, cuando las dos cosas pasan: (a) a la parte de la deuda le sobra algo, `sobra = round(resto × 7 ÷ 10) − deuda` > 0 (lo que 6bn.7 o el saldo dejaron fuera; sin deudas con saldo, `deuda` es 0 y sobra todo el 70 %, así que dos pantallas iguales, sin fila «A …», se portan igual; revisor, 11 nov, hallazgo 1); y (b) al ahorro todavía le falta para 3 meses de lo básico después de su fila, `falta = max(0, cents(3 × lo básico − ahorro de hoy)) − ahorro sugerido`, redondeado, > 0.
+- **Qué es:** el rótulo «Lo que sobra» con el monto `min(sobra, falta)` a la derecha: lo que de verdad se mueve si se elige «A tu ahorro» (revisor, hallazgo 2; Revisión J1, 11 nov: con el ahorro cerca de su tope, `sobra` sola decía ₡115,500 y se movían ₡30,000) y dos botones de 44 px de alto o más: «Para vos» y «A tu ahorro» (los textos de sus filas). Uno está marcado. Tocar el otro lo marca, la sugerencia se rehace en el momento y la hoja sigue abierta.
+- **«Para vos» (R, el de siempre):** las filas son las de 6bn.7.
+- **«A tu ahorro» (T):** `pasa = min(sobra, falta)`. «A tu ahorro» suma `pasa`; «Para vos» resta `pasa`. «A {name}» no cambia. La suma sigue siendo el aguinaldo.
+- **Sin elegir:** «Para vos». La elección se guarda (`S.aguiSobra = 'fund'`; cualquier otro valor cuenta como «Para vos»). Vale para los años siguientes hasta que se cambie. Es de este teléfono: no está en `SH_KEYS`, así que no viaja por el respaldo a la pareja. Un archivo o un estado con otro valor cuenta como «Para vos» (no hace falta validarlo en `okFile`). «Borrar todo» lo borra con todo lo demás. Con «A tu ahorro» guardado pero sin el control a la vista (no sobra o al ahorro no le falta), las filas son las de 6bn.7.
+- Sobra ₡1 o más: el control sale aunque sea para mover ₡1. Se acepta (caso raro).
+- Ejemplo (5 dic 2026): lo básico ₡300,000, ahorro ₡0, aguinaldo ₡600,000, a la Tarjeta le faltan ₡94,500 después de su fila de diciembre. Con «Para vos»: ahorro ₡300,000, Tarjeta ₡94,500, para vos ₡205,500. Con «A tu ahorro»: ₡415,500, ₡94,500 y ₡90,000.
+- **Texto nuevo:** «Lo que sobra» (aprobado el 11 nov 02:11:46Z) / «The rest» (la app ya dice «the rest» en `f_extra_rest`; revisor, hallazgo 3). Los botones a 320 px van en .875rem para que «To your savings» quepa en un renglón.
+- Prueba escrita aparte: falla con la app sin esto; casos con y sin deuda, ahorro lleno, sin lo básico, sobra 0, falta menor que sobra, dólares, ES y EN, 320 px; mutante: «A tu ahorro» pasa más que lo que le falta.
 
 ### 6bn.4 · El spec al día
 - 6o.2 d decía que el paso sale desde «octubre»; sale del 1 de noviembre al 20 de diciembre (6f y el código). Corregido ahí.
@@ -5894,7 +5991,7 @@ Lo que toca una cifra (6bl.1, 6bl.2 y 6bl.3) lleva la garantía: una referencia 
 1. **La función del respaldo sale de lo publicado** (Wilmer, 10 nov 02:28:02Z). `netlify/functions/sync.mjs` pasa a `servidor/pausa/sync.mjs`, sin cambiar su contenido (la ruta de su `import` sigue sirviendo). Netlify publica solo lo que está en `netlify/functions/`. Razones: el respaldo no va en la beta («lo del respaldo nel», 14 oct) y la función acepta paquetes sin cuenta y sin límite. Vuelve con el respaldo, con `bovedatest.mjs`. **Cambia U1:** la bóveda ya no queda publicada «lista para cuando el respaldo vuelva»; sus pruebas 1 y 2 quedan en pausa. `cal.mjs` se queda: la app la usa en `/api/cal/`.
 2. **`presupuesto.html` sale de lo publicado** (U1, 6 oct). Pasa a `borradores/presupuesto.html`, sin cambios. Error: U1 lo quitaba de `beta-prueba` en la v7.57, pero `beta-prueba` lo sigue publicando (el 10 nov, `curl -sI …/presupuesto.html` da 200). Va al registro de errores. Las cuatro pruebas que lo abren (`presupuestocheck.py`, `presupuestotest.py`, `v751/v750-1.py` y `v751/v750-3.py`) pasan a la ruta nueva.
 3. **Tres cabeceras en `netlify.toml`** (solo en `beta-prueba` y lo que sale de ella; U1 prueba 6), en `[[headers]]` con `for = "/*"` y `[headers.values]`:
-   - `X-Robots-Tag = "noindex"`: que los buscadores no guarden el enlace de prueba. **No viaja a `main`** (l. 2213).
+   - `X-Robots-Tag = "noindex"`: que los buscadores no guarden el enlace de prueba. **Desde el 11 nov también va en `main`** (Wilmer: la app no sale en Google; ver «Antes de pasar cualquier cosa a `main`»).
    - `X-Frame-Options = "DENY"`: que otra página no pueda meter la app en un marco. La app no usa marcos (cero `<iframe>` en `app/`).
    - `X-Content-Type-Options = "nosniff"`: que el navegador no adivine el tipo de un archivo.
    - La CSP no entra: la decide Wilmer.
