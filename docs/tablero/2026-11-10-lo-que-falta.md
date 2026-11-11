@@ -1,6 +1,6 @@
-# Lo que falta para la beta (11 nov, 22:55Z)
+# Lo que falta para la beta (11 nov, 23:00Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 32 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 38 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
 
 ## La v7.114: qué ya trae
 - P006 «¿Ya pagaste?» (título Q, 6 textos, F1, 6bo.7 y K2a).
@@ -26,6 +26,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 32 filas.** En beta-prue
 - K072 y K073: ya dan 404; falta cerrarlas con evidencia.
 - K074, K077 y K078: pruebas viejas que fallan desde antes de la v7.113.
 - K076: nombres de modelo que ya estaban en el repo.
+- De la búsqueda de errores de la v7.114: K086 (un logro que queda al deshacer), K087, K088, K089 y K091 (avisos que tapan o salen de más) y K090 («pagado el 15» sin el mes). Ninguno toca plata. Falta tu palabra: ¿antes o después de la beta?
 - K067, K074, K076, K077 y K078 no van en la v7.114 (lo decidió App). K075 (el ₡1) cerrada: la app estaba bien y la prueba era vieja.
 
 ## Diseño, Narrativa y cierre
