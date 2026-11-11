@@ -13,7 +13,17 @@ async def main():
     state=lambda: pg.evaluate("({onb:document.body.classList.contains('onb-mode'),onboarded:S.onboarded,step:onbStep,wiz:wiz?wiz.step:null,tab,debts:S.debts.length,dark:isDark(),view:(document.querySelector('#view h1')||{}).textContent})")
     async def toggle(label,times=2):
       before=await state()
-      for _ in range(times): await pg.click('header [data-action=theme]'); await pg.wait_for_timeout(120)
+      for _ in range(times):
+        if await pg.locator('header [data-action=theme]').is_visible(): await pg.click('header [data-action=theme]'); await pg.wait_for_timeout(120)
+        else:
+          # spec 6bq.5b 3 (M3): con las pestañas no hay botón del tema arriba; el tema se cambia en Ajustes › Tema, con clics, y se vuelve a la pestaña
+          d0=await pg.evaluate("isDark()")
+          await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300)
+          await pg.click('[data-action=set-f][data-k=theme]'); await pg.wait_for_timeout(300)
+          await pg.click(f"#sheet [data-action=theme-set][data-t={'light' if d0 else 'dark'}]"); await pg.wait_for_timeout(200)
+          await pg.click('#sheet [data-action=set-back]'); await pg.wait_for_timeout(300)
+          await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(300)
+          if (await pg.evaluate("isDark()"))==d0: fails.append((label,'Ajustes › Tema no cambió el tema'))
       after=await state()
       same=all(before[k]==after[k] for k in ['onb','onboarded','step','wiz','tab','debts','view'])
       if not same: fails.append((label,before,after))
