@@ -4,7 +4,8 @@ Regla 12: la escribió quien no construyó el color ni la I2, desde el spec 6bp.
 (día y noche), los 12 nombres, y un modelo de la regla 4 escrito aquí. La regla 11 de 6bp.1 (gris por cantidad en la tabla) ya no vale: 6bp.4 regla 2.
 
 Casos (SOLO=nombre,nombre corre esos). Con la app de 6 colores (17bbb3cf) fallan todos. Con la I2 (6bb4e023) pasan 12 y quedan 2 en rojo por un mismo defecto de la app (hoja_quieta y pantallas):
-  estable   · cada deuda conserva su color (también los de 7 a 12) al cambiar el orden por saldo: barrita, filas y pedazos del anillo, Tu lista e historial.
+  estable   · cada deuda conserva su color (también los de 7 a 12) al cambiar el orden por saldo: punto de la lista de Deudas (6bq.5b 1; antes, la barrita
+              del carrusel), filas y pedazos del anillo, Tu lista e historial.
   regla4    · de 0 a 25 deudas, la nueva toma el primer color de los 12 que menos se usa (incluye 1, 6, 7, 12, 13 y 25); una quitada libera el suyo
               (con 6, 7, 12, 13 y 25); las pagadas, las cuotas y «Faltan de anotar» cuentan.
   regla5    · datos de la v7.113, sin color, con 1, 6, 7, 12, 13 y 25 deudas: cada una queda con color en el orden de la lista; recargar y agregar no los cambia; los 7 ejemplos.
@@ -22,10 +23,14 @@ Casos (SOLO=nombre,nombre corre esos). Con la app de 6 colores (17bbb3cf) fallan
               Con `position:relative` en `#sheet .dc-cs .bg-c` pasa (copia aparte, no en la rama). La prueba no se afloja: el arreglo es de la app.
   anillo    · con 7, 8 y 13 deudas la tabla bajo el anillo no tiene ningún punto gris (color calculado y pixel); el pedazo «Otras» del anillo sí es gris.
   archivos  · restaurar un archivo y recibir del otro teléfono (okShared → applyShared) con color 12, −1, 2.5, «"3"», null…: se borra y se repone; 6 y 11 valen.
-  contraste · los 12 tokens son los de la tabla de 6bp.4; la barrita con su hueco y el punto de la tabla del anillo, pixeles de pantalla, ≥ 3:1, día y noche; 0 % sin color.
+  contraste · los 12 tokens son los de la tabla de 6bp.4; el punto de cada deuda en la lista de Deudas (6bq.5b 1: ya no hay carrusel ni barrita) y el punto de la tabla
+              del anillo: pixeles de pantalla, de su color y ≥ 3:1 contra lo que tienen detrás, día y noche; con 0 % pagado el punto de la lista lleva su color.
   historial · SOLO INFORMA: contraste entre los dos pedazos de la barra del historial de una deuda («Bajó la deuda» contra «Intereses»), 12 colores, día y noche.
   pantallas · 320, 360, 390 y 440, día y noche, ES y EN: nada fuera de pantalla en la hoja de la deuda y en «Color de»; HTML en nombres no se ejecuta; diccionario.
               EN ROJO con 6bb4e023 a 320 por lo mismo que hoja_quieta (la hoja «Color de» mide 377 y 426 px para 318); a 360, 390 y 440 pasa.
+Con la integración de la v7.114 (fe399f0f, que ya trae el arreglo de la hoja) pasan los 14, con las dos letras.
+M1 (v7.114 · spec 6bq.5b 1): «Tus deudas» solo en lista. Lo que leía el carrusel (.dcar-card, .dcar-bar) lee la fila de la lista (#dList .row-btn) y su punto
+(.ring-dot). La muestra de la hoja «Color de» sigue siendo una tarjeta con barrita (.dc-prev): esa no cambió.
 Usa assert; imprime un JSON por caso; reloj fijo. App: primer argumento o APP=. Correr también con FONTCONFIG_FILE=$PWD/letra-angosta.conf.
 No comprobado: iPhone ni WebKit (el deslizar con el dedo y el imán de la fila); el respaldo real entre dos teléfonos (6bp.4 punto 9).
 """
@@ -132,9 +137,9 @@ async def colores_guardados(pg):
 
 
 async def abrir_deuda(pg, nombre):
-    """Deudas › la tarjeta del carrusel con ese nombre."""
+    """Deudas › la fila de la lista con ese nombre. v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» solo en lista; antes era la tarjeta del carrusel (.dcar-card)."""
     await a_pestana(pg, 'debts')
-    ok = await pg.evaluate("""(n)=>{const c=[...document.querySelectorAll('#view .dcar-card')].find(c=>c.querySelector('.dcar-n').textContent===n);if(!c)return false;c.setAttribute('data-colt','1');return true}""", nombre)
+    ok = await pg.evaluate("""(n)=>{const c=[...document.querySelectorAll('#view #dList .row-btn')].find(c=>c.querySelector('.name').firstChild.textContent===n);if(!c)return false;c.setAttribute('data-colt','1');return true}""", nombre)
     if not ok:
         return False
     await pg.locator('[data-colt="1"]').first.scroll_into_view_if_needed()
@@ -144,8 +149,11 @@ async def abrir_deuda(pg, nombre):
 
 
 async def lee_carrusel(pg):
+    """v7.114 · spec 6bq.5b 1 (M1): ya no hay carrusel ni barrita en Deudas; el color de cada deuda va en el punto de su fila de la lista (#dList).
+    Una fila sin punto (o con un punto que no se ve) se informa como «sin punto»: no calza con ningún color. (El nombre de la función queda por los casos que la llaman.)"""
     await a_pestana(pg, 'debts')
-    return await pg.evaluate("""()=>Object.fromEntries([...document.querySelectorAll('#view .dcar-card')].map(c=>{const i=c.querySelector('.dcar-bar i');return [c.querySelector('.dcar-n').textContent,getComputedStyle(i).backgroundColor]}))""")
+    return await pg.evaluate("""()=>Object.fromEntries([...document.querySelectorAll('#view #dList .row-btn')].map(c=>{const i=c.querySelector('.ring-dot');const r=i?i.getBoundingClientRect():null;
+      return [c.querySelector('.name').firstChild.textContent,i&&r.width>0&&r.height>0&&getComputedStyle(i).visibility!=='hidden'?getComputedStyle(i).backgroundColor:'sin punto']}))""")
 
 
 async def lee_anillo(pg):
@@ -182,7 +190,7 @@ async def cuatro_lugares(pg, esperados, historial=True):
     car = await lee_carrusel(pg)
     for n, c in esperados.items():
         if n not in car or not igual(car[n], tk[c]):
-            mal.append(f'carrusel {n}: {car.get(n)} no es el color {c} {tk[c]}')
+            mal.append(f'lista de Deudas {n}: {car.get(n)} no es el color {c} {tk[c]}')
     an = await lee_anillo(pg)
     for n, c in esperados.items():
         if n in an['filas'] and not igual(an['filas'][n], tk[c]):
@@ -914,42 +922,37 @@ async def caso_contraste(nueva):
         R[f'ok_{tema}_tokens_de_la_tabla_de_6bp4'] = len(tk) == NC and all(rgb(x) and rgb(x)[3] > .99 and igual(x, hex_rgb(HEX[tema][i])) for i, x in enumerate(tk))
         R[f'info_{tema}_tokens'] = tk
         R[f'ok_control_{tema}_los_doce_entran'] = [d.get('color') for d in (await guardado(pg))['debts']] == list(range(NC))
-        nombres = await pg.evaluate("()=>[...document.querySelectorAll('#view .dcar-card')].map(c=>c.querySelector('.dcar-n').textContent)")
+        # v7.114 · spec 6bq.5b 1 (M1): en Deudas ya no hay carrusel ni barrita con hueco (6bp.1 reglas 7 y 8 y 6bp.4 regla 6 hablaban de ella); el color de cada
+        # deuda es el punto de su fila en la lista. Se mide lo que pedía la regla, con pixeles de pantalla: el punto es del color de su deuda y llega a 3:1 contra
+        # lo que tiene detrás: la fila. El punto va pegado al borde izquierdo de la fila (a su izquierda ya es la página), así que lo de detrás se toma 3 px arriba
+        # del punto, dentro de la fila; control: 3 px abajo hay lo mismo. Lo de la izquierda se informa aparte (hoy la fila no tiene fondo y es igual).
+        nombres = await pg.evaluate("()=>[...document.querySelectorAll('#view #dList .row-btn .name')].map(e=>e.firstChild.textContent)")
         malos = []; filas = []
         for nom in nombres:
             k = int(nom.split()[-1])
-            it = await pg.evaluate("""(n)=>{const c=[...document.querySelectorAll('#view .dcar-card')].find(c=>c.querySelector('.dcar-n').textContent===n);c.scrollIntoView({block:'center'});
-              const b=c.querySelector('.dcar-bar'),i=b.querySelector('i'),r=b.getBoundingClientRect(),ri=i.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height,wi:ri.width,card:getComputedStyle(c).backgroundColor,pct:i.style.width}}""", nom)
+            it = await pg.evaluate("""(n)=>{const c=[...document.querySelectorAll('#view #dList .row-btn')].find(c=>c.querySelector('.name').firstChild.textContent===n);c.scrollIntoView({block:'center'});
+              const i=c.querySelector('.ring-dot');if(!i)return null;const r=i.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}}""", nom)
+            if not it or it['w'] < 1 or it['h'] < 1:
+                filas.append({'color': k, 'nombre': NOM['es'][k], 'punto': None, 'contraste_en_pantalla': None}); malos.append(filas[-1]); continue
             await esperar(pg, 150)
-            x0 = int(it['x']) - 4
-            png = await pg.screenshot(clip={'x': max(0, x0), 'y': int(it['y'] + it['h'] / 2), 'width': int(it['w']) + 8, 'height': 1})
-            px = fila_pixeles(png, 0)
-            off = int(it['x']) - max(0, x0)
-            tok = rgb(tk[k])[:3] if rgb(tk[k]) else (-99, -99, -99); card = rgb(it['card'])[:3]
-            # el relleno: pixeles cerca del token desde el borde izquierdo de la barra
-            j = off + 3
-            while j < len(px) and cerca(px[j], tok, 10):
-                j += 1
-            fill_len = j - off
-            px_relleno = px[off + max(3, fill_len // 2)]
-            # tras el relleno, un pixel de borde como mucho, y luego los del hueco: color de la tarjeta
-            if j < len(px) and not cerca(px[j], card, 8):
-                j += 1
-            hueco = 0; px_hueco = None
-            while j < len(px) and cerca(px[j], card, 8):
-                px_hueco = px_hueco or px[j]
-                hueco += 1; j += 1
-            # el contraste, de los pixeles de la foto: el relleno contra el hueco (que es la tarjeta)
-            c_px = contraste(px_rgb(px_relleno), px_rgb(px_hueco)) if px_hueco else None
-            filas.append({'color': k, 'nombre': NOM['es'][k], 'pct': it['pct'], 'relleno_px': fill_len, 'hueco_px': hueco, 'contraste_en_pantalla': c_px, 'contraste_del_token': contraste(tk[k], it['card'])})
-            if fill_len < 20 or hueco < 3 or (c_px or 0) < 3 or not cerca(px_relleno, tok, 3):
+            cx = it['x'] + it['w'] / 2; cy = it['y'] + it['h'] / 2
+            p = await pixel(pg, cx, cy); f = await pixel(pg, cx, it['y'] - 3)
+            f_abajo = await pixel(pg, cx, it['y'] + it['h'] + 3); f_izq = await pixel(pg, it['x'] - 4, cy)
+            tok = rgb(tk[k])[:3] if rgb(tk[k]) else (-99, -99, -99)
+            c_px = contraste(px_rgb(p), px_rgb(f))
+            filas.append({'color': k, 'nombre': NOM['es'][k], 'punto': '#%02X%02X%02X' % p, 'detras': '#%02X%02X%02X' % f, 'ancho': it['w'], 'alto': it['h'], 'contraste_en_pantalla': c_px,
+                          'fondo_parejo': cerca(f, f_abajo, 2), 'a_la_izquierda': '#%02X%02X%02X' % f_izq, 'contraste_con_la_izquierda': contraste(px_rgb(p), px_rgb(f_izq)), 'de_su_color': cerca(p, tok, 3)})
+            if not cerca(p, tok, 3) or (c_px or 0) < 3 or it['w'] < 8 or it['h'] < 8 or not filas[-1]['fondo_parejo']:
                 malos.append(filas[-1])
-        R[f'info_{tema}_barrita'] = [[f['color'], f['nombre'], f['contraste_en_pantalla'], f['hueco_px']] for f in filas]
+        R[f'info_{tema}_punto_de_la_lista'] = [[f['color'], f['nombre'], f.get('punto'), f.get('detras'), f['contraste_en_pantalla']] for f in filas]
         cs = [f['contraste_en_pantalla'] or 0 for f in filas]
-        R[f'info_{tema}_barrita_de_a'] = [min(cs), max(cs)] if cs else None
-        R[f'ok_{tema}_barrita_hueco_de_3px_y_3a1_los_doce'] = not malos and sorted(f['color'] for f in filas) == list(range(NC))
+        R[f'info_{tema}_punto_de_la_lista_de_a'] = [min(cs), max(cs)] if cs else None
+        R[f'info_{tema}_punto_de_la_lista_bajo_3a1'] = [[f['color'], f['nombre'], f['contraste_en_pantalla']] for f in filas if (f['contraste_en_pantalla'] or 0) < 3]
+        R[f'ok_{tema}_punto_de_la_lista_los_doce_de_su_color'] = sorted(f['color'] for f in filas) == list(range(NC)) and all(f.get('de_su_color') for f in filas)
+        R[f'ok_{tema}_punto_de_la_lista_se_ve_y_fondo_parejo'] = len(filas) == NC and all(f.get('fondo_parejo') and f.get('ancho', 0) >= 8 and f.get('alto', 0) >= 8 for f in filas)
+        R[f'ok_{tema}_punto_de_la_lista_3a1_los_doce'] = len(filas) == NC and all((f['contraste_en_pantalla'] or 0) >= 3 for f in filas)
         if malos:
-            R[f'malos_{tema}'] = malos[:4]
+            R[f'malos_{tema}'] = malos[:6]
         # el punto de la tabla bajo el anillo contra el fondo de la hoja (pixeles)
         await pg.click('#view [data-action=total]'); await esperar(pg, 900)
         pts = []
@@ -963,12 +966,12 @@ async def caso_contraste(nueva):
         R[f'info_{tema}_punto_del_anillo'] = sorted(pts)
         R[f'ok_{tema}_punto_del_anillo_3a1_los_doce'] = sorted(k for k, _ in pts) == list(range(NC)) and all((c or 0) >= 3 for _, c in pts)
         await cerrar_hoja(pg)
-        # con 0 % pagado la barrita no muestra color
+        # con 0 % pagado (6bp.1 regla 7: la barrita no mostraba color): con la lista (6bq.5b 1) el punto lleva el color de la deuda siempre
         await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}")
         ds0 = [deu(f'x{i}', f'Deuda {i}', 100000, 5000, 1 + i, i) for i in range(NC)]
-        await poner(pg, est(ds0, [], budget=120000, theme=tema)); await a_pestana(pg, 'debts')
-        cero = await pg.evaluate("""()=>[...document.querySelectorAll('#view .dcar-card')].map(c=>c.querySelector('.dcar-bar i').getBoundingClientRect().width)""")
-        R[f'ok_{tema}_cero_por_ciento_sin_color'] = len(cero) == NC and all(w < 0.5 for w in cero)
+        await poner(pg, est(ds0, [], budget=120000, theme=tema))
+        cero = await lee_carrusel(pg)
+        R[f'ok_{tema}_cero_por_ciento_el_punto_lleva_su_color'] = len(cero) == NC and all(igual(cero.get(f'Deuda {i}'), tk[i]) for i in range(NC))
         R[f'errores_{tema}'] = errs; await ctx.close()
     return R
 
@@ -1032,7 +1035,7 @@ async def caso_pantallas(nueva):
                 ctx, pg, errs = await nueva(W, H, est=est(ds, pagos_para(ds), budget=200000, lang=L, theme=tema), reloj=RELOJ)
                 d = []
                 for nombre in (feo, largo):
-                    cards = await pg.evaluate("()=>[...document.querySelectorAll('#view .dcar-card .dcar-n')].map(e=>e.textContent)") if await a_pestana(pg, 'debts') is None else []
+                    cards = await pg.evaluate("()=>[...document.querySelectorAll('#view #dList .row-btn .name')].map(e=>e.firstChild.textContent)") if await a_pestana(pg, 'debts') is None else []   # v7.114 · spec 6bq.5b 1: filas de la lista (antes, tarjetas del carrusel)
                     if nombre not in cards:
                         d.append('no está la tarjeta ' + nombre[:12]); continue
                     assert await abrir_deuda(pg, nombre)
