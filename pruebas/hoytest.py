@@ -96,8 +96,9 @@ async def main():
     await pg.fill('#eEss','350000'); await pg.press('#eEss','Enter'); await pg.wait_for_timeout(400)
     R['ess_saved']=await pg.evaluate("S.essentials")==350000 and not await pg.evaluate("document.getElementById('sheet').classList.contains('open')")
     await pg.evaluate("S.essentials=0;save();render()"); await pg.wait_for_timeout(200)
-    # v7.114 · spec 6bn.8: del 1 nov al 20 dic, sin el aguinaldo de este año, el paso del aguinaldo va primero y Hoy muestra un solo paso: el de lo básico sigue en la
-    # lista, con su hoja, pero no se ve. Con el reloj real (esta parte no lo fija) se mide eso en esas fechas y, con el aguinaldo ya guardado, el paso de lo básico como siempre.
+    # v7.114 · spec 6bn.8 b (Wilmer «q», 11 nov 14:30:34Z; reemplaza a 6bn.8): del 1 nov al 20 dic, sin el aguinaldo de este año, el paso del aguinaldo va después de los
+    # urgentes («no cubre», «Armá tu plan») y antes de los demás. Aquí no hay paso urgente (plan armado, pago que cubre), así que se ve como 6bn.8: el del aguinaldo
+    # primero y solo; el de lo básico sigue en la lista, con su hoja, pero no se ve. Con el reloj real (esta parte no lo fija) se mide eso en esas fechas y, con el aguinaldo ya guardado, el paso de lo básico como siempre.
     ESS_PASO="!!document.querySelector('#stepsCard [data-action=ess]')&&!document.querySelector('#stepsCard [data-action=settings]')"
     AGUI_1RO="(()=>{const L=stepsList(),v=[...document.querySelectorAll('#stepsCard .step-row')].map(e=>e.dataset.step);return L.length>=2&&L[0].k==='agui'&&L[1].k==='ess'&&L[1].a==='data-action=\"ess\"'&&v.length===1&&v[0]==='agui'&&!!document.querySelector('#stepsCard [data-action=agui-step]')&&!document.querySelector('#stepsCard [data-action=settings]')})()"
     FECHAS_AGUI="(()=>{const d=today(),m=d.getMonth();return m===10||(m===11&&d.getDate()<=20)})()"
@@ -116,8 +117,12 @@ async def main():
     R['until_no_ess_same_as_tu_plata']={'hoy':hoy_ess,'plata':plata_ess}
     R['until_no_ess_ok']=hoy_ess==plata_ess=='Anotá lo básico para ver cuánto te queda.' and await pg.evaluate("!!document.getElementById('eEss')")
     R['errors_ess']=errs; await ctx.close()
-    # v7.114 · spec 6bn.8, con reloj fijo (no depende del día en que se corra): fuera de las fechas (15 oct y 21 dic) el paso que se ve es el de lo básico, con su hoja;
-    # dentro (1 nov, 11 nov y 20 dic) va primero el del aguinaldo y el de lo básico sigue segundo en la lista; con el aguinaldo de este año guardado, vuelve el de lo básico
+    # v7.114 · spec 6bn.8 b, con reloj fijo (no depende del día en que se corra): fuera de las fechas (15 oct y 21 dic) el paso que se ve es el de lo básico, con su hoja;
+    # dentro (1 nov, 11 nov y 20 dic), sin paso urgente, va primero el del aguinaldo y el de lo básico sigue segundo en la lista; con el aguinaldo de este año guardado,
+    # vuelve el de lo básico. Y con un paso urgente (un pago que no cubre los intereses: ₡10,000,000 al 20 % con ₡50,000 al mes): dentro de las fechas Hoy pinta dos pasos,
+    # 01 el urgente y 02 el del aguinaldo, y el de lo básico queda tercero en la lista; fuera, el urgente solo (urgent_then_agui_*; con 6bn.8 se veía solo el del aguinaldo)
+    URGENTE="S.debts=[{id:'u',name:'Todas mis deudas',type:'loan',balance:10000000,apr:20,min:50000,due:15,ins:0}];S.budget=50000;S.payments=[];save();render()"
+    VISTO_Q="(()=>({lista:stepsList().map(x=>x.k).slice(0,3).join(),pinta:[...document.querySelectorAll('#stepsCard .step-row')].map(e=>e.dataset.step).join(),nums:[...document.querySelectorAll('#stepsCard .step-row .n')].map(e=>e.textContent.trim()).join(),ess:[...document.querySelectorAll('#stepsCard [data-action=ess]')].length}))()"
     for dia,dentro in (('2026-10-15',False),('2026-11-01',True),('2026-11-11',True),('2026-12-20',True),('2026-12-21',False)):
       ctx,pg,errs=await nueva(reloj=dia+'T10:00:00-06:00')
       await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.essentials=0;save();tab='today';render()"); await pg.wait_for_timeout(300)
@@ -128,6 +133,10 @@ async def main():
         R[f'ess_step_uses_sheet_{dia}_agui_saved']=await pg.evaluate(ESS_PASO) and await pg.evaluate("stepsList().map(x=>x.k).join()")=='ess'
       else:
         R[f'ess_step_uses_sheet_{dia}']=await pg.evaluate(ESS_PASO) and await pg.evaluate("stepsList().map(x=>x.k).join()")=='ess'
+      await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.essentials=0;save();tab='today';render()"); await pg.wait_for_timeout(200)
+      await pg.evaluate(URGENTE); await pg.wait_for_timeout(300)
+      vq=await pg.evaluate(VISTO_Q); R[f'info_urgent_{dia}']=vq
+      R[f'urgent_then_agui_{dia}']=vq=={'lista':'under,agui,ess','pinta':'under,agui','nums':'01,02','ess':0} if dentro else (vq['pinta']=='under' and vq['nums']=='01' and vq['lista'].startswith('under,ess') and 'agui' not in vq['lista'])
       R[f'errors_agui_{dia}']=errs; await ctx.close()
     # v7.24 · editar una deuda ya anotada en Armá tu plan
     ctx,pg,errs=await nueva()
