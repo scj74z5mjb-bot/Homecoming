@@ -2690,7 +2690,7 @@ function fundMoves(){return fundLog().length;}
    a la deuda, el 70 % de lo que queda, sin pasar su saldo redondeado; para vos, el resto. La deuda es la de «Anotar un pago extra» (extraTarget() || targetDebt()); sin ninguna, sin fila.
    Solo con el aguinaldo de este año (S.aguiYear). El reparto (la mitad, el 70 %) queda como en la v7.63, pendiente de W43b */
 function aguiOk(){const yr=today().getFullYear();return S.aguinaldo>0&&(S.aguiYear==null?yr:S.aguiYear)===yr;}
-function aguiParts(){if(!aguiOk())return null;const A=Math.round(S.aguinaldo),toFund=Math.round(Math.min(Math.max(0,S.essentials*3-S.fund.balance),Math.round(A*.5))),rest=A-toFund,tg=extraTarget()||targetDebt(),toDebt=tg?Math.min(Math.round(tg.balance),Math.round(rest*.7)):0;return {A,toFund,toDebt,you:rest-toDebt,tg};}
+function aguiParts(){if(!aguiOk())return null;const A=Math.round(S.aguinaldo),toFund=Math.round(Math.min(Math.max(0,S.essentials*3-S.fund.balance),Math.round(A*.5))),rest=A-toFund,tg=extraTarget()||targetDebt(),toDebt=tg?Math.min(Math.round(tg.balance),Math.round(rest*7/10)):0; /* v7.114 · spec 6bn.1 · con enteros: 45×0,7 daba 31.4999… y redondeaba a 31 */return {A,toFund,toDebt,you:rest-toDebt,tg};}
 function ingSug(){const p=aguiParts();if(!p)return '';const r=(l,v)=>`<div class="ing-r"><span>${l}</span><strong>${money(v)}</strong></div>`;
   return `<div class="result ing-sug" id="ingSug"><div class="ing-sh">${t('ing_sug_h')}</div>${r(t('ing_sug_fund'),p.toFund)}${p.tg&&p.toDebt>0?r(t('ing_sug_debt',{name:esc(p.tg.name)}),p.toDebt):'' /* v7.70 · spec 6q.8 24 A */}${r(t('ing_sug_you'),p.you)}</div>`;}
 /* v7.64 · spec 6m.1 j (Q4) · el consejo del día ya no va en Tu plata: va al final de Hoy (dayTipHTML) */
