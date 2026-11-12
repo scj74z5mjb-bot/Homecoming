@@ -2001,7 +2001,7 @@ function debtType(d){return d.type||((d.ins>0||/pr[eé]stamo|carro|veh[ií]culo|
 const cuoPaid=(d,ym)=>cents(monthRegular(d,ym).reduce((s,p)=>s+(+p.total||0),0));
 const cuoShut=(d,mp)=>d.min>0&&cuoPaid(d,localISO().slice(0,7))>=cents(d.min)-.005||monthDone(d,mp);
 function cuoPlan(d,r9,mp){const ym=localISO().slice(0,7),c=cents(d.min),bal=r9?balAdv(d,ym):d.balance,f=[0,0];let rest=cents(bal),a=0;
-  if(d.id)(r9?[ym]:[ym,ymAdd(ym,1)]).forEach((M,i)=>{const p=cuoPaid(d,M);if(!(p>0)||p>=c-.005||(!i&&monthDone(d,mp)))return;const x=cents(Math.min(c-p,rest));if(x>.005){f[i]=x;a++;rest=cents(rest-x);}});
+  if(d.id)(r9?[ym]:[ym,ymAdd(ym,1)]).forEach((M,i)=>{const p=cuoPaid(d,M);if(!(p>0)||p>=c-.005||(!i&&monthDone(d,mp)))return;const x=cents(Math.min(c-p,rest-(i&&!(cuoPaid(d,ym)>0)&&!cuoShut(d,mp)?Math.min(c,rest):0)));if(x>.005){f[i]=x;a++;rest=cents(rest-x);}}); /* v7.114 · spec 6bs.0 (Revisión B1): M1 después de lo que debe M0 aunque M0 no tenga pagos */
   return{n:a?a+(rest>.005?Math.max(0,Math.ceil(rest/c-1e-9)):0):Math.max(0,Math.ceil(bal/d.min-1e-9)),a,F:cents(f[0]+f[1]),f};}
 const cuoLeft=(d,r9,mp)=>d.min>0?cuoPlan(d,r9,mp).n:0;
 /* v7.114 · spec 6bs.1 punto 5 y 6bs.3 · los pagos que faltan, para el calendario: head, los del mes de hoy y el siguiente ({k: meses desde hoy, x: monto, h: mes a medias}; un mes cerrado no sale);
