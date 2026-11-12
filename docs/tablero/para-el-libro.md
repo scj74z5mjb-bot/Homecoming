@@ -719,3 +719,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 
 ## 12 nov
 - 03:58:13Z (cmsg_0133ZathTTJuAGqCPyYETvPGFUbFXMAXRaPVHaAdqsNxUN): que la app decida según el teléfono si muestra el fondo animado de Vidrio, en vez de quitárselo a todos («hacemos una aplicación dinámica que se puede adaptar a los usuarios»). Va con la v8 nativa (P128, unida a P127). 03:59:35Z: «perfecto, agrega en la nota que es para cuando estemos nativos»; se mide si la animación se traba, no una lista de modelos.
+- 03:54:05Z (cmsg_0133ZathTTJuAGqCPyYETvPG3hK46QbvH7NcRzDzajd8uT): «Vidrio completo es la dirección». Verlo con crema y sin crema; tarjetas a la altura de Corredor; de noche, sin la división en la barra de arriba; fondo que se mueve despacio, en un prototipo aparte porque no entra en la beta (P127).
