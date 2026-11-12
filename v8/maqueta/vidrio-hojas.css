@@ -3,7 +3,23 @@
    frase ni cifra cambia. Patrón de la hoja de una deuda (ronda 3): un dato que manda, lo demás en filas dentro de un bloque,
    a lo sumo un botón albaricoque; tamaños 68 · 28 · 20 · 17 · 15 · 13 · 12, radios 999 · 24 · 12, pesos 400 · 500 · 600 · 700. */
 
-/* (v8, rama de construcción) La parte de la hoja de un gasto del año se quitó: está en la ronda 11, sin aprobar (PASE-V8.md, sección 7). */
+/* ---------- la hoja de un gasto del año ---------- */
+/* el dibujo de la 7.114 (el recibo) vuelve: corredor.css lo escondía en todas las hojas. Queda arriba a la derecha, al lado
+   del nombre, como en la 7.114 (96 × 72) */
+#sheetBody:has(>.cr-yv)>.card-art,#sheetBody:has(>.yv-h)>.card-art{display:block}
+/* «Gasto del año» es el rótulo (la única voz en mayúscula) y «Marchamo» el título */
+#sheetBody:has(>.cr-yv)>.eyebrow{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted);margin:0 0 4px}
+#sheetBody:has(>.cr-yv)>h3{margin:0 0 4px}
+#sheetBody:has(>.cr-yv)>.hint{font:400 15px/20px var(--cr-ui);color:var(--cr-muted);margin:0 0 20px}
+/* el bloque: «Sus datos · Cambiar» y las filas; el monto manda (28, como la cifra de cada bloque), su rótulo debajo */
+#sheet .cr-yv{clear:both;padding:4px 20px 4px}
+#sheet .cr-yv .yv-h{margin:4px 0 0}
+#sheet .cr-yv #yvRows{margin:0!important}
+#sheet .cr-yv #yvRows .runway:first-child{display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:flex-start;gap:0;border-top:0;padding:4px 0 16px;min-height:0}
+#sheet .cr-yv #yvRows .runway:first-child strong{font:700 28px/32px var(--cr-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--cr-ink)}
+#sheet .cr-yv #yvRows .runway:first-child span{font:400 15px/20px var(--cr-ui);color:var(--cr-muted);margin:4px 0 0}
+/* «Si empezás hoy de cero…»: párrafo de apoyo, debajo del bloque */
+#sheetBody:has(>.cr-yv)>p.body{font:400 15px/20px var(--cr-ui);color:var(--cr-ink);margin:0 0 4px}
 
 /* ---------- «Lo que debés, deuda por deuda» ---------- */
 /* el total manda, adentro del anillo: 28 (20 a 320, donde el hueco mide 130 px); las líneas de abajo, 13 en tinta suave.

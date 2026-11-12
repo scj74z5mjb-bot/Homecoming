@@ -1,0 +1,7 @@
+/* Ronda 11 (revisión del hilo de diseño, 12 nov) · un solo estilo de título para TODAS las hojas.
+   La regla aprobada del título (22/600 desde 390 px, 17/600 más angosto) solo llegaba a las hojas de pantalla completa (#sheet.full).
+   Las hojas que suben desde abajo (por ejemplo el formulario «Cambiar» de un gasto del año) seguían con 28/400: un segundo estilo de título,
+   del mismo tamaño que el dato de 28. Acá el h3 de esas hojas usa el mismo estilo. Mismo nodo, mismo texto, mismo lugar.
+   Reemplaza a vidrio-titulo-gasto.css (que lo hacía solo para la vista de un gasto); cargar después de vidrio-encabezado-390.css. */
+#sheet:not(.full) #sheetBody>h3{font:600 22px/28px var(--cr-ui)!important;letter-spacing:-.01em}
+@media (max-width:389px){#sheet:not(.full) #sheetBody>h3{font:600 17px/24px var(--cr-ui)!important}}

@@ -26,8 +26,8 @@ const MODO = process.env.MODO || 'perdidas', CAPA7 = process.env.CAPA7 || '';
 const PROF = +(process.env.PROF || 2), PROF_OTROS = +(process.env.PROF_OTROS || 1), SOLO = process.env.SOLO || '';
 // toques que no se siguen: bajan archivos, abren otra app o la red (el respaldo está apagado en la beta), o cierran lo abierto
 const SALTAR = new Set(['csv', 'backup', 'fb-wa', 'fb-copy', 'sync-copy', 'sync-on', 'sync-pair', 'sync-join', 'sync-join-go', 'sync-rot', 'sync-stop', 'sync-del', 'sync-confirm', 'sync-show', 'restore', 'close', 'sheet-back', 'full-back', 'set-close', 'set-back', 'ing-back', 'confirm-no', 'tab', 'home', 'tour-skip', 'lang']);
-const CAPA_CSS = ['corredor.css', 'vidrio.css', 'vidrio-accesos.css', 'vidrio-espacios.css', 'vidrio-ayuda.css', 'vidrio-hojas.css', 'vidrio-hoja-fondo.css', 'vidrio-encabezado-390.css', 'vidrio-anillo.css', 'vidrio-anillo-centro.css', 'vidrio-fila-resaltada.css'];
-const CAPA_JS = ['corredor.js', 'ayuda.js', 'anillo-centro.js'];
+const CAPA_CSS = ['corredor.css', 'vidrio.css', 'vidrio-accesos.css', 'vidrio-espacios.css', 'vidrio-ayuda.css', 'vidrio-hojas.css', 'vidrio-gasto-estados.css', 'vidrio-hoja-fondo.css', 'vidrio-encabezado-390.css', 'vidrio-anillo.css', 'vidrio-anillo-centro.css', 'vidrio-fila-resaltada.css', 'vidrio-titulo-hojas.css'];
+const CAPA_JS = ['corredor.js', 'hojas-detalle.js', 'ayuda.js', 'anillo-centro.js'];
 const TOAST = '#toast{display:none!important}'; // «Logro nuevo» sale al azar en el tiempo: se esconde en las dos
 
 async function abrir(br, url, w, th, capa) {
@@ -175,13 +175,13 @@ const LEER = () => {
       if (accs.every(a => a && a[3] >= 0.99)) return accs; } return null; };
   // lo que está a la vista se mide en la captura (un fondo puede venir de un ::before, de un hermano o de una capa fija, no solo de los padres);
   // lo que está fuera de la vista, por los fondos de los padres, y si detrás hay una imagen, en una captura aparte
-  const bajo = [], sinMedir = [], vista = []; window.__MID = [];
+  const bajo = [], sinMedir = [], vista = []; window.__MID = []; window.__VIS = [];
   { const tw3 = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
     for (let n; (n = tw3.nextNode());) { const t = n.nodeValue.replace(/\s+/g, ' ').trim(); const el = n.parentElement; if (!t || !el || el.closest('script,style,svg,#toast') || ocultoPor(el)) continue;
       const s = getComputedStyle(el), c = rgba(s.color); if (!c) continue; c[3] *= opAcum(el);
       const fs = parseFloat(s.fontSize), grande = fs >= 24 || (fs >= 18.66 && parseInt(s.fontWeight) >= 700);
       { const rg = document.createRange(); rg.selectNodeContents(n); const b = rg.getBoundingClientRect();
-        if (b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth && b.width >= 2 && b.height >= 2) { vista.push({ t: t.slice(0, 40), c, grande, r: { x: b.left, y: b.top, w: b.width, h: b.height } }); continue; } }
+        if (b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth && b.width >= 2 && b.height >= 2) { window.__VIS.push(n); vista.push({ t: t.slice(0, 40), c, grande }); continue; } }
       const bs = fondos(el);
       if (!bs) { if (sinMedir.length < 40) { window.__MID.push(n); sinMedir.push({ i: window.__MID.length - 1, t: t.slice(0, 40), c, grande }); } continue; }
       let r = 99; for (const b of bs) { const cc = [c[0] * c[3] + b[0] * (1 - c[3]), c[1] * c[3] + b[1] * (1 - c[3]), c[2] * c[3] + b[2] * (1 - c[3])];
@@ -204,8 +204,26 @@ async function medirPixeles(pg, l) {
     const cc = [tc[0] * tc[3] + b[0] * (1 - tc[3]), tc[1] * tc[3] + b[1] * (1 - tc[3]), tc[2] * tc[3] + b[2] * (1 - tc[3])];
     const L1 = lum(cc), L2 = lum(b); return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05); };
   if (l.vista && l.vista.length) {
-    let png = null; try { png = PNG.sync.read(await pg.screenshot({ animations: 'disabled', scale: 'css', timeout: 8000 })); } catch (e) { l.noMedidos = l.vista.map(x => x.t + '  (captura)'); }
-    if (png) for (const x of l.vista) { const ra = razon(png, 0, 0, x); l.medidosEnPixeles++; if (ra < (x.grande ? 3 : 4.5)) l.bajo.push(x.t + '  ' + ra.toFixed(2) + ':1'); }
+    // la captura vale solo si nada se mueve: se espera a que terminen las animaciones y se leen las cajas antes y después de capturar
+    // la caja y el color de la letra se leen otra vez junto a la captura: un color que todavía cambiaba (transición) al leer la hoja no cuenta
+    const cajas = () => pg.evaluate(() => { const cx = (window.__CX2 = window.__CX2 || Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true }));
+      const col = c => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return d[3] ? [d[0] * 255 / d[3], d[1] * 255 / d[3], d[2] * 255 / d[3], d[3] / 255] : [0, 0, 0, 0]; };
+      return (window.__VIS || []).map(n => { if (!n.isConnected) return null; const rg = document.createRange(); rg.selectNodeContents(n); const b = rg.getBoundingClientRect();
+        let op = 1; for (let e = n.parentElement; e && e.nodeType === 1; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity);
+        const c = col(getComputedStyle(n.parentElement).color); c[3] *= op; return { x: b.left, y: b.top, w: b.width, h: b.height, c }; }); });
+    const quieto = () => pg.evaluate(() => document.getAnimations().filter(a => { if (a.playState !== 'running') return false; try { return isFinite(a.effect.getComputedTiming().endTime); } catch (e) { return false; } }).length === 0);
+    let png = null, r1 = null, r2 = null;
+    for (let intento = 0; intento < 4 && !png; intento++) {
+      for (let k = 0; k < 20 && !(await quieto()); k++) await pg.waitForTimeout(100);
+      r1 = await cajas();
+      try { png = PNG.sync.read(await pg.screenshot({ scale: 'css', timeout: 8000 })); } catch (e) { png = null; }
+      r2 = await cajas();
+      const movio = r1.some((a, i) => a && r2[i] && (Math.abs(a.x - r2[i].x) > 1 || Math.abs(a.y - r2[i].y) > 1 || a.c.some((v, j) => Math.abs(v - r2[i].c[j]) > (j < 3 ? 2 : 0.02))));
+      if (movio) { png = null; await pg.waitForTimeout(300); }
+    }
+    if (!png) l.noMedidos = l.vista.map(x => x.t + '  (se movía o no hubo captura)');
+    else l.vista.forEach((x, i) => { const r = r2[i]; if (!r || r.w < 2 || r.h < 2 || r.y < 0 || r.y + r.h > png.height) { (l.noMedidos = l.noMedidos || []).push(x.t + '  (fuera)'); return; }
+      const ra = razon(png, 0, 0, { ...x, c: r.c, r }); l.medidosEnPixeles++; if (ra < (x.grande ? 3 : 4.5)) l.bajo.push(x.t + '  ' + ra.toFixed(2) + ':1'); });
   }
   if (!l.sinMedir || !l.sinMedir.length) return;
   for (const x of l.sinMedir) {

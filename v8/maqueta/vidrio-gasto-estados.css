@@ -1,0 +1,17 @@
+/* Ronda 11 · los otros estados de la hoja de un gasto del año, dentro de la hoja oscura (de día también). Mismo criterio que la fila resaltada
+   de la ronda 10: lo que la app pinta con fondos claros (--accent-soft, --ink-2, --card del tema de día) pasa a la familia del bloque
+   (blanco con poca opacidad) y el texto queda con la tinta de la hoja. Sin texto nuevo; ningún nodo se mueve.
+   1. «¿De cuál {mes} es este pago?» (shYearlyWhich): las dos cajitas tenían fondo celeste #DBE5F1 con letra crema (1,13:1).
+      Además, el encabezado igual que el de la hoja del gasto: «Gasto del año» como rótulo y el recibo al lado del título.
+   2. «Cambiar» (shYearly, el formulario): «Cada año / Una sola vez» tenía fondo crema #ECE7DD con letra crema (1,09:1), y
+      «Quitar de mi plan» el rojo de día #B3261E sobre la hoja oscura (1,89:1): pasa al rojo de noche del sistema (#F47C7C). */
+#sheet #yvWhich .cajita{background:rgba(255,255,255,.08)!important;border:2px solid transparent!important}
+#sheet #yvWhich .cajita.on{background:rgba(255,255,255,.12)!important;outline-color:var(--cr-indigo)!important} /* la app marca la elegida con un contorno de 3 px índigo de día (#304DB5), que en la hoja oscura casi no se ve: pasa al índigo de la hoja */
+#sheet #yvWhich .cajita .eyebrow,#sheet #yvWhich .cajita .sub{color:var(--cr-muted)!important}
+#sheet #yvWhich .cajita .num{color:var(--cr-ink)!important}
+#sheetBody:has(>#yvWhich)>.eyebrow,#sheetBody:has(>.yv-aq)>.eyebrow{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted);margin:0 0 4px}
+#sheetBody:has(>#yvWhich)>.card-art,#sheetBody:has(>.yv-aq)>.card-art{display:block}
+#sheet #yRep{background:rgba(255,255,255,.08)!important}
+#sheet #yRep button{color:var(--cr-muted)!important;border:1px solid transparent!important}
+#sheet #yRep button.on{background:rgba(255,255,255,.16)!important;color:var(--cr-ink)!important;border-color:rgba(255,255,255,.16)!important}
+#sheetBody:has(#yRep){--red-text:#F47C7C}

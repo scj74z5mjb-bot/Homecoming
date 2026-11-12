@@ -86,7 +86,10 @@
   let lock=false;
   addEventListener('resize',()=>brillo());
   addEventListener('input',e=>{ if(e.target && e.target.closest && e.target.closest('.yp-amt')) encogerInput(e.target); });
-  const run=()=>{ if(lock) return; lock=true; try{ pantalla(); hoja(); } finally { lock=false; } };
+  // pantallas sin franja (Ajustes, bienvenida, Armá tu plan: todavía sin diseño v8, PASE §7): sin resplandor detrás del contenido
+  function sinFranja(){ const v=document.getElementById('view'); const no=!!v && !v.querySelector('.cr-franja'); const r=document.documentElement;
+    if(r.classList.contains('cr-sin-franja')!==no) r.classList.toggle('cr-sin-franja', no); }
+  const run=()=>{ if(lock) return; lock=true; try{ pantalla(); hoja(); sinFranja(); } finally { lock=false; } };
   new MutationObserver(()=>{ if(!lock) requestAnimationFrame(run); }).observe(document.body,{childList:true,subtree:true});
   run();
 })();

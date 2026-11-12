@@ -1363,7 +1363,23 @@ body:has(#sheet.open) .brand-bar .cr-ayuda,body.set-mode .brand-bar .cr-ayuda,bo
    frase ni cifra cambia. Patrón de la hoja de una deuda (ronda 3): un dato que manda, lo demás en filas dentro de un bloque,
    a lo sumo un botón albaricoque; tamaños 68 · 28 · 20 · 17 · 15 · 13 · 12, radios 999 · 24 · 12, pesos 400 · 500 · 600 · 700. */
 
-/* (v8, rama de construcción) La parte de la hoja de un gasto del año se quitó: está en la ronda 11, sin aprobar (PASE-V8.md, sección 7). */
+/* ---------- la hoja de un gasto del año ---------- */
+/* el dibujo de la 7.114 (el recibo) vuelve: corredor.css lo escondía en todas las hojas. Queda arriba a la derecha, al lado
+   del nombre, como en la 7.114 (96 × 72) */
+#sheetBody:has(>.cr-yv)>.card-art,#sheetBody:has(>.yv-h)>.card-art{display:block}
+/* «Gasto del año» es el rótulo (la única voz en mayúscula) y «Marchamo» el título */
+#sheetBody:has(>.cr-yv)>.eyebrow{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted);margin:0 0 4px}
+#sheetBody:has(>.cr-yv)>h3{margin:0 0 4px}
+#sheetBody:has(>.cr-yv)>.hint{font:400 15px/20px var(--cr-ui);color:var(--cr-muted);margin:0 0 20px}
+/* el bloque: «Sus datos · Cambiar» y las filas; el monto manda (28, como la cifra de cada bloque), su rótulo debajo */
+#sheet .cr-yv{clear:both;padding:4px 20px 4px}
+#sheet .cr-yv .yv-h{margin:4px 0 0}
+#sheet .cr-yv #yvRows{margin:0!important}
+#sheet .cr-yv #yvRows .runway:first-child{display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:flex-start;gap:0;border-top:0;padding:4px 0 16px;min-height:0}
+#sheet .cr-yv #yvRows .runway:first-child strong{font:700 28px/32px var(--cr-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--cr-ink)}
+#sheet .cr-yv #yvRows .runway:first-child span{font:400 15px/20px var(--cr-ui);color:var(--cr-muted);margin:4px 0 0}
+/* «Si empezás hoy de cero…»: párrafo de apoyo, debajo del bloque */
+#sheetBody:has(>.cr-yv)>p.body{font:400 15px/20px var(--cr-ui);color:var(--cr-ink);margin:0 0 4px}
 
 /* ---------- «Lo que debés, deuda por deuda» ---------- */
 /* el total manda, adentro del anillo: 28 (20 a 320, donde el hueco mide 130 px); las líneas de abajo, 13 en tinta suave.
@@ -1386,6 +1402,25 @@ body:has(#sheet.open) .brand-bar .cr-ayuda,body.set-mode .brand-bar .cr-ayuda,bo
 /* a 320 el hueco del anillo mide 130 px: «₡16,220,000» a 20 toca el aro; va a 17 (700) */
 @media (max-width:359px){#sheet .ring-tot{font-size:17px!important;transform:translateY(-2px)}#sheet .ring-sub{transform:translateY(2px)}
   #sheet .ring-rows{padding:4px 12px}}
+
+/* v8 · v8/css/06b-vidrio-gasto-estados.css */
+/* Ronda 11 · los otros estados de la hoja de un gasto del año, dentro de la hoja oscura (de día también). Mismo criterio que la fila resaltada
+   de la ronda 10: lo que la app pinta con fondos claros (--accent-soft, --ink-2, --card del tema de día) pasa a la familia del bloque
+   (blanco con poca opacidad) y el texto queda con la tinta de la hoja. Sin texto nuevo; ningún nodo se mueve.
+   1. «¿De cuál {mes} es este pago?» (shYearlyWhich): las dos cajitas tenían fondo celeste #DBE5F1 con letra crema (1,13:1).
+      Además, el encabezado igual que el de la hoja del gasto: «Gasto del año» como rótulo y el recibo al lado del título.
+   2. «Cambiar» (shYearly, el formulario): «Cada año / Una sola vez» tenía fondo crema #ECE7DD con letra crema (1,09:1), y
+      «Quitar de mi plan» el rojo de día #B3261E sobre la hoja oscura (1,89:1): pasa al rojo de noche del sistema (#F47C7C). */
+#sheet #yvWhich .cajita{background:rgba(255,255,255,.08)!important;border:2px solid transparent!important}
+#sheet #yvWhich .cajita.on{background:rgba(255,255,255,.12)!important;outline-color:var(--cr-indigo)!important} /* la app marca la elegida con un contorno de 3 px índigo de día (#304DB5), que en la hoja oscura casi no se ve: pasa al índigo de la hoja */
+#sheet #yvWhich .cajita .eyebrow,#sheet #yvWhich .cajita .sub{color:var(--cr-muted)!important}
+#sheet #yvWhich .cajita .num{color:var(--cr-ink)!important}
+#sheetBody:has(>#yvWhich)>.eyebrow,#sheetBody:has(>.yv-aq)>.eyebrow{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted);margin:0 0 4px}
+#sheetBody:has(>#yvWhich)>.card-art,#sheetBody:has(>.yv-aq)>.card-art{display:block}
+#sheet #yRep{background:rgba(255,255,255,.08)!important}
+#sheet #yRep button{color:var(--cr-muted)!important;border:1px solid transparent!important}
+#sheet #yRep button.on{background:rgba(255,255,255,.16)!important;color:var(--cr-ink)!important;border-color:rgba(255,255,255,.16)!important}
+#sheetBody:has(#yRep){--red-text:#F47C7C}
 
 /* v8 · v8/css/07-vidrio-hoja-fondo.css */
 /* Homecoming v8 · «Vidrio con crema» · ronda 8: el fondo de la hoja oscura y el encabezado de la hoja de pantalla completa.
@@ -1488,6 +1523,15 @@ html.light #sheet,:host(.v8-luz) #sheet{
    mismo texto, mismo lugar. Reemplaza a vidrio-titulo-gasto.css. */
 html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet:not(.full) #sheetBody>h3{font:600 22px/28px var(--cr-ui)!important;letter-spacing:-.01em}
 @media (max-width:389px){html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet:not(.full) #sheetBody>h3{font:600 17px/24px var(--cr-ui)!important}}
+
+/* v8 · v8/css/14-sin-franja.css */
+/* Pantallas que la v8 todavía no diseñó (Ajustes, bienvenida, las 3 preguntas, Armá tu plan; PASE §7): no tienen franja, y el
+   resplandor índigo quedaba con la altura de la pestaña anterior detrás de filas y títulos (la prueba de contraste midió 1,9:1 en
+   «‹ Atrás» y los rótulos de Ajustes de día). Mientras no haya diseño: la barra de arriba igual que en todas (índigo, letra clara)
+   y debajo la pantalla como en la 7.114, sobre papel, con su título en el color de texto (--text). */
+html.cr-sin-franja .app{background-image:none}
+html.cr-sin-franja .brand-bar{background:var(--vd-indigo,#304DB5)}
+html.cr-sin-franja #view h1{color:var(--text)}
 /*v8:css:fin*/
 </style>
 </head>
@@ -5193,7 +5237,26 @@ let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibi
   let lock=false;
   addEventListener('resize',()=>brillo());
   addEventListener('input',e=>{ if(e.target && e.target.closest && e.target.closest('.yp-amt')) encogerInput(e.target); });
-  const run=()=>{ if(lock) return; lock=true; try{ pantalla(); hoja(); } finally { lock=false; } };
+  // pantallas sin franja (Ajustes, bienvenida, Armá tu plan: todavía sin diseño v8, PASE §7): sin resplandor detrás del contenido
+  function sinFranja(){ const v=document.getElementById('view'); const no=!!v && !v.querySelector('.cr-franja'); const r=document.documentElement;
+    if(r.classList.contains('cr-sin-franja')!==no) r.classList.toggle('cr-sin-franja', no); }
+  const run=()=>{ if(lock) return; lock=true; try{ pantalla(); hoja(); sinFranja(); } finally { lock=false; } };
+  new MutationObserver(()=>{ if(!lock) requestAnimationFrame(run); }).observe(document.body,{childList:true,subtree:true});
+  run();
+})();
+
+/* v8 · v8/js/01b-hojas-detalle.js */
+/* Homecoming v8 · «Vidrio con crema» · ronda 7: hojas de detalle. Corre después de corredor.js.
+   No escribe frases ni cifras: solo agrupa nodos que la app ya dibujó, como en la hoja de una deuda (ronda 3).
+   Hoja de un gasto del año: «Sus datos · Cambiar» y sus filas pasan a un bloque (.cr-bloque.cr-yv). */
+(function(){
+  let lock=false;
+  function gasto(){
+    const b=document.getElementById('sheetBody'); if(!b) return;
+    const h=b.querySelector(':scope>.yv-h'), r=b.querySelector(':scope>#yvRows');
+    if(h && r && !h.closest('.cr-bloque')){ const B=document.createElement('div'); B.className='cr-bloque cr-yv'; h.before(B); B.append(h,r); }
+  }
+  const run=()=>{ if(lock) return; lock=true; try{ gasto(); } finally { lock=false; } };
   new MutationObserver(()=>{ if(!lock) requestAnimationFrame(run); }).observe(document.body,{childList:true,subtree:true});
   run();
 })();

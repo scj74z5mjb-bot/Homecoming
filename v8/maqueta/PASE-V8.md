@@ -38,6 +38,8 @@ Para el hilo «Construir la v8 en rama nueva». Este archivo se actualiza cada v
 | 9 | El título grande mide 22/600 **desde 390 px** de ancho y 17/600 más angosto | 19:58:22Z, «si apruebo todos los después» | `vidrio-encabezado-390.css` |
 | 10 | Dentro de las hojas oscuras, los 12 colores de las deudas usan su tono de noche, también de día. No cambia cuáles son los colores | tarjeta «Colores claros, los de noche», 18:14:08Z | `vidrio-anillo.css`; MEDIDAS «Ronda 9» |
 | 11 | Hoja «Lo que debés, deuda por deuda»: «Debés en total» arriba, el monto en la línea del medio del hueco, las horas abajo; fila resaltada al tocar un pedazo en blanco al 12 % | 19:58:22Z, «si apruebo todos los después» | `vidrio-hojas.css` + `hojas-detalle.js` (parte del total), `vidrio-anillo-centro.css` + `anillo-centro.js`, `vidrio-fila-resaltada.css`; MEDIDAS «Ronda 7» y «Ronda 10» |
+| 12 | Hoja de un gasto del año («Marchamo») y sus estados (pagado, «Cambiar», «¿De cuál {mes}…?», una sola vez): el monto en 28/700 arriba del bloque con «Monto» debajo; «Cambiar» como texto; el dibujo del recibo se queda a la derecha del título (96 × 72); cajitas de «¿De cuál…?» y partes del formulario con los tonos de la hoja oscura | tarjeta «Sí, así», 21:54:41Z | `vidrio-hojas.css` + `hojas-detalle.js` (parte del gasto), `vidrio-gasto-estados.css`, `vidrio-titulo-hojas.css`; MEDIDAS «Ronda 11»; pruebas `armar11.js` y `revisar11.js`; página en `ronda11/pagina/` |
+| 13 | Un solo estilo de título para toda hoja que sube desde abajo: 22/600 desde 390 px, 17/600 más angosto (la misma regla de la fila 9, que solo llegaba a las de pantalla completa) | va dentro de lo que Wil vio y aprobó en la fila 12 (título de «Marchamo» y de «Gasto del año») | `vidrio-titulo-hojas.css` (reemplaza a `vidrio-titulo-gasto.css`) |
 
 Todos los archivos están en `/mnt/project-files/diseno/v8-piloto/`. Las páginas que vio Wil son privadas de él; las fuentes y capturas están en `ronda4/` … `ronda10/` (`capturas/`, `lado/`).
 
@@ -57,6 +59,8 @@ Wil decidió en tarjeta (20:14:01Z, según la directora) que el reacomodo de fun
 | Título de las hojas de pantalla completa | de la barra a debajo de la barra | aprobado (fila 8) | `vidrio-hoja-fondo.css` |
 | «Debés en total», su monto y sus horas | de arriba del anillo al hueco del anillo | aprobado (fila 11) | `hojas-detalle.js`, `anillo-centro.js` |
 | Monto de un gasto del año | de una fila a arriba del bloque; el dibujo del recibo al lado del título | SIN aprobar (ronda 11) | `hojas-detalle.js` |
+
+Un nodo que la maqueta AGREGA (no existe en la 7.114): en «Ya pagué», `corredor.js` pone una ficha de 40 × 40 con el color de la deuda (`.cr-ficha`, `background:var(--ring-N)`, `aria-hidden`) antes del nombre de la deuda. Wil la vio al elegir la dirección (comparación de «Ya pagué») y otra vez en la tanda 1. No lleva texto. La prueba de pérdidas no la cuenta porque no es texto, campo, botón ni dibujo.
 
 Lo que las maquetas NO traen:
 - Nada de P045 (20 pantallas completas, 35 hojas, tour del PRO, total encima del teclado, Progreso, las 16 hojas en cajitas) ni de P104 (cajitas). Las maquetas no cambian qué es hoja y qué es pantalla, ni el orden de las pestañas, ni Atrás, ni el PRO.
@@ -89,7 +93,8 @@ Una capa de CSS no alcanza para mover funciones. Los cuatro `.js` de la maqueta 
 
 ## 7. Lo que NO está aprobado (no construir todavía)
 
-- Hoja de un gasto del año: en rediseño (ronda 11; `vidrio-titulo-gasto.css`, `vidrio-gasto-estados.css` son borradores).
+- De la hoja de un gasto del año (aprobada, fila 12) queda sin decidir un tema de texto: conviven «Apartá al mes ₡17,500» y «₡105,000 al mes durante 2 meses». Ya pasa en la 7.114. Decide Wil; no tocar.
+- Tanda 1 (12 nov, sin voto todavía): bienvenida y preguntas (`tanda1/bienvenida/`), Armá tu plan (`tanda1/arma-tu-plan/`), hojas con campos y dónde va el dibujo (`tanda1/hojas-con-campos/`). Tanda 2: hojas sobre hojas (`tanda2/hojas-sobre-hojas/`).
 - «Ya pagué» y la hoja de una deuda: Wil las vio en «Vidrio» al elegir la dirección, pero no se han pasado por las reglas 7 a 10 de la tabla ni se midieron en los 9 anchos. El hilo de diseño las entrega después.
 - Bienvenida, las 3 preguntas y Armá tu plan (Wil, 20:09Z: la bienvenida «ya no hace match con el app»). Van después del gasto del año.
 - Las demás hojas (unas 50 en la 7.114), Ajustes, respaldo, logros, álbum, recorrido, confirmaciones y avisos.
