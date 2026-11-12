@@ -42,6 +42,15 @@ Medido con 7802e846 (el arreglo, función toastAway), 616f3292 (la versión ante
   vuelta_corta_aviso · lo mismo cuando a la vuelta la tapa un aviso que no es logro.
   En los demás casos lo que se esconde lleva al menos 420 ms a la vista (esconder() espera y lo afirma en ok_N_estuvo_300_ms_o_mas): sin esa espera,
   conf_hoja, conf_conf, tapado_por_aviso y cortado_por_recorrido escondían la vuelta a los 7–59 ms (info_N_ms_a_la_vista_al_llegar) y con la regla nueva volvía.
+  EL RECORRIDO CUENTA IGUAL QUE UNA HOJA (6bq.3, subpunto de la segunda Revisión de la v7.115). Medido con 7cd9bfb9 (pasan los 24 casos), con 258d1878
+  y con dos mutantes de 7cd9bfb9: A, startTour sin la condición nueva (siempre pone el logro en la espera); B, el final de endTour con toast() directo.
+  recorrido_vuelta_vista   · la vuelta estuvo 300 ms o más a la vista y el recorrido la tapa: al terminar no sale. Falla con 258d1878 y con A.
+  recorrido_vuelta_corta   · la vuelta estuvo menos de 300 ms (medido: 9) y el recorrido la tapa: al terminar sale otra vez; después de una hoja, ya no.
+                             Pasa también con 258d1878 (ahí salía siempre, sin mirar los 300 ms).
+  recorrido_primera_corta  · la primera salida estuvo menos de 300 ms y el recorrido la corta: al terminar sale y todavía tiene su vuelta. Falla con 258d1878.
+  recorrido_termina_en_hoja · el recorrido empieza con el logro a la vista y termina porque se toca lo iluminado (abre una hoja): en 5 s el logro no sale
+                             encima; sale cuando no queda hoja ni recorrido. Falla con 258d1878 y con B.
+  recorrido_termina_en_conf · lo mismo cuando lo termina una confirmación (ask()). Falla con 258d1878 y con B.
 Cada caso exige cero errores de consola. Usa assert (correr_casos). Reloj fijo. SOLO=caso corre uno. La carpeta de la app: primer argumento o APP=carpeta.
 Solo Chromium; no comprobado en iPhone.
 """
@@ -154,7 +163,7 @@ async def a_la_vista_ms(pg, tx):
 # Devuelve los ms entre que el vigía lo vio encenderse y que se hizo. Se arma ANTES de cerrar lo que lo tenía escondido.
 ENSEGUIDA = """([tx,que])=>new Promise(r=>{const e=document.getElementById('toast');const ab=id=>{const x=document.getElementById(id);return !!x&&x.classList.contains('open')};
  const f=()=>{if(!(e.classList.contains('on')&&(e.textContent||'').replace(/\\s+/g,' ').trim()===tx&&!ab('sheet')&&!ab('confirm')))return;o.disconnect();const t0=performance.now();
-  if(que==='conf')ask('¿Seguro?',t('save'));else if(que==='aviso')toast(t('undo_done'));else window[que]();r(Math.round((performance.now()-t0)*10)/10)};
+  if(que==='conf')ask('¿Seguro?',t('save'));else if(que==='tour')startTour('today');else if(que==='aviso')toast(t('undo_done'));else window[que]();r(Math.round((performance.now()-t0)*10)/10)};
  const o=new MutationObserver(f);o.observe(e,{attributes:true,childList:true,characterData:true,subtree:true});f()})"""
 
 
@@ -479,6 +488,148 @@ def vuelta_corta(que):
     return caso
 
 
+# ---------------------------------------------------------------- el recorrido cuenta igual que una hoja (6bq.3, segunda Revisión de la v7.115)
+async def recorrido_abierto(pg):
+    sk = pg.locator('#tourSkip')
+    return bool(await sk.count()) and await sk.first.is_visible()
+
+
+async def saltar(pg):
+    if await recorrido_abierto(pg):
+        await pg.locator('#tourSkip').first.click()
+        return True
+    return False
+
+
+async def vista_ms(pg, desde, tx):
+    """Cuántos ms estuvo encendido `tx` en su primera salida después de la marca `desde` (None si no salió o sigue encendido)."""
+    return await pg.evaluate("([d,tx])=>{const L=window.__lg.slice(d);const i=L.findIndex(x=>x.on&&x.tx===tx);return i>=0&&L[i+1]?L[i+1].ms-L[i].ms:null}", [desde, tx])
+
+
+async def recorrido_vuelta_vista(nueva):
+    """La vuelta estuvo 300 ms o más a la vista y el recorrido la tapa: al terminar el recorrido no sale otra vez (hallazgo 2)."""
+    ctx, pg, errs, R, tx = await preparar(nueva)
+    if not tx:
+        await ctx.close(); return R
+    await pg.wait_for_timeout(450)
+    m = await esconder(pg, R, 1, 'extra', tx)
+    R['ok_1_vuelve'] = await sale(pg, tx, m)
+    v = await a_la_vista_ms(pg, tx)
+    if v is not None and v < MIN_A_LA_VISTA:
+        await pg.wait_for_timeout(MIN_A_LA_VISTA - v)
+    R['info_ms_de_la_vuelta_a_la_vista'] = await a_la_vista_ms(pg, tx)
+    R['ok_la_vuelta_estuvo_300_ms_o_mas'] = (R['info_ms_de_la_vuelta_a_la_vista'] or 0) >= 300
+    await pg.locator('#view [data-action=tour]').first.click()        # «¿Cómo funciona esta pantalla?»
+    await pg.wait_for_timeout(700)
+    R['ok_recorrido_a_la_vista'] = await recorrido_abierto(pg)
+    R['ok_el_recorrido_la_tapa'] = not (await pg.evaluate(AHORA))['on']
+    m = await marca(pg)
+    await saltar(pg)
+    await no_vuelve(pg, R, 2, tx, m)
+    return await fin(ctx, pg, errs, R)
+
+
+async def recorrido_vuelta_corta(nueva):
+    """La vuelta estuvo menos de 300 ms a la vista y el recorrido la tapa: al terminar sale otra vez, y esa es su vuelta (después de una hoja ya no sale)."""
+    ctx, pg, errs, R, tx = await preparar(nueva)
+    if not tx:
+        await ctx.close(); return R
+    await pg.wait_for_timeout(450)
+    a = await abrir_cosa(pg, 'mes')
+    R['ok_1_abierta'] = a['hoja']; R['ok_1_logro_se_va'] = not a['on']
+    m = await marca(pg)
+    tarea = asyncio.ensure_future(pg.evaluate(ENSEGUIDA, [tx, 'tour']))
+    await pg.wait_for_timeout(100)
+    await pg.evaluate("()=>{closeSheet(true);return 0}")
+    R['info_ms_entre_la_vuelta_y_el_recorrido'] = await asyncio.wait_for(tarea, 8)
+    await pg.wait_for_timeout(700)
+    R['ok_recorrido_a_la_vista'] = await recorrido_abierto(pg)
+    R['info_ms_que_la_vuelta_estuvo_a_la_vista'] = await vista_ms(pg, m, tx)
+    R['ok_la_vuelta_estuvo_menos_de_300_ms'] = R['info_ms_que_la_vuelta_estuvo_a_la_vista'] is not None and R['info_ms_que_la_vuelta_estuvo_a_la_vista'] < 300
+    m = await marca(pg)
+    await saltar(pg)
+    R['ok_sale_otra_vez_al_terminar'] = await sale(pg, tx, m, 6000)
+    m = await esconder(pg, R, 2, 'mes', tx)
+    await no_vuelve(pg, R, 2, tx, m)
+    return await fin(ctx, pg, errs, R)
+
+
+async def recorrido_primera_corta(nueva):
+    """La primera salida estuvo menos de 300 ms y el recorrido la corta (hallazgo 4): después del recorrido sale como primera y todavía tiene su vuelta
+    (una hoja la esconde y vuelve; otra hoja: ya no)."""
+    ctx, pg, errs, R, tx = await preparar(nueva)
+    if not tx:
+        await ctx.close(); return R
+    # otra vez desde cero, para empezar el recorrido en el mismo instante en que el logro aparece
+    await pg.evaluate("(k)=>{const S=JSON.parse(localStorage.getItem(k));S.earned=S.earned.filter(x=>x!=='ontime2');localStorage.setItem(k,JSON.stringify(S))}", KEY_POR_DEFECTO)
+    await pg.reload()
+    await pg.wait_for_function("()=>{const v=document.getElementById('view');return v&&v.children.length>0}")
+    await cerrar_recorrido(pg)
+    await pg.evaluate(VIGIA)
+    m = await marca(pg) - 1
+    R['info_ms_entre_el_logro_y_el_recorrido'] = await pg.evaluate(ENSEGUIDA, [tx, 'tour'])
+    await pg.wait_for_timeout(700)
+    R['ok_recorrido_a_la_vista'] = await recorrido_abierto(pg)
+    R['info_ms_que_estuvo_a_la_vista'] = await vista_ms(pg, max(m, 0), tx)
+    R['ok_estuvo_menos_de_300_ms'] = R['info_ms_que_estuvo_a_la_vista'] is not None and R['info_ms_que_estuvo_a_la_vista'] < 300
+    m = await marca(pg)
+    await saltar(pg)
+    R['ok_sale_al_terminar'] = await sale(pg, tx, m, 6000)
+    m = await esconder(pg, R, 1, 'mes', tx)
+    R['ok_1_vuelve'] = await sale(pg, tx, m)
+    m = await esconder(pg, R, 2, 'pagos', tx)
+    await no_vuelve(pg, R, 2, tx, m)
+    return await fin(ctx, pg, errs, R)
+
+
+def recorrido_termina_en(que):
+    """El recorrido empieza con el logro a la vista (el logro espera) y termina porque se abre una hoja (se toca lo iluminado) o una confirmación (ask()):
+    el logro no sale encima (hallazgo 3; 5 s mirando); sale cuando no queda nada abierto ni recorrido."""
+    async def caso(nueva):
+        ctx, pg, errs, R, tx = await preparar(nueva)
+        if not tx:
+            await ctx.close(); return R
+        await pg.wait_for_timeout(450)
+        await pg.locator('#view [data-action=tour]').first.click()
+        await pg.wait_for_timeout(800)
+        R['ok_recorrido_a_la_vista'] = await recorrido_abierto(pg)
+        R['ok_el_recorrido_lo_corta'] = not (await pg.evaluate(AHORA))['on']
+        m = await marca(pg)
+        if que == 'hoja':                                             # tocar lo iluminado (como la sonda de la Revisión): abre su hoja
+            p = await pg.evaluate("()=>{const r=tourEl().getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+Math.min(r.height/2,30)}}")
+            await pg.mouse.click(p['x'], p['y'])
+        else:
+            await pg.evaluate("()=>{ask('¿Seguro?',t('save'));return 0}")
+        await pg.wait_for_timeout(700)
+        a = await pg.evaluate(AHORA)
+        R['info_al_abrir'] = a
+        R['ok_abierta'] = a['conf'] if que == 'conf' else a['hoja']
+        R['ok_el_recorrido_termino'] = not await recorrido_abierto(pg)
+        await pg.wait_for_timeout(4500)
+        a = await pg.evaluate(AHORA)
+        R['ok_sigue_abierta'] = a['conf'] if que == 'conf' else a['hoja']
+        S_ = await salidas(pg, m)
+        R['info_avisos_con_eso_abierto'] = S_
+        R['ok_el_logro_no_sale_encima'] = not S_ and not a['on']
+        m = await marca(pg)
+        await cerrar_cosa(pg, 'conf' if que == 'conf' else 'mes')
+        # al cerrar, el recorrido puede seguir en el paso siguiente (6l A, F2): se salta, y el logro sale cuando no queda nada
+        ok = False
+        for _ in range(4):
+            if await sale(pg, tx, m, 2500) and (await a_la_vista_ms(pg, tx) or 0) >= 0 and not await recorrido_abierto(pg):
+                await pg.wait_for_timeout(350)
+                if (await pg.evaluate(AHORA))['on'] and not await recorrido_abierto(pg):
+                    ok = True; break
+            m = await marca(pg)
+            await saltar(pg)
+        R['ok_sale_cuando_no_queda_nada'] = ok
+        L = await pg.evaluate("()=>window.__lg")
+        R['info_salidas_del_logro'] = [[x['ms'], x['hoja'], x['conf']] for x in L if x['on'] and x['tx'] == tx]
+        R['ok_ninguna_salida_encima'] = not [x for x in L if x['on'] and x['tx'] == tx and (x['hoja'] or x['conf'])]
+        return await fin(ctx, pg, errs, R)
+    return caso
+
+
 FALLA_JS = """()=>{const o=Storage.prototype.setItem;window.__FALLA=true;window.__tiros=0;
  Storage.prototype.setItem=function(k,v){if(window.__FALLA){window.__tiros++;throw new DOMException('The quota has been exceeded.','QuotaExceededError')}return o.call(this,k,v)}}"""
 
@@ -532,6 +683,11 @@ CASOS = [
     ('vuelta_corta_hoja', vuelta_corta('hoja')),
     ('vuelta_corta_conf', vuelta_corta('conf')),
     ('vuelta_corta_aviso', vuelta_corta('aviso')),
+    ('recorrido_vuelta_vista', recorrido_vuelta_vista),
+    ('recorrido_vuelta_corta', recorrido_vuelta_corta),
+    ('recorrido_primera_corta', recorrido_primera_corta),
+    ('recorrido_termina_en_hoja', recorrido_termina_en('hoja')),
+    ('recorrido_termina_en_conf', recorrido_termina_en('conf')),
 ]
 
 if __name__ == '__main__':
