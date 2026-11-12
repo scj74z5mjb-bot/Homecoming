@@ -45,9 +45,9 @@ async def main():
     R['logo_blocked_during_tour']=await pg.evaluate("tab==='today'&&tourI===1&&!document.getElementById('tour').hidden&&document.getElementById('tour').classList.contains('nudge')")  # antes logo_ends_tour; spec 6l A (F2): el logo no hace nada durante el recorrido (ronda 1, M1: el nombre decía lo contrario)
     await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
     # título y orden de Hoy
-    R['h1_hola_name']=await pg.evaluate("document.querySelector('#view > h1').textContent")=='Hola, Wilmer'
-    R['lead_today_is']=(await pg.evaluate("document.querySelector('#view > p.lead').textContent")).startswith('Hoy es ')
-    orden=await pg.evaluate("[...document.getElementById('view').children].map(e=>e.id||e.className.split(' ')[0]||e.tagName)")
+    R['h1_hola_name']=await pg.evaluate("document.querySelector('#view > h1, #view > .cr-franja > h1').textContent")=='Hola, Wilmer'
+    R['lead_today_is']=(await pg.evaluate("document.querySelector('#view > p.lead, #view > .cr-franja > p.lead').textContent")).startswith('Hoy es ')
+    orden=await pg.evaluate("(function hijos(p){return [...p.children].flatMap(e=>/^cr-(franja|hoja|accesos)$/.test(e.className.split(' ')[0])?hijos(e):[e])})(document.getElementById('view')).map(e=>e.id||e.className.split(' ')[0]||e.tagName)")   # v8: los hijos de la vista sin las cajas que agrega la v8 (franja, hoja, accesos); en la v7 es lo mismo que children
     R['orden']=orden
     def pos(x): return next((i for i,v in enumerate(orden) if x in v),-1)
     # v7.52 · Hoy A (spec 6l A, F4): el pago grande, la puerta de «plata extra», las dos tarjetas chicas; la lista del mes vive en su hoja y «Tus próximos pasos» solo sale cuando falta algo
@@ -56,7 +56,7 @@ async def main():
     R['cajitas_order']=cajs
     pasos=await pg.evaluate("stepsList().map(x=>x.k)")   # el paso del aguinaldo sale solo del 1 nov al 20 dic (v7.64, P21): en esas fechas es el único que vale
     R['pasos_hoy']=pasos
-    pila_ok=await pg.evaluate("!!document.querySelector('#view > .pila > .focus-card')")   # v7.91 · spec 6ai: la tarjeta del pago va dentro de .pila
+    pila_ok=await pg.evaluate("!!document.querySelector('#view > .pila > .focus-card, #view > .cr-franja > .pila > .focus-card')")   # v7.91 · spec 6ai: la tarjeta del pago va dentro de .pila
     agui_ok=await pg.evaluate("(()=>{const d=today(),m=d.getMonth();return m===10||(m===11&&d.getDate()<=20)})()")   # solo en las fechas en que el paso del aguinaldo vale
     R['cards_order']=pila_ok and 0<=pos('pila')<pos('extraCard')<pos('hoyCajitas') and pos('payList')==-1 and (pos('stepsCard')==-1 or (pasos==['agui'] and agui_ok and pos('stepsCard')>pos('hoyCajitas'))) and pos('hoursCard')==-1 and pos('untilCard')==-1 and cajs==['hoursCard','untilCard']   # v7.114 · spec 6bq.5b 2 (M2): Hoy con 2 cajitas; «Ahorro de emergencia» y «Se va primero» ya no salen aquí (antes, v7.82 · 6w.7: cuatro, con fundMini y firstMini)
     R['month_list_in_sheet']=await pg.evaluate("(()=>{const n=monthPayments().length;const b=document.querySelector('#view [data-action=month]');if(!b||!b.textContent.includes('Ver los '+n+' pagos del mes'))return false;shMonth();const ok=sheetOpen()&&document.querySelectorAll('#payList .mp-row').length===n&&document.querySelectorAll('#payList .mp-row .mp-open').length===n&&!!document.querySelector('#sheetBody #mpPay')&&!!document.querySelector('#sheetBody [data-action=reminders]');closeSheet(true);return ok})()")
@@ -71,9 +71,9 @@ async def main():
     R['after_pay_tab_back_still_next']=await pg.evaluate("!!document.querySelector('.focus-card [data-action=pay]')&&!!document.querySelector('#view [data-action=month]')")
     await pg.evaluate("S=sample();S.onboarded=true;S.name='Wilmer';save();tab='today';render()"); await pg.wait_for_timeout(200)
     await pg.evaluate("S.name='';render()"); await pg.wait_for_timeout(200)
-    R['h1_hola_sin_nombre']=await pg.evaluate("document.querySelector('#view > h1').textContent")=='Hola'
+    R['h1_hola_sin_nombre']=await pg.evaluate("document.querySelector('#view > h1, #view > .cr-franja > h1').textContent")=='Hola'
     await pg.evaluate("S.lang='en';S.name='Wilmer';render()"); await pg.wait_for_timeout(200)
-    R['h1_english']=await pg.evaluate("document.querySelector('#view > h1').textContent")=='Hi, Wilmer'
+    R['h1_english']=await pg.evaluate("document.querySelector('#view > h1, #view > .cr-franja > h1').textContent")=='Hi, Wilmer'
     # logo en Armá tu plan: spec 6l N (Wilmer, 3 oct) · vuelve a Hoy y lo que llevabas queda para seguir al reabrir
     await pg.evaluate("S.lang='es';wizOpen()"); await pg.wait_for_timeout(300)
     await pg.click('header [data-action=home]'); await pg.wait_for_timeout(300)
@@ -107,7 +107,7 @@ async def main():
       R['agui_step_first_real_clock']=await pg.evaluate(AGUI_1RO)
       await pg.evaluate(GUARDA_AGUI); await pg.wait_for_timeout(200)
     R['ess_step_uses_sheet']=await pg.evaluate(ESS_PASO)
-    R['steps_after_cards_one_step']=await pg.evaluate("(()=>{const ids=[...document.getElementById('view').children].map(e=>e.id);return ids.indexOf('hoyCajitas')<ids.indexOf('stepsCard')&&document.querySelectorAll('#stepsCard .step').length===1})()")  # v7.52 · Hoy A: un paso, después de las tarjetas chicas
+    R['steps_after_cards_one_step']=await pg.evaluate("(()=>{const ids=(function hijos(p){return [...p.children].flatMap(e=>/^cr-(franja|hoja|accesos)$/.test(e.className.split(' ')[0])?hijos(e):[e])})(document.getElementById('view')).map(e=>e.id);return ids.indexOf('hoyCajitas')<ids.indexOf('stepsCard')&&document.querySelectorAll('#stepsCard .step').length===1})()")  # v7.52 · Hoy A: un paso, después de las tarjetas chicas
     # sin lo básico, «Hasta que te paguen» dice lo mismo que Tu plata («Anotá lo básico para ver cuánto te queda.») y su puerta abre la hoja de lo básico
     hoy_ess=await pg.evaluate("document.querySelector('#untilCard .sub').textContent")
     await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(200)

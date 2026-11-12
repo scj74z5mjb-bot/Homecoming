@@ -20,8 +20,8 @@ async def main():
       for v in ('3500000','180000','950000'):
         await pg.fill('#onbIn',v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
       await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
-    lead="document.querySelector('#view > p.lead').textContent"
-    h1="document.querySelector('#view > h1').textContent"  # v7.23: el saludo es el título de Hoy
+    lead="document.querySelector('#view > p.lead, #view > .cr-franja > p.lead').textContent"
+    h1="document.querySelector('#view > h1, #view > .cr-franja > h1').textContent"  # v7.23: el saludo es el título de Hoy
 
     # 1) spec 6l A (F2, D2): Empezar lleva a la pregunta 1 (no al nombre), Enter avanza, el tema conserva lo escrito, Atrás vuelve a la bienvenida,
     #    la revelación usa el texto de siempre; el nombre (con caracteres raros) se pone en Ajustes y Hoy saluda sin inyectar HTML
@@ -47,7 +47,7 @@ async def main():
     R['saved_name']=await pg.evaluate("S.name")==raro and await pg.evaluate("S.nameAsked===true")
     R['no_name_card_after_welcome']=await pg.evaluate("!document.getElementById('nameCard')")
     R['today_greets']=(await pg.evaluate(h1))=='Hola, '+raro and (await pg.evaluate(lead)).startswith('Hoy es ')
-    R['today_no_html']=await pg.evaluate("!document.querySelector('#view > h1 b')")
+    R['today_no_html']=await pg.evaluate("!document.querySelector('#view > h1 b, #view > .cr-franja > h1 b')")
     # 2) Ajustes cambia y borra el nombre
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450)   # 16a (6l Q): Ajustes es una fila por dato; «Cómo te llamo» abre su hoja chica. spec 6l T4d: Ajustes es una pantalla (#view)
     R['settings_row']=await pg.evaluate("document.querySelector('#sheet h3').textContent")=='Cómo te llamo'
@@ -89,7 +89,7 @@ async def main():
     R['hoy_sin_tarjeta_del_nombre']=await pg.evaluate("!document.getElementById('nameCard')&&!document.getElementById('hName')&&!document.querySelector('[data-action=name-save],[data-action=name-later]')") and (await pg.evaluate(h1))=='Hola'
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450)
     await pg.fill('#sName','<i>Ana</i>'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(450)
-    R['ajustes_name_saves']=await pg.evaluate("S.name")=='<i>Ana</i>' and (await pg.evaluate(h1))=='Hola, <i>Ana</i>' and await pg.evaluate("!document.querySelector('#view > h1 i')&&S.nameAsked===true")
+    R['ajustes_name_saves']=await pg.evaluate("S.name")=='<i>Ana</i>' and (await pg.evaluate(h1))=='Hola, <i>Ana</i>' and await pg.evaluate("!document.querySelector('#view > h1 i, #view > .cr-franja > h1 i')&&S.nameAsked===true")
     await pg.evaluate("S.name='';S.nameAsked=false;save();render()"); await pg.wait_for_timeout(200)
     await pg.reload(); await pg.wait_for_timeout(500)
     R['hoy_sin_tarjeta_al_recargar']=await pg.evaluate("!document.getElementById('nameCard')&&tab==='today'")

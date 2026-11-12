@@ -374,7 +374,7 @@ async def q12(nueva):
     R['ok_fila_con_nombre'] = (await filas(pg))[0] == 'Cómo te llamo ' + R['S_name'].strip()
     R['ok_sin_html'] = await pg.evaluate("document.querySelectorAll('#view .set-scr .door b').length") == 0   # spec 6l T4d
     await cerrar_hoja(pg); await ir(pg, 'today')
-    R['ok_hoy_saluda'] = await pg.evaluate("document.querySelector('#view > h1').textContent") == 'Hola, ' + R['S_name']
+    R['ok_hoy_saluda'] = await pg.evaluate("document.querySelector('#view > h1, #view > .cr-franja > h1').textContent") == 'Hola, ' + R['S_name']
     R['ok_nameAsked'] = await pg.evaluate("S.nameAsked") is True
     await abrir_ajustes(pg); await fila(pg, 'Cómo te llamo'); await pg.fill('#sName', ''); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
     R['ok_vacio_raya'] = (await filas(pg))[0] == 'Cómo te llamo —'

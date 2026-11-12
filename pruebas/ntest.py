@@ -507,7 +507,7 @@ async def n08(nueva):
     R['ok_archivo_nombre_raro_igual'] = (await mira(pg))['name'] == raro
     await cerrar_hoja(pg)
     await ir(pg, 'today')
-    R['ok_hoy_saluda_como_texto'] = await pg.evaluate("document.querySelector('#view > h1').textContent") == 'Hola, ' + raro and await pg.evaluate("!document.querySelector('#view > h1 b')")
+    R['ok_hoy_saluda_como_texto'] = await pg.evaluate("document.querySelector('#view > h1, #view > .cr-franja > h1').textContent") == 'Hola, ' + raro and await pg.evaluate("!document.querySelector('#view > h1 b, #view > .cr-franja > h1 b')")
     R['errores_raro'] = errs; await ctx.close()
     R['errores'] = []
     return R
@@ -533,15 +533,15 @@ async def n09(nueva):
         sk = pg.locator('#tourSkip')
         if await sk.count() and await sk.first.is_visible():
             await sk.first.click(); await esperar(pg, 400)
-        R['ok_hoy'] = await pg.evaluate("document.querySelector('#view > h1').textContent") == 'Hola, ' + raro and await pg.evaluate("!document.querySelector('#view > h1 b')")
+        R['ok_hoy'] = await pg.evaluate("document.querySelector('#view > h1, #view > .cr-franja > h1').textContent") == 'Hola, ' + raro and await pg.evaluate("!document.querySelector('#view > h1 b, #view > .cr-franja > h1 b')")
         await pg.reload(); await esperar(pg, 800)
-        R['ok_recarga'] = await pg.evaluate("document.querySelector('#view > h1').textContent") == 'Hola, ' + raro and await pg.evaluate("S.name") == raro
+        R['ok_recarga'] = await pg.evaluate("document.querySelector('#view > h1, #view > .cr-franja > h1').textContent") == 'Hola, ' + raro and await pg.evaluate("S.name") == raro
         await pg.click('header [data-action=settings]'); await esperar(pg, 450)
         await pg.click('#view .door[data-k=name]'); await esperar(pg, 450)   # 16a (6l Q)
         R['ok_ajustes_campo'] = await pg.evaluate("document.getElementById('sName').value") == raro
         await pg.fill('#sName', 'Wil 😎'); await pg.click('[data-action=set-save]'); await esperar(pg, 500)
         await pg.click('[data-action=set-close]'); await esperar(pg, 450)   # spec 6l T4d: Ajustes es una pantalla; «‹ Atrás» vuelve a Hoy
-        R['ok_ajustes_emoji'] = await pg.evaluate("document.querySelector('#view > h1').textContent") == 'Hola, Wil 😎'
+        R['ok_ajustes_emoji'] = await pg.evaluate("document.querySelector('#view > h1, #view > .cr-franja > h1').textContent") == 'Hola, Wil 😎'
     else:
         for k in ('ok_revelacion_con_el_nombre_como_texto', 'ok_revelacion_sin_html', 'ok_hoy', 'ok_recarga', 'ok_ajustes_campo', 'ok_ajustes_emoji'):
             R[k] = False
