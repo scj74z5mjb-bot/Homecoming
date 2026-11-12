@@ -716,3 +716,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 23:30:45Z (cmsg_0133ZathTTJuAGqCPyYETvPG9a9oe7z8TvEFGjZmFBE69S): «es que es orden lo que siento que le falta a homecoming y demasiada competencia interna». Criterio para las maquetas de la v8 (P127).
 - 23:31:28Z (cmsg_0133ZathTTJuAGqCPyYETvPGEc24VbQN51iGas6BX9uW6c): «arregla mejor de una vez». N3, N4 y N5 de las compras a cuotas se arreglan dentro de la v7.114, antes de subir (K092, K093, K094).
 - 23:32:24Z (cmsg_0133ZathTTJuAGqCPyYETvPGVykHTnEpAtJUmbZj8jPkEq): «2». N3, N4 y N5 van en la v7.114 aunque la subida pase a tarde hoy o mañana (no eligió la recomendada, que era subir hoy y arreglarlas en la v7.115).
+
+## 12 nov
+- 03:58:13Z (cmsg_0133ZathTTJuAGqCPyYETvPGFUbFXMAXRaPVHaAdqsNxUN): que la app decida según el teléfono si muestra el fondo animado de Vidrio, en vez de quitárselo a todos («hacemos una aplicación dinámica que se puede adaptar a los usuarios»). Va con la v8 nativa (P128, unida a P127). 03:59:35Z: «perfecto, agrega en la nota que es para cuando estemos nativos»; se mide si la animación se traba, no una lista de modelos.
