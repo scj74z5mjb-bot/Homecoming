@@ -83,6 +83,7 @@ class Modelo:
         self.no = False       # la quitaste a mano (R6: nunca vuelve)
         self.own = []         # deudas tuyas: dict(id, name, type, balance, apr, min, due, ins, b0)
         self.pays = []        # dict(id, debt, total, interest, ins, extra, date)
+        self.p0 = None        # K-2 a (v7.114): lo que le habías pagado cuando se anotó la primera deuda tuya; None mientras no haya ninguna anotada
 
     # --- R2–R5, R7 ---
     def falta(self, own=None, pays=None):
@@ -94,12 +95,26 @@ class Modelo:
         paid = sum(principal(p) for p in pays if p['debt'] == self.onb_id)
         gone = sum(principal(p) for p in pays if p['debt'] != self.onb_id and p['debt'] not in ids)
         left = self.o0 - paid
+        # spec 6l K-2 a, «Cambia en la v7.114» (Wil, 11 nov): la proporción es la de lo que falta ANOTAR, no la del saldo que le queda.
+        # L = o0 − p0, con p0 = lo que le habías pagado cuando se anotó la primera deuda tuya (se guarda junto con o0 y m0); arriba va
+        # L − anotado − pagado a quitadas. Lo que le pagaste después no entra: no le baja el pago, con el plan armado o sin armar.
+        # Si todavía no hay p0 (ninguna deuda tuya anotada hasta ahora), es lo pagado hasta este momento: recalc() lo deja guardado;
+        # en un borrador de Armá tu plan (faltan_para) no se guarda.
+        # Detalles de la Revisión f8 (12 nov): (3) si lo pagado a ella baja de p0 (Deshacer un pago de antes), p0 baja con él;
+        # (1) el tope min(saldo, …) usa el saldo con que empezó el mes: saldo + lo pagado a ella este mes.
+        L = self.o0 - (min(self.p0, paid) if self.p0 is not None else paid)
+        mes = datetime.date.today().isoformat()[:7]
+        este_mes = sum(principal(p) for p in pays if p['debt'] == self.onb_id and str(p.get('date', ''))[:7] == mes)
+        self._k2a = (max(0, L - got - gone), L, este_mes)
         return cents(left - got - gone), left
 
     def pago(self, rem, left):
-        x = self.m0 * rem / left
+        """pago = min(saldo, redondeo(m0 × (L − anotado − pagado a quitadas) ÷ L)); antes de la v7.114 era m0 × saldo ÷ (o0 − todo lo que le pagaste).
+        Usa lo que dejó la última llamada a falta() (siempre van en pareja)."""
+        arriba, L, este_mes = self._k2a
+        x = self.m0 * arriba / L if L > 0 else 0
         x = round_half_up(x) if self.cur == '₡' else cents(x)
-        return min(x, rem)
+        return min(x, cents(rem + este_mes))
 
     def anotar_b0(self, own=None):
         for d in (self.own if own is None else own):   # R7: cuenta con su saldo cuando tiene saldo
@@ -110,6 +125,9 @@ class Modelo:
         if self.onb is None:
             return
         self.anotar_b0()
+        if self.p0 is not None: self.p0 = min(self.p0, cents(sum(principal(p) for p in self.pays if p['debt'] == self.onb_id)))   # detalle 3: queda bajado
+        if self.p0 is None and sum(max(0, d['b0']) for d in self.own if d.get('b0') is not None) > .005:   # se anotó la primera deuda tuya: p0 queda fijo
+            self.p0 = cents(sum(principal(p) for p in self.pays if p['debt'] == self.onb_id))
         rem, left = self.falta()
         if rem <= .005 or left <= .005:
             self.onb = None

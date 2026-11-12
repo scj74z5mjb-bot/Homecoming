@@ -247,7 +247,7 @@ async def op_pay(pg, e, M, extra=False):
         if ty == 'cuotas':
             tot = min(tot, bal)   # v7.58 · arreglo 9 (6l S): en una compra a cuotas «Ya pagué» no deja anotar más que el saldo (la hoja avisa y no guarda)
         it = 0 if r.random() < .6 or ty == 'cuotas' else rnd_amount(r, M.cur, 0, tot * .3)
-        await pg.evaluate("""a=>{H.click('pay',{id:a.id,amount:a.t});if(document.getElementById('pInt'))H.set('pInt',a.i);H.q('[data-action=pay-confirm]');{const pa=document.querySelector('#sheet [data-action=pay-all][data-v="0"]');if(pa)pa.click();}S.payments.forEach(p=>{delete p.pre;});}""", {'id': did, 't': s(tot), 'i': s(it)})   # v7.70.2 · spec 6t.4 B: si sale «¿Pagaste todo?», «No, me falta pagar» (lo de antes; el modelo no lleva la marca all:1). v7.59: el modelo es anterior a 6l S D1 (un pago antes del plan marcado pre:1 cubre el mes o pregunta «¿A qué deuda fue?»); D1 lo prueban v759test.py y mathcheck.py. Aquí el pago cuenta como siempre
+        await pg.evaluate("""a=>{H.click('pay',{id:a.id,amount:a.t});if(document.getElementById('pInt'))H.set('pInt',a.i);H.q('[data-action=pay-confirm]');{const pa=document.querySelector('#sheet [data-action=pay-all][data-v="0"]');if(pa)pa.click();}S.payments.forEach(p=>{delete p.pre;});dropOnb();save();}""", {'id': did, 't': s(tot), 'i': s(it)})   # v7.70.2 · spec 6t.4 B: si sale «¿Pagaste todo?», «No, me falta pagar» (lo de antes; el modelo no lleva la marca all:1). v7.59: el modelo es anterior a 6l S D1 (un pago antes del plan marcado pre:1 cubre el mes o pregunta «¿A qué deuda fue?»); D1 lo prueban v759test.py y mathcheck.py. Aquí el pago cuenta como siempre
         await wait(pg, 320); await close_sheets(pg)
         pr = tot - it
         k = min(pr, bal)
@@ -261,6 +261,8 @@ async def op_pay(pg, e, M, extra=False):
     if abs(last['total'] - p['total']) > .011 or abs(last['interest'] - p['interest']) > .011 or abs(last.get('ins', 0) - p['ins']) > .011:
         e.D('info_pago_registro' if getattr(C_SELF, 'SYNC', False) else 'pago_registro', modelo=dict(p), app=last)
     p.update(total=last['total'], interest=last['interest'], ins=last.get('ins', 0), date=last['date'], extra=bool(last.get('extra')))
+    # K-2 a (v7.114): el modelo lleva p0 (lo pagado a «Faltan de anotar» cuando se anotó la primera deuda tuya); la marca pre ya no entra en esa cuenta.
+    # «Ya pagué» de arriba borra la marca y vuelve a correr dropOnb() y guarda, para que lo guardado y lo que se ve salgan del mismo estado
     M.pays.append(p)
     k = Mo.principal(p)
     if kind == 'own':
