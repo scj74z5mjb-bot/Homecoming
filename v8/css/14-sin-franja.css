@@ -1,7 +1,7 @@
-/* Pantallas que la v8 todavía no diseñó (Ajustes, bienvenida, las 3 preguntas, Armá tu plan; PASE §7): no tienen franja, y el
+/* Pantallas que la v8 todavía no diseñó (bienvenida, las 3 preguntas, Armá tu plan; PASE §7; Ajustes ya pasó a Vidrio: 15-ajustes-vidrio.css): no tienen franja, y el
    resplandor índigo quedaba con la altura de la pestaña anterior detrás de filas y títulos (la prueba de contraste midió 1,9:1 en
    «‹ Atrás» y los rótulos de Ajustes de día). Mientras no haya diseño: la barra de arriba igual que en todas (índigo, letra clara)
    y debajo la pantalla como en la 7.114, sobre papel, con su título en el color de texto (--text). */
-html.cr-sin-franja .app{background-image:none}
-html.cr-sin-franja .brand-bar{background:var(--vd-indigo,#304DB5)}
-html.cr-sin-franja #view h1{color:var(--text)}
+html.cr-sin-franja body:not(.set-mode) .app{background-image:none}
+html.cr-sin-franja body:not(.set-mode) .brand-bar{background:var(--vd-indigo,#304DB5)}
+html.cr-sin-franja body:not(.set-mode) #view h1{color:var(--text)}

@@ -1525,13 +1525,34 @@ html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] 
 @media (max-width:389px){html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet:not(.full) #sheetBody>h3{font:600 17px/24px var(--cr-ui)!important}}
 
 /* v8 · v8/css/14-sin-franja.css */
-/* Pantallas que la v8 todavía no diseñó (Ajustes, bienvenida, las 3 preguntas, Armá tu plan; PASE §7): no tienen franja, y el
+/* Pantallas que la v8 todavía no diseñó (bienvenida, las 3 preguntas, Armá tu plan; PASE §7; Ajustes ya pasó a Vidrio: 15-ajustes-vidrio.css): no tienen franja, y el
    resplandor índigo quedaba con la altura de la pestaña anterior detrás de filas y títulos (la prueba de contraste midió 1,9:1 en
    «‹ Atrás» y los rótulos de Ajustes de día). Mientras no haya diseño: la barra de arriba igual que en todas (índigo, letra clara)
    y debajo la pantalla como en la 7.114, sobre papel, con su título en el color de texto (--text). */
-html.cr-sin-franja .app{background-image:none}
-html.cr-sin-franja .brand-bar{background:var(--vd-indigo,#304DB5)}
-html.cr-sin-franja #view h1{color:var(--text)}
+html.cr-sin-franja body:not(.set-mode) .app{background-image:none}
+html.cr-sin-franja body:not(.set-mode) .brand-bar{background:var(--vd-indigo,#304DB5)}
+html.cr-sin-franja body:not(.set-mode) #view h1{color:var(--text)}
+
+/* v8 · v8/css/15-ajustes-vidrio.css */
+/* «Todas desde ya» (Wil, tarjeta 12 nov 21:54Z): Ajustes pasa a Vidrio con la regla de su familia, la de las hojas de pantalla
+   completa (filas 7, 8 y 9 del PASE): fondo de la hoja oscura con el brillo suave, igual de día y de noche; los tokens de la hoja
+   oscura (02-vidrio.css) y, de día, los de noche (12-hoja-oscura-tokens-de-noche.css); título 22/600 desde 390 px y 17/600 más
+   angosto, a la izquierda, debajo de «‹ Atrás». La barra de arriba es parte de la misma superficie. No cambia texto ni cifra. */
+body.set-mode #view{--cr-ink:#F6F1E7;--cr-muted:#D3D6DF;--cr-hair:rgba(255,255,255,.16);--cr-block:rgba(255,255,255,.08);--cr-field:rgba(255,255,255,.42);--cr-green:#A8D4C8;--cr-indigo:#CBD6FF;
+  --text:#F6F1E7;--muted:#D3D6DF;--card:rgba(255,255,255,.08);--hair:rgba(255,255,255,.16);--line:rgba(255,255,255,.42);--accent:#F6F1E7;
+  color:#F6F1E7}
+html.light body.set-mode #view{--ink:#202532;--ink-2:#2A3141;--faint:#BDC5D6;--accent-soft:#343F60;--cr-celeste:#343F60;
+  --cta:#B5C6FF;--on-cta:#202B52;--green:#A8D4C8;--on-green:#203B35;--green-soft:#2B413E;
+  --hero:#2C354C;--hero-line:#596882;--red-text:#F47C7C;--cr-red:#F47C7C;
+  --ill-ink:#F6F1E7;--ill-b:#B5C6FF;--ill-paper:#31405E;--ill-soft:#343F60;--ill-shadow:rgba(241,179,140,.22);
+  --g-dorado:#B17F21;--g-verde:#37875A;--g-celeste:#2794C6;--g-rosado:#D06C98;--g-violeta:#7B5FC3;
+  color-scheme:dark}
+html body.set-mode,html body.set-mode .app{background-color:var(--vd-sheet-solid);
+  background-image:radial-gradient(ellipse 80% 300px at 100% 0%,var(--vd-sheet-warm),rgba(241,179,140,0) 100%),radial-gradient(ellipse 90% 380px at 0% 100%,var(--vd-sheet-cool),rgba(48,77,181,0) 100%);background-attachment:fixed}
+html body.set-mode .brand-bar{background:transparent}
+body.set-mode #view .set-scr h1{font:600 22px/28px var(--cr-ui);letter-spacing:-.01em;color:var(--cr-ink)}
+@media (max-width:389px){body.set-mode #view .set-scr h1{font:600 17px/24px var(--cr-ui)}}
+body.set-mode #view .set-scr .onb-back{color:var(--cr-indigo)}
 /*v8:css:fin*/
 </style>
 </head>
