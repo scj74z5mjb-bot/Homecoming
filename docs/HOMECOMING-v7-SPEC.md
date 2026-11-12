@@ -5739,6 +5739,7 @@ Fuente: `/mnt/project-files/revision/2026-11-11-revision-externa-v7113-clasifica
 - Al abrir una hoja o una confirmación, el aviso que esté a la vista se va.
 - Si era un logro o el aviso de 6bq.1, vuelve cuando no quede hoja ni confirmación abierta (la misma fila de `achFlush`). Los demás avisos no vuelven.
 - Sin texto nuevo. No cambia dónde ni cuánto dura el aviso cuando no hay hoja.
+- **Una sola vez (v7.115; Wilmer, 12 nov 18:56:20Z, «Sí, una sola vez», en la tarjeta del hilo «Mostrar fotos para votar 2»).** Un logro que ya volvió una vez y se va otra vez porque se abre otra hoja o confirmación no vuelve más. Ejemplo: sale «Primer pago», abrís una hoja (se va), la cerrás (vuelve), abrís otra hoja (se va) y al cerrarla ya no sale. Antes volvía cada vez que se cerraba una hoja. Vale igual para un logro que ya había vuelto por 6at.1 (lo tapó otro aviso o el recorrido). El aviso de 6bq.1 no cambia.
 
 ### 6bq.4 · S4: con una confirmación abierta, el teclado no sale de ella
 - Mientras `#confirm` está abierta, la hoja de atrás, la app y las pestañas quedan inertes. Al contestar, vuelven como estaban (solo las que la confirmación volvió inertes).
