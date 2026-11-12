@@ -21,7 +21,7 @@ const ESTADOS = (process.env.ESTADOS || 'vacio,base,cards,small,house,tight,spli
 // hojas que el recorrido no alcanza tocando: se abren llamando su función, desde Hoy (solo en «base» y «pro»)
 const DIRECTAS = ['shCal()', 'shInst()', 'shCurrency()', 'shMore()', 'shFb()', 'shYearlyWhich(S.yearly[0].id)', 'shYearlyAgain(S.yearly[0].id)', 'shYp()', 'shQuin()', 'shPaste()',
   'shBgGroup((bgState().grp[0] || {}).id)', 'shBgList("all")', 'bgDraft = JSON.parse(JSON.stringify(bgState().grp)); shBgColor(bgDraft[0].id)', 'shGasto(((S.pro && S.pro.g) || [])[0] && S.pro.g[0].id)',
-  'shPayAll(S.debts[0], { plan: S.debts[0].min, paid: 0 })'];
+  'shPayAll(S.debts[0], { plan: S.debts[0].min, paid: 0 })', 'shDCol(S.debts[0].id)'];
 const MODO = process.env.MODO || 'perdidas', CAPA7 = process.env.CAPA7 || '';
 const PROF = +(process.env.PROF || 2), PROF_OTROS = +(process.env.PROF_OTROS || 1), SOLO = process.env.SOLO || '';
 // toques que no se siguen: bajan archivos, abren otra app o la red (el respaldo está apagado en la beta), o cierran lo abierto
