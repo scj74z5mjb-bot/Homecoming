@@ -1441,7 +1441,7 @@ html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] 
    <html data-anillo="colores-de-noche">: de día, dentro de las hojas oscuras, el anillo y los puntos de color usan
    los colores de noche que la app ya tiene (los mismos --ring-N del tema oscuro de la 7.114). Fuera de las hojas no cambia nada.
    Sin el atributo (o con "colores-de-dia") queda como está. No agrega colores nuevos. */
-html.light[data-anillo="colores-de-noche"] #sheet{
+html.light[data-anillo="colores-de-noche"] #sheet,:host(.v8-luz) #sheet{ /* (rama v8) también en la copia de la hoja de abajo: PASE-V8.md 6.3 */
   --ring-1:#7BA3F6;--ring-2:#E98664;--ring-3:#21BFA0;--ring-4:#C889D7;--ring-5:#CA9D33;--ring-6:#E181B0;
   --ring-7:#77B868;--ring-8:#EB8182;--ring-9:#09B7DC;--ring-10:#DF8F48;--ring-11:#AB93ED;--ring-12:#00BDBE}
 
@@ -1462,6 +1462,22 @@ html.light[data-anillo="colores-de-noche"] #sheet{
   /* el resalte sale 8 px a cada lado para que el punto y la «›» no queden pegados a su borde; el texto no se mueve */
   box-sizing:border-box;width:calc(100% + 16px)!important;margin:0 -8px!important;padding-left:8px!important;padding-right:8px!important;border-top-color:transparent!important}
 #sheet .ring-rows .row-btn.dh-on+.row-btn{border-top-color:transparent!important}
+
+/* v8 · v8/css/12-hoja-oscura-tokens-de-noche.css */
+/* v8 (rama de construcción) · las hojas oscuras usan los tokens de noche también de día.
+   Por qué: la prueba «sin pérdidas» midió de día 120 textos en 18 hojas con contraste de 1,09 a 1,14:1 (letra clara de la hoja
+   oscura sobre cajitas, campos y botones que seguían con los colores claros del día: --accent-soft, --ink-2, --hero…).
+   Regla: dentro de la hoja oscura valen los valores de noche de la 7.114 (:root de index.html), igual que ya se aprobó para los
+   colores de las deudas (fila 10, «Colores claros, los de noche») y el fondo (fila 7, «igual que de noche»). No hay colores nuevos.
+   La copia de la hoja de abajo (scrCopy, shadow root) no ve <html>: lleva la clase v8-luz (js/04-copia-hoja.js) y usa :host(.v8-luz).
+   Lo que vidrio.css ya pone en #sheet (--text, --muted, --card, --hair, --line, --accent y los --cr-*) no se toca. */
+html.light #sheet,:host(.v8-luz) #sheet{
+  --ink:#202532;--ink-2:#2A3141;--faint:#BDC5D6;--accent-soft:#343F60;--cr-celeste:#343F60;
+  --cta:#B5C6FF;--on-cta:#202B52;--green:#A8D4C8;--on-green:#203B35;--green-soft:#2B413E;
+  --hero:#2C354C;--hero-line:#596882;--red-text:#F47C7C;--cr-red:#F47C7C;
+  --ill-ink:#F6F1E7;--ill-b:#B5C6FF;--ill-paper:#31405E;--ill-soft:#343F60;--ill-shadow:rgba(241,179,140,.22);
+  --g-dorado:#B17F21;--g-verde:#37875A;--g-celeste:#2794C6;--g-rosado:#D06C98;--g-violeta:#7B5FC3;
+  color-scheme:dark}
 /*v8:css:fin*/
 </style>
 </head>
@@ -5263,6 +5279,20 @@ let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibi
   window.__centroRevisar = () => { const g = document.querySelector('#sheet #ringC'); if (g) { delete g.dataset.firma; acomodar(g); } };
   if (document.fonts) document.fonts.ready.then(() => window.__centroRevisar());
   revisar();
+})();
+
+/* v8 · v8/js/04-copia-hoja.js */
+/* v8 (rama de construcción) · PASE-V8.md, nota 3: al pasar de una hoja a otra la app copia la hoja de abajo en un shadow root
+   (scrCopy). Ahí las reglas que empiezan con html.light no llegan y los colores saltaban al tono de día. La copia lleva la
+   clase v8-luz de día, y el CSS usa :host(.v8-luz) (css/09 y css/12). No cambia qué se copia ni cuándo. */
+(function(){
+  if (typeof scrCopy !== 'function') return;
+  const orig = scrCopy;
+  window.scrCopy = function(){
+    const c = orig.apply(this, arguments);
+    try { const h = c && c.getRootNode && c.getRootNode().host; if (h) h.classList.toggle('v8-luz', document.documentElement.classList.contains('light')); } catch (e) {}
+    return c;
+  };
 })();
 /*v8:js:fin*/
 </script>

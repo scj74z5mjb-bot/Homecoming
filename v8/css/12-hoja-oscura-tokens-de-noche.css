@@ -1,0 +1,14 @@
+/* v8 (rama de construcción) · las hojas oscuras usan los tokens de noche también de día.
+   Por qué: la prueba «sin pérdidas» midió de día 120 textos en 18 hojas con contraste de 1,09 a 1,14:1 (letra clara de la hoja
+   oscura sobre cajitas, campos y botones que seguían con los colores claros del día: --accent-soft, --ink-2, --hero…).
+   Regla: dentro de la hoja oscura valen los valores de noche de la 7.114 (:root de index.html), igual que ya se aprobó para los
+   colores de las deudas (fila 10, «Colores claros, los de noche») y el fondo (fila 7, «igual que de noche»). No hay colores nuevos.
+   La copia de la hoja de abajo (scrCopy, shadow root) no ve <html>: lleva la clase v8-luz (js/04-copia-hoja.js) y usa :host(.v8-luz).
+   Lo que vidrio.css ya pone en #sheet (--text, --muted, --card, --hair, --line, --accent y los --cr-*) no se toca. */
+html.light #sheet,:host(.v8-luz) #sheet{
+  --ink:#202532;--ink-2:#2A3141;--faint:#BDC5D6;--accent-soft:#343F60;--cr-celeste:#343F60;
+  --cta:#B5C6FF;--on-cta:#202B52;--green:#A8D4C8;--on-green:#203B35;--green-soft:#2B413E;
+  --hero:#2C354C;--hero-line:#596882;--red-text:#F47C7C;--cr-red:#F47C7C;
+  --ill-ink:#F6F1E7;--ill-b:#B5C6FF;--ill-paper:#31405E;--ill-soft:#343F60;--ill-shadow:rgba(241,179,140,.22);
+  --g-dorado:#B17F21;--g-verde:#37875A;--g-celeste:#2794C6;--g-rosado:#D06C98;--g-violeta:#7B5FC3;
+  color-scheme:dark}
