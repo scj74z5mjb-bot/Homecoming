@@ -725,3 +725,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:30:14Z (cmsg_0133ZathTTJuAGqCPyYETvPGMR5FP1fY8T9TgoVriLupWS): «el como funciona esta pantalla podríamos ponerlo en un signo de pregunta arriba, que tal?». 06:31:08Z: «dale» a la maqueta. Todavía no aprueba el cambio; toca 6m.11 (P127).
 - 06:34:54Z, tarjeta «Sí, 32 px»: en la v8, 32 px bajo la franja en las cuatro pestañas de Vidrio con crema (P127).
 - 06:47:02Z, tarjeta «Solo el «?»»: en la v8 la ayuda de cada pestaña pasa a un «?» arriba y la fila del final se quita; en la prueba con 5 personas se pregunta qué creen que hace el «?» (P127).
+- 15:55:03Z, tarjeta «Elegir el fondo de las hojas oscuras de Vidrio» (cmsg_0133ZathTTJuAGqCPyYETvPGN1pCm6oNGsJ5q7v3oc2VYF): «Brillo suave, igual que de noche», no la recomendada «Hoja lisa». El brillo de la esquina queda al 14 % también de día; el contraste del anillo de día queda al borde y se decide con sus colores (P127).
