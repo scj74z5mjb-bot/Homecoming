@@ -3842,7 +3842,7 @@ function remindersICS(sub){const ds=S.debts.filter(d=>d.balance>0);if(!ds.length
     const C=d.type==='cuotas'&&cuoLeft(d,0,mp0)>0,paidM=d.type==='cuotas'&&cuoShut(d,mp0) /* v7.114 · spec 6bs.2 (N4) · cerrado con la tienda */,past=first<today0;
     const base=day<=28?'FREQ=MONTHLY;BYMONTHDAY='+day:'FREQ=MONTHLY;BYMONTHDAY='+[28,29,30,31].filter(x=>x<=day).join(',')+';BYSETPOS=-1',title=t('rem_title',{name:d.name}),full=money(minUp(d));
     /* un aviso: k = meses desde hoy; cnt = null, aviso aparte de un solo mes, sin RRULE y con el mes en el UID (6bs.3); 0, sin COUNT (tarjetas y préstamos); n, COUNT=n. spec 6ab.2 · en el servidor (sub) nunca un monto */
-    const ev=(k,cnt,amt)=>{const f=new Date(y,m+k,1),ym=f.getFullYear()+String(f.getMonth()+1).padStart(2,'0');
+    const ev=(k,cnt,amt)=>{const f=new Date(y,m+k,1);if(!(f.getFullYear()<=9999))return; /* v7.115 · spec 6bs.3 punto 7 (Revisión B3) · un mes después del año 9999, o una fecha que no existe, no se escribe */const ym=f.getFullYear()+String(f.getMonth()+1).padStart(2,'0');
       L.push('BEGIN:VEVENT','UID:homecoming-'+d.id+(cnt==null?'-'+ym:'')+'@homecoming.app','DTSTAMP:'+stamp,'DTSTART:'+ym+String(Math.min(day,daysIn(f.getFullYear(),f.getMonth()))).padStart(2,'0')+'T090000','DURATION:PT15M',...(cnt==null?[]:['RRULE:'+base+(cnt?';COUNT='+cnt:'')]),'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(sub?t('cal_desc'):t('rem_desc',{amount:amt})),
         'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:-P2D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:PT0M','END:VALARM','END:VEVENT');};
     if(!C){ev(past||paidM||(mp0.covered&&mp0.covered.has(d.id))?1:0,0,full);return;}
