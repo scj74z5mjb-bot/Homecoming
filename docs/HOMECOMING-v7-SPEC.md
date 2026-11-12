@@ -902,7 +902,7 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **Decidido (Wilmer, 3 oct, tercera tanda):**
   - **K-1 a:** «Todas mis deudas» se queda con la diferencia como «Lo que falta anotar» / «Still to write down» (texto nuevo aprobado) y se va sola cuando lo anotado la alcanza o la pasa. El total no baja mientras anotás.
   - **K-2 a:** su pago al mes baja en la misma proporción que su saldo (si falta la mitad de la deuda, la mitad del pago). Es regla de matemática nueva: `mathcheck.py` tiene que cubrirla.
-    - **Cambia en la v7.114 (Wil, 11 nov 22:47:52Z, «A ahora de una vez la mate tiene que combinar si no, estamos mal»):** la proporción es la de **lo que falta anotar**, no la del saldo que le queda. Lo que le pagaste a «Faltan de anotar» no le baja el pago al mes: se porta como una deuda tuya, con su pago fijo. Su pago solo baja cuando anotás más deudas (o te cuentan lo pagado a una deuda que quitaste). Fórmula: `L = o0 − lo que le pagaste antes de armar el plan` (pagos con `pre:1`, 6l S); `pago = min(saldo, redondeo(m0 × (L − anotado − pagado a quitadas) ÷ L))`, con `o0` = el total de la bienvenida y `m0` = su pago de la bienvenida; antes era `m0 × saldo ÷ (o0 − todo lo que le pagaste)`. Lo pagado antes de armar el plan sigue contando como antes: era plata de todas tus deudas, no de «Faltan de anotar» (ejemplo: bienvenida ₡850,000 y ₡60,000; pagás ₡60,000, ₡45,833 a capital; después anotás ₡800,000; faltan ₡4,167 y su pago es ₡311, igual que antes). Lo pagado después ya no le baja el pago. Si cambiaste su pago en su hoja (`minFix`), se respeta como hoy. Por qué: con la regla vieja, al pagar su fila su pago bajaba (₡3,529 → ₡3,350) y la diferencia pasaba a otra fila ese mismo mes (Visa ₡35,000 → ₡35,179); las filas sumaban ₡78,708 con un pago del mes de ₡78,529 (adversario de la v7.114, venía de antes). Con la nueva, las filas suman el pago del mes. «Terminás» puede moverse un poco en planes con «Faltan de anotar» a la que ya le pagaste. `mathcheck.py` la cubre.
+    - **Cambia en la v7.114 (Wil, 11 nov 22:47:52Z, «A ahora de una vez la mate tiene que combinar si no, estamos mal»):** la proporción es la de **lo que falta anotar**, no la del saldo que le queda. Lo que le pagaste a «Faltan de anotar» no le baja el pago al mes: se porta como una deuda tuya, con su pago fijo. Su pago solo baja cuando anotás más deudas (o te cuentan lo pagado a una deuda que quitaste). Fórmula: `L = o0 − p0`, donde `p0` = lo que le habías pagado cuando se anotó la primera deuda tuya (se guarda en la deuda junto con `o0` y `m0`; en datos de antes sin `p0`, lo pagado con `pre:1`, 6l S); `pago = min(saldo, redondeo(m0 × (L − anotado − pagado a quitadas) ÷ L))`, con `o0` = el total de la bienvenida y `m0` = su pago de la bienvenida; antes era `m0 × saldo ÷ (o0 − todo lo que le pagaste)`. Tres detalles (Revisión, 12 nov, f8): (1) el tope `min(saldo, …)` usa el saldo con que empezó el mes (saldo + los pagos normales a ella de este mes, adelanto incluido; la plata extra no, porque ya bajó lo que debe), así pagar su última parte no corre plata a otra fila; con `minFix` igual. (2) En datos de antes que traen `o0` sin `p0`, `p0` se fija una sola vez con lo pagado con `pre:1`. (3) Si lo pagado a ella baja de `p0` (Deshacer un pago de antes de anotar), `p0` baja con él. Lo pagado antes de anotar tus deudas sigue contando como antes: era plata de todas tus deudas, no de «Faltan de anotar». Lo pagado después ya no le baja el pago, con el plan armado o sin armar (deudas agregadas desde Deudas) (ejemplo: bienvenida ₡850,000 y ₡60,000; pagás ₡60,000, ₡45,833 a capital; después anotás ₡800,000; faltan ₡4,167 y su pago es ₡311, igual que antes). Lo pagado después ya no le baja el pago. Si cambiaste su pago en su hoja (`minFix`), se respeta como hoy. Por qué: con la regla vieja, al pagar su fila su pago bajaba (₡3,529 → ₡3,350) y la diferencia pasaba a otra fila ese mismo mes (Visa ₡35,000 → ₡35,179); las filas sumaban ₡78,708 con un pago del mes de ₡78,529 (adversario de la v7.114, venía de antes). Con la nueva, las filas suman el pago del mes. «Terminás» puede moverse un poco en planes con «Faltan de anotar» a la que ya le pagaste. `mathcheck.py` la cubre.
   - **Topes de texto (a):** nombre 30, deudas y gastos del año 40; los mismos topes para lo que llega de un archivo o del respaldo; emojis permitidos.
   - **Al pasar el tope (a, con una sacudida):** se corta en el tope sin texto nuevo, y la cajita se sacude un momento para avisar. Con «reducir movimiento», sin sacudida.
 - **Decidido (Wilmer, 3 oct, cuarta tanda):** (1 b) si quitás una deuda propia con «Quitar», «Lo que falta anotar» vuelve a crecer como si no se hubiera anotado (mientras exista; si ya se fue o terminaste Armá tu plan, no vuelve). (2 a) con dos teléfonos, si uno la quita y el otro le cambió el nombre, se queda la del que la hizo suya. Meta de Wilmer: cerrar esto para el domingo 4 de octubre.
@@ -5538,6 +5538,125 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 | ahorro al mes de ₡50,999.60 (corrección) | 480,000 | 40,000 | 51,000 (redondeado) | 103,333 | 51,000 | nada: la fila 1 dice ₡51,000 y ya aparta eso |
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
+
+## 6bs, v7.114 (11 nov) · Compras a cuotas: las cuotas que faltan con el mes pagado a medias (N3, N4 y N5)
+
+Fuente: `/mnt/project-files/revision/v7114-final-revision-2026-11-11.md`, «Vuelta C1», notas N3, N4 y N5; borrador en `/mnt/project-files/app/preparar-11nov/N3N5/spec-borrador.md`. **Wil, 11 nov 23:31:28Z, «arregla mejor de una vez»; 23:32:24Z «2»** (todo en la v7.114). Las dos dudas del borrador las decidió App (6bs.3 punto 5 y 6bs.4). **Sin texto nuevo.** El motor (`simulate`), `monthPayments`, `monthDone`, la fila del mes, «Terminás», «Tu lista», las horas y `mathcheck.py` no cambian. Afina 6bo.7 regla 10 i y 6l (B2, B4, B5, S 8).
+
+### 6bs.0 · Tres palabras, una sola cuenta
+
+Para una compra a cuotas `d` y un mes `M` (el de hoy, `M0`, o el siguiente, `M1`):
+
+- **c** = lo que cobra la tienda cada mes = `cents(d.min)` (la c de 6bh.3).
+- **p(M)** = la suma de `total` de los pagos normales (sin «extra») de esa compra que cuentan en M (`monthRegular`, o sea `mesDe = M`, 6bo.7 regla 2), al céntimo.
+- **Mes cerrado con la tienda:** `p(M) ≥ c − 0.005`. El mes de hoy también está cerrado si la fila ya cuenta como pagada (`monthDone`: completa o cubierta).
+- **Mes a medias:** `p(M) > 0` y no está cerrado.
+- **Lo que falta de ese mes:** `f(M) = mín(c − p(M), saldo)`, al céntimo; primero M0 y después M1, y a M1 le toca como máximo lo que queda del saldo después de `f(M0)`. Si `f(M)` no pasa de medio céntimo, ese mes no cuenta como a medias. En un mes cerrado o sin pagos, `f(M) = 0`.
+
+Solo esos dos meses pueden tener pagos (6bo.7 regla 7).
+
+### 6bs.1 · N3 · «faltan N» cuenta pagos, y el mes a medias es uno
+
+**Regla.** Sea `F` la suma de `f(M)` de los meses a medias y `a` cuántos son (0, 1 o 2).
+
+> **N = a + ⌈(saldo − F) ÷ c⌉**
+
+1. Si `saldo − F ≤ 0.005`, el segundo término es 0. La división lleva la tolerancia de siempre (`− 1e-9`), con `saldo − F` al céntimo.
+2. **Sin mes a medias, N = ⌈saldo ÷ cuota⌉, con la misma cuenta de antes.** Nada se mueve.
+3. N es `cuoLeft`. Sale con el mismo número en: la fila de Deudas y de «Tus cuotas» (`cuo_row`), «Cuotas que faltan» de la hoja de la deuda (`dv_left`), el campo de «Cambiar» (`dLeft`) y el de Armá tu plan al editar (`wLeft`).
+4. **«Termina en»** (`cuoEndOf`: «La próxima termina en» y el orden de «Tus cuotas»):
+
+   > **mes final = M0 + (1 si M0 está cerrado, 0 si no) + N₉ − 1**
+
+   `N₉` es la misma cuenta con la regla 9 de 6bo.7: el saldo es `balAdv` (el de hoy más lo adelantado) y solo se mira M0; los pagos adelantados a M1 no cuentan. Así el día del adelanto «termina en» no se mueve, y el día 1 tampoco.
+5. **Calendario** (`remindersICS`): avisa los N pagos que faltan, un mes cada uno, desde M0 (o desde M1 si M0 está cerrado). Un mes cerrado se salta; uno a medias se avisa (C1). Si el día de este mes ya pasó y M0 no está cerrado, ese pago no se avisa (6l B5) y quedan N − 1. El último aviso cae en el mes de «termina en»; la única diferencia permitida es la de 10 i (un adelanto de más, hasta el día 1).
+6. **«Última cuota este mes» en Hoy** (`cuoEnding`): sale si la compra quedó en ₡0 con un pago de este mes (igual que antes); o si M0 no está cerrado y **N = 1** (antes: saldo ≤ cuota) o el plan del mes la deja en cero (`clears`, igual que antes). Con M0 cerrado y saldo, no sale.
+
+### 6bs.2 · N4 · «termina en» pregunta por lo que cobra la tienda
+
+Todo lo de 6bs.1 pregunta «¿el mes está cerrado con la tienda?» (6bs.0), no «¿la fila quedó en ✓?». Lo usan `cuoEndOf`, `cuoEnding`, el calendario, la línea «Te faltan … Termina en …» del formulario (`cuoCalc`) y la etiqueta del campo (`wz_cuo_left_l` si M0 está cerrado; `wz_cuo_left_now_l` si no). Es el mismo umbral que el calendario ya usaba para el mes adelantado (C1).
+
+- **La fila del mes no cambia:** con ₡33,333.33 pagados de una fila de ₡33,334 sigue diciendo «Faltan ₡1» (6bh.3, opción X de Wil). Ese colón no es de la tienda. `monthDone` no se toca.
+- **Se acepta:** ese mes la fila pide ₡1 y el calendario ya no avisa ese mes.
+
+### 6bs.3 · N5 · el archivo .ics dice cuánto falta de cada pago
+
+Solo el archivo que baja (Android y computadora). **El calendario por suscripción (`sub`) no se parte:** un solo aviso por compra, con `RRULE`, `COUNT` = los pagos que se avisan (6bs.1 punto 5) y `cal_desc` sin monto (6ab.2). El servidor no se toca.
+
+1. Cada **mes a medias** que se avisa lleva un **aviso aparte**, sin `RRULE`: `UID:homecoming-<id>-<AAAAMM>@homecoming.app`, `DTSTART` el día de pago de ese mes, el mismo título (`rem_title`) y las mismas dos alarmas, y `DESCRIPTION` = `rem_desc` con `{amount}` = lo que falta de ese mes en colones hacia arriba: `money(ceil(f(M) − 0.005))`.
+2. Los demás pagos van en el aviso de siempre: `UID:homecoming-<id>@homecoming.app`, `RRULE` con `COUNT` = los pagos que quedan sin aviso aparte, desde el primer mes que le toca, con `money(minUp(d))`. Si `COUNT` da 0, ese aviso no sale.
+3. Si el pago de M0 es entero y no puede ir pegado a los demás (M1 está cerrado o a medias), también va aparte, con `money(minUp(d))`.
+4. Los avisos aparte de antes del `RRULE` van primero en el archivo; los de después, al final.
+5. **El último pago más corto (duda 1 del borrador; decidió App: sí).** El último pago es `saldo − F − c × (los pagos enteros de antes)`. Si en colones hacia arriba (`money(ceil(x − 0.005))`) dice otro monto que `money(minUp(d))`, lleva su aviso aparte en su mes, con `rem_desc` y ese monto, y el `COUNT` del otro baja en 1. Ningún aviso del archivo dice un monto que no es.
+6. Sin mes a medias y con el último pago del mismo monto que la cuota, el archivo sale byte por byte igual que antes.
+
+### 6bs.4 · El campo «¿Cuántas cuotas faltan?» al editar (duda 2 del borrador; decidió App)
+
+1. El campo (`dLeft` y `wLeft`) muestra el mismo N de las demás pantallas.
+2. **Si la persona no cambia la cuota ni ese número, el saldo no se toca** (6l B4).
+3. **Si lo cambia a N'** (o cambia la cuota), el saldo es **F + cuota × (N' − a)**: lo que falta de los meses a medias más las cuotas enteras. `F` y `a` son los de la compra guardada; la cuota es la del campo. Sin mes a medias (`a = 0`) es cuota × N', como antes. Si N' es menor que `a` (solo con dos meses a medias y N' = 1), cuota × N'.
+4. Vale igual en la línea «Te faltan {amount}» antes de guardar, en «Cambiar» y en Armá tu plan. Una deuda que se pasa a compra a cuotas desde otro tipo, o una nueva: cuota × N'.
+5. Ejemplo: Tele con diciembre a medias (faltan ₡5,000), cuota ₡20,000, el campo dice 5. Si lo cambia a 6: ₡5,000 + ₡20,000 × 5 = ₡105,000 (antes, con 5 → 6: ₡120,000). Si no toca nada: ₡80,000, como estaba.
+
+### 6bs.5 · Ejemplos, antes y después
+
+«Antes» lo midió App con `5ff75371` (`sonda_n3n5.out`).
+
+**N3 · Tele, cuota ₡20,000, día 5. Debía ₡95,000 con noviembre ya pagado. El 11 nov adelanta ₡15,000 de diciembre.** Lo cierto: diciembre ₡5,000; enero a marzo ₡20,000; abril ₡15,000. Cinco pagos, hasta abril. Cuenta: saldo ₡80,000, `f(dic)` = ₡5,000, `a` = 1; N = 1 + ⌈75,000 ÷ 20,000⌉ = **5**. N₉ el 11 nov: ⌈95,000 ÷ 20,000⌉ = 5, noviembre cerrado: nov + 1 + 4 = abril. El 1 dic: diciembre a medias, N₉ = 5: dic + 0 + 4 = abril.
+
+| Qué | Antes, 11 nov | Antes, 1 dic | Después, 11 nov | Después, 1 dic |
+|---|---|---|---|---|
+| «faltan» (los 4 lugares) | 4 | 4 | **5** | **5** |
+| «La próxima termina en» | abril | **marzo** | abril | **abril** |
+| «Tu lista» (Progreso) | abr. 2027 | abr. 2027 | igual | igual |
+| Calendario por suscripción | 5 dic, COUNT 4 (dic a mar) | igual | 5 dic, COUNT **5** (dic a abr) | igual |
+| Archivo .ics | un aviso, dic a mar, «₡20,000» | igual | 5 dic aparte «**₡5,000**»; 5 ene, COUNT 3, «₡20,000»; 5 abr aparte «**₡15,000**» | igual |
+| Fila del mes | noviembre ✓ | diciembre pide ₡5,000 | igual | igual |
+
+Al completar diciembre: saldo ₡75,000, mes cerrado, N = 4 (enero a abril), «termina en abril». No rebota.
+
+**N3 sin adelanto.** Noviembre pagado con ₡15,000 de ₡20,000, saldo ₡80,000, 11 nov, día 20. Antes: «faltan 4», «termina en febrero», calendario nov a feb. Después: «faltan 5», «termina en marzo», calendario nov a mar; en el archivo, 20 nov aparte «₡5,000», 20 dic COUNT 3 «₡20,000» y 20 mar aparte «₡15,000».
+
+**N5 · control, saldo múltiplo.** Debía ₡100,000 y adelanta ₡10,000 de diciembre. Antes y después «faltan 5», abril, dic a abr. Archivo antes: un aviso, 5 dic, COUNT 5, «₡20,000». Después: 5 dic aparte «**₡10,000**» y 5 ene, COUNT 4, «₡20,000». Suscripción: 5 dic, COUNT 5, sin monto, igual.
+
+**N4 · Tele, cuota ₡33,333.33, día 20. El 5 dic paga ₡33,333.33 exactos (saldo ₡133,333.32). Hoy, 6 dic.**
+
+| Qué | Antes | Después |
+|---|---|---|
+| «faltan» | 4 | 4 |
+| «La próxima termina en» | **marzo** | **abril** |
+| «Tu lista» | abr. 2027 | igual |
+| Calendario | 20 dic, COUNT 4 (dic a mar) | **20 ene**, COUNT 4 (ene a abr) |
+| Archivo, monto | «₡33,334» | igual, un solo aviso |
+| Fila del mes | «Faltan ₡1» | **igual** (6bh.3) |
+| Etiqueta del campo | «…contando la de este mes?» | «¿Cuántas cuotas faltan?» |
+
+**Hoy, «última cuota este mes»** (dos casos donde antes salía mal): debía ₡35,000 y pagó ₡15,000 de noviembre (saldo ₡20,000): N = 2, no sale (faltan ₡5,000 y ₡15,000). Debía ₡66,666.66 y pagó ₡33,333.33 exactos: noviembre cerrado, no sale (la última es el mes que viene).
+
+### 6bs.6 · Lo que la prueba tiene que tener (la escribe otro agente, desde este texto)
+
+- Un modelo propio que arma los pagos mes por mes (lo que falta del mes a medias, cuotas enteras, la última corta) y cuenta.
+- Los ejemplos de 6bs.5 en ES y EN, el día del adelanto y el día 1; el barrido de Revisión (`barrido_c1x.py`: los 600 estados de N3 y los 80 de N4).
+- En cada estado: «faltan» igual en los 4 lugares; último mes del calendario = «termina en» = «Tu lista» (menos el adelanto de más, 10 i); en el archivo, la suma de avisos = N (menos el de B5) y cada monto el de su mes; la suscripción con un solo aviso y sin «₡».
+- 6bs.4: sin tocar, el saldo no cambia; con N', F + cuota × (N' − a).
+- Tiene que fallar con `5ff75371`.
+
+### 6bs.8 · La línea «Termina en» del formulario dice lo mismo que Deudas (coordinación, 12 nov: ningún número puede diferir entre pantallas; Wil, «arregla mejor de una vez»)
+
+- **El problema (medido con `b7af0f08`):** con un adelanto entero, la línea «Te faltan … Termina en …» de «Cambiar» y de Armá tu plan contaba desde el número del campo (que ya no cuenta la cuota adelantada, 10 i) y decía un mes antes que «La próxima termina en» hasta el día 1. Tele con noviembre a medias y diciembre adelantado entero, 11 nov: el formulario decía febrero y Deudas marzo. Tele con noviembre pagado y diciembre adelantado entero: el formulario decía marzo y Deudas abril.
+- **La regla (`cuoCalc`).** Para una compra a cuotas ya guardada y con saldo (N ≥ 1):
+
+  > **mes de la línea = el mes de «termina en» de esa compra (6bs.1 punto 4, regla 9) + (N' − N)**
+
+  N' es el número del campo y N el de las demás pantallas (`cuoLeft`). Sin tocar el campo, la línea dice el mismo mes que Deudas, el mismo día. Cada cuota que se suma o se quita mueve un mes.
+- Una deuda nueva, una que se pasa a compra a cuotas desde otro tipo, o una compra ya en ₡0: como antes, M0 + (1 si M0 está cerrado) + N' − 1.
+- Sin adelantos da lo mismo que antes. El monto de la línea no cambia (6bs.4). Sin texto nuevo.
+
+### 6bs.7 · Lo que no cubre (anotado, sin cambio)
+
+- **Suscripción con M0 sin pagar y M1 ya cerrado por un adelanto:** el `RRULE` único empieza en M0 y pasa por M1; termina un mes antes. Ya era así (K2a). En el archivo sí sale bien (6bs.3 punto 3).
+- **N con cuota de céntimos** sigue saliendo de c, no de lo que pide la fila (`minUp`): quien paga siempre lo de la fila puede terminar con una última más corta de lo que dice el archivo.
+- No comprobado en iPhone ni en un calendario de Android: cómo se ven dos o tres avisos del mismo nombre.
 
 ## 6bq, v7.114 (11 nov) · Arreglos de la revisión externa (P124)
 
