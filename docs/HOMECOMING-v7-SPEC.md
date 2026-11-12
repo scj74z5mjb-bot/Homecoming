@@ -2249,7 +2249,7 @@ Base: `docs/investigacion/2026-10-05/finerd/maquetas/LENGUAJE.md` (rama Diseño,
 - **6m.8 · Íconos (LENGUAJE 10).** En las filas, solo el «?» de «¿Cómo funciona esta pantalla?». **v7.66.1: ese ícono se quitó (6p.5); las filas no llevan ícono.**
 - **6m.9 · Flechitas (LENGUAJE 11 y 29; W8 «a»).** Todas terminan en la misma línea: ancho − 43 px (347 a 390, 277 a 320). La caja de «Cuánto va a cada deuda este mes» pierde borde y relleno. En «Pagos de este mes», la flechita va pegada al nombre de la deuda.
 - **6m.10 · Botones (LENGUAJE 15; L32 5c).** «Ya pagué» va en albaricoque en toda la app, igual que «Ya lo pagué» (gasto del año) y «Anotar el pago», con letra `--on-apricot`. Los demás botones principales siguen azules. Los tokens no cambian.
-- **6m.11 · «¿Cómo funciona esta pantalla?» (LENGUAJE 13; W9 «a»; L32 15a).** Al final de las cuatro pestañas, con el «?» (**v7.66.1: sin el «?», 6p.5**). Cuando entren la fila del PRO al final de Tu plata (PF1 C) y el consejo «¿Sabías que…?» al final de Hoy (pf4b B), la ayuda queda debajo de ellos. El texto ya existe (`ct_help`).
+- **6m.11 · «¿Cómo funciona esta pantalla?» (LENGUAJE 13; W9 «a»; L32 15a).** Al final de las cuatro pestañas, con el «?» (**v7.66.1: sin el «?», 6p.5**). Cuando entren la fila del PRO al final de Tu plata (PF1 C) y el consejo «¿Sabías que…?» al final de Hoy (pf4b B), la ayuda queda debajo de ellos. El texto ya existe (`ct_help`). **En la v8 lo reemplaza 6v8.2: el «?» en la barra de arriba.**
 - **6m.13 · Ajustes, lo de la Piel (LENGUAJE 29; W7 «a»).** Las monedas miden 44 px de ancho. «‹ Atrás» va arriba, también en la pantalla del respaldo (detrás de `SW_RESPALDO`: en la beta no se ve).
 - **6m.15 · Barras de avance (LENGUAJE 23).** 18 px de alto en el camino, el ahorro de Tu plata y el álbum. Las del carrusel de Deudas quedan como están hasta PM13. Al volver a dibujar, salen de donde estaban (W22, ya en la v7.61).
 
@@ -2302,7 +2302,7 @@ Reemplaza el «Orden en Hoy» de 6l F (l. 810). Manda sobre 6l A D2-A (l. 761) e
 ### 6m.5 · La dona (v7.64, después de medir; P19; LENGUAJE 5, 9 y 22; W41)
 
 - **6m.5 a · Primero se mide (W41; «Orden de construcción», v7.64).** Antes de tocar la dona se mide en el iPhone de Wilmer la animación («se detenía, cargaba lento o a medias») y los % de los pedazos chicos.
-- **6m.5 b · El tamaño (LENGUAJE 5).** El aro ocupa cerca del 72 % del ancho, con el total en el centro. Los % van afuera, en tinta, con el color al lado del número, nunca debajo de la letra. Nunca adentro del aro (LENGUAJE 22).
+- **6m.5 b · El tamaño (LENGUAJE 5).** El aro ocupa cerca del 72 % del ancho, con el total en el centro. Los % van afuera, en tinta, con el color al lado del número, nunca debajo de la letra. Nunca adentro del aro (LENGUAJE 22). **En la v8, el acomodo del centro: 6v8.3.**
 - **6m.5 c · Sin rótulo repetido (LENGUAJE 9).** La hoja «Lo que debés, deuda por deuda» (`tot_title`) pierde «DEBÉS EN TOTAL» (`eb_total`) arriba del título.
 - **6m.5 d · «Cambia el centro» (14 oct, D026, A; spec l. 1469–1478) [P3].** Un solo total: sin la fila `tot_total` cuando hay dona; el centro dice el monto, `tot_center` y las horas de todo (`tot_center_h`). Tocar un color resalta ese pedazo y el centro muestra esa deuda (`tot_center_pct`, `tot_center_h`); tocar otra vez, el centro o fuera vuelve al total. Detalle en esas líneas del spec. La versión la decide Wilmer: entra en la v7.64 solo si dice que sí.
 
@@ -5354,6 +5354,59 @@ Se van: `int_sec`, `int_slab`, `int_note` y el bloque «Terminás» con sus dos 
 ### 6bf.4 · tip37 en el orden de la hoja de ahorro (Wilmer, 6 nov 06:05:52Z: «apruebo el texto»)
 - `tip37` dice en español «El día de pago, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.» y en inglés «On payday, after the basics and your debts, set your savings aside before spending on anything else. Even a little.» (antes: «Apartá el ahorro el día de pago, antes de gastar. Aunque sea poco.»). Sigue el orden del paso 1 de la hoja de ahorro: primero lo básico y las deudas, después el ahorro.
 - `tip37_nf` (6p, cobro libre) no está en el código: el cobro libre no se construyó. Su texto nuevo ya está aprobado (Wilmer, 6 nov 06:07:04Z: «dale») y quedó en la tabla de 6p: «Apenas te entra la plata, después de lo básico y tus deudas, apartá el ahorro antes de gastar en lo demás. Aunque sea poco.» / «As soon as money comes in, after the basics and your debts, set your savings aside before spending on anything else. Even a little.» Entra al código cuando se construya el cobro libre.
+
+## 6v8, v8 «Vidrio con crema» (12 nov) · el reskin, en la rama de la v8
+
+Wilmer, 12 nov 20:10:03Z, a la pregunta «¿Empezamos a construir la v8 ya, en una rama nueva, mientras Fable termina las hojas?»: «si». Plan aprobado a las 20:08:24Z («ok»): la beta sale con el reskin solo si las pruebas pasan en verde; si no, sale con la v7 y el reskin entra después. Base: la v7.114 de `beta-prueba` (b7c29897). Pase de diseño: `/mnt/project-files/diseno/v8-piloto/PASE-V8.md` (12 nov 20:25Z); medidas en `MEDIDAS.md` y `SISTEMA.md` de esa carpeta.
+
+### 6v8.0 · Reglas
+1. Ninguna frase ni cifra cambia. Los textos salen del mismo diccionario I18N y los números del mismo motor. Una frase nueva vuelve a Wilmer.
+2. Ninguna función cambia de pantalla. Lo único que cambia de lugar está en 6v8.2, y todo queda dentro de la misma pantalla.
+3. Las maquetas son la especificación medida, no el código: su CSS tapa la v7.114 con `!important` y sus scripts mueven nodos después de pintar. En la app eso se escribe con los tokens de `:root` y en las funciones que pintan cada pantalla.
+4. Lo que no está en 6v8.1 no se construye (lista en 6v8.7).
+
+### 6v8.1 · Lo aprobado
+| # | Qué | Wilmer | Medidas |
+|---|---|---|---|
+| 1 | Dirección «Vidrio completo», con crema: franja índigo con un dato por pestaña, resplandor que se funde a crema, bloques de vidrio sobre el resplandor, hojas oscuras | 12 nov 03:54:05Z; tarjeta «Vidrio con crema» 05:08:51Z | `SISTEMA.md`; MEDIDAS «Ronda 2» y «Ronda 3» |
+| 2 | Tarjetas al nivel de «Corredor»; de noche sin división en la barra de arriba; el difuminado | 03:54:05Z | MEDIDAS «Ronda 3» |
+| 3 | El sticker del perro sale de Hoy | 00:43Z | — |
+| 4 | Accesos redondos solo en Hoy: «Ver los 3 pagos del mes» y «Anotar un pago extra» | tarjeta 05:49:53Z | MEDIDAS «Ronda 4» |
+| 5 | 32 px entre lo último de la franja y lo primero de la hoja, en las 4 pestañas | tarjeta «Sí, 32 px» 06:34:54Z | MEDIDAS «Ronda 5» |
+| 6 | La ayuda de cada pestaña pasa a un «?» en la barra de arriba (6v8.2) | tarjeta «Solo el "?"» 06:47:02Z | MEDIDAS «Ronda 6» |
+| 7 | Fondo de las hojas oscuras: brillo albaricoque al 14 %, igual de día y de noche | tarjeta «Brillo suave, igual que de noche» 15:55:03Z | MEDIDAS «Ronda 8» |
+| 8 | Título grande bajo la barra en todas las hojas de pantalla completa; la barra queda solo con «‹ Atrás» | tarjeta 16:10:58Z | MEDIDAS «Ronda 8 (b)» y «(c)» |
+| 9 | Ese título mide 22/600 desde 390 px de ancho y 17/600 más angosto | 19:58:22Z, «si apruebo todos los después» | `vidrio-encabezado-390.css` |
+| 10 | Dentro de las hojas oscuras, los 12 colores de las deudas usan su tono de noche, también de día (no cambia cuáles son) | tarjeta «Colores claros, los de noche» 18:14:08Z | MEDIDAS «Ronda 9» |
+| 11 | «Lo que debés, deuda por deuda»: el centro del anillo (6v8.3) y la fila resaltada en blanco al 12 % | 19:58:22Z | MEDIDAS «Ronda 7» y «Ronda 10» |
+
+### 6v8.2 · Lo que cambia de lugar (todo dentro de la misma pantalla)
+- **Reemplaza 6m.11.** «¿Cómo funciona esta pantalla?» deja de ser la fila del final de las cuatro pestañas. Es un botón «?» en la barra de arriba, a la izquierda del engranaje: 44 × 44 px de toque, 8 px del engranaje, el texto `ct_help` como nombre accesible. Abre el mismo recorrido con los mismos pasos. No sale en hojas, Ajustes, bienvenida ni Armá tu plan. La fila «Ver el recorrido otra vez» de Ajustes no cambia.
+- «Ver los 3 pagos del mes» y «Anotar un pago extra» pasan a dos accesos redondos en Hoy, debajo de la franja (fila 4). Abren lo mismo que antes.
+- El dato de 68 px de cada pestaña sube a la franja: Hoy, el próximo pago; Deudas, «Debés en total»; Tu plata, lo que te queda; Progreso, las horas a casa.
+- En las hojas de pantalla completa el título pasa de la barra a debajo de la barra (filas 8 y 9).
+- En «Lo que debés, deuda por deuda», «Debés en total», su monto y sus horas pasan al hueco del anillo (6v8.3).
+
+### 6v8.3 · El centro del anillo (cambia 6m.5 b y d)
+6m.5 b y d siguen (aro de 36 px, % afuera, un solo total, tocar un pedazo cambia el centro). Cambia cómo se acomoda el centro: el rótulo arriba, el monto en la línea del medio del hueco y las horas abajo. El tamaño del monto sale de su tinta real contra el hueco, eligiendo entre 28, 20 y 17 px, con 8 px libres o más. La parte tocada no pasa del tamaño del total. Con el ejemplo «base»: 17 a 320 px, 20 a 360 y 375, 28 desde 390.
+
+### 6v8.4 · El sistema
+Letra: Bricolage Grotesque (cifras y marca) y Plus Jakarta Sans (lo demás), embebidas, con cifras tabulares. 7 tamaños (68, 28, 20, 17, 15, 13, 12; más el 22 del título de las hojas de pantalla completa), 3 radios (píldora, 24, 12), 4 pesos (400, 500, 600, 700). Espacios múltiplos de 4; margen de pantalla 20 (16 bajo 360 px). Un solo botón albaricoque por pantalla. Máximo 3 capas con desenfoque a la vez; con `prefers-reduced-transparency` o sin `backdrop-filter`, todo opaco. Colores y su función: tabla «Color · Corredor» de `SISTEMA.md` y «Lo que solo cambia entre Corredor y Vidrio». Los tokens de la hoja oscura también van en la copia de la hoja de abajo (`scrCopy`, shadow root).
+
+### 6v8.5 · Pruebas
+1. `pruebas/v8/sinperdidas.cjs`: recorre la v7.114 y la v8 a la vez con los mismos toques (pestañas, cada toque, un segundo nivel de toques con los datos «base», y cada hoja con sus campos vaciados para el estado con error), en los 8 estados (los 7 ejemplos y vacío). Falla si algo que se ve en la v7 no se ve en la v8 (texto, cifra, campo, botón, dibujo), si un toque de la v7 no existe en la v8, si se abre otra cosa, o si la v8 muestra una cifra que la v7 no muestra. Lo que se mueve fuera de la hoja se lista aparte. Las únicas excepciones son las de 6v8.6. Informe: «X de Y hojas y pantallas sin pérdidas».
+2. Todas las pruebas de CLAUDE.md, con «X de Y». Las que fallan por un cambio visual aprobado se actualizan citando la fila de 6v8.1; ninguna cifra esperada cambia.
+3. Medir en 320, 360, 375, 390, 393, 402, 414, 430 y 440 px, de día y de noche, con los estados tocados.
+
+### 6v8.6 · Lo que se deja de ver a propósito (lista cerrada)
+- La fila «¿Cómo funciona esta pantalla? ›» del final de cada pestaña: pasa al «?» (fila 6).
+- El «›» y el «+» de «Ver los 3 pagos del mes» y «Anotar un pago extra» dentro de los accesos redondos (fila 4; MEDIDAS «Ronda 4»).
+- El sticker del perro en Hoy (fila 3).
+Todo lo demás que la prueba encuentre es una pérdida y vuelve a Wilmer.
+
+### 6v8.7 · Lo que no está aprobado (no se construye)
+La hoja de un gasto del año (ronda 11); «Ya pagué» y la hoja de una deuda medidas con las filas 7 a 10; bienvenida, las 3 preguntas y Armá tu plan; las demás hojas, Ajustes, respaldo, logros, álbum, recorrido, confirmaciones y avisos; los dos arreglos de Tu plata a 320 px que trae `vidrio-espacios.css`; dónde vuelve el arte en las hojas; los textos repetidos; el fondo que se mueve (solo app nativa). P045 y K082: nada más que lo de 6v8.2 (Tablero, `/mnt/project-files/tablero/2026-11-12-p045-k082-lo-aprobado.md`).
+**Pendiente de Wilmer:** si el sistema de 6v8.4 (letra, colores, hojas oscuras) se aplica desde ya a las pantallas y hojas que todavía no tienen voto propio, o si esas quedan como en la v7.114 hasta su voto.
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
