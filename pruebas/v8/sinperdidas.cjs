@@ -4,13 +4,17 @@
 // Lo que sobra en la v8 (iconos, barritas) no cuenta, salvo una cifra nueva.
 // Junta las reglas de «visible» de textos-lib.js del hilo de diseño (caja del nodo de texto, opacidad acumulada ≤ 0,05). Un texto que la v8 movió fuera de la hoja cuenta como «movido», no como pérdida.
 // Uso (desde pruebas/):  node v8/sinperdidas.cjs
-//   V7=ruta/index.html (por defecto ../app/index.html)   V8=ruta/index.html (la v8 construida)  o  CAPA=carpeta (maquetas: v8-piloto)
+//   V7=ruta/index.html de la v7.114 (obligatorio)   V8=ruta/index.html (por defecto ../app/index.html, la v8 construida)
+//   CAPA=carpeta: además inyecta esa maqueta en la v8 (CAPA=../v8/maqueta V8=$V7 prueba la maqueta sola)
 //   MODO=igual CAPA7=../v8/maqueta V8=../app/index.html V7=<v7.114>: la v8 construida tiene que verse IGUAL que la v7.114 con la maqueta
 //     (cada elemento visible: caja, letra, colores, bordes, radios, sombra, opacidad). Sirve al traducir la maqueta a la app.
 //   CONF=440-light,440-dark,320-light   ESTADOS=base,vacio,...   PROF=2   SALIDA=archivo.json   SOLO=texto (filtra rutas)
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const AQUI = __dirname, APP = path.join(AQUI, '..', '..', 'app', 'index.html');
-const V7 = process.env.V7 || APP, V8 = process.env.V8 || '', CAPA = process.env.CAPA || (V8 ? '' : path.join(AQUI, '..', '..', 'v8', 'maqueta'));
+// V7: la v7.114 (beta-prueba b7c29897). Sacarla con:  git worktree add /tmp/w114 b7c29897   → V7=/tmp/w114/app/index.html
+const V7 = process.env.V7 || '', V8 = process.env.V8 || APP, CAPA = process.env.CAPA || '';
+if (!V7 || !fs.existsSync(V7)) { console.error('Falta V7=<ruta al index.html de la v7.114> (git worktree add /tmp/w114 b7c29897)'); process.exit(2); }
+if (path.resolve(V7) === path.resolve(V8) && !CAPA) { console.error('V7 y V8 son el mismo archivo y no hay CAPA: no se compara nada'); process.exit(2); }
 const CONF = (process.env.CONF || '440-light').split(',').map(s => { const [w, th] = s.split('-'); return { w: +w, th }; });
 const ALTO = { 320: 568, 360: 780, 375: 812, 390: 844, 393: 852, 402: 874, 414: 896, 430: 932, 440: 956 };
 const ESTADOS = (process.env.ESTADOS || 'vacio,base,cards,small,house,tight,split,cuotas').split(',');
@@ -56,7 +60,13 @@ async function vacio(pg) {
 }
 async function preparar(pg, est) {
   if (est === 'vacio') { if (pg.__usado) throw new Error('«vacio» tiene que ser el primer estado (necesita la bienvenida)'); await vacio(pg); }
-  else await pg.evaluate(k => { loadDemo(k); }, est);
+  else {
+    await pg.evaluate(k => { loadDemo(k); }, est); await pg.waitForTimeout(400);
+    // cargar un ejemplo sobre datos cambiados pregunta antes (v7.28): se dice que sí
+    await pg.evaluate(() => { const y = document.querySelector('#confirm.open [data-action=confirm-yes]'); if (y) y.click(); }); await pg.waitForTimeout(400);
+    const ok = await pg.evaluate(k => S.demo === k || (S.demo && S.demo.k === k) || JSON.stringify(S.debts.map(d => d.name)) === JSON.stringify(demoData(k).debts.map(d => d.name)), est);
+    if (!ok) throw new Error('no se cargó el ejemplo ' + est);
+  }
   pg.__usado = true;
   await pg.evaluate(() => { S.toured = true; save(true); window.__SNAP = JSON.stringify(S); });
 }
@@ -66,6 +76,7 @@ async function reiniciar(pg, tab) {
     try { if (typeof tourI === 'number' && tourI >= 0) endTour(); } catch (e) {}
     try { const c = document.querySelector('#confirm.open'); if (c && typeof confirmResolve === 'function') { confirmResolve(false); } } catch (e) {}
     try { closeSheet(true); } catch (e) {}
+    try { wiz = null; } catch (e) {} try { setScr = null; } catch (e) {} // Armá tu plan y Ajustes son pantallas, no hojas
     const th = S.theme; S = JSON.parse(window.__SNAP); S.theme = th; save(true); applyTheme();
     const n = document.querySelector('nav [data-action=tab][data-tab=' + tab + ']');
     if (n) n.click(); else { window.tab = tab; render(); }
@@ -100,12 +111,13 @@ const LEER = () => {
   for (let n; (n = tw.nextNode());) {
     const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (!t) continue;
     const el = n.parentElement; if (!el || el.closest('script,style,noscript,template,title,desc')) continue;
-    { const rg = document.createRange(); rg.selectNodeContents(n); const rr = rg.getBoundingClientRect(); if (rr.width < 0.5 || rr.height < 0.5) { if (!ocultoPor(el)) ocultos.push([t, 'texto-sin-caja']); continue; } } // la caja del texto mismo (textos-lib.js)
+    const ac = el.closest('[data-action]'), tk = ac ? t + '  ⟨' + ac.dataset.action + '⟩' : t; // el texto con el toque al que pertenece
+    { const rg = document.createRange(); rg.selectNodeContents(n); const rr = rg.getBoundingClientRect(); if (rr.width < 0.5 || rr.height < 0.5) { if (!ocultoPor(el)) ocultos.push([tk, 'texto-sin-caja']); continue; } } // la caja del texto mismo (textos-lib.js)
     if (el.closest('svg') && !el.closest('svg text')) continue;
     const o = ocultoPor(el) || (colorInvisible(el) ? 'color-transparente' : '');
     if (o === 'toast') continue;
-    if (o) { ocultos.push([t, o]); continue; }
-    T.push(t);
+    if (o) { ocultos.push([tk, o]); continue; }
+    T.push(tk);
   }
   const clave = e => [e.tagName.toLowerCase(), e.type || '', e.id || '', ...[...e.attributes].filter(a => a.name.startsWith('data-') && !/^data-(fit|cr|firma|monto|libre|centro)/.test(a.name)).map(a => a.name + '=' + a.value).sort(), e.getAttribute('aria-label') || ''].join('|');
   raiz.querySelectorAll('button,a[href],input,select,textarea,[data-action],[role=button],[role=switch],[role=tab]').forEach(e => {
@@ -157,6 +169,15 @@ async function tocar(pg, paso) {
     if (p.vaciar) document.querySelectorAll('#sheet.open input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file])').forEach(i => { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); });
     e.click(); return true; }, paso);
 }
+// spec 6v8.6 · lo que se deja de ver a propósito (lista cerrada). Clave: texto exacto con su ⟨toque⟩.
+const PERMITIDO = new Map([
+  ['¿Cómo funciona esta pantalla?  ⟨tour⟩', '6v8.2: pasa al «?» de arriba y queda como nombre accesible'],
+  ['›  ⟨tour⟩', '6v8.2: la fila de ayuda pasa al «?»'],
+  ['›  ⟨month⟩', '6v8.6: sin «›» dentro del acceso redondo (fila 4)'],
+  ['›  ⟨extra⟩', '6v8.6: sin «›» dentro del acceso redondo (fila 4)'],
+  ['+  ⟨extra⟩', '6v8.6: sin «+» dentro del acceso redondo (fila 4)'],
+]);
+const sinCtx = t => t.replace(/ ×\d+$/, '').replace(/  ⟨[^⟩]*⟩$/, '');
 function cuenta(a) { const m = new Map(); for (const x of a) m.set(x, (m.get(x) || 0) + 1); return m; }
 function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetando cuántas veces
   const mb = cuenta(b), falta = [];
@@ -195,6 +216,7 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
           const shv = await p7.evaluate(() => window.__SHV.splice(0)); shv.forEach(n => alcanzadas.add(n));
           const [l7, l8] = await Promise.all([p7.evaluate(LEER), faltaToque ? null : p8.evaluate(LEER)]);
           if (MODO === 'igual' && !faltaToque) { const [e7, e8] = await Promise.all([p7.evaluate(ESTILO), p8.evaluate(ESTILO)]); const a = comparar(e7, e8), b = comparar(e8, e7); if (a.length || b.length) { l8.__estilo = { soloMaqueta: a.slice(0, 15), soloApp: b.slice(0, 15), n: [a.length, b.length] }; } }
+          if (process.env.DBG) console.log(nombre, JSON.stringify(l7.abierto), shv.join(','), await p7.evaluate(() => [tab, sheetOpen(), document.querySelectorAll('#view [data-action]').length]));
           rutasConf++; informe.rutas++;
           const hojaN = shv.length ? shv[shv.length - 1] : (l7.abierto.hoja ? '?' : 'pantalla:' + tab);
           const H = informe.hojas[hojaN] = informe.hojas[hojaN] || { rutas: 0, conPerdida: 0 }; H.rutas++;
@@ -203,13 +225,15 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
           else {
             if (l7.donde !== l8.donde) P.seAbre = `v7 ${l7.donde} · v8 ${l8.donde}`;
             const ft = comparar(l7.T, l8.T); const todo8 = cuenta(l8.todo);
-            const movidos = ft.filter(t => t.replace(/ ×\d+$/, '').length >= 4 && todo8.has(t.replace(/ ×\d+$/, ''))), textos = ft.filter(t => !movidos.includes(t));
-            const cifras = textos.filter(t => /\d/.test(t));
-            if (textos.length) P.textos = textos.filter(t => !/\d/.test(t)); if (cifras.length) P.cifras = cifras;
+            const perm = ft.filter(t => PERMITIDO.has(t.replace(/ ×\d+$/, ''))); if (perm.length) P.permitido = perm;
+            const ft2 = ft.filter(t => !PERMITIDO.has(t.replace(/ ×\d+$/, '')));
+            const movidos = ft2.filter(t => sinCtx(t).length >= 4 && todo8.has(sinCtx(t))), textos = ft2.filter(t => !movidos.includes(t));
+            const cifras = textos.filter(t => /\d/.test(sinCtx(t)));
+            if (textos.length) P.textos = textos.filter(t => !/\d/.test(sinCtx(t))); if (cifras.length) P.cifras = cifras;
             if (movidos.length) P.movidos = movidos;
             const fc = comparar(l7.C, l8.C); if (fc.length) P.controles = fc;
             // una cifra que la v8 muestra y la v7 no: la matemática no cambia con el reskin (spec 6v8.5)
-            const nuevas = comparar(l8.T.filter(t => /\d/.test(t)), l7.T.filter(t => /\d/.test(t))); if (nuevas.length) P.cifrasNuevas = nuevas;
+            const nuevas = comparar(l8.T.filter(t => /\d/.test(sinCtx(t))).map(sinCtx), l7.T.filter(t => /\d/.test(sinCtx(t))).map(sinCtx)); if (nuevas.length) P.cifrasNuevas = nuevas;
             const fd = comparar(l7.D, l8.D); if (fd.length) P.dibujos = fd;
             if (P.textos && !P.textos.length) delete P.textos;
             const porque = {}; for (const [k, o] of l8.ocultos) porque[k] = o;
