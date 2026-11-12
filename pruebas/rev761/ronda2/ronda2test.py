@@ -154,17 +154,23 @@ async def leer_nombres(b, st, monto):
     r['sug'] = await pg.evaluate("()=>{try{shExtra();const s=document.querySelector('#xDebt');const v=s?s.options[s.selectedIndex].text:null;closeSheet(true);return v}catch(e){return 'error '+e}}")
     await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(300); await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(250)
     r['ysi'] = await pg.evaluate("()=>document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim()")
-    m = re.search(r'(?:Esa plata va a|That money goes to) (.+?)\.', r['ysi']); r['ysi_va'] = m.group(1) if m else None
+    m = re.match(r'(?:Va a|It goes to) (.+?)\.', r['ysi']); r['ysi_va'] = m.group(1) if m else None   # 6n, T3 y T5: `wi_goes`, la primera línea
     await pg.evaluate("()=>closeSheet(true)")
     await pg.evaluate(JS_PASO, 5); await pg.wait_for_timeout(300)
     r['paso5'] = await pg.evaluate("()=>{const e=document.querySelector('.wz-starts .wz-v');return e?e.textContent.replace(/\\s+/g,' ').trim():null}")
     r['errs'] = errs; await ctx.close(); return r
 
+# Puesta al día (12 nov) · spec 6n (v7.65), T3 y T5: ¿Y si…? va con una línea y cajitas. La línea `wi_goes` es «Va a {name}.» / «It goes to {name}.»
+# (antes «Esa plata va a {name}.» / «That money goes to {name}.»); los meses van en la cajita «Terminás antes» → «1 mes» / «{n} meses» («You finish
+# sooner»), y los intereses en «Menos intereses» → ₡X («Less interest») o, si suben (8e.8), «Más intereses» → ₡X sin signo («More interest»), que aquí
+# se lee como ahorro negativo (el signo se conserva, como antes). Lo que se mide no cambia: la misma deuda, los mismos meses y el mismo ahorro del modelo.
+# Igual que el arreglo de pruebas/rev761/sueltos.py (51374e09).
 def numero_ysi(txt):
-    """«Terminás N mes(es) antes» y «Pagás ₡X menos de intereses» (o en inglés), como números; el signo se conserva."""
-    m = re.search(r'(?:Terminás|You finish) (\d+) (?:mes|meses|month|months) (?:antes|sooner)', txt); antes = int(m.group(1)) if m else 0
-    i = re.search(r'(?:[Pp]agás|pay) ₡(-?[\d,]+) (?:menos de intereses|less in interest)', txt)
-    return antes, (int(i.group(1).replace(',', '')) if i else None)
+    """Las cajitas «Terminás antes» → N mes(es) y «Menos intereses» → ₡X (o «Más intereses», o en inglés), como números; el signo se conserva."""
+    m = re.search(r'(?:Terminás antes|You finish sooner) (\d+) (?:mes|meses|month|months)\b', txt); antes = int(m.group(1)) if m else 0
+    i = re.search(r'(Menos intereses|Less interest|Más intereses|More interest) ₡(-?[\d,]+)', txt)
+    if not i: return antes, None
+    x = int(i.group(2).replace(',', '')); return antes, (-x if i.group(1) in ('Más intereses', 'More interest') else x)
 
 def pagar(debts, pays, rows):
     """«Ya pagué» con lo que pide «Cuánto va a cada deuda» (las filas sin pagar), anotado como la hoja (F._anotar)."""
@@ -296,7 +302,7 @@ async def caso_h2(b, nombre, debts, pays, bud, met, monto, lang='es', esperado=N
         quien, m_antes, m_ahorro = esperado
         mod = ysi_modelo(debts, pays, bud, met, monto, next(d['id'] for d in debts if d['name'] == quien))
         if (mod['meses_antes'], mod['ahorro']) != (m_antes, m_ahorro): f.append(f'[modelo] el modelo da {mod} y el caso espera {(m_antes, m_ahorro)}')
-        if r['ysi_va'] != quien: f.append(f'¿Y si…? «Esa plata va a {r["ysi_va"]}» y el modelo {quien}')
+        if r['ysi_va'] != quien: f.append(f'¿Y si…? «Va a {r["ysi_va"]}» y el modelo {quien}')
         if antes != mod['meses_antes']: f.append(f'H2: ¿Y si…? dice {antes} meses antes y el modelo (planes desde la base, 8e.1) {mod["meses_antes"]}')
         if ahorro is None or abs(ahorro - mod['ahorro']) > 1: f.append(f'H2: ¿Y si…? dice ₡{ahorro} menos de intereses y el modelo (planes desde la base, 8e.1) ₡{mod["ahorro"]}')
     if e9506e3 and r['ysi'] != e9506e3: f.append(f'control: ¿Y si…? cambió respecto de e9506e3: «{e9506e3}» -> «{r["ysi"]}»')
@@ -312,7 +318,7 @@ async def caso_h3(b, nombre, debts, pays, bud, met, monto, disparo=True):
     if dispara != disparo: f.append(f'[modelo] la regla 8e.3 {"se dispara" if dispara else "no se dispara"} (pago {bud}, mínimos {mins}, quitadas {g}, mes 1 {pago1}) y el caso dice lo contrario')
     f6 = nombre_f6(debts, pays, bud, met)
     r = await leer_nombres(b, estado(debts, pays, bud, met), monto)
-    vistos = {'Tu plan «Lo de más va a»': r['tuplan'], '«Me cayó plata extra» marca': r['sug'], '¿Y si…? «Esa plata va a»': r['ysi_va'], 'paso 5 «Empezás por»': r['paso5']}
+    vistos = {'Tu plan «Lo de más va a»': r['tuplan'], '«Me cayó plata extra» marca': r['sug'], '¿Y si…? «Va a»': r['ysi_va'], 'paso 5 «Empezás por»': r['paso5']}
     for k, v in vistos.items():
         if v != f6: f.append(f'H3: {k} {v} y la de F6 (modelo) es {f6}')
     if r['errs']: f.append(f'errores de la página: {r["errs"]}')
@@ -383,8 +389,11 @@ async def main():
             p594 = [pago('p0', 'd0', '2026-10-05', 10001, 675.0), pago('p1', 'd1', '2026-09-20', 12000), pago('p2', 'd2', '2026-10-05', 21000, 8440.0), pago('p3', 'd3', '2026-10-08', 30000, extra=True)]
             await caso_h2(b, 'h2-594 · nombres.py caso 594 (inglés), ¿Y si…? ₡60,000', d594, p594, 53001, 'snowball', 60000, lang='en')
         if corre('c3-34-sin-pagos'):   # control: sin pagos este mes nada cambia (texto de e9506e3, salida del revisor)
+            # Puesta al día (12 nov) · spec 6n, T5, fila «Pago extra que no termina ninguna deuda»: línea «Va a {name}.», cajita «Menos intereses» → {di} y,
+            # con {dm} = 0, abajo «El mes en que terminás todo no cambia.». e9506e3 decía lo mismo en una frase: «Esa plata va a Moto Verde. Pagás ₡1,727
+            # menos de intereses. El mes en que terminás todo no cambia.». La deuda, el número y la frase del mes son los de e9506e3.
             await caso_h2(b, 'c3 · control: caso 34 sin pagos este mes', [V34, A34, M34], [], 241000, 'snowball', 15000, esperado=('Moto Verde', 0, 1727),
-                          e9506e3='Esa plata va a Moto Verde. Pagás ₡1,727 menos de intereses. El mes en que terminás todo no cambia.')
+                          e9506e3='Va a Moto Verde. Menos intereses ₡1,727 El mes en que terminás todo no cambia.')
         # ---------------- H3 (8e.3)
         if corre('h3-34'):
             await caso_h3(b, 'h3-34 · caso 34 con la quitada: las cuatro nombran la de F6', [V34, A34, M34], Q34 + [PM34], 241000, 'snowball', 15000)
