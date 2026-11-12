@@ -3,10 +3,10 @@
 390 × 844, en inglés (S.lang = 'en'), de día. Riteve marcado el 28 oct 2026 con «El que pasó», reloj 15 dic 2026.
   · el diccionario tiene yv_again_q, yv_again_yes y yv_again_no en I18N.es y en I18N.en (las claves que nombra 6t.6); yv_again_yes y
     yv_again_no dicen lo de 6t.6 en los dos idiomas; yv_again_q es distinta en los dos;
-  · «I already paid it» → la línea exacta «You already logged the Sep 2026 one on October 28, 2026. Is this another payment?» ({month} de
-    months_abbr en inglés, «Sep»; {date} de fmtLong en inglés) y los botones «Yes, it's another one» / «No, it's the same one»;
-    nada del español de 6t.6 en la hoja;
-  · «Yes, it's another one»: guarda paid = hoy sin next, el aviso en inglés (yv_paid_toast) y la hoja del gasto dice «Paid ✓».
+  · «I already paid it» → la línea exacta «You already marked Sep 2026 as paid on October 28, 2026. Is this a new payment?» ({month} de
+    months_abbr en inglés, «Sep»; {date} de fmtLong en inglés) y los botones «Yes, it's new» / «No, same one» (el inglés de 6bh.5, v7.109, que
+    reemplaza el de 6t.6; está en _v7703.py); nada del español de 6t.6 en la hoja;
+  · «Yes, it's new»: guarda paid = hoy sin next, el aviso en inglés (yv_paid_toast) y la hoja del gasto dice «Paid ✓».
 El apóstrofo se compara sin distinguir ' de ’ (6t.6 escribe «it's»; cualquiera de los dos es la misma frase).
 Con la v7.70.1 y la v7.70.2 falla (no hay pregunta ni claves).
 """
