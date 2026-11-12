@@ -150,6 +150,7 @@ python v7115/b1_logro_hoja.py      # v7.115 (spec 6br.2, B-1): un logro nunca se
 python v7115/b2_cuota_sube.py      # v7.115 (spec 6bs.4 puntos 3 y 4, B2): al cambiar la cuota, F y a con la cuota del campo en «Cambiar», Armá tu plan y la línea (usa assert)
 python v7115/b3_ics_absurdo.py     # v7.115 (spec 6bs.3 punto 7, B3): el .ics no escribe avisos después del año 9999 (usa assert)
 python v7115/v1_pagado_mes.py      # v7.115 (spec 6bt, V-1): la fila pagada dice el mes cuando el pago es de otro mes, en las 5 filas, ES y EN, 320/390/440 (usa assert; correr también con la letra angosta)
+python v7115/logro_una_vez.py     # v7.115 (spec 6bq.3, «una sola vez»): un logro escondido por una hoja o confirmación vuelve una sola vez; una salida de menos de 300 ms no cuenta (usa assert)
 python v7112/ics_monto.py  # el monto de cada recordatorio del calendario (K063) y la suscripción webcal (spec 6ab.2, 6bs.9)
 python v785/calendario.py  # el monto de cada recordatorio del calendario (K063) y la suscripción webcal (spec 6ab.2, 6bs.9)
 python v782test.py       # v7.82 (spec 6w): «Tu lista» en Progreso, el ahorro en Progreso, «Ver los {n} gastos del año», «Se va primero» en Hoy y la fila «Tus logros»; la escribió otro agente desde la spec, falla con la v7.81 (usa assert, reloj fijo; correr también con la letra angosta)
