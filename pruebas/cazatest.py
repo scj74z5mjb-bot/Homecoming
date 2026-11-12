@@ -11,6 +11,7 @@
 # Uso: CHROME=... python cazatest.py [N] [semilla] [hilos]   sin N corre tres tandas: 40 normales (semilla 1000), 20 con pagos chicos que obligan
 #      a «Usar» (NEEDY, semilla 3000) y 20 que terminan con «Revisar mi plan» sin tocar nada (REVISAR_IGUAL, semilla 4000).
 #      APPDIR=carpeta (o APP) para otra copia de la app; CAZA_OUT=archivo.json guarda el guion y las diferencias de cada escenario.
+#      Al final corre siempre un guion fijo de K-2 a con «Me cayó plata extra» a «Faltan de anotar» (scenario_k2a_extra): la plata extra no entra en el tope.
 # Con 475c08b (v7.55 antes de los arreglos) falla: el paso 5 no cuenta «Faltan de anotar» y lo guardado no es lo que dijo.
 import asyncio, json, os, random, sys, datetime, functools, threading, re, traceback, socket, tempfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -196,8 +197,8 @@ def new_debt(e, M):
     return dict(name=f'{"Tarjeta" if ty == "card" else "Préstamo"} {k}', type=ty, balance=bal, apr=apr, min=mn, due=r.randint(1, 28), ins=0)
 
 
-async def op_add(pg, e, M):
-    d = new_debt(e, M)
+async def op_add(pg, e, M, d=None):
+    d = d or new_debt(e, M)   # d: una deuda fija (guion de K-2 a)
     js = """d=>{H.click('edit',{});document.querySelector('#dType [data-v='+d.type+']').click();H.set('dName',d.name);
       if(d.type==='cuotas'){H.set('dMin',String(d.min));H.set('dLeft',String(d.left));}else{H.set('dBal',String(d.balance));H.set('dApr',String(d.apr));H.set('dMin',String(d.min));}
       H.set('dDue',String(d.due));const ids0=new Set(S.debts.map(x=>x.id));H.q('[data-action=debt-save]');const n=S.debts.filter(x=>!ids0.has(x.id));return n.length?n[0].id:null;}"""
@@ -223,16 +224,17 @@ def live_debts(M):
     return L
 
 
-async def op_pay(pg, e, M, extra=False):
+async def op_pay(pg, e, M, extra=False, fijo=None):
+    """fijo=(a cuál, monto, intereses): un pago fijo en vez de uno al azar (guion de K-2 a); a cuál es 'onb' o el id de una deuda tuya."""
     L = live_debts(M)
     if not L:
         return
-    kind, did = e.r.choice(L)
+    kind, did = e.r.choice(L) if fijo is None else [x for x in L if fijo[0] in x][0]
     bal = M.onb['balance'] if kind == 'onb' else [d for d in M.own if d['id'] == did][0]['balance']
     r = e.r
     if extra:
-        amt = rnd_amount(r, M.cur, bal * .05, bal * r.choice([.3, .8, 1.0]))
-        amt = min(amt, bal) if r.random() < .8 else bal
+        amt = rnd_amount(r, M.cur, bal * .05, bal * r.choice([.3, .8, 1.0])) if fijo is None else fijo[1]
+        amt = (min(amt, bal) if r.random() < .8 else bal) if fijo is None else amt
         if amt <= 0:
             return
         await pg.evaluate("""a=>{H.click('extra');const s=document.getElementById('xDebt');s.value=a.id;s.dispatchEvent(new Event('change',{bubbles:true}));H.set('xAmt',a.v);H.q('[data-action=extra-confirm]');}""", {'id': did, 'v': s(amt)})
@@ -247,6 +249,8 @@ async def op_pay(pg, e, M, extra=False):
         if ty == 'cuotas':
             tot = min(tot, bal)   # v7.58 · arreglo 9 (6l S): en una compra a cuotas «Ya pagué» no deja anotar más que el saldo (la hoja avisa y no guarda)
         it = 0 if r.random() < .6 or ty == 'cuotas' else rnd_amount(r, M.cur, 0, tot * .3)
+        if fijo is not None:
+            tot, it = fijo[1], fijo[2]
         await pg.evaluate("""a=>{H.click('pay',{id:a.id,amount:a.t});if(document.getElementById('pInt'))H.set('pInt',a.i);H.q('[data-action=pay-confirm]');{const pa=document.querySelector('#sheet [data-action=pay-all][data-v="0"]');if(pa)pa.click();}S.payments.forEach(p=>{delete p.pre;});dropOnb();save();}""", {'id': did, 't': s(tot), 'i': s(it)})   # v7.70.2 · spec 6t.4 B: si sale «¿Pagaste todo?», «No, me falta pagar» (lo de antes; el modelo no lleva la marca all:1). v7.59: el modelo es anterior a 6l S D1 (un pago antes del plan marcado pre:1 cubre el mes o pregunta «¿A qué deuda fue?»); D1 lo prueban v759test.py y mathcheck.py. Aquí el pago cuenta como siempre
         await wait(pg, 320); await close_sheets(pg)
         pr = tot - it
@@ -803,6 +807,54 @@ async def scenario(b, url, seed):
     return e
 
 
+# K-2 a, detalle 1 (spec 6l, «Cambia en la v7.114»; Revisión del 12 nov, f8): «el tope min(saldo, …) usa el saldo con que empezó el mes (saldo + los pagos
+# normales a ella de este mes, adelanto incluido; la plata extra no, porque ya bajó lo que debe)». En las tres tandas al azar ningún escenario cae ahí
+# (plata extra a «Faltan de anotar» que le deje menos saldo que su pago): pasaban igual con un modelo que sumaba la plata extra al tope. Este guion es fijo
+# y los números esperados están hechos a mano desde el spec, con su ejemplo (bienvenida ₡850,000 y ₡60,000; anotás ₡800,000; faltan ₡50,000):
+#   pago = redondeo(60,000 × 50,000 ÷ 850,000) = ₡3,529
+#   «Me cayó plata extra» ₡47,000 a ella → le quedan ₡3,000; el tope es ₡3,000 (la plata extra no entra) → pago ₡3,000   (si entrara: ₡3,529)
+#   «Ya pagué» ₡1,000 a ella, este mes  → le quedan ₡2,000; el tope es 2,000 + 1,000 = ₡3,000 (el pago normal sí entra) → pago ₡3,000
+# Se comparan la app y el modelo entre sí (compare) y cada uno con esos números.
+K2A_EXTRA = [('agregar', 50000, 3529), ('extra', 3000, 3000), ('pago', 2000, 3000)]
+
+
+async def scenario_k2a_extra(b, url):
+    e = Esc('k2a-extra')
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}, locale='es-CR', service_workers='block')
+    pg = await ctx.new_page()
+    errs = []
+    pg.on('pageerror', lambda x: errs.append(str(x)))
+    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+    try:
+        await pg.goto(url); await wait(pg, 150)
+        await pg.evaluate(HELP)
+        M = Modelo(850000, 60000, '₡')
+        await onboard(pg, e, M, 2500000)
+        compare(e, M, await state(pg), 'bienvenida')
+        for paso, saldo, pago in K2A_EXTRA:
+            if paso == 'agregar':
+                await op_add(pg, e, M, dict(name='Tarjeta 1', type='card', balance=800000, apr=24, min=40000, due=10, ins=0))
+            elif paso == 'extra':
+                await op_pay(pg, e, M, extra=True, fijo=('onb', 47000, 0))
+            else:
+                await op_pay(pg, e, M, fijo=('onb', 1000, 0))
+            O = app_faltan(await state(pg))
+            app = [O[0]['balance'], O[0]['min']] if O else None
+            mod = [M.onb['balance'], M.onb['min']] if M.onb else None
+            if mod != [saldo, pago]:
+                e.D('k2a_extra_modelo', paso_guion=paso, modelo=mod, spec=[saldo, pago])
+            if app != [saldo, pago]:
+                e.D('k2a_extra_app', paso_guion=paso, app=app, spec=[saldo, pago])
+        if len(e.log) != 4 or e.n_checks != 4:   # bienvenida + los tres pasos: si alguno no se hizo, el guion no midió nada
+            e.D('k2a_extra_guion_incompleto', guion=list(e.log), comparaciones=e.n_checks)
+    except Exception as x:
+        e.D('excepcion', err=traceback.format_exc()[-1500:])
+    if errs:
+        e.D('errores_consola', errs=errs[:5])
+    await ctx.close()
+    return e
+
+
 async def tanda(b, url, N, s0, par, env):
     for k in ('NEEDY', 'REVISAR_IGUAL'):
         os.environ.pop(k, None)
@@ -834,6 +886,10 @@ async def main():
                               'escenarios_con_diferencias': len(bad), 'semillas_con_diferencias': [e.seed for e in bad][:20],
                               'flags': sorted({f for e in r for f in e.flags})}, ensure_ascii=False)); sys.stdout.flush()
             res += r
+        ek = await scenario_k2a_extra(b, url)   # siempre, también con N y semilla
+        print(json.dumps({'tanda': 'K-2 a con plata extra (guion fijo)', 'comparaciones': ek.n_checks, 'esperado_spec': K2A_EXTRA, 'guion': ek.log,
+                          'escenarios_con_diferencias': int(bool(ek.diffs)), 'diferencias': ek.diffs}, ensure_ascii=False, default=str)); sys.stdout.flush()
+        res.append(ek)
         await b.close()
     kinds = {}
     for e in res:
