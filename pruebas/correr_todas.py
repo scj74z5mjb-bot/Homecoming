@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Corre la lista completa de pruebas de CLAUDE.md (sección «Pruebas») en N tandas a la vez y reporta «X de Y».
+
+Uso (desde pruebas/):
+  python3 correr_todas.py                 # 3 tandas, todas las pruebas de la lista
+  N=1 python3 correr_todas.py             # en serie (para medir cuánto se gana)
+  SOLO=mathcheck.py,v725test.py python3 correr_todas.py
+  ANGOSTA=1 ...                           # además corre las de medidas con FONTCONFIG_FILE=letra-angosta.conf (CLAUDE.md)
+  SALIDA=carpeta                          # donde quedan el JSON y la salida de cada prueba (por defecto /tmp/pruebas-<hora>)
+  TOPE=seg                                # tiempo máximo por prueba (por defecto 3600)
+
+Ojo (CLAUDE.md): varias pruebas imprimen JSON y no usan assert; salir con 0 no alcanza. Este script guarda la salida
+entera de cada una para leerla, y marca «ver» las que salen con 0 sin la palabra assert en su código.
+Las pruebas se corren desde la carpeta de este archivo, así que miden la app de ../app/index.html de esta copia.
+"""
+import os, re, sys, json, time, subprocess
+from concurrent.futures import ThreadPoolExecutor
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+CLAUDE = os.path.join(AQUI, '..', 'CLAUDE.md')
+MEDIDAS = ['achtest.py', 'etiquetadtest.py', 'rtest.py', 'botonestest.py', 'margenestest.py', 'v710.py', 'tuitest.py']
+
+
+def lista():
+    s = open(CLAUDE, encoding='utf-8').read()
+    i = s.index('## Pruebas'); a = s.index('```', i); b = s.index('```', a + 3)
+    out = []
+    for l in s[a:b].splitlines():
+        m = re.match(r'^python3? (\S+\.py)', l.strip())
+        if m and m.group(1) not in out:
+            out.append(m.group(1))
+    return out
+
+
+def correr(item, salida, tope):
+    nombre, env_extra = item
+    env = dict(os.environ); env.update(env_extra)
+    env.setdefault('CHROME', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome')
+    log = os.path.join(salida, nombre.replace('/', '__') + ('.angosta' if env_extra else '') + '.txt')
+    t0 = time.time()
+    try:
+        with open(log, 'w') as f:
+            p = subprocess.run([sys.executable, nombre], cwd=AQUI, env=env, stdout=f, stderr=subprocess.STDOUT, timeout=tope)
+        code = p.returncode
+    except subprocess.TimeoutExpired:
+        code = 'tope'
+    seg = round(time.time() - t0, 1)
+    txt = open(log, errors='replace').read()
+    fuente = open(os.path.join(AQUI, nombre), errors='replace').read() if os.path.exists(os.path.join(AQUI, nombre)) else ''
+    usa_assert = 'assert' in fuente or 'sys.exit(1)' in fuente or 'exit(1)' in fuente
+    estado = 'pasa' if code == 0 and usa_assert else ('ver' if code == 0 else 'falla')
+    if code == 0 and re.search(r'\bFAIL|\bFALLA\b|Traceback', txt):
+        estado = 'ver'
+    return {'prueba': nombre + (' (letra angosta)' if env_extra else ''), 'codigo': code, 'segundos': seg, 'estado': estado,
+            'log': log, 'final': txt[-600:]}
+
+
+def main():
+    n = int(os.environ.get('N', '3')); tope = int(os.environ.get('TOPE', '3600'))
+    salida = os.environ.get('SALIDA') or '/tmp/pruebas-' + time.strftime('%H%M%S')
+    os.makedirs(salida, exist_ok=True)
+    L = lista()
+    solo = [x for x in os.environ.get('SOLO', '').split(',') if x]
+    if solo:
+        L = [x for x in L if x in solo]
+    items = [(x, {}) for x in L]
+    if os.environ.get('ANGOSTA'):
+        items += [(x, {'FONTCONFIG_FILE': os.path.join(AQUI, 'letra-angosta.conf')}) for x in L if x in MEDIDAS]
+    # las largas primero, para que las tandas terminen parejo
+    largas = ['tourtest.py', 'v766test.py', 'v7114/p006test.py', 'v759test.py', 'v6bz/sugerir.py', 'v760test.py', 'v760b.py']
+    items.sort(key=lambda it: 0 if it[0] in largas else 1)
+    t0 = time.time(); res = []
+    print(f'{len(items)} corridas en {n} tandas; salida en {salida}', flush=True)
+    with ThreadPoolExecutor(max_workers=n) as ex:
+        for r in ex.map(lambda it: correr(it, salida, tope), items):
+            res.append(r); print(f"[{len(res)}/{len(items)}] {r['estado']:5} {r['segundos']:>7}s  {r['prueba']}", flush=True)
+    total = round(time.time() - t0)
+    resumen = {k: sum(1 for r in res if r['estado'] == k) for k in ('pasa', 'ver', 'falla')}
+    inf = {'tandas': n, 'segundos_total': total, 'corridas': len(res), 'resumen': resumen, 'resultados': res}
+    json.dump(inf, open(os.path.join(salida, 'resultado.json'), 'w'), ensure_ascii=False, indent=1)
+    print(f"{resumen['pasa']} de {len(res)} pasan · {resumen['ver']} salen con 0 sin assert o con «FAIL» en la salida (leer) · {resumen['falla']} fallan · {total} s con {n} tandas")
+
+
+if __name__ == '__main__':
+    main()
