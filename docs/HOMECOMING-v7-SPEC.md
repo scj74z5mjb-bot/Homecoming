@@ -5379,6 +5379,9 @@ Wilmer, 12 nov 20:10:03Z, a la pregunta «¿Empezamos a construir la v8 ya, en u
 | 9 | Ese título mide 22/600 desde 390 px de ancho y 17/600 más angosto | 19:58:22Z, «si apruebo todos los después» | `vidrio-encabezado-390.css` |
 | 10 | Dentro de las hojas oscuras, los 12 colores de las deudas usan su tono de noche, también de día (no cambia cuáles son) | tarjeta «Colores claros, los de noche» 18:14:08Z | MEDIDAS «Ronda 9» |
 | 11 | «Lo que debés, deuda por deuda»: el centro del anillo (6v8.3) y la fila resaltada en blanco al 12 % | 19:58:22Z | MEDIDAS «Ronda 7» y «Ronda 10» |
+| 12 | Hoja de un gasto del año y sus estados (pagado, «Cambiar», «¿De cuál {mes}…?», una sola vez): monto 28/700 arriba del bloque con «Monto» debajo, «Cambiar» como texto, el recibo a la derecha del título (96 × 72), cajitas y formulario con los tonos de la hoja oscura | tarjeta «Sí, así» 21:54:41Z | PASE fila 12 |
+| 13 | Un solo título para toda hoja que sube desde abajo: 22/600 desde 390 px, 17/600 más angosto | va con la fila 12 | `vidrio-titulo-hojas.css` |
+| 14 | **«Todas desde ya»**: el sistema de 6v8.4 se aplica desde ya a todas las pantallas y hojas; cada una sin maqueta propia lleva la regla de su familia; Wilmer vota por familia antes de que entre a la beta | tarjeta 21:54:11Z; «pasar todo a vidrio… y después… el reacomodo» 21:55:25Z | 6v8.8 |
 
 ### 6v8.2 · Lo que cambia de lugar (todo dentro de la misma pantalla)
 - **Reemplaza 6m.11.** «¿Cómo funciona esta pantalla?» deja de ser la fila del final de las cuatro pestañas. Es un botón «?» en la barra de arriba, a la izquierda del engranaje: 44 × 44 px de toque, 8 px del engranaje, el texto `ct_help` como nombre accesible. Abre el mismo recorrido con los mismos pasos. No sale en hojas, Ajustes, bienvenida ni Armá tu plan. La fila «Ver el recorrido otra vez» de Ajustes no cambia.
@@ -5397,6 +5400,9 @@ Letra: Bricolage Grotesque (cifras y marca) y Plus Jakarta Sans (lo demás), emb
 1. `pruebas/v8/sinperdidas.cjs`: recorre la v7.114 y la v8 a la vez con los mismos toques (pestañas, cada toque, un segundo nivel de toques con los datos «base», y cada hoja con sus campos vaciados para el estado con error), en los 8 estados (los 7 ejemplos y vacío). Falla si algo que se ve en la v7 no se ve en la v8 (texto, cifra, campo, botón, dibujo), si un toque de la v7 no existe en la v8, si se abre otra cosa, o si la v8 muestra una cifra que la v7 no muestra. Lo que se mueve fuera de la hoja se lista aparte. Las únicas excepciones son las de 6v8.6. Informe: «X de Y hojas y pantallas sin pérdidas».
 2. Todas las pruebas de CLAUDE.md, con «X de Y». Las que fallan por un cambio visual aprobado se actualizan citando la fila de 6v8.1; ninguna cifra esperada cambia.
 3. Medir en 320, 360, 375, 390, 393, 402, 414, 430 y 440 px, de día y de noche, con los estados tocados.
+4. El contraste de `sinperdidas.cjs` se mide en la captura para lo que está a la vista (un fondo puede venir de un `::before`, de un hermano o de una capa fija), con la caja y el color de la letra leídos junto a la captura y sin animaciones corriendo; lo de fuera de la vista, por los fondos de los padres (cada color de un degradado). El texto que pone el CSS (`content:`) cuenta como texto; letra con alfa efectivo menor a 0,25 cuenta como escondida.
+5. `pruebas/v8/recorrido.cjs`: la app borra callada un paso del recorrido si su selector no encuentra nada; la prueba corre cada recorrido (8 estados, 320/390/440, día y noche) y falla si un paso de la v7.114 se pierde, no se ve o el hueco no lo cubre.
+6. `pruebas/v8/atras.cjs`: en cada toque de cada pestaña y del encabezado que abre algo, atrás vuelve a donde estabas, una hoja abierta desde otra vuelve a la primera, y adelante y atrás no rompen; separa lo que la v7.114 ya hacía mal.
 
 ### 6v8.6 · Lo que se deja de ver a propósito (lista cerrada)
 - La fila «¿Cómo funciona esta pantalla? ›» del final de cada pestaña: pasa al «?» (fila 6).
@@ -5407,7 +5413,12 @@ Todo lo demás que la prueba encuentre es una pérdida y vuelve a Wilmer.
 
 ### 6v8.7 · Lo que no está aprobado (no se construye)
 La hoja de un gasto del año (ronda 11); «Ya pagué» y la hoja de una deuda medidas con las filas 7 a 10; bienvenida, las 3 preguntas y Armá tu plan; las demás hojas, Ajustes, respaldo, logros, álbum, recorrido, confirmaciones y avisos; los dos arreglos de Tu plata a 320 px que trae `vidrio-espacios.css`; dónde vuelve el arte en las hojas; los textos repetidos; el fondo que se mueve (solo app nativa). P045 y K082: nada más que lo de 6v8.2 (Tablero, `/mnt/project-files/tablero/2026-11-12-p045-k082-lo-aprobado.md`).
-**Pendiente de Wilmer:** si el sistema de 6v8.4 (letra, colores, hojas oscuras) se aplica desde ya a las pantallas y hojas que todavía no tienen voto propio, o si esas quedan como en la v7.114 hasta su voto.
+Decidido (fila 14): el sistema se aplica desde ya a todo; lo de esta lista que es estilo entra por familia (6v8.8). Sigue sin construirse lo que mueve funciones (P045, después y con voto) y lo que quita dibujos («el sobreuso de imágenes… tiene que irse», Wilmer 21:55:25Z: va con el reacomodo).
+
+### 6v8.8 · Toda la app en Vidrio (fila 14), por familia
+- **Ajustes** lleva la regla de las hojas de pantalla completa (filas 7, 8 y 9): el fondo de la hoja oscura con el brillo, igual de día y de noche; los tokens de la hoja oscura y, de día, los de noche (6v8.4); título 22/600 desde 390 px y 17/600 más angosto, debajo de «‹ Atrás»; la barra de arriba es la misma superficie. No cambia texto, cifra ni orden.
+- **Bienvenida, las 3 preguntas, Armá tu plan y las hojas con campos**: las diseña el hilo de diseño (tanda 1); entran a la rama cuando ese hilo las da por listas y `sinperdidas.cjs` pasa. Mientras tanto quedan como en la 7.114, con la barra índigo de arriba y sin resplandor detrás (antes quedaba el resplandor de la pestaña anterior detrás de filas y títulos: 1,9:1 de día).
+- Cada pantalla o hoja que una familia cubre se mide con las pruebas de 6v8.5; lo que se pierda vuelve a Wilmer.
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
