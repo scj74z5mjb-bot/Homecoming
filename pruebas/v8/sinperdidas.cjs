@@ -182,11 +182,8 @@ const LEER = () => {
       const fs = parseFloat(s.fontSize), grande = fs >= 24 || (fs >= 18.66 && parseInt(s.fontWeight) >= 700);
       { const rg = document.createRange(); rg.selectNodeContents(n); const b = rg.getBoundingClientRect();
         if (b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth && b.width >= 2 && b.height >= 2) { window.__VIS.push(n); vista.push({ t: t.slice(0, 40), c, grande }); continue; } }
-      const bs = fondos(el);
-      if (!bs) { if (sinMedir.length < 40) { window.__MID.push(n); sinMedir.push({ i: window.__MID.length - 1, t: t.slice(0, 40), c, grande }); } continue; }
-      let r = 99; for (const b of bs) { const cc = [c[0] * c[3] + b[0] * (1 - c[3]), c[1] * c[3] + b[1] * (1 - c[3]), c[2] * c[3] + b[2] * (1 - c[3])];
-        const L1 = lum(cc), L2 = lum(b); r = Math.min(r, (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05)); }
-      if (r < (grande ? 3 : 4.5)) bajo.push(t.slice(0, 40) + '  ' + r.toFixed(2) + ':1'); } }
+      // fuera de la vista también se mide en la captura (los fondos de los padres no ven el vidrio ni lo que hay detrás de una hoja translúcida)
+      if (sinMedir.length < 400) { window.__MID.push(n); sinMedir.push({ i: window.__MID.length - 1, t: t.slice(0, 40), c, grande }); } else ocultos.push([t.slice(0, 40), 'contraste-sin-medir']); } }
   const abierto = { pantalla: (typeof setScr !== 'undefined' && !!setScr) || (typeof wiz !== 'undefined' && !!wiz), hoja: !!sh, conf: !!conf, sheetHash: sh ? (document.getElementById('sheetBody') || sh).innerText.length : 0 };
   return { donde, T, C, D, ocultos, todo, abierto, tab: window.tab, bajo, sinMedir, vista };
 };
@@ -210,9 +207,11 @@ async function medirPixeles(pg, l) {
       const col = c => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return d[3] ? [d[0] * 255 / d[3], d[1] * 255 / d[3], d[2] * 255 / d[3], d[3] / 255] : [0, 0, 0, 0]; };
       return (window.__VIS || []).map(n => { if (!n.isConnected) return null; const rg = document.createRange(); rg.selectNodeContents(n); const b = rg.getBoundingClientRect();
         let op = 1; for (let e = n.parentElement; e && e.nodeType === 1; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity);
-        const c = col(getComputedStyle(n.parentElement).color); c[3] *= op; return { x: b.left, y: b.top, w: b.width, h: b.height, c }; }); });
+        const hx = b.left + b.width / 2, hy = b.top + b.height / 2, hit = (hx >= 0 && hy >= 0 && hx < innerWidth && hy < innerHeight) ? document.elementFromPoint(hx, hy) : null, el0 = n.parentElement, tapado = !hit || !(hit === el0 || el0.contains(hit) || hit.contains(el0)); const c = col(getComputedStyle(n.parentElement).color); c[3] *= op; return { x: b.left, y: b.top, w: b.width, h: b.height, c, tapado }; }); });
     const quieto = () => pg.evaluate(() => document.getAnimations().filter(a => { if (a.playState !== 'running') return false; try { return isFinite(a.effect.getComputedTiming().endTime); } catch (e) { return false; } }).length === 0);
     let png = null, r1 = null, r2 = null;
+    // el recorrido se mueve con requestAnimationFrame (no sale en getAnimations): con el recorrido abierto se espera a que termine el viaje
+    if (await pg.evaluate(() => { try { return typeof tourI === 'number' && tourI >= 0; } catch (e) { return false; } })) await pg.waitForTimeout(1500);
     for (let intento = 0; intento < 4 && !png; intento++) {
       for (let k = 0; k < 20 && !(await quieto()); k++) await pg.waitForTimeout(100);
       r1 = await cajas();
@@ -223,19 +222,38 @@ async function medirPixeles(pg, l) {
     }
     if (!png) l.noMedidos = l.vista.map(x => x.t + '  (se movía o no hubo captura)');
     else l.vista.forEach((x, i) => { const r = r2[i]; if (!r || r.w < 2 || r.h < 2 || r.y < 0 || r.y + r.h > png.height) { (l.noMedidos = l.noMedidos || []).push(x.t + '  (fuera)'); return; }
-      const ra = razon(png, 0, 0, { ...x, c: r.c, r }); l.medidosEnPixeles++; if (ra < (x.grande ? 3 : 4.5)) l.bajo.push(x.t + '  ' + ra.toFixed(2) + ':1'); });
+      if (r.tapado) { (l.tapados = l.tapados || []).push(x.t); return; } // tapado por la barra, las pestañas o la máscara del recorrido: no se mide
+      const ra = razon(png, 0, 0, { ...x, c: r.c, r }); l.medidosEnPixeles++; if (process.env.DBGPX && ra < 1.5) (l.dbg = l.dbg || []).push({ t: x.t, metodo: 'vista', r, ra }); if (ra < (x.grande ? 3 : 4.5)) l.bajo.push(x.t + '  ' + ra.toFixed(2) + ':1'); });
   }
   if (!l.sinMedir || !l.sinMedir.length) return;
-  for (const x of l.sinMedir) {
-    const r = await pg.evaluate(i => { const n = window.__MID[i]; if (!n || !n.isConnected) return null; const rg = document.createRange(); rg.selectNodeContents(n);
-      let b = rg.getBoundingClientRect(); if (b.top < 0 || b.bottom > innerHeight) { n.parentElement.scrollIntoView({ block: 'center' }); b = rg.getBoundingClientRect(); }
-      return { x: Math.max(0, b.left), y: Math.max(0, b.top), w: Math.min(innerWidth, b.right) - Math.max(0, b.left), h: Math.min(innerHeight, b.bottom) - Math.max(0, b.top) }; }, x.i);
-    if (!r || r.w < 2 || r.h < 2) continue;
-    let png; try { png = PNG.sync.read(await pg.screenshot({ clip: r, animations: 'disabled', scale: 'css', timeout: 5000 })); }
-    catch (e) { (l.noMedidos = l.noMedidos || []).push(x.t + '  (' + String(e.message).split('\n')[0].slice(0, 60) + ')'); continue; }
-    const ra = razon(png, r.x, r.y, { ...x, r: { x: r.x, y: r.y, w: r.w, h: r.h } });
-    l.medidosEnPixeles++; if (ra < (x.grande ? 3 : 4.5)) l.bajo.push(x.t + '  ' + ra.toFixed(2) + ':1');
+  // por páginas: se lleva al medio de la vista el primero que falta (desplazamiento instantáneo), se espera a que nada se mueva, una captura,
+  // y se miden todos los que quedaron enteros a la vista; hasta 30 páginas
+  const pend = new Set(l.sinMedir.map((x, k) => k));
+  const cajasM = () => pg.evaluate(ids => { const cx = (window.__CX2 = window.__CX2 || Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true }));
+    const col = c => { cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return d[3] ? [d[0] * 255 / d[3], d[1] * 255 / d[3], d[2] * 255 / d[3], d[3] / 255] : [0, 0, 0, 0]; };
+    return ids.map(i => { const n = window.__MID[i]; if (!n || !n.isConnected) return null; const rg = document.createRange(); rg.selectNodeContents(n); const b = rg.getBoundingClientRect();
+      let op = 1; for (let e = n.parentElement; e && e.nodeType === 1; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity);
+      const hx = b.left + b.width / 2, hy = b.top + b.height / 2, hit = (hx >= 0 && hy >= 0 && hx < innerWidth && hy < innerHeight) ? document.elementFromPoint(hx, hy) : null, el0 = n.parentElement, tapado = !hit || !(hit === el0 || el0.contains(hit) || hit.contains(el0)); const c = col(getComputedStyle(n.parentElement).color); c[3] *= op; return { x: b.left, y: b.top, w: b.width, h: b.height, c, vh: innerHeight, vw: innerWidth, tapado }; }); }, l.sinMedir.map(x => x.i));
+  for (let pag = 0; pag < 30 && pend.size; pag++) {
+    const k0 = pend.values().next().value;
+    const ok = await pg.evaluate(i => { const n = window.__MID[i]; if (!n || !n.isConnected) return false; n.parentElement.scrollIntoView({ block: 'center', behavior: 'instant' }); return true; }, l.sinMedir[k0].i);
+    if (!ok) { pend.delete(k0); (l.noMedidos = l.noMedidos || []).push(l.sinMedir[k0].t + '  (ya no está)'); continue; }
+    let a = await cajasM(), png = null, b = null;
+    for (let intento = 0; intento < 12; intento++) { await pg.waitForTimeout(90); b = await cajasM();
+      const quieto = a.every((q, j) => !q || !b[j] || (Math.abs(q.x - b[j].x) < 0.5 && Math.abs(q.y - b[j].y) < 0.5 && q.c.every((v, m) => Math.abs(v - b[j].c[m]) < (m < 3 ? 2 : 0.02))));
+      a = b; if (quieto) break; }
+    try { png = PNG.sync.read(await pg.screenshot({ scale: 'css', timeout: 8000 })); } catch (e) { png = null; }
+    const c2 = await cajasM();
+    const enVista = j => { const r = c2[j]; return r && !r.tapado && r.w >= 2 && r.h >= 2 && r.y >= 0 && r.x >= 0 && r.y + r.h <= Math.min(r.vh, png ? png.height : 0) && r.x + r.w <= r.vw; };
+    let medidos = 0;
+    for (const k of [...pend]) { if (!png || !enVista(k)) continue; const r = c2[k], q = b && b[k];
+      if (q && (Math.abs(q.x - r.x) > 1 || Math.abs(q.y - r.y) > 1)) continue; // se movió durante la captura: otra página
+      const x = l.sinMedir[k]; const ra = razon(png, 0, 0, { ...x, c: r.c, r });
+      if (process.env.DBGPX && ra < 1.5) (l.dbg = l.dbg || []).push({ t: x.t, metodo: 'pagina', r, ra });
+      l.medidosEnPixeles++; if (ra < (x.grande ? 3 : 4.5)) l.bajo.push(x.t + '  ' + ra.toFixed(2) + ':1'); pend.delete(k); medidos++; }
+    if (!medidos) { pend.delete(k0); (l.noMedidos = l.noMedidos || []).push(l.sinMedir[k0].t + '  (no quedó entero a la vista)'); }
   }
+  for (const k of pend) (l.noMedidos = l.noMedidos || []).push(l.sinMedir[k].t + '  (más de 30 páginas)');
 }
 const ESTILO = () => {
   const conf = document.querySelector('#confirm.open'), sh = document.querySelector('#sheet.open');
@@ -351,6 +369,7 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
           }
           if (l8 && l8.__estilo) P.estilo = l8.__estilo;
           const perdida = P.contraste || P.estilo || P.toqueQueFalta || P.seAbre || P.textos || P.cifras || P.cifrasNuevas || P.controles || P.dibujos;
+          if (process.env.DBGPX && l8 && l8.dbg) console.log(nombre, JSON.stringify(l8.dbg.filter(d => d.ra < 1.5)).slice(0, 600));
           if (perdida) { informe.conPerdida++; H.conPerdida++; informe.perdidas.push(P); }
           else if (P.movidos) informe.perdidas.push(P);
           // hijos: si este paso abrió algo nuevo (hoja, confirmación) o cambió de pantalla, se recorren sus toques
