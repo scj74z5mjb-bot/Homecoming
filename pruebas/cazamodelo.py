@@ -10,8 +10,9 @@
 #  R2 (Q 23) lo que falta = o0 − lo pagado a ella − Σ saldos al anotar (b0).
 #  R3 (Q arreglos) lo pagado nunca vuelve como deuda: corregir un saldo corre b0 por la diferencia (saldo nuevo − saldo anterior);
 #     quitar una deuda a la que le pagaste hace crecer «Faltan de anotar» solo con lo que todavía debía → lo pagado a deudas quitadas cuenta como anotado.
-#  R4 (N, K-2 a) su pago al mes baja en la misma proporción que su saldo: m0 × falta / (o0 − lo pagado a ella). Colones enteros; dólares en céntimos
-#     (forma ya aprobada en ntest/iniciotest c2: 50 000 × 30 000/80 000 = 18 750). Nunca más que lo que falta.
+#  R4 (N, K-2 a, «Cambia en la v7.114») su pago al mes baja en la proporción de lo que falta ANOTAR: m0 × (L − anotado − pagado a quitadas) / L, con
+#     L = o0 − p0 (antes de la v7.114: m0 × falta / (o0 − lo pagado a ella)). Colones enteros; dólares en céntimos. Nunca más que el saldo con que empezó
+#     el mes: lo que falta + los pagos normales a ella de este mes; la plata extra no entra en ese tope (detalle 1 de la Revisión del 12 nov, f8).
 #  R5 (N 1 b) quitar una deuda propia: vuelve a crecer mientras exista; si ya se fue, no vuelve.
 #  R6 (Q 23 + reglas de Q) si ya se fue sola y al corregir el saldo de una deuda tuya en su hoja vuelve a faltar plata, vuelve con lo que falta,
 #     su pago en proporción y el aviso «Volvió «Faltan de anotar»: {amt}.». Dentro de Armá tu plan no vuelve. Quitada a mano: nunca vuelve.
@@ -101,15 +102,19 @@ class Modelo:
         # Si todavía no hay p0 (ninguna deuda tuya anotada hasta ahora), es lo pagado hasta este momento: recalc() lo deja guardado;
         # en un borrador de Armá tu plan (faltan_para) no se guarda.
         # Detalles de la Revisión f8 (12 nov): (3) si lo pagado a ella baja de p0 (Deshacer un pago de antes), p0 baja con él;
-        # (1) el tope min(saldo, …) usa el saldo con que empezó el mes: saldo + lo pagado a ella este mes.
+        # (1) spec 6l K-2 a, «Cambia en la v7.114», detalle 1: «el tope min(saldo, …) usa el saldo con que empezó el mes (saldo + los pagos normales a ella
+        # de este mes, adelanto incluido; la plata extra no, porque ya bajó lo que debe)». Por eso este_mes deja fuera los pagos con extra («Me cayó plata
+        # extra»). Antes los sumaba todos: con ₡3,000 de saldo, pago de ₡3,529 y ₡1,000 de plata extra este mes daba ₡3,529; el spec da ₡3,000.
+        # El modelo no lleva adelantos (pagos anotados para un mes que viene): cazatest.py no los hace.
         L = self.o0 - (min(self.p0, paid) if self.p0 is not None else paid)
         mes = datetime.date.today().isoformat()[:7]
-        este_mes = sum(principal(p) for p in pays if p['debt'] == self.onb_id and str(p.get('date', ''))[:7] == mes)
+        este_mes = sum(principal(p) for p in pays if p['debt'] == self.onb_id and not p.get('extra') and str(p.get('date', ''))[:7] == mes)
         self._k2a = (max(0, L - got - gone), L, este_mes)
         return cents(left - got - gone), left
 
     def pago(self, rem, left):
         """pago = min(saldo, redondeo(m0 × (L − anotado − pagado a quitadas) ÷ L)); antes de la v7.114 era m0 × saldo ÷ (o0 − todo lo que le pagaste).
+        El saldo de ese tope es el saldo con que empezó el mes: rem + los pagos normales de este mes, sin la plata extra (detalle 1).
         Usa lo que dejó la última llamada a falta() (siempre van en pareja)."""
         arriba, L, este_mes = self._k2a
         x = self.m0 * arriba / L if L > 0 else 0
