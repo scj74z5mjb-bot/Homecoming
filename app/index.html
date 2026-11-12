@@ -3849,7 +3849,7 @@ function remindersICS(sub){const ds=S.debts.filter(d=>d.balance>0);if(!ds.length
     /* v7.114 · spec 6bs.1 punto 5 y 6bs.3 (N3 y N5) · una compra a cuotas avisa los N pagos que faltan, un mes cada uno: los meses cerrados con la tienda se saltan (6l B2; 6bo.7 10 i, K2a y C1), uno a medias se avisa,
        y si el día de este mes ya pasó sin cerrar el mes, ese pago ya no se puede recordar (6l B5). sub: un solo aviso con COUNT. El archivo: aviso aparte, con lo que falta, para cada mes a medias y para el último pago si es más corto */
     const Q=cuoSched(d,mp0),c=cents(d.min),amt=x=>x>=c-.005?full:money(Math.ceil(x-.005)),H=past&&!paidM?Q.head.filter(e=>e.k>0):Q.head;
-    if(sub){if(H.length+Q.n>0)ev(H.length?H[0].k:Q.k,H.length+Q.n,full);return;}
+    if(sub){const T=H.length+Q.n,k1=H.length>1?H[1].k:Q.k;if(T>1&&H.length&&H[0].k===0&&k1>1){ev(0,null,full);ev(k1,T-1,full);} /* v7.114 · spec 6bs.9 · este mes sin pagar y el siguiente ya adelantado entero: el de este mes va aparte (sin monto) y el RRULE empieza después, para no avisar el mes pagado */else if(T>0)ev(H.length?H[0].k:Q.k,T,full);return;}
     let k0=Q.n>0||!H.length?Q.k:H[H.length-1].k+1,n=Q.n,cut=false;const A=[];
     for(let i=H.length-1;i>=0;i--){const e=H[i];if(!cut&&!e.h&&amt(e.x)===full&&e.k===k0-1){k0=e.k;n++;}else{A.push({k:e.k,a:money(Math.ceil(e.x-.005))});if(n>0)cut=true;else k0=e.k;}}
     if(Q.n>0&&Q.last>.005&&amt(Q.last)!==full){n--;A.push({k:Q.k+Q.n-1,a:amt(Q.last)});}
