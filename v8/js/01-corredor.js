@@ -45,11 +45,15 @@
   function filas(v){ v.querySelectorAll('.wz-row[data-id]').forEach(r=>barrita(r, r.dataset.id)); }
   // altura del resplandor = donde termina la franja; en «Vidrio», solo los bloques que quedan sobre el resplandor llevan desenfoque
   function brillo(){
-    const F=document.querySelector('#view .cr-franja'); if(!F) return; const h=Math.round(F.getBoundingClientRect().bottom+scrollY);
+    // medido contra el borde de arriba de .app (que lleva el fondo), no con scrollY: con el candado de las hojas y del recorrido
+    // (body fijo con top:−Y) scrollY vale 0 y el resplandor se encogía Y px (a 320×568 el recorrido de Progreso dejaba la letra
+    // blanca de la franja sobre crema: 1,4:1)
+    const F=document.querySelector('#view .cr-franja'); if(!F) return; const A=document.querySelector('.app')||document.body, top0=A.getBoundingClientRect().top;
+    const h=Math.round(F.getBoundingClientRect().bottom-top0);
     document.documentElement.style.setProperty('--cr-glow-h',h+'px');
     const lim=h+parseInt(css('--vd-vidrio-hasta')||'0',10);
     document.querySelectorAll('#view .cr-hoja .card:not(#stepsCard),#view #debtsBlk,#view #mnTop,#view #hoyCajitas,#view #stepsCard .step-row').forEach(b=>{
-      const t=b.getBoundingClientRect().top+scrollY; b.classList.toggle('cr-vid', t<lim);
+      const t=b.getBoundingClientRect().top-top0; b.classList.toggle('cr-vid', t<lim);
     });
   }
   function fit(){
