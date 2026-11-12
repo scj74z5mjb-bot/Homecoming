@@ -5680,6 +5680,9 @@ Al completar diciembre: saldo ₡75,000, mes cerrado, N = 4 (enero a abril), «t
   N' es el número del campo y N el de las demás pantallas (`cuoLeft`). Sin tocar el campo, la línea dice el mismo mes que Deudas, el mismo día. Cada cuota que se suma o se quita mueve un mes.
 - Una deuda nueva, una que se pasa a compra a cuotas desde otro tipo, o una compra ya en ₡0: como antes, M0 + (1 si M0 está cerrado) + N' − 1.
 - Sin adelantos da lo mismo que antes. El monto de la línea no cambia (6bs.4). Sin texto nuevo.
+- **Si cambia la cuota (v7.115, Revisión de la v7.115, hallazgo 1).** Con la cuota nueva, el mes de hoy o el adelantado pueden pasar de cerrados a medias o al revés, y «+ (N' − N)» se corre. Entonces la línea y la etiqueta del campo («¿Cuántas cuotas faltan?» o «…contando la de este mes?», 6bs.2) se calculan con la compra **como va a quedar al guardar**: la cuota del campo y el saldo de la línea (6bs.4 punto 3), con la fila del mes también con esa cuota. El mes de la línea es el «termina en» de esa compra (6bs.1 punto 4, regla 9), o sea el que Deudas va a decir después de guardar.
+  - Ejemplo (el de 6bs.4 punto 3): Tele con noviembre pagado con ₡20,000; la cuota sube a ₡25,000 y escribe 5. Faltan ₡5,000 de noviembre y 4 × ₡25,000: la línea dice «Te faltan ₡105,000. Termina en marzo de 2027.» y la etiqueta «…contando la de este mes?». Antes del arreglo decía abril y «¿Cuántas cuotas faltan?»; Deudas, después de guardar, marzo.
+  - Si la cuota no cambia, la regla de arriba sigue igual. Sin texto nuevo.
 
 ### 6bs.9 · Suscripción: este mes sin pagar y el siguiente ya adelantado entero (coordinación, 12 nov, opción A: sin tocar el servidor)
 
