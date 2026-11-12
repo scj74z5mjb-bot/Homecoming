@@ -77,6 +77,21 @@ async def correr(b, c, lang):
     p5 = await pg.evaluate("()=>{const q=s=>{const e=document.querySelector(s);return e?e.textContent.replace(/\\s+/g,' ').trim():null};const c=document.querySelectorAll('.wz-top .wz-stat')[1];return {start:q('.wz-starts .wz-v'),endh:c?c.querySelector('.wz-h').textContent.trim():null}}")
     await ctx.close(); return tp, ysi, st, p5, errs
 
+# Puesta al día (12 nov) · spec 6bl.3, v7.113 (Wilmer, 10 nov 02:20:32Z, «Meses de calendario en todo»; cambia F2): «en N meses» ya no es
+# N = meses del plan sino «N = m − 1 + sh, nunca menos de 0»; aquí sh = 0 (no hay pagos de la bienvenida: F2 «Dónde se queda el arreglo de antes»).
+# Con 0 y 1 hay texto propio (Wilmer, 10 nov 03:30:25Z): `plan_end_now` «Terminás todo este mes.», `plan_end_one` «Terminás todo en 1 mes.», y en
+# el paso 5 «este mes» y «en 1 mes» (`tlIn`). Antes se leía el número con \D y «este mes» daba ValueError. -1 = un texto que el spec no trae.
+def meses_tuplan(tp):
+    if re.search(r'Terminás todo este mes\.|Everything is paid this month\.', tp): return 0
+    if re.search(r'Terminás todo en 1 mes\.|Everything is paid in 1 month\.', tp): return 1
+    n = re.search(r'(?:Terminás todo en unos|Everything is paid in about) (\d+) (meses|months)\.', tp)
+    if not n: return -1 if re.search(r'Terminás todo|Everything is paid', tp) else None
+    return int(n.group(1)) if int(n.group(1)) >= 2 else -1
+def meses_paso5(h):
+    if h in ('este mes', 'this month'): return 0
+    if h in ('en 1 mes', 'in 1 month'): return 1
+    m = re.fullmatch(r'(?:en|in) (\d+) (?:meses|months)', h); return int(m.group(1)) if m and int(m.group(1)) >= 2 else -1
+
 def primero(txt, nombres):
     pos = [(txt.find(n), n) for n in nombres if txt and txt.find(n) >= 0]; return min(pos)[1] if pos else None
 
@@ -93,9 +108,10 @@ async def main():
             ms = [x for x in re.finditer(r'(?:Lo de más va a|What you add on top goes to) (.+?)\. ', tp + ' ') if x.group(1) not in ('one debt at a time', 'una sola deuda a la vez')]
             m = ms[-1] if ms else None
             va = re.split(r' y | and |, ', m.group(1)) if m else []
-            n = re.search(r'(?:Terminás todo en unos|Everything is paid in about) (\d+)', tp)
-            if n and int(n.group(1)) != e['N']: f.append(f'Tu plan dice {n.group(1)} meses y el modelo {e["N"]}')
-            if p5['endh'] and int(re.sub(r'\D', '', p5['endh'])) != e['N']: f.append(f'paso 5 dice «{p5["endh"]}» y el modelo {e["N"]} meses')
+            nc = max(0, e['N'] - 1)   # 6bl.3: meses de calendario (ver meses_tuplan)
+            n = meses_tuplan(tp)
+            if n is not None and n != nc: f.append(f'Tu plan dice {n} meses y el modelo {nc} de calendario (plan de {e["N"]})')
+            if p5['endh'] and meses_paso5(p5['endh']) != nc: f.append(f'paso 5 dice «{p5["endh"]}» y el modelo {nc} meses de calendario (plan de {e["N"]})')
             if va: cuenta['con_nombres'] += 1
             if va and va != e['nombres']: f.append(f'Tu plan «Lo de más va a {m.group(1)}» y el modelo {e["nombres"]}')
             if e['extra'] > 0 and e['vivas'] > 1 and not e['solo_cuotas'] and e['nombres'] and not va: f.append(f'Tu plan no dice «Lo de más va a» y el modelo nombra {e["nombres"]}')
@@ -120,4 +136,9 @@ async def main():
         await b.close()
     json.dump(fallas, open(os.environ.get('FALLAS', '/dev/null'), 'w'), ensure_ascii=False, indent=1, default=str)
     print('RESUMEN', json.dumps(cuenta))
+    # Puesta al día (12 nov): antes la prueba salía con código 0 aunque hubiera fallas (y desde la v7.113 moría con ValueError en el primer «este mes»).
+    # Con SEMILLA=1 y N=150 quedan 13 casos rojos (3, 11, 13, 29, 61, 62, 74, 80, 122, 129, 131, 135, 140): son los mismos 13, con el mismo detalle,
+    # que da la prueba de antes con la v7.112; no vienen de 6bl.3. modelo.py es el de la ronda 4 de la revisión y no trae 8e.5, 8e.7 ni 8e.9 (el spec
+    # lo dice en 8e.7: «que el modelo del revisor de la ronda 4 todavía nombra porque no tiene 8e.7»). No se tapan: hay que mirarlos uno por uno.
+    assert not fallas, f'nombres.py: {len(fallas)} casos con fallas: ' + ', '.join(str(x['k']) for x in fallas)
 asyncio.run(main())
