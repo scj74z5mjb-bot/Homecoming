@@ -724,3 +724,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:26:34Z (cmsg_0133ZathTTJuAGqCPyYETvPG9HkuBBujGQs8f73jUZFmwn): «se ve bien, entonces podemos dejarlo para cuando sea el momento del build». Aprueba la versión 2 del prototipo del fondo que se mueve; queda para el build nativo (P127, P128).
 - 06:30:14Z (cmsg_0133ZathTTJuAGqCPyYETvPGMR5FP1fY8T9TgoVriLupWS): «el como funciona esta pantalla podríamos ponerlo en un signo de pregunta arriba, que tal?». 06:31:08Z: «dale» a la maqueta. Todavía no aprueba el cambio; toca 6m.11 (P127).
 - 06:34:54Z, tarjeta «Sí, 32 px»: en la v8, 32 px bajo la franja en las cuatro pestañas de Vidrio con crema (P127).
+- 06:47:02Z, tarjeta «Solo el «?»»: en la v8 la ayuda de cada pestaña pasa a un «?» arriba y la fila del final se quita; en la prueba con 5 personas se pregunta qué creen que hace el «?» (P127).
