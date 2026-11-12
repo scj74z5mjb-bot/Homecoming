@@ -1204,7 +1204,7 @@ async def b_01(E, o):
 async def s_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
     nombres = re.findall(r"const CACHE='([^']+)'", sw)
-    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.114'])   # regla 3; v7.114 (caché homecoming-v7.114, commit fe399f0f; antes v7.113); v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
+    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.115'])   # regla 3; v7.115 (caché homecoming-v7.115, commit ec800975; antes v7.114); v7.114 (caché homecoming-v7.114, commit fe399f0f; antes v7.113); v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
 
 
 # ================================================================= corredor

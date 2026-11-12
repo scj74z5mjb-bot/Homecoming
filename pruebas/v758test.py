@@ -863,7 +863,8 @@ async def p19(nueva, mo):
     # v7.101 (regla 3): el caché de la versión de hoy, leído como lo leen v760test s-01 y v760b: la constante CACHE de sw.js. Antes (v7.59) la regex aceptaba v7.58 o una posterior, pero solo con dos cifras ((58|59|[6-9]\d)): «v7.101» no la cumplía. Se sigue exigiendo que no quede el caché de antes de v7.58
     R['info_cache_const'] = re.findall(r"const CACHE='([^']+)'", s)
     # v7.114 (regla 3: cada versión sube el caché; commit fe399f0f «v7.114: caché homecoming-v7.114 y APP_V 7.114»): el caché de hoy es homecoming-v7.114 (antes, homecoming-v7.113)
-    R['ok_sw_cache_v7_58'] = R['info_cache_const'] == ['homecoming-v7.114'] and 'homecoming-v7.57' not in s
+    # v7.115 (regla 3; commit ec800975): el caché de hoy es homecoming-v7.115 (antes, homecoming-v7.114)
+    R['ok_sw_cache_v7_58'] = R['info_cache_const'] == ['homecoming-v7.115'] and 'homecoming-v7.57' not in s
     return R
 
 
