@@ -5551,7 +5551,7 @@ Para una compra a cuotas `d` y un mes `M` (el de hoy, `M0`, o el siguiente, `M1`
 - **p(M)** = la suma de `total` de los pagos normales (sin «extra») de esa compra que cuentan en M (`monthRegular`, o sea `mesDe = M`, 6bo.7 regla 2), al céntimo.
 - **Mes cerrado con la tienda:** `p(M) ≥ c − 0.005`. El mes de hoy también está cerrado si la fila ya cuenta como pagada (`monthDone`: completa o cubierta).
 - **Mes a medias:** `p(M) > 0` y no está cerrado.
-- **Lo que falta de ese mes:** `f(M) = mín(c − p(M), saldo)`, al céntimo; primero M0 y después M1, y a M1 le toca como máximo lo que queda del saldo después de `f(M0)`. Si `f(M)` no pasa de medio céntimo, ese mes no cuenta como a medias. En un mes cerrado o sin pagos, `f(M) = 0`.
+- **Lo que falta de ese mes:** `f(M) = mín(c − p(M), saldo)`, al céntimo; primero M0 y después M1, y a M1 le toca como máximo lo que queda del saldo después de lo que debe M0: `f(M0)`, o `mín(c, saldo)` si M0 no tiene pagos y no está cerrado (Revisión 12 nov, B1: si no, «faltan» contaba un pago de más cuando M1 era el último, más corto). Si `f(M)` no pasa de medio céntimo, ese mes no cuenta como a medias. En un mes cerrado o sin pagos, `f(M) = 0`.
 
 Solo esos dos meses pueden tener pagos (6bo.7 regla 7).
 
@@ -5581,7 +5581,7 @@ Todo lo de 6bs.1 pregunta «¿el mes está cerrado con la tienda?» (6bs.0), no 
 
 ### 6bs.3 · N5 · el archivo .ics dice cuánto falta de cada pago
 
-Solo el archivo que baja (Android y computadora). **El calendario por suscripción (`sub`) no se parte:** un solo aviso por compra, con `RRULE`, `COUNT` = los pagos que se avisan (6bs.1 punto 5) y `cal_desc` sin monto (6ab.2). El servidor no se toca.
+Solo el archivo que baja (Android y computadora). **El calendario por suscripción (`sub`) no se parte** (con una sola excepción, 6bs.9)**:** un solo aviso por compra, con `RRULE`, `COUNT` = los pagos que se avisan (6bs.1 punto 5) y `cal_desc` sin monto (6ab.2). El servidor no se toca.
 
 1. Cada **mes a medias** que se avisa lleva un **aviso aparte**, sin `RRULE`: `UID:homecoming-<id>-<AAAAMM>@homecoming.app`, `DTSTART` el día de pago de ese mes, el mismo título (`rem_title`) y las mismas dos alarmas, y `DESCRIPTION` = `rem_desc` con `{amount}` = lo que falta de ese mes en colones hacia arriba: `money(ceil(f(M) − 0.005))`.
 2. Los demás pagos van en el aviso de siempre: `UID:homecoming-<id>@homecoming.app`, `RRULE` con `COUNT` = los pagos que quedan sin aviso aparte, desde el primer mes que le toca, con `money(minUp(d))`. Si `COUNT` da 0, ese aviso no sale.
@@ -5652,9 +5652,18 @@ Al completar diciembre: saldo ₡75,000, mes cerrado, N = 4 (enero a abril), «t
 - Una deuda nueva, una que se pasa a compra a cuotas desde otro tipo, o una compra ya en ₡0: como antes, M0 + (1 si M0 está cerrado) + N' − 1.
 - Sin adelantos da lo mismo que antes. El monto de la línea no cambia (6bs.4). Sin texto nuevo.
 
+### 6bs.9 · Suscripción: este mes sin pagar y el siguiente ya adelantado entero (coordinación, 12 nov, opción A: sin tocar el servidor)
+
+- **El problema (medido con `4809e892`):** Tele, cuota ₡20,000 el 20, debe ₡100,000; noviembre sin pagar y diciembre adelantado entero, 11 nov. La suscripción salía con un solo aviso, 20 nov y COUNT 5: avisaba diciembre, ya pagado, y terminaba en marzo. Lo cierto es noviembre y de enero a abril. Un `RRULE` mensual no puede saltarse un mes, y el servidor no deja pasar `EXDATE`.
+- **La regla (solo `sub`, solo en ese caso):** si el pago de M0 se avisa y el siguiente pago que se avisa no cae en M1 (M1 está cerrado con la tienda), la compra lleva **dos avisos**:
+  1. el de M0, aparte y sin `RRULE`: `UID:homecoming-<id>-<AAAAMM>@homecoming.app`, el día de pago de ese mes, el mismo título y las mismas alarmas, y `cal_desc`, **sin monto** (6ab.2);
+  2. el de siempre (`UID:homecoming-<id>@homecoming.app`), con `RRULE` desde el primer mes sin cerrar y `COUNT` = los pagos que se avisan menos 1.
+- Si después de M0 no queda ningún pago, sale el aviso de siempre con COUNT 1, como antes.
+- En todos los demás casos la suscripción sigue con un solo aviso por compra, igual que antes. El archivo no cambia (6bs.3 punto 3 ya lo hacía así). El servidor no se toca: ya acepta varios avisos y no exige `RRULE`.
+- Se acepta: el servidor ve que esa compra tiene un aviso suelto ese mes. Nunca un monto.
+
 ### 6bs.7 · Lo que no cubre (anotado, sin cambio)
 
-- **Suscripción con M0 sin pagar y M1 ya cerrado por un adelanto:** el `RRULE` único empieza en M0 y pasa por M1; termina un mes antes. Ya era así (K2a). En el archivo sí sale bien (6bs.3 punto 3).
 - **N con cuota de céntimos** sigue saliendo de c, no de lo que pide la fila (`minUp`): quien paga siempre lo de la fila puede terminar con una última más corta de lo que dice el archivo.
 - No comprobado en iPhone ni en un calendario de Android: cómo se ven dos o tres avisos del mismo nombre.
 
