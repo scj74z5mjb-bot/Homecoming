@@ -1,6 +1,21 @@
 """cajita_ahorro.py · prueba de la v7.83.1, spec 6z.7 «La cajita del ahorro en Hoy lleva a Progreso».
 Escrita desde el texto de «### 6z.7» del spec (y el contexto de 6z.1) por otro agente, sin mirar cómo está hecho el cambio.
 
+PUESTA AL DÍA · v7.114 (12 nov 2026) · spec 6bq.5b 2 (M2, Wilmer 11 nov 04:47:55Z): «Hoy con 2 cajitas. Se quitan "Ahorro de emergencia" y
+"Se va primero"… Las cifras quitadas siguen en Progreso». Y 6bq.5b 7: «Las pruebas viejas que buscan lo quitado se actualizan citando esta
+regla». La cajita de Hoy (`#fundMini`) ya no existe. Lo que esta prueba medía (llegar a la tarjeta del ahorro de Progreso con su borde de
+arriba a la vista) sigue vivo en el otro acceso que 6z.7 nombra: «igual que la fila del ahorro en "Tu mes" de Tu plata (6z.1)», y el arreglo
+de 6z.7 «vale para todos los accesos que bajan a una tarjeta». Entonces:
+  · se toca esa fila (`#payOrder [data-scroll="fundProg"]`, un clic de verdad) y se pide LO MISMO que antes, sin aflojar nada: Progreso
+    activa, sin hoja, `#fundProg` con el borde de arriba en pantalla y sin tapar, y la página bajó; mismos anchos, temas y estados;
+  · «la cajita sigue igual» (rótulo y saldo) pasa a «las cifras siguen en Progreso»: `#fundProg` trae t('eb_fund') y money(saldo);
+  · control nuevo: Hoy está pintado (`#untilCard`, que queda) y NO trae `#fundMini` ni el rótulo «Ahorro de emergencia» en sus cajitas.
+Donde abajo dice «la cajita», desde la v7.114 es esa fila de «Tu mes».
+Con la v7.114 (4292b214 más b488a6ae): 144 de 144. Mutantes de una línea (12 nov, copia de app/, Chromium 1243, letra del contenedor):
+  · la cajita vuelve a Hoy (`${until}</div>` → `${until}${cajita('fundMini',…)}</div>`): fallan los 12 `hoy_sin_la_cajita`;
+  · la fila de «Tu mes» sin `data-scroll="fundProg"`: fallan 84 de 144 (no hay acceso que baje a la tarjeta);
+  · Progreso con `money(f+1)` en el saldo de `#fundProg`: fallan los 12 `las_cifras_siguen_en_progreso`.
+
 Qué mide (6z.7): en Hoy, se toca la cajita «Ahorro de emergencia» (`#fundMini`, un clic de verdad). Después de tocarla:
   - la pestaña activa es Progreso (la variable `tab` y el botón de la barra con `aria-current="page"`);
   - no hay ninguna hoja abierta (ni hoja, ni confirmación, ni pantalla de Ajustes);
@@ -69,7 +84,15 @@ MONTAR = """(c)=>{loadDemo('base');S.lang='es';S.theme=c.theme;S.onboarded=true;
   save(true);try{applyTheme()}catch(e){}
   try{if(sheetOpen())closeSheet(true)}catch(e){}tab='today';render();window.scrollTo(0,0);return true}"""
 
-ESTADO = """()=>{const m=document.getElementById('fundMini'),fp=document.getElementById('fundProg'),sh=document.getElementById('sheet');
+# v7.114 · spec 6bq.5b 2 y 7 · Hoy pintado (#untilCard queda) y sin la cajita del ahorro: ni el id ni el rótulo en las cajitas de Hoy
+HOY = """()=>{const v=document.getElementById('view'),n=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();
+  const ebs=[...v.querySelectorAll('.eyebrow,.mx-lab')].map(x=>x.innerText);
+  return {tab,pintado:!!v.querySelector('#untilCard'),mini:!!document.getElementById('fundMini'),ebs,rotulo:t('eb_fund'),
+    rotuloEnHoy:ebs.some(x=>n(x)===n(t('eb_fund')))}}"""
+# la fila del ahorro de «Tu mes» (Tu plata, spec 6z.1): el acceso a #fundProg que queda
+FILA = '#view #payOrder [data-action="tab"][data-tab="progress"][data-scroll="fundProg"]'
+
+ESTADO = """()=>{const m=document.querySelector('#view #payOrder [data-action="tab"][data-tab="progress"][data-scroll="fundProg"]'),fp=document.getElementById('fundProg'),sh=document.getElementById('sheet');
   const bg=getComputedStyle(document.body).backgroundColor,c=(bg.match(/[\\d.]+/g)||[]).slice(0,3).map(Number);
   const nav=[...document.querySelectorAll('#nav [data-tab]')].filter(b=>b.getAttribute('aria-current')==='page').map(b=>b.dataset.tab);
   const o={tab,W:document.documentElement.clientWidth,H:innerHeight,y:window.scrollY,oscuro:isDark(),lum:c.length?(c[0]+c[1]+c[2])/3:-1,
@@ -78,7 +101,7 @@ ESTADO = """()=>{const m=document.getElementById('fundMini'),fp=document.getElem
   if(m){const r=m.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
     o.mini={top:r.top,bottom:r.bottom,texto:m.textContent.replace(/\\s+/g,' ').trim(),tapada:!h||!m.contains(h)}}
   if(fp){const r=fp.getBoundingClientRect(),x=Math.min(Math.max(r.left+r.width/2,1),o.W-1),h=document.elementFromPoint(x,r.top+4);
-    o.prog={top:r.top,bottom:r.bottom,tapada:!h||!fp.contains(h)}}
+    o.prog={top:r.top,bottom:r.bottom,tapada:!h||!fp.contains(h),texto:fp.innerText.replace(/\\s+/g,' ').trim().slice(0,400)}}
   return o}"""
 
 
@@ -114,25 +137,34 @@ async def main():
                     await pg.wait_for_timeout(300)
                     await pg.evaluate(MONTAR, {'theme': tema, 'sin': sin})
                     await pg.wait_for_timeout(900)
-                    # la cajita puede quedar bajo el borde de la pantalla en Hoy: se baja hasta ella, como haría una persona
-                    await pg.evaluate("()=>{const m=document.getElementById('fundMini');if(m)m.scrollIntoView({block:'center',behavior:'instant'})}")
+                    Hy = await pg.evaluate(HOY)
+                    # v7.114 · 6bq.5b 2 y 7 · la cajita ya no está en Hoy: se pasa a Tu plata con un toque de verdad en la pestaña y se baja
+                    # hasta la fila del ahorro de «Tu mes» (6z.1), como haría una persona
+                    await pg.click('#nav [data-tab="savings"]')
+                    await pg.wait_for_timeout(700)
+                    await pg.evaluate("(s)=>{const m=document.querySelector(s);if(m)m.scrollIntoView({block:'center',behavior:'instant'})}", FILA)
                     await pg.wait_for_timeout(400)
                     A = await pg.evaluate(ESTADO)
                     hay = bool(A.get('mini'))
                     if hay:
-                        await pg.click('#fundMini')
+                        await pg.click(FILA)
                         await pg.wait_for_timeout(400)
                     q = await quieta(pg)
                     await pg.wait_for_timeout(200)
                     D = await pg.evaluate(ESTADO)
-                    info[n] = {'antes': A, 'despues': D, 'quieta': q}
+                    info[n] = {'hoy': Hy, 'antes': A, 'despues': D, 'quieta': q}
 
                     oscuro_ok = A['oscuro'] == (tema == 'dark') and ((A['lum'] < 90) if tema == 'dark' else (A['lum'] > 200))
-                    R[f'ok_control_{n}_estado'] = A['W'] == W and A['tab'] == 'today' and oscuro_ok and \
+                    # v7.114 · spec 6bq.5b 2 (M2) y 7 · Hoy pintado, con sus cajitas, y sin la del ahorro (ni el id ni el rótulo)
+                    R[f'ok_{n}_hoy_sin_la_cajita'] = Hy['tab'] == 'today' and Hy['pintado'] is True and Hy['mini'] is False and \
+                        Hy['rotuloEnHoy'] is False and len(Hy['ebs']) >= 2
+                    R[f'ok_control_{n}_estado'] = A['W'] == W and A['tab'] == 'savings' and oscuro_ok and \
                         ((A['saldo'] == 0) if sin else (A['saldo'] > 0))
-                    R[f'ok_control_{n}_antes_en_hoy_sin_hoja_y_cajita_a_la_vista'] = hay and not A['hoja'] and not A['ajustes'] and \
+                    R[f'ok_control_{n}_antes_en_tu_plata_sin_hoja_y_fila_a_la_vista'] = hay and not A['hoja'] and not A['ajustes'] and \
                         A['mini']['top'] >= 0 and A['mini']['bottom'] <= A['H'] and not A['mini']['tapada']
-                    R[f'ok_{n}_la_cajita_sigue_igual'] = hay and A['rotulo'] in A['mini']['texto'] and A['saldoTxt'] in A['mini']['texto']
+                    # v7.114 · 6bq.5b 2: «Las cifras quitadas siguen en Progreso» (antes: «la cajita sigue igual», con el mismo rótulo y saldo)
+                    ptx = (D.get('prog') or {}).get('texto', '')
+                    R[f'ok_{n}_las_cifras_siguen_en_progreso'] = bool(ptx) and D['rotulo'].lower() in ptx.lower() and D['saldoTxt'] in ptx
                     R[f'ok_control_{n}_la_pagina_quedo_quieta'] = q
                     R[f'ok_{n}_progreso_activa'] = D['tab'] == 'progress' and D['nav'] == ['progress']
                     R[f'ok_{n}_sin_hoja'] = not D['hoja'] and not D['pregunta'] and not D['ajustes']
