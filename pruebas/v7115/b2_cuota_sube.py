@@ -40,7 +40,7 @@ Cada variante se mide en los tres lugares, en ES a 390 y en EN a 320, todo con t
 El mes de «Termina en …» de la línea al cambiar la cuota no se afirma (6bs.4 no lo dice): va como `info_`.
 
 Cómo se ve fallar (medido el 12 nov, 40 casos; `python v7115/b2_cuota_sube.py /carpeta/de/la/app`):
-  · v7.114 (43566bf3): fallan los 20 que cambian la cuota (sube, sube_solo_cuota, baja_cierra, baja_medias, dos_medias_sube); pasan los 20 controles.
+  · v7.114 (/tmp/claude-0/w7114int, 7cb5675d): fallan los 20 que cambian la cuota (sube, sube_solo_cuota, baja_cierra, baja_medias, dos_medias_sube); pasan los 20 controles.
   · mutante sobre la v7.115 (`cuoBal` cuenta F y a con la cuota guardada): los mismos 20.
   · v7.115 (d1b8dafe): pasan 32 y FALLAN 8, los del ejemplo del spec (`sube_*` y `sube_solo_cuota_*`): «Guardar» en «Cambiar» da ₡105,000 y «faltan 5»,
     pero la línea antes de guardar dice ₡125,000 (en «Cambiar» y en Armá tu plan) y Armá tu plan guarda ₡125,000 y «faltan 6». Pasa cuando la fila de
