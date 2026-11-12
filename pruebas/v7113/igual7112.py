@@ -50,7 +50,8 @@ v7114/permitido7114.py con su sección del spec, y se comprueba exacto:
     (spec 6bp.1 regla 6); `dh_zero` con el espacio que no parte (spec 6n.8 c); el día de pago en el borrador de la bienvenida (spec 6bo.8 a punto 5).
   · el diccionario: además de lo de 6bl.3, solo las claves de permitido7114.TEXTOS con el texto del spec. `save_fail` en inglés NO se permite (spec 6bq.1:
     «el inglés va con foto para su sí»): la prueba falla por esa clave hasta que Wilmer la apruebe.
-  · APP_V y el caché: '7.113' o '7.114' (homecoming-v7.114, regla 3 de CLAUDE.md).
+  · APP_V y el caché: '7.113', '7.114' o '7.115' (homecoming-v + APP_V, regla 3 de CLAUDE.md).
+  · v7.115 (12 nov): además, la clave `paid_on_m` con el texto del spec 6bt.1; nada más.
   · spec 6bs (N3, N4 y N5; puesta al día el 12 nov): las compras a cuotas de tres clases, y nada más (permitido7114, F): 'medias' (un mes pagado a medias:
     «faltan N», «termina en», el orden de «Tus cuotas», la línea de «Cambiar», la tarjeta de Hoy y el .ics), 'exacto' (el mes pagado exacto al céntimo sin
     que la fila cuente como pagada: «termina en», la etiqueta del campo, la tarjeta de Hoy y el .ics) y 'corto' (el último pago dice otro monto que la
@@ -92,7 +93,11 @@ ERRS, TMP = [], []
 FRASE = re.compile(r'(?:Terminás todo[^.]*\.|Everything is paid[^.]*\.)')
 APP_V_REF = '7.112'
 _m = re.search(r"APP_V='([0-9.]+)'", open(HTML, encoding='utf-8').read())
-APP_V = _m.group(1) if _m and _m.group(1) in ('7.113', '7.114') else '7.113'   # v7.114: la app puede ser la 7.113 o la 7.114 (regla 3: cada versión sube el caché); otra versión falla
+APP_V = _m.group(1) if _m and _m.group(1) in ('7.113', '7.114', '7.115') else '7.113'   # la app puede ser la 7.113, la 7.114 o la 7.115 (regla 3: cada versión sube el caché); otra versión falla
+# Puesta al día (12 nov) · v7.115: regla 3 de CLAUDE.md (APP_V 7.115 y caché homecoming-v7.115, commit ec800975) y spec 6bt.1 (V-1): la única clave nueva del
+# diccionario es `paid_on_m`, con el texto del spec en los dos idiomas. Nada más se permite: una fila pagada que diga el mes («pagado el 15 nov.») sigue haciendo
+# fallar la prueba si un estado la muestra. FALLAS=archivo guarda todos los estados distintos (la salida trae solo 12).
+P.TEXTOS = dict(P.TEXTOS, paid_on_m=('pagado el {day} {month}', 'paid on {month} {day}', '6bt.1'))
 
 # ---------------------------------------------------------------- lo que dice el spec (se escribe aquí desde 6bl, no se copia del código)
 # 6bl.1: del 16 al fin de mes el número de la cajita es leftNow() ('Lo que te queda' de Tu plata); del 1 al 15 queda q1' + mín(0, q2')
@@ -831,6 +836,8 @@ async def main():
         'quincena_h1', 'quincena_h2', 'quincena_h2_1sobra_2corta', 'quincena_h2_1corta_2sobra', 'quincena_h2_ambas_cortas', 'quincena_h2_ambas_sobran',
         'quincena_h2_falta', 'quincena_h2_cambia', 'caminos_distintos_de_cero', 'quincena_vista', 'acciones', 'noche', 'bienvenida_ajustes_hoja',
         'control_cajita', 'control_camino', 'control_gastos_estructura', 'control_meses_deudas', 'control_meses_int', 'control_meses_wiz', 'meses_visto')) and R['ok_app_cambios'] and R['ok_dic_6bl3'])
+    if os.environ.get('FALLAS'):   # todos los estados distintos, para leerlos uno por uno
+        json.dump({'fallan': R['fallan'], 'errores': ERRS}, open(os.environ['FALLAS'], 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
     R['fallan_n'] = len(R['fallan']); R['fallan'] = R['fallan'][:12]
     R['quincena_suma_dif'] = R['quincena_suma_dif'][:5]
     R['pantalla_del_primero'] = pantalla
