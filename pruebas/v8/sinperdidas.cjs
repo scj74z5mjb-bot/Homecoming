@@ -110,7 +110,10 @@ const LEER = () => {
     }
     return '';
   };
-  const colorInvisible = el => { const c = getComputedStyle(el).color; const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return false; const p = m[1].split(/[ ,/]+/).filter(Boolean); return p.length > 3 && parseFloat(p[3]) === 0; };
+  const opAcum = el => { let op = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) op *= parseFloat(getComputedStyle(e).opacity); return op; };
+  const alfaColor = c => { c = c || ''; if (c === 'transparent') return 0; const k = c.match(/\/\s*([\d.e-]+)\s*\)$/); if (k) return parseFloat(k[1]); const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return 1; const p = m[1].split(/[ ,/]+/).filter(Boolean); return p.length > 3 ? parseFloat(p[3]) : 1; };
+  // casi invisible (pedido del hilo de diseño, 12 nov): letra con alfa efectivo < 0,25 cuenta como escondida, igual que la transparente
+  const colorInvisible = el => alfaColor(getComputedStyle(el).color) * opAcum(el) < 0.25;
   const T = [], C = [], D = [], ocultos = [];
   const tw = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
   for (let n; (n = tw.nextNode());) {
@@ -124,6 +127,18 @@ const LEER = () => {
     if (o) { ocultos.push([tk, o]); continue; }
     T.push(tk);
   }
+  // texto que pone el CSS (content: en ::before / ::after): cuenta como texto, con «::» delante (pedido del hilo de diseño, 12 nov)
+  const textoCss = (e, ps) => { const cs = getComputedStyle(e, ps), c = cs.content; if (!c || c === 'none' || c === 'normal') return null;
+    let out = ''; const re = /"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|attr\(\s*([\w-]+)\s*\)/g; let m;
+    while ((m = re.exec(c))) out += m[3] ? (e.getAttribute(m[3]) || '') : (m[1] ?? m[2]).replace(/\\([0-9a-fA-F]{1,6}) ?/g, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\\(.)/g, '$1');
+    out = out.replace(/\s+/g, ' ').trim(); return out ? { t: out, cs } : null; };
+  for (const e of [raiz, ...raiz.querySelectorAll('*')]) {
+    if (e.closest('script,style,#toast')) continue;
+    for (const ps of ['::before', '::after']) { const x = textoCss(e, ps); if (!x) continue;
+      const ac = e.closest('[data-action]'), tk = '::' + x.t + (ac ? '  ⟨' + ac.dataset.action + '⟩' : '');
+      const o = ocultoPor(e) || (x.cs.display === 'none' ? 'css' : '') || (x.cs.visibility === 'hidden' ? 'css' : '') || (parseFloat(x.cs.fontSize) < 5 ? 'letra-0' : '')
+        || (alfaColor(x.cs.color) * opAcum(e) * parseFloat(x.cs.opacity) < 0.25 ? 'casi-invisible' : '');
+      if (o) ocultos.push([tk, o]); else T.push(tk); } }
   const clave = e => [e.tagName.toLowerCase(), e.type || '', e.id || '', ...[...e.attributes].filter(a => a.name.startsWith('data-') && !/^data-(fit|cr|firma|monto|libre|centro)/.test(a.name)).map(a => a.name + '=' + a.value).sort(), e.getAttribute('aria-label') || ''].join('|');
   raiz.querySelectorAll('button,a[href],input,select,textarea,[data-action],[role=button],[role=switch],[role=tab]').forEach(e => {
     if (e.closest('#toast')) return; const o = ocultoPor(e);
@@ -142,20 +157,68 @@ const LEER = () => {
   for (let n; (n = tw2.nextNode());) { const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (t && n.parentElement && !ocultoPor(n.parentElement)) todo.push(t); }
   // contraste: letra contra el fondo que tiene detrás (se juntan los fondos con alfa hasta uno opaco; si en el camino hay
   // una imagen o un degradado, no se mide: «sin medir»). Norma WCAG AA: 4,5 (3 si la letra mide 24 px o más, o 18,66 en negrita).
-  const rgba = c => { const m = (c || '').match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+  // cualquier color de CSS (rgb, color(srgb …) de color-mix, oklch…) se lee pintándolo en un lienzo de 1×1
+  const cx = (window.__CX = window.__CX || Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })), cache = (window.__CXC = window.__CXC || new Map());
+  const rgba = c => { if (!c) return null; if (cache.has(c)) return cache.get(c); let v = null;
+    const m = c.match(/^rgba?\(([^)]+)\)$/); if (m) { const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); v = [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+    else { const k = c.match(/^color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.e-]+))?\)$/); if (k) v = [k[1] * 255, k[2] * 255, k[3] * 255, k[4] === undefined ? 1 : +k[4]];
+      else { cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; v = d[3] ? [d[0] * 255 / d[3], d[1] * 255 / d[3], d[2] * 255 / d[3], d[3] / 255] : [0, 0, 0, 0]; } }
+    cache.set(c, v); return v; };
   const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
-  const fondo = el => { let acc = null; for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage && s.backgroundImage !== 'none') return null; if (parseFloat(s.opacity) < 1) return null; const b = rgba(s.backgroundColor); if (b && b[3] > 0) { if (!acc) acc = b; else { const a = acc[3]; acc = [acc[0] * a + b[0] * (1 - a), acc[1] * a + b[1] * (1 - a), acc[2] * a + b[2] * (1 - a), a + b[3] * (1 - a)]; } if (acc[3] >= 0.99) return acc; } } return null; };
-  const bajo = [];
+  const sobre = (acc, b) => { if (!acc) return b; const a = acc[3]; return [acc[0] * a + b[0] * (1 - a), acc[1] * a + b[1] * (1 - a), acc[2] * a + b[2] * (1 - a), a + b[3] * (1 - a)]; };
+  // devuelve los fondos posibles (uno, o uno por cada color de un degradado); null si hay una imagen (se mide en píxeles)
+  const fondos = el => { let accs = [null]; for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e);
+      if (s.backgroundImage && s.backgroundImage !== 'none') { if (/url\(/.test(s.backgroundImage)) return null; // la imagen va encima de su color de fondo
+        const st = (s.backgroundImage.match(/(rgba?|color|oklch|oklab|lab|lch|hsla?)\([^()]*(\([^()]*\)[^()]*)*\)/g) || []).map(rgba).filter(Boolean); if (!st.length) return null;
+        accs = accs.flatMap(a => st.map(c => sobre(a, c))); }
+      const b = rgba(s.backgroundColor); if (b && b[3] > 0) accs = accs.map(a => sobre(a, b));
+      if (accs.every(a => a && a[3] >= 0.99)) return accs; } return null; };
+  // lo que está a la vista se mide en la captura (un fondo puede venir de un ::before, de un hermano o de una capa fija, no solo de los padres);
+  // lo que está fuera de la vista, por los fondos de los padres, y si detrás hay una imagen, en una captura aparte
+  const bajo = [], sinMedir = [], vista = []; window.__MID = [];
   { const tw3 = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
     for (let n; (n = tw3.nextNode());) { const t = n.nodeValue.replace(/\s+/g, ' ').trim(); const el = n.parentElement; if (!t || !el || el.closest('script,style,svg,#toast') || ocultoPor(el)) continue;
-      const s = getComputedStyle(el), c = rgba(s.color), b = fondo(el); if (!c || !b) continue;
-      const cc = [c[0] * c[3] + b[0] * (1 - c[3]), c[1] * c[3] + b[1] * (1 - c[3]), c[2] * c[3] + b[2] * (1 - c[3])];
-      const L1 = lum(cc), L2 = lum(b), r = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+      const s = getComputedStyle(el), c = rgba(s.color); if (!c) continue; c[3] *= opAcum(el);
       const fs = parseFloat(s.fontSize), grande = fs >= 24 || (fs >= 18.66 && parseInt(s.fontWeight) >= 700);
+      { const rg = document.createRange(); rg.selectNodeContents(n); const b = rg.getBoundingClientRect();
+        if (b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth && b.width >= 2 && b.height >= 2) { vista.push({ t: t.slice(0, 40), c, grande, r: { x: b.left, y: b.top, w: b.width, h: b.height } }); continue; } }
+      const bs = fondos(el);
+      if (!bs) { if (sinMedir.length < 40) { window.__MID.push(n); sinMedir.push({ i: window.__MID.length - 1, t: t.slice(0, 40), c, grande }); } continue; }
+      let r = 99; for (const b of bs) { const cc = [c[0] * c[3] + b[0] * (1 - c[3]), c[1] * c[3] + b[1] * (1 - c[3]), c[2] * c[3] + b[2] * (1 - c[3])];
+        const L1 = lum(cc), L2 = lum(b); r = Math.min(r, (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05)); }
       if (r < (grande ? 3 : 4.5)) bajo.push(t.slice(0, 40) + '  ' + r.toFixed(2) + ':1'); } }
   const abierto = { pantalla: (typeof setScr !== 'undefined' && !!setScr) || (typeof wiz !== 'undefined' && !!wiz), hoja: !!sh, conf: !!conf, sheetHash: sh ? (document.getElementById('sheetBody') || sh).innerText.length : 0 };
-  return { donde, T, C, D, ocultos, todo, abierto, tab: window.tab, bajo };
+  return { donde, T, C, D, ocultos, todo, abierto, tab: window.tab, bajo, sinMedir, vista };
 };
+const { PNG } = require(require.resolve('playwright-core/lib/utilsBundle', { paths: [require.resolve('playwright')] }));
+async function medirPixeles(pg, l) {
+  if (!l) return;
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  l.medidosEnPixeles = 0;
+  const razon = (png, ox, oy, x) => { const tc = x.c, cuenta = new Map(); const x0 = Math.max(0, Math.floor(x.r.x - ox)), y0 = Math.max(0, Math.floor(x.r.y - oy)), x1 = Math.min(png.width, Math.ceil(x.r.x + x.r.w - ox)), y1 = Math.min(png.height, Math.ceil(x.r.y + x.r.h - oy));
+    for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) { const k = (yy * png.width + xx) * 4, p = [png.data[k], png.data[k + 1], png.data[k + 2]];
+      if (Math.hypot(p[0] - tc[0], p[1] - tc[1], p[2] - tc[2]) < 60) continue; const q = (p[0] >> 4) + ',' + (p[1] >> 4) + ',' + (p[2] >> 4);
+      const o = cuenta.get(q) || [0, 0, 0, 0]; o[0]++; o[1] += p[0]; o[2] += p[1]; o[3] += p[2]; cuenta.set(q, o); }
+    let mejor = null; for (const o of cuenta.values()) if (!mejor || o[0] > mejor[0]) mejor = o;
+    const b = mejor ? [mejor[1] / mejor[0], mejor[2] / mejor[0], mejor[3] / mejor[0]] : tc;
+    const cc = [tc[0] * tc[3] + b[0] * (1 - tc[3]), tc[1] * tc[3] + b[1] * (1 - tc[3]), tc[2] * tc[3] + b[2] * (1 - tc[3])];
+    const L1 = lum(cc), L2 = lum(b); return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05); };
+  if (l.vista && l.vista.length) {
+    let png = null; try { png = PNG.sync.read(await pg.screenshot({ animations: 'disabled', scale: 'css', timeout: 8000 })); } catch (e) { l.noMedidos = l.vista.map(x => x.t + '  (captura)'); }
+    if (png) for (const x of l.vista) { const ra = razon(png, 0, 0, x); l.medidosEnPixeles++; if (ra < (x.grande ? 3 : 4.5)) l.bajo.push(x.t + '  ' + ra.toFixed(2) + ':1'); }
+  }
+  if (!l.sinMedir || !l.sinMedir.length) return;
+  for (const x of l.sinMedir) {
+    const r = await pg.evaluate(i => { const n = window.__MID[i]; if (!n || !n.isConnected) return null; const rg = document.createRange(); rg.selectNodeContents(n);
+      let b = rg.getBoundingClientRect(); if (b.top < 0 || b.bottom > innerHeight) { n.parentElement.scrollIntoView({ block: 'center' }); b = rg.getBoundingClientRect(); }
+      return { x: Math.max(0, b.left), y: Math.max(0, b.top), w: Math.min(innerWidth, b.right) - Math.max(0, b.left), h: Math.min(innerHeight, b.bottom) - Math.max(0, b.top) }; }, x.i);
+    if (!r || r.w < 2 || r.h < 2) continue;
+    let png; try { png = PNG.sync.read(await pg.screenshot({ clip: r, animations: 'disabled', scale: 'css', timeout: 5000 })); }
+    catch (e) { (l.noMedidos = l.noMedidos || []).push(x.t + '  (' + String(e.message).split('\n')[0].slice(0, 60) + ')'); continue; }
+    const ra = razon(png, r.x, r.y, { ...x, r: { x: r.x, y: r.y, w: r.w, h: r.h } });
+    l.medidosEnPixeles++; if (ra < (x.grande ? 3 : 4.5)) l.bajo.push(x.t + '  ' + ra.toFixed(2) + ':1');
+  }
+}
 const ESTILO = () => {
   const conf = document.querySelector('#confirm.open'), sh = document.querySelector('#sheet.open');
   const raiz = conf || sh || document.body; const out = [];
@@ -238,6 +301,7 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
           (await p7.evaluate(() => [...(window.__LLAM || [])])).forEach(n => alcanzadas.add(n));
           const [l7, l8] = await Promise.all([p7.evaluate(LEER), faltaToque ? null : p8.evaluate(LEER)]);
           if (MODO === 'igual' && !faltaToque) { const [e7, e8] = await Promise.all([p7.evaluate(ESTILO), p8.evaluate(ESTILO)]); const a = comparar(e7, e8), b = comparar(e8, e7); if (a.length || b.length) { l8.__estilo = { soloMaqueta: a.slice(0, 15), soloApp: b.slice(0, 15), n: [a.length, b.length] }; } }
+          await Promise.all([medirPixeles(p7, l7), faltaToque ? null : medirPixeles(p8, l8)]); // después de leer el estilo: medir mueve el scroll
           if (process.env.DBG) console.log(nombre, JSON.stringify(l7.abierto), shv.join(','), await p7.evaluate(() => [tab, sheetOpen(), document.querySelectorAll('#view [data-action]').length]));
           rutasConf++; informe.rutas++;
           const hojaN = shv.length ? shv[shv.length - 1] : (l7.abierto.hoja ? '?' : 'pantalla:' + tab);
@@ -249,7 +313,12 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
             const ft = comparar(l7.T, l8.T); const todo8 = cuenta(l8.todo);
             const perm = ft.filter(t => PERMITIDO.has(t.replace(/ ×\d+$/, ''))); if (perm.length) P.permitido = perm;
             const ft2 = ft.filter(t => !PERMITIDO.has(t.replace(/ ×\d+$/, '')));
-            const movidos = ft2.filter(t => sinCtx(t).length >= 4 && todo8.has(sinCtx(t))), textos = ft2.filter(t => !movidos.includes(t));
+            // un texto que la v7 corta con «…» y la v8 muestra más largo (mismo comienzo, mismo toque) no se perdió: «cortados»
+            const ctxDe = t => (t.replace(/ ×\d+$/, '').match(/  ⟨[^⟩]*⟩$/) || [''])[0];
+            const cortados = ft2.filter(t => { const s7 = sinCtx(t); if (!/…$/.test(s7) || s7.length < 3) return false; const pre = s7.slice(0, -1);
+              return l8.T.some(u => ctxDe(u) === ctxDe(t) && sinCtx(u).length > pre.length && sinCtx(u).startsWith(pre)); });
+            if (cortados.length) P.cortados = cortados;
+            const movidos = ft2.filter(t => !cortados.includes(t) && sinCtx(t).length >= 4 && todo8.has(sinCtx(t))), textos = ft2.filter(t => !movidos.includes(t) && !cortados.includes(t));
             const cifras = textos.filter(t => /\d/.test(sinCtx(t)));
             if (textos.length) P.textos = textos.filter(t => !/\d/.test(sinCtx(t))); if (cifras.length) P.cifras = cifras;
             if (movidos.length) P.movidos = movidos;
