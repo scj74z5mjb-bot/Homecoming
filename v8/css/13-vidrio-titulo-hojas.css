@@ -1,0 +1,6 @@
+/* Hilo de diseño, ronda 11 (12 nov) · vidrio-titulo-hojas.css: un solo estilo de título para TODAS las hojas.
+   La regla aprobada (22/600 desde 390 px, 17/600 más angosto; data-encabezado-en="todas") solo llegaba a las hojas de pantalla
+   completa (#sheet.full). Las que suben desde abajo seguían con el h3 de 28/400, del mismo tamaño que el dato. Mismo nodo,
+   mismo texto, mismo lugar. Reemplaza a vidrio-titulo-gasto.css. */
+html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet:not(.full) #sheetBody>h3{font:600 22px/28px var(--cr-ui)!important;letter-spacing:-.01em}
+@media (max-width:389px){html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet:not(.full) #sheetBody>h3{font:600 17px/24px var(--cr-ui)!important}}
