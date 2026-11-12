@@ -291,28 +291,31 @@ for k in range(300):
 #   L = o0 − p0, con p0 = lo que le habías pagado cuando se anotó la primera deuda tuya (se guarda en la deuda junto con o0 y m0; en datos de antes sin p0, lo pagado con pre:1)
 #   pago = min(saldo, redondeo(m0 × (L − anotado − pagado a quitadas) ÷ L));  saldo = o0 − todo lo que le pagaste − anotado − pagado a quitadas; con saldo en 0 o menos se va.
 #   Redondeo: colones enteros en ₡, centavos en $. Lo pagado después de p0 no le baja el pago, con el plan armado o sin armar.
+#   Tres detalles (Revisión, 12 nov, f8): (1) el tope min(saldo, …) usa el saldo con que empezó el mes (saldo + lo pagado a ella este mes): pagar su última parte no corre plata a otra fila;
+#   (2) en datos de antes con o0 sin p0, p0 se fija UNA vez con lo pagado con pre:1 (un pago con pre:1 de después ya no entra); (3) si lo pagado a ella baja de p0 (Deshacer), p0 baja con él.
+#   Para eso: «la cola» (uno de cada 5 escenarios con pagos de después le deja entre 1.05 y 1.9 pagos de saldo), 'viejo' también sin plan armado, y en 'captura' se deshace el último pago de antes.
 # Antes era m0 × saldo ÷ (o0 − todo lo que le pagaste): al pagarle su fila, su pago bajaba y la diferencia pasaba a otra fila ese mismo mes.
 # Cada escenario: la bienvenida (o0, m0), 1 a 3 deudas tuyas ya anotadas (b0), pagos a ella de antes y de después de anotar la primera, y a veces un pago a una deuda que quitaste. Tres clases:
 #   'p0'      · la deuda trae o0, m0 y p0 (lo de antes); la marca pre de cada pago va al azar y no tiene que importar
 #   'viejo'   · datos de antes: o0 y m0 sin p0; lo de antes es lo que lleva pre:1
 #   'captura' · todavía sin o0: todos los pagos son de antes y dropOnb() anota o0 = saldo + pagado, m0 = su pago y p0 = lo pagado
-# Y con el plan armado o SIN armar (deudas agregadas desde Deudas; solo 'p0' y 'captura': ahí «Ya pagué» guarda el pago con pre:1 y aun así es de después).
+# Y con el plan armado o SIN armar (deudas agregadas desde Deudas: ahí «Ya pagué» guarda el pago con pre:1 y aun así es de después).
 # Se compara lo que deja dropOnb() con la regla y, además, dos invariantes con «Ya pagué» de su fila del mes (shPay + payConfirm):
-#   1) su pago no cambia (mientras el saldo alcance) y la fila de ninguna otra deuda cambia ese mes;  2) las filas del mes suman lo mismo antes y después.
+#   1) su pago no cambia y la fila de ninguna otra deuda cambia ese mes;  2) las filas del mes suman lo mismo antes y después.
 def k2a_cap(p): return max(0,p['total']-p['interest']-p['ins'])
-def k2a_ref(cur,ds,ps,o0,m0,p0):
-    """p0=None: datos de antes (lo pagado con pre:1)."""
+def k2a_ref(cur,ds,ps,o0,m0,p0,este_mes=0):
+    """p0: lo pagado a ella cuando se anotó la primera deuda tuya. este_mes: el capital de lo pagado a ella este mes (para el tope)."""
     o=next(d for d in ds if d.get('onb')); ids={d['id'] for d in ds}
     anotado=sum(d['b0'] for d in ds if not d.get('onb')); suyos=[p for p in ps if p['debt']==o['id']]
     quitadas=sum(k2a_cap(p) for p in ps if p['debt'] not in ids)
     saldo=cents(o0-sum(k2a_cap(p) for p in suyos)-anotado-quitadas)
     if saldo<=.005: return None
-    L=o0-(p0 if p0 is not None else sum(k2a_cap(p) for p in suyos if p.get('pre')))
+    L=o0-min(p0,cents(sum(k2a_cap(p) for p in suyos)))          # detalle 3: p0 nunca es más que lo pagado
     x=m0*max(0,L-anotado-quitadas)/L
-    return saldo,min(saldo,math.floor(x+.5) if cur=='₡' else cents(x))
+    return saldo,min(cents(saldo+este_mes),math.floor(x+.5) if cur=='₡' else cents(x))
 random.seed(7114); k2a_cases=[]
 for k in range(480):
-    cur='$' if k%4==3 else '₡'; u=1000 if cur=='₡' else 1; clase=['p0','viejo','captura'][k%3]; plan=clase=='viejo' or random.random()<.5
+    cur='$' if k%4==3 else '₡'; u=1000 if cur=='₡' else 1; clase=['p0','viejo','captura'][k%3]; plan=random.random()<.5
     o0=random.randint(600,9000)*u+(random.choice([0,.37,.5]) if cur=='$' else 0); m0=round(o0*random.choice([.03,.05,.08]))+(random.choice([0,.25]) if cur=='$' else 0)
     n=random.randint(1,3); anot=o0*random.uniform(.2,.9); ds=[]
     for j in range(n):
@@ -325,13 +328,18 @@ for k in range(480):
         cap=round(falta*(1.05 if lleno and i==n_antes else random.uniform(.02,.1)),0 if cur=='₡' else 2); it=round(cap*random.choice([0,.2,.5]),0 if cur=='₡' else 2)
         pre=antes if clase=='viejo' else random.random()<.4       # en 'viejo' la marca ES lo de antes; en las otras no dice nada
         ps.append({'id':f'p{i}','debt':'onbk','total':cents(cap+it),'interest':it,'ins':0,**({'pre':1} if pre else {})})
-    p0=cents(sum(k2a_cap(p) for p in ps[:n_antes]))
+    p0=cents(sum(k2a_cap(p) for p in ps[:n_antes])) if clase!='viejo' else cents(sum(k2a_cap(p) for p in ps if p.get('pre')))   # en 'viejo': lo que lleva pre:1 (detalle 2)
+    cola=False
+    if clase!='captura' and not lleno and k%5<2:                  # la cola: un pago más de después que le deja poco más de un pago de saldo
+        ds0=ds+[{'id':'onbk','onb':True}]; w=k2a_ref(cur,ds0,ps,o0,m0,p0)
+        if w and w[0]>w[1]*2.2 and w[1]>20*(u/1000 if cur=='₡' else 1):
+            cap=round(w[0]-w[1]*random.uniform(1.05,1.9),0 if cur=='₡' else 2); ps.append({'id':'pc','debt':'onbk','total':cap,'interest':0,'ins':0}); cola=True
     if random.random()<.3: ps.append({'id':'g','debt':'quitada','total':round(falta*random.uniform(.02,.1)),'interest':0,'ins':0})
     onb={'id':'onbk','onb':True,'name':'Faltan de anotar','type':'loan','balance':cents(falta),'apr':20,'aprAssumed':True,'min':m0,'due':15,'ins':0}
     if clase=='captura': onb['balance']=cents(o0-p0)              # como estaba «Todas mis deudas» justo antes de anotar la primera tuya
     else: onb.update(o0=o0,m0=m0,**({'p0':p0} if clase=='p0' else {}))
     ds.insert(random.randint(0,n),onb)
-    k2a_cases.append((cur,ds,ps,random.choice([0,0,10,50])*u,plan,clase,o0,m0,None if clase=='viejo' else p0))
+    k2a_cases.append((cur,ds,ps,random.choice([0,0,10,50])*u,plan,clase,o0,m0,p0,cola,n_antes if clase=='captura' else 0))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME); pg=await b.new_page()
@@ -366,9 +374,12 @@ async def main():
         res10=await pg.evaluate("""cs=>{const ym=localISO().slice(0,7),out=[];for(const [cur,ds,b,m,P,to] of cs){S.cur=cur;S.debts=ds.map(d=>({...d}));S.budget=b;S.method=m;S.planDone=true;S.payments=[{id:'g1',debt:'gone',date:ym+'-02',total:P,interest:0,ins:0,pre:1,...(to?{to}:{})}];
           out.push(monthPayments().map(x=>[x.d.id,x.amount,!!x.paid,x.part||0]));}S.payments=[];S.cur='₡';return out;}""",d1_cases)
         resk2a=await pg.evaluate("""cs=>{const n=today(),antes=localISO(new Date(n.getFullYear(),n.getMonth()-2,15)),out=[];S.lang='es';S.method='snowball';
-          for(const [cur,ds,ps,mas,plan] of cs){S.cur=cur;S.planDone=plan;S.debts=ds.map(d=>({...d}));S.payments=ps.map(p=>({...p,date:antes}));delete S.onbGone;S.budget=0;dropOnb();
+          for(const [cur,ds,ps,mas,plan,clase,o0,m0,p0,cola,nAntes] of cs){S.cur=cur;S.planDone=plan;let des=null;
+            if(nAntes>0){S.debts=ds.map(d=>({...d}));S.payments=ps.map(p=>({...p,date:antes}));delete S.onbGone;S.budget=0;dropOnb();const o=S.debts.find(d=>d.onb===true);
+              if(o){const i=S.payments.map(p=>p.debt).lastIndexOf(o.id),k=principalOf(S.payments[i]);o.balance=cents(o.balance+k);S.payments.splice(i,1);dropOnb();const o2=S.debts.find(d=>d.onb===true);des=o2?[o2.balance,o2.min]:'se fue';}}   /* Deshacer el último pago de antes: como el botón, el saldo vuelve y el pago se quita */
+S.debts=ds.map(d=>({...d}));S.payments=ps.map(p=>({...p,date:antes}));delete S.onbGone;S.budget=0;dropOnb();
             const o=S.debts.find(d=>d.onb===true);if(!o){out.push(null);continue;}
-            const r=[o.balance,o.min];S.budget=cents(mins()+mas);const rows=()=>monthPayments().map(x=>[x.d.id,x.amount,!!x.paid,x.part||0]),r0=rows(),f=r0.find(x=>x[0]===o.id);let inv=null;
+            const r=[o.balance,o.min,des];S.budget=cents(mins()+mas);const rows=()=>monthPayments().map(x=>[x.d.id,x.amount,!!x.paid,x.part||0]),r0=rows(),f=r0.find(x=>x[0]===o.id);let inv=null;
             if(f&&f[1]>estInterest(o.balance,o.apr,cur)+(cur==='₡'?1:.01)){const np=S.payments.length;shPay(o.id,f[1]);payConfirm(o.id);const o2=S.debts.find(d=>d.id===o.id),P=S.payments[S.payments.length-1];
               inv=S.payments.length===np+1&&P.debt===o.id?[r0,rows(),o2?[o2.balance,o2.min]:null,{debt:P.debt,total:P.total,interest:P.interest,ins:P.ins||0,pre:P.pre||0}]:'no_anotado';}
             out.push([r,inv]);}
@@ -491,11 +502,11 @@ async def main():
             g=got.get(d['id']); a=0 if g is None or g[2] else g[1]   # una fila pagada (la parte cubierta, o pagada de más) no pide nada
             if abs(a-want[d['id']])>1: d1_bad+=1; d1_ex.append([cur,d['id'],a,want[d['id']],R,sumA,P,to]) if len(d1_ex)<3 else None
     # v7.114 · K-2 a · el pago al mes de «Faltan de anotar» contra la regla del spec, y los dos invariantes al pagarle su fila
-    k2a_n=0; k2a_bad=0; k2a_ex=[]; k2a_se_fue=0; k2a_inv=0; k2a_inv_pago=0; k2a_inv_filas=0; k2a_inv_suma=0; k2a_con={'pre':0,'despues':0,'quitada':0,'dolares':0,'p0':0,'viejo':0,'captura':0,'sin_plan':0}; k2a_inv_sin_plan=0
-    for (cur,ds,ps,mas,plan,clase,o0,m0,p0),r in zip(k2a_cases,resk2a):
-        want=k2a_ref(cur,ds,ps,o0,m0,p0); k2a_n+=1; tol=.01 if cur=='₡' else .006; k2a_con[clase]+=1; k2a_con['sin_plan']+=not plan
+    k2a_n=0; k2a_bad=0; k2a_ex=[]; k2a_se_fue=0; k2a_inv=0; k2a_inv_pago=0; k2a_inv_filas=0; k2a_inv_suma=0; k2a_con={'pre':0,'despues':0,'quitada':0,'dolares':0,'p0':0,'viejo':0,'captura':0,'sin_plan':0,'cola':0}; k2a_inv_sin_plan=0; k2a_inv_cola=0; k2a_inv_viejo_sin_plan=0; k2a_des=0; k2a_des_bad=0
+    for (cur,ds,ps,mas,plan,clase,o0,m0,p0,cola,n_antes),r in zip(k2a_cases,resk2a):
+        want=k2a_ref(cur,ds,ps,o0,m0,p0); k2a_n+=1; tol=.01 if cur=='₡' else .006; k2a_con[clase]+=1; k2a_con['sin_plan']+=not plan; k2a_con['cola']+=cola
         if any(p['debt']=='onbk' and p.get('pre') for p in ps): k2a_con['pre']+=1
-        if p0 is not None and cents(sum(k2a_cap(p) for p in ps if p['debt']=='onbk'))>p0+.005: k2a_con['despues']+=1   # con pagos de después de anotar la primera
+        if cents(sum(k2a_cap(p) for p in ps if p['debt']=='onbk'))>p0+.005: k2a_con['despues']+=1   # con pagos de después de anotar la primera
         if any(p['debt']=='quitada' for p in ps): k2a_con['quitada']+=1
         if cur=='$': k2a_con['dolares']+=1
         if want is None or r is None:
@@ -503,19 +514,22 @@ async def main():
             if (want is None)!=(r is None): k2a_bad+=1; k2a_ex.append([cur,clase,'se va',r and r[0],want]) if len(k2a_ex)<3 else None
             continue
         if abs(r[0][0]-want[0])>tol or abs(r[0][1]-want[1])>tol: k2a_bad+=1; k2a_ex.append([cur,clase,'pago',r[0],list(want)]) if len(k2a_ex)<3 else None
+        if n_antes>0 and r[0][2] is not None:                     # detalle 3 · Deshacer el último pago de antes (en 'captura' todos los de ella son de antes): p0 baja con lo pagado
+            i=max(j for j,p in enumerate(ps) if p['debt']=='onbk'); ps2=ps[:i]+ps[i+1:]; wd=k2a_ref(cur,ds,ps2,o0,m0,p0); k2a_des+=1
+            if wd is None or r[0][2]=='se fue' or abs(r[0][2][0]-wd[0])>tol or abs(r[0][2][1]-wd[1])>tol: k2a_des_bad+=1; k2a_ex.append([cur,clase,'deshacer',r[0][2],wd]) if len(k2a_ex)<3 else None
         inv=r[1]
         if not inv or inv=='no_anotado' or inv[2] is None: continue
-        r0,r1,(bal2,min2),P=inv; k2a_inv+=1; k2a_inv_sin_plan+=not plan
-        want2=k2a_ref(cur,ds,ps+[P],o0,m0,p0)                       # con el pago que la app guardó: sin pre con el plan armado, con pre:1 sin armar (control)
-        if bool(P['pre'])!=(not plan) or want2 is None or abs(bal2-want2[0])>tol or abs(min2-want2[1])>tol or (bal2>=r[0][1]-tol and abs(min2-r[0][1])>tol): k2a_inv_pago+=1; k2a_ex.append([cur,clase,'plan' if plan else 'sin plan','inv pago',r[0],[bal2,min2],want2]) if len(k2a_ex)<3 else None
+        r0,r1,(bal2,min2),P=inv; k2a_inv+=1; k2a_inv_sin_plan+=not plan; k2a_inv_cola+=bal2<r[0][1]-tol; k2a_inv_viejo_sin_plan+=clase=='viejo' and not plan
+        want2=k2a_ref(cur,ds,ps+[P],o0,m0,p0,este_mes=k2a_cap(P))   # con el pago que la app guardó: sin pre con el plan armado, con pre:1 sin armar (control); el tope, con el saldo de inicio de mes
+        if bool(P['pre'])!=(not plan) or want2 is None or abs(bal2-want2[0])>tol or abs(min2-want2[1])>tol or abs(min2-r[0][1])>tol: k2a_inv_pago+=1; k2a_ex.append([cur,clase,'plan' if plan else 'sin plan','inv pago',r[0],[bal2,min2],want2]) if len(k2a_ex)<3 else None
         a={x[0]:x[1] for x in r0 if x[0]!='onbk'}; d={x[0]:x[1] for x in r1 if x[0]!='onbk'}
         if a.keys()!=d.keys() or any(abs(a[i]-d[i])>.011 for i in a): k2a_inv_filas+=1; k2a_ex.append([cur,'inv filas',a,d]) if len(k2a_ex)<3 else None
         suma=lambda rr: sum(x[1]+(0 if x[2] else x[3]) for x in rr)
         if abs(suma(r0)-suma(r1))>.011: k2a_inv_suma+=1; k2a_ex.append([cur,'inv suma',suma(r0),suma(r1)]) if len(k2a_ex)<3 else None
     out={'d1_scenarios':d1_n,'d1_mismatches':d1_bad,'d1_modes':d1_modes,'d1_examples':d1_ex,'u2_fields':u2_n,'u2_field_mismatches':u2_bad,'u2_trap_mismatches':u2b_bad,'u2_rows':u2_rows_n,'u2_row_mismatches':u2_rows_bad,'u2_row_examples':u2_rows_ex,'p6_debts':p6_n,'p6_partial':p6_partial,'p6_mismatches':p6_bad,'p6_zero_mismatches':p6z_bad,'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes,'hits_mismatches':hits_bad,'hits_months':hits_months,
          'faltan_scenarios':faltan_n,'faltan_mismatches':faltan_bad,'faltan_first_in_rank':faltan_first,'faltan_extra_while_own_debts':faltan_extra,
-         'k2a_scenarios':k2a_n,'k2a_mismatches':k2a_bad,'k2a_se_fue':k2a_se_fue,'k2a_con':k2a_con,'k2a_inv_pagos':k2a_inv,'k2a_inv_sin_plan':k2a_inv_sin_plan,'k2a_inv_su_pago_cambia':k2a_inv_pago,'k2a_inv_otra_fila_cambia':k2a_inv_filas,'k2a_inv_suma_cambia':k2a_inv_suma,'k2a_examples':k2a_ex,
+         'k2a_scenarios':k2a_n,'k2a_mismatches':k2a_bad,'k2a_se_fue':k2a_se_fue,'k2a_con':k2a_con,'k2a_inv_pagos':k2a_inv,'k2a_inv_sin_plan':k2a_inv_sin_plan,'k2a_inv_cola':k2a_inv_cola,'k2a_inv_viejo_sin_plan':k2a_inv_viejo_sin_plan,'k2a_deshacer':k2a_des,'k2a_deshacer_mismatches':k2a_des_bad,'k2a_inv_su_pago_cambia':k2a_inv_pago,'k2a_inv_otra_fila_cambia':k2a_inv_filas,'k2a_inv_suma_cambia':k2a_inv_suma,'k2a_examples':k2a_ex,
          'fecha_quieta_scenarios':fq_n,'fecha_quieta_mismatches':fq_bad,'fecha_quieta_pagos':fq_kinds,'fecha_quieta_examples':fq_ex}
     print(json.dumps(out,ensure_ascii=False))
-    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0 and fq_bad==0 and fq_n>200 and min(fq_kinds.values())>10 and faltan_n>0 and faltan_bad==0 and faltan_first==0 and faltan_extra==0 and p6_bad==0 and p6z_bad==0 and p6_partial>20 and p6_n>p6_partial and u2_bad==0 and u2b_bad==0 and u2_rows_bad==0 and d1_bad==0 and min(d1_modes.values())>10 and u2_n>60 and u2_rows_n>20 and k2a_bad==0 and k2a_inv_pago==0 and k2a_inv_filas==0 and k2a_inv_suma==0 and k2a_inv>150 and k2a_inv_sin_plan>60 and k2a_se_fue>5 and min(k2a_con.values())>50, out
+    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0 and fq_bad==0 and fq_n>200 and min(fq_kinds.values())>10 and faltan_n>0 and faltan_bad==0 and faltan_first==0 and faltan_extra==0 and p6_bad==0 and p6z_bad==0 and p6_partial>20 and p6_n>p6_partial and u2_bad==0 and u2b_bad==0 and u2_rows_bad==0 and d1_bad==0 and min(d1_modes.values())>10 and u2_n>60 and u2_rows_n>20 and k2a_bad==0 and k2a_inv_pago==0 and k2a_inv_filas==0 and k2a_inv_suma==0 and k2a_inv>150 and k2a_inv_sin_plan>60 and k2a_inv_cola>30 and k2a_inv_viejo_sin_plan>30 and k2a_des>50 and k2a_des_bad==0 and k2a_se_fue>5 and min(k2a_con.values())>50, out
 asyncio.run(main())
