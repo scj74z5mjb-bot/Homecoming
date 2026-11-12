@@ -46,7 +46,12 @@ async def una(R, k, nueva, saldo, modo):
     TX = await textos(pg)
     P0 = await leer_pagos(pg)
     R[f'info_{k}_pagos_antes'] = P0
-    R[f'ok_control_{k}_partes'] = [(x['id'], a_num(x['monto']), x['hecha']) for x in (P0 or [])] == [('a', 14000, False), ('b', 40000, True), ('c', 31000, False)]
+    # Puesta al día (12 nov) · spec 6bh.3, v7.109 (K064), «Una deuda que termina este mes»: «su parte nunca baja de lo que falta para terminarla,
+    # redondeado hacia arriba al colón […] El colón sale de otra que recibe lo de más y no termina». Con saldo ₡30,000.40 a Visa le
+    # faltan 30,000.40 + 30,000.40 × 40 % ÷ 12 (1,000.01) = ₡31,000.41 → pide ₡31,001, y el colón sale de Tarjeta BAC (29,000 → 28,999; pagó
+    # 15,000: faltan ₡13,999). La suma sigue en ₡100,000. Con saldo ₡30,000 justo faltan ₡31,000.00 y nada cambia (31,000 y 14,000, como antes).
+    R[f'ok_control_{k}_partes'] = [(x['id'], a_num(x['monto']), x['hecha']) for x in (P0 or [])] == (
+        [('a', 13999, False), ('b', 40000, True), ('c', 31001, False)] if saldo == 30000.40 else [('a', 14000, False), ('b', 40000, True), ('c', 31000, False)])
     h = await pagar67(pg, 'c', 30000, interes=0)
     R[f'info_{k}_hoja'] = h
     resto = round(saldo - 30000, 2)
