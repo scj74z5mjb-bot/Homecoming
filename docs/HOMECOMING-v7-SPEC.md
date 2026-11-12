@@ -5551,7 +5551,7 @@ Para una compra a cuotas `d` y un mes `M` (el de hoy, `M0`, o el siguiente, `M1`
 - **p(M)** = la suma de `total` de los pagos normales (sin «extra») de esa compra que cuentan en M (`monthRegular`, o sea `mesDe = M`, 6bo.7 regla 2), al céntimo.
 - **Mes cerrado con la tienda:** `p(M) ≥ c − 0.005`. El mes de hoy también está cerrado si la fila ya cuenta como pagada (`monthDone`: completa o cubierta).
 - **Mes a medias:** `p(M) > 0` y no está cerrado.
-- **Lo que falta de ese mes:** `f(M) = mín(c − p(M), saldo)`, al céntimo; primero M0 y después M1, y a M1 le toca como máximo lo que queda del saldo después de `f(M0)`. Si `f(M)` no pasa de medio céntimo, ese mes no cuenta como a medias. En un mes cerrado o sin pagos, `f(M) = 0`.
+- **Lo que falta de ese mes:** `f(M) = mín(c − p(M), saldo)`, al céntimo; primero M0 y después M1, y a M1 le toca como máximo lo que queda del saldo después de lo que debe M0: `f(M0)`, o `mín(c, saldo)` si M0 no tiene pagos y no está cerrado (Revisión 12 nov, B1: si no, «faltan» contaba un pago de más cuando M1 era el último, más corto). Si `f(M)` no pasa de medio céntimo, ese mes no cuenta como a medias. En un mes cerrado o sin pagos, `f(M) = 0`.
 
 Solo esos dos meses pueden tener pagos (6bo.7 regla 7).
 
