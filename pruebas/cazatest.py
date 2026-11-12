@@ -261,8 +261,8 @@ async def op_pay(pg, e, M, extra=False):
     if abs(last['total'] - p['total']) > .011 or abs(last['interest'] - p['interest']) > .011 or abs(last.get('ins', 0) - p['ins']) > .011:
         e.D('info_pago_registro' if getattr(C_SELF, 'SYNC', False) else 'pago_registro', modelo=dict(p), app=last)
     p.update(total=last['total'], interest=last['interest'], ins=last.get('ins', 0), date=last['date'], extra=bool(last.get('extra')))
-    if last.get('pre'): p['pre'] = 1   # K-2 a (v7.114): lo pagado antes de armar el plan (pre:1) cuenta aparte en la proporción. Hoy no llega ninguno: «Ya pagué» de arriba borra la marca
-    # y, desde la v7.114, vuelve a correr dropOnb() y guarda, porque la app ya había calculado el pago de «Faltan de anotar» con la marca puesta (esa regla la prueban v7114/onb_k2a.py y mathcheck.py)
+    # K-2 a (v7.114): el modelo lleva p0 (lo pagado a «Faltan de anotar» cuando se anotó la primera deuda tuya); la marca pre ya no entra en esa cuenta.
+    # «Ya pagué» de arriba borra la marca y vuelve a correr dropOnb() y guarda, para que lo guardado y lo que se ve salgan del mismo estado
     M.pays.append(p)
     k = Mo.principal(p)
     if kind == 'own':

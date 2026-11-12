@@ -83,6 +83,7 @@ class Modelo:
         self.no = False       # la quitaste a mano (R6: nunca vuelve)
         self.own = []         # deudas tuyas: dict(id, name, type, balance, apr, min, due, ins, b0)
         self.pays = []        # dict(id, debt, total, interest, ins, extra, date)
+        self.p0 = None        # K-2 a (v7.114): lo que le habías pagado cuando se anotó la primera deuda tuya; None mientras no haya ninguna anotada
 
     # --- R2–R5, R7 ---
     def falta(self, own=None, pays=None):
@@ -95,9 +96,11 @@ class Modelo:
         gone = sum(principal(p) for p in pays if p['debt'] != self.onb_id and p['debt'] not in ids)
         left = self.o0 - paid
         # spec 6l K-2 a, «Cambia en la v7.114» (Wil, 11 nov): la proporción es la de lo que falta ANOTAR, no la del saldo que le queda.
-        # L = o0 − lo que le pagaste antes de armar el plan (pagos con pre:1, 6l S); arriba va L − anotado − pagado a quitadas.
-        # Lo que le pagaste después de armar el plan no entra: no le baja el pago.
-        L = self.o0 - sum(principal(p) for p in pays if p['debt'] == self.onb_id and p.get('pre'))
+        # L = o0 − p0, con p0 = lo que le habías pagado cuando se anotó la primera deuda tuya (se guarda junto con o0 y m0); arriba va
+        # L − anotado − pagado a quitadas. Lo que le pagaste después no entra: no le baja el pago, con el plan armado o sin armar.
+        # Si todavía no hay p0 (ninguna deuda tuya anotada hasta ahora), es lo pagado hasta este momento: recalc() lo deja guardado;
+        # en un borrador de Armá tu plan (faltan_para) no se guarda.
+        L = self.o0 - (self.p0 if self.p0 is not None else paid)
         self._k2a = (max(0, L - got - gone), L)
         return cents(left - got - gone), left
 
@@ -118,6 +121,8 @@ class Modelo:
         if self.onb is None:
             return
         self.anotar_b0()
+        if self.p0 is None and sum(max(0, d['b0']) for d in self.own if d.get('b0') is not None) > .005:   # se anotó la primera deuda tuya: p0 queda fijo
+            self.p0 = cents(sum(principal(p) for p in self.pays if p['debt'] == self.onb_id))
         rem, left = self.falta()
         if rem <= .005 or left <= .005:
             self.onb = None
