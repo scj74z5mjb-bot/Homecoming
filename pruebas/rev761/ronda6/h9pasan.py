@@ -87,7 +87,9 @@ def analizar(c, r):
     """lo que dicen las pantallas, en datos"""
     ms = [m.group(1) for m in re.finditer(r'Lo de más va a (.+?)\. ', r['tuplan'] + ' ') if m.group(1) != 'una sola deuda a la vez']
     va = re.split(r' y |, ', ms[-1]) if ms else None
-    y = re.match(r'Esa plata va a (.+?)\.', r['ysi'] or '')
+    # Puesta al día (12 nov) · spec 6n (v7.65), T3 y T5: `wi_goes` «Va a {name}.» es la primera línea de ¿Y si…? (antes «Esa plata va a {name}.»).
+    # Lo que se mide (H9: la misma deuda que la última de Tu plan y la marcada en «Me cayó plata extra») no cambia. Igual que rev761/sueltos.py (51374e09).
+    y = re.match(r'Va a (.+?)\.', r['ysi'] or '')
     k = re.match(r'(.+?) queda en cero en (.+?) ₡([\d,]+) pasan a (.+)$', r['cajita'] or '')
     return dict(tuplan=va, ysi=y.group(1) if y else None, marca=r['marca'], empieza=r['empieza'], paso=r['paso'],
                 cajita=dict(nombre=k.group(1), mes=k.group(2), monto=int(k.group(3).replace(',', '')), sig=k.group(4)) if k else None,
@@ -109,10 +111,10 @@ with sync_playwright() as p:
             for campo in ('nombre', 'mes', 'sig'):
                 if a['cajita'][campo] != e['cajita'][campo]: f.append('[control] cajita del paso 5: %s es %r y debía ser %r' % (campo, a['cajita'][campo], e['cajita'][campo]))
         if r['marca'] is None: f.append('[control] «Me cayó plata extra» no abrió o no marcó ninguna deuda')
-        if not r['ysi'] or not a['ysi']: f.append('[control] no se leyó «Esa plata va a» en ¿Y si…?: %r' % r['ysi'])
+        if not r['ysi'] or not a['ysi']: f.append('[control] no se leyó «Va a» en ¿Y si…?: %r' % r['ysi'])
         # lo que se arregla
         if 'tuplan' in e:   # H9: ¿Y si…? y «Me cayó plata extra» = la última que nombra Tu plan (y la esperada del informe)
-            if a['ysi'] != e['ysi']: f.append('[H9] ¿Y si…? dice «Esa plata va a %s» y debía decir %s' % (a['ysi'], e['ysi']))
+            if a['ysi'] != e['ysi']: f.append('[H9] ¿Y si…? dice «Va a %s» y debía decir %s' % (a['ysi'], e['ysi']))
             if a['marca'] != e['marca']: f.append('[H9] «Me cayó plata extra» marca %s y debía marcar %s' % (a['marca'], e['marca']))
             if a['tuplan'] and a['ysi'] != a['tuplan'][-1]: f.append('[H9] ¿Y si…? nombra %s y Tu plan nombra al final %s' % (a['ysi'], a['tuplan'][-1]))
             if a['tuplan'] and a['marca'] != a['tuplan'][-1]: f.append('[H9] «Me cayó plata extra» marca %s y Tu plan nombra al final %s' % (a['marca'], a['tuplan'][-1]))
