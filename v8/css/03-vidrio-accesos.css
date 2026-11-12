@@ -1,0 +1,3 @@
+/* Homecoming v8 · «Vidrio con accesos redondos» (ronda 3, solo para comparar): se inyecta después de vidrio.css.
+   Hoy vuelve a los dos accesos redondos de la ronda 2 («Ver los 3 pagos del mes» y «Anotar un pago extra»). */
+:root{--cr-accesos:si}

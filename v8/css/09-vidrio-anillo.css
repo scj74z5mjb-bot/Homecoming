@@ -1,0 +1,7 @@
+/* Ronda 9 · colores del anillo sobre las hojas oscuras de «Vidrio».
+   <html data-anillo="colores-de-noche">: de día, dentro de las hojas oscuras, el anillo y los puntos de color usan
+   los colores de noche que la app ya tiene (los mismos --ring-N del tema oscuro de la 7.114). Fuera de las hojas no cambia nada.
+   Sin el atributo (o con "colores-de-dia") queda como está. No agrega colores nuevos. */
+html.light[data-anillo="colores-de-noche"] #sheet{
+  --ring-1:#7BA3F6;--ring-2:#E98664;--ring-3:#21BFA0;--ring-4:#C889D7;--ring-5:#CA9D33;--ring-6:#E181B0;
+  --ring-7:#77B868;--ring-8:#EB8182;--ring-9:#09B7DC;--ring-10:#DF8F48;--ring-11:#AB93ED;--ring-12:#00BDBE}

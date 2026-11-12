@@ -1,0 +1,14 @@
+/* Homecoming v8 · «Vidrio con crema» · ronda 6: «¿Cómo funciona esta pantalla?» como un «?» en la barra de arriba.
+   Se inyecta después de vidrio-espacios.css; ayuda.js mueve el botón. Solo presentación: ninguna frase ni cifra cambia.
+   El «?» es igual que el engranaje: botón de 44 × 44, sin borde ni fondo, color de la franja, icono de 22 px, trazo 1,7. */
+.brand-bar .icons .cr-ayuda{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:999px;background:transparent;box-shadow:none;color:var(--cr-on-franja);font:inherit;text-align:center;cursor:pointer}
+.brand-bar .icons .cr-ayuda .cr-q{display:grid;place-items:center;width:22px;height:22px}
+.brand-bar .icons .cr-ayuda .cr-q svg{display:block}
+.brand-bar .icons .cr-ayuda .chev{display:none}
+/* el texto se queda como nombre accesible: fuera de la vista, no borrado */
+.brand-bar .icons .cr-ayuda .dl{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+/* con una hoja abierta o en Ajustes, como el engranaje: no se ve (la fila tampoco se veía ahí) */
+body:has(#sheet.open) .brand-bar .cr-ayuda,body.set-mode .brand-bar .cr-ayuda,body.onb-mode .brand-bar .cr-ayuda{visibility:hidden}
+/* sin la fila del final, el último bloque de la hoja (el consejo en Hoy, «Cuánto va a cada deuda» en Deudas) traía 16 de
+   margen abajo que la fila tapaba: se quita, para que el final sea el mismo en las cuatro pestañas (los 120 de la hoja) */
+#view .cr-hoja>:last-child,#view .cr-hoja>#dayTip:last-child{margin-bottom:0}

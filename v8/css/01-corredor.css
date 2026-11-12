@@ -1,0 +1,293 @@
+/* Homecoming v8 · maqueta «Corredor» · ronda 2 (12 nov). Un dato gana en cada pestaña: va arriba, gigante, en la franja
+   índigo, con su rótulo pequeño. Lo demás baja a filas dentro de bloques planos sobre la hoja crema de la ronda 1. Solo
+   presentación, inyectada sobre la 7.114: ninguna frase ni cifra cambia.
+   Sistema (ver SISTEMA.md): letra 68 · 28 · 20 · 17 · 15 · 13 · 12; radios 999 · 24 · 12; espacios de 4 en 4. */
+
+:root.light{
+  --cr-franja:#304DB5; --cr-on-franja:#FFFFFF; --cr-on-franja-2:#DCE3F7; --cr-logo:#B5C6FF;
+  --cr-glow-hi:rgba(219,229,241,.20); --cr-fade1:#7D95D8; --cr-fade2:#DBE5F1;
+  --cr-glass:rgba(246,241,231,.72); --cr-glass-solid:#EFE9DD; --cr-nav-ink:#252B3A;
+  --cr-hoja:#F6F1E7; --cr-block:#FFFFFF; --cr-ink:#252B3A; --cr-muted:#53596A; --cr-hair:#DDD6C8;
+  --cr-apri:#F1B38C; --cr-on-apri:#252B3A; --cr-apri-off:#F7DCCB; --cr-on-apri-off:#8A7B72;
+  --cr-indigo:#304DB5; --cr-green:#285F55; --cr-red:#B3261E; --cr-celeste:#DBE5F1; --cr-field:#8D909B;
+  --cr-track:#DDD6C8; --cr-ficha-t:#FFFFFF;
+}
+:root:not(.light){
+  /* noche: franja = --accent-soft de noche (#343F60), hoja = --ink de noche (#202532), bloques = --card (#272E3D) */
+  --cr-franja:#343F60; --cr-on-franja:#F6F1E7; --cr-on-franja-2:#CFD2DC; --cr-logo:#B5C6FF;
+  --cr-glow-hi:rgba(181,198,255,.10); --cr-fade1:#2C3550; --cr-fade2:#252B3D;
+  --cr-glass:rgba(32,37,50,.72); --cr-glass-solid:#2A3141; --cr-nav-ink:#F6F1E7;
+  --cr-hoja:#202532; --cr-block:#272E3D; --cr-ink:#F6F1E7; --cr-muted:#CFD2DC; --cr-hair:#3A4356;
+  --cr-apri:#F1B38C; --cr-on-apri:#252B3A; --cr-apri-off:#5A4A42; --cr-on-apri-off:#B9AFA8;
+  --cr-indigo:#B5C6FF; --cr-green:#A8D4C8; --cr-red:#F47C7C; --cr-celeste:#343F60; --cr-field:#6E788C;
+  --cr-track:#3A4356; --cr-ficha-t:#202532;
+}
+:root{
+  --cr-ui:'PJS v8',-apple-system,BlinkMacSystemFont,sans-serif; --cr-num:'Bricolage v8','PJS v8',sans-serif;
+  --ink:var(--cr-hoja); --ink-2:var(--cr-block); --card:var(--cr-block); --text:var(--cr-ink); --muted:var(--cr-muted); --faint:var(--cr-muted);
+  --hair:var(--cr-hair); --line:var(--cr-field); --accent:var(--cr-indigo); --accent-soft:var(--cr-celeste); --cta:var(--cr-indigo);
+  --apricot:var(--cr-apri); --on-apricot:var(--cr-on-apri); --green:var(--cr-green); --red-text:var(--cr-red); --ui:var(--cr-ui); --serif:var(--cr-num);
+  --t-lectura:17px; --t-rotulo:13px; --t-titulo:20px;
+}
+body{font-family:var(--cr-ui);background-color:var(--cr-hoja);
+  background-image:radial-gradient(ellipse 85% 60% at 22% 6%,var(--cr-glow-hi),transparent 72%),
+    linear-gradient(to bottom,var(--cr-franja) 0,var(--cr-franja) calc(100% - 84px),var(--cr-fade1) calc(100% - 56px),var(--cr-fade2) calc(100% - 26px),var(--cr-hoja) 100%);
+  background-size:100% var(--cr-glow-h,640px);background-repeat:no-repeat}
+
+/* ---------- rótulo: la única voz en mayúscula ---------- */
+.cr-rot,#view .eyebrow,#view #stepsCard h2,#view #debtsH,#view .tl-n small,#view .cr-heroe>div.body,#sheet .mx-sec strong,#sheet .dv-h strong,#sheet #ypCajitas .eyebrow,#sheet .yp-hero label{
+  font:600 12px/16px var(--cr-ui)!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--cr-muted)}
+
+/* ---------- encabezado sobre la franja ---------- */
+.brand-bar{background:transparent;border-bottom:0;color:var(--cr-on-franja)}
+.brand{font:700 20px/1 var(--cr-num);letter-spacing:-.03em;color:var(--cr-on-franja)}
+.brand i:before{background:var(--cr-logo)}
+.icon{border:0;background:transparent;color:var(--cr-on-franja);border-radius:999px}
+
+/* ---------- la franja: saludo o título, y el dato que gana ---------- */
+#view{padding:0 20px 0}
+#view .cr-franja{position:relative;background:transparent;color:var(--cr-on-franja);margin:0 -20px;padding:4px 20px var(--cr-franja-pb,92px)}
+#view h1{font:400 28px/34px var(--cr-ui);letter-spacing:-.02em;margin:0;color:var(--cr-on-franja)}
+#view .cr-franja .lead{font:500 15px/20px var(--cr-ui);letter-spacing:0;color:var(--cr-on-franja);margin:6px 0 32px}
+#view .cr-franja>h1:not(:has(+.lead)){margin-bottom:32px}
+#view .pila{margin:0}
+#view .pila-e,#view .pila-band,#view .cr-heroe .fr-art,#view .cr-heroe>.burst{display:none}
+#view .cr-heroe{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;color:var(--cr-on-franja);box-shadow:none!important;overflow:visible}
+#view .cr-heroe .focus-card{background:none;border:0;border-radius:0;padding:0;margin:0;color:var(--cr-on-franja)}
+#view .cr-heroe .pila-body,#view .cr-heroe .fr-body,#view .cr-heroe.jar-hero{padding:0!important;display:flex;flex-direction:column;align-items:center;text-align:center}
+#view .cr-heroe .eyebrow,#view .cr-heroe>div.body{order:2;color:var(--cr-on-franja-2)!important;margin:0 0 16px}
+#view .cr-heroe .big{order:1;align-self:stretch;font:700 68px/72px var(--cr-num);letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--cr-on-franja)!important;margin:0 0 4px!important;white-space:nowrap;text-align:center;display:block}
+#view .cr-heroe .linea,#view .cr-heroe .money,#view .cr-heroe>p.body{order:3;font:400 17px/24px var(--cr-ui);color:var(--cr-on-franja);margin:0!important}
+#view .cr-heroe .linea::first-line{font-weight:700}
+#view .cr-heroe .btn.wide{order:4;margin-top:24px;min-height:56px;border-radius:999px;font:700 17px/24px var(--cr-ui);background:var(--cr-apri);color:var(--cr-on-apri)}
+/* la puerta que ya tiene cada dato («Ver los 3 pagos del mes», «Ver deuda por deuda»): enlace de texto bajo el dato */
+#view .cr-heroe .door:not(.wbar){order:5;align-self:stretch;justify-content:center;gap:6px;margin:8px 0 0;min-height:48px;padding:0;border:0;color:var(--cr-on-franja);font:400 17px/24px var(--cr-ui);text-align:center}
+#view .cr-heroe .door .dl{flex:none}
+#view .cr-heroe .door small{color:var(--cr-on-franja-2);font:400 13px/18px var(--cr-ui)}
+#view .cr-heroe .door .chev{color:var(--cr-on-franja);opacity:.8;font-size:20px;font-weight:400}
+/* Progreso: «Cuánto del camino llevás» como barra blanca sobre la franja */
+#view .cr-heroe .door.wbar{order:5;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) auto 16px;column-gap:8px;row-gap:8px;margin:24px 0 0;padding:0;border:0;min-height:0;text-align:left;color:var(--cr-on-franja);font:400 15px/20px var(--cr-ui)}
+#view .cr-heroe .door.wbar .val{color:var(--cr-on-franja);font:700 15px/20px var(--cr-ui)}
+#view .cr-heroe .door.wbar .chev{color:var(--cr-on-franja);opacity:.8;font-size:20px;line-height:20px;margin:0}
+#view .cr-heroe .door.wbar .bar{grid-column:1 / -1;grid-row:2;height:6px;margin:0;border-radius:999px;background:rgba(255,255,255,.28)}
+#view .cr-heroe .door.wbar .bar i{background:var(--cr-on-franja);border-radius:999px;min-width:6px}
+
+/* ---------- la hoja que sube ---------- */
+#view .cr-hoja{position:relative;z-index:1;background:var(--cr-hoja);margin:-24px -20px 0;padding:24px 20px 120px;border-radius:24px 24px 0 0}
+#view .cr-hoja>*{margin-top:0}
+
+/* bloques planos: cada grupo es un bloque gris cálido, sin borde; adentro, filas con raya fina */
+#view .cr-hoja .card,#view #debtsBlk,#view #mnTop,#view #hoyCajitas{background:var(--cr-block);border:0;border-radius:24px;padding:16px 20px;margin:0 0 16px;box-shadow:none}
+#view .cr-hoja .card .eyebrow,#view #debtsH{display:block;margin:4px 0 8px;padding:0;min-height:0!important;max-width:none!important}
+#view .cr-hoja .card-art{display:none}
+#view .cr-hoja .card>.big,#view #planHead>.big,#view #fundTop>.big{font:700 28px/32px var(--cr-num)!important;letter-spacing:-.02em;color:var(--cr-ink);margin:0 0 4px!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+#view .cr-hoja .money,#view .cr-hoja .card>.hint,#view .cr-hoja #fundTop>.money{font:400 15px/20px var(--cr-ui);color:var(--cr-muted);margin:0 0 12px}
+#view .cr-hoja p.body,#view .cr-hoja #planOrder{font:400 15px/22px var(--cr-ui);color:var(--cr-ink);margin:12px 0}
+#view .cr-hoja p.body strong{font-weight:700}
+#view .cr-hoja p.hint{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);margin:12px 0 4px}
+#view .cr-hoja h2:not(#debtsH){font:600 17px/24px var(--cr-ui);letter-spacing:0;color:var(--cr-ink);margin:0 0 8px}
+
+/* filas */
+#view .cr-hoja .row-btn,#view .cr-hoja .runway,#view .cr-hoja .wz-row,#view .cr-hoja .door,#view .cr-hoja .add,#view .cr-hoja .mn-tot,#view .cr-hoja .tl-row{
+  min-height:52px;padding:14px 0;margin:0;border:0;border-top:1px solid var(--cr-hair);border-radius:0;background:none;font:400 17px/24px var(--cr-ui);color:var(--cr-ink);box-shadow:none}
+#view .cr-hoja .eyebrow+.row-btn,#view .cr-hoja .eyebrow+.runway,#view .cr-hoja #debtsH+.dlist .sw-row:first-child .row-btn,#view .cr-hoja .tl-rows>.tl-row:first-child,#view .cr-hoja .wz-rows>.wz-row:first-child{border-top:0}
+#view .cr-hoja .row-btn:last-of-type{border-bottom:0}
+#view .cr-hoja .row-btn .name small,#view .cr-hoja .wz-row small.hint,#view .cr-hoja .door small,#view .cr-hoja .row-btn .amt small{font:400 13px/18px var(--cr-ui)!important;color:var(--cr-muted);margin-top:2px}
+#view .cr-hoja .row-btn .amt,#view .cr-hoja .runway strong,#view .cr-hoja .wz-row strong,#view .cr-hoja .door .val,#view .cr-hoja .mn-tot .amt{font:700 17px/24px var(--cr-ui);color:var(--cr-ink);font-variant-numeric:tabular-nums}
+#view .cr-hoja .runway span{color:var(--cr-ink)}
+#view .cr-hoja .chev,#view .cr-hoja .door .chev{color:var(--cr-muted);opacity:1;font-size:20px;font-weight:400;line-height:24px}
+#view .cr-hoja .row-btn{padding-right:0}
+#view .cr-hoja .row-btn>.chev,#view .cr-hoja .doors .door>.chev{margin-right:0}
+/* el color de cada deuda: una barrita a la izquierda (la «ficha» de Financy en su forma más pequeña) */
+#view .ring-dot,#view .cr-barra{flex:none;width:4px;height:40px;border-radius:999px;margin:0;align-self:center}
+#view .wz-row .cr-barra{margin-right:0}
+#view .cr-hoja .deudas-blk .dlist{border-top:0}
+#view .cr-hoja .deudas-blk .dlist .row-btn{padding-right:0;border-bottom:0}
+#view .wz-row{align-items:center}
+#view .wz-row>span:not(.chev):not(.cr-barra){flex:1}
+/* «Agregar…» y los botones de cada bloque: filas de acción en índigo, alineadas a la izquierda, con su flecha */
+#view .cr-hoja .add{display:flex;width:100%;justify-content:flex-start;text-align:left;color:var(--cr-indigo);font-weight:600}
+#view .cr-hoja .btnrow{display:block;margin:0}
+#view .cr-hoja .btnrow .btn{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:52px;margin:0;padding:14px 0;border:0;border-top:1px solid var(--cr-hair);border-radius:0;background:none;color:var(--cr-indigo);font:600 17px/24px var(--cr-ui);text-align:left;box-shadow:none}
+#view .cr-hoja .btnrow .btn::after{content:"›";content:"›"/"";color:var(--cr-muted);font-weight:400;font-size:20px} /* la flecha es decorativa: «/ ""» la deja fuera del nombre que lee el lector de pantalla */
+#view .cr-hoja .btnrow .btn+.btn{margin-left:0}
+/* «Cuánto va a cada deuda»: lista sin caja */
+#view .cr-hoja .wz-rows{border:0;background:none;padding:0;margin:0;border-radius:0}
+/* recibo de «Tu plan» */
+#view .cr-hoja .brk.receipt{background:none;border:0;padding:0;margin:8px 0 0;box-shadow:none}
+#view .cr-hoja .brk-row{font:400 15px/22px var(--cr-ui);padding:8px 0;margin:0;border:0;border-top:1px solid var(--cr-hair);color:var(--cr-ink)}
+#view .cr-hoja .brk-row strong{font-weight:700}
+#view .cr-hoja .brk-row.tot{border-top:2px solid var(--cr-ink);font-weight:700}
+#view .cr-hoja .brk.receipt::before,#view .cr-hoja .brk.receipt::after{display:none}
+/* Tu mes: el total del recibo */
+#view .cr-hoja .mn-tot{border-top:2px solid var(--cr-ink);font-weight:700}
+#view .cr-hoja .nw{color:var(--cr-ink)}
+/* cajitas (Hoy, Tu plata, gastos del año): filas de tabla, nunca cajas gemelas */
+#view .cr-hoja .cajitas{display:block;margin:0;border:0;background:none;padding:0}
+#view .cr-hoja .cajita{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;column-gap:12px;align-items:center;background:none;border:0;border-top:1px solid var(--cr-hair);border-radius:0;padding:14px 0;margin:0;min-height:72px;width:100%;text-align:left;box-shadow:none}
+#view .cr-hoja .cajitas>.cajita:first-child,#view #hoyCajitas>.cajita:first-child{border-top:0}
+#view .cr-hoja .cajita .eyebrow{grid-column:1;grid-row:1;min-height:0!important;max-width:none!important;padding:0;margin:0!important;color:var(--cr-muted)}
+#view .cr-hoja .cajita .num{grid-column:2;grid-row:1 / span 2;margin:0;font:700 28px/32px var(--cr-num);letter-spacing:-.01em;text-align:right;color:var(--cr-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+#view .cr-hoja .cajita .num.txt{font:700 17px/24px var(--cr-ui);color:var(--cr-red);max-width:150px;white-space:normal}
+#view .cr-hoja .cajita .sub{grid-column:1;grid-row:2;margin:4px 0 0;font:400 13px/18px var(--cr-ui);color:var(--cr-muted);white-space:normal}
+#view .cr-hoja .cajita>.chev{position:static;grid-column:3;grid-row:1 / span 2}
+#view #hoursCard .sub{color:var(--cr-green);font-weight:600}
+#view #mnTop{padding-top:4px;padding-bottom:4px}
+#view #yearlyCaj .cajita{grid-template-columns:minmax(0,1fr) auto}
+/* barras: 6 px, redondas */
+#view .cr-hoja .bar{height:6px;margin:12px 0 8px;border-radius:999px;background:var(--cr-track)}
+#view .cr-hoja .bar i{border-radius:999px}
+#view .cr-hoja .bar.fundbar{background:var(--cr-track)}
+#view .cr-hoja .bar.fundbar:before,#view .cr-hoja .bar.fundbar:after{background:var(--cr-block)}
+#view .cr-hoja .fundmarks{font:400 12px/16px var(--cr-ui);color:var(--cr-muted);margin:0 0 8px}
+#view .cr-hoja .fundmarks .on{color:var(--cr-green);font-weight:600}
+/* Tu lista: ficha de color con su número; la próxima no lleva caja aparte */
+#view .cr-hoja .tl-rows{margin:0}
+#view .cr-hoja .tl-row{display:flex;align-items:center;gap:12px}
+#view .cr-hoja .tl-num{width:40px;height:40px;border:0;border-radius:12px;background:var(--c);color:var(--cr-ficha-t);font:700 20px/1 var(--cr-num)}
+#view .cr-hoja .tl-next{background:none;border-radius:0;margin:0;padding:14px 0}
+#view .cr-hoja .tl-n small{margin:0 0 2px}
+#view .cr-hoja .tl-name{font:600 17px/24px var(--cr-ui)}
+#view .cr-hoja .tl-next .tl-name{font:700 20px/26px var(--cr-num)}
+#view .cr-hoja .tl-cd,#view .cr-hoja .tl-next .tl-cd{font:400 15px/20px var(--cr-ui);margin-top:2px}
+#view .cr-hoja .tl-cd b{font-weight:600}
+/* Agregué / Usé: dos filas de acción, no dos cajas */
+#view #fundBtns{margin:4px 0 0}
+#view .cr-hoja .doors{margin:0;border:0}
+#view .cr-hoja .card .door{margin:0}
+#view .cr-hoja #fundRows{margin:0}
+/* puertas sueltas fuera de bloque (logros, historial, presupuesto, «¿Cómo funciona…?»): filas sobre la hoja */
+#view .cr-hoja>.doors,#view .cr-hoja>.door{margin:0;padding:0}
+#view .cr-hoja>.doors .door,#view .cr-hoja>.door{padding:14px 0;border-top:1px solid var(--cr-hair)}
+#view .cr-hoja>.doors+.doors .door:first-child{border-top:1px solid var(--cr-hair)}
+#view .cr-hoja>.card+.doors .door:first-child,#view .cr-hoja>.card+.door,#view .cr-hoja>#mnTop+.door{border-top:0}
+#view .pf-seal{display:inline-grid;place-items:center;min-width:0;height:auto;padding:2px 8px;margin:0 8px 0 0;border-radius:999px;background:var(--cr-indigo);color:var(--cr-hoja);font:700 12px/16px var(--cr-ui);letter-spacing:.08em}
+
+/* ---------- Hoy ---------- */
+#view #hoyCajitas{padding:4px 20px}
+#view #hoyCajitas .cajita{min-height:76px}
+#view .cr-hoja #stepsCard{background:none;padding:0;border-radius:0;margin:32px 0 0}
+#view #stepsCard h2{margin:0 0 12px}
+#view #stepsCard .steps-count{display:flex;flex-direction:row-reverse;align-items:center;gap:12px;margin:0 0 4px;font:700 13px/18px var(--cr-num);color:var(--cr-ink)}
+#view #stepsCard .steps-count .bar{height:6px;margin:0;background:var(--cr-track)}
+#view #stepsCard .steps-count .bar i{background:var(--cr-indigo)}
+#view #stepsCard .step-row{border:0;background:var(--cr-block);border-radius:24px;margin:0 0 12px;padding:0 20px}
+#view #stepsCard .step-row:last-child{margin-bottom:0}
+#view .step{gap:16px;padding:20px 0;align-items:flex-start}
+#view .step .n{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--cr-celeste);font:700 17px/1 var(--cr-num);color:var(--cr-indigo);margin:0;flex:none}
+#view .step .c strong{font:600 17px/24px var(--cr-ui)}
+#view .step .c span{font:400 15px/20px var(--cr-ui);color:var(--cr-muted);margin-top:2px}
+#view .step .chev{color:var(--cr-muted);font-size:20px;font-weight:400;line-height:24px;margin-top:8px}
+#view .cr-hoja #dayTip{background:var(--cr-block);border-radius:24px;padding:20px;margin:32px 0 16px}
+#view #dayTip .eyebrow{margin:0 0 8px}
+#view #dayTip .body{font:400 17px/24px var(--cr-ui);color:var(--cr-ink);margin:0}
+#view .cr-hoja>#extraCard{margin:0;padding:0;background:none}
+#view .cr-hoja>#extraCard .door{border-top:0}
+#view .cr-hoja>#extraCard+.how{border-top:1px solid var(--cr-hair)}
+#view .door.how{color:var(--cr-ink);font:400 17px/24px var(--cr-ui)}
+/* accesos (solo «Vidrio» los usa: --cr-accesos) */
+#view .cr-accesos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 auto 24px;max-width:300px}
+#view .cr-accesos .door{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:0;padding:0;margin:0;border:0;text-align:center;color:var(--cr-ink);font:600 15px/20px var(--cr-ui)}
+#view .cr-accesos .door .dl{flex:none;width:100%}
+#view .cr-accesos .door small{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);margin-top:2px}
+#view .cr-accesos .door .chev{display:none}
+#view .cr-ico{display:grid;place-items:center;width:56px;height:56px;border-radius:999px;background:var(--cr-block);color:var(--cr-indigo);flex:none}
+#view .cr-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#view .fila-x{margin:0}
+
+/* ---------- pestañas: píldora flotante de vidrio (el único vidrio de «Corredor») ---------- */
+nav.tabs{left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--cr-glass-solid);border:0;border-radius:999px;padding:6px;box-shadow:0 6px 24px rgba(20,24,34,.14)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){nav.tabs{background:var(--cr-glass);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}}
+@media (prefers-reduced-transparency:reduce){nav.tabs{background:var(--cr-glass-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+nav.tabs .in{padding:0;gap:4px}
+/* Supervisión, ronda 2 (12 nov): lo que pasa por debajo de la píldora se desvanece hacia el color de la hoja, para que el
+   texto de la página no compita con las pestañas. Solo donde la app muestra las pestañas. --cr-pie lo cambia «Vidrio». */
+:root{--cr-pie:var(--cr-hoja)}
+body:not(.scr-full):not(.onb-mode):not(.set-mode) .app::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(128px + env(safe-area-inset-bottom,0px));z-index:9;pointer-events:none;
+  background:linear-gradient(to top,var(--cr-pie) 0,var(--cr-pie) calc(36px + env(safe-area-inset-bottom,0px)),transparent 100%)}
+.tab{font:600 12px/16px var(--cr-ui);color:var(--cr-nav-ink);border-radius:999px;padding:6px 0 5px;gap:2px}
+.tab svg{width:22px;height:22px}
+.tab.on{background:var(--cr-indigo);color:var(--cr-hoja);font-weight:700}
+
+/* ---------- hojas ---------- */
+.sheet{background:var(--cr-hoja);border:0;border-radius:24px 24px 0 0;box-shadow:0 -8px 32px rgba(20,24,34,.2);padding:12px 24px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet-handle{background:var(--cr-hair);width:40px;height:5px;margin:0 auto 16px;border-radius:999px}
+#sheet h3{font:400 28px/34px var(--cr-ui);letter-spacing:-.02em;margin:4px 0 16px;color:var(--cr-ink)}
+#sheet .hint{font:400 13px/18px var(--cr-ui);color:var(--cr-muted)}
+/* «Ya pagué»: primero lo que la persona escribe (el monto), después el resultado, y el recibo abajo */
+#sheet .yp-n{display:flex;align-items:center;gap:12px;font:700 17px/24px var(--cr-ui);margin:0 0 16px;color:var(--cr-ink)}
+#sheet .cr-ficha{width:40px;height:40px;border-radius:12px;flex:none}
+#sheet .yp-hero{margin:0;padding:0;border:0}
+#sheet .yp-hero label{display:block;margin:0 0 8px}
+#sheet .yp-amt{border:1.5px solid var(--cr-field);border-radius:12px;padding:0 16px;background:var(--cr-block)}
+#sheet .yp-amt span{font:700 28px/1 var(--cr-num);color:var(--cr-muted)}
+#sheet .yp-amt input{font:700 68px/72px var(--cr-num);letter-spacing:-.035em;min-height:92px;height:92px;font-variant-numeric:tabular-nums;color:var(--cr-ink);background:transparent}
+#sheet .yp-amt:focus-within{border-color:var(--cr-indigo);box-shadow:none}
+#sheet .yp-warn{font:400 13px/18px var(--cr-ui)}
+#sheet #ypCajitas{display:block;margin:20px 0 0;padding-top:4px;border-top:2px dashed var(--cr-hair)}
+#sheet #ypCajitas .cajita{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;background:none;border:0;border-bottom:1px solid var(--cr-hair);border-radius:0;padding:14px 0;min-height:0}
+#sheet #ypCajitas .eyebrow{min-height:0!important;max-width:none!important;padding:0}
+#sheet #ypCajitas .num{margin:0;font:700 20px/26px var(--cr-num);color:var(--cr-ink);font-variant-numeric:tabular-nums}
+#sheet #ypCajitas .sub{font:400 13px/18px var(--cr-ui);color:var(--cr-muted)}
+#sheet #ypH .num{color:var(--cr-green)}
+#sheet .yp-line{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);margin:8px 0 0}
+#sheet .yp-more{margin:16px 0 0;border-top:1px solid var(--cr-hair);border-bottom:1px solid var(--cr-hair)}
+#sheet .yp-more>summary{color:var(--cr-ink);font:600 17px/24px var(--cr-ui);min-height:56px}
+#sheet .yp-more .yp-mt small{font:400 13px/18px var(--cr-ui);color:var(--cr-muted)}
+#sheet .yp-more .chev{color:var(--cr-muted);opacity:1;margin-right:0}
+#sheet .btnrow{margin-top:20px}
+#sheet .btn.apricot{min-height:56px;border-radius:999px;font:700 17px/24px var(--cr-ui)}
+#sheet .btn.apricot:disabled{background:var(--cr-apri-off);color:var(--cr-on-apri-off)}
+#sheet .yp-note{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);text-align:center;margin:12px 0 0}
+#sheet input,#sheet select{border-width:1.5px;border-radius:12px;min-height:52px}
+
+/* hoja de una deuda (pantalla completa): la barra de arriba sin caja, los datos y el historial en dos bloques */
+#sheet.full{border-radius:0;padding-top:0}
+#sheet .full-bar{background:var(--cr-hoja);border-bottom:0;margin-bottom:8px}
+#sheet .full-bar .onb-back{color:var(--cr-indigo);font:600 17px/24px var(--cr-ui)}
+#sheet .full-t{font:600 17px/24px var(--cr-ui);color:var(--cr-ink)}
+#sheet .dv,#sheet .cr-bloque{background:var(--cr-block);border-radius:24px;padding:16px 20px;margin:0 0 16px}
+#sheet .dv-h{margin:4px 0 8px}
+#sheet .dv-h .rc-edit,#sheet .rc-edit{background:none;border:0;padding:0;margin:0;color:var(--cr-indigo);font:600 15px/20px var(--cr-ui);min-height:44px;border-radius:0}
+#sheet .mx-sec{margin:24px 0 8px}
+#sheet .cr-bloque .mx-hero .big{font:700 28px/32px var(--cr-num)!important;letter-spacing:-.02em;color:var(--cr-ink);margin:4px 0 0!important}
+#sheet .mx-runs .runway,#sheet .mx-runs .runway:first-child,#sheet #dhList .row-btn{border:0;border-top:1px solid var(--cr-hair);padding:14px 0;margin:0;min-height:52px;font:400 17px/24px var(--cr-ui);color:var(--cr-ink);background:none}
+#sheet #dvRows .runway:first-child{border-top:0}
+#sheet .mx-runs .runway strong{font:700 17px/24px var(--cr-ui);color:var(--cr-ink)}
+#sheet .dc-row strong{color:var(--cr-indigo)}
+#sheet .dc-dot{width:12px;height:12px;border-radius:999px}
+#sheet .mx-split{height:6px;border-radius:999px;margin:16px 0 8px;gap:2px}
+#sheet .mx-split i{border-radius:999px}
+#sheet .mx-key{font:400 15px/20px var(--cr-ui);padding:6px 0;color:var(--cr-ink)}
+#sheet .mx-key strong{font-weight:700}
+#sheet .mx-key span:before{border-radius:999px}
+#sheet #dhList{margin-top:0!important}
+#sheet #dhList .row-btn .name small,#sheet #dhList .row-btn .amt small{font:400 13px/18px var(--cr-ui);color:var(--cr-muted)}
+#sheet #dhList .row-btn .amt{font:700 17px/24px var(--cr-ui)}
+#sheet .cr-bloque>.mx-runs{margin-top:8px!important}
+#sheet .card-art{display:none}
+
+@media (max-width:359px){
+  #view{padding:0 16px}
+  #view .cr-franja{margin:0 -16px;padding:4px 16px var(--cr-franja-pb,92px)}
+  #view .cr-hoja{margin:-24px -16px 0;padding:20px 16px 112px}
+  #view .cr-hoja .card,#view #debtsBlk,#view #mnTop,#view #hoyCajitas{padding-left:16px;padding-right:16px}
+  .brand-bar{padding-left:16px;padding-right:16px}
+  .sheet{padding-left:20px;padding-right:20px}
+  nav.tabs{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+}
+/* ---- ronda 2, ajustes después de mirar las capturas ---- */
+/* calma: fuera de Hoy, las cifras de las filas de tabla bajan a 20; la de cada bloque queda en 28 y el dato de la franja en 68 */
+#view .cr-hoja .cajitas:not(#hoyCajitas) .cajita .num{font-size:20px;line-height:26px}
+#view .cr-hoja .tl-row,#view .cr-hoja .tl-next+.tl-row{border-top-color:var(--cr-hair)}
+#view .cr-hoja .tl-rows>.tl-row:first-child{border-top-color:transparent}
+#view .cr-hoja .door,#view .cr-hoja .doors .door{padding-right:0}
+#view .cr-hoja .door>.chev,#view .door.how .chev{margin-right:0}
+#sheet .chev{font-size:20px;line-height:24px}
+/* calma (criterio de Wil: «demasiada competencia»): en las filas, la cifra va en peso medio; solo los totales van en negrita */
+#view .cr-hoja .row-btn .amt,#view .cr-hoja .runway strong,#view .cr-hoja .wz-row strong,#view .cr-hoja .door .val,#view .cr-hoja .brk-row strong,#sheet .mx-runs .runway strong,#sheet .mx-key strong,#sheet #dhList .row-btn .amt{font-weight:500}
+#view .cr-hoja .mn-tot .amt,#view .cr-hoja .brk-row.tot strong{font-weight:700}
+#view .cr-hoja .tl-name{font-weight:400}
+#view .cr-hoja .tl-row:not(.tl-next) .tl-cd b{font-weight:400}
+#view .cr-heroe .door.wbar .val{font-weight:500}
+#sheet .yp-more .chev,#sheet .door .chev{font-size:20px;line-height:24px}

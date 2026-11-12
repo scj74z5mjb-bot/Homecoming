@@ -1,0 +1,39 @@
+/* Homecoming v8 · «Vidrio con crema» · ronda 8: el fondo de la hoja oscura y el encabezado de la hoja de pantalla completa.
+   Se inyecta después de vidrio-hojas.css. No cambia ninguna frase ni cifra. Se elige con dos atributos en <html>:
+     data-fondo       = hoja-como-esta | hoja-lisa | luz-detras-del-dato | brillo-de-noche-tambien-de-dia
+     data-encabezado  = titulo-en-la-barra | titulo-grande-bajo-la-barra   (solo en «Lo que debés, deuda por deuda»)
+   Sin atributo, o con «hoja-como-esta» y «titulo-en-la-barra», la hoja queda igual que en la ronda 7. */
+
+/* ---------- Fondo · «Hoja lisa»: sin manchas; el mismo color de la hoja, sin luz, de día y de noche ---------- */
+html[data-fondo="hoja-lisa"] #sheet,
+html[data-fondo="hoja-lisa"] #sheet.full,
+html[data-fondo="hoja-lisa"] #sheet.full .full-bar,
+html[data-fondo="luz-detras-del-dato"] #sheet,
+html[data-fondo="luz-detras-del-dato"] #sheet.full,
+html[data-fondo="luz-detras-del-dato"] #sheet.full .full-bar{background-image:none!important}
+
+/* ---------- Fondo · «Luz detrás del dato»: la hoja lisa y UNA luz suave en crema (papel #F6F1E7) detrás de la cifra que manda.
+   Crema porque no es el color de ningún pedazo del anillo (verde, naranja, azul) ni del botón albaricoque.
+   La misma luz de día y de noche. Va pegada al dato (no a la hoja): baja con él al desplazar, y nunca llega a la barra. «closest-side»: se apaga antes del borde de su caja (si no, se ve un rectángulo). ---------- */
+html[data-fondo="luz-detras-del-dato"]{--hf-luz:246,241,231}
+/* total: centrada en el anillo; llega 32 px más allá del aro y se apaga */
+html[data-fondo="luz-detras-del-dato"] #sheet svg.ring{background-image:radial-gradient(circle closest-side at 50% 50%,rgba(var(--hf-luz),.09) 0,rgba(var(--hf-luz),.05) 45%,rgba(var(--hf-luz),0) 100%)}
+/* «Ya pagué»: detrás del monto */
+html[data-fondo="luz-detras-del-dato"] #sheet .yp-hero{background-image:radial-gradient(ellipse closest-side at 50% 50%,rgba(var(--hf-luz),.09) 0,rgba(var(--hf-luz),.04) 50%,rgba(var(--hf-luz),0) 100%)}
+/* gasto del año: detrás del monto (la cifra va a la izquierda del bloque) */
+html[data-fondo="luz-detras-del-dato"] #sheet .cr-yv #yvRows .runway:first-child{background-image:radial-gradient(ellipse closest-side at 90px 50%,rgba(var(--hf-luz),.09) 0,rgba(var(--hf-luz),.04) 50%,rgba(var(--hf-luz),0) 100%)}
+
+/* ---------- Fondo · «Brillo de noche también de día»: la hoja de hoy con las dos manchas de noche en los dos temas ---------- */
+html.light[data-fondo="brillo-de-noche-tambien-de-dia"]{--vd-sheet-warm:rgba(241,179,140,.14);--vd-sheet-cool:rgba(52,63,96,.5)}
+
+/* ---------- Encabezado · «Título grande bajo la barra» (solo la hoja del total): la barra lleva solo «‹ Atrás»; el título va
+   debajo, a la izquierda, con el margen del texto de la hoja. 22/600 (el total del centro es 28/700); hasta 374 px el título va
+   a 17/600 (a 320 el total baja a 17/700: mismo tamaño, menos peso). La barra mide 56 px también a 320 (hoy, con el título en dos líneas, 60). ---------- */
+html[data-encabezado="titulo-grande-bajo-la-barra"] #sheet.full:has(.ring-rows) #fullT,
+html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #fullT{display:none}
+html[data-encabezado="titulo-grande-bajo-la-barra"] #sheet.full:has(.ring-rows) #sheetBody>h3,
+html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody>h3{display:block;font:600 22px/28px var(--cr-ui);letter-spacing:-.01em;color:var(--cr-ink);text-align:left;margin:4px 0 8px}
+/* hasta 374 px, 17/600: a 22 el título de 31 letras mide 329 px y a 360 no cabe en una línea (ronda 8 b) */
+@media (max-width:374px){html[data-encabezado="titulo-grande-bajo-la-barra"] #sheet.full:has(.ring-rows) #sheetBody>h3,
+  html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody>h3{font:600 17px/24px var(--cr-ui)}}
+/* data-encabezado-en="todas": la misma regla en todas las hojas de pantalla completa (solo para ver si sirve como regla) */
