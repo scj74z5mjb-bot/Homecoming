@@ -1999,7 +1999,7 @@ function debtType(d){return d.type||((d.ins>0||/pr[eé]stamo|carro|veh[ií]culo|
    cuoPaid: p(M), lo pagado a la tienda con ese mes. cuoShut (6br.2, N4): ¿el mes de hoy está cerrado con la tienda (p ≥ c) o su fila ya cuenta como pagada?
    cuoPlan: n (las que faltan), a (meses a medias), F y f (lo que falta del mes de hoy y del siguiente). r9: la cuenta de la regla 9 de 6bo.7 (balAdv y solo el mes de hoy), para «termina en». Sin mes a medias, la cuenta de antes */
 const cuoPaid=(d,ym)=>cents(monthRegular(d,ym).reduce((s,p)=>s+(+p.total||0),0));
-const cuoShut=(d,mp)=>cuoPaid(d,localISO().slice(0,7))>=cents(d.min)-.005||monthDone(d,mp);
+const cuoShut=(d,mp)=>d.min>0&&cuoPaid(d,localISO().slice(0,7))>=cents(d.min)-.005||monthDone(d,mp);
 function cuoPlan(d,r9,mp){const ym=localISO().slice(0,7),c=cents(d.min),bal=r9?balAdv(d,ym):d.balance,f=[0,0];let rest=cents(bal),a=0;
   if(d.id)(r9?[ym]:[ym,ymAdd(ym,1)]).forEach((M,i)=>{const p=cuoPaid(d,M);if(!(p>0)||p>=c-.005||(!i&&monthDone(d,mp)))return;const x=cents(Math.min(c-p,rest));if(x>.005){f[i]=x;a++;rest=cents(rest-x);}});
   return{n:a?a+(rest>.005?Math.max(0,Math.ceil(rest/c-1e-9)):0):Math.max(0,Math.ceil(bal/d.min-1e-9)),a,F:cents(f[0]+f[1]),f};}
