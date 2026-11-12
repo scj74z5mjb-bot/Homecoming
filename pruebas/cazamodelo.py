@@ -100,17 +100,21 @@ class Modelo:
         # L − anotado − pagado a quitadas. Lo que le pagaste después no entra: no le baja el pago, con el plan armado o sin armar.
         # Si todavía no hay p0 (ninguna deuda tuya anotada hasta ahora), es lo pagado hasta este momento: recalc() lo deja guardado;
         # en un borrador de Armá tu plan (faltan_para) no se guarda.
-        L = self.o0 - (self.p0 if self.p0 is not None else paid)
-        self._k2a = (max(0, L - got - gone), L)
+        # Detalles de la Revisión f8 (12 nov): (3) si lo pagado a ella baja de p0 (Deshacer un pago de antes), p0 baja con él;
+        # (1) el tope min(saldo, …) usa el saldo con que empezó el mes: saldo + lo pagado a ella este mes.
+        L = self.o0 - (min(self.p0, paid) if self.p0 is not None else paid)
+        mes = datetime.date.today().isoformat()[:7]
+        este_mes = sum(principal(p) for p in pays if p['debt'] == self.onb_id and str(p.get('date', ''))[:7] == mes)
+        self._k2a = (max(0, L - got - gone), L, este_mes)
         return cents(left - got - gone), left
 
     def pago(self, rem, left):
         """pago = min(saldo, redondeo(m0 × (L − anotado − pagado a quitadas) ÷ L)); antes de la v7.114 era m0 × saldo ÷ (o0 − todo lo que le pagaste).
         Usa lo que dejó la última llamada a falta() (siempre van en pareja)."""
-        arriba, L = self._k2a
+        arriba, L, este_mes = self._k2a
         x = self.m0 * arriba / L if L > 0 else 0
         x = round_half_up(x) if self.cur == '₡' else cents(x)
-        return min(x, rem)
+        return min(x, cents(rem + este_mes))
 
     def anotar_b0(self, own=None):
         for d in (self.own if own is None else own):   # R7: cuenta con su saldo cuando tiene saldo
@@ -121,6 +125,7 @@ class Modelo:
         if self.onb is None:
             return
         self.anotar_b0()
+        if self.p0 is not None: self.p0 = min(self.p0, cents(sum(principal(p) for p in self.pays if p['debt'] == self.onb_id)))   # detalle 3: queda bajado
         if self.p0 is None and sum(max(0, d['b0']) for d in self.own if d.get('b0') is not None) > .005:   # se anotó la primera deuda tuya: p0 queda fijo
             self.p0 = cents(sum(principal(p) for p in self.pays if p['debt'] == self.onb_id))
         rem, left = self.falta()
