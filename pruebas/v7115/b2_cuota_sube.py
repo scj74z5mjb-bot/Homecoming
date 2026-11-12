@@ -69,6 +69,24 @@ Meses (variante → la línea antes de guardar y Deudas después; etiqueta):
                   Deudas dice enero de 2027. Con N' menor que `a` la regla de 6bs.8 y Deudas no cuadran. Aquí la línea se compara con la regla y el
                   cuadre con Deudas va como `info_` (SIN_CUADRE). No es de este arreglo: pasa igual antes y después.
 
+DOS EDICIONES EN ARMÁ TU PLAN (spec 6bs.8, subpunto «“Como va a quedar” se compara con lo guardado en Deudas, no con la copia de Armá tu plan», fd4f17ab;
+segunda Revisión de la v7.115, hallazgo 1). «Si editás la misma compra dos veces antes de terminar Armá tu plan, la segunda edición también cuenta con la
+cuota y el saldo del campo.» Casos `doble_<nombre>_<l>_<w>` (ES 390 y EN 320): Armá tu plan › Tele › se escribe la primera edición › «Guardar cambios» ›
+Tele otra vez › (se escribe o no) › se lee el campo, la línea y la etiqueta al abrir y con lo escrito › «Guardar cambios» › la lista › se termina › el
+saldo guardado, «faltan N» y «La próxima termina en» de Deudas, y «Cambiar» otra vez. Lo esperado, a mano en DOBLES y cuadrado al cargar con el modelo:
+  doble_sin_tocar   PAGADA; 1.ª: ₡25,000 y 5; 2.ª: nada. EL EJEMPLO DEL SPEC: el campo dice 5, ₡105,000, marzo de 2027, «…contando la de este mes?»
+  doble_6           PAGADA; 1.ª: ₡25,000 y 5; 2.ª: escribe 6: 5,000 + 25,000 × 5 = ₡130,000, abril de 2027, «…contando…»
+  doble_entero      ENTERO; 1.ª: ₡25,000 y 4; 2.ª: nada: ₡60,000, febrero de 2027, «…contando…»
+  doble_vuelve      PAGADA; 1.ª: ₡25,000 y 5; 2.ª: la cuota vuelve a ₡20,000 y 5: noviembre cerrado otra vez: 20,000 × 5 = ₡100,000, abril de 2027,
+                    «¿Cuántas cuotas faltan?»
+
+Cómo se ve fallar las dos ediciones (medido el 12 nov, 8 casos, en copias de `git archive` en /tmp/claude-0/b2v3/):
+  · con el arreglo (7cd9bfb9): 8 de 8 (y los 76 de la prueba entera, con la letra del contenedor y con letra-angosta.conf); sin errores de consola.
+  · antes del arreglo (258d1878): FALLAN los 8. sin_tocar, 6 y entero: la segunda edición dice un mes de más (el ejemplo: abril en vez de marzo) y la
+    etiqueta de mes cerrado, al abrir y con lo escrito, y no cuadra con Deudas después. vuelve: falla al abrir la segunda edición (mes y etiqueta);
+    con la cuota de vuelta en ₡20,000 lo escrito ya salía bien.
+  · mutante sobre el arreglo (`cuoAs` busca la compra en la copia de Armá tu plan y no en lo guardado): los mismos 8, con las mismas comprobaciones.
+
 Cómo se ve fallar (medido el 12 nov, 68 casos; `python v7115/b2_cuota_sube.py /carpeta/de/la/app`):
   · con el arreglo (328fd8ed): 68 de 68, con la letra del contenedor y con letra-angosta.conf; sin errores de consola.
   · antes del arreglo (f9d14925): pasan 36 y FALLAN 32, los de sube, sube_solo_cuota, baja_cierra, entero_sube, centimos, anio_sube, anio_sube_n1 y
@@ -176,6 +194,40 @@ def _cuadrar():
 _cuadrar()
 
 
+# dos ediciones en Armá tu plan: (estado, 1.ª edición (cuota, N'), 2.ª edición (cuota o None, N' o None), lo que trae el campo al abrir la 2.ª,
+#                                  saldo, mes de «termina en», la etiqueta es la de mes cerrado)
+DOBLES = {'sin_tocar': ('PAGADA', (25000, 5), (None, None), 5, 105000, '2027-03', False),
+          '6': ('PAGADA', (25000, 5), (None, 6), 5, 130000, '2027-04', False),
+          'entero': ('ENTERO', (25000, 4), (None, None), 4, 60000, '2027-02', False),
+          'vuelve': ('PAGADA', (25000, 5), (20000, 5), 5, 100000, '2027-04', True)}
+DOBLE_1_MES = {}      # nombre → 'AAAA-MM' de la línea al abrir la 2.ª edición (el «termina en» de la compra como quedó en la 1.ª)
+DOBLE_1 = {}          # nombre → (saldo, la etiqueta es la de mes cerrado) después de la 1.ª edición: lo que la 2.ª tiene que decir al abrir
+
+
+def _cuadrar_dobles():
+    """6bs.4 punto 3 y 6bs.8 con lo GUARDADO en Deudas (los pagos y el saldo de la compra guardada) y la cuota y el número del campo de cada edición."""
+    for d, (e, (q1, n1), (q2, n2), trae2, esp, mes, cerr) in DOBLES.items():
+        hoy, saldo, _c0, _due, p0, p1, _trae = ESTADOS[e]
+        k1 = M.Compra(q1, saldo, p0, p1)
+        s1 = M.saldo_al_editar(k1.F / 100, k1.a, q1, n1)          # el saldo de la línea después de la 1.ª edición
+        assert len(pagos_que_faltan(q1, s1, p0, p1)) == trae2 == n1, (d, 'el campo de la 2.ª')
+        DOBLE_1[d] = (s1, cts(p0) >= cts(q1))
+        DOBLE_1_MES[d] = M.ym_mas(hoy[:7], pagos_que_faltan(q1, s1, p0, p1, True)[-1][0])
+        cq, nn = q2 or q1, n2 if n2 is not None else trae2
+        k2 = M.Compra(cq, saldo, p0, p1)
+        assert M.saldo_al_editar(k2.F / 100, k2.a, cq, nn) == esp, (d, esp)
+        if q2 is None and n2 is None:
+            assert esp == s1, d          # sin tocar, el saldo no se toca
+        mios, mios9 = pagos_que_faltan(cq, esp, p0, p1), pagos_que_faltan(cq, esp, p0, p1, True)
+        assert len(mios) == nn == M.Compra(cq, esp, p0, p1).N and sum(x for _k, x in mios) == cts(esp), (d, mios)
+        assert M.ym_mas(hoy[:7], mios9[-1][0]) == mes and mios9[-1][0] == M.Compra(cq, esp, p0, p1).fin < 8, (d, mios9, mes)
+        assert cerr == (cts(p0) >= cts(cq)), (d, 'etiqueta')
+    assert DOBLES['sin_tocar'][4:] == (105000, '2027-03', False)          # el ejemplo de 6bs.8
+
+
+_cuadrar_dobles()
+
+
 def mes_de(txt, lang, hoy):
     """«… Termina en marzo de 2027.» / «La próxima termina en marzo de 2027» / «… ends in March 2027» → '2027-03' (None si no lo dice).
     Deudas no pone el año cuando es el de hoy («La próxima termina en diciembre», visto en pantalla): sin año, es el año de `hoy`."""
@@ -231,21 +283,23 @@ def ver_linea(R, o, v, lang, E):
     R['info_etiqueta'] = {'dice': o['despues']['etiqueta'], 'spec': E[0 if cerr else 1]}
 
 
-async def ver_despues(R, pg, o, v, lang, E, id='t'):
-    """Después de guardar: «faltan N» y «La próxima termina en» de Deudas, y «Cambiar» otra vez: el mismo N, el mismo saldo, el mismo mes y la etiqueta."""
-    esp, cerr = VARIANTES[v][3], VARIANTES[v][6]
+async def ver_despues(R, pg, o, v, lang, E, id='t', X=None):
+    """Después de guardar: «faltan N» y «La próxima termina en» de Deudas, y «Cambiar» otra vez: el mismo N, el mismo saldo, el mismo mes y la etiqueta.
+    X (dos ediciones): lo esperado, en vez de la variante `v`."""
+    X = X or {'esp': VARIANTES[v][3], 'cerr': VARIANTES[v][6], 'faltan': FALTAN_DESPUES[v], 'linea': MES_LINEA[v], 'despues': MES_DESPUES[v],
+              'hoy': ESTADOS[VARIANTES[v][0]][0], 'sin_cuadre': v in SIN_CUADRE}
+    esp, cerr, hoy = X['esp'], X['cerr'], X['hoy']
     fal, txt, prox = await faltan_en_deudas(pg, id)
     R['info_fila_de_Deudas'] = txt; R['info_Deudas_la_proxima'] = prox
-    R['ok_Deudas_dice_faltan_N'] = fal == FALTAN_DESPUES[v]
-    hoy = ESTADOS[VARIANTES[v][0]][0]
+    R['ok_Deudas_dice_faltan_N'] = fal == X['faltan']
     en_deudas, en_linea = mes_de(prox, lang, hoy), mes_de(o['despues']['linea'], lang, hoy)
-    R['ok_Deudas_termina_en_el_mes_del_modelo'] = en_deudas == MES_DESPUES[v]
-    R['info_mes'] = {'linea_antes_de_guardar': en_linea, 'Deudas_despues': en_deudas, 'modelo_linea': MES_LINEA[v], 'modelo_despues': MES_DESPUES[v]}
-    R[('info_' if v in SIN_CUADRE else 'ok_') + 'la_linea_antes_de_guardar_dice_el_mes_de_Deudas_despues'] = en_linea is not None and en_linea == en_deudas
+    R['ok_Deudas_termina_en_el_mes_del_modelo'] = en_deudas == X['despues']
+    R['info_mes'] = {'linea_antes_de_guardar': en_linea, 'Deudas_despues': en_deudas, 'modelo_linea': X['linea'], 'modelo_despues': X['despues']}
+    R[('info_' if X['sin_cuadre'] else 'ok_') + 'la_linea_antes_de_guardar_dice_el_mes_de_Deudas_despues'] = en_linea is not None and en_linea == en_deudas
     await N.abrir_cambiar(pg, id)
     otra = await pg.evaluate(N.FORM, N.F_CAMBIAR)
     R['info_Cambiar_otra_vez'] = otra
-    R['ok_el_campo_dice_N_despues'] = N.entero(otra['campo']) == FALTAN_DESPUES[v]
+    R['ok_el_campo_dice_N_despues'] = N.entero(otra['campo']) == X['faltan']
     R['ok_la_linea_despues_dice_el_saldo'] = igual_monto(otra['linea'], esp)
     en_otra = mes_de(otra['linea'], lang, hoy)
     R['ok_Cambiar_otra_vez_dice_el_mes_de_Deudas'] = en_otra is not None and en_otra == en_deudas
@@ -336,10 +390,74 @@ def caso_arma(v, lang, W):
     return f
 
 
+def caso_doble(d, lang, W):
+    e, (q1, n1), (q2, n2), trae2, esp, mes, cerr = DOBLES[d]
+    hoy = ESTADOS[e][0]
+
+    async def f(nueva):
+        R, o = {}, {}
+        ctx, pg, errs = await abrir(nueva, estado_de(e, lang), hoy, W=W, H=TAM[W][1])
+        try:
+            E = await etiquetas(pg, lang)
+            R['ok_abre_la_compra_en_Arma_tu_plan'] = await N.abrir_arma(pg, 'Tele')
+            if not R['ok_abre_la_compra_en_Arma_tu_plan']:
+                return R
+            # la primera edición
+            await pg.fill('#view #wMin', str(q1)); await esperar(pg, 400)
+            await pg.fill('#view #wLeft', str(n1)); await esperar(pg, 400)
+            R['info_primera_edicion'] = await pg.evaluate(N.FORM, N.F_ARMA)
+            await pg.locator('#view [data-action=wiz-add]').first.click(); await esperar(pg, 700)
+            ent = pg.locator('#view [data-action=wiz-edit]').filter(has_text='Tele')
+            R['ok_la_lista_tiene_la_compra'] = await ent.count() == 1
+            if not R['ok_la_lista_tiene_la_compra']:
+                return R
+            # la segunda, sin terminar Armá tu plan
+            await ent.first.click(); await esperar(pg, 600)
+            o['antes'] = await pg.evaluate(N.FORM, N.F_ARMA)
+            s1, cerr1 = DOBLE_1[d]
+            R['info_segunda_al_abrir'] = o['antes']
+            R['ok_segunda_al_abrir_el_campo'] = N.entero(o['antes']['campo']) == trae2
+            R['ok_segunda_al_abrir_el_saldo'] = igual_monto(o['antes']['linea'], s1)
+            R['ok_segunda_al_abrir_el_mes'] = mes_de(o['antes']['linea'], lang, hoy) == DOBLE_1_MES[d]
+            R['ok_segunda_al_abrir_la_etiqueta'] = o['antes']['etiqueta'] == E[0 if cerr1 else 1]
+            if q2 is not None:
+                await pg.fill('#view #wMin', str(q2)); await esperar(pg, 400)
+            if n2 is not None:
+                await pg.fill('#view #wLeft', str(n2)); await esperar(pg, 400)
+            o['despues'] = await pg.evaluate(N.FORM, N.F_ARMA)
+            R['info_segunda_con_lo_escrito'] = o['despues']
+            R['info_spec'] = {'saldo': money(esp), 'mes': mes, 'etiqueta': E[0 if cerr else 1]}
+            R['ok_la_linea_dice_el_saldo_antes_de_guardar'] = igual_monto(o['despues']['linea'], esp)
+            R['ok_la_linea_dice_el_mes_de_6bs8'] = mes_de(o['despues']['linea'], lang, hoy) == mes
+            R['ok_etiqueta_con_la_cuota_del_campo'] = o['despues']['etiqueta'] == E[0 if cerr else 1]
+            await pg.locator('#view [data-action=wiz-add]').first.click(); await esperar(pg, 700)
+            ent = pg.locator('#view [data-action=wiz-edit]').filter(has_text='Tele')
+            lista = N.K.limpio_txt(await ent.first.inner_text()) if await ent.count() else None
+            R['info_lista_del_paso_1'] = lista
+            R['ok_la_lista_dice_el_saldo'] = igual_monto(lista, esp)
+            R['ok_termina_Arma_tu_plan'] = await terminar_arma(pg)
+            g = next(x for x in (await estado_guardado(pg))['debts'] if x['name'] == 'Tele')
+            R['info_saldo'] = {'guardado': g['balance'], 'cuota': g['min'], 'spec': esp}
+            R['ok_saldo_al_terminar'] = abs(g['balance'] - esp) < 0.005
+            R['ok_cuota_guardada'] = abs(g['min'] - (q2 or q1)) < 0.005
+            await ver_despues(R, pg, o, None, lang, E, g['id'], X={'esp': esp, 'cerr': cerr, 'faltan': n2 if n2 is not None else trae2, 'linea': mes,
+                                                                  'despues': mes, 'hoy': hoy, 'sin_cuadre': False})
+            R['ok_sin_desborde'] = not await pg.evaluate("()=>document.documentElement.scrollWidth>innerWidth+1")
+            R['errores'] = sin_errores(errs)
+        finally:
+            await ctx.close()
+        return R
+    return f
+
+
 CASOS = []
 for _v in VARIANTES:
     for _l, _w in (('es', 390), ('en', 320)):
         CASOS += [(f'{_v}_cambiar_{_l}_{_w}', caso_cambiar(_v, _l, _w)), (f'{_v}_arma_{_l}_{_w}', caso_arma(_v, _l, _w))]
+
+for _d in DOBLES:
+    for _l, _w in (('es', 390), ('en', 320)):
+        CASOS.append((f'doble_{_d}_{_l}_{_w}', caso_doble(_d, _l, _w)))
 
 if __name__ == '__main__':
     asyncio.run(correr_casos(CASOS, 'b2_cuota_sube'))
