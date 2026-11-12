@@ -5711,7 +5711,7 @@ Wilmer, 04:47:55Z: «El resto estoy de acuerdo M1 2 3 4 y 5-2». Las fotos está
 ### 6bq.5c · Respuestas de Wilmer a la Revisión del aguinaldo (11 nov, 04:49:13Z)
 - «3. si»: con ninguna deuda, la hoja del aguinaldo también muestra «Lo que sobra» (ya está en el código, 6bn).
 - «5. si»: en inglés, «The rest» (ya está en el código).
-- «4. no entiendo, maqueta?»: J1 (qué número dice «Lo que sobra» cuando al ahorro le falta poco) espera su elección entre las fotos K (₡115,500) y V (₡30,000), en `/mnt/project-files/app/maquetas-m/j1/`. El código de hoy hace V.
+- «4. no entiendo, maqueta?»: J1 (qué número dice «Lo que sobra» cuando al ahorro le falta poco): Wilmer eligió V (₡30,000) con las fotos K y V de `/mnt/project-files/app/maquetas-m/j1/` (11 nov 05:51:05Z, «j1 dale a la recomendacion que nos permita tener la la mate mas exacta correcta que usuario espere ver y no un monto inventado»; la recomendada era V). El código hace V.
 
 ### 6bq.5d · K070: el marco del recorrido con el teléfono acostado (Wilmer, 10 nov: «S», va en la v7.114)
 - **Lo que pasa:** acostado (932 × 430), el paso 2 de Deudas ilumina «Lo de más va a {debt}. Terminás todo en unos N meses.», que ahí cabe en un renglón (26 px de alto). El marco tiene un alto mínimo de 50 px (las dos esquinas redondas de 21 px más 8), así que crece 3 px arriba y 3 abajo, centrado. `tourtest` («chica») pedía el marco a 9 px exactos de lo iluminado y daba 3,09 px de diferencia. De pie, ese texto va en dos renglones y no pasa.
@@ -5800,7 +5800,7 @@ Wilmer, 11 nov 05:18:26Z: «usemos I2 en fila es la que vive». Maqueta: `/mnt/p
 
 > **Respuestas de Wilmer (11 nov):** título Q «¿Ya pagaste?» (01:46:10Z, «2 Q… está bien») y sí a los textos 2 a 7 (01:51:11Z, «si a los textos»). Los textos 2 a 7, como se le mostraron (ES) y como están en la app (EN): 2 «Sí» / «Yes» (`yp_yes`); 3 «Recordame» / «Remind me» (`yp_later`); 4 «Te pregunto de nuevo en 3 días.» / «I'll ask again in 3 days.» (`yp_toast`); 5 «Todavía no» / «Not yet» (`yp_still`); 6 «Pagos hasta el {date}» / «Payments due by {date}» (`yp_sheet`); 7 «¿Te pagan el 30?» / «Is your payday the 30th?» (`pd30_q`). Título: «¿Ya pagaste?» / «Did you pay?» (`yp_t`). Falta su sí a 6bo.7 (la regla del mes, F1). **Sí a 6bo.7 y a K2a (Wilmer, 11 nov 14:33:08Z: «si recomendados», a la pregunta de las dos con la recomendada «sí»).**
 >
-> Estado (11 nov): todo lo de esta sección ya lo decidió Wilmer (6bo.0), salvo el título de la tarjeta: Q «¿Ya pagaste?» (recomendada) o U «¿Ya pagaste lo que vence hasta el {date}?», preguntado el 10 nov. Los demás textos nuevos (6bo, textos 2–7) también esperan su sí. Nada de esto sube sin su respuesta.
+> Estado (11 nov): todo lo de esta sección ya lo decidió Wilmer (6bo.0), salvo el título de la tarjeta: Q «¿Ya pagaste?» (recomendada) o U «¿Ya pagaste lo que vence hasta el {date}?», preguntado el 10 nov. Los demás textos nuevos (6bo, textos 2–7) también esperan su sí. Nada de esto sube sin su respuesta. (Nota del 12 nov: ya respondió; ver «Respuestas de Wilmer (11 nov)» debajo: Q y sí a los textos 2 a 7.)
 >
 > Revisión (11 nov, 00:47Z, `revision/v7114-6bo-regla-revision-2026-11-11.md`) halló 2 fallas altas (A1, A2) y 4 medias (A3 a A6) en la regla 6bo.7. Se arreglan en este texto con lo que Revisión propuso: 6bo.3 regla 7, 6bo.6 regla 3, 6bo.7 reglas 2, 3, 6, 8 y 10, y 6bo.13 casos 16 a 23. Falta otra vuelta de Revisión sobre esto y el sí de Wilmer a 6bo.7 antes del código de 6bo.7.
 
