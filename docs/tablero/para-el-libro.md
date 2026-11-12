@@ -726,3 +726,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:34:54Z, tarjeta «Sí, 32 px»: en la v8, 32 px bajo la franja en las cuatro pestañas de Vidrio con crema (P127).
 - 06:47:02Z, tarjeta «Solo el «?»»: en la v8 la ayuda de cada pestaña pasa a un «?» arriba y la fila del final se quita; en la prueba con 5 personas se pregunta qué creen que hace el «?» (P127).
 - 15:55:03Z, tarjeta «Elegir el fondo de las hojas oscuras de Vidrio» (cmsg_0133ZathTTJuAGqCPyYETvPGN1pCm6oNGsJ5q7v3oc2VYF): «Brillo suave, igual que de noche», no la recomendada «Hoja lisa». El brillo de la esquina queda al 14 % también de día; el contraste del anillo de día queda al borde y se decide con sus colores (P127).
+- 16:10:58Z, tarjeta «Elegir el encabezado de las hojas de pantalla completa de Vidrio» (cmsg_0133ZathTTJuAGqCPyYETvPGUM9i9kmi3ZY6mi5sZtn5sz): «Título grande bajo la barra», la recomendada. Vale para todas las hojas de pantalla completa de la v8 (P127).
