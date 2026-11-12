@@ -51,7 +51,10 @@ async def main():
     ctx,pg,errs=await nueva()
     await pg.evaluate(f"achToast({LOGRO!r})"); v1=await ver(pg); veces=await correr(pg,10000); h=await oculto(pg)
     R['c']={'al_inicio':v1,'veces_despues':veces,'final':h}
-    assert v1==[LOGRO,True] and veces==0 and h==['toast','hidden',0],R['c']
+    # Puesta al día (12 nov) · spec 6cb.1, v7.111 («El aviso de logro […] lleva el tarrito chico a la izquierda, dentro de la pastilla»): el aviso
+    # de logro lleva la clase «ach» y la conserva al esconderse; lo que se mide es que ya no tiene «on» y no se ve. Con el tarrito adentro.
+    R['c']['tarrito']=await pg.evaluate("$('toast').querySelectorAll('.ach-jar').length")
+    assert v1==[LOGRO,True] and veces==0 and h==['toast ach','hidden',0] and R['c']['tarrito']==1,R['c']
     await ctx.close()
 
     # a) y b)
