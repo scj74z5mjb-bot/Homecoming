@@ -84,6 +84,22 @@ async def abrir(b, st, cuando):
     return ctx, pg
 
 def mes_abs(ym, m): y, mm = map(int, ym.split('-')); k = mm - 1 + m - 1; return '%04d-%02d' % (y + k // 12, k % 12 + 1)
+# Puesta al día (12 nov) · spec 6bl.3, v7.113 (Wilmer, 10 nov 02:20:32Z, «Meses de calendario en todo»; cambia F2): «en N meses» ya no es
+# N = meses del plan sino «N = m − 1 + sh, nunca menos de 0»; aquí sh = 0 (ninguna deuda es la de la bienvenida: F2 «Dónde se queda el arreglo de antes»).
+# Con 0 y 1 hay texto propio (Wilmer, 10 nov 03:30:25Z): `plan_end_now` «Terminás todo este mes.», `plan_end_one` «Terminás todo en 1 mes.», y en
+# el paso 5 «este mes» y «en 1 mes» (`tlIn`). Antes se leía el número con \D y «este mes» daba ValueError. -1 = un texto que el spec no trae.
+# Igual que pruebas/rev761/nombres.py (f96fdd56). Lo que se mide no cambia: el mismo modelo, con N − 1.
+def meses_tuplan(tp):
+    if re.search(r'Terminás todo este mes\.|Everything is paid this month\.', tp): return 0
+    if re.search(r'Terminás todo en 1 mes\.|Everything is paid in 1 month\.', tp): return 1
+    n = re.search(r'(?:Terminás todo en unos|Everything is paid in about) (\d+) (meses|months)\.', tp)
+    if not n: return -1 if re.search(r'Terminás todo|Everything is paid', tp) else None
+    return int(n.group(1)) if int(n.group(1)) >= 2 else -1
+def meses_paso5(h):
+    if h in ('este mes', 'this month'): return 0
+    if h in ('en 1 mes', 'in 1 month'): return 1
+    m = re.fullmatch(r'(?:en|in) (\d+) (?:meses|months)', h); return int(m.group(1)) if m and int(m.group(1)) >= 2 else -1
+
 def primero(txt, nombres):
     pos = [(txt.find(n), n) for n in nombres if txt and txt.find(n) >= 0]; return min(pos)[1] if pos else None
 
@@ -116,8 +132,9 @@ async def main():
             filas = await pg.evaluate(FILAS); m_oct = await pg.evaluate(MES_FIN)
             await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(300)
             tp = await pg.evaluate("()=>{const e=document.querySelector('#planCard');return e?e.innerText.replace(/\\s+/g,' ').trim():''}")
-            n = re.search(r'(?:Terminás todo en unos|Everything is paid in about) (\d+)', tp)
-            if n and int(n.group(1)) != e['N']: f.append(f'Tu plan dice {n.group(1)} meses y el modelo {e["N"]}')
+            nc = max(0, e['N'] - 1)   # 6bl.3: meses de calendario (ver meses_tuplan)
+            n = meses_tuplan(tp)
+            if n is not None and n != nc: f.append(f'Tu plan dice {n} meses y el modelo {nc} de calendario (plan de {e["N"]})')
             ms = [x for x in re.finditer(r'(?:Lo de más va a|What you add on top goes to) (.+?)\. ', tp + ' ') if x.group(1) not in ('one debt at a time', 'una sola deuda a la vez')]
             va = re.split(r' y | and |, ', ms[-1].group(1)) if ms else []
             if va and va != e['nombres']: f.append(f'Tu plan «Lo de más va a {", ".join(va)}» y el modelo {e["nombres"]}')
@@ -143,7 +160,7 @@ async def main():
             if y1 and sug and y1 != sug: f.append(f'8d.2: «Me cayó plata extra» sugiere {sug} y ¿Y si…? nombra primero {y1}')
             st = await pg.evaluate(JS_PASO, 5); await pg.wait_for_timeout(300)
             p5 = await pg.evaluate("()=>{const q=s=>{const e=document.querySelector(s);return e?e.textContent.replace(/\\s+/g,' ').trim():null};const c=document.querySelectorAll('.wz-top .wz-stat')[1];return {start:q('.wz-starts .wz-v'),endh:c?c.querySelector('.wz-h').textContent.trim():null}}")
-            if p5['endh'] and int(re.sub(r'\D', '', p5['endh'])) != e['N']: f.append(f'paso 5 dice «{p5["endh"]}» y el modelo {e["N"]} meses')
+            if p5['endh'] and meses_paso5(p5['endh']) != nc: f.append(f'paso 5 dice «{p5["endh"]}» y el modelo {nc} meses de calendario (plan de {e["N"]})')
             if e['extra'] > 0 and p5['start'] and e['nombres'] and p5['start'] != e['nombres'][0]: f.append(f'«Empezás por {p5["start"]}» y el modelo {e["nombres"][0]}')
             errs = list(pg.errs); await ctx.close()
             # 2. F3 y F4: pagar justo lo que dice «Cuánto va a cada deuda»
@@ -163,4 +180,7 @@ async def main():
         await b.close()
     json.dump(fallas, open(os.environ.get('FALLAS', '/dev/null'), 'w'), ensure_ascii=False, indent=1, default=str)
     print('RESUMEN', json.dumps(cuenta))
+    # Puesta al día (12 nov): antes la prueba salía con código 0 aunque hubiera fallas (y desde la v7.113 moría con ValueError en el primer «este mes»).
+    # Los casos rojos que queden no se tapan: la prueba sale con error y los nombra (FALLAS=archivo guarda el detalle).
+    assert not fallas, f'ronda2/quitadas_azar.py: {len(fallas)} casos con fallas: ' + ', '.join(str(x['k']) for x in fallas)
 asyncio.run(main())
