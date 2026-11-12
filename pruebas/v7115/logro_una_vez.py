@@ -34,6 +34,14 @@ Medido con 7802e846 (el arreglo, función toastAway), 616f3292 (la versión ante
                        esconde: vuelve al cerrarla. Otra hoja: 7 s sin salir.
   tras_aviso_ya_pague · lo mismo con «Dos meses al día» ganado el 1 dic en la tarjeta de Hoy: «Ya pagué» › «Anotar el pago» (toques) y su «Pago anotado…».
   hoja_enseguida     · el logro sale y en el mismo instante se abre una hoja (320 × 568): al cerrar sale; una hoja lo esconde y vuelve; otra: ya no.
+  VALE TAMBIÉN PARA LA VUELTA (6bq.3, subpunto de la revisión de entrega; 6br.2). Medido con 258d1878 (pasan), con 113b0738 (fallan los tres en
+  ok_sale_otra_vez) y con un mutante de 258d1878 que vuelve a `if(e._ach&&!e._achV)` en toastAway (fallan _hoja y _conf; _aviso va por toast(), no por toastAway):
+  vuelta_corta_hoja  · el logro (visto) se esconde con una hoja; al cerrarla sale su vuelta y antes de 300 ms (medido: 0 a 10 ms) otra hoja la esconde:
+                       sale otra vez. Con esa a la vista 300 ms o más, otra hoja: 7 s sin salir.
+  vuelta_corta_conf  · lo mismo con una confirmación.
+  vuelta_corta_aviso · lo mismo cuando a la vuelta la tapa un aviso que no es logro.
+  En los demás casos lo que se esconde lleva al menos 420 ms a la vista (esconder() espera y lo afirma en ok_N_estuvo_300_ms_o_mas): sin esa espera,
+  conf_hoja, conf_conf, tapado_por_aviso y cortado_por_recorrido escondían la vuelta a los 7–59 ms (info_N_ms_a_la_vista_al_llegar) y con la regla nueva volvía.
 Cada caso exige cero errores de consola. Usa assert (correr_casos). Reloj fijo. SOLO=caso corre uno. La carpeta de la app: primer argumento o APP=carpeta.
 Solo Chromium; no comprobado en iPhone.
 """
@@ -133,10 +141,33 @@ async def cerrar_cosa(pg, cosa):
         await cerrar(pg)
 
 
+MIN_A_LA_VISTA = 420                                # ms con el logro a la vista antes de esconderlo en los casos «se vio» (el umbral del spec es 300)
+
+
+async def a_la_vista_ms(pg, tx):
+    """Cuántos ms lleva encendido el aviso `tx` (desde su última salida anotada por el vigía); None si no está encendido."""
+    return await pg.evaluate("""(tx)=>{const e=document.getElementById('toast');if(!e.classList.contains('on')||(e.textContent||'').replace(/\\s+/g,' ').trim()!==tx)return null;
+      const L=window.__lg;for(let i=L.length-1;i>=0;i--)if(L[i].on&&L[i].tx===tx)return Math.round(performance.now()-L[i].ms);return null}""", tx)
+
+
+# en cuanto el aviso `tx` se enciende (sin nada abierto), se hace `que` en la misma página: abrir una hoja, una confirmación o poner un aviso que no es logro.
+# Devuelve los ms entre que el vigía lo vio encenderse y que se hizo. Se arma ANTES de cerrar lo que lo tenía escondido.
+ENSEGUIDA = """([tx,que])=>new Promise(r=>{const e=document.getElementById('toast');const ab=id=>{const x=document.getElementById(id);return !!x&&x.classList.contains('open')};
+ const f=()=>{if(!(e.classList.contains('on')&&(e.textContent||'').replace(/\\s+/g,' ').trim()===tx&&!ab('sheet')&&!ab('confirm')))return;o.disconnect();const t0=performance.now();
+  if(que==='conf')ask('¿Seguro?',t('save'));else if(que==='aviso')toast(t('undo_done'));else window[que]();r(Math.round((performance.now()-t0)*10)/10)};
+ const o=new MutationObserver(f);o.observe(e,{attributes:true,childList:true,characterData:true,subtree:true});f()})"""
+
+
 async def esconder(pg, R, n, cosa, tx):
     """Con el aviso `tx` a la vista: abre `cosa` (se tiene que ir), la cierra y devuelve la marca de antes de cerrar."""
+    v = await a_la_vista_ms(pg, tx)
+    R[f'info_{n}_ms_a_la_vista_al_llegar'] = v                    # sin la espera de abajo, conf_hoja y conf_conf lo escondían antes de 300 ms
+    if v is not None and v < MIN_A_LA_VISTA:                      # 6bq.3: menos de 300 ms a la vista no cuenta; aquí se esconde lo que sí se vio
+        await pg.wait_for_timeout(MIN_A_LA_VISTA - v)
     a0 = await pg.evaluate(AHORA)
+    R[f'info_{n}_ms_a_la_vista_al_esconder'] = await a_la_vista_ms(pg, tx)
     R[f'ok_{n}_logro_a_la_vista_antes'] = a0['on'] and a0['tx'] == tx and not a0['hoja'] and not a0['conf']
+    R[f'ok_{n}_estuvo_300_ms_o_mas'] = (R[f'info_{n}_ms_a_la_vista_al_esconder'] or 0) >= 300
     a = await abrir_cosa(pg, cosa)
     R[f'info_{n}_con_{cosa}'] = a
     R[f'ok_{n}_abierta'] = a['conf'] if cosa == 'conf' else a['hoja']
@@ -388,6 +419,66 @@ async def hoja_enseguida(nueva):
     return await fin(ctx, pg, errs, R)
 
 
+def vuelta_corta(que):
+    """6bq.3 «Vale también para la vuelta»: el logro (visto más de 300 ms) se esconde con una hoja; al cerrarla sale su vuelta y, antes de 300 ms, la esconde
+    `que` (otra hoja 'shPays', una confirmación 'conf' o un aviso que no es logro 'aviso'): sale otra vez, y esa sigue siendo su vuelta. Con esa vuelta
+    a la vista 300 ms o más, lo mismo la esconde otra vez: ya no vuelve (7 s)."""
+    async def caso(nueva):
+        ctx, pg, errs, R, tx = await preparar(nueva)
+        if not tx:
+            await ctx.close(); return R
+        await pg.wait_for_timeout(450)
+        v = await a_la_vista_ms(pg, tx)
+        R['ok_1_estuvo_300_ms_o_mas'] = (v or 0) >= 300
+        a = await abrir_cosa(pg, 'mes')
+        R['ok_1_abierta'] = a['hoja']; R['ok_1_logro_se_va'] = not a['on']
+        m = await marca(pg)
+        tarea = asyncio.ensure_future(pg.evaluate(ENSEGUIDA, [tx, 'shPays' if que == 'hoja' else que]))
+        await pg.wait_for_timeout(100)
+        await pg.evaluate("()=>{closeSheet(true);return 0}")          # en la página, como B-1 (ruta_informe): tocar afuera cerraría también la hoja nueva
+        R['info_ms_entre_la_vuelta_y_esconderla'] = await asyncio.wait_for(tarea, 8)
+        L = await salidas(pg, m, tx)
+        R['ok_la_vuelta_salio'] = len(L) == 1
+        await pg.wait_for_timeout(250)
+        a = await pg.evaluate(AHORA)
+        R['info_despues_de_esconderla'] = a
+        if que == 'aviso':
+            R['ok_el_aviso_tapa_la_vuelta'] = a['on'] and a['tx'] != tx
+        else:
+            R['ok_la_vuelta_escondida'] = not a['on'] and (a['conf'] if que == 'conf' else a['hoja'])
+        vista = await pg.evaluate("([d,tx])=>{const L=window.__lg.slice(d);const i=L.findIndex(x=>x.on&&x.tx===tx);return i>=0&&L[i+1]?L[i+1].ms-L[i].ms:null}", [m, tx])
+        R['info_ms_que_la_vuelta_estuvo_a_la_vista'] = vista
+        R['ok_la_vuelta_estuvo_menos_de_300_ms'] = vista is not None and vista < 300
+        m = await marca(pg)
+        if que == 'hoja':
+            await pg.wait_for_timeout(400); await cerrar(pg)
+        elif que == 'conf':
+            await pg.wait_for_timeout(400); await cerrar_cosa(pg, 'conf')
+        R['ok_sale_otra_vez'] = await sale(pg, tx, m, 9000)
+        # ahora sí se ve (300 ms o más) y lo mismo la esconde: ya no vuelve
+        v = await a_la_vista_ms(pg, tx)
+        if v is not None and v < MIN_A_LA_VISTA:
+            await pg.wait_for_timeout(MIN_A_LA_VISTA - v)
+        R['info_2_ms_a_la_vista_al_esconder'] = await a_la_vista_ms(pg, tx)
+        R['ok_2_estuvo_300_ms_o_mas'] = (R['info_2_ms_a_la_vista_al_esconder'] or 0) >= 300
+        m = await marca(pg)
+        if que == 'aviso':
+            await pg.evaluate("()=>{toast(t('undo_done'));return 0}")
+            await pg.wait_for_timeout(ESPERA_NO_VUELVE + 2600)            # el aviso que tapa dura 2,6 s
+            R['info_2_avisos'] = await salidas(pg, m)
+            R['ok_2_no_vuelve'] = not await salidas(pg, m, tx)
+        else:
+            c2 = 'pagos' if que == 'hoja' else 'conf'
+            a = await abrir_cosa(pg, c2)
+            R['ok_2_abierta'] = a['conf'] if c2 == 'conf' else a['hoja']
+            R['ok_2_logro_se_va'] = not a['on']
+            m = await marca(pg)
+            await cerrar_cosa(pg, c2)
+            await no_vuelve(pg, R, 2, tx, m)
+        return await fin(ctx, pg, errs, R)
+    return caso
+
+
 FALLA_JS = """()=>{const o=Storage.prototype.setItem;window.__FALLA=true;window.__tiros=0;
  Storage.prototype.setItem=function(k,v){if(window.__FALLA){window.__tiros++;throw new DOMException('The quota has been exceeded.','QuotaExceededError')}return o.call(this,k,v)}}"""
 
@@ -438,6 +529,9 @@ CASOS = [
     ('tras_aviso_ahorro', tras_aviso(ganar_con_ahorro, '2026-12-03')),
     ('tras_aviso_ya_pague', tras_aviso(ganar_con_ya_pague, '2026-12-01')),
     ('hoja_enseguida', hoja_enseguida),
+    ('vuelta_corta_hoja', vuelta_corta('hoja')),
+    ('vuelta_corta_conf', vuelta_corta('conf')),
+    ('vuelta_corta_aviso', vuelta_corta('aviso')),
 ]
 
 if __name__ == '__main__':
