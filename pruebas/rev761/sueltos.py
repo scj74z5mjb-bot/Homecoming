@@ -50,6 +50,9 @@ async def main():
         sug = await pg.evaluate("()=>{shExtra();const s=document.querySelector('#xDebt');return s?s.options[s.selectedIndex].text:null}")
         print(json.dumps({'caso': '(2) hueco 3', 'tu_plan': tp[-200:], 'ysi': r, 'me_cayo_sugiere': sug, 'errs': pg.errs}, ensure_ascii=False)); await ctx.close()
         # agregado por App (15 oct, spec 8d.2): «Me cayó plata extra» sugiere la deuda que nombra ¿Y si…?
-        m = re.search(r'Esa plata va a ([^.]+)\.', r or ''); assert m and sug == m.group(1) and not pg.errs, ('8d.2', sug, r); print('TODO PASA 8d.2')
+        # Puesta al día (12 nov) · spec 6n (v7.65), T3 y T5: `wi_goes` «Va a {name}.» / «It goes to {name}.» («Pago extra que no termina ninguna deuda |
+        # Va a {name}.»); antes la frase era «Esa plata va a {name}.». Es la primera línea de lo que dice ¿Y si…?; lo que se mide (8d.2: la misma
+        # deuda que sugiere «Me cayó plata extra») no cambia.
+        m = re.match(r'Va a ([^.]+)\.', r or ''); assert m and sug == m.group(1) and not pg.errs, ('8d.2', sug, r); print('TODO PASA 8d.2')
         await b.close()
 asyncio.run(main())
