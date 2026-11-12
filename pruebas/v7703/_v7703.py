@@ -25,8 +25,11 @@ RIT_PASO = dict(RITEVE, paid='2026-10-28')            # marcado el 28 oct 2026 c
 RIT_PROX = dict(RITEVE, paid='2026-10-28', next=1)    # con «El próximo»: cubre 2027
 LINEA_ES = 'Ya anotaste el de set. 2026 el 28 de octubre de 2026. ¿Es otro pago?'
 SI_ES, NO_ES = 'Sí, es otro', 'No, es el mismo'
-LINEA_EN = 'You already logged the Sep 2026 one on October 28, 2026. Is this another payment?'
-SI_EN, NO_EN = "Yes, it's another one", "No, it's the same one"
+# Puesta al día (12 nov) · spec 6bh.5, v7.109 (K005, «el inglés de 6t.4 y 6t.6, menos traducido», Wilmer 6 nov 18:31:49Z: «si a los 9»): «`yv_again_q`
+# «You already marked {month} {year} as paid on {date}. Is this a new payment?» · `yv_again_yes` «Yes, it's new» · `yv_again_no` «No, same one»».
+# El español no cambia. Antes (6t.6): «You already logged the Sep 2026 one on … Is this another payment?», «Yes, it's another one», «No, it's the same one».
+LINEA_EN = 'You already marked Sep 2026 as paid on October 28, 2026. Is this a new payment?'
+SI_EN, NO_EN = "Yes, it's new", "No, same one"
 
 
 def reloj(d):
@@ -98,7 +101,8 @@ def algo_de_otra(h):
     if not h:
         return False
     t = h['texto']
-    return any(x in t for x in ('Ya anotaste', '¿Es otro pago?', 'already logged', 'Is this another payment', SI_ES, NO_ES, SI_EN, NO_EN))
+    return any(x in t for x in ('Ya anotaste', '¿Es otro pago?', 'already logged', 'Is this another payment', 'already marked', 'Is this a new payment',   # 6bh.5: el inglés nuevo (y el de antes)
+                                SI_ES, NO_ES, SI_EN, NO_EN, "Yes, it's another one", "No, it's the same one"))
 
 
 def es_cual(h):
