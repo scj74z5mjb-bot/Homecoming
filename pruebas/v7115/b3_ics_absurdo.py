@@ -24,7 +24,7 @@ Cada uno en ES y en EN. Qué se mira:
   · «los demás avisos no cambian»: los de Refri, Visa y el del día de pago son iguales, renglón por renglón (sin `DTSTAMP`), a los del archivo que baja
     con Tele en ₡5,000 (5 cuotas iguales);
   · la suscripción: un solo aviso de Tele con COUNT = N, sin monto (6bs.3: «no se parte»).
-Cómo se ve fallar (medido el 12 nov, 12 casos): con la v7.114 (43566bf3) y con un mutante de la v7.115 sin el `if` del año 9999 fallan los 8 de `nan`,
+Cómo se ve fallar (medido el 12 nov, 12 casos): con la v7.114 (/tmp/claude-0/w7114int, 7cb5675d) y con un mutante de la v7.115 sin el `if` del año 9999 fallan los 8 de `nan`,
 `nan_medias`, `anio_5_cifras` y `borde_10000` (DTSTART, UID y los avisos de Tele; los de `nan`, además, por `NaN`); pasan los 4 controles. Con la v7.115 pasan los 12.
 Usa assert (correr_casos). SOLO=caso corre uno. Reloj fijo. Solo Chromium; no comprobado en iPhone ni en un calendario de verdad.
 """
