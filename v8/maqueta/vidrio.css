@@ -1,0 +1,98 @@
+/* Homecoming v8 · maqueta «Vidrio» (etapa 0): Cushion a fondo. Se inyecta DESPUÉS de corredor.css y usa corredor.js
+   (mismo marcado, misma letra). Resplandor de pantalla completa con la paleta de Homecoming y tarjetas de vidrio.
+   Solo presentación: ninguna frase ni cifra cambia. */
+:root{--cr-franja-pb:92px;--cr-pie:var(--vd-base)} /* ronda 3: misma franja que «Corredor» (antes 120 px); Hoy sin accesos redondos (los pone vidrio-accesos.css) */
+:root.light{
+  --vd-base:#F6F1E7; --vd-indigo:#304DB5; --vd-indigo-fade:rgba(48,77,181,.0); --vd-celeste:rgba(219,229,241,.95); --vd-warm:rgba(241,179,140,.62); --vd-peach:rgba(248,220,200,.9);
+  --vd-glass:rgba(255,255,255,.52); --vd-glass-solid:#FBF8F3; --vd-glass-line:rgba(255,255,255,.75); --vd-glass-shadow:0 8px 30px rgba(37,43,58,.08);
+  --vd-ico:rgba(255,255,255,.6);
+  --vd-sheet:rgba(37,43,58,.96); --vd-sheet-solid:#2A3040; --vd-sheet-warm:rgba(241,179,140,.30); --vd-sheet-cool:rgba(48,77,181,.35);
+}
+:root:not(.light){
+  --vd-base:#1A1E29; --vd-indigo:#2F3C6E; --vd-indigo-fade:rgba(47,60,110,0); --vd-celeste:rgba(52,63,96,.85); --vd-warm:rgba(241,179,140,.20); --vd-peach:rgba(120,90,80,.35);
+  --vd-glass:rgba(39,46,61,.55); --vd-glass-solid:#272E3D; --vd-glass-line:rgba(255,255,255,.09); --vd-glass-shadow:0 8px 30px rgba(0,0,0,.25);
+  --vd-ico:rgba(255,255,255,.08);
+  --vd-sheet:rgba(22,26,36,.96); --vd-sheet-solid:#1E2330; --vd-sheet-warm:rgba(241,179,140,.14); --vd-sheet-cool:rgba(52,63,96,.5);
+  --cr-franja:#2F3C6E;
+}
+
+/* ---------- el resplandor: masa índigo arriba (donde va el texto blanco), bruma celeste, esquina cálida, y el papel ---------- */
+body{background-color:var(--vd-base);background-image:none}
+.app{background-color:var(--vd-base);
+  background-image:
+    /* índigo pleno hasta donde termina el texto de la franja en cualquier pestaña; ronda 3: la fundida ocurre detrás de la
+       parte de arriba del primer bloque (que empieza justo donde termina la franja, al nivel de «Corredor») */
+    linear-gradient(to bottom,var(--vd-indigo) 0,var(--vd-indigo) calc(var(--cr-glow-h,640px) - 80px),var(--vd-indigo-fade) calc(var(--cr-glow-h,640px) + 90px)),
+    radial-gradient(ellipse 70% 300px at 100% calc(var(--cr-glow-h,640px) + 140px),var(--vd-warm),rgba(241,179,140,0) 100%),
+    radial-gradient(ellipse 60% 420px at 0% calc(var(--cr-glow-h,640px) + 260px),var(--vd-peach),rgba(248,220,200,0) 100%),
+    radial-gradient(ellipse 110% 460px at 30% calc(var(--cr-glow-h,640px) + 160px),var(--vd-celeste),rgba(219,229,241,0) 100%),
+    radial-gradient(ellipse 150% calc(var(--cr-glow-h,640px) - 40px) at 50% 0%,var(--vd-indigo) 0%,var(--vd-indigo) 84%,var(--vd-indigo-fade) 100%);
+  background-size:100% 100%;background-repeat:no-repeat}
+#view .cr-hoja{background:transparent;border-radius:0} /* ronda 3: mismo margen que «Corredor» (−24 y 24): el primer bloque empieza donde termina la franja */
+
+/* ---------- vidrio (ronda 2: el mismo vidrio de la ronda 1, ahora en los bloques de las cuatro pestañas) ----------
+   Desenfoque solo en los bloques que quedan sobre el resplandor (corredor.js les pone .cr-vid si empiezan a menos de
+   --vd-vidrio-hasta del final de la franja); más abajo el fondo es liso y el desenfoque no se vería: van opacos.
+   Así nunca hay más de 4 capas con backdrop-filter en una pantalla (pestañas incluidas). */
+:root{--vd-vidrio-hasta:200px} /* ronda 3: 200 (antes 300), para no pasar de 3 capas con «Ya pagué» abierta */
+#view .cr-hoja .card,#view #debtsBlk,#view #mnTop,#view #hoyCajitas,#view #stepsCard .step-row,#view #dayTip,#view .cr-ico{background:var(--vd-glass-solid);box-shadow:inset 0 0 0 1px var(--vd-glass-line),var(--vd-glass-shadow)}
+#view .cr-hoja #stepsCard{background:none;box-shadow:none}
+#view #hoyCajitas .cajita:last-child{border-bottom:0}
+#view .step .n{background:rgba(48,77,181,.10)}
+:root:not(.light) #view .step .n{background:rgba(181,198,255,.12)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  #view .cr-vid{background:var(--vd-glass)!important;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
+}
+
+/* ---------- hoja «Ya pagué»: vidrio oscuro y cálido sobre Hoy desenfocado ---------- */
+/* ronda 2: la sombra ya no desenfoca (la hoja sí): así no pasan de 4 capas con desenfoque a la vez */
+.shade.open{-webkit-backdrop-filter:none;backdrop-filter:none}
+#sheet{--cr-ink:#F6F1E7;--cr-muted:#D3D6DF;--cr-hair:rgba(255,255,255,.16);--cr-block:rgba(255,255,255,.08);--cr-field:rgba(255,255,255,.42);--cr-green:#A8D4C8;--cr-indigo:#CBD6FF;
+  --text:#F6F1E7;--muted:#D3D6DF;--card:rgba(255,255,255,.08);--hair:rgba(255,255,255,.16);--line:rgba(255,255,255,.42);--accent:#F6F1E7;
+  color:#F6F1E7;background-color:var(--vd-sheet-solid);
+  background-image:radial-gradient(ellipse 80% 300px at 100% 0%,var(--vd-sheet-warm),rgba(241,179,140,0) 100%),radial-gradient(ellipse 90% 380px at 0% 100%,var(--vd-sheet-cool),rgba(48,77,181,0) 100%);
+  border-radius:24px 24px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 -10px 40px rgba(0,0,0,.25)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  #sheet{background-color:var(--vd-sheet);-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4)}
+}
+#sheet .sheet-handle{background:rgba(255,255,255,.35)}
+#sheet .yp-amt{background:rgba(255,255,255,.08)}
+#sheet .yp-amt input{color:#F6F1E7}
+#sheet .yp-hero label{color:#D3D6DF}
+#sheet.full{border-radius:0}
+#sheet .full-bar{background:var(--vd-sheet-solid)}
+#sheet .dv,#sheet .cr-bloque{box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+
+/* ---------- pestañas: la misma píldora de vidrio de «Corredor», más translúcida ---------- */
+:root.light{--cr-glass:rgba(246,241,231,.55)}
+:root:not(.light){--cr-glass:rgba(26,30,41,.55)}
+
+/* ---------- menos transparencia: todo opaco ---------- */
+@media (prefers-reduced-transparency:reduce){
+  #view .cr-vid{background:var(--vd-glass-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  #sheet{background-color:var(--vd-sheet-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  nav.tabs{background:var(--cr-glass-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .shade.open{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
+/* ---- Ajustes de la supervisión, 12 nov: el perro no flota sobre el resplandor; los dos accesos van centrados. ----
+   Ronda 2: ya no hay perro (fuera de Hoy esta ronda) y los accesos centrados pasaron a corredor.css (.cr-accesos). */
+
+/* ---- Supervisión, ronda 2 (12 nov): la hoja oscura pasa de 74–78 % a 96 % de opacidad. Con menos, el texto de la página
+   se leía a través de la hoja (en Chromium, nítido en la zona de las pestañas) y competía con el de la hoja. El carácter de
+   vidrio queda en los dos resplandores de adentro. --cr-pie: el desvanecido bajo las pestañas usa el fondo de «Vidrio». ---- */
+
+/* ---- Ronda 3 (12 nov): la hoja de pantalla completa es una sola superficie. Antes la barra «‹ Atrás · Título» tenía un
+   fondo liso propio (--vd-sheet-solid) y se veía como una franja aparte, y el borde de arriba tenía una línea clara.
+   Ahora la hoja de pantalla completa y su barra llevan el MISMO fondo opaco: el color de la hoja al 96 % ya mezclado con el
+   índigo que tiene detrás (--vd-sheet-full), y el mismo brillo cálido de la esquina con la misma geometría (la barra mide lo
+   mismo de ancho y empieza arriba de la hoja). Así no hay costura, y al bajar la hoja lo que pasa por debajo queda tapado del
+   todo: no se lee a través del título. El borde de abajo de la barra se desvanece en 14 px.
+   (Un desenfoque en la barra no sirve: Chromium no desenfoca el contenido de la propia hoja que pasa por debajo.) ---- */
+:root.light{--vd-sheet-full:color-mix(in srgb,rgb(37,43,58) 96%,var(--vd-indigo))}
+:root:not(.light){--vd-sheet-full:color-mix(in srgb,rgb(22,26,36) 96%,var(--vd-indigo))}
+#sheet.full,#sheet.full .full-bar{background-color:var(--vd-sheet-full)!important;
+  background-image:radial-gradient(ellipse 80% 300px at 100% 0%,var(--vd-sheet-warm),rgba(241,179,140,0) 100%)}
+#sheet.full{box-shadow:none;background-image:radial-gradient(ellipse 80% 300px at 100% 0%,var(--vd-sheet-warm),rgba(241,179,140,0) 100%),radial-gradient(ellipse 90% 380px at 0% 100%,var(--vd-sheet-cool),rgba(48,77,181,0) 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
+#sheet .full-bar{border-bottom:0;box-shadow:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 14px),transparent)}

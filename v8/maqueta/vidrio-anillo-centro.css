@@ -1,0 +1,6 @@
+/* Ronda 10 · el centro del anillo. Reemplaza vidrio-anillo-monto.css (ronda 9, un clamp por ancho que no alcanzaba).
+   El tamaño del monto y la altura de cada renglón los pone anillo-centro.js, midiendo la caja real de cada renglón contra el hueco (≥ 8 px libres).
+   Acá solo: se quitan los corrimientos (translateY) que vidrio-hojas.css usaba para separar renglones, porque ahora el JS pone cada «y».
+   Sin el JS (o antes de que corra) el monto queda en 17, que cabe en todos los anchos medidos con el ejemplo. */
+#sheet #ringC text{transform:none!important}
+#sheet #ringC .ring-tot{font-size:17px!important}

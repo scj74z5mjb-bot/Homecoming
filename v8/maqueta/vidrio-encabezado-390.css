@@ -1,0 +1,5 @@
+/* Ronda 10 (b) · el título grande de la hoja («Título grande bajo la barra») empieza en 390 px, no en 375: hasta 389 px va a 17/600.
+   Se carga DESPUÉS de vidrio-hoja-fondo.css (que lo pone a 22/600 desde 375, regla aprobada por Wilmer así; este archivo es la propuesta para consultarle).
+   Motivo: a 375 el monto del centro del anillo queda en 20 y un título de 22 le gana. Mismos selectores que vidrio-hoja-fondo.css. */
+@media (max-width:389px){html[data-encabezado="titulo-grande-bajo-la-barra"] #sheet.full:has(.ring-rows) #sheetBody>h3,
+  html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody>h3{font:600 17px/24px var(--cr-ui)}}

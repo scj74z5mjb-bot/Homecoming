@@ -1,0 +1,22 @@
+/* Homecoming v8 · «Vidrio con crema» · ronda 5: espacios. Se inyecta al final (después de vidrio.css y, en Hoy, de
+   vidrio-accesos.css). Solo presentación: ninguna frase ni cifra cambia.
+
+   Una sola regla de ritmo para las cuatro pestañas (escala de SISTEMA.md: 4 · 8 · 12 · 16 · 20 · 24 · 32):
+     lo último de la franja → lo primero de la hoja = 32   (Hoy: «Ya pagué» → círculos; las otras: → primer bloque)
+     círculo → etiqueta = 8 · etiquetas → primer bloque = 24 (ya eran así en vidrio-accesos.css)
+   Antes eran 92 (88 a 320): la franja guardaba 92 px abajo para que el índigo se desvaneciera DEBAJO del texto blanco.
+   Ahora el desvanecido se cuenta desde el final del texto de la franja (--cr-glow-h − --cr-franja-pb) y no desde el final
+   de la franja: índigo pleno hasta 8 px bajo la última línea blanca y crema a 96 px de ella. El paso queda detrás de los
+   círculos o del primer bloque de vidrio, que lo difuminan. */
+:root{--cr-franja-pb:32px;--vd-fade-ini:8px;--vd-fade-fin:96px}
+/* a 320 la hoja tiene 20 arriba (no 24): 36 para que el ritmo siga en 32 */
+@media (max-width:359px){:root{--cr-franja-pb:36px}}
+.app{background-image:
+    linear-gradient(to bottom,var(--vd-indigo) 0,var(--vd-indigo) calc(var(--cr-glow-h,640px) - var(--cr-franja-pb) + var(--vd-fade-ini)),var(--vd-indigo-fade) calc(var(--cr-glow-h,640px) - var(--cr-franja-pb) + var(--vd-fade-fin))),
+    radial-gradient(ellipse 70% 300px at 100% calc(var(--cr-glow-h,640px) + 80px),var(--vd-warm),rgba(241,179,140,0) 100%),
+    radial-gradient(ellipse 60% 420px at 0% calc(var(--cr-glow-h,640px) + 200px),var(--vd-peach),rgba(248,220,200,0) 100%),
+    radial-gradient(ellipse 110% 460px at 30% calc(var(--cr-glow-h,640px) + 100px),var(--vd-celeste),rgba(219,229,241,0) 100%),
+    radial-gradient(ellipse 150% calc(var(--cr-glow-h,640px) - 40px) at 50% 0%,var(--vd-indigo) 0%,var(--vd-indigo) 84%,var(--vd-indigo-fade) 100%)}
+/* sin dato que gana (Hoy sin deudas): la franja termina en el título o la bajada; su margen de abajo (32) se sumaba al ritmo */
+#view .cr-franja>.lead:last-child,#view .cr-franja>h1:last-child{margin-bottom:0}
+/* (v8, rama de construcción) Los dos arreglos de Tu plata «tight» y vacía que traía este archivo se quitaron: Wil no los ha visto (PASE-V8.md, sección 7). */

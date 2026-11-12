@@ -1,0 +1,28 @@
+/* Homecoming v8 · «Vidrio con crema» · ronda 7: hojas de detalle (la de un gasto del año y «Lo que debés, deuda por deuda»).
+   Se inyecta después de vidrio-espacios.css; hojas-detalle.js agrupa los datos del gasto en un bloque. Solo presentación: ninguna
+   frase ni cifra cambia. Patrón de la hoja de una deuda (ronda 3): un dato que manda, lo demás en filas dentro de un bloque,
+   a lo sumo un botón albaricoque; tamaños 68 · 28 · 20 · 17 · 15 · 13 · 12, radios 999 · 24 · 12, pesos 400 · 500 · 600 · 700. */
+
+/* (v8, rama de construcción) La parte de la hoja de un gasto del año se quitó: está en la ronda 11, sin aprobar (PASE-V8.md, sección 7). */
+
+/* ---------- «Lo que debés, deuda por deuda» ---------- */
+/* el total manda, adentro del anillo: 28 (20 a 320, donde el hueco mide 130 px); las líneas de abajo, 13 en tinta suave.
+   Los «y» del dibujo los pone la app para letra de 14–16: se corren con transform para que no se toquen */
+#sheet .ring-tot{font:700 28px/1 var(--cr-num)!important;letter-spacing:-.02em;fill:var(--cr-ink);font-variant-numeric:tabular-nums;transform:translateY(-6px)}
+#sheet .ring-sub{font:400 13px/1 var(--cr-ui)!important;fill:var(--cr-muted);transform:translateY(4px)}
+#sheet .ring-pct{font:600 13px/1 var(--cr-ui);fill:var(--cr-ink)}
+#sheet .ring-say{font:400 17px/24px var(--cr-ui);color:var(--cr-ink);margin:8px 0 16px}
+/* las filas, en un bloque (como «Sus datos» de una deuda) */
+#sheet .ring-rows{background:var(--cr-block);border-radius:24px;padding:4px 20px;margin:0 0 16px}
+#sheet .ring-rows .row-btn{border:0;border-top:1px solid var(--cr-hair);border-radius:0;padding:14px 0;margin:0;min-height:52px;background:none;color:var(--cr-ink);font:400 17px/24px var(--cr-ui)}
+#sheet .ring-rows .row-btn:first-child{border-top:0}
+#sheet .ring-rows .row-btn .name{flex:1 1 auto;min-width:0;font:400 17px/24px var(--cr-ui);color:var(--cr-ink)}
+#sheet .ring-rows .row-btn .name small{display:block;font:400 13px/18px var(--cr-ui);color:var(--cr-muted);margin-top:2px}
+#sheet .ring-rows .row-btn .amt{font:500 17px/24px var(--cr-ui);color:var(--cr-ink);font-variant-numeric:tabular-nums}
+#sheet .ring-rows .row-btn .chev{color:var(--cr-muted);margin:0}
+#sheet .ring-rows .ring-dot{width:12px;height:12px;border-radius:999px;margin:6px 12px 0 0}
+#sheet .ring-rows+.hint{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);margin:0}
+
+/* a 320 el hueco del anillo mide 130 px: «₡16,220,000» a 20 toca el aro; va a 17 (700) */
+@media (max-width:359px){#sheet .ring-tot{font-size:17px!important;transform:translateY(-2px)}#sheet .ring-sub{transform:translateY(2px)}
+  #sheet .ring-rows{padding:4px 12px}}

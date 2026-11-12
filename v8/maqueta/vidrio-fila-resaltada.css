@@ -1,0 +1,8 @@
+/* Ronda 10 (b) · la fila resaltada al tocar un pedazo del anillo (.row-btn.dh-on, la pone la app con ringPick).
+   La app la pinta con --accent-soft, que de día es celeste claro (#DBE5F1): sobre la hoja oscura de Vidrio el texto crema quedaba a 1,13:1.
+   Dentro de la hoja oscura, el resalte es de la misma familia que el bloque (blanco con poca opacidad; el bloque es blanco al 8 %), un poco más fuerte, de día y de noche.
+   Sin texto nuevo; el texto de la fila queda con sus colores (tinta y tinta suave). Prueba: resalte10.js. */
+#sheet .ring-rows .row-btn.dh-on{background:rgba(255,255,255,.12)!important;border-radius:12px;
+  /* el resalte sale 8 px a cada lado para que el punto y la «›» no queden pegados a su borde; el texto no se mueve */
+  box-sizing:border-box;width:calc(100% + 16px)!important;margin:0 -8px!important;padding-left:8px!important;padding-right:8px!important;border-top-color:transparent!important}
+#sheet .ring-rows .row-btn.dh-on+.row-btn{border-top-color:transparent!important}
