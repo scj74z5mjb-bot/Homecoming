@@ -1,6 +1,6 @@
-# Lo que falta para la beta (12 nov, 19:02Z)
+# Lo que falta para la beta (12 nov, 20:12Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 38 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 39 filas.** En beta-prueba ya está la v7.114 (b7c29897, 12 nov 16:09Z); lo de abajo sobre «qué falta para subirla» quedó viejo. Las filas de la v7.114 se cierran con tu prueba en el cel. La v8 empieza en la rama claude/v8 (dijiste «si», 20:10Z).
 
 ## La v7.114: qué ya trae
 - P006 «¿Ya pagaste?» (título Q, 6 textos, F1, 6bo.7 y K2a).
@@ -34,7 +34,8 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 38 filas.** En beta-prue
 - K067, K074, K076, K077 y K078 no van en la v7.114 (lo decidió App). K075 (el ₡1) cerrada: la app estaba bien y la prueba era vieja.
 
 ## Diseño, Narrativa y cierre
-- Diseño: P045 (navegación) y P104 (cajitas). P127 (la v8) va aparte: elegiste «Sí, beta con la 7.114» (22:58Z).
+- Diseño: P045 (navegación) y P104 (cajitas).
+- P127, la v8: dijiste «ok» al plan (20:08Z). La beta sale con la v8 si las pruebas pasan en verde. La bienvenida también cambia (P129, va con P127).
 - Narrativa: P112 y P119.
 - Cierre: P047 (lo que dejaron abierto los hilos), P010 (tu ensayo y la `beta`) y P059 (la ronda grande).
 
