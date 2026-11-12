@@ -5547,7 +5547,7 @@ Wilmer eligió R2 el 12 nov a las 17:12:16Z, en la tarjeta del hilo «Mostrar fo
 
 - Si la fecha del pago es del mismo mes y año que hoy, la fila sigue diciendo «pagado el {day}» (`paid_on`, sin cambio).
 - Si es de otro mes o de otro año, dice «pagado el {day} {month}» (`paid_on_m`, **nuevo**), con el mes corto de `months_abbr`: «pagado el 15 nov.», «pagado el 30 set.».
-- Inglés: «paid on {month} {day}», con el número sin «th»: «paid on Nov 15». **Espera el sí de Wilmer** (la coordinación se lo preguntó el 12 nov, 17:15Z): la v7.115 no sube a beta-prueba con este texto en inglés hasta que lo apruebe. `paid_on` en inglés sigue «paid on the 15th».
+- Inglés: «paid on {month} {day}», con el número sin «th»: «paid on Nov 15». Wilmer lo aprobó el 12 nov a las 18:56:09Z, en la tarjeta del hilo «Mostrar fotos para votar 2». `paid_on` en inglés sigue «paid on the 15th».
 - Sin año (decisión de App): un pago de otro año también sale solo con día y mes. Es raro (un adelanto de diciembre visto en enero) y el mes corto ya lo distingue.
 
 ### 6bt.2 · Dónde (las 4 listas, ninguna más)
