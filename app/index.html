@@ -3639,7 +3639,8 @@ const cuoPl=o=>o&&o.id&&o.type==='cuotas'&&o.min>0?cuoPlan(o):null; /* F y a de 
 function cuoBal(P,q,n){return P&&P.a>0&&n>=P.a?cents(P.F+q*(n-P.a)):q*n;}
 const wizCuoSame=()=>!!wiz&&wiz.edit!=null&&!!wiz.fill&&Math.abs(numK('wMin')-wiz.fill.min)<.005&&Math.round(num('wLeft'))===wiz.fill.left;
 function cuoCalc(r,C,q,n,due,amt,o){if(!r)return;if(!C||!(q>0)||!(n>=1)||!isFinite(amt)){r.style.display='none';r.innerHTML='';return;}
-  const e=cuoEnd(due>=1&&due<=31?due:1,n,!!o&&cuoShut(o) /* v7.114 · spec 6bs.2 (N4) · cerrado con la tienda */);r.style.display='';r.innerHTML=t('wz_cuo_calc',{amount:money(amt),month:monthName(e.m),year:e.y});}
+  const N0=o&&o.id&&o.type==='cuotas'&&o.min>0&&o.balance>.005?cuoLeft(o):0,k=N0>=1?cuoEndOf(o)+n-N0:null, /* v7.114 · spec 6bs.8 · una compra ya guardada: el mes de «termina en» de Deudas (regla 9) más un mes por cada cuota que cambie en el campo; sin tocar, el mismo mes que Deudas */
+    e=k!=null?{m:k%12,y:Math.floor(k/12)}:cuoEnd(due>=1&&due<=31?due:1,n,!!o&&cuoShut(o) /* v7.114 · spec 6bs.2 (N4) · cerrado con la tienda */);r.style.display='';r.innerHTML=t('wz_cuo_calc',{amount:money(amt),month:monthName(e.m),year:e.y});}
 function wizCuoPreview(){const q=numK('wMin'),n=Math.round(num('wLeft')),o=wiz&&wiz.edit!=null?wiz.debts[wiz.edit]:null;cuoCalc($('wCuoR'),(document.querySelector('#wType .on')||{dataset:{}}).dataset.v==='cuotas',q,n,Math.round(num('wDue')),wizCuoSame()?wiz.fill.bal:cuoBal(cuoPl(o),q,n) /* v7.114 · spec 6bs.4 */,o);
   if($('wLeftL'))$('wLeftL').textContent=t(o&&cuoShut(o) /* v7.114 · spec 6bs.2 (N4) */?'wz_cuo_left_l':'wz_cuo_left_now_l');} /* spec 6l (B5) · sin la cuota de este mes anotada, las que faltan la cuentan; con la de este mes anotada, ya no */
 /* spec 6l (B4 y M5 de la verificación 7) · la hoja de la deuda dice lo mismo que el paso 1: cuánto falta y en qué mes termina, antes de guardar. El saldo se recalcula
