@@ -1,0 +1,8 @@
+/* v8 · spec 6v8.8 · un solo margen a los lados en TODAS las hojas (las que suben y las de pantalla completa):
+   24 px, 20 px bajo 360. Diseño, 12 nov 23:47Z. Lo que sale de borde a borde usa el mismo número con signo contrario.
+   Las pestañas no entran: su margen es el de la pantalla (20, 16 bajo 360). */
+:root{--cr-hoja-lado:24px}
+@media (max-width:359px){:root{--cr-hoja-lado:20px}}
+.sheet,.sheet.full{padding-left:var(--cr-hoja-lado);padding-right:var(--cr-hoja-lado)}
+.sheet.full .full-bar,.bg-pk{margin-left:calc(-1 * var(--cr-hoja-lado));margin-right:calc(-1 * var(--cr-hoja-lado))}
+.sheet.kb .kb-pie,.sheet.kb .bg-sum{margin-left:calc(-1 * var(--cr-hoja-lado));margin-right:calc(-1 * var(--cr-hoja-lado));padding-left:var(--cr-hoja-lado);padding-right:var(--cr-hoja-lado)}

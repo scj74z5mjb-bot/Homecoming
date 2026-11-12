@@ -60,14 +60,15 @@ async def main():
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=1))
   malos=[]
-  pads=set()
+  pads={}  # por ancho: todas las hojas con el mismo margen (v8, spec 6v8.8: 24 px, 20 bajo 360; la 7.114 tiene 22 en todos)
   for k,v in R.items():
     if k.endswith('errores'):
       if v: malos.append(k)
       continue
     if not v or 'error' in v: malos.append(k); continue
-    if '-hoja:' in k: pads.add(tuple(v['pad']))
+    if '-hoja:' in k: pads.setdefault(k.split('-')[0],set()).add(tuple(v['pad']))
     if v['fuera'] or v['anchos'] or v['dos'] or len(v['alturas'])>1 or v.get('paso')!=v.get('paso_esperado'): malos.append(k)
-  if len(pads)!=1: malos.append('margenes_distintos_entre_hojas:'+str(sorted(pads)))
+  for ancho,ps in pads.items():
+    if len(ps)!=1: malos.append('margenes_distintos_entre_hojas:'+ancho+':'+str(sorted(ps)))
   assert not malos, malos
 asyncio.run(main())
