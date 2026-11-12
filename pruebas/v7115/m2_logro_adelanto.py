@@ -5,6 +5,8 @@ Estado (de t17 `para_diciembre`): Visa vence el 5, noviembre pagado el 5 nov, d�
                         «Deshacer el último pago» (Progreso › Historial) lo quita: la racha baja a 1 y ontime2 ya no está en S.earned.
                         Falla con la v7.114 (proto/v7114-int 43566bf3): el logro se queda porque el adelanto guardó `gave: []`.
   ctrl_pago_el_1      · CONTROL: el mismo diciembre anotado el 1 dic con «Ya pagué»: ontime2 se gana y «Deshacer» lo quita. Pasa con la v7.114.
+  enero               · el adelanto del 30 nov y la siguiente apertura es el 3 ene (no se abrió en diciembre): ontime2 se gana el 3 ene y «Deshacer» del adelanto
+                        lo quita; ontime1 se queda (lo halló la revisión independiente: con la primera versión del arreglo, solo `mes` = mes de hoy, se quedaba).
   dos_deshacer        · el adelanto se deshace, se vuelve a anotar el 1 dic y se deshace otra vez: el logro sale y entra igual que en el control; ontime1 (ganado en
                         noviembre) no se va en ningún momento (el arreglo solo toca lo que el adelanto dio).
 Usa assert (correr_casos). Reloj fijo. Solo Chromium; no comprobado en iPhone.
@@ -119,7 +121,26 @@ async def dos_deshacer(nueva):
     return R
 
 
-CASOS = [('adelanto_y_deshacer', adelanto_y_deshacer), ('ctrl_pago_el_1', ctrl_pago_el_1), ('dos_deshacer', dos_deshacer)]
+async def enero(nueva):
+    ctx, pg, errs = await abrir(nueva, para_diciembre(), '2026-11-30')
+    R = {}
+    if not await adelantar(pg, R):
+        await ctx.close(); return R
+    await mover(pg, '2027-01-03', espera=6000)
+    a = await pg.evaluate(LOGROS)
+    R['info_3ene'] = a
+    R['ok_3ene_gana_dos_meses'] = 'ontime2' in a['e']
+    R['ok_deshacer'] = await deshacer_ultimo(pg)
+    b = await pg.evaluate(LOGROS)
+    R['info_tras_deshacer'] = b
+    R['ok_dos_meses_se_va'] = 'ontime2' not in b['e']
+    R['ok_un_mes_se_queda'] = 'ontime1' in b['e']
+    R['errores'] = sin_errores(errs)
+    await ctx.close()
+    return R
+
+
+CASOS = [('adelanto_y_deshacer', adelanto_y_deshacer), ('enero', enero), ('ctrl_pago_el_1', ctrl_pago_el_1), ('dos_deshacer', dos_deshacer)]
 
 if __name__ == '__main__':
     asyncio.run(correr_casos(CASOS, 'm2_logro_adelanto'))

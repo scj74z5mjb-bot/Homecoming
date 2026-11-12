@@ -8,7 +8,8 @@ El 1 dic, al abrir, sale «Logro nuevo: Dos meses al día» (4 s). 320 × 568.
   ruta_informe    · la ruta del informe: con el logro a la vista se abre una hoja (se va a la fila), se cierra, y 380 ms después (achFlush lo saca a los
                     350 ms) se abre otra hoja («Historial de pagos», shPays). Durante 1,5 s con esa hoja abierta, el logro nunca está encendido. Al cerrar, vuelve.
                     Falla con 43566bf3.
-  ctrl_pago       · CONTROL (6bq.3, «uno de la misma acción»): «Pago anotado» de la hoja de pagos sigue a la vista al volver la hoja. Pasa con las dos.
+  ctrl_misma_accion · CONTROL (6bq.3, «uno de la misma acción»): un aviso que no es logro, puesto en el mismo tick en que se abre una hoja, se queda.
+                    Pasa con las dos; falla con un mutante que quita los 300 ms para todos los avisos.
 Usa assert (correr_casos). Reloj fijo. Solo Chromium; no comprobado en iPhone.
 """
 import asyncio, os, sys
@@ -89,27 +90,23 @@ async def ruta_informe(nueva):
     return R
 
 
-async def ctrl_pago(nueva):
-    e = para_diciembre()
-    ctx, pg, errs = await abrir(nueva, e, '2026-12-03', W=W, H=H)
+async def ctrl_misma_accion(nueva):
+    """CONTROL de la excepción de 6bq.3: un aviso que no es logro y se pone en el mismo tick en que se abre la hoja se queda a la vista
+    (con un mutante que quita los 300 ms para todos, falla)."""
+    ctx, pg, errs = await abrir(nueva, para_diciembre(), '2026-12-03', W=W, H=H)
     R = {}
-    await pg.evaluate("()=>shMonth()")
-    await esperar(pg, 500)
-    btn = pg.locator('#sheet #mpPay')
-    R['ok_hay_ya_pague'] = await btn.count() > 0
-    if await btn.count():
-        await btn.first.click(); await esperar(pg, 450)
-        await pg.locator('#sheet [data-action=pay-confirm]').first.click()
-        await pg.wait_for_timeout(400)
-        a = await pg.evaluate(ESTADO_AVISO)
-        R['info'] = a
-        R['ok_pago_anotado_a_la_vista'] = a['on'] and not a['ach'] and bool(a['txt'])
+    a = await pg.evaluate("()=>{toast(t('undo_done'));shMonth();return 0}")
+    await pg.wait_for_timeout(300)
+    a = await pg.evaluate(ESTADO_AVISO)
+    R['info'] = a
+    R['ok_hoja_abierta'] = a['hoja']
+    R['ok_aviso_de_la_misma_accion_a_la_vista'] = a['on'] and not a['ach'] and bool(a['txt'])
     R['errores'] = sin_errores(errs)
     await ctx.close()
     return R
 
 
-CASOS = [('mismo_instante', mismo_instante), ('ruta_informe', ruta_informe), ('ctrl_pago', ctrl_pago)]
+CASOS = [('mismo_instante', mismo_instante), ('ruta_informe', ruta_informe), ('ctrl_misma_accion', ctrl_misma_accion)]
 
 if __name__ == '__main__':
     asyncio.run(correr_casos(CASOS, 'b1_logro_hoja'))
