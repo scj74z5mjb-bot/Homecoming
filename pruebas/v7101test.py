@@ -23,13 +23,16 @@ Casos (uno por punto del spec; SOLO=id,id corre esos):
   porque         6ba.7   ¿Cuál me conviene?: «Empezás por» y el nombre (700, 30–42 px, con esc()); rayas arriba de cada explicación; una deuda: como antes
   deuda-hist     6ba.8 1 + 6bb.3  historial de una deuda (tarjeta, préstamo, cuotas y una quitada): el encabezado B en todas (título 16 px negrita,
                  22 px arriba; «Pagaste en total» debajo del número). Las cuentas de la v7.100 y de Python
+                 (v7.114, 6bp.1 reglas 2 y 11) «Bajó la deuda», en la barra y en su punto, va con el color de la deuda (--ring-N); la quitada, --accent
   pagaste-color  6bb.3      en toda deuda, «Pagaste en total» debajo, con el color de las demás .hint
   deuda-datos    6ba.9 1 e  «Sus datos» en filas (4; 5 en el préstamo); «No la sé» a 320 sin salirse y a 12 px del rótulo (12 ± 1,5; no 24)
+                 (v7.114, 6bp.1 regla 6) después de esas, una sola fila más: «Color», con el nombre del color de la deuda (6bp.2) y «›»
   ahorro         6ba.9 1 a  Siguiente paso en filas (con ahorro al mes, sin él con la frase, con los tres meses)
   camino         6ba.9 1 b  Cuánto del camino llevás: dos filas; la barra, la frase y la línea de abajo se quedan
   gasto-anio     6ba.9 1 c  Sus datos de un gasto del año en filas
   te-llega       6ba.9 1 d  Lo que te llega en filas (con y sin quincena); «llega en diciembre» debajo de «Aguinaldo»
   rayas          6ba.9 1    filas: rótulo a la izquierda, número a la derecha, raya arriba y abajo; la última sin raya solo si es lo último de la hoja
+                 (v7.114, 6bp.1 regla 6 y 6m.9) la fila «Color ›» de la hoja de una deuda termina en la línea de las flechitas, ancho − 43
   filas-12       6ba.9      en cada fila, 12 px o más entre el rótulo y el número a 320 (como #dayRows de la v7.100)
   espacio        6ba.9 3    `h3` + `.big`: 14 px arriba y 16 px abajo, a 320 y 440 (Siguiente paso, los tres casos)
   por-dia        6ba.8 4    «Redondeado» con «{amount} por día» (el de Tu plata, 30–40 px) y dos filas; day_close se queda; sin «unos»
@@ -38,6 +41,7 @@ Casos (uno por punto del spec; SOLO=id,id corre esos):
   grupo-igual    6ba.8 2    shBgGroup igual a la v7.100 (con gastos, pasado y sin monto)
   album-igual    6ba.8 3    shAlbum igual a la v7.100
   total-igual    6ba.8 5    shTotal con una deuda igual a la v7.100 (y con varias, control)
+                 (v7.114, 6bp.1 regla 2) con varias, igual salvo el número de --ring-N: el de cada deuda, no el de su puesto por saldo
   gasto-pro      6bl.4      (v7.113) shGasto sin cajita, como en la v7.100: `.big.pf-big` con el monto, `.pf-date` con la fecha, cero cajitas (antes: 6ba.8, con la cajita «Monto»)
   sin-cajitas    6ba.7–9    ninguna `.cajita` en las hojas que pasaron a filas o titular (control: Hoy sí tiene)
   desborde       6ba.7–9    a 320 × 568, día y noche, ES y EN: nada fuera de la hoja; rótulo y número de una fila sin tocarse
@@ -225,7 +229,7 @@ window.__V={
    while(best.parentElement&&best.parentElement!==B()&&N(best.parentElement.innerText)===t)best=best.parentElement;const cs=getComputedStyle(e),cb=getComputedStyle(best),pr=best.previousElementSibling;
    return {r:R(best),fs:parseFloat(cs.fontSize),fw:parseInt(cs.fontWeight),tt:cs.textTransform+'/'+cb.textTransform,c:cs.color,prevB:pr&&vis(pr)?R(pr).b:null,prevCls:pr?pr.className:null,tag:best.tagName+'.'+best.className};},
  colorDe:(t)=>{for(const e of B().querySelectorAll('*')){if(vis(e)&&N(e.innerText)===t&&e.children.length===0)return getComputedStyle(e).color;}return null;},
- partida:()=>{const ac=res('backgroundColor','var(--accent)'),ap=res('backgroundColor','var(--apricot)');for(const e of B().querySelectorAll('*')){if(!vis(e)||e.children.length<2)continue;
+ partida:(col)=>{const ac=res('backgroundColor',col||'var(--accent)'),ap=res('backgroundColor','var(--apricot)');for(const e of B().querySelectorAll('*')){if(!vis(e)||e.children.length<2)continue;
    const k=Array.from(e.children);const a=k.find(x=>getComputedStyle(x).backgroundColor===ac),b=k.find(x=>getComputedStyle(x).backgroundColor===ap);
    if(a&&b&&k.length===2){const r=R(e);return {w:r.w,k:R(a).w,c:R(b).w,ratio:R(a).w/r.w,top:r.t,bottom:r.b,orden:R(a).l<=R(b).l};}}return null;},
  leyenda:(lab)=>{for(const e of B().querySelectorAll('*')){if(!vis(e)||e.classList.contains('runway')||e.children.length<2)continue;const k=e.children;if(N(k[0].innerText)!==lab)continue;
@@ -455,9 +459,11 @@ async def c_porque(S, R):
     ok(R, 'control_una_deuda_igual_a_v7100', await V(pg, 'html()') == await V(pr, 'html()'))
 
 
-async def _hist_una(S, R, pg, pr, did, tg, lang='es', v='base', loan=False):
+async def _hist_una(S, R, pg, pr, did, tg, lang='es', v='base', loan=False, ring=None):
     """loan=True: el encabezado 3 de 6ba.9 2 (solo el préstamo). loan=False: el de 6ba.8 1 (tarjeta, cuotas, deuda quitada): «Historial de pagos»
-    como el rótulo gris de la v7.100 y «Pagaste en total» arriba del número, en gris."""
+    como el rótulo gris de la v7.100 y «Pagaste en total» arriba del número, en gris.
+    ring=N (v7.114 · spec 6bp.1 reglas 2 y 11): «Bajó la deuda», en la barra partida y en su punto, va con el color de la deuda (--ring-N).
+    ring=None: --accent, como antes (la deuda quitada, 6bp.1 regla 11)."""
     E = cuentas(estado(v)['payments'], did)
     await hoja(pg, f'shHist({json.dumps(did)})'); await hoja(pr, f'shHist({json.dumps(did)})')
     C = await colores(pg)
@@ -482,12 +488,17 @@ async def _hist_una(S, R, pg, pr, did, tg, lang='es', v='base', loan=False):
                                                                           await i18n(pr, 'dh_cost_ins', lang), await i18n(pr, 'dh_hours', lang))]
     ok(R, f'control_v7100_{tg}', [cifra(x) for x in viejo] == [E['T'], E['K'], E['C'], E['H']], {'v7100': viejo, 'E': E})
     ok(R, f'total_{tg}', big and cifra(big['t']) == E['T'] == suma, {'big': big and big['t'], 'E': E, 'suma_lista': suma})
-    sp = await V(pg, 'partida()')
-    ok(R, f'barra_partida_{tg}', sp and sp['orden'] and abs(sp['ratio'] - E['K'] / E['T']) < 0.012, {'barra': sp, 'esperado': E['K'] / E['T']})
+    # v7.114 · spec 6bp.1 reglas 2 y 11: la parte «Bajó la deuda» y su punto llevan el color de la deuda; el de la v7.100 (--accent) ya no vale ahí
+    kcol = f'var(--ring-{ring})' if ring else 'var(--accent)'
+    CK = await pg.evaluate("(c)=>__V.res('backgroundColor',c)", kcol)
+    if ring:
+        ok(R, f'control_color_de_la_deuda_no_es_accent_{tg}', CK and CK not in (C['accent'], C['apricot'], 'rgba(0, 0, 0, 0)'), {'color': CK, 'accent': C['accent']})
+    sp = await V(pg, 'partida(a[0])', kcol)
+    ok(R, f'barra_partida_{tg}', sp and sp['orden'] and abs(sp['ratio'] - E['K'] / E['T']) < 0.012, {'barra': sp, 'esperado': E['K'] / E['T'], 'color': kcol})
     kp = await V(pg, 'leyenda(a[0])', await i18n(pg, 'dh_principal', lang))
     kc = await V(pg, 'leyenda(a[0])', await i18n(pg, 'dh_cost_ins' if E['ins'] else 'dh_cost', lang))
     ok(R, f'leyenda_{tg}', kp and kc and cifra(kp['val']) == E['K'] and cifra(kc['val']) == E['C'] and big and cifra(kp['val']) + cifra(kc['val']) == cifra(big['t'])
-       and C['accent'] in kp['dots'] and C['apricot'] in kc['dots'], {'principal': kp, 'costo': kc, 'E': E})
+       and CK in kp['dots'] and (not ring or C['accent'] not in kp['dots']) and C['apricot'] in kc['dots'], {'principal': kp, 'costo': kc, 'E': E, 'color': [kcol, CK]})
     fl = [f for f in await V(pg, 'filas()') if f['lab'] in (await i18n(pg, 'dh_hours', lang), await i18n(pg, 'pay_count', lang))]
     esp = [(await i18n(pg, 'dh_hours', lang), '', f"{E['H']} h"), (await i18n(pg, 'pay_count', lang), '', str(E['n']))]
     ok(R, f'filas_{tg}', filas_de_runway(fl) == esp and horas == E['H'], {'visto': filas_de_runway(fl), 'esperado': esp, 'horas_lista': horas})
@@ -499,8 +510,10 @@ async def _hist_una(S, R, pg, pr, did, tg, lang='es', v='base', loan=False):
 async def c_deuda_hist(S, R):
     for lang, tema in (('es', 'light'), ('en', 'dark')):
         pg = await S.pagina(lang=lang, tema=tema, caso='deuda-hist'); pr = await S.pagina(lang=lang, tema=tema, ref=True, caso='deuda-hist')
-        for did, nom in (('d1', 'tarjeta'), ('d2', 'prestamo'), ('d3', 'cuotas')):
-            await _hist_una(S, R, pg, pr, did, f'{nom}_{lang}_{tema}', lang, loan=True)   # 6bb.3: el encabezado B en toda deuda
+        # v7.114 · spec 6bp.1 reglas 4 y 5: las deudas sembradas no traen `color`; al abrir toman, en el orden de la lista, el primero que nadie usa
+        # (d1 → --ring-1, d2 → --ring-2, d3 → --ring-3). La quitada de abajo no tiene deuda: sigue en --accent (6bp.1 regla 11).
+        for ring, (did, nom) in enumerate((('d1', 'tarjeta'), ('d2', 'prestamo'), ('d3', 'cuotas')), 1):
+            await _hist_una(S, R, pg, pr, did, f'{nom}_{lang}_{tema}', lang, loan=True, ring=ring)   # 6bb.3: el encabezado B en toda deuda
         pg = await S.pagina('quitada', lang=lang, tema=tema, caso='deuda-hist'); pr = await S.pagina('quitada', lang=lang, tema=tema, ref=True, caso='deuda-hist')
         await _hist_una(S, R, pg, pr, 'dx', f'quitada_{lang}_{tema}', lang, v='quitada', loan=True)
         ok(R, f'quitada_nombre_{lang}_{tema}', await V(pg, 'titulo()') == 'Tarjeta vieja', await V(pg, 'titulo()'))
@@ -546,7 +559,15 @@ async def c_filas_12(S, R):
             ok(R, f'320_{tema}_{lang}', not malos and n > 0, malos[:8])
 
 
+# v7.114 · spec 6bp.2 y 6bp.4 regla 1 (la tabla): el nombre de los 4 primeros colores, de la tabla del spec y no del diccionario de la app
+COLOR_FILA = {'es': 'Color', 'en': 'Color'}
+COLOR_NOMBRE = {'es': ['Azul', 'Naranja', 'Turquesa', 'Morado'], 'en': ['Blue', 'Orange', 'Teal', 'Purple']}
+
+
 async def c_deuda_datos(S, R):
+    """6ba.9 1 e: las filas de «Sus datos» son las cajitas de la v7.100 (mismos rótulos, números y orden). v7.114 · spec 6bp.1 regla 6: después de
+    esas va una sola fila más, «Color», con el nombre del color de la deuda y «›». El color de cada deuda sembrada sale de 6bp.1 reglas 4 y 5 (sin
+    `color`, toman en el orden de la lista el primero que nadie usa: d1 Azul, d2 Naranja, d3 Turquesa, d4 Morado)."""
     for W, H, lang, tema in ((390, 844, 'es', 'light'), (320, 568, 'en', 'dark'), (320, 568, 'es', 'light')):
         pg = await S.pagina(W=W, H=H, lang=lang, tema=tema, caso='deuda-datos'); pr = await S.pagina(W=W, H=H, lang=lang, tema=tema, ref=True, caso='deuda-datos')
         for did, n in (('d1', 4), ('d2', 5), ('d3', 4), ('d4', 4)):
@@ -558,7 +579,10 @@ async def c_deuda_datos(S, R):
             hl = [await i18n(pg, k, lang) for k in ('dh_hours', 'pay_count')]
             datos = [f for f in fl if f['lab'] not in hl]
             ok(R, f'control_v7100_{tg}', len(viejo) == n, viejo)
-            ok(R, f'filas_como_v7100_{tg}', filas_de_runway(datos) == viejo and len(datos) == n, {'visto': filas_de_runway(datos), 'v7100': viejo})
+            # v7.114 · spec 6bp.1 regla 6 y 6bp.2: las n filas de la v7.100, iguales y en su orden, y después la fila «Color» (n + 1 en total)
+            color = (COLOR_FILA[lang], '', COLOR_NOMBRE[lang][int(did[1:]) - 1] + ' ›')
+            ok(R, f'filas_como_v7100_{tg}', filas_de_runway(datos)[:n] == viejo and len(viejo) == n, {'visto': filas_de_runway(datos), 'v7100': viejo})
+            ok(R, f'fila_color_al_final_{tg}', filas_de_runway(datos)[n:] == [color] and len(datos) == n + 1, {'visto': filas_de_runway(datos)[n:], 'esperado': color})
             ok(R, f'dentro_y_separado_{tg}', datos and all(f['valR'] is not None and f['valR'] <= f['row']['r'] + 0.6 and f['labL'] >= f['row']['l'] - 0.6
                                                           and (f['gap'] is None or f['gap'] >= 11.5) and (f['elGap'] is None or f['elGap'] >= -0.5) for f in datos),
                [(f['lab'], f['val'], f['gap'], f['elGap'], f['row'], f['valR']) for f in datos])
@@ -645,7 +669,11 @@ HOJAS_FILAS = [('ahorro_base', 'base', 'shSavNext()'), ('ahorro_nomo', 'nomo', '
 
 
 async def c_rayas(S, R):
-    vistos = {'ultima_sin_raya': 0, 'ultima_con_raya': 0}
+    """6ba.9 1: cada fila va de borde a borde (el rótulo empieza en el borde izquierdo del grupo y el número termina en el derecho), con sus rayas.
+    v7.114 · spec 6bp.1 regla 6 y 6m.9: la hoja de una deuda trae la fila «Color ›». Una fila cuyo valor termina en «›» sigue la regla de las
+    flechitas (6m.9: «todas terminan en la misma línea: ancho − 43 px», 347 a 390 y 277 a 320; la misma que mide v763/p08.py) y no el borde del
+    grupo (ancho − 22). Los valores sin flechita siguen en la línea de siempre. Lo demás (rótulo a la izquierda, rayas) se le exige igual."""
+    vistos = {'ultima_sin_raya': 0, 'ultima_con_raya': 0, 'con_flechita': 0, 'sin_flechita': 0}
     for W, H in ((320, 568), (440, 956)):
         for nom, v, js in HOJAS_FILAS:
             pg = await S.pagina(v, W=W, H=H, caso='rayas')
@@ -661,8 +689,12 @@ async def c_rayas(S, R):
                 for i, f in enumerate(g):
                     if not f['arriba']:
                         malos.append(('sin raya arriba', f['lab']))
-                    if not cerca(f['labL'], f['par']['l'], 1) or not cerca(f['valR'], f['par']['r'], 1):
-                        malos.append(('no va de borde a borde', f['lab'], f['labL'], f['valR'], f['par']))
+                    flechita = f['val'].endswith('›')   # 6m.9: la flechita termina en ancho − 43; sin flechita, en el borde del grupo (6ba.9 1)
+                    vistos['con_flechita' if flechita else 'sin_flechita'] += 1
+                    if flechita and not js.startswith('shHist('):
+                        malos.append(('fila con flechita fuera de la hoja de una deuda (6bp.1 regla 6)', f['lab'], f['val']))
+                    if not cerca(f['labL'], f['par']['l'], 1) or not cerca(f['valR'], W - 43 if flechita else f['par']['r'], 1):
+                        malos.append(('la flechita no termina en ancho − 43 (6m.9)' if flechita else 'no va de borde a borde', f['lab'], f['labL'], f['valR'], f['par']))
                     ultima = i == len(g) - 1
                     if not ultima and f['bb'] < 1:
                         malos.append(('sin raya abajo', f['lab']))
@@ -677,6 +709,9 @@ async def c_rayas(S, R):
                                 malos.append(('sin raya abajo y sigue algo', f['lab'], f['sigue']))
             ok(R, tg, not malos, malos)
     ok(R, 'control_hay_de_las_dos', vistos['ultima_sin_raya'] > 0 and vistos['ultima_con_raya'] > 0, vistos)
+    # v7.114 · 6bp.1 regla 6: una fila «Color ›» por hoja de deuda de HOJAS_FILAS (3 hojas × 2 anchos); todas las demás filas, sin flechita
+    hd = sum(1 for _, _, js in HOJAS_FILAS if js.startswith('shHist(')) * 2
+    ok(R, 'control_flechitas_solo_la_de_color', vistos['con_flechita'] == hd and vistos['sin_flechita'] > vistos['con_flechita'], {**vistos, 'esperadas': hd})
 
 
 async def c_espacio(S, R):
@@ -753,10 +788,24 @@ async def c_otros(S, R):
             ok(R, f'de_total_debajo_{tg}', big and big['next'] and big['next']['t'] == linea, {'visto': big and big['next'] and big['next']['t'], 'esperado': linea})
 
 
-async def _igual(S, R, caso, js, tg, v='base', W=390, H=844, lang='es', tema='light'):
+RING = re.compile(r'var\(--ring-(\d+)\)')
+
+
+async def _igual(S, R, caso, js, tg, v='base', W=390, H=844, lang='es', tema='light', anillo=None):
+    """El innerHTML de la hoja, igual al de la v7.100. anillo={id de deuda: N} (v7.114 · spec 6bp.1 regla 2): todo igual salvo el número de
+    --ring-N, que en la v7.100 es el del puesto por saldo y ahora tiene que ser el de la deuda que ocupa ese puesto (se mira aparte, una por una)."""
     pg = await S.pagina(v, W=W, H=H, lang=lang, tema=tema, caso=caso); pr = await S.pagina(v, W=W, H=H, lang=lang, tema=tema, ref=True, caso=caso)
     await hoja(pr, js); await hoja(pg, js)
     a, b = await V(pg, 'html()'), await V(pr, 'html()')
+    if anillo:
+        na, nb = [int(x) for x in RING.findall(a)], [int(x) for x in RING.findall(b)]
+        ids = re.findall(r'class="row-btn"[^>]*data-id="([^"]+)"', b)   # las filas de la tabla de la v7.100, en el orden por saldo: puesto → deuda
+        n = len(ids)
+        # control: la v7.100 pinta por puesto (anillo, rótulos y tabla: 1…n tres veces) y las deudas son las sembradas
+        ok(R, f'control_v7100_por_puesto_{tg}', n > 1 and sorted(ids) == sorted(anillo) and nb == list(range(1, n + 1)) * 3, {'v7100': nb, 'filas': ids})
+        esp = [anillo.get(ids[p - 1]) if 0 < p <= n else None for p in nb]
+        ok(R, f'color_de_cada_deuda_{tg}', na == esp and na != nb, {'visto': na, 'esperado': esp, 'filas': ids, 'v7100': nb})
+        a, b = RING.sub('var(--ring-N)', a), RING.sub('var(--ring-N)', b)
     if a != b:
         i = next((j for j in range(min(len(a), len(b))) if a[j] != b[j]), min(len(a), len(b)))
         ok(R, tg, False, {'v7101': a[max(0, i - 80):i + 160], 'v7100': b[max(0, i - 80):i + 160]})
@@ -781,7 +830,11 @@ async def c_total_igual(S, R):
         pg = await _igual(S, R, 'total-igual', 'shTotal()', f'una_deuda_{W}_{lang}_{tema}', v='uno', W=W, H=H, lang=lang, tema=tema)
         tot = norm((await i18n(pg, 'tot_total', lang)).replace('{amount}', money(300000)))
         ok(R, f'total_debajo_de_la_deuda_{W}_{lang}_{tema}', tot in await V(pg, 'texto()') and not await V(pg, 'cajitas()'), tot)
-        await _igual(S, R, 'total-igual', 'shTotal()', f'control_varias_deudas_{W}_{lang}_{tema}', W=W, H=H, lang=lang, tema=tema)
+        # v7.114 · spec 6bp.1 regla 2 (y 6bp.4 regla 2): el pedazo del anillo, su rótulo y el punto de la tabla llevan el color de la deuda, que ya no
+        # cambia con el orden por saldo. Reglas 4 y 5: sin `color`, las sembradas toman en el orden de la lista el primero que nadie usa (d1 → 1 … d4 → 4).
+        # Todo lo demás de la hoja sigue igual a la v7.100. Con una sola deuda (arriba) no cambia nada: es --ring-1 en las dos.
+        anillo = {d['id']: i for i, d in enumerate(estado('base', lang)['debts'], 1)}
+        await _igual(S, R, 'total-igual', 'shTotal()', f'control_varias_deudas_{W}_{lang}_{tema}', W=W, H=H, lang=lang, tema=tema, anillo=anillo)
 
 
 async def c_gasto_pro(S, R):
