@@ -1,0 +1,243 @@
+// v8 · prueba «sin pérdidas» (pedido de Wil, 12 nov 2026 20:11:45Z: «que se pierdan cosas, qué tanto riesgo»).
+// Recorre la app v7 y la v8 a la vez, con los mismos toques, y compara lo que SE VE: textos, cifras, campos, botones y dibujos.
+// Falla (código 1) si algo visible en la v7 no se ve en la v8 en esa misma pantalla, o si un toque de la v7 no existe en la v8.
+// Lo que sobra en la v8 (iconos, barritas) no cuenta, salvo una cifra nueva.
+// Junta las reglas de «visible» de textos-lib.js del hilo de diseño (caja del nodo de texto, opacidad acumulada ≤ 0,05). Un texto que la v8 movió fuera de la hoja cuenta como «movido», no como pérdida.
+// Uso (desde pruebas/):  node v8/sinperdidas.cjs
+//   V7=ruta/index.html (por defecto ../app/index.html)   V8=ruta/index.html (la v8 construida)  o  CAPA=carpeta (maquetas: v8-piloto)
+//   MODO=igual CAPA7=../v8/maqueta V8=../app/index.html V7=<v7.114>: la v8 construida tiene que verse IGUAL que la v7.114 con la maqueta
+//     (cada elemento visible: caja, letra, colores, bordes, radios, sombra, opacidad). Sirve al traducir la maqueta a la app.
+//   CONF=440-light,440-dark,320-light   ESTADOS=base,vacio,...   PROF=2   SALIDA=archivo.json   SOLO=texto (filtra rutas)
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const AQUI = __dirname, APP = path.join(AQUI, '..', '..', 'app', 'index.html');
+const V7 = process.env.V7 || APP, V8 = process.env.V8 || '', CAPA = process.env.CAPA || (V8 ? '' : path.join(AQUI, '..', '..', 'v8', 'maqueta'));
+const CONF = (process.env.CONF || '440-light').split(',').map(s => { const [w, th] = s.split('-'); return { w: +w, th }; });
+const ALTO = { 320: 568, 360: 780, 375: 812, 390: 844, 393: 852, 402: 874, 414: 896, 430: 932, 440: 956 };
+const ESTADOS = (process.env.ESTADOS || 'vacio,base,cards,small,house,tight,split,cuotas').split(',');
+const MODO = process.env.MODO || 'perdidas', CAPA7 = process.env.CAPA7 || '';
+const PROF = +(process.env.PROF || 2), PROF_OTROS = +(process.env.PROF_OTROS || 1), SOLO = process.env.SOLO || '';
+// toques que no se siguen: bajan archivos, abren otra app o la red (el respaldo está apagado en la beta), o cierran lo abierto
+const SALTAR = new Set(['csv', 'backup', 'fb-wa', 'fb-copy', 'sync-copy', 'sync-on', 'sync-pair', 'sync-join', 'sync-join-go', 'sync-rot', 'sync-stop', 'sync-del', 'sync-confirm', 'sync-show', 'restore', 'close', 'sheet-back', 'full-back', 'set-close', 'set-back', 'ing-back', 'confirm-no', 'tab', 'home', 'tour-skip', 'lang']);
+const CAPA_CSS = ['corredor.css', 'vidrio.css', 'vidrio-accesos.css', 'vidrio-espacios.css', 'vidrio-ayuda.css', 'vidrio-hojas.css', 'vidrio-hoja-fondo.css', 'vidrio-encabezado-390.css', 'vidrio-anillo.css', 'vidrio-anillo-centro.css', 'vidrio-fila-resaltada.css'];
+const CAPA_JS = ['corredor.js', 'ayuda.js', 'anillo-centro.js'];
+const TOAST = '#toast{display:none!important}'; // «Logro nuevo» sale al azar en el tiempo: se esconde en las dos
+
+async function abrir(br, url, w, th, capa) {
+  const ctx = await br.newContext({ viewport: { width: w, height: ALTO[w] || 900 }, deviceScaleFactor: 1, locale: 'es-CR', timezoneId: 'America/Costa_Rica', serviceWorkers: 'block', reducedMotion: 'reduce', acceptDownloads: false });
+  const pg = await ctx.newPage(); pg._err = [];
+  pg.on('console', m => { if (m.type() === 'error') pg._err.push(m.text().slice(0, 200)); }); pg.on('pageerror', e => pg._err.push(String(e).slice(0, 200)));
+  pg.on('dialog', d => d.dismiss().catch(() => {})); ctx.on('page', p => p.close().catch(() => {}));
+  await pg.clock.setFixedTime(new Date('2026-11-11T10:00:00-06:00'));
+  await pg.goto('file://' + url); await pg.waitForTimeout(1200);
+  await pg.addStyleTag({ content: TOAST });
+  if (capa) {
+    await pg.evaluate(() => { const r = document.documentElement.dataset; r.fondo = 'brillo-de-noche-tambien-de-dia'; r.anillo = 'colores-de-noche'; r.encabezado = 'titulo-grande-bajo-la-barra'; r.encabezadoEn = 'todas'; });
+    const leer = c => c === 'corredor.css' && !fs.existsSync(path.join(capa, c)) ? fs.readFileSync(path.join(capa, 'fuente', 'corredor.fuente.css'), 'utf8').replace('/*FUENTES:PJS*/', () => fs.readFileSync(path.join(capa, 'fuente', 'fuentes-pjs.css'), 'utf8')).replace('/*FUENTES:BRI*/', () => fs.readFileSync(path.join(capa, 'fuente', 'fuentes-bri.css'), 'utf8')) : fs.readFileSync(path.join(capa, c), 'utf8');
+    for (const c of CAPA_CSS) await pg.addStyleTag({ content: leer(c) });
+    for (const j of CAPA_JS) await pg.addScriptTag({ content: fs.readFileSync(path.join(capa, j), 'utf8') });
+    await pg.evaluate(() => document.fonts.ready);
+  }
+  await pg.evaluate(th => { S.theme = th; applyTheme(); }, th);
+  return pg;
+}
+// estado vacío por el camino real (como lib.js de las maquetas): bienvenida completa y «Quitar» la única deuda
+async function vacio(pg) {
+  const b = n => pg.getByRole('button', { name: n, exact: true }).first().click({ timeout: 5000 });
+  await b('Empezar'); await pg.waitForTimeout(500); await b('Saltar'); await pg.waitForTimeout(500);
+  await pg.fill('#onbIn', '500000'); await b('Siguiente'); await pg.waitForTimeout(500);
+  await pg.fill('#onbIn', '50000'); await b('Siguiente'); await pg.waitForTimeout(500);
+  await pg.fill('#onbIn', '1450000'); await pg.fill('#onbDay', '24'); await b('Siguiente'); await pg.waitForTimeout(500);
+  await pg.click('[data-action=onb-hw] >> nth=0'); await b('Ver mis horas'); await pg.waitForTimeout(2000);
+  await b('Entrar'); await pg.waitForTimeout(1200);
+  await pg.evaluate(() => { if (typeof tourI === 'number' && tourI >= 0) endTour(); debtRemove(S.debts[0].id); }); await pg.waitForTimeout(500);
+  await pg.evaluate(() => { const c = document.querySelector('#confirm.open .btn.danger') || [...document.querySelectorAll('#confirm button')].find(x => x.innerText.trim() === 'Quitar'); c.click(); });
+  await pg.waitForTimeout(900);
+  await pg.evaluate(() => { if (typeof sheetOpen === 'function' && sheetOpen()) closeSheet(true); if (typeof tourI === 'number' && tourI >= 0) endTour(); });
+}
+async function preparar(pg, est) {
+  if (est === 'vacio') { if (pg.__usado) throw new Error('«vacio» tiene que ser el primer estado (necesita la bienvenida)'); await vacio(pg); }
+  else await pg.evaluate(k => { loadDemo(k); }, est);
+  pg.__usado = true;
+  await pg.evaluate(() => { S.toured = true; save(true); window.__SNAP = JSON.stringify(S); });
+}
+// vuelve al estado guardado sin recargar (cada ruta empieza igual)
+async function reiniciar(pg, tab) {
+  await pg.evaluate(tab => {
+    try { if (typeof tourI === 'number' && tourI >= 0) endTour(); } catch (e) {}
+    try { const c = document.querySelector('#confirm.open'); if (c && typeof confirmResolve === 'function') { confirmResolve(false); } } catch (e) {}
+    try { closeSheet(true); } catch (e) {}
+    const th = S.theme; S = JSON.parse(window.__SNAP); S.theme = th; save(true); applyTheme();
+    const n = document.querySelector('nav [data-action=tab][data-tab=' + tab + ']');
+    if (n) n.click(); else { window.tab = tab; render(); }
+    scrollTo(0, 0);
+  }, tab);
+  await pg.waitForTimeout(450);
+}
+// lo que se ve. Alcance: la hoja abierta (o la confirmación), si no la pantalla entera.
+const LEER = () => {
+  const conf = document.querySelector('#confirm.open'), sh = document.querySelector('#sheet.open');
+  const raiz = conf || sh || document.body, donde = conf ? 'confirmacion' : sh ? 'hoja' : 'pantalla';
+  const ocultoPor = el => { // escondido por CSS, sin tamaño, transparente o recortado por un padre que no deja ver
+    if (!el.isConnected) return 'fuera';
+    if (el.closest('#toast')) return 'toast';
+    if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return 'css';
+    { let op = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { op *= parseFloat(getComputedStyle(e).opacity); if (op <= 0.05) return 'casi-transparente'; } } // de textos-lib.js (hilo de diseño)
+    const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return 'sin-tamano';
+    const s = getComputedStyle(el); if (parseFloat(s.fontSize) < 5) return 'letra-0';
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+      const sa = getComputedStyle(a);
+      if (/(hidden|clip)/.test(sa.overflowX + sa.overflowY) && !/(auto|scroll)/.test(sa.overflowX + sa.overflowY)) {
+        const q = a.getBoundingClientRect();
+        if (r.right <= q.left + 1 || r.left >= q.right - 1 || r.bottom <= q.top + 1 || r.top >= q.bottom - 1) return 'recortado';
+      }
+      if (sa.clipPath && sa.clipPath !== 'none' && /inset\(50%|circle\(0/.test(sa.clipPath)) return 'recortado';
+    }
+    return '';
+  };
+  const colorInvisible = el => { const c = getComputedStyle(el).color; const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return false; const p = m[1].split(/[ ,/]+/).filter(Boolean); return p.length > 3 && parseFloat(p[3]) === 0; };
+  const T = [], C = [], D = [], ocultos = [];
+  const tw = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+  for (let n; (n = tw.nextNode());) {
+    const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (!t) continue;
+    const el = n.parentElement; if (!el || el.closest('script,style,noscript,template,title,desc')) continue;
+    { const rg = document.createRange(); rg.selectNodeContents(n); const rr = rg.getBoundingClientRect(); if (rr.width < 0.5 || rr.height < 0.5) { if (!ocultoPor(el)) ocultos.push([t, 'texto-sin-caja']); continue; } } // la caja del texto mismo (textos-lib.js)
+    if (el.closest('svg') && !el.closest('svg text')) continue;
+    const o = ocultoPor(el) || (colorInvisible(el) ? 'color-transparente' : '');
+    if (o === 'toast') continue;
+    if (o) { ocultos.push([t, o]); continue; }
+    T.push(t);
+  }
+  const clave = e => [e.tagName.toLowerCase(), e.type || '', e.id || '', ...[...e.attributes].filter(a => a.name.startsWith('data-') && !/^data-(fit|cr|firma|monto|libre|centro)/.test(a.name)).map(a => a.name + '=' + a.value).sort(), e.getAttribute('aria-label') || ''].join('|');
+  raiz.querySelectorAll('button,a[href],input,select,textarea,[data-action],[role=button],[role=switch],[role=tab]').forEach(e => {
+    if (e.closest('#toast')) return; const o = ocultoPor(e);
+    const pe = getComputedStyle(e).pointerEvents === 'none' && e.matches('button,[data-action]');
+    if (o || pe) { ocultos.push([clave(e), o || 'sin-toque']); return; } C.push(clave(e));
+  });
+  raiz.querySelectorAll('img,canvas,svg,[style*="background-image"]').forEach(e => {
+    if (e.closest('#toast') || (e.tagName === 'svg' && e.parentElement.closest('svg'))) return;
+    if (e.tagName === 'svg' && e.closest('.cr-ico,.cr-q')) return; // iconos que agrega la v8
+    const src = e.currentSrc || e.getAttribute('href') || (e.getAttribute('style') || '').slice(0, 0) || '';
+    const k = [e.tagName.toLowerCase(), e.id || '', (e.getAttribute('class') || '').split(/\s+/).filter(c => !/^cr-/.test(c)).sort().join('.'), e.getAttribute('alt') || '', src.slice(0, 40), src.length].join('|');
+    const o = ocultoPor(e); if (o) { ocultos.push([k, o]); return; } D.push(k);
+  });
+  // todo el texto visible de la página, para saber si lo que falta en la hoja se movió afuera
+  const todo = []; const tw2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = tw2.nextNode());) { const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (t && n.parentElement && !ocultoPor(n.parentElement)) todo.push(t); }
+  const abierto = { hoja: !!sh, conf: !!conf, sheetHash: sh ? (document.getElementById('sheetBody') || sh).innerText.length : 0 };
+  return { donde, T, C, D, ocultos, todo, abierto, tab: window.tab };
+};
+const ESTILO = () => {
+  const conf = document.querySelector('#confirm.open'), sh = document.querySelector('#sheet.open');
+  const raiz = conf || sh || document.body; const out = [];
+  const P = ['display', 'position', 'color', 'backgroundColor', 'backgroundImage', 'fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'textTransform', 'borderTopWidth', 'borderTopColor', 'borderBottomWidth', 'borderRadius', 'boxShadow', 'opacity', 'backdropFilter', 'fill', 'stroke'];
+  for (const e of [raiz, ...raiz.querySelectorAll('*')]) {
+    if (e.closest('#toast,script,style')) continue;
+    const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+    if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    const c = getComputedStyle(e); const txt = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue.trim()).join(' ').slice(0, 30);
+    out.push([e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + '.' + [...e.classList].sort().join('.') + (txt ? ' «' + txt + '»' : ''), Math.round(r.left), Math.round(r.top + scrollY), Math.round(r.width), Math.round(r.height), ...P.map(k => c[k])].join(' | '));
+  }
+  return out;
+};
+const ACCIONES = (saltar) => {
+  const conf = document.querySelector('#confirm.open'), sh = document.querySelector('#sheet.open');
+  const raiz = conf || sh || document.body; const out = []; const vistos = {};
+  raiz.querySelectorAll('[data-action]').forEach(e => {
+    const a = e.dataset.action; if (saltar.includes(a)) return;
+    if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
+    const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return;
+    const attrs = [...e.attributes].filter(x => x.name.startsWith('data-') && !/^data-(fit|cr|tt|firma)/.test(x.name)).map(x => `[${x.name}="${CSS.escape(x.value)}"]`).join('');
+    const sel = (sh && !conf ? '#sheet ' : conf ? '#confirm ' : '') + e.tagName.toLowerCase() + attrs;
+    vistos[sel] = (vistos[sel] || 0) + 1; out.push({ sel, i: vistos[sel] - 1, a, txt: (e.innerText || e.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 40) });
+  });
+  return out;
+};
+async function tocar(pg, paso) {
+  return pg.evaluate(p => { const l = document.querySelectorAll(p.sel); const e = l[p.i]; if (!e) return false;
+    if (p.vaciar) document.querySelectorAll('#sheet.open input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file])').forEach(i => { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); });
+    e.click(); return true; }, paso);
+}
+function cuenta(a) { const m = new Map(); for (const x of a) m.set(x, (m.get(x) || 0) + 1); return m; }
+function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetando cuántas veces
+  const mb = cuenta(b), falta = [];
+  for (const [k, n] of cuenta(a)) { const d = n - (mb.get(k) || 0); if (d > 0) falta.push(d > 1 ? `${k} ×${d}` : k); }
+  return falta;
+}
+(async () => {
+  const br = await chromium.launch(); const informe = { v7: V7, v8: V8 || ('capa ' + CAPA), conf: [], rutas: 0, conPerdida: 0, hojas: {}, perdidas: [] };
+  // cuáles funciones de hoja se alcanzaron (inventario: las sh* de la v7)
+  const src = fs.readFileSync(V7, 'utf8'); const SH = [...new Set((src.match(/function (sh[A-Z][A-Za-z0-9_]*)\(/g) || []).map(s => s.slice(9, -1)))].filter(n => !/^(shDirty|shOpener)$/.test(n));
+  const alcanzadas = new Set();
+  for (const cf of CONF) {
+    const p7 = await abrir(br, V7, cf.w, cf.th, CAPA7), p8 = await abrir(br, V8 || V7, cf.w, cf.th, CAPA);
+    for (const p of [p7]) await p.evaluate(SH => { window.__SHV = []; window.__STK = [];
+      for (const n of SH) { const f = window[n]; if (typeof f === 'function') window[n] = function () { window.__STK.push(n); try { return f.apply(this, arguments); } finally { window.__STK.pop(); } }; }
+      const o = window.openSheet; window.openSheet = function () { window.__SHV.push(window.__STK[window.__STK.length - 1] || 'openSheet'); return o.apply(this, arguments); }; }, SH);
+    const t0 = Date.now(); let rutasConf = 0;
+    for (const est of ESTADOS) {
+      await preparar(p7, est); await preparar(p8, est);
+      const prof = est === 'base' ? PROF : PROF_OTROS;
+      for (const tab of ['today', 'debts', 'savings', 'progress']) {
+        // cola de rutas: cada ruta es una lista de pasos desde la pestaña recién abierta
+        const cola = [[]];
+        while (cola.length) {
+          const ruta = cola.shift(); const nombre = `${cf.w}-${cf.th} ${est} ${tab}` + ruta.map(p => ' › ' + p.a + (p.txt ? '«' + p.txt + '»' : '')).join('');
+          if (SOLO && !nombre.includes(SOLO) && ruta.length) continue;
+          await Promise.all([reiniciar(p7, tab), reiniciar(p8, tab)]);
+          let ok = true, faltaToque = null;
+          for (const paso of ruta) {
+            const [a, b] = await Promise.all([tocar(p7, paso), tocar(p8, paso)]);
+            if (a && !b) { faltaToque = paso; ok = false; break; }
+            if (!a) { ok = false; break; }
+            await p7.waitForTimeout(550);
+          }
+          if (!ok && !faltaToque) continue;
+          const shv = await p7.evaluate(() => window.__SHV.splice(0)); shv.forEach(n => alcanzadas.add(n));
+          const [l7, l8] = await Promise.all([p7.evaluate(LEER), faltaToque ? null : p8.evaluate(LEER)]);
+          if (MODO === 'igual' && !faltaToque) { const [e7, e8] = await Promise.all([p7.evaluate(ESTILO), p8.evaluate(ESTILO)]); const a = comparar(e7, e8), b = comparar(e8, e7); if (a.length || b.length) { l8.__estilo = { soloMaqueta: a.slice(0, 15), soloApp: b.slice(0, 15), n: [a.length, b.length] }; } }
+          rutasConf++; informe.rutas++;
+          const hojaN = shv.length ? shv[shv.length - 1] : (l7.abierto.hoja ? '?' : 'pantalla:' + tab);
+          const H = informe.hojas[hojaN] = informe.hojas[hojaN] || { rutas: 0, conPerdida: 0 }; H.rutas++;
+          const P = { ruta: nombre, hoja: hojaN };
+          if (faltaToque) P.toqueQueFalta = faltaToque;
+          else {
+            if (l7.donde !== l8.donde) P.seAbre = `v7 ${l7.donde} · v8 ${l8.donde}`;
+            const ft = comparar(l7.T, l8.T); const todo8 = cuenta(l8.todo);
+            const movidos = ft.filter(t => t.replace(/ ×\d+$/, '').length >= 4 && todo8.has(t.replace(/ ×\d+$/, ''))), textos = ft.filter(t => !movidos.includes(t));
+            const cifras = textos.filter(t => /\d/.test(t));
+            if (textos.length) P.textos = textos.filter(t => !/\d/.test(t)); if (cifras.length) P.cifras = cifras;
+            if (movidos.length) P.movidos = movidos;
+            const fc = comparar(l7.C, l8.C); if (fc.length) P.controles = fc;
+            // una cifra que la v8 muestra y la v7 no: la matemática no cambia con el reskin (spec 6v8.5)
+            const nuevas = comparar(l8.T.filter(t => /\d/.test(t)), l7.T.filter(t => /\d/.test(t))); if (nuevas.length) P.cifrasNuevas = nuevas;
+            const fd = comparar(l7.D, l8.D); if (fd.length) P.dibujos = fd;
+            if (P.textos && !P.textos.length) delete P.textos;
+            const porque = {}; for (const [k, o] of l8.ocultos) porque[k] = o;
+            for (const lst of ['textos', 'cifras', 'controles', 'dibujos']) if (P[lst]) P[lst] = P[lst].map(k => porque[k.replace(/ ×\d+$/, '')] ? `${k}  [${porque[k.replace(/ ×\d+$/, '')]}]` : k);
+          }
+          if (l8 && l8.__estilo) P.estilo = l8.__estilo;
+          const perdida = P.estilo || P.toqueQueFalta || P.seAbre || P.textos || P.cifras || P.cifrasNuevas || P.controles || P.dibujos;
+          if (perdida) { informe.conPerdida++; H.conPerdida++; informe.perdidas.push(P); }
+          else if (P.movidos) informe.perdidas.push(P);
+          // hijos: si este paso abrió algo nuevo (hoja, confirmación) o cambió de pantalla, se recorren sus toques
+          if (ruta.length < prof && !faltaToque) {
+            const acc = await p7.evaluate(ACCIONES, [...SALTAR]);
+            const abiertoAlgo = ruta.length === 0 || l7.abierto.hoja || l7.abierto.conf;
+            if (abiertoAlgo) for (const x of acc) cola.push(ruta.concat([x]));
+            if (l7.abierto.hoja && ruta.length && ruta.length < prof + 1 && !ruta.some(p => p.vaciar) && await p7.evaluate(() => !!document.querySelector('#sheet.open input:not([type=checkbox]):not([type=radio]):not([type=hidden])')))
+              for (const x of acc.filter(x => /save|confirm|ok|next|go/.test(x.a))) cola.push(ruta.concat([{ ...x, vaciar: true, a: 'vacío+' + x.a }]));
+          }
+        }
+      }
+    }
+    const e7 = p7._err.filter(x => !/favicon/.test(x)), e8 = p8._err.filter(x => !/favicon/.test(x));
+    informe.conf.push({ ...cf, rutas: rutasConf, segundos: Math.round((Date.now() - t0) / 1000), erroresConsola: { v7: e7.slice(0, 10), v8: e8.slice(0, 10) } });
+    await p7.context().close(); await p8.context().close();
+  }
+  informe.inventario = { funciones: SH.length, alcanzadas: [...alcanzadas].sort(), noAlcanzadas: SH.filter(n => !alcanzadas.has(n)) };
+  const hojas = Object.entries(informe.hojas); const sinP = hojas.filter(([, h]) => !h.conPerdida).length;
+  informe.resumen = `${sinP} de ${hojas.length} hojas y pantallas sin pérdidas · ${informe.rutas - informe.conPerdida} de ${informe.rutas} rutas · funciones de hoja alcanzadas ${alcanzadas.size} de ${SH.length}`;
+  const sal = process.env.SALIDA || path.join(AQUI, 'sinperdidas.json'); fs.writeFileSync(sal, JSON.stringify(informe, null, 1));
+  console.log(informe.resumen); console.log('detalle:', sal);
+  await br.close(); process.exit(informe.conPerdida ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });
