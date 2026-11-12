@@ -1,0 +1,96 @@
+// Recorrido sin selectores frágiles (pedido 12 nov, para el reskin v8 y para el reacomodo P045).
+// La app arma cada recorrido con TIPS[pestaña]() y BORRA en silencio el paso cuyo selector no encuentra nada (startTour filtra
+// por el elemento; tourStep salta al siguiente si tourEl() da null). Si un cambio de pantalla mueve o cambia de nombre lo que
+// un paso ilumina, el recorrido pierde ese paso sin error. Esta prueba lo hace visible:
+//   1. en cada estado de ejemplo, cada pestaña y cada ancho: qué pasos de TIPS existen y cuáles encuentran su elemento;
+//   2. corre el recorrido de verdad (startTour y «Siguiente» con tourStep(1)) y anota, por paso, el título, si el elemento
+//      se ve (tamaño, visible, dentro de la pantalla después del viaje) y si el hueco iluminado lo cubre;
+//   3. compara con la v7.114 (V7=): un paso que la v7 muestra y la versión nueva no, o un paso que la versión nueva muestra
+//      sin elemento visible o fuera del hueco, es una falla. Sale con 1 si hay alguna.
+// Uso (desde pruebas/): V7=/ruta/v7.114/app/index.html node v8/recorrido.cjs
+//   V8= otra app (por defecto ../app/index.html) · ANCHOS=320,390,440 · TEMAS=light,dark · ESTADOS=base,cards,... · SALIDA=archivo.json
+// No imprime el contenido de index.html.
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const AQUI = path.dirname(__dirname), APP = path.join(AQUI, '..', 'app', 'index.html');
+const V7 = process.env.V7 || '', V8 = process.env.V8 || APP;
+if (!V7 || !fs.existsSync(V7)) { console.error('Falta V7=ruta a la app v7.114 (por ejemplo un git worktree de b7c29897)'); process.exit(2); }
+if (path.resolve(V7) === path.resolve(V8)) { console.error('V7 y V8 son el mismo archivo'); process.exit(2); }
+const ANCHOS = (process.env.ANCHOS || '320,390,440').split(',').map(Number);
+const TEMAS = (process.env.TEMAS || 'light,dark').split(',');
+const ESTADOS = (process.env.ESTADOS || 'base,cards,small,house,tight,split,cuotas,pro').split(',');
+const PESTANAS = ['today', 'debts', 'savings', 'progress', 'pro'];
+
+async function abrir(br, file, w, th) {
+  const ctx = await br.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const pg = await ctx.newPage(); const errores = [];
+  pg.on('pageerror', e => errores.push(String(e.message).slice(0, 160)));
+  await pg.clock.setFixedTime(new Date('2026-11-11T10:00:00-06:00'));
+  await pg.goto('file://' + file); await pg.waitForTimeout(900);
+  pg.__err = errores; pg.__th = th; return pg;
+}
+
+// lee los pasos que TIPS define y cuáles encuentran su elemento, sin abrir el recorrido
+const ESTATICO = tb => {
+  if (!TIPS[tb]) return null;
+  return TIPS[tb]().map(x => { const el = document.querySelector(x.sel) || (x.alt ? document.querySelector(x.alt) : null);
+    return { t: x.t, sel: x.sel, alt: x.alt || '', hay: !!el }; });
+};
+// corre el recorrido y anota cada paso que de verdad sale
+const CORRER = async tb => {
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  startTour(tb); await espera(900);
+  const pasos = []; let guard = 0;
+  while (typeof tourI === 'number' && tourI >= 0 && tourI < tourL.length && guard++ < 20) {
+    const x = tourL[tourI], el = tourEl(); const p = { i: tourI, t: x.t, sel: x.sel };
+    if (!el) p.problema = 'sin elemento';
+    else {
+      const r = el.getBoundingClientRect(); const vis = el.checkVisibility ? el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : true;
+      if (!vis || r.width < 1 || r.height < 1) p.problema = 'no se ve';
+      else if (r.bottom < 0 || r.top > innerHeight) p.problema = 'fuera de la pantalla';
+      const h = document.getElementById('tourHole'); if (!p.problema && h) { const q = h.getBoundingClientRect();
+        if (q.width > 0 && q.height > 0) { const ix = Math.max(0, Math.min(r.right, q.right) - Math.max(r.left, q.left)), iy = Math.max(0, Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top));
+          const vis2 = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) * r.width; // la parte del elemento que está en pantalla
+          if (vis2 > 0 && ix * iy < 0.6 * vis2) p.problema = 'el hueco no lo cubre (' + Math.round(100 * ix * iy / vis2) + '%)'; } }
+    }
+    pasos.push(p);
+    tourStep(1); await espera(950);
+  }
+  try { if (typeof endTour === 'function' && tourI >= 0) endTour(false); } catch (e) {}
+  return pasos;
+};
+
+(async () => {
+  const br = await chromium.launch();
+  const inf = { v7: V7, v8: V8, casos: 0, fallas: [], pasosV7: 0, pasosV8: 0 };
+  for (const w of ANCHOS) for (const th of TEMAS) {
+    const [p7, p8] = await Promise.all([abrir(br, V7, w, th), abrir(br, V8, w, th)]);
+    for (const est of ESTADOS) for (const tb of PESTANAS) {
+      const prep = async pg => { await pg.evaluate(([est, th]) => { try { endTour(false); } catch (e) {} closeSheet && closeSheet(); setScr = null; wiz = null;
+        loadDemo(est); S.toured = true; S.theme = th; save(true); applyTheme(); tab = 'today'; render(); scrollTo(0, 0); }, [est, pg.__th]); await pg.waitForTimeout(350); };
+      await Promise.all([prep(p7), prep(p8)]);
+      const tabDe = tb === 'pro' ? 'savings' : tb;
+      await Promise.all([p7, p8].map(pg => pg.evaluate(t => { tab = t; render(); scrollTo(0, 0); }, tabDe)));
+      await p7.waitForTimeout(300);
+      const [e7, e8] = await Promise.all([p7.evaluate(ESTATICO, tb), p8.evaluate(ESTATICO, tb)]);
+      const [c7, c8] = await Promise.all([p7.evaluate(CORRER, tb), p8.evaluate(CORRER, tb)]);
+      inf.casos++; inf.pasosV7 += c7.length; inf.pasosV8 += c8.length;
+      const caso = `${w} ${th} ${est} ${tb}`, f = [];
+      const t7 = c7.map(p => p.t), t8 = c8.map(p => p.t);
+      for (const t of t7) if (!t8.includes(t)) f.push('paso que la v7 muestra y aquí no: ' + t + (e8 && e8.find(x => x.t === t && !x.hay) ? ' (su selector no encuentra nada)' : ''));
+      for (const t of t8) if (!t7.includes(t)) f.push('paso nuevo: ' + t);
+      if (t7.join() === t8.join() || !f.length) { if (t7.filter(t => t8.includes(t)).join() !== t8.filter(t => t7.includes(t)).join()) f.push('otro orden: ' + t8.join(' > ')); }
+      for (const p of c8) if (p.problema) { const q = c7.find(x => x.t === p.t); if (!q || q.problema !== p.problema) f.push(`paso ${p.t}: ${p.problema}` + (q && q.problema ? ` (v7: ${q.problema})` : '')); }
+      if (JSON.stringify(e7 && e7.map(x => x.t)) !== JSON.stringify(e8 && e8.map(x => x.t))) f.push('TIPS distinto');
+      if (f.length) inf.fallas.push({ caso, fallas: f, v7: c7, v8: c8 });
+    }
+    for (const pg of [p7, p8]) if (pg.__err.length) inf.fallas.push({ caso: `${w} ${th} errores ${pg === p7 ? 'v7' : 'v8'}`, fallas: pg.__err.slice(0, 5) });
+    await Promise.all([p7.context().close(), p8.context().close()]);
+  }
+  await br.close();
+  const sal = process.env.SALIDA || path.join(AQUI, 'recorrido.json'); fs.writeFileSync(sal, JSON.stringify(inf, null, 1));
+  console.log(`${inf.casos - new Set(inf.fallas.map(f => f.caso)).size} de ${inf.casos} recorridos iguales a la v7 y con cada paso visible · pasos v7 ${inf.pasosV7}, nuevos ${inf.pasosV8}`);
+  for (const f of inf.fallas.slice(0, 12)) console.log(' ✗ ' + f.caso + ': ' + f.fallas.join(' · '));
+  console.log('detalle: ' + sal);
+  process.exit(inf.fallas.length ? 1 : 0);
+})();
