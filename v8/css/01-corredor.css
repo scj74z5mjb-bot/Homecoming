@@ -79,7 +79,7 @@ body{font-family:var(--cr-ui);background-color:var(--cr-hoja);
 /* bloques planos: cada grupo es un bloque gris cálido, sin borde; adentro, filas con raya fina */
 #view .cr-hoja .card,#view #debtsBlk,#view #mnTop,#view #hoyCajitas{background:var(--cr-block);border:0;border-radius:24px;padding:16px 20px;margin:0 0 16px;box-shadow:none}
 #view .cr-hoja .card .eyebrow,#view #debtsH{display:block;margin:4px 0 8px;padding:0;min-height:0!important;max-width:none!important}
-#view .cr-hoja .card-art{display:none}
+/* (rama v8) el dibujo de las pestañas tampoco se esconde (Deudas vacía lo muestra en la 7.114; M5-1 ya los quitó donde Wilmer dijo) */
 #view .cr-hoja .card>.big,#view #planHead>.big,#view #fundTop>.big{font:700 28px/32px var(--cr-num)!important;letter-spacing:-.02em;color:var(--cr-ink);margin:0 0 4px!important;font-variant-numeric:tabular-nums;white-space:nowrap}
 #view .cr-hoja .money,#view .cr-hoja .card>.hint,#view .cr-hoja #fundTop>.money{font:400 15px/20px var(--cr-ui);color:var(--cr-muted);margin:0 0 12px}
 #view .cr-hoja p.body,#view .cr-hoja #planOrder{font:400 15px/22px var(--cr-ui);color:var(--cr-ink);margin:12px 0}
@@ -265,7 +265,7 @@ body:not(.scr-full):not(.onb-mode):not(.set-mode) .app::after{content:"";positio
 #sheet #dhList .row-btn .name small,#sheet #dhList .row-btn .amt small{font:400 13px/18px var(--cr-ui);color:var(--cr-muted)}
 #sheet #dhList .row-btn .amt{font:700 17px/24px var(--cr-ui)}
 #sheet .cr-bloque>.mx-runs{margin-top:8px!important}
-#sheet .card-art{display:none}
+/* (rama v8) el dibujo de las hojas NO se esconde: esconderlo es una pérdida contra la v7.114 y «dónde vuelve el arte» no está decidido (PASE-V8.md, sección 7; spec 6v8.7). Se queda como en la 7.114 hasta que Wilmer decida. */
 
 @media (max-width:359px){
   #view{padding:0 16px}

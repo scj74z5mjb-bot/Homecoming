@@ -5403,6 +5403,7 @@ Letra: Bricolage Grotesque (cifras y marca) y Plus Jakarta Sans (lo demás), emb
 - El «›» y el «+» de «Ver los 3 pagos del mes» y «Anotar un pago extra» dentro de los accesos redondos (fila 4; MEDIDAS «Ronda 4»).
 - El sticker del perro en Hoy (fila 3).
 Todo lo demás que la prueba encuentre es una pérdida y vuelve a Wilmer.
+- El dibujo de las hojas y de las pestañas **no** se esconde: la maqueta lo escondía en todas las hojas y eso es una pérdida contra la 7.114 (la prueba lo halló en 11 hojas y en Deudas vacía). Se queda como en la 7.114 hasta que Wilmer decida dónde va (6v8.7).
 
 ### 6v8.7 · Lo que no está aprobado (no se construye)
 La hoja de un gasto del año (ronda 11); «Ya pagué» y la hoja de una deuda medidas con las filas 7 a 10; bienvenida, las 3 preguntas y Armá tu plan; las demás hojas, Ajustes, respaldo, logros, álbum, recorrido, confirmaciones y avisos; los dos arreglos de Tu plata a 320 px que trae `vidrio-espacios.css`; dónde vuelve el arte en las hojas; los textos repetidos; el fondo que se mueve (solo app nativa). P045 y K082: nada más que lo de 6v8.2 (Tablero, `/mnt/project-files/tablero/2026-11-12-p045-k082-lo-aprobado.md`).
