@@ -31,7 +31,9 @@ Casos (SOLO=id,id corre esos; un SOLO que no nombra ningún caso FALLA, no pasa 
                el ahorro redondeado (₡0) y deja la columna vacía, así que ahí no hay número que comparar (solo se anota en info_).
                Ajustes guarda el ahorro redondeado a colones, así que ₡0.40 solo llega de un archivo o de otro teléfono.
   k3-historial Progreso › «Historial de pagos»: monto y horas de los 3 últimos pagos (con céntimos e intereses)
-  k4-meses     Hoy › cajita del ahorro, «{n} de lo básico» (2.29 → 2.2, 2.5999 → 2.5, 1.05 → 1 mes, 0.97 → menos de un mes, 3 → 3 meses)
+  k4-meses     Progreso › tarjeta del ahorro (#fundProg), el saldo y «{n} de lo básico» (2.29 → 2.2, 2.5999 → 2.5, 1.05 → 1 mes, 0.97 → menos de
+               un mes, 3 → 3 meses); y Hoy ya no trae la cajita del ahorro (#fundMini). v7.114 · spec 6bq.5b 2 (M2): «Se quitan "Ahorro de
+               emergencia" y "Se va primero"… Las cifras quitadas siguen en Progreso». Antes se leía de la cajita de Hoy.
   k5-pct       Deudas › cada deuda › «Color ›» (tarjeta de muestra; v7.114 · 6bq.5b 1: ya no hay carrusel), «{pct}% pagado» (37.6 → 37, 12.5 → 12, 0.6 → 0, 99.7 → 99)
   k6-armar     Armá tu plan: paso 2 «Terminás unos {n} meses antes que pagando solo {mins}»; paso 5 «Tus pagos», «Lo de más», «{min} pasan a {next}»
   k7-centimos  «Pagos de este mes» y las filas del paso 5: el reparto con céntimos (hacia abajo + mayor resto, suma exacta) y los mínimos hacia arriba
@@ -61,6 +63,11 @@ Chromium 1243, letra del contenedor). «falla» = la prueba se pone roja con el 
   | 3b| historial: `hrs(PH[p.id]||0)` → `hrs((PH[p.id]||0)+1)`                            | falla k3: horas_* (6 de 6)                          |
   | 4 | Hoy: `{months:monthsText(f/e)}):'')` → `monthsText(f/e+0.1)` (la cajita de Hoy)    | falla k4: meses_* (7 de 7)                          |
   | 4b| monthsText: `Math.floor(m*10+1e-9)/10` → `Math.round(m*10)/10`                     | falla k4: 2.29, 2.5999 y 1.05 (5 de 7)              |
+  |   | v7.114 · spec 6bq.5b 2 y 7: k4 se lee en Progreso (#fundProg); el 4 de arriba ya no existe. Mutantes del 12 nov 2026 (4292b214):  |
+  | 4c| Hoy: vuelve la cajita de la v7.113, `${until}` → `${until}${cajita('fundMini',…)}`   | falla k4: hoy_sin_fundMini_* (7 de 7)               |
+  | 4d| monthsText: `Math.floor(m*10+1e-9)/10` → `+m.toFixed(1)`                           | falla k4: meses_* con 2.29, 2.5999 y 1.05 (5 de 7)  |
+  | 4e| Progreso: `t('sav_months',{months:monthsText(months)})` → `monthsText(months+0.1)` | falla k4: meses_* (7 de 7)                          |
+  | 4f| Progreso: `<div class="big">${money(f)}</div><p class="money">` → `money(f+1)`     | falla k4: saldo_* (7 de 7)                          |
   | 5 | `Math.min(99,Math.floor(p/tt*100))` → `Math.min(99,Math.round(p/tt*100))`          | falla k5: 37.6, 12.5 y 0.6 (6 de 8; 99.7 no cambia) |
   | 6a| paso 2: `const n=R0.months-R.months;` → `const n=R0.months-R.months+1;`            | falla k6: paso2_* (2 de 2)                          |
   | 6b| paso 5: `t('wz5_moves',{min:money(fPay5)` → `money(fPay5+1)`                       | falla k6: pasan_a_* (2 de 2)                        |
@@ -475,18 +482,31 @@ async def c_historial(N, R):
 
 
 async def c_meses(N, R):
-    """Hoy › cajita del ahorro: «{n} de lo básico», un decimal hacia abajo (spec 169)."""
+    """Progreso › tarjeta del ahorro (#fundProg): el saldo y «{n} de lo básico», un decimal hacia abajo (spec 169).
+    v7.114 · spec 6bq.5b 2 (M2, Wilmer 11 nov 04:47:55Z): «Hoy con 2 cajitas. Se quitan "Ahorro de emergencia" y "Se va primero" (o "Tu camino",
+    que sale en su lugar)… Las cifras quitadas siguen en Progreso». Y 6bq.5b 7: «Las pruebas viejas que buscan lo quitado se actualizan citando
+    esta regla». La cajita de Hoy (#fundMini) ya no está: los mismos montos y el mismo redondeo se miden donde la cifra sigue, y se comprueba que
+    Hoy no la trae (ni el id ni el rótulo «Ahorro de emergencia», eb_fund)."""
     e_ = 400000
     casos = [(916000, 'es', 'light', 390), (1039960, 'es', 'dark', 390), (420000, 'es', 'light', 440), (388000, 'es', 'light', 320),
              (1200000, 'es', 'light', 390), (916000, 'en', 'dark', 320), (420000, 'en', 'light', 440)]
     for f, lang, tema, W in casos:
         pg = await N.abrir(estado(lang, tema, fund={'balance': f, 'monthly': 50000}, essentials=e_), W, caso='k4-meses'); tg = f'{f}_{W}_{lang}_{tema}'
         I = await I18N(pg, lang)
-        x = await pg.evaluate("()=>{const c=document.getElementById('fundMini');if(!c)return null;const n=c.querySelector('.num'),s=c.querySelector('.sub');return {num:n&&n.innerText,sub:s&&s.innerText}}")
-        esp = I['sav_months'].replace('{months}', meses_txt(f, e_, I))
-        ok(R, f'saldo_{tg}', x and norm(x['num']) == money(f), {'visto': x, 'esperado': money(f)})
-        ok(R, f'meses_{tg}', x and norm(x['sub']) == norm(esp), {'visto': x, 'esperado': esp})
+        # v7.114 · spec 6bq.5b 2 (M2): Hoy sin la cajita del ahorro. Se pide que Hoy esté pintado (#untilCard, «Hasta tu día de pago», que queda)
+        # para que un Hoy vacío no pase por «no está»
+        h = await pg.evaluate("()=>{const v=document.getElementById('view');return {hoy:!!v.querySelector('#untilCard'),mini:!!document.getElementById('fundMini'),"
+                              "ebs:[...v.querySelectorAll('.eyebrow,.mx-lab')].map(x=>x.innerText)}}")
+        ok(R, f'hoy_sin_fundMini_{tg}', h['hoy'] and not h['mini'] and not any(norm(x).lower() == norm(I['eb_fund']).lower() for x in h['ebs']), h)
         await texto_limpio(pg, R, 'hoy')
+        # v7.114 · spec 6bq.5b 2: «Las cifras quitadas siguen en Progreso» → la tarjeta del ahorro (spec 6w.7): .big = el saldo, p.money = «{n} de lo básico»
+        await tab(pg, 'progress')
+        x = await pg.evaluate("()=>{const c=document.querySelector('#view #fundProg #fundTop');if(!c)return null;const n=c.querySelector('.big'),s=c.querySelector('p.money');return {num:n&&n.innerText,sub:s&&s.innerText}}")
+        esp = I['sav_months'].replace('{months}', meses_txt(f, e_, I))
+        ok(R, f'saldo_{tg}', x and norm(x['num'] or '') == money(f), {'visto': x, 'esperado': money(f)})
+        ok(R, f'meses_{tg}', x and norm(x['sub'] or '') == norm(esp), {'visto': x, 'esperado': esp})
+        R[f'info_visto_{tg}'] = {'progreso': x, 'esperado': [money(f), esp], 'hoy_rotulos': h['ebs']}   # para leer los valores, no solo el verde
+        await texto_limpio(pg, R, 'progreso')
 
 
 SOLO_LISTA_JS = "()=>!!document.querySelector('#view #dList')&&!document.querySelector('#view #dcar,#view .dcar-card,#view .dcar-pct,#view [data-action=dmode]')"
