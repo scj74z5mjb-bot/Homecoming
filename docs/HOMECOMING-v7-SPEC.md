@@ -5539,11 +5539,11 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
-## 6br, v7.114 (11 nov) · Compras a cuotas: las cuotas que faltan con el mes pagado a medias (N3, N4 y N5)
+## 6bs, v7.114 (11 nov) · Compras a cuotas: las cuotas que faltan con el mes pagado a medias (N3, N4 y N5)
 
-Fuente: `/mnt/project-files/revision/v7114-final-revision-2026-11-11.md`, «Vuelta C1», notas N3, N4 y N5; borrador en `/mnt/project-files/app/preparar-11nov/N3N5/spec-borrador.md`. **Wil, 11 nov 23:31:28Z, «arregla mejor de una vez»; 23:32:24Z «2»** (todo en la v7.114). Las dos dudas del borrador las decidió App (6br.3 punto 5 y 6br.4). **Sin texto nuevo.** El motor (`simulate`), `monthPayments`, `monthDone`, la fila del mes, «Terminás», «Tu lista», las horas y `mathcheck.py` no cambian. Afina 6bo.7 regla 10 i y 6l (B2, B4, B5, S 8).
+Fuente: `/mnt/project-files/revision/v7114-final-revision-2026-11-11.md`, «Vuelta C1», notas N3, N4 y N5; borrador en `/mnt/project-files/app/preparar-11nov/N3N5/spec-borrador.md`. **Wil, 11 nov 23:31:28Z, «arregla mejor de una vez»; 23:32:24Z «2»** (todo en la v7.114). Las dos dudas del borrador las decidió App (6bs.3 punto 5 y 6bs.4). **Sin texto nuevo.** El motor (`simulate`), `monthPayments`, `monthDone`, la fila del mes, «Terminás», «Tu lista», las horas y `mathcheck.py` no cambian. Afina 6bo.7 regla 10 i y 6l (B2, B4, B5, S 8).
 
-### 6br.0 · Tres palabras, una sola cuenta
+### 6bs.0 · Tres palabras, una sola cuenta
 
 Para una compra a cuotas `d` y un mes `M` (el de hoy, `M0`, o el siguiente, `M1`):
 
@@ -5555,7 +5555,7 @@ Para una compra a cuotas `d` y un mes `M` (el de hoy, `M0`, o el siguiente, `M1`
 
 Solo esos dos meses pueden tener pagos (6bo.7 regla 7).
 
-### 6br.1 · N3 · «faltan N» cuenta pagos, y el mes a medias es uno
+### 6bs.1 · N3 · «faltan N» cuenta pagos, y el mes a medias es uno
 
 **Regla.** Sea `F` la suma de `f(M)` de los meses a medias y `a` cuántos son (0, 1 o 2).
 
@@ -5572,16 +5572,16 @@ Solo esos dos meses pueden tener pagos (6bo.7 regla 7).
 5. **Calendario** (`remindersICS`): avisa los N pagos que faltan, un mes cada uno, desde M0 (o desde M1 si M0 está cerrado). Un mes cerrado se salta; uno a medias se avisa (C1). Si el día de este mes ya pasó y M0 no está cerrado, ese pago no se avisa (6l B5) y quedan N − 1. El último aviso cae en el mes de «termina en»; la única diferencia permitida es la de 10 i (un adelanto de más, hasta el día 1).
 6. **«Última cuota este mes» en Hoy** (`cuoEnding`): sale si la compra quedó en ₡0 con un pago de este mes (igual que antes); o si M0 no está cerrado y **N = 1** (antes: saldo ≤ cuota) o el plan del mes la deja en cero (`clears`, igual que antes). Con M0 cerrado y saldo, no sale.
 
-### 6br.2 · N4 · «termina en» pregunta por lo que cobra la tienda
+### 6bs.2 · N4 · «termina en» pregunta por lo que cobra la tienda
 
-Todo lo de 6br.1 pregunta «¿el mes está cerrado con la tienda?» (6br.0), no «¿la fila quedó en ✓?». Lo usan `cuoEndOf`, `cuoEnding`, el calendario, la línea «Te faltan … Termina en …» del formulario (`cuoCalc`) y la etiqueta del campo (`wz_cuo_left_l` si M0 está cerrado; `wz_cuo_left_now_l` si no). Es el mismo umbral que el calendario ya usaba para el mes adelantado (C1).
+Todo lo de 6bs.1 pregunta «¿el mes está cerrado con la tienda?» (6bs.0), no «¿la fila quedó en ✓?». Lo usan `cuoEndOf`, `cuoEnding`, el calendario, la línea «Te faltan … Termina en …» del formulario (`cuoCalc`) y la etiqueta del campo (`wz_cuo_left_l` si M0 está cerrado; `wz_cuo_left_now_l` si no). Es el mismo umbral que el calendario ya usaba para el mes adelantado (C1).
 
 - **La fila del mes no cambia:** con ₡33,333.33 pagados de una fila de ₡33,334 sigue diciendo «Faltan ₡1» (6bh.3, opción X de Wil). Ese colón no es de la tienda. `monthDone` no se toca.
 - **Se acepta:** ese mes la fila pide ₡1 y el calendario ya no avisa ese mes.
 
-### 6br.3 · N5 · el archivo .ics dice cuánto falta de cada pago
+### 6bs.3 · N5 · el archivo .ics dice cuánto falta de cada pago
 
-Solo el archivo que baja (Android y computadora). **El calendario por suscripción (`sub`) no se parte:** un solo aviso por compra, con `RRULE`, `COUNT` = los pagos que se avisan (6br.1 punto 5) y `cal_desc` sin monto (6ab.2). El servidor no se toca.
+Solo el archivo que baja (Android y computadora). **El calendario por suscripción (`sub`) no se parte:** un solo aviso por compra, con `RRULE`, `COUNT` = los pagos que se avisan (6bs.1 punto 5) y `cal_desc` sin monto (6ab.2). El servidor no se toca.
 
 1. Cada **mes a medias** que se avisa lleva un **aviso aparte**, sin `RRULE`: `UID:homecoming-<id>-<AAAAMM>@homecoming.app`, `DTSTART` el día de pago de ese mes, el mismo título (`rem_title`) y las mismas dos alarmas, y `DESCRIPTION` = `rem_desc` con `{amount}` = lo que falta de ese mes en colones hacia arriba: `money(ceil(f(M) − 0.005))`.
 2. Los demás pagos van en el aviso de siempre: `UID:homecoming-<id>@homecoming.app`, `RRULE` con `COUNT` = los pagos que quedan sin aviso aparte, desde el primer mes que le toca, con `money(minUp(d))`. Si `COUNT` da 0, ese aviso no sale.
@@ -5590,7 +5590,7 @@ Solo el archivo que baja (Android y computadora). **El calendario por suscripci�
 5. **El último pago más corto (duda 1 del borrador; decidió App: sí).** El último pago es `saldo − F − c × (los pagos enteros de antes)`. Si en colones hacia arriba (`money(ceil(x − 0.005))`) dice otro monto que `money(minUp(d))`, lleva su aviso aparte en su mes, con `rem_desc` y ese monto, y el `COUNT` del otro baja en 1. Ningún aviso del archivo dice un monto que no es.
 6. Sin mes a medias y con el último pago del mismo monto que la cuota, el archivo sale byte por byte igual que antes.
 
-### 6br.4 · El campo «¿Cuántas cuotas faltan?» al editar (duda 2 del borrador; decidió App)
+### 6bs.4 · El campo «¿Cuántas cuotas faltan?» al editar (duda 2 del borrador; decidió App)
 
 1. El campo (`dLeft` y `wLeft`) muestra el mismo N de las demás pantallas.
 2. **Si la persona no cambia la cuota ni ese número, el saldo no se toca** (6l B4).
@@ -5598,7 +5598,7 @@ Solo el archivo que baja (Android y computadora). **El calendario por suscripci�
 4. Vale igual en la línea «Te faltan {amount}» antes de guardar, en «Cambiar» y en Armá tu plan. Una deuda que se pasa a compra a cuotas desde otro tipo, o una nueva: cuota × N'.
 5. Ejemplo: Tele con diciembre a medias (faltan ₡5,000), cuota ₡20,000, el campo dice 5. Si lo cambia a 6: ₡5,000 + ₡20,000 × 5 = ₡105,000 (antes, con 5 → 6: ₡120,000). Si no toca nada: ₡80,000, como estaba.
 
-### 6br.5 · Ejemplos, antes y después
+### 6bs.5 · Ejemplos, antes y después
 
 «Antes» lo midió App con `5ff75371` (`sonda_n3n5.out`).
 
@@ -5633,17 +5633,17 @@ Al completar diciembre: saldo ₡75,000, mes cerrado, N = 4 (enero a abril), «t
 
 **Hoy, «última cuota este mes»** (dos casos donde antes salía mal): debía ₡35,000 y pagó ₡15,000 de noviembre (saldo ₡20,000): N = 2, no sale (faltan ₡5,000 y ₡15,000). Debía ₡66,666.66 y pagó ₡33,333.33 exactos: noviembre cerrado, no sale (la última es el mes que viene).
 
-### 6br.6 · Lo que la prueba tiene que tener (la escribe otro agente, desde este texto)
+### 6bs.6 · Lo que la prueba tiene que tener (la escribe otro agente, desde este texto)
 
 - Un modelo propio que arma los pagos mes por mes (lo que falta del mes a medias, cuotas enteras, la última corta) y cuenta.
-- Los ejemplos de 6br.5 en ES y EN, el día del adelanto y el día 1; el barrido de Revisión (`barrido_c1x.py`: los 600 estados de N3 y los 80 de N4).
+- Los ejemplos de 6bs.5 en ES y EN, el día del adelanto y el día 1; el barrido de Revisión (`barrido_c1x.py`: los 600 estados de N3 y los 80 de N4).
 - En cada estado: «faltan» igual en los 4 lugares; último mes del calendario = «termina en» = «Tu lista» (menos el adelanto de más, 10 i); en el archivo, la suma de avisos = N (menos el de B5) y cada monto el de su mes; la suscripción con un solo aviso y sin «₡».
-- 6br.4: sin tocar, el saldo no cambia; con N', F + cuota × (N' − a).
+- 6bs.4: sin tocar, el saldo no cambia; con N', F + cuota × (N' − a).
 - Tiene que fallar con `5ff75371`.
 
-### 6br.7 · Lo que no cubre (anotado, sin cambio)
+### 6bs.7 · Lo que no cubre (anotado, sin cambio)
 
-- **Suscripción con M0 sin pagar y M1 ya cerrado por un adelanto:** el `RRULE` único empieza en M0 y pasa por M1; termina un mes antes. Ya era así (K2a). En el archivo sí sale bien (6br.3 punto 3).
+- **Suscripción con M0 sin pagar y M1 ya cerrado por un adelanto:** el `RRULE` único empieza en M0 y pasa por M1; termina un mes antes. Ya era así (K2a). En el archivo sí sale bien (6bs.3 punto 3).
 - **La línea «Termina en» del formulario con un adelanto entero** cuenta desde el número del campo (K2a: ya no cuenta la adelantada) y dice un mes antes que Deudas hasta el día 1. Ya era así.
 - **N con cuota de céntimos** sigue saliendo de c, no de lo que pide la fila (`minUp`): quien paga siempre lo de la fila puede terminar con una última más corta de lo que dice el archivo.
 - No comprobado en iPhone ni en un calendario de Android: cómo se ven dos o tres avisos del mismo nombre.
