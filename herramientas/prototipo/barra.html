@@ -1,0 +1,22 @@
+<div id="protoBar" role="region" aria-label="Prototipo"><span><b>Prototipo</b> · no es tu app</span><label title="Cómo se destaca el monto de «Tu plan» en el recorrido"><select id="protoRs" aria-label="Forma de destacar el monto de Tu plan"><option value="A">A raya</option><option value="B">B resaltador</option><option value="C">C crece</option><option value="D">D etiqueta</option><option value="E">E carretes</option></select></label><button type="button" id="protoReset">De cero</button><span id="protoAsk" hidden>¿Borrar todo? <button type="button" id="protoNo">No</button> <button type="button" id="protoYes" class="go">Borrar</button></span></div>
+<style>
+#protoBar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--nav);color:var(--text);border-bottom:1px solid var(--hair);font:13px/1.25 var(--ui);min-height:44px;box-sizing:border-box}
+#protoBar>span:first-child{flex:1;min-width:0;opacity:.85}
+#protoBar select,#protoBar button{font:600 14px/1 var(--ui);min-height:36px;padding:0 10px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--text)}
+#protoBar button.go{background:#B3261E;border-color:#B3261E;color:#fff}
+#protoBar.ask>span:first-child,#protoBar.ask>label,#protoBar.ask>#protoReset{display:none}
+#protoBar.ask #protoAsk{display:flex!important;align-items:center;gap:8px;flex:1;justify-content:flex-end}
+</style>
+<script>
+(function(){
+  var K='homecoming.proto.resalte',b=document.getElementById('protoBar'),rs=document.getElementById('protoRs');
+  try{if(!localStorage.getItem(K))localStorage.setItem(K,'D');rs.value=localStorage.getItem(K)||'D';}catch(e){} /* D decidida por Wilmer (spec 6l J): es la que se ve si no se eligió otra */
+  rs.onchange=function(){try{localStorage.setItem(K,rs.value);}catch(e){}location.reload();};
+  document.getElementById('protoReset').onclick=function(){b.classList.add('ask');};
+  document.getElementById('protoNo').onclick=function(){b.classList.remove('ask');};
+  document.getElementById('protoYes').onclick=function(){
+    try{var k=[];for(var i=0;i<localStorage.length;i++){var n=localStorage.key(i);if(n&&n.indexOf('homecoming')===0&&n!==K)k.push(n);}k.forEach(function(n){localStorage.removeItem(n);});}catch(e){}
+    location.reload();
+  };
+})();
+</script>

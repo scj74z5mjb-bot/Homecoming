@@ -1,0 +1,247 @@
+{
+ "a1": {
+  "primero": [
+   "Todas mis deudas",
+   "All my debts"
+  ],
+  "despues": [
+   "Todas mis deudas",
+   "All my debts"
+  ]
+ },
+ "a1_control": [
+  "Tarjeta BCR"
+ ],
+ "a2_malos": {
+  "22_nueves": {
+   "n": 5,
+   "bal": 620000,
+   "earned": "[\"plan\",\"ess\",\"pay1\",\"ontime1\",\"fund0\",\"fund1\",\"fund2\",\"h8\",\"h40\"]",
+   "w": true
+  },
+  "308_nueves": {
+   "n": 5,
+   "bal": 620000,
+   "earned": "[\"plan\",\"ess\",\"pay1\",\"ontime1\",\"fund0\",\"fund1\",\"fund2\",\"h8\",\"h40\"]",
+   "w": true
+  },
+  "iban": {
+   "n": 5,
+   "bal": 620000,
+   "earned": "[\"plan\",\"ess\",\"pay1\",\"ontime1\",\"fund0\",\"fund1\",\"fund2\",\"h8\",\"h40\"]",
+   "w": true
+  }
+ },
+ "a2_normal": {
+  "antes": 620000,
+  "pagado": 520000,
+  "deshacer": 620000,
+  "recargar": 620000
+ },
+ "a2_saldo308": [
+  6400000,
+  true,
+  6400000
+ ],
+ "a3_buenos": {
+  "demo_base": [
+   true,
+   true
+  ],
+  "demo_cards": [
+   true,
+   true
+  ],
+  "demo_small": [
+   true,
+   true
+  ],
+  "demo_house": [
+   true,
+   true
+  ],
+  "demo_tight": [
+   true,
+   true
+  ],
+  "demo_split": [
+   true,
+   true
+  ],
+  "demo_cuotas": [
+   true,
+   true
+  ],
+  "sample": [
+   true,
+   true
+  ],
+  "uso_real": [
+   true,
+   true
+  ],
+  "salario_0": [
+   true,
+   true
+  ],
+  "interes_null_limpio": [
+   true,
+   true
+  ]
+ },
+ "a3_bueno_se_aplica": true,
+ "a3_malos": {
+  "saldo_negativo": {
+   "igual": true,
+   "okShared": false
+  },
+  "horas_0": {
+   "igual": true,
+   "okShared": false
+  },
+  "moneda_9": {
+   "igual": true,
+   "okShared": false
+  },
+  "interes_negativo": {
+   "igual": true,
+   "okShared": false
+  },
+  "ahorro_negativo": {
+   "igual": true,
+   "okShared": false
+  },
+  "gasto_negativo": {
+   "igual": true,
+   "okShared": false
+  }
+ },
+ "a4": {
+  "¢150.000": 150000,
+  "₡150.000": 150000,
+  "150.000": 150000,
+  "₡60.000,50": 60000.5,
+  "36,48": 36.48,
+  "¢ 50.000": 50000,
+  "150 000": 150000,
+  "pago_con_¢": 50000
+ },
+ "a5": {
+  "sFund=0,01": {
+   "malo": false,
+   "mensual": 0
+  },
+  "sFund=0,1": {
+   "malo": false,
+   "mensual": 0
+  },
+  "sFund=1": {
+   "malo": false,
+   "mensual": 1
+  },
+  "sEss=9999999999999": {
+   "malo": false,
+   "mensual": 1
+  }
+ },
+ "a6_money": [
+  "₡0",
+  "₡0",
+  "₡0",
+  "₡-2"
+ ],
+ "a6_pestanas_con_menos0": [],
+ "a7": {
+  "nombre": "Ana",
+  "deudas": [
+   "Tarjeta BAC",
+   "Préstamo Popular",
+   "Carro",
+   "Tarjeta BAC"
+  ],
+  "anual": "Tarjeta BAC",
+  "guardado_limpio": true,
+  "ics_limpio": true,
+  "csv_limpio": true
+ },
+ "a7_viejos": [
+  true,
+  true
+ ],
+ "a8": {
+  "Tarjeta {hours} {amount}": {
+   "vista_previa": true,
+   "ics": true
+  },
+  "Tarjeta 1 horas": {
+   "vista_previa": true,
+   "ics": true
+  },
+  "Tarjeta {name}": {
+   "vista_previa": true,
+   "ics": true
+  }
+ },
+ "a9": {
+  "campos": {
+   "Tarjeta grande": "10,000,000,000,000,000,000,000,000",
+   "Tarjeta grande error": "",
+   "Préstamo pagado": "0",
+   "Préstamo pagado error": ""
+  },
+  "deudas": [
+   [
+    "Tarjeta grande",
+    1e+25
+   ],
+   [
+    "Préstamo pagado",
+    0
+   ],
+   [
+    "Carro",
+    9200000
+   ]
+  ]
+ },
+ "a10_normKey": {
+  "raya": "TXC7AWAM8N",
+  "ancho": "DD0TSFN8JJ",
+  "invisible": "TXC7AWAM8N",
+  "comillas": "TXC7AWAM8N",
+  "punto": "TXC7AWAM8N",
+  "clave_en_grupos": true,
+  "letras_confusas": "011"
+ },
+ "a10_confirmar": {
+  "con_error": "No coinciden. Revisá tu clave.",
+  "despues": ""
+ },
+ "a11": {
+  "dice_ya_anotaste": false,
+  "pagos": 0
+ },
+ "a11_control": [
+  true,
+  780000,
+  520000
+ ],
+ "a12": {
+  "antes": "[\"ess\"]",
+  "con_ahorro": [
+   "ess",
+   "fund0",
+   "fund1",
+   "fund2",
+   "fund3"
+  ],
+  "deshacer": "[\"ess\"]",
+  "recargar": "[\"ess\"]"
+ },
+ "a14": [
+  16,
+  16,
+  true
+ ],
+ "errores_consola": []
+}

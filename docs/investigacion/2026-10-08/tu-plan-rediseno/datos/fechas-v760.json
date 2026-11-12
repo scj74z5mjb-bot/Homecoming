@@ -1,0 +1,470 @@
+{
+ "a-es": {
+  "end": "13 meses (octubre de 2027)",
+  "per": [
+   {
+    "n": "Tarjeta BAC",
+    "m": 13,
+    "sh": 0,
+    "lab": "13 meses (octubre de 2027)"
+   }
+  ],
+  "more": [
+   [
+    "Tarjeta BAC",
+    29000
+   ]
+  ],
+  "nm": "7 meses",
+  "one": "1 mes"
+ },
+ "a-en": {
+  "end": "13 months (October 2027)",
+  "per": [
+   {
+    "n": "Tarjeta BAC",
+    "m": 13,
+    "sh": 0,
+    "lab": "13 months (October 2027)"
+   }
+  ],
+  "more": [
+   [
+    "Tarjeta BAC",
+    29000
+   ]
+  ],
+  "nm": "7 months",
+  "one": "1 month"
+ },
+ "b-es": {
+  "end": "14 meses (noviembre de 2027)",
+  "per": [
+   {
+    "n": "Tarjeta",
+    "m": 14,
+    "sh": 0,
+    "lab": "14 meses (noviembre de 2027)"
+   },
+   {
+    "n": "Préstamo",
+    "m": 7,
+    "sh": 0,
+    "lab": "7 meses (abril de 2027)"
+   }
+  ],
+  "more": [
+   [
+    "Préstamo",
+    50000
+   ]
+  ],
+  "nm": "7 meses",
+  "one": "1 mes"
+ },
+ "b-en": {
+  "end": "14 months (November 2027)",
+  "per": [
+   {
+    "n": "Tarjeta",
+    "m": 14,
+    "sh": 0,
+    "lab": "14 months (November 2027)"
+   },
+   {
+    "n": "Préstamo",
+    "m": 7,
+    "sh": 0,
+    "lab": "7 months (April 2027)"
+   }
+  ],
+  "more": [
+   [
+    "Préstamo",
+    50000
+   ]
+  ],
+  "nm": "7 months",
+  "one": "1 month"
+ },
+ "c-es": {
+  "end": "14 meses (noviembre de 2027)",
+  "per": [
+   {
+    "n": "Tarjeta",
+    "m": 12,
+    "sh": 0,
+    "lab": "12 meses (septiembre de 2027)"
+   },
+   {
+    "n": "Préstamo",
+    "m": 14,
+    "sh": 0,
+    "lab": "14 meses (noviembre de 2027)"
+   }
+  ],
+  "more": [
+   [
+    "Tarjeta",
+    50000
+   ]
+  ],
+  "nm": "7 meses",
+  "one": "1 mes"
+ },
+ "c-en": {
+  "end": "14 months (November 2027)",
+  "per": [
+   {
+    "n": "Tarjeta",
+    "m": 12,
+    "sh": 0,
+    "lab": "12 months (September 2027)"
+   },
+   {
+    "n": "Préstamo",
+    "m": 14,
+    "sh": 0,
+    "lab": "14 months (November 2027)"
+   }
+  ],
+  "more": [
+   [
+    "Tarjeta",
+    50000
+   ]
+  ],
+  "nm": "7 months",
+  "one": "1 month"
+ },
+ "d-es": {
+  "end": "6 meses (marzo de 2027)",
+  "per": [
+   {
+    "n": "Tarjeta BAC",
+    "m": 6,
+    "sh": 0,
+    "lab": "6 meses (marzo de 2027)"
+   },
+   {
+    "n": "Ropa",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 meses (diciembre de 2026)"
+   },
+   {
+    "n": "Tele",
+    "m": 2,
+    "sh": 0,
+    "lab": "2 meses (noviembre de 2026)"
+   }
+  ],
+  "more": [
+   [
+    "Tarjeta BAC",
+    49000
+   ]
+  ],
+  "nm": "7 meses",
+  "one": "1 mes"
+ },
+ "d-en": {
+  "end": "6 months (March 2027)",
+  "per": [
+   {
+    "n": "Tarjeta BAC",
+    "m": 6,
+    "sh": 0,
+    "lab": "6 months (March 2027)"
+   },
+   {
+    "n": "Ropa",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 months (December 2026)"
+   },
+   {
+    "n": "Tele",
+    "m": 2,
+    "sh": 0,
+    "lab": "2 months (November 2026)"
+   }
+  ],
+  "more": [
+   [
+    "Tarjeta BAC",
+    49000
+   ]
+  ],
+  "nm": "7 months",
+  "one": "1 month"
+ },
+ "e-es": {
+  "end": "3 meses (diciembre de 2026)",
+  "per": [
+   {
+    "n": "Ropa",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 meses (diciembre de 2026)"
+   },
+   {
+    "n": "Tele",
+    "m": 2,
+    "sh": 0,
+    "lab": "2 meses (noviembre de 2026)"
+   }
+  ],
+  "more": [],
+  "nm": "7 meses",
+  "one": "1 mes"
+ },
+ "e-en": {
+  "end": "3 months (December 2026)",
+  "per": [
+   {
+    "n": "Ropa",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 months (December 2026)"
+   },
+   {
+    "n": "Tele",
+    "m": 2,
+    "sh": 0,
+    "lab": "2 months (November 2026)"
+   }
+  ],
+  "more": [],
+  "nm": "7 months",
+  "one": "1 month"
+ },
+ "f-es": {
+  "end": "3 meses (diciembre de 2026)",
+  "per": [
+   {
+    "n": "Ropa",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 meses (diciembre de 2026)"
+   },
+   {
+    "n": "Tele",
+    "m": 2,
+    "sh": 0,
+    "lab": "2 meses (noviembre de 2026)"
+   }
+  ],
+  "more": [],
+  "nm": "7 meses",
+  "one": "1 mes"
+ },
+ "f-en": {
+  "end": "3 months (December 2026)",
+  "per": [
+   {
+    "n": "Ropa",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 months (December 2026)"
+   },
+   {
+    "n": "Tele",
+    "m": 2,
+    "sh": 0,
+    "lab": "2 months (November 2026)"
+   }
+  ],
+  "more": [],
+  "nm": "7 months",
+  "one": "1 month"
+ },
+ "g-es": {
+  "end": "5 meses (febrero de 2027)",
+  "per": [
+   {
+    "n": "Préstamo",
+    "m": 5,
+    "sh": 0,
+    "lab": "5 meses (febrero de 2027)"
+   },
+   {
+    "n": "Ropa",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 meses (diciembre de 2026)"
+   },
+   {
+    "n": "Tele",
+    "m": 2,
+    "sh": 0,
+    "lab": "2 meses (noviembre de 2026)"
+   }
+  ],
+  "more": [
+   [
+    "Préstamo",
+    55000
+   ]
+  ],
+  "nm": "7 meses",
+  "one": "1 mes"
+ },
+ "g-en": {
+  "end": "5 months (February 2027)",
+  "per": [
+   {
+    "n": "Préstamo",
+    "m": 5,
+    "sh": 0,
+    "lab": "5 months (February 2027)"
+   },
+   {
+    "n": "Ropa",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 months (December 2026)"
+   },
+   {
+    "n": "Tele",
+    "m": 2,
+    "sh": 0,
+    "lab": "2 months (November 2026)"
+   }
+  ],
+  "more": [
+   [
+    "Préstamo",
+    55000
+   ]
+  ],
+  "nm": "7 months",
+  "one": "1 month"
+ },
+ "h-es": {
+  "end": "3 meses (diciembre de 2026)",
+  "per": [
+   {
+    "n": "Faltan de anotar",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 meses (diciembre de 2026)"
+   },
+   {
+    "n": "Ropa",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 meses (diciembre de 2026)"
+   },
+   {
+    "n": "Tele",
+    "m": 2,
+    "sh": 0,
+    "lab": "2 meses (noviembre de 2026)"
+   }
+  ],
+  "more": [
+   [
+    "Faltan de anotar",
+    46000
+   ]
+  ],
+  "nm": "7 meses",
+  "one": "1 mes"
+ },
+ "h-en": {
+  "end": "3 months (December 2026)",
+  "per": [
+   {
+    "n": "Faltan de anotar",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 months (December 2026)"
+   },
+   {
+    "n": "Ropa",
+    "m": 3,
+    "sh": 0,
+    "lab": "3 months (December 2026)"
+   },
+   {
+    "n": "Tele",
+    "m": 2,
+    "sh": 0,
+    "lab": "2 months (November 2026)"
+   }
+  ],
+  "more": [
+   [
+    "Faltan de anotar",
+    46000
+   ]
+  ],
+  "nm": "7 months",
+  "one": "1 month"
+ },
+ "i-es": null,
+ "i-en": null,
+ "j-es": {
+  "end": "14 meses (noviembre de 2027)",
+  "per": [
+   {
+    "n": "Tarjeta BAC",
+    "m": 13,
+    "sh": 0,
+    "lab": "13 meses (octubre de 2027)"
+   },
+   {
+    "n": "Tarjeta BN",
+    "m": 7,
+    "sh": 0,
+    "lab": "7 meses (abril de 2027)"
+   },
+   {
+    "n": "Préstamo",
+    "m": 14,
+    "sh": 0,
+    "lab": "14 meses (noviembre de 2027)"
+   }
+  ],
+  "more": [
+   [
+    "Tarjeta BN",
+    49000
+   ]
+  ],
+  "nm": "7 meses",
+  "one": "1 mes"
+ },
+ "j-en": {
+  "end": "14 months (November 2027)",
+  "per": [
+   {
+    "n": "Tarjeta BAC",
+    "m": 13,
+    "sh": 0,
+    "lab": "13 months (October 2027)"
+   },
+   {
+    "n": "Tarjeta BN",
+    "m": 7,
+    "sh": 0,
+    "lab": "7 months (April 2027)"
+   },
+   {
+    "n": "Préstamo",
+    "m": 14,
+    "sh": 0,
+    "lab": "14 months (November 2027)"
+   }
+  ],
+  "more": [
+   [
+    "Tarjeta BN",
+    49000
+   ]
+  ],
+  "nm": "7 months",
+  "one": "1 month"
+ }
+}

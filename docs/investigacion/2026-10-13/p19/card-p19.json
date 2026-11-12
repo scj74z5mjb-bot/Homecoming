@@ -1,0 +1,53 @@
+{
+ "id": "app-p19-cajitas-paso5",
+ "chat": "App",
+ "columna": "te-toca",
+ "orden": 1,
+ "version": "v7.60.2",
+ "titulo": "Paso 5: quitar la balanza y probar cajitas",
+ "contexto": "Sí me pediste quitar la balanza el 2 de octubre. Yo lo apliqué solo a Tu plan y dejé la del paso 5. Ahora queda esa sola; A y B la quitan y ponen cajitas; C solo la quita. Las fotos son la app de beta-prueba con la pantalla cambiada a mano, para mostrarte cómo quedaría. No es código construido, no pasó pruebas y no lo viste en tu iPhone. Los textos son los mismos de hoy. Cada foto es la pantalla entera: en el teléfono hay que bajar para verla. La pantalla no es hoja ni pestaña, así que no sé si tus cajitas celestes (hojas) o blancas (pestañas) le tocan: por eso A y B. En celeste, el botón «Cambiar» pierde su fondo; en la foto queda así y, si se construye, habría que darle otro color. Con solo compras a cuotas la frase de arriba no sale, y la caja tendría solo las cuentas. Elegir una letra aquí no publica nada: la construyo como v7.60.2 en una rama aparte, con prueba y revisión, y antes de subirla te pregunto en otra tarjeta. Aparte: la v7.60.1 (la línea de «Faltan de anotar») ya está en beta-prueba porque la subí leyendo mal tu «dale» del chat; fue error mío. Si querés volver a la v7.60, decímelo en el chat.",
+ "pregunta": "¿Cómo querés el paso 5?",
+ "opciones": [
+  {
+   "letra": "A",
+   "recomendada": true,
+   "texto": "Sin balanza y dos cajitas blancas: arriba la frase con las cuentas, abajo la lista del mes.",
+   "porque": "Es como la lista que ya tenías abajo, y «Cambiar» se ve igual. Es mi gusto: lo decidís vos al verlas."
+  },
+  {
+   "letra": "B",
+   "texto": "Sin balanza y dos cajitas celestes, las de las hojas: la de arriba y la lista del mes."
+  },
+  {
+   "letra": "C",
+   "texto": "Solo quitar la balanza; lo demás como hoy."
+  },
+  {
+   "letra": "D",
+   "texto": "Ninguna; quiero ver otra cosa."
+  }
+ ],
+ "fotos": [
+  {
+   "src": "/_blob/e12b5438bf2f907d5441068581607e03",
+   "pie": "Opción A, de día, 390 px de ancho (iPhone 14), en Chromium."
+  },
+  {
+   "src": "/_blob/f812dd7d6f777670a12536c72e414ba8",
+   "pie": "Opción A, de noche."
+  },
+  {
+   "src": "/_blob/07a13ae80c337ef87f3833a0d127804c",
+   "pie": "Opción B, de día. «Cambiar» pierde su fondo."
+  },
+  {
+   "src": "/_blob/fb33a72a2537c9544f76ae9d372252c8",
+   "pie": "Opción B, de noche."
+  },
+  {
+   "src": "/_blob/1bdc00eef67e2b4533d9930f0cff2fc5",
+   "pie": "Opción C, de día. Sin balanza y nada más."
+  }
+ ],
+ "fecha": "2026-10-14T04:32:13Z"
+}

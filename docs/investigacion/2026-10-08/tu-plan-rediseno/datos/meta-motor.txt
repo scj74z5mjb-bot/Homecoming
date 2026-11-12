@@ -1,0 +1,15 @@
+a                                      {"motor": "Tarjeta BAC", "motor_saldo_hoy": 620000, "targetDebt": "Tarjeta BAC"}
+b                                      {"motor": "Préstamo", "motor_saldo_hoy": 450000, "targetDebt": "Préstamo"}
+c                                      {"motor": "Tarjeta", "motor_saldo_hoy": 900000, "targetDebt": "Tarjeta"}
+d                                      {"motor": "Tarjeta BAC", "motor_saldo_hoy": 620000, "targetDebt": "Tarjeta BAC"}
+e                                      {"motor": null, "motor_saldo_hoy": null, "targetDebt": "Ropa"}
+f                                      {"motor": null, "motor_saldo_hoy": null, "targetDebt": "Ropa"}
+g                                      {"motor": "Préstamo", "motor_saldo_hoy": 500000, "targetDebt": "Préstamo"}
+h                                      {"motor": "Faltan de anotar", "motor_saldo_hoy": 240000, "targetDebt": "Faltan de anotar"}
+i                                      {"motor": null, "motor_saldo_hoy": null, "targetDebt": "Préstamo"}
+j                                      {"motor": "Tarjeta BN", "motor_saldo_hoy": 400000, "targetDebt": "Tarjeta BN"}
+c sin pago                             {"motor": "Tarjeta", "motor_saldo_hoy": 900000, "targetDebt": "Tarjeta"}
+c Tarjeta pagada completa (95,000)     {"motor": "Tarjeta", "motor_saldo_hoy": 832000, "targetDebt": "Tarjeta"}
+c Tarjeta pagada a medias (50,000)     {"motor": "Tarjeta", "motor_saldo_hoy": 877000, "targetDebt": "Tarjeta"}
+c Préstamo pagado (25,000)             {"motor": "Tarjeta", "motor_saldo_hoy": 900000, "targetDebt": "Tarjeta"}
+k1 se reparte                          {"motor": "Tarjeta", "motor_saldo_hoy": 30000, "targetDebt": "Tarjeta"}

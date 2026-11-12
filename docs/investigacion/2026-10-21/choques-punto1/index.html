@@ -1,0 +1,127 @@
+<meta charset="utf-8">
+<title>Tu mes con y sin PRO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Una columna para el teléfono. Cada pregunta es una tarjeta; antes y cada opción son cajitas con su rótulo arriba. Poco texto. */
+:root{
+  --papel:#F6F1E7; --tinta:#252B3A; --indigo:#304DB5; --celeste:#DBE5F1; --albaricoque:#F1B38C; --gris:#5E6577; --linea:#DAD3C4; --hoja:#FFFDF8; --caja:#FBF8F1; --cambia:#9A4A1E;
+  --f-tit:"Fraunces",Georgia,serif; --f-txt:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--papel:#161A24;--tinta:#ECE7DC;--indigo:#9DB0F2;--celeste:#25304A;--albaricoque:#F1B38C;--gris:#A9AFBD;--linea:#343B4D;--hoja:#1E2330;--caja:#1A1F2B;--cambia:#F1B38C;color-scheme:dark}}
+:root[data-theme="dark"]{--papel:#161A24;--tinta:#ECE7DC;--indigo:#9DB0F2;--celeste:#25304A;--albaricoque:#F1B38C;--gris:#A9AFBD;--linea:#343B4D;--hoja:#1E2330;--caja:#1A1F2B;--cambia:#F1B38C;color-scheme:dark}
+body{background:var(--papel);color:var(--tinta);font-family:var(--f-txt);font-size:16px;line-height:1.4;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px calc(150px + env(safe-area-inset-bottom,0px));display:grid;gap:24px}
+h1,h2{font-family:var(--f-tit);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:30px} h2{font-size:21px}
+h2.grupo{font-size:25px;margin-top:12px}
+p{margin:0;max-width:65ch}
+.intro{display:grid;gap:10px}
+.small{color:var(--gris);font-size:15px}
+.recline{background:var(--celeste);border-radius:12px;padding:12px 14px;font-weight:700}
+.recline.suave{background:transparent;border:1px solid var(--linea);font-weight:400}
+.q{background:var(--hoja);border:1px solid var(--linea);border-radius:16px;padding:18px;display:grid;gap:14px;min-width:0}
+.eb{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);font-weight:700}
+.sub{color:var(--gris)}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start}
+.caja{background:var(--caja);border:1px solid var(--linea);border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start;min-width:0}
+.caja.rec{border:2px solid var(--indigo);padding:11px}
+.lab{font-size:15px;font-weight:700;color:var(--gris);min-height:22px}
+.rec .lab{color:var(--indigo)}
+.opt-t{font-weight:700}
+.igual{color:var(--gris);font-size:15px;padding:18px 0;text-align:center;border:1px dashed var(--linea);border-radius:10px;max-width:none}
+.fotos{display:grid;gap:8px;min-width:0}
+.fotos img{width:100%;height:auto;border-radius:8px;border:1px solid var(--linea);background:var(--celeste);cursor:zoom-in;display:block}
+.fotos.dos{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.fotos.uno{max-width:220px;margin-inline:auto;width:100%}
+.fotos.par{grid-template-columns:1fr 1fr}
+.fotos.chica{max-width:170px}
+.lado{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:10px;align-items:start}
+.lado .tx{display:grid;gap:8px;align-content:start;min-width:0}
+.lado .fotos.uno{max-width:none;margin:0}
+.lado .pts{padding-left:16px}
+details.caja{display:block}
+details.caja[open]>summary{margin-bottom:8px}
+.det .pts{margin-top:2px}
+.filas{display:grid}
+.fila{border-top:1px solid var(--linea);padding:9px 0}
+.fila.cambia b{color:var(--cambia)}
+.fila.nota{color:var(--gris);font-size:15px}
+.pts{margin:0;padding-left:18px;display:grid;gap:6px}
+.pts li{max-width:60ch}
+.ej{gap:10px}
+.nota{color:var(--gris);font-size:15px}
+.nums{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.nc{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;padding:10px 12px;display:grid;gap:2px;align-content:start;min-width:0}
+.nl{font-size:13px;font-weight:700;color:var(--gris)}
+.nn{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ns{font-size:13px;color:var(--gris)}
+.subs{display:grid;gap:10px;border-top:1px solid var(--linea);padding-top:12px;margin-top:4px}
+.subq{font-weight:700;color:var(--indigo)}
+.caja.sub{background:var(--hoja)}
+.lista{display:grid;gap:14px}
+.caja.linea .lab{color:var(--indigo)}
+.cita{border-left:3px solid var(--albaricoque);padding:4px 0 4px 12px;display:grid;gap:6px}
+.cita-t{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--gris)}
+.cita-q{font-weight:700}
+.opts.dos-l{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.caja.mini{gap:6px}
+code{font-size:.9em;overflow-wrap:anywhere}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{font:inherit;font-weight:700;min-width:56px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--linea);background:var(--papel);color:var(--tinta);cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--indigo);color:var(--papel);border-color:var(--indigo)}
+.pick button:focus-visible,.copy:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--albaricoque);outline-offset:2px}
+details{border:1px solid var(--linea);border-radius:10px;padding:6px 12px}
+summary{cursor:pointer;font-weight:700;min-height:24px;color:var(--indigo)}
+details[open] summary{margin-bottom:10px}
+.txts{display:grid}
+.txt{border-top:1px solid var(--linea);padding:9px 0;display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:10px;row-gap:2px}
+.txt .k{grid-row:span 2;font-weight:700;color:var(--indigo)}
+.txt .es{font-weight:700}
+.txt .en{color:var(--gris)}
+label{font-weight:700;display:grid;gap:6px}
+textarea{font:inherit;font-weight:400;color:var(--tinta);background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:10px 12px;min-height:88px;width:100%;box-sizing:border-box;resize:vertical}
+.answer{position:fixed;left:0;right:0;bottom:0;background:var(--hoja);border-top:1px solid var(--linea);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:center;z-index:5}
+.answer code{font-size:16px;font-weight:700;font-family:var(--f-txt);user-select:all;min-width:0;overflow-wrap:anywhere}
+.copy{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--albaricoque);color:#252B3A;cursor:pointer;flex:none}
+.copy .s{display:none}
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh}
+dialog img{max-width:96vw;max-height:none;display:block}
+dialog::backdrop{background:rgba(10,12,18,.85)}
+@media (max-width:460px){.q{padding:14px}.answer{justify-content:space-between}.answer>span{display:none}.answer code{font-size:14px;line-height:1.35}.copy{padding:0 12px}.copy .l{display:none}.copy .s{display:inline}}
+</style>
+<div class="wrap">
+<div class="intro"><h1>Tu mes con y sin PRO</h1><p class="small">Dos cosas de la tanda. Fotos del PRO tal cual, en la versión que estoy armando (todavía no está en beta-prueba), 20 oct, a 440 px, de día.</p></div>
+
+<section class="q" id="p1"><div class="eb">Choques · el punto 1</div><h2>La frase del ✓ en «Tu mes»</h2>
+<div class="opts">
+<div class="caja"><div class="lab">La frase</div><p class="opt-t">«El ✓ aparece solo cuando anotás el pago o lo que apartaste.»</p><p class="nota">Explica por qué una fila de «Tu mes» todavía no tiene su ✓.</p></div>
+<div class="caja"><div class="lab">El choque</div><p>Dos decisiones tuyas hablan de esa frase. En la 10 A va en «Tu mes». En la 23 A sale de «Tu mes» y pasa al consejo del recorrido.</p></div>
+</div>
+<div class="opts">
+<div class="caja"><div class="lab">Con el PRO prendido</div><p class="opt-t">Va en «Tu mes», debajo de «Lo que te queda» (10 A).</p><div class="fotos"><img src="fotos/x1-tumes-pro-440.webp" alt="Tu mes con el PRO: barritas de colores y la frase del ✓ debajo de Lo que te queda" loading="lazy"></div></div>
+<div class="caja"><div class="lab">Con el PRO apagado</div><p class="opt-t">No va en «Tu mes». La dice el consejo del recorrido (23 A).</p><div class="fotos"><img src="fotos/x1-tumes-sinpro-440.webp" alt="Tu mes sin el PRO: sin barritas y sin la frase del ✓" loading="lazy"></div></div>
+<div class="caja"><div class="lab">El consejo, con el PRO</div><p class="opt-t">Hoy la repite (la foto). Con «Sí», no la repite: ya está en «Tu mes».</p><div class="fotos"><img src="fotos/x1-consejo-440.webp" alt="El consejo de Tu mes en el recorrido, con el PRO prendido" loading="lazy"></div></div>
+</div>
+<div class="filas"><p class="fila"><b>Mi propuesta:</b> las dos decisiones valen, una con el PRO prendido y la otra con el PRO apagado. La frase sale una sola vez en cada caso.</p></div>
+<div class="opts dos-l">
+<div class="caja opt rec"><div class="lab">Sí · recomendada</div><p class="opt-t">Va como las tres cajitas de arriba.</p></div>
+<div class="caja opt"><div class="lab">No</div><p class="opt-t">Decime cómo la querés en la nota.</p></div>
+</div>
+</section>
+
+<section class="q" id="p2"><div class="eb">Tu pregunta</div><h2>¿Las barritas de colores salen siempre?</h2>
+<div class="opts">
+<div class="caja"><div class="lab">Respuesta</div><p class="opt-t">Solo con el PRO prendido.</p><p>Y solo si anotaste lo básico y lo que te llega al mes. Sin el PRO, «Tu mes» va sin barritas, como en la foto de arriba.</p></div>
+</div>
+</section>
+
+<section class="q"><div class="opts"><div class="caja mini"><div class="lab">No comprobado</div><p class="nota">Nada de esto en un iPhone ni en el visor de claude.ai. Las fotos son de Chromium.</p></div></div></section>
+</div>
+<div class="answer"><span>Tu respuesta:</span><code id="ans">Punto 1: Sí</code><button class="copy" id="cp"><span class="l">Copiar</span><span class="s">Copiar</span></button></div>
+<script>
+const opts=[...document.querySelectorAll('#p1 .opt')],ans=document.getElementById('ans');
+opts.forEach(o=>{o.style.cursor='pointer';o.tabIndex=0;o.setAttribute('role','button');const pick=()=>{opts.forEach(x=>x.classList.remove('rec'));o.classList.add('rec');ans.textContent='Punto 1: '+o.querySelector('.lab').textContent.split(' ·')[0];};o.addEventListener('click',pick);o.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});});
+document.getElementById('cp').addEventListener('click',()=>{const t=ans.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const r=document.createRange();r.selectNodeContents(ans);const s=getSelection();s.removeAllRanges();s.addRange(r);});});
+</script>

@@ -1,0 +1,1056 @@
+{
+ "es": {
+  "A": {
+   "motor": {
+    "ok": true,
+    "months": 3,
+    "interest": 0,
+    "payoff": {
+     "Tele": 2,
+     "Ropa": 3
+    },
+    "cuoOnly": true,
+    "target": "Ropa",
+    "rank": [
+     "Ropa",
+     "Tele"
+    ],
+    "reparto": [],
+    "mes": [
+     [
+      "Ropa",
+      20000
+     ],
+     [
+      "Tele",
+      50000
+     ]
+    ],
+    "saldos": [
+     [
+      "Ropa",
+      60000,
+      3
+     ],
+     [
+      "Tele",
+      100000,
+      2
+     ]
+    ]
+   },
+   "deudas": "Deudas Todo lo que estás pagando, en un solo lugar. ¿Cómo funciona esta pantalla? › DEBÉS EN TOTAL ₡160,000 En 2 deudas. Ver deuda por deuda › TU PLAN ₡70,000 al mes, a tus deudas Tus pagos ₡70,000 Lo de más ₡0 Al mes, en total ₡70,000 Pagás ₡70,000 al mes: justo lo necesario. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota. CUÁNTO VA A CADA DEUDA ESTE MES Ropa cuota · toca pagar el 5 ₡20,000 › Tele cuota · toca pagar el 20 ₡50,000 › Suman ₡70,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes». Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Tus deudas Tus cuotas · ₡70,000 al mes La próxima termina en noviembre › + Agregar una deuda",
+   "hoy": "Hola Hoy es sábado 3 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO ₡20,000 Ropa Toca pagar el 5. Ya pagué Ver los 2 pagos del mes › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 31 h ₡160,000 · a ₡5,202 la hora de trabajo Horas a casa 0 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡430,000 hasta el 30 Ver de dónde sale › Tus próximos pasos 2 de 4 listos 01 Empezá tu ahorro de emergencia Aunque sea poquito. Es lo que evita que un imprevisto se vuelva deuda nueva. ›",
+   "shExtra": "Anotar un pago extra Para un pago extra que ya hiciste. Guardar plata para lo básico también es una decisión válida. Monto ¿A qué deuda fue? Ropa Tele Tu plan sugiere Ropa: con esa terminás antes. Fecha Anotar el pago extra",
+   "shExtra_sel": "Ropa",
+   "whatif_extra_45000": [
+    "Con ₡40,000, Ropa queda pagada. Los otros ₡5,000 van a Tele. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡5,000 a Tele.",
+    {
+     "v": 45000,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "whatif_extra_65000": [
+    "Con ₡40,000, Ropa queda pagada. Los otros ₡25,000 van a Tele. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡25,000 a Tele.",
+    {
+     "v": 65000,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "whatif_extra_80000": [
+    "Con ₡40,000, Ropa queda pagada. Los otros ₡40,000 van a Tele. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡40,000 a Tele.",
+    {
+     "v": 80000,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "whatif_extra_300000": [
+    "Con ₡90,000 quedan pagadas todas tus deudas. Los otros ₡210,000 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡50,000 a Tele.",
+    {
+     "v": 300000,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "whatif_raise_10": [
+    "Un 10% son ₡90,000 más al mes. Si la mitad va al plan (₡45,000), terminás 0 meses antes. La otra mitad es tuya.",
+    {
+     "v": 0,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "tras_seguir_instruccion": {
+    "ok": true,
+    "months": 2,
+    "interest": 0,
+    "payoff": {
+     "Ropa": 1,
+     "Tele": 2
+    },
+    "cuoOnly": true,
+    "target": "Ropa",
+    "rank": [
+     "Ropa",
+     "Tele"
+    ],
+    "reparto": [],
+    "mes": [
+     [
+      "Ropa",
+      20000
+     ],
+     [
+      "Tele",
+      50000
+     ]
+    ],
+    "saldos": [
+     [
+      "Ropa",
+      20000,
+      1
+     ],
+     [
+      "Tele",
+      75000,
+      2
+     ]
+    ]
+   },
+   "deudas_tras": "Deudas Todo lo que estás pagando, en un solo lugar. ¿Cómo funciona esta pantalla? › DEBÉS EN TOTAL ₡95,000 En 2 deudas. Ver deuda por deuda › TU PLAN ₡70,000 al mes, a tus deudas Tus pagos ₡70,000 Lo de más ₡0 Al mes, en total ₡70,000 Pagás ₡70,000 al mes: justo lo necesario. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota. CUÁNTO VA A CADA DEUDA ESTE MES Ropa con esto queda en cero · toca pagar el 5 ₡20,000 › Tele cuota · toca pagar el 20 ₡50,000 › Suman ₡70,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes». Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Tus deudas Tus cuotas · ₡70,000 al mes La próxima termina en octubre › + Agregar una deuda",
+   "pagos": [
+    {
+     "id": "qvr21bo",
+     "debt": "r",
+     "date": "2026-10-03",
+     "total": 40000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "pay1",
+      "extra1"
+     ]
+    },
+    {
+     "id": "i3yi5nv",
+     "debt": "t",
+     "date": "2026-10-03",
+     "total": 25000,
+     "interest": 0,
+     "ins": 0,
+     "extra": true,
+     "gave": [
+      "h8",
+      "s_double"
+     ]
+    }
+   ],
+   "errores": []
+  },
+  "A100": {
+   "motor": {
+    "ok": true,
+    "months": 3,
+    "interest": 0,
+    "payoff": {
+     "Tele": 2,
+     "Ropa": 3
+    },
+    "cuoOnly": true,
+    "target": "Ropa",
+    "rank": [
+     "Ropa",
+     "Tele"
+    ],
+    "reparto": [],
+    "mes": [
+     [
+      "Ropa",
+      20000
+     ],
+     [
+      "Tele",
+      50000
+     ]
+    ],
+    "saldos": [
+     [
+      "Ropa",
+      60000,
+      3
+     ],
+     [
+      "Tele",
+      100000,
+      2
+     ]
+    ]
+   },
+   "tuplata": "Tu plata Lo que te queda, qué hacer el día de pago, y tu ahorro de emergencia. ¿Cómo funciona esta pantalla? › LO QUE TE QUEDA ₡400,000 Por semana: unos ₡93,000, para lo que no está en lo básico. TU MES Te llega al mes ₡900,000 › Lo básico Casa, comida, pasajes y recibos −₡400,000 › Tus deudas Al mes, en total −₡100,000 › Apartá tu ahorro de emergencia En otra cuenta o en un bolsillo de tu banco lo que puedas › Lo que te queda ₡400,000 El ✓ aparece solo cuando anotás el pago o lo que apartaste. AHORRO DE EMERGENCIA ₡0 Todavía no tenés ahorro de emergencia. Empezá con lo que puedas: cualquier monto cuenta. 1 mes 2 meses 3 meses Primer paso: una semana ₡92,308 Te faltan ₡92,308 para el siguiente paso. El día de pago, apartá lo que puedas. Agregué Usé ¿SABÍAS QUE…? Con firma digital, podés ver tu reporte del CIC en la página de la SUGEF, sin ir al banco. GASTOS DEL AÑO Los que llegan una vez al año Marchamo, Riteve, entrada a clases, regalos de diciembre. Anotalos y te decimos cuánto guardar al mes. + Agregar un gasto del año TU AGUINALDO Tu aguinaldo Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés. Monto del aguinaldo Con ₡300,000, te sugiero: ₡150,000 a tu ahorro, ₡60,000 a Ropa, y ₡90,000 para vos. Diciembre también es para vivir.",
+   "agui": null,
+   "whatif_raise_10": [
+    "Un 10% son ₡90,000 más al mes. Si la mitad va al plan (₡45,000), terminás 0 meses antes. La otra mitad es tuya.",
+    {
+     "v": 0,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "whatif_extra_300000": [
+    "Con ₡90,000 quedan pagadas todas tus deudas. Los otros ₡210,000 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡50,000 a Tele.",
+    {
+     "v": 300000,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "tras_aguinaldo_a_ropa": {
+    "ok": true,
+    "months": 2,
+    "interest": 0,
+    "payoff": {
+     "Ropa": 1,
+     "Tele": 2
+    },
+    "cuoOnly": true,
+    "target": "Tele",
+    "rank": [
+     "Tele"
+    ],
+    "reparto": [],
+    "mes": [
+     [
+      "Tele",
+      50000
+     ]
+    ],
+    "saldos": [
+     [
+      "Ropa",
+      0,
+      0
+     ],
+     [
+      "Tele",
+      100000,
+      2
+     ]
+    ]
+   },
+   "errores": []
+  },
+  "B3": {
+   "motor": {
+    "ok": true,
+    "months": 9,
+    "interest": 0,
+    "payoff": {
+     "Tele": 2,
+     "Ropa": 3,
+     "Celular": 9
+    },
+    "cuoOnly": true,
+    "target": "Ropa",
+    "rank": [
+     "Ropa",
+     "Tele",
+     "Celular"
+    ],
+    "reparto": [],
+    "mes": [
+     [
+      "Ropa",
+      20000
+     ],
+     [
+      "Celular",
+      40000
+     ],
+     [
+      "Tele",
+      50000
+     ]
+    ],
+    "saldos": [
+     [
+      "Ropa",
+      60000,
+      3
+     ],
+     [
+      "Tele",
+      100000,
+      2
+     ],
+     [
+      "Celular",
+      360000,
+      9
+     ]
+    ]
+   },
+   "whatif_extra_defecto": [
+    "Con ₡90,000 quedan pagadas Ropa y Tele. Los otros ₡210,000 van a Celular. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa, ₡50,000 a Tele y ₡210,000 a Celular.",
+    {
+     "v": 300000,
+     "P": [
+      true,
+      9,
+      0
+     ],
+     "R": [
+      true,
+      9,
+      0
+     ]
+    }
+   ],
+   "errores": []
+  },
+  "C": {
+   "motor": {
+    "ok": true,
+    "months": 10,
+    "interest": 0,
+    "payoff": {
+     "Ropa": 2,
+     "Tele": 10
+    },
+    "cuoOnly": true,
+    "target": "Ropa",
+    "rank": [
+     "Ropa",
+     "Tele"
+    ],
+    "reparto": [],
+    "mes": [
+     [
+      "Ropa",
+      30000
+     ],
+     [
+      "Tele",
+      10000
+     ]
+    ],
+    "saldos": [
+     [
+      "Ropa",
+      60000,
+      2
+     ],
+     [
+      "Tele",
+      100000,
+      10
+     ]
+    ]
+   },
+   "shExtra": "Anotar un pago extra Para un pago extra que ya hiciste. Guardar plata para lo básico también es una decisión válida. Monto ¿A qué deuda fue? Ropa Tele Tu plan sugiere Ropa: con esa terminás antes. Fecha Anotar el pago extra",
+   "whatif_extra_30000": [
+    "Con ₡30,000, Ropa queda pagada. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡30,000 a Ropa.",
+    {
+     "v": 30000,
+     "P": [
+      true,
+      10,
+      0
+     ],
+     "R": [
+      true,
+      10,
+      0
+     ]
+    }
+   ],
+   "whatif_extra_50000": [
+    "Con ₡30,000, Ropa queda pagada. Los otros ₡20,000 van a Tele. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡30,000 a Ropa y ₡20,000 a Tele.",
+    {
+     "v": 50000,
+     "P": [
+      true,
+      10,
+      0
+     ],
+     "R": [
+      true,
+      10,
+      0
+     ]
+    }
+   ],
+   "tras_extra_a_ropa_30000": {
+    "ok": true,
+    "months": 10,
+    "interest": 0,
+    "payoff": {
+     "Ropa": 1,
+     "Tele": 10
+    },
+    "cuoOnly": true,
+    "target": "Ropa",
+    "rank": [
+     "Ropa",
+     "Tele"
+    ],
+    "reparto": [],
+    "mes": [
+     [
+      "Ropa",
+      30000
+     ],
+     [
+      "Tele",
+      10000
+     ]
+    ],
+    "saldos": [
+     [
+      "Ropa",
+      30000,
+      1
+     ],
+     [
+      "Tele",
+      100000,
+      10
+     ]
+    ]
+   },
+   "errores": []
+  },
+  "G": {
+   "motor": {
+    "ok": true,
+    "months": 3,
+    "interest": 6545.7,
+    "payoff": {
+     "Tele": 2,
+     "Tarjeta": 3,
+     "Ropa": 3
+    },
+    "cuoOnly": false,
+    "target": "Tarjeta",
+    "rank": [
+     "Tarjeta",
+     "Ropa",
+     "Tele"
+    ],
+    "reparto": [
+     "Tarjeta"
+    ],
+    "mes": [
+     [
+      "Ropa",
+      20000
+     ],
+     [
+      "Tarjeta",
+      30000
+     ],
+     [
+      "Tele",
+      50000
+     ]
+    ],
+    "saldos": [
+     [
+      "Tarjeta",
+      100000,
+      10
+     ],
+     [
+      "Ropa",
+      60000,
+      3
+     ],
+     [
+      "Tele",
+      100000,
+      2
+     ]
+    ]
+   },
+   "whatif_extra_100000": [
+    "Con ₡73,000, Tarjeta queda pagada. Los otros ₡27,000 van a Ropa. Pagás ₡3,546 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡73,000 a Tarjeta y ₡27,000 a Ropa.",
+    {
+     "v": 100000,
+     "P": [
+      true,
+      3,
+      6545.7
+     ],
+     "R": [
+      true,
+      3,
+      3000
+     ]
+    }
+   ],
+   "sim_si_el_resto_va_a_ropa": {
+    "nk": 73000,
+    "resto": 27000,
+    "months": 2,
+    "payoff": {
+     "k": 1,
+     "r": 2,
+     "t": 2
+    }
+   },
+   "errores": []
+  },
+  "tip_oct11": {
+   "tipOfDay": "tip04",
+   "tuplata_tip": "UN CONSEJO Si este mes te sobra plata, ponela en la deuda que va primero en tu plan. Así se termina antes.",
+   "errores": []
+  },
+  "tip_nov18": {
+   "tipOfDay": "tip42",
+   "tuplata_tip": "UN CONSEJO Cuando terminés una deuda, pasá lo que pagabas a la siguiente. Así el plan avanza más rápido.",
+   "errores": []
+  },
+  "recorrido_hoy": [
+   [
+    "1 de 4",
+    "Tu deuda, en horas de trabajo",
+    "Lo que debés, dividido entre lo que ganás por hora. Cada pago trae horas de vuelta a casa."
+   ],
+   [
+    "2 de 4",
+    "Cuando pagués, tocá aquí",
+    "La app no ve tu banco. Así baja tu deuda aquí."
+   ],
+   [
+    "3 de 4",
+    "Hasta tu día de pago",
+    "Es un cálculo: lo que te queda hasta tu día de pago. Tocá «Ver de dónde sale» para ver la cuenta."
+   ],
+   [
+    "4 de 4",
+    "Tu plan está en Deudas",
+    "Abajo están las 4 pantallas. En «Deudas» ves a cuál le toca primero y cuándo terminás."
+   ]
+  ],
+  "deudas_tiene_primero": false,
+  "recorrido_errores": []
+ },
+ "en": {
+  "A": {
+   "motor": {
+    "ok": true,
+    "months": 3,
+    "interest": 0,
+    "payoff": {
+     "Tele": 2,
+     "Ropa": 3
+    },
+    "cuoOnly": true,
+    "target": "Ropa",
+    "rank": [
+     "Ropa",
+     "Tele"
+    ],
+    "reparto": [],
+    "mes": [
+     [
+      "Ropa",
+      20000
+     ],
+     [
+      "Tele",
+      50000
+     ]
+    ],
+    "saldos": [
+     [
+      "Ropa",
+      60000,
+      3
+     ],
+     [
+      "Tele",
+      100000,
+      2
+     ]
+    ]
+   },
+   "deudas": "Debts Everything you are paying back, in one place. How does this screen work? › YOU OWE IN TOTAL ₡160,000 Across 2 debts. See debt by debt › YOUR PLAN ₡70,000 a month, to your debts Your payments ₡70,000 On top ₡0 Each month, in total ₡70,000 You pay ₡70,000 a month: just what is needed. Your installment purchases charge no interest: they end on their own, with their installment. HOW MUCH GOES TO EACH DEBT THIS MONTH Ropa installment · due on the 5th ₡20,000 › Tele installment · due on the 20th ₡50,000 › They add up to ₡70,000, your monthly payment. It is the same list you open on Today with “See the 2 payments this month”. Change my payment What if…? Review my plan step by step Your debts Your installments · ₡70,000 a month The next one ends in November › + Add a debt",
+   "hoy": "Hi Today is Saturday, October 3. How does this screen work? › YOUR NEXT PAYMENT ₡20,000 Ropa Due on the 5th. I paid See the 2 payments this month › Log an extra payment › YOUR DEBT, IN HOURS OF WORK 31 h ₡160,000 · at ₡5,202 per hour of work Hours home 0 h See debt by debt › UNTIL PAYDAY You have ₡430,000 left until the 30th See how it adds up › Your next steps 2 of 4 done 01 Start your emergency savings Even a little. It keeps a surprise from turning into new debt. ›",
+   "shExtra": "Log an extra payment For an extra payment you already made. Keeping money for essentials is a valid choice too. Amount Which debt did it go to? Ropa Tele Your plan suggests Ropa: with that one you finish sooner. Date Save the extra payment",
+   "shExtra_sel": "Ropa",
+   "whatif_extra_45000": [
+    "With ₡40,000, Ropa is paid off. The other ₡5,000 goes to Tele. You pay ₡0 less in interest. The month you finish everything stays the same. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡40,000 to Ropa and ₡5,000 to Tele.",
+    {
+     "v": 45000,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "whatif_extra_65000": [
+    "With ₡40,000, Ropa is paid off. The other ₡25,000 goes to Tele. You pay ₡0 less in interest. The month you finish everything stays the same. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡40,000 to Ropa and ₡25,000 to Tele.",
+    {
+     "v": 65000,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "whatif_extra_80000": [
+    "With ₡40,000, Ropa is paid off. The other ₡40,000 goes to Tele. You pay ₡0 less in interest. The month you finish everything stays the same. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡40,000 to Ropa and ₡40,000 to Tele.",
+    {
+     "v": 80000,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "whatif_extra_300000": [
+    "With ₡90,000 all your debts are paid off. The other ₡210,000 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡40,000 to Ropa and ₡50,000 to Tele.",
+    {
+     "v": 300000,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "whatif_raise_10": [
+    "10% is ₡90,000 more a month. If half goes to the plan (₡45,000), you finish 0 months sooner. The other half is yours.",
+    {
+     "v": 0,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "errores": []
+  },
+  "A100": {
+   "motor": {
+    "ok": true,
+    "months": 3,
+    "interest": 0,
+    "payoff": {
+     "Tele": 2,
+     "Ropa": 3
+    },
+    "cuoOnly": true,
+    "target": "Ropa",
+    "rank": [
+     "Ropa",
+     "Tele"
+    ],
+    "reparto": [],
+    "mes": [
+     [
+      "Ropa",
+      20000
+     ],
+     [
+      "Tele",
+      50000
+     ]
+    ],
+    "saldos": [
+     [
+      "Ropa",
+      60000,
+      3
+     ],
+     [
+      "Tele",
+      100000,
+      2
+     ]
+    ]
+   },
+   "tuplata": "Money What you have left, what to do on payday, and your emergency savings. How does this screen work? › WHAT YOU HAVE LEFT ₡400,000 Per week: about ₡93,000, for what is not in your essentials. YOUR MONTH What comes in each month ₡900,000 › Essentials Home, food, transport and bills −₡400,000 › Your debts Each month, in total −₡100,000 › Set aside your emergency savings In another account or a pocket at your bank what you can › What you have left ₡400,000 The ✓ appears only when you record the payment or what you set aside. EMERGENCY SAVINGS ₡0 No emergency savings yet. Start with what you can: any amount counts. 1 month 2 months 3 months First step: one week ₡92,308 You need ₡92,308 more for the next step. On payday, set aside what you can. I added I used DID YOU KNOW? With a digital signature, you can see your CIC report on SUGEF's website, without going to the bank. YEARLY COSTS The ones that come once a year Car tax, inspection, school start, December gifts. Write them down and we tell you how much to set aside each month. + Add a yearly cost YOUR AGUINALDO Your aguinaldo It arrives by 20 December. Enter the amount you already know. Aguinaldo amount With ₡300,000, I suggest: ₡150,000 to your savings, ₡60,000 to Ropa, and ₡90,000 for you. December is for living too.",
+   "agui": null,
+   "whatif_raise_10": [
+    "10% is ₡90,000 more a month. If half goes to the plan (₡45,000), you finish 0 months sooner. The other half is yours.",
+    {
+     "v": 0,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "whatif_extra_300000": [
+    "With ₡90,000 all your debts are paid off. The other ₡210,000 is yours: put it in your savings. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡40,000 to Ropa and ₡50,000 to Tele.",
+    {
+     "v": 300000,
+     "P": [
+      true,
+      3,
+      0
+     ],
+     "R": [
+      true,
+      3,
+      0
+     ]
+    }
+   ],
+   "errores": []
+  },
+  "B3": {
+   "motor": {
+    "ok": true,
+    "months": 9,
+    "interest": 0,
+    "payoff": {
+     "Tele": 2,
+     "Ropa": 3,
+     "Celular": 9
+    },
+    "cuoOnly": true,
+    "target": "Ropa",
+    "rank": [
+     "Ropa",
+     "Tele",
+     "Celular"
+    ],
+    "reparto": [],
+    "mes": [
+     [
+      "Ropa",
+      20000
+     ],
+     [
+      "Celular",
+      40000
+     ],
+     [
+      "Tele",
+      50000
+     ]
+    ],
+    "saldos": [
+     [
+      "Ropa",
+      60000,
+      3
+     ],
+     [
+      "Tele",
+      100000,
+      2
+     ],
+     [
+      "Celular",
+      360000,
+      9
+     ]
+    ]
+   },
+   "whatif_extra_defecto": [
+    "With ₡90,000, Ropa and Tele are paid off. The other ₡210,000 goes to Celular. You pay ₡0 less in interest. The month you finish everything stays the same. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡40,000 to Ropa, ₡50,000 to Tele, and ₡210,000 to Celular.",
+    {
+     "v": 300000,
+     "P": [
+      true,
+      9,
+      0
+     ],
+     "R": [
+      true,
+      9,
+      0
+     ]
+    }
+   ],
+   "errores": []
+  },
+  "C": {
+   "motor": {
+    "ok": true,
+    "months": 10,
+    "interest": 0,
+    "payoff": {
+     "Ropa": 2,
+     "Tele": 10
+    },
+    "cuoOnly": true,
+    "target": "Ropa",
+    "rank": [
+     "Ropa",
+     "Tele"
+    ],
+    "reparto": [],
+    "mes": [
+     [
+      "Ropa",
+      30000
+     ],
+     [
+      "Tele",
+      10000
+     ]
+    ],
+    "saldos": [
+     [
+      "Ropa",
+      60000,
+      2
+     ],
+     [
+      "Tele",
+      100000,
+      10
+     ]
+    ]
+   },
+   "shExtra": "Log an extra payment For an extra payment you already made. Keeping money for essentials is a valid choice too. Amount Which debt did it go to? Ropa Tele Your plan suggests Ropa: with that one you finish sooner. Date Save the extra payment",
+   "whatif_extra_30000": [
+    "With ₡30,000, Ropa is paid off. You pay ₡0 less in interest. The month you finish everything stays the same. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡30,000 to Ropa.",
+    {
+     "v": 30000,
+     "P": [
+      true,
+      10,
+      0
+     ],
+     "R": [
+      true,
+      10,
+      0
+     ]
+    }
+   ],
+   "whatif_extra_50000": [
+    "With ₡30,000, Ropa is paid off. The other ₡20,000 goes to Tele. You pay ₡0 less in interest. The month you finish everything stays the same. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡30,000 to Ropa and ₡20,000 to Tele.",
+    {
+     "v": 50000,
+     "P": [
+      true,
+      10,
+      0
+     ],
+     "R": [
+      true,
+      10,
+      0
+     ]
+    }
+   ],
+   "errores": []
+  },
+  "G": {
+   "motor": {
+    "ok": true,
+    "months": 3,
+    "interest": 6545.7,
+    "payoff": {
+     "Tele": 2,
+     "Tarjeta": 3,
+     "Ropa": 3
+    },
+    "cuoOnly": false,
+    "target": "Tarjeta",
+    "rank": [
+     "Tarjeta",
+     "Ropa",
+     "Tele"
+    ],
+    "reparto": [
+     "Tarjeta"
+    ],
+    "mes": [
+     [
+      "Ropa",
+      20000
+     ],
+     [
+      "Tarjeta",
+      30000
+     ],
+     [
+      "Tele",
+      50000
+     ]
+    ],
+    "saldos": [
+     [
+      "Tarjeta",
+      100000,
+      10
+     ],
+     [
+      "Ropa",
+      60000,
+      3
+     ],
+     [
+      "Tele",
+      100000,
+      2
+     ]
+    ]
+   },
+   "whatif_extra_100000": [
+    "With ₡73,000, Tarjeta is paid off. The other ₡27,000 goes to Ropa. You pay ₡3,546 less in interest. The month you finish everything stays the same. If that money comes in, log it on Today, under your next payment (“Log an extra payment”), once per debt: ₡73,000 to Tarjeta and ₡27,000 to Ropa.",
+    {
+     "v": 100000,
+     "P": [
+      true,
+      3,
+      6545.7
+     ],
+     "R": [
+      true,
+      3,
+      3000
+     ]
+    }
+   ],
+   "sim_si_el_resto_va_a_ropa": {
+    "nk": 73000,
+    "resto": 27000,
+    "months": 2,
+    "payoff": {
+     "k": 1,
+     "r": 2,
+     "t": 2
+    }
+   },
+   "errores": []
+  },
+  "tip_oct11": {
+   "tipOfDay": "tip04",
+   "tuplata_tip": "A TIP If money is left over this month, put it on the first debt in your plan. That way it ends sooner.",
+   "errores": []
+  },
+  "tip_nov18": {
+   "tipOfDay": "tip42",
+   "tuplata_tip": "A TIP When you finish a debt, move what you were paying to the next one. That way the plan moves faster.",
+   "errores": []
+  },
+  "recorrido_hoy": [
+   [
+    "1 of 4",
+    "Your debt, in hours of work",
+    "What you owe, divided by what you earn per hour. Each payment brings hours back home."
+   ],
+   [
+    "2 of 4",
+    "When you pay, tap here",
+    "The app can't see your bank. This is how your debt goes down here."
+   ],
+   [
+    "3 of 4",
+    "Until payday",
+    "It is an estimate: what you have left until your payday. Tap “See how it adds up” to see the math."
+   ],
+   [
+    "4 of 4",
+    "Your plan is in Debts",
+    "The 4 screens are below. In “Debts” you see which debt goes first and when you finish."
+   ]
+  ],
+  "deudas_tiene_primero": false,
+  "recorrido_errores": []
+ }
+}

@@ -1,0 +1,7 @@
+# Enlaces de artefactos que Wilmer usa. Publicar en ellos pide su permiso (hook .claude/hooks/enlace-de-wilmer.sh).
+# Lo arriesgado se publica primero en un enlace de prueba aparte (CLAUDE.md, regla 12). Un enlace por línea.
+https://claude.ai/artifact/CK7ei7Vd3XkQqp75rb82nx
+https://claude.ai/artifact/BZButdaEDYUjUm6kB3gnjf
+https://claude.ai/artifact/6bbHrxc6VnHYDEmVcHSuRe
+https://claude.ai/artifact/6ppsezodMUVsdcLKcfsiYF
+https://claude.ai/artifact/HnxC8zC8eRqSoAMxddMeC8

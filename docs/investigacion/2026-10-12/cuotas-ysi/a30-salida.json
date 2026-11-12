@@ -1,0 +1,78 @@
+{
+ "es": {
+  "ysi": [
+   "Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia.",
+   {
+    "v": 30000,
+    "P": [
+     true,
+     3,
+     0
+    ],
+    "R": [
+     true,
+     3,
+     0
+    ]
+   }
+  ],
+  "despues": {
+   "ok": true,
+   "months": 2,
+   "interest": 0,
+   "payoff": {
+    "Ropa": 2,
+    "Tele": 2
+   },
+   "cuoOnly": true,
+   "target": "Ropa",
+   "rank": [
+    "Ropa",
+    "Tele"
+   ],
+   "reparto": [],
+   "mes": [
+    [
+     "Ropa",
+     20000
+    ],
+    [
+     "Tele",
+     50000
+    ]
+   ],
+   "saldos": [
+    [
+     "Ropa",
+     30000,
+     2
+    ],
+    [
+     "Tele",
+     100000,
+     2
+    ]
+   ]
+  },
+  "errores": []
+ },
+ "en": {
+  "ysi": [
+   "You pay ₡0 less in interest. The month you finish everything stays the same.",
+   {
+    "v": 30000,
+    "P": [
+     true,
+     3,
+     0
+    ],
+    "R": [
+     true,
+     3,
+     0
+    ]
+   }
+  ],
+  "errores": []
+ }
+}

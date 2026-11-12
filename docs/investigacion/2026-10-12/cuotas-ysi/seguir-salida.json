@@ -1,0 +1,379 @@
+{
+ "B3_300000": {
+  "antes": {
+   "ok": true,
+   "months": 9,
+   "interest": 0,
+   "payoff": {
+    "Tele": 2,
+    "Ropa": 3,
+    "Celular": 9
+   },
+   "cuoOnly": true,
+   "target": "Ropa",
+   "rank": [
+    "Ropa",
+    "Tele",
+    "Celular"
+   ],
+   "reparto": [],
+   "mes": [
+    [
+     "Ropa",
+     20000
+    ],
+    [
+     "Celular",
+     40000
+    ],
+    [
+     "Tele",
+     50000
+    ]
+   ],
+   "saldos": [
+    [
+     "Ropa",
+     60000,
+     3
+    ],
+    [
+     "Tele",
+     100000,
+     2
+    ],
+    [
+     "Celular",
+     360000,
+     9
+    ]
+   ]
+  },
+  "ysi": [
+   "Con ₡90,000 quedan pagadas Ropa y Tele. Los otros ₡210,000 van a Celular. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa, ₡50,000 a Tele y ₡210,000 a Celular.",
+   {
+    "v": 300000,
+    "P": [
+     true,
+     9,
+     0
+    ],
+    "R": [
+     true,
+     9,
+     0
+    ]
+   }
+  ],
+  "despues": {
+   "ok": true,
+   "months": 4,
+   "interest": 0,
+   "payoff": {
+    "Ropa": 1,
+    "Tele": 1,
+    "Celular": 4
+   },
+   "cuoOnly": true,
+   "target": "Ropa",
+   "rank": [
+    "Ropa",
+    "Tele",
+    "Celular"
+   ],
+   "reparto": [],
+   "mes": [
+    [
+     "Ropa",
+     20000
+    ],
+    [
+     "Celular",
+     40000
+    ],
+    [
+     "Tele",
+     50000
+    ]
+   ],
+   "saldos": [
+    [
+     "Ropa",
+     20000,
+     1
+    ],
+    [
+     "Tele",
+     50000,
+     1
+    ],
+    [
+     "Celular",
+     150000,
+     4
+    ]
+   ]
+  },
+  "pagos": [
+   [
+    "r",
+    40000,
+    true
+   ],
+   [
+    "t",
+    50000,
+    true
+   ],
+   [
+    "c",
+    210000,
+    true
+   ]
+  ],
+  "deudas_despues": "Deudas Todo lo que estás pagando, en un solo lugar. ¿Cómo funciona esta pantalla? › DEBÉS EN TOTAL ₡220,000 En 3 deudas. Ver deuda por deuda › TU PLAN ₡110,000 al mes, a tus deudas Tus pagos ₡110,000 Lo de más ₡0 Al mes, en total ₡110,000 Pagás ₡110,000 al mes: justo lo necesario. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota. CUÁNTO VA A CADA DEUDA ESTE MES Ropa con esto queda en cero · toca pagar el 5 ₡20,000 › Celular cuota · toca pagar el 12 ₡40,000 › Tele con esto queda en cero · toca pagar el 20 ₡50,000 › Suman ₡110,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes». Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Tus ",
+  "errores": []
+ },
+ "G_100000": {
+  "antes": {
+   "ok": true,
+   "months": 3,
+   "interest": 6545.7,
+   "payoff": {
+    "Tele": 2,
+    "Tarjeta": 3,
+    "Ropa": 3
+   },
+   "cuoOnly": false,
+   "target": "Tarjeta",
+   "rank": [
+    "Tarjeta",
+    "Ropa",
+    "Tele"
+   ],
+   "reparto": [
+    "Tarjeta"
+   ],
+   "mes": [
+    [
+     "Ropa",
+     20000
+    ],
+    [
+     "Tarjeta",
+     30000
+    ],
+    [
+     "Tele",
+     50000
+    ]
+   ],
+   "saldos": [
+    [
+     "Tarjeta",
+     100000,
+     10
+    ],
+    [
+     "Ropa",
+     60000,
+     3
+    ],
+    [
+     "Tele",
+     100000,
+     2
+    ]
+   ]
+  },
+  "ysi": [
+   "Con ₡73,000, Tarjeta queda pagada. Los otros ₡27,000 van a Ropa. Pagás ₡3,546 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡73,000 a Tarjeta y ₡27,000 a Ropa.",
+   {
+    "v": 100000,
+    "P": [
+     true,
+     3,
+     6545.7
+    ],
+    "R": [
+     true,
+     3,
+     3000
+    ]
+   }
+  ],
+  "despues": {
+   "ok": true,
+   "months": 2,
+   "interest": 810,
+   "payoff": {
+    "Tarjeta": 1,
+    "Ropa": 2,
+    "Tele": 2
+   },
+   "cuoOnly": false,
+   "target": "Tarjeta",
+   "rank": [
+    "Tarjeta",
+    "Ropa",
+    "Tele"
+   ],
+   "reparto": [
+    "Tarjeta"
+   ],
+   "mes": [
+    [
+     "Ropa",
+     20000
+    ],
+    [
+     "Tarjeta",
+     27810
+    ],
+    [
+     "Tele",
+     50000
+    ]
+   ],
+   "saldos": [
+    [
+     "Tarjeta",
+     27000,
+     3
+    ],
+    [
+     "Ropa",
+     33000,
+     2
+    ],
+    [
+     "Tele",
+     100000,
+     2
+    ]
+   ]
+  },
+  "pagos": [
+   [
+    "k",
+    73000,
+    true
+   ],
+   [
+    "r",
+    27000,
+    true
+   ]
+  ],
+  "deudas_despues": "Deudas Todo lo que estás pagando, en un solo lugar. ¿Cómo funciona esta pantalla? › DEBÉS EN TOTAL ₡160,000 En 3 deudas. Ver deuda por deuda › TU PLAN ₡100,000 al mes, a tus deudas Tus pagos ₡80,000 Lo de más ₡20,000 Al mes, en total ₡100,000 Pagás ₡100,000 al mes: ₡20,000 más que tus pagos. Eso de más va a una sola deuda a la vez. Primero Tarjeta, la única que cobra intereses. Queda en cero en 1 mes. CUÁL VA PRIMERO La más pequeña primero La más cara primero Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta hasta que quede en cero, y tus compras a cuotas se terminan solas, con su cuota. ¿Por qué este orden? › CUÁNTO VA A CADA DEUDA ESTE MES Ropa cuota · toca pagar el 5 ₡2",
+  "errores": []
+ },
+ "C_50000": {
+  "antes": {
+   "ok": true,
+   "months": 10,
+   "interest": 0,
+   "payoff": {
+    "Ropa": 2,
+    "Tele": 10
+   },
+   "cuoOnly": true,
+   "target": "Ropa",
+   "rank": [
+    "Ropa",
+    "Tele"
+   ],
+   "reparto": [],
+   "mes": [
+    [
+     "Ropa",
+     30000
+    ],
+    [
+     "Tele",
+     10000
+    ]
+   ],
+   "saldos": [
+    [
+     "Ropa",
+     60000,
+     2
+    ],
+    [
+     "Tele",
+     100000,
+     10
+    ]
+   ]
+  },
+  "ysi": [
+   "Con ₡30,000, Ropa queda pagada. Los otros ₡20,000 van a Tele. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡30,000 a Ropa y ₡20,000 a Tele.",
+   {
+    "v": 50000,
+    "P": [
+     true,
+     10,
+     0
+    ],
+    "R": [
+     true,
+     10,
+     0
+    ]
+   }
+  ],
+  "despues": {
+   "ok": true,
+   "months": 8,
+   "interest": 0,
+   "payoff": {
+    "Ropa": 1,
+    "Tele": 8
+   },
+   "cuoOnly": true,
+   "target": "Ropa",
+   "rank": [
+    "Ropa",
+    "Tele"
+   ],
+   "reparto": [],
+   "mes": [
+    [
+     "Ropa",
+     30000
+    ],
+    [
+     "Tele",
+     10000
+    ]
+   ],
+   "saldos": [
+    [
+     "Ropa",
+     30000,
+     1
+    ],
+    [
+     "Tele",
+     80000,
+     8
+    ]
+   ]
+  },
+  "pagos": [
+   [
+    "r",
+    30000,
+    true
+   ],
+   [
+    "t",
+    20000,
+    true
+   ]
+  ],
+  "deudas_despues": "Deudas Todo lo que estás pagando, en un solo lugar. ¿Cómo funciona esta pantalla? › DEBÉS EN TOTAL ₡110,000 En 2 deudas. Ver deuda por deuda › TU PLAN ₡40,000 al mes, a tus deudas Tus pagos ₡40,000 Lo de más ₡0 Al mes, en total ₡40,000 Pagás ₡40,000 al mes: justo lo necesario. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota. CUÁNTO VA A CADA DEUDA ESTE MES Ropa con esto queda en cero · toca pagar el 5 ₡30,000 › Tele cuota · toca pagar el 20 ₡10,000 › Suman ₡40,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes». Cambiar mi pago ¿Y si…? Revisar mi plan paso a paso Tus deudas Tus cuotas · ₡40,000 al mes La próxima termina en octubre ",
+  "errores": []
+ }
+}

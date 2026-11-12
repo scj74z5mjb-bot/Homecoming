@@ -1,0 +1,83 @@
+import os as _os
+APP=_os.environ.get('APP') or 'file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
+# v7.51 · EN-03-T1 (docs/investigacion/2026-09-30/ingles/03-deudas-plan.md, T1; LEEME sección 4).
+# Después de «Ya pagué», la tarjeta «Lo que sigue» (con «Me cayó plata extra») volvía solo al recargar: justPaid nunca
+# bajaba. Ahora:
+#  · justo después del pago, sin tarjeta y con consejo (spec 6b, línea 81), y el consejo se queda mientras no cambiés
+#    de pestaña (tocar el tema o un render(true), como el del respaldo, no lo borra);
+#  · al volver a Hoy desde otra pestaña, la tarjeta vuelve con «Ya pagué» y «Me cayó plata extra», sin consejo;
+#  · el tarrito de Progreso rueda después de cada pago (spec 6h, línea 613), aunque hayás vuelto a Hoy antes de abrirlo,
+#    y rueda una vez por pago, no en cada visita.
+# Falla con v7.50. Usa assert y reloj fijo.
+import asyncio,json
+from playwright.async_api import async_playwright
+
+async def main():
+  R={}
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path=CHROME)
+    async def nueva(lang='es',W=390,H=844,clock='2026-10-02T10:00:00-06:00'):
+      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,locale='es-CR'); pg=await ctx.new_page(); errs=[]
+      await pg.clock.install(time=clock)
+      pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+      await pg.goto(APP); await pg.wait_for_timeout(400)
+      await pg.evaluate("loadDemo('base');S.toured=true;S.lang=%s;save();render()"%json.dumps(lang)); await pg.wait_for_timeout(300)
+      return ctx,pg,errs
+    async def mira(pg):
+      return await pg.evaluate("""({tab,justPaid,
+        extra:document.querySelectorAll('#view [data-action=extra]').length,
+        focus:document.querySelectorAll('#view .focus-card').length,
+        focusPay:document.querySelectorAll('#view .focus-card [data-action=pay]').length,
+        pendientes:document.querySelectorAll('#payList [data-action=pay]').length,
+        tip:!!document.getElementById('tipCard'),
+        reels:document.querySelectorAll('#view .reel').length})""")
+    async def ir(pg,tb,espera=120):
+      # toque real en la barra de pestañas; se mide antes de que los carretes terminen (1,9 s)
+      await pg.click('#nav [data-tab=%s]'%tb); await pg.wait_for_timeout(espera); return await mira(pg)
+    async def pagar(pg):
+      await pg.click('#payList [data-action=pay]'); await pg.wait_for_timeout(300)
+      await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700); return await mira(pg)
+    calma=lambda pg: pg.wait_for_timeout(2100)  # deja aterrizar los carretes
+    allerr=[]
+    for lang in ('es','en'):
+      ctx,pg,errs=await nueva(lang); r={}
+      # Progreso y Hoy ya abiertos en la sesión: sin pago no volverían a rodar
+      await ir(pg,'progress'); await calma(pg); await ir(pg,'today'); await calma(pg)
+      r['antes']=antes=await mira(pg)
+      assert antes['tab']=='today' and antes['extra']==1 and antes['focusPay']==1 and antes['pendientes']>=2 and not antes['tip'],antes
+      # 1 · «Ya pagué» en la primera fila del mes: tarjeta fuera, consejo, Hoy rueda
+      r['recien']=x=await pagar(pg)
+      assert x['tip'] and x['focus']==0 and x['extra']==0 and x['reels']>0 and x['pendientes']>=1,x
+      # 2 · tocar el tema y un render(true) (como el del respaldo) no cambian de pestaña: el consejo se queda
+      await pg.click('[data-action=theme]'); await pg.wait_for_timeout(300); r['tema']=x=await mira(pg)
+      assert x['tip'] and x['focus']==0,x
+      await pg.evaluate("render(true)"); await pg.wait_for_timeout(200); r['render_true']=x=await mira(pg)
+      assert x['tip'] and x['focus']==0,x
+      await calma(pg)
+      # 3 · el tarrito de Progreso rueda después del pago (spec 6h)
+      r['progreso']=x=await ir(pg,'progress'); assert x['reels']>0,x
+      await calma(pg)
+      # 4 · de vuelta en Hoy: tarjeta con «Ya pagué» y «Me cayó plata extra», sin consejo
+      r['vuelta']=x=await ir(pg,'today')
+      assert x['focus']==1 and x['focusPay']==1 and x['extra']==1 and not x['tip'] and x['justPaid'] is False,x
+      r['extra_en_app']=await pg.evaluate("document.querySelectorAll('[data-action=extra]').length"); assert r['extra_en_app']==1,r
+      await calma(pg)
+      # 5 · segundo pago: el consejo sale otra vez, una vez
+      r['pago2']=x=await pagar(pg); assert x['tip'] and x['focus']==0 and x['reels']>0,x
+      await calma(pg); await ir(pg,'debts'); await calma(pg)
+      r['vuelta2']=x=await ir(pg,'today'); assert not x['tip'] and x['extra']==1 and x['focus']==1,x
+      await calma(pg)
+      # 6 · Progreso rueda aunque se haya vuelto a Hoy antes de abrirlo, y una sola vez por pago
+      r['progreso2']=x=await ir(pg,'progress'); assert x['reels']>0,x
+      await calma(pg); await ir(pg,'debts'); await calma(pg)
+      r['progreso2_otra_vez']=x=await ir(pg,'progress'); assert x['reels']==0,x
+      # 7 · recargar en Hoy: igual que al volver
+      await ir(pg,'today'); await pg.reload(); await pg.wait_for_timeout(600)
+      r['recarga']=x=await mira(pg); assert x['extra']==1 and x['focus']==1 and not x['tip'],x
+      R[lang]=r; allerr+=errs; await ctx.close()
+    R['errores']=allerr
+    assert not allerr,allerr
+    await b.close()
+  print(json.dumps(R,ensure_ascii=False,indent=1))
+asyncio.run(main())

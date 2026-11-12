@@ -1,0 +1,6 @@
+# Capturas que generan las pruebas: no se suben
+pruebas/*.png
+__pycache__/
+node_modules/
+.claude/settings.local.json
+.claude/worktrees/

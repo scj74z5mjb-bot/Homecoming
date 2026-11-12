@@ -1,0 +1,3106 @@
+[
+ {
+  "caso": "conmes",
+  "lang": "es",
+  "W": 320,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_es_320_light.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 Ahorro al mes ₡60,000 Llegás Ago. 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 203.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 245.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 294.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 336.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡60,000",
+    "top": 384.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 426.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Ago. 2027",
+    "top": 475.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 517.4,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "es",
+  "W": 320,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_es_320_light.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 El día de pago, apartá lo que puedas.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 310,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 352,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 400.5,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 442.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "es",
+  "W": 320,
+  "theme": "light",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_es_320_light.png",
+  "titulo": "Tres meses: listo",
+  "texto": "Tres meses: listo ₡2,400,000 Tenés hoy ₡2,500,000 3.1 meses de lo básico Siguiente meta 6 meses",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡2,500,000",
+    "top": 353.4,
+    "h": 102.1,
+    "w": 274,
+    "numTop": 395.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Siguiente meta",
+    "val": "6 meses",
+    "top": 463.5,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 505.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "semana",
+  "lang": "es",
+  "W": 320,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/semana_es_320_light.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡184,616 Tenés hoy ₡0 Te faltan ₡184,616 Ahorro al mes ₡10,000 Llegás May. 2028",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 203.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 245.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡184,616",
+    "top": 294.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 336.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡10,000",
+    "top": 384.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 426.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "May. 2028",
+    "top": 475.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 517.4,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "largo",
+  "lang": "es",
+  "W": 320,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/largo_es_320_light.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡227,920,228 Tenés hoy ₡0 Te faltan ₡227,920,228 Ahorro al mes ₡1,234,567 Llegás Mar. 2042",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 203.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 245.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡227,920,228",
+    "top": 294.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 336.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡1,234,567",
+    "top": 384.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 426.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Mar. 2042",
+    "top": 475.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 517.4,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "conmes",
+  "lang": "en",
+  "W": 320,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_en_320_light.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 Savings a month ₡60,000 You get there Aug 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 203.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 245.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 294.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 336.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Savings a month",
+    "val": "₡60,000",
+    "top": 384.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 426.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "You get there",
+    "val": "Aug 2027",
+    "top": 475.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 517.4,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "en",
+  "W": 320,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_en_320_light.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 On payday, set aside what you can.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 335.5,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 377.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 426,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 468,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "en",
+  "W": 320,
+  "theme": "light",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_en_320_light.png",
+  "titulo": "Three months: done",
+  "texto": "Three months: done ₡2,400,000 You have today ₡2,500,000 3.1 months of essentials Next goal 6 months",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡2,500,000",
+    "top": 353.4,
+    "h": 102.1,
+    "w": 274,
+    "numTop": 395.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Next goal",
+    "val": "6 months",
+    "top": 463.5,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 505.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "errores": [],
+  "W": 320,
+  "theme": "light"
+ },
+ {
+  "caso": "conmes",
+  "lang": "es",
+  "W": 360,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_es_360_light.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 Ahorro al mes ₡60,000 Llegás Ago. 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡60,000",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Ago. 2027",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "es",
+  "W": 360,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_es_360_light.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 El día de pago, apartá lo que puedas.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 598,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 640,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 598,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 640,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "es",
+  "W": 360,
+  "theme": "light",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_es_360_light.png",
+  "titulo": "Tres meses: listo",
+  "texto": "Tres meses: listo ₡2,400,000 Tenés hoy ₡2,500,000 3.1 meses de lo básico Siguiente meta 6 meses",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡2,500,000",
+    "top": 596.3,
+    "h": 121.7,
+    "w": 153,
+    "numTop": 638.3,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Siguiente meta",
+    "val": "6 meses",
+    "top": 596.3,
+    "h": 121.7,
+    "w": 153,
+    "numTop": 638.3,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "semana",
+  "lang": "es",
+  "W": 360,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/semana_es_360_light.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡184,616 Tenés hoy ₡0 Te faltan ₡184,616 Ahorro al mes ₡10,000 Llegás May. 2028",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡184,616",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡10,000",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "May. 2028",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "largo",
+  "lang": "es",
+  "W": 360,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/largo_es_360_light.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡227,920,228 Tenés hoy ₡0 Te faltan ₡227,920,228 Ahorro al mes ₡1,234,567 Llegás Mar. 2042",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡227,920,228",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "18px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡1,234,567",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Mar. 2042",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "conmes",
+  "lang": "en",
+  "W": 360,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_en_360_light.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 Savings a month ₡60,000 You get there Aug 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 524,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 566,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 524,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 566,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Savings a month",
+    "val": "₡60,000",
+    "top": 614.5,
+    "h": 103.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "You get there",
+    "val": "Aug 2027",
+    "top": 614.5,
+    "h": 103.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "en",
+  "W": 360,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_en_360_light.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 On payday, set aside what you can.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 598,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 640,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 598,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 640,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "en",
+  "W": 360,
+  "theme": "light",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_en_360_light.png",
+  "titulo": "Three months: done",
+  "texto": "Three months: done ₡2,400,000 You have today ₡2,500,000 3.1 months of essentials Next goal 6 months",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡2,500,000",
+    "top": 596.3,
+    "h": 121.7,
+    "w": 153,
+    "numTop": 638.3,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Next goal",
+    "val": "6 months",
+    "top": 596.3,
+    "h": 121.7,
+    "w": 153,
+    "numTop": 638.3,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "errores": [],
+  "W": 360,
+  "theme": "light"
+ },
+ {
+  "caso": "conmes",
+  "lang": "es",
+  "W": 390,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_es_390_light.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 Ahorro al mes ₡60,000 Llegás Ago. 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡60,000",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Ago. 2027",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "es",
+  "W": 390,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_es_390_light.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 El día de pago, apartá lo que puedas.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 698,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 742,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 698,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 742,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "es",
+  "W": 390,
+  "theme": "light",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_es_390_light.png",
+  "titulo": "Tres meses: listo",
+  "texto": "Tres meses: listo ₡2,400,000 Tenés hoy ₡2,500,000 3.1 meses de lo básico Siguiente meta 6 meses",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡2,500,000",
+    "top": 696.3,
+    "h": 125.7,
+    "w": 166,
+    "numTop": 740.3,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Siguiente meta",
+    "val": "6 meses",
+    "top": 696.3,
+    "h": 125.7,
+    "w": 166,
+    "numTop": 740.3,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "semana",
+  "lang": "es",
+  "W": 390,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/semana_es_390_light.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡184,616 Tenés hoy ₡0 Te faltan ₡184,616 Ahorro al mes ₡10,000 Llegás May. 2028",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡184,616",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡10,000",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "May. 2028",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "largo",
+  "lang": "es",
+  "W": 390,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/largo_es_390_light.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡227,920,228 Tenés hoy ₡0 Te faltan ₡227,920,228 Ahorro al mes ₡1,234,567 Llegás Mar. 2042",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡227,920,228",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "18px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡1,234,567",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Mar. 2042",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "conmes",
+  "lang": "en",
+  "W": 390,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_en_390_light.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 Savings a month ₡60,000 You get there Aug 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Savings a month",
+    "val": "₡60,000",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "You get there",
+    "val": "Aug 2027",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "en",
+  "W": 390,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_en_390_light.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 On payday, set aside what you can.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 698,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 742,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 698,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 742,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "en",
+  "W": 390,
+  "theme": "light",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_en_390_light.png",
+  "titulo": "Three months: done",
+  "texto": "Three months: done ₡2,400,000 You have today ₡2,500,000 3.1 months of essentials Next goal 6 months",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡2,500,000",
+    "top": 696.3,
+    "h": 125.7,
+    "w": 166,
+    "numTop": 740.3,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Next goal",
+    "val": "6 months",
+    "top": 696.3,
+    "h": 125.7,
+    "w": 166,
+    "numTop": 740.3,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "errores": [],
+  "W": 390,
+  "theme": "light"
+ },
+ {
+  "caso": "conmes",
+  "lang": "es",
+  "W": 440,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_es_440_light.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 Ahorro al mes ₡60,000 Llegás Ago. 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡60,000",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Ago. 2027",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "es",
+  "W": 440,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_es_440_light.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 El día de pago, apartá lo que puedas.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 810,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 854,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 810,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 854,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "es",
+  "W": 440,
+  "theme": "light",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_es_440_light.png",
+  "titulo": "Tres meses: listo",
+  "texto": "Tres meses: listo ₡2,400,000 Tenés hoy ₡2,500,000 3.1 meses de lo básico Siguiente meta 6 meses",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡2,500,000",
+    "top": 827.9,
+    "h": 106.1,
+    "w": 191,
+    "numTop": 871.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Siguiente meta",
+    "val": "6 meses",
+    "top": 827.9,
+    "h": 106.1,
+    "w": 191,
+    "numTop": 871.9,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "semana",
+  "lang": "es",
+  "W": 440,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/semana_es_440_light.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡184,616 Tenés hoy ₡0 Te faltan ₡184,616 Ahorro al mes ₡10,000 Llegás May. 2028",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡184,616",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡10,000",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "May. 2028",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "largo",
+  "lang": "es",
+  "W": 440,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/largo_es_440_light.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡227,920,228 Tenés hoy ₡0 Te faltan ₡227,920,228 Ahorro al mes ₡1,234,567 Llegás Mar. 2042",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡227,920,228",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡1,234,567",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Mar. 2042",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "conmes",
+  "lang": "en",
+  "W": 440,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_en_440_light.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 Savings a month ₡60,000 You get there Aug 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Savings a month",
+    "val": "₡60,000",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "You get there",
+    "val": "Aug 2027",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "en",
+  "W": 440,
+  "theme": "light",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_en_440_light.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 On payday, set aside what you can.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 810,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 854,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 810,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 854,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "en",
+  "W": 440,
+  "theme": "light",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_en_440_light.png",
+  "titulo": "Three months: done",
+  "texto": "Three months: done ₡2,400,000 You have today ₡2,500,000 3.1 months of essentials Next goal 6 months",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡2,500,000",
+    "top": 827.9,
+    "h": 106.1,
+    "w": 191,
+    "numTop": 871.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Next goal",
+    "val": "6 months",
+    "top": 827.9,
+    "h": 106.1,
+    "w": 191,
+    "numTop": 871.9,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "errores": [],
+  "W": 440,
+  "theme": "light"
+ },
+ {
+  "caso": "conmes",
+  "lang": "es",
+  "W": 320,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_es_320_dark.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 Ahorro al mes ₡60,000 Llegás Ago. 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 203.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 245.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 294.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 336.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡60,000",
+    "top": 384.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 426.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Ago. 2027",
+    "top": 475.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 517.4,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "es",
+  "W": 320,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_es_320_dark.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 El día de pago, apartá lo que puedas.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 310,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 352,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 400.5,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 442.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "es",
+  "W": 320,
+  "theme": "dark",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_es_320_dark.png",
+  "titulo": "Tres meses: listo",
+  "texto": "Tres meses: listo ₡2,400,000 Tenés hoy ₡2,500,000 3.1 meses de lo básico Siguiente meta 6 meses",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡2,500,000",
+    "top": 353.4,
+    "h": 102.1,
+    "w": 274,
+    "numTop": 395.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Siguiente meta",
+    "val": "6 meses",
+    "top": 463.5,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 505.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "semana",
+  "lang": "es",
+  "W": 320,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/semana_es_320_dark.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡184,616 Tenés hoy ₡0 Te faltan ₡184,616 Ahorro al mes ₡10,000 Llegás May. 2028",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 203.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 245.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡184,616",
+    "top": 294.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 336.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡10,000",
+    "top": 384.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 426.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "May. 2028",
+    "top": 475.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 517.4,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "largo",
+  "lang": "es",
+  "W": 320,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/largo_es_320_dark.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡227,920,228 Tenés hoy ₡0 Te faltan ₡227,920,228 Ahorro al mes ₡1,234,567 Llegás Mar. 2042",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 203.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 245.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡227,920,228",
+    "top": 294.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 336.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡1,234,567",
+    "top": 384.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 426.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Mar. 2042",
+    "top": 475.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 517.4,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "conmes",
+  "lang": "en",
+  "W": 320,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_en_320_dark.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 Savings a month ₡60,000 You get there Aug 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 203.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 245.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 294.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 336.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Savings a month",
+    "val": "₡60,000",
+    "top": 384.9,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 426.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "You get there",
+    "val": "Aug 2027",
+    "top": 475.4,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 517.4,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "en",
+  "W": 320,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_en_320_dark.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 On payday, set aside what you can.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 335.5,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 377.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 426,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 468,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "en",
+  "W": 320,
+  "theme": "dark",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_en_320_dark.png",
+  "titulo": "Three months: done",
+  "texto": "Three months: done ₡2,400,000 You have today ₡2,500,000 3.1 months of essentials Next goal 6 months",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡2,500,000",
+    "top": 353.4,
+    "h": 102.1,
+    "w": 274,
+    "numTop": 395.4,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Next goal",
+    "val": "6 months",
+    "top": 463.5,
+    "h": 82.5,
+    "w": 274,
+    "numTop": 505.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   1,
+   1
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "errores": [],
+  "W": 320,
+  "theme": "dark"
+ },
+ {
+  "caso": "conmes",
+  "lang": "es",
+  "W": 360,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_es_360_dark.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 Ahorro al mes ₡60,000 Llegás Ago. 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡60,000",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Ago. 2027",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "es",
+  "W": 360,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_es_360_dark.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 El día de pago, apartá lo que puedas.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 598,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 640,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 598,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 640,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "es",
+  "W": 360,
+  "theme": "dark",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_es_360_dark.png",
+  "titulo": "Tres meses: listo",
+  "texto": "Tres meses: listo ₡2,400,000 Tenés hoy ₡2,500,000 3.1 meses de lo básico Siguiente meta 6 meses",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡2,500,000",
+    "top": 596.3,
+    "h": 121.7,
+    "w": 153,
+    "numTop": 638.3,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Siguiente meta",
+    "val": "6 meses",
+    "top": 596.3,
+    "h": 121.7,
+    "w": 153,
+    "numTop": 638.3,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "semana",
+  "lang": "es",
+  "W": 360,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/semana_es_360_dark.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡184,616 Tenés hoy ₡0 Te faltan ₡184,616 Ahorro al mes ₡10,000 Llegás May. 2028",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡184,616",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡10,000",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "May. 2028",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "largo",
+  "lang": "es",
+  "W": 360,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/largo_es_360_dark.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡227,920,228 Tenés hoy ₡0 Te faltan ₡227,920,228 Ahorro al mes ₡1,234,567 Llegás Mar. 2042",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡227,920,228",
+    "top": 545,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 587,
+    "numFs": "18px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡1,234,567",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Mar. 2042",
+    "top": 635.5,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "conmes",
+  "lang": "en",
+  "W": 360,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_en_360_dark.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 Savings a month ₡60,000 You get there Aug 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 524,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 566,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 524,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 566,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Savings a month",
+    "val": "₡60,000",
+    "top": 614.5,
+    "h": 103.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "You get there",
+    "val": "Aug 2027",
+    "top": 614.5,
+    "h": 103.5,
+    "w": 153,
+    "numTop": 677.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "en",
+  "W": 360,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_en_360_dark.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 On payday, set aside what you can.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 598,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 640,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 598,
+    "h": 82.5,
+    "w": 153,
+    "numTop": 640,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "en",
+  "W": 360,
+  "theme": "dark",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_en_360_dark.png",
+  "titulo": "Three months: done",
+  "texto": "Three months: done ₡2,400,000 You have today ₡2,500,000 3.1 months of essentials Next goal 6 months",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡2,500,000",
+    "top": 596.3,
+    "h": 121.7,
+    "w": 153,
+    "numTop": 638.3,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Next goal",
+    "val": "6 months",
+    "top": 596.3,
+    "h": 121.7,
+    "w": 153,
+    "numTop": 638.3,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "errores": [],
+  "W": 360,
+  "theme": "dark"
+ },
+ {
+  "caso": "conmes",
+  "lang": "es",
+  "W": 390,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_es_390_dark.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 Ahorro al mes ₡60,000 Llegás Ago. 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡60,000",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Ago. 2027",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "es",
+  "W": 390,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_es_390_dark.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 El día de pago, apartá lo que puedas.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 698,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 742,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 698,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 742,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "es",
+  "W": 390,
+  "theme": "dark",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_es_390_dark.png",
+  "titulo": "Tres meses: listo",
+  "texto": "Tres meses: listo ₡2,400,000 Tenés hoy ₡2,500,000 3.1 meses de lo básico Siguiente meta 6 meses",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡2,500,000",
+    "top": 696.3,
+    "h": 125.7,
+    "w": 166,
+    "numTop": 740.3,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Siguiente meta",
+    "val": "6 meses",
+    "top": 696.3,
+    "h": 125.7,
+    "w": 166,
+    "numTop": 740.3,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "semana",
+  "lang": "es",
+  "W": 390,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/semana_es_390_dark.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡184,616 Tenés hoy ₡0 Te faltan ₡184,616 Ahorro al mes ₡10,000 Llegás May. 2028",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡184,616",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡10,000",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "May. 2028",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "largo",
+  "lang": "es",
+  "W": 390,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/largo_es_390_dark.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡227,920,228 Tenés hoy ₡0 Te faltan ₡227,920,228 Ahorro al mes ₡1,234,567 Llegás Mar. 2042",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡227,920,228",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "18px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡1,234,567",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Mar. 2042",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "conmes",
+  "lang": "en",
+  "W": 390,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_en_390_dark.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 Savings a month ₡60,000 You get there Aug 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 637,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 681,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Savings a month",
+    "val": "₡60,000",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "You get there",
+    "val": "Aug 2027",
+    "top": 735.5,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 779.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "en",
+  "W": 390,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_en_390_dark.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 On payday, set aside what you can.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 698,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 742,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 698,
+    "h": 86.5,
+    "w": 166,
+    "numTop": 742,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "en",
+  "W": 390,
+  "theme": "dark",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_en_390_dark.png",
+  "titulo": "Three months: done",
+  "texto": "Three months: done ₡2,400,000 You have today ₡2,500,000 3.1 months of essentials Next goal 6 months",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡2,500,000",
+    "top": 696.3,
+    "h": 125.7,
+    "w": 166,
+    "numTop": 740.3,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Next goal",
+    "val": "6 months",
+    "top": 696.3,
+    "h": 125.7,
+    "w": 166,
+    "numTop": 740.3,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "errores": [],
+  "W": 390,
+  "theme": "dark"
+ },
+ {
+  "caso": "conmes",
+  "lang": "es",
+  "W": 440,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_es_440_dark.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 Ahorro al mes ₡60,000 Llegás Ago. 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡60,000",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Ago. 2027",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "es",
+  "W": 440,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_es_440_dark.png",
+  "titulo": "Siguiente paso: tres meses",
+  "texto": "Siguiente paso: tres meses ₡2,400,000 Tenés hoy ₡1,800,000 Te faltan ₡600,000 El día de pago, apartá lo que puedas.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡1,800,000",
+    "top": 810,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 854,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡600,000",
+    "top": 810,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 854,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "es",
+  "W": 440,
+  "theme": "dark",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_es_440_dark.png",
+  "titulo": "Tres meses: listo",
+  "texto": "Tres meses: listo ₡2,400,000 Tenés hoy ₡2,500,000 3.1 meses de lo básico Siguiente meta 6 meses",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡2,500,000",
+    "top": 827.9,
+    "h": 106.1,
+    "w": 191,
+    "numTop": 871.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Siguiente meta",
+    "val": "6 meses",
+    "top": 827.9,
+    "h": 106.1,
+    "w": 191,
+    "numTop": 871.9,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "semana",
+  "lang": "es",
+  "W": 440,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/semana_es_440_dark.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡184,616 Tenés hoy ₡0 Te faltan ₡184,616 Ahorro al mes ₡10,000 Llegás May. 2028",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡184,616",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡10,000",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "May. 2028",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "largo",
+  "lang": "es",
+  "W": 440,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/largo_es_440_dark.png",
+  "titulo": "Primer paso: una semana",
+  "texto": "Primer paso: una semana ₡227,920,228 Tenés hoy ₡0 Te faltan ₡227,920,228 Ahorro al mes ₡1,234,567 Llegás Mar. 2042",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "Tenés hoy",
+    "val": "₡0",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Te faltan",
+    "val": "₡227,920,228",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Ahorro al mes",
+    "val": "₡1,234,567",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Llegás",
+    "val": "Mar. 2042",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "conmes",
+  "lang": "en",
+  "W": 440,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/conmes_en_440_dark.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 Savings a month ₡60,000 You get there Aug 2027",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 749,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 793,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Savings a month",
+    "val": "₡60,000",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   },
+   {
+    "rot": "You get there",
+    "val": "Aug 2027",
+    "top": 847.5,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 891.5,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2,
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "sinmes",
+  "lang": "en",
+  "W": 440,
+  "theme": "dark",
+  "por_la_cajita": true,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/sinmes_en_440_dark.png",
+  "titulo": "Next step: three months",
+  "texto": "Next step: three months ₡2,400,000 You have today ₡1,800,000 Still to go ₡600,000 On payday, set aside what you can.",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡1,800,000",
+    "top": 810,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 854,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Still to go",
+    "val": "₡600,000",
+    "top": 810,
+    "h": 86.5,
+    "w": 191,
+    "numTop": 854,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "caso": "cumplida",
+  "lang": "en",
+  "W": 440,
+  "theme": "dark",
+  "por_la_cajita": false,
+  "foto": "/tmp/claude-0/-home-user-Homecoming/8f4071d8-dc8b-59b7-85e0-6756f5ff21e9/scratchpad/cajitas-barrido/fotos/sigpaso/despues_angosta/cumplida_en_440_dark.png",
+  "titulo": "Three months: done",
+  "texto": "Three months: done ₡2,400,000 You have today ₡2,500,000 3.1 months of essentials Next goal 6 months",
+  "fuera": [],
+  "cortado": [],
+  "filas": [
+   {
+    "rot": "You have today",
+    "val": "₡2,500,000",
+    "top": 827.9,
+    "h": 106.1,
+    "w": 191,
+    "numTop": 871.9,
+    "numFs": "22px"
+   },
+   {
+    "rot": "Next goal",
+    "val": "6 months",
+    "top": 827.9,
+    "h": 106.1,
+    "w": 191,
+    "numTop": 871.9,
+    "numFs": "22px"
+   }
+  ],
+  "mismo_alto": true,
+  "numeros_alineados": true,
+  "por_fila": [
+   2
+  ],
+  "pagina_desborda": false
+ },
+ {
+  "errores": [],
+  "W": 440,
+  "theme": "dark"
+ }
+]

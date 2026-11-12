@@ -1,0 +1,56 @@
+{
+ "caso": "A40_v758",
+ "lang": "es",
+ "extra": 40000,
+ "plan_antes": {
+  "ok": true,
+  "months": 3,
+  "interest": 0,
+  "payoff": {
+   "tele": 2,
+   "ropa": 3
+  }
+ },
+ "motor_oneTime": {
+  "months": 2,
+  "interest": 0
+ },
+ "ysi_frase": "Con ₡40,000, Ropa queda pagada. Terminás 1 mes antes y pagás ₡0 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa.",
+ "ysi_how": "Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa.",
+ "partes_leidas": [
+  [
+   "Ropa",
+   40000
+  ]
+ ],
+ "saldos_despues": [
+  [
+   "Ropa",
+   20000
+  ],
+  [
+   "Tele",
+   100000
+  ]
+ ],
+ "plan_despues": {
+  "ok": true,
+  "months": 2,
+  "interest": 0,
+  "payoff": {
+   "ropa": 1,
+   "tele": 2
+  }
+ },
+ "ysi_despues": "Esa plata va a Tele. Pagás ₡0 menos de intereses. El mes en que terminás todo no cambia.",
+ "errores_consola": [],
+ "dice_no_cambia": false,
+ "meses_antes_despues": [
+  3,
+  2
+ ],
+ "interes_antes_despues": [
+  0,
+  0
+ ]
+}

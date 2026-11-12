@@ -1,0 +1,57 @@
+{
+ "caso": "CTRL",
+ "lang": "es",
+ "extra": 50000,
+ "plan_antes": {
+  "ok": true,
+  "months": 8,
+  "interest": 30382.22,
+  "payoff": {
+   "tj": 3,
+   "pr": 8
+  }
+ },
+ "motor_oneTime": {
+  "months": 7,
+  "interest": 23920.34
+ },
+ "ysi_frase": "Esa plata va a Tarjeta. Terminás 1 mes antes y pagás ₡6,462 menos de intereses.",
+ "ysi_how": "",
+ "partes_leidas": [],
+ "partes_manuales": [
+  [
+   "Tarjeta",
+   50000
+  ]
+ ],
+ "saldos_despues": [
+  [
+   "Tarjeta",
+   50000
+  ],
+  [
+   "Prestamo",
+   300000
+  ]
+ ],
+ "plan_despues": {
+  "ok": true,
+  "months": 7,
+  "interest": 22242.22,
+  "payoff": {
+   "tj": 2,
+   "pr": 7
+  }
+ },
+ "ysi_despues": "Con ₡11,500, Tarjeta queda pagada. Los otros ₡38,500 van a Prestamo. Terminás 1 mes antes y pagás ₡4,672 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡11,500 a Tarjeta y ₡38,500 a Prestamo.",
+ "errores_consola": [],
+ "dice_no_cambia": false,
+ "meses_antes_despues": [
+  8,
+  7
+ ],
+ "interes_antes_despues": [
+  30382.22,
+  22242.22
+ ]
+}

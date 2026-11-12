@@ -1,0 +1,55 @@
+{
+ "light": {
+  "malos": {
+   "today": [],
+   "debts": [],
+   "savings": [],
+   "progress": [],
+   "recorrido_tu_plan": []
+  },
+  "n_malos": {
+   "today": 0,
+   "debts": 0,
+   "savings": 0,
+   "progress": 0,
+   "recorrido_tu_plan": 0
+  },
+  "toque_etiqueta": [
+   false,
+   true
+  ],
+  "toque_boton": [
+   false,
+   false
+  ],
+  "errores": [],
+  "ok": true
+ },
+ "dark": {
+  "malos": {
+   "today": [],
+   "debts": [],
+   "savings": [],
+   "progress": [],
+   "recorrido_tu_plan": []
+  },
+  "n_malos": {
+   "today": 0,
+   "debts": 0,
+   "savings": 0,
+   "progress": 0,
+   "recorrido_tu_plan": 0
+  },
+  "toque_etiqueta": [
+   false,
+   true
+  ],
+  "toque_boton": [
+   false,
+   false
+  ],
+  "errores": [],
+  "ok": true
+ }
+}
+TODO_OK

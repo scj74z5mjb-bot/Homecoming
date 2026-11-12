@@ -1,0 +1,279 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
+# v7.27 · spec 6e7: pedidos del 28 de setiembre (usa assert). Reloj fijo en hora de Costa Rica.
+import asyncio,json
+from playwright.async_api import async_playwright
+
+HOY='2026-09-28T10:00:00-06:00'
+ST="(()=>({tab,sheet:sheetOpen(),ask:askOpen(),wiz:wiz?wiz.step:null,onb:onb()?onbStep:null,tour:tourI,h:NAV.h,state:history.state&&history.state.h}))()"
+
+JARM="""(async(f)=>{const h=document.getElementById('jarHero');h.querySelector('.jar-r').outerHTML=jarArt(f);const b=h.querySelector('.jar-r .jar-body');await b.decode();const c=document.createElement('canvas');c.width=b.naturalWidth;c.height=b.naturalHeight;const x=c.getContext('2d');x.drawImage(b,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let dark=0,cream=0,apr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],bb=d[i+2];if(r+g+bb<200)dark++;else if(r>235&&g>228&&bb>215)cream++;else if(r>225&&g>150&&g<200&&bb<150)apr++;}return {p:b.complete&&b.naturalWidth>0,dark,cream,apr,lid:!!h.querySelector('.jar-r .jar-lid'),lv:+h.querySelector('.jar-r').dataset.lv}})"""  # v7.41: cuenta píxeles del nivel del tarrito
+async def main():
+  R={}
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path=CHROME)
+    async def nueva(W=390,tema='light',cuando=HOY):
+      ctx=await b.new_context(viewport={'width':W,'height':844},device_scale_factor=2,locale='es-CR',timezone_id='America/Costa_Rica',color_scheme=tema)
+      pg=await ctx.new_page(); errs=[]
+      pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+      await pg.clock.set_fixed_time(cuando); await pg.goto(APP); await pg.wait_for_timeout(300)
+      return ctx,pg,errs
+    async def estado(pg,js='',tb='today'):
+      await pg.evaluate(f"S=sample();S.onboarded=true;S.toured=true;{js};S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='{tb}';render()"); await pg.wait_for_timeout(250)
+    async def atras(pg): await pg.go_back(); await pg.wait_for_timeout(250); return await pg.evaluate(ST)
+
+    # 1) atrás con el historial (gesto del iPhone, botón de Safari o de Android)
+    ctx,pg,errs=await nueva()
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(200); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(200)
+    s=await atras(pg); R['back_onboarding_step']=s['onb']==1
+    await estado(pg)
+    await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(200); await pg.click('#planCard .wz-tap >> nth=0'); await pg.wait_for_timeout(300)
+    s=await atras(pg); R['back_closes_sheet']=s['tab']=='debts' and not s['sheet']
+    s=await atras(pg); R['back_tab_to_today']=s['tab']=='today' and s['h']==0
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    R['x_lowers_history']=(await pg.evaluate(ST))['state']==0
+    await pg.click('.tabs [data-tab=progress]'); await pg.wait_for_timeout(300); await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300)
+    n=await pg.evaluate("S.payments.length"); s=await atras(pg)
+    R['back_cancels_confirm']=not s['ask'] and s['tab']=='progress' and await pg.evaluate("S.payments.length")==n
+    await atras(pg)
+    await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(250); await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
+    for i in range(3): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    s=await atras(pg); R['back_wizard_step']=s['wiz']==2
+    await atras(pg); await atras(pg); s=await atras(pg); R['back_wizard_exits_unchanged']=s['wiz'] is None and s['tab']=='debts'
+    await pg.go_forward(); await pg.wait_for_timeout(300); s=await pg.evaluate(ST); R['forward_ignored']=s['wiz'] is None and s['h']==1
+    L0=await pg.evaluate("history.length")
+    for i in range(30): await pg.evaluate("shSettings()"); await pg.wait_for_timeout(20); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(50)
+    await pg.wait_for_timeout(300); R['history_does_not_grow']=await pg.evaluate("history.length")<=L0
+    await pg.reload(); await pg.wait_for_timeout(500); R['reload_at_base']=(await pg.evaluate(ST))['state']==0
+    R['errors_nav']=errs; await ctx.close()
+
+    # 2) textos: «pequeña», «extra» solo para plata de sorpresa, Tu plan con la misma vara que el paso 4
+    ctx,pg,errs=await nueva()
+    es=await pg.evaluate("Object.values(I18N.es).join(' | ')")
+    R['no_chiquita']='chiquit' not in es.lower()
+    R['no_extra_al_mes']=not any(x in es for x in ('Extra al mes','extra al mes','mínimo + extra','Elegí el que te motive'))
+    R['pequena_used']='La más pequeña primero' in es
+    await pg.evaluate("loadDemo('small');S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
+    cmp=await pg.evaluate("(()=>{const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');return Math.round((Sn.interest-A.interest)/hourly());})()")
+    txt=await pg.inner_text('#view')
+    R['plan_cmp_same_rule']=(cmp>=1)==('menos de intereses en total' in txt) and ('casi lo mismo' in txt)==(abs(cmp)<1)
+    R['errors_text']=errs; await ctx.close()
+
+    # 3) arte de noche: el papel del calendario y del papelito queda blanco (como de día)
+    import base64,io
+    from PIL import Image
+    linea=[l for l in open(APP[7:],encoding='utf-8').read().split('\n') if l.startswith('const WEBP=')][0]
+    mapa=json.loads(linea[len('const WEBP='):-1])
+    def claro(k,modo,cx,cy,r):
+      im=Image.open(io.BytesIO(base64.b64decode(mapa[k][modo].split(',',1)[1]))).convert('RGBA'); w,h=im.size
+      caja=im.crop((int((cx-r)*w),int(cy*h-r*w),int((cx+r)*w),int(cy*h+r*w)))
+      px=[p for p in (caja.getpixel((x,y)) for x in range(caja.width) for y in range(caja.height)) if p[3]>200]
+      return sum(1 for p in px if min(p[:3])>170)/max(1,len(px))
+    # centros y radios medidos sobre la máscara de herramientas/noche_papel.py (fracción del ancho)
+    for k,cx,cy,r in (('calendar',.805,.524,.06),('wallet',.836,.610,.02)):
+      R[f'night_paper_{k}']=claro(k,'night',cx,cy,r)>.8 and claro(k,'day',cx,cy,r)>.8
+
+    # 4) tarrito lleno de noche: dentro de las monedas la tinta es oscura; la tapa se puede animar
+    ctx,pg,errs=await nueva(tema='dark')
+    await estado(pg,"S.theme='dark'",'progress'); await pg.evaluate("applyTheme()")
+    await pg.wait_for_timeout(5500)
+    J0,J1=await pg.evaluate(JARM+"(0)"),await pg.evaluate(JARM+"(1)")  # v7.36: tarrito de ChatGPT, vacío y lleno
+    R['jar_parts_ok']=J0['p'] and J0['lid'] and J1['p'] and J1['lid']
+    R['jar_full_night_ink']=J1['dark']>J0['dark']+8000 and J1['apr']>J0['apr']*5  # dentro de las monedas la tinta es oscura
+    R['jar_night_ink_outside_light']=J0['cream']>14000
+    await estado(pg,"S.theme='dark'",'progress')
+    await pg.evaluate("window.__jc=[];window.__jt='';const h=document.getElementById('jarHero'),tt=document.getElementById('toast');window.__ji=setInterval(()=>{const g=h.querySelector('.jar-r');if(g)window.__jc.push(g.getAttribute('class')||'');if(tt.classList.contains('on'))window.__jt=tt.textContent},60);jarDemo('Prueba')")
+    await pg.wait_for_timeout(5600)
+    seen=await pg.evaluate("clearInterval(window.__ji);window.__jc.join(' ')")
+    fin=await pg.evaluate("document.querySelector('#jarHero .jar-r').getAttribute('class')||''")
+    R['jar_anim_sequence']=all(c in seen for c in ('jar-pop','jar-out','jar-new')) and seen.index('jar-pop')<seen.index('jar-out')<seen.index('jar-new') and fin=='jar-r'
+    R['jar_toast']='Prueba' in await pg.evaluate("window.__jt")  # v7.51 · R10-03: el aviso ya se fue a los 5,6 s y sale del árbol; se mira mientras está puesto
+    R['errors_jar']=errs; await ctx.close()
+
+    # 5) escenarios de ejemplo, Tu plan tocable y elegir camino
+    ctx,pg,errs=await nueva()
+    await estado(pg)
+    await pg.evaluate("delete S.demo;save();shSettings()"); await pg.wait_for_timeout(300)
+    # v7.32 (6e8 G): con datos propios la lista también se ve, con la nota del respaldo
+    R['demo_visible_for_real_data']=await pg.locator('.demo-list [data-action=demo-load]').count()==6
+    R['demo_hint_own']='Descargar respaldo' in await pg.inner_text('#sheetBody')
+    await pg.click('.demo-list [data-k=small]'); await pg.wait_for_timeout(300)
+    R['demo_own_asks_first']=(await pg.evaluate("S.demo===undefined")) and (await pg.locator('#confirmYes').is_visible())
+    await pg.click('#confirmNo'); await pg.wait_for_timeout(300)
+    R['demo_own_kept_after_cancel']=await pg.evaluate("S.demo===undefined")
+    await pg.evaluate("closeSheet();loadDemo('base');save();shSettings()"); await pg.wait_for_timeout(300)
+    R['demo_list_6']=await pg.locator('.demo-list [data-action=demo-load]').count()==6
+    # tasas dentro del tope legal (36,48 %; microcrédito 51,51 %) y sin bancos reales en los escenarios nuevos
+    ds=await pg.evaluate("DEMOS.filter(k=>k!=='base').flatMap(k=>demoData(k).debts.map(d=>({k,name:d.name,apr:d.apr})))")
+    R['demo_rates_legal']=all(d['apr']<=(51.51 if 'icrocr' in d['name'] else 36.48) for d in ds)
+    R['demo_no_bank_names']=not any(w in d['name'] for d in ds for w in ('BAC','BCR','BN','Credomatic','Popular','Davivienda','Promerica','Lafise'))
+    await pg.click('.demo-list [data-k=cards]'); await pg.wait_for_timeout(400)
+    R['demo_loaded_cards']=await pg.evaluate("S.demo==='cards'&&tab==='debts'")
+    n=await pg.evaluate("S.debts.filter(d=>d.balance>.005).length")
+    acts=await pg.evaluate("[...document.querySelectorAll('#planCard .wz-tap')].map(b=>b.dataset.action)")
+    R['plan_rows_tappable']=len(acts)==n and all(a in ('edit','dhist') for a in acts)
+    async def paso4(demo):
+      await pg.evaluate(f"closeSheet();loadDemo('{demo}');save();tab='debts';render()"); await pg.wait_for_timeout(300)
+      await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
+      for i in range(4): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      return await pg.evaluate("({step:wiz.step,rec:[...document.querySelectorAll('.wz-opt.rec')].map(o=>o.dataset.m),badges:document.querySelectorAll('.wz-badge').length,sel:[...document.querySelectorAll('.wz-opt.sel')].map(o=>o.dataset.m),btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent})")
+    r=await paso4('cards'); R['cards_recommends_avalanche']=r['step']==4 and r['rec']==['avalanche'] and r['badges']==1
+    other='snowball' if r['sel']==['avalanche'] else 'avalanche'
+    await pg.locator(f'.wz-opt[data-m={other}] .wz-opt-t').scroll_into_view_if_needed(); await pg.wait_for_timeout(150); y0=await pg.evaluate("scrollY")
+    await pg.click(f'.wz-opt[data-m={other}] .wz-opt-t'); await pg.wait_for_timeout(250)
+    r2=await pg.evaluate("({sel:[...document.querySelectorAll('.wz-opt.sel')].map(o=>o.dataset.m),aria:[...document.querySelectorAll('.wz-opt[aria-checked=true]')].length,btn:document.querySelector('.wiz [data-action=wiz-choose]').textContent,y:scrollY})")
+    R['pick_highlights_card']=r2['sel']==[other] and r2['aria']==1 and ('pequeña' in r2['btn'])==(other=='snowball') and r2['y']==y0
+    await pg.click(f'.wz-opt[data-m=avalanche] .term'); await pg.wait_for_timeout(400)
+    sh=await pg.inner_text('#sheetBody')
+    R['method_sheet']=await pg.evaluate("sheetOpen()") and 'Avalancha' in sh.title() and 'A favor' in sh and 'Cómo sugiero' in sh  # v7.35 · sugerir, no ordenar (6e9 E)
+    R['method_sheet_keeps_pick']=await pg.evaluate("wiz.pick")==other
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300)
+    R['choose_goes_step5']=await pg.evaluate("[wiz.step,wiz.method]")==[5,other]
+    await pg.evaluate("wiz=null;render()")
+    r=await paso4('base'); R['tie_without_badge']=r['badges']==0
+    await pg.evaluate("wiz=null;render()")
+    r=await paso4('small'); R['small_recommends_snowball']=r['rec']==['snowball']
+    await pg.evaluate("wiz=null;render()")
+    R['errors_demo']=errs; await ctx.close()
+
+    # 6) pago al mes sin «extra» confuso; faltante sin rojo
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("loadDemo('base');S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
+    await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
+    for i in range(2): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    t2=await pg.inner_text('#wBudgetR')
+    R['step2_one_line']='antes' in t2 and 'Pagos mínimos' not in t2 and 'xtra' not in t2  # v7.33 · sin cuentas en el paso 2 (6e9 A)
+    RED="['rgb(179, 38, 30)','rgb(240, 138, 130)']"
+    await pg.evaluate("wiz=null;loadDemo('tight');save();tab='debts';render()"); await pg.wait_for_timeout(300)
+    await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
+    for i in range(3): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+    await pg.fill('#wFund','999999'); await pg.dispatch_event('#wFund','input'); await pg.wait_for_timeout(200)
+    t3=await pg.inner_text('#wFundR')
+    red3=await pg.evaluate(f"[...document.querySelectorAll('#wFundR *')].some(e=>{RED}.includes(getComputedStyle(e).color))")
+    R['step3_short_explained']='alcanza por' in t3 and not red3  # v7.33 · el paso 3 ya no trae el recibo (6e9 A)
+    await pg.evaluate("wiz=null;tab='today';render()"); await pg.wait_for_timeout(300)
+    fc=await pg.evaluate("freeCash()")
+    tu=await pg.inner_text('#untilCard')
+    redu=await pg.evaluate(f"[...document.querySelectorAll('#untilCard *')].some(e=>{RED}.includes(getComputedStyle(e).color))")
+    R['hoy_short_no_red']=fc<0 and 'No alcanza por' in tu and '−' not in tu.split('No alcanza por')[1][:20] and not redu
+    R['errors_copy']=errs; await ctx.close()
+
+    # 7) hojas de detalle: cuadran con Hoy; tocar la tarjeta abre la hoja; sin desbordes a 320
+    for W,tema,demo in ((390,'light','base'),(320,'dark','house'),(320,'light','tight')):
+      ctx,pg,errs=await nueva(W,tema)
+      await pg.evaluate(f"loadDemo('{demo}');S.toured=true;S.earned=achievements().filter(a=>a.ok).map(a=>a.id);save();tab='today';render()"); await pg.wait_for_timeout(400)
+      k=f'{demo}_{W}'
+      await pg.click('#untilCard'); await pg.wait_for_timeout(400)
+      rc=await pg.evaluate("""(()=>{const f=freeCash(),pd=paydays(),t=document.getElementById('sheetBody').innerText;
+        return {open:sheetOpen()&&!!document.querySelector('#sheetBody .receipt'),f,day:f>0?t.includes(money(Math.floor(f/pd.days))):true,tot:t.includes(money(Math.abs(f))),
+          over:document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('#sheet *')].some(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+.5})};})()""")
+      R[f'receipt_{k}']=rc['open'] and rc['day'] and rc['tot']
+      R[f'receipt_no_overflow_{k}']=not rc['over']
+      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350)
+      hoy=await pg.evaluate("+document.querySelector('#hoursCard [data-roll]').dataset.roll")
+      await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(350)
+      await pg.click('#totalCard'); await pg.wait_for_timeout(400)
+      tt=await pg.evaluate("""(()=>{const rows=[...document.querySelectorAll('#sheetBody .row-btn small')].map(s=>s.innerText);
+        const live=S.debts.filter(d=>d.balance>.005);
+        const hs=rows.map(x=>{const m=x.match(/([\d,]+)\s+h/);return m?+m[1].replace(/,/g,''):0}),ps=rows.map(x=>{const m=x.match(/^(\d+)%/);return m?+m[1]:0});
+        return {n:rows.length,live:live.length,h:hs.reduce((a,x)=>a+x,0),p:ps.reduce((a,x)=>a+x,0),lt1:rows.filter(x=>/menos de 1%/.test(x)).length,
+          rings:document.querySelectorAll('#sheetBody svg.ring circle').length,
+          over:document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('#sheet *')].some(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+.5})};})()""")
+      R[f'total_rows_{k}']=tt['n']==tt['live'] and tt['rings']==(min(tt['live'],6) if tt['live']>1 else 0)
+      R[f'total_hours_match_hoy_{k}']=tt['h']==hoy
+      R[f'total_pct_100_{k}']=100-tt['lt1']<=tt['p']<=100
+      R[f'total_no_overflow_{k}']=not tt['over']
+      await pg.click('#sheetBody .row-btn >> nth=0'); await pg.wait_for_timeout(400)
+      R[f'total_row_opens_debt_{k}']=await pg.evaluate("sheetOpen()&&SHCUR&&SHCUR.k.startsWith('hist:')&&!!document.querySelector('#sheetBody .dv')")
+      R[f'errors_sheets_{k}']=errs; await ctx.close()
+
+    # 8) arreglos de la revisión de v7.27 (spec 6e7 E)
+    ctx,pg,errs=await nueva()
+    # historial de ejemplo: cada pago sale del saldo de ese mes y nunca baja más de lo que se debía
+    hist=await pg.evaluate("""DEMOS.filter(k=>k!=='base').map(k=>{const D=demoData(k);let ok=true;D.debts.forEach(d=>{const ps=D.payments.filter(p=>p.debt===d.id).sort((a,b)=>a.date.localeCompare(b.date));
+      let run=d.balance+ps.reduce((a,p)=>a+(p.total-p.interest-p.ins),0);ps.forEach(p=>{const pr=p.total-p.interest-p.ins;if(pr>run+.01||Math.abs(p.interest-Math.round(run*d.apr/1200))>1)ok=false;run-=pr;});});return ok;})""")
+    R['demo_history_forward']=all(hist)
+    # horas de cada deuda: la misma cifra en «Tus deudas», el historial y «Debés en total», y suman el total
+    await pg.evaluate("loadDemo('base');S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
+    lst=await pg.evaluate("""[...document.querySelectorAll('#view .row-btn[data-action=dhist]')].map(b=>({n:b.querySelector('.name').firstChild.textContent.trim(),h:+(b.querySelector('.amt small')||{textContent:'0'}).textContent.replace(/[^0-9]/g,'')}))""")
+    tot=await pg.evaluate("Math.round(totalDebt()/hourly())")
+    await pg.click('#totalCard'); await pg.wait_for_timeout(400)
+    rng=await pg.evaluate("""Object.fromEntries([...document.querySelectorAll('#sheetBody .row-btn')].map(b=>[b.querySelector('.name').firstChild.textContent.trim(),+b.querySelector('small').innerText.match(/([0-9,]+)\\s+h/)[1].replace(/,/g,'')]))""")
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    hn=await pg.evaluate("shHist(S.debts[1].id);S.debts[1].name"); await pg.wait_for_timeout(400)
+    hh_=await pg.inner_text('#sheetBody'); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    hx=[x['h'] for x in lst if x['n']==hn]
+    R['debt_hours_one_count']=len(lst)>1 and all(rng.get(x['n'])==x['h'] for x in lst) and sum(x['h'] for x in lst)==tot and bool(hx) and f"({hx[0]:,} h)" in hh_
+    # día de pago real: con 31, en setiembre es «hasta el 30»
+    await pg.evaluate("S.payday=31;save();tab='today';render()"); await pg.wait_for_timeout(300)
+    hoy=await pg.inner_text('#untilCard'); await pg.click('#untilCard'); await pg.wait_for_timeout(400); rc=await pg.inner_text('#sheetBody')
+    R['payday_real_end']='hasta el 30' in hoy and 'hasta el 30' in rc and 'hasta el 31' not in hoy+rc
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    # «Otras N»: su % es la suma de los % de sus filas
+    await pg.evaluate("""S.debts=[2490000,2190000,1990000,1790000,550000,330000,330000,330000].map((b,i)=>({id:'o'+i,name:'Deuda '+(i+1),type:'card',balance:b,apr:20,min:20000,due:5,ins:0}));S.payments=[];save();tab='debts';render()"""); await pg.wait_for_timeout(300)
+    await pg.click('#totalCard'); await pg.wait_for_timeout(400)
+    ot=await pg.evaluate("""(()=>{const labs=[...document.querySelectorAll('#sheetBody svg.ring .ring-pct')].map(t=>+t.textContent.replace('%',''));
+      const rows=[...document.querySelectorAll('#sheetBody .row-btn small')].map(s=>+(s.innerText.match(/^(\\d+)%/)||[0,0])[1]);return {labs,rows};})()""")
+    R['others_label_sums_rows']=len(ot['rows'])==8 and ot['labs'][-1]==sum(ot['rows'][5:])
+    R['others_named']=('Otras 3 · %d%%' % sum(ot['rows'][5:])) in await pg.evaluate("(document.querySelector('#sheetBody .ring-other')||{innerText:''}).innerText")
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    # «Otras N» nunca dice 0% (hipoteca grande y dos deudas muy pequeñas; y cinco pequeñas que juntas pasan de 1 %)
+    zs=[]
+    for bals in ([40000000,3000000,2000000,1000000,500000,150000,100000],[1975000]*5+[25000]*5):
+      await pg.evaluate(f"S.debts={bals}.map((b,i)=>({{id:'z'+i,name:'Deuda '+(i+1),type:'card',balance:b,apr:20,min:20000,due:5,ins:0}}));save();tab='debts';render();shTotal()"); await pg.wait_for_timeout(300)
+      zs.append(await pg.evaluate("(document.querySelector('#sheetBody .ring-other')||{innerText:''}).innerText")); await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(250)
+    R['others_never_zero']='menos de 1%' in zs[0] and '· 1%' in zs[1] and not any('· 0%' in z for z in zs)
+    # paso 4: mientras no se toque, la selección sigue a la recomendación
+    await pg.evaluate("loadDemo('cards');S.planDone=false;S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
+    bs=await pg.evaluate("""(()=>{const m=S.debts.reduce((a,d)=>a+d.min+(d.ins||0),0);let lo=null,hi=null;for(let b=Math.ceil(m/1000)*1000;b<m+600000;b+=5000){const h=(simulate(S.debts,b,'snowball').interest-simulate(S.debts,b,'avalanche').interest)/hourly();if(Math.round(h)>=40){if(hi==null)hi=b;}else if(lo==null)lo=b;}return [lo,hi];})()""")
+    async def a_paso4(bud):
+      m=await pg.evaluate("wizMins()"); await pg.fill('#wBudget',str(bud-m)); await pg.dispatch_event('#wBudget','input'); await pg.wait_for_timeout(150)
+      await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
+      return await pg.evaluate("({step:wiz.step,rec:[...document.querySelectorAll('.wz-opt.rec')].map(o=>o.dataset.m),sel:[...document.querySelectorAll('.wz-opt.sel')].map(o=>o.dataset.m)})")
+    if bs[0] and bs[1]:
+      await pg.evaluate("wizOpen()"); await pg.wait_for_timeout(250)
+      await pg.evaluate("wiz.step=2;render()"); await pg.wait_for_timeout(250)
+      r1=await a_paso4(bs[0]); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
+      r2=await a_paso4(bs[1])
+      R['step4_pick_follows_rec']=r1['step']==4 and r1['sel']==r1['rec']==['snowball'] and r2['sel']==r2['rec']==['avalanche']
+      await pg.click('.wz-opt[data-m=snowball] .wz-opt-t'); await pg.wait_for_timeout(200); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250); await pg.click('.wiz [data-action=wiz-back]'); await pg.wait_for_timeout(250)
+      r3=await a_paso4(bs[1]); R['step4_tap_is_kept']=r3['sel']==['snowball']
+    else: R['step4_budgets_found']=False
+    R['errors_fixes']=errs; await ctx.close()
+
+    # 9) ejemplos que no borran datos sin preguntar; teclado; la hoja del camino dice lo mismo que Tu plan
+    ctx,pg,errs=await nueva()
+    await pg.evaluate("loadDemo('base');S.toured=true;save();tab='today';render();shSettings()"); await pg.wait_for_timeout(300)
+    await pg.click('.demo-list [data-k=cards]'); await pg.wait_for_timeout(400)
+    R['demo_unchanged_loads_directly']=await pg.evaluate("S.demo==='cards'&&!askOpen()")
+    await pg.evaluate("S.budget+=1000;save();shSettings()"); await pg.wait_for_timeout(300)
+    b0=await pg.evaluate("S.budget"); await pg.click('.demo-list [data-k=small]'); await pg.wait_for_timeout(300)
+    asked=await pg.evaluate("askOpen()"); await pg.click('#confirmNo'); await pg.wait_for_timeout(300)
+    R['demo_changed_asks_first']=asked and await pg.evaluate(f"S.demo==='cards'&&S.budget==={b0}")
+    await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300); await pg.click('.demo-list [data-k=small]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(400)
+    R['demo_confirm_yes_loads']=await pg.evaluate("S.demo==='small'")
+    await pg.evaluate("S.name='Wilmer';save();loadDemo('house')"); R['demo_keeps_name']=await pg.evaluate("S.name")=='Wilmer'
+    # teclado: tarjeta «Hasta que te paguen» y cuadros del paso 4
+    await pg.evaluate("loadDemo('base');save();closeSheet();tab='today';render()"); await pg.wait_for_timeout(300)
+    await pg.focus('#untilCard'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
+    R['card_keyboard_opens']=await pg.evaluate("sheetOpen()&&!!document.querySelector('#sheetBody .receipt')&&document.getElementById('untilCard').getAttribute('role')==='button'")
+    await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("tab='debts';render();wizOpen();wiz.step=4;render()"); await pg.wait_for_timeout(300)
+    other=await pg.evaluate("document.querySelector('.wz-opt:not(.sel)').dataset.m")
+    await pg.focus(f'.wz-opt[data-m={other}]'); await pg.keyboard.press(' '); await pg.wait_for_timeout(200)
+    R['step4_keyboard_selects']=await pg.evaluate("wiz.pick")==other
+    await pg.evaluate("wiz=null;render()")
+    # la hoja del camino nombra la misma primera deuda que Tu plan
+    await pg.evaluate("""S=sample();S.onboarded=true;S.toured=true;S.method='snowball';S.budget=100000;S.debts=[{id:'a',name:'Tarjeta A',type:'card',balance:500000,apr:24,min:20000,due:25,ins:0},{id:'b',name:'Préstamo B',type:'loan',balance:495000,apr:24,min:20000,due:5,ins:0}];
+      S.payments=[{id:'p1',debt:'b',date:'2026-09-05',total:20000,interest:10200,ins:0}];save();tab='debts';render();shMethod('snowball')"""); await pg.wait_for_timeout(400)
+    tg=await pg.evaluate("targetDebt().name"); sh=await pg.inner_text('#sheetBody')
+    R['method_sheet_matches_plan']=f'empieza por {tg}' in sh
+    R['errors_safety']=errs; await ctx.close()
+
+    await b.close()
+  print(json.dumps(R,ensure_ascii=False,indent=0))
+  malos=[k for k,v in R.items() if v is False or (k.startswith('errors') and v)]
+  assert not malos, malos
+asyncio.run(main())

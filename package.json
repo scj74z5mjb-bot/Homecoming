@@ -1,0 +1,9 @@
+{
+  "name": "homecoming",
+  "private": true,
+  "type": "module",
+  "description": "Solo para la función de respaldo cifrado en Netlify (spec 6j). La app es app/index.html y no se construye.",
+  "dependencies": {
+    "@netlify/blobs": "11.1.1"
+  }
+}

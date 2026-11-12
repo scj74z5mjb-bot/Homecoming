@@ -1,0 +1,605 @@
+{
+ "campo_archivo": {
+  "accept": "application/json,.json",
+  "multiple": false,
+  "hidden": true,
+  "type": "file"
+ },
+ "cruzados": [
+  {
+   "caso": "A_iphone_a_android_ES_oscuro",
+   "pago_anotado_con_clics": true,
+   "archivo_nombre_sugerido": "homecoming-respaldo-2026-10-16.json",
+   "archivo_bytes": 2393,
+   "archivo_empieza_con": "{\n  \"lang\": \"es\",\n  \"theme\": \"",
+   "archivo_tiene_BOM": false,
+   "archivo_tiene_CRLF": false,
+   "origen_S_igual_a_localStorage": true,
+   "archivo_vs_S_origen": [],
+   "origen_bkAt": "2026-10-16",
+   "origen_nudge": {
+    "bk": "2026-10-16"
+   },
+   "errores_origen": [],
+   "destino_vacio_onboarded": false,
+   "destino_antes_deudas": [
+    "Todas mis deudas"
+   ],
+   "restaurar": {
+    "selector_abrio": true,
+    "selector_multiple": false,
+    "pregunta_de_confirmar": true,
+    "toast_al_elegir": "",
+    "toast_final": "Respaldo restaurado."
+   },
+   "destino_S_igual_a_localStorage": true,
+   "diferencias_S_origen_vs_destino": [],
+   "pantallas_iguales": {
+    "today": false,
+    "debts": true,
+    "savings": true,
+    "progress": true
+   },
+   "pantallas_diferencias": {
+    "today": [
+     "Hola, José Peña Núñez Hoy es viernes 16 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡188,500 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 3 pagos del mes 3 ya pagados › Ponela en tu inicio para que tus datos estén más seguros. Cómo Ahora no Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 745 h ₡3,983,100 · a ₡5,347 la hora de trabajo Más ₡420,000 en compras a cuotas, sin intereses: no entran en estas horas. Horas a casa 28 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡296,292 hasta el 30 Ver de dónde sale ›",
+     "Hola, José Peña Núñez Hoy es viernes 16 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡188,500 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 3 pagos del mes 3 ya pagados › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 745 h ₡3,983,100 · a ₡5,347 la hora de trabajo Más ₡420,000 en compras a cuotas, sin intereses: no entran en estas horas. Horas a casa 28 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡296,292 hasta el 30 Ver de dónde sale ›"
+    ]
+   },
+   "destino_tras_recargar_S_igual": true,
+   "destino_tras_recargar_difs": [],
+   "pantallas_iguales_tras_recargar": {
+    "today": false,
+    "debts": true,
+    "savings": true,
+    "progress": true
+   },
+   "pantallas_diferencias_tras_recargar": {
+    "today": [
+     "Hola, José Peña Núñez Hoy es viernes 16 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡188,500 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 3 pagos del mes 3 ya pagados › Ponela en tu inicio para que tus datos estén más seguros. Cómo Ahora no Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 745 h ₡3,983,100 · a ₡5,347 la hora de trabajo Más ₡420,000 en compras a cuotas, sin intereses: no entran en estas horas. Horas a casa 28 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡296,292 hasta el 30 Ver de dónde sale ›",
+     "Hola, José Peña Núñez Hoy es viernes 16 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡188,500 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 3 pagos del mes 3 ya pagados › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 745 h ₡3,983,100 · a ₡5,347 la hora de trabajo Más ₡420,000 en compras a cuotas, sin intereses: no entran en estas horas. Horas a casa 28 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡296,292 hasta el 30 Ver de dónde sale ›"
+    ]
+   },
+   "tema_destino": {
+    "dataTheme": null,
+    "oscuro": false,
+    "bg": "rgb(32, 37, 50)"
+   },
+   "idioma_destino": "es",
+   "nombre_destino": "José Peña Núñez",
+   "errores_destino": []
+  },
+  {
+   "caso": "B_android_a_iphone_ES_oscuro",
+   "pago_anotado_con_clics": true,
+   "archivo_nombre_sugerido": "homecoming-respaldo-2026-10-16.json",
+   "archivo_bytes": 2393,
+   "archivo_empieza_con": "{\n  \"lang\": \"es\",\n  \"theme\": \"",
+   "archivo_tiene_BOM": false,
+   "archivo_tiene_CRLF": false,
+   "origen_S_igual_a_localStorage": true,
+   "archivo_vs_S_origen": [],
+   "origen_bkAt": "2026-10-16",
+   "origen_nudge": {
+    "bk": "2026-10-16"
+   },
+   "errores_origen": [],
+   "destino_vacio_onboarded": false,
+   "destino_antes_deudas": [
+    "Todas mis deudas"
+   ],
+   "restaurar": {
+    "selector_abrio": true,
+    "selector_multiple": false,
+    "pregunta_de_confirmar": true,
+    "toast_al_elegir": "",
+    "toast_final": "Respaldo restaurado."
+   },
+   "destino_S_igual_a_localStorage": true,
+   "diferencias_S_origen_vs_destino": [],
+   "pantallas_iguales": {
+    "today": true,
+    "debts": true,
+    "savings": true,
+    "progress": true
+   },
+   "pantallas_diferencias": {},
+   "destino_tras_recargar_S_igual": true,
+   "destino_tras_recargar_difs": [],
+   "pantallas_iguales_tras_recargar": {
+    "today": true,
+    "debts": true,
+    "savings": true,
+    "progress": true
+   },
+   "pantallas_diferencias_tras_recargar": {},
+   "tema_destino": {
+    "dataTheme": null,
+    "oscuro": false,
+    "bg": "rgb(32, 37, 50)"
+   },
+   "idioma_destino": "es",
+   "nombre_destino": "José Peña Núñez",
+   "errores_destino": []
+  },
+  {
+   "caso": "C_iphone_a_android_EN_claro",
+   "pago_anotado_con_clics": true,
+   "archivo_nombre_sugerido": "homecoming-respaldo-2026-10-16.json",
+   "archivo_bytes": 2392,
+   "archivo_empieza_con": "{\n  \"lang\": \"en\",\n  \"theme\": \"",
+   "archivo_tiene_BOM": false,
+   "archivo_tiene_CRLF": false,
+   "origen_S_igual_a_localStorage": true,
+   "archivo_vs_S_origen": [],
+   "origen_bkAt": "2026-10-16",
+   "origen_nudge": {
+    "bk": "2026-10-16"
+   },
+   "errores_origen": [],
+   "destino_vacio_onboarded": false,
+   "destino_antes_deudas": [
+    "Todas mis deudas"
+   ],
+   "restaurar": {
+    "selector_abrio": true,
+    "selector_multiple": false,
+    "pregunta_de_confirmar": true,
+    "toast_al_elegir": "",
+    "toast_final": "Backup restored."
+   },
+   "destino_S_igual_a_localStorage": true,
+   "diferencias_S_origen_vs_destino": [],
+   "pantallas_iguales": {
+    "today": false,
+    "debts": true,
+    "savings": true,
+    "progress": true
+   },
+   "pantallas_diferencias": {
+    "today": [
+     "Hi, José Peña Núñez Today is Friday, October 16. How does this screen work? › YOUR NEXT PAYMENT Everything for this month is paid $188,500 in total. Nothing else to do until payday on the 30th. See the 3 payments this month 3 already paid › Add it to your Home Screen to keep your data safer. How Not now Log an extra payment › YOUR DEBT, IN HOURS OF WORK 745 h $3,983,100 · at $5,347 per hour of work Plus $420,000 in installment purchases, no interest: they are not counted in these hours. Hours home 28 h See debt by debt › UNTIL PAYDAY You have $296,292 left until the 30th See how it adds up ›",
+     "Hi, José Peña Núñez Today is Friday, October 16. How does this screen work? › YOUR NEXT PAYMENT Everything for this month is paid $188,500 in total. Nothing else to do until payday on the 30th. See the 3 payments this month 3 already paid › Log an extra payment › YOUR DEBT, IN HOURS OF WORK 745 h $3,983,100 · at $5,347 per hour of work Plus $420,000 in installment purchases, no interest: they are not counted in these hours. Hours home 28 h See debt by debt › UNTIL PAYDAY You have $296,292 left until the 30th See how it adds up ›"
+    ]
+   },
+   "destino_tras_recargar_S_igual": true,
+   "destino_tras_recargar_difs": [],
+   "pantallas_iguales_tras_recargar": {
+    "today": false,
+    "debts": true,
+    "savings": true,
+    "progress": true
+   },
+   "pantallas_diferencias_tras_recargar": {
+    "today": [
+     "Hi, José Peña Núñez Today is Friday, October 16. How does this screen work? › YOUR NEXT PAYMENT Everything for this month is paid $188,500 in total. Nothing else to do until payday on the 30th. See the 3 payments this month 3 already paid › Add it to your Home Screen to keep your data safer. How Not now Log an extra payment › YOUR DEBT, IN HOURS OF WORK 745 h $3,983,100 · at $5,347 per hour of work Plus $420,000 in installment purchases, no interest: they are not counted in these hours. Hours home 28 h See debt by debt › UNTIL PAYDAY You have $296,292 left until the 30th See how it adds up ›",
+     "Hi, José Peña Núñez Today is Friday, October 16. How does this screen work? › YOUR NEXT PAYMENT Everything for this month is paid $188,500 in total. Nothing else to do until payday on the 30th. See the 3 payments this month 3 already paid › Log an extra payment › YOUR DEBT, IN HOURS OF WORK 745 h $3,983,100 · at $5,347 per hour of work Plus $420,000 in installment purchases, no interest: they are not counted in these hours. Hours home 28 h See debt by debt › UNTIL PAYDAY You have $296,292 left until the 30th See how it adds up ›"
+    ]
+   },
+   "tema_destino": {
+    "dataTheme": null,
+    "oscuro": false,
+    "bg": "rgb(246, 241, 231)"
+   },
+   "idioma_destino": "en",
+   "nombre_destino": "José Peña Núñez",
+   "errores_destino": []
+  },
+  {
+   "caso": "D_android_a_iphone_EN_claro",
+   "pago_anotado_con_clics": true,
+   "archivo_nombre_sugerido": "homecoming-respaldo-2026-10-16.json",
+   "archivo_bytes": 2392,
+   "archivo_empieza_con": "{\n  \"lang\": \"en\",\n  \"theme\": \"",
+   "archivo_tiene_BOM": false,
+   "archivo_tiene_CRLF": false,
+   "origen_S_igual_a_localStorage": true,
+   "archivo_vs_S_origen": [],
+   "origen_bkAt": "2026-10-16",
+   "origen_nudge": {
+    "bk": "2026-10-16"
+   },
+   "errores_origen": [],
+   "destino_vacio_onboarded": false,
+   "destino_antes_deudas": [
+    "Todas mis deudas"
+   ],
+   "restaurar": {
+    "selector_abrio": true,
+    "selector_multiple": false,
+    "pregunta_de_confirmar": true,
+    "toast_al_elegir": "",
+    "toast_final": "Backup restored."
+   },
+   "destino_S_igual_a_localStorage": true,
+   "diferencias_S_origen_vs_destino": [],
+   "pantallas_iguales": {
+    "today": true,
+    "debts": true,
+    "savings": true,
+    "progress": true
+   },
+   "pantallas_diferencias": {},
+   "destino_tras_recargar_S_igual": true,
+   "destino_tras_recargar_difs": [],
+   "pantallas_iguales_tras_recargar": {
+    "today": true,
+    "debts": true,
+    "savings": true,
+    "progress": true
+   },
+   "pantallas_diferencias_tras_recargar": {},
+   "tema_destino": {
+    "dataTheme": null,
+    "oscuro": false,
+    "bg": "rgb(246, 241, 231)"
+   },
+   "idioma_destino": "en",
+   "nombre_destino": "José Peña Núñez",
+   "errores_destino": []
+  },
+  {
+   "caso": "E_iphone_a_android_ES_telefono_en_ingles",
+   "pago_anotado_con_clics": true,
+   "archivo_nombre_sugerido": "homecoming-respaldo-2026-10-16.json",
+   "archivo_bytes": 2393,
+   "archivo_empieza_con": "{\n  \"lang\": \"es\",\n  \"theme\": \"",
+   "archivo_tiene_BOM": false,
+   "archivo_tiene_CRLF": false,
+   "origen_S_igual_a_localStorage": true,
+   "archivo_vs_S_origen": [],
+   "origen_bkAt": "2026-10-16",
+   "origen_nudge": {
+    "bk": "2026-10-16"
+   },
+   "errores_origen": [],
+   "destino_vacio_onboarded": false,
+   "destino_antes_deudas": [
+    "Todas mis deudas"
+   ],
+   "restaurar": {
+    "selector_abrio": true,
+    "selector_multiple": false,
+    "pregunta_de_confirmar": true,
+    "toast_al_elegir": "",
+    "toast_final": "Respaldo restaurado."
+   },
+   "destino_S_igual_a_localStorage": true,
+   "diferencias_S_origen_vs_destino": [],
+   "pantallas_iguales": {
+    "today": false,
+    "debts": true,
+    "savings": true,
+    "progress": true
+   },
+   "pantallas_diferencias": {
+    "today": [
+     "Hola, José Peña Núñez Hoy es viernes 16 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡188,500 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 3 pagos del mes 3 ya pagados › Ponela en tu inicio para que tus datos estén más seguros. Cómo Ahora no Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 745 h ₡3,983,100 · a ₡5,347 la hora de trabajo Más ₡420,000 en compras a cuotas, sin intereses: no entran en estas horas. Horas a casa 28 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡296,292 hasta el 30 Ver de dónde sale ›",
+     "Hola, José Peña Núñez Hoy es viernes 16 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡188,500 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 3 pagos del mes 3 ya pagados › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 745 h ₡3,983,100 · a ₡5,347 la hora de trabajo Más ₡420,000 en compras a cuotas, sin intereses: no entran en estas horas. Horas a casa 28 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡296,292 hasta el 30 Ver de dónde sale ›"
+    ]
+   },
+   "destino_tras_recargar_S_igual": true,
+   "destino_tras_recargar_difs": [],
+   "pantallas_iguales_tras_recargar": {
+    "today": false,
+    "debts": true,
+    "savings": true,
+    "progress": true
+   },
+   "pantallas_diferencias_tras_recargar": {
+    "today": [
+     "Hola, José Peña Núñez Hoy es viernes 16 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡188,500 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 3 pagos del mes 3 ya pagados › Ponela en tu inicio para que tus datos estén más seguros. Cómo Ahora no Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 745 h ₡3,983,100 · a ₡5,347 la hora de trabajo Más ₡420,000 en compras a cuotas, sin intereses: no entran en estas horas. Horas a casa 28 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡296,292 hasta el 30 Ver de dónde sale ›",
+     "Hola, José Peña Núñez Hoy es viernes 16 de octubre. ¿Cómo funciona esta pantalla? › TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡188,500 en total. Nada más que hacer hasta tu día de pago, el 30. Ver los 3 pagos del mes 3 ya pagados › Anotar un pago extra › TU DEUDA, EN HORAS DE TRABAJO 745 h ₡3,983,100 · a ₡5,347 la hora de trabajo Más ₡420,000 en compras a cuotas, sin intereses: no entran en estas horas. Horas a casa 28 h Ver deuda por deuda › HASTA TU DÍA DE PAGO Te quedan ₡296,292 hasta el 30 Ver de dónde sale ›"
+    ]
+   },
+   "tema_destino": {
+    "dataTheme": null,
+    "oscuro": false,
+    "bg": "rgb(32, 37, 50)"
+   },
+   "idioma_destino": "es",
+   "nombre_destino": "José Peña Núñez",
+   "errores_destino": []
+  }
+ ],
+ "archivos_raros": [
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": "original, application/json",
+   "nombre": "homecoming-respaldo-2026-10-16.json",
+   "mime": "application/json",
+   "bytes": 2393,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": "renombrado con (1)",
+   "nombre": "homecoming-respaldo-2026-10-16 (1).json",
+   "mime": "application/json",
+   "bytes": 2393,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": "sin extensión, octet-stream",
+   "nombre": "homecoming-respaldo",
+   "mime": "application/octet-stream",
+   "bytes": 2393,
+   "el_selector_lo_deja_elegir_segun_accept": false,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": "sin extensión, application/json",
+   "nombre": "homecoming-respaldo",
+   "mime": "application/json",
+   "bytes": 2393,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": ".json con octet-stream",
+   "nombre": "homecoming-respaldo-2026-10-16.json",
+   "mime": "application/octet-stream",
+   "bytes": 2393,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": ".json con text/plain",
+   "nombre": "homecoming-respaldo-2026-10-16.json",
+   "mime": "text/plain",
+   "bytes": 2393,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": ".txt con text/plain",
+   "nombre": "homecoming-respaldo-2026-10-16.txt",
+   "mime": "text/plain",
+   "bytes": 2393,
+   "el_selector_lo_deja_elegir_segun_accept": false,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": ".JSON en mayúsculas",
+   "nombre": "HOMECOMING-RESPALDO.JSON",
+   "mime": "application/json",
+   "bytes": 2393,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": "BOM UTF-8",
+   "nombre": "homecoming-respaldo-2026-10-16.json",
+   "mime": "application/json",
+   "bytes": 2396,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": "CRLF",
+   "nombre": "homecoming-respaldo-2026-10-16.json",
+   "mime": "application/json",
+   "bytes": 2532,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": "BOM + CRLF + sin extensión + octet-stream",
+   "nombre": "respaldo",
+   "mime": "application/octet-stream",
+   "bytes": 2535,
+   "el_selector_lo_deja_elegir_segun_accept": false,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": "UTF-16 LE con BOM (Bloc de notas «Unicode»)",
+   "nombre": "respaldo.json",
+   "mime": "application/json",
+   "bytes": 4764,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": true,
+   "nombre_restaurado": "José Peña Núñez",
+   "deudas": [
+    "Tarjeta BAC Ñandú",
+    "Préstamo Banco Nacional",
+    "Cámara fotográfica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": true,
+   "toast_al_elegir": "",
+   "toast_final": "Respaldo restaurado.",
+   "etiqueta": "Windows-1252 (ñ y tildes en un byte)",
+   "nombre": "respaldo.json",
+   "mime": "application/json",
+   "bytes": 2381,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": false,
+   "nombre_restaurado": "Jos� Pe�a N��ez",
+   "deudas": [
+    "Tarjeta BAC �and�",
+    "Pr�stamo Banco Nacional",
+    "C�mara fotogr�fica (3/12 cuotas)"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": false,
+   "toast_al_elegir": "Ese archivo no es un respaldo de Homecoming.",
+   "toast_final": "Ese archivo no es un respaldo de Homecoming.",
+   "etiqueta": "vacío",
+   "nombre": "respaldo.json",
+   "mime": "application/json",
+   "bytes": 0,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": false,
+   "nombre_restaurado": "",
+   "deudas": [
+    "Todas mis deudas"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": false,
+   "toast_al_elegir": "Ese archivo no es un respaldo de Homecoming.",
+   "toast_final": "Ese archivo no es un respaldo de Homecoming.",
+   "etiqueta": "cortado a la mitad",
+   "nombre": "respaldo.json",
+   "mime": "application/json",
+   "bytes": 1196,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": false,
+   "nombre_restaurado": "",
+   "deudas": [
+    "Todas mis deudas"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": false,
+   "toast_al_elegir": "Ese archivo no es un respaldo de Homecoming.",
+   "toast_final": "Ese archivo no es un respaldo de Homecoming.",
+   "etiqueta": "una página HTML (enlace roto)",
+   "nombre": "respaldo.json",
+   "mime": "text/html",
+   "bytes": 35,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": false,
+   "nombre_restaurado": "",
+   "deudas": [
+    "Todas mis deudas"
+   ],
+   "errores": []
+  },
+  {
+   "pregunta_de_confirmar": false,
+   "toast_al_elegir": "Ese archivo no es un respaldo de Homecoming.",
+   "toast_final": "Ese archivo no es un respaldo de Homecoming.",
+   "etiqueta": "JSON válido que no es un respaldo",
+   "nombre": "respaldo.json",
+   "mime": "application/json",
+   "bytes": 10,
+   "el_selector_lo_deja_elegir_segun_accept": true,
+   "restauro": false,
+   "nombre_restaurado": "",
+   "deudas": [
+    "Todas mis deudas"
+   ],
+   "errores": []
+  }
+ ]
+}

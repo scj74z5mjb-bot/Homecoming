@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanda del lunes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Una columna para el teléfono. Cada pregunta es una tarjeta; todo lo demás va en cajitas con su rótulo arriba. Poco texto. */
+:root{
+  --papel:#F6F1E7; --tinta:#252B3A; --indigo:#304DB5; --celeste:#DBE5F1; --albaricoque:#F1B38C; --gris:#5E6577; --linea:#DAD3C4; --hoja:#FFFDF8; --caja:#FBF8F1; --ojo:#9A4A1E; --ojo-f:#FBEBDD;
+  --f-tit:"Fraunces",Georgia,serif; --f-txt:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--papel:#161A24;--tinta:#ECE7DC;--indigo:#9DB0F2;--celeste:#25304A;--albaricoque:#F1B38C;--gris:#A9AFBD;--linea:#343B4D;--hoja:#1E2330;--caja:#1A1F2B;--ojo:#F1B38C;--ojo-f:#2E2620;color-scheme:dark}}
+:root[data-theme="dark"]{--papel:#161A24;--tinta:#ECE7DC;--indigo:#9DB0F2;--celeste:#25304A;--albaricoque:#F1B38C;--gris:#A9AFBD;--linea:#343B4D;--hoja:#1E2330;--caja:#1A1F2B;--ojo:#F1B38C;--ojo-f:#2E2620;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--papel);color:var(--tinta);font-family:var(--f-txt);font-size:16px;line-height:1.4;margin:0;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px calc(120px + env(safe-area-inset-bottom,0px));display:grid;gap:22px}
+h1,h2{font-family:var(--f-tit);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:30px} h2{font-size:22px}
+p{margin:0;max-width:62ch}
+ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.intro{display:grid;gap:12px}
+.q{background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:16px;display:grid;gap:12px;min-width:0}
+.eb{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);font-weight:700}
+.caja{background:var(--caja);border:1px solid var(--linea);border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start;min-width:0}
+.caja.rec{border:2px solid var(--indigo);padding:11px}
+.caja.ojo{background:var(--ojo-f);border-color:transparent}
+.caja.ojo .lab{color:var(--ojo)}
+.lab{font-size:14px;font-weight:700;color:var(--gris);letter-spacing:.02em}
+.rec .lab{color:var(--indigo)}
+.t{font-weight:700}
+.nota{color:var(--gris);font-size:15px}
+.cuesta{color:var(--gris);font-size:15px;border-top:1px solid var(--linea);padding-top:8px}
+.cuesta b{color:var(--tinta)}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.grid2{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini{background:var(--hoja);border:1px solid var(--linea);border-radius:12px;padding:10px;display:grid;gap:2px;align-content:start;min-width:0}
+.mini .k{font-size:14px;font-weight:700}
+.mini .v{font-size:14px;color:var(--gris)}
+.mini.no{border-style:dashed}
+.mini.no .v{color:var(--ojo)}
+.fotos{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+.fotos.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fotos.uno{grid-template-columns:minmax(0,1fr);max-width:220px}
+figure{margin:0;display:grid;gap:4px;min-width:0}
+figcaption{font-size:13px;color:var(--gris);line-height:1.3}
+.zoom{all:unset;display:block;cursor:zoom-in;border-radius:8px}
+.zoom img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--linea);background:var(--celeste)}
+.zoom:focus-visible{outline:3px solid var(--albaricoque);outline-offset:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ojo);background:var(--ojo-f);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.pick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--linea);padding-top:12px}
+.pick .pl{font-weight:700;margin-right:4px}
+.pick button{font:inherit;font-weight:700;min-width:56px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--linea);background:var(--papel);color:var(--tinta);cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--indigo);color:var(--papel);border-color:var(--indigo)}
+.pick button:focus-visible,.copy:focus-visible{outline:3px solid var(--albaricoque);outline-offset:2px}
+.regla{display:grid;gap:8px}
+.answer{position:fixed;left:0;right:0;bottom:0;background:var(--hoja);border-top:1px solid var(--linea);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:center;z-index:5}
+.answer .al{font-weight:700;color:var(--gris);flex:none}
+.answer output{font-size:16px;font-weight:700;user-select:all;-webkit-user-select:all;min-width:0;overflow-wrap:anywhere}
+.copy{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--albaricoque);color:#252B3A;cursor:pointer;flex:none}
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;overflow:auto}
+dialog img{display:block;width:min(96vw,560px);height:auto;border-radius:10px}
+dialog .cerrar{position:sticky;top:8px;float:right;margin:8px;font:inherit;font-weight:700;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--hoja);color:var(--tinta);cursor:pointer}
+dialog::backdrop{background:rgba(10,12,18,.88)}
+@media (max-width:460px){.q{padding:14px}.answer{justify-content:space-between}.answer .al{display:none}.answer output{font-size:15px}.fotos.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="intro">
+  <h1>Tanda del lunes</h1>
+  <div class="caja">
+    <div class="lab">Cómo contestar</div>
+    <p>Son 4 preguntas. Tocá una letra en cada una. Abajo sale tu respuesta lista para copiar.</p>
+    <p class="nota">La marcada en azul es la que recomiendo. Tocá una foto para verla grande.</p>
+    <p class="nota">Las fotos con el PRO son de la versión que estoy armando. Todavía no está en tu iPhone.</p>
+  </div>
+</div>
+
+<!-- 1 · Choques, punto 1 (70-Q1) -->
+<section class="q" id="q1" aria-labelledby="h1q">
+  <div class="eb">Pregunta 1 · el punto 1 de Choques</div>
+  <h2 id="h1q">La frase del ✓: ¿una vez o dos?</h2>
+  <div class="caja">
+    <div class="lab">Hoy, con el PRO prendido</div>
+    <p>La frase <b>«El ✓ aparece solo cuando anotás el pago o lo que apartaste.»</b> sale dos veces:</p>
+    <div class="fotos">
+      <figure><button class="zoom" type="button"><img src="fotos/q2-pro.webp" alt="Tu mes con el PRO: la frase del ✓ debajo de Lo que te queda" width="880" height="1912" loading="lazy"></button><figcaption>1 · Abajo de «Tu mes»</figcaption></figure>
+      <figure><button class="zoom" type="button"><img src="fotos/q1-consejo-hoy.webp" alt="El consejo Tu mes del recorrido con la frase del ✓" width="880" height="1912" loading="lazy"></button><figcaption>2 · En el consejo del recorrido</figcaption></figure>
+    </div>
+  </div>
+  <div class="opts">
+    <div class="caja rec">
+      <div class="lab">Sí · recomendada</div>
+      <p class="t">La quito del consejo. Sale una vez, en «Tu mes».</p>
+      <p class="cuesta"><b>Cuesta:</b> un texto nuevo del consejo, en español y en inglés.</p>
+      <div class="fotos uno"><figure><button class="zoom" type="button"><img src="fotos/q1-consejo-si.webp" alt="Maqueta: el consejo Tu mes sin la frase del ✓" width="880" height="1912" loading="lazy"></button><figcaption>El consejo, sin la frase <span class="tag">maqueta</span></figcaption></figure></div>
+    </div>
+    <div class="caja">
+      <div class="lab">No</div>
+      <p class="t">Queda en los dos lugares, como hoy.</p>
+      <p class="nota">Es la foto 2 de arriba.</p>
+    </div>
+  </div>
+  <div class="caja">
+    <div class="lab">Sin el PRO no cambia nada</div>
+    <p class="nota">Sin el PRO, o con el PRO pero sin lo básico o lo que te llega anotado, «Tu mes» no trae la frase. Ahí el consejo la sigue diciendo.</p>
+  </div>
+  <div class="pick" role="group" aria-label="Pregunta 1" data-q="1"><span class="pl">1</span><button type="button" data-v="Sí" aria-pressed="true">Sí</button><button type="button" data-v="No" aria-pressed="false">No</button></div>
+</section>
+
+<!-- 2 · barritas -->
+<section class="q" id="q2" aria-labelledby="h2q">
+  <div class="eb">Pregunta 2 · tu pregunta del 21 oct</div>
+  <h2 id="h2q">Las barritas de «Tu mes»: ¿para todos o solo con el PRO?</h2>
+  <div class="caja">
+    <div class="lab">Qué llena cada barrita</div>
+    <div class="grid2">
+      <div class="mini no"><span class="k">Lo básico</span><span class="v">Los gastos que anotás en el PRO</span></div>
+      <div class="mini"><span class="k">Tus deudas</span><span class="v">Tus pagos con «Ya pagué»</span></div>
+      <div class="mini"><span class="k">Ahorro</span><span class="v">Lo que apartaste</span></div>
+      <div class="mini no"><span class="k">Lo que te queda</span><span class="v">Los gastos que anotás en el PRO</span></div>
+    </div>
+    <p class="nota">Sin el PRO, las dos de borde punteado no tienen número.</p>
+  </div>
+  <div class="opts">
+    <div class="caja rec">
+      <div class="lab">B · recomendada</div>
+      <p class="t">Solo con el PRO, como está.</p>
+      <div class="fotos">
+        <figure><button class="zoom" type="button"><img src="fotos/q2-pro.webp" alt="Tu mes con el PRO: cuatro barritas de colores" width="880" height="1912" loading="lazy"></button><figcaption>Con el PRO</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="fotos/q2-sinpro.webp" alt="Tu mes sin el PRO: sin barritas" width="880" height="1912" loading="lazy"></button><figcaption>Sin el PRO</figcaption></figure>
+      </div>
+      <p class="cuesta"><b>Por qué:</b> sin el PRO, la mitad de las barritas quedaría vacía. Las otras dos ya tienen su línea («Pagadas 1 de 3», «Por apartar»).</p>
+    </div>
+    <div class="caja">
+      <div class="lab">A</div>
+      <p class="t">Para todos, con y sin el PRO.</p>
+      <div class="fotos uno"><figure><button class="zoom" type="button"><img src="fotos/q2-a-sinpro.webp" alt="Maqueta: Tu mes sin el PRO con barritas solo en Tus deudas y Ahorro" width="880" height="1912" loading="lazy"></button><figcaption>Sin el PRO: solo salen dos <span class="tag">maqueta</span></figcaption></figure></div>
+      <p class="cuesta"><b>Cuesta:</b> la lista se ve dispareja, dos filas con barrita y dos sin. Y el PRO pierde algo de lo que se paga (precio candidato: US$4,99 al mes, sin decidir).</p>
+    </div>
+  </div>
+  <div class="pick" role="group" aria-label="Pregunta 2" data-q="2"><span class="pl">2</span><button type="button" data-v="A" aria-pressed="false">A</button><button type="button" data-v="B" aria-pressed="true">B</button></div>
+</section>
+
+<!-- 3 · hojas de Ajustes -->
+<section class="q" id="q3" aria-labelledby="h3q">
+  <div class="eb">Pregunta 3 · tu pedido del 21 oct</div>
+  <h2 id="h3q">En Ajustes, el fondo no se va</h2>
+  <div class="caja">
+    <div class="lab">Hoy, en tu iPhone (tu video)</div>
+    <div class="fotos">
+      <figure><button class="zoom" type="button"><img src="fotos/q3-video-antes.webp" alt="Tu video: Ajustes con todas sus filas" width="660" height="1434" loading="lazy"></button><figcaption>Antes de tocar</figcaption></figure>
+      <figure><button class="zoom" type="button"><img src="fotos/q3-video-hoy.webp" alt="Tu video: al tocar una fila, las filas de Ajustes desaparecen" width="660" height="1434" loading="lazy"></button><figcaption>Al tocar: las filas se van</figcaption></figure>
+    </div>
+    <p class="nota">Pasa en 8 de las 10 filas de Ajustes (todas menos «Moneda» y «Más»). En las pestañas, el fondo ya se queda.</p>
+  </div>
+  <div class="opts">
+    <div class="caja rec">
+      <div class="lab">A · recomendada</div>
+      <p class="t">La hoja sale abajo y Ajustes se queda atrás, oscurecido.</p>
+      <div class="fotos">
+        <figure><button class="zoom" type="button"><img src="fotos/q3-a-dia.webp" alt="Maqueta A de día: la hoja abajo y las filas de Ajustes atrás, oscurecidas" width="880" height="1912" loading="lazy"></button><figcaption>De día <span class="tag">maqueta</span></figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="fotos/q3-a-noche.webp" alt="Maqueta A de noche: la hoja abajo y las filas de Ajustes atrás, oscurecidas" width="880" height="1912" loading="lazy"></button><figcaption>De noche <span class="tag">maqueta</span></figcaption></figure>
+      </div>
+      <p class="cuesta"><b>Por qué:</b> es la misma hoja de toda la app. Deja de esconder lo de atrás. De noche oscurece más que hoy, como en la foto. El nombre del dato sale dos veces: en la fila y en la hoja.</p>
+    </div>
+    <div class="caja">
+      <div class="lab">B</div>
+      <p class="t">Una ventanita al centro, como las de iPhone.</p>
+      <div class="fotos">
+        <figure><button class="zoom" type="button"><img src="fotos/q3-b-dia.webp" alt="Maqueta B de día: ventanita al centro sobre Ajustes oscurecido" width="880" height="1912" loading="lazy"></button><figcaption>De día <span class="tag">maqueta</span></figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="fotos/q3-b-noche.webp" alt="Maqueta B de noche: ventanita al centro sobre Ajustes oscurecido" width="880" height="1912" loading="lazy"></button><figcaption>De noche <span class="tag">maqueta</span></figcaption></figure>
+      </div>
+      <p class="cuesta"><b>Cuesta:</b> desde la web, la ventanita de iPhone no sale con nuestro diseño. Esta es una copia hecha en la web, y es una forma nueva solo para Ajustes.</p>
+    </div>
+  </div>
+  <div class="caja ojo">
+    <div class="lab">Esta no va por 24 horas</div>
+    <p>Cambia cómo se abren las hojas. Sin tu respuesta, no se construye.</p>
+  </div>
+  <div class="pick" role="group" aria-label="Pregunta 3" data-q="3"><span class="pl">3</span><button type="button" data-v="A" aria-pressed="true">A</button><button type="button" data-v="B" aria-pressed="false">B</button></div>
+</section>
+
+<!-- 4 · ¿Ya pagaste? binario -->
+<section class="q" id="q4" aria-labelledby="h4q">
+  <div class="eb">Pregunta 4 · tu idea del 21 oct</div>
+  <h2 id="h4q">«¿Ya pagaste?»: «Sí» o «Recordame»</h2>
+  <div class="opts">
+    <div class="caja ojo">
+      <div class="lab">El «Sí» ya lo elegiste</div>
+      <p>En la tanda del 21 (2 B·a), «Sí» abre «Pagos de noviembre» para anotar cada pago. Si solo quitara la tarjeta, no anota nada y el 1 de noviembre la app te pide otra vez lo pagado. Por eso, en las tres, «Sí» queda así.</p>
+      <p class="nota">Si querés que «Sí» solo quite la tarjeta, escribilo en la respuesta.</p>
+      <div class="fotos uno"><figure><button class="zoom" type="button"><img src="fotos/q4-si-hoja.webp" alt="Maqueta: al tocar Sí se abre Pagos de noviembre" width="880" height="2034" loading="lazy"></button><figcaption>«Sí» abre la hoja <span class="tag">maqueta</span></figcaption></figure></div>
+    </div>
+    <div class="caja">
+      <div class="lab">Lo que la app puede hacer</div>
+      <p>No te puede avisar con el teléfono cerrado: no es una app de la tienda y hoy no tiene avisos.</p>
+      <p>«Recordame» quiere decir: la tarjeta vuelve cuando abrís la app ese día o después.</p>
+      <p class="nota">Para que el teléfono te avise, ya está «Recordármelos en el calendario» (en la foto de «Sí»).</p>
+    </div>
+  </div>
+  <div class="opts">
+    <div class="caja rec">
+      <div class="lab">A · recomendada</div>
+      <p class="t">«Recordame» quita la tarjeta. Vuelve en 2 días.</p>
+      <div class="fotos tres">
+        <figure><button class="zoom" type="button"><img src="fotos/q4-ab-1-tarjeta.webp" alt="Maqueta: la tarjeta con Sí y Recordame el 30 de octubre" width="880" height="1994" loading="lazy"></button><figcaption>30 oct</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="fotos/q4-a-2-aviso.webp" alt="Maqueta: la tarjeta se va y sale el aviso Te pregunto de nuevo en 2 días" width="880" height="1994" loading="lazy"></button><figcaption>Tocás «Recordame»</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="fotos/q4-a-4-vuelve.webp" alt="Maqueta: el 1 de noviembre la tarjeta vuelve" width="880" height="1994" loading="lazy"></button><figcaption>1 nov: vuelve</figcaption></figure>
+      </div>
+      <p class="cuesta"><b>Cuesta:</b> 2 textos nuevos. El 1 nov, la tarjeta y «Tu próximo pago» piden lo mismo (foto 3).</p>
+    </div>
+    <div class="caja">
+      <div class="lab">B</div>
+      <p class="t">«Recordame» abre una hojita: mañana, en 2 días o en 3 días.</p>
+      <div class="fotos">
+        <figure><button class="zoom" type="button"><img src="fotos/q4-b-2-hojita.webp" alt="Maqueta: la hojita Cuándo te pregunto de nuevo" width="880" height="1994" loading="lazy"></button><figcaption>La hojita</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="fotos/q4-b-4-vuelve.webp" alt="Maqueta: el 2 de noviembre la tarjeta vuelve" width="880" height="1994" loading="lazy"></button><figcaption>«En 3 días»: vuelve el 2 nov</figcaption></figure>
+      </div>
+      <p class="cuesta"><b>Cuesta:</b> un toque más y 5 textos nuevos.</p>
+    </div>
+    <div class="caja">
+      <div class="lab">C</div>
+      <p class="t">Como está en el borrador: «Todavía no».</p>
+      <div class="fotos tres">
+        <figure><button class="zoom" type="button"><img src="fotos/q4-c-1-tarjeta.webp" alt="Maqueta: la tarjeta con Sí y Todavía no" width="880" height="2034" loading="lazy"></button><figcaption>30 oct</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="fotos/q4-c-2-sin.webp" alt="Tocás Todavía no: la tarjeta se va hasta tu próximo día de pago" width="880" height="2034" loading="lazy"></button><figcaption>Se va hasta el 30 nov</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="fotos/q4-c-3-1nov.webp" alt="El 1 de noviembre Hoy pide el pago, sin la tarjeta" width="880" height="2034" loading="lazy"></button><figcaption>1 nov: Hoy pide el pago</figcaption></figure>
+      </div>
+      <p class="cuesta"><b>Cuesta:</b> la tarjeta no vuelve hasta tu próximo día de pago. Desde el 1, Hoy igual te pide cada pago.</p>
+    </div>
+  </div>
+  <p class="nota">Nada de esto está construido: «¿Ya pagaste?» va en la v7.67. Cada foto dice arriba si es maqueta.</p>
+  <div class="pick" role="group" aria-label="Pregunta 4" data-q="4"><span class="pl">4</span><button type="button" data-v="A" aria-pressed="true">A</button><button type="button" data-v="B" aria-pressed="false">B</button><button type="button" data-v="C" aria-pressed="false">C</button></div>
+</section>
+
+<section class="regla">
+  <div class="caja">
+    <div class="lab">Si no contestás en 24 horas</div>
+    <p>Van las recomendadas, menos la 3: esa espera tu respuesta.</p>
+  </div>
+  <div class="caja">
+    <div class="lab">No comprobado</div>
+    <p class="nota">Nada de esto se vio en un iPhone ni en el visor de claude.ai. Las fotos son de Chromium a 440 px, menos las 2 de tu video. En las maquetas no está probado el teclado abierto.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="answer"><span class="al">Tu respuesta:</span><output id="ans" aria-live="polite">1 Sí · 2 B · 3 A · 4 A</output><button class="copy" id="cp" type="button">Copiar</button></div>
+
+<dialog id="dlg" aria-label="Foto grande"><button class="cerrar" type="button" id="dlgX">Cerrar</button><img id="dlgImg" alt=""></dialog>
+
+<script>
+(function(){
+  var ans=document.getElementById('ans'),picks=[].slice.call(document.querySelectorAll('.pick'));
+  function draw(){ans.textContent=picks.map(function(g){var b=g.querySelector('button[aria-pressed="true"]');return g.getAttribute('data-q')+' '+(b?b.getAttribute('data-v'):'?');}).join(' · ');}
+  picks.forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(g.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',String(x===b));});draw();});});
+  draw();
+  var cp=document.getElementById('cp');
+  function sel(){var r=document.createRange();r.selectNodeContents(ans);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
+  function ok(){cp.textContent='Copiado';setTimeout(function(){cp.textContent='Copiar';},1600);}
+  cp.addEventListener('click',function(){var t=ans.textContent;try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){sel();});}else{sel();}}catch(e){sel();}});
+  var dlg=document.getElementById('dlg'),di=document.getElementById('dlgImg'),last=null;
+  function cerrar(){if(dlg.open)dlg.close();}
+  [].forEach.call(document.querySelectorAll('.zoom'),function(b){b.addEventListener('click',function(){var im=b.querySelector('img');last=b;di.src=im.currentSrc||im.src;di.alt=im.alt;if(dlg.showModal){dlg.showModal();}else{window.open(di.src,'_blank');}});});
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target===di||e.target.id==='dlgX')cerrar();});
+  dlg.addEventListener('close',function(){if(last)last.focus();});
+})();
+</script>
+</body>
+</html>

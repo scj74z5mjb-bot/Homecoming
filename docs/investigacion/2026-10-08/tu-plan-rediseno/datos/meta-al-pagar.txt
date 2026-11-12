@@ -1,0 +1,5 @@
+c sin pago                             {"meta": "Tarjeta", "mesesMeta": 12, "fechaMeta": "12 meses (septiembre de 2027)", "fin": "14 meses (noviembre de 2027)", "recibenDelInicio": [["Tarjeta", 50000]], "filasConMas": ["Tarjeta"]} []
+c Tarjeta pagada completa (95,000)     {"meta": "Tarjeta", "mesesMeta": 12, "fechaMeta": "11 meses (septiembre de 2027)", "fin": "13 meses (octubre de 2027)", "recibenDelInicio": [["Tarjeta", 50000]], "filasConMas": ["Tarjeta"]} []
+c Tarjeta pagada a medias (50,000)     {"meta": "Tarjeta", "mesesMeta": 11, "fechaMeta": "11 meses (agosto de 2027)", "fin": "13 meses (octubre de 2027)", "recibenDelInicio": [["Tarjeta", 50000]], "filasConMas": []} []
+c Préstamo pagado (25,000)             {"meta": "Tarjeta", "mesesMeta": 12, "fechaMeta": "12 meses (septiembre de 2027)", "fin": "14 meses (diciembre de 2027)", "recibenDelInicio": [["Tarjeta", 50000]], "filasConMas": ["Tarjeta"]} []
+k1 se reparte                          {"meta": "Tarjeta", "mesesMeta": 1, "fechaMeta": "1 mes (octubre de 2026)", "fin": "5 meses (febrero de 2027)", "recibenDelInicio": [["Tarjeta", 25900], ["Préstamo", 64100]], "filasConMas": ["Tarjeta", "Préstamo"]} []

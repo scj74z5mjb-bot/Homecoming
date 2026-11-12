@@ -1,0 +1,1047 @@
+{
+ "caso": "p01_1_hoja_pago_al_mes_T1",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "es_hoja_onb": "TU DEUDA Todas mis deudas Hoy todavía debés ₡500,000. Sus datos Cambiar Saldo ₡500,000 Tasa al año 20% Pago al mes ₡50,000 Día que toca pagar 15 Póliza al mes ₡0 Supuse un 20 % de interés al año. Si sabés tu tasa, cambiala en Deudas. HISTORIAL DE PAGOS Todavía no anotaste pagos de esta deuda.",
+ "ok_es_hoja_dice_pago_al_mes": true,
+ "ok_es_hoja_sin_cuota": true,
+ "es_form_onb": "Deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Pago al mes Día que toca pagar Pólizas al mes (opcional) Guardar Quitar de mi plan",
+ "ok_es_form_dice_pago_al_mes": true,
+ "ok_es_form_sin_cuota_al_mes": true,
+ "es_hoja_prestamo_tuyo": "TU DEUDA Préstamo Carro Hoy todavía debés ₡300,000. Sus datos Cambiar Saldo ₡300,000 Tasa al año 14% Cuota del mes ₡20,000 Día que toca pagar 10 Póliza al mes ₡0 HISTORIAL DE PAGOS Todavía no anotaste pagos de esta deuda.",
+ "ok_control_es_prestamo_tuyo_sigue_igual": true,
+ "errores_es": [],
+ "en_hoja_onb": "YOUR DEBT All my debts You still owe ₡500,000 today. Its details Change Balance ₡500,000 Yearly rate 20% Payment a month ₡50,000 Day the payment is due 15th Insurance per month ₡0 I assumed 20% interest a year. If you know your rate, change it in Debts. PAYMENT HISTORY You have not saved any payments for this debt yet.",
+ "ok_en_hoja_dice_pago_al_mes": true,
+ "ok_en_hoja_sin_cuota": true,
+ "en_form_onb": "Debt Name Type Card Loan Installment purchase Current balance Annual rate % Payment a month Day the payment is due Insurance a month (optional) Save Remove from my plan",
+ "ok_en_form_dice_pago_al_mes": true,
+ "ok_en_form_sin_cuota_al_mes": true,
+ "en_hoja_prestamo_tuyo": "YOUR DEBT Préstamo Carro You still owe ₡300,000 today. Its details Change Balance ₡300,000 Yearly rate 14% Installment ₡20,000 Day the payment is due 10th Insurance per month ₡0 PAYMENT HISTORY You have not saved any payments for this debt yet.",
+ "ok_control_en_prestamo_tuyo_sigue_igual": true,
+ "errores_en": [],
+ "_resultado": "PASA"
+}
+pasa  p01_1_hoja_pago_al_mes_T1 [chromium] 14 s
+{
+ "caso": "p02_T5_dia_que_toca_pagar_sin_1_31",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "ok_es_diccionario_f_due": true,
+ "es_hoja_nueva": "Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Pago mínimo al mes Día que toca pagar Guardar",
+ "ok_es_hoja_nueva_sin_1_31": true,
+ "ok_es_paso1_sin_1_31": true,
+ "errores_es": [],
+ "ok_en_diccionario_f_due": true,
+ "en_hoja_nueva": "New debt Name Type Card Loan Installment purchase Current balance Annual rate % Minimum payment a month Day the payment is due Save",
+ "ok_en_hoja_nueva_sin_1_31": true,
+ "ok_en_paso1_sin_1_31": true,
+ "errores_en": [],
+ "_resultado": "PASA"
+}
+pasa  p02_T5_dia_que_toca_pagar_sin_1_31 [chromium] 11 s
+{
+ "caso": "p03_9_ya_pague_cuotas_no_pasa_del_saldo_T2",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "es_aviso_una_deuda": "Zapatos debe ₡100,000.",
+ "ok_es_aviso_una_sola_deuda": true,
+ "info_es_despues_de_confirmar": [
+  100000,
+  0
+ ],
+ "ok_es_no_guarda_mas_que_el_saldo": true,
+ "errores_es": [],
+ "ok_control_es_el_saldo_exacto_si_se_anota": true,
+ "errores_es_exacto": [],
+ "es_aviso_varias": "Zapatos debe ₡100,000. Anotá ₡100,000 aquí y los otros ₡50,000 en otra deuda.",
+ "ok_es_aviso_con_otra_deuda_completo": true,
+ "ok_es_con_otra_deuda_tampoco_guarda": true,
+ "errores_es_2": [],
+ "en_aviso_una_deuda": "Zapatos owes ₡100,000.",
+ "ok_en_aviso_una_sola_deuda": true,
+ "info_en_despues_de_confirmar": [
+  100000,
+  0
+ ],
+ "ok_en_no_guarda_mas_que_el_saldo": true,
+ "errores_en": [],
+ "ok_control_en_el_saldo_exacto_si_se_anota": true,
+ "errores_en_exacto": [],
+ "en_aviso_varias": "Zapatos owes ₡100,000. Log ₡100,000 here and the other ₡50,000 on another debt.",
+ "ok_en_aviso_con_otra_deuda_completo": true,
+ "ok_en_con_otra_deuda_tampoco_guarda": true,
+ "errores_en_2": [],
+ "ok_control_prestamo_0_no_cambia": true,
+ "errores_prestamo": [],
+ "ok_control_tarjeta_sigue_anotando_mas_que_el_saldo": true,
+ "errores_tarjeta": [],
+ "_resultado": "PASA"
+}
+pasa  p03_9_ya_pague_cuotas_no_pasa_del_saldo_T2 [chromium] 35 s
+{
+ "caso": "p04_T2_pago_extra_una_sola_deuda",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "es_una": "Visa debe ₡100,000.",
+ "ok_es_una_sola_deuda": true,
+ "ok_control_es_no_guarda_de_mas": true,
+ "es_varias": "Visa debe ₡100,000. Anotá ₡100,000 aquí y los otros ₡50,000 en otra deuda.",
+ "ok_control_es_con_otra_deuda_aviso_completo": true,
+ "errores_es": [],
+ "en_una": "Visa owes ₡100,000.",
+ "ok_en_una_sola_deuda": true,
+ "ok_control_en_no_guarda_de_mas": true,
+ "en_varias": "Visa owes ₡100,000. Log ₡100,000 here and the other ₡50,000 on another debt.",
+ "ok_control_en_con_otra_deuda_aviso_completo": true,
+ "errores_en": [],
+ "_resultado": "PASA"
+}
+pasa  p04_T2_pago_extra_una_sola_deuda [chromium] 15 s
+{
+ "caso": "p05_D10_anotar_un_pago_extra",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "es_puerta": "Anotar un pago extra ›",
+ "ok_es_boton_de_hoy": true,
+ "es_titulo_hoja": "Anotar un pago extra",
+ "ok_es_hoja_se_llama_igual": true,
+ "ok_es_ningun_texto_con_el_nombre_viejo": true,
+ "ok_es_wi_extra_how_y_plan_split_left_usan_el_nuevo": true,
+ "errores_es": [],
+ "en_puerta": "Log an extra payment ›",
+ "ok_en_boton_de_hoy": true,
+ "en_titulo_hoja": "Log an extra payment",
+ "ok_en_hoja_se_llama_igual": true,
+ "ok_en_ningun_texto_con_el_nombre_viejo": true,
+ "ok_en_wi_extra_how_y_plan_split_left_usan_el_nuevo": true,
+ "errores_en": [],
+ "_resultado": "PASA"
+}
+pasa  p05_D10_anotar_un_pago_extra [chromium] 7 s
+{
+ "caso": "p06_D3_tu_dia_de_pago",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "ok_dic_eb_until_es": true,
+ "ok_dic_eb_until_en": true,
+ "ok_dic_ct_today3_t_es": true,
+ "ok_dic_ct_today3_t_en": true,
+ "ok_dic_mn_order_eb_es": true,
+ "ok_dic_mn_order_eb_en": true,
+ "ok_dic_sav_lead_es": true,
+ "ok_dic_sav_lead_en": true,
+ "ok_dic_sav_goal_nomo_es": true,
+ "ok_dic_sav_goal_nomo_en": true,
+ "ok_dic_ct_today3_b_es": true,
+ "ok_dic_ct_today3_b_en": true,
+ "ok_dic_focus_done_b_es": true,
+ "ok_dic_focus_done_b_en": true,
+ "ok_dic_rem_pay_title_es": true,
+ "ok_dic_rem_pay_title_en": true,
+ "ok_dic_rem_hint_es": true,
+ "ok_dic_rem_hint_en": true,
+ "ok_dic_tip37_es": true,
+ "ok_dic_tip37_en": true,
+ "ok_dic_wi_raise_es": true,
+ "ok_dic_wi_raise_en": true,
+ "ok_dic_wi_job_es": true,
+ "ok_dic_wi_job_en": true,
+ "ok_dic_wi_job_r_es": true,
+ "ok_dic_wi_job_r_en": true,
+ "ok_dic_wi_job_zero_es": true,
+ "ok_dic_wi_job_zero_en": true,
+ "ok_dic_wi_raise_pct_es": true,
+ "ok_dic_wi_raise_pct_en": true,
+ "ok_dic_ct_debts2one_b_es": true,
+ "ok_dic_ct_debts2one_b_en": true,
+ "ok_dic_f_salary_es": true,
+ "ok_dic_f_salary_en": true,
+ "ok_dic_ya_no_dice_te_pagan_en_lo_que_se_ve": true,
+ "info_claves_con_palabras_viejas": [],
+ "ok_ninguna_clave_conserva_las_palabras_viejas": true,
+ "ok_control_se_quedan_horas_de_trabajo_y_dia_de_pago": true,
+ "es_hoy": "hola hoy es viernes 2 de octubre. ¿cómo funciona esta pantalla? › tu próximo pago ₡40,000 visa toca pagar el 15. ya pagué recordármelo en el calendario › anotar un pago extra › tu deuda, en horas de trabajo 96 h ₡500,000 · a ₡5,202 la hora de trabajo horas a casa 0 h ver deuda por deuda › hasta tu d",
+ "ok_es_hoy_eyebrow": true,
+ "es_tu_plata": "tu plata lo que te queda, qué hacer el día de pago, y tu ahorro de emergencia. ¿cómo funciona esta pantalla? › lo que te queda ₡460,000 por semana: unos ₡107,000, para lo que no está en lo básico. tu mes te llega al mes ₡900,000 › lo básico casa, comida, pasajes y recibos −₡400,000 › tus deudas al mes, en total −₡40,000 › apartá tu ahorro de emergencia en otra cuenta o en un bolsillo de tu banco lo que puedas › lo que te queda ₡460,000 el ✓ aparece solo cuando anotás el pago o lo que apartaste. ahorro de emergencia ₡0 todavía no tenés ahorro de emergencia. empezá con lo que puedas: cualquier monto cuenta. 1 mes 2 meses 3 meses primer paso: una semana ₡92,308 te faltan ₡92,308 para el siguien",
+ "ok_es_tu_plata_dice_el_dia_de_pago": true,
+ "es_ics_sumarios": [
+  "Pagar Visa",
+  "Día de pago"
+ ],
+ "ok_es_ics_titulo_del_dia_de_pago": true,
+ "es_y_si": "¿y si…? nada se guarda. solo mirás qué pasaría. pongo un pago extra me entra más gasto sorpresa sin ingreso ¿cuánto? (una sola vez) esa plata va a visa. terminás 10 meses antes y pagás ₡82,129 menos de intereses.",
+ "ok_es_y_si_chips": true,
+ "errores_es": [],
+ "en_hoy": "hi today is friday, october 2. how does this screen work? › your next payment ₡40,000 visa due on the 15th. i paid remind me in my calendar › log an extra payment › your debt, in hours of work 96 h ₡500,000 · at ₡5,202 per hour of work hours home 0 h see debt by debt › until payday you have ₡460,000",
+ "ok_en_hoy_eyebrow": true,
+ "en_tu_plata": "money what you have left, what to do on payday, and your emergency savings. how does this screen work? › what you have left ₡460,000 per week: about ₡107,000, for what is not in your essentials. your month what comes in each month ₡900,000 › essentials home, food, transport and bills −₡400,000 › your debts each month, in total −₡40,000 › set aside your emergency savings in another account or a pocket at your bank what you can › what you have left ₡460,000 the ✓ appears only when you record the payment or what you set aside. emergency savings ₡0 no emergency savings yet. start with what you can: any amount counts. 1 month 2 months 3 months first step: one week ₡92,308 you need ₡92,308 more fo",
+ "ok_en_tu_plata_dice_on_payday": true,
+ "en_ics_sumarios": [
+  "Pay Visa",
+  "Payday"
+ ],
+ "ok_en_ics_titulo_del_dia_de_pago": true,
+ "en_y_si": "what if…? nothing is saved. you are just looking. i make an extra payment more comes in surprise expense no income how much? (one time) that money goes to visa. you finish 10 months sooner and pay ₡82,129 less in interest.",
+ "ok_en_y_si_chips": true,
+ "errores_en": [],
+ "_resultado": "PASA"
+}
+pasa  p06_D3_tu_dia_de_pago [chromium] 10 s
+{
+ "caso": "p07_D8_lo_de_mas_se_queda",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "ok_control_es_sin_cambio_todavia_no_dice_pasa_a": true,
+ "es_hoja_antes_de_guardar": "Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Cuota al mes Día que toca pagar Pólizas al mes (opcional) Tu pago al mes pasa a ₡100,000. Guardar",
+ "ok_es_hoja_dice_el_nuevo_pago": true,
+ "info_es_budget": 100000,
+ "ok_es_el_pago_al_mes_sube_a_100000": true,
+ "es_plan": "TU PLAN ₡100,000 al mes, a tus deudas Tus pagos ₡70,000 Lo de más ₡30,000 Al mes, en total ₡100,000 Pagás ₡100,000 al mes: ₡30,000 más que tus pagos. Eso de más va a una sola deuda a la vez. Primero Préstamo, la más pequeña. Queda en cero en unos 12 meses y li",
+ "ok_es_lo_de_mas_se_queda_en_30000": true,
+ "es_hoja_segunda": "Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Saldo actual Tasa anual % Cuota al mes Día que toca pagar Pólizas al mes (opcional) Tu pago al mes pasa a ₡110,000. Guardar",
+ "ok_es_segunda_deuda_el_aviso_dice_110000": true,
+ "ok_es_segunda_deuda_pago_110000": true,
+ "ok_es_segunda_deuda_lo_de_mas_sigue_en_30000": true,
+ "errores_es": [],
+ "ok_control_es_pago_0_no_avisa": true,
+ "ok_control_es_pago_0_el_pago_al_mes_no_cambia": true,
+ "errores_es_cero": [],
+ "ok_control_es_sin_lo_de_mas_el_pago_es_70000": true,
+ "errores_es_sin_extra": [],
+ "ok_control_en_sin_cambio_todavia_no_dice_pasa_a": true,
+ "en_hoja_antes_de_guardar": "New debt Name Type Card Loan Installment purchase Current balance Annual rate % Installment a month Day the payment is due Insurance a month (optional) Your monthly payment becomes ₡100,000. Save",
+ "ok_en_hoja_dice_el_nuevo_pago": true,
+ "info_en_budget": 100000,
+ "ok_en_el_pago_al_mes_sube_a_100000": true,
+ "en_plan": "YOUR PLAN ₡100,000 a month, to your debts Your payments ₡70,000 On top ₡30,000 Each month, in total ₡100,000 You pay ₡100,000 a month: ₡30,000 more than your payments. What you add on top goes to one debt at a time. First Préstamo, the smallest. It reaches zer",
+ "ok_en_lo_de_mas_se_queda_en_30000": true,
+ "en_hoja_segunda": "New debt Name Type Card Loan Installment purchase Current balance Annual rate % Installment a month Day the payment is due Insurance a month (optional) Your monthly payment becomes ₡110,000. Save",
+ "ok_en_segunda_deuda_el_aviso_dice_110000": true,
+ "ok_en_segunda_deuda_pago_110000": true,
+ "ok_en_segunda_deuda_lo_de_mas_sigue_en_30000": true,
+ "errores_en": [],
+ "ok_control_en_pago_0_no_avisa": true,
+ "ok_control_en_pago_0_el_pago_al_mes_no_cambia": true,
+ "errores_en_cero": [],
+ "ok_control_en_sin_lo_de_mas_el_pago_es_70000": true,
+ "errores_en_sin_extra": [],
+ "_resultado": "PASA"
+}
+pasa  p07_D8_lo_de_mas_se_queda [chromium] 35 s
+{
+ "caso": "p08_D7_frase_ultima_cuota_este_mes",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "es_una": "TUS CUOTAS Zapatos: última cuota este mes. Desde noviembre te quedan ₡30,000 más al mes.",
+ "ok_es_una": true,
+ "es_dos": "TUS CUOTAS Zapatos y Ropa: últimas cuotas este mes. Desde noviembre te quedan ₡50,000 más al mes.",
+ "ok_es_dos": true,
+ "es_tres": "TUS CUOTAS Zapatos, Ropa y Sala: últimas cuotas este mes. Desde noviembre te quedan ₡60,000 más al mes.",
+ "ok_es_tres": true,
+ "errores_es": [],
+ "en_una": "YOUR INSTALLMENTS Zapatos: last installment this month. From November on you have ₡30,000 more a month.",
+ "ok_en_una": true,
+ "en_dos": "YOUR INSTALLMENTS Zapatos and Ropa: last installments this month. From November on you have ₡50,000 more a month.",
+ "ok_en_dos": true,
+ "en_tres": "YOUR INSTALLMENTS Zapatos, Ropa and Sala: last installments this month. From November on you have ₡60,000 more a month.",
+ "ok_en_tres": true,
+ "errores_en": [],
+ "_resultado": "PASA"
+}
+pasa  p08_D7_frase_ultima_cuota_este_mes [chromium] 12 s
+{
+ "caso": "p09_D6_sin_guardado_y_cierre4_atras_pregunta",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "ok_es_abrio_la_fila": true,
+ "es_atras_sucio": {
+  "ask": true,
+  "txt": "¿Salir sin guardar?",
+  "sheet": true,
+  "v": "950,000",
+  "sal": 900000
+ },
+ "ok_es_atras_pregunta": true,
+ "es_seguir": {
+  "ask": false,
+  "txt": "¿Salir sin guardar?",
+  "sheet": true,
+  "v": "950,000",
+  "sal": 900000
+ },
+ "ok_es_seguir_aqui_la_deja_con_lo_escrito": true,
+ "ok_es_atras_otra_vez_pregunta_de_nuevo": true,
+ "es_salir": {
+  "ask": false,
+  "txt": "¿Salir sin guardar?",
+  "sheet": false,
+  "v": null,
+  "sal": 900000
+ },
+ "ok_es_salir_cierra_sin_guardar": true,
+ "errores_es": [],
+ "ok_control_es_sin_cambios_atras_cierra_directo": true,
+ "errores_es_sin_cambios": [],
+ "es_atras_nombre": {
+  "ask": true,
+  "sheet": true
+ },
+ "ok_es_atras_nombre_pregunta": true,
+ "errores_es_nombre": [],
+ "es_atras_dia_de_pago": {
+  "ask": true,
+  "sheet": true
+ },
+ "ok_es_atras_dia_de_pago_pregunta": true,
+ "errores_es_dia_de_pago": [],
+ "es_atras_dia_de_pago_igual": {
+  "ask": false,
+  "sheet": false
+ },
+ "ok_control_es_atras_dia_de_pago_igual_cierra_directo": true,
+ "errores_es_dia_de_pago_igual": [],
+ "es_toast": "",
+ "ok_control_es_guardar_no_dice_guardado": true,
+ "errores_es_guardar": [],
+ "ok_en_abrio_la_fila": true,
+ "en_atras_sucio": {
+  "ask": true,
+  "txt": "Leave without saving?",
+  "sheet": true,
+  "v": "950,000",
+  "sal": 900000
+ },
+ "ok_en_atras_pregunta": true,
+ "en_seguir": {
+  "ask": false,
+  "txt": "Leave without saving?",
+  "sheet": true,
+  "v": "950,000",
+  "sal": 900000
+ },
+ "ok_en_seguir_aqui_la_deja_con_lo_escrito": true,
+ "ok_en_atras_otra_vez_pregunta_de_nuevo": true,
+ "en_salir": {
+  "ask": false,
+  "txt": "Leave without saving?",
+  "sheet": false,
+  "v": null,
+  "sal": 900000
+ },
+ "ok_en_salir_cierra_sin_guardar": true,
+ "errores_en": [],
+ "ok_control_en_sin_cambios_atras_cierra_directo": true,
+ "errores_en_sin_cambios": [],
+ "en_atras_nombre": {
+  "ask": true,
+  "sheet": true
+ },
+ "ok_en_atras_nombre_pregunta": true,
+ "errores_en_nombre": [],
+ "en_atras_dia_de_pago": {
+  "ask": true,
+  "sheet": true
+ },
+ "ok_en_atras_dia_de_pago_pregunta": true,
+ "errores_en_dia_de_pago": [],
+ "en_atras_dia_de_pago_igual": {
+  "ask": false,
+  "sheet": false
+ },
+ "ok_control_en_atras_dia_de_pago_igual_cierra_directo": true,
+ "errores_en_dia_de_pago_igual": [],
+ "en_toast": "",
+ "ok_control_en_guardar_no_dice_guardado": true,
+ "errores_en_guardar": [],
+ "_resultado": "PASA"
+}
+pasa  p09_D6_sin_guardado_y_cierre4_atras_pregunta [chromium] 54 s
+{
+ "caso": "p10_11_T7_W4_es_la_mas_pequena",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "es_dos": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Tarjeta Visa Es la más pequeña. Con los meses otra queda más pequeña y te pasás a ella. Seguir siempre por la más cara te ahorraría ₡25,699 de intereses, menos de una semana de tu trabajo. Pasarme a la más pequeña Siempre por la más cara ¿Cuál me conviene? ›",
+ "ok_es_dos_llego": true,
+ "ok_es_dos_es_la_mas_pequena": true,
+ "ok_es_dos_sin_tambien_la_que_cobra_mas": true,
+ "es_tres": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Tarjeta A Es la más pequeña. Después de Tarjeta A, seguir por la más cara te ahorraría ₡26,780 de intereses, menos de una semana de tu trabajo. Después, por Prestamo B Después, por Prestamo C ¿Cuál me conviene? ›",
+ "ok_es_tres_llego": true,
+ "ok_es_tres_es_la_mas_pequena": true,
+ "ok_es_tres_sin_tambien_la_que_cobra_mas": true,
+ "es_clara": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Tarjeta A Es la más pequeña y también la que cobra más intereses. Después de Tarjeta A, seguir por la más cara te ahorraría ₡113,741 de intereses, menos de una semana de tu trabajo. Después, por Prestamo B Después, por Prestamo C ¿Cuál me conviene? ›",
+ "ok_control_tasa_clara_sigue_diciendo_la_que_cobra_mas": true,
+ "es_dos_clara": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Tarjeta Visa Es la más pequeña y también la que cobra más intereses. Con los meses otra queda más pequeña y te pasás a ella. Seguir siempre por la más cara te ahorraría ₡25,699 de intereses, menos de una semana de tu trabajo. Pasarme a la más pequeña Siempre por la más cara ¿Cuál me conviene? ›",
+ "ok_control_dos_con_tasa_clara_sigue_diciendo_la_que_cobra_mas": true,
+ "errores_es": [],
+ "en_dos_clara": "‹ Back STEP 4 OF 4 · HOW TO PAY I suggest starting with Tarjeta Visa It is the smallest and also the one that charges the most interest. Over the months another one gets smaller and you switch to it. Always continuing with the most expensive would save you ₡25,699 in interest, less than a week of your work. Switch to the smallest Always the most expensive Which is best for me? ›",
+ "ok_control_en_dos_con_tasa_clara_sigue_diciendo_the_one_that_charges_most": true,
+ "en_dos": "‹ Back STEP 4 OF 4 · HOW TO PAY I suggest starting with Tarjeta Visa It is the smallest. Over the months another one gets smaller and you switch to it. Always continuing with the most expensive would save you ₡25,699 in interest, less than a week of your work. Switch to the smallest Always the most expensive Which is best for me? ›",
+ "ok_en_dos_it_is_the_smallest": true,
+ "ok_en_dos_sin_also_the_one": true,
+ "en_tres": "‹ Back STEP 4 OF 4 · HOW TO PAY I suggest starting with Tarjeta A It is the smallest. After Tarjeta A, continuing with the most expensive would save you ₡26,780 in interest, less than a week of your work. Then Prestamo B Then Prestamo C Which is best for me? ›",
+ "ok_en_tres_it_is_the_smallest": true,
+ "ok_en_tres_sin_also_the_one": true,
+ "errores_en": [],
+ "_resultado": "PASA"
+}
+pasa  p10_11_T7_W4_es_la_mas_pequena [chromium] 31 s
+{
+ "caso": "p11_W5_plan_aval_tie",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "ok_clave_plan_aval_tie_es": true,
+ "ok_clave_plan_aval_tie_en": true,
+ "es_avalancha": [
+  "al mes, a tus deudas",
+  "Pagás ₡185,000 al mes: ₡20,000 más que tus pagos. Eso de más va a una sola deuda a la vez.",
+  "Primero Tarjeta A, una de las más caras (36% al año).",
+  "Si pagás primero la más cara, pagás ₡131,510 menos de intereses en total. Con los dos órdenes, la primera en quedar en cero es Tarjeta Chica: en 9 meses si pagás primero la más pequeña, en 22 meses si pagás primero la más cara.",
+  "Suman ₡185,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes»."
+ ],
+ "ok_es_plan_aval_tie": true,
+ "ok_control_es_sin_la_mas_cara_ni_la_que_cobra_mas": true,
+ "es_supuesta": "Primero Tarjeta A. Queda en cero en unos 35 meses.",
+ "ok_control_es_supuesta_sigue_first_only": true,
+ "es_pequena": [
+  "Primero Tarjeta Chica, la más pequeña. Queda en cero en unos 9 meses y libera ₡35,000 al mes para Tarjeta A."
+ ],
+ "ok_control_es_mas_pequena_primero_no_cambia": true,
+ "es_empate_mismo_orden": [
+  "Primero Tarjeta A, la más pequeña. Queda en cero en unos 3 meses y libera ₡120,000 al mes para Préstamo B.",
+  "Con tus deudas, los dos órdenes cuestan casi lo mismo en intereses."
+ ],
+ "ok_control_es_empate_con_el_mismo_orden_no_usa_plan_aval_tie": true,
+ "es_clara": [
+  "Primero Tarjeta A, la más cara (36% al año): la que cobra más intereses por cada colón que debés."
+ ],
+ "ok_control_es_tasa_clara_sigue_la_mas_cara": true,
+ "errores_es": [],
+ "en_avalancha": [
+  "a month, to your debts",
+  "You pay ₡185,000 a month: ₡20,000 more than your payments. What you add on top goes to one debt at a time.",
+  "First Tarjeta A, one of the most expensive (36% a year).",
+  "If you pay the most expensive first, you pay ₡131,510 less interest in total. With both orders, the first to reach zero is Tarjeta Chica: in 9 months if you pay the smallest first, in 22 months if you pay the most expensive first.",
+  "They add up to ₡185,000, your monthly payment. It is the same list you open on Today with “See the 3 payments this month”."
+ ],
+ "ok_en_plan_aval_tie": true,
+ "ok_control_en_sin_la_mas_cara_ni_la_que_cobra_mas": true,
+ "en_supuesta": "First Tarjeta A. It reaches zero in about 35 months.",
+ "ok_control_en_supuesta_sigue_first_only": true,
+ "en_pequena": [
+  "First Tarjeta Chica, the smallest. It reaches zero in about 9 months and frees ₡35,000 a month for Tarjeta A."
+ ],
+ "ok_control_en_mas_pequena_primero_no_cambia": true,
+ "en_empate_mismo_orden": [
+  "First Tarjeta A, the smallest. It reaches zero in about 3 months and frees ₡120,000 a month for Préstamo B.",
+  "With your debts, both orders cost about the same in interest."
+ ],
+ "ok_control_en_empate_con_el_mismo_orden_no_usa_plan_aval_tie": true,
+ "en_clara": [
+  "First Tarjeta A, the most expensive (36% a year): the one that charges the most interest per colón you owe."
+ ],
+ "ok_control_en_tasa_clara_sigue_la_mas_cara": true,
+ "errores_en": [],
+ "_resultado": "PASA"
+}
+pasa  p11_W5_plan_aval_tie [chromium] 20 s
+{
+ "caso": "p12_W6_con_los_pagos_de_este_mes",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "ok_clave_es": true,
+ "ok_clave_en": true,
+ "es": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Prestamo Carro Con los pagos de este mes, es la más pequeña. Por Prestamo Carro Por Tarjeta Visa ¿Cuál me conviene? ›",
+ "ok_es_paso4_empieza_por_el_prestamo": true,
+ "ok_es_dice_con_los_pagos_de_este_mes": true,
+ "ok_es_no_dice_es_la_mas_pequena_a_secas": true,
+ "errores_es": [],
+ "en": "‹ Back STEP 4 OF 4 · HOW TO PAY I suggest starting with Prestamo Carro With this month's payments, it is the smallest. Start with Prestamo Carro Start with Tarjeta Visa Which is best for me? ›",
+ "ok_en_dice_with_this_months_payments": true,
+ "ok_en_no_dice_it_is_the_smallest_a_secas": true,
+ "errores_en": [],
+ "es_normal": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Tarjeta A Es la más pequeña: la ves en cero en 8 meses. Empezar por la más cara te ahorraría ₡19,260 de intereses, menos de una semana de tu trabajo. Por Tarjeta A Por Prestamo B ¿Cuál me conviene? ›",
+ "ok_control_es_la_mas_pequena_a_la_vista_sigue_igual": true,
+ "errores_es_normal": [],
+ "en_normal": "‹ Back STEP 4 OF 4 · HOW TO PAY I suggest starting with Tarjeta A It is the smallest: you see it at zero in 8 months. Starting with the most expensive would save you ₡19,260 in interest, less than a week of your work. Start with Tarjeta A Start with Prestamo B Which is best for me? ›",
+ "ok_control_en_la_mas_pequena_a_la_vista_sigue_igual": true,
+ "errores_en_normal": [],
+ "_resultado": "PASA"
+}
+pasa  p12_W6_con_los_pagos_de_este_mes [chromium] 21 s
+{
+ "caso": "p13_D5_paso4_dos_botones_y_paso5",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "ok_es390_llego_al_paso_4": true,
+ "es390_botones": [
+  [
+   "Por Tarjeta Chica",
+   350,
+   51.8
+  ],
+  [
+   "Por Prestamo Grande",
+   350,
+   51.8
+  ],
+  [
+   "¿Cuál me conviene? ›",
+   350,
+   44
+  ]
+ ],
+ "ok_es390_dos_botones_Por_nombre": true,
+ "ok_es390_mismo_tamano": true,
+ "ok_es390_dentro_de_la_pantalla": true,
+ "ok_es390_sin_dale_por_esa_ni_mejor_empezar_por": true,
+ "ok_es390_titulo_y_porque_siguen": true,
+ "ok_control_es390_primera_vez_no_dice_tu_plan_empieza_por": true,
+ "es390_avalanche_paso5": "‹ Atrás TU PLAN Así arrancás Tu plan empieza por Prestamo Grande Tus pagos ₡90,000 Lo de más Cambiar ₡50,000 Al mes, en total ₡140,000 Este mes pagás ₡140,000: Tarjeta Chica mínimo ₡30,000 › Prestamo ",
+ "ok_es390_avalanche_un_toque_pasa_al_paso_5": true,
+ "ok_es390_avalanche_paso5_abre_con_tu_plan_empieza_por": true,
+ "ok_es390_avalanche_se_guarda_ese_camino": true,
+ "es390_snowball_paso5": "‹ Atrás TU PLAN Así arrancás Tu plan empieza por Tarjeta Chica Tus pagos ₡90,000 Lo de más Cambiar ₡50,000 Al mes, en total ₡140,000 Este mes pagás ₡140,000: Tarjeta Chica mínimo ₡30,000 + ₡50,000 ₡80",
+ "ok_es390_snowball_un_toque_pasa_al_paso_5": true,
+ "ok_es390_snowball_paso5_abre_con_tu_plan_empieza_por": true,
+ "ok_es390_snowball_se_guarda_ese_camino": true,
+ "errores_es390": [],
+ "ok_es320_llego_al_paso_4": true,
+ "es320_botones": [
+  [
+   "Por Tarjeta Chica",
+   280,
+   51.8
+  ],
+  [
+   "Por Prestamo Grande",
+   280,
+   51.8
+  ],
+  [
+   "¿Cuál me conviene? ›",
+   280,
+   44
+  ]
+ ],
+ "ok_es320_dos_botones_Por_nombre": true,
+ "ok_es320_mismo_tamano": true,
+ "ok_es320_dentro_de_la_pantalla": true,
+ "ok_es320_sin_dale_por_esa_ni_mejor_empezar_por": true,
+ "ok_es320_titulo_y_porque_siguen": true,
+ "ok_control_es320_primera_vez_no_dice_tu_plan_empieza_por": true,
+ "errores_es320": [],
+ "ok_en390_llego_al_paso_4": true,
+ "en390_botones": [
+  [
+   "Start with Tarjeta Chica",
+   350,
+   51.8
+  ],
+  [
+   "Start with Prestamo Grande",
+   350,
+   51.8
+  ],
+  [
+   "Which is best for me? ›",
+   350,
+   44
+  ]
+ ],
+ "ok_en390_dos_botones_Por_nombre": true,
+ "ok_en390_mismo_tamano": true,
+ "ok_en390_dentro_de_la_pantalla": true,
+ "ok_en390_sin_dale_por_esa_ni_mejor_empezar_por": true,
+ "ok_en390_titulo_y_porque_siguen": true,
+ "ok_control_en390_primera_vez_no_dice_tu_plan_empieza_por": true,
+ "en390_avalanche_paso5": "‹ Back YOUR PLAN This is how you start Your plan starts with Prestamo Grande Your payments ₡90,000 On top Change ₡50,000 Each month, in total ₡140,000 This month you pay ₡140,000: Tarjeta Chica minimu",
+ "ok_en390_avalanche_un_toque_pasa_al_paso_5": true,
+ "ok_en390_avalanche_paso5_abre_con_tu_plan_empieza_por": true,
+ "ok_en390_avalanche_se_guarda_ese_camino": true,
+ "en390_snowball_paso5": "‹ Back YOUR PLAN This is how you start Your plan starts with Tarjeta Chica Your payments ₡90,000 On top Change ₡50,000 Each month, in total ₡140,000 This month you pay ₡140,000: Tarjeta Chica minimum ",
+ "ok_en390_snowball_un_toque_pasa_al_paso_5": true,
+ "ok_en390_snowball_paso5_abre_con_tu_plan_empieza_por": true,
+ "ok_en390_snowball_se_guarda_ese_camino": true,
+ "errores_en390": [],
+ "ok_en320_llego_al_paso_4": true,
+ "en320_botones": [
+  [
+   "Start with Tarjeta Chica",
+   280,
+   51.8
+  ],
+  [
+   "Start with Prestamo Grande",
+   280,
+   51.8
+  ],
+  [
+   "Which is best for me? ›",
+   280,
+   44
+  ]
+ ],
+ "ok_en320_dos_botones_Por_nombre": true,
+ "ok_en320_mismo_tamano": true,
+ "ok_en320_dentro_de_la_pantalla": true,
+ "ok_en320_sin_dale_por_esa_ni_mejor_empezar_por": true,
+ "ok_en320_titulo_y_porque_siguen": true,
+ "ok_control_en320_primera_vez_no_dice_tu_plan_empieza_por": true,
+ "errores_en320": [],
+ "es_revisar_avalanche": [
+  "Tu plan empieza por Prestamo Grande",
+  [
+   "Por Prestamo Grande"
+  ],
+  [
+   [
+    "Por Prestamo Grande",
+    "rgb(48, 77, 181)"
+   ],
+   [
+    "Por Tarjeta Chica",
+    "rgb(219, 229, 241)"
+   ],
+   [
+    "¿Cuál me conviene? ›",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ]
+ ],
+ "ok_es_revisar_avalanche_titulo": true,
+ "ok_es_revisar_avalanche_boton_lleno_es_el_tuyo": true,
+ "errores_es_avalanche": [],
+ "es_revisar_snowball": [
+  "Tu plan empieza por Tarjeta Chica",
+  [
+   "Por Tarjeta Chica"
+  ],
+  [
+   [
+    "Por Tarjeta Chica",
+    "rgb(48, 77, 181)"
+   ],
+   [
+    "Por Prestamo Grande",
+    "rgb(219, 229, 241)"
+   ],
+   [
+    "¿Cuál me conviene? ›",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ]
+ ],
+ "ok_es_revisar_snowball_titulo": true,
+ "ok_es_revisar_snowball_boton_lleno_es_el_tuyo": true,
+ "errores_es_snowball": [],
+ "en_revisar_avalanche": [
+  "Your plan starts with Prestamo Grande",
+  [
+   "Start with Prestamo Grande"
+  ],
+  [
+   [
+    "Start with Prestamo Grande",
+    "rgb(48, 77, 181)"
+   ],
+   [
+    "Start with Tarjeta Chica",
+    "rgb(219, 229, 241)"
+   ],
+   [
+    "Which is best for me? ›",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ]
+ ],
+ "ok_en_revisar_avalanche_titulo": true,
+ "ok_en_revisar_avalanche_boton_lleno_es_el_tuyo": true,
+ "errores_en_avalanche": [],
+ "en_revisar_snowball": [
+  "Your plan starts with Tarjeta Chica",
+  [
+   "Start with Tarjeta Chica"
+  ],
+  [
+   [
+    "Start with Tarjeta Chica",
+    "rgb(48, 77, 181)"
+   ],
+   [
+    "Start with Prestamo Grande",
+    "rgb(219, 229, 241)"
+   ],
+   [
+    "Which is best for me? ›",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ]
+ ],
+ "ok_en_revisar_snowball_titulo": true,
+ "ok_en_revisar_snowball_boton_lleno_es_el_tuyo": true,
+ "errores_en_snowball": [],
+ "_resultado": "PASA"
+}
+pasa  p13_D5_paso4_dos_botones_y_paso5 [chromium] 66 s
+{
+ "caso": "p14_D5_T8_rotulos_despues_y_siempre",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "es_despues": [
+  [
+   "Después, por Prestamo B",
+   350,
+   51.8
+  ],
+  [
+   "Después, por Prestamo C",
+   350,
+   51.8
+  ],
+  [
+   "¿Cuál me conviene? ›",
+   350,
+   44
+  ]
+ ],
+ "ok_es_despues_rotulos": true,
+ "ok_es_despues_mismo_tamano": true,
+ "es_gen": [
+  [
+   "Pasarme a la más pequeña",
+   350,
+   51.8
+  ],
+  [
+   "Siempre por la más cara",
+   350,
+   51.8
+  ],
+  [
+   "¿Cuál me conviene? ›",
+   350,
+   44
+  ]
+ ],
+ "ok_es_gen_rotulos": true,
+ "ok_es_gen_mismo_tamano": true,
+ "es_despues_snowball_guardado": [
+  true,
+  5,
+  "snowball"
+ ],
+ "ok_es_despues_Después,_por_Prestamo_B_elige_snowball": true,
+ "es_despues_avalanche_guardado": [
+  true,
+  5,
+  "avalanche"
+ ],
+ "ok_es_despues_Después,_por_Prestamo_C_elige_avalanche": true,
+ "es_gen_avalanche_guardado": [
+  true,
+  5,
+  "avalanche"
+ ],
+ "ok_es_gen_Siempre_por_la_más_cara_elige_avalanche": true,
+ "es_gen_snowball_guardado": [
+  true,
+  5,
+  "snowball"
+ ],
+ "ok_es_gen_Pasarme_a_la_más_pequeña_elige_snowball": true,
+ "errores_es": [],
+ "en_despues": [
+  [
+   "Then Prestamo B",
+   280,
+   51.8
+  ],
+  [
+   "Then Prestamo C",
+   280,
+   51.8
+  ],
+  [
+   "Which is best for me? ›",
+   280,
+   44
+  ]
+ ],
+ "ok_en_despues_rotulos": true,
+ "ok_en_despues_mismo_tamano": true,
+ "en_gen": [
+  [
+   "Switch to the smallest",
+   280,
+   51.8
+  ],
+  [
+   "Always the most expensive",
+   280,
+   51.8
+  ],
+  [
+   "Which is best for me? ›",
+   280,
+   44
+  ]
+ ],
+ "ok_en_gen_rotulos": true,
+ "ok_en_gen_mismo_tamano": true,
+ "en_despues_snowball_guardado": [
+  true,
+  5,
+  "snowball"
+ ],
+ "ok_en_despues_Then_Prestamo_B_elige_snowball": true,
+ "en_despues_avalanche_guardado": [
+  true,
+  5,
+  "avalanche"
+ ],
+ "ok_en_despues_Then_Prestamo_C_elige_avalanche": true,
+ "en_gen_avalanche_guardado": [
+  true,
+  5,
+  "avalanche"
+ ],
+ "ok_en_gen_Always_the_most_expensive_elige_avalanche": true,
+ "en_gen_snowball_guardado": [
+  true,
+  5,
+  "snowball"
+ ],
+ "ok_en_gen_Switch_to_the_smallest_elige_snowball": true,
+ "errores_en": [],
+ "_resultado": "PASA"
+}
+pasa  p14_D5_T8_rotulos_despues_y_siempre [chromium] 67 s
+{
+ "caso": "p15_W8_mas_abajo_no_tapa_el_titulo",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "es470_titulo": "Todo lo de este mes está pagado",
+ "ok_es470_la_tarjeta_dice_todo_pagado": true,
+ "info_es470_muestras_con_la_pildora_visible": 44,
+ "es470_muestras_que_se_cruzan": 0,
+ "ok_es470_la_pildora_no_cruza_el_titulo": true,
+ "errores_es470": [],
+ "es480_titulo": "Todo lo de este mes está pagado",
+ "ok_es480_la_tarjeta_dice_todo_pagado": true,
+ "info_es480_muestras_con_la_pildora_visible": 45,
+ "es480_muestras_que_se_cruzan": 0,
+ "ok_es480_la_pildora_no_cruza_el_titulo": true,
+ "errores_es480": [],
+ "en470_titulo": "Everything for this month is paid",
+ "ok_en470_la_tarjeta_dice_todo_pagado": true,
+ "info_en470_muestras_con_la_pildora_visible": 45,
+ "en470_muestras_que_se_cruzan": 0,
+ "ok_en470_la_pildora_no_cruza_el_titulo": true,
+ "errores_en470": [],
+ "en480_titulo": "Everything for this month is paid",
+ "ok_en480_la_tarjeta_dice_todo_pagado": true,
+ "info_en480_muestras_con_la_pildora_visible": 45,
+ "en480_muestras_que_se_cruzan": 0,
+ "ok_en480_la_pildora_no_cruza_el_titulo": true,
+ "errores_en480": [],
+ "info_es640_control_vistas": 20,
+ "ok_control_es640_la_pildora_sigue_saliendo_y_no_cruza": true,
+ "errores_es640_control": [],
+ "info_es844_control_vistas": 20,
+ "ok_control_es844_la_pildora_sigue_saliendo_y_no_cruza": true,
+ "errores_es844_control": [],
+ "_resultado": "PASA"
+}
+pasa  p15_W8_mas_abajo_no_tapa_el_titulo [chromium] 50 s
+{
+ "caso": "p16_cierre757_de_las_que_anotaste",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "info_claves_con_de_las_que_anotaste": [
+  "wz4_why_snow_onb",
+  "wz4_why_snow_costs_onb",
+  "wz4_why_snow_cheaper_onb",
+  "wz4_why_equal_onb",
+  "wz4_why_first_small_onb",
+  "wz4_why_aval_onb",
+  "wz4_why_aval_tiny_onb",
+  "wz4_why_aval_costs_onb",
+  "wz4_why_snow_cuo_onb",
+  "wz4_why_snow_costs_cuo_onb",
+  "wz4_why_equal_cuo_onb",
+  "wz4_why_first_small_cuo_onb"
+ ],
+ "ok_diccionario_al_menos_10_textos": true,
+ "ok_diccionario_los_mismos_textos_estan_en_ingles": true,
+ "es_wizAll": [
+  [
+   "Faltan de anotar",
+   50000,
+   true
+  ],
+  [
+   "Prestamo Chico",
+   150000,
+   false
+  ],
+  [
+   "Tarjeta Grande",
+   400000,
+   false
+  ]
+ ],
+ "es_paso4": "‹ Atrás PASO 4 DE 4 · CÓMO PAGAR Te sugiero empezar por Prestamo Chico Da casi igual por cuál empecés. Es la más pequeña de las que anotaste: la ves en cero en 15 meses. Por Prestamo Chico Por Tarjeta Grande ¿Cuál me conviene? ›",
+ "ok_es_llego_con_faltan_de_anotar_mas_pequena": true,
+ "ok_es_dice_de_las_que_anotaste": true,
+ "ok_es_ya_no_dice_es_la_mas_pequena_a_secas": true,
+ "errores_es": [],
+ "en_wizAll": [
+  [
+   "Still to write down",
+   50000,
+   true
+  ],
+  [
+   "Prestamo Chico",
+   150000,
+   false
+  ],
+  [
+   "Tarjeta Grande",
+   400000,
+   false
+  ]
+ ],
+ "en_paso4": "‹ Back STEP 4 OF 4 · HOW TO PAY I suggest starting with Prestamo Chico It hardly matters which one you start with. It is the smallest of the ones you logged: you see it at zero in 15 months. Start with Prestamo Chico Start with Tarjeta Grande Which is best for me? ›",
+ "ok_en_llego_con_faltan_de_anotar_mas_pequena": true,
+ "ok_en_lleva_complemento_la_mas_pequena": true,
+ "ok_en_ya_no_dice_it_is_the_smallest_a_secas": true,
+ "errores_en": [],
+ "_resultado": "PASA"
+}
+pasa  p16_cierre757_de_las_que_anotaste [chromium] 18 s
+{
+ "caso": "p17_cierre757_plan_first_only_control",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "ok_control_plan_first_only_es": true,
+ "ok_control_plan_first_only_en": true,
+ "_resultado": "PASA"
+}
+pasa  p17_cierre757_plan_first_only_control [chromium] 1 s
+{
+ "caso": "p18_paridad_es_en",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "ok_plan_aval_tie_existe_en_los_dos": true,
+ "ok_plan_aval_tie_mismos_marcadores": true,
+ "ok_wz4_why_small_month_existe_en_los_dos": true,
+ "ok_wz4_why_small_month_mismos_marcadores": true,
+ "ok_plan_aval_tie_con_name_y_apr": true,
+ "ok_mismas_claves": true,
+ "info_claves_sin_par": [],
+ "info_marcadores_distintos": [],
+ "ok_mismos_marcadores_en_todo": true,
+ "ok_nada_vacio": true,
+ "errores": [],
+ "_resultado": "PASA"
+}
+pasa  p18_paridad_es_en [chromium] 1 s
+{
+ "caso": "p19_cache_v7_58",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "info_cache": [
+  "homecoming-v7.60"
+ ],
+ "ok_sw_cache_v7_58": true,
+ "_resultado": "PASA"
+}
+pasa  p19_cache_v7_58 [chromium] 0 s
+{
+ "caso": "p20_W3_W7_spec",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "info_spec": "/home/user/Homecoming/docs/HOMECOMING-v7-SPEC.md",
+ "ok_w3_linea_encontrada": true,
+ "ok_w3_frase_vieja_fuera": true,
+ "ok_w3_frase_nueva_dentro": true,
+ "ok_w7_linea_encontrada": true,
+ "ok_w7_frase_vieja_fuera": true,
+ "ok_w7_frase_nueva_dentro": true,
+ "ok_w7_d9_sin_reemplazar_pendiente": false,
+ "_resultado": "FALLA: ok_w7_d9_sin_reemplazar_pendiente"
+}
+FALLA p20_W3_W7_spec [chromium] 0 s  ← ok_w7_d9_sin_reemplazar_pendiente
+{
+ "caso": "p21_regla6_nombres_con_html_en_los_textos_nuevos",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "ok_paso4_llego": true,
+ "ok_paso4_botones_no_crean_u": true,
+ "paso4_botones": [
+  "Por <u>Chica</u>",
+  "Por <u>Grande</u>",
+  "¿Cuál me conviene? ›"
+ ],
+ "ok_paso4_el_boton_lee_el_nombre_con_sus_signos": true,
+ "paso5": "‹ Atrás TU PLAN Así arrancás Tu plan empieza por <u>Chica</u> Tus pagos ₡90,000 Lo de más Cambiar ₡50,000 Al mes, en total ₡140,000 Este mes pagás ₡140,000: <u>Chica</u> mínimo ₡30,000 + ₡50,000 ₡80,0",
+ "ok_paso5_no_crea_u": true,
+ "ok_paso5_abre_con_tu_plan_empieza_por_el_nombre_literal": true,
+ "ok_despues_no_crea_u": true,
+ "despues_botones": [
+  "Después, por <u>B</u>",
+  "Después, por <u>C</u>",
+  "¿Cuál me conviene? ›"
+ ],
+ "ok_despues_por_el_nombre_literal": true,
+ "errores_wiz": [],
+ "pPrev": "<u>Zapatos</u> debe ₡100,000.",
+ "ok_ya_pague_no_crea_u": true,
+ "xPrev": "<u>Zapatos</u> debe ₡100,000.",
+ "ok_pago_extra_no_crea_u": true,
+ "errores_hojas": [],
+ "cuoCard": "TUS CUOTAS <u>Zapatos</u> y <u>Ropa</u>: últimas cuotas este mes. Desde noviembre te quedan ₡50,000 más al mes.",
+ "ok_hoy_cuotas_no_crea_u": true,
+ "errores_hoy": [],
+ "plan": [
+  "Primero <u>A</u>, una de las más caras (36% al año)."
+ ],
+ "ok_tu_plan_no_crea_u": true,
+ "errores_plan": [],
+ "_resultado": "PASA"
+}
+pasa  p21_regla6_nombres_con_html_en_los_textos_nuevos [chromium] 21 s
+{
+ "caso": "p22_regla5_sin_lookbehind",
+ "motor": "chromium",
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "info_index.html_apariciones": 0,
+ "ok_control_index.html_sin_lookbehind": true,
+ "info_sw.js_apariciones": 0,
+ "ok_control_sw.js_sin_lookbehind": true,
+ "_resultado": "PASA"
+}
+pasa  p22_regla5_sin_lookbehind [chromium] 0 s
+{
+ "_resumen": {
+  "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+  "corridos": 22,
+  "fallaron": [
+   "p20_W3_W7_spec [chromium]"
+  ],
+  "fallaron_por_valor": [
+   "p20_W3_W7_spec [chromium]"
+  ],
+  "fallaron_por_excepcion": []
+ }
+}
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/v758test.py", line 984, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/v758test.py", line 980, in main
+    assert not malas, 'v758test falla: ' + '; '.join('%s [%s]' % x for x in malas)
+           ^^^^^^^^^
+AssertionError: v758test falla: p20_W3_W7_spec [chromium]

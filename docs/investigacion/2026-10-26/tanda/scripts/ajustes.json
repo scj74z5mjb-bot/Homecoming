@@ -1,0 +1,138 @@
+{
+ "fotos": {
+  "q3-ajustes-dia": [
+   880,
+   1912
+  ],
+  "q3-hoy-dia": [
+   880,
+   1912
+  ],
+  "q3-a-dia": [
+   880,
+   1912
+  ],
+  "q3-b-dia": [
+   880,
+   1912
+  ],
+  "q3-hoy-noche": [
+   880,
+   1912
+  ],
+  "q3-a-noche": [
+   880,
+   1912
+  ],
+  "q3-b-noche": [
+   880,
+   1912
+  ]
+ },
+ "barrido": [
+  {
+   "fila": "Cómo te llamo",
+   "abre": "Cómo te llamo",
+   "clave": "set:name",
+   "filas_de_atras": "hidden"
+  },
+  {
+   "fila": "Lo que te llega al mes",
+   "abre": "Lo que te llega al mes",
+   "clave": "set:sal",
+   "filas_de_atras": "hidden"
+  },
+  {
+   "fila": "Horas que trabajás a la semana",
+   "abre": "Horas que trabajás a la semana",
+   "clave": "set:hrs",
+   "filas_de_atras": "hidden"
+  },
+  {
+   "fila": "Lo básico al mes",
+   "abre": "Lo básico al mes",
+   "clave": "set:ess",
+   "filas_de_atras": "hidden"
+  },
+  {
+   "fila": "Día de pago",
+   "abre": "Día de pago",
+   "clave": "set:pay",
+   "filas_de_atras": "hidden"
+  },
+  {
+   "fila": "Ahorro al mes",
+   "abre": "Ahorro al mes",
+   "clave": "set:fund",
+   "filas_de_atras": "hidden"
+  },
+  {
+   "fila": "Idioma",
+   "abre": "Idioma",
+   "clave": "set:lang",
+   "filas_de_atras": "hidden"
+  },
+  {
+   "fila": "Tema",
+   "abre": "Tema",
+   "clave": "set:theme",
+   "filas_de_atras": "hidden"
+  },
+  {
+   "fila": "Moneda",
+   "abre": "Moneda",
+   "clave": "cur",
+   "filas_de_atras": "visible"
+  },
+  {
+   "fila": "Más",
+   "abre": "Más",
+   "clave": "more",
+   "filas_de_atras": "visible"
+  }
+ ],
+ "pestanas": [
+  {
+   "h3": "Pagos de este mes",
+   "setDato": false,
+   "view": "visible",
+   "hijosOcultos": 0,
+   "pestana": "today",
+   "abre_con": "()=>shMonth()"
+  },
+  {
+   "h3": "Deuda",
+   "setDato": false,
+   "view": "visible",
+   "hijosOcultos": 0,
+   "pestana": "debts",
+   "abre_con": "()=>shDebt(S.debts[0].id)"
+  },
+  {
+   "h3": "Lo que te llega al mes",
+   "setDato": false,
+   "view": "visible",
+   "hijosOcultos": 1,
+   "pestana": "savings",
+   "abre_con": "()=>shSettings('sSal')"
+  },
+  {
+   "h3": "Lo básico",
+   "setDato": false,
+   "view": "visible",
+   "hijosOcultos": 1,
+   "pestana": "savings",
+   "abre_con": "()=>shEss()"
+  },
+  {
+   "h3": "Historial de pagos",
+   "setDato": false,
+   "view": "visible",
+   "hijosOcultos": 0,
+   "pestana": "progress",
+   "abre_con": "()=>shPays()"
+  }
+ ],
+ "errores_dia": [],
+ "errores_noche": []
+}

@@ -1,0 +1,60 @@
+{
+ "caso": "ONB",
+ "lang": "es",
+ "extra": 80000,
+ "plan_antes": {
+  "ok": true,
+  "months": 4,
+  "interest": 5524.64,
+  "payoff": {
+   "ropa": 3,
+   "onb1": 4
+  }
+ },
+ "motor_oneTime": {
+  "months": 3,
+  "interest": 2705.55
+ },
+ "ysi_frase": "Con ₡40,000, Ropa queda pagada. Los otros ₡40,000 van a Faltan de anotar. Terminás 1 mes antes y pagás ₡2,819 menos de intereses. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡40,000 a Faltan de anotar.",
+ "ysi_how": "Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡40,000 a Ropa y ₡40,000 a Faltan de anotar.",
+ "partes_leidas": [
+  [
+   "Ropa",
+   40000
+  ],
+  [
+   "Faltan de anotar",
+   40000
+  ]
+ ],
+ "saldos_despues": [
+  [
+   "Ropa",
+   20000
+  ],
+  [
+   "Faltan de anotar",
+   100000
+  ]
+ ],
+ "plan_despues": {
+  "ok": true,
+  "months": 3,
+  "interest": 2739.36,
+  "payoff": {
+   "ropa": 1,
+   "onb1": 3
+  }
+ },
+ "ysi_despues": "Con ₡61,667 quedan pagadas todas tus deudas. Los otros ₡18,333 son tuyos: ponelos en tu ahorro. Si te cae esa plata, anotala en Hoy, debajo de tu próximo pago («Anotar un pago extra»), así, una vez por deuda: ₡61,667 a Faltan de anotar.",
+ "errores_consola": [],
+ "dice_no_cambia": false,
+ "meses_antes_despues": [
+  4,
+  3
+ ],
+ "interes_antes_despues": [
+  5524.64,
+  2739.36
+ ]
+}

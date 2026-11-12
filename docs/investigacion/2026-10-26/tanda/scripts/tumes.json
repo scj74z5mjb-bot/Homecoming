@@ -1,0 +1,66 @@
+{
+ "pagado": "Tarjeta BAC",
+ "con_pro": {
+  "txt": "TU MES\nTe llega al mes\n₡1,450,000\n›\nLo básico\nGastaste ₡225,000\n−₡800,000\n›\nTus deudas\nPagadas 1 de 3\n−₡520,000\n›\nAhorro de emergencia\nPor apartar\n−₡60,000\n›\nGastos del año\n−₡28,708\n›\nLo que te queda\n₡41,292\n\nGastaste ₡12,000\n\nEl ✓ aparece solo cuando anotás el pago o lo que apartaste.\n\nEsta semana\n₡57,000\n›",
+  "barras": [
+   "Lo básico 28.1%",
+   "Tus deudas 26.9%",
+   "Ahorro de emergencia 50%",
+   "Lo que te queda 29.1%"
+  ],
+  "frase": true,
+  "pfReady": true,
+  "proOn": true
+ },
+ "fotos": {
+  "q2-pro": [
+   880,
+   1912
+  ],
+  "q1-consejo-hoy": [
+   880,
+   1912
+  ],
+  "q1-consejo-si": [
+   880,
+   1912
+  ],
+  "q2-sinpro": [
+   880,
+   1912
+  ],
+  "q2-a-sinpro": [
+   880,
+   1912
+  ]
+ },
+ "consejo_hoy": "2 de 2\nTu mes\n\nLo que te llega, menos lo que sale, es lo que te queda. El ✓ aparece solo cuando anotás el pago o lo que apartaste.\n\nSaltar\nListo",
+ "consejo_si": "2 de 2\nTu mes\n\nLo que te llega, menos lo que sale, es lo que te queda.\n\nSaltar\nListo",
+ "sin_pro": {
+  "txt": "TU MES\nTe llega al mes\n₡1,450,000\n›\nLo básico\n−₡800,000\n›\nTus deudas\nPagadas 1 de 3\n−₡520,000\n›\nAhorro de emergencia\nPor apartar\n−₡60,000\n›\nGastos del año\n−₡28,708\n›\nLo que te queda\n₡41,292",
+  "barras": [],
+  "frase": false,
+  "pfReady": false,
+  "proOn": false
+ },
+ "maqueta_a": {
+  "debt": 0.2692307692307692,
+  "fund": 0.5
+ },
+ "maqueta_a_lee": {
+  "txt": "TU MES\nTe llega al mes\n₡1,450,000\n›\nLo básico\n−₡800,000\n›\nTus deudas\nPagadas 1 de 3\n−₡520,000\n›\nAhorro de emergencia\nPor apartar\n−₡60,000\n›\nGastos del año\n−₡28,708\n›\nLo que te queda\n₡41,292",
+  "barras": [
+   "Tus deudas 26.9%",
+   "Ahorro de emergencia 50%"
+  ],
+  "frase": false,
+  "pfReady": false,
+  "proOn": false
+ },
+ "pro_sin_basico": {
+  "pfReady": false,
+  "frase": false,
+  "barras": 0
+ },
+ "errores": []
+}

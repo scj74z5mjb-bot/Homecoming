@@ -1,0 +1,8 @@
+modelo_ind_mp.py sim 600 11 rc=0 {"modo": "sim", "cnt": {"onlycuotas": 98, "mixed": 502}, "nbad": 0, "bad": [], "errs": []}
+modelo_ind_mp.py d1 300 12 rc=0 {"modo": "d1", "cnt": {"ask_to": 102, "share": 32, "covered": 35, "ask": 55}, "nbad": 0, "bad": [], "errs": []}
+modelo_ind_mp.py p6 300 13 rc=0 {"modo": "p6", "cnt": {"rows": 733, "skip_sep": 24}, "nbad": 0, "bad": [], "errs": []}
+modelo_ind_mp.py p6 300 14 rc=0 {"modo": "p6", "cnt": {"rows": 702, "skip_sep": 29}, "nbad": 0, "bad": [], "errs": []}
+modelo_ind_u2.py 300 4242 rc=0  "nbad": 0,
+modelo_ind_u2.py 300 1 rc=0  "nbad": 0,
+modelo_ind_u2.py 300 2 rc=0  "nbad": 0,
+modelosindependientes: PASA 7 corridas

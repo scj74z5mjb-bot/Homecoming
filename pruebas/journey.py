@@ -1,9 +1,12 @@
+import os as _os
+APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
 import asyncio,json,re
 from playwright.async_api import async_playwright
-URL='file://"+__import__("os").path.abspath("../app/index.html")+"'
+URL=APP
 async def main():
   async with async_playwright() as p:
-    b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium-1194/chrome-linux/chrome'); R={}; fails=[]
+    b=await p.chromium.launch(executable_path=CHROME); R={}; fails=[]
     ctx=await b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,locale='es-CR',color_scheme='dark'); pg=await ctx.new_page(); errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     await pg.goto(URL); await pg.wait_for_timeout(400)
@@ -21,6 +24,8 @@ async def main():
     await pg.click('[data-action=onb-lang][data-l=es]'); await pg.wait_for_timeout(150)
     await pg.reload(); await pg.wait_for_timeout(400); R['reload_after_theme_still_welcome']=(await state())['onb']
     # --- onboarding steps: typed values survive the theme toggle
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.fill('#onbName','Wilmer'); await toggle('onb-name',1)
+    R['typed_name_kept']=await pg.evaluate("document.getElementById('onbName').value")=='Wilmer'
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','535656'); await toggle('onb-step1',1)
     R['typed_value_kept']=await pg.evaluate("document.getElementById('onbIn').value")=='535656'
     await pg.click('#onbIn'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','64646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
@@ -29,7 +34,9 @@ async def main():
     await toggle('onb-step3',1)
     await pg.fill('#onbIn','950000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
     R['reveal']=await pg.evaluate("document.querySelector('.onb .big').textContent"); await toggle('onb-reveal',2)
-    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
+    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(500)  # v7.24: el recorrido sale solo al entrar
+    # v7.34 · los consejos de cada pestaña salen a los 700 ms y, con la máquina lenta, tapaban el botón de tema; aquí no se prueban (los prueba v729test)
+    await pg.evaluate("S.tips={debts:true,savings:true,money:true,progress:true};save()")
     # --- every tab, both themes
     for tb in ['today','debts','savings','progress']:
       await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(150); await toggle('tab-'+tb,2)
@@ -44,7 +51,7 @@ async def main():
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.fill('#wBudget','90000'); await toggle('wiz2',1)
     R['wiz_budget_kept']=await pg.evaluate("document.getElementById('wBudget').value")
     await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250); await pg.fill('#wFund','10000'); await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(300)
-    await toggle('wiz4',2); await pg.click('.wz-opt.rec [data-action=wiz-choose]'); await pg.wait_for_timeout(250); await toggle('wiz5',1)
+    await toggle('wiz4',2); await pg.click('.wz-opt.sel .wz-opt-t'); await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(250); await toggle('wiz5',1)
     await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(500)
     # --- reminders file
     R['reminder_button']=await pg.evaluate("tab='today';render();!!document.querySelector('#payList [data-action=reminders]')")

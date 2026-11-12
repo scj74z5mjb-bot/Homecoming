@@ -1,0 +1,270 @@
+import os as _os
+APP=_os.environ.get('APP') or 'file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..','app','index.html'))
+CHROME=_os.environ.get('CHROME') or None
+# v7.51 · V750-4 (rc-02 de la verificación de v7.50): con 21 dígitos justos el campo se llenaba con «1e+21»
+# (String(1e21)) y num() lo leía como 121. Guardar sin tocar dejaba 121 en Lo básico, Pago al mes, la bienvenida,
+# los pasos 2 y 3 de Armá tu plan y el total de «Ya pagué»; en Lo básico eso regalaba fund1–fund3 para siempre.
+# a9 (v7.50) solo lo había arreglado en wizFill y el aguinaldo. Esta prueba falla con v7.50 y pasa con v7.51.
+# Control: los números de siempre se ven igual que antes en todos los campos. Usa assert, reloj fijo e imprime JSON.
+# SOLO=basico corre un caso.
+import asyncio,json
+from playwright.async_api import async_playwright
+SOLO=_os.environ.get('SOLO')
+N21='9'*21   # Number('999…9') con 21 nueves es 1e21, y String(1e21) es «1e+21»
+MODOS=('fill','type','paste')
+ANCHOS=(390,320)
+FUND=['fund1','fund2','fund3']
+
+def sin_e(v):
+  """El campo trae solo dígitos (y a lo sumo un punto): nada de «1e+21»."""
+  return isinstance(v,str) and v!='' and 'e' not in v.lower() and v.replace('.','',1).isdigit()
+
+def cerca(a,b):
+  return a is not None and b is not None and abs(a-b)<=abs(b)*1e-12
+
+async def main():
+  R={}
+  async with async_playwright() as p:
+    b=await p.chromium.launch(executable_path=CHROME)
+    async def nueva(W=390,H=844,clock='2026-09-30T10:00:00-06:00'):
+      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,locale='es-CR',timezone_id='America/Costa_Rica'); pg=await ctx.new_page(); errs=[]
+      try: await ctx.grant_permissions(['clipboard-read','clipboard-write'])
+      except Exception: pass
+      await pg.clock.install(time=clock)
+      pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+      await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
+    async def poner(pg,sel,v,modo):
+      if modo=='fill': await pg.fill(sel,v)
+      elif modo=='type':
+        await pg.click(sel); await pg.keyboard.press('Control+A'); await pg.keyboard.press('Delete'); await pg.keyboard.type(v)
+      else:
+        await pg.evaluate("v=>navigator.clipboard.writeText(v)",v)
+        await pg.click(sel); await pg.keyboard.press('Control+A'); await pg.keyboard.press('Control+V')
+      await pg.wait_for_timeout(60)
+      assert await pg.evaluate("s=>document.querySelector(s).value",sel)==v,(sel,modo)
+    async def bienvenida(pg):
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=5;render()")
+      await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
+    async def ejemplo(pg):
+      await pg.evaluate("loadDemo('base');S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};save();render()"); await pg.wait_for_timeout(300)
+    async def al_paso(pg,n):
+      await pg.evaluate("closeSheet(true);wizOpen()"); await pg.wait_for_timeout(250)
+      for _ in range(n):
+        await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(280)
+      assert await pg.evaluate("wiz.step")==n
+    def quiero(k): return not SOLO or SOLO==k
+    allerr=[]
+
+    # 1 · Lo básico: Ajustes = 21 nueves → Guardar; la hoja «Lo básico» → Guardar sin tocar. 3 modos × 390/320.
+    if quiero('basico'):
+      res={}
+      for modo in MODOS:
+        for W in ANCHOS:
+          ctx,pg,errs=await nueva(W=W); await bienvenida(pg)
+          await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300)
+          await poner(pg,'#sEss',N21,modo); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+          e0=await pg.evaluate("S.essentials")
+          await pg.evaluate("closeSheet(true);shSettings()"); await pg.wait_for_timeout(300)
+          campo_aj=await pg.evaluate("$('sEss').value")
+          await pg.evaluate("closeSheet(true);shEss()"); await pg.wait_for_timeout(400)
+          campo=await pg.evaluate("$('eEss').value")
+          await pg.click('[data-action=ess-save]'); await pg.wait_for_timeout(500)
+          e1=await pg.evaluate("S.essentials")
+          await pg.reload(); await pg.wait_for_timeout(500)
+          e2=await pg.evaluate("S.essentials")
+          r={'guardado':e0,'campo_ajustes':campo_aj,'campo_hoja':campo,'tras_guardar_sin_tocar':e1,'tras_recargar':e2,'errores':errs}
+          res[f'{modo}_{W}']=r
+          assert e0==1e21,r
+          assert sin_e(campo_aj) and sin_e(campo),r
+          assert e1==1e21 and e2==1e21,r
+          allerr+=errs; await ctx.close()
+      R['basico']=res
+
+    # 2 · El sticker regalado: después de la bienvenida, Lo básico de 21 nueves, «Agregué» ₡50.000 al ahorro
+    #     y Guardar en Lo básico sin tocar. Antes daba fund1, fund2 y fund3, y se quedaban al corregir y recargar.
+    if quiero('stickers'):
+      res={}
+      for W in ANCHOS:
+        ctx,pg,errs=await nueva(W=W); await bienvenida(pg)
+        await pg.evaluate("shSettings()"); await pg.wait_for_timeout(300)
+        await pg.fill('#sEss',N21); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+        await pg.evaluate("closeSheet(true);tab='savings';render()"); await pg.wait_for_timeout(300)
+        await pg.click('[data-action=fund][data-k=add]'); await pg.wait_for_timeout(350)
+        await pg.fill('#fAmt','50000'); await pg.click('[data-action=fund-save]'); await pg.wait_for_timeout(600)
+        e1=await pg.evaluate("(S.earned||[]).slice()")
+        await pg.evaluate("closeSheet(true);shEss()"); await pg.wait_for_timeout(400)
+        await pg.click('[data-action=ess-save]'); await pg.wait_for_timeout(600)
+        e2=await pg.evaluate("(S.earned||[]).slice()")
+        await pg.evaluate("closeSheet(true);shSettings()"); await pg.wait_for_timeout(300)
+        await pg.fill('#sEss','800000'); await pg.click('[data-action=settings-save]'); await pg.wait_for_timeout(400)
+        await pg.reload(); await pg.wait_for_timeout(500)
+        e3=await pg.evaluate("(S.earned||[]).slice()")
+        r={'tras_ahorro':e1,'tras_lo_basico_sin_tocar':e2,'tras_corregir_y_recargar':e3,'esenciales':await pg.evaluate("S.essentials"),'errores':errs}
+        res[str(W)]=r
+        assert not any(k in e2 for k in FUND),r
+        assert not any(k in e3 for k in FUND),r
+        allerr+=errs; await ctx.close()
+      R['stickers']=res
+
+    # 3 · Pago al mes (bAmt): 21 nueves → Guardar → reabrir → Guardar sin tocar. 3 modos × 390/320.
+    if quiero('pago_al_mes'):
+      res={}
+      for modo in MODOS:
+        for W in ANCHOS:
+          ctx,pg,errs=await nueva(W=W); await ejemplo(pg)
+          await pg.evaluate("closeSheet(true);shBudget()"); await pg.wait_for_timeout(300)
+          await poner(pg,'#bAmt',N21,modo); await pg.click('[data-action=budget-save]'); await pg.wait_for_timeout(400)
+          b1=await pg.evaluate("S.budget")
+          await pg.evaluate("closeSheet(true);shBudget()"); await pg.wait_for_timeout(300)
+          campo=await pg.evaluate("$('bAmt').value")
+          await pg.click('[data-action=budget-save]'); await pg.wait_for_timeout(400)
+          b2=await pg.evaluate("S.budget")
+          r={'guardado':b1,'campo':campo,'tras_guardar_sin_tocar':b2,'errores':errs}
+          res[f'{modo}_{W}']=r
+          assert b1>=1e21,r
+          assert sin_e(campo) and cerca(b2,b1),r
+          allerr+=errs; await ctx.close()
+      R['pago_al_mes']=res
+
+    # 4 · Bienvenida (onbIn): deuda = 21 nueves → Siguiente → Atrás → Siguiente sin tocar. 3 modos × 390/320.
+    if quiero('bienvenida'):
+      res={}
+      for modo in MODOS:
+        for W in ANCHOS:
+          ctx,pg,errs=await nueva(W=W)
+          await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+          await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
+          await poner(pg,'#onbIn',N21,modo); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+          a=await pg.evaluate("onbData.debt")
+          await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
+          campo=await pg.evaluate("$('onbIn').value")
+          await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+          r={'guardado':a,'campo_al_volver':campo,'tras_siguiente_sin_tocar':await pg.evaluate("onbData.debt"),'paso':await pg.evaluate("onbStep"),'errores':errs}
+          res[f'{modo}_{W}']=r
+          assert a==1e21 and sin_e(campo) and r['tras_siguiente_sin_tocar']==1e21 and r['paso']==3,r
+          allerr+=errs; await ctx.close()
+      R['bienvenida']=res
+
+    # 5 · Armá tu plan, paso 2 (wBudget) y paso 3 (wFund): 21 nueves, adelante, atrás, adelante sin tocar. 3 modos × 390/320.
+    if quiero('arma'):
+      res={}
+      for modo in MODOS:
+        for W in ANCHOS:
+          ctx,pg,errs=await nueva(W=W); await ejemplo(pg)
+          await al_paso(pg,2)
+          await poner(pg,'#wBudget',N21,modo); await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+          m1=await pg.evaluate("wiz.more")
+          await pg.click('#view [data-action=wiz-back]'); await pg.wait_for_timeout(300)
+          cm=await pg.evaluate("$('wBudget').value")
+          await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+          m2=await pg.evaluate("wiz.more")
+          await al_paso(pg,3)
+          await poner(pg,'#wFund',N21,modo); await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+          f1=await pg.evaluate("wiz.fund")
+          await pg.click('#view [data-action=wiz-back]'); await pg.wait_for_timeout(300)
+          cf=await pg.evaluate("$('wFund').value")
+          await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+          f2=await pg.evaluate("wiz.fund")
+          r={'mas':[m1,cm,m2],'ahorro':[f1,cf,f2],'errores':errs}
+          res[f'{modo}_{W}']=r
+          assert m1==1e21 and sin_e(cm) and m2==1e21,r
+          assert f1==1e21 and sin_e(cf) and f2==1e21,r
+          allerr+=errs; await ctx.close()
+      R['arma']=res
+
+    # 6 · «Usar ₡…» del paso 3 (wiz-fund-max) con un salario de 22 dígitos: el botón también escribía «5e+21» en wFund.
+    if quiero('arma_max'):
+      res={}
+      for W in ANCHOS:
+        ctx,pg,errs=await nueva(W=W); await ejemplo(pg)
+        await pg.evaluate("S.salary=5e21;S.essentials=400000;save()")
+        await al_paso(pg,3)
+        await pg.fill('#wFund','9'*23); await pg.dispatch_event('#wFund','input'); await pg.wait_for_timeout(200)
+        await pg.evaluate("wizFundPreview()"); await pg.wait_for_timeout(150)
+        dv=await pg.evaluate("(document.querySelector('[data-action=wiz-fund-max]')||{dataset:{}}).dataset.v")
+        await pg.click('[data-action=wiz-fund-max]'); await pg.wait_for_timeout(200)
+        campo=await pg.evaluate("$('wFund').value")
+        await pg.click('#view [data-action=wiz-next]'); await pg.wait_for_timeout(300)
+        f=await pg.evaluate("wiz.fund")
+        r={'data_v':dv,'campo':campo,'ahorro':f,'errores':errs}
+        res[str(W)]=r
+        assert sin_e(dv) and sin_e(campo) and f>4.9e21,r
+        allerr+=errs; await ctx.close()
+      R['arma_max']=res
+
+    # 7 · «Ya pagué» con un mínimo de 1e21 ya guardado: el botón de Hoy trae data-amount «1e+21» y pTotal venía igual.
+    #     Antes se guardaba un pago de ₡121. Ahora el campo dice el número entero y nunca se guarda ₡121.
+    if quiero('pago'):
+      res={}
+      for W in ANCHOS:
+        ctx,pg,errs=await nueva(W=W); await ejemplo(pg)
+        # la deuda que todavía tiene «Ya pagué» este mes en Hoy (en el ejemplo, el Carro)
+        did=await pg.evaluate("(document.querySelector('#view [data-action=pay]')||{dataset:{}}).dataset.id")
+        assert did,'sin botón «Ya pagué» en Hoy'
+        await pg.evaluate("id=>{const d=S.debts.find(x=>x.id===id);d.balance=5e21;d.min=1e21;S.budget=mins()+100000;save();closeSheet(true);tab='today';render();}",did); await pg.wait_for_timeout(300)
+        btn=await pg.evaluate("id=>{const b=[...document.querySelectorAll('#view [data-action=pay]')].find(x=>x.dataset.id===id);if(!b)return null;b.click();return b.dataset.amount;}",did)
+        await pg.wait_for_timeout(400)
+        assert btn is not None,'el botón «Ya pagué» desapareció con el mínimo de 1e21'
+        campo=await pg.evaluate("$('pTotal').value"); n0=await pg.evaluate("S.payments.length")
+        monto=await pg.evaluate("v=>Number(v)",btn)
+        await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+        nuevos=await pg.evaluate("S.payments.slice(%d).map(p=>p.total)"%n0)
+        r={'data_amount':btn,'campo':campo,'pagos_nuevos':nuevos,'errores':errs}
+        res[str(W)]=r
+        # el repro de la verificación: una tarjeta (sin póliza) con el mínimo justo (1e21) → antes guardaba un pago de ₡121
+        await pg.evaluate("()=>{const d=S.debts.find(x=>debtType(x)==='card');d.balance=5e21;d.min=1e21;save();closeSheet(true);shPay(d.id,dueMin(d));}"); await pg.wait_for_timeout(400)
+        campo2=await pg.evaluate("$('pTotal').value"); n1=await pg.evaluate("S.payments.length")
+        await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(700)
+        nuevos2=await pg.evaluate("S.payments.slice(%d).map(p=>p.total)"%n1)
+        r['tarjeta_minimo_justo']={'campo':campo2,'pagos_nuevos':nuevos2}
+        assert monto>=1e21,r
+        assert sin_e(campo) and await pg.evaluate("v=>Number(v)",campo)==monto,r
+        assert all(x==monto for x in nuevos),r   # se guarda el número que se ve, o no se guarda; nunca ₡121
+        assert sin_e(campo2) and await pg.evaluate("v=>Number(v)",campo2)==1e21,r
+        assert all(x==1e21 for x in nuevos2),r
+        allerr+=errs; await ctx.close()
+      R['pago']=res
+
+    # 8 · Control: los números de siempre se ven igual que en v7.50 (String(v)) en todos los campos que se llenan solos,
+    #     también con 3 decimales (36,485): el arreglo no redondea nada que no viniera con «e».
+    if quiero('normales'):
+      ctx,pg,errs=await nueva(); await bienvenida(pg)
+      await pg.evaluate("S.salary=950000;S.hours=173;S.essentials=400000.125;S.payday=15;S.fund.monthly=25000;S.fund.balance=0;S.debts=[{id:'dn',name:'Tarjeta',type:'loan',onb:false,balance:620000.5,apr:36.485,min:45000,due:10,ins:1250.25}];S.yearly=[{id:'yn',name:'Marchamo',amount:210000,month:12}];S.budget=60000;S.planDone=true;save();render()")
+      await pg.wait_for_timeout(300)
+      vistos={}
+      async def campos(abrir,ids):
+        await pg.evaluate("closeSheet(true);"+abrir); await pg.wait_for_timeout(350)
+        for i in ids: vistos[i]=await pg.evaluate("i=>$(i)?$(i).value:null",i)
+      await campos("shSettings()",['sSal','sHrs','sEss','sPay','sFund'])
+      await campos("shEss()",['eEss'])
+      # con más de 2 decimales tampoco cambia nada: se ve igual y Guardar sin tocar no lo redondea
+      await pg.click('[data-action=ess-save]'); await pg.wait_for_timeout(400)
+      vistos['ess_guardado_sin_tocar']=await pg.evaluate("S.essentials")
+      await campos("shBudget()",['bAmt'])
+      await campos("shDebt('dn')",['dBal','dApr','dMin','dDue','dIns'])
+      await campos("shPay('dn','45000')",['pTotal','pInt','pIns'])
+      await campos("shYearly('yn')",['yAmt'])
+      await campos("shFund('add')",['fAmt'])
+      espera={'sSal':'950000','sHrs':'173','sEss':'400000.125','sPay':'15','sFund':'25000','eEss':'400000.125','bAmt':'15000','dBal':'620000.5','dApr':'36.485','dMin':'45000','dDue':'10','dIns':'1250.25','pTotal':'45000','pInt':'0','pIns':'1250.25','yAmt':'210000','fAmt':'','ess_guardado_sin_tocar':400000.125}
+      # Armá tu plan: lo de más y el ahorro al mes, como vienen de lo guardado
+      await al_paso(pg,2); vistos['wBudget']=await pg.evaluate("$('wBudget').value"); espera['wBudget']=await pg.evaluate("String(wiz.more)")
+      await al_paso(pg,3); vistos['wFund']=await pg.evaluate("$('wFund').value"); espera['wFund']='25000'
+      await pg.evaluate("closeSheet(true);wiz=null;render()"); await pg.wait_for_timeout(200)
+      # bienvenida: el monto que ya habías puesto, al volver con Atrás
+      ctx2,pg2,e2=await nueva()
+      await pg2.click('[data-action=onb-next]'); await pg2.wait_for_timeout(300); await pg2.click('[data-action=onb-skip]'); await pg2.wait_for_timeout(300)
+      await pg2.fill('#onbIn','3.500.000'); await pg2.click('[data-action=onb-next]'); await pg2.wait_for_timeout(300)
+      await pg2.click('[data-action=onb-back]'); await pg2.wait_for_timeout(300)
+      vistos['onbIn']=await pg2.evaluate("$('onbIn').value"); espera['onbIn']='3500000'
+      # y si todavía no habías puesto nada, el campo sale vacío (no «0»)
+      await pg2.evaluate("onbData.debt=0;render()"); await pg2.wait_for_timeout(250)
+      vistos['onbIn_vacio']=await pg2.evaluate("$('onbIn').value"); espera['onbIn_vacio']=''
+      R['normales']={'vistos':vistos,'espera':espera,'errores':errs+e2}
+      assert vistos==espera,{k:(vistos.get(k),espera[k]) for k in espera if vistos.get(k)!=espera[k]}
+      allerr+=errs+e2; await ctx.close(); await ctx2.close()
+
+    R['errores']=allerr
+    assert not allerr,allerr
+    await b.close()
+  print(json.dumps(R,ensure_ascii=False,indent=1))
+asyncio.run(main())

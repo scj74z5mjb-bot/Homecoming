@@ -1,0 +1,15 @@
+Fuente: git, ramas origin/beta-prueba y origin/proto/*, corrido el 14 oct 2026. TODAS las horas están en UTC (Costa Rica = UTC menos 6 horas).
+
+Cierre de cada versión que se usó en la cuenta
+- v7.54: commit del caché 70ac40f, 10-03 00:58 (prototipo; todavía no existía el cierre del spec «después de v7.57»).
+- v7.60 cerrada: f9e0c2d (une proto/v760 en beta-prueba), 10-13 18:51. Es la subida que Wilmer miró en su iPhone.
+- v7.59 cerrada: bee9a6e (une proto/v759 en beta-prueba), 10-08 01:58. El commit del caché de la v7.59 (89fd2cf, 10-07 21:19) NO es su cierre: la revisión de matemática siguió hasta 88384c1 (10-08 00:48).
+- v7.60: el commit del caché (ce8aa8b, 10-08 10:33) tampoco es su cierre: después vinieron unos 40 commits de la misma versión (revisión y tanda D 8 oct; H6 a H10 y cierre de7990f 12 oct; arreglos por la letra y el «−» 13 oct).
+- Parada del chat de App por el límite de uso: de b4fff4e (10-08 23:25) a ec00de9 (10-12 18:50) = 3,81 días. En esos días el chat de Diseño siguió con commits.
+
+Cuentas (rehechas con python, 14 oct)
+- 10-03 00:58 a 10-13 18:51 = 10,75 días para 6 versiones (v7.55 a v7.60) = 1,79 días por versión.
+- Menos la parada (3,81) = 6,94 días / 6 = 1,16 días por versión.
+- De v7.59 cerrada a v7.60 cerrada: 10-08 01:58 a 10-13 18:51 = 5,70 días, una sola versión (el peor tramo medido).
+
+Tamaño en líneas de app/index.html entre commits de caché (v7.54 a v7.60: de 83 a 287 líneas nuevas por versión; líneas muy largas, solo sirve para comparar). La v7.60.1 son 3 commits (5718085, 7bf2e96, 76c66f3); los 40 commits que mostraba un primer borrador eran de la v7.60.

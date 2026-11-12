@@ -1,0 +1,29 @@
+### R. Presupuesto en la app: A con tres cosas de D (Wilmer, 3 oct: «la a entonces, a ver qué tal nos va»)
+- Base: la recomendación 3 de `docs/investigacion/2026-09-30/presupuesto-r2/SINTESIS-R2.md`. Tu plata sigue siendo la pestaña (A), con tres cosas de D: la lista empieza con «Te llega al mes»; una sola cosa se llama «Tu mes» (el recibo de Hoy conserva «Te quedan…»); «Lo que te queda» sin cuadrito. El ahorro se queda a la vista, como tarjeta.
+- Se construye en `proto/l-cambiar` después de 6l Q. No es el presupuesto PRO (6k).
+- **Diseño (3 oct; se construye con las respuestas de Wilmer, P1–P11 de `diseno-final.md`):**
+  - Siguen dos tarjetas. Arriba, «Lo que te queda»: el número y «Por semana: unos {week}…». Sin «Ver de dónde sale ›» (P2); Hoy lo conserva.
+  - La lista se llama **«Tu mes»** / «Your month» (P1), sin bajada. Es el único «Tu mes» de la app. Reemplaza «Cuando te pagan, en este orden».
+  - Filas, de arriba abajo:
+    - «Te llega al mes» → la hoja del ingreso (P3).
+    - «Lo básico» → igual que hoy.
+    - «Tus deudas · Al mes, en total» → «Pagos de este mes» encima de Tu plata, sin ir a Hoy (P5).
+    - «Apartá tu ahorro de emergencia · {monto} al mes» → baja a la tarjeta del ahorro (P4). El monto va en dos renglones, «al mes» abajo.
+    - «Gastos del año» → igual que hoy.
+  - Al final, el total «Lo que te queda {monto}» / «No alcanza por {monto}». Es texto plano, con una raya más gruesa arriba, y no se toca. Reemplaza «Lo que te queda: unos {week} por semana.» (cambia 6e9 B, punto 2).
+  - El consejo del día va debajo del ahorro (P9).
+  - El paso 2 del recorrido ilumina «Lo básico».
+- **La cuenta cuadra siempre (regla 10):**
+  - «Te llega al mes» − filas = total = Hoy = recibo = paso 3 de Armá tu plan.
+  - Una sola función da las cinco partes, cada una redondeada como `money()` (P6). Con céntimos puede cambiar ₡1.
+  - La fila «Tus deudas» sale solo si la cuenta resta un pago a deudas.
+  - Sin deudas con saldo y sin pagos desde el último día de pago, el pago a deudas deja de restarse en Hoy, el recibo y Tu plata (P7). En el período en que terminás, la fila lleva ✓.
+- **Datos de ejemplo:** aguinaldo 0 en los 7 (P8). Del 1 de noviembre al 20 de diciembre, Hoy pide el aguinaldo.
+- **Textos:**
+  - Nuevo: «Tu mes» / «Your month».
+  - `per_mo_amt` lleva espacio duro en «al mes» / «a month». No se ve.
+  - Inglés propuesto (P11): «Comes in each month» y «What comes in each month» en lugar de «Take-home pay».
+- **No entra:** una sola tarjeta (salvo P1 b), barra y puntos de color, hoja «Tu mes», partes de lo básico, signos «−», nombres nuevos en el recibo, línea que explique «Al mes, en total».
+- **Va después:** «Toca pagar el 20» sin mes, con el total en «Pagos de este mes» (P10). Adónde va la plata al terminar las deudas (P7 b).
+- **Pruebas:** `pruebas/rtest.py`, r01–r15. La escribe un agente que no construye, y cada caso falla contra la punta. Antes de construir, la suite tiene que pasar en la punta: hoy fallan `primerusotest`, `v729test` y `v734test` (`need_both_paths`).
+- **Respuestas de Wilmer:** (por anotar).

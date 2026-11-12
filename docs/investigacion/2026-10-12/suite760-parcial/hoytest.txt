@@ -1,0 +1,91 @@
+{
+"logo_welcome_stays": true,
+"logo_is_button_44": true,
+"logo_goes_today": true,
+"tap_top_closes_sheet": true,
+"then_logo_today": true,
+"logo_blocked_during_tour": true,
+"h1_hola_name": true,
+"lead_today_is": true,
+"orden": [
+"H1",
+"lead",
+"door",
+"focus-card",
+"extraCard",
+"hoursCard",
+"untilCard"
+],
+"cards_order": true,
+"month_list_in_sheet": true,
+"pay_two_pending_before": true,
+"after_pay_focus_shows_next": true,
+"after_pay_tab_back_still_next": true,
+"h1_hola_sin_nombre": true,
+"h1_english": true,
+"logo_wizard_to_today": true,
+"errors_1": [],
+"reel_light": {
+"reels": 0,
+"fila": 0
+},
+"reel_aligned_light": true,
+"errors_light": [],
+"reel_dark": {
+"reels": 0,
+"fila": 0
+},
+"reel_aligned_dark": true,
+"errors_dark": [],
+"ess_sheet_short": true,
+"ess_saved": true,
+"ess_step_uses_sheet": true,
+"steps_after_cards_one_step": true,
+"until_no_ess_same_as_tu_plata": {
+"hoy": "Anotá lo básico para ver cuánto te queda.",
+"plata": "Anotá lo básico para ver cuánto te queda."
+},
+"until_no_ess_ok": true,
+"errors_ess": [],
+"wiz_edit_hint": true,
+"wiz_edit_title": true,
+"wiz_edit_filled": true,
+"wiz_edit_type_ins": true,
+"wiz_edit_buttons": true,
+"wiz_edit_saved": true,
+"wiz_cancel_keeps": true,
+"errors_wiz": [],
+"tour_auto_on_enter": true,
+"toast_waits_during_tour": true,
+"tour_card_visible": true,
+"tour_marked_seen": true,
+"tour_not_again": true,
+"errors_tour": [],
+"tour_auto_on_demo": true,
+"wizard_closes_tour": true,
+"errors_demo": [],
+"tour_until_says_payday": true,
+"settings_says_your_payday": true,
+"one_debt_reminder_door": {
+"pendiente": [
+"",
+[
+"reminders"
+]
+],
+"pagada_con_saldo": [
+"Todo lo de este mes está pagado",
+[
+"reminders"
+]
+],
+"en_cero": [
+"Todo lo de este mes está pagado",
+[]
+]
+},
+"one_debt_zero_no_reminder": true,
+"errors_payday": [],
+"piggy_night_dark_px": 2380,
+"piggy_night_face": true
+}

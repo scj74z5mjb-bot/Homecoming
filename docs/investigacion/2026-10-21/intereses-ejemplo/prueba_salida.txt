@@ -1,0 +1,352 @@
+# Salida de prueba_ejemplo.py · 26 oct 2026 · CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome
+# Las rutas son del scratchpad de la sesión; la copia verde y la mutante salen de proto/v7661 @ 19f379c con solo los intereses cambiados.
+# Sin carpeta, la prueba saca app/ de proto/v7661 con git: misma salida que la corrida roja (origen "proto/v7661 @ 19f379c", rc=1, los 5 pagos).
+
+######## 1. ROJO: proto/v7661 @ 19f379c tal como está (tiene que fallar en p1, p2, p3, p4 y p6)
+$ python3 prueba_ejemplo.py <worktree de proto/v7661>/app
+{
+ "app": "<scratchpad>/w7661/app",
+ "origen": "argumento",
+ "reloj": "2026-10-21T14:09:00-06:00",
+ "pagos": [
+  {
+   "id": "p3",
+   "deuda": "Tarjeta BAC",
+   "fecha": "2026-08-05",
+   "total": 140000,
+   "poliza": 0,
+   "guardado": 19000,
+   "app_regla": 25920,
+   "app_ya_pague": 25920,
+   "py_regla": 25920,
+   "py_cuadra": 25569,
+   "py_ya_pague": 25920,
+   "ok": false
+  },
+  {
+   "id": "p6",
+   "deuda": "Tarjeta BAC",
+   "fecha": "2026-09-05",
+   "total": 140000,
+   "poliza": 0,
+   "guardado": 17000,
+   "app_regla": 22290,
+   "app_ya_pague": 22498,
+   "py_regla": 22290,
+   "py_cuadra": 22136,
+   "py_ya_pague": 22498,
+   "ok": false
+  },
+  {
+   "id": "p1",
+   "deuda": "Préstamo Popular",
+   "fecha": "2026-08-15",
+   "total": 165000,
+   "poliza": 0,
+   "guardado": 96000,
+   "app_regla": 98085,
+   "app_ya_pague": 98085,
+   "py_regla": 98085,
+   "py_cuadra": 98024,
+   "py_ya_pague": 98085,
+   "ok": false
+  },
+  {
+   "id": "p4",
+   "deuda": "Préstamo Popular",
+   "fecha": "2026-09-15",
+   "total": 165000,
+   "poliza": 0,
+   "guardado": 95000,
+   "app_regla": 97050,
+   "app_ya_pague": 97081,
+   "py_regla": 97050,
+   "py_cuadra": 97020,
+   "py_ya_pague": 97081,
+   "ok": false
+  },
+  {
+   "id": "p2",
+   "deuda": "Carro",
+   "fecha": "2026-08-20",
+   "total": 215000,
+   "poliza": 18000,
+   "guardado": 88000,
+   "app_regla": 89211,
+   "app_ya_pague": 89211,
+   "py_regla": 89211,
+   "py_cuadra": 89200,
+   "py_ya_pague": 89211,
+   "ok": false
+  }
+ ],
+ "saldos_fin_ya_pague": {
+  "d1": 632418,
+  "d2": 6404166,
+  "d3": 9201211
+ },
+ "saldos_hoy": {
+  "d1": 620000,
+  "d2": 6400000,
+  "d3": 9200000
+ },
+ "saldos_fin_python": {
+  "d1": 632418,
+  "d2": 6404166,
+  "d3": 9201211
+ },
+ "guardado_es_sample": true,
+ "errores_consola": [],
+ "pagos_que_no_cuadran": [
+  "p3",
+  "p6",
+  "p1",
+  "p4",
+  "p2"
+ ],
+ "resultado": "FALLA",
+ "fallas": [
+  "p3 (Tarjeta BAC, 2026-08-05): guardado 19000, app 25920 / «Ya pagué» 25920, Python 25920 / cuadra 25569",
+  "p6 (Tarjeta BAC, 2026-09-05): guardado 17000, app 22290 / «Ya pagué» 22498, Python 22290 / cuadra 22136",
+  "p1 (Préstamo Popular, 2026-08-15): guardado 96000, app 98085 / «Ya pagué» 98085, Python 98085 / cuadra 98024",
+  "p4 (Préstamo Popular, 2026-09-15): guardado 95000, app 97050 / «Ya pagué» 97081, Python 97050 / cuadra 97020",
+  "p2 (Carro, 2026-08-20): guardado 88000, app 89211 / «Ya pagué» 89211, Python 89211 / cuadra 89200",
+  "d1: «Ya pagué» hacia adelante termina en 632418, el saldo de hoy es 620000",
+  "d2: «Ya pagué» hacia adelante termina en 6404166, el saldo de hoy es 6400000",
+  "d3: «Ya pagué» hacia adelante termina en 9201211, el saldo de hoy es 9200000"
+ ]
+}
+Traceback (most recent call last):
+  File "/home/user/Homecoming/docs/investigacion/2026-10-21/intereses-ejemplo/prueba_ejemplo.py", line 133, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/Homecoming/docs/investigacion/2026-10-21/intereses-ejemplo/prueba_ejemplo.py", line 129, in main
+    assert not fallas, 'FALLA:\n- ' + '\n- '.join(fallas)
+           ^^^^^^^^^^
+AssertionError: FALLA:
+- p3 (Tarjeta BAC, 2026-08-05): guardado 19000, app 25920 / «Ya pagué» 25920, Python 25920 / cuadra 25569
+- p6 (Tarjeta BAC, 2026-09-05): guardado 17000, app 22290 / «Ya pagué» 22498, Python 22290 / cuadra 22136
+- p1 (Préstamo Popular, 2026-08-15): guardado 96000, app 98085 / «Ya pagué» 98085, Python 98085 / cuadra 98024
+- p4 (Préstamo Popular, 2026-09-15): guardado 95000, app 97050 / «Ya pagué» 97081, Python 97050 / cuadra 97020
+- p2 (Carro, 2026-08-20): guardado 88000, app 89211 / «Ya pagué» 89211, Python 89211 / cuadra 89200
+- d1: «Ya pagué» hacia adelante termina en 632418, el saldo de hoy es 620000
+- d2: «Ya pagué» hacia adelante termina en 6404166, el saldo de hoy es 6400000
+- d3: «Ya pagué» hacia adelante termina en 9201211, el saldo de hoy es 9200000
+(código de salida 1)
+
+######## 2. VERDE: copia con la propuesta (p1 98024, p2 89200, p3 25569, p4 97020, p6 22136)
+$ python3 prueba_ejemplo.py <copia verde>
+{
+ "app": "<scratchpad>/pej/verde",
+ "origen": "argumento",
+ "reloj": "2026-10-21T14:09:00-06:00",
+ "pagos": [
+  {
+   "id": "p3",
+   "deuda": "Tarjeta BAC",
+   "fecha": "2026-08-05",
+   "total": 140000,
+   "poliza": 0,
+   "guardado": 25569,
+   "app_regla": 25569,
+   "app_ya_pague": 25569,
+   "py_regla": 25569,
+   "py_cuadra": 25569,
+   "py_ya_pague": 25569,
+   "ok": true
+  },
+  {
+   "id": "p6",
+   "deuda": "Tarjeta BAC",
+   "fecha": "2026-09-05",
+   "total": 140000,
+   "poliza": 0,
+   "guardado": 22136,
+   "app_regla": 22136,
+   "app_ya_pague": 22136,
+   "py_regla": 22136,
+   "py_cuadra": 22136,
+   "py_ya_pague": 22136,
+   "ok": true
+  },
+  {
+   "id": "p1",
+   "deuda": "Préstamo Popular",
+   "fecha": "2026-08-15",
+   "total": 165000,
+   "poliza": 0,
+   "guardado": 98024,
+   "app_regla": 98024,
+   "app_ya_pague": 98024,
+   "py_regla": 98024,
+   "py_cuadra": 98024,
+   "py_ya_pague": 98024,
+   "ok": true
+  },
+  {
+   "id": "p4",
+   "deuda": "Préstamo Popular",
+   "fecha": "2026-09-15",
+   "total": 165000,
+   "poliza": 0,
+   "guardado": 97020,
+   "app_regla": 97020,
+   "app_ya_pague": 97020,
+   "py_regla": 97020,
+   "py_cuadra": 97020,
+   "py_ya_pague": 97020,
+   "ok": true
+  },
+  {
+   "id": "p2",
+   "deuda": "Carro",
+   "fecha": "2026-08-20",
+   "total": 215000,
+   "poliza": 18000,
+   "guardado": 89200,
+   "app_regla": 89200,
+   "app_ya_pague": 89200,
+   "py_regla": 89200,
+   "py_cuadra": 89200,
+   "py_ya_pague": 89200,
+   "ok": true
+  }
+ ],
+ "saldos_fin_ya_pague": {
+  "d1": 620000,
+  "d2": 6400000,
+  "d3": 9200000
+ },
+ "saldos_hoy": {
+  "d1": 620000,
+  "d2": 6400000,
+  "d3": 9200000
+ },
+ "saldos_fin_python": {
+  "d1": 620000,
+  "d2": 6400000,
+  "d3": 9200000
+ },
+ "guardado_es_sample": true,
+ "errores_consola": [],
+ "pagos_que_no_cuadran": [],
+ "resultado": "OK",
+ "fallas": []
+}
+(código de salida 0)
+
+######## 3. MUTANTE: la copia verde con ₡1 más en p1 (98025)
+$ APP=<copia mutante> python3 prueba_ejemplo.py
+{
+ "app": "<scratchpad>/pej/mutante",
+ "origen": "APP",
+ "reloj": "2026-10-21T14:09:00-06:00",
+ "pagos": [
+  {
+   "id": "p3",
+   "deuda": "Tarjeta BAC",
+   "fecha": "2026-08-05",
+   "total": 140000,
+   "poliza": 0,
+   "guardado": 25569,
+   "app_regla": 25569,
+   "app_ya_pague": 25569,
+   "py_regla": 25569,
+   "py_cuadra": 25569,
+   "py_ya_pague": 25569,
+   "ok": true
+  },
+  {
+   "id": "p6",
+   "deuda": "Tarjeta BAC",
+   "fecha": "2026-09-05",
+   "total": 140000,
+   "poliza": 0,
+   "guardado": 22136,
+   "app_regla": 22136,
+   "app_ya_pague": 22136,
+   "py_regla": 22136,
+   "py_cuadra": 22136,
+   "py_ya_pague": 22136,
+   "ok": true
+  },
+  {
+   "id": "p1",
+   "deuda": "Préstamo Popular",
+   "fecha": "2026-08-15",
+   "total": 165000,
+   "poliza": 0,
+   "guardado": 98025,
+   "app_regla": 98024,
+   "app_ya_pague": 98024,
+   "py_regla": 98024,
+   "py_cuadra": 98024,
+   "py_ya_pague": 98024,
+   "ok": false
+  },
+  {
+   "id": "p4",
+   "deuda": "Préstamo Popular",
+   "fecha": "2026-09-15",
+   "total": 165000,
+   "poliza": 0,
+   "guardado": 97020,
+   "app_regla": 97020,
+   "app_ya_pague": 97020,
+   "py_regla": 97020,
+   "py_cuadra": 97020,
+   "py_ya_pague": 97020,
+   "ok": true
+  },
+  {
+   "id": "p2",
+   "deuda": "Carro",
+   "fecha": "2026-08-20",
+   "total": 215000,
+   "poliza": 18000,
+   "guardado": 89200,
+   "app_regla": 89200,
+   "app_ya_pague": 89200,
+   "py_regla": 89200,
+   "py_cuadra": 89200,
+   "py_ya_pague": 89200,
+   "ok": true
+  }
+ ],
+ "saldos_fin_ya_pague": {
+  "d1": 620000,
+  "d2": 6399999,
+  "d3": 9200000
+ },
+ "saldos_hoy": {
+  "d1": 620000,
+  "d2": 6400000,
+  "d3": 9200000
+ },
+ "saldos_fin_python": {
+  "d1": 620000,
+  "d2": 6399999,
+  "d3": 9200000
+ },
+ "guardado_es_sample": true,
+ "errores_consola": [],
+ "pagos_que_no_cuadran": [
+  "p1"
+ ],
+ "resultado": "FALLA",
+ "fallas": [
+  "p1 (Préstamo Popular, 2026-08-15): guardado 98025, app 98024 / «Ya pagué» 98024, Python 98024 / cuadra 98024",
+  "d2: «Ya pagué» hacia adelante termina en 6399999, el saldo de hoy es 6400000"
+ ]
+}
+Traceback (most recent call last):
+  File "/home/user/Homecoming/docs/investigacion/2026-10-21/intereses-ejemplo/prueba_ejemplo.py", line 133, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/Homecoming/docs/investigacion/2026-10-21/intereses-ejemplo/prueba_ejemplo.py", line 129, in main
+    assert not fallas, 'FALLA:\n- ' + '\n- '.join(fallas)
+           ^^^^^^^^^^
+AssertionError: FALLA:
+- p1 (Préstamo Popular, 2026-08-15): guardado 98025, app 98024 / «Ya pagué» 98024, Python 98024 / cuadra 98024
+- d2: «Ya pagué» hacia adelante termina en 6399999, el saldo de hoy es 6400000
+(código de salida 1)

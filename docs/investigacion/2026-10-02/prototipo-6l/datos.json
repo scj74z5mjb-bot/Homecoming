@@ -1,0 +1,1977 @@
+{
+ "generado": "2026-10-02",
+ "prototipo": "proto/union @ 17ec9cb (caché homecoming-v7.52)",
+ "personas": [
+  {
+   "id": "T1",
+   "nombre": "Doña (la tester real, simulada)",
+   "edad": 62,
+   "perfil": "Vive de una renta (₡350,000); le debe ₡300,000 a su hermana sin intereses y le paga ₡25,000 al mes; sin tarjeta ni crédito formal; usa anteojos. iPhone 17 Pro Max 430×932.",
+   "intuitivo": 3,
+   "usaria": "quiza",
+   "tareas": [
+    {
+     "t": "T0 Primer uso",
+     "logrado": "si",
+     "toques": 8,
+     "perdidos": 0,
+     "trabas": "«la hora de trabajo» (vive de una renta); «tasa de 20 % al año» (la hermana no cobra)",
+     "cita": "¿Horas de trabajo? Yo no trabajo, mijo; vivo de la renta."
+    },
+    {
+     "t": "T1 Recorrido",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 1,
+     "trabas": "tocó una pestaña con la guía abierta y no pasó nada, sin señal",
+     "cita": null
+    },
+    {
+     "t": "T2 Hoy sin tocar",
+     "logrado": "a medias",
+     "toques": 0,
+     "perdidos": 0,
+     "trabas": "«Más abajo» tapa la deuda y la fecha («Toca pagar el 15»); la tarjeta del nombre empuja el pago",
+     "cita": "Ahí dice \"Toca pagar el\"... ¿el qué? Lo tapa ese botoncito."
+    },
+    {
+     "t": "T3 Ya pagué",
+     "logrado": "si",
+     "toques": 2,
+     "perdidos": 0,
+     "trabas": "fecha 10/15/2026 (formato de EE. UU.)",
+     "cita": null
+    },
+    {
+     "t": "T4 Plata extra",
+     "logrado": "a medias",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "«¿Te cayó plata extra?» lleva a «un pago extra que ya hiciste»",
+     "cita": "Yo no le he pagado nada a mi hermana todavía, a mí me cayó la plata. ¿Entonces qué pongo?"
+    },
+    {
+     "t": "T5 Armá tu plan",
+     "logrado": "a medias",
+     "toques": 17,
+     "perdidos": 0,
+     "trabas": "paso 5 suma el pago anotado a «Todas mis deudas» con los pagos de las deudas reales (doble conteo): «Este mes pagás ₡50,000»; Hoy le pide otra vez ₡25,000; la deuda real dice «Todavía no anotaste pagos»",
+     "cita": "¿Cincuenta mil este mes? Si ya le di los veinticinco."
+    },
+    {
+     "t": "T6 Cuota y mínimo",
+     "logrado": "si",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "«pago mínimo» no le aplica; la hoja no tiene botón de cerrar",
+     "cita": null
+    },
+    {
+     "t": "T7 Compra a cuotas",
+     "logrado": "si",
+     "toques": 7,
+     "perdidos": 0,
+     "trabas": "«Suman ₡70,000: más que tu pago del mes» por la deuda que quedó colgada",
+     "cita": null
+    },
+    {
+     "t": "T8 Día de pago e idioma",
+     "logrado": "si",
+     "toques": 6,
+     "perdidos": 0,
+     "trabas": "«Horas que trabajás al mes»; Guardar queda cortado a 932",
+     "cita": null
+    },
+    {
+     "t": "T9 Dibujito de Tu plata y moneda",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 1,
+     "trabas": "«Más» abruma: siete ejemplos y mucho texto",
+     "cita": null
+    },
+    {
+     "t": "T10 Progreso",
+     "logrado": "a medias",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "«15 %» sin decir de qué",
+     "cita": null
+    },
+    {
+     "t": "T11 Deslizar en la guía y resalte",
+     "logrado": "si",
+     "toques": 6,
+     "perdidos": 0,
+     "trabas": "en el consejo de Deudas el marco corta la tarjeta a media frase",
+     "cita": "Esa que dice \"Esto pagás al mes\" sí la entiendo, la rayita no me dice nada."
+    }
+   ],
+   "citas": [
+    "¿Horas de trabajo? Yo no trabajo, mijo; vivo de la renta.",
+    "Ahí dice \"Toca pagar el\"... ¿el qué? Lo tapa ese botoncito.",
+    "Yo no le he pagado nada a mi hermana todavía, a mí me cayó la plata. ¿Entonces qué pongo?",
+    "¿Cincuenta mil este mes? Si ya le di los veinticinco.",
+    "Esa que dice \"Esto pagás al mes\" sí la entiendo, la rayita no me dice nada."
+   ],
+   "lo_mejor": "Las preguntas de la bienvenida son de una en una y la del ingreso sí le calza («pensión, alquileres»). «Ya pagué» ya trae el monto y le confirma con claridad: «Todo lo de este mes está pagado». En Armá tu plan, con una sola deuda, se dice «cuota» y no «mínimo», y la cuenta de 9 meses sale bien con tasa 0. Durante el recorrido y los consejos nada se mueve ni salta.",
+   "lo_peor": "Los pagos anotados antes de Armá tu plan se quedan en la deuda provisional «Todas mis deudas» y no pasan a la deuda real. El paso 4 le dice «Este mes pagás ₡50,000», Hoy le pide otros ₡25,000 que ya pagó y la deuda real dice «Todavía no anotaste pagos». Además, la píldora «Más abajo» tapa «Toca pagar el 15», y todo el lenguaje de «horas de trabajo» y «salario» no le calza a alguien que vive de una renta.",
+   "supuestos": [
+    "Persona simulada por el mismo modelo que construyó el prototipo; las citas son inventadas desde el perfil.",
+    "Chromium con Playwright, no Safari ni iPhone; sin teclado del teléfono; reloj fijo 2026-10-15 10:00; teléfono en en-US.",
+    "Los montos, nombres de deudas y lo que «lee» o «no lee» los decidió el agente.",
+    "En T4 decidió que sí anotaba los ₡50,000; la persona real tal vez se detendría a preguntar.",
+    "Para ver las formas A–D cambió localStorage."
+   ]
+  },
+  {
+   "id": "T2",
+   "nombre": "La hija de la tester",
+   "edad": 30,
+   "perfil": "₡650,000 entre salario y chambitas; debe ₡3,8 M (BAC al 36 %, Promerica «No la sé», Credix minicuotas); gastos emocionales, quiere que el teléfono le diga qué hacer. 390×844.",
+   "intuitivo": 3,
+   "usaria": "quiza",
+   "tareas": [
+    {
+     "t": "T0 Primer uso",
+     "logrado": "si",
+     "toques": 8,
+     "perdidos": 0,
+     "trabas": "1,011 h: «¿y ahora qué hago?»",
+     "cita": "¿Mil horas? Qué horror… bueno, ¿y ahora qué hago? Toqué Entrar."
+    },
+    {
+     "t": "T1 Recorrido",
+     "logrado": "a medias",
+     "toques": 3,
+     "perdidos": 1,
+     "trabas": "tocó una pestaña con la guía abierta y no pasó nada, sin señal; en el paso 2 el monto queda cortado arriba",
+     "cita": "Toqué Deudas y nada. Me aburrí y le di Saltar."
+    },
+    {
+     "t": "T2 Hoy sin tocar",
+     "logrado": "si",
+     "toques": 0,
+     "perdidos": 0,
+     "trabas": "«Más abajo» tapa la deuda y la fecha («Toca pagar el 15»)",
+     "cita": "Tengo que pagar 280 mil… ¿cuándo? Ese botoncito \"Más abajo\" me tapa la fecha."
+    },
+    {
+     "t": "T3 Ya pagué",
+     "logrado": "si",
+     "toques": 2,
+     "perdidos": 0,
+     "trabas": "fecha 10/15/2026",
+     "cita": "\"Nada más que hacer\". Eso es lo que quiero oír."
+    },
+    {
+     "t": "T4 Plata extra",
+     "logrado": "si",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "«¿Te cayó plata extra?» lleva a «un pago extra que ya hiciste»",
+     "cita": "Puse 50 mil y listo. No sé si eso era \"lo pagué\" o \"lo tengo\"."
+    },
+    {
+     "t": "T5 Armá tu plan",
+     "logrado": "si",
+     "toques": 37,
+     "perdidos": 2,
+     "trabas": "paso 5 suma el pago anotado a «Todas mis deudas» con los pagos de las deudas reales (doble conteo): «Este mes pagás ₡420,000»; las horas bajan de 1,011 a 492 sin decir por qué",
+     "cita": "¿420 mil este mes? ¡Si ya pagué 280! Me dio un vuelco. Le di \"Empezar mi plan\" igual, porque era el único botón."
+    },
+    {
+     "t": "T6 Cuota y mínimo",
+     "logrado": "a medias",
+     "toques": 4,
+     "perdidos": 0,
+     "trabas": "cuota y mínimo solo se explican dentro del formulario",
+     "cita": "Mínimo es lo menos que pide el banco, eso lo sé de por sí. Pero en la app no lo vi explicado donde estaba mirando."
+    },
+    {
+     "t": "T7 Compra a cuotas",
+     "logrado": "si",
+     "toques": 10,
+     "perdidos": 0,
+     "trabas": "el día viene en 1: la tele sale como próximo pago «el 1» cuando hoy es 15; lo de más baja en silencio",
+     "cita": "Fácil anotarla. Pero ahora la app me dice que pague la tele \"el 1\"… si ya es 15."
+    },
+    {
+     "t": "T8 Día de pago e idioma",
+     "logrado": "si",
+     "toques": 9,
+     "perdidos": 2,
+     "trabas": "el encabezado se va con el scroll: el engranaje no estaba",
+     "cita": "El idioma, de una. El engranaje se me escondió."
+    },
+    {
+     "t": "T9 Dibujito de Tu plata y moneda",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 0,
+     "trabas": "«$3,757 la hora» sin convertir; «Cada colón…» con dólares",
+     "cita": "Es una bolsita de plata. Con dólares cambia el signo, nada más."
+    },
+    {
+     "t": "T10 Progreso",
+     "logrado": "si",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "el consejo «Tu tarrito» tapa el número",
+     "cita": "87 horas y 10 %. Poquito, pero algo."
+    },
+    {
+     "t": "T11 Deslizar en la guía y resalte",
+     "logrado": "si",
+     "toques": 29,
+     "perdidos": 2,
+     "trabas": "C no se vio; B casi no se nota",
+     "cita": "Que me lo diga: \"esto pagás al mes\". La rayita no me dice nada."
+    }
+   ],
+   "citas": [
+    "¿Mil horas? Qué horror… bueno, ¿y ahora qué hago? Toqué Entrar.",
+    "Toqué Deudas y nada. Me aburrí y le di Saltar.",
+    "Tengo que pagar 280 mil… ¿cuándo? Ese botoncito \"Más abajo\" me tapa la fecha.",
+    "\"Nada más que hacer\". Eso es lo que quiero oír.",
+    "Puse 50 mil y listo. No sé si eso era \"lo pagué\" o \"lo tengo\".",
+    "¿420 mil este mes? ¡Si ya pagué 280! Me dio un vuelco. Le di \"Empezar mi plan\" igual, porque era el único botón."
+   ],
+   "lo_mejor": "«Ya pagué» y «¿Te cayó plata extra?» están justo donde los busqué, en Hoy. Después del pago, la tarjeta dice «Todo lo de este mes está pagado · Nada más que hacer hasta que te paguen el 30», que es la orden clara que esta persona quiere. Armá tu plan sugiere una sola deuda con un botón «Dale, por esa».",
+   "lo_peor": "El paso 5 de Armá tu plan dice «Este mes pagás ₡420,000»: suma el pago de prueba de ₡280,000 (anotado contra «Todas mis deudas») a los mínimos nuevos. Asusta a alguien que ya está abrumada y gana ₡650,000. Además, «Más abajo» tapa siempre la fecha del pago en Hoy, y la tele recién anotada sale como próximo pago «el 1» cuando hoy es 15.",
+   "supuestos": [
+    "Persona simulada por el mismo modelo que construyó el prototipo; las citas son inventadas desde el perfil.",
+    "Chromium con Playwright, no Safari ni iPhone; sin teclado del teléfono; reloj fijo 2026-10-15 10:00; teléfono en en-US.",
+    "Los montos, nombres de deudas y lo que «lee» o «no lee» los decidió el agente.",
+    "Supuso que ante «¿Cuánto más podés pagar?» calcularía 140,000; una persona real tal vez pone 280,000 y duplica.",
+    "La carpeta resalte/ no existía cuando la usó: puso las formas con localStorage."
+   ]
+  },
+  {
+   "id": "P5",
+   "nombre": "Doña Ligia",
+   "edad": 61,
+   "perfil": "Pensionada y costurera en Pérez Zeledón; lee despacio, miedo de borrar; préstamo y tarjeta. 390×844.",
+   "intuitivo": 3,
+   "usaria": "quiza",
+   "tareas": [
+    {
+     "t": "T0 Primer uso",
+     "logrado": "si",
+     "toques": 7,
+     "perdidos": 0,
+     "trabas": "«hora de trabajo» para una pensionada",
+     "cita": "Me preguntó lo de la pensión, qué dicha. Lo de las horas no lo agarro, pero el número de la deuda sí es el mío."
+    },
+    {
+     "t": "T1 Recorrido",
+     "logrado": "si",
+     "toques": 6,
+     "perdidos": 1,
+     "trabas": "tocó una pestaña con la guía abierta y no pasó nada, sin señal",
+     "cita": "Toqué Deudas y no me hizo caso. Mejor le doy a Siguiente como dice."
+    },
+    {
+     "t": "T2 Hoy sin tocar",
+     "logrado": "a medias",
+     "toques": 0,
+     "perdidos": 0,
+     "trabas": "«Más abajo» tapa la deuda y la fecha («Toca pagar el 15»); «el 15» no dice si es hoy",
+     "cita": "Setenta mil, eso sí. Pero el botoncito ese de “Más abajo” me tapa lo que dice abajo."
+    },
+    {
+     "t": "T3 Ya pagué",
+     "logrado": "si",
+     "toques": 2,
+     "perdidos": 0,
+     "trabas": "fecha 10/15/2026",
+     "cita": "Dice que ya está todo pagado este mes. Qué alivio. ¿Y si me equivoqué? No veo cómo devolverme."
+    },
+    {
+     "t": "T4 Plata extra",
+     "logrado": "si",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "Me cayó plata, aquí dice “me cayó plata extra”. Fácil."
+    },
+    {
+     "t": "T5 Armá tu plan",
+     "logrado": "a medias",
+     "toques": 23,
+     "perdidos": 2,
+     "trabas": "paso 5 suma el pago anotado a «Todas mis deudas» con los pagos de las deudas reales (doble conteo): «Este mes pagás ₡140,000»; no se puede elegir la otra deuda; «la que cobra más intereses» con tasas iguales",
+     "cita": "Me dijo que empiece por la tarjeta y le hice caso. Si quisiera el préstamo primero no sabría dónde. Y eso de 140 mil me asustó."
+    },
+    {
+     "t": "T6 Cuota y mínimo",
+     "logrado": "a medias",
+     "toques": 2,
+     "perdidos": 0,
+     "trabas": "solo se explica en el formulario, en letra de ayuda",
+     "cita": "La cuota es lo fijo del préstamo, eso lo sé yo. Aquí no me lo explica, solo lo pone chiquitito."
+    },
+    {
+     "t": "T7 Compra a cuotas",
+     "logrado": "a medias",
+     "toques": 15,
+     "perdidos": 5,
+     "trabas": "el día viene con «1»: escribir 20 queda 120 y se guarda en silencio como 31",
+     "cita": "Puse 20 y me salió 31. Menos mal que lo leí."
+    },
+    {
+     "t": "T8 Día de pago e idioma",
+     "logrado": "si",
+     "toques": 6,
+     "perdidos": 1,
+     "trabas": "Guardar cierra Ajustes sin aviso",
+     "cita": "Le di Guardar y se cerró. ¿Se guardó? Lo abrí otra vez y sí."
+    },
+    {
+     "t": "T9 Dibujito de Tu plata y moneda",
+     "logrado": "si",
+     "toques": 9,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "Es un saquito de plata. Ahora tiene el signo del dólar… y la deuda dice un millón de dólares, ¡Dios guarde!"
+    },
+    {
+     "t": "T10 Progreso",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "Llevo 60 horas y un 6 %. Poquito, pero algo es algo."
+    },
+    {
+     "t": "T11 Deslizar en la guía y resalte",
+     "logrado": "si",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "el consejo promete «el mes en que terminás» y ese mes no se ve",
+     "cita": "El que dice “Esto pagás al mes” es el que entiendo. El amarillito también, como mi marcador."
+    }
+   ],
+   "citas": [
+    "Me preguntó lo de la pensión, qué dicha. Lo de las horas no lo agarro, pero el número de la deuda sí es el mío.",
+    "Toqué Deudas y no me hizo caso. Mejor le doy a Siguiente como dice.",
+    "Setenta mil, eso sí. Pero el botoncito ese de “Más abajo” me tapa lo que dice abajo.",
+    "Dice que ya está todo pagado este mes. Qué alivio. ¿Y si me equivoqué? No veo cómo devolverme.",
+    "Me cayó plata, aquí dice “me cayó plata extra”. Fácil.",
+    "Me dijo que empiece por la tarjeta y le hice caso. Si quisiera el préstamo primero no sabría dónde. Y eso de 140 mil me asustó."
+   ],
+   "lo_mejor": "La bienvenida de 3 preguntas habla su idioma: dice «pensión» y «un mes flojo», y acepta montos con puntos (1.630.000). «Ya pagué» y «¿Te cayó plata extra?» están a la vista en Hoy, piden poco y confirman claro («Todo lo de este mes está pagado»). «No la sé» para la tasa evita que se trabe.",
+   "lo_peor": "Al terminar Armá tu plan dice «Este mes pagás ₡140,000»: suma lo que ya pagó a «Todas mis deudas» más las mismas deudas, ahora separadas, y eso asusta a una pensionada. El campo del día de la compra a cuotas viene con «1»: al escribir 20 queda 120 y se guarda en silencio como el 31. En el paso 4 no se puede elegir la otra deuda, y la razón («la que cobra más intereses») es falsa porque las dos tasas son iguales.",
+   "supuestos": [
+    "Persona simulada por el mismo modelo que construyó el prototipo; las citas son inventadas desde el perfil.",
+    "Chromium con Playwright, no Safari ni iPhone; sin teclado del teléfono; reloj fijo 2026-10-15 10:00; teléfono en en-US.",
+    "Los montos, nombres de deudas y lo que «lee» o «no lee» los decidió el agente."
+   ]
+  },
+  {
+   "id": "P12",
+   "nombre": "Doña Carmen",
+   "edad": 72,
+   "perfil": "Viuda pensionada en Siquirres (₡280,000); vista cansada, desconfía; préstamo de la Coope y tarjeta, las dos «No la sé». 320×568 con letra grande.",
+   "intuitivo": 3,
+   "usaria": "quiza",
+   "tareas": [
+    {
+     "t": "T0 Primer uso",
+     "logrado": "si",
+     "toques": 8,
+     "perdidos": 0,
+     "trabas": "«la hora de trabajo» (pensionada); montos sin comas al escribir",
+     "cita": "¿Novecientas horas de trabajo? Si yo ya no trabajo, mijo, yo vivo de la pensión."
+    },
+    {
+     "t": "T1 Recorrido",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 1,
+     "trabas": "tocó una pestaña con la guía abierta y no pasó nada, sin señal",
+     "cita": null
+    },
+    {
+     "t": "T2 Hoy sin tocar",
+     "logrado": "a medias",
+     "toques": 0,
+     "perdidos": 0,
+     "trabas": "«Toca pagar el 15» no dice «hoy»; «Todas mis deudas» no es una deuda; «Más abajo» tapa a medias «Empezar» en Deudas",
+     "cita": null
+    },
+    {
+     "t": "T3 Ya pagué",
+     "logrado": "si",
+     "toques": 2,
+     "perdidos": 0,
+     "trabas": "«Intereses incluidos», «Pólizas y cargos incluidos»",
+     "cita": null
+    },
+    {
+     "t": "T4 Plata extra",
+     "logrado": "a medias",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "«¿Te cayó plata extra?» lleva a «un pago extra que ya hiciste»",
+     "cita": null
+    },
+    {
+     "t": "T5 Armá tu plan",
+     "logrado": "a medias",
+     "toques": 27,
+     "perdidos": 0,
+     "trabas": "«¿Cuál me conviene?» con números que no son suyos; «Este mes pagas ₡120,000» (doble conteo)",
+     "cita": "¿Ciento veinte mil este mes? Yo pago sesenta. Eso no está bien."
+    },
+    {
+     "t": "T6 Cuota y mínimo",
+     "logrado": "si",
+     "toques": 0,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": null
+    },
+    {
+     "t": "T7 Compra a cuotas",
+     "logrado": "si",
+     "toques": 7,
+     "perdidos": 0,
+     "trabas": "«contando la de este mes»",
+     "cita": null
+    },
+    {
+     "t": "T8 Día de pago e idioma",
+     "logrado": "si",
+     "toques": 6,
+     "perdidos": 0,
+     "trabas": "no hubo aviso de «guardado»",
+     "cita": "Le di Guardar y se cerró. ¿Quedó o no quedó?"
+    },
+    {
+     "t": "T9 Dibujito de Tu plata y moneda",
+     "logrado": "a medias",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "con $ «debe un millón y medio de dólares»",
+     "cita": "Puse el signo de dólar y ahora dice que debo un millón y medio de dólares. ¡Ave María!"
+    },
+    {
+     "t": "T10 Progreso",
+     "logrado": "a medias",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "el pagado sale en % y no en plata",
+     "cita": null
+    },
+    {
+     "t": "T11 Deslizar en la guía y resalte",
+     "logrado": "si",
+     "toques": 11,
+     "perdidos": 0,
+     "trabas": "a 320 el marco corta la tarjeta a media frase",
+     "cita": "La que dice \"Esto pagás al mes\" es la que entiendo, porque me lo dice con palabras."
+    }
+   ],
+   "citas": [
+    "¿Novecientas horas de trabajo? Si yo ya no trabajo, mijo, yo vivo de la pensión.",
+    "¿Ciento veinte mil este mes? Yo pago sesenta. Eso no está bien.",
+    "Le di Guardar y se cerró. ¿Quedó o no quedó?",
+    "Puse el signo de dólar y ahora dice que debo un millón y medio de dólares. ¡Ave María!",
+    "La que dice \"Esto pagás al mes\" es la que entiendo, porque me lo dice con palabras."
+   ],
+   "lo_mejor": "Botones grandes y preguntas cortas en la bienvenida (nombra la pensión); «Ya pagué» y «¿Te cayó plata extra?» juntos en Hoy con confirmación clara; el paso 1 de Armá tu plan explica cuota y mínimo en una frase; el recorrido no salta ni se mueve al deslizar.",
+   "lo_peor": "Tras Armá tu plan la app dice «Este mes pagas ₡120,000» (luego ₡140,000 con la tele) sumando el pago viejo de «Todas mis deudas» con las cuotas nuevas: alarmante para una pensión de ₡280,000. Además la hoja «¿Cuál me conviene?» muestra números de ejemplo que no son suyos, y todo habla de «horas de trabajo» a una pensionada.",
+   "supuestos": [
+    "Persona simulada por el mismo modelo que construyó el prototipo; las citas son inventadas desde el perfil.",
+    "Chromium con Playwright, no Safari ni iPhone; sin teclado del teléfono; reloj fijo 2026-10-15 10:00; teléfono en en-US.",
+    "Los montos, nombres de deudas y lo que «lee» o «no lee» los decidió el agente.",
+    "Única persona a 320×568."
+   ]
+  },
+  {
+   "id": "P14",
+   "nombre": "Doña Rosa",
+   "edad": 56,
+   "perfil": "Pulpera en Turrialba, sin salario, lleva cuaderno; préstamo de la Coope y tarjeta. 390×844.",
+   "intuitivo": 3,
+   "usaria": "quiza",
+   "tareas": [
+    {
+     "t": "T0 Primer uso",
+     "logrado": "si",
+     "toques": 7,
+     "perdidos": 0,
+     "trabas": "«₡2,023 la hora de trabajo» (pulpera, sin salario)",
+     "cita": "¿Novecientas horas? Bueno, eso es mucho trabajo, eso sí lo entiendo. Lo de la hora a dos mil colones no sé de dónde lo sacó."
+    },
+    {
+     "t": "T1 Recorrido",
+     "logrado": "si",
+     "toques": 6,
+     "perdidos": 1,
+     "trabas": "tocó una pestaña con la guía abierta y no pasó nada, sin señal",
+     "cita": "Yo seguí el Siguiente. Toqué abajo y no hizo nada, entonces mejor no toco."
+    },
+    {
+     "t": "T2 Hoy sin tocar",
+     "logrado": "a medias",
+     "toques": 0,
+     "perdidos": 0,
+     "trabas": "«Más abajo» tapa la deuda y la fecha («Toca pagar el 15»)",
+     "cita": "Ochenta y tres mil, eso sí. ¿Para cuándo? Ahí dice algo debajo de ese botoncito blanco… ah, el 15. ¿El 15 es hoy?"
+    },
+    {
+     "t": "T3 Ya pagué",
+     "logrado": "si",
+     "toques": 2,
+     "perdidos": 0,
+     "trabas": "«hasta que te paguen el 30»: no tiene patrón; fecha 10/15/2026",
+     "cita": "Qué bonito que dice que ya está todo pagado. Pero eso de que me pagan el 30… yo no tengo patrón."
+    },
+    {
+     "t": "T4 Plata extra",
+     "logrado": "a medias",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "«¿Te cayó plata extra?» lleva a «un pago extra que ya hiciste»",
+     "cita": "Me cayeron cincuenta mil de unos queques. Lo puse ahí, pero dice que ya lo pagué… ¿entonces ya lo pagué? Yo nada más quería apuntarlo."
+    },
+    {
+     "t": "T5 Armá tu plan",
+     "logrado": "a medias",
+     "toques": 27,
+     "perdidos": 3,
+     "trabas": "paso 5 suma el pago anotado a «Todas mis deudas» con los pagos de las deudas reales (doble conteo): «Este mes pagás ₡166,000»; «la que cobra más intereses» con empate de «No la sé»",
+     "cita": "¿Ciento sesenta y seis mil este mes? ¡No, señor! Yo ya pagué los ochenta y tres. Eso es lo mismo, nada más que ahora lo separé."
+    },
+    {
+     "t": "T6 Cuota y mínimo",
+     "logrado": "a medias",
+     "toques": 3,
+     "perdidos": 2,
+     "trabas": "lo explica una vez y no vuelve a decirlo",
+     "cita": "La cuota es lo de la Coope, eso lo sé de memoria. Lo del mínimo lo dijo cuando lo anoté; después ya no lo vuelve a decir."
+    },
+    {
+     "t": "T7 Compra a cuotas",
+     "logrado": "si",
+     "toques": 7,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "Esas tres sí las entiendo: cuánto, cuántas faltan y qué día. Así se apunta en el cuaderno también."
+    },
+    {
+     "t": "T8 Día de pago e idioma",
+     "logrado": "si",
+     "toques": 6,
+     "perdidos": 0,
+     "trabas": "«Día de pago»: le pagan todos los días un poquito",
+     "cita": "¿Día de pago? A mí me pagan todos los días un poquito. Le puse el 1. Lo del inglés sí fue fácil, el botón está de primero."
+    },
+    {
+     "t": "T9 Dibujito de Tu plata y moneda",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 1,
+     "trabas": null,
+     "cita": "Es la bolsita de la plata, como la del cambio. Con el dólar le salió el signito del dólar."
+    },
+    {
+     "t": "T10 Progreso",
+     "logrado": "si",
+     "toques": 4,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "Sesenta y cinco horas ya, qué dicha. Pero ¿dos millones? Yo puse un millón ochocientos."
+    },
+    {
+     "t": "T11 Deslizar en la guía y resalte",
+     "logrado": "si",
+     "toques": 0,
+     "perdidos": 0,
+     "trabas": "en el paso 2 la tarjeta iluminada queda cortada arriba",
+     "cita": "La del letrerito azul, “Esto pagás al mes”. Esa me lo dice directo. La rayita también, pero hay que adivinar."
+    }
+   ],
+   "citas": [
+    "¿Novecientas horas? Bueno, eso es mucho trabajo, eso sí lo entiendo. Lo de la hora a dos mil colones no sé de dónde lo sacó.",
+    "Yo seguí el Siguiente. Toqué abajo y no hizo nada, entonces mejor no toco.",
+    "Ochenta y tres mil, eso sí. ¿Para cuándo? Ahí dice algo debajo de ese botoncito blanco… ah, el 15. ¿El 15 es hoy?",
+    "Qué bonito que dice que ya está todo pagado. Pero eso de que me pagan el 30… yo no tengo patrón.",
+    "Me cayeron cincuenta mil de unos queques. Lo puse ahí, pero dice que ya lo pagué… ¿entonces ya lo pagué? Yo nada más quería apuntarlo.",
+    "¿Ciento sesenta y seis mil este mes? ¡No, señor! Yo ya pagué los ochenta y tres. Eso es lo mismo, nada más que ahora lo separé."
+   ],
+   "lo_mejor": "Las tres preguntas de entrada son cortas, y la del ingreso calza con una pulpera: menciona «lo que sacás de tu negocio» y «poné lo de un mes flojo». «Ya pagué» viene lleno y dice cuántas horas trae. La compra a cuotas se entiende con tres cajas. Además, la app salió en español aunque el teléfono estaba en inglés.",
+   "lo_peor": "Al terminar Armá tu plan, la app dice «Este mes pagás ₡166,000». Cuenta dos veces los ₡83.000 que ya había pagado al total aproximado «Todas mis deudas», más la cuota y el mínimo de las deudas separadas. Además, todo supone un salario: «hasta que te paguen el 30», «día de pago», «₡2,023 la hora de trabajo», «si te sube el salario». Y «Me cayó plata extra» supone que la plata ya se pagó a una deuda.",
+   "supuestos": [
+    "Persona simulada por el mismo modelo que construyó el prototipo; las citas son inventadas desde el perfil.",
+    "Chromium con Playwright, no Safari ni iPhone; sin teclado del teléfono; reloj fijo 2026-10-15 10:00; teléfono en en-US.",
+    "Los montos, nombres de deudas y lo que «lee» o «no lee» los decidió el agente."
+   ]
+  },
+  {
+   "id": "P6",
+   "nombre": "Josué",
+   "edad": 22,
+   "perfil": "Call center bilingüe en Heredia (₡550,000); ₡1,2 M en dos tarjetas; lee poco; teléfono en inglés. 390×844.",
+   "intuitivo": 3,
+   "usaria": "quiza",
+   "tareas": [
+    {
+     "t": "T0 Primer uso",
+     "logrado": "si",
+     "toques": 8,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "Ah, 377 horas trabajando para pagar las tarjetas. Diay, son como dos meses y resto de turnos."
+    },
+    {
+     "t": "T1 Recorrido",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 1,
+     "trabas": "tocó una pestaña con la guía abierta y no pasó nada, sin señal",
+     "cita": "Toqué Deudas y nada. Bueno, le doy siguiente hasta que se quite."
+    },
+    {
+     "t": "T2 Hoy sin tocar",
+     "logrado": "a medias",
+     "toques": 0,
+     "perdidos": 0,
+     "trabas": "«Más abajo» tapa la deuda y la fecha («Toca pagar el 15»)",
+     "cita": "Son setenta mil… ¿para cuándo? Dice “toca pagar”… algo; esa burbuja me tapa la fecha."
+    },
+    {
+     "t": "T3 Ya pagué",
+     "logrado": "si",
+     "toques": 2,
+     "perdidos": 0,
+     "trabas": "«Pólizas y cargos incluidos»; fecha 10/15/2026",
+     "cita": "Fácil. Me salió “todo pagado” y un logro."
+    },
+    {
+     "t": "T4 Plata extra",
+     "logrado": "si",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "Plata extra, ahí está. Tres toques."
+    },
+    {
+     "t": "T5 Armá tu plan",
+     "logrado": "a medias",
+     "toques": 28,
+     "perdidos": 4,
+     "trabas": "paso 5 suma el pago anotado a «Todas mis deudas» con los pagos de las deudas reales (doble conteo): «Este mes pagás ₡135,000» y «Todas mis deudas» sigue en «Cuánto va a cada deuda»; las horas vuelven a 377",
+     "cita": "¿135 mil este mes? Yo pago 70. Y esa “Todas mis deudas” ya la había cambiado por mis tarjetas… ¿por qué sigue ahí?"
+    },
+    {
+     "t": "T6 Cuota y mínimo",
+     "logrado": "a medias",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "«tu cuota» con tarjetas (deuda de la bienvenida)",
+     "cita": "Mínimo es lo menos que pide el banco, eso sí lo sé. ¿Cuota? Lo del préstamo, creo. Al principio me dijo “tu cuota” y yo tengo tarjetas."
+    },
+    {
+     "t": "T7 Compra a cuotas",
+     "logrado": "si",
+     "toques": 10,
+     "perdidos": 0,
+     "trabas": "lo de más pasa a cero sin que lo toque",
+     "cita": "Las cajitas bien. Pero ahora el plan dice 85 y lo de más en cero… yo no toqué eso."
+    },
+    {
+     "t": "T8 Día de pago e idioma",
+     "logrado": "si",
+     "toques": 7,
+     "perdidos": 0,
+     "trabas": "le pagan por quincena y solo deja un día",
+     "cita": "Bien. Solo que me pagan dos veces y solo me deja un día."
+    },
+    {
+     "t": "T9 Dibujito de Tu plata y moneda",
+     "logrado": "si",
+     "toques": 13,
+     "perdidos": 2,
+     "trabas": null,
+     "cita": "Es una bolsita de plata. Con dólares le pone el signo de dólar. Lo devolví a colones."
+    },
+    {
+     "t": "T10 Progreso",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "Llevo 37 horas, me faltan 3 para el otro sticker. Ocho por ciento. Poquito, pero algo."
+    },
+    {
+     "t": "T11 Deslizar en la guía y resalte",
+     "logrado": "si",
+     "toques": 19,
+     "perdidos": 0,
+     "trabas": "el marco corta «Primero Promerica…» a media frase",
+     "cita": "Cuando sale la guía la pantalla se queda pegada, no pasa nada raro. La de la etiquetita es la que entiendo: “esto pagás al mes”, listo."
+    }
+   ],
+   "citas": [
+    "Ah, 377 horas trabajando para pagar las tarjetas. Diay, son como dos meses y resto de turnos.",
+    "Toqué Deudas y nada. Bueno, le doy siguiente hasta que se quite.",
+    "Son setenta mil… ¿para cuándo? Dice “toca pagar”… algo; esa burbuja me tapa la fecha.",
+    "Fácil. Me salió “todo pagado” y un logro.",
+    "Plata extra, ahí está. Tres toques.",
+    "¿135 mil este mes? Yo pago 70. Y esa “Todas mis deudas” ya la había cambiado por mis tarjetas… ¿por qué sigue ahí?"
+   ],
+   "lo_mejor": "«Ya pagué» y «¿Te cayó plata extra?» están a la vista en Hoy, con el monto ya lleno. Cada uno se hizo en 2–3 toques y confirmó con el cambio de horas y un logro. El número en horas (377 h) se entiende sin leer.",
+   "lo_peor": "Después de Armá tu plan, la deuda inicial «Todas mis deudas» sigue en «Cuánto va a cada deuda» y en el resumen («Este mes pagás ₡135,000», «Suman ₡135,000: más que tu pago del mes»), aunque ya no existe. Además, las horas de Hoy vuelven a 377 después de pagar. Para alguien que lee poco, parece que la app suma mal o que borró sus pagos. Le sigue «Más abajo», que tapa la deuda y la fecha en la tarjeta principal de Hoy.",
+   "supuestos": [
+    "Persona simulada por el mismo modelo que construyó el prototipo; las citas son inventadas desde el perfil.",
+    "Chromium con Playwright, no Safari ni iPhone; sin teclado del teléfono; reloj fijo 2026-10-15 10:00; teléfono en en-US.",
+    "Los montos, nombres de deudas y lo que «lee» o «no lee» los decidió el agente."
+   ]
+  },
+  {
+   "id": "P7",
+   "nombre": "Valeria",
+   "edad": 24,
+   "perfil": "Cajera en San José (₡450,000); tarjeta casi al tope con tasa cero y celular a cuotas. 390×844.",
+   "intuitivo": 3,
+   "usaria": "quiza",
+   "tareas": [
+    {
+     "t": "T0 Primer uso",
+     "logrado": "si",
+     "toques": 8,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "¿215 horas? Diay, es como mes y medio de trabajo nada más para pagar la tarjeta."
+    },
+    {
+     "t": "T1 Recorrido",
+     "logrado": "si",
+     "toques": 4,
+     "perdidos": 2,
+     "trabas": "tocó una pestaña con la guía abierta y no pasó nada, sin señal",
+     "cita": "Toqué Deudas y nada, como si estuviera pegado. Le di saltar."
+    },
+    {
+     "t": "T2 Hoy sin tocar",
+     "logrado": "si",
+     "toques": 0,
+     "perdidos": 0,
+     "trabas": "«Más abajo» tapa la deuda y la fecha («Toca pagar el 15»)",
+     "cita": "Cuarenta mil, para el 15… lo demás lo tapa ese botoncito."
+    },
+    {
+     "t": "T3 Ya pagué",
+     "logrado": "si",
+     "toques": 2,
+     "perdidos": 0,
+     "trabas": "fecha 10/15/2026",
+     "cita": "Me dijo que ya está todo pagado este mes. Bien."
+    },
+    {
+     "t": "T4 Plata extra",
+     "logrado": "a medias",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "«¿Te cayó plata extra?» lleva a «un pago extra que ya hiciste»",
+     "cita": "Yo quería decir que me entró plata, no que ya la pagué. Bueno, lo puse a la tarjeta."
+    },
+    {
+     "t": "T5 Armá tu plan",
+     "logrado": "a medias",
+     "toques": 20,
+     "perdidos": 0,
+     "trabas": "paso 5 suma el pago anotado a «Todas mis deudas» con los pagos de las deudas reales (doble conteo): «Este mes pagás ₡74,500»; Hoy pide ₡22,000 después de «Todo lo de este mes está pagado»",
+     "cita": "¿Setenta y cuatro mil? Si ya pagué cuarenta… no entiendo qué más debo."
+    },
+    {
+     "t": "T6 Cuota y mínimo",
+     "logrado": "a medias",
+     "toques": 6,
+     "perdidos": 1,
+     "trabas": "lo vio al principio; en Deudas no lo dice",
+     "cita": "El mínimo es lo menos que me cobran de la tarjeta, y la cuota es lo del celular, ¿verdad? Eso lo vi al principio, aquí no lo dice."
+    },
+    {
+     "t": "T7 Compra a cuotas",
+     "logrado": "si",
+     "toques": 8,
+     "perdidos": 0,
+     "trabas": "el plan sube solo de ₡40,000 a ₡54,500; la tasa cero de la tarjeta se puede contar dos veces",
+     "cita": "Fácil, tres cajitas. Pero ahora el plan dice cincuenta y cuatro mil, ¿y mis cinco mil de más dónde quedaron?"
+    },
+    {
+     "t": "T8 Día de pago e idioma",
+     "logrado": "si",
+     "toques": 6,
+     "perdidos": 0,
+     "trabas": "quincena: solo un día",
+     "cita": "Lo de la quincena solo deja un día; puse el 15."
+    },
+    {
+     "t": "T9 Dibujito de Tu plata y moneda",
+     "logrado": "si",
+     "toques": 4,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "Ahora dice que pagué cincuenta mil dólares, jaja, ojalá."
+    },
+    {
+     "t": "T10 Progreso",
+     "logrado": "si",
+     "toques": 2,
+     "perdidos": 0,
+     "trabas": "«12 %… ¿de los 670 o de los 560?»",
+     "cita": "Treinta y cuatro horas, me faltan seis para el sticker. Y el doce por ciento… ¿de los 670 o de los 560?"
+    },
+    {
+     "t": "T11 Deslizar en la guía y resalte",
+     "logrado": "si",
+     "toques": 14,
+     "perdidos": 0,
+     "trabas": "la guía tapa «Primero Tarjeta BAC…» y el mes en que termina",
+     "cita": "La de la etiquetita: me dice clarito \"esto pagás al mes\", no tengo que pensar."
+    }
+   ],
+   "citas": [
+    "¿215 horas? Diay, es como mes y medio de trabajo nada más para pagar la tarjeta.",
+    "Toqué Deudas y nada, como si estuviera pegado. Le di saltar.",
+    "Cuarenta mil, para el 15… lo demás lo tapa ese botoncito.",
+    "Me dijo que ya está todo pagado este mes. Bien.",
+    "Yo quería decir que me entró plata, no que ya la pagué. Bueno, lo puse a la tarjeta.",
+    "¿Setenta y cuatro mil? Si ya pagué cuarenta… no entiendo qué más debo."
+   ],
+   "lo_mejor": "La deuda en horas (215 h) se entiende de un vistazo. «Ya pagué» y «¿Te cayó plata extra?» están en Hoy y la hoja ya trae el monto. La compra a cuotas con tres cajas es clara y habla de tasa cero y Credix con palabras de ella.",
+   "lo_peor": "Las cuentas del mes después de anotar un pago antes de armar el plan: «Este mes pagás ₡74,500», Hoy pide ₡22,000 a la tarjeta después de «Todo lo de este mes está pagado», y el plan sube solo de ₡40,000 a ₡54,500 al agregar la tele. Además, la tasa cero que ya viene dentro de la tarjeta se cuenta dos veces: la advertencia es una línea que ella no lee.",
+   "supuestos": [
+    "Persona simulada por el mismo modelo que construyó el prototipo; las citas son inventadas desde el perfil.",
+    "Chromium con Playwright, no Safari ni iPhone; sin teclado del teléfono; reloj fijo 2026-10-15 10:00; teléfono en en-US.",
+    "Los montos, nombres de deudas y lo que «lee» o «no lee» los decidió el agente."
+   ]
+  },
+  {
+   "id": "P9",
+   "nombre": "Sofía",
+   "edad": 26,
+   "perfil": "Asistente administrativa en Cartago (₡700,000); ₡1,8 M en tres tarjetas, paga los mínimos; tasas «No la sé». 390×844.",
+   "intuitivo": 4,
+   "usaria": "quiza",
+   "tareas": [
+    {
+     "t": "T0 Primer uso",
+     "logrado": "si",
+     "toques": 8,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "445 horas… o sea, casi tres meses trabajando nada más para eso. Diay."
+    },
+    {
+     "t": "T1 Recorrido",
+     "logrado": "si",
+     "toques": 7,
+     "perdidos": 1,
+     "trabas": "tocó una pestaña con la guía abierta y no pasó nada, sin señal",
+     "cita": "Toqué Deudas y no me hizo caso, entonces le di Siguiente."
+    },
+    {
+     "t": "T2 Hoy sin tocar",
+     "logrado": "a medias",
+     "toques": 1,
+     "perdidos": 0,
+     "trabas": "«Más abajo» tapa la deuda y la fecha («Toca pagar el 15»)",
+     "cita": "₡65,000, eso sí lo veo. ¿Para cuándo? Algo dice abajo del botoncito ese."
+    },
+    {
+     "t": "T3 Ya pagué",
+     "logrado": "si",
+     "toques": 2,
+     "perdidos": 0,
+     "trabas": "fecha 10/15/2026",
+     "cita": "Listo, me dice que ya está pagado el mes. Y me gané un logro."
+    },
+    {
+     "t": "T4 Plata extra",
+     "logrado": "si",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "«¿Te cayó plata extra?» lleva a «un pago extra que ya hiciste»",
+     "cita": "¿Que ya hice? Yo apenas lo recibí… bueno, lo voy a meter a la tarjeta."
+    },
+    {
+     "t": "T5 Armá tu plan",
+     "logrado": "a medias",
+     "toques": 27,
+     "perdidos": 1,
+     "trabas": "paso 5 suma el pago anotado a «Todas mis deudas» con los pagos de las deudas reales (doble conteo): «Este mes pagás ₡130,000»; con tres «No la sé» asegura que Gollo «es la que cobra más intereses»; no hay forma de elegir la otra",
+     "cita": "Me dice Gollo porque es la más cara… ¿cómo sabe, si yo puse que no sé la tasa? Y ¿₡130,000? Yo pago 65."
+    },
+    {
+     "t": "T6 Cuota y mínimo",
+     "logrado": "a medias",
+     "toques": 1,
+     "perdidos": 1,
+     "trabas": "lo explica una vez al principio",
+     "cita": "Mínimo es lo menos que me cobran, cuota es de un préstamo… creo. Eso lo leí al principio, después ya no lo vi."
+    },
+    {
+     "t": "T7 Compra a cuotas",
+     "logrado": "si",
+     "toques": 7,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "Ah, qué tuanis, me dice cuándo termino de pagar la tele."
+    },
+    {
+     "t": "T8 Día de pago e idioma",
+     "logrado": "si",
+     "toques": 6,
+     "perdidos": 0,
+     "trabas": "quincena: «¿cuál pongo?»",
+     "cita": "Me pagan el 15 y el 30, ¿cuál pongo?"
+    },
+    {
+     "t": "T9 Dibujito de Tu plata y moneda",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 0,
+     "trabas": null,
+     "cita": "Es una bolsa de plata. Cuando puse dólares, la bolsita también cambió."
+    },
+    {
+     "t": "T10 Progreso",
+     "logrado": "si",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "«5 % ¿de qué?»",
+     "cita": "28 horas, y me falta poquito para el sticker de la semana. Pagado… 5 %, ¿5 % de qué? Ah, ya, ₡115 mil."
+    },
+    {
+     "t": "T11 Deslizar en la guía y resalte",
+     "logrado": "si",
+     "toques": 7,
+     "perdidos": 2,
+     "trabas": "el consejo de Deudas salió solo otra vez al volver a ver la guía",
+     "cita": "La de la etiquetita: ahí me dice \"esto pagás al mes\", no tengo que adivinar."
+    }
+   ],
+   "citas": [
+    "445 horas… o sea, casi tres meses trabajando nada más para eso. Diay.",
+    "Toqué Deudas y no me hizo caso, entonces le di Siguiente.",
+    "₡65,000, eso sí lo veo. ¿Para cuándo? Algo dice abajo del botoncito ese.",
+    "Listo, me dice que ya está pagado el mes. Y me gané un logro.",
+    "¿Que ya hice? Yo apenas lo recibí… bueno, lo voy a meter a la tarjeta.",
+    "Me dice Gollo porque es la más cara… ¿cómo sabe, si yo puse que no sé la tasa? Y ¿₡130,000? Yo pago 65."
+   ],
+   "lo_mejor": "Las hojas se explican solas con un número que cambia mientras escribís: «Bajan ₡65,000 de Todas mis deudas. Eso son 16 horas a casa» y «Te faltan ₡200,000. Termina en julio de 2027». «Ya pagué» y «¿Te cayó plata extra?» se encuentran solos y se hacen en dos o tres toques.",
+   "lo_peor": "Después de Armá tu plan, los pagos anotados contra el total de la bienvenida quedan como una deuda fantasma («Todas mis deudas · pagado el 15») y la app dice «Este mes pagás ₡130,000», el doble de lo que paga. Con las tres tasas en «No la sé», la app asegura que Gollo «es la que cobra más intereses». Además, la píldora «Más abajo» tapa la deuda y la fecha del próximo pago en Hoy.",
+   "supuestos": [
+    "Persona simulada por el mismo modelo que construyó el prototipo; las citas son inventadas desde el perfil.",
+    "Chromium con Playwright, no Safari ni iPhone; sin teclado del teléfono; reloj fijo 2026-10-15 10:00; teléfono en en-US.",
+    "Los montos, nombres de deudas y lo que «lee» o «no lee» los decidió el agente."
+   ]
+  },
+  {
+   "id": "P18",
+   "nombre": "Carlos",
+   "edad": 45,
+   "perfil": "Contador de cooperativa en Cartago; crédito de vivienda al 9,5 % y tarjeta; revisa cada cifra. 390×844.",
+   "intuitivo": 4,
+   "usaria": "quiza",
+   "tareas": [
+    {
+     "t": "T0 Primer uso",
+     "logrado": "si",
+     "toques": 11,
+     "perdidos": 0,
+     "trabas": "20 % supuesto para una casa al 9,5 %",
+     "cita": "Bien, 29,2 millones entre 6,494 la hora da 4,496. La cuenta está bien, pero ese 20 % no es mi tasa: la casa está al 9,5."
+    },
+    {
+     "t": "T1 Recorrido",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 1,
+     "trabas": "tocó una pestaña con la guía abierta y no pasó nada, sin señal",
+     "cita": "Toqué Deudas y nada. Ni un \"terminá primero la guía\"."
+    },
+    {
+     "t": "T2 Hoy sin tocar",
+     "logrado": "si",
+     "toques": 0,
+     "perdidos": 0,
+     "trabas": "«el 15… ¿hoy?»; «Más abajo» tapa la línea",
+     "cita": "₡320,000, el 15… ¿hoy? No me lo dice. Y la burbuja \"Más abajo\" me tapa la línea."
+    },
+    {
+     "t": "T3 Ya pagué",
+     "logrado": "si",
+     "toques": 6,
+     "perdidos": 0,
+     "trabas": "fecha 10/15/2026",
+     "cita": "Me gusta que separe intereses y pólizas: así sí bajan 65 mil y no 320."
+    },
+    {
+     "t": "T4 Plata extra",
+     "logrado": "si",
+     "toques": 4,
+     "perdidos": 0,
+     "trabas": "«7,7 horas no son 7»",
+     "cita": "Fácil. Pero 7,7 horas no son 7."
+    },
+    {
+     "t": "T5 Armá tu plan",
+     "logrado": "a medias",
+     "toques": 41,
+     "perdidos": 0,
+     "trabas": "paso 5 suma el pago anotado a «Todas mis deudas» con los pagos de las deudas reales (doble conteo): «Este mes pagás ₡640,000» y «Suman ₡660,000»; la vivienda pagada sale pendiente; historial vacío; «¿Cuál me conviene?» con números de ejemplo",
+     "cita": "¿₡640,000 este mes? Eso es mi pago contado dos veces. Ya pagué la vivienda y aquí sale pendiente."
+    },
+    {
+     "t": "T6 Cuota y mínimo",
+     "logrado": "a medias",
+     "toques": 8,
+     "perdidos": 0,
+     "trabas": "lo explica una sola vez, en el paso 1",
+     "cita": "Cuota y mínimo los explica una sola vez, en el paso 1. Después solo pone la palabra."
+    },
+    {
+     "t": "T7 Compra a cuotas",
+     "logrado": "si",
+     "toques": 16,
+     "perdidos": 0,
+     "trabas": "lo de más baja de ₡50,000 a ₡30,000 sin avisar; «toca pagar el 5» estando a 15",
+     "cita": "Le quitó 20 mil a lo de más sin preguntarme. Y \"toca pagar el 5\" estando a 15…"
+    },
+    {
+     "t": "T8 Día de pago e idioma",
+     "logrado": "si",
+     "toques": 10,
+     "perdidos": 0,
+     "trabas": "Guardar sin aviso",
+     "cita": "Guardó, creo. No me dijo nada."
+    },
+    {
+     "t": "T9 Dibujito de Tu plata y moneda",
+     "logrado": "si",
+     "toques": 16,
+     "perdidos": 2,
+     "trabas": "«¢ es céntimo, el colón es ₡»",
+     "cita": "Una bolsita con ¢. Eso es céntimo, el colón es ₡."
+    },
+    {
+     "t": "T10 Progreso",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 0,
+     "trabas": "«¿0 %? Pagué 115 mil»",
+     "cita": "¿0 %? Pagué 115 mil. Poneme 0,4 %."
+    },
+    {
+     "t": "T11 Deslizar en la guía y resalte",
+     "logrado": "si",
+     "toques": 7,
+     "perdidos": 0,
+     "trabas": "no puede subir para ver el monto",
+     "cita": "Quise subir para ver el monto y no se mueve. Me quedo con B: es un resaltador, como en papel."
+    }
+   ],
+   "citas": [
+    "Bien, 29,2 millones entre 6,494 la hora da 4,496. La cuenta está bien, pero ese 20 % no es mi tasa: la casa está al 9,5.",
+    "Toqué Deudas y nada. Ni un \"terminá primero la guía\".",
+    "₡320,000, el 15… ¿hoy? No me lo dice. Y la burbuja \"Más abajo\" me tapa la línea.",
+    "Me gusta que separe intereses y pólizas: así sí bajan 65 mil y no 320.",
+    "Fácil. Pero 7,7 horas no son 7.",
+    "¿₡640,000 este mes? Eso es mi pago contado dos veces. Ya pagué la vivienda y aquí sale pendiente."
+   ],
+   "lo_mejor": "La matemática cuadra al colón: horas (₡6,494 la hora), intereses al 20 % (₡484,750), umbral de 40 h (₡259,769) y fin del plan plausible. «Ya pagué» con intereses y pólizas aparte muestra cuánto baja de verdad la deuda.",
+   "lo_peor": "Armá tu plan no concilia lo ya anotado. El pago de «Todas mis deudas» se suma a las deudas reales («Este mes pagás ₡640,000» y luego «Suman ₡660,000»), la vivienda pagada sale pendiente y el historial queda vacío. Además, agregar la tele baja «lo de más» de ₡50,000 a ₡30,000 sin avisar.",
+   "supuestos": [
+    "Persona simulada por el mismo modelo que construyó el prototipo; las citas son inventadas desde el perfil.",
+    "Chromium con Playwright, no Safari ni iPhone; sin teclado del teléfono; reloj fijo 2026-10-15 10:00; teléfono en en-US.",
+    "Los montos, nombres de deudas y lo que «lee» o «no lee» los decidió el agente.",
+    "Revisó cada cifra a mano: lee más que el usuario típico."
+   ]
+  },
+  {
+   "id": "P22",
+   "nombre": "Andrés",
+   "edad": 41,
+   "perfil": "Jefe de TI en San José; hipoteca y tarjetas; exigente con los números. 390×844.",
+   "intuitivo": 4,
+   "usaria": "quiza",
+   "tareas": [
+    {
+     "t": "T0 Primer uso",
+     "logrado": "si",
+     "toques": 8,
+     "perdidos": 0,
+     "trabas": "20 % supuesto para una hipoteca: «Tu pago no cubre los intereses»",
+     "cita": "La división está bien. Pero meterle 20 % a una hipoteca y decirme que mi deuda crece… eso es un número inventado."
+    },
+    {
+     "t": "T1 Recorrido",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 1,
+     "trabas": "tocó una pestaña con la guía abierta y no pasó nada, sin señal",
+     "cita": "Toqué Deudas y nada. No es grave, pero no sé si se trabó o si me está obligando a terminar."
+    },
+    {
+     "t": "T2 Hoy sin tocar",
+     "logrado": "a medias",
+     "toques": 0,
+     "perdidos": 0,
+     "trabas": "«Más abajo» tapa «Toca pagar el 15»",
+     "cita": "Lo único que necesito saber, cuánto y para cuándo, está tapado por un botón que me dice que hay más abajo."
+    },
+    {
+     "t": "T3 Ya pagué",
+     "logrado": "si",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "fecha 10/15/2026; no vio «Deshacer»",
+     "cita": "Me separó intereses de capital. Eso casi ninguna app lo hace. Bien."
+    },
+    {
+     "t": "T4 Plata extra",
+     "logrado": "si",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "«me cayó plata» pero pregunta «a qué deuda fue»",
+     "cita": "Dice \"me cayó plata\" pero pregunta \"a qué deuda fue\". Son dos cosas distintas."
+    },
+    {
+     "t": "T5 Armá tu plan",
+     "logrado": "a medias",
+     "toques": 51,
+     "perdidos": 0,
+     "trabas": "paso 5 suma el pago anotado a «Todas mis deudas» con los pagos de las deudas reales (doble conteo): «Este mes pagás ₡1,475,000»; pagos de días ya pasados (5 y 10) como pendientes",
+     "cita": "La sugerencia está bien explicada y cambiarla es un toque. Pero ese ₡1,475,000 es un doble conteo. Si veo eso en el banco, cierro la app."
+    },
+    {
+     "t": "T6 Cuota y mínimo",
+     "logrado": "a medias",
+     "toques": 8,
+     "perdidos": 0,
+     "trabas": "no lo explica donde lo está viendo",
+     "cita": "Lo sé porque lo sé, no porque la app me lo diga donde lo estoy viendo."
+    },
+    {
+     "t": "T7 Compra a cuotas",
+     "logrado": "si",
+     "toques": 9,
+     "perdidos": 0,
+     "trabas": "lo de más baja de 100 mil a 80 mil sin preguntar",
+     "cita": "Yo dije 100 mil de más. La app me quitó 20 sin preguntarme."
+    },
+    {
+     "t": "T8 Día de pago e idioma",
+     "logrado": "si",
+     "toques": 8,
+     "perdidos": 0,
+     "trabas": "quincena: ¿cuál día?",
+     "cita": "Rápido. Pero con quincena, ¿cuál día pongo?"
+    },
+    {
+     "t": "T9 Dibujito de Tu plata y moneda",
+     "logrado": "si",
+     "toques": 13,
+     "perdidos": 2,
+     "trabas": null,
+     "cita": "La bolsita con el colón está bien pensada. Que cambie con la moneda, mejor."
+    },
+    {
+     "t": "T10 Progreso",
+     "logrado": "si",
+     "toques": 5,
+     "perdidos": 0,
+     "trabas": "«El 54 millones no sé de dónde sale»",
+     "cita": "32 horas, 8 para el sticker, 1 %. Lo encontré. El 54 millones no sé de dónde sale."
+    },
+    {
+     "t": "T11 Deslizar en la guía y resalte",
+     "logrado": "si",
+     "toques": 3,
+     "perdidos": 0,
+     "trabas": "el marco corta «Primero Tarjeta BAC…»; D empuja la tarjeta 35 px",
+     "cita": "El subrayado lo entiendo de un vistazo. La etiqueta me lo dice con palabras, que para mí es mejor, pero eso ya es leer."
+    }
+   ],
+   "citas": [
+    "La división está bien. Pero meterle 20 % a una hipoteca y decirme que mi deuda crece… eso es un número inventado.",
+    "Toqué Deudas y nada. No es grave, pero no sé si se trabó o si me está obligando a terminar.",
+    "Lo único que necesito saber, cuánto y para cuándo, está tapado por un botón que me dice que hay más abajo.",
+    "Me separó intereses de capital. Eso casi ninguna app lo hace. Bien.",
+    "Dice \"me cayó plata\" pero pregunta \"a qué deuda fue\". Son dos cosas distintas.",
+    "La sugerencia está bien explicada y cambiarla es un toque. Pero ese ₡1,475,000 es un doble conteo. Si veo eso en el banco, cierro la app."
+   ],
+   "lo_mejor": "«Ya pagué» separa intereses y pólizas y avisa antes de guardar («Bajan ₡340,000… 28 horas»). En el paso de elegir, la sugerencia trae número y regla («₡40,688, menos de una semana de tu trabajo») y la otra opción está a un toque. Compra a cuotas: tres cajas claras.",
+   "lo_peor": "Después de Armá tu plan hay un doble conteo: «Este mes pagás ₡1,475,000» y «Suman ₡1,475,000» suman el pago de ₡720,000 a «Todas mis deudas» más las cuotas de las deudas reales, y ponen como pendientes pagos de días que ya pasaron (5 y 10). Además, el 20 % supuesto para todo le dice a quien tiene hipoteca «Tu pago no cubre los intereses», y la pastilla «Más abajo» tapa justo «Toca pagar el 15».",
+   "supuestos": [
+    "Persona simulada por el mismo modelo que construyó el prototipo; las citas son inventadas desde el perfil.",
+    "Chromium con Playwright, no Safari ni iPhone; sin teclado del teléfono; reloj fijo 2026-10-15 10:00; teléfono en en-US.",
+    "Los montos, nombres de deudas y lo que «lee» o «no lee» los decidió el agente.",
+    "Lee más que el usuario típico; perfil de los «exigentes con los números»."
+   ]
+  }
+ ],
+ "frentes": [
+  {
+   "id": "F1 letra",
+   "ok": true,
+   "informe": "/tmp/claude-0/-home-user-Homecoming/a1578a43-80b8-53b9-834a-5835530c6961/scratchpad/proto/final/adv/letra/informe.md",
+   "bloqueantes": [],
+   "menores": [
+    {
+     "que": "Gris de 17 px («₡36,400,000 · a ₡8,382 la hora de trabajo») que ya no está bajo el número grande",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Palabras partidas sin guion a 320 («Coopeservidor|es») en Deudas",
+     "origen": "ya pasaba (el prototipo lo mueve)"
+    },
+    {
+     "que": "La nota del interés supuesto dice una sola tasa y no dice de cuál deuda",
+     "origen": "prototipo"
+    },
+    {
+     "que": "«20 %» en la nota y «20%» en la fila de Deudas",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Texto de los stickers de código a 3–5 px",
+     "origen": "ya pasaba (arte provisional)"
+    },
+    {
+     "que": "Con salario 0 (solo por archivo) Hoy dice «0 h · a ₡0 la hora»",
+     "origen": "ya pasaba"
+    },
+    {
+     "que": "Un aviso de logro tapa unos segundos el primer botón de la confirmación de «Borrar todo»",
+     "origen": "ya pasaba"
+    }
+   ]
+  },
+  {
+   "id": "F2 primer uso",
+   "ok": true,
+   "informe": "/tmp/claude-0/-home-user-Homecoming/a1578a43-80b8-53b9-834a-5835530c6961/scratchpad/proto/final/adv/primer-uso/informe.md",
+   "bloqueantes": [],
+   "menores": [
+    {
+     "que": "A 320, «Más abajo» tapa el aviso de la pregunta 3 (lo que explica por qué no avanzó)",
+     "origen": "prototipo"
+    },
+    {
+     "que": "A 320, la tarjeta del nombre llena la primera pantalla y deja «Tu próximo pago» abajo",
+     "origen": "prototipo"
+    },
+    {
+     "que": "La píldora del idioma no queda «siempre visible»: se va al bajar y desaparece después de «Entrar»",
+     "origen": "prototipo (confirmar qué quería decir Wilmer)"
+    },
+    {
+     "que": "El recorrido cerrado a medias solo vuelve al recargar; mientras tanto no salen los consejos de las otras pestañas",
+     "origen": "prototipo"
+    },
+    {
+     "que": "«hora de trabajo» y «salario» después de una pregunta 3 que incluye pensión y alquileres",
+     "origen": "prototipo"
+    },
+    {
+     "que": "El nombre escrito se pierde si recargás antes de «Listo»",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Con ingreso 0 no se puede seguir",
+     "origen": "ya pasaba"
+    },
+    {
+     "que": "Con el teclado, el foco se sale de la tarjeta del recorrido",
+     "origen": "ya pasaba"
+    }
+   ]
+  },
+  {
+   "id": "F3 nombres",
+   "ok": false,
+   "informe": "/tmp/claude-0/-home-user-Homecoming/a1578a43-80b8-53b9-834a-5835530c6961/scratchpad/proto/final/adv/nombres/informe.md",
+   "bloqueantes": [
+    {
+     "que": "La deuda de la bienvenida («Todas mis deudas») se llama «cuota» / «installment»",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Día 31 en un mes de 30: la misma tarjeta de Deudas dice «toca pagar el 30» y «toca pagar el 31»",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Solo compras a cuotas: Hoy dice «Tu deuda… 0 h · ₡0» y Deudas «Debés en total ₡150,000»",
+     "origen": "prototipo (sale de 6l D2; decide Wilmer)"
+    }
+   ],
+   "menores": [
+    {
+     "que": "«menos de una semana de tu trabajo» en el paso 4 (6l: horas solo en Hoy y Progreso)",
+     "origen": "prototipo"
+    },
+    {
+     "que": "El mismo dato con cinco nombres (Pago mínimo del mes, Pago mínimo al mes, Cuota del mes, Cuota al mes…)",
+     "origen": "prototipo"
+    },
+    {
+     "que": "«Tu mínimo es ₡0» con un préstamo en cero en el paso 2",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Con una deuda, Deudas muestra «Cuál va primero» y una puerta «¿Por qué este orden?»",
+     "origen": "prototipo (los botones ya estaban)"
+    },
+    {
+     "que": "El inglés del ingreso quedó con el nombre viejo («Take-home pay»)",
+     "origen": "prototipo"
+    },
+    {
+     "que": "El spec se contradice sobre la tercera fila de Tu plan",
+     "origen": "prototipo (spec)"
+    },
+    {
+     "que": "Todo pagado: «Pagás ₡135,000 al mes: ₡135,000 más que tus pagos»",
+     "origen": "ya pasaba"
+    },
+    {
+     "que": "Aguinaldo «₡0 a —» con todo pagado",
+     "origen": "ya pasaba"
+    },
+    {
+     "que": "El día 15 inventado de la bienvenida ahora es titular en Hoy",
+     "origen": "ya pasaba (más visible)"
+    },
+    {
+     "que": "Horas en la hoja de la deuda, en «Ya pagué» y en el aviso",
+     "origen": "ya pasaba"
+    },
+    {
+     "que": "«Pago a deudas» en el recibo",
+     "origen": "ya pasaba"
+    },
+    {
+     "que": "El recorrido promete «el mes en que terminás» y Tu plan no lo dice",
+     "origen": "ya pasaba"
+    }
+   ]
+  },
+  {
+   "id": "F4 una cosa (Hoy A, Progreso B, Camino C, puerta única)",
+   "ok": false,
+   "informe": "/tmp/claude-0/-home-user-Homecoming/a1578a43-80b8-53b9-834a-5835530c6961/scratchpad/proto/final/adv/una-cosa/informe.md",
+   "bloqueantes": [
+    {
+     "que": "Camino C: después de tocar la fila-puerta dice «Tu plan empieza por X» y «Seguir con X» aunque el plan guardado empieza por otra",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Progreso B sin nada ganado: los dos que siguen son «Tu plan armado» y «Tus gastos en orden», y la frase dice «Tu primer sticker llega con tu primer pago»",
+     "origen": "prototipo"
+    },
+    {
+     "que": "«Nada más que hacer hasta que te paguen el 24» con pagos que vencen antes",
+     "origen": "ya pasaba (Hoy A lo deja siempre a la vista)"
+    }
+   ],
+   "menores": [
+    {
+     "que": "Primera llegada a Hoy: la tarjeta del nombre empuja «Ya pagué» abajo a 320, 375×667 y 390×664",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Pago vencido: «Tu próximo pago… Toca pagar el 5» el 26 del mes, sin avisar del atraso",
+     "origen": "prototipo el rótulo; ya pasaba el silencio"
+    },
+    {
+     "que": "Todo pagado: «Tu próximo pago / Todo lo de este mes está pagado / ₡0»",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Camino C: con la sugerida arriba, la fila-puerta no dice que la otra es la tuya",
+     "origen": "prototipo"
+    },
+    {
+     "que": "«Recordármelo en el calendario ›» parece puerta y descarga un archivo",
+     "origen": "prototipo"
+    }
+   ]
+  },
+  {
+   "id": "F5 Ajustes B",
+   "ok": true,
+   "informe": "/tmp/claude-0/-home-user-Homecoming/a1578a43-80b8-53b9-834a-5835530c6961/scratchpad/proto/final/adv/ajustes/informe.md",
+   "bloqueantes": [],
+   "menores": [
+    {
+     "que": "El error del respaldo ya no se ve en Ajustes; solo al entrar a «Tu respaldo»",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Lo escrito sin guardar se pierde al pasar por «Más ›» o «Tu respaldo ›»",
+     "origen": "prototipo"
+    },
+    {
+     "que": "La razón del spec para «sin estado» no calza con la hoja",
+     "origen": "prototipo (spec)"
+    },
+    {
+     "que": "La clave set_sync_h quedó sin usar",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Cargar un ejemplo con el respaldo encendido le pisa los datos al otro teléfono",
+     "origen": "ya pasaba (frena el respaldo en la beta, no el prototipo)"
+    }
+   ]
+  },
+  {
+   "id": "F6 Tu plata (bolsa)",
+   "ok": true,
+   "informe": "/tmp/claude-0/-home-user-Homecoming/a1578a43-80b8-53b9-834a-5835530c6961/scratchpad/proto/final/adv/tu-plata/informe.md",
+   "bloqueantes": [],
+   "menores": [
+    {
+     "que": "Una moneda que solo llega por archivo (Fr., CHF, S/, emoji) da un símbolo sin sentido o la bolsa vacía",
+     "origen": "prototipo"
+    },
+    {
+     "que": "El spec nombra ¥ y Ajustes no lo ofrece",
+     "origen": "prototipo (spec)"
+    }
+   ]
+  },
+  {
+   "id": "G recorrido (ronda 4)",
+   "ok": false,
+   "informe": "/tmp/claude-0/-home-user-Homecoming/a1578a43-80b8-53b9-834a-5835530c6961/scratchpad/proto/final/adv/recorrido/informe.md",
+   "bloqueantes": [
+    {
+     "que": "Con el dedo ya apoyado cuando se abre el consejo, la página baja y el consejo se va de la pantalla sin salida (solo atrás o Escape)",
+     "origen": "prototipo (en iPhone sin confirmar)"
+    },
+    {
+     "que": "Al volver el recorrido después de tocar lo iluminado, la página salta arriba en un cuadro (hasta 1,063 px)",
+     "origen": "prototipo (tourBack)"
+    }
+   ],
+   "menores": [
+    {
+     "que": "El nombre a medio escribir se pierde al abrir el recorrido",
+     "origen": "prototipo"
+    },
+    {
+     "que": "«Tu plan» se corta a media frase a 375×553 y 360×640",
+     "origen": "prototipo"
+    },
+    {
+     "que": "A 430 y 440 asoma una línea oscura entre el marco y la tarjeta",
+     "origen": "prototipo"
+    },
+    {
+     "que": "«Pago anotado» lo pisa «Logro nuevo» a los 65 ms",
+     "origen": "ya pasaba"
+    }
+   ]
+  },
+  {
+   "id": "B5 compra a cuotas",
+   "ok": false,
+   "informe": "/tmp/claude-0/-home-user-Homecoming/a1578a43-80b8-53b9-834a-5835530c6961/scratchpad/proto/final/adv/cuotas/informe.md",
+   "bloqueantes": [
+    {
+     "que": "«Desde noviembre te quedan ₡15,000 más al mes» es falso: el plan manda esa plata a otra deuda",
+     "origen": "prototipo"
+    },
+    {
+     "que": "«Termina en», «faltan N» y el .ics cuentan solo la cuota; el motor les mete lo de más y terminan antes",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Un pago de más en una compra a cuotas se guarda como «Intereses», contra «no cobra intereses» de la misma hoja",
+     "origen": "prototipo (el mecanismo ya pasaba)"
+    }
+   ],
+   "menores": [
+    {
+     "que": "Solo cuotas: «Tu deuda 0 h ₡0» y las horas a casa sí suben",
+     "origen": "prototipo"
+    },
+    {
+     "que": "«Ver deuda por deuda» sale de ₡900,000 y abre «Debés en total ₡3,016,500»",
+     "origen": "prototipo"
+    },
+    {
+     "que": "La ayuda nombra «Credix» y el ejemplo tiene «Tarjeta Credix» al 36 %: riesgo de contar doble",
+     "origen": "prototipo (spec)"
+    },
+    {
+     "que": "La ayuda de la cuota sale debajo del día",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Última cuota a medias: el .ics dice el monto entero",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Nombres juntados con comas sin «y»",
+     "origen": "prototipo"
+    },
+    {
+     "que": "«Tus cuotas» en el orden en que se anotaron",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Un respaldo con cuotas entra a la v7.51 y la cuenta da distinto",
+     "origen": "prototipo"
+    },
+    {
+     "que": "Archivo viejo sin tipo: la compra queda como préstamo al 0 %",
+     "origen": "prototipo (lo dice el spec)"
+    },
+    {
+     "que": "Tu plan dice «Primero Tele, la más pequeña» cuando Zapatos termina este mes",
+     "origen": "ya pasaba"
+    },
+    {
+     "que": "Agregar desde Deudas se come lo de más",
+     "origen": "ya pasaba (pendiente de Wilmer)"
+    }
+   ]
+  }
+ ],
+ "medicion": {
+  "fuente": "MEDICION.md",
+  "filas": [
+   {
+    "que": "Palabras antes de hacer nada, tester (bienvenida + Hoy + recorrido), 390",
+    "v751": "553 (6 pantallas de bienvenida)",
+    "proto": "458 (5 pantallas)",
+    "nota": "−17 %"
+   },
+   {
+    "que": "Lo mismo con «Tarjeta cara»",
+    "v751": "338",
+    "proto": "253",
+    "nota": "−25 %"
+   },
+   {
+    "que": "Consejos de las otras 3 pestañas (tester / Tarjeta cara)",
+    "v751": "143 / 151",
+    "proto": "144 / 146",
+    "nota": "igual: no bajó"
+   },
+   {
+    "que": "Hasta anotar el primer pago con Armá tu plan (tester, 320, en inglés): pantallas / palabras / decisiones",
+    "v751": "22 / 1,327 / 22",
+    "proto": "20 / 1,121 / 21",
+    "nota": "−16 % palabras; decisiones casi igual"
+   },
+   {
+    "que": "Pantallas donde el botón para seguir no se ve sin bajar",
+    "v751": "10 de 21",
+    "proto": "9 de 19",
+    "nota": "corregido a mano (la regla automática dio 13)"
+   },
+   {
+    "que": "Camino corto («Ya pagué» después del recorrido): pantallas / palabras / decisiones",
+    "v751": "13 / 650 / 11",
+    "proto": "11 / 496 / 10",
+    "nota": "−24 % palabras"
+   },
+   {
+    "que": "Palabras bajo 16 px",
+    "v751": "89 %",
+    "proto": "15 %",
+    "nota": "−74 puntos"
+   },
+   {
+    "que": "Palabras bajo 14 px",
+    "v751": "44 %",
+    "proto": "0 %",
+    "nota": "−44 puntos"
+   },
+   {
+    "que": "Texto gris",
+    "v751": "77 %",
+    "proto": "25 %",
+    "nota": "−52 puntos"
+   },
+   {
+    "que": "Tamaños de letra distintos (todos / con ≥1 % / mediana por pantalla)",
+    "v751": "17 / 9 / 5",
+    "proto": "7 / 4 / 3",
+    "nota": ""
+   },
+   {
+    "que": "Hoy a 320, pantallas de alto (tester)",
+    "v751": "3.70",
+    "proto": "3.31 con la tarjeta del nombre; 2.91 sin ella",
+    "nota": ""
+   },
+   {
+    "que": "Hoy a 320, Tarjeta cara",
+    "v751": "4.07",
+    "proto": "2.59; 2.19 sin la tarjeta del nombre",
+    "nota": ""
+   },
+   {
+    "que": "Cifras que compiten al abrir Hoy, 390 (tester / Tarjeta cara)",
+    "v751": "10 / 9",
+    "proto": "2 / 3 con la tarjeta del nombre; 6 / 6 sin ella",
+    "nota": ""
+   },
+   {
+    "que": "Cifras al abrir Hoy, 320",
+    "v751": "4 / 4, ningún número grande",
+    "proto": "0 / 0 con la tarjeta del nombre; 2 / 3 sin ella, con el pago grande arriba",
+    "nota": "la tarjeta del nombre esconde el pago la primera vez"
+   },
+   {
+    "que": "Progreso a 320, persona nueva: pantallas, palabras",
+    "v751": "3.42, 467",
+    "proto": "1.95, 71",
+    "nota": "−85 % de palabras"
+   },
+   {
+    "que": "Progreso a 320, Tarjeta cara",
+    "v751": "5.71, 603",
+    "proto": "2.44, 109",
+    "nota": ""
+   },
+   {
+    "que": "Paso de elegir por cuál empezar: palabras / grises / pantallas a 320",
+    "v751": "178 / 130 / 2.51",
+    "proto": "59 / 24 / 1.37",
+    "nota": "−67 %"
+   },
+   {
+    "que": "Ese paso con sus explicaciones abiertas",
+    "v751": "441",
+    "proto": "138",
+    "nota": "−69 %"
+   },
+   {
+    "que": "Nombres del pago de cada deuda",
+    "v751": "6",
+    "proto": "5",
+    "nota": "para el préstamo de la tester: de 2 palabras a 1"
+   },
+   {
+    "que": "Nombres de las horas / del ahorro",
+    "v751": "4 / 4",
+    "proto": "3 / 3",
+    "nota": ""
+   },
+   {
+    "que": "¿Se ve «Español» sin bajar con el teléfono en inglés?",
+    "v751": "No a 320, 375×667 ni 390×664",
+    "proto": "No hace falta: arranca en español; píldora «English» a la vista",
+    "nota": "resuelto"
+   },
+   {
+    "que": "¿El recorrido sobrevive a tocar una pestaña?",
+    "v751": "No: tocar Hoy lo cierra y no vuelve",
+    "proto": "Sí: sigue en el mismo paso, también al recargar",
+    "nota": "resuelto, pero sin señal de por qué no pasa nada"
+   },
+   {
+    "que": "Paso 1 de Armá tu plan (préstamo): palabras",
+    "v751": "125",
+    "proto": "140",
+    "nota": "peor: tercer tipo «Compra a cuotas»"
+   },
+   {
+    "que": "Ajustes: alto",
+    "v751": "2,513 px",
+    "proto": "1,085 px",
+    "nota": "del adversario F5"
+   },
+   {
+    "que": "Suite completa",
+    "v751": "—",
+    "proto": "27 de 27 pasan, 0 errores de consola",
+    "nota": "incluye cuotastest, primerusotest y tourtest"
+   }
+  ]
+ },
+ "golpes": [
+  {
+   "n": 1,
+   "golpe": "Bienvenida en inglés; no supo dónde cambiar a español",
+   "antes": "Arrancaba en inglés con el teléfono en inglés; «Español» no se veía sin bajar a 320, 375 ni 390×664.",
+   "despues": "Arranca en español en todos los tamaños; píldora «English» arriba. Las 10 personas, con el teléfono en inglés, la vieron en español.",
+   "estado": "resuelto",
+   "queda": "La fecha de «Ya pagué» sale 10/15/2026 (formato de EE. UU.) en 9 de 10 personas: es el campo nativo del teléfono."
+  },
+  {
+   "n": 2,
+   "golpe": "Las 3 preguntas: mucho texto, no entendió «mínimos» ni «el plan», la del salario no le calzaba",
+   "antes": "276 palabras en la bienvenida; ingreso como «salario».",
+   "despues": "231 palabras; la pregunta 3 nombra «salario, pensión, alquileres o lo que sacás de tu negocio» y «un mes flojo»; las 10 la completaron (T0 «sí» en 10/10).",
+   "estado": "a medias",
+   "queda": "Después de la pregunta todo sigue diciendo «hora de trabajo», «salario», «día de pago», «hasta que te paguen el 30» (T1, P5, P12, P14; también F2). La revelación de horas sigue sin decir qué hacer («¿y ahora qué hago?», T2)."
+  },
+  {
+   "n": 3,
+   "golpe": "Hoy y el recorrido: no vio Saltar/Siguiente, tocó Hoy y se perdió, no sabía que se podía bajar",
+   "antes": "Tocar una pestaña cerraba el recorrido para siempre; 10 cifras compitiendo al abrir Hoy.",
+   "despues": "Saltar y Siguiente grandes (10/10 los vieron); tocar pestañas no lo cierra; «Más abajo» avisa que sigue; 2–3 cifras al abrir Hoy; el pago es lo grande.",
+   "estado": "a medias",
+   "queda": "Tocar una pestaña no hace nada y no dice por qué (10 de 10 perdieron ese toque: «toqué Deudas y nada»). «Más abajo» tapa la deuda y la fecha del pago en Hoy (9 de 10; a P12 le tapó «Empezar» en Deudas). La tarjeta del nombre empuja «Ya pagué» fuera de la pantalla a 320 la primera vez. El adversario del recorrido halló 2 bloqueantes nuevos."
+  },
+  {
+   "n": 4,
+   "golpe": "Los tutoriales de cada pestaña no los entendió",
+   "antes": "143–151 palabras en los consejos de las otras pestañas.",
+   "despues": "144–146 palabras: no cambió. El consejo «Tu plan» promete «el mes en que terminás» y ese mes no se ve (P5, P6, P7, P12, P18, P22).",
+   "estado": "no",
+   "queda": "No se reescribieron. Ninguna persona reprobó T1, pero no se midió si entienden los consejos."
+  },
+  {
+   "n": 5,
+   "golpe": "Armá tu plan: «muchas cajas»; Wilmer tuvo que mostrarle con datos ficticios",
+   "antes": "Paso 1 de 125 palabras; ningún paso con el botón a la vista a 320.",
+   "despues": "Paso 1 de 140 palabras; sigue sin botón a la vista a 320. T5 «a medias» en 9 de 10 personas; 17 a 51 toques.",
+   "estado": "no",
+   "queda": "Peor que antes en lo que la gente siente: 10 de 10 vieron un doble conteo al terminar («Este mes pagás ₡420,000» con ₡280,000 ya pagados). Ese cálculo ya estaba en la v7.51 (monthPayments es idéntica), pero ahora todas las personas pasan por ahí."
+  },
+  {
+   "n": 6,
+   "golpe": "Letra pequeña que compite",
+   "antes": "44 % de las palabras bajo 14 px, 89 % bajo 16 px, 77 % en gris, 17 tamaños.",
+   "despues": "0 % bajo 14 px, 15 % bajo 16 px, 25 % en gris, 7 tamaños. El adversario de la letra no logró romperlo.",
+   "estado": "resuelto",
+   "queda": "Medido en Chromium. Nadie lo leyó con anteojos en un iPhone. P12 (320, vista cansada) no vio la raya A sin lentes."
+  },
+  {
+   "n": 7,
+   "golpe": "Elegir camino: mucho texto, terminología confusa (el punto que Wilmer más quiere eliminar)",
+   "antes": "178 palabras (441 con las dos hojas), «bola de nieve» y «avalancha».",
+   "despues": "59 palabras (138 con la hoja); una sugerencia y «Dale, por esa». Ninguna persona se trabó con palabras en ese paso.",
+   "estado": "a medias",
+   "queda": "Con tasas iguales o «No la sé» dice «la que cobra más intereses» (falso; P5, P6, P9, P14). Cuando dan igual no se puede elegir la otra (P5, P9, P12, P18). «¿Cuál me conviene?» muestra números de ejemplo, no los suyos (P12, P18). Bloqueante B1 de F4: «Seguir con X» cuando tu plan es otro."
+  },
+  {
+   "n": 8,
+   "golpe": "Progreso: la tabla de pagos enorme, desplazarse muchísimo",
+   "antes": "3.42 pantallas y 467 palabras a 320 (5.71 y 603 con Tarjeta cara).",
+   "despues": "1.95 pantallas y 71 palabras (2.44 y 109). T10 «sí» en 8 de 10.",
+   "estado": "resuelto",
+   "queda": "«Cuánto del camino llevás 15 %» no dice de qué (T1, P7, P9, P18). Bloqueante B2 de F4: la frase del primer sticker es falsa para quien no ha ganado nada."
+  }
+ ],
+ "decisiones": [
+  {
+   "id": "D1",
+   "pregunta": "¿Qué pasa con los pagos anotados contra «Todas mis deudas» cuando Armá tu plan la reemplaza por las deudas reales? (10 de 10 personas vieron el doble conteo)",
+   "opciones": [
+    "(a) Dejarlo como está y cambiar solo el texto del paso 5.",
+    "(b) Contar lo ya pagado este mes como el pago del mes del plan nuevo: si cubre el total, Hoy dice «Todo lo de este mes está pagado»; si no, pide solo lo que falta. Los saldos no se tocan (la persona los anotó ya rebajados).",
+    "(c) Preguntar en Armá tu plan a cuál deuda fue cada pago (una pantalla más).",
+    "(d) Repartir el pago entre las deudas reales en proporción a sus pagos."
+   ],
+   "recomendacion": "(b). Es la única que no suma cajas, no inventa a qué deuda fue la plata y deja el mes cuadrando con lo que la persona ya hizo. Va al spec antes que al código porque cambia lo que decidió 6e5 (los pagos de una deuda quitada siguen contando aparte).",
+   "confianza": "alta en que hay que cambiarlo; media en la forma"
+  },
+  {
+   "id": "D2",
+   "pregunta": "«Más abajo» tapa la deuda y la fecha del pago en Hoy (9 de 10), a medias el botón «Empezar» en Deudas a 320 (P12) y el aviso de la pregunta 3 a 320. En 6l G aceptaste que tapara texto.",
+   "opciones": [
+    "(a) Dejarlo.",
+    "(b) Que esquive también el texto de la tarjeta principal y los avisos.",
+    "(c) Que se vaya sola a los 3 s o al primer movimiento.",
+    "(d) No mostrarla en Hoy."
+   ],
+   "recomendacion": "(b) + (c). Lo que tapa es justo lo que la persona vino a leer («cuánto y para cuándo»).",
+   "confianza": "alta"
+  },
+  {
+   "id": "D3",
+   "pregunta": "Las palabras para quien no tiene salario (pensión, renta, negocio): «hora de trabajo», «salario», «día de pago», «hasta que te paguen el 30».",
+   "opciones": [
+    "(a) Dejarlas.",
+    "(b) Palabras neutras: «día en que te llega la plata», «hasta que te llegue», «la hora de lo que te llega»; las horas se quedan.",
+    "(c) Preguntar en la bienvenida si es salario u otra cosa y cambiar los textos según la respuesta."
+   ],
+   "recomendacion": "(b). Le sirve a todos sin otra pregunta; (c) agrega texto y una decisión más.",
+   "confianza": "media (la tester real y 3 personas simuladas; falta ver si «la hora de lo que te llega» se entiende)"
+  },
+  {
+   "id": "D4",
+   "pregunta": "Forma de resaltar el monto en el consejo «Tu plan» (A raya, B resaltador, C crece, D etiqueta «Esto pagás al mes», E carretes).",
+   "opciones": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "recomendacion": "D, quitando la línea «al mes, a tus deudas» que queda justo debajo para no repetir. Es texto nuevo ES/EN (regla 7). C no la vio nadie y E no se mostró a las personas.",
+   "confianza": "media-alta (8 de 10 eligen D, pero son simuladas y la C no se pudo ver bien en capturas)"
+  },
+  {
+   "id": "D5",
+   "pregunta": "Camino C, paso 4 (spec 6l B.3): (a) tarjeta y un sí, (b) frase y dos botones, (c) dos filas con un número.",
+   "opciones": [
+    "(a) Tarjeta y un sí",
+    "(b) Frase y dos botones",
+    "(c) Dos filas"
+   ],
+   "recomendacion": "(b), con la línea que diga qué es la otra y el paso 5 diciendo primero por cuál empieza. Aparte, cualquiera que elijas: arreglar «Seguir con X» (F4 B1) y no decir «la que cobra más intereses» cuando las tasas son iguales o «No la sé».",
+   "confianza": "media (las maquetas no se probaron con personas)"
+  },
+  {
+   "id": "D6",
+   "pregunta": "Ajustes (spec 6l B.4): (a) tal cual, (b) una fila-puerta por dato, (c) dos pantallas.",
+   "opciones": [
+    "(a) Tal cual",
+    "(b) Una fila por dato",
+    "(c) Dos pantallas"
+   ],
+   "recomendacion": "(b): números legibles («₡1,200,000»), 3 toques con «Guardar» a la vista, sin textos nuevos. Agregar un aviso corto al guardar (P5, P12, P18 no supieron si quedó).",
+   "confianza": "media"
+  },
+  {
+   "id": "D7",
+   "pregunta": "Compra a cuotas (spec 6l B.5): (a) tal cual, (b) «¿Otra compra a cuotas?», (c) grupo cerrado en Deudas; y la frase de Hoy cuando una termina.",
+   "opciones": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(b)+(c)",
+    "frase (i) actual",
+    "frase (ii) «Zapatos: última cuota este mes»",
+    "frase (v) «esos ₡15,000 van a…»"
+   ],
+   "recomendacion": "(b)+(c) y la frase (ii). La (i) actual es falsa (F-cuotas B1) y hay que cambiarla igual.",
+   "confianza": "media-alta en quitar la (i); media en (b)+(c)"
+  },
+  {
+   "id": "D8",
+   "pregunta": "Lo de más al agregar una deuda (pendiente desde 6e9 v2). Hoy se mantiene el total y lo de más baja en silencio (P6, P7, P18, P22, T2).",
+   "opciones": [
+    "(a) Mantener el total (hoy).",
+    "(b) Mantener lo de más: el total sube y se dice antes de guardar.",
+    "(c) Preguntar cada vez."
+   ],
+   "recomendacion": "(b), con la línea «Tu pago al mes pasa a ₡X» antes de guardar. La gente nota que le quitaron plata que dijo que podía poner.",
+   "confianza": "media (el riesgo es un total que no le alcance; por eso se dice antes)"
+  },
+  {
+   "id": "D9",
+   "pregunta": "Solo compras a cuotas: Hoy dice «Tu deuda… 0 h · ₡0» (F3 B3, 6l D2).",
+   "opciones": [
+    "(a) Dejarlo.",
+    "(b) Si no hay deudas con interés, las horas cuentan las cuotas.",
+    "(c) Esconder la tarjeta de horas y decir «Solo tenés compras a cuotas»."
+   ],
+   "recomendacion": "(b). Un «₡0» con ₡150,000 por pagar se lee como mentira.",
+   "confianza": "media"
+  },
+  {
+   "id": "D10",
+   "pregunta": "«¿Te cayó plata extra?» abre «Para un pago extra que ya hiciste» (T1, T2, P7, P9, P14, P22 lo leyeron como plata recibida).",
+   "opciones": [
+    "(a) Dejarlo.",
+    "(b) Que el botón diga lo que hace: «Le metí plata extra a una deuda».",
+    "(c) Que la hoja acepte plata recibida y sugiera a dónde va."
+   ],
+   "recomendacion": "(b) ahora; (c) es la decisión pendiente de v7.29 («que reparta sola»).",
+   "confianza": "media"
+  },
+  {
+   "id": "D11",
+   "pregunta": "¿La píldora del idioma «siempre visible» era en toda la bienvenida o hasta terminar el primer uso? (F2)",
+   "opciones": [
+    "Solo en la bienvenida (hoy)",
+    "Hasta terminar el recorrido"
+   ],
+   "recomendacion": "Dejarla como está: ninguna de las 10 personas la necesitó porque arranca en español.",
+   "confianza": "media"
+  }
+ ],
+ "resalte": {
+  "A": {
+   "prefieren": [
+    "P22"
+   ],
+   "dicen": [
+    "«El subrayado lo entiendo de un vistazo. La etiqueta me lo dice con palabras, que para mí es mejor, pero eso ya es leer.» (P22, A sin leer, D si lee)",
+    "«La rayita no me dice nada.» (T1, T2)",
+    "A, raya azul delgada: «no la vería sin lentes» (P12)",
+    "«Se ve, pero parece un enlace.» (P5)"
+   ],
+   "segunda": [
+    "T1",
+    "T2",
+    "P6",
+    "P14"
+   ]
+  },
+  "B": {
+   "prefieren": [
+    "P18"
+   ],
+   "dicen": [
+    "«Me quedo con B: es un resaltador, como en papel.» (P18)",
+    "«El amarillito también, como mi marcador.» (P5, B sin leer)",
+    "«Parece resaltado con marcador, como en el cole.» (P7, segunda)",
+    "«Parece una mancha o un error de dibujo.» (P22)",
+    "Casi no se ve con anteojos (T1); pálido (P12, P14)"
+   ],
+   "segunda": [
+    "P5",
+    "P7"
+   ]
+  },
+  "C": {
+   "prefieren": [],
+   "dicen": [
+    "Nadie la vio: en capturas cada 150–250 ms no se nota. Puede ser el método (reloj fijo, capturas) y no la app.",
+    "«Para mí, C no existe.» (P14)"
+   ],
+   "segunda": []
+  },
+  "D": {
+   "prefieren": [
+    "T1",
+    "T2",
+    "P5",
+    "P12",
+    "P14",
+    "P6",
+    "P7",
+    "P9"
+   ],
+   "dicen": [
+    "«Esa que dice “Esto pagás al mes” sí la entiendo.» (T1)",
+    "«Que me lo diga: “esto pagás al mes”.» (T2)",
+    "«La que dice “Esto pagás al mes” es la que entiendo, porque me lo dice con palabras.» (P12)",
+    "«La del letrerito azul… Esa me lo dice directo.» (P14)",
+    "«La de la etiquetita es la que entiendo: “esto pagás al mes”, listo.» (P6)",
+    "«No tengo que adivinar.» (P9)",
+    "Repite «al mes, a tus deudas» que está justo debajo (P5); empuja la tarjeta 35 px (P22)"
+   ],
+   "segunda": [
+    "P18 (D si lee)",
+    "P22 (D si lee)"
+   ]
+  },
+  "E": {
+   "prefieren": [],
+   "dicen": [
+    "No se mostró a las personas (la construyó el recorrido como extra; la investigación la ponía primera)."
+   ],
+   "segunda": []
+  }
+ }
+}

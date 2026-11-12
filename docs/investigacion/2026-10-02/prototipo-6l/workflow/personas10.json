@@ -1,0 +1,92 @@
+[
+ {
+  "id": "T1",
+  "nombre": "Doña (la tester real)",
+  "edad": 62,
+  "perfil": "Mujer de más de 60, anteojos, vive de una renta (no tiene salario), un préstamo familiar pequeño e informal, sin acceso a crédito. iPhone 17 Pro Max. Lee despacio, palabra por palabra; no sabía que la pantalla seguía hacia abajo; «mínimos», «plan» y «qué monto poner» la confundieron; la letra pequeña le compite; Ajustes la abrumó. Cuando algo no entiende, no toca: pregunta o se detiene.",
+  "grupo": "Reales",
+  "pref1": null,
+  "orden": "A→D"
+ },
+ {
+  "id": "T2",
+  "nombre": "La hija de la tester",
+  "edad": 30,
+  "perfil": "Mujer de 25 a 35, muy endeudada: muchas compras a minicuotas y tasa cero (Credix, tiendas) y una o dos tarjetas. Gastos emocionales. Hizo una bola de nieve por su cuenta y quiere quitarse todo de encima; se siente abrumada. Confía en el teléfono para que le diga qué hacer; prefiere una orden clara a una explicación. Poca paciencia: si hay mucho texto, lo pasa sin leer y toca lo primero que parece botón.",
+  "grupo": "Reales",
+  "pref1": null,
+  "orden": "D→A"
+ },
+ {
+  "id": "P5",
+  "nombre": "Doña Ligia",
+  "edad": 61,
+  "perfil": "Pensionada y costurera, Pérez Zeledón. Lee despacio, miedo de borrar.",
+  "grupo": "Primera tanda",
+  "pref1": "D",
+  "orden": "A→D"
+ },
+ {
+  "id": "P12",
+  "nombre": "Doña Carmen",
+  "edad": 72,
+  "perfil": "Viuda pensionada, Siquirres. Vista cansada, desconfía.",
+  "grupo": "Como Doña Ligia",
+  "pref1": "D",
+  "orden": "D→A"
+ },
+ {
+  "id": "P14",
+  "nombre": "Doña Rosa",
+  "edad": 56,
+  "perfil": "Pulpería, Turrialba. Sin salario; lleva cuaderno.",
+  "grupo": "Como Doña Ligia",
+  "pref1": "D",
+  "orden": "D→A"
+ },
+ {
+  "id": "P6",
+  "nombre": "Josué",
+  "edad": 22,
+  "perfil": "Call center bilingüe, Heredia. ₡550,000; ₡1,2 M en dos tarjetas. Lee poco.",
+  "grupo": "Jóvenes",
+  "pref1": "D",
+  "orden": "D→A"
+ },
+ {
+  "id": "P7",
+  "nombre": "Valeria",
+  "edad": 24,
+  "perfil": "Cajera, San José. ₡450,000; tarjeta casi al tope con tasa cero.",
+  "grupo": "Jóvenes",
+  "pref1": "D",
+  "orden": "A→D"
+ },
+ {
+  "id": "P9",
+  "nombre": "Sofía",
+  "edad": 26,
+  "perfil": "Asistente administrativa, Cartago. ₡700,000; ₡1,8 M en tres tarjetas, paga mínimos.",
+  "grupo": "Jóvenes",
+  "pref1": "D",
+  "orden": "A→D"
+ },
+ {
+  "id": "P18",
+  "nombre": "Carlos",
+  "edad": 45,
+  "perfil": "Contador de cooperativa, Cartago. ₡1,3 M; vivienda y tarjeta.",
+  "grupo": "Corporativos",
+  "pref1": "A",
+  "orden": "A→D"
+ },
+ {
+  "id": "P22",
+  "nombre": "Andrés",
+  "edad": 41,
+  "perfil": "Jefe de TI, San José. ₡2,5 M; hipoteca, préstamo y 3 tarjetas.",
+  "grupo": "Corporativos",
+  "pref1": "A",
+  "orden": "A→D"
+ }
+]

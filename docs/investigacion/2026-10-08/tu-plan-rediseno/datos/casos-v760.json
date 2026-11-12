@@ -1,0 +1,768 @@
+{
+ "a": {
+  "nombre": "Una tarjeta sola",
+  "es": {
+   "card": "TU PLAN\n₡60,000\n\nal mes, a tus deudas\n\nTu mínimo\n₡31,000\nLo de más\n₡29,000\nAl mes, en total\n₡60,000\n\nPagás ₡60,000 al mes: ₡29,000 más que tu mínimo. Eso de más baja tu deuda más rápido.\n\nTarjeta BAC queda en cero en unos 13 meses.\n\nCUÁL VA PRIMERO\nLa más pequeña primero\nLa más cara primero\n¿Por qué este orden?\n›\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso",
+   "planOrder": "Tarjeta BAC queda en cero en unos 13 meses.",
+   "errs": []
+  },
+  "motor": {
+   "ok": true,
+   "short": false,
+   "months": 13,
+   "payoff": {
+    "Tarjeta BAC": 13
+   },
+   "target": "Tarjeta BAC",
+   "mins": 31000,
+   "budget": 60000,
+   "extra": 29000,
+   "tgFree": 60000,
+   "cuoNext": null,
+   "end": "13 meses (octubre de 2027)",
+   "rankSnow": [
+    "Tarjeta BAC"
+   ],
+   "rankAval": [
+    "Tarjeta BAC"
+   ],
+   "intAval": 133423,
+   "intSnow": 133423,
+   "payoffAval": {
+    "Tarjeta BAC": 13
+   },
+   "payoffSnow": {
+    "Tarjeta BAC": 13
+   },
+   "monthsAval": 13,
+   "monthsSnow": 13,
+   "hits": [
+    [
+     "Tarjeta BAC"
+    ],
+    [
+     "Tarjeta BAC"
+    ],
+    [
+     "Tarjeta BAC"
+    ],
+    [
+     "Tarjeta BAC"
+    ]
+   ],
+   "monthCost": 18600,
+   "hourly": 5202,
+   "mp": [
+    {
+     "name": "Tarjeta BAC",
+     "amount": 60000,
+     "clears": false
+    }
+   ]
+  },
+  "en": {
+   "card": "YOUR PLAN\n₡60,000\n\na month, to your debts\n\nYour minimum payment\n₡31,000\nOn top\n₡29,000\nEach month, in total\n₡60,000\n\nYou pay ₡60,000 a month: ₡29,000 more than your minimum payment. What you add on top pays your debt down faster.\n\nTarjeta BAC reaches zero in about 13 months.\n\nWHICH GOES FIRST\nSmallest first\nMost expensive first\nWhy this order?\n›\nChange my payment\nWhat if…?\nReview my plan step by step",
+   "planOrder": "Tarjeta BAC reaches zero in about 13 months.",
+   "errs": []
+  }
+ },
+ "b": {
+  "nombre": "Tarjeta + préstamo, la más pequeña primero",
+  "es": {
+   "card": "TU PLAN\n₡120,000\n\nal mes, a tus deudas\n\nTus pagos\n₡70,000\nLo de más\n₡50,000\nAl mes, en total\n₡120,000\n\nPagás ₡120,000 al mes: ₡50,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nPrimero Préstamo, la más pequeña. Queda en cero en unos 7 meses y libera ₡75,000 al mes para Tarjeta.\n\nCUÁL VA PRIMERO\nLa más pequeña primero\nLa más cara primero\n\nSi pagás primero la más cara, pagás ₡46,940 menos de intereses en total. La primera en quedar en cero: si pagás primero la más pequeña, Préstamo en 7 meses. Si pagás primero la más cara, Tarjeta en 12 meses.\n\n¿Por qué este orden?\n›\nCUÁNTO VA A CADA DEUDA ESTE MES\nTarjeta\nmínimo · toca pagar el 5\n₡45,000\n›\nPréstamo\ncuota ₡25,000 + ₡50,000 · toca pagar el 15\n₡75,000\n›\n\nSuman ₡120,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes».\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso",
+   "planOrder": "Primero Préstamo, la más pequeña. Queda en cero en unos 7 meses y libera ₡75,000 al mes para Tarjeta.",
+   "errs": []
+  },
+  "motor": {
+   "ok": true,
+   "short": false,
+   "months": 14,
+   "payoff": {
+    "Tarjeta": 14,
+    "Préstamo": 7
+   },
+   "target": "Préstamo",
+   "mins": 70000,
+   "budget": 120000,
+   "extra": 50000,
+   "tgFree": 75000,
+   "cuoNext": "Tarjeta",
+   "end": "14 meses (noviembre de 2027)",
+   "rankSnow": [
+    "Préstamo",
+    "Tarjeta"
+   ],
+   "rankAval": [
+    "Tarjeta",
+    "Préstamo"
+   ],
+   "intAval": 239581,
+   "intSnow": 286521,
+   "payoffAval": {
+    "Tarjeta": 12,
+    "Préstamo": 14
+   },
+   "payoffSnow": {
+    "Tarjeta": 14,
+    "Préstamo": 7
+   },
+   "monthsAval": 14,
+   "monthsSnow": 14,
+   "hits": [
+    [
+     "Préstamo"
+    ],
+    [
+     "Préstamo"
+    ],
+    [
+     "Préstamo"
+    ],
+    [
+     "Préstamo"
+    ]
+   ],
+   "monthCost": 33750,
+   "hourly": 5202,
+   "mp": [
+    {
+     "name": "Tarjeta",
+     "amount": 45000,
+     "clears": false
+    },
+    {
+     "name": "Préstamo",
+     "amount": 75000,
+     "clears": false
+    }
+   ]
+  },
+  "en": {
+   "card": "YOUR PLAN\n₡120,000\n\na month, to your debts\n\nYour payments\n₡70,000\nOn top\n₡50,000\nEach month, in total\n₡120,000\n\nYou pay ₡120,000 a month: ₡50,000 more than your payments. What you add on top goes to one debt at a time.\n\nFirst Préstamo, the smallest. It reaches zero in about 7 months and frees ₡75,000 a month for Tarjeta.\n\nWHICH GOES FIRST\nSmallest first\nMost expensive first\n\nIf you pay the most expensive first, you pay ₡46,940 less interest in total. First to reach zero: if you pay the smallest first, Préstamo in 7 months. If you pay the most expensive first, Tarjeta in 12 months.\n\nWhy this order?\n›\nHOW MUCH GOES TO EACH DEBT THIS MONTH\nTarjeta\nminimum · due on the 5th\n₡45,000\n›\nPréstamo\ninstallment ₡25,000 + ₡50,000 · due on the 15th\n₡75,000\n›\n\nThey add up to ₡120,000, your monthly payment. It is the same list you open on Today with “See the 2 payments this month”.\n\nChange my payment\nWhat if…?\nReview my plan step by step",
+   "planOrder": "First Préstamo, the smallest. It reaches zero in about 7 months and frees ₡75,000 a month for Tarjeta.",
+   "errs": []
+  }
+ },
+ "c": {
+  "nombre": "Tarjeta + préstamo, la más cara primero",
+  "es": {
+   "card": "TU PLAN\n₡120,000\n\nal mes, a tus deudas\n\nTus pagos\n₡70,000\nLo de más\n₡50,000\nAl mes, en total\n₡120,000\n\nPagás ₡120,000 al mes: ₡50,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nPrimero Tarjeta, la más cara (36% al año): la que cobra más intereses por cada colón que debés.\n\nCUÁL VA PRIMERO\nLa más pequeña primero\nLa más cara primero\n\nSi pagás primero la más cara, pagás ₡46,940 menos de intereses en total. La primera en quedar en cero: si pagás primero la más pequeña, Préstamo en 7 meses. Si pagás primero la más cara, Tarjeta en 12 meses.\n\n¿Por qué este orden?\n›\nCUÁNTO VA A CADA DEUDA ESTE MES\nTarjeta\nmínimo ₡45,000 + ₡50,000 · toca pagar el 5\n₡95,000\n›\nPréstamo\ncuota · toca pagar el 15\n₡25,000\n›\n\nSuman ₡120,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes».\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso",
+   "planOrder": "Primero Tarjeta, la más cara (36% al año): la que cobra más intereses por cada colón que debés.",
+   "errs": []
+  },
+  "motor": {
+   "ok": true,
+   "short": false,
+   "months": 14,
+   "payoff": {
+    "Tarjeta": 12,
+    "Préstamo": 14
+   },
+   "target": "Tarjeta",
+   "mins": 70000,
+   "budget": 120000,
+   "extra": 50000,
+   "tgFree": 95000,
+   "cuoNext": "Préstamo",
+   "end": "14 meses (noviembre de 2027)",
+   "rankSnow": [
+    "Préstamo",
+    "Tarjeta"
+   ],
+   "rankAval": [
+    "Tarjeta",
+    "Préstamo"
+   ],
+   "intAval": 239581,
+   "intSnow": 286521,
+   "payoffAval": {
+    "Tarjeta": 12,
+    "Préstamo": 14
+   },
+   "payoffSnow": {
+    "Tarjeta": 14,
+    "Préstamo": 7
+   },
+   "monthsAval": 14,
+   "monthsSnow": 14,
+   "hits": [
+    [
+     "Tarjeta"
+    ],
+    [
+     "Tarjeta"
+    ],
+    [
+     "Tarjeta"
+    ],
+    [
+     "Tarjeta"
+    ]
+   ],
+   "monthCost": 33750,
+   "hourly": 5202,
+   "mp": [
+    {
+     "name": "Tarjeta",
+     "amount": 95000,
+     "clears": false
+    },
+    {
+     "name": "Préstamo",
+     "amount": 25000,
+     "clears": false
+    }
+   ]
+  },
+  "en": {
+   "card": "YOUR PLAN\n₡120,000\n\na month, to your debts\n\nYour payments\n₡70,000\nOn top\n₡50,000\nEach month, in total\n₡120,000\n\nYou pay ₡120,000 a month: ₡50,000 more than your payments. What you add on top goes to one debt at a time.\n\nFirst Tarjeta, the most expensive (36% a year): the one that charges the most interest per colón you owe.\n\nWHICH GOES FIRST\nSmallest first\nMost expensive first\n\nIf you pay the most expensive first, you pay ₡46,940 less interest in total. First to reach zero: if you pay the smallest first, Préstamo in 7 months. If you pay the most expensive first, Tarjeta in 12 months.\n\nWhy this order?\n›\nHOW MUCH GOES TO EACH DEBT THIS MONTH\nTarjeta\nminimum ₡45,000 + ₡50,000 · due on the 5th\n₡95,000\n›\nPréstamo\ninstallment · due on the 15th\n₡25,000\n›\n\nThey add up to ₡120,000, your monthly payment. It is the same list you open on Today with “See the 2 payments this month”.\n\nChange my payment\nWhat if…?\nReview my plan step by step",
+   "planOrder": "First Tarjeta, the most expensive (36% a year): the one that charges the most interest per colón you owe.",
+   "errs": []
+  }
+ },
+ "d": {
+  "nombre": "Tarjeta + compras a cuotas",
+  "es": {
+   "card": "TU PLAN\n₡150,000\n\nal mes, a tus deudas\n\nTus pagos\n₡101,000\nLo de más\n₡49,000\nAl mes, en total\n₡150,000\n\nPagás ₡150,000 al mes: ₡49,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nPrimero Tarjeta BAC, la única que cobra intereses. Queda en cero en unos 6 meses.\n\nCUÁL VA PRIMERO\nLa más pequeña primero\nLa más cara primero\n\nCon tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta BAC hasta que quede en cero, y tus compras a cuotas se terminan solas, con su cuota.\n\n¿Por qué este orden?\n›\nCUÁNTO VA A CADA DEUDA ESTE MES\nTarjeta BAC\nmínimo ₡31,000 + ₡49,000 · toca pagar el 5\n₡80,000\n›\nRopa\ncuota · toca pagar el 10\n₡20,000\n›\nTele\ncuota · toca pagar el 20\n₡50,000\n›\n\nSuman ₡150,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes».\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso",
+   "planOrder": "Primero Tarjeta BAC, la única que cobra intereses. Queda en cero en unos 6 meses.",
+   "errs": []
+  },
+  "motor": {
+   "ok": true,
+   "short": false,
+   "months": 6,
+   "payoff": {
+    "Tarjeta BAC": 6,
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "target": "Tarjeta BAC",
+   "mins": 101000,
+   "budget": 150000,
+   "extra": 49000,
+   "tgFree": 150000,
+   "cuoNext": null,
+   "end": "6 meses (marzo de 2027)",
+   "rankSnow": [
+    "Tarjeta BAC",
+    "Ropa",
+    "Tele"
+   ],
+   "rankAval": [
+    "Tarjeta BAC",
+    "Ropa",
+    "Tele"
+   ],
+   "intAval": 71840,
+   "intSnow": 71840,
+   "payoffAval": {
+    "Tarjeta BAC": 6,
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "payoffSnow": {
+    "Tarjeta BAC": 6,
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "monthsAval": 6,
+   "monthsSnow": 6,
+   "hits": [
+    [
+     "Tarjeta BAC"
+    ],
+    [
+     "Tarjeta BAC"
+    ],
+    [
+     "Tarjeta BAC"
+    ],
+    [
+     "Tarjeta BAC"
+    ]
+   ],
+   "monthCost": 18600,
+   "hourly": 5202,
+   "mp": [
+    {
+     "name": "Tarjeta BAC",
+     "amount": 80000,
+     "clears": false
+    },
+    {
+     "name": "Ropa",
+     "amount": 20000,
+     "clears": false
+    },
+    {
+     "name": "Tele",
+     "amount": 50000,
+     "clears": false
+    }
+   ]
+  },
+  "en": {
+   "card": "YOUR PLAN\n₡150,000\n\na month, to your debts\n\nYour payments\n₡101,000\nOn top\n₡49,000\nEach month, in total\n₡150,000\n\nYou pay ₡150,000 a month: ₡49,000 more than your payments. What you add on top goes to one debt at a time.\n\nFirst Tarjeta BAC, the only one that charges interest. It reaches zero in about 6 months.\n\nWHICH GOES FIRST\nSmallest first\nMost expensive first\n\nWith your debts both orders come out the same: what you add on top goes to Tarjeta BAC until it reaches zero, and your installment purchases end on their own, with their installment.\n\nWhy this order?\n›\nHOW MUCH GOES TO EACH DEBT THIS MONTH\nTarjeta BAC\nminimum ₡31,000 + ₡49,000 · due on the 5th\n₡80,000\n›\nRopa\ninstallment · due on the 10th\n₡20,000\n›\nTele\ninstallment · due on the 20th\n₡50,000\n›\n\nThey add up to ₡150,000, your monthly payment. It is the same list you open on Today with “See the 3 payments this month”.\n\nChange my payment\nWhat if…?\nReview my plan step by step",
+   "planOrder": "First Tarjeta BAC, the only one that charges interest. It reaches zero in about 6 months.",
+   "errs": []
+  }
+ },
+ "e": {
+  "nombre": "Solo compras a cuotas, con plata de más",
+  "es": {
+   "card": "TU PLAN\n₡100,000\n\nal mes, a tus deudas\n\nTus pagos\n₡70,000\nLo de más\n₡30,000\nAl mes, en total\n₡100,000\n\nPagás ₡100,000 al mes: ₡30,000 más que tus pagos.\n\nPrimero Ropa, la más pequeña. Queda en cero en unos 3 meses.\n\nTus compras a cuotas no cobran intereses: se terminan solas, con su cuota.\n\nCUÁNTO VA A CADA DEUDA ESTE MES\nRopa\ncuota · toca pagar el 10\n₡20,000\n›\nTele\ncuota · toca pagar el 20\n₡50,000\n›\n\nSuman ₡70,000. Tus deudas ya tienen su pago de este mes; los otros ₡30,000 de tu pago del mes podés anotarlos en Hoy, con «Anotar un pago extra».\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso",
+   "planOrder": "Primero Ropa, la más pequeña. Queda en cero en unos 3 meses.",
+   "errs": []
+  },
+  "motor": {
+   "ok": true,
+   "short": false,
+   "months": 3,
+   "payoff": {
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "target": "Ropa",
+   "mins": 70000,
+   "budget": 100000,
+   "extra": 30000,
+   "tgFree": 100000,
+   "cuoNext": null,
+   "end": "3 meses (diciembre de 2026)",
+   "rankSnow": [
+    "Ropa",
+    "Tele"
+   ],
+   "rankAval": [
+    "Ropa",
+    "Tele"
+   ],
+   "intAval": 0,
+   "intSnow": 0,
+   "payoffAval": {
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "payoffSnow": {
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "monthsAval": 3,
+   "monthsSnow": 3,
+   "hits": [
+    [],
+    [],
+    []
+   ],
+   "monthCost": 0,
+   "hourly": 5202,
+   "mp": [
+    {
+     "name": "Ropa",
+     "amount": 20000,
+     "clears": false
+    },
+    {
+     "name": "Tele",
+     "amount": 50000,
+     "clears": false
+    }
+   ]
+  },
+  "en": {
+   "card": "YOUR PLAN\n₡100,000\n\na month, to your debts\n\nYour payments\n₡70,000\nOn top\n₡30,000\nEach month, in total\n₡100,000\n\nYou pay ₡100,000 a month: ₡30,000 more than your payments.\n\nFirst Ropa, the smallest. It reaches zero in about 3 months.\n\nYour installment purchases charge no interest: they end on their own, with their installment.\n\nHOW MUCH GOES TO EACH DEBT THIS MONTH\nRopa\ninstallment · due on the 10th\n₡20,000\n›\nTele\ninstallment · due on the 20th\n₡50,000\n›\n\nThey add up to ₡70,000. Your debts already have this month's payment; you can log the other ₡30,000 of your monthly payment on Today, with “Log an extra payment”.\n\nChange my payment\nWhat if…?\nReview my plan step by step",
+   "planOrder": "First Ropa, the smallest. It reaches zero in about 3 months.",
+   "errs": []
+  }
+ },
+ "f": {
+  "nombre": "Solo compras a cuotas, sin plata de más",
+  "es": {
+   "card": "TU PLAN\n₡70,000\n\nal mes, a tus deudas\n\nTus pagos\n₡70,000\nLo de más\n₡0\nAl mes, en total\n₡70,000\n\nPagás ₡70,000 al mes: justo lo necesario. Si algún mes podés pagar más, vas a terminar antes.\n\nPrimero Ropa, la más pequeña. Queda en cero en unos 3 meses.\n\nTus compras a cuotas no cobran intereses: se terminan solas, con su cuota.\n\nCUÁNTO VA A CADA DEUDA ESTE MES\nRopa\ncuota · toca pagar el 10\n₡20,000\n›\nTele\ncuota · toca pagar el 20\n₡50,000\n›\n\nSuman ₡70,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 2 pagos del mes».\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso",
+   "planOrder": "Primero Ropa, la más pequeña. Queda en cero en unos 3 meses.",
+   "errs": []
+  },
+  "motor": {
+   "ok": true,
+   "short": false,
+   "months": 3,
+   "payoff": {
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "target": "Ropa",
+   "mins": 70000,
+   "budget": 70000,
+   "extra": 0,
+   "tgFree": 70000,
+   "cuoNext": null,
+   "end": "3 meses (diciembre de 2026)",
+   "rankSnow": [
+    "Ropa",
+    "Tele"
+   ],
+   "rankAval": [
+    "Ropa",
+    "Tele"
+   ],
+   "intAval": 0,
+   "intSnow": 0,
+   "payoffAval": {
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "payoffSnow": {
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "monthsAval": 3,
+   "monthsSnow": 3,
+   "hits": [
+    [],
+    [],
+    []
+   ],
+   "monthCost": 0,
+   "hourly": 5202,
+   "mp": [
+    {
+     "name": "Ropa",
+     "amount": 20000,
+     "clears": false
+    },
+    {
+     "name": "Tele",
+     "amount": 50000,
+     "clears": false
+    }
+   ]
+  },
+  "en": {
+   "card": "YOUR PLAN\n₡70,000\n\na month, to your debts\n\nYour payments\n₡70,000\nOn top\n₡0\nEach month, in total\n₡70,000\n\nYou pay ₡70,000 a month: just what is needed. If some month you can pay more, you will finish sooner.\n\nFirst Ropa, the smallest. It reaches zero in about 3 months.\n\nYour installment purchases charge no interest: they end on their own, with their installment.\n\nHOW MUCH GOES TO EACH DEBT THIS MONTH\nRopa\ninstallment · due on the 10th\n₡20,000\n›\nTele\ninstallment · due on the 20th\n₡50,000\n›\n\nThey add up to ₡70,000, your monthly payment. It is the same list you open on Today with “See the 2 payments this month”.\n\nChange my payment\nWhat if…?\nReview my plan step by step",
+   "planOrder": "First Ropa, the smallest. It reaches zero in about 3 months.",
+   "errs": []
+  }
+ },
+ "g": {
+  "nombre": "Préstamo al 0 % mayor que las compras a cuotas",
+  "es": {
+   "card": "TU PLAN\n₡150,000\n\nal mes, a tus deudas\n\nTus pagos\n₡95,000\nLo de más\n₡55,000\nAl mes, en total\n₡150,000\n\nPagás ₡150,000 al mes: ₡55,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nPrimero Préstamo, la más pequeña. Ninguna cobra intereses.\n\nCUÁL VA PRIMERO\nLa más pequeña primero\nLa más cara primero\n\nTus compras a cuotas no cobran intereses: se terminan solas, con su cuota.\n\n¿Por qué este orden?\n›\nCUÁNTO VA A CADA DEUDA ESTE MES\nRopa\ncuota · toca pagar el 10\n₡20,000\n›\nPréstamo\ncuota ₡25,000 + ₡55,000 · toca pagar el 15\n₡80,000\n›\nTele\ncuota · toca pagar el 20\n₡50,000\n›\n\nSuman ₡150,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes».\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso",
+   "planOrder": "Primero Préstamo, la más pequeña. Ninguna cobra intereses.",
+   "errs": []
+  },
+  "motor": {
+   "ok": true,
+   "short": false,
+   "months": 5,
+   "payoff": {
+    "Préstamo": 5,
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "target": "Préstamo",
+   "mins": 95000,
+   "budget": 150000,
+   "extra": 55000,
+   "tgFree": 150000,
+   "cuoNext": null,
+   "end": "5 meses (febrero de 2027)",
+   "rankSnow": [
+    "Ropa",
+    "Tele",
+    "Préstamo"
+   ],
+   "rankAval": [
+    "Ropa",
+    "Tele",
+    "Préstamo"
+   ],
+   "intAval": 0,
+   "intSnow": 0,
+   "payoffAval": {
+    "Préstamo": 5,
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "payoffSnow": {
+    "Préstamo": 5,
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "monthsAval": 5,
+   "monthsSnow": 5,
+   "hits": [
+    [
+     "Préstamo"
+    ],
+    [
+     "Préstamo"
+    ],
+    [
+     "Préstamo"
+    ],
+    [
+     "Préstamo"
+    ]
+   ],
+   "monthCost": 0,
+   "hourly": 5202,
+   "mp": [
+    {
+     "name": "Ropa",
+     "amount": 20000,
+     "clears": false
+    },
+    {
+     "name": "Préstamo",
+     "amount": 80000,
+     "clears": false
+    },
+    {
+     "name": "Tele",
+     "amount": 50000,
+     "clears": false
+    }
+   ]
+  },
+  "en": {
+   "card": "YOUR PLAN\n₡150,000\n\na month, to your debts\n\nYour payments\n₡95,000\nOn top\n₡55,000\nEach month, in total\n₡150,000\n\nYou pay ₡150,000 a month: ₡55,000 more than your payments. What you add on top goes to one debt at a time.\n\nFirst Préstamo, the smallest. None charge interest.\n\nWHICH GOES FIRST\nSmallest first\nMost expensive first\n\nYour installment purchases charge no interest: they end on their own, with their installment.\n\nWhy this order?\n›\nHOW MUCH GOES TO EACH DEBT THIS MONTH\nRopa\ninstallment · due on the 10th\n₡20,000\n›\nPréstamo\ninstallment ₡25,000 + ₡55,000 · due on the 15th\n₡80,000\n›\nTele\ninstallment · due on the 20th\n₡50,000\n›\n\nThey add up to ₡150,000, your monthly payment. It is the same list you open on Today with “See the 3 payments this month”.\n\nChange my payment\nWhat if…?\nReview my plan step by step",
+   "planOrder": "First Préstamo, the smallest. None charge interest.",
+   "errs": []
+  }
+ },
+ "h": {
+  "nombre": "«Faltan de anotar» + compras a cuotas",
+  "es": {
+   "card": "TU PLAN\n₡140,000\n\nal mes, a tus deudas\n\nTus pagos\n₡94,000\nLo de más\n₡46,000\nAl mes, en total\n₡140,000\n\nPagás ₡140,000 al mes: ₡46,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nPrimero Faltan de anotar, la única que cobra intereses. Queda en cero en unos 3 meses.\n\nCUÁL VA PRIMERO\nLa más pequeña primero\nLa más cara primero\n\nCon tus deudas, los dos órdenes dan lo mismo: lo de más va a Faltan de anotar hasta que quede en cero, y tus compras a cuotas se terminan solas, con su cuota.\n\n¿Por qué este orden?\n›\nCUÁNTO VA A CADA DEUDA ESTE MES\nRopa\ncuota · toca pagar el 10\n₡20,000\n›\nFaltan de anotar\n₡24,000 + ₡46,000 · toca pagar el 15\n₡70,000\n›\nTele\ncuota · toca pagar el 20\n₡50,000\n›\n\nSuman ₡140,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes».\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso",
+   "planOrder": "Primero Faltan de anotar, la única que cobra intereses. Queda en cero en unos 3 meses.",
+   "errs": []
+  },
+  "motor": {
+   "ok": true,
+   "short": false,
+   "months": 3,
+   "payoff": {
+    "Faltan de anotar": 3,
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "target": "Faltan de anotar",
+   "mins": 94000,
+   "budget": 140000,
+   "extra": 46000,
+   "tgFree": 120000,
+   "cuoNext": null,
+   "end": "3 meses (diciembre de 2026)",
+   "rankSnow": [
+    "Ropa",
+    "Tele",
+    "Faltan de anotar"
+   ],
+   "rankAval": [
+    "Ropa",
+    "Tele",
+    "Faltan de anotar"
+   ],
+   "intAval": 8682,
+   "intSnow": 8682,
+   "payoffAval": {
+    "Faltan de anotar": 3,
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "payoffSnow": {
+    "Faltan de anotar": 3,
+    "Ropa": 3,
+    "Tele": 2
+   },
+   "monthsAval": 3,
+   "monthsSnow": 3,
+   "hits": [
+    [
+     "Faltan de anotar"
+    ],
+    [
+     "Faltan de anotar"
+    ],
+    [
+     "Faltan de anotar"
+    ]
+   ],
+   "monthCost": 4000,
+   "hourly": 5202,
+   "mp": [
+    {
+     "name": "Ropa",
+     "amount": 20000,
+     "clears": false
+    },
+    {
+     "name": "Faltan de anotar",
+     "amount": 70000,
+     "clears": false
+    },
+    {
+     "name": "Tele",
+     "amount": 50000,
+     "clears": false
+    }
+   ]
+  },
+  "en": {
+   "card": "YOUR PLAN\n₡140,000\n\na month, to your debts\n\nYour payments\n₡94,000\nOn top\n₡46,000\nEach month, in total\n₡140,000\n\nYou pay ₡140,000 a month: ₡46,000 more than your payments. What you add on top goes to one debt at a time.\n\nFirst Faltan de anotar, the only one that charges interest. It reaches zero in about 3 months.\n\nWHICH GOES FIRST\nSmallest first\nMost expensive first\n\nWith your debts both orders come out the same: what you add on top goes to Faltan de anotar until it reaches zero, and your installment purchases end on their own, with their installment.\n\nWhy this order?\n›\nHOW MUCH GOES TO EACH DEBT THIS MONTH\nRopa\ninstallment · due on the 10th\n₡20,000\n›\nFaltan de anotar\n₡24,000 + ₡46,000 · due on the 15th\n₡70,000\n›\nTele\ninstallment · due on the 20th\n₡50,000\n›\n\nThey add up to ₡140,000, your monthly payment. It is the same list you open on Today with “See the 3 payments this month”.\n\nChange my payment\nWhat if…?\nReview my plan step by step",
+   "planOrder": "First Faltan de anotar, the only one that charges interest. It reaches zero in about 3 months.",
+   "errs": []
+  }
+ },
+ "i": {
+  "nombre": "El pago no alcanza para los pagos",
+  "es": {
+   "card": "TU PLAN\n₡60,000\n\nal mes, a tus deudas\n\nPagás ₡60,000 al mes, pero tus pagos suman ₡70,000. Faltan ₡10,000 para cubrirlos. Tocá «Cambiar mi pago», o hablá con el banco antes de atrasarte.\n\nCUÁL VA PRIMERO\nLa más pequeña primero\nLa más cara primero\n¿Por qué este orden?\n›\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso",
+   "planOrder": null,
+   "errs": []
+  },
+  "motor": {
+   "ok": false,
+   "short": true,
+   "months": Infinity,
+   "payoff": {
+    "Tarjeta": null,
+    "Préstamo": null
+   },
+   "target": "Préstamo",
+   "mins": 70000,
+   "budget": 60000,
+   "extra": -10000,
+   "tgFree": null,
+   "cuoNext": null,
+   "end": null,
+   "rankSnow": [
+    "Préstamo",
+    "Tarjeta"
+   ],
+   "rankAval": [
+    "Tarjeta",
+    "Préstamo"
+   ],
+   "intAval": 0,
+   "intSnow": 0,
+   "payoffAval": {
+    "Tarjeta": null,
+    "Préstamo": null
+   },
+   "payoffSnow": {
+    "Tarjeta": null,
+    "Préstamo": null
+   },
+   "monthsAval": Infinity,
+   "monthsSnow": Infinity,
+   "hits": [],
+   "monthCost": 33750,
+   "hourly": 5202,
+   "mp": [
+    {
+     "name": "Tarjeta",
+     "amount": 45000,
+     "clears": false
+    },
+    {
+     "name": "Préstamo",
+     "amount": 25000,
+     "clears": false
+    }
+   ]
+  },
+  "en": {
+   "card": "YOUR PLAN\n₡60,000\n\na month, to your debts\n\nYou pay ₡60,000 a month, but your payments add up to ₡70,000. ₡10,000 short of covering them. Tap “Change my payment”, or talk to your bank before you fall behind.\n\nWHICH GOES FIRST\nSmallest first\nMost expensive first\nWhy this order?\n›\nChange my payment\nWhat if…?\nReview my plan step by step",
+   "planOrder": null,
+   "errs": []
+  }
+ },
+ "j": {
+  "nombre": "Empate de tasas, la más cara primero",
+  "es": {
+   "card": "TU PLAN\n₡120,000\n\nal mes, a tus deudas\n\nTus pagos\n₡71,000\nLo de más\n₡49,000\nAl mes, en total\n₡120,000\n\nPagás ₡120,000 al mes: ₡49,000 más que tus pagos. Eso de más va a una sola deuda a la vez.\n\nPrimero Tarjeta BN, una de las más caras (36% al año).\n\nCUÁL VA PRIMERO\nLa más pequeña primero\nLa más cara primero\n\nSi pagás primero la más cara, pagás ₡32,602 menos de intereses en total. La primera en quedar en cero: si pagás primero la más pequeña, Préstamo en 5 meses. Si pagás primero la más cara, Tarjeta BN en 7 meses.\n\n¿Por qué este orden?\n›\nCUÁNTO VA A CADA DEUDA ESTE MES\nTarjeta BAC\nmínimo · toca pagar el 5\n₡31,000\n›\nTarjeta BN\nmínimo ₡20,000 + ₡49,000 · toca pagar el 12\n₡69,000\n›\nPréstamo\ncuota · toca pagar el 15\n₡20,000\n›\n\nSuman ₡120,000, tu pago del mes. Es la misma lista que abrís en Hoy con «Ver los 3 pagos del mes».\n\nCambiar mi pago\n¿Y si…?\nRevisar mi plan paso a paso",
+   "planOrder": "Primero Tarjeta BN, una de las más caras (36% al año).",
+   "errs": []
+  },
+  "motor": {
+   "ok": true,
+   "short": false,
+   "months": 14,
+   "payoff": {
+    "Tarjeta BAC": 13,
+    "Tarjeta BN": 7,
+    "Préstamo": 14
+   },
+   "target": "Tarjeta BN",
+   "mins": 71000,
+   "budget": 120000,
+   "extra": 49000,
+   "tgFree": 69000,
+   "cuoNext": "Tarjeta BAC",
+   "end": "14 meses (noviembre de 2027)",
+   "rankSnow": [
+    "Préstamo",
+    "Tarjeta BN",
+    "Tarjeta BAC"
+   ],
+   "rankAval": [
+    "Tarjeta BN",
+    "Tarjeta BAC",
+    "Préstamo"
+   ],
+   "intAval": 255686,
+   "intSnow": 288289,
+   "payoffAval": {
+    "Tarjeta BAC": 13,
+    "Tarjeta BN": 7,
+    "Préstamo": 14
+   },
+   "payoffSnow": {
+    "Tarjeta BAC": 14,
+    "Tarjeta BN": 9,
+    "Préstamo": 5
+   },
+   "monthsAval": 14,
+   "monthsSnow": 14,
+   "hits": [
+    [
+     "Tarjeta BN"
+    ],
+    [
+     "Tarjeta BN"
+    ],
+    [
+     "Tarjeta BN"
+    ],
+    [
+     "Tarjeta BN"
+    ]
+   ],
+   "monthCost": 35100,
+   "hourly": 5202,
+   "mp": [
+    {
+     "name": "Tarjeta BAC",
+     "amount": 31000,
+     "clears": false
+    },
+    {
+     "name": "Tarjeta BN",
+     "amount": 69000,
+     "clears": false
+    },
+    {
+     "name": "Préstamo",
+     "amount": 20000,
+     "clears": false
+    }
+   ]
+  },
+  "en": {
+   "card": "YOUR PLAN\n₡120,000\n\na month, to your debts\n\nYour payments\n₡71,000\nOn top\n₡49,000\nEach month, in total\n₡120,000\n\nYou pay ₡120,000 a month: ₡49,000 more than your payments. What you add on top goes to one debt at a time.\n\nFirst Tarjeta BN, one of the most expensive (36% a year).\n\nWHICH GOES FIRST\nSmallest first\nMost expensive first\n\nIf you pay the most expensive first, you pay ₡32,602 less interest in total. First to reach zero: if you pay the smallest first, Préstamo in 5 months. If you pay the most expensive first, Tarjeta BN in 7 months.\n\nWhy this order?\n›\nHOW MUCH GOES TO EACH DEBT THIS MONTH\nTarjeta BAC\nminimum · due on the 5th\n₡31,000\n›\nTarjeta BN\nminimum ₡20,000 + ₡49,000 · due on the 12th\n₡69,000\n›\nPréstamo\ninstallment · due on the 15th\n₡20,000\n›\n\nThey add up to ₡120,000, your monthly payment. It is the same list you open on Today with “See the 3 payments this month”.\n\nChange my payment\nWhat if…?\nReview my plan step by step",
+   "planOrder": "First Tarjeta BN, one of the most expensive (36% a year).",
+   "errs": []
+  }
+ }
+}

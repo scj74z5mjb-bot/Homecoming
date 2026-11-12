@@ -1,0 +1,8 @@
+c1 es PASA [0, [['Tarjeta', 50000, True], ['Carro', 48500, False]]]
+c2 es 14 y 20 cuotas: noviembre del año que viene PASA Tus cuotas · ₡20,000 al mes La próxima termina en noviembre de 2027 ›
+c2 es 4 y 20 cuotas: enero del año que viene PASA Tus cuotas · ₡20,000 al mes La próxima termina en enero de 2027 ›
+c2 es 3 y 20 cuotas: diciembre de este año, sin año PASA Tus cuotas · ₡20,000 al mes La próxima termina en diciembre ›
+c1 en PASA [0, [['Tarjeta', 50000, True], ['Carro', 48500, False]]]
+c2 en 14 y 20 cuotas: noviembre del año que viene PASA Your installments · ₡20,000 a month The next one ends in November 2027 ›
+c2 en 4 y 20 cuotas: enero del año que viene PASA Your installments · ₡20,000 a month The next one ends in January 2027 ›
+c2 en 3 y 20 cuotas: diciembre de este año, sin año PASA Your installments · ₡20,000 a month The next one ends in December ›

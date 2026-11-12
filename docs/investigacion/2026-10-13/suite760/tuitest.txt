@@ -1,0 +1,3094 @@
+pasa  u01 13 s 
+pasa  u02 9 s 
+pasa  u03 46 s 
+pasa  u04 19 s 
+pasa  u05 17 s 
+pasa  u06 12 s 
+pasa  u07 23 s 
+pasa  u08 6 s 
+pasa  u09 8 s 
+pasa  u10 13 s 
+pasa  u11 15 s 
+pasa  u12 30 s 
+pasa  u13 24 s 
+FALLA u14 32 s (valor: ok_a_abre_al_soltar)
+pasa  u15 65 s 
+pasa  u16 18 s 
+pasa  u17 18 s 
+pasa  u18 72 s 
+{
+ "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+ "casos": [
+  {
+   "id": "u01",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 12.9,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_es_control_diez_filas": true,
+    "ok_en_control_diez_filas": true
+   },
+   "json": {
+    "caso": "u01",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "es_pantalla": {
+     "hoja": false,
+     "titulos": [
+      "Ajustes"
+     ],
+     "atras": "‹ Atrás",
+     "atrasEnText": true,
+     "atrasArriba": 91,
+     "tabs": false,
+     "header": true,
+     "logo": true,
+     "engranaje": false,
+     "scrollY": 0,
+     "filasEnView": 11
+    },
+    "ok_es_control_diez_filas": true,
+    "ok_es_sin_hoja": true,
+    "ok_es_titulo_Ajustes_en_la_pagina": true,
+    "ok_es_atras_arriba": true,
+    "ok_es_atras_en_text": true,
+    "ok_es_encabezado_con_logo": true,
+    "ok_es_sin_pestanas_detras": true,
+    "ok_es_filas_en_la_pagina": true,
+    "info_es_engranaje_visible": false,
+    "ok_es_atras_vuelve_a_progreso": true,
+    "info_es_url_tras_atras_del_navegador": "http://127.0.0.1:56492/index.html",
+    "ok_es_atras_del_navegador_cierra_ajustes": true,
+    "errores_es": [],
+    "en_pantalla": {
+     "hoja": false,
+     "titulos": [
+      "Settings"
+     ],
+     "atras": "‹ Back",
+     "atrasEnText": true,
+     "atrasArriba": 91,
+     "tabs": false,
+     "header": true,
+     "logo": true,
+     "engranaje": false,
+     "scrollY": 0,
+     "filasEnView": 11
+    },
+    "ok_en_control_diez_filas": true,
+    "ok_en_sin_hoja": true,
+    "ok_en_titulo_Settings_en_la_pagina": true,
+    "ok_en_atras_arriba": true,
+    "ok_en_atras_en_text": true,
+    "ok_en_encabezado_con_logo": true,
+    "ok_en_sin_pestanas_detras": true,
+    "ok_en_filas_en_la_pagina": true,
+    "info_en_engranaje_visible": false,
+    "ok_en_atras_vuelve_a_progreso": true,
+    "info_en_url_tras_atras_del_navegador": "http://127.0.0.1:56492/index.html",
+    "ok_en_atras_del_navegador_cierra_ajustes": true,
+    "errores_en": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u02",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 9.4,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_dark_control_rotulos_en_accent": true,
+    "ok_light_control_rotulos_en_accent": true
+   },
+   "json": {
+    "caso": "u02",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "dark_tokens": [
+     "rgb(246, 241, 231)",
+     "rgb(181, 198, 255)"
+    ],
+    "dark_ajustes": [
+     {
+      "fila": "Cómo te llamo Ana ›",
+      "val": "Ana",
+      "colVal": "rgb(246, 241, 231)",
+      "colRot": "rgb(181, 198, 255)",
+      "danger": false
+     },
+     {
+      "fila": "Lo que te llega al mes ₡1,450,000 ›",
+      "val": "₡1,450,000",
+      "colVal": "rgb(246, 241, 231)",
+      "colRot": "rgb(181, 198, 255)",
+      "danger": false
+     },
+     {
+      "fila": "Horas que trabajás al mes 173 ›",
+      "val": "173",
+      "colVal": "rgb(246, 241, 231)",
+      "colRot": "rgb(181, 198, 255)",
+      "danger": false
+     },
+     {
+      "fila": "Lo básico al mes ₡800,000 ›",
+      "val": "₡800,000",
+      "colVal": "rgb(246, 241, 231)",
+      "colRot": "rgb(181, 198, 255)",
+      "danger": false
+     },
+     {
+      "fila": "Día de pago 24 ›",
+      "val": "24",
+      "colVal": "rgb(246, 241, 231)",
+      "colRot": "rgb(181, 198, 255)",
+      "danger": false
+     },
+     {
+      "fila": "Ahorro al mes ₡60,000 ›",
+      "val": "₡60,000",
+      "colVal": "rgb(246, 241, 231)",
+      "colRot": "rgb(181, 198, 255)",
+      "danger": false
+     },
+     {
+      "fila": "Idioma Español ›",
+      "val": "Español",
+      "colVal": "rgb(246, 241, 231)",
+      "colRot": "rgb(181, 198, 255)",
+      "danger": false
+     },
+     {
+      "fila": "Tema Oscuro ›",
+      "val": "Oscuro",
+      "colVal": "rgb(246, 241, 231)",
+      "colRot": "rgb(181, 198, 255)",
+      "danger": false
+     }
+    ],
+    "ok_dark_hay_8_valores": true,
+    "ok_dark_valores_en_text": true,
+    "ok_dark_control_rotulos_en_accent": true,
+    "dark_progreso": [
+     {
+      "fila": "Cuánto del camino llevás 3% ›",
+      "val": "3%",
+      "colVal": "rgb(246, 241, 231)",
+      "colRot": "rgb(181, 198, 255)",
+      "danger": false
+     },
+     {
+      "fila": "Tu álbum 5 de 26 ›",
+      "val": "5 de 26",
+      "colVal": "rgb(246, 241, 231)",
+      "colRot": "rgb(181, 198, 255)",
+      "danger": false
+     }
+    ],
+    "ok_dark_progreso_valores_en_text": true,
+    "errores_dark": [],
+    "light_tokens": [
+     "rgb(37, 43, 58)",
+     "rgb(48, 77, 181)"
+    ],
+    "light_ajustes": [
+     {
+      "fila": "Cómo te llamo Ana ›",
+      "val": "Ana",
+      "colVal": "rgb(37, 43, 58)",
+      "colRot": "rgb(48, 77, 181)",
+      "danger": false
+     },
+     {
+      "fila": "Lo que te llega al mes ₡1,450,000 ›",
+      "val": "₡1,450,000",
+      "colVal": "rgb(37, 43, 58)",
+      "colRot": "rgb(48, 77, 181)",
+      "danger": false
+     },
+     {
+      "fila": "Horas que trabajás al mes 173 ›",
+      "val": "173",
+      "colVal": "rgb(37, 43, 58)",
+      "colRot": "rgb(48, 77, 181)",
+      "danger": false
+     },
+     {
+      "fila": "Lo básico al mes ₡800,000 ›",
+      "val": "₡800,000",
+      "colVal": "rgb(37, 43, 58)",
+      "colRot": "rgb(48, 77, 181)",
+      "danger": false
+     },
+     {
+      "fila": "Día de pago 24 ›",
+      "val": "24",
+      "colVal": "rgb(37, 43, 58)",
+      "colRot": "rgb(48, 77, 181)",
+      "danger": false
+     },
+     {
+      "fila": "Ahorro al mes ₡60,000 ›",
+      "val": "₡60,000",
+      "colVal": "rgb(37, 43, 58)",
+      "colRot": "rgb(48, 77, 181)",
+      "danger": false
+     },
+     {
+      "fila": "Idioma Español ›",
+      "val": "Español",
+      "colVal": "rgb(37, 43, 58)",
+      "colRot": "rgb(48, 77, 181)",
+      "danger": false
+     },
+     {
+      "fila": "Tema Claro ›",
+      "val": "Claro",
+      "colVal": "rgb(37, 43, 58)",
+      "colRot": "rgb(48, 77, 181)",
+      "danger": false
+     }
+    ],
+    "ok_light_hay_8_valores": true,
+    "ok_light_valores_en_text": true,
+    "ok_light_control_rotulos_en_accent": true,
+    "light_progreso": [
+     {
+      "fila": "Cuánto del camino llevás 3% ›",
+      "val": "3%",
+      "colVal": "rgb(37, 43, 58)",
+      "colRot": "rgb(48, 77, 181)",
+      "danger": false
+     },
+     {
+      "fila": "Tu álbum 5 de 26 ›",
+      "val": "5 de 26",
+      "colVal": "rgb(37, 43, 58)",
+      "colRot": "rgb(48, 77, 181)",
+      "danger": false
+     }
+    ],
+    "ok_light_progreso_valores_en_text": true,
+    "errores_light": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u03",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 46.4,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_dark_control_titulo_y_guardar": true,
+    "ok_dark_control_lector_lee_el_rotulo": true,
+    "ok_light_control_titulo_y_guardar": true,
+    "ok_light_control_lector_lee_el_rotulo": true
+   },
+   "json": {
+    "caso": "u03",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "dark_f_myname": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sName",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(246, 241, 231)"
+     },
+     "label": {
+      "texto": "Cómo te llamo",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "dark_f_salary": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sSal",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(246, 241, 231)"
+     },
+     "label": {
+      "texto": "Lo que te llega al mes",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "dark_f_hours": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sHrs",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(246, 241, 231)"
+     },
+     "label": {
+      "texto": "Horas que trabajás al mes",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "dark_f_ess": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sEss",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(246, 241, 231)"
+     },
+     "label": {
+      "texto": "Lo básico al mes",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "dark_f_payday": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sPay",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(246, 241, 231)"
+     },
+     "label": {
+      "texto": "Día de pago",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "dark_f_fundm": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sFund",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(246, 241, 231)"
+     },
+     "label": {
+      "texto": "Ahorro al mes",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "dark_set_lang": {
+     "guardar": null,
+     "ancla": "DIV",
+     "campo": null,
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(246, 241, 231)"
+     },
+     "label": null,
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "dark_set_theme": {
+     "guardar": null,
+     "ancla": "DIV",
+     "campo": null,
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(246, 241, 231)"
+     },
+     "label": null,
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "ok_dark_control_titulo_y_guardar": true,
+    "ok_dark_atras_bajo_guardar_o_bajo_el_selector": true,
+    "ok_dark_atras_en_text": true,
+    "ok_dark_atras_sin_cambios_vuelve_a_ajustes": true,
+    "ok_dark_rotulo_escondido_a_la_vista": true,
+    "ok_dark_control_lector_lee_el_rotulo": true,
+    "ok_dark_rotulo_sigue_para_el_lector": true,
+    "dark_malos": {
+     "atras": [],
+     "color": [],
+     "vuelve": [],
+     "rotulo": [],
+     "lector": [],
+     "arbol": [],
+     "control": []
+    },
+    "errores_dark": [],
+    "light_f_myname": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sName",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(37, 43, 58)"
+     },
+     "label": {
+      "texto": "Cómo te llamo",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "light_f_salary": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sSal",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(37, 43, 58)"
+     },
+     "label": {
+      "texto": "Lo que te llega al mes",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "light_f_hours": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sHrs",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(37, 43, 58)"
+     },
+     "label": {
+      "texto": "Horas que trabajás al mes",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "light_f_ess": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sEss",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(37, 43, 58)"
+     },
+     "label": {
+      "texto": "Lo básico al mes",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "light_f_payday": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sPay",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(37, 43, 58)"
+     },
+     "label": {
+      "texto": "Día de pago",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "light_f_fundm": {
+     "guardar": 634.203125,
+     "ancla": "BUTTON",
+     "campo": "sFund",
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(37, 43, 58)"
+     },
+     "label": {
+      "texto": "Ahorro al mes",
+      "w": 1,
+      "h": 1,
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "none",
+      "display": "block",
+      "visibility": "visible",
+      "ariaHidden": null,
+      "aLaVista": false
+     },
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "light_set_lang": {
+     "guardar": null,
+     "ancla": "DIV",
+     "campo": null,
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(37, 43, 58)"
+     },
+     "label": null,
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "light_set_theme": {
+     "guardar": null,
+     "ancla": "DIV",
+     "campo": null,
+     "atras": {
+      "top": 650.203125,
+      "texto": "Atrás",
+      "color": "rgb(37, 43, 58)"
+     },
+     "label": null,
+     "titulo": true,
+     "rotuloVisibleRepetido": 0,
+     "confirm": false
+    },
+    "ok_light_control_titulo_y_guardar": true,
+    "ok_light_atras_bajo_guardar_o_bajo_el_selector": true,
+    "ok_light_atras_en_text": true,
+    "ok_light_atras_sin_cambios_vuelve_a_ajustes": true,
+    "ok_light_rotulo_escondido_a_la_vista": true,
+    "ok_light_control_lector_lee_el_rotulo": true,
+    "ok_light_rotulo_sigue_para_el_lector": true,
+    "light_malos": {
+     "atras": [],
+     "color": [],
+     "vuelve": [],
+     "rotulo": [],
+     "lector": [],
+     "arbol": [],
+     "control": []
+    },
+    "errores_light": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u04",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 19.4,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_es_control_guardar_guarda": true,
+    "ok_en_control_guardar_guarda": true
+   },
+   "json": {
+    "caso": "u04",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "ok_es_textos_en_diccionario": true,
+    "es_pregunta": {
+     "abierta": true,
+     "texto": "¿Salir sin guardar?",
+     "botones": [
+      "Seguir aquí",
+      "Salir"
+     ]
+    },
+    "ok_es_pregunta_salir_sin_guardar": true,
+    "ok_es_botones_salir_y_seguir_aqui": true,
+    "es_campo_tras_seguir": {
+     "txt": "1,600,000",
+     "num": 1600000
+    },
+    "ok_es_seguir_aqui_deja_lo_escrito": true,
+    "es_tras_salir": {
+     "fila": {
+      "texto": "Lo que te llega al mes ₡1,450,000",
+      "val": "₡1,450,000"
+     },
+     "salary": 1450000,
+     "campo": false
+    },
+    "ok_es_salir_no_guarda_y_vuelve": true,
+    "ok_es_control_guardar_guarda": true,
+    "errores_es": [],
+    "ok_en_textos_en_diccionario": true,
+    "en_pregunta": {
+     "abierta": true,
+     "texto": "Leave without saving?",
+     "botones": [
+      "Stay",
+      "Leave"
+     ]
+    },
+    "ok_en_pregunta_salir_sin_guardar": true,
+    "ok_en_botones_salir_y_seguir_aqui": true,
+    "en_campo_tras_seguir": {
+     "txt": "1,600,000",
+     "num": 1600000
+    },
+    "ok_en_seguir_aqui_deja_lo_escrito": true,
+    "en_tras_salir": {
+     "fila": {
+      "texto": "What comes in each month ₡1,450,000",
+      "val": "₡1,450,000"
+     },
+     "salary": 1450000,
+     "campo": false
+    },
+    "ok_en_salir_no_guarda_y_vuelve": true,
+    "ok_en_control_guardar_guarda": true,
+    "errores_en": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u05",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 17.0,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_dark_control_borrar_todo_ultimo_y_rojo": true,
+    "ok_dark_control_fuera_de_ajustes_sigue_en_cta": true,
+    "ok_light_control_borrar_todo_ultimo_y_rojo": true,
+    "ok_light_control_fuera_de_ajustes_sigue_en_cta": true
+   },
+   "json": {
+    "caso": "u05",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "dark_mas": [
+     {
+      "t": "₡",
+      "cls": "chip on",
+      "color": "rgb(181, 198, 255)",
+      "act": "currency",
+      "top": 181
+     },
+     {
+      "t": "$",
+      "cls": "chip ",
+      "color": "rgb(246, 241, 231)",
+      "act": "currency",
+      "top": 181
+     },
+     {
+      "t": "€",
+      "cls": "chip ",
+      "color": "rgb(246, 241, 231)",
+      "act": "currency",
+      "top": 181
+     },
+     {
+      "t": "£",
+      "cls": "chip ",
+      "color": "rgb(246, 241, 231)",
+      "act": "currency",
+      "top": 181
+     },
+     {
+      "t": "MX$",
+      "cls": "chip ",
+      "color": "rgb(246, 241, 231)",
+      "act": "currency",
+      "top": 181
+     },
+     {
+      "t": "Tarjeta, préstamo y carro El de siempre:",
+      "cls": "row-btn",
+      "color": "rgb(246, 241, 231)",
+      "act": "demo-load",
+      "top": 470
+     },
+     {
+      "t": "Tarjeta cara Una tarjeta grande al 36 % ",
+      "cls": "row-btn",
+      "color": "rgb(246, 241, 231)",
+      "act": "demo-load",
+      "top": 568
+     },
+     {
+      "t": "Muchas deudas pequeñas Cinco deudas pequ",
+      "cls": "row-btn",
+      "color": "rgb(246, 241, 231)",
+      "act": "demo-load",
+      "top": 688
+     },
+     {
+      "t": "Hipoteca, carro y microcrédito Deudas gr",
+      "cls": "row-btn",
+      "color": "rgb(246, 241, 231)",
+      "act": "demo-load",
+      "top": 786
+     },
+     {
+      "t": "Pago apretado Apenas alcanza para los pa",
+      "cls": "row-btn",
+      "color": "rgb(246, 241, 231)",
+      "act": "demo-load",
+      "top": 885
+     },
+     {
+      "t": "Dos órdenes distintos La primera deuda e",
+      "cls": "row-btn",
+      "color": "rgb(246, 241, 231)",
+      "act": "demo-load",
+      "top": 983
+     },
+     {
+      "t": "Compras a cuotas Una tarjeta al 36 % y c",
+      "cls": "row-btn",
+      "color": "rgb(246, 241, 231)",
+      "act": "demo-load",
+      "top": 1082
+     },
+     {
+      "t": "Descargar respaldo",
+      "cls": "btn soft",
+      "color": "rgb(246, 241, 231)",
+      "act": "backup",
+      "top": 1324
+     },
+     {
+      "t": "Exportar pagos (CSV)",
+      "cls": "btn soft",
+      "color": "rgb(246, 241, 231)",
+      "act": "csv",
+      "top": 1324
+     },
+     {
+      "t": "Restaurar un respaldo",
+      "cls": "btn soft wide",
+      "color": "rgb(246, 241, 231)",
+      "act": "restore",
+      "top": 1415
+     },
+     {
+      "t": "Ver el recorrido otra vez",
+      "cls": "btn soft wide",
+      "color": "rgb(246, 241, 231)",
+      "act": "tour",
+      "top": 1483
+     },
+     {
+      "t": "Atrás",
+      "cls": "btn soft wide",
+      "color": "rgb(246, 241, 231)",
+      "act": "sheet-back",
+      "top": 1551
+     },
+     {
+      "t": "Borrar todo y empezar de cero",
+      "cls": "door danger",
+      "color": "rgb(240, 138, 130)",
+      "act": "reset",
+      "top": 1626
+     }
+    ],
+    "ok_dark_control_borrar_todo_ultimo_y_rojo": true,
+    "ok_dark_mas_atras_justo_antes_de_borrar_todo": true,
+    "ok_dark_mas_atras_en_text": true,
+    "ok_dark_mas_secundarios_en_text": true,
+    "ok_dark_mas_atras_vuelve_a_ajustes": true,
+    "dark_respaldo": [
+     {
+      "t": "Activar respaldo automático",
+      "cls": "btn wide",
+      "color": "rgb(32, 43, 82)",
+      "act": "sync-on",
+      "top": 515
+     },
+     {
+      "t": "Tengo un código o una clave",
+      "cls": "btn soft wide",
+      "color": "rgb(246, 241, 231)",
+      "act": "sync-join",
+      "top": 582
+     },
+     {
+      "t": "Atrás",
+      "cls": "btn soft wide",
+      "color": "rgb(246, 241, 231)",
+      "act": "sheet-back",
+      "top": 650
+     }
+    ],
+    "ok_dark_respaldo_atras_de_ultimo": true,
+    "ok_dark_respaldo_atras_en_text": true,
+    "ok_dark_respaldo_secundarios_en_text": true,
+    "ok_dark_respaldo_atras_vuelve_a_ajustes": true,
+    "dark_fuera_de_ajustes": [
+     "rgb(181, 198, 255)",
+     "rgb(181, 198, 255)"
+    ],
+    "ok_dark_control_fuera_de_ajustes_sigue_en_cta": true,
+    "errores_dark": [],
+    "light_mas": [
+     {
+      "t": "₡",
+      "cls": "chip on",
+      "color": "rgb(48, 77, 181)",
+      "act": "currency",
+      "top": 181
+     },
+     {
+      "t": "$",
+      "cls": "chip ",
+      "color": "rgb(37, 43, 58)",
+      "act": "currency",
+      "top": 181
+     },
+     {
+      "t": "€",
+      "cls": "chip ",
+      "color": "rgb(37, 43, 58)",
+      "act": "currency",
+      "top": 181
+     },
+     {
+      "t": "£",
+      "cls": "chip ",
+      "color": "rgb(37, 43, 58)",
+      "act": "currency",
+      "top": 181
+     },
+     {
+      "t": "MX$",
+      "cls": "chip ",
+      "color": "rgb(37, 43, 58)",
+      "act": "currency",
+      "top": 181
+     },
+     {
+      "t": "Tarjeta, préstamo y carro El de siempre:",
+      "cls": "row-btn",
+      "color": "rgb(37, 43, 58)",
+      "act": "demo-load",
+      "top": 470
+     },
+     {
+      "t": "Tarjeta cara Una tarjeta grande al 36 % ",
+      "cls": "row-btn",
+      "color": "rgb(37, 43, 58)",
+      "act": "demo-load",
+      "top": 568
+     },
+     {
+      "t": "Muchas deudas pequeñas Cinco deudas pequ",
+      "cls": "row-btn",
+      "color": "rgb(37, 43, 58)",
+      "act": "demo-load",
+      "top": 688
+     },
+     {
+      "t": "Hipoteca, carro y microcrédito Deudas gr",
+      "cls": "row-btn",
+      "color": "rgb(37, 43, 58)",
+      "act": "demo-load",
+      "top": 786
+     },
+     {
+      "t": "Pago apretado Apenas alcanza para los pa",
+      "cls": "row-btn",
+      "color": "rgb(37, 43, 58)",
+      "act": "demo-load",
+      "top": 885
+     },
+     {
+      "t": "Dos órdenes distintos La primera deuda e",
+      "cls": "row-btn",
+      "color": "rgb(37, 43, 58)",
+      "act": "demo-load",
+      "top": 983
+     },
+     {
+      "t": "Compras a cuotas Una tarjeta al 36 % y c",
+      "cls": "row-btn",
+      "color": "rgb(37, 43, 58)",
+      "act": "demo-load",
+      "top": 1082
+     },
+     {
+      "t": "Descargar respaldo",
+      "cls": "btn soft",
+      "color": "rgb(37, 43, 58)",
+      "act": "backup",
+      "top": 1324
+     },
+     {
+      "t": "Exportar pagos (CSV)",
+      "cls": "btn soft",
+      "color": "rgb(37, 43, 58)",
+      "act": "csv",
+      "top": 1324
+     },
+     {
+      "t": "Restaurar un respaldo",
+      "cls": "btn soft wide",
+      "color": "rgb(37, 43, 58)",
+      "act": "restore",
+      "top": 1415
+     },
+     {
+      "t": "Ver el recorrido otra vez",
+      "cls": "btn soft wide",
+      "color": "rgb(37, 43, 58)",
+      "act": "tour",
+      "top": 1483
+     },
+     {
+      "t": "Atrás",
+      "cls": "btn soft wide",
+      "color": "rgb(37, 43, 58)",
+      "act": "sheet-back",
+      "top": 1551
+     },
+     {
+      "t": "Borrar todo y empezar de cero",
+      "cls": "door danger",
+      "color": "rgb(179, 38, 30)",
+      "act": "reset",
+      "top": 1626
+     }
+    ],
+    "ok_light_control_borrar_todo_ultimo_y_rojo": true,
+    "ok_light_mas_atras_justo_antes_de_borrar_todo": true,
+    "ok_light_mas_atras_en_text": true,
+    "ok_light_mas_secundarios_en_text": true,
+    "ok_light_mas_atras_vuelve_a_ajustes": true,
+    "light_respaldo": [
+     {
+      "t": "Activar respaldo automático",
+      "cls": "btn wide",
+      "color": "rgb(246, 241, 231)",
+      "act": "sync-on",
+      "top": 515
+     },
+     {
+      "t": "Tengo un código o una clave",
+      "cls": "btn soft wide",
+      "color": "rgb(37, 43, 58)",
+      "act": "sync-join",
+      "top": 582
+     },
+     {
+      "t": "Atrás",
+      "cls": "btn soft wide",
+      "color": "rgb(37, 43, 58)",
+      "act": "sheet-back",
+      "top": 650
+     }
+    ],
+    "ok_light_respaldo_atras_de_ultimo": true,
+    "ok_light_respaldo_atras_en_text": true,
+    "ok_light_respaldo_secundarios_en_text": true,
+    "ok_light_respaldo_atras_vuelve_a_ajustes": true,
+    "light_fuera_de_ajustes": [
+     "rgb(48, 77, 181)",
+     "rgb(48, 77, 181)"
+    ],
+    "ok_light_control_fuera_de_ajustes_sigue_en_cta": true,
+    "errores_light": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u06",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 12.2,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_control_hoja_abierta": true,
+    "ok_control_la_hoja_larga_se_desliza_por_dentro": true
+   },
+   "json": {
+    "caso": "u06",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "al_abrir": {
+     "candado": {
+      "pos": "fixed",
+      "top": -250,
+      "topRaw": "-250px",
+      "scrollY": 0,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "ref": [
+      364.515625,
+      364.515625
+     ]
+    },
+    "ok_control_hoja_abierta": true,
+    "ok_body_fijo_con_top_menos_Y": true,
+    "ok_al_fijar_no_salta": true,
+    "dedo": {
+     "como": "dedo",
+     "de": 680,
+     "a": 380,
+     "ref": 364.515625,
+     "candado": {
+      "pos": "fixed",
+      "top": -250,
+      "topRaw": "-250px",
+      "scrollY": 0,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "hoja": true
+    },
+    "ok_dedo_sobre_la_hoja_no_mueve_lo_de_atras": true,
+    "rueda": 364.515625,
+    "ok_rueda_no_mueve_lo_de_atras": true,
+    "ok_sigue_fijo": true,
+    "al_cerrar": {
+     "candado": {
+      "pos": "static",
+      "top": 0,
+      "topRaw": "auto",
+      "scrollY": 250,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "ref": 364.515625
+    },
+    "ok_cerrada_y_en_Y": true,
+    "ok_suelto_en_Y_y_sin_salto": true,
+    "errores": [],
+    "hoja_larga": {
+     "antes": [
+      850,
+      510,
+      0
+     ],
+     "despues": 340
+    },
+    "ok_control_la_hoja_larga_se_desliza_por_dentro": true,
+    "errores_hoja_larga": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u07",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 22.6,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_control_confirm_sobre_hoja_y_cancelar_deja_la_hoja": true,
+    "ok_anidadas_pagando_control": true,
+    "ok_anidadas_sin_pagar_control": true
+   },
+   "json": {
+    "caso": "u07",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "Y_deudas": 1124,
+    "ok_precondicion_pagina_bajada": true,
+    "deudas": {
+     "hoja": {
+      "pos": "fixed",
+      "top": -1124,
+      "topRaw": "-1124px",
+      "scrollY": 0,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "hoja_y_confirm": {
+      "pos": "fixed",
+      "top": -1124,
+      "topRaw": "-1124px",
+      "scrollY": 0,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "hoja_tras_cancelar": {
+      "pos": "fixed",
+      "top": -1124,
+      "topRaw": "-1124px",
+      "scrollY": 0,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "nada": {
+      "pos": "static",
+      "top": 0,
+      "topRaw": "auto",
+      "scrollY": 1124,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     }
+    },
+    "ok_control_confirm_sobre_hoja_y_cancelar_deja_la_hoja": true,
+    "ok_hoja_fija": true,
+    "ok_hoja_y_confirm_fija": true,
+    "ok_contador_tras_cancelar_sigue_fija": true,
+    "ok_al_cerrar_la_hoja_suelta_en_Y": true,
+    "Y_progreso": 730,
+    "progreso": {
+     "confirm": {
+      "pos": "fixed",
+      "top": -730,
+      "topRaw": "-730px",
+      "scrollY": 0,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "nada": {
+      "pos": "static",
+      "top": 0,
+      "topRaw": "auto",
+      "scrollY": 730,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     }
+    },
+    "ok_precondicion_confirm_sola": true,
+    "ok_confirm_sola_fija": true,
+    "ok_confirm_sola_suelta_en_Y": true,
+    "errores": [],
+    "anidadas_pagando": {
+     "Y": 250,
+     "encima": {
+      "pos": "fixed",
+      "top": -250,
+      "topRaw": "-250px",
+      "scrollY": 0,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "al_final": {
+      "pos": "static",
+      "top": 0,
+      "topRaw": "auto",
+      "scrollY": 250,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "pagos": 1
+    },
+    "ok_anidadas_pagando_control": true,
+    "ok_anidadas_pagando_fija_y_suelta_en_Y": true,
+    "errores_anidadas_pagando": [],
+    "anidadas_sin_pagar": {
+     "Y": 250,
+     "encima": {
+      "pos": "fixed",
+      "top": -250,
+      "topRaw": "-250px",
+      "scrollY": 0,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "al_final": {
+      "pos": "static",
+      "top": 0,
+      "topRaw": "auto",
+      "scrollY": 250,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "pagos": 0
+    },
+    "ok_anidadas_sin_pagar_control": true,
+    "ok_anidadas_sin_pagar_fija_y_suelta_en_Y": true,
+    "errores_anidadas_sin_pagar": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u08",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 5.8,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_control_senales_no_cierran_la_hoja": true
+   },
+   "json": {
+    "caso": "u08",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "ok_control_senales_no_cierran_la_hoja": true,
+    "ok_fija_con_la_hoja": true,
+    "ok_con_la_hoja_abierta_sigue_fija_tras_las_senales": true,
+    "candados": {
+     "abierta": {
+      "pos": "fixed",
+      "top": -250,
+      "topRaw": "-250px",
+      "scrollY": 0,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "abierta_senales": {
+      "pos": "fixed",
+      "top": -250,
+      "topRaw": "-250px",
+      "scrollY": 0,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "cierre_perdido": {
+      "pos": "fixed",
+      "top": -250,
+      "topRaw": "-250px",
+      "scrollY": 0,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     },
+     "tras_senales": {
+      "pos": "static",
+      "top": 0,
+      "topRaw": "auto",
+      "scrollY": 250,
+      "htmlOverflow": "visible",
+      "bodyOverflow": "visible"
+     }
+    },
+    "ok_seguro_suelta_en_Y": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u09",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 8.0,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_control_nada_se_mueve": true
+   },
+   "json": {
+    "caso": "u09",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "paso": 0,
+    "ok_precondicion_recorrido_abierto": true,
+    "candado_paso1": {
+     "pos": "fixed",
+     "top": -601,
+     "topRaw": "-601px",
+     "scrollY": 0,
+     "htmlOverflow": "visible",
+     "bodyOverflow": "visible"
+    },
+    "ok_body_fijo_en_el_paso": true,
+    "iluminado": {
+     "como": "dedo",
+     "antes": 13.515625,
+     "tras_dedo": 13.515625,
+     "tras_rueda": 13.515625
+    },
+    "ok_control_nada_se_mueve": true,
+    "touchmove_defaultPrevented": false,
+    "ok_no_usa_touchmove_preventDefault": true,
+    "ok_sigue_fijo": true,
+    "candado_tras_saltar": {
+     "pos": "static",
+     "top": 0,
+     "topRaw": "auto",
+     "scrollY": 0,
+     "htmlOverflow": "visible",
+     "bodyOverflow": "visible"
+    },
+    "ok_saltar_suelta": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u10",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 13.0,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_control_llega_al_paso_2": true,
+    "ok_control_viaja": true
+   },
+   "json": {
+    "caso": "u10",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "ok_control_llega_al_paso_2": true,
+    "viaje": {
+     "ini": 240,
+     "fin": 784,
+     "ms": 544,
+     "px": 383.0
+    },
+    "ok_control_viaja": true,
+    "ok_viaje_450_a_700_ms": true,
+    "max_marco_en_viaje": 0,
+    "max_tarjeta_en_viaje": 0,
+    "ok_marco_apagado_en_el_viaje": true,
+    "ok_tarjeta_apagada_en_el_viaje": true,
+    "info_capa_en_viaje": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "encendido": {
+     "empieza": 816,
+     "completo": 992,
+     "intermedios": [
+      0.083,
+      0.167,
+      0.25,
+      0.333,
+      0.416,
+      0.5,
+      0.583,
+      0.666,
+      0.75,
+      0.833,
+      0.916
+     ]
+    },
+    "ok_enciende_con_fundido_de_0_2_s": true,
+    "ok_tarjeta_se_enciende_al_llegar": true,
+    "muestras": [
+     [
+      28,
+      -368.6,
+      1,
+      1
+     ],
+     [
+      34,
+      -368.6,
+      1,
+      1
+     ],
+     [
+      50,
+      -368.6,
+      1,
+      1
+     ],
+     [
+      64,
+      -368.6,
+      1,
+      1
+     ],
+     [
+      86,
+      -368.6,
+      1,
+      0
+     ],
+     [
+      97,
+      -368.6,
+      1,
+      0
+     ],
+     [
+      113,
+      -368.6,
+      0.861,
+      0
+     ],
+     [
+      128,
+      -368.6,
+      0.722,
+      0
+     ],
+     [
+      144,
+      -368.6,
+      0.584,
+      0
+     ],
+     [
+      161,
+      -368.6,
+      0.445,
+      0
+     ],
+     [
+      176,
+      -368.6,
+      0.305,
+      0
+     ],
+     [
+      192,
+      -368.6,
+      0.166,
+      0
+     ],
+     [
+      208,
+      -368.6,
+      0.028,
+      0
+     ],
+     [
+      224,
+      -368.6,
+      0,
+      0
+     ],
+     [
+      240,
+      -368.6,
+      0,
+      0
+     ],
+     [
+      256,
+      -366.6,
+      0,
+      0
+     ],
+     [
+      273,
+      -363.6,
+      0,
+      0
+     ],
+     [
+      288,
+      -357.6,
+      0,
+      0
+     ],
+     [
+      305,
+      -350.6,
+      0,
+      0
+     ],
+     [
+      321,
+      -339.6,
+      0,
+      0
+     ],
+     [
+      336,
+      -328.6,
+      0,
+      0
+     ],
+     [
+      353,
+      -315.6,
+      0,
+      0
+     ],
+     [
+      368,
+      -300.6,
+      0,
+      0
+     ],
+     [
+      385,
+      -286.6,
+      0,
+      0
+     ],
+     [
+      400,
+      -272.6,
+      0,
+      0
+     ],
+     [
+      417,
+      -259.6,
+      0,
+      0
+     ],
+     [
+      432,
+      -244.6,
+      0,
+      0
+     ],
+     [
+      448,
+      -231.6,
+      0,
+      0
+     ],
+     [
+      464,
+      -217.6,
+      0,
+      0
+     ],
+     [
+      480,
+      -203.6,
+      0,
+      0
+     ],
+     [
+      496,
+      -190.6,
+      0,
+      0
+     ],
+     [
+      512,
+      -176.6,
+      0,
+      0
+     ],
+     [
+      528,
+      -162.6,
+      0,
+      0
+     ],
+     [
+      544,
+      -148.6,
+      0,
+      0
+     ],
+     [
+      560,
+      -133.6,
+      0,
+      0
+     ],
+     [
+      576,
+      -120.6,
+      0,
+      0
+     ],
+     [
+      593,
+      -106.6,
+      0,
+      0
+     ],
+     [
+      608,
+      -91.6,
+      0,
+      0
+     ],
+     [
+      624,
+      -78.6,
+      0,
+      0
+     ],
+     [
+      641,
+      -64.6,
+      0,
+      0
+     ],
+     [
+      656,
+      -49.6,
+      0,
+      0
+     ],
+     [
+      672,
+      -36.6,
+      0,
+      0
+     ],
+     [
+      688,
+      -23.6,
+      0,
+      0
+     ],
+     [
+      704,
+      -12.6,
+      0,
+      0
+     ],
+     [
+      721,
+      -2.6,
+      0,
+      0
+     ],
+     [
+      736,
+      5.4,
+      0,
+      0
+     ],
+     [
+      753,
+      9.4,
+      0,
+      0
+     ],
+     [
+      769,
+      13.4,
+      0,
+      0
+     ],
+     [
+      784,
+      14.4,
+      0,
+      0
+     ],
+     [
+      800,
+      14.4,
+      0,
+      0
+     ],
+     [
+      816,
+      14.4,
+      0.083,
+      0.135
+     ],
+     [
+      833,
+      14.4,
+      0.167,
+      0.26
+     ],
+     [
+      848,
+      14.4,
+      0.25,
+      0.378
+     ],
+     [
+      865,
+      14.4,
+      0.333,
+      0.488
+     ],
+     [
+      880,
+      14.4,
+      0.416,
+      0.59
+     ],
+     [
+      896,
+      14.4,
+      0.5,
+      0.684
+     ],
+     [
+      912,
+      14.4,
+      0.583,
+      0.769
+     ],
+     [
+      929,
+      14.4,
+      0.666,
+      0.844
+     ],
+     [
+      945,
+      14.4,
+      0.75,
+      0.907
+     ],
+     [
+      960,
+      14.4,
+      0.833,
+      0.955
+     ],
+     [
+      976,
+      14.4,
+      0.916,
+      0.988
+     ],
+     [
+      992,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1009,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1024,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1041,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1056,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1073,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1088,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1105,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1120,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1136,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1152,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1168,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1184,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1200,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1217,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1232,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1248,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1264,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1280,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1296,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1312,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1328,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1344,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1360,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1377,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1392,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1408,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1424,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1440,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1457,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1472,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1489,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1504,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1520,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1536,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1552,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1568,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1584,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1600,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1616,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1633,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1648,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1665,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1680,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1697,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1712,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1729,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1744,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1760,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1776,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1792,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1809,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1824,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1841,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1856,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1872,
+      14.4,
+      1,
+      1
+     ],
+     [
+      1888,
+      14.4,
+      1,
+      1
+     ]
+    ],
+    "errores": [],
+    "mitad_del_viaje": {
+     "claros": 0.0,
+     "tops": [
+      -368.59375,
+      -365.59375,
+      -237.59375,
+      14.40625
+     ],
+     "moviendo": true
+    },
+    "ok_todo_oscuro_a_mitad_del_viaje": true,
+    "errores_mitad": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u11",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 15.2,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_p0_control_saltar_cierra": true,
+    "ok_p2_control_saltar_cierra": true
+   },
+   "json": {
+    "caso": "u11",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "p0_paso": 0,
+    "ok_p0_control_saltar_cierra": true,
+    "p0_fundido": {
+     "toque_ms": 77,
+     "ms_hasta_irse": 200,
+     "intermedios": [
+      0.88,
+      0.76,
+      0.65,
+      0.55,
+      0.46,
+      0.37,
+      0.28,
+      0.21,
+      0.14,
+      0.09
+     ],
+     "primeras": [
+      [
+       5,
+       1,
+       1
+      ],
+      [
+       25,
+       1,
+       1
+      ],
+      [
+       38,
+       1,
+       1
+      ],
+      [
+       52,
+       1,
+       1
+      ],
+      [
+       68,
+       1,
+       1
+      ],
+      [
+       86,
+       1,
+       1
+      ],
+      [
+       101,
+       1,
+       1
+      ],
+      [
+       116,
+       0.877,
+       0.877
+      ],
+      [
+       132,
+       0.762,
+       0.762
+      ],
+      [
+       149,
+       0.654,
+       0.654
+      ],
+      [
+       164,
+       0.551,
+       0.551
+      ],
+      [
+       181,
+       0.455,
+       0.455
+      ],
+      [
+       196,
+       0.366,
+       0.366
+      ],
+      [
+       212,
+       0.283,
+       0.283
+      ],
+      [
+       228,
+       0.209,
+       0.209
+      ],
+      [
+       245,
+       0.144,
+       0.144
+      ],
+      [
+       260,
+       0.088,
+       0.088
+      ],
+      [
+       277,
+       0.044,
+       0.044
+      ],
+      [
+       293,
+       0.014,
+       0.014
+      ],
+      [
+       309,
+       0.014,
+       0.014
+      ]
+     ]
+    },
+    "ok_p0_fundido_con_cuadros_intermedios": true,
+    "ok_p0_se_va_en_400_ms": true,
+    "ok_p0_fundido_no_mas_corto_que_150_ms": true,
+    "p0_salto_max_px": [
+     104.0,
+     601.0
+    ],
+    "ok_p0_sin_salto_de_golpe": true,
+    "ok_p0_suelta_el_candado": true,
+    "errores_p0": [],
+    "p2_paso": 2,
+    "ok_p2_control_saltar_cierra": true,
+    "p2_fundido": {
+     "toque_ms": 41,
+     "ms_hasta_irse": 200,
+     "intermedios": [
+      0.88,
+      0.76,
+      0.65,
+      0.55,
+      0.46,
+      0.37,
+      0.28,
+      0.21,
+      0.14,
+      0.09
+     ],
+     "primeras": [
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       18,
+       1,
+       1
+      ],
+      [
+       33,
+       1,
+       1
+      ],
+      [
+       49,
+       1,
+       1
+      ],
+      [
+       65,
+       1,
+       1
+      ],
+      [
+       81,
+       0.877,
+       0.877
+      ],
+      [
+       97,
+       0.762,
+       0.762
+      ],
+      [
+       113,
+       0.653,
+       0.653
+      ],
+      [
+       130,
+       0.551,
+       0.551
+      ],
+      [
+       145,
+       0.455,
+       0.455
+      ],
+      [
+       162,
+       0.366,
+       0.366
+      ],
+      [
+       177,
+       0.283,
+       0.283
+      ],
+      [
+       193,
+       0.209,
+       0.209
+      ],
+      [
+       209,
+       0.144,
+       0.144
+      ],
+      [
+       225,
+       0.088,
+       0.088
+      ],
+      [
+       241,
+       0.044,
+       0.044
+      ],
+      [
+       257,
+       0.014,
+       0.014
+      ],
+      [
+       273,
+       0.014,
+       0.014
+      ],
+      [
+       289,
+       0,
+       0
+      ],
+      [
+       305,
+       0,
+       0
+      ]
+     ]
+    },
+    "ok_p2_fundido_con_cuadros_intermedios": true,
+    "ok_p2_se_va_en_400_ms": true,
+    "ok_p2_fundido_no_mas_corto_que_150_ms": true,
+    "p2_salto_max_px": [
+     156.0,
+     859.0
+    ],
+    "ok_p2_sin_salto_de_golpe": true,
+    "ok_p2_suelta_el_candado": true,
+    "errores_p2": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u12",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 30.1,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_control_paso_2": true
+   },
+   "json": {
+    "caso": "u12",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "ok_control_paso_2": true,
+    "marco_y_tarjeta": {
+     "hueco": {
+      "top": 5,
+      "bottom": 306,
+      "left": 11,
+      "right": 379,
+      "w": 368,
+      "h": 301
+     },
+     "tarjeta": {
+      "top": 14.40625,
+      "bottom": 296.515625,
+      "left": 20,
+      "right": 370,
+      "w": 350,
+      "h": 282.109375
+     }
+    },
+    "ok_ilumina_la_tarjeta_entera": true,
+    "ok_texto_es": true,
+    "circulo_al_abrir": {
+     "tipo": "elemento",
+     "id": null,
+     "cls": "tour-tap",
+     "w": 45.29563903808594,
+     "h": 45.29563903808594,
+     "cx": 7.62939453125e-06,
+     "cy": -0.00780487060546875,
+     "fondo": "rgba(140, 144, 152, 0.55)",
+     "opacidad": 0.62088,
+     "transform": "matrix(0.984688, 0, 0, 0.984688, 0, 0)",
+     "anim": 1,
+     "pe": "none",
+     "opacidadTotal": 0.62088,
+     "translucido": true,
+     "gris": true,
+     "hay": true,
+     "boton": true
+    },
+    "ok_hay_circulo_sobre_ya_pague": true,
+    "ok_circulo_gris_translucido": true,
+    "ok_circulo_no_se_toca": true,
+    "muestras_tarde": [
+     [
+      "matrix(0.78, 0, 0, 0.78, 0, 0)",
+      0.9,
+      1
+     ],
+     [
+      "matrix(0.780708, 0, 0, 0.780708, 0, 0)",
+      0.899,
+      1
+     ],
+     [
+      "matrix(0.818797, 0, 0, 0.818797, 0, 0)",
+      0.838,
+      1
+     ],
+     [
+      "matrix(0.928672, 0, 0, 0.928672, 0, 0)",
+      0.661,
+      1
+     ],
+     [
+      "matrix(1.02076, 0, 0, 1.02076, 0, 0)",
+      0.513,
+      1
+     ],
+     [
+      "matrix(1.05923, 0, 0, 1.05923, 0, 0)",
+      0.451,
+      1
+     ],
+     [
+      "matrix(1.05397, 0, 0, 1.05397, 0, 0)",
+      0.465,
+      1
+     ],
+     [
+      "matrix(1.03579, 0, 0, 1.03579, 0, 0)",
+      0.511,
+      1
+     ]
+    ],
+    "ok_toca_al_abrir": true,
+    "ok_sigue_tocando_despues_de_6_s": true,
+    "tras_el_toque": [
+     [
+      "none",
+      1,
+      0
+     ],
+     [
+      "none",
+      1,
+      0
+     ],
+     [
+      "none",
+      1,
+      0
+     ],
+     [
+      "none",
+      1,
+      0
+     ],
+     [
+      "none",
+      1,
+      0
+     ],
+     [
+      "none",
+      1,
+      0
+     ]
+    ],
+    "ok_deja_de_latir_al_primer_toque": true,
+    "errores": [],
+    "ok_texto_en": true,
+    "errores_en": [],
+    "info_reducir_paso": 1,
+    "circulo_reducir": {
+     "tipo": "elemento",
+     "id": null,
+     "cls": "tour-tap",
+     "w": 46,
+     "h": 46,
+     "cx": 0,
+     "cy": -0.0078125,
+     "fondo": "rgba(140, 144, 152, 0.55)",
+     "opacidad": 1,
+     "transform": "none",
+     "anim": 0,
+     "pe": "none",
+     "opacidadTotal": 1,
+     "translucido": true,
+     "gris": true,
+     "hay": true,
+     "boton": true
+    },
+    "ok_reducir_movimiento_circulo_quieto": true,
+    "errores_reducir": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u13",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 24.2,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_control_con_cada_uno_en_false_llega_al_paso_2": true
+   },
+   "json": {
+    "caso": "u13",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "ok_SW_QUIETA_existe_en_true": true,
+    "SW_QUIETA_candado": {
+     "pos": "static",
+     "top": 0,
+     "topRaw": "auto",
+     "scrollY": 601,
+     "htmlOverflow": "visible",
+     "bodyOverflow": "visible"
+    },
+    "ok_SW_QUIETA_false_vuelve_a_lo_de_antes": true,
+    "info_SW_QUIETA_texto_paso2": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "errores_SW_QUIETA": [],
+    "ok_SW_VIAJE_existe_en_true": true,
+    "SW_VIAJE_viaje": {
+     "ini": 76,
+     "fin": 360,
+     "ms": 284,
+     "px": 383.0
+    },
+    "ok_SW_VIAJE_false_vuelve_a_lo_de_antes": true,
+    "info_SW_VIAJE_texto_paso2": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "errores_SW_VIAJE": [],
+    "ok_SW_ACLARA_existe_en_true": true,
+    "SW_ACLARA_rects": {
+     "hueco": {
+      "top": 5,
+      "bottom": 75,
+      "left": 34,
+      "right": 356,
+      "w": 322,
+      "h": 70
+     },
+     "boton": {
+      "top": 13.71875,
+      "bottom": 65.515625,
+      "left": 43,
+      "right": 347,
+      "w": 304,
+      "h": 51.796875
+     },
+     "tarjeta": {
+      "top": -141.59375,
+      "bottom": 140.515625,
+      "left": 20,
+      "right": 370,
+      "w": 350,
+      "h": 282.109375
+     }
+    },
+    "ok_SW_ACLARA_false_vuelve_a_lo_de_antes": true,
+    "info_SW_ACLARA_texto_paso2": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "errores_SW_ACLARA": [],
+    "ok_SW_PUNTITO_existe_en_true": true,
+    "SW_PUNTITO_circulo": {
+     "boton": true,
+     "hay": false
+    },
+    "ok_SW_PUNTITO_false_vuelve_a_lo_de_antes": true,
+    "info_SW_PUNTITO_texto_paso2": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "errores_SW_PUNTITO": [],
+    "ok_control_con_cada_uno_en_false_llega_al_paso_2": true,
+    "info_copias_probadas": 4,
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u14",
+   "ok": false,
+   "codigo": 1,
+   "segundos": 32.2,
+   "falla_por": "valor",
+   "ok_falsas": [
+    "ok_a_abre_al_soltar"
+   ],
+   "controles": {
+    "ok_control_sin_dedo_abre": true,
+    "ok_control_el_arrastre_deja_tu_plan_fuera": true
+   },
+   "json": {
+    "caso": "u14",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "ok_control_sin_dedo_abre": true,
+    "errores_control": [],
+    "a_abrio_con_dedo_ms": null,
+    "ok_a_no_abre_con_el_dedo": true,
+    "a_tras_soltar_ms": null,
+    "ok_a_abre_al_soltar": false,
+    "errores_a": [],
+    "b_abrio_ms_desde_la_pestana": 6116,
+    "ok_b_abre_a_los_6_s": true,
+    "errores_b": [],
+    "control_c_fuera": true,
+    "control_c_pos": [
+     585,
+     -78.984375
+    ],
+    "ok_control_el_arrastre_deja_tu_plan_fuera": true,
+    "errores_control_c": [],
+    "c": {
+     "fuera_al_soltar": true,
+     "abierto_antes_de_soltar": false,
+     "abrio": 19,
+     "iluminado": {
+      "top": 14.015625,
+      "bottom": 269.84375,
+      "ih": 724
+     }
+    },
+    "ok_c_precondicion_quedo_fuera_con_el_dedo": true,
+    "ok_c_al_abrir_lo_trae": true,
+    "errores_c": [],
+    "ok_SW_APOYADO_existe_en_true": true,
+    "ok_SW_APOYADO_false_abre_con_el_dedo": true,
+    "errores_sw": [],
+    "_resultado": "FALLA: ok_a_abre_al_soltar"
+   },
+   "error": "Traceback (most recent call last):\n  File \"/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/tui/u14.py\", line 101, in <module>\n    correr('u14', caso)\n    ~~~~~~^^^^^^^^^^^^^\n  File \"/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/tui/_tui.py\", line 384, in correr\n    asyncio.run(principal())\n    ~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/asyncio/runners.py\", line 196, in run\n    return runner.run(main)\n           ~~~~~~~~~~^^^^^^\n  File \"/usr/lib/python3.13/asyncio/runners.py\", line 119, in run\n    return self._loop.run_until_complete(task)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/lib/python3.13/asyncio/base_events.py\", line 726, in run_until_complete\n    return future.result()\n           ~~~~~~~~~~~~~^^\n  File \"/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/tui/_tui.py\", line 383, in principal\n    assert not malos, nombre + ' falla: ' + ', '.join(malos)\n           ^^^^^^^^^\nAssertionError: u14 falla: ok_a_abre_al_soltar"
+  },
+  {
+   "id": "u15",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 64.8,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_control_la_hoja_abre_y_paga_o_no": true
+   },
+   "json": {
+    "caso": "u15",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "390x664_sin_pagar": {
+     "antes": 396.515625,
+     "primeros": [
+      396.5,
+      396.5,
+      396.5
+     ],
+     "salto_max": 21.0,
+     "paso": 2,
+     "pagos": 0
+    },
+    "errores_390x664_sin_pagar": [],
+    "390x664_anotando": {
+     "antes": 396.515625,
+     "primeros": [
+      396.5,
+      396.5,
+      396.5
+     ],
+     "salto_max": 23.0,
+     "paso": 2,
+     "pagos": 1
+    },
+    "errores_390x664_anotando": [],
+    "320x568_sin_pagar": {
+     "antes": 417.515625,
+     "primeros": [
+      417.5,
+      417.5,
+      417.5
+     ],
+     "salto_max": 22.0,
+     "paso": 2,
+     "pagos": 0
+    },
+    "errores_320x568_sin_pagar": [],
+    "320x568_anotando": {
+     "antes": 417.515625,
+     "primeros": [
+      417.5,
+      417.5,
+      417.5
+     ],
+     "salto_max": 25.0,
+     "paso": 2,
+     "pagos": 1
+    },
+    "errores_320x568_anotando": [],
+    "430x751_sin_pagar": {
+     "antes": 396.515625,
+     "primeros": [
+      396.5,
+      396.5,
+      396.5
+     ],
+     "salto_max": 21.0,
+     "paso": 2,
+     "pagos": 0
+    },
+    "errores_430x751_sin_pagar": [],
+    "430x751_anotando": {
+     "antes": 396.515625,
+     "primeros": [
+      396.5,
+      396.5,
+      396.5
+     ],
+     "salto_max": 22.0,
+     "paso": 2,
+     "pagos": 1
+    },
+    "errores_430x751_anotando": [],
+    "ok_control_la_hoja_abre_y_paga_o_no": true,
+    "ok_la_pagina_se_queda_donde_estaba": true,
+    "donde_brinca": [],
+    "ok_SW_BRINCO_existe_en_true": true,
+    "sw_false": {
+     "antes": 396.515625,
+     "primeros": [
+      396.5,
+      396.5,
+      396.5
+     ],
+     "salto_max": 218.0,
+     "paso": 2,
+     "pagos": 0
+    },
+    "errores_sw_false": [],
+    "ok_SW_BRINCO_false_vuelve_a_lo_de_antes": true,
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u16",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 18.3,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_control_desde_hoy_sigue_animando": true
+   },
+   "json": {
+    "caso": "u16",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "info_hay_startViewTransition": true,
+    "desde_la_hoja": {
+     "llamadas": [],
+     "hoja_abierta_al_final": true,
+     "pagos": 1
+    },
+    "ok_precondicion_pago_anotado_y_vuelve_a_la_hoja_del_mes": true,
+    "ok_no_anima_con_algo_abierto": true,
+    "desde_hoy": [
+     {
+      "hoja": false,
+      "confirm": false,
+      "recorrido": false
+     }
+    ],
+    "ok_control_desde_hoy_sigue_animando": true,
+    "errores": [],
+    "desde_el_recorrido": {
+     "paso": 1,
+     "hoja": true,
+     "llamadas": [
+      {
+       "hoja": false,
+       "confirm": false,
+       "recorrido": false
+      }
+     ],
+     "pagos": 1
+    },
+    "ok_precondicion_recorrido_paso_2_y_pago": true,
+    "ok_guarda_no_anima_con_el_recorrido_abierto": true,
+    "errores_recorrido": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u17",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 18.5,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_control_el_pago_trae_un_logro": true
+   },
+   "json": {
+    "caso": "u17",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "con_la_hoja": [
+     [
+      315,
+      "Pago anotado. 13 horas a casa."
+     ]
+    ],
+    "tras_cerrar": [
+     [
+      2,
+      "Logro nuevo: Primer pago anotado"
+     ]
+    ],
+    "hoja_abierta_durante": true,
+    "ok_control_el_pago_trae_un_logro": true,
+    "ok_precondicion_la_hoja_del_mes_seguia_abierta": true,
+    "ok_logro_no_sale_con_la_hoja_abierta": true,
+    "ok_logro_sale_al_cerrar": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  },
+  {
+   "id": "u18",
+   "ok": true,
+   "codigo": 0,
+   "segundos": 71.9,
+   "falla_por": "nada",
+   "ok_falsas": [],
+   "controles": {
+    "ok_control_vuelve_al_paso_3_con_el_candado": true
+   },
+   "json": {
+    "caso": "u18",
+    "app": "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/app",
+    "rep0": {
+     "ti": 2,
+     "pos": "fixed",
+     "veil": 0,
+     "pmin": 1,
+     "pmax": 1,
+     "cardVisible": true,
+     "holeHidden": false,
+     "layerHidden": false,
+     "anim": 0,
+     "errores": []
+    },
+    "rep1": {
+     "ti": 2,
+     "pos": "fixed",
+     "veil": 0,
+     "pmin": 1,
+     "pmax": 1,
+     "cardVisible": true,
+     "holeHidden": false,
+     "layerHidden": false,
+     "anim": 0,
+     "errores": []
+    },
+    "rep2": {
+     "ti": 2,
+     "pos": "fixed",
+     "veil": 0,
+     "pmin": 1,
+     "pmax": 1,
+     "cardVisible": true,
+     "holeHidden": false,
+     "layerHidden": false,
+     "anim": 0,
+     "errores": []
+    },
+    "rep3": {
+     "ti": 2,
+     "pos": "fixed",
+     "veil": 0,
+     "pmin": 1,
+     "pmax": 1,
+     "cardVisible": true,
+     "holeHidden": false,
+     "layerHidden": false,
+     "anim": 0,
+     "errores": []
+    },
+    "rep4": {
+     "ti": 2,
+     "pos": "fixed",
+     "veil": 0,
+     "pmin": 1,
+     "pmax": 1,
+     "cardVisible": true,
+     "holeHidden": false,
+     "layerHidden": false,
+     "anim": 0,
+     "errores": []
+    },
+    "rep5": {
+     "ti": 2,
+     "pos": "fixed",
+     "veil": 0,
+     "pmin": 1,
+     "pmax": 1,
+     "cardVisible": true,
+     "holeHidden": false,
+     "layerHidden": false,
+     "anim": 0,
+     "errores": []
+    },
+    "rep6": {
+     "ti": 2,
+     "pos": "fixed",
+     "veil": 0,
+     "pmin": 1,
+     "pmax": 1,
+     "cardVisible": true,
+     "holeHidden": false,
+     "layerHidden": false,
+     "anim": 0,
+     "errores": []
+    },
+    "rep7": {
+     "ti": 2,
+     "pos": "fixed",
+     "veil": 0,
+     "pmin": 1,
+     "pmax": 1,
+     "cardVisible": true,
+     "holeHidden": false,
+     "layerHidden": false,
+     "anim": 0,
+     "errores": []
+    },
+    "ok_control_vuelve_al_paso_3_con_el_candado": true,
+    "info_veces_pegado": [],
+    "ok_el_paso_3_queda_encendido_las_8_veces": true,
+    "errores": [],
+    "_resultado": "PASA"
+   }
+  }
+ ],
+ "corridos": 18,
+ "pasaron": [
+  "u01",
+  "u02",
+  "u03",
+  "u04",
+  "u05",
+  "u06",
+  "u07",
+  "u08",
+  "u09",
+  "u10",
+  "u11",
+  "u12",
+  "u13",
+  "u15",
+  "u16",
+  "u17",
+  "u18"
+ ],
+ "fallaron": [
+  "u14"
+ ],
+ "fallaron_por_valor": [
+  "u14"
+ ],
+ "controles_que_fallan": {},
+ "inestables": [],
+ "fallaron_por_otra_cosa": []
+}
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-Homecoming/e6f33404-91b8-51c1-8204-722adf139b8b/scratchpad/bp/pruebas/tuitest.py", line 90, in <module>
+    assert not malas, malas
+           ^^^^^^^^^
+AssertionError: ['u14']

@@ -1,0 +1,50 @@
+{
+"welcome_theme_x1": true,
+"welcome_theme_x2_fast": true,
+"welcome_en_theme": true,
+"welcome_back_to_es": true,
+"reload_after_theme_still_welcome": true,
+"name_screen_first": true,
+"skip_goes_to_q1": true,
+"typed_value_kept": true,
+"pay_gt_salary_warned": "Pagás más de lo que te llega. Si está bien, tocá «Ver mis horas» otra vez.",
+"reveal": "980123456789012345678901234567890123456789 h",
+"wiz_form_kept": [
+"Préstamo",
+"400,000",
+true,
+true,
+"loan",
+"2,000"
+],
+"wiz_budget_kept": "90,000",
+"reminder_button": true,
+"ics_events": 3,
+"ics_alarms": 5,
+"ics_balanced": true,
+"ics_max_line_octets": 73,
+"ics_rules": [
+"RRULE:FREQ=MONTHLY;BYMONTHDAY=28,29,30;BYSETPOS=-1",
+"RRULE:FREQ=MONTHLY;BYMONTHDAY=5",
+"RRULE:FREQ=MONTHLY;BYMONTHDAY=28,29,30;BYSETPOS=-1"
+],
+"ics_starts": [
+"DTSTART:20261030",
+"DTSTART:20261105",
+"DTSTART:20261030"
+],
+"ics_summaries": [
+"SUMMARY:Pagar Préstamo",
+"SUMMARY:Pagar Tarjeta",
+"SUMMARY:Día de pago"
+],
+"download_name": "(skipped: opens in Calendar on iPhone)",
+"settings_debug_gone": true,
+"reset_label": "Borrar todo y empezar de cero",
+"reset_confirm": "¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida.CancelarBorrar",
+"after_reset_welcome": true,
+"demo_ok": true,
+"demo_survives_reload": true,
+"toggle_failures": [],
+"errors": []
+}

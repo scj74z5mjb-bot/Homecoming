@@ -1,0 +1,4 @@
+# Revisor r1 (pasada nueva)
+
+1. El GET «en los cuatro enlaces» no se puede hacer (spec-borrador.md l. 32 y 56; orden.md l. 21). Producción (main, v7.16) no tiene la función: da 404 HTML sin `x-hc-boveda` (comprobado.md §1.5). La vista previa del PR #1 corre v7.51 sin el encabezado, y se apaga en el paso 0 (Deploy Previews: None). Solo `beta` y `beta-prueba` se pueden comprobar. Decir «dos enlaces; producción y vista previa no se pueden comprobar hasta que tengan el código nuevo».
+2. «Con el cargo del 1 %, unos ₡125,000» (spec-borrador.md l. 100) no se puede reproducir con el mismo modelo que da ₡96,314. Rehecho: interés sobre el saldo del mes + 1 % sobre ese mismo saldo da ₡158,708; ₡125,350 sale solo cobrando 4 % sobre el saldo después del pago, que contradice los ₡96,314 y el motor. Quitar la cifra o recalcularla con una sola base y decirlo. («Al menos ₡96,000» de para-wilmer.md l. 46 sí cuadra.)

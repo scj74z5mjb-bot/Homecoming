@@ -1,0 +1,16 @@
+{
+ "house_light": true,
+ "house_theme_switch_light": true,
+ "errors_light": [],
+ "house_dark": true,
+ "house_theme_switch_dark": true,
+ "errors_dark": [],
+ "reduced_motion_still": true,
+ "fits_320": true,
+ "fits_360": true,
+ "recompose_mean_diff": 5.7,
+ "old_house_mean_diff": 5.41,
+ "recompose_p99": 36.0,
+ "old_p99": 29.0,
+ "recompose_ok": true
+}

@@ -1,0 +1,2802 @@
+{
+ "SE-light-pantalla:ajustes": {
+  "pad": [
+   20,
+   20
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "filas": []
+ },
+ "SE-light-hoja:shSettings();shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-light-hoja:shSettings();shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-light-hoja:shSync()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-light-hoja:shMore()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-light-hoja:shDebt('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "SE-light-hoja:shDebt('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "SE-light-hoja:shPay('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "SE-light-hoja:shExtra()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "SE-light-hoja:shEss()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-light-hoja:shBudget()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-light-hoja:shFund('add')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-light-hoja:shFund('use')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-light-hoja:shYearly(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "SE-light-hoja:shYearly('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "SE-light-hoja:shYearlyView(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-light-hoja:shHist('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-light-hoja:shTotal()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-light-hoja:shSyncJoin()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-light-hoja:shSetField('name')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-light-hoja:shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-light-hoja:shSetField('pay')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-light-hoja:shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-light-hoja:shSetField('theme')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-light-wiz:0": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 0,
+  "paso_esperado": 0
+ },
+ "SE-light-wiz:1": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  },
+  "paso": 1,
+  "paso_esperado": 1
+ },
+ "SE-light-wiz:2": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 2,
+  "paso_esperado": 2
+ },
+ "SE-light-wiz:3": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 3,
+  "paso_esperado": 3
+ },
+ "SE-light-wiz:4": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 4,
+  "paso_esperado": 4
+ },
+ "SE-light-wiz:5": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 5,
+  "paso_esperado": 5
+ },
+ "SE-light-errores": [],
+ "SE-dark-pantalla:ajustes": {
+  "pad": [
+   20,
+   20
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "filas": []
+ },
+ "SE-dark-hoja:shSettings();shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-dark-hoja:shSettings();shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-dark-hoja:shSync()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-dark-hoja:shMore()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-dark-hoja:shDebt('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "SE-dark-hoja:shDebt('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "SE-dark-hoja:shPay('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "SE-dark-hoja:shExtra()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "SE-dark-hoja:shEss()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-dark-hoja:shBudget()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-dark-hoja:shFund('add')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-dark-hoja:shFund('use')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-dark-hoja:shYearly(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "SE-dark-hoja:shYearly('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "SE-dark-hoja:shYearlyView(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-dark-hoja:shHist('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-dark-hoja:shTotal()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-dark-hoja:shSyncJoin()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-dark-hoja:shSetField('name')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-dark-hoja:shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-dark-hoja:shSetField('pay')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "SE-dark-hoja:shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-dark-hoja:shSetField('theme')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "SE-dark-wiz:0": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 0,
+  "paso_esperado": 0
+ },
+ "SE-dark-wiz:1": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  },
+  "paso": 1,
+  "paso_esperado": 1
+ },
+ "SE-dark-wiz:2": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 2,
+  "paso_esperado": 2
+ },
+ "SE-dark-wiz:3": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 3,
+  "paso_esperado": 3
+ },
+ "SE-dark-wiz:4": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 4,
+  "paso_esperado": 4
+ },
+ "SE-dark-wiz:5": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 5,
+  "paso_esperado": 5
+ },
+ "SE-dark-errores": [],
+ "14-light-pantalla:ajustes": {
+  "pad": [
+   20,
+   20
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "filas": []
+ },
+ "14-light-hoja:shSettings();shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-light-hoja:shSettings();shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-light-hoja:shSync()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-light-hoja:shMore()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-light-hoja:shDebt('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "14-light-hoja:shDebt('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "14-light-hoja:shPay('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "14-light-hoja:shExtra()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "14-light-hoja:shEss()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-light-hoja:shBudget()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-light-hoja:shFund('add')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-light-hoja:shFund('use')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-light-hoja:shYearly(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "14-light-hoja:shYearly('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "14-light-hoja:shYearlyView(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-light-hoja:shHist('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-light-hoja:shTotal()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-light-hoja:shSyncJoin()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-light-hoja:shSetField('name')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-light-hoja:shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-light-hoja:shSetField('pay')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-light-hoja:shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-light-hoja:shSetField('theme')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-light-wiz:0": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 0,
+  "paso_esperado": 0
+ },
+ "14-light-wiz:1": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  },
+  "paso": 1,
+  "paso_esperado": 1
+ },
+ "14-light-wiz:2": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 2,
+  "paso_esperado": 2
+ },
+ "14-light-wiz:3": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 3,
+  "paso_esperado": 3
+ },
+ "14-light-wiz:4": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 4,
+  "paso_esperado": 4
+ },
+ "14-light-wiz:5": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 5,
+  "paso_esperado": 5
+ },
+ "14-light-errores": [],
+ "14-dark-pantalla:ajustes": {
+  "pad": [
+   20,
+   20
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "filas": []
+ },
+ "14-dark-hoja:shSettings();shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-dark-hoja:shSettings();shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-dark-hoja:shSync()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-dark-hoja:shMore()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-dark-hoja:shDebt('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "14-dark-hoja:shDebt('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "14-dark-hoja:shPay('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "14-dark-hoja:shExtra()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "14-dark-hoja:shEss()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-dark-hoja:shBudget()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-dark-hoja:shFund('add')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-dark-hoja:shFund('use')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-dark-hoja:shYearly(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "14-dark-hoja:shYearly('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "14-dark-hoja:shYearlyView(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-dark-hoja:shHist('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-dark-hoja:shTotal()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-dark-hoja:shSyncJoin()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-dark-hoja:shSetField('name')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-dark-hoja:shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-dark-hoja:shSetField('pay')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "14-dark-hoja:shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-dark-hoja:shSetField('theme')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "14-dark-wiz:0": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 0,
+  "paso_esperado": 0
+ },
+ "14-dark-wiz:1": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  },
+  "paso": 1,
+  "paso_esperado": 1
+ },
+ "14-dark-wiz:2": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 2,
+  "paso_esperado": 2
+ },
+ "14-dark-wiz:3": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 3,
+  "paso_esperado": 3
+ },
+ "14-dark-wiz:4": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 4,
+  "paso_esperado": 4
+ },
+ "14-dark-wiz:5": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 5,
+  "paso_esperado": 5
+ },
+ "14-dark-errores": [],
+ "ProMax-light-pantalla:ajustes": {
+  "pad": [
+   20,
+   20
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "filas": []
+ },
+ "ProMax-light-hoja:shSettings();shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-light-hoja:shSettings();shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-light-hoja:shSync()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-light-hoja:shMore()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-light-hoja:shDebt('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "ProMax-light-hoja:shDebt('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "ProMax-light-hoja:shPay('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "ProMax-light-hoja:shExtra()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "ProMax-light-hoja:shEss()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-light-hoja:shBudget()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-light-hoja:shFund('add')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-light-hoja:shFund('use')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-light-hoja:shYearly(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "ProMax-light-hoja:shYearly('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "ProMax-light-hoja:shYearlyView(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-light-hoja:shHist('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-light-hoja:shTotal()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-light-hoja:shSyncJoin()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-light-hoja:shSetField('name')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-light-hoja:shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-light-hoja:shSetField('pay')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-light-hoja:shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-light-hoja:shSetField('theme')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-light-wiz:0": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 0,
+  "paso_esperado": 0
+ },
+ "ProMax-light-wiz:1": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  },
+  "paso": 1,
+  "paso_esperado": 1
+ },
+ "ProMax-light-wiz:2": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 2,
+  "paso_esperado": 2
+ },
+ "ProMax-light-wiz:3": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 3,
+  "paso_esperado": 3
+ },
+ "ProMax-light-wiz:4": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 4,
+  "paso_esperado": 4
+ },
+ "ProMax-light-wiz:5": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 5,
+  "paso_esperado": 5
+ },
+ "ProMax-light-errores": [],
+ "ProMax-dark-pantalla:ajustes": {
+  "pad": [
+   20,
+   20
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "filas": []
+ },
+ "ProMax-dark-hoja:shSettings();shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-dark-hoja:shSettings();shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-dark-hoja:shSync()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-dark-hoja:shMore()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-dark-hoja:shDebt('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "ProMax-dark-hoja:shDebt('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "ProMax-dark-hoja:shPay('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "ProMax-dark-hoja:shExtra()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "ProMax-dark-hoja:shEss()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-dark-hoja:shBudget()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-dark-hoja:shFund('add')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-dark-hoja:shFund('use')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-dark-hoja:shYearly(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "ProMax-dark-hoja:shYearly('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "ProMax-dark-hoja:shYearlyView(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-dark-hoja:shHist('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-dark-hoja:shTotal()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-dark-hoja:shSyncJoin()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-dark-hoja:shSetField('name')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-dark-hoja:shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-dark-hoja:shSetField('pay')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "ProMax-dark-hoja:shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-dark-hoja:shSetField('theme')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "ProMax-dark-wiz:0": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 0,
+  "paso_esperado": 0
+ },
+ "ProMax-dark-wiz:1": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  },
+  "paso": 1,
+  "paso_esperado": 1
+ },
+ "ProMax-dark-wiz:2": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 2,
+  "paso_esperado": 2
+ },
+ "ProMax-dark-wiz:3": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 3,
+  "paso_esperado": 3
+ },
+ "ProMax-dark-wiz:4": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 4,
+  "paso_esperado": 4
+ },
+ "ProMax-dark-wiz:5": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 5,
+  "paso_esperado": 5
+ },
+ "ProMax-dark-errores": [],
+ "mini320-light-pantalla:ajustes": {
+  "pad": [
+   20,
+   20
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "filas": []
+ },
+ "mini320-light-hoja:shSettings();shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-light-hoja:shSettings();shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-light-hoja:shSync()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-light-hoja:shMore()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-light-hoja:shDebt('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "mini320-light-hoja:shDebt('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "mini320-light-hoja:shPay('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "mini320-light-hoja:shExtra()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "mini320-light-hoja:shEss()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-light-hoja:shBudget()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-light-hoja:shFund('add')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-light-hoja:shFund('use')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-light-hoja:shYearly(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "mini320-light-hoja:shYearly('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "mini320-light-hoja:shYearlyView(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-light-hoja:shHist('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-light-hoja:shTotal()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-light-hoja:shSyncJoin()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-light-hoja:shSetField('name')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-light-hoja:shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-light-hoja:shSetField('pay')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-light-hoja:shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-light-hoja:shSetField('theme')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-light-wiz:0": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 0,
+  "paso_esperado": 0
+ },
+ "mini320-light-wiz:1": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  },
+  "paso": 1,
+  "paso_esperado": 1
+ },
+ "mini320-light-wiz:2": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 2,
+  "paso_esperado": 2
+ },
+ "mini320-light-wiz:3": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 3,
+  "paso_esperado": 3
+ },
+ "mini320-light-wiz:4": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 4,
+  "paso_esperado": 4
+ },
+ "mini320-light-wiz:5": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 5,
+  "paso_esperado": 5
+ },
+ "mini320-light-errores": [],
+ "mini320-dark-pantalla:ajustes": {
+  "pad": [
+   20,
+   20
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "filas": []
+ },
+ "mini320-dark-hoja:shSettings();shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-dark-hoja:shSettings();shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-dark-hoja:shSync()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-dark-hoja:shMore()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-dark-hoja:shDebt('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "mini320-dark-hoja:shDebt('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  }
+ },
+ "mini320-dark-hoja:shPay('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "mini320-dark-hoja:shExtra()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "mini320-dark-hoja:shEss()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-dark-hoja:shBudget()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-dark-hoja:shFund('add')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-dark-hoja:shFund('use')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-dark-hoja:shYearly(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "mini320-dark-hoja:shYearly('')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 3
+  }
+ },
+ "mini320-dark-hoja:shYearlyView(S.yearly[0].id)": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-dark-hoja:shHist('d1')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-dark-hoja:shTotal()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-dark-hoja:shSyncJoin()": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-dark-hoja:shSetField('name')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-dark-hoja:shSetField('sal')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-dark-hoja:shSetField('pay')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  }
+ },
+ "mini320-dark-hoja:shSetField('lang')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-dark-hoja:shSetField('theme')": {
+  "pad": [
+   22,
+   22
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {}
+ },
+ "mini320-dark-wiz:0": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 0,
+  "paso_esperado": 0
+ },
+ "mini320-dark-wiz:1": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 5
+  },
+  "paso": 1,
+  "paso_esperado": 1
+ },
+ "mini320-dark-wiz:2": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 2,
+  "paso_esperado": 2
+ },
+ "mini320-dark-wiz:3": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {
+   "48": 1
+  },
+  "paso": 3,
+  "paso_esperado": 3
+ },
+ "mini320-dark-wiz:4": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 4,
+  "paso_esperado": 4
+ },
+ "mini320-dark-wiz:5": {
+  "pad": [
+   0,
+   0
+  ],
+  "fuera": [],
+  "anchos": [],
+  "dos": [],
+  "alturas": {},
+  "paso": 5,
+  "paso_esperado": 5
+ },
+ "mini320-dark-errores": []
+}
