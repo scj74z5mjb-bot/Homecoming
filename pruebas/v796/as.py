@@ -25,6 +25,28 @@ la «Tarjeta BAC» en esa pantalla, que hay tres deudas de ejemplo d1, d2, d3); 
 (montos_iguales, prestamo_y_carro y datos_*_ids_tipo_saldo… pasan con las dos: son «lo que no cambia»; una copia de la v7.96 con la d1 en
 «Tarjeta Uno» y ₡620,001 hace fallar el nombre en las 15 pantallas que la nombran, montos_iguales en 8 y los datos).
 
+PUESTA AL DÍA · v7.114 (12 nov 2026). La v7.114 cambió a propósito tres cosas que esta prueba comparaba con la v7.95. Cada una se trata como ya se
+hizo con 6ba.7 y 6bb.3: se quita del texto de forma explícita lo que la regla dice, se comprueba que sea eso y nada más, y lo demás se sigue comparando
+entero con la v7.95. No se afloja ninguna comparación.
+  · spec 6bq.5b 2 (M2, Wilmer 11 nov 04:47:55Z): «Hoy con 2 cajitas. Se quitan "Ahorro de emergencia" y "Se va primero"…». En `hoy`, de la v7.95 se
+    quitan los 8 renglones de esas dos cajitas (rótulo, ₡1,800,000, los meses, ›; rótulo, la fecha, «Tarjeta BAC», ›) y se pide que Hoy no los traiga
+    (`*_hoy_6bq5b2_sin_ahorro_ni_se_va_primero`). El nombre de la tarjeta salía en Hoy solo en «Se va primero»: `tarjeta_como_nombre` pide ahora 0.
+  · spec 6bq.5b 1 (M1): «"Tus deudas" muestra solo la lista (la vista de "Ver todas en lista")… Se quitan el carrusel, su barrita con "% pagado" y el
+    botón "Ver todas en lista" / "Ver de a una"». `deudas` y `deudas_lista` comparan la pantalla de Deudas tal como abre con la LISTA de la v7.95
+    (allá, después de tocar «Ver todas en lista»), sin el renglón «Ver de a una» y su ›; y se pide que no haya carrusel ni ese botón
+    (`*_6bq5b1_solo_la_lista`). Las hojas de la tarjeta se abren desde la fila de la lista (`#debtsBlk`), que es lo que queda.
+  · spec 6bp.1 regla 6: «en la hoja de la deuda, una fila "Color ›" abre la hoja "Color de {debt}"». En las hojas de la deuda se quita esa fila
+    («Color», «Azul» / «Blue», ›: d1 es la primera deuda y toma el primer color, 6bp.1 regla 4) y se pide que esté una sola vez, antes del historial
+    (`*_6bp1_regla6_fila_color`).
+  Y 6bq.5b 7: «Las pruebas viejas que buscan lo quitado se actualizan citando esta regla».
+  OJO: esta prueba ya fallaba con la v7.113 en 28 claves (12 en es y 16 en en) por cambios de antes que nadie puso al día (p. ej. «unos 41 meses»
+  contra «42», Progreso, la hoja del historial desde Progreso). Esas 28 NO se tocaron aquí y siguen rojas, las mismas, con la v7.114.
+  Con la v7.114: es 154 comprobaciones y en 152; fallan las 28 de la v7.113 (12 y 16), con el mismo detalle, y ninguna más; datos 10 de 10.
+  Mutantes (copia de app/, una línea; además de las 28 viejas):
+    · la cajita del ahorro vuelve a Hoy → fallan `hoy_6bq5b2_sin_ahorro_ni_se_va_primero`, `hoy_igual_a_la_v795…` y `hoy_montos_iguales` (es y en);
+    · dcRow no dibuja la fila «Color» → fallan los 3 `*_6bp1_regla6_fila_color` (es y en);
+    · «Ver de a una» vuelve a Deudas (botón con data-action=dmode) → fallan `deudas_6bq5b1_solo_la_lista` y `deudas_lista_6bq5b1_solo_la_lista` (es y en).
+
 Uso:  cd pruebas && CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python v796/as.py [carpeta de la app]   (por defecto ../app; o APP=)
       V795=<carpeta> usa esa copia de la v7.95 (si no, se saca de git: app/ en 891993e1, el último commit de la v7.95).
 """
@@ -80,9 +102,9 @@ PANTALLAS = [
     ('deudas', 'debts', [], 'view', True),
     ('deudas_tu_plan', 'debts', [], '#planCard, #splitCard', True),
     ('deudas_hoja_deuda_por_deuda', 'debts', ['#view [data-action=total]'], 'sheet', True),
-    ('deudas_hoja_de_la_tarjeta', 'debts', ['#dcar [data-action=dhist][data-id=d1]'], 'sheet', True),
-    ('deudas_lista', 'debts', ['#view [data-action=dmode]'], 'view', True),
-    ('deudas_lista_hoja_de_la_tarjeta', 'debts', ['#view [data-action=dmode]', '#debtsBlk [data-action=dhist][data-id=d1]'], 'sheet', True),
+    ('deudas_hoja_de_la_tarjeta', 'debts', ['#debtsBlk [data-action=dhist][data-id=d1]'], 'sheet', True),             # v7.114: ver AL_DIA
+    ('deudas_lista', 'debts', [], 'view', True),                                                                      # v7.114: ver AL_DIA
+    ('deudas_lista_hoja_de_la_tarjeta', 'debts', ['#debtsBlk [data-action=dhist][data-id=d1]'], 'sheet', True),       # v7.114: ver AL_DIA
     ('tu_plan_hoja_cuanto_va_tarjeta', 'debts', ['#splitCard [data-action=dhist][data-id=d1]'], 'sheet', True),
     ('tu_plan_hoja_y_si', 'debts', ['#view [data-action=whatif]', ('llenar', '#sheetBody input', '1000000')], 'sheet', True),
     ('tu_plan_hoja_cambiar_mi_pago', 'debts', ['#view [data-action=budget]'], 'sheet', False),
@@ -92,6 +114,26 @@ PANTALLAS = [
     ('progreso_hoja_historial_de_la_tarjeta', 'progress', ['#paysCard [data-action=dhist][data-id=d1]'], 'sheet', True),
     ('progreso_hoja_todos_los_pagos', 'progress', ['#view [data-action=pays]'], 'sheet', True),
 ]
+
+# v7.114 · lo que cambió a propósito, por pantalla (spec 6bq.5b 1 y 2, 6bp.1 regla 6; 6bq.5b 7 manda poner al día las pruebas viejas).
+#   ref_toques: los toques en la v7.95 para llegar a la MISMA vista (allá la lista y el carrusel eran dos vistas; la columna de PANTALLAS es la de la app)
+#   m2: Hoy sin «Ahorro de emergencia» ni «Se va primero»;  m1: Deudas solo en lista;  color: la fila «Color ›» de la hoja de la deuda
+_DMODE = '#view [data-action=dmode]'
+AL_DIA = {
+    'hoy': {'m2': True},
+    'deudas': {'ref_toques': [_DMODE], 'm1': True},
+    'deudas_hoja_de_la_tarjeta': {'ref_toques': ['#dcar [data-action=dhist][data-id=d1]'], 'color': True},
+    'deudas_lista': {'ref_toques': [_DMODE], 'm1': True},
+    'deudas_lista_hoja_de_la_tarjeta': {'ref_toques': [_DMODE, '#debtsBlk [data-action=dhist][data-id=d1]'], 'color': True},
+    'tu_plan_hoja_cuanto_va_tarjeta': {'color': True},
+}
+M2_AHORRO = {'es': 'Ahorro de emergencia', 'en': 'Emergency savings'}     # eb_fund, como lo dibuja la v7.95
+M2_PRIMERO = {'es': 'Se va primero', 'en': 'Goes first'}                  # hoy_first, como lo dibuja la v7.95
+M1_UNA = {'es': 'Ver de a una', 'en': 'See one at a time'}                # f2_one
+M1_TODAS = {'es': 'Ver todas en lista', 'en': 'See all as a list'}        # f2_list
+COLOR_FILA = {'es': ['Color', 'Azul', '›'], 'en': ['Color', 'Blue', '›']}  # spec 6bp.1 regla 6 y la tabla de nombres de 6bp («Azul» / «Blue», el primero)
+HIST = ('Historial de pagos', 'Payment history')
+CARRUSEL_JS = "()=>!!document.querySelector('#view #dcar, #view .dcar-card, #view .dcar-pct, #view [data-action=dmode]')"
 
 LEE_JS = r"""(sel)=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/[ \t]+/g,' ').replace(/ *\n[\n ]*/g,'\n').trim();
   const sh=document.getElementById('sheet');
@@ -140,6 +182,7 @@ async def ver(b, carpeta, lang, tab, toques, sel):
                 hechos.append(False)
         d = await pg.evaluate(LEE_JS, sel)
         d['toques'] = hechos
+        d['carrusel'] = await pg.evaluate(CARRUSEL_JS)   # v7.114 · 6bq.5b 1: ¿la pantalla trae el carrusel o el botón que cambia de vista?
         d['tab'] = await pg.evaluate("()=>tab")
         return d, list(errs)
     finally:
@@ -188,7 +231,54 @@ def sin_titular(R, pre, cur, ref):
     return '\n'.join(L[:i] + L[i + 3:])
 
 
-def revisar(R, pre, cur, ref, sel, nombra):
+def hoy_m2(R, pre, cur, ref, lang):
+    """v7.114 · spec 6bq.5b 2 (M2): «Hoy con 2 cajitas. Se quitan "Ahorro de emergencia" y "Se va primero"». De la v7.95 se quitan los 8 renglones de esas
+    dos cajitas (se comprueba que son esos) y se pide que Hoy no traiga ninguno de los dos rótulos. Devuelve la v7.95 sin ellos, con la cuenta de
+    «Tarjeta BAC» como elemento ajustada (el nombre que iba dentro de «Se va primero»)."""
+    L = ref['texto'].split('\n'); C = cur['texto'].split('\n')
+    i = next((k for k, x in enumerate(L) if x == M2_AHORRO[lang]), None)
+    b = L[i:i + 8] if i is not None else []
+    forma = len(b) == 8 and bool(RE_MONTO.fullmatch(b[1])) and b[3] == '›' and b[4] == M2_PRIMERO[lang] and b[6] == VIEJO and b[7] == '›' and \
+        sum(1 for x in L if x in (M2_AHORRO[lang], M2_PRIMERO[lang])) == 2
+    limpio = not any(x in (M2_AHORRO[lang], M2_PRIMERO[lang]) for x in C)
+    ok(R, f'{pre}_6bq5b2_sin_ahorro_ni_se_va_primero', forma and limpio, {'v795': b, 'hoy_los_trae': [x for x in C if x in (M2_AHORRO[lang], M2_PRIMERO[lang])]})
+    if not forma:
+        return ref
+    ex = dict(ref['exactos']); ex['viejo'] = ex['viejo'] - sum(1 for x in b if x == VIEJO)
+    return dict(ref, texto='\n'.join(L[:i] + L[i + 8:]), exactos=ex)
+
+
+def deudas_m1(R, pre, cur, ref, lang):
+    """v7.114 · spec 6bq.5b 1 (M1): «"Tus deudas" muestra solo la lista… Se quitan el carrusel, su barrita con "% pagado" y el botón "Ver todas en lista" /
+    "Ver de a una"». `ref` es la LISTA de la v7.95 (después de tocar «Ver todas en lista»): se le quita el renglón «Ver de a una» con su ›, y se pide que
+    la app no traiga carrusel, ni ese botón, ni ninguno de los dos textos."""
+    L = ref['texto'].split('\n'); C = cur['texto'].split('\n')
+    idx = [k for k, x in enumerate(L) if x == M1_UNA[lang]]
+    forma = len(idx) == 1 and idx[0] + 1 < len(L) and L[idx[0] + 1] == '›' and ref.get('carrusel') is True and all(ref['toques'])
+    limpio = cur.get('carrusel') is False and not any(x in (M1_UNA[lang], M1_TODAS[lang]) for x in C)
+    ok(R, f'{pre}_6bq5b1_solo_la_lista', forma and limpio, {'v795_ver_de_a_una': idx, 'v795_carrusel_o_boton': ref.get('carrusel'), 'aqui_carrusel_o_boton': cur.get('carrusel'),
+                                                              'aqui_textos': [x for x in C if x in (M1_UNA[lang], M1_TODAS[lang])]})
+    if not forma:
+        return ref
+    return dict(ref, texto='\n'.join(L[:idx[0]] + L[idx[0] + 2:]))
+
+
+def hoja_color(R, pre, cur, lang):
+    """v7.114 · spec 6bp.1 regla 6: «en la hoja de la deuda, una fila "Color ›" abre la hoja "Color de {debt}"». La v7.95 no la traía: se quita del texto de
+    la app y se comprueba que está una sola vez, antes del historial, con el nombre del primer color (d1 es la primera deuda: 6bp.1 regla 4)."""
+    L = cur['texto'].split('\n'); F = COLOR_FILA[lang]
+    idx = [k for k in range(len(L) - 2) if L[k:k + 3] == F]
+    h = next((k for k, x in enumerate(L) if x in HIST), None)
+    bien = len(idx) == 1 and h is not None and idx[0] < h and sum(1 for x in L if x == F[0]) == 1
+    ok(R, f'{pre}_6bp1_regla6_fila_color', bien, {'filas_color': [L[k:k + 3] for k in idx], 'renglones_Color': sum(1 for x in L if x == F[0]), 'historial_en': h,
+                                                 'cerca': L[max(0, (h or 0) - 6):(h or 0) + 1]})
+    if not bien:
+        return cur
+    return dict(cur, texto='\n'.join(L[:idx[0]] + L[idx[0] + 3:]))
+
+
+def revisar(R, pre, cur, ref, sel, nombra, lang='es', al=None):
+    al = al or {}
     # ---- montaje (pasa con las dos)
     if sel == 'sheet':
         ok(R, f'control_{pre}_la_hoja_se_abre', cur['abierta'] and all(cur['toques']) and ref['abierta'] and all(ref['toques']),
@@ -204,6 +294,13 @@ def revisar(R, pre, cur, ref, sel, nombra):
     donde = {'texto': cur['texto'], 'textContent': cur['crudo'], 'atributos': ' | '.join(cur['atributos']), 'opciones': ' | '.join(cur['opciones'])}
     con_bac = {k: v for k, v in donde.items() if 'BAC' in (v or '')}
     ok(R, f'{pre}_sin_BAC', not con_bac, {k: v[max(0, v.find('BAC') - 60):v.find('BAC') + 40] for k, v in con_bac.items()})
+    # ---- v7.114 · lo que cambió a propósito (spec 6bq.5b 1 y 2, 6bp.1 regla 6): se quita de forma explícita y se comprueba; lo demás se compara entero
+    if al.get('m2'):
+        ref = hoy_m2(R, pre, cur, ref, lang)
+    if al.get('m1'):
+        ref = deudas_m1(R, pre, cur, ref, lang)
+    if al.get('color'):
+        cur = hoja_color(R, pre, cur, lang)
     cur = orden_6bb3(R, pre, cur)   # v7.102 · 6bb.3
     esperado = ref['texto'].replace(VIEJO, NUEVO)
     cur = dict(cur, texto=sin_titular(R, pre, cur, ref)) if sel == 'sheet' else cur   # v7.101 · spec 6ba.7: el titular de «Pagos de este mes» (sale del texto y se comprueba aparte)
@@ -221,7 +318,9 @@ def revisar(R, pre, cur, ref, sel, nombra):
         e_esp = ref['exactos']['viejo'] + ref['exactos']['nuevo']
         r_cur = renglones(cur['texto'], NUEVO)
         r_esp = renglones(ref['texto'], VIEJO) + renglones(ref['texto'], NUEVO)
-        ok(R, f'{pre}_tarjeta_como_nombre', (cur['exactos']['nuevo'] + r_cur) > 0 and cur['exactos']['nuevo'] == e_esp and r_cur == r_esp
+        # v7.114 · 6bq.5b 2: en Hoy el nombre iba solo dentro de «Se va primero», que se quitó; ahí (y solo ahí) lo esperado es 0 y 0
+        hay = (cur['exactos']['nuevo'] + r_cur) > 0 or (bool(al.get('m2')) and e_esp == 0 and r_esp == 0)
+        ok(R, f'{pre}_tarjeta_como_nombre', hay and cur['exactos']['nuevo'] == e_esp and r_cur == r_esp
            and cur['exactos']['viejo'] == 0 and renglones(cur['texto'], VIEJO) == 0,
            {'elementos': [cur['exactos'], ref['exactos']], 'renglones': [r_cur, r_esp]})
     # ---- lo que no cambia
@@ -251,8 +350,9 @@ def hacer_caso_idioma(lang):
         for clave, tab, toques, sel, nombra in PANTALLAS:
             pre = f'{lang}_{clave}'
             cur, e1 = await ver(b, None, lang, tab, toques, sel)
-            ref, e2 = await ver(b, ref_dir, lang, tab, toques, sel)
-            revisar(R, pre, cur, ref, sel, nombra)
+            al = AL_DIA.get(clave, {})
+            ref, e2 = await ver(b, ref_dir, lang, tab, al.get('ref_toques', toques), sel)
+            revisar(R, pre, cur, ref, sel, nombra, lang, al)
             fin(R, e1, pre)
             fin(R, [x for x in e2 if x], pre + '_v795')
             vistas_con_nombre += 1 if nombra else 0
