@@ -652,6 +652,24 @@ async def quitar(T, confirmar=True):
         await T.pg.click('#confirmYes'); await T.pg.wait_for_timeout(1500)
 
 
+AVISO_MIN_MS = 2000   # toast() de la app deja un aviso que no es de logro 2600 ms a la vista; 2000 deja 600 ms de holgura y falla si otro lo tapa enseguida
+
+ESPIAR_AVISOS = """()=>{const e=document.getElementById('toast');window.__av=[];window.__avSi=null;
+const f=()=>{const r=[Math.round(performance.now()),e.textContent||'',e.classList.contains('on')],u=__av[__av.length-1];if(!u||u[1]!==r[1]||u[2]!==r[2])__av.push(r);};
+f();new MutationObserver(f).observe(e,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
+document.getElementById('confirmYes').addEventListener('click',()=>{if(window.__avSi===null)window.__avSi=Math.round(performance.now());},true);}"""
+
+
+async def avisos_desde_el_si(T):
+    """Lo que anotó ESPIAR_AVISOS: cada aviso que salió después del «sí» de la confirmación, con los ms que estuvo a la vista sin que otro lo tapara."""
+    av, si, ahora = await T.pg.evaluate("[window.__av||[],window.__avSi,Math.round(performance.now())]")
+    out = []
+    for i, (t0, texto, on) in enumerate(av):
+        if on and si is not None and t0 >= si:
+            out.append({'texto': texto, 'ms_despues_del_si': t0 - si, 'ms_a_la_vista': (av[i + 1][0] if i + 1 < len(av) else ahora) - t0})
+    return out
+
+
 async def retener_subida(T, nombre, segundos):
     """Cambia el nombre de la primera deuda y retiene la subida que sale 3 s después; vuelve cuando ya está en camino."""
     T.retraso = segundos
@@ -673,6 +691,7 @@ async def caso_en_camino(b, R):
         if nombre == 'borrar':
             await borrar_todo(T)
         else:
+            await T.pg.evaluate(ESPIAR_AVISOS)   # antes de «Quitar…»: anota cada cambio de #toast
             await quitar(T)
         await T.pg.wait_for_timeout(8000)
         fin_put = [t for m, u, t in T.fin if m == 'PUT' and u == url_put]
@@ -683,7 +702,11 @@ async def caso_en_camino(b, R):
         ls = await T.ls()
         R[f'ok_e_{nombre}_sin_clave_local'] = not any(cid in v or llave in v for v in ls.values())
         if nombre == 'quitar':
-            R['ok_e_quitar_cal_off_done'] = TX['cal_off_done'][0] in await T.toast()
+            # v7.114 · spec 6bq.3 (S2): al abrir la confirmación el logro que estaba a la vista se va (toastAway) y vuelve cuando no queda
+            # nada abierto y el otro aviso ya se fue (achFlush). A los 8 s lo que se lee es el logro, no cal_off_done. Por eso no se lee
+            # el aviso al final: se pide que cal_off_done haya salido después del «sí» y que nadie lo tapara antes de AVISO_MIN_MS.
+            R['e_quitar_avisos'] = await avisos_desde_el_si(T)
+            R['ok_e_quitar_cal_off_done'] = any(x['texto'] == TX['cal_off_done'][0] and x['ms_a_la_vista'] >= AVISO_MIN_MS for x in R['e_quitar_avisos'])
         R[f'errores_en_camino_{nombre}'] = T.errs
         await T.cerrar()
 
