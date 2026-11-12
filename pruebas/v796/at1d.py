@@ -1,7 +1,7 @@
 """v796/at1d.py · spec 6at.1 (extendido en de7bbe7e): el aviso de logro solo sale si el logro sigue ganado, y el recorrido cuenta como su vuelta.
 Casos:
   a) camino real: con el ejemplo, «Ya pagué» el último pago del mes gana «Un mes al día»; «Pago anotado…» lo tapa; antes de que salga,
-     Progreso -> «Deshacer el último pago» -> confirmar. En ~10 s de reloj falso «Logro nuevo: Un mes al día» no sale nunca y el logro no está en S.earned.
+     Progreso -> «Historial de pagos ›» -> «Deshacer el último pago» (spec 6cb, v7.111: está en la hoja) -> confirmar -> cerrar la hoja. En ~10 s de reloj falso «Logro nuevo: Un mes al día» no sale nunca y el logro no está en S.earned.
   b) control de a): mismo camino sin deshacer: el logro sale una vez, cuando «Pago anotado» se va.
   c) el recorrido corta un aviso de logro a la vista (cuenta como su vuelta): al terminar el recorrido sale otra vez; si luego un aviso común lo tapa, NO vuelve (10 s).
   d) deshacer y volver a pagar con el aviso del logro esperando en la fila (sonda U del revisor): sale una sola vez en ~12 s y el logro queda ganado.
@@ -46,6 +46,19 @@ async def main():
         if await pg.evaluate("(S.earned||[]).includes('ontime1')"): return
         await pg.clock.run_for(8000); await pg.wait_for_timeout(100)
       raise AssertionError('no ganó Un mes al día')
+    async def deshacer_en_la_hoja(pg):
+      """Puesta al día (12 nov) · spec 6cb, v7.111 («Deshacer el último pago» […] «pasa al final de la hoja "Historial de pagos" (shPays), debajo de
+      la lista, con el mismo botón y la misma confirmación»): antes se tocaba en la tarjeta de Progreso. Se comprueba que en Progreso ya no está,
+      se abre la hoja desde la fila «Historial de pagos ›» y se deshace ahí. Después se cierra la hoja (6bj.2: queda abierta y al día mientras
+      queden pagos): con una hoja abierta los avisos de logro esperan, y la cuenta de «no sale nunca» no mediría nada."""
+      await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(300)
+      assert await pg.locator('[data-action=undo-pay]').count()==0,'6cb: «Deshacer el último pago» ya no va en Progreso'
+      await pg.click('#paysRow [data-action=pays]'); await pg.wait_for_selector('#sheet [data-action=undo-pay]',state='visible'); await pg.wait_for_timeout(500)
+      n0=await pg.evaluate("S.payments.length")
+      await pg.click('#sheet [data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(300)
+      assert await pg.evaluate("S.payments.length")==n0-1,'deshacer debía quitar un pago'
+      await pg.evaluate("if(sheetOpen())closeSheet(true)"); await pg.wait_for_timeout(400)
+      assert not await pg.evaluate("sheetOpen()"),'la hoja del historial tenía que quedar cerrada'
     async def contar(pg,ms,paso=100):
       veces=0; antes=(await ver(pg))==[LOGRO,True]
       for _ in range(ms//paso):
@@ -60,8 +73,7 @@ async def main():
      await hasta_ultimo(pg)
      cubierto=await ver(pg)
      assert cubierto[1] and cubierto[0]!=LOGRO and 'Logro nuevo' not in cubierto[0],cubierto
-     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(300)
-     await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(300)
+     await deshacer_en_la_hoja(pg)
      veces=await contar(pg,10000)
      vio=await ver(pg); ganado=await pg.evaluate("(S.earned||[]).includes('ontime1')")
      R['a']={'cubierto_por':cubierto[0][:40],'veces_logro':veces,'final':vio,'ganado':ganado,'errores':errs}
@@ -103,8 +115,7 @@ async def main():
      await ctx.close()
 
     async def deshacer(pg):
-      await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(200)
-      await pg.click('[data-action=undo-pay]'); await pg.wait_for_timeout(200); await pg.click('#confirmYes'); await pg.wait_for_timeout(200)
+      await deshacer_en_la_hoja(pg)   # spec 6cb (v7.111): Deshacer está en la hoja «Historial de pagos»
       assert not await pg.evaluate("(S.earned||[]).includes('ontime1')"),'deshacer debía quitar el logro'
       await pg.evaluate("tab='today';render();window.scrollTo(0,0)"); await pg.wait_for_timeout(200)
 
