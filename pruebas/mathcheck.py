@@ -303,8 +303,11 @@ for k in range(300):
 # Se compara lo que deja dropOnb() con la regla y, además, dos invariantes con «Ya pagué» de su fila del mes (shPay + payConfirm):
 #   1) su pago no cambia y la fila de ninguna otra deuda cambia ese mes;  2) las filas del mes suman lo mismo antes y después.
 def k2a_cap(p): return max(0,p['total']-p['interest']-p['ins'])
-def k2a_ref(cur,ds,ps,o0,m0,p0,este_mes=0):
-    """p0: lo pagado a ella cuando se anotó la primera deuda tuya. este_mes: el capital de lo pagado a ella este mes (para el tope)."""
+def k2a_ref(cur,ds,ps,o0,m0,p0,este_mes=0,fijo=None):
+    """p0: lo pagado a ella cuando se anotó la primera deuda tuya. este_mes: el capital de un pago normal a ella de este mes que no viene marcado en ps (el de «Ya pagué» de los invariantes).
+    Detalle 1 del spec: «el tope min(saldo, …) usa el saldo con que empezó el mes (saldo + los pagos normales a ella de este mes, adelanto incluido; la plata extra no, porque ya bajó lo
+    que debe) […]; con minFix igual». En ps, un pago de este mes lleva hoy:1 y la plata extra lleva extra:True: al tope entran los que llevan hoy y no llevan extra.
+    fijo: el pago que la persona puso en su hoja (minFix), que se respeta y lleva el mismo tope."""
     o=next(d for d in ds if d.get('onb')); ids={d['id'] for d in ds}
     anotado=sum(d['b0'] for d in ds if not d.get('onb')); suyos=[p for p in ps if p['debt']==o['id']]
     quitadas=sum(k2a_cap(p) for p in ps if p['debt'] not in ids)
@@ -312,7 +315,8 @@ def k2a_ref(cur,ds,ps,o0,m0,p0,este_mes=0):
     if saldo<=.005: return None
     L=o0-min(p0,cents(sum(k2a_cap(p) for p in suyos)))          # detalle 3: p0 nunca es más que lo pagado
     x=m0*max(0,L-anotado-quitadas)/L
-    return saldo,min(cents(saldo+este_mes),math.floor(x+.5) if cur=='₡' else cents(x))
+    este_mes=este_mes+sum(k2a_cap(p) for p in suyos if p.get('hoy') and not p.get('extra'))     # detalle 1: los pagos normales de este mes sí; la plata extra no
+    return saldo,min(cents(saldo+este_mes),fijo if fijo is not None else math.floor(x+.5) if cur=='₡' else cents(x))
 random.seed(7114); k2a_cases=[]
 for k in range(480):
     cur='$' if k%4==3 else '₡'; u=1000 if cur=='₡' else 1; clase=['p0','viejo','captura'][k%3]; plan=random.random()<.5
@@ -340,6 +344,40 @@ for k in range(480):
     else: onb.update(o0=o0,m0=m0,**({'p0':p0} if clase=='p0' else {}))
     ds.insert(random.randint(0,n),onb)
     k2a_cases.append((cur,ds,ps,random.choice([0,0,10,50])*u,plan,clase,o0,m0,p0,cola,n_antes if clase=='captura' else 0))
+# v7.114 · K-2 a, detalle 1 (Revisión, 12 nov, f8) · «la plata extra no». Los 480 de arriba no traen plata extra ni pagos de este mes: el tope solo se medía con el «Ya pagué» de los
+# invariantes, y una app que sumara la plata extra al tope pasaba igual. Estos estados traen «Me cayó plata extra» (extra:True) a «Faltan de anotar», de después de anotar la primera:
+#   'tope'        · plata extra de ESTE mes que le deja menos saldo que su pago: el pago es el saldo que queda (si la plata extra contara, sería más)
+#   'tope_normal' · lo mismo y además un pago normal de este mes: el tope es el saldo + el pago normal, sin la plata extra
+#   'otro_mes'    · la plata extra es de hace dos meses y le deja menos saldo que su pago: el pago es el saldo (control: ahí no hay nada de este mes que sumar)
+#   'holgado'     · plata extra de este mes que le deja más saldo que su pago: el pago no baja (lo pagado después de anotar no le baja el pago, tampoco la plata extra)
+# Uno de cada cuatro con el pago cambiado en su hoja (minFix: «con minFix igual»). Semilla propia: no mueve los escenarios de arriba ni sus pisos.
+rx=random.Random(71142); k2x_cases=[]; K2X_TIPOS=['tope','tope_normal','otro_mes','holgado']
+for k in range(400):
+    tipo=K2X_TIPOS[k%4]; cur='$' if (k//4)%4==3 else '₡'; u=1000 if cur=='₡' else 1; clase=['p0','viejo'][(k//16)%2]; plan=rx.random()<.5; dec=0 if cur=='₡' else 2
+    o0=rx.randint(600,9000)*u+(rx.choice([0,.37,.5]) if cur=='$' else 0); m0=round(o0*rx.choice([.03,.05,.08]))+(rx.choice([0,.25]) if cur=='$' else 0)
+    n=rx.randint(1,3); anot=o0*rx.uniform(.2,.8); ds=[]
+    for j in range(n):
+        b0=round(anot/n/u)*u; ds.append({'id':f't{j}','onb':False,'name':f'T{j}','type':rx.choice(['card','loan']),'balance':b0,'b0':b0,'apr':rx.choice([0,12,24,36]),'min':max(5*u,round(b0*.05)),'due':rx.randint(1,28),'ins':0})
+    falta=o0-sum(d['b0'] for d in ds); ps=[]; n_antes=rx.choice([0,1,2]); n_desp=rx.choice([0,1,2])
+    for i in range(n_antes+n_desp):                               # pagos normales de hace dos meses, de antes y de después de anotar la primera
+        antes=i<n_antes; cap=round(falta*rx.uniform(.02,.06),dec); it=round(cap*rx.choice([0,.2,.5]),dec)
+        pre=antes if clase=='viejo' else rx.random()<.4
+        ps.append({'id':f'p{i}','debt':'onbk','total':cents(cap+it),'interest':it,'ins':0,**({'pre':1} if pre else {})})
+    p0=cents(sum(k2a_cap(p) for p in ps[:n_antes]))
+    if rx.random()<.3: ps.append({'id':'g','debt':'quitada','total':round(falta*rx.uniform(.02,.06)),'interest':0,'ins':0})
+    saldo,x=k2a_ref(cur,ds+[{'id':'onbk','onb':True}],ps,o0,m0,p0)
+    fijo=None
+    if rx.random()<.25: fijo=round(x*rx.uniform(.5,1.4),dec)      # el pago que puso en su hoja
+    T=x if fijo is None else fijo; assert saldo>T*2 and T>(20 if cur=='₡' else 2), (k,saldo,T)   # si no, el estado no sirve para medir el tope
+    en_pre=lambda: ({'pre':1} if clase=='p0' and rx.random()<.4 else {})   # en 'p0' la marca pre no dice nada; en 'viejo' es lo de antes, y estos son de después
+    if tipo=='holgado': ps.append({'id':'x','debt':'onbk','total':round((saldo-T)*rx.uniform(.1,.8),dec),'interest':0,'ins':0,'extra':True,'hoy':1,**en_pre()})
+    else:
+        queda=round(T*rx.uniform(.15,.95),dec); nor=round(T*rx.uniform(.1,.6),dec) if tipo=='tope_normal' else 0   # queda: el saldo al final, menos que su pago
+        if nor: it=round(nor*rx.choice([0,.2]),dec); ps.append({'id':'n','debt':'onbk','total':cents(nor+it),'interest':it,'ins':0,'hoy':1,**en_pre()})
+        ps.insert(rx.randint(n_antes,len(ps)) if tipo=='otro_mes' else len(ps),{'id':'x','debt':'onbk','total':cents(saldo-nor-queda),'interest':0,'ins':0,'extra':True,**({} if tipo=='otro_mes' else {'hoy':1}),**en_pre()})
+    onb={'id':'onbk','onb':True,'name':'Faltan de anotar','type':'loan','balance':cents(falta),'apr':20,'aprAssumed':True,'min':m0,'due':15,'ins':0,'o0':o0,'m0':m0,**({'p0':p0} if clase=='p0' else {}),**({'min':fijo,'minFix':True} if fijo is not None else {})}
+    ds.insert(rx.randint(0,n),onb)
+    k2x_cases.append((cur,ds,ps,rx.choice([0,0,10,50])*u,plan,clase,o0,m0,p0,False,0,tipo,fijo))
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=CHROME); pg=await b.new_page()
@@ -373,17 +411,18 @@ async def main():
           out.push([cur,antes,done,S.debts.map(d=>[d.id,d.balance])]);}return out;}""",u2_rows)
         res10=await pg.evaluate("""cs=>{const ym=localISO().slice(0,7),out=[];for(const [cur,ds,b,m,P,to] of cs){S.cur=cur;S.debts=ds.map(d=>({...d}));S.budget=b;S.method=m;S.planDone=true;S.payments=[{id:'g1',debt:'gone',date:ym+'-02',total:P,interest:0,ins:0,pre:1,...(to?{to}:{})}];
           out.push(monthPayments().map(x=>[x.d.id,x.amount,!!x.paid,x.part||0]));}S.payments=[];S.cur='₡';return out;}""",d1_cases)
-        resk2a=await pg.evaluate("""cs=>{const n=today(),antes=localISO(new Date(n.getFullYear(),n.getMonth()-2,15)),out=[];S.lang='es';S.method='snowball';
+        resk2a=await pg.evaluate("""cs=>{const n=today(),antes=localISO(new Date(n.getFullYear(),n.getMonth()-2,15)),hoyISO=localISO(),out=[];S.lang='es';S.method='snowball';
           for(const [cur,ds,ps,mas,plan,clase,o0,m0,p0,cola,nAntes] of cs){S.cur=cur;S.planDone=plan;let des=null;
-            if(nAntes>0){S.debts=ds.map(d=>({...d}));S.payments=ps.map(p=>({...p,date:antes}));delete S.onbGone;S.budget=0;dropOnb();const o=S.debts.find(d=>d.onb===true);
+            if(nAntes>0){S.debts=ds.map(d=>({...d}));S.payments=ps.map(({hoy,...p})=>({...p,date:hoy?hoyISO:antes}));delete S.onbGone;S.budget=0;dropOnb();const o=S.debts.find(d=>d.onb===true);
               if(o){const i=S.payments.map(p=>p.debt).lastIndexOf(o.id),k=principalOf(S.payments[i]);o.balance=cents(o.balance+k);S.payments.splice(i,1);dropOnb();const o2=S.debts.find(d=>d.onb===true);des=o2?[o2.balance,o2.min]:'se fue';}}   /* Deshacer el último pago de antes: como el botón, el saldo vuelve y el pago se quita */
-S.debts=ds.map(d=>({...d}));S.payments=ps.map(p=>({...p,date:antes}));delete S.onbGone;S.budget=0;dropOnb();
+S.debts=ds.map(d=>({...d}));S.payments=ps.map(({hoy,...p})=>({...p,date:hoy?hoyISO:antes}));delete S.onbGone;S.budget=0;dropOnb();
             const o=S.debts.find(d=>d.onb===true);if(!o){out.push(null);continue;}
             const r=[o.balance,o.min,des];S.budget=cents(mins()+mas);const rows=()=>monthPayments().map(x=>[x.d.id,x.amount,!!x.paid,x.part||0]),r0=rows(),f=r0.find(x=>x[0]===o.id);let inv=null;
             if(f&&f[1]>estInterest(o.balance,o.apr,cur)+(cur==='₡'?1:.01)){const np=S.payments.length;shPay(o.id,f[1]);payConfirm(o.id);const o2=S.debts.find(d=>d.id===o.id),P=S.payments[S.payments.length-1];
               inv=S.payments.length===np+1&&P.debt===o.id?[r0,rows(),o2?[o2.balance,o2.min]:null,{debt:P.debt,total:P.total,interest:P.interest,ins:P.ins||0,pre:P.pre||0}]:'no_anotado';}
             out.push([r,inv]);}
-          S.payments=[];S.cur='₡';S.planDone=true;return out;}""",k2a_cases)
+          S.payments=[];S.cur='₡';S.planDone=true;return out;}""",k2a_cases+k2x_cases)
+        resk2x=resk2a[len(k2a_cases):]; resk2a=resk2a[:len(k2a_cases)]
         await b.close()
     bad=0; worst=0; checked=0; okcount=0
     for (debts,budget),r in zip(cases,res):
@@ -526,10 +565,26 @@ S.debts=ds.map(d=>({...d}));S.payments=ps.map(p=>({...p,date:antes}));delete S.o
         if a.keys()!=d.keys() or any(abs(a[i]-d[i])>.011 for i in a): k2a_inv_filas+=1; k2a_ex.append([cur,'inv filas',a,d]) if len(k2a_ex)<3 else None
         suma=lambda rr: sum(x[1]+(0 if x[2] else x[3]) for x in rr)
         if abs(suma(r0)-suma(r1))>.011: k2a_inv_suma+=1; k2a_ex.append([cur,'inv suma',suma(r0),suma(r1)]) if len(k2a_ex)<3 else None
+    # v7.114 · K-2 a, detalle 1 · con plata extra: el pago contra la regla del spec. «distingue» cuenta los estados donde sumar la plata extra de este mes al tope daría OTRO pago:
+    # esos son los que hacen fallar a una app que la sume (sin ellos el bloque pasaría en vacío).
+    k2x_n=0; k2x_bad=0; k2x_ex=[]; k2x_distingue=0; k2x_con={**{t:0 for t in K2X_TIPOS},'dolares':0,'sin_plan':0,'viejo':0,'min_fijo':0,'con_pago_normal_este_mes':0}; k2x_inv=0; k2x_inv_bad=0
+    for (cur,ds,ps,mas,plan,clase,o0,m0,p0,_c,_n,tipo,fijo),r in zip(k2x_cases,resk2x):
+        want=k2a_ref(cur,ds,ps,o0,m0,p0,fijo=fijo); k2x_n+=1; tol=.01 if cur=='₡' else .006
+        extra_mes=sum(k2a_cap(p) for p in ps if p['debt']=='onbk' and p.get('extra') and p.get('hoy')); mal=k2a_ref(cur,ds,ps,o0,m0,p0,este_mes=extra_mes,fijo=fijo)   # mal: si la plata extra contara
+        k2x_con[tipo]+=1; k2x_con['dolares']+=cur=='$'; k2x_con['sin_plan']+=not plan; k2x_con['viejo']+=clase=='viejo'; k2x_con['min_fijo']+=fijo is not None
+        k2x_con['con_pago_normal_este_mes']+=any(p.get('hoy') and not p.get('extra') for p in ps); k2x_distingue+=abs(mal[1]-want[1])>tol
+        if r is None or abs(r[0][0]-want[0])>tol or abs(r[0][1]-want[1])>tol: k2x_bad+=1; k2x_ex.append([cur,clase,tipo,fijo,'pago',r and r[0][:2],list(want),'si la plata extra contara',mal[1]]) if len(k2x_ex)<3 else None
+        inv=r and r[1]
+        if not inv or inv=='no_anotado' or inv[2] is None: continue
+        r0,r1,(bal2,min2),P=inv; k2x_inv+=1                       # los dos invariantes de arriba, con «Ya pagué» de su fila después de la plata extra
+        want2=k2a_ref(cur,ds,ps+[P],o0,m0,p0,este_mes=k2a_cap(P),fijo=fijo); a={i[0]:i[1] for i in r0 if i[0]!='onbk'}; d={i[0]:i[1] for i in r1 if i[0]!='onbk'}; suma=lambda rr: sum(i[1]+(0 if i[2] else i[3]) for i in rr)
+        if want2 is None or abs(bal2-want2[0])>tol or abs(min2-want2[1])>tol or abs(min2-r[0][1])>tol or a.keys()!=d.keys() or any(abs(a[i]-d[i])>.011 for i in a) or abs(suma(r0)-suma(r1))>.011:
+            k2x_inv_bad+=1; k2x_ex.append([cur,clase,tipo,fijo,'inv',r[0][:2],[bal2,min2],want2,a,d,suma(r0),suma(r1)]) if len(k2x_ex)<3 else None
     out={'d1_scenarios':d1_n,'d1_mismatches':d1_bad,'d1_modes':d1_modes,'d1_examples':d1_ex,'u2_fields':u2_n,'u2_field_mismatches':u2_bad,'u2_trap_mismatches':u2b_bad,'u2_rows':u2_rows_n,'u2_row_mismatches':u2_rows_bad,'u2_row_examples':u2_rows_ex,'p6_debts':p6_n,'p6_partial':p6_partial,'p6_mismatches':p6_bad,'p6_zero_mismatches':p6z_bad,'cuotas_scenarios':n3,'cuotas_mismatches':bad3,'extra_to_cuota_with_interest_debt':extra_to_cuota,'only_cuotas_not_smallest':only_cuotas_smallest,'scenarios':checked,'mismatches':bad,'paid_off_scenarios':okcount,'max_interest_diff_colones':round(worst,2),'new_scenarios':n2,'new_mismatches':bad2,'split_sum_bad':split_bad,'seq_mismatches':seq_bad,'seq_changes_numbers':seq_changes,'hits_mismatches':hits_bad,'hits_months':hits_months,
          'faltan_scenarios':faltan_n,'faltan_mismatches':faltan_bad,'faltan_first_in_rank':faltan_first,'faltan_extra_while_own_debts':faltan_extra,
          'k2a_scenarios':k2a_n,'k2a_mismatches':k2a_bad,'k2a_se_fue':k2a_se_fue,'k2a_con':k2a_con,'k2a_inv_pagos':k2a_inv,'k2a_inv_sin_plan':k2a_inv_sin_plan,'k2a_inv_cola':k2a_inv_cola,'k2a_inv_viejo_sin_plan':k2a_inv_viejo_sin_plan,'k2a_deshacer':k2a_des,'k2a_deshacer_mismatches':k2a_des_bad,'k2a_inv_su_pago_cambia':k2a_inv_pago,'k2a_inv_otra_fila_cambia':k2a_inv_filas,'k2a_inv_suma_cambia':k2a_inv_suma,'k2a_examples':k2a_ex,
+         'k2a_extra_scenarios':k2x_n,'k2a_extra_mismatches':k2x_bad,'k2a_extra_distingue':k2x_distingue,'k2a_extra_con':k2x_con,'k2a_extra_inv_pagos':k2x_inv,'k2a_extra_inv_mismatches':k2x_inv_bad,'k2a_extra_examples':k2x_ex,
          'fecha_quieta_scenarios':fq_n,'fecha_quieta_mismatches':fq_bad,'fecha_quieta_pagos':fq_kinds,'fecha_quieta_examples':fq_ex}
     print(json.dumps(out,ensure_ascii=False))
-    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0 and fq_bad==0 and fq_n>200 and min(fq_kinds.values())>10 and faltan_n>0 and faltan_bad==0 and faltan_first==0 and faltan_extra==0 and p6_bad==0 and p6z_bad==0 and p6_partial>20 and p6_n>p6_partial and u2_bad==0 and u2b_bad==0 and u2_rows_bad==0 and d1_bad==0 and min(d1_modes.values())>10 and u2_n>60 and u2_rows_n>20 and k2a_bad==0 and k2a_inv_pago==0 and k2a_inv_filas==0 and k2a_inv_suma==0 and k2a_inv>150 and k2a_inv_sin_plan>60 and k2a_inv_cola>30 and k2a_inv_viejo_sin_plan>30 and k2a_des>50 and k2a_des_bad==0 and k2a_se_fue>5 and min(k2a_con.values())>50, out
+    assert bad==0 and not bad2 and split_bad==0 and bad3==0 and extra_to_cuota==0 and only_cuotas_smallest==0 and seq_bad==0 and seq_changes==0 and hits_bad==0 and hits_months>0 and fq_bad==0 and fq_n>200 and min(fq_kinds.values())>10 and faltan_n>0 and faltan_bad==0 and faltan_first==0 and faltan_extra==0 and p6_bad==0 and p6z_bad==0 and p6_partial>20 and p6_n>p6_partial and u2_bad==0 and u2b_bad==0 and u2_rows_bad==0 and d1_bad==0 and min(d1_modes.values())>10 and u2_n>60 and u2_rows_n>20 and k2a_bad==0 and k2a_inv_pago==0 and k2a_inv_filas==0 and k2a_inv_suma==0 and k2a_inv>150 and k2a_inv_sin_plan>60 and k2a_inv_cola>30 and k2a_inv_viejo_sin_plan>30 and k2a_des>50 and k2a_des_bad==0 and k2a_se_fue>5 and min(k2a_con.values())>50 and k2x_bad==0 and k2x_inv_bad==0 and k2x_distingue>150 and min(k2x_con.values())>60 and k2x_inv>60, out
 asyncio.run(main())
