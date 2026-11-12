@@ -29,6 +29,7 @@ Uso (desde pruebas/):  export CHROME=...;  IGUAL_N=60 python v7114/igual_color.p
 Solo Chromium; no comprobado en iPhone ni en WebKit.
 """
 import asyncio, json, os, random, re, shutil, sys
+import copy
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', 'v7113'))
@@ -110,7 +111,10 @@ async def main():
                 R['vieja_con_color'] += 1
             tiene = await pgs[0].evaluate("()=>S.debts.length")
             P.normaliza(a, cuenta); P.normaliza_ref(b)   # v7.114 · lo permitido (permitido7114, C): se quita de la nueva y se cuenta
-            dif, pant = I.comparar(a, b)
+            a6, b6 = copy.deepcopy(a), copy.deepcopy(b)
+            m6 = P.permitir_6bs(a6, b6, cuenta)   # v7.114 · spec 6bs (N3, N4 y N5): las compras a cuotas de las tres clases se comprueban contra el spec y se tapan en copias
+            dif, pant = I.comparar(a6, b6)
+            if m6: dif['cuotas_6bs'] = m6
             mn = P.revisar_nuevo(a, cuenta)   # v7.114 · spec 6bo.8 b y 6bo.9: las tarjetas que se quitaron, contra el spec
             if mn: dif['tarjetas_6bo'] = mn
             if k % CTRL6BQ == 0 or nom == 'sin_deudas_ni_pagos':   # el control de 6bq: sin los parches tiene que dar distinto
@@ -132,6 +136,8 @@ async def main():
                     await pg.evaluate(I.SEMBRAR)
                     A.append(await I.acciones(pg, ch))
                 A[0] = P.normaliza_acciones(A[0], cuenta); A[1] = P.normaliza_acciones_ref(A[1])
+                m6a = P.permitir_6bs_acciones(A[0], A[1], cuenta)   # v7.114 · spec 6bs.1 punto 6: la tarjeta de Hoy después de tocar
+                if m6a: dif['cuotas_6bs_despues_de_tocar'] = m6a
                 if A[0] != A[1]:
                     dif['despues_de_tocar'] = I.primera_dif(A[0], A[1])
             if dif:

@@ -51,6 +51,12 @@ v7114/permitido7114.py con su sección del spec, y se comprueba exacto:
   · el diccionario: además de lo de 6bl.3, solo las claves de permitido7114.TEXTOS con el texto del spec. `save_fail` en inglés NO se permite (spec 6bq.1:
     «el inglés va con foto para su sí»): la prueba falla por esa clave hasta que Wilmer la apruebe.
   · APP_V y el caché: '7.113' o '7.114' (homecoming-v7.114, regla 3 de CLAUDE.md).
+  · spec 6bs (N3, N4 y N5; puesta al día el 12 nov): las compras a cuotas de tres clases, y nada más (permitido7114, F): 'medias' (un mes pagado a medias:
+    «faltan N», «termina en», el orden de «Tus cuotas», la línea de «Cambiar», la tarjeta de Hoy y el .ics), 'exacto' (el mes pagado exacto al céntimo sin
+    que la fila cuente como pagada: «termina en», la etiqueta del campo, la tarjeta de Hoy y el .ics) y 'corto' (el último pago dice otro monto que la
+    cuota: solo el archivo .ics). En la página nueva cada número se comprueba contra v7114/ref_6bs.py (la cuenta del spec); esos trozos se tapan en
+    copias de las dos lecturas y el resto se compara entero. Medido el 12 nov: 192 estados de 384 se ven distintos de la v7.112 y los 192 caen en esas
+    clases (176 solo en el .ics). Un estado sin compras en esas clases no tapa nada.
 Control: contra la referencia SIN los parches de 6bl.1 y 6bl.2 (con los de 6bq), algún estado tiene que dar distinto en la cajita y algún otro en el camino o
 en Deudas; y contra la referencia SIN los parches de 6bq (uno de cada IGUAL7112_CTRL6BQ), Deudas y Hoy tienen que dar distinto. Si no, la permisión no se
 estaría probando.
@@ -61,7 +67,7 @@ Uso (desde pruebas/):
   IGUAL7112_N=60 python v7113/igual7112.py                    (menos estados al azar)
 JSON de resumen al final y assert. Solo Chromium; no comprobado en iPhone ni en WebKit.
 """
-import asyncio, functools, json, os, random, re, shutil, socket, subprocess, sys, tempfile, threading
+import asyncio, copy, functools, json, os, random, re, shutil, socket, subprocess, sys, tempfile, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.async_api import async_playwright
 
@@ -503,6 +509,7 @@ async def acciones(pg, ch):
         await pg.wait_for_timeout(1300)
         out.append(await pg.evaluate(LS))
         out.append(await pg.evaluate("()=>{" + P.JS_QUITAR + "const v=document.getElementById('view');return v?v.innerText:''}"))   # sin las tarjetas de 6bo
+    out.append({'ctx6': await pg.evaluate(P.JS_CTX6)})   # v7.114 · spec 6bs: las compras a cuotas como quedaron guardadas (para permitir_6bs_acciones)
     return out
 
 
@@ -733,7 +740,10 @@ async def main():
             b = await cargar_leer(pgs[1], st, dia, wiAmt, xAmt, F0, nom)
             R['hojas_leidas'] += len(a['hojas'])
             P.normaliza(a, CU); P.normaliza_ref(b)   # v7.114 · spec 6bp.1, 6n.8 c, 6bo.8 a: lo permitido se quita de la nueva y se cuenta
-            dif, pant = comparar(a, b)
+            a6, b6 = copy.deepcopy(a), copy.deepcopy(b)
+            m6 = P.permitir_6bs(a6, b6, CU)   # v7.114 · spec 6bs (N3, N4 y N5): las compras a cuotas de las tres clases se comprueban contra el spec y se tapan en copias
+            dif, pant = comparar(a6, b6)
+            if m6: dif['cuotas_6bs'] = m6
             mn = P.revisar_nuevo(a, CU)   # v7.114 · spec 6bo.8 b y 6bo.9: las tarjetas que se quitaron, contra el spec
             if mn: dif['tarjetas_6bo'] = mn
             if a['respaldo'] != {'bandera': 'undefined', 'SY': False} or b['respaldo'] != {'bandera': 'undefined', 'SY': False}:
@@ -795,6 +805,8 @@ async def main():
                     await pg.evaluate(SEMBRAR)
                     A.append(await acciones(pg, ch))
                 A[0] = P.normaliza_acciones(A[0], CU); A[1] = P.normaliza_acciones_ref(A[1])   # v7.114 · lo permitido (permitido7114, C)
+                m6a = P.permitir_6bs_acciones(A[0], A[1], CU)   # v7.114 · spec 6bs.1 punto 6: la tarjeta de Hoy después de tocar
+                if m6a: dif['cuotas_6bs_despues_de_tocar'] = m6a
                 if A[0] != A[1]:
                     dif['despues_de_tocar'] = primera_dif(A[0], A[1])
             if dif:
@@ -808,7 +820,8 @@ async def main():
     # las dos tarjetas de 6bo vistas, el espacio que no parte visto, y la referencia sin los parches de 6bq da distinto
     R['ok_permitido_v7114'] = (CU['color_bien'] > 0 and CU['color_raro'] == 0 and CU['filas_color'] > 0 and not CU['fila_en_otro_lado'] and CU['pd30'] > 0
                                and CU['yp'] > 0 and CU['yp_filas_mes'] > 0 and CU['cero_nbsp'] > 0 and R['control_6bq_deudas'] > 0 and R['control_6bq_hoy'] > 0
-                               and R['control_6bq2'] > 0)
+                               and R['control_6bq2'] > 0
+                               and CU['6bs_estados_medias'] > 0 and CU['6bs_estados_corto'] > 0 and CU['6bs_avisos_revisados'] > 0 and CU['6bs_numeros_revisados'] > 0)   # spec 6bs: el permiso se usó
     R['ok_todo_igual'] = not R['fallan']; R['ok_dic_6bl3'] = R.get('ok_dic_6bl3', False)
     R['ok_sin_errores'] = not ERRS
     R['ok_diccionario'] = R['ok_dic_6bn9']   # v7.114 · antes: sin ninguna diferencia; ahora solo la clave de 6bn.9

@@ -46,7 +46,7 @@ Uso (desde pruebas/):
   IGUAL7113_N=40 python v7113/igual7113.py                    (menos estados al azar)
 JSON de resumen al final y assert. Solo Chromium; no comprobado en iPhone ni en WebKit.
 """
-import asyncio, functools, json, os, random, re, shutil, socket, subprocess, sys, tempfile, threading
+import asyncio, copy, functools, json, os, random, re, shutil, socket, subprocess, sys, tempfile, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.async_api import async_playwright
 
@@ -550,6 +550,7 @@ async def acciones(pg, ch):
         await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}"); await pg.wait_for_timeout(300)
         out.append(await pg.evaluate(LS))
         out.append(await pg.evaluate("()=>{setScr=null;tab='today';render(true);" + P.JS_QUITAR + "const v=document.getElementById('view');return v?v.innerText:''}"))
+    out.append({'ctx6': await pg.evaluate(P.JS_CTX6)})   # v7.114 · spec 6bs: las compras a cuotas como quedaron guardadas (para permitir_6bs_acciones)
     return out
 
 
@@ -768,7 +769,10 @@ async def main():
             b = await cargar_leer(pgs[1], st, dia, wiAmt, xAmt, F0, nom)
             R['hojas_leidas'] += len(a['hojas'])
             P.normaliza(a, CU); P.normaliza_ref(b)   # v7.114 · spec 6bp.1, 6n.8 c, 6bo.8 a: lo permitido se quita de la nueva y se cuenta
-            dif, pant = comparar(a, b)
+            a6, b6 = copy.deepcopy(a), copy.deepcopy(b)
+            m6 = P.permitir_6bs(a6, b6, CU)   # v7.114 · spec 6bs (N3, N4 y N5): las compras a cuotas de las tres clases se comprueban contra el spec y se tapan en copias
+            dif, pant = comparar(a6, b6)
+            if m6: dif['cuotas_6bs'] = m6
             mn = P.revisar_nuevo(a, CU)   # v7.114 · spec 6bo.8 b y 6bo.9: las tarjetas que se quitaron, contra el spec
             if mn: dif['tarjetas_6bo'] = mn
             if a['respaldo'] != {'bandera': 'undefined', 'SY': False} or b['respaldo'] != {'bandera': 'undefined', 'SY': False}:
@@ -820,6 +824,8 @@ async def main():
                     await pg.evaluate(SEMBRAR)
                     A.append(await acciones(pg, ch))
                 A[0] = P.normaliza_acciones(A[0], CU); A[1] = P.normaliza_acciones_ref(A[1])   # v7.114 · lo permitido (permitido7114, C)
+                m6a = P.permitir_6bs_acciones(A[0], A[1], CU)   # v7.114 · spec 6bs.1 punto 6: la tarjeta de Hoy después de tocar
+                if m6a: dif['cuotas_6bs_despues_de_tocar'] = m6a
                 if A[0] != A[1]:
                     dif['despues_de_tocar'] = primera_dif(A[0], A[1])
                 if any(isinstance(x, dict) and 'campo' in x for x in A[1]): R['toque_paso_n'] += 1

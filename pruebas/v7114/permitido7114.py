@@ -24,9 +24,21 @@ C. Lo que cambia en el texto y en lo guardado (normaliza):
    · spec 6bo.8 a punto 5: el borrador de la bienvenida guarda el día de pago (`day`).
 D. El diccionario (revisar_diccionario): solo las claves de TEXTOS (nuevas o cambiadas), con el texto del spec letra por letra en español y en inglés.
    `save_fail` NO se permite: el spec 6bq.1 aprueba el español y dice del inglés «va con foto para su sí».
+F. Compras a cuotas con el mes pagado a medias (spec 6bs, N3, N4 y N5; permitir_6bs). Solo en TRES clases de compra, y nada más. La clase sale de
+   v7114/ref_6bs.py (la cuenta del spec) con lo guardado y con una sola respuesta de la REFERENCIA: si la fila de este mes ya cuenta como pagada.
+   · 'medias' (spec 6bs.1): un mes con algo pagado que no llega a la cuota. Cambian «faltan N» (fila de Deudas y de «Tus cuotas», «Cuotas que faltan»),
+     «La próxima termina en», el orden de «Tus cuotas», la línea «Termina en» de «Cambiar», la tarjeta de Hoy de la última cuota (también la que se lee
+     después de tocar «Ya pagué» y un pago extra, con lo que quedó guardado: permitir_6bs_acciones) y el .ics.
+   · 'exacto' (spec 6bs.2): el mes de hoy pagado exacto al céntimo (cerrado con la tienda) sin que la fila cuente como pagada. Cambian «termina en», el
+     orden de «Tus cuotas», la línea y la etiqueta del campo de «Cambiar», la tarjeta de Hoy y el .ics.
+   · 'corto' (spec 6bs.3 punto 5): el último pago, en colones hacia arriba, dice otro monto que la cuota. Cambia SOLO el archivo .ics.
+   Cómo se permite: en la página nueva cada uno de esos números se comprueba contra la cuenta del spec (N, el mes de «termina en», la etiqueta, la tarjeta,
+   y en el .ics un aviso por pago con el monto de su mes); después esos trozos, y solo esos, se tapan en las dos páginas y se exige igualdad total. Sin
+   ninguna compra en esas clases no se tapa nada; con solo 'corto', nada de pantalla. Los avisos del .ics de las demás deudas se comparan byte por byte.
 E. La versión y el caché: APP_V '7.114' y homecoming-v7.114 (regla 3 de CLAUDE.md); lo revisa cada prueba con su propia cuenta.
 """
-import json, re
+import calendar, json, re
+import ref_6bs as B6  # la cuenta de spec 6bs, escrita desde el spec (v7114/ref_6bs.py)
 
 # ---------------------------------------------------------------- A. parches de la referencia (desde el spec)
 # spec 6bq.5b 1 (M1): siempre la lista, sin el botón de cambiar de vista
@@ -63,8 +75,16 @@ JS_PERM = r"""const PR={};const PERM=(v,donde)=>{if(!v)return;const n=s=>(s||'')
     botones:[...e.querySelectorAll('button')].map(b=>n(b.innerText))}]);e.remove();});};
  const PCTX=()=>{const h=today();return {pro:!!(S.pro&&S.pro.on),payday:S.payday,diaOk:S.diaOk===true,demo:!!S.demo,onb:!S.onboarded,lang:S.lang,
    ym:h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0'),vivas:S.debts.filter(d=>d.balance>=1).length,
-   nombres:S.debts.map(d=>[d.id,d.name]),mp:monthPayments().map(x=>({id:x.d.id,paid:!!x.paid,monto:n2(money(x.amount))}))};};
+   nombres:S.debts.map(d=>[d.id,d.name]),mp:monthPayments().map(x=>({id:x.d.id,paid:!!x.paid,monto:n2(money(x.amount))})),
+   /* spec 6bs (permitir_6bs): las compras a cuotas como están guardadas, si su fila de este mes ya cuenta como pagada, los pagos y la frase del recordatorio */
+   dia:h.getDate(),cur:S.cur,rem:(I18N[S.lang]||{}).rem_desc,
+   cuo:(()=>{try{const mp=monthPayments();return S.debts.map((d,i)=>({i,id:d.id,name:d.name,tipo:debtType(d),saldo:+d.balance||0,min:+d.min||0,due:d.due,md:!!monthDone(d,mp)})).filter(x=>x.tipo==='cuotas')}catch(e){return null}})(),
+   pagos:S.payments.map(p=>({debt:p.debt,date:String(p.date||''),mes:p.mes||'',total:+p.total||0,extra:!!p.extra}))};};
  const n2=s=>(s||'').replace(/[ \t]+/g,' ').trim();"""
+# spec 6bs · el mismo contexto de las compras a cuotas, para leerlo DESPUÉS de tocar (acciones): lo que quedó guardado y la fila del mes
+JS_CTX6 = """()=>{const h=today(),mp=monthPayments();return {lang:S.lang,ym:h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0'),dia:h.getDate(),cur:S.cur,
+  cuo:S.debts.map((d,i)=>({i,id:d.id,name:d.name,tipo:debtType(d),saldo:+d.balance||0,min:+d.min||0,due:d.due,md:!!monthDone(d,mp)})).filter(x=>x.tipo==='cuotas'),
+  pagos:S.payments.map(p=>({debt:p.debt,date:String(p.date||''),mes:p.mes||'',total:+p.total||0,extra:!!p.extra}))}}"""
 # para las lecturas sueltas de #view después de tocar (acciones): quita las dos tarjetas sin leerlas
 JS_QUITAR = "document.querySelectorAll('#view #pd30Card,#view #ypCard').forEach(e=>e.remove());"
 
@@ -145,7 +165,8 @@ DAY_BORRADOR = re.compile(',' + _Q + 'day' + _Q + ':' + _Q + r'[0-9]{0,2}' + _Q 
 
 def cuenta_nueva():
     return {'color_bien': 0, 'color_raro': 0, 'color_6_a_11': 0, 'filas_color': 0, 'fila_en_otro_lado': [], 'cero_nbsp': 0, 'day_borrador': 0,
-            'pd30': 0, 'yp': 0, 'yp_filas_mes': 0, 'yp_filas_mes_siguiente': 0}
+            'pd30': 0, 'yp': 0, 'yp_filas_mes': 0, 'yp_filas_mes_siguiente': 0,
+            '6bs_estados_medias': 0, '6bs_estados_exacto': 0, '6bs_estados_corto': 0, '6bs_avisos_revisados': 0, '6bs_numeros_revisados': 0, '6bs_despues_de_tocar': 0}
 
 
 def sin_color(s, cuenta):
@@ -233,6 +254,217 @@ def normaliza_acciones(A, cuenta):
         elif isinstance(x, dict): out.append({k: (_texto(v, cuenta) if isinstance(v, str) else v) for k, v in x.items()})
         else: out.append(x)
     return out
+
+
+# ---------------------------------------------------------------- F. spec 6bs: compras a cuotas con el mes a medias, el céntimo exacto y el último pago corto
+MES_6BS = {'es': ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'],
+           'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']}
+# las frases que ya existían (6bs: «Sin texto nuevo»), como se leen en pantalla
+T6 = {'es': {'fila': r'^.* al mes · (?:faltan (\d+)|falta (1)) · ', 'faltan': r'(?<= al mes · )(?:faltan \d+|falta 1)(?= · )', 'prox': r'La próxima termina en ([^\n]+)',
+             'calc': r'Termina en ([^\n]+?)\.(?=\n|$)', 'left': r'(?<=Cuotas que faltan\n)(\d+)',
+             'etq': ('¿Cuántas cuotas faltan, contando la de este mes?', '¿Cuántas cuotas faltan?'),
+             'card': r'Tus cuotas\n+([^\n]*: (?:última cuota|últimas cuotas) este mes\. Desde [^\n]*)\n*'},
+      'en': {'fila': r'^.* a month · (\d+)() left · ', 'faltan': r'(?<= a month · )\d+ left(?= · )', 'prox': r'The next one ends in ([^\n]+)',
+             'calc': r'It ends in ([^\n]+?)\.(?=\n|$)', 'left': r'(?<=Installments left\n)(\d+)',
+             'etq': ("How many installments are left, counting this month's?", 'How many installments are left?'),
+             'card': r'Your installments\n+([^\n]*: (?:last installment|last installments) this month\. From [^\n]*)\n*'}}
+TAPA = '«6bs»'
+
+
+def _mes_txt(lang, ym, ym0, siempre_anio=False):
+    y, m = int(ym[:4]), int(ym[5:])
+    if y == int(ym0[:4]) and not siempre_anio:
+        return MES_6BS[lang][m - 1]
+    return f'{MES_6BS[lang][m - 1]} de {y}' if lang == 'es' else f'{MES_6BS[lang][m - 1]} {y}'
+
+
+def _n(s):
+    return re.sub(r'\s+', ' ', (s or '').replace('\u00a0', ' ').replace('\u202f', ' ')).strip()
+
+
+def _ics_partir(ics, ids):
+    """(el .ics sin los avisos de las compras `ids`, cuántos avisos se quitaron)."""
+    if not isinstance(ics, str) or 'BEGIN:VEVENT' not in ics:
+        return ics, 0
+    partes = ics.split('BEGIN:VEVENT')
+    pat = re.compile(r'UID:homecoming-(?:' + '|'.join(re.escape(i) for i in ids) + r')(?:-\d{6})?@homecoming\.app\r?\n')
+    fuera = [x for x in partes[1:] if pat.search(x)]
+    resto = [x for x in partes[1:] if not pat.search(x)]
+    cola = ''
+    if fuera and partes[-1] is fuera[-1] and 'END:VEVENT' in partes[-1]:          # lo que sigue al último aviso (END:VCALENDAR) se queda
+        cola = partes[-1].split('END:VEVENT', 1)[1]
+    return 'BEGIN:VEVENT'.join([partes[0]] + resto) + ('«cola»' + cola if cola else ''), len(fuera)
+
+
+def _compras_6bs(ca, cb):
+    """Las compras a cuotas del estado en la cuenta del spec: {id: {m, cl (clases), name, due, i, saldo, pasado}}. `ca`: el contexto de la página nueva;
+    `cb`: el de la referencia, de donde sale si la fila de este mes ya cuenta como pagada (6bs no lo cambia)."""
+    cuo, ym0 = ca.get('cuo') or [], ca.get('ym')
+    md = {x['id']: x['md'] for x in (cb.get('cuo') or [])}
+    de = lambda p: p['mes'] or p['date'][:7]
+    C = {}
+    for x in cuo:
+        if not (B6.cent(x['min']) >= 1) or x['id'] not in md or not isinstance(x['id'], str):
+            continue
+        saldo = x['saldo'] if x['saldo'] > 0 else 0
+        if saldo / x['min'] > 90000:          # cerca de cien mil cuotas: no se arma la lista; no se permite nada
+            continue
+        p = [sum(q['total'] for q in ca.get('pagos') or [] if q['debt'] == x['id'] and not q['extra'] and de(q) == B6.ym_mas(ym0, k)) for k in (0, 1)]
+        m = B6.Compra(x['min'], saldo, p[0], p[1], md[x['id']])
+        try:
+            due = min(31, max(1, int(round(float(x['due']))) or 1))
+        except Exception:
+            due = 1
+        C[x['id']] = {'m': m, 'cl': m.clases(), 'name': _n(x['name']), 'due': due, 'i': x['i'], 'saldo': saldo,
+                      'pasado': ca.get('dia', 0) > min(due, calendar.monthrange(int(ym0[:4]), int(ym0[5:]))[1])}
+    return C
+
+
+def _tarjeta_hoy_6bs(ta, tb, C, pant, T, cuenta, mal):
+    """Hoy: la tarjeta de la última cuota (6bs.1 punto 6) en la página nueva (`ta`) y en la referencia (`tb`). Una compra con clase sale si le falta un
+    solo pago y el mes no está cerrado; cualquier otra, como en la referencia. Devuelve los dos textos sin la tarjeta (puede estar en uno solo)."""
+    ka, kb = re.search(T['card'], ta), re.search(T['card'], tb)
+    xa, xb = (ka.group(1).split(':')[0] if ka else ''), (kb.group(1).split(':')[0] if kb else '')
+    for i, c in C.items():
+        en_a, en_b = c['name'] in xa, c['name'] in xb
+        if en_a == en_b:
+            continue
+        cuenta['6bs_numeros_revisados'] += 1
+        if i not in pant or en_a != c['m'].ultima_este_mes():
+            mal.append({'hoy_ultima_cuota': c['name'], 'nueva': en_a, 'referencia': en_b, 'spec': c['m'].ultima_este_mes() if i in pant else 'sin cambio', '6bs': '6bs.1 punto 6'})
+    return re.sub(T['card'], '', ta), re.sub(T['card'], '', tb)
+
+
+def permitir_6bs_acciones(A, B, cuenta):
+    """Lo leído DESPUÉS de tocar («Ya pagué» y un pago extra): con lo que quedó guardado, la tarjeta de Hoy de la última cuota puede cambiar solo por una
+    compra 'medias' o 'exacto' (spec 6bs.1 punto 6). Se comprueba y se quita de la pantalla leída en los dos lados; lo guardado se compara entero."""
+    ca = next((x['ctx6'] for x in A if isinstance(x, dict) and 'ctx6' in x), None)
+    cb = next((x['ctx6'] for x in B if isinstance(x, dict) and 'ctx6' in x), None)
+    if not ca or not cb or not ca.get('cuo'):
+        return []
+    lang = ca.get('lang') if ca.get('lang') in T6 else 'es'
+    C = _compras_6bs(ca, cb)
+    pant = [i for i, c in C.items() if c['cl'] & {'medias', 'exacto'}]
+    mal = []
+    if not pant:
+        return mal
+    cuenta['6bs_despues_de_tocar'] += 1
+    for j in range(min(len(A), len(B))):
+        if isinstance(A[j], str) and isinstance(B[j], str) and not A[j].startswith('[') and not B[j].startswith('['):          # la pantalla (lo guardado empieza con «[»)
+            A[j], B[j] = _tarjeta_hoy_6bs(A[j], B[j], C, pant, T6[lang], cuenta, mal)
+    return mal
+
+
+def permitir_6bs(a, b, cuenta):
+    """spec 6bs (F): comprueba en la página NUEVA (`a`) los números de las compras a cuotas de las tres clases contra la cuenta del spec y tapa esos
+    trozos en `a` y en la referencia `b`. Devuelve la lista de lo que está mal (vacía: bien). Lo que no tapa lo sigue comparando la prueba, entero."""
+    ca, cb = a.get('pctx') or {}, b.get('pctx') or {}
+    if not ca.get('cuo'):
+        return []
+    lang = ca.get('lang') if ca.get('lang') in T6 else 'es'
+    T, ym0, cur = T6[lang], ca.get('ym'), ca.get('cur') or '₡'
+    C = _compras_6bs(ca, cb)
+    clases = set().union(*[c['cl'] for c in C.values()]) if C else set()
+    if not clases:
+        return []
+    for k in ('medias', 'exacto', 'corto'):
+        if k in clases: cuenta['6bs_estados_' + k] += 1
+    mal = []
+    # ---- el archivo .ics: los avisos de las compras con clase se comprueban contra 6bs.3 y se quitan de los dos lados; los demás se comparan enteros
+    ids = [i for i, c in C.items() if c['cl']]
+    def _crudo(o):          # el .ics llega como texto JSON (con \r\n escritos); se abre para leer los avisos
+        v = o.get('ics')
+        if isinstance(v, str) and v.startswith('"'):
+            try: return json.loads(v)
+            except Exception: return v
+        return v
+    ia, ib = _crudo(a), _crudo(b)
+    if isinstance(ia, str) and 'BEGIN:VEVENT' in ia:
+        for i in ids:
+            c = C[i]
+            if c['saldo'] <= 0:
+                continue
+            A = B6.avisos_ics(ia, i)
+            desc = lambda col: (ca.get('rem') or '').replace('{amount}', cur + f'{col:,}')
+            m6 = B6.revisar_archivo(A, c['m'].archivo(c['pasado']), ym0, i, desc, c['due'])
+            cuenta['6bs_avisos_revisados'] += len(A)
+            if m6: mal.append({'compra': c['name'], 'clases': sorted(c['cl']), 'ics': m6})
+        a['ics'], _ = _ics_partir(ia, ids)
+        if isinstance(ib, str): b['ics'], _ = _ics_partir(ib, ids)
+    # ---- las pantallas: solo con una compra 'medias' o 'exacto'
+    pant = [i for i, c in C.items() if c['cl'] & {'medias', 'exacto'}]
+    if not pant:
+        return mal
+    por_nombre = {}
+    for c in C.values():
+        por_nombre.setdefault(c['name'], set()).add(c['m'].N)
+    fin = lambda c: B6.ym_mas(ym0, c['m'].fin)
+    vivas = [c for c in C.values() if c['saldo'] > .005]
+
+    def filas(txt, donde):
+        """Cada fila «{cuota} al mes · faltan N · …» dice el N de la cuenta (el nombre es el renglón de antes). Devuelve los nombres en orden."""
+        L, nombres = (txt or '').split('\n'), []
+        for j, ln in enumerate(L):
+            mo = re.match(T['fila'], ln)
+            if not mo or j == 0:
+                continue
+            nom, n = _n(L[j - 1]), int(mo.group(1) or mo.group(2))
+            nombres.append(nom); cuenta['6bs_numeros_revisados'] += 1
+            if nom in por_nombre and n not in por_nombre[nom]:
+                mal.append({donde + '_faltan': [nom, n], 'spec': sorted(por_nombre[nom]), '6bs': '6bs.1'})
+        return nombres
+
+    def tapar(grupo, k, pats):
+        for o in (a, b):
+            v = (o.get(grupo) or {}).get(k)
+            if isinstance(v, str):
+                for pt in pats:
+                    v = re.sub(pt, TAPA, v, flags=re.M) if not isinstance(pt, tuple) else v.replace(pt[0], TAPA).replace(pt[1], TAPA)
+                o[grupo][k] = v
+    # Deudas: «La próxima termina en …» y las filas
+    td = (a.get('tabs') or {}).get('debts')
+    if isinstance(td, str):
+        mo = re.search(T['prox'], td)
+        if mo and vivas:
+            esp = _mes_txt(lang, min(fin(c) for c in vivas), ym0); cuenta['6bs_numeros_revisados'] += 1
+            if _n(mo.group(1)) != esp: mal.append({'proxima_termina_en': _n(mo.group(1)), 'spec': esp, '6bs': '6bs.1 punto 4 y 6bs.2'})
+        filas(td, 'deudas')
+        tapar('tabs', 'debts', [T['prox'], T['faltan']])
+    # «Tus cuotas»: las filas y el orden (por el mes en que terminan; las que ya no deben, al final)
+    sc = (a.get('hojas') or {}).get('shCuotas')
+    if isinstance(sc, str) and re.search(T['fila'], sc, flags=re.M):
+        nombres = filas(sc, 'tus_cuotas')
+        orden = [c['name'] for c in sorted(vivas, key=lambda c: (fin(c), c['i']))]
+        if [x for x in nombres if x in orden] != orden and len(set(orden)) == len(orden):
+            mal.append({'tus_cuotas_orden': nombres, 'spec': orden, '6bs': '6bs.1 punto 4'})
+        tapar('hojas', 'shCuotas', [T['faltan']])
+        for o in (a, b):          # el orden ya se comprobó: se comparan los mismos renglones, sin el orden
+            if isinstance((o.get('hojas') or {}).get('shCuotas'), str): o['hojas']['shCuotas'] = '\n'.join(sorted(o['hojas']['shCuotas'].split('\n')))
+    # la hoja de cada compra con clase: «Cuotas que faltan», y en «Cambiar» la línea «Termina en» y la etiqueta del campo
+    for i in pant:
+        c = C[i]
+        h = (a.get('hojas') or {}).get('shHist_' + i)
+        if isinstance(h, str):
+            mo = re.search(T['left'], h)
+            if mo:
+                cuenta['6bs_numeros_revisados'] += 1
+                if int(mo.group(1)) != c['m'].N: mal.append({'cuotas_que_faltan': [c['name'], int(mo.group(1))], 'spec': c['m'].N, '6bs': '6bs.1 punto 3'})
+            tapar('hojas', 'shHist_' + i, [T['left']])
+        h = (a.get('hojas') or {}).get('shDebt_' + i)
+        if isinstance(h, str):
+            mo = re.search(T['calc'], h, flags=re.M)
+            if mo and c['saldo'] > .005:
+                esp = _mes_txt(lang, fin(c), ym0, True); cuenta['6bs_numeros_revisados'] += 1
+                if _n(mo.group(1)) != esp: mal.append({'linea_termina_en': [c['name'], _n(mo.group(1))], 'spec': esp, '6bs': '6bs.8'})
+            etq = T['etq'][1] if c['m'].cerrado0 else T['etq'][0]
+            if any(e in h for e in T['etq']) and not (etq in h and (etq == T['etq'][0] or T['etq'][0] not in h)):
+                mal.append({'etiqueta_del_campo': c['name'], 'spec': etq, '6bs': '6bs.2'})
+            tapar('hojas', 'shDebt_' + i, [T['calc'], T['etq']])
+    # Hoy: la tarjeta de la última cuota (6bs.1 punto 6). Una compra con clase sale si le falta un solo pago y el mes no está cerrado; si no, como en la referencia
+    ta, tb = (a.get('tabs') or {}).get('today'), (b.get('tabs') or {}).get('today')
+    if isinstance(ta, str) and isinstance(tb, str):
+        a['tabs']['today'], b['tabs']['today'] = _tarjeta_hoy_6bs(ta, tb, C, pant, T, cuenta, mal)
+    return mal
 
 
 # ---------------------------------------------------------------- D. el diccionario
