@@ -17,7 +17,11 @@ if (!V7 || !fs.existsSync(V7)) { console.error('Falta V7=<ruta al index.html de 
 if (path.resolve(V7) === path.resolve(V8) && !CAPA) { console.error('V7 y V8 son el mismo archivo y no hay CAPA: no se compara nada'); process.exit(2); }
 const CONF = (process.env.CONF || '440-light').split(',').map(s => { const [w, th] = s.split('-'); return { w: +w, th }; });
 const ALTO = { 320: 568, 360: 780, 375: 812, 390: 844, 393: 852, 402: 874, 414: 896, 430: 932, 440: 956 };
-const ESTADOS = (process.env.ESTADOS || 'vacio,base,cards,small,house,tight,split,cuotas').split(',');
+const ESTADOS = (process.env.ESTADOS || 'vacio,base,cards,small,house,tight,split,cuotas,pro').split(',');
+// hojas que el recorrido no alcanza tocando: se abren llamando su función, desde Hoy (solo en «base» y «pro»)
+const DIRECTAS = ['shCal()', 'shInst()', 'shCurrency()', 'shMore()', 'shFb()', 'shYearlyWhich(S.yearly[0].id)', 'shYearlyAgain(S.yearly[0].id)', 'shYp()', 'shQuin()', 'shPaste()',
+  'shBgGroup((bgState().grp[0] || {}).id)', 'shBgList("all")', 'bgDraft = JSON.parse(JSON.stringify(bgState().grp)); shBgColor(bgDraft[0].id)', 'shGasto(((S.pro && S.pro.g) || [])[0] && S.pro.g[0].id)',
+  'shPayAll(S.debts[0], { plan: S.debts[0].min, paid: 0 })'];
 const MODO = process.env.MODO || 'perdidas', CAPA7 = process.env.CAPA7 || '';
 const PROF = +(process.env.PROF || 2), PROF_OTROS = +(process.env.PROF_OTROS || 1), SOLO = process.env.SOLO || '';
 // toques que no se siguen: bajan archivos, abren otra app o la red (el respaldo está apagado en la beta), o cierran lo abierto
@@ -60,6 +64,7 @@ async function vacio(pg) {
 }
 async function preparar(pg, est) {
   if (est === 'vacio') { if (pg.__usado) throw new Error('«vacio» tiene que ser el primer estado (necesita la bienvenida)'); await vacio(pg); }
+  else if (est === 'pro') { await pg.evaluate(() => { loadDemo('base'); S.pro = { on: true, g: [], q: { on: false, a: 0 } }; save(true); render(); }); await pg.waitForTimeout(400); }
   else {
     await pg.evaluate(k => { loadDemo(k); }, est); await pg.waitForTimeout(400);
     // cargar un ejemplo sobre datos cambiados pregunta antes (v7.28): se dice que sí
@@ -135,8 +140,21 @@ const LEER = () => {
   // todo el texto visible de la página, para saber si lo que falta en la hoja se movió afuera
   const todo = []; const tw2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = tw2.nextNode());) { const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (t && n.parentElement && !ocultoPor(n.parentElement)) todo.push(t); }
-  const abierto = { hoja: !!sh, conf: !!conf, sheetHash: sh ? (document.getElementById('sheetBody') || sh).innerText.length : 0 };
-  return { donde, T, C, D, ocultos, todo, abierto, tab: window.tab };
+  // contraste: letra contra el fondo que tiene detrás (se juntan los fondos con alfa hasta uno opaco; si en el camino hay
+  // una imagen o un degradado, no se mide: «sin medir»). Norma WCAG AA: 4,5 (3 si la letra mide 24 px o más, o 18,66 en negrita).
+  const rgba = c => { const m = (c || '').match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const fondo = el => { let acc = null; for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage && s.backgroundImage !== 'none') return null; if (parseFloat(s.opacity) < 1) return null; const b = rgba(s.backgroundColor); if (b && b[3] > 0) { if (!acc) acc = b; else { const a = acc[3]; acc = [acc[0] * a + b[0] * (1 - a), acc[1] * a + b[1] * (1 - a), acc[2] * a + b[2] * (1 - a), a + b[3] * (1 - a)]; } if (acc[3] >= 0.99) return acc; } } return null; };
+  const bajo = [];
+  { const tw3 = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    for (let n; (n = tw3.nextNode());) { const t = n.nodeValue.replace(/\s+/g, ' ').trim(); const el = n.parentElement; if (!t || !el || el.closest('script,style,svg,#toast') || ocultoPor(el)) continue;
+      const s = getComputedStyle(el), c = rgba(s.color), b = fondo(el); if (!c || !b) continue;
+      const cc = [c[0] * c[3] + b[0] * (1 - c[3]), c[1] * c[3] + b[1] * (1 - c[3]), c[2] * c[3] + b[2] * (1 - c[3])];
+      const L1 = lum(cc), L2 = lum(b), r = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+      const fs = parseFloat(s.fontSize), grande = fs >= 24 || (fs >= 18.66 && parseInt(s.fontWeight) >= 700);
+      if (r < (grande ? 3 : 4.5)) bajo.push(t.slice(0, 40) + '  ' + r.toFixed(2) + ':1'); } }
+  const abierto = { pantalla: (typeof setScr !== 'undefined' && !!setScr) || (typeof wiz !== 'undefined' && !!wiz), hoja: !!sh, conf: !!conf, sheetHash: sh ? (document.getElementById('sheetBody') || sh).innerText.length : 0 };
+  return { donde, T, C, D, ocultos, todo, abierto, tab: window.tab, bajo };
 };
 const ESTILO = () => {
   const conf = document.querySelector('#confirm.open'), sh = document.querySelector('#sheet.open');
@@ -165,6 +183,7 @@ const ACCIONES = (saltar) => {
   return out;
 };
 async function tocar(pg, paso) {
+  if (paso.js) return pg.evaluate(js => { try { (0, eval)(js); return true; } catch (e) { return false; } }, paso.js);
   return pg.evaluate(p => { const l = document.querySelectorAll(p.sel); const e = l[p.i]; if (!e) return false;
     if (p.vaciar) document.querySelectorAll('#sheet.open input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file])').forEach(i => { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); });
     e.click(); return true; }, paso);
@@ -187,12 +206,13 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
 (async () => {
   const br = await chromium.launch(); const informe = { v7: V7, v8: V8 || ('capa ' + CAPA), conf: [], rutas: 0, conPerdida: 0, hojas: {}, perdidas: [] };
   // cuáles funciones de hoja se alcanzaron (inventario: las sh* de la v7)
-  const src = fs.readFileSync(V7, 'utf8'); const SH = [...new Set((src.match(/function (sh[A-Z][A-Za-z0-9_]*)\(/g) || []).map(s => s.slice(9, -1)))].filter(n => !/^(shDirty|shOpener)$/.test(n));
+  const src = fs.readFileSync(V7, 'utf8'); const SH = [...new Set((src.match(/function (sh[A-Z][A-Za-z0-9_]*)\(/g) || []).map(s => s.slice(9, -1)))].filter(n => !/^(shDirty|shOpener|shKb|shTyped|shRetype|shName)$/.test(n)) // ayudantes, no hojas
+    .filter(n => !/^shSync/.test(n)); // el respaldo está apagado en la beta (spec U1, window.HC_RESPALDO): sus hojas no se pueden abrir
   const alcanzadas = new Set();
   for (const cf of CONF) {
     const p7 = await abrir(br, V7, cf.w, cf.th, CAPA7), p8 = await abrir(br, V8 || V7, cf.w, cf.th, CAPA);
     for (const p of [p7]) await p.evaluate(SH => { window.__SHV = []; window.__STK = [];
-      for (const n of SH) { const f = window[n]; if (typeof f === 'function') window[n] = function () { window.__STK.push(n); try { return f.apply(this, arguments); } finally { window.__STK.pop(); } }; }
+      for (const n of SH) { const f = window[n]; if (typeof f === 'function') window[n] = function () { (window.__LLAM = window.__LLAM || new Set()).add(n); window.__STK.push(n); try { return f.apply(this, arguments); } finally { window.__STK.pop(); } }; }
       const o = window.openSheet; window.openSheet = function () { window.__SHV.push(window.__STK[window.__STK.length - 1] || 'openSheet'); return o.apply(this, arguments); }; }, SH);
     const t0 = Date.now(); let rutasConf = 0;
     for (const est of ESTADOS) {
@@ -201,6 +221,7 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
       for (const tab of ['today', 'debts', 'savings', 'progress']) {
         // cola de rutas: cada ruta es una lista de pasos desde la pestaña recién abierta
         const cola = [[]];
+        if (tab === 'today' && (est === 'base' || est === 'pro')) for (const js of DIRECTAS) cola.push([{ js, a: 'js:' + js.replace(/\(.*$/, '').replace(/^.*; /, ''), txt: '' }]);
         while (cola.length) {
           const ruta = cola.shift(); const nombre = `${cf.w}-${cf.th} ${est} ${tab}` + ruta.map(p => ' › ' + p.a + (p.txt ? '«' + p.txt + '»' : '')).join('');
           if (SOLO && !nombre.includes(SOLO) && ruta.length) continue;
@@ -214,6 +235,7 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
           }
           if (!ok && !faltaToque) continue;
           const shv = await p7.evaluate(() => window.__SHV.splice(0)); shv.forEach(n => alcanzadas.add(n));
+          (await p7.evaluate(() => [...(window.__LLAM || [])])).forEach(n => alcanzadas.add(n));
           const [l7, l8] = await Promise.all([p7.evaluate(LEER), faltaToque ? null : p8.evaluate(LEER)]);
           if (MODO === 'igual' && !faltaToque) { const [e7, e8] = await Promise.all([p7.evaluate(ESTILO), p8.evaluate(ESTILO)]); const a = comparar(e7, e8), b = comparar(e8, e7); if (a.length || b.length) { l8.__estilo = { soloMaqueta: a.slice(0, 15), soloApp: b.slice(0, 15), n: [a.length, b.length] }; } }
           if (process.env.DBG) console.log(nombre, JSON.stringify(l7.abierto), shv.join(','), await p7.evaluate(() => [tab, sheetOpen(), document.querySelectorAll('#view [data-action]').length]));
@@ -231,7 +253,8 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
             const cifras = textos.filter(t => /\d/.test(sinCtx(t)));
             if (textos.length) P.textos = textos.filter(t => !/\d/.test(sinCtx(t))); if (cifras.length) P.cifras = cifras;
             if (movidos.length) P.movidos = movidos;
-            const fc = comparar(l7.C, l8.C); if (fc.length) P.controles = fc;
+            const fc = comparar(l7.C, l8.C).filter(k => !/data-id=[a-z0-9]{7}\|/.test(k)); if (fc.length) P.controles = fc; // ids al azar de una deuda recién creada en la ruta
+            const sinNum = x => x.replace(/  [\d.]+:1$/, ''), b7 = new Set(l7.bajo.map(sinNum)); const bc = l8.bajo.filter(x => !b7.has(sinNum(x))); if (bc.length) P.contraste = bc;
             // una cifra que la v8 muestra y la v7 no: la matemática no cambia con el reskin (spec 6v8.5)
             const nuevas = comparar(l8.T.filter(t => /\d/.test(sinCtx(t))).map(sinCtx), l7.T.filter(t => /\d/.test(sinCtx(t))).map(sinCtx)); if (nuevas.length) P.cifrasNuevas = nuevas;
             const fd = comparar(l7.D, l8.D); if (fd.length) P.dibujos = fd;
@@ -240,13 +263,13 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
             for (const lst of ['textos', 'cifras', 'controles', 'dibujos']) if (P[lst]) P[lst] = P[lst].map(k => porque[k.replace(/ ×\d+$/, '')] ? `${k}  [${porque[k.replace(/ ×\d+$/, '')]}]` : k);
           }
           if (l8 && l8.__estilo) P.estilo = l8.__estilo;
-          const perdida = P.estilo || P.toqueQueFalta || P.seAbre || P.textos || P.cifras || P.cifrasNuevas || P.controles || P.dibujos;
+          const perdida = P.contraste || P.estilo || P.toqueQueFalta || P.seAbre || P.textos || P.cifras || P.cifrasNuevas || P.controles || P.dibujos;
           if (perdida) { informe.conPerdida++; H.conPerdida++; informe.perdidas.push(P); }
           else if (P.movidos) informe.perdidas.push(P);
           // hijos: si este paso abrió algo nuevo (hoja, confirmación) o cambió de pantalla, se recorren sus toques
           if (ruta.length < prof && !faltaToque) {
             const acc = await p7.evaluate(ACCIONES, [...SALTAR]);
-            const abiertoAlgo = ruta.length === 0 || l7.abierto.hoja || l7.abierto.conf;
+            const abiertoAlgo = ruta.length === 0 || l7.abierto.hoja || l7.abierto.conf || l7.abierto.pantalla;
             if (abiertoAlgo) for (const x of acc) cola.push(ruta.concat([x]));
             if (l7.abierto.hoja && ruta.length && ruta.length < prof + 1 && !ruta.some(p => p.vaciar) && await p7.evaluate(() => !!document.querySelector('#sheet.open input:not([type=checkbox]):not([type=radio]):not([type=hidden])')))
               for (const x of acc.filter(x => /save|confirm|ok|next|go/.test(x.a))) cola.push(ruta.concat([{ ...x, vaciar: true, a: 'vacío+' + x.a }]));
@@ -258,6 +281,7 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
     informe.conf.push({ ...cf, rutas: rutasConf, segundos: Math.round((Date.now() - t0) / 1000), erroresConsola: { v7: e7.slice(0, 10), v8: e8.slice(0, 10) } });
     await p7.context().close(); await p8.context().close();
   }
+  for (const p of []) {} // (las llamadas se juntan abajo)
   informe.inventario = { funciones: SH.length, alcanzadas: [...alcanzadas].sort(), noAlcanzadas: SH.filter(n => !alcanzadas.has(n)) };
   const hojas = Object.entries(informe.hojas); const sinP = hojas.filter(([, h]) => !h.conPerdida).length;
   informe.resumen = `${sinP} de ${hojas.length} hojas y pantallas sin pérdidas · ${informe.rutas - informe.conPerdida} de ${informe.rutas} rutas · funciones de hoja alcanzadas ${alcanzadas.size} de ${SH.length}`;
