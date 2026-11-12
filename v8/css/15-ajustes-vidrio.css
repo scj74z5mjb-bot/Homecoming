@@ -17,3 +17,6 @@ html body.set-mode .brand-bar{background:transparent}
 body.set-mode #view .set-scr h1{font:600 22px/28px var(--cr-ui);letter-spacing:-.01em;color:var(--cr-ink)}
 @media (max-width:389px){body.set-mode #view .set-scr h1{font:600 17px/24px var(--cr-ui)}}
 body.set-mode #view .set-scr .onb-back{color:var(--cr-indigo)}
+/* spec 6l T4: en Ajustes los rótulos van en azul y los valores en --text. En la hoja oscura el azul es el índigo claro de la hoja
+   (--cr-indigo, el mismo de «‹ Atrás»); así se sigue distinguiendo rótulo de valor */
+body.set-mode #view .set-rows .door .dl,body.set-mode #view .set-rows .door .chev{color:var(--cr-indigo)}
