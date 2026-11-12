@@ -5539,6 +5539,34 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6bt, v7.115 (12 nov) · V-1: la fila pagada dice el mes cuando el pago es de otro mes (Wilmer, R2)
+
+Wilmer eligió R2 el 12 nov a las 17:12:16Z, en la tarjeta del hilo «Mostrar fotos para votar 2» (fotos R1-440 y R2-440, `/mnt/project-files/app/v7115-v1/`). Antes, un pago anotado con fecha de otro mes (por ejemplo, un adelanto del 15 nov que cuenta para diciembre) decía «pagado el 15» y parecía de este mes.
+
+### 6bt.1 · La regla
+
+- Si la fecha del pago es del mismo mes y año que hoy, la fila sigue diciendo «pagado el {day}» (`paid_on`, sin cambio).
+- Si es de otro mes o de otro año, dice «pagado el {day} {month}» (`paid_on_m`, **nuevo**), con el mes corto de `months_abbr`: «pagado el 15 nov.», «pagado el 30 set.».
+- Inglés: «paid on {month} {day}», con el número sin «th»: «paid on Nov 15». **Espera el sí de Wilmer** (la coordinación se lo preguntó el 12 nov, 17:15Z): la v7.115 no sube a beta-prueba con este texto en inglés hasta que lo apruebe. `paid_on` en inglés sigue «paid on the 15th».
+- Sin año (decisión de App): un pago de otro año también sale solo con día y mes. Es raro (un adelanto de diciembre visto en enero) y el mes corto ya lo distingue.
+
+### 6bt.2 · Dónde (las 4 listas, ninguna más)
+
+1. La hoja «Pagos de este mes» (L32 5c-a; Q10).
+2. Deudas, «Cuánto va a cada deuda este mes».
+3. El paso 5 de Armá tu plan: la lista de pagos del mes y, antes, la fila del pago en «¿A qué deuda fue?» (D1, un pago de una deuda quitada). Es el mismo pago, así que dice lo mismo.
+4. La hoja «Pagos hasta el…» de «¿Ya pagaste?» (6bo).
+
+Las cuatro llaman a la misma función, así no pueden decir distinto. El historial de cada deuda no cambia: ya dice la fecha larga.
+
+### 6bt.3 · Lo que la prueba tiene que tener (la escribe otro agente, desde este texto)
+
+- Un pago del mes de hoy dice «pagado el {day}» en las 4 listas, en español y en inglés.
+- Un pago con fecha de otro mes que cuenta para este mes dice «pagado el 15 nov.» / «paid on Nov 15» en las 4 listas.
+- Falla con la v7.114 y con un mutante que deja una de las 4 listas con `paid_on`.
+- A 320, 390 y 440 px: la fila no se sale de la pantalla ni tapa el monto. Se acepta que pase a dos renglones a 320 con un monto de 7 cifras (Deudas).
+- No comprobado en iPhone.
+
 ## 6bs, v7.114 (11 nov) · Compras a cuotas: las cuotas que faltan con el mes pagado a medias (N3, N4 y N5)
 
 Fuente: `/mnt/project-files/revision/v7114-final-revision-2026-11-11.md`, «Vuelta C1», notas N3, N4 y N5; borrador en `/mnt/project-files/app/preparar-11nov/N3N5/spec-borrador.md`. **Wil, 11 nov 23:31:28Z, «arregla mejor de una vez»; 23:32:24Z «2»** (todo en la v7.114). Las dos dudas del borrador las decidió App (6bs.3 punto 5 y 6bs.4). **Sin texto nuevo.** El motor (`simulate`), `monthPayments`, `monthDone`, la fila del mes, «Terminás», «Tu lista», las horas y `mathcheck.py` no cambian. Afina 6bo.7 regla 10 i y 6l (B2, B4, B5, S 8).
