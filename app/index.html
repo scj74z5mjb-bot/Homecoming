@@ -3635,8 +3635,8 @@ function wizTypeUI(ty){const C=ty==='cuotas',L=ty==='loan';$('wBalWrap').style.d
 /* spec 6l (B4 de la verificación 7) · al editar una compra a cuotas en el paso 1, wizFill escribe la cuota y las cuotas que faltan (redondeadas hacia arriba). Si la persona no las
    cambia, el saldo es el guardado (puede no ser múltiplo de la cuota, por un pago de más o una cuota a medias): «Guardar cambios» sin tocar nada le subía el saldo */
 /* v7.114 · spec 6bs.4 · al cambiar la cuota o las cuotas que faltan de una compra a cuotas ya guardada, el saldo es F + cuota × (N' − a): lo que falta de los meses a medias más las cuotas enteras. Sin mes a medias (o una deuda nueva o de otro tipo), cuota × N' como antes */
-const cuoPl=o=>o&&o.id&&o.type==='cuotas'&&o.min>0?cuoPlan(o):null; /* F y a de la compra como está guardada */
-function cuoBal(P,q,n){return P&&P.a>0&&n>=P.a?cents(P.F+q*(n-P.a)):q*n;}
+const cuoPl=o=>o&&o.id&&o.type==='cuotas'&&o.min>0?{...o}:null; /* la compra como está guardada (copia, antes de escribir la cuota nueva) */
+function cuoBal(o,q,n){const P=o&&q>0?cuoPlan({...o,min:q}):null;return P&&P.a>0&&n>=P.a?cents(P.F+q*(n-P.a)):q*n;} /* v7.115 · spec 6bs.4 punto 3 (Revisión B2) · F y a con la cuota del campo: un mes que con la cuota nueva queda a medias cuenta como a medias, y el N escrito se mantiene */
 const wizCuoSame=()=>!!wiz&&wiz.edit!=null&&!!wiz.fill&&Math.abs(numK('wMin')-wiz.fill.min)<.005&&Math.round(num('wLeft'))===wiz.fill.left;
 function cuoCalc(r,C,q,n,due,amt,o){if(!r)return;if(!C||!(q>0)||!(n>=1)||!isFinite(amt)){r.style.display='none';r.innerHTML='';return;}
   const N0=o&&o.id&&o.type==='cuotas'&&o.min>0&&o.balance>.005?cuoLeft(o):0,k=N0>=1?cuoEndOf(o)+n-N0:null, /* v7.114 · spec 6bs.8 · una compra ya guardada: el mes de «termina en» de Deudas (regla 9) más un mes por cada cuota que cambie en el campo; sin tocar, el mismo mes que Deudas */
