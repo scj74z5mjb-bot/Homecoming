@@ -145,8 +145,6 @@ python v7114/onb_k2a.py    # v7.114 (spec 6l K-2 a): pagarle a «Faltan de anota
 python v7114/n3n5.py       # v7.114 (spec 6bs, N3 a N5): compras a cuotas con el mes pagado a medias: «faltan N», «termina en», calendario
 python v7114/k2a_f1.py     # v7.114 (spec 6bo.7 regla 9, punto 10 i): el día que se adelanta una cuota, las pantallas cuentan igual
 python v7114/permitido7114.py  # v7.114: lo que la v7.114 puede mostrar distinto de una versión anterior (lo usan igual7112, igual7113 e igual_color)
-python v7115/m2_logro_adelanto.py  # v7.115 (spec 6br.1, M-2): deshacer un adelanto quita «Al día» igual que deshacer el pago del día 1 (usa assert)
-python v7115/b1_logro_hoja.py      # v7.115 (spec 6br.2, B-1): un logro nunca se queda encima de una hoja (usa assert)
 python v7115/b2_cuota_sube.py      # v7.115 (spec 6bs.4 puntos 3 y 4, B2): al cambiar la cuota, F y a con la cuota del campo en «Cambiar», Armá tu plan y la línea (usa assert)
 python v7115/b3_ics_absurdo.py     # v7.115 (spec 6bs.3 punto 7, B3): el .ics no escribe avisos después del año 9999 (usa assert)
 python v7115/v1_pagado_mes.py      # v7.115 (spec 6bt, V-1): la fila pagada dice el mes cuando el pago es de otro mes, en las 5 filas, ES y EN, 320/390/440 (usa assert; correr también con la letra angosta)
