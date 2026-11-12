@@ -5641,10 +5641,20 @@ Al completar diciembre: saldo ₡75,000, mes cerrado, N = 4 (enero a abril), «t
 - 6bs.4: sin tocar, el saldo no cambia; con N', F + cuota × (N' − a).
 - Tiene que fallar con `5ff75371`.
 
+### 6bs.8 · La línea «Termina en» del formulario dice lo mismo que Deudas (coordinación, 12 nov: ningún número puede diferir entre pantallas; Wil, «arregla mejor de una vez»)
+
+- **El problema (medido con `b7af0f08`):** con un adelanto entero, la línea «Te faltan … Termina en …» de «Cambiar» y de Armá tu plan contaba desde el número del campo (que ya no cuenta la cuota adelantada, 10 i) y decía un mes antes que «La próxima termina en» hasta el día 1. Tele con noviembre a medias y diciembre adelantado entero, 11 nov: el formulario decía febrero y Deudas marzo. Tele con noviembre pagado y diciembre adelantado entero: el formulario decía marzo y Deudas abril.
+- **La regla (`cuoCalc`).** Para una compra a cuotas ya guardada y con saldo (N ≥ 1):
+
+  > **mes de la línea = el mes de «termina en» de esa compra (6bs.1 punto 4, regla 9) + (N' − N)**
+
+  N' es el número del campo y N el de las demás pantallas (`cuoLeft`). Sin tocar el campo, la línea dice el mismo mes que Deudas, el mismo día. Cada cuota que se suma o se quita mueve un mes.
+- Una deuda nueva, una que se pasa a compra a cuotas desde otro tipo, o una compra ya en ₡0: como antes, M0 + (1 si M0 está cerrado) + N' − 1.
+- Sin adelantos da lo mismo que antes. El monto de la línea no cambia (6bs.4). Sin texto nuevo.
+
 ### 6bs.7 · Lo que no cubre (anotado, sin cambio)
 
 - **Suscripción con M0 sin pagar y M1 ya cerrado por un adelanto:** el `RRULE` único empieza en M0 y pasa por M1; termina un mes antes. Ya era así (K2a). En el archivo sí sale bien (6bs.3 punto 3).
-- **La línea «Termina en» del formulario con un adelanto entero** cuenta desde el número del campo (K2a: ya no cuenta la adelantada) y dice un mes antes que Deudas hasta el día 1. Ya era así.
 - **N con cuota de céntimos** sigue saliendo de c, no de lo que pide la fila (`minUp`): quien paga siempre lo de la fila puede terminar con una última más corta de lo que dice el archivo.
 - No comprobado en iPhone ni en un calendario de Android: cómo se ven dos o tres avisos del mismo nombre.
 
