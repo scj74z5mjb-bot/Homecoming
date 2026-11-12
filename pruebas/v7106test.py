@@ -49,6 +49,8 @@ Casos (SOLO=id,id corre esos):
   ejemplo      «Datos de ejemplo» desde Ajustes, reloj 6 nov 2026: la fila de Progreso y la hoja con los números de la referencia (total, filas,
                tu plan, solo el mínimo, ahorro, meses con tlIn «en N años y M meses»); las filas suman el total; ahorro = resta de lo que se ve;
                el {n} de Deudas = los meses de tu plan. ES y EN
+               v7.114 · 6bp.1 reglas 4 y 5: lo cargado es el ejemplo campo por campo menos `color`, y cada deuda tiene el color de su
+               puesto en la lista (0, 1, 2); con una app anterior a la v7.114 (sw.js al lado del index.html) ninguna trae color
   referencia   los casos a mano de la referencia como estado de la app (con sus pagos de 2025, futuros y de deudas quitadas; mínimo de
                ₡25,000.01, tres pagos de ₡1,000.50, solo cuotas), al colón; y «mes»: seis estados con pagos de ESTE mes (la parte del plan,
                a medias, las tres partes, de más, plata extra, dos deudas) con (a) meses = {n} de Deudas, (b) mínimo ≥ plan, (c) ahorro =
@@ -98,6 +100,36 @@ N_AZAR = int(os.environ.get('AZAR', '150'))
 N_AZAR_MES = int(os.environ.get('AZAR_MES', os.environ.get('AZAR', '160')))
 HOY = '2026-11-06'
 T.RELOJ = HOY + 'T12:00:00-06:00'
+
+
+# ---------------------------------------------------------------- el color de cada deuda (v7.114, spec 6bp.1 reglas 4 y 5; 6bp.4.1 y 4)
+# Desde la v7.114 la app le guarda `color` a cada deuda: al abrir, las que no lo traen lo toman «en el orden de la lista» (regla 5) y cada una
+# toma «el primero que nadie usa» (regla 4; 12 colores, 6bp.4.1). Los estados de estas pruebas no traen color y tienen menos de 12 deudas, así
+# que la deuda número i de la lista queda con el color i. Lo demás del estado se compara como antes, campo por campo, SIN `color`
+# (sin_color), y el color se comprueba aparte (revisar_color). Mismo camino que ejemplotest.py (ba19d6f7).
+def version_app(html):
+    """El N de 'homecoming-v7.N' del sw.js que está al lado del index.html, o None si no se puede leer."""
+    try:
+        m = re.search(r"homecoming-v7\.(\d+)", open(os.path.join(os.path.dirname(html), 'sw.js'), encoding='utf-8').read())
+        return int(m.group(1)) if m else None
+    except OSError:
+        return None
+
+
+def sin_color(deudas):
+    """Las deudas campo por campo, menos `color`."""
+    return [{k: v for k, v in d.items() if k != 'color'} for d in deudas]
+
+
+def revisar_color(deudas, version):
+    """Lista de fallas (vacía = bien). Antes de la v7.114 ninguna deuda trae color; desde la v7.114 (o sin versión legible: se exige) la deuda
+    número i tiene el color entero i."""
+    cols = [d.get('color') for d in deudas]
+    if version is not None and version < 114:
+        return [] if all('color' not in d for d in deudas) else [f'app v7.{version}, anterior a la v7.114, y hay deudas con color: {cols}']
+    assert len(deudas) <= 12, 'revisar_color espera a lo más 12 deudas (6bp.4.4: desde la 13.ª el color se repite)'
+    return [f"la deuda {i} ({d.get('id')}) tiene color {d.get('color')!r}; tenía que ser el entero {i}"
+            for i, d in enumerate(deudas) if type(d.get('color')) is not int or d['color'] != i]
 REF.HOY = HOY
 assert REF.HOY == HOY
 
@@ -693,8 +725,12 @@ async def c_ejemplo(S, R):
         if await pg.evaluate("()=>!!document.querySelector('#confirm.open')"):
             await pg.click('#confirmYes'); await pg.wait_for_timeout(450)
         st = await estado_app(pg)
-        ok(R, f'cargado_desde_ajustes_{lang}', hecho and {k: st[k] for k in ('debts', 'budget', 'method', 'payments')} == EJ,
+        # v7.114 · 6bp.1: lo guardado es el ejemplo campo por campo, menos `color` (el ejemplo no lo trae); el color va en su propia clave
+        ok(R, f'cargado_desde_ajustes_{lang}', hecho and dict({k: st[k] for k in ('budget', 'method', 'payments')}, debts=sin_color(st['debts'])) == EJ,
            {'boton': hecho, 'debts': [(d['name'], d['balance']) for d in st['debts']], 'n_pagos': len(st['payments'])})
+        f_color = revisar_color(st['debts'], version_app(HTML))
+        ok(R, f'color_de_cada_deuda_por_orden_{lang}', not f_color,
+           {'version_app': version_app(HTML), 'colores': [d.get('color') for d in st['debts']], 'fallas': f_color})
         e = esperado(EJ)
         ok(R, f'referencia_es_la_del_spec_{lang}', e['total'] == 331949 and [v for _, v in e['filas']] == [47705, 195044, 89200], e)
         vi = await mirar(pg, lang, Dc)

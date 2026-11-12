@@ -673,6 +673,7 @@ async def m_10(E, o):
     vistos = await teclear(P, '#onbIn', '40000'); o.eq('bienvenida · pago · se ve', vistos[-1], '40,000')
     await adelante(P)
     vistos = await teclear(P, '#onbIn', '1450000'); o.eq('bienvenida · salario · se ve', vistos[-1], '1,450,000')
+    await P.pg.fill('#onbDay', '15')   # v7.114 · spec 6bo.8 a: lo que te llega pide el día de pago
     await adelante(P, 600)
     await P.pg.click('[data-action=onb-h-skip]'); await P.esperar(600)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes)
     esperado_h = await P.ev("()=>hrs(400000/(1450000/173))")
@@ -1203,7 +1204,7 @@ async def b_01(E, o):
 async def s_01(E, o):
     sw = open(os.path.join(CARPETA, 'sw.js'), encoding='utf8').read()
     nombres = re.findall(r"const CACHE='([^']+)'", sw)
-    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.113'])   # regla 3; v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
+    o.eq('sw.js · el nombre del caché', nombres, ['homecoming-v7.114'])   # regla 3; v7.114 (caché homecoming-v7.114, commit fe399f0f; antes v7.113); v7.70.4 (spec 6t.8): caché homecoming-v7.70.4 (antes v7.70.3, spec 6t.6 y 6t.7)
 
 
 # ================================================================= corredor

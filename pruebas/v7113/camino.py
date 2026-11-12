@@ -113,8 +113,32 @@ LEER_PROG = """()=>{const N=s=>String(s==null?'':s).replace(/\\s+/g,' ').trim();
    dw:i?i.getAttribute('data-w'):null,sw:i?i.style.width:null,hay:!!b}}"""
 LEER_HOJA = """()=>{const N=s=>String(s==null?'':s).replace(/\\s+/g,' ').trim();const s=document.getElementById('sheetBody')||document.getElementById('sheet');
  const i=s&&s.querySelector('.bar i'),p=s&&s.querySelector('p.body');return {texto:p?N(p.innerText):null,sw:i?i.style.width:null}}"""
-LEER_DEUDAS = """()=>[...document.querySelectorAll('.dcar-card')].map(c=>{const N=s=>String(s==null?'':s).replace(/\\s+/g,' ').trim();
- const i=c.querySelector('.dcar-bar i'),p=c.querySelector('.dcar-pct');return {id:c.getAttribute('data-id'),pct:p?N(p.innerText):null,sw:i?i.style.width:null}})"""
+# v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» muestra solo la lista; se quitaron el carrusel y su barrita con «% pagado». El «{pct}% pagado» de cada
+# deuda y su barrita siguen en la tarjeta de muestra de la hoja «Color de {debt}» (spec 6bp.1 regla 11): Deudas › la fila de la deuda › «Color ›».
+# Antes se leían de las tarjetas del carrusel ('.dcar-card' en #view).
+LEER_MUESTRA = """()=>{const N=s=>String(s==null?'':s).replace(/\\s+/g,' ').trim();const c=document.querySelector('#sheet .dc-prev .dcar-card');if(!c)return null;
+ const i=c.querySelector('.dcar-bar i'),p=c.querySelector('.dcar-pct');return {pct:p?N(p.innerText):null,sw:i?i.style.width:null}}"""
+SIN_CARRUSEL = "()=>!!document.querySelector('#view #dList')&&!document.querySelector('#view #dcar,#view .dcar-card,#view .dcar-pct,#view [data-action=dmode]')"
+
+
+async def leer_deudas(pg, ids):
+    """{id: {pct, sw}} leído en la tarjeta de muestra de «Color de {debt}» de cada deuda (None si su fila o «Color ›» no están)."""
+    out = {}
+    for i in ids:
+        await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}"); await pg.wait_for_timeout(250)
+        f = pg.locator(f'#view #dList .row-btn[data-action=dhist][data-id="{i}"]')
+        if not await f.count():
+            continue
+        await f.first.click(); await pg.wait_for_timeout(600)
+        c = pg.locator('#sheet [data-action=dcol]')
+        if not await c.count():
+            continue
+        await c.first.click(); await pg.wait_for_timeout(600)
+        m = await pg.evaluate(LEER_MUESTRA)
+        if m is not None:
+            out[i] = m
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(e){}}"); await pg.wait_for_timeout(250)
+    return out
 
 
 def entero(txt):
@@ -145,6 +169,8 @@ async def un_caso(N, R, id_, lang='es', tema='light', W=390, H=844):
     # Hoy
     await pg.locator('#nav [data-tab=today]').first.click(); await pg.wait_for_timeout(450)
     h = await pg.evaluate(LEER_HOY)
+    # v7.114 · spec 6bq.5b 2 (M2): Hoy con 2 cajitas; se quitaron «Se va primero» y «Tu camino» (#firstMini, #wayMini), que siguen en Progreso
+    ok(R, f'{k}_hoy_sin_tu_camino_6bq5b', h['way'] is None and not h['first'], h)
     if h['way'] is not None:
         cmp('hoy', entero(h['way']), esp)
     else:
@@ -165,7 +191,8 @@ async def un_caso(N, R, id_, lang='es', tema='light', W=390, H=844):
         ok(R, f'{k}_progreso_hay', id_ == 'c11', {'nota': 'la fila del camino no salió y hay deudas'})
     # Deudas
     await pg.locator('#nav [data-tab=debts]').first.click(); await pg.wait_for_timeout(600)
-    cards = {c['id']: c for c in await pg.evaluate(LEER_DEUDAS)}
+    ok(R, f'{k}_deudas_solo_lista_6bq5b', await pg.evaluate(SIN_CARRUSEL), {'nota': 'queda carrusel, «% pagado» o el botón del modo en Deudas (spec 6bq.5b 1)'})
+    cards = await leer_deudas(pg, [d[0] for d in debts])
     vistos['deudas'] = {i: (c['pct'], c['sw']) for i, c in cards.items()}
     for d in debts:
         c = cards.get(d[0])

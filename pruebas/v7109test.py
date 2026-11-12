@@ -30,6 +30,20 @@ Lo que mide (6bh.4, puntos 1 a 6):
      de más y menos de ₡1 por deuda en la que lo recibe (ref6bh R8); se imprime el máximo de cada mes, para ver que no crece.
   5. azar18 (₡613.50 con fecha futura): «Pagado» de Tu mes = «Pagaste» = ₡47,724; contra la base, «Pagado» +₡614 y «Por pagar»
      −₡614, y nada más cambia (texto de Hoy, Deudas, Tu plata, Progreso y de las hojas, con esos dos números tapados).
+     Al día con la v7.114 (spec 6bq.5b 7: «las pruebas viejas que buscan lo quitado se actualizan citando esta regla»; Revisión final
+     P3). La base sigue siendo la v7.108 y las cifras son las mismas (₡47,724; +₡614 y −₡614). Lo que cambia es cómo se comparan Hoy y
+     Deudas, que la v7.114 cambió a propósito:
+       · Hoy (6bq.5b 2, M2): a la base se le quitan las cajitas «Ahorro de emergencia» y «Se va primero» / «Tu camino» (en este estado,
+         «Cuánto del camino llevás»); la app nueva NO puede traerlas. A la nueva se le aparta la tarjeta «¿Ya pagaste?» (6bo.1), que la
+         base no tiene; sus montos tienen que ser los de las filas sin pagar de «Pagos de este mes» (6bo.3 regla 5). Todo lo demás de
+         Hoy, renglón por renglón, igual que la base.
+       · Deudas (6bq.5b 1, M1): «Tus deudas» es la lista. En la base era el carrusel. De cada deuda se compara lo que las dos traen:
+         nombre, saldo y «toca pagar el N», en el mismo orden; la nueva NO puede traer «% pagado» ni «Ver todas en lista» / «Ver de a
+         una». Todo lo demás de Deudas (antes de «Tus deudas» y desde «+ Agregar una deuda»), renglón por renglón, igual que la base.
+       · El porcentaje del camino (6bl.2: igual al de la base o uno menos) se lee en Progreso, donde sigue (6bq.5b 2: «las cifras
+         quitadas siguen en Progreso»), y el de la base en Progreso tiene que ser el que la base decía en Hoy.
+     Medido el 11 nov con 138b78d0: pasa. Falla con la v7.113 (eb7fd82d: Hoy trae las dos cajitas y Deudas el carrusel), con la v7.108
+     como app nueva (₡47,110) y con un mutante de la v7.114 que suma ₡1 al saldo de cada fila de «Tus deudas».
   6. e124 (mínimo de ₡67,089.25 que solo paga su mínimo) pide ₡67,090 en la fila y en «Ya pagué»; el ejemplo de 6bd.3 (₡200.50
      con ₡50.50 pagado) pide ₡150. Más uno de K065: lo de este mes pagado solo con fecha futura (B1 de la Revisión K038).
   0. p0_pago_se_anota: tocar «Anotar el pago» con lo que pide la app, con lo exacto del banco, o con un monto cuyo interés y póliza
@@ -885,6 +899,97 @@ def tapar(s, nums):
     return CAMINO.sub(r'\1[%]', s)
 
 
+# ---------------------------------------------------------------- punto 5 al día con la v7.114 (spec 6bq.5b 1, 2 y 7)
+CAJITAS_QUITADAS = ('Ahorro de emergencia', 'Emergency fund', 'Se va primero', 'Goes first', 'Cuánto del camino llevás', 'How far you have come')
+YP_TITULO = re.compile(r'^(¿Ya pagaste|Did you pay)')
+YP_BOTONES = ('Sí', 'Recordame', 'Todavía no', 'Yes', 'Remind me', 'Not yet')
+PCT_PAGADO = re.compile(r'^\d+% (pagado|paid)$')
+TOCA = re.compile(r'(toca pagar el \d+|due on the \d+\w*)$')
+VISTAS = ('Ver todas en lista', 'Ver de a una', 'See all as a list', 'See one at a time')
+
+
+def _renglones(s):
+    return [x.strip() for x in (s or '').split('\n') if x.strip()]
+
+
+def hoy_sin_cajitas(L):
+    """Hoy sin las cajitas que 6bq.5b 2 quitó. Una cajita va de su título al «›» que la cierra. Devuelve (renglones, títulos quitados)."""
+    out, quitadas, k = [], [], 0
+    while k < len(L):
+        if L[k] in CAJITAS_QUITADAS:
+            j = k
+            while j < len(L) and L[j] != '›' and j - k < 4: j += 1
+            quitadas.append(L[k:j + 1]); k = j + 1
+        else:
+            out.append(L[k]); k += 1
+    return out, quitadas
+
+
+def hoy_sin_ya_pagaste(L):
+    """Hoy sin la tarjeta «¿Ya pagaste?» (6bo.1): del título al último de sus botones. Devuelve (renglones, la tarjeta)."""
+    ks = [k for k, x in enumerate(L) if YP_TITULO.match(x)]
+    if not ks: return L, []
+    k = j = ks[0]
+    fin = None
+    while j < len(L) and j - k < 40:
+        if L[j] in YP_BOTONES: fin = j
+        elif fin is not None: break
+        j += 1
+    if fin is None: return L, []
+    return L[:k] + L[fin + 1:], L[k:fin + 1]
+
+
+def tus_deudas_lista(L):
+    """(antes, deudas, después) de Deudas. deudas: [(nombre, saldo, «toca pagar el N»)] de «Tus deudas», sea carrusel (base) o lista (v7.114).
+    Los renglones de la sección que no son de eso van en `otros`."""
+    a = 'Tus deudas' if 'Tus deudas' in L else 'Your debts'
+    z = [k for k, x in enumerate(L) if x.startswith('+ ')]
+    if a not in L or not z: return None
+    i, j = L.index(a), z[0]
+    sec, deudas, otros, cur = L[i + 1:j], [], [], None
+    for x in sec:
+        if x == '›': continue
+        if PCT_PAGADO.match(x) or x in VISTAS: otros.append(x); continue
+        m = TOCA.search(x)
+        if m and cur: cur['toca'] = m.group(1)
+        elif x[:1] in '₡$' and cur: cur['saldo'] = x
+        else:
+            cur = {'nombre': x, 'saldo': None, 'toca': None}; deudas.append(cur)
+    return L[:i + 1], [(d['nombre'], d['saldo'], d['toca']) for d in deudas], L[j:], otros
+
+
+def comparar_hoy_deudas(V, Vb, nums):
+    """Lo que cambia en Hoy y Deudas contra la base además de lo que 6bq.5b 1 y 2 y 6bo.1 mandan. Devuelve (lista de lo que falla, información)."""
+    otros, info = [], {}
+    T = lambda L: [tapar(x, nums) for x in L]
+    # --- Hoy
+    hn, hb = _renglones(V['tabs'].get('today')), _renglones(Vb['tabs'].get('today'))
+    hb2, quit_b = hoy_sin_cajitas(hb)
+    _, quit_n = hoy_sin_cajitas(hn)
+    hn2, tarjeta = hoy_sin_ya_pagaste(hn)
+    info['hoy_base_cajitas_apartadas'] = quit_b; info['hoy_ya_pagaste'] = tarjeta
+    if quit_n: otros.append('hoy_trae_una_cajita_que_6bq5b2_quito')
+    if len(quit_b) != 2: otros.append('hoy_base_sin_las_dos_cajitas')            # el montaje: la base tiene que traer las dos que se apartan
+    if T(hn2) != T(hb2):
+        otros.append('tab_today'); info['dif_today'] = [x for x in T(hn2) if x not in T(hb2)][:6] + ['···'] + [x for x in T(hb2) if x not in T(hn2)][:6]
+    if tarjeta:
+        montos = sorted(x for x in tarjeta if x[:1] in '₡$')
+        filas = sorted(r['amt'] for r in ((V.get('month') or {}).get('rows') or []) if not r['done'])
+        info['ya_pagaste_montos'] = {'tarjeta': montos, 'filas_sin_pagar': filas}
+        if montos != filas: otros.append('ya_pagaste_montos')
+    # --- Deudas
+    dn, db = tus_deudas_lista(_renglones(V['tabs'].get('debts'))), tus_deudas_lista(_renglones(Vb['tabs'].get('debts')))
+    if not dn or not db:
+        otros.append('tab_debts_sin_tus_deudas')
+    else:
+        info['deudas'] = {'nueva': dn[1], 'base': db[1]}
+        if dn[3]: otros.append('deudas_trae_algo_que_6bq5b1_quito'); info['deudas_de_mas'] = dn[3]
+        if not dn[1] or dn[1] != db[1] or any(None in d for d in dn[1]): otros.append('tab_debts_tus_deudas')
+        if T(dn[0]) != T(db[0]) or T(dn[2]) != T(db[2]):
+            otros.append('tab_debts'); info['dif_debts'] = [x for x in T(dn[0] + dn[2]) if x not in T(db[0] + db[2])][:6] + ['···'] + [x for x in T(db[0] + db[2]) if x not in T(dn[0] + dn[2])][:6]
+    return otros, info
+
+
 async def nq_fijo(pg, P, nom, st, dia, parcial=None):
     """nadie_queda_debiendo en un caso fijo: paga cada fila pendiente con lo que pide (con `parcial`, primero ese monto, «No» a
     «¿Pagaste todo?» y después lo que dice «Faltan»), y revisa cada deuda."""
@@ -1029,17 +1134,22 @@ async def fijos_correr(pg, pgb, P, R):
         nums = [x for x in (td.get('pagado'), td.get('por_pagar'), tb.get('pagado'), tb.get('por_pagar')) if x is not None]
         for t in V['tabs']:
             if t == 'progress': continue   # v7.111 · spec 6cb: Progreso «Y2» cambia contra la v7.108 por su lado (las cifras de abajo sí se comparan)
+            if t in ('today', 'debts'): continue   # v7.114 · spec 6bq.5b 1, 2 y 7: se comparan abajo, con lo que M1 y M2 quitaron apartado
             if tapar(V['tabs'][t], nums) != tapar(Vb['tabs'][t], nums): otros.append('tab_' + t)
+        o2, i2 = comparar_hoy_deudas(V, Vb, nums)
+        otros += o2; f5['hoy_y_deudas'] = i2
         for t in V['texts']:
             if tapar(V['texts'][t] or '', nums) != tapar(Vb['texts'][t] or '', nums): otros.append('hoja_' + t)
         ca, cb = cifras(V), cifras(Vb)
         for c in set(ca) | set(cb):
             if c in ('tumes_pagado', 'tumes_por_pagar'): continue
             if ca.get(c) != cb.get(c): otros.append(c)
-        # 6bl.2: hacia abajo del exacto, la base redondea al más cercano: igual o uno menos, y solo en Hoy
-        pa, pb = camino_pct(V['tabs'].get('today')), camino_pct(Vb['tabs'].get('today'))
-        f5['camino_pct'] = {'ahora': pa, 'base': pb}
+        # 6bl.2: hacia abajo del exacto, la base redondea al más cercano: igual o uno menos. v7.114 · 6bq.5b 2 y 7: Hoy ya no trae
+        # «Tu camino»; el porcentaje se lee en Progreso, donde sigue, y el de la base en Progreso es el que la base decía en Hoy
+        pa, pb, pbh = camino_pct(V['tabs'].get('progress')), camino_pct(Vb['tabs'].get('progress')), camino_pct(Vb['tabs'].get('today'))
+        f5['camino_pct'] = {'ahora': pa, 'base': pb, 'base_en_hoy': pbh, 'donde': 'Progreso'}
         if pa is None or pb is None or not (0 <= pb - pa <= 1): otros.append('camino_pct')
+        if pbh is not None and pbh != pb: otros.append('camino_pct_base_hoy_y_progreso')
         f5['cambia_algo_mas'] = otros
         ok5 = ok5 and not otros
     R['p5_azar18'] = {'ok': ok5, **f5}

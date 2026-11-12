@@ -175,6 +175,12 @@ async def a_lista(pg):
     return await modo(pg) == 'lista'
 
 
+async def solo_lista(pg):
+    """v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» muestra solo la lista. Se quitaron el carrusel (#dcar, .dcar-card) y el botón «Ver todas en lista» /
+    «Ver de a una» ([data-action=dmode]). True si en pantalla está la lista y no queda nada de eso."""
+    return await pg.evaluate("()=>!!document.querySelector('#view #dList')&&!document.querySelector('#view #dcar,#view .dcar-card,#view [data-action=dmode]')")
+
+
 async def a_carrusel(pg):
     if await modo(pg) == 'lista':
         await tocar_texto(pg, await tx_app(pg, 'f2_one'), 'empieza', 'view', 500)

@@ -8,6 +8,8 @@ Qué mide (390 en español, 375 en inglés y 320 en español, de día), tocando 
   3. Ahorro de emergencia (eb_fund): desde la v7.83.1 (spec 6z.7) lleva a Progreso, sin hoja, con el borde de arriba de la tarjeta #fundProg
      dentro de la pantalla (antes abría «Entradas y salidas», título fl_h).
   4. Cuánto del camino llevás (eb_way): abre su hoja (título eb_way).
+v7.114 · spec 6bq.5b 2 (M2, Wilmer 11 nov 04:47:55Z): Hoy lleva 2 cajitas; la 3 (ahorro) y la 4 («Se va primero» o «Tu camino») se quitaron. Se
+siguen midiendo la 1 y la 2, y se pide que la 3 y la 4 no estén en Hoy (con la v7.113 falla: están y se pueden tocar).
 Control: antes de cada toque Hoy está a la vista y sin hoja; la cajita se encuentra (si no, ok_*_esta_* falla: con la v7.63 no hay cajitas
 de ahorro ni del camino, y las de horas y «Hasta…» son tarjetas cuyo toque no abre nada).
 
@@ -18,7 +20,7 @@ Supuestos (el spec no los fija):
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v764 import EST, a_pestana, abierta, cerrar_hoja, deuda, esperar, js, solo_este, t, titulo_hoja, tocar_cajita  # noqa: E402
+from _v764 import EST, a_pestana, abierta, cajitas_hoy, cerrar_hoja, deuda, esperar, js, solo_este, t, titulo_hoja, tocar_cajita  # noqa: E402
 
 
 async def pestana(pg):
@@ -47,16 +49,11 @@ async def caso(nueva):
             mes = await pg.evaluate(js("const L=busca(view(),arg,'igual');if(!L.length)return null;const r=L[0].getBoundingClientRect();return [r.top,r.bottom,innerHeight]"), await t(pg, 'mn_month'))
             R[f'info_{k0}_hasta_tu_mes'] = mes
             R[f'ok_{k0}_hasta_lleva_a_tu_mes'] = (await pestana(pg)) == 'savings' and not await abierta(pg) and bool(mes) and mes[0] >= 0 and mes[1] <= mes[2]
-        if await tocar(pg, R, k0 + '_ahorro', 'eb_fund'):   # v7.83.1 · spec 6z.7 (Wil B, 31 oct 02:05:31Z): lleva a Progreso, a la tarjeta del ahorro
-            await esperar(pg, 900)
-            fp = await pg.evaluate("()=>{const e=document.getElementById('fundProg');if(!e)return null;const r=e.getBoundingClientRect();return [r.top,r.bottom,innerHeight]}")
-            R[f'info_{k0}_ahorro_tarjeta'] = fp
-            R[f'ok_{k0}_ahorro_lleva_a_progreso'] = (await pestana(pg)) == 'progress' and not await abierta(pg) and bool(fp) and 0 <= fp[0] < fp[2]
-        await cerrar_hoja(pg)
-        if await tocar(pg, R, k0 + '_primero', 'hoy_first'):   # v7.82 · spec 6w.7: «Se va primero» lleva a Progreso (antes el % abría su hoja)
-            await esperar(pg, 600)
-            R[f'ok_{k0}_primero_lleva_a_progreso'] = (await pestana(pg)) == 'progress' and not await abierta(pg)
-        await cerrar_hoja(pg)
+        # v7.114 · spec 6bq.5b 2: «Ahorro de emergencia» y «Se va primero» (o «Tu camino») ya no son cajitas de Hoy: no hay qué tocar
+        await a_pestana(pg, 'today')
+        cj = await cajitas_hoy(pg)
+        R[f'ok_control_{k0}_siguen_las_dos'] = bool(cj.get('eb_hours')) and bool(cj.get('eb_until'))
+        R[f'ok_{k0}_sin_cajita_de_ahorro_ni_se_va_primero'] = all(cj.get(x) is None for x in ('eb_fund', 'hoy_first', 'eb_way'))
         R[f'errores_{k0}'] = errs; await ctx.close()
         # sin lo básico, «Hasta tu día de pago» abre la hoja de lo básico
         k = f'{k0}_sin_lo_basico'

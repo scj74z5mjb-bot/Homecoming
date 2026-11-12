@@ -255,8 +255,21 @@ async def recargar(pg):
 UNA = [deuda('a', 'Tarjeta', 'card', 300000, 15000, 5, apr=36)]   # vence el 5: con el reloj del 2 de octubre, Hoy muestra su «Ya pagué»
 
 
+# v7.114 · spec 6bo.9 punto 3: mientras sale «¿Ya pagaste?», las tarjetas de instalar y de copia esperan. Esta prueba mide solo esas dos tarjetas (U3), así que
+# el teléfono de la prueba ya contestó «¿Ya pagaste?»: S.nudge.yp es la marca que guarda «Sí» (6bo.2 regla 6), y con una marca que no es anterior al próximo
+# día de pago la tarjeta no sale (6bo.2 regla 3 a). Va más allá de todos los relojes de esta prueba (2 oct 2026 a 60 días después). Que las dos tarjetas
+# esperan a «¿Ya pagaste?» lo mide v793/ak.py; aquí no.
+YP_CONTESTADA = '2028-01-30'
+
+
+def con_yp(n=None):
+    """El nudge `n` del teléfono más la marca de «¿Ya pagaste?» contestada."""
+    return dict(n or {}, yp=YP_CONTESTADA)
+
+
 def est(**k):
-    """Una deuda, plan hecho, sin tarjeta del nombre (nameAsked), sin recorrido ni consejos."""
+    """Una deuda, plan hecho, sin tarjeta del nombre (nameAsked), sin recorrido ni consejos, y con «¿Ya pagaste?» ya contestada (6bo.9 punto 3)."""
+    k['nudge'] = con_yp(k.get('nudge')) if isinstance(k.get('nudge'), dict) or k.get('nudge') is None else k['nudge']
     return estado(UNA, **k)
 
 
@@ -847,7 +860,7 @@ async def u3_7(nueva):
     R['ok_u3_7_bueno_conserva_bkAt'] = R['u3_7_bueno_queda'][0] == '2026-09-15'
     R['ok_u3_7_bueno_no_toma_el_nudge_del_archivo'] = sin_nudge(R['u3_7_bueno_queda'][1])
     R['errores_u3_7_bueno'] = errs; await ctx.close()
-    propio = {'inst': '2026-08-01', 'bk': '2026-08-02'}
+    propio = con_yp({'inst': '2026-08-01', 'bk': '2026-08-02'})  # el suyo, con la marca de «¿Ya pagaste?» (6bo.9 punto 3)
     ctx, pg, errs = await nueva()
     await con_estado(pg, est(bkAt='2026-08-02', nudge=dict(propio)))
     R['ok_control_u3_7_bueno_propio_lo_tenia_antes'] = await S(pg, 'nudge') == propio
@@ -938,7 +951,7 @@ async def u3_7b(nueva):
     await recargar(pg); await a_hoy(pg)
     R['ok_control_u3_7b_archivo_ayer_no_frena_la_de_instalar'] = await sale(pg, 'inst_card')
     R['errores_u3_7b_archivo_ayer'] = errs; await ctx.close()
-    propio = {'inst': fecha(-10), 'bk': fecha(-10)}
+    propio = con_yp({'inst': fecha(-10), 'bk': fecha(-10)})  # el suyo, con la marca de «¿Ya pagaste?» (6bo.9 punto 3)
     ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
     await con_estado(pg, est(bkAt=fecha(-3), nudge=dict(propio)))
     R['ok_control_u3_7b_propio_lo_tenia_antes'] = await S(pg, 'nudge') == propio
@@ -954,7 +967,7 @@ async def u3_7b(nueva):
     ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
     await con_estado(pg, est(**ayer)); await a_hoy(pg)
     R['u3_7b_guardado_ayer_queda'] = [await S(pg, 'bkAt'), await S(pg, 'nudge')]
-    R['ok_control_u3_7b_guardado_ayer_se_conserva'] = R['u3_7b_guardado_ayer_queda'] == [AYER, {'inst': AYER, 'bk': AYER}]
+    R['ok_control_u3_7b_guardado_ayer_se_conserva'] = R['u3_7b_guardado_ayer_queda'] == [AYER, con_yp({'inst': AYER, 'bk': AYER})]  # con la marca de «¿Ya pagaste?» que pone est() (6bo.9 punto 3)
     R['ok_control_u3_7b_guardado_ayer_frena_la_de_instalar'] = not await sale(pg, 'inst_card')
     R['errores_u3_7b_guardado_ayer'] = errs; await ctx.close()
     return R

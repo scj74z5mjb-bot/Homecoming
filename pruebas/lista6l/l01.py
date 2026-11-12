@@ -43,11 +43,9 @@ async def caso(nueva):
     # lo que sí tiene que decir: las filas de Deudas y las hojas, «30»
     filas = dict((n, s) for n, s in await filas_deudas(pg))
     R['filas'] = filas
-    R['ok_filas_dicen_30'] = all(re.search(r'toca pagar el 30\b', filas.get(d['name'], '')) for d in DEUDAS)   # v7.64 · las filas están en la lista (6m.4 d): filas_deudas la abre
-    # v7.64 · spec 6m.4 c: lo que se ve al abrir Deudas es el carrusel; sus tarjetas (las dos que no son compra a cuotas) también dicen 30
-    tarjetas = dict((n, s) for n, s, _, _ in await tarjetas_deudas(pg))
-    R['tarjetas'] = tarjetas
-    R['ok_tarjetas_dicen_30'] = sorted(tarjetas) == ['Préstamo Azul', 'Tarjeta Roja'] and all(re.fullmatch(r'toca pagar el 30', s) for s in tarjetas.values())
+    R['ok_filas_dicen_30'] = all(re.search(r'toca pagar el 30\b', filas.get(d['name'], '')) for d in DEUDAS)   # las filas de la lista (v7.114, spec 6bq.5b 1: Deudas abre en la lista)
+    # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista; las tarjetas del carrusel (6m.4 c), que antes se leían aquí, ya no existen
+    R['ok_deudas_solo_en_lista'] = await en_lista(pg) and await sin_carrusel(pg)
     hojas30 = {}
     for d in DEUDAS:
         h = lugares.get('hoja_' + d['id'], '')

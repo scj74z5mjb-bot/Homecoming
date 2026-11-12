@@ -23,6 +23,11 @@ también falla (una cajita que se rompe a 360 no se puede saltar). Se encuentra 
 La v7.63 tiene que poner la pieza en algún lugar para que esto pase; si la coordinación decide que la pieza no se ve hasta la v7.64, este
 caso espera a P18/P22 (decirlo al correrlo, no quitarle claves).
 
+v7.114 · spec 6bo.9 punto 2: la tarjeta «¿Ya pagaste?» de Hoy trae «una columna de cajitas, una por fila» (nombre y fecha a la izquierda, monto a la
+derecha). Son otra pieza, con su regla: no son botones, no llevan «›» y van en columna a cualquier ancho; no son las cajitas de 6m.2. Para medir solo
+las de 6m.2, el teléfono de la prueba ya contestó «¿Ya pagaste?» (S.nudge.yp, la marca de 6bo.2 regla 6, más allá del reloj de la prueba), así que esa
+tarjeta no sale. Las cajitas de «¿Ya pagaste?» las mide su propia prueba (6bo.13).
+
 Supuestos (el plan no los fija):
   - «Blancas» = el color de las tarjetas (--card), que de día es casi blanco y de noche no: la regla es «como una tarjeta».
   - El rótulo = el texto que está más arriba en la cajita; el número = el texto con dígitos de letra más grande.
@@ -66,7 +71,7 @@ async def caso(nueva):
     cuantos = {}
     for W, tema in ((390, 'light'), (390, 'dark'), (360, 'light'), (359, 'light'), (320, 'light')):
         k0 = f'{W}_{tema}'
-        ctx, pg, errs = await nueva(W=W, H=844, est=EST(theme=tema), tema=tema)
+        ctx, pg, errs = await nueva(W=W, H=844, est=EST(theme=tema, nudge={'yp': '2028-01-30'}), tema=tema)   # v7.114 · spec 6bo.9 punto 2: «¿Ya pagaste?» ya contestada
         card, soft, hair = await color_token(pg, '--card'), await color_token(pg, '--accent-soft'), await color_token(pg, '--hair')
         papel = await pg.evaluate("()=>getComputedStyle(document.body).backgroundColor")   # el papel = el fondo de la página, no un token (si el token cambia, la prueba no lo sigue a ciegas)
         G = await buscar(pg)

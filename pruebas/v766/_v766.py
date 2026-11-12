@@ -144,12 +144,13 @@ def por_dia(est, hoy, filas=None):
     return free, d, free // d, (free // d) // st * st
 
 
-def sugerencia(ag, ess, ahorro_hoy, saldo_meta):
-    """6o.2 c, C15 (orden «primero»): (ahorro, deuda, para vos), con A = round(aguinaldo). saldo_meta None: sin deuda."""
+def sugerencia(ag, ess, ahorro_hoy, saldo_meta, falta=None):
+    """6o.2 c, C15 (orden «primero»): (ahorro, deuda, para vos), con A = round(aguinaldo). saldo_meta None: sin deuda.
+    falta (6bn.7, «restando»): lo que le queda a la deuda después de su fila del mes; None: sin tope (como antes de la v7.114)."""
     A = rnd(ag)
     ah = rnd(min(max(0, 3 * ess - ahorro_hoy), rnd(A * 0.5)))
     resto = A - ah
-    de = min(rnd(saldo_meta), rnd(resto * 0.7)) if saldo_meta is not None else 0
+    de = min(rnd(saldo_meta), rnd(resto * 0.7), *([] if falta is None else [falta])) if saldo_meta is not None else 0
     return ah, de, resto - de
 
 
@@ -255,7 +256,7 @@ async def hasta_horas(pg, debt='1000000', pay='50000', sal='650000', ingles=Fals
             await pg.click('[data-action=onb-skip]')
         await esperar(pg, 350)
     for v in (debt, pay, sal):
-        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
 
 
 async def vista(pg):

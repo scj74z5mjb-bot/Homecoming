@@ -52,7 +52,7 @@ async def main():
         ctx,pg,errs=await nueva(W=W)
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.click('#onbName'); await pg.keyboard.insert_text(NOMBRE); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
         for v in ('4.000.000','150.000','700.000'):
-          await pg.fill('#onbIn',v); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
+          await pg.fill('#onbIn',v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
         await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes)
         await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(300)
         if await pg.evaluate("tourI>=0"): await pg.evaluate("endTour()")

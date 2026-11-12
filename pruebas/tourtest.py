@@ -1,5 +1,5 @@
 import os as _os
-APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
+APP=_os.environ.get('APP') or 'file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))   # APP=file:///ruta/index.html: para correrla contra una copia (mutantes); sin la variable, la app del repo como siempre
 CHROME=_os.environ.get('CHROME') or None
 # spec 6l G · el recorrido no se mueve ni se rompe al bajar la pantalla (grabaciones de Wilmer en su iPhone, 2026-10-01).
 # Cuadro por cuadro (requestAnimationFrame) mide dónde están lo iluminado, el marco y la tarjeta del recorrido mientras un dedo
@@ -62,6 +62,7 @@ TAMANOS=((320,568),(390,664),(430,751))   # 390×664 y 430×751: la app dentro d
 TEMAS=('light','dark')
 PASOS=(('today',4),('debts',3),('savings',2),('progress',2))   # v7.70.1 (spec 6s.7): Deudas tiene un paso más al final, el atajo de «Ya pagué» (con el ejemplo base: 3 deudas con pago pendiente y lo de más)
 P=9   # de lo iluminado a la raya de afuera del marco (antes: caja a 6 px + sombra de 3 px; ahora: caja a 9 px con la raya por dentro)
+MIN=50   # spec 6bq.5d (K070): el marco nunca mide menos de 50 px de alto ni de ancho (las dos esquinas de 21 px más 8: 2*TR+8 en tourLay)
 
 # graba cada cuadro: lo iluminado, el marco (la raya de afuera), la tarjeta, la página
 REC="""(()=>{window.__rec=[];window.__on=true;const box=e=>{const q=e.getBoundingClientRect();return [q.left,q.top,q.right,q.bottom];};
@@ -75,9 +76,16 @@ REC="""(()=>{window.__rec=[];window.__on=true;const box=e=>{const q=e.getBoundin
 
 def desfase(f):
   # qué tan lejos está la raya del marco de donde debe estar (lo iluminado + 9 px); solo los bordes que caen dentro de la pantalla
+  # spec 6bq.5d (K070): si lo iluminado más 2 × 9 px es más bajo (o más angosto) que 50 px, el marco mide 50 y queda centrado: crece lo mismo
+  # para cada lado (acostado, 932 × 430, el paso 2 de Deudas cabe en un renglón de 26 px: 3 px arriba y 3 abajo). Si no, a 9 px como antes.
+  # Un marco sin el mínimo, o con el mínimo corrido para un solo lado, da unos 3 px o más y falla (±1 px como el resto)
   r,m,vh,vw=f['r'],f['m'],f['vh'],f['vw']
   if m is None: return 999.0
-  e=[max(0,r[0]-P),r[1]-P,min(vw,r[2]+P),r[3]+P]
+  e=[r[0]-P,r[1]-P,r[2]+P,r[3]+P]
+  for i in (0,1):
+    falta=MIN-(e[i+2]-e[i])
+    if falta>0: e[i]-=falta/2; e[i+2]+=falta/2
+  e[0]=max(0,e[0]); e[2]=min(vw,e[2])   # la app también recorta a la pantalla después de crecer
   d=max(abs(m[0]-e[0]),abs(m[2]-e[2]))
   if 0<=e[1]<=vh: d=max(d,abs(m[1]-e[1]))
   if f['side']=='tall':

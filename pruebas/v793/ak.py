@@ -264,6 +264,15 @@ async def c_varias(b):
 
 
 # ================================================================ una
+NOMBRES_FILAS_JS = """()=>[...document.querySelectorAll('#view [data-action=dhist]')].map(b=>{const n=b.querySelector('.name');if(!n)return null;
+  return [...n.childNodes].filter(c=>c.nodeType===3).map(c=>c.textContent).join('').replace(/[\\u00a0\\s]+/g,' ').trim()})"""
+
+
+async def nombres_filas_deudas(pg):
+    """El nombre de cada fila de «Tus deudas», en el orden de `#view [data-action=dhist]`: el texto propio de `.name`, sin el <small> de abajo."""
+    return await pg.evaluate(NOMBRES_FILAS_JS)
+
+
 def una_sola(e):
     """Préstamo Popular y Carro con octubre anotado: falta solo la Tarjeta."""
     return pagos(e, OCT[1:])
@@ -276,8 +285,15 @@ async def c_una(b):
         ctx, pg, errs = await abrir(b, 390, 844, e, 'light', lang, R1N)
         # la hoja de referencia: la que abre la fila de la Tarjeta en Deudas (la de «Cambiar» y el historial)
         await ir_tab(pg, 'debts')
-        fila = pg.locator('#view [data-action=dhist]').filter(has_text=re.compile('^\\s*Tarjeta(?![ \\u00a0]*[A-Za-zÁÉÍÓÚÑáéíóúñ0-9])')).first
-        await fila.click(); await esperar(pg, 700)
+        # v7.114 · spec 6bq.5b 1 (M1) y 7: «Tus deudas» es siempre la lista, y en la fila el nombre y su renglón de abajo van pegados en el textContent
+        # («Tarjetamínimo ₡55,500 + …»): un regex sobre el texto de la fila ya no la encuentra. La fila se busca por sus elementos: el nombre es el texto
+        # propio de `.name` (sin su <small>), y tiene que ser «Tarjeta» exacto, en una sola fila.
+        filas = await nombres_filas_deudas(pg)
+        cuales = [k for k, n in enumerate(filas) if n == 'Tarjeta']
+        ok(R, f'control_una_{lang}_una_sola_fila_Tarjeta_en_deudas', len(cuales) == 1, filas)
+        if len(cuales) == 1:
+            await pg.locator('#view [data-action=dhist]').nth(cuales[0]).click()
+        await esperar(pg, 700)
         ref = await hoja(pg)
         await cerrar_hoja(pg); await ir_tab(pg, 'today')
         ok(R, f'control_una_{lang}_hoja_de_la_deuda_desde_deudas', ref['abierta'] and (ref['titulo'] == 'Tarjeta' or bool(re.search(r'(^|\W)Tarjeta(?![ \u00a0]*\w)', ref['texto']))), ref)
@@ -587,6 +603,13 @@ async def c_escape(b):
 TARJETA = {'bk': 'Guardá una copia de tus datos.', 'inst': 'Ponela en tu inicio para que tus datos estén más seguros.'}   # bk_card, inst_card (v7.62)
 
 
+def marca_yp(e):
+    """6bo.9 punto 3 (v7.114): mientras sale «¿Ya pagaste?» (desde el 1 con las filas del mes), las tarjetas de instalar y de copia esperan. Para probar solo el aviso del 1 y las dos tarjetas,
+    el estado ya contestó «¿Ya pagaste?» en este período: S.nudge.yp = el próximo día de pago (como lo guarda «Sí»)."""
+    d = int(e.get('payday') or 30)
+    return f'2026-11-{min(d, 30):02d}' if d > 1 else '2026-12-01'
+
+
 def tiene(otras, k):
     return any(TARJETA[k] in o for o in otras)
 
@@ -596,12 +619,12 @@ async def c_tarjetas(b):
     esp = aviso_esperado('es', 'oct', TRES)
     for k, extra, ua in (('bk', {'bkAt': '2026-09-01'}, None), ('inst', {'bkAt': '2026-10-25'}, UA_IPHONE)):
         # control: con octubre anotado (sin aviso), la otra tarjeta sale
-        e = await muestra(b, R1N); pagos(e, OCT); e.update(extra)
+        e = await muestra(b, R1N); pagos(e, OCT); e.update(extra); e['nudge'] = dict(e.get('nudge') or {}, yp=marca_yp(e))
         ctx, pg, errs = await abrir(b, 390, 844, e, 'light', 'es', R1N, ua=ua)
         a = await aviso(pg); R[f'errores_tarjetas_{k}_control'] = errs; await ctx.close()
         ok(R, f'control_tarjetas_{k}_sin_aviso_sale_la_tarjeta', tiene(a['otras'], k) and not ve(a), a)
         # con octubre sin anotar: el aviso, y la otra no
-        e = await muestra(b, R1N); e.update(extra)
+        e = await muestra(b, R1N); e.update(extra); e['nudge'] = dict(e.get('nudge') or {}, yp=marca_yp(e))
         ctx, pg, errs = await abrir(b, 390, 844, e, 'light', 'es', R1N, ua=ua)
         a = await aviso(pg)
         ok(R, f'tarjetas_{k}_sale_el_aviso', ve(a) and a['texto'] == esp, a.get('texto'))
@@ -620,7 +643,7 @@ async def c_tarjetas(b):
         R[f'errores_tarjetas_{k}'] = errs
         await ctx.close()
     # no espera los 7 días entre tarjetas: la de instalar se cerró ayer y la de copia también
-    e = await muestra(b, R1N); e['nudge'] = {'inst': '2026-10-31', 'bk': '2026-10-31'}; e['bkAt'] = '2026-10-31'
+    e = await muestra(b, R1N); e['nudge'] = {'inst': '2026-10-31', 'bk': '2026-10-31', 'yp': marca_yp(e)}; e['bkAt'] = '2026-10-31'
     ctx, pg, errs = await abrir(b, 390, 844, e, 'light', 'es', R1N, ua=UA_IPHONE)
     a = await aviso(pg); g = await pg.evaluate("()=>S.nudge")
     R['errores_tarjetas_puerta'] = errs; await ctx.close()

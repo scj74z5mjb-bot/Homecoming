@@ -430,9 +430,26 @@ async def caso_iphone(b, R):
         top = e[:e.index('BEGIN:VALARM')] if 'BEGIN:VALARM' in e else e
         desc_ev += [x[len('DESCRIPTION:'):] for x in top if x.startswith('DESCRIPTION:')]
     R['i_desc'] = sorted(set(desc_ev))
-    R['ok_i_desc_cal_desc'] = len(deu) == len(activas) and desc_ev and all(x == TX['cal_desc'][0] for x in desc_ev) and len(desc_ev) == len(deu)
-    R['ok_i_avisos_2d_y_mismo_dia'] = all('TRIGGER:-P2D' in e and 'TRIGGER:PT0M' in e and any(x.startswith('RRULE:') for x in e) for e in deu)
-    R['ok_i_dia_de_pago'] = len(ev) == len(activas) + 1
+    # v7.114 · spec 6bs.9 (12 nov): cada aviso de deuda lleva RRULE, SALVO el aviso aparte de una compra a cuotas con este mes sin cerrar y el siguiente ya
+    # adelantado entero: ese es de un solo mes (UID homecoming-<id>-<AAAAMM>@homecoming.app, DTSTART en ese mes), va antes del aviso con RRULE de la misma
+    # compra (UID homecoming-<id>@homecoming.app, que empieza después) y, como todos, dice `cal_desc` sin monto. Cualquier otro aviso sin RRULE sigue fallando.
+    def _uid(e):
+        return next((x[4:] for x in e if x.startswith('UID:')), '')
+    def _ds(e):
+        return next((x.split(':', 1)[1][:6] for x in e if x.startswith('DTSTART')), '')
+    con_rrule = {_uid(e): _ds(e) for e in deu if any(x.startswith('RRULE:') for x in e)}
+    def _aparte_6bs9(e):
+        m = re.fullmatch(r'homecoming-(.+)-(\d{6})@homecoming\.app', _uid(e))
+        if not m or any(x.startswith('RRULE:') for x in e):
+            return False
+        d = next((d for d in activas if d['id'] == m.group(1)), None)
+        sig = con_rrule.get(f'homecoming-{m.group(1)}@homecoming.app')
+        return bool(d) and d.get('type') == 'cuotas' and _ds(e) == m.group(2) and bool(sig) and sig > m.group(2)
+    aparte = [e for e in deu if _aparte_6bs9(e)]
+    R['i_avisos_aparte_6bs9'] = [_uid(e) for e in aparte]
+    R['ok_i_desc_cal_desc'] = len(deu) == len(activas) + len(aparte) and desc_ev and all(x == TX['cal_desc'][0] for x in desc_ev) and len(desc_ev) == len(deu)
+    R['ok_i_avisos_2d_y_mismo_dia'] = all('TRIGGER:-P2D' in e and 'TRIGGER:PT0M' in e and (any(x.startswith('RRULE:') for x in e) or _aparte_6bs9(e)) for e in deu)
+    R['ok_i_dia_de_pago'] = len(ev) == len(activas) + len(aparte) + 1
     R['i_montos_hallados'] = montos_ausentes(ics, datos)
     R['ok_i_sin_montos'] = not R['i_montos_hallados'] and (llave or 'x') not in ics
     R['i_props_fuera'] = sorted({prop(x) for x in L} - PROPS)
@@ -635,6 +652,24 @@ async def quitar(T, confirmar=True):
         await T.pg.click('#confirmYes'); await T.pg.wait_for_timeout(1500)
 
 
+AVISO_MIN_MS = 2000   # toast() de la app deja un aviso que no es de logro 2600 ms a la vista; 2000 deja 600 ms de holgura y falla si otro lo tapa enseguida
+
+ESPIAR_AVISOS = """()=>{const e=document.getElementById('toast');window.__av=[];window.__avSi=null;
+const f=()=>{const r=[Math.round(performance.now()),e.textContent||'',e.classList.contains('on')],u=__av[__av.length-1];if(!u||u[1]!==r[1]||u[2]!==r[2])__av.push(r);};
+f();new MutationObserver(f).observe(e,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class']});
+document.getElementById('confirmYes').addEventListener('click',()=>{if(window.__avSi===null)window.__avSi=Math.round(performance.now());},true);}"""
+
+
+async def avisos_desde_el_si(T):
+    """Lo que anotó ESPIAR_AVISOS: cada aviso que salió después del «sí» de la confirmación, con los ms que estuvo a la vista sin que otro lo tapara."""
+    av, si, ahora = await T.pg.evaluate("[window.__av||[],window.__avSi,Math.round(performance.now())]")
+    out = []
+    for i, (t0, texto, on) in enumerate(av):
+        if on and si is not None and t0 >= si:
+            out.append({'texto': texto, 'ms_despues_del_si': t0 - si, 'ms_a_la_vista': (av[i + 1][0] if i + 1 < len(av) else ahora) - t0})
+    return out
+
+
 async def retener_subida(T, nombre, segundos):
     """Cambia el nombre de la primera deuda y retiene la subida que sale 3 s después; vuelve cuando ya está en camino."""
     T.retraso = segundos
@@ -656,6 +691,7 @@ async def caso_en_camino(b, R):
         if nombre == 'borrar':
             await borrar_todo(T)
         else:
+            await T.pg.evaluate(ESPIAR_AVISOS)   # antes de «Quitar…»: anota cada cambio de #toast
             await quitar(T)
         await T.pg.wait_for_timeout(8000)
         fin_put = [t for m, u, t in T.fin if m == 'PUT' and u == url_put]
@@ -666,7 +702,11 @@ async def caso_en_camino(b, R):
         ls = await T.ls()
         R[f'ok_e_{nombre}_sin_clave_local'] = not any(cid in v or llave in v for v in ls.values())
         if nombre == 'quitar':
-            R['ok_e_quitar_cal_off_done'] = TX['cal_off_done'][0] in await T.toast()
+            # v7.114 · spec 6bq.3 (S2): al abrir la confirmación el logro que estaba a la vista se va (toastAway) y vuelve cuando no queda
+            # nada abierto y el otro aviso ya se fue (achFlush). A los 8 s lo que se lee es el logro, no cal_off_done. Por eso no se lee
+            # el aviso al final: se pide que cal_off_done haya salido después del «sí» y que nadie lo tapara antes de AVISO_MIN_MS.
+            R['e_quitar_avisos'] = await avisos_desde_el_si(T)
+            R['ok_e_quitar_cal_off_done'] = any(x['texto'] == TX['cal_off_done'][0] and x['ms_a_la_vista'] >= AVISO_MIN_MS for x in R['e_quitar_avisos'])
         R[f'errores_en_camino_{nombre}'] = T.errs
         await T.cerrar()
 

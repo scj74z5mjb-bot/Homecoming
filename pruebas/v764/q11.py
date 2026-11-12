@@ -1,6 +1,9 @@
 """q11 · 6m.4 e (8f 7; C30; PM11; Q21) [aparte]: en la lista de Deudas, deslizar a la izquierda muestra «Ya pagué» solo con pago pendiente.
 
-Qué mide, con EST_PAGOS (Tarjeta BAC ya pagada este mes, Préstamo pagado a medias, Visa sin pagar), en la lista («Ver todas en lista»):
+v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista; ya no hay carrusel ni «Ver todas en lista» / «Ver de a una». A la lista se llega con solo abrir Deudas
+(antes, 6m.4 d, con «Ver todas en lista»); lo que se mide del deslizar no cambia.
+
+Qué mide, con EST_PAGOS (Tarjeta BAC ya pagada este mes, Préstamo pagado a medias, Visa sin pagar), en la lista de Deudas:
   - deslizar la fila del Préstamo a la izquierda (un dedo, de 30 px antes del borde derecho, 140 px; no desde el borde izquierdo) muestra un
     botón «Ya pagué» (paid_btn) a la altura de esa fila, con fondo var(--apricot) (6m.10), de día y de noche;
   - deslizar no anota nada (los pagos guardados no cambian);
@@ -11,8 +14,9 @@ Qué mide, con EST_PAGOS (Tarjeta BAC ya pagada este mes, Préstamo pagado a med
   - con «reducir movimiento», la fila se abre sin animación: el botón está en su lugar apenas se levanta el dedo y no se mueve después
     (se mide a los 0, 80 y 400 ms). Sin «reducir movimiento» solo se anota.
   - a 390 y 320 en español y 440×956 en inglés.
-Control: «Ver todas en lista» lleva a la lista (sale «Ver de a una») y las filas se encuentran; Hoy abre su hoja con 15,000.
-Con la v7.63 falla: no hay «Ver todas en lista» ni nada que se deslice.
+Control: Deudas abre en la lista (leer_lista de _v764.py: una fila por deuda, sin carrusel ni «Ver todas en lista») y las filas se encuentran; Hoy abre
+su hoja con 15,000.
+Con la v7.63 falla: nada se desliza. Con la v7.113 falla el control: Deudas abre en carrusel, con «Ver todas en lista».
 
 Supuestos (el spec no los fija):
   - El gesto se manda como toques de verdad (Input.dispatchTouchEvent, con pantalla táctil); si así no sale nada, se prueba con el ratón
@@ -21,8 +25,8 @@ Supuestos (el spec no los fija):
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v764 import (EST_PAGOS, a_pestana, abierta, color_token, esperar, estado_app, js, mismo_color, numero, solo_este, t,  # noqa: E402
-                   titulo_hoja, tocar_marcado, tocar_texto, tx)
+from _v764 import (EST_PAGOS, a_pestana, abierta, color_token, deudas_en_lista, esperar, estado_app, js, mismo_color, numero, solo_este, t,  # noqa: E402
+                   titulo_hoja, tocar_marcado, tocar_texto)
 
 FILA_JS = r"""
 const [nm,titulo]=arg;const hd=busca(view(),titulo,'igual')[0];const blk=hd?bloque(hd):view();
@@ -53,9 +57,8 @@ async def deslizar(pg, caja, por):
 
 
 async def a_la_lista(pg, lang):
-    await a_pestana(pg, 'debts')
-    ok = await tocar_texto(pg, tx(lang, 'f2_list'), modo='empieza', donde='view')
-    return ok and await pg.evaluate(js("return busca(view(),arg,'empieza').length>0"), tx(lang, 'f2_one'))
+    # v7.114 · spec 6bq.5b 1: Deudas abre en la lista, sin tocar nada
+    return (await deudas_en_lista(pg, lang, [d['name'] for d in EST_PAGOS()['debts'] if d['type'] != 'cuotas']))['lista']
 
 
 async def ya_pague_al_deslizar(pg, nombre, pb):

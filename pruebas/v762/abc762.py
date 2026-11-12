@@ -34,7 +34,7 @@ AQUI_ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI_, '..'))           # pruebas/ (v762test.py, lista6l/)
 sys.path.insert(0, os.path.join(AQUI_, '..', 'lista6l'))
 import v762test as V                                     # noqa: E402  (lee la carpeta de la app de sys.argv[1] o APP=, como todas)
-from v762test import (APP, BASE, CHROME, FUENTE, KEY_POR_DEFECTO, RELOJ, HOY, STANDALONE_MM, UA, a_hoy, bienvenida, con_estado, confirmar, descarga,  # noqa: E402
+from v762test import (APP, BASE, CHROME, FUENTE, KEY_POR_DEFECTO, RELOJ, HOY, STANDALONE_MM, UA, a_hoy, bienvenida, con_estado, con_yp, confirmar, descarga,  # noqa: E402
                       es_dia, esperar, est, estado_guardado, fecha, mas, nudge_de, recargar, S, sale, tarjeta, vigilar)
 from playwright.async_api import async_playwright       # noqa: E402
 
@@ -272,7 +272,7 @@ async def c15(nueva):
     R['errores_15_control_sin_fechas'] = errs; await ctx.close()
 
     # (b) el mismo teléfono, con nudge.inst y nudge.bk propios; el archivo trae otras fechas
-    propio = {'inst': fecha(-10), 'bk': fecha(-9)}
+    propio = con_yp({'inst': fecha(-10), 'bk': fecha(-9)})  # v7.114 · spec 6bo.9 punto 3: el suyo, con «¿Ya pagaste?» ya contestada (ver est() en v762test.py)
     ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
     await con_estado(pg, est(bkAt=fecha(-20), nudge=dict(propio)))
     R['ok_control_15b_antes_tiene_lo_propio'] = await S(pg, 'nudge') == propio
@@ -289,7 +289,7 @@ async def c15(nueva):
     R['errores_15b'] = errs; await ctx.close()
 
     # (b2) al revés: lo propio es reciente (cierra la puerta) y el archivo trae fechas viejas (la abrirían): cuentan las propias
-    propio2 = {'inst': fecha(-2), 'bk': fecha(-2)}
+    propio2 = con_yp({'inst': fecha(-2), 'bk': fecha(-2)})  # v7.114 · spec 6bo.9 punto 3, como arriba
     viejo = dict(archivo, bkAt=fecha(-20), nudge={'inst': fecha(-20), 'bk': fecha(-20)})
     ctx, pg, errs = await nueva(ua=UA['iphone_safari'])
     await con_estado(pg, est(bkAt=fecha(-20), nudge=dict(propio2)))

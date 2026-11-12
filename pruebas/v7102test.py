@@ -208,6 +208,9 @@ CAMBIOS_DESPUES = {
         'en': 'It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}. Starting with the most expensive would save you {amount} in interest.'},
     'wz4_why_equal_cuo_onb': {'spec': '6bl.3 (v7.113)', 'es': 'Da casi igual por cuál empecés. Es la más pequeña de las que anotaste, sin contar las compras a cuotas: la ves en cero {m}.',
         'en': 'It hardly matters which one you start with. It is the smallest of the ones you logged, not counting installment purchases: you see it at zero {m}.'},
+    # v7.114 · spec 6n.8 c (Wilmer «b», 11 nov 15:58:54Z): en dh_zero el espacio entre «en» y «cero.» (y entre «at» y «zero.») es un espacio que no parte
+    # (U+00A0, escrito aquí como \u00a0); «Las palabras no cambian». Dónde caen los renglones lo mide v765/t65-p32.py
+    'dh_zero': {'spec': '6n.8 c (v7.114)', 'es': 'Esta deuda ya está en\u00a0cero.', 'en': 'This debt is already at\u00a0zero.'},
 }
 
 # 6bl.3 (v7.113): las cuatro claves nuevas del último mes (textos del spec, aprobados por Wilmer el 10 nov 03:30:25Z)
@@ -236,6 +239,32 @@ CLAVES_DESPUES = {'plan_end_now', 'plan_end_one', 'wz_in_now', 'wz_in_one',   # 
                   'ct_prog_int_b0'}
 
 
+# v7.114 (11 nov): las claves nuevas con el texto exacto del spec en los dos idiomas (es, en, sección). Una clave nueva solo se acepta si está aquí Y su
+# texto es este, letra por letra; cualquier otra clave nueva, o una de estas con otro texto, hace fallar la prueba.
+TEXTOS_V7114 = {
+    # spec 6bp.2 (aprobados con W: Wilmer, 11 nov 01:46:10Z): la fila «Color», la hoja «Color de {debt}» y los 6 primeros nombres
+    'dcol_row': ('Color', 'Color', '6bp.2'), 'dcol_t': ('Color de {debt}', '{debt} color', '6bp.2'),
+    'dcol_0': ('Azul', 'Blue', '6bp.2'), 'dcol_1': ('Naranja', 'Orange', '6bp.2'), 'dcol_2': ('Turquesa', 'Teal', '6bp.2'),
+    'dcol_3': ('Morado', 'Purple', '6bp.2'), 'dcol_4': ('Mostaza', 'Mustard', '6bp.2'), 'dcol_5': ('Fucsia', 'Fuchsia', '6bp.2'),
+    # spec 6bp.4, tabla del punto 1 y punto 7 (Wilmer, 11 nov 06:31:55Z: «si a los nombres de los colores»): los nombres 7 a 12
+    'dcol_6': ('Verde', 'Green', '6bp.4'), 'dcol_7': ('Rojo', 'Red', '6bp.4'), 'dcol_8': ('Celeste', 'Sky blue', '6bp.4'),
+    'dcol_9': ('Café', 'Brown', '6bp.4'), 'dcol_10': ('Lila', 'Lilac', '6bp.4'), 'dcol_11': ('Agua', 'Aqua', '6bp.4'),
+    # spec 6bn.9, «Rótulo nuevo» (Wilmer, 11 nov 06:01:41Z: «1 ok»): reemplaza a «Lo que sobra» / «The rest»
+    'ing_sug_left': ('Podés ahorrar', 'You can save', '6bn.9'),
+    # spec 6bo, «Respuestas de Wilmer (11 nov)»: el título Q (01:46:10Z) y los textos 2 a 7 (01:51:11Z, «si a los textos»)
+    'yp_t': ('¿Ya pagaste?', 'Did you pay?', '6bo título'), 'yp_yes': ('Sí', 'Yes', '6bo texto 2'), 'yp_later': ('Recordame', 'Remind me', '6bo texto 3'),
+    'yp_toast': ('Te pregunto de nuevo en 3 días.', "I'll ask again in 3 days.", '6bo texto 4'), 'yp_still': ('Todavía no', 'Not yet', '6bo texto 5'),
+    'yp_sheet': ('Pagos hasta el {date}', 'Payments due by {date}', '6bo texto 6'), 'pd30_q': ('¿Te pagan el 30?', 'Is your payday the 30th?', '6bo texto 7'),
+    # spec 6bq.1 (H): español aprobado; inglés aprobado por Wilmer el 11 nov 19:20:06Z («si a la traduccion»)
+    'save_fail': ('No se pudo guardar en este teléfono.', "Couldn't save on this phone.", '6bq.1'),
+}
+CLAVES_DESPUES |= set(TEXTOS_V7114)
+# spec 6bq.1 (H): «No se pudo guardar en este teléfono.» está aprobado en español. El inglés NO: «Inglés: «Couldn't save on this phone.» Wilmer aprobó el
+# español; el inglés va con foto para su sí.» Por eso save_fail NO está en CLAVES_DESPUES: la prueba sigue roja por esa sola clave hasta que el spec
+# diga que Wilmer dio el sí al inglés (entonces se pasa a TEXTOS_V7114 con la cita). El español se comprueba igual.
+SAVE_FAIL_ES = 'No se pudo guardar en este teléfono.'
+
+
 def cambio_aceptado(k, a, b):
     """el texto de `a` es el del spec en los dos idiomas; con 'es': None, el español es el de la referencia `b` (no cambia)"""
     c = CAMBIOS_DESPUES.get(k)
@@ -253,6 +282,11 @@ async def c_idioma(S, R):
        {'es': a['es'].get('bg_de_total'), 'en': a['en'].get('bg_de_total')})
     ok(R, 'es_en_mismas_claves', set(a['es']) == set(a['en']), {'solo_es': sorted(set(a['es']) - set(a['en']))[:10], 'solo_en': sorted(set(a['en']) - set(a['es']))[:10]})
     ok(R, 'textos_6bl3_del_spec', all((a['es'].get(k), a['en'].get(k)) == v for k, v in TEXTOS_6BL3.items()), {k: (a['es'].get(k), a['en'].get(k)) for k in TEXTOS_6BL3})   # 6bl.3
+    ok(R, 'textos_v7114_del_spec', all((a['es'].get(k), a['en'].get(k)) == v[:2] for k, v in TEXTOS_V7114.items()),
+       {k: (a['es'].get(k), a['en'].get(k)) for k, v in TEXTOS_V7114.items() if (a['es'].get(k), a['en'].get(k)) != v[:2]})   # 6bp.2, 6bp.4, 6bn.9, 6bo
+    ok(R, 'save_fail_es_del_spec', a['es'].get('save_fail') == SAVE_FAIL_ES, a['es'].get('save_fail'))   # 6bq.1
+    if 'save_fail' in a['en'] and 'save_fail' not in b['en']:
+        R['info_save_fail_en'] = 'sin el sí de Wilmer al inglés (spec 6bq.1: «el inglés va con foto para su sí»): ' + repr(a['en']['save_fail'])
     ok(R, 'solo_bg_de_total_es_nueva', set(a['es']) - set(b['es']) - CLAVES_DESPUES == {'bg_de_total'} and set(a['en']) - set(b['en']) - CLAVES_DESPUES == {'bg_de_total'} and not set(b['es']) - set(a['es']),
        {'sin_spec': sorted(set(a['es']) - set(b['es']) - CLAVES_DESPUES - {'bg_de_total'}), 'nuevas': sorted(set(a['es']) - set(b['es'])), 'quitadas': sorted(set(b['es']) - set(a['es']))})
     dist = [k for k in b['es'] if k in a['es'] and (a['es'][k] != b['es'][k] or a['en'].get(k) != b['en'].get(k)) and not cambio_aceptado(k, a, b)]

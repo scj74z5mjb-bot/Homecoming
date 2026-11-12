@@ -6,6 +6,7 @@ Regla 12: quien escribió esto no leyó cómo se construye la v7.64. De la app s
 pantalla (las pestañas .tabs [data-tab], el botón de Ajustes del encabezado, #sheet, #shade, #confirm, data-action de lo que no cambia) y el
 diccionario I18N para los textos que el spec dice que «ya existen (sin cambio)». Los textos nuevos y los que cambian se escriben aquí, copiados
 del spec («Textos de la v7.64»): la prueba no los toma de la app. Lo nuevo (cajitas, carrusel, filas) se busca por su texto visible o por su forma.
+v7.114 · spec 6bq.5b 1: el carrusel de Deudas ya no existe («Tus deudas» es solo la lista); ver leer_lista() más abajo.
 
 Las cuentas (horas, lo que te queda, % del camino, «{pct}% pagado», «Faltan», «Siguiente paso», los días hasta el día de pago, cuántas
 entradas y salidas) salen de modelos escritos aquí desde el spec, con el estado crudo (el que se pone en localStorage o el que la app guardó).
@@ -299,6 +300,34 @@ async def tocar_texto(pg, txt, modo='igual', donde='raiz', espera=700):
     """Toca el botón (o lo tocable) que tiene un texto visible: el primero que se ve, en la hoja abierta o en la pantalla."""
     return await tocar_marcado(pg, "const r=arg[2]==='view'?view():arg[2]==='doc'?document.body:raiz();const L=busca(r,arg[0],arg[1]);for(const e of L){const b=botonDe(e)||e;if(vis(b))return b}return null",
                                [txt, modo, donde], espera)
+
+
+# v7.114 · spec 6bq.5b 1 (M1, Wilmer 11 nov 04:47:55Z): «Tus deudas» muestra solo la lista; se quitan el carrusel, su barrita con «% pagado» y el botón
+# «Ver todas en lista» / «Ver de a una». Antes (6m.4 c y d) arrancaba en carrusel y a la lista se llegaba con ese botón. Lo usan q10, q11, q24, q26 y q27.
+LISTA_JS = r"""
+const [titulo,lista,una,nombres]=arg;const hd=busca(view(),titulo,'igual')[0];const blk=hd?bloque(hd):null;if(!blk)return {titulo:false};
+const sc=[...view().querySelectorAll('*')].filter(x=>!fueraDeVista(x)&&vis(x)&&/(auto|scroll)/.test(getComputedStyle(x).overflowX)&&x.scrollWidth>x.clientWidth+1&&nombres.some(nm=>x.textContent.includes(nm))).length;
+const filas={};for(const nm of nombres){const L=busca(view(),nm,'empieza').filter(e=>blk.contains(e));const e=L.find(x=>botonDe(x))||L[0];if(e){const b=botonDe(e)||e;filas[nm]={rect:R(b),texto:n(b.textContent),boton:!!botonDe(e)}}}
+return {titulo:true,ver_todas:busca(view(),lista,'empieza').length,de_a_una:busca(view(),una,'empieza').length,se_desliza_de_lado:sc,filas}"""
+
+
+async def leer_lista(pg, lang, nombres):
+    """Lo que Deudas muestra bajo «Tus deudas», sin tocar nada. `lista` es verdadero si es la lista de 6bq.5b 1: cada nombre de `nombres` es una fila que se
+    puede tocar, una debajo de la otra y con el mismo borde izquierdo; no hay «Ver todas en lista» ni «Ver de a una»; y nada con esos nombres se desliza de lado
+    (no hay carrusel). Con la v7.113 es falso: arranca en carrusel, con «Ver todas en lista»."""
+    nombres = list(nombres)
+    d = await pg.evaluate(js(LISTA_JS), [await t(pg, 'your_debts'), tx(lang, 'f2_list'), tx(lang, 'f2_one'), nombres])
+    f = d.get('filas') or {}
+    cajas = [f[nm]['rect'] for nm in nombres if nm in f]
+    d['lista'] = (bool(d.get('titulo')) and d['ver_todas'] == 0 and d['de_a_una'] == 0 and d['se_desliza_de_lado'] == 0 and len(cajas) == len(nombres) > 0
+                  and all(f[nm]['boton'] for nm in nombres) and len(set(c[1] for c in cajas)) == len(cajas) and len(set(c[0] for c in cajas)) == 1)
+    return d
+
+
+async def deudas_en_lista(pg, lang, nombres):
+    """Va a Deudas y lee la lista (leer_lista)."""
+    await a_pestana(pg, 'debts')
+    return await leer_lista(pg, lang, nombres)
 
 
 async def cargar_ejemplo(pg, k):

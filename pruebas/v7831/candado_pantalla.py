@@ -11,6 +11,17 @@ Qué mide (6z.6, lo que sí se puede medir en Chromium): en Progreso, con la pá
   - una hoja de abajo («Ya pagué» de Hoy, `.focus-card [data-action=pay]`, con Hoy bajado 80 px) sigue fijando el `body` mientras está
     abierta, y al cerrarla con `history.back()` la página vuelve a donde estaba y el body se suelta.
 A 320, 390 y 440 px, de día y de noche, español, datos de ejemplo, reloj fijo.
+
+PUESTA AL DÍA · v7.114 (12 nov 2026) · spec 6bq.5b 2 (M2: «Hoy con 2 cajitas») y 6 (M5-1: Hoy sin dibujo), con 6bq.5b 7 («Las pruebas viejas
+que buscan lo quitado se actualizan citando esta regla»): Hoy quedó más corto y a 440×956 ya no puede bajar 80 px (medido: 67 como mucho).
+Los 80 px eran solo el estado de partida, no lo que se mide. Ahora Hoy se baja 80 px o, si la página no da para tanto, todo lo que da
+(`BAJAR_HOY`, el tope se lee de la página antes de bajar), y el control pide que quedó justo ahí (±1 px) y que son al menos `BAJAR_MIN` px:
+así «al cerrar vuelve a donde estaba» sigue distinguiendo «volvió» de «quedó arriba (0)». Lo que se mide no cambia: el body fijo con la hoja
+abierta, y al cerrar se suelta y la página vuelve a la misma altura (±1 px). A 320 y 390 siguen siendo 80 px.
+Con la v7.114: 120 de 120 con las dos letras (tope de Hoy: 524 a 320, 205 a 390, 67 a 440). Mutantes de una línea (12 nov, copia de app/):
+  · lockSet al soltar vuelve a `top:0` en vez de `top:y`: fallan los 6 `ya_pague_al_cerrar_vuelve_y_suelta` (también a 440, con 67 px);
+  · lockSet pone `position='relative'` en vez de `'fixed'`: fallan los 6 `ya_pague_fija_el_body`;
+  · Hoy sin el consejo del día (`#dayTip`), o sea más corto: a 440 no puede bajar nada y fallan los 2 `control_440_*_ya_pague_es_hoja_de_abajo`.
 Además (pasa con las dos versiones, es la parte de 6l T4c que no debe romperse): la fila «Tus logros» se ve en el mismo lugar de la pantalla
 antes, durante (debajo del álbum) y después.
 
@@ -43,6 +54,8 @@ APP_DIR = os.path.abspath(os.environ.get('APP_DIR') or os.path.join(AQUI, '..', 
 CHROME = os.environ.get('CHROME') or next((p for p in ('/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', '/opt/pw-browsers/chromium') if os.path.exists(p)), None)
 RELOJ = '2026-10-31T10:00:00-06:00'
 TAM = {320: 568, 390: 844, 440: 956}
+BAJAR_HOY = 80   # px que se baja Hoy antes de abrir «Ya pagué»; v7.114 · 6bq.5b 2, 6 y 7: si Hoy no da para tanto, lo que dé
+BAJAR_MIN = 30   # con menos de esto, «vuelve a donde estaba» casi no se distingue de «quedó arriba»: el control falla y hay que buscar otro estado
 
 
 class _Callado(http.server.SimpleHTTPRequestHandler):
@@ -161,7 +174,10 @@ async def main():
                 # ---------------------------------------------------------- una hoja de abajo: «Ya pagué» en Hoy
                 await pg.evaluate("()=>{tab='today';render();window.scrollTo(0,0)}")
                 await pg.wait_for_timeout(600)
-                await pg.evaluate("()=>window.scrollTo({top:80,behavior:'instant'})")
+                # v7.114 · spec 6bq.5b 2, 6 y 7 · Hoy más corto: se baja 80 px o lo que la página permita (a 440×956, 67)
+                tope = await pg.evaluate("()=>Math.floor(Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)-innerHeight)")
+                baja = min(BAJAR_HOY, tope)
+                await pg.evaluate("(y)=>window.scrollTo({top:y,behavior:'instant'})", baja)
                 await pg.wait_for_timeout(300)
                 B0 = await pg.evaluate(ESTADO)
                 hay_pago = await pg.evaluate("()=>!!document.querySelector('#view .focus-card [data-action=pay]')")
@@ -180,8 +196,9 @@ async def main():
                     pass
                 await pg.wait_for_timeout(800)
                 B2 = await pg.evaluate(ESTADO)
-                info[f'ya_pague_{n}'] = {'antes': B0, 'durante': B1, 'despues': B2}
-                R[f'ok_control_{n}_ya_pague_es_hoja_de_abajo'] = hay_pago and B0['tab'] == 'today' and abs(B0['y'] - 80) <= 1 and B1['open'] and not B1['full'] and bool(B1['titulo'])
+                info[f'ya_pague_{n}'] = {'tope_de_hoy': tope, 'se_bajo': baja, 'antes': B0, 'durante': B1, 'despues': B2}
+                R[f'ok_control_{n}_ya_pague_es_hoja_de_abajo'] = hay_pago and B0['tab'] == 'today' and baja >= BAJAR_MIN and abs(B0['y'] - baja) <= 1 and \
+                    B1['open'] and not B1['full'] and bool(B1['titulo'])
                 R[f'ok_{n}_ya_pague_fija_el_body'] = B1['open'] and B1['pos'] == 'fixed'
                 R[f'ok_{n}_ya_pague_al_cerrar_vuelve_y_suelta'] = not B2['open'] and B2['pos'] != 'fixed' and abs(B2['y'] - B0['y']) <= 1
                 R[f'ok_control_{n}_sin_errores_de_consola'] = len(errs) == e0

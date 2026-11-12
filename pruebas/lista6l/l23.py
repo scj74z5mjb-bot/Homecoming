@@ -37,7 +37,7 @@ async def caso(nueva):
         if await pg.locator('#onbName').count():
             await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
         for v in ('100000', '500000', '300000'):
-            await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+            await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
         await esperar(pg, 1800)
         a = await pg.evaluate(AVISOS); p = await pildora(pg)
         R[f'{lang}_aviso'] = a['texto']; R[f'{lang}_renglones'] = a['renglones']; R[f'{lang}_pildora'] = p

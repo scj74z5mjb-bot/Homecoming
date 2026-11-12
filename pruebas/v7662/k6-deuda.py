@@ -13,15 +13,21 @@ Qué pide, a 320×568, 390×844 y 440×956 en español y a 390×844 en inglés:
     tocarlo abre la hoja para cambiar la deuda (sigue funcionando);
   - control: con un número corrido 14 px, la medida lo ve.
 Con la v7.100 falla: «Sus datos» son cajitas, no filas.
+v7.114 (spec 6bp.1 regla 6 y 6bp.4): debajo de esas filas va una más, «Color ›», que abre la hoja «Color de {debt}». Es la única que abre algo (con «›» y botón);
+  dice el nombre del color de la deuda. Sin elegir, la app pone los colores en el orden de la lista (6bp.1 reglas 4 y 5, 6bp.4 punto 4, tabla de 6bp.4):
+  Tarjeta BAC 1 Azul / Blue, Préstamo 2 Naranja / Orange, Visa 3, Lentes 4 Morado / Purple, Tarjeta Sin Tasa 5 Mostaza / Mustard. La fila va de última, del ancho de
+  las demás, dentro de la pantalla y sin cortarse; las de «Sus datos» siguen sin «›». Con la v7.113 falla: no hay fila «Color».
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v7662 import EST, deuda, esperar, medir_filas, revisar_filas, control_filas, solo_este  # noqa: E402
 
 TX = {'es': {'saldo': 'Saldo', 'tasa': 'Tasa al año', 'min': 'Pago mínimo', 'cuota_mes': 'Cuota del mes', 'dia': 'Día que toca pagar', 'poliza': 'Póliza al mes',
-             'cuota': 'Cuota al mes', 'faltan': 'Cuotas que faltan', 'legal': '36.48% (el máximo legal)', 'datos': 'Sus datos', 'cambiar': 'Cambiar', 'th': ''},
+             'cuota': 'Cuota al mes', 'faltan': 'Cuotas que faltan', 'legal': '36.48% (el máximo legal)', 'datos': 'Sus datos', 'cambiar': 'Cambiar', 'th': '',
+             'color': 'Color', 'colores': {'a': 'Azul', 'b': 'Naranja', 'k': 'Morado', 'u': 'Mostaza'}},
       'en': {'saldo': 'Balance', 'tasa': 'Yearly rate', 'min': 'Minimum payment', 'cuota_mes': 'Installment', 'dia': 'Day the payment is due', 'poliza': 'Insurance per month',
-             'cuota': 'Installment a month', 'faltan': 'Installments left', 'legal': '36.48% (the legal maximum)', 'datos': 'Its details', 'cambiar': 'Change', 'th': 'th'}}
+             'cuota': 'Installment a month', 'faltan': 'Installments left', 'legal': '36.48% (the legal maximum)', 'datos': 'Its details', 'cambiar': 'Change', 'th': 'th',
+             'color': 'Color', 'colores': {'a': 'Blue', 'b': 'Orange', 'k': 'Purple', 'u': 'Mustard'}}}   # spec 6bp.2 y tabla de 6bp.4
 
 CAMBIAR_JS = r"""()=>{const b=document.querySelector('#sheetBody .rc-edit');if(!b)return null;const r=b.getBoundingClientRect();const c=[...document.querySelectorAll('#sheetBody #dvRows .runway')];
  const fila=b.parentElement,h=fila.querySelector('strong');return {alto:Math.round(r.height*10)/10,derecha:Math.round(r.right*10)/10,abajo:r.bottom,
@@ -46,6 +52,14 @@ async def caso(nueva):
             await pg.evaluate("(id)=>{try{if(sheetOpen())closeSheet(true)}catch(e){};shHist(id)}", id); await esperar(pg, 900)
             m = await medir_filas(pg, '#dvRows')
             # solo las filas de «Sus datos» (#dvRows): las del historial (Horas a casa, Pagos anotados) van aparte
+            # v7.114 · spec 6bp.1 regla 6: la última fila es «Color ›» (abre la hoja del color); se revisa aparte y las de «Sus datos» siguen como antes
+            fc = m['filas'][-1] if m and m['filas'] and m['filas'][-1]['rot'] == x['color'] else None
+            R[f'info_{k}_fila_color'] = fc and {q: fc[q] for q in ('rot', 'num', 'chev', 'boton', 'dentro', 'num_cortado', 'rot_cortado')}
+            R[f'ok_{k}_fila_color_de_ultima_con_su_nombre'] = bool(fc) and fc['num'].rstrip('› ').strip() == x['colores'][id] and sum(f['rot'] == x['color'] for f in m['filas']) == 1
+            R[f'ok_{k}_fila_color_abre_con_flechita'] = bool(fc) and bool(fc['chev'] or fc['boton']) and fc['num'].endswith('›')
+            R[f'ok_{k}_fila_color_dentro_y_sin_cortar'] = bool(fc) and fc['dentro'] and not fc['num_cortado'] and not fc['rot_cortado']
+            if fc:
+                m = dict(m, filas=m['filas'][:-1])   # en_columna, alineados y mismo_ancho ya se midieron con la fila «Color» incluida
             revisar_filas(R, k, m, esp)
             c = await pg.evaluate(CAMBIAR_JS)
             R[f'info_{k}_cambiar'] = c

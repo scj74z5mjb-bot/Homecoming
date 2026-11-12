@@ -1,7 +1,7 @@
 """copiafalla.py · U3 regla 4 y 6 (v7.62): si la descarga del respaldo FALLA, bkAt y nudge.bk no cambian y la tarjeta de copia sigue en Hoy.
 Escrita solo desde la regla (regla 12): de la app se usa data-action (bk-save, backup, more, set-close) y el estado S.bkAt / S.nudge en localStorage.
 
-Estado de partida: una deuda, plan hecho, bkAt de hace 40 días, sin nudge; agente de computadora (sin tarjeta de instalar). Reloj fijo: 2 de oct. de 2026.
+Estado de partida: una deuda, plan hecho, bkAt de hace 40 días, sin nudge.bk (nudge solo lleva la marca de «¿Ya pagaste?», ver abajo); agente de computadora (sin tarjeta de instalar). Reloj fijo: 2 de oct. de 2026.
 La descarga se hace fallar con add_init_script: URL.createObjectURL lanza un error.
 Casos (todos en la misma corrida):
   A  controles SIN error: tarjeta «Guardar copia» y «Descargar respaldo» de Ajustes (Más): baja el archivo, bkAt y nudge.bk = hoy (en S y en
@@ -9,6 +9,15 @@ Casos (todos en la misma corrida):
   B  CON error, por la tarjeta y por Ajustes: sale el aviso backup_fail (y no el de «listo»), no baja ningún archivo, bkAt sigue en hace 40 días,
      nudge.bk no existe (en S y en localStorage), la tarjeta sigue en Hoy, y sigue después de recargar.
 Uso:  CHROME=... python copiafalla.py [carpeta-de-la-app]      Termina con assert.
+
+PUESTA AL DÍA · v7.114 (12 nov 2026) · spec 6bo.9 regla 3: «Mientras sale ["¿Ya pagaste?"], las tarjetas de instalar y de copia esperan». Con el
+estado de esta prueba (una tarjeta con mínimo, día de pago 30, reloj 2 oct) la v7.114 muestra «¿Ya pagaste?» y la de copia espera, así que no había
+tarjeta que tocar (TimeoutError en `intentar`). El estado lleva ahora la marca de que ya se contestó, la misma que guarda la app al tocar «Sí»
+(6bo.2 regla 6; en el código, ypYes: `yp:localISO(paydays().next)`) → '2026-10-30'. Con la marca, ypState() devuelve null (6bo.2 regla 3 a) y la
+tarjeta de copia sale como antes. Mismo camino que v795/ar.py. Lo que mide la prueba no cambia: «sin nudge» pasa a ser «nudge solo con la marca»
+(sin nudge.bk), y dos controles nuevos: la marca es la fecha que calcula la app y «¿Ya pagaste?» (#ypCard) no está. Pasa también con la v7.113,
+que no conoce la marca y la bota al cargar (nudge queda null; por eso el control mira nudge.bk y no el nudge entero). Mutante (copia de app/): ypState sin mirar la marca (`if(!yp||yp<next)` → `if(true)`) → la tarjeta de
+copia no sale y la prueba falla.
 """
 import datetime, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lista6l'))
@@ -20,10 +29,12 @@ HOY = '2026-10-02'
 VIEJA = (datetime.date(2026, 10, 2) - datetime.timedelta(days=40)).isoformat()
 FALLA = "URL.createObjectURL=function(){throw new Error('sin blob (prueba)')};"
 CARD = '#view [data-action=bk-save]'
+YP_MARCA = '2026-10-30'   # v7.114 · spec 6bo.2 regla 6: `S.nudge.yp = localISO(paydays().next)`; con RELOJ (2 oct) y día de pago 30 (lista6l/_comun.estado)
 
 
 async def poner_estado(pg):
-    est = estado([deuda('a', 'Tarjeta', 'card', 300000, 15000, 5, apr=36)], bkAt=VIEJA)
+    est = estado([deuda('a', 'Tarjeta', 'card', 300000, 15000, 5, apr=36)], bkAt=VIEJA,
+                 nudge={'yp': YP_MARCA})   # v7.114 · spec 6bo.9 regla 3 · «¿Ya pagaste?» ya contestada: si no, la tarjeta de copia espera y no hay qué tocar
     await pg.goto(BASE + '/manifest.webmanifest')
     await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [KEY_POR_DEFECTO, json.dumps(est)])
     await pg.goto(APP); await esperar(pg, 1000)
@@ -81,7 +92,11 @@ async def caso(nueva, R, via, falla):
     await poner_estado(pg)
     R[f'ok_control_{k}_antes_sale_la_tarjeta'] = await tarjeta_visible(pg)
     antes = await guardado(pg)
-    R[f'ok_control_{k}_antes_bkAt_vieja_sin_nudge'] = antes['ls_bkAt'] == VIEJA and antes['s_bkAt'] == VIEJA and antes['ls_nudge'] is None and antes['s_nudge'] is None
+    R[f'ok_control_{k}_antes_bkAt_vieja_sin_nudge_bk'] = antes['ls_bkAt'] == VIEJA and antes['s_bkAt'] == VIEJA and nudge_bk(antes['ls_nudge']) is None and nudge_bk(antes['s_nudge']) is None
+    R[f'info_{k}_antes'] = antes   # con la v7.114 nudge es {'yp': YP_MARCA}; las de antes no conocen la marca y la botan al cargar (nudge null)
+    R[f'info_{k}_marca_de_la_app'] = await pg.evaluate("()=>localISO(paydays().next)")
+    R[f'ok_control_{k}_la_marca_es_la_de_la_app'] = R[f'info_{k}_marca_de_la_app'] == YP_MARCA   # la fecha que guardaría ypYes hoy
+    R[f'ok_control_{k}_no_sale_ya_pagaste'] = await pg.evaluate("()=>!document.querySelector('#view #ypCard')")   # 6bo.9 regla 3: si saliera, la de copia esperaría
     if falla:   # el error de verdad está puesto en esta página
         R[f'ok_control_{k}_createObjectURL_lanza'] = await pg.evaluate("()=>{try{URL.createObjectURL(new Blob(['x']));return false}catch(e){return true}}")
     bajo, av = await intentar(pg, via)

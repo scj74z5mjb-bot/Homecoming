@@ -1,5 +1,8 @@
 """q27 · 6m.4 e: después de deslizar una fila de la lista de Deudas, el primer toque fuera de las filas funciona.
 
+v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista; ya no hay carrusel ni «Ver todas en lista» / «Ver de a una». A la lista se llega con solo abrir Deudas
+(el control «la fila se abre» pide también que Deudas esté en la lista; con la v7.113 falla: abre en carrusel).
+
 Qué mide, con EST_PAGOS, en la lista, con toques de verdad (Input.dispatchTouchEvent, pantalla táctil), a 390×844 y 320×568:
   - deslizar la primera fila a la izquierda la abre (control);
   - el primer toque en la pestaña Hoy cambia a Hoy;
@@ -10,7 +13,7 @@ Lo halló la revisión independiente de la v7.64 (19 oct).
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v764 import EST_PAGOS, a_pestana, esperar, solo_este, tocar_texto, tx  # noqa: E402
+from _v764 import EST_PAGOS, deudas_en_lista, esperar, solo_este  # noqa: E402
 
 
 async def deslizar(pg, cdp, x0, x1, y):
@@ -29,8 +32,7 @@ async def tocar(pg, cdp, x, y):
 async def abrir_fila(nueva, W, H, lang):
     ctx, pg, errs = await nueva(W=W, H=H, est=EST_PAGOS(lang=lang), touch=True, reducir=True)
     cdp = await ctx.new_cdp_session(pg)
-    await a_pestana(pg, 'debts')
-    lista = await tocar_texto(pg, tx(lang, 'f2_list'), modo='empieza', donde='view')
+    lista = (await deudas_en_lista(pg, lang, [d['name'] for d in EST_PAGOS()['debts'] if d['type'] != 'cuotas']))['lista']   # v7.114 · spec 6bq.5b 1
     r = await pg.evaluate("()=>{const s=document.querySelector('#view .sw-row');if(!s)return null;s.scrollIntoView({block:'center'});const b=s.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom]}")
     abierta = False
     if r:

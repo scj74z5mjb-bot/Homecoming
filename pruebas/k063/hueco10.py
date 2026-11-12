@@ -54,7 +54,7 @@ index.html; «rojo» = la prueba falla con el mutante en esas claves, y con la a
   | s9  | hoja: `c(t('fl_now'),money(f))` → `money(f+1)`                                             | rojo: hoja_filas de los 7 con faltan (7)          |
   | n2  | savNext: `S.fund.monthly>=1?` → `S.fund.monthly>0?` (₡0,50 al mes daría mes)               | rojo: hoja_filas y hoja_frase de menos_de_1 (2)    |
   | n7  | savNext: `d=today();d.setDate(1);if(n<=600)` → sin `d.setDate(1);` (reloj el 31)           | rojo: hoja_filas de dia31 (1)                     |
-  | c1  | wayPct: `paid/start*100` → `Math.floor(paid/start*100)`                                    | rojo: fila_pct ×4 y hoy_pct ×2 (6)                 |
+  | c1  | wayPct: `paid/start*100` → `Math.floor(paid/start*100)`                                    | rojo: fila_pct ×4 (v7.114: hoy_pct ya no existe, 6bq.5b 2) |
   | c2  | shWay: `pct:pct.toFixed(0)` → `pct:Math.floor(pct)`                                        | rojo: hoja_linea ×4                               |
   | c3  | shWay: `paid:money(paid)` → `money(paid+1)`                                                | rojo: hoja_linea ×4                               |
   | c4  | shWay: `total:money(start)` → `money(start+1)`                                             | rojo: hoja_linea ×4                               |
@@ -270,8 +270,10 @@ async def c_camino(N, R):
         pg = await N.abrir(K.estado(lang, tema, DEUDAS_W, pago_mes, PAGOS_W), W, caso='k10-camino'); tg = f'{W}_{lang}_{tema}_{pago_mes}'
         I = await K.I18N(pg, lang)
         if pago_mes == 1000:
-            wm = await pg.evaluate("()=>{const c=document.getElementById('wayMini');if(!c)return null;const n=c.querySelector('.num');return n&&n.innerText}")
-            ok(R, f'hoy_pct_{tg}', wm is not None and K.norm(wm) == I['way_pct'].replace('{pct}', str(pct)), {'visto': wm, 'esperado': pct})
+            # v7.114 · spec 6bq.5b 2 (M2): Hoy con 2 cajitas; se quitaron «Se va primero» y «Tu camino» (#firstMini, #wayMini): el % del camino sigue en
+            # Progreso, que se comprueba abajo (fila_pct). Antes (spec l. 3940) la cajita de Hoy decía el mismo %: ahora se comprueba que no está.
+            wm = await pg.evaluate("()=>[!!document.getElementById('wayMini'),!!document.getElementById('firstMini'),document.querySelectorAll('#hoyCajitas .cajita').length]")
+            ok(R, f'hoy_sin_tu_camino_6bq5b_{tg}', wm == [False, False, 2], {'visto': wm, 'esperado': [False, False, 2]})
             await K.texto_limpio(pg, R, 'hoy')
         await K.tab(pg, 'progress')
         d = await pg.evaluate("()=>{const b=document.querySelector('#jarHero [data-action=way]');if(!b)return null;const v=b.querySelector('.val');return v&&v.innerText}")
@@ -298,7 +300,9 @@ async def c_camino(N, R):
     await pg.click('#jarHero [data-action=way]'); await pg.wait_for_timeout(500)
     hoja_u = await pg.evaluate("()=>{const b=document.querySelector('#sheet p.body');return b&&b.innerText}")
     await K.tab(pg, 'debts')
-    car_u = await pg.evaluate("()=>{const c=document.querySelector('.dcar-card[data-id=u] .dcar-pct');return c&&c.innerText}")
+    # v7.114 · spec 6bq.5b 1 (M1): Deudas solo en lista, sin carrusel; el «% pagado» de la deuda se lee en la tarjeta de muestra de «Color de {debt}» (K.pct_muestra)
+    ok(R, 'camino_99_deudas_solo_lista_6bq5b', await pg.evaluate(K.SOLO_LISTA_JS))
+    car_u = await K.pct_muestra(pg, 'u')
     lin_u = K.sin_tags(I['prog_paid'].replace('{paid}', K.money(300000)).replace('{total}', K.money(301000)).replace('{pct}', '99'))
     ok(R, 'camino_99_progreso', fila_u is not None and K.norm(fila_u) == I['way_pct'].replace('{pct}', '99'), fila_u)
     ok(R, 'camino_99_hoja', hoja_u is not None and K.norm(hoja_u) == lin_u, {'visto': hoja_u, 'esperado': lin_u})

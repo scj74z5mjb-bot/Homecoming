@@ -825,7 +825,7 @@ async def bienvenida(pg, debt, pay, sal):
     if await pg.locator('#onbName').count():
         await pg.click('[data-action=onb-skip]'); await quieto(pg, 250, 2500)
     for v in (debt, pay, sal):
-        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await quieto(pg, 250, 2500)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await quieto(pg, 250, 2500)
     await pg.click('[data-action=onb-h-skip]'); await quieto(pg, 250, 2500)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await quieto(pg, 250, 2500)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await quieto(pg, 400, 3000)
@@ -926,9 +926,11 @@ async def r16(nueva):
     R['pos'] = await pg.evaluate("""(()=>{const s=window.scrollY,r=e=>e?[e.getBoundingClientRect().top+s,e.getBoundingClientRect().bottom+s]:null;
       const cajs=[...document.querySelectorAll('#hoyCajitas > .cajita')],ult=cajs.length?cajs[cajs.length-1]:null;
       const pasos=document.getElementById('stepsCard'),puerta=document.querySelector('#view .door.how');
-      return {ahorro:r(document.getElementById('fundMini')),ultima_cajita:r(ult),pasos:r(pasos),consejo:r(document.getElementById('dayTip')),puerta:r(puerta)}})()""")
+      return {n_cajitas:cajs.length,ahorro:r(document.getElementById('fundMini')),ultima_cajita:r(ult),pasos:r(pasos),consejo:r(document.getElementById('dayTip')),puerta:r(puerta)}})()""")
     p = R['pos']
-    R['ok_consejo_debajo_del_ahorro'] = bool(p['ahorro']) and bool(p['ultima_cajita']) and bool(p['consejo']) and p['consejo'][0] >= p['ahorro'][1] - 0.5 and p['consejo'][0] >= p['ultima_cajita'][1] - 0.5
+    # v7.114 · spec 6bq.5b 2 (M2): Hoy queda con 2 cajitas y la del ahorro (#fundMini) ya no está en Hoy; el consejo sigue debajo de la última cajita que queda (antes, además, debajo de #fundMini)
+    R['ok_hoy_2_cajitas_sin_la_del_ahorro'] = p['n_cajitas'] == 2 and p['ahorro'] is None
+    R['ok_consejo_debajo_del_ahorro'] = bool(p['ultima_cajita']) and bool(p['consejo']) and p['consejo'][0] >= p['ultima_cajita'][1] - 0.5
     R['ok_consejo_arriba_de_como_funciona'] = bool(p['consejo']) and bool(p['puerta']) and p['consejo'][1] <= p['puerta'][0] + 0.5
     R['info_pasos'] = p['pasos']
     R['errores'] = errs; await ctx.close(); return R

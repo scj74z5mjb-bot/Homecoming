@@ -3,7 +3,8 @@
 Regla 12: la escribió un agente que NO construyó la v7.92, desde el texto de 6aj.4 (y 6aj.1 a 6aj.3) y el diagnóstico K016, K013 y P064
 (tablero-2026-11-01/filas.md). Los textos nuevos van escritos aquí, copiados del spec (sin etiquetas para la línea de Deudas): no se toman de la app.
 De la app solo se usa para LLEGAR y LEER lo que ya existía en la v7.91: el estado en localStorage, sample(), las pestañas `.tabs [data-tab]`,
-la fila del ahorro de «Tu mes» (`#payOrder [data-tab=progress][data-scroll=fundProg]`), la cajita de Hoy (`#fundMini`), `[data-step=under]`,
+la fila del ahorro de «Tu mes» (`#payOrder [data-tab=progress][data-scroll=fundProg]`), la cajita de Hoy (`#fundMini`; desde la v7.114, spec
+6bq.5b 2 y 7, ya no está y el control usa `#untilCard`, «Hasta tu día de pago», que lleva a Tu plata), `[data-step=under]`,
 S, I18N (solo para el nombre de la fila «Tus deudas»), tab, history y simulate()/monthCost() para los controles.
 
 Casos (SOLO=k016,libre,atras,borra_logo,borra_todo,borra_ejemplo,borra_arma,borra_restaurar,raya,desde elige):
@@ -375,12 +376,19 @@ async def c_atras(b):
     ok(R, 'control_pestana_de_abajo_atras_hoy', a['tab'] == 'today', a)
     await ctx.close()
 
-    # ---- desde Hoy (la cajita del ahorro): Atrás → Hoy (venías de Hoy)
+    # ---- desde Hoy (una cajita que lleva a otra pestaña): Atrás → Hoy (venías de Hoy)
+    # v7.114 · spec 6bq.5b 2 (M2, Wilmer 11 nov 04:47:55Z): «Hoy con 2 cajitas. Se quitan "Ahorro de emergencia" y "Se va primero"… Quedan "Tu deuda,
+    # en horas de trabajo" y "Hasta tu día de pago"», y 6bq.5b 7: «Las pruebas viejas que buscan lo quitado se actualizan citando esta regla».
+    # La cajita del ahorro (#fundMini), que llevaba de Hoy a Progreso, ya no está, y en Hoy no queda ningún acceso a Progreso. El control se hace
+    # con la cajita que queda y lleva a otra pestaña: «Hasta tu día de pago» (#untilCard → Tu plata). Lo que mide es lo mismo: al llegar desde Hoy,
+    # Atrás vuelve a Hoy. Y se comprueba que Hoy está pintado y no trae #fundMini.
     ctx, pg, errs = await preparar_atras(b, W, H, tema)
-    await pg.click('#fundMini'); await esperar(pg, 900)
+    h0 = await pg.evaluate("()=>({tab,until:!!document.querySelector('#view #untilCard[data-tab=savings]'),mini:!!document.getElementById('fundMini')})")
+    ok(R, 'control_hoy_sin_la_cajita_del_ahorro', h0['tab'] == 'today' and h0['until'] and not h0['mini'], h0)
+    await pg.click('#view #untilCard'); await esperar(pg, 900)
     p0 = await pg.evaluate(EST_NAV)
     a = await atras(pg)
-    ok(R, 'control_cajita_de_hoy_lleva_a_progreso', p0['tab'] == 'progress', p0)
+    ok(R, 'control_cajita_de_hoy_lleva_a_tu_plata', p0['tab'] == 'savings' and p0['pay'], p0)
     ok(R, 'control_cajita_de_hoy_atras_hoy', a['tab'] == 'today', a)
     await ctx.close()
 

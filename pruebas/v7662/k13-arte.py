@@ -27,6 +27,11 @@ En pantalla (datos de ejemplo «base», 320×568, 360×640, 390×844 y 440×956,
 Con la v7.66.3 de 6r.8 (b6c6342) falla: hourglass es la carreta (en el mapa y en Deudas). Con la v7.66.1 (9f98a74) falla: el mapa trae el reloj, la billetera y la ventana de noche de antes; Tu plata deja tiras (y el reloj, que es un
 dibujo con fondo transparente, deja ver la tarjeta en los bordes). Con el arte nuevo y el CSS de antes falla Tu plata: tiras de 2 % y de 10 %;
 con el velo de antes (lleno al 57 %) falla «velo lleno».
+
+v7.114 · spec 6bq.5b 5 y 6 (M5-2 y M5-1, Wilmer 11 nov): «Lo que te queda» (#moneyCard) y «Debés en total» (#totalCard) ya no llevan dibujo. En pantalla
+se pide ahora, en los mismos 4 tamaños y 2 temas: el dibujo no ocupa lugar (caja de 0 px), esconder .fr-art no cambia ni un píxel de la tarjeta (ni dibujo
+ni velo), y cada texto sigue a 4,5:1 o más. De borde a borde, sin tiras y el velo lleno ya no se miden ahí: no hay dibujo que medir. Lo de sin pantalla
+(el mapa y los PNG aprobados) no cambia: la repisa y las matas siguen en el mapa. El src de #totalCard se sigue leyendo (la imagen está en la página, escondida).
 """
 import base64, hashlib, io, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -163,24 +168,38 @@ async def en_pantalla(R, nueva):
                 if not (m and m.get('arte')):
                     continue
                 c, a = m['carta'], m['arte']
-                R[f'info_{k}'] = {'tarjeta_por_dentro': c, 'borde': m['borde'], 'dibujo': a, 'banda': m['banda'], 'tira_izq': round(a[0] - c[0], 1), 'tira_der': round(c[2] - a[2], 1)}
-                R[f'ok_{k}_dibujo_de_borde_a_borde'] = a[0] <= c[0] + .5 and a[2] >= c[2] - .5 and a[1] <= c[1] + .5
-                con, esc = await foto(pg)
-                await pg.evaluate("(s)=>{document.querySelector(s+' .fr-art').style.visibility='hidden'}", sel); await esperar(pg, 150)
-                sin, _ = await foto(pg)
-                await pg.evaluate("(s)=>{document.querySelector(s+' .fr-art').style.visibility=''}", sel); await esperar(pg, 150)
-                y0, y1 = m['banda']
-                izq = cambia(con, sin, esc, c[0], c[0] + 3, y0, y1)
-                der = cambia(con, sin, esc, c[2] - 3, c[2], y0, y1)
-                mid = cambia(con, sin, esc, (c[0] + c[2]) / 2 - 20, (c[0] + c[2]) / 2 + 20, y0, y1)
-                R[f'info_{k}'].update({'cambia_izq': izq, 'cambia_der': der, 'cambia_centro': mid})
-                R[f'ok_control_{k}_banda_con_alto'] = y1 - y0 >= 4
-                R[f'ok_control_{k}_el_centro_ve_el_dibujo'] = mid is not None and mid >= .5
-                R[f'ok_{k}_sin_tiras_a_los_lados'] = izq is not None and der is not None and izq >= .9 and der >= .9
-                t0 = m.get('texto0')
-                lleno = cambia(con, sin, esc, c[0], c[2], t0 - 3, t0) if t0 else None
-                R[f'info_{k}']['cambia_donde_empieza_el_texto'] = lleno
-                R[f'ok_{k}_velo_lleno_donde_empieza_el_texto'] = lleno is not None and lleno <= .01
+                if True:   # v7.114 · spec 6bq.5b 5 (Tu plata) y 6 (Deudas): la tarjeta va sin dibujo
+                    R[f'info_{k}'] = {'tarjeta_por_dentro': c, 'dibujo': a}
+                    R[f'ok_control_{k}_la_tarjeta_se_ve'] = c[2] - c[0] > 100 and c[3] - c[1] > 40 and c[1] < H
+                    R[f'ok_{k}_sin_dibujo_6bq5b'] = not (a[2] - a[0] > 0 and a[3] - a[1] > 0)
+                    con, esc = await foto(pg)
+                    await pg.evaluate("(s)=>{document.querySelector(s+' .fr-art').style.visibility='hidden'}", sel); await esperar(pg, 150)
+                    sin, _ = await foto(pg)
+                    await pg.evaluate("(s)=>{document.querySelector(s+' .fr-art').style.visibility=''}", sel); await esperar(pg, 150)
+                    todo = cambia(con, sin, esc, c[0], c[2], max(c[1], 0), min(c[3], H))
+                    R[f'info_{k}']['cambia_al_esconder_el_dibujo'] = todo
+                    R[f'ok_{k}_esconder_el_dibujo_no_cambia_nada_6bq5b'] = todo == 0
+                if R[f'ok_{k}_sin_dibujo_6bq5b']:
+                    pass   # sin dibujo no hay bordes, tiras ni velo que medir; el contraste (abajo) se mide igual
+                else:
+                  R[f'info_{k}'].update({'borde': m['borde'], 'banda': m['banda'], 'tira_izq': round(a[0] - c[0], 1), 'tira_der': round(c[2] - a[2], 1)})
+                  R[f'ok_{k}_dibujo_de_borde_a_borde'] = a[0] <= c[0] + .5 and a[2] >= c[2] - .5 and a[1] <= c[1] + .5
+                  con, esc = await foto(pg)
+                  await pg.evaluate("(s)=>{document.querySelector(s+' .fr-art').style.visibility='hidden'}", sel); await esperar(pg, 150)
+                  sin, _ = await foto(pg)
+                  await pg.evaluate("(s)=>{document.querySelector(s+' .fr-art').style.visibility=''}", sel); await esperar(pg, 150)
+                  y0, y1 = m['banda']
+                  izq = cambia(con, sin, esc, c[0], c[0] + 3, y0, y1)
+                  der = cambia(con, sin, esc, c[2] - 3, c[2], y0, y1)
+                  mid = cambia(con, sin, esc, (c[0] + c[2]) / 2 - 20, (c[0] + c[2]) / 2 + 20, y0, y1)
+                  R[f'info_{k}'].update({'cambia_izq': izq, 'cambia_der': der, 'cambia_centro': mid})
+                  R[f'ok_control_{k}_banda_con_alto'] = y1 - y0 >= 4
+                  R[f'ok_control_{k}_el_centro_ve_el_dibujo'] = mid is not None and mid >= .5
+                  R[f'ok_{k}_sin_tiras_a_los_lados'] = izq is not None and der is not None and izq >= .9 and der >= .9
+                  t0 = m.get('texto0')
+                  lleno = cambia(con, sin, esc, c[0], c[2], t0 - 3, t0) if t0 else None
+                  R[f'info_{k}']['cambia_donde_empieza_el_texto'] = lleno
+                  R[f'ok_{k}_velo_lleno_donde_empieza_el_texto'] = lleno is not None and lleno <= .01
                 if True:   # 6r.10: también Deudas
                     d = await pg.evaluate("""(s)=>{const c=document.querySelector(s);const n=x=>String(x||'').replace(/\\s+/g,' ').trim();
                       const vis=x=>{const r=x.getBoundingClientRect(),q=getComputedStyle(x);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'};

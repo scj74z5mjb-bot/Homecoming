@@ -8,7 +8,9 @@ Qué mide:
      ₡650,000 y ₡1,000,000: 400 h. Con 40, el número de la v7.65 (÷ 173).
   11. Con S.hours = 260: Hoy, el centro de «Debés en total» (dos deudas, reparto por resto mayor), el historial de una deuda y la columna de horas
      del CSV salen con 260 (modelo aparte); ninguno con 173.
-  13. Después de la bienvenida, las claves de S son las de la v7.65 (sin claves nuevas).
+  13. Después de la bienvenida, las claves de S son las de la v7.65 más las dos que la v7.114 aprobó guardar al terminar la bienvenida (ninguna otra):
+     «diaOk» = true (spec 6bo.8 a.4: el día de pago se contesta en la bienvenida) y «nudge» = {yp: el próximo día de pago} (spec 6bo.2 regla 8: la marca
+     de «¿Ya pagaste?»; la tarjeta no sale en ese período). Con la v7.113 falla: no guarda ninguna de las dos.
 Sin cubrir aquí (dicho en el informe): ¿Y si…? y Armá tu plan con 260 (la regla de 40 horas no tiene un caso armado).
 Con la v7.65 falla: no hay «Horas que trabajás a la semana» ni pregunta de horas; la revelación divide entre 173.
 Mutantes: 4,33 o 4 en vez de 52 ÷ 12; floor; la revelación con 173; onbFinish con 173.
@@ -21,6 +23,17 @@ from _v766 import (solo_este, estado, deuda, pago, poner, tx, esperar, abrir_aju
 TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
 CLAVES_V765 = sorted(['aguinaldo', 'budget', 'cur', 'debts', 'essentials', 'fund', 'hours', 'lang', 'method', 'name', 'nameAsked', 'onboarded', 'payday',
                       'payments', 'planDone', 'salary', 'theme', 'yearly'])
+CLAVES_V7114 = sorted(CLAVES_V765 + ['diaOk', 'nudge'])   # spec 6bo.8 a.4 y 6bo.2 regla 8 (v7.114)
+
+
+def marca_yp_bien(S, hoy='2026-10-02'):
+    """spec 6bo.2 regla 8: S.nudge es solo {yp: AAAA-MM-DD}, el próximo día de pago (después de hoy, con el día de S.payday o el último del mes)."""
+    import calendar
+    n = S.get('nudge')
+    if not (isinstance(n, dict) and sorted(n) == ['yp'] and isinstance(n['yp'], str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', n['yp'])):
+        return False
+    a, m, d = (int(x) for x in n['yp'].split('-'))
+    return n['yp'] > hoy and d == min(int(S.get('payday') or 0), calendar.monthrange(a, m)[1])
 
 
 async def valor_fila(pg, rotulo):
@@ -80,8 +93,10 @@ async def caso(nueva):
             if not (rev == esp and hoy == esp and S and S.get('hours') == hm):
                 malos2.append(f'{debt}_{sal}_{h}')
             if debt == 1000000 and h == '40':
-                R['ok_13_claves'] = bool(S) and sorted(k for k in S if k not in ('tips', 'toured')) == CLAVES_V765
+                R['ok_13_claves'] = bool(S) and sorted(k for k in S if k not in ('tips', 'toured')) == CLAVES_V7114
+                R['ok_13_diaOk_y_marca'] = bool(S) and S.get('diaOk') is True and marca_yp_bien(S)   # spec 6bo.8 a.4 y 6bo.2 regla 8
                 R['info_13_claves'] = S and sorted(S)
+                R['info_13_marca'] = S and {'diaOk': S.get('diaOk'), 'nudge': S.get('nudge'), 'payday': S.get('payday')}
             R[f'errores_2_{debt}_{h}'] = errs; await ctx.close()
     R['info_2'] = vistos
     R['ok_2_revelacion_igual_hoy_y_modelo'] = not malos2

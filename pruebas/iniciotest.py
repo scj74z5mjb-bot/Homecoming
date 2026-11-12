@@ -103,7 +103,7 @@ async def bienvenida(pg, debt='100000', pay='50000', sal='900000'):
     if await pg.locator('#onbName').count():   # spec 6l N (3 oct): vuelve la pantalla del nombre; se salta con «Saltar» (la versión sin ella sigue pasando)
         await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     for v in (debt, pay, sal):
-        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
@@ -152,10 +152,10 @@ def nombres_guardados(e):
 
 
 async def nombres_ui(pg):
-    # v7.64 · spec 6m.4 c: «Tus deudas» arranca en carrusel (una tarjeta por deuda que no es compra a cuotas: el nombre va en .dcar-n); una compra a cuotas sola sigue en su fila (.row-btn .name)
+    # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista: una fila por deuda (.row-btn .name), también las compras a cuotas solas. Ya no hay carrusel (.dcar-card);
+    # si lo hubiera (como en la v7.113), sus nombres no se leen y la comparación con lo guardado falla
     await ir(pg, 'debts')
-    return sorted(await pg.evaluate("""[...document.querySelectorAll('#view .dcar-card .dcar-n')].map(e=>e.textContent.trim())
-      .concat([...document.querySelectorAll('#view [data-action=dhist] .name')].map(e=>e.childNodes[0].textContent.trim()))"""))
+    return sorted(await pg.evaluate("""[...document.querySelectorAll('#view .row-btn[data-action=dhist] .name')].map(e=>e.childNodes[0].textContent.trim())"""))
 
 
 async def total_ui(pg):
@@ -243,7 +243,9 @@ async def restaurar(pg, ruta, aceptar=True):
 # ---------- casos ----------
 async def c1(nueva):
     """(1) bienvenida 100 000 → «+ Agregar una deuda» dos veces con 50 000 → «Todas mis deudas» ya no está y el total es 100 000, no 200 000."""
-    ctx, pg, errs = await nueva(); R = {}
+    # v7.114 · spec 6bn.8 b (reemplaza a 6bn.8): del 1 nov al 20 dic «Armá tu plan» sigue primero en Hoy y el paso «Tu aguinaldo» sale debajo (dos pasos, 01 y 02).
+    # El caso corre con reloj fijo fuera de esas fechas (6 oct), donde Hoy pinta un solo paso, para comprobar que la tarjeta «Armá tu plan» sigue en Hoy y en Deudas; 6bn.8 b tiene su prueba aparte (v7114/agui_q.py).
+    ctx, pg, errs = await nueva(reloj='2026-10-06T10:00:00-06:00'); R = {}
     await bienvenida(pg, '100000', '50000', '900000')
     R['antes'] = nombres((await estado(pg))['S'])
     await agregar_deuda(pg, 'Tarjeta A', '50000', '10000', '30', '5', 'card')

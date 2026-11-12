@@ -69,7 +69,8 @@ async def main():
     R['cmp']=await pg.evaluate("(pc=>(pc.querySelector('.chips.order + .hint')||{textContent:''}).textContent+'|'+pc.querySelectorAll('.chips.order').length+'|'+pc.querySelectorAll('[data-action=\"method-info\"]').length+'|'+(pc.textContent.includes('Cuál va primero')?1:0))($('planCard'))")  # v7.61 (spec cierre de v7.60, punto 9): sin hint, sin chips, sin puerta «¿Por qué este orden?» y sin «Cuál va primero»
     assert R['cmp']=='|0|0|0', R['cmp']  # v7.61 (spec cierre de v7.60, punto 9): con los dos órdenes iguales (lo de más va a la única con intereses) no sale nada del orden (antes: «Con tus deudas, los dos órdenes dan lo mismo: lo de más va a Tarjeta Credix…»)
     # v7.64 · spec 6m.4 c: «Tus deudas» es un carrusel con una tarjeta por deuda que no es compra a cuotas: queda la tarjeta de crédito sola, y las 4 compras en el grupo «Tus cuotas»
-    R['tarjeta_fuera']=await pg.evaluate("(c=>c.length===1&&c[0].textContent.includes('Tarjeta Credix'))([...document.querySelectorAll('#view .dcar-card')])"); assert R['tarjeta_fuera']
+    # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista, sin carrusel: la misma comprobación con las filas de #dList (antes, '#view .dcar-card'); el carrusel ya no está
+    R['tarjeta_fuera']=await pg.evaluate("(c=>c.length===1&&c[0].textContent.includes('Tarjeta Credix')&&!document.querySelector('#view .dcar-card')&&!$('dList').contains($('cuoGroup')))([...document.querySelectorAll('#view #dList .row-btn')])"); assert R['tarjeta_fuera']
     # el pago del mes en Tu plan dice «cuota» para las compras y «mínimo» para la tarjeta
     R['plan_rows']=await pg.evaluate("[...document.querySelectorAll('#splitCard .wz-row')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")
     assert any(r.startswith('Tarjeta Credixmínimo ₡60,000 + ₡20,000') for r in R['plan_rows']) and any(r.startswith('Celular en Gollocuota ·') for r in R['plan_rows']), R['plan_rows']
@@ -77,7 +78,10 @@ async def main():
     # 4 · la hoja de la compra: cuota, cuotas que faltan, sin tasa
     await pg.evaluate("shHist('k2')"); await pg.wait_for_timeout(300)
     R['hoja']=await pg.evaluate("[...document.querySelectorAll('#sheet .dv #dvRows .runway')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())")   # v7.101 · spec 6ba.9 1 e: «Sus datos» otra vez en filas (rótulo y número en .runway), ya no en cajitas (v7.66.2, 6r.4 c)
-    assert R['hoja']==['Saldo₡400,000','Cuota al mes₡40,000','Cuotas que faltan10','Día que toca pagar5'], R['hoja']  # unión con el carril 1 (spec 6l A, F3 · G0): para la deuda, «toca pagar»; «día de pago» es el de la persona
+    # v7.114 · spec 6bp.1 regla 6: la hoja de la deuda trae además la fila «Color ›» con el nombre del color de esa deuda (uno de los 12, 6bp); los datos de la compra, igual que antes
+    R['hoja_color']=await pg.evaluate("(d=>({i:d.color,n:t('dcol_'+d.color)}))(S.debts.find(d=>d.id==='k2'))")
+    assert isinstance(R['hoja_color']['i'],int) and 0<=R['hoja_color']['i']<=11 and R['hoja_color']['n'] and not R['hoja_color']['n'].startswith('dcol_'), R['hoja_color']
+    assert R['hoja']==['Saldo₡400,000','Cuota al mes₡40,000','Cuotas que faltan10','Día que toca pagar5','Color'+R['hoja_color']['n']+'›'], R['hoja']  # unión con el carril 1 (spec 6l A, F3 · G0): para la deuda, «toca pagar»; «día de pago» es el de la persona
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
 
     # 5 · «Ya pagué» en una compra a cuotas: sin campo de intereses ni pólizas; pagar baja exactamente una cuota
@@ -369,10 +373,12 @@ async def main():
     # Lo que falta es del mes que viene en todas partes: Hoy no avisa, y la hoja, el .ics, el motor y el paso 5 dicen noviembre. Al anotar la otra mitad queda en cero y Hoy avisa.
     # Si la otra mitad no se anota, en noviembre todo dice noviembre y Hoy avisa. En español y en inglés.
     ICS2="(n=>{const ev=remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1);return (ev.find(x=>x.includes('SUMMARY:Pagar '+n)||x.includes('SUMMARY:Pay '+n))||'').split('\\r\\n').filter(l=>l.startsWith('DTSTART:')||l.startsWith('RRULE:')).join(' ');})"   # como ICS, también en inglés («Pay …»)
+    # v7.114 · spec 6bs.3 (N5): todos los avisos de la compra en el archivo, con UID, RRULE y DESCRIPTION sin los escapes del .ics
+    ICS3="(n=>remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1).filter(x=>x.includes('SUMMARY:Pagar '+n)||x.includes('SUMMARY:Pay '+n)).map(x=>x.split('BEGIN:VALARM')[0].split('\\r\\n').filter(l=>/^(UID|RRULE|DESCRIPTION):/.test(l)).join(' ').replace(/\\\\,/g,',')))"
     async def leer_b7(pg):
       await pg.evaluate("closeSheet(true);justPaid=false;wiz=null;tab='today';render()"); await pg.wait_for_timeout(300)
       r={'saldo':await pg.evaluate("(d=>[d.balance,cuoLeft(d),monthRegular(d).length])(S.debts.find(d=>d.id==='k4'))"),'hoy':await pg.evaluate("($('cuoCard')||{}).textContent||''"),
-         'ics':await pg.evaluate(ICS2+"('Zapatos')"),'motor':await pg.evaluate("(R=>debtEndLabel(S.debts.find(d=>d.id==='k4'),R))(simulate(S.debts,S.budget,S.method))")}
+         'ics':await pg.evaluate(ICS2+"('Zapatos')"),'ics3':await pg.evaluate(ICS3+"('Zapatos')"),'motor':await pg.evaluate("(R=>debtEndLabel(S.debts.find(d=>d.id==='k4'),R))(simulate(S.debts,S.budget,S.method))")}
       await pg.evaluate("shDebt('k4')"); await pg.wait_for_timeout(400); r['hoja']=await pg.evaluate("($('dCuoR')||{}).textContent||''"); await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
       await pg.evaluate("tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       for _ in range(8):
@@ -392,7 +398,9 @@ async def main():
       r=await leer_b7(pg); assert aviso in r['hoy'] and r['saldo']==[15000,1,0], r   # antes de pagar: termina este mes
       await media(pg); r=await leer_b7(pg); R['b7_media_'+lang]=r
       assert r['saldo']==[7500,1,1] and aviso in r['hoy'], r
-      assert r['hoja']==hoja and r['motor']==mes5 and r['ics']=='DTSTART:20261028T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any(mes5.split('(')[1].rstrip(')') in s for s in r['paso5']), r   # v7.60.2 · la fecha de mes5 («octubre de 2026» / «October 2026»), que es lo que dice la cajita
+      assert r['hoja']==hoja and r['motor']==mes5 and r['ics']=='DTSTART:20261028T090000' and any(mes5.split('(')[1].rstrip(')') in s for s in r['paso5']), r
+      # v7.114 · spec 6bs.3 punto 1 (N5; cambia lo de v7.59, que era un RRULE con COUNT=1 y «₡15,000»): el mes a medias lleva UN aviso aparte, sin RRULE, con el mes en el UID y lo que falta de ese mes (₡7,500)
+      assert len(r['ics3'])==1 and r['ics3'][0].startswith('UID:homecoming-k4-202610@homecoming.app DESCRIPTION:') and '₡7,500' in r['ics3'][0] and '₡15,000' not in r['ics3'][0] and 'RRULE' not in r['ics3'][0], r   # v7.60.2 · la fecha de mes5 («octubre de 2026» / «October 2026»), que es lo que dice la cajita
       if lang=='es':
         await media(pg); r=await leer_b7(pg); R['b7_entera']=r   # la otra mitad: queda en cero y ahora sí termina este mes
         assert r['saldo']==[0,0,2] and aviso in r['hoy'] and r['ics']=='', r
@@ -402,7 +410,9 @@ async def main():
     await media(pg); await pg.clock.set_system_time('2026-11-03T10:00:00-06:00'); await pg.evaluate("render()"); await pg.wait_for_timeout(200)
     r=await leer_b7(pg); R['b7_noviembre']=r   # la otra mitad no se anotó: en noviembre es la última, en todas partes
     assert r['saldo']==[7500,1,0] and 'Zapatos: última cuota este mes. Desde diciembre' in r['hoy'] and r['hoja']=='Te faltan ₡7,500. Termina en noviembre de 2026.' and r['motor']=='este mes (noviembre de 2026)', r
-    assert r['ics']=='DTSTART:20261128T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any('noviembre de 2026' in s for s in r['paso5']), r   # v7.60.2 · antes «1 mes (noviembre de 2026)»
+    assert r['ics']=='DTSTART:20261128T090000' and any('noviembre de 2026' in s for s in r['paso5']), r
+    # v7.114 · spec 6bs.3 punto 5 (N5): en noviembre lo que queda (₡7,500) es el último pago y dice otro monto que la cuota: aviso aparte en noviembre, sin RRULE, con «₡7,500»
+    assert len(r['ics3'])==1 and r['ics3'][0].startswith('UID:homecoming-k4-202611@homecoming.app DESCRIPTION:') and '₡7,500' in r['ics3'][0] and '₡15,000' not in r['ics3'][0] and 'RRULE' not in r['ics3'][0], r   # v7.60.2 · antes «1 mes (noviembre de 2026)»
     R['errs_b7_nov']=errs; assert not errs, errs
     await ctx.close()
 

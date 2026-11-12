@@ -10,7 +10,7 @@ Consolidación de v6.15. Cero features nuevas. Tres preguntas, una pantalla por 
 |---|---|---|
 | Hoy | ¿Qué hago este mes? | Una frase con tres datos: qué pagar, cuánto queda libre, horas en casa. Lista de pagos del mes. |
 | Deudas | ¿Cómo salgo de esto? | Total en colones y horas. El plan en dos frases. Orden de ataque. Lista de deudas. `Cambiar mi pago` · `¿Y si…?` |
-| Tu plata (antes Ahorro; v7.34, 6e9 B) | ¿Cuánto me queda y qué hago cuando me pagan? | Lo que te queda y por semana. El orden de lo que se hace cuando te pagan. Fondo de emergencia en meses. Gastos anuales con apartado mensual. Aguinaldo repartido. |
+| Tu plata (antes Ahorro; v7.34, 6e9 B) | ¿Cuánto me queda y qué hago cuando me pagan? | Lo que te queda y por semana. El orden de lo que se hace cuando te pagan. Fondo de emergencia en meses. Gastos anuales con apartado mensual. Aguinaldo repartido *(historia: hoy la sugerencia del aguinaldo vive en la hoja «Lo que te llega al mes», 6o.2 c)*. |
 | Progreso | ¿Cuánto llevo? | Horas en casa (lámpara). Barra de capital pagado. Logros. Historial. |
 
 Ajustes (tuerca): idioma, tema, tus números, respaldo. Nada más.
@@ -551,7 +551,7 @@ Cuatro revisores (matemática, textos, navegación, pantallas) y un escéptico p
 - **«Cambiar» antes del número:** en el paso 5 y en el recibo de «Hasta que te paguen», el botón va a la izquierda del monto, para que todos los números queden en la misma columna.
 - **«Un consejo» en Tu plata rota:** sale la frase del día (las mismas 56 frases de 6e8 D, una por día, con su título: consejo, «¿Sabías que…?» o «Esto es para vos»). Antes eran siempre dos textos fijos.
 - **Papel blanco de noche** también en el papelito de «Gastos que vienen una vez al año» y en el avioncito de papel del aguinaldo (`herramientas/noche_papel.py`, mismo método de 6e7).
-- **La app sugiere, no ordena** (Wilmer, por la SUGEF): el aguinaldo dice «Con {amount}, te sugiero: {fund} a tu ahorro, {debt} a {name} y {you} para vos. Diciembre también es para vivir.»; «Te recomendamos…» pasa a «Te sugiero…» y la etiqueta «Recomendado» a «Sugerido», en todas partes (ES y EN: «I suggest», «Suggested»). El límite legal exacto entre sugerencia y asesoría está en investigación. **H1 «A» (Wilmer, 12 oct, 12:48 p. m., chat de Diseño, libro H1: «salen los dos»):** en la v7.66, en la hoja «Lo que te llega al mes», sale «Diciembre también es para vivir.», y con A también «Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés.» (`agui_sub`). Hoy las dos están en la tarjeta del aguinaldo (`agui_plan`, `agui_sub`); dónde queda esa tarjeta se mira en la maqueta O (`maquetas/O/index.html.patch`, NOTAS §11, rama de Diseño) al construir la v7.66, y si no está claro se le pregunta a Wilmer.
+- **La app sugiere, no ordena** (Wilmer, por la SUGEF): el aguinaldo dice «Con {amount}, te sugiero: {fund} a tu ahorro, {debt} a {name} y {you} para vos. Diciembre también es para vivir.» *(historia: hoy son las filas de 6o.2 c)*; «Te recomendamos…» pasa a «Te sugiero…» y la etiqueta «Recomendado» a «Sugerido», en todas partes (ES y EN: «I suggest», «Suggested»). El límite legal exacto entre sugerencia y asesoría está en investigación. **H1 «A» (Wilmer, 12 oct, 12:48 p. m., chat de Diseño, libro H1: «salen los dos»):** en la v7.66, en la hoja «Lo que te llega al mes», sale «Diciembre también es para vivir.», y con A también «Llega a más tardar el 20 de diciembre. Poné el monto que ya sabés.» (`agui_sub`). Hoy las dos están en la tarjeta del aguinaldo (`agui_plan`, `agui_sub`); dónde queda esa tarjeta se mira en la maqueta O (`maquetas/O/index.html.patch`, NOTAS §11, rama de Diseño) al construir la v7.66, y si no está claro se le pregunta a Wilmer.
 
 ### C. Qué falta para cerrar la beta y qué va después; PRO
 
@@ -592,7 +592,7 @@ Listas completas en `docs/investigacion/2026-09-28/LEEME.md`. El spec no tenía 
 - Arriba, «X de 4 listos» con una barra, contando los cuatro pasos de arranque (plan, gastos básicos, ahorro, gastos del año). Desaparece cuando están los cuatro.
 - Cuando un paso se cumple, desaparece y el siguiente sube. Si no queda ninguno, la tarjeta completa desaparece.
 - «Tu plan» y «Siguiente logro» salen de esta tarjeta: viven en Deudas y en Progreso.
-- **Tu aguinaldo vuelve cada año (v7.51, R2-08; falta que Wilmer lo apruebe):** el paso 8 sale del 1 de noviembre al 20 de diciembre si no hay monto **o si el monto es de otro año**. Antes, el monto del año pasado lo dejaba fuera para siempre. Se va al anotar el monto o al tocar el paso cuando ya hay uno (tocarlo lleva al aguinaldo en Tu plata y cuenta como revisado este año). El año viaja con el monto al otro teléfono. Si Wilmer prefiere que se confirme a propósito, hace falta un texto nuevo y lo decide él.
+- **Tu aguinaldo vuelve cada año (v7.51, R2-08; falta que Wilmer lo apruebe):** el paso 8 sale del 1 de noviembre al 20 de diciembre si no hay monto **o si el monto es de otro año**. Antes, el monto del año pasado lo dejaba fuera para siempre. Se va al anotar el monto o al tocar el paso cuando ya hay uno (tocarlo lleva al aguinaldo en Tu plata y cuenta como revisado este año). *(Desde la v7.114, 6bn.3: tocarlo ya no cuenta; solo guardar un monto.)* El año viaja con el monto al otro teléfono. Si Wilmer prefiere que se confirme a propósito, hace falta un texto nuevo y lo decide él.
 
 ## 6g. Armá tu plan (aprobado por Wilmer, 2026-09-26)
 
@@ -902,6 +902,7 @@ Prompts para ChatGPT en `arte/prompts/plan-v753.md`: (1) cambiarla por un chorre
 - **Decidido (Wilmer, 3 oct, tercera tanda):**
   - **K-1 a:** «Todas mis deudas» se queda con la diferencia como «Lo que falta anotar» / «Still to write down» (texto nuevo aprobado) y se va sola cuando lo anotado la alcanza o la pasa. El total no baja mientras anotás.
   - **K-2 a:** su pago al mes baja en la misma proporción que su saldo (si falta la mitad de la deuda, la mitad del pago). Es regla de matemática nueva: `mathcheck.py` tiene que cubrirla.
+    - **Cambia en la v7.114 (Wil, 11 nov 22:47:52Z, «A ahora de una vez la mate tiene que combinar si no, estamos mal»):** la proporción es la de **lo que falta anotar**, no la del saldo que le queda. Lo que le pagaste a «Faltan de anotar» no le baja el pago al mes: se porta como una deuda tuya, con su pago fijo. Su pago solo baja cuando anotás más deudas (o te cuentan lo pagado a una deuda que quitaste). Fórmula: `L = o0 − p0`, donde `p0` = lo que le habías pagado cuando se anotó la primera deuda tuya (se guarda en la deuda junto con `o0` y `m0`; en datos de antes sin `p0`, lo pagado con `pre:1`, 6l S); `pago = min(saldo, redondeo(m0 × (L − anotado − pagado a quitadas) ÷ L))`, con `o0` = el total de la bienvenida y `m0` = su pago de la bienvenida; antes era `m0 × saldo ÷ (o0 − todo lo que le pagaste)`. Tres detalles (Revisión, 12 nov, f8): (1) el tope `min(saldo, …)` usa el saldo con que empezó el mes (saldo + los pagos normales a ella de este mes, adelanto incluido; la plata extra no, porque ya bajó lo que debe), así pagar su última parte no corre plata a otra fila; con `minFix` igual. (2) En datos de antes que traen `o0` sin `p0`, `p0` se fija una sola vez con lo pagado con `pre:1`. (3) Si lo pagado a ella baja de `p0` (Deshacer un pago de antes de anotar), `p0` baja con él. Lo pagado antes de anotar tus deudas sigue contando como antes: era plata de todas tus deudas, no de «Faltan de anotar». Lo pagado después ya no le baja el pago, con el plan armado o sin armar (deudas agregadas desde Deudas) (ejemplo: bienvenida ₡850,000 y ₡60,000; pagás ₡60,000, ₡45,833 a capital; después anotás ₡800,000; faltan ₡4,167 y su pago es ₡311, igual que antes). Lo pagado después ya no le baja el pago. Si cambiaste su pago en su hoja (`minFix`), se respeta como hoy. Por qué: con la regla vieja, al pagar su fila su pago bajaba (₡3,529 → ₡3,350) y la diferencia pasaba a otra fila ese mismo mes (Visa ₡35,000 → ₡35,179); las filas sumaban ₡78,708 con un pago del mes de ₡78,529 (adversario de la v7.114, venía de antes). Con la nueva, las filas suman el pago del mes. «Terminás» puede moverse un poco en planes con «Faltan de anotar» a la que ya le pagaste. `mathcheck.py` la cubre.
   - **Topes de texto (a):** nombre 30, deudas y gastos del año 40; los mismos topes para lo que llega de un archivo o del respaldo; emojis permitidos.
   - **Al pasar el tope (a, con una sacudida):** se corta en el tope sin texto nuevo, y la cajita se sacude un momento para avisar. Con «reducir movimiento», sin sacudida.
 - **Decidido (Wilmer, 3 oct, cuarta tanda):** (1 b) si quitás una deuda propia con «Quitar», «Lo que falta anotar» vuelve a crecer como si no se hubiera anotado (mientras exista; si ya se fue o terminaste Armá tu plan, no vuelve). (2 a) con dos teléfonos, si uno la quita y el otro le cambió el nombre, se queda la del que la hizo suya. Meta de Wilmer: cerrar esto para el domingo 4 de octubre.
@@ -2210,7 +2211,7 @@ Cada versión cierra igual: el spec antes que el código (6l U); un commit por c
 - Tu plan y la fecha quieta (v7.61) van antes del rediseño: PM14 «a» (12 oct).
 - **Excepción:** los dólares cambian la matemática y van casi de últimos porque son flexibles (alcance de la beta, 12 oct). Si entran, el rediseño se revisa con montos en dólares; el formato de montos se decide antes de la piel (v7.63).
 
-**Antes de pasar cualquier cosa a `main`:** `BETA=false` (U4, prueba 2, sobre lo que va a `main`), mirar Usage en Netlify y revisar el diff de `netlify.toml`: el `noindex` de la beta está en el de `beta-prueba` y `beta` (U1, prueba 6), y no puede viajar a `main` (la página de producción saldría fuera de los buscadores).
+**Antes de pasar cualquier cosa a `main`:** `BETA=false` (U4, prueba 2, sobre lo que va a `main`), mirar Usage en Netlify y revisar el diff de `netlify.toml`. ~~el `noindex` de la beta … no puede viajar a `main`~~ **Cambia el 11 nov (Wilmer, 02:33:52Z: «la app no quiero que salga en google, dejala así, acordate que esto se va a migrar a nativo»): el `noindex` SÍ viaja a `main` y se queda.** La app no sale en los buscadores. La beta pasa a `main` desde `beta-prueba`, nunca uniendo el PR #1 (trae la v7.51).
 
 **Queda para después de la primera tanda** (al día el 12 oct con el alcance que confirmó Wilmer en el chat Tablero): el respaldo con los paquetes 3–4 y el abogado; la prueba con 5 parejas; la quincena y la semana con su propio día de pago; `payday:30` para todos al salir de la bienvenida; los otros 14 stickers y los de inglés; dominó o bolinchas; la letra del iPhone (W12 «b»); la app nativa; el pen test; cobrar. Ya no están aquí: W11 (entra con el rediseño), «septiembre» (W36 «a»: la app ya lo dice), el presupuesto PRO (entra, PF1–PF6) y la idea de colones y dólares (flexible).
 
@@ -2550,6 +2551,7 @@ En «Cuando te pagan, en este orden» (`moneyTop()`), cada fila tiene un nombre 
 
 - **a.** Ya se cumple en la v7.64: un renglón en la lista y en el carrusel a 320, 360, 390 y 440 px, español e inglés, con las dos letras (medido en Chromium; no comprobado en iPhone). No se construye nada. X23.
 - **b.** Queda una prueba de regresión, que no puede fallar con la v7.64 (se dice así).
+- **c. v7.114 (Wilmer, 11 nov 15:58:54Z: «b», con la foto `app/maquetas-m/cero-320/A-B-cero-320.png`):** con el punto de color de la lista (6bq.5b 1, M1), a 320 px la frase ya no cabe en un renglón en la lista de Deudas. Se acepta en 2 renglones solo ahí, con «en cero.» juntos abajo: en `dh_zero` el espacio entre «en» y «cero.» (y entre «at» y «zero.» en inglés) es un espacio que no parte (U+00A0). Las palabras no cambian. A 360, 390 y 440 px, y en la hoja de la deuda, sigue en un renglón. Prueba: a 320 px, 2 renglones como mucho y «en cero.» / «at zero.» en el mismo renglón; a 360 px o más, un renglón; falla con la v7.114 sin el espacio que no parte (medido en Chromium; no comprobado en iPhone).
 
 ### 6n.9 · Menos texto (P25; LENGUAJE 19)
 
@@ -2779,7 +2781,7 @@ Se abre igual que hoy: la fila «Lo que te llega al mes» de Ajustes, la fila «
   - **C15 [24 h, A]:** las filas suman exacto el aguinaldo. Con `A = round(aguinaldo)`: `ahorro = round(min(max(0, 3 × lo básico − ahorro de hoy), round(A × 0,5)))`; `resto = A − ahorro`; `deuda = min(round(saldo de la deuda), round(resto × 0,7))`; «Para vos» = `resto − deuda`. La mitad es la del aguinaldo ya redondeado. Nunca da negativo. Frente a la frase de hoy cambia ₡1 en «A tu ahorro» o «A {name}» en algunos casos con céntimos. Ejemplos: aguinaldo ₡100,000, sin ahorro, lo básico ₡800,000, la meta con saldo ₡10,000.50 → 50,000 + 10,001 + 39,999 (hoy 40,000 y la suma daba 100,001); aguinaldo ₡2,270,446.61, sin ahorro, meta ₡2,805,031.50 → «A tu ahorro» ₡1,135,224 y «A {name}» ₡794,656. **El reparto en sí (hasta la mitad al ahorro, 70 % del resto a la deuda) queda como hoy**, pendiente de W43b (6e5 D, «Aguinaldo»).
   - **C33 [24 h, A]:** «A {name}» es la deuda que sugiere «Me cayó plata extra» (`extraTarget() || targetDebt()`), no `targetDebt()`: si el plan ya termina una deuda este mes, el aguinaldo va a la siguiente. **Excepción:** si las únicas deudas que quedan tienen solo céntimos y `extraTarget() || targetDebt()` no da ninguna, la sugerencia va sin fila «A …».
   - Sin deudas a las que ir (b): sin fila «A …» (hoy decía «₡0 a —»). Sin lo básico, nada al ahorro. Con el ahorro lleno, nada al ahorro. El nombre va con `esc()` (regla 6).
-- **d. Lo que no cambia:** dónde se guarda cada dato (`S.salary`, `S.payday`, `S.aguinaldo`, `S.aguiYear`); el paso «Tu aguinaldo» de Hoy sale cuando sale hoy (falta el monto o es de otro año, octubre al 20 de diciembre) y tocarlo con un monto ya anotado lo cuenta como de este año (v7.51 R2-08).
+- **d. Lo que no cambia:** dónde se guarda cada dato (`S.salary`, `S.payday`, `S.aguinaldo`, `S.aguiYear`); el paso «Tu aguinaldo» de Hoy sale cuando sale hoy (falta el monto o es de otro año, del 1 de noviembre al 20 de diciembre) y tocarlo con un monto ya anotado lo cuenta como de este año (v7.51 R2-08). *(Desde la v7.114, 6bn.3: tocarlo ya no lo cuenta; solo guardar un monto.)*
 
 ### 6o.3 · Las horas (N6; U6 con C25–C27, C29–C31)
 
@@ -3497,6 +3499,9 @@ No hace clic, no abre la hoja «Ya pagué» y no escribe en los datos. Solo se g
 **Revisión 1** (28 oct, `/mnt/project-files/revision/v770-revision-6t-2026-10-28.md`, sobre 2ff39a4): F1 y F2 bloqueaban; F3 y F6 se arreglan. **Respuestas de Wilmer** (chat del proyecto, 06:47:31Z): «1. B pero como funciona, mejor un mes no? / 2. Mes pero si hay que preguntarle a la gente si pagaron todo y de ahí poder hacer lo que deseen no o acomodar? la mate tiene que ser impecable siempre, es parte de nuestra confianza al usuario / 3. 0». Entraron: F2 «Mes» (6t.1), F3 (6t.1), F6 «₡0» (6t.2). F1 (6t.2 b) espera el número de meses de gracia. La pregunta «¿Pagaste todo?» va en 6t.4 y espera su elección.
 
 ### 6t.1 · «Tu mes» en dos filas cuando va a medias (tarjeta 1, «Dos filas»)
+
+> **Cambia en 6bg.4 y 6bh.1:** la fórmula de «Tus deudas» de abajo es la de antes; la de hoy es la de esas secciones (nota del 11 nov, K075).
+> **Color de las filas con ✓ (K023b, Wil 11 nov 22:13:28Z, «2 y 4»; opción 4):** en las filas con ✓ de «Tu mes» (deudas y ahorro, a medias o completas, también la fila «Pagadas este mes ✓»), el monto y la flecha «›» van en el color normal del texto (`--text`). El nombre sigue en verde, la línea chica («Pagado ✓», «Apartado ✓») sigue gris y el «−» se queda. Por qué: el monto en verde con «−» «se lee como algo que falta» (revisor, 28 oct). Solo CSS; no cambia ninguna cifra. Contraste medido en Chromium: 13,33:1 de día y 12,08:1 de noche.
 Vale para **Ahorro de emergencia** y **Tus deudas**. «Lo que te queda» no cambia con esto: lo apartado o pagado ya salió del bolsillo, y la suma de las filas sigue siendo la misma que hoy.
 
 **Ahorro de emergencia.** `fm` = el ahorro al mes (`monthParts().fund`). `A` = lo apartado en este ciclo: la suma de las entradas positivas de `fundLog()` con fecha ≥ el último día de pago (`localISO(paydays().last)`), la misma que hoy usa `fundDone`. Con `a = min(A, fm)`:
@@ -4763,6 +4768,8 @@ Otro agente escribe las pruebas desde este texto, y cada una falla con la v7.91:
 Wilmer eligió en las tarjetas del hilo de App (2 nov, con la página de fotos https://claude.ai/artifact/VYLHpUpHucmSyR9SMNrycT): A en «¿Pagar de más a una deuda baja "Lo que te queda"?» (21:48:04Z), A en «¿Qué hace la app el día 1 con lo del mes pasado sin anotar?» (21:48:20Z) y A en «¿"Toca pagar el 5" lleva el mes?» (21:48:32Z). Filas del tablero: K039 (A-R1 de la ronda P059), K036 y K037. K038 (el total de «Pagos de este mes») espera: con 6ak.1 el total de las filas y «Tu mes» pasan a dar el mismo número, y se pregunta después.
 
 ### 6ak.1 · Lo pagado de más a una deuda sale de «Lo que te queda» (K039 A) · REGLA DE LA CUENTA
+
+> **Cambia en 6bh.3 (v7.109, K064; nota del 11 nov, K075):** con céntimos, la parte de cada deuda y su «Faltan» se redondean como dice 6bh.3 (la fila pide el ₡1). Desde ahí, «sin pagos de más, igual que la v7.92» deja de valer en esos estados. Revisión lo midió en `pruebas/v793/pagodemas.py` (caso azar, 11 estados con ₡1 o ₡2).
 **Necesita Revisión xhigh antes de construir.**
 - **Antes (6y.1):** con deudas con saldo, la parte de deudas de «Tu mes» es la suma de las partes del plan de las filas de «Pagos de este mes» (`plan`), menos `rest`. «Una fila pagada de más cuenta su parte.» «Tus deudas» en dos filas (6t.1) usa `p = mín(P, D)`: lo pagado de más a una deuda se come lo que falta de otra.
 - **Ahora:** con deudas con saldo, la parte de deudas es **D = Σ por fila de «Pagos de este mes» de máx(`plan`, lo pagado a esa deuda este mes) − `rest`**. Lo pagado a esa deuda este mes es lo de hoy: la suma, redondeada, del total de sus pagos sin «extra» del mes de calendario (`paidR`). Las filas de deudas quitadas ya cuentan lo pagado (`plan` = lo pagado). Las filas con «Sí, era todo» o terminadas con menos de su parte siguen como en 6t.5 y 6t.7 (su `plan` − `rest` es lo pagado).
@@ -4794,6 +4801,8 @@ Wilmer eligió en las tarjetas del hilo de App (2 nov, con la página de fotos h
 - `focus_body`: ES «Toca pagar el {date}.», EN «Due on {date}.»; {date} con `date_dm` (ES «{day} de {month}», EN «{month} {day}») y el día de `ordDay(dueThisMonth(d))` (EN «November 5th»). Solo cambia la tarjeta de Hoy.
 
 ### 6ak.4 · Cómo se prueba (la escribe otro agente desde este texto, sin ver el código)
+
+> **Cambia en 6bh.3 (v7.109):** los controles «igual que la v7.92» dejan fuera los estados que toca 6bh.3, y las sumas son exactas, sin ±₡1 (K075, 11 nov).
 - 6ak.1: el ejemplo de arriba con ₡25,000 y con ₡40,000 (los números exactos); la quincena del PRO con el mismo ejemplo (−₡25,000 y −₡20,000); un caso «cubierto» con un pago a una deuda que estaba en `cov`; «Por pagar» igual a lo que falta en «Pagos de este mes» en estados al azar con pagos de más; sin pagos de más, todo igual que la v7.92. Tiene que fallar con la v7.92.
 - 6ak.2: 1 nov con lo de octubre sin anotar (datos de ejemplo cargados como datos propios, sin `S.demo`): sale el aviso con las tres deudas; «Entendido» lo cierra y no vuelve al recargar ni el 15 nov; vuelve el 1 dic si sigue faltando lo de noviembre. Una deuda agregada en noviembre no sale. Con lo de octubre anotado no sale. Nombres con HTML se escapan. A 320 y 440, día y noche, sin desborde. Tiene que fallar con la v7.92.
 - 6ak.3: «Toca pagar el 5 de noviembre.» el 2 nov, «Toca pagar el 5 de octubre.» el 21 oct, EN «Due on November 5th.». Tiene que fallar con la v7.92.
@@ -5530,6 +5539,598 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6bs, v7.114 (11 nov) · Compras a cuotas: las cuotas que faltan con el mes pagado a medias (N3, N4 y N5)
+
+Fuente: `/mnt/project-files/revision/v7114-final-revision-2026-11-11.md`, «Vuelta C1», notas N3, N4 y N5; borrador en `/mnt/project-files/app/preparar-11nov/N3N5/spec-borrador.md`. **Wil, 11 nov 23:31:28Z, «arregla mejor de una vez»; 23:32:24Z «2»** (todo en la v7.114). Las dos dudas del borrador las decidió App (6bs.3 punto 5 y 6bs.4). **Sin texto nuevo.** El motor (`simulate`), `monthPayments`, `monthDone`, la fila del mes, «Terminás», «Tu lista», las horas y `mathcheck.py` no cambian. Afina 6bo.7 regla 10 i y 6l (B2, B4, B5, S 8).
+
+### 6bs.0 · Tres palabras, una sola cuenta
+
+Para una compra a cuotas `d` y un mes `M` (el de hoy, `M0`, o el siguiente, `M1`):
+
+- **c** = lo que cobra la tienda cada mes = `cents(d.min)` (la c de 6bh.3).
+- **p(M)** = la suma de `total` de los pagos normales (sin «extra») de esa compra que cuentan en M (`monthRegular`, o sea `mesDe = M`, 6bo.7 regla 2), al céntimo.
+- **Mes cerrado con la tienda:** `p(M) ≥ c − 0.005`. El mes de hoy también está cerrado si la fila ya cuenta como pagada (`monthDone`: completa o cubierta).
+- **Mes a medias:** `p(M) > 0` y no está cerrado.
+- **Lo que falta de ese mes:** `f(M) = mín(c − p(M), saldo)`, al céntimo; primero M0 y después M1, y a M1 le toca como máximo lo que queda del saldo después de lo que debe M0: `f(M0)`, o `mín(c, saldo)` si M0 no tiene pagos y no está cerrado (Revisión 12 nov, B1: si no, «faltan» contaba un pago de más cuando M1 era el último, más corto). Si `f(M)` no pasa de medio céntimo, ese mes no cuenta como a medias. En un mes cerrado o sin pagos, `f(M) = 0`.
+
+Solo esos dos meses pueden tener pagos (6bo.7 regla 7).
+
+### 6bs.1 · N3 · «faltan N» cuenta pagos, y el mes a medias es uno
+
+**Regla.** Sea `F` la suma de `f(M)` de los meses a medias y `a` cuántos son (0, 1 o 2).
+
+> **N = a + ⌈(saldo − F) ÷ c⌉**
+
+1. Si `saldo − F ≤ 0.005`, el segundo término es 0. La división lleva la tolerancia de siempre (`− 1e-9`), con `saldo − F` al céntimo.
+2. **Sin mes a medias, N = ⌈saldo ÷ cuota⌉, con la misma cuenta de antes.** Nada se mueve.
+3. N es `cuoLeft`. Sale con el mismo número en: la fila de Deudas y de «Tus cuotas» (`cuo_row`), «Cuotas que faltan» de la hoja de la deuda (`dv_left`), el campo de «Cambiar» (`dLeft`) y el de Armá tu plan al editar (`wLeft`).
+4. **«Termina en»** (`cuoEndOf`: «La próxima termina en» y el orden de «Tus cuotas»):
+
+   > **mes final = M0 + (1 si M0 está cerrado, 0 si no) + N₉ − 1**
+
+   `N₉` es la misma cuenta con la regla 9 de 6bo.7: el saldo es `balAdv` (el de hoy más lo adelantado) y solo se mira M0; los pagos adelantados a M1 no cuentan. Así el día del adelanto «termina en» no se mueve, y el día 1 tampoco.
+5. **Calendario** (`remindersICS`): avisa los N pagos que faltan, un mes cada uno, desde M0 (o desde M1 si M0 está cerrado). Un mes cerrado se salta; uno a medias se avisa (C1). Si el día de este mes ya pasó y M0 no está cerrado, ese pago no se avisa (6l B5) y quedan N − 1. El último aviso cae en el mes de «termina en»; la única diferencia permitida es la de 10 i (un adelanto de más, hasta el día 1).
+6. **«Última cuota este mes» en Hoy** (`cuoEnding`): sale si la compra quedó en ₡0 con un pago de este mes (igual que antes); o si M0 no está cerrado y **N = 1** (antes: saldo ≤ cuota) o el plan del mes la deja en cero (`clears`, igual que antes). Con M0 cerrado y saldo, no sale.
+
+### 6bs.2 · N4 · «termina en» pregunta por lo que cobra la tienda
+
+Todo lo de 6bs.1 pregunta «¿el mes está cerrado con la tienda?» (6bs.0), no «¿la fila quedó en ✓?». Lo usan `cuoEndOf`, `cuoEnding`, el calendario, la línea «Te faltan … Termina en …» del formulario (`cuoCalc`) y la etiqueta del campo (`wz_cuo_left_l` si M0 está cerrado; `wz_cuo_left_now_l` si no). Es el mismo umbral que el calendario ya usaba para el mes adelantado (C1).
+
+- **La fila del mes no cambia:** con ₡33,333.33 pagados de una fila de ₡33,334 sigue diciendo «Faltan ₡1» (6bh.3, opción X de Wil). Ese colón no es de la tienda. `monthDone` no se toca.
+- **Se acepta:** ese mes la fila pide ₡1 y el calendario ya no avisa ese mes.
+
+### 6bs.3 · N5 · el archivo .ics dice cuánto falta de cada pago
+
+Solo el archivo que baja (Android y computadora). **El calendario por suscripción (`sub`) no se parte** (con una sola excepción, 6bs.9)**:** un solo aviso por compra, con `RRULE`, `COUNT` = los pagos que se avisan (6bs.1 punto 5) y `cal_desc` sin monto (6ab.2). El servidor no se toca.
+
+1. Cada **mes a medias** que se avisa lleva un **aviso aparte**, sin `RRULE`: `UID:homecoming-<id>-<AAAAMM>@homecoming.app`, `DTSTART` el día de pago de ese mes, el mismo título (`rem_title`) y las mismas dos alarmas, y `DESCRIPTION` = `rem_desc` con `{amount}` = lo que falta de ese mes en colones hacia arriba: `money(ceil(f(M) − 0.005))`.
+2. Los demás pagos van en el aviso de siempre: `UID:homecoming-<id>@homecoming.app`, `RRULE` con `COUNT` = los pagos que quedan sin aviso aparte, desde el primer mes que le toca, con `money(minUp(d))`. Si `COUNT` da 0, ese aviso no sale.
+3. Si el pago de M0 es entero y no puede ir pegado a los demás (M1 está cerrado o a medias), también va aparte, con `money(minUp(d))`.
+4. Los avisos aparte de antes del `RRULE` van primero en el archivo; los de después, al final.
+5. **El último pago más corto (duda 1 del borrador; decidió App: sí).** El último pago es `saldo − F − c × (los pagos enteros de antes)`. Si en colones hacia arriba (`money(ceil(x − 0.005))`) dice otro monto que `money(minUp(d))`, lleva su aviso aparte en su mes, con `rem_desc` y ese monto, y el `COUNT` del otro baja en 1. Ningún aviso del archivo dice un monto que no es.
+6. Sin mes a medias y con el último pago del mismo monto que la cuota, el archivo sale byte por byte igual que antes.
+
+### 6bs.4 · El campo «¿Cuántas cuotas faltan?» al editar (duda 2 del borrador; decidió App)
+
+1. El campo (`dLeft` y `wLeft`) muestra el mismo N de las demás pantallas.
+2. **Si la persona no cambia la cuota ni ese número, el saldo no se toca** (6l B4).
+3. **Si lo cambia a N'** (o cambia la cuota), el saldo es **F + cuota × (N' − a)**: lo que falta de los meses a medias más las cuotas enteras. `F` y `a` son los de la compra guardada; la cuota es la del campo. Sin mes a medias (`a = 0`) es cuota × N', como antes. Si N' es menor que `a` (solo con dos meses a medias y N' = 1), cuota × N'.
+4. Vale igual en la línea «Te faltan {amount}» antes de guardar, en «Cambiar» y en Armá tu plan. Una deuda que se pasa a compra a cuotas desde otro tipo, o una nueva: cuota × N'.
+5. Ejemplo: Tele con diciembre a medias (faltan ₡5,000), cuota ₡20,000, el campo dice 5. Si lo cambia a 6: ₡5,000 + ₡20,000 × 5 = ₡105,000 (antes, con 5 → 6: ₡120,000). Si no toca nada: ₡80,000, como estaba.
+
+### 6bs.5 · Ejemplos, antes y después
+
+«Antes» lo midió App con `5ff75371` (`sonda_n3n5.out`).
+
+**N3 · Tele, cuota ₡20,000, día 5. Debía ₡95,000 con noviembre ya pagado. El 11 nov adelanta ₡15,000 de diciembre.** Lo cierto: diciembre ₡5,000; enero a marzo ₡20,000; abril ₡15,000. Cinco pagos, hasta abril. Cuenta: saldo ₡80,000, `f(dic)` = ₡5,000, `a` = 1; N = 1 + ⌈75,000 ÷ 20,000⌉ = **5**. N₉ el 11 nov: ⌈95,000 ÷ 20,000⌉ = 5, noviembre cerrado: nov + 1 + 4 = abril. El 1 dic: diciembre a medias, N₉ = 5: dic + 0 + 4 = abril.
+
+| Qué | Antes, 11 nov | Antes, 1 dic | Después, 11 nov | Después, 1 dic |
+|---|---|---|---|---|
+| «faltan» (los 4 lugares) | 4 | 4 | **5** | **5** |
+| «La próxima termina en» | abril | **marzo** | abril | **abril** |
+| «Tu lista» (Progreso) | abr. 2027 | abr. 2027 | igual | igual |
+| Calendario por suscripción | 5 dic, COUNT 4 (dic a mar) | igual | 5 dic, COUNT **5** (dic a abr) | igual |
+| Archivo .ics | un aviso, dic a mar, «₡20,000» | igual | 5 dic aparte «**₡5,000**»; 5 ene, COUNT 3, «₡20,000»; 5 abr aparte «**₡15,000**» | igual |
+| Fila del mes | noviembre ✓ | diciembre pide ₡5,000 | igual | igual |
+
+Al completar diciembre: saldo ₡75,000, mes cerrado, N = 4 (enero a abril), «termina en abril». No rebota.
+
+**N3 sin adelanto.** Noviembre pagado con ₡15,000 de ₡20,000, saldo ₡80,000, 11 nov, día 20. Antes: «faltan 4», «termina en febrero», calendario nov a feb. Después: «faltan 5», «termina en marzo», calendario nov a mar; en el archivo, 20 nov aparte «₡5,000», 20 dic COUNT 3 «₡20,000» y 20 mar aparte «₡15,000».
+
+**N5 · control, saldo múltiplo.** Debía ₡100,000 y adelanta ₡10,000 de diciembre. Antes y después «faltan 5», abril, dic a abr. Archivo antes: un aviso, 5 dic, COUNT 5, «₡20,000». Después: 5 dic aparte «**₡10,000**» y 5 ene, COUNT 4, «₡20,000». Suscripción: 5 dic, COUNT 5, sin monto, igual.
+
+**N4 · Tele, cuota ₡33,333.33, día 20. El 5 dic paga ₡33,333.33 exactos (saldo ₡133,333.32). Hoy, 6 dic.**
+
+| Qué | Antes | Después |
+|---|---|---|
+| «faltan» | 4 | 4 |
+| «La próxima termina en» | **marzo** | **abril** |
+| «Tu lista» | abr. 2027 | igual |
+| Calendario | 20 dic, COUNT 4 (dic a mar) | **20 ene**, COUNT 4 (ene a abr) |
+| Archivo, monto | «₡33,334» | igual, un solo aviso |
+| Fila del mes | «Faltan ₡1» | **igual** (6bh.3) |
+| Etiqueta del campo | «…contando la de este mes?» | «¿Cuántas cuotas faltan?» |
+
+**Hoy, «última cuota este mes»** (dos casos donde antes salía mal): debía ₡35,000 y pagó ₡15,000 de noviembre (saldo ₡20,000): N = 2, no sale (faltan ₡5,000 y ₡15,000). Debía ₡66,666.66 y pagó ₡33,333.33 exactos: noviembre cerrado, no sale (la última es el mes que viene).
+
+### 6bs.6 · Lo que la prueba tiene que tener (la escribe otro agente, desde este texto)
+
+- Un modelo propio que arma los pagos mes por mes (lo que falta del mes a medias, cuotas enteras, la última corta) y cuenta.
+- Los ejemplos de 6bs.5 en ES y EN, el día del adelanto y el día 1; el barrido de Revisión (`barrido_c1x.py`: los 600 estados de N3 y los 80 de N4).
+- En cada estado: «faltan» igual en los 4 lugares; último mes del calendario = «termina en» = «Tu lista» (menos el adelanto de más, 10 i); en el archivo, la suma de avisos = N (menos el de B5) y cada monto el de su mes; la suscripción con un solo aviso y sin «₡».
+- 6bs.4: sin tocar, el saldo no cambia; con N', F + cuota × (N' − a).
+- Tiene que fallar con `5ff75371`.
+
+### 6bs.8 · La línea «Termina en» del formulario dice lo mismo que Deudas (coordinación, 12 nov: ningún número puede diferir entre pantallas; Wil, «arregla mejor de una vez»)
+
+- **El problema (medido con `b7af0f08`):** con un adelanto entero, la línea «Te faltan … Termina en …» de «Cambiar» y de Armá tu plan contaba desde el número del campo (que ya no cuenta la cuota adelantada, 10 i) y decía un mes antes que «La próxima termina en» hasta el día 1. Tele con noviembre a medias y diciembre adelantado entero, 11 nov: el formulario decía febrero y Deudas marzo. Tele con noviembre pagado y diciembre adelantado entero: el formulario decía marzo y Deudas abril.
+- **La regla (`cuoCalc`).** Para una compra a cuotas ya guardada y con saldo (N ≥ 1):
+
+  > **mes de la línea = el mes de «termina en» de esa compra (6bs.1 punto 4, regla 9) + (N' − N)**
+
+  N' es el número del campo y N el de las demás pantallas (`cuoLeft`). Sin tocar el campo, la línea dice el mismo mes que Deudas, el mismo día. Cada cuota que se suma o se quita mueve un mes.
+- Una deuda nueva, una que se pasa a compra a cuotas desde otro tipo, o una compra ya en ₡0: como antes, M0 + (1 si M0 está cerrado) + N' − 1.
+- Sin adelantos da lo mismo que antes. El monto de la línea no cambia (6bs.4). Sin texto nuevo.
+
+### 6bs.9 · Suscripción: este mes sin pagar y el siguiente ya adelantado entero (coordinación, 12 nov, opción A: sin tocar el servidor)
+
+- **El problema (medido con `4809e892`):** Tele, cuota ₡20,000 el 20, debe ₡100,000; noviembre sin pagar y diciembre adelantado entero, 11 nov. La suscripción salía con un solo aviso, 20 nov y COUNT 5: avisaba diciembre, ya pagado, y terminaba en marzo. Lo cierto es noviembre y de enero a abril. Un `RRULE` mensual no puede saltarse un mes, y el servidor no deja pasar `EXDATE`.
+- **La regla (solo `sub`, solo en ese caso):** si el pago de M0 se avisa y el siguiente pago que se avisa no cae en M1 (M1 está cerrado con la tienda), la compra lleva **dos avisos**:
+  1. el de M0, aparte y sin `RRULE`: `UID:homecoming-<id>-<AAAAMM>@homecoming.app`, el día de pago de ese mes, el mismo título y las mismas alarmas, y `cal_desc`, **sin monto** (6ab.2);
+  2. el de siempre (`UID:homecoming-<id>@homecoming.app`), con `RRULE` desde el primer mes sin cerrar y `COUNT` = los pagos que se avisan menos 1.
+- Si después de M0 no queda ningún pago, sale el aviso de siempre con COUNT 1, como antes.
+- En todos los demás casos la suscripción sigue con un solo aviso por compra, igual que antes. El archivo no cambia (6bs.3 punto 3 ya lo hacía así). El servidor no se toca: ya acepta varios avisos y no exige `RRULE`.
+- Se acepta: el servidor ve que esa compra tiene un aviso suelto ese mes. Nunca un monto.
+
+### 6bs.7 · Lo que no cubre (anotado, sin cambio)
+
+- **N con cuota de céntimos** sigue saliendo de c, no de lo que pide la fila (`minUp`): quien paga siempre lo de la fila puede terminar con una última más corta de lo que dice el archivo.
+- No comprobado en iPhone ni en un calendario de Android: cómo se ven dos o tres avisos del mismo nombre.
+
+## 6bq, v7.114 (11 nov) · Arreglos de la revisión externa (P124)
+
+Fuente: `/mnt/project-files/revision/2026-11-11-revision-externa-v7113-clasificada.md` (S1–S4, W1–W11). Wilmer, 11 nov 03:12:56Z: «Si a H y L. M dame maquetas no tomo decisiones graficas sin ver». S2 y S4 no llevan texto ni cambian nada aprobado: los decide App.
+
+### 6bq.1 · H: si el teléfono no guardó, la app lo dice (S1)
+- Cuando `save()` no puede escribir, sale el aviso «No se pudo guardar en este teléfono.» y NO sale el aviso de éxito de esa acción («Pago anotado…», «Guardado», un logro, etc.). Vale para todo lo que se anota.
+- Cómo: `save()` que falla pone el aviso y marca la hora; durante 1,5 s `toast()` no muestra otro aviso que no sea ese. Así no importa si la acción llama `toast()` antes o después de `save()`.
+- Un logro que se gana mientras el teléfono no guarda no se anuncia, ni dentro de los 1,5 s ni después (la fila de logros sale ~3 s más tarde): no quedó guardado. Vuelve a anunciarse cuando un guardado funciona. Lo halló la prueba de otro agente (11 nov, «Madrugador» 3 s después del aviso).
+- Al arrancar la app no se avisa (no lo pidió Wilmer; la revisión lo anotó como aparte). Solo después de que la persona hace algo.
+- La pantalla sigue mostrando el cambio hasta recargar; el aviso dice la verdad sobre eso: no quedó en el teléfono. **Wilmer eligió «Se queda» (11 nov 19:20:06Z, «se queda y si a la traduccion»).** Que la pantalla vuelva sola a como estaba («Vuelve») queda para después de la beta.
+- Inglés: «Couldn't save on this phone.» Wilmer aprobó el español y, con la foto `app/revision-externa/h-ingles.png`, el inglés (11 nov 19:20:06Z, «si a la traduccion»).
+- Restaurar (6ah D6) no cambia: sigue diciendo lo que dice.
+
+### 6bq.2 · L: Hoy sin ninguna deuda no muestra «Tu próximo pago» (S3)
+- Con `S.debts` vacío, la tarjeta «Tu próximo pago · Todo lo de este mes está pagado…» no sale. Queda «Armá tu plan». Sin texto nuevo.
+- Con deudas que ya llegaron a ₡0 la tarjeta sigue igual (ahí el texto es cierto).
+- «Cuánto del camino llevás 100 %» y «56 h menos» no los tocó la pregunta L: siguen. Si chocan, es otra pregunta.
+
+### 6bq.3 · S2: el aviso de abajo no tapa una hoja ni una confirmación
+- Al abrir una hoja o una confirmación, el aviso que esté a la vista se va.
+- Si era un logro o el aviso de 6bq.1, vuelve cuando no quede hoja ni confirmación abierta (la misma fila de `achFlush`). Los demás avisos no vuelven.
+- Sin texto nuevo. No cambia dónde ni cuánto dura el aviso cuando no hay hoja.
+
+### 6bq.4 · S4: con una confirmación abierta, el teclado no sale de ella
+- Mientras `#confirm` está abierta, la hoja de atrás, la app y las pestañas quedan inertes. Al contestar, vuelven como estaban (solo las que la confirmación volvió inertes).
+- Sin cambio visible.
+
+### 6bq.5 · M: maquetas antes de decidir (W2, W3, W4, W5, W10)
+- No se construye nada de M. App hace maquetas con código real de la v7.114 (hoy | propuesta), con la marca M1… dentro de cada imagen, en `/mnt/project-files/app/maquetas-m/`.
+- X (peso): «solo si no se pierde calidad de imagenes». Bajar la resolución queda descartado. Sacar el arte a archivos aparte no baja la descarga (comprimida, la línea del arte pesa lo mismo que las imágenes solas). No hay recorte seguro: el peso sigue después de la beta.
+
+### 6bq.5b · M: lo que Wilmer aprobó al ver las maquetas (11 nov)
+Wilmer, 04:47:55Z: «El resto estoy de acuerdo M1 2 3 4 y 5-2». Las fotos están en `/mnt/project-files/app/maquetas-m/`. Va en la beta. No hay texto nuevo ni cifra nueva.
+1. **M1 · Deudas en lista.** «Tus deudas» muestra solo la lista (la vista de «Ver todas en lista»), con el punto del color de cada deuda (6bp) junto al nombre. Se quitan el carrusel, su barrita con «% pagado» y el botón «Ver todas en lista» / «Ver de a una».
+2. **M2 · Hoy con 2 cajitas.** Se quitan «Ahorro de emergencia» y «Se va primero» (o «Tu camino», que sale en su lugar). Quedan «Tu deuda, en horas de trabajo» y «Hasta tu día de pago». Las cifras quitadas siguen en Progreso.
+3. **M3 · Sin el sol arriba.** El botón del tema sale solo donde no hay engranaje (la bienvenida). Con las pestañas, el tema se cambia en Ajustes › Tema.
+4. **M4 · El consejo sin caja.** El consejo del día al final de Hoy lleva el mismo rótulo y el mismo texto, sin la caja. El consejo que sale después de pagar (con la taza) no cambia: no estaba en la maqueta.
+5. **M5-2 · Sin dibujos en Tu plata y Progreso.** Se quitan los dibujos de esas dos pestañas, como en `M5-menos-dibujos-2.png`. Siguen en la bienvenida, en lo vacío, en las hojas y en los logros.
+6. **M5-1 · Hoy y Deudas sin dibujo (Wilmer, 11 nov 06:31:55Z: «si no definitivo m5 SIN imagenes»).** Después de ver M5-1b, M5-1c y M5-1d, eligió sin dibujos, como en `M5-menos-dibujos-1.png`. Se quitan el dibujo de la tarjeta «Tu próximo pago» de Hoy (la franja del amanecer y la banda de la deuda de la pila) y el de «Debés en total» en Deudas. El texto sube a 22 px del borde, como en Tu plata. Siguen el dibujo de la tarjeta de «Armá tu plan» (sale solo sin plan, como lo vacío) y la taza del consejo que sale después de pagar (no estaban en la foto; Wilmer, 06:38:26Z: «dejalos me parece»). Las variantes M5-1b, M5-1c y M5-1d quedan descartadas.
+7. **Lo que decide App al construir:** si un paso del recorrido apuntaba a algo que se quita, ese paso pasa al lugar que queda (o se quita si no hay); se le cuenta a Wilmer. Las pruebas viejas que buscan lo quitado se actualizan citando esta regla.
+
+### 6bq.5c · Respuestas de Wilmer a la Revisión del aguinaldo (11 nov, 04:49:13Z)
+- «3. si»: con ninguna deuda, la hoja del aguinaldo también muestra «Lo que sobra» (ya está en el código, 6bn).
+- «5. si»: en inglés, «The rest» (ya está en el código).
+- «4. no entiendo, maqueta?»: J1 (qué número dice «Lo que sobra» cuando al ahorro le falta poco): Wilmer eligió V (₡30,000) con las fotos K y V de `/mnt/project-files/app/maquetas-m/j1/` (11 nov 05:51:05Z, «j1 dale a la recomendacion que nos permita tener la la mate mas exacta correcta que usuario espere ver y no un monto inventado»; la recomendada era V). El código hace V.
+
+### 6bq.5d · K070: el marco del recorrido con el teléfono acostado (Wilmer, 10 nov: «S», va en la v7.114)
+- **Lo que pasa:** acostado (932 × 430), el paso 2 de Deudas ilumina «Lo de más va a {debt}. Terminás todo en unos N meses.», que ahí cabe en un renglón (26 px de alto). El marco tiene un alto mínimo de 50 px (las dos esquinas redondas de 21 px más 8), así que crece 3 px arriba y 3 abajo, centrado. `tourtest` («chica») pedía el marco a 9 px exactos de lo iluminado y daba 3,09 px de diferencia. De pie, ese texto va en dos renglones y no pasa.
+- **Decisión (App):** la app queda como está. El mínimo es parte del dibujo de 6l G: un marco más bajo deja las esquinas montadas. No hay cambio visible ni texto nuevo.
+- **Prueba:** `tourtest` mide el mínimo: si lo iluminado más 2 × 9 px es más bajo (o más angosto) que 50 px, el marco mide 50 y queda centrado (±1 px); si no, a 9 px como antes. Tiene que fallar con un mutante sin el mínimo y con uno que lo ponga sin centrar.
+
+### 6bq.6 · Lo que la prueba tiene que tener (la escribe otro agente)
+- H: con `localStorage.setItem` que falla, «Ya pagué» → «Anotar el pago» muestra «No se pudo guardar en este teléfono.» y no «Pago anotado»; igual al guardar una deuda nueva y un gasto. Control: con el almacenamiento bien, sale el aviso de siempre. ES y EN. Falla con la v7.113.
+- L: quitar todas las deudas → Hoy sin «Tu próximo pago», con «Armá tu plan». Con deudas en ₡0: la tarjeta sigue. Falla con la v7.113.
+- S2: los dos caminos de la revisión (pagar y abrir el siguiente «Ya pagué»; deshacer dos pagos seguidos): ningún botón ni texto de la hoja o la confirmación queda bajo el aviso, a 320 y 390. Un logro tapado vuelve al cerrar. Falla con la v7.113.
+- S4: con «¿Deshacer el último pago?» abierta sobre el Historial, Tab nunca llega a un control de la hoja ni de la app. Al cancelar, Tab vuelve a la hoja. Falla con la v7.113.
+
+## 6bp, v7.114 (11 nov) · El color de cada deuda (P007, opción W)
+
+De dónde sale: Wilmer pidió el 27 oct «que las personas puedan escoger» el color. Maquetas y medidas: `/mnt/project-files/app/p007-opciones/LEEME.md`. Wilmer eligió W el 11 nov 01:46:10Z («Quiero que el color se actualice en toda la aplicación… pero si no se elige, que hagan colores predeterminados»), 1b a las 01:50:48Z (se elige después, en la hoja de la deuda) y 1a a las 01:51:26Z («Si»: la barra grande del total sigue azul). W queda aprobada con sus textos.
+
+### 6bp.1 · La regla
+1. **Cada deuda tiene su color** (`d.color`, un entero de 0 a 5): uno de los 6 colores del anillo de «Debés en total» (`--ring-1` a `--ring-6`). Para todos, no solo PRO.
+2. **El mismo color en todas partes:** su barrita del carrusel de Deudas, su pedazo del anillo, Tu lista y la línea de su historial. No cambia cuando cambia el orden por saldo. Con «Otras» (más de 6 deudas en el anillo), ese pedazo sigue gris (`--line`), como hoy.
+3. **No cambian:** la barra grande de arriba (sigue azul) y los colores de los grupos de gastos (paleta aparte, Wilmer 28 oct «Otros colores»). Ningún token cambia.
+4. **Sin elegir, la app pone uno:** una deuda nueva toma el primer color, en el orden del anillo, que menos deudas usan (el primero que nadie usa; si están todos, el que menos se repite). Dos deudas pueden tener el mismo color.
+5. **Las deudas que ya existen** sin `d.color` toman color al abrir la app, en el orden de la lista, con la misma regla. Es una sola vez: después cada una guarda el suyo. Para quien ya usa la app, los colores pueden cambiar esa vez respecto del orden por saldo de hoy.
+6. **Elegirlo (1b):** en la hoja de la deuda, una fila «Color ›» abre la hoja «Color de {debt}» con los 6 colores con su nombre. Tocar uno lo marca; «Listo» guarda y vuelve a la hoja de la deuda. No se pregunta al crear la deuda: no hay paso nuevo en la bienvenida ni en Armá tu plan.
+7. **Con 0 % pagado** la barrita no muestra color (no hay parte pagada); el color se ve en el anillo y en Tu lista.
+8. **La barrita lleva un hueco de 3 px** antes del riel, para que el color llegue a 3:1 contra la tarjeta (medido: día 3,08 a 6,94; noche 3,18 a 4,25; sin el hueco, 2,0 a 2,7).
+9. **Lo que llega de otro teléfono o de un archivo:** `d.color` vale solo si es un entero de 0 a 5. Si no, se borra y la regla 4 le pone uno. Nunca rechaza el archivo. Con dos teléfonos, gana el último cambio, como los demás campos de la deuda.
+10. **Ninguna cifra cambia.** Solo cambia de qué color se pinta cada deuda.
+
+11. **Lo que el texto no fijaba y se decidió al construir (11 nov, proto/v7114-color):**
+   - «La línea de su historial» es la parte «Bajó la deuda» de la barra partida de la hoja de la deuda y su punto. El historial de todas las deudas y el de una deuda quitada siguen en `--accent`.
+   - En la tabla bajo el anillo, con más de 6 deudas, las que van en «Otras» tienen el punto gris, como su pedazo. En los demás lugares cada una tiene su color.
+   - La hoja «Color de {debt}» muestra 3 colores por fila, como la foto aprobada, con «en {group}» (texto que ya existe) debajo del color que otra deuda usa, y una tarjeta de muestra de la deuda. No hay texto nuevo.
+   - La regla 4 cuenta todas las deudas guardadas, también las pagadas, las compras a cuotas y «Faltan de anotar».
+   - La regla 5 guarda sin disparar el respaldo; los colores viajan con el siguiente cambio.
+   - El color no cuenta para la huella de los datos (`dataSig`): poner color a datos viejos no reinicia Armá tu plan.
+
+### 6bp.2 · Textos (aprobados con W)
+| Clave | ES | EN |
+|---|---|---|
+| fila | Color | Color |
+| hoja | Color de {debt} | {debt} color |
+| nombres | Azul · Naranja · Turquesa · Morado · Mostaza · Fucsia | Blue · Orange · Teal · Purple · Mustard · Fuchsia |
+Se reusan «Listo». `{debt}` pasa por `esc()`.
+
+### 6bp.3 · Lo que la prueba tiene que tener (la escribe otro agente)
+1. Una deuda conserva su color al cambiar el orden por saldo (pagar, «Me cayó plata extra»): barrita, anillo, Tu lista e historial iguales. Mutante: el color por puesto (el `ringColor` de hoy).
+2. La regla 4 con 1, 6, 7 y 13 deudas; una deuda quitada libera su color para la siguiente.
+3. La regla 5 con datos de la v7.113: cada deuda queda con color, una sola vez; recargar no lo cambia.
+4. Elegir en «Color de {debt}»: se ve en los 4 lugares; «Atrás» sin «Listo» no cambia nada.
+5. Archivos y otro teléfono: `color` 6, −1, 2.5, «"3"», `null` → se borra y se pone uno; el archivo entra.
+6. Contraste de la barrita con su hueco ≥ 3:1, día y noche, los 6 colores.
+7. 320, 390 y 440 px, día y noche, ES y EN, las dos letras: nada fuera de pantalla; nombres con HTML no se ejecutan; paridad del diccionario.
+8. Todas las cifras de Deudas, el anillo, Progreso y Hoy iguales a la v7.114 sin esto (comparación de estados, como `igual7112.py`).
+
+### 6bp.4 · I2: 12 colores en una fila que se desliza (reemplaza la regla 11)
+Wilmer, 11 nov 05:18:26Z: «usemos I2 en fila es la que vive». Maqueta: `/mnt/project-files/app/maquetas-m/color-i/I2-doce-colores-en-fila.png` y `I2-doce-colores-tira.png`. Cambia las reglas 1, 3, 6, 8, 9 y 11 de 6bp.1; lo demás sigue.
+1. **12 colores.** `d.color` es un entero de 0 a 11 (tokens `--ring-1` a `--ring-12`). Los 6 de hoy cambian de tono, como en la maqueta (misma claridad para todos: oklch 0,58 de día y 0,72 de noche, croma 0,13); conservan su nombre y su número, así que una deuda que ya tiene color no cambia de nombre de color.
+
+| # | ES | EN | día | noche |
+|---|---|---|---|---|
+| 1 | Azul | Blue | #5277C7 | #7BA3F6 |
+| 2 | Naranja | Orange | #B95C3A | #E98664 |
+| 3 | Turquesa | Teal | #009276 | #21BFA0 |
+| 4 | Morado | Purple | #9C5EAA | #C889D7 |
+| 5 | Mostaza | Mustard | #9D7200 | #CA9D33 |
+| 6 | Fucsia | Fuchsia | #B25785 | #E181B0 |
+| 7 | Verde | Green | #4D8C3E | #77B868 |
+| 8 | Rojo | Red | #BB565A | #EB8182 |
+| 9 | Celeste | Sky blue | #008AAF | #09B7DC |
+| 10 | Café | Brown | #B16512 | #DF8F48 |
+| 11 | Lila | Lilac | #8168BE | #AB93ED |
+| 12 | Agua | Aqua | #009192 | #00BDBE |
+
+2. **Sin gris por cantidad (deja la regla 11).** En la tabla bajo el anillo cada fila lleva el color de su deuda. En el anillo, el pedazo «Otras» sigue gris (`--line`): junta varias deudas.
+3. **La hoja «Color de {debt}»** muestra los 12 en una fila que se desliza, en el orden de la tabla, cada uno con su nombre. Debajo del que otra deuda usa va «en {group}» (texto que ya existe; la maqueta no lo traía y se conserva). Al abrir, el elegido queda a la vista. El último color que se ve queda cortado a cualquier ancho, para que se note que hay más (a 390 cabían 4 exactos). Tocar marca; «Listo» guarda, como hoy.
+4. **Sin elegir (regla 4)** cuenta los 12: la primera deuda sin color toma el primero que nadie usa; desde la 13.ª, el que menos se repite.
+5. **Lo que llega (regla 9):** vale un entero de 0 a 11.
+6. **Accesibilidad.** Cada color contra la tarjeta: de 3,62 a 4,31 de día y de 5,16 a 5,84 de noche (mínimo 3). Con daltonismo simulado algunos pares se confunden (Mostaza y Café, Azul y Lila, Morado y Celeste), por eso el color nunca va solo: el nombre de la deuda siempre va al lado del punto o del pedazo.
+7. **Textos nuevos:** los 6 nombres nuevos (filas 7 a 12) en ES y EN, aprobados por Wilmer (11 nov 06:31:55Z: «si a los nombres de los colores», con la foto `color-i/I2-nombres.png`). Lo demás reusa textos.
+8. **Ninguna cifra cambia.**
+9. **Pendiente antes de encender el respaldo (Fable, 11 nov):** con dos teléfonos, un color que la app puso sola al abrir (regla 5) le puede ganar al que la persona eligió en el otro (`merge3` con la copia común sin color). Hoy no pasa: el respaldo está apagado en la beta. Se arregla con su prueba antes de ofrecer «Conectar otro teléfono».
+10. **«Listo» a 320 × 568:** con un nombre de deuda de dos renglones, el botón queda 5 px bajo el borde y la hoja se desliza para verlo. Se acepta así en la beta.
+11. **Prueba (la escribe otro agente):** 6bp.3 con 12 en vez de 6 (1, 6, 7, 12, 13 y 25 deudas; `color` 12 y −1 se borran); con 8 deudas, la tabla sin ningún punto gris; contraste de los 12 día y noche ≥ 3:1 medido en pantalla; la fila de la hoja a 320, 390 y 440 deja un color cortado al abrir y con el elegido a la vista; datos de la v7.113 y de la v7.114 de 6 colores toman o conservan color sin cambiar de número.
+
+## 6bo, v7.114 (11 nov) · «¿Ya pagaste?» (P006)
+
+> **Respuestas de Wilmer (11 nov):** título Q «¿Ya pagaste?» (01:46:10Z, «2 Q… está bien») y sí a los textos 2 a 7 (01:51:11Z, «si a los textos»). Los textos 2 a 7, como se le mostraron (ES) y como están en la app (EN): 2 «Sí» / «Yes» (`yp_yes`); 3 «Recordame» / «Remind me» (`yp_later`); 4 «Te pregunto de nuevo en 3 días.» / «I'll ask again in 3 days.» (`yp_toast`); 5 «Todavía no» / «Not yet» (`yp_still`); 6 «Pagos hasta el {date}» / «Payments due by {date}» (`yp_sheet`); 7 «¿Te pagan el 30?» / «Is your payday the 30th?» (`pd30_q`). Título: «¿Ya pagaste?» / «Did you pay?» (`yp_t`). Falta su sí a 6bo.7 (la regla del mes, F1). **Sí a 6bo.7 y a K2a (Wilmer, 11 nov 14:33:08Z: «si recomendados», a la pregunta de las dos con la recomendada «sí»).**
+>
+> Estado (11 nov): todo lo de esta sección ya lo decidió Wilmer (6bo.0), salvo el título de la tarjeta: Q «¿Ya pagaste?» (recomendada) o U «¿Ya pagaste lo que vence hasta el {date}?», preguntado el 10 nov. Los demás textos nuevos (6bo, textos 2–7) también esperan su sí. Nada de esto sube sin su respuesta. (Nota del 12 nov: ya respondió; ver «Respuestas de Wilmer (11 nov)» debajo: Q y sí a los textos 2 a 7.)
+>
+> Revisión (11 nov, 00:47Z, `revision/v7114-6bo-regla-revision-2026-11-11.md`) halló 2 fallas altas (A1, A2) y 4 medias (A3 a A6) en la regla 6bo.7. Se arreglan en este texto con lo que Revisión propuso: 6bo.3 regla 7, 6bo.6 regla 3, 6bo.7 reglas 2, 3, 6, 8 y 10, y 6bo.13 casos 16 a 23. Falta otra vuelta de Revisión sobre esto y el sí de Wilmer a 6bo.7 antes del código de 6bo.7. (Nota del 12 nov: ya se hicieron las vueltas 2 y 3 de Revisión, y Wilmer dijo sí a lo recomendado de 6bo.7 el 11 nov a las 14:33:08Z («si recomendados»; ver 6bo.7 punto 10).)
+
+
+### 6bo.0 · Lo que Wilmer ya decidió (con hora y palabras)
+
+Cada cita la busqué en la fuente que se nombra. «Verificada» = leí el texto en ese archivo o en el mensaje. Ninguna la leí en el audio ni en la tarjeta original, salvo la del 10 nov 06:47:00Z.
+
+| # | Cuándo | Sus palabras | Qué decide | Fuente (verificada) |
+|---|---|---|---|---|
+| D1 | 6 oct | «la opción 1 es la que sí vamos a usar porque no cuesta nada y solo es de programar para que el día de pago le pregunte a las personas si ya pagaste» | La idea: preguntar el día de pago | `docs/ESTADO.md:146` de `claude/investigacion-finerd` |
+| D2 | 12 oct | «Sí, entra (Recomendado)» | Entra en la beta | `docs/DECISIONES.md:51` de `claude/investigacion-finerd` (fila BETA-YAPAGASTE) |
+| D3 | 13 oct, 12:20 p. m. CR | «A», sin nota (kanban `dis-yapagaste-dia`) | Sale el día que te pagan, o la primera vez que abrís la app después | misma fila. Sin palabras suyas: es un toque |
+| D4 | 20 oct, 01:56:57Z | «v7.66: 1A 2A 3aB 3bA» | 3bA: el campo «Día de pago» en la bienvenida, junto con «¿Ya pagaste?» | spec v7.113, 6o (l. 2733–2738) |
+| D5 | 21 oct, 09:24:13Z (audio transcrito) | «Tanda: 1 B2 · 2 B·a · 3 D · 4 B · Choques A / Nota: Choques A no entendí el primer punto» | 1 B2: «¿Te pagan el 30?» en Hoy y en Tu plata, solo con el PRO. 2 B·a: «Sí» abre la hoja de los pagos; cuenta para el mes de la fila; la fecha no cambia el mes. 3 D: si algo quedó atrás, la tarjeta espera. 4 B: pregunta por lo que vence hasta tu próximo día de pago. Choques A: el error del día usa un texto que ya existe; las cinco reglas de fechas, montos y logros; «¿Te pagan el 30?» iba con el PRO | `docs/tablero/para-el-libro.md:442` de `claude/tablero`; aviso T084; página https://claude.ai/artifact/NGF4BTo5Szw9XnkGy8TXfN (leída) |
+| D6 | 21 oct, 09:24:13Z (mismo audio) | «si toco sí, se va la tarjeta. Y en vez de que diga que todavía no […] recuérdame […] Me gustaría pensar en eso.» | La idea del «¿Ya pagaste?» binario. Abre la duda de la pregunta 1 | misma fuente, l. 443; `DECISIONES.md:207` de `claude/investigacion-finerd` |
+| D7 | 27 oct, 09:03:12Z | «4 A y que le vuelva a recordar en 3 días por última vez» | «Sí» y «Recordame»; vuelve a los 3 días, una sola vez más | borrador v7.67, sección 6.4 (`fdb286f0`); aviso A102; `para-el-libro.md:524`. La página (https://claude.ai/artifact/TVH39uNUzwMhhWAgSSHDdm, leída) decía: «Si querés que «Sí» solo quite la tarjeta, escribilo en la respuesta.» No lo escribió |
+| D8 | 14 oct, 20:19Z | «Aprobar todo» | F1 «La base del mes» (la que cambia 2 B·a) | spec v7.113, l. 1276 y 1293 |
+| D9 | 10 nov, 02:20:08Z | tocó «Las dos justo después de la beta» | P006 después de la beta | `docs/PENDIENTES.md`, fila P006, de `claude/tablero` (`25b68366`). No leí la tarjeta |
+| D10 | 10 nov, 06:47:00Z | «dale a lo de los colores y todo bien metamos las dos cosas igual vamos a terminar la otra semana» | Reemplaza a D9: P006 y P007 entran antes de la beta | mensaje `cmsg_0133ZathTTJuAGqCPyYETvPGX71zBiExC6f1UPhxBfNKA5`, leído |
+| D11 | 6 nov, 06:05:40Z y 06:07:54Z | «nuestra garantía para el usuario es que no importa que, probamos la matemática…»; «la garantía no la tomes subjetiva o solo marketing, es algo que we have to abide» | Toda cifra lleva prueba que puede fallar | `docs/DECISIONES.md` §0 de la v7.113 |
+
+**No encontrado:** `docs/DECISIONES.md` de la v7.113 no tiene filas del 21 ni del 27–28 oct (es el registro de arte, 24 líneas). Lo de esas fechas está en los archivos de la tabla.
+
+**La duda del 21 oct** (¿«Sí» solo quita la tarjeta?, D6) ya no se pregunta (coordinación, 10 nov): la propuesta sigue con D5, 2 B·a. Lo que dice «con T» es lo que va; «con K» queda escrito por si Wilmer lo pide.
+
+### 6bo.1 · Qué es
+
+1. Una tarjeta en Hoy. Pregunta si ya pagaste lo que vence antes de tu próximo día de pago.
+2. Sale el día que te pagan. Si ese día no abrís la app, sale la primera vez que la abrís después (D3).
+3. Dos botones: «Sí» y «Recordame» (D7).
+4. La tarjeta no anota nada sola. «Sí» abre la hoja para anotar cada pago con «Ya pagué», como siempre.
+5. Entran con ella dos piezas decididas y sin construir: el campo «Día de pago» de la bienvenida (D4) y «¿Te pagan el 30?» con el PRO (D5, 1 B2).
+
+### 6bo.2 · Cuándo sale
+
+1. **El período** es el de siempre: `paydays()`, del último día de pago (incluido) al siguiente. Un día que el mes no tiene pasa al último día del mes. No cambia.
+2. **La ventana** va del inicio a `paydays().next` (sin incluirlo). El inicio es `paydays().last`, o la marca (regla 6) si es más tarde.
+3. **La tarjeta sale en Hoy** si se cumplen todas:
+   - a. No hay marca, o la marca es anterior a `paydays().next`.
+   - b. No es día de esperar a «Recordame» (6bo.5).
+   - c. Hay al menos una fila (6bo.3) sin pagar con monto mayor que ₡0.
+   - d. No quedó nada atrás (regla 4).
+   - e. No estás en la bienvenida, Armá tu plan, el recorrido (abierto o a medias) ni con «Datos de ejemplo» (`S.demo`).
+   - f. No está el aviso del día 1 (`k36`, 6ak.2) ni «¿Te pagan el 30?» (6bo.8). Esos van primero; la tarjeta sale cuando se cierran.
+4. **Algo quedó atrás (D5, 3 D)** = una fila del mes de hoy sin pagar (`!monthDone`) que vence antes del inicio de la ventana. Para la app, «sin pagar» es «sin anotar». La tarjeta espera hasta que lo anotás, o hasta el día 1 del mes siguiente. Desde el día 1 esa fila es de un mes que terminó: la app no lleva atrasos (Choques A) y la tarjeta sale con las filas reales del mes.
+5. **Sin deudas con saldo** (ninguna con ₡1 o más, `DEUDA_EN_CERO`), no sale. Con todas las filas de la ventana pagadas, no sale.
+6. **La marca.** Al contestar se guarda `S.nudge.yp = localISO(paydays().next)`. Vale por teléfono, como las demás fechas de `S.nudge` (U3 3A): no entra al restaurar un archivo. «Borrar todo» la borra. Una marca que no es `AAAA-MM-DD` cuenta como «no hay marca».
+7. **Cuenta como contestar:** «Sí», y «Todavía no» cuando vuelve (6bo.5). «Recordame» la primera vez no cuenta.
+8. **Al terminar la bienvenida** se guarda la marca con el día de pago nuevo. La tarjeta no sale en ese período (Y15 de la v7.67, [24 h]).
+9. **Sin plan armado** sale igual, con la deuda de la bienvenida (Y16, [24 h]).
+10. **Recargar sin contestar:** sale otra vez. Recargar después de contestar: no sale.
+11. **Cambiar el día de pago después de contestar** no pregunta otra vez lo mismo: la regla 3a con la marca lo evita (ejemplo del borrador: contestó el 30 oct con el 30, marca 30 nov; el 2 nov pone el 15; no sale hasta el 15 nov, y entonces solo con lo que vence del 30 nov al 14 dic).
+
+### 6bo.3 · Las filas (por cuáles pagos pregunta)
+
+1. **Regla (D5, 4 B):** por cada deuda con saldo, el pago que vence dentro de la ventana. El día de la deuda en un mes es `min(d.due, días de ese mes)` (`dueIn(d, M)`; hoy `dueThisMonth` solo sabe el mes de hoy). Una deuda del 31 dice 30 en una fila de noviembre (Choques A).
+2. **Solo dos meses posibles:** el mes de hoy y el siguiente. La ventana mide un mes y empieza hoy o antes.
+3. **Una fila de un mes anterior al de hoy no sale**, aunque su día caiga en la ventana (no hay atrasos).
+4. **Una deuda puede tener dos filas** (febrero: con día de pago 30 y deuda del 28, vencen el 28 feb y el 28 mar). Van las dos, en orden de fecha.
+5. **Una fila pagada no sale.** Para el mes de hoy, «pagada» es la de `monthPayments()`. Para el siguiente, la de 6bo.4 regla 2.
+6. **Hueco conocido (aceptado en 4 B):** con día de pago del 29 al 31 y deudas del 28 al 30, alrededor de febrero, una deuda puede no tener fila en un período y dos en el siguiente (54 de 35,526 combinaciones, modelo del borrador).
+7. **La deuda de la bienvenida sin plan armado** (la que guarda pagos con `pre:1`) no tiene fila del mes siguiente. Solo sale su fila del mes de hoy. Así un pago `pre` nunca lleva `mes`, y `wizFinish` y F2 no cambian (Revisión A5).
+
+### 6bo.4 · Los montos (de dónde sale cada número)
+
+**La tarjeta no tiene cuenta propia.** Cada monto es el que la app ya da en otro lugar, o el que va a dar el día 1.
+
+1. **Fila del mes de hoy:** `x.amount` de `monthPayments()` (lo que falta; con un pago a medias, lo que falta, no la parte entera). Es el mismo número de «Pagos de este mes» y de la tarjeta grande de Hoy.
+2. **Fila del mes siguiente (M):** lo que «Pagos de este mes» va a pedir el día 1 de M si, antes de ese día, cada fila sin pagar del mes de hoy se anota con «Ya pagué» con la hoja sin tocar, y no se anota nada más. «Con la hoja sin tocar» quiere decir: el monto de la fila; los intereses del campo de `payInt` con su tope; la póliza de `insLeft`; el capital nunca más que el saldo (`payConfirm`). Se calcula corriendo **`monthPayments` con el mes M** sobre una copia de los datos con esas filas anotadas. Sin el atajo de `monthEnd`. Con 3 D no hay nada atrás, así que todas las filas sin pagar del mes de hoy están en la tarjeta.
+3. **Con el mes de hoy ya pagado,** la regla 2 da lo mismo que el mes 1 del motor con los saldos de hoy (borrador, E1 y E2). Medido para la foto: datos de ejemplo, te pagan el 24, noviembre anotado con «Ya pagué»; el 24 nov la regla da Tarjeta ₡140,000, Préstamo Popular ₡165,000 y Carro ₡215,000, y el 1 dic la app pide lo mismo (corrido en Chromium; **no es prueba**: usa el mismo código).
+4. **Lo que hace falta en el código para la regla 2:** que `monthPayments`, `monthRegular`, `d1State`, `goneOf`, `xcOf`, `recInt`, `insLeft` y `payInt` reciban el mes. Sin mes, el de hoy: nada de lo de hoy cambia.
+5. **«Hasta el {date}»** es el día antes de `paydays().next`, con `date_dm`.
+6. **Redondeo:** el de cada pantalla que ya existe (`money()` por fila). Ninguna suma se redondea dos veces.
+
+### 6bo.5 · «Recordame» (D7)
+
+1. **La primera vez** en el período: la tarjeta se va y sale el aviso corto (texto 4). Se guarda `S.nudge.ypR` = hoy + 3 días (fecha del teléfono, sin hora) y `S.nudge.ypP` = `localISO(paydays().next)`.
+2. La tarjeta no sale antes de `ypR`. Ese día o después, la primera vez que abrís Hoy, vuelve si se cumple 6bo.2 regla 3.
+3. **La segunda vez** («por última vez») vuelve con «Sí» y el botón «Todavía no» (texto 5). Ese botón la quita hasta el próximo período y guarda la marca. Lectura de quien escribe: un «Recordame» que ya no recuerda engaña.
+4. **Si el período cambia** antes de los 3 días (`ypP` distinto de `paydays().next`), `ypR` se olvida y el período nuevo empieza con la tarjeta de siempre.
+5. La app no avisa con el teléfono cerrado. «Recordame» quiere decir: vuelve cuando abrís la app ese día o después. Para que el teléfono avise ya está «Recordármelos en el calendario».
+6. **Costo dicho el 27 oct:** el día que vuelve, la tarjeta y «Tu próximo pago» pueden pedir lo mismo.
+
+### 6bo.6 · «Sí»
+
+**Con T (lo que va; D5 2 B·a con D6 «se va la tarjeta»):**
+1. La tarjeta se va (guarda la marca) y se abre la hoja «Pagos hasta el {date}» (texto 6). Es la hoja de «Pagos de este mes» con las filas de la ventana: arriba «Por pagar» y «Pagaste», después las filas, «Ya pagué» y «Recordármelos en el calendario».
+2. «Por pagar» = la suma de lo que muestran las filas sin pagar. «Pagaste» = la suma de lo anotado a las filas de la ventana. Juntas dan el total de las filas, como `mpSplit`.
+3. Cada «Ya pagué» abre la hoja de siempre **con el mes de la fila**. Si en esa hoja cambiás la fecha, manda el mes de la fila (D5, B·a): los intereses y la póliza siguen siendo los de ese mes. **En la hoja de una fila del mes siguiente, la fecha va del día 1 del mes de hoy a hoy** (`min` y `max` del campo; `okDate` lo revisa igual). Así `mes` siempre es el mes siguiente al de la fecha y la regla 7 de 6bo.7 nunca lo borra al abrir la app (Revisión A2: `cleanPays` corre en cada `load()`).
+4. **El orden:** el «Ya pagué» de una fila del mes siguiente sale cuando esa deuda no tiene ninguna fila del mes de hoy sin pagar (`monthDone`, que cuenta también el modo «cubierto»). Así el interés del adelanto se calcula sobre el saldo que queda.
+5. **Si cerrás la hoja sin anotar nada** (hueco 4a de la revisión): la tarjeta vuelve **una sola vez**, el día siguiente (fecha del teléfono), la primera vez que abrís Hoy. Trae el mismo título y las mismas cajitas, y un solo botón: «Anotar» (`pp_add`, ya existe: «Anotar» / «Log it»), que abre la misma hoja. Se guarda `S.nudge.ypS` = el día de «Sí». Vuelve solo si ninguna fila de la ventana se anotó desde ese día y si 6bo.2 regla 3 (c a f) se cumple; nunca después del fin del período. Si la volvés a cerrar sin anotar, no sale más en el período. Lo que falta se anota desde el día 1, como siempre.
+6. **Si anotaste una parte y cerrás**, la tarjeta no vuelve: lo que falta se anota desde el día 1. La hoja solo se abre desde «Sí» (o desde «Anotar» del punto 5).
+7. «¿Pagaste todo?» (6t.4) y «Sí, era todo» funcionan igual en una fila del mes siguiente, con su mes.
+8. «Deshacer» de cada pago es el de siempre.
+
+**Con K (no va; queda escrito):** «Sí» solo quita la tarjeta y guarda la marca. No abre nada ni anota nada. 6bo.6 y 6bo.7 no van; el día 1 Hoy pide los pagos como siempre.
+
+### 6bo.7 · A qué mes cuenta un pago adelantado (solo con T) · REGLA DE LA CUENTA
+
+**Cambia F1 (aprobada el 14 oct, D8).** Wilmer aceptó el cambio al elegir 2 B·a: la opción decía «Cambia una regla que aprobaste el 14 oct («La base del mes»)».
+
+1. **El campo `mes`.** Un pago anotado desde la hoja de 6bo.6 para una fila del mes siguiente guarda `mes: 'AAAA-MM'`. La fecha es la de hoy.
+2. **`mesDe(p) = p.mes || p.date.slice(0,7)`.** Cada lugar del código que agrupa o compara pagos por mes va en esta tabla, sacada del código de la v7.114 (`48424533`; Revisión A4). Lo que no está aquí no puede agrupar pagos por mes: si el código nuevo agrega uno, va primero a esta tabla.
+
+| Lugar | Cómo cuenta | Por qué |
+|---|---|---|
+| `monthRegular` | `mesDe` | La fila del mes y si está pagada. |
+| `d1State` | `mesDe` | El modo «cubierto» y lo asignado del mes. |
+| `goneOf` | `mesDe` | Las filas de deudas quitadas. |
+| `insLeft` | `mesDe` | La póliza que falta del mes. |
+| `payInt` | `mesDe` | Lo anotado del mes y la base del interés (regla 3). |
+| `k36Debts` | `mesDe` | El aviso del día 1. |
+| `monthParts`, `pm` | `mesDe` | La ✓ de «Tus deudas» en Tu mes (regla 5). |
+| `monthParts`, `paid` | fecha | Lo pagado desde el día de pago (6l R6 a). |
+| `onTimeStreak` | `mesDe` | «Al día» (regla 6; Revisión A1). |
+| `renderWiz`, `wz5_month` | `mesDe` | Un pago de noviembre no es «este mes» en el paso 5 (regla 5). |
+| `payAsk` | el mes de la fila | «¿Pagaste todo?» en una fila del mes siguiente (6bo.6 regla 7). |
+| `wiNeed` | `mesDe` | Usa la misma base de la regla 3. |
+| `monthEnd`, la base | regla 4 | El fin del mes de hoy. |
+| `monthEnd`, la guarda «¿hay pagos este mes?» | `mesDe` | `S.payments.some(p=>mesDe(p)===ym)`. Si fuera por la fecha, el 1 un adelanto no contaría como pago del mes y «Terminás» se movería con el primer pago con fecha del mes, días después (Revisión B2). |
+| logros sorpresa (`s_early`, `s_double`, `s_dec`) | fecha | Regla 6 (Revisión B1). |
+| `yearInt` | fecha | «Intereses en {año}» (regla 6). |
+| `xcOf` | fecha | «Me cayó plata extra» no se adelanta. |
+| `wizFinish` | sin cambio | Con 6bo.3 regla 7 un pago `pre` nunca lleva `mes`. |
+| `moneyTop` | no aplica | Es el ahorro, no pagos. |
+| historial, CSV | fecha | Regla 6. |
+
+La fila de una deuda quitada toma su día de la fecha del pago (`goneOf`). Con un adelanto del 30 oct, su fila de noviembre sale pagada con el día 30. Se acepta: solo pasa si quitás la deuda después de adelantar, y la fila ya está pagada.
+3. **La base del mes M (regla nueva):** el saldo de hoy más el capital de los pagos normales con `mesDe` igual a M, más el de los pagos **con `mes`** posterior a M. Un pago sin `mes` cuenta solo en el mes de su fecha, aunque su fecha sea futura (Revisión A6: un archivo de un teléfono con el reloj adelantado). Sin adelantos da lo mismo que la regla del 14 oct. Va en `monthPayments`, `monthBase`, `d1State` y la base de `payInt`.
+4. **El fin del mes de hoy** (`monthEnd`) parte del saldo de hoy más el capital de los adelantados de cada deuda. Sin esto «Terminás» se movería el día del adelanto.
+5. **6bh.2 se lee con `mesDe`:** un pago para un mes que todavía no empieza no cuenta en el mes de hoy en ninguna pantalla.
+6. **Por la fecha, como hoy:** el historial, el CSV, «Intereses en {año}», «Tus pagos de este mes» sin deudas con saldo (6l R6 a) y los logros, **menos «Al día»**. Los tres logros sorpresa van por la fecha: «Madrugador» (`s_early`), «Dos de un solo» (`s_double`) y «Diciembre con plan» (`s_dec`). Un pago adelantado el 30 no gana «Madrugador» (Choques A). Anotar el 30 oct la fila de octubre y el adelanto de noviembre puede ganar «Dos de un solo». Un adelanto del 30 nov para diciembre no gana «Diciembre con plan» (Revisión B1). Si Wilmer quiere que lo gane, es otro cambio y lo decide él.
+   - **«Al día» (`onTimeStreak`, `ontime1` a `ontime12`) usa `mesDe`.** Si fuera por la fecha, quien paga antes perdería la racha: medido con la v7.114, una Visa con pagos el 10 sep, el 10 oct y el de noviembre anotado el 30 oct da racha 2 el 15 nov y 0 el 3 dic; anotado el 1 nov da 3 y 3 (Revisión A1).
+   - **Ojo, para que Wilmer lo sepa:** un adelanto del 30 dic para enero suma sus intereses a «Intereses en 2026», aunque son de enero de 2027 (Revisión N1).
+7. **Lo que llega de un archivo** (`okFile`, `cleanPays`): `mes` vale solo si es `AAAA-MM` y es el mes siguiente al de su fecha. Si no, se borra y el pago cuenta por su fecha. Nunca rechaza el archivo.
+8. **Invariante principal:** anotar el 30 lo de noviembre desde la hoja deja el 1 de noviembre los mismos saldos, filas, «Terminás», meses que faltan, horas, «Tu lista», «Cuánto del camino llevás» y logros (menos los tres logros sorpresa de la regla 6) que anotarlo el 1 con «Ya pagué». Solo cambian la fecha guardada y el campo `mes`. **Vale con tres condiciones** (Revisión A3):
+   - a. **El mismo pago en los dos caminos:** mismo total, intereses y póliza, con la hoja sin tocar en los dos.
+   - b. **Nada más a esa deuda entre el adelanto y el día 1.** Si entre los dos días cae «Me cayó plata extra» a la misma deuda, los intereses del adelanto se quedan como se anotaron (regla A de 8e: gana el interés ya anotado). Ahí los dos caminos pueden dar distinto. Lo que sí vale: el 1 la fila de noviembre de esa deuda sale pagada y nada se pide dos veces.
+   - c. **Las demás filas del mes de hoy se anotan como dice la tarjeta.** El monto de noviembre (6bo.4 regla 2) supone que todas se pagan. Si una no se paga, el 1 la meta de lo de más puede ser otra. Entonces la app hace lo de siempre con un pago normal: si el adelanto se quedó corto, la fila dice lo que falta; si pasó la parte del mes, lo de más cuenta como F5 A y «Terminás» se puede mover **el 1**, nunca el día del adelanto (regla 9). Ejemplo de Revisión: bola de nieve, tasas en 0 %, pago al mes ₡16,000 (₡1,000 de más); A debe ₡95,000 (mínimo ₡5,000) y ya pagó octubre; B debe ₡103,000 (mínimo ₡10,000) y no ha pagado octubre. Si B paga, la meta de noviembre es B: A ₡5,000 y B ₡11,000. Si B no paga, la meta es A: A ₡6,000 y B ₡10,000. Así el adelanto de A (₡5,000) queda corto por ₡1,000 (medido con la v7.114 el 1 nov, Revisión B3).
+9. **El día del adelanto no se mueve** «Terminás», la fecha quieta ni los meses que faltan (F3 de la v7.61).
+
+10. **Lo que el texto no fijaba y decidió App al construir (11 nov, 04:40Z; ninguna cambia un texto ni una regla aprobada):**
+   - a. **«Terminás» en todos lados, no solo en `monthEnd`.** La regla 9 manda: `planEnd` y `planEndQ` (modo «cubierto» y pago de la bienvenida asignado) también parten de `balAdv`, el saldo de hoy más el capital de los adelantados. Medido antes del arreglo: en modo «cubierto», «Terminás» pasaba de 31 a 30 meses el día del adelanto.
+   - b. **El piso de F5 A en `f5Base`** usa `balAdv` por la misma razón (regla 9). Revisión lo mira.
+   - c. **La fecha en la hoja de 6bo.6.** En las filas de este mes, el campo de fecha también va del día 1 del mes de hoy a hoy. Así ninguna fila de esa hoja cuenta para un mes que no es el suyo (6bo.6 regla 3, «manda el mes de la fila»).
+   - d. **Fecha fuera de rango.** `okDate` la cambia por la de hoy y el pago se guarda, como pasa hoy con una fecha futura. No hay texto nuevo.
+   - e. **«¿Pagaste todo?» en una fila del mes siguiente** compara con el monto de esa fila (6bo.4 regla 2), el que la persona ve. No compara con `monthPayments` del mes siguiente recalculado. Los dos pueden diferir en el caso de la condición c; manda lo que la persona vio.
+   - f. **Pagos «Me cayó plata extra» y de la bienvenida (`pre`) que llegan con `mes` de un archivo:** `cleanPays` les borra `mes`. Nunca llevan `mes` (6bo.3 regla 7; `xcOf` va por la fecha).
+   - g. **Revisión K1, K2b y K3 (11 nov, 05:33Z; arreglados en 74f4c561, control de Revisión 0 de 85):** en modo «cubierto», la fecha de cada deuda (`tlData`), «Con tu plan te ahorrás» (`minVsPlan`), el mes en que termina una compra a cuotas (`cuoEndOf`) y las deudas cubiertas (`d1State`) usan `balAdv`, como «Terminás».
+   - h. **Un adelanto que deja una deuda en ₡0:** ese mismo día la deuda ya cuenta como pagada (lo que dice el plan de ella, Tu lista, logros), y el día 1 sigue igual: no rebota. No choca con la regla 9, que es para lo que sigue debiéndose. Lo que no cambia es lo del mes de hoy: su fila sigue cubierta (K3).
+   - i. **«faltan N» de las cuotas (K2a):** baja el día del adelanto (ya pagó una cuota más) y el día 1 sigue igual. Wilmer dijo que sí (11 nov 14:33:08Z, «si recomendados»). **No choca con F1 ni con la regla 9:** son dos contadores distintos. «faltan N» cuenta las cuotas que quedan por pagar (`cuoLeft`, con el saldo de hoy). «Terminás», «La próxima termina en …», la fecha quieta y los meses que faltan cuentan meses del calendario y no se mueven hasta el 1 (regla 9, con `balAdv`). Ejemplo: el 11 nov, con la cuota de noviembre pagada, «faltan 5» y «termina en abril»; al adelantar la de diciembre, «faltan 4» (enero a abril) y sigue «termina en abril». El recordatorio del calendario de esa compra tiene que seguir avisando hasta abril y no avisar la cuota ya adelantada. Una cuota adelantada **a medias** (lo pagado con ese mes no llega a la cuota) se sigue avisando ese mes (Revisión final, C1). Con un adelanto de más, ese día el calendario puede terminar un mes antes que «termina en …»: es la misma diferencia que la regla 9 ya permite hasta el 1 (Revisión final, N1).
+
+### 6bo.8 · Las dos piezas que entran con ella
+
+**a. «Día de pago» en la bienvenida (D4, 3bA; Choques A).**
+1. Va en la pantalla «¿Cuánto te llega al mes?», al lado del monto, en una fila de dos campos. Rótulo `f_payday` («Día de pago»), que ya existe.
+2. Vale un número entero de 1 a 31, escrito con dígitos (`/^[0-9]{1,2}$/` sin espacios de los lados). No se lee con `num()`: `num()` lee «-5» como 5 y «1e1» como 11.
+3. Si no vale, la bienvenida no avanza y sale `wz_err_due` («El día que toca pagar va del 1 al 31.»), que ya existe. Con el monto y el día mal, primero el error del monto.
+4. `onbFinish` guarda `payday` con ese día (hoy guarda 30 para todos, l. 2171) y `S.diaOk = true`.
+5. Recargar en la bienvenida retoma el día; un día raro en el borrador se descarta y vuelve a esa pantalla.
+6. Desde el primer día, «Hasta tu día de pago», «Por día», la quincena del PRO y «¿Ya pagaste?» usan ese día.
+
+**b. «¿Te pagan el 30?» (D5, 1 B2).**
+1. Solo con el PRO prendido. En Hoy y en Tu plata (arriba de la cajita). Una sola respuesta para las dos.
+2. Sale a quien tiene el 30 y no contestó (`S.diaOk !== true`). Botones: «Sí» (texto 2) lo deja; «Cambiar» (`r_change`, ya existe) abre «Día de pago». Guardar el 30 sin cambiarlo cuenta como respuesta.
+3. Mientras está, «¿Ya pagaste?» espera.
+4. `S.diaOk` va en `S` y en `SH_KEYS` (borrador 6.3). Contestada = `=== true`; otro valor cuenta como sin contestar y se limpia en `normPlan`.
+5. Costo que ya aceptó: sin el PRO, quien tiene el 30 viejo y cobra otro día ve «¿Ya pagaste?» el 30.
+
+### 6bo.9 · Dónde va y cómo se ve
+
+1. En Hoy, debajo de la tarjeta del pago (la pila, 6ai), donde van las de instalar y de copia (`.card.nudge`). Arriba de «Anotar un pago extra».
+2. Título (texto 1), una columna de cajitas, una por fila, y los dos botones. En cada cajita, el nombre y la fecha (`date_dm`) a la izquierda y el monto a la derecha: todos los montos en la misma columna, aunque un nombre parta en dos renglones. Ninguna cajita queda sola en una fila de dos. **Por debajo de 360 px** cada cajita va como las de siempre: nombre, monto, fecha, una debajo de la otra; los montos quedan alineados a la izquierda. Fotos: `p006-Q-dia.png` (título corto) y `p006-U-dia.png` (título largo).
+3. Mientras sale, las tarjetas de instalar y de copia esperan. No espera los 7 días entre tarjetas.
+4. Cada nombre pasa por `esc()` (regla 6). Todo texto en ES y EN (regla 7).
+5. Medido en Chromium con la maqueta (3 filas, datos de ejemplo): a 440 la tarjeta mide 371 px con el título corto y 397 con el largo; a 320, 460 y 485 px. En los dos anchos los tres montos quedan en la misma línea (a 440, borde derecho en 380 px; a 320, borde izquierdo igual), sin desborde ni página más ancha. A 320×568 la tarjeta entera no cabe en una pantalla con la pila arriba: hay que bajar. Faltan 360 y 390, de noche, en inglés y con las dos letras. **No comprobado en iPhone.**
+
+### 6bo.10 · Casos
+
+| Caso | Qué pasa |
+|---|---|
+| Recargar sin contestar | Sale otra vez |
+| Recargar después de «Recordame» | No sale hasta `ypR` |
+| «Sí» y cerrar la hoja sin anotar nada | Vuelve una vez al día siguiente, solo con «Anotar» |
+| Dos teléfonos | Cada uno pregunta por su cuenta: la marca es por teléfono. El respaldo no está en la beta (6bl.5). Un pago con `mes` viaja dentro de `S.payments` si se pasa por archivo; `S.diaOk` también |
+| Sin deudas, o todas en ₡0 | No sale |
+| La deuda ya está pagada (₡0) | No tiene fila. Si era la única, no sale |
+| Una deuda termina con la fila del mes de hoy | No tiene fila el mes siguiente; su parte pasa a las otras, como el día 1 |
+| Día de pago 31 en noviembre | El período empieza el 30; sale el 30 |
+| Día de pago 30 en febrero | Sale el 28 (29 en 2028) |
+| Te pagan el 1 | Sale el 1 con las filas reales del mes |
+| Te pagan el 15 | Sale el 15 con lo que vence del 15 al 14 del mes siguiente: puede mezclar los dos meses |
+| Algo del mes quedó sin anotar | No sale hasta que lo anotás o el día 1 (3 D) |
+| Abrís la app por primera vez en el período el 3 | Sale con lo de la ventana del mes de hoy; lo del mes anterior no |
+| PRO prendido | La tarjeta es igual. Antes va «¿Te pagan el 30?» si toca. «Por semana» y la quincena cuentan el adelanto en su mes |
+| PRO apagado | La tarjeta es igual. No sale «¿Te pagan el 30?» |
+| Datos de ejemplo | No sale |
+| «Borrar todo» | Borra la marca y `ypR` |
+| Restaurar un archivo | Las fechas de `S.nudge` de este teléfono se quedan (U3 3A) |
+| El aviso del día 1 está en pantalla | La tarjeta espera a que lo cerrés |
+
+### 6bo.11 · Lo que no cambia
+
+El motor (`simulate`, `monthSplit`) y `pruebas/mathcheck.py` en lo de hoy; `paydays()`; «Pagos de este mes» sigue siendo del mes del calendario; Ajustes guarda el día como hoy; el `.ics` no cambia (un recordatorio de algo ya adelantado puede salir: lo dice `rem_hint`, «Si cambiás tus deudas, tocalo otra vez»). **Conocido, de antes:** del día de pago al día 1, «Tu mes» cuenta las filas del mes del calendario (conflicto 7 de 6o.5). El adelanto no lo empeora: cuenta en su mes.
+
+### 6bo.12 · Las cifras y la garantía (D11)
+
+Los números de la primera columna son «cifra 1» a «cifra 8».
+
+Cada cifra lleva: una **referencia escrita por otro modelo** desde este texto, sin ver el código; una **prueba que puede fallar** (se ve fallar con la v7.113 y con su mutante); y **Revisión xhigh** de la cuenta antes de construir.
+
+| # | Cifra | Dónde | De dónde sale | ¿Nueva? |
+|---|---|---|---|---|
+| 1 | Cuáles filas y su fecha | Tarjeta, hoja | 6bo.3 | Nueva |
+| 2 | Monto de una fila del mes de hoy | Tarjeta, hoja | `monthPayments()` | Ya existe: la prueba compara las dos pantallas |
+| 3 | Monto de una fila del mes siguiente | Tarjeta, hoja | 6bo.4 regla 2 | **Nueva** |
+| 4 | «Por pagar» y «Pagaste» de la hoja | Hoja (T) | 6bo.6 regla 2 | Nueva |
+| 5 | «Intereses incluidos», póliza, «Bajó la deuda», «Horas a casa» de un adelanto | Hoja «Ya pagué» (T) | `payInt` e `insLeft` con M y la base nueva (6bo.7 regla 3) | **Nueva** |
+| 6 | Saldos, «Terminás», meses que faltan, «Tu lista», horas, «Cuánto del camino llevás», «Tu mes» (lo que te queda, tus deudas, por día, quincena del PRO) después de un adelanto | Todas | 6bo.7 | Cambia (la base nueva) |
+| 7 | «Hasta el {date}», el día de vuelta de «Recordame» | Tarjeta, aviso | 6bo.4 regla 5, 6bo.5 | Nueva |
+| 8 | Todo lo que usa el día de pago, con el día de la bienvenida | Hoy, Tu plata | `paydays()` | Entrada nueva, cuenta igual |
+
+### 6bo.13 · Lo que la prueba tiene que tener (la escribe otro agente, desde este texto)
+
+Reloj fijo, hora de Costa Rica. Cada caso falla con la v7.113 (no hay tarjeta) y con su mutante.
+1. **Cuándo sale:** el día de pago; la primera apertura después; no antes; no dos veces en el período; recargar sin contestar la trae; después de contestar no. Mutante: marca comparada con «no es» en vez de «anterior».
+2. **Cambiar el día después de contestar:** el caso del 30 al 15 de 6bo.2 regla 11. No pregunta dos veces lo mismo ni salta un pago.
+3. **«Recordame»:** el 30 oct → no sale el 31 ni el 1 nov; sale el 2 nov; ahí con «Sí» y «Todavía no»; «Todavía no» la quita hasta el próximo período; sin abrir la app hasta el 5 → sale el 5; anotás todo en esos días → no sale. Mutantes: 2 días; vuelve una tercera vez.
+3b. **«Sí» y cerrar sin anotar (6bo.6 punto 5):** vuelve al día siguiente una sola vez, solo con «Anotar»; «Anotar» abre la misma hoja; cerrada otra vez, no vuelve en el período; con un pago anotado desde «Sí», no vuelve. Mutantes: vuelve todos los días; vuelve con «Sí» y «Recordame».
+4. **Algo atrás (3 D):** la Visa de octubre sin anotar el 30 → no sale; la anotás → sale; no la anotás → sale el 1 nov con las filas reales.
+5. **Las filas (4 B):** día de pago 15 (Visa del 20 oct y Préstamo del 10 nov); día 30; día 1; día 31 en noviembre; febrero con dos filas de la misma deuda; deuda del 31 en noviembre dice 30. Mutante: `dueThisMonth` con el mes de hoy.
+6. **Montos del mes siguiente (cifra 3):** igual a lo que pide «Pagos de este mes» el día 1 (oráculo: anotar cada fila sin pagar con «Ya pagué» y leer el día 1), en estados al azar con bola de nieve y avalancha, compras a cuotas, pólizas, la deuda de la bienvenida, modo cubierto, céntimos y un pago a medias. Casos fijos del borrador que separan reglas: E13b (redondeo), E16 (tope de la hoja), E17 (deuda sin fila), E18 (pago al mes redondeado). Mutante: el atajo de `monthEnd`.
+7. **Invariante del adelanto (solo T):** anotar el 30 lo de noviembre = anotarlo el 1 (saldos, filas, «Terminás», meses, horas, «Tu lista», logros menos «Madrugador»). Mutantes: el pago cuenta por su fecha; la base sin los adelantados; `payInt` con el mes solo al abrir la hoja (E19).
+8. **El día del adelanto** no se mueven «Terminás», la fecha quieta ni los meses que faltan (E8c).
+9. **El orden:** el «Ya pagué» de noviembre de una deuda no sale con su fila de octubre a medias (E14b deja ₡833 que no se deben).
+10. **Bienvenida:** «», «0», «32», «-5», «1e1», «15,5», « 7 », «07»; error `wz_err_due`; recargar retoma el día; `onbFinish` guarda el día y la marca.
+11. **«¿Te pagan el 30?»:** solo con el PRO; en Hoy y Tu plata; una respuesta quita las dos; guardar el 30 sin tocarlo cuenta; mientras está, «¿Ya pagaste?» espera.
+12. **Sin deudas, deuda en ₡0, datos de ejemplo, Armá tu plan, el recorrido, el aviso del día 1:** no sale.
+13. **Archivos raros:** `mes` mal formado, de otro año o de dos meses después → se borra y cuenta por la fecha; el archivo entra.
+14. **Pantalla:** a 320, 360, 390 y 440, día y noche, ES y EN, las dos letras: nada fuera de pantalla; nombres con HTML no se ejecutan; paridad del diccionario.
+15. Después: `mathcheck.py`, `invariantes.py`, `hoytest.py`, `v759test.py`, `onbtest.py`, `journey.py` y las pruebas de 6ak, 6bh y 6bl, sin errores de consola.
+15b. **Logros sorpresa (B1):** la fila de octubre y el adelanto de noviembre el mismo día ganan «Dos de un solo»; un adelanto del 30 nov para diciembre no gana «Diciembre con plan».
+16. **«Al día» con un adelanto (A1):** Visa con pagos el 10 sep y el 10 oct, y noviembre adelantado el 30 oct: racha 3 el 15 nov y el 3 dic, igual que anotado el 1 nov. Mutante: `onTimeStreak` por la fecha (da 2 y 0).
+17. **La fecha en la hoja de un adelanto (A2):** el campo no deja una fecha antes del 1 del mes de hoy ni después de hoy; un pago con `{date: '2026-09-28', mes: '2026-11'}` escrito a mano en los datos pierde `mes` al recargar y cuenta por su fecha. Mutante: sin `min` en el campo.
+18. **Adelanto y «Me cayó plata extra» a la misma deuda antes del día 1 (A3 b):** el 1 la fila de noviembre sale pagada; el interés del adelanto es el anotado; nada se pide dos veces.
+19. **Adelanto con otra deuda sin su fila de este mes, bola de nieve con cambio de meta (A3 c):** el ejemplo de 6bo.7 regla 8 c, con pago al mes ₡16,000. Si B no paga octubre, el 1 la fila de A dice ₡1,000 que faltan. Al revés, lo de más cuenta como F5 A: «Terminás» no se mueve el día del adelanto y se mira el 1 nov antes de cualquier otro pago (B2). Mutante: la guarda de `monthEnd` por la fecha.
+20. **La deuda de la bienvenida (A5):** sin plan, con la deuda de la bienvenida, la tarjeta no trae fila del mes siguiente; armar el plan el 3 nov da lo mismo que hoy.
+21. **Archivo con un pago de fecha futura sin `mes` (A6):** la base del mes de hoy da lo mismo que F1.
+22. **«¿Pagaste todo?» en una fila de noviembre (A4, `payAsk`):** sale con el mes de la fila, y «Sí, era todo» la deja pagada.
+23. **Una deuda quitada después de un adelanto (A4):** su fila de noviembre sale pagada con el día 30; los totales no cambian.
+
+### 6bo.14 · Tamaño
+
+Grande. Hay cuenta nueva (cifras 3 y 5) y cambia una regla aprobada («La base del mes»), con referencia de otro modelo y Revisión xhigh antes del código. Con K pasaría a mediano: se van 6bo.6 (menos la regla K) y 6bo.7, y quedan las cifras 1, 2, 3 y 7.
+
+---
+
+## 6bn, v7.114 (11 nov) · Aguinaldo: dos errores de cuenta y el paso que se marca solo
+
+De dónde sale: Wilmer pidió el 10 nov 06:54:18Z «buen detalle en la parte y números del aguinaldo», porque la beta sale en diciembre. Inventario: `/mnt/project-files/app/aguinaldo/inventario.md`. Prueba nueva escrita aparte desde 6o.2: `pruebas/v7114/aguinaldo.py` (cfbc4e8b). Lo que pide decisión de Wilmer (el paso primero en noviembre y diciembre, el reparto W43b y el pago del mes en «A {name}») se le preguntó el 10 nov y no está en esta sección.
+
+Garantía: cada punto con cifra lleva una prueba que falla con la v7.113 y Revisión (xhigh) después de construir.
+
+### 6bn.1 · «A {name}» redondea bien la mitad (C15)
+- 6o.2 c dice `deuda = min(round(saldo), round(resto × 0,7))`. El código hace `Math.round(rest*.7)`, y la computadora guarda 45 × 0,7 como 31.4999…: da 31 en vez de 32. Pasa cuando `resto × 0,7` cae justo en ,5 (resto 45, 85, 165, 175, 325, 645…). «A {name}» sale ₡1 de menos y «Para vos» ₡1 de más; la suma sigue exacta.
+- Arreglo: la cuenta se hace con enteros, `round(resto × 7 ÷ 10)` (`resto` ya es entero). No cambia la regla; la cumple.
+- Prueba: el caso `empate_medio` de `v7114/aguinaldo.py` pasa a correr siempre. Falla con la v7.113.
+
+### 6bn.2 · Una deuda que su pago del mes deja en céntimos ya no recibe «lo de más» (C33, 8d.5, 8e.7)
+- `wiNeed` calcula lo que le falta a una deuda después de su fila del mes con el interés de «Ya pagué» (`estInterest`, al colón), y la fila sale del motor (interés al céntimo). Si el interés sube al colón, queda un resto de céntimos (por ejemplo ₡0.03) y `wiNeed` da ₡1. Entonces el aguinaldo, «Anotar un pago extra» y ¿Y si…? nombran a una deuda que el plan ya termina este mes («Chica»), solo con algunas tasas (25, 36, 40 y 42,52 % sí; 20, 30 y 49 % no).
+- Regla (la de 6t.7 punto 6 y 8e.7): **con su fila de este mes, un resto menor que ₡1 (`DEUDA_EN_CERO`) cuenta como 0.** Sin fila del mes, un resto de céntimos se sigue nombrando (H6).
+- Cambian juntas: la sugerencia del aguinaldo («A {name}»), la deuda marcada en «Anotar un pago extra», ¿Y si…? «Pongo un pago extra» (deja de decir «₡1 a Chica») y `moreNobody`. No cambian `targetDebt`, «Lo de más va a», las filas ni los montos.
+- **Lo que sí se mueve (Revisión, 11 nov, N1):** en ¿Y si…?, «Menos intereses» puede cambiar ₡1, para arriba o para abajo (3 de 1,032 estados, con ₡2,000,000). No es error: es 17c. ¿Y si…? calcula el plan después de anotar cada parte, y el ₡1 que ya no va a la deuda terminada va a la siguiente.
+- **El umbral vale 1 en las dos monedas (N2):** `DEUDA_EN_CERO` es 1. En dólares, un resto menor que $1 después de la fila del mes cuenta 0.
+- Caso de la prueba (diciembre 2026, bola de nieve, sin pagos): «Grande» ₡14,449,122.95, mínimo ₡781,087.46; «Chica» ₡99,928.03, mínimo ₡6,798.80; pago al mes ₡1,733,349.77. Con la tasa de Chica en 0, 20, 25, 30, 36, 36,5, 40, 42,52 y 49 %, «A …» dice siempre «A Grande». Falla con la v7.113 en 25, 36, 40 y 42,52 %.
+
+### 6bn.3 · Tocar el paso «Tu aguinaldo» ya no cuenta el monto del año pasado como de este año (R2-08)
+- Hoy, tocar el paso con un monto de otro año lo marca como de este año aunque la persona salga con «Atrás» sin guardar, y la sugerencia sale con el monto viejo.
+- Ahora el paso abre «Cambiar» con el campo del aguinaldo vacío (como ya pide 6o.2 para un monto de otro año) y **solo guardar un monto lo cuenta como de este año**. Con «Atrás», nada cambia y el paso sigue en Hoy.
+- Lo decidí yo y se lo conté a Wilmer el 10 nov (la regla R2-08 nunca fue aprobada). No hay texto nuevo.
+
+### 6bn.5 · «A tu ahorro» redondea bien la mitad (C15; Revisión G1, 11 nov)
+- C15 dice `ahorro = round(min(max(0, 3 × lo básico − ahorro de hoy), round(A × 0,5)))`. Con céntimos, `3 × lo básico − ahorro` puede caer justo en ,5, y la computadora guarda 159,318.5 como 159,318.4999…: da 159,318 en vez de 159,319. Es la misma causa de 6bn.1. Revisión lo midió: 1,926 de 1,001,363 casos al azar en colones. La suma de las tres filas sigue exacta. Viene de antes de la v7.114.
+- Ejemplo: lo básico ₡95,624.45, ahorro ₡127,554.85, aguinaldo ₡400,000. Hoy: «A tu ahorro ₡159,318», «Para vos ₡72,205». Con C15: ₡159,319 y ₡72,204. En dólares (lo básico $1,527.80, ahorro $2,069.90, aguinaldo $6,000) cambian «A tu ahorro» ($2,513 → $2,514) y «A {name}» ($2,441 → $2,440).
+- Arreglo: la resta se lleva a céntimos antes de redondear, `max(0, cents(3 × lo básico − ahorro))`. No cambia la regla; la cumple.
+- Prueba: los dos casos de arriba, escrita aparte. Falla con la v7.114 de `48424533`.
+
+### 6bn.6 · Pregunta abierta para Wilmer (Revisión G2, 11 nov)
+- Si el plan de este mes ya termina todas las deudas que quedan, la hoja del aguinaldo igual sugiere «A {name}» a una de ellas. ¿Y si…? en el mismo estado no ofrece «Pongo un pago extra». Pasa en 36 de 1,032 estados de Revisión. Viene de antes.
+- Opciones: como hoy, o sin la fila «A …» (solo «A tu ahorro» y «Para vos», como ya pasa con una deuda de céntimos). Recomendada: sin la fila. No hay texto nuevo, pero «Para vos» crece. No se construye sin su respuesta.
+- **Contestada por 6bn.7:** con «restando», lo que falta es 0 y la fila «A …» no sale. Ya no hace falta preguntarla.
+
+### 6bn.7 · El reparto del aguinaldo, «restando» (W43b; Wilmer, 11 nov 01:50:48Z: «Si la tomo»)
+- Wilmer aprobó el reparto que ya hacía la app (la mitad al ahorro hasta 3 meses de lo básico; del resto, 70 % a la deuda y 30 % para vos) con un cambio: **a la deuda nunca le sugiere más de lo que le queda después del pago del mes.** Antes la app podía sugerir pagar de más.
+- Regla: `deuda = min(round(saldo), round(resto × 7 ÷ 10), lo que falta)`, con «lo que falta» = `wiNeed` de esa deuda (lo que queda después de su fila de este mes, la misma cuenta de 6bn.2 y de ¿Y si…?). «Para vos» = `resto − deuda`. **Lo que sobra del tope va a «Para vos»**: no va a otra deuda ni al ahorro (así se le explicó a Wilmer antes de su sí). Desde 6bn.9 la persona puede elegir mandarlo al ahorro; sin elegir, sigue yendo a «Para vos». La suma sigue exacta.
+- Si «lo que falta» es 0 (el plan de este mes ya termina esa deuda y ninguna otra tiene falta), la fila «A {name}» no sale, como ya pasa con una deuda de céntimos. Esto contesta la pregunta G2 de 6bn.6: con «restando» la app no sugiere pagarle a una deuda que el plan termina.
+- No hay texto nuevo.
+- Prueba escrita aparte: falla con la v7.114 de `c9643d7c` (sin el tope) y con un mutante que mande lo que sobra a otra deuda o al ahorro.
+
+### 6bn.8 · En noviembre y diciembre, el paso del aguinaldo va primero (Wilmer, 11 nov 01:50:16Z: «C»)
+- Antes el paso del aguinaldo iba de último en «Próximos pasos», y Hoy muestra uno solo: si faltaba otro paso, el del aguinaldo no se veía.
+- Ahora, cuando el paso del aguinaldo está en la lista (del 1 de noviembre al 20 de diciembre, sin el monto de este año), va primero. Los demás siguen en su orden. El contador «{done} de {total}» no cambia.
+- No hay texto nuevo.
+- Prueba escrita aparte: falla con `c9643d7c`.
+
+
+### 6bn.8 b · Lo urgente arriba y el aguinaldo debajo (Wilmer, 11 nov 14:30:34Z: «q», con las fotos N, P y Q)
+- Lo que 6bn.8 escondía: del 1 de noviembre al 20 de diciembre, con el paso del aguinaldo primero y un solo paso en Hoy, «Armá tu plan» y «Tu pago no cubre los intereses» (o «apenas cubre») no salían en Hoy.
+- **Orden de la lista:** el paso del aguinaldo va después de los dos pasos urgentes («Tu pago no cubre los intereses» o «apenas cubre», y «Armá tu plan», en ese orden, como ya estaban) y antes de todos los demás.
+- **Hoy:** muestra el primer paso de la lista y, si ese no es el del aguinaldo y el del aguinaldo está en la lista, también el del aguinaldo debajo, numerados 01 y 02. Si no hay paso urgente, se ve como 6bn.8: el aguinaldo solo. Con los dos urgentes a la vez, sale el primero («no cubre») y el aguinaldo; «Armá tu plan» queda tercero y no sale en Hoy (así se vio en la foto Q, «Las dos cosas»).
+- Fuera de esas fechas, o con el aguinaldo de este año ya anotado, Hoy sigue con un solo paso (6l A).
+- El contador «{done} de {total}» no cambia. No hay texto nuevo.
+- Prueba escrita aparte: falla con la v7.114 de 6bn.8 (N) en «recién llegado», «pago que no cubre» y «las dos cosas», y con un mutante que ponga el aguinaldo primero o que muestre dos pasos sin aguinaldo.
+### 6bn.9 · «Lo que sobra»: la persona elige (Wilmer, 11 nov 01:55:36Z «ofrezcámosle a la persona si R o T por que depende de su escenario económico», y 02:11:46Z «Ok perfecto» a la forma)
+- **Cuándo sale:** en la sugerencia del aguinaldo, debajo de sus filas, cuando las dos cosas pasan: (a) a la parte de la deuda le sobra algo, `sobra = round(resto × 7 ÷ 10) − deuda` > 0 (lo que 6bn.7 o el saldo dejaron fuera; sin deudas con saldo, `deuda` es 0 y sobra todo el 70 %, así que dos pantallas iguales, sin fila «A …», se portan igual; revisor, 11 nov, hallazgo 1); y (b) al ahorro todavía le falta para 3 meses de lo básico después de su fila, `falta = max(0, cents(3 × lo básico − ahorro de hoy)) − ahorro sugerido`, redondeado, > 0.
+- **Qué es:** el rótulo «Lo que sobra» con el monto `min(sobra, falta)` a la derecha: lo que de verdad se mueve si se elige «A tu ahorro» (revisor, hallazgo 2; Revisión J1, 11 nov: con el ahorro cerca de su tope, `sobra` sola decía ₡115,500 y se movían ₡30,000) y dos botones de 44 px de alto o más: «Para vos» y «A tu ahorro» (los textos de sus filas). Uno está marcado. Tocar el otro lo marca, la sugerencia se rehace en el momento y la hoja sigue abierta.
+- **«Para vos» (R, el de siempre):** las filas son las de 6bn.7.
+- **«A tu ahorro» (T):** `pasa = min(sobra, falta)`. «A tu ahorro» suma `pasa`; «Para vos» resta `pasa`. «A {name}» no cambia. La suma sigue siendo el aguinaldo.
+- **Sin elegir:** «Para vos». La elección se guarda (`S.aguiSobra = 'fund'`; cualquier otro valor cuenta como «Para vos»). Vale para los años siguientes hasta que se cambie. Es de este teléfono: no está en `SH_KEYS`, así que no viaja por el respaldo a la pareja. Un archivo o un estado con otro valor cuenta como «Para vos» (no hace falta validarlo en `okFile`). «Borrar todo» lo borra con todo lo demás. Con «A tu ahorro» guardado pero sin el control a la vista (no sobra o al ahorro no le falta), las filas son las de 6bn.7.
+- Sobra ₡1 o más: el control sale aunque sea para mover ₡1. Se acepta (caso raro).
+- Ejemplo (5 dic 2026): lo básico ₡300,000, ahorro ₡0, aguinaldo ₡600,000, a la Tarjeta le faltan ₡94,500 después de su fila de diciembre. Con «Para vos»: ahorro ₡300,000, Tarjeta ₡94,500, para vos ₡205,500. Con «A tu ahorro»: ₡415,500, ₡94,500 y ₡90,000.
+- **Rótulo nuevo (Wilmer, 11 nov 06:01:10Z «se ve muy traducido… otro texto mas coloquial», 06:01:29Z «1 y el español cambiémoslo tamvb», 06:01:41Z «1 ok»):** «Podés ahorrar» / «You can save», con el mismo monto `min(sobra, falta)` a la derecha, como las otras filas de la sugerencia: se lee «Podés ahorrar ₡30,000». Es cierto con los dos botones: es lo que podés pasar al ahorro, lo pases o no. El grupo de botones se llama igual para el lector de pantalla. Reemplaza a «Lo que sobra» / «The rest» (abajo, historia).
+- **Texto nuevo (historia, reemplazado arriba):** «Lo que sobra» (aprobado el 11 nov 02:11:46Z) / «The rest» (la app ya dice «the rest» en `f_extra_rest`; revisor, hallazgo 3). Los botones a 320 px van en .875rem para que «To your savings» quepa en un renglón.
+- Prueba escrita aparte: falla con la app sin esto; casos con y sin deuda, ahorro lleno, sin lo básico, sobra 0, falta menor que sobra, dólares, ES y EN, 320 px; mutante: «A tu ahorro» pasa más que lo que le falta.
+
+### 6bn.4 · El spec al día
+- 6o.2 d decía que el paso sale desde «octubre»; sale del 1 de noviembre al 20 de diciembre (6f y el código). Corregido ahí.
+- Las líneas que hablan de la tarjeta del aguinaldo en Tu plata (ya no existe) quedan marcadas como historia.
+
 ## 6bl, v7.113 (10 nov) · Cierre de la beta: la cajita de la quincena, el porcentaje del camino, los meses que faltan, «Súper» sin cajita y el sitio
 
 De dónde sale: el plan de cierre de Fable (`/mnt/project-files/fable-cierre/decisiones.md`, sexta versión, y `HANDOFF-APP.md`). Wilmer contestó cuatro tarjetas el 10 nov 02:20Z (lunes 9, 8:20 p. m. en Costa Rica) y el 10 nov 02:28:02Z dijo que sí a sacar la función del respaldo del sitio y a «Súper» sin cajita en esta versión («si metelo con […]… solo quiero terminar»).
@@ -5590,7 +6191,7 @@ Lo que toca una cifra (6bl.1, 6bl.2 y 6bl.3) lleva la garantía: una referencia 
 1. **La función del respaldo sale de lo publicado** (Wilmer, 10 nov 02:28:02Z). `netlify/functions/sync.mjs` pasa a `servidor/pausa/sync.mjs`, sin cambiar su contenido (la ruta de su `import` sigue sirviendo). Netlify publica solo lo que está en `netlify/functions/`. Razones: el respaldo no va en la beta («lo del respaldo nel», 14 oct) y la función acepta paquetes sin cuenta y sin límite. Vuelve con el respaldo, con `bovedatest.mjs`. **Cambia U1:** la bóveda ya no queda publicada «lista para cuando el respaldo vuelva»; sus pruebas 1 y 2 quedan en pausa. `cal.mjs` se queda: la app la usa en `/api/cal/`.
 2. **`presupuesto.html` sale de lo publicado** (U1, 6 oct). Pasa a `borradores/presupuesto.html`, sin cambios. Error: U1 lo quitaba de `beta-prueba` en la v7.57, pero `beta-prueba` lo sigue publicando (el 10 nov, `curl -sI …/presupuesto.html` da 200). Va al registro de errores. Las cuatro pruebas que lo abren (`presupuestocheck.py`, `presupuestotest.py`, `v751/v750-1.py` y `v751/v750-3.py`) pasan a la ruta nueva.
 3. **Tres cabeceras en `netlify.toml`** (solo en `beta-prueba` y lo que sale de ella; U1 prueba 6), en `[[headers]]` con `for = "/*"` y `[headers.values]`:
-   - `X-Robots-Tag = "noindex"`: que los buscadores no guarden el enlace de prueba. **No viaja a `main`** (l. 2213).
+   - `X-Robots-Tag = "noindex"`: que los buscadores no guarden el enlace de prueba. **Desde el 11 nov también va en `main`** (Wilmer: la app no sale en Google; ver «Antes de pasar cualquier cosa a `main`»).
    - `X-Frame-Options = "DENY"`: que otra página no pueda meter la app en un marco. La app no usa marcos (cero `<iframe>` en `app/`).
    - `X-Content-Type-Options = "nosniff"`: que el navegador no adivine el tipo de un archivo.
    - La CSP no entra: la decide Wilmer.

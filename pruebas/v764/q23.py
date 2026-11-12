@@ -32,7 +32,11 @@ async def caso(nueva):
             R[f'info_{lang}_nuevos_distintos'] = malos
             R[f'ok_{lang}_nuevos_como_el_spec'] = not malos
             base = json.load(open(os.path.join(AQUI, 'textos_v763.json'), encoding='utf-8'))[lang]
-            cambiados = {k: [v, d[lang].get(k)] for k, v in base.items() if d[lang].get(k) != v and not (k in BORRADAS_V766 and k not in d[lang])}
+            # v7.114 · spec 6n.8 c (Wilmer «b», 11 nov): en dh_zero el espacio entre «en» y «cero.» (y entre «at» y «zero.») es un espacio que no parte
+            # (U+00A0); «Las palabras no cambian». Solo en esa clave se lee U+00A0 como espacio antes de comparar con la v7.63: si cambia una palabra,
+            # o si otra clave gana un espacio duro, sigue fallando. Dónde caen los renglones lo mide v765/t65-p32.py
+            visto = lambda k: (d[lang].get(k) or '').replace('\u00a0', ' ') if k == 'dh_zero' and d[lang].get(k) is not None else d[lang].get(k)
+            cambiados = {k: [v, d[lang].get(k)] for k, v in base.items() if visto(k) != v and not (k in BORRADAS_V766 and k not in d[lang])}
             R[f'info_{lang}_sin_cambio_distintos'] = cambiados
             R[f'ok_{lang}_sin_cambio_iguales_a_la_v763'] = not cambiados
             # v7.70, spec 6q.5: «px_wk_eb» («Por semana» del PRO, P1 A) es la única «px_» que vuelve

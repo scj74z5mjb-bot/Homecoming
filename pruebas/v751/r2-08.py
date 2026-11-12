@@ -4,7 +4,9 @@ CHROME=_os.environ.get('CHROME') or None
 # v7.51 · R2-08 · el paso «Tu aguinaldo» (1 de noviembre al 20 de diciembre) salía solo si el monto era 0: anotado en 2026, en 2027 no salía.
 # Ahora el monto queda con su año (S.aguiYear) y el paso vuelve al año siguiente. Si el aguinaldo es el mismo, tocar el paso lo cierra
 # (mirar el plan del aguinaldo cuenta como revisarlo): el campo no dispara «change» con el mismo monto.
-# Falla con v7.50 (caso 2) y con el parche de la ronda 1 (caso 3). Reloj fijo, zona CR, blur real (sin dispatch_event), assert, JSON.
+# Falla con v7.50 (caso 2) y con el parche de la ronda 1 (caso 3).
+# v7.114 (spec 6bn.3, Revisión P2): el caso 3 sigue la regla nueva: tocar el paso abre «Cambiar» con el campo vacío, el año queda el viejo hasta guardar y con «Atrás» nada cambia
+# (con la v7.113 el toque marcaba 2027 y traía ₡1,500,000: el caso 3 falla ahí). Antes el assert de ese caso cortaba la prueba y los casos 4 a 8 no corrían con la v7.114. Reloj fijo, zona CR, blur real (sin dispatch_event), assert, JSON.
 # v7.64 (spec L32 7c-a y 7c-b): el aguinaldo ya no está en Tu plata; vive en la hoja «Lo que te llega al mes» (#agui, debajo del ingreso). El paso «Tu aguinaldo» de Hoy abre esa hoja con el foco en el campo
 # (antes llevaba a Tu plata); el monto se guarda al salir del campo; «Atrás» (set-back) cierra la hoja. El caso 4 abre la hoja desde la fila «Te llega al mes» de Tu plata.
 # v7.66 (spec 6o.2 b y 66-Q4; Wilmer 20 oct, «2A»): la hoja es de cajitas con «Cambiar»; el campo es #sAgui y se guarda con «Guardar» (ya no al salir del campo);
@@ -57,12 +59,19 @@ async def main():
     R['2_nov_2027']=await pg.evaluate(estado)
     assert 'agui' in R['2_nov_2027']['pasos'] and R['2_nov_2027']['dom']==1 and R['2_nov_2027']['monto']==1500000,R
 
-    # 3 · el aguinaldo es el mismo: tocar el paso, mirar y volver a Hoy lo cierra, sin cambiar el monto (con el parche de la ronda 1 se quedaba pegado)
+    # 3 · (v7.114, spec 6bn.3) tocar el paso con el monto de 2026 en 2027 abre «Cambiar» con el campo VACÍO y no cuenta el monto viejo como de este año:
+    #     el año queda en 2026 hasta guardar; con «Atrás» nada cambia y el paso sigue en Hoy; solo guardar un monto (aunque sea el mismo) lo cierra
     await tocar_paso(pg)
-    R['3_hoja']=await pg.evaluate("({tab:tab,abierta:sheetOpen(),foco:document.activeElement&&document.activeElement.id,campo:document.getElementById('sAgui').value,monto:S.aguinaldo,year:S.aguiYear})")
-    assert R['3_hoja']['tab']=='today' and R['3_hoja']['abierta'] and R['3_hoja']['foco']=='sAgui' and R['3_hoja']['monto']==1500000 and R['3_hoja']['year']==2027 and R['3_hoja']['campo'].replace(' ','').replace(' ','').replace('.','').replace(',','')=='1500000',R
-    await pg.focus('#sAgui'); await pg.press('#sAgui','Tab'); await pg.wait_for_timeout(300)   # solo entrar y salir del campo
-    await escribir(pg,'1500000')                                                             # escribir el mismo monto
+    R['3_hoja']=await pg.evaluate("({tab:tab,abierta:sheetOpen(),foco:document.activeElement&&document.activeElement.id,campo:document.getElementById('sAgui')?document.getElementById('sAgui').value:null,monto:S.aguinaldo,year:S.aguiYear})")
+    assert R['3_hoja']['tab']=='today' and R['3_hoja']['abierta'] and R['3_hoja']['campo']=='' and R['3_hoja']['monto']==1500000 and R['3_hoja']['year']==2026,R
+    await a_hoy(pg)                                                                           # «Atrás» sin guardar: nada cambia
+    R['3_atras']=await pg.evaluate(estado)
+    assert 'agui' in R['3_atras']['pasos'] and R['3_atras']['dom']==1 and R['3_atras']['monto']==1500000 and R['3_atras']['year']==2026,R
+    await tocar_paso(pg)
+    await pg.focus('#sAgui'); await pg.press('#sAgui','Tab'); await pg.wait_for_timeout(300)   # solo entrar y salir del campo vacío: tampoco cuenta
+    R['3_tab_vacio']=await pg.evaluate(estado)
+    assert R['3_tab_vacio']['monto']==1500000 and R['3_tab_vacio']['year']==2026,R
+    await escribir(pg,'1500000')                                                             # escribir el mismo monto y guardar: sí cuenta como de 2027
     await a_hoy(pg)
     R['3_mismo_monto']=await pg.evaluate(estado)
     assert 'agui' not in R['3_mismo_monto']['pasos'] and R['3_mismo_monto']['dom']==0 and R['3_mismo_monto']['monto']==1500000 and R['3_mismo_monto']['year']==2027,R

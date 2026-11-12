@@ -219,7 +219,9 @@ async def n05(nueva):
     await bienvenida(pg, '100000', '20000', '900000')
     await agregar_deuda(pg, 'Tarjeta A', '50000', '10000', '30', '5', 'card')
     await ir(pg, 'debts')
-    await pg.click(f'#view .dcar-card:has(.dcar-n:has-text("{LARGO}"))'); await esperar(pg, 500)
+    # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista: la hoja de la deuda se abre desde su fila de #dList (antes, desde su tarjeta del carrusel, '.dcar-card')
+    assert await pg.locator('#view .dcar-card').count() == 0 and await pg.locator(f'#view #dList .row-btn:has(.name:has-text("{LARGO}"))').count() == 1
+    await pg.click(f'#view #dList .row-btn:has(.name:has-text("{LARGO}"))'); await esperar(pg, 500)
     await pg.click('#sheet [data-action=edit]'); await esperar(pg, 500)
     await pg.fill('#dName', 'Lo del carro'); await pg.click('[data-action=debt-save]'); await esperar(pg, 600); await cerrar_hoja(pg)
     e = await estado(pg)
@@ -309,7 +311,7 @@ async def n06(nueva):
     if R['hay_pantalla_nombre']:
         await pg.fill('#onbName', ''); await pg.click('[data-action=onb-skip]'); await esperar(pg, 400)
     for v in ('100000', '20000', '900000'):
-        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
@@ -400,7 +402,7 @@ async def n07(nueva):
     else:
         R['ok_nombre_corta_30'] = False; R['ok_nombre_sin_sacudida'] = False
     for v in ('100000', '20000', '900000'):
-        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
@@ -522,7 +524,7 @@ async def n09(nueva):
         await pg.click('#onbName'); await pg.keyboard.insert_text(raro)      # como pegar o elegir un emoji del teclado
         await pg.click('[data-action=onb-next]'); await esperar(pg, 400)
         for v in ('100000', '20000', '900000'):
-            await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+            await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
         await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
         R['revelacion'] = await pg.evaluate("document.querySelector('.onb-reveal').textContent.replace(/\\s+/g,' ')")
         R['ok_revelacion_con_el_nombre_como_texto'] = (raro + ', tu saldo es información') in R['revelacion']

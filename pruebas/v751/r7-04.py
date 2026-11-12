@@ -43,13 +43,13 @@ async def main():
       await pg.fill('#onbIn','60000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
       antes=await estado(pg); await recargar(pg); despues=await estado(pg)
       R['b2']={'antes':{k:antes[k] for k in ('step','data','eyebrow')},'despues':{k:despues[k] for k in ('onb','step','data','eyebrow','lang')},'campo':await pg.evaluate("(document.getElementById('onbIn')||{}).value")}
-      assert antes['step']==4 and antes['data']=={'debt':500000,'pay':60000,'sal':0,'name':'Ana','hw':0,'hwSup':False,'hwOther':False},R['b2']   # v7.66 · U6: el borrador lleva también las horas
+      assert antes['step']==4 and antes['data']=={'debt':500000,'pay':60000,'sal':0,'name':'Ana','hw':0,'hwSup':False,'hwOther':False,'day':''},R['b2']   # v7.114 · spec 6bo.8 a: el borrador lleva también el día de pago (vacío hasta que lo escribís); v7.66 · U6: el borrador lleva también las horas
       assert despues['onb'] and despues['step']==4 and despues['data']==antes['data'] and despues['eyebrow']==antes['eyebrow'] and R['b2']['campo']=='',R['b2']
       await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
       R['b2_atras']=await pg.evaluate("({step:onbStep,campo:document.getElementById('onbIn').value})")
       assert R['b2_atras']=={'step':3,'campo':'60,000'},R['b2_atras']
       await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
-      await pg.fill('#onbIn','950000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
+      await pg.fill('#onbIn','950000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
       await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(500)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» son 40 h (173 al mes), las horas de antes
       R['b2_final']=await pg.evaluate("({step:onbStep,horas:+document.getElementById('revealNum').dataset.roll,nombre:document.querySelector('.onb-reveal').textContent.includes('Ana')})")
       assert R['b2_final']=={'step':6,'horas':round(500000/(950000/173)),'nombre':True},R['b2_final']   # spec 6l N: el nombre se pregunta otra vez en la bienvenida
@@ -80,7 +80,7 @@ async def main():
       antes=await estado(pg); await recargar(pg); despues=await estado(pg)
       R['b4']={'antes':{k:antes[k] for k in ('onb','step','lang')},'despues':{k:despues[k] for k in ('onb','step','lang','html','langOn','data')}}
       assert antes['onb'] and antes['step']==0 and antes['lang']=='en',R['b4']
-      assert despues['onb'] and despues['step']==0 and despues['lang']=='en' and despues['html']=='en' and despues['langOn']=='Español' and despues['data']=={'debt':0,'pay':0,'sal':0,'name':'','hw':0,'hwSup':False,'hwOther':False},R['b4']
+      assert despues['onb'] and despues['step']==0 and despues['lang']=='en' and despues['html']=='en' and despues['langOn']=='Español' and despues['data']=={'debt':0,'pay':0,'sal':0,'name':'','hw':0,'hwSup':False,'hwOther':False,'day':''},R['b4']
       allerr+=errs; await ctx.close()
 
     # b5 · borrador roto o malicioso: la app arranca, el paso se acota a lo respondido, los montos raros cuentan 0, el nombre no ejecuta HTML, un idioma raro se ignora
@@ -104,7 +104,7 @@ async def main():
         await ctx.close()
       # borrador completo y válido: se retoma en el resultado, en inglés, con las horas correctas
       ctx,pg,errs=await nueva()
-      await pg.evaluate("localStorage.setItem(KEY+'.onb',JSON.stringify({s:5,d:{debt:500000,pay:60000,sal:950000,name:'Ana'},l:'en'}))"); await recargar(pg)
+      await pg.evaluate("localStorage.setItem(KEY+'.onb',JSON.stringify({s:5,d:{debt:500000,pay:60000,sal:950000,name:'Ana',day:'15'},l:'en'}))"); await recargar(pg)   # v7.114 · spec 6bo.8 a.5: un borrador sin día vuelve a la pregunta del día; este lleva el 15 para seguir midiendo lo de antes
       # v7.66 · spec 6o.3 (U6): un borrador de antes (sin horas) en el paso 5 se retoma en la pregunta de horas, no en el resultado; con «No sé» (40 h, 173 al mes) da las horas de antes
       R['b5_valido_horas']=await pg.evaluate("({onb:document.body.classList.contains('onb-mode'),step:onbStep,lang:S.lang,pregunta:document.querySelectorAll('[data-action=onb-hw]').length,rev:!!document.getElementById('revealNum')})")
       assert R['b5_valido_horas']=={'onb':True,'step':5,'lang':'en','pregunta':4,'rev':False},R['b5_valido_horas']

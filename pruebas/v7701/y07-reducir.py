@@ -11,7 +11,7 @@ Con la v7.70 falla: no hay atajo.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v7701 import (TX, AHORA_JS, base, ir, a_lista, a_carrusel, reposo, como_funciona, al_paso, muestrear, parar, esperar_que, revisar_final,  # noqa: E402
+from _v7701 import (TX, AHORA_JS, base, ir, a_lista, solo_lista, reposo, como_funciona, al_paso, muestrear, parar, esperar_que, revisar_final,  # noqa: E402
                     desplaz, paid_visible, cruce, centro, tx_app, completar, solo_este)
 
 QUIETA = ['ok_{k}paso_atajo_sale', 'ok_{k}lista_durante_el_paso', 'ok_{k}abierta_desde_que_sale', 'ok_{k}quieta', 'ok_{k}paid_a_la_vista', 'ok_{k}circulo_quieto_encima',
@@ -49,14 +49,15 @@ def revisar_quieta(R, fr, cfg, k):
 
 async def caso(nueva):
     R = {}
-    for k, desde, boton in (('a_', 'carrusel', '#tourNext'), ('b_', 'lista', '#tourSkip')):
+    # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista (se quitaron el carrusel y «Ver de a una»): a) también sale desde la lista y al
+    # terminar se queda la lista (antes, 6s.2: desde el carrusel, volvía el carrusel)
+    for k, desde, boton in (('a_', 'lista', '#tourNext'), ('b_', 'lista', '#tourSkip')):
         ctx, pg, errs = await nueva(est=base(), reducir=True)
         cfg = {'demo': 'Préstamo', 'ref': 'Tarjeta BAC', 'paid': await tx_app(pg, 'paid_btn'), 'title': TX['es']['ct_debts3_t'], 'quieta': True}
         await ir(pg, 'debts')
         await a_lista(pg)
         cfg['rest'] = await reposo(pg, cfg['demo'], cfg['ref']) or 0
-        if desde == 'carrusel':
-            await a_carrusel(pg)
+        R[f'ok_control_{k}solo_lista_6bq5b'] = await solo_lista(pg)
         R[f'ok_control_{k}abre'] = await como_funciona(pg)
         await al_paso(pg, 2)
         await muestrear(pg, dict(cfg, ms=20000))

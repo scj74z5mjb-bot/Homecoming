@@ -13,7 +13,17 @@ async def main():
     state=lambda: pg.evaluate("({onb:document.body.classList.contains('onb-mode'),onboarded:S.onboarded,step:onbStep,wiz:wiz?wiz.step:null,tab,debts:S.debts.length,dark:isDark(),view:(document.querySelector('#view h1')||{}).textContent})")
     async def toggle(label,times=2):
       before=await state()
-      for _ in range(times): await pg.click('header [data-action=theme]'); await pg.wait_for_timeout(120)
+      for _ in range(times):
+        if await pg.locator('header [data-action=theme]').is_visible(): await pg.click('header [data-action=theme]'); await pg.wait_for_timeout(120)
+        else:
+          # spec 6bq.5b 3 (M3): con las pestañas no hay botón del tema arriba; el tema se cambia en Ajustes › Tema, con clics, y se vuelve a la pestaña
+          d0=await pg.evaluate("isDark()")
+          await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300)
+          await pg.click('[data-action=set-f][data-k=theme]'); await pg.wait_for_timeout(300)
+          await pg.click(f"#sheet [data-action=theme-set][data-t={'light' if d0 else 'dark'}]"); await pg.wait_for_timeout(200)
+          await pg.click('#sheet [data-action=set-back]'); await pg.wait_for_timeout(300)
+          await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(300)
+          if (await pg.evaluate("isDark()"))==d0: fails.append((label,'Ajustes › Tema no cambió el tema'))
       after=await state()
       same=all(before[k]==after[k] for k in ['onb','onboarded','step','wiz','tab','debts','view'])
       if not same: fails.append((label,before,after))
@@ -31,10 +41,10 @@ async def main():
     await pg.fill('#onbIn','535656'); await toggle('onb-step1',1)
     R['typed_value_kept']=await pg.evaluate("document.getElementById('onbIn').value")=='535,656'
     await pg.click('#onbIn'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','64646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
-    await pg.fill('#onbIn','4646'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+    await pg.fill('#onbIn','4646'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
     R['pay_gt_salary_warned']=await pg.evaluate("document.getElementById('onbErr').textContent")
     await toggle('onb-step3',1)
-    await pg.fill('#onbIn','950000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
+    await pg.fill('#onbIn','950000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
     # v7.66 · spec 6o.3 b (U6): después de lo que te llega, la pregunta de horas (Paso 4 de 4); lo marcado se queda al cambiar el tema
     R['hours_step']=await pg.evaluate("onbStep===5&&document.querySelectorAll('[data-action=onb-hw]').length===4")
     await pg.click('[data-action=onb-hw][data-h="40"]'); await pg.wait_for_timeout(200); await toggle('onb-hours',1)

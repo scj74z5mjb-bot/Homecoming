@@ -31,10 +31,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v764 import (EST, abierta, a_pestana, abrir_ajustes, cerrar_hoja, confirmacion_abierta, esperar, estado_app, js, money, solo_este, t,  # noqa: E402
                    texto_hoja, titulo_hoja, tocar_marcado)
 
-V763 = {('es', 'A'): 'Con ₡500,000, te sugiero: ₡250,000 a tu ahorro, ₡150,000 a Visa, y ₡100,000 para vos. Diciembre también es para vivir.',
-        ('es', 'B'): 'Con ₡1,000,000, te sugiero: ₡100,000 a tu ahorro, ₡150,000 a Visa, y ₡750,000 para vos. Diciembre también es para vivir.',
-        ('en', 'A'): 'With ₡500,000, I suggest: ₡250,000 to your savings, ₡150,000 to Visa, and ₡100,000 for you. December is for living too.',
-        ('en', 'B'): 'With ₡1,000,000, I suggest: ₡100,000 to your savings, ₡150,000 to Visa, and ₡750,000 for you. December is for living too.'}
+V763 = {('es', 'A'): 'Con ₡500,000, te sugiero: ₡250,000 a tu ahorro, ₡110,000 a Visa, y ₡140,000 para vos. Diciembre también es para vivir.',
+        ('es', 'B'): 'Con ₡1,000,000, te sugiero: ₡100,000 a tu ahorro, ₡110,000 a Visa, y ₡790,000 para vos. Diciembre también es para vivir.',
+        ('en', 'A'): 'With ₡500,000, I suggest: ₡250,000 to your savings, ₡110,000 to Visa, and ₡140,000 for you. December is for living too.',
+        ('en', 'B'): 'With ₡1,000,000, I suggest: ₡100,000 to your savings, ₡110,000 to Visa, and ₡790,000 for you. December is for living too.'}
 FONDO_B = {'balance': 1100000, 'monthly': 20000, 'log': [{'id': 'f1', 'date': '2026-09-10', 'amount': 1100000}]}
 
 
@@ -45,12 +45,30 @@ def sugerencia(est, ag):
     bola, ava = min(vivas, key=lambda d: d['balance']), max(vivas, key=lambda d: d['apr'])
     assert bola['id'] == ava['id']
     fondo = min(max(0, 3 * e - f), r(ag * .5))
-    deuda = min(bola['balance'], r((ag - fondo) * .7))
+    # v7.114, 6bn.7 «restando»: a Visa nunca más de lo que le falta después de su fila del mes. Visa ₡150,000 al 40 %: interés 5,000; su fila es el mínimo
+    # 8,000 más lo de más del plan (100,000 − 63,000 de mínimos = 37,000), o sea 45,000 → le faltan 150,000 + 5,000 − 45,000 = 110,000 (a mano, no del motor)
+    falta = bola['balance'] + r(bola['balance'] * bola['apr'] / 100 / 12) - (bola['min'] + (100000 - 63000))
+    assert (bola['id'], falta) == ('c', 110000), (bola['id'], falta)
+    deuda = min(bola['balance'], r((ag - fondo) * .7), falta)
     return {'amount': money(ag), 'fund': money(fondo), 'debt': money(deuda), 'name': bola['name'], 'you': money(ag - fondo - deuda)}
 
 
 _PL = {'es': 'Con {amount}, te sugiero: {fund} a tu ahorro, {debt} a {name}, y {you} para vos. Diciembre también es para vivir.',
        'en': 'With {amount}, I suggest: {fund} to your savings, {debt} to {name}, and {you} for you. December is for living too.'}
+# v7.114, spec 6bn.7 y 6bn.9: lo que el tope de «lo que falta» deja fuera del 70 % se ofrece al ahorro, «Podés ahorrar» con min(sobra, falta del ahorro).
+# A mano, sin el modelo de arriba ni la app (lo básico ₡400,000 → 3 meses ₡1,200,000; a Visa le faltan ₡110,000):
+#   A  ₡500,000 con ₡150,000 ahorrados: ahorro 250,000, resto 250,000, 70 % = 175,000 → sobra 175,000 − 110,000 = 65,000; al ahorro le faltan 1,200,000 − 150,000 − 250,000 = 800,000 → ₡65,000
+#   A2 ₡1,000,000 (el monto nuevo de A): ahorro 500,000, resto 500,000, 70 % = 350,000 → sobra 240,000; al ahorro le faltan 550,000 → ₡240,000
+#   B  ₡1,000,000 con ₡1,100,000 ahorrados: ahorro 100,000 y queda lleno (falta 0) → el control no sale
+# Sin el tope de 6bn.7 (Visa recibe su saldo, 150,000) darían ₡25,000 y ₡200,000.
+PODES = {'A': 65000, 'A2': 240000, 'B': None}
+
+
+def podes_ok(txt, rotulo, monto):
+    """El rótulo de 6bn.9 con su monto justo después de las tres filas; sin monto esperado, el rótulo no está."""
+    return (rotulo + ' ' + money(monto)) in txt if monto is not None else rotulo not in txt
+
+
 for (_l, _c), _v in V763.items():
     _e = EST(fund=FONDO_B) if _c == 'B' else EST()
     assert _PL[_l].format(**sugerencia(_e, 1000000 if _c == 'B' else 500000)) == _v, (_l, _c)
@@ -96,7 +114,8 @@ async def caso(nueva):
             R[f'info_{k}_texto'] = txt[:400]
             R[f'ok_{k}_esta_el_aguinaldo'] = (await t(pg, 'ing_agui') + ' ' + await t(pg, 'ing_agui_when') + ' ' + money(ag)) in txt   # v7.101 · spec 6ba.9 1 d: el aguinaldo es una fila: «Aguinaldo», «llega en diciembre» debajo y el monto a la derecha (antes la cajita: rótulo, monto, línea chica)
             sg = sugerencia(EST(**{x: est[x] for x in ('debts', 'essentials')}, fund=est['fund']), ag)
-            R[f'ok_{k}_misma_sugerencia_que_la_v763'] = all(f in txt for f in await filas_esperadas(pg, sg)) and _PL[lang].format(**sg) == V763[(lang, c)]
+            R[f'ok_{k}_sugerencia_restando'] = all(f in txt for f in await filas_esperadas(pg, sg)) and _PL[lang].format(**sg) == V763[(lang, c)]
+            R[f'ok_{k}_podes_ahorrar'] = podes_ok(txt, await t(pg, 'ing_sug_left'), PODES[c])   # spec 6bn.7 y 6bn.9
             d = await pg.evaluate(js(ALAS_JS)) or {}
             R[f'ok_{k}_sin_las_alas'] = d.get('alas') is False
             if c == 'A':
@@ -114,6 +133,7 @@ async def caso(nueva):
                 R[f'info_{k}_sugerencia_nueva'] = esp
                 txt2 = plano(await texto_hoja(pg))
                 R[f'ok_{k}_sugerencia_nueva_en_la_hoja'] = await abierta(pg) and all(f in txt2 for f in esp)
+                R[f'ok_{k}_podes_ahorrar_nueva'] = podes_ok(txt2, await t(pg, 'ing_sug_left'), PODES['A2'])   # spec 6bn.7 y 6bn.9
                 await boton_hoja(pg, await t(pg, 'ob_back'))
                 st = await estado_app(pg)
                 R[f'ok_{k}_atras_sin_preguntar'] = not await confirmacion_abierta(pg) and not await abierta(pg)

@@ -1,4 +1,9 @@
-"""q02 · 6m.1 f y 6m.2 (P18; LENGUAJE 2): las cuatro cajitas de Hoy, con los mismos números que la v7.63.
+"""q02 · 6m.1 f y 6m.2 (P18; LENGUAJE 2): las cajitas de Hoy, con los mismos números que la v7.63.
+
+v7.114 · spec 6bq.5b 2 (M2, Wilmer 11 nov 04:47:55Z): Hoy lleva 2 cajitas, «Tu deuda, en horas de trabajo» (eb_hours) y «Hasta tu día de pago»
+(eb_until). Se quitaron «Ahorro de emergencia» (eb_fund) y «Se va primero» (hoy_first) o «Tu camino» (eb_way); sus cifras siguen en Progreso (lo
+mide v7114/mtest.py, m2_cajitas). Abajo, donde dice «las cuatro», «2 × 2», el ahorro o el camino, vale para las dos que quedan: lado a lado a 360 o
+más y en columna debajo de 360; y se pide que las tres que se fueron no estén en Hoy. Con la v7.113 falla: están las cuatro.
 
 Qué mide, en Hoy, con EST (390 de día y de noche, 320, 375 y 440×956, español; 390 y 440 en inglés) y con tres ejemplos de Ajustes
 («Lo de siempre», «Compras a cuotas» y «Justo»; 390, español):
@@ -28,19 +33,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v764 import (ANCHOS, EST, HOY, a_pestana, cajitas_hoy, cargar_ejemplo, color_token, dia_txt, estado_app, horas_hoy, js,  # noqa: E402
                    lo_que_te_queda, mismo_color, money, numero, pct_camino, proximo_pago, solo_este, t, tx, vivas)
 
-ORDEN = ('eb_hours', 'eb_until', 'eb_fund', 'hoy_first')   # v7.82 · spec 6w.7: la cuarta cajita es «Se va primero» (antes eb_way, el %)
+ORDEN = ('eb_hours', 'eb_until')   # v7.114 · spec 6bq.5b 2: quedan dos
+QUITADAS = ('eb_fund', 'hoy_first', 'eb_way')   # v7.114 · spec 6bq.5b 2: «Ahorro de emergencia», «Se va primero» y «Tu camino» ya no están en Hoy
 SE_FUERON = {'es': ['la hora de trabajo', 'no entran en estas horas', 'Horas a casa', 'Ver de dónde sale'],
              'en': ['per hour of work', 'they are not counted in these hours', 'Hours home', 'See how it adds up']}
 
 
 def en_2x2(c):
-    a, b, d, e = (c[k]['rect'] for k in ORDEN)
-    return abs(a[1] - b[1]) <= 1.5 and b[0] >= a[2] - 0.5 and abs(d[1] - e[1]) <= 1.5 and e[0] >= d[2] - 0.5 and d[1] >= a[3] - 0.5 and abs(a[0] - d[0]) <= 1.5
+    a, b = (c[k]['rect'] for k in ORDEN)   # v7.114 · spec 6bq.5b 2: las dos lado a lado (la 2 a la derecha de la 1, en la misma fila)
+    return abs(a[1] - b[1]) <= 1.5 and b[0] >= a[2] - 0.5
 
 
 def en_columna(c):
     rs = [c[k]['rect'] for k in ORDEN]
-    return all(abs(r[0] - rs[0][0]) <= 1.5 for r in rs) and all(rs[i + 1][1] >= rs[i][3] - 0.5 for i in range(3))
+    return all(abs(r[0] - rs[0][0]) <= 1.5 for r in rs) and all(rs[i + 1][1] >= rs[i][3] - 0.5 for i in range(len(rs) - 1))
 
 
 async def medir(pg, R, k, est, lang, W):
@@ -49,7 +55,8 @@ async def medir(pg, R, k, est, lang, W):
     R[f'ok_control_{k}_es_hoy'] = await pg.evaluate(js("return busca(view(),arg,'empieza').length>0"), await t(pg, 'eb_next')) or \
         await pg.evaluate(js("return busca(view(),arg,'empieza').length>0"), await t(pg, 'focus_done_t'))
     hay = all(c.get(x) for x in ORDEN)
-    R[f'ok_{k}_estan_las_cuatro'] = hay
+    R[f'ok_{k}_estan_las_dos'] = hay
+    R[f'ok_{k}_sin_ahorro_ni_se_va_primero_ni_camino'] = all(c.get(x) is None for x in QUITADAS)   # v7.114 · spec 6bq.5b 2
     if not hay:
         return
     its = [c[x] for x in ORDEN]
@@ -77,11 +84,7 @@ async def medir(pg, R, k, est, lang, W):
         R[f'ok_{k}_hasta_el_dia_de_pago'] = tx(lang, 'until_day', payday=dia_txt(pd.day, lang)) in tu
     else:
         R[f'ok_{k}_hasta_no_alcanza'] = (await t(pg, 'r_h_short', amount=money(-free, cur))) in tu
-    R[f'ok_{k}_ahorro'] = numero(c['eb_fund']['numero']) == est['fund']['balance'] and money(est['fund']['balance'], cur) in c['eb_fund']['texto']
-    if est['essentials'] > 0 and est['fund']['balance'] > 0:
-        suf = (await t(pg, 'sav_months', months='§')).split('§')[-1].strip()
-        R[f'ok_{k}_ahorro_con_meses_de_lo_basico'] = suf in c['eb_fund']['texto']
-    R[f'ok_{k}_se_va_primero'] = bool(__import__('re').search(r'\b20\d\d\b', c['hoy_first']['texto'])) and '%' not in c['hoy_first']['texto']   # v7.82 · 6w.7: mes corto y año de la próxima (lo exacto lo mide v782test c21)
+    # v7.114 · spec 6bq.5b 2: el ahorro y «Se va primero» ya no se leen en Hoy (siguen en Progreso; v7114/mtest.py m2_cajitas)
     vista = await pg.evaluate(js("return n(view().innerText)"))
     R[f'ok_{k}_se_fueron_las_lineas_de_las_tarjetas'] = [s for s in SE_FUERON[lang] if s in vista] == []
 

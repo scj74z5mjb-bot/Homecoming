@@ -11,6 +11,8 @@ En pantalla (datos de EST, 440 × 956, de día y de noche): en cada lugar que us
   taza: consejo de Hoy después de «Ya pagué» (#tipCard) · libreta: hoja «Debés en total» · sobre: hoja de cada deuda · recibos: tarjeta y hoja
   de los gastos del año · tarjetas: hoja de las cuotas, tarjeta «Armá tu plan» de Deudas y paso 0 de Armá tu plan · tenis: «Cuánto del camino llevás».
 Con la v7.66.7 (7b966da) falla: las seis claves tienen el dibujo de antes.
+v7.114 · spec 6bq.5b 5 (M5-2, Wilmer 11 nov: Tu plata sin dibujos): en la tarjeta de los gastos del año (#yearlyCard) los recibos ya no se ven; se pide
+eso (la imagen no ocupa lugar en pantalla) y que la tarjeta sí se vea. Los recibos siguen en la hoja del gasto del año, que se mide igual que antes.
 Escrita por quien construye (regla 12): lo esperado sale de los PNG que eligió Wilmer, no del mapa de la app.
 """
 import base64, hashlib, io, json, os, sys
@@ -62,6 +64,7 @@ LUGARES = [
     ('cards', 'paso_0_arma_tu_plan', "()=>{S.planDone=false;save(true);wizOpen();wiz.step=0;render(true);}", '.onb.wiz .onb-art img'),
     ('lamp', 'camino', "()=>shWay()", '#sheetBody .card-art img'),
 ]
+SIN_DIBUJO = {'tarjeta_gastos_del_ano': '#yearlyCard'}   # v7.114 · spec 6bq.5b 5 (M5-2): lugar → la tarjeta que sigue, sin su dibujo
 SRC = "(sel)=>{const e=document.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect(),q=getComputedStyle(e),sh=document.getElementById('sheet');return {src:e.currentSrc||e.src,ver:r.width>20&&r.height>15&&q.visibility==='visible'&&q.display!=='none',full:!!e.closest('#sheet')&&sh.classList.contains('full')}}"
 
 
@@ -98,7 +101,11 @@ async def caso(nueva):
             d_otro = dif(arr, png(clave, 'night' if hora == 'day' else 'day'))
             R[f'info_{k}'] = {'clave': clave, 'hay': bool(m), 'dif_con_el_png': round(d, 2), 'dif_con_el_otro_tema': round(d_otro, 2)}
             # v7.86 · spec 6af: en una pantalla completa el dibujo de arriba ya no se ve (Wilmer, tarjeta 1 nov 00:17:34Z); el archivo sigue siendo el aprobado
-            R[f'ok_control_{k}_se_ve'] = bool(m) and (m['ver'] != m['full'])
+            if lugar in SIN_DIBUJO:   # v7.114 · spec 6bq.5b 5: en Tu plata la tarjeta va sin dibujo
+                R[f'ok_{k}_no_se_ve_6bq5b'] = bool(m) and not m['ver']
+                R[f'ok_control_{k}_la_tarjeta_se_ve'] = await pg.evaluate("(s)=>{const c=document.querySelector(s);if(!c)return false;const r=c.getBoundingClientRect();return r.width>100&&r.height>40&&getComputedStyle(c).display!=='none'&&String(c.innerText||'').trim().length>=10}", SIN_DIBUJO[lugar])
+            else:
+                R[f'ok_control_{k}_se_ve'] = bool(m) and (m['ver'] != m['full'])
             R[f'ok_{k}_es_el_aprobado_del_tema'] = d <= TOPE and d < d_otro
             R[f'errores_{k}'] = errs
             await ctx.close()

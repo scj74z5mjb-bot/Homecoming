@@ -20,6 +20,8 @@ Casos (SOLO=id,id corre esos):
              (título y lista); «Deshacer el último pago» al final de esa hoja, debajo de la lista
   deshacer   6cb, «Deshacer el último pago»: desde la hoja, la misma confirmación que la v7.110 desde la tarjeta; «Cancelar» no cambia nada;
              «Deshacer» quita el último pago y el saldo vuelve exacto (céntimos, póliza y el redondeo `red` de 6bh.3 b), igual que la v7.110
+             v7.114 · 6bp.1 reglas 4 y 5: deudas y pagos se comparan sin `color`; el color de cada deuda (el de su puesto en la lista) se
+             comprueba aparte y no cambia al cancelar ni al deshacer
   aviso      6cb.1, a 320 y 440, día y noche, ES y EN: el aviso de logro (ach_new) con el tarrito chico a la izquierda, unos 26 × 36 px, dentro
              del alto del aviso; dura unos 4 s y otro aviso 2.6 s (performance.now, ±300 ms); con «reducir movimiento» el aviso y el tarrito no
              se mueven al aparecer (se informa si se mueven sin reducir)
@@ -432,11 +434,21 @@ async def c_deshacer(S, R):
             r = await _deshacer(pr, e, False, UNDO_ES)
             esp = antes_de({k: e[k] for k in ('debts', 'payments')}, pago)
             ini = {k: e[k] for k in ('debts', 'payments')}
-            sv = {k: v['tras'][k] for k in ('debts', 'payments')}
-            sr = {k: r['tras'][k] for k in ('debts', 'payments')}
+            # v7.114 · 6bp.1 reglas 4 y 5: la app le guarda `color` a cada deuda y el estado de la prueba no lo trae. Deudas y pagos se comparan
+            # como antes, campo por campo y al céntimo, SIN `color` (dp); el color va en su propia clave, antes y después de deshacer.
+            dp = lambda s_: {'debts': V.sin_color(s_['debts']), 'payments': s_['payments']}
+            sv, sr = dp(v['tras']), dp(r['tras'])
+            tc = v['tras_cancelar'] and dp(v['tras_cancelar'])
+            # (la app de comparación, la v7.110, no trae color: de ella solo se comparan deudas y pagos)
+            ver = V.version_app(HTML)
+            f_color = ([] if v['tras_cancelar'] is None else ['tras cancelar: ' + x for x in V.revisar_color(v['tras_cancelar']['debts'], ver)]) \
+                + ['tras deshacer: ' + x for x in V.revisar_color(v['tras']['debts'], ver)]
+            ok(R, f'color_de_cada_deuda_no_cambia_{tg}', v['tras_cancelar'] is not None and not f_color,
+               {'version_app': ver, 'tras_cancelar': v['tras_cancelar'] and [d.get('color') for d in v['tras_cancelar']['debts']],
+                'tras_deshacer': [d.get('color') for d in v['tras']['debts']], 'fallas': f_color})
             ok(R, f'misma_confirmacion_que_la_v7110_{tg}', v['confirm'] and v['confirm'] == r['confirm'] and v['confirm2'] == r['confirm2'],
                {'v7111': v['confirm'], 'v7110': r['confirm']})
-            ok(R, f'cancelar_no_cambia_nada_{tg}', v['confirm'] and v['tras_cancelar'] is not None and {k: v['tras_cancelar'][k] for k in ('debts', 'payments')} == ini,
+            ok(R, f'cancelar_no_cambia_nada_{tg}', v['confirm'] and v['tras_cancelar'] is not None and tc == ini,
                v['tras_cancelar'] and {'pagos': len(v['tras_cancelar']['payments'])})
             bal = lambda s_: {d['id']: d['balance'] for d in s_['debts']}
             ok(R, f'quita_el_ultimo_y_el_saldo_vuelve_exacto_{tg}', v['confirm2'] and sv == esp and sv == sr,

@@ -33,10 +33,13 @@ Casos (SOLO=ej25,ej40,todo,quincena,cubierto,azar):
             máx(10,000, 12,000) = 27,000, «Lo que te queda» ₡544,292 (la v7.92: ₡546,292). Controles: sin ese pago, ₡556,292 y «cubierto»; con un
             pago de ₡5,000, D = 25,000 en las dos versiones («Pagado ✓ −₡20,000», «Por pagar −₡5,000», ₡546,292).
   azar      estados al azar (semilla 793; 3, 10, 20 y 30 nov) con pagos de más, a medias, con marca, deudas quitadas, pagos «extra», pagos de la
-            bienvenida, compras a cuotas y deudas terminadas: con deudas con saldo, la suma de las filas «Tus deudas» = D de 6ak.1 (±₡1), «Lo que te
-            queda» = 600,000 − D (±₡1), «Por pagar» = lo que falta en «Pagos de este mes» (Σ round(amount) de las filas sin pagar, ±₡1, N1 de la
-            Revisión), y con el PRO la cajita «Primera» = a1 − e1 − dA con dA de 6ak.1. Sin pagos de más (controles), «Tu mes», Hoy y las cajitas
-            dicen lo mismo que la v7.92, número por número; Hoy = «Lo que te queda» siempre.
+            bienvenida, compras a cuotas y deudas terminadas: con deudas con saldo, la suma de las filas «Tus deudas» = D de 6ak.1 con 6bh.3 (una
+            fila pendiente cuenta lo pagado al colón + lo que falta), «Lo que te queda» = 600,000 − D, «Por pagar» = lo que falta en «Pagos de
+            este mes» (Σ round(amount) de las filas sin pagar, N1 de la Revisión), y con el PRO la cajita «Primera» = a1 − e1 − dA; todo exacto,
+            sin ±₡1 (K075). En los estados que modela pruebas/ref6bh.py (referencia aparte de 6bh, sin leer la app): T, las filas de «Tus deudas»,
+            «Lo que te queda» y «Por pagar» iguales a ella, al colón. Sin pagos de más (controles), «Tu mes», Hoy y las cajitas dicen lo mismo que
+            la v7.92, número por número, salvo los estados que cambia 6bh.3 (v7.109: una parte o un «Faltan» con céntimos hacia arriba), que se
+            cuentan aparte; Hoy = «Lo que te queda» siempre.
 
 Cada caso imprime un JSON con ok_* (lo nuevo: falla con la v7.92) y ok_control_* (pasan con la v7.92 y con la v7.93). Termina con assert.
 La copia de la v7.92 para comparar (los controles de «no cambia») sale de `git archive 02062f67 app` (V792=<carpeta> para otra).
@@ -49,6 +52,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', 'v790'))
 from _v790 import abrir, esperar, cerrar_recorrido, ok, resultado, es_control, async_playwright, CHROME, SOLO, FUENTE, LETRA, KEY_POR_DEFECTO  # noqa: E402,F401
 from _comun import deuda, estado, pago  # noqa: E402
+sys.path.insert(0, os.path.join(AQUI, '..'))
+import ref6bh  # noqa: E402  (referencia aparte de 6bh, escrita desde el spec sin leer la app)
 
 RELOJ = '2026-11-10T10:00:00-06:00'
 V792_COMMIT = '02062f67'
@@ -472,6 +477,18 @@ def estado_azar(r, i, hoy_dia):
     return e
 
 
+def toca_6bh3(e, Fa, Fv):
+    """¿Algún número de este estado lo cambia 6bh.3 (v7.109, K064)? Sí si una fila tiene otra parte que en la v7.92 (el piso c hacia arriba, o lo
+    que falta para terminarla), o si una fila pendiente pide más que su parte menos lo pagado al colón («Faltan» hacia arriba)."""
+    pv = {f['id']: f['plan'] for f in Fv.get('filas', [])}
+    for f in Fa.get('filas', []):
+        if f['id'] in pv and pv[f['id']] != f['plan']:
+            return True
+        if not f['paid'] and not f['gone'] and f['amount'] > max(0, f['plan'] - paidR(e, f['id'], Fa['hoy'])):
+            return True
+    return False
+
+
 def paidR(e, did, hoy_iso):
     ym = hoy_iso[:7]
     return R(sum(p['total'] for p in e['payments'] if p['debt'] == did and not p.get('extra') and p['date'][:7] == ym and p['date'] <= hoy_iso))
@@ -485,6 +502,8 @@ def modelo(e, F):
         if f['id'] in vivas and not f['gone']:
             pr = paidR(e, f['id'], F['hoy'])
             m = max(f['plan'], pr)
+            if not f['paid']:   # 6bh.3 (v7.109, K064): una fila pendiente cuenta lo pagado al colón más lo que falta («esa fila cuenta así en T»); puede pasar su parte
+                m = pr + f['amount']
             if pr > f['plan'] + 0.5 and not f['all']:
                 sobre = True
                 if (f['dia'] or 99) <= 15:
@@ -523,9 +542,9 @@ async def caso_azar(b):
     Rr = {}
     ref = v792()
     r = random.Random(793)
-    cuenta = {'estados': 0, 'con_saldo': 0, 'con_pago_de_mas': 0, 'de_mas_del_1_al_15_con_pro': 0, 'sin_pago_de_mas': 0, 'recargados': 0}
+    cuenta = {'estados': 0, 'con_saldo': 0, 'con_pago_de_mas': 0, 'de_mas_del_1_al_15_con_pro': 0, 'sin_pago_de_mas': 0, 'recargados': 0, 'con_6bh3': 0, 'con_6bh3_en_ref6bh': 0, 'en_ref6bh': 0}
     malos = {'suma_filas_D': [], 'lo_que_te_queda': [], 'por_pagar_falta': [], 'por_pagar_exacto': 0, 'cajita_primera_dA': [],
-             'hoy_igual': [], 'igual_v792_sin_de_mas': [], 'cajitas_suman': [], 'D_sin_de_mas': [], 'recargado_distinto': []}
+             'hoy_igual': [], 'igual_v792_sin_de_mas': [], 'cajitas_suman': [], 'D_sin_de_mas': [], 'recargado_distinto': [], 'distinto_ref6bh': []}
     ejemplos = []
     errores = []
     for dia in (3, 10, 20, 30):
@@ -549,16 +568,16 @@ async def caso_azar(b):
             else:
                 cuenta['sin_pago_de_mas'] += 1
             vistas = sum(abs(dinero(x.split(' ')[-1]) or 0) for x in a['deudas'])
-            if abs(vistas - M['D']) > 1:
+            if vistas != M['D']:
                 malos['suma_filas_D'].append(tag)
                 if len(ejemplos) < 6:
                     ejemplos.append({**tag, 'modelo': M, 'visto': a['deudas'], 'filas': a['F']['filas'], 'pagos': e['payments']})
-            if a['queda'] is None or abs(a['queda'] - (SAL - ESS - M['D'])) > 1:
+            if a['queda'] is None or a['queda'] != SAL - ESS - M['D']:
                 malos['lo_que_te_queda'].append(tag)
             # «Por pagar»: el monto de la fila «Por pagar» (0 si no hay) contra lo que falta en «Pagos de este mes»
             pp = [x for x in a['deudas'] if x.startswith(a['por_pagar_etq'])]
             por_pagar = abs(dinero(pp[-1].split(' ')[-1]) or 0) if pp else 0
-            if abs(por_pagar - M['falta']) > 1:
+            if por_pagar != M['falta']:
                 malos['por_pagar_falta'].append(tag)
                 if len(ejemplos) < 10:
                     ejemplos.append({**tag, 'por_pagar': por_pagar, 'falta': M['falta'], 'visto': a['deudas'], 'filas': a['F']['filas']})
@@ -569,7 +588,7 @@ async def caso_azar(b):
                 if M['sobre_1_15']:
                     cuenta['de_mas_del_1_al_15_con_pro'] += 1
                 q1 = dinero(a['cajitas'][0])
-                if q1 is None or abs(q1 - (a1 - ESS // 2 - M['dA'])) > 1:
+                if q1 is None or q1 != a1 - ESS // 2 - M['dA']:
                     malos['cajita_primera_dA'].append(tag)
                     if len(ejemplos) < 12:
                         ejemplos.append({**tag, 'cajitas': a['cajitas'], 'esperado_q1': a1 - ESS // 2 - M['dA'], 'modelo': M, 'filas': a['F']['filas']})
@@ -578,14 +597,29 @@ async def caso_azar(b):
                     malos['cajitas_suman'].append(tag)
             if a['hoy_queda'] != a['queda']:
                 malos['hoy_igual'].append(tag)
+            # 6bh.3 / 6ak.1 / 6bg.4: exacto contra ref6bh.py (referencia aparte, escrita desde el spec sin leer la app) en los estados que modela
+            R6 = ref6bh.reparto(e, a['F']['hoy'])
+            if R6['modelo']:
+                cuenta['en_ref6bh'] += 1
+                t6 = ref6bh.tu_mes(e, a['F']['hoy'], R6)
+                filas6 = [v_ for _, v_ in (t6['deudas'] or [])]
+                filas_app = [abs(dinero(x.split(' ')[-1]) or 0) for x in a['deudas']]
+                if vistas != R6['T'] or a['queda'] != t6['queda'] or por_pagar != R6['por_pagar'] or filas_app != filas6:
+                    malos['distinto_ref6bh'].append({**tag, 'T': [vistas, R6['T']], 'queda': [a['queda'], t6['queda']], 'por_pagar': [por_pagar, R6['por_pagar']],
+                                                     'filas': [filas_app, filas6]})
             if not M['sobre']:
-                if abs(vistas - M['D']) > 1:
+                if vistas != M['D']:
                     malos['D_sin_de_mas'].append(tag)
                 if bpg is not None:
                     v = await leer_estado(bpg, st)
+                    # 6bh.3 (v7.109, K064; aprobado por Wilmer el 6 nov): con céntimos, una parte o un «Faltan» puede cambiar ₡1 contra la v7.92 sin
+                    # pago de más. Esos estados no se comparan con la v7.92: los mide exacto la comparación con ref6bh.py (arriba).
+                    if toca_6bh3(e, a['F'], v['F']):
+                        cuenta['con_6bh3'] += 1
+                        cuenta['con_6bh3_en_ref6bh'] += 1 if R6['modelo'] else 0
                     keys = ('deudas', 'deudas_ok', 'total', 'cajitas', 'hoy', 'foco')
                     cf = lambda k_, x: (x[len('tu próximo pago'):] if x[:len('tu próximo pago')].casefold() == 'tu próximo pago' else x) if k_ == 'foco' and isinstance(x, str) else x   # v7.94 · spec 6al.1: solo el rótulo «Tu próximo pago» cambia de mayúsculas (revisor, hallazgo 6: el resto se compara tal cual)
-                    if any(cf(k_, a[k_]) != cf(k_, v[k_]) for k_ in keys) or a['F']['filas'] != v['F']['filas']:
+                    if not toca_6bh3(e, a['F'], v['F']) and (any(cf(k_, a[k_]) != cf(k_, v[k_]) for k_ in keys) or a['F']['filas'] != v['F']['filas']):
                         malos['igual_v792_sin_de_mas'].append(tag)
                         if len(ejemplos) < 14:
                             ejemplos.append({**tag, 'app': {k_: a[k_] for k_ in keys}, 'v792': {k_: v[k_] for k_ in keys}})
@@ -622,6 +656,9 @@ async def caso_azar(b):
     ok(Rr, 'control_sin_pago_de_mas_D_igual', not malos['D_sin_de_mas'])
     ok(Rr, 'control_sin_pago_de_mas_igual_v792', ref is not None and not malos['igual_v792_sin_de_mas'])
     ok(Rr, 'control_recargando_da_lo_mismo', not malos['recargado_distinto'])
+    ok(Rr, 'hay_estados_con_6bh3', cuenta['con_6bh3_en_ref6bh'] >= 4, cuenta)
+    ok(Rr, 'control_hay_estados_en_ref6bh', cuenta['en_ref6bh'] >= 100, cuenta)
+    ok(Rr, 'igual_ref6bh', not malos['distinto_ref6bh'])
     return Rr
 
 

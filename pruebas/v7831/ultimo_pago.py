@@ -6,6 +6,19 @@ pantalla quieta, (2) los píxeles del «Ya pagué» viejo (magenta) no salen del
 vt-focus). Donde abajo dice «transición», «vt-focus» o «vt-tip», léase esa salida. Controles nuevos: salió la copia y no se pidió ninguna startViewTransition.
 (B) pausa las animaciones de la pila (no las ::view-transition-*) y salta el plazo de 1200 ms con que la app quita la copia. Falla con la v7.90 (que aún usa
 la transición: los controles de la copia) y con copias de la v7.95 con el consejo fijo encima de las pestañas, o con un rectángulo magenta que se queda atrás.
+
+PUESTA AL DÍA (v7.114, 12 nov 2026) · spec 6bq.5b 2 (M2: «Hoy con 2 cajitas») y 6 (M5-1: Hoy sin dibujo; la tarjeta del pago baja de 412 a 343 px),
+con 6bq.5b 7 («Las pruebas viejas que buscan lo quitado se actualizan citando esta regla»): Hoy quedó más corto y, a 390×844 y 440×956, después del
+último pago el consejo (#tipCard) termina en y≈759 y ya no llega a las pestañas (764–844 a 390): el control «el consejo cruza las pestañas» daba
+falso y (1) no medía nada ahí. El control NO se quita ni se afloja: se agregan dos pantallas más bajas, del mismo ancho, donde el consejo vuelve a
+quedar detrás de las pestañas: 390×664 y 440×746 (el alto que deja Safari con sus barras en un iPhone de 844 y de 956 px de alto; medido con la
+v7.114: consejo 560–722 contra pestañas 584–664, y 590–739 contra 666–746). Ahí el control se exige igual que antes, y además que se crucen
+al menos CRUCE_MIN px de alto. En las dos pantallas altas de siempre se sigue midiendo todo lo demás ((2), la franja, la copia, la marca) y el cruce
+queda como dato (info_*_consejo_cruza_las_pestanas): con la v7.114 es falso por decisión de Wilmer, y si Hoy vuelve a crecer será cierto sin romper nada.
+Las claves de las pantallas altas no cambian de nombre (390_dia…); las bajas son 390x664_dia…, 440x746_noche…  SOLO acepta las dos formas.
+Con la v7.114: 128 de 128, con la letra del contenedor y con la angosta (el cruce mide 80 y 72,5 px con las dos). Mutante de una línea (copia de app/): `#view:has(.pila-out) #tipCard{position:relative;z-index:9999}` (el consejo
+encima de las pestañas mientras sale la copia) → fallan los 4 `*x*_cuadro_por_cuadro_consejo_no_tapa_las_pestanas` de las pantallas bajas y
+ninguno de las altas (ahí el consejo no llega a las pestañas: por eso hacían falta las bajas).
 Lo que sigue es el texto original de la v7.83.1.
 Escrita desde el texto de «### 6z.8» del spec por otro agente, sin mirar cómo está hecho el cambio (del código solo saqué selectores e ids).
 
@@ -21,7 +34,7 @@ este mes está pagado» con la transición de vistas del navegador. Durante ese 
       pago la prueba lo pinta de magenta (#FF00FF, fondo y letra, con un <style> que agrega la prueba): la foto de «antes» que toma el navegador lo
       trae magenta. Un píxel es «del botón» si min(R,B) − G ≥ MAG (sirve aunque el botón viejo esté medio transparente, de día y de noche).
       Pasa si en ningún cuadro hay más de MAXMAG píxeles del botón fuera de la caja (ensanchada 2 px por el suavizado).
-A 390×844 y 440×956 (el iPhone de Wilmer), de día y de noche. Cada combinación se mira de dos maneras. Desde el revisor del 31 oct solo (B)
+A 390×844 y 440×956 (el iPhone de Wilmer), de día y de noche (desde la v7.114, también a 390×664 y 440×746: ver arriba). Cada combinación se mira de dos maneras. Desde el revisor del 31 oct solo (B)
 tiene que pasar; (A) se informa (info_*), porque su caja va atrasada respecto de los cuadros y daba fallas sin cambio en la app:
   (A) en tiempo real: CDP Page.startScreencast (todos los cuadros que manda Chromium) desde antes de «Anotar el pago» hasta después del fin de la
       transición; cuentan los cuadros entre el inicio (startViewTransition) y el fin (transition.finished) + 34 ms. La caja de la tarjeta de cada
@@ -74,7 +87,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 APP_DIR = os.path.abspath(os.environ.get('APP_DIR') or os.path.join(AQUI, '..', '..', 'app'))
 CHROME = os.environ.get('CHROME') or next((p for p in ('/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', '/opt/pw-browsers/chromium') if os.path.exists(p)), None)
 RELOJ = '2026-10-31T10:00:00-06:00'
-TAMANOS = ((390, 844), (440, 956))
+TAMANOS = ((390, 844, False), (440, 956, False),   # las de siempre (440×956 es el iPhone de Wilmer)
+           (390, 664, True), (440, 746, True))     # v7.114 · spec 6bq.5b 2, 6 y 7 · más bajas: aquí el consejo queda detrás de las pestañas y el control se exige
+CRUCE_MIN = 40  # px de alto que el consejo y las pestañas tienen que compartir en las pantallas bajas (la franja mide 80)
 DIF = 24        # diferencia por canal para contar un píxel de la franja como cambiado
 MAXPX = 40      # píxeles cambiados permitidos en la franja por cuadro (suavizado de la mezcla)
 MAG = 40        # min(R,B) − G para decir que un píxel es del botón magenta
@@ -209,7 +224,7 @@ async def despues_quieto(pg):
     return E1, arr(await pg.screenshot())
 
 
-def controles(R, n, W, tema, E0, E1, vt, antes, desp):
+def controles(R, n, W, tema, E0, E1, vt, antes, desp, baja=True):
     def cruza(a, b):
         return bool(a and b) and a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
     oscuro_ok = E0['oscuro'] == (tema == 'dark') and ((E0['lum'] < 90) if tema == 'dark' else (E0['lum'] > 200))
@@ -218,7 +233,14 @@ def controles(R, n, W, tema, E0, E1, vt, antes, desp):
     R[f'ok_control_{n}_antes_faltaba_uno_despues_ninguno'] = isinstance(mp0, list) and isinstance(mp1, list) and len(mp0) == 3 and \
         sum(1 for x in mp0 if not x['paid']) == 1 and sum(1 for x in mp1 if not x['paid']) == 0 and \
         bool(E0['boton']) and not E1['boton'] and E1['tab'] == 'today' and not E1['hoja']
-    R[f'ok_control_{n}_consejo_cruza_las_pestanas'] = cruza(E1['tip'], E1['tabs'])
+    # v7.114 · spec 6bq.5b 2, 6 y 7 · en las pantallas bajas el control se exige (y con CRUCE_MIN px de alto en común); en las altas, Hoy ya no
+    # llega a las pestañas y queda como dato
+    comun = (min(E1['tip'][3], E1['tabs'][3]) - max(E1['tip'][1], E1['tabs'][1])) if E1['tip'] and E1['tabs'] else 0
+    R[f'info_{n}_consejo_y_pestanas'] = {'consejo': E1['tip'], 'pestanas': E1['tabs'], 'alto_en_comun': round(comun, 1)}
+    if baja:
+        R[f'ok_control_{n}_consejo_cruza_las_pestanas'] = cruza(E1['tip'], E1['tabs']) and comun >= CRUCE_MIN
+    else:
+        R[f'info_{n}_consejo_cruza_las_pestanas'] = cruza(E1['tip'], E1['tabs'])
     # v7.91 · spec 6ai.2.2: ya no hay transición de vistas (vt-focus / vt-tip). El último pago saca la tarjeta pagada como una copia quieta (.pila-out)
     # que se va hacia la derecha; el control es que esa copia salió (con su principio y su fin) y que no se pidió ninguna startViewTransition.
     R[f'ok_control_{n}_salio_la_copia_y_ninguna_transicion_de_vistas'] = bool(vt.get('t0')) and 'tf' in vt and len(vt.get('cajas') or []) >= 5 and vt.get('nvt') == 0
@@ -237,9 +259,9 @@ async def main():
     R, info, errs = {}, {}, []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME)
-        for W, H in TAMANOS:
+        for W, H, baja in TAMANOS:
             for tema in ('light', 'dark'):
-                t = f"{W}_{'noche' if tema == 'dark' else 'dia'}"
+                t = f"{W}{f'x{H}' if baja else ''}_{'noche' if tema == 'dark' else 'dia'}"
                 if SOLO and SOLO != t:
                     continue
 
@@ -270,7 +292,7 @@ async def main():
                 vt = await pg.evaluate("(k)=>({...(window.__vts[k]||{}),stop:undefined,nvt:window.__nvt})", k)
                 n_vt = await pg.evaluate("(k)=>window.__vts.length-k", k)
                 E1, desp = await despues_quieto(pg)
-                ref_estable = controles(R, n, W, tema, E0, E1, vt, antes, desp)
+                ref_estable = controles(R, n, W, tema, E0, E1, vt, antes, desp, baja)
                 cajas = vt.get('cajas') or []
                 serie, peor_f, peor_m = [], 0, 0
                 retraso = None
@@ -354,7 +376,7 @@ async def main():
                 vt = await pg.evaluate("(k)=>({...(window.__vts[k]||{}),stop:undefined,nvt:window.__nvt})", k)
                 n_vt = await pg.evaluate("(k)=>window.__vts.length-k", k)
                 E1, desp = await despues_quieto(pg)
-                ref_estable = controles(R, n, W, tema, E0, E1, vt, antes, desp)
+                ref_estable = controles(R, n, W, tema, E0, E1, vt, antes, desp, baja)
                 serie, peor_f, peor_m = [], 0, 0
                 for ms, caja, a in fotos:
                     f, ft = franja_cambiada(a, desp, E1['tabs'], E1['tip'], W, H)
