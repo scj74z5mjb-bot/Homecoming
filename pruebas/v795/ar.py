@@ -6,13 +6,22 @@ U3, v7.62), su botón «Cómo» (se busca por el texto de inst_how dentro de la 
 (inst_s1 e inst_s2) van escritos aquí, copiados de la tabla de 6ar, y la prueba exige que esa misma tabla del spec los tenga tal cual (que no se separen).
 Lo que no cambia (inst_h, inst_b, inst_s3 y sheet_ok) se lee del diccionario de la v7.94 (proto/v794: `git show`; V794=<carpeta> para usar otra).
 
-Casos (SOLO=spec,textos,medidas elige):
+PUESTA AL DÍA · v7.114 (12 nov 2026) · spec 6bo.9 regla 3: «Mientras sale ["¿Ya pagaste?"], las tarjetas de instalar y de copia esperan». Con el
+estado de esta prueba (una tarjeta con mínimo, día de pago 30, reloj 3 nov) la v7.114 muestra «¿Ya pagaste?» y la de instalar espera, así que no
+había botón «Cómo». El estado lleva ahora la marca de que ya se contestó, la misma que guarda la app (6bo.2 regla 6: «Al contestar se guarda
+`S.nudge.yp = localISO(paydays().next)`» → '2026-11-30'). Nada más cambia en textos ni medidas. Caso nuevo `espera`: sin la marca sale «¿Ya
+pagaste?» y la de instalar NO; con la marca (y se comprueba que es la fecha que calcula la app), al revés. `espera` falla con las versiones de
+antes de la v7.114, que no tienen «¿Ya pagaste?». Mutantes (copia de app/): nudgeCard sin `||ypState()` (la de instalar sale junto a «¿Ya
+pagaste?») → falla `espera`; ypState sin mirar la marca (`if(!yp||yp<next)` → `if(true)`) → fallan `espera`, `textos` y `medidas`.
+
+Casos (SOLO=spec,textos,medidas,espera elige):
   spec     la fila de la tabla de 6ar de inst_s1 e inst_s2 dice, en ES y en EN, exactamente lo que esta prueba espera.
   textos   ES y EN, 390×844 de día: la hoja de «Cómo» muestra, en este orden, inst_h (título), inst_b, inst_s1, inst_s2, inst_s3 y el botón sheet_ok;
            inst_s1 e inst_s2 son los de 6ar (texto dibujado y diccionario); inst_h, inst_b, inst_s3 y sheet_ok son los de la v7.94; los pasos viejos no salen.
   medidas  320×568, 375×667 y 440×956, día y noche, ES y EN: sin scroll horizontal (página ni hoja); cada párrafo de la hoja (y el título) entero dentro de
            la hoja a lo ancho y sin cortarse; cada paso, llevado a la vista dentro de la hoja, se ve entero; «Entendido» se alcanza (a la vista, nada lo
            tapa) y al tocarlo la hoja se cierra. Los textos se vuelven a comparar en cada tamaño.
+  espera   v7.114 · 6bo.9 regla 3: ES, 390×844 de día. Sin la marca: sale #ypCard y ninguna tarjeta con «Cómo». Con la marca: no sale #ypCard y sí la de instalar.
 Todo caso también exige cero errores de consola. ok_control_* pasan con la v7.94 y con la v7.95 (la tarjeta sale, la hoja se abre con 4 párrafos, el tema
 es el pedido, el diccionario de la v7.94 se leyó); los demás ok_* son lo nuevo y fallan con la v7.94 (los textos) o miden.
 Uso:  cd pruebas && CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python v795/ar.py [carpeta de la app]   (por defecto ../app; o APP=carpeta)
@@ -100,13 +109,18 @@ async def dic_v794(b):
 
 
 # ---------------------------------------------------------------- abrir la app y la hoja de «Cómo»
-def est_(lang, tema):
+YP_MARCA = '2026-11-30'   # v7.114 · spec 6bo.2 regla 6: `S.nudge.yp = localISO(paydays().next)`; con RELOJ (3 nov) y día de pago 30 (lista6l/_comun.estado)
+
+
+def est_(lang, tema, marca=True):
     e = estado([deuda('a', 'Tarjeta', 'card', 300000, 15000, 20, apr=30)], lang=lang, theme=tema)
     e['tips'] = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
+    if marca:   # v7.114 · spec 6bo.9 regla 3 · «¿Ya pagaste?» ya contestada: si no, la tarjeta de instalar espera y esta prueba no tiene qué medir
+        e['nudge'] = {'yp': YP_MARCA}
     return e
 
 
-async def abrir(b, W, H, lang, tema):
+async def abrir(b, W, H, lang, tema, marca=True):
     o = dict(viewport={'width': W, 'height': H}, device_scale_factor=2, is_mobile=True, has_touch=True, user_agent=IPHONE_SAFARI,
              locale='en-US' if lang == 'en' else 'es-CR', timezone_id='America/Costa_Rica', service_workers='block',
              reduced_motion='reduce', color_scheme=tema)
@@ -115,7 +129,7 @@ async def abrir(b, W, H, lang, tema):
     pg = await ctx.new_page(); errs = []; vigilar(pg, errs)
     await pg.clock.set_fixed_time(RELOJ)
     await pg.goto(BASE + '/manifest.webmanifest')
-    await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [KEY_POR_DEFECTO, json.dumps(est_(lang, tema), ensure_ascii=False)])
+    await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [KEY_POR_DEFECTO, json.dumps(est_(lang, tema, marca), ensure_ascii=False)])
     await pg.goto(BASE + '/index.html')
     await pg.wait_for_function("()=>{const v=document.getElementById('view');return v&&v.children.length>0}")
     await esperar(pg, 600)
@@ -280,8 +294,34 @@ async def c_medidas(b):
     return R
 
 
+# ================================================================ espera · v7.114, spec 6bo.9 regla 3
+ESPERA_JS = r"""(como)=>{const n=s=>(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
+  const vis=x=>x.getBoundingClientRect().height>0;const cs=[...document.querySelectorAll('#view .nudge')].filter(vis);
+  const yp=document.querySelector('#view #ypCard');const g=f=>{try{return f()}catch(e){return null}};
+  return {tab:g(()=>tab),nudges:cs.map(x=>x.id||'(sin id)'),ypCard:!!yp&&vis(yp),
+    como:[...document.querySelectorAll('#view button')].filter(vis).some(x=>n(x.textContent)===como),
+    instCard:cs.some(x=>n(x.innerText).includes(n(g(()=>I18N[S.lang].inst_card)||'\u0000'))),
+    marca:g(()=>S.nudge&&S.nudge.yp)||null,proximo:g(()=>localISO(paydays().next))}}"""
+
+
+async def c_espera(b):
+    """6bo.9 regla 3: «Mientras sale, las tarjetas de instalar y de copia esperan». Y 6bo.2 regla 10: «Recargar después de contestar: no sale»."""
+    R = {}
+    ctx, pg, errs = await abrir(b, 390, 844, 'es', 'light', marca=False)
+    a = await pg.evaluate(ESPERA_JS, COMO['es']); R['info_espera_sin_marca'] = a
+    ok(R, 'espera_sin_marca_sale_ya_pagaste_y_la_de_instalar_espera', a['tab'] == 'today' and a['marca'] is None and a['ypCard'] and a['nudges'] == ['ypCard'] and
+       not a['como'] and not a['instCard'], a)
+    fin(R, errs, 'espera_sin_marca'); await ctx.close()
+    ctx, pg, errs = await abrir(b, 390, 844, 'es', 'light')
+    c = await pg.evaluate(ESPERA_JS, COMO['es']); R['info_espera_con_marca'] = c
+    ok(R, 'espera_la_marca_es_la_que_guarda_la_app', c['marca'] == YP_MARCA and c['proximo'] == YP_MARCA, [c['marca'], c['proximo'], YP_MARCA])
+    ok(R, 'espera_con_marca_no_sale_ya_pagaste_y_sale_la_de_instalar', c['tab'] == 'today' and not c['ypCard'] and len(c['nudges']) == 1 and c['como'] and c['instCard'], c)
+    fin(R, errs, 'espera_con_marca'); await ctx.close()
+    return R
+
+
 # ================================================================ correr
-CASOS = [('spec', c_spec), ('textos', c_textos), ('medidas', c_medidas)]
+CASOS = [('spec', c_spec), ('textos', c_textos), ('medidas', c_medidas), ('espera', c_espera)]
 
 
 async def correr():
