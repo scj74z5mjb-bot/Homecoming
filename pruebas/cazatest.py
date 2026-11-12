@@ -247,7 +247,7 @@ async def op_pay(pg, e, M, extra=False):
         if ty == 'cuotas':
             tot = min(tot, bal)   # v7.58 · arreglo 9 (6l S): en una compra a cuotas «Ya pagué» no deja anotar más que el saldo (la hoja avisa y no guarda)
         it = 0 if r.random() < .6 or ty == 'cuotas' else rnd_amount(r, M.cur, 0, tot * .3)
-        await pg.evaluate("""a=>{H.click('pay',{id:a.id,amount:a.t});if(document.getElementById('pInt'))H.set('pInt',a.i);H.q('[data-action=pay-confirm]');{const pa=document.querySelector('#sheet [data-action=pay-all][data-v="0"]');if(pa)pa.click();}S.payments.forEach(p=>{delete p.pre;});}""", {'id': did, 't': s(tot), 'i': s(it)})   # v7.70.2 · spec 6t.4 B: si sale «¿Pagaste todo?», «No, me falta pagar» (lo de antes; el modelo no lleva la marca all:1). v7.59: el modelo es anterior a 6l S D1 (un pago antes del plan marcado pre:1 cubre el mes o pregunta «¿A qué deuda fue?»); D1 lo prueban v759test.py y mathcheck.py. Aquí el pago cuenta como siempre
+        await pg.evaluate("""a=>{H.click('pay',{id:a.id,amount:a.t});if(document.getElementById('pInt'))H.set('pInt',a.i);H.q('[data-action=pay-confirm]');{const pa=document.querySelector('#sheet [data-action=pay-all][data-v="0"]');if(pa)pa.click();}S.payments.forEach(p=>{delete p.pre;});dropOnb();save();}""", {'id': did, 't': s(tot), 'i': s(it)})   # v7.70.2 · spec 6t.4 B: si sale «¿Pagaste todo?», «No, me falta pagar» (lo de antes; el modelo no lleva la marca all:1). v7.59: el modelo es anterior a 6l S D1 (un pago antes del plan marcado pre:1 cubre el mes o pregunta «¿A qué deuda fue?»); D1 lo prueban v759test.py y mathcheck.py. Aquí el pago cuenta como siempre
         await wait(pg, 320); await close_sheets(pg)
         pr = tot - it
         k = min(pr, bal)
@@ -261,6 +261,8 @@ async def op_pay(pg, e, M, extra=False):
     if abs(last['total'] - p['total']) > .011 or abs(last['interest'] - p['interest']) > .011 or abs(last.get('ins', 0) - p['ins']) > .011:
         e.D('info_pago_registro' if getattr(C_SELF, 'SYNC', False) else 'pago_registro', modelo=dict(p), app=last)
     p.update(total=last['total'], interest=last['interest'], ins=last.get('ins', 0), date=last['date'], extra=bool(last.get('extra')))
+    if last.get('pre'): p['pre'] = 1   # K-2 a (v7.114): lo pagado antes de armar el plan (pre:1) cuenta aparte en la proporción. Hoy no llega ninguno: «Ya pagué» de arriba borra la marca
+    # y, desde la v7.114, vuelve a correr dropOnb() y guarda, porque la app ya había calculado el pago de «Faltan de anotar» con la marca puesta (esa regla la prueban v7114/onb_k2a.py y mathcheck.py)
     M.pays.append(p)
     k = Mo.principal(p)
     if kind == 'own':

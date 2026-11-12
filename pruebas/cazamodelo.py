@@ -94,10 +94,18 @@ class Modelo:
         paid = sum(principal(p) for p in pays if p['debt'] == self.onb_id)
         gone = sum(principal(p) for p in pays if p['debt'] != self.onb_id and p['debt'] not in ids)
         left = self.o0 - paid
+        # spec 6l K-2 a, «Cambia en la v7.114» (Wil, 11 nov): la proporción es la de lo que falta ANOTAR, no la del saldo que le queda.
+        # L = o0 − lo que le pagaste antes de armar el plan (pagos con pre:1, 6l S); arriba va L − anotado − pagado a quitadas.
+        # Lo que le pagaste después de armar el plan no entra: no le baja el pago.
+        L = self.o0 - sum(principal(p) for p in pays if p['debt'] == self.onb_id and p.get('pre'))
+        self._k2a = (max(0, L - got - gone), L)
         return cents(left - got - gone), left
 
     def pago(self, rem, left):
-        x = self.m0 * rem / left
+        """pago = min(saldo, redondeo(m0 × (L − anotado − pagado a quitadas) ÷ L)); antes de la v7.114 era m0 × saldo ÷ (o0 − todo lo que le pagaste).
+        Usa lo que dejó la última llamada a falta() (siempre van en pareja)."""
+        arriba, L = self._k2a
+        x = self.m0 * arriba / L if L > 0 else 0
         x = round_half_up(x) if self.cur == '₡' else cents(x)
         return min(x, rem)
 
