@@ -47,6 +47,11 @@ Cómo se ve fallar (copias en /tmp, nunca en el repo; `python k2a_f1.py /carpeta
   · mutante 2 · `cuoEndOf` sin `balAdv` («La próxima termina en» pasa de abril a marzo el día del adelanto): falla b_adelanto_pantallas (ES y EN).
   · C1 · la app de origin/proto/v7114-int (283132b9…2c392289, con 88ab05bf y sin 138b78d0): fallan f_a_medias_calendario y f_a_medias_1_dic (ES y EN):
     con ₡10,000 de diciembre el .ics sale con DTSTART 5 ene 2027 y COUNT 5 (enero a mayo); los otros 15 casos pasan (g_dos_partes también: esa app ya saltaba el mes con cualquier pago). Con 138b78d0: 19 de 19.
+v7.114 · spec 6bs (N3 y N5; puesta al día el 12 nov): el ARCHIVO ya no trae un solo aviso por compra: el mes a medias y el último pago más corto van en
+avisos aparte, sin RRULE, con su monto (6bs.3). `leer_ics` JUNTA todos los avisos de la compra (el primero, cuántos pagos avisa en total y sus meses), así
+que lo que cada caso espera del calendario no cambia: f_a_medias_* sigue pidiendo 5 dic y 5 pagos, de diciembre a abril, en el archivo y en la suscripción
+(que sigue con un solo aviso), y además que el archivo traiga diciembre aparte con «₡10,000» y enero a abril con COUNT 4 y «₡20,000».
+  · mutante 6bs · «faltan N» sin contar el mes a medias (`a?a+(rest>.005` → `a?(rest>.005`, sobre c527d4ec): fallan los 4 f_a_medias_* (ES y EN).
 Medido con la app de 7c49c4c0 (11 nov): pantallas en verde; b_adelanto_calendario en ROJO en ES y EN: con la de diciembre adelantada el .ics de la compra sale
 con DTSTART 5 dic 2026 y COUNT 4 (avisa diciembre, ya pagada, y termina en marzo) y el spec pide DTSTART 5 ene 2027 y COUNT 4 (enero a abril). No se arregla aquí.
 Reloj fijo. Usa assert (correr_casos). SOLO=caso corre uno.
@@ -84,19 +89,21 @@ def ruido(errs):
     return [x for x in sin_errores(errs) if 'ERR_INSUFFICIENT_RESOURCES' not in x]
 
 
+from ref_6bs import avisos_ics  # noqa: E402  (spec 6bs.3: todos los avisos de una deuda, también los aparte de un solo mes)
+
+
 def leer_ics(ics, id='t'):
-    """El aviso de la deuda `id` en el calendario: {dtstart, count, meses: ['2026-12', …]} (None si no trae aviso)."""
-    plano = re.sub(r'\r\n[ \t]', '', ics or '')
-    for ev in plano.split('BEGIN:VEVENT')[1:]:
-        if f'UID:homecoming-{id}@' not in ev:
-            continue
-        ds = re.search(r'DTSTART:(\d{4})(\d{2})(\d{2})', ev)
-        cn = re.search(r'RRULE:[^\r\n]*COUNT=(\d+)', ev)
-        y, m = int(ds.group(1)), int(ds.group(2))
-        n = int(cn.group(1)) if cn else None
-        meses = [f'{y + (m - 1 + i) // 12}-{(m - 1 + i) % 12 + 1:02d}' for i in range(n or 0)]
-        return {'dtstart': ''.join(ds.groups()), 'count': n, 'meses': meses}
-    return None
+    """Lo que el calendario avisa de la deuda `id`, JUNTANDO todos sus avisos (spec 6bs.3: en el archivo, el mes a medias y el último pago más corto van en
+    avisos aparte): {dtstart: el primero, count: cuántos pagos avisa en total, meses: ['2026-12', …] en orden}. None si no trae aviso. Con un solo aviso
+    (la suscripción, o el archivo sin nada a medias) da lo mismo que antes. Un mes avisado dos veces sale dos veces en `meses` (y la cuenta no cuadra)."""
+    A = avisos_ics(ics, id)
+    if not A:
+        return None
+    if any(a['rrule'] and a['count'] is None for a in A):          # un RRULE sin COUNT no termina nunca: no se puede juntar
+        a = A[0]
+        return {'dtstart': a['dtstart'], 'count': None, 'meses': []}
+    meses = sorted(m for a in A for m in a['meses'])
+    return {'dtstart': min(a['dtstart'] for a in A), 'count': len(meses), 'meses': meses}
 
 
 async def n_de(pg, clave, texto):
@@ -141,7 +148,10 @@ async def leer(nueva, pg, lang, id='t', nombre='Tele'):
     L['faltan_cambiar'] = int(v) if v and v.isdigit() else v
     await cerrar_hoja(pg); await cerrar_hoja(pg)
     # --- el calendario: el archivo y el de suscripción
-    L['cal'] = leer_ics(await pg.evaluate("()=>remindersICS()"), id)
+    _archivo = await pg.evaluate("()=>remindersICS()")
+    L['cal'] = leer_ics(_archivo, id)
+    # spec 6bs.3 (N5): el archivo, aviso por aviso: [DTSTART, COUNT o None (aviso aparte, sin RRULE), el monto que dice]
+    L['cal_avisos'] = [[a['dtstart'], a['count'] if a['rrule'] else None, (re.search(r'₡[\d,]+', a['desc'] or '') or [None])[0]] for a in avisos_ics(_archivo, id)]
     L['cal_sub'] = leer_ics(await pg.evaluate("()=>remindersICS(true)"), id)
     # --- lo que el motor dice (solo para informar y para la cuenta del calendario; lo que manda es la pantalla)
     L['motor'] = await pg.evaluate("""(id)=>{const d=S.debts.find(x=>x.id===id),mp=monthPayments(),k=cuoEndOf(d,mp);const dia=Math.min(d.due,new Date(today().getFullYear(),today().getMonth()+1,0).getDate());
@@ -424,6 +434,8 @@ async def e_una_sola_compra(nueva):
 # ---------------------------------------------------------------- Revisión final C1: la cuota adelantada a medias, y entera en dos partes
 DIC_A_ABR = {'dtstart': '20261205', 'count': 5, 'meses': ['2026-12', '2027-01', '2027-02', '2027-03', '2027-04']}          # 10 i: a medias, se sigue avisando ese mes
 ENE_A_ABR = {'dtstart': '20270105', 'count': 4, 'meses': ['2027-01', '2027-02', '2027-03', '2027-04']}                     # 10 i: adelantada entera
+# spec 6bs.3 punto 1 (N5): en el ARCHIVO, diciembre a medias va en un aviso aparte (sin RRULE) con lo que falta de ese mes, y enero a abril en el de siempre
+MEDIAS_ARCHIVO = [['20261205', None, '₡10,000'], ['20270105', 4, '₡20,000']]
 MEMO2 = {}
 
 
@@ -459,6 +471,8 @@ def f_a_medias_calendario(lang):
         R['ok_cal_sigue_avisando_diciembre'] = bool(b['cal']) and b['cal']['meses'][:1] == ['2026-12']
         R['ok_cal_ultimo_aviso_en_abril_no_en_mayo'] = bool(b['cal']) and b['cal']['meses'][-1:] == ['2027-04']
         R['ok_cal_archivo_5_dic_con_5_avisos'] = b['cal'] == DIC_A_ABR
+        R['info_archivo_aviso_por_aviso'] = b['cal_avisos']
+        R['ok_cal_archivo_diciembre_aparte_con_lo_que_falta'] = b['cal_avisos'] == MEDIAS_ARCHIVO          # spec 6bs.3 punto 1 (N5)
         R['ok_cal_suscripcion_5_dic_con_5_avisos'] = b['cal_sub'] == DIC_A_ABR
         R['ok_faltan_5_en_los_cuatro_lugares'] = list(cuatro(b).values()) == [5, 5, 5, 5]          # queda media cuota de diciembre: 5 pagos por hacer
         R['ok_proxima_termina_sigue_en_abril'] = b['proxima'] == ABRIL[lang] == a['proxima']
@@ -480,6 +494,8 @@ def f_a_medias_1_dic(lang):
         R['ok_sigue_siendo_media_cuota'] = (HOY, '2026-12', 10000) in [tuple(p) for p in c['pagos']] and c['saldo'] == 90000
         R['ok_la_fila_de_diciembre_dice_lo_que_falta_10000'] = bool(X['fila_1_dic']) and monto(X['fila_1_dic'][0]) == 10000 and X['fila_1_dic'][1] is False          # regla 8 c
         R['ok_cal_archivo_5_dic_con_5_avisos'] = c['cal'] == DIC_A_ABR
+        R['info_archivo_aviso_por_aviso'] = c['cal_avisos']
+        R['ok_cal_archivo_diciembre_aparte_con_lo_que_falta'] = c['cal_avisos'] == MEDIAS_ARCHIVO          # spec 6bs.3 punto 1 (N5)
         R['ok_cal_suscripcion_5_dic_con_5_avisos'] = c['cal_sub'] == DIC_A_ABR
         R['ok_faltan_5_en_los_cuatro_lugares'] = list(cuatro(c).values()) == [5, 5, 5, 5]
         R['ok_proxima_termina_en_abril'] = c['proxima'] == ABRIL[lang]

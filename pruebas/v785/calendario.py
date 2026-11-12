@@ -430,9 +430,26 @@ async def caso_iphone(b, R):
         top = e[:e.index('BEGIN:VALARM')] if 'BEGIN:VALARM' in e else e
         desc_ev += [x[len('DESCRIPTION:'):] for x in top if x.startswith('DESCRIPTION:')]
     R['i_desc'] = sorted(set(desc_ev))
-    R['ok_i_desc_cal_desc'] = len(deu) == len(activas) and desc_ev and all(x == TX['cal_desc'][0] for x in desc_ev) and len(desc_ev) == len(deu)
-    R['ok_i_avisos_2d_y_mismo_dia'] = all('TRIGGER:-P2D' in e and 'TRIGGER:PT0M' in e and any(x.startswith('RRULE:') for x in e) for e in deu)
-    R['ok_i_dia_de_pago'] = len(ev) == len(activas) + 1
+    # v7.114 · spec 6bs.9 (12 nov): cada aviso de deuda lleva RRULE, SALVO el aviso aparte de una compra a cuotas con este mes sin cerrar y el siguiente ya
+    # adelantado entero: ese es de un solo mes (UID homecoming-<id>-<AAAAMM>@homecoming.app, DTSTART en ese mes), va antes del aviso con RRULE de la misma
+    # compra (UID homecoming-<id>@homecoming.app, que empieza después) y, como todos, dice `cal_desc` sin monto. Cualquier otro aviso sin RRULE sigue fallando.
+    def _uid(e):
+        return next((x[4:] for x in e if x.startswith('UID:')), '')
+    def _ds(e):
+        return next((x.split(':', 1)[1][:6] for x in e if x.startswith('DTSTART')), '')
+    con_rrule = {_uid(e): _ds(e) for e in deu if any(x.startswith('RRULE:') for x in e)}
+    def _aparte_6bs9(e):
+        m = re.fullmatch(r'homecoming-(.+)-(\d{6})@homecoming\.app', _uid(e))
+        if not m or any(x.startswith('RRULE:') for x in e):
+            return False
+        d = next((d for d in activas if d['id'] == m.group(1)), None)
+        sig = con_rrule.get(f'homecoming-{m.group(1)}@homecoming.app')
+        return bool(d) and d.get('type') == 'cuotas' and _ds(e) == m.group(2) and bool(sig) and sig > m.group(2)
+    aparte = [e for e in deu if _aparte_6bs9(e)]
+    R['i_avisos_aparte_6bs9'] = [_uid(e) for e in aparte]
+    R['ok_i_desc_cal_desc'] = len(deu) == len(activas) + len(aparte) and desc_ev and all(x == TX['cal_desc'][0] for x in desc_ev) and len(desc_ev) == len(deu)
+    R['ok_i_avisos_2d_y_mismo_dia'] = all('TRIGGER:-P2D' in e and 'TRIGGER:PT0M' in e and (any(x.startswith('RRULE:') for x in e) or _aparte_6bs9(e)) for e in deu)
+    R['ok_i_dia_de_pago'] = len(ev) == len(activas) + len(aparte) + 1
     R['i_montos_hallados'] = montos_ausentes(ics, datos)
     R['ok_i_sin_montos'] = not R['i_montos_hallados'] and (llave or 'x') not in ics
     R['i_props_fuera'] = sorted({prop(x) for x in L} - PROPS)

@@ -373,10 +373,12 @@ async def main():
     # Lo que falta es del mes que viene en todas partes: Hoy no avisa, y la hoja, el .ics, el motor y el paso 5 dicen noviembre. Al anotar la otra mitad queda en cero y Hoy avisa.
     # Si la otra mitad no se anota, en noviembre todo dice noviembre y Hoy avisa. En español y en inglés.
     ICS2="(n=>{const ev=remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1);return (ev.find(x=>x.includes('SUMMARY:Pagar '+n)||x.includes('SUMMARY:Pay '+n))||'').split('\\r\\n').filter(l=>l.startsWith('DTSTART:')||l.startsWith('RRULE:')).join(' ');})"   # como ICS, también en inglés («Pay …»)
+    # v7.114 · spec 6bs.3 (N5): todos los avisos de la compra en el archivo, con UID, RRULE y DESCRIPTION sin los escapes del .ics
+    ICS3="(n=>remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1).filter(x=>x.includes('SUMMARY:Pagar '+n)||x.includes('SUMMARY:Pay '+n)).map(x=>x.split('BEGIN:VALARM')[0].split('\\r\\n').filter(l=>/^(UID|RRULE|DESCRIPTION):/.test(l)).join(' ').replace(/\\\\,/g,',')))"
     async def leer_b7(pg):
       await pg.evaluate("closeSheet(true);justPaid=false;wiz=null;tab='today';render()"); await pg.wait_for_timeout(300)
       r={'saldo':await pg.evaluate("(d=>[d.balance,cuoLeft(d),monthRegular(d).length])(S.debts.find(d=>d.id==='k4'))"),'hoy':await pg.evaluate("($('cuoCard')||{}).textContent||''"),
-         'ics':await pg.evaluate(ICS2+"('Zapatos')"),'motor':await pg.evaluate("(R=>debtEndLabel(S.debts.find(d=>d.id==='k4'),R))(simulate(S.debts,S.budget,S.method))")}
+         'ics':await pg.evaluate(ICS2+"('Zapatos')"),'ics3':await pg.evaluate(ICS3+"('Zapatos')"),'motor':await pg.evaluate("(R=>debtEndLabel(S.debts.find(d=>d.id==='k4'),R))(simulate(S.debts,S.budget,S.method))")}
       await pg.evaluate("shDebt('k4')"); await pg.wait_for_timeout(400); r['hoja']=await pg.evaluate("($('dCuoR')||{}).textContent||''"); await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
       await pg.evaluate("tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       for _ in range(8):
@@ -396,7 +398,9 @@ async def main():
       r=await leer_b7(pg); assert aviso in r['hoy'] and r['saldo']==[15000,1,0], r   # antes de pagar: termina este mes
       await media(pg); r=await leer_b7(pg); R['b7_media_'+lang]=r
       assert r['saldo']==[7500,1,1] and aviso in r['hoy'], r
-      assert r['hoja']==hoja and r['motor']==mes5 and r['ics']=='DTSTART:20261028T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any(mes5.split('(')[1].rstrip(')') in s for s in r['paso5']), r   # v7.60.2 · la fecha de mes5 («octubre de 2026» / «October 2026»), que es lo que dice la cajita
+      assert r['hoja']==hoja and r['motor']==mes5 and r['ics']=='DTSTART:20261028T090000' and any(mes5.split('(')[1].rstrip(')') in s for s in r['paso5']), r
+      # v7.114 · spec 6bs.3 punto 1 (N5; cambia lo de v7.59, que era un RRULE con COUNT=1 y «₡15,000»): el mes a medias lleva UN aviso aparte, sin RRULE, con el mes en el UID y lo que falta de ese mes (₡7,500)
+      assert len(r['ics3'])==1 and r['ics3'][0].startswith('UID:homecoming-k4-202610@homecoming.app DESCRIPTION:') and '₡7,500' in r['ics3'][0] and '₡15,000' not in r['ics3'][0] and 'RRULE' not in r['ics3'][0], r   # v7.60.2 · la fecha de mes5 («octubre de 2026» / «October 2026»), que es lo que dice la cajita
       if lang=='es':
         await media(pg); r=await leer_b7(pg); R['b7_entera']=r   # la otra mitad: queda en cero y ahora sí termina este mes
         assert r['saldo']==[0,0,2] and aviso in r['hoy'] and r['ics']=='', r
@@ -406,7 +410,9 @@ async def main():
     await media(pg); await pg.clock.set_system_time('2026-11-03T10:00:00-06:00'); await pg.evaluate("render()"); await pg.wait_for_timeout(200)
     r=await leer_b7(pg); R['b7_noviembre']=r   # la otra mitad no se anotó: en noviembre es la última, en todas partes
     assert r['saldo']==[7500,1,0] and 'Zapatos: última cuota este mes. Desde diciembre' in r['hoy'] and r['hoja']=='Te faltan ₡7,500. Termina en noviembre de 2026.' and r['motor']=='este mes (noviembre de 2026)', r
-    assert r['ics']=='DTSTART:20261128T090000 RRULE:FREQ=MONTHLY;BYMONTHDAY=28;COUNT=1' and any('noviembre de 2026' in s for s in r['paso5']), r   # v7.60.2 · antes «1 mes (noviembre de 2026)»
+    assert r['ics']=='DTSTART:20261128T090000' and any('noviembre de 2026' in s for s in r['paso5']), r
+    # v7.114 · spec 6bs.3 punto 5 (N5): en noviembre lo que queda (₡7,500) es el último pago y dice otro monto que la cuota: aviso aparte en noviembre, sin RRULE, con «₡7,500»
+    assert len(r['ics3'])==1 and r['ics3'][0].startswith('UID:homecoming-k4-202611@homecoming.app DESCRIPTION:') and '₡7,500' in r['ics3'][0] and '₡15,000' not in r['ics3'][0] and 'RRULE' not in r['ics3'][0], r   # v7.60.2 · antes «1 mes (noviembre de 2026)»
     R['errs_b7_nov']=errs; assert not errs, errs
     await ctx.close()
 
