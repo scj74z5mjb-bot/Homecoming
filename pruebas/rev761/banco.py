@@ -2,6 +2,11 @@
 # ninguna prueba los pasa por simulate() de la app. Aquí: (a) como lo escribiría la persona (mínimo = cuota con céntimos; pago = el menor que acepta la app, C4) los meses tienen que
 # ser el plazo del banco; (b) la cuota exacta (mínimo entero + céntimos como lo de más) deja el resto que dice el banco; (c) los intereses de la app = los de modelo.py al céntimo.
 # Uso: CHROME=... APP=/ruta/index.html python3 banco.py
+# Nota (12 nov): el caso «53500000 al 7.5% x240 cuota 430992.36» falla por ₡0.01 (la app 49,937,964.87 y el modelo .88) y NO se tapa: es la app.
+# En el mes 212 el saldo es ₡11,398,781.60 y el interés exacto ₡71,242.385; la app lo calcula en coma flotante (71242.38499…) y cents() lo baja a
+# .38; el modelo, con decimales exactos, lo sube a .39 (C3, «.5 sube»). Los otros dos empates del plan (meses 34 y 113) suben en los dos.
+# Es lo que el spec deja abierto en 8d, «Sigue abierto: el medio céntimo» («Da ₡0.01 menos en 20 años en un préstamo de ₡53.5 millones»).
+# La tolerancia de (c) sigue en ₡0.005: esta prueba queda roja hasta que el motor cuente en céntimos enteros o Wilmer decida otra cosa.
 import asyncio, os, sys, json, re, random, threading, functools, shutil, tempfile
 from decimal import Decimal as D
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
