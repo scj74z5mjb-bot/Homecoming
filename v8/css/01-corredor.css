@@ -291,3 +291,5 @@ body:not(.scr-full):not(.onb-mode):not(.set-mode) .app::after{content:"";positio
 #view .cr-hoja .tl-row:not(.tl-next) .tl-cd b{font-weight:400}
 #view .cr-heroe .door.wbar .val{font-weight:500}
 #sheet .yp-more .chev,#sheet .door .chev{font-size:20px;line-height:24px}
+/* el acceso del pago extra va dentro de su caja #extraCard, que no dibuja nada */
+#view .cr-accesos>#extraCard.cr-dentro{display:contents}

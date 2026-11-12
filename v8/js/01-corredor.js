@@ -35,7 +35,10 @@
       const month=pila.querySelector('.door[data-action=month]'), extra=v.querySelector('#extraCard .door');
       const acc=[month&&[month,'month'],extra&&[extra,'extra']].filter(Boolean);
       if(css('--cr-accesos')!=='si'){ const ex=v.querySelector('#extraCard'), how=v.querySelector('.door.how'); if(ex&&how) how.before(ex); }
-      else if(acc.length>=2){ const A=document.createElement('div'); A.className='cr-accesos'; acc.forEach(([b,k])=>{ ico(b,k); A.appendChild(b); }); H.prepend(A); const ex=v.querySelector('#extraCard'); if(ex&&!ex.children.length) ex.remove(); }
+      else if(acc.length>=2){ const A=document.createElement('div'); A.className='cr-accesos';
+        // el acceso de «Anotar un pago extra» se va con su caja #extraCard (display:contents), así lo que busca #extraCard lo sigue hallando
+        acc.forEach(([b,k])=>{ ico(b,k); const ex=k==='extra'&&b.closest('#extraCard'); if(ex&&ex.children.length===1){ ex.classList.add('cr-dentro'); A.appendChild(ex); } else A.appendChild(b); }); H.prepend(A);
+        const ex=v.querySelector('#extraCard'); if(ex&&!ex.children.length) ex.remove(); }
     }
     filas(v); fit();
   }
