@@ -5589,6 +5589,7 @@ Solo el archivo que baja (Android y computadora). **El calendario por suscripci�
 4. Los avisos aparte de antes del `RRULE` van primero en el archivo; los de después, al final.
 5. **El último pago más corto (duda 1 del borrador; decidió App: sí).** El último pago es `saldo − F − c × (los pagos enteros de antes)`. Si en colones hacia arriba (`money(ceil(x − 0.005))`) dice otro monto que `money(minUp(d))`, lleva su aviso aparte en su mes, con `rem_desc` y ese monto, y el `COUNT` del otro baja en 1. Ningún aviso del archivo dice un monto que no es.
 6. Sin mes a medias y con el último pago del mismo monto que la cuota, el archivo sale byte por byte igual que antes.
+7. **(v7.115, Revisión B3)** Un aviso cuyo mes cae después del año 9999 no se escribe: el formato .ics solo acepta años de 4 cifras, y con unos 3 millones de cuotas la fecha ni siquiera existe (`DTSTART:NaN…`), y un calendario puede rechazar el archivo entero. Pasa solo con datos absurdos (más de 95,000 años de cuotas). Los demás avisos del archivo no cambian.
 
 ### 6bs.4 · El campo «¿Cuántas cuotas faltan?» al editar (duda 2 del borrador; decidió App)
 
