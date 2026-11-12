@@ -1,6 +1,6 @@
-# Lo que falta para la beta (11 nov, 23:50Z)
+# Lo que falta para la beta (12 nov, 17:16Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 34 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 35 filas.** En beta-prueba sigue la v7.113 (eb7fd82d). La v7.114 está armada en la rama de integración (`proto/v7114-int`, caché v7.114); App está poniendo al día las pruebas viejas (16:29Z).
 
 ## La v7.114: qué ya trae
 - P006 «¿Ya pagaste?» (título Q, 6 textos, F1, 6bo.7 y K2a).
@@ -28,6 +28,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 34 filas.** En beta-prue
 - K074, K077 y K078: pruebas viejas que fallan desde antes de la v7.113.
 - K076: nombres de modelo que ya estaban en el repo.
 - De la búsqueda de errores de la v7.114: K086 (un logro que queda al deshacer), K087, K088, K089 y K091 (avisos que tapan o salen de más) y K090 («pagado el 15» sin el mes). Ninguno toca plata. Dijiste «después para que la 7114 esté lista hoy» y «apenas la publiques, empecemos a arreglar esos bugs»: App los arregla apenas suba la v7.114.
+- K090 ya está abierta: App la construye para la v7.115. Elegiste R2, «pagado el 15 nov.» (17:12Z). Falta que confirmés el inglés, «paid on Nov 15».
 - K067, K074, K076, K077 y K078 no van en la v7.114 (lo decidió App). K075 (el ₡1) cerrada: la app estaba bien y la prueba era vieja.
 
 ## Diseño, Narrativa y cierre
