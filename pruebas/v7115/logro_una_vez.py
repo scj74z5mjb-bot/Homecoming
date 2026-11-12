@@ -10,7 +10,7 @@ de trabajo») y se cierran tocando afuera; en los casos a 320 px, con shMonth()/
 confirmación a un toque sin hoja debajo) y se cierra con su botón «Cancelar».
 
 Medido con 7802e846 (el arreglo, función toastAway), 616f3292 (la versión anterior) y un mutante de 7802e846 sin la condición nueva (`&&!e._achV`):
-  NO VUELVE (fallan con 616f3292 y con el mutante; pasan con 7802e846)
+  NO VUELVE (fallan con 616f3292 y con el mutante; pasan con 7802e846 y con 113b0738)
   hoja_hoja          · logro a la vista → hoja (se va) → cerrar (vuelve) → otra hoja (se va) → cerrar: 7 s sin salir. Una tercera hoja: tampoco (6 s).
   hoja_hoja_en       · lo mismo en inglés.
   hoja_hoja_320      · lo mismo a 320 × 568 con «Pagos de este mes» y «Historial de pagos».
@@ -22,18 +22,18 @@ Medido con 7802e846 (el arreglo, función toastAway), 616f3292 (la versión ante
   dos_logros_tope    · dos logros en la misma sesión («Dos meses al día» y, después, «Primer ahorro»); cada vez que uno sale se le abre una hoja
                        encima: cada uno sale 2 veces exactas (la primera y su vuelta). De varios logros ganados a la vez la app anuncia uno solo
                        (así era antes): por eso el segundo se gana aparte.
-  CONTROLES (pasan con las tres)
+  CONTROLES (pasan con todas)
   ctrl_primera_vuelta · abrir y cerrar una hoja una vez: vuelve, y después se va solo.
   ctrl_primera_vuelta_conf · lo mismo con una confirmación.
   ctrl_dos_logros    · dos logros distintos: a cada uno se le abre una hoja la primera vez que sale; cada uno vuelve su vez (2 salidas cada uno).
   ctrl_no_guardo     · 6bq.1 «no cambia»: con el teléfono sin guardar, «No se pudo guardar en este teléfono.» se va al abrir una hoja y vuelve al cerrarla,
                        las tres veces seguidas (no tiene tope de una vez). En inglés dice «Couldn't save on this phone.».
-  OBSERVACIÓN (no afirma nada del logro; solo informa y exige cero errores de consola)
-  obs_logro_tras_aviso · DUDA DEL SPEC. «Primer ahorro» ganado con Progreso › «Agregué» › «Guardar» (toques de verdad): sale «Ahorro actualizado» y, cuando se va,
-                       el logro (la primera vez que la persona lo ve). Se le abre una hoja y se cierra. Con 616f3292 vuelve; con 7802e846 NO vuelve: la app
-                       lo cuenta como «ya vuelto» por 6at.1 (el aviso de la acción lo tapó en el mismo instante). Es la letra de 6bq.3 («vale igual para un
-                       logro que ya había vuelto por 6at.1»), pero la persona lo vio una sola vez y menos de 4 s. Pasa con todo logro que se gana con una
-                       acción que trae su aviso («Pago anotado…» con «Ya pagué»). Decide Wilmer; aquí queda medido en info_vuelve_al_cerrar.
+  UNA SALIDA QUE NO SE LLEGÓ A VER NO CUENTA (6bq.3, subpunto del 12 nov; menos de 300 ms a la vista no gasta la vuelta). Medido con 113b0738 (pasan),
+  con 7802e846 (fallan en ok_1_vuelve) y con un mutante de 113b0738 sin las dos condiciones `Date.now()-(e._at||0)>=300` (fallan igual):
+  tras_aviso_ahorro  · «Primer ahorro» ganado con Progreso › «Agregué» › «Guardar» (toques): sale «Ahorro actualizado» y después el logro. Una hoja lo
+                       esconde: vuelve al cerrarla. Otra hoja: 7 s sin salir.
+  tras_aviso_ya_pague · lo mismo con «Dos meses al día» ganado el 1 dic en la tarjeta de Hoy: «Ya pagué» › «Anotar el pago» (toques) y su «Pago anotado…».
+  hoja_enseguida     · el logro sale y en el mismo instante se abre una hoja (320 × 568): al cerrar sale; una hoja lo esconde y vuelve; otra: ya no.
 Cada caso exige cero errores de consola. Usa assert (correr_casos). Reloj fijo. SOLO=caso corre uno. La carpeta de la app: primer argumento o APP=carpeta.
 Solo Chromium; no comprobado en iPhone.
 """
@@ -280,7 +280,7 @@ def dos_logros(siempre):
         await ronda()
         R['info_veces_del_primero'] = dict(veces)
         # el segundo logro: el primer ahorro, sin aviso propio (S, save() y checkAchievements() ya existían; con «Agregué» sale antes «Ahorro actualizado»
-        # y el logro llega ya tapado: ver obs_logro_tras_aviso)
+        # y el logro llega ya tapado: ver tras_aviso_ahorro)
         m2 = await marca(pg)
         await pg.evaluate("()=>{S.fund.balance=50000;save(true);checkAchievements();return 0}")
         await ronda()
@@ -297,29 +297,95 @@ def dos_logros(siempre):
     return caso
 
 
-async def obs_logro_tras_aviso(nueva):
-    """Solo informa (ver la cabecera): un logro que sale después del aviso de su propia acción, ¿vuelve si una hoja lo esconde la primera vez que se ve?"""
-    R = {}
-    e = para_diciembre(); e['earned'] = ['plan', 'ess', 'pay1', 'ontime1', 'h8', 'h40']
-    ctx, pg, errs = await abrir(nueva, e, '2026-12-03')
-    await pg.evaluate(VIGIA)
+GANADOS = ['plan', 'ess', 'pay1', 'ontime1', 'h8', 'h40']       # lo que el estado de diciembre ya tiene ganado: al abrir no sale ningún logro
+
+
+async def ganar_con_ahorro(pg):
+    """Progreso › «Agregué» › ₡50,000 › «Guardar», con toques: sale «Ahorro actualizado» y se gana «Primer ahorro»."""
     await ir(pg, 'progress')
     await pg.locator('#view [data-action=fund]').first.click(); await pg.wait_for_timeout(600)
     await pg.locator('#sheet #fAmt').fill('50000')
     await pg.locator('#sheet [data-action=fund-save]').click(); await pg.wait_for_timeout(300)
-    await cerrar(pg)
-    tx = 'Logro nuevo: Primer ahorro'
-    R['info_sale_el_logro'] = await sale(pg, tx, 0, 8000)
-    await pg.wait_for_timeout(450)
-    a = await abrir_cosa(pg, 'mes')
-    R['info_con_hoja'] = a
+    return 'Ahorro actualizado'
+
+
+async def ganar_con_ya_pague(pg):
+    """En la tarjeta de Hoy: «Ya pagué» › «Anotar el pago», con toques (la hoja sin tocar): sale «Pago anotado…» y se gana «Dos meses al día» (el caso de
+    6at.1: el aviso del logro sale un instante antes que «Pago anotado…» y este lo tapa)."""
+    await pg.locator('#view [data-action=pay]').first.click(); await pg.wait_for_timeout(600)
+    c = pg.locator('#sheet [data-action=pay-confirm]')
+    if not await c.count():
+        return None
+    await c.first.click(); await pg.wait_for_timeout(300)
+    return 'Pago anotado'
+
+
+def tras_aviso(ganar, dia):
+    """6bq.3 «Una salida que no se llegó a ver no cuenta»: el logro se gana con una acción que trae su aviso; el aviso de la acción lo tapa en el mismo
+    instante y el logro sale cuando ese aviso se va (la primera vez que se ve). Una hoja lo esconde: vuelve al cerrarla. Otra hoja: ya no vuelve."""
+    async def caso(nueva):
+        R = {}
+        e = para_diciembre(); e['earned'] = list(GANADOS)
+        ctx, pg, errs = await abrir(nueva, e, dia)
+        await pg.evaluate(VIGIA)
+        m0 = await marca(pg)
+        aviso = await ganar(pg)
+        R['ok_la_accion_se_anoto'] = bool(aviso)
+        await cerrar(pg)
+        try:
+            await pg.wait_for_function("""(d)=>{const e=document.getElementById('toast');const ab=id=>{const x=document.getElementById(id);return !!x&&x.classList.contains('open')};
+              const tx=(e.textContent||'').trim();return e.classList.contains('on')&&/^Logro nuevo:/.test(tx)&&!ab('sheet')&&!ab('confirm')}""", arg=m0, timeout=9000)
+        except Exception:
+            pass
+        a = await pg.evaluate(AHORA)
+        tx = a['tx']
+        L = await salidas(pg, m0)
+        R['info_avisos_antes'] = [[x['ms'], x['tx'], x['hoja']] for x in L]
+        R['ok_sale_el_logro'] = a['on'] and tx.startswith('Logro nuevo:')
+        R['info_logro'] = tx
+        R['ok_antes_salio_el_aviso_de_la_accion'] = bool(aviso) and any(x['tx'].startswith(aviso) for x in L)
+        R['ok_es_la_primera_vez_que_se_ve'] = len([x for x in L if x['tx'] == tx]) == 1
+        if not R['ok_sale_el_logro']:
+            R['errores'] = sin_errores(errs); await ctx.close(); return R
+        await pg.wait_for_timeout(450)
+        m = await esconder(pg, R, 1, 'mes', tx)
+        R['ok_1_vuelve'] = await sale(pg, tx, m)
+        m = await esconder(pg, R, 2, 'pagos', tx)
+        await no_vuelve(pg, R, 2, tx, m)
+        R['errores'] = sin_errores(errs)
+        await ctx.close()
+        return R
+    return caso
+
+
+async def hoja_enseguida(nueva):
+    """6bq.3 «…o se abrió una hoja enseguida»: el logro sale y en el mismo instante (menos de 300 ms) se abre una hoja: esa salida no gasta la vuelta.
+    Al cerrar sale (la primera vez que se ve de verdad); una hoja lo esconde y vuelve; otra hoja: ya no vuelve."""
+    ctx, pg, errs, R, tx = await preparar(nueva, W=320, H=568)
+    if not tx:
+        await ctx.close(); return R
+    # otra vez desde cero, para abrir la hoja en el mismo tick en que el logro aparece
+    await pg.evaluate("(k)=>{const S=JSON.parse(localStorage.getItem(k));S.earned=S.earned.filter(x=>x!=='ontime2');localStorage.setItem(k,JSON.stringify(S))}", KEY_POR_DEFECTO)
+    await pg.reload()
+    await pg.wait_for_function("()=>{const v=document.getElementById('view');return v&&v.children.length>0}")
+    await cerrar_recorrido(pg)
+    await pg.evaluate(VIGIA)
+    await pg.evaluate("""(tx)=>new Promise(r=>{const e=document.getElementById('toast');const f=()=>{if(e.classList.contains('on')&&(e.textContent||'').trim()===tx){
+      window.__t0=performance.now();o.disconnect();shMonth();window.__t1=performance.now();r()}};const o=new MutationObserver(f);o.observe(e,{attributes:true,childList:true,subtree:true});f()})""", tx)
+    R['info_ms_entre_el_logro_y_la_hoja'] = await pg.evaluate("()=>window.__t1-window.__t0")
+    R['ok_hoja_en_menos_de_300_ms'] = R['info_ms_entre_el_logro_y_la_hoja'] < 300
+    await pg.wait_for_timeout(600)
+    a = await pg.evaluate(AHORA)
+    R['ok_0_abierta'] = a['hoja']; R['ok_0_logro_se_va'] = not a['on']
     m = await marca(pg)
     await cerrar(pg)
-    R['info_vuelve_al_cerrar'] = await sale(pg, tx, m)
-    R['info_avisos'] = [[x['ms'], x['on'], x['tx'], x['hoja']] for x in await pg.evaluate("()=>window.__lg")]
-    R['errores'] = sin_errores(errs)
-    await ctx.close()
-    return R
+    R['ok_0_sale_al_cerrar'] = await sale(pg, tx, m)
+    await pg.wait_for_timeout(450)
+    m = await esconder(pg, R, 1, 'pagos', tx)
+    R['ok_1_vuelve'] = await sale(pg, tx, m)
+    m = await esconder(pg, R, 2, 'mes', tx)
+    await no_vuelve(pg, R, 2, tx, m)
+    return await fin(ctx, pg, errs, R)
 
 
 FALLA_JS = """()=>{const o=Storage.prototype.setItem;window.__FALLA=true;window.__tiros=0;
@@ -332,7 +398,7 @@ async def ctrl_no_guardo(nueva):
     R = {}
     for lang in ('es', 'en'):
         e = para_diciembre(); e['lang'] = lang
-        e['earned'] = ['plan', 'ess', 'pay1', 'ontime1', 'h8', 'h40']      # los que este estado ya tiene ganados: que no salga ningún logro al abrir
+        e['earned'] = list(GANADOS)                                       # que no salga ningún logro al abrir
         ctx, pg, errs = await abrir(nueva, e, '2026-12-03')
         await pg.evaluate(VIGIA)
         await pg.evaluate(FALLA_JS)
@@ -369,7 +435,9 @@ CASOS = [
     ('ctrl_primera_vuelta_conf', ctrl_primera('conf')),
     ('ctrl_dos_logros', dos_logros(False)),
     ('ctrl_no_guardo', ctrl_no_guardo),
-    ('obs_logro_tras_aviso', obs_logro_tras_aviso),
+    ('tras_aviso_ahorro', tras_aviso(ganar_con_ahorro, '2026-12-03')),
+    ('tras_aviso_ya_pague', tras_aviso(ganar_con_ya_pague, '2026-12-01')),
+    ('hoja_enseguida', hoja_enseguida),
 ]
 
 if __name__ == '__main__':
