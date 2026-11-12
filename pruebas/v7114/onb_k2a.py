@@ -5,6 +5,8 @@ La regla, copiada del spec (no de la app):
                         en datos de antes sin p0, lo pagado con pre:1, 6l S)
   pago = min(saldo, redondeo(m0 × (L − anotado − pagado a quitadas) ÷ L))        o0: el total de la bienvenida; m0: su pago de la bienvenida
   redondeo: a colones enteros en ₡, a centavos en $.
+  Tres detalles (Revisión, 12 nov, f8): (1) el tope min(saldo, …) usa el saldo con que empezó el mes (saldo + lo pagado a ella este mes);
+  (2) en datos de antes que traen o0 sin p0, p0 se fija UNA vez con lo pagado con pre:1; (3) si lo pagado a ella baja de p0 (Deshacer), p0 baja con él.
 La falla que arregla (adversario de la v7.114): bienvenida ₡850,000 y ₡60,000; se anotan Visa ₡300,000 y Carro ₡500,000 con ₡20,000 de más.
 «Faltan de anotar» pide ₡3,529. Al pagarle, su pago bajaba a ₡3,350 y la diferencia pasaba a Visa ese mismo mes (₡35,000 → ₡35,179): las
 filas sumaban ₡78,708 con un pago del mes de ₡78,529.
@@ -33,6 +35,16 @@ Casos (SOLO=a_colones corre uno; SOLO=a_colones,b_dolares varios):
                con_p0 · los mismos pagos pero ninguno con pre y p0 = 30,000 guardado: también ₡5,122. Falla con 98e321b6 (₡7,059) y con la de antes.
                Después, en con_p0, «Ya pagué» de su fila con toques: su pago no cambia.
 
+  e_cola     · «la cola» (detalle 1), estado a mano y el pago con toques: a «Faltan de anotar» le quedan ₡5,000 (menos de dos pagos de ₡3,529).
+               Al pagarle su fila le quedan ₡1,554, pero su pago del mes sigue en ₡3,529 (tope: los ₡5,000 con que empezó el mes), Visa sigue en
+               ₡35,000 y las filas suman ₡78,529. FALLA con 5cb675c4 (su pago ₡1,554, Visa ₡36,975, filas ₡80,504).
+  f_deshacer · detalle 3, toques reales: como b_colones (pagar ₡60,000 antes, Armá tu plan con ₡800,000: ₡4,167 y ₡311) y después Progreso ›
+               «Historial de pagos» › «Deshacer el último pago» › «Sí». Queda como si no lo hubieras pagado: faltan ₡50,000 y pide ₡3,529.
+               FALLA con 5cb675c4 (p0 se queda en ₡45,833 y pide ₡311).
+  g_o0_sin_p0 · detalle 2, estado a mano SIN plan armado: o0 y m0 guardados, sin p0, un pago con pre:1 (₡30,000 a capital), ₡750,000 anotados:
+               faltan ₡70,000 y pide ₡5,122. «Ya pagué» de su fila con toques (ese pago también queda con pre:1): su pago sigue en ₡5,122 y la fila
+               de Visa no cambia. FALLA con 5cb675c4 (el pago nuevo entra en la cuenta de pre:1 y su pago baja).
+
 Los números esperados salen de la cuenta de arriba, hecha aquí; de la app solo se lee lo que guardó y lo que dice la pantalla.
 Reloj fijo (Costa Rica, 10:00). 390 × 844, español. No comprobado: iPhone/Safari (solo Chromium), inglés.
 Usa assert; imprime un JSON por caso. App: primer argumento (carpeta o index.html) o APP=. Chromium: CHROME=.
@@ -59,11 +71,14 @@ def redondeo(x, cur): return math.floor(x + .5 + 1e-9) if cur == '₡' else cent
 def capital(p): return max(0, p['total'] - p.get('interest', 0) - p.get('ins', 0))
 
 
-def pago_k2a(o0, m0, anotado, pagos_a_ella, cur, quitadas=0, p0=None):
-    """(saldo, pago) de «Faltan de anotar» según K-2 a (v7.114). p0: lo que le habías pagado al anotar la primera deuda tuya; None = datos de antes."""
-    saldo = cents(o0 - sum(capital(p) for p in pagos_a_ella) - anotado - quitadas)
-    L = o0 - (p0 if p0 is not None else sum(capital(p) for p in pagos_a_ella if p.get('pre')))
-    return saldo, min(saldo, redondeo(m0 * max(0, L - anotado - quitadas) / L, cur))
+def pago_k2a(o0, m0, anotado, pagos_a_ella, cur, quitadas=0, p0=None, este_mes=0):
+    """(saldo, pago) de «Faltan de anotar» según K-2 a (v7.114). p0: lo que le habías pagado al anotar la primera deuda tuya; None = datos de antes
+    (lo pagado con pre:1). este_mes: el capital de lo pagado a ella este mes (el tope es el saldo con que empezó el mes)."""
+    pagado = sum(capital(p) for p in pagos_a_ella)
+    saldo = cents(o0 - pagado - anotado - quitadas)
+    p0 = min(p0 if p0 is not None else sum(capital(p) for p in pagos_a_ella if p.get('pre')), pagado)      # detalle 3: p0 nunca es más que lo pagado
+    L = o0 - p0
+    return saldo, min(cents(saldo + este_mes), redondeo(m0 * max(0, L - anotado - quitadas) / L, cur))
 
 
 # ------------------------------------------------------------------ ayudas para llegar y leer
@@ -328,7 +343,69 @@ async def d_datos_viejos(b, base):
     return R
 
 
-CASOS = [('a_colones', a_colones), ('a_dolares', a_dolares), ('b_colones', b_colones), ('b_dolares', b_dolares), ('c_sin_armar', c_sin_armar), ('d_datos_viejos', d_datos_viejos)]
+async def deshacer(pg):
+    """Progreso › «Historial de pagos» › «Deshacer el último pago» › «Sí», con toques."""
+    await pestana(pg, 'progress'); await toque(pg, 'pays', ms=900); await toque(pg, 'undo-pay', ms=600)
+    await pg.locator('#confirmYes:visible').click(timeout=8000); await pg.wait_for_timeout(1200)
+
+
+async def e_cola(b, base):
+    R = {}; O0, M0, MAS = 850000, 60000, 20000
+    antes_ps = [{'id': 'p1', 'debt': 'onb1', 'date': '2026-10-15', 'total': 45833, 'interest': 833, 'ins': 0}]       # ₡45,000 a capital el mes pasado, ya con las deudas anotadas
+    saldo, PAGO = pago_k2a(O0, M0, 800000, antes_ps, '₡', p0=0); TOTAL = PAGO + 15000 + 40000 + MAS; assert (saldo, PAGO, TOTAL) == (5000, 3529, 78529)
+    R['esperado'] = {'su_saldo': saldo, 'su_pago': PAGO, 'pago_del_mes': TOTAL}
+    est = estado([{'id': 'onb1', 'name': FALTAN, 'type': 'loan', 'onb': True, 'balance': saldo, 'apr': 20, 'aprAssumed': True, 'min': PAGO, 'due': 15, 'ins': 0, 'o0': O0, 'm0': M0, 'p0': 0},
+                  tuya('v', 'Visa', 'card', 300000, 36, 15000, 20), tuya('c', 'Carro', 'loan', 500000, 18, 40000, 25)], antes_ps, cur='₡', salary=700000, budget=TOTAL)
+    ctx, pg, errs = await abrir(b, base, '2026-11-15', est)
+    R['antes'] = antes = await leer(pg)
+    R['hoja'] = await ya_pague_faltan(pg); R['ok_la_hoja_es_de_faltan'] = FALTAN in R['hoja']
+    R['despues'] = despues = await leer(pg)
+    pagado = [p for p in despues['pagos'] if p[1] == PAGO]; cap = PAGO - pagado[0][2] if pagado else None
+    R['ok_le_queda_menos_que_su_pago'] = despues['guardado'] is not None and 0 < despues['guardado'][0] < PAGO     # control: es la cola
+    if cap is not None:
+        s2, p2 = pago_k2a(O0, M0, 800000, antes_ps + [{'total': PAGO, 'interest': pagado[0][2]}], '₡', p0=0, este_mes=cap)
+        R['esperado_despues'] = {'su_saldo': s2, 'su_pago': p2}; R['ok_esperado_despues_3529'] = p2 == PAGO and abs(despues['guardado'][0] - s2) < .5
+    revisar_a(R, antes, despues, None, PAGO, {FALTAN: PAGO, 'Visa': 15000 + MAS, 'Carro': 40000}, TOTAL, .5)
+    R['errores'] = errs; R['ok_consola'] = not errs; await ctx.close(); return R
+
+
+async def f_deshacer(b, base):
+    R = {}; O0, M0, ANOT = 850000, 60000, 800000
+    ctx, pg, errs = await abrir(b, base, '2026-10-15'); await bienvenida(pg)
+    await pestana(pg, 'today'); await toque(pg, 'pay', ms=800); await toque(pg, 'pay-confirm', ms=4500)
+    await mover(pg, '2026-11-11'); await armar_plan(pg, '0')
+    S = await pg.evaluate(GUARDADO, KEY); o = next((d for d in S['debts'] if d.get('onb')), None); R['con_el_pago'] = [o['balance'], o['min']] if o else None
+    R['ok_control_con_el_pago_4167_y_311'] = bool(o) and abs(o['balance'] - 4167) < .5 and o['min'] == 311 and len(S['payments']) == 1
+    await deshacer(pg)
+    S = await pg.evaluate(GUARDADO, KEY); o = next((d for d in S['debts'] if d.get('onb')), None)
+    saldo, PAGO = pago_k2a(O0, M0, ANOT, [], '₡', p0=45833); assert (saldo, PAGO) == (50000, 3529)        # p0 era ₡45,833; ya no hay nada pagado: p0 baja a 0
+    R['sin_el_pago'] = [o['balance'], o['min']] if o else None; R['pagos_que_quedan'] = len(S['payments'])
+    R['ok_el_pago_se_deshizo'] = len(S['payments']) == 0
+    R['ok_sin_el_pago_50000_y_3529'] = bool(o) and abs(o['balance'] - saldo) < .5 and abs(o['min'] - PAGO) < .5
+    td = await pestana(pg, 'debts'); m = re.search(re.escape(FALTAN) + r' [₡$]\s?([\d,.]+) al mes', td); R['fila_tus_deudas'] = m.group(1) if m else None
+    R['ok_la_fila_dice_3529'] = bool(m) and num(m.group(1)) == PAGO
+    R['errores'] = errs; R['ok_consola'] = not errs; await ctx.close(); return R
+
+
+async def g_o0_sin_p0(b, base):
+    R = {}; O0, M0 = 850000, 60000
+    ps = [{'id': 'p1', 'debt': 'onb1', 'date': '2026-08-15', 'total': 40000, 'interest': 10000, 'ins': 0, 'pre': 1}]
+    saldo, PAGO = pago_k2a(O0, M0, 750000, ps, '₡'); assert (saldo, PAGO) == (70000, 5122); R['esperado'] = {'su_saldo': saldo, 'su_pago': PAGO}
+    est = estado([{'id': 'onb1', 'name': FALTAN, 'type': 'loan', 'onb': True, 'balance': saldo, 'apr': 20, 'aprAssumed': True, 'min': PAGO, 'due': 15, 'ins': 0, 'o0': O0, 'm0': M0},
+                  tuya('v', 'Visa', 'card', 300000, 36, 15000, 20), tuya('c', 'Carro', 'loan', 450000, 18, 40000, 25)], ps, cur='₡', salary=700000, budget=5122 + 55000 + 10000, planDone=False)
+    ctx, pg, errs = await abrir(b, base, '2026-11-15', est)
+    R['antes'] = antes = await leer(pg)
+    R['hoja'] = await ya_pague_faltan(pg); R['ok_la_hoja_es_de_faltan'] = FALTAN in R['hoja']
+    R['despues'] = despues = await leer(pg)
+    R['ok_el_pago_nuevo_quedo_con_pre_1'] = len(despues['pagos']) == 2 and despues['pagos'][-1][3] == 1      # control: sin plan armado la app lo marca
+    filas = dict(antes['filas'] or {})
+    R['ok_antes_su_pago_5122'] = antes['guardado'] is not None and abs(antes['guardado'][1] - PAGO) < .5 and filas.get(FALTAN) == PAGO
+    revisar_a(R, antes, despues, None, PAGO, filas, antes['pago_del_mes'], .5)
+    R['errores'] = errs; R['ok_consola'] = not errs; await ctx.close(); return R
+
+
+CASOS = [('a_colones', a_colones), ('a_dolares', a_dolares), ('b_colones', b_colones), ('b_dolares', b_dolares), ('c_sin_armar', c_sin_armar), ('d_datos_viejos', d_datos_viejos),
+         ('e_cola', e_cola), ('f_deshacer', f_deshacer), ('g_o0_sin_p0', g_o0_sin_p0)]
 
 
 async def main():
