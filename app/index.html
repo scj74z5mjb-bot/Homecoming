@@ -1420,10 +1420,12 @@ html.light[data-fondo="brillo-de-noche-tambien-de-dia"]{--vd-sheet-warm:rgba(241
 html[data-encabezado="titulo-grande-bajo-la-barra"] #sheet.full:has(.ring-rows) #fullT,
 html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #fullT{display:none}
 html[data-encabezado="titulo-grande-bajo-la-barra"] #sheet.full:has(.ring-rows) #sheetBody>h3,
-html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody>h3{display:block;font:600 22px/28px var(--cr-ui);letter-spacing:-.01em;color:var(--cr-ink);text-align:left;margin:4px 0 8px}
+html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody>h3,
+html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody #sheetT{display:block;font:600 22px/28px var(--cr-ui);letter-spacing:-.01em;color:var(--cr-ink);text-align:left;margin:4px 0 8px}
 /* hasta 374 px, 17/600: a 22 el título de 31 letras mide 329 px y a 360 no cabe en una línea (ronda 8 b) */
 @media (max-width:374px){html[data-encabezado="titulo-grande-bajo-la-barra"] #sheet.full:has(.ring-rows) #sheetBody>h3,
-  html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody>h3{font:600 17px/24px var(--cr-ui)}}
+  html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody>h3,
+html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody #sheetT{font:600 17px/24px var(--cr-ui)}}
 /* data-encabezado-en="todas": la misma regla en todas las hojas de pantalla completa (solo para ver si sirve como regla) */
 
 /* v8 · v8/css/08-vidrio-encabezado-390.css */
@@ -1431,7 +1433,8 @@ html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] 
    Se carga DESPUÉS de vidrio-hoja-fondo.css (que lo pone a 22/600 desde 375, regla aprobada por Wilmer así; este archivo es la propuesta para consultarle).
    Motivo: a 375 el monto del centro del anillo queda en 20 y un título de 22 le gana. Mismos selectores que vidrio-hoja-fondo.css. */
 @media (max-width:389px){html[data-encabezado="titulo-grande-bajo-la-barra"] #sheet.full:has(.ring-rows) #sheetBody>h3,
-  html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody>h3{font:600 17px/24px var(--cr-ui)}}
+  html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody>h3,
+html[data-encabezado="titulo-grande-bajo-la-barra"][data-encabezado-en="todas"] #sheet.full #sheetBody #sheetT{font:600 17px/24px var(--cr-ui)}}
 
 /* v8 · v8/css/09-vidrio-anillo.css */
 /* Ronda 9 · colores del anillo sobre las hojas oscuras de «Vidrio».
