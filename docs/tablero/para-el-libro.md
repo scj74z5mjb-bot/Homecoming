@@ -794,3 +794,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 15:42:12Z, 15:42:16Z y 15:42:24Z, tres tarjetas de «Anotar» (PASE-V8 fila 25): «Anotar en la barra», «Sin círculo», «Nombres propuestos» (P045).
 - 18:55:58Z, hilo de diseño v8 (cmsg_0133ZathTTJuAGqCPyYETvPGN1wuHTLUmnJi7TXsaUFiQo): «Objetos flotando y dejemos el asset horas en cuadritos para crear contenido en redes, genera mas iconos para los objetos… en el estilo suave plano que tenemos ahora» (P133).
 - 19:38:13Z, chat del project (cmsg_0133ZathTTJuAGqCPyYETvPGAzkgELvyGvCakmozmaxbaq): los íconos que no se ven sobre la hoja clara, una vez más y si no se descartan; «quiero que metas es el chorreador de café»; «puedes utilizar los créditos que necesites y empezar a implementarlos» (P133).
+- 19:38:45Z (cmsg_0133ZathTTJuAGqCPyYETvPG1W6YQbto1cLy7agiQjfp71): «y meté a la perrita y al sloth» (P133).
