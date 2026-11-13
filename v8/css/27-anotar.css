@@ -1,0 +1,13 @@
+/* 6v8.1 fila 23 (Wil 13 nov 03:28:27Z; tarjeta «Atajo ya, repetidos después» 03:29:46Z). Copia de anotar.css del hilo de diseño. */
+/* Homecoming v8 · maqueta «Un solo «Anotar» en Hoy» (W8). Va después de vidrio-titulo-hojas.css y de vidrio-accesos.css.
+   El acceso «Anotar» es una copia del acceso aprobado (mismas clases de corredor.css): acá no se le cambia nada.
+   La hoja: la hoja oscura de «Vidrio» que sube desde abajo, título 22/600 (17/600 bajo 390, vidrio-titulo-hojas.css);
+   filas de 52 px o más, 17/24 400 en la tinta de la hoja, línea fina (--cr-hair) entre filas, sin cajas, sin iconos; la «›» de siempre. */
+#view .cr-accesos .door.an-oculto{display:none!important}
+#sheet #sheetBody .an-filas{margin:8px 0 0;padding:0}
+#sheet #sheetBody .an-fila{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:0;padding:14px 0;border:0;border-top:1px solid var(--cr-hair);border-radius:0;background:none;box-shadow:none;color:var(--cr-ink);font:400 17px/24px var(--cr-ui);text-align:left;cursor:pointer}
+#sheet #sheetBody .an-fila:first-child{border-top:0}
+#sheet #sheetBody .an-fila .an-txt{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+#sheet #sheetBody .an-fila .an-t{font:400 17px/24px var(--cr-ui);color:var(--cr-ink);overflow-wrap:anywhere}
+#sheet #sheetBody .an-fila .an-s{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);margin-top:2px;overflow-wrap:anywhere}
+#sheet #sheetBody .an-fila .an-chev{flex:none;color:var(--cr-muted);font:400 20px/24px var(--cr-ui)}
