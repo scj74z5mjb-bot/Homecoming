@@ -1858,6 +1858,12 @@ body.onb-barrio #view{padding:0}
 /* 6v8.1 fila 21. Copia de vidrio-aviso.css del hilo de diseño. Aviso de abajo (toast), 12 nov. Sigue como en la 7.114: color contrario al tema (tinta de día, crema de noche).
    Lo único nuevo: un filo claro de 1 px. De día las hojas de Vidrio son oscuras y el aviso de tinta quedaba sin borde sobre ellas (medido: 1,0:1). */
 #toast{box-shadow:0 0 0 1px rgba(246,241,231,.5),0 8px 24px rgba(0,0,0,.28)}
+
+/* v8 · v8/css/25-marca-bienvenida-320.css */
+/* Bienvenida (nombre y las 4 preguntas) bajo 360 px: 8 px o más entre la marca y el área de toque del botón del tema,
+   la misma regla de las pestañas (18-marca-320.css). Hilo de diseño, 13 nov 02:06Z, paso (b): menos relleno a los lados de
+   «English»/«Español»; la zona de toque sigue en 44 de alto y más de 44 de ancho. Ninguna letra se achica. */
+@media (max-width:359px){body.onb-first:not(.onb-barrio) .langpill{padding:0 8px}}
 /*v8:css:fin*/
 </style>
 </head>

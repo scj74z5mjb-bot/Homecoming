@@ -1,0 +1,4 @@
+/* Bienvenida (nombre y las 4 preguntas) bajo 360 px: 8 px o más entre la marca y el área de toque del botón del tema,
+   la misma regla de las pestañas (18-marca-320.css). Hilo de diseño, 13 nov 02:06Z, paso (b): menos relleno a los lados de
+   «English»/«Español»; la zona de toque sigue en 44 de alto y más de 44 de ancho. Ninguna letra se achica. */
+@media (max-width:359px){body.onb-first:not(.onb-barrio) .langpill{padding:0 8px}}
