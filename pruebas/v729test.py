@@ -169,7 +169,7 @@ async def main():
     R['back_ends_tips']=await pg.evaluate("tourI<0&&!S.tips.money&&!!S.tourStep&&S.tourStep.t==='money'&&S.tourStep.i===0")  # v7.34 · Tu plata guarda sus consejos con la clave money. spec 6l A (F2): atrás los cierra sin darlos por vistos; vuelven al abrir la app otra vez, en el mismo paso
     await pg.evaluate("tab='savings';render()"); await w(pg,1200)
     R['tips_once']=await pg.evaluate("tourI<0")
-    await pg.click('#view .how'); await w(pg,600)
+    await pg.click('#view .how, .brand-bar .how'); await w(pg,600)  # v8 (6v8.2, fila 6): la misma fila pasa a un «?» en la barra de arriba
     R['how_link_reopens']=await pg.evaluate("tourI===0&&tourTab==='savings'")
     await pg.click('#tourSkip'); await w(pg)
     R['errors_tour']=errs; await ctx.close()

@@ -212,7 +212,9 @@ def filas_bien(m):
 
 
 CT_HELP = {'es': '¿Cómo funciona esta pantalla?', 'en': 'How does this screen work?'}
-COMO = r"""()=>{const h=document.querySelector('#view .how');if(!h)return null;const dl=h.querySelector('.dl'),b=getComputedStyle(h,'::before'),v=document.getElementById('view');
+COMO = r"""()=>{const h=document.querySelector('#view .how');const hb=document.querySelector('.brand-bar .how[data-action=tour]');
+ if(!h&&hb){const dl=hb.querySelector('.dl');return {barra:true,before:'none',textoIzq:0,margen:0,texto:dl?dl.textContent:''};} /* v8 (6v8.2, fila 6): la fila pasa a un «?» en la barra; I mide que esté con su texto */
+ if(!h)return null;const dl=h.querySelector('.dl'),b=getComputedStyle(h,'::before'),v=document.getElementById('view');
  return {before:b.content,textoIzq:Math.round(dl.getBoundingClientRect().left),margen:Math.round(v.getBoundingClientRect().left+parseFloat(getComputedStyle(v).paddingLeft)),texto:dl.textContent};}"""
 
 

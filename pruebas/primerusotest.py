@@ -187,7 +187,8 @@ async def main():
       await pg.reload(); await pg.wait_for_timeout(1200)
       R['recorrido_no_vuelve']=await pg.evaluate("tourI<0&&document.getElementById('tour').hidden")
       # «¿Cómo funciona esta pantalla?» empieza desde el primero aunque haya un paso guardado
-      await pg.evaluate("S.tourStep={t:'today',i:3};save()"); await pg.click('#view .how'); await pg.wait_for_timeout(500)
+      await pg.evaluate("S.tourStep={t:'today',i:3};save()"); await pg.click('#view .how, .brand-bar .how');  # v8 (6v8.2, fila 6): el «?» de la barra
+      await pg.wait_for_timeout(500)
       R['recorrido_como_funciona_desde_1']=await pg.evaluate("tourI===0")
       await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
       R['recorrido_errores']=errs; await ctx.close()

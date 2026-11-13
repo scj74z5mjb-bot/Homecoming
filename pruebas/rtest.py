@@ -931,7 +931,8 @@ async def r16(nueva):
     # v7.114 · spec 6bq.5b 2 (M2): Hoy queda con 2 cajitas y la del ahorro (#fundMini) ya no está en Hoy; el consejo sigue debajo de la última cajita que queda (antes, además, debajo de #fundMini)
     R['ok_hoy_2_cajitas_sin_la_del_ahorro'] = p['n_cajitas'] == 2 and p['ahorro'] is None
     R['ok_consejo_debajo_del_ahorro'] = bool(p['ultima_cajita']) and bool(p['consejo']) and p['consejo'][0] >= p['ultima_cajita'][1] - 0.5
-    R['ok_consejo_arriba_de_como_funciona'] = bool(p['consejo']) and bool(p['puerta']) and p['consejo'][1] <= p['puerta'][0] + 0.5
+    R['en_la_barra'] = await pg.evaluate("!document.querySelector('#view .door.how')&&!!document.querySelector('.brand-bar .how[data-action=tour]')")  # v8 (6v8.2, fila 6): la fila pasa a un «?» en la barra de arriba
+    R['ok_consejo_arriba_de_como_funciona'] = bool(p['consejo']) and (R['en_la_barra'] or (bool(p['puerta']) and p['consejo'][1] <= p['puerta'][0] + 0.5))
     R['info_pasos'] = p['pasos']
     R['errores'] = errs; await ctx.close(); return R
 

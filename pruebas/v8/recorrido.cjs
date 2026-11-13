@@ -5,7 +5,7 @@
 //   1. en cada estado de ejemplo, cada pestaña y cada ancho: qué pasos de TIPS existen y cuáles encuentran su elemento;
 //   2. corre el recorrido de verdad (startTour y «Siguiente» con tourStep(1)) y anota, por paso, el título, si el elemento
 //      se ve (tamaño, visible, dentro de la pantalla después del viaje) y si el hueco iluminado lo cubre;
-//   3. compara con la v7.114 (V7=): un paso que la v7 muestra y la versión nueva no, o un paso que la versión nueva muestra
+//   3. compara con la v7.114 (V7=): lo que la v7 ilumina en cada paso (sus renglones de texto) tiene que estar en lo iluminado nuevo; un paso que la v7 muestra y la versión nueva no, o un paso que la versión nueva muestra
 //      sin elemento visible o fuera del hueco, es una falla. Sale con 1 si hay alguna.
 // Uso (desde pruebas/): V7=/ruta/v7.114/app/index.html node v8/recorrido.cjs
 //   V8= otra app (por defecto ../app/index.html) · ANCHOS=320,390,440 · TEMAS=light,dark · ESTADOS=base,cards,... · SALIDA=archivo.json
@@ -43,6 +43,7 @@ const CORRER = async tb => {
   const pasos = []; let guard = 0;
   while (typeof tourI === 'number' && tourI >= 0 && tourI < tourL.length && guard++ < 20) {
     const x = tourL[tourI], el = tourEl(); const p = { i: tourI, t: x.t, sel: x.sel };
+    p.txt = el ? [...new Set(el.innerText.toLowerCase().split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(s => s.length > 1 && s !== '›'))] : [];
     if (!el) p.problema = 'sin elemento';
     else {
       const r = el.getBoundingClientRect(); const vis = el.checkVisibility ? el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : true;
@@ -57,6 +58,8 @@ const CORRER = async tb => {
     tourStep(1); await espera(950);
   }
   try { if (typeof endTour === 'function' && tourI >= 0) endTour(false); } catch (e) {}
+  const ac = document.querySelector('#view .cr-accesos'); // 6v8.1 fila 4: lo que pasó a los accesos redondos de Hoy no cuenta como perdido
+  const acT = ac ? ac.innerText.toLowerCase().replace(/\s+/g, ' ') : ''; pasos.forEach(p => { p.ac = acT; });
   return pasos;
 };
 
@@ -80,6 +83,9 @@ const CORRER = async tb => {
       for (const t of t7) if (!t8.includes(t)) f.push('paso que la v7 muestra y aquí no: ' + t + (e8 && e8.find(x => x.t === t && !x.hay) ? ' (su selector no encuentra nada)' : ''));
       for (const t of t8) if (!t7.includes(t)) f.push('paso nuevo: ' + t);
       if (t7.join() === t8.join() || !f.length) { if (t7.filter(t => t8.includes(t)).join() !== t8.filter(t => t7.includes(t)).join()) f.push('otro orden: ' + t8.join(' > ')); }
+      // lo que la v7 ilumina en un paso tiene que estar dentro de lo que la versión nueva ilumina en ese paso (sin mayúsculas)
+      for (const p of c8) { const q = c7.find(x => x.t === p.t); if (!q) continue; const falta = q.txt.filter(s => !p.txt.includes(s) && !(p.ac && p.ac.includes(s)));
+        if (falta.length) f.push(`paso ${p.t}: ilumina sin ${falta.slice(0, 4).map(s => '«' + s.slice(0, 40) + '»').join(', ')}`); }
       for (const p of c8) if (p.problema) { const q = c7.find(x => x.t === p.t); if (!q || q.problema !== p.problema) f.push(`paso ${p.t}: ${p.problema}` + (q && q.problema ? ` (v7: ${q.problema})` : '')); }
       if (JSON.stringify(e7 && e7.map(x => x.t)) !== JSON.stringify(e8 && e8.map(x => x.t))) f.push('TIPS distinto');
       if (f.length) inf.fallas.push({ caso, fallas: f, v7: c7, v8: c8 });
