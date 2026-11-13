@@ -35,6 +35,7 @@ def lista():
 def correr(item, salida, tope):
     nombre, env_extra = item
     env = dict(os.environ); env.update(env_extra)
+    env.pop('SOLO', None); env.pop('CORRER_SOLO', None)  # SOLO es de este script; muchas pruebas leen su propio SOLO y fallaban con la lista entera
     env.setdefault('CHROME', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome')
     log = os.path.join(salida, nombre.replace('/', '__') + ('.angosta' if env_extra else '') + '.txt')
     t0 = time.time()
@@ -60,7 +61,7 @@ def main():
     salida = os.environ.get('SALIDA') or '/tmp/pruebas-' + time.strftime('%H%M%S')
     os.makedirs(salida, exist_ok=True)
     L = lista()
-    solo = [x for x in os.environ.get('SOLO', '').split(',') if x]
+    solo = [x for x in (os.environ.get('CORRER_SOLO') or os.environ.get('SOLO', '')).split(',') if x]
     if solo:
         L = [x for x in L if x in solo]
     items = [(x, {}) for x in L]
