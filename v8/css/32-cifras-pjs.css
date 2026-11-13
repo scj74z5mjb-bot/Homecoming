@@ -1,0 +1,18 @@
+/* 6v8.1 fila 27 · cifras y nombre «homecoming» en Plus Jakarta Sans (Wil 13 nov 15:19:42Z y 15:30:03Z: «Ese bricolage grotesque no va»; PASE fila 26).
+   Copia de tanda4/cifras-pjs/cifras-pjs.css del hilo de diseño, sin la marca 'PJS cifras' (solo servía a su prueba).
+   Todo lo que usaba --cr-num (cifras grandes, nombre de arriba, fichas con número) pasa a la letra del texto, embebida con cifras tabulares. */
+:root{--cr-num:'PJS v8',-apple-system,BlinkMacSystemFont,sans-serif}
+/* el nombre de arriba: mismo peso que antes, sin el apretado que pedía Bricolage */
+.brand{letter-spacing:-.02em}
+/* la coma de Plus Jakarta Sans baja más que la de Bricolage: con 4 px la cifra grande quedaba a 1 px de su rótulo; con 12 px vuelve a 8 px o más */
+html #view .cr-heroe .big{margin-bottom:12px!important}
+/* lo mismo en la bienvenida, el dato grande «… h» (medido en la rama, sin medir en la maqueta): con mil horas o más la coma quedaba a 4 px de
+   «Tu deuda en horas de trabajo» a 320 px; con 12 px abajo vuelve a 8 o más (pruebas/v8/cifras.cjs) */
+body.onb-first #view .onb-reveal .bv-franja .big{margin-bottom:12px}
+/* La marca en Plus Jakarta Sans es más ancha. Bajo 360 px sigue a −.04em (18-marca-320.css), y en la bienvenida el relleno de «English»/«Español»
+   baja a 8 px hasta 374 px (antes, hasta 359): sin esto, con la letra nueva quedaban 3,5 px (español, 320), 0 px (inglés, 320) y 7,4 px
+   (inglés, 360) entre la marca y la zona de toque del tema (pruebas/v8/marca.cjs; regla del hilo de diseño, 13 nov 02:06Z y 02:09Z). */
+@media (max-width:359px){.brand{letter-spacing:-.04em}}
+@media (max-width:374px){body.onb-first:not(.onb-barrio) .langpill{padding:0 8px}}
+/* bajo 340 px, en español, la marca quedaba a 7,6 px de la zona de toque del tema con −.04em; con −.045em pasa los 8 */
+@media (max-width:339px){.brand{letter-spacing:-.045em}}
