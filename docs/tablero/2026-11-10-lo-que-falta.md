@@ -1,6 +1,6 @@
-# Lo que falta para la beta (13 nov, 07:36Z)
+# Lo que falta para la beta (13 nov, 15:55Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 44 filas.** La puerta se abre con 0.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 45 filas.** La puerta se abre con 0.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.114** (b7c29897, 12 nov 16:09Z).
@@ -32,7 +32,8 @@ Aprobado, falta construir: Ajustes agrupado (22) y su frase «en Ajustes» (21).
 Falta en la rama: la lista completa de CLAUDE.md con «X de Y» (corriendo) y pruebas viejas que buscan «Anotar un pago extra».
 
 Por diseñar, cada uno con tu voto:
-- la casa de la bienvenida (votaste «Cambiar algo»);
+- la primera pantalla de la bienvenida sin la casa, con arte nuevo de Weave (dijiste a las 15:19Z que la bienvenida viva sale);
+- P132: cifras y nombre en Plus Jakarta Sans, sin Bricolage (15:30Z);
 - hojas de leer y cajas claras en hojas oscuras (el diseño ya las está haciendo);
 - los 8 px medidos en todas las hojas aprobadas;
 - familias sin maqueta: elegir, respaldo, logros, álbum, recorrido;
@@ -41,7 +42,7 @@ Por diseñar, cada uno con tu voto:
 No comprobado: nada de la v8 en iPhone ni en Safari; el desenfoque en teléfonos reales.
 
 ## 5. Reacomodo (P045)
-- «Anotar» (W8): el atajo entra. Qué botones repetidos se quitan: falta dibujo y voto.
+- «Anotar» (W8): votado a las 15:42Z. Va en la barra de abajo, sin círculo, con los nombres propuestos (PASE fila 25). Salen el acceso redondo de Hoy y «Anotar a mano» de Tu plata.
 - Presupuesto fuera del PRO (W1) y recorrido (W6): sin maqueta ni voto. No se construyen antes.
 - P104 (cajitas): Súper sin cajita ya en la v7.113; falta cerrarla con evidencia.
 

@@ -789,3 +789,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:26:55Z, tarjeta P038 b2-9: «Sí, de 1 a 100». 07:27:05Z, b2-10: «Sí, culpar al gasto». P038 queda sin preguntas.
 - 07:29:08Z, tarjeta K100 (cmsg_0133ZathTTJuAGqCPyYETvPG5F2s6cLBvjMWhBum8hsovE): «Subir así, arreglar en v7.116», la recomendada.
 - 08:08:10Z, tarjeta del texto de b2-15 (…PAZHwQPFhjx3f318UPF4FG): «Explicar con la fecha».
+- 15:19:42Z, hilo de diseño v8 (cmsg_0133ZathTTJuAGqCPyYETvPG5ABoPh1qQF64RhuZsY9R5f): la bienvenida viva y las ilustraciones salen; «ya tiene que rediseñar todo eso con Weave». Le gustaron la puerta, los bloques (que se muevan) y las horas; la hoja no. La letra tiene que ser plana, como «Tu ritmo, tu plan» (P127, P132).
+- 15:30:03Z (cmsg_0133ZathTTJuAGqCPyYETvPG1QFVGQQzLDkR41FYAmE7h2): «Ese bricolage grotesque no va… busca números que ya sean afines… al Plus Jakarta Sans» (P132).
+- 15:42:12Z, 15:42:16Z y 15:42:24Z, tres tarjetas de «Anotar» (PASE-V8 fila 25): «Anotar en la barra», «Sin círculo», «Nombres propuestos» (P045).
