@@ -1,4 +1,4 @@
-# Lo que falta para la beta (13 nov, 04:15Z)
+# Lo que falta para la beta (13 nov, 04:55Z)
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 44 filas.** La puerta se abre con 0.
 
@@ -17,14 +17,13 @@ Bloquean la beta:
 Limpieza, sin plata y sin nada visible: K067, K069, K072, K073, K074, K076, K077, K078. Cuentan para la puerta.
 
 ## 2. Ya en beta-prueba, esperan tu prueba en el cel
-P006, P007, K023, K079, K080, K081, K083, K085, K092, K093, K094. Cada fila se cierra con tu prueba.
+P006, P007, P125 (aguinaldo, «Podés ahorrar»), P126 (12 colores con nombres), K023, K079, K080, K081, K083, K085, K092, K093, K094. Cada fila se cierra con tu prueba.
 
 ## 3. Te toca a vos
-- Preguntas que faltan prepararte: K001 («No alcanza» falso en la quincena; cambia N7), K040 (App lo confirma antes), P038 (textos de error, con fotos).
-- P125: preguntas 3 y 4 del aguinaldo, sin respuesta.
-- P126: qué colores van después de los 6.
-- P124: tu revisión externa se cierra cuando lo aprobado esté arreglado y probado.
-- P119: la encuesta de la beta necesita tu sí a dos preguntas nuevas.
+Ninguna está lista para tarjeta todavía. Antes, cada una necesita algo:
+- K001 y K040 (la quincena cerca del día de pago; matemática): App las mide otra vez en la v7.114, porque la regla de la quincena cambió el 1 nov («Sí, que sumen siempre igual»). Si siguen pasando, te llegan juntas con un ejemplo con cifras.
+- P038 (textos de error de la v7.50, unos 17): App revisa cuáles siguen vigentes en la v7.114 y te los trae con fotos, de 4 en 4.
+- P119 (encuesta de la beta): la de beta-prueba es de setiembre. Hay que rehacerla con las dos preguntas del nombre; el texto nuevo necesita tu sí.
 
 ## 4. Diseño v8 (P127, P045, P104, K082)
 Aprobado y construido en la rama: Vidrio (filas 1 a 13 del PASE), sin dibujo en las hojas (14), bienvenida sin reloj y en Vidrio (15, 16), Armá tu plan (17), una sola hoja abierta (18), confirmación sin cambio (19), aviso con filo (20), hojas con campos (23), atajo «Anotar» (24) y el espacio en «Ya pagué» (P131, cerrada).
@@ -49,7 +48,7 @@ No comprobado: nada de la v8 en iPhone ni en Safari; el desenfoque en teléfonos
 
 ## 6. Narrativa y cierre
 - Narrativa: P112 (el mensaje) y P119 (encuesta).
-- Cierre: P047 (lo que dejaron abierto los hilos), P010 (tu ensayo y la `beta`), P059 (ronda adversarial, «Mejor cuando todo esté»).
+- Cierre: P047 (lo que dejaron abierto los hilos), P010 (tu ensayo y la `beta`), P059 (ronda adversarial, «Mejor cuando todo esté»), P124 (tu revisión externa: se cierra cuando K079 a K082 estén probadas; no hay pregunta).
 
 ## Para `main`
 Falta: la versión final subida y probada, P124 cerrada, la puerta en 0 y tu «listo». Sigue sin salir en Google (K062).
