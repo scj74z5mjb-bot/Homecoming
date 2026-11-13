@@ -783,3 +783,5 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:23Z, tarjeta P038 b2-5 (cmsg_0133ZathTTJuAGqCPyYETvPG31KQ5wjWj15CuX3EEzSK5K): «No guardar y avisar», la recomendada.
 - 07:23:07Z, tarjeta P038 b1-2 (…PwUNtpp81KSJVYnJFhh7E8): «Sí, mínimo ₡1».
 - 07:23:17Z, tarjeta P038 b2-15 (…HoBRwKYazet6KaYU4jr5ya): «Sí, desde el inicio del plan».
+- 07:23:30Z, tarjeta P038 b1-3 (…3ozGJLkyUdJmfhhEPmgAqb): «Sí, en los dos».
+- 07:23:31Z, tarjeta del aviso de b2-14 (…621g8cv5hdCn2WSJmM6xJo): «Tu pago al mes pasa a ₡…».
