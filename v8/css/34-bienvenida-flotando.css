@@ -1,0 +1,57 @@
+/* spec 6v8.1 fila 28 (PASE fila 29) · primera pantalla de la bienvenida: «Objetos flotando» en una sola línea.
+   Medidas de la maqueta aprobada (tanda4/bienvenida-v2/opciones.html, forma «linea»). La casa (.bz-escena) queda escondida.
+   .bz-calle y .bz-texto pasan a display:contents: sus hijos (título, bajada, frase, botones, privacidad) y la línea (.fl-cielo,
+   que pone 15-bienvenida-flotando.js) quedan en una sola columna, en orden. */
+body.onb-barrio{--fl-fg:var(--cr-on-franja);--fl-fg2:var(--cr-on-franja-2);--fl-vidrio:rgba(255,255,255,.14);--fl-lado:clamp(16px,6vw,28px)}
+/* fondo: de noche, casi negro que baja a azul; de día, índigo con resplandor albaricoque desde abajo */
+body.onb-barrio::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(130% 34% at 50% 106%,rgba(241,179,140,.20) 0%,rgba(241,179,140,.07) 50%,rgba(241,179,140,0) 100%),
+    linear-gradient(180deg,#12151E 0%,#12151E 30%,#202532 66%,#343F60 100%)}
+:root.light body.onb-barrio::before,:root[data-theme="light"] body.onb-barrio::before{
+  background:radial-gradient(160% 46% at 50% 110%,rgba(241,179,140,.36) 0%,rgba(241,179,140,.16) 40%,rgba(241,179,140,.05) 72%,rgba(241,179,140,0) 100%),#304DB5}
+body.onb-barrio,body.onb-barrio .app,body.onb-barrio main,body.onb-barrio #view{background:transparent!important}
+/* la barra de arriba, igual que en las otras pantallas de la bienvenida (20-bienvenida.css, 25 y 32) */
+body.onb-barrio .brand-bar{background:transparent!important;border-bottom:0;color:var(--fl-fg)}
+body.onb-barrio .brand{color:var(--fl-fg)}
+body.onb-barrio .icons{gap:8px;align-items:center}
+body.onb-barrio .brand{min-height:44px}
+body.onb-barrio .icon[data-action=theme]{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--fl-fg)}
+body.onb-barrio .langpill{min-height:44px;padding:0 16px;border:1px solid var(--fl-fg2);border-radius:999px;background:transparent;color:var(--fl-fg);font:600 17px/24px var(--cr-ui)}
+@media (max-width:374px){body.onb-barrio .langpill{padding:0 8px}body.onb-barrio .icons{gap:4px}}
+/* la casa se queda en el código, escondida */
+body.onb-barrio #view .bz-escena{display:none!important}
+/* una sola columna */
+body.onb-barrio #view>section.onb-barrio{display:flex!important;flex-direction:column;flex:none;height:var(--bz-disp,100vh);min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+  padding:0 0 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));color:var(--fl-fg);animation:none}
+body.onb-barrio #view>section.onb-barrio::-webkit-scrollbar{display:none}
+body.onb-barrio #view section.onb-barrio .bz-calle,body.onb-barrio #view section.onb-barrio .bz-texto{display:contents}
+body.onb-barrio #view section.onb-barrio .bz-texto>*{margin-left:var(--fl-lado);margin-right:var(--fl-lado);animation:none!important;flex:none}
+body.onb-barrio #view section.onb-barrio h1{order:1;margin-top:clamp(16px,4.2vh,44px);margin-bottom:0;font:400 34px/40px var(--cr-ui);letter-spacing:-.02em;color:var(--fl-fg);text-wrap:balance}
+body.onb-barrio #view section.onb-barrio .lead{order:2;margin-top:12px;margin-bottom:0;max-width:30em;font:400 15px/22px var(--cr-ui);color:var(--fl-fg2);text-wrap:pretty}
+body.onb-barrio #view section.onb-barrio>.fl-cielo{order:3;position:relative;flex:1 1 0;min-height:0;margin:8px 0;overflow:hidden}
+body.onb-barrio #view section.onb-barrio .onb-promise{order:4;margin-top:0;margin-bottom:8px;font:600 15px/22px var(--cr-ui);text-align:center;color:var(--fl-fg)}
+body.onb-barrio #view section.onb-barrio .btn.wide[data-action=onb-next]{order:5;display:flex;align-items:center;justify-content:center;width:auto;height:56px;min-height:56px;margin-top:8px;margin-bottom:0;padding:0 20px;border:0;border-radius:999px;background:var(--cr-apri);color:#252B3A;font:700 17px/22px var(--cr-ui);box-shadow:none;position:static}
+body.onb-barrio #view section.onb-barrio .onb-2nd{order:6;display:flex;align-items:center;justify-content:center;width:auto;height:56px;min-height:56px;margin-top:8px;margin-bottom:0;padding:0 20px;border:0;border-radius:999px;background:var(--fl-vidrio);color:var(--fl-fg);font:600 16px/22px var(--cr-ui);text-decoration:none;box-shadow:none}
+body.onb-barrio #view section.onb-barrio .linkbtn{order:7;align-self:center;min-height:44px;margin-top:8px;padding:0 8px;font:600 15px/20px var(--cr-ui);color:var(--fl-fg);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;background:none;border:0}
+body.onb-barrio #view section.onb-barrio .onb-priv{order:8;margin-top:8px;margin-bottom:0;font:400 13px/18px var(--cr-ui);color:var(--fl-fg2);text-align:center;text-wrap:balance}
+/* de día la privacidad va en blanco: sobre el resplandor, #DCE3F7 no llega a 4,5:1 (maqueta) */
+:root.light body.onb-barrio #view section.onb-barrio .onb-priv,:root[data-theme="light"] body.onb-barrio #view section.onb-barrio .onb-priv{color:#FFFFFF}
+/* pantallas bajas: el cielo cede primero, después la letra */
+@media (max-height:720px){
+  body.onb-barrio #view section.onb-barrio h1{margin-top:12px;font-size:30px;line-height:36px}
+  body.onb-barrio #view section.onb-barrio .lead{margin-top:8px;font-size:14px;line-height:20px}
+  body.onb-barrio #view section.onb-barrio .onb-promise{font-size:14px;line-height:20px;margin-bottom:4px}
+}
+@media (max-height:600px){
+  body.onb-barrio #view section.onb-barrio h1{margin-top:8px;font-size:26px;line-height:32px}
+  body.onb-barrio #view section.onb-barrio .lead{margin-top:8px;font-size:14px;line-height:19px}
+  body.onb-barrio #view section.onb-barrio .onb-promise{margin-bottom:0}
+}
+/* la línea */
+.fl-capa{position:absolute;left:0;top:0;width:100%;height:100%}
+.fl-pista{position:relative;display:flex;width:max-content;height:100%}
+.fl-copia{position:relative;flex:none;height:100%}
+.fl-obj{position:absolute}
+.fl-obj img{position:absolute;inset:0;width:100%;height:100%;display:block;animation:fl-vaiven var(--d) ease-in-out var(--dl) infinite alternate;-webkit-user-drag:none;user-select:none}
+@keyframes fl-vaiven{from{transform:translateY(calc(var(--b,8px) * -1)) rotate(calc(var(--g) * -1))}to{transform:translateY(var(--b,8px)) rotate(var(--g))}}
+@media (prefers-reduced-motion:reduce){.fl-pista,.fl-obj img{animation:none!important}.fl-obj{transition:none!important}}
