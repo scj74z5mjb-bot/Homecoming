@@ -1,0 +1,8 @@
+/* Renglones con el margen de 24 px (6v8.8 «Margen de las hojas»). Hilo de diseño, 13 nov 03:48Z: de 360 px en adelante ningún texto
+   ocupa más renglones que en la 7.114; los 4 px se recuperan dentro de la fila, no en el margen; no se achica ninguna letra. */
+/* «Lo que debés, deuda por deuda» y el historial de una deuda: 4 px menos entre la columna del nombre y la del monto (12 → 8) */
+#sheet .ring-rows .row-btn>.name+.amt,#sheet #dhList .row-btn>.name+.amt{margin-left:-4px}
+/* La fecha del historial sin partir (nowrap) se probó y se quitó: a 360 y 375 px, dentro del bloque de vidrio, la fecha queda encima del
+   monto. Esos anchos los decide el hilo de diseño (pruebas: /tmp/claude-0/sangra/lineas-v7.txt). */
+/* «Lo que te llega al mes»: 4 px menos entre los dos campos (pago y aguinaldo) */
+#sheet #sheetBody .two:has(#sAgui){column-gap:8px}
