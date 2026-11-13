@@ -1,6 +1,6 @@
-# Lo que falta para la beta (12 nov, 22:05Z)
+# Lo que falta para la beta (13 nov, 01:25Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 40 filas.** En beta-prueba ya está la v7.114 (b7c29897, 12 nov 16:09Z); lo de abajo sobre «qué falta para subirla» quedó viejo. Las filas de la v7.114 se cierran con tu prueba en el cel. La v8 empieza en la rama claude/v8 (dijiste «si», 20:10Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 41 filas.** En beta-prueba ya está la v7.114 (b7c29897, 12 nov 16:09Z); lo de abajo sobre «qué falta para subirla» quedó viejo. Las filas de la v7.114 se cierran con tu prueba en el cel. La v8 empieza en la rama claude/v8 (dijiste «si», 20:10Z).
 
 ## La v7.114: qué ya trae
 - P006 «¿Ya pagaste?» (título Q, 6 textos, F1, 6bo.7 y K2a).
@@ -32,6 +32,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 40 filas.** En beta-prue
 - K086 (el logro que queda al deshacer un adelanto) y K087 (un logro encima de una hoja) también están abiertas: App las construye para la v7.115.
 - K095, también para la v7.115: un logro escondido vuelve una sola vez al abrir hojas seguidas. Elegiste «Sí, una sola vez» (18:56Z).
 - K096, para la v7.116: 8 toques donde atrás no vuelve a donde estabas (5 en Hoy, «Lo que te llega al mes», dos del Presupuesto PRO). Ya estaban en la v7.114; los halló la prueba nueva de la v8. Cada uno con su prueba.
+- K097, para la v7.116: en Armá tu plan, si elegís el camino que no es el sugerido y volvés con «< Atrás», el botón lleno es el sugerido. Lo que elegiste no se pierde; solo se ve mal.
 - K067, K074, K076, K077 y K078 no van en la v7.114 (lo decidió App). K075 (el ₡1) cerrada: la app estaba bien y la prueba era vieja.
 
 ## Diseño, Narrativa y cierre
