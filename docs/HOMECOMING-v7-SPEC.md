@@ -5595,7 +5595,7 @@ La escribe otro agente desde este texto. **`pruebas/rev761/` no se toca:** hay o
 
 ## 6bu, v7.116 (13 nov) · Lo que entra en los campos: montos que no se entienden, topes, la tasa de más de 100%, el salario, el mínimo corregido, la fila de Deudas, lo de más que paga todo, la póliza, el mínimo de ₡1, las fechas, el día de pago, ¿Y si…? y los stickers que da un error de dedo (P038: b1-1, b1-2, b1-3, b2-1, b2-2, b2-3, b2-5, b2-6, b2-7, b2-8, b2-9, b2-10, b2-12, b2-13, b2-14 y b2-15)
 
-Fuentes: el informe P038 (`/mnt/project-files/app/p038/p038-vigentes.md`, sobre la v7.114, con su anexo técnico) y el plan viejo de los campos (`docs/investigacion/2026-09-30/campos/PLAN.md`: b1-1, b2-1, b2-2, b2-3, b2-6, b2-7, b2-13 y b2-14). Corregida el 13 nov después de la revisión independiente de 5db6ee5f («no se puede construir todavía»): lo que App decidió al corregir va como 116-Q. **Matemática: sí.** Doce textos nuevos aprobados por Wil y uno propuesto por App que espera su visto bueno, `date_before_start` (6bu.11, 6bu.18). `simulate`, `num()`, `numS()`, `amtEdit` y `mathcheck.py` no cambian. Con datos que se entienden, caben en los topes y no tocan los casos de 6bu.7 a 6bu.9 ni los de 6bu.20 a 6bu.23, todas las cifras dan lo mismo que en la v7.115 (6bu.12 y 6bu.15). No comprobado en iPhone.
+Fuentes: el informe P038 (`/mnt/project-files/app/p038/p038-vigentes.md`, sobre la v7.114, con su anexo técnico) y el plan viejo de los campos (`docs/investigacion/2026-09-30/campos/PLAN.md`: b1-1, b2-1, b2-2, b2-3, b2-6, b2-7, b2-13 y b2-14). Corregida el 13 nov después de la revisión independiente de 5db6ee5f («no se puede construir todavía»): lo que App decidió al corregir va como 116-Q. **Matemática: sí.** Trece textos nuevos aprobados por Wil (el último, `date_before_start`, el 13 nov 08:08:10Z; 6bu.11, 6bu.18). `simulate`, `num()`, `numS()`, `amtEdit` y `mathcheck.py` no cambian. Con datos que se entienden, caben en los topes y no tocan los casos de 6bu.7 a 6bu.9 ni los de 6bu.20 a 6bu.23, todas las cifras dan lo mismo que en la v7.115 (6bu.12 y 6bu.15). No comprobado en iPhone.
 
 ### 6bu.1 · Lo que decidió Wil (13 nov)
 
@@ -5612,7 +5612,7 @@ Fuentes: el informe P038 (`/mnt/project-files/app/p038/p038-vigentes.md`, sobre 
 | b2-7 | 06:23:06Z (cmsg_0133ZathTTJuAGqCPyYETvPGQgZ2ts6TvViiUDf1Fh9tMP) | «Avisar y guardar lo justo»: se avisa y se guarda solo lo que se debe | `wz_budget_all` |
 | b2-5 | 07:23:03Z (cmsg_0133ZathTTJuAGqCPyYETvPG31KQ5wjWj15CuX3EEzSK5K) | «No guardar y avisar» | `ins_bad` (6bu.16) |
 | b1-2 | 07:23:07Z (cmsg_0133ZathTTJuAGqCPyYETvPGPwUNtpp81KSJVYnJFhh7E8) | «Sí, mínimo ₡1» | `ob_err` (ya existe; 6bu.17) |
-| b2-15 | 07:23:17Z (cmsg_0133ZathTTJuAGqCPyYETvPGHoBRwKYazet6KaYU4jr5ya) | «Sí, desde el inicio del plan» | sin texto aprobado; `date_before_start` propuesto (6bu.18) |
+| b2-15 | 07:23:17Z (cmsg_0133ZathTTJuAGqCPyYETvPGHoBRwKYazet6KaYU4jr5ya) | «Sí, desde el inicio del plan» | `date_before_start`, aprobado 08:08:10Z (cmsg_0133ZathTTJuAGqCPyYETvPGPAZHwQPFhjx3f318UPF4FG, «Explicar con la fecha») |
 | b1-3 | 07:23:30Z (cmsg_0133ZathTTJuAGqCPyYETvPG3ozGJLkyUdJmfhhEPmgAqb) | «Sí, en los dos» (Ajustes y la deuda) | `day_range` (6bu.19); la deuda usa `wz_err_due` |
 | b2-14, la fórmula (T1) | 07:25:50Z (cmsg_0133ZathTTJuAGqCPyYETvPGRHKFkSiWPWC79thBAHssMu) | B, «vuelve a lo de antes» (6bu.7) | — |
 | Las horas (T2) | 07:25:57Z (cmsg_0133ZathTTJuAGqCPyYETvPGQZUWstGG6y4n3X3mKHwRYn) | «No guardar y explicar» (6bu.2 d) | `hrs_range` |
@@ -5892,7 +5892,7 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 
 ### 6bu.14 · Registro de lo decidido (13 nov)
 
-Aquí queda cómo se decidió cada punto. Lo que votó Wil va en la primera tabla. Lo que decidió App va abajo, cada uno con su 116-Q (lista completa en 6bu.13), y **Wil lo puede cambiar**. Un texto espera su visto bueno: `date_before_start`, propuesto en 6bu.18 (b2-15).
+Aquí queda cómo se decidió cada punto. Lo que votó Wil va en la primera tabla. Lo que decidió App va abajo, cada uno con su 116-Q (lista completa en 6bu.13), y **Wil lo puede cambiar**. `date_before_start` (6bu.18, b2-15) lo aprobó Wil el 13 nov 08:08:10Z.
 
 **Lo votó Wil en tarjetas (13 nov):**
 
@@ -5939,7 +5939,7 @@ Base para ver fallar: la v7.115 (`proto/v7116` antes de este spec, @ f6078d4d). 
 14. **La fila de Deudas (b2-13):** con el ejemplo de P038, la fila dice «₡5,084» como Tu plan y «Tus pagos» (la v7.115 dice ₡60,000), y «Sus datos» sigue diciendo ₡60,000. Con ₡100,000 al 20% y mínimo ₡60,000: apenas se anota el pago de ₡60,000 (sin esperar al mes siguiente), la fila dice ₡42,362, lo mismo que Tu plan. Controles: el `.ics` de esa deuda sigue diciendo ₡60,000 (`minUp`, 6bh.6); la fila de una compra a cuotas no cambia; con una cuota de ₡5,072.38 que no pasa de lo que se debe, la fila sigue diciendo ₡5,073 (6bh.6).
 15. **Lo de más que paga todo (b2-7):** con el ejemplo de dos deudas de 6bu.9, ₡5,000,000 de más en el paso 2 → sale `wz_budget_all`, «Siguiente» avanza y `S.budget` queda en ₡1,151,400 (la v7.115 deja ₡5,056,000). Lo mismo en `wMore5` y en `bAmt` (con `toast`). Con el ejemplo de céntimos: el pago queda en ₡604,252; `simulate` con ₡604,252 termina en 1 mes y con ₡604,251 en 2.
 16. **b2-7 con un modelo aparte (regla 10):** un modelo en Python escrito desde 6bu.9 (sin leer el código) calcula «lo que se debe» y se compara con la app en escenarios al azar (por ejemplo 400): de 1 a 5 deudas, con pólizas, saldos y tasas con céntimos, compras a cuotas (en su última cuota y con varias), los dos caminos (bola de nieve y avalancha) y un pago ya anotado este mes. En cada uno: si el modelo da un monto, la app recorta a ese monto, `simulate` termina en el mes 1 con él y no con ₡1 menos; si no da monto, la app no avisa ni recorta.
-17. **Paridad:** las doce claves nuevas (`num_bad`, `num_big`, `rate_big`, `sal_range`, `wz_budget_all`, `ins_bad`, `day_range`, `rate_bad`, `hrs_range`, `wi_amt_hint`, `wi_raise_hint`, `wi_surprise_never`; y `date_before_start` cuando Wil lo apruebe) en ES y EN, con los textos exactos de 6bu.11; `pruebas/v798/pct.py` sigue en verde.
+17. **Paridad:** las trece claves nuevas (`num_bad`, `num_big`, `rate_big`, `sal_range`, `wz_budget_all`, `ins_bad`, `day_range`, `rate_bad`, `hrs_range`, `wi_amt_hint`, `wi_raise_hint`, `wi_surprise_never` y `date_before_start`) en ES y EN, con los textos exactos de 6bu.11; `pruebas/v798/pct.py` sigue en verde.
 
 **Controles que tienen que pasar (con la v7.115 y con la v7.116):**
 18. **Lo que se entiende sigue igual (6ah D2).** Pegado: «Total a pagar: 12.500», «Saldo: ₡350.000», «Monto 25.000» (los tres del revisor), «Saldo - 12.500», «5M» (se lee 5, como hoy), «650.000», «₡650.000», «¢650.000», «CRC 12.500,00», «12.500,00 colones», «₡350.000.», «60.000,50», «.5», «12.500» con un tabulador antes y un salto de línea después, y «36,48» y «36% anual» en la tasa, «40 horas» en las horas «Otro». `S` queda **idéntico** (JSON) en la v7.115 y en la v7.116, sin aviso.
@@ -6032,7 +6032,7 @@ No comprobado en iPhone: pegar en Safari, el dictado, el `toast` sobre una hoja 
 - El pago no se anota y la hoja sigue abierta con lo escrito, con el foco en la fecha.
 - Sale `date_before_start` en el `toast` (6bu.2 c), y se queda ahí como dice 116-Q17.
 - **Nunca se cambia callada a hoy.**
-- **El texto es propuesto:** en el diccionario no hay ningún aviso de fecha, así que App propone uno nuevo (6bu.11): «Esa fecha es de antes de tu plan. Elegí una desde el {date}.» Espera el visto bueno de Wil (regla 7).
+- **El texto es nuevo y aprobado:** en el diccionario no había ningún aviso de fecha. Wil eligió «Explicar con la fecha» el 13 nov 08:08:10Z: «Esa fecha es de antes de tu plan. Elegí una desde el {date}.» / «That date is before your plan started. Pick one from {date} on.»
 
 **Lo que sigue como hoy en `okDate`:** una fecha vacía, mal escrita o futura sigue quedando como la de hoy (línea 167 y 6bo.6). Lo único que cambia es la fecha anterior al inicio.
 
