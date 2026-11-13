@@ -124,11 +124,11 @@ async def p13(nueva):
     pill = pg.locator('#langPill')
     if await pill.count():
         await pill.click(); await esperar(pg, 400)
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     if await pg.locator('#onbName').count():
         await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     for v in ('100000', '50000'):
-        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     R['p13_en_bienvenida_p3'] = await txt(pg, '.onb-note3')
     R['ok_p13_en_bienvenida_p3'] = R['p13_en_bienvenida_p3'] == H3_EN
     await ctx.close()
@@ -190,7 +190,7 @@ async def p11(nueva):
     # la bienvenida: se tecleó «0» en la pregunta y se pega encima
     ctx, pg, errs = await nueva(reloj=RELOJ, reducir=True)
     await ctx.grant_permissions(['clipboard-read', 'clipboard-write'])
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     if await pg.locator('#onbName').count():
         await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     await pg.fill('#onbIn', '0'); await pg.evaluate("()=>{const e=document.getElementById('onbIn');e.focus();e.setSelectionRange(1,1)}")

@@ -71,11 +71,11 @@ async def caso(nueva):
     R = {}
     # 9 · contador (y llegar a las horas)
     ctx, pg, errs = await nueva(390, 844)
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 350); await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350); await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     pasos = []
     for v in ('1000000', '50000', '650000'):
         pasos.append(re.search(r'Paso \d de \d', await vista(pg), re.I) and re.search(r'Paso \d de \d', await vista(pg), re.I).group(0).capitalize())   # el rótulo va en mayúsculas por CSS
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     pasos.append(re.search(r'Paso \d de \d', await vista(pg), re.I) and re.search(r'Paso \d de \d', await vista(pg), re.I).group(0).capitalize())   # el rótulo va en mayúsculas por CSS
     R['info_9'] = pasos
     R['ok_9_contador'] = pasos == ['Paso 1 de 4', 'Paso 2 de 4', 'Paso 3 de 4', 'Paso 4 de 4']
@@ -111,8 +111,8 @@ async def caso(nueva):
     R['errores_9_15'] = errs; await ctx.close()
     # 10b control: el monto del pago sí lleva coma
     ctx, pg, errs = await nueva(390, 844)
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 350); await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
-    await pg.fill('#onbIn', '1000000'); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350); await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
+    await pg.fill('#onbIn', '1000000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     await pg.type('#onbIn', '1000'); await esperar(pg, 200)
     R['ok_control_10b_monto_con_coma'] = await pg.input_value('#onbIn') == '1,000'
     R['errores_10c'] = errs; await ctx.close()
@@ -188,13 +188,13 @@ async def caso(nueva):
     R['info_4_pasan_malos'] = malos
     # 5 · avisos
     ctx, pg, errs = await nueva(390, 844)
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 350); await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350); await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     for v in ('1000000', '90000'):
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
-    await pg.fill('#onbIn', '80000'); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
+    await pg.fill('#onbIn', '80000'); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     t5 = await vista(pg)
     R['ok_5a_avisa_en_plata'] = E['ob_warn_pay'] in t5 and E['ob_h_q'] not in t5
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     R['ok_5a_segunda_pasa'] = E['ob_h_q'] in await vista(pg)
     R['errores_5a'] = errs; await ctx.close()
     ctx, pg, errs = await nueva(390, 844)
@@ -210,9 +210,9 @@ async def caso(nueva):
     R['ok_5b_mismo_por_hora_que_la_revelacion'] = '₡462' in await vista(pg)
     # c · volver, bajar el ingreso, avisar otra vez
     await boton(pg, '‹ Atrás'); await boton(pg, '‹ Atrás')
-    await pg.fill('#onbIn', '110000'); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.fill('#onbIn', '110000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     if not (E['ob_h_q'] in await vista(pg)):
-        await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     m = await marcadas(pg)
     if not any(x[1] for x in m):
         await tarjeta(pg, E['ob_h_c60'])

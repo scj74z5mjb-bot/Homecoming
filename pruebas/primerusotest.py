@@ -52,7 +52,7 @@ async def main():
           if paso<5:
             if paso>1: await pg.fill('#onbIn',['','','3500000','180000','950000'][paso])
             if paso==4: await pg.fill('#onbDay','15')   # v7.114 · spec 6bo.8 a: la pregunta de lo que te llega pide el día de pago
-            await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+            await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)
         ok=all(x['lang']=='es' and x['pill']=='English' and x['visible'] and x['alto']>=44 and x['dentro'] and x['brand_no_toca'] and x['gear_oculto'] and x['ancho'] and x['letra']>=14 and x['desliza_termina'] for x in pant)
         R[f'idioma_{W}']=ok
         if not ok: R[f'idioma_{W}_detalle']=pant
@@ -73,7 +73,7 @@ async def main():
     # 2) el nombre vuelve a la bienvenida (spec 6l N, Wilmer 3 oct): después de «Empezar», opcional, con «Saltar»; saltarlo lleva a la primera pregunta (Paso 1 de 3)
     if not SOLO or SOLO=='nombre':
       ctx,pg,errs=await nueva()
-      await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+      await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)
       R['nombre_vuelve']=await pg.evaluate("!!document.getElementById('onbName')&&onbStep===1&&!!document.querySelector('#view [data-action=onb-skip]')")
       if await pg.locator('#view [data-action=onb-skip]').count(): await pg.click('#view [data-action=onb-skip]'); await pg.wait_for_timeout(350)
       R['nombre_saltar_primera_pregunta']=await pg.evaluate("!!document.getElementById('onbIn')&&onbStep===2&&document.querySelector('.onb .eyebrow').textContent==='Paso 1 de 4'&&onbData.name===''")
@@ -88,20 +88,20 @@ async def main():
         ctx,pg,errs=await nueva(320,568)
         await pg.evaluate(f"S.lang='{lang}';onbData.debt=3500000;onbData.pay=180000;onbStep=4;render()"); await pg.wait_for_timeout(300)
         R[f'q3_{lang}']=await pg.evaluate("([w,bad])=>{const v=document.getElementById('view').innerText,n=document.querySelector('.onb-note3'),i=document.getElementById('onbIn');return v.includes(w)&&!new RegExp(bad,'i').test(v)&&!!n&&n.getBoundingClientRect().top>=i.getBoundingClientRect().bottom&&parseFloat(getComputedStyle(n).fontSize)>=(document.documentElement.classList.contains('mq-corredor')?13:14)}",[want,bad])  # v8 (spec 6v8.1 fila 16): la nota es la ayuda fija de la familia, 13/18; contraste medido 5,9:1 de día y 8,0:1 de noche en el peor píxel
-        await pg.fill('#onbIn','100000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+        await pg.fill('#onbIn','100000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
         R[f'q3_aviso_{lang}']=await pg.evaluate("(w)=>{const e=document.getElementById('onbErr'),n=document.querySelector('.onb-note3');return e.textContent.startsWith(w)&&e.getBoundingClientRect().top>=n.getBoundingClientRect().bottom&&onbStep===4}",warn)
-        await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(400)
         R[f'q3_segundo_toque_{lang}']=await pg.evaluate("onbStep===5")
         R[f'q3_errores_{lang}']=errs; await ctx.close()
       # cambiar de idioma con el aviso a la vista: el siguiente «Ver mis horas» lo muestra otra vez, en el idioma nuevo, y el otro sigue (ronda 1, M2)
       ctx,pg,errs=await nueva(320,568)
       await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbStep=4;render()"); await pg.wait_for_timeout(300)
-      await pg.fill('#onbIn','100000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+      await pg.fill('#onbIn','100000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
       antes=await pg.evaluate("document.getElementById('onbErr').textContent")
       await pg.click('#langPill'); await pg.wait_for_timeout(300)
-      await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+      await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
       despues=await pg.evaluate("[onbStep,($('onbErr')||{}).textContent||'',($('onbIn')||{}).value||'']")
-      if despues[0]==4: await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
+      if despues[0]==4: await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(400)
       R['q3_aviso_tras_idioma']=antes.startswith('Pagás más') and despues[0]==4 and despues[1].startswith('You pay more') and despues[2]=='100,000' and await pg.evaluate("onbStep===5")
       if not R['q3_aviso_tras_idioma']: R['q3_aviso_tras_idioma_detalle']=[antes,despues]
       R['q3_errores_idioma']=errs; await ctx.close()

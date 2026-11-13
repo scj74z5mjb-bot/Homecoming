@@ -33,11 +33,11 @@ async def caso(nueva):
         R[f'{lang}_primera_pantalla_pildora'] = await esperar_pildora(pg, 3000)
         R[f'ok_control_{lang}_primera_pantalla_sigue'] = await pg.evaluate(SIGUE)
         R[f'ok_{lang}_no_sale_en_la_primera_pantalla'] = R[f'{lang}_primera_pantalla_pildora'] is None
-        await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
         if await pg.locator('#onbName').count():
             await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
         for v in ('100000', '500000', '300000'):
-            await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+            await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
         await esperar(pg, 1800)
         a = await pg.evaluate(AVISOS); p = await pildora(pg)
         R[f'{lang}_aviso'] = a['texto']; R[f'{lang}_renglones'] = a['renglones']; R[f'{lang}_pildora'] = p

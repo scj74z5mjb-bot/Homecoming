@@ -285,7 +285,7 @@ async def m_01(E, o):
                                              (3, 'pay', '40000', ['4', '40', '400', '4,000', '40,000']),
                                              (4, 'sal', '1450000', ['1', '14', '145', '1,450', '14,500', '145,000', '1,450,000'])):
             if paso > 2:
-                await P.pg.click('[data-action=onb-next]'); await P.esperar(450)
+                await P.pg.click('[data-action=onb-next]'); await P.pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await P.esperar(450)
             vistos = await teclear(P, '#onbIn', texto)
             o.eq(f'{et} · paso {paso} · el campo después de cada tecla', '|'.join(vistos), '|'.join(esperado))
             o.eq(f'{et} · paso {paso} · inputmode', await modo(P, '#onbIn'), 'decimal')
@@ -661,7 +661,7 @@ async def m_08(E, o):
 
 
 async def adelante(P, ms=450):
-    await P.pg.click('[data-action=onb-next]'); await P.esperar(ms)
+    await P.pg.click('[data-action=onb-next]'); await P.pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await P.esperar(ms)
 
 
 @caso('m-09', '6l M · lo que se guarda es el número, no el texto con comas: la bienvenida, una deuda nueva con decimales, «Ya pagué» con Deshacer exacto y Armá tu plan, todo escrito tecla por tecla, guardan 400000, 1234567.5, 140000, 200000… exactos, y los campos se ven con su coma en cada paso')

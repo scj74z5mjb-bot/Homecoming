@@ -290,7 +290,7 @@ async def n06(nueva):
     R = {}
     ctx, pg, errs = await nueva()
     # bienvenida: nombre
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 400)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 400)
     R['hay_pantalla_nombre'] = await pg.locator('#onbName').count()
     if R['hay_pantalla_nombre']:
         await pg.evaluate(OBS, 'onbName')
@@ -301,7 +301,7 @@ async def n06(nueva):
         R['n31'] = await pg.evaluate("[document.getElementById('onbName').value.length, __sh.n, __sh.anim[0]]")
         R['ok_bienvenida_31_corta_y_sacude'] = R['n31'][0] == 30 and R['n31'][1] >= 1 and R['n31'][2] == 'hcShake'
         # pegado: el campo recibe 60 de una vez y «Siguiente» guarda 30
-        await pg.fill('#onbName', 'P' * 60); await pg.click('[data-action=onb-next]'); await esperar(pg, 400)
+        await pg.fill('#onbName', 'P' * 60); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 400)
         R['ok_bienvenida_pegado_30'] = await pg.evaluate("onbData.name.length") == 30
         await pg.click('[data-action=onb-back]'); await esperar(pg, 400)
     else:
@@ -311,7 +311,7 @@ async def n06(nueva):
     if R['hay_pantalla_nombre']:
         await pg.fill('#onbName', ''); await pg.click('[data-action=onb-skip]'); await esperar(pg, 400)
     for v in ('100000', '20000', '900000'):
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
@@ -389,7 +389,7 @@ async def n07(nueva):
     R = {}
     ctx, pg, errs = await nueva(reduced_motion='reduce')
     R['reduce'] = await pg.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 400)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 400)
     R['hay_pantalla_nombre'] = await pg.locator('#onbName').count()
     if R['hay_pantalla_nombre']:
         await pg.evaluate(OBS, 'onbName')
@@ -402,7 +402,7 @@ async def n07(nueva):
     else:
         R['ok_nombre_corta_30'] = False; R['ok_nombre_sin_sacudida'] = False
     for v in ('100000', '20000', '900000'):
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
@@ -421,7 +421,7 @@ async def n07(nueva):
     R['errores'] = errs; await ctx.close()
     # control: sin «reducir movimiento» la misma cajita sí tiene animación (la prueba puede fallar)
     ctx, pg, errs = await nueva()
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 400)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 400)
     if await pg.locator('#onbName').count():
         await pg.evaluate(OBS, 'onbName'); await tecleado(pg, 'onbName', 'N' * 30); await pg.keyboard.type('Z', delay=5)
         R['control_con_movimiento'] = await pg.evaluate("__sh.anim")
@@ -518,13 +518,13 @@ async def n09(nueva):
     R = {}
     raro = '<b>Ana</b> 🌴🙂'
     ctx, pg, errs = await nueva()
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 400)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 400)
     R['hay_pantalla_nombre'] = await pg.locator('#onbName').count()
     if R['hay_pantalla_nombre']:
         await pg.click('#onbName'); await pg.keyboard.insert_text(raro)      # como pegar o elegir un emoji del teclado
-        await pg.click('[data-action=onb-next]'); await esperar(pg, 400)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 400)
         for v in ('100000', '20000', '900000'):
-            await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+            await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
         await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
         R['revelacion'] = await pg.evaluate("document.querySelector('.onb-reveal').textContent.replace(/\\s+/g,' ')")
         R['ok_revelacion_con_el_nombre_como_texto'] = (raro + ', tu saldo es información') in R['revelacion']

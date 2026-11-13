@@ -762,7 +762,7 @@ async def u3_6(nueva):
     R['info_u3_6_bienvenida_onb'] = await pg.evaluate("()=>typeof onb==='function'?onb():null")
     R['ok_u3_6_bienvenida_inicio_ninguna'] = not any((await tarjetas(pg)).values())
     if await pg.locator('[data-action=onb-next]').count():
-        await pg.click('[data-action=onb-next]'); await esperar(pg, 400)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 400)
     R['ok_u3_6_bienvenida_a_medias_ninguna'] = not any((await tarjetas(pg)).values())
     R['errores_u3_6_bienvenida'] = errs; await ctx.close()
     # Armá tu plan, una hoja, una confirmación, el recorrido (iPhone: la de instalar)

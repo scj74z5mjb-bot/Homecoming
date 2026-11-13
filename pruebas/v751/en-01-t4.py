@@ -32,7 +32,7 @@ async def main():
     for loc in (('es-CR','en-US') if quiero('t4a') else ()):
       ctx,pg,errs=await nueva(locale=loc)
       await pg.evaluate("onbData.debt=100000;onbData.pay=500000;onbStep=4;render()"); await pg.wait_for_timeout(250)
-      await pg.fill('#onbIn','300000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(200)
+      await pg.fill('#onbIn','300000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(200)
       aviso=await pg.evaluate("[document.getElementById('onbErr').textContent,onbStep,onbWarned]")
       assert aviso[0]==await pg.evaluate("t('ob_warn_pay')") and aviso[1]==4 and aviso[2],aviso
       await tema(pg)
@@ -49,7 +49,7 @@ async def main():
     if quiero('t4b'):
       ctx,pg,errs=await nueva()
       await pg.evaluate("onbStep=2;render()"); await pg.wait_for_timeout(250)
-      await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(150)
+      await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(150)
       e1=await pg.evaluate("document.getElementById('onbErr').textContent"); assert e1==await pg.evaluate("t('ob_err')"),e1
       await tema(pg)
       R['t4b']=await pg.evaluate("[document.getElementById('onbErr').textContent,onbStep]")

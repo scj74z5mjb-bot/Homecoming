@@ -149,11 +149,11 @@ async def nueva(b, W=390, H=844):
 
 async def bienvenida(pg, deuda='1000000'):
     # Preparación (internas): las 5 pantallas de la bienvenida se saltan con datos fijos; el último clic es real.
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
     if await pg.locator('#onbName').count():   # 6l N: vuelve la pantalla del nombre; «Saltar» (la versión sin ella sigue pasando)
         await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300)
     for v in (deuda, '180000', '950000'):   # 22 (6l O y P): con 3 500 000, lo anotado en estos casos (3 250 000) deja «Faltan de anotar» (250 000) y sale como fila fija en el paso 5; estos casos son de L, no de K, y esperan solo las dos deudas: van con 1 000 000. c21 va con 3 500 000 (revisión de v7.55, indep 2)
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
     await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
     await pg.click('[data-action=onb-finish]')
@@ -1473,7 +1473,7 @@ async def c38_logo_en_la_bienvenida_no_hace_nada(b):
         if n:
             await pg.click('header [data-action=home]'); await P.quieta(500)
         ok(await pg.evaluate("document.body.classList.contains('onb-mode')&&onbStep===0&&!!document.querySelector('.onb-barrio .bz-escena')"), 'el logo sacó de la bienvenida')  # v7.98 (spec 6av = 6p): la bienvenida es la calle, ya no la casa de .onb-art
-        await pg.click('[data-action=onb-next]'); await P.quieta(400)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await P.quieta(400)
         if await pg.locator('#onbName').count():
             await pg.click('[data-action=onb-skip]'); await P.quieta(400)
         await pg.fill('#onbIn', '4200000')

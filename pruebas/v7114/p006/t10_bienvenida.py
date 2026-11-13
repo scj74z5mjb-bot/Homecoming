@@ -34,11 +34,11 @@ async def nueva_bienvenida(nueva, lang='es', W=390, H=844):
 
 async def hasta_sal(pg, debt='100000', pay='50000'):
     """Empezar → (nombre: Saltar) → deuda → pago; queda en el paso de «lo que te llega al mes»."""
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     if await pg.locator('#onbName').count():
         await pg.click('[data-action=onb-skip]'); await esperar(pg, 350)
     for v in (debt, pay):
-        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
 
 
 async def campo_dia(pg):
@@ -77,7 +77,7 @@ async def valores(nueva):
             return R
         await pg.fill('#onbIn', '900000')
         real = await llenar_dia(pg, v)
-        await pg.click('[data-action=onb-next]'); await esperar(pg, 500)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 500)
         avanzo = (await paso(pg)) != 4
         err = await error_visible(pg)
         esp = REF.dia_valido(real)
@@ -110,7 +110,7 @@ async def monto_primero(nueva):
         return R
     await pg.fill('#onbIn', '')
     await llenar_dia(pg, '99')
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 500)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 500)
     err = await error_visible(pg)
     ob, wz = await textos_app(pg, 'ob_err', 'wz_err_due')
     R['ok_error_del_monto_primero'] = err == (ob or '?').replace(' ', ' ') and err != (wz or '').replace(' ', ' ')
@@ -124,7 +124,7 @@ async def terminar(pg, dia):
     """Desde el paso del monto, con un día válido, hasta Hoy: monto, día, «Siguiente», «No sé» (horas) y «Entrar»."""
     await pg.fill('#onbIn', '900000')
     await llenar_dia(pg, dia)
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 500)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 500)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)
     if await pg.evaluate("()=>onbStep===5"):
         await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)
@@ -174,7 +174,7 @@ async def recargar_retoma(nueva):
     c1 = await campo_dia(pg)
     R['ok_recargar_en_el_paso_retoma_el_dia'] = c1 is not None and c1['value'] == '15' and (await paso(pg)) == 4
     # avanzar y recargar en las horas; volver con «Atrás»: el día sigue ahí
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 500)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 500)
     R['ok_avanzo'] = (await paso(pg)) == 5
     await recargar(pg)
     R['ok_recargar_en_las_horas_sigue_ahi'] = (await paso(pg)) == 5
@@ -198,7 +198,7 @@ async def borrador_raro(nueva):
             return R
         await pg.fill('#onbIn', '900000')
         await llenar_dia(pg, '15')
-        await pg.click('[data-action=onb-next]'); await esperar(pg, 500)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 500)
         quedo = await pg.evaluate("""([k,raro])=>{const o=JSON.parse(localStorage.getItem(k+'.onb')||'null');if(!o||!o.d)return null;let n=0;for(const f in o.d){if(o.d[f]===15||o.d[f]==='15'){o.d[f]=raro;n++}}
             localStorage.setItem(k+'.onb',JSON.stringify(o));return n}""", [KEY_POR_DEFECTO, raro])
         R[f'ok_{raro!r}_el_borrador_guardaba_el_dia'] = quedo == 1
@@ -218,7 +218,7 @@ async def ctrl_llega_a_hoy(nueva):
     if await campo_dia(pg) is not None:
         await terminar(pg, '30')
     else:
-        await pg.fill('#onbIn', '900000'); await pg.click('[data-action=onb-next]'); await esperar(pg, 500)
+        await pg.fill('#onbIn', '900000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 500)
         await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)
         if await pg.evaluate("()=>onbStep===5"):
             await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)

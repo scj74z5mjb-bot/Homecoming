@@ -18,7 +18,7 @@ async def main():
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
     async def preguntas(pg):
       for v in ('3500000','180000','950000'):
-        await pg.fill('#onbIn',v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+        await pg.fill('#onbIn',v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)
       await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     lead="document.querySelector('#view > p.lead, #view > .cr-franja > p.lead').textContent"
     h1="document.querySelector('#view > h1, #view > .cr-franja > h1').textContent"  # v7.23: el saludo es el título de Hoy
@@ -26,7 +26,7 @@ async def main():
     # 1) spec 6l A (F2, D2): Empezar lleva a la pregunta 1 (no al nombre), Enter avanza, el tema conserva lo escrito, Atrás vuelve a la bienvenida,
     #    la revelación usa el texto de siempre; el nombre (con caracteres raros) se pone en Ajustes y Hoy saluda sin inyectar HTML
     ctx,pg,errs=await nueva()
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)
     R['name_screen']=await pg.evaluate("document.querySelector('.onb-q').textContent")=='¿Cómo te gustaría que te llame?'
     R['name_no_step_count']='Paso' not in await pg.evaluate("document.querySelector('.onb').textContent")
     raro='<b>Ana</b> & $1'
@@ -35,10 +35,10 @@ async def main():
     R['theme_keeps_name']=await pg.evaluate("document.getElementById('onbName').value")==raro
     await pg.click('#onbName'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
     R['enter_goes_q1']=await pg.evaluate("(document.querySelector('.onb .eyebrow')||{}).textContent")=='Paso 1 de 4'   # v7.51 aceptaba Intro en el campo del nombre (enterkeyhint=next en iPhone)
-    if not R['enter_goes_q1']: await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)   # para seguir con lo demás aunque Intro no haya avanzado
+    if not R['enter_goes_q1']: await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)   # para seguir con lo demás aunque Intro no haya avanzado
     await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(350)
     R['back_keeps_name']=await pg.evaluate("document.getElementById('onbName').value")==raro
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)
     await preguntas(pg)
     rev=await pg.evaluate("document.querySelector('.onb-reveal').textContent")
     R['reveal_uses_name']=(raro+', tu saldo es información') in rev
@@ -69,13 +69,13 @@ async def main():
     R['reload_keeps']=(await pg.evaluate(h1))=='Hola, Wilmer'
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300)
     await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)
     R['reset_clears']=await pg.evaluate("document.getElementById('onbName').value")=='' and not await pg.evaluate("S.name")
     R['errors_1']=errs; await ctx.close()
 
     # 4) sin nombre: textos de siempre (spec 6l A, F2: ya no hay pantalla del nombre ni «Saltar»)
     ctx,pg,errs=await nueva(color_scheme='dark')
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)
     await pg.fill('#onbName','Borrar'); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(350)
     R['skip_goes_q1']=await pg.evaluate("document.querySelector('.onb .eyebrow').textContent")=='Paso 1 de 4'
     await preguntas(pg)
@@ -128,7 +128,7 @@ async def main():
     lay=[]
     for W in (390,360,320):
       ctx,pg,errs=await nueva(W)
-      await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+      await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)
       assert await pg.evaluate("!!document.getElementById('onbName')")
       m=await pg.evaluate("(W)=>{const out=[];document.querySelectorAll('.onb *, header *').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&(q.right>W+0.5||q.left<-0.5))out.push(e.tagName+'#'+e.id);});return {out,docW:document.documentElement.scrollWidth}}",W)
       if m['out'] or m['docW']>W: lay.append((W,m))

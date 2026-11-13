@@ -38,9 +38,9 @@ async def main():
     # b2 · nombre, deuda y pago escritos, recargar en la pregunta del salario: mismo paso y mismas respuestas; atrás las muestra; el final cuadra
     if quiero('b2'):
       ctx,pg,errs=await nueva()
-      await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.fill('#onbName','Ana'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
-      await pg.fill('#onbIn','500000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
-      await pg.fill('#onbIn','60000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+      await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300); await pg.fill('#onbName','Ana'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
+      await pg.fill('#onbIn','500000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
+      await pg.fill('#onbIn','60000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
       antes=await estado(pg); await recargar(pg); despues=await estado(pg)
       R['b2']={'antes':{k:antes[k] for k in ('step','data','eyebrow')},'despues':{k:despues[k] for k in ('onb','step','data','eyebrow','lang')},'campo':await pg.evaluate("(document.getElementById('onbIn')||{}).value")}
       assert antes['step']==4 and antes['data']=={'debt':500000,'pay':60000,'sal':0,'name':'Ana','hw':0,'hwSup':False,'hwOther':False,'day':''},R['b2']   # v7.114 · spec 6bo.8 a: el borrador lleva también el día de pago (vacío hasta que lo escribís); v7.66 · U6: el borrador lleva también las horas
@@ -48,8 +48,8 @@ async def main():
       await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
       R['b2_atras']=await pg.evaluate("({step:onbStep,campo:document.getElementById('onbIn').value})")
       assert R['b2_atras']=={'step':3,'campo':'60,000'},R['b2_atras']
-      await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
-      await pg.fill('#onbIn','950000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
+      await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
+      await pg.fill('#onbIn','950000'); await pg.fill('#onbDay','15'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(500)
       await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(500)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» son 40 h (173 al mes), las horas de antes
       R['b2_final']=await pg.evaluate("({step:onbStep,horas:+document.getElementById('revealNum').dataset.roll,nombre:document.querySelector('.onb-reveal').textContent.includes('Ana')})")
       assert R['b2_final']=={'step':6,'horas':round(500000/(950000/173)),'nombre':True},R['b2_final']   # spec 6l N: el nombre se pregunta otra vez en la bienvenida
@@ -64,7 +64,7 @@ async def main():
     # b3 · el nombre a medio escribir (sin tocar Siguiente) también vuelve
     if quiero('b3'):
       ctx,pg,errs=await nueva()
-      await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','500000'); await pg.wait_for_timeout(100)
+      await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(300); await pg.fill('#onbIn','500000'); await pg.wait_for_timeout(100)
       await recargar(pg)
       R['b3']=await pg.evaluate("({onb:document.body.classList.contains('onb-mode'),step:onbStep,campo:(document.getElementById('onbIn')||{}).value,debt:onbData.debt})")
       assert R['b3']=={'onb':True,'step':2,'campo':'500,000','debt':500000},R['b3']

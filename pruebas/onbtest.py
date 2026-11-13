@@ -12,26 +12,26 @@ async def main():
             pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
             await pg.goto(URL); await pg.wait_for_timeout(500); return ctx,pg,errs
         ctx,pg,errs=await newpage()
-        R['welcome_shown']=await pg.evaluate("document.body.classList.contains('onb-mode')&&!!document.querySelector('#view .onb-barrio .bz-escena img')&&getComputedStyle(document.querySelector('.tabs')).display==='none'")
+        R['welcome_shown']=await pg.evaluate("document.body.classList.contains('onb-mode')&&(()=>{const e=document.querySelector('#view .onb-barrio .bz-escena');return !!e&&getComputedStyle(e).display!=='none'&&!!e.querySelector('img')||document.querySelectorAll('#view .fl-cielo .fl-obj img').length>=34})()&&getComputedStyle(document.querySelector('.tabs')).display==='none'")
         await pg.screenshot(path='o-es-light-0.png')
-        await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(400)
         R['name_screen']=await pg.evaluate("!!document.getElementById('onbName')&&!!document.querySelector('[data-action=onb-skip]')")   # spec 6l N (Wilmer, 3 oct): vuelve la pantalla del nombre, con «Saltar»
         await pg.fill('#onbName','Ana'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)   # v7.20: pantalla del nombre
         R['name_enter_advances']=await pg.evaluate("(document.querySelector('.onb .eyebrow')||{}).textContent")=='Paso 1 de 4'
-        if not R['name_enter_advances']: await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)   # para seguir aunque Intro no haya avanzado
-        await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(200)   # empty -> error
+        if not R['name_enter_advances']: await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(400)   # para seguir aunque Intro no haya avanzado
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(200)   # empty -> error
         R['empty_rejected']=await pg.evaluate("document.getElementById('onbErr').textContent.length>0&&document.getElementById('onbIn')!==null")
         await pg.fill('#onbIn','12000000'); await pg.screenshot(path='o-es-light-1.png'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(400)
-        await pg.fill('#onbIn','400000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(400)
+        await pg.fill('#onbIn','400000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(400)
         await pg.click('[data-action=onb-back]'); await pg.wait_for_timeout(300)
         R['back_keeps_value']=await pg.evaluate("document.getElementById('onbIn').value")=='400,000'
-        await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
         # spec 6l A (F2) · la pregunta 3 dice salario, pensión, alquileres o negocio, sin «salario neto» ni «cargas sociales»; quincena y mes flojo en una línea debajo del campo
         R['q3_text']=await pg.evaluate("(()=>{const v=document.getElementById('view').innerText,n=document.querySelector('.onb-note3'),i=document.getElementById('onbIn');return v.includes('Salario, pensión, alquileres o tu negocio.')&&!/salario neto|cargas sociales/i.test(v)&&!!n&&n.textContent.includes('Quincena')&&n.getBoundingClientRect().top>i.getBoundingClientRect().bottom})()")
-        await pg.fill('#onbIn','1450000'); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
+        await pg.fill('#onbIn','1450000'); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(500)
         # v7.66 · spec 6o.3 (U6): después de lo que te llega, «¿Cómo es tu semana de trabajo?» (Paso 4 de 4); 40 h son 173 al mes, las horas de antes
         R['hours_step']=await pg.evaluate("onbStep===5&&document.querySelector('.onb .eyebrow').textContent==='Paso 4 de 4'&&document.querySelectorAll('[data-action=onb-hw]').length===4")
-        await pg.click('[data-action=onb-hw][data-h="40"]'); await pg.wait_for_timeout(250); await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
+        await pg.click('[data-action=onb-hw][data-h="40"]'); await pg.wait_for_timeout(250); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(500)
         big=await pg.evaluate("hrs(+document.getElementById('revealNum').dataset.roll)+' h'"); exp=round(12000000/(1450000/173))
         R['reveal_hours']=(big,f'{exp:,} h'); R['reveal_ok']=big.strip()==f'{exp:,} h'
         R['reveal_name']=await pg.evaluate("document.querySelector('.onb-reveal').textContent.includes('Ana, tu saldo es información')")
@@ -59,12 +59,12 @@ async def main():
         R['day_rejected']={}
         for dia in ('','0','32','1a'):
             if await pg.locator('#onbDay').count(): await pg.fill('#onbDay',dia)
-            await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
+            await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(350)
             R['day_rejected'][repr(dia)]=await pg.evaluate("[onbStep,document.getElementById('onbErr').textContent]")
         R['day_rejected_ok']=all(v[0]==4 and v[1]==err_due for v in R['day_rejected'].values())
         R['day_rejected_ok']=R['day_rejected_ok'] and await pg.locator('#onbDay').count()==1
         if await pg.locator('#onbDay').count(): await pg.fill('#onbDay','15')
-        await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
+        await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(500)
         R['day_15_advances']=await pg.evaluate("onbStep===5")
         await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(400)
         await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150)

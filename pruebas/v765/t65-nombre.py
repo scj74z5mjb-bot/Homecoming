@@ -69,7 +69,7 @@ async def caso(nueva):
         R[f'errores_{lang}_nunca'] = errs; await ctx.close()
     # la bienvenida sigue preguntando el nombre
     ctx, pg, errs = await nueva(390, 844)
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 400)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 400)
     b = await pg.evaluate("()=>{const o=document.querySelector('.onb');return o?o.innerText.replace(/[\\u00a0\\u202f]/g,' '):''}")
     R['info_bienvenida'] = b[:300]
     R['ok_bienvenida_pregunta_el_nombre'] = PREG['es'] in b and await pg.evaluate("()=>!!document.getElementById('onbName')")

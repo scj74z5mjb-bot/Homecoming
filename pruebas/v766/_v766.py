@@ -248,15 +248,15 @@ async def hasta_horas(pg, debt='1000000', pay='50000', sal='650000', ingles=Fals
     """Bienvenida → (English) → Empezar → nombre (Saltar o escribirlo) → deuda → pago → lo que te llega. Queda en la pantalla que sigue (en la v7.66, la de horas)."""
     if ingles:
         await pg.click('#langPill'); await esperar(pg, 400)
-    await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     if await pg.locator('#onbName').count():
         if nombre:
-            await pg.fill('#onbName', nombre); await pg.click('[data-action=onb-next]')
+            await pg.fill('#onbName', nombre); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')")
         else:
             await pg.click('[data-action=onb-skip]')
         await esperar(pg, 350)
     for v in (debt, pay, sal):
-        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await esperar(pg, 350)
+        await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
 
 
 async def vista(pg):

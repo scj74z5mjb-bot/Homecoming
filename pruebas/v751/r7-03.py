@@ -47,7 +47,7 @@ async def main():
     assert not R['cerrar_baja_historial']['sheet'] and R['cerrar_baja_historial']['h']==0 and (R['cerrar_baja_historial']['state'] or 0)==0 and R['cerrar_baja_historial']['onb']==0,R['cerrar_baja_historial']
 
     # 3 · lo mismo en el paso 1 (ya hay una entrada del paso): atrás cierra la hoja y deja el paso donde estaba
-    await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)
+    await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
     await pg.evaluate("shSyncJoin()"); await pg.wait_for_timeout(400)
     R['paso1_hoja']=await pg.evaluate(ST)
     assert R['paso1_hoja']['onb']==1 and R['paso1_hoja']['sheet'] and R['paso1_hoja']['h']==2,R['paso1_hoja']
