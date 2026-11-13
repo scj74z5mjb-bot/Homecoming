@@ -5539,6 +5539,60 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6bv, v7.116 (13 nov) · «Lo de más va a» nombra a todas las del mes 2 cuando lo de las deudas quitadas deja el mes 1 en los mínimos (arreglo de K064)
+
+Wil eligió la opción A, «Subir así, arreglar en v7.116», el 13 nov a las 07:29:08Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG5F2s6cLBvjMWhBum8hsovE). La fuente es `/mnt/project-files/revision/2026-11-13-rev761-rojas-v7115.md`, sección «El bloqueante». **Matemática: no. Ninguna cifra cambia y no hay texto nuevo.** No comprobado en iPhone.
+
+### 6bv.1 · El error
+
+- **Lo que pide 8e.3 H3:** cuando el pago al mes es mayor que los mínimos y lo de las deudas quitadas deja el mes 1 en ₡0 de más (`more0`), Tu plan nombra en «Lo de más va a» (`plan_more_to`) las deudas que reciben lo de más el mes 2 (F6).
+- **Qué cambió con K064:** desde `7d6c79de` (K064, v7.109, 6bh.3), el reparto redondea hacia arriba, al colón, lo que cobra el banco.
+  - En el mes 1, el pago (`bud1`) es la suma de los mínimos ya redondeados (`dueMin`).
+  - El motor cuenta los mínimos al céntimo, así que ve esos céntimos como lo de más del mes 1. Por eso la lista de ese mes trae a la primera deuda del orden.
+  - `moreTo` toma la primera lista que tiene alguna deuda, y nombra solo a esa.
+- **Lo que se ve:** solo en Tu plan, «Lo de más va a Visa Roja.» en vez de «Lo de más va a Visa Roja, Casa Gris y Banco Azul.».
+- **Lo que ya estaba bien:** la primera deuda es la misma, así que el paso 5, ¿Y si…? y «Me cayó plata extra» ya nombran bien.
+- **No fue buscado:** 6bh.3 no dice nada de «Lo de más va a».
+
+### 6bv.2 · La regla
+
+**Los céntimos que K064 redondea hacia arriba no cuentan como lo de más al nombrar.**
+
+Cuando `more0` es verdadero, el mes 1 queda en los mínimos de la base por lo de las deudas quitadas. Entonces «Lo de más va a» no mira la lista del mes 1: toma la primera lista con alguna deuda desde el mes 2, como dice H3. En los demás casos, `moreTo` sigue igual.
+
+- **Las otras pantallas:** `targetDebt` y el paso 5 de Armá tu plan (`m5`) usan la misma `moreTo`. Con `more0`, todas toman su primera deuda de esa lista del mes 2. En los casos medidos es la misma deuda que hoy. Si alguna vez no lo fuera, manda H3: «las cuatro nombran la de F6».
+- **Lo que no cambia:** `simulate`, el reparto de K064 (6bh.3), `bud1`, `more0`, los meses, las fechas, los intereses ni ninguna cifra. Tampoco cambia `plan_more_to` ni ningún otro texto.
+- **Pago igual a los mínimos:** sigue 8d.3, que no dice «Lo de más va a».
+
+### 6bv.3 · Los casos
+
+Los casos son de `quitadas_azar.py` (`pruebas/rev761/`).
+
+| Caso | Datos | La v7.115 dice | La v7.116 dice |
+|---|---|---|---|
+| 46, semilla 1 | avalancha; ₡227,001 al mes; ₡275,000 pagados este mes a deudas quitadas; `bud1` ₡77,001 = ₡5,000 + ₡26,000 + ₡40,001 + ₡6,000 | «Lo de más va a Visa Roja.» | «Lo de más va a Visa Roja, Casa Gris y Banco Azul.» |
+| 114, semilla 1 | avalancha; ₡196,002 al mes; ₡160,000 a deudas quitadas; `bud1` ₡40,250 | «Lo de más va a Casa Gris.» | «Lo de más va a Casa Gris y Banco Azul.» |
+| 92, semilla 2 | la sonda del revisor (ronda 6, sección 8) | «Lo de más va a Banco Azul.» | «Lo de más va a Banco Azul y Moto Verde.» |
+
+La columna de la v7.116 tiene los mismos nombres que daba `c1423d0d`, el commit anterior a K064 (bisección del informe). Así pasa en 2 de 119 casos con la semilla 1 y en 1 de 150 con la semilla 2.
+
+### 6bv.4 · La prueba
+
+La escribe otro agente desde este texto. **`pruebas/rev761/` no se toca:** hay otro agente trabajando ahí. La prueba va en un archivo nuevo fuera de esa carpeta (por ejemplo `pruebas/v7116/k064_nombres.py`), con `assert`.
+
+1. **Los tres casos, que fallan con la v7.115.**
+   - **De dónde salen los estados:** se sacan una vez del generador de `quitadas_azar.py` (semilla 1, casos 46 y 114; semilla 2, caso 92), **leyéndolo sin cambiarlo**: se importa `generar` o se copian los estados a un JSON en la carpeta nueva. El reloj queda fijo en el mes de esa prueba (`YM = '2026-10'`).
+   - **Primero, que siga siendo el caso del error:** la prueba comprueba en la página que `more0` es verdadero y que la lista del mes 1 de `simulate` trae solo la primera deuda.
+   - **Después, la frase:** Tu plan dice exactamente la de la columna v7.116. La v7.115 dice la de la otra columna, y con `c1423d0d` los nombres coinciden.
+2. **Ninguna cifra cambia.**
+   - En los tres casos, el texto visible es igual carácter por carácter en la v7.115 y en la v7.116, sin contar esa frase. Se mira en Tu plan, Hoy, el paso 5 y ¿Y si…?.
+   - La primera deuda de `targetDebt`, del paso 5 y de «Me cayó plata extra» es la misma en las dos versiones.
+3. **Un control sin `more0`:** un estado sin deudas quitadas en el que lo de más del mes 1 termina una deuda y sobra. La lista del mes 1 tiene dos deudas y la del mes 2 una. Tu plan sigue nombrando las dos del mes 1, igual que en la v7.115. Atrapa el mutante que salta la lista del mes 1 siempre, no solo con `more0`.
+4. **`quitadas_azar.py` de las rondas 2 a 5, sin tocarlas, con la v7.116:**
+   - los casos 46 y 114 pasan a verde;
+   - los demás rojos siguen siendo los del modelo (12, 18, 45 y 56: 8e.1 B, 8e.5 y 8e.7), con el mismo mensaje que en el informe.
+5. **Siguen en verde:** los 25 casos con ₡0 de más de `nombres.py`, `ronda5/centimos_azar.py` y `mathcheck.py`.
+
 ## 6bu, v7.116 (13 nov) · Lo que entra en los campos: montos que no se entienden, topes, la tasa de más de 100%, el salario, el mínimo corregido, la fila de Deudas, lo de más que paga todo, la póliza, el mínimo de ₡1, las fechas, el día de pago, ¿Y si…? y los stickers que da un error de dedo (P038: b1-1, b1-2, b1-3, b2-1, b2-2, b2-3, b2-5, b2-6, b2-7, b2-8, b2-9, b2-10, b2-12, b2-13, b2-14 y b2-15)
 
 Fuentes: el informe P038 (`/mnt/project-files/app/p038/p038-vigentes.md`, sobre la v7.114, con su anexo técnico) y el plan viejo de los campos (`docs/investigacion/2026-09-30/campos/PLAN.md`: b1-1, b2-1, b2-2, b2-3, b2-6, b2-7, b2-13 y b2-14). Corregida el 13 nov después de la revisión independiente de 5db6ee5f («no se puede construir todavía»): lo que App decidió al corregir va como 116-Q. **Matemática: sí.** Doce textos nuevos, todos aprobados por Wil (6bu.11). `simulate`, `num()`, `numS()`, `amtEdit` y `mathcheck.py` no cambian. Con datos que se entienden, caben en los topes y no tocan los casos de 6bu.7 a 6bu.9 ni los de 6bu.20 a 6bu.23, todas las cifras dan lo mismo que en la v7.115 (6bu.12 y 6bu.15). No comprobado en iPhone.
