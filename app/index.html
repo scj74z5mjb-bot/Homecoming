@@ -2048,6 +2048,9 @@ html[data-lugar] nav.tabs .in{grid-template-columns:repeat(5,auto);justify-conte
 html[data-lugar] nav.tabs .tab{padding-left:var(--lg-pp,9px);padding-right:var(--lg-pp,9px);min-width:44px}
 html[data-lugar] nav.tabs .tab.lg-anotar.lg-anotar{padding-left:8px;padding-right:8px}
 @media (max-width:339px){html[data-lugar]{--lg-pp:8.25px}html[data-lugar] nav.tabs{padding-left:4px;padding-right:4px}}
+/* La fila que queda primera después de una escondida no lleva la raya que la separaba de esa fila: con «Anotar a mano» fuera,
+   «Presupuesto por grupo» quedaba con una raya encima que no separa nada (hallado al construir; la maqueta trae lo mismo). */
+html[data-lugar] #view .doors>.lg-oculto:first-child+.door{border-top:0}
 /*v8:css:fin*/
 </style>
 </head>

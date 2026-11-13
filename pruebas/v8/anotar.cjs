@@ -56,7 +56,8 @@ const VISTA = () => { const vis = e => !!e && e.getClientRects().length > 0 && g
   const d0 = doors[0] && doors[0].getBoundingClientRect();
   return { tab, extraEnPagina: !!ex, extraVisible: vis(ex), extraTexto: document.getElementById('view').innerText.includes(t('extra_door')),
     handEnPagina: !!ph, handVisible: vis(ph), accesos: doors.length, centro: d0 ? Math.abs((d0.left + d0.right) / 2 - (V.left + V.right) / 2) : null,
-    fund: [...document.querySelectorAll('#view [data-action=fund]')].filter(vis).length }; };
+    fund: [...document.querySelectorAll('#view [data-action=fund]')].filter(vis).length,
+    rayaHuerfana: (() => { const n = ph && ph.nextElementSibling; return !!(ph && !ph.previousElementSibling && n && vis(n) && parseFloat(getComputedStyle(n).borderTopWidth) > 0); })() }; };
 const HOJA = () => { const sh = document.querySelector('#sheet.open');
   const filas = [...document.querySelectorAll('#sheet .an-fila')].map(b => { const r = b.getBoundingClientRect(), s = b.querySelector('.an-s'); return { k: b.dataset.an, t: b.querySelector('.an-t').textContent, s: s ? s.textContent : '', alto: r.height, der: r.right, izq: r.left }; });
   let next = null; try { next = monthPayments().filter(x => !x.paid)[0] || null; } catch (e) {}
@@ -91,6 +92,7 @@ const ORDEN = ['pay', 'extra', 'yearly', 'hand', 'ess', 'add', 'use'];
       if (V.handVisible) fallas.push(`${k}: «Anotar a mano» se ve`);
       if (p === 'today') { if (!V.extraEnPagina) fallas.push(`${k}: el acceso «Anotar un pago extra» ya no está en la página`); if (V.accesos !== 1) fallas.push(`${k}: ${V.accesos} accesos redondos`); else if (V.centro > 1) fallas.push(`${k}: el acceso queda a ${V.centro.toFixed(1)} px del centro`); }
       if (p === 'savings' && !V.handEnPagina) fallas.push(`${k}: «Anotar a mano» ya no está en la página`);
+      if (p === 'savings' && V.rayaHuerfana) fallas.push(`${k}: la primera fila visible después de «Anotar a mano» lleva raya arriba (6v8.8 diferencia 10)`);
       if (p === 'progress' && V.fund < 2) fallas.push(`${k}: «Agregué» y «Usé» no se ven`);
       // C
       casos++; await pg.click('nav [data-lg-anotar]'); await quieto(pg); const H = await pg.evaluate(HOJA);
