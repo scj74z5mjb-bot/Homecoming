@@ -32,7 +32,7 @@ Aprobado, falta construir: Ajustes agrupado (22) y su frase «en Ajustes» (21).
 Falta en la rama: la lista completa de CLAUDE.md con «X de Y» (corriendo) y pruebas viejas que buscan «Anotar un pago extra».
 
 Por diseñar, cada uno con tu voto:
-- la primera pantalla de la bienvenida sin la casa, con objetos flotando y más íconos en el estilo plano (15:19Z y 18:55Z, P133); las horas en cuadritos quedan para redes;
+- la primera pantalla de la bienvenida sin la casa, con objetos flotando y más íconos en el estilo plano (15:19Z, 18:55Z y 19:39Z: chorreador, el cuadro con el perezoso, el chanchito y la perrita; P133); las horas en cuadritos quedan para redes;
 - P132: cifras y nombre en Plus Jakarta Sans, sin Bricolage (15:30Z);
 - hojas de leer y cajas claras en hojas oscuras (el diseño ya las está haciendo);
 - los 8 px medidos en todas las hojas aprobadas;
