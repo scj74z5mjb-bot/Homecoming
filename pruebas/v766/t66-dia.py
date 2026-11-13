@@ -133,7 +133,7 @@ def revisar(nombre, e, hoy, o, filas=None):
             malos.append('sin cajita «Por día»')
         else:
             # v7.70, spec 6q.8 1 A: la cajita dice el monto sin «unos» (la hoja lo sigue diciendo)
-            if not plano(dia['texto']).startswith(f"{tx(L, 'day_eb')} {m(X['a'])} ") or tx(L, 'day_about', amount='').strip() in plano(dia['texto']):
+            if not plano(dia['texto']).lower().startswith(f"{tx(L, 'day_eb')} {m(X['a'])} ".lower()) or tx(L, 'day_about', amount='').strip() in plano(dia['texto']):  # v8 (6v8.4): el rótulo va en mayúsculas
                 malos.append(f"cajita dice {dia['texto']!r}, espera {tx(L, 'day_eb') + ' ' + m(X['a'])!r} sin «unos»")
             if tx(L, 'day_sub') not in plano(dia['texto']):
                 malos.append('cajita sin «del mes, parejo»')

@@ -32,6 +32,11 @@ async def caso(nueva):
             dia = await cajita(pg, tx('es', 'day_eb'))
             dias = await cajita(pg, tx('es', 'eb_until'))
             wt = await ancho_tarjeta(pg, 'Tu mes')
+            # v8 (6v8.1 filas 1 y 2, «al nivel de Corredor»): las cajitas son filas dentro del bloque, una debajo de la otra en todo ancho;
+            # «ancha» es el ancho de adentro del bloque (sin su relleno)
+            v8 = await pg.evaluate("!!document.querySelector('#view .cr-hoja')")
+            if v8 and wt is not None:
+                wt = await pg.evaluate("(w)=>{const e=document.getElementById('mnTop');if(!e)return w;const c=getComputedStyle(e);return e.getBoundingClientRect().width-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)}", wt)
             R[f'info_{W}_{k}'] = {'dia': dia and dia['texto'], 'dia_rect': dia and dia['rect'], 'dias_rect': dias and dias['rect'], 'tarjeta': wt}
             wd = dias and dias['rect'][2] - dias['rect'][0]
             if k != 'control':
@@ -41,7 +46,7 @@ async def caso(nueva):
                 R[f'ok_control_{W}_hay_por_dia'] = dia is not None
                 if dia and dias:
                     wp = dia['rect'][2] - dia['rect'][0]
-                    if W >= 360:
+                    if W >= 360 and not v8:
                         R[f'ok_{W}_control_lado_a_lado'] = abs(dia['rect'][1] - dias['rect'][1]) <= 1 and dia['rect'][0] < dias['rect'][0] and abs(wp - wd) <= 1
                     else:
                         R[f'ok_{W}_control_en_columna'] = dia['rect'][3] <= dias['rect'][1] + 1 and abs(wp - wt) <= 2 and abs(wd - wt) <= 2

@@ -50,7 +50,7 @@ async def caso(nueva):
             txt = plano(await pg.evaluate("()=>document.getElementById('view').innerText")).lower()
             R[f'ok_{L}_{k}_tu_plata_sin_por_semana'] = ('por semana' if L == 'es' else 'per week') not in txt
             ayuda = '¿Cómo funciona esta pantalla?' if L == 'es' else 'How does this screen work?'
-            await tocar_texto(pg, ayuda, 'igual', 'view', 900)
+            await tocar_texto(pg, ayuda, 'igual', 'doc', 900)  # v8 (6v8.2, fila 6): la fila pasa a un «?» de la barra con el mismo texto; se busca en toda la página
             tour = plano(await pg.evaluate("()=>{const c=document.getElementById('tour');return c&&!c.hidden?c.innerText:''}"))
             R[f'ok_control_{L}_{k}_recorrido'] = tx(L, 'mn_left_eb') in tour
             R[f'info_{L}_{k}_recorrido'] = tour[:220]
