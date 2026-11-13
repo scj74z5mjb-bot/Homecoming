@@ -158,7 +158,7 @@ Wilmer pidió revisar que toda la matemática funcione y cuadre. Una auditoría 
 - **Fechas en hora de Costa Rica:** la fecha de un pago y «este mes» usan la fecha del teléfono, no la hora UTC (antes, después de las 6 p. m. el pago quedaba con la fecha de mañana).
 - **Pago mayor que el saldo:** lo que baja la deuda no puede ser más que el saldo; el resto se cuenta como intereses. Así las horas no se inflan y «Deshacer» deja el saldo exacto como estaba.
 - **Horas que cuadran:** las horas en casa se muestran sin redondear hacia arriba (nunca se muestra un logro antes de ganarlo, §9). Las horas de cada pago en los historiales se reparten en orden de fecha para que sumen exacto el total que muestran Hoy, Progreso y el tarrito.
-- **Stickers ganados se quedan:** un logro ganado (en `S.earned`) no se pierde aunque cambie el salario (§6h).
+- **Stickers ganados se quedan:** un logro ganado (en `S.earned`) no se pierde aunque cambie el salario (§6h). Excepción desde la v7.116: corregir un error de dedo en el salario, las horas o lo básico a 7 días o menos quita los que solo daba el error (6bu.20).
 - **Tarrito que celebra:** al alcanzar un logro de horas, la próxima vez que se abre Progreso el tarrito se llena, saltan las monedas y sale «¡Se llenó!» (§6b; se había perdido en v7.7).
 - **Deshacer el último pago:** deshace el último que se anotó, no el de fecha más reciente. Solo quita los stickers que ese pago dio: cada pago anota al guardarse qué stickers nuevos trajo (los que se ganaron por otra cosa, o se guardaron al cambiar el salario, se quedan).
 - **Me cayó plata extra con todo en cero:** si ninguna deuda tiene saldo, el botón no aparece (no hay a dónde mandar la plata).
@@ -5539,9 +5539,9 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
-## 6bu, v7.116 (13 nov) · Lo que entra en los campos: montos que no se entienden, topes, la tasa de más de 100%, el salario, el mínimo corregido, la fila de Deudas y lo de más que paga todo (P038: b1-1, b2-1, b2-2, b2-3, b2-6, b2-7, b2-13 y b2-14)
+## 6bu, v7.116 (13 nov) · Lo que entra en los campos: montos que no se entienden, topes, la tasa de más de 100%, el salario, el mínimo corregido, la fila de Deudas, lo de más que paga todo, la póliza, el mínimo de ₡1, las fechas, el día de pago, ¿Y si…? y los stickers que da un error de dedo (P038: b1-1, b1-2, b1-3, b2-1, b2-2, b2-3, b2-5, b2-6, b2-7, b2-8, b2-9, b2-10, b2-12, b2-13, b2-14 y b2-15)
 
-Fuentes: el informe P038 (`/mnt/project-files/app/p038/p038-vigentes.md`, sobre la v7.114, con su anexo técnico) y el plan viejo de los campos (`docs/investigacion/2026-09-30/campos/PLAN.md`: b1-1, b2-1, b2-2, b2-3, b2-6, b2-7, b2-13 y b2-14). Corregida el 13 nov después de la revisión independiente de 5db6ee5f («no se puede construir todavía»): lo que App decidió al corregir va como 116-Q. **Matemática: sí.** Cinco textos nuevos aprobados y dos propuestos (6bu.11). `simulate`, `num()`, `numS()`, `amtEdit` y `mathcheck.py` no cambian. Con datos que se entienden, caben en los topes y no tocan los casos de 6bu.7 a 6bu.9, todas las cifras dan lo mismo que en la v7.115 (6bu.12 y 6bu.15). No comprobado en iPhone.
+Fuentes: el informe P038 (`/mnt/project-files/app/p038/p038-vigentes.md`, sobre la v7.114, con su anexo técnico) y el plan viejo de los campos (`docs/investigacion/2026-09-30/campos/PLAN.md`: b1-1, b2-1, b2-2, b2-3, b2-6, b2-7, b2-13 y b2-14). Corregida el 13 nov después de la revisión independiente de 5db6ee5f («no se puede construir todavía»): lo que App decidió al corregir va como 116-Q. **Matemática: sí.** Doce textos nuevos, todos aprobados por Wil (6bu.11). `simulate`, `num()`, `numS()`, `amtEdit` y `mathcheck.py` no cambian. Con datos que se entienden, caben en los topes y no tocan los casos de 6bu.7 a 6bu.9 ni los de 6bu.20 a 6bu.23, todas las cifras dan lo mismo que en la v7.115 (6bu.12 y 6bu.15). No comprobado en iPhone.
 
 ### 6bu.1 · Lo que decidió Wil (13 nov)
 
@@ -5551,10 +5551,23 @@ Fuentes: el informe P038 (`/mnt/project-files/app/p038/p038-vigentes.md`, sobre 
 | b2-2, el tope | 06:16:45Z | un tope de ₡50.000.000 al mes | `num_big` |
 | b2-2, el alcance | 06:23:14Z (cmsg_0133ZathTTJuAGqCPyYETvPG6RsBhnJPfEQnQdz1fiGH7U) | «Al mes; saldos hasta ₡5.000 millones», opción A: al mes, ₡50.000.000 (el salario, lo básico, la cuota o el mínimo y el ahorro); saldos y gastos del año, ₡5.000.000.000, con el mismo aviso | `num_big` |
 | b2-6 | 06:16:51Z | «Sí, preguntar» con la tasa de más de 100% | `rate_big` |
-| b2-14 | 06:22:38Z (cmsg_0133ZathTTJuAGqCPyYETvPG53ehexwYwNU75v9bSRYbS8) | «B2-14 que lo corrija pero que le digan al usuario» | espera la tarjeta del texto (6bu.14, punto 1) |
+| b2-14 | 06:22:38Z (cmsg_0133ZathTTJuAGqCPyYETvPG53ehexwYwNU75v9bSRYbS8) | «B2-14 que lo corrija pero que le digan al usuario» | ver las filas del aviso y de la fórmula (T1) |
+| b2-14, el aviso | 07:23:31Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG621g8cv5hdCn2WSJmM6xJo) | opción A, «Tu pago al mes pasa a ₡{nuevo}.»; el monto sale de la fórmula B (T1) | `sh_debt_budget_up` (ya existe) |
 | b2-3 | 06:22:15Z (cmsg_0133ZathTTJuAGqCPyYETvPG6m2nfULqPPk9EaYN39Gwpc) | «De ₡10.000 a ₡50.000.000»: el salario va de ₡10.000 a ₡50.000.000; fuera de eso no se guarda | `sal_range` |
 | b2-13 | 06:22:51Z (cmsg_0133ZathTTJuAGqCPyYETvPG7DVMEELo3YNpZT7a2hmYjs) | «Sí, igual en todas»: la fila de Deudas dice lo mismo que Hoy y «Tus pagos» | sin texto nuevo |
 | b2-7 | 06:23:06Z (cmsg_0133ZathTTJuAGqCPyYETvPGQgZ2ts6TvViiUDf1Fh9tMP) | «Avisar y guardar lo justo»: se avisa y se guarda solo lo que se debe | `wz_budget_all` |
+| b2-5 | 07:23:03Z (cmsg_0133ZathTTJuAGqCPyYETvPG31KQ5wjWj15CuX3EEzSK5K) | «No guardar y avisar» | `ins_bad` (6bu.16) |
+| b1-2 | 07:23:07Z (cmsg_0133ZathTTJuAGqCPyYETvPGPwUNtpp81KSJVYnJFhh7E8) | «Sí, mínimo ₡1» | `ob_err` (ya existe; 6bu.17) |
+| b2-15 | 07:23:17Z (cmsg_0133ZathTTJuAGqCPyYETvPGHoBRwKYazet6KaYU4jr5ya) | «Sí, desde el inicio del plan» | sin texto nuevo (6bu.18) |
+| b1-3 | 07:23:30Z (cmsg_0133ZathTTJuAGqCPyYETvPG3ozGJLkyUdJmfhhEPmgAqb) | «Sí, en los dos» (Ajustes y la deuda) | `day_range` (6bu.19); la deuda usa `wz_err_due` |
+| b2-14, la fórmula (T1) | 07:25:50Z (cmsg_0133ZathTTJuAGqCPyYETvPGRHKFkSiWPWC79thBAHssMu) | B, «vuelve a lo de antes» (6bu.7) | — |
+| Las horas (T2) | 07:25:57Z (cmsg_0133ZathTTJuAGqCPyYETvPGQZUWstGG6y4n3X3mKHwRYn) | «No guardar y explicar» (6bu.2 d) | `hrs_range` |
+| La tasa que no se entiende (T3) | 07:25:58Z (cmsg_0133ZathTTJuAGqCPyYETvPGNoE8GNrgt29WCjmkTCuf2g) | «No guardar y explicar» (6bu.2 d) | `rate_bad` |
+| Los topes por moneda (T4) | 07:26:02Z (cmsg_0133ZathTTJuAGqCPyYETvPGXdp2wuQCX7zgWPhb7WHE1p) | «Ajustados por moneda» (6bu.4) | — |
+| b2-12 | 07:26:47Z (cmsg_0133ZathTTJuAGqCPyYETvPGDtqQqeZktn4eRJ9NPuhc52) | «Se quitan al corregir» | sin texto nuevo (6bu.20) |
+| b2-8 | 07:26:52Z (cmsg_0133ZathTTJuAGqCPyYETvPGMTtnKUo8ZXRtYrqnS5Xw6t) | «Sí, pedir el monto» | `wi_amt_hint` (6bu.21) |
+| b2-9 | 07:26:55Z (cmsg_0133ZathTTJuAGqCPyYETvPGLEdPcqb7Esqbom6GEkYeiQ) | «Sí, de 1 a 100» | `wi_raise_hint` (6bu.22) |
+| b2-10 | 07:27:05Z (cmsg_0133ZathTTJuAGqCPyYETvPG1sw31A5NJWLY6nWTzJJVPB) | «Sí, culpar al gasto» | `wi_surprise_never` (6bu.23) |
 
 Los textos, en 6bu.11. El de `rate_big` va sin espacio antes del «%» (6n.2; 116-Q6).
 
@@ -5580,13 +5593,13 @@ Solo **no se entiende** lo que cambiaría el tamaño o el signo del número, o l
 
 **c. Dónde sale el aviso (116-Q14): nada visual nuevo.** En la línea de error que esa pantalla ya tiene: `onbErr` en la bienvenida, `wErr` en los pasos 1 y 2 de Armá tu plan, `dErr` en la hoja de la deuda, `fErr` en «Agregué» y «Saqué» del ahorro. Las pantallas que no tienen línea de error lo dicen con el aviso de abajo que ya existe (`toast`), y la hoja sigue abierta con el foco en el campo: las hojas chicas de Ajustes (lo básico `sEss`, el ahorro `sFund`, las horas `sHrs`), «Lo que te llega al mes» (`sSal`, `sAgui`, `sQ1`), lo básico (`eEss`), «Cuánto pago al mes» (`bAmt`), el gasto del año (`yAmt`), «Ya pagué» (`pTotal`, `pInt`, `pIns`), «Anotar un pago extra» (`xAmt`), «Anotar a mano» (`pfAmt`, `bgAmt`), el paso 3 (`wFund`) y la fila «Lo de más» del paso 5 (`wMore5`) de Armá tu plan. Los avisos de 6bu.4, 6bu.6 y 6bu.9 salen en el mismo lugar. El que construye comprueba que el `toast` se ve encima de una hoja abierta, a 320 y a 390 px.
 
-**Cuánto dura un aviso que frena en el `toast` (116-Q17, espera el sí de Wil, 6bu.14 punto 7).** Hoy el `toast` se va solo a los 2.6 s (`toast()`). Un aviso que frena (`num_bad`, `num_big`, `sal_range`, `rate_bad`, `hrs_range`) y que sale en el `toast` porque la pantalla no tiene línea de error **se queda hasta que la persona cambia ese campo o cierra la hoja** (recomendada). No es pantalla nueva: es el mismo `toast`, que en ese caso no se va solo. La otra opción es dejarlo como hoy, 2.6 s. Los avisos que no frenan (`wz_budget_all`, el de b2-14) duran lo de siempre. No comprobado en iPhone con el teclado abierto.
+**Cuánto dura un aviso que frena en el `toast` (116-Q17, decisión de App).** Hoy el `toast` se va solo a los 2.6 s (`toast()`). Un aviso que frena (`num_bad`, `num_big`, `sal_range`, `rate_bad`, `hrs_range`) y que sale en el `toast` porque la pantalla no tiene línea de error **se queda hasta que la persona cambia ese campo o cierra la hoja**. No es pantalla nueva: es el mismo `toast`, que en ese caso no se va solo. (La otra opción era dejarlo como hoy, 2.6 s.) Los avisos que no frenan (`wz_budget_all`, el de b2-14) duran lo de siempre. No comprobado en iPhone con el teclado abierto.
 
 **d. La tasa y las horas.** No llevan `data-amt`, así que el «Guardar» ve lo que se escribió, y se revisa el texto entero al guardar con la misma regla de 6bu.2 a: un solo número con cualquier texto alrededor vale («36 %», «36,48% anual», «40 horas» siguen como hoy); no vale lo que no trae número, trae dos, un «-» delante, una «e» o una palabra que multiplica.
-- **La tasa** (`wApr` en `wizRead`, `dApr` en `debtSave`). Una tasa escrita que no se entiende («treinta y seis», «-5», «1e30») no se guarda, en Armá tu plan ni en la hoja de la deuda, y **no** dice «Falta la tasa» (esa queda para el campo vacío, como hoy). Sale `rate_bad`, **texto propuesto que espera el sí de Wil** (6bu.14, punto 5): «No entendí esa tasa. Escribila solo con números, por ejemplo 36.» Mientras no lo apruebe, el campo se sacude sin texto, como las horas de Ajustes (66-Q7), y no se guarda. Lo que se entiende se lee con `num()` como hoy («36,48» es 36.48; «36.480» es 36,480 por P8 b, y la pregunta de 6bu.5 lo atrapa).
-- **Las horas de Ajustes** (`sHrs`, `setSave('hrs')`). Cambia una parte de 6o.3 e: vacío y «0» siguen guardando 173 (40 h a la semana); lo que no se entiende («abc», «-5», «1e3») ya no guarda 173 ni 5: no se guarda. Fuera de 1–112 sigue sin guardarse. En los dos casos sale `hrs_range`, **texto propuesto que espera el sí de Wil** (6bu.14, punto 4): «Las horas a la semana van de 1 a 112.» Mientras no lo apruebe, se queda la sacudida sin texto de hoy (66-Q7).
+- **La tasa** (`wApr` en `wizRead`, `dApr` en `debtSave`). Una tasa escrita que no se entiende («treinta y seis», «-5», «1e30») no se guarda, en Armá tu plan ni en la hoja de la deuda, y **no** dice «Falta la tasa» (esa queda para el campo vacío, como hoy). Sale `rate_bad` (Wil, T3, 07:25:58Z, «No guardar y explicar»): «No entendí esa tasa. Escribila solo con números, por ejemplo 36.» Lo que se entiende se lee con `num()` como hoy («36,48» es 36.48; «36.480» es 36,480 por P8 b, y la pregunta de 6bu.5 lo atrapa).
+- **Las horas de Ajustes** (`sHrs`, `setSave('hrs')`). Cambia una parte de 6o.3 e: vacío y «0» siguen guardando 173 (40 h a la semana); lo que no se entiende («abc», «-5», «1e3») ya no guarda 173 ni 5: no se guarda. Fuera de 1–112 sigue sin guardarse. En los dos casos sale `hrs_range` (Wil, T2, 07:25:57Z, «No guardar y explicar»): «Las horas a la semana van de 1 a 112.», en el `toast` (6bu.2 c). Reemplaza la sacudida sin texto de 66-Q7.
 - **Las horas de la bienvenida** («Otro», `onbIn` del paso 5, `onbNext`): lo mismo, con el aviso que ya existe, `ob_h_err`. Hoy «-5» pasa como 5 h; «40 horas» sigue siendo 40.
-- **Fuera de esta versión:** el día de pago (b1-3, espera), las cuotas que faltan (`wLeft`, `dLeft`), el «Aumento (%)» y los montos de ¿Y si…? (b2-8 y b2-9, esperan) y el presupuesto aparte (b1-4, ya no está en la app).
+- **Fuera de esta versión:** el día de pago va aparte, en 6bu.19 (b1-3); los campos de ¿Y si…? van en 6bu.21 y 6bu.22 (b2-8 y b2-9); las cuotas que faltan (`wLeft`, `dLeft`) y el presupuesto aparte (b1-4, ya no está en la app).
 
 Esto cambia una línea de 6l M: «Lo pegado, dictado o sugerido se lee entero, como hoy (`num()`)» sigue valiendo para lo que se entiende; lo que no se entiende ya no entra. 6ah D1 y D3 siguen iguales; de 6ah D2 cambia solo lo de los dos números (6bu.2 a).
 
@@ -5616,14 +5629,14 @@ Esto cambia una línea de 6l M: «Lo pegado, dictado o sugerido se lee entero, c
 | `sQ1` lo que llega del 1 al 15 | `pfQSave` | `num_bad` | ya acotado: menos que el salario (70-Q11) | — | `toast` |
 | `sEss` y `eEss` lo básico | `setSave('ess')` y `ess-save` | `num_bad` | al mes | — | `toast` |
 | `sFund` ahorro al mes | `setSave('fund')` (también desde «¿Querés ahorrar?», 6bz.7) | `num_bad` | al mes | — | `toast` |
-| `sHrs` horas a la semana | `setSave('hrs')` | `hrs_range` o se sacude (6bu.2 d) | — | — | `toast` |
+| `sHrs` horas a la semana | `setSave('hrs')` | `hrs_range` (6bu.2 d) | — | — | `toast` |
 | `bAmt` lo de más | «Cuánto pago al mes», `budget-save` | `num_bad` | al mes (116-Q15); y 6bu.9 | — | `toast` |
 | `yAmt` gasto del año | `yearly-save` | `num_bad` | gasto del año | — | `toast` |
 | `pTotal`, `pInt`, `pIns` | «Ya pagué», `payConfirm` | `num_bad` | no (116-Q8) | — | `toast` |
 | `xAmt` | «Anotar un pago extra», `extraConfirm` (ya no deja más que el saldo, v7.30) | `num_bad` | no | — | `toast` |
 | `fAmt` | «Agregué» y «Saqué» del ahorro, `fund-save` | `num_bad` | no (116-Q8) | — | `fErr` |
 | `pfAmt`, `bgAmt` | «Anotar a mano» (Tu plata con el PRO) | `num_bad` | no (116-Q8) | — | `toast` |
-| `wAmt` | ¿Y si…? | sin cambio (b2-8, b2-9) | — | — | — |
+| `wAmt` | ¿Y si…? (no guarda nada) | `num_bad` (116-Q22) | no (116-Q22) | — | en el resultado (`wRes`): `num_bad`, `wi_amt_hint` y `wi_raise_hint` (6bu.21, 6bu.22) |
 
 **Orden de los avisos** al tocar «Guardar» (o «Siguiente», «Agregar otra», «Guardar cambios», «Volver a tu plan»): los campos en el orden en que se revisan hoy (en `wizRead`: saldo, tasa, mínimo, día; en la bienvenida: el monto y después el día). En cada campo, primero el error que ya existe (vacío, cero, `ob_err`, `wz_err_min`…), después la tasa que no se entiende, después el tope o el rango del salario. La pregunta de la tasa sale solo cuando todo lo demás está bien (6bu.5). Los avisos de 6bu.7 y 6bu.9 no frenan nada.
 
@@ -5637,7 +5650,7 @@ Esto cambia una línea de 6l M: «Lo pegado, dictado o sugerido se lee entero, c
 | **Saldos y gastos del año** | ₡5,000,000,000 | el saldo de una deuda (bienvenida, Armá tu plan, hoja de la deuda) y el monto de un gasto del año |
 
 - Se guarda hasta el tope exacto (₡50,000,000.00; ₡5,000,000,000.00). Desde un céntimo más no se guarda nada de esa hoja o ese paso, sale `num_big` (6bu.2 c) y el foco vuelve al campo.
-- **En las otras monedas (propuesta de App, 116-Q3; Wil la puede cambiar).** La moneda solo cambia el símbolo y no convierte nada (`currency_hint`), así que cada una necesita su tope:
+- **En las otras monedas (Wil, T4, 07:26:02Z, «Ajustados por moneda»).** La moneda solo cambia el símbolo y no convierte nada (`currency_hint`), así que cada una necesita su tope:
 
   | Moneda | Al mes | Saldos y gastos del año | Rango del salario (6bu.6) |
   |---|---|---|---|
@@ -5659,7 +5672,7 @@ Esto cambia una línea de 6l M: «Lo pegado, dictado o sugerido se lee entero, c
 - **Cuándo, dentro del toque:** después de todas las demás revisiones. Si hay otro error (falta el mínimo, un tope), sale ese error y no la pregunta.
 - **Cómo:** con el cuadro de confirmar que ya usa la app (`ask()`, el mismo de «¿Salir sin guardar?»): oscurece la hoja de abajo y el foco va al botón de la derecha.
   - Pregunta: `rate_big` con `{rate}` = la tasa leída, con punto decimal en los dos idiomas como `{apr}` (6l, `esc(d.apr)`): «Revisá la tasa: ¿es 360% al año?», «Revisá la tasa: ¿es 150.5% al año?».
-  - **Botones (propuesta de App, 116-Q4: sin texto nuevo):** «Sí» / «Yes» (`yp_yes`, que ya existe) confirma, y «Cambiar» / «Change» (`r_change`, que ya existe) vuelve. El foco empieza en «Cambiar». Si Wil quiere botones que digan más (por ejemplo «Sí, es {rate}%» y «No, la cambio»), son textos nuevos y necesitan su sí (6bu.14, punto 11).
+  - **Botones (propuesta de App, 116-Q4: sin texto nuevo):** «Sí» / «Yes» (`yp_yes`, que ya existe) confirma, y «Cambiar» / «Change» (`r_change`, que ya existe) vuelve. El foco empieza en «Cambiar». Si Wil quiere botones que digan más (por ejemplo «Sí, es {rate}%» y «No, la cambio»), son textos nuevos.
 - **Si dice «Sí»:** pasa exactamente lo mismo que si no hubiera habido pregunta: se guarda la tasa tal como se escribió y el toque sigue (el paso avanza, la deuda se agrega, la hoja se cierra). El campo queda marcado como confirmado con ese texto: otro toque con la misma tasa no vuelve a preguntar; si la persona cambia la tasa después del «Sí» (por ejemplo, de 360 a 250), la marca se va y la tasa nueva pregunta otra vez si pasa de 100.
 - **Si dice «Cambiar»** (o cierra el cuadro con Escape, con el atrás del teléfono o tocando fuera del cuadro): no se guarda nada de esa deuda. La hoja o el paso se quedan como estaban, con todo lo escrito, y el foco va al campo de la tasa con el texto seleccionado.
 - **Lo que no hace:** no pone ningún tope a la tasa (si dice «Sí», 900% se guarda), no cambia `capRate()` ni «No la sé», no pregunta por tasas de 100% o menos.
@@ -5671,50 +5684,48 @@ Esto cambia una línea de 6l M: «Lo pegado, dictado o sugerido se lee entero, c
 - **Por encima de ₡50,000,000 sale `sal_range`, no `num_big`:** es el mismo techo del tope al mes, con el texto que dice qué se espera (116-Q10).
 - **Vacío y cero, como hoy:** en la bienvenida, `ob_err` («Poné un monto mayor que cero.»); en «Lo que te llega al mes», un campo vacío o en 0 no cambia el salario (`if(v>0)`). El orden en la bienvenida: `ob_err`, `sal_range`, el día (`wz_err_due`) y al final el aviso que no frena, `ob_warn_pay`.
 - **El ejemplo de P038:** con los datos de ejemplo de la v7.114, cambiar el salario a «650» (quería 650 mil) en «Lo que te llega al mes» hacía que Hoy dijera 4,317,015 horas: las horas de Hoy son la deuda ÷ (salario ÷ `S.hours`), y con ₡650 ese cociente se dispara. Ahora «650» no se guarda.
-- **Otras monedas:** el rango de la tabla de 6bu.4 (propuesta de App, 116-Q3).
+- **Otras monedas:** el rango de la tabla de 6bu.4 (Wil, T4).
 - **Lo guardado no se toca** (6bu.10): un salario viejo fuera del rango (por ejemplo ₡650, o 0 de un archivo, 6o.3 c) se sigue mostrando y usando como hoy. Guardar la hoja sin tocar el salario no avisa.
-- **Lo que no hace:** no toca la quincena (sigue siendo menos que el salario, 70-Q11) ni los stickers que ya se ganaron (b2-12 espera).
+- **Lo que no hace:** no toca la quincena (sigue siendo menos que el salario, 70-Q11) ni los stickers que ya se ganaron: un salario que no pasa no guarda nada. Los que dio un salario mal escrito que sí pasó el rango (por ejemplo ₡10,000) se quitan al corregirlo (6bu.20).
 
 ### 6bu.7 · Corregir un mínimo mal escrito devuelve el pago al mes (b2-14)
 
 **Hoy (P038):** en la hoja de la deuda, `debtSave` termina con `if(S.budget<mins())S.budget=mins()`. Un mínimo mal escrito sube el pago al mes hasta los mínimos y lo de más se pierde; al corregirlo, los mínimos bajan pero el pago se queda arriba.
 
-**La fórmula al corregir: espera que Wil elija (6bu.14, punto 1).** `m` es la suma de los mínimos con el mínimo nuevo (`mins()`).
-- **B, recomendada: «vuelve a lo que habría dado sin el error».** El pago = `max(m, b0)`, donde `b0` es el pago al mes de antes del primer error. En la **primera corrección** da el mismo pago que si el error nunca hubiera pasado: si la persona hubiera escrito el mínimo bueno desde el principio, la regla de hoy («si queda por debajo de los mínimos sube a los mínimos», 6l) habría dejado `max(m, b0)`. En una segunda corrección ya no siempre: con 2,150,000 → 700,000 → 600,000, la B baja el pago a ₡690,500, y sin el error (215,000 → 700,000 → 600,000) se habría quedado en ₡790,500, porque hoy bajar un mínimo no baja el pago.
-- **A: «lo de más se mantiene»** (la del plan viejo). El pago = `m + x`, donde `x` es lo de más de antes del primer error (`b0` − los mínimos de antes).
-- Las dos nunca dejan el pago por debajo de los mínimos y las dos cumplen D8. Mientras Wil no elija, b2-14 no se construye (también espera el texto del aviso).
+**La fórmula al corregir: B, «vuelve a lo de antes»** (Wil, 13 nov 07:25:50Z, tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGRHKFkSiWPWC79thBAHssMu). `m` es la suma de los mínimos con el mínimo nuevo (`mins()`). El pago = `max(m, b0)`, donde `b0` es el pago al mes de antes del primer error. Nunca deja el pago por debajo de los mínimos y cumple D8. En la **primera corrección** da el mismo pago que si el error nunca hubiera pasado: si la persona hubiera escrito el mínimo bueno desde el principio, la regla de hoy («si queda por debajo de los mínimos sube a los mínimos», 6l) habría dejado `max(m, b0)`. En una segunda corrección ya no siempre: con 2,150,000 → 700,000 → 600,000 el pago baja a ₡690,500, y sin el error (215,000 → 700,000 → 600,000) se habría quedado en ₡790,500, porque hoy bajar un mínimo no baja el pago.
+- *Alternativa descartada:* A, «lo de más se mantiene» (la del plan viejo, pago = `m` + lo de más de antes). No se construye.
 
-**Lo que se recuerda (116-Q11; el detalle es del que construye):** cuando un «Guardar» que cambia el mínimo de una deuda sube `S.budget` porque los mínimos pasaron el pago, y esa deuda no tiene `budUp`, la deuda guarda `budUp = {b0, x, b1}`: `b0`, el pago de antes; `x`, lo de más de antes (`b0` − `mins()` de antes, sin bajar de 0); `b1`, el pago nuevo. Va en la deuda y no suelto en `S`: viaja con ella en el respaldo y en un archivo, y se va si la deuda se quita. `b0` y `x` se guardan **la primera vez y no cambian** mientras `budUp` exista.
+**Lo que se recuerda (116-Q11; el detalle es del que construye):** cuando un «Guardar» que cambia el mínimo de una deuda sube `S.budget` porque los mínimos pasaron el pago, y esa deuda no tiene `budUp`, la deuda guarda `budUp = {b0, b1}`: `b0`, el pago de antes; `b1`, el pago nuevo. Va en la deuda y no suelto en `S`: viaja con ella en el respaldo y en un archivo, y se va si la deuda se quita. `b0` se guarda **la primera vez y no cambia** mientras `budUp` exista.
 
 **Cada «Guardar» posterior de esa deuda que cambia su mínimo**, con `S.budget` todavía en `b1` (con tolerancia de ₡0.005), hace una sola de estas tres cosas:
-1. **`m > b1` (otro error que sube más):** el pago queda en los mínimos nuevos (`S.budget = m`, la regla de hoy) y `b1 = m`. `b0` y `x` no cambian.
-2. **`b0 < m ≤ b1` (baja, pero el mínimo todavía sube el pago):** B: el pago = `m`; A: el pago = `m + x`. `b1` = ese pago. `budUp` se queda.
-3. **`m ≤ b0` (el mínimo ya no sube el pago):** B: el pago = `b0`; A: el pago = `m + x`. `budUp` se borra: se pone en `null` (no se quita la llave), para que la fusión de tres vías del respaldo (6j) lo vea como un cambio y el borrado llegue al otro teléfono.
+1. **`m > b1` (otro error que sube más):** el pago queda en los mínimos nuevos (`S.budget = m`, la regla de hoy) y `b1 = m`. `b0` no cambia.
+2. **`b0 < m ≤ b1` (baja, pero el mínimo todavía sube el pago):** el pago = `m` y `b1 = m`. `budUp` se queda.
+3. **`m ≤ b0` (el mínimo ya no sube el pago):** el pago = `b0`. `budUp` se borra: se pone en `null` (no se quita la llave), para que la fusión de tres vías del respaldo (6j) lo vea como un cambio y el borrado llegue al otro teléfono.
 
-En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la hoja antes de guardar (la línea `dBudNote`, que hoy solo sale en una deuda nueva) y como `toast` al guardar. Texto: espera la tarjeta (6bu.14, punto 1); propuesta, `sh_debt_budget_up` («Tu pago al mes pasa a {amount}.»), que ya existe. En 1 no hay aviso nuevo (sube como hoy).
+En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la hoja antes de guardar (la línea `dBudNote`, que hoy solo sale en una deuda nueva) y como `toast` al guardar. Texto aprobado (Wil, 07:23:31Z, opción A de la tarjeta del aviso): `sh_debt_budget_up`, «Tu pago al mes pasa a {amount}.», que ya existe, con el pago nuevo. En 1 no hay aviso nuevo (sube como hoy).
 
 **Si `S.budget` ya no es `b1`** (la persona cambió su pago al mes en «Cuánto pago al mes», en Armá tu plan o en la bienvenida, u otra deuda lo movió): lo que ella escribió gana. No se toca el pago y `budUp` pasa a `null`.
 
 **Desde Armá tu plan, la misma regla:** si el plan se abre con una deuda que tiene `budUp` y `S.budget` en su `b1`, y en el paso 1 se le cambia el mínimo, al terminar el plan el pago sale de los puntos 1 a 3 (con `m` = `wizMins()`), salvo que la persona haya escrito otro lo de más en el paso 2 o en la fila del paso 5. El aviso sale como `toast` al guardar el plan.
 
-`okFile` y `okShared` aceptan `budUp` si es `null` o si `b0`, `x` y `b1` son números finitos mayores o iguales que 0; si no, lo ignoran (no rechazan el archivo).
+`okFile` y `okShared` aceptan `budUp` si es `null` o si `b0` y `b1` son números finitos mayores o iguales que 0; si no, lo ignoran (no rechazan el archivo).
 
-**Ejemplos con cifras.** Préstamo con saldo ₡6,000,000 al 18% y mínimo ₡215,000; tarjeta con saldo ₡1,500,000 al 30% y mínimo ₡90,500. Pago al mes ₡520,000: mínimos ₡305,500, lo de más ₡214,500. `mins()` cuenta de cada deuda lo que el banco puede cobrar este mes: el mínimo, o lo que se debe (saldo + interés del mes) si es menos (6l, «Mínimos y extra»). Lo que se debe del préstamo es ₡6,090,000 (₡6,000,000 + ₡90,000 de interés) y todos los mínimos de esta tabla son menores, así que `m` suma los mínimos escritos. Un mínimo de ₡21,500,000, en cambio, contaría ₡6,090,000 y `m` daría ₡6,180,500. Las cifras de `m` salen del motor de la v7.115 (`mins()`). Error: mínimo del préstamo ₡2,150,000 → `m` = ₡2,240,500 → pago ₡2,240,500, `budUp={b0:520000, x:214500, b1:2240500}`.
+**Ejemplos con cifras.** Préstamo con saldo ₡6,000,000 al 18% y mínimo ₡215,000; tarjeta con saldo ₡1,500,000 al 30% y mínimo ₡90,500. Pago al mes ₡520,000: mínimos ₡305,500. `mins()` cuenta de cada deuda lo que el banco puede cobrar este mes: el mínimo, o lo que se debe (saldo + interés del mes) si es menos (6l, «Mínimos y extra»). Lo que se debe del préstamo es ₡6,090,000 (₡6,000,000 + ₡90,000 de interés) y todos los mínimos de esta tabla son menores, así que `m` suma los mínimos escritos. Un mínimo de ₡21,500,000, en cambio, contaría ₡6,090,000 y `m` daría ₡6,180,500. Las cifras de `m` salen del motor de la v7.115 (`mins()`). Error: mínimo del préstamo ₡2,150,000 → `m` = ₡2,240,500 → pago ₡2,240,500, `budUp={b0:520000, b1:2240500}`.
 
-| Después del error, el mínimo del préstamo pasa a… | `m` | Punto | Pago con B (recomendada) | Pago con A |
-|---|---|---|---|---|
-| ₡225,000 | ₡315,500 | 3 | ₡520,000 | ₡530,000 |
-| ₡700,000 | ₡790,500 | 2 | ₡790,500 | ₡1,005,000 |
-| ₡3,150,000 (otro error, más grande), y después ₡215,000 | ₡3,240,500, después ₡305,500 | 1, después 3 | ₡3,240,500, después ₡520,000 | ₡3,240,500, después ₡520,000 |
-| ₡700,000, y después ₡600,000 | ₡790,500, después ₡690,500 | 2, después 2 | ₡790,500, después ₡690,500 (sin el error habría quedado en ₡790,500) | ₡1,005,000, después ₡905,000 |
-| ₡1,150,000 (otro error, más chico), y después ₡215,000 | ₡1,240,500, después ₡305,500 | 2, después 3 | ₡1,240,500, después ₡520,000 | ₡1,455,000, después ₡520,000 |
-| ₡21,500 (se pasó para abajo), y después ₡215,000 | ₡112,000, después ₡305,500 | 3, después sin `budUp` | ₡520,000, y se queda en ₡520,000 | ₡326,500, y se queda en ₡326,500 (`m` no lo pasa) |
+| Después del error, el mínimo del préstamo pasa a… | `m` | Punto | Pago |
+|---|---|---|---|
+| ₡225,000 | ₡315,500 | 3 | ₡520,000 |
+| ₡700,000 | ₡790,500 | 2 | ₡790,500 |
+| ₡3,150,000 (otro error, más grande), y después ₡215,000 | ₡3,240,500, después ₡305,500 | 1, después 3 | ₡3,240,500, después ₡520,000 |
+| ₡700,000, y después ₡600,000 | ₡790,500, después ₡690,500 | 2, después 2 | ₡790,500, después ₡690,500 (sin el error habría quedado en ₡790,500) |
+| ₡1,150,000 (otro error, más chico), y después ₡215,000 | ₡1,240,500, después ₡305,500 | 2, después 3 | ₡1,240,500, después ₡520,000 |
+| ₡21,500 (se pasó para abajo), y después ₡215,000 | ₡112,000, después ₡305,500 | 3, después sin `budUp` | ₡520,000, y se queda en ₡520,000 |
 
 **Límites conocidos (116-Q11):**
 - Una deuda **nueva** con un mínimo mal escrito sube el pago con D8 y no guarda `budUp`: corregirla no lo baja.
 - **Quitar la deuda y volver a anotarla** tampoco lo baja.
 - Una deuda guardada antes de esta versión no tiene `budUp`: corregir su mínimo no baja el pago, como hoy.
-- Con la A, el último renglón de la tabla deja ₡326,500 y no ₡520,000: corregir hacia abajo de más se come lo de más. Con la B no pasa.
+- Desde la segunda corrección, el pago puede no ser el mismo que sin el error (el renglón de ₡700,000 y ₡600,000).
 
 ### 6bu.8 · La fila de Deudas dice lo mismo que Tu plan y «Tus pagos» (b2-13)
 
@@ -5765,72 +5776,86 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 | `rate_big` | Revisá la tasa: ¿es {rate}% al año? | Check the rate: is it {rate}% a year? |
 | `sal_range` | Revisá el salario: tiene que ser lo que te entra al mes, por ejemplo 450.000. | Check your salary: it should be what you get each month, for example 450,000. |
 | `wz_budget_all` | Con ese monto pagás todas tus deudas de una vez. | With that amount you pay off all your debts at once. |
-
-**Propuestos por App, esperan el sí de Wil** (sin su sí no entran; queda la sacudida de hoy, 6bu.2 d):
-
-| Clave | Español | English |
-|---|---|---|
+| `ins_bad` | La póliza tiene que ser menos que la cuota. | Insurance must be less than the payment. |
+| `day_range` | El día de pago va del 1 al 31. | Your payday goes from 1 to 31. |
 | `rate_bad` | No entendí esa tasa. Escribila solo con números, por ejemplo 36. | I couldn't read that rate. Use numbers only, for example 36. |
 | `hrs_range` | Las horas a la semana van de 1 a 112. | Hours per week go from 1 to 112. |
+| `wi_amt_hint` | Escribí un monto, solo números. | Enter an amount, numbers only. |
+| `wi_raise_hint` | Escribí un porcentaje entre 1 y 100. | Enter a percentage from 1 to 100. |
+| `wi_surprise_never` | Con un gasto así, el plan no termina con tu pago de ahora. | With an expense like that, the plan won't finish at your current payment. |
 
 - El «150.000» y el «450.000» del español van con punto, y los del inglés con coma, como los aprobó Wil. La app los lee igual (P8 b).
 - **116-Q6 · `rate_big` sin espacio:** Wil votó «¿es {rate} % al año?» con espacio, el texto del plan del 30 set. 6n.2 (su decisión del 13 oct, «sin espacio en todos», confirmada el 4 nov) es la regla de la app, y `pruebas/v798/pct.py` falla si un número va seguido de un espacio y «%». Como 66-Q8, va sin espacio.
-- Los demás avisos ya existen y no cambian: `wz_err_rate` (solo para la tasa vacía), `ob_h_err`, `ob_err`, `yp_yes`, `r_change` y, si Wil aprueba reusarlo para el aviso de b2-14 (6bu.14, punto 1), `sh_debt_budget_up`.
+- Los demás avisos ya existen y no cambian: `wz_err_rate` (solo para la tasa vacía), `ob_h_err`, `ob_err`, `yp_yes`, `r_change` y `sh_debt_budget_up` (el aviso de b2-14, aprobado el 13 nov a las 07:23:31Z).
 
 ### 6bu.12 · Lo que no cambia
 
-- **Ninguna cifra cambia para datos que se entienden, caben en los topes y no tocan 6bu.7 a 6bu.9.** `num()`, `numS()`, `numK()`, `amtEdit`, `amtOne`, `amtNorm`, `cents`, `cDue`, `dueMin`, `simulate`, `monthPayments` y todas las cuentas siguen iguales: lo nuevo decide si se guarda, cuánto del pago al mes y qué número muestra la fila de Deudas, nunca cómo se lee un número ni cómo cuenta el motor.
+- **Ninguna cifra cambia para datos que se entienden, caben en los topes y no tocan 6bu.7 a 6bu.9 ni 6bu.20 a 6bu.23.** `num()`, `numS()`, `numK()`, `amtEdit`, `amtOne`, `amtNorm`, `cents`, `cDue`, `dueMin`, `simulate`, `monthPayments` y todas las cuentas siguen iguales: lo nuevo decide si se guarda, cuánto del pago al mes y qué número muestra la fila de Deudas, nunca cómo se lee un número ni cómo cuenta el motor.
 - 6l M (coma de miles al escribir, P8 b, el cero de D3, deshacer de 8e 17 A), 6ah D1, D2 y D3, y 6bk.5 (para lo que llega de archivos y del respaldo).
-- La validación de archivos y del respaldo (`okFile`, `okShared`): sin topes nuevos; solo aprende `budUp` (6bu.7).
+- La validación de archivos y del respaldo (`okFile`, `okShared`): sin topes nuevos; solo aprenden `budUp` (6bu.7) y `fix` (6bu.20).
 - El teclado (`inputmode="decimal"`, b2-17).
-- Lo que espera decisión de Wil y no entra aquí: b1-2 (menos de ₡1), b1-3 (día de pago), b2-5 (la póliza que se recorta callada a la cuota: sigue así), b2-12 (stickers por error de dedo), b2-15 (fechas viejas), y b2-8 a b2-10 (¿Y si…?).
-- «Stickers ganados se quedan» (spec, línea 161). Un guardado que no pasa no guarda nada, así que tampoco da stickers.
+- De P038 ya no queda nada esperando decisión: b2-12 entra en 6bu.20 y b2-8 a b2-10 en 6bu.21 a 6bu.23.
+- «Stickers ganados se quedan» (spec, línea 161) sigue, con una excepción nueva: corregir el salario, las horas o lo básico a 7 días o menos del cambio anterior quita los stickers que solo daba el error (6bu.20). Un guardado que no pasa no guarda nada, así que tampoco da stickers.
 - `mathcheck.py` sigue en verde sin cambios.
 
 ### 6bu.13 · Decisiones de App y del que construye [116-Q] (Wil las puede cambiar)
 
 - **116-Q1 (del que construye).** El mecanismo de 6bu.2 b: en qué evento se mira lo pegado y cómo vuelve el campo a lo de antes. Lo que no se puede cambiar es el resultado: lo pegado que no se entiende no entra y avisa con `num_bad`; «Guardar» guarda lo que se ve; lo que se entiende sale idéntico a la v7.115.
-- **116-Q2 (App).** Una tasa escrita que no se entiende no dice «Falta la tasa» (que es para el campo vacío). Usa `rate_bad` si Wil lo aprueba; si no, el campo se sacude.
-- **116-Q3 (App).** Los topes y el rango del salario en dólares, euros, libras, pesos mexicanos y una moneda desconocida (tabla de 6bu.4).
+- **116-Q2 (App).** Una tasa escrita que no se entiende no dice «Falta la tasa» (que es para el campo vacío): dice `rate_bad`, que Wil aprobó (T3).
+- **116-Q3 (cerrado por Wil, T4).** Los topes y el rango del salario en dólares, euros, libras, pesos mexicanos y una moneda desconocida (tabla de 6bu.4), como los propuso App.
 - **116-Q4 (App).** Los botones de la pregunta de la tasa: «Sí» y «Cambiar», que ya existen.
-- **116-Q5 (App).** Las horas que no se entienden (Ajustes y bienvenida) se rechazan con la misma regla que los montos: el informe P038 las pone en b1-1. En Ajustes, con `hrs_range` si Wil lo aprueba; si no, la sacudida de 66-Q7.
+- **116-Q5 (App).** Las horas que no se entienden (Ajustes y bienvenida) se rechazan con la misma regla que los montos: el informe P038 las pone en b1-1. En Ajustes, con `hrs_range`, que Wil aprobó (T2).
 - **116-Q6 (App).** `rate_big` sin espacio antes del «%» (6bu.11).
 - **116-Q7 (App).** Qué es «no se entiende» (6bu.2 a): cualquier texto alrededor de un solo número sigue valiendo, también con un guion que separa palabras («Saldo - 12.500»); se rechaza lo que cambia el tamaño o el signo (las palabras sueltas «mil», «millón», «millones», «k»; un «-» pegado delante; la «e»), dos números o más (esto sí cambia 6ah D2) o lo que no trae número. «5M» y «2 MM» siguen como hoy.
 - **116-Q8 (App, abierto).** El aguinaldo, «Ya pagué», «Agregué» y «Saqué» del ahorro y «Anotar a mano» quedan sin tope.
 - **116-Q9 (App).** El saldo calculado de una compra a cuotas no lleva tope aparte: ya lo lleva la cuota.
 - **116-Q10 (App).** Un salario por encima de ₡50,000,000 dice `sal_range` y no `num_big`.
-- **116-Q11 (App).** b2-14: cómo se recuerda (`budUp={b0,x,b1}` en la deuda, `b0` y `x` del primer error, borrar = `null`), las tres condiciones de 6bu.7 (`m > b1`, `b0 < m ≤ b1`, `m ≤ b0`), Armá tu plan con la misma regla y los límites conocidos (deuda nueva; quitar y volver a anotar). La fórmula (A o B) la elige Wil; App recomienda la B.
+- **116-Q11 (App).** b2-14: cómo se recuerda (`budUp={b0,b1}` en la deuda, `b0` del primer error, borrar = `null`), las tres condiciones de 6bu.7 (`m > b1`, `b0 < m ≤ b1`, `m ≤ b0`), Armá tu plan con la misma regla y los límites conocidos (deuda nueva; quitar y volver a anotar). La fórmula la eligió Wil: B (T1).
 - **116-Q12 (del que construye, desde el motor).** «Lo que se debe» de b2-7: el monto más chico que termina en el mes 1 según `simulate`, la suma redondeada una vez hacia arriba; sin aviso ni recorte si ningún monto termina en el mes 1. Si una cuenta no coincide con `simulate`, manda `simulate`.
 - **116-Q13 (App).** b2-7 vale también en la fila del paso 5 y en «Cuánto pago al mes», solo si la persona cambió el campo.
 - **116-Q14 (App).** Los avisos van en la línea de error que ya tiene cada pantalla; donde no hay, en el `toast` que ya existe. Nada visual nuevo.
 - **116-Q15 (App, abierto).** El pago al mes o lo de más y la póliza llevan el tope al mes aunque la lista de Wil (opción A) no los nombra.
 - **116-Q16 (App).** b2-13 con `dueMin(d)` sin el interés anotado, como «Tus pagos» y Tu plan, solo en la fila de tarjetas, préstamos y «Faltan de anotar» (cambia ahí 6bh.6); el recordatorio del calendario y `cuoRow` siguen con `minUp` (6bh.6).
-- **116-Q17 (App, espera el sí de Wil).** Un aviso que frena y sale en el `toast` se queda hasta que la persona cambia ese campo o cierra la hoja (6bu.2 c).
+- **116-Q18 (App).** b1-2 en otras monedas: el mínimo es 1 en la moneda que sea.
+- **116-Q19 (App).** El inicio del plan de b2-15: el día 1 del mes del dato con fecha más viejo (pagos o ahorro), nunca antes de hace 12 meses; sin datos, el 1 del mes de hoy (6bu.18). La app no guarda otra fecha de inicio.
+- **116-Q17 (App).** Un aviso que frena y sale en el `toast` se queda hasta que la persona cambia ese campo o cierra la hoja (6bu.2 c).
+- **116-Q20 (App).** b2-12, qué es «corregir»: guardar el salario, las horas o lo básico con otro valor a 7 días o menos del cambio anterior de ese mismo dato (6bu.20). Pasados los 7 días es un cambio de verdad y nada se quita (§6h). La otra opción era sin plazo: un aumento de salario habría quitado stickers ganados con pagos.
+- **116-Q21 (App).** b2-12, cómo se quita: callado, sin texto nuevo; la cajita vuelve a estar vacía y el aviso que no salió ya no sale (6at.1). Se queda lo que se ganó antes del error y lo que con el dato corregido igual se cumple. Si después se gana de verdad, se anuncia otra vez.
+- **116-Q22 (App).** ¿Y si…?: lo pegado que no se entiende en `wAmt` sigue 6bu.2 b y dice `num_bad` en el resultado; sin topes (no guarda nada); `wi_short` va antes que los avisos del campo (6bu.21).
+- **116-Q23 (App).** Cómo se lee el porcentaje de «Me entra más»: un solo separador, coma o punto, es el decimal; «12,125» es 12.125% (6bu.22).
+- **116-Q24 (App).** b2-10 solo cuando el plan de hoy termina; si no termina, sigue `wi_no_plan` (6bu.23).
 
-### 6bu.14 · Puntos abiertos para Wil (lo que necesita su sí)
+### 6bu.14 · Registro de lo decidido (13 nov)
 
-Ordenados para que se contesten con pocas tarjetas. Cada uno trae un ejemplo y la opción recomendada.
+Ya no quedan preguntas abiertas para esta versión. Queda aquí cómo se decidió cada punto que estuvo abierto.
 
-1. **b2-14: a cuánto vuelve el pago al corregir un mínimo, y qué se le dice.** Ejemplo: pago al mes ₡520,000 con mínimos de ₡305,500; un mínimo de ₡215,000 escrito ₡2,150,000 sube el pago a ₡2,240,500.
-   - **B (recomendada), «vuelve a lo que habría dado sin el error»:** corregido a ₡225,000 → ₡520,000; corregido a ₡700,000 → ₡790,500. En la primera corrección da el mismo pago que si el error nunca hubiera pasado. En una segunda, no siempre: 700,000 y después 600,000 baja a ₡690,500, y sin el error se habría quedado en ₡790,500.
-   - A, «lo de más se mantiene» (la del plan viejo): ₡225,000 → ₡530,000; ₡700,000 → ₡1,005,000.
-   - El aviso, en la hoja y al guardar: «Tu pago al mes pasa a ₡520,000.» (recomendado: reusar `sh_debt_budget_up`, sin texto nuevo).
-   - Si el error fue al anotar una deuda nueva, o la persona quita la deuda y la vuelve a anotar, corregir no baja el pago (con A y con B).
-   - Sin este voto, b2-14 no se construye (6bu.7).
-2. **b2-13: el rótulo de la fila.** Con una deuda de ₡5,000 y mínimo ₡60,000, la fila de Deudas diría «mínimo ₡5,084» mientras «Sus datos» de la misma deuda dice ₡60,000 (lo que escribiste). La fila de las compras a cuotas y el recordatorio del calendario no cambian. **Recomendada: así**, sin texto nuevo.
-3. **b2-7: cuándo se recorta lo de más.** Ejemplo: con una tarjeta de ₡400,000 y una compra a cuotas de ₡300,000 (cuota ₡50,000), poner ₡5,000,000 de más no avisa ni recorta, porque la compra a cuotas no se termina antes. Vale también en el paso 5 y en «Cuánto pago al mes», y solo si cambiaste el campo (pasar por el paso 2 sin tocar nada no recorta). **Recomendada: así.**
-4. **Las horas.** En Ajustes, «abc» y «-5» ya no se guardan (hoy «abc» guarda 40 h a la semana y «-5» guarda 5 h; cambia 6o.3 e). Fuera de 1–112, o lo que no se entiende, dice «Las horas a la semana van de 1 a 112.» / «Hours per week go from 1 to 112.» **Recomendada: rechazar y decirlo con ese texto.** Si no, se rechaza igual, con la sacudida de hoy.
-5. **La tasa que no se entiende.** «treinta y seis» o «-5» en la tasa hoy se guardan como 0% y 5%. Propuesta: no guardar y decir «No entendí esa tasa. Escribila solo con números, por ejemplo 36.» / «I couldn't read that rate. Use numbers only, for example 36.» **Recomendada: sí.** Si no, se rechaza con una sacudida.
-6. **Qué se rechaza al pegar, y lo tecleado.** Se rechaza «210 mil», «150k», «1,5 millones», «-5000», «1e9» y dos números («150.000 y 200.000»). Se sigue aceptando un número con texto alrededor («Total a pagar: 12.500», «Saldo - 12.500»). «5M» y «2 MM» siguen leyéndose como 5 y 2. Lo tecleado letra por letra queda como hoy: con un teclado físico, «650 mil» se guarda 650 (en el iPhone no se puede teclear). **Recomendada: así.**
-7. **Cuánto dura un aviso que frena cuando sale abajo (`toast`).** Ejemplo: en lo básico, pegar ₡60,000,000 y tocar «Guardar» dice «Ese monto es demasiado grande. Revisalo.». **Recomendada: el aviso se queda hasta que cambiás el campo o cerrás la hoja** (es el mismo aviso de abajo, que no se va solo). Otra: como hoy, se va a los 2.6 s. No comprobado en iPhone con el teclado abierto.
-8. **Un salario de más de ₡50,000,000.** Ejemplo: ₡60,000,000 dice «Revisá el salario: tiene que ser lo que te entra al mes, por ejemplo 450.000.», no «Ese monto es demasiado grande». **Recomendada: el del salario.**
-9. **Qué montos llevan tope.** Además de lo que dijiste (salario, lo básico, la cuota o el mínimo, el ahorro; saldos y gastos del año): **recomendada: el pago al mes o lo de más y la póliza, con ₡50,000,000 al mes; el aguinaldo, «Ya pagué», «Agregué» y «Saqué» del ahorro y «Anotar a mano», sin tope.** Ejemplo: una póliza de ₡60,000,000 al mes no se guardaría; un aguinaldo de ₡900,000,000 sí.
-10. **Los topes en otras monedas** (la moneda solo cambia el símbolo). **Recomendada:** $, € y £: 100,000 al mes, 10,000,000 en saldos, salario de 20 a 100,000; MX$: 2,000,000 al mes, 200,000,000 en saldos, salario de 400 a 2,000,000; una moneda que la app no ofrece usa los de ₡.
-11. **Cómo se ve la pregunta de la tasa.** «Revisá la tasa: ¿es 360% al año?» con dos botones. **Recomendada: «Sí» y «Cambiar»** (ya existen), y «360%» pegado como en el resto de la app (tu texto tenía «360 %»; 6n.2 dice sin espacio).
+**Lo votó Wil en tarjetas (13 nov):**
+
+| Punto | Hora (UTC) y tarjeta | Lo que eligió | Dónde |
+|---|---|---|---|
+| T1 · b2-14, la fórmula | 07:25:50Z, cmsg_0133ZathTTJuAGqCPyYETvPGRHKFkSiWPWC79thBAHssMu | B, «vuelve a lo de antes»: corregido a ₡225,000 → ₡520,000; a ₡700,000 → ₡790,500. La A («lo de más se mantiene») queda descartada | 6bu.7 |
+| b2-14, el aviso | 07:23:31Z, cmsg_0133ZathTTJuAGqCPyYETvPG621g8cv5hdCn2WSJmM6xJo | opción A: «Tu pago al mes pasa a ₡{nuevo}.» (`sh_debt_budget_up`) | 6bu.7 |
+| T2 · las horas | 07:25:57Z, cmsg_0133ZathTTJuAGqCPyYETvPGQZUWstGG6y4n3X3mKHwRYn | «No guardar y explicar»: `hrs_range`, «Las horas a la semana van de 1 a 112.» | 6bu.2 d |
+| T3 · la tasa que no se entiende | 07:25:58Z, cmsg_0133ZathTTJuAGqCPyYETvPGNoE8GNrgt29WCjmkTCuf2g | «No guardar y explicar»: `rate_bad`, «No entendí esa tasa. Escribila solo con números, por ejemplo 36.» | 6bu.2 d |
+| T4 · los topes por moneda | 07:26:02Z, cmsg_0133ZathTTJuAGqCPyYETvPGXdp2wuQCX7zgWPhb7WHE1p | «Ajustados por moneda»: $, € y £ 100,000 al mes, 10,000,000 en saldos, salario 20–100,000; MX$ 2,000,000, 200,000,000, 400–2,000,000; una moneda que la app no ofrece usa los de ₡ | 6bu.4 |
+| b2-5, b1-2, b2-15, b1-3 | 07:23:03Z a 07:23:30Z (6bu.1) | ver 6bu.1 | 6bu.16 a 6bu.19 |
+| b2-12, b2-8, b2-9, b2-10 (tanda 4) | 07:26:47Z a 07:27:05Z (6bu.1) | ver 6bu.1 | 6bu.20 a 6bu.23 |
+
+**Los decidió App y Wil los puede cambiar** (no se le preguntaron en tarjeta; cada uno con su 116-Q):
+- **La fila de Deudas (b2-13)** dice «mínimo ₡5,084» mientras «Sus datos» dice ₡60,000; la fila de cuotas y el recordatorio del calendario no cambian (116-Q16, 6bu.8).
+- **Lo de más que paga todo (b2-7)** no avisa ni recorta con compras a cuotas, vale también en el paso 5 y en «Cuánto pago al mes», y solo si se cambió el campo (116-Q12, 116-Q13, 6bu.9).
+- **Qué se rechaza al pegar** («210 mil», «150k», «-5000», «1e9», dos números) y lo tecleado letra por letra, que queda como hoy (116-Q1, 116-Q7, 6bu.2).
+- **El aviso que frena en el `toast`** se queda hasta que la persona cambia el campo o cierra la hoja (116-Q17, 6bu.2 c). No comprobado en iPhone con el teclado abierto.
+- **Un salario de más de ₡50,000,000** dice `sal_range`, no `num_big` (116-Q10, 6bu.6).
+- **Llevan tope al mes** también el pago al mes o lo de más y la póliza; **no llevan tope** el aguinaldo, «Ya pagué», «Agregué» y «Saqué» del ahorro y «Anotar a mano» (116-Q15, 116-Q8, 6bu.4).
+- **La pregunta de la tasa** usa «Sí» y «Cambiar» y escribe «360%» pegado (116-Q4, 116-Q6, 6bu.5).
+- **b1-2 en otras monedas:** el mínimo es 1 (116-Q18). **El inicio del plan de b2-15** sale de los datos con fecha (116-Q19).
+- **Los stickers de un error de dedo (b2-12):** «corregir» es cambiar el salario, las horas o lo básico a 7 días o menos del cambio anterior; se quitan callados, también si ya se vieron (116-Q20, 116-Q21, 6bu.20).
+- **¿Y si…? (b2-8 a b2-10):** «12,125» se lee 12.125%; lo pegado raro dice `num_bad` en el resultado; sin topes; `wi_short` primero; la frase nueva de b2-10 solo si el plan de hoy termina (116-Q22 a 116-Q24, 6bu.21 a 6bu.23).
 
 ### 6bu.15 · Lo que la prueba tiene que tener (la escribe otro agente, desde este texto)
 
-Base para ver fallar: la v7.115 (`proto/v7116` antes de este spec, @ f6078d4d). Con `assert`, reloj fijo, a 390 y a 320 px, en español y en inglés, y con las dos letras (`FONTCONFIG_FILE=$PWD/letra-angosta.conf`) para lo que mide. Pegado: Ctrl+V desde el portapapeles y, donde se pueda, una composición (`insertCompositionText`). Los textos propuestos (`rate_bad`, `hrs_range`) se prueban de las dos formas: con el texto (si Wil lo aprueba) y con la sacudida (si no).
+Base para ver fallar: la v7.115 (`proto/v7116` antes de este spec, @ f6078d4d). Con `assert`, reloj fijo, a 390 y a 320 px, en español y en inglés, y con las dos letras (`FONTCONFIG_FILE=$PWD/letra-angosta.conf`) para lo que mide. Pegado: Ctrl+V desde el portapapeles y, donde se pueda, una composición (`insertCompositionText`).
 
 **Casos que fallan con la v7.115:**
 1. **`num_bad` en cada campo de la tabla 6bu.3** (una sola prueba con una tabla, un renglón por campo, del `onbIn` del paso 2 al `bgAmt`): pegar «210 mil» deja el campo como estaba antes de pegar (vacío o con su valor), sale `num_bad` en el lugar que dice la columna «Aviso en» (`role=alert` o el `toast`), y después «Guardar» guarda lo que se ve, sin marca. `S.earned` no cambia por lo pegado.
@@ -5844,12 +5869,12 @@ Base para ver fallar: la v7.115 (`proto/v7116` antes de este spec, @ f6078d4d). 
 9. **La pregunta de la tasa:** «360» en Armá tu plan → sale «Revisá la tasa: ¿es 360% al año?» con «Sí» y «Cambiar», con el foco en «Cambiar». «Cambiar» → la deuda no se agrega, el paso sigue en 1 con todo escrito y el foco en la tasa. Lo mismo con Escape y con tocar fuera del cuadro. «Sí» → la deuda queda con 360 y el paso avanza; volver a tocar con la misma tasa no pregunta. Cambiar la tasa a 250 después del «Sí» → pregunta otra vez. «100.01» pregunta. En la hoja de la deuda (`debtSave`), «150,5» → «¿es 150.5% al año?». En inglés: «Check the rate: is it 360% a year?».
 10. **El orden:** tasa 360 y el mínimo vacío → sale `wz_err_min` y no la pregunta.
 11. **El salario (b2-3):** «650», «9,999.99» y «50,000,000.01» en `sSal` y en el paso 4 de la bienvenida → `sal_range`, nada guardado (en la hoja, tampoco el día ni el aguinaldo cambiados a la vez). Con los datos de ejemplo, «650» en `sSal`: la prueba calcula las horas que habría mostrado Hoy con la fórmula (deuda ÷ (650 ÷ `S.hours`)), comprueba que la v7.115 las muestra y que la v7.116 sigue mostrando las de antes.
-12. **El mínimo corregido (b2-14), con el ejemplo de 6bu.7**, con la fórmula que elija Wil (la prueba trae las dos columnas de la tabla de 6bu.7 y usa la elegida): 215,000 → 2,150,000 sube el pago a ₡2,240,500; → 225,000 lo deja en ₡520,000 (B) o ₡530,000 (A), con el aviso en la hoja y al guardar (la v7.115 deja ₡2,240,500). Los demás renglones de la tabla, cada uno con su punto (1, 2 o 3) y su `budUp` al final: → 700,000; **→ 700,000 → 600,000** (B: ₡690,500; A: ₡905,000); → 3,150,000 → 215,000 (`m` ₡3,240,500, menor que lo que se debe del préstamo); **→ 1,150,000 → 215,000** (el segundo error más chico: ₡520,000 al final en A y en B, y `b0` sigue en ₡520,000 después del 1,150,000); **→ 21,500 → 215,000** (B: ₡520,000 y se queda; A: ₡326,500 y se queda). La corrección hecha en Armá tu plan da lo mismo que en la hoja. Las tasas son las del ejemplo (18% y 30%), y cada `m` se lee de `mins()` en la app, no se copia de la tabla.
-13. **b2-14, controles:** si entre el error y la corrección la persona puso ₡600,000 en «Cuánto pago al mes», corregir no toca el pago y `budUp` queda en `null`. Con dos teléfonos conectados (`servidor/local.mjs`): el error en A lleva `budUp` a B; la corrección en A pone `budUp:null` y B, al juntar, tiene `null` y el mismo pago. Una deuda nueva con un mínimo mal escrito, corregida después, no baja el pago (límite conocido). Un «Guardar» que sube más (punto 1) no cambia `b0` ni `x` y no avisa.
+12. **El mínimo corregido (b2-14), con el ejemplo y la tabla de 6bu.7 (fórmula B):** 215,000 → 2,150,000 sube el pago a ₡2,240,500; → 225,000 lo deja en ₡520,000, con «Tu pago al mes pasa a ₡520,000.» en la hoja y al guardar (la v7.115 deja ₡2,240,500). Los demás renglones de la tabla, cada uno con su punto (1, 2 o 3) y su `budUp` al final: → 700,000 (₡790,500); **→ 700,000 → 600,000** (₡690,500); → 3,150,000 → 215,000 (`m` ₡3,240,500, menor que lo que se debe del préstamo; ₡520,000 al final); **→ 1,150,000 → 215,000** (el segundo error más chico: ₡520,000 al final, y `b0` sigue en ₡520,000 después del 1,150,000); **→ 21,500 → 215,000** (₡520,000 y se queda). La corrección hecha en Armá tu plan da lo mismo que en la hoja. Las tasas son las del ejemplo (18% y 30%), y cada `m` se lee de `mins()` en la app, no se copia de la tabla.
+13. **b2-14, controles:** si entre el error y la corrección la persona puso ₡600,000 en «Cuánto pago al mes», corregir no toca el pago y `budUp` queda en `null`. Con dos teléfonos conectados (`servidor/local.mjs`): el error en A lleva `budUp` a B; la corrección en A pone `budUp:null` y B, al juntar, tiene `null` y el mismo pago. Una deuda nueva con un mínimo mal escrito, corregida después, no baja el pago (límite conocido). Un «Guardar» que sube más (punto 1) no cambia `b0` y no avisa.
 14. **La fila de Deudas (b2-13):** con el ejemplo de P038, la fila dice «₡5,084» como Tu plan y «Tus pagos» (la v7.115 dice ₡60,000), y «Sus datos» sigue diciendo ₡60,000. Con ₡100,000 al 20% y mínimo ₡60,000: apenas se anota el pago de ₡60,000 (sin esperar al mes siguiente), la fila dice ₡42,362, lo mismo que Tu plan. Controles: el `.ics` de esa deuda sigue diciendo ₡60,000 (`minUp`, 6bh.6); la fila de una compra a cuotas no cambia; con una cuota de ₡5,072.38 que no pasa de lo que se debe, la fila sigue diciendo ₡5,073 (6bh.6).
 15. **Lo de más que paga todo (b2-7):** con el ejemplo de dos deudas de 6bu.9, ₡5,000,000 de más en el paso 2 → sale `wz_budget_all`, «Siguiente» avanza y `S.budget` queda en ₡1,151,400 (la v7.115 deja ₡5,056,000). Lo mismo en `wMore5` y en `bAmt` (con `toast`). Con el ejemplo de céntimos: el pago queda en ₡604,252; `simulate` con ₡604,252 termina en 1 mes y con ₡604,251 en 2.
 16. **b2-7 con un modelo aparte (regla 10):** un modelo en Python escrito desde 6bu.9 (sin leer el código) calcula «lo que se debe» y se compara con la app en escenarios al azar (por ejemplo 400): de 1 a 5 deudas, con pólizas, saldos y tasas con céntimos, compras a cuotas (en su última cuota y con varias), los dos caminos (bola de nieve y avalancha) y un pago ya anotado este mes. En cada uno: si el modelo da un monto, la app recorta a ese monto, `simulate` termina en el mes 1 con él y no con ₡1 menos; si no da monto, la app no avisa ni recorta.
-17. **Paridad:** las cinco claves aprobadas (y las dos propuestas si Wil las aprueba) en ES y EN, con los textos exactos de 6bu.11; `pruebas/v798/pct.py` sigue en verde.
+17. **Paridad:** las doce claves nuevas (`num_bad`, `num_big`, `rate_big`, `sal_range`, `wz_budget_all`, `ins_bad`, `day_range`, `rate_bad`, `hrs_range`, `wi_amt_hint`, `wi_raise_hint`, `wi_surprise_never`) en ES y EN, con los textos exactos de 6bu.11; `pruebas/v798/pct.py` sigue en verde.
 
 **Controles que tienen que pasar (con la v7.115 y con la v7.116):**
 18. **Lo que se entiende sigue igual (6ah D2).** Pegado: «Total a pagar: 12.500», «Saldo: ₡350.000», «Monto 25.000» (los tres del revisor), «Saldo - 12.500», «5M» (se lee 5, como hoy), «650.000», «₡650.000», «¢650.000», «CRC 12.500,00», «12.500,00 colones», «₡350.000.», «60.000,50», «.5», «12.500» con un tabulador antes y un salto de línea después, y «36,48» y «36% anual» en la tasa, «40 horas» en las horas «Otro». `S` queda **idéntico** (JSON) en la v7.115 y en la v7.116, sin aviso.
@@ -5864,7 +5889,7 @@ Base para ver fallar: la v7.115 (`proto/v7116` antes de este spec, @ f6078d4d). 
 27. **Tecleado letra por letra** (teclado físico): «650 mil» en `eEss` deja «650», sin aviso, y guarda 650, como la v7.115 (límite conocido, 6bu.2 b).
 28. **A 320 y 390 px**, de día y de noche: los avisos caben y no sacan nada de la pantalla (`scrollWidth` ≤ ancho); el `toast` se ve encima de la hoja abierta. Con el aviso que se queda (116-Q17), se mide con `getBoundingClientRect` que el `toast` no tapa el campo del aviso ni el botón «Guardar» (sin cruce de rectángulos), en las hojas de lo básico, «Cuánto pago al mes», «Lo que te llega al mes» y el gasto del año, con la hoja arriba del todo y con el campo con foco. No comprobado con el teclado del iPhone abierto.
 
-**Mutantes que la prueba tiene que atrapar:** el tope al mes aplicado a un saldo (falla el 20); la pregunta en 100 exacto (falla el 20); `numS` que lee distinto un caso bueno (falla el 18 o el 19); rechazar «Total a pagar: 12.500» (falla el 18); la pregunta antes que los otros errores (falla el 10); un tope revisado en un campo sin tocar (falla el 24); b2-14 que guarda `x` del segundo error (falla el 12); b2-14 que baja el pago aunque la persona lo cambió (falla el 13); `budUp` borrado con `delete` en vez de `null` (falla el 13 entre teléfonos); «lo que se debe» sin el interés del mes o sin la póliza (falla el 15 o el 16); «lo que se debe» redondeado por deuda (falla el 15, céntimos); b2-7 que recorta con cuotas (falla el 21); b2-7 en un campo sin tocar (falla el 22); la fila de Deudas con `minUp` (falla el 14); el `.ics` con `dueMin` (falla el 14); b2-14 que pisa `b0` en el segundo error (falla el 12, renglón de 1,150,000); b2-14 que borra `budUp` en el punto 2 (falla el 12, mismo renglón); rechazar «Saldo - 12.500» (falla el 18).
+**Mutantes que la prueba tiene que atrapar:** el tope al mes aplicado a un saldo (falla el 20); la pregunta en 100 exacto (falla el 20); `numS` que lee distinto un caso bueno (falla el 18 o el 19); rechazar «Total a pagar: 12.500» (falla el 18); la pregunta antes que los otros errores (falla el 10); un tope revisado en un campo sin tocar (falla el 24); b2-14 con la fórmula A, `m` + lo de más (falla el 12: ₡530,000 en vez de ₡520,000); b2-14 que baja el pago aunque la persona lo cambió (falla el 13); `budUp` borrado con `delete` en vez de `null` (falla el 13 entre teléfonos); «lo que se debe» sin el interés del mes o sin la póliza (falla el 15 o el 16); «lo que se debe» redondeado por deuda (falla el 15, céntimos); b2-7 que recorta con cuotas (falla el 21); b2-7 en un campo sin tocar (falla el 22); la fila de Deudas con `minUp` (falla el 14); el `.ics` con `dueMin` (falla el 14); b2-14 que pisa `b0` en el segundo error (falla el 12, renglón de 1,150,000); b2-14 que borra `budUp` en el punto 2 (falla el 12, mismo renglón); rechazar «Saldo - 12.500» (falla el 18).
 
 **Pruebas viejas que se ponen al día.** Salen de un `grep` en `pruebas/` (13 nov, sobre 631 archivos) por once patrones: letras, signos o notación «e» en un campo de monto; montos de 9 cifras o más; tasas de más de 100; horas que no son número; pegar; salarios; la fila de Deudas (`minUp`, `min_mo`, `cuo_row`); el pago que sube con los mínimos; lo de más grande; el `.ics`; `wz_err_rate`. Los aciertos se leyeron uno por uno.
 
@@ -5888,6 +5913,218 @@ Base para ver fallar: la v7.115 (`proto/v7116` antes de este spec, @ f6078d4d). 
 - Después, la lista completa del CLAUDE.md con las dos letras, `invariantes.py` y `mathcheck.py`.
 
 No comprobado en iPhone: pegar en Safari, el dictado, el `toast` sobre una hoja y la rueda del teclado.
+
+### 6bu.16 · La póliza tiene que ser menos que la cuota (b2-5)
+
+- **Hoy (P038):** con cuota ₡215,000, escribís póliza ₡300,000 y la app la baja a ₡215,000 sin decir nada: `ins=Math.min(min, dIns)` y `o.ins=Math.min(o.min, …)` en `debtSave`, y `d.ins=Math.min(d.ins,d.min)` en `wizRead`.
+- **La regla (Wil, 07:23:03Z, «No guardar y avisar»):** en un préstamo, si la póliza que se va a guardar no es menor que la cuota (póliza ≥ mínimo), no se guarda nada de esa deuda y sale `ins_bad` («La póliza tiene que ser menos que la cuota.») en la línea de error: `wErr` en Armá tu plan (`wizRead`) y `dErr` en la hoja de la deuda (`debtSave`). El foco va al campo de la póliza. Se quitan los dos `Math.min` que la recortaban.
+  - Vale cuando la persona cambió la póliza **o** la cuota: bajar la cuota a ₡200,000 en un préstamo con póliza ₡210,000 guardada también avisa.
+  - Póliza 0 o vacía, como hoy (sin póliza).
+  - Orden: después de «no se entiende», los errores que ya existen y el tope (6bu.3); antes de la pregunta de la tasa.
+- **Ejemplo con cifras:** cuota ₡215,000. Póliza ₡300,000 → aviso, nada guardado (la v7.115 guarda ₡215,000). Póliza ₡215,000 → aviso (igual no es menos). Póliza ₡214,999 → se guarda.
+- **Lo guardado no se toca** (6bu.10): una deuda que llega de un archivo con la póliza igual o mayor que la cuota se queda como está; si la persona abre la hoja y guarda sin tocar la póliza ni la cuota, no avisa.
+- **No cambia:** la póliza de «Ya pagué» (`pIns`, lo que se pagó ese mes).
+- **Prueba (falla con la v7.115):** en `wizRead` y en `debtSave`, póliza ₡300,000 y ₡215,000 con cuota ₡215,000 → `ins_bad` y `S.debts` igual; ₡214,999 → se guarda. Bajar la cuota por debajo de la póliza guardada → `ins_bad`. Control: guardar sin tocar una deuda con póliza ≥ cuota puesta por código → nada cambia, sin aviso.
+
+### 6bu.17 · Un monto tiene que ser de ₡1 o más (b1-2)
+
+- **Hoy (P038):** en la bienvenida, «0,01» pasa y Deudas dice «Debés ₡0». Cinco pagos extra de ₡0,01 regalan 3 stickers. Un «Ya pagué» de ₡0,01 ya no marca el mes como pagado. `onbNext`, `extraConfirm` y «Ya pagué» solo piden más que 0.
+- **La regla (Wil, 07:23:07Z, «Sí, mínimo ₡1»):** en todo campo de monto que hoy pide más que 0, un monto mayor que 0 y menor que ₡1 se trata como 0: no se guarda y sale el aviso que ese campo da con 0. Donde hoy no sale ninguno, sale `ob_err` («Poné un monto mayor que cero.»), que ya existe. Sin texto nuevo.
+
+  | Campo | Quién guarda | Aviso con menos de ₡1 |
+  |---|---|---|
+  | `onbIn`, pasos 2 y 3 (lo que debés, lo que pagás al mes) | `onbNext` | `ob_err` (como hoy con 0) |
+  | `wBal` y `wMin` de una deuda nueva | `wizRead` | `wz_err_bal` y `wz_err_min` (como hoy con 0) |
+  | `dMin` de una compra a cuotas | `debtSave` | `wz_err_min` (como hoy con 0) |
+  | `pTotal` | «Ya pagué», `payConfirm` (hoy sale callado con 0) | `ob_err` |
+  | `xAmt` | «Anotar un pago extra», `extraConfirm` (hoy sale callado con 0) | `ob_err` |
+  | `fAmt` | «Agregué» y «Saqué» del ahorro, `fund-save` (hoy sale callado con 0) | `ob_err` en `fErr` |
+
+  El salario de la bienvenida ya tiene su rango (6bu.6). Los campos donde 0 vale (lo básico, lo de más, el ahorro al mes, el aguinaldo, un saldo en 0 de una deuda ya pagada, 6l g2-A6) no cambian.
+- **Otras monedas (116-Q18):** el mínimo es 1 en la moneda que sea ($1, €1, £1, MX$1).
+- **Ejemplo con cifras:** «0,01» en «Ya pagué» → «Poné un monto mayor que cero.», nada guardado, el mes sigue pendiente (la v7.115 lo guarda y el mes deja de pedir ese pago). «1» → se guarda.
+- **Límite conocido:** «0,50» se rechaza con un texto que dice «mayor que cero», aunque 0,50 es mayor que cero. Wil eligió reusar el aviso que ya existe.
+- **Lo guardado no se toca:** un pago viejo de ₡0,01 se queda como está.
+- **Prueba (falla con la v7.115):** cada campo de la tabla con «0,01» y «0,99» → no se guarda y sale su aviso; cinco «Anotar un pago extra» de ₡0,01 no dan stickers (`S.earned` igual). Control: «1» se guarda en cada uno; «0» da lo mismo que en la v7.115.
+
+### 6bu.18 · Las fechas de «Ya pagué» y «Anotar un pago extra» empiezan en el inicio del plan (b2-15)
+
+- **Hoy (P038):** una fecha de 1900 en «Ya pagué» guarda el pago y baja el saldo, pero no cuenta para este mes; con el 1 de diciembre de 1900 regala 2 stickers (`s_early`, `s_dec`). «Anotar un pago extra» acepta las mismas fechas.
+- **La regla (Wil, 07:23:17Z, «Sí, desde el inicio del plan»):** el campo de fecha de «Ya pagué» (`pDate`) y el de «Anotar un pago extra» (`xDate`) no dejan elegir una fecha anterior al inicio del plan: el calendario la muestra apagada (`min`). Sin texto nuevo.
+- **«Inicio del plan» (116-Q19):** la app no guarda una fecha de inicio. Se usa lo que ya guarda: **el día 1 del mes del dato con fecha más viejo** (el pago más viejo de `S.payments` o el movimiento más viejo de `S.fund.log`), pero **nunca antes del día 1 del mes de hace 12 meses**. Sin ningún dato con fecha, el día 1 del mes de hoy (así un pago de este mes de antes de armar el plan, `pre`, sigue entrando). En «Ya pagué», si 6bo.6 ya pone un `min` (el 1 del mes de hoy en un adelanto), vale el más tardío de los dos.
+- **Al guardar:** `okDate` ya cambia a hoy una fecha que no vale. Ahora también una anterior al inicio (por ejemplo, escrita con un teclado físico): queda la fecha de hoy, como hoy pasa con una fecha futura.
+- **Ejemplo con cifras:** el pago más viejo es del 15 ago 2026 y hoy es 30 set 2026 → el inicio es el 1 ago 2026. El 31 jul 2026 y el 1 dic 1900 no se pueden elegir; el 1 ago 2026 sí. Sin pagos ni ahorro anotados, el inicio es el 1 set 2026.
+- **Límites conocidos:** quien no anotó nada en meses anteriores no puede anotar ahora un pago de esos meses (el inicio es el 1 del mes de hoy). Un pago viejo con fecha rara (por ejemplo, de 1900, de antes de esta versión) no corre el inicio más atrás de 12 meses. **No comprobado con la rueda de fechas del iPhone**: el `min` de `type="date"` no siempre la limita; `okDate` es la red.
+- **Prueba (falla con la v7.115):** con reloj fijo en el 30 set 2026 y un pago del 15 ago 2026: `pDate` y `xDate` llevan `min="2026-08-01"`; guardar «1900-12-01» escrito por código en el campo deja la fecha de hoy y no da `s_early` ni `s_dec`. Control: el 1 ago 2026 se guarda tal cual; un adelanto sigue con el `min` de 6bo.6.
+
+### 6bu.19 · El día de pago y el día que toca pagar van del 1 al 31 (b1-3)
+
+- **Hoy (P038):** en Ajustes, «15 y 30» guarda 31, «32» guarda 31, «a» y «0» guardan 1, «15,5» guarda 16, y vacío guarda 1, sin aviso; «Por día» puede bajar (de ₡3,100 a ₡3,000 en el ejemplo de P038). En la hoja de la deuda, «15 y 30» da 31, «a» da 1 y vacío da 1. La bienvenida ya rechaza (6bo.8 a.2), pero con el texto de la deuda.
+- **La regla (Wil, 07:23:30Z, «Sí, en los dos»):** el día se escribe con 1 o 2 cifras, sin nada más, y va del 1 al 31: la misma regla que la bienvenida (`onbDayOk`). Si no, no se guarda nada de esa hoja y sale el aviso; el foco va al campo.
+  - **El día de pago** (Ajustes `sPay` con `setSave('pay')`, «Lo que te llega al mes» `sPay` con `ingSave`, y la bienvenida `onbDay` con `onbNext`): `day_range`, **texto nuevo aprobado**, «El día de pago va del 1 al 31.» / «Your payday goes from 1 to 31.» La bienvenida deja `wz_err_due` y usa este. En Ajustes y en «Lo que te llega al mes» sale en el `toast` (6bu.2 c); en la bienvenida, en `onbErr`.
+  - **El día que toca pagar de una deuda** (`dDue` en `debtSave`, `wDue` en `wizRead`): su texto de siempre, `wz_err_due` («El día que toca pagar va del 1 al 31.»), en `dErr` o `wErr`.
+- **«15,5»:** ya no se guarda (hoy da 16): sale el aviso. **Vacío:** en la hoja de la deuda, ya no da 1: sale `wz_err_due` (en Armá tu plan ya salía). En Ajustes, vacío tampoco guarda 1: sale `day_range`.
+- **Sin tocar, nada:** guardar la hoja sin cambiar el día no revisa nada (6bo.8 b.2: guardar el día sin tocarlo sigue contestando «¿Te pagan el 30?»).
+- **Ejemplo con cifras:** día de pago 15 guardado. Escribir «15 y 30», «32», «0», «a», «15,5» o dejarlo vacío → «El día de pago va del 1 al 31.» y el día sigue en 15 (la v7.115 guarda 31, 31, 1, 1, 16 y 1). «30» → se guarda.
+- **Lo guardado no se toca:** un día viejo fuera de rango (de un archivo) se sigue mostrando como hoy (`setVal('pay')` lo acota a 1–31 al mostrarlo).
+- **Prueba (falla con la v7.115):** las seis entradas del ejemplo en `sPay` (Ajustes y «Lo que te llega al mes») → `day_range` y `S.payday` igual; en `dDue` → `wz_err_due` y `d.due` igual; «15,5» en `wDue` → `wz_err_due`; en la bienvenida, «32» → `day_range` (la v7.115 dice `wz_err_due`). Control: «1», «9», «09» y «31» se guardan; guardar sin tocar no cambia `S.payday` y pone `S.diaOk`.
+
+### 6bu.20 · Los stickers que dio un error de dedo se quitan al corregirlo (b2-12)
+
+**El problema (P038, b2-12):** con pagos ya anotados, un salario mal escrito baja lo que vale la hora, las horas en casa se disparan y entran de un golpe varios stickers de horas. Al corregir el salario se quedan en el álbum para siempre, por la regla «Stickers ganados se quedan» (línea 161, §6h). Wil, 07:26:47Z: «Se quitan al corregir».
+
+**Qué datos cuentan (116-Q20).** Solo los que se escriben a mano y mueven un sticker sin que la persona haga nada más:
+- el salario (`S.salary`) y las horas (`S.hours`), que cuentan como **un solo dato** porque los dos mueven lo que vale la hora. Mueven los siete stickers de horas, de `h8` a `h2076`;
+- lo básico (`S.essentials`), que mueve los escalones del ahorro `fund1`, `fund2` y `fund3`.
+
+No cuentan los pagos ni los movimientos del ahorro, porque ya tienen «Deshacer», que quita lo que dieron. Tampoco cuentan las deudas, el aguinaldo ni el día de pago: no dan stickers por sí solos.
+
+**Qué es corregir.** Es guardar uno de esos datos con otro valor **7 días o menos** después del cambio anterior de ese mismo dato. Los días se cuentan entre fechas del teléfono (`localISO`), y el día 7 todavía cuenta.
+- Cuenta cualquier guardado que lo cambie: la bienvenida, Armá tu plan, Ajustes, «Lo que te llega al mes» y la hoja de lo básico.
+- Guardar el mismo valor no es un cambio y no reinicia el plazo.
+- Pasados los 7 días, el valor cuenta como de verdad: un aumento o una baja de salario no quita nada, como hoy (§6h).
+
+**Cómo se recuerda (116-Q20; el detalle es del que construye).** La app guarda `S.fix = {sal: {at, ids}, ess: {at, ids}}`:
+1. **Cada cambio del dato** pone `at` en la fecha de hoy y `ids` en `[]`.
+2. **Durante 7 días desde `at`**, todo sticker de su grupo que entra en `S.earned` se anota en `ids`, sin importar qué lo dio: el mismo guardado, un pago, un depósito al ahorro o abrir la app.
+3. **Al cambiar otra vez el dato dentro de esos 7 días**, sale de `S.earned` cada sticker de `ids` que **con el valor nuevo ya no se cumple** (`done()` da falso). Los que se siguen cumpliendo se quedan. Después `at` e `ids` empiezan de nuevo, como en el paso 1.
+
+**Cómo viaja.** `S.fix` va con el respaldo y en el archivo, como `S.earned`:
+- Está en `SH_KEYS` y, como clave nueva, en `NEW_KEYS`, así que un teléfono con la v7.115 no la borra (6j, syn-09).
+- `okFile` y `okShared` ignoran un `fix` roto sin rechazar el archivo, como `budUp` (6bu.10). Roto es sin fecha, con fecha futura o con ids que no son de su grupo.
+- Un archivo viejo sin `S.fix` no tiene plazo abierto, así que nada se quita hasta el próximo cambio.
+- «Borrar todo» y los datos de ejemplo lo vacían.
+- Lo que sale de `S.earned` viaja como cualquier otro cambio (6j, lo borrado gana).
+
+**Lo que ya se vio y lo que se ganó de otra forma (116-Q21).**
+- **Ya visto:** se quita igual y en silencio, sin texto nuevo. La cajita vuelve a «homecoming No. NN» vacía, y el aviso «Logro nuevo» que todavía no había salido ya no sale (6at.1). Si después se gana de verdad, se anuncia otra vez como nuevo.
+- **Ganado antes del error:** nunca entra en `ids`, así que se queda.
+- **Ganado de otra forma durante el error:**
+  - Si con el valor corregido igual se cumple (por ejemplo, los pagos ya llegaron a esas horas), se queda.
+  - Si se cumple solo por el error, se quita, aunque lo haya dado un pago. Ese pago lo sigue teniendo en `gave`, y su «Deshacer» funciona igual aunque ya no lo encuentre en `S.earned`.
+- Los stickers de otros grupos nunca se tocan.
+
+**Ejemplo con cifras (el de la foto, con el rango de b2-3):**
+- **Antes del error:** salario ₡1,000,000, 173 horas al mes y ₡430,000 de capital pagado. La hora vale ₡5,780.35 y hay 74 h en casa, con `h8` y `h40` ganados.
+- **El error:** escribir «10000», con dos ceros de menos, que entra en el rango de 6bu.6. La hora vale ₡57.80, hay 7,439 h y entran 5 stickers: `h173`, `h346`, `h519`, `h1038` y `h2076`, como en la foto.
+- **Corregir a ₡1,000,000 el mismo día:** vuelven las 74 h, salen esos 5 y se quedan `h8` y `h40`. La v7.115 deja los 7.
+- **Corregir a los 8 días:** se quedan los 7 (límite conocido).
+
+**Lo básico:** con lo básico en ₡650,000 y ₡700,000 en el ahorro, `fund1` ya está ganado. Escribir 65,000, con un cero de menos: como 700,000 es más que 3 × 65,000, entran `fund2` y `fund3`. Corregir a 650,000 al día siguiente: salen `fund2` y `fund3`, y `fund1` se queda porque ya estaba.
+
+**Prueba.** Va con `assert` y reloj fijo.
+
+Casos que fallan con la v7.115:
+1. **El ejemplo de las horas** en «Lo que te llega al mes»:
+   - después del error, `S.earned` tiene los 7;
+   - después de corregir, tiene `h8` y `h40` y no los otros 5, y la cajita de `h173` del álbum está vacía;
+   - ningún «Logro nuevo» de esos 5 sale después de corregir, ni siquiera uno que esperaba en la fila.
+2. **El ejemplo de lo básico**, en la hoja de lo básico.
+3. **Las horas a la semana:** con el salario bien, cambiar de 40 a 112 da stickers y volver a 40 al día siguiente los quita.
+4. **Dos teléfonos** (`servidor/local.mjs`): el error y la corrección se hacen en A, y B no tiene esos 5 después de juntar.
+
+Controles que pasan con las dos versiones:
+5. **El borde del plazo:** corregir el día 7 quita los 5 (este falla con la v7.115); corregir el día 8 no quita nada.
+6. **Un aumento:** con un salario puesto hace 30 días, cambiarlo hoy no quita nada.
+7. **Pagos durante el error:** si los pagos anotados durante el error llegan a 173 h también con el salario bueno, `h173` se queda.
+8. **Archivos:** uno con `fix` roto se restaura sin quitar nada, y uno sin `fix` también.
+9. **«Deshacer»:** deshacer el pago que dio un sticker ya quitado no falla y no toca otros.
+
+**Mutantes que atrapa:** sin plazo (falla el 6); quitar todos los del grupo sin mirar `done()` (falla el 7); quitar también los ganados antes del error (falla el 1, por `h8` y `h40`); el día 7 fuera del plazo (falla el 5).
+
+### 6bu.21 · ¿Y si…? sin monto pide el monto (b2-8)
+
+**El problema (P038, b2-8):** en «Pongo un pago extra» y en «Gasto sorpresa» el campo abre lleno, con ₡300,000 y ₡450,000. Si se borra, la hoja igual responde: «Va a Tarjeta» con ₡0, o lo que cubre el ahorro con ₡0.
+
+**La regla (Wil, 07:26:52Z, «Sí, pedir el monto»):** si el campo no tiene un monto de ₡1 o más, el resultado dice solo `wi_amt_hint`, «Escribí un monto, solo números.», sin cajitas.
+- **Qué no es un monto:** el campo vacío, con solo espacios o «₡», «0» y «0,50» (b1-2, 6bu.17).
+- **Dónde sale:** en el mismo recuadro del resultado (`wRes`), con la caja de color, como sale hoy `wi_no_plan`.
+- **Cuándo vuelve:** apenas el campo tiene ₡1 o más, el resultado vuelve a ser el de hoy, mientras se escribe.
+- **Primero `wi_short`:** si el pago no cubre los mínimos, sale `wi_short` como hoy, porque habla del plan y no del campo (116-Q22).
+- **Lo pegado que no se entiende** (6bu.2 a, por ejemplo «150 mil» o «-5000») no entra (6bu.2 b): el campo queda como estaba y el resultado dice `num_bad` hasta que el campo cambie (116-Q22). Lo tecleado letra por letra queda como hoy (6l M).
+- **Sin tope:** ¿Y si…? no guarda nada (116-Q22).
+- «Sin ingreso» no tiene campo y no cambia. «Me entra más» va en 6bu.22.
+
+**Ejemplo:** en «Gasto sorpresa», borrar «450,000» → «Escribí un monto, solo números.». Escribir «1» → el resultado de hoy para ₡1.
+
+**Prueba.**
+
+Fallan con la v7.115:
+- borrar el campo en «Pongo un pago extra» y en «Gasto sorpresa» → `#wRes` dice exactamente `wi_amt_hint`, en ES y en EN, sin cajitas;
+- con «0» y con «0,50», lo mismo;
+- pegar «150 mil» sobre «300,000» → el campo sigue en «300,000» y `#wRes` dice `num_bad`.
+
+Controles:
+- «1» y «300,000» dan el mismo `#wRes` que la v7.115;
+- con el pago por debajo de los mínimos sale `wi_short`, también con el campo vacío;
+- `S` no cambia: el JSON es igual antes y después de usar la hoja;
+- a 320 px el aviso cabe, sin desborde.
+
+### 6bu.22 · ¿Y si…? «Me entra más»: de 1% a 100% (b2-9)
+
+**El problema (P038, b2-9):** «Me entra más» lee el porcentaje con `num()`, que es para montos.
+- «12,125» queda 12125%: con un salario de ₡1,450,000, ₡175,812,500 más al mes.
+- «12.125» también, por el punto de miles (P8 b).
+- «150» pasa sin preguntar.
+- «-5» se lee 5.
+
+**La regla (Wil, 07:26:55Z, «Sí, de 1 a 100»):** el porcentaje va de 1 a 100, los dos incluidos. Fuera de eso, vacío o si no se entiende, el resultado dice solo `wi_raise_hint`, «Escribí un porcentaje entre 1 y 100.», sin cajitas, en el mismo lugar que 6bu.21 y después de `wi_short`.
+
+**Cómo se lee (116-Q23; Wil pidió decir cómo se lee «12,125»).** Este campo no tiene miles:
+1. Se quitan los espacios y un «%» al final.
+2. Lo que queda tiene que ser cifras con **un separador como mucho**, coma o punto, y ese separador es el decimal.
+
+| Se escribe | Se lee |
+|---|---|
+| «12,125» o «12.125» | 12.125% |
+| «12,5» o «12.5» | 12.5% |
+| «10 %» o «10%» | 10% |
+| dos separadores («1.000,5», «12,1,2»), un «-» delante, una «e», letras o palabras («diez», «10 mil»), o nada | no se entiende → `wi_raise_hint` |
+
+Con más de dos decimales, la cuenta usa todos, y `money` redondea lo que se muestra, como hoy. Esto vale solo para este campo: `num()` y `numS()` no cambian (6bu.12).
+
+**Ejemplo con cifras (salario ₡1,450,000, el de la foto):**
+
+| Se escribe | Más al mes | Va al plan y Para vos (cada uno) | En la v7.115 |
+|---|---|---|---|
+| «12,125» | ₡175,812.50 (12.125% de ₡1,450,000), mostrado con `money` como hoy | ₡87,906.25 | ₡175,812,500 y ₡87,906,250 |
+| «150» | «Escribí un porcentaje entre 1 y 100.» | — | ₡2,175,000 |
+| «100» | ₡1,450,000 | ₡725,000 | lo mismo |
+| «12,5» | ₡181,250 | ₡90,625 | lo mismo |
+| «0,5» | el aviso | — | — |
+
+**Prueba.**
+
+Fallan con la v7.115:
+- «12,125» y «12.125» → «Más al mes» dice `money(1450000*12.125/100)`;
+- «150», «100.5», «0», «0,5», vacío, «-5», «1.000,5» y «diez» → `#wRes` dice `wi_raise_hint`, sin cajitas.
+
+Controles, iguales a la v7.115: «1», «10», «12,5», «12.5», «10 %» y «100».
+
+**Mutantes que atrapa:** leer con `num()` (falla «12,125»); dejar fuera el 100 (falla «100»).
+
+### 6bu.23 · ¿Y si…? «Gasto sorpresa» culpa al gasto, no al pago (b2-10)
+
+**El problema (P038, b2-10):** el plan de la foto termina: Tu plan dice ₡520,000 al mes y «Terminás todo en unos 41 meses». Con un gasto sorpresa de ₡50,000,000, ¿Y si…? dice «Con tu pago de ahora la deuda no empieza a bajar. Primero hay que subir el pago.» (`wi_no_plan`). El pago está bien: lo que hace que el plan no termine es el gasto.
+
+**La regla (Wil, 07:27:05Z, «Sí, culpar al gasto»):** el resultado dice solo `wi_surprise_never`, «Con un gasto así, el plan no termina con tu pago de ahora.», sin cajitas, cuando se cumplen las dos cosas:
+- el plan de hoy termina (`P.ok`);
+- con lo que el ahorro no cubre, el plan ya no termina (`simulate` con `oneTime` da `ok` falso).
+
+Si el plan de hoy ya no termina, sigue `wi_no_plan`, porque ahí el problema sí es el pago (116-Q24). Ningún cálculo cambia: solo la frase de ese caso.
+
+**Ejemplo (anexo de P038, según el motor):** el plan de la foto termina en 41 meses.
+- Con ₡50,000,000 no termina → `wi_surprise_never`.
+- Con ₡30,000,000 termina en 215 meses → las cajitas de hoy: lo que cubre el ahorro, lo que queda y 215 − 41 = 174 meses más, igual que la v7.115.
+
+**Prueba.** La prueba arma el estado y, antes de mirar el texto, comprueba en la página con `simulate` que `P.ok` es verdadero y que el plan con el gasto da `ok` falso. Así, si falla, falla por la razón correcta.
+
+Falla con la v7.115: `#wRes` dice exactamente `wi_surprise_never`, en ES y en EN. La v7.115 dice `wi_no_plan`.
+
+Controles:
+- con un gasto con el que el plan sí termina, las cajitas son iguales a las de la v7.115;
+- con un pago con el que el plan no termina (`P.ok` falso), sigue `wi_no_plan`;
+- con un ahorro que cubre el gasto, todo queda como hoy.
 
 ## 6bt, v7.115 (12 nov) · V-1: la fila pagada dice el mes cuando el pago es de otro mes (Wilmer, R2)
 
