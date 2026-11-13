@@ -5649,7 +5649,7 @@ Sin texto nuevo para esta parte.
 
 ### 6bw.4 · El rótulo (opción 13)
 
-- **El texto:** `mn_o_debts_done` pasa de «Pagadas este mes ✓» a **«Pagadas ✓»**, aprobado por Wil. En inglés, App propone pasar de «Paid this month ✓» a **«Paid ✓»**, pendiente de Wil; hasta que lo apruebe, el inglés queda como está.
+- **El texto:** `mn_o_debts_done` pasa de «Pagadas este mes ✓» a **«Pagadas ✓»**, aprobado por Wil. En inglés pasa de «Paid this month ✓» a **«Paid ✓»**, aprobado por Wil el 13 nov 22:30:26Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG4Kes1vCH4ksoiuq5zP8AmH).
 - **Cambia en los dos casos en que sale**, porque es una sola clave (`debtsDone`, 116-Q30): sin deudas con saldo, y con deudas con saldo cuando todas las filas del mes están pagadas.
 - **Lo que no cambia:** la cuenta y la fila, que sigue abriendo «Historial de pagos». Cambia el texto que citan 6l R6 a, 6y.1, 6aj.2 punto 5 y 6t.7.
 - **Hoy:** sigue diciendo «Todo lo de este mes está pagado · ₡300,000 en total» (`focus_done_b`). La tarjeta decía que esa frase no entraba en la pregunta.
@@ -5658,7 +5658,7 @@ Sin texto nuevo para esta parte.
 
 - **116-Q28 · La regla vale solo sin deudas con saldo.** Con otra deuda viva el problema sigue: con un Préstamo de ₡1,000,000 (₡50,000, vence el 20) y el mismo pago del 31 oct, del 1 al 15 nov la cajita dice «₡300,000 te queda». Además, «Lo que te queda» pasa de ₡250,000 el 31 oct a ₡550,000 el 1 nov, porque con deudas con saldo la parte de deudas va por mes de calendario (6y.1; es el hecho 12 de `fable-cierre/analisis/quincena.md`). Arreglarlo pide cambiar 6y.1 y es otra pregunta para Wil. No entra en esta versión.
 - **116-Q29 · Qué pagos son «del mes pasado».** Los tres filtros de 6bw.3, sin filtro por mes: App siguió el texto técnico de la tarjeta. Pesan enteros en «Del 1 al 15», sin importar el día en que vencía la deuda, y `w` deja fuera esos pagos.
-- **116-Q30 · Una sola clave para el rótulo.** «Pagadas ✓» sale en los dos casos de `debtsDone`, como decía la tarjeta. El inglés «Paid ✓» está propuesto.
+- **116-Q30 · Una sola clave para el rótulo.** «Pagadas ✓» sale en los dos casos de `debtsDone`, como decía la tarjeta. El inglés «Paid ✓» lo aprobó Wil (22:30:26Z).
 
 ### 6bw.6 · La prueba (la escribe otro agente, desde este texto)
 
@@ -5675,7 +5675,7 @@ Va en un archivo nuevo, por ejemplo `pruebas/v7116/k040_quincena.py`, con `asser
 4. **El rótulo:**
    - el 20 nov, sin deudas con saldo: «Tus deudas · Pagadas ✓ −₡300,000»;
    - con deudas con saldo y todas las filas pagadas (el caso `k3_las_dos` de `v7821/k003.py`): lo mismo;
-   - en inglés, «Paid ✓» cuando Wil lo apruebe.
+   - en inglés, «Paid ✓».
 
 **Controles (iguales a la v7.115), cada uno con un estado donde el tope no tapa a su mutante:**
 
