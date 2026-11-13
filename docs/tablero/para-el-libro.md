@@ -775,3 +775,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:16:14Z, tarjeta P038 b1-1 (cmsg_0133ZathTTJuAGqCPyYETvPGHjfjgQSKYWsC1L6rwYZRyn): «No guardar y avisar», la recomendada.
 - 06:16:45Z, tarjeta P038 b2-2 (cmsg_0133ZathTTJuAGqCPyYETvPGEKM35jnMnH5XKaKVdqw8HU): «₡50.000.000 al mes» de tope al salario; la recomendada era ₡100.000.000.
 - 06:16:51Z, tarjeta P038 b2-6 (cmsg_0133ZathTTJuAGqCPyYETvPGYEvwuUZxxDNjbJwUbEJfiq): «Sí, preguntar» si la tasa pasa del 100 %, la recomendada.
+- 06:22:15Z, tarjeta P038 b2-3 (cmsg_0133ZathTTJuAGqCPyYETvPG6m2nfULqPPk9EaYN39Gwpc): salario «De ₡10.000 a ₡50.000.000», la recomendada.
+- 06:22:39Z (cmsg_0133ZathTTJuAGqCPyYETvPG53ehexwYwNU75v9bSRYbS8): «B2-14 que lo corrija pero que le digan al usuario».
+- 06:22:51Z, tarjeta P038 b2-13 (cmsg_0133ZathTTJuAGqCPyYETvPG7DVMEELo3YNpZT7a2hmYjs): «Sí, igual en todas», la recomendada.
+- 06:23:06Z, tarjeta P038 b2-7 (cmsg_0133ZathTTJuAGqCPyYETvPGQgZ2ts6TvViiUDf1Fh9tMP): «Avisar y guardar lo justo», la recomendada.
