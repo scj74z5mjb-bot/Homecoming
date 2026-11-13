@@ -99,7 +99,7 @@ async def caso(nueva):
     R['ok_sin_leer'] = await pg.evaluate("()=>!window.__rt")   # 6u.8 a: la app ya no llama readText (la burbuja de iOS)
     await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(400)
     # a mano
-    await tocar(pg, '#view [data-action=pf-hand]')
+    await pg.evaluate("()=>document.querySelector('#view [data-action=pf-hand]').click()"); await pg.wait_for_timeout(600)   # en la v8 la fila está escondida (6v8.1 fila 26)
     await pg.fill('#pfAmt', '6450')
     await tocar(pg, '#sheetBody [data-action=pf-hk][data-k=comida]', 200)
     await tocar(pg, '#sheetBody [data-action=pf-hand-add]', 500)

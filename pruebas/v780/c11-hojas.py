@@ -317,7 +317,7 @@ async def caso(nueva):
 
     # ---------------- mano
     await abrir_tab(pg, estado_flujo())
-    await pg.locator('[data-action=pf-hand]').scroll_into_view_if_needed(); await pg.click('[data-action=pf-hand]'); await esperar(pg, 500)
+    await pg.evaluate("()=>document.querySelector('[data-action=pf-hand]').click()"); await esperar(pg, 500)   # en la v8 la fila está escondida (6v8.1 fila 26)
     h = await hoja(pg)
     R['ok_mano_titulo'] = hay(T('pf_hand'), h.get('titulo', ''))
     ok23, ultimo = parejas_2x3(h)
@@ -333,7 +333,7 @@ async def caso(nueva):
     R['ok_mano_aviso_Anotado'] = hay(T('pp_added', amount='₡8,000'), await pg.evaluate(JS_TOAST))
     R['ok_mano_se_cierra'] = not (await hoja(pg)).get('abierta')
     s_fam = next(x for x in bs['grp'] if x['id'] == 'familia')['s']
-    await pg.locator('[data-action=pf-hand]').scroll_into_view_if_needed(); await pg.click('[data-action=pf-hand]'); await esperar(pg, 500)
+    await pg.evaluate("()=>document.querySelector('[data-action=pf-hand]').click()"); await esperar(pg, 500)   # en la v8 la fila está escondida (6v8.1 fila 26)
     await escribir(pg, 0, '6000')
     await tocar(pg, 'Familia y salud', exacto=True)
     h = await hoja(pg)
@@ -342,7 +342,7 @@ async def caso(nueva):
     await tocar(pg, T('pp_add'), exacto=True)
     bs = await pg.evaluate("()=>bgState()")
     R['ok_mano_con_grupo_va_a_ese_grupo'] = next(x for x in bs['grp'] if x['id'] == 'familia')['s'] == s_fam + 6000
-    await pg.locator('[data-action=pf-hand]').scroll_into_view_if_needed(); await pg.click('[data-action=pf-hand]'); await esperar(pg, 500)
+    await pg.evaluate("()=>document.querySelector('[data-action=pf-hand]').click()"); await esperar(pg, 500)   # en la v8 la fila está escondida (6v8.1 fila 26)
     await escribir(pg, 0, '4000')
     await tocar(pg, 'Comida', exacto=True); await tocar(pg, 'Comida', exacto=True)
     h = await hoja(pg)

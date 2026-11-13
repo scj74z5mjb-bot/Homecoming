@@ -294,7 +294,12 @@ const PERMITIDO = new Map([
   ['›  ⟨month⟩', '6v8.6: sin «›» dentro del acceso redondo (fila 4)'],
   ['›  ⟨extra⟩', '6v8.6: sin «›» dentro del acceso redondo (fila 4)'],
   ['+  ⟨extra⟩', '6v8.6: sin «+» dentro del acceso redondo (fila 4)'],
+  // fila 26: el acceso «Anotar un pago extra» de Hoy y «Anotar a mano» de Tu plata salen de la vista (siguen en la página); se llega por «Anotar» de la barra
+  ['Anotar un pago extra  ⟨extra⟩', '6v8.6, fila 26: se llega por «Anotar» de la barra'], ['Log an extra payment  ⟨extra⟩', '6v8.6, fila 26: se llega por «Anotar» de la barra'],
+  ['Anotar a mano  ⟨pf-hand⟩', '6v8.6, fila 26: se llega por «Anotar» de la barra («Anotar un gasto»)'], ['Log it by hand  ⟨pf-hand⟩', '6v8.6, fila 26: se llega por «Anotar» de la barra («Log an expense»)'],
+  ['›  ⟨pf-hand⟩', '6v8.6, fila 26: la fila «Anotar a mano» sale de la vista'],
 ]);
+const CONTROL_PERMITIDO = /\|data-action=(extra|pf-hand)(\||$)/;   // 6v8.6, fila 26: el botón sigue en la página, escondido
 const sinCtx = t => t.replace(/ ×\d+$/, '').replace(/  ⟨[^⟩]*⟩$/, '');
 function cuenta(a) { const m = new Map(); for (const x of a) m.set(x, (m.get(x) || 0) + 1); return m; }
 function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetando cuántas veces
@@ -358,7 +363,7 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
             const cifras = textos.filter(t => /\d/.test(sinCtx(t)));
             if (textos.length) P.textos = textos.filter(t => !/\d/.test(sinCtx(t))); if (cifras.length) P.cifras = cifras;
             if (movidos.length) P.movidos = movidos;
-            const fc = comparar(l7.C, l8.C).filter(k => !/data-id=[a-z0-9]{7}\|/.test(k)); if (fc.length) P.controles = fc; // ids al azar de una deuda recién creada en la ruta
+            const fc0 = comparar(l7.C, l8.C).filter(k => !/data-id=[a-z0-9]{7}\|/.test(k)); const fcp = fc0.filter(k => CONTROL_PERMITIDO.test(k.replace(/ ×\d+$/, ''))); if (fcp.length) P.permitido = (P.permitido || []).concat(fcp); const fc = fc0.filter(k => !fcp.includes(k)); if (fc.length) P.controles = fc; // ids al azar de una deuda recién creada en la ruta
             const sinNum = x => x.replace(/  [\d.]+:1$/, ''), b7 = new Set(l7.bajo.map(sinNum)); const bc = l8.bajo.filter(x => !b7.has(sinNum(x))); if (bc.length) P.contraste = bc;
             // una cifra que la v8 muestra y la v7 no: la matemática no cambia con el reskin (spec 6v8.5)
             const nuevas = comparar(l8.T.filter(t => /\d/.test(sinCtx(t))).map(sinCtx), l7.T.filter(t => /\d/.test(sinCtx(t))).map(sinCtx)); if (nuevas.length) P.cifrasNuevas = nuevas;

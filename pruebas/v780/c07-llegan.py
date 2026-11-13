@@ -216,7 +216,7 @@ async def caso(nueva):
     R['info_html_color_titulo'] = hc.get('titulo')
     R['ok_html_hoja_de_color_titulo'] = bool(hc.get('abierta')) and any(h in hc['titulo'] for h in HTML)
     await cerrar_todo(pg)
-    await pg.locator('[data-action=pf-hand]').scroll_into_view_if_needed(); await pg.click('[data-action=pf-hand]'); await esperar(pg, 500)
+    await pg.evaluate("()=>document.querySelector('[data-action=pf-hand]').click()"); await esperar(pg, 500)   # en la v8 la fila está escondida (6v8.1 fila 26)
     hm = await hoja(pg)
     R['ok_html_anotar_a_mano_texto'] = bool(hm.get('abierta')) and all(n in ' '.join(b['texto'] for b in hm['botones']) for n in HTML)
     await cerrar_todo(pg)

@@ -517,7 +517,7 @@ async def anotar_otros(pg, lang, monto_=60000):
     await ir(pg, 'savings')
     if not await pg.evaluate("()=>!!document.querySelector('#view [data-action=pf-hand]')"):
         return False
-    await A.tocar(pg, '#view [data-action=pf-hand]')
+    await pg.evaluate("()=>document.querySelector('#view [data-action=pf-hand]').click()"); await esperar(pg, 700)   # en la v8 la fila está escondida (6v8.1 fila 26: se llega por «Anotar» de la barra)
     await pg.fill('#pfAmt', str(monto_)); await esperar(pg, 200)
     await pg.click('#sheet [data-action=pf-hand-add]'); await esperar(pg, 900)
     await A.cerrar_todo(pg)
