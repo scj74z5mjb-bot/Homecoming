@@ -1,4 +1,4 @@
-# Lo que falta para la beta (13 nov, 23:25Z)
+# Lo que falta para la beta (13 nov, 23:56Z)
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 34 filas.** La puerta se abre con 0.
 
@@ -6,7 +6,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 - **beta-prueba: v7.114** (b7c29897, 12 nov 16:09Z).
 - **v7.115** (rama proto/v7115, caché v7.115): arreglos hechos y revisados. Falta: terminar la lista completa de pruebas (ya corre; tarda unas 6 horas, según App a las 07:28Z), Fable otra vez, subir. Trae K086, K087, K090 y K095.
 - **v7.116**: no empezó. Va después de la v7.115: K096, K097, K098, K099 y P130.
-- **v8** (rama del constructor, 60 commits sobre beta-prueba): votaste subirla a beta-prueba en lugar de la v7.114 (21:30Z). No trae los arreglos de la v7.115. Ver abajo.
+- **v8** (rama del constructor, 60 commits sobre beta-prueba): sube a beta-prueba solo cuando esté completa (23:54Z; anula lo de las 21:30Z). No trae los arreglos de la v7.115. Ver abajo.
 
 ## 1. Código y matemática (App)
 Bloquean la beta:
