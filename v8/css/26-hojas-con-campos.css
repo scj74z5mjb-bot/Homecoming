@@ -76,3 +76,7 @@
    cambiar ese color. Con el esquema claro lo marca en azul oscuro con letra blanca; el calendario (que sería negro) se invierte a claro. Sin colores nuevos. */
 #sheet #sheetBody input[type=date]{color-scheme:light}
 #sheet #sheetBody input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1)}
+
+/* Espacio entre el título y el cuadrito de color de «Ya pagué» (Wil, 13 nov 03:30Z: «el cuadrito está pegando con el texto de arriba… siempre un pequeñito espacio»).
+   El título de estas hojas deja 4 px abajo porque casi siempre lo sigue su frase. Acá lo sigue la fila del cuadrito: pasa a 12 px. Prueba: espacio.js (mínimo 8). */
+#sheet:not(.full) #sheetBody:has(input,select)>h3+.yp-n{margin-top:12px}

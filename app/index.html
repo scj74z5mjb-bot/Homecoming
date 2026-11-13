@@ -1945,6 +1945,10 @@ body.onb-barrio #view{padding:0}
 #sheet #sheetBody input[type=date]{color-scheme:light}
 #sheet #sheetBody input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1)}
 
+/* Espacio entre el título y el cuadrito de color de «Ya pagué» (Wil, 13 nov 03:30Z: «el cuadrito está pegando con el texto de arriba… siempre un pequeñito espacio»).
+   El título de estas hojas deja 4 px abajo porque casi siempre lo sigue su frase. Acá lo sigue la fila del cuadrito: pasa a 12 px. Prueba: espacio.js (mínimo 8). */
+#sheet:not(.full) #sheetBody:has(input,select)>h3+.yp-n{margin-top:12px}
+
 /* v8 · v8/css/27-anotar.css */
 /* 6v8.1 fila 23 (Wil 13 nov 03:28:27Z; tarjeta «Atajo ya, repetidos después» 03:29:46Z). Copia de anotar.css del hilo de diseño. */
 /* Homecoming v8 · maqueta «Un solo «Anotar» en Hoy» (W8). Va después de vidrio-titulo-hojas.css y de vidrio-accesos.css.
