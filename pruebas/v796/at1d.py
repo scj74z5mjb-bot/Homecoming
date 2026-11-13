@@ -99,6 +99,7 @@ async def main():
      if (await ver(pg))!=[LOGRO,True]:
        await pg.clock.run_for(20000); await pg.evaluate(f"achToast({LOGRO!r})")
      assert (await ver(pg))==[LOGRO,True],await ver(pg)
+     await pg.clock.run_for(400)   # v7.115 · spec 6bq.3 (300 ms): el logro estuvo a la vista antes de que el recorrido lo corte, así esa salida cuenta
      await pg.evaluate("startTour('today',0)"); await pg.wait_for_timeout(300)
      en_tour=await pg.evaluate("[tourI,toastLater.map(x=>x[0]),$('toast').classList.contains('on')]")
      await pg.evaluate("endTour(true)"); await pg.wait_for_timeout(100)
@@ -107,6 +108,7 @@ async def main():
      for _ in range(60):                    # espera a que el logro vuelva (visible) y lo tapa en ese momento
        await pg.clock.run_for(100)
        if (await ver(pg))==[LOGRO,True]: v1=1; break
+     await pg.clock.run_for(400)   # v7.115 · spec 6bq.3: una vuelta de menos de 300 ms a la vista no cuenta y sale otra vez; aquí la vuelta se ve 400 ms y después la tapa el aviso común
      await pg.evaluate("toast('Y')"); vy=await ver(pg)
      v2=await contar(pg,10000); fin=await ver(pg)
      R['c']={'en_tour':en_tour,'volvio_tras_tour':v1,'tapado_por':vy,'volvio_tras_Y':v2,'final':fin,'errores':errs}
