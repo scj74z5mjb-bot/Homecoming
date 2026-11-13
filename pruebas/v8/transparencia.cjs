@@ -1,7 +1,7 @@
 // Una hoja que sube encima de otra pantalla no deja ver el texto de atrás (coordinador, 13 nov 08:36Z: diseño vio texto tenue a través de dos
 // hojas de segundo nivel en la maqueta). Para cada hoja: captura de la hoja tal cual, y otra con TODO el texto y los dibujos de atrás en
 // transparente (la capa, el fondo y la sombra quedan iguales). Si la hoja no deja ver nada, las dos son iguales. Pasa si ningún píxel cambia
-// más de 4 de 255 y no más de 10 píxeles cambian más de 2 (una hoja de 96 % con desenfoque deja 1 píxel a 3; con 80 %, 16 000 píxeles hasta 8). Hojas: las de Ajustes (cada fila, Moneda, Contanos), «Ya pagué» desde «Pagos de este mes» y desde Hoy; 390 y 320, día y noche.
+// más de 4 de 255 y no más de 10 píxeles cambian más de 2 (una hoja de 96 % con desenfoque deja 1 píxel a 3; con 80 %, 16 000 píxeles hasta 8). Hojas: las de Ajustes (cada fila, Moneda, Contanos), «Ya pagué» desde «Pagos de este mes» y desde Hoy, «Anotar un pago extra» desde Hoy; 390 y 320, día y noche.
 // Uso (desde pruebas/): node v8/transparencia.cjs   (APP=ruta; MAX=4; sale con 1 si algo falla)
 const { chromium } = require('playwright'); const path = require('path'); const zlib = require('zlib');
 const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.html'); const MAX = +(process.env.MAX || 4);
@@ -17,11 +17,11 @@ const quieto = '*,*::before,*::after{animation:none!important;transition:none!im
     await pg.addStyleTag({ content: quieto });
     const filas = await pg.evaluate(() => { shSettings(); document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b => b.click());
       return [...document.querySelectorAll('#view .aj-cuerpo [data-action=set-f], #view .aj-cuerpo [data-action=cur-sheet], #view .aj-cuerpo [data-action=fb-sheet]')].map(b => b.dataset.action + (b.dataset.k ? ':' + b.dataset.k : '')); });
-    const lista = filas.map(f => ['Ajustes › ' + f, f]).concat([['Pagos de este mes › Ya pagué', 'mes'], ['Hoy › Ya pagué', 'hoy']]);
+    const lista = filas.map(f => ['Ajustes › ' + f, f]).concat([['Pagos de este mes › Ya pagué', 'mes'], ['Hoy › Ya pagué', 'hoy'], ['Hoy › Anotar › Anotar un pago extra', 'extra']]);   // «Contanos» (fb-sheet) y «Anotar un pago extra» son las dos que miró diseño (coordinador, 13 nov 08:57Z)
     for (const [n, f] of lista) { casos++; const k = `${w} ${th} ${n}`;
       try {
         await pg.evaluate(() => { closeSheet(true); setScr = null; tab = 'today'; render(); }); await pg.waitForTimeout(300);
-        await pg.evaluate(f => { if (f === 'mes') { shMonth(); document.querySelector('#sheet.full [data-action=pay]').click(); return; } if (f === 'hoy') { shPay(S.debts[0].id); return; }
+        await pg.evaluate(f => { if (f === 'mes') { shMonth(); document.querySelector('#sheet.full [data-action=pay]').click(); return; } if (f === 'hoy') { shPay(S.debts[0].id); return; } if (f === 'extra') { document.querySelector('#view [data-action=extra]').click(); return; }   // el botón que toca la fila de «Anotar» (6v8.1 fila 23)
           shSettings(); document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b => b.click()); const [a, kk] = f.split(':');
           document.querySelector(`#view [data-action="${a}"]${kk ? `[data-k="${kk}"]` : ''}`).click(); }, f);
         await pg.waitForTimeout(900);
