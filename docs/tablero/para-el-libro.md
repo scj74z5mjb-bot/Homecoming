@@ -766,3 +766,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 02:21:36Z, tarjeta «¿Nombres nuevos para los ejemplos sin marca?» (cmsg_0133ZathTTJuAGqCPyYETvPGAS6FpFBPNA2gmYZoYuDnv6): «Sí, esos tres»: «Préstamo del banco», «Tarjeta de crédito», «Celular» (P130).
 - 02:33:48Z, tarjeta «La app busca el texto «BN informa»… ¿Cuenta como marca?» (cmsg_0133ZathTTJuAGqCPyYETvPGW3KdBZtGarAAfXFs2m9TZn): «No, se queda», la recomendada (P130).
 - 03:24:41Z, tarjeta «En la bienvenida, el logo «Homecoming» de arriba se ve como botón, pero tocarlo no hace nada. ¿Es un error?» (cmsg_0133ZathTTJuAGqCPyYETvPGDwL9swnpmia8XYbpkJRTFD): «Sí: que sea solo logo», la recomendada (K098).
+- 03:28:27Z (cmsg_0133ZathTTJuAGqCPyYETvPG1Dj2i6NAN5jRC3gNfPfUnc): «Me gusta un solo anotar, la verdad. Eso nos ayuda a colapsar un montón de... Anotar que se ha tirado por toda la aplicación… estoy dando mi aprobación sujeta al criterio que me des, nada más.»
+- 03:29:09Z, tarjeta «Aprobá o cambiá las hojas con campos en Vidrio y su regla» (cmsg_0133ZathTTJuAGqCPyYETvPG9muBi3rc4gv5j2RhipCUri): «Sí, así», la recomendada (P127).
+- 03:29:46Z, tarjeta «Decidí cómo entra «Anotar» en Hoy, sabiendo que hoy no quita nada» (cmsg_0133ZathTTJuAGqCPyYETvPGFia7WW5V8v6VbhZ9rg8jBu): «Atajo ya, repetidos después», la recomendada. Quitar los repetidos se vota después, dibujado (P127, P045).
