@@ -38,10 +38,12 @@
     });
   }
   // el resplandor: índigo pleno hasta 8 px bajo la última línea de la franja (vidrio-espacios.css cuenta desde --cr-glow-h − --cr-franja-pb)
+  // contra el borde de arriba de .app, no con scrollY: con el candado de las hojas (body fijo con top:−Y) scrollY vale 0 (como 01-corredor.js)
+  function top0(){ return (document.querySelector('.app')||document.body).getBoundingClientRect().top; }
   function brillo(){
     const u=document.querySelector('#view>section.wiz .atp-fu'); if(!u) return;
     const pb=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cr-franja-pb'))||32;
-    document.documentElement.style.setProperty('--cr-glow-h',Math.round(u.getBoundingClientRect().bottom+scrollY+pb)+'px');
+    document.documentElement.style.setProperty('--cr-glow-h',Math.round(u.getBoundingClientRect().bottom-top0()+pb)+'px');
   }
   const run=()=>{ if(lock) return; lock=true; try{ armar(); } finally { lock=false; } };
   new MutationObserver(()=>{ if(!lock) requestAnimationFrame(run); }).observe(document.body,{childList:true,subtree:true});

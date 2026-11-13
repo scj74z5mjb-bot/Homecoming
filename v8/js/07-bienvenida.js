@@ -37,11 +37,13 @@
     let px = tam[0]; for (const t of tam) { px = t; cv.font = cs.fontWeight + ' ' + t + 'px ' + cs.fontFamily; if (cv.measureText(inp.value || '').width <= libre) break; }
     inp.style.fontSize = px + 'px'; inp.dataset.fit = px;
   }
+  // contra el borde de arriba de .app, no con scrollY: con el candado de las hojas (body fijo con top:−Y) scrollY vale 0 (como 01-corredor.js)
+  function top0(){ return (document.querySelector('.app')||document.body).getBoundingClientRect().top; }
   function brillo(){
     if (!document.body.classList.contains('onb-first')) return;
     const r = document.documentElement; let h = null;
     const F = document.querySelector('#view .bv-franja');
-    if (F) h = F.getBoundingClientRect().bottom + scrollY;
+    if (F) h = F.getBoundingClientRect().bottom - top0();
     // la primera pantalla (la casa) no se construye todavía (Wilmer, «Cambiar algo», 13 nov 01:42:15Z): ahí no se pone el resplandor
     if (h != null) r.style.setProperty('--cr-glow-h', Math.round(h) + 'px');
   }
