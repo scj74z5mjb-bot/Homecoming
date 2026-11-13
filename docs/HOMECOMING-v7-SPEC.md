@@ -5542,10 +5542,16 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 ## 6bw, v7.116 (13 nov) · K040: el pago del mes pasado pesa en «Del 1 al 15», y el rótulo «Pagadas ✓»
 
 **Fuentes:**
-- el informe `/mnt/project-files/app/k001-k040/informe-v7114.md` (sección K040) y sus sondas en esa carpeta;
+- el informe `/mnt/project-files/app/k001-k040/informe-v7114.md` (sección K040) y sus sondas, en esa misma carpeta;
 - las preguntas 10/11 y 12/13 de `/mnt/project-files/app/preparar-11nov/K040/K040-dia-de-pago-30.md`.
 
-**Matemática: sí** (solo cómo se reparte entre las dos quincenas; ningún total cambia). Hay un texto aprobado solo en español, y su inglés va propuesto. No comprobado en iPhone.
+**Matemática: sí**, pero solo en cómo se reparte entre las dos quincenas; ningún total cambia. Hay un texto aprobado solo en español; su inglés va propuesto. No comprobado en iPhone.
+
+**Segunda vuelta (13 nov).** La Revisión de 2fb1c7b0 dijo «todavía no» (informe y referencia en `/tmp/claude-0/rev6bw/`: `ref.py`, `mutantes.py`, `salida.json`). App decidió cuatro cosas:
+- se quita el filtro por mes de `prev`, siguiendo el texto técnico de la tarjeta: «lo pagado en el período con fecha anterior al día 1 pesa en `dA`»;
+- `w` deja fuera esos mismos pagos;
+- los controles cambian de estado, para que el tope `mín(debt, ·)` no tape a sus mutantes;
+- entran los estados de la Revisión.
 
 ### 6bw.1 · Lo que decidió Wil (13 nov, tarjetas del chat)
 
@@ -5556,114 +5562,142 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 ### 6bw.2 · El problema (K040, medido en la v7.115)
 
-**Datos:** te llegan ₡1,000,000, ₡500,000 del 1 al 15. Lo básico es ₡400,000, sin ahorro y sin gastos del año, y te pagan el 30. El 31 oct pagás lo último de la Visa: ₡300,000. No hay otra deuda con saldo, y está prendido «Por quincena».
+**El caso:**
+- te llegan ₡1,000,000 al mes, ₡500,000 del 1 al 15;
+- lo básico es ₡400,000, sin ahorro ni gastos del año;
+- te pagan el 30;
+- el 31 oct pagás lo último de la Visa: ₡300,000. Vence el 5 y no hay otra deuda con saldo;
+- «Por quincena» está prendido.
 
-- **«Lo que te queda» está bien todo el período:** ₡300,000 del 30 oct al 29 nov (6l R6 a), y ₡600,000 desde el 30 nov.
-- **El reparto entre quincenas cambia sin que cambie nada más:**
-  - el 31 oct, el pago pesa en «Del 1 al 15»: ₡0 y ₡300,000;
-  - del 1 al 29 nov, se pasa a «Del 16 al fin de mes»: ₡300,000 y ₡0;
-  - del 1 al 15 nov, la cajita dice «₡300,000 te queda», aunque la plata de esa quincena (la del 30) ya pagó la Visa.
-- **Por qué pasa:** N6 suma en `dA` solo las filas de `monthPayments()` del mes de calendario. En noviembre la Visa no tiene fila, entonces `dA` = 0 y `dB = debt − dA` se lleva los ₡300,000.
+**«Lo que te queda» está bien todo el tiempo:** ₡300,000 del 30 oct al 29 nov (6l R6 a) y ₡600,000 desde el 30 nov.
+
+**El reparto entre las dos quincenas cambia sin que cambie nada más:**
+- el 31 oct, el pago pesa en «Del 1 al 15»: ₡0 y ₡300,000;
+- del 1 al 29 nov, se pasa a «Del 16 al fin de mes»: ₡300,000 y ₡0;
+- del 1 al 15 nov, la cajita dice «₡300,000 te queda», aunque la plata de esa quincena (la del 30) ya pagó la Visa.
+
+**Por qué pasa:** N6 suma en `dA` solo las filas de `monthPayments()` del mes de calendario. En noviembre la Visa no tiene fila, así que `dA` = 0 y `dB = debt − dA` se lleva los ₡300,000.
 
 **El rótulo:** el 20 nov, «Tu mes» dice «Tus deudas · Pagadas este mes ✓ −₡300,000», aunque el pago fue el 31 oct.
 
 ### 6bw.3 · La regla nueva de `dA` (opción 11)
 
-N6 sigue igual, con un sumando más **solo cuando no hay deudas con saldo** (`!live`):
+N6 sigue igual, con un cambio que vale **solo cuando no hay deudas con saldo** (`!live`).
 
-- `prev` = Σ `total` de los pagos que cumplen las cuatro cosas:
-  - no son «extra»;
-  - su fecha va del último día de pago `L` en adelante (están en el período de 6l R6 a, los mismos que suma `paid` de `monthParts`);
-  - su fecha es **anterior al día 1 de este mes**;
-  - **su mes no es este mes** (`mesDe(p) < mes de hoy`). Así un adelanto que ya cuenta en una fila de este mes (6bo.7, `mes`) no se suma dos veces.
-- `dA = mín(debt, redondeo(w + prev))`. `w` es la suma de N6 de siempre (las filas que vencen el 15 o antes). `dB = debt − dA`, como siempre.
-- **Con deudas con saldo, `prev` = 0** y no cambia nada (116-Q28).
-- **Lo de `prev` pesa entero en «Del 1 al 15»**, sin importar qué día vencía la deuda (116-Q29). Es el mismo criterio de 6ad.2 nota E para los gastos (`G1` trae los gastos del mes pasado que están en el período).
-- **El invariante de N6 sigue:** `q1 + q2 = free`, y por eso `q1' + q2'` = «Lo que te queda».
+**`prev`** es la suma de `total` de los pagos que cumplen tres cosas:
+- no son «extra»;
+- su fecha es del último día de pago `L` en adelante. Son pagos del período de 6l R6 a, los mismos que suma `paid` de `monthParts`;
+- su fecha es **anterior al día 1 de este mes**.
 
-**Ejemplo con cifras** (medido con el motor de la v7.115 y la regla calculada en la página, `proQuin()` y `monthParts()`; sondas `/tmp/claude-0/-home-user/c43a8b4e-cb5a-503e-9624-ffde2cc8914c/scratchpad/g/k040.py`, `k040g.py` y `k040a.py`, 136 estados más los casos sueltos, sin errores de consola):
+No se filtra por mes: un adelanto (6bo.7, `mes` de este mes) con fecha del mes pasado también entra.
+
+**`w`** es la suma de N6 de siempre: las filas de este mes que vencen el 15 o antes, cada una con lo pagado. El cambio es que **deja fuera los pagos que ya entraron en `prev`**. Se resta pago por pago, no fila por fila: de cada fila se resta el `total` de sus pagos que están en `prev`. Así ningún pago se cuenta dos veces.
+
+**La cuenta de `dA`:**
+- `dA = mín(debt, redondeo(w + prev))` y `dB = debt − dA`, como siempre.
+- **Con deudas con saldo, `prev` = 0 y `w` no cambia: nada cambia** (116-Q28, abajo).
+- **`prev` pesa entero en «Del 1 al 15»**, sin importar qué día vencía la deuda (116-Q29). Es el criterio de 6ad.2 nota E para los gastos: `G1` trae los gastos del mes pasado que están en el período.
+- **El invariante de N6 sigue:** `q1 + q2 = free`, así que `q1' + q2'` = «Lo que te queda» (medido en los 297 estados).
+
+**Ejemplo con cifras.** Lo medí con el motor de la v7.115, con la regla calculada en la página sobre `proQuin()` y `monthParts()`, un navegador a la vez. Las sondas están en `/tmp/claude-0/-home-user/c43a8b4e-cb5a-503e-9624-ffde2cc8914c/scratchpad/g/`: `k040r2.py` corre los estados de la Revisión y `k040c7.py` el control 7. En total son 297 estados, sin errores.
 
 | Día | «Del 1 al 15» (Sale · Queda) | «Del 16 al fin de mes» (Sale · Queda) | Cajita «Esta quincena» | Lo que te queda |
 |---|---|---|---|---|
 | 31 oct (el día del pago) | −₡500,000 · ₡0 | −₡200,000 · ₡300,000 | (del 16: ₡300,000) | ₡300,000 |
-| 1, 2 y 15 nov, v7.115 | −₡200,000 · ₡300,000 | −₡500,000 · ₡0 | ₡300,000 te queda | ₡300,000 |
-| **1, 2 y 15 nov, v7.116** | **−₡500,000 · ₡0** | **−₡200,000 · ₡300,000** | **₡0 te queda** | ₡300,000 |
+| 1, 2, 8 y 15 nov, v7.115 | −₡200,000 · ₡300,000 | −₡500,000 · ₡0 | ₡300,000 te queda | ₡300,000 |
+| **1, 2, 8 y 15 nov, v7.116** | **−₡500,000 · ₡0** | **−₡200,000 · ₡300,000** | **₡0 te queda** | ₡300,000 |
 | 16, 20 y 29 nov, v7.115 | ₡300,000 | ₡0 | ₡300,000 (6bl.1: lo que te queda) | ₡300,000 |
 | **16, 20 y 29 nov, v7.116** | **₡0** | **₡300,000** | ₡300,000, sin cambio | ₡300,000 |
 | 30 nov (el día de pago) | ₡300,000 | ₡300,000 | — | ₡600,000, sin cambio |
 
-Así el reparto es el mismo del 31 oct al 29 nov y no salta el 1 nov.
+**Cuándo no salta el 1 nov.** El reparto queda igual del 31 oct al 29 nov **solo si el pago está en una fila de octubre que vence el 15 o antes**, como la Visa que vence el 5. En los otros casos el 31 oct pesa en la segunda quincena, porque es N6 con la fila de octubre, y desde el 1 nov pesa en la primera. El salto queda en los dos sentidos:
+- **vence el 20:** la hoja pasa de ₡300,000 / ₡0 el 31 oct a ₡0 / ₡300,000 el 1 nov;
+- **día de pago 15, pago del 20 oct:** el mismo salto el 1 nov, con vencimiento el 5 o el 20, hasta el 14 nov;
+- **el 31 oct como adelanto de noviembre** (`mes` 2026-11): también salta, aunque venza el 5, porque no tiene fila de octubre.
 
-**Otros días de pago:** con el pago el último día del mes anterior (o el día de pago, si cae ese día), días de pago 15, 24, 28, 30 y 31, en noviembre 2026 y febrero 2027, sin otra deuda.
-- Cambian 46 de los 68 estados, siempre de ₡300,000 / ₡0 a ₡0 / ₡300,000, del día 1 hasta el día antes del siguiente pago.
-- Con el día de pago 15, eso va del 1 al 14 nov.
-- El día del pago y desde el siguiente día de pago, nada cambia.
-- Febrero da igual que noviembre.
+**La cuadrícula de la Revisión.** Pago el último día del mes anterior (o el día de pago, si cae ese día). Días de pago 15, 24, 28, 30 y 31. Vencimiento el 5 (noviembre 2026 y febrero 2027) y el 20 (noviembre). Con y sin un Préstamo vivo. Días: el del pago, 1, 2, 8, 15, 16, 20, el día antes del siguiente pago, ese día y el siguiente.
+- **Cambian 96 de los 240 estados:** 64 que vencen el 5 y 32 que vencen el 20. Siempre pasan de ₡300,000 / ₡0 a ₡0 / ₡300,000, entre el día 1 y el día antes del siguiente pago.
+- **Ninguno de los 96 estados con el Préstamo vivo cambia.**
+- El día del pago y desde el siguiente día de pago no cambia nada.
 
-**Un adelanto en dos deudas** (el mutante M2 de abajo): la Visa vence el 5 y el Préstamo el 20, los dos en ₡0. El 31 oct se pagan ₡200,000 a la Visa y ₡100,000 al Préstamo, este como adelanto de noviembre (`mes` 2026-11).
-- El 31 oct: ₡100,000 / ₡200,000 en las dos versiones.
-- El 2 nov: la v7.115 da ₡300,000 / ₡0. La v7.116 da ₡100,000 / ₡200,000: `w` = 0, porque la fila del Préstamo vence el 20 y va a `dB`; `prev` = ₡200,000, solo la Visa, porque el adelanto ya está en la fila de noviembre.
+**Los estados de la Revisión, con la regla corregida.** Todos con día de pago 30, salvo que se diga otra cosa. Cada uno da lo mismo que midió la Revisión con su referencia.
 
-**Lo que no cambia** (medido en los 136 estados):
+| Estado | Día | v7.115 | v7.116 | Mutante que atrapa |
+|---|---|---|---|---|
+| **Dos deudas**: Visa (vence el 5) ₡200,000 y Préstamo (vence el 20) ₡100,000 como adelanto de noviembre, los dos el 31 oct y los dos en ₡0 | 2 nov | ₡300,000 / ₡0 | **₡0 / ₡300,000** | M2 (con filtro por mes: ₡100,000 / ₡200,000) |
+| **Pago antes de L**: Visa ₡100,000 el 29 oct y ₡50,000 el 31 oct; Préstamo (vence el 20) ₡250,000 el 8 nov | 10 nov | ₡300,000 / ₡0 | **₡250,000 / ₡50,000** | M5 (sin el filtro de `L`: ₡150,000 / ₡150,000) |
+| **«Extra»**: ₡100,000 «extra» a la Visa el 31 oct; Préstamo (vence el 20) ₡200,000 el 8 nov | 10 nov | ₡300,000 / ₡100,000 | ₡300,000 / ₡100,000 (control) | M6 (cuenta los «extra»: ₡200,000 / ₡200,000) |
+| **Céntimos**: Visa ₡300,000.40 el 31 oct; Préstamo (vence el 25) ₡100,000.30 el 8 nov | 9 nov | ₡300,000 / −₡100,001 y «Pasá ₡100,001» | **₡0 / ₡199,999**, sin «Pasá» | M8 (sin redondeo: −₡0.40 / ₡199,999.40) |
+| **Primera quincena de ₡300,000** | 2 nov | ₡100,000 / ₡200,000 | **−₡200,000 / ₡500,000**, cajita «−₡200,000 te falta», «Pasá ₡200,000» | M3 (`prev` a la segunda: queda como la v7.115) |
+| **«Otros» ₡100,000 el 31 oct** | 2 nov | ₡200,000 / ₡0 | **−₡100,000 / ₡300,000**, «Pasá ₡100,000» | M3 |
+| **Ahorro ₡100,000 al mes** | 2 nov | ₡300,000 / −₡100,000 y «Pasá ₡100,000» | **₡0 / ₡200,000**, sin «Pasá» | M3 |
+
+En el estado de los céntimos con el Préstamo que vence el 10, la v7.116 da −₡100,000 / ₡299,999 y «Pasá ₡100,000», y la v7.115 ₡200,000 / −₡1 y «Pasá ₡1».
+
+**Lo que no cambia** (medido en los 297 estados):
 - «Lo que te queda», Hoy, «Tu mes», el recibo y «Por día»;
 - el día del pago, y desde el siguiente día de pago;
-- los 68 estados con un Préstamo vivo (₡1,000,000, ₡50,000, vence el 20): el 2 nov siguen ₡300,000 / ₡250,000 (116-Q28);
-- un pago «extra» del 31 oct, que no cuenta en `debt` (6l R6 a);
-- un adelanto de una sola deuda con `mes` noviembre, que ya daba ₡0 / ₡300,000;
+- todo estado con una deuda con saldo (116-Q28);
 - `simulate`, `monthParts`, `monthPayments` y `mathcheck.py`.
 
 **Qué pantallas cambian:**
-- la hoja «Por quincena» (`shQuin`): Sale y Queda de las dos cajas;
-- la cajita «Esta quincena» del 1 al 15 (6an.5: `q1' + mín(0, q2')`). Del 16 en adelante es «Lo que te queda» (6bl.1) y no cambia;
-- «Pasá…» (`move`) y «Esta quincena no alcanza…» (`short`), porque salen de `q1'` y `q2'`. En los 136 estados no sale ninguna de las dos.
+- **la hoja «Por quincena»** (`shQuin`): Sale y Queda de las dos cajas;
+- **la cajita «Esta quincena» del 1 al 15** (6an.5: `q1' + mín(0, q2')`). Con una primera quincena chica **puede decir «te falta» con «Lo que te queda» positivo**: con ₡300,000 del 1 al 15, el 2 nov dice «−₡200,000 te falta» y «Lo que te queda» es ₡300,000. Del 16 en adelante es «Lo que te queda» (6bl.1) y no cambia;
+- **«Pasá…» y «Esta quincena no alcanza…»** (`move` y `short`), porque salen de `q1'` y `q2'`. En la tabla de arriba, «Pasá…» aparece en dos estados (primera quincena de ₡300,000 y «Otros») y desaparece en dos (céntimos y ahorro).
 
 Sin texto nuevo para esta parte.
 
 ### 6bw.4 · El rótulo (opción 13)
 
-- `mn_o_debts_done` pasa de «Pagadas este mes ✓» a **«Pagadas ✓»** (aprobado por Wil).
-  - **Inglés, propuesto por App y pendiente de Wil:** de «Paid this month ✓» a **«Paid ✓»**. Hasta que lo apruebe, el inglés queda como está.
-- **Una sola clave, así que cambia en los dos casos en que sale** (`debtsDone`, 116-Q30):
-  - sin deudas con saldo (este);
-  - con deudas con saldo, cuando todas las filas del mes están pagadas.
-- Cambia el texto que citan 6l R6 a, 6y.1, 6aj.2 punto 5 y 6t.7. La cuenta y la fila no cambian, y la fila sigue abriendo «Historial de pagos».
-- Hoy sigue diciendo «Todo lo de este mes está pagado · ₡300,000 en total» (`focus_done_b`). La tarjeta decía que esa frase no entraba en la pregunta.
+- **El texto:** `mn_o_debts_done` pasa de «Pagadas este mes ✓» a **«Pagadas ✓»**, aprobado por Wil. En inglés, App propone pasar de «Paid this month ✓» a **«Paid ✓»**, pendiente de Wil; hasta que lo apruebe, el inglés queda como está.
+- **Cambia en los dos casos en que sale**, porque es una sola clave (`debtsDone`, 116-Q30): sin deudas con saldo, y con deudas con saldo cuando todas las filas del mes están pagadas.
+- **Lo que no cambia:** la cuenta y la fila, que sigue abriendo «Historial de pagos». Cambia el texto que citan 6l R6 a, 6y.1, 6aj.2 punto 5 y 6t.7.
+- **Hoy:** sigue diciendo «Todo lo de este mes está pagado · ₡300,000 en total» (`focus_done_b`). La tarjeta decía que esa frase no entraba en la pregunta.
 
 ### 6bw.5 · Decisiones de App [116-Q] (Wil las puede cambiar)
 
-- **116-Q28.** La regla de 6bw.3 vale solo sin deudas con saldo. Con otra deuda viva, el pago del 31 oct deja de contar el 1 nov («Lo que te queda» va de ₡250,000 a ₡550,000; 6y.1, por mes de calendario). Es el hecho 12 de `fable-cierre/analisis/quincena.md`. No tuvo pregunta propia y queda como está.
-- **116-Q29.** Qué pagos son «del mes pasado»: los cuatro filtros de 6bw.3, y que pesen enteros en «Del 1 al 15», sin importar el día en que vencía la deuda.
-- **116-Q30.** «Pagadas ✓» en los dos casos de `debtsDone`, con una sola clave, como dijo la tarjeta. El inglés «Paid ✓» está propuesto.
+- **116-Q28 · La regla vale solo sin deudas con saldo.** Con otra deuda viva el problema sigue: con un Préstamo de ₡1,000,000 (₡50,000, vence el 20) y el mismo pago del 31 oct, del 1 al 15 nov la cajita dice «₡300,000 te queda». Además, «Lo que te queda» pasa de ₡250,000 el 31 oct a ₡550,000 el 1 nov, porque con deudas con saldo la parte de deudas va por mes de calendario (6y.1; es el hecho 12 de `fable-cierre/analisis/quincena.md`). Arreglarlo pide cambiar 6y.1 y es otra pregunta para Wil. No entra en esta versión.
+- **116-Q29 · Qué pagos son «del mes pasado».** Los tres filtros de 6bw.3, sin filtro por mes: App siguió el texto técnico de la tarjeta. Pesan enteros en «Del 1 al 15», sin importar el día en que vencía la deuda, y `w` deja fuera esos pagos.
+- **116-Q30 · Una sola clave para el rótulo.** «Pagadas ✓» sale en los dos casos de `debtsDone`, como decía la tarjeta. El inglés «Paid ✓» está propuesto.
 
 ### 6bw.6 · La prueba (la escribe otro agente, desde este texto)
 
-Va en un archivo nuevo, por ejemplo `pruebas/v7116/k040_quincena.py`, con `assert`, reloj fijo a las 10:00 de Costa Rica, a 390 px y en ES. Lo esperado se calcula desde 6bw.3, no se lee de la app.
+Va en un archivo nuevo, por ejemplo `pruebas/v7116/k040_quincena.py`, con `assert`, reloj fijo a las 10:00 de Costa Rica, a 390 px y en español. Lo esperado se calcula desde 6bw.3 y no se lee de la app. Puede servir de base la referencia de la Revisión (`/tmp/claude-0/rev6bw/ref.py`), corregida a la regla de esta vuelta: sin filtro por mes y con `w` sin esos pagos.
 
 **Fallan con la v7.115:**
 1. **El caso de 6bw.2:**
-   - el 1, 2 y 15 nov, la hoja dice «Del 1 al 15» Sale −₡500,000 y Queda ₡0, y «Del 16 al fin de mes» Sale −₡200,000 y Queda ₡300,000;
-   - la cajita dice «₡0» con «te queda»;
-   - el 16, 20 y 29 nov, la hoja da ₡0 y ₡300,000.
-   - Lo mismo en la cuadrícula de días de pago (15, 24, 28, 30 y 31; noviembre y febrero) en los 46 estados que cambian.
-2. **El adelanto en dos deudas:** el 2 nov, ₡100,000 y ₡200,000.
-3. **El rótulo:** «Tus deudas · Pagadas ✓ −₡300,000» el 20 nov sin deudas con saldo. También con deudas con saldo y todas las filas pagadas (el caso de `v7821/k003.py`, `k3_las_dos`). En EN, «Paid ✓» cuando Wil lo apruebe.
+   - el 1, 2, 8 y 15 nov, la hoja dice «Del 1 al 15» Sale −₡500,000 y Queda ₡0, y «Del 16 al fin de mes» Sale −₡200,000 y Queda ₡300,000. La cajita dice «₡0» con «te queda»;
+   - el 16, 20 y 29 nov, la hoja da ₡0 y ₡300,000;
+   - en la cuadrícula, los 96 estados que cambian dan ₡0 / ₡300,000;
+   - el salto del 1 nov con vencimiento el 20, con día de pago 15 (pago del 20 oct) y con el adelanto, como dice 6bw.3.
+2. **Dos deudas:** el 2 nov, ₡0 / ₡300,000.
+3. **Los estados de la tabla** que cambian: pago antes de L, céntimos, primera quincena de ₡300,000, «Otros» y ahorro. Cada uno con sus números, con la cajita y con «Pasá…» o sin ella.
+4. **El rótulo:**
+   - el 20 nov, sin deudas con saldo: «Tus deudas · Pagadas ✓ −₡300,000»;
+   - con deudas con saldo y todas las filas pagadas (el caso `k3_las_dos` de `v7821/k003.py`): lo mismo;
+   - en inglés, «Paid ✓» cuando Wil lo apruebe.
 
-**Controles, iguales a la v7.115:**
-4. El día del pago, y desde el siguiente día de pago, las cajas no cambian. En los 136 estados, «Lo que te queda» y el texto de Hoy y de «Tu mes» (sin el rótulo) son iguales carácter por carácter, y `q1' + q2'` es igual a «Lo que te queda».
-5. Los 68 estados con el Préstamo vivo no cambian.
-6. El pago «extra» del 31 oct no cambia nada.
-7. El adelanto de una sola deuda con `mes` noviembre sigue en ₡0 y ₡300,000: no se cuenta dos veces.
+**Controles (iguales a la v7.115), cada uno con un estado donde el tope no tapa a su mutante:**
+
+5. **El día del pago y desde el siguiente día de pago no cambia nada.** En los 297 estados, «Lo que te queda» y el texto de Hoy y de «Tu mes» (sin el rótulo) son iguales carácter por carácter, y `q1' + q2'` = «Lo que te queda».
+6. **Deudas con saldo:** ninguno de los 96 estados con el Préstamo vivo cambia; el 2 nov siguen ₡300,000 / ₡250,000. Atrapa a M1 (`prev` también con deudas con saldo), que daría ₡250,000 / ₡300,000.
+7. **«Extra»:** el estado «Extra» de la tabla, el 10 nov, sigue en ₡300,000 / ₡100,000. Atrapa a M6, que daría ₡200,000 / ₡200,000. El estado viejo, con solo el «extra» del 31 oct, no lo atrapaba: `debt` = 0.
+8. **Un adelanto que también está en una fila de este mes que vence el 15 o antes:** la Visa vence el 5, con ₡100,000 el 31 oct como adelanto de noviembre (`mes` 2026-11); el Préstamo vence el 20, con ₡200,000 el 8 nov. El 10 nov sigue en ₡200,000 / ₡100,000, igual que la v7.115. Atrapa al mutante «`w` sin restar esos pagos», que los cuenta dos veces y da ₡100,000 / ₡200,000. El estado viejo, con un solo adelanto, no lo atrapaba: el tope `mín(debt, ·)` lo tapaba.
 
 **Mutantes que atrapa:**
-- **M1**, aplicar `prev` también con deudas con saldo: falla el 5, porque el 2 nov daría ₡250,000 y ₡300,000.
-- **M2**, sin el filtro `mesDe(p) < mes de hoy`: falla el 2, porque daría ₡0 y ₡300,000.
-- **M3**, mandar `prev` a la segunda quincena: falla el 1.
-- **M4**, rótulo viejo: falla el 3.
+- M1: falla el 6;
+- M2, con filtro por mes: falla el 2;
+- M3, `prev` a la segunda: fallan el 1 y el 3;
+- M5, sin `L`: falla el 3 (pago antes de L);
+- M6, con los «extra»: falla el 7;
+- M8, sin redondeo: falla el 3 (céntimos);
+- «`w` sin restar», que cuenta dos veces: falla el 8;
+- el rótulo viejo: falla el 4.
 
 **Pruebas viejas que se ponen al día:**
-- **Por el rótulo** (cambian con seguridad; `grep` de «Pagadas este mes», «Paid this month» y `mn_o_debts_done`): `v7113/k040_pagadas.py`, `rtest.py`, `v734test.py`, `v7109test.py`, `v7112/k065_tu_mes.py`, `v7114/k023b_color.py`, `v7114/p006/t22_cubierto_pantalla.py`, `v759test.py`, `v765/t65-p26.py`, `v7702/_v7702.py`, `v7702/t02-deudas.py`, `v7702/t12-marca.py`, `v7703/_v7703.py`, `v7703/t07-x29.py`, `v7703/t10-deshacer.py`, `v7703/t12-quitar.py`, `v7703/t14-parte-completa.py`, `v7703/t17-idiomas.py`, `v7703test.py`, `v7821/k003.py`, `v792/aj.py`, `v793/pagodemas.py`, `ref6bh.py`.
-  - **Ojo:** las que buscan que el texto **no** esté (`v734test.py` líneas 53 y 125) pasarían solas con el texto nuevo. Hay que cambiarlas a «Pagadas ✓» para que puedan fallar.
-- **Por la quincena** (para leer: solo cambian si traen un pago del mes pasado dentro del período sin deudas con saldo): `v7113/k001_quincena.py` (azar), `v7113/quincena16.py`, `v770/t70-r10.py`, `v770/t70-r10b.py`, `v7703/t09-quincena.py`, `v787/*`, `v795/an*.py`, `v797/an*.py` y las comparaciones «igual» (`v7113/igual7113.py`, `v7113/igual7112.py`, `v7112/igual7111.py`, `v7104igual.py`, `v7107igual.py`).
+- **Por el rótulo**, cambian con seguridad (`grep` de «Pagadas este mes», «Paid this month» y `mn_o_debts_done`): `v7113/k040_pagadas.py`, `rtest.py`, `v734test.py`, `v7109test.py`, `v7112/k065_tu_mes.py`, `v7114/k023b_color.py`, `v7114/p006/t22_cubierto_pantalla.py`, `v759test.py`, `v765/t65-p26.py`, `v7702/_v7702.py`, `v7702/t02-deudas.py`, `v7702/t12-marca.py`, `v7703/_v7703.py`, `v7703/t07-x29.py`, `v7703/t10-deshacer.py`, `v7703/t12-quitar.py`, `v7703/t14-parte-completa.py`, `v7703/t17-idiomas.py`, `v7703test.py`, `v7821/k003.py`, `v792/aj.py`, `v793/pagodemas.py` y `ref6bh.py`.
+  - **Ojo con `v734test.py`, líneas 53 y 125:** buscan que el texto **no** esté. Con el texto nuevo pasarían solas; hay que cambiarlas a «Pagadas ✓» para que puedan fallar.
+- **Por la quincena**, para leer (solo cambian si traen un pago del mes pasado dentro del período y sin deudas con saldo): `v7113/k001_quincena.py` (azar), `v7113/quincena16.py`, `v770/t70-r10.py`, `v770/t70-r10b.py`, `v7703/t09-quincena.py`, `v787/*`, `v795/an*.py`, `v797/an*.py` y las comparaciones «igual»: `v7113/igual7113.py`, `v7113/igual7112.py`, `v7112/igual7111.py`, `v7104igual.py` y `v7107igual.py`.
 
 ## 6bv, v7.116 (13 nov) · «Lo de más va a» nombra a todas las del mes 2 cuando lo de las deudas quitadas deja el mes 1 en los mínimos (arreglo de K064)
 
