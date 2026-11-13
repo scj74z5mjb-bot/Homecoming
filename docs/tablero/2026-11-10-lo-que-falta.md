@@ -1,4 +1,4 @@
-# Lo que falta para la beta (13 nov, 07:30Z)
+# Lo que falta para la beta (13 nov, 07:32Z)
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 43 filas.** La puerta se abre con 0.
 
@@ -11,7 +11,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 ## 1. Código y matemática (App)
 Bloquean la beta:
 - En la v7.115: K086, K087, K090, K095.
-- En la v7.116: K096 (8 toques donde Atrás no vuelve; bloquea por decisión de la directora, no tuya), K097 (paso 4), K098 (logo), K099 (código muerto), P130 (nombres sin marca), y de P038 las tandas 1 y 2 que votaste (montos que no se entienden, salario de ₡10.000 a ₡50.000.000, saldos hasta ₡5.000 millones, tasa arriba del 100 %, el mismo pago en Deudas, «Lo de más» que paga todo, el pago que sube con un mínimo mal escrito, póliza mayor que la cuota, pagos de menos de ₡1, fechas antes del plan, día de pago de 1 a 31 en Ajustes y en la deuda).
+- En la v7.116: K096 (8 toques donde Atrás no vuelve; bloquea por decisión de la directora, no tuya), K097 (paso 4), K098 (logo), K099 (código muerto), P130 (nombres sin marca), y P038 entera, que votaste hoy de 06:16Z a 07:27Z (montos que no se entienden, salario de ₡10.000 a ₡50.000.000, saldos hasta ₡5.000 millones, tasa arriba del 100 %, el mismo pago en Deudas, «Lo de más» que paga todo, el pago que sube con un mínimo mal escrito, póliza mayor que la cuota, pagos de menos de ₡1, fechas antes del plan, día de pago de 1 a 31 en Ajustes y en la deuda).
 - K063: la garantía. Falta que Revisión compruebe el inventario de cifras con su prueba (pendiente desde el 9 nov).
 
 Limpieza, sin plata y sin nada visible: K067, K069, K072, K073, K074, K076, K077, K078. Cuentan para la puerta.
@@ -20,9 +20,8 @@ Limpieza, sin plata y sin nada visible: K067, K069, K072, K073, K074, K076, K077
 P006, P007, P125 (aguinaldo, «Podés ahorrar»), P126 (12 colores con nombres), K023, K079, K080, K081, K083, K085, K092, K093, K094. Cada fila se cierra con tu prueba.
 
 ## 3. Te toca a vos
-Ninguna está lista para tarjeta todavía. Antes, cada una necesita algo:
+Quedan dos:
 - K040 (un pago del 31 con día de pago 30; matemática): App la midió en la v7.114. No es error de cuenta, es la regla escrita; espera tus respuestas a las preguntas 10/11 y 12/13. K001 quedó cerrada: ya no falla desde tu regla del 1 nov («que sumen siempre igual»).
-- P038 (textos de error de la v7.50): votada casi entera (06:16Z a 07:26Z). Falta lo que quede de la tanda 4, con fotos; casi todas son matemática. Dos hallazgos nuevos van con ellas (el día de pago de una deuda que cambia sin avisar; cuatro campos que aceptan letras pegadas).
 - P119 (encuesta de la beta): la de beta-prueba es de setiembre. Hay que rehacerla con las dos preguntas del nombre; el texto nuevo necesita tu sí.
 
 ## 4. Diseño v8 (P127, P045, P104, K082)
