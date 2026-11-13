@@ -54,9 +54,10 @@ async function nav(pg, que) {
   try { return await pg.evaluate(EST); } catch (e) { await pg.waitForTimeout(600); try { return await pg.evaluate(EST); } catch (e2) { return { fuera: true }; } }
 }
 async function limpia(pg, est, tb) {
-  await pg.goto('file://' + pg.__file); await pg.waitForTimeout(700);
+  const listo = () => pg.waitForFunction(() => typeof render === 'function' && typeof loadDemo === 'function', null, { timeout: 20000 }); // la página pesa 12 MB: 700 ms no siempre alcanzan
+  await pg.goto('file://' + pg.__file); await listo(); await pg.waitForTimeout(700);
   await pg.evaluate(([est, th, tb]) => { loadDemo(est); S.toured = true; S.theme = th; save(true); applyTheme(); tab = 'today'; render(); }, [est, pg.__th, tb]);
-  await pg.goto('about:blank'); await pg.goto('file://' + pg.__file); await pg.waitForTimeout(800); // recargar: con los datos ya puestos; si el atrás saca de la app, cae en about:blank
+  await pg.goto('about:blank'); await pg.goto('file://' + pg.__file); await listo(); await pg.waitForTimeout(800); // recargar: con los datos ya puestos; si el atrás saca de la app, cae en about:blank
   await pg.evaluate(tb => { const n = document.querySelector('nav [data-action=tab][data-tab=' + tb + ']'); if (n) n.click(); else { tab = tb; render(); } scrollTo(0, 0); }, tb);
   await pg.waitForTimeout(500); pg.__err.length = 0;
 }
