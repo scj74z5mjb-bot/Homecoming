@@ -5591,7 +5591,7 @@ N6 sigue igual, con un cambio que vale **solo cuando no hay deudas con saldo** (
 
 No se filtra por mes: un adelanto (6bo.7, `mes` de este mes) con fecha del mes pasado también entra.
 
-**`w`** es la suma de N6 de siempre: las filas de este mes que vencen el 15 o antes, cada una con lo pagado. El cambio es que **deja fuera los pagos que ya entraron en `prev`**. Se resta pago por pago, no fila por fila: de cada fila se resta el `total` de sus pagos que están en `prev`. Así ningún pago se cuenta dos veces.
+**`w`** es la suma de N6 de siempre: las filas de este mes que vencen el 15 o antes, cada una con lo pagado de esa fila redondeado al colón (`paidTotal`, como hoy). El cambio es que **deja fuera los pagos que ya entraron en `prev`**. Se resta pago por pago, no fila por fila: de cada fila se resta el `total` de sus pagos que están en `prev`. Así ningún pago se cuenta dos veces.
 
 **La cuenta de `dA`:**
 - `dA = mín(debt, redondeo(w + prev))` y `dB = debt − dA`, como siempre.
@@ -5612,7 +5612,7 @@ No se filtra por mes: un adelanto (6bo.7, `mes` de este mes) con fecha del mes p
 
 **Cuándo no salta el 1 nov.** El reparto queda igual del 31 oct al 29 nov **solo si el pago está en una fila de octubre que vence el 15 o antes**, como la Visa que vence el 5. En los otros casos el 31 oct pesa en la segunda quincena, porque es N6 con la fila de octubre, y desde el 1 nov pesa en la primera. El salto queda en los dos sentidos:
 - **vence el 20:** la hoja pasa de ₡300,000 / ₡0 el 31 oct a ₡0 / ₡300,000 el 1 nov;
-- **día de pago 15, pago del 20 oct:** el mismo salto el 1 nov, con vencimiento el 5 o el 20, hasta el 14 nov;
+- **día de pago 15, pago del 20 oct:** el mismo salto el 1 nov solo con vencimiento el 20, hasta el 14 nov (con vencimiento el 5 no salta: el 31 oct ya da ₡0 / ₡300,000);
 - **el 31 oct como adelanto de noviembre** (`mes` 2026-11): también salta, aunque venza el 5, porque no tiene fila de octubre.
 
 **La cuadrícula de la Revisión.** Pago el último día del mes anterior (o el día de pago, si cae ese día). Días de pago 15, 24, 28, 30 y 31. Vencimiento el 5 (noviembre 2026 y febrero 2027) y el 20 (noviembre). Con y sin un Préstamo vivo. Días: el del pago, 1, 2, 8, 15, 16, 20, el día antes del siguiente pago, ese día y el siguiente.
