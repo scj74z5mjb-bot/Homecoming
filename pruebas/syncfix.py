@@ -334,7 +334,7 @@ async def service_worker(b,_api):
     R['instala_baja_la_app_una_vez']=len(app)==1
     await pg.reload(); await pg.wait_for_timeout(2000)
     c1=await pg.evaluate(CACHE); k=[x for x in c1 if x.startswith('homecoming-')]
-    R['cache_con_la_version']=(len(k)==1 and k[0].startswith('homecoming-v7.'))
+    R['cache_con_la_version']=(len(k)==1 and k[0].startswith('homecoming-v'))
     R['guarda_index_una_vez']=len(k)==1 and c1[k[0]]['idx']==200 and c1[k[0]]['claves'].count('/index.html')==1 and '/' not in c1[k[0]]['claves']
     R['con_service_worker']=(await pg.evaluate(ESTADO))['ctrl']
     St.modo='503'

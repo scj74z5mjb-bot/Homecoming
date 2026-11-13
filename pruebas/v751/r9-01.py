@@ -37,7 +37,7 @@ def publicar():
   """Sube la versión: título «Homecoming V{n}» y caché del sw.js distinto."""
   VER[0]+=1; n=VER[0]; p=_os.path.join(SITE,'index.html'); s=open(p,encoding='utf-8').read()
   s=re.sub(r'<title>Homecoming[^<]*</title>',f'<title>Homecoming V{n}</title>',s,1); open(p,'w',encoding='utf-8').write(s)
-  w=_os.path.join(SITE,'sw.js'); t=open(w,encoding='utf-8').read(); t=re.sub(r"homecoming-v7\.[0-9.]+",f"homecoming-v7.900{n}",t,1); open(w,'w',encoding='utf-8').write(t)
+  w=_os.path.join(SITE,'sw.js'); t=open(w,encoding='utf-8').read(); t=re.sub(r"homecoming-v[0-9][0-9a-z.-]*",f"homecoming-v7.900{n}",t,1); open(w,'w',encoding='utf-8').write(t)
   return f'Homecoming V{n}'
 
 async def main():
