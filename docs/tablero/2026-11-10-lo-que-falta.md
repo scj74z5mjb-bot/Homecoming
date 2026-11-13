@@ -1,4 +1,4 @@
-# Lo que falta para la beta (13 nov, 21:27Z)
+# Lo que falta para la beta (13 nov, 22:33Z)
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 35 filas.** La puerta se abre con 0.
 
@@ -20,7 +20,7 @@ Limpieza, sin plata y sin nada visible: K067, K069, K072, K073, K074, K076, K077
 Con tu «7.114 lista» (21:25Z) se cerraron 13 filas: P006, P007, P125, P126, K023, K079, K080, K081, K083, K085, K092, K093 y K094.
 
 ## 3. Te toca a vos
-- K040: votaste la 11 (pesa en «Del 1 al 15») y la 13 («Pagadas ✓») a las 21:25Z y 21:26Z. Pasa a App; falta el inglés de «Pagadas ✓», que te toca aprobar. K001 quedó cerrada.
+- K040: votaste la 11 (pesa en «Del 1 al 15»), la 13 («Pagadas ✓») y su inglés «Paid ✓». Pasa a App. K001 quedó cerrada.
 - P119 (encuesta de la beta): la de beta-prueba es de setiembre. Hay que rehacerla con las dos preguntas del nombre, solo en español (21:25Z). Te mandamos el texto entero para tu sí.
 
 ## 4. Diseño v8 (P127, P045, P104, K082)
@@ -47,7 +47,7 @@ No comprobado: nada de la v8 en iPhone ni en Safari; el desenfoque en teléfonos
 - P104 (cajitas): Súper sin cajita ya en la v7.113; falta cerrarla con evidencia.
 
 ## 6. Narrativa y cierre
-- P135: documento de cómo publicar en las tiendas en diciembre (web empacada, después nativa) y si cada actualización se revisa (21:39Z). Lo hace un hilo nuevo.
+- P136 (tiendas): elegiste cuentas personales ya (22:31Z). Te toca pagar US$99 en Apple y US$25 en Google, verificar tu identidad, conseguir un Android y juntar 15 o 16 testers con Android. En paralelo se le pregunta a Google si Homecoming cuenta como finanzas. El documento de P135 ya está.
 - Narrativa: P112 (el mensaje) y P119 (encuesta).
 - Cierre: P047 (lo que dejaron abierto los hilos), P010 (tu ensayo y la `beta`), P059 (ronda adversarial, «Mejor cuando todo esté»), P124 (tu revisión externa: K079 a K081 cerradas; falta K082; no hay pregunta).
 
