@@ -5454,6 +5454,7 @@ Decidido (fila 14): el sistema se aplica desde ya a todo; lo de esta lista que e
 - Es una **vista previa**, no la v8 entera: trae las filas 1 a 27 de 6v8.1. No trae lo que espera voto o entrega: la primera pantalla de la bienvenida (P133), las preguntas y la puerta con las horas con arte de Weave (P134), dónde va cada ícono nuevo (PASE fila 27), la coma de la letra nueva, ni la v7.115 y la v7.116 de App.
 - Nombre: caché `homecoming-v8.0-vista1` y `APP_V='8.0-vista1'`, para que la línea técnica de «Contanos» diga «Homecoming 8.0-vista1» y se vea que es la vista previa. La matemática es la de la v7.114 (6v8.5: ninguna cifra cambia). Las pruebas que fijaban `homecoming-v7.114` aceptan este nombre.
 - Antes de subir: todas las pruebas de CLAUDE.md con «X de Y» y la revisión de entrega (regla 12).
+- **Cancelada (Wil, 13 nov 23:54Z, cmsg_0133ZathTTJuAGqCPyYETvPGFu2HvAyoEMFFzxfLa1VKb3):** «esperemos a que esté lista, porque no tiene sentido que la subas si está incompleta». La vista1 no se sube; `beta-prueba` se queda en la v7.114. La v8 sube cuando esté completa (con el reacomodo) y lista para la beta, con todas las pruebas y la revisión de entrega.
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
