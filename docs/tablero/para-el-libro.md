@@ -785,3 +785,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:23:17Z, tarjeta P038 b2-15 (…HoBRwKYazet6KaYU4jr5ya): «Sí, desde el inicio del plan».
 - 07:23:30Z, tarjeta P038 b1-3 (…3ozGJLkyUdJmfhhEPmgAqb): «Sí, en los dos».
 - 07:23:31Z, tarjeta del aviso de b2-14 (…621g8cv5hdCn2WSJmM6xJo): «Tu pago al mes pasa a ₡…».
+- 07:25:50Z a 07:26:52Z, tarjetas de P038 (relayadas por la directora): T1 de b2-14 «vuelve a lo de antes» (B); T2 horas «No guardar y explicar»; T3 tasa «No guardar y explicar»; T4 «Ajustados por moneda»; b2-12 «Se quitan al corregir»; b2-8 «Sí, pedir el monto».
