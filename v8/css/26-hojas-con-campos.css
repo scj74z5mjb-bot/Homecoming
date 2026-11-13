@@ -1,0 +1,78 @@
+/* 6v8.1 fila 22 (tarjeta «Sí, así» 13 nov 03:29:09Z). Copia de hc-campos.css del hilo de diseño (versión campos-sin-dibujo). */
+/* Tanda 1 · HOJAS CON CAMPOS · la regla de la familia («Vidrio con crema»). Se carga después de la maqueta final (armar10.js).
+   Muestras: «Anotar un pago extra» (shExtra) y «Ya pagué» (shPay). Las dos suben desde abajo (no son #sheet.full), así que la
+   regla del título grande (vidrio-hoja-fondo.css, solo #sheet.full) no les llegaba: el título seguía en 28/400.
+   Solo presentación: ningún texto, cifra, nodo ni acción cambia. Ningún color nuevo: solo tokens que ya existen.
+   La regla, en orden:
+   1. Tokens: dentro de la hoja oscura, los tokens que la app calcula en :root con valores de día (--cta, --accent-soft, --red-text,
+      --faint) se vuelven a poner con los de la hoja. Sin esto el foco salía en índigo de día (#304DB5, 2,1:1), las cajitas
+      en celeste de día con letra crema (1,1:1) y el aviso rojo en rojo de día (#B3261E, 2,0:1).
+   2. Título: lo pone vidrio-titulo-hojas.css (común; 22/600 desde 390 px, 17/600 más angosto). La frase de abajo, 15/20 en tinta suave.
+   3. Lo que manda es el monto que escribís: 68 en «Ya pagué» (ya aprobado), 28/700 en los demás montos principales. Su rótulo va como
+      rótulo (12/600, mayúscula); los otros rótulos de campo, 15/600 en la tinta de la hoja.
+   4. Campos del mismo alto (52), mismo fondo (--cr-block), borde 1,5 px --cr-field, radio 12; filas de dos campos alineadas abajo;
+      todo de borde a borde con el margen de la hoja.
+   5. Lo que da la cuenta (cajitas «Bajó la deuda» y «Horas a casa») va en filas, como en «Ya pagué» (base v8).
+   6. Un solo botón albaricoque: el que guarda. */
+
+/* 1 · tokens de la hoja (mismos valores que vidrio.css pone en #sheet y que corredor.css usa de noche) */
+#sheet{--cta:var(--cr-indigo);--accent-soft:var(--cr-hair);--faint:var(--cr-muted);--red-text:#F47C7C;--cr-red:#F47C7C;--line:var(--cr-field)}
+/* los controles nativos (flecha del menú, calendario de la fecha, lista que se abre) en su versión oscura: de día salía negro sobre la hoja oscura */
+#sheet input,#sheet select{color-scheme:dark}
+
+/* 2 · título y frase de abajo, en las hojas que suben desde abajo y tienen campos */
+/* el tamaño del título lo pone el archivo común vidrio-titulo-hojas.css (22/600 desde 390, 17/600 más angosto); acá solo color y márgenes */
+#sheet:not(.full) #sheetBody:has(input,select)>h3{color:var(--cr-ink);margin:4px 0 4px}
+#sheet:not(.full) #sheetBody:has(input,select)>h3+p.hint{font:400 15px/20px var(--cr-ui);color:var(--cr-muted);margin:0 0 4px}
+
+/* 3 · rótulos de campo */
+#sheet #sheetBody label{font:600 15px/20px var(--cr-ui);color:var(--cr-ink);margin:20px 0 8px;letter-spacing:0;text-transform:none}
+#sheet #sheetBody .yp-hero label{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted);margin:16px 0 8px} /* el rótulo del dato (base v8) */
+#sheet #sheetBody label[for=xAmt]{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted)} /* el rótulo del monto que manda, igual que el de «Ya pagué» */
+/* el monto que manda en «Anotar un pago extra»: la cifra de bloque (28/700), como el monto de un gasto del año */
+#sheet #xAmt{font:700 28px/32px var(--cr-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* 4 · campos */
+#sheet #sheetBody input:not([type=checkbox]):not([type=radio]),#sheet #sheetBody select{height:52px;min-height:52px;padding:0 16px;border:1.5px solid var(--cr-field);border-radius:12px;background-color:var(--cr-block);color:var(--cr-ink);font-size:17px}
+#sheet #sheetBody #xAmt{font-size:28px}
+#sheet #sheetBody .yp-amt>input:not([type=checkbox]):not([type=radio]){height:92px;min-height:92px;border:0;background:transparent;padding:0;box-shadow:none} /* el dato de «Ya pagué»: su caja es .yp-amt (base v8) */
+#sheet #sheetBody .yp-amt{border:1.5px solid var(--cr-field);background:var(--cr-block)}
+#sheet #sheetBody input:focus,#sheet #sheetBody select:focus,#sheet #sheetBody .yp-amt:focus-within{border-color:var(--cr-indigo);box-shadow:0 0 0 3px var(--cr-hair);outline:none}
+#sheet #sheetBody .yp-amt>input:focus{box-shadow:none}
+/* error: el campo del monto toma el rojo de la hoja mientras su aviso está escrito (el aviso ya existe; no se agrega texto) */
+#sheet #sheetBody:has(#xPrev.warn:not(:empty)) #xAmt,#sheet #sheetBody:has(#pWarn:not(:empty)) .yp-amt{border-color:var(--red-text)}
+/* el aviso: en la tinta de la hoja y en 600. El rojo de la hoja (#F47C7C, el único rojo claro que existe) daba 4,27:1 sobre el brillo albaricoque de
+   la esquina con la hoja deslizada (360 px). El rojo queda en el borde del campo (5,3:1 o más), que es lo que dice dónde está el problema. */
+#sheet #sheetBody .warn,#sheet #sheetBody .yp-warn.warn{color:var(--cr-ink);font:600 15px/20px var(--cr-ui)}
+/* hilo de diseño, 13 nov 00:04Z: el aviso de error sube de 13 a 15 px, como en Armá tu plan y la bienvenida (15/20). Sigue en la tinta de la hoja.
+   «Este pago no alcanza para los intereses…» (#pOver) es un aviso, no una ayuda: en la 7.114 va en 17 px tinta; acá queda en 15/22 tinta, no en 13 gris. */
+#sheet #sheetBody #pOver{font:400 15px/22px var(--cr-ui);color:var(--cr-ink)}
+/* hilo de diseño, 13 nov 00:15Z: lo mismo para la sugerencia de a dónde va lo que sobra (#xPrev.hint): lleva cifras del usuario, no es una ayuda fija. */
+#sheet #sheetBody #xPrev.hint{font:400 15px/22px var(--cr-ui);color:var(--cr-ink);margin:8px 0 0}
+#sheet #sheetBody .yp-warn:empty{margin:0}
+/* filas de dos campos: alineadas abajo, mismo ancho */
+#sheet #sheetBody .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+#sheet #sheetBody .two>div{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+/* las frases de ayuda bajo un campo */
+#sheet #sheetBody p.hint:not(.yp-note){font:400 13px/18px var(--cr-ui);color:var(--cr-muted);margin:8px 0 0}
+#sheet:not(.full) #sheetBody:has(input,select)>h3+p.hint{font:400 15px/20px var(--cr-ui);margin:0 0 4px}
+
+/* 5 · lo que da la cuenta: filas, como #ypCajitas de la base v8 (corredor.css) */
+#sheet #xCajitas{display:block;margin:20px 0 0;padding-top:4px;border-top:2px dashed var(--cr-hair)}
+#sheet #xCajitas .cajita{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;background:none;border:0;border-bottom:1px solid var(--cr-hair);border-radius:0;padding:14px 0;min-height:0}
+#sheet #xCajitas .eyebrow{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted);min-height:0!important;max-width:none!important;padding:0}
+#sheet #xCajitas .num{margin:0;font:700 20px/26px var(--cr-num);color:var(--cr-ink);font-variant-numeric:tabular-nums}
+#sheet #xH .num{color:var(--cr-green)}
+#sheet #xCajitas .sub{font:400 13px/18px var(--cr-ui);color:var(--cr-muted)}
+
+/* 6 · un solo botón albaricoque: el que guarda */
+#sheet #sheetBody #xBtn{background:var(--cr-apri);color:var(--cr-on-apri);border:0;min-height:56px;border-radius:999px;font:700 17px/24px var(--cr-ui)}
+#sheet #sheetBody .btnrow{margin-top:20px}
+/* botones de elegir y botones suaves dentro de la hoja oscura (la app los pinta con --accent-soft y --cta de día) */
+#sheet #sheetBody .btn.soft{background:var(--cr-block);color:var(--cr-ink);border:1.5px solid var(--cr-field)}
+/* «Cambiar intereses o fecha»: una fila que se toca, con la tinta de la hoja */
+#sheet .yp-more>summary{min-height:56px}
+/* la fecha: con el esquema oscuro, Chromium marca el pedazo que se cambia con celeste claro detrás de la letra crema (1,55:1) y no deja
+   cambiar ese color. Con el esquema claro lo marca en azul oscuro con letra blanca; el calendario (que sería negro) se invierte a claro. Sin colores nuevos. */
+#sheet #sheetBody input[type=date]{color-scheme:light}
+#sheet #sheetBody input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1)}
