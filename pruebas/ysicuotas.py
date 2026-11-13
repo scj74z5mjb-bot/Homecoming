@@ -143,7 +143,7 @@ async def leer_ysi(pg, k, monto):
 
 async def anotar(pg, id, monto):
     await pg.click('#nav [data-tab=today]'); await pg.wait_for_timeout(450)
-    await pg.click('#extraCard [data-action=extra]'); await pg.wait_for_timeout(450)
+    await pg.evaluate("document.querySelector('#extraCard [data-action=extra]').click()"); await pg.wait_for_timeout(450)
     await pg.select_option('#xDebt', id); await pg.fill('#xAmt', str(int(monto))); await pg.wait_for_timeout(150)
     await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(900)
 

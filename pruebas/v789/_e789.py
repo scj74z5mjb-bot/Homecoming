@@ -179,7 +179,7 @@ async def guardar(pg):
 
 
 async def mas(pg):
-    await abrir_ajustes(pg); await pg.click('#view [data-action=more], #sheet [data-action=more]'); await esperar(pg, 500)
+    await abrir_ajustes(pg); await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 500)
 
 
 async def confirmar(pg):

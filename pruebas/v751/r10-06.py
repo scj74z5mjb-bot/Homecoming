@@ -54,23 +54,23 @@ async def main():
     if quiero('c2'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
       # 16a (6l Q): idioma y tema están cada uno en su hoja chica, que se abre desde su fila de Ajustes
-      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=lang]'); await pg.wait_for_timeout(350)
+      await pg.evaluate("shSettings()"); await pg.wait_for_timeout(350); await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view .door[data-k=lang]'); await pg.wait_for_timeout(350)
       R['c2']={'lang':await seg(pg,'[data-action=lang]')}
-      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=theme]'); await pg.wait_for_timeout(350)
+      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350); await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view .door[data-k=theme]'); await pg.wait_for_timeout(350)
       R['c2']['theme']=await seg(pg,'[data-action=theme-set]')
       await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350)
-      await pg.click('#view [data-action=cur-sheet]'); await pg.wait_for_timeout(350)
+      await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view [data-action=cur-sheet]'); await pg.wait_for_timeout(350)
       R['c2']['cur']=await seg(pg,'[data-action=currency]')
       bien(R['c2']['lang'],2); bien(R['c2']['theme'],3); bien(R['c2']['cur'],5)
       assert R['c2']['lang'][0]==[True,'true'] and R['c2']['cur'][0]==[True,'true'],R['c2']
       await pg.click('[data-action=currency][data-c="$"]'); await pg.wait_for_timeout(350)
       R['c2']['cur_usd']=await seg(pg,'[data-action=currency]')
-      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=theme]'); await pg.wait_for_timeout(350)
+      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350); await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view .door[data-k=theme]'); await pg.wait_for_timeout(350)
       await pg.click('[data-action=theme-set][data-t=dark]'); await pg.wait_for_timeout(350)
       R['c2']['theme_dark']=await seg(pg,'[data-action=theme-set]')
       bien(R['c2']['theme_dark'],3); bien(R['c2']['cur_usd'],5)
       assert R['c2']['theme_dark'][2]==[True,'true'] and R['c2']['cur_usd'][1]==[True,'true'],R['c2']
-      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=lang]'); await pg.wait_for_timeout(350)
+      await pg.evaluate("closeSheet()"); await pg.wait_for_timeout(350); await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view .door[data-k=lang]'); await pg.wait_for_timeout(350)
       await pg.click('[data-action=lang][data-l=en]'); await pg.wait_for_timeout(350)
       R['c2']['lang_en']=await seg(pg,'[data-action=lang]'); bien(R['c2']['lang_en'],2); assert R['c2']['lang_en'][1]==[True,'true'],R['c2']
       allerr+=errs; await ctx.close()

@@ -71,7 +71,7 @@ async def corregir_saldo(pg, did, saldo):
 async def restaurar_si(pg, ruta):
     """Como restaurar(), pero si el archivo no se acepta (no sale la pregunta) no toca «Sí»."""
     await pg.click('header [data-action=settings]'); await esperar(pg, 450)
-    await pg.click('[data-action=more]'); await esperar(pg, 450)
+    await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 450)
     async with pg.expect_file_chooser() as fc:
         await pg.click('[data-action=restore]')
     ch = await fc.value
@@ -250,7 +250,7 @@ async def q09(nueva):
     malo = os.path.join(TMP, 'q09-malo.json'); json.dump(malo_d, open(malo, 'w'))
     # borrar todo
     await pg.click('header [data-action=settings]'); await esperar(pg, 450)
-    await pg.click('[data-action=more]'); await esperar(pg, 450)
+    await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 450)
     await pg.click('[data-action=reset]'); await esperar(pg, 400); await pg.click('#confirmYes'); await esperar(pg, 800)
     e2 = await estado(pg)
     R['ok_borrar_todo_lo_quita'] = 'onbGone' not in e2['S'] and 'onbGone' not in (e2['LS'] or {})
@@ -1122,7 +1122,7 @@ async def q37(nueva):
     R['ls'] = onb_guardadas((await estado(pg))['LS'])
     R['respaldo'] = onb_guardadas(await pg.evaluate("shared()"))
     await pg.click('header [data-action=settings]'); await esperar(pg, 450)
-    await pg.click('[data-action=more]'); await esperar(pg, 450)
+    await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 450)
     async with pg.expect_download() as dl:
         await pg.click('[data-action=backup]')
     R['archivo'] = onb_guardadas(json.loads(open(await (await dl.value).path(), encoding='utf-8').read()))

@@ -180,7 +180,7 @@ async def restaurar(pg, e_archivo):
         await pg.click('header [data-action=settings]'); await esperar(pg, 700)
         # el archivo está detrás de «Más ›» en Ajustes si hace falta; #restoreFile existe en la página
         if not await pg.query_selector('#restoreFile'):
-            await pg.click('[data-action=more]'); await esperar(pg, 500)
+            await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('[data-action=more]'); await esperar(pg, 500)
         await pg.set_input_files('#restoreFile', f.name); await esperar(pg, 500)
         await pg.click('#confirmYes'); await esperar(pg, 1200)
     finally:

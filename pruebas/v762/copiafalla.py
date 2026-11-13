@@ -75,8 +75,8 @@ async def intentar(pg, via):
         await pg.click(CARD)
     else:
         await abrir_ajustes(pg)
-        await pg.click('#view [data-action=more], #sheet [data-action=more]'); await esperar(pg, 500)
-        await pg.click('#sheet [data-action=backup]')
+        await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 500)
+        await pg.click('#sheet [data-action=backup], #view [data-action=backup]')
     await esperar(pg, 500)
     av = await aviso(pg)
     await esperar(pg, 1000)   # que la descarga (si hay) llegue

@@ -321,7 +321,7 @@ async def n06(nueva):
     await pg.evaluate("S.tips={debts:true,money:true,progress:true};save(true)")
     # Ajustes: nombre
     await pg.click('header [data-action=settings]'); await esperar(pg, 450)
-    await pg.click('#view .door[data-k=name]'); await esperar(pg, 450)   # 16a (6l Q): «Cómo te llamo» abre su hoja chica
+    await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view .door[data-k=name]'); await esperar(pg, 450)   # 16a (6l Q): «Cómo te llamo» abre su hoja chica
     await pg.evaluate(OBS, 'sName')
     await tecleado(pg, 'sName', 'S' * 30)
     R['ajustes_30'] = await pg.evaluate("[document.getElementById('sName').value.length, __sh.n]")
@@ -481,7 +481,7 @@ async def n08(nueva):
     ruta_n = os.path.join(TMP, 'nombre31.json')
     with open(ruta_n, 'w', encoding='utf-8') as f:
         json.dump(est_n, f, ensure_ascii=False)
-    await pg.click('header [data-action=settings]'); await esperar(pg, 450); await pg.click('[data-action=more]'); await esperar(pg, 450)
+    await pg.click('header [data-action=settings]'); await esperar(pg, 450); await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 450)
     async with pg.expect_file_chooser() as fc:
         await pg.click('[data-action=restore]')
     ch = await fc.value; await ch.set_files(ruta_n); await esperar(pg, 700)
@@ -537,7 +537,7 @@ async def n09(nueva):
         await pg.reload(); await esperar(pg, 800)
         R['ok_recarga'] = await pg.evaluate("document.querySelector('#view > h1, #view > .cr-franja > h1').textContent") == 'Hola, ' + raro and await pg.evaluate("S.name") == raro
         await pg.click('header [data-action=settings]'); await esperar(pg, 450)
-        await pg.click('#view .door[data-k=name]'); await esperar(pg, 450)   # 16a (6l Q)
+        await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view .door[data-k=name]'); await esperar(pg, 450)   # 16a (6l Q)
         R['ok_ajustes_campo'] = await pg.evaluate("document.getElementById('sName').value") == raro
         await pg.fill('#sName', 'Wil 😎'); await pg.click('[data-action=set-save]'); await esperar(pg, 500)
         await pg.click('[data-action=set-close]'); await esperar(pg, 450)   # spec 6l T4d: Ajustes es una pantalla; «‹ Atrás» vuelve a Hoy

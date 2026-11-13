@@ -43,7 +43,7 @@ async def main():
             await pg.evaluate(f"tab='{tb}';render()"); await pg.wait_for_timeout(250)
         await pg.reload(); await pg.wait_for_timeout(500)
         R['reload_stays_in_app']=await pg.evaluate("!document.body.classList.contains('onb-mode')&&S.debts.length===1")
-        await pg.evaluate("shSettings();shMore()"); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
+        await pg.evaluate("shSettings();(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300); await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
         R['reset_back_to_welcome']=await pg.evaluate("document.body.classList.contains('onb-mode')&&!!document.querySelector('[data-action=onb-demo]')")
         await pg.click('[data-action=onb-demo]'); await pg.wait_for_timeout(500)
         R['demo_loads_sample']=await pg.evaluate("S.debts.length===3&&!document.body.classList.contains('onb-mode')")

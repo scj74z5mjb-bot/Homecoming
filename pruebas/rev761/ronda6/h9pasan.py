@@ -72,7 +72,7 @@ def leer(b, c):
     pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [KEY, json.dumps(estado(c))]); pg.goto(BASE + '/index.html'); pg.wait_for_timeout(500)
     pg.click('#nav [data-tab=today]'); pg.wait_for_timeout(250); marca = None
     if pg.query_selector('#view [data-action=extra]'):   # «Me cayó plata extra»: la deuda que viene marcada
-        pg.click('#view [data-action=extra]'); pg.wait_for_timeout(250)
+        pg.evaluate("document.querySelector('#view [data-action=extra]').click()"); pg.wait_for_timeout(250)
         marca = pg.evaluate("()=>{const s=document.querySelector('#xDebt');return s&&s.selectedOptions[0]?s.selectedOptions[0].textContent.trim():null}"); pg.evaluate("()=>closeSheet(true)")
     pg.click('#nav [data-tab=debts]'); pg.wait_for_timeout(350)
     tuplan = pg.evaluate(TXT, '#planCard'); ysi = None

@@ -45,7 +45,7 @@ async def caso(nueva):
         # H8: con gastos y el ejemplo sin cambiar, pregunta; sin gastos, no
         await pg.evaluate("()=>{S.demoSig=dataSig();save();}")
         await abrir_ajustes(pg)
-        await pg.click('#view [data-action=more]'); await esperar(pg, 650)
+        await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view [data-action=more]'); await esperar(pg, 650)
         await pg.click('#sheet [data-action=demo-load][data-k="base"]'); await esperar(pg, 600)
         R['ok_h8_pregunta'] = await confirmacion_abierta(pg)
         no = pg.locator('[data-action=confirm-no]')
@@ -54,7 +54,7 @@ async def caso(nueva):
         await poner(pg, est_pro([]))
         await pg.evaluate("()=>{S.demoSig=dataSig();save();}")
         await abrir_ajustes(pg)
-        await pg.click('#view [data-action=more]'); await esperar(pg, 650)
+        await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view [data-action=more]'); await esperar(pg, 650)
         await pg.click('#sheet [data-action=demo-load][data-k="base"]'); await esperar(pg, 700)
         R['ok_h8_sin_gastos'] = not await confirmacion_abierta(pg) and await pg.evaluate("()=>proOn()&&proList().length===0")
         # R6 y R17: prender y apagar no cambia nada fuera del PRO
@@ -78,7 +78,7 @@ async def caso(nueva):
         # «Borrar todo»
         await poner(pg, est_pro([gasto(9, '2026-10-20', 5)], q={'on': True, 'a': 5}, grp='auto'))
         await abrir_ajustes(pg)
-        await pg.click('#view [data-action=more]'); await esperar(pg, 650)
+        await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 650)
         await pg.click('[data-action=reset]'); await esperar(pg, 500)
         await pg.click('[data-action=confirm-yes]'); await esperar(pg, 1500)
         R['info_borrar'] = await pg.evaluate("()=>[proOn(),proList().length,(()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return v.pro===undefined?'sin':v.pro;}catch(e){return 'x';}})()]")

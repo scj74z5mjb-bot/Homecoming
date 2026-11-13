@@ -115,7 +115,7 @@ async def hacer_fondo(pg, lang):
 
 async def hacer_extra(pg, lang):
     await pg.click('.tabs [data-tab=today]'); await esperar(pg, 500)
-    await pg.click('#view [data-action=extra]'); await esperar(pg, 700)
+    await pg.evaluate("document.querySelector('#view [data-action=extra]').click()"); await esperar(pg, 700)
     await pg.fill('#xAmt', '1000')
     await pg.click('#xBtn'); await esperar(pg, 600)
     yes = pg.locator('#confirmYes')

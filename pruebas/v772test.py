@@ -109,8 +109,8 @@ def parte_app():
         pg.click('#view [data-action=onb-demo]'); pg.wait_for_timeout(900); e = pg.evaluate(ESTADO)
         R['ejemplo_quita_la_clase'] = not e['onb'] and not e['cls'] and pg.evaluate("getComputedStyle(document.querySelector('.tabs')).display!=='none'")
         R['ejemplo_main_con_relleno'] = pg.evaluate("parseFloat(getComputedStyle(document.querySelector('main')).paddingLeft)>0")
-        pg.evaluate("shSettings()"); pg.wait_for_timeout(300); pg.click('#view [data-action=more]'); pg.wait_for_timeout(300)
-        pg.click('#sheetBody [data-action=reset]'); pg.wait_for_timeout(250); pg.click('#confirmYes'); pg.wait_for_timeout(900); e = pg.evaluate(ESTADO)
+        pg.evaluate("shSettings()"); pg.wait_for_timeout(300); pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); pg.wait_for_timeout(300)
+        pg.click('#sheetBody [data-action=reset], #view [data-action=reset]'); pg.wait_for_timeout(250); pg.click('#confirmYes'); pg.wait_for_timeout(900); e = pg.evaluate(ESTADO)
         R['borrar_todo_repite_la_entrada'] = e['onb'] and e['paso'] == 0 and e['calle'] and (e['entra'] or e['fin']) and e['prende']
         R['errores_salir'] = errs
         ctx.close()

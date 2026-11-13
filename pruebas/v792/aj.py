@@ -477,7 +477,7 @@ async def si_confirma(pg):
 async def a_mas(pg):
     """Ajustes (engranaje del encabezado) › Más."""
     await pg.click('header [data-action=settings]'); await esperar(pg, 600)
-    await pg.click('#view [data-action=more]'); await esperar(pg, 700)
+    await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view [data-action=more]'); await esperar(pg, 700)
 
 
 async def x_logo(pg, info):

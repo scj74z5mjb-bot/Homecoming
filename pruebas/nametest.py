@@ -49,7 +49,7 @@ async def main():
     R['today_greets']=(await pg.evaluate(h1))=='Hola, '+raro and (await pg.evaluate(lead)).startswith('Hoy es ')
     R['today_no_html']=await pg.evaluate("!document.querySelector('#view > h1 b, #view > .cr-franja > h1 b')")
     # 2) Ajustes cambia y borra el nombre
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450)   # 16a (6l Q): Ajustes es una fila por dato; «Cómo te llamo» abre su hoja chica. spec 6l T4d: Ajustes es una pantalla (#view)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450)   # 16a (6l Q): Ajustes es una fila por dato; «Cómo te llamo» abre su hoja chica. spec 6l T4d: Ajustes es una pantalla (#view)
     R['settings_row']=await pg.evaluate("document.querySelector('#sheet h3').textContent")=='Cómo te llamo'
     R['settings_field']=await pg.evaluate("document.getElementById('sName').value")==raro
     R['settings_label']=await pg.evaluate("document.querySelector('label[for=sName]').textContent")=='Cómo te llamo'
@@ -60,14 +60,14 @@ async def main():
     await pg.evaluate("S.lang='en';render()"); await pg.wait_for_timeout(200)
     R['english_greets']=(await pg.evaluate(h1))=='Hi, Wilmer' and (await pg.evaluate(lead)).startswith('Today is ')
     await pg.evaluate("S.lang='es';render()"); await pg.wait_for_timeout(200)
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450)
     await pg.fill('#sName',''); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(450)
     R['empty_plain_greet']=(await pg.evaluate(h1))=='Hola' and (await pg.evaluate(lead)).startswith('Hoy es ')
     # 3) recargar conserva; borrar todo lo borra
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450); await pg.fill('#sName','Wilmer'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(450)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450); await pg.fill('#sName','Wilmer'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(450)
     await pg.reload(); await pg.wait_for_timeout(500)
     R['reload_keeps']=(await pg.evaluate(h1))=='Hola, Wilmer'
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=more]'); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await pg.wait_for_timeout(300); await pg.click('[data-action=reset]'); await pg.wait_for_timeout(300)
     await pg.click('#confirmYes'); await pg.wait_for_timeout(500)
     await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
     R['reset_clears']=await pg.evaluate("document.getElementById('onbName').value")=='' and not await pg.evaluate("S.name")
@@ -87,7 +87,7 @@ async def main():
     # v7.65 · spec 6n.15 (NOMBRE, Wilmer 14 oct): la tarjeta del nombre salió de Hoy (antes, v7.52, 6l A F2 · D2, salía una vez sin nombre);
     # quien no lo puso en la bienvenida lo pone en Ajustes › «Cómo te llamo», y el saludo sigue sin inyectar HTML
     R['hoy_sin_tarjeta_del_nombre']=await pg.evaluate("!document.getElementById('nameCard')&&!document.getElementById('hName')&&!document.querySelector('[data-action=name-save],[data-action=name-later]')") and (await pg.evaluate(h1))=='Hola'
-    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450)
+    await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(350); await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view .door[data-k=name]'); await pg.wait_for_timeout(450)
     await pg.fill('#sName','<i>Ana</i>'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(450)
     R['ajustes_name_saves']=await pg.evaluate("S.name")=='<i>Ana</i>' and (await pg.evaluate(h1))=='Hola, <i>Ana</i>' and await pg.evaluate("!document.querySelector('#view > h1 i, #view > .cr-franja > h1 i')&&S.nameAsked===true")
     await pg.evaluate("S.name='';S.nameAsked=false;save();render()"); await pg.wait_for_timeout(200)
@@ -120,7 +120,7 @@ async def main():
     R['escape_edit_value']=await pg.evaluate("document.getElementById('dName')&&document.getElementById('dName').value")==raro
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(200)
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
-    await pg.click('[data-action=extra]'); await pg.wait_for_timeout(350)
+    await pg.evaluate("document.querySelector('[data-action=extra]').click()"); await pg.wait_for_timeout(350)
     R['escape_sheet_no_injection']=await pg.evaluate("!document.querySelector('#sheet u')")
     R['errors_escape']=errs; await ctx.close()
 

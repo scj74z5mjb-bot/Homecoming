@@ -78,7 +78,7 @@ async def caso(nueva):
     # Ajustes › «Cómo te llamo» guarda y Hoy saluda
     ctx, pg, errs = await nueva(390, 844, est=EST(name='', nameAsked=False))
     await abrir_ajustes(pg)
-    await pg.click('#view .door[data-k=name]'); await esperar(pg, 500)
+    await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view .door[data-k=name]'); await esperar(pg, 500)
     R['ok_control_ajustes_hoja_del_nombre'] = await pg.evaluate("()=>!!document.getElementById('sName')")
     await pg.fill('#sName', 'Ana'); await pg.click('[data-action=set-save]'); await esperar(pg, 450)
     await pg.click('[data-action=set-close]'); await esperar(pg, 500)

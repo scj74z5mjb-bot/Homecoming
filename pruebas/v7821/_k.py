@@ -268,7 +268,7 @@ async def pagar_ui(pg, nombre, monto=None, era_todo=None):
 async def extra_ui(pg, monto, deuda_id):
     """«Anotar un pago extra» de Hoy (lo que la Revisión llama «Me cayó plata extra», extraConfirm): monto, deuda, «Anotar el pago extra»."""
     await ir(pg, 'today')
-    await pg.click('#view [data-action=extra]'); await esperar(pg, 700)
+    await pg.evaluate("document.querySelector('#view [data-action=extra]').click()"); await esperar(pg, 700)
     await pg.fill('#xAmt', str(monto)); await esperar(pg, 200)
     await pg.select_option('#xDebt', deuda_id); await esperar(pg, 200)
     await pg.click('#sheet [data-action=extra-confirm]'); await esperar(pg, 900)

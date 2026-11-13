@@ -32,8 +32,8 @@ async def caso(b):
             ok(R, f'{k}_primera_vez', len(primera) == 3 and norm(primera[0]['t']) == norm(TX[lang]['pro_t1_t']), [p['t'] for p in primera])
             # Ajustes › «Más» › «Ver el recorrido otra vez» (como v762test.mas)
             await pg.click('header [data-action=settings]'); await esperar(pg, 700)
-            await pg.click('#view [data-action=more], #sheet [data-action=more]'); await esperar(pg, 600)
-            await pg.click('#sheet [data-action=tour]:not([data-tt])')
+            await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 600)
+            await pg.click('#sheet [data-action=tour]:not([data-tt]), #view [data-action=tour]:not([data-tt])')
             h0 = await sale(pg)
             hoy = await recorrer(pg, h0) if h0 else []
             ok(R, f'{k}_hoy', len(hoy) >= 1 and await pg.evaluate("()=>tab") == 'today', [p['t'] for p in hoy])

@@ -231,7 +231,7 @@ async def inyectar(pg, est):
 
 async def restaurar(pg, ruta, aceptar=True):
     await pg.click('header [data-action=settings]'); await esperar(pg, 450)
-    await pg.click('[data-action=more]'); await esperar(pg, 450)
+    await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(pg, 450)
     async with pg.expect_file_chooser() as fc:
         await pg.click('[data-action=restore]')
     ch = await fc.value
@@ -531,7 +531,7 @@ async def c7(nueva):
     R['B_deudas_en_el_asistente_1'] = await B.evaluate("wiz?wiz.debts.map(d=>d.name):null")
     # A: «Borrar todo» y la bienvenida otra vez
     await A.click('header [data-action=settings]'); await esperar(A, 450)
-    await A.click('[data-action=more]'); await esperar(A, 450)
+    await A.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await esperar(A, 450)
     await A.click('[data-action=reset]'); await esperar(A, 450)
     await A.click('#confirmYes'); await esperar(A, 800)
     await bienvenida(A, '100000', '50000', '900000')

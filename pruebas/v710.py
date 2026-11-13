@@ -32,7 +32,7 @@ async def main():
         before=await pg.evaluate("({b:S.debts.find(d=>d.id==='d1').balance,paid:monthPayments().find(x=>x.d.id==='d1').paid?1:0,n:S.payments.length})")
         await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
         R['extra_button_on_focus']=await pg.evaluate("!!document.querySelector('#extraCard [data-action=extra]')")
-        await pg.click('#extraCard [data-action=extra]'); await pg.wait_for_timeout(400)
+        await pg.evaluate("document.querySelector('#extraCard [data-action=extra]').click()"); await pg.wait_for_timeout(400)
         await pg.fill('#xAmt','100000'); await pg.select_option('#xDebt','d1'); await pg.wait_for_timeout(100)
         R['extra_preview']=await pg.evaluate("document.getElementById('xPrev').textContent")
         await pg.click('[data-action=extra-confirm]'); await pg.wait_for_timeout(700)

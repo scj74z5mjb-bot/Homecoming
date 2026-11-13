@@ -34,7 +34,7 @@ async def intento(nueva):
         oscuro = await pg.evaluate("()=>isDark()")
         R['ok_control_sin_boton_del_tema_arriba'] = await pg.evaluate("()=>(e=>!e||e.getClientRects().length===0)(document.querySelector('header [data-action=theme]'))")
         await pg.click('header [data-action=settings]'); await esperar(pg, 500)
-        await pg.click('[data-action=set-f][data-k=theme]'); await esperar(pg, 500)
+        await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('[data-action=set-f][data-k=theme]'); await esperar(pg, 500)
         await pg.click('#sheet [data-action=theme-set][data-t=%s]' % ('light' if oscuro else 'dark')); await esperar(pg, 400)
         await pg.click('#sheet [data-action=set-back]'); await esperar(pg, 500)
         await pg.click('[data-action=set-close]'); await esperar(pg, 1600)

@@ -216,7 +216,7 @@ async def cuatro_lugares(pg, esperados, historial=True):
 
 async def extra_a(pg, ident, monto):
     await a_pestana(pg, 'today')
-    await pg.click('#view [data-action=extra]'); await esperar(pg, 500)
+    await pg.evaluate("document.querySelector('#view [data-action=extra]').click()"); await esperar(pg, 500)
     await pg.select_option('#xDebt', ident)
     await pg.fill('#xAmt', str(monto)); await esperar(pg, 300)
     await pg.click('#xBtn'); await esperar(pg, 1500)
@@ -518,7 +518,7 @@ async def caso_elegir(nueva):
 
     async def pregunta(otro):
         await abrir_ajustes(pg)
-        await pg.click('#view [data-action=more]'); await esperar(pg, 650)
+        await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view [data-action=more]'); await esperar(pg, 650)
         await pg.click(f'#sheet [data-action=demo-load][data-k="{otro}"]'); await esperar(pg, 600)
         y = pg.locator('[data-action=confirm-yes]')
         pregunto = bool(await y.count() and await y.first.is_visible())

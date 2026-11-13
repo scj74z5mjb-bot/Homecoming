@@ -118,9 +118,9 @@ def cerca(a, b):
 async def bajar_csv(pg):
     """Ajustes › «Más» › «Exportar pagos (CSV)»: lo que baja el navegador."""
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(450)
-    await pg.click('#view [data-action=more], #sheet [data-action=more]'); await pg.wait_for_timeout(450)
+    await pg.evaluate("(()=>{if(document.querySelector('#view .aj-grupo')){document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click());return}document.querySelector('#view [data-action=more],#sheet [data-action=more]').click()})()"); await pg.wait_for_timeout(450)
     async with pg.expect_download() as dl:
-        await pg.click('#sheet [data-action=csv]')
+        await pg.click('#sheet [data-action=csv], #view [data-action=csv]')
     d = await dl.value
     return d.suggested_filename, open(await d.path(), encoding='utf-8', newline='').read()
 

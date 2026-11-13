@@ -333,7 +333,7 @@ async def deudas_en_lista(pg, lang, nombres):
 async def cargar_ejemplo(pg, k):
     """«Datos de ejemplo» de Ajustes › Más (lo que ya existía): toca el ejemplo y, si pregunta, «Cargar el ejemplo». Vuelve a Hoy."""
     await abrir_ajustes(pg)
-    await pg.click('#view [data-action=more]'); await esperar(pg, 650)
+    await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())"); await pg.click('#view [data-action=more]'); await esperar(pg, 650)
     await pg.click(f'#sheet [data-action=demo-load][data-k="{k}"]'); await esperar(pg, 600)
     yes = pg.locator('[data-action=confirm-yes]')
     if await yes.count() and await yes.first.is_visible():
