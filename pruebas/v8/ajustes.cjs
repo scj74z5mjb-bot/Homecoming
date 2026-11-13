@@ -66,10 +66,14 @@ const GRUPOS = { num: ['set-f:sal', 'set-f:pay', 'set-f:hrs', 'set-f:ess', 'set-
     if (ref7 && w === 390) { const pierde = ref7.filter(x => !todo.includes(x)), sobra = todo.filter(x => !ref7.includes(x));
       if (pierde.length || sobra.length) fallas.push(`${k0}: contra la 7.114 falta ${pierde.join(', ') || 'nada'}; sobra ${sobra.join(', ') || 'nada'}`); }
     // cerrar con la página deslizada hasta abajo: nada se mueve
-    const antes = await pg.evaluate(() => { scrollTo(0, document.documentElement.scrollHeight); const t0 = document.getElementById('ajCab-datos').getBoundingClientRect().top; if (t0 < 8) scrollBy(0, t0 - 8); /* el encabezado a la vista: tocarlo no desliza */ return { y: scrollY, top: document.getElementById('ajCab-datos').getBoundingClientRect().top }; });
-    await cab(pg, 'datos');
-    const despues = await pg.evaluate(() => ({ y: scrollY, top: document.getElementById('ajCab-datos').getBoundingClientRect().top }));
-    if (Math.abs(antes.y - despues.y) > 0.5 || Math.abs(antes.top - despues.top) > 0.5) fallas.push(`${k0}: cerrar «Tus datos» abajo movió la página ${JSON.stringify(antes)} → ${JSON.stringify(despues)}`);
+    // cerrar cada grupo con la página deslizada hasta abajo (todo abierto antes de cada uno): nada se mueve
+    for (const g of ['num', 'app', 'datos', 'ayuda']) {
+      await pg.evaluate(() => { document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b => b.click()); }); await pg.waitForTimeout(150);
+      const antes = await pg.evaluate(g => { scrollTo(0, document.documentElement.scrollHeight); const t0 = document.getElementById('ajCab-' + g).getBoundingClientRect().top; if (t0 < 8) scrollBy(0, t0 - 8); /* el encabezado a la vista: tocarlo no desliza */ return { y: scrollY, top: document.getElementById('ajCab-' + g).getBoundingClientRect().top }; }, g);
+      await cab(pg, g);
+      const despues = await pg.evaluate(g => ({ y: scrollY, top: document.getElementById('ajCab-' + g).getBoundingClientRect().top }), g);
+      if (Math.abs(antes.y - despues.y) > 0.5 || Math.abs(antes.top - despues.top) > 0.5) fallas.push(`${k0}: cerrar ${g} abajo movió la página ${JSON.stringify(antes)} → ${JSON.stringify(despues)}`);
+    }
     if (pg.__err.length) fallas.push(`${k0}: errores ${pg.__err.join(' | ')}`);
     await ctx.close();
     if (!((w === 390 && th === 'light') || (w === 320 && th === 'dark' && lang === 'es'))) continue;
