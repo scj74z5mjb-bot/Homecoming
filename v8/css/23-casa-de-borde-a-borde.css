@@ -1,0 +1,4 @@
+/* La casa de la bienvenida (primera pantalla) va de borde a borde, como en la 7.114.
+   #view lleva 20 px a cada lado en la v8 (16 bajo 360) y eso dejaba la escena con 20 px de cada lado: una pérdida contra la 7.114.
+   La casa no cambia hasta que Wilmer diga qué cambia (6v8.1 fila 16). */
+body.onb-barrio #view{padding:0}

@@ -1847,6 +1847,12 @@ html.atp-on{--vd-fade-fin:32px}
 /* v8 · spec 6v8.1 fila 17 (Wilmer, tarjeta «Sin el reloj de arena», 13 nov 01:42:19Z): la pregunta «¿Cómo es tu semana de
    trabajo?» va sin el reloj de arena. Cambia 6bq.5b punto 5 en esa pantalla. La puerta de «Tus horas» sigue. */
 body.onb-first #view section.onb:not(.onb-barrio):has(.hw-grid) .onb-art{display:none}
+
+/* v8 · v8/css/23-casa-de-borde-a-borde.css */
+/* La casa de la bienvenida (primera pantalla) va de borde a borde, como en la 7.114.
+   #view lleva 20 px a cada lado en la v8 (16 bajo 360) y eso dejaba la escena con 20 px de cada lado: una pérdida contra la 7.114.
+   La casa no cambia hasta que Wilmer diga qué cambia (6v8.1 fila 16). */
+body.onb-barrio #view{padding:0}
 /*v8:css:fin*/
 </style>
 </head>
