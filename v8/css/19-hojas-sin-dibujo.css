@@ -1,0 +1,4 @@
+/* v8 · spec 6v8.1 fila 15 (Wilmer, tarjeta «Sin dibujo en ninguna hoja», 13 nov 01:41:50Z): las hojas que suben desde abajo
+   van sin dibujo; sale también el recibo de la hoja de un gasto del año (06 y 06b lo mostraban, fila 12). Mismo selector que
+   arte-sin-dibujo.css del diseño. Las pantallas completas ya no lo mostraban (6af). Las pestañas no cambian. */
+#sheet #sheetBody>.card-art{display:none!important}

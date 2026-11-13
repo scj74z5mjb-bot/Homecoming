@@ -1577,6 +1577,12 @@ body.set-mode #view .set-rows .door .dl,body.set-mode #view .set-rows .door .che
    sin achicar la letra ni las zonas de toque; espacio del dibujo a la palabra 8 px y letras a −.04em. Con eso quedaban 4 px en la bienvenida (con «English»); el diseño pidió entonces la barra a 14 px
    en vez de 16 bajo 360. Desde 360, igual. */
 @media (max-width:359px){.brand{gap:8px;letter-spacing:-.04em}.brand-bar{padding-left:14px;padding-right:14px}}
+
+/* v8 · v8/css/19-hojas-sin-dibujo.css */
+/* v8 · spec 6v8.1 fila 15 (Wilmer, tarjeta «Sin dibujo en ninguna hoja», 13 nov 01:41:50Z): las hojas que suben desde abajo
+   van sin dibujo; sale también el recibo de la hoja de un gasto del año (06 y 06b lo mostraban, fila 12). Mismo selector que
+   arte-sin-dibujo.css del diseño. Las pantallas completas ya no lo mostraban (6af). Las pestañas no cambian. */
+#sheet #sheetBody>.card-art{display:none!important}
 /*v8:css:fin*/
 </style>
 </head>
