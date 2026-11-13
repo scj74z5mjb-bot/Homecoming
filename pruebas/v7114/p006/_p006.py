@@ -405,6 +405,7 @@ def sin_fechas(s):
     s = re.sub(r'\b\d{1,2} de (?:%s)\b' % '|'.join(MESES_ES), 'FECHA', s)
     s = re.sub(r'\b(?:%s)\.? \d{4}\b' % '|'.join(m[:3] for m in MESES_ES + ['sept']), 'MES', s, flags=re.I)
     s = re.sub(r'\b(?:lunes|martes|miércoles|jueves|viernes|sábado|domingo) \d{1,2}\b', 'DIA', s)
+    s = re.sub(r'\bpagado el \d{1,2} (?:ene|feb|mar|abr|may|jun|jul|ago|set|sept|oct|nov|dic)\.', 'FECHA', s)   # v7.115 · spec 6bt.1 (V-1): un pago de otro mes dice el mes («pagado el 30 oct.»); el adelanto del 30 oct lo muestra a propósito
     s = re.sub(r'\b(?:pagado el|toca pagar el|vence el|el) \d{1,2}\b', 'FECHA', s)
     return s
 
