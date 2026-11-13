@@ -158,7 +158,7 @@ Wilmer pidió revisar que toda la matemática funcione y cuadre. Una auditoría 
 - **Fechas en hora de Costa Rica:** la fecha de un pago y «este mes» usan la fecha del teléfono, no la hora UTC (antes, después de las 6 p. m. el pago quedaba con la fecha de mañana).
 - **Pago mayor que el saldo:** lo que baja la deuda no puede ser más que el saldo; el resto se cuenta como intereses. Así las horas no se inflan y «Deshacer» deja el saldo exacto como estaba.
 - **Horas que cuadran:** las horas en casa se muestran sin redondear hacia arriba (nunca se muestra un logro antes de ganarlo, §9). Las horas de cada pago en los historiales se reparten en orden de fecha para que sumen exacto el total que muestran Hoy, Progreso y el tarrito.
-- **Stickers ganados se quedan:** un logro ganado (en `S.earned`) no se pierde aunque cambie el salario (§6h). Excepción desde la v7.116: corregir un error de dedo en el salario, las horas o lo básico a 7 días o menos quita los que solo daba el error (6bu.20).
+- **Stickers ganados se quedan:** un logro ganado (en `S.earned`) no se pierde aunque cambie el salario (§6h). Excepción desde la v7.116, decisión de App (116-Q20): los stickers que dio un mismo guardado del salario, las horas o lo básico se quitan si ese dato se corrige a 7 días o menos y ya no se cumplen; los ganados con pagos o por otra cosa nunca se quitan (6bu.20).
 - **Tarrito que celebra:** al alcanzar un logro de horas, la próxima vez que se abre Progreso el tarrito se llena, saltan las monedas y sale «¡Se llenó!» (§6b; se había perdido en v7.7).
 - **Deshacer el último pago:** deshace el último que se anotó, no el de fecha más reciente. Solo quita los stickers que ese pago dio: cada pago anota al guardarse qué stickers nuevos trajo (los que se ganaron por otra cosa, o se guardaron al cambiar el salario, se quedan).
 - **Me cayó plata extra con todo en cero:** si ninguna deuda tiene saldo, el botón no aparece (no hay a dónde mandar la plata).
@@ -5548,8 +5548,8 @@ Wil eligió la opción A, «Subir así, arreglar en v7.116», el 13 nov a las 07
 - **Lo que pide 8e.3 H3:** cuando el pago al mes es mayor que los mínimos y lo de las deudas quitadas deja el mes 1 en ₡0 de más (`more0`), Tu plan nombra en «Lo de más va a» (`plan_more_to`) las deudas que reciben lo de más el mes 2 (F6).
 - **Qué cambió con K064:** desde `7d6c79de` (K064, v7.109, 6bh.3), el reparto redondea hacia arriba, al colón, lo que cobra el banco.
   - En el mes 1, el pago (`bud1`) es la suma de los mínimos ya redondeados (`dueMin`).
-  - El motor cuenta los mínimos al céntimo, así que ve esos céntimos como lo de más del mes 1. Por eso la lista de ese mes trae a la primera deuda del orden.
-  - `moreTo` toma la primera lista que tiene alguna deuda, y nombra solo a esa.
+  - El motor cuenta los mínimos al céntimo, así que ve esos céntimos como lo de más del mes 1. Por eso la lista de ese mes trae a la primera deuda del orden, y de esa lista **solo una se puede nombrar**. En el 114 la lista trae dos: Moto Verde, con saldo de hoy ₡0, que no se nombra (`liveName`), y Casa Gris.
+  - `moreTo` toma la primera lista que tiene alguna deuda que se puede nombrar, y nombra solo a esa.
 - **Lo que se ve:** solo en Tu plan, «Lo de más va a Visa Roja.» en vez de «Lo de más va a Visa Roja, Casa Gris y Banco Azul.».
 - **Lo que ya estaba bien:** la primera deuda es la misma, así que el paso 5, ¿Y si…? y «Me cayó plata extra» ya nombran bien.
 - **No fue buscado:** 6bh.3 no dice nada de «Lo de más va a».
@@ -5582,7 +5582,7 @@ La escribe otro agente desde este texto. **`pruebas/rev761/` no se toca:** hay o
 
 1. **Los tres casos, que fallan con la v7.115.**
    - **De dónde salen los estados:** se sacan una vez del generador de `quitadas_azar.py` (semilla 1, casos 46 y 114; semilla 2, caso 92), **leyéndolo sin cambiarlo**: se importa `generar` o se copian los estados a un JSON en la carpeta nueva. El reloj queda fijo en el mes de esa prueba (`YM = '2026-10'`).
-   - **Primero, que siga siendo el caso del error:** la prueba comprueba en la página que `more0` es verdadero y que la lista del mes 1 de `simulate` trae solo la primera deuda.
+   - **Primero, que siga siendo el caso del error:** la prueba comprueba en la página que `more0` es verdadero y que, de la lista del mes 1 de `simulate`, solo una deuda se puede nombrar (`liveName`; en el 114 la lista trae también Moto Verde, con saldo ₡0).
    - **Después, la frase:** Tu plan dice exactamente la de la columna v7.116. La v7.115 dice la de la otra columna, y con `c1423d0d` los nombres coinciden.
 2. **Ninguna cifra cambia.**
    - En los tres casos, el texto visible es igual carácter por carácter en la v7.115 y en la v7.116, sin contar esa frase. Se mira en Tu plan, Hoy, el paso 5 y ¿Y si…?.
@@ -5595,7 +5595,7 @@ La escribe otro agente desde este texto. **`pruebas/rev761/` no se toca:** hay o
 
 ## 6bu, v7.116 (13 nov) · Lo que entra en los campos: montos que no se entienden, topes, la tasa de más de 100%, el salario, el mínimo corregido, la fila de Deudas, lo de más que paga todo, la póliza, el mínimo de ₡1, las fechas, el día de pago, ¿Y si…? y los stickers que da un error de dedo (P038: b1-1, b1-2, b1-3, b2-1, b2-2, b2-3, b2-5, b2-6, b2-7, b2-8, b2-9, b2-10, b2-12, b2-13, b2-14 y b2-15)
 
-Fuentes: el informe P038 (`/mnt/project-files/app/p038/p038-vigentes.md`, sobre la v7.114, con su anexo técnico) y el plan viejo de los campos (`docs/investigacion/2026-09-30/campos/PLAN.md`: b1-1, b2-1, b2-2, b2-3, b2-6, b2-7, b2-13 y b2-14). Corregida el 13 nov después de la revisión independiente de 5db6ee5f («no se puede construir todavía»): lo que App decidió al corregir va como 116-Q. **Matemática: sí.** Doce textos nuevos, todos aprobados por Wil (6bu.11). `simulate`, `num()`, `numS()`, `amtEdit` y `mathcheck.py` no cambian. Con datos que se entienden, caben en los topes y no tocan los casos de 6bu.7 a 6bu.9 ni los de 6bu.20 a 6bu.23, todas las cifras dan lo mismo que en la v7.115 (6bu.12 y 6bu.15). No comprobado en iPhone.
+Fuentes: el informe P038 (`/mnt/project-files/app/p038/p038-vigentes.md`, sobre la v7.114, con su anexo técnico) y el plan viejo de los campos (`docs/investigacion/2026-09-30/campos/PLAN.md`: b1-1, b2-1, b2-2, b2-3, b2-6, b2-7, b2-13 y b2-14). Corregida el 13 nov después de la revisión independiente de 5db6ee5f («no se puede construir todavía»): lo que App decidió al corregir va como 116-Q. **Matemática: sí.** Doce textos nuevos aprobados por Wil y uno propuesto por App que espera su visto bueno, `date_before_start` (6bu.11, 6bu.18). `simulate`, `num()`, `numS()`, `amtEdit` y `mathcheck.py` no cambian. Con datos que se entienden, caben en los topes y no tocan los casos de 6bu.7 a 6bu.9 ni los de 6bu.20 a 6bu.23, todas las cifras dan lo mismo que en la v7.115 (6bu.12 y 6bu.15). No comprobado en iPhone.
 
 ### 6bu.1 · Lo que decidió Wil (13 nov)
 
@@ -5612,7 +5612,7 @@ Fuentes: el informe P038 (`/mnt/project-files/app/p038/p038-vigentes.md`, sobre 
 | b2-7 | 06:23:06Z (cmsg_0133ZathTTJuAGqCPyYETvPGQgZ2ts6TvViiUDf1Fh9tMP) | «Avisar y guardar lo justo»: se avisa y se guarda solo lo que se debe | `wz_budget_all` |
 | b2-5 | 07:23:03Z (cmsg_0133ZathTTJuAGqCPyYETvPG31KQ5wjWj15CuX3EEzSK5K) | «No guardar y avisar» | `ins_bad` (6bu.16) |
 | b1-2 | 07:23:07Z (cmsg_0133ZathTTJuAGqCPyYETvPGPwUNtpp81KSJVYnJFhh7E8) | «Sí, mínimo ₡1» | `ob_err` (ya existe; 6bu.17) |
-| b2-15 | 07:23:17Z (cmsg_0133ZathTTJuAGqCPyYETvPGHoBRwKYazet6KaYU4jr5ya) | «Sí, desde el inicio del plan» | sin texto nuevo (6bu.18) |
+| b2-15 | 07:23:17Z (cmsg_0133ZathTTJuAGqCPyYETvPGHoBRwKYazet6KaYU4jr5ya) | «Sí, desde el inicio del plan» | sin texto aprobado; `date_before_start` propuesto (6bu.18) |
 | b1-3 | 07:23:30Z (cmsg_0133ZathTTJuAGqCPyYETvPG3ozGJLkyUdJmfhhEPmgAqb) | «Sí, en los dos» (Ajustes y la deuda) | `day_range` (6bu.19); la deuda usa `wz_err_due` |
 | b2-14, la fórmula (T1) | 07:25:50Z (cmsg_0133ZathTTJuAGqCPyYETvPGRHKFkSiWPWC79thBAHssMu) | B, «vuelve a lo de antes» (6bu.7) | — |
 | Las horas (T2) | 07:25:57Z (cmsg_0133ZathTTJuAGqCPyYETvPGQZUWstGG6y4n3X3mKHwRYn) | «No guardar y explicar» (6bu.2 d) | `hrs_range` |
@@ -5838,6 +5838,14 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 | `wi_raise_hint` | Escribí un porcentaje entre 1 y 100. | Enter a percentage from 1 to 100. |
 | `wi_surprise_never` | Con un gasto así, el plan no termina con tu pago de ahora. | With an expense like that, the plan won't finish at your current payment. |
 
+**Propuesto por App, espera el visto bueno de Wil** (6bu.18; no hay ningún aviso de fecha en el diccionario: los únicos textos con «fecha» son `f_date`, `yp_more` y `yp_more_cuo`):
+
+| Clave | Español | English |
+|---|---|---|
+| `date_before_start` | Esa fecha es de antes de tu plan. Elegí una desde el {date}. | That date is before your plan started. Pick one from {date} on. |
+
+`{date}` es el inicio del plan con `date_long` («1 de octubre de 2026» / «October 1, 2026»).
+
 - El «150.000» y el «450.000» del español van con punto, y los del inglés con coma, como los aprobó Wil. La app los lee igual (P8 b).
 - **116-Q6 · `rate_big` sin espacio:** Wil votó «¿es {rate} % al año?» con espacio, el texto del plan del 30 set. 6n.2 (su decisión del 13 oct, «sin espacio en todos», confirmada el 4 nov) es la regla de la app, y `pruebas/v798/pct.py` falla si un número va seguido de un espacio y «%». Como 66-Q8, va sin espacio.
 - Los demás avisos ya existen y no cambian: `wz_err_rate` (solo para la tasa vacía), `ob_h_err`, `ob_err`, `yp_yes`, `r_change` y `sh_debt_budget_up` (el aviso de b2-14, aprobado el 13 nov a las 07:23:31Z).
@@ -5846,10 +5854,10 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 
 - **Ninguna cifra cambia para datos que se entienden, caben en los topes y no tocan 6bu.7 a 6bu.9 ni 6bu.20 a 6bu.23.** `num()`, `numS()`, `numK()`, `amtEdit`, `amtOne`, `amtNorm`, `cents`, `cDue`, `dueMin`, `simulate`, `monthPayments` y todas las cuentas siguen iguales: lo nuevo decide si se guarda, cuánto del pago al mes y qué número muestra la fila de Deudas, nunca cómo se lee un número ni cómo cuenta el motor.
 - 6l M (coma de miles al escribir, P8 b, el cero de D3, deshacer de 8e 17 A), 6ah D1, D2 y D3, y 6bk.5 (para lo que llega de archivos y del respaldo).
-- La validación de archivos y del respaldo (`okFile`, `okShared`): sin topes nuevos; solo aprenden `budUp` (6bu.7) y `fix` (6bu.20).
+- La validación de archivos y del respaldo (`okFile`, `okShared`): sin topes nuevos; solo aprenden `budUp` (6bu.7), `fix` (6bu.20) y `startAt` (6bu.18).
 - El teclado (`inputmode="decimal"`, b2-17).
 - De P038 ya no queda nada esperando decisión: b2-12 entra en 6bu.20 y b2-8 a b2-10 en 6bu.21 a 6bu.23.
-- «Stickers ganados se quedan» (spec, línea 161) sigue, con una excepción nueva: corregir el salario, las horas o lo básico a 7 días o menos del cambio anterior quita los stickers que solo daba el error (6bu.20). Un guardado que no pasa no guarda nada, así que tampoco da stickers.
+- «Stickers ganados se quedan» (spec, línea 161) sigue, con una excepción nueva, decisión de App (116-Q20): corregir el salario, las horas o lo básico a 7 días o menos del guardado que dio stickers quita esos stickers, los de ese guardado y nada más (6bu.20). Un guardado que no pasa no guarda nada, así que tampoco da stickers.
 - `mathcheck.py` sigue en verde sin cambios.
 
 ### 6bu.13 · Decisiones de App y del que construye [116-Q] (Wil las puede cambiar)
@@ -5871,17 +5879,20 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 - **116-Q15 (App, abierto).** El pago al mes o lo de más y la póliza llevan el tope al mes aunque la lista de Wil (opción A) no los nombra.
 - **116-Q16 (App).** b2-13 con `dueMin(d)` sin el interés anotado, como «Tus pagos» y Tu plan, solo en la fila de tarjetas, préstamos y «Faltan de anotar» (cambia ahí 6bh.6); el recordatorio del calendario y `cuoRow` siguen con `minUp` (6bh.6).
 - **116-Q18 (App).** b1-2 en otras monedas: el mínimo es 1 en la moneda que sea.
-- **116-Q19 (App).** El inicio del plan de b2-15: el día 1 del mes del dato con fecha más viejo (pagos o ahorro), nunca antes de hace 12 meses; sin datos, el 1 del mes de hoy (6bu.18). La app no guarda otra fecha de inicio.
+- **116-Q19 (App, con lo que pidió la coordinación el 13 nov).** El inicio del plan de b2-15 es el día 1 del mes de `S.startAt`, una fecha nueva que se guarda una vez al terminar la bienvenida o al anotar la primera deuda. Sin ella (datos de antes de la v7.116), el día 1 del mes del pago más viejo, nunca antes de hace 12 meses; sin pagos, el 1 del mes de hoy. Una fecha anterior no se guarda y avisa con `date_before_start`, propuesto (6bu.18).
 - **116-Q17 (App).** Un aviso que frena y sale en el `toast` se queda hasta que la persona cambia ese campo o cierra la hoja (6bu.2 c).
-- **116-Q20 (App).** b2-12, qué es «corregir»: guardar el salario, las horas o lo básico con otro valor a 7 días o menos del cambio anterior de ese mismo dato (6bu.20). Pasados los 7 días es un cambio de verdad y nada se quita (§6h). La otra opción era sin plazo: un aumento de salario habría quitado stickers ganados con pagos.
-- **116-Q21 (App).** b2-12, cómo se quita: callado, sin texto nuevo; la cajita vuelve a estar vacía y el aviso que no salió ya no sale (6at.1). Se queda lo que se ganó antes del error y lo que con el dato corregido igual se cumple. Si después se gana de verdad, se anuncia otra vez.
+- **116-Q20 (App, con lo que pidió la coordinación el 13 nov).** b2-12: solo se quitan los stickers que se ganaron **en el mismo guardado** del salario, las horas o lo básico, y solo si ese dato se corrige a 7 días o menos de ese guardado y con el valor nuevo ya no se cumplen. Los ganados con pagos o por otra cosa nunca se quitan. El plazo de 7 días se queda para que un cambio de verdad meses después (un aumento) no cuente como corrección (6bu.20).
+- **116-Q21 (App).** b2-12, cómo se quita: callado, sin texto nuevo; la cajita vuelve a estar vacía y el aviso que no salió ya no sale (6at.1). Si después se gana de verdad, se anuncia otra vez.
 - **116-Q22 (App).** ¿Y si…?: lo pegado que no se entiende en `wAmt` sigue 6bu.2 b y dice `num_bad` en el resultado; sin topes (no guarda nada); `wi_short` va antes que los avisos del campo (6bu.21).
 - **116-Q23 (App).** Cómo se lee el porcentaje de «Me entra más»: un solo separador, coma o punto, es el decimal; «12,125» es 12.125% (6bu.22).
 - **116-Q24 (App).** b2-10 solo cuando el plan de hoy termina; si no termina, sigue `wi_no_plan` (6bu.23).
+- **116-Q25 (App, con lo que pidió la coordinación el 13 nov).** b1-2 con una deuda de menos de ₡1: se acepta pagar exactamente lo que se debe, al céntimo; lo demás pide ₡1 (6bu.17).
+- **116-Q26 (App).** La bienvenida también dice `day_range` con un día de pago fuera de 1–31 (6bu.19). Wil votó «Sí, en los dos» (Ajustes y la deuda); la tarjeta decía «También serviría en la bienvenida», y eso lo decidió App.
+- **116-Q27 (App).** Las claves nuevas que viajan entre teléfonos (`fix`, `startAt`) no se borran cuando el otro teléfono, en una versión vieja, no las trae (6bu.20, «Cómo viaja»).
 
 ### 6bu.14 · Registro de lo decidido (13 nov)
 
-Ya no quedan preguntas abiertas para esta versión. Queda aquí cómo se decidió cada punto que estuvo abierto.
+Aquí queda cómo se decidió cada punto. Lo que votó Wil va en la primera tabla. Lo que decidió App va abajo, cada uno con su 116-Q (lista completa en 6bu.13), y **Wil lo puede cambiar**. Un texto espera su visto bueno: `date_before_start`, propuesto en 6bu.18 (b2-15).
 
 **Lo votó Wil en tarjetas (13 nov):**
 
@@ -5903,8 +5914,8 @@ Ya no quedan preguntas abiertas para esta versión. Queda aquí cómo se decidi�
 - **Un salario de más de ₡50,000,000** dice `sal_range`, no `num_big` (116-Q10, 6bu.6).
 - **Llevan tope al mes** también el pago al mes o lo de más y la póliza; **no llevan tope** el aguinaldo, «Ya pagué», «Agregué» y «Saqué» del ahorro y «Anotar a mano» (116-Q15, 116-Q8, 6bu.4).
 - **La pregunta de la tasa** usa «Sí» y «Cambiar» y escribe «360%» pegado (116-Q4, 116-Q6, 6bu.5).
-- **b1-2 en otras monedas:** el mínimo es 1 (116-Q18). **El inicio del plan de b2-15** sale de los datos con fecha (116-Q19).
-- **Los stickers de un error de dedo (b2-12):** «corregir» es cambiar el salario, las horas o lo básico a 7 días o menos del cambio anterior; se quitan callados, también si ya se vieron (116-Q20, 116-Q21, 6bu.20).
+- **b1-2 en otras monedas:** el mínimo es 1 (116-Q18). **Una deuda de menos de ₡1** se cierra pagando lo que se debe exacto (116-Q25). **El inicio del plan de b2-15** es `S.startAt` o, sin ella, el mes del pago más viejo; una fecha anterior no se guarda (116-Q19, texto propuesto). **La bienvenida** dice `day_range` (116-Q26).
+- **Los stickers de un error de dedo (b2-12):** se quitan solo los que dio el mismo guardado del dato, si se corrige a 7 días o menos y ya no se cumplen; los de pagos nunca; se quitan callados, también si ya se vieron (116-Q20, 116-Q21, 6bu.20). Las claves nuevas no se borran desde un teléfono viejo (116-Q27).
 - **¿Y si…? (b2-8 a b2-10):** «12,125» se lee 12.125%; lo pegado raro dice `num_bad` en el resultado; sin topes; `wi_short` primero; la frase nueva de b2-10 solo si el plan de hoy termina (116-Q22 a 116-Q24, 6bu.21 a 6bu.23).
 
 ### 6bu.15 · Lo que la prueba tiene que tener (la escribe otro agente, desde este texto)
@@ -5928,7 +5939,7 @@ Base para ver fallar: la v7.115 (`proto/v7116` antes de este spec, @ f6078d4d). 
 14. **La fila de Deudas (b2-13):** con el ejemplo de P038, la fila dice «₡5,084» como Tu plan y «Tus pagos» (la v7.115 dice ₡60,000), y «Sus datos» sigue diciendo ₡60,000. Con ₡100,000 al 20% y mínimo ₡60,000: apenas se anota el pago de ₡60,000 (sin esperar al mes siguiente), la fila dice ₡42,362, lo mismo que Tu plan. Controles: el `.ics` de esa deuda sigue diciendo ₡60,000 (`minUp`, 6bh.6); la fila de una compra a cuotas no cambia; con una cuota de ₡5,072.38 que no pasa de lo que se debe, la fila sigue diciendo ₡5,073 (6bh.6).
 15. **Lo de más que paga todo (b2-7):** con el ejemplo de dos deudas de 6bu.9, ₡5,000,000 de más en el paso 2 → sale `wz_budget_all`, «Siguiente» avanza y `S.budget` queda en ₡1,151,400 (la v7.115 deja ₡5,056,000). Lo mismo en `wMore5` y en `bAmt` (con `toast`). Con el ejemplo de céntimos: el pago queda en ₡604,252; `simulate` con ₡604,252 termina en 1 mes y con ₡604,251 en 2.
 16. **b2-7 con un modelo aparte (regla 10):** un modelo en Python escrito desde 6bu.9 (sin leer el código) calcula «lo que se debe» y se compara con la app en escenarios al azar (por ejemplo 400): de 1 a 5 deudas, con pólizas, saldos y tasas con céntimos, compras a cuotas (en su última cuota y con varias), los dos caminos (bola de nieve y avalancha) y un pago ya anotado este mes. En cada uno: si el modelo da un monto, la app recorta a ese monto, `simulate` termina en el mes 1 con él y no con ₡1 menos; si no da monto, la app no avisa ni recorta.
-17. **Paridad:** las doce claves nuevas (`num_bad`, `num_big`, `rate_big`, `sal_range`, `wz_budget_all`, `ins_bad`, `day_range`, `rate_bad`, `hrs_range`, `wi_amt_hint`, `wi_raise_hint`, `wi_surprise_never`) en ES y EN, con los textos exactos de 6bu.11; `pruebas/v798/pct.py` sigue en verde.
+17. **Paridad:** las doce claves nuevas (`num_bad`, `num_big`, `rate_big`, `sal_range`, `wz_budget_all`, `ins_bad`, `day_range`, `rate_bad`, `hrs_range`, `wi_amt_hint`, `wi_raise_hint`, `wi_surprise_never`; y `date_before_start` cuando Wil lo apruebe) en ES y EN, con los textos exactos de 6bu.11; `pruebas/v798/pct.py` sigue en verde.
 
 **Controles que tienen que pasar (con la v7.115 y con la v7.116):**
 18. **Lo que se entiende sigue igual (6ah D2).** Pegado: «Total a pagar: 12.500», «Saldo: ₡350.000», «Monto 25.000» (los tres del revisor), «Saldo - 12.500», «5M» (se lee 5, como hoy), «650.000», «₡650.000», «¢650.000», «CRC 12.500,00», «12.500,00 colones», «₡350.000.», «60.000,50», «.5», «12.500» con un tabulador antes y un salto de línea después, y «36,48» y «36% anual» en la tasa, «40 horas» en las horas «Otro». `S` queda **idéntico** (JSON) en la v7.115 y en la v7.116, sin aviso.
@@ -5996,26 +6007,67 @@ No comprobado en iPhone: pegar en Safari, el dictado, el `toast` sobre una hoja 
 
   El salario de la bienvenida ya tiene su rango (6bu.6). Los campos donde 0 vale (lo básico, lo de más, el ahorro al mes, el aguinaldo, un saldo en 0 de una deuda ya pagada, 6l g2-A6) no cambian.
 - **Otras monedas (116-Q18):** el mínimo es 1 en la moneda que sea ($1, €1, £1, MX$1).
-- **Ejemplo con cifras:** «0,01» en «Ya pagué» → «Poné un monto mayor que cero.», nada guardado, el mes sigue pendiente (la v7.115 lo guarda y el mes deja de pedir ese pago). «1» → se guarda.
+- **Ejemplo con cifras:** una deuda con ₡100,000 que pagar este mes. «0,01» en «Ya pagué» → «Poné un monto mayor que cero.», no se anota nada y Hoy sigue pidiendo ₡100,000. La v7.115 anota un pago de ₡0,01 (`S.payments` crece), el saldo no cambia y Hoy también sigue pidiendo ₡100,000: el pago no marca el mes, como dice «Hoy» arriba. «1» → se guarda.
+- **Una deuda con menos de ₡1 (decisión de App, 116-Q25):** si el saldo de la deuda es menor que ₡1, en «Ya pagué» y en «Anotar un pago extra» se acepta un monto menor que ₡1 **solo si es exactamente lo que se debe, al céntimo** (lo que la deja en ₡0). Cualquier otro monto menor que ₡1 sale con `ob_err`, como arriba. Sin esto, una deuda de ₡0,40 no se podría cerrar: «Anotar un pago extra» no deja más que el saldo (v7.30) y ₡1 es más. Ejemplo: deuda con ₡0,40 → «0,40» se guarda y la deuda queda en ₡0; «0,30» → `ob_err` (la v7.115 lo guarda); «1» en «Anotar un pago extra» → como hoy, no deja más que el saldo; «1» en «Ya pagué» → se guarda como hoy (lo que pasa del saldo cuenta como intereses).
 - **Límite conocido:** «0,50» se rechaza con un texto que dice «mayor que cero», aunque 0,50 es mayor que cero. Wil eligió reusar el aviso que ya existe.
 - **Lo guardado no se toca:** un pago viejo de ₡0,01 se queda como está.
-- **Prueba (falla con la v7.115):** cada campo de la tabla con «0,01» y «0,99» → no se guarda y sale su aviso; cinco «Anotar un pago extra» de ₡0,01 no dan stickers (`S.earned` igual). Control: «1» se guarda en cada uno; «0» da lo mismo que en la v7.115.
+- **Prueba (falla con la v7.115):** cada campo de la tabla con «0,01» y «0,99» → no se guarda y sale su aviso; en «Ya pagué», con la deuda de ₡100,000 del ejemplo, `S.payments` no crece y Hoy sigue pidiendo ₡100,000; cinco «Anotar un pago extra» de ₡0,01 no dan stickers (`S.earned` igual); con una deuda de ₡0,40, «0,30» en «Ya pagué» y en «Anotar un pago extra» → `ob_err` y nada anotado. Control (pasa con las dos): «1» se guarda en cada uno; «0» da lo mismo que en la v7.115; con la deuda de ₡0,40, «0,40» en «Ya pagué» y en «Anotar un pago extra» se guarda y la deja en ₡0.
 
 ### 6bu.18 · Las fechas de «Ya pagué» y «Anotar un pago extra» empiezan en el inicio del plan (b2-15)
 
-- **Hoy (P038):** una fecha de 1900 en «Ya pagué» guarda el pago y baja el saldo, pero no cuenta para este mes; con el 1 de diciembre de 1900 regala 2 stickers (`s_early`, `s_dec`). «Anotar un pago extra» acepta las mismas fechas.
-- **La regla (Wil, 07:23:17Z, «Sí, desde el inicio del plan»):** el campo de fecha de «Ya pagué» (`pDate`) y el de «Anotar un pago extra» (`xDate`) no dejan elegir una fecha anterior al inicio del plan: el calendario la muestra apagada (`min`). Sin texto nuevo.
-- **«Inicio del plan» (116-Q19):** la app no guarda una fecha de inicio. Se usa lo que ya guarda: **el día 1 del mes del dato con fecha más viejo** (el pago más viejo de `S.payments` o el movimiento más viejo de `S.fund.log`), pero **nunca antes del día 1 del mes de hace 12 meses**. Sin ningún dato con fecha, el día 1 del mes de hoy (así un pago de este mes de antes de armar el plan, `pre`, sigue entrando). En «Ya pagué», si 6bo.6 ya pone un `min` (el 1 del mes de hoy en un adelanto), vale el más tardío de los dos.
-- **Al guardar:** `okDate` ya cambia a hoy una fecha que no vale. Ahora también una anterior al inicio (por ejemplo, escrita con un teclado físico): queda la fecha de hoy, como hoy pasa con una fecha futura.
-- **Ejemplo con cifras:** el pago más viejo es del 15 ago 2026 y hoy es 30 set 2026 → el inicio es el 1 ago 2026. El 31 jul 2026 y el 1 dic 1900 no se pueden elegir; el 1 ago 2026 sí. Sin pagos ni ahorro anotados, el inicio es el 1 set 2026.
-- **Límites conocidos:** quien no anotó nada en meses anteriores no puede anotar ahora un pago de esos meses (el inicio es el 1 del mes de hoy). Un pago viejo con fecha rara (por ejemplo, de 1900, de antes de esta versión) no corre el inicio más atrás de 12 meses. **No comprobado con la rueda de fechas del iPhone**: el `min` de `type="date"` no siempre la limita; `okDate` es la red.
-- **Prueba (falla con la v7.115):** con reloj fijo en el 30 set 2026 y un pago del 15 ago 2026: `pDate` y `xDate` llevan `min="2026-08-01"`; guardar «1900-12-01» escrito por código en el campo deja la fecha de hoy y no da `s_early` ni `s_dec`. Control: el 1 ago 2026 se guarda tal cual; un adelanto sigue con el `min` de 6bo.6.
+- **Hoy (P038):** una fecha de 1900 en «Ya pagué» guarda el pago y baja el saldo, pero no cuenta para este mes. Con el 1 de diciembre de 1900 regala 2 stickers (`s_early`, `s_dec`). «Anotar un pago extra» acepta las mismas fechas.
+- **La regla (Wil, 07:23:17Z, «Sí, desde el inicio del plan»):** el campo de fecha de «Ya pagué» (`pDate`) y el de «Anotar un pago extra» (`xDate`) no dejan elegir una fecha anterior al inicio del plan: el calendario la muestra apagada (`min`). Si una fecha anterior llega igual, no se guarda (abajo).
+
+**«Inicio del plan» (116-Q19, con lo que pidió la coordinación el 13 nov).**
+- **Lo que guarda la app hoy:** ninguna fecha de cuando se armó el plan. En `S` la única fecha suelta es `bkAt`, la de la última copia, y los `id` de `uid()` son al azar.
+- **Lo nuevo:** desde la v7.116 la app guarda `S.startAt` (`AAAA-MM-DD`, con `localISO`). Se escribe **una sola vez**, con lo que pase primero: terminar la bienvenida (`onbFinish`) o anotar la primera deuda (en Armá tu plan o con «Agregar una deuda»). Después no cambia. «Borrar todo» la borra, y los datos de ejemplo la ponen en el día en que se cargan.
+- **El inicio es el día 1 del mes de `S.startAt`.** Así un pago de ese mes hecho antes de empezar (`pre`, 6bo) sigue entrando.
+- **Sin `S.startAt`** (datos de antes de la v7.116 o un archivo viejo): el inicio es el día 1 del mes del pago más viejo de `S.payments`, nunca antes del día 1 del mes de hace 12 meses, para que un pago viejo con una fecha rara (de 1900) no abra todo. Sin pagos, es el día 1 del mes de hoy. Esto se calcula cada vez: no se escribe en `startAt`.
+- **Con un adelanto:** en «Ya pagué», si 6bo.6 ya pone un `min` (el 1 del mes de hoy), vale el más tardío de los dos.
+- **Cómo viaja:** `startAt` va con el respaldo y en el archivo (`SH_KEYS`). Un teléfono en una versión vieja no la borra (116-Q27, 6bu.20 «Cómo viaja»).
+  - `okFile` y `okShared` ignoran una que no sea una fecha `AAAA-MM-DD` o que sea futura, sin rechazar el archivo.
+  - Si dos teléfonos traen fechas distintas, se queda la más vieja. Es un caso aparte en `merge3` para esta clave.
+
+**Una fecha anterior al inicio que llega igual no se guarda.** Puede llegar por la rueda del iPhone, que no siempre respeta `min`, o por un teclado físico.
+- El pago no se anota y la hoja sigue abierta con lo escrito, con el foco en la fecha.
+- Sale `date_before_start` en el `toast` (6bu.2 c), y se queda ahí como dice 116-Q17.
+- **Nunca se cambia callada a hoy.**
+- **El texto es propuesto:** en el diccionario no hay ningún aviso de fecha, así que App propone uno nuevo (6bu.11): «Esa fecha es de antes de tu plan. Elegí una desde el {date}.» Espera el visto bueno de Wil (regla 7).
+
+**Lo que sigue como hoy en `okDate`:** una fecha vacía, mal escrita o futura sigue quedando como la de hoy (línea 167 y 6bo.6). Lo único que cambia es la fecha anterior al inicio.
+
+**Ejemplo con cifras:**
+- **Con `S.startAt`:** el 20 oct 2026, hoy 13 nov 2026 y sin pagos. El inicio es el 1 oct 2026:
+  - un pago del 25 oct se anota, y uno del 5 oct también;
+  - el 30 set no se puede elegir. Si llega igual, sale `date_before_start` con «1 de octubre de 2026» y no se anota nada.
+- **Sin `S.startAt`:** con el pago más viejo del 15 ago 2026 y hoy 30 set 2026, el inicio es el 1 ago 2026.
+
+**Límites conocidos:**
+- Con datos de antes de la v7.116 y sin pagos de meses anteriores, no se puede anotar un pago de esos meses, porque el inicio es el 1 del mes de hoy.
+- **No comprobado con la rueda de fechas del iPhone.**
+
+**Prueba.**
+
+Falla con la v7.115. Con reloj fijo en el 13 nov 2026, `S.startAt` en «2026-10-20» y sin pagos:
+- `pDate` y `xDate` llevan `min="2026-10-01"`, y «2026-10-25» se guarda;
+- «2026-09-30» y «1900-12-01», escritos por código en el campo, no se anotan (`S.payments` queda igual), sale `date_before_start` con «1 de octubre de 2026» y no dan `s_early` ni `s_dec`. La v7.115 los guarda con esa fecha.
+
+`S.startAt` se escribe bien:
+- con reloj fijo, terminar la bienvenida la deja en ese día;
+- anotar la primera deuda en Armá tu plan, sin bienvenida, también;
+- anotar una segunda deuda no la cambia.
+
+Controles:
+- sin `S.startAt`, con un pago del 15 ago 2026 y reloj en el 30 set 2026 → `min="2026-08-01"`;
+- un adelanto sigue con el `min` de 6bo.6;
+- una fecha futura sigue quedando la de hoy;
+- con dos teléfonos en la v7.116, `startAt` se mantiene, y con uno en la v7.115 tampoco se borra (116-Q27).
 
 ### 6bu.19 · El día de pago y el día que toca pagar van del 1 al 31 (b1-3)
 
 - **Hoy (P038):** en Ajustes, «15 y 30» guarda 31, «32» guarda 31, «a» y «0» guardan 1, «15,5» guarda 16, y vacío guarda 1, sin aviso; «Por día» puede bajar (de ₡3,100 a ₡3,000 en el ejemplo de P038). En la hoja de la deuda, «15 y 30» da 31, «a» da 1 y vacío da 1. La bienvenida ya rechaza (6bo.8 a.2), pero con el texto de la deuda.
 - **La regla (Wil, 07:23:30Z, «Sí, en los dos»):** el día se escribe con 1 o 2 cifras, sin nada más, y va del 1 al 31: la misma regla que la bienvenida (`onbDayOk`). Si no, no se guarda nada de esa hoja y sale el aviso; el foco va al campo.
-  - **El día de pago** (Ajustes `sPay` con `setSave('pay')`, «Lo que te llega al mes» `sPay` con `ingSave`, y la bienvenida `onbDay` con `onbNext`): `day_range`, **texto nuevo aprobado**, «El día de pago va del 1 al 31.» / «Your payday goes from 1 to 31.» La bienvenida deja `wz_err_due` y usa este. En Ajustes y en «Lo que te llega al mes» sale en el `toast` (6bu.2 c); en la bienvenida, en `onbErr`.
+  - **El día de pago** (Ajustes `sPay` con `setSave('pay')`, «Lo que te llega al mes» `sPay` con `ingSave`, y la bienvenida `onbDay` con `onbNext`): `day_range`, **texto nuevo aprobado**, «El día de pago va del 1 al 31.» / «Your payday goes from 1 to 31.» La bienvenida deja `wz_err_due` y usa este (decisión de App, 116-Q26: Wil votó Ajustes y la deuda). En Ajustes y en «Lo que te llega al mes» sale en el `toast` (6bu.2 c); en la bienvenida, en `onbErr`.
   - **El día que toca pagar de una deuda** (`dDue` en `debtSave`, `wDue` en `wizRead`): su texto de siempre, `wz_err_due` («El día que toca pagar va del 1 al 31.»), en `dErr` o `wErr`.
 - **«15,5»:** ya no se guarda (hoy da 16): sale el aviso. **Vacío:** en la hoja de la deuda, ya no da 1: sale `wz_err_due` (en Armá tu plan ya salía). En Ajustes, vacío tampoco guarda 1: sale `day_range`.
 - **Sin tocar, nada:** guardar la hoja sin cambiar el día no revisa nada (6bo.8 b.2: guardar el día sin tocarlo sigue contestando «¿Te pagan el 30?»).
@@ -6025,66 +6077,82 @@ No comprobado en iPhone: pegar en Safari, el dictado, el `toast` sobre una hoja 
 
 ### 6bu.20 · Los stickers que dio un error de dedo se quitan al corregirlo (b2-12)
 
-**El problema (P038, b2-12):** con pagos ya anotados, un salario mal escrito baja lo que vale la hora, las horas en casa se disparan y entran de un golpe varios stickers de horas. Al corregir el salario se quedan en el álbum para siempre, por la regla «Stickers ganados se quedan» (línea 161, §6h). Wil, 07:26:47Z: «Se quitan al corregir».
+**El problema (P038, b2-12):** hay pagos anotados y se guarda un salario mal escrito. Ese guardado baja lo que vale la hora, las horas en casa se disparan y entran varios stickers de horas de un golpe. Al corregir el salario, los stickers se quedan en el álbum para siempre por la regla «Stickers ganados se quedan» (línea 161, §6h). Wil, 07:26:47Z: «Se quitan al corregir».
 
-**Qué datos cuentan (116-Q20).** Solo los que se escriben a mano y mueven un sticker sin que la persona haga nada más:
-- el salario (`S.salary`) y las horas (`S.hours`), que cuentan como **un solo dato** porque los dos mueven lo que vale la hora. Mueven los siete stickers de horas, de `h8` a `h2076`;
-- lo básico (`S.essentials`), que mueve los escalones del ahorro `fund1`, `fund2` y `fund3`.
+**Qué se quita (decisión de App, 116-Q20, con lo que pidió la coordinación el 13 nov).** Solo se quitan **los stickers que se ganaron en el mismo guardado del dato que ahora se corrige**. En el ejemplo de P038, el salario «650» da 5 stickers en ese guardado, y al corregirlo se van esos 5. Los stickers ganados con pagos, con el ahorro o por cualquier otro motivo **nunca se quitan**.
 
-No cuentan los pagos ni los movimientos del ahorro, porque ya tienen «Deshacer», que quita lo que dieron. Tampoco cuentan las deudas, el aguinaldo ni el día de pago: no dan stickers por sí solos.
+**Los datos que cuentan:**
+- el salario (`S.salary`) y las horas (`S.hours`), que cuentan como **un solo dato** porque los dos mueven lo que vale la hora. Afectan a los stickers de horas, de `h8` a `h2076`.
+- lo básico (`S.essentials`), que afecta a `fund1`, `fund2` y `fund3`.
 
-**Qué es corregir.** Es guardar uno de esos datos con otro valor **7 días o menos** después del cambio anterior de ese mismo dato. Los días se cuentan entre fechas del teléfono (`localISO`), y el día 7 todavía cuenta.
-- Cuenta cualquier guardado que lo cambie: la bienvenida, Armá tu plan, Ajustes, «Lo que te llega al mes» y la hoja de lo básico.
-- Guardar el mismo valor no es un cambio y no reinicia el plazo.
-- Pasados los 7 días, el valor cuenta como de verdad: un aumento o una baja de salario no quita nada, como hoy (§6h).
+Los pagos y los movimientos del ahorro no cuentan como dato: ya tienen «Deshacer», que quita lo que dieron.
 
-**Cómo se recuerda (116-Q20; el detalle es del que construye).** La app guarda `S.fix = {sal: {at, ids}, ess: {at, ids}}`:
-1. **Cada cambio del dato** pone `at` en la fecha de hoy y `ids` en `[]`.
-2. **Durante 7 días desde `at`**, todo sticker de su grupo que entra en `S.earned` se anota en `ids`, sin importar qué lo dio: el mismo guardado, un pago, un depósito al ahorro o abrir la app.
-3. **Al cambiar otra vez el dato dentro de esos 7 días**, sale de `S.earned` cada sticker de `ids` que **con el valor nuevo ya no se cumple** (`done()` da falso). Los que se siguen cumpliendo se quedan. Después `at` e `ids` empiezan de nuevo, como en el paso 1.
+**Qué es corregir (decisión de App, 116-Q20).** Es guardar ese mismo dato con otro valor **7 días o menos** después del guardado que dio los stickers.
+- Los días se cuentan entre fechas del teléfono (`localISO`), y el día 7 todavía cuenta.
+- Al corregir, de los stickers de aquel guardado sale de `S.earned` cada uno que **con el valor nuevo ya no se cumple** (`done()` da falso). Los que se siguen cumpliendo se quedan.
+- Guardar el mismo valor no es corregir.
 
-**Cómo viaja.** `S.fix` va con el respaldo y en el archivo, como `S.earned`:
-- Está en `SH_KEYS` y, como clave nueva, en `NEW_KEYS`, así que un teléfono con la v7.115 no la borra (6j, syn-09).
-- `okFile` y `okShared` ignoran un `fix` roto sin rechazar el archivo, como `budUp` (6bu.10). Roto es sin fecha, con fecha futura o con ids que no son de su grupo.
-- Un archivo viejo sin `S.fix` no tiene plazo abierto, así que nada se quita hasta el próximo cambio.
+**Por qué hace falta el plazo de 7 días.** Sin plazo, un cambio de verdad que dio stickers en su guardado los perdería en cualquier cambio posterior, aunque pasen meses. Un ejemplo:
+- Con ₡700,000 de capital pagado y un salario de ₡1,000,000, hay 121 h en casa.
+- El salario baja de verdad a ₡600,000. Ahora hay 201 h, y `h173` entra en ese guardado.
+- Seis meses después, sin pagos nuevos, el salario sube a ₡900,000. Quedan 134 h.
+- Sin plazo, ese aumento quitaría `h173`, y eso va contra §6h. Con el plazo, pasados 7 días el guardado cuenta como de verdad y sus stickers se quedan.
+
+**Cómo se recuerda (el detalle es del que construye).** `S.fix = {sal: {at, ids}, ess: {at, ids}}`:
+- En cada guardado que cambia el dato, `at` toma la fecha de hoy, e `ids` toma los stickers de su grupo que ese guardado hizo entrar en `S.earned`. Se calculan en el momento de guardar, como `markGave` hace con los pagos: los que se cumplen y todavía no estaban ganados.
+- Si el guardado no dio stickers, `ids` queda en `[]`.
+- Ningún otro sticker entra en `ids`.
+- Cuando el dato se corrige dentro del plazo, primero se quitan los de `ids` que ya no se cumplen. Después `at` e `ids` se llenan con lo del guardado nuevo.
+
+**Cómo viaja (116-Q27).** `S.fix` va con el respaldo y en el archivo, como `S.earned`.
+- **Lo que no existe todavía:** `NEW_KEYS` está en el spec (l. 1899–1902, de una sección que no se construyó), pero no en la app. Hoy `applyShared` borra toda clave de `SH_KEYS` que el plan que llega no trae. Además, `merge3` de un objeto devuelve `undefined` cuando un lado no tiene la clave y el otro no la cambió. Por eso un teléfono en la v7.115, que sube su plan sin `fix`, se la borraría al de la v7.116.
+- **El mecanismo que se crea ahora:** una lista `NEW_KEYS` en la app, con `fix` y `startAt` (6bu.18). Para esas claves, y solo para esas:
+  - al juntar (`merge3` del plan), que el plan que llega no traiga la clave no cuenta como borrado, y se queda la local;
+  - `applyShared` no la borra si el plan que llega no la trae.
+
+  Para todas las demás claves, lo borrado sigue ganando (6j, syn-08). Es la misma excepción que describe la l. 1902.
+- `okFile` y `okShared` ignoran un `fix` roto sin rechazar el archivo, como `budUp` (6bu.10). Roto es sin fecha, con fecha futura, o con ids que no son de su grupo.
+- Un archivo viejo sin `S.fix` no tiene nada para quitar.
 - «Borrar todo» y los datos de ejemplo lo vacían.
-- Lo que sale de `S.earned` viaja como cualquier otro cambio (6j, lo borrado gana).
+- Lo que sale de `S.earned` viaja como cualquier cambio (lo borrado gana, syn-08). Un teléfono en la v7.115 no lo vuelve a poner: ahí `checkAchievements` solo agrega lo que `done()` cumple, y con el salario corregido no se cumple.
 
-**Lo que ya se vio y lo que se ganó de otra forma (116-Q21).**
-- **Ya visto:** se quita igual y en silencio, sin texto nuevo. La cajita vuelve a «homecoming No. NN» vacía, y el aviso «Logro nuevo» que todavía no había salido ya no sale (6at.1). Si después se gana de verdad, se anuncia otra vez como nuevo.
-- **Ganado antes del error:** nunca entra en `ids`, así que se queda.
-- **Ganado de otra forma durante el error:**
-  - Si con el valor corregido igual se cumple (por ejemplo, los pagos ya llegaron a esas horas), se queda.
-  - Si se cumple solo por el error, se quita, aunque lo haya dado un pago. Ese pago lo sigue teniendo en `gave`, y su «Deshacer» funciona igual aunque ya no lo encuentre en `S.earned`.
-- Los stickers de otros grupos nunca se tocan.
+**Lo que ya se vio (116-Q21).** Se quita igual y en silencio, sin texto nuevo. La cajita vuelve a «homecoming No. NN» vacía, y el aviso «Logro nuevo» que todavía no había salido ya no sale (6at.1). Si después se gana de verdad, se anuncia otra vez como nuevo. Un sticker que ya estaba ganado antes del guardado del error no entra en `ids`, así que se queda.
 
-**Ejemplo con cifras (el de la foto, con el rango de b2-3):**
-- **Antes del error:** salario ₡1,000,000, 173 horas al mes y ₡430,000 de capital pagado. La hora vale ₡5,780.35 y hay 74 h en casa, con `h8` y `h40` ganados.
-- **El error:** escribir «10000», con dos ceros de menos, que entra en el rango de 6bu.6. La hora vale ₡57.80, hay 7,439 h y entran 5 stickers: `h173`, `h346`, `h519`, `h1038` y `h2076`, como en la foto.
-- **Corregir a ₡1,000,000 el mismo día:** vuelven las 74 h, salen esos 5 y se quedan `h8` y `h40`. La v7.115 deja los 7.
+**Ejemplo con cifras (el de la foto, con el rango de b2-3).** «650» ya no entra por 6bu.6, así que se usa «10000».
+- **Antes:** salario ₡1,000,000, 173 horas al mes y ₡430,000 de capital pagado. La hora vale ₡5,780.35, hay 74 h en casa, y `h8` y `h40` están ganados.
+- **El error:** guardar «10000», con dos ceros de menos. La hora vale ₡57.80, hay 7,439 h, y ese guardado da 5 stickers: `h173`, `h346`, `h519`, `h1038` y `h2076`.
+- **Corregir a ₡1,000,000 el mismo día:** salen esos 5, y se quedan `h8` y `h40`. La v7.115 deja los 7.
 - **Corregir a los 8 días:** se quedan los 7 (límite conocido).
+- **Límite conocido, por la decisión de App:** si el error se guarda sin stickers y **después** un pago los da, no se quitan. Por ejemplo: salario «10000» sin nada pagado, y después un pago de ₡5,000, que da 86 h, `h8` y `h40`. Al corregir el salario, las horas bajan a 0.86 h y los dos stickers se quedan.
 
-**Lo básico:** con lo básico en ₡650,000 y ₡700,000 en el ahorro, `fund1` ya está ganado. Escribir 65,000, con un cero de menos: como 700,000 es más que 3 × 65,000, entran `fund2` y `fund3`. Corregir a 650,000 al día siguiente: salen `fund2` y `fund3`, y `fund1` se queda porque ya estaba.
+**Lo básico:** con lo básico en ₡650,000 y ₡700,000 en el ahorro, `fund1` ya está ganado. Guardar 65,000, con un cero de menos, da `fund2` y `fund3` en ese guardado. Corregir a 650,000 al día siguiente los quita, y `fund1` se queda.
 
 **Prueba.** Va con `assert` y reloj fijo.
 
 Casos que fallan con la v7.115:
-1. **El ejemplo de las horas** en «Lo que te llega al mes»:
+1. **El ejemplo de las horas**, en «Lo que te llega al mes»:
    - después del error, `S.earned` tiene los 7;
    - después de corregir, tiene `h8` y `h40` y no los otros 5, y la cajita de `h173` del álbum está vacía;
    - ningún «Logro nuevo» de esos 5 sale después de corregir, ni siquiera uno que esperaba en la fila.
 2. **El ejemplo de lo básico**, en la hoja de lo básico.
-3. **Las horas a la semana:** con el salario bien, cambiar de 40 a 112 da stickers y volver a 40 al día siguiente los quita.
-4. **Dos teléfonos** (`servidor/local.mjs`): el error y la corrección se hacen en A, y B no tiene esos 5 después de juntar.
+3. **Las horas a la semana:** con el salario bien, cambiar de 40 a 112 da stickers en ese guardado, y volver a 40 al día siguiente los quita.
+4. **Dos teléfonos** (`servidor/local.mjs`):
+   - **a.** Los dos en la v7.116: el error y la corrección se hacen en A, y B no tiene esos 5 después de juntar.
+   - **b.** A en la v7.116 y B en la v7.115 (la copia de `f6078d4d`): A guarda el error, B junta y sube su plan, que no trae `fix`, y A junta de nuevo. `S.fix` sigue en A. Si A corrige después, salen los 5 en A, y en B también al juntar. Sin `NEW_KEYS`, este caso falla: A pierde `fix` y no quita nada.
 
 Controles que pasan con las dos versiones:
-5. **El borde del plazo:** corregir el día 7 quita los 5 (este falla con la v7.115); corregir el día 8 no quita nada.
-6. **Un aumento:** con un salario puesto hace 30 días, cambiarlo hoy no quita nada.
-7. **Pagos durante el error:** si los pagos anotados durante el error llegan a 173 h también con el salario bueno, `h173` se queda.
+5. **El borde del plazo:** corregir el día 7 quita los 5 (este caso falla con la v7.115). Corregir el día 8 no quita nada.
+6. **Un cambio de verdad:** el ejemplo de la baja a ₡600,000 y el aumento a ₡900,000 seis meses después. `h173` se queda.
+7. **Lo que dio un pago:** el límite conocido del salario «10000» con un pago de ₡5,000 después. `h8` y `h40` se quedan al corregir.
 8. **Archivos:** uno con `fix` roto se restaura sin quitar nada, y uno sin `fix` también.
-9. **«Deshacer»:** deshacer el pago que dio un sticker ya quitado no falla y no toca otros.
+9. **«Deshacer»:** deshacer un pago después de una corrección quita lo que ese pago dio, como hoy, y no falla.
 
-**Mutantes que atrapa:** sin plazo (falla el 6); quitar todos los del grupo sin mirar `done()` (falla el 7); quitar también los ganados antes del error (falla el 1, por `h8` y `h40`); el día 7 fuera del plazo (falla el 5).
+**Mutantes que atrapa:**
+- sin plazo (falla el 6);
+- quitar también lo que dieron los pagos (falla el 7);
+- quitar todo el grupo sin mirar `done()` (falla el 1, por `h8` y `h40`);
+- el día 7 fuera del plazo (falla el 5);
+- `applyShared` que borra `fix` (falla el 4 b).
 
 ### 6bu.21 · ¿Y si…? sin monto pide el monto (b2-8)
 
