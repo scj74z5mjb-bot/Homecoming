@@ -764,3 +764,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 02:19:54Z (cmsg_0133ZathTTJuAGqCPyYETvPG7VogPi8dd6Xgx8tsDmGkAv), a la pregunta de si se quitaba «Riteve»: «Nop eso no». Riteve se queda (P130).
 - 02:21:27Z, tarjeta «¿Ajustes así, oscuro como las hojas grandes, también de día?» (cmsg_0133ZathTTJuAGqCPyYETvPGVmMH8wcJ5UAkXQjWt9Q5z6): «Sí, así», la recomendada (P127).
 - 02:21:36Z, tarjeta «¿Nombres nuevos para los ejemplos sin marca?» (cmsg_0133ZathTTJuAGqCPyYETvPGAS6FpFBPNA2gmYZoYuDnv6): «Sí, esos tres»: «Préstamo del banco», «Tarjeta de crédito», «Celular» (P130).
+- 02:33:48Z, tarjeta «La app busca el texto «BN informa»… ¿Cuenta como marca?» (cmsg_0133ZathTTJuAGqCPyYETvPGW3KdBZtGarAAfXFs2m9TZn): «No, se queda», la recomendada (P130).
