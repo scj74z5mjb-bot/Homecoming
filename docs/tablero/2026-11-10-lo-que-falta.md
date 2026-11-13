@@ -1,6 +1,6 @@
-# Lo que falta para la beta (13 nov, 04:55Z)
+# Lo que falta para la beta (13 nov, 05:50Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 44 filas.** La puerta se abre con 0.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 43 filas.** La puerta se abre con 0.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.114** (b7c29897, 12 nov 16:09Z).
@@ -21,7 +21,7 @@ P006, P007, P125 (aguinaldo, «Podés ahorrar»), P126 (12 colores con nombres),
 
 ## 3. Te toca a vos
 Ninguna está lista para tarjeta todavía. Antes, cada una necesita algo:
-- K001 y K040 (la quincena cerca del día de pago; matemática): App las mide otra vez en la v7.114, porque la regla de la quincena cambió el 1 nov («Sí, que sumen siempre igual»). Si siguen pasando, te llegan juntas con un ejemplo con cifras.
+- K040 (un pago del 31 con día de pago 30; matemática): App la midió en la v7.114. No es error de cuenta, es la regla escrita; espera tus respuestas a las preguntas 10/11 y 12/13. K001 quedó cerrada: ya no falla desde tu regla del 1 nov («que sumen siempre igual»).
 - P038 (textos de error de la v7.50, unos 17): App revisa cuáles siguen vigentes en la v7.114 y te los trae con fotos, de 4 en 4.
 - P119 (encuesta de la beta): la de beta-prueba es de setiembre. Hay que rehacerla con las dos preguntas del nombre; el texto nuevo necesita tu sí.
 
