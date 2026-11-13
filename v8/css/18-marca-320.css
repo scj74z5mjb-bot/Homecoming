@@ -1,0 +1,4 @@
+/* v8 · bajo 360 px la marca quedaba a 2 px del botón del tema (primerusotest pide 4 o más). Diseño, 13 nov 00:30Z:
+   sin achicar la letra ni las zonas de toque; espacio del dibujo a la palabra 8 px y letras a −.04em. Con eso quedaban 4 px en la bienvenida (con «English»); el diseño pidió entonces la barra a 14 px
+   en vez de 16 bajo 360. Desde 360, igual. */
+@media (max-width:359px){.brand{gap:8px;letter-spacing:-.04em}.brand-bar{padding-left:14px;padding-right:14px}}

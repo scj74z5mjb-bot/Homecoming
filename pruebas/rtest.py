@@ -954,7 +954,7 @@ async def r17(nueva):
         k = f'{W}x{H}_{lang}'
         ctx, pg, errs = await nueva(W=W, H=H, estado=BASE(lang=lang))
         await ir(pg, 'savings')
-        ok_d = await tocar(pg, "document.querySelector('#view [data-action=tour]')", 'tour', 1500)
+        ok_d = await tocar(pg, "document.querySelector('#view [data-action=tour], .brand-bar [data-action=tour]')", 'tour', 1500)
         if ok_d:
             await pg.click('#tourNext'); await quieto(pg, 500, 6000)
         q = await pg.evaluate("""(()=>{const box=__rt.caja,L=__rt.lista(),eb=L?L.querySelector('.eyebrow,h2,h3'):null,fs=__rt.filas(L),f=fs.find(f=>/^(Te llega al mes|What comes in each month|Monthly income)$/i.test(f.label)),T=__rt.total(L);
@@ -1176,7 +1176,7 @@ async def rc7(nueva):
     """(control) Recorrido de Tu plata, paso 1: «Lo que te queda» e ilumina la tarjeta del número."""
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
-    ok_d = await tocar(pg, "document.querySelector('#view [data-action=tour]')", 'tour', 1500)
+    ok_d = await tocar(pg, "document.querySelector('#view [data-action=tour], .brand-bar [data-action=tour]')", 'tour', 1500)
     q = await pg.evaluate("(()=>{const c=__rt.tarjetaArriba(),m=__rt.marco(),a=c?__rt.caja(c):null;return {t:__rt.N((document.getElementById('tourT')||{}).textContent),dentro:!!a&&!!m&&a[0]>=m[0]-1&&a[1]>=m[1]-1&&a[2]<=m[2]+1&&a[3]<=m[3]+1}})()")
     R['paso1'] = q
     R['ok_paso1_lo_que_te_queda'] = ok_d and q['t'] == 'Lo que te queda' and q['dentro']

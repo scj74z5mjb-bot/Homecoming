@@ -82,8 +82,8 @@ async def recorrido(nueva, R, pre, debts, budget, lang='es', puerta=True, mas=No
     otra = None
     if puerta:
         await ir(pg, 'debts'); await pg.evaluate("()=>scrollTo(0,0)")
-        if await pg.locator('#view [data-action=tour]').count():
-            await pg.click('#view [data-action=tour]'); await esperar(pg, 400)
+        if await pg.locator('#view [data-action=tour], .brand-bar [data-action=tour]').count():
+            await pg.click('#view [data-action=tour], .brand-bar [data-action=tour]'); await esperar(pg, 400)
             otra = await leer_pasos(pg)
         R[f'info_{pre}_pasos_con_la_puerta'] = otra
         R[f'ok_control_{pre}_la_puerta_lo_abre'] = bool(otra) and otra[0]['t'] in ('Tu plan', 'Your plan')

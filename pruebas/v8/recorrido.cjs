@@ -43,6 +43,7 @@ const CORRER = async tb => {
   const pasos = []; let guard = 0;
   while (typeof tourI === 'number' && tourI >= 0 && tourI < tourL.length && guard++ < 20) {
     const x = tourL[tourI], el = tourEl(); const p = { i: tourI, t: x.t, sel: x.sel };
+    if (x.t === 'ct_mn1_t' && x.sel !== '#mnTop') { const mn = document.getElementById('mnTop'); p.mn = mn ? mn.innerText.toLowerCase().replace(/\s+/g, ' ') : ''; } // ver abajo
     p.txt = el ? [...new Set(el.innerText.toLowerCase().split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(s => s.length > 1 && s !== '›'))] : [];
     if (!el) p.problema = 'sin elemento';
     else {
@@ -84,7 +85,9 @@ const CORRER = async tb => {
       for (const t of t8) if (!t7.includes(t)) f.push('paso nuevo: ' + t);
       if (t7.join() === t8.join() || !f.length) { if (t7.filter(t => t8.includes(t)).join() !== t8.filter(t => t7.includes(t)).join()) f.push('otro orden: ' + t8.join(' > ')); }
       // lo que la v7 ilumina en un paso tiene que estar dentro de lo que la versión nueva ilumina en ese paso (sin mayúsculas)
-      for (const p of c8) { const q = c7.find(x => x.t === p.t); if (!q) continue; const falta = q.txt.filter(s => !p.txt.includes(s) && !(p.ac && p.ac.includes(s)));
+      for (const p of c8) { const q = c7.find(x => x.t === p.t); if (!q) continue; const falta = q.txt.filter(s => !p.txt.includes(s) && !(p.ac && p.ac.includes(s)) && !(p.mn && p.mn.includes(s)));
+        // p.mn: Tu plata, paso «Lo que te queda» (diseño, 13 nov 00:30Z, opción a): ilumina la franja con el monto; «Por día» y «Hasta tu
+        // día de pago» siguen en #mnTop, justo debajo, sin iluminar. Es una diferencia anotada para que Wilmer la vea con la familia del recorrido.
         if (falta.length) f.push(`paso ${p.t}: ilumina sin ${falta.slice(0, 4).map(s => '«' + s.slice(0, 40) + '»').join(', ')}`); }
       for (const p of c8) if (p.problema) { const q = c7.find(x => x.t === p.t); if (!q || q.problema !== p.problema) f.push(`paso ${p.t}: ${p.problema}` + (q && q.problema ? ` (v7: ${q.problema})` : '')); }
       if (JSON.stringify(e7 && e7.map(x => x.t)) !== JSON.stringify(e8 && e8.map(x => x.t))) f.push('TIPS distinto');

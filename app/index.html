@@ -1571,6 +1571,12 @@ body.set-mode #view .set-rows .door .dl,body.set-mode #view .set-rows .door .che
 /* v8 · «No alcanza por {monto}» en Hoy va en tinta, sin rojo, como en la 7.114 (spec 6e7 y 6q.3: «sin rojo»).
    corredor.css lo pintaba con --cr-red; la maqueta no mostraba ese estado. Lo mide v727test (hoy_short_no_red). */
 #view .cr-hoja .cajita .num.txt{color:var(--cr-ink)}
+
+/* v8 · v8/css/18-marca-320.css */
+/* v8 · bajo 360 px la marca quedaba a 2 px del botón del tema (primerusotest pide 4 o más). Diseño, 13 nov 00:30Z:
+   sin achicar la letra ni las zonas de toque; espacio del dibujo a la palabra 8 px y letras a −.04em. Con eso quedaban 4 px en la bienvenida (con «English»); el diseño pidió entonces la barra a 14 px
+   en vez de 16 bajo 360. Desde 360, igual. */
+@media (max-width:359px){.brand{gap:8px;letter-spacing:-.04em}.brand-bar{padding-left:14px;padding-right:14px}}
 /*v8:css:fin*/
 </style>
 </head>
