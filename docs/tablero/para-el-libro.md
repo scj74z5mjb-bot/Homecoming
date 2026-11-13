@@ -788,3 +788,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:25:50Z a 07:26:52Z, tarjetas de P038 (relayadas por la directora): T1 de b2-14 «vuelve a lo de antes» (B); T2 horas «No guardar y explicar»; T3 tasa «No guardar y explicar»; T4 «Ajustados por moneda»; b2-12 «Se quitan al corregir»; b2-8 «Sí, pedir el monto».
 - 07:26:55Z, tarjeta P038 b2-9: «Sí, de 1 a 100». 07:27:05Z, b2-10: «Sí, culpar al gasto». P038 queda sin preguntas.
 - 07:29:08Z, tarjeta K100 (cmsg_0133ZathTTJuAGqCPyYETvPG5F2s6cLBvjMWhBum8hsovE): «Subir así, arreglar en v7.116», la recomendada.
+- 08:08:10Z, tarjeta del texto de b2-15 (…PAZHwQPFhjx3f318UPF4FG): «Explicar con la fecha».
