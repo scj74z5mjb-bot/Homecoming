@@ -2070,6 +2070,13 @@ body.onb-first #view .onb-reveal .bv-franja .big{margin-bottom:12px}
 @media (max-width:374px){body.onb-first:not(.onb-barrio) .langpill{padding:0 8px}}
 /* bajo 340 px, en español, la marca quedaba a 7,6 px de la zona de toque del tema con −.04em; con −.045em pasa los 8 */
 @media (max-width:339px){.brand{letter-spacing:-.045em}}
+
+/* v8 · v8/css/33-franja-estados.css */
+/* 6v8.8 diferencia 11 · la franja en los estados sin maqueta: Hoy con todo pagado, Tu plata cuando no alcanza y sin lo básico.
+   Mismo orden y color que el resto de la franja (01-corredor): el título donde va el dato, el rótulo debajo, la frase como la línea, el botón al final. */
+#view .cr-heroe .focus-title{order:1;color:var(--cr-on-franja)!important;margin:0 0 8px}
+#view .cr-heroe .focus-body,#view .cr-heroe .fr-body>p.body{order:3;font:400 17px/24px var(--cr-ui);color:var(--cr-on-franja)!important;margin:0!important}
+#view .cr-heroe .fr-body>.btn:not(.wide){order:4}
 /*v8:css:fin*/
 </style>
 </head>
