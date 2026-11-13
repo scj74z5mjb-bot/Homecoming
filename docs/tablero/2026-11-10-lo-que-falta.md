@@ -1,6 +1,6 @@
-# Lo que falta para la beta (13 nov, 22:33Z)
+# Lo que falta para la beta (13 nov, 23:00Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 35 filas.** La puerta se abre con 0.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 34 filas.** La puerta se abre con 0.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.114** (b7c29897, 12 nov 16:09Z).
@@ -47,7 +47,7 @@ No comprobado: nada de la v8 en iPhone ni en Safari; el desenfoque en teléfonos
 - P104 (cajitas): Súper sin cajita ya en la v7.113; falta cerrarla con evidencia.
 
 ## 6. Narrativa y cierre
-- P136 (tiendas): elegiste cuentas personales ya (22:31Z). Te toca pagar US$99 en Apple y US$25 en Google, verificar tu identidad, conseguir un Android y juntar 15 o 16 testers con Android. En paralelo se le pregunta a Google si Homecoming cuenta como finanzas. El documento de P135 ya está.
+- P136 (tiendas): no frena la beta («No, las tiendas van después», 22:58Z). Sigue en paralelo: cuentas personales (US$99 Apple, US$25 Google), tu identidad, un Android y 15 o 16 testers con Android; se le pregunta a Google si Homecoming cuenta como finanzas.
 - Narrativa: P112 (el mensaje) y P119 (encuesta).
 - Cierre: P047 (lo que dejaron abierto los hilos), P010 (tu ensayo y la `beta`), P059 (ronda adversarial, «Mejor cuando todo esté»), P124 (tu revisión externa: K079 a K081 cerradas; falta K082; no hay pregunta).
 
