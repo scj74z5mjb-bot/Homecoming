@@ -36,7 +36,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 45 filas.** En beta-prue
 - P130: quitar de la app los nombres de marca, como «BCR» (02:11Z). App revisa dónde salen. Los nombres nuevos ya los aprobaste; Riteve y «BN informa» se quedan.
 - K098, para la v7.116: en la bienvenida, el logo de arriba deja de ser botón. Dijiste «Sí: que sea solo logo» (03:24Z).
 - P131: en los pagos de la v8, el cuadrito de color pega con el texto de arriba. Lo arregla Diseño; siempre un espacio. Ya está arreglado en la maqueta (de 4 a 12 px); falta en la rama.
-- K099: dentro de Armá tu plan hay una hoja de Ajustes que ningún botón abre. Falta que digás si es un error.
+- K099, para la v7.116: App quita código que nunca se usa (abrir Ajustes desde Armá tu plan, donde el engranaje está escondido como aprobaste). No se ve.
 - K067, K074, K076, K077 y K078 no van en la v7.114 (lo decidió App). K075 (el ₡1) cerrada: la app estaba bien y la prueba era vieja.
 
 ## Diseño, Narrativa y cierre
