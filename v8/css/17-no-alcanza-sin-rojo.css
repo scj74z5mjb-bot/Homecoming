@@ -1,0 +1,3 @@
+/* v8 · «No alcanza por {monto}» en Hoy va en tinta, sin rojo, como en la 7.114 (spec 6e7 y 6q.3: «sin rojo»).
+   corredor.css lo pintaba con --cr-red; la maqueta no mostraba ese estado. Lo mide v727test (hoy_short_no_red). */
+#view .cr-hoja .cajita .num.txt{color:var(--cr-ink)}

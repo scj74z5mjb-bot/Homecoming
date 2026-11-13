@@ -1566,6 +1566,11 @@ body.set-mode #view .set-rows .door .dl,body.set-mode #view .set-rows .door .che
 .sheet,.sheet.full{padding-left:var(--cr-hoja-lado);padding-right:var(--cr-hoja-lado)}
 .sheet.full .full-bar,.bg-pk{margin-left:calc(-1 * var(--cr-hoja-lado));margin-right:calc(-1 * var(--cr-hoja-lado))}
 .sheet.kb .kb-pie,.sheet.kb .bg-sum{margin-left:calc(-1 * var(--cr-hoja-lado));margin-right:calc(-1 * var(--cr-hoja-lado));padding-left:var(--cr-hoja-lado);padding-right:var(--cr-hoja-lado)}
+
+/* v8 · v8/css/17-no-alcanza-sin-rojo.css */
+/* v8 · «No alcanza por {monto}» en Hoy va en tinta, sin rojo, como en la 7.114 (spec 6e7 y 6q.3: «sin rojo»).
+   corredor.css lo pintaba con --cr-red; la maqueta no mostraba ese estado. Lo mide v727test (hoy_short_no_red). */
+#view .cr-hoja .cajita .num.txt{color:var(--cr-ink)}
 /*v8:css:fin*/
 </style>
 </head>

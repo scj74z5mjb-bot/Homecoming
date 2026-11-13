@@ -133,7 +133,7 @@ async def main():
     # 6) inglés
     ctx,pg,errs=await nueva()
     await pg.evaluate("S.lang='en';save();render()"); await w(pg)
-    R['english_tab']=await pg.evaluate("document.querySelector('.tab.on').lastChild.textContent.trim()==='Money'")&('Per day' in await pg.inner_text('#mnTop'))&('Per week' not in await pg.inner_text('#mnTop'))   # v7.66 · 6o.1: antes «Per week»
+    R['english_tab']=await pg.evaluate("document.querySelector('.tab.on').lastChild.textContent.trim()==='Money'")&('per day' in (await pg.inner_text('#mnTop')).lower())&('per week' not in (await pg.inner_text('#mnTop')).lower())   # v7.66 · 6o.1: antes «Per week»; v8 (6v8.4): el rótulo va en mayúsculas, se compara sin ellas
     R['errors_en']=errs; await ctx.close()
     await b.close()
   print(json.dumps(R,ensure_ascii=False,indent=0))
