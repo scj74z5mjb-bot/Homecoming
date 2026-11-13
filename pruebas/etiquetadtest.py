@@ -35,7 +35,11 @@ async def main():
                     await pg.wait_for_timeout(1500)
                     r = await pg.evaluate(MIDE); r['errores'] = errs
                     esperado = 'abajo' if W == 320 else 'al_lado'
-                    r['ok'] = bool(r.get('texto')) and r.get(esperado) and r['lineas'] == 2 and r['dentro_tarjeta'] and r['dentro_pantalla'] and r['dentro_iluminado'] is True and (W == 320 or abs(r['dy_centro']) <= 1.5) and not r['con_dibujo'] and r['linea_abajo_visible'] == (W != 320) and not r['desborde'] and not errs
+                    # v8 (6v8.4, el monto más chico): la regla de 6l J es «a la derecha si cabe; si no, abajo». En la 7.114 a 320 nunca cabía;
+                    # en la v8 un monto corto cabe a la derecha a 320. Se acepta cualquiera de las dos formas a 320, cada una completa.
+                    if W == 320 and r.get('al_lado') and not r.get('abajo'): esperado = 'al_lado'
+                    abajo_ = esperado == 'abajo'
+                    r['ok'] = bool(r.get('texto')) and r.get(esperado) and r['lineas'] == 2 and r['dentro_tarjeta'] and r['dentro_pantalla'] and r['dentro_iluminado'] is True and (abajo_ or abs(r['dy_centro']) <= 1.5) and not r['con_dibujo'] and r['linea_abajo_visible'] == (not abajo_) and not r['desborde'] and not errs
                     if SHOTS: os.makedirs(SHOTS, exist_ok=True); await pg.screenshot(path=f'{SHOTS}/d-{W}-{lang}-{presu}.png')
                     k = f'{W}-{lang}-{presu}'; R[k] = r; ok &= bool(r['ok'])
                     await ctx.close()
