@@ -1,6 +1,6 @@
-# Lo que falta para la beta (13 nov, 03:36Z)
+# Lo que falta para la beta (13 nov, 03:55Z)
 
-Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 44 filas.** En beta-prueba ya está la v7.114 (b7c29897, 12 nov 16:09Z); lo de abajo sobre «qué falta para subirla» quedó viejo. Las filas de la v7.114 se cierran con tu prueba en el cel. La v8 empieza en la rama claude/v8 (dijiste «si», 20:10Z).
+Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 45 filas.** En beta-prueba ya está la v7.114 (b7c29897, 12 nov 16:09Z); lo de abajo sobre «qué falta para subirla» quedó viejo. Las filas de la v7.114 se cierran con tu prueba en el cel. La v8 empieza en la rama claude/v8 (dijiste «si», 20:10Z).
 
 ## La v7.114: qué ya trae
 - P006 «¿Ya pagaste?» (título Q, 6 textos, F1, 6bo.7 y K2a).
@@ -35,7 +35,8 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 44 filas.** En beta-prue
 - K097, para la v7.116: en Armá tu plan, si elegís el camino que no es el sugerido y volvés con «< Atrás», el botón lleno es el sugerido. Lo que elegiste no se pierde; solo se ve mal. Dijiste que es error: «Sí, error: lleno el mío» (02:12Z).
 - P130: quitar de la app los nombres de marca, como «BCR» (02:11Z). App revisa dónde salen. Los nombres nuevos ya los aprobaste; Riteve y «BN informa» se quedan.
 - K098, para la v7.116: en la bienvenida, el logo de arriba deja de ser botón. Dijiste «Sí: que sea solo logo» (03:24Z).
-- P131: en los pagos de la v8, el cuadrito de color pega con el texto de arriba. Lo arregla Diseño; siempre un espacio.
+- P131: en los pagos de la v8, el cuadrito de color pega con el texto de arriba. Lo arregla Diseño; siempre un espacio. Ya está arreglado en la maqueta (de 4 a 12 px); falta en la rama.
+- K099: dentro de Armá tu plan hay una hoja de Ajustes que ningún botón abre. Falta que digás si es un error.
 - K067, K074, K076, K077 y K078 no van en la v7.114 (lo decidió App). K075 (el ₡1) cerrada: la app estaba bien y la prueba era vieja.
 
 ## Diseño, Narrativa y cierre
