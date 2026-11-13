@@ -1,0 +1,26 @@
+/* 6v8.1 fila 26 (Wil 13 nov 15:42:12Z «Anotar en la barra», 15:42:16Z «Sin círculo», 15:42:24Z «Nombres propuestos»; PASE fila 25).
+   Copia de lugar.css del hilo de diseño (tanda3/anotar-lugar, el de las 07:28Z, medido en MEDIDAS-anotar-lugar.md sección 13), con lo que se votó:
+   data-lugar=barra y data-lugar-circulo=sin (los pone v8/js/11-anotar.js). Fuera lo que no se votó: el círculo albaricoque o de tinta, el aro,
+   la fila de Hoy y el radio de 12 px de la pestaña elegida. Ningún color nuevo: el rótulo usa la letra y el color de los rótulos de las pestañas. */
+/* lo que sale de la vista sigue en la página, escondido (la fila de la hoja lo toca) */
+html[data-lugar] #view .lg-oculto{display:none!important}
+html[data-lugar] nav.tabs .in{grid-template-columns:repeat(2,minmax(min-content,1fr)) auto repeat(2,minmax(min-content,1fr));column-gap:var(--lg-col,8px);align-items:end}
+/* el dibujo de cada pestaña y su rótulo: 8 px */
+html[data-lugar] nav.tabs .tab{gap:8px;white-space:nowrap;padding-left:var(--lg-pad,4px);padding-right:var(--lg-pad,4px)}
+/* el botón «Anotar»: no es pestaña, nunca queda «on» */
+html[data-lugar] nav.tabs .tab.lg-anotar{gap:var(--lg-gap,6px);padding:0 0 6px;background:none!important;color:inherit;min-width:48px;cursor:pointer}
+html[data-lugar] nav.tabs .lg-anotar .lg-circ{display:grid;place-items:center;width:var(--lg-circ,48px);height:var(--lg-circ,48px);border-radius:999px;background:var(--cr-apri);color:var(--cr-on-apri);flex:none}
+html[data-lugar] nav.tabs .lg-anotar .lg-circ svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Hoy con un solo acceso redondo: el círculo queda solo, centrado */
+html[data-lugar] #view .cr-accesos.lg-uno{grid-template-columns:minmax(0,1fr);max-width:180px}
+html[data-lugar] #view .cr-accesos.lg-vacio{display:none}
+/* sin círculo: «Anotar» con el peso de las pestañas; el dibujo a 22 px, trazo 1,6, en la tinta de las pestañas sin elegir; 8 px al rótulo; misma línea de base */
+html[data-lugar][data-lugar-circulo=sin] nav.tabs .tab.lg-anotar{gap:8px;padding:6px var(--lg-pad,4px) 5px;min-width:44px}
+html[data-lugar][data-lugar-circulo=sin] nav.tabs .lg-anotar .lg-circ{width:22px;height:22px;background:none!important;color:inherit;border-radius:0;box-shadow:none!important}
+html[data-lugar][data-lugar-circulo=sin] nav.tabs .lg-anotar .lg-circ svg{width:22px;height:22px;stroke-width:1.6}
+/* la píldora de la pestaña elegida con aire: cada columna mide su contenido y el sobrante se reparte; 9 px de relleno a cada lado de una pestaña
+   (8,25 bajo 340 px, con la barra a 4 px de relleno a los lados), 44 px de ancho como mínimo; «Anotar» lleva 8 px a cada lado. Letra de 12 px, sin cortar. */
+html[data-lugar] nav.tabs .in{grid-template-columns:repeat(5,auto);justify-content:space-between;column-gap:0}
+html[data-lugar] nav.tabs .tab{padding-left:var(--lg-pp,9px);padding-right:var(--lg-pp,9px);min-width:44px}
+html[data-lugar] nav.tabs .tab.lg-anotar.lg-anotar{padding-left:8px;padding-right:8px}
+@media (max-width:339px){html[data-lugar]{--lg-pp:8.25px}html[data-lugar] nav.tabs{padding-left:4px;padding-right:4px}}

@@ -1,26 +1,34 @@
-/* 6v8.1 fila 23 · Un solo «Anotar» en Hoy, como atajo (Wil 13 nov 03:28:27Z; tarjeta «Atajo ya, repetidos después» 03:29:46Z).
-   Sale de anotar.js del hilo de diseño (tanda2/anotar), con dos cambios para la app: los dos textos nuevos van al diccionario (an_door, an_h;
-   regla 7, paridad ES/EN) y el acceso se arma en el mismo render (window.__v8runs), no un cuadro después.
-   (1) En Hoy, el acceso «Anotar un pago extra» se esconde (sigue en la página: la fila lo toca) y a su lado va una copia con el mismo dibujo que dice «Anotar».
-   (2) «Anotar» abre una hoja que sube desde abajo, «¿Qué querés anotar?», con una fila por acción que existe en ese estado; cada rótulo es el texto
-       exacto de su botón de hoy (t()) y la línea chica es un texto que ya existe o el nombre de la deuda (con esc(), regla 6).
-   (3) Tocar una fila cierra la hoja del todo y después toca el botón de verdad, en Hoy o en su pestaña: nunca una hoja encima de otra (fila 19). */
+/* 6v8.1 fila 26 · «Anotar» en la barra de abajo, sin círculo y con los nombres propuestos (Wil 13 nov 15:42:12Z, 15:42:16Z y 15:42:24Z; PASE fila 25).
+   Cambia la fila 23 (antes: un acceso «Anotar» en Hoy). Sale de lugar.js del hilo de diseño (tanda3/anotar-lugar, data-lugar=barra,
+   data-lugar-circulo=sin, data-lugar-nombres=propuestos), con tres cambios para la app: los textos van al diccionario (an_door, an_h, an_yearly,
+   an_hand; regla 7, paridad ES/EN), lo que se pinta pasa con esc() (regla 6) y todo se arma en el mismo render (window.__v8runs), no un cuadro después.
+   (1) La barra lleva cinco lugares: Hoy, Deudas, Anotar, Tu plata, Progreso. «Anotar» es un botón sin data-action: nunca queda elegido,
+       no cambia de pantalla y abre la hoja «¿Qué querés anotar?» desde cualquier pestaña.
+   (2) Salen de la vista (siguen en la página, escondidos: la fila los toca) el acceso redondo «Anotar un pago extra» de Hoy y la fila
+       «Anotar a mano» de Tu plata. «Agregué» y «Usé» de Progreso se quedan.
+   (3) Qué filas salen se calcula con los datos, no con la pantalla: pay = un pago del mes sin pagar (monthPayments, lo mismo de la tarjeta de Hoy) ·
+       extra = S.debts.some(liveName) (la condición del acceso de Hoy) · yearly = gastos del año · hand = bgState().card · ess, add y use = siempre.
+   (4) Tocar una fila cierra la hoja del todo, va a la pestaña de su botón y lo toca: nunca una hoja encima de otra (fila 19). */
 (function(){
-  try{ Object.assign(I18N.es,{an_door:'Anotar',an_h:'¿Qué querés anotar?'}); Object.assign(I18N.en,{an_door:'Log',an_h:'What do you want to log?'}); }catch(e){}
+  const R=document.documentElement.dataset; R.lugar='barra'; R.lugarCirculo='sin'; R.lugarNombres='propuestos';
+  try{ Object.assign(I18N.es,{an_door:'Anotar',an_h:'¿Qué querés anotar?',an_yearly:'Pagué un gasto del año',an_hand:'Anotar un gasto'});
+       Object.assign(I18N.en,{an_door:'Log',an_h:'What do you want to log?',an_yearly:'I paid a yearly expense',an_hand:'Log an expense'}); }catch(e){}
   const q=s=>document.querySelector(s);
   const esperar=(fn,ms)=>new Promise(res=>{ const t0=Date.now(); (function p(){ const x=fn(); if(x||Date.now()-t0>(ms||3000)) return res(x); setTimeout(p,60); })(); });
+  // el dibujo aprobado del acceso («Anotar un pago extra» de corredor.js): círculo con «+»
+  const DIBUJO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>';
   // [clave, rótulo, línea chica, ¿sale?, pestaña donde vive el botón, selector del botón de hoy]
   const FILAS=()=>{
-    const pay=q('#view .pila [data-action=pay]'); const d=pay&&(S.debts||[]).find(x=>x.id===pay.dataset.id);
+    let next=null; try{ next=monthPayments().filter(x=>!x.paid)[0]||null; }catch(e){}
     const card=(()=>{ try{ return typeof bgState==='function'&&!!bgState().card; }catch(e){ return false; } })();
     return [
-      ['pay',t('paid_btn'),d?d.name:'',!!pay,'today','#view .pila [data-action=pay]'],
-      ['extra',t('extra_door'),'',!!q('#view [data-action=extra]'),'today','#view [data-action=extra]'],
-      ['yearly',t('yv_paid_btn'),t('eb_yearly'),!!(S.yearly&&S.yearly.length),'savings','#view [data-action=yr-list]'],
-      ['hand',t('pf_hand'),'',card,'savings','#view [data-action=pf-hand]'],
+      ['pay',t('paid_btn'),next?next.d.name:'',!!next,'today','#view .pila [data-action=pay]'],
+      ['extra',t('extra_door'),'',(S.debts||[]).some(d=>liveName(d)),'today','#view [data-action=extra]'],
+      ['yearly',t('an_yearly'),'',!!(S.yearly&&S.yearly.length),'savings','#view [data-action=yr-list]'],
+      ['hand',t('an_hand'),'',card,'savings','#view [data-action=pf-hand]'],
       ['ess',S.essentials>0?t('st_ess_t'):t('until_add_ess'),'',true,'savings','#view [data-action=ess]'],
-      ['add',t('sav_add'),t('eb_fund'),true,'progress','#view [data-action=fund][data-k=add]'],
-      ['use',t('sav_use'),t('eb_fund'),true,'progress','#view [data-action=fund][data-k=use]'],
+      ['add',t('sh_fund_add'),'',true,'progress','#view [data-action=fund][data-k=add]'],
+      ['use',t('sh_fund_use'),'',true,'progress','#view [data-action=fund][data-k=use]'],
     ];
   };
   function hoja(){
@@ -35,20 +43,28 @@
     const b=await esperar(()=>tab===f[4]&&q(f[5]));
     if(b) b.click();
   }
-  function acceso(){
-    const A=q('#view .cr-accesos'); if(!A) return;
-    const ex=A.querySelector('.door[data-action=extra]'); if(!ex) return;
-    ex.classList.add('an-oculto'); ex.setAttribute('aria-hidden','true'); ex.tabIndex=-1;
-    let c=A.querySelector('[data-an-acceso]');
-    if(!c){ c=ex.cloneNode(true); c.removeAttribute('data-action'); c.removeAttribute('aria-hidden'); c.removeAttribute('tabindex'); c.classList.remove('an-oculto'); c.dataset.anAcceso='1'; ex.after(c); }
-    const dl=c.querySelector('.dl'); if(dl&&dl.textContent!==t('an_door')) dl.textContent=t('an_door');
+  const ocultar=el=>{ if(!el||el.classList.contains('lg-oculto')) return; el.classList.add('lg-oculto'); el.setAttribute('aria-hidden','true'); el.tabIndex=-1; };
+  function barra(){
+    const nav=q('#nav'); if(!nav) return;
+    const d=nav.querySelector('[data-tab=debts]'); if(!d) return;
+    let b=nav.querySelector('[data-lg-anotar]');
+    if(!b){ b=document.createElement('button'); b.type='button'; b.className='tab lg-anotar'; b.dataset.lgAnotar='1';
+      b.innerHTML=`<span class="lg-circ" aria-hidden="true">${DIBUJO}</span><span class="lg-dl"></span>`; }
+    if(d.nextElementSibling!==b) d.after(b);
+    const dl=b.querySelector('.lg-dl'); if(dl.textContent!==t('an_door')) dl.textContent=t('an_door');
+  }
+  function pantalla(){
+    barra();
+    ocultar(q('#view [data-action=extra]'));          // Hoy: el acceso redondo «Anotar un pago extra»
+    const A=q('#view .cr-accesos');
+    if(A){ const n=A.querySelectorAll('.door:not(.lg-oculto)').length; A.classList.toggle('lg-uno',n===1); A.classList.toggle('lg-vacio',n===0); }
+    ocultar(q('#view [data-action=pf-hand]'));        // Tu plata: «Anotar a mano»
   }
   document.addEventListener('click',e=>{
-    const a=e.target.closest&&e.target.closest('[data-an-acceso]'); if(a){ hoja(); return; }
+    const a=e.target.closest&&e.target.closest('[data-lg-anotar]'); if(a){ hoja(); return; }
     const f=e.target.closest&&e.target.closest('#sheet .an-fila'); if(f) ir(f.dataset.an);
   });
-  (window.__v8runs=window.__v8runs||[]).push(acceso); // 06-render-al-momento.js lo corre al terminar render()
-  // la primera pintura de la app pasa antes de que cargue esta capa: también un cuadro después de cada cambio de la página (como corredor)
-  let pend=false; new MutationObserver(()=>{ if(pend) return; pend=true; requestAnimationFrame(()=>{ pend=false; acceso(); }); }).observe(document.body,{childList:true,subtree:true});
-  acceso();
+  (window.__v8runs=window.__v8runs||[]).push(pantalla); // 06-render-al-momento.js lo corre al terminar render()
+  let pend=false; new MutationObserver(()=>{ if(pend) return; pend=true; requestAnimationFrame(()=>{ pend=false; pantalla(); }); }).observe(document.body,{childList:true,subtree:true});
+  pantalla();
 })();
