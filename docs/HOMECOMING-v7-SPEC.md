@@ -5549,12 +5549,12 @@ Fuentes: el informe P038 (`/mnt/project-files/app/p038/p038-vigentes.md`, sobre 
 |---|---|---|---|
 | b1-1 y b2-1 (una sola decisión) | 06:16:14Z | «No guardar y avisar» | `num_bad` |
 | b2-2, el tope | 06:16:45Z | un tope de ₡50.000.000 al mes | `num_big` |
-| b2-2, el alcance | 06:23:14Z | opción A: al mes, ₡50.000.000 (el salario, lo básico, la cuota o el mínimo y el ahorro); saldos y gastos del año, ₡5.000.000.000, con el mismo aviso | `num_big` |
+| b2-2, el alcance | 06:23:14Z (cmsg_0133ZathTTJuAGqCPyYETvPG6RsBhnJPfEQnQdz1fiGH7U) | «Al mes; saldos hasta ₡5.000 millones», opción A: al mes, ₡50.000.000 (el salario, lo básico, la cuota o el mínimo y el ahorro); saldos y gastos del año, ₡5.000.000.000, con el mismo aviso | `num_big` |
 | b2-6 | 06:16:51Z | «Sí, preguntar» con la tasa de más de 100% | `rate_big` |
-| b2-14 | 06:22:39Z | «B2-14 que lo corrija pero que le digan al usuario» | espera la tarjeta del texto (6bu.14, punto 1) |
-| b2-3 | entre 06:22 y 06:23Z (la hora exacta y sus palabras no vinieron en el pase; quien tenga la tarjeta las agrega aquí) | el salario va de ₡10.000 a ₡50.000.000; fuera de eso no se guarda | `sal_range` |
-| b2-13 | entre 06:22 y 06:23Z (igual) | la fila de Deudas dice lo mismo que Hoy y «Tus pagos» | sin texto nuevo |
-| b2-7 | entre 06:22 y 06:23Z (igual) | se avisa y se guarda solo lo que se debe | `wz_budget_all` |
+| b2-14 | 06:22:38Z (cmsg_0133ZathTTJuAGqCPyYETvPG53ehexwYwNU75v9bSRYbS8) | «B2-14 que lo corrija pero que le digan al usuario» | espera la tarjeta del texto (6bu.14, punto 1) |
+| b2-3 | 06:22:15Z (cmsg_0133ZathTTJuAGqCPyYETvPG6m2nfULqPPk9EaYN39Gwpc) | «De ₡10.000 a ₡50.000.000»: el salario va de ₡10.000 a ₡50.000.000; fuera de eso no se guarda | `sal_range` |
+| b2-13 | 06:22:51Z (cmsg_0133ZathTTJuAGqCPyYETvPG7DVMEELo3YNpZT7a2hmYjs) | «Sí, igual en todas»: la fila de Deudas dice lo mismo que Hoy y «Tus pagos» | sin texto nuevo |
+| b2-7 | 06:23:06Z (cmsg_0133ZathTTJuAGqCPyYETvPGQgZ2ts6TvViiUDf1Fh9tMP) | «Avisar y guardar lo justo»: se avisa y se guarda solo lo que se debe | `wz_budget_all` |
 
 Los textos, en 6bu.11. El de `rate_big` va sin espacio antes del «%» (6n.2; 116-Q6).
 
