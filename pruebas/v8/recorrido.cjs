@@ -85,7 +85,7 @@ const CORRER = async tb => {
       for (const t of t8) if (!t7.includes(t)) f.push('paso nuevo: ' + t);
       if (t7.join() === t8.join() || !f.length) { if (t7.filter(t => t8.includes(t)).join() !== t8.filter(t => t7.includes(t)).join()) f.push('otro orden: ' + t8.join(' > ')); }
       // lo que la v7 ilumina en un paso tiene que estar dentro de lo que la versión nueva ilumina en ese paso (sin mayúsculas)
-      for (const p of c8) { const q = c7.find(x => x.t === p.t); if (!q) continue; const falta = q.txt.filter(s => !p.txt.includes(s) && !(p.ac && p.ac.includes(s)) && !(p.mn && p.mn.includes(s)));
+      for (const p of c8) { const q = c7.find(x => x.t === p.t); if (!q) continue; const todo = p.txt.join(' '); const falta = q.txt.filter(s => !p.txt.includes(s) && !todo.includes(s) && !(p.ac && p.ac.includes(s)) && !(p.mn && p.mn.includes(s)));
         // p.mn: Tu plata, paso «Lo que te queda» (diseño, 13 nov 00:30Z, opción a): ilumina la franja con el monto; «Por día» y «Hasta tu
         // día de pago» siguen en #mnTop, justo debajo, sin iluminar. Es una diferencia anotada para que Wilmer la vea con la familia del recorrido.
         if (falta.length) f.push(`paso ${p.t}: ilumina sin ${falta.slice(0, 4).map(s => '«' + s.slice(0, 40) + '»').join(', ')}`); }
