@@ -62,6 +62,9 @@ const FUERA = (() => {
   return new Set(LISTA_TODA.filter(t => (t.estado === 'hecho' || t.estado === 'descartado') && fechaDe[t.id] && fechaDe[t.id] < LIMITE && !conUnidas.has(t.id)).map(t => t.id));
 })();
 const LISTA = LISTA_TODA.filter(t => !FUERA.has(t.id));
+// Tarjeta de ejemplo: la primera de Por hacer que no usan las otras pruebas (antes era K001, fija; se cerró el 13 nov y la prueba se cayó).
+const FIJA = (LISTA.find(t => t.col === 'por-hacer' && !['K040', 'P059'].includes(t.id)) || {}).id;
+if (!FIJA) { console.log('FALLA no hay tarjeta en Por hacer para la prueba'); process.exit(2); }
 const EXP = esperados(LISTA);
 const NOMBRE = { 'por-hacer': 'Por hacer', 'en-curso': 'En curso', 'despues': 'Después', 'hecho': 'Hecho', 'no-lo-quiero': 'Ya no lo quiero' };
 const ORDEN = Object.keys(NOMBRE);
@@ -260,7 +263,7 @@ async function contraste(page) {
     if (W === 440) {
       const y = await page.evaluate(() => document.querySelector('.card').getBoundingClientRect().top + scrollY);
       ok('C7) la primera tarjeta empieza antes de y=260 (440)', y < 260, { y: Math.round(y) });
-      await page.click('.card[data-id="K001"]');
+      await page.click('.card[data-id="' + FIJA + '"]');
       await page.waitForSelector('#velo:not([hidden])');
       const b2 = await botones(page, W);
       ok('h) botones del detalle enteros, de 40 px o más (440)', b2.malos.length === 0, b2);
@@ -308,18 +311,18 @@ async function contraste(page) {
     await ctx.close();
   }
   {
-    const seed = { K001: { col: 'no-lo-quiero', desde: 'por-hacer', at: '2026-10-29T12:00:00.000Z', nota: 'ya no va' } };
+    const seed = { [FIJA]: { col: 'no-lo-quiero', desde: 'por-hacer', at: '2026-10-29T12:00:00.000Z', nota: 'ya no va' } };
     const { ctx, page, errores } = await abrir(browser, T, { seed });
-    ok('e) con la base sembrada, K001 sale en Ya no lo quiero', (await colDe(page, 'K001')) === 'no-lo-quiero');
-    const marca = await page.evaluate(() => { const m = document.querySelector('.card[data-id="K001"] .mov'); return m && m.textContent; });
-    ok('e) K001 lleva la marquita', marca === 'movida, falta anotarla', marca);
-    await abrirDetalle(page, 'K001');
+    ok('e) con la base sembrada, ' + FIJA + ' sale en Ya no lo quiero', (await colDe(page, FIJA)) === 'no-lo-quiero');
+    const marca = await page.evaluate((f) => { const m = document.querySelector('.card[data-id="' + f + '"] .mov'); return m && m.textContent; }, FIJA);
+    ok('e) ' + FIJA + ' lleva la marquita', marca === 'movida, falta anotarla', marca);
+    await abrirDetalle(page, FIJA);
     ok('A2) el detalle muestra la nota guardada', (await page.textContent('#hoja')).includes('ya no va'));
     await page.click('#hoja [data-mover="por-hacer"]');
     await page.waitForTimeout(150);
     const L = await ops(page);
-    ok('f) devolver K001 a Por hacer borra el documento', L.some(x => x.op === 'delete' && x.path === 'movidas/K001'), L);
-    ok('f) K001 vuelve a Por hacer y sin marquita', (await colDe(page, 'K001')) === 'por-hacer' && !(await page.$('.card[data-id="K001"] .mov')));
+    ok('f) devolver ' + FIJA + ' a Por hacer borra el documento', L.some(x => x.op === 'delete' && x.path === 'movidas/' + FIJA), L);
+    ok('f) ' + FIJA + ' vuelve a Por hacer y sin marquita', (await colDe(page, FIJA)) === 'por-hacer' && !(await page.$('.card[data-id="' + FIJA + '"] .mov')));
     ok('a) 0 errores (sembrada)', errores.length === 0, errores);
     await ctx.close();
   }
@@ -376,7 +379,7 @@ async function contraste(page) {
   console.log('\n== A2: el porqué de Después y Ya no lo quiero');
   {
     const { ctx, page, errores } = await abrir(browser, T);
-    await abrirDetalle(page, 'K001');
+    await abrirDetalle(page, FIJA);
     await page.click('#hoja [data-mover="no-lo-quiero"]');
     ok('A2) aparece el campo «¿Por qué? (opcional)»', (await page.textContent('#hoja label')) === '¿Por qué? (opcional)' && (await page.locator('#nota').count()) === 1);
     ok('A2) el botón dice «Mover a Ya no lo quiero» y todavía no se guardó nada', (await page.textContent('#hoja [data-confirmar]')) === 'Mover a Ya no lo quiero' && (await ops(page)).length === 0);
@@ -393,7 +396,7 @@ async function contraste(page) {
     await mover(page, 'P059', 'despues', '  por ahora no  ');
     const w3 = (await ops(page)).filter(x => x.op === 'set')[2];
     ok('A2) la nota se recorta de espacios', !!w3 && w3.data.nota === 'por ahora no', w3);
-    await abrirDetalle(page, 'K001');
+    await abrirDetalle(page, FIJA);
     ok('A2) «Volver» deja la hoja como estaba', true);
     await page.click('#hoja [data-cerrar]');
     ok('a) 0 errores (A2)', errores.length === 0, errores);
