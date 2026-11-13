@@ -1,17 +1,17 @@
-# Lo que falta para la beta (13 nov, 07:32Z)
+# Lo que falta para la beta (13 nov, 07:36Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 43 filas.** La puerta se abre con 0.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 44 filas.** La puerta se abre con 0.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.114** (b7c29897, 12 nov 16:09Z).
-- **v7.115** (rama proto/v7115, caché v7.115): arreglos hechos y revisados. Falta: terminar la lista completa de pruebas (229 de 272 a las 02:10Z), Fable otra vez, subir. Trae K086, K087, K090 y K095.
+- **v7.115** (rama proto/v7115, caché v7.115): arreglos hechos y revisados. Falta: terminar la lista completa de pruebas (ya corre; tarda unas 6 horas, según App a las 07:28Z), Fable otra vez, subir. Trae K086, K087, K090 y K095.
 - **v7.116**: no empezó. Va después de la v7.115: K096, K097, K098, K099 y P130.
 - **v8** (rama del constructor, 60 commits sobre beta-prueba): ver abajo.
 
 ## 1. Código y matemática (App)
 Bloquean la beta:
 - En la v7.115: K086, K087, K090, K095.
-- En la v7.116: K096 (8 toques donde Atrás no vuelve; bloquea por decisión de la directora, no tuya), K097 (paso 4), K098 (logo), K099 (código muerto), P130 (nombres sin marca), y P038 entera, que votaste hoy de 06:16Z a 07:27Z (montos que no se entienden, salario de ₡10.000 a ₡50.000.000, saldos hasta ₡5.000 millones, tasa arriba del 100 %, el mismo pago en Deudas, «Lo de más» que paga todo, el pago que sube con un mínimo mal escrito, póliza mayor que la cuota, pagos de menos de ₡1, fechas antes del plan, día de pago de 1 a 31 en Ajustes y en la deuda).
+- En la v7.116: K096 (8 toques donde Atrás no vuelve; bloquea por decisión de la directora, no tuya), K097 (paso 4), K098 (logo), K099 (código muerto), K100 (Tu plan nombra una sola deuda; votaste subir así la v7.115), P130 (nombres sin marca), y P038 entera, que votaste hoy de 06:16Z a 07:27Z (montos que no se entienden, salario de ₡10.000 a ₡50.000.000, saldos hasta ₡5.000 millones, tasa arriba del 100 %, el mismo pago en Deudas, «Lo de más» que paga todo, el pago que sube con un mínimo mal escrito, póliza mayor que la cuota, pagos de menos de ₡1, fechas antes del plan, día de pago de 1 a 31 en Ajustes y en la deuda).
 - K063: la garantía. Falta que Revisión compruebe el inventario de cifras con su prueba (pendiente desde el 9 nov).
 
 Limpieza, sin plata y sin nada visible: K067, K069, K072, K073, K074, K076, K077, K078. Cuentan para la puerta.
