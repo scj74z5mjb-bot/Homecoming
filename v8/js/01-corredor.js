@@ -13,7 +13,7 @@
   function ico(btn, k){ if(btn && !btn.querySelector('.cr-ico')){ const i=document.createElement('span'); i.className='cr-ico'; i.setAttribute('aria-hidden','true'); i.innerHTML=SVG[k]; btn.prepend(i); } }
   const deuda = id => (typeof S==='object' && S.debts || []).find(x=>x.id===id);
   const color = d => (d && typeof ringColor==='function') ? ringColor(d) : '';
-  function barrita(el, id){ if(!el || el.querySelector(':scope>.cr-barra')) return; const c=color(deuda(id)); if(!c) return; const b=document.createElement('span'); b.className='cr-barra'; b.setAttribute('aria-hidden','true'); b.style.background=c; el.prepend(b); }
+  function barrita(el, id){ if(!el || el.querySelector(':scope>.cr-barra')) return; const c=color(deuda(id)); if(!c) return; const b=document.createElement('i'); b.className='cr-barra'; b.setAttribute('aria-hidden','true'); b.style.background=c; el.prepend(b); }
   // el dato que gana en cada pestaña (ya existe en la 7.114): Hoy, el próximo pago; Deudas, lo que debés en total;
   // Tu plata, lo que te queda; Progreso, las horas a casa.
   function heroe(v){ return v.querySelector(':scope>.pila') || v.querySelector('#totalCard') || v.querySelector('#moneyCard') || v.querySelector('#jarHero'); }

@@ -99,7 +99,7 @@ body{font-family:var(--cr-ui);background-color:var(--cr-hoja);
 #view .cr-hoja .row-btn{padding-right:0}
 #view .cr-hoja .row-btn>.chev,#view .cr-hoja .doors .door>.chev{margin-right:0}
 /* el color de cada deuda: una barrita a la izquierda (la «ficha» de Financy en su forma más pequeña) */
-#view .ring-dot,#view .cr-barra{flex:none;width:4px;height:40px;border-radius:999px;margin:0;align-self:center}
+#view .ring-dot,#view .cr-barra{display:block;flex:none;width:4px;height:40px;border-radius:999px;margin:0;align-self:center}
 #view .wz-row .cr-barra{margin-right:0}
 #view .cr-hoja .deudas-blk .dlist{border-top:0}
 #view .cr-hoja .deudas-blk .dlist .row-btn{padding-right:0;border-bottom:0}
