@@ -1,6 +1,6 @@
-# Lo que falta para la beta (13 nov, 15:55Z)
+# Lo que falta para la beta (13 nov, 18:58Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 45 filas.** La puerta se abre con 0.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 46 filas.** La puerta se abre con 0.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.114** (b7c29897, 12 nov 16:09Z).
@@ -32,7 +32,7 @@ Aprobado, falta construir: Ajustes agrupado (22) y su frase «en Ajustes» (21).
 Falta en la rama: la lista completa de CLAUDE.md con «X de Y» (corriendo) y pruebas viejas que buscan «Anotar un pago extra».
 
 Por diseñar, cada uno con tu voto:
-- la primera pantalla de la bienvenida sin la casa, con arte nuevo de Weave (dijiste a las 15:19Z que la bienvenida viva sale);
+- la primera pantalla de la bienvenida sin la casa, con objetos flotando y más íconos en el estilo plano (15:19Z y 18:55Z, P133); las horas en cuadritos quedan para redes;
 - P132: cifras y nombre en Plus Jakarta Sans, sin Bricolage (15:30Z);
 - hojas de leer y cajas claras en hojas oscuras (el diseño ya las está haciendo);
 - los 8 px medidos en todas las hojas aprobadas;
