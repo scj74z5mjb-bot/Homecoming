@@ -19,7 +19,7 @@ async def caso(nueva):
     R['info_hoja_de_horas'] = hj[:140]
     R['ok_sin_monto_en_hoy'] = '₡300,000' not in t_ and '₡' not in t_ and 'a la hora de trabajo' not in hoy   # el monto ya no va en la cajita ni en Hoy
     R['ok_sin_linea_de_cuotas'] = 'no entran en estas horas' not in hoy and 'en compras a cuotas' not in hoy   # la línea ya no está en Hoy
-    R['ok_hoja_cuenta_las_cuotas'] = '₡1,020,000 Debés en total 235 h de trabajo' in hj   # el control sigue: las cuotas sí cuentan en el total; solo la cajita de Hoy las deja fuera (69 h)
+    R['ok_hoja_cuenta_las_cuotas'] = '₡1,020,000 Debés en total 235 h de trabajo' in hj or 'Debés en total ₡1,020,000 235 h de trabajo' in hj  # v8 (6v8.3): en el centro del anillo el rótulo va arriba del monto   # el control sigue: las cuotas sí cuentan en el total; solo la cajita de Hoy las deja fuera (69 h)
     R['errores'] = errs; await ctx.close(); return R
 
 if __name__ == '__main__':

@@ -41,7 +41,7 @@ async def caso(nueva):
         # v7.64 · 6m.1 g: el monto «{monto} · a {hourly} la hora» (hours_sub) se fue de la cajita; el total que cuenta esas horas está en la hoja que abre (6m.1 f 1), con las mismas horas
         hoy, hj = await hoy_y_hoja_de_horas(pg)
         R[f'{k}_hoja_de_horas'] = hj[:140]
-        R[f'ok_{k}_monto'] = (total + ' Debés en total ' + str(horas) + ' h de trabajo') in hj
+        R[f'ok_{k}_monto'] = (total + ' Debés en total ' + str(horas) + ' h de trabajo') in hj or ('Debés en total ' + total + ' ' + str(horas) + ' h de trabajo') in hj  # v8 (6v8.3): el rótulo arriba del monto
         R[f'ok_{k}_sin_linea_de_cuotas'] = 'no entran en estas horas' not in hoy   # la línea (hours_cuo) tampoco está: se busca en toda la pantalla de Hoy, no solo en la cajita
         R[f'errores_{k}'] = errs; await ctx.close()
     return R
