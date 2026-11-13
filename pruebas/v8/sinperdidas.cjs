@@ -300,6 +300,14 @@ const PERMITIDO = new Map([
   ['›  ⟨pf-hand⟩', '6v8.6, fila 26: la fila «Anotar a mano» sale de la vista'],
 ]);
 const CONTROL_PERMITIDO = /\|data-action=(extra|pf-hand)(\||$)/;   // 6v8.6, fila 26: el botón sigue en la página, escondido
+// fila 15: sin dibujo en las hojas que suben desde abajo (11 hojas; spec 6v8.1). Solo cuenta si la v8 lo esconde con CSS ([css]).
+const HOJAS_SIN_DIBUJO = new Set(['shExtra', 'shPerDay', 'shMove', 'shAhorrar', 'shSavNext', 'shWay', 'shEss', 'shYearlyWhich', 'shYearlyAgain', 'shYearlyView', 'shWhich', 'shCmp']);
+// fila 24: lo que la hoja «Más» de la 7.114 traía y ahora vive en los grupos de Ajustes («Tus datos», «Ayuda»); la hoja trae solo los ejemplos
+const MAS_A_AJUSTES = /^(Más|More|Ejemplos, archivos y recorrido|Examples, files and tour|Se guardan solo en este celular\. Descargá un respaldo de vez en cuando\.|Descargar respaldo|Exportar pagos \(CSV\)|Restaurar un respaldo|Ver el recorrido otra vez|Borrar todo y empezar de cero)$/;
+const MAS_CONTROLES = /\|data-action=(backup|csv|restore|tour|reset)\|/;
+// 6v8.9: la línea técnica de «Contanos» dice la versión
+const VERSION = /^Homecoming (7\.114|8\.0-vista1) · /;
+const sinNbsp = t => t.replace(/\u00a0/g, ' ');
 const sinCtx = t => t.replace(/ ×\d+$/, '').replace(/  ⟨[^⟩]*⟩$/, '');
 function cuenta(a) { const m = new Map(); for (const x of a) m.set(x, (m.get(x) || 0) + 1); return m; }
 function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetando cuántas veces
@@ -340,6 +348,7 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
           if (!ok && !faltaToque) continue;
           const shv = await p7.evaluate(() => window.__SHV.splice(0)); shv.forEach(n => alcanzadas.add(n));
           (await p7.evaluate(() => [...(window.__LLAM || [])])).forEach(n => alcanzadas.add(n));
+          if (!faltaToque) await p8.evaluate(() => { const g = [...document.querySelectorAll('.aj-grupo button[aria-expanded="false"]')]; g.forEach(b => b.click()); return g.length; }).then(n => n && p8.waitForTimeout(150)); // fila 24: los grupos cerrados de Ajustes se abren para leer lo de adentro
           const [l7, l8] = await Promise.all([p7.evaluate(LEER), faltaToque ? null : p8.evaluate(LEER)]);
           if (MODO === 'igual' && !faltaToque) { const [e7, e8] = await Promise.all([p7.evaluate(ESTILO), p8.evaluate(ESTILO)]); const a = comparar(e7, e8), b = comparar(e8, e7); if (a.length || b.length) { l8.__estilo = { soloMaqueta: a.slice(0, 15), soloApp: b.slice(0, 15), n: [a.length, b.length] }; } }
           await Promise.all([medirPixeles(p7, l7), faltaToque ? null : medirPixeles(p8, l8)]); // después de leer el estilo: medir mueve el scroll
@@ -371,6 +380,24 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
             if (P.textos && !P.textos.length) delete P.textos;
             const porque = {}; for (const [k, o] of l8.ocultos) porque[k] = o;
             for (const lst of ['textos', 'cifras', 'controles', 'dibujos']) if (P[lst]) P[lst] = P[lst].map(k => porque[k.replace(/ ×\d+$/, '')] ? `${k}  [${porque[k.replace(/ ×\d+$/, '')]}]` : k);
+          }
+          if (!faltaToque) { // permisos con regla (spec 6v8.6 y 6v8.8): se anotan en «permitido» y no cuentan como pérdida
+            const ult = ruta.length ? ruta[ruta.length - 1].a : '', perm = P.permitido = P.permitido || [];
+            const quita = (lst, f, why) => { if (!P[lst]) return; const q = P[lst].filter(f); if (q.length) { perm.push(...q.map(x => x + '  → ' + why)); P[lst] = P[lst].filter(x => !q.includes(x)); if (!P[lst].length) delete P[lst]; } };
+            quita('cifras', x => VERSION.test(sinCtx(x)), '6v8.9 (versión)'); quita('cifrasNuevas', x => VERSION.test(sinCtx(x)), '6v8.9 (versión)');
+            // 6v8.8 diferencia 9: «a · b · c» se parte en «a ·», «b ·», «c»; vale si la v8 muestra todas las partes
+            if (P.cifras) { const todas8 = cuenta(l8.T.map(t => sinNbsp(sinCtx(t)))), usadas = [];
+              quita('cifras', x => { const p = sinNbsp(sinCtx(x)).split(' · '); if (p.length < 2) return false; const partes = p.map((q, i) => i < p.length - 1 ? q + ' ·' : q); if (!partes.every(q => todas8.has(q))) return false; usadas.push(...partes); return true; }, '6v8.8 diferencia 9 (partes con «·»)');
+              if (P.cifrasNuevas && usadas.length) { const u = cuenta(usadas), resto = [];
+                for (const x of P.cifrasNuevas) { const m = x.match(/^(.*?)(?: ×(\d+))?$/); let n = +(m[2] || 1); const k = sinNbsp(m[1]); const quitar = Math.min(n, u.get(k) || 0); if (quitar) { u.set(k, u.get(k) - quitar); n -= quitar; perm.push(k + (quitar > 1 ? ' ×' + quitar : '') + '  → 6v8.8 diferencia 9 (parte)'); } if (n > 0) resto.push(n > 1 ? `${m[1]} ×${n}` : m[1]); }
+                if (resto.length) P.cifrasNuevas = resto; else delete P.cifrasNuevas; } }
+            if (HOJAS_SIN_DIBUJO.has(hojaN)) quita('dibujos', x => /\[css\]$/.test(x), 'fila 15 (hoja sin dibujo)');
+            if (ult === 'settings') quita('dibujos', x => /\[css\]$/.test(x), 'fila 24 (Ajustes sin la llave)');
+            if (ult === 'settings') quita('textos', x => /^(Más|More|Ejemplos, archivos y recorrido|Examples, files and tour)  ⟨more⟩$/.test(x.replace(/ ×\d+$/, '')), 'fila 24 (la fila «Más» pasa a «Datos de ejemplo», mismo toque)');
+            // 6v8.8 diferencia 1: la ventana del recorrido de Tu plata va de borde a borde (0 a W); las piezas de los costados quedan fuera de la pantalla porque no hay costado que tapar
+            if (ruta.some(p => p.a === 'tour')) quita('controles', x => /^div\|\|tourB[23]\|data-action=tour-nudge\|  \[recortado\]$/.test(x.replace(/ ×\d+$/, '')), '6v8.8 diferencia 1 (ventana de borde a borde)');
+            if (hojaN === 'shMore') { quita('textos', x => MAS_A_AJUSTES.test(sinCtx(x).trim()), 'fila 24 (en los grupos de Ajustes)'); quita('movidos', x => MAS_A_AJUSTES.test(sinCtx(x).trim()), 'fila 24 (en los grupos de Ajustes)'); quita('controles', x => MAS_CONTROLES.test(x), 'fila 24 (en los grupos de Ajustes)'); }
+            if (!perm.length) delete P.permitido;
           }
           if (l8 && l8.__estilo) P.estilo = l8.__estilo;
           const perdida = P.contraste || P.estilo || P.toqueQueFalta || P.seAbre || P.textos || P.cifras || P.cifrasNuevas || P.controles || P.dibujos;
