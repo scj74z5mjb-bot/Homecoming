@@ -51,6 +51,24 @@ Medido con 7802e846 (el arreglo, función toastAway), 616f3292 (la versión ante
   recorrido_termina_en_hoja · el recorrido empieza con el logro a la vista y termina porque se toca lo iluminado (abre una hoja): en 5 s el logro no sale
                              encima; sale cuando no queda hoja ni recorrido. Falla con 258d1878 y con B.
   recorrido_termina_en_conf · lo mismo cuando lo termina una confirmación (ask()). Falla con 258d1878 y con B.
+  EL LOGRO QUE ESPERABA EN LA FILA Y EL RECORRIDO (6bq.3, «El recorrido cuenta igual que una hoja»; 6br.2; tercera Revisión de la v7.115). Los escribió
+  un agente que no hizo los arreglos. Medido con 5ddfdd6f (pasan los 6), con c69a799f (fallan los 6) y con 8aa8b104 (pasan los 5 fila_…; falla el último).
+  fila_recorrido_pestana · «Ya pagué» gana el logro, que espera en la fila detrás de «Pago anotado…»; la pestaña Deudas con sus consejos sin ver (salen
+                           solos); «Saltar»; 0,6 s después «Pagos de este mes» 4,5 s. El logro no sale con la hoja abierta; al cerrarla sale una vez y
+                           no vuelve (7 s). Con c69a799f no sale nunca más (ok_sale_al_cerrar).
+  fila_recorrido_saltar  · lo mismo con «¿Cómo funciona esta pantalla?», «Saltar» y «Anotar un pago extra» (toque) a los 0,6 s.
+  fila_recorrido_toca    · lo mismo con «¿Cómo funciona esta pantalla?» y un toque en lo iluminado (abre su hoja y termina el recorrido).
+  fila_ajustes_recorrido_hoja · el logro a la vista al abrir; Ajustes › «Más» (se va a la fila) › «Ver el recorrido otra vez»; el recorrido termina con
+                           un toque en lo iluminado: con la hoja abierta no sale; al cerrarla sale su vuelta, una vez (dos salidas en toda la prueba).
+  fila_ajustes_recorrido_conf · lo mismo cuando lo termina una confirmación (ask()).
+  recorrido_vuelta_vista_otra_vez · la vuelta estuvo 300 ms o más a la vista y el recorrido la tapa: no sale (como recorrido_vuelta_vista). Se deshace el
+                           pago («Historial de pagos» › «Deshacer el último pago») y se paga otra vez: el logro se gana otra vez en la sesión y sale como
+                           primera vez, con su única vuelta (una hoja lo esconde y vuelve; otra: ya no). Falla con 8aa8b104 y con c69a799f en
+                           ok_g2_1_vuelve: la vuelta tapada quedaba marcada en achVuelve y la segunda vez salía ya gastada. Se ve en pantalla; achVuelve
+                           solo se lee como info_.
+  En estos casos «sale una vez» cuenta las salidas que se vieron (300 ms o más, o todavía a la vista; 6bq.3: menos no cuenta). Al cerrar una hoja que
+  abrió el recorrido, el recorrido vuelve en el paso siguiente (6l A, F2) unos 50 ms después de que sale el logro: ese destello se anota en
+  info_salidas_desde_que_se_cerro (ms a la vista de cada salida) y el logro sale entero al terminar el recorrido. El vigía anota también `rec` (recorrido abierto).
 Cada caso exige cero errores de consola. Usa assert (correr_casos). Reloj fijo. SOLO=caso corre uno. La carpeta de la app: primer argumento o APP=carpeta.
 Solo Chromium; no comprobado en iPhone.
 """
@@ -67,7 +85,7 @@ ESPERA_NO_VUELVE = 7000                             # el aviso dura 4 s; la fila
 VIGIA = """()=>{if(window.__lg)return;window.__lg=[];const e=document.getElementById('toast');let prev=null;
  const ab=id=>{const x=document.getElementById(id);return !!x&&x.classList.contains('open')};
  const f=()=>{const on=e.classList.contains('on'),tx=(e.textContent||'').replace(/\\s+/g,' ').trim();const k=on+'|'+tx;if(k===prev)return;prev=k;
-  window.__lg.push({ms:Math.round(performance.now()),on,tx,hoja:ab('sheet'),conf:ab('confirm')})};
+  window.__lg.push({ms:Math.round(performance.now()),on,tx,hoja:ab('sheet'),conf:ab('confirm'),rec:typeof tourI!=='undefined'&&tourI>=0})};
  new MutationObserver(f).observe(e,{attributes:true,childList:true,characterData:true,subtree:true});f()}"""
 AHORA = """()=>{const e=document.getElementById('toast');const ab=id=>{const x=document.getElementById(id);return !!x&&x.classList.contains('open')};
  return {on:e.classList.contains('on'),tx:(e.textContent||'').replace(/\\s+/g,' ').trim(),hoja:ab('sheet'),conf:ab('confirm')}}"""
@@ -630,6 +648,223 @@ def recorrido_termina_en(que):
     return caso
 
 
+# ---------------------------------------------------------------- el logro que esperaba en la fila y el recorrido (6bq.3, tercera Revisión de la v7.115)
+async def sale_despues_de_cerrar(pg, R, tx, m):
+    """Ya se cerró lo que estaba abierto (marca `m` de antes de cerrar). Si el recorrido sigue (6l A, F2: al cerrar la hoja vuelve en el paso siguiente),
+    se salta. El logro tiene que salir sin nada abierto; después 7 s mirando: no sale otra vez. Devuelve cuántas veces salió desde `m`."""
+    ok = False
+    for _ in range(4):
+        if await sale(pg, tx, m, 2500) and not await recorrido_abierto(pg):
+            ok = True; break
+        await saltar(pg)
+    R['ok_sale_al_cerrar'] = ok
+    await pg.wait_for_timeout(ESPERA_NO_VUELVE)
+    a = await pg.evaluate(AHORA)
+    R['ok_al_final_nada_abierto'] = not a['hoja'] and not a['conf'] and not await recorrido_abierto(pg)
+    L = await pg.evaluate("()=>window.__lg")
+    R['info_salidas_del_logro'] = [[x['ms'], x['hoja'], x['conf']] for x in L if x['on'] and x['tx'] == tx]
+    R['ok_ninguna_salida_encima'] = not [x for x in L if x['on'] and x['tx'] == tx and (x['hoja'] or x['conf'])]
+    V = await vistas(pg, m, tx)
+    R['info_salidas_desde_que_se_cerro'] = V
+    n = len([x for x in V if x is None or x >= 300])
+    R['ok_sale_una_sola_vez_al_cerrar'] = n == 1
+    return n
+
+
+async def n_vistas(pg, desde, tx):
+    """Las salidas de `tx` desde `desde` que se vieron: 300 ms o más a la vista, o todavía a la vista (6bq.3: menos de 300 ms no cuenta)."""
+    return len([x for x in await vistas(pg, desde, tx) if x is None or x >= 300])
+
+
+async def vistas(pg, desde, tx):
+    """Cuántos ms estuvo a la vista cada salida de `tx` desde la marca `desde` (None: sigue a la vista)."""
+    return await pg.evaluate("""([d,tx])=>{const L=window.__lg.slice(d),R=[];for(let i=0;i<L.length;i++)if(L[i].on&&L[i].tx===tx){const j=L.slice(i+1).find(x=>!(x.on&&x.tx===tx));
+      R.push(j?j.ms-L[i].ms:null)}return R}""", [desde, tx])
+
+
+async def mirar_abierta(pg, R, tx, que, m, ms=4500):
+    """Lo que terminó el recorrido (o se abrió después) queda abierto `ms`: en todo ese tiempo el logro no sale (ni encima ni de ninguna forma)."""
+    await pg.wait_for_timeout(ms)
+    a = await pg.evaluate(AHORA)
+    R['ok_sigue_abierta'] = a['conf'] if que == 'conf' else a['hoja']
+    R['info_avisos_con_eso_abierto'] = await salidas(pg, m)
+    R['ok_el_logro_no_sale_con_eso_abierto'] = not await salidas(pg, m, tx) and not (a['on'] and a['tx'] == tx)
+
+
+def fila_recorrido(camino):
+    """Arreglo 8aa8b104: «Ya pagué» gana «Dos meses al día» y el logro espera en la fila detrás de «Pago anotado…» (achToast: aviso a la vista). Con
+    eso, empieza un recorrido y el logro pasa a esperarlo. El recorrido termina y, antes de que salga el logro, se abre una hoja:
+      'pestana' · la pestaña Deudas con sus consejos sin ver (salen solos); «Saltar»; 0,6 s después «Pagos de este mes» (shMonth) 4,5 s.
+      'saltar'  · «¿Cómo funciona esta pantalla?»; «Saltar»; 0,6 s después «Anotar un pago extra» (toque) 4,5 s.
+      'toca'    · «¿Cómo funciona esta pantalla?»; se toca lo iluminado (abre su hoja y termina el recorrido) 4,5 s.
+    El logro no sale con la hoja abierta; al cerrarla sale una vez (es la primera vez que se ve) y no vuelve. Con c69a799f no salía nunca más."""
+    async def caso(nueva):
+        R = {}
+        e = para_diciembre(); e['earned'] = list(GANADOS)
+        if camino == 'pestana':
+            e['tips'] = {k: v for k, v in e.get('tips', {}).items() if k != 'debts'}
+        ctx, pg, errs = await abrir(nueva, e, '2026-12-01')
+        await pg.evaluate(VIGIA)
+        m0 = await marca(pg)
+        R['ok_la_accion_se_anoto'] = bool(await ganar_con_ya_pague(pg))
+        await cerrar(pg)
+        a = await pg.evaluate(AHORA)
+        R['info_aviso_tras_pagar'] = a
+        R['ok_el_logro_espera_detras_del_aviso'] = a['on'] and a['tx'].startswith('Pago anotado')
+        tx = LOGRO_ES
+        if camino == 'pestana':
+            await pg.click('.tabs [data-tab=debts]')
+            try:
+                await pg.wait_for_function("()=>{const s=document.getElementById('tourSkip');return !!s&&s.offsetParent!==null}", timeout=3000)
+            except Exception:
+                pass
+            await pg.wait_for_timeout(700)
+        else:
+            await pg.locator('#view [data-action=tour]').first.click()        # «¿Cómo funciona esta pantalla?»
+            await pg.wait_for_timeout(900)
+        R['ok_recorrido_a_la_vista'] = await recorrido_abierto(pg)
+        R['ok_el_logro_no_salio_antes'] = not await salidas(pg, m0, tx)
+        if not R['ok_recorrido_a_la_vista']:
+            R['errores'] = sin_errores(errs); await ctx.close(); return R
+        m = await marca(pg)
+        if camino == 'toca':
+            p = await pg.evaluate("()=>{const r=tourEl().getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+Math.min(r.height/2,30)}}")
+            await pg.mouse.click(p['x'], p['y'])
+            await pg.wait_for_timeout(500)
+            R['ok_el_recorrido_termino'] = not await recorrido_abierto(pg)
+        else:
+            await saltar(pg)
+            await pg.wait_for_timeout(600)
+            if await recorrido_abierto(pg):                                   # por si quedan consejos encadenados
+                await saltar(pg); await pg.wait_for_timeout(300)
+            R['ok_el_recorrido_termino'] = not await recorrido_abierto(pg)
+            R['ok_el_logro_no_salio_todavia'] = not await salidas(pg, m, tx)
+            if camino == 'saltar':
+                await pg.locator('#view [data-action=extra]').first.click()
+            else:
+                await pg.evaluate("()=>{shMonth();return 0}")
+        a = await pg.evaluate(AHORA)
+        R['ok_hoja_abierta'] = a['hoja']
+        await mirar_abierta(pg, R, tx, 'hoja', m)
+        m = await marca(pg)
+        await cerrar(pg)
+        n = await sale_despues_de_cerrar(pg, R, tx, m)
+        R['ok_en_toda_la_prueba_salio_una_vez'] = n == 1 and await n_vistas(pg, m0, tx) == 1
+        R['errores'] = sin_errores(errs)
+        await ctx.close()
+        return R
+    return caso
+
+
+def ajustes_recorrido(que):
+    """Arreglo 8aa8b104, camino d: el logro sale al abrir (1 dic) y está a la vista; Ajustes; «Más» (hoja: el logro se va a la fila); «Ver el recorrido
+    otra vez» (cierra la hoja y empieza el recorrido: el logro, que venía de la fila, pasa a esperarlo); el recorrido termina porque se toca lo iluminado
+    ('hoja') o por una confirmación ('conf'). Con eso abierto 4,5 s el logro no sale; al cerrar sale su vuelta, una vez, y no vuelve.
+    Con c69a799f no salía nunca más."""
+    async def caso(nueva):
+        ctx, pg, errs, R, tx = await preparar(nueva)
+        if not tx:
+            await ctx.close(); return R
+        await pg.wait_for_timeout(450)
+        m0 = 0                                                                    # el vigía empezó antes de que saliera el logro
+        await pg.locator('button.icon[data-action=settings]').first.click()      # Ajustes (pantalla, no hoja: el logro sigue a la vista)
+        await pg.wait_for_timeout(500)
+        R['info_ms_a_la_vista_antes_de_mas'] = await a_la_vista_ms(pg, tx)
+        R['ok_estuvo_300_ms_o_mas'] = (R['info_ms_a_la_vista_antes_de_mas'] or 0) >= 300
+        await pg.locator('[data-action=more]').first.click()                      # «Más»
+        await pg.wait_for_timeout(600)
+        a = await pg.evaluate(AHORA)
+        R['ok_mas_abierta'] = a['hoja']; R['ok_el_logro_se_va'] = not a['on']
+        await pg.locator('#sheet [data-action=tour]').first.click()               # «Ver el recorrido otra vez»
+        await pg.wait_for_timeout(900)
+        R['ok_recorrido_a_la_vista'] = await recorrido_abierto(pg)
+        m = await marca(pg)
+        if not R['ok_recorrido_a_la_vista']:
+            return await fin(ctx, pg, errs, R)
+        if que == 'hoja':
+            p = await pg.evaluate("()=>{const r=tourEl().getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+Math.min(r.height/2,30)}}")
+            await pg.mouse.click(p['x'], p['y'])
+        else:
+            await pg.evaluate("()=>{ask('¿Seguro?',t('save'));return 0}")
+        await pg.wait_for_timeout(500)
+        a = await pg.evaluate(AHORA)
+        R['ok_abierta'] = a['conf'] if que == 'conf' else a['hoja']
+        R['ok_el_recorrido_termino'] = not await recorrido_abierto(pg)
+        await mirar_abierta(pg, R, tx, que, m)
+        m = await marca(pg)
+        await cerrar_cosa(pg, 'conf' if que == 'conf' else 'mes')
+        n = await sale_despues_de_cerrar(pg, R, tx, m)
+        R['info_salidas_en_toda_la_prueba'] = await vistas(pg, m0, tx)
+        R['ok_en_toda_la_prueba_salio_dos_veces'] = n == 1 and await n_vistas(pg, m0, tx) == 2   # la primera, al abrir, y su vuelta
+        return await fin(ctx, pg, errs, R)
+    return caso
+
+
+ACH_VUELVE = "(tx)=>{try{return achVuelve.has(tx)}catch(e){return null}}"
+
+
+async def recorrido_vuelta_vista_otra_vez(nueva):
+    """Arreglo 5ddfdd6f: la vuelta estuvo 300 ms o más a la vista y el recorrido la tapa: al terminar no sale (como recorrido_vuelta_vista). Después se
+    deshace el pago (el logro deja de estar ganado) y se paga otra vez: el logro se gana otra vez en la misma sesión y sale como primera vez, con su
+    vuelta: una hoja lo esconde y vuelve; otra hoja: ya no. Con 8aa8b104 esa vuelta quedaba marcada en achVuelve y la segunda vez salía ya «gastada»:
+    la primera hoja lo escondía para siempre (falla ok_g2_1_vuelve). achVuelve se lee solo como info_."""
+    R = {}
+    e = para_diciembre(); e['earned'] = list(GANADOS)
+    ctx, pg, errs = await abrir(nueva, e, '2026-12-01')
+    await pg.evaluate(VIGIA)
+    tx = LOGRO_ES
+    m0 = await marca(pg)
+    R['ok_g1_se_anoto'] = bool(await ganar_con_ya_pague(pg))
+    await cerrar(pg)
+    R['ok_g1_sale_el_logro'] = await sale(pg, tx, m0, 9000)
+    if not R['ok_g1_sale_el_logro']:
+        R['errores'] = sin_errores(errs); await ctx.close(); return R
+    await pg.wait_for_timeout(450)
+    m = await esconder(pg, R, 'g1_1', 'mes', tx)
+    R['ok_g1_1_vuelve'] = await sale(pg, tx, m)
+    v = await a_la_vista_ms(pg, tx)
+    if v is not None and v < MIN_A_LA_VISTA:
+        await pg.wait_for_timeout(MIN_A_LA_VISTA - v)
+    R['info_g1_ms_de_la_vuelta_a_la_vista'] = await a_la_vista_ms(pg, tx)
+    R['ok_g1_la_vuelta_estuvo_300_ms_o_mas'] = (R['info_g1_ms_de_la_vuelta_a_la_vista'] or 0) >= 300
+    await pg.locator('#view [data-action=tour]').first.click()                # «¿Cómo funciona esta pantalla?»
+    await pg.wait_for_timeout(700)
+    R['ok_g1_recorrido_a_la_vista'] = await recorrido_abierto(pg)
+    R['ok_g1_el_recorrido_la_tapa'] = not (await pg.evaluate(AHORA))['on']
+    m = await marca(pg)
+    await saltar(pg)
+    await no_vuelve(pg, R, 'g1_2', tx, m)
+    R['info_achVuelve_tiene_el_logro_tras_el_recorrido'] = await pg.evaluate(ACH_VUELVE, tx)
+    # deshacer el pago: el logro deja de estar ganado («Historial de pagos» (shPays, como hoja_hoja_320) › «Deshacer el último pago» › «Deshacer», con toques)
+    await pg.evaluate("()=>{shPays();return 0}"); await pg.wait_for_timeout(600)
+    await pg.locator('#sheet [data-action=undo-pay]').first.click(); await pg.wait_for_timeout(600)
+    await pg.locator('[data-action=confirm-yes]').first.click(); await pg.wait_for_timeout(900)
+    g = await estado_guardado(pg)
+    R['ok_se_deshizo'] = len(g.get('payments') or []) == len(para_diciembre()['payments'])
+    await cerrar(pg)
+    g = await estado_guardado(pg)
+    R['ok_el_logro_ya_no_esta_ganado'] = 'ontime2' not in (g.get('earned') or [])
+    await ir(pg, 'today'); await pg.wait_for_timeout(2800)                     # que se vaya «Último pago deshecho.»
+    # pagar otra vez: se gana otra vez
+    m1 = await marca(pg)
+    R['ok_g2_se_anoto'] = bool(await ganar_con_ya_pague(pg))
+    await cerrar(pg)
+    R['ok_g2_sale_el_logro'] = await sale(pg, tx, m1, 9000)
+    g = await estado_guardado(pg)
+    R['ok_g2_ganado_otra_vez'] = 'ontime2' in (g.get('earned') or [])
+    if not R['ok_g2_sale_el_logro']:
+        R['errores'] = sin_errores(errs); await ctx.close(); return R
+    await pg.wait_for_timeout(450)
+    m = await esconder(pg, R, 'g2_1', 'mes', tx)
+    R['ok_g2_1_vuelve'] = await sale(pg, tx, m)                               # sale como primera vez: todavía tiene su vuelta
+    m = await esconder(pg, R, 'g2_2', 'pagos', tx)
+    await no_vuelve(pg, R, 'g2_2', tx, m)                                     # y una sola
+    R['info_salidas_desde_que_se_gano_otra_vez'] = len(await salidas(pg, m1, tx))
+    R['errores'] = sin_errores(errs)
+    await ctx.close()
+    return R
+
+
 FALLA_JS = """()=>{const o=Storage.prototype.setItem;window.__FALLA=true;window.__tiros=0;
  Storage.prototype.setItem=function(k,v){if(window.__FALLA){window.__tiros++;throw new DOMException('The quota has been exceeded.','QuotaExceededError')}return o.call(this,k,v)}}"""
 
@@ -688,6 +923,12 @@ CASOS = [
     ('recorrido_primera_corta', recorrido_primera_corta),
     ('recorrido_termina_en_hoja', recorrido_termina_en('hoja')),
     ('recorrido_termina_en_conf', recorrido_termina_en('conf')),
+    ('fila_recorrido_pestana', fila_recorrido('pestana')),
+    ('fila_recorrido_saltar', fila_recorrido('saltar')),
+    ('fila_recorrido_toca', fila_recorrido('toca')),
+    ('fila_ajustes_recorrido_hoja', ajustes_recorrido('hoja')),
+    ('fila_ajustes_recorrido_conf', ajustes_recorrido('conf')),
+    ('recorrido_vuelta_vista_otra_vez', recorrido_vuelta_vista_otra_vez),
 ]
 
 if __name__ == '__main__':
