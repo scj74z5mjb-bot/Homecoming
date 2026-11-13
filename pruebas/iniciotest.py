@@ -398,7 +398,7 @@ async def c4(nueva):
     # v7.64 (spec 6m.1 g / L32 12b): «Horas a casa» ya no está en Hoy (la caja de Hoy dice las horas que debés); el número de horas a casa vive en Progreso (#jarHero)
     await ir(pg, 'progress'); await esperar(pg, 2300)
     antes = await pg.evaluate("(document.querySelector('#jarHero')||{}).innerText||''")
-    ha_antes = re.search(r'(\d+) h\s*horas a casa', antes)
+    ha_antes = re.search(r'(\d+) h\s*horas a casa', antes, re.I)  # v8 (6v8.4): los rótulos van en mayúsculas
     await agregar_deuda(pg, 'Tarjeta A', '50000', '10000', '30', '5', 'card')
     e = await estado(pg)
     R['S_nombres'] = nombres(e['S'])
@@ -418,7 +418,7 @@ async def c4(nueva):
     R['ok_total_50000'] = await total_ui(pg) == 50000                                # lo anotado: 50 000
     await ir(pg, 'progress'); await esperar(pg, 2300)
     despues = await pg.evaluate("(document.querySelector('#jarHero')||{}).innerText||''")
-    ha_despues = re.search(r'(\d+) h\s*horas a casa', despues)
+    ha_despues = re.search(r'(\d+) h\s*horas a casa', despues, re.I)
     R['horas_a_casa'] = [ha_antes and ha_antes.group(1), ha_despues and ha_despues.group(1)]
     R['ok_horas_a_casa_no_cambian'] = bool(ha_antes) and bool(ha_despues) and ha_antes.group(1) == ha_despues.group(1) and int(ha_antes.group(1)) > 0
     R['errores'] = errs; await ctx.close(); return R
