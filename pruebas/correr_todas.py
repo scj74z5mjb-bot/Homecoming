@@ -8,6 +8,7 @@ Uso (desde pruebas/):
   ANGOSTA=1 ...                           # además corre las de medidas con FONTCONFIG_FILE=letra-angosta.conf (CLAUDE.md)
   SALIDA=carpeta                          # donde quedan el JSON y la salida de cada prueba (por defecto /tmp/pruebas-<hora>)
   TOPE=seg                                # tiempo máximo por prueba (por defecto 3600)
+  REANUDAR=1                              # con la misma SALIDA, no repite las que ya terminaron (el contenedor se reinicia)
 
 Ojo (CLAUDE.md): varias pruebas imprimen JSON y no usan assert; salir con 0 no alcanza. Este script guarda la salida
 entera de cada una para leerla, y marca «ver» las que salen con 0 sin la palabra assert en su código.
@@ -52,8 +53,10 @@ def correr(item, salida, tope):
     estado = 'pasa' if code == 0 and usa_assert else ('ver' if code == 0 else 'falla')
     if code == 0 and re.search(r'\bFAIL|\bFALLA\b|Traceback', txt):
         estado = 'ver'
-    return {'prueba': nombre + (' (letra angosta)' if env_extra else ''), 'codigo': code, 'segundos': seg, 'estado': estado,
-            'log': log, 'final': txt[-600:]}
+    r = {'prueba': nombre + (' (letra angosta)' if env_extra else ''), 'codigo': code, 'segundos': seg, 'estado': estado,
+         'log': log, 'final': txt[-600:]}
+    json.dump(r, open(log + '.json', 'w'), ensure_ascii=False)  # REANUDAR=1 la toma como hecha
+    return r
 
 
 def main():
@@ -71,6 +74,14 @@ def main():
     largas = ['tourtest.py', 'v766test.py', 'v7114/p006test.py', 'v759test.py', 'v6bz/sugerir.py', 'v760test.py', 'v760b.py']
     items.sort(key=lambda it: 0 if it[0] in largas else 1)
     t0 = time.time(); res = []
+    if os.environ.get('REANUDAR'):  # después de un reinicio del contenedor: las que ya terminaron no se corren otra vez
+        hechas = []
+        for it in items:
+            j = os.path.join(salida, it[0].replace('/', '__') + ('.angosta' if it[1] else '') + '.txt.json')
+            if os.path.exists(j):
+                res.append(json.load(open(j))); hechas.append(it)
+        items = [it for it in items if it not in hechas]
+        print(f'REANUDAR: {len(hechas)} ya hechas', flush=True)
     print(f'{len(items)} corridas en {n} tandas; salida en {salida}', flush=True)
     with ThreadPoolExecutor(max_workers=n) as ex:
         for r in ex.map(lambda it: correr(it, salida, tope), items):
