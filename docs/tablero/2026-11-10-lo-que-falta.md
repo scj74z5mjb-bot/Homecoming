@@ -1,4 +1,4 @@
-# Lo que falta para la beta (13 nov, 02:40Z)
+# Lo que falta para la beta (13 nov, 03:27Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 43 filas.** En beta-prueba ya está la v7.114 (b7c29897, 12 nov 16:09Z); lo de abajo sobre «qué falta para subirla» quedó viejo. Las filas de la v7.114 se cierran con tu prueba en el cel. La v8 empieza en la rama claude/v8 (dijiste «si», 20:10Z).
 
@@ -34,7 +34,7 @@ Sale de `docs/PENDIENTES.md` (claude/tablero). **Faltan 43 filas.** En beta-prue
 - K096, para la v7.116: 8 toques donde atrás no vuelve a donde estabas (5 en Hoy, «Lo que te llega al mes», dos del Presupuesto PRO). Ya estaban en la v7.114; los halló la prueba nueva de la v8. Cada uno con su prueba.
 - K097, para la v7.116: en Armá tu plan, si elegís el camino que no es el sugerido y volvés con «< Atrás», el botón lleno es el sugerido. Lo que elegiste no se pierde; solo se ve mal. Dijiste que es error: «Sí, error: lleno el mío» (02:12Z).
 - P130: quitar de la app los nombres de marca, como «BCR» (02:11Z). App revisa dónde salen. Los nombres nuevos ya los aprobaste; Riteve y «BN informa» se quedan.
-- K098: en la bienvenida, la marca de arriba es un botón que no hace nada. Falta que digás si es un error.
+- K098, para la v7.116: en la bienvenida, el logo de arriba deja de ser botón. Dijiste «Sí: que sea solo logo» (03:24Z).
 - K067, K074, K076, K077 y K078 no van en la v7.114 (lo decidió App). K075 (el ₡1) cerrada: la app estaba bien y la prueba era vieja.
 
 ## Diseño, Narrativa y cierre

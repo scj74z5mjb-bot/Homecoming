@@ -765,3 +765,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 02:21:27Z, tarjeta «¿Ajustes así, oscuro como las hojas grandes, también de día?» (cmsg_0133ZathTTJuAGqCPyYETvPGVmMH8wcJ5UAkXQjWt9Q5z6): «Sí, así», la recomendada (P127).
 - 02:21:36Z, tarjeta «¿Nombres nuevos para los ejemplos sin marca?» (cmsg_0133ZathTTJuAGqCPyYETvPGAS6FpFBPNA2gmYZoYuDnv6): «Sí, esos tres»: «Préstamo del banco», «Tarjeta de crédito», «Celular» (P130).
 - 02:33:48Z, tarjeta «La app busca el texto «BN informa»… ¿Cuenta como marca?» (cmsg_0133ZathTTJuAGqCPyYETvPGW3KdBZtGarAAfXFs2m9TZn): «No, se queda», la recomendada (P130).
+- 03:24:41Z, tarjeta «En la bienvenida, el logo «Homecoming» de arriba se ve como botón, pero tocarlo no hace nada. ¿Es un error?» (cmsg_0133ZathTTJuAGqCPyYETvPGDwL9swnpmia8XYbpkJRTFD): «Sí: que sea solo logo», la recomendada (K098).
