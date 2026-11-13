@@ -779,3 +779,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:22:39Z (cmsg_0133ZathTTJuAGqCPyYETvPG53ehexwYwNU75v9bSRYbS8): «B2-14 que lo corrija pero que le digan al usuario».
 - 06:22:51Z, tarjeta P038 b2-13 (cmsg_0133ZathTTJuAGqCPyYETvPG7DVMEELo3YNpZT7a2hmYjs): «Sí, igual en todas», la recomendada.
 - 06:23:06Z, tarjeta P038 b2-7 (cmsg_0133ZathTTJuAGqCPyYETvPGQgZ2ts6TvViiUDf1Fh9tMP): «Avisar y guardar lo justo», la recomendada.
+- 06:23:14Z, tarjeta alcance del tope (cmsg_0133ZathTTJuAGqCPyYETvPG6RsBhnJPfEQnQdz1fiGH7U): «Al mes; saldos hasta ₡5.000 millones», la recomendada.

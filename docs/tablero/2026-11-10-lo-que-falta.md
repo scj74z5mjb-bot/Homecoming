@@ -11,7 +11,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 ## 1. Código y matemática (App)
 Bloquean la beta:
 - En la v7.115: K086, K087, K090, K095.
-- En la v7.116: K096 (8 toques donde Atrás no vuelve; bloquea por decisión de la directora, no tuya), K097 (paso 4), K098 (logo), K099 (código muerto), P130 (nombres sin marca), y de P038 las tandas 1 y 2 que votaste (montos que no se entienden, salario de ₡10.000 a ₡50.000.000, tasa arriba del 100 %, el mismo pago en Deudas, «Lo de más» que paga todo, el pago que sube con un mínimo mal escrito).
+- En la v7.116: K096 (8 toques donde Atrás no vuelve; bloquea por decisión de la directora, no tuya), K097 (paso 4), K098 (logo), K099 (código muerto), P130 (nombres sin marca), y de P038 las tandas 1 y 2 que votaste (montos que no se entienden, salario de ₡10.000 a ₡50.000.000, saldos hasta ₡5.000 millones, tasa arriba del 100 %, el mismo pago en Deudas, «Lo de más» que paga todo, el pago que sube con un mínimo mal escrito).
 - K063: la garantía. Falta que Revisión compruebe el inventario de cifras con su prueba (pendiente desde el 9 nov).
 
 Limpieza, sin plata y sin nada visible: K067, K069, K072, K073, K074, K076, K077, K078. Cuentan para la puerta.
