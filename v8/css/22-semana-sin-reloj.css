@@ -1,0 +1,3 @@
+/* v8 · spec 6v8.1 fila 17 (Wilmer, tarjeta «Sin el reloj de arena», 13 nov 01:42:19Z): la pregunta «¿Cómo es tu semana de
+   trabajo?» va sin el reloj de arena. Cambia 6bq.5b punto 5 en esa pantalla. La puerta de «Tus horas» sigue. */
+body.onb-first #view section.onb:not(.onb-barrio):has(.hw-grid) .onb-art{display:none}

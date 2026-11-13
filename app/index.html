@@ -1583,6 +1583,101 @@ body.set-mode #view .set-rows .door .dl,body.set-mode #view .set-rows .door .che
    van sin dibujo; sale también el recibo de la hoja de un gasto del año (06 y 06b lo mostraban, fila 12). Mismo selector que
    arte-sin-dibujo.css del diseño. Las pantallas completas ya no lo mostraban (6af). Las pestañas no cambian. */
 #sheet #sheetBody>.card-art{display:none!important}
+
+/* v8 · v8/css/20-bienvenida.css */
+/* v8 · spec 6v8.1 fila 16 (Wilmer, tarjeta «Sí, así», 13 nov 01:42:23Z): la bienvenida en Vidrio, MENOS la primera pantalla
+   (la casa: Wilmer marcó «Cambiar algo» a las 01:42:15Z y no dijo qué; queda como está). Copia de tanda1/bienvenida/bienvenida.css
+   sin su sección 1 (la escena) ni las reglas de «Empezar» pegado; la barra de arriba solo fuera de la primera pantalla (:not(.onb-barrio)). */
+/* Homecoming v8 · «Vidrio con crema» · tanda 1 · BIENVENIDA y preguntas de entrada (maqueta).
+   Se inyecta DESPUÉS de la maqueta aprobada de las pestañas (corredor.css, vidrio*.css) y la acompaña bienvenida.js
+   (solo agrupa nodos que la app ya dibujó en dos cajas: la franja y el bloque; no escribe frases ni cifras).
+   Todo va bajo body.onb-first: «Armá tu plan» usa las mismas clases .onb pero le quita onb-first (renderWiz), así que no la toca.
+   Sistema: letra 68 · 28 · 20 · 17 · 15 · 13 · 12; radios 999 · 24 · 12; pesos 400 · 500 · 600 · 700; espacios 4…32. Sin colores nuevos.
+
+   Primera pantalla, dos caminos (atributo en <html>):
+     data-bienvenida="casa-sobre-la-franja-indigo"  (recomendada; también si no hay atributo)
+     data-bienvenida="casa-sobre-crema"
+*/
+
+/* ---------- arriba, en las 7 pantallas: la barra de la marca sobre el índigo, como en las pestañas ---------- */
+body.onb-first:not(.onb-barrio) .brand-bar{background:transparent;border-bottom:0}
+body.onb-first:not(.onb-barrio) .icons{gap:8px;align-items:center}
+body.onb-first:not(.onb-barrio) .brand{min-height:44px}
+body.onb-first:not(.onb-barrio) .icon[data-action=theme]{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--cr-on-franja)}
+body.onb-first:not(.onb-barrio) .langpill{min-height:44px;padding:0 16px;border:1px solid var(--cr-on-franja-2);border-radius:999px;background:transparent;color:var(--cr-on-franja);font:600 17px/24px var(--cr-ui)}
+@media (max-width:359px){body.onb-first:not(.onb-barrio) .langpill{padding:0 12px}body.onb-first:not(.onb-barrio) .icons{gap:4px}}
+
+/* =====================================================================================================
+   2 · LAS PREGUNTAS (nombre, debés, pagás, te llega, tu semana) y 3 · TUS HORAS
+   bienvenida.js agrupa: .bv-franja (Atrás, «Paso N de 4», la pregunta, la bajada, el dibujo; en las horas, el número)
+   y .bv-bloque (el campo o las opciones, el aviso de error, la nota). Los botones quedan debajo, sobre crema.
+   ===================================================================================================== */
+body.onb-first #view>section.onb:not(.onb-barrio){padding:0 0 32px}
+body.onb-first #view .bv-franja{display:flex;flex-direction:column;align-items:flex-start;color:var(--cr-on-franja);padding:0 0 var(--cr-franja-pb,32px)}
+body.onb-first #view .bv-franja .onb-back{order:0;display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0;border:0;background:none;color:var(--cr-on-franja);font:600 17px/24px var(--cr-ui)}
+body.onb-first #view .bv-franja .onb-art{order:1;align-self:center;margin:0 auto 16px}
+body.onb-first #view .bv-franja .eyebrow{order:2;margin:0 0 8px;font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-on-franja-2)}
+body.onb-first #view .bv-franja h1,body.onb-first #view .bv-franja .onb-q{order:3;font:400 28px/34px var(--cr-ui);letter-spacing:-.02em;margin:0;color:var(--cr-on-franja)}
+body.onb-first #view .bv-franja .lead{order:4;font:500 15px/20px var(--cr-ui);margin:8px 0 0;color:var(--cr-on-franja)}
+
+/* el borde de los campos y el aro de las opciones van en --cr-muted (no en --cr-field): sobre el vidrio, --cr-field daba 2,2–2,9:1
+   (medir.js); --cr-muted pasa de 3:1 con holgura. Es un token que ya existe. */
+/* el bloque: vidrio, como el primer bloque de las pestañas (empieza donde termina la franja, sobre el resplandor) */
+body.onb-first #view .bv-bloque{background:var(--vd-glass-solid);box-shadow:inset 0 0 0 1px var(--vd-glass-line),var(--vd-glass-shadow);border-radius:24px;padding:20px;margin:0 0 24px}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){body.onb-first #view .bv-bloque{background:var(--vd-glass);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}}
+@media (prefers-reduced-transparency:reduce){body.onb-first #view .bv-bloque{background:var(--vd-glass-solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media (max-width:359px){body.onb-first #view .bv-bloque{padding:16px}}
+/* la etiqueta del campo en 15/600, sin mayúsculas: es lo que el lector de pantalla lee como nombre del campo */
+body.onb-first #view .bv-bloque label{display:block;margin:0 0 8px;font:600 15px/20px var(--cr-ui);letter-spacing:0;text-transform:none;color:var(--cr-ink)}
+body.onb-first #view .bv-bloque input{display:block;width:100%;box-sizing:border-box;height:56px;min-height:56px;margin:0;padding:0 16px;border:1.5px solid var(--cr-muted);border-radius:12px;background:var(--cr-block);color:var(--cr-ink);font:700 20px/24px var(--cr-num);letter-spacing:-.01em;font-variant-numeric:tabular-nums;box-shadow:none;outline:0}
+body.onb-first #view .bv-bloque input#onbName{font:500 17px/24px var(--cr-ui);letter-spacing:0}
+body.onb-first #view .bv-bloque input:focus{border-color:var(--cr-indigo);box-shadow:inset 0 0 0 1px var(--cr-indigo)}
+/* «¿Cuánto te llega al mes?»: el monto y el día siguen en una fila, alineados abajo; el día (dos cifras) toma 96 px, lo que mide su
+   etiqueta y el monto el resto, para que «1,116,220,000» quepa entero también a 320 */
+body.onb-first #view .bv-bloque .two{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;align-items:end;margin:0}
+@media (max-width:374px){body.onb-first #view .bv-bloque input{padding:0 12px}}
+body.onb-first #view .bv-bloque .two>div{min-width:0}
+body.onb-first #view .bv-bloque .onb-note3{margin:12px 0 0;font:400 13px/18px var(--cr-ui);color:var(--cr-muted)}
+body.onb-first #view .bv-bloque .onb-err{margin:8px 0 0;min-height:0;font:500 15px/20px var(--cr-ui);color:var(--cr-red)}
+body.onb-first #view .bv-bloque .onb-err:empty{display:none}
+
+/* los botones, sobre crema: un solo albaricoque («Siguiente», «Ver mis horas», «Entrar»); «Saltar» y «No sé» en texto */
+body.onb-first #view section.onb:not(.onb-barrio)>.btn.wide:not(.onb-2nd){display:block;width:100%;min-height:56px;margin:0;border:0;border-radius:999px;background:var(--cr-apri);color:var(--cr-on-apri);font:700 17px/24px var(--cr-ui);box-shadow:none}
+body.onb-first #view section.onb:not(.onb-barrio)>.onb-2nd{display:block;width:100%;min-height:48px;margin:8px 0 0;padding:12px 0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--cr-indigo);font:600 17px/24px var(--cr-ui);text-align:center}
+
+/* «¿Cómo es tu semana de trabajo?»: las cuatro opciones y «Otro número» son filas de una lista, con su marca redonda
+   (tocar selecciona; el botón sigue siendo el mismo). La marca es dibujo (::after), no texto. */
+body.onb-first #view .bv-bloque .hw-grid{display:block;margin:0;padding:0}
+body.onb-first #view .bv-bloque .hw-grid .chip{position:relative;display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:12px;width:100%;min-height:52px;margin:0;padding:14px 36px 14px 0;border:0;border-top:1px solid var(--cr-hair);border-radius:0;background:none;box-shadow:none;color:var(--cr-ink);text-align:left}
+body.onb-first #view .bv-bloque .hw-grid .chip:first-child{border-top:0;padding-top:4px;min-height:44px}
+body.onb-first #view .bv-bloque .hw-grid .chip strong{flex:none;min-width:48px;font:700 17px/24px var(--cr-num);font-variant-numeric:tabular-nums;color:var(--cr-ink)}
+body.onb-first #view .bv-bloque .hw-grid .chip span{flex:1;min-width:0;font:400 15px/22px var(--cr-ui);color:var(--cr-muted);overflow-wrap:anywhere}
+body.onb-first #view .bv-bloque .hw-grid .chip::after{content:"";position:absolute;right:0;top:50%;width:16px;height:16px;margin-top:-10px;border:2px solid var(--cr-muted);border-radius:999px;box-sizing:content-box}
+body.onb-first #view .bv-bloque .hw-grid .chip:first-child::after{margin-top:-12px}
+body.onb-first #view .bv-bloque .hw-grid .chip.on::after{border-color:var(--cr-indigo);background:radial-gradient(circle,var(--cr-indigo) 0 5px,transparent 5.5px)}
+body.onb-first #view .bv-bloque .hw-grid .chip.on strong{color:var(--cr-indigo)}
+body.onb-first #view .bv-bloque .hw-grid .hw-other{font:600 17px/24px var(--cr-ui);color:var(--cr-ink);justify-content:flex-start}
+body.onb-first #view .bv-bloque .hw-grid+label{margin-top:12px}
+
+/* ---------- 3 · TUS HORAS: el número manda, en 68 sobre la franja, como el dato de cada pestaña ---------- */
+body.onb-first #view .onb-reveal{text-align:center}
+body.onb-first #view .onb-reveal .bv-franja{align-items:center;text-align:center}
+body.onb-first #view .onb-reveal .bv-franja .onb-back{align-self:flex-start}
+body.onb-first #view .onb-reveal .bv-franja .big{order:2;align-self:stretch;margin:0 0 4px;font:700 68px/72px var(--cr-num);letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--cr-on-franja);text-align:center}
+body.onb-first #view .onb-reveal .bv-franja .eyebrow{order:3;margin:0 0 16px;color:var(--cr-on-franja-2)}
+body.onb-first #view .onb-reveal .bv-franja .lead{order:4;margin:0;font:400 17px/24px var(--cr-ui)}
+body.onb-first #view .onb-reveal .bv-bloque{text-align:left}
+body.onb-first #view .onb-reveal .bv-bloque .body{margin:0;font:400 17px/24px var(--cr-ui);color:var(--cr-ink)}
+body.onb-first #view .onb-reveal .bv-bloque .onb-note{margin:12px 0 0;font:400 13px/18px var(--cr-ui);color:var(--cr-muted)}
+
+/* el dibujo de la puerta se escala entero (no se recorta): más chico en pantallas bajitas, para que «Entrar» quede más arriba */
+body.onb-first #view .onb-reveal .bv-franja .onb-art{max-width:240px}
+@media (max-height:699px){body.onb-first #view .onb-reveal .bv-franja .onb-art{max-width:140px}}
+
+/* v8 · v8/css/22-semana-sin-reloj.css */
+/* v8 · spec 6v8.1 fila 17 (Wilmer, tarjeta «Sin el reloj de arena», 13 nov 01:42:19Z): la pregunta «¿Cómo es tu semana de
+   trabajo?» va sin el reloj de arena. Cambia 6bq.5b punto 5 en esa pantalla. La puerta de «Tus horas» sigue. */
+body.onb-first #view section.onb:not(.onb-barrio):has(.hw-grid) .onb-art{display:none}
 /*v8:css:fin*/
 </style>
 </head>
@@ -5293,7 +5388,7 @@ let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibi
   addEventListener('resize',()=>brillo());
   addEventListener('input',e=>{ if(e.target && e.target.closest && e.target.closest('.yp-amt')) encogerInput(e.target); });
   // pantallas sin franja (Ajustes, bienvenida, Armá tu plan: todavía sin diseño v8, PASE §7): sin resplandor detrás del contenido
-  function sinFranja(){ const v=document.getElementById('view'); const no=!!v && !v.querySelector('.cr-franja'); const r=document.documentElement;
+  function sinFranja(){ const v=document.getElementById('view'); const no=!!v && !v.querySelector('.cr-franja, :scope>section.onb:not(.onb-barrio), :scope>section.wiz'); /* la bienvenida (menos la casa) y Armá tu plan ya tienen diseño (filas 16 y 18) */ const r=document.documentElement;
     if(r.classList.contains('cr-sin-franja')!==no) r.classList.toggle('cr-sin-franja', no); }
   const run=()=>{ if(lock) return; lock=true; try{ pantalla(); hoja(); sinFranja(); } finally { lock=false; } };
   new MutationObserver(()=>{ if(!lock) requestAnimationFrame(run); }).observe(document.body,{childList:true,subtree:true});
@@ -5457,6 +5552,73 @@ let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibi
     for (const f of (window.__v8runs || [])) { try { f(); } catch (e) { setTimeout(() => { throw e; }); } }
     return r;
   };
+})();
+
+/* v8 · v8/js/07-bienvenida.js */
+/* v8 · spec 6v8.1 fila 16: copia de tanda1/bienvenida/bienvenida.js; sin el resplandor de la primera pantalla (no se construye todavía). */
+/* Homecoming v8 · tanda 1 · bienvenida y preguntas de entrada · marcado mínimo de la maqueta.
+   No escribe frases ni cifras y no cambia qué hace nada: después de que la app pinta un paso de la bienvenida, agrupa nodos
+   que ya existen en dos cajas (.bv-franja arriba, .bv-bloque debajo), pone la altura del resplandor (--cr-glow-h, igual que
+   corredor.js en las pestañas) y ajusta el tamaño del número de «Tus horas» y de los montos que se escriben para que quepan.
+   No toca la escena de la bienvenida (la calle): ahí solo pone la altura del resplandor. */
+(function(){
+  const FRANJA = '.onb-back,.onb-art,.eyebrow,h1,.lead,.big';
+  const BLOQUE = 'label,input,.two,.hw-grid,.onb-note3,.onb-err,p.body,.onb-note';
+  const camino = () => document.documentElement.dataset.bienvenida === 'casa-sobre-crema' ? 'crema' : 'indigo';
+  function agrupar(s){
+    if (s.querySelector(':scope>.bv-franja')) return;
+    const kids = [...s.children];
+    const fr = kids.filter(el => el.matches(FRANJA));
+    const bl = kids.filter(el => el.matches(BLOQUE));
+    if (!fr.length) return;
+    const F = document.createElement('div'); F.className = 'bv-franja';
+    fr[0].before(F); fr.forEach(n => F.appendChild(n));
+    if (bl.length) { const B = document.createElement('div'); B.className = 'bv-bloque'; F.after(B); bl.forEach(n => B.appendChild(n)); }
+  }
+  // el número de «Tus horas»: 68 si cabe el texto final (el que deja el carrete), si no baja de 2 en 2 hasta 36 (como el dato de las pestañas)
+  const cv = document.createElement('canvas').getContext('2d');
+  function ajustarHoras(s){
+    const big = s.querySelector('.big'), rv = s.querySelector('#revealNum'); if (!big || !rv || big.dataset.fit) return;
+    const fin = (typeof hrs === 'function' ? hrs(+rv.dataset.roll) : rv.textContent) + ' h';
+    const cs = getComputedStyle(big), w = big.clientWidth - 2; let px = 68;
+    const mide = p => { cv.font = cs.fontWeight + ' ' + p + 'px ' + cs.fontFamily; return cv.measureText(fin).width * 1.03 + p * 0.1; };
+    while (px > 36 && mide(px) > w) px -= 2;
+    big.style.fontSize = px + 'px'; big.style.lineHeight = (px + 4) + 'px'; big.dataset.fit = px;
+  }
+  // lo que se escribe: un monto en 20 si cabe, si no 17; el nombre en 17 si cabe, si no 15, si no 13 (30 letras sin espacio a 320; tamaños del sistema)
+  function ajustarCampo(inp){
+    if (!inp || !inp.closest('.bv-bloque')) return;
+    const tam = inp.id === 'onbName' ? [17, 15, 13] : [20, 17];
+    inp.style.fontSize = ''; const cs = getComputedStyle(inp);
+    const libre = inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+    let px = tam[0]; for (const t of tam) { px = t; cv.font = cs.fontWeight + ' ' + t + 'px ' + cs.fontFamily; if (cv.measureText(inp.value || '').width <= libre) break; }
+    inp.style.fontSize = px + 'px'; inp.dataset.fit = px;
+  }
+  function brillo(){
+    if (!document.body.classList.contains('onb-first')) return;
+    const r = document.documentElement; let h = null;
+    const F = document.querySelector('#view .bv-franja');
+    if (F) h = F.getBoundingClientRect().bottom + scrollY;
+    // la primera pantalla (la casa) no se construye todavía (Wilmer, «Cambiar algo», 13 nov 01:42:15Z): ahí no se pone el resplandor
+    if (h != null) r.style.setProperty('--cr-glow-h', Math.round(h) + 'px');
+  }
+  let lock = false;
+  function run(){
+    if (lock) return; lock = true;
+    try {
+      if (document.body.classList.contains('onb-first')) {
+        const s = document.querySelector('#view>section.onb:not(.onb-barrio)');
+        if (s) { agrupar(s); ajustarHoras(s); s.querySelectorAll('.bv-bloque input').forEach(ajustarCampo); }
+        brillo();
+      }
+    } finally { lock = false; }
+  }
+  addEventListener('resize', () => { const s = document.querySelector('#view .onb-reveal .big'); if (s) { delete s.dataset.fit; } run(); });
+  addEventListener('input', e => { if (e.target && e.target.closest && e.target.closest('.bv-bloque')) ajustarCampo(e.target); });
+  new MutationObserver(() => { if (!lock) requestAnimationFrame(run); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  (window.__v8runs = window.__v8runs || []).push(run); // 06-render-al-momento.js lo corre al terminar render()
+  if (window.ResizeObserver) new ResizeObserver(() => brillo()).observe(document.getElementById('view'));
+  run();
 })();
 /*v8:js:fin*/
 </script>
