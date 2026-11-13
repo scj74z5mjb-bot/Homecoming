@@ -1,0 +1,167 @@
+/* v8 · spec 6v8.1 fila 18 (Wilmer, tarjeta «Sí, así», 13 nov 01:42:33Z): copia de tanda1/arma-tu-plan/arma-tu-plan.css. */
+/* Homecoming v8 · tanda 1 · «Armá tu plan» en «Vidrio con crema». Se inyecta DESPUÉS de toda la base aprobada (orden de armar10.js)
+   y de arma-tu-plan.js. Solo presentación: ninguna frase ni cifra cambia, ningún campo, ningún orden de pasos, ninguna validación.
+   Sistema: letra 28 · 20 · 17 · 15 · 13 · 12 (el 68 no se usa: ningún paso tiene «el dato de la pestaña»); radios 999 · 24 · 12;
+   pesos 400 · 500 · 600 · 700; espacios 4 · 8 · 12 · 16 · 20 · 24 · 32; solo tokens que ya existen (--cr-*, --vd-*).
+   Todo cuelga de «#view>section.wiz» (o de html.atp-on, que pone el JS solo mientras Armá tu plan está abierto): la bienvenida
+   y las 3 preguntas (también .onb) no se tocan. */
+
+/* ---------- la franja: «‹ Atrás», el paso, la pregunta y su frase, sobre el índigo ----------
+   La sección es una columna flex: lo de la franja (.atp-f) va primero; lo demás (crema) después, en el orden del marcado. */
+#view>section.wiz{display:flex;flex-direction:column;align-items:stretch;padding:4px 0 32px}
+#view>section.wiz>*{order:1;min-width:0}
+#view>section.wiz>.atp-f{order:0}
+#view>section.wiz>.atp-fu{margin-bottom:var(--cr-franja-pb,32px)!important}
+#view>section.wiz>.atp-c1{margin-top:0!important}
+#view>section.wiz>.onb-back.atp-f{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin:0 0 8px;padding:0;color:var(--cr-on-franja);font:600 17px/24px var(--cr-ui)}
+#view>section.wiz>.eyebrow.atp-f{display:block;margin:0 0 8px;padding:0;min-height:0;max-width:none;font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-on-franja-2)!important}
+#view>section.wiz>h1.atp-f{font:400 28px/34px var(--cr-ui);letter-spacing:-.02em;color:var(--cr-on-franja);margin:0;overflow-wrap:break-word}
+#view>section.wiz>p.atp-bajada.atp-f{font:500 15px/22px var(--cr-ui);color:var(--cr-on-franja);margin:8px 0 0}
+#view>section.wiz>.atp-bajada strong{font-weight:700}
+
+/* el resplandor se funde en 32 px (no en 96 como en las pestañas): en las pestañas lo primero bajo la franja es un bloque opaco; acá muchas
+   veces es un rótulo suelto («Tipo», «Monto (₡)») y sobre el índigo a medio fundir daba 3,3:1 a 360 px. Mismos colores, misma franja. */
+html.atp-on{--vd-fade-fin:32px}
+
+/* ---------- el cuerpo (crema): un formulario de una columna; bloques solo para lo que se agrupa ---------- */
+#view>section.wiz{color:var(--cr-ink)}
+/* bloque: el mismo de las pestañas en «Vidrio» (opaco, línea de 1 px adentro), radio 24 */
+#view>section.wiz .wz-list,#view>section.wiz .wz2-caj,#view>section.wiz .result:not(:empty),#view>section.wiz .wz-card,#view>section.wiz .wz-rows{
+  background:var(--vd-glass-solid);border:0;border-radius:24px;box-shadow:inset 0 0 0 1px var(--vd-glass-line),var(--vd-glass-shadow);padding:16px 20px;margin:0 0 16px}
+#view>section.wiz .result:empty{display:none}
+
+/* rótulos de campo, campos, pistas */
+#view>section.wiz label:not(.wz-check){display:block;font:600 15px/20px var(--cr-ui);color:var(--cr-ink);margin:20px 0 8px;letter-spacing:0;text-transform:none}
+#view>section.wiz>.atp-c1>label:first-child{margin-top:0}
+#view>section.wiz input:not([type=checkbox]){box-sizing:border-box;width:100%;min-height:52px;height:52px;margin:0;padding:0 16px;border:1.5px solid var(--cr-field);border-radius:12px;background:var(--cr-block);color:var(--cr-ink);font:400 17px/24px var(--cr-ui);font-variant-numeric:tabular-nums;box-shadow:none;outline:0}
+#view>section.wiz input:not([type=checkbox])::placeholder{color:var(--cr-muted);opacity:1}
+#view>section.wiz input:not([type=checkbox]):focus,#view>section.wiz input:not([type=checkbox]):focus-visible{border-color:var(--cr-indigo);box-shadow:0 0 0 1.5px var(--cr-indigo)}
+#view>section.wiz .hint{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);margin:8px 0 0}
+#view>section.wiz p.body{font:400 17px/24px var(--cr-ui);color:var(--cr-ink);margin:16px 0 0}
+/* filas de dos campos: alineadas abajo (regla del repo), 12 entre los dos */
+#view>section.wiz .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;margin-top:20px}
+#view>section.wiz .two>div{min-width:0}
+#view>section.wiz .two label{margin-top:0}
+
+/* «Tipo»: tres opciones; la elegida en celeste con índigo, como el número de un paso */
+#view>section.wiz .seg{display:flex;gap:4px;margin:0;padding:4px;border:1.5px solid var(--cr-field);border-radius:12px;background:var(--cr-block)}
+#view>section.wiz .seg button{flex:1 1 0;min-width:0;min-height:44px;padding:8px 4px;margin:0;border:0;border-radius:12px;background:none;color:var(--cr-ink);font:500 15px/20px var(--cr-ui);text-align:center;box-shadow:none}
+#view>section.wiz .seg button.on{background:var(--cr-celeste);color:var(--cr-indigo);font-weight:700;border:0}
+
+/* «No la sé» y «¿Dónde la encuentro?» */
+#view>section.wiz label.wz-check{display:flex;align-items:center;gap:12px;min-height:44px;margin:8px 0 0;font:400 17px/24px var(--cr-ui);color:var(--cr-ink)}
+#view>section.wiz .wz-check input{width:24px!important;height:24px;min-height:0;flex:none;margin:0;accent-color:var(--cr-indigo)}
+#view>section.wiz .wz-help{margin:0}
+#view>section.wiz .wz-help summary{display:flex;align-items:center;min-height:44px;color:var(--cr-indigo);font:600 15px/20px var(--cr-ui)}
+#view>section.wiz .wz-help .hint{margin:0 0 4px}
+
+/* lo que ya anotaste (paso 1): un bloque con una fila por deuda; «Quitar» en rojo de aviso, a la derecha */
+#view>section.wiz .wz-list{padding:4px 20px 12px}
+#view>section.wiz .wz-list>.hint:first-child{margin:12px 0 4px!important}
+#view>section.wiz .wz-item{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:0;padding:0;border-top:1px solid var(--cr-hair);font:400 17px/24px var(--cr-ui);color:var(--cr-ink);border-radius:0;background:none}
+#view>section.wiz .wz-list>.hint:first-child+.wz-item{border-top:0}
+#view>section.wiz .wz-ed{min-height:52px;padding:8px 0;font:400 17px/24px var(--cr-ui);color:var(--cr-ink)}
+/* el nombre y el monto bajan de renglón entre palabras en vez de cortarse con «…» (la 7.114 los corta): nada queda escondido */
+#view>section.wiz .wz-item span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+/* la deuda que estás editando: un contorno índigo (no un relleno: «Quitar» en rojo sobre celeste de noche daba 3,96:1) */
+#view>section.wiz .wz-item.on{background:none;box-shadow:inset 0 0 0 1.5px var(--cr-indigo);border-radius:12px;margin:0 -12px;padding:0 12px;border-top-color:transparent}
+#view>section.wiz .wz-item.on+.wz-item{border-top-color:transparent}
+#view>section.wiz .wz-rm{min-height:44px;min-width:44px;padding:0;color:var(--cr-red);font:600 15px/20px var(--cr-ui)}
+#view>section.wiz .wz-list>.hint:last-child{margin:8px 0 0!important}
+
+/* aviso de error de cada paso (#wErr): en rojo de aviso, sin caja; vacío no ocupa lugar extra */
+#view>section.wiz .onb-err{font:500 15px/20px var(--cr-ui);color:var(--cr-red);min-height:0;margin:16px 0 0}
+#view>section.wiz .onb-err:empty{margin:0}
+
+/* ---------- botones: UN albaricoque por paso; lo segundo, en índigo sin relleno ---------- */
+#view>section.wiz .btn{box-shadow:none}
+#view>section.wiz .btn.wide:not(.soft),#view>section.wiz.atp-unica [data-action=wiz-use-need]{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin:24px 0 0;padding:12px 24px;border:0;border-radius:999px;background:var(--cr-apri);color:var(--cr-on-apri);font:700 17px/24px var(--cr-ui);text-align:center}
+#view>section.wiz .btn.soft.wide{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:8px 0 0;padding:12px 24px;border:0;border-radius:999px;background:none;color:var(--cr-indigo);font:600 17px/24px var(--cr-ui);text-align:center}
+/* «Nada por ahora», «Usar …», «Llenar…» del ahorro: acción chica en índigo, alineada a la izquierda, 44 de alto */
+#view>section.wiz .btn.small{align-self:flex-start}
+#view>section.wiz .btn.small:not([data-action=wiz-use-need]),#view>section.wiz:not(.atp-unica) [data-action=wiz-use-need]{display:inline-flex;align-items:center;min-height:44px;margin:8px 0 0!important;padding:0 20px;border:1.5px solid var(--cr-indigo);border-radius:999px;background:none;color:var(--cr-indigo);font:600 15px/20px var(--cr-ui)}
+#view>section.wiz.atp-unica [data-action=wiz-use-need]{margin-top:16px!important}
+
+/* ---------- paso 2: la cajita «Tus pagos» (ya contado) en un bloque, cifra de fila 20 ---------- */
+#view>section.wiz .wz2-caj{display:block;padding:16px 20px}
+#view>section.wiz .wz2-caj .cajita{display:block;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;text-align:left}
+#view>section.wiz .wz2-caj .eyebrow{display:block;font:400 13px/18px var(--cr-ui)!important;letter-spacing:0!important;text-transform:none!important;color:var(--cr-muted);margin:0;min-height:0;max-width:none;padding:0}
+#view>section.wiz .wz2-caj .num{font:700 20px/26px var(--cr-num);letter-spacing:-.01em;color:var(--cr-ink);font-variant-numeric:tabular-nums;margin:4px 0 0;overflow-wrap:anywhere}
+#view>section.wiz .wz2-caj .sub{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);margin:2px 0 0}
+#view>section.wiz .result{font:400 15px/22px var(--cr-ui);color:var(--cr-ink)}
+#view>section.wiz .result .brk-note,#view>section.wiz .result p{font:400 15px/22px var(--cr-ui);color:var(--cr-ink);margin:0}
+#view>section.wiz .result p+p{margin-top:8px}
+#view>section.wiz .result strong{font-weight:700}
+#view>section.wiz>.result:not(:empty){margin-top:16px}
+#view>section.wiz>.wz2-caj{margin-bottom:0}
+
+/* ---------- paso 4: dos caminos del mismo tamaño (spec 6l S, D5); el sugerido o el tuyo en albaricoque, el otro con borde ---------- */
+#view>section.wiz .wz-two{display:grid;grid-auto-rows:1fr;gap:12px;margin:0}
+#view>section.wiz .wz-two .btn.wide{margin:0;min-height:56px;overflow-wrap:anywhere}
+#view>section.wiz .wz-two .btn.soft.wide{border:1.5px solid var(--cr-indigo);font-weight:700}
+#view>section.wiz.wz-sug .doors{margin:24px 0 0;border:0}
+#view>section.wiz .doors .door{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:0;padding:14px 0;border:0;border-top:1px solid var(--cr-hair);border-radius:0;background:none;color:var(--cr-indigo);font:600 17px/24px var(--cr-ui)}
+#view>section.wiz .doors .door .chev{color:var(--cr-muted);opacity:1;font-size:20px;font-weight:400;line-height:24px;margin:0}
+/* «¿A qué deuda fue?» (paso 5 con un pago sin deuda): un botón por deuda, todos iguales y sin relleno */
+#view>section.wiz .wz-two .btn.soft.wide:only-child{border:1.5px solid var(--cr-indigo)}
+
+/* ---------- paso 5 «Tu plan» ---------- */
+#view>section.wiz .wz-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 16px}
+#view>section.wiz .wz-top .wz-card{margin:0;padding:16px}
+#view>section.wiz .wz-k{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);margin:0}
+#view>section.wiz .wz-v{font:700 17px/24px var(--cr-ui);color:var(--cr-ink);margin:4px 0 0;overflow-wrap:anywhere}
+#view>section.wiz .wz-top .wz-v{font:700 20px/26px var(--cr-num);letter-spacing:-.01em;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+#view>section.wiz .wz-h{font:400 13px/18px var(--cr-ui);color:var(--cr-muted);margin:4px 0 0}
+#view>section.wiz .wz-starts .wz-v{font:600 17px/24px var(--cr-ui)}
+#view>section.wiz .wz-zero .wz-k{font:400 15px/22px var(--cr-ui);color:var(--cr-ink)}
+#view>section.wiz .wz-zero .wz-moves{font:400 15px/22px var(--cr-ui);color:var(--cr-ink);margin-top:4px}
+#view>section.wiz .wz-fund .wz-v{font:500 17px/24px var(--cr-ui);font-variant-numeric:tabular-nums}
+/* el recibo: filas de 15, «Cambiar» en índigo con 44 de toque */
+#view>section.wiz .wz-card .brk.receipt{margin:0;padding:0;border:0;background:none;box-shadow:none}
+#view>section.wiz .wz-card .brk.receipt::before,#view>section.wiz .wz-card .brk.receipt::after{display:none}
+#view>section.wiz .brk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:8px;row-gap:0;min-height:44px;padding:4px 0;margin:0;border:0;border-top:1px solid var(--cr-hair);font:400 15px/22px var(--cr-ui);color:var(--cr-ink)}
+#view>section.wiz .brk-row:first-child{border-top:0}
+#view>section.wiz .brk-row strong{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+#view>section.wiz .brk-row .rc-edit{min-height:44px;margin:0 0 0 auto;padding:0 8px;border:0;background:none;color:var(--cr-indigo);font:600 15px/20px var(--cr-ui);border-radius:0}
+#view>section.wiz .brk-row .rc-in{height:44px;min-height:44px;max-width:160px;margin-left:auto;text-align:right}
+#view>section.wiz .wz-lbl{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-muted);margin:8px 0 8px}
+#view>section.wiz>.wz-top~p.body{font:400 15px/22px var(--cr-ui);margin:8px 0 8px}
+/* cuánto va a cada deuda: filas que se tocan, como las de las pestañas */
+#view>section.wiz .wz-rows{padding:4px 20px}
+#view>section.wiz .wz-row{display:flex;align-items:center;gap:12px;min-height:52px;margin:0;padding:14px 0;border:0;border-top:1px solid var(--cr-hair);border-radius:0;background:none;color:var(--cr-ink);font:400 17px/24px var(--cr-ui);text-align:left}
+#view>section.wiz .wz-row:first-child{border-top:0}
+/* un nombre largo baja de renglón entre palabras, no a media palabra (la 7.114 usa overflow-wrap:anywhere) */
+#view>section.wiz .wz-row>span:first-child{flex:1 1 auto;min-width:0;overflow-wrap:break-word;word-break:normal}
+#view>section.wiz .wz-row small.hint{font:400 13px/18px var(--cr-ui)!important;color:var(--cr-muted);margin:2px 0 0!important}
+#view>section.wiz .wz-row strong{font:500 17px/24px var(--cr-ui);color:var(--cr-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+#view>section.wiz .wz-row .chev{color:var(--cr-muted);font-size:20px;line-height:24px;margin:0}
+#view>section.wiz>.hint:not(.atp-f){margin:8px 0 0}
+
+/* menos cajas (criterio de Wil: «docenas de cajas iguales»): en el paso 5 quedan en bloque las dos cifras de arriba, el recibo y las filas de
+   cada deuda; «Empezás por», «… queda en cero …» y «Ahorro al mes» van sin caja, como texto entre bloques */
+#view>section.wiz .wz-card.wz-starts,#view>section.wiz .wz-card.wz-zero,#view>section.wiz .wz-card.wz-fund{background:none;box-shadow:none;border-radius:0;padding:0;margin:0 0 16px}
+#view>section.wiz .wz-card.wz-fund{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--cr-hair)}
+#view>section.wiz .wz-fund .wz-k{font:400 15px/22px var(--cr-ui);color:var(--cr-ink)}
+#view>section.wiz .wz-fund .wz-v{margin:0;white-space:nowrap}
+
+/* ---------- «¿Cuál me conviene?» (la hoja que abre el paso 4) ----------
+   En la 7.114 es una hoja que sube de abajo (no está en PANT), no de pantalla completa: la maqueta no cambia eso. Le tocan las reglas
+   7 a 10 del pase en lo que aplica a una hoja que sube: el fondo «brillo suave» y la hoja oscura también de día ya vienen de la base
+   (vidrio.css + data-fondo); el título lo pone el archivo común vidrio-titulo-hojas.css (22/600 desde 390 px, 17/600 más angosto; sin regla propia acá); no tiene colores
+   de deudas. Su único botón («Entendido») lleva el albaricoque. El dibujo (calculadora) lo sigue escondiendo la base: ver MEDIDAS. */
+/* la escala del sistema adentro de la hoja: «Empezás por» 13 (era 14), el nombre 28/700 (era 30,4–41,6 según el ancho), las dos explicaciones 15 */
+#sheet.atp-hoja .mx-hero .mx-lab{font:400 13px/18px var(--cr-ui);color:var(--cr-muted)}
+#sheet.atp-hoja .mx-name{font:700 28px/34px var(--cr-num);letter-spacing:-.02em;margin:4px 0 0;overflow-wrap:break-word}
+#sheet.atp-hoja .mx-why p.body{font:400 15px/22px var(--cr-ui)}
+#sheet.atp-hoja .btnrow .btn.wide{min-height:56px;border:0;border-radius:999px;background:var(--cr-apri);color:var(--cr-on-apri);font:700 17px/24px var(--cr-ui)}
+
+/* ---------- inicio (paso 0): el dibujo aprobado entero, centrado, bajo la franja ---------- */
+#view>section.wiz .onb-art{max-width:340px;margin:0 auto 8px}
+
+/* ---------- a 359 px o menos: margen 16 (lo pone corredor.css en #view); bloques con 16 adentro ---------- */
+@media (max-width:359px){
+  #view>section.wiz .wz-list,#view>section.wiz .wz2-caj,#view>section.wiz .result:not(:empty),#view>section.wiz .wz-card,#view>section.wiz .wz-rows{padding-left:16px;padding-right:16px}
+  #view>section.wiz .wz-top{gap:8px}
+  #view>section.wiz .wz-top .wz-card{padding:16px 12px}
+  #view>section.wiz input:not([type=checkbox]){padding:0 10px}
+}
