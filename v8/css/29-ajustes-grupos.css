@@ -1,0 +1,41 @@
+/* Ajustes agrupado, con grupos que se abren y se cierran (spec 6v8.1 fila 24; Wil 13 nov 01:45:08Z y tarjetas 01:57:40Z, 01:57:44Z, 01:59:11Z).
+   Copia de la maqueta probada del hilo de diseño: tanda2/ajustes/ajustes-agrupado.css y plegable.css (MEDIDAS-ajustes.md, «Grupos que se abren»).
+   El estilo de la pantalla (hoja oscura de día y de noche, título sin serif) ya está en 15-ajustes-vidrio.css. 12-ajustes-grupos.js arma los grupos. */
+html[data-ajustes="agrupado"] body.set-mode #view .set-scr>.card-art{display:none!important}
+html[data-ajustes="agrupado"] body.set-mode #view .set-scr>h1{margin:4px 0 24px}
+/* grupos */
+body.set-mode #view .aj-grupo{margin:0 0 32px}
+body.set-mode #view .aj-grupo:last-child{margin-bottom:24px}
+body.set-mode #view .aj-rot{font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:#D3D6DF;margin:0 0 8px}
+body.set-mode #view .aj-frase{font:400 15px/20px var(--cr-ui);color:#D3D6DF;margin:0 0 8px}
+/* filas: las de la app (.door) y los botones que suben de «Más» (.btn.soft) con el mismo aspecto de fila */
+body.set-mode #view .aj-filas{border-top:1px solid var(--cr-hair)}
+body.set-mode #view .aj-filas>.door,body.set-mode #view .aj-filas>.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  min-height:52px;padding:14px 0;margin:0;border:0;border-bottom:1px solid var(--cr-hair);border-radius:0;background:none!important;box-shadow:none!important;
+  color:#B5C6FF;font:500 17px/24px var(--cr-ui);text-align:left}
+body.set-mode #view .aj-filas>.btn{justify-content:flex-start}
+body.set-mode #view .aj-filas>.door>.chev{margin-right:0}
+/* hilo de diseño, 13 nov 01:06Z: sin raya de arriba (con la raya de la fila anterior y los 16 px parecía una fila vacía) */
+/* «Borrar todo y empezar de cero»: al final de «Tus datos», separada (16) y en el rojo de la hoja oscura (#F47C7C, --cr-red de noche) */
+body.set-mode #view .aj-grupo>.aj-borrar{display:flex;align-items:center;width:100%;min-height:52px;margin:16px 0 0;padding:14px 0;border:0;border-bottom:1px solid var(--cr-hair);
+  background:none;color:#F47C7C!important;font:500 17px/24px var(--cr-ui);text-align:left}
+body.set-mode #view .aj-grupo>.aj-borrar .chev{display:none}
+html[data-ajustes-plegable] body.set-mode #view .aj-grupo{margin:0;border-bottom:1px solid var(--cr-hair)}
+html[data-ajustes-plegable] body.set-mode #view .aj-grupo:first-of-type{border-top:1px solid var(--cr-hair)}
+html[data-ajustes-plegable] body.set-mode #view .aj-rot{margin:0;font:inherit;letter-spacing:0;text-transform:none}
+html[data-ajustes-plegable] body.set-mode #view .aj-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:16px 0;margin:0;border:0;background:none;
+  color:var(--cr-ink,#F6F1E7);font:600 17px/24px var(--cr-ui);text-align:left;cursor:pointer}
+html[data-ajustes-plegable] body.set-mode #view .aj-cab::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);opacity:.8}
+html[data-ajustes-plegable] body.set-mode #view .aj-cab[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+html[data-ajustes-plegable] body.set-mode #view .aj-cuerpo{padding:0 0 16px}
+html[data-ajustes-plegable] body.set-mode #view .aj-cuerpo[hidden]{display:none}
+html[data-ajustes-plegable] body.set-mode #view .aj-cuerpo .aj-filas>:last-child{border-bottom:0}
+html[data-ajustes-plegable] body.set-mode #view .aj-cuerpo>.aj-borrar{border-bottom:0;border-top:1px solid var(--cr-hair);margin-top:0}
+/* encargo del 13 nov: anillo de foco visible con teclado (#B5C6FF, el índigo de la hoja oscura; ≥ 3:1 sobre el fondo, medido en plegable-toque2.js).
+   Sin animación: abrir y cerrar es instantáneo; con «reducir movimiento» se asegura que nada se anime. */
+html[data-ajustes-plegable] body.set-mode #view .aj-cab:focus{outline:none}
+html[data-ajustes-plegable] body.set-mode #view .aj-cab:focus-visible{outline:2px solid #B5C6FF;outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html[data-ajustes-plegable] body.set-mode #view .aj-cab,html[data-ajustes-plegable] body.set-mode #view .aj-cab::after,html[data-ajustes-plegable] body.set-mode #view .aj-cuerpo{transition:none!important;animation:none!important}}
+/* Al construir (13 nov): a 320 px, cerrar «Tus datos» con la página deslizada hacía saltar la pantalla 246 px. No era el alto: Chromium
+   ancla el desplazamiento a «Ayuda», que está a la vista, y sube la página. Sin ancla, lo de arriba queda quieto (pruebas/v8/ajustes.cjs). */
+html[data-ajustes-plegable] body.set-mode #view .set-scr{overflow-anchor:none}
