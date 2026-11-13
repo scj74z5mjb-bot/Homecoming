@@ -66,6 +66,7 @@ async def caso(nueva):
             R[k] = m
             # v7.60.2 (p21 B, punto 4): a menos de 360 px «Lo de más» cabe en un renglón con márgenes de 2 y 4 px (regla @media (max-width:359px) de .wiz .receipt .rc-row); a 360 o más siguen 8 y 10 px
             esp = ['2px', '4px'] if W < 360 else ['8px', '10px']
+            if await pg.evaluate("document.documentElement.classList.contains('mq-corredor')"): esp = ['0px', '0px']   # v8 (spec 6v8.1 fila 18, Armá tu plan en Vidrio, aprobado): «Cambiar» sin margen propio en la fila; lo demás igual
             R[f'ok_{k}_cambiar_sin_cambio'] = bool(m) and m['margen'] == esp and m['peor_sale_px'] <= 0.5
             R[f'errores_{k}'] = errs; await ctx.close()
     for l in ():   # spec 6l T6: sin recibo
