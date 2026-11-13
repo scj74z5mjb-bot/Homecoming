@@ -22,6 +22,8 @@ const TEMAS = (process.env.TEMAS || 'light').split(',');
 const ESTADOS = (process.env.ESTADOS || 'base,pro,cuotas').split(',');
 const SOLO = process.env.SOLO || '';
 const PESTANAS = ['today', 'debts', 'savings', 'progress'];
+// toques que la versión nueva pasó a otro lugar con aprobación de Wil; su atrás se prueba allá (spec 6v8.1 fila 26: «Anotar» en la barra; anotar.cjs, parte D)
+const MOVIDOS = { 'today|extra': 'Anotar en la barra (fila 26; atrás en anotar.cjs D)', 'savings|pf-hand': 'Anotar en la barra (fila 26; atrás en anotar.cjs D)' };
 const ESPERA = 750;
 
 const EST = () => {
@@ -99,7 +101,7 @@ async function ruta(pg, est, tb, k) {
 
 (async () => {
   const br = await chromium.launch();
-  const inf = { v7: V7, v8: V8, rutas: 0, fallasNuevas: [], fallasDeAntes: [], soloV7: [], soloV8: [] };
+  const inf = { v7: V7, v8: V8, rutas: 0, fallasNuevas: [], fallasDeAntes: [], soloV7: [], soloV8: [], movidos: [] };
   for (const w of ANCHOS) for (const th of TEMAS) {
     const [p7, p8] = await Promise.all([abrir(br, V7, w, th), abrir(br, V8, w, th)]);
     for (const est of ESTADOS) for (const tb of PESTANAS) {
@@ -109,6 +111,7 @@ async function ruta(pg, est, tb, k) {
       for (const k of todos) {
         const nombre = `${w} ${th} ${est} ${tb} › ${k.split('|')[0]} «${k.split('|')[2]}»${k.split('|')[1] ? ' ' + k.split('|')[1] : ''}`;
         const [r7, r8] = await Promise.all([k7.includes(k) ? ruta(p7, est, tb, k) : null, k8.includes(k) ? ruta(p8, est, tb, k) : null]);
+        if (r7 && !r8 && MOVIDOS[tb + '|' + k.split('|')[0]]) { inf.movidos.push(nombre + ' → ' + MOVIDOS[tb + '|' + k.split('|')[0]]); continue; }
         if (r7 && !r8) { if (!r7.nada) inf.soloV7.push(nombre + ' (abre ' + r7.abierto + '; en la versión nueva no está en esta pestaña)'); continue; }
         if (!r7 && r8) { if (!r8.nada) inf.soloV8.push(nombre); }
         if (!r8 || r8.nada) continue;
@@ -125,6 +128,7 @@ async function ruta(pg, est, tb, k) {
   console.log(`${inf.rutas - malas} de ${inf.rutas} toques: atrás vuelve a donde estabas · ${inf.fallasNuevas.length} fallas nuevas · ${inf.fallasDeAntes.length} que la v7.114 ya tenía · ${inf.soloV7.length} toques que la v7 tiene en una pestaña y la nueva no`);
   for (const f of inf.fallasNuevas.slice(0, 15)) console.log(' ✗ ' + f.ruta + ': ' + f.fallas.join(' · '));
   for (const f of inf.soloV7.slice(0, 10)) console.log(' ? ' + f);
+  if (inf.movidos.length) console.log(`${inf.movidos.length} toques que se movieron con aprobación (no fallan): ${[...new Set(inf.movidos.map(x => x.replace(/^\S+ \S+ \S+ /, '')))].join(' · ')}`);
   console.log('detalle: ' + sal);
   process.exit(inf.fallasNuevas.length || inf.soloV7.length ? 1 : 0);
 })();
