@@ -1,6 +1,6 @@
 # Lo que falta para la beta (13 nov, 18:58Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 46 filas.** La puerta se abre con 0.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 47 filas.** La puerta se abre con 0.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.114** (b7c29897, 12 nov 16:09Z).
@@ -33,6 +33,7 @@ Falta en la rama: la lista completa de CLAUDE.md con «X de Y» (corriendo) y pr
 
 Por diseñar, cada uno con tu voto:
 - la primera pantalla de la bienvenida con objetos flotando y más íconos en el estilo plano (chorreador, el cuadro con el perezoso, el chanchito y la perrita; P133). Aprobaste las dos corridas y la casa con la puerta en estilo suave plano (20:05Z). Aprobaste una sola línea y que al entrar cada ícono salga por su lado, en orden aleatorio, con el cuadrito y la perrita entre los primeros, pero no de primeros ni juntos (21:18Z). Va el primer chorreador. La puerta se mejora con créditos para que se parezca a la original. Falta construirlo y que veas cómo se abre. Las horas en cuadritos quedan para redes;
+- P134: las preguntas de la bienvenida en Vidrio y la última pantalla con la puerta y las horas, recreada con Weave (21:21Z). Diseño trae propuestas: página por página o todo junto;
 - P132: cifras y nombre en Plus Jakarta Sans, sin Bricolage (15:30Z);
 - hojas de leer y cajas claras en hojas oscuras (el diseño ya las está haciendo);
 - los 8 px medidos en todas las hojas aprobadas;
