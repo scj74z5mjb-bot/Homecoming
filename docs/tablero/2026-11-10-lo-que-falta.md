@@ -17,7 +17,7 @@ Bloquean la beta:
 Limpieza, sin plata y sin nada visible: K067, K069, K072, K073, K074, K076, K077, K078. Cuentan para la puerta.
 
 ## 2. Ya en beta-prueba
-Con tu «7.114 lista» (21:25Z) se cerraron 13 filas: P006, P007, P125, P126, K023, K079, K080, K081, K083, K085, K092, K093 y K094.
+Con tu «7.114 lista» (21:25Z) y tu «Sí, las probé» (23:26Z) se cerraron 13 filas: P006, P007, P125, P126, K023, K079, K080, K081, K083, K085, K092, K093 y K094.
 
 ## 3. Te toca a vos
 - K040: votaste la 11 (pesa en «Del 1 al 15»), la 13 («Pagadas ✓») y su inglés «Paid ✓». Pasa a App. K001 quedó cerrada.
