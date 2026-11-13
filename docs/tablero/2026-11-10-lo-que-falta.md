@@ -1,6 +1,6 @@
 # Lo que falta para la beta (13 nov, 21:27Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 34 filas.** La puerta se abre con 0.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 35 filas.** La puerta se abre con 0.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.114** (b7c29897, 12 nov 16:09Z).
@@ -47,6 +47,7 @@ No comprobado: nada de la v8 en iPhone ni en Safari; el desenfoque en teléfonos
 - P104 (cajitas): Súper sin cajita ya en la v7.113; falta cerrarla con evidencia.
 
 ## 6. Narrativa y cierre
+- P135: documento de cómo publicar en las tiendas en diciembre (web empacada, después nativa) y si cada actualización se revisa (21:39Z). Lo hace un hilo nuevo.
 - Narrativa: P112 (el mensaje) y P119 (encuesta).
 - Cierre: P047 (lo que dejaron abierto los hilos), P010 (tu ensayo y la `beta`), P059 (ronda adversarial, «Mejor cuando todo esté»), P124 (tu revisión externa: K079 a K081 cerradas; falta K082; no hay pregunta).
 
