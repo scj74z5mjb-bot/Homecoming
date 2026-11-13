@@ -503,7 +503,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
     def d_bien(q,W,texto):   # spec 6l J · la etiqueta D en dos líneas: a la derecha del número donde cabe (375 o más); a 320 abajo, en lugar de «al mes»
       g=q['tag']
       if g is None or g['texto']!=texto or not g['tras'] or g['box'][2]>W: return False
-      if W>=375: return (not g['abajo'] and g['box'][0]>=q['big'][2]-1 and g['box'][1]<q['big'][3] and g['box'][3]>q['big'][1]
+      if W>=375 or not g['abajo']: return (not g['abajo']   # v8 (6v8.4): con el número de la v8 la etiqueta cabe a la derecha también a 320; la app la baja solo si no cabe (spec 6l J) and g['box'][0]>=q['big'][2]-1 and g['box'][1]<q['big'][3] and g['box'][3]>q['big'][1]
                          and not q['alMesOculto'] and q['alMes'] is not None and q['alMes'][1]>=max(q['big'][3],g['box'][3])-1)
       return g['abajo'] and g['box'][1]>=q['big'][3]-1 and q['alMesOculto']
     if not SOLO or SOLO=='formas':
