@@ -466,7 +466,10 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             entera=q['sel']=='#planHead' and dentro(q['lo'],m) and q['cuenta'] is not None and dentro(q['cuenta'],m) and q['pagas'] is not None and dentro(q['pagas'],m)
             if W>=390: ok=entera and q['lado'] in ('below','above') and aparte(c,m) and m[1]>=0 and m[3]<=q['tabs'] and not cortadas(q) and not rayas_abajo(q)
             # spec 6l J · con D a 320 la etiqueta baja y ocupa el lugar de «al mes, a tus deudas» (esa línea se esconde): dentro del marco tiene que estar la etiqueta
-            else: ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMesOculto'] and q['etiqueta'] is not None and dentro(q['etiqueta'],m)
+            elif q['alMesOculto']: ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMesOculto'] and q['etiqueta'] is not None and dentro(q['etiqueta'],m)
+            # v8 (6v8.4, el monto más chico): la regla de 6l J es «a la derecha si cabe»; a 320 en la v8 cabe. Entonces vale lo de 390 (todo entero, tarjeta aparte)
+            # o, si es muy alto, el marco cerrado encima de la tarjeta fija; en los dos casos con la etiqueta dentro del marco
+            else: ok=q['sel']=='#planHead' and q['etiqueta'] is not None and dentro(q['etiqueta'],m) and ((entera and q['lado'] in ('below','above') and aparte(c,m) and m[1]>=0 and m[3]<=q['tabs'] and not cortadas(q) and not rayas_abajo(q)) or cierra_alto(q))
             ok=ok and tq
             clave=f'{W}x{H}_{tema}_{lang}_{forma}_tu_plan'
             res[clave]={'ok':ok,'lado':q['lado'],'entera':entera,'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'cortadas':cortadas(q),'rayas_sobre_pestanas':len(rayas_abajo(q)),'termina':tq}
@@ -479,7 +482,8 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
               # v7.64 · P21 (L32 1b-a; Q19): el paso ilumina #mnTop (la billetera y la cajita de los días). Más alto que antes, a 390 × 664 la tarjeta del recorrido queda fija abajo ('tall')
               #   en vez de 'below'. Lo que importa no es el nombre del lado sino esto: lo iluminado entero dentro del marco (o, a menos de 390 de ancho y muy alto, el marco cerrado encima de la tarjeta),
               #   la tarjeta sin tocar el marco (no tapa lo iluminado), sin pasar de las pestañas (no las tapa), ninguna raya sobre ellas y ninguna línea cortada por la raya de abajo
-              ok=(q['sel']=='#mnTop' and aparte(c,m) and c[3]<=q['tabs']+1 and not rayas_abajo(q) and not cortadas(q)
+              # v8 (diseño, 13 nov 00:30Z, opción a; spec 6v8.8): el monto pasó a la franja y el paso ilumina la franja
+              ok=(q['sel'] in ('#mnTop','#view .cr-franja') and aparte(c,m) and c[3]<=q['tabs']+1 and not rayas_abajo(q) and not cortadas(q)
                   and (dentro(lo,m) or (W<390 and cierra_alto(q) and (q['semana'] is None or dentro(q['semana'],m))))) and tq
               res[f'{W}x{H}_{tema}_lo_que_te_queda']={'ok':ok,'lado':q['lado'],'sel':q['sel'],'marco_y':[round(m[1]),round(m[3])],'tarjeta_y':[round(c[1]),round(c[3])],'tabs':round(q['tabs']),'cortadas':cortadas(q),'termina':tq}
               if not ok: malos.append(('lo_que_te_queda',W,tema,q))

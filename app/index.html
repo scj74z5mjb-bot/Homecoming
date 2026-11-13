@@ -5291,6 +5291,7 @@ let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibi
     if(r.classList.contains('cr-sin-franja')!==no) r.classList.toggle('cr-sin-franja', no); }
   const run=()=>{ if(lock) return; lock=true; try{ pantalla(); hoja(); sinFranja(); } finally { lock=false; } };
   new MutationObserver(()=>{ if(!lock) requestAnimationFrame(run); }).observe(document.body,{childList:true,subtree:true});
+  (window.__v8runs=window.__v8runs||[]).push(run); // 06-render-al-momento.js lo corre al terminar render()
   run();
 })();
 
@@ -5307,6 +5308,7 @@ let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibi
   }
   const run=()=>{ if(lock) return; lock=true; try{ gasto(); } finally { lock=false; } };
   new MutationObserver(()=>{ if(!lock) requestAnimationFrame(run); }).observe(document.body,{childList:true,subtree:true});
+  (window.__v8runs=window.__v8runs||[]).push(run); // 06-render-al-momento.js lo corre al terminar render()
   run();
 })();
 
@@ -5338,6 +5340,7 @@ let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibi
   }
   const run=()=>{ if(lock) return; lock=true; try{ armar(); } finally { lock=false; } };
   new MutationObserver(()=>{ if(!lock) requestAnimationFrame(run); }).observe(document.body,{childList:true,subtree:true});
+  (window.__v8runs=window.__v8runs||[]).push(run); // 06-render-al-momento.js lo corre al terminar render()
   run();
 })();
 
@@ -5432,6 +5435,21 @@ let swHad=!!navigator.serviceWorker.controller;document.addEventListener('visibi
     const L = orig.apply(this, arguments);
     // startTour vuelve a pintar la pestaña antes de leer los pasos: la franja todavía no está; #mnTop sirve de alt mientras tanto
     return L.map(x => x && x.t === 'ct_mn1_t' && x.sel === '#mnTop' ? Object.assign({}, x, { sel: '#view .cr-franja', alt: '#mnTop' }) : x);
+  };
+})();
+
+/* v8 · v8/js/06-render-al-momento.js */
+/* v8 (rama de construcción) · la capa v8 acomoda la pantalla (franja, hoja, accesos, el «?») cuando el DOM cambia, en el
+   cuadro siguiente. El recorrido llama a render() y en el mismo momento mide dónde está lo que ilumina (tourFit): medía la
+   pantalla de la 7.114, antes del acomodo, y después la página quedaba corrida (tourtest, «Tu plan» a 430 × 751: el marco
+   salía 1 px por arriba de la pantalla). Aquí, al terminar render(), la capa acomoda en el acto. No cambia qué se dibuja. */
+(function(){
+  if (typeof render !== 'function') return;
+  const orig = render;
+  window.render = function(){
+    const r = orig.apply(this, arguments);
+    for (const f of (window.__v8runs || [])) { try { f(); } catch (e) { setTimeout(() => { throw e; }); } }
+    return r;
   };
 })();
 /*v8:js:fin*/

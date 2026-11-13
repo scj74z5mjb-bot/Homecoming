@@ -10,5 +10,6 @@
   }
   const run=()=>{ if(lock) return; lock=true; try{ gasto(); } finally { lock=false; } };
   new MutationObserver(()=>{ if(!lock) requestAnimationFrame(run); }).observe(document.body,{childList:true,subtree:true});
+  (window.__v8runs=window.__v8runs||[]).push(run); // 06-render-al-momento.js lo corre al terminar render()
   run();
 })();
