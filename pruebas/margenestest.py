@@ -4,7 +4,24 @@
 # Es Chromium con tamaño, toque y agente de iPhone: no es Safari. Con SHOTS=/carpeta guarda capturas de noche para mirarlas.
 import asyncio,json,os,sys
 from playwright.async_api import async_playwright
-APP='file://'+os.path.abspath(os.path.join(os.path.dirname(__file__),'..','app','index.html'))
+APP='file://'+os.path.abspath(os.path.join(os.environ.get('APP_DIR') or os.path.join(os.path.dirname(__file__),'..','app'),'index.html'))  # APP_DIR=carpeta prueba otra versión (p. ej. la 7.114)
+MUTANTE=os.environ.get('MUTANTE')  # 1: «Idioma» 24 px más angosta que su grupo; 2: las filas de «Tus números» 24 px más angostas que su grupo. Las dos tienen que fallar
+# v8 (spec 6v8.1 fila 24): Ajustes va en cuatro grupos (.aj-grupo) que se abren y se cierran; al entrar solo «Tus números» está abierto.
+# Antes se medía cada .door contra el margen de #view, y las filas de los grupos cerrados (sin caja, ancho 0) salían todas como «no de borde a borde».
+# Ahora se abren todos los grupos y cada fila (.door, los botones que subieron de «Más» y «Borrar todo») tiene que ir de borde a borde de su grupo
+# (la caja de adentro de .aj-grupo), todas con el mismo borde izquierdo y derecho, y dentro de la pantalla. Sin grupos (la 7.114) el grupo es #view, como antes.
+FILAS=r"""()=>{const v=document.getElementById('view'),W=innerWidth;
+ const caja=e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return [r.left+parseFloat(cs.borderLeftWidth)+parseFloat(cs.paddingLeft),r.right-parseFloat(cs.borderRightWidth)-parseFloat(cs.paddingRight)];};
+ const filas=[...new Set(document.querySelectorAll('#view .set-scr .door,#view .set-scr .aj-filas>*,#view .set-scr .aj-borrar'))];
+ const malas=[],bordes=[];
+ for(const d of filas){const r=d.getBoundingClientRect(),[L,R]=caja(d.closest('.aj-grupo')||v),n=d.innerText.slice(0,20);
+   if(r.width===0){malas.push([n,'oculta']);continue;}
+   bordes.push([r.left,r.right]);
+   if(Math.abs(r.left-L)>1.5||Math.abs(R-r.right)>1.5)malas.push([n,Math.round(r.left-L),Math.round(R-r.right)]);
+   if(r.left<-0.5||r.right>W+0.5)malas.push([n,'fuera']);}
+ if(bordes.length){const ls=bordes.map(b=>b[0]),rs=bordes.map(b=>b[1]);
+   if(Math.max(...ls)-Math.min(...ls)>1.5||Math.max(...rs)-Math.min(...rs)>1.5)malas.push(['desalineadas',Math.round(Math.max(...ls)-Math.min(...ls)),Math.round(Math.max(...rs)-Math.min(...rs))]);}
+ return malas;}"""
 SHOTS=os.environ.get('SHOTS')
 IPHONES={'SE':(375,667),'14':(390,844),'ProMax':(430,932),'mini320':(320,568)}
 UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
@@ -47,8 +64,12 @@ async def main():
           await pg.wait_for_timeout(450)
           if n.startswith('pantalla'):
             m=await pg.evaluate(MED.replace("const sh=document.getElementById('sheet'),open=sheetOpen(),root=open?sh:document.getElementById('view')","const open=true,root=document.getElementById('view')"))
-            m['filas']=await pg.evaluate("[...document.querySelectorAll('#view .set-scr .door')].filter(d=>{const r=d.getBoundingClientRect(),v=document.getElementById('view').getBoundingClientRect(),cs=getComputedStyle(document.getElementById('view'));return Math.abs(r.left-(v.left+parseFloat(cs.paddingLeft)))>1.5||Math.abs(v.right-parseFloat(cs.paddingRight)-r.right)>1.5}).map(d=>d.innerText.slice(0,20))")
-            if m['filas']: m['anchos']=m['anchos']+[['fila',f] for f in m['filas']]
+            # v8 (spec 6v8.1 fila 24): primero lo de siempre con solo «Tus números» abierto (arriba); después se abren todos los grupos y se miden las filas contra su grupo
+            if MUTANTE=='1': await pg.add_style_tag(content="#view .set-scr .door[data-k=lang]{width:calc(100% - 24px)!important}")
+            if MUTANTE=='2': await pg.add_style_tag(content="#view .aj-grupo[data-g=num] .aj-filas{margin-right:24px!important}")
+            await pg.evaluate("document.querySelectorAll('#view .aj-cab[aria-expanded=false]').forEach(b=>b.click())");await pg.wait_for_timeout(150)
+            m['filas']=await pg.evaluate(FILAS)
+            if m['filas']: m['anchos']=m['anchos']+[['fila']+f for f in m['filas']]
           elif n.startswith('wiz'):
             m=await pg.evaluate(MED.replace("const sh=document.getElementById('sheet'),open=sheetOpen(),root=open?sh:document.getElementById('view')","const open=true,root=document.querySelector('.wiz')||document.getElementById('view')"))
             m['paso']=await pg.evaluate("wiz?wiz.step:null");m['paso_esperado']=int(n.split(':')[1])  # la vista tiene que estar en su paso
