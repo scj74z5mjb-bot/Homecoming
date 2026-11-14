@@ -10,7 +10,7 @@ Casos (SOLO=caso):
   d_ingreso    lo mismo en «Lo que te llega al mes» (sPay, ingSave).
   d_deuda      lo mismo en la hoja de la deuda (dDue, debtSave) → `wz_err_due` en dErr y d.due sigue en 5.
   d_plan       «15,5» en Armá tu plan (wDue) → `wz_err_due` en wErr y la deuda no se agrega.
-  d_bienvenida «32» en el día de la bienvenida (onbDay, paso 4) → `day_range` en onbErr (la v7.115 dice `wz_err_due`).
+  d_bienvenida «32» en el día de la bienvenida (onbDay, paso 4) → `day_range` en onbErr (6bu.6, 6bu.19, 116-Q26 y 116-Q38).
  Controles (pasan con la v7.115 y con la v7.116):
   d_validos    «1», «9», «09» y «31» en Ajustes se guardan (1, 9, 9, 31).                     Mutante: «09» rechazado.
   d_sin_tocar  guardar Ajustes › Día de pago sin tocar el campo → S.payday sigue en 15 y S.diaOk queda en true.   Mutante: sin diaOk.

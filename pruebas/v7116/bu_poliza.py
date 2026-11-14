@@ -9,7 +9,7 @@ Casos (SOLO=caso):
   i_hoja        lo mismo en la hoja → `ins_bad` en dErr, S.debts igual, foco en dIns.
   i_bajar_cuota préstamo con póliza ₡210,000 guardada: bajar la cuota a ₡200,000 → `ins_bad` y S.debts igual.
   i_sin_tocar   un préstamo con póliza ₡250,000 ≥ cuota ₡215,000 puesto por código: guardar la hoja sin tocar nada → S.debts igual, sin aviso.
-                (6bu.16 lo llama control, pero la v7.115 recorta la póliza a la cuota al guardar: con la v7.115 falla; ver el informe.)
+                Caso, no control (6bu.16 y 116-Q38): la v7.115 recorta la póliza a la cuota al guardar.
  Controles (pasan con la v7.115 y con la v7.116):
   i_214999      póliza ₡214,999 con cuota ₡215,000 se guarda, en Armá tu plan y en la hoja.   Mutante: rechazar póliza ≥ cuota − 1.
   i_pIns        la póliza de «Ya pagué» (pIns) no cambia: ₡300,000 de póliza en un pago de ₡600,000 se anota.   Mutante: pIns < cuota.

@@ -9,9 +9,10 @@ Casos (SOLO=caso):
   f_antes      «2026-09-30» y «1900-12-01» en pDate y en xDate: no se anotan (S.payments igual), sale `date_before_start` con «1 de octubre de
                2026» en el toast y no dan s_early ni s_dec (la v7.115 los guarda con esa fecha).
   f_bienvenida terminar la bienvenida deja S.startAt en «2026-11-13».
-  f_plan       sin bienvenida (onboarded, sin deudas): anotar la primera deuda en Armá tu plan y terminar → S.startAt «2026-11-13».
+  f_plan       sin bienvenida (onboarded, sin deudas): anotar la primera deuda en Armá tu plan y terminar → S.startAt «2026-11-13»
+               (se escribe al terminar el plan, cuando la deuda entra en S.debts: 116-Q38).
   f_sin_start  sin S.startAt, con un pago del 15 ago 2026 y el reloj en el 30 set 2026 → pDate con min="2026-08-01".
-               (6bu.18 la pone entre los controles, pero la v7.115 no pone min: falla con la v7.115; ver el informe)
+               Caso, no control (6bu.18 y 116-Q38): la v7.115 no pone min.
   f_dos_116    dos teléfonos en la v7.116: S.startAt de A llega a B y se mantiene después de juntar.
  Controles (pasan con la v7.115 y con la v7.116):
   f_adelanto   la fila del mes desde «¿Ya pagaste?» (shPay(id, , mes de hoy), 6bo.6/6bo.7) sigue con su min, igual que la v7.115.  Mutante: sin min en el adelanto.
@@ -133,6 +134,8 @@ async def c_plan(b):
     ctx, pg, errs = await C.abrir(b, e, fijo=True)
     await K.wiz_paso1(pg)
     await K.clic(pg, '.wiz [data-action=wiz-add]', 450)
+    s0 = await pg.evaluate("()=>({start:S.startAt===undefined?'undef':S.startAt,n:S.debts.length})")
+    C.ok(R, 'control_con_Agregar_todavia_sin_startAt', s0 == {'start': 'undef', 'n': 0}, s0)   # 116-Q38: se escribe al terminar el plan
     for _ in range(8):
         st = await pg.evaluate("()=>wiz&&wiz.step")
         if st is None or st == 5:
@@ -211,12 +214,15 @@ async def dos(b, carpeta_b):
         r = {'unido': unido, 'A': await A.evaluate("()=>S.startAt===undefined?'undef':S.startAt"),
              'B': await Bp.evaluate("()=>S.startAt===undefined?'undef':S.startAt"), 'ess_A': await A.evaluate("()=>S.essentials")}
         await ca.close(); await cb.close()
-    return r, ea + eb
+    # el 404 de la bóveda cuando todavía no hay paquete es lo normal del respaldo (servidor/local.mjs): se deja como info, no como error
+    e = ea + eb
+    return r, [x for x in e if '404 (Not Found)' not in x], [x for x in e if '404 (Not Found)' in x]
 
 
 async def c_dos_116(b):
     R = {}
-    r, errs = await dos(b, C.APPDIR)
+    r, errs, e404 = await dos(b, C.APPDIR)
+    R['info_404_de_la_boveda'] = len(e404)
     C.ok(R, 'control_B_conectado_y_lo_de_B_llega_a_A', r['unido'] and r['ess_A'] == 410000, r)
     C.ok(R, 'B_tiene_startAt_de_A', r['B'] == '2026-10-20', r)
     C.ok(R, 'A_sigue_con_startAt', r['A'] == '2026-10-20', r)
@@ -226,7 +232,8 @@ async def c_dos_116(b):
 
 async def c_dos_115(b):
     R = {}
-    r, errs = await dos(b, C.v115())
+    r, errs, e404 = await dos(b, C.v115())
+    R['info_404_de_la_boveda'] = len(e404)
     C.ok(R, 'control_B_conectado_y_lo_de_B_llega_a_A', r['unido'] and r['ess_A'] == 410000, r)
     C.ok(R, 'control_A_sigue_con_startAt', r['A'] == '2026-10-20', r)
     R['errores'] = errs

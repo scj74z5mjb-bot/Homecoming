@@ -16,6 +16,7 @@ Casos (SOLO=caso):
  Controles (pasan con la v7.115 y con la v7.116):
   t7_bordes_monedas  MX$2,000,000 en lo básico se guarda; el salario en $ de 20 y de 100,000 se guarda; en MX$ 400 y 2,000,000.
   t8_atras_hoja      en Ajustes › Lo básico, «Atrás» (y «Salir») después de escribir ₡50,000,001 no cambia S.essentials.
+                     Control (116-Q38). Mutante que lo mata: setBack que guarda lo básico antes de preguntar.
   t20_bordes   punto 20 · ₡50,000,000 exacto se guarda en los campos al mes (sin la póliza: ver abajo) y en el salario; ₡10,000 exacto en el salario;
                ₡5,000,000,000 exacto en un saldo (wBal, dBal, onbIn paso 2) y en un gasto del año. Mata al mutante «el tope al mes aplicado a un saldo».
   t23_sin_tope punto 23 · ₡900,000,000 en el aguinaldo (sAgui) y en «Ya pagué» de una deuda que debe eso se guardan sin aviso.

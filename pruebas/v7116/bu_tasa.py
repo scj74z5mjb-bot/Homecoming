@@ -8,23 +8,25 @@ Casos (SOLO=caso):
   t3_wApr      «treinta y seis», «-5» y «1e30» en Armá tu plan → no avanza (la deuda no se agrega), sale `rate_bad` en wErr y NO «Falta la tasa».
                (La v7.115 guarda 0, 5 y 130.)
   t3_dApr      lo mismo en la hoja de la deuda: la hoja sigue abierta, `rate_bad` en dErr y S.debts no cambia.
-  t9_wiz       «360» → sale «Revisá la tasa: ¿es 360% al año?» con «Sí» y «Cambiar» y el foco en «Cambiar». «Cambiar», Escape y tocar fuera del cuadro
+  t9_wiz       «360» → sale «Revisá la tasa: ¿es 360% al año?» con «Sí» (confirmYes) y «Cambiar» (confirmNo, el de la izquierda) y el foco en
+               «Cambiar» (document.activeElement es #confirmNo, 6bu.5 y 116-Q38). «Cambiar», Escape y tocar fuera del cuadro
                → la deuda no se agrega, el paso sigue en 1 con todo escrito y el foco en la tasa (texto seleccionado). «Sí» → la deuda queda con 360 y
                el paso avanza; editarla y «Guardar cambios» con la misma tasa no pregunta; cambiarla a 250 pregunta «¿es 250% al año?».
                «100.01» pregunta «¿es 100.01% al año?».
   t9_hoja      en la hoja de la deuda (debtSave) «150,5» → «Revisá la tasa: ¿es 150.5% al año?»; «Sí» guarda 150.5 y cierra la hoja.
-  t9_en        en inglés: «Check the rate: is it 360% a year?» con «Yes» y «Change».
+  t9_en        en inglés: «Check the rate: is it 360% a year?» con «Yes» y «Change», y el foco en «Change» (#confirmNo, a la izquierda).
  Controles (pasan con la v7.115 y con la v7.116):
   t10_orden    6bu.15 punto 10 · tasa 360 con el mínimo vacío → sale el error del mínimo (wz_err_min, el texto de la v7.115) y no la pregunta.
-               (El spec lo pone entre los que fallan, pero con la v7.115 no puede fallar: no hay pregunta. Atrapa a «la pregunta antes que los
-               otros errores».)
+               Control (116-Q38): con la v7.115 no puede fallar. Lo mata mTasaAntes (la pregunta antes de los otros errores).
   t20_bordes   punto 20 · una tasa de 100 exacta no pregunta (la deuda se agrega); con «No la sé» marcada y con una compra a cuotas no pregunta nunca;
                una deuda que ya tiene 360 (puesta por código) y se guarda en su hoja cambiándole solo el nombre no pregunta.
  Mutante que matan los controles: la v7.115 con una pregunta (ask) al empezar wizRead cuando la tasa es >= 100 (pregunta en 100 exacto y antes de
  los otros errores).
 
-Lo que el spec no deja escribir sin adivinar: 6bu.5 dice «el foco va al botón de la derecha» y también «El foco empieza en “Cambiar”»; en ask()
-de la v7.115 el foco va al de la izquierda (confirmNo). La prueba mira solo que el foco esté en el botón que dice «Cambiar».
+El foco (6bu.5 corregido, 116-Q38): va a «Cambiar», que es #confirmNo, el botón de la izquierda, como en todo ask(). La prueba afirma las tres
+cosas: el foco en #confirmNo, que #confirmNo dice «Cambiar» y que va primero: a la izquierda de #confirmYes («Sí») cuando están en la misma
+fila; a 320 px los dos botones van uno debajo del otro (ask() de la v7.115) y entonces «primero» es arriba. Mutante que lo mata: la pregunta
+bien hecha pero con el foco en «Sí» (en t9_wiz y t9_en falla solo esa comprobación).
 
 Uso (desde pruebas/):  CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python v7116/bu_tasa.py   (APPDIR=copia; V115=carpeta)
 """
@@ -36,7 +38,9 @@ import _campos as K  # noqa: E402
 
 DIALOGO = r"""()=>{const c=document.getElementById('confirm');if(!c)return null;const open=c.classList.contains('open');const N=s=>(s||'').replace(/\s+/g,' ').trim();
   const a=document.activeElement;return {open,texto:N(document.getElementById('confirmText').textContent),si:N(document.getElementById('confirmYes').textContent),
-  no:N(document.getElementById('confirmNo').textContent),foco:a?N(a.textContent):'',foco_id:a?a.id:''}}"""
+  no:N(document.getElementById('confirmNo').textContent),foco:a?N(a.textContent):'',foco_id:a?a.id:'',
+  izq:(()=>{const n=document.getElementById('confirmNo').getBoundingClientRect(),y=document.getElementById('confirmYes').getBoundingClientRect();
+    return Math.abs(n.top-y.top)<2?n.left<y.left:n.top<y.top})()}}"""
 FOCO = r"""()=>{const a=document.activeElement;return a?{id:a.id,sel:[a.selectionStart,a.selectionEnd],len:(a.value||'').length,v:a.value}:null}"""
 NUEVA = "()=>(wiz&&wiz.debts||[]).filter(x=>x.name==='Préstamo Nuevo').map(x=>x.apr)"
 FALTA_TASA = {'es': 'Falta la tasa', 'en': 'rate'}
@@ -111,11 +115,11 @@ async def c_t9_wiz(b):
         d = await pregunta(pg)
         C.ok(R, f'{como}_sale_la_pregunta_{q}', d and d['open'] and d['texto'] == q, d)
         if como == 'cambiar':
-            C.ok(R, 'botones_Si_y_Cambiar', d and {d['si'], d['no']} == {'Sí', 'Cambiar'}, d)
-            C.ok(R, 'el_foco_empieza_en_Cambiar', d and d['foco'] == 'Cambiar', d)
+            C.ok(R, 'botones_Si_y_Cambiar', d and d['si'] == 'Sí' and d['no'] == 'Cambiar', d)
+            C.ok(R, 'el_foco_empieza_en_Cambiar_confirmNo_a_la_izquierda', d and d['open'] and d['foco_id'] == 'confirmNo' and d['foco'] == 'Cambiar' and d['izq'], d)
         if d and d['open']:
             if como == 'cambiar':
-                await pg.click('#confirmNo' if d['no'] == 'Cambiar' else '#confirmYes'); await C.esperar(pg, 400)
+                await pg.click('#confirmNo'); await C.esperar(pg, 400)
             elif como == 'escape':
                 await pg.keyboard.press('Escape'); await C.esperar(pg, 400)
             else:
@@ -133,7 +137,7 @@ async def c_t9_wiz(b):
     await K.clic(pg, '.wiz [data-action=wiz-next]', 500)
     d = await pregunta(pg)
     if d and d['open']:
-        await pg.click('#confirmYes' if d['si'] == 'Sí' else '#confirmNo'); await C.esperar(pg, 500)
+        await pg.click('#confirmYes'); await C.esperar(pg, 500)
     st = await pg.evaluate("()=>wiz&&wiz.step"); n = await pg.evaluate(NUEVA)
     C.ok(R, 'si_guarda_360_y_avanza', st == 2 and n == [360], {'paso': st, 'n': n})
     # editarla con la misma tasa: no pregunta; con 250: pregunta
@@ -176,7 +180,7 @@ async def c_t9_hoja(b):
     C.ok(R, 'hoja_150_5_pregunta_150.5', d and d['open'] and d['texto'] == C.tx('rate_big', rate='150.5'), d)
     C.ok(R, 'hoja_sin_guardar_mientras_pregunta', await pg.evaluate("()=>S.debts.find(x=>x.id==='b').apr") == 24)
     if d and d['open']:
-        await pg.click('#confirmYes' if d['si'] == 'Sí' else '#confirmNo'); await C.esperar(pg, 600)
+        await pg.click('#confirmYes'); await C.esperar(pg, 600)
     C.ok(R, 'si_guarda_150_5', await pg.evaluate("()=>S.debts.find(x=>x.id==='b').apr") == 150.5)
     C.ok(R, 'si_cierra_la_hoja', not await pg.evaluate("()=>document.getElementById('sheet').classList.contains('open')"))
     R['errores'] = errs; await ctx.close()
@@ -190,8 +194,8 @@ async def c_t9_en(b):
     await K.clic(pg, '.wiz [data-action=wiz-next]', 500)
     d = await pregunta(pg)
     C.ok(R, 'en_check_the_rate_360', d and d['open'] and d['texto'] == C.tx('rate_big', 'en', rate='360'), d)
-    C.ok(R, 'en_botones_Yes_y_Change', d and {d['si'], d['no']} == {'Yes', 'Change'}, d)
-    C.ok(R, 'en_foco_en_Change', d and d['foco'] == 'Change', d)
+    C.ok(R, 'en_botones_Yes_y_Change', d and d['si'] == 'Yes' and d['no'] == 'Change', d)
+    C.ok(R, 'en_foco_en_Change_confirmNo_a_la_izquierda', d and d['open'] and d['foco_id'] == 'confirmNo' and d['foco'] == 'Change' and d['izq'], d)
     R['errores'] = errs; await ctx.close()
     return R
 
