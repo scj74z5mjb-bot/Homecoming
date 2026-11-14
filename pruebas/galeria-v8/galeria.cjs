@@ -1,0 +1,110 @@
+// Galería de estados de la v8 · saca las fotos (salvaguarda 4 de Wil: datos fijos por estado, fotos a 440 de día y de noche
+// de todas las hojas y pantallas, antes de subir a beta-prueba; el revisor mira la galería entera).
+// No toca la app: la abre como archivo con los datos de datos/<estado>.json y el reloj fijo (comun.cjs).
+// Escribe en SALIDA (por defecto ./salida, no va a git):
+//   fotos/<estado>/<tema>/<vista>-<parte>.png · resultado.json (cada estado × vista × tema: ok, no aplica con razón, o falla)
+//   barrido.json: cada toque de cada pestaña, qué abre, y si eso tiene foto en la galería (comprobar.cjs falla si no)
+// Después: python3 pagina.py arma la página para el teléfono, y node comprobar.cjs dice si la galería está completa.
+// Uso (desde pruebas/galeria-v8/):  NODE_PATH=$(npm root -g) node galeria.cjs
+//   ESTADOS=base,pro · VISTAS=month,total (o /regex/) · TEMAS=light · ESCALA=2 · TRABAJOS=4 · BARRIDO=0 (sin barrido) · SALIDA=carpeta · APP=otro index.html
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const C = require('./comun.cjs'); const { ESTADOS, VISTAS, VISTAS_DE_DATOS, VISTAS_BIENVENIDA } = require('./catalogo.cjs');
+const SALIDA = path.resolve(process.env.SALIDA || path.join(__dirname, 'salida'));
+const lista = k => (process.env[k] || '').split(',').map(s => s.trim()).filter(Boolean);
+const EST = lista('ESTADOS'), TEM = lista('TEMAS').length ? lista('TEMAS') : C.TEMAS, ESCALA = +(process.env.ESCALA || 1), TRABAJOS = +(process.env.TRABAJOS || 4);
+const VF = process.env.VISTAS || '', BARRIDO = process.env.BARRIDO !== '0';
+const filtroVista = id => !VF ? true : VF.startsWith('/') ? new RegExp(VF.slice(1, -1)).test(id) : VF.split(',').includes(id);
+const VID = Object.fromEntries(VISTAS.map(v => [v.id, v]));
+const datosDe = id => JSON.parse(fs.readFileSync(path.join(__dirname, 'datos', id + '.json'), 'utf8'));
+const vistasDe = e => (e.vistas === 'datos' ? VISTAS_DE_DATOS : e.vistas === 'bienvenida' ? VISTAS_BIENVENIDA : e.vistas).filter(filtroVista);
+
+async function abrirEstado(br, e, d, tema) {
+  const pg = await C.abrir(br, { datos: d.S || null, crudo: d.crudo, tema, escala: ESCALA, avisos: !!e.avisos });
+  if (d.S) await pg.evaluate(() => { window.__SNAP = JSON.stringify(S); });
+  if (e.id === 'error-no-guarda') await pg.evaluate(() => { Storage.prototype.setItem = function () { throw new DOMException('La galería llenó el almacenamiento', 'QuotaExceededError'); }; });
+  return pg;
+}
+
+// abre una vista; devuelve { estado: 'ok' | 'no-aplica' | 'falla', razon }
+async function abrirVista(pg, v) {
+  if (v.en) await C.reiniciar(pg, v.en);
+  if (v.aplica) {
+    const a = await pg.evaluate(c => { try { return !!(0, eval)(c); } catch (e) { return 'error: ' + e.message; } }, v.aplica);
+    if (a !== true) return { estado: 'no-aplica', razon: a === false ? 'con estos datos no aplica (' + v.aplica + ')' : 'la condición falló: ' + a };
+  }
+  if (v.js) { const r = await pg.evaluate(c => { try { (0, eval)(c); return true; } catch (e) { return String(e.message || e); } }, v.js); if (r !== true) return { estado: 'falla', razon: 'al abrir: ' + r }; }
+  if (v.pasos) { const r = await v.pasos(pg); if (r && r.no) return { estado: 'no-aplica', razon: r.no }; if (r !== true) return { estado: 'falla', razon: String(r) }; }
+  await pg.waitForTimeout(C.ESPERA);
+  const q = await pg.evaluate(C.QUE_SE_VE);
+  if (v.espera === 'recorrido' ? !q.recorrido : v.espera && q.tipo !== v.espera) return { estado: 'falla', razon: `se esperaba ${v.espera} y quedó ${q.recorrido ? 'recorrido' : q.tipo}`, q };
+  return { estado: 'ok', q };
+}
+
+async function trabajo(br, e, tema, filas) {
+  const d = datosDe(e.id), dir = path.join(SALIDA, 'fotos', e.id, tema); fs.mkdirSync(dir, { recursive: true });
+  let pg = null;
+  for (const id of vistasDe(e)) {
+    const v = VID[id]; if (!v) throw new Error('vista desconocida ' + id + ' en ' + e.id);
+    const t0 = Date.now(); let r, fotos = [], consola = [];
+    try {
+      if (v.recargar || !pg) { if (pg) await pg.context().close(); pg = await abrirEstado(br, e, d, tema); }
+      pg._err.length = 0;
+      r = await abrirVista(pg, v);
+      if (r.estado === 'ok') fotos = (await C.fotografiar(pg, path.join(dir, v.id))).map(f => path.relative(SALIDA, f));
+      consola = pg._err.slice();
+    } catch (err) { r = { estado: 'falla', razon: 'excepción: ' + String(err.message || err).split('\n')[0].slice(0, 200) }; try { await pg.context().close(); } catch (x) {} pg = null; }
+    filas.push({ estado: e.id, tema, vista: v.id, resultado: r.estado, razon: r.razon || '', tipo: r.q ? r.q.tipo : '', titulo: r.q ? r.q.titulo : '', clave: r.q ? r.q.clave : '', fotos, consola, ms: Date.now() - t0 });
+    if (v.recargar && pg) { await pg.context().close(); pg = null; }
+    process.stdout.write(r.estado === 'ok' ? '.' : r.estado === 'no-aplica' ? '·' : 'F');
+  }
+  if (pg) await pg.context().close();
+}
+
+// barrido: cada toque visible de cada pestaña (como v8/atras.cjs), y qué abre; sirve para saber si algo que se abre tocando no tiene foto
+async function barrido(br, e, out) {
+  const d = datosDe(e.id); const pg = await abrirEstado(br, e, d, 'light');
+  for (const tab of ['today', 'debts', 'savings', 'progress']) {
+    await C.reiniciar(pg, tab);
+    const toques = await pg.evaluate(() => [...document.querySelectorAll('#view [data-action], header [data-action], .top [data-action]')]
+      .filter(x => !x.closest('nav,.tabs,#toast,#sheet,#confirm') && x.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+      .map((x, i) => ({ i, accion: x.dataset.action, texto: (x.innerText || x.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 60) })));
+    for (const tq of toques) {
+      if (['tab', 'csv', 'backup', 'restore', 'lang', 'theme', 'theme-set', 'reset', 'demo-load', 'inst-android'].includes(tq.accion)) continue;
+      await C.reiniciar(pg, tab);
+      const ok = await pg.evaluate(tq => { const L = [...document.querySelectorAll('#view [data-action], header [data-action], .top [data-action]')]
+        .filter(x => !x.closest('nav,.tabs,#toast,#sheet,#confirm') && x.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+        const x = L.find(y => y.dataset.action === tq.accion && (y.innerText || y.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 60) === tq.texto) || L[tq.i];
+        if (!x) return false; x.click(); return true; }, tq);
+      if (!ok) continue;
+      await pg.waitForTimeout(C.ESPERA);
+      const q = await pg.evaluate(C.QUE_SE_VE);
+      out.push({ estado: e.id, tab, accion: tq.accion, texto: tq.texto, tipo: q.tipo, titulo: q.titulo, clave: q.clave, recorrido: q.recorrido, tabDespues: q.tab });
+    }
+  }
+  await pg.context().close();
+}
+
+(async () => {
+  const br = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+  const estados = ESTADOS.filter(e => !EST.length || EST.includes(e.id));
+  if (!estados.length) throw new Error('ningún estado con ESTADOS=' + EST);
+  fs.mkdirSync(SALIDA, { recursive: true });
+  const filas = [], barr = [], cola = [];
+  for (const e of estados) for (const t of TEM) cola.push(() => trabajo(br, e, t, filas));
+  if (BARRIDO) for (const e of estados) if (e.vistas === 'datos') cola.push(() => barrido(br, e, barr));
+  const t0 = Date.now();
+  await Promise.all(Array.from({ length: Math.min(TRABAJOS, cola.length) }, async () => { while (cola.length) await cola.shift()(); }));
+  await br.close();
+  const orden = Object.fromEntries(VISTAS.map((v, i) => [v.id, i])), oe = Object.fromEntries(ESTADOS.map((e, i) => [e.id, i]));
+  filas.sort((a, b) => oe[a.estado] - oe[b.estado] || orden[a.vista] - orden[b.vista] || C.TEMAS.indexOf(a.tema) - C.TEMAS.indexOf(b.tema));
+  const pb = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}).then(async b2 => { const p = await C.abrir(b2, { datos: datosDe('base').S, tema: 'light' });
+    const r = await p.evaluate(() => ({ pestanas: [...document.querySelectorAll('nav [data-tab]')].map(e => e.dataset.tab), anotar: !!document.querySelector('nav [data-lg-anotar]') })); await b2.close(); return r; });
+  const res = { app: path.relative(C.RAIZ, C.APP), barra: pb, huella: C.huellaApp(), hecho: new Date().toISOString(), reloj: C.RELOJ, ancho: C.ANCHO, alto: C.ALTO, escala: ESCALA,
+    completa: !EST.length && !VF && TEM.length === C.TEMAS.length, estados: estados.map(e => e.id), temas: TEM, minutos: +((Date.now() - t0) / 60000).toFixed(1), filas };
+  fs.writeFileSync(path.join(SALIDA, 'resultado.json'), JSON.stringify(res, null, 1));
+  if (BARRIDO) fs.writeFileSync(path.join(SALIDA, 'barrido.json'), JSON.stringify({ huella: res.huella, toques: barr }, null, 1));
+  const n = k => filas.filter(f => f.resultado === k).length;
+  console.log(`\n${filas.length} vistas: ${n('ok')} con foto, ${n('no-aplica')} no aplican, ${n('falla')} fallan · ${filas.reduce((a, f) => a + f.fotos.length, 0)} fotos · ${res.minutos} min`);
+  for (const f of filas.filter(f => f.resultado === 'falla')) console.log('FALLA', f.estado, f.tema, f.vista, '·', f.razon);
+  for (const f of filas.filter(f => f.consola.length)) console.log('CONSOLA', f.estado, f.tema, f.vista, '·', f.consola[0]);
+})().catch(e => { console.error(e); process.exit(1); });
