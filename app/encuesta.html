@@ -29,12 +29,27 @@ textarea{min-height:76px;resize:vertical}
 .hint{color:var(--muted);font-size:.9375rem}
 .muted{color:var(--muted)}
 #status{margin-top:12px;font-weight:600;min-height:1.4em}
+.aviso{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;margin:0 0 22px;display:flex;flex-direction:column;gap:8px}
+.aviso ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.aviso a{color:var(--cta)}
 </style>
 </head>
 <body>
 <main>
   <h1>Cinco minutos para mejorar Homecoming</h1>
-  <p class="lede">Contestá lo que querás. Al final, tocá <b>Enviar por WhatsApp</b>. Las respuestas me llegan por WhatsApp, con tu nombre. Si preferís que no, tocá <b>Copiar las respuestas</b> y mandalas desde otro lado, o no contestés las que no querés. No se guarda nada en ningún servidor.</p>
+  <div class="aviso" id="aviso">
+    <b>Antes de empezar</b>
+    <ul>
+      <li>Nada es obligatorio. Si no contestás, la app funciona igual.</li>
+      <li>Tus respuestas nos llegan por WhatsApp, con tu nombre y tu número. Quedan guardadas en ese chat.</li>
+      <li>Las leemos solo quienes hacemos Homecoming, para mejorar la app.</li>
+      <li>Esta página no guarda nada en ningún servidor.</li>
+      <li>No las publicamos sin tu permiso. Las borramos cuando termine la beta. Si nos dejás citarte, la cita se queda.</li>
+      <li>Podés pedir ver, corregir o borrar tus respuestas en el mismo WhatsApp.</li>
+      <li>No escribás montos ni mandés capturas con tus números reales.</li>
+    </ul>
+    <a href="privacidad.html" id="politica">Política de privacidad</a>
+  </div>
 
   <form id="f">
     <fieldset><legend>Sobre vos</legend>
@@ -51,6 +66,14 @@ textarea{min-height:76px;resize:vertical}
       <div class="q"><span>Cuando viste tu deuda en horas de trabajo, ¿qué sentiste?</span>
         <div class="opts"><label><input type="radio" name="horas" value="me abrió los ojos"> Me abrió los ojos</label><label><input type="radio" name="horas" value="me desanimó"> Me desanimó</label><label><input type="radio" name="horas" value="me dio igual"> Me dio igual</label><label><input type="radio" name="horas" value="no lo entendí"> No lo entendí</label></div></div>
       <div class="q"><span>¿Hubo algo que no entendiste o una palabra que te sonó rara?</span><textarea name="confuso"></textarea></div>
+    </fieldset>
+
+    <fieldset><legend>El nombre</legend>
+      <div class="q"><span>¿Sabés qué quiere decir «Homecoming»?</span>
+        <div class="opts"><label><input type="radio" name="nsabe" value="Sí"> Sí</label><label><input type="radio" name="nsabe" value="Más o menos"> Más o menos</label><label><input type="radio" name="nsabe" value="No"> No</label></div></div>
+      <div class="q"><span>Con tus palabras, ¿qué te hace pensar ese nombre?</span><textarea name="npiensa"></textarea></div>
+      <div class="q"><span>¿Te cuesta decir «Homecoming»?</span>
+        <div class="opts"><label><input type="radio" name="ndecir" value="No"> No</label><label><input type="radio" name="ndecir" value="Un poco"> Un poco</label><label><input type="radio" name="ndecir" value="Sí"> Sí</label></div></div>
     </fieldset>
 
     <fieldset><legend>Armá tu plan</legend>
@@ -85,7 +108,7 @@ textarea{min-height:76px;resize:vertical}
           <label><input type="checkbox" name="uso" value="álbum de stickers"> Álbum de stickers</label>
           <label><input type="checkbox" name="uso" value="Contanos"> Contanos</label>
         </div></div>
-      <div class="q"><span>¿Algún número se vio mal o no coincidió con tu realidad?</span><textarea name="numeros" placeholder="No hace falta el monto: decinos cuál número y en qué pantalla."></textarea></div>
+      <div class="q"><span>¿Algún número se vio mal o no coincidió con tu realidad?</span><textarea name="numeros" placeholder="No pongás el monto. Decinos cuál número y en qué pantalla."></textarea></div>
       <div class="q"><span>¿Algo se vio desordenado, cortado o fuera de la pantalla?</span><textarea name="pantalla"></textarea></div>
       <div class="q"><span>¿Volviste a abrirla después de la primera semana?</span>
         <div class="opts"><label><input type="radio" name="volvio" value="varias veces"> Varias veces</label><label><input type="radio" name="volvio" value="una o dos"> Una o dos</label><label><input type="radio" name="volvio" value="no"> No</label></div></div>
@@ -99,6 +122,10 @@ textarea{min-height:76px;resize:vertical}
     <fieldset><legend>Para el futuro</legend>
       <div class="q"><span>¿Qué le falta para que la usés todos los meses?</span><textarea name="falta"></textarea></div>
       <div class="q"><span>Del 1 al 10, ¿la recomendarías a alguien con deudas?</span><input type="number" name="nps" min="1" max="10" inputmode="numeric"></div>
+      <div class="q"><span>¿Llevan la plata en pareja?</span>
+        <div class="opts"><label><input type="radio" name="pareja" value="Sí"> Sí</label><label><input type="radio" name="pareja" value="No"> No</label></div></div>
+      <div class="q"><span>¿Podemos citar algo de lo que escribiste, por ejemplo en redes?</span>
+        <div class="opts"><label><input type="radio" name="citar" value="Sí, con mi nombre de pila"> Sí, con mi nombre de pila</label><label><input type="radio" name="citar" value="Sí, sin nombre"> Sí, sin nombre</label><label><input type="radio" name="citar" value="No"> No</label></div></div>
     </fieldset>
 
     <button type="button" class="btn" id="send">Enviar por WhatsApp</button>
@@ -110,7 +137,7 @@ textarea{min-height:76px;resize:vertical}
 <script>
 (function(){
   var PHONE='50687010673';
-  var LABELS={tel:'Celular',dias:'Días de uso',reales:'Los números que pusiste en la app, ¿son los tuyos?',config:'Terminé de configurar',horas:'Ver la deuda en horas',confuso:'No entendí',paso2:'En el paso 2 («¿Cuánto más podés pagar cada mes…?»), ¿qué escribiste?',tuspagos:'Con tus palabras, ¿qué quiere decir «Tus pagos»?',cara:'Cuando la app dice «la más cara», ¿cuál deuda es?',queda:'¿Qué es «Lo que te queda»?',tumes:'El día que te pagaron, ¿abriste «Tu mes»?',copiar:'¿Sabés copiar un número de una foto o de una captura (mantener el dedo sobre el texto y tocar Copiar)?',uso:'Usé',numeros:'Números raros',pantalla:'Pantalla',volvio:'Volví después de una semana',volver:'Qué me hizo volver / pereza',inicio:'¿La pusiste en la pantalla de inicio?',respaldo:'¿Descargaste un respaldo?',falta:'Qué falta',nps:'Recomendaría (1-10)'}; /* spec U4, E7: cada pregunta nueva entra aquí, si no, se pierde sin aviso */
+  var LABELS={tel:'Celular',dias:'Días de uso',reales:'Los números que pusiste en la app, ¿son los tuyos?',config:'Terminé de configurar',horas:'Ver la deuda en horas',confuso:'No entendí',nsabe:'¿Sabés qué quiere decir «Homecoming»?',npiensa:'Qué me hace pensar el nombre',ndecir:'¿Te cuesta decir «Homecoming»?',paso2:'En el paso 2 («¿Cuánto más podés pagar cada mes…?»), ¿qué escribiste?',tuspagos:'Con tus palabras, ¿qué quiere decir «Tus pagos»?',cara:'Cuando la app dice «la más cara», ¿cuál deuda es?',queda:'¿Qué es «Lo que te queda»?',tumes:'El día que te pagaron, ¿abriste «Tu mes»?',copiar:'¿Sabés copiar un número de una foto o de una captura (mantener el dedo sobre el texto y tocar Copiar)?',uso:'Usé',numeros:'Números raros',pantalla:'Pantalla',volvio:'Volví después de una semana',volver:'Qué me hizo volver / pereza',inicio:'¿La pusiste en la pantalla de inicio?',respaldo:'¿Descargaste un respaldo?',falta:'Qué falta',nps:'Recomendaría (1-10)',pareja:'¿Llevan la plata en pareja?',citar:'¿Podemos citarte?'}; /* spec U4, E7: cada pregunta nueva entra aquí, si no, se pierde sin aviso */
   var VER=(new URLSearchParams(location.search).get('v')||'');if(!/^[0-9]{1,2}(\.[0-9]{1,4}){1,3}$/.test(VER))VER='beta'; /* spec U4, E1: el enlace que manda Wilmer lleva ?v=7.112; sin ?v=, «beta» */
   function collect(){
     var f=document.getElementById('f'),out=['Encuesta Homecoming ('+VER+')'],data={};
