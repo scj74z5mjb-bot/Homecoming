@@ -68,9 +68,9 @@ YSI = r"""()=>{const e=document.getElementById('wRes');return e?e.innerText.repl
 async def ysi_parte(pg, c, lang):
     """Lo que ¿Y si…? «Pongo un pago extra» dice que va a la deuda nombrada, con un monto enorme (alcanza para todo): el número de «{amount} a {name}»; None si no sale."""
     await a_pestana(pg, 'debts'); await esperar(pg, 300)
-    if not await pg.query_selector('#planCard [data-action=whatif]'):
+    if not await pg.query_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'):
         return None
-    await pg.click('#planCard [data-action=whatif]'); await esperar(pg, 350)
+    await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await esperar(pg, 350)
     chips = await pg.evaluate("()=>[...document.querySelectorAll('#sheet [data-action=whatif][data-k]')].map(b=>b.dataset.k)")
     txt = None
     if 'extra' in chips and await pg.query_selector('#wAmt'):

@@ -270,7 +270,7 @@ async def leer_tuplan(pg, lang):
     nombres = re.split(r' y | and |, ', va.group(1)) if va else []  # Tu plan puede nombrar dos: «Lo de más va a A y B» (la primera se paga este mes y lo que sobra pasa a la segunda)
     return dict(txt=t, va_a=va.group(1) if va else None, nombres=nombres, n=(int(n.group(1) or n.group(3) or 0) if n else None))
 async def leer_ysi(pg, monto):
-    await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(450)
+    await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(450)
     await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(300)
     return await pg.evaluate("()=>({txt:document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim(), how:(document.querySelector('#wRes .hint:not(.wi-same)')||{innerText:''}).innerText.replace(/\\s+/g,' ').trim(), caj:[...document.querySelectorAll('#wRes .cajita')].map(c=>[(c.querySelector('.eyebrow')||{textContent:''}).textContent.trim(),(c.querySelector('.num')||{textContent:''}).textContent.trim()])})")   # v7.65 · 6n.11 (T5): los números van en cajitas; la instrucción es la .hint que no es «no cambia»
 async def anotar(pg, id, monto):

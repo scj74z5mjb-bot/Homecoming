@@ -51,7 +51,7 @@ async def abrir_extra(pg):
     btn = await pg.query_selector('#view [data-action=extra]')
     if not btn:
         return None
-    await btn.click(); await esperar(pg, 350)
+    await pg.evaluate("()=>document.querySelector('#view [data-action=extra]').click()"); await esperar(pg, 350)  # v8 (spec 6v8.1 fila 26): el acceso de Hoy queda escondido (se llega por «Anotar» de la barra); se toca con JS, como en v8/anotar.cjs
     r = await pg.evaluate("()=>{const s=document.querySelector('#xDebt');return s&&s.selectedOptions[0]?s.selectedOptions[0].textContent.trim():null}")
     await pg.evaluate("()=>closeSheet(true)"); await esperar(pg, 200)
     return r
@@ -60,9 +60,9 @@ async def abrir_extra(pg):
 async def abrir_ysi(pg, monto=None):
     """Deudas → ¿Y si…? → (chips, texto del resultado con «Pongo un pago extra» y `monto`). chips None si no sale el botón."""
     await a_pestana(pg, 'debts'); await esperar(pg, 300)
-    if not await pg.query_selector('#planCard [data-action=whatif]'):
+    if not await pg.query_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'):
         return None, None
-    await pg.click('#planCard [data-action=whatif]'); await esperar(pg, 350)
+    await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await esperar(pg, 350)
     chips = await pg.evaluate("()=>[...document.querySelectorAll('#sheet [data-action=whatif][data-k]')].map(b=>b.dataset.k+(b.classList.contains('on')?'*':''))")
     res = None
     if monto and any(c.startswith('extra') for c in chips) and await pg.query_selector('#wAmt'):

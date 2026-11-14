@@ -136,7 +136,7 @@ async def pagina(b, est):
 
 async def leer_ysi(pg, k, monto):
     await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(450)
-    await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(450)
+    await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(450)
     if k != 'extra': await pg.click(f'#sheet [data-action=whatif][data-k={k}]'); await pg.wait_for_timeout(250)
     if monto is not None: await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(250)
     return await pg.evaluate("()=>({txt:document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim(), how:(document.querySelector('#wRes .hint:not(.wi-same)')||{innerText:''}).innerText.replace(/\\s+/g,' ').trim(), caj:[...document.querySelectorAll('#wRes .cajita')].map(c=>[(c.querySelector('.eyebrow')||{textContent:''}).textContent.trim(),(c.querySelector('.num')||{textContent:''}).textContent.trim()])})")   # v7.65 · 6n.11 (T5): los números van en cajitas; la instrucción es la .hint que no es «no cambia»

@@ -31,7 +31,7 @@ async def abrir(b, st):
 async def ysi(pg, monto):
     await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(300)
     tp = await pg.evaluate("()=>document.querySelector('#planCard').innerText.replace(/\\s+/g,' ').trim()")
-    await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(300); await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(250)
+    await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(300); await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(250)
     return tp, await pg.evaluate("()=>document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim()")
 async def main():
     async with async_playwright() as p:

@@ -18,7 +18,7 @@ async def main():
         await pg.click('#nav [data-tab=today]'); await pg.wait_for_timeout(250); o['hoy'] = await pg.evaluate(C.TXT, '#view')
         await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(300); o['tp'] = await pg.evaluate(C.TXT, '#planCard')
         if os.environ.get('MONTO'):
-            await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(300)
+            await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(300)
             if await pg.query_selector('#wAmt'): await pg.fill('#wAmt', os.environ['MONTO']); await pg.wait_for_timeout(250); o['ysi'] = await pg.evaluate(C.TXT, '#wRes')
         o['errs'] = errs; print(json.dumps(o, ensure_ascii=False, indent=1)); await b.close()
 asyncio.run(main())

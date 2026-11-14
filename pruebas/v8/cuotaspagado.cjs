@@ -61,6 +61,12 @@ function revisar(caso, filas, lang, sinPago) {
     const f3 = await pg.evaluate(L => { S.payments = S.payments.filter(p => !(p.debt === 'k2' && p.date.slice(0, 7) === '2026-11')); save(true); render(); return (0, eval)('(' + L + ')')(); }, LEER.toString());
     revisar(caso + ' sin el pago de Celular', f3, lang, []);
     ok((f3.find(f => f.id === 'k2') || {}).pago === 0, `${caso}: Celular todavía tiene un pago en noviembre`);
+    // 3b: regla 6bt.1 (v7.115, Wil 12 nov): si el pago que cubre el mes es de otro mes, la fila dice el mes («pagado el 31 oct.» / «paid on Oct 31»).
+    //     El mes se fuerza en lo que devuelve monthPayments() (la hoja tiene que usar esa fecha, no la del día de pago)
+    const f3b = await pg.evaluate(() => { const mp0 = monthPayments; window.monthPayments = function () { const r = mp0.apply(this, arguments); r.forEach(x => { if (x.d && x.d.id === 'k3' && x.paid) x.paid = { ...x.paid, date: '2026-10-31' }; }); return r; };
+      try { closeSheet && closeSheet(); shCuotas(); const b = document.querySelector('#sheet.open #cuoList [data-id=k3] .name>small'); return b ? b.textContent.replace(/\s+/g, ' ').trim() : ''; } finally { window.monthPayments = mp0; } });
+    const quiere3b = lang === 'es' ? 'pagado el 31 oct.' : 'paid on Oct 31';
+    ok(f3b.endsWith(quiere3b), `${caso} pago de otro mes: Refri dice «${f3b}», tenía que terminar en «${quiere3b}»`);
     // 4: el mes siguiente, con los mismos datos guardados: todas dicen «toca pagar»
     const pg2 = await pagina(ctx, '2026-12-11');
     const f4 = await pg2.evaluate(LEER); revisar(caso + ' diciembre', f4, lang, []);

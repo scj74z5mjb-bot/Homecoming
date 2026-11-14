@@ -156,11 +156,11 @@ def leer_ysi(txt, monto, nombres_id):
     return dict(partes=partes, dm=dm, di=di)
 
 async def ysi_texto(pg, monto):
-    if await pg.query_selector('#planCard [data-action=whatif]') is None:
+    if await pg.query_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]') is None:
         await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(200)
     txt = None
-    if await pg.query_selector('#planCard [data-action=whatif]'):
-        await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(250)
+    if await pg.query_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'):
+        await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(250)
         if await pg.query_selector('#wAmt'):
             chips = await pg.evaluate("()=>[...document.querySelectorAll('[data-action=whatif][data-k]')].map(b=>b.dataset.k)")
             if 'extra' in chips:

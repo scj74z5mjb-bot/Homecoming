@@ -21,7 +21,7 @@ async def uno(b, nombre, pays):
     await pg.evaluate("([k,v])=>{localStorage.clear();localStorage.setItem(k,v)}", [F.KEY, json.dumps(F.estado([V, A, M_], pays, 241000))]); await pg.goto(F.BASE + '/index.html'); await pg.wait_for_timeout(450)
     await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(250)
     r = await pg.evaluate(LEE)
-    await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(300); await pg.fill('#wAmt', '15000'); await pg.wait_for_timeout(250)
+    await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(300); await pg.fill('#wAmt', '15000'); await pg.wait_for_timeout(250)
     r['ysi'] = await pg.evaluate("()=>document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim()")
     print(json.dumps(dict(caso=nombre, va=r['va'], sug=r['sug'], ysi=r['ysi'][:200], errs=errs), ensure_ascii=False)); await ctx.close()
 async def main():

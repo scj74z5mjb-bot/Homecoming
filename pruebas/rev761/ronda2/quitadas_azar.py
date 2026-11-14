@@ -122,8 +122,8 @@ async def main():
             va = re.split(r' y | and |, ', ms[-1].group(1)) if ms else []
             if va and va != e['nombres']: f.append(f'Tu plan «Lo de más va a {", ".join(va)}» y el modelo {e["nombres"]}')
             ysi = None; chips = []
-            if await pg.query_selector('#planCard [data-action=whatif]'):
-                await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(300)
+            if await pg.query_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'):
+                await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(300)
                 chips = await pg.evaluate("()=>[...document.querySelectorAll('[data-action=whatif][data-k]')].map(b=>b.dataset.k)")
                 if 'extra' in chips:
                     await pg.fill('#wAmt', str(c['monto'])); await pg.wait_for_timeout(250)

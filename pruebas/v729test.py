@@ -69,7 +69,7 @@ async def main():
     await pg.go_back(); await w(pg)
     R['back_returns_to_total']=(await st(pg))['cur']=='total'
     await pg.evaluate("closeSheet(true)"); await w(pg)
-    await pg.click('#splitCard .wz-tap >> nth=0'); await w(pg)   # v7.64 · 6m.4 g: las filas del reparto están en su propia tarjeta
+    await pg.click('#splitCard .wz-tap:visible, #view .rc-ruta [data-action=dhist]:visible >> nth=0'); await w(pg)   # v7.64 · 6m.4 g: las filas del reparto están en su propia tarjeta; v8 (spec 6v8.1 fila 31): van en las paradas del camino, que abren la misma hoja
     R['plan_row_opens_debt_view']=(await st(pg))['cur'].startswith('hist:')
     await pg.evaluate("document.querySelector('.tabs [data-tab=today]').click()"); await w(pg)
     R['tab_closes_all']=not (await st(pg))['sheet'] and (await st(pg))['stack']==0
@@ -145,7 +145,7 @@ async def main():
     # v7.61 (spec cierre de v7.60, punto 9): «La primera en quedar en cero: si pagás primero la más pequeña…» (cmp_first) se fue de Tu plan. Con dos órdenes que sí dan un plan distinto (este ejemplo: ₡66,703 menos de intereses con la más cara)
     # Tu plan sigue mostrando «Cuál va primero», sus dos botones, el ahorro y «¿Por qué este orden?», y ya no dice cuál queda en cero primero con cada camino
     vt=await pg.inner_text('#view'); ah=await pg.evaluate("(()=>{const A=simulate(S.debts,S.budget,'avalanche'),Sn=simulate(S.debts,S.budget,'snowball');return '₡'+Math.round(Sn.interest-A.interest).toLocaleString('en-US')})()")
-    R['plan_says_first_each_path']='La primera en quedar en cero' not in vt and 'Lo de más va a' in vt and await pg.evaluate("document.querySelectorAll('#planCard [data-action=method]').length")==2 and await pg.evaluate("document.querySelectorAll('#planCard [data-action=method-info]').length")==1 and ('Si pagás primero la más cara, pagás '+ah+' menos de intereses en total.') in vt
+    R['plan_says_first_each_path']='La primera en quedar en cero' not in vt and ('Lo de más va a' in vt or await pg.evaluate("!!document.querySelector('#view .rc-ruta .rc-va')")) and await pg.evaluate("document.querySelectorAll('#planCard [data-action=method]').length")==2 and await pg.evaluate("document.querySelectorAll('#planCard [data-action=method-info]').length")==1 and ('Si pagás primero la más cara, pagás '+ah+' menos de intereses en total.') in vt
     tips=await pg.evaluate("[TIP_T.length,Object.keys(I18N.es).filter(k=>/^tip\\d\\d$/.test(k)).length,Object.keys(I18N.en).filter(k=>/^tip\\d\\d$/.test(k)).length,tipOfDay().k]")
     R['tips_56']=tips[0]==56 and tips[1]==56 and tips[2]==56 and tips[3] in 'csv'
     es=await pg.evaluate("Object.keys(I18N.es).filter(k=>/^tip\\d\\d$/.test(k)).map(k=>I18N.es[k]).join(' ')")

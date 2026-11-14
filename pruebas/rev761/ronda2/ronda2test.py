@@ -152,7 +152,7 @@ async def leer_nombres(b, st, monto):
     ms = [x.group(1) for x in re.finditer(r'(?:Lo de más va a|What you add on top goes to) (.+?)\. ', tp + ' ') if x.group(1) not in ('una sola deuda a la vez', 'one debt at a time')]
     r['tuplan'] = ms[-1] if ms else None
     r['sug'] = await pg.evaluate("()=>{try{shExtra();const s=document.querySelector('#xDebt');const v=s?s.options[s.selectedIndex].text:null;closeSheet(true);return v}catch(e){return 'error '+e}}")
-    await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(300); await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(250)
+    await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(300); await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(250)
     r['ysi'] = await pg.evaluate("()=>document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim()")
     m = re.search(r'(?:Esa plata va a|That money goes to) (.+?)\.', r['ysi']); r['ysi_va'] = m.group(1) if m else None
     await pg.evaluate("()=>closeSheet(true)")

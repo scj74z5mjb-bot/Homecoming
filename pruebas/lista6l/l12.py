@@ -16,7 +16,7 @@ TXT = {'es': dict(nombre='Todas mis deudas', fila='₡150,000 al mes · 20% · t
 async def cambiar_mi_pago(pg, mas=None):
     """Tu plan → «Cambiar mi pago»: devuelve el texto de la hoja; con mas, lo escribe y guarda."""
     await ir(pg, 'debts')
-    await pg.click('#planCard [data-action=budget]'); await esperar(pg, 500)
+    await pg.click('#planCard [data-action=budget], #view .rc-acciones [data-action=budget]'); await esperar(pg, 500)
     h = await hoja(pg)
     if mas is not None:
         await pg.fill('#bAmt', str(mas)); await pg.click('#sheet [data-action=budget-save]'); await esperar(pg, 600)

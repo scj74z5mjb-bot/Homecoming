@@ -101,8 +101,8 @@ async def leer(b, base, key, st, monto):
     out['tp'] = await pg.evaluate(TXT, '#planCard') or ''
     await pg.evaluate("()=>shWhy()"); await pg.wait_for_timeout(200); out['why'] = await pg.evaluate(TXT, '#sheet'); await pg.evaluate("()=>closeSheet(true)"); await pg.wait_for_timeout(150)
     out['ysi'] = None; out['chips'] = None
-    if await pg.query_selector('#planCard [data-action=whatif]'):
-        await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(300)
+    if await pg.query_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'):
+        await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(300)
         out['chips'] = await pg.evaluate("()=>[...document.querySelectorAll('#sheet [data-action=whatif][data-k]')].map(b=>b.dataset.k+(b.classList.contains('on')?'*':''))")
         if any(x.startswith('extra') for x in out['chips']) and await pg.query_selector('#wAmt'):
             await pg.fill('#wAmt', str(monto)); await pg.wait_for_timeout(220); out['ysi'] = await pg.evaluate(TXT, '#wRes')

@@ -368,7 +368,7 @@ async def barrido_hojas(P, o, et, solo=None):
 async def a_wizard(P, paso):
     """Deudas → «Revisar mi plan paso a paso» (con las tres deudas del estado rico) → hasta el paso pedido (1, 2, 3 o 5)."""
     await P.ir('debts')
-    await P.pg.click('#planCard [data-action=wiz-open]'); await P.esperar(500)
+    await P.pg.click('#planCard [data-action=wiz-open], #view .rc-acciones [data-action=wiz-open]'); await P.esperar(500)
     for _ in range(8):
         st = await P.ev("()=>wiz?wiz.step:null")
         if st == paso: return
@@ -928,20 +928,46 @@ A_CONTROLES = {
 }
 
 
+# v8 (spec 6v8.1 fila 31): con «El camino a casa» el párrafo «Pagás…» queda en la página con .rc-fuera (escondido a propósito); se lee su textContent
+PAGAS_V8_JS = r"""()=>{const L=s=>(s||'').replace(/\s+/g,' ').trim(),c=document.querySelector('#planCard'),p=document.querySelector('#planHead>p.body'),r=document.querySelector('#view .rc-ruta');
+return {vis:c?L(c.innerText):'',fuera:(r&&p&&p.classList.contains('rc-fuera'))?L(p.textContent):null}}"""
+
+
+async def texto_pagas(P):
+    """v8 (spec 6v8.1 fila 31): (texto donde buscar «Pagás…», texto donde no puede estar lo prohibido). Sin camino (v7.114) los dos son el innerText de #planCard, como antes."""
+    r = await P.ev(PAGAS_V8_JS)
+    vis, fuera = limpio(r['vis']), r['fuera']
+    if fuera is None: return vis, vis
+    fuera = limpio(fuera); return fuera, vis + ' ' + fuera
+
+
+# v8 (spec 6v8.1 fila 31): «Lo de más va a X.» queda en #planOrder dentro de span.rc-fuera.rc-va-a; se lee el textContent y, con camino, la parada resaltada .rc-va
+ORDEN_V8_JS = r"""(q)=>{const L=s=>(s||'').replace(/\s+/g,' ').trim(),e=document.querySelector(q),r=document.querySelector('#view .rc-ruta');
+return {txt:e?L(e.textContent):'',va:r?[...r.querySelectorAll('.rc-va')].map(x=>L((x.querySelector('.rc-nombre')||x.querySelector('.name')||x).textContent)):null}}"""
+
+
+async def orden_v8(P, o, rot, va, sel='#planOrder'):
+    """v8 (spec 6v8.1 fila 31): el texto entero de #planOrder (textContent) y, si hay camino, que la parada resaltada nombre la misma deuda que «Lo de más va a {va}» (sin lo de más: ninguna resaltada)."""
+    r = await P.ev(ORDEN_V8_JS, sel)
+    if r['va'] is not None:
+        o.eq(f'{rot} · el camino resalta la misma deuda (.rc-va)', sorted(r['va']), sorted([va] if va else []))
+    return limpio(r['txt'])
+
+
 @caso('a-01', 'Decidido 8 oct (A) · Deudas con SOLO compras a cuotas y plata de más: la frase de Tu plan dice solo lo cierto («Pagás ₡100,000 al mes: ₡30,000 más que tus pagos.») y ya no «Eso de más va a una sola deuda a la vez» ni «baja tu deuda más rápido»; con una deuda que sí recibe lo de más la frase de siempre se queda')
 async def a_01(E, o):
     for lang in ('es', 'en'):
         for W in (390, 320):
             for nombre, (ds, presu, frase, prohibidas) in A_FRASES[lang].items():
                 P = await E.nueva(estado(ds, budget=presu), lang=lang, W=W)
-                await P.ir('debts'); tx = await P.texto('#planCard')
+                await P.ir('debts'); tx, tx_todo = await texto_pagas(P)   # v8 (spec 6v8.1 fila 31): con camino, el textContent del «Pagás…» escondido; lo prohibido, en lo visible y en él
                 o.tiene(f'{lang}/{W} · {nombre} · la parte cierta', tx, frase)
-                for p in prohibidas: o.no_tiene(f'{lang}/{W} · {nombre} · lo que ya no es cierto', tx, p)
+                for p in prohibidas: o.no_tiene(f'{lang}/{W} · {nombre} · lo que ya no es cierto', tx_todo, p)
                 await P.cerrar()
             for nombre, (ds, presu, frase) in A_CONTROLES[lang].items():
                 P = await E.nueva(estado(ds, budget=presu), lang=lang, W=W)
                 await P.ir('debts')
-                o.tiene(f'{lang}/{W} · control · {nombre} · la frase de siempre', await P.texto('#planCard'), frase)
+                o.tiene(f'{lang}/{W} · control · {nombre} · la frase de siempre', (await texto_pagas(P))[0], frase)   # v8 (spec 6v8.1 fila 31): con camino, el textContent del «Pagás…» escondido
                 await P.cerrar()
 
 
@@ -956,7 +982,7 @@ async def a_02(E, o):
                 o.si(f'{lang}/{W} · {nombre} · no sale «{rotulo[lang][0]}»', not tiene_ci(tx, rotulo[lang][0]), tx[:200])
                 o.eq(f'{lang}/{W} · {nombre} · no salen los botones de orden', await P.ev("()=>[...document.querySelectorAll('#planCard [data-action=method]')].filter(b=>b.offsetParent!==null).length"), 0)
                 o.si(f'{lang}/{W} · {nombre} · no sale «{rotulo[lang][1]}»', not tiene_ci(tx, rotulo[lang][1]), tx[:200])
-                o.si(f'{lang}/{W} · {nombre} · la tarjeta sigue entera (control: cambiar mi pago)', await P.pg.locator('#planCard [data-action=budget]').count() == 1)
+                o.si(f'{lang}/{W} · {nombre} · la tarjeta sigue entera (control: cambiar mi pago)', await P.pg.locator('#planCard [data-action=budget], #view .rc-acciones [data-action=budget]').count() == 1)
                 await P.cerrar()
             # v7.61 (spec cierre de v7.60, punto 9): con UNA sola deuda con intereses (tarjeta + cuota, Faltan de anotar + cuotas) los dos órdenes dan el mismo plan: antes los controles pedían «Cuál va primero» y los dos botones; ahora no salen.
             # El control de que SÍ salen (dos deudas con intereses y una cuota, planes distintos) es el tercero
@@ -994,7 +1020,7 @@ PREGUNTA_WIZ = {'es': '¿Cuánto más podés pagar', 'en': 'How much more can yo
 async def recorrer_wizard(P, o, et, lang, hasta=5):
     """Abre «Revisar mi plan paso a paso» en Deudas y avanza paso a paso hasta el 5. Devuelve, por paso visto, (paso, hay #wBudget, texto)."""
     await P.ir('debts')
-    await P.pg.click('#planCard [data-action=wiz-open]'); await P.esperar(500)
+    await P.pg.click('#planCard [data-action=wiz-open], #view .rc-acciones [data-action=wiz-open]'); await P.esperar(500)
     vistos = []
     for _ in range(9):
         st = await P.ev("()=>wiz?wiz.step:null")
@@ -1118,28 +1144,29 @@ async def c_01(E, o):
                 P = await E.nueva(estado(ds, budget=presu), lang=lang, W=W)
                 await P.ir('debts')
                 # v7.61 (spec cierre de v7.60, punto 9): antes «Primero Prestamo. Ninguna cobra intereses.»; ahora a quién va lo de más (si hay), cuándo terminás (modelo independiente) y la nota de las cuotas; ya no dice «Primero» ni «Ninguna cobra»
-                o.eq(f'{et} · {nombre} · la frase de Tu plan', await P.texto('#planOrder'), linea_plan(ds, presu, lang, va=None if presu == 80000 else 'Prestamo'))
+                va_ = None if presu == 80000 else 'Prestamo'
+                o.eq(f'{et} · {nombre} · la frase de Tu plan', await orden_v8(P, o, f'{et} · {nombre}', va_), linea_plan(ds, presu, lang, va=va_))   # v8 (spec 6v8.1 fila 31): textContent de #planOrder y la parada resaltada
                 o.no_tiene(f'{et} · {nombre} · la frase de antes ya no está', await P.texto('#planCard'), C_FRASE[lang])
                 await P.cerrar()
             # el nombre es del usuario: va con esc() (regla 6 de CLAUDE.md)
             P = await E.nueva(estado([prest0(100000, 10000, name='<i>Préstamo</i> & Co')] + CUO2, budget=200000), lang=lang, W=W)
             await P.ir('debts')
             esperada = linea_plan([prest0(100000, 10000)] + CUO2, 200000, lang, va='<i>Préstamo</i> & Co')   # v7.61 (spec cierre de v7.60, punto 9): el nombre sale ahora en «Lo de más va a {name}.», con esc()
-            o.eq(f'{et} · el nombre se escapa (sin HTML)', [await P.texto('#planOrder'), await P.ev("()=>document.querySelectorAll('#planOrder i').length")], [esperada, 0])
+            o.eq(f'{et} · el nombre se escapa (sin HTML)', [await orden_v8(P, o, f'{et} · el nombre se escapa', '<i>Préstamo</i> & Co'), await P.ev("()=>document.querySelectorAll('#planOrder i').length")], [esperada, 0])   # v8 (spec 6v8.1 fila 31): textContent de #planOrder y la parada resaltada
             await P.cerrar()
             # controles: ninguna de estas es “un préstamo al 0 % y compras a cuotas”
             P = await E.nueva(estado(TARJ_CUO, budget=100000), lang=lang, W=W)
-            await P.ir('debts'); tx = await P.texto('#planOrder')
+            await P.ir('debts'); tx = await orden_v8(P, o, f'{et} · control · tarjeta al 36 % + cuota', 'Tarjeta')   # v8 (spec 6v8.1 fila 31): textContent de #planOrder y la parada resaltada
             o.eq(f'{et} · control · tarjeta al 36 % + cuota · a quién va lo de más (antes «Primero Tarjeta, la única que cobra intereses.»)', tx, linea_plan(TARJ_CUO, 100000, lang, va='Tarjeta'))
             o.no_tiene(f'{et} · control · tarjeta al 36 % + cuota · no dice que ninguna cobra', tx, 'Ninguna cobra intereses' if lang == 'es' else 'None charge interest')
             await P.cerrar()
             P = await E.nueva(estado([deuda('l2', 'Prestamo', 'loan', 100000, 10000, 10, apr=10)] + CUO2, budget=200000), lang=lang, W=W)
-            await P.ir('debts'); tx = await P.texto('#planOrder')
+            await P.ir('debts'); tx = await orden_v8(P, o, f'{et} · control · préstamo al 10 % + cuotas', 'Prestamo')   # v8 (spec 6v8.1 fila 31): textContent de #planOrder y la parada resaltada
             o.eq(f'{et} · control · préstamo al 10 % + cuotas · a quién va lo de más (antes «Primero Prestamo, la única que cobra intereses.»)', tx, linea_plan([deuda('l2', 'Prestamo', 'loan', 100000, 10000, 10, apr=10)] + CUO2, 200000, lang, va='Prestamo'))
             o.no_tiene(f'{et} · control · préstamo al 10 % + cuotas · no dice que ninguna cobra', tx, 'Ninguna cobra intereses' if lang == 'es' else 'None charge interest')
             await P.cerrar()
             P = await E.nueva(estado([prest0(100000, 10000), deuda('l1', 'Otro', 'loan', 50000, 5000, 12, apr=0)], budget=50000), lang=lang, W=W)
-            await P.ir('debts'); tx = await P.texto('#planOrder')
+            await P.ir('debts'); tx = await orden_v8(P, o, f'{et} · control · dos préstamos al 0 % sin cuotas', 'Otro')   # v8 (spec 6v8.1 fila 31): textContent de #planOrder y la parada resaltada
             o.eq(f'{et} · control · dos préstamos al 0 % sin cuotas · a quién va lo de más (antes «Primero Otro, la más pequeña.»)', tx, linea_plan([prest0(100000, 10000), deuda('l1', 'Otro', 'loan', 50000, 5000, 12, apr=0)], 50000, lang, va='Otro', cuotas=False))
             o.no_tiene(f'{et} · control · dos préstamos al 0 % sin cuotas · sin la frase nueva', tx, 'Ninguna cobra intereses' if lang == 'es' else 'None charge interest')
             await P.cerrar()
@@ -1175,7 +1202,7 @@ async def b_01(E, o):
                 await P.ir('debts'); await abrir(P, js, 600); await barrer('hoja ' + nombre); await P.cerrar_hojas()
             await abrir(P, "()=>shSettings()", 700); await barrer('Ajustes'); await P.ev("()=>setClose()"); await P.esperar(500)
             await P.ir('debts')
-            await P.pg.click('#planCard [data-action=wiz-open]'); await P.esperar(500)
+            await P.pg.click('#planCard [data-action=wiz-open], #view .rc-acciones [data-action=wiz-open]'); await P.esperar(500)
             for _ in range(7):
                 await barrer(f'Armá tu plan paso {await P.ev("()=>wiz?wiz.step:null")}')
                 if await P.ev("()=>wiz.step") == 5: break
@@ -1193,7 +1220,8 @@ async def b_01(E, o):
             o.si(f'{et} · el botón de prueba sí se parte en 2 o más líneas (si no, esta comprobación no mide nada)', d is not None and len(d) >= 2, d)
             o.si(f'{et} · cada línea del botón largo queda centrada (desvíos en px: {d})', bool(d) and all(abs(x) <= 1.5 for x in d), d)
             nombre_real = 'Revisar mi plan paso a paso' if lang == 'es' else 'Review my plan step by step'
-            real = await P.ev("""(n)=>{const b=[...document.querySelectorAll('#planCard .btn')].find(x=>x.innerText.trim()===n);if(!b)return null;b.id='btnReal';return true}""", nombre_real)
+            # v8 (spec 6v8.1 fila 31): las acciones de Tu plan pasaron a section.rc-acciones, debajo de #planCard
+            real = await P.ev("""(n)=>{const b=[...document.querySelectorAll('#planCard .btn, #view .rc-acciones .btn')].find(x=>x.innerText.trim()===n);if(!b)return null;b.id='btnReal';return true}""", nombre_real)
             o.eq(f'{et} · el botón «{nombre_real}» existe en Tu plan', real, True)
             d = await desvio_lineas(P, '#btnReal')
             o.si(f'{et} · «{nombre_real}»: cada línea queda centrada (desvíos en px: {d})', bool(d) and all(abs(x) <= 1.5 for x in d), d)

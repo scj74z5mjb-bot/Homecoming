@@ -76,8 +76,8 @@ def leer(b, c):
         marca = pg.evaluate("()=>{const s=document.querySelector('#xDebt');return s&&s.selectedOptions[0]?s.selectedOptions[0].textContent.trim():null}"); pg.evaluate("()=>closeSheet(true)")
     pg.click('#nav [data-tab=debts]'); pg.wait_for_timeout(350)
     tuplan = pg.evaluate(TXT, '#planCard'); ysi = None
-    if pg.query_selector('#planCard [data-action=whatif]'):
-        pg.click('#planCard [data-action=whatif]'); pg.wait_for_timeout(350); pg.fill('#wAmt', str(c['monto'])); pg.wait_for_timeout(250); ysi = pg.evaluate(TXT, '#wRes')
+    if pg.query_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'):
+        pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); pg.wait_for_timeout(350); pg.fill('#wAmt', str(c['monto'])); pg.wait_for_timeout(250); ysi = pg.evaluate(TXT, '#wRes')
     paso = pg.evaluate(JS_PASO, 5); pg.wait_for_timeout(300)
     cajita = pg.evaluate(TXT, '.wz-zero'); empieza = pg.evaluate(TXT, '.wz-starts .wz-v')
     filas = pg.evaluate("()=>monthPayments().map(x=>[x.d.name,x.amount])")

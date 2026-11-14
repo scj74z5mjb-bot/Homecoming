@@ -142,7 +142,7 @@ async def falta_pagar(p):
 async def wiz_editar(p, i):
     """Deudas → Revisar mi plan → paso 1 → «Cambiar» la deuda i."""
     await p.ir('debts')
-    await p.pg.click('#planCard [data-action=wiz-open]'); await p.esp(600)
+    await p.pg.click('#planCard [data-action=wiz-open], #view .rc-acciones [data-action=wiz-open]'); await p.esp(600)
     await p.pg.click('.wiz [data-action=wiz-next]'); await p.esp(500)
     await p.pg.click(f'.wiz [data-action=wiz-edit][data-i="{i}"]'); await p.esp(500)
 
@@ -249,7 +249,7 @@ async def x1_03(b, errs_out):
     await p.pg.click('#sheet [data-action=debt-save]'); await p.esp(500)
     o.eq('b · la compra a cuotas después de guardar', await p.ev("()=>{const d=S.debts.find(x=>x.id==='c');return {balance:d.balance,min:d.min}}"), {'balance': 250, 'min': 99.999})
     await p.ir('debts')
-    await p.pg.click('#planCard [data-action=wiz-open]'); await p.esp(600)
+    await p.pg.click('#planCard [data-action=wiz-open], #view .rc-acciones [data-action=wiz-open]'); await p.esp(600)
     for _ in range(3):
         await p.pg.click('.wiz [data-action=wiz-next]'); await p.esp(500)
     o.eq('c · paso', await p.ev("()=>wiz.step"), 3)
@@ -397,7 +397,7 @@ ONB = deuda('o1', 'Faltan de anotar', 'loan', 500000, 30000, 15, apr=20, onb=Tru
 async def paso5(p):
     """Deudas → Revisar mi plan → siguiente (o el camino) hasta el paso 5 «Así arrancás»."""
     await p.ir('debts')
-    await p.pg.click('#planCard [data-action=wiz-open]'); await p.esp(600)
+    await p.pg.click('#planCard [data-action=wiz-open], #view .rc-acciones [data-action=wiz-open]'); await p.esp(600)
     for _ in range(8):
         if await p.ev("()=>wiz?wiz.step:null") == 5: break
         if await p.pg.locator('.wiz [data-action=wiz-choose]').count(): await p.pg.click('.wiz [data-action=wiz-choose]')
@@ -451,7 +451,9 @@ async def x5_01(b, errs_out):
         for lang in ('es', 'en'):
             p = await abrir(b, estado(ds, budget=bu), lang=lang)
             await p.ir('debts')
-            orden = limpio(await p.ev("()=>{const e=document.getElementById('planOrder');return e&&e.offsetParent!==null?e.innerText:''}"))
+            orden = limpio(await p.ev("()=>{const e=document.getElementById('planOrder');return e&&e.offsetParent!==null?e.textContent:''}"))   # v8 (spec 6v8.1 fila 31): textContent; con camino «Lo de más va a X.» queda en span.rc-fuera.rc-va-a (antes innerText)
+            rc_va = await p.ev("()=>{const L=s=>(s||'').replace(/\\s+/g,' ').trim(),r=document.querySelector('#view .rc-ruta');return r?[...r.querySelectorAll('.rc-va')].map(x=>L((x.querySelector('.rc-nombre')||x.querySelector('.name')||x).textContent)):null}")
+            if rc_va is not None: o.eq(f'{nom}/{lang} · el camino resalta las mismas deudas que «Lo de más va a» (.rc-va)', sorted(rc_va), sorted(va.split(' y ')))   # v8 (spec 6v8.1 fila 31): lo visible de «Lo de más va a»
             va_l = va if lang == 'es' else va.replace(' y ', ' and ')
             esperado = (f'Lo de más va a {va_l}. ' if lang == 'es' else f'What you add on top goes to {va_l}. ') + fin_estado(await p.ev("()=>JSON.parse(JSON.stringify(S))"), lang) + (' Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.' if lang == 'es' else ' Your installment purchases charge no interest: they end on their own, with their installment.')
             o.eq(f'{nom}/{lang} · Deudas dice a quién va lo de más ({va_l}), cuándo terminás y la nota de las cuotas (antes: «Primero {nombre}…»)', orden, esperado)

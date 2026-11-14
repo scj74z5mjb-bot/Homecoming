@@ -30,7 +30,7 @@ async def main():
     await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(200); await pg.click('[data-action=onb-skip]'); await pg.wait_for_timeout(200); await pg.fill('#onbIn','3500000'); await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(200)  # spec 6l A (F2, D2): sin pantalla del nombre, la pregunta 1 lleva a la 2
     s=await atras(pg); R['back_onboarding_step']=s['onb']==2
     await estado(pg)
-    await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(200); await pg.click('#splitCard .wz-tap >> nth=0'); await pg.wait_for_timeout(300)   # v7.64 · 6m.4 g: las filas del reparto están en su propia tarjeta
+    await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(200); await pg.click('#splitCard .wz-tap:visible, #view .rc-ruta [data-action=dhist]:visible >> nth=0'); await pg.wait_for_timeout(300)   # v7.64 · 6m.4 g: las filas del reparto están en su propia tarjeta; v8 (spec 6v8.1 fila 31): van en las paradas del camino, que abren la misma hoja
     s=await atras(pg); R['back_closes_sheet']=s['tab']=='debts' and not s['sheet']
     s=await atras(pg); R['back_tab_to_today']=s['tab']=='today' and s['h']==0
     await pg.click('header [data-action=settings]'); await pg.wait_for_timeout(300); await pg.click('[data-action=set-close]'); await pg.wait_for_timeout(300)   # spec 6l T4d: Ajustes es una pantalla; su «‹ Atrás» es el cierre visible (antes la X de la hoja)
@@ -46,7 +46,7 @@ async def main():
     R['info_back_cancels_confirm']=s
     if s['sheet']: await atras(pg)
     await atras(pg)
-    await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(250); await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
+    await pg.click('.tabs [data-tab=debts]'); await pg.wait_for_timeout(250); await pg.click('#planCard [data-action=wiz-open], #view .rc-acciones [data-action=wiz-open]'); await pg.wait_for_timeout(250)
     for i in range(3): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
     s=await atras(pg); R['back_wizard_step']=s['wiz']==2
     await atras(pg); await atras(pg); s=await atras(pg); R['back_wizard_exits_unchanged']=s['wiz'] is None and s['tab']=='debts'
@@ -163,7 +163,7 @@ async def main():
     R['plan_rows_tappable']=len(acts)==n and all(a in ('edit','dhist') for a in acts)
     async def paso4(demo):
       await pg.evaluate(f"closeSheet();loadDemo('{demo}');save();tab='debts';render()"); await pg.wait_for_timeout(300)
-      await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
+      await pg.click('#planCard [data-action=wiz-open], #view .rc-acciones [data-action=wiz-open]'); await pg.wait_for_timeout(250)
       for i in range(4): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
       # v7.58 · D5 (6l S): el paso 4 propone una deuda (título «Te sugiero…» la primera vez, «Tu plan empieza por…» con el plan armado) y ofrece dos botones del mismo tamaño, uno por camino; la pantalla guarda el sugerido y el elegido en data-sug y data-pick
       return await pg.evaluate("(()=>{const s=document.querySelector('.wz-sug')||{dataset:{}};return {step:wiz.step,rec:s.dataset.sug?[s.dataset.sug]:[],badges:[...document.querySelectorAll('.wz-sug h1')].filter(h=>/Te sugiero/.test(h.textContent)).length,h1:(document.querySelector('.wz-sug h1')||{textContent:''}).textContent,sel:s.dataset.pick?[s.dataset.pick]:[],btn:(document.querySelector('.wiz [data-action=wiz-choose]')||{textContent:''}).textContent,btn2:(document.querySelectorAll('.wiz [data-action=wiz-choose]')[1]||{textContent:''}).textContent,why:(document.querySelector('.wz-why')||{textContent:''}).textContent,doors:Math.max(0,document.querySelectorAll('.wz-sug [data-action=wiz-choose]').length-1)};})()")
@@ -244,7 +244,7 @@ async def main():
     z1=await paso4con(Z1,131805); z1m=await pg.evaluate(MESES)
     R['b7_mama_0_cuotas_step4']=z1['pick']=='snowball' and z1['h1']=='Te sugiero empezar por Mamá' and z1['why']=='Es la más pequeña, sin contar las compras a cuotas: la ves en cero '+z1m+'. Empezar por la más cara te ahorraría '+z1['diff']+' de intereses, menos de una semana de tu trabajo.' and z1['diff']=='₡28,753' and z1['door']=='Por Tarjeta' and 'cobran intereses' not in z1['why']
     await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); await pg.click('[data-action=wiz-finish]'); await pg.wait_for_timeout(600)
-    z1d=await pg.evaluate("[$('planOrder').textContent,(document.querySelector('#planCard .hint')||{textContent:''}).textContent]")
+    z1d=await pg.evaluate("[$('planOrder').textContent,(document.querySelector('#planCard .chips.order + .hint')||{textContent:''}).textContent]")  # v8 fila 31: las líneas chicas de las paradas también llevan .hint; la del orden va después de los botones
     R['b7_mama_0_cuotas_deudas']=z1d[0]=='Lo de más va a Mamá. Terminás todo en unos 14 meses. Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.' and 'esas van solas' not in z1d[0] and '₡28,753' in z1d[1]  # v7.61 (spec cierre de v7.60, punto 9): antes «Primero Mamá, la más pequeña sin contar…»; los dos órdenes dan un plan distinto, así que el ahorro (₡28,753) sigue saliendo; 15 meses = modelo independiente
     z1e=await paso4con([Dd('a','Mom',200000,0,6549,'loan'),Dd('b','Card',1200000,32,81366),Dd('c','Shoes',240000,0,40000,'cuotas')],131805,'en'); z1em=await pg.evaluate(MESES)
     R['b7_mama_0_cuotas_en']=z1e['h1']=='I suggest starting with Mom' and z1e['why']=='It is the smallest, not counting installment purchases: you see it at zero '+z1em+'. Starting with the most expensive would save you ₡28,753 in interest, less than a week of your work.' and 'charge interest' not in z1e['why']
@@ -331,13 +331,13 @@ async def main():
     # 6) pago al mes sin «extra» confuso; faltante sin rojo
     ctx,pg,errs=await nueva()
     await pg.evaluate("loadDemo('base');S.toured=true;save();tab='debts';render()"); await pg.wait_for_timeout(300)
-    await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
+    await pg.click('#planCard [data-action=wiz-open], #view .rc-acciones [data-action=wiz-open]'); await pg.wait_for_timeout(250)
     for i in range(2): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
     t2=await pg.inner_text('#wBudgetR')
     R['step2_one_line']='antes' in t2 and 'Pagos mínimos' not in t2 and 'xtra' not in t2  # v7.33 · sin cuentas en el paso 2 (6e9 A)
     RED="['rgb(179, 38, 30)','rgb(227, 44, 30)']"   # v7.65: el rojo de día (#B3261E) y el de noche nuevo (#E32C1E, «A: rojo vivo», 20 oct); v7.65.1: sin el de noche viejo (#F08A82), que ya no existe
     await pg.evaluate("wiz=null;loadDemo('tight');save();tab='debts';render()"); await pg.wait_for_timeout(300)
-    await pg.click('#planCard [data-action=wiz-open]'); await pg.wait_for_timeout(250)
+    await pg.click('#planCard [data-action=wiz-open], #view .rc-acciones [data-action=wiz-open]'); await pg.wait_for_timeout(250)
     for i in range(3): await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
     await pg.fill('#wFund','999999'); await pg.dispatch_event('#wFund','input'); await pg.wait_for_timeout(200)
     t3=await pg.inner_text('#wFundR')

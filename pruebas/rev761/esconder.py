@@ -12,7 +12,7 @@ async def caso(b, nombre, st, esconde, lang='es', sin_cola=None):
     st = dict(st, lang=lang); ctx, pg = await S.abrir(b, st)
     await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(300)
     tp = await pg.evaluate("()=>document.querySelector('#planCard').innerText.replace(/\\s+/g,' ').trim()")
-    await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(300)
+    await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(300)
     chips = await pg.evaluate("()=>[...document.querySelectorAll('[data-action=whatif][data-k]')].map(b=>[b.dataset.k,b.getAttribute('aria-pressed')])")
     tiene = any(k == 'extra' for k, _ in chips); on = [k for k, a in chips if a == 'true']; cola = COLA[lang] in tp
     sin_cola = esconde if sin_cola is None else sin_cola

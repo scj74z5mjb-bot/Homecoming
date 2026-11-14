@@ -70,8 +70,8 @@ async def correr(b, c, lang):
     await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(350)
     tp = await pg.evaluate("()=>{const e=document.querySelector('#planCard');return e?e.innerText.replace(/\\s+/g,' ').trim():''}")
     ysi = None
-    if await pg.query_selector('#planCard [data-action=whatif]'):
-        await pg.click('#planCard [data-action=whatif]'); await pg.wait_for_timeout(350); await pg.fill('#wAmt', str(c['monto'])); await pg.wait_for_timeout(250)
+    if await pg.query_selector('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'):
+        await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(350); await pg.fill('#wAmt', str(c['monto'])); await pg.wait_for_timeout(250)
         ysi = await pg.evaluate("()=>document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim()")
     st = await pg.evaluate(JS_PASO, 5); await pg.wait_for_timeout(300)
     p5 = await pg.evaluate("()=>{const q=s=>{const e=document.querySelector(s);return e?e.textContent.replace(/\\s+/g,' ').trim():null};const c=document.querySelectorAll('.wz-top .wz-stat')[1];return {start:q('.wz-starts .wz-v'),endh:c?c.querySelector('.wz-h').textContent.trim():null}}")
