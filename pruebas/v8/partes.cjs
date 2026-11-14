@@ -1,13 +1,15 @@
 // Líneas con «·» y fechas (hilo de diseño, 13 nov 04:35Z, regla b). De 360 px en adelante: cada parte de una línea con «·» en un renglón
 // (un monto nunca separado de su palabra), salvo que esa parte sola no quepa en su columna; ninguna fecha partida. Los nombres no cuentan.
-// Mira las 4 pestañas y las hojas «Lo que debés, deuda por deuda», historial de una deuda, «Pagos de este mes» y «Tus cuotas», con 4 ejemplos,
+// Mira las 4 pestañas y las hojas «Lo que debés, deuda por deuda», historial de una deuda, «Pagos de este mes», «Tus cuotas» y «Ya pagué» con un monto escrito, con 4 ejemplos,
 // en español e inglés. La fecha partida del historial de una deuda se lista aparte como PENDIENTE: su familia («hojas de leer») espera fila del PASE.
 // Uso (desde pruebas/): node v8/partes.cjs   (APP=ruta; ANCHOS=360,390; sale con 1 si algo falla)
 const { chromium } = require('playwright'); const path = require('path');
 const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.html');
 const ALTO = { 320: 568, 360: 780, 375: 812, 390: 844, 393: 852, 402: 874, 414: 896, 430: 932, 440: 956 };
 const ANCHOS = (process.env.ANCHOS || '360,375,390,393,402,414,430,440').split(',').map(Number);
-const PANT = ["tab='today';render()", "tab='debts';render()", "tab='savings';render()", "tab='progress';render()", 'shTotal()', "shHist(S.debts[0].id)", 'shPays()', 'typeof shCuotas==="function"&&shCuotas()'];
+const PANT = ["tab='today';render()", "tab='debts';render()", "tab='savings';render()", "tab='progress';render()", 'shTotal()', "shHist(S.debts[0].id)", 'shPays()', 'typeof shCuotas==="function"&&shCuotas()',
+  // «Ya pagué» después de escribir un monto: la app vuelve a escribir #ypSum y sus partes tienen que volver (revisión de entrega, punto 7); se escribe 300 ms después de abrir, como una persona
+  "shPay(S.debts[0].id);setTimeout(()=>{const i=document.getElementById('pTotal');i.value='150000';i.dispatchEvent(new Event('input',{bubbles:true}))},300)"];
 const MEDIR = () => {
   const lineas = node => { const r = document.createRange(); r.selectNodeContents(node); const tops = new Set([...r.getClientRects()].filter(x => x.width > 0.5).map(x => Math.round(x.top))); return tops.size; };
   const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };

@@ -5,9 +5,11 @@
 (function(){
   const SEP = ' · ';
   function partir(){
-    document.querySelectorAll('#view small:not([data-pt]), #sheet small:not([data-pt])').forEach(s => {
-      s.dataset.pt = '1';
+    // data-pt guarda el texto como quedó: si la app lo cambia después (el monto que se escribe en «Ya pagué», #ypSum), se vuelve a partir
+    document.querySelectorAll('#view small, #sheet small').forEach(s => {
       const tx = s.textContent;
+      if (s.dataset.pt === tx) return;
+      s.dataset.pt = tx;
       if (!tx.includes(SEP) || [...s.childNodes].some(n => n.nodeType !== 3)) return;
       const partes = tx.split(SEP);
       s.textContent = '';
@@ -16,9 +18,10 @@
         e.textContent = p + (i < partes.length - 1 ? '\u00A0·' : '');   // espacio duro: si la parte se tiene que partir, el «·» no queda solo en un renglón
         s.appendChild(e); if (i < partes.length - 1) s.appendChild(document.createTextNode(' '));
       });
+      s.dataset.pt = s.textContent;
     });
   }
   (window.__v8runs = window.__v8runs || []).push(partir);
-  new MutationObserver(partir).observe(document.body, { childList:true, subtree:true });
+  new MutationObserver(partir).observe(document.body, { childList:true, characterData:true, subtree:true });
   partir();
 })();
