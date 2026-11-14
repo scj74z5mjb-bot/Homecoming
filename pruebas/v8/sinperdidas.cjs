@@ -316,7 +316,7 @@ const HOJAS_SIN_DIBUJO = new Set(['shExtra', 'shPerDay', 'shMove', 'shAhorrar', 
 const MAS_A_AJUSTES = /^(Más|More|Ejemplos, archivos y recorrido|Examples, files and tour|Se guardan solo en este celular\. Descargá un respaldo de vez en cuando\.|Descargar respaldo|Exportar pagos \(CSV\)|Restaurar un respaldo|Ver el recorrido otra vez|Borrar todo y empezar de cero)$/;
 const MAS_CONTROLES = /\|data-action=(backup|csv|restore|tour|reset)\|/;
 // 6v8.9: la línea técnica de «Contanos» dice la versión
-const VERSION = /^Homecoming (7\.114|8\.0-vista1) · /;
+const VERSION = /^Homecoming (7\.114|8\.0-vista[12]) · /;
 const sinNbsp = t => t.replace(/\u00a0/g, ' ');
 const sinCtx = t => t.replace(/ ×\d+$/, '').replace(/  ⟨[^⟩]*⟩$/, '');
 function cuenta(a) { const m = new Map(); for (const x of a) m.set(x, (m.get(x) || 0) + 1); return m; }
