@@ -55,7 +55,7 @@ async function bienvenida(br) {
   const pg = await abrir(br, { datos: null, tema: 'light' });
   const demo = async k => pg.evaluate(k => JSON.parse(JSON.stringify(demoData(k))), k);
   const base = limpiar(await demo('base'));
-  const pro = Object.assign(JSON.parse(JSON.stringify(base)), { pro: { on: true, g: GASTOS, q: { on: false, a: 0 }, grp: GRUPOS } });
+  const pro = Object.assign(JSON.parse(JSON.stringify(base)), { pro: { on: true, g: GASTOS, q: { on: true, a: 725000 }, grp: GRUPOS } /* q: cobra por quincena (₡725,000 la primera), para que salga la hoja de la quincena */ });
   const v = await bienvenida(br);
   const D = {
     'faltan-de-anotar': limpiar(v.faltan),

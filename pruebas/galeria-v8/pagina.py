@@ -8,7 +8,7 @@ Las fotos que salen idénticas en varios estados se guardan una vez y la página
 
 Uso (desde pruebas/galeria-v8/):  python3 pagina.py   (SALIDA=carpeta · CALIDAD=80 · MAX_MP=7)
 """
-import hashlib, html, json, os, sys
+import hashlib, json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -29,9 +29,9 @@ def letra(px, negrita=True):
 def main():
     res = json.load(open(os.path.join(SALIDA, 'resultado.json'), encoding='utf-8'))
     sys.path.insert(0, AQUI)
-    cat = json.loads(os.popen(f'node -e "const c=require({json.dumps(os.path.join(AQUI, "catalogo.cjs"))});'
-                              f'console.log(JSON.stringify({{e:c.ESTADOS.map(x=>({{id:x.id,nombre:x.nombre,que:x.que,pedido:x.pedido||\'\'}})),'
-                              f'v:c.VISTAS.map(x=>({{id:x.id,nombre:x.nombre,grupo:x.grupo}}))}}))"').read())
+    js = ("const c=require(process.argv[1]);console.log(JSON.stringify({e:c.ESTADOS.map(x=>({id:x.id,nombre:x.nombre,que:x.que,pedido:x.pedido||''})),"
+          "v:c.VISTAS.map(x=>({id:x.id,nombre:x.nombre,grupo:x.grupo}))}))")
+    cat = json.loads(subprocess.run(['node', '-e', js, os.path.join(AQUI, 'catalogo.cjs')], capture_output=True, text=True, check=True).stdout)
     VN = {v['id']: v for v in cat['v']}
     esc = res['escala']; col_w = res['ancho'] * esc
     temas = ['light', 'dark']
@@ -41,6 +41,8 @@ def main():
     # una tesela por estado × vista: columnas día | noche, partes una debajo de otra
     filas = {}
     for f in res['filas']:
+        if f['vista'] not in VN:  # una vista que ya no está en el catálogo (de una corrida juntada)
+            continue
         filas.setdefault((f['estado'], f['vista']), {})[f['tema']] = f
     teselas, por_huella = [], {}
     for (e, v), por_tema in filas.items():

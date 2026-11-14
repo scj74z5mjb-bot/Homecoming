@@ -8,12 +8,12 @@ Nada de esta carpeta toca la app ni los módulos de la v8: abre `app/index.html`
 
 ```
 export NODE_PATH=$(npm root -g)
-node galeria.cjs        # las fotos: unos 30 min con 4 a la vez (TRABAJOS=4) en un contenedor de 4 núcleos
+node galeria.cjs        # las fotos: unos 29 min con 4 a la vez (TRABAJOS=4) en un contenedor de 4 núcleos (14 nov: 3354 vistas, 2962 fotos)
 python3 pagina.py       # la página para el teléfono: salida/pagina/index.html + salida/pagina/s/*.webp
 node comprobar.cjs      # la prueba: sale con 1 si la galería no está completa o no es de esta app
 ```
 
-Para una parte: `ESTADOS=base,pro VISTAS=month,total TEMAS=light node galeria.cjs` (comprobar.cjs dice entonces «corrida parcial»). `ESCALA=2` saca las fotos al doble (pesan 4 veces más). `BARRIDO=0` salta el barrido de toques. `APP=ruta` fotografía otro `index.html`. `SALIDA=carpeta` escribe en otro lado. Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome`.
+Para una parte: `ESTADOS=base,pro VISTAS=month,total TEMAS=light node galeria.cjs` (comprobar.cjs dice entonces «corrida parcial»). `ESCALA=2` saca las fotos al doble (pesan 4 veces más). `BARRIDO=0` salta el barrido de toques. `APP=ruta` fotografía otro `index.html`. `JUNTAR=1` rehace solo lo pedido y lo junta con la corrida anterior de la misma app: si esa estaba completa, sigue completa (sirve para los pasos intermedios; antes de subir a beta-prueba, la corrida entera sin `JUNTAR`). `SALIDA=carpeta` escribe en otro lado. Si Chromium no está en la ruta por defecto: `CHROME=/ruta/al/chrome`.
 
 `salida/` no va a git (`.gitignore`).
 
@@ -30,6 +30,8 @@ Para una parte: `ESTADOS=base,pro VISTAS=month,total TEMAS=light node galeria.cj
 
 ## Los estados
 
+El PRO prendido cobra por quincena, para que salga la hoja de la quincena.
+
 Los 9 que pidió la directora (14 nov 07:50Z): **no alcanza**, **PRO prendido**, **PRO apagado** (dos: nunca prendido, y prendido y vuelto a apagar con grupos guardados), **sin datos**, **error** (dos: el teléfono no guarda; los datos guardados están rotos), **primer uso**, **con cuotas**, **con ahorro en 0**, **fila mayor que el ingreso** (lo básico ₡1,600,000 con ₡1,450,000 al mes).
 
 Los que salieron del código: «Recién llegado» (lo que deja la bienvenida: una sola deuda «Todas mis deudas»), los 7 ejemplos de `demoData` (base, tight, cuotas, house, small, cards, split), deudas terminadas, inglés y dólares.
@@ -39,6 +41,7 @@ Los que salieron del código: «Recién llegado» (lo que deja la bienvenida: un
 - **A. Cobertura contra el código.** Saca de `app/index.html` (sin la línea `const WEBP=`) cada `function sh…`, cada pantalla de `PANT` (con las 3 que agrega la v8), cada recorrido de `TIPS`, cada campo de `SET_F`, las pestañas de la barra, «Anotar», Armá tu plan y la bienvenida. Falla si alguno no tiene vista ni está en `FUERA` con razón, o si `FUERA` nombra algo que ya no existe.
 - **B. Estados.** Están los 9 pedidos y cada archivo de datos cumple lo que su estado promete (por ejemplo, en «No alcanza» lo de las deudas al mes es menos que los mínimos más las pólizas).
 - **C. Sin marcas** en `datos/` (lista de bancos, tiendas y servicios; «Riteve» se permite porque es el trámite que nombran los ejemplos de la app).
+- **Centinelas.** Armá tu plan y cada recorrido tienen un paso de más (`centinela`). Si ese paso sale con foto, la app ganó un paso y la prueba pide agregarlo.
 - **D. Fotos.** Son de esta misma app (huella sha256 de `index.html`), la corrida fue completa, cada estado × vista × tema tiene foto o «no aplica» con razón, ninguna falla, ningún error de consola, cada foto mide 440 × 956 por la escala, día y noche dicen lo mismo, y cada vista de datos sale en al menos un estado.
 - **E. Barrido.** Toca cada cosa visible de las 4 pestañas en cada estado de datos y anota qué abre; falla si algo de eso no tiene foto en ese estado.
 
@@ -54,7 +57,7 @@ Abre la página (o `salida/fotos/`) y mira la galería entera, estado por estado
 - **Movimiento reducido.** Las fotos se sacan con `reducedMotion: reduce` para que salgan iguales cada vez: los carretes y las animaciones salen en su cuadro final.
 - **«Logro nuevo»** se esconde en las fotos (sale cuando quiere); solo se ve en «Error: el teléfono no guarda», donde el aviso es lo que se mira.
 - **Una sola deuda por tipo.** Las hojas de una deuda se fotografían con la primera de cada tipo (tarjeta, préstamo con póliza, compra a cuotas), no con todas.
-- **Respaldo cifrado** (`shSync…`): apagado en la beta (spec 6bl.5), fuera de la galería.
+- **Respaldo cifrado** (`shSync…`) y **«Pegar lo del banco»** (`shPaste`): apagados en la beta (spec 6bl.5 y 6az.8), fuera de la galería. Si «Pegar» deja de depender de `HC_PEGAR`, `comprobar.cjs` falla.
 
 ## Agregar algo
 

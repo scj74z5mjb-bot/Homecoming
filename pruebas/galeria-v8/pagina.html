@@ -25,7 +25,9 @@ h3{font-size:15px;font-weight:700;margin:0}
 .modos button,.chips button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--raya);background:var(--tarjeta);color:var(--tinta);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
 .modos button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:var(--papel)}
 button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.envoltura>*{min-width:0;max-width:100%}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;max-width:100%}
+.meta{overflow-wrap:anywhere}
 .chips button .n{font-weight:400;opacity:.75;margin-left:4px}
 .encabezado{display:flex;flex-direction:column;gap:6px}
 .grupo{display:flex;flex-direction:column;gap:14px}
@@ -33,7 +35,7 @@ button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
 .vista{display:flex;flex-direction:column;gap:6px}
 .vista .nombre{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .vista .nombre span{min-width:0}
-.vista .estado{font-size:12px;color:var(--suave);white-space:nowrap}
+.vista .estado{font-size:12px;color:var(--suave);text-align:right;min-width:0;max-width:55%}
 .foto{width:100%;max-width:100%;border-radius:10px;background-color:var(--chip);background-repeat:no-repeat;cursor:zoom-in;border:1px solid var(--raya)}
 .falla{background:var(--falla-fondo);color:var(--falla);border-radius:10px;padding:10px 12px;font-size:13px}
 .falla b{display:block}
