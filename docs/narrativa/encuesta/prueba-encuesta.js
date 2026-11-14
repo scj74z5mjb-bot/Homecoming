@@ -1,5 +1,7 @@
 // Prueba de la propuesta de encuesta. Uso:
-//   node prueba-encuesta.js <encuesta-beta.html> <encuesta-actual.html> [<index-v8.html>]
+//   git show origin/beta-prueba:app/encuesta.html > /tmp/encuesta-actual.html
+//   git show origin/claude/project-thread-lni42k:app/index.html | grep -v 'const WEBP=' > /tmp/v8.html
+//   node prueba-encuesta.js encuesta-beta.html /tmp/encuesta-actual.html [/tmp/v8.html]
 // Falla (código 1) si: vuelve una de las 3 preguntas de plata o un banco;
 // un campo no llega al mensaje; algo se sale de la pantalla; hay errores de consola;
 // una pregunta vieja cambió sin estar marcada.
@@ -29,9 +31,18 @@ const ok = (c, m) => { if (c) { passes++; console.log('  ok   ' + m); } else { f
     ok(!all.some(q => q.k === k || q.t.startsWith(t)), `«${t}» no está en la encuesta`);
     ok((await p.locator(`[name="${k}"]`).count()) === 0, `no hay campo «${k}» en la página`);
   }
-  const BANCOS = ['BAC', 'BCR', 'Banco Popular', 'cooperativa', 'SINPE'];
-  const qsText = all.map(q => q.t + ' ' + (q.o || []).join(' ')).join(' ');
-  ok(BANCOS.every(b => !qsText.includes(b)), 'ninguna pregunta nombra bancos');
+  const BANCOS = ['BAC', 'BN', 'BCR', 'Banco Popular', 'cooperativa', 'SINPE'];
+  const surveyText = await p.evaluate(() => { const ph = [...document.querySelectorAll('[placeholder]')].map(e => e.placeholder).join(' '); return document.querySelector('.phone').innerText + ' ' + ph; });
+  const hitB = BANCOS.filter(b => new RegExp('\\b' + b + '\\b').test(surveyText));
+  ok(hitB.length === 0, 'la encuesta (aviso, preguntas y ejemplos) no nombra bancos' + (hitB.length ? ': ' + hitB.join(', ') : ''));
+  const PLATA = /cada cuánto te pagan|te rebajan|qué banco|salario/i;
+  ok(!all.some(q => PLATA.test(q.t)), 'ninguna pregunta habla de salario, rebajos o bancos con otras palabras');
+
+  console.log('1b. El aviso tiene lo del art. 5.1 (a–g; h es el enlace)');
+  const aviso = await p.locator('#aviso').innerText();
+  const LEY = { 'a base': 'Quedan guardadas', 'b fin': 'para mejorar la app', 'c quién': 'Las leemos solo', 'd facultativo': 'Nada es obligatorio', 'e tratamiento': 'Las borramos cuando termine la beta', 'f negativa': 'la app funciona igual', 'g derechos': 'ver, corregir o borrar', 'servidor': 'no guarda nada en ningún servidor', 'montos': 'No escribás montos' };
+  for (const [k, f] of Object.entries(LEY)) ok(aviso.includes(f), `aviso ${k}: «${f}»`);
+  ok((await p.getAttribute('#politica', 'href')) === 'privacidad.html', 'h: enlace a privacidad.html');
 
   console.log('2. Cada campo llega al mensaje (ninguno se pierde sin aviso)');
   await p.reload();
@@ -52,6 +63,7 @@ const ok = (c, m) => { if (c) { passes++; console.log('  ok   ' + m); } else { f
     const q = await b.newPage({ viewport: { width: w, height: 900 }, colorScheme: scheme });
     q.on('pageerror', e => errs.push(String(e)));
     await q.goto('file://' + tmp);
+    await q.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
     const r = await q.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth }));
     ok(r.sw <= r.iw, `${w} px ${scheme}: ancho ${r.sw} ≤ ${r.iw}`);
     await q.close();
