@@ -5628,10 +5628,12 @@ Si no se cumple todo eso, la deuda termina el mes en el saldo de hoy, como en la
 
 **Qué no cambia:**
 - «Cuánto va a cada deuda» y sus filas;
-- «Lo de más va a» (F6);
+- «Lo de más va a» (F6), salvo junto con `more0` (6bv): ahí se nombra desde el mes 2, y el final del mes 1 nuevo puede cambiar a qué deuda le toca. Caso de la Revisión: tarjeta A ₡600,000 al 36 % (mínimo ₡15,000, pago de ₡15,000 todo interés), tarjeta B ₡601,000 al 24 % (mínimo ₡9,000, pago de ₡9,000 con ₡1,000 de interés), ₡40,000 a una deuda quitada, ₡60,000 al mes, bola de nieve: la v7.115 dice «Tarjeta A … 28 meses» y la v7.116 «Tarjeta B … 30 meses». Cuadra en Tu plan, `targetDebt`, el paso 5 y «Me cayó plata extra» (116-Q41);
 - H5 (lo que ¿Y si…? dice que hay que anotar para dejar una deuda en cero: con el pago del mes completo, el saldo de hoy, porque es lo que la hoja deja anotar);
 - el modo «cubierto» y el arreglo de antes (`old()` de `planEndQ`);
 - los meses 2 en adelante.
+
+**Lo que sí cambia, además de «Terminás» (medido por la Revisión, 14 nov; 116-Q41):** lo que sale del final del mes 1 de una deuda N2 pagada: los intereses de Progreso y de su hoja (`minVsPlan`; en un caso, «Tus intereses» pasa de ₡425,473 a ₡436,609), y la fecha en que esa deuda queda en cero en Tu lista y en el paso 5 (en sie_todo, Tarjeta Roja pasa de mar. 2030 a abr. 2030). Todas las pantallas dicen lo mismo entre sí. Donde esta sección dice «saldo de hoy», el código usa el saldo con los adelantos (`balAdv`), como pide la regla 9.
 
 **Lo que este arreglo no resuelve, dicho claro.** F4 con N2 sigue siendo excepción, como ya dice 8e.1 B («Excepciones: N2»). El 1.º del mes siguiente la base es el saldo real, que no subió. En el caso 14, el salto de un mes que hoy sale al anotar pasa al 1.º de noviembre. Para cumplir F3 y F4 juntas con N2 hay que cambiar una convención:
 - o «Ya pagué» le suma al saldo lo que no cubre (capital negativo, contra F1);
@@ -5731,7 +5733,7 @@ Los mutantes son de dos tandas:
 
 **`extras_azar.py` (las de las rondas 3, 4 y 5) se ponen al día:**
 - se quita la excepción N4 (las líneas del comentario K078 y `n4`);
-- **F4** con una deuda N2 pagada este mes y la fecha **un** mes antes el 3 nov pasa a contar como la excepción N2 de 8e.1 B, con el mismo cuidado que tenía `n4`: solo eso. Cualquier otro movimiento de F4 sigue siendo falla.
+- **F4** con una deuda N2 pagada este mes y la fecha **antes** el 3 nov pasa a contar como la excepción N2 de 8e.1 B, con el mismo cuidado que tenía `n4`: solo eso. Puede ser uno, dos o tres meses antes (la Revisión midió 2 y 3 meses con la semilla 23; 116-Q41), así que la excepción no pone un tope de meses, pero exige que haya una deuda N2 pagada y que la fecha salga antes, nunca después. Cualquier otro movimiento de F4 sigue siendo falla.
 
 Hoy esa prueba cuenta toda F4 como falla, aunque su comentario diga «F4 puede fallar». Sin este cambio, el caso 14 pasa a fallar por F4, como se midió (6by.1).
 
@@ -6129,7 +6131,7 @@ Wil eligió la opción A, «Subir así, arreglar en v7.116», el 13 nov a las 07
 
 Cuando `more0` es verdadero, el mes 1 queda en los mínimos de la base por lo de las deudas quitadas. Entonces «Lo de más va a» no mira la lista del mes 1: toma la primera lista con alguna deuda desde el mes 2, como dice H3. En los demás casos, `moreTo` sigue igual.
 
-- **Las otras pantallas:** `targetDebt` y el paso 5 de Armá tu plan (`m5`) usan la misma `moreTo`. Con `more0`, todas toman su primera deuda de esa lista del mes 2. En los casos medidos es la misma deuda que hoy. Si alguna vez no lo fuera, manda H3: «las cuatro nombran la de F6».
+- **Las otras pantallas:** `targetDebt` y el paso 5 de Armá tu plan (`m5`) usan la misma `moreTo`. Con `more0`, todas toman su primera deuda de esa lista del mes 2. Casi siempre es la misma deuda que hoy; en 2 de 162 estados medidos no lo es (6bv.3), y entonces manda H3: «las cuatro nombran la de F6».
 - **Lo que no cambia:** `simulate`, el reparto de K064 (6bh.3), `bud1`, `more0`, los meses, las fechas, los intereses ni ninguna cifra. Tampoco cambia `plan_more_to` ni ningún otro texto.
 - **Pago igual a los mínimos:** sigue 8d.3, que no dice «Lo de más va a».
 
@@ -6143,7 +6145,7 @@ Los casos son de `quitadas_azar.py` (`pruebas/rev761/`).
 | 114, semilla 1 | avalancha; ₡196,002 al mes; ₡160,000 a deudas quitadas; `bud1` ₡40,250 | «Lo de más va a Casa Gris.» | «Lo de más va a Casa Gris y Banco Azul.» |
 | 92, semilla 2 | la sonda del revisor (ronda 6, sección 8) | «Lo de más va a Banco Azul.» | «Lo de más va a Banco Azul y Moto Verde.» |
 
-La columna de la v7.116 tiene los mismos nombres que daba `c1423d0d`, el commit anterior a K064 (bisección del informe). Así pasa en 2 de 119 casos con la semilla 1 y en 1 de 150 con la semilla 2.
+En estos tres casos, la columna de la v7.116 tiene los mismos nombres que daba `c1423d0d`, el commit anterior a K064 (bisección del informe). **Corregido el 14 nov (Revisión, 116-Q41):** no es así siempre. En 239 estados de las semillas 1 y 2, 162 tienen `more0`; la v7.116 da lo mismo que `c1423d0d` en 153 y distinto en 9 (semilla 1: 32, 40 y 113; semilla 2: 6, 10, 23, 54, 86 y 114), y cambia el nombre respecto de la v7.115 en 12. En dos (semilla 2, casos 10 y 23) cambia la primera deuda nombrada. En todos la v7.116 sigue H3 (la lista del mes 2), y una referencia escrita aparte desde H3 le da la razón.
 
 ### 6bv.4 · La prueba
 
@@ -6469,6 +6471,7 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
   - La póliza no tiene un borde exacto de ₡50,000,000 si la cuota no lo supera: el borde que se prueba es póliza = cuota − ₡1 (₡214,999 con ₡215,000).
 - **116-Q39 (App, 14 nov, dudas del que escribió las pruebas de 6bx y 6by).** La clave de los logros que esperan es `S.achWait`, con ese nombre. Restaurar un archivo con `achWait` la deja vacía, y eso falla con la v7.115: es caso, no control. Recargar con el recorrido abierto vale de las dos maneras (que vuelva o no), siempre que el logro salga una vez. En el caso 14 de 6by, los pagos al Banco Azul son los de `dirigida2.py` de la revisión (₡5,000 con «Ya pagué» y ₡5,000 de extra). En el caso 10, se parte sin nada anotado. «N2 pagada este mes» en la excepción de F4 (8e.1 B) es una N2 con un pago normal (no extra) este mes. `extras_azar.py` suma la salida `nums=`, que solo mide (6by.4 punto 5).
 - **116-Q40 (App, 14 nov).** Un espacio entre cifras, en grupos de tres (espacio normal, U+00A0 o U+202F: «2 500», «1 234 567», «CRC 12 500,00»), separa miles: es **un solo número**, como hoy, y entra sin aviso (6bu.2 a). Si los grupos no son de tres («12 50», «150 200»), son dos números: no entra y sale `num_bad`.
+- **116-Q41 (App, 14 nov, con la Revisión de la parte 1).** Tres frases del spec no eran ciertas y se corrigen sin cambiar la regla. (1) 6bv.3: los nombres de la v7.116 no siempre son los de `c1423d0d`, y en 2 de 162 estados cambia la primera deuda; manda H3, que ya estaba aprobada (8e.3). (2) 6by.2 «Qué no cambia»: con `more0` cambia «Lo de más va a», y cambian los intereses de Progreso y la fecha en que queda en cero la deuda N2. (3) La excepción N2 de F4 puede adelantar más de un mes. Las pruebas viejas (`rev761/ronda3–5/quitadas_azar.py` y `extras_azar.py`) se ponen al día con eso, y `k064_nombres.py` suma un barrido contra una referencia de H3. En cada caso la app cuadra con una referencia independiente.
 
 ### 6bu.14 · Registro de lo decidido (13 nov)
 
