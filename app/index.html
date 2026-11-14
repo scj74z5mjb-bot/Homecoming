@@ -2158,10 +2158,10 @@ body.th-on #view section.th .th-escena{position:relative;flex:1 1 auto;min-heigh
 body.th-on #view section.th .th-p1,body.th-on #view section.th .th-p2{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
 body.th-on #view section.th .th-p1{align-items:center;padding-bottom:6%;box-sizing:border-box}
 body.th-on #view section.th .th-p2{align-items:stretch}
-/* la página uno: el número manda (112; 96 con 720 px de alto o menos; el JS lo baja de 2 en 2 hasta que cabe) */
+/* la página uno: el rótulo a 10 px del número (9 px o más de tinta a tinta, regla de v8/cifras.cjs); el número manda (112; 96 con 720 px de alto o menos; el JS lo baja de 2 en 2 hasta que cabe) */
 body.th-on #view section.th .th-p1 .big{order:1;margin:0;align-self:stretch;font-family:var(--cr-num);font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums;
   white-space:nowrap;color:var(--cr-on-franja);text-align:center}
-body.th-on #view section.th .th-p1 .eyebrow{order:2;margin:8px 0 0;font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-on-franja-2)}
+body.th-on #view section.th .th-p1 .eyebrow{order:2;margin:10px 0 0;font:600 12px/16px var(--cr-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cr-on-franja-2)}
 body.th-on #view section.th .th-p1 .lead{order:3;margin:16px 0 0;font:400 17px/24px var(--cr-ui);color:var(--cr-on-franja);text-wrap:balance}
 body.th-on #view section.th .th-h{display:inline-block;position:relative;z-index:6}
 /* la página dos: la marca (las formas de .brand i, por --k) y el bloque de vidrio */
@@ -6678,7 +6678,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     sig.type = 'button'; sig.dataset.action = 'th-sig'; const stx = el('span', 'th-tx'); stx.textContent = t('ob_next'); sig.appendChild(stx);
     if (!fin.querySelector('.th-tx')) { const ftx = el('span', 'th-tx'); ftx.textContent = fin.textContent; fin.textContent = ''; fin.appendChild(ftx); }
     mk.hidden = true; // 07-bienvenida.js no vuelve a agrupar si ya hay una .bv-franja
-    [big, eb, lead].forEach(n => n && p1.appendChild(n));
+    [eb, big, lead].forEach(n => n && p1.appendChild(n)); // en el código, el orden de la app (lo que lee el lector de pantalla); en pantalla, el número primero (order en el CSS)
     zona.appendChild(marca); p2.append(zona, bloque); [frase, nota].forEach(n => n && bloque.appendChild(n));
     esc.append(p1, p2); pie.append(sig, fin);
     const viejos = [...s.children].filter(n => n.matches('.bv-franja,.bv-bloque'));
@@ -6754,7 +6754,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   function pasar(fin){ fin.__v8pasa = true; try { fin.click(); } finally { fin.__v8pasa = false; } }
   function salir(s, fin){
     saliendo = true;
-    if (RM()) { pasar(fin); saliendo = false; return; }
+    if (RM()) { setTimeout(() => { pasar(fin); saliendo = false; }, 0); return; } // fuera del toque: un click() dentro del click() del mismo botón no hace nada
     s.classList.add('th-saliendo');
     const marca = s.querySelector('.th-marca'), pta = marca.querySelector('.th-pta'), bar = document.querySelector('.brand-bar');
     marca.style.transform = ''; marca.style.transformOrigin = '';

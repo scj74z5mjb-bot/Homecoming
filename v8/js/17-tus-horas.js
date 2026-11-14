@@ -42,7 +42,7 @@
     sig.type = 'button'; sig.dataset.action = 'th-sig'; const stx = el('span', 'th-tx'); stx.textContent = t('ob_next'); sig.appendChild(stx);
     if (!fin.querySelector('.th-tx')) { const ftx = el('span', 'th-tx'); ftx.textContent = fin.textContent; fin.textContent = ''; fin.appendChild(ftx); }
     mk.hidden = true; // 07-bienvenida.js no vuelve a agrupar si ya hay una .bv-franja
-    [big, eb, lead].forEach(n => n && p1.appendChild(n));
+    [eb, big, lead].forEach(n => n && p1.appendChild(n)); // en el código, el orden de la app (lo que lee el lector de pantalla); en pantalla, el número primero (order en el CSS)
     zona.appendChild(marca); p2.append(zona, bloque); [frase, nota].forEach(n => n && bloque.appendChild(n));
     esc.append(p1, p2); pie.append(sig, fin);
     const viejos = [...s.children].filter(n => n.matches('.bv-franja,.bv-bloque'));
@@ -118,7 +118,7 @@
   function pasar(fin){ fin.__v8pasa = true; try { fin.click(); } finally { fin.__v8pasa = false; } }
   function salir(s, fin){
     saliendo = true;
-    if (RM()) { pasar(fin); saliendo = false; return; }
+    if (RM()) { setTimeout(() => { pasar(fin); saliendo = false; }, 0); return; } // fuera del toque: un click() dentro del click() del mismo botón no hace nada
     s.classList.add('th-saliendo');
     const marca = s.querySelector('.th-marca'), pta = marca.querySelector('.th-pta'), bar = document.querySelector('.brand-bar');
     marca.style.transform = ''; marca.style.transformOrigin = '';
