@@ -26,7 +26,9 @@ Casos (6bw.6; SOLO=caso):
                  mismo; en inglés «Paid ✓». (La v7.115 dice «Pagadas este mes ✓» / «Paid this month ✓».)
  Controles (iguales a la v7.115; cada uno con su mutante, ver abajo):
   control_5_igual    5 · el día del pago y desde el siguiente día de pago la hoja no cambia; en los 297 estados «Lo que te queda», Hoy y
-                     «Tu mes» (sin el rótulo) son iguales carácter por carácter a la v7.115, y Queda 1 + Queda 2 = «Lo que te queda».
+                     «Tu mes» (sin el rótulo y sin la cajita #pfQNow, que está dentro de #payOrder y 6bw.3 dice que cambia) son iguales
+                     carácter por carácter a la v7.115, y Queda 1 + Queda 2 = «Lo que te queda». La cajita se compara aparte, solo donde
+                     6bw.3 dice que no cambia: con deudas con saldo, del 16 en adelante, y desde el día de pago de este mes (caja_no_cambia).
   control_6_vivas    6 · los 96 estados con el Préstamo vivo (y los dos de «viva + adelanto») dan la misma hoja que la v7.115; el 2 nov,
                      ₡300,000 / ₡250,000.
   control_7_extra    7 · «Extra»: el 10 nov sigue en ₡300,000 / ₡100,000.
@@ -40,7 +42,7 @@ Uso (desde pruebas/):  CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chro
 Tarda: cada estado se abre una vez en la app y otra en la v7.115 congelada (unos 600), con dos páginas a la vez en un solo navegador.
 Solo Chromium; no comprobado en iPhone.
 """
-import asyncio, json, os, re, sys
+import asyncio, datetime as dt, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _c116 as C  # noqa: E402
@@ -111,7 +113,8 @@ LEE = r"""()=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').tr
 TP = r"""()=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
  const mc=document.getElementById('moneyCard'),q=document.getElementById('pfQNow'),po=document.getElementById('payOrder');const g=(e,s)=>{const x=e&&e.querySelector(s);return x?N(x.textContent):null};
  const f=po&&po.querySelector('[data-action=pays],[data-action=month],[data-action=budget]');
- return {big:g(mc,'.big'),qn:q?{eb:g(q,'.eyebrow'),num:g(q,'.num'),sub:g(q,'.sub')}:null,mes:N(po?po.innerText:''),
+ let sin='';if(po){const d=q?q.style.display:'';if(q)q.style.display='none';sin=N(po.innerText);if(q)q.style.display=d;}
+ return {big:g(mc,'.big'),qn:q?{eb:g(q,'.eyebrow'),num:g(q,'.num'),sub:g(q,'.sub')}:null,caja:q?N(q.innerText):null,mes:N(po?po.innerText:''),mes_sin_caja:sin,
    fila:f?{nombre:N([...(f.querySelector('.name')||{childNodes:[]}).childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')),chica:g(f,'.name small'),monto:g(f,'.amt')}:null}}"""
 HOJA = r"""()=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/\s+/g,' ').trim();
  const caja=k=>{const x=document.getElementById('pfQB'+k);if(!x)return null;return [...x.querySelectorAll('.runway')].map(r=>[N(r.children[0]&&r.children[0].textContent),N(r.children[1]&&r.children[1].textContent)])};
@@ -327,17 +330,28 @@ def sin_rotulo(s):
     return (s or '').replace('Pagadas este mes ✓', '«R»').replace('Pagadas ✓', '«R»')
 
 
+def caja_no_cambia(e, d):
+    """6bw.3: la cajita «Esta quincena» solo puede cambiar del 1 al 15, sin deudas con saldo, y antes del siguiente día de pago (si el último
+    día de pago ya es de este mes, prev = 0). Del 16 en adelante es «Lo que te queda» (6bl.1); con deudas con saldo nada cambia (116-Q28)."""
+    h = dt.date.fromisoformat(d)
+    return e['live'] or h.day >= 16 or RK.last_payday(h, e['P']) >= h.replace(day=1)
+
+
 async def c_control5(b):
     M = await lote(b, TODOS); R = {}
-    dif, inv, hoja_pago = [], [], []
+    dif, inv, hoja_pago, caja, n_caja = [], [], [], [], 0
     for nm, e, ds, i in RK.grilla():
         for d in ds:
             a, v = M[('app', nm, d)], M[('v115', nm, d)]
-            if sin_rotulo(a['hoy']) != sin_rotulo(v['hoy']) or sin_rotulo(a['tp']['mes']) != sin_rotulo(v['tp']['mes']) or a['tp']['big'] != v['tp']['big']:
+            if sin_rotulo(a['hoy']) != sin_rotulo(v['hoy']) or sin_rotulo(a['tp']['mes_sin_caja']) != sin_rotulo(v['tp']['mes_sin_caja']) or a['tp']['big'] != v['tp']['big']:
                 dif.append([nm, d])
             la = leer_cajas(a)
             if la['queda1'] is not None and la['queda1'] + la['queda2'] != la['queda']:
                 inv.append([nm, d, la])
+            if caja_no_cambia(e, d):
+                n_caja += 1
+                if a['tp']['caja'] != v['tp']['caja']:
+                    caja.append([nm, d, a['tp']['caja'], v['tp']['caja']])
             # el día del pago (X) y desde el siguiente día de pago: la hoja igual
             N = RK.payday_in(i['y'], i['m'], i['P']).isoformat()
             if d == i['X'] or d >= N:
@@ -346,12 +360,18 @@ async def c_control5(b):
     for nm, e, ds in RK.otros_estados():
         for d in ds:
             a, v = M[('app', nm, d)], M[('v115', nm, d)]
-            if sin_rotulo(a['hoy']) != sin_rotulo(v['hoy']) or sin_rotulo(a['tp']['mes']) != sin_rotulo(v['tp']['mes']) or a['tp']['big'] != v['tp']['big']:
+            if sin_rotulo(a['hoy']) != sin_rotulo(v['hoy']) or sin_rotulo(a['tp']['mes_sin_caja']) != sin_rotulo(v['tp']['mes_sin_caja']) or a['tp']['big'] != v['tp']['big']:
                 dif.append([nm, d])
             la = leer_cajas(a)
             if la['queda1'] is not None and la['queda1'] + la['queda2'] != la['queda']:
                 inv.append([nm, d, la])
+            if caja_no_cambia(e, d):
+                n_caja += 1
+                if a['tp']['caja'] != v['tp']['caja']:
+                    caja.append([nm, d, a['tp']['caja'], v['tp']['caja']])
     C.ok(R, 'control_297_estados_hoy_tu_mes_y_lo_que_te_queda_iguales_a_la_v7115', not dif, {'cuantos': len(dif), 'primeros': dif[:6]})
+    R['info_estados_con_la_cajita_comparada'] = n_caja
+    C.ok(R, 'control_la_cajita_igual_a_la_v7115_donde_6bw3_dice_que_no_cambia', not caja and n_caja > 0, {'cuantos': len(caja), 'primeros': caja[:6]})
     C.ok(R, 'control_297_estados_queda1_mas_queda2_es_lo_que_te_queda', not inv, {'cuantos': len(inv), 'primeros': inv[:4]})
     C.ok(R, 'control_dia_del_pago_y_desde_el_siguiente_pago_la_hoja_igual', not hoja_pago, {'cuantos': len(hoja_pago), 'primeros': hoja_pago[:6]})
     # el modelo con la regla vieja da lo mismo que la v7.115 congelada (los 201 estados sin vivas): el modelo y la lectura están bien
