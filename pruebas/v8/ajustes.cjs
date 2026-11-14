@@ -63,6 +63,10 @@ const GRUPOS = { num: ['set-f:sal', 'set-f:pay', 'set-f:hrs', 'set-f:ess', 'set-
     if (T.fuera.length || T.ancho > 0) fallas.push(`${k0}: todo abierto, fuera de la pantalla ${T.fuera.join(' | ')}`);
     const filasCortas = await pg.evaluate(() => [...document.querySelectorAll('#view .aj-cuerpo [data-action]')].filter(b => b.getBoundingClientRect().height < 44).map(b => b.dataset.action + ' ' + b.getBoundingClientRect().height));
     if (filasCortas.length) fallas.push(`${k0}: toques de menos de 44 px ${filasCortas.join(', ')}`);
+    // «Borrar todo» al final de «Tus datos»: fila como las demás (52 px, 17/500) en el rojo de la hoja oscura (revisión de entrega, punto 8: la regla no calzaba y medía 44 / 600)
+    const B = await pg.evaluate(() => { const b = document.querySelector('#view .aj-cuerpo .aj-borrar'); if (!b) return null; const c = getComputedStyle(b); return { h: b.getBoundingClientRect().height, fs: c.fontSize, fw: c.fontWeight, col: c.color, ult: b === b.parentElement.lastElementChild }; });
+    if (!B) fallas.push(`${k0}: no está «Borrar todo» en «Tus datos»`);
+    else if (B.h < 52 || B.fs !== '17px' || B.fw !== '500' || B.col !== 'rgb(244, 124, 124)' || !B.ult) fallas.push(`${k0}: «Borrar todo» ${JSON.stringify(B)}`);
     if (ref7 && w === 390) { const pierde = ref7.filter(x => !todo.includes(x)), sobra = todo.filter(x => !ref7.includes(x));
       if (pierde.length || sobra.length) fallas.push(`${k0}: contra la 7.114 falta ${pierde.join(', ') || 'nada'}; sobra ${sobra.join(', ') || 'nada'}`); }
     // cerrar con la página deslizada hasta abajo: nada se mueve
