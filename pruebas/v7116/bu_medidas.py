@@ -7,7 +7,8 @@ Casos (SOLO=caso), todos fallan con la v7.115 (no hay aviso que medir):
   m28_<hoja>   en lo básico (sEss, ₡50,000,000.01 → num_big), «Cuánto pago al mes» (bAmt, ₡50,000,000.01 → num_big), «Lo que te llega al mes»
                (sSal, «650» → sal_range) y el gasto del año (yAmt, ₡5,000,000,000.01 → num_big); a 320 y 390 px, de día y de noche, con la hoja
                arriba del todo y con el campo con foco:
-               · el toast sale con el texto del aviso y se ve encima de la hoja (elementFromPoint en su centro cae en el toast);
+               · el toast sale con el texto del aviso y se ve encima de la hoja (elementFromPoint en su centro cae en el toast; como el toast tiene
+                 pointer-events:none, se le pone «auto» solo para medir y se devuelve; además opacidad mayor que 0);
                · nada se sale de la pantalla (scrollWidth ≤ ancho; el toast entre 0 y el ancho);
                · el rectángulo del toast no cruza el del campo ni el del botón «Guardar» (getBoundingClientRect).
 
@@ -27,7 +28,8 @@ HOJAS = {
 }
 MIDE = """([campo,boton])=>{const r=e=>{if(!e)return null;const b=e.getBoundingClientRect();return [b.left,b.top,b.right,b.bottom]};
 const t=document.getElementById('toast'),tb=r(t),vis=!!t&&t.classList.contains('on')&&tb&&tb[3]>tb[1];
-let arriba=null;if(tb){const x=(tb[0]+tb[2])/2,y=(tb[1]+tb[3])/2,e=document.elementFromPoint(x,y);arriba=!!(e&&t.contains(e));}
+let arriba=null;if(tb){const x=(tb[0]+tb[2])/2,y=(tb[1]+tb[3])/2,pe=t.style.pointerEvents;t.style.pointerEvents='auto';
+const e=document.elementFromPoint(x,y);t.style.pointerEvents=pe;arriba=!!(e&&t.contains(e))&&parseFloat(getComputedStyle(t).opacity)>0;}
 return {texto:t?t.textContent:'',vis,toast:tb,campo:r(document.querySelector(campo)),boton:r(document.querySelector(boton)),sw:document.documentElement.scrollWidth,w:innerWidth,arriba}}"""
 
 
