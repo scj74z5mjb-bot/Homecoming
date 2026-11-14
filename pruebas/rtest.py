@@ -675,7 +675,7 @@ async def r09(nueva):
     esp = partes(e)['total']; R['esperado'] = esp
     t = await leer_todo(pg)
     R['fila'] = await fila(pg, DEUDAS_RE)
-    R['ok_fila_50000_pagadas_este_mes_con_check'] = bool(R['fila']) and R['fila']['monto'] == 50000 and 'Pagadas este mes' in R['fila']['texto'] and '✓' in R['fila']['texto']   # v7.82.1 · spec 6y.1 (K003 A): sin deudas con saldo el ✓ sale siempre que la fila se vea («Pagadas este mes ✓»); antes «Tus pagos de este mes» sin ✓ si no llegaba al pago al mes
+    R['ok_fila_50000_pagadas_este_mes_con_check'] = bool(R['fila']) and R['fila']['monto'] == 50000 and 'Pagadas ✓' in R['fila']['texto']   # v7.116 · 6bw.4 (opción 13): el rótulo es «Pagadas ✓» (antes «Pagadas este mes ✓»); v7.82.1 · spec 6y.1 (K003 A): sin deudas con saldo el ✓ sale siempre que la fila se vea («Pagadas este mes ✓»); antes «Tus pagos de este mes» sin ✓ si no llegaba al pago al mes
     ok, malos = cuadra(t, esp); R['no_cuadra'] = malos; R['lista_total'] = t['lista']['total']; R['hoy'] = t['hoy']
     R['ok_511292_en_todas_partes'] = ok and esp == 511292
     pd = [f for f in (t['recibo'] or {}).get('filas', []) if f['lab'] == 'Pago a deudas']
@@ -700,7 +700,7 @@ async def r10(nueva):
     esp = partes(e)['total']; R['esperado'] = esp
     t = await leer_todo(pg)
     R['fila'] = await fila(pg, DEUDAS_RE)
-    R['ok_fila_pagadas_este_mes_check_520000'] = bool(R['fila']) and R['fila']['monto'] == 520000 and 'Pagadas este mes ✓' in R['fila']['texto']
+    R['ok_fila_pagadas_este_mes_check_520000'] = bool(R['fila']) and R['fila']['monto'] == 520000 and 'Pagadas ✓' in R['fila']['texto']   # v7.116 · 6bw.4 (opción 13): el rótulo es «Pagadas ✓» (antes «Pagadas este mes ✓»)
     ok, malos = cuadra(t, esp); R['no_cuadra'] = malos
     R['ok_41292_en_todas_partes'] = ok and esp == 41292
     E += errs; await ctx.close()
@@ -710,7 +710,7 @@ async def r10(nueva):
     esp2 = partes(e2)['total']; R['esperado_600000'] = esp2
     t = await leer_todo(pg)
     R['fila_600000'] = await fila(pg, DEUDAS_RE)
-    R['ok_600000_fila_pagadas_este_mes_check'] = bool(R['fila_600000']) and R['fila_600000']['monto'] == 600000 and 'Pagadas este mes ✓' in R['fila_600000']['texto']
+    R['ok_600000_fila_pagadas_este_mes_check'] = bool(R['fila_600000']) and R['fila_600000']['monto'] == 600000 and 'Pagadas ✓' in R['fila_600000']['texto']   # v7.116 · 6bw.4 (opción 13): el rótulo es «Pagadas ✓» (antes «Pagadas este mes ✓»)
     ok, malos = cuadra(t, esp2); R['no_cuadra_600000'] = malos; R['total_600000'] = t['lista']['totalTexto']
     R['ok_600000_no_alcanza_por_38708_en_todas_partes'] = ok and esp2 == -38708 and (t['lista']['totalTexto'] or '').startswith('No alcanza por')
     E += errs; await ctx.close()
@@ -726,7 +726,7 @@ async def r11(nueva):
     ctx, pg, errs = await nueva(estado=e)
     t = await leer_todo(pg)
     R['fila_3oct'] = await fila(pg, DEUDAS_RE)
-    R['ok_3oct_pagadas_este_mes_50000'] = bool(R['fila_3oct']) and R['fila_3oct']['monto'] == 50000 and 'Pagadas este mes' in R['fila_3oct']['texto'] and '✓' in R['fila_3oct']['texto']   # v7.82.1 · spec 6y.1 (K003 A): sin deudas con saldo el ✓ sale siempre que la fila se vea («Pagadas este mes ✓»); antes «Tus pagos de este mes» sin ✓ si no llegaba al pago al mes
+    R['ok_3oct_pagadas_este_mes_50000'] = bool(R['fila_3oct']) and R['fila_3oct']['monto'] == 50000 and 'Pagadas ✓' in R['fila_3oct']['texto']   # v7.116 · 6bw.4 (opción 13): el rótulo es «Pagadas ✓» (antes «Pagadas este mes ✓»); v7.82.1 · spec 6y.1 (K003 A): sin deudas con saldo el ✓ sale siempre que la fila se vea («Pagadas este mes ✓»); antes «Tus pagos de este mes» sin ✓ si no llegaba al pago al mes
     ok, malos = cuadra(t, partes(e)['total']); R['no_cuadra_3oct'] = malos
     R['ok_3oct_511292_en_todas_partes'] = ok and partes(e)['total'] == 511292
     abrio = await tocar(pg, fila_js(DEUDAS_RE), 'h')
@@ -1072,7 +1072,7 @@ async def r21(nueva):
     ctx, pg, errs = await nueva(estado=e); R = {}
     t = await leer_todo(pg); R['fila'] = await fila(pg, DEUDAS_RE)
     ok, malos = cuadra(t, partes(e)['total']); R['no_cuadra'] = malos
-    R['ok_fila_470000_con_check'] = bool(R['fila']) and R['fila']['monto'] == 470000 and 'Pagadas este mes' in R['fila']['texto'] and '✓' in R['fila']['texto']   # v7.82.1 · spec 6y.1 (K003 A): sin deudas con saldo el ✓ sale siempre que la fila se vea («Pagadas este mes ✓»); antes «Tus pagos de este mes» sin ✓ si no llegaba al pago al mes
+    R['ok_fila_470000_con_check'] = bool(R['fila']) and R['fila']['monto'] == 470000 and 'Pagadas ✓' in R['fila']['texto']   # v7.116 · 6bw.4 (opción 13): el rótulo es «Pagadas ✓» (antes «Pagadas este mes ✓»); v7.82.1 · spec 6y.1 (K003 A): sin deudas con saldo el ✓ sale siempre que la fila se vea («Pagadas este mes ✓»); antes «Tus pagos de este mes» sin ✓ si no llegaba al pago al mes
     R['ok_91292_en_todas_partes'] = ok and partes(e)['total'] == 91292
     R['errores'] = errs; await ctx.close(); return R
 

@@ -328,8 +328,8 @@ async def caso_todo(b):
         en_total = num(m.group(1)) if m else None
         ok(Rr, f'control_{clave}_tarjeta_dice_en_total', en_total == total, info)
         esperado = SAL - ESS - total - YR
-        ok(Rr, f'{clave}_tu_mes_una_fila_pagadas', tm['deudas'] == [f'Pagadas este mes ✓ −₡{total:,}'] and tm['deudas_ok'] == [True],
-           {'esperado': f'Pagadas este mes ✓ −₡{total:,}', 'visto': tm['deudas']})
+        ok(Rr, f'{clave}_tu_mes_una_fila_pagadas', tm['deudas'] == [f'Pagadas ✓ −₡{total:,}'] and tm['deudas_ok'] == [True],   # v7.116 · 6bw.4 (opción 13): «Pagadas ✓»
+           {'esperado': f'Pagadas ✓ −₡{total:,}', 'visto': tm['deudas']})
         ok(Rr, f'{clave}_lo_que_te_queda_resta_lo_pagado', tm['queda'] == esperado, {'esperado': esperado, 'visto': tm['total']})
         ok(Rr, f'{clave}_hoy_en_total_y_lo_que_te_queda_cuadran', en_total is not None and hh['queda'] == SAL - ESS - en_total - YR,
            {'en_total': en_total, 'hoy': hh['hasta']})

@@ -54,7 +54,7 @@ def claves(tx):
         'hoy_pagos': [x for x in hoy if re.search(r'Toca pagar|Ver los \d+ pagos|Todo lo de este mes|Faltan \d+ pagos', x)],
         'proximo_pago': _tras(hoy, 'Tu próximo pago'),
         'hasta_dia_de_pago': _tras(hoy, 'Hasta tu día de pago'),
-        'pagadas_este_mes': [x for x in sav if 'Pagadas este mes' in x],
+        'pagadas_este_mes': [x for x in sav if 'Pagadas ✓' in x],   # v7.116 · 6bw.4 (opción 13): el rótulo es «Pagadas ✓» (antes «Pagadas este mes ✓»)
     }
 
 
@@ -133,7 +133,7 @@ async def k3_cub_cero(nueva):
     d = [deuda('a', 'Tarjeta A', 'card', 30000, 20000, 10, apr=36), deuda('b', 'Préstamo B', 'loan', 900000, 45000, 20, apr=24)]
     e = est(d, [pre(300000)], payday=30, budget=100000)
     ks = ['hoy_pagos', 'proximo_pago', 'hasta_dia_de_pago', 'pagadas_este_mes']
-    R, a, des, u = await _caso(nueva, e, '2026-10-30', '2026-11-01', ks, ['hoy_pagos', 'proximo_pago', 'hasta_dia_de_pago'])
+    R, a, des, u = await _caso(nueva, e, '2026-10-30', '2026-11-01', ks, ['hoy_pagos', 'proximo_pago', 'hasta_dia_de_pago', 'pagadas_este_mes'])   # v7.116 · 6bw.4: la fila «Pagadas ✓» tiene que estar antes, si no la comparación no mira nada
     R['ok_hoy_no_pide_otra_fila'] = not any(re.search(r'Toca pagar|Ver los', x) for x in des['hoy_pagos']) and all((y or '').startswith('Todo lo de este mes') for _, y in des['proximo_pago'])
     return R
 
