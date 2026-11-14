@@ -120,13 +120,23 @@ const LEER = () => {
   const rcHay = !!document.querySelector('#view .rc-ruta'), rcVivas = new Set([...document.querySelectorAll('#view .rc-ruta [data-action=dhist][data-id]')].filter(e => e.checkVisibility()).map(e => e.dataset.id));
   const rcOk = el => { if (!rcHay || !el.closest('#view .rc-fuera')) return false; const f = el.closest('[data-action=dhist][data-id]'); return !f || rcVivas.has(f.dataset.id); };
   const rcSale = [];
+  // 6v8.1 fila 35 (Tu plata, «Una sola cuenta»): #bgCard (con el pegar de abajo), #yearlyCard y #mnTot quedan en la página con .tp-fuera.
+  // Cuenta como quitado a propósito solo si su fila de «Tu mes» está a la vista: «Lo básico» (data-action=ess) para #bgCard, «Gastos del año»
+  // (data-scroll=yearlyCard) para #yearlyCard, y la franja con #mnTot (el número de «Lo que te queda» ya está arriba). Lo de adentro sigue a 2 toques:
+  // las hojas que abren esas filas se comparan en sus propias rutas.
+  const tpVe = q => [...document.querySelectorAll(q)].some(e => e.checkVisibility());
+  const tpFila = { bgCard: tpVe('#payOrder > .row-btn[data-action=ess]'), yearlyCard: tpVe('#payOrder > .row-btn[data-scroll=yearlyCard]'), mnTot: tpVe('#payOrder > .row-btn') };
+  const tpOk = el => { const f = el.closest('#view .tp-fuera'); if (!f) return false; const b = f.id || (f.previousElementSibling && f.previousElementSibling.id) || ''; return !!tpFila[b]; };
+  const tpSale = [], enBg = [];
+  const tpOrig = e => e.dataset && e.dataset.tpSrc ? document.querySelector(e.dataset.tpSrc) : null, tpAccion = a => a.dataset.action || ((tpOrig(a) || { dataset: {} }).dataset.action) || '';
   const tw = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
   for (let n; (n = tw.nextNode());) {
     let t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (!t) continue;
     const el = n.parentElement; if (!el || el.closest('script,style,noscript,template,title,desc')) continue;
     if (el.classList.contains('rc-sep')) continue; // K101 (fila 31): el «·» del final de un pedazo va en su span; cuenta con el pedazo
     if (n.nextSibling && n.nextSibling.nodeType === 1 && n.nextSibling.classList.contains('rc-sep')) t += ' ·';
-    const ac = el.closest('[data-action]'), tk = ac ? t + '  ⟨' + ac.dataset.action + '⟩' : t; // el texto con el toque al que pertenece
+    const ac = el.closest('[data-action],[data-tp-src]'), tk = ac ? t + '  ⟨' + tpAccion(ac) + '⟩' : t; // el texto con el toque al que pertenece (fila 35: una copia lleva el toque de su original)
+    if (tpOk(el)) tpSale.push(tk); if (el.closest('#bgCard')) enBg.push(tk);
     if (rcOk(el)) { rcSale.push(tk); const dp = el.closest('[data-pt]'); if (dp) { const w = dp.dataset.pt.replace(/\s+/g, ' ').trim(); rcSale.push(ac ? w + '  ⟨' + ac.dataset.action + '⟩' : w); } } // la línea entera, como la tiene la v7 antes de partirla
     { const rg = document.createRange(); rg.selectNodeContents(n); const rr = rg.getBoundingClientRect(); if (rr.width < 0.5 || rr.height < 0.5) { if (!ocultoPor(el)) ocultos.push([tk, 'texto-sin-caja']); continue; } } // la caja del texto mismo (textos-lib.js)
     if (el.closest('svg') && !el.closest('svg text')) continue;
@@ -143,15 +153,16 @@ const LEER = () => {
   for (const e of [raiz, ...raiz.querySelectorAll('*')]) {
     if (e.closest('script,style,#toast')) continue;
     for (const ps of ['::before', '::after']) { const x = textoCss(e, ps); if (!x) continue;
-      const ac = e.closest('[data-action]'), tk = '::' + x.t + (ac ? '  ⟨' + ac.dataset.action + '⟩' : '');
+      const ac = e.closest('[data-action],[data-tp-src]'), tk = '::' + x.t + (ac ? '  ⟨' + tpAccion(ac) + '⟩' : '');
       const o = ocultoPor(e) || (x.cs.display === 'none' ? 'css' : '') || (x.cs.visibility === 'hidden' ? 'css' : '') || (parseFloat(x.cs.fontSize) < 5 ? 'letra-0' : '')
         || (alfaColor(x.cs.color) * opAcum(e) * parseFloat(x.cs.opacity) < 0.25 ? 'casi-invisible' : '');
       if (o) ocultos.push([tk, o]); else T.push(tk); } }
-  const clave = e => [e.tagName.toLowerCase(), e.type || '', e.id || '', ...[...e.attributes].filter(a => a.name.startsWith('data-') && !/^data-(fit|cr|firma|monto|libre|centro)/.test(a.name)).map(a => a.name + '=' + a.value).sort(), e.getAttribute('aria-label') || ''].join('|');
+  const clave = e => tpOrig(e) ? clave0(tpOrig(e)) : clave0(e); // fila 35: la copia de la hoja cuenta como el botón original que toca
+  const clave0 = e => [e.tagName.toLowerCase(), e.type || '', e.id || '', ...[...e.attributes].filter(a => a.name.startsWith('data-') && !/^data-(fit|cr|firma|monto|libre|centro)/.test(a.name)).map(a => a.name + '=' + a.value).sort(), e.getAttribute('aria-label') || ''].join('|');
   raiz.querySelectorAll('button,a[href],input,select,textarea,[data-action],[role=button],[role=switch],[role=tab]').forEach(e => {
     if (e.closest('#toast')) return; const o = ocultoPor(e);
     const pe = getComputedStyle(e).pointerEvents === 'none' && e.matches('button,[data-action]');
-    if (o || pe) { ocultos.push([clave(e), o || 'sin-toque']); if (rcOk(e)) rcSale.push(clave(e)); return; } C.push(clave(e));
+    if (e.closest('#bgCard')) enBg.push(clave(e)); if (o || pe) { ocultos.push([clave(e), o || 'sin-toque']); if (rcOk(e)) rcSale.push(clave(e)); if (tpOk(e)) tpSale.push(clave(e)); return; } C.push(clave(e));
   });
   raiz.querySelectorAll('img,canvas,svg,[style*="background-image"]').forEach(e => {
     if (e.closest('#toast') || (e.tagName === 'svg' && e.parentElement.closest('svg'))) return;
@@ -193,7 +204,7 @@ const LEER = () => {
       // fuera de la vista también se mide en la captura (los fondos de los padres no ven el vidrio ni lo que hay detrás de una hoja translúcida)
       if (sinMedir.length < 400) { window.__MID.push(n); sinMedir.push({ i: window.__MID.length - 1, t: t.slice(0, 40), c, grande }); } else ocultos.push([t.slice(0, 40), 'contraste-sin-medir']); } }
   const abierto = { pantalla: (typeof setScr !== 'undefined' && !!setScr) || (typeof wiz !== 'undefined' && !!wiz), hoja: !!sh, conf: !!conf, sheetHash: sh ? (document.getElementById('sheetBody') || sh).innerText.length : 0 };
-  return { donde, T, C, D, ocultos, todo, abierto, tab: window.tab, bajo, sinMedir, vista, rcSale };
+  return { donde, T, C, D, ocultos, todo, abierto, tab: window.tab, bajo, sinMedir, vista, rcSale, tpSale, enBg, tpPct: [...document.querySelectorAll('#payOrder .tp-pct')].filter(e => e.checkVisibility()).map(e => e.textContent.replace(/\s+/g, ' ').trim()), tpYr: [...document.querySelectorAll('#sheetBody .tp-yr')].map(e => e.textContent.replace(/\s+/g, ' ').trim()).join(' '), tpEss: ((document.querySelector('#payOrder > .row-btn[data-action=ess]') || {}).textContent || '').replace(/\s+/g, ' '), tpHoja: typeof sheetOpen === 'function' && sheetOpen() && typeof SHCUR !== 'undefined' && !!SHCUR && SHCUR.k === 'tpbg' };
 };
 const { PNG } = require(require.resolve('playwright-core/lib/utilsBundle', { paths: [require.resolve('playwright')] }));
 async function medirPixeles(pg, l) {
@@ -404,6 +415,17 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
               // «Terminás…» es el mismo #planOrder sin su primera frase (fila 31): la v7 lo tiene en un pedazo que empieza con «. »
               quita('cifras', x => { const m = sinCtx(base(x)).match(/^\. (.+)$/); return !!m && l8.T.some(u => sinCtx(u) === m[1]); }, 'fila 31 (#planOrder sin «Lo de más va a…»)');
               quita('cifrasNuevas', x => l7.T.some(u => sinCtx(u) === '. ' + x), 'fila 31 (#planOrder sin «Lo de más va a…»)'); }
+            if (l8.tpSale && l8.tpSale.length) { const ts = new Set(l8.tpSale), base = x => x.replace(/  \[[^\]]*\]$/, '').replace(/ ×\d+$/, '');
+              for (const lst of ['textos', 'cifras', 'controles']) quita(lst, x => ts.has(base(x)), 'fila 35 (Tu plata: el bloque pasa a su fila de «Tu mes» y a su hoja)'); }
+            if (l8.tpPct && l8.tpPct.length) { const tp = new Set(l8.tpPct.map(sinNbsp)); quita('cifrasNuevas', x => tp.has(sinNbsp(x.replace(/ ×\d+$/, ''))), 'fila 35 (el porcentaje de cada barrita, cifra nueva votada)'); }
+            if (l8.tpYr) quita('cifrasNuevas', x => sinNbsp(l8.tpYr).includes(sinNbsp(x.replace(/ ×\d+$/, ''))), 'fila 35 (la cajita «Apartá al mes» de «Gastos del año» pasa a su hoja)');
+            // fila 35: con el PRO listo, «Lo básico» abre la hoja «Lo básico hasta tu día de pago» (antes bajaba a #bgCard en la pantalla). Lo que la
+            // v7 tenía en #bgCard tiene que estar en la hoja; lo demás de la pantalla queda detrás de la hoja
+            if (P.seAbre && l8.tpHoja && l7.donde !== l8.donde && /^(ess|bg-go)$/.test(ult) && l7.enBg) { const eb = new Set(l7.enBg), base = x => x.replace(/  \[[^\]]*\]$/, '').replace(/ ×\d+$/, '');
+              perm.push('v7 pantalla · v8 hoja  → fila 35 («Lo básico» abre su hoja)'); delete P.seAbre;
+              for (const lst of ['textos', 'cifras', 'controles', 'dibujos']) quita(lst, x => !eb.has(base(x)), 'fila 35 (queda detrás de la hoja de «Lo básico»)');
+              // el número grande de #bgCard («₡X», «te quedan de ₡Y») no va en la hoja: va en la fila «Lo básico» de «Tu mes» (la frase, solo con un gasto anotado)
+              const fe = sinNbsp(l8.tpEss || ''); quita('cifras', x => { const m = sinNbsp(base(x)).match(/[₡$][\d,.]+/g); return !!m && m.every(v => fe.includes(v)); }, 'fila 35 (el monto de lo básico va en su fila de «Tu mes»)'); }
             if (HOJAS_SIN_DIBUJO.has(hojaN)) quita('dibujos', x => /\[css\]$/.test(x), 'fila 15 (hoja sin dibujo)');
             if (ult === 'settings') quita('dibujos', x => /\[css\]$/.test(x), 'fila 24 (Ajustes sin la llave)');
             if (ult === 'settings') quita('textos', x => /^(Más|More|Ejemplos, archivos y recorrido|Examples, files and tour)  ⟨more⟩$/.test(x.replace(/ ×\d+$/, '')), 'fila 24 (la fila «Más» pasa a «Datos de ejemplo», mismo toque)');

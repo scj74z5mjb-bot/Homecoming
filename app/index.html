@@ -2360,6 +2360,50 @@ body.onb-barrio #view section.onb-barrio .onb-priv.lg-onb{margin-bottom:16px}  /
 #sheet h3+.lg-p{margin-top:12px}
 #sheet .lg-leer:first-of-type{margin-top:20px}
 #sheet .lg-ver{margin-top:12px}
+
+/* v8 · v8/css/52-tu-plata.css */
+/* spec 6v8.1 fila 35 (PASE fila 35, P045) · Tu plata: «Barritas con porcentaje» sobre «Una sola cuenta». Port de la maqueta votada
+   (tanda5/reacomodo-tu-plata/reac.css, la parte de data-reac="barritas" con data-reac-pct="1"; sin data-reac: va siempre). Solo tokens
+   que ya existen (--accent, --cr-track, --muted, --cr-ink, --cr-ui, --ui). 52-tu-plata.js pone las clases tp-*. */
+
+/* lo que sale de la pantalla sigue en la página, escondido: las filas nuevas tocan el original */
+.tp-fuera{display:none!important}
+
+/* la fila «Lo básico»: la frase en su renglón, del nombre hasta el monto */
+#payOrder .row-btn.tp-ess-fila{flex-wrap:wrap}
+#payOrder .tp-ess{display:block;order:9;flex:0 0 auto;box-sizing:border-box;width:var(--tp-ess-w,100%)}
+#payOrder .tp-ess small.tp-ess-t{display:block;margin-top:4px}
+#payOrder .tp-ess small.tp-ess-t strong{font-weight:600;color:var(--cr-ink)}
+
+/* las barritas: pegadas a su fila (8 px bajo el nombre) y lejos de la siguiente, para que se lea de quién es cada una */
+#payOrder.tp-barras > .row-btn{position:relative;border-color:transparent!important;padding-bottom:14px;margin-bottom:8px}
+#payOrder .tp-q{position:absolute;left:0;right:52px;bottom:0;height:6px;border-radius:999px;background:var(--cr-track);overflow:hidden}
+#payOrder .tp-q .tp-q-r{position:absolute;left:0;top:0;height:100%;min-width:4px;border-radius:999px;background:var(--accent);transform-origin:left center}
+#payOrder.tp-barras #pfOkHint{margin-top:12px!important}
+/* con la frase: nombre, barrita y frase; la fila termina en la frase (la fila separa 12 px sus renglones: la barrita queda a 9 de cada uno) */
+#payOrder.tp-barras > .row-btn.tp-q-sobre{padding-bottom:0}
+#payOrder .tp-q-sobre .tp-ess small.tp-ess-t{margin-top:12px}
+/* el porcentaje a la derecha de su barrita, centrado en ella; en un renglón aunque tenga cuatro cifras («1000 %», como la maqueta de las 08:44Z) */
+#payOrder .tp-pct{position:absolute;right:0;min-width:44px;white-space:nowrap;height:18px;font:600 13px/18px var(--cr-ui,var(--ui));text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){#payOrder .tp-q i{transition:none!important;transform:none!important}}
+
+/* la hoja de «Lo básico» con los grupos (copias de las cajitas de #bgCard) */
+#sheet .tp-rows{margin:8px 0 0}
+#sheet .tp-rows .row-btn{width:100%}
+#sheet .tp-rows .row-btn.tp-g,#sheet .tp-rows .row-btn.tp-edit{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;row-gap:0;align-items:start}
+#sheet .tp-rows .row-btn .tp-sub{grid-column:1 / 3;grid-row:2;display:block;min-width:0}
+#sheet .tp-rows .row-btn .tp-sub small{display:block;margin-top:8px}
+#sheet .tp-rows .tp-gn{display:flex;align-items:flex-start}
+#sheet .tp-rows .tp-gn .bg-dot{margin:7px 8px 0 0}
+#sheet .tp-rows .tp-g .amt{font-size:20px;line-height:24px;font-weight:700}
+#sheet .tp-rows .tp-g .bg-b{margin-top:8px;width:100%}
+#sheet .tp-rows .row-btn .name small{display:block;margin-top:8px}
+#sheet .tp-rows .row-btn .name small b{font-weight:600}
+/* «Gastos del año»: lo de apartar al mes arriba y «+ Agregar» abajo */
+#sheet .tp-yr{margin:0 0 16px}
+#sheet .tp-yr .hint{margin:0 0 12px}
+#sheet .tp-yr-add{display:block;width:100%;min-height:52px;margin:8px 0 0;padding:14px 0;border:0;background:none;border-radius:0;text-align:left}
+#sheet .tp-all-w{margin:16px 0}
 /*v8:css:fin*/
 </style>
 </head>
@@ -7300,6 +7344,207 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   (window.__v8runs = window.__v8runs || []).push(correr);   // 06-render-al-momento.js lo corre al terminar render()
   new MutationObserver(() => { if (q('#view section.onb-barrio .onb-priv:not(.lg-onb)') && !q('#view .lg-onb')) correr();
     else if (q('#view .aj-grupo[data-g="datos"] .aj-filas') && !q('#view [data-action="lg-legal"]')) correr(); }).observe(document.body, { childList: true, subtree: true });
+  correr();
+})();
+
+/* v8 · v8/js/52-tu-plata.js */
+/* spec 6v8.1 fila 35 (PASE fila 35, P045) · Tu plata: «Barritas con porcentaje», sobre la base «Una sola cuenta». Port de la maqueta
+   votada (tanda5/reacomodo-tu-plata/reac.js: run(), filaBasico(), escalones() con simple y conPct, hojaBasico(), agregarEnHoja() y los
+   toques; reac.css). Va siempre, sin data-reac. Solo lo votado: sin el rótulo «% de lo que te llega», la fila sin monto sigue con «0 %»,
+   cada mitad de una fila partida se redondea sola, y en inglés el porcentaje se escribe igual que en español hasta el voto de Wil.
+   · Salen de la pantalla (escondidos, .tp-fuera; las filas nuevas tocan los originales): #bgCard (y el botón de pegar de debajo), #yearlyCard
+     si hay gastos del año, y la fila «Lo que te queda» (#mnTot).
+   · Cada monto sale de los datos, con las funciones que la app usa para esa misma fila (monthParts, mpSplit, fundLog, bgState); si lo que te
+     llega menos las filas no da leftNow(), no se pinta ninguna barrita y avisa en la consola.
+   · El porcentaje: Math.floor((200 × monto + ingreso) ÷ (2 × ingreso)), con enteros (la mitad hacia arriba); «<1 %» con plata y entero 0;
+     sin tope en 100 (la barrita sí topa en su riel). */
+(function(){
+  if (typeof render !== 'function' || typeof monthParts !== 'function' || typeof bgState !== 'function' || typeof leftNow !== 'function') return;
+  try {
+    Object.assign(I18N.es, { tp_pct: '{pct} %', tp_pct_lt1: '<1 %' });
+    Object.assign(I18N.en, { tp_pct: '{pct} %', tp_pct_lt1: '<1 %' });   // el formato en inglés espera el voto de Wil (spec 6v8.1 fila 35, punto 4)
+  } catch (e) {}
+
+  const $i = id => document.getElementById(id);
+  const QUIETO = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let antes = null;   // la pestaña del render anterior: las barritas crecen solo al ENTRAR a Tu plata
+
+  // el porcentaje de la fila (votos de Wil, 14 nov 07:39:08Z, 07:39:47Z y 07:42:12Z)
+  function pct(monto, inc){
+    const m = Math.max(0, Math.round(monto)), n = Math.floor((200 * m + inc) / (2 * inc));
+    return m > 0 && n === 0 ? t('tp_pct_lt1') : t('tp_pct', { pct: n });
+  }
+  window.TP_PCT = pct;   // lo leen las pruebas
+
+  function tipo(b){
+    const a = b.dataset.action, sc = b.dataset.scroll;
+    if (a === 'settings' && b.dataset.f === 'sSal') return 'inc';
+    if (a === 'ess') return 'ess';
+    if (a === 'month' || a === 'budget' || a === 'pays') return 'debt';
+    if (sc === 'fundProg') return 'fund';
+    if (sc === 'yearlyCard') return 'yr';
+    if (b.id === 'bgMore') return 'G';
+    return null;
+  }
+
+  // la fila «Lo básico»: la frase de lo que te queda de lo básico, solo con un gasto anotado (Wil, 14 nov 07:25:58Z)
+  function filaBasico(po){
+    const fila = po.querySelector(':scope > button.row-btn[data-action="ess"]');
+    if (!fila || fila.querySelector('.tp-ess')) return;
+    const B = bgState(); if (!B.card) return;
+    if (money(B.X) === money(B.M)) return;   // sin gasto anotado: la fila como hoy
+    const caja = document.createElement('span'); caja.className = 'tp-ess';
+    const s = document.createElement('small'); s.className = 'tp-ess-t';
+    s.innerHTML = B.X < 0 ? `<strong>${pfSigned(B.X)}</strong> ${t('bg_over_of', { amount: money(B.M) })}` : t('bg_left_of', { left: money(B.X), amount: money(B.M) });
+    caja.appendChild(s); fila.appendChild(caja); fila.classList.add('tp-ess-fila');
+    const ajusta = () => { const a = fila.querySelector('.amt'), n = fila.querySelector('.name'); if (!a || !n) return; const w = a.getBoundingClientRect().right - n.getBoundingClientRect().left; if (w > 0) caja.style.setProperty('--tp-ess-w', w.toFixed(1) + 'px'); };
+    ajusta(); requestAnimationFrame(ajusta);
+  }
+
+  // lo pagado y lo apartado de las filas partidas, de los datos (moneyTop hace la misma cuenta para pintarlas)
+  function partida(k, total){
+    if (k === 'debt') { const mp = monthPayments(); const p = Math.round(mpSplit(mp).paid); return [p, total - p]; }
+    if (k === 'fund') { const since = localISO(paydays().last), a = fundLog().filter(x => x.amount > 0 && x.date >= since).reduce((u, x) => u + x.amount, 0), r = Math.round(Math.min(a, total)); return [r, total - r]; }
+    return null;
+  }
+
+  function barritas(po, entra){
+    const p = monthParts(), inc = p.inc;
+    if (!(inc > 0) || po.querySelector('.tp-q')) return;
+    const BS = bgState(), LN = leftNow();
+    const filas = [...po.querySelectorAll(':scope > button.row-btn')];
+    const monto = { ess: p.ess, debt: p.debt, fund: p.fund, yr: p.yr, G: Math.round(BS.G || 0) };
+    const grupos = []; let llega = null;
+    filas.forEach(b => { const k = tipo(b); if (!k) return; if (k === 'inc') { llega = b; return; } const g = grupos.find(x => x.k === k); if (g) g.bs.push(b); else grupos.push({ k, bs: [b] }); });
+    const pasos = []; let q = 0;
+    for (const g of grupos) {
+      let partes = g.bs.map(() => 0); partes[partes.length - 1] = monto[g.k] || 0;
+      if (g.bs.length === 2) { const pr = partida(g.k, monto[g.k] || 0); if (pr) partes = pr; }
+      g.bs.forEach((b, j) => { q += partes[j]; pasos.push({ b, m: partes[j] }); });
+    }
+    if (Math.abs(inc - q - LN) > 0.5) { console.error('Tu plata, barritas: las filas (' + q + ') no dan lo que te llega menos lo que te queda (' + (inc - LN) + ')'); return; }
+    po.classList.add('tp-barras');
+    const todos = (llega ? [{ b: llega, m: inc }] : []).concat(pasos), paso = Math.min(110, 360 / Math.max(1, todos.length - 1));   // el último arranca a los 480 ms como mucho: todo termina antes de 0,9 s
+    const mover = entra && !QUIETO();
+    todos.forEach((x, i) => {
+      const s = document.createElement('span'); s.className = 'tp-q'; s.setAttribute('aria-hidden', 'true');
+      const a = Math.min(1, Math.max(0, x.m) / inc); s.dataset.a = a.toFixed(5);
+      if (a > 0) { const r = document.createElement('i'); r.className = 'tp-q-r'; r.style.width = (a * 100).toFixed(3) + '%';
+        if (mover) { r.style.transform = 'scaleX(0)'; r.style.transition = 'transform 420ms cubic-bezier(.2,.7,.2,1) ' + Math.round(120 + i * paso) + 'ms'; requestAnimationFrame(() => requestAnimationFrame(() => { r.style.transform = 'scaleX(1)'; })); }
+        s.appendChild(r); }
+      x.b.appendChild(s);
+      // con la frase de lo básico, la barrita va entre el nombre y la frase
+      const fr = x.b.querySelector('.tp-ess small.tp-ess-t');
+      if (fr) { x.b.classList.add('tp-q-sobre'); s.style.bottom = Math.round(x.b.offsetHeight - fr.offsetTop + 9) + 'px'; }
+      const pc = document.createElement('b'); pc.className = 'tp-pct'; pc.textContent = pct(x.m, inc); pc.dataset.m = String(Math.round(x.m));
+      pc.style.bottom = ((parseFloat(s.style.bottom) || 0) - 6) + 'px';
+      // para el lector de pantalla: después del monto y antes de la frase (va con position:absolute; a la vista no cambia nada)
+      const blo = fr ? fr.closest('.tp-ess') : null; if (blo && blo.parentElement === x.b) x.b.insertBefore(pc, blo); else x.b.appendChild(pc);
+      // «1000 %» o más mide más que los 44 px del lugar: el riel de esa fila se acorta para dejar 8 px (como la maqueta, reac.js, 08:44Z)
+      const wpc = pc.getBoundingClientRect().width; if (wpc > 44.5) s.style.right = Math.ceil(wpc + 8) + 'px';
+    });
+  }
+
+  function run(){
+    const enTab = typeof tab !== 'undefined' && tab === 'savings', entra = antes !== 'savings';
+    antes = typeof tab !== 'undefined' ? tab : null;
+    if (!enTab) return;
+    const po = $i('payOrder'); if (!po) return;
+    // el recorrido del PRO (TIPS.pro) ilumina #bgCard y sus cajitas: mientras corre, el bloque se ve como en la v7.114
+    const tourPro = tourTb === 'pro';
+    const bc = $i('bgCard'); if (bc) { bc.classList.toggle('tp-fuera', !tourPro); const pe = bc.nextElementSibling; if (pe && pe.classList.contains('pf-paste')) pe.classList.toggle('tp-fuera', !tourPro); }
+    // sin gastos del año el bloque se queda: es la única entrada. Tampoco se esconde si «Tu mes» no trae su fila (todos pagados este mes, sin «al mes»)
+    const yc = $i('yearlyCard'); if (yc) yc.classList.toggle('tp-fuera', !!S.yearly.length && !!po.querySelector(':scope > .row-btn[data-scroll="yearlyCard"]'));
+    // el paso «Tu mes» del recorrido de Tu plata (ct_mn2) dice «…es lo que te queda» e ilumina #payOrder: mientras corre, la fila se ve como en la v7.114
+    const tot = $i('mnTot'); if (tot) tot.classList.toggle('tp-fuera', tourTb !== 'savings');
+    filaBasico(po);
+    barritas(po, entra);
+  }
+  const correr = () => { try { run(); } catch (e) { setTimeout(() => { throw e; }); } };
+  let tourTb = '';
+  if (typeof startTour === 'function' && typeof endTour === 'function') {
+    const st = startTour, et = endTour;
+    startTour = function(tb){ tourTb = tb === 'pro' || tb === 'savings' ? tb : ''; return st.apply(this, arguments); };
+    endTour = function(){ const r = et.apply(this, arguments); if (tourTb) { tourTb = ''; correr(); } return r; };
+  }
+  // al cambiar el ancho de la pantalla (girar el teléfono, pantalla dividida) la frase de lo básico, las barritas y los porcentajes se miden otra vez
+  let rzTp = 0;
+  addEventListener('resize', () => { cancelAnimationFrame(rzTp); rzTp = requestAnimationFrame(() => { try {
+    if (typeof tab === 'undefined' || tab !== 'savings') return; const po = $i('payOrder'); if (!po) return;
+    po.querySelectorAll('.tp-q,.tp-pct,.tp-ess').forEach(e => e.remove()); po.querySelectorAll('.tp-q-sobre,.tp-ess-fila').forEach(e => e.classList.remove('tp-q-sobre', 'tp-ess-fila')); po.classList.remove('tp-barras');
+    filaBasico(po); barritas(po, false); } catch (e) { setTimeout(() => { throw e; }); } }); });
+  (window.__v8runs = window.__v8runs || []).push(correr);   // 06-render-al-momento.js lo corre al terminar render()
+
+  // ---- la hoja de «Lo básico» con el PRO: copia de los nodos ya pintados de #bgCard; cada toque pasa al original escondido
+  function fila(src, nombre, monto, cls, abajo){
+    return `<button class="row-btn ${cls || ''}" data-tp-src="${src}"><div class="name">${nombre}</div><div class="amt">${monto}</div><span class="chev" aria-hidden="true">›</span>${abajo ? `<span class="tp-sub">${abajo}</span>` : ''}</button>`;
+  }
+  function hojaBasico(){
+    const bc = $i('bgCard'); if (!bc) return false;
+    const B = bgState();
+    let h = `<h3>${t('bg_title')}</h3>`;
+    const hint = bc.querySelector('.bg-hint'); if (hint) h += hint.outerHTML;
+    let filas = '';
+    bc.querySelectorAll('.bg-caj > button.cajita').forEach(c => {
+      const k = c.cloneNode(true), eb = k.querySelector('.eyebrow'), num = k.querySelector('.num'), sub = k.querySelector('.sub');
+      const bar = sub ? sub.querySelector('.bg-b') : null; if (bar) bar.remove();
+      const gid = c.dataset.g, g = gid ? B.grp.find(x => x.id === gid) : null;
+      let debajo = bar ? bar.outerHTML : '';
+      const subTxt = sub ? sub.innerHTML.trim() : '';
+      const igual = g && g.a > 0 && money(g.r) === money(g.a);   // «de ₡X» solo cuando es distinto de lo que le queda
+      if (subTxt && !igual) debajo += `<small>${subTxt}</small>`;
+      filas += fila('#' + c.id, `<span class="tp-gn">${eb ? eb.innerHTML : ''}</span>`, num ? num.innerHTML : '', gid ? 'tp-g' : 'tp-edit', debajo);
+    });
+    ['#bgOther', '#bgAll'].forEach(sel => { const o = bc.querySelector(sel); if (!o) return; const k = o.cloneNode(true); k.removeAttribute('id'); k.removeAttribute('data-action'); k.setAttribute('data-tp-src', sel); filas += k.outerHTML; });
+    if (filas) h += `<div class="tp-rows">${filas}</div>`;
+    const dz = bc.querySelector('.doors'); if (dz) { const k = dz.cloneNode(true); k.querySelectorAll('[data-action]').forEach(b => { b.setAttribute('data-tp-src', '#bgCard .doors [data-action="' + b.dataset.action + '"]'); b.removeAttribute('data-action'); }); h += k.outerHTML; }
+    openSheet(h, { k: 'tpbg', f: hojaBasico });
+    return true;
+  }
+
+  // ---- lo que se agrega a hojas de la app que ya existen
+  function agregarEnHoja(){
+    const body = $i('sheetBody'), sh = $i('sheet'); if (!body || !sh || !sh.classList.contains('open')) return;
+    const k = typeof SHCUR !== 'undefined' && SHCUR ? SHCUR.k : null;
+    // «Gastos del año» (shYrList): arriba, lo de apartar al mes; abajo, «+ Agregar un gasto del año» (el botón de #yearlyCard, que se esconde)
+    if (k === 'yrlist' && !body.querySelector('.tp-yr')) {
+      const yc = $i('yearlyCard'); if (!yc) return;
+      const h3 = body.querySelector('h3'), caj = yc.querySelector('#yearlyCaj'), h2 = yc.querySelector('h2'), add = yc.querySelector('button.add');
+      const top = document.createElement('div'); top.className = 'tp-yr';
+      if (h2) { const pp = document.createElement('p'); pp.className = 'hint'; pp.textContent = h2.textContent; top.appendChild(pp); }
+      if (caj) { const c = caj.cloneNode(true); c.removeAttribute('id'); top.appendChild(c); }
+      if (h3) h3.after(top);
+      if (add) { const b = add.cloneNode(true); b.removeAttribute('data-action'); b.removeAttribute('data-id'); b.setAttribute('data-tp-src', '#yearlyCard button.add'); b.classList.add('tp-yr-add'); body.appendChild(b); }
+    }
+    // «Lo básico» sin el PRO (shEss): «Lo que anotaste ›» de #bgCard, que se esconde, va debajo de la frase
+    if (k == null && body.querySelector('#eEss') && !body.querySelector('.tp-all')) {
+      const o = document.querySelector('#bgCard #bgAll'); if (!o) return;
+      const c = o.cloneNode(true); c.removeAttribute('id'); c.removeAttribute('data-action'); c.setAttribute('data-tp-src', '#bgCard #bgAll'); c.classList.add('tp-all');
+      const w = document.createElement('div'); w.className = 'tp-rows tp-all-w'; const eb = document.querySelector('#bgCard > .eyebrow'); if (eb) w.appendChild(eb.cloneNode(true)); w.appendChild(c);
+      const b = body.querySelector('p.body'); (b ? b.after(w) : body.querySelector('h3').after(w));
+    }
+  }
+  const mo = new MutationObserver(() => { try { agregarEnHoja(); } catch (e) { setTimeout(() => { throw e; }); } });
+  const arrancar = () => { const b = $i('sheetBody'); if (b) mo.observe(b, { childList: true }); else setTimeout(arrancar, 200); };
+  arrancar();
+
+  // ---- los toques (en captura, antes del manejador de la app)
+  document.addEventListener('click', ev => {
+    const el = ev.target.closest ? ev.target.closest('[data-tp-src],[data-action="ess"],[data-action="bg-go"],[data-scroll="yearlyCard"],[data-scroll="bgCard"]') : null;
+    if (!el) return;
+    const para = () => { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); };
+    if (el.dataset.tpSrc) { const o = document.querySelector(el.dataset.tpSrc); para(); if (o) o.click(); return; }
+    if ((el.dataset.action === 'ess' || el.dataset.action === 'bg-go' || el.dataset.scroll === 'bgCard') && typeof pfReady === 'function' && pfReady()) {
+      // la app baja a #bgCard dentro de Tu plata (bgGo); aquí #bgCard ya no se ve: abre la hoja con sus nodos
+      para(); if (typeof tourI === 'number' && tourI >= 0) endTour(); if (tab !== 'savings') { tab = 'savings'; render(); } hojaBasico(); return;
+    }
+    // sin el PRO listo, «Otros» y «Lo que te pasaste» (data-scroll=bgCard) bajaban a #bgCard, que ya no se ve: abren la hoja de lo básico de la app (shEss, con «Lo que anotaste ›»)
+    if (el.dataset.scroll === 'bgCard' && typeof shEss === 'function') { para(); if (typeof tourI === 'number' && tourI >= 0) endTour(); if (tab !== 'savings') { tab = 'savings'; render(); } shEss(); return; }
+    // «Gastos del año» abre su lista, salvo en Tu plata con el bloque a la vista (sin la fila en «Tu mes» el bloque se queda y la app baja a él)
+    const ycv = $i('yearlyCard'), ycVe = tab === 'savings' && ycv && !ycv.classList.contains('tp-fuera');
+    if (el.dataset.scroll === 'yearlyCard' && S.yearly.length && !ycVe) { para(); if (typeof tourI === 'number' && tourI >= 0) endTour(); if (sheetOpen()) closeSheet(true); if (tab !== 'savings') { tab = 'savings'; render(); } shYrList(); return; }
+  }, true);
+  window.__tuPlata = { hojaBasico, run };
   correr();
 })();
 /*v8:js:fin*/
