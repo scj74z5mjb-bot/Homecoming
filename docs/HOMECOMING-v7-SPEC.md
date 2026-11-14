@@ -5582,6 +5582,14 @@ Antes, el tamaño del número se elegía midiendo en canvas, que no toma en cuen
 - Prueba `v8/horascabe.cjs`: 44 cifras (con 1,021 h) a 9 anchos, de día y de noche. La tinta del número queda dentro de su columna, de la sección y de la pantalla, en un renglón. 792 de 792; el margen más chico es 1,6 px a 320. Con `MUTANTE=1` (la medida en canvas), 702 de 792.
 - No comprobado con SF Pro en el iPhone: la letra es la PJS de la app, igual en todos lados.
 
+### 6v8.19 · Un doble clic no guarda dos veces (14 nov; pruebas adversariales de la v8, H3)
+Antes, con ratón o trackpad, un doble clic en «Anotar el pago», «Agregar deuda», un gasto del año nuevo o «Anotar a mano» guardaba dos veces. La deuda nueva contaba doble en el total y en las horas. Pasaba porque `closeSheet()` deja el botón vivo 400 ms mientras la hoja baja.
+- **Regla:** antes del despachador de la app, se aplican dos reglas:
+  1. un toque dentro de una hoja que ya se está cerrando no hace nada;
+  2. el mismo botón de guardar (misma `data-action`: pagos, deudas, gastos del año, PRO, plata extra, ahorro, lo básico, Ajustes, respaldo, Armá tu plan) no se acepta otra vez antes de 700 ms.
+- Sin texto nuevo; ninguna cifra cambia. Capa `v8/js/26-doble-clic.js`.
+- Prueba `v8/dobleclic.cjs` en cuatro casos: deuda, gasto del año, «Anotar a mano» y «Ya pagué». Cada caso se prueba con doble clic, con dos toques a 100 ms, con un solo toque y con dos guardados separados por 800 ms, que tienen que guardar 2. 17 de 17. Con `MUTANTE=1`, 13 de 17.
+- No comprobado en iPhone: con el dedo, la ronda adversarial no logró duplicar en Chromium.
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
