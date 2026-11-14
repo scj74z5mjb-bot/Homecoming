@@ -17,7 +17,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ['CHROME'])
         for X in [290000, 250000, 150000]:
-            ds = [dict(id='d0', onb=False, name='Visa Roja', type='loan', balance=317000, apr=36, min=10000, due=15, ins=0)]
+            ds = [dict(id='d0', onb=False, name='Tarjeta Roja', type='loan', balance=317000, apr=36, min=10000, due=15, ins=0)]
             ctx, pg = await E.abrir(b, E.estado(ds, [], 50000, 'snowball'), '2026-10-14')
             await E.ya_pague(pg, 'd0', 25000); await E.extra(pg, 'd0', X)
             st = json.loads(await pg.evaluate(E.LEER, E.KEY)); fila = await pg.evaluate(FILA); m_oct = await pg.evaluate(MES)

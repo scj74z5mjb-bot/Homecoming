@@ -8,7 +8,7 @@ s = importlib.util.spec_from_file_location('ca', os.path.join(os.path.dirname(os
 exec(compile(open(s.origin, encoding='utf8').read().replace('asyncio.run(main())', ''), s.origin, 'exec'), C.__dict__)
 X = next(x for x in json.load(open(os.environ['ARCH'])) if x['k'] == 97); BASE = X['est']
 JS = r"""([seed,N])=>{let a=seed>>>0;const R=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};
- const ri=(x,y)=>x+Math.floor(R()*(y-x+1)),ch=L=>L[Math.floor(R()*L.length)],nm=['Visa Roja','Banco Azul','Moto Verde','Casa Gris'];
+ const ri=(x,y)=>x+Math.floor(R()*(y-x+1)),ch=L=>L[Math.floor(R()*L.length)],nm=['Tarjeta Roja','Banco Azul','Moto Verde','Casa Gris'];
  const sum=rows=>rows.reduce((t,x)=>t+(x.paid?x.amount:x.amount+(x.part||0)),0);
  const out={casos:0,sobre:0,sobre_sin_extra:0,sobre_por_extra:0,a_sugerida:0,sobre_sugerida:0,ej:[],ej_av:[],ej_sug:[],por_metodo:{snowball:[0,0],avalanche:[0,0]}};
  for(let k=0;k<N;k++){const n=ri(2,4),met=R()<0.7?'snowball':'avalanche';

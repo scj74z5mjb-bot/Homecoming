@@ -14,6 +14,6 @@ async def main():
         r = await pg.evaluate("()=>{const t=targetDebt(),x=extraTarget(),mt=moreTo(S.debts,S.budget,S.method);return {meta:t&&t.name,extra:x&&x.name,loDeMas:mt.map(i=>S.debts[i].name),hoy:S.debts.map(d=>d.name+' '+d.balance)}}")
         await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(300)
         txt = await pg.evaluate("()=>document.querySelector('#view')?document.querySelector('#view').innerText.replace(/\\s+/g,' '):document.body.innerText.replace(/\\s+/g,' ')")
-        i = txt.find('Visa Roja'); r['deudas'] = txt[:700]
+        i = txt.find('Tarjeta Roja'); r['deudas'] = txt[:700]
         print(json.dumps(r, ensure_ascii=False, indent=1)); await ctx.close(); await b.close()
 asyncio.run(main())

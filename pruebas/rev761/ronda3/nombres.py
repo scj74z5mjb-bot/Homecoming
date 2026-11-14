@@ -19,7 +19,7 @@ while True:
     except OSError: continue
 threading.Thread(target=srv.serve_forever, daemon=True).start(); BASE = f'http://127.0.0.1:{port}'
 HOY, YM = '2026-10-14', '2026-10'
-NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde', 'Casa Gris']
+NOMBRES = ['Tarjeta Roja', 'Banco Azul', 'Moto Verde', 'Casa Gris']
 
 def r0(x): return int(D(str(x)).quantize(D(1), rounding='ROUND_HALF_UP'))
 def generar(rng):

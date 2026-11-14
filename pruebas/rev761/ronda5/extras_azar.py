@@ -24,7 +24,7 @@ while True:
     try: srv = ThreadingHTTPServer(('127.0.0.1', port), functools.partial(H, directory=CARPETA)); break
     except OSError: continue
 threading.Thread(target=srv.serve_forever, daemon=True).start(); BASE = f'http://127.0.0.1:{port}'
-YM = '2026-10'; NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde']
+YM = '2026-10'; NOMBRES = ['Tarjeta Roja', 'Banco Azul', 'Moto Verde']
 FILAS = "()=>monthPayments().map(x=>({id:x.d.id,gone:!!x.d.gone,amount:x.amount,paid:!!x.paid}))"
 MES_FIN = "()=>{const P=plan(),e=planEndQ(S.debts,S.budget,S.method,P,monthPayments());return e.m+e.sh}"
 # v7.116 · spec 6by.4 punto 5: también se anotan los intereses del plan y el final del mes 1 (solo se imprimen; n4_f3.py los compara con la v7.115)
