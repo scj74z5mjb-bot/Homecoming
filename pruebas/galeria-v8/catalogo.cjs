@@ -45,9 +45,9 @@ const hoja = (id, nombre, js, o = {}) => V.push(Object.assign({ id, grupo: o.gru
 // «Anotar» de la barra (6v8.1 fila 26)
 hoja('anotar', '«¿Qué querés anotar?» (Anotar, en la barra)', "document.querySelector('nav [data-lg-anotar]').click()", { cubre: ['anotar'] });
 // Hoy
-hoja('month', 'Pagos de este mes', 'shMonth()', { cubre: ['shMonth', 'pant:month'] });
-hoja('total', 'Lo que debés, deuda por deuda', 'shTotal()', { cubre: ['shTotal', 'pant:total'] });
-hoja('perday', 'Por día', 'shPerDay()', { aplica: 'S.essentials>0', cubre: ['shPerDay'] });
+hoja('month', 'Pagos de este mes', 'shMonth()', { aplica: 'monthPayments().length>0', cubre: ['shMonth', 'pant:month'] });
+hoja('total', 'Lo que debés, deuda por deuda', 'shTotal()', { aplica: D0, cubre: ['shTotal', 'pant:total'] });
+hoja('perday', 'Por día', 'shPerDay()', { aplica: 'S.essentials>0&&dayAmount()>0', cubre: ['shPerDay'] });
 hoja('move', 'Qué podés mover', 'shMove()', { cubre: ['shMove'] });
 hoja('ess', 'Lo básico', 'shEss()', { cubre: ['shEss'] });
 hoja('way', 'Cuánto llevás del camino', 'shWay()', { cubre: ['shWay'] });
@@ -65,11 +65,12 @@ hoja('payall', '«¿Pagaste todo lo de … este mes?» (Ya pagué con menos del 
   } });
 hoja('yp', '«¿Ya pagaste?» (las filas del mes)', 'shYp()', { aplica: 'typeof ypRows==="function"&&ypRows().rows.length>0', cubre: ['shYp'] });
 hoja('extra', 'Anotar un pago extra', 'shExtra()', { aplica: D0, cubre: ['shExtra'] });
-hoja('whatif', '¿Y si…?', 'shWhatIf()', { aplica: D0, cubre: ['shWhatIf', 'pant:whatif'] });
+hoja('whatif', '¿Y si…?', 'shWhatIf()', { cubre: ['shWhatIf', 'pant:whatif'] });
 hoja('cal', 'Recordármelo en el calendario', 'shCal()', { cubre: ['shCal'] });
 hoja('inst', 'Instalar la app', 'shInst()', { cubre: ['shInst'] });
 // Deudas
 hoja('debt-1', 'Una deuda (la primera)', 'shDebt(S.debts[0].id)', { en: 'debts', aplica: 'S.debts.length>0', cubre: ['shDebt', 'pant:debt'] });
+hoja('debt-new', 'Nueva deuda (+ Agregar una deuda)', 'shDebt()', { en: 'debts' });
 hoja('debt-tarjeta', 'Una deuda: tarjeta', "shDebt(S.debts.find(d=>d.type==='card').id)", { en: 'debts', aplica: "S.debts.some(d=>d.type==='card')" });
 hoja('debt-poliza', 'Una deuda: préstamo con póliza', "shDebt(S.debts.find(d=>d.type==='loan'&&d.ins>0).id)", { en: 'debts', aplica: "S.debts.some(d=>d.type==='loan'&&d.ins>0)" });
 hoja('debt-cuotas', 'Una deuda: compra a cuotas', "shDebt(S.debts.find(d=>d.type==='cuotas').id)", { en: 'debts', aplica: "S.debts.some(d=>d.type==='cuotas')" });
@@ -77,7 +78,7 @@ hoja('hist', 'Historial de pagos de una deuda', 'shHist(S.payments.length?S.paym
 hoja('dcol', 'Color de una deuda', 'shDCol(S.debts[0].id)', { en: 'debts', aplica: 'S.debts.length>0', cubre: ['shDCol'] });
 hoja('cuotas', 'Tus cuotas', 'shCuotas()', { en: 'debts', aplica: "S.debts.some(d=>d.type==='cuotas')", cubre: ['shCuotas', 'pant:cuotas'] });
 hoja('budget', 'Cuánto pago al mes', 'shBudget()', { en: 'debts', cubre: ['shBudget'] });
-hoja('pays', 'Cuánto va a cada deuda (Tus pagos)', 'shPays()', { en: 'debts', aplica: D0, cubre: ['shPays', 'pant:pays'] });
+hoja('pays', 'Tus pagos (los anotados)', 'shPays()', { en: 'debts', aplica: 'paysSorted().length>0', cubre: ['shPays', 'pant:pays'] });
 hoja('why', '¿Cuál me conviene? (bola de nieve o avalancha)', 'shWhy()', { en: 'debts', cubre: ['shWhy'] });
 // Tu plata
 hoja('ing', 'Lo que te llega al mes', 'shIng(false)', { en: 'savings', cubre: ['shIng', 'pant:ing', 'set:sal'] });
@@ -92,8 +93,8 @@ hoja('pro', 'Presupuesto PRO', 'shPro()', { en: 'savings', cubre: ['shPro', 'pan
 hoja('bgsplit', 'Cuánto va a cada grupo (PRO)', 'shBgSplit()', { en: 'savings', aplica: 'pfReady()', cubre: ['shBgSplit', 'pant:bgsplit'] });
 hoja('bgcolor', 'Color y emoji de un grupo (PRO)', 'shBgSplit();shBgColor(bgDraft[0].id)', { en: 'savings', aplica: 'pfReady()', cubre: ['shBgColor'] });
 hoja('bggroup', 'Un grupo del PRO (Casa)', "shBgGroup('casa')", { en: 'savings', aplica: 'bgState().ok', cubre: ['shBgGroup', 'pant:bg'] });
-hoja('bglist', 'Gastos anotados (PRO)', "shBgList('all')", { en: 'savings', aplica: 'proOn()&&S.pro.g&&S.pro.g.length>0', cubre: ['shBgList', 'pant:bgl'] });
-hoja('gasto', 'Un gasto anotado (PRO)', 'shGasto(S.pro.g[0].id)', { en: 'savings', aplica: 'proOn()&&S.pro.g&&S.pro.g.length>0', cubre: ['shGasto'] });
+hoja('bglist', 'Gastos anotados (PRO)', "shBgList('all')", { en: 'savings', aplica: 'S.pro&&S.pro.g&&S.pro.g.length>0', cubre: ['shBgList', 'pant:bgl'] });
+hoja('gasto', 'Un gasto anotado (PRO)', 'shGasto(S.pro.g[0].id)', { en: 'savings', aplica: 'S.pro&&S.pro.g&&S.pro.g.length>0', cubre: ['shGasto'] });
 hoja('hand', 'Anotar un gasto a mano (PRO)', 'shHand()', { en: 'savings', aplica: 'proOn()', cubre: ['shHand'] });
 hoja('paste', 'Pegar lo del banco (PRO)', 'shPaste()', { en: 'savings', aplica: 'proOn()&&typeof SW_PEGAR!=="undefined"&&SW_PEGAR', cubre: ['shPaste'] });
 hoja('quin', 'La quincena (PRO)', 'shQuin()', { en: 'savings', aplica: 'proOn()&&!!proQuin()', cubre: ['shQuin'] });
@@ -155,7 +156,7 @@ for (let i = 0; i <= 6; i++) V.push({ id: 'wiz-' + i, grupo: 'Armá tu plan', no
   pasos: async (pg) => {
     await pg.evaluate(() => wizOpen()); await pg.waitForTimeout(500);
     for (let k = 0; k < i; k++) {
-      const r = await pg.evaluate(() => { if (!wiz) return 'Armá tu plan se cerró'; const vis = q => [...document.querySelectorAll('#view [data-action=' + q + ']')].find(x => x.checkVisibility()); const b = vis('wiz-next') || vis('wiz-choose') || vis('wiz-finish'); if (!b) return 'sin «Siguiente» ni «Por …»'; if (b.dataset.action === 'wiz-finish') return { no: 'Armá tu plan tiene menos pasos con estos datos' }; b.click(); return true; });
+      const r = await pg.evaluate(() => { if (!wiz) return 'Armá tu plan se cerró'; const vis = q => [...document.querySelectorAll('#view [data-action=' + q + ']')].find(x => x.checkVisibility()); const b = vis('wiz-next') || vis('wiz-choose') || vis('wiz-finish'); if (!b) return { no: 'Armá tu plan se queda en este paso sin botón para seguir (con deudas en cero: «no hay plan que armar»)' }; if (b.dataset.action === 'wiz-finish') return { no: 'Armá tu plan tiene menos pasos con estos datos' }; b.click(); return true; });
       if (r !== true) return r; await pg.waitForTimeout(600);
     }
     return await pg.evaluate(() => !!wiz || 'Armá tu plan se cerró');

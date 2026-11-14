@@ -103,7 +103,6 @@ def main():
     plantilla = open(os.path.join(AQUI, 'pagina.html'), encoding='utf-8').read()
     out = plantilla.replace('/*DATOS*/null', json.dumps(datos, ensure_ascii=False).replace('</', '<\\/'))
     open(os.path.join(dirp, 'index.html'), 'w', encoding='utf-8').write(out)
-    unicas = sum(1 for t in teselas if 'img' not in t and 's' in t and 'igual' not in t)
     print(f'{len(teselas)} teselas · {sum(1 for t in teselas if "igual" in t)} iguales a otra · {len(pliegos)} pliegos · {bytes_total / 1e6:.1f} MB · {dirp}/index.html')
 
 if __name__ == '__main__':

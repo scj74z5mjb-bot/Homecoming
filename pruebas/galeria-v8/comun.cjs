@@ -45,7 +45,7 @@ async function abrir(br, { datos, crudo, tema, escala = 1, avisos = false }) {
 async function reiniciar(pg, pestana = 'today') {
   await pg.evaluate(tab => {
     try { if (typeof tourI === 'number' && tourI >= 0) endTour(); } catch (e) {}
-    try { if (document.querySelector('#confirm.open') && typeof confirmResolve === 'function') confirmResolve(false); } catch (e) {}
+    try { if (document.querySelector('#confirm.open')) { const n = document.getElementById('confirmNo'); if (n) n.click(); } } catch (e) {} // confirmResolve(false) no cierra el cuadro: se toca «Cancelar»
     try { closeSheet(true); } catch (e) {}
     try { wiz = null; } catch (e) {} try { setScr = null; } catch (e) {}
     try { localStorage.removeItem('homecoming.v7.proto.wiz'); localStorage.removeItem('homecoming.v7.proto.wizPausa'); } catch (e) {}
