@@ -17,8 +17,8 @@ Sacado de la fuente: `PASE-V8.md` (filas 1 a 33, 07:27Z), el git de las ramas `c
 | Deudas «El camino a casa» (31) | sí | sí (f0d59549, ed24f82d) | camino.cjs | «Falta medir casos raros» del orden |
 | Cuotas en el camino (32) | sí | sí (ea158543) | cuotaspagado.cjs 228 de 228 | nada |
 | «¿Y si…?» «Deslizar y ver» + tope (33) | sí (07:05Z y 07:25Z) | sí, constructor 2 (76d35dd0, antes del voto del tope) | no encontré prueba propia todavía | nada; la escala del salto no la votó |
-| Tu plata «Barritas con porcentaje» | sí (07:01Z) | no | prueba de la maqueta en verde; revisión corriendo | reglas del porcentaje (faltan votar) |
-| Revisar mi plan paso a paso | no | no | maqueta: 32 reglas en verde; revisión corriendo | su tarjeta (llega hoy) |
+| Tu plata «Barritas con porcentaje» | sí, con sus reglas (07:01–07:42Z) | no | prueba de la maqueta en verde; se repite con los votos | el inglés de «<1 %» y «36 %» |
+| Revisar mi plan paso a paso | sí, «El plan primero» (07:39Z) | no (fila 34 cuando pase la 2.ª revisión) | maqueta: 32 reglas en verde | nada |
 | Hoy (reacomodo) | no | solo Vidrio | — | tanda con dos propuestas (agente corriendo) |
 | Progreso (reacomodo) | no | solo Vidrio | — | misma tanda |
 | Ajustes | en grupos sí (22); reacomodo no | grupos sí | sí | misma tanda |

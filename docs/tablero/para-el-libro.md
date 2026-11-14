@@ -840,3 +840,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:30:18Z (cmsg_0133ZathTTJuAGqCPyYETvPGGpHcVfJkTFSoShbP9kpVjX): «haz un policy de terms and conditions» (P139).
 - 07:30:33Z (cmsg_0133ZathTTJuAGqCPyYETvPGMtBhvZp6btZ33L2fMYqQzu): «que tanto se puede avanzar para tener la beta lista»
 - 07:31:06Z (cmsg_0133ZathTTJuAGqCPyYETvPGUQeEbAUmiWGXH1zSXNd8h2): «quita cualquier limite de agents»
+- 07:39:08Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGTYg4nB1hbDiw8qiw3UnGhC, porcentaje con muy poca plata): «<1 %» (la recomendada). P045.
+- 07:39:37Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG1u36QoVH2bmGzP9g6GfSq8, «Revisar mi plan paso a paso»): «El plan primero» (la recomendada). P045.
+- 07:39:47Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG9W56rWnNyd12sjUhYX5CYW, porcentaje que pasa de lo que te llega): «El porcentaje real» (la recomendada). P045.
+- 07:42:12Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGV5ExxqmJ4NiMAedBn8yk18, cómo se escribe el porcentaje): «Como lo voté: <1 % y 36 %» (NO era la recomendada; la app queda con dos formas). P045.
