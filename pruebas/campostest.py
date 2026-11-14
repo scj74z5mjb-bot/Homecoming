@@ -288,11 +288,19 @@ async def main():
       allerr+=errs; await ctx.close()
 
     # a14 · el día de pago con decimales se redondea igual en todas partes (R8-05)
+    # v7.116 · 6bu.19 (b1-3): «15,5» ya no se guarda como 16: sale day_range en el toast (6bu.2 c) y el día, el próximo pago y el .ics quedan como antes
     if quiero('a14'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
+      LEER14="()=>[S.payday,paydays().next.getDate(),((remindersICS()||'').match(/DTSTART:[0-9T]+/g)||[]).join(' ')]"
+      antes14=await pg.evaluate(LEER14)
+      for _ in range(40):   # que no quede en el toast el aviso de un logro del ejemplo
+        if not await pg.evaluate("()=>{const e=document.getElementById('toast');return !!(e&&e.classList.contains('on'))}"): break
+        await pg.wait_for_timeout(250)
       await pg.evaluate("shSettings('sPay')"); await pg.wait_for_timeout(300); await pg.fill('#sPay','15,5'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300)
-      R['a14']=await pg.evaluate("[S.payday,paydays().next.getDate(),/DTSTART:\\d{6}16T080000/.test(remindersICS()||'')]")
-      assert R['a14'][0]==16 and R['a14'][1]==16 and R['a14'][2],R['a14']
+      aviso14=await pg.evaluate("()=>{const e=document.getElementById('toast');return e&&e.classList.contains('on')?e.textContent.trim():null}")
+      R['a14']={'antes':antes14,'despues':await pg.evaluate(LEER14),'aviso':aviso14}
+      assert antes14[0]!=16 and antes14[2],R['a14']   # control: el ejemplo no trae ya el 16
+      assert R['a14']['despues']==antes14 and aviso14=='El día de pago va del 1 al 31.',R['a14']
       allerr+=errs; await ctx.close()
 
     R['errores_consola']=allerr

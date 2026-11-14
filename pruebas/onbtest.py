@@ -49,7 +49,7 @@ async def main():
         R['demo_loads_sample']=await pg.evaluate("S.debts.length===3&&!document.body.classList.contains('onb-mode')")
         R['plural']=await pg.evaluate("[t('wi_months',{n:1}),t('n_months',{n:1}),t('n_months',{n:11}),(S.lang='en',t('n_months',{n:1})),(S.lang='es','')]")
         R['errors_es']=errs; await ctx.close()
-        # v7.114 · spec 6bo.8 a: «Día de pago» junto a lo que te llega; vacío o raro no deja seguir y dice wz_err_due; «15» sigue y queda en S.payday
+        # v7.114 · spec 6bo.8 a: «Día de pago» junto a lo que te llega; vacío o raro no deja seguir y dice wz_err_due (v7.116 · 6bu.19: day_range); «15» sigue y queda en S.payday
         ctx,pg,errs=await newpage()
         await pg.evaluate("onbData.debt=1000000;onbData.pay=50000;onbStep=4;render()"); await pg.wait_for_timeout(400)
         R['day_field']=await pg.evaluate("document.querySelectorAll('#onbDay').length===1&&document.querySelector('label[for=onbDay]').textContent.trim()===t('f_payday')")
@@ -61,7 +61,9 @@ async def main():
             if await pg.locator('#onbDay').count(): await pg.fill('#onbDay',dia)
             await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(350)
             R['day_rejected'][repr(dia)]=await pg.evaluate("[onbStep,document.getElementById('onbErr').textContent]")
-        R['day_rejected_ok']=all(v[0]==4 and v[1]==err_due for v in R['day_rejected'].values())
+        # v7.116 · 6bu.19 y 116-Q26: la bienvenida deja wz_err_due y dice day_range con el día vacío o fuera de 1–31 (wz_err_due queda para la deuda)
+        DAY_RANGE='El día de pago va del 1 al 31.'
+        R['day_rejected_ok']=all(v[0]==4 and v[1]==DAY_RANGE for v in R['day_rejected'].values())
         R['day_rejected_ok']=R['day_rejected_ok'] and await pg.locator('#onbDay').count()==1
         if await pg.locator('#onbDay').count(): await pg.fill('#onbDay','15')
         await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(500)
