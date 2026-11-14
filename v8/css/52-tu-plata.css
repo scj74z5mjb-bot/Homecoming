@@ -1,0 +1,42 @@
+/* spec 6v8.1 fila 35 (PASE fila 35, P045) · Tu plata: «Barritas con porcentaje» sobre «Una sola cuenta». Port de la maqueta votada
+   (tanda5/reacomodo-tu-plata/reac.css, la parte de data-reac="barritas" con data-reac-pct="1"; sin data-reac: va siempre). Solo tokens
+   que ya existen (--accent, --cr-track, --muted, --cr-ink, --cr-ui, --ui). 52-tu-plata.js pone las clases tp-*. */
+
+/* lo que sale de la pantalla sigue en la página, escondido: las filas nuevas tocan el original */
+.tp-fuera{display:none!important}
+
+/* la fila «Lo básico»: la frase en su renglón, del nombre hasta el monto */
+#payOrder .row-btn.tp-ess-fila{flex-wrap:wrap}
+#payOrder .tp-ess{display:block;order:9;flex:0 0 auto;box-sizing:border-box;width:var(--tp-ess-w,100%)}
+#payOrder .tp-ess small.tp-ess-t{display:block;margin-top:4px}
+#payOrder .tp-ess small.tp-ess-t strong{font-weight:600;color:var(--cr-ink)}
+
+/* las barritas: pegadas a su fila (8 px bajo el nombre) y lejos de la siguiente, para que se lea de quién es cada una */
+#payOrder.tp-barras > .row-btn{position:relative;border-color:transparent!important;padding-bottom:14px;margin-bottom:8px}
+#payOrder .tp-q{position:absolute;left:0;right:52px;bottom:0;height:6px;border-radius:999px;background:var(--cr-track);overflow:hidden}
+#payOrder .tp-q .tp-q-r{position:absolute;left:0;top:0;height:100%;min-width:4px;border-radius:999px;background:var(--accent);transform-origin:left center}
+#payOrder.tp-barras #pfOkHint{margin-top:12px!important}
+/* con la frase: nombre, barrita y frase; la fila termina en la frase (la fila separa 12 px sus renglones: la barrita queda a 9 de cada uno) */
+#payOrder.tp-barras > .row-btn.tp-q-sobre{padding-bottom:0}
+#payOrder .tp-q-sobre .tp-ess small.tp-ess-t{margin-top:12px}
+/* el porcentaje a la derecha de su barrita, centrado en ella; en un renglón aunque tenga cuatro cifras («1000 %», como la maqueta de las 08:44Z) */
+#payOrder .tp-pct{position:absolute;right:0;min-width:44px;white-space:nowrap;height:18px;font:600 13px/18px var(--cr-ui,var(--ui));text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){#payOrder .tp-q i{transition:none!important;transform:none!important}}
+
+/* la hoja de «Lo básico» con los grupos (copias de las cajitas de #bgCard) */
+#sheet .tp-rows{margin:8px 0 0}
+#sheet .tp-rows .row-btn{width:100%}
+#sheet .tp-rows .row-btn.tp-g,#sheet .tp-rows .row-btn.tp-edit{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;row-gap:0;align-items:start}
+#sheet .tp-rows .row-btn .tp-sub{grid-column:1 / 3;grid-row:2;display:block;min-width:0}
+#sheet .tp-rows .row-btn .tp-sub small{display:block;margin-top:8px}
+#sheet .tp-rows .tp-gn{display:flex;align-items:flex-start}
+#sheet .tp-rows .tp-gn .bg-dot{margin:7px 8px 0 0}
+#sheet .tp-rows .tp-g .amt{font-size:20px;line-height:24px;font-weight:700}
+#sheet .tp-rows .tp-g .bg-b{margin-top:8px;width:100%}
+#sheet .tp-rows .row-btn .name small{display:block;margin-top:8px}
+#sheet .tp-rows .row-btn .name small b{font-weight:600}
+/* «Gastos del año»: lo de apartar al mes arriba y «+ Agregar» abajo */
+#sheet .tp-yr{margin:0 0 16px}
+#sheet .tp-yr .hint{margin:0 0 12px}
+#sheet .tp-yr-add{display:block;width:100%;min-height:52px;margin:8px 0 0;padding:14px 0;border:0;background:none;border-radius:0;text-align:left}
+#sheet .tp-all-w{margin:16px 0}

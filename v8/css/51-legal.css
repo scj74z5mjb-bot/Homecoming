@@ -1,0 +1,15 @@
+/* spec 6v8.10 · Términos y privacidad. 51-legal.js pone la línea .lg-onb (lleva también .onb-priv: misma letra, color y orden que la
+   frase de la privacidad), la fila de Ajustes (una .door como las demás) y la hoja. */
+/* la línea, 4 px debajo de la frase de la privacidad (maqueta) */
+body.onb-barrio #view section.onb-barrio .onb-priv.lg-onb{margin-top:4px}
+#view .lg-onb a{color:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;padding:28px 0 0;-webkit-tap-highlight-color:transparent}
+#view .lg-onb a:last-of-type{padding:0 0 28px}
+body.onb-barrio #view section.onb-barrio .onb-priv.lg-onb{margin-bottom:16px}  /* lugar para los 28 px de toque del de abajo dentro de la pantalla */
+/* el relleno da 44 px de toque sin mover el renglón. Cada enlace va entero en un renglón; el de los términos crece solo hacia arriba (sobre la
+   frase de la privacidad, que no se toca) y el de la política solo hacia abajo: cuando la frase se parte en dos renglones, el relleno de uno no tapa
+   al otro (con 13 px parejos, el de la política tapaba la mitad de abajo de «Términos de uso» y tocarlo abría la política). */
+/* la hoja: las tres frases con 10 px entre ellas, como la maqueta; el pie en la letra de ayuda */
+#sheet .lg-p{margin:10px 0 0}
+#sheet h3+.lg-p{margin-top:12px}
+#sheet .lg-leer:first-of-type{margin-top:20px}
+#sheet .lg-ver{margin-top:12px}

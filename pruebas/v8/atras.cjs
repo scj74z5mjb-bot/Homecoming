@@ -25,6 +25,9 @@ const PESTANAS = ['today', 'debts', 'savings', 'progress'];
 // toques que la versión nueva pasó a otro lugar con aprobación de Wil; su atrás se prueba allá (spec 6v8.1 fila 26: «Anotar» en la barra; anotar.cjs, parte D)
 const MOVIDOS = { 'today|extra': 'Anotar en la barra (fila 26; atrás en anotar.cjs D)', 'savings|pf-hand': 'Anotar en la barra (fila 26; atrás en anotar.cjs D)' };
 const ESPERA = 750;
+// fila 35 (Tu plata, spec 6v8.1): los bloques «Gastos del año» y «Lo básico hasta tu día de pago» salen de la pantalla y sus toques pasan a las hojas de sus filas
+// («agregar queda a 2 toques», «las puertas del bloque»); el atrás de ese camino nuevo se prueba aparte, en la parte F35 de abajo
+Object.assign(MOVIDOS, { 'savings|yr-list': 'hoja «Gastos del año» de su fila (fila 35; atrás en la parte F35)', 'savings|yearly': 'hoja «Gastos del año» de su fila (fila 35; atrás en la parte F35)', 'savings|bg-split': 'hoja «Lo básico» del PRO (fila 35; atrás en la parte F35)' });
 
 const EST = () => {
   const sh = document.querySelector('#sheet.open'), conf = document.querySelector('#confirm.open');
@@ -36,11 +39,12 @@ const EST = () => {
 const igual = (a, b) => a && b && ['tab', 'hoja', 'conf', 'scr', 'wz', 'tr'].every(k => a[k] === b[k]);
 const desc = e => e && e.fuera ? 'fuera de la app' : e ? [e.tab, e.hoja && 'hoja «' + e.hoja + '»', e.conf, e.scr, e.wz, e.tr].filter(Boolean).join(' + ') : '—';
 // la fila de una deuda (dhist) se halla por su id y no por su texto: en el camino (6v8.1 fila 31) su renglón chico cambia y abre la misma hoja
+// el porcentaje, la barrita y la cajita de «Lo básico» de Tu plata (6v8.1 fila 35) no entran en la clave: sin eso la fila no se halla en la v7 y sus fallas de antes salen como nuevas
 // los toques visibles de la pantalla y del encabezado (fuera de la barra de pestañas; el «?» del recorrido vive arriba en la v8, 6v8.2); clave = acción + texto, para hallarlo igual en v7 y v8
 const TOQUES = raiz => [...document.querySelectorAll(raiz.split(',').map(r => r.trim() + ' [data-action]').join(','))].filter(e => !e.closest('nav,.tabs,#toast') && e.checkVisibility && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 0)
-  .map(e => (e.dataset.action + '|' + Object.entries(e.dataset).filter(([a]) => a !== 'action' && !/^(fit|cr|firma|monto|libre|centro)/.test(a)).sort().map(([a, v]) => a + '=' + v).join(',') + '|' + (e.dataset.action === 'dhist' ? '' : (e.textContent || e.getAttribute('aria-label') || '')).replace(/[\s›+]+/g, ' ').trim().slice(0, 30)));
+  .map(e => (e.dataset.action + '|' + Object.entries(e.dataset).filter(([a]) => a !== 'action' && !/^(fit|cr|firma|monto|libre|centro)/.test(a)).sort().map(([a, v]) => a + '=' + v).join(',') + '|' + (e.dataset.action === 'dhist' ? '' : ((x => { const c = x.cloneNode(true); c.querySelectorAll('.tp-pct,.tp-q,.tp-ess').forEach(n => n.remove()); return c.textContent; })(e) || e.getAttribute('aria-label') || '')).replace(/[\s›+]+/g, ' ').trim().slice(0, 30)));
 const TOCAR = ([raiz, k]) => { const l = [...document.querySelectorAll(raiz.split(',').map(r => r.trim() + ' [data-action]').join(','))].filter(e => !e.closest('nav,.tabs,#toast'));
-  const e = l.find(e => (e.dataset.action + '|' + Object.entries(e.dataset).filter(([a]) => a !== 'action' && !/^(fit|cr|firma|monto|libre|centro)/.test(a)).sort().map(([a, v]) => a + '=' + v).join(',') + '|' + (e.dataset.action === 'dhist' ? '' : (e.textContent || e.getAttribute('aria-label') || '')).replace(/[\s›+]+/g, ' ').trim().slice(0, 30)) === k); if (!e) return false; e.click(); return true; };
+  const e = l.find(e => (e.dataset.action + '|' + Object.entries(e.dataset).filter(([a]) => a !== 'action' && !/^(fit|cr|firma|monto|libre|centro)/.test(a)).sort().map(([a, v]) => a + '=' + v).join(',') + '|' + (e.dataset.action === 'dhist' ? '' : ((x => { const c = x.cloneNode(true); c.querySelectorAll('.tp-pct,.tp-q,.tp-ess').forEach(n => n.remove()); return c.textContent; })(e) || e.getAttribute('aria-label') || '')).replace(/[\s›+]+/g, ' ').trim().slice(0, 30)) === k); if (!e) return false; e.click(); return true; };
 
 async function abrir(br, file, w, th) {
   const ctx = await br.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block', reducedMotion: 'reduce', locale: 'es-CR', timezoneId: 'America/Costa_Rica' });
@@ -100,9 +104,33 @@ async function ruta(pg, est, tb, k) {
   return { abierto: desc(abierto), segunda, f };
 }
 
+const F35 = [
+  { n: '«Gastos del año» › «+ Agregar un gasto del año»', fila: '#payOrder > .row-btn[data-scroll="yearlyCard"]', hoja: /^Gastos del año$/, dentro: '[data-tp-src="#yearlyCard button.add"]', otra: /^Gasto del año$/ },
+  { n: '«Lo básico» del PRO › «Repartí lo básico en grupos»', pro: true, fila: '#payOrder > .row-btn[data-action="ess"]', hoja: /^Lo básico hasta tu día de pago$/, dentro: '[data-tp-src]', texto: /Repartí lo básico en grupos/, otra: /^Cuánto va a cada grupo$/ },
+];
+async function f35(pg, c) {
+  const f = [];
+  if (c.pro) { await pg.evaluate(() => { window.__proAntes = proS().on; proS().on = true; save(true); render(); }); await pg.waitForTimeout(300); } // con el PRO encendido y sin grupos, la puerta vive en el bloque escondido
+  try { return await f35b(pg, c, f); } finally { if (c.pro) await pg.evaluate(() => { proS().on = window.__proAntes; save(true); render(); }).catch(() => {}); }
+}
+async function f35b(pg, c, f) {
+  const tocar = (sel, re) => pg.evaluate(([sel, re]) => { const l = [...document.querySelectorAll(sel)].filter(e => e.getBoundingClientRect().width > 0 && (!re || new RegExp(re).test(e.textContent))); if (!l.length) return false; l[0].click(); return true; }, [sel, re ? re.source : '']);
+  if (!await tocar(c.fila)) return { nada: true };
+  await pg.waitForTimeout(ESPERA); const a = await pg.evaluate(EST);
+  if (!c.hoja.test(a.hoja)) { f.push(`la fila abrió ${desc(a)}, tenía que abrir la hoja «${c.hoja.source}»`); return { f }; }
+  if (!await tocar('#sheet.open ' + c.dentro, c.texto)) { f.push(`en «${a.hoja}» no hallé el toque copiado (${c.dentro})`); return { f }; }
+  await pg.waitForTimeout(ESPERA); const b = await pg.evaluate(EST);
+  if (!c.otra.test(b.hoja)) f.push(`desde «${a.hoja}» el toque abrió ${desc(b)}, tenía que abrir «${c.otra.source}»`);
+  const v1 = await nav(pg, 'back'); if (!igual(v1, a)) f.push(`desde «${b.hoja}» atrás dejó ${desc(v1)}, tenía que volver a «${a.hoja}»`);
+  if (v1.fuera) return { f };
+  const v2 = await nav(pg, 'back'); const tb2 = v2.fuera ? '' : await pg.evaluate(() => tab); if (v2.fuera || tb2 !== 'savings' || v2.hoja || v2.conf) f.push(`desde «${a.hoja}» atrás dejó ${desc(v2)}, tenía que volver a Tu plata sin hoja`);
+  if (pg.__err.length) f.push('errores: ' + pg.__err.slice(0, 3).join(' | '));
+  return { f };
+}
+
 (async () => {
   const br = await chromium.launch();
-  const inf = { v7: V7, v8: V8, rutas: 0, fallasNuevas: [], fallasDeAntes: [], soloV7: [], soloV8: [], movidos: [] };
+  const inf = { v7: V7, v8: V8, rutas: 0, fallasNuevas: [], fallasDeAntes: [], soloV7: [], soloV8: [], movidos: [], f35: [] };
   for (const w of ANCHOS) for (const th of TEMAS) {
     const [p7, p8] = await Promise.all([abrir(br, V7, w, th), abrir(br, V8, w, th)]);
     for (const est of ESTADOS) for (const tb of PESTANAS) {
@@ -124,6 +152,14 @@ async function ruta(pg, est, tb, k) {
           if (nuevas.length) inf.fallasNuevas.push({ ruta: nombre, fallas: nuevas, v7: de7 }); else inf.fallasDeAntes.push({ ruta: nombre, fallas: r8.f, v7: de7 }); }
       }
     }
+    // F35: fila de «Tu mes» → su hoja → el toque copiado del bloque escondido → atrás vuelve a la hoja de la fila → atrás vuelve a Tu plata
+    for (const est of ESTADOS) for (const c of F35) {
+      await limpia(p8, est, 'savings');
+      const nombre = `${w} ${th} ${est} savings › F35 ${c.n}`;
+      const r = await f35(p8, c); if (r.nada) continue;
+      inf.rutas++; inf.f35.push(nombre + (r.f.length ? ' ✗' : ' ✓'));
+      if (r.f.length) inf.fallasNuevas.push({ ruta: nombre, fallas: r.f, v7: null });
+    }
     await Promise.all([p7.context().close(), p8.context().close()]);
   }
   await br.close();
@@ -132,7 +168,9 @@ async function ruta(pg, est, tb, k) {
   console.log(`${inf.rutas - malas} de ${inf.rutas} toques: atrás vuelve a donde estabas · ${inf.fallasNuevas.length} fallas nuevas · ${inf.fallasDeAntes.length} que la v7.114 ya tenía · ${inf.soloV7.length} toques que la v7 tiene en una pestaña y la nueva no`);
   for (const f of inf.fallasNuevas.slice(0, 15)) console.log(' ✗ ' + f.ruta + ': ' + f.fallas.join(' · '));
   for (const f of inf.soloV7.slice(0, 10)) console.log(' ? ' + f);
+  console.log(`F35 (fila 35, atrás en las hojas de las filas): ${inf.f35.filter(x => x.endsWith('✓')).length} de ${inf.f35.length}`);
   if (inf.movidos.length) console.log(`${inf.movidos.length} toques que se movieron con aprobación (no fallan): ${[...new Set(inf.movidos.map(x => x.replace(/^\S+ \S+ \S+ /, '')))].join(' · ')}`);
   console.log('detalle: ' + sal);
-  process.exit(inf.fallasNuevas.length || inf.soloV7.length ? 1 : 0);
+  if (!inf.f35.length) console.log(' ✗ F35 no halló ninguna fila de «Tu mes» con su hoja (¿falta la fila 35?)');
+  process.exit(inf.fallasNuevas.length || inf.soloV7.length || !inf.f35.length ? 1 : 0);
 })();
