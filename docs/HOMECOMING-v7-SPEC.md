@@ -5539,6 +5539,31 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6bz, v7.116 (14 nov) · «toca pagar el 5» con el pago del mes ya anotado: la fila de Deudas y la de «Tus cuotas» dicen «pagado el …»
+
+Wil votó «si» en tarjeta el 14 nov a las 09:11:20Z (cmsg_0133ZathTTJuAGqCPyYETvPGBUZyaiSzyYATrn4WSiRdoJ), arreglar en los dos lugares. Lo encontró la revisión de Diseño en la maqueta v8, y se comprobó en vivo en la v7.115 (captura `/mnt/project-files/app/v7116/cuotas-pagada-v7115.png`). **Matemática: no. Sin texto nuevo:** usa `paidOn()` (6bt.1), que ya existe en ES y EN. No comprobado en iPhone.
+
+### 6bz.1 · El error
+- **«Tus cuotas»** (`shCuotas`, `cuoRow`): con 2 o más compras a cuotas, cada fila dice «{cuota} al mes · faltan {n} · toca pagar el {day}» mientras quede saldo, aunque la cuota de este mes ya esté anotada. Ejemplo con los datos de ejemplo «cuotas»: se anota la cuota de ₡40,000 del celular (vence el 5) y la fila sigue diciendo «toca pagar el 5».
+- **Deudas** (la fila de cada deuda propia, `row` en `vDebts`): «mínimo ₡60,000 · 36% · toca pagar el 15» aunque el pago del mes ya esté anotado.
+
+### 6bz.2 · La regla
+Cuando la fila del mes de esa deuda está pagada, con **la misma condición y la misma fecha** que usa «Cuánto va a cada deuda este mes» para decir «pagado el …» (6bt.2, punto 2; `monthPayments`), la parte «toca pagar el {day}» se cambia por `paidOn(fecha)`. Así dice «pagado el 5», o «pagado el 28 oct.» si el pago que cuenta para este mes tiene fecha de otro mes (6bt.1). El resto de la fila no cambia: el nombre, el monto, la cuota o el mínimo, «faltan {n}», la tasa y el saldo.
+- Sin pago del mes, o con un pago a medias que no deja la fila pagada: sigue «toca pagar el {day}», como hoy.
+- Con saldo ₡0: sigue `dh_zero` o `cuo_done`, como hoy.
+- El mes siguiente, cuando la fila del mes nuevo todavía no está pagada, vuelve a «toca pagar el {day}».
+- Una sola compra a cuotas (`.cuo-blk` debajo de Deudas) y «Faltan de anotar»: si muestran «toca pagar», siguen la misma regla con la misma función. El que construye lista cada lugar donde sale `due_day` en una fila de deuda y dice cuáles cambió.
+- **La v8 ya lo tiene** en `v8/js/19-cuotas-pagado.js` (fila 32), con `t('paid_on')` y el día. Al pasar la v7.116 a la v8, ese módulo usa `paidOn()` (plan del paso a la v8).
+
+### 6bz.3 · Lo que la prueba tiene que tener (la escribe otro agente, desde este texto)
+- Con los datos de ejemplo «cuotas» y reloj fijo: anotar con «Ya pagué» la cuota de una compra → su fila en «Tus cuotas» dice «pagado el {día del pago}» y no «toca pagar»; las otras compras siguen con «toca pagar el {day}». Lo mismo en la fila de Deudas de una tarjeta con su pago del mes anotado. En español y en inglés («paid on the {day}»).
+- Un pago de otro mes que cuenta para este mes (un adelanto) → «pagado el 28 oct.» / «paid on Oct 28».
+- Un pago a medias → sigue «toca pagar».
+- Al pasar al mes siguiente (reloj fijo un mes después) → vuelve «toca pagar el {day}».
+- La fila dice lo mismo que «Cuánto va a cada deuda este mes» para esa deuda.
+- Falla con la v7.115 (en vivo dice «toca pagar el 5») y con un mutante que lo arregla en un solo lugar.
+- A 320, 390 y 440 px: la fila no se sale de la pantalla ni tapa el monto.
+
 ## 6by, v7.116 (14 nov) · N4: completar el pago de una deuda N2 ya no adelanta «Terminás» (F3)
 
 **Lo que dijo Wil (14 nov):**
