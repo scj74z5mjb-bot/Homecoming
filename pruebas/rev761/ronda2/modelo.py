@@ -5,7 +5,7 @@
 # Las funciones de antes guardan su firma (los argumentos nuevos tienen valor por defecto), así que las pruebas que las llaman siguen corriendo.
 # v7.116 · 116-Q41 (14 nov): dos reglas más, marcadas con ese comentario: 6by.2 (el final del mes 1 de una deuda N2 con su pago del mes completo,
 # en fin_mes1_b) y 8e.3 H3 con more0 (nombres_b nombra desde el mes 2; more0_b). Lo demás no cambia.
-from decimal import Decimal as D, ROUND_HALF_UP, ROUND_CEILING, getcontext
+from decimal import Decimal as D, ROUND_HALF_UP, ROUND_CEILING, ROUND_FLOOR, getcontext
 getcontext().prec = 50
 C = D('0.01')
 def dec(x): return x if isinstance(x, D) else D(str(x))
@@ -59,6 +59,7 @@ def simular(ds, pago, metodo, tope=1200, menos1=0, desde=1, int1=None, orden1=No
         for i, d in enumerate(ds):                       # el mínimo menos la póliza, con los céntimos escritos (C4, aclaración)
             if sal[i] > 0:
                 p = c2(min(sal[i], max(D(0), dec(d['min']) - dec(d.get('ins', 0))), pot)); sal[i] -= p; pot -= p; pm[i] = pm.get(i, D(0)) + p
+        if mes == 1: r['c1'] = dict(pm)                  # 6bh.3: lo que cobra el banco este mes (pólizas y mínimos), antes de lo de más
         po = None
         if mes == 1 and orden1 is not None:                # 8e.9
             po = []
@@ -106,7 +107,19 @@ def partes_mes(base, pago, metodo, gone=D(0), int1=None, orden1=None):
     if gone > 0: pago = max(min(pago, sum(minimo_visible(d, d['balance'], a) for d, a in zip(base, a1))), pago - gone)   # 8d.1: con piso (8e.5: con el interés anotado)
     r = simular(base, pago, metodo, int1=int1, orden1=orden1)
     if r['short'] or not r['pagos']: return None
-    return [r['pagos'][0].get(i, D(0)).quantize(D(1), ROUND_HALF_UP) for i in range(len(base))]
+    # 6bh.3 (K064): hacia abajo, los colones que sobran por los decimales más grandes; ninguna parte baja de c (lo que cobra el banco) hacia arriba,
+    # ni la que termina este mes de lo que le falta hacia arriba; el colón que falta sale de la que recibe más lo de más y no está en su piso; si ninguna, el total sube
+    n = len(base); a = [r['pagos'][0].get(i, D(0)) for i in range(n)]; c = [r['c1'].get(i, D(0)) for i in range(n)]
+    term = [dec(base[i]['balance']) > 0 and r['saldos'][0][i] <= 0 for i in range(n)]
+    lo = [max(techo(c[i]), techo(a[i]) if term[i] else D(0)) for i in range(n)]
+    rr = [max(a[i].to_integral_value(ROUND_FLOOR), lo[i]) for i in range(n)]
+    left = sum(a, D(0)).quantize(D(1), ROUND_HALF_UP) - sum(rr, D(0))
+    if left < 0:
+        for i in sorted([i for i in range(n) if rr[i] > lo[i]], key=lambda i: -(a[i] - c[i])):
+            while left < 0 and rr[i] > lo[i]: rr[i] -= 1; left += 1
+    for i in sorted([i for i in range(n) if a[i] > 0], key=lambda i: -(a[i] - rr[i])):
+        if left > 0: rr[i] += 1; left -= 1
+    return rr
 
 def base_f5a(ds, pagos, ym, pago, metodo, gone=D(0)):
     """F5 A: si los pagos normales de este mes a una deuda pasan su parte, lo que pasa no vuelve a la base; nunca por debajo del saldo de hoy"""
