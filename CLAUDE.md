@@ -174,6 +174,7 @@ python v7116/p130_ejemplos.py     # v7.116 P130 (6bx.2): ejemplos sin marcas (16
 python v7116/k098_marca.py        # v7.116 K098 (6bx.3): en la bienvenida la marca no es botón ni la alcanza Tab y se ve igual; fuera de ella sigue siendo botón (usa assert, reloj fijo; 320/360/390, día y noche, ES y EN)
 python v7116/k099_ajustes.py      # v7.116 K099 (6bx.4): shSettings() no abre Ajustes en la bienvenida ni en Armá tu plan; el engranaje sigue (usa assert)
 python v7116/logros_recorrido.py  # v7.116 logros (6bx.5 a–e): el aviso no sale encima de una hoja ni del recorrido, dos en fila, achWait al recargar y restaurar, sin destello (usa assert, reloj fijo; SOLO=caso)
+python v7116/bz_pagado.py         # v7.116 6bz: con el pago del mes anotado, Deudas y «Tus cuotas» dicen «pagado el 3» (y «pagado el 28 oct.» con un adelanto), no «toca pagar»; a medias y al mes siguiente vuelve; igual que «Cuánto va»; 320/390/440 (usa assert, reloj fijo; SOLO=caso; correr también con la letra angosta)
 python v7111/a1_solo_minimo.py   # v7.111, spec 6bj.1: «Solo el mínimo» no cuenta dos veces el pago de este mes (usa assert)
 python v7111/a2_deshacer_hoja.py # v7.111, spec 6bj.2: el historial se dibuja otra vez al deshacer (usa assert)
 python v7111/k046_teclado.py     # v7.111, spec 6bj.3 (K046): el relleno bajo la hoja con el teclado (usa assert)
