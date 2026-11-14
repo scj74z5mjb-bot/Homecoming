@@ -4,6 +4,7 @@
    escribiera; la respuesta la sigue calculando la app. Las cajitas de la app quedan en #wRes, escondidas (.ys-fuera), para las pruebas.
    · la grande: «Terminás antes» (wi_sooner) o «Terminás después» (wi_later) si sale; si no, la primera cajita;
    · «Si pierdo el trabajo» no lleva campo ni deslizador;
+   · el monto va abajo solo si cabe sin deslizar la hoja con cualquier monto del deslizador (punto 4, decide());
    · el deslizador dice su nombre (el rótulo del campo) y su valor (aria-valuetext, el texto del campo);
    · al cambiar de pregunta la respuesta entra con un fundido; al mover el monto, sin fundido; con «Reducir movimiento», quieta. */
 (function(){
@@ -75,11 +76,31 @@
     } finally { yo = false; }
   }
 
+  // punto 4: el monto va abajo (clase ys-arriba en #sheet) solo si, con ese orden, la hoja no se desliza con ningún monto del deslizador:
+  // se prueban el monto de ahora, 0, el tope y tres en medio, y se deja el de ahora. Todo en el mismo momento (no se pinta en medio).
+  // Se decide al abrir cada pregunta y al cambiar el tamaño de la pantalla; mientras se arrastra no cambia (nada salta bajo el dedo).
+  // Con menos de 620 px de alto, nunca (el CSS además lo pide con @media).
+  function decide(){
+    const s = hoja(); if (!s) return;
+    if (!(innerHeight >= 620)) { pon(s, 'ys-arriba', false); return; }
+    pon(s, 'ys-arriba', true);
+    const inp = document.getElementById('wAmt'), r = s.querySelector('.ys-rango'); if (!inp || !r) return;
+    const k = (s.querySelector('.chips .chip.on') || { dataset: {} }).dataset.k, antes = inp.value, max = +r.max, paso = +r.step || 1;
+    const cabe = () => s.scrollHeight <= s.clientHeight + 1;
+    const escribe = v => { inp.value = k === 'raise' ? String(v) : amtIn(v); inp.dispatchEvent(new Event('input', { bubbles: true })); };
+    let ok = cabe();
+    try { for (const f of [0, 1, .25, .5, .75]) { if (!ok) break; escribe(Math.round(max * f / paso) * paso); ok = cabe(); } }
+    finally { inp.value = antes; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (!ok) pon(s, 'ys-arriba', false);
+  }
+
   // al abrir la hoja o cambiar de pregunta (shWhatIf): en el acto, sin esperar un cuadro
   const orig = shWhatIf;
   shWhatIf = function(){ const r = orig.apply(this, arguments); try { acomoda(); } catch (e) { setTimeout(() => { throw e; }); }
     const inp = document.getElementById('wAmt'); if (inp) inp.addEventListener('input', acomoda); // después del de la app: la respuesta ya está pintada
+    try { decide(); } catch (e) { setTimeout(() => { throw e; }); }
     return r; };
+  let rz = 0; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (hoja()) decide(); }); });
   // al cerrar, la próxima vez que se abra la respuesta entra con su fundido
-  new MutationObserver(() => { if (yo) return; if (!hoja()) { kAntes = null; return; } acomoda(); }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(() => { if (yo) return; if (!hoja()) { kAntes = null; const s = document.getElementById('sheet'); if (s) pon(s, 'ys-arriba', false); return; } acomoda(); }).observe(document.body, { childList: true, subtree: true });
 })();

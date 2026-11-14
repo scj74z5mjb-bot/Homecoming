@@ -21,19 +21,19 @@
 #sheet[data-n="whatif"] .ys-f{margin:0}
 @media (max-width:359px){#sheet[data-n="whatif"] .ys-n{font-size:2.75rem}#sheet[data-n="whatif"] .ys-n.lg{font-size:2.25rem}#sheet[data-n="whatif"] .ys-n.xl{font-size:1.625rem}}
 #sheet[data-n="whatif"] .ys-campo{margin-top:16px}
-/* preguntas arriba, la respuesta en medio, el monto y el deslizador abajo, cerca del pulgar. Con menos de 620 px de alto no caben abajo sin
-   deslizar: ahí queda el orden pregunta, monto, respuesta */
+/* preguntas arriba, la respuesta en medio, el monto y el deslizador abajo, cerca del pulgar: solo con .ys-arriba, que 50-y-si.js pone si el
+   monto cabe abajo sin deslizar la hoja con cualquier monto (punto 4). Si no, y siempre con menos de 620 px de alto: pregunta, monto, respuesta */
 @media (min-height:620px){
-#sheet[data-n="whatif"]{display:flex;flex-direction:column}
-#sheet[data-n="whatif"] #sheetBody.ys{flex:1 0 auto;display:flex;flex-direction:column}
-#sheet[data-n="whatif"] #sheetBody.ys>#wRes{order:1;margin-top:24px}
-#sheet[data-n="whatif"] #sheetBody.ys>.ys-campo{order:2;margin-top:auto;padding-top:24px;padding-bottom:8px}
-#sheet[data-n="whatif"] #wRes>p{text-align:center}
-#sheet[data-n="whatif"] .ys-g{align-items:center;text-align:center;padding:24px 0 16px}
-#sheet[data-n="whatif"] #wRes .wi-line,#sheet[data-n="whatif"] #wRes .wi-same{text-align:center}
+#sheet[data-n="whatif"].ys-arriba{display:flex;flex-direction:column}
+#sheet[data-n="whatif"].ys-arriba #sheetBody.ys{flex:1 0 auto;display:flex;flex-direction:column}
+#sheet[data-n="whatif"].ys-arriba #sheetBody.ys>#wRes{order:1;margin-top:24px}
+#sheet[data-n="whatif"].ys-arriba #sheetBody.ys>.ys-campo{order:2;margin-top:auto;padding-top:24px;padding-bottom:8px}
+#sheet[data-n="whatif"].ys-arriba #wRes>p{text-align:center}
+#sheet[data-n="whatif"].ys-arriba .ys-g{align-items:center;text-align:center;padding:24px 0 16px}
+#sheet[data-n="whatif"].ys-arriba #wRes .wi-line,#sheet[data-n="whatif"].ys-arriba #wRes .wi-same{text-align:center}
 }
 /* el deslizador: 44 px de alto para el dedo; la parte llena sale de --ys-p */
-#sheet[data-n="whatif"] .ys-rango{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;min-height:44px!important;margin:8px 0 0;padding:0!important;background:none!important;border:0!important;border-radius:0;box-shadow:none;cursor:pointer}
+#sheet[data-n="whatif"] .ys-rango{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px!important;min-height:44px!important;margin:8px 0 0;padding:0!important;background:none!important;border:0!important;border-radius:0;box-shadow:none;cursor:pointer}
 #sheet[data-n="whatif"] .ys-rango::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--cta) var(--ys-p,0%),var(--line) var(--ys-p,0%))}
 #sheet[data-n="whatif"] .ys-rango::-moz-range-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--cta) var(--ys-p,0%),var(--line) var(--ys-p,0%))}
 #sheet[data-n="whatif"] .ys-rango::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--text);border:0;box-shadow:0 2px 8px rgba(0,0,0,.35)}
