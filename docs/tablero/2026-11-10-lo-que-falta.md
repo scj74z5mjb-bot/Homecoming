@@ -1,4 +1,4 @@
-# Lo que falta para la beta (14 nov, 02:05Z)
+# Lo que falta para la beta (14 nov, 02:18Z)
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 36 filas.** La puerta se abre con 0.
 
@@ -44,6 +44,7 @@ Por diseñar, cada uno con tu voto:
 No comprobado: nada de la v8 en iPhone ni en Safari; el desenfoque en teléfonos reales.
 
 ## 5. Reacomodo (P045)
+- Deudas va con «El camino a casa» (02:15Z). Falta mostrarte dónde queda lo de Tu plan, cómo queda Tu plata y el rediseño de «¿Y si…?» y del plan paso a paso. Los escenarios propios en «¿Y si…?» (Italia, España, un carro) van después (P138); no frenan la beta.
 - Sigue el proceso completo aunque la beta tarde (tu mensaje de las 23:23Z: «si la beta queda de aquí a 15 días… va a quedar de aquí 15 días»). Nada se aprueba sin verlo.
 - «Anotar» (W8): votado a las 15:42Z. Va en la barra de abajo, sin círculo, con los nombres propuestos (PASE fila 25). Salen el acceso redondo de Hoy y «Anotar a mano» de Tu plata.
 - Presupuesto fuera del PRO (W1) y recorrido (W6): sin maqueta ni voto. No se construyen antes.
