@@ -5531,6 +5531,31 @@ Con todas las deudas en ₡0, Armá tu plan salta del paso 3 al 5 y el paso 5 di
 - Prueba `v8/wizcero.cjs` a 440, 390 y 320, día y noche, ES y EN: con todo en ₡0 llega al paso 5, dice que no hay plan, tiene un solo botón «Listo» dentro de la pantalla y de 44 px o más; tocarlo cierra Armá tu plan, deja las tres deudas en ₡0 y guarda ₡12,345 de ahorro al mes; control: con deudas vivas, un solo botón, «Empezar mi plan»; sin errores de consola. 108 de 108. Con `MUTANTE=1` y con la 7.114, 60 de 72.
 - Para Wil: si prefiere otra frase en ese botón, es texto nuevo y se le pregunta.
 
+### 6v8.14 · La tasa en blanco en la hoja de una deuda no es 0 % (14 nov; pruebas adversariales de la v8, H1, bloqueaba la beta)
+Antes: en la hoja de una deuda (Deudas › «+ Agregar una deuda», o «Cambiar» una que ya está), dejar la tasa en blanco la guardaba como 0 %. El plan salía más corto, con ₡0 de intereses, y se iba el aviso de tasa supuesta. Eso rompía F1: «donde la app usa una tasa que la persona no dio, la app lo dice».
+- **Regla:** la tasa en blanco es una tasa que la persona no dio. Se guarda igual que «No la sé» en Armá tu plan: el máximo legal de la moneda (`capRate()`, 36,48 % en colones y 30,11 % en dólares) y `aprUnknown`. Salen los avisos que ya existen: «Revisá una tasa» en los próximos pasos y «{apr}% (el máximo legal)» en «Sus datos». Un «0» escrito sigue siendo 0 %. Escribir la tasa real la deja sabida. Las compras a cuotas no tienen tasa (0, F1).
+- Ninguna frase nueva y ninguna regla de cálculo nueva: se usa la regla aprobada de «No la sé».
+- Capa: `v8/js/24-tasa-en-blanco.js` (envuelve `debtSave`).
+- Prueba `v8/tasablanco.cjs` (ES, EN y dólares): tarjeta nueva en blanco, préstamo con «0», borrar la tasa de una que ya tenía, cambiar el nombre sin tocar la tasa, escribir la real, compra a cuotas, los dos avisos y sin errores de consola. 30 de 30. Con `MUTANTE=1` y con la app de antes, 15 de 30.
+- Pasa igual en la 7.114. En el paso con la v7.116 hay que mantenerla.
+
+### 6v8.15 · Dos copias abiertas no se pisan (14 nov; pruebas adversariales de la v8, H2, bloqueaba la beta)
+Antes, con la app abierta en dos lugares (dos pestañas, o en Android la app instalada y Chrome), la copia vieja guardaba sus datos enteros y borraba lo que había guardado la otra. Además, «Borrar todo» se deshacía solo.
+- **Regla:** cuando lo guardado cambia por fuera, cada copia lo vuelve a leer y se redibuja. Se entera por el evento `storage` y, por si Safari no avisa a una pestaña dormida, también al volver a la pantalla (`visibilitychange`, `pageshow`, `focus`). Una hoja abierta sigue abierta. Armá tu plan sigue abierto y, al terminar, junta lo que llegó (como ya hacía con el respaldo). Después de «Borrar todo» en una copia, la otra queda en la bienvenida. Lo que guarda la propia copia no la hace leer otra vez, y no hay rebotes entre las dos.
+- Sin texto nuevo; ninguna cifra cambia.
+- Capa: `v8/js/25-dos-copias.js`.
+- Prueba `v8/doscopias.cjs`, con dos páginas que comparten el mismo almacenamiento:
+  - una deuda nueva en A sigue después de que B guarda;
+  - con una hoja abierta en B, el pago de A sigue;
+  - «Borrar todo» en A no vuelve, y B queda en la bienvenida;
+  - un cambio sin aviso se lee al volver a la pantalla;
+  - sin lecturas de más ni rebotes;
+  - con Armá tu plan abierto en B, la deuda de A sigue al terminar;
+  - sin errores de consola.
+
+  15 de 15. Con `MUTANTE=1` y con la app de antes, 7 de 15.
+- No comprobado en iPhone ni en Android real. Tampoco con la bienvenida a medias en la otra copia: si la otra copia termina la bienvenida, esta sale de la suya.
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
