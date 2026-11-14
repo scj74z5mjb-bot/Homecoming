@@ -245,7 +245,8 @@ async def c_dos(b):
         R['info_A_tras_corregir'] = ra; R['info_B_tras_corregir'] = rb
         C.ok(R, 'B_budUp_null_con_la_llave', rb['tiene'] and rb['budUp'] is None, rb)
         C.ok(R, 'B_mismo_pago_que_A_520000', abs(rb['budget'] - ra['budget']) < .005 and abs(rb['budget'] - B0) < .005, {'A': ra['budget'], 'B': rb['budget']})
-        R['errores'] = ea + eb
+        # el 404 del primer GET a la bóveda (todavía no existe) es lo normal del respaldo (spec 6j): pasa solo ese, ver Y.sin_el_404_de_la_boveda
+        R['errores'] = Y.sin_el_404_de_la_boveda(R, (A, ea), (Bp, eb))
         await ca.close(); await cb.close()
     return R
 

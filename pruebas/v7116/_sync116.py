@@ -36,8 +36,44 @@ def init(api):
     return f"window.HC_RESPALDO=true;window.HC_API='{api}';"
 
 
+_VIG = {}   # página → {'404': URLs de los 404 de la consola, 'v': pedidos a /api/sync/v/ («MÉTODO url»)}; lo llena tel(), lo lee sin_el_404_de_la_boveda()
+
+
+def _vigilar_boveda(pg):
+    d = {'404': [], 'v': []}
+    pg.on('console', lambda m: d['404'].append(m.location.get('url', '')) if m.type == 'error' and '404 (Not Found)' in m.text else None)
+    pg.on('request', lambda q: d['v'].append(q.method + ' ' + q.url) if '/api/sync/v/' in q.url else None)
+    _VIG[pg] = d
+
+
 async def tel(b, api, est=None, carpeta=None, reloj='2026-11-13T10:00:00-06:00', **k):
-    return await C.abrir(b, est, carpeta=carpeta, reloj=reloj, init=(init(api),), **k)
+    ctx, pg, errs = await C.abrir(b, est, carpeta=carpeta, reloj=reloj, init=(init(api),), **k)
+    _vigilar_boveda(pg)
+    return ctx, pg, errs
+
+
+def sin_el_404_de_la_boveda(R, *tels):
+    """tels: (página, errs) de cada teléfono del caso (de tel()). Devuelve los errores de consola que cuentan.
+
+    Spec 6j (v7.42; synctest.py): al encender el respaldo, el primer GET a /api/sync/v/<bóveda> responde 404 porque la bóveda todavía no
+    existe, y Chromium lo anota como error de consola. Ese, y solo ese, se deja pasar: exactamente un 404 en todo el caso (sumando los
+    teléfonos), cuya URL (msg.location['url']) tiene /api/sync/v/, es el primer pedido de ese teléfono a /api/sync/v/, es un GET, y a esa
+    misma URL ese teléfono le hace PUT después (la bóveda que se crea). Cualquier otro 404 (otra bóveda, un segundo GET, otra ruta, uno en la
+    carga) o cualquier otro error se queda en la lista y el caso falla."""
+    todos = [x for _, e in tels for x in e]
+    s404 = [x for x in todos if '404 (Not Found)' in x]
+    urls = [(pg, u) for pg, _ in tels for u in _VIG[pg]['404']]
+    R['info_404_de_la_boveda'] = [u.split('/api/sync')[-1][:20] for _, u in urls] if urls else len(s404)
+    bueno = False
+    if len(s404) == 1 and len(urls) == 1:
+        pg, u = urls[0]; v = _VIG[pg]['v']
+        bueno = '/api/sync/v/' in u and bool(v) and v[0] == 'GET ' + u and ('PUT ' + u) in v[1:]
+    if not bueno:
+        if s404:
+            R['info_404_que_no_es_el_de_la_boveda'] = {'en_la_consola': len(s404), 'urls': [u for _, u in urls],
+                                                       'pedidos_a_v': [x for pg, _ in tels for x in _VIG[pg]['v']][:12]}
+        return todos
+    return [x for x in todos if x is not s404[0]]
 
 
 async def activar(pg):

@@ -155,7 +155,8 @@ async def dos(b, carpeta_b, R):
         await Y.juntar(A, Bp, A, Bp)
         eb2 = await ganados(Bp)
         await ca.close(); await cb.close()
-    return fix, ea2, eb2, ea + eb
+    # el 404 del primer GET a la bóveda (todavía no existe) es lo normal del respaldo (spec 6j): pasa solo ese, ver Y.sin_el_404_de_la_boveda
+    return fix, ea2, eb2, Y.sin_el_404_de_la_boveda(R, (A, ea), (Bp, eb))
 
 
 async def c_dos_116(b):

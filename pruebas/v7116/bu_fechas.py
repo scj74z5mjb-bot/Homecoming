@@ -202,7 +202,7 @@ async def c_futura(b):
     return R
 
 
-async def dos(b, carpeta_b):
+async def dos(b, carpeta_b, R):
     with Y.Servidor() as api:
         ca, A, ea = await Y.tel(b, api, con_start())
         code = await Y.activar(A)
@@ -214,15 +214,13 @@ async def dos(b, carpeta_b):
         r = {'unido': unido, 'A': await A.evaluate("()=>S.startAt===undefined?'undef':S.startAt"),
              'B': await Bp.evaluate("()=>S.startAt===undefined?'undef':S.startAt"), 'ess_A': await A.evaluate("()=>S.essentials")}
         await ca.close(); await cb.close()
-    # el 404 de la bóveda cuando todavía no hay paquete es lo normal del respaldo (servidor/local.mjs): se deja como info, no como error
-    e = ea + eb
-    return r, [x for x in e if '404 (Not Found)' not in x], [x for x in e if '404 (Not Found)' in x]
+    # el 404 del primer GET a la bóveda (todavía no existe) es lo normal del respaldo (spec 6j): pasa solo ese, ver Y.sin_el_404_de_la_boveda
+    return r, Y.sin_el_404_de_la_boveda(R, (A, ea), (Bp, eb))
 
 
 async def c_dos_116(b):
     R = {}
-    r, errs, e404 = await dos(b, C.APPDIR)
-    R['info_404_de_la_boveda'] = len(e404)
+    r, errs = await dos(b, C.APPDIR, R)
     C.ok(R, 'control_B_conectado_y_lo_de_B_llega_a_A', r['unido'] and r['ess_A'] == 410000, r)
     C.ok(R, 'B_tiene_startAt_de_A', r['B'] == '2026-10-20', r)
     C.ok(R, 'A_sigue_con_startAt', r['A'] == '2026-10-20', r)
@@ -232,8 +230,7 @@ async def c_dos_116(b):
 
 async def c_dos_115(b):
     R = {}
-    r, errs, e404 = await dos(b, C.v115())
-    R['info_404_de_la_boveda'] = len(e404)
+    r, errs = await dos(b, C.v115(), R)
     C.ok(R, 'control_B_conectado_y_lo_de_B_llega_a_A', r['unido'] and r['ess_A'] == 410000, r)
     C.ok(R, 'control_A_sigue_con_startAt', r['A'] == '2026-10-20', r)
     R['errores'] = errs
