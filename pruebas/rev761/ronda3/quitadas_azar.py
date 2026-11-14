@@ -182,11 +182,13 @@ async def main():
             n2_pagadas = [d['name'] for d in c['hoy'] if d['type'] != 'cuotas' and d['balance'] > .005 and
                           D(str(d['min'])) < M.interes(D(str(d['balance'])), d['apr']) + D(str(d['ins'])) and
                           regs_mes(d) and sum((M.capital(p_) for p_ in regs_mes(d)), D(0)) <= D('0.005')]
-            NBn = M.terminas_b([dict(d) for d in c2['hoy']], c2['ps'], '2026-11', c['bud'], c['met']) if hay and fp != fn and n2_pagadas else None
+            # 116-Q44 / 6by.4: con una N2 de 6by.2 pagada, la fecha del 3 nov se compara SIEMPRE con la del modelo para noviembre, se mueva o no.
+            NBn = M.terminas_b([dict(d) for d in c2['hoy']], c2['ps'], '2026-11', c['bud'], c['met']) if hay and n2_pagadas else None
             fm = mes_abs('2026-11', NBn) if NBn is not None else None
             n2_f4 = hay and fp != fn and bool(n2_pagadas) and fn == fm
             if n2_f4: cuenta['n2_f4'] += 1
-            elif hay and fp != fn: f.append(f'F4: la fecha pasa de {fp} a {fn} el 3 de noviembre' + (f' (pagado de más que su parte: {sobre})' if sobre else '') + (f' (N2 {n2_pagadas}; el modelo para noviembre dice {fm})' if n2_pagadas else ''))
+            elif hay and n2_pagadas and fn != fm: f.append(f'F4: la fecha pasa de {fp} a {fn} el 3 de noviembre (N2 {n2_pagadas}; el modelo para noviembre dice {fm})')
+            elif hay and fp != fn and not n2_pagadas: f.append(f'F4: la fecha pasa de {fp} a {fn} el 3 de noviembre' + (f' (pagado de más que su parte: {sobre})' if sobre else '') + (f' (N2 {n2_pagadas}; el modelo para noviembre dice {fm})' if n2_pagadas else ''))
             cuenta['f4_probadas'] += 1
             if errs: f.append(f'errores: {errs}')
             out = dict(k=k, lang=lang, met=c['met'], bud=c['bud'], g=e['g'], extra=e['extra'], N=e['N'], fechas=[fo, fp, fn], va=va, modelo=e['nombres'], p5=p5, chips=chips, sug=sug, ysi=(ysi or '')[:160], fallas=f)

@@ -151,11 +151,14 @@ async def main():
             n2_pagadas = [y['name'] for y in st['debts'] if y['type'] != 'cuotas' and y['balance'] > .005 and
                           D(str(y['min'])) < M.interes(D(str(y['balance'])), y['apr']) + D(str(y['ins'])) and
                           regs_mes(y) and sum((M.capital(q_) for q_ in regs_mes(y)), D(0)) <= D('0.005')]
-            NBn = M.terminas_b(debs(json.loads(st_pag)), pagos_pag, '2026-11', c['bud'], c['met'], gone=D(0)) if fp != fn and n2_pagadas else None
+            # 116-Q44 / 6by.4: con una N2 de 6by.2 pagada, la fecha del 3 nov se compara SIEMPRE con la del modelo para noviembre, se mueva o no
+            # (si no, una app que corre la fecha un mes contra el mes real de la N2 dejaría la fecha igual a la de octubre y pasaría).
+            NBn = M.terminas_b(debs(json.loads(st_pag)), pagos_pag, '2026-11', c['bud'], c['met'], gone=D(0)) if n2_pagadas else None
             fm = mes_abs('2026-11', NBn) if NBn is not None else None
             n2_f4 = fp != fn and bool(n2_pagadas) and fn == fm
             if n2_f4: cuenta['n2_f4'] += 1
-            elif fp != fn: f.append(f'F4: {fp} → {fn} el 3 nov' + (f' (N2 {n2_pagadas}; el modelo para noviembre dice {fm})' if n2_pagadas else ' (N2)' if n2 else '')); cuenta['f4'] += 1
+            elif n2_pagadas and fn != fm: f.append(f'F4: {fp} → {fn} el 3 nov (N2 {n2_pagadas}; el modelo para noviembre dice {fm})'); cuenta['f4'] += 1
+            elif fp != fn and not n2_pagadas: f.append(f'F4: {fp} → {fn} el 3 nov' + (f' (N2 {n2_pagadas}; el modelo para noviembre dice {fm})' if n2_pagadas else ' (N2)' if n2 else '')); cuenta['f4'] += 1
             if errs: f.append(f'errores: {errs[:2]}')
             out = dict(k=k, lang=lang, met=c['met'], bud=c['bud'], modos=c['modos'], quitada=bool(c['gone']), q=q, n2=n2, N=m_oct, modelo=NB, fechas=[fo, fp, fn], nums=[n_oct, n_pag, n_nov], ysi=(ysi or '')[:140], fallas=f)
             if n2_f4: out['excepcion'] = f'N2 de F4 (8e.1 B; spec 6by.4 y 116-Q44): {fp} → {fn} el 3 nov con {n2_pagadas} (N2) pagada este mes, igual que el modelo'
