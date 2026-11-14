@@ -35,11 +35,12 @@ const EST = () => {
 };
 const igual = (a, b) => a && b && ['tab', 'hoja', 'conf', 'scr', 'wz', 'tr'].every(k => a[k] === b[k]);
 const desc = e => e && e.fuera ? 'fuera de la app' : e ? [e.tab, e.hoja && 'hoja «' + e.hoja + '»', e.conf, e.scr, e.wz, e.tr].filter(Boolean).join(' + ') : '—';
+// la fila de una deuda (dhist) se halla por su id y no por su texto: en el camino (6v8.1 fila 31) su renglón chico cambia y abre la misma hoja
 // los toques visibles de la pantalla y del encabezado (fuera de la barra de pestañas; el «?» del recorrido vive arriba en la v8, 6v8.2); clave = acción + texto, para hallarlo igual en v7 y v8
 const TOQUES = raiz => [...document.querySelectorAll(raiz.split(',').map(r => r.trim() + ' [data-action]').join(','))].filter(e => !e.closest('nav,.tabs,#toast') && e.checkVisibility && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 0)
-  .map(e => (e.dataset.action + '|' + Object.entries(e.dataset).filter(([a]) => a !== 'action' && !/^(fit|cr|firma|monto|libre|centro)/.test(a)).sort().map(([a, v]) => a + '=' + v).join(',') + '|' + (e.textContent || e.getAttribute('aria-label') || '').replace(/[\s›+]+/g, ' ').trim().slice(0, 30)));
+  .map(e => (e.dataset.action + '|' + Object.entries(e.dataset).filter(([a]) => a !== 'action' && !/^(fit|cr|firma|monto|libre|centro)/.test(a)).sort().map(([a, v]) => a + '=' + v).join(',') + '|' + (e.dataset.action === 'dhist' ? '' : (e.textContent || e.getAttribute('aria-label') || '')).replace(/[\s›+]+/g, ' ').trim().slice(0, 30)));
 const TOCAR = ([raiz, k]) => { const l = [...document.querySelectorAll(raiz.split(',').map(r => r.trim() + ' [data-action]').join(','))].filter(e => !e.closest('nav,.tabs,#toast'));
-  const e = l.find(e => (e.dataset.action + '|' + Object.entries(e.dataset).filter(([a]) => a !== 'action' && !/^(fit|cr|firma|monto|libre|centro)/.test(a)).sort().map(([a, v]) => a + '=' + v).join(',') + '|' + (e.textContent || e.getAttribute('aria-label') || '').replace(/[\s›+]+/g, ' ').trim().slice(0, 30)) === k); if (!e) return false; e.click(); return true; };
+  const e = l.find(e => (e.dataset.action + '|' + Object.entries(e.dataset).filter(([a]) => a !== 'action' && !/^(fit|cr|firma|monto|libre|centro)/.test(a)).sort().map(([a, v]) => a + '=' + v).join(',') + '|' + (e.dataset.action === 'dhist' ? '' : (e.textContent || e.getAttribute('aria-label') || '')).replace(/[\s›+]+/g, ' ').trim().slice(0, 30)) === k); if (!e) return false; e.click(); return true; };
 
 async function abrir(br, file, w, th) {
   const ctx = await br.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block', reducedMotion: 'reduce', locale: 'es-CR', timezoneId: 'America/Costa_Rica' });

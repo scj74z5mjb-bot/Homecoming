@@ -115,11 +115,19 @@ const LEER = () => {
   // casi invisible (pedido del hilo de diseño, 12 nov): letra con alfa efectivo < 0,25 cuenta como escondida, igual que la transparente
   const colorInvisible = el => alfaColor(getComputedStyle(el).color) * opAcum(el) < 0.25;
   const T = [], C = [], D = [], ocultos = [];
+  // 6v8.1 fila 31 («El camino a casa»): lo que el camino quita a propósito queda en la página con .rc-fuera. Cuenta como quitado a propósito
+  // solo si no es de una fila de deuda, o si esa deuda sigue a la vista como parada del camino (si no, su pérdida sigue contando)
+  const rcHay = !!document.querySelector('#view .rc-ruta'), rcVivas = new Set([...document.querySelectorAll('#view .rc-ruta [data-action=dhist][data-id]')].filter(e => e.checkVisibility()).map(e => e.dataset.id));
+  const rcOk = el => { if (!rcHay || !el.closest('#view .rc-fuera')) return false; const f = el.closest('[data-action=dhist][data-id]'); return !f || rcVivas.has(f.dataset.id); };
+  const rcSale = [];
   const tw = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
   for (let n; (n = tw.nextNode());) {
-    const t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (!t) continue;
+    let t = n.nodeValue.replace(/\s+/g, ' ').trim(); if (!t) continue;
     const el = n.parentElement; if (!el || el.closest('script,style,noscript,template,title,desc')) continue;
+    if (el.classList.contains('rc-sep')) continue; // K101 (fila 31): el «·» del final de un pedazo va en su span; cuenta con el pedazo
+    if (n.nextSibling && n.nextSibling.nodeType === 1 && n.nextSibling.classList.contains('rc-sep')) t += ' ·';
     const ac = el.closest('[data-action]'), tk = ac ? t + '  ⟨' + ac.dataset.action + '⟩' : t; // el texto con el toque al que pertenece
+    if (rcOk(el)) { rcSale.push(tk); const dp = el.closest('[data-pt]'); if (dp) { const w = dp.dataset.pt.replace(/\s+/g, ' ').trim(); rcSale.push(ac ? w + '  ⟨' + ac.dataset.action + '⟩' : w); } } // la línea entera, como la tiene la v7 antes de partirla
     { const rg = document.createRange(); rg.selectNodeContents(n); const rr = rg.getBoundingClientRect(); if (rr.width < 0.5 || rr.height < 0.5) { if (!ocultoPor(el)) ocultos.push([tk, 'texto-sin-caja']); continue; } } // la caja del texto mismo (textos-lib.js)
     if (el.closest('svg') && !el.closest('svg text')) continue;
     const o = ocultoPor(el) || (colorInvisible(el) ? 'color-transparente' : '');
@@ -143,7 +151,7 @@ const LEER = () => {
   raiz.querySelectorAll('button,a[href],input,select,textarea,[data-action],[role=button],[role=switch],[role=tab]').forEach(e => {
     if (e.closest('#toast')) return; const o = ocultoPor(e);
     const pe = getComputedStyle(e).pointerEvents === 'none' && e.matches('button,[data-action]');
-    if (o || pe) { ocultos.push([clave(e), o || 'sin-toque']); return; } C.push(clave(e));
+    if (o || pe) { ocultos.push([clave(e), o || 'sin-toque']); if (rcOk(e)) rcSale.push(clave(e)); return; } C.push(clave(e));
   });
   raiz.querySelectorAll('img,canvas,svg,[style*="background-image"]').forEach(e => {
     if (e.closest('#toast') || (e.tagName === 'svg' && e.parentElement.closest('svg'))) return;
@@ -185,7 +193,7 @@ const LEER = () => {
       // fuera de la vista también se mide en la captura (los fondos de los padres no ven el vidrio ni lo que hay detrás de una hoja translúcida)
       if (sinMedir.length < 400) { window.__MID.push(n); sinMedir.push({ i: window.__MID.length - 1, t: t.slice(0, 40), c, grande }); } else ocultos.push([t.slice(0, 40), 'contraste-sin-medir']); } }
   const abierto = { pantalla: (typeof setScr !== 'undefined' && !!setScr) || (typeof wiz !== 'undefined' && !!wiz), hoja: !!sh, conf: !!conf, sheetHash: sh ? (document.getElementById('sheetBody') || sh).innerText.length : 0 };
-  return { donde, T, C, D, ocultos, todo, abierto, tab: window.tab, bajo, sinMedir, vista };
+  return { donde, T, C, D, ocultos, todo, abierto, tab: window.tab, bajo, sinMedir, vista, rcSale };
 };
 const { PNG } = require(require.resolve('playwright-core/lib/utilsBundle', { paths: [require.resolve('playwright')] }));
 async function medirPixeles(pg, l) {
@@ -391,6 +399,11 @@ function comparar(a, b) { // lo que está en a (v7) y falta en b (v8), respetand
               if (P.cifrasNuevas && usadas.length) { const u = cuenta(usadas), resto = [];
                 for (const x of P.cifrasNuevas) { const m = x.match(/^(.*?)(?: ×(\d+))?$/); let n = +(m[2] || 1); const k = sinNbsp(m[1]); const quitar = Math.min(n, u.get(k) || 0); if (quitar) { u.set(k, u.get(k) - quitar); n -= quitar; perm.push(k + (quitar > 1 ? ' ×' + quitar : '') + '  → 6v8.8 diferencia 9 (parte)'); } if (n > 0) resto.push(n > 1 ? `${m[1]} ×${n}` : m[1]); }
                 if (resto.length) P.cifrasNuevas = resto; else delete P.cifrasNuevas; } }
+            if (l8.rcSale && l8.rcSale.length) { const rs = new Set(l8.rcSale), base = x => x.replace(/  \[[^\]]*\]$/, '').replace(/ ×\d+$/, '');
+              for (const lst of ['textos', 'cifras', 'controles']) quita(lst, x => rs.has(base(x)), 'fila 31 (el camino lo quita a propósito)');
+              // «Terminás…» es el mismo #planOrder sin su primera frase (fila 31): la v7 lo tiene en un pedazo que empieza con «. »
+              quita('cifras', x => { const m = sinCtx(base(x)).match(/^\. (.+)$/); return !!m && l8.T.some(u => sinCtx(u) === m[1]); }, 'fila 31 (#planOrder sin «Lo de más va a…»)');
+              quita('cifrasNuevas', x => l7.T.some(u => sinCtx(u) === '. ' + x), 'fila 31 (#planOrder sin «Lo de más va a…»)'); }
             if (HOJAS_SIN_DIBUJO.has(hojaN)) quita('dibujos', x => /\[css\]$/.test(x), 'fila 15 (hoja sin dibujo)');
             if (ult === 'settings') quita('dibujos', x => /\[css\]$/.test(x), 'fila 24 (Ajustes sin la llave)');
             if (ult === 'settings') quita('textos', x => /^(Más|More|Ejemplos, archivos y recorrido|Examples, files and tour)  ⟨more⟩$/.test(x.replace(/ ×\d+$/, '')), 'fila 24 (la fila «Más» pasa a «Datos de ejemplo», mismo toque)');
