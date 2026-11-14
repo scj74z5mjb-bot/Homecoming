@@ -58,7 +58,8 @@ MUTANTES = [
     ('m17', 't66-u6b', 'U6 · el tope del borrador sin las horas (recargar con horas malas salta a la revelación)',
      [("(onbData.sal>0?(onbData.hw>0?6:5):4)", "(onbData.sal>0?6:4)")]),
     ('m18', 't66-u6aj', 'U6 · Ajustes guarda siempre al tocar «Guardar» (170 → 173 sin tocar)',
-     [("  else if(k==='hrs'){if(edited('sHrs')){const x=num('sHrs');", "  else if(k==='hrs'){if(true){const x=num('sHrs');")]),
+     # v7.116 · spec 6bu.2 d (T2): la línea ahora lee el texto antes del número; el mutante es el mismo («Guardar» guarda aunque no se tocó), con el ancla más corta
+     [("  else if(k==='hrs'){if(edited('sHrs')){", "  else if(k==='hrs'){if(true){")]),
     ('m19', 't66-u6aj', 'C30 · «0 h» sin salario',
      [("hourly()>0?`<span data-roll=\"${Math.round(th)}\">${hrs(th)}</span> h`:'—'", "true?`<span data-roll=\"${Math.round(th)}\">${hrs(th)}</span> h`:'—'")]),
     ('m20', 't66-u6aj', 'C31 · recortar a 112 al mostrar',
