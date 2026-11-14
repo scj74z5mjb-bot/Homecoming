@@ -305,10 +305,13 @@ async def tocar_texto(pg, txt, modo='igual', donde='raiz', espera=700):
 # v7.114 · spec 6bq.5b 1 (M1, Wilmer 11 nov 04:47:55Z): «Tus deudas» muestra solo la lista; se quitan el carrusel, su barrita con «% pagado» y el botón
 # «Ver todas en lista» / «Ver de a una». Antes (6m.4 c y d) arrancaba en carrusel y a la lista se llegaba con ese botón. Lo usan q10, q11, q24, q26 y q27.
 LISTA_JS = r"""
-const [titulo,lista,una,nombres]=arg;const hd=busca(view(),titulo,'igual')[0];const blk=hd?bloque(hd):null;if(!blk)return {titulo:false};
+const [titulo,lista,una,nombres]=arg;const hd=busca(view(),titulo,'igual')[0];
+// spec 6v8.1 fila 31 («El camino a casa»): el bloque «Tus deudas» y su título salen; las filas de cada deuda son las paradas del camino, dentro de
+// «Tu plan» (#planCard .rc-ruta, con #dList y la parada de las compras a cuotas). Sin el título, la pieza es el camino; sin camino, como antes
+const rc=hd?null:view().querySelector('#planCard .rc-ruta');const blk=hd?bloque(hd):(rc&&vis(rc)?rc:null);if(!blk)return {titulo:false};
 const sc=[...view().querySelectorAll('*')].filter(x=>!fueraDeVista(x)&&vis(x)&&/(auto|scroll)/.test(getComputedStyle(x).overflowX)&&x.scrollWidth>x.clientWidth+1&&nombres.some(nm=>x.textContent.includes(nm))).length;
 const filas={};for(const nm of nombres){const L=busca(view(),nm,'empieza').filter(e=>blk.contains(e));const e=L.find(x=>botonDe(x))||L[0];if(e){const b=botonDe(e)||e;filas[nm]={rect:R(b),texto:n(b.textContent),boton:!!botonDe(e)}}}
-return {titulo:true,ver_todas:busca(view(),lista,'empieza').length,de_a_una:busca(view(),una,'empieza').length,se_desliza_de_lado:sc,filas}"""
+return {titulo:true,camino:!!rc&&blk===rc,ver_todas:busca(view(),lista,'empieza').length,de_a_una:busca(view(),una,'empieza').length,se_desliza_de_lado:sc,filas}"""
 
 
 async def leer_lista(pg, lang, nombres):

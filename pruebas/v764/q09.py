@@ -28,6 +28,13 @@ if(sp){const fs=nombres.map(nm=>{const L=busca(sp,nm,'empieza');return L.find(e=
 const dos=!!(out.plan&&out.split&&out.plan._c&&out.split._c&&out.plan._c!==out.split._c&&!out.plan._c.contains(out.split._c)&&!out.split._c.contains(out.plan._c));
 for(const k in out)if(out[k])delete out[k]._c;return {piezas:out,filas,dos_tarjetas:dos}"""
 
+# spec 6v8.1 fila 31: el camino (#planCard .rc-ruta) con una parada por deuda (los nombres, en filas que se tocan), y «+ Agregar una deuda» en el bloque aparte
+CAMINO_JS = r"""
+const nombres=arg;const ru=view().querySelector('#planCard .rc-ruta');if(!ru||!vis(ru))return null;const pc=view().querySelector('#planCard');
+const paradas=nombres.filter(nm=>busca(ru,nm,'empieza').some(e=>botonDe(e))).length;
+const ac=view().querySelector('section.rc-acciones');const ag=ac&&[...ac.querySelectorAll('.add')].find(vis);
+return {paradas,ruta_en_plan:!!pc&&pc.contains(ru),agregar_aparte:!!ag&&!pc.contains(ac)}"""
+
 
 async def caso(nueva):
     R = {}
@@ -43,6 +50,25 @@ async def caso(nueva):
             d = await pg.evaluate(js(PIEZAS_JS), [P, [x['name'] for x in est['debts']]])
             p = d['piezas']
             R[f'info_{k}'] = d
+            # spec 6v8.1 fila 31 («El camino a casa»): Deudas queda en dos bloques, «Tu plan» con el camino (las deudas como paradas) y aparte
+            # «Cambiar mi pago», «¿Y si…?», «Revisar mi plan» y «+ Agregar una deuda» (section.rc-acciones); «Tus deudas» y «Cuánto va a cada deuda
+            # este mes» salen. Con el camino se mide ese orden; sin camino, el de 6m.4 a como antes
+            cam = await pg.evaluate(js(CAMINO_JS), [x['name'] for x in est['debts']])
+            if cam:
+                R[f'info_{k}_camino'] = cam
+                orden = (['aviso'] if var == 'plan_por_armar' else []) + ['total', 'plan', 'agregar', 'ayuda']
+                for nm in orden:
+                    R[f'ok_control_{k}_esta_{nm}'] = p.get(nm) is not None
+                rs = [(nm, p[nm]['rect']) for nm in orden if p.get(nm)]
+                malos = [f'{a}→{b}' for (a, ra), (b, rb) in zip(rs, rs[1:]) if not ra[3] <= rb[1] + 1]
+                R[f'info_{k}_fuera_de_orden'] = malos
+                R[f'ok_{k}_orden'] = not malos and len(rs) == len(orden)
+                R[f'ok_{k}_sin_tus_deudas_ni_cuanto_va'] = p.get('deudas') is None and p.get('split') is None
+                R[f'ok_control_{k}_una_parada_por_deuda'] = cam['paradas'] == 3
+                R[f'ok_{k}_camino_dentro_de_tu_plan'] = cam['ruta_en_plan']
+                R[f'ok_{k}_agregar_en_el_bloque_aparte'] = cam['agregar_aparte'] and bool(p.get('agregar')) and 'rc-acciones' in (p['agregar']['tarjeta'] or '')
+                R[f'errores_{k}'] = errs; await ctx.close()
+                continue
             orden = (['aviso'] if var == 'plan_por_armar' else []) + ['total', 'deudas', 'plan', 'split', 'ayuda']
             for nm in orden + ['agregar']:
                 R[f'ok_control_{k}_esta_{nm}'] = p.get(nm) is not None

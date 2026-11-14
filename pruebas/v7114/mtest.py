@@ -72,18 +72,22 @@ async def foto(pg):
 M1_JS = js(r"""
 const T=arg.tx,nombres=arg.nombres;
 const h=[...view().querySelectorAll('h1,h2,h3')].find(e=>vis(e)&&n(e.textContent)===T.debts_h);
-const blk=h?h.closest('section')||h.parentElement:null;
+// spec 6v8.1 fila 31 («El camino a casa»): el bloque «Tus deudas» y su título salen; cada deuda es una parada del camino (#planCard .rc-ruta, con #dList)
+const rc=h?null:view().querySelector('#planCard .rc-ruta');const camino=!!rc&&vis(rc);
+const blk=h?h.closest('section')||h.parentElement:(camino?rc:null);
 const filas=nombres.map(nm=>{const b=blk?[...blk.querySelectorAll('button,[role=button]')].find(x=>vis(x)&&[...x.querySelectorAll('*')].some(y=>n((y.firstChild&&y.firstChild.nodeType===3?y.firstChild.textContent:''))===nm)):null;
   if(!b)return {nm,fila:null};
   const nmEl=[...b.querySelectorAll('*')].find(y=>y.firstChild&&y.firstChild.nodeType===3&&n(y.firstChild.textContent)===nm);
   const rng=document.createRange();rng.selectNode(nmEl.firstChild);const rn=rng.getBoundingClientRect();
   const dot=b.querySelector('.ring-dot');const rd=dot&&vis(dot)?dot.getBoundingClientRect():null;const cs=dot?getComputedStyle(dot):null;
-  return {nm,fila:R(b),ancho_fila:b.getBoundingClientRect().width,nombre:[rn.left,rn.top,rn.right,rn.bottom].map(x=>Math.round(x*10)/10),en_lista:!!b.closest('#dList'),
+  return {nm,fila:R(b),va:b.classList.contains('rc-va'),ancho_fila:b.getBoundingClientRect().width,nombre:[rn.left,rn.top,rn.right,rn.bottom].map(x=>Math.round(x*10)/10),en_lista:!!b.closest('#dList'),
     punto:rd?{caja:R(dot),w:rd.width,h:rd.height,color:cs.backgroundColor,redondo:parseFloat(cs.borderTopLeftRadius)>=Math.min(rd.width,rd.height)/2-0.5||cs.borderTopLeftRadius==='50%',
       oculto_al_lector:dot.getAttribute('aria-hidden')==='true',antes_del_nombre:rd.right<=rn.left+0.5,dentro:rd.left>=b.getBoundingClientRect().left-0.5}:null};});
-const tops=filas.filter(f=>f.fila).map(f=>f.fila[1]);
+// spec 6v8.1 fila 31: las paradas van en el orden de «Tu lista» (la que termina antes, primero), no en el de los datos: se pide una debajo de la otra
+// (20 px o más entre cada una) en el orden que salgan; ese orden lo mide pruebas/v8/camino.cjs. Sin camino, en el orden de `nombres`, como antes
+const tops=filas.filter(f=>f.fila).map(f=>f.fila[1]);if(camino)tops.sort((a,b)=>a-b);
 const verTexto=s=>busca(view(),s,'contiene').map(e=>n(e.textContent).slice(0,60));
-return {hay_titulo:!!h,filas,una_bajo_otra:tops.every((t,i)=>i===0||t>tops[i-1]+20),
+return {hay_titulo:!!h,camino,filas,una_bajo_otra:tops.every((t,i)=>i===0||t>tops[i-1]+20),
   lista:(e=>!!e&&vis(e))(document.getElementById('dList')),carrusel:(e=>!!e&&vis(e))(document.getElementById('dcar')),
   carrusel_en_dom:!!document.getElementById('dcar'),boton_modo:!!document.getElementById('dmTog'),
   dice_lista:verTexto(T.f2_list),dice_una:verTexto(T.f2_one),dice_pct:blk?busca(view(),T.pct,'contiene').filter(e=>blk.contains(e)).map(e=>n(e.textContent).slice(0,60)):[],
@@ -93,9 +97,9 @@ return {hay_titulo:!!h,filas,una_bajo_otra:tops.every((t,i)=>i===0||t>tops[i-1]+
 
 def m1_ok(R, pre, v, esperado):
     """esperado = {nombre: color rgb del token}. Deja las claves ok_* del estado «pre»."""
-    R['info_' + pre] = {'filas': [(f['nm'], f['punto'] and f['punto']['color'], f['punto'] and [f['punto']['w'], f['punto']['h']]) for f in v['filas']],
+    R['info_' + pre] = {'filas': [(f['nm'], f.get('punto') and f['punto']['color'], f.get('punto') and [f['punto']['w'], f['punto']['h']]) for f in v['filas']],
                         'lista': v['lista'], 'carrusel': v['carrusel'], 'boton_modo': v['boton_modo'], 'dice': v['dice_lista'] + v['dice_una'] + v['dice_pct']}
-    R[f'ok_{pre}_esta_el_titulo'] = v['hay_titulo']
+    R[f'ok_{pre}_esta_el_titulo'] = v['hay_titulo'] or v.get('camino')   # spec 6v8.1 fila 31: con el camino el título «Tus deudas» sale; la lista es el camino
     R[f'ok_{pre}_hay_lista'] = v['lista']
     R[f'ok_{pre}_sin_carrusel'] = not v['carrusel'] and not v['carrusel_en_dom']
     R[f'ok_{pre}_sin_boton_de_modo'] = not v['boton_modo'] and not v['dice_lista'] and not v['dice_una']
@@ -104,8 +108,10 @@ def m1_ok(R, pre, v, esperado):
     R[f'ok_{pre}_filas_una_bajo_otra'] = v['una_bajo_otra'] or len(v['filas']) == 1
     R[f'ok_{pre}_cada_fila_con_punto'] = all(f.get('punto') for f in v['filas'])
     pts = [(f['nm'], f.get('punto')) for f in v['filas']]
+    # spec 6v8.1 fila 31: la parada que recibe lo de más (.rc-va) lleva «el punto más grande con aro de su color»: 16 px; las demás, 12
+    tam = {f['nm']: (16 if f.get('va') else 12) for f in v['filas']}
     R[f'ok_{pre}_punto_del_color_de_su_deuda'] = all(p and cerca(rgb(p['color']), rgb(esperado[nm]), 1) for nm, p in pts)
-    R[f'ok_{pre}_punto_redondo_de_12'] = all(p and abs(p['w'] - 12) <= 0.5 and abs(p['h'] - 12) <= 0.5 and p['redondo'] for _, p in pts)
+    R[f'ok_{pre}_punto_redondo_de_12'] = all(p and abs(p['w'] - tam[nm]) <= 0.5 and abs(p['h'] - tam[nm]) <= 0.5 and p['redondo'] for nm, p in pts)
     R[f'ok_{pre}_punto_antes_del_nombre_y_dentro'] = all(p and p['antes_del_nombre'] and p['dentro'] for _, p in pts)
     R[f'ok_{pre}_punto_no_se_lee'] = all(p and p['oculto_al_lector'] for _, p in pts)
     R[f'ok_{pre}_nada_fuera_de_pantalla'] = not v['desborda'] and not v['fuera']

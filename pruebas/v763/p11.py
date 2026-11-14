@@ -90,6 +90,14 @@ async def caso(nueva):
             caj += [(tab, g) for g in await cajitas(pg)]
             for k in keys:
                 d, L = await rotulo(k, True)
+                # spec 6v8.1 fila 31 («El camino a casa»): el bloque «Cuánto va a cada deuda este mes» y su título salen de Deudas (#splitCard queda
+                # escondido con .rc-fuera y sus filas pasan, copiadas, a las paradas). Con el camino, plan_split_h no se mide como rótulo: se pide que
+                # no se vea y que las paradas lleven la línea «Este mes …» que lo reemplaza; si no hay camino, se mide como antes.
+                if tab == 'debts' and k == 'plan_split_h' and await pg.evaluate("()=>!!document.querySelector('#view #planCard .rc-ruta')"):
+                    R[f'info_{lang}_{tab}_{k}'] = d
+                    R[f'ok_{lang}_{tab}_{k}_fuera_con_el_camino'] = not d.get('hay') and await pg.evaluate(
+                        "()=>{const s=document.querySelector('#view #splitCard');return !!s&&s.classList.contains('rc-fuera')&&!s.offsetParent&&document.querySelectorAll('#view .rc-ruta .rc-este-mes').length>0}")
+                    continue
                 R[f'info_{lang}_{tab}_{k}'] = d
                 R[f'ok_control_{lang}_{tab}_{k}_esta'] = bool(L)
                 # v7.94 · spec 6al.1 (reabre 6m.7): todos los rótulos van como en el diccionario, sin mayúsculas puestas por CSS (antes: todo en mayúscula)

@@ -136,9 +136,18 @@ async def colores_guardados(pg):
     return {d['id']: d.get('color') for d in e['debts']}
 
 
+async def desplegar(pg):
+    """spec 6v8.1 fila 31 (plegado): con más de 5 deudas vivas el camino muestra hasta la parada resaltada y las dos que siguen; el resto queda detrás de
+    «Ver las otras {n}» (.rc-pliegue). Se toca esa fila, como la persona, para que todas las paradas se vean. Sin camino o sin plegado no hace nada."""
+    b = pg.locator('#view .rc-ruta .rc-pliegue')
+    if await b.count() and await b.first.is_visible():
+        await b.first.scroll_into_view_if_needed(); await b.first.click(); await esperar(pg, 400)
+
+
 async def abrir_deuda(pg, nombre):
     """Deudas › la fila de la lista con ese nombre. v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» solo en lista; antes era la tarjeta del carrusel (.dcar-card)."""
     await a_pestana(pg, 'debts')
+    await desplegar(pg)   # spec 6v8.1 fila 31: las paradas plegadas se abren con «Ver las otras {n}»
     ok = await pg.evaluate("""(n)=>{const c=[...document.querySelectorAll('#view #dList .row-btn')].find(c=>c.querySelector('.name').firstChild.textContent===n);if(!c)return false;c.setAttribute('data-colt','1');return true}""", nombre)
     if not ok:
         return False
@@ -152,6 +161,7 @@ async def lee_carrusel(pg):
     """v7.114 · spec 6bq.5b 1 (M1): ya no hay carrusel ni barrita en Deudas; el color de cada deuda va en el punto de su fila de la lista (#dList).
     Una fila sin punto (o con un punto que no se ve) se informa como «sin punto»: no calza con ningún color. (El nombre de la función queda por los casos que la llaman.)"""
     await a_pestana(pg, 'debts')
+    await desplegar(pg)   # spec 6v8.1 fila 31: con el camino plegado, las paradas de detrás de «Ver las otras {n}» no se ven hasta tocarla
     return await pg.evaluate("""()=>Object.fromEntries([...document.querySelectorAll('#view #dList .row-btn')].map(c=>{const i=c.querySelector('.ring-dot');const r=i?i.getBoundingClientRect():null;
       return [c.querySelector('.name').firstChild.textContent,i&&r.width>0&&r.height>0&&getComputedStyle(i).visibility!=='hidden'?getComputedStyle(i).backgroundColor:'sin punto']}))""")
 
@@ -918,6 +928,7 @@ async def caso_contraste(nueva):
         ps = [pago(f'p{i}', f'x{i}', '2026-09-05', 100000 + i, 0) for i in range(NC)]    # 50 % pagado: capital 100000 de 200000
         ctx, pg, errs = await nueva(390, 1400, est=est(ds, ps, budget=120000, theme=tema), reloj=RELOJ)
         await a_pestana(pg, 'debts')
+        await desplegar(pg)   # spec 6v8.1 fila 31: 12 deudas vivas: el camino se pliega; se abre con «Ver las otras {n}» para medir los 12 puntos
         tk = await tokens(pg)
         R[f'ok_{tema}_tokens_de_la_tabla_de_6bp4'] = len(tk) == NC and all(rgb(x) and rgb(x)[3] > .99 and igual(x, hex_rgb(HEX[tema][i])) for i, x in enumerate(tk))
         R[f'info_{tema}_tokens'] = tk

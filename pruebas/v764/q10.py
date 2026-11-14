@@ -27,7 +27,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v764 import (EST, a_pestana, abierta, cerrar_hoja, deuda, deudas_en_lista, dia_txt, js, leer_lista, money, pago, solo_este, t,  # noqa: E402
                    texto_hoja, tocar_marcado, tx)
 
-FILA_JS = r"""const hd=busca(view(),arg[1],'igual')[0];const blk=hd?bloque(hd):null;if(!blk)return null;
+# spec 6v8.1 fila 31: sin el título «Tus deudas», las filas son las paradas del camino (#planCard .rc-ruta), como en leer_lista de _v764.py
+FILA_JS = r"""const hd=busca(view(),arg[1],'igual')[0];const blk=hd?bloque(hd):view().querySelector('#planCard .rc-ruta');if(!blk)return null;
 const L=busca(view(),arg[0],'empieza').filter(e=>blk.contains(e));for(const e of L){const b=botonDe(e);if(b)return b}return null"""
 
 
@@ -49,7 +50,8 @@ async def caso(nueva):
         nombres = [d['name'] for d in nh]
         c = await deudas_en_lista(pg, lang, nombres)
         R[f'info_{k}'] = c
-        R[f'ok_control_{k}_deudas_a_la_vista'] = await pg.evaluate(js("return busca(view(),arg,'igual').length>0"), await t(pg, 'your_debts'))
+        # spec 6v8.1 fila 31: con «El camino a casa» el título «Tus deudas» sale y las deudas se ven como paradas (leer_lista: camino)
+        R[f'ok_control_{k}_deudas_a_la_vista'] = await pg.evaluate(js("return busca(view(),arg,'igual').length>0"), await t(pg, 'your_debts')) or bool(c.get('camino'))
         R[f'ok_{k}_tus_deudas_en_lista'] = c['lista']
         R[f'ok_{k}_nada_se_desliza_de_lado'] = c.get('se_desliza_de_lado') == 0
         R[f'ok_{k}_sin_ver_todas_ni_de_a_una'] = c.get('ver_todas') == 0 and c.get('de_a_una') == 0
