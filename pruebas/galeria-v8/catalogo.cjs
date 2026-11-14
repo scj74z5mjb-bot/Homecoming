@@ -1,0 +1,235 @@
+// Galería de estados de la v8 · qué estados y qué vistas se fotografían.
+// ESTADOS: datos fijos en datos/<id>.json (los hace hacer-datos.cjs; después se quedan quietos en git).
+// VISTAS: cada hoja, pantalla, pestaña, paso y confirmación, con cómo abrirla y cuándo aplica.
+// comprobar.cjs saca del código de la app la lista de hojas (function sh…), de pantallas (PANT), de pestañas y de campos de Ajustes (SET_F)
+// y falla si alguna no está aquí (en una vista o en FUERA con su razón).
+
+// ── Estados ────────────────────────────────────────────────────────────────────────────────────────────────
+// vistas: 'datos' = todas las vistas de datos; o una lista de ids de vistas propias del estado.
+// pedido: el estado que pidió la directora el 14 nov 07:50Z («no alcanza, PRO prendido y apagado, sin datos, error, primer uso,
+// con cuotas, con ahorro en 0, y fila mayor que el ingreso»); los demás salen del código (los 7 ejemplos de demoData, el idioma, la moneda).
+const ESTADOS = [
+  { id: 'primer-uso', nombre: 'Primer uso', que: 'Teléfono sin nada guardado: la bienvenida, sus cuatro preguntas, «Tus horas» y el recorrido al entrar.', pedido: 'primer uso', vistas: 'bienvenida' },
+  { id: 'faltan-de-anotar', nombre: 'Recién llegado', que: 'Lo que queda al terminar la bienvenida: una sola deuda «Todas mis deudas» (Faltan de anotar), sin plan, sin lo básico.', vistas: 'datos' },
+  { id: 'sin-datos', nombre: 'Sin datos', que: 'Terminó la bienvenida y quitó la única deuda: sin deudas, sin gastos del año, ahorro en 0.', pedido: 'sin datos', vistas: 'datos' },
+  { id: 'base', nombre: 'Ejemplo de siempre (PRO apagado)', que: 'Los datos de ejemplo de la app (3 deudas, gastos del año, ahorro), el PRO nunca prendido.', pedido: 'PRO apagado', vistas: 'datos' },
+  { id: 'pro', nombre: 'PRO prendido', que: 'El ejemplo de siempre con el PRO prendido, cinco grupos con monto y 11 gastos anotados en noviembre.', pedido: 'PRO prendido', vistas: 'datos' },
+  { id: 'pro-apagado', nombre: 'PRO apagado con grupos', que: 'Lo mismo que «PRO prendido», con el PRO apagado otra vez: los grupos y los gastos quedan guardados.', pedido: 'PRO apagado', vistas: 'datos' },
+  { id: 'no-alcanza', nombre: 'No alcanza', que: 'Ejemplo «tight» de la app: lo que paga al mes no cubre los mínimos; sin ahorro ni gastos del año.', pedido: 'no alcanza', vistas: 'datos' },
+  { id: 'cuotas', nombre: 'Con compras a cuotas', que: 'Ejemplo «cuotas»: una tarjeta y cuatro compras a cuotas; una hace su última cuota este mes.', pedido: 'con cuotas', vistas: 'datos' },
+  { id: 'ahorro-0', nombre: 'Ahorro en 0', que: 'El ejemplo de siempre con el ahorro de emergencia en 0, sin ahorro al mes y sin movimientos.', pedido: 'con ahorro en 0', vistas: 'datos' },
+  { id: 'fila-mayor', nombre: 'Fila mayor que el ingreso', que: 'El ejemplo de siempre con lo básico (₡1,600,000) más alto que lo que le llega al mes (₡1,450,000).', pedido: 'fila mayor que el ingreso', vistas: 'datos' },
+  { id: 'terminadas', nombre: 'Deudas terminadas', que: 'El ejemplo de siempre con las tres deudas en 0: de vuelta en casa.', vistas: 'datos' },
+  { id: 'ingles', nombre: 'En inglés', que: 'El ejemplo de siempre con la app en inglés.', vistas: 'datos' },
+  { id: 'dolares', nombre: 'En dólares', que: 'El ejemplo de siempre en dólares (montos ÷ 500, con céntimos).', vistas: 'datos' },
+  { id: 'hipoteca', nombre: 'Montos grandes (casa)', que: 'Ejemplo «house»: hipoteca de ₡38,5 millones, cinco deudas, un microcrédito al 51,5 %.', vistas: 'datos' },
+  { id: 'muchas-deudas', nombre: 'Montos pequeños, cinco deudas', que: 'Ejemplo «small»: cinco deudas pequeñas, una al 0 %.', vistas: 'datos' },
+  { id: 'cuatro-deudas', nombre: 'Cuatro deudas, una al 0 %', que: 'Ejemplo «cards»: una tarjeta grande al 36 % y un préstamo familiar al 0 %.', vistas: 'datos' },
+  { id: 'dos-caminos', nombre: 'Dos caminos distintos', que: 'Ejemplo «split»: con la más pequeña cae primero una deuda; con la más cara, otra.', vistas: 'datos' },
+  { id: 'error-no-guarda', nombre: 'Error: el teléfono no guarda', que: 'El ejemplo de siempre con el guardado roto (localStorage lleno): lo que dice la app al guardar.', pedido: 'error', vistas: ['err-guardar-ahorro', 'err-guardar-pago'], avisos: true },
+  { id: 'error-datos-rotos', nombre: 'Error: datos rotos', que: 'Lo guardado en el teléfono no se puede leer (JSON cortado): lo que la app muestra al abrir.', pedido: 'error', vistas: ['al-abrir'] },
+];
+
+// ── Vistas ────────────────────────────────────────────────────────────────────────────────────────────────
+// js: lo que se corre en la página para abrirla (después de reiniciar en la pestaña «en»).
+// pasos(pg, h): para lo que necesita toques. Devuelve true si llegó, { no: 'razón' } si con estos datos no existe (no es falla), o un texto con lo que falló.
+// aplica: condición sobre los datos (en la página). Si aplica y no se abre, es FALLA; si no aplica, «no aplica» con su razón.
+// espera: qué tiene que quedar abierto ('hoja', 'ajustes', 'arma-tu-plan', 'confirmacion', 'pestaña', 'recorrido', 'bienvenida').
+// cubre: qué funciones o pantallas del código fotografía (para comprobar.cjs).
+const D0 = 'S.debts.find(d=>d.balance>.005)';
+const V = [];
+const pest = (id, nombre) => V.push({ id: 'pest-' + id, grupo: 'Pestañas', nombre, en: id, js: '', espera: 'pestaña', cubre: ['tab:' + id] });
+pest('today', 'Hoy'); pest('debts', 'Deudas'); pest('savings', 'Tu plata'); pest('progress', 'Progreso');
+
+const hoja = (id, nombre, js, o = {}) => V.push(Object.assign({ id, grupo: o.grupo || 'Hojas y pantallas', nombre, en: o.en || 'today', js, espera: o.espera || 'hoja', cubre: o.cubre || [] }, o));
+// «Anotar» de la barra (6v8.1 fila 26)
+hoja('anotar', '«¿Qué querés anotar?» (Anotar, en la barra)', "document.querySelector('nav [data-lg-anotar]').click()", { cubre: ['anotar'] });
+// Hoy
+hoja('month', 'Pagos de este mes', 'shMonth()', { cubre: ['shMonth', 'pant:month'] });
+hoja('total', 'Lo que debés, deuda por deuda', 'shTotal()', { cubre: ['shTotal', 'pant:total'] });
+hoja('perday', 'Por día', 'shPerDay()', { aplica: 'S.essentials>0', cubre: ['shPerDay'] });
+hoja('move', 'Qué podés mover', 'shMove()', { cubre: ['shMove'] });
+hoja('ess', 'Lo básico', 'shEss()', { cubre: ['shEss'] });
+hoja('way', 'Cuánto llevás del camino', 'shWay()', { cubre: ['shWay'] });
+hoja('pay', 'Ya pagué (la deuda que sigue)', `shPay(${D0}.id)`, { aplica: D0, cubre: ['shPay'] });
+hoja('pay-tarjeta', 'Ya pagué una tarjeta', "shPay(S.debts.find(d=>d.balance>.005&&d.type==='card').id)", { aplica: "S.debts.some(d=>d.balance>.005&&d.type==='card')" });
+hoja('pay-cuotas', 'Ya pagué una compra a cuotas', "shPay(S.debts.find(d=>d.balance>.005&&d.type==='cuotas').id)", { aplica: "S.debts.some(d=>d.balance>.005&&d.type==='cuotas')" });
+hoja('payall', '«¿Pagaste todo lo de … este mes?» (Ya pagué con menos del pago del mes)', '', { cubre: ['shPayAll'],
+  // payAsk (app): pregunta si lo anotado está entre el mínimo y el pago del plan de este mes; se anota el plan menos ₡1 en la deuda que recibe lo de más
+  aplica: "monthPayments().some(r=>!r.paid&&!r.d.gone&&r.d.type!=='cuotas'&&r.plan-r.d.min>=2)",
+  pasos: async (pg) => {
+    const v = await pg.evaluate(() => { const r = monthPayments().find(r => !r.paid && !r.d.gone && r.d.type !== 'cuotas' && r.plan - r.d.min >= 2); shPay(r.d.id); return Math.round(r.plan) - 1; });
+    await pg.waitForTimeout(300); const f = await pg.$('#pTotal'); if (!f) return 'sin campo pTotal'; await f.fill(String(v)); await pg.waitForTimeout(150);
+    const b = await pg.$('#sheet.open [data-action=pay-confirm]'); if (!b) return 'sin botón pay-confirm'; await b.click(); await pg.waitForTimeout(500);
+    return await pg.evaluate(() => !!document.querySelector('#paCajitas') || 'no salió la pregunta (pa_q)');
+  } });
+hoja('yp', '«¿Ya pagaste?» (las filas del mes)', 'shYp()', { aplica: 'typeof ypRows==="function"&&ypRows().rows.length>0', cubre: ['shYp'] });
+hoja('extra', 'Anotar un pago extra', 'shExtra()', { aplica: D0, cubre: ['shExtra'] });
+hoja('whatif', '¿Y si…?', 'shWhatIf()', { aplica: D0, cubre: ['shWhatIf', 'pant:whatif'] });
+hoja('cal', 'Recordármelo en el calendario', 'shCal()', { cubre: ['shCal'] });
+hoja('inst', 'Instalar la app', 'shInst()', { cubre: ['shInst'] });
+// Deudas
+hoja('debt-1', 'Una deuda (la primera)', 'shDebt(S.debts[0].id)', { en: 'debts', aplica: 'S.debts.length>0', cubre: ['shDebt', 'pant:debt'] });
+hoja('debt-tarjeta', 'Una deuda: tarjeta', "shDebt(S.debts.find(d=>d.type==='card').id)", { en: 'debts', aplica: "S.debts.some(d=>d.type==='card')" });
+hoja('debt-poliza', 'Una deuda: préstamo con póliza', "shDebt(S.debts.find(d=>d.type==='loan'&&d.ins>0).id)", { en: 'debts', aplica: "S.debts.some(d=>d.type==='loan'&&d.ins>0)" });
+hoja('debt-cuotas', 'Una deuda: compra a cuotas', "shDebt(S.debts.find(d=>d.type==='cuotas').id)", { en: 'debts', aplica: "S.debts.some(d=>d.type==='cuotas')" });
+hoja('hist', 'Historial de pagos de una deuda', 'shHist(S.payments.length?S.payments[S.payments.length-1].debt:S.debts[0].id)', { en: 'debts', aplica: 'S.debts.length>0', cubre: ['shHist', 'pant:hist'] });
+hoja('dcol', 'Color de una deuda', 'shDCol(S.debts[0].id)', { en: 'debts', aplica: 'S.debts.length>0', cubre: ['shDCol'] });
+hoja('cuotas', 'Tus cuotas', 'shCuotas()', { en: 'debts', aplica: "S.debts.some(d=>d.type==='cuotas')", cubre: ['shCuotas', 'pant:cuotas'] });
+hoja('budget', 'Cuánto pago al mes', 'shBudget()', { en: 'debts', cubre: ['shBudget'] });
+hoja('pays', 'Cuánto va a cada deuda (Tus pagos)', 'shPays()', { en: 'debts', aplica: D0, cubre: ['shPays', 'pant:pays'] });
+hoja('why', '¿Cuál me conviene? (bola de nieve o avalancha)', 'shWhy()', { en: 'debts', cubre: ['shWhy'] });
+// Tu plata
+hoja('ing', 'Lo que te llega al mes', 'shIng(false)', { en: 'savings', cubre: ['shIng', 'pant:ing', 'set:sal'] });
+hoja('yrlist', 'Gastos del año', 'shYrList()', { en: 'savings', cubre: ['shYrList', 'pant:yrlist'] });
+hoja('yearly-view', 'Un gasto del año', 'shYearlyView(S.yearly[0].id)', { en: 'savings', aplica: 'S.yearly.length>0', cubre: ['shYearlyView', 'pant:yv'] });
+hoja('yearly-which', '¿De cuál año es este pago? (gasto del año)', 'shYearlyWhich(S.yearly[0].id)', { en: 'savings', aplica: 'S.yearly.length>0', cubre: ['shYearlyWhich'] });
+hoja('yearly-again', 'Volver a pagar un gasto del año', 'shYearlyAgain(S.yearly[0].id)', { en: 'savings', aplica: 'S.yearly.length>0', cubre: ['shYearlyAgain'] });
+hoja('yearly-edit', 'Cambiar un gasto del año', 'shYearly(S.yearly[0].id)', { en: 'savings', aplica: 'S.yearly.length>0', cubre: ['shYearly'] });
+hoja('yearly-new', 'Agregar un gasto del año', "shYearly('')", { en: 'savings' });
+// PRO
+hoja('pro', 'Presupuesto PRO', 'shPro()', { en: 'savings', cubre: ['shPro', 'pant:pro'] });
+hoja('bgsplit', 'Cuánto va a cada grupo (PRO)', 'shBgSplit()', { en: 'savings', aplica: 'pfReady()', cubre: ['shBgSplit', 'pant:bgsplit'] });
+hoja('bgcolor', 'Color y emoji de un grupo (PRO)', 'shBgSplit();shBgColor(bgDraft[0].id)', { en: 'savings', aplica: 'pfReady()', cubre: ['shBgColor'] });
+hoja('bggroup', 'Un grupo del PRO (Casa)', "shBgGroup('casa')", { en: 'savings', aplica: 'bgState().ok', cubre: ['shBgGroup', 'pant:bg'] });
+hoja('bglist', 'Gastos anotados (PRO)', "shBgList('all')", { en: 'savings', aplica: 'proOn()&&S.pro.g&&S.pro.g.length>0', cubre: ['shBgList', 'pant:bgl'] });
+hoja('gasto', 'Un gasto anotado (PRO)', 'shGasto(S.pro.g[0].id)', { en: 'savings', aplica: 'proOn()&&S.pro.g&&S.pro.g.length>0', cubre: ['shGasto'] });
+hoja('hand', 'Anotar un gasto a mano (PRO)', 'shHand()', { en: 'savings', aplica: 'proOn()', cubre: ['shHand'] });
+hoja('paste', 'Pegar lo del banco (PRO)', 'shPaste()', { en: 'savings', aplica: 'proOn()&&typeof SW_PEGAR!=="undefined"&&SW_PEGAR', cubre: ['shPaste'] });
+hoja('quin', 'La quincena (PRO)', 'shQuin()', { en: 'savings', aplica: 'proOn()&&!!proQuin()', cubre: ['shQuin'] });
+// Progreso
+hoja('fundlog', 'Entradas y salidas del ahorro', 'shFundLog()', { en: 'progress', cubre: ['shFundLog', 'pant:fundlog'] });
+hoja('fund-add', 'Agregué a mi ahorro', "shFund('add')", { en: 'progress', cubre: ['shFund'] });
+hoja('fund-use', 'Usé mi ahorro', "shFund('use')", { en: 'progress' });
+hoja('ahorrar', '¿Querés ahorrar? Acá te ayudo', 'shAhorrar()', { en: 'progress', cubre: ['shAhorrar', 'pant:ahorrar'] });
+hoja('savnext', 'Siguiente paso del ahorro', 'shSavNext()', { en: 'progress', cubre: ['shSavNext'] });
+hoja('int', 'Intereses', 'shInt()', { en: 'progress', cubre: ['shInt', 'pant:intereses'] });
+hoja('album', 'Tu álbum', 'shAlbum()', { en: 'progress', cubre: ['shAlbum', 'pant:album'] });
+hoja('stk', 'Un sticker de cerca', 'shStk((achievements().find(a=>a.done)||achievements()[0]).id)', { en: 'progress', cubre: ['shStk'] });
+// Ajustes (pantalla) y sus hojas
+hoja('settings', 'Ajustes', 'shSettings()', { grupo: 'Ajustes', espera: 'ajustes', cubre: ['shSettings', 'pant:settings'] });
+hoja('settings-todo', 'Ajustes con todos los grupos abiertos', '', { grupo: 'Ajustes', espera: 'ajustes', pasos: async (pg) => {
+  await pg.evaluate(() => shSettings()); await pg.waitForTimeout(400);
+  // 6v8 fila 22: grupos que se abren y se cierran; se abren los cerrados
+  const n = await pg.evaluate(() => { let n = 0; document.querySelectorAll('#view [aria-expanded=false]').forEach(b => { b.click(); n++; }); return n; });
+  await pg.waitForTimeout(400); return n > 0 || 'no hay grupos cerrados en Ajustes';
+} });
+for (const [k, n] of [['name', 'Tu nombre'], ['hrs', 'Horas de trabajo'], ['ess', 'Lo básico (Ajustes)'], ['pay', 'Día de pago'], ['fund', 'Ahorro al mes'], ['lang', 'Idioma'], ['theme', 'Tema']])
+  hoja('set-' + k, 'Ajustes › ' + n, `shSettings();shSetField('${k}')`, { grupo: 'Ajustes', cubre: ['set:' + k].concat(k === 'name' ? ['shSetField'] : []) });
+hoja('currency', 'Ajustes › Moneda', 'shSettings();shCurrency()', { grupo: 'Ajustes', cubre: ['shCurrency'] });
+hoja('more', 'Ajustes › Más', 'shSettings();shMore()', { grupo: 'Ajustes', cubre: ['shMore', 'pant:more'] });
+hoja('fb', 'Ajustes › Contanos (beta)', 'shSettings();shFb()', { grupo: 'Ajustes', aplica: 'typeof BETA!=="undefined"&&!!BETA', cubre: ['shFb'] });
+// Confirmaciones
+hoja('conf-quitar', 'Confirmación: quitar una deuda', 'debtRemove(S.debts[0].id)', { grupo: 'Confirmaciones', en: 'debts', espera: 'confirmacion', aplica: 'S.debts.length>0' });
+hoja('conf-borrar', 'Confirmación: borrar todo', "ask(t('reset_confirm'),t('erase'))", { grupo: 'Confirmaciones', espera: 'confirmacion' });
+hoja('conf-salir', 'Confirmación: ¿salir sin guardar? (Ajustes)', '', { grupo: 'Confirmaciones', espera: 'confirmacion', pasos: async (pg) => {
+  await pg.evaluate(() => { shSettings(); shSetField('ess'); }); await pg.waitForTimeout(400);
+  const f = await pg.$('#sheet.open input'); if (!f) return 'la hoja de lo básico no tiene campo'; await f.fill('987654'); await pg.waitForTimeout(150);
+  const b = await pg.$('#sheet.open [data-action=set-back]'); if (!b) return 'sin «Atrás» (set-back)'; await b.click(); await pg.waitForTimeout(500);
+  return await pg.evaluate(() => !!document.querySelector('#confirm.open') || 'no salió la confirmación');
+} });
+// Campos con error
+const escribir = async (pg, sel, val) => { const f = await pg.$(sel); if (!f) return false; await f.fill(String(val)); await pg.waitForTimeout(150); return true; };
+hoja('err-fund-de-mas', 'Error: «Usé mi ahorro» con más de lo que hay', '', { grupo: 'Errores de campo', en: 'progress', aplica: 'S.fund.balance>0', pasos: async (pg) => {
+  await pg.evaluate(() => shFund('use')); await pg.waitForTimeout(300);
+  const v = await pg.evaluate(() => Math.ceil(S.fund.balance + 1000)); if (!await escribir(pg, '#fAmt', v)) return 'sin campo fAmt';
+  await pg.waitForTimeout(300); /* la app puede avisar al escribir y apagar «Guardar»; si no, se toca */
+  if (!await pg.evaluate(() => !!(document.querySelector('#fErr') || {}).textContent)) { const b = await pg.$('#sheet.open [data-action=fund-save]'); if (!b) return 'sin botón fund-save'; await b.click({ timeout: 3000 }).catch(() => {}); await pg.waitForTimeout(400); }
+  return await pg.evaluate(() => !!(document.querySelector('#fErr') || {}).textContent || 'no salió el error (fErr)');
+} });
+hoja('err-cuotas-de-mas', 'Error: «Ya pagué» de una compra a cuotas con más de su saldo', '', { grupo: 'Errores de campo', aplica: "S.debts.some(d=>d.balance>.005&&d.type==='cuotas')", pasos: async (pg) => {
+  const v = await pg.evaluate(() => { const d = S.debts.find(d => d.balance > .005 && d.type === 'cuotas'); shPay(d.id); return Math.ceil(d.balance + 50000); }); await pg.waitForTimeout(300);
+  if (!await escribir(pg, '#pTotal', v)) return 'sin campo pTotal';
+  const b = await pg.$('#sheet.open [data-action=pay-confirm]'); if (!b) return 'sin botón pay-confirm'; await b.click(); await pg.waitForTimeout(400);
+  return await pg.evaluate(() => !!(document.querySelector('#pWarn') || {}).textContent || 'no salió el aviso (pWarn)');
+} });
+hoja('err-extra-de-mas', 'Error: «Anotar un pago extra» con más del saldo', '', { grupo: 'Errores de campo', aplica: D0, pasos: async (pg) => {
+  await pg.evaluate(() => shExtra()); await pg.waitForTimeout(300);
+  const f = await pg.$('#sheet.open input[data-amt]'); if (!f) return 'sin campo de monto'; await f.fill(String(await pg.evaluate(() => Math.ceil(S.debts.reduce((a, d) => a + d.balance, 0) + 100000))));
+  await pg.waitForTimeout(400); /* con más de lo que se debe en total, la app avisa al escribir y apaga el botón (extraConfirm, 6aa.2) */
+  return await pg.evaluate(() => !!document.querySelector('#sheet.open .warn') || 'no salió el aviso (.warn)');
+} });
+
+// Armá tu plan: cada paso, tocando «Siguiente» con los datos que ya hay
+for (let i = 0; i <= 6; i++) V.push({ id: 'wiz-' + i, grupo: 'Armá tu plan', nombre: 'Armá tu plan, paso ' + i, en: 'today', espera: 'arma-tu-plan', cubre: i ? [] : ['wizOpen'],
+  pasos: async (pg) => {
+    await pg.evaluate(() => wizOpen()); await pg.waitForTimeout(500);
+    for (let k = 0; k < i; k++) {
+      const r = await pg.evaluate(() => { if (!wiz) return 'Armá tu plan se cerró'; const vis = q => [...document.querySelectorAll('#view [data-action=' + q + ']')].find(x => x.checkVisibility()); const b = vis('wiz-next') || vis('wiz-choose') || vis('wiz-finish'); if (!b) return 'sin «Siguiente» ni «Por …»'; if (b.dataset.action === 'wiz-finish') return { no: 'Armá tu plan tiene menos pasos con estos datos' }; b.click(); return true; });
+      if (r !== true) return r; await pg.waitForTimeout(600);
+    }
+    return await pg.evaluate(() => !!wiz || 'Armá tu plan se cerró');
+  } });
+V.push({ id: 'wiz-err', grupo: 'Armá tu plan', nombre: 'Armá tu plan, error: «Guardar y agregar otra» sin datos', en: 'today', espera: 'arma-tu-plan', pasos: async (pg) => {
+  await pg.evaluate(() => wizOpen()); await pg.waitForTimeout(500);
+  const n = await pg.$('#view [data-action=wiz-next]'); if (!n) return 'sin «Empezar»'; await n.click(); await pg.waitForTimeout(600);
+  const b = await pg.$('#view [data-action=wiz-add]'); if (!b) return 'sin «Guardar y agregar otra»'; await b.click(); await pg.waitForTimeout(400);
+  return await pg.evaluate(() => !!(document.querySelector('#wErr') || {}).textContent || 'no salió el error (wErr)');
+} });
+
+// Recorridos (consejos por pestaña y el del PRO): cada paso
+for (const [tb, nm, n] of [['today', 'Hoy', 6], ['debts', 'Deudas', 4], ['savings', 'Tu plata', 4], ['progress', 'Progreso', 4], ['pro', 'PRO', 5]])
+  for (let i = 1; i <= n; i++) V.push({ id: `tour-${tb}-${i}`, grupo: 'Recorridos', nombre: `Recorrido de ${nm}, paso ${i}`, en: 'today', espera: 'recorrido', cubre: i === 1 ? ['tour:' + tb] : [],
+    pasos: async (pg) => {
+      await pg.evaluate(tb => startTour(tb), tb); await pg.waitForTimeout(900);
+      for (let k = 1; k < i; k++) {
+        const r = await pg.evaluate(() => { if (!(typeof tourI === 'number' && tourI >= 0)) return { no: 'el recorrido tiene menos pasos con estos datos' }; const b = [...document.querySelectorAll('[data-action=tour-next]')].find(x => x.checkVisibility()); if (!b) return 'sin «Siguiente»'; b.click(); return true; });
+        if (r !== true) return r; await pg.waitForTimeout(1000);
+      }
+      return await pg.evaluate(() => (typeof tourI === 'number' && tourI >= 0) || { no: 'el recorrido tiene menos pasos con estos datos (o ninguno)' });
+    } });
+
+// Bienvenida (solo en «Primer uso»): cada pantalla, en orden, con los toques reales
+const BIENVENIDA = [
+  ['bv-inicio', 'Bienvenida: inicio', []],
+  ['bv-nombre', 'Bienvenida: tu nombre', ['b:Empezar']],
+  ['bv-deuda', 'Bienvenida: ¿cuánto debés?', ['b:Empezar', 'b:Saltar']],
+  ['bv-deuda-err', 'Bienvenida: ¿cuánto debés?, error sin monto', ['b:Empezar', 'b:Saltar', 'b:Siguiente']],
+  ['bv-pago', 'Bienvenida: ¿cuánto pagás al mes?', ['b:Empezar', 'b:Saltar', 'f:#onbIn=500000', 'b:Siguiente']],
+  ['bv-ingreso', 'Bienvenida: ¿cuánto te llega?', ['b:Empezar', 'b:Saltar', 'f:#onbIn=500000', 'b:Siguiente', 'f:#onbIn=50000', 'b:Siguiente']],
+  ['bv-semana', 'Bienvenida: tu semana de trabajo', ['b:Empezar', 'b:Saltar', 'f:#onbIn=500000', 'b:Siguiente', 'f:#onbIn=50000', 'b:Siguiente', 'f:#onbIn=1450000', 'f:#onbDay=24', 'b:Siguiente']],
+  ['bv-horas-1', 'Bienvenida: Tus horas, página 1', ['b:Empezar', 'b:Saltar', 'f:#onbIn=500000', 'b:Siguiente', 'f:#onbIn=50000', 'b:Siguiente', 'f:#onbIn=1450000', 'f:#onbDay=24', 'b:Siguiente', 'c:[data-action=onb-hw]', 'b:Ver mis horas', 'w:2500']],
+  ['bv-horas-2', 'Bienvenida: Tus horas, página 2', ['b:Empezar', 'b:Saltar', 'f:#onbIn=500000', 'b:Siguiente', 'f:#onbIn=50000', 'b:Siguiente', 'f:#onbIn=1450000', 'f:#onbDay=24', 'b:Siguiente', 'c:[data-action=onb-hw]', 'b:Ver mis horas', 'w:2500', 'c:[data-action=th-sig]', 'w:2500']],
+  ['bv-entrar', 'Bienvenida: al entrar (recorrido, paso 1)', ['b:Empezar', 'b:Saltar', 'f:#onbIn=500000', 'b:Siguiente', 'f:#onbIn=50000', 'b:Siguiente', 'f:#onbIn=1450000', 'f:#onbDay=24', 'b:Siguiente', 'c:[data-action=onb-hw]', 'b:Ver mis horas', 'w:2500', 'c:[data-action=th-sig]', 'w:2500', 'c:[data-action=onb-finish]', 'w:2500']],
+];
+const correrToques = async (pg, lista) => {
+  for (const p of lista) {
+    const [k, v] = [p.slice(0, 1), p.slice(2)];
+    try {
+      if (k === 'b') await pg.getByRole('button', { name: v, exact: true }).first().click({ timeout: 4000 });
+      else if (k === 'c') await pg.locator(v).first().click({ timeout: 4000 });
+      else if (k === 'f') { const [sel, val] = v.split('='); await pg.fill(sel, val, { timeout: 4000 }); }
+      else if (k === 'w') { await pg.waitForTimeout(+v); continue; }
+    } catch (e) { return `no pude «${p}»: ${String(e.message || e).split('\n')[0].slice(0, 120)}`; }
+    await pg.waitForTimeout(550);
+  }
+  return true;
+};
+for (const [id, nombre, toques] of BIENVENIDA) V.push({ id, grupo: 'Bienvenida', nombre, en: '', espera: id === 'bv-entrar' ? 'recorrido' : 'bienvenida', recargar: true, pasos: pg => correrToques(pg, toques), cubre: id === 'bv-inicio' ? ['bienvenida'] : [] });
+
+// Vistas de los estados de error
+V.push({ id: 'al-abrir', grupo: 'Error', nombre: 'Lo que se ve al abrir', en: '', espera: '', js: '' });
+V.push({ id: 'err-guardar-ahorro', grupo: 'Error', nombre: '«Agregué a mi ahorro» con el teléfono sin guardar', en: 'progress', espera: '', pasos: async (pg) => {
+  await pg.evaluate(() => shFund('add')); await pg.waitForTimeout(300);
+  const f = await pg.$('#sheet.open input'); if (!f) return 'sin campo'; await f.fill('12000');
+  const b = await pg.$('#sheet.open [data-action=fund-save]'); if (!b) return 'sin botón fund-save'; await b.click(); await pg.waitForTimeout(500);
+  return await pg.evaluate(() => (document.querySelector('#toast') || {}).textContent ? true : 'no salió ningún aviso');
+} });
+V.push({ id: 'err-guardar-pago', grupo: 'Error', nombre: '«Ya pagué» con el teléfono sin guardar', en: 'today', espera: '', pasos: async (pg) => {
+  await pg.evaluate(() => { const d = S.debts.find(d => d.balance > .005); shPay(d.id); }); await pg.waitForTimeout(300);
+  const b = await pg.$('#sheet.open [data-action=pay-confirm]'); if (!b) return 'sin botón pay-confirm'; await b.click(); await pg.waitForTimeout(600);
+  return await pg.evaluate(() => (document.querySelector('#toast') || {}).textContent ? true : 'no salió ningún aviso');
+} });
+
+const VISTAS_DE_DATOS = V.filter(v => !['Bienvenida', 'Error'].includes(v.grupo)).map(v => v.id);
+const VISTAS_BIENVENIDA = V.filter(v => v.grupo === 'Bienvenida').map(v => v.id);
+
+// Lo que el código tiene y la galería NO fotografía, con la razón (comprobar.cjs exige razón para cada uno)
+const FUERA = {
+  shDirty: 'ayudante: dice si una hoja tiene cambios (no abre nada)', shKb: 'ayudante: acomoda la hoja al teclado', shName: 'ayudante: nombre de una hoja',
+  shOpener: 'ayudante: qué botón abrió la hoja', shRetype: 'ayudante: vuelve a escribir campos', shTyped: 'ayudante: lee lo escrito en una hoja',
+  shSync: 'respaldo cifrado apagado en la beta (spec 6bl.5; se prende con window.HC_RESPALDO)', shSyncKey: 'respaldo cifrado apagado en la beta (spec 6bl.5)',
+  shSyncConf: 'respaldo cifrado apagado en la beta (spec 6bl.5)', shSyncJoin: 'respaldo cifrado apagado en la beta (spec 6bl.5)',
+};
+
+module.exports = { ESTADOS, VISTAS: V, VISTAS_DE_DATOS, VISTAS_BIENVENIDA, FUERA };
