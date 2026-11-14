@@ -37,7 +37,9 @@ async def main():
     # el dato guardado no cambia (dues, y recargar tampoco lo toca). Spec 6l S (2, v7.56): Deudas y la hoja de la deuda también dicen el día del mes, 30 (antes decían el dato, 31)
     await pg.evaluate("tab='debts';render()"); await pg.wait_for_timeout(200)
     # v7.114 · spec 6bq.5b 1 (M1): «Tus deudas» es solo la lista, sin carrusel ni «Ver todas en lista»: el día se lee en las filas de #dList tal como abre la pestaña (antes, además, en '.dcar-card .dcar-sub' del carrusel)
-    R['sep_deudas']=await pg.evaluate("({carrusel:document.querySelectorAll('#view .dcar-card').length,lista:[...document.querySelectorAll('#view #dList .row-btn .name small')].map(e=>e.textContent)})")
+    # spec 6v8.1 fila 31 («El camino a casa»): cada parada de #dList guarda su línea chica vieja escondida (small.rc-fuera) y muestra la copiada
+    # de «Cuánto va a cada deuda este mes» («Este mes {monto} · … · toca pagar el 30»); se lee solo la que se ve. Sin el camino no hay .rc-fuera: igual que antes
+    R['sep_deudas']=await pg.evaluate("({carrusel:document.querySelectorAll('#view .dcar-card').length,lista:[...document.querySelectorAll('#view #dList .row-btn .name small:not(.rc-fuera)')].map(e=>e.textContent)})")
     assert R['sep_deudas']['carrusel']==0 and len(R['sep_deudas']['lista'])==3,R['sep_deudas']
     R['sep_deudas_lista']=R['sep_deudas']['lista']
     assert not any(s.endswith('toca pagar el 31') for s in R['sep_deudas_lista']) and sum(s.endswith('toca pagar el 30') for s in R['sep_deudas_lista'])==2 and any(s.endswith('toca pagar el 29') for s in R['sep_deudas_lista']),R['sep_deudas_lista']
