@@ -5831,7 +5831,34 @@ Notas:
 | escenario `cuotas`, deuda `k1` | «Tarjeta Credix» | «Tarjeta de crédito» |
 | escenario `cuotas`, deuda `k2` | «Celular en Gollo» | «Celular» |
 
-- Los nombres de ejemplo son datos, no frases del diccionario: van iguales en español y en inglés, como los demás nombres de ejemplo («Carro», «Refri», «Marchamo»). No entra ninguna clave en I18N.
+- **Los tres nombres (Wil, 13 nov 02:21:36Z; confirmado el 14 nov 09:37:07Z, «Tarjeta de crédito» para k1).** El 14 nov 08:55:03Z Wil votó «Tarjeta de la tienda» para k1 en la revisión del inglés (`/mnt/project-files/revision/2026-11-14-v8-ingles.md`, tarjeta 2). Se le preguntó por el choque y eligió «Tarjeta de crédito».
+- **En inglés, los nombres de los ejemplos se traducen (Wil, 14 nov 08:55:16Z, tarjeta 3 «X: traducir, dejar lo tico»; comportamiento 09:02:45Z).** Son **datos de los ejemplos, no claves de I18N**. Cada nombre de deuda y de gasto del año de `sample()` y de cada escenario de `DEMOS` tiene su versión ES y EN, y la app guarda la del idioma que tiene **al cargar el ejemplo** (`S.lang` antes de cargar). Si después la persona cambia el idioma, los nombres no cambian: ya son datos suyos. Lo que ya está guardado tampoco cambia al abrir la v7.116.
+
+  | `id` | ES | EN |
+  |---|---|---|
+  | base/sample d1, small s4, house h4, split p2 | Tarjeta | Card |
+  | base/sample d2 | Préstamo del banco | Bank loan |
+  | base/sample d3, house h2 | Carro | Car |
+  | cards c1 | Préstamo de la cooperativa | Co-op loan |
+  | cards c2 | Tarjeta principal | Main card |
+  | cards c3 | Préstamo familiar | Family loan |
+  | cards c4, split p3 | Préstamo personal | Personal loan |
+  | small s1 | Crédito en la tienda | Store credit |
+  | small s2 | Mueblería | Furniture store |
+  | small s3, split p1 | Préstamo del celular | Phone loan |
+  | small s5 | Préstamo de mi hermana | Loan from my sister |
+  | house h1 | Hipoteca | Mortgage |
+  | house h3 | Asociación solidarista | Asociación solidarista (se queda) |
+  | house h5 | Microcrédito | Microloan |
+  | tight t1, t2 | Tarjeta 1, Tarjeta 2 | Card 1, Card 2 |
+  | tight t3 | Préstamo con póliza | Loan with insurance |
+  | cuotas k1 | Tarjeta de crédito | Credit card |
+  | cuotas k2 | Celular | Phone |
+  | cuotas k3, k4, k5 | Refri, Zapatos, Lentes | Fridge, Shoes, Glasses |
+  | gastos del año: Marchamo, Riteve | Marchamo, Riteve | se quedan igual (son ticos) |
+  | gastos del año: Regalos de diciembre, Útiles escolares, Seguro de la casa | — | December gifts, School supplies, Home insurance |
+
+  Ningún nombre EN choca con otro del mismo escenario. Ni el `id`, ni el saldo, ni la tasa, ni la cuota, ni el día cambian con el idioma. `S.demoSig` y `dataSig()` salen de lo guardado, como hoy: cargar un ejemplo en inglés y después cambiar a español no hace que «cargar otro ejemplo» pregunte de más.
 - «Riteve» se queda, en el gasto del año de ejemplo y en los textos `st_year_b` y `yearly_empty`.
 - `app/encuesta.html` no cambia («Banco Popular», «BAC», «BN» en sus preguntas): la encuesta puede llevar marcas.
 - **Lo guardado no se toca.** Si alguien cargó el ejemplo con la v7.115, su teléfono sigue diciendo «Préstamo Popular» hasta que cargue un ejemplo otra vez o use «Borrar todo». La app no renombra lo que ya está en el teléfono (puede ser un nombre que la persona dejó a propósito). Como `S.demoSig` y `dataSig()` salen de lo guardado, los dos siguen iguales y cargar otro ejemplo no pregunta de más.
@@ -5840,6 +5867,7 @@ Notas:
 **La prueba que falla con la v7.115** (la escribe otro agente, `pruebas/v7116/`). Recorre `demoData(k)` para **todos** los escenarios de `DEMOS`, incluido `base`, más `sample()`, y revisa que ningún nombre de deuda ni de gasto del año contenga una marca de esta lista: BAC, BCR, BN, Credomatic, Popular, Davivienda, Promerica, Lafise, Credix, Gollo, Monge, Importadora, Coopenae, Coopeservidores, Walmart y Pequeño Mundo. «Riteve» se permite. La comparación no distingue mayúsculas y busca cada marca como palabra entera. No va «Coope»: calza dentro de «Préstamo de la cooperativa» (escenario `cards`), que no es una marca y no cambia.
 - Con la v7.115 falla: «Préstamo Popular» en `base` y «Tarjeta Credix» y «Celular en Gollo» en `cuotas`.
 - Además revisa que los tres nombres nuevos estén en su lugar, con el mismo `id`, saldo, tasa, cuota y día en que vencen que en la v7.115.
+- **En inglés (falla con la v7.115, que deja todo en español):** con `S.lang='en'` antes de cargar, cada escenario y `sample()` traen los nombres EN de la tabla, con los mismos `id` y cifras; con `es`, los ES. Cargar en inglés y cambiar a español no cambia ningún nombre guardado (y al revés). Mutantes que la prueba mata: el nombre traducido al mostrarlo en vez de al cargar (cambia con el idioma), un nombre de la tabla sin traducir, «Marchamo» o «Riteve» traducidos, y k1 «Tarjeta de la tienda».
 - **Control:** con datos guardados de la v7.115 que traen «Préstamo Popular», abrir la v7.116 lo deja igual.
 - Hoy `v727test.py` (`demo_no_bank_names`) deja fuera `base` y no tiene Credix ni Gollo. Por eso pasa con la v7.115. Se amplía igual que la prueba nueva.
 
@@ -6497,6 +6525,7 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 - **116-Q39 (App, 14 nov, dudas del que escribió las pruebas de 6bx y 6by).** La clave de los logros que esperan es `S.achWait`, con ese nombre. Restaurar un archivo con `achWait` la deja vacía, y eso falla con la v7.115: es caso, no control. Recargar con el recorrido abierto vale de las dos maneras (que vuelva o no), siempre que el logro salga una vez. En el caso 14 de 6by, los pagos al Banco Azul son los de `dirigida2.py` de la revisión (₡5,000 con «Ya pagué» y ₡5,000 de extra). En el caso 10, se parte sin nada anotado. «N2 pagada este mes» en la excepción de F4 (8e.1 B) es una N2 con un pago normal (no extra) este mes. `extras_azar.py` suma la salida `nums=`, que solo mide (6by.4 punto 5).
 - **116-Q40 (App, 14 nov).** Un espacio entre cifras, en grupos de tres (espacio normal, U+00A0 o U+202F: «2 500», «1 234 567», «CRC 12 500,00»), separa miles: es **un solo número**, como hoy, y entra sin aviso (6bu.2 a). Si los grupos no son de tres («12 50», «150 200»), son dos números: no entra y sale `num_bad`.
 - **116-Q41 (App, 14 nov, con la Revisión de la parte 1).** Tres frases del spec no eran ciertas y se corrigen sin cambiar la regla. (1) 6bv.3: los nombres de la v7.116 no siempre son los de `c1423d0d`, y en 2 de 162 estados cambia la primera deuda; manda H3, que ya estaba aprobada (8e.3). (2) 6by.2 «Qué no cambia»: con `more0` cambia «Lo de más va a», y cambian los intereses de Progreso y la fecha en que queda en cero la deuda N2. (3) La excepción N2 de F4 puede adelantar más de un mes. Las pruebas viejas (`rev761/ronda3–5/quitadas_azar.py` y `extras_azar.py`) se ponen al día con eso, y `k064_nombres.py` suma un barrido contra una referencia de H3. En cada caso la app cuadra con una referencia independiente.
+- **116-Q42 (Wil, 14 nov).** P130 (6bx.2): k1 se queda «Tarjeta de crédito» (09:37:07Z, después del choque con «Tarjeta de la tienda» de las 08:55:03Z). Los nombres de los ejemplos se traducen al inglés según el idioma al cargar y no cambian después (08:55:16Z y 09:02:45Z). Van como datos de los ejemplos, no en I18N (decisión de la coordinación, 09:37Z).
 
 ### 6bu.14 · Registro de lo decidido (13 nov)
 
