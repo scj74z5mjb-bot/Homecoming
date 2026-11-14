@@ -145,6 +145,7 @@ python v7114/onb_k2a.py    # v7.114 (spec 6l K-2 a): pagarle a «Faltan de anota
 python v7114/n3n5.py       # v7.114 (spec 6bs, N3 a N5): compras a cuotas con el mes pagado a medias: «faltan N», «termina en», calendario
 python v7114/k2a_f1.py     # v7.114 (spec 6bo.7 regla 9, punto 10 i): el día que se adelanta una cuota, las pantallas cuentan igual
 python v7114/permitido7114.py  # v7.114: lo que la v7.114 puede mostrar distinto de una versión anterior (lo usan igual7112, igual7113 e igual_color)
+python v7116/permitido7116.py  # v7.116: lo que la v7.116 puede mostrar distinto de una referencia vieja (6bu, 6bv, 6bw, 6bx, 6bz y 116-Q42 a Q55; parches del spec a la referencia y textos); lo usan igual7112, igual7113 e igual_color; IGUAL116_SIN=parche lo quita para ver que hace falta
 python v7115/b2_cuota_sube.py      # v7.115 (spec 6bs.4 puntos 3 y 4, B2): al cambiar la cuota, F y a con la cuota del campo en «Cambiar», Armá tu plan y la línea (usa assert)
 python v7115/b3_ics_absurdo.py     # v7.115 (spec 6bs.3 punto 7, B3): el .ics no escribe avisos después del año 9999 (usa assert)
 python v7115/v1_pagado_mes.py      # v7.115 (spec 6bt, V-1): la fila pagada dice el mes cuando el pago es de otro mes, en las 5 filas, ES y EN, 320/390/440 (usa assert; correr también con la letra angosta)

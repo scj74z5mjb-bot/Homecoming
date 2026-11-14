@@ -31,6 +31,11 @@ v7.115 (puesta al día el 12 nov): la app dice APP_V 7.115 y el caché es homeco
     prueba abre «Cambiar» sin tocar la cuota («Si la cuota no cambia, es lo mismo de antes»), así que no se permite nada.
   · spec 6br.1, 6br.2 y 6bq.3 (los logros y el aviso de abajo con una hoja abierta; «Al día» al deshacer un adelanto): no cambian ninguna cifra ni texto de
     los que aquí se leen; no se permite nada.
+v7.116 (puesta al día el 14 nov): APP_V 7.116 y caché homecoming-v7.116 (regla 3 de CLAUDE.md, commit 09759673). Lo que la v7.116 puede tener distinto
+  está en v7116/permitido7116.py, cada permiso con su sección del spec: los parches de la referencia de 6bx.2 (nombres de los ejemplos), 6bz.2 («pagado el …»
+  en las filas), 6bu.8 (la fila con dueMin), 6bw.4 («Pagadas ✓»), 6bu.9 (wz_budget_all en el paso 2), 6bu.21 a 6bu.23 (¿Y si…?) y 6bx.4 (Ajustes no abre en
+  la bienvenida); `achWait` en lo guardado (6bx.5 c); y las claves nuevas o cambiadas del diccionario (6bu.11, 6cc.3, 6bw.4) con el texto del spec.
+  IGUAL116_SIN=parche deja uno fuera (la prueba tiene que fallar).
   Cualquier otra versión (APP_V fuera de VERSIONES) hace fallar la prueba. FALLAS=archivo guarda TODOS los estados distintos (la salida trae solo 8).
 Todo lo demás se compara letra por letra (números de plan(), simulate(), monthParts(), monthPayments(), freeCash(), etc.; Hoy, Deudas, Tu plata, Progreso
 y Ajustes enteros; hojas; CSV; .ics). Cualquier otra diferencia, aunque sea ₡1, hace fallar la prueba.
@@ -46,6 +51,8 @@ sys.path.insert(0, os.path.join(AQUI, '..', 'v7113'))
 import igual7112 as I  # noqa: E402  (su main está protegido; solo se usan sus piezas)
 import igual7113 as I13  # noqa: E402  (el parche de spec 6bn.8 b, escrito desde el spec)
 import permitido7114 as P  # noqa: E402  (lo aprobado en 6bq, 6bp, 6bo y 6n.8 c, con su sección del spec)
+sys.path.insert(0, os.path.join(AQUI, '..', 'v7116'))
+import permitido7116 as Q  # noqa: E402  (lo aprobado en la v7.116, con su sección del spec)
 from playwright.async_api import async_playwright  # noqa: E402
 
 I.REF = os.environ.get('REF', '2cad764c')
@@ -56,9 +63,10 @@ CTRL6BQ = int(os.environ.get('IGUAL_CTRL6BQ', '8'))
 # spec 6bn.8 b sobre 2cad764c (que traía 6bn.8, «va primero»: L.unshift): el paso del aguinaldo va después de los urgentes; Hoy pinta el urgente y el aguinaldo
 S_VIEJO_68 = "L.unshift({k:'agui',"
 N = int(os.environ.get('IGUAL_N', '60'))
-VERSIONES = ('7.113', '7.114', '7.115')   # 7.115: regla 3 de CLAUDE.md (la v7.115 sube el caché y APP_V)
+VERSIONES = ('7.113', '7.114', '7.115', '7.116')   # 7.115 y 7.116: regla 3 de CLAUDE.md (cada versión sube el caché y APP_V)
 # spec 6bt.1 (v7.115, V-1): la única clave nueva del diccionario después de la v7.114, con el texto del spec en español y en inglés
 P.TEXTOS = dict(P.TEXTOS, paid_on_m=('pagado el {day} {month}', 'paid on {month} {day}', '6bt.1'))
+P.TEXTOS = dict(P.TEXTOS, **Q.TEXTOS)   # v7.116 · spec 6bu.11, 6cc.3 (116-Q53) y 6bw.4: las claves nuevas o cambiadas, con el texto del spec
 NUEVAS = sorted(['dcol_%d' % i for i in range(12)] + ['dcol_row', 'dcol_t'])   # spec 6bp.4 regla 1: 12 colores
 # la fila «Color», el campo `color` y lo demás permitido se quitan y se cuentan en v7114/permitido7114.py (normaliza)
 
@@ -81,6 +89,7 @@ async def main():
     vs = I.git('show', I.REF + ':app/index.html').decode('utf-8')
     assert vs.count(S_VIEJO_68) == 1 and vs.count(I13.H_VIEJO) == 1, 'la referencia no tiene el paso del aguinaldo como se esperaba'
     v68 = vs.replace(S_VIEJO_68, I13.S_SPEC).replace(I13.H_VIEJO, I13.H_SPEC)   # spec 6bn.8 b
+    v68 = Q.parchear(v68)   # v7.116 · spec 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.21 a 6bu.23 y 6bx.4 (v7116/permitido7116.py)
     viejo = P.parchear_ref(v68).encode('utf-8')   # spec 6bq.5b 1 y 2, 6bq.2
     viejo_sin6bq = v68.encode('utf-8')   # el control: sin los parches de 6bq
     rng = random.Random(I.SEMILLA)
@@ -93,6 +102,7 @@ async def main():
     if os.environ.get('SOLO'):   # depurar: solo los casos cuyo nombre empieza así (los controles pueden fallar)
         casos = [c for c in casos if c[0].startswith(tuple(os.environ['SOLO'].split(',')))]; nf = len([c for c in casos if not c[0].startswith('azar')])
     cuenta = P.cuenta_nueva()
+    CQ = Q.cuenta_nueva()   # v7.116 · spec 6bx.5 c: achWait
     R = {'resumen': 'igual_color', 'html': I.HTML, 'ref': I.REF, 'appv': APP_V, 'casos': 0, 'acciones': 0, 'hojas_leidas': 0, 'fallan': [],
          'vieja_con_color': 0, 'nueva_sin_color_en_estado_con_deudas': [],
          'control_6bq_n': 0, 'control_6bq_deudas': 0, 'control_6bq_hoy': 0, 'control_6bq2': 0}
@@ -123,6 +133,7 @@ async def main():
             if ('\\"color\\"') in b['ls0']:
                 R['vieja_con_color'] += 1
             tiene = await pgs[0].evaluate("()=>S.debts.length")
+            Q.normaliza(a, CQ)   # v7.116 · spec 6bx.5 c: achWait se quita de lo guardado de la nueva y se revisa
             P.normaliza(a, cuenta); P.normaliza_ref(b)   # v7.114 · lo permitido (permitido7114, C): se quita de la nueva y se cuenta
             a6, b6 = copy.deepcopy(a), copy.deepcopy(b)
             m6 = P.permitir_6bs(a6, b6, cuenta)   # v7.114 · spec 6bs (N3, N4 y N5): las compras a cuotas de las tres clases se comprueban contra el spec y se tapan en copias
@@ -148,7 +159,7 @@ async def main():
                 for pg in pgs:
                     await pg.evaluate(I.SEMBRAR)
                     A.append(await I.acciones(pg, ch))
-                A[0] = P.normaliza_acciones(A[0], cuenta); A[1] = P.normaliza_acciones_ref(A[1])
+                A[0] = P.normaliza_acciones(Q.normaliza_acciones(A[0], CQ), cuenta); A[1] = P.normaliza_acciones_ref(A[1])   # v7.116 · 6bx.5 c (achWait)
                 m6a = P.permitir_6bs_acciones(A[0], A[1], cuenta)   # v7.114 · spec 6bs.1 punto 6: la tarjeta de Hoy después de tocar
                 if m6a: dif['cuotas_6bs_despues_de_tocar'] = m6a
                 if A[0] != A[1]:
@@ -162,11 +173,13 @@ async def main():
         shutil.rmtree(d, True)
     R['colores_enteros_0_a_11_vistos'] = cuenta['color_bien']; R['colores_de_6_a_11_vistos'] = cuenta['color_6_a_11']; R['colores_raros'] = cuenta['color_raro']
     R['permitido_v7114'] = {k: (v[:5] if isinstance(v, list) else v) for k, v in cuenta.items()}
+    R['permitido_v7116'] = {'achWait': {k: (v[:5] if isinstance(v, list) else v) for k, v in CQ.items()}, 'parches_fuera': sorted(Q.sin_env())}
     R['filas_color_vistas'] = cuenta['filas_color']; R['fila_en_otro_lado'] = cuenta['fila_en_otro_lado'][:5]
     R['errores_consola'] = I.ERRS[:10]
     R['ok_controles'] = (cuenta['color_bien'] > 0 and cuenta['color_6_a_11'] > 0 and cuenta['color_raro'] == 0 and cuenta['filas_color'] > 0 and not cuenta['fila_en_otro_lado']
                          and R['vieja_con_color'] == 0 and cuenta['pd30'] > 0 and cuenta['yp'] > 0 and cuenta['yp_filas_mes'] > 0 and cuenta['cero_nbsp'] > 0
-                         and R['control_6bq_deudas'] > 0 and R['control_6bq_hoy'] > 0 and R['control_6bq2'] > 0)
+                         and R['control_6bq_deudas'] > 0 and R['control_6bq_hoy'] > 0 and R['control_6bq2'] > 0
+                         and Q.ok_cuenta(CQ))   # v7.116 · spec 6bx.5 c: achWait visto con algo adentro y nunca raro
     if os.environ.get('FALLAS'):   # todos los estados distintos, para leerlos uno por uno (la salida trae solo los 8 primeros)
         json.dump({'fallan': R['fallan'], 'errores': I.ERRS}, open(os.environ['FALLAS'], 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
     R['fallan_n'] = len(R['fallan']); R['fallan'] = R['fallan'][:8]; R['pantalla_del_primero'] = pantalla
