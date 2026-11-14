@@ -65,7 +65,7 @@ async def falta_uno(b,chk):
     pres=[f for f in BARRIOS if f!=FALTA and '/stk/'+f in g]
     chk('ok_falta_uno_guarda_los_otros',len(pres)==len(BARRIOS)-1,{'guardados':len(pres)})
     chk('ok_falta_uno_el_que_falta_no_esta','/stk/'+FALTA not in g,{'en_cache':'/stk/'+FALTA in g})
-    chk('ok_falta_uno_app_y_core',all(x in g for x in ['/index.html','/guia.html','/manifest.webmanifest','/icons/icon-192-v2.png']),{'total':len(g)})
+    chk('ok_falta_uno_app_y_core',all(x in g for x in ['/index.html','/guia.html','/manifest.webmanifest','/icons/icon-192-v3.png']),{'total':len(g)})
     await ctx.close()
   finally:srv.shutdown();shutil.rmtree(d,ignore_errors=True)
   # 2 · actualización: versión vieja completa, luego versión nueva a la que le falta un dibujo
@@ -113,7 +113,7 @@ async def main():
     chk('ok_nombre_cache',NOMBRE=='homecoming-v7.107',{'cache_en_sw':NOMBRE,'caches':claves})
     chk('ok_c1_barrio_en_cache',not faltan and NOMBRE in claves,{'esperados':len(BARRIOS),'guardados':sum(1 for f in BARRIOS if '/stk/'+f in guardadas),'faltan':faltan[:5]})
     # c3 control
-    rutas=['/index.html','/guia.html','/manifest.webmanifest','/icons/icon-192-v2.png','/icons/icon-512-v2.png']
+    rutas=['/index.html','/guia.html','/manifest.webmanifest','/icons/icon-192-v3.png','/icons/icon-512-v3.png']
     sin=[r for r in rutas if r not in guardadas]
     chk('ok_c3_core_en_cache',not sin,{'faltan':sin,'total_en_cache':len(guardadas)})
     # c2: sin internet, borrar datos y recargar
