@@ -988,8 +988,9 @@ body{font-family:var(--cr-ui);background-color:var(--cr-hoja);
 #view .cr-heroe .door .dl{flex:none}
 #view .cr-heroe .door small{color:var(--cr-on-franja-2);font:400 13px/18px var(--cr-ui)}
 #view .cr-heroe .door .chev{color:var(--cr-on-franja);opacity:.8;font-size:20px;font-weight:400}
-/* Progreso: «Cuánto del camino llevás» como barra blanca sobre la franja */
-#view .cr-heroe .door.wbar{order:5;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) auto 16px;column-gap:8px;row-gap:8px;margin:24px 0 0;padding:0;border:0;min-height:0;text-align:left;color:var(--cr-on-franja);font:400 15px/20px var(--cr-ui)}
+/* Progreso: «Cuánto del camino llevás» como barra blanca sobre la franja. Se toca en 44 px (spec 6v8.11 e, A2): 5 px de padding arriba y abajo,
+   compensados con el margen (24 → 19 arriba, −5 abajo), así lo que se ve queda en el mismo lugar */
+#view .cr-heroe .door.wbar{order:5;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) auto 16px;column-gap:8px;row-gap:8px;margin:19px 0 -5px;padding:5px 0;border:0;min-height:44px;text-align:left;color:var(--cr-on-franja);font:400 15px/20px var(--cr-ui)}
 #view .cr-heroe .door.wbar .val{color:var(--cr-on-franja);font:700 15px/20px var(--cr-ui)}
 #view .cr-heroe .door.wbar .chev{color:var(--cr-on-franja);opacity:.8;font-size:20px;line-height:20px;margin:0}
 #view .cr-heroe .door.wbar .bar{grid-column:1 / -1;grid-row:2;height:6px;margin:0;border-radius:999px;background:rgba(255,255,255,.28)}
