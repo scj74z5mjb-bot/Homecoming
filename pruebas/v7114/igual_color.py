@@ -22,6 +22,16 @@ v7.114 entera (puesta al día el 11 nov, con la integración): después de 2cad7
     cambia de «Lo que sobra»; dh_zero 6n.8 c). `save_fail` en inglés NO se permite (spec 6bq.1: «el inglés va con foto para su sí»).
   · app/: cambian index.html y sw.js, y en sw.js solo el nombre del caché (homecoming-v7.114, regla 3 de CLAUDE.md).
   · control: contra la referencia SIN los parches de 6bq (uno de cada IGUAL_CTRL6BQ estados), Deudas y Hoy tienen que dar distinto.
+v7.115 (puesta al día el 12 nov): la app dice APP_V 7.115 y el caché es homecoming-v7.115 (regla 3 de CLAUDE.md). Lo que la v7.115 puede tener distinto:
+  · spec 6bt.1 (V-1, Wilmer eligió R2 el 12 nov 17:12:16Z; el inglés, 18:56:09Z): la clave nueva `paid_on_m`, «pagado el {day} {month}» / «paid on {month} {day}»,
+    letra por letra en los dos idiomas (entra en P.TEXTOS solo para esta prueba). En pantalla, una fila pagada con un pago de otro mes dice el mes
+    («pagado el 15 nov.»); la referencia dice «pagado el 15». Aquí NO se permite esa diferencia de pantalla: si un estado la muestra, la prueba falla y lo nombra
+    (los estados fijos y al azar de hoy no la muestran; la mide su propia prueba, spec 6bt.3).
+  · spec 6bs.4 punto 3 y 6bs.8 (B2): solo cambian el saldo, la línea «Termina en» y la etiqueta del campo cuando se CAMBIA la cuota en el formulario; esta
+    prueba abre «Cambiar» sin tocar la cuota («Si la cuota no cambia, es lo mismo de antes»), así que no se permite nada.
+  · spec 6br.1, 6br.2 y 6bq.3 (los logros y el aviso de abajo con una hoja abierta; «Al día» al deshacer un adelanto): no cambian ninguna cifra ni texto de
+    los que aquí se leen; no se permite nada.
+  Cualquier otra versión (APP_V fuera de VERSIONES) hace fallar la prueba. FALLAS=archivo guarda TODOS los estados distintos (la salida trae solo 8).
 Todo lo demás se compara letra por letra (números de plan(), simulate(), monthParts(), monthPayments(), freeCash(), etc.; Hoy, Deudas, Tu plata, Progreso
 y Ajustes enteros; hojas; CSV; .ics). Cualquier otra diferencia, aunque sea ₡1, hace fallar la prueba.
 
@@ -46,6 +56,9 @@ CTRL6BQ = int(os.environ.get('IGUAL_CTRL6BQ', '8'))
 # spec 6bn.8 b sobre 2cad764c (que traía 6bn.8, «va primero»: L.unshift): el paso del aguinaldo va después de los urgentes; Hoy pinta el urgente y el aguinaldo
 S_VIEJO_68 = "L.unshift({k:'agui',"
 N = int(os.environ.get('IGUAL_N', '60'))
+VERSIONES = ('7.113', '7.114', '7.115')   # 7.115: regla 3 de CLAUDE.md (la v7.115 sube el caché y APP_V)
+# spec 6bt.1 (v7.115, V-1): la única clave nueva del diccionario después de la v7.114, con el texto del spec en español y en inglés
+P.TEXTOS = dict(P.TEXTOS, paid_on_m=('pagado el {day} {month}', 'paid on {month} {day}', '6bt.1'))
 NUEVAS = sorted(['dcol_%d' % i for i in range(12)] + ['dcol_row', 'dcol_t'])   # spec 6bp.4 regla 1: 12 colores
 # la fila «Color», el campo `color` y lo demás permitido se quitan y se cuentan en v7114/permitido7114.py (normaliza)
 
@@ -95,8 +108,8 @@ async def main():
         R['ok_diccionario'] = R['diccionario_malo'] == {} and all(k in dic[0][lg] and k not in dic[1][lg] for lg in ('es', 'en') for k in NUEVAS)
         nv = I.git('show', 'HEAD:app/sw.js') if I.HTML == os.path.join(I.REPO, 'app', 'index.html') else open(os.path.join(os.path.dirname(I.HTML), 'sw.js'), 'rb').read()
         vj = I.git('show', I.REF + ':app/sw.js')
-        # regla 3 de CLAUDE.md: la v7.114 sube el caché; en sw.js cambia solo esa palabra
-        R['ok_sw_identico'] = APP_V in ('7.113', '7.114') and (nv == vj or (vj.count(b'homecoming-v' + APP_V_REF.encode()) == 1 and nv == vj.replace(b'homecoming-v' + APP_V_REF.encode(), b'homecoming-v' + APP_V.encode())))
+        # regla 3 de CLAUDE.md: la v7.114 y la v7.115 suben el caché; en sw.js cambia solo esa palabra (homecoming-v + APP_V)
+        R['ok_sw_identico'] = APP_V in VERSIONES and (nv == vj or (vj.count(b'homecoming-v' + APP_V_REF.encode()) == 1 and nv == vj.replace(b'homecoming-v' + APP_V_REF.encode(), b'homecoming-v' + APP_V.encode())))
         v, n = I.arbol(I.REF, 'app'), I.arbol('HEAD', 'app')
         R['app_cambia'] = sorted(k for k in set(v) | set(n) if v.get(k) != n.get(k))
         R['ok_solo_index'] = R['app_cambia'] in (['index.html'], ['index.html', 'sw.js']) if I.HTML == os.path.join(I.REPO, 'app', 'index.html') else True
@@ -126,7 +139,7 @@ async def main():
                 if nom == 'sin_deudas_ni_pagos' and 'tab_today' in dc and 'Tu próximo pago' in dc['tab_today']['v7112']: R['control_6bq2'] += 1
             if a['respaldo'] != {'bandera': 'undefined', 'SY': False} or b['respaldo'] != {'bandera': 'undefined', 'SY': False}:
                 dif['respaldo_prendido'] = {'nueva': a['respaldo'], 'vieja': b['respaldo']}
-            if a['appv'] != APP_V or b['appv'] != APP_V_REF or APP_V not in ('7.113', '7.114'):
+            if a['appv'] != APP_V or b['appv'] != APP_V_REF or APP_V not in VERSIONES:
                 dif['appv'] = [a['appv'], b['appv']]
             if k < nf or k % I.ACC == 0:
                 R['acciones'] += 1
@@ -154,6 +167,8 @@ async def main():
     R['ok_controles'] = (cuenta['color_bien'] > 0 and cuenta['color_6_a_11'] > 0 and cuenta['color_raro'] == 0 and cuenta['filas_color'] > 0 and not cuenta['fila_en_otro_lado']
                          and R['vieja_con_color'] == 0 and cuenta['pd30'] > 0 and cuenta['yp'] > 0 and cuenta['yp_filas_mes'] > 0 and cuenta['cero_nbsp'] > 0
                          and R['control_6bq_deudas'] > 0 and R['control_6bq_hoy'] > 0 and R['control_6bq2'] > 0)
+    if os.environ.get('FALLAS'):   # todos los estados distintos, para leerlos uno por uno (la salida trae solo los 8 primeros)
+        json.dump({'fallan': R['fallan'], 'errores': I.ERRS}, open(os.environ['FALLAS'], 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
     R['fallan_n'] = len(R['fallan']); R['fallan'] = R['fallan'][:8]; R['pantalla_del_primero'] = pantalla
     R['pasa'] = not R['fallan_n'] and not I.ERRS and R['ok_diccionario'] and R['ok_sw_identico'] and R['ok_solo_index'] and R['ok_controles']
     print(json.dumps(R, ensure_ascii=False, indent=1))

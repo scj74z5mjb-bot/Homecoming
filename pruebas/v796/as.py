@@ -47,6 +47,36 @@ entero con la v7.95. No se afloja ninguna comparación.
     · dcRow no dibuja la fila «Color» → fallan los 3 `*_6bp1_regla6_fila_color` (es y en);
     · «Ver de a una» vuelve a Deudas (botón con data-action=dmode) → fallan `deudas_6bq5b1_solo_la_lista` y `deudas_lista_6bq5b1_solo_la_lista` (es y en).
 
+PUESTA AL DÍA · las 28 claves viejas (12 nov 2026, tarde). Eran 12 en es y 16 en en, rojas desde antes de la v7.113. Cada una sale de una regla
+del spec posterior a la v7.96; se trata igual que arriba: se quita o se cambia de forma explícita lo que la regla dice, una comprobación nueva
+pide que sea eso y nada más, y lo demás se sigue comparando entero con la v7.95. Ninguna comparación se afloja.
+  · spec 6bl.3 (v7.113, Wilmer 10 nov 02:20:32Z, «Meses de calendario en todo»): «"en N meses" ya no es N = meses del plan […] N = m − 1 + sh».
+    En `deudas`, `deudas_tu_plan` y `deudas_lista`, «Terminás todo en unos 42 meses.» de la v7.95 pasa a 41: se pide que la app diga justo uno
+    menos (`*_6bl3_un_mes_menos_que_la_v795`) y, por idioma, que ese N sea los meses de calendario de hoy a la última fecha de Tu lista
+    (`*_6bl3_meses_de_calendario_como_tu_lista`; 28 set 2026 → feb. 2030 = 41).
+  · spec 6bl.2 (v7.113, K063, «Hacia abajo, como cada deuda»): «Cuánto del camino llevás» decía 3 % (el exacto es 2.85 %: ₡475,051 de ₡16,695,051; al más cercano) y dice 2 %. Se pide
+    que la app diga el piso del porcentaje exacto, sacado aquí de los saldos y de los pagos guardados (no de `wayPct()`), y que la v7.95 dijera
+    el redondeo al más cercano de ese mismo número (`*_progreso_6bl2_camino_hacia_abajo`).
+  · spec 6cb (v7.111, Progreso «Y», punto 3): la tarjeta «Tus intereses» (rótulo, el total del año, «pagaste este año», «Con tu plan te
+    ahorrás» con su monto, «Ver tus intereses ›») va después de la tarjeta de las horas y antes de Tu lista. Se quita de la app y se pide que
+    esté ahí, una vez, con esos 7 renglones (`*_progreso_6cb_tarjeta_tus_intereses`).
+  · spec 6cb.2 (Y2): «las dos cajitas pasan a dos filas finas con ›: "Siguiente paso · faltan ₡12,308 ›"». De la v7.95 salen la meta grande
+    (₡2,400,000) y la fecha (jul. 2027) de «Siguiente paso»; queda «faltan ₡600,000 ›» (`*_progreso_6cb2_siguiente_paso_fila_fina`).
+  · spec 6bz.1 (v7.107): «Al final de la tarjeta "Ahorro de emergencia" de Progreso […] una fila puerta: "¿Querés ahorrar? Acá te ayudo ›"».
+    Se quita de la app y se pide que esté una vez, después de «Entradas y salidas» y antes de «Tus logros» (`*_progreso_6bz1_fila_queres_ahorrar`).
+  · spec 6cb puntos 7 y «Deshacer el último pago», y 6cb.2 («la fila "Historial de pagos" lleva a la derecha cuántos pagos hay, solo el
+    número»): en Progreso, la tarjeta del historial de la v7.95 (tres pagos, «Ver los 5 pagos ›», «Deshacer el último pago ›») es ahora la fila
+    «Historial de pagos · 5 ›»; se pide que el número sea el de «Ver los N pagos» y que Progreso no traiga «Deshacer…»
+    (`*_progreso_6cb_historial_en_una_fila`). La hoja «Historial de pagos» trae «Deshacer el último pago ›» al final, una vez
+    (`*_progreso_hoja_todos_los_pagos_6cb_deshacer_al_final`), y la hoja de la tarjeta se abre desde esa hoja (antes, desde `#paysCard`).
+  · spec 6bh.5 (v7.109, K005): `pa_paid` en inglés es «Paid» (antes «You paid»); el titular de 6ba.7 («Pagaste {monto}» = el rótulo `pa_paid`
+    y el monto) dice «Paid ₡305,000». `sin_titular` lo reconoce; lo que comprueba (los dos montos suman las filas de la v7.95) no cambia.
+  Con la v7.115: es 166 comprobaciones y en 166, todas en verde; datos 10 de 10. Mutantes (copia de app/, una línea cada uno):
+    · `calN` devuelve m + sh (los meses del plan, como antes de 6bl.3) → fallan los tres `*_6bl3_un_mes_menos_que_la_v795` y
+      `*_6bl3_meses_de_calendario_como_tu_lista` (es y en);
+    · `wayPct` redondea al más cercano → falla `progreso_6bl2_camino_hacia_abajo` (es y en);
+    · la hoja «Historial de pagos» sin «Deshacer el último pago» → falla `progreso_hoja_todos_los_pagos_6cb_deshacer_al_final` (es y en).
+
 Uso:  cd pruebas && CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python v796/as.py [carpeta de la app]   (por defecto ../app; o APP=)
       V795=<carpeta> usa esa copia de la v7.95 (si no, se saca de git: app/ en 891993e1, el último commit de la v7.95).
 """
@@ -111,7 +141,7 @@ PANTALLAS = [
     ('tu_plata', 'savings', [], 'view', False),
     ('tu_plata_hoja_cuando_te_pagan', 'savings', ['#view [data-action=month]'], 'sheet', True),
     ('progreso', 'progress', [], 'view', True),
-    ('progreso_hoja_historial_de_la_tarjeta', 'progress', ['#paysCard [data-action=dhist][data-id=d1]'], 'sheet', True),
+    ('progreso_hoja_historial_de_la_tarjeta', 'progress', ['#view #paysRow [data-action=pays]', '#sheet [data-action=dhist][data-id=d1]'], 'sheet', True),   # 6cb: ver AL_DIA
     ('progreso_hoja_todos_los_pagos', 'progress', ['#view [data-action=pays]'], 'sheet', True),
 ]
 
@@ -126,7 +156,28 @@ AL_DIA = {
     'deudas_lista': {'ref_toques': [_DMODE], 'm1': True},
     'deudas_lista_hoja_de_la_tarjeta': {'ref_toques': [_DMODE, '#debtsBlk [data-action=dhist][data-id=d1]'], 'color': True},
     'tu_plan_hoja_cuanto_va_tarjeta': {'color': True},
+    # las 28 viejas (12 nov, tarde): ver «PUESTA AL DÍA · las 28 claves viejas» en el encabezado
+    'deudas_tu_plan': {'meses': True},
+    'progreso': {'prog': True},
+    'progreso_hoja_historial_de_la_tarjeta': {'ref_toques': ['#paysCard [data-action=dhist][data-id=d1]'], 'color': True},   # 6cb punto 7: la tarjeta del historial es una fila; la hoja de la deuda se abre desde la hoja «Historial de pagos»
+    'progreso_hoja_todos_los_pagos': {'deshacer': True},
 }
+AL_DIA['deudas']['meses'] = True; AL_DIA['deudas_lista']['meses'] = True
+PLAN_RE = {'es': re.compile(r'Terminás todo en unos (\d+) meses\.'), 'en': re.compile(r'Everything is paid in about (\d+) months\.')}   # plan_end_about
+CAMINO = {'es': 'Cuánto del camino llevás', 'en': 'How far you have come'}
+LISTA = {'es': 'Tu lista', 'en': 'Your list'}
+INT_CARD = {'es': ['Tus intereses', None, 'pagaste este año', 'Con tu plan te ahorrás', None, 'Ver tus intereses', '›'],   # 6cb: los textos de la tarjeta (None = un monto)
+            'en': ['Your interest', None, 'you paid this year', 'Your plan saves you', None, 'See your interest', '›']}
+SIG = {'es': 'Siguiente paso', 'en': 'Next step'}
+MOVS = {'es': 'Entradas y salidas', 'en': 'Money in and out'}
+LOGROS = {'es': 'Tus logros', 'en': 'Your achievements'}
+CAH = {'es': '¿Querés ahorrar? Acá te ayudo', 'en': 'Want to save? I can help'}   # cah_h (6bz.3)
+UNDO = {'es': 'Deshacer el último pago', 'en': 'Undo the last payment'}          # undo_pay
+VER_N = {'es': re.compile(r'Ver los (\d+) pagos'), 'en': re.compile(r'See all (\d+) payments')}
+COMO = {'es': '¿Cómo funciona esta pantalla?', 'en': 'How does this screen work?'}
+MESES_AB = {'es': 'ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,set.,oct.,nov.,dic.'.split(','), 'en': 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec'.split(',')}   # months_abbr
+# los saldos de hoy y lo que los pagos bajaron de capital, leídos de lo guardado (para 6bl.2, sin pasar por wayPct())
+CAMINO_JS = "()=>[S.debts.reduce((a,d)=>a+(+d.balance||0),0),S.payments.reduce((a,p)=>a+Math.max(0,(+p.total||0)-(+p.interest||0)-(+p.ins||0)),0)]"
 M2_AHORRO = {'es': 'Ahorro de emergencia', 'en': 'Emergency savings'}     # eb_fund, como lo dibuja la v7.95
 M2_PRIMERO = {'es': 'Se va primero', 'en': 'Goes first'}                  # hoy_first, como lo dibuja la v7.95
 M1_UNA = {'es': 'Ver de a una', 'en': 'See one at a time'}                # f2_one
@@ -183,6 +234,7 @@ async def ver(b, carpeta, lang, tab, toques, sel):
         d = await pg.evaluate(LEE_JS, sel)
         d['toques'] = hechos
         d['carrusel'] = await pg.evaluate(CARRUSEL_JS)   # v7.114 · 6bq.5b 1: ¿la pantalla trae el carrusel o el botón que cambia de vista?
+        d['camino'] = await pg.evaluate(CAMINO_JS)       # 6bl.2: [la suma de los saldos de hoy, el capital que bajaron los pagos]
         d['tab'] = await pg.evaluate("()=>tab")
         return d, list(errs)
     finally:
@@ -223,7 +275,9 @@ def sin_titular(R, pre, cur, ref):
            {'titular': t, 'filas_v795': montos, 'horas_v795': horas})
         return '\n'.join(L[:j] + L[j + 10:])
     i = next((k for k, x in enumerate(L) if x in ('Por pagar', 'To pay')), None)
-    if i is None or any(x.startswith(('Pagaste ', 'You paid ')) for x in ref['texto'].split('\n')) or i + 2 >= len(L) or not (L[i + 2].startswith('Pagaste ') or L[i + 2].startswith('You paid ')):
+    # spec 6bh.5 (v7.109, K005): `pa_paid` en inglés es «Paid» (antes «You paid»); el titular de 6ba.7 es ese rótulo y el monto: «Paid ₡305,000»
+    PAGASTE = ('Pagaste ', 'You paid ', 'Paid ')
+    if i is None or any(x.startswith(PAGASTE) for x in ref['texto'].split('\n')) or i + 2 >= len(L) or not L[i + 2].startswith(PAGASTE):
         return cur['texto']
     por, pagado = num(L[i + 1]), num(L[i + 2])
     filas = sum(num(m) for m in RE_MONTO.findall(ref['texto']) if '₡' in m or '$' in m)
@@ -277,8 +331,97 @@ def hoja_color(R, pre, cur, lang):
     return dict(cur, texto='\n'.join(L[:idx[0]] + L[idx[0] + 3:]))
 
 
-def revisar(R, pre, cur, ref, sel, nombra, lang='es', al=None):
-    al = al or {}
+def meses_6bl3(R, pre, cur, ref, lang, memo):
+    """spec 6bl.3 (v7.113): «"en N meses" ya no es N = meses del plan […] N = m − 1 + sh» (aquí sh = 0: el ejemplo no trae pagos de la bienvenida).
+    «Terminás todo en unos {n} meses.» sale una vez en la v7.95 y una vez aquí, y aquí dice justo uno menos. Se cambia el número en la v7.95."""
+    a, b = PLAN_RE[lang].findall(ref['texto']), PLAN_RE[lang].findall(cur['texto'])
+    bien = len(a) == 1 and len(b) == 1 and int(b[0]) == int(a[0]) - 1 and int(b[0]) >= 2
+    ok(R, f'{pre}_6bl3_un_mes_menos_que_la_v795', bien, {'v795': a, 'aqui': b})
+    if not bien:
+        return ref
+    memo.setdefault('meses', set()).add(int(b[0]))
+    m = PLAN_RE[lang].search(ref['texto'])
+    return dict(ref, texto=ref['texto'][:m.start(1)] + b[0] + ref['texto'][m.end(1):])
+
+
+def progreso_al_dia(R, pre, cur, ref, lang, memo):
+    """Progreso desde la v7.107 a la v7.113 (ver el encabezado): 6bl.2 (el camino hacia abajo), 6cb punto 3 (la tarjeta «Tus intereses»), 6cb.2 («Siguiente
+    paso» en una fila fina), 6bz.1 (la fila «¿Querés ahorrar?») y 6cb punto 7 (el historial en una fila, sin «Deshacer»). Cada cambio se comprueba y se
+    aplica solo si es justo lo que dice la regla; si no, el texto queda como estaba y la comparación con la v7.95 falla."""
+    C = cur['texto'].split('\n'); L = ref['texto'].split('\n')
+    pos = lambda X, x: next((k for k, y in enumerate(X) if y == x), None)
+    # ---- 6bl.2: «Cuánto del camino llevás» hacia abajo
+    ic, ir = pos(C, CAMINO[lang]), pos(L, CAMINO[lang])
+    b, k = cur.get('camino') or [0, 0]
+    cc = [int(round(x * 100)) for x in (b, k)]                                         # en céntimos enteros, como pide 6bl.2
+    exacto = cc[1] * 100 / (cc[0] + cc[1]) if cc[0] + cc[1] > 0 else 0
+    piso = 0 if cc[0] + cc[1] <= 0 else 100 if b <= .005 else min(99, cc[1] * 100 // (cc[0] + cc[1]))
+    cerca = int(exacto + .5)
+    bien = ic is not None and ir is not None and C[ic + 1] == f'{piso}%' and L[ir + 1] == f'{cerca}%' and (ref.get('camino') or [None])[0] == b and abs((ref.get('camino') or [0, 0])[1] - k) < .005
+    ok(R, f'{pre}_6bl2_camino_hacia_abajo', bien, {'saldos_y_capital_pagado': [b, k], 'exacto': round(exacto, 4), 'aqui': C[ic + 1] if ic is not None else None,
+                                                   'v795': L[ir + 1] if ir is not None else None, 'saldos_y_capital_v795': ref.get('camino')})
+    if bien:
+        L[ir + 1] = C[ic + 1]
+    # ---- 6cb punto 3: la tarjeta «Tus intereses», después de la tarjeta de las horas y antes de Tu lista
+    F = INT_CARD[lang]; i = pos(C, F[0]); t = C[i:i + 7] if i is not None else []
+    bien = len(t) == 7 and all((RE_MONTO.fullmatch(x) and '₡' in x) if f is None else x == f for x, f in zip(t, F)) and ic is not None and i == ic + 3 and C[i - 1] == '›' \
+        and i + 7 < len(C) and C[i + 7] == LISTA[lang] and sum(1 for x in C if x == F[0]) == 1 and F[0] not in L
+    ok(R, f'{pre}_6cb_tarjeta_tus_intereses', bien, {'aqui': t, 'antes': C[max(0, (i or 0) - 3):(i or 0)], 'despues': C[(i or 0) + 7:(i or 0) + 8]})
+    if bien:
+        C = C[:i] + C[i + 7:]
+    # ---- 6cb.2: «Siguiente paso» es una fila fina («faltan ₡… ›»); salen la meta grande y la fecha
+    sr, sc = pos(L, SIG[lang]), pos(C, SIG[lang]); t = L[sr:sr + 5] if sr is not None else []
+    bien = len(t) == 5 and bool(RE_MONTO.fullmatch(t[1])) and '₡' in t[2] and t[2] != t[1] and bool(re.fullmatch(r'[^\d₡]+ \d{4}', t[3])) and t[4] == '›' \
+        and sc is not None and C[sc + 1:sc + 3] == [t[2], '›'] and C[sc + 3] == MOVS[lang]
+    ok(R, f'{pre}_6cb2_siguiente_paso_fila_fina', bien, {'v795': t, 'aqui': C[sc:sc + 4] if sc is not None else None})
+    if bien:
+        L = L[:sr + 1] + [L[sr + 2]] + L[sr + 4:]
+    # ---- 6bz.1: la fila «¿Querés ahorrar? Acá te ayudo ›», al final de la tarjeta del ahorro
+    idx = [j for j, x in enumerate(C) if x == CAH[lang]]; mv, lg = pos(C, MOVS[lang]), pos(C, LOGROS[lang])
+    bien = len(idx) == 1 and C[idx[0] + 1] == '›' and mv is not None and lg is not None and mv < idx[0] and idx[0] + 2 == lg and CAH[lang] not in L
+    ok(R, f'{pre}_6bz1_fila_queres_ahorrar', bien, {'aqui': C[(mv or 0):(lg or 0) + 1]})
+    if bien:
+        C = C[:idx[0]] + C[idx[0] + 2:]
+    # ---- 6cb punto 7 y 6cb.2: el historial es una fila con cuántos pagos hay; «Deshacer el último pago» ya no está en Progreso
+    hr, fr = next((j for j, x in enumerate(L) if x in HIST), None), pos(L, COMO[lang])
+    blo = L[hr + 1:fr] if hr is not None and fr is not None else []
+    n = VER_N[lang].fullmatch(blo[-4]) if len(blo) >= 9 else None
+    filas = blo[:-4]
+    forma = bool(n) and blo[-3:] == ['›', UNDO[lang], '›'] and len(filas) % 5 == 0 and all(filas[j + 4] == '›' and RE_MONTO.fullmatch(filas[j + 2]) for j in range(0, len(filas), 5))
+    hc = next((j for j, x in enumerate(C) if x in HIST), None)
+    bien = forma and hc is not None and C[hc:hc + 4] == [L[hr], n.group(1), '›', COMO[lang]] and UNDO[lang] not in C and int(n.group(1)) > len(filas) // 5
+    ok(R, f'{pre}_6cb_historial_en_una_fila', bien, {'v795': blo[-8:], 'aqui': C[hc:hc + 4] if hc is not None else None, 'aqui_deshacer': UNDO[lang] in C})
+    if bien:
+        L = L[:hr + 1] + [n.group(1), '›'] + L[fr:]
+    memo['progreso'] = cur['texto']
+    return dict(cur, texto='\n'.join(C)), dict(ref, texto='\n'.join(L))
+
+
+def hoja_deshacer(R, pre, cur, lang):
+    """spec 6cb (v7.111): «"Deshacer el último pago" […] pasa al final de la hoja "Historial de pagos" (shPays), debajo de la lista, con el mismo botón».
+    La v7.95 no lo traía en la hoja: se quita de la app y se comprueba que está una sola vez y que es lo último de la hoja."""
+    L = cur['texto'].split('\n')
+    bien = L[-2:] == [UNDO[lang], '›'] and sum(1 for x in L if x == UNDO[lang]) == 1
+    ok(R, f'{pre}_6cb_deshacer_al_final', bien, L[-4:])
+    return dict(cur, texto='\n'.join(L[:-2])) if bien else cur
+
+
+def calendario_6bl3(R, lang, memo):
+    """spec 6bl.3: «N = los meses de calendario entre este mes y el mes de la fecha que la app muestra para esa misma cosa». El N de «Terminás todo en unos
+    {n} meses» (Deudas) contra la última fecha de Tu lista (Progreso), contada aquí desde el reloj de la prueba."""
+    T = (memo.get('progreso') or '').split('\n'); a = next((k for k, x in enumerate(T) if x == LISTA[lang]), None); z = next((k for k, x in enumerate(T) if x == M2_AHORRO[lang]), None)
+    fechas = []
+    for x in (T[a:z] if a is not None and z is not None else []):
+        m = re.fullmatch(r'(\S+) (\d{4})', x)
+        if m and m.group(1) in MESES_AB[lang]:
+            fechas.append(int(m.group(2)) * 12 + MESES_AB[lang].index(m.group(1)))
+    hoy = int(RELOJ[:4]) * 12 + int(RELOJ[5:7]) - 1
+    ok(R, f'{lang}_6bl3_meses_de_calendario_como_tu_lista', bool(fechas) and memo.get('meses') == {max(fechas) - hoy},
+       {'deudas_dice': sorted(memo.get('meses') or []), 'tu_lista_ultima_fecha_en_meses_desde_hoy': (max(fechas) - hoy) if fechas else None})
+
+
+def revisar(R, pre, cur, ref, sel, nombra, lang='es', al=None, memo=None):
+    al = al or {}; memo = memo if memo is not None else {}
     # ---- montaje (pasa con las dos)
     if sel == 'sheet':
         ok(R, f'control_{pre}_la_hoja_se_abre', cur['abierta'] and all(cur['toques']) and ref['abierta'] and all(ref['toques']),
@@ -301,6 +444,13 @@ def revisar(R, pre, cur, ref, sel, nombra, lang='es', al=None):
         ref = deudas_m1(R, pre, cur, ref, lang)
     if al.get('color'):
         cur = hoja_color(R, pre, cur, lang)
+    # ---- las 28 viejas (12 nov, tarde): 6bl.3, 6bl.2, 6cb, 6cb.2 y 6bz.1; igual que arriba, explícito y comprobado
+    if al.get('meses'):
+        ref = meses_6bl3(R, pre, cur, ref, lang, memo)
+    if al.get('prog'):
+        cur, ref = progreso_al_dia(R, pre, cur, ref, lang, memo)
+    if al.get('deshacer'):
+        cur = hoja_deshacer(R, pre, cur, lang)
     cur = orden_6bb3(R, pre, cur)   # v7.102 · 6bb.3
     esperado = ref['texto'].replace(VIEJO, NUEVO)
     cur = dict(cur, texto=sin_titular(R, pre, cur, ref)) if sel == 'sheet' else cur   # v7.101 · spec 6ba.7: el titular de «Pagos de este mes» (sale del texto y se comprueba aparte)
@@ -346,16 +496,17 @@ def hacer_caso_idioma(lang):
             return R
         sw = open(os.path.join(ref_dir, 'sw.js'), encoding='utf-8').read()
         ok(R, 'control_la_copia_es_la_v795', "'homecoming-v7.95'" in sw, re.findall(r"const CACHE='([^']+)'", sw))
-        vistas_con_nombre = 0
+        vistas_con_nombre = 0; memo = {}
         for clave, tab, toques, sel, nombra in PANTALLAS:
             pre = f'{lang}_{clave}'
             cur, e1 = await ver(b, None, lang, tab, toques, sel)
             al = AL_DIA.get(clave, {})
             ref, e2 = await ver(b, ref_dir, lang, tab, al.get('ref_toques', toques), sel)
-            revisar(R, pre, cur, ref, sel, nombra, lang, al)
+            revisar(R, pre, cur, ref, sel, nombra, lang, al, memo)
             fin(R, e1, pre)
             fin(R, [x for x in e2 if x], pre + '_v795')
             vistas_con_nombre += 1 if nombra else 0
+        calendario_6bl3(R, lang, memo)
         ok(R, f'control_{lang}_pantallas_que_nombran_la_tarjeta', vistas_con_nombre >= 12, vistas_con_nombre)
         return R
     return caso

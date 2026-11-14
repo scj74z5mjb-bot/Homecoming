@@ -36,18 +36,18 @@ def estado(debts, pays, bud, met, lang='es'):
             'planDone': True, 'debts': debts, 'fund': {'balance': 0, 'monthly': 0}, 'yearly': [], 'aguinaldo': 0, 'payments': pays, 'toured': True, 'tips': {'today': True, 'debts': True, 'money': True, 'progress': True}}
 
 def variante(txt):
-    """8e.8: qué frase de ¿Y si…? salió (sin _more / con _more)"""
+    """8e.8: qué frase de ¿Y si…? salió (sin _more / con _more). K078: con los textos de las cajitas (6n.11, T5); los nombres de las variantes son los de antes."""
     if not txt: return None
-    if 'quedan pagadas todas' in txt: return 'todas'
-    if re.match(r'Con ₡[\d,]+, .+? queda pagada\. Los otros', txt): v = 'spill'
-    elif re.match(r'Con ₡[\d,]+ quedan pagadas .+?\. Los otros', txt): v = 'spill_n'
-    elif re.match(r'Con ₡[\d,]+, .+? queda pagada\.', txt): v = 'paid1+gain'
-    elif re.match(r'Con ₡[\d,]+ quedan pagadas', txt): v = 'paidn+gain'
-    elif txt.startswith('Esa plata va a'): v = 'none' if 'no cambia' in txt else 'r'
-    elif txt.startswith('Terminás') or txt.startswith('Pagás'): v = 'gain(cuotas)'
+    if txt.startswith('Quedan pagadas todas tus deudas'): return 'todas'
+    if re.match(r'.+? queda pagada\. Los otros ₡[\d,]+ van a ', txt): v = 'spill'
+    elif re.match(r'Quedan pagadas .+?\. Los otros ₡[\d,]+ van a ', txt): v = 'spill_n'
+    elif re.match(r'.+? queda pagada\.', txt): v = 'paid1+gain'
+    elif txt.startswith('Quedan pagadas '): v = 'paidn+gain'
+    elif txt.startswith('Va a '): v = 'none' if 'no cambia' in txt else 'r'
+    elif solo_cuotas(txt): v = 'gain(cuotas)'
     else: return 'otra'
     if v not in ('r', 'none') and 'no cambia' in txt: v += '_same'
-    return v + ('_more' if 'más de intereses' in txt else '')
+    return v + ('_more' if 'Más intereses' in txt else '')
 
 def generar(rng):
     if os.environ.get('SESGO') == 'h7': return generar_h7(rng)
@@ -133,26 +133,39 @@ def mes_abs(ym, m): y, mm = map(int, ym.split('-')); k = mm - 1 + m - 1; return 
 def debs(st): return [dict(d, balance=D(str(d['balance']))) for d in st['debts']]
 
 NOMBRE_RE = '(Visa Roja|Banco Azul|Moto Verde)'
-def leer_ysi(txt, monto, nombres_id):
-    """partes {id: monto}, meses antes (0 si no cambia), interés menos; None si el texto no es de los que se leen"""
-    m_t = re.search(r'Con ₡([\d,]+) quedan pagadas todas tus deudas', txt)
-    if m_t:                                                     # 6e8: anotar las partes y pagar lo que falta de «Cuánto va» deja todo en cero
-        partes = {}
-        if 'una vez por deuda:' in txt:
-            for a, n in re.findall(r'₡([\d,]+) a ' + NOMBRE_RE, txt.split('una vez por deuda:', 1)[1]): partes[nombres_id[n]] = partes.get(nombres_id[n], 0) + int(a.replace(',', ''))
-        return dict(todas=True, need=int(m_t.group(1).replace(',', '')), partes=partes)
-    m_i = re.search(r'[Pp]agás ₡(-?[\d,]+) (menos|más) de intereses', txt)
-    if not m_i: return None
-    di = int(m_i.group(1).replace(',', '')) * (-1 if m_i.group(2) == 'más' else 1)   # 8e.8: «más» = los intereses suben
-    m_m = re.search(r'Terminás (\d+) mes(?:es)? antes', txt); dm = int(m_m.group(1)) if m_m else (0 if 'no cambia' in txt else None)
-    if dm is None: return None
+# K078 (13 nov): el lector de antes buscaba las frases largas de antes de las cajitas («Con ₡X quedan pagadas…», «Pagás ₡X menos de intereses»,
+# «Terminás N meses antes», «Esa plata va a»). Desde la v7.65 ¿Y si…? sale con cajitas (spec 6n.11, tabla T5) y ese lector no leía ningún caso:
+# 0 de 59, y la prueba salía con código 0 sin haber comparado nada. Este lee los textos de hoy (T5):
+#   línea «Va a {name}.», «{name} queda pagada.», «Quedan pagadas {names}.» (con «Los otros {rest} van a {next}.» o sin eso) o «Quedan pagadas todas tus deudas.»
+#   (con «Los otros {rest} son tuyos: ponelos en tu ahorro.» o sin eso); cajitas «Terminás antes» → «1 mes» / «{n} meses» y «Menos intereses» o «Más intereses» (8e.8) → ₡;
+#   sin cajita de meses, «El mes en que terminás todo no cambia.»; sin cajita de intereses, el número redondeado es ₡0 (T5);
+#   abajo, «una vez por deuda: ₡a a X y ₡b a Y.» (wi_extra_how). Solo compras a cuotas (sin línea, cierre de v7.60 D1) no se lee: no nombra a nadie.
+def solo_cuotas(txt):
+    """T5, «Solo compras a cuotas»: sin línea; solo la cajita «Terminás antes» o «El mes en que terminás todo no cambia.»"""
+    return bool(txt) and (txt.startswith('Terminás antes') or txt.startswith('El mes en que terminás todo no cambia'))
+
+def partes_how(txt, nombres_id):
+    partes = {}
     if 'una vez por deuda:' in txt:
-        cola = txt.split('una vez por deuda:', 1)[1]; partes = {}
-        for a, n in re.findall(r'₡([\d,]+) a ' + NOMBRE_RE, cola): partes[nombres_id[n]] = partes.get(nombres_id[n], 0) + int(a.replace(',', ''))
-    else:
-        m_n = re.search(r'Esa plata va a ' + NOMBRE_RE, txt)
-        if not m_n: return None
-        partes = {nombres_id[m_n.group(1)]: monto}
+        for a, n in re.findall(r'₡([\d,]+) a ' + NOMBRE_RE, txt.split('una vez por deuda:', 1)[1]): partes[nombres_id[n]] = partes.get(nombres_id[n], 0) + int(a.replace(',', ''))
+    return partes
+
+def leer_ysi(txt, monto, nombres_id):
+    """partes {id: monto}, meses antes (0 si no cambia), interés menos (negativo si dice «Más intereses»); None si el texto no es de los que se leen"""
+    m_t = re.match(r'Quedan pagadas todas tus deudas\.(?: Los otros ₡([\d,]+) son tuyos: ponelos en tu ahorro\.)?', txt)
+    if m_t:                                                     # 6e8: anotar las partes y pagar lo que falta de «Cuánto va» deja todo en cero
+        resto = int(m_t.group(1).replace(',', '')) if m_t.group(1) else 0
+        return dict(todas=True, need=monto - resto, partes=partes_how(txt, nombres_id))   # lo que hace falta = el monto menos lo que sobra
+    m_i = re.search(r'(Menos|Más) intereses ₡([\d,]+)', txt)
+    di = int(m_i.group(2).replace(',', '')) * (-1 if m_i.group(1) == 'Más' else 1) if m_i else 0   # 8e.8: «Más intereses» = los intereses suben
+    m_m = re.search(r'Terminás antes (\d+) mes(?:es)?\b', txt); dm = int(m_m.group(1)) if m_m else (0 if 'El mes en que terminás todo no cambia.' in txt else None)
+    if dm is None: return None
+    m_v = re.match(r'Va a ' + NOMBRE_RE + r'\.', txt)
+    if m_v: partes = {nombres_id[m_v.group(1)]: monto}
+    elif re.match(NOMBRE_RE + r' queda pagada\.|Quedan pagadas ', txt):
+        partes = partes_how(txt, nombres_id)
+        if not partes: return None
+    else: return None
     return dict(partes=partes, dm=dm, di=di)
 
 async def ysi_texto(pg, monto):
@@ -207,7 +220,11 @@ async def main():
             if out['variante']: cuenta.setdefault('variantes', {}); cuenta['variantes'][out['variante']] = cuenta['variantes'].get(out['variante'], 0) + 1
             if txt and re.search(r'₡-\d', txt): f.append('8e.8: dice un número negativo')
             if r is None:
-                out['leido'] = False; print(json.dumps(out, ensure_ascii=False), flush=True); await ctx.close(); continue
+                out['leido'] = False
+                if txt and not solo_cuotas(txt): f.append(f'[lector] no reconoce el texto de ¿Y si…?: «{txt[:120]}»'); cuenta['no_leidos'] = cuenta.get('no_leidos', 0) + 1   # K078
+                out['fallas'] = f; print(json.dumps(out, ensure_ascii=False), flush=True); await ctx.close()
+                if f: cuenta['fallas'] += 1; fallas.append(dict(out, inicio=c, est=st))
+                continue
             if r.get('todas'):                                  # «Con ₡N quedan pagadas todas tus deudas»
                 cuenta['todas'] = cuenta.get('todas', 0) + 1; out.update(leido=True, todas=True, need=r['need'], partes=r['partes'])
                 if sum(r['partes'].values()) != r['need']: f.append(f"todas: las partes suman ₡{sum(r['partes'].values()):,} y el texto dice ₡{r['need']:,}")
@@ -253,4 +270,7 @@ async def main():
         await b.close()
     print('RESUMEN', json.dumps(cuenta, ensure_ascii=False))
     if os.environ.get('FALLAS'): json.dump(fallas, open(os.environ['FALLAS'], 'w'), ensure_ascii=False, indent=1)
+    # K078 (13 nov): antes salía con código 0 aunque no leyera nada (0 de 59 desde las cajitas de la v7.65) y aunque hubiera fallas.
+    assert cuenta['leidos'] + cuenta.get('todas', 0) > 0, 'ronda5/ysi_azar.py: no leyó ningún ¿Y si…? (0 de ' + str(cuenta['casos']) + '): el lector no reconoce los textos de la app'
+    assert not fallas, 'ronda5/ysi_azar.py: ' + str(len(fallas)) + ' casos con fallas: ' + ', '.join(str(x['k']) for x in fallas)
 asyncio.run(main())

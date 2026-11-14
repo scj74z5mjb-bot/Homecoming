@@ -110,7 +110,13 @@ async def main():
     guardadas=await pg.evaluate("n=>caches.open(n).then(c=>c.keys()).then(ks=>ks.map(k=>new URL(k.url).pathname))",NOMBRE)
     # c1
     faltan=[f for f in BARRIOS if '/stk/'+f not in guardadas]
-    chk('ok_nombre_cache',NOMBRE=='homecoming-v7.107',{'cache_en_sw':NOMBRE,'caches':claves})
+    # Puesta al día (12 nov): antes comparaba con 'homecoming-v7.107' fijo y fallaba con cada versión nueva. La regla que queda es la de siempre
+    # (CLAUDE.md regla 3: cada versión sube el caché, `homecoming-v7.N`) más la del spec, U4 «Lo que U4 no decide» (v7.112): «`APP_V` es la versión
+    # sin "v" ('7.112' con CACHE='homecoming-v7.112')». Se lee el nombre de sw.js y APP_V de index.html (dos archivos distintos: si uno sube y el
+    # otro no, falla), y el navegador tiene que haber quedado con esa caché y ninguna otra de Homecoming.
+    APP_V=(re.search(r"APP_V='([^']+)'",open(os.path.join(SITE,'index.html'),encoding='utf-8').read()) or [None,None])[1]
+    chk('ok_nombre_cache',bool(re.fullmatch(r'homecoming-v7\.\d+(\.\d+)?',NOMBRE)) and APP_V is not None and NOMBRE=='homecoming-v'+APP_V
+        and [c for c in claves if c.startswith('homecoming-')]==[NOMBRE],{'cache_en_sw':NOMBRE,'APP_V_en_index':APP_V,'caches':claves})
     chk('ok_c1_barrio_en_cache',not faltan and NOMBRE in claves,{'esperados':len(BARRIOS),'guardados':sum(1 for f in BARRIOS if '/stk/'+f in guardadas),'faltan':faltan[:5]})
     # c3 control
     rutas=['/index.html','/guia.html','/manifest.webmanifest','/icons/icon-192-v2.png','/icons/icon-512-v2.png']

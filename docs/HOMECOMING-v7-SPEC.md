@@ -5539,6 +5539,34 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6bt, v7.115 (12 nov) · V-1: la fila pagada dice el mes cuando el pago es de otro mes (Wilmer, R2)
+
+Wilmer eligió R2 el 12 nov a las 17:12:16Z, en la tarjeta del hilo «Mostrar fotos para votar 2» (fotos R1-440 y R2-440, `/mnt/project-files/app/v7115-v1/`). Antes, un pago anotado con fecha de otro mes (por ejemplo, un adelanto del 15 nov que cuenta para diciembre) decía «pagado el 15» y parecía de este mes.
+
+### 6bt.1 · La regla
+
+- Si la fecha del pago es del mismo mes y año que hoy, la fila sigue diciendo «pagado el {day}» (`paid_on`, sin cambio).
+- Si es de otro mes o de otro año, dice «pagado el {day} {month}» (`paid_on_m`, **nuevo**), con el mes corto de `months_abbr`: «pagado el 15 nov.», «pagado el 30 set.».
+- Inglés: «paid on {month} {day}», con el número sin «th»: «paid on Nov 15». Wilmer lo aprobó el 12 nov a las 18:56:09Z, en la tarjeta del hilo «Mostrar fotos para votar 2». `paid_on` en inglés sigue «paid on the 15th».
+- Sin año (decisión de App): un pago de otro año también sale solo con día y mes. Es raro (un adelanto de diciembre visto en enero) y el mes corto ya lo distingue.
+
+### 6bt.2 · Dónde (las 4 listas, ninguna más)
+
+1. La hoja «Pagos de este mes» (L32 5c-a; Q10).
+2. Deudas, «Cuánto va a cada deuda este mes».
+3. El paso 5 de Armá tu plan: la lista de pagos del mes y, antes, la fila del pago en «¿A qué deuda fue?» (D1, un pago de una deuda quitada). Es el mismo pago, así que dice lo mismo.
+4. La hoja «Pagos hasta el…» de «¿Ya pagaste?» (6bo).
+
+Las cuatro llaman a la misma función, así no pueden decir distinto. El historial de cada deuda no cambia: ya dice la fecha larga.
+
+### 6bt.3 · Lo que la prueba tiene que tener (la escribe otro agente, desde este texto)
+
+- Un pago del mes de hoy dice «pagado el {day}» en las 4 listas, en español y en inglés.
+- Un pago con fecha de otro mes que cuenta para este mes dice «pagado el 15 nov.» / «paid on Nov 15» en las 4 listas.
+- Falla con la v7.114 y con un mutante que deja una de las 4 listas con `paid_on`.
+- A 320, 390 y 440 px: la fila no se sale de la pantalla ni tapa el monto. Se acepta que pase a dos renglones a 320 con un monto de 7 cifras (Deudas).
+- No comprobado en iPhone.
+
 ## 6bs, v7.114 (11 nov) · Compras a cuotas: las cuotas que faltan con el mes pagado a medias (N3, N4 y N5)
 
 Fuente: `/mnt/project-files/revision/v7114-final-revision-2026-11-11.md`, «Vuelta C1», notas N3, N4 y N5; borrador en `/mnt/project-files/app/preparar-11nov/N3N5/spec-borrador.md`. **Wil, 11 nov 23:31:28Z, «arregla mejor de una vez»; 23:32:24Z «2»** (todo en la v7.114). Las dos dudas del borrador las decidió App (6bs.3 punto 5 y 6bs.4). **Sin texto nuevo.** El motor (`simulate`), `monthPayments`, `monthDone`, la fila del mes, «Terminás», «Tu lista», las horas y `mathcheck.py` no cambian. Afina 6bo.7 regla 10 i y 6l (B2, B4, B5, S 8).
@@ -5589,12 +5617,13 @@ Solo el archivo que baja (Android y computadora). **El calendario por suscripci�
 4. Los avisos aparte de antes del `RRULE` van primero en el archivo; los de después, al final.
 5. **El último pago más corto (duda 1 del borrador; decidió App: sí).** El último pago es `saldo − F − c × (los pagos enteros de antes)`. Si en colones hacia arriba (`money(ceil(x − 0.005))`) dice otro monto que `money(minUp(d))`, lleva su aviso aparte en su mes, con `rem_desc` y ese monto, y el `COUNT` del otro baja en 1. Ningún aviso del archivo dice un monto que no es.
 6. Sin mes a medias y con el último pago del mismo monto que la cuota, el archivo sale byte por byte igual que antes.
+7. **(v7.115, Revisión B3)** Un aviso cuyo mes cae después del año 9999 no se escribe: el formato .ics solo acepta años de 4 cifras, y con unos 3 millones de cuotas la fecha ni siquiera existe (`DTSTART:NaN…`), y un calendario puede rechazar el archivo entero. Pasa solo con datos absurdos (más de 95,000 años de cuotas). Los demás avisos del archivo no cambian.
 
 ### 6bs.4 · El campo «¿Cuántas cuotas faltan?» al editar (duda 2 del borrador; decidió App)
 
 1. El campo (`dLeft` y `wLeft`) muestra el mismo N de las demás pantallas.
 2. **Si la persona no cambia la cuota ni ese número, el saldo no se toca** (6l B4).
-3. **Si lo cambia a N'** (o cambia la cuota), el saldo es **F + cuota × (N' − a)**: lo que falta de los meses a medias más las cuotas enteras. `F` y `a` son los de la compra guardada; la cuota es la del campo. Sin mes a medias (`a = 0`) es cuota × N', como antes. Si N' es menor que `a` (solo con dos meses a medias y N' = 1), cuota × N'.
+3. **Si lo cambia a N'** (o cambia la cuota), el saldo es **F + cuota × (N' − a)**: lo que falta de los meses a medias más las cuotas enteras. `F` y `a` se cuentan con los pagos de la compra guardada y **con la cuota del campo** (v7.115, Revisión B2): un mes que con la cuota nueva queda a medias cuenta como a medias, y así el N que se escribe es el que la app dice después de guardar. Ejemplo: Tele con noviembre pagado con ₡20,000, sube la cuota a ₡25,000 y escribe 5: noviembre queda a medias (faltan ₡5,000), saldo ₡5,000 + ₡25,000 × 4 = ₡105,000, y Deudas dice «faltan 5» (en la v7.114 el saldo era ₡125,000 y decía «faltan 6»). Si la cuota no cambia, es lo mismo de antes. Sin mes a medias (`a = 0`) es cuota × N', como antes. Si N' es menor que `a` (solo con dos meses a medias y N' = 1), cuota × N'.
 4. Vale igual en la línea «Te faltan {amount}» antes de guardar, en «Cambiar» y en Armá tu plan. Una deuda que se pasa a compra a cuotas desde otro tipo, o una nueva: cuota × N'.
 5. Ejemplo: Tele con diciembre a medias (faltan ₡5,000), cuota ₡20,000, el campo dice 5. Si lo cambia a 6: ₡5,000 + ₡20,000 × 5 = ₡105,000 (antes, con 5 → 6: ₡120,000). Si no toca nada: ₡80,000, como estaba.
 
@@ -5651,6 +5680,10 @@ Al completar diciembre: saldo ₡75,000, mes cerrado, N = 4 (enero a abril), «t
   N' es el número del campo y N el de las demás pantallas (`cuoLeft`). Sin tocar el campo, la línea dice el mismo mes que Deudas, el mismo día. Cada cuota que se suma o se quita mueve un mes.
 - Una deuda nueva, una que se pasa a compra a cuotas desde otro tipo, o una compra ya en ₡0: como antes, M0 + (1 si M0 está cerrado) + N' − 1.
 - Sin adelantos da lo mismo que antes. El monto de la línea no cambia (6bs.4). Sin texto nuevo.
+- **Si cambia la cuota (v7.115, Revisión de la v7.115, hallazgo 1).** Con la cuota nueva, el mes de hoy o el adelantado pueden pasar de cerrados a medias o al revés, y «+ (N' − N)» se corre. Entonces la línea y la etiqueta del campo («¿Cuántas cuotas faltan?» o «…contando la de este mes?», 6bs.2) se calculan con la compra **como va a quedar al guardar**: la cuota del campo y el saldo de la línea (6bs.4 punto 3), con la fila del mes también con esa cuota. El mes de la línea es el «termina en» de esa compra (6bs.1 punto 4, regla 9), o sea el que Deudas va a decir después de guardar.
+  - Ejemplo (el de 6bs.4 punto 3): Tele con noviembre pagado con ₡20,000; la cuota sube a ₡25,000 y escribe 5. Faltan ₡5,000 de noviembre y 4 × ₡25,000: la línea dice «Te faltan ₡105,000. Termina en marzo de 2027.» y la etiqueta «…contando la de este mes?». Antes del arreglo decía abril y «¿Cuántas cuotas faltan?»; Deudas, después de guardar, marzo.
+  - Si la cuota no cambia, la regla de arriba sigue igual. Sin texto nuevo.
+  - **«Como va a quedar» se compara con lo guardado en Deudas, no con la copia de Armá tu plan (segunda Revisión de la v7.115, hallazgo 1).** Si editás la misma compra dos veces antes de terminar Armá tu plan, la segunda edición también cuenta con la cuota y el saldo del campo. Ejemplo: Tele con noviembre pagado; cuota a ₡25,000 y 5, «Guardar cambios», y se abre otra vez sin tocar nada: la línea sigue diciendo marzo de 2027 (antes del arreglo, abril) y «…contando la de este mes?».
 
 ### 6bs.9 · Suscripción: este mes sin pagar y el siguiente ya adelantado entero (coordinación, 12 nov, opción A: sin tocar el servidor)
 
@@ -5666,6 +5699,24 @@ Al completar diciembre: saldo ₡75,000, mes cerrado, N = 4 (enero a abril), «t
 
 - **N con cuota de céntimos** sigue saliendo de c, no de lo que pide la fila (`minUp`): quien paga siempre lo de la fila puede terminar con una última más corta de lo que dice el archivo.
 - No comprobado en iPhone ni en un calendario de Android: cómo se ven dos o tres avisos del mismo nombre.
+
+## 6br, v7.115 (11 nov) · Arreglos de la búsqueda de errores de la v7.114 (K086 y K087; K088 y K089 se quedan como están)
+
+Fuente: `/mnt/project-files/app/preparar-11nov/adversario/informe.md` (App, 11 nov, sobre proto/v7114-c1) y las filas K086 a K089 de `docs/PENDIENTES.md` (rama `claude/tablero`). B-2 (K088) y B-3 (K089) cambiaban dónde sale el aviso. Wilmer eligió **E: el aviso se queda abajo, como hoy** (12 nov 00:40:38Z, tarjeta con las fotos E y F en `/mnt/project-files/app/b23-aviso/`; F: arriba, G: se va al tocar). No cambia nada; el lugar del aviso vuelve con el rediseño v8. El caché sube a `homecoming-v7.115` al integrar (regla 3). Wilmer, 11 nov 22:51:11Z: «después para que la 7114 esté lista hoy»; 22:51:33Z: «apenas la publiques, empecemos a arreglar esos bugs». Se construye en una rama propia que sale de proto/v7114-int y entra después de que la v7.114 esté en beta-prueba. Ninguno trae texto nuevo. V-1 (K090) y el aviso de la semana (K091) esperan una decisión de Wilmer y no están aquí.
+
+### 6br.1 · M-2 (K086): deshacer un adelanto quita «Al día» igual que deshacer el pago del día 1
+- **Qué pasaba:** un adelanto del 30 nov para diciembre (6bo.7) se guarda con `gave: []`, porque ese día todavía no gana nada. El 1 dic, al abrir la app, `checkAchievements` gana «Dos meses al día». «Deshacer el último pago» solo quita los logros que están en `gave` del pago, así que el logro se quedaba ganado con la racha en 1. Si el mismo pago se anota el 1 dic con «Ya pagué», «Deshacer» sí lo quita. Choca con 6bo.7 regla 8 (los mismos logros) y 6bo.6 regla 8 («Deshacer» es el de siempre).
+- **Regla:** cuando `checkAchievements` gana un logro «Al día» (`ontime1` a `ontime12`), el id se agrega a `gave` de todos los adelantos cuyo `mes` ya empezó (`mes` ≤ el mes de hoy), y se guarda. Marcar de más no quita nada por sí solo: «Deshacer» quita el logro solo si deja de cumplirse. Así «Deshacer» de cualquiera de ellos lo quita si deja de cumplirse (la regla de siempre: `!dio || a.done()`), como con el pago del día 1. Vale también si la persona no abrió la app en el mes adelantado (adelanto del 30 nov, siguiente apertura el 3 ene; lo halló la revisión independiente con la primera versión, que solo miraba `mes` = mes de hoy) y si después del adelanto se anotó otro pago sin `mes` (un pago extra, la fila del mes de hoy; lo halló la segunda vuelta de la revisión con la versión que solo miraba el final de la lista).
+- No cambia nada sin adelantos ni para los demás logros. No toca saldos ni cifras. Un logro ganado antes (por ejemplo «Un mes al día» en noviembre) no se agrega: solo los que se ganan ese día.
+- **Límites que quedan:** (a) un teléfono que ya ganó el logro con la v7.114 (adelanto con `gave: []` y el 1 ya pasado) no se repara; la v7.114 todavía no tiene usuarios fuera de Wilmer. (b) Si después del adelanto hay un pago sin `mes` y se deshace primero, el logro se queda hasta deshacer el adelanto (en el camino del día 1 ese pago podría ser el que lo dio). Así era también con la primera versión. (c) **6bo.7 regla 8 al revés, caso raro:** si el logro se gana el 1 por otra razón (por ejemplo, se quita una deuda), con el adelanto «Deshacer» lo quita y con el pago del día 1 no. Es una falla vieja del camino del día 1 (un logro ganado sin un pago que lo dé no se va nunca); el camino nuevo hace lo correcto. No se toca aquí.
+- Prueba: `pruebas/v7115/m2_logro_adelanto.py` (falla con proto/v7114-int 43566bf3; `enero` falla también con la primera versión del arreglo, 7eed90a1, y `extra_despues` con la segunda, b8856322; el control con el pago del 1 dic pasa con todas).
+
+### 6br.2 · B-1 (K087): un logro nunca se queda encima de una hoja
+- **Qué pasaba:** 6bq.3 deja quedarse un aviso de menos de 300 ms al abrir una hoja («uno de la misma acción», por ejemplo «Pago anotado…» al volver a la hoja de pagos). Un logro que esperaba en la fila (`achFlush`) sale 350 ms después de cerrar una hoja. Si la persona abre otra hoja justo entonces (medido: entre 0,33 y 0,45 s), el logro tenía menos de 300 ms y se quedaba 4 s encima de la hoja nueva.
+- **Regla:** la excepción de los 300 ms vale solo para avisos que no son logros. Un logro a la vista se va siempre al abrir una hoja o una confirmación y vuelve cuando no queda nada abierto (6bq.3, la misma fila de `achFlush`).
+- Los avisos que no son logros no cambian: uno puesto en el mismo tick en que se abre una hoja se queda (control `ctrl_misma_accion`, que falla si se quitan los 300 ms para todos).
+- **Ya pasaba (6at.1), con el cambio de la v7.115 (6bq.3, «una sola vez»):** un logro que se va a la fila cuenta como «ya vuelto» solo si estuvo 300 ms o más a la vista. Si su vuelta la tapa un aviso que no es de logro o una hoja después de 300 ms, ya no vuelve. Si fue antes, vuelve otra vez (6bq.3, último punto).
+- Prueba: `pruebas/v7115/b1_logro_hoja.py` (falla con 43566bf3).
 
 ## 6bq, v7.114 (11 nov) · Arreglos de la revisión externa (P124)
 
@@ -5689,6 +5740,12 @@ Fuente: `/mnt/project-files/revision/2026-11-11-revision-externa-v7113-clasifica
 - Al abrir una hoja o una confirmación, el aviso que esté a la vista se va.
 - Si era un logro o el aviso de 6bq.1, vuelve cuando no quede hoja ni confirmación abierta (la misma fila de `achFlush`). Los demás avisos no vuelven.
 - Sin texto nuevo. No cambia dónde ni cuánto dura el aviso cuando no hay hoja.
+- **Una sola vez (v7.115; Wilmer, 12 nov 18:56:20Z, «Sí, una sola vez», en la tarjeta del hilo «Mostrar fotos para votar 2»).** Un logro que ya volvió una vez y se va otra vez porque se abre otra hoja o confirmación no vuelve más. Ejemplo: sale «Primer pago», abrís una hoja (se va), la cerrás (vuelve), abrís otra hoja (se va) y al cerrarla ya no sale. Antes volvía cada vez que se cerraba una hoja. Vale igual para un logro que ya había vuelto por 6at.1 (lo tapó otro aviso o el recorrido). El aviso de 6bq.1 no cambia.
+  - **Una salida que no se llegó a ver no cuenta (decisión de App, 12 nov; la prueba `logro_una_vez.py` lo halló).** Si el logro estuvo a la vista menos de 300 ms (lo tapó en el mismo instante el aviso de la acción, por ejemplo «Pago anotado…» o «Ahorro actualizado», o se abrió una hoja enseguida), esa salida no gasta la vuelta. Sin esto, un logro ganado con «Ya pagué» salía primero ya como «vuelta» y, si la persona abría una hoja en esos 4 s, no volvía nunca: lo veía una sola vez y a medias. Son los mismos 300 ms de 6br.2.
+  - **Vale también para la vuelta (revisión de entrega de la v7.115; la prueba `b1_logro_hoja`, caso `ruta_informe`, lo halló).** Si la vuelta estuvo menos de 300 ms a la vista (por ejemplo, la persona cierra una hoja y abre otra enseguida, la ruta de B-1), sale otra vez, y esa sigue siendo su vuelta. Lo mismo si en esos 300 ms la tapa un aviso que no es logro. Un logro solo se pierde cuando su vuelta estuvo 300 ms o más a la vista.
+  - **El recorrido cuenta igual que una hoja (segunda Revisión de la v7.115, hallazgos 2 a 4).** Si el recorrido empieza con un logro a la vista, el logro espera y sale al terminar; con las mismas reglas: una salida de menos de 300 ms no gasta la vuelta, y una vuelta que ya estuvo 300 ms a la vista no sale otra vez. Si el recorrido termina porque se abre una hoja o una confirmación, el logro que esperaba no sale encima: espera a que se cierre (6br.2).
+  - **Vale también para el logro que ya esperaba en la fila** (revisión de entrega de la v7.115, bloqueante 1): si salió durante el recorrido y el recorrido termina con una hoja abierta, vuelve a la fila y sale al cerrarla; no se pierde.
+  - **Un parpadeo conocido (cosmético, no comprobado en iPhone):** si el recorrido abrió la hoja al tocar lo iluminado, al cerrarla el logro asoma unos 50 ms antes de que el recorrido siga en su paso siguiente y lo tape. Por la regla de 300 ms no cuenta como salida, no gasta la vuelta y el logro sale entero al terminar el recorrido. Con «reducir movimiento» se ve; con movimiento normal casi no (opacidad 0,11). Se arregla en la v7.116.
 
 ### 6bq.4 · S4: con una confirmación abierta, el teclado no sale de ella
 - Mientras `#confirm` está abierta, la hoja de atrás, la app y las pestañas quedan inertes. Al contestar, vuelven como estaban (solo las que la confirmación volvió inertes).

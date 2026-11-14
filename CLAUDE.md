@@ -126,6 +126,8 @@ python v7113/meses.py  # v7.113 (spec 6bl): cajita del 16, camino hacia abajo, S
 python v7114/restando.py  # v7.114 (spec 6bn.7, «restando»): a la deuda el aguinaldo nunca le sugiere más de lo que le falta después del pago del mes; lo que sobra va a «Para vos»; cruza con ¿Y si…?, ES, EN y dólares; falla con c9643d7c (usa assert, reloj fijo; SOLO=caso)
 python v7114/agui_primero.py # v7.114 (spec 6bn.8): del 1 nov al 20 dic el paso «Tu aguinaldo» va primero en Hoy; fuera de fecha y con el monto de este año no sale; el contador no cambia, ES y EN; falla con c9643d7c (usa assert, reloj fijo; SOLO=caso)
 python v7114/lo_que_sobra.py # v7.114 (spec 6bn.9, «Lo que sobra»): el rótulo con min(sobra, falta), los dos botones de 44 px, «A tu ahorro» pasa lo que cabe, se guarda y sobrevive a recargar, la última deuda pagada no baja el ahorro, ES, EN, dólares y 320 px; fallan 671535a1, 71b0bb94 y los mutantes «pasa = sobra» y «sin deudas no hay control» (usa assert, reloj fijo; SOLO=caso)
+python v7115/m2_logro_adelanto.py # v7.115 (spec 6br.1, M-2): deshacer un adelanto quita «Al día» como deshacer el pago del día 1, también si no se abrió la app en el mes adelantado; control con el pago del 1 dic; falla con 43566bf3 (usa assert, reloj fijo; SOLO=enero)
+python v7115/b1_logro_hoja.py # v7.115 (spec 6br.2, B-1): un logro nunca se queda encima de una hoja, ni con menos de 300 ms; vuelve al cerrar; control de un aviso de la misma acción; falla con 43566bf3 (usa assert, reloj fijo; 320 × 568)
 python v7113/igual7113.py # v7.114 (spec 6bn): la v7.113 parcheada con el JS del spec (6bn.1, .2, .3, .5, .7, .8) contra la app: números, pestañas, hojas, ¿Y si…?, CSV y localStorage iguales; el control de 6bn.9 se lee aparte; falla con c9643d7c (usa assert, reloj fijo; IGUAL7113_N=40 para menos estados al azar)
 python v7114/p006test.py   # v7.114 (spec 6bo, P006 «¿Ya pagaste?»): corre todas las pruebas de pruebas/v7114/p006/ y resume (lenta: más de 40 min)
 python v7114/color.py      # v7.114 (spec 6bp.3 y 6bp.4, I2): el color de cada deuda, 12 colores en una fila que se desliza
@@ -143,6 +145,15 @@ python v7114/onb_k2a.py    # v7.114 (spec 6l K-2 a): pagarle a «Faltan de anota
 python v7114/n3n5.py       # v7.114 (spec 6bs, N3 a N5): compras a cuotas con el mes pagado a medias: «faltan N», «termina en», calendario
 python v7114/k2a_f1.py     # v7.114 (spec 6bo.7 regla 9, punto 10 i): el día que se adelanta una cuota, las pantallas cuentan igual
 python v7114/permitido7114.py  # v7.114: lo que la v7.114 puede mostrar distinto de una versión anterior (lo usan igual7112, igual7113 e igual_color)
+python v7115/b2_cuota_sube.py      # v7.115 (spec 6bs.4 puntos 3 y 4, B2): al cambiar la cuota, F y a con la cuota del campo en «Cambiar», Armá tu plan y la línea (usa assert)
+python v7115/b3_ics_absurdo.py     # v7.115 (spec 6bs.3 punto 7, B3): el .ics no escribe avisos después del año 9999 (usa assert)
+python v7115/v1_pagado_mes.py      # v7.115 (spec 6bt, V-1): la fila pagada dice el mes cuando el pago es de otro mes, en las 5 filas, ES y EN, 320/390/440 (usa assert; correr también con la letra angosta)
+python v7115/logro_una_vez.py     # v7.115 (spec 6bq.3, «una sola vez»): un logro escondido por una hoja o confirmación vuelve una sola vez; una salida de menos de 300 ms no cuenta; el recorrido cuenta igual que una hoja y el logro de la fila no se pierde (usa assert)
+python v7111/a1_solo_minimo.py   # v7.111, spec 6bj.1: «Solo el mínimo» no cuenta dos veces el pago de este mes (usa assert)
+python v7111/a2_deshacer_hoja.py # v7.111, spec 6bj.2: el historial se dibuja otra vez al deshacer (usa assert)
+python v7111/k046_teclado.py     # v7.111, spec 6bj.3 (K046): el relleno bajo la hoja con el teclado (usa assert)
+python v7111/pestanas_z.py       # v7.111, spec 6bj.5: las pestañas van por encima de todo (usa assert)
+python v7111/q_ahorro.py         # v7.111, spec 6bj.4: la sugerencia de «¿Querés ahorrar?» (usa assert)
 python v7112/ics_monto.py  # el monto de cada recordatorio del calendario (K063) y la suscripción webcal (spec 6ab.2, 6bs.9)
 python v785/calendario.py  # el monto de cada recordatorio del calendario (K063) y la suscripción webcal (spec 6ab.2, 6bs.9)
 python v782test.py       # v7.82 (spec 6w): «Tu lista» en Progreso, el ahorro en Progreso, «Ver los {n} gastos del año», «Se va primero» en Hoy y la fila «Tus logros»; la escribió otro agente desde la spec, falla con la v7.81 (usa assert, reloj fijo; correr también con la letra angosta)

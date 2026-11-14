@@ -17,7 +17,8 @@ igualdad total con la página nueva. Lo que se parchea en la referencia:
     es mín(sobra, falta); dos botones de 44 px o más, «Para vos» marcado). Tocar «A tu ahorro» mueve exactamente mín(sobra, falta) de «Para vos» al ahorro, guarda
     S.aguiSobra = 'fund' y no toca nada más; tocar «Para vos» lo deshace. S.aguiSobra no está en SH_KEYS.
   · el diccionario: una clave nueva por idioma, ing_sug_left («Podés ahorrar» / «You can save»; antes «Lo que sobra» / «The rest»); nada más.
-  · APP_V y el caché de sw.js: solo esa palabra (la nueva puede ser 7.113 o 7.114).
+  · APP_V y el caché de sw.js: solo esa palabra (la nueva puede ser 7.113, 7.114 o 7.115).
+  · v7.115 (12 nov): además, la clave `paid_on_m` con el texto del spec 6bt.1; nada más.
 Todo lo demás se compara (como en igual7112): plan(), simulate(), planEndQ(), minVsPlan(), monthParts(), monthPayments(), freeCash(), leftNow(), savSug(),
 savNext(); Hoy, Deudas, Tu plata, Progreso y Ajustes enteros; las hojas, ¿Y si…?, el pago extra, el CSV y el .ics; todo localStorage al cargar, después de abrir las
 hojas, después de «Ya pagué» y de un pago extra, y después de tocar el paso «Tu aguinaldo» (con «Atrás»).
@@ -68,7 +69,11 @@ CTRL = int(os.environ.get('IGUAL7113_CTRL', '2'))   # el control contra la refer
 DIAS = ['2026-11-06', '2026-12-05', '2026-11-13', '2026-12-21', '2026-10-28', '2026-11-20', '2026-12-20', '2026-11-01', '2026-10-16', '2026-12-31']
 ERRS, TMP = [], []
 APP_V_REF = '7.113'
-VERSIONES_NUEVAS = ('7.113', '7.114')
+VERSIONES_NUEVAS = ('7.113', '7.114', '7.115')
+# Puesta al día (12 nov) · v7.115: regla 3 de CLAUDE.md (APP_V 7.115 y caché homecoming-v7.115, commit ec800975) y spec 6bt.1 (V-1): la única clave nueva del
+# diccionario es `paid_on_m`, con el texto del spec en los dos idiomas. Nada más se permite: una fila pagada que diga el mes («pagado el 15 nov.») sigue haciendo
+# fallar la prueba si un estado la muestra. FALLAS=archivo guarda todos los estados distintos (la salida trae solo 12).
+P.TEXTOS = dict(P.TEXTOS, paid_on_m=('pagado el {day} {month}', 'paid on {month} {day}', '6bt.1'))
 
 # ---------------------------------------------------------------- lo que dice el spec de 6bn (se escribe aquí desde el texto, no se copia del código)
 # aguiParts de la referencia: 6bn.1 (enteros), 6bn.5 (cents antes de redondear), 6bn.7 (el tope «lo que falta» = wiNeed). igCalc() además da lo de 6bn.9.
@@ -858,6 +863,8 @@ async def main():
     R['ok_controles'] = (R['contanos_hoja'] == nf and R['esp_ok'] == R['esp_n'] and all(nq(x) for x in (
         'acciones', 'noche', 'bienvenida_ajustes_hoja', 'pick_visto', 'pick_ausente_ok', 'pick_falta_menor_que_sobra', 'pick_sobra_menor_que_falta', 'toque_sobra_ok',
         'topes_que_muerden', 'pasos_vistos_primero', 'toque_paso_n', 'control_agui', 'control_tope', 'control_orden', 'control_wineed', 'control_toque')) and R['ok_app_cambios'])
+    if os.environ.get('FALLAS'):   # todos los estados distintos, para leerlos uno por uno
+        json.dump({'fallan': R['fallan'], 'errores': ERRS}, open(os.environ['FALLAS'], 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
     R['fallan_n'] = len(R['fallan']); R['fallan'] = R['fallan'][:12]
     R['pantalla_del_primero'] = pantalla
     R['pasa'] = R['ok_todo_igual'] and R['ok_sin_errores'] and R['ok_diccionario'] and R['ok_sw'] and R['ok_controles'] and R['ok_permitido_v7114']

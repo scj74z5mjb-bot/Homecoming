@@ -74,7 +74,7 @@ def debs(st): return [dict(d, balance=D(str(d['balance']))) for d in st['debts']
 
 async def main():
     rng = random.Random(int(os.environ.get('SEMILLA', '1'))); N = int(os.environ.get('N', '60')); SOLO = {int(x) for x in os.environ.get('SOLO', '').split(',') if x}
-    cuenta = dict(casos=0, fallas=0, n2=0, f3=0, f4=0, modelo=0, negativo=0, poliza=0, polizas_probadas=0); fallas = []
+    cuenta = dict(casos=0, fallas=0, n2=0, f3=0, f4=0, modelo=0, negativo=0, poliza=0, polizas_probadas=0, n4=0); fallas = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ['CHROME'])
         for k in range(N):
@@ -135,13 +135,24 @@ async def main():
             # (3) F4: el 3 nov
             ctx, pg = await abrir(b, json.loads(st_pag), '2026-11-03'); m_nov = await pg.evaluate(MES_FIN); errs += pg.errs; await ctx.close()
             fo, fp, fn = mes_abs('2026-10', m_oct), mes_abs('2026-10', m_pag), mes_abs('2026-11', m_nov)
-            if fo != fp: f.append(f'F3: {fo} → {fp} al pagar lo que falta de «Cuánto va»' + (' (N2)' if n2 else '')); cuenta['f3'] += 1
+            # K078 (13 nov): excepción N4 del spec (nota de la ronda 3, l. ~1455: «con una deuda N2 (la cuota no cubre interés más póliza), completar un pago a medias
+            # puede adelantar la fecha un mes […] N2 es excepción de F3, igual que de F4 […] no se arregla ahora»). Solo cuenta como N4 si se cumple todo eso:
+            # una deuda N2 pagada a medias este mes y la fecha UN mes antes al completar el pago. Cualquier otro movimiento de F3 sigue siendo falla.
+            n2_medias = [d['name'] for d, mo in zip(c['ds'], c['modos']) if mo == 'medias' and d['type'] != 'cuotas' and
+                         any(y['id'] == d['id'] and y['balance'] > .005 and D(str(y['min'])) < M.interes(D(str(y['balance'])), y['apr']) + D(str(y['ins'])) for y in st['debts'])]
+            n4 = fo != fp and bool(n2_medias) and m_pag == m_oct - 1
+            if n4: cuenta['n4'] += 1
+            elif fo != fp: f.append(f'F3: {fo} → {fp} al pagar lo que falta de «Cuánto va»' + (' (N2)' if n2 else '')); cuenta['f3'] += 1
             if fp != fn: f.append(f'F4: {fp} → {fn} el 3 nov' + (' (N2)' if n2 else '')); cuenta['f4'] += 1
             if errs: f.append(f'errores: {errs[:2]}')
             out = dict(k=k, lang=lang, met=c['met'], bud=c['bud'], modos=c['modos'], quitada=bool(c['gone']), q=q, n2=n2, N=m_oct, modelo=NB, fechas=[fo, fp, fn], ysi=(ysi or '')[:140], fallas=f)
+            if n4: out['excepcion'] = f'N4 del spec: F3 {fo} → {fp} con {n2_medias} (N2) pagada a medias; no se arregla ahora (spec 8e, N4)'
             print(json.dumps(out, ensure_ascii=False), flush=True)
             if f: cuenta['fallas'] += 1; fallas.append(dict(out, inicio=c, est=json.loads(st_pag)))
         await b.close()
     print('RESUMEN', json.dumps(cuenta, ensure_ascii=False))
     if os.environ.get('FALLAS'): json.dump(fallas, open(os.environ['FALLAS'], 'w'), ensure_ascii=False, indent=1)
+    # K078 (13 nov): antes salía con código 0 aunque hubiera fallas.
+    assert cuenta['casos'] > 0, 'ronda3/extras_azar.py: no corrió ningún caso'
+    assert not fallas, 'ronda3/extras_azar.py: ' + str(len(fallas)) + ' casos con fallas: ' + ', '.join(str(x['k']) for x in fallas)
 asyncio.run(main())

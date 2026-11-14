@@ -1006,6 +1006,8 @@ TEXTOS_V7114 = {
     'yp_sheet': ('Pagos hasta el {date}', 'Payments due by {date}', '6bo texto 6'), 'pd30_q': ('¿Te pagan el 30?', 'Is your payday the 30th?', '6bo texto 7'),
     # spec 6bq.1 (H): español aprobado; inglés aprobado por Wilmer el 11 nov 19:20:06Z («si a la traduccion»)
     'save_fail': ('No se pudo guardar en este teléfono.', "Couldn't save on this phone.", '6bq.1'),
+    # v7.115 · spec 6bt.1 (V-1): español R2 (Wilmer, 12 nov 17:12:16Z) e inglés (Wilmer, 12 nov 18:56:09Z)
+    'paid_on_m': ('pagado el {day} {month}', 'paid on {month} {day}', '6bt.1'),
 }
 CLAVES_DESPUES |= set(TEXTOS_V7114)
 # spec 6bq.1 (H): «No se pudo guardar en este teléfono.» está aprobado en español. El inglés NO: «Inglés: «Couldn't save on this phone.» Wilmer aprobó el
