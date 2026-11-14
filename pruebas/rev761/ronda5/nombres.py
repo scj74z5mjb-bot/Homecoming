@@ -22,6 +22,12 @@ HOY, YM = '2026-10-14', '2026-10'
 NOMBRES = ['Tarjeta Roja', 'Banco Azul', 'Moto Verde', 'Casa Gris']
 
 def r0(x): return int(D(str(x)).quantize(D(1), rounding='ROUND_HALF_UP'))
+def cero_6y2(ds, pagos):
+    """D0 (juicio de Revisión, 14 nov) · spec 6y.2, «al abrir»: una deuda con 0 < saldo < ₡1 (DEUDA_EN_CERO) y algún pago (normal o extra, de cualquier
+    mes) queda en ₡0, como hace la app con ceroFix. Se aplica al estado del modelo; a la app se le pasa el estado tal cual, para que ceroFix quede probado"""
+    return [dict(d, balance=0.0) if 0 < d['balance'] < 1 and any(p['debt'] == d['id'] for p in pagos) else dict(d) for d in ds]
+
+
 def generar(rng):
     n = rng.choice([2, 2, 3, 3, 4]); met = rng.choice(['snowball', 'snowball', 'avalanche']); base = []
     for k in range(n):
@@ -106,7 +112,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ['CHROME'])
         for k in range(N):
-            c = generar(rng); e = esperado(c)
+            c = generar(rng); e = esperado(dict(c, hoy=cero_6y2(c['hoy'], c['ps']))); e['cent'] = [d['name'] for d in c['hoy'] if d['balance'] > 0 and not M.nombrable(d, c['ps'], YM)]   # D0 · spec 6y.2 al abrir: el modelo con lo que la app tiene después de abrir; la app recibe c tal cual; «cent» con el estado tal cual (8e.7)
             if (SOLO and k not in SOLO) or not (DESDE <= k < HASTA): continue   # ronda 2: corre solo una parte, con el mismo azar
             if e['N'] is None: continue
             lang = 'en' if k % 5 == 4 else 'es'
