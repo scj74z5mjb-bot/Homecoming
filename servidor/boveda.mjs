@@ -99,5 +99,6 @@ export function tiendaMemoria() {
       return { modified: true, etag: e };
     },
     async del(k) { M.delete(k); },
+    async list(prefix = '') { return [...M.keys()].filter(k => k.startsWith(prefix)); },   // spec 6v8.11 g (limpiar el calendario)
   };
 }

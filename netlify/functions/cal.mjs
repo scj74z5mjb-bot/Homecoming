@@ -8,8 +8,11 @@ function tienda() {
     async get(k) { return (await s.getWithMetadata(k, { type: 'json' })) || null; },
     async set(k, data, c) { return s.setJSON(k, data, c); },
     async del(k) { await s.delete(k); },
+    async list(prefix) { const { blobs } = await s.list({ prefix }); return blobs.map(b => b.key); },   // spec 6v8.11 g
   };
 }
 
-export default async (req) => manejar(req, tienda());
-export const config = { path: '/api/cal/*' };
+export { tienda };
+// spec 6v8.11 g: context.ip es el IP de quien pide (Netlify); el tope de calendarios nuevos usa solo su huella. rateLimit: 60 pedidos por minuto por IP.
+export default async (req, context) => manejar(req, tienda(), { ip: context && context.ip });
+export const config = { path: '/api/cal/*', rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] } };

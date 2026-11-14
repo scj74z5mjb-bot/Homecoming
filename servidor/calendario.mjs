@@ -4,6 +4,10 @@
 // La lógica no depende de Netlify: usa la misma tienda que servidor/boveda.mjs.
 const HEX32 = /^[0-9a-f]{32}$/;
 const MAX = 64 * 1024;
+// spec 6v8.11 g (S2 de la revisión de seguridad, 14 nov): topes a los calendarios NUEVOS y borrado sin uso. Actualizar o borrar uno que existe no cuenta.
+// Muchos teléfonos de Costa Rica salen por el mismo IP del operador: el tope por IP no puede ser muy bajo; el del día es el que frena llenar la tienda.
+export const TOPE = { porIpHora: 20, porDia: 300, diasSinUso: 90 };
+const dia = ms => new Date(ms).toISOString().slice(0, 10), hora = ms => new Date(ms).toISOString().slice(0, 13);
 // Solo las propiedades que escribe remindersICS() en app/index.html. Una línea doblada (RFC 5545) empieza con un espacio.
 const PROPS = new Set(['BEGIN', 'END', 'VERSION', 'PRODID', 'CALSCALE', 'METHOD', 'X-WR-CALNAME', 'REFRESH-INTERVAL', 'X-PUBLISHED-TTL',
   'UID', 'DTSTAMP', 'DTSTART', 'DURATION', 'RRULE', 'SUMMARY', 'DESCRIPTION', 'ACTION', 'TRIGGER']);
@@ -41,7 +45,41 @@ export function valido(t) {
   return t;
 }
 
-export async function manejar(req, tienda) {
+// Suma uno al contador k si no pasó de tope; devuelve false si ya estaba lleno. Con etag, para que dos a la vez no cuenten uno.
+async function contar(tienda, k, tope) {
+  for (let i = 0; i < 4; i++) {
+    const r = await tienda.get(k), n = r ? r.data.n : 0;
+    if (n >= tope) return false;
+    const w = r ? await tienda.set(k, { n: n + 1 }, { onlyIfMatch: r.etag }) : await tienda.set(k, { n: 1 }, { onlyIfNew: true });
+    if (w.modified) return true;
+  }
+  return false;
+}
+async function hayCupo(tienda, ip, ahora) {
+  const ipH = (await huella('ip:' + (ip || 'sin-ip'))).slice(0, 32);   // el IP no se guarda: solo su huella
+  const kd = `n/d/${dia(ahora)}`, kh = `n/h/${hora(ahora)}/${ipH}`;
+  const d = await tienda.get(kd), h = await tienda.get(kh);
+  if ((d && d.data.n >= TOPE.porDia) || (h && h.data.n >= TOPE.porIpHora)) return false;
+  return (await contar(tienda, kh, TOPE.porIpHora)) && (await contar(tienda, kd, TOPE.porDia));
+}
+
+// Borra los calendarios sin uso en más de TOPE.diasSinUso días y los contadores de días y horas que ya pasaron. La corre cal-limpiar.mjs una vez al día.
+// Un calendario de antes de esta regla (sin «u») toma el día de hoy: no se borra de una vez.
+export async function limpiar(tienda, ahora = Date.now()) {
+  const hoy = dia(ahora), limite = dia(ahora - TOPE.diasSinUso * 864e5), hh = hora(ahora);
+  let borrados = 0;
+  for (const k of await tienda.list('c/')) {
+    const r = await tienda.get(k); if (!r) continue;
+    if (!r.data.u) { await tienda.set(k, { ...r.data, u: hoy }, { onlyIfMatch: r.etag }); continue; }
+    if (r.data.u < limite) { await tienda.del(k); borrados++; }
+  }
+  for (const k of await tienda.list('n/d/')) if (k.slice(4) < hoy) await tienda.del(k);
+  for (const k of await tienda.list('n/h/')) if (k.slice(4, 17) < hh) await tienda.del(k);
+  return borrados;
+}
+
+export async function manejar(req, tienda, op = {}) {
+  const ahora = op.ahora || Date.now(), hoy = dia(ahora);
   const m = new URL(req.url).pathname.match(/\/api\/cal\/([^/]+?)(\.ics)?$/);
   if (!m || !HEX32.test(m[1])) return json({ error: 'ruta' }, 404);
   const clave = `c/${m[1]}`;
@@ -50,6 +88,7 @@ export async function manejar(req, tienda) {
     if (!m[2]) return json({ error: 'ruta' }, 404);
     const r = await tienda.get(clave);
     if (!r) return json({ error: 'no' }, 404);
+    if (r.data.u !== hoy) { try { await tienda.set(clave, { ...r.data, u: hoy }, { onlyIfMatch: r.etag }); } catch (e) {} }   // 6v8.11 g: leerlo es usarlo (una escritura por día)
     return new Response(req.method === 'HEAD' ? null : r.data.ics, {
       status: 200, headers: { 'content-type': 'text/calendar; charset=utf-8', 'content-disposition': 'inline; filename="homecoming.ics"', ...cab },
     });
@@ -68,7 +107,8 @@ export async function manejar(req, tienda) {
     // revisor v7.85 H2: un PUT a un calendario que no existe solo lo crea si viene marcado (?nuevo=1, el primer «Agregar»);
     // así una subida rezagada después de «Borrar todo» no lo vuelve a crear.
     if (!r && new URL(req.url).searchParams.get('nuevo') !== '1') return json({ error: 'no' }, 404);
-    const w = r ? await tienda.set(clave, { h, ics }, { onlyIfMatch: r.etag }) : await tienda.set(clave, { h, ics }, { onlyIfNew: true });
+    if (!r && !op.sinTope && !(await hayCupo(tienda, op.ip, ahora))) return json({ error: 'tope' }, 429);   // 6v8.11 g (sinTope: solo servidor/local.mjs, para las pruebas de la app)
+    const w = r ? await tienda.set(clave, { h, ics, u: hoy }, { onlyIfMatch: r.etag }) : await tienda.set(clave, { h, ics, u: hoy }, { onlyIfNew: true });
     return w.modified ? json({ ok: true }) : json({ error: 'cambio' }, 409);
   }
   if (req.method === 'DELETE') {
