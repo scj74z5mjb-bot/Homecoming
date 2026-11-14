@@ -5504,6 +5504,23 @@ Con `MUTANTE=1` (sin el alto) y con `MUTANTE=2` (el padding sin compensar), tien
 
 **i) A3 no se hace.** Wil votó a las 08:58:35Z dejar la bienvenida en movimiento.
 
+### 6v8.12 · Íconos del juego por lugar (PASE fila 27; votos de Wil del 14 nov)
+Fuente: `/mnt/project-files/diseno/v8-piloto/iconos/VOTOS.md` (página https://claude.ai/artifact/Dx3VZhFsYEq7DPn6JWkt7C, fotos en `lado/`). Los íconos son los del juego de la bienvenida (`window.__V8_FLOTA_ARTE`, 14-flotando-arte.js). Ningún ícono se pinta a más de un tercio de su ancho natural, para que se vea nítido en 3x. Va en `v8/js/22-iconos.js` y `v8/css/37-iconos.css`. Ningún texto ni ninguna cifra cambia.
+| Lugar | Voto | Qué se hace |
+|---|---|---|
+| 1 · Tarjeta «Armá tu plan» en Deudas (`#wizBanner .card-art`, caja de 96 × 72) | **1A Mapa** (08:36:54Z) | El dibujo pasa a ser el mapa, de 82 px de ancho (82 × 72), centrado en la misma caja. La caja no cambia de tamaño. |
+| 2 · Primer paso de Armá tu plan (`section.onb.wiz .onb-art`, el de las tarjetas) | **2C Sin dibujo** (08:37:02Z) | Sin dibujo. El texto y los botones suben. Queda espacio vacío abajo, como se dijo en la página. |
+| 3 · Consejo después de «Ya pagué» (`#tipCard .card-art`, la taza) | **3C Sin dibujo** (08:37:54Z) | El consejo queda solo con texto. |
+| 4 · Aviso «Logro nuevo» (`#toast .ach-jar`) | **4A Tarrito del juego** (08:38:05Z) | El tarrito del juego, quieto, en la caja de 26 × 36 (`contain`). Ya no se llena según las horas. De noche es celeste sobre crema (1,5:1); eso se dijo en la página, y el aviso tiene su texto. |
+| 5 · Álbum, 6 · Sticker grande | se quedan igual | — |
+Prueba `v8/iconos.cjs` a 440 × 956 (y a 320 y 390), de día y de noche:
+- en 1, la imagen es el mapa (comparando los bytes con el del juego), mide 82 px de ancho, está dentro de la caja de 96 × 72 y no pasa de un tercio de su ancho natural;
+- en 2 y en 3 no hay dibujo visible, y el texto y los botones siguen dentro de la pantalla;
+- en 4, el aviso de un logro lleva el tarrito del juego (mismos bytes) dentro de 26 × 36, y no cambia con las horas;
+- el álbum y el sticker grande no cambian (mismos bytes que antes);
+- no hay errores de consola.
+Con `MUTANTE=1` (la capa apagada) tiene que fallar.
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
