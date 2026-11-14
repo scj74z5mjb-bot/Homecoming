@@ -2,7 +2,7 @@
    Port de la maqueta aprobada (tanda4/bienvenida-v2/opciones.html, forma «linea», novena pasada): mismas medidas, mismo orden
    al azar, misma salida. La línea vive en un .fl-cielo que es hermano de la escena de la casa (escondida) y NO va dentro de
    .bz-calle: bzPon() vuelve a pintar .bz-calle al cambiar tema o idioma y así la línea no se rehace ni cambia de orden.
-   El arte (34 íconos de Weave) viene de 14-flotando-arte.js. No escribe ningún texto. */
+   El arte (33 íconos de Weave; sin colchón ni dominó) viene de 14-flotando-arte.js. No escribe ningún texto. */
 (function () {
   'use strict';
   var NAT = window.__V8_FLOTA_NAT || {}, ARTE = window.__V8_FLOTA_ARTE || {};

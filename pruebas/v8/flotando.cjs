@@ -1,6 +1,6 @@
 // spec 6v8.1 fila 28 (PASE fila 29) · primera pantalla de la bienvenida: «Objetos flotando». Sale con 1 si algo falla.
 // 9 anchos, día y noche, español (inglés a 320, 390 y 440), teléfono nuevo (sin datos). Mide:
-//  a. la casa no se ve; hay un cielo con la línea: los 34 íconos, cada uno una vez (sin el colchón); la cola solo repite los primeros;
+//  a. la casa no se ve; hay un cielo con la línea: los 33 íconos, cada uno una vez (sin el colchón ni el dominó, spec 6v8.20); la cola solo repite los primeros;
 //  b. el cuadro y la perrita entre los puestos 2 y 6, nunca primeros ni seguidos (aquí y con las semillas 1 a 40);
 //  c. ninguna pieza a más de un tercio de su ancho natural; 10 px o más entre cajas giradas de dos vecinas;
 //  d. título, bajada, frase, «Empezar», «Ver con datos de ejemplo» y privacidad: los textos del diccionario, en ese orden, dentro de la pantalla,
@@ -41,8 +41,9 @@ const prioridad = o => { const a = o.indexOf('cuadro'), b = o.indexOf('perrita')
     const [ctx, pg] = await nueva(w, th, lang); try {
       const L = await pg.evaluate(LEER); if (!L) { fallas.push(`${k}: no está la bienvenida`); continue; }
       if (L.casa) fallas.push(`${k}: la casa se ve`); if (!L.cielo) { fallas.push(`${k}: no hay cielo`); continue; }
-      if (L.linea.length !== 34 || new Set(L.linea).size !== 34) fallas.push(`${k}: la línea trae ${L.linea.length} piezas (${new Set(L.linea).size} distintas)`);
+      if (L.linea.length !== 33 || new Set(L.linea).size !== 33) fallas.push(`${k}: la línea trae ${L.linea.length} piezas (${new Set(L.linea).size} distintas)`);
       if (L.linea.includes('colchon')) fallas.push(`${k}: está el colchón`);
+      if (L.linea.includes('domino')) fallas.push(`${k}: está el dominó`);
       if (L.cola.some((p, i) => p !== L.linea[i])) fallas.push(`${k}: la cola no repite los primeros`);
       if (!prioridad(L.linea)) fallas.push(`${k}: cuadro en ${L.linea.indexOf('cuadro') + 1} y perrita en ${L.linea.indexOf('perrita') + 1}`);
       // c. tamaños y separación (en la pista, sin el vaivén; el vaivén lo cuenta el hueco de la maqueta)
@@ -80,7 +81,7 @@ const prioridad = o => { const a = o.indexOf('cuadro'), b = o.indexOf('perrita')
       if (pg.__err.length) fallas.push(`${k}: errores ${[...new Set(pg.__err)].join(' | ')}`);
     } catch (e) { fallas.push(`${k}: no se pudo medir: ${String(e.message).split('\n')[0]}`); } await ctx.close(); }
   // b y e con semillas; dos cargas sin semilla
-  for (let s = 1; s <= 40; s++) { casos++; const [ctx, pg] = await nueva(390, 'dark', 'es', { semilla: s }); const o = await pg.evaluate(() => (window.__v8Flota || {}).orden || []); if (o.length !== 34 || !prioridad(o)) fallas.push(`semilla ${s}: cuadro ${o.indexOf('cuadro') + 1}, perrita ${o.indexOf('perrita') + 1} (${o.length})`); await ctx.close(); }
+  for (let s = 1; s <= 40; s++) { casos++; const [ctx, pg] = await nueva(390, 'dark', 'es', { semilla: s }); const o = await pg.evaluate(() => (window.__v8Flota || {}).orden || []); if (o.length !== 33 || o.includes('domino') || !prioridad(o)) fallas.push(`semilla ${s}: cuadro ${o.indexOf('cuadro') + 1}, perrita ${o.indexOf('perrita') + 1} (${o.length})`); await ctx.close(); }
   casos++; let dist = false; for (let i = 0; i < 2 && !dist; i++) { const os = []; for (let j = 0; j < 2; j++) { const [ctx, pg] = await nueva(390, 'light', 'es'); os.push(await pg.evaluate(() => ((window.__v8Flota || {}).orden || []).join())); await ctx.close(); } dist = os[0] && os[0] !== os[1]; }
   if (!dist) fallas.push('dos cargas sin semilla dieron el mismo orden');
   // g. reducir movimiento
