@@ -3464,9 +3464,11 @@ const TOPES={'₡':[5e7,5e9,1e4],'$':[1e5,1e7,20],'€':[1e5,1e7,20],'£':[1e5,1
 const topes=()=>TOPES[S.cur]||TOPES['₡'];
 /* solo lo que la persona escribió o pegó y cambió: un campo sin tocar, o que dice todavía lo que la app escribió en él (numK, H10 de 6l M), no se revisa (6bu.4, 6bu.10) */
 const chg=id=>{const e=$(id);return !!e&&edited(id)&&!(e.dataset.nt!=null&&e.value===e.dataset.nt);};
-const bigMes=id=>chg(id)&&num(id)>topes()[0],bigSal=id=>chg(id)&&num(id)>topes()[1];
+/* lo que se lee para los topes: num(), salvo que el texto tenga tantas cifras que num() lo cuenta 0 por infinito (v7.45, 309 o más): ahí es infinito, que pasa todo tope */
+const numT=id=>{const s=String($(id).value),x=num(id);return x===0&&/[1-9]/.test(s)&&!isFinite(Number(s.replace(/\D/g,'')))?Infinity:x;};
+const bigMes=id=>chg(id)&&numT(id)>topes()[0],bigSal=id=>chg(id)&&numT(id)>topes()[1];
 /* v7.116 · spec 6bu.6 (b2-3) · el salario escrito va de ₡10,000 a ₡50,000,000 (en otras monedas, la tabla TOPES). Vacío o 0 sigue como hoy (no cambia el salario) */
-const salOut=v=>{const T=topes();return v<T[2]||v>T[0];},salBad=id=>chg(id)&&num(id)>0&&salOut(num(id));
+const salOut=v=>{const T=topes();return v<T[2]||v>T[0];},salBad=id=>chg(id)&&numT(id)>0&&salOut(numT(id)); /* numT · 400 nueves también dicen sal_range (seguridadtest 11) */
 const RATE_CAP={'₡':36.48,'$':30.11},RATE_CAP_HASTA='2026-12-31'; /* v7.59 · 6l U2 regla 7 · hasta cuándo vale el tope legal de arriba (BCCR, II semestre 2026). ACTUALIZAR EN ENERO DE 2027: pruebas/v759test.py (u2-16) falla sola si hoy pasa esta fecha */
 function capRate(){return RATE_CAP[S.cur]||RATE_CAP['₡'];}
 const OB_REST_OLD='Lo que falta anotar'; /* spec 6l P (22) · el nombre de antes, que ya quedó guardado en teléfonos: se sigue reconociendo y pasa al nuevo */
