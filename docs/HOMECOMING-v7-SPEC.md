@@ -5551,18 +5551,21 @@ Pedido de la coordinación (10:24Z), hallazgo A1 de `/mnt/project-files/tiendas/
 - «Borrar todo» no conoce ninguna copia de rescate.
 
 ### 6cc.2 · El arreglo sin cambio visible (decisión de App)
-1. `load()` trata como **dañado**: lo que `JSON.parse` no lee, lo que no es un objeto (o es lista), lo que no trae `debts` y `payments` como listas (lo mismo que ya pide `restoreFromFile`), y lo que hace tirar error a la limpieza.
+1. `load()` trata como **dañado**: lo que `JSON.parse` no lee, lo que no es un objeto (o es lista), lo que no trae `debts` y `payments` como listas (lo mismo que ya pide `restoreFromFile`), y lo que hace tirar error a la limpieza. También es dañado (116-Q49) un elemento de `debts` o de `payments` que no sea un objeto (`null`, número, texto, lista) y un `fund` que esté y no sea un objeto: hoy no tiran error en la limpieza sino al dibujar, así que se revisan a mano. Un campo con tipo raro dentro de un objeto sano (por ejemplo `salary` en texto) no es daño: la limpieza de siempre lo arregla.
 2. Con un dato dañado: el texto crudo va a `homecoming.v7.proto.danado` **solo si esa clave no existe**; si ya existe, va a `homecoming.v7.proto.danado2` (dos copias, 116-Q47). `.danado` guarda el primer daño y nunca se pisa; `.danado2` guarda el daño más reciente (un tercer daño la reemplaza, nunca a `.danado`). Si el texto dañado es igual al de una copia, no se escribe otra vez. Recién después la app sigue con `sample()` y la bienvenida. Al cargar no se escribe la clave principal.
-3. Mientras lo cargado sea el ejemplo por daño, `syncNow()` no sube nada.
+3. Mientras lo cargado sea el ejemplo por daño, `syncNow()` no hace nada: ni baja ni sube (116-Q49). Además, en un teléfono donde existe `.danado` o `.danado2`, `syncNow()` sigue sin hacer nada aunque la persona termine la bienvenida o recargue: la copia común (`SY.base`) leería el plan nuevo, más chico, como deudas borradas y las borraría de la bóveda y del otro teléfono. Vuelve a funcionar con «Borrar todo». El respaldo está escondido en la beta (U1), así que hoy no se ve; antes de encenderlo, Wilmer decide cómo se sale de esto (6cc.3).
+6. Mientras lo cargado sea el ejemplo por daño, `calSync()` tampoco sube nada (116-Q49): hoy `calResume()` al abrir sube al calendario del iPhone los pagos del ejemplo. Cuando la persona termina la bienvenida o restaura, el calendario sigue como siempre con el plan nuevo, porque ese es el plan del teléfono.
+7. Si la copia no se puede escribir (por ejemplo, el almacenamiento está lleno), la app no escribe la clave principal en esa sesión (116-Q49): nunca se pisa sin copia. Lo que la persona anote en esa sesión no se guarda; es un caso raro y se prefiere a perder el plan.
 4. `.wiz` con forma rara se ignora y se quita, como ya hace `wizOpen` (`Array.isArray(wiz.debts)`).
 5. «Borrar todo» quita también `.danado` y `.danado2`.
 
 ### 6cc.3 · Lo que decide Wilmer (texto nuevo)
 - **El aviso** al abrir con un dato dañado. Propuesta de Tiendas: «No pude abrir tus datos. Cerrá la app y abrila otra vez.». Propuesta de App: «No pude leer tus datos guardados. Los guardé aparte para no perderlos. Si tenés un respaldo, restauralo.» con el botón «Restaurar un respaldo» (`restore_btn`, ya existe). App no recomienda la de Tiendas para este caso: con el dato dañado, cerrar y abrir da lo mismo. Hasta que Wilmer decida, el arreglo de 6cc.2 entra sin aviso visible.
 - **El segundo daño:** resuelto sin cambio visible con dos copias (6cc.2.2, 116-Q47).
+- **Antes de encender el respaldo:** cómo vuelve a subir un teléfono que guardó una copia dañada (6cc.2.3). Hoy solo con «Borrar todo».
 
 ### 6cc.4 · La prueba (`pruebas/v7116/guardado_danado.py`, la escribió otro agente)
-Entra al repo en el mismo commit que el arreglo. Tiene que cubrir: copia exacta en `.danado` (y el segundo daño en `.danado2`), nunca se pisa sin copia (también varios segundos después de abrir, no solo al cargar), segundo daño, «Borrar todo», formas raras sin pantalla en blanco ni reescritura, `.wiz` raro, respaldo sin subir el ejemplo; los toques que fallan cuentan como falla; el aviso queda «pendiente» hasta el texto de Wilmer.
+Entra al repo en el mismo commit que el arreglo. Tiene que cubrir: copia exacta en `.danado` (y el segundo daño en `.danado2`), nunca se pisa sin copia (también varios segundos después de abrir, no solo al cargar), segundo daño, «Borrar todo», formas raras sin pantalla en blanco ni reescritura, `.wiz` raro, respaldo sin subir el ejemplo (con JSON cortado y con una forma rara), ni al abrir ni después de terminar la bienvenida con una copia guardada; el calendario sin subir el ejemplo (con `.cal` sembrado); los toques que fallan cuentan como falla; un `SOLO` con un nombre que no existe falla; el aviso queda «pendiente» hasta el texto de Wilmer.
 
 ## 6ca, v7.116 (14 nov) · Editar una deuda «No la sé» en Armá tu plan no le cambia la tasa guardada
 
@@ -6582,6 +6585,7 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 - **116-Q46 (App, 14 nov).** 6cc: lo guardado que no se puede leer va a `.danado` y nunca se pisa; formas raras, `.wiz` raro y el respaldo, en el mismo arreglo. El aviso y el segundo daño los decide Wilmer.
 - **116-Q47 (App con la coordinación, 14 nov 11:02Z).** 6cc: dos copias. `.danado` = el primer daño, nunca se pisa; `.danado2` = el más reciente. «Borrar todo» quita las dos. No cambia nada que se vea.
 - **116-Q48 (App, 14 nov, lo vio quien construyó la parte 2).** El ejemplo «150 200» de 116-Q40 estaba mal: son dos grupos de tres, así que es un solo número (150200), como dice la misma regla. El ejemplo de dos números pasa a ser «150 20». La regla no cambia.
+- **116-Q49 (App, 14 nov, lo halló la revisión de la prueba de 6cc).** 6cc.2: `debts:[null]` y `fund:null` cuentan como dañados; el respaldo no hace nada mientras haya una copia dañada (salir de eso lo decide Wilmer antes de encender el respaldo); `calSync()` no sube el ejemplo; si la copia no se puede escribir, no se escribe la principal. No cambia nada que se vea.
 
 ### 6bu.14 · Registro de lo decidido (13 nov)
 
