@@ -260,9 +260,10 @@ body.touring{overflow-anchor:none}
 #payList .mp-pick{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;background:none;border:0;border-radius:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #payList .mp-pick:disabled{cursor:default}
 #payList .mp-l,#payList .mp-r{position:relative;pointer-events:none;min-width:0}
-#payList .mp-n{display:flex;align-items:center;font-weight:600;font-size:var(--t-lectura)}
-#payList .mp-n>span{min-width:0;overflow-wrap:anywhere}
-#payList .mp-open{pointer-events:auto;flex:none;width:44px;height:44px;margin:-12px -16px -12px -4px;padding:0 0 0 6px;display:grid;place-items:center start;background:none;border:0;color:var(--accent);font:400 1.375rem/1 var(--ui);cursor:pointer}
+/* v7.116 · spec 116-Q51 b (6m.9, L32 5c-a) · la flechita va en el renglón, después de la última letra del nombre: con un nombre de dos renglones queda pegada al final del último, no al borde de la caja. El botón sigue de 44 × 44 y empieza 4 px antes del final del nombre, como antes. El nombre guarda al final del último renglón los 24 px que ocupaba la flechita en la fila (relleno a la derecha, que va pegado a la última palabra) y el botón se mete en ese relleno (−28 px): así la flechita nunca pasa sola al renglón de abajo; si no cabe, baja con la última palabra */
+#payList .mp-n{display:block;font-weight:600;font-size:var(--t-lectura)}
+#payList .mp-n>span{overflow-wrap:anywhere;padding-right:24px}
+#payList .mp-open{pointer-events:auto;flex:none;width:44px;height:44px;margin:-12px -16px -12px -28px;padding:0 0 0 6px;display:inline-grid;vertical-align:middle;place-items:center start;background:none;border:0;color:var(--accent);font:400 1.375rem/1 var(--ui);cursor:pointer}
 #payList .mp-l small,#payList .mp-r small{display:block;margin-top:2px;font-size:var(--t-rotulo);color:var(--muted)}
 #payList .mp-r{text-align:right}
 #payList .mp-r .amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
