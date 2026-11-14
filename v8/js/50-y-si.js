@@ -9,8 +9,9 @@
 (function(){
   if (typeof shWhatIf !== 'function') return;
 
-  /* ---- TOPE Y SALTO DEL DESLIZADOR: SIN DECIDIR (spec 6v8.1 fila 33, punto 5; tarjeta de Wil abierta desde el 14 nov 07:10Z) ----
-     Es la regla de la maqueta, NO aprobada. Para cambiarla, solo esto:
+  /* ---- TOPE Y SALTO DEL DESLIZADOR (spec 6v8.1 fila 33, punto 5) ----
+     Tope: «Dos veces lo que te llega al mes» (Wil, tarjeta 14 nov 07:25:51Z). Salto: la regla de la maqueta que mostró la página del
+     tope (₡10,000 en su ejemplo); falta que Diseño la confirme en PASE-V8.md. Para cambiar cualquiera de los dos, solo esto:
        veces       el tope es «veces» × lo que te llega al mes (S.salary); en «Pongo un pago extra», lo que se debe si es menos
        sinSalario  el tope cuando no hay salario anotado
        raise       «Me entra más»: de 0 a max %, de paso en paso
