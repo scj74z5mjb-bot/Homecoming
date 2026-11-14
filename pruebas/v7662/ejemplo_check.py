@@ -25,7 +25,7 @@ def est(base, apr):  # estInterest en colones
 SALARY, HOURS = 1450000, 173
 DEBTS = {  # saldo de hoy (sample), tasa, póliza
     'd1': dict(name='Tarjeta BAC', bal=620000, apr=36, ins=0),
-    'd2': dict(name='Préstamo Popular', bal=6400000, apr=18, ins=0),
+    'd2': dict(name='Préstamo del banco', bal=6400000, apr=18, ins=0),
     'd3': dict(name='Carro', bal=9200000, apr=11.5, ins=18000),
 }
 HOY = [  # sample() tal como está en v7.66 (beta-prueba d678a4e) y proto/v770

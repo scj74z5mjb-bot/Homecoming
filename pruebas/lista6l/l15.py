@@ -1,7 +1,7 @@
 """l15 · CONTROL del arreglo 1 (spec 6l S): «El tipo «Préstamo» y la póliza de su hoja no cambian.» «Si se vuelve tuya (K-5), es un préstamo y dice
 «Tu cuota».» y un préstamo de verdad no cambia.
 (a) Bienvenida 2,500,000 / 150,000 / 600,000. La hoja de «Todas mis deudas» sigue con «Póliza al mes ₡0» y su formulario con «Préstamo» elegido.
-En su hoja, «Cambiar», nombre «Préstamo Popular», «Guardar» (K-5: ahora es tuya). La fila dice
+En su hoja, «Cambiar», nombre «Préstamo del banco», «Guardar» (K-5: ahora es tuya). La fila dice
 «cuota ₡150,000 · 20% · toca pagar el 15», Tu plan «Tu cuota» y «Cambiar mi pago» «Tu cuota es ₡150,000 al mes».
 (b) Un préstamo anotado por la persona (solo él): la fila dice «cuota …» y Tu plan «Tu cuota». Pasa con v7.55 y tiene que seguir pasando."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -20,8 +20,8 @@ async def caso(nueva):
     await pg.click('#sheet [data-action=edit]'); await esperar(pg, 500)
     R['tipo_formulario'] = await tipo_elegido(pg, '#dType')
     R['ok_formulario_prestamo_sigue'] = R['tipo_formulario'] == 'Préstamo'
-    await pg.fill('#dName', 'Préstamo Popular'); await pg.click('#sheet [data-action=debt-save]'); await esperar(pg, 700); await cerrar_hoja(pg)
-    R['fila'] = await fila_de(pg, 'Préstamo Popular')
+    await pg.fill('#dName', 'Préstamo del banco'); await pg.click('#sheet [data-action=debt-save]'); await esperar(pg, 700); await cerrar_hoja(pg)
+    R['fila'] = await fila_de(pg, 'Préstamo del banco')
     R['ok_k5_fila_cuota'] = R['fila'] == 'cuota ₡150,000 · 20% · toca pagar el 15'
     des = await desglose_plan(pg); R['tu_plan'] = des
     R['ok_k5_tu_cuota'] = bool(des) and des[0][0] == 'Tu cuota'

@@ -251,7 +251,7 @@ def ej_con(cambios, pagos):
 MES = {
     # Tarjeta: la parte justa de este mes (snowball: 520,000 − 165,000 − 215,000 = 140,000); interés 620,000 × 3 % = 18,600
     'mes_parte': ej_con({'d1': 620000 - (140000 - 18600)}, [P('m1', 'd1', '2026-11-05', 140000, 18600)]),
-    # Préstamo Popular a medias: 100,000 de 165,000; interés 6,400,000 × 1.5 % = 96,000
+    # Préstamo del banco a medias: 100,000 de 165,000; interés 6,400,000 × 1.5 % = 96,000
     'mes_medias': ej_con({'d2': 6400000 - (100000 - 96000)}, [P('m2', 'd2', '2026-11-03', 100000, 96000)]),
     # Carro de más: 300,000 (su parte es 215,000); interés 88,166.67, póliza 18,000
     'mes_demas': ej_con({'d3': round(9200000 - (300000 - 88166.67 - 18000), 2)}, [P('m3', 'd3', '2026-11-02', 300000, 88166.67, 18000)]),

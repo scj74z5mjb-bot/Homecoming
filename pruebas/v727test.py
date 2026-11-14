@@ -2,7 +2,7 @@ import os as _os
 APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','app','index.html'))
 CHROME=_os.environ.get('CHROME') or None
 # v7.27 · spec 6e7: pedidos del 28 de setiembre (usa assert). Reloj fijo en hora de Costa Rica.
-import asyncio,json
+import asyncio,json,re as _re  # v7.116 · _re para demo_no_bank_names (6bx.2)
 from playwright.async_api import async_playwright
 
 HOY='2026-09-28T10:00:00-06:00'
@@ -155,7 +155,11 @@ async def main():
     # tasas dentro del tope legal (36,48 %; microcrédito 51,51 %) y sin bancos reales en los escenarios nuevos
     ds=await pg.evaluate("DEMOS.filter(k=>k!=='base').flatMap(k=>demoData(k).debts.map(d=>({k,name:d.name,apr:d.apr})))")
     R['demo_rates_legal']=all(d['apr']<=(51.51 if 'icrocr' in d['name'] else 36.48) for d in ds)
-    R['demo_no_bank_names']=not any(w in d['name'] for d in ds for w in ('BAC','BCR','BN','Credomatic','Popular','Davivienda','Promerica','Lafise'))
+    # v7.116 · spec 6bx.2 (P130): sin marcas en TODOS los escenarios (también `base` y sample()), en los nombres de deudas y de gastos del año; la lista
+    # del spec, cada marca como palabra entera y sin distinguir mayúsculas; «Riteve» se permite. Antes dejaba fuera `base` y no tenía Credix ni Gollo.
+    nombres=await pg.evaluate("[...DEMOS.map(k=>demoData(k)),sample()].flatMap(o=>[...(o.debts||[]),...(o.yearly||[])].map(x=>x.name||''))")
+    marcas=('BAC','BCR','BN','Credomatic','Popular','Davivienda','Promerica','Lafise','Credix','Gollo','Monge','Importadora','Coopenae','Coopeservidores','Walmart','Pequeño Mundo')
+    R['demo_no_bank_names']=bool(nombres) and not any(_re.search(r'(^|[^\w])'+_re.escape(w.casefold())+r'($|[^\w])',n.casefold()) for n in nombres for w in marcas)
     await pg.click('.demo-list [data-k=cards]'); await pg.wait_for_timeout(400)
     R['demo_loaded_cards']=await pg.evaluate("S.demo==='cards'&&tab==='debts'")
     n=await pg.evaluate("S.debts.filter(d=>d.balance>.005).length")

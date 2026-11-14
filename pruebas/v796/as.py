@@ -2,6 +2,8 @@
 
 Qué dice 6as: la deuda `d1` de `sample()` se llama «Tarjeta» en vez de «Tarjeta BAC»; es un dato, no una frase del diccionario, así que sale igual en
 español y en inglés. No cambian los montos, la tasa, el mínimo, el día de pago ni el id; «Préstamo Popular» y «Carro» quedan igual.
+v7.116 · spec 6bx.2 (P130): «Préstamo Popular» pasa a «Préstamo del banco»; en lo que se compara con la v7.95 ese nombre se cambia por el nuevo
+(PRESTAMO_V795 → PRESTAMO), igual que «Tarjeta BAC» → «Tarjeta», y nada más.
 
 Cómo se prueba: la página carga los datos de ejemplo como lo hace Ajustes (`loadDemo('base')`), con el reloj fijo (28 set 2026, 10:00 en Costa Rica),
 390 × 844, de día, reducir movimiento. Se recorre cada pantalla que nombra deudas y cada hoja que se abre desde ellas (la lista de PANTALLAS, abajo),
@@ -16,9 +18,9 @@ Casos (SOLO=es,en,datos elige):
            - montos_iguales: los montos (₡, $, %, h) en el mismo orden que en la v7.95;
            - tarjeta_como_nombre (donde la v7.95 nombra la «Tarjeta BAC»): hay un elemento cuyo texto es exactamente «Tarjeta», y hay tantos
              como en la v7.95 había con «Tarjeta BAC» más los que ya decían «Tarjeta» solo (el rótulo del tipo, que no es el nombre);
-           - prestamo_y_carro: «Préstamo Popular» y «Carro» salen las mismas veces que en la v7.95 (como texto y como elemento entero);
+           - prestamo_y_carro: «Préstamo del banco» (en la v7.95, «Préstamo Popular») y «Carro» salen las mismas veces que en la v7.95 (como texto y como elemento entero);
            - cero errores de consola.
-  datos    S.debts después de loadDemo('base'): nombres «Tarjeta», «Préstamo Popular», «Carro»; ids, tipo, saldo, tasa, mínimo, día y póliza
+  datos    S.debts después de loadDemo('base'): nombres «Tarjeta», «Préstamo del banco», «Carro»; ids, tipo, saldo, tasa, mínimo, día y póliza
            iguales a los de la v7.95; en ES y EN el nombre es el mismo.
 ok_control_* pasan con la v7.95 y con la v7.96 (prueban el montaje: que la pantalla o la hoja se abrió, que la v7.95 de referencia es la v7.95 y nombra
 la «Tarjeta BAC» en esa pantalla, que hay tres deudas de ejemplo d1, d2, d3); los demás ok_* son lo nuevo y fallan con la v7.95 en lo del nombre
@@ -89,7 +91,11 @@ from _v790 import (abrir, esperar, ok, resultado, es_control, async_playwright, 
 RELOJ = '2026-09-28T10:00:00-06:00'
 LANGS = ['es', 'en']
 VIEJO, NUEVO = 'Tarjeta BAC', 'Tarjeta'
-OTRAS = ['Préstamo Popular', 'Carro']
+# v7.116 · spec 6bx.2 (P130): la d2 de sample() pasa de «Préstamo Popular» a «Préstamo del banco» (nada más cambia). La v7.95 de referencia la sigue
+# llamando «Préstamo Popular»: en lo que se compara con ella, ese nombre se cambia por el nuevo de forma explícita, como VIEJO → NUEVO.
+PRESTAMO_V795, PRESTAMO = 'Préstamo Popular', 'Préstamo del banco'
+OTRAS = [PRESTAMO, 'Carro']
+OTRAS_V795 = [PRESTAMO_V795, 'Carro']
 V795_COMMIT = '891993e1'
 
 # ---------------------------------------------------------------- la v7.95 congelada
@@ -200,7 +206,7 @@ LEE_JS = r"""(sel)=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/[ \t]+/
   return {n:raices.length,abierta:!!sh&&sh.classList.contains('open'),
     texto:raices.map(r=>N(r.innerText)).join('\n----\n'),
     crudo:raices.map(r=>r.textContent).join(' '),atributos,opciones,
-    exactos:{viejo:exacto('Tarjeta BAC'),nuevo:exacto('Tarjeta'),prestamo:exacto('Préstamo Popular'),carro:exacto('Carro')}}}"""
+    exactos:{viejo:exacto('Tarjeta BAC'),nuevo:exacto('Tarjeta'),prestamo:exacto('Préstamo Popular'),prestamo_nuevo:exacto('Préstamo del banco'),carro:exacto('Carro')}}}"""
 
 
 def renglones(texto, x):
@@ -452,7 +458,7 @@ def revisar(R, pre, cur, ref, sel, nombra, lang='es', al=None, memo=None):
     if al.get('deshacer'):
         cur = hoja_deshacer(R, pre, cur, lang)
     cur = orden_6bb3(R, pre, cur)   # v7.102 · 6bb.3
-    esperado = ref['texto'].replace(VIEJO, NUEVO)
+    esperado = ref['texto'].replace(VIEJO, NUEVO).replace(PRESTAMO_V795, PRESTAMO)   # v7.116 · 6bx.2
     cur = dict(cur, texto=sin_titular(R, pre, cur, ref)) if sel == 'sheet' else cur   # v7.101 · spec 6ba.7: el titular de «Pagos de este mes» (sale del texto y se comprueba aparte)
     # v7.100 (spec 6az.8): «Pegar lo del banco» está escondido en la beta; la v7.95 lo traía. Puesto al día por el hilo de App
     esperado = '\n'.join(x for x in esperado.split('\n') if x not in ('Pegar lo del banco', 'Paste from your bank'))
@@ -477,9 +483,9 @@ def revisar(R, pre, cur, ref, sel, nombra, lang='es', al=None, memo=None):
     m_cur, m_ref = RE_MONTO.findall(cur['texto']), RE_MONTO.findall(ref['texto'])
     ok(R, f'{pre}_montos_iguales', m_cur == m_ref, {'aqui': m_cur[:30], 'v795': m_ref[:30]})
     ok(R, f'{pre}_prestamo_y_carro',
-       all(cuenta(cur['texto'], x) == cuenta(ref['texto'], x) for x in OTRAS)
-       and cur['exactos']['prestamo'] == ref['exactos']['prestamo'] and cur['exactos']['carro'] == ref['exactos']['carro'],
-       {x: [cuenta(cur['texto'], x), cuenta(ref['texto'], x)] for x in OTRAS} | {'exactos': [cur['exactos'], ref['exactos']]})
+       all(cuenta(cur['texto'], x) == cuenta(ref['texto'], y) for x, y in zip(OTRAS, OTRAS_V795))   # v7.116 · 6bx.2: el préstamo, con su nombre nuevo
+       and cur['exactos']['prestamo_nuevo'] == ref['exactos']['prestamo'] and cur['exactos']['prestamo'] == 0 and cur['exactos']['carro'] == ref['exactos']['carro'],
+       {x: [cuenta(cur['texto'], x), cuenta(ref['texto'], y)] for x, y in zip(OTRAS, OTRAS_V795)} | {'exactos': [cur['exactos'], ref['exactos']]})
 
 
 def fin(R, errs, nombre):
@@ -534,7 +540,7 @@ async def c_datos(b):
         sin_nombre = lambda ds: [{k: x for k, x in d.items() if k != 'name'} for d in ds]
         ok(R, f'control_datos_{lang}_tres_deudas_de_ejemplo', [d['id'] for d in a['debts']] == ['d1', 'd2', 'd3'] and a['demo'] == 'base' and a['lang'] == lang,
            [a['demo'], a['lang'], [d['id'] for d in a['debts']]])
-        ok(R, f'control_datos_{lang}_la_v795_se_llama_tarjeta_bac', [d['name'] for d in v['debts']] == [VIEJO] + OTRAS, [d['name'] for d in v['debts']])
+        ok(R, f'control_datos_{lang}_la_v795_se_llama_tarjeta_bac', [d['name'] for d in v['debts']] == [VIEJO] + OTRAS_V795, [d['name'] for d in v['debts']])
         ok(R, f'datos_{lang}_ids_tipo_saldo_tasa_minimo_dia_y_poliza_como_la_v795', sin_nombre(a['debts']) == sin_nombre(v['debts']),
            [sin_nombre(a['debts']), sin_nombre(v['debts'])])
         ok(R, f'datos_{lang}_nombres', [d['name'] for d in a['debts']] == [NUEVO] + OTRAS, [d['name'] for d in a['debts']])

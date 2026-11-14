@@ -127,7 +127,7 @@ DESHACER = {
     'orden': ({'d2': 6400000 - 69000}, P('u3', 'd2', '2026-10-15', 165000, 96000)),
 }
 # 6bh.3 b: la última cuota con céntimos (₡5,072.38) pagada con ₡5,073: red 0.62; Deshacer vuelve a 5,072.38
-CUOTAS_RED = {'debts': [D('c1', 'Celular en Gollo', 'cuotas', 0, 5072.38), D('t1', 'Tarjeta', 'card', 300000, 15000, 36)], 'budget': 30000,
+CUOTAS_RED = {'debts': [D('c1', 'Celular', 'cuotas', 0, 5072.38), D('t1', 'Tarjeta', 'card', 300000, 15000, 36)], 'budget': 30000,
               'method': 'snowball', 'payments': [P('w1', 't1', '2026-10-05', 15000, 9000), P('w2', 'c1', '2026-11-03', 5073, 0, red=0.62)]}
 
 

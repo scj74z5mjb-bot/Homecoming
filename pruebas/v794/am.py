@@ -9,7 +9,7 @@ dibujo = lista[(mes + puesto) % n]; cuotas que el nombre manda (tele, refri, com
 las cuotas sin nombre que mande y rotan sobre la lista sin los dibujos de las que sí tienen nombre.
 
 Casos (SOLO=ejemplo,tarjetas_ui,meses_tarjeta,meses_otros,mezcla,cuotas elige):
-  ejemplo        6am.2 a: datos de ejemplo en noviembre, «Préstamo Popular» y «Carro» dan dibujos distintos (p3 y p4 desde 6aq, tabla a mano); se anota el pago
+  ejemplo        6am.2 a: datos de ejemplo en noviembre, «Préstamo del banco» y «Carro» dan dibujos distintos (p3 y p4 desde 6aq, tabla a mano); se anota el pago
                  de la de arriba con la interfaz y la otra conserva su dibujo (el mismo que en un estado de referencia donde ya estaba arriba); 320 y 440, día y noche.
   tarjetas_ui    6am.2 b con la interfaz: 6 tarjetas pendientes en noviembre, se paga la de arriba una por una; cada una sale con su dibujo, sin repetir,
                  y la que sube conserva el suyo; 7 tarjetas: la 7.ª repite la del puesto 0. 320 y 440, día y noche.
@@ -187,12 +187,12 @@ async def c_ejemplo(b):
     base = await muestra(b)
     R['info_sample'] = [(d['name'], d['type']) for d in base['debts']]
     tipos = {d['name']: d['type'] for d in base['debts']}
-    ok(R, 'control_sample_tiene_popular_y_carro_prestamos', tipos.get('Préstamo Popular') == 'loan' and tipos.get('Carro') == 'loan', tipos)
+    ok(R, 'control_sample_tiene_popular_y_carro_prestamos', tipos.get('Préstamo del banco') == 'loan' and tipos.get('Carro') == 'loan', tipos)
     # tabla a mano (6am.1.2 con noviembre = mes 10, n = 9 desde 6aq): puesto 0 → (10+0)%9 = 1 = p3; puesto 1 → (10+1)%9 = 2 = p4. En el orden de S.debts: Popular antes que Carro.
     orden = [d['name'] for d in base['debts'] if d['type'] == 'loan']
     a_mano = {nombre: LISTA['loan'][(10 + i) % 9] for i, nombre in enumerate(orden)}
     R['info_a_mano'] = a_mano
-    ok(R, 'control_tabla_a_mano_popular_p3_carro_p4', a_mano == {'Préstamo Popular': 'p3', 'Carro': 'p4'}, a_mano)
+    ok(R, 'control_tabla_a_mano_popular_p3_carro_p4', a_mano == {'Préstamo del banco': 'p3', 'Carro': 'p4'}, a_mano)
     for W, H in ((440, 956), (320, 568)):
         for tema in ('light', 'dark'):
             k = f'{W}_{"noche" if tema == "dark" else "dia"}'
@@ -203,12 +203,12 @@ async def c_ejemplo(b):
             R['info_' + k] = resumir(vistas)
             por_nombre = {x['nombre']: x for x in vistas}
             tema_ok = 'night' if tema == 'dark' else 'day'
-            ok(R, f'control_{k}_se_vieron_las_dos_arriba', 'Préstamo Popular' in por_nombre and 'Carro' in por_nombre, [x['nombre'] for x in vistas])
+            ok(R, f'control_{k}_se_vieron_las_dos_arriba', 'Préstamo del banco' in por_nombre and 'Carro' in por_nombre, [x['nombre'] for x in vistas])
             ok(R, f'control_{k}_todas_con_banda_y_dibujo_reconocido', bool(vistas) and all(x['banda'] and x['img'] and x['id'] for x in vistas),
                [(x['nombre'], x['banda'], x['img'], x['id']) for x in vistas])
             ok(R, f'control_{k}_tema_del_dibujo', all(x['tema'] == tema_ok for x in vistas if x['id']), [(x['nombre'], x['tema']) for x in vistas])
-            if 'Préstamo Popular' in por_nombre and 'Carro' in por_nombre:
-                p, c = por_nombre['Préstamo Popular'], por_nombre['Carro']
+            if 'Préstamo del banco' in por_nombre and 'Carro' in por_nombre:
+                p, c = por_nombre['Préstamo del banco'], por_nombre['Carro']
                 ok(R, f'{k}_popular_y_carro_dibujos_distintos', p['id'] and c['id'] and p['id'] != c['id'] and p['h'] != c['h'], [p['id'], c['id']])
                 ok(R, f'{k}_popular_p3_y_carro_p4_tabla_a_mano', (p['id'], c['id']) == ('p3', 'p4'), [p['id'], c['id']])
             quiero = [esperado_id(debts, next(d for d in debts if d['name'] == x['nombre']), 10) for x in vistas]
@@ -223,7 +223,7 @@ async def c_ejemplo(b):
     ctx, pg, errs = await abrir(b, 440, 956, base, reloj=RELOJ_NOV)
     ref = copy.deepcopy(base)
     for d in ref['debts']:
-        if d['name'] in ('Tarjeta', 'Préstamo Popular'):   # v7.96 · spec 6as: la d1 del ejemplo es «Tarjeta»
+        if d['name'] in ('Tarjeta', 'Préstamo del banco'):   # v7.96 · spec 6as: la d1 del ejemplo es «Tarjeta»
             d['balance'] = 0
     await poner(pg, ref)
     L = await leer(pg)
