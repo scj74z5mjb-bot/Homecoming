@@ -36,9 +36,11 @@ def fila(nm):
     return DMIN_C if nm == 'dMin_cuotas' else K.POR_NOMBRE[nm]
 
 
-async def probar(b, nm, x, carpeta=None):
+async def probar(b, nm, x, carpeta=None, sin_poliza=False):
     f = fila(nm)
     ctx, pg, errs = await K.preparar(b, f, carpeta=carpeta)
+    if sin_poliza and await pg.locator('#wIns').count():
+        await pg.fill('#wIns', '')  # 6bu.16: con póliza ₡1,000 y cuota ₡1 sale ins_bad; «Póliza 0 o vacía, como hoy (sin póliza)»
     if nm == 'fAmt':
         await pg.evaluate("()=>{}")
     g0 = await pg.evaluate(f['leer'])
@@ -172,7 +174,7 @@ async def c_040_040(b):
 async def c_uno(b):
     R = {}
     for nm in FILAS:
-        g0, g1, av, n, errs = await probar(b, nm, '1')
+        g0, g1, av, n, errs = await probar(b, nm, '1', sin_poliza=(nm == 'wMin'))
         bien = g1 is not None and (abs(g1 - 1) < .005 or (nm == 'fAmt' and abs(g1 - (g0 or 0) - 1) < .005))
         C.ok(R, f'control_{nm}_1_se_guarda', bien, {'antes': g0, 'despues': g1, 'avisos': av})
         R['errores_' + nm] = errs
