@@ -5556,6 +5556,19 @@ Antes, con la app abierta en dos lugares (dos pestañas, o en Android la app ins
   15 de 15. Con `MUTANTE=1` y con la app de antes, 7 de 15.
 - No comprobado en iPhone ni en Android real. Tampoco con la bienvenida a medias en la otra copia: si la otra copia termina la bienvenida, esta sale de la suya.
 
+### 6v8.16 · Después de publicar, la app no queda en blanco con señal mala (14 nov; revisión de velocidad y PWA, P1, bloqueaba la beta)
+Antes, el service worker corría la red contra la copia guardada con un reloj de 3 s (v7.51, R9-02), pero la red ganaba apenas llegaban los encabezados. Después de cada publicación, con señal mala, la pantalla quedaba en blanco hasta bajar la app entera (unos 13 MB). Si la bajada se cortaba a la mitad, la página quedaba rota.
+- **Regla:** la red gana solo si la app bajó entera antes de los 3 s. Si no, sale la copia guardada. La red sigue por detrás y guarda la versión nueva para la próxima vez. Si la bajada se corta, sale la copia, y la copia guardada no cambia. Sin copia guardada, se espera a la red como antes.
+- Sin texto nuevo. Ninguna cifra cambia. Solo cambia `app/sw.js`. El nombre de la caché no cambia, porque la v8 no se ha publicado.
+- Prueba `v8/swlento.cjs`. Usa el `sw.js` de verdad y un index de 1,5 MB con la marca de la versión al final. Casos:
+  - colgado: sale la copia antes de 5 s;
+  - lento: sale la copia antes de 5 s, y al terminar queda guardada la versión nueva;
+  - cortado a la mitad: sale la copia, y la copia guardada no cambia;
+  - controles: con red normal sale la versión nueva antes de 3 s; con error 500 sale la copia; sin copia, se espera a la red.
+
+  8 de 8. Con `MUTANTE=1` (el sw.js de antes), 5 de 8.
+- No comprobado en iPhone ni en Netlify real. El arreglo no cambia el peso de la app (C1): la primera visita sigue tardando lo mismo.
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
