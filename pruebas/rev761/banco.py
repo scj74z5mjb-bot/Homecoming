@@ -7,6 +7,7 @@
 # .38; el modelo, con decimales exactos, lo sube a .39 (C3, «.5 sube»). Los otros dos empates del plan (meses 34 y 113) suben en los dos.
 # Es lo que el spec deja abierto en 8d, «Sigue abierto: el medio céntimo» («Da ₡0.01 menos en 20 años en un préstamo de ₡53.5 millones»).
 # La tolerancia de (c) sigue en ₡0.005: esta prueba queda roja hasta que el motor cuente en céntimos enteros o Wilmer decida otra cosa.
+# K078 (13 nov): ese rojo es el límite conocido K014 (spec 6y.3: «queda para después de la beta, como nota»); el mensaje del assert lo dice. No cambia lo que se mide.
 import asyncio, os, sys, json, re, random, threading, functools, shutil, tempfile
 from decimal import Decimal as D
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -55,5 +56,7 @@ async def main():
             fila['fallas'] = f; filas.append(fila); fallas += f; print(json.dumps(fila, ensure_ascii=False))
         await b.close()
     print('RESUMEN', len(CASOS), 'casos,', len(fallas), 'fallas', 'errores:', errs)
-    assert not fallas and not errs
+    k014 = [x for fl in filas if fl['caso'].startswith('53500000 al 7.5%') for x in fl['fallas'] if x.startswith('(c)')]   # el caso del medio céntimo (K014)
+    assert not fallas and not errs, ('banco.py: ' + str(len(fallas)) + ' fallas' + (' (límite conocido K014, el medio céntimo: spec 8d y 6y.3, para después de la beta; ver la nota de arriba)' if fallas and len(k014) == len(fallas) else '')
+                                     + ': ' + ' | '.join(fallas) + (' | errores: ' + str(errs) if errs else ''))
 asyncio.run(main())

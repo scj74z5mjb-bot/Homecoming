@@ -54,8 +54,10 @@ Medido con 7802e846 (el arreglo, función toastAway), 616f3292 (la versión ante
   EL LOGRO QUE ESPERABA EN LA FILA Y EL RECORRIDO (6bq.3, «El recorrido cuenta igual que una hoja»; 6br.2; tercera Revisión de la v7.115). Los escribió
   un agente que no hizo los arreglos. Medido con 5ddfdd6f (pasan los 6), con c69a799f (fallan los 6) y con 8aa8b104 (pasan los 5 fila_…; falla el último).
   fila_recorrido_pestana · «Ya pagué» gana el logro, que espera en la fila detrás de «Pago anotado…»; la pestaña Deudas con sus consejos sin ver (salen
-                           solos); «Saltar»; 0,6 s después «Pagos de este mes» 4,5 s. El logro no sale con la hoja abierta; al cerrarla sale una vez y
-                           no vuelve (7 s). Con c69a799f no sale nunca más (ok_sale_al_cerrar).
+                           solos); «Saltar»; 0,6 s después «Pagos de este mes» 4,5 s. El logro no sale con la hoja abierta; al cerrarla sale una vez;
+                           es la primera vez que se ve, así que una hoja (con 420 ms a la vista) lo esconde y vuelve una vez (ok_v_vuelve); después 7 s
+                           sin salir. Con c69a799f no sale nunca más (ok_sale_al_cerrar). Con el mutante mA de la Revisión (endTour marca el logro en
+                           achVuelve al mandarlo a la fila) falla en ok_v_vuelve: salía como si ya fuera su vuelta.
   fila_recorrido_saltar  · lo mismo con «¿Cómo funciona esta pantalla?», «Saltar» y «Anotar un pago extra» (toque) a los 0,6 s.
   fila_recorrido_toca    · lo mismo con «¿Cómo funciona esta pantalla?» y un toque en lo iluminado (abre su hoja y termina el recorrido).
   fila_ajustes_recorrido_hoja · el logro a la vista al abrir; Ajustes › «Más» (se va a la fila) › «Ver el recorrido otra vez»; el recorrido termina con
@@ -649,15 +651,24 @@ def recorrido_termina_en(que):
 
 
 # ---------------------------------------------------------------- el logro que esperaba en la fila y el recorrido (6bq.3, tercera Revisión de la v7.115)
-async def sale_despues_de_cerrar(pg, R, tx, m):
+async def sale_despues_de_cerrar(pg, R, tx, m, vuelta=False):
     """Ya se cerró lo que estaba abierto (marca `m` de antes de cerrar). Si el recorrido sigue (6l A, F2: al cerrar la hoja vuelve en el paso siguiente),
-    se salta. El logro tiene que salir sin nada abierto; después 7 s mirando: no sale otra vez. Devuelve cuántas veces salió desde `m`."""
+    se salta. El logro tiene que salir sin nada abierto; después 7 s mirando: no sale otra vez. Devuelve cuántas veces se vio desde `m`.
+    Con `vuelta`: es la primera vez que se ve, así que todavía tiene su vuelta (6bq.3): con 420 ms o más a la vista, una hoja lo esconde y al cerrarla
+    vuelve una vez (pide la Revisión: un mutante que la marca como vuelta en endTour pasaba sin esto)."""
     ok = False
     for _ in range(4):
         if await sale(pg, tx, m, 2500) and not await recorrido_abierto(pg):
             ok = True; break
         await saltar(pg)
     R['ok_sale_al_cerrar'] = ok
+    if vuelta and ok:
+        R['ok_hasta_aqui_se_vio_una_vez'] = await n_vistas(pg, m, tx) == 1
+        mv = await marca(pg)
+        await pg.wait_for_timeout(450)
+        mh = await esconder(pg, R, 'v', 'pagos', tx)                      # espera hasta 420 ms a la vista y lo afirma (ok_v_estuvo_300_ms_o_mas)
+        R['ok_v_vuelve'] = await sale(pg, tx, mh, 4000)
+        R['ok_v_una_sola_vuelta'] = None                                # se llena abajo, después de los 7 s
     await pg.wait_for_timeout(ESPERA_NO_VUELVE)
     a = await pg.evaluate(AHORA)
     R['ok_al_final_nada_abierto'] = not a['hoja'] and not a['conf'] and not await recorrido_abierto(pg)
@@ -667,7 +678,12 @@ async def sale_despues_de_cerrar(pg, R, tx, m):
     V = await vistas(pg, m, tx)
     R['info_salidas_desde_que_se_cerro'] = V
     n = len([x for x in V if x is None or x >= 300])
-    R['ok_sale_una_sola_vez_al_cerrar'] = n == 1
+    if vuelta and ok:
+        R['info_salidas_desde_la_hoja_de_la_vuelta'] = await vistas(pg, mv, tx)
+        R['ok_v_una_sola_vuelta'] = await n_vistas(pg, mv, tx) == 1
+        R['ok_sale_una_sola_vez_al_cerrar'] = R['ok_hasta_aqui_se_vio_una_vez'] and n == 2      # la de al cerrar y su vuelta
+    else:
+        R['ok_sale_una_sola_vez_al_cerrar'] = n == 1
     return n
 
 
@@ -697,7 +713,8 @@ def fila_recorrido(camino):
       'pestana' · la pestaña Deudas con sus consejos sin ver (salen solos); «Saltar»; 0,6 s después «Pagos de este mes» (shMonth) 4,5 s.
       'saltar'  · «¿Cómo funciona esta pantalla?»; «Saltar»; 0,6 s después «Anotar un pago extra» (toque) 4,5 s.
       'toca'    · «¿Cómo funciona esta pantalla?»; se toca lo iluminado (abre su hoja y termina el recorrido) 4,5 s.
-    El logro no sale con la hoja abierta; al cerrarla sale una vez (es la primera vez que se ve) y no vuelve. Con c69a799f no salía nunca más."""
+    El logro no sale con la hoja abierta; al cerrarla sale una vez (es la primera vez que se ve). Como es la primera, tiene su vuelta: una hoja lo
+    esconde y vuelve una vez; después 7 s sin salir. Con c69a799f no salía nunca más."""
     async def caso(nueva):
         R = {}
         e = para_diciembre(); e['earned'] = list(GANADOS)
@@ -748,8 +765,8 @@ def fila_recorrido(camino):
         await mirar_abierta(pg, R, tx, 'hoja', m)
         m = await marca(pg)
         await cerrar(pg)
-        n = await sale_despues_de_cerrar(pg, R, tx, m)
-        R['ok_en_toda_la_prueba_salio_una_vez'] = n == 1 and await n_vistas(pg, m0, tx) == 1
+        n = await sale_despues_de_cerrar(pg, R, tx, m, vuelta=True)
+        R['ok_en_toda_la_prueba_la_primera_y_su_vuelta'] = n == 2 and await n_vistas(pg, m0, tx) == 2
         R['errores'] = sin_errores(errs)
         await ctx.close()
         return R

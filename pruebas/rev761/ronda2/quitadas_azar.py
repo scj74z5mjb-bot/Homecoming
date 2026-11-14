@@ -63,11 +63,11 @@ def g_de(c):
 
 def esperado(c):
     ds = [dict(d) for d in c['hoy']]; g = g_de(c)
-    base = M.base_f5a(ds, c['ps'], YM, c['bud'], c['met'], gone=g); r = M.simular(base, c['bud'], c['met'], menos1=g)
-    nm = M.nombres_lo_de_mas(ds, base, c['bud'], c['met'], menos1=g)
+    N = M.terminas_b(ds, c['ps'], YM, c['bud'], c['met'], gone=g)                   # K078: «Terminás» con 8e.1 B, como en las rondas 3 a 5
+    nm = M.nombres_b(ds, c['ps'], YM, c['bud'], c['met'], gone=g)                    # K078: F6 con 8e.1 B, 8e.5, 8e.7 y 8e.9
     extra = c['bud'] - sum(int(M.minimo_visible(d, d['balance'])) for d in ds)
     vivas = [i for i, d in enumerate(ds) if d['balance'] > 0]
-    return dict(N=r['meses'] if r['ok'] else None, g=float(g), nombres=[ds[i]['name'] for i in nm], extra=extra, vivas=len(vivas), solo_cuotas=all(ds[i]['type'] == 'cuotas' for i in vivas))
+    return dict(N=N, g=float(g), nombres=[ds[i]['name'] for i in nm], extra=extra, vivas=len(vivas), solo_cuotas=all(ds[i]['type'] == 'cuotas' for i in vivas))
 
 def estado(c, lang='es'):
     return {'lang': lang, 'theme': 'light', 'cur': '₡', 'onboarded': True, 'name': '', 'nameAsked': True, 'salary': 900000, 'hours': 173, 'essentials': 400000, 'payday': 30, 'budget': c['bud'], 'method': c['met'],

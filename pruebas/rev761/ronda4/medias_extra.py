@@ -164,4 +164,7 @@ async def main():
         await b.close()
     print('RESUMEN', json.dumps(cuenta, ensure_ascii=False))
     if os.environ.get('FALLAS'): json.dump(fallas, open(os.environ['FALLAS'], 'w'), ensure_ascii=False, indent=1)
+    # K078 (13 nov): antes salía con código 0 aunque hubiera fallas.
+    assert cuenta['casos'] > 0, 'ronda4/medias_extra.py: no corrió ningún caso'
+    assert not fallas, 'ronda4/medias_extra.py: ' + str(len(fallas)) + ' casos con fallas: ' + ', '.join(str(x['k']) for x in fallas)
 asyncio.run(main())

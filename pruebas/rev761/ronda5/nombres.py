@@ -56,7 +56,7 @@ def estado(c, lang):
 JS_PASO = "n=>{closeSheet(true);wiz=null;wizOpen();for(let k=0;k<12&&wiz&&wiz.step<n;k++){const s=wiz.step;if(s===4){const c=document.querySelector('.wiz [data-action=wiz-choose][data-m='+S.method+']')||document.querySelector('.wiz [data-action=wiz-choose]');if(c)c.click();}else wizNext();if(!wiz||wiz.step===s)break;}return wiz&&wiz.step}"
 
 def esperado(c):
-    ds = [dict(d) for d in c['hoy']]; base = M.base_f5a(ds, c['ps'], YM, c['bud'], c['met']); r = M.simular(base, c['bud'], c['met']); NB = M.terminas_b(ds, c['ps'], YM, c['bud'], c['met'])   # ronda 3: N con 8e.1 B
+    ds = [dict(d) for d in c['hoy']]; r = M.plan_mes1(ds, c['ps'], YM, c['bud'], c['met']); NB = M.terminas_b(ds, c['ps'], YM, c['bud'], c['met'])   # ronda 3: N con 8e.1 B; K078: plan_mes1 (8e.5 y 8e.9)
     vivas = [i for i, d in enumerate(ds) if M.nombrable(d, c['ps'], YM)]; extra = c['bud'] - sum(int(M.minimo_visible(d, d['balance'])) for d in ds)
     nm = M.nombres_b(ds, c['ps'], YM, c['bud'], c['met']); m1 = r['meta1']
     return dict(N=NB, nombres=[ds[i]['name'] for i in nm], meta1=ds[m1]['name'] if m1 is not None else None, meta1_viva=m1 is not None and M.nombrable(ds[m1], c['ps'], YM), extra=extra, cent=[d['name'] for d in ds if d['balance'] > 0 and not M.nombrable(d, c['ps'], YM)],
