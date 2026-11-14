@@ -46,7 +46,7 @@ Volver los escenarios (P138) a después de la beta (16:09Z) acerca la beta.
 | C1, el peso (50 s en 4G lento) y P1, el `sw.js` | bloquean | C1 lo decidís vos (tarjeta de 13:24Z) |
 | P141: arreglos del recorrido de persona nueva y de seguridad | desde el lunes 16 | App y Diseño |
 | «Te quedan ₡X de ₡Y» en Lo básico (votado 07:25Z) | no encontré un commit con ese nombre; puede ir dentro de la fila 35 | lo confirma el constructor 2 |
-| Corrida completa «X de Y», revisión de la matemática, Fable, iPhone | no empezó (va al final) | Revisión |
+| Corrida completa «X de Y», revisión de la matemática, revisión grande, iPhone | no empezó (va al final) | Revisión |
 
 ## 4. Lo que se agregó después del 12 nov
 
@@ -101,16 +101,16 @@ Lo que sí hace falta, aunque se agregó después: P139 (las 4 personas de prueb
 |---|---|---|
 | Juntar las dos ramas de la v8 | 0,5 | nada; puede empezar ya |
 | C1 (peso) y P1 (`sw.js`) | 1 | tu decisión sobre C1 |
-| Subir la v7.116 y pasarla a la v8 junto con la v7.115 | 2 a 3 | la revisión de Fable del lunes 16 |
+| Subir la v7.116 y pasarla a la v8 junto con la v7.115 | 2 a 3 | la revisión grande del lunes 16 |
 | Fila 34 «El plan primero» | 1 | Diseño (lunes) y que la veas |
 | Recorrido nuevo | 1,5 | tu voto (Diseño, lunes) |
 | P141: persona nueva y seguridad | 1 a 3 | algunos puntos tocan la matemática, que lleva revisión xhigh |
-| Final: «X de Y», matemática, Fable, iPhone y arreglos | 1,5 | todo lo anterior |
+| Final: «X de Y», matemática, revisión grande, iPhone y arreglos | 1,5 | todo lo anterior |
 | Hoy y Progreso (si entran) | 3 a 4 | tu voto y después construir |
 
 Supuestos:
 - Dos constructores en paralelo, al ritmo de hoy. La fila 31 tardó unas 7 horas, de las 04:15Z a las 11:00Z, del spec a las pruebas viejas al día.
-- Diseño vuelve el lunes 16 con Fable. Fable está al 100 % hasta el reinicio del lunes a las 7:00 AM (hora de CR).
+- Diseño vuelve el lunes 16 con el modelo grande, que está al 100 % hasta el reinicio del lunes a las 7:00 AM (hora de CR).
 - El uso semanal alcanza. A las 09:43Z iba en 41 %; si se acaba, todo corre.
 - Cada voto llega el mismo día en que se pide.
 
