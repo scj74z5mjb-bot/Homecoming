@@ -3,6 +3,7 @@ APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','ap
 CHROME=_os.environ.get('CHROME') or None
 import asyncio,json
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 URL=APP
 async def main():
     async with async_playwright() as p:
@@ -36,7 +37,7 @@ async def main():
         R['reveal_hours']=(big,f'{exp:,} h'); R['reveal_ok']=big.strip()==f'{exp:,} h'
         R['reveal_name']=await pg.evaluate("document.querySelector('.onb-reveal').textContent.includes('Ana, tu saldo es información')")
         await pg.screenshot(path='o-es-light-4.png')
-        await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(600)
+        await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(600)
         R['after']=await pg.evaluate("({onb:document.body.classList.contains('onb-mode'),nav:getComputedStyle(document.querySelector('.tabs')).display,debts:S.debts.map(d=>d.name+':'+d.balance+':'+d.min),budget:S.budget,salary:S.salary,sum:monthPayments().reduce((s,x)=>s+x.amount,0)})")
         await pg.screenshot(path='o-es-light-5-hoy.png')
         for tb in ['debts','savings','progress']:
@@ -67,14 +68,14 @@ async def main():
         await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(500)
         R['day_15_advances']=await pg.evaluate("onbStep===5")
         await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(400)
-        await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150)
+        await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(150)
         if await pg.locator('#tourSkip').count(): await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
         R['day_saved_15']=await pg.evaluate("S.payday===15&&JSON.parse(localStorage.getItem(KEY)).payday===15")
         R['errors_day']=errs; await ctx.close()
         assert R['day_field'] and R['day_err_text_ok'] and R['day_rejected_ok'] and R['day_15_advances'] and R['day_saved_15'] and not R['errors_day'],{k:v for k,v in R.items() if k.startswith('day_') or k=='errors_day'}   # v7.114 · spec 6bo.8 a
         # underwater edge: payment below the monthly interest
         ctx,pg,errs=await newpage()
-        await pg.evaluate("onbData.debt=10000000;onbData.pay=50000;onbData.sal=600000;onbStep=6;render()"); await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(400)   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
+        await pg.evaluate("onbData.debt=10000000;onbData.pay=50000;onbData.sal=600000;onbStep=6;render()"); await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(400)   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
         import time; t0=time.time()
         for tb in ['today','debts','savings','progress']: await pg.evaluate(f"tab='{tb}';render()")
         R['underwater_render_s']=round(time.time()-t0,2); R['underwater_errors']=errs; await pg.evaluate("tab='debts';render()"); await pg.screenshot(path='o-underwater-debts.png'); await ctx.close()

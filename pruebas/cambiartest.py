@@ -28,6 +28,7 @@
 # la lista «Este mes pagás», el texto del botón y el error.
 import os, sys, re, json, asyncio, threading, http.server, functools, traceback
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHROME = os.environ.get('CHROME') or '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'
@@ -156,7 +157,7 @@ async def bienvenida(pg, deuda='1000000'):
         await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
     await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
-    await pg.click('[data-action=onb-finish]')
+    await pg.evaluate(V8_ENTRAR)
     await pg.wait_for_timeout(150)
     await pg.click('#tourSkip')
     await pg.wait_for_timeout(300)

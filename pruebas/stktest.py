@@ -5,6 +5,7 @@ CHROME=_os.environ.get('CHROME') or None
 import asyncio,json,shutil,subprocess,sys,tempfile
 from PIL import Image,ImageDraw
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 # v7.51 · reloj fijo: con el reloj del día, del 1 al 4 de cada mes el primer pago también ganaba «Madrugador» (s_early,
 # pagaste antes del 5) y drop_ok fallaba con cualquier versión de la app.
 RELOJ='2026-09-30T10:00:00-06:00'
@@ -90,7 +91,7 @@ async def main():
       await pg.screenshot(path=f's-{tema}.png'); R[f'errors_{tema}']=errs; await ctx.close()
     ctx,pg,errs=await abrir('file://'+app)
     await pg.evaluate("S.onboarded=false;onbStep=6;onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;render()"); await pg.wait_for_timeout(300)
-    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
+    await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
     await pg.click('.focus-card [data-action=pay]'); await pg.wait_for_timeout(400); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(900)
     await pg.evaluate("tab='progress';render()"); await pg.wait_for_timeout(100)
     # v7.52 · el último ganado cae a la vista, en la tarjeta de los tres; los otros del mismo pago caen al abrir el álbum: entre los dos, los mismos tres

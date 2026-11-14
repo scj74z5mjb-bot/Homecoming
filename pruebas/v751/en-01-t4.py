@@ -7,6 +7,7 @@ CHROME=_os.environ.get('CHROME') or None
 # el nombre ya no se pregunta aquí. Los pasos que la prueba pone a mano son los mismos lugares con el número nuevo.
 import asyncio,json
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 SOLO=_os.environ.get('SOLO')
 
 async def main():
@@ -20,7 +21,7 @@ async def main():
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
     async def bienvenida(pg):
       await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
-      await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
+      await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
     async def tema(pg):
       antes=await pg.evaluate("isDark()")
       await pg.click('header [data-action=theme]',force=True); await pg.wait_for_timeout(250)

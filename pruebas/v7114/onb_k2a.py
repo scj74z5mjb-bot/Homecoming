@@ -52,6 +52,7 @@ Usa assert; imprime un JSON por caso. App: primer argumento (carpeta o index.htm
 import asyncio, functools, json, math, os, random, re, sys, threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 _arg = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('APP')
@@ -140,7 +141,7 @@ async def bienvenida(pg, debo='850000', pago='60000', salario='700000', dia='15'
     await pg.fill('#onbIn', debo); await toque(pg, 'onb-next')
     await pg.fill('#onbIn', pago); await toque(pg, 'onb-next')
     await pg.fill('#onbIn', salario); await pg.fill('#onbDay', dia); await toque(pg, 'onb-next')
-    await toque(pg, 'onb-hw', nth=1); await toque(pg, 'onb-next'); await toque(pg, 'onb-finish', ms=1500); await sin_recorrido(pg)
+    await toque(pg, 'onb-hw', nth=1); await toque(pg, 'onb-next'); await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(1500); await sin_recorrido(pg)
 
 
 async def armar_plan(pg, de_mas='20000'):

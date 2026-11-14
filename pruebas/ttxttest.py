@@ -25,6 +25,7 @@ import asyncio, atexit, functools, json, os, random, re, shutil, socket, subproc
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
 from _pant781 import toca_afuera  # v7.81 · spec 6v.2 d: una pantalla completa no tiene afuera; se cierra con «‹ Atrás»
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FUENTE = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get('APP')) or os.path.join(AQUI, '..', 'app')
@@ -140,7 +141,7 @@ async def bienvenida(pg, debt='100000', pay='20000', sal='900000'):
         await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
-    await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
+    await pg.evaluate(V8_ENTRAR); await esperar(pg, 500)
     await cerrar_recorrido(pg); await sin_consejos(pg)
 
 
@@ -790,7 +791,7 @@ async def q1d(nueva):
                 ob = 500000 + sum(d['balance'] for d in own)
                 await pg.evaluate("l=>{S.lang=l}", lang)
                 await pg.evaluate("([ob,pay])=>{onbData.debt=ob;onbData.pay=pay;onbData.sal=1200000;onbStep=6;render()}", [ob, max(5000, round(ob * .05, -3))])   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
-                await pg.click('[data-action=onb-finish]'); await esperar(pg, 250)
+                await pg.evaluate(V8_ENTRAR); await esperar(pg, 250)
                 try: await pg.click('#tourSkip', timeout=1500)
                 except Exception: pass
                 await pg.evaluate("""([own,lang,m])=>{S.lang=lang;S.debts.forEach(d=>{if(d.onb)d.apr=36});save();wizOpen();wiz.debts=own;wiz.step=4;wiz.picked=true;wiz.pick=m;wiz.budget=wizMins(wizAll())+300000;wiz.more=300000;render();}""", [own, lang, metodo])

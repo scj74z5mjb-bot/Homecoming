@@ -3,6 +3,7 @@ APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','ap
 CHROME=_os.environ.get('CHROME') or None
 import asyncio,json,re
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 URL=APP
 async def main():
   async with async_playwright() as p:
@@ -51,7 +52,7 @@ async def main():
     R['hours_kept_after_theme']=await pg.evaluate("onbData.hw===40&&document.querySelector('[data-action=onb-hw][data-h=\"40\"]').getAttribute('aria-pressed')==='true'")
     await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(400)
     R['reveal']=await pg.evaluate("document.querySelector('.onb .big').textContent"); await toggle('onb-reveal',2)
-    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(500)  # v7.24: el recorrido sale solo al entrar
+    await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(500)  # v7.24: el recorrido sale solo al entrar
     # v7.34 · los consejos de cada pestaña salen a los 700 ms y, con la máquina lenta, tapaban el botón de tema; aquí no se prueban (los prueba v729test)
     await pg.evaluate("S.tips={debts:true,savings:true,money:true,progress:true};save()")
     # --- every tab, both themes

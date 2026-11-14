@@ -8,6 +8,7 @@
 # Convención de resultados: claves «ok_*» deben ser verdaderas; «info_*» solo se imprimen; «errores» deben estar vacíos.
 # Los ayudantes (bienvenida, agregar_deuda, total_ui, inyectar, restaurar…) son los de iniciotest.py: se leen de ese archivo (hasta «CASOS = {») para no copiarlos.
 import os, sys, json, re, asyncio
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 _AQUI = os.path.dirname(os.path.abspath(__file__))
 exec(compile(open(os.path.join(_AQUI, 'iniciotest.py'), encoding='utf-8').read().split('\nCASOS = {')[0], os.path.join(_AQUI, 'iniciotest.py'), 'exec'))
 
@@ -314,7 +315,7 @@ async def n06(nueva):
         await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
-    await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
+    await pg.evaluate(V8_ENTRAR); await esperar(pg, 500)
     sk = pg.locator('#tourSkip')
     if await sk.count() and await sk.first.is_visible():
         await sk.first.click(); await esperar(pg, 400)
@@ -405,7 +406,7 @@ async def n07(nueva):
         await pg.fill('#onbIn', v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await esperar(pg, 350)
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
-    await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
+    await pg.evaluate(V8_ENTRAR); await esperar(pg, 500)
     sk = pg.locator('#tourSkip')
     if await sk.count() and await sk.first.is_visible():
         await sk.first.click(); await esperar(pg, 400)
@@ -529,7 +530,7 @@ async def n09(nueva):
         R['revelacion'] = await pg.evaluate("document.querySelector('.onb-reveal').textContent.replace(/\\s+/g,' ')")
         R['ok_revelacion_con_el_nombre_como_texto'] = (raro + ', tu saldo es información') in R['revelacion']
         R['ok_revelacion_sin_html'] = await pg.evaluate("!document.querySelector('.onb-reveal b')")
-        await pg.click('[data-action=onb-finish]'); await esperar(pg, 500)
+        await pg.evaluate(V8_ENTRAR); await esperar(pg, 500)
         sk = pg.locator('#tourSkip')
         if await sk.count() and await sk.first.is_visible():
             await sk.first.click(); await esperar(pg, 400)

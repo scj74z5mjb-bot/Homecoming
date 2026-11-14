@@ -3,6 +3,7 @@ APP='file://'+_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','ap
 CHROME=_os.environ.get('CHROME') or None
 import asyncio,json
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 URL=APP
 LAYOUT='''(W)=>{const out=[],mis=[];document.querySelectorAll('#view input,#view select,#view button,#view .result,#view .wz-why,#view .wz-row,#view .step-row').forEach(e=>{if(!e.offsetParent)return;const q=e.getBoundingClientRect();if(q.right>W-1||q.left<-1)out.push((e.id||e.className||e.tagName)+' '+Math.round(q.left)+'-'+Math.round(q.right));});
  document.querySelectorAll('#view .two').forEach(t=>{const ins=[...t.querySelectorAll('input,select')].filter(x=>x.offsetParent).map(x=>Math.round(x.getBoundingClientRect().bottom));if(ins.length>1&&Math.max(...ins)-Math.min(...ins)>1)mis.push(ins.join('/'));});
@@ -20,7 +21,7 @@ async def main():
       async def shot(name):
         if W==390: await pg.screenshot(path=f'w-{name}.png')
       # onboarding quickly (real flow state)
-      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()"); await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
+      await pg.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()"); await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
       await pg.evaluate("S.tips={debts:true,money:true,progress:true};save()")  # los consejos de cada pestaña no son de esta prueba: salen a los 700 ms y, con la máquina lenta, su capa (spec 6l A) atajaba el clic siguiente (ronda 1, M5)
       steps=await pg.evaluate("[...document.querySelectorAll('#stepsCard .step-row')].map(r=>r.dataset.step)")
       if W==390: R['steps_after_onboarding']=steps; R['counter']=await pg.evaluate("(document.querySelector('.steps-count')||{}).textContent")

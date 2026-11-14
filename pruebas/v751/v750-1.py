@@ -11,6 +11,7 @@ CHROME=_os.environ.get('CHROME') or None
 # chica de Hoy (#hName, Enter guarda), que sale una vez al llegar. El caso «bienvenida» escribe ahí el nombre con el emoji.
 import asyncio,json
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 SOLO=_os.environ.get('SOLO')
 NOMBRE='Vale 👩\u200D👧'; DEUDA='Préstamo 👨\u200D👩\u200D👧'; ANUAL='Cumple de 👩\u200D💻'
 EMOJIS=['👨\u200D👩\u200D👧','👩\u200D💻','❤\uFE0F\u200D🔥','🏳\uFE0F\u200D🌈']
@@ -28,7 +29,7 @@ async def main():
     async def con_emojis(pg):
       # datos que ya traen el emoji entero (un respaldo de v7.49 o el otro teléfono), después de la bienvenida
       await pg.evaluate("onbData.debt=900000;onbData.pay=60000;onbData.sal=700000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
-      await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
+      await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(150); await pg.click('#tourSkip'); await pg.wait_for_timeout(300)
       await pg.evaluate("(a)=>{S.name=a[0];S.debts=[{id:'dz',name:a[1],type:'loan',onb:false,balance:900000,apr:20,min:45000,due:12,ins:0}];S.yearly=[{id:'yz',name:a[2],amount:60000,month:5}];S.planDone=true;S.budget=60000;S.toured=true;save();render();}",[NOMBRE,DEUDA,ANUAL])
       await pg.wait_for_timeout(300)
     async def hasta_final(pg):
@@ -54,7 +55,7 @@ async def main():
         for v in ('4.000.000','150.000','700.000'):
           await pg.fill('#onbIn',v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.keyboard.press('Enter'); await pg.wait_for_timeout(350)
         await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(350)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes)
-        await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(300)
+        await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(300)
         if await pg.evaluate("tourI>=0"): await pg.evaluate("endTour()")
         await pg.wait_for_timeout(200)
         await pg.wait_for_timeout(300)

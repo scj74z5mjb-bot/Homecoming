@@ -17,7 +17,7 @@ Mutantes: 4,33 o 4 en vez de 52 ÷ 12; floor; la revelación con 173; onbFinish 
 """
 import asyncio, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v766 import (solo_este, estado, deuda, pago, poner, tx, esperar, abrir_ajustes, tocar_texto, estado_app, campos_hoja, hasta_horas, vista,  # noqa: E402
+from _v766 import (V8_ENTRAR, solo_este, estado, deuda, pago, poner, tx, esperar, abrir_ajustes, tocar_texto, estado_app, campos_hoja, hasta_horas, vista,  # noqa: E402
                    boton, horas_mes, horas_semana, rnd, lr_round, horas_pagos, cajita, t, a_pestana, texto_hoja, plano, cerrar_hoja, U6, tocar_cajita_txt)
 
 TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
@@ -83,7 +83,7 @@ async def caso(nueva):
             hm = horas_mes(float(h.replace(',', '.')))
             esp = rnd(debt / (sal / hm))
             rev = int(m.group(1).replace(',', '')) if m else None
-            await boton(pg, 'Entrar'); await esperar(pg, 600)
+            await pg.evaluate(V8_ENTRAR); await esperar(pg, 600)  # v8: «Tus horas» en dos páginas
             from _v766 import cerrar_recorrido
             await cerrar_recorrido(pg)
             S = await estado_app(pg)

@@ -260,7 +260,11 @@ async def hasta_horas(pg, debt='1000000', pay='50000', sal='650000', ingles=Fals
 
 
 async def vista(pg):
-    return plano(await pg.evaluate("()=>document.getElementById('view').innerText"))
+    # v8 · «Tus horas» en dos páginas (spec 6v8.1 fila 29): en la página uno, la frase y la nota de la página dos van escondidas; se suman aquí
+    return plano(await pg.evaluate("()=>{const v=document.getElementById('view'),b=v.querySelector('section.th:not(.th-dos) .th-bloque');return v.innerText+(b?'\\n'+b.textContent:'')}"))
+
+
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces, «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 
 
 async def boton(pg, texto, modo='igual'):

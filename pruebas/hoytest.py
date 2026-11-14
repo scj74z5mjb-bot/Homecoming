@@ -5,6 +5,7 @@ CHROME=_os.environ.get('CHROME') or None
 import asyncio,json,base64,io
 from PIL import Image
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 
 # v7.64 · spec 6m.1 g (P18): la tarjeta de horas y su «.runway» se fueron; las horas están en la cajita #hoursCard (6m.1 f 1), con el carrete.
 # La fila a alinear ahora es el número (el span del carrete) contra su « h»: los dos en la misma línea del texto, y ningún carrete suelto en la pantalla.
@@ -161,7 +162,7 @@ async def main():
       await pg.fill('#onbIn',v); await pg.fill('#onbDay', '15') if await pg.locator('#onbDay').count() else None; await pg.click('[data-action=onb-next]'); await pg.wait_for_function("typeof onbStep!=='number'||onbStep!==0||!document.querySelector('#view .fl-cielo')"); await pg.wait_for_timeout(300)
     await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes, como antes)
     if await pg.evaluate("onbStep===5"): await pg.click('[data-action=onb-h-skip]'); await pg.wait_for_timeout(300)   # U6 5d: con el aviso «por hora», «No sé» otra vez pasa
-    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(500)
+    await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(500)
     R['tour_auto_on_enter']=await pg.evaluate("!document.getElementById('tour').hidden&&tourI===0")
     await pg.evaluate("toast('prueba')"); await pg.wait_for_timeout(350)
     R['toast_waits_during_tour']=await pg.evaluate("!document.getElementById('toast').classList.contains('on')&&toastLater.some(x=>x[0]==='prueba')")  # v7.29: los avisos esperan; spec 6at.1: toastLater guarda pares [texto, esDeLogro]

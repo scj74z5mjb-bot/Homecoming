@@ -26,7 +26,7 @@ Mutantes: el aviso con 173; el tope del borrador sin las horas; k14 del revisor,
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v766 import (solo_este, esperar, tocar_texto, estado_app, hasta_horas, vista, boton, horas_mes, U6, money, BASE, APP, KEY_POR_DEFECTO,  # noqa: E402
+from _v766 import (V8_ENTRAR, solo_este, esperar, tocar_texto, estado_app, hasta_horas, vista, boton, horas_mes, U6, money, BASE, APP, KEY_POR_DEFECTO,  # noqa: E402
                    abrir_ajustes, cerrar_recorrido, rnd)
 
 from _v766 import plano  # noqa: E402
@@ -64,7 +64,7 @@ async def numero_rev(pg):
 
 
 async def entrar(pg):
-    await boton(pg, 'Entrar'); await esperar(pg, 600); await cerrar_recorrido(pg)
+    await pg.evaluate(V8_ENTRAR); await esperar(pg, 600); await cerrar_recorrido(pg)  # v8: «Tus horas» en dos páginas
 
 
 async def caso(nueva):

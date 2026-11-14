@@ -7,6 +7,7 @@ CHROME=_os.environ.get('CHROME') or None
 # La tarjeta del nombre en Hoy (S.nameAsked) solo sale para datos que nunca pasaron por la bienvenida: se fuerza desde el estado.
 import asyncio,json
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 
 async def main():
   R={}
@@ -43,7 +44,7 @@ async def main():
     rev=await pg.evaluate("document.querySelector('.onb-reveal').textContent")
     R['reveal_uses_name']=(raro+', tu saldo es información') in rev
     R['no_html_injected']=await pg.evaluate("!document.querySelector('.onb-reveal b')")
-    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
+    await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
     R['saved_name']=await pg.evaluate("S.name")==raro and await pg.evaluate("S.nameAsked===true")
     R['no_name_card_after_welcome']=await pg.evaluate("!document.getElementById('nameCard')")
     R['today_greets']=(await pg.evaluate(h1))=='Hola, '+raro and (await pg.evaluate(lead)).startswith('Hoy es ')
@@ -80,7 +81,7 @@ async def main():
     R['skip_goes_q1']=await pg.evaluate("document.querySelector('.onb .eyebrow').textContent")=='Paso 1 de 4'
     await preguntas(pg)
     R['skip_reveal_default']=await pg.evaluate("document.querySelector('.onb-reveal').textContent.includes('Tu saldo es información')")
-    await pg.click('[data-action=onb-finish]'); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
+    await pg.evaluate(V8_ENTRAR); await pg.wait_for_timeout(150); await pg.click('#tourSkip');  # v7.24: el recorrido sale solo al entrar await pg.wait_for_timeout(500)
     R['skip_no_name']=not await pg.evaluate("S.name") and (await pg.evaluate(h1))=='Hola'
     R['skip_no_card']=await pg.evaluate("!document.getElementById('nameCard')&&S.nameAsked===true")   # con «Saltar» no hay tarjeta en Hoy
     await pg.evaluate("S.name='';S.nameAsked=false;save();render()"); await pg.wait_for_timeout(200)   # datos que nunca vieron la bienvenida

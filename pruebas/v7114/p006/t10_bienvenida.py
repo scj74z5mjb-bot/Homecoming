@@ -15,6 +15,7 @@ la marca guardada con el día viejo (30) en vez del nuevo.
 import asyncio, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _p006 import *  # noqa: F401,F403
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 
 HOY = '2026-11-11'
 
@@ -128,7 +129,7 @@ async def terminar(pg, dia):
     await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)
     if await pg.evaluate("()=>onbStep===5"):
         await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)
-    await pg.click('[data-action=onb-finish]'); await esperar(pg, 900)
+    await pg.evaluate(V8_ENTRAR); await esperar(pg, 900)
     await cerrar_recorrido(pg)
 
 
@@ -222,7 +223,7 @@ async def ctrl_llega_a_hoy(nueva):
         await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)
         if await pg.evaluate("()=>onbStep===5"):
             await pg.click('[data-action=onb-h-skip]'); await esperar(pg, 350)
-        await pg.click('[data-action=onb-finish]'); await esperar(pg, 900); await cerrar_recorrido(pg)
+        await pg.evaluate(V8_ENTRAR); await esperar(pg, 900); await cerrar_recorrido(pg)
     s = await estado_app(pg)
     R['ok_ctrl_termino_la_bienvenida'] = s.get('onboarded') is True and not await pg.evaluate("()=>document.body.classList.contains('onb-mode')")
     R['ok_ctrl_payday_30'] = s.get('payday') == 30

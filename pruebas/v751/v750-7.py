@@ -11,6 +11,7 @@ CHROME=_os.environ.get('CHROME') or None
 # SOLO=archivo|telefono|buenos corre uno.
 import asyncio,json,random,socket,subprocess,tempfile
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 RAIZ=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..'))
 SOLO=_os.environ.get('SOLO')
 def quiero(k): return not SOLO or SOLO==k
@@ -146,7 +147,7 @@ async def main(R):
       bu=await A.evaluate("""()=>{const out={},keep=S;for(const k of DEMOS){S=demoData(k);out['demo_'+k]=[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))];}
         S=sample();out.sample=[okShared(shared()),okFile(JSON.parse(JSON.stringify(S)))];S=keep;return out;}""")
       await A.evaluate("onbData.debt=3500000;onbData.pay=180000;onbData.sal=950000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
-      await A.click('[data-action=onb-finish]'); await w(A,150); await A.click('#tourSkip'); await w(A); await A.evaluate(TIPS+";save(true)")
+      await A.evaluate(V8_ENTRAR); await w(A,150); await A.click('#tourSkip'); await w(A); await A.evaluate(TIPS+";save(true)")
       bu['bienvenida']=await A.evaluate(ok)
       await A.evaluate("wizOpen()"); await w(A,250); await A.click('[data-action=wiz-next]'); await w(A,250)
       await A.fill('#wName','Tarjeta BCR'); await A.fill('#wBal','850000'); await A.fill('#wApr','38'); await A.fill('#wMin','60000'); await A.fill('#wDue','8')

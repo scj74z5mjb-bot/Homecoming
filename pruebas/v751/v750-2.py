@@ -8,6 +8,7 @@ CHROME=_os.environ.get('CHROME') or None
 # Levanta servidor/local.mjs con node en un puerto al azar (PORT=… lo fija). SOLO=restaurar|conectar|rango corre uno.
 import asyncio,json,random,socket,subprocess,tempfile
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 RAIZ=_os.path.abspath(_os.path.join(_os.path.dirname(__file__),'..','..'))
 def libre():
   for _ in range(50):
@@ -44,7 +45,7 @@ async def main(R):
       if puerta: await pg.click(f'#view [data-action={puerta}]'); await w(pg)   # spec 6l T4d: las filas de Ajustes van en la pantalla
     async def bienvenida(pg):
       await pg.evaluate("onbData.debt=900000;onbData.pay=50000;onbData.sal=700000;onbStep=6;render()")   # v7.66 · spec 6o.3 b: la revelación es el paso 6 (el 5 es la pregunta de horas)
-      await pg.click('[data-action=onb-finish]'); await w(pg,150); await pg.click('#tourSkip'); await w(pg)
+      await pg.evaluate(V8_ENTRAR); await w(pg,150); await pg.click('#tourSkip'); await w(pg)
     async def restaurar(pg,f):
       await ajustes(pg); await pg.set_input_files('#restoreFile',f); await w(pg,500)
       pregunta=await pg.evaluate("document.getElementById('confirm').classList.contains('open')")

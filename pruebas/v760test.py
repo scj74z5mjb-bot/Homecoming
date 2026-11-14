@@ -19,6 +19,7 @@ from mesesref import linea_plan
 from _pant781 import toca_afuera  # v7.81 · spec 6v.2 d: una pantalla completa no tiene afuera; se cierra con «‹ Atrás»
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.async_api import async_playwright
+V8_ENTRAR = "(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"  # v8 · spec 6v8.1 fila 29: «Tus horas» en dos páginas; «Siguiente» dos veces (deja la cifra y pasa), «Entrar» y la salida hasta Hoy; sin la v8, el clic de antes
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 _arg = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('APP')
@@ -678,7 +679,7 @@ async def m_10(E, o):
     await P.pg.click('[data-action=onb-h-skip]'); await P.esperar(600)   # v7.66 · spec 6o.3 (U6): la pregunta de horas; «No sé» = 40 h (173 al mes)
     esperado_h = await P.ev("()=>hrs(400000/(1450000/173))")
     o.eq('bienvenida · las horas del final salen del número y no del texto', await P.ev("()=>hrs(+document.getElementById('revealNum').dataset.roll)"), esperado_h)
-    await P.pg.click('[data-action=onb-finish]'); await P.esperar(400); await fin_recorrido(P)
+    await P.pg.evaluate(V8_ENTRAR); await P.esperar(400); await fin_recorrido(P)
     o.eq('bienvenida · lo guardado', await P.ev("()=>({b:S.debts[0].balance,m:S.debts[0].min,pay:S.budget,sal:S.salary})"), {'b': 400000, 'm': 40000, 'pay': 40000, 'sal': 1450000})
     o.eq('bienvenida · sin errores de consola', P.errs, [])
     await P.cerrar()
