@@ -836,3 +836,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:16:33Z (cmsg_0133ZathTTJuAGqCPyYETvPGJDF1YV88HcfpDSUrG4ySe1): «Usa todo el esfuerzo necesario»; 07:16:36Z (cmsg_0133ZathTTJuAGqCPyYETvPG6fncHRjHfi18YYskYwgEgK): «Lanza agentes».
 - 07:25:51Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGJ8fEMAHQMWiYrJXGeBXXqP, tope del deslizador de «¿Y si…?»): «Dos veces lo que te llega al mes» (la recomendada). P045.
 - 07:25:58Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGLExPQPk3KcGg4p33EU6X7N, «Te quedan ₡755,000 de ₡800,000» en Lo básico): «Solo con un gasto anotado» (la recomendada). P045.
+- 07:30:02Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGGUjhz8NMjW6j8R8w2B3gQP, «¿Qué más pongo a correr?»): «Diseño: Ajustes y el recorrido» (la recomendada). P045.
+- 07:30:18Z (cmsg_0133ZathTTJuAGqCPyYETvPGGpHcVfJkTFSoShbP9kpVjX): «haz un policy de terms and conditions» (P139).
+- 07:30:33Z (cmsg_0133ZathTTJuAGqCPyYETvPGMtBhvZp6btZ33L2fMYqQzu): «que tanto se puede avanzar para tener la beta lista»
+- 07:31:06Z (cmsg_0133ZathTTJuAGqCPyYETvPGUQeEbAUmiWGXH1zSXNd8h2): «quita cualquier limite de agents»

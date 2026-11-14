@@ -1,6 +1,6 @@
-# Lo que falta para la beta (14 nov, 03:30Z)
+# Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 37 filas.** La puerta se abre con 0.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 38 filas.** La puerta se abre con 0. Por área de la v8: `docs/tablero/2026-11-14-beta-v8-por-area.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: esperan tu prueba en el cel.
@@ -52,6 +52,7 @@ No comprobado: nada de la v8 en iPhone ni en Safari; el desenfoque en teléfonos
 ## 6. Narrativa y cierre
 - P136 (tiendas): no frena la beta («No, las tiendas van después», 22:58Z). Sigue en paralelo: cuentas personales (US$99 Apple, US$25 Google), tu identidad, un Android y 15 o 16 testers con Android; se le pregunta a Google si Homecoming cuenta como finanzas.
 - Narrativa: P112 (el mensaje) y P119 (encuesta).
+- P139 (términos y condiciones, 07:30Z): Diseño lo arma. No dijiste si va antes de la beta. Es texto legal: el texto nuevo necesita tu sí en español y en inglés.
 - Cierre: P047 (lo que dejaron abierto los hilos), P010 (tu ensayo y la `beta`), P059 (ronda adversarial, «Mejor cuando todo esté»), P124 (tu revisión externa: K079 a K081 cerradas; falta K082; no hay pregunta).
 
 ## Para `main`
