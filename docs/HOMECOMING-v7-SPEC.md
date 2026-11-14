@@ -1409,7 +1409,7 @@ Base para construir: v7.56. Las maquetas se hicieron sobre e6f8b37, la versión 
    1. **H1 · El interés del mes 1 en la fecha quieta.** Hoy el mes 1 del plan desde la base (F2, F5 A) cobra el interés sobre la base con la plata extra y lo pagado de más ya restados, pero el interés de este mes ya quedó anotado sobre el saldo de antes. El plan termina el mes más abajo que la realidad: «Terminás» sale un mes antes y el 1.º del mes siguiente se corre (rompe F4). Ejemplo de la revisión: tarjeta al 30 %, ₡317,000, pago ₡26,000, «Ya pagué» ₡26,000 el 5 y «Me cayó plata extra» ₡70,000 el 8: hoy dice ago. 2027 y el 1.º de noviembre set. 2027.
       - **Primera regla propuesta (A, la de la revisión):** en el mes 1, el interés de cada deuda es el mayor entre el ya anotado este mes en sus pagos normales y el de su base F1. Probada en la app el 15 oct: arregla el ejemplo y los 4 casos de otro agente, pero con deudas quitadas y una deuda pagada de más da la fecha un mes más tarde que el 1.º de noviembre (4 de 150 casos al azar de `quitadas_azar.py` que antes salían bien; en total 5 de 150 fallan F4, igual que antes). Por eso se cambió por B.
       - **Regla (B). Decidido: Wilmer eligió B en el hilo de App (15 oct, 18:39:18Z = 12:39 p. m. CR, «BBBBBBaby», después de preguntar «Cual es mejor? la mate si es algo delicado no?»).** si este mes hay algún pago (normal, «Me cayó plata extra» o a una deuda quitada), el mes 1 del plan **termina donde quedás si pagás lo que falta de «Cuánto va a cada deuda»**, y de ahí sigue el plan igual que siempre (meses 2 en adelante). Deuda por deuda, al final del mes:
-        - con su pago del mes completo (o pagada de más): el saldo de hoy (la plata extra y lo pagado de más ya lo bajaron, y su interés ya se anotó) **[v7.116, 6by.2: más lo que sus pagos normales del mes no cubrieron del interés y la póliza, cuando es ₡1 o más (N2) y el saldo de hoy no es ₡0]**;
+        - con su pago del mes completo (o pagada de más): el saldo de hoy (la plata extra y lo pagado de más ya lo bajaron, y su interés ya se anotó) **[v7.116, 6by.2: si sus pagos normales del mes no tienen capital (N2 este mes), más el interés y la póliza que no cubrieron, cuando es ₡1 o más y el saldo de hoy no es ₡0]**;
         - con algo que falta (la fila de «Cuánto va», entera o lo que falta de un pago a medias): el saldo de hoy menos el capital de lo que falta, como lo anotaría la hoja de «Ya pagué»: lo que falta menos la póliza que falta este mes (la del mes menos la ya anotada en sus pagos normales, 8e.4) y menos el interés del mes que todavía no se anotó (el de su base F1, en céntimos, menos el ya anotado). Si lo que falta no cubre ese interés y esa póliza (N2), el saldo sube por lo que no cubre, igual que en el plan de siempre: así anotar cualquier pago no mueve la fecha (F3). (Corrección del 15 oct por la revisión del código: antes el interés se cortaba en lo que falta y, con una deuda N2, anotar cualquier pago adelantaba la fecha un mes.)
         - sin fila (el plan no le da nada este mes): el saldo de hoy más el interés del mes que falta anotar, como en el plan de siempre.
         - una fila que dice «con esto queda en cero»: ₡0 (aunque la fila redondeada a colones deje céntimos).
@@ -5577,73 +5577,165 @@ Hay además Banco Azul (₡76,000 al 24 %, mínimo ₡5,000) y una deuda quitada
 | Lo mismo, con el arreglo de 6by.2 | saldo ₡607,000 | ₡607,000 + `pi` ₡1,710 + `pf` ₡0 = **₡608,710** | ago. 2034 (F3 se cumple) |
 | 3 nov (F4), con el arreglo | base ₡607,000 | el plan de siempre desde el saldo real | jul. 2034 (excepción N2 de F4, 6by.2) |
 
-**Medido** con `rev761/ronda3/extras_azar.py` (semilla 1, 59 casos), en la v7.115 y en una copia con el arreglo (`/tmp/claude-0/-home-user/c43a8b4e-cb5a-503e-9624-ffde2cc8914c/scratchpad/g/n4/`):
-- **v7.115:** el caso 14 da ago. 2034 → jul. 2034 → jul. 2034 (antes, después de pagar, el 3 nov). Cae en la excepción N4.
+**Medido** con `extras_azar.py` de la ronda 3 (semilla 1, 59 casos). Usé la copia de la Revisión en `/tmp/claude-0/rev6by/`, que también anota los intereses del plan y `F`. Corrió en la v7.115 y en una copia con el arreglo y su condición de 6by.2 (`/tmp/claude-0/-home-user/c43a8b4e-cb5a-503e-9624-ffde2cc8914c/scratchpad/g/n4/fix2/`):
+- **v7.115:** el caso 14 da ago. 2034 → jul. 2034 → jul. 2034 (antes de pagar, después de pagar, el 3 nov).
 - **Con el arreglo:** el caso 14 da ago. 2034 → ago. 2034 → jul. 2034. F3: 0 fallas. F4: 1, el caso 14 (N2).
-- Los otros 58 casos dan las mismas tres fechas y los mismos meses que la v7.115.
+- 56 casos dan lo mismo que la v7.115, cifra por cifra: fechas, meses, intereses del plan, `F` y ¿Y si…?. Los dos que también cambian (casos 2 y 39) están en 6by.2.
+- Con la condición, el barrido da lo mismo que sin ella en los 59 casos. La condición importa en los casos dirigidos de 6by.4.
 
 ### 6by.2 · El arreglo (decisión de App, 116-Q36)
 
-**La regla.** En el mes 1 desde la base (8e.1 B), una deuda con su pago del mes completo termina el mes en el **saldo de hoy más lo que sus pagos normales de este mes no cubrieron**, que es:
-- el interés del mes que falta anotar, `pi`, el mismo de la línea de abajo (el de su base F1 en céntimos, menos el ya anotado, sin bajar de 0);
-- más la póliza que falta, `pf = insLeft(d)`, 8e.4.
+**La regla.** Aplica en el mes 1 desde la base (8e.1 B), a una deuda con su pago del mes completo (la fila de «Cuánto va» pagada) que es **N2 este mes**. Esa deuda termina el mes en el **saldo de hoy más lo que sus pagos normales de este mes no cubrieron**:
+- el interés del mes que falta anotar (`pi`, el mismo de la rama de abajo: el de su base F1 en céntimos, menos el ya anotado, sin bajar de 0);
+- más la póliza que falta (`pf = insLeft(d)`, 8e.4).
 
-Así queda igual que antes de anotar el pago, y F3 se cumple. Esa parte también suma al interés del mes 1 (`int` e `ii`), como en la rama de la fila con algo que falta.
+Esa parte también suma al interés del mes 1 (`int` e `ii`), como en la rama de la fila con algo que falta.
 
-**Solo vale cuando:**
+**Qué es «N2 este mes» (la condición, decisión de App):** la parte de capital de sus pagos normales de este mes es ₡0. En código: `Σ principalOf(p)` de `monthRegular(d)` ≤ ₡0.005. Es cuando lo pagado se fue todo en interés y póliza, porque no alcanzó para cubrirlos.
+
+Además, la regla vale solo cuando:
 - el saldo de hoy es mayor que ₡0.005: una deuda pagada a cero no se reabre;
 - `pi + pf` es ₡1 o más: los céntimos que deja la hoja al redondear el interés al colón no cuentan.
 
-Con una deuda que no es N2, o con el pago que cubre todo, `pi + pf` es 0 y todo queda como en la v7.115, cifra por cifra.
+Si no se cumple todo eso, la deuda termina el mes en el saldo de hoy, como en la v7.115.
+
+**Por qué la condición.** La Revisión midió que sin ella el arreglo también se activa cuando la persona escribe en «Ya pagué» un interés o una póliza más bajos que los que trae la hoja. Ahí el pago sí bajó capital, y lo que escribió es lo que cobró el banco:
+- **Tarjeta ₡300,000 al 36 %, fila ₡15,000, interés escrito ₡5,000** (la hoja traía ₡9,000). El banco cobró ₡5,000 y el capital bajó ₡10,000. El final del mes 1 es ₡290,000. Sin la condición pasaría a ₡294,000, que es falso.
+- **Préstamo ₡300,000 al 36 % con póliza ₡1,500, fila ₡15,000, póliza escrita ₡0.** El final del mes 1 es ₡294,000 y «Terminás» da 28 meses. Sin la condición daría ₡295,500 y 29 meses, y F4 se movería fuera de la excepción N2.
+- Con la condición, los dos quedan como en la v7.115 (medido).
+
+**«Sí, era todo» con un pago menor que el interés sí cambia, y así tiene que ser.**
+- **El caso:** tarjeta ₡700,000 al 36 %, interés del mes ₡21,000, mínimo ₡18,000. Su fila pide más porque lleva lo de más. La persona anota ₡18,000 y contesta «Sí, era todo». El pago se va todo en interés (capital ₡0), así que es N2 este mes y la fila queda pagada.
+- **v7.115:** el final del mes 1 se queda en ₡700,000.
+- **Con el arreglo:** sube a **₡703,000**, por los ₡3,000 de interés que no se cubrieron.
+- **El cambio en las cifras:**
+  - los intereses del plan pasan de ₡821,866.21 a ₡832,717.75;
+  - el interés del mes 1 pasa de ₡27,000 a ₡30,000;
+  - «Terminás» sigue en 49 meses.
+- Es lo que «Sí, se corre» le avisa a la persona: si eso es todo lo de este mes, el plan se corre. Con «No» (sigue pagando después) no cambia nada.
+
+**Lo que cambia en `extras_azar.py`** (semilla 1, medido con la condición). Son deudas N2 que ya tenían su pago del mes completo antes del paso de F3. «Terminás» y las fechas no cambian:
+
+| Caso | Intereses del plan | Final del mes 1 de la N2 | ¿Y si…? «Menos intereses» |
+|---|---|---|---|
+| 2 | ₡72,622.43 → ₡74,607.02 (+₡1,985) | ₡599,000 → ₡600,708.60 | ₡36,676 → ₡38,661 |
+| 39 | ₡174,113.22 → ₡174,474.62 (+₡361) | ₡225,000 → ₡225,125 | ₡76,252 → ₡76,614 |
 
 **Por qué es el arreglo más chico:**
-- no cambia F1, la hoja «Ya pagué», `simulate` ni `mathcheck.py`, regla 10;
+- no cambia F1, la hoja «Ya pagué», `simulate` ni `mathcheck.py` (regla 10);
 - cambia una línea, la rama `x.paid` de `monthEnd`;
 - es lo que la propia 8e.1 B ya dice para N2 («el saldo sube por lo que no cubre, igual que en el plan de siempre: así anotar cualquier pago no mueve la fecha»), aplicado también cuando la fila ya está pagada.
 
 **Qué no cambia:**
 - «Cuánto va a cada deuda» y sus filas;
 - «Lo de más va a» (F6);
-- H5, lo que ¿Y si…? dice que hay que anotar para dejar una deuda en cero: sigue con el saldo de hoy si el pago del mes está completo, porque es lo que la hoja deja anotar;
+- H5 (lo que ¿Y si…? dice que hay que anotar para dejar una deuda en cero: con el pago del mes completo, el saldo de hoy, porque es lo que la hoja deja anotar);
 - el modo «cubierto» y el arreglo de antes (`old()` de `planEndQ`);
 - los meses 2 en adelante.
 
-**Lo que este arreglo no resuelve, dicho claro:**
-- **F4 con N2 sigue siendo excepción**, como ya dice 8e.1 B («Excepciones: N2»). El 1.º del mes siguiente la base es el saldo real, que no subió, y el plan de antes contaba con que subiera. En el caso 14, el salto de un mes que hoy sale al anotar pasa al 1.º de noviembre.
-- Que se cumplan F3 y F4 juntas con N2 pide cambiar una convención: que «Ya pagué» le sume al saldo lo que no cubre (capital negativo, contra F1), o que el plan no se lo sume (cambia `simulate` y `mathcheck.py`). Wil dijo que no se gaste en eso; no se hace.
+**Lo que este arreglo no resuelve, dicho claro.** F4 con N2 sigue siendo excepción, como ya dice 8e.1 B («Excepciones: N2»). El 1.º del mes siguiente la base es el saldo real, que no subió. En el caso 14, el salto de un mes que hoy sale al anotar pasa al 1.º de noviembre. Para cumplir F3 y F4 juntas con N2 hay que cambiar una convención:
+- o «Ya pagué» le suma al saldo lo que no cubre (capital negativo, contra F1);
+- o el plan no se lo suma (cambia `simulate` y `mathcheck.py`).
+
+Wil dijo que no se gaste en eso, así que no se hace.
 
 ### 6by.3 · Decisiones de App [116-Q]
 
-- **116-Q36 · F3 antes que F4 para N2.** El arreglo cumple F3: la fecha no se mueve cuando la persona anota. N2 sigue siendo excepción de F4, ya escrita en 8e.1 B. La otra salida, cortar el aumento en las dos ramas, es la de antes del 15 oct, y con ella cualquier pago del mes adelantaba la fecha. Cumplir las dos pide cambiar F1 o `simulate`, y queda fuera por la palabra de Wil.
-- **116-Q37 · Umbral de ₡1.** Lo que no se cubrió cuenta solo desde ₡1. Así, los céntimos del redondeo de la hoja no mueven la fecha de nadie que no sea N2.
+- **116-Q36 · F3 antes que F4 para N2, y solo para N2.**
+  - El arreglo cumple F3: la fecha no se mueve cuando la persona anota.
+  - Vale solo cuando el capital de los pagos normales del mes es ₡0. Así no corrige lo que la persona escribió a propósito en el interés o la póliza.
+  - N2 sigue siendo excepción de F4, como ya dice 8e.1 B.
+  - La otra salida, cortar el aumento en las dos ramas, es la de antes del 15 oct: con ella, cualquier pago del mes adelantaba la fecha.
+  - Cumplir F3 y F4 juntas pide cambiar F1 o `simulate`, y queda fuera por lo que dijo Wil.
+- **116-Q37 · Umbral de ₡1.** Lo que no se cubrió cuenta solo desde ₡1. Así, los céntimos del redondeo de la hoja no mueven nada.
 
 ### 6by.4 · La prueba (la escribe otro agente)
 
-Es un archivo nuevo, por ejemplo `pruebas/v7116/n4_f3.py`. Lleva `assert`, reloj fijo al 14 oct de 2026 a las 10:00 de Costa Rica, 390 px y español. Lo esperado sale de esta sección y de un modelo aparte del mes 1. No se lee de la app.
+Va en un archivo nuevo, por ejemplo `pruebas/v7116/n4_f3.py`, con `assert`. Las condiciones:
+- reloj fijo al 14 oct de 2026 a las 10:00 de Costa Rica, 390 px;
+- los pagos con las hojas de la app («Ya pagué» con lo que trae la hoja, salvo donde se dice que se escribe otra cosa);
+- lo esperado sale de esta sección y de un modelo aparte del mes 1, no de la app;
+- se mide «Terminás» (`planEndQ(...).m`), el final del mes 1 (`.F.bal`), su interés (`.F.int`) y los intereses del plan (`.R.interest`).
+
+Los casos de abajo se midieron con la copia de la Revisión, `dirigida.py`, más tres casos nuevos (`nopf`, `c6b`, `c5n`). El guion es `/tmp/claude-0/-home-user/c43a8b4e-cb5a-503e-9624-ffde2cc8914c/scratchpad/g/n4/dirigida2.py`, y su salida, `dir_fix2.log`, en la misma carpeta.
+
+Los mutantes son de dos tandas:
+- los de la Revisión, sin la condición: `m_cero`, `m_umbral`, `m_nopf` y `m_noint`;
+- los míos, con la condición: `c_cero`, `c_umbral`, `c_nopf` y `c_noint`.
 
 **Fallan con la v7.115:**
-1. **El caso 14** (los datos de 6by.1). «Terminás» (`planEndQ(...).m`) es el mismo antes y después de pagar lo que falta de la fila con «Ya pagué». Con la v7.115 pasa de ago. 2034 a jul. 2034.
-2. **Pago entero de una N2.** Hay dos deudas, y la otra ya tiene un pago este mes, para que el mes 1 salga de `monthEnd`. La N2 no tiene ningún pago este mes. Se le paga su fila entera con «Ya pagué», y «Terminás» no cambia.
-   - El agente arma un estado donde `pi + pf − a` cruza el borde de un mes: por ejemplo, el saldo de la N2 se ajusta hasta que la v7.115 adelante la fecha. Así este punto falla con la v7.115.
-3. **Barrido.** `extras_azar.py` de la ronda 3 (semilla 1, 59 casos) **sin la excepción N4**: F3 da 0 fallas. Con la v7.115, el caso 14 falla.
+
+1. **El caso 14** (6by.1). «Terminás» sigue en 95 meses antes y después de completar la fila. Con la v7.115 pasa a 94: de ago. 2034 a jul. 2034.
+   - Mata a `m_noint` / `c_noint` por los intereses:
+     - después de pagar, el plan da ₡1,349,370.65 de intereses y `F.int` ₡19,730, iguales a antes de pagar;
+     - el mutante da ₡1,347,660.65 y ₡18,020.
+2. **Pago entero de una N2** (prueba 2 de la Revisión, tal cual):
+   - Banco Azul ₡50,000 al 24 %, mínimo ₡5,000, pagado ₡12,000;
+   - Tarjeta Roja ₡616,500 al 36 %, mínimo ₡18,000, sin pagos;
+   - ₡30,000 al mes, bola de nieve.
+   
+   Se paga con «Ya pagué» la fila entera de Tarjeta Roja (₡18,000, todo interés).
+   - «Terminás» sigue en 38. Con la v7.115 pasa de 38 a 37. El 3 nov da 36 (excepción N2 de F4).
+   - Los intereses del plan siguen en ₡444,085.14; `c_noint` da ₡443,590.14.
+3. **Póliza escrita más baja en una N2** (mata a `m_nopf` y `c_nopf`):
+   - Préstamo Rojo ₡607,000 al 36 %, cuota ₡18,000, póliza ₡1,500;
+   - Banco Azul ₡76,000 al 24 %, mínimo ₡5,000, pagado;
+   - ₡23,000 al mes.
+   
+   En «Ya pagué» para el préstamo se escribe ₡18,000 de interés y ₡0 de póliza: capital ₡0, es N2.
+   - Después de pagar: «Terminás» 98, final del mes 1 ₡608,710 (₡607,000 + ₡210 de interés + ₡1,500 de póliza que faltan).
+   - La v7.115 da 97 y ₡607,000. El mutante sin `pf` (`c_nopf`, medido) da 97 y ₡607,210. `m_nopf` no lo corrí en este caso: sin la condición también se activa aquí, así que debería dar lo mismo.
+4. **«Sí, era todo»** (el caso de 6by.2):
+   - Tarjeta Roja ₡700,000 al 36 %, mínimo ₡18,000;
+   - Banco Azul ₡900,000 al 12 %, mínimo ₡20,000, pagado;
+   - ₡50,000 al mes, bola de nieve.
+   
+   Se anotan ₡18,000 a Tarjeta Roja con «Sí, era todo».
+   - El final del mes 1 es ₡703,000 y `F.int` ₡30,000. La v7.115 da ₡700,000 y ₡27,000.
+   - Con «No» queda en ₡691,000, igual que la v7.115.
+5. **Barrido.** `extras_azar.py` de la ronda 3, semilla 1, 59 casos, sin la excepción N4: F3 da 0 fallas. Con la v7.115, el caso 14 falla.
+   - Los casos 2 y 39 dan las cifras de la tabla de 6by.2.
+   - Los otros 56 dan lo mismo que la v7.115.
 
 **Controles (iguales a la v7.115):**
 
-4. **Sin N2 nada cambia.** En los 59 casos del barrido y en `rev761/ronda2/ronda2test.py`, en todo estado sin una deuda N2 con su pago completo, «Terminás», los intereses del mes 1 y los meses de ¿Y si…? son iguales a la v7.115.
-5. **Una deuda pagada a cero** este mes, con el interés redondeado por la hoja, sigue en ₡0 al final del mes 1 (atrapa al mutante sin la guarda de ₡0.005).
-6. **Céntimos.** Una tarjeta que no es N2, pagada entera con lo que trae la hoja, da la misma fecha y el mismo final del mes 1 que la v7.115. Atrapa al mutante sin el umbral de ₡1, que le sumaría hasta ₡0.49.
-7. **Con nada anotado este mes, no cambia nada** (`monthEnd` da `null` y el plan es el de siempre).
-8. `mathcheck.py` y `v725test.py` pasan igual.
+6. **Interés escrito más bajo, no N2:**
+   - tarjeta ₡300,000 al 36 %, mínimo ₡15,000;
+   - Banco Azul ₡50,000 al 24 %, pagado;
+   - ₡20,000 al mes, avalancha.
+   
+   Se paga la fila de la tarjeta (₡15,000) con interés escrito ₡5,000.
+   - Final del mes 1 ₡290,000, `F.int` ₡6,000, 25 meses, como la v7.115.
+   - Sin la condición daría ₡294,000.
+7. **Póliza escrita ₡0, no N2:** el mismo estado con un préstamo ₡300,000 al 36 % con póliza ₡1,500. Se paga su fila con póliza escrita ₡0.
+   - Final ₡294,000, 28 meses; el 3 nov, 27. Igual que la v7.115.
+   - Sin la condición daría ₡295,500 y 29.
+8. **Una deuda pagada a cero, con el interés escrito en ₡0:**
+   - Banco Azul ₡50,123 al 24 %, mínimo ₡5,000, pagada con ₡50,123 e interés ₡0;
+   - Tarjeta Roja ₡300,000 al 36 %, mínimo ₡15,000;
+   - ₡20,000 al mes.
+   
+   El final del mes 1 de Banco Azul es ₡0.
+   - El mutante sin la guarda y sin la condición (`m_cero`) deja ₡1,002.46.
+   - Con la condición, este pago tiene capital y la regla ni se activa: `c_cero` también da ₡0.
+   - Probé una N2 llevada a cero (₡1,000 todo interés con «Sí, era todo», y después plata extra que la deja en ₡0; caso `c5n`), y todas las variantes dan ₡0. La guarda queda por seguridad. No encontré un caso de la app que la distinga con la condición puesta.
+9. **Céntimos por debajo de ₡0.50, comparando el final del mes 1 y los intereses, no la fecha:**
+   - a) **No N2.** Banco Azul ₡50,123 al 24 % (interés ₡1,002.46), mínimo ₡5,000, con Tarjeta Roja ₡300,000 y ₡30,000 al mes. Se paga su fila con lo que trae la hoja.
+     - Final ₡36,125 e intereses del plan ₡85,688.13, como la v7.115.
+     - `m_umbral` (sin condición) da ₡36,125.46 y ₡85,688.81.
+   - b) **N2 por céntimos.** El mismo Banco Azul con mínimo ₡1,002 y ₡16,002 al mes. Se paga su fila (₡1,002, todo interés: capital ₡0, faltan ₡0.46).
+     - Final ₡50,123 e intereses ₡198,250.63, como la v7.115.
+     - `c_umbral` da ₡50,123.46 y ₡198,251.54.
+10. **Con nada anotado este mes, no cambia nada** (`monthEnd` da `null`).
+11. `mathcheck.py`, `v725test.py` y `rev761/ronda2/ronda2test.py` pasan igual.
 
 **`extras_azar.py` (las de las rondas 3, 4 y 5) se ponen al día:**
-- se quita la excepción N4, las líneas del comentario K078 y `n4`;
-- **F4** con una deuda N2 pagada este mes y la fecha **un** mes antes el 3 nov pasa a contar como la excepción N2 de 8e.1 B, con el mismo cuidado que tenía `n4`: solo eso, y cualquier otro movimiento de F4 sigue siendo falla.
+- se quita la excepción N4 (las líneas del comentario K078 y `n4`);
+- **F4** con una deuda N2 pagada este mes y la fecha **un** mes antes el 3 nov pasa a contar como la excepción N2 de 8e.1 B, con el mismo cuidado que tenía `n4`: solo eso. Cualquier otro movimiento de F4 sigue siendo falla.
 
 Hoy esa prueba cuenta toda F4 como falla, aunque su comentario diga «F4 puede fallar». Sin este cambio, el caso 14 pasa a fallar por F4, como se midió (6by.1).
 
-Los controles 5 y 6 no los corrí: los dos mutantes están hechos (`m_cero.html` y `m_umbral.html`, en la misma carpeta) para quien escriba la prueba.
-
-**La nota N4 de 8e** se tacha y se le agrega: «[Arreglado en la v7.116, 6by: F3 se cumple; F4 con N2 sigue como excepción de 8e.1 B.]»
+**La nota N4 de 8e** queda tachada, con «[Arreglado en la v7.116, 6by…]».
 
 ## 6bx, v7.116 (14 nov) · Atrás (K096), ejemplos sin marcas (P130), el logo de la bienvenida (K098), Ajustes sin hoja (K099) y los menores de logros
 
@@ -5669,14 +5761,14 @@ La prueba que la mide es **`pruebas/v8/atras.cjs` de la rama `claude/project-thr
 | # | Dónde y qué se toca | Rutas | Qué hace hoy (v7.115) | Qué tiene que hacer |
 |---|---|---|---|---|
 | A1 | **Hoy**, cualquier toque que abre algo: el engranaje (Ajustes), «Ya pagué», «Ver los N pagos del mes», «Anotar un pago extra», «Tu deuda, en horas de trabajo», el paso del aguinaldo y «¿Cómo funciona esta pantalla?» | 21 (7 toques × 3 estados) | Atrás cierra bien. Pero después **adelante y atrás sacan de la app**: quedan en la página anterior. | Después de atrás → adelante → atrás, la persona sigue en Hoy, sin nada encima. |
-| A2 | **Tu plata**, «Lo básico» y «Presupuesto PRO» (también con el PRO activo) | 5 | Lo mismo que A1: adelante y atrás sacan de la app. | Igual que A1, en Tu plata. |
+| A2 | **Tu plata**, «Presupuesto PRO» con el PRO activo (estado `pro`) | 1 | Atrás cierra bien. Pero después, lo mismo que A1: adelante y atrás sacan de la app. | Igual que A1, en Tu plata. |
 | A3 | **Tu plata**, la fila «Te llega al mes» (`settings`, `data-f="sSal"`) | 3 | Abre la hoja «Lo que te llega al mes»; **atrás no la cierra**. | Atrás cierra la hoja y deja Tu plata como estaba. «Atrás vuelve a las cajitas» (6o.2 b) vale cuando la persona abrió los campos con «Cambiar» desde las cajitas, no cuando llegó a la hoja desde Tu plata. |
 | A4 | **Tu plata**, «Lo básico» y adentro «Presupuesto PRO» (`pf-pro`) | 2 (`base`, `cuotas`) | Atrás cierra las dos: queda Tu plata sin nada. | Atrás vuelve a «Lo básico» (6e8). |
 | A5 | **Tu plata**, «Presupuesto PRO» y adentro «Cuánto va a cada grupo» (`pf-toggle`) | 2 (`base`, `cuotas`) | Atrás cierra las dos. | Atrás vuelve a «Presupuesto PRO». |
 | A6 | **Progreso**, «¿Querés ahorrar? Acá te ayudo» y adentro la sugerencia (`cah-sug`), que abre «Ahorro al mes» | 1 (`cuotas`) | Atrás **abre una confirmación** encima de «Ahorro al mes» (probablemente «¿Salir sin guardar?», porque la hoja ya trae el monto sugerido). Después, atrás desde «¿Querés ahorrar?» deja «Ahorro al mes», y adelante y atrás dejan la hoja con la confirmación. | Atrás vuelve a «¿Querés ahorrar?» sin preguntar. Un monto que puso la app no es «algo escrito» por la persona (6aw.2 a). Después, atrás vuelve a Progreso y adelante y atrás no rompen nada. |
 
 Notas:
-- A4 y A5 también fallan el paso 4 (adelante y atrás sacan de la app). Están contadas en su fila, no en A2.
+- Cada ruta se cuenta una sola vez: 21 + 1 + 3 + 2 + 2 + 1 = 30. Las cuatro rutas de A4 y A5 también fallan el paso 4 (adelante y atrás sacan de la app, como A1), y la de A6 también. Se cuentan en su fila, no en A2. Arreglar A1 y A2 sin A4 y A5 deja esas cuatro con su falla del paso 2.
 - Las causas de A3 a A6 no las busqué en el código: la tabla dice lo que la prueba mide. La de A1 y A2 se ve en `popstate`: «adelante» se ignora con `history.go(NAV.h-to)`, que vuelve una entrada atrás. Así, en la pestaña de la base del historial, el atrás que sigue ya no tiene entrada de la app.
 - Los cambios que van solo en la v8 no entran en la v7.116. Por ejemplo, en la v8 PANT pasa de 17 a 20 («Sin hoja sobre hoja», Wil 13 nov 01:46:16Z): el grupo del PRO, el gasto del año y «¿Querés ahorrar?» pasan a pantalla.
 
@@ -5718,14 +5810,14 @@ Notas:
 - **Lo guardado no se toca.** Si alguien cargó el ejemplo con la v7.115, su teléfono sigue diciendo «Préstamo Popular» hasta que cargue un ejemplo otra vez o use «Borrar todo». La app no renombra lo que ya está en el teléfono (puede ser un nombre que la persona dejó a propósito). Como `S.demoSig` y `dataSig()` salen de lo guardado, los dos siguen iguales y cargar otro ejemplo no pregunta de más.
 - Ningún nombre nuevo choca con otro del mismo escenario. Tampoco choca con un texto de la app: «Tarjeta de crédito» y «Celular» no están en I18N como frase entera.
 
-**La prueba que falla con la v7.115** (la escribe otro agente, `pruebas/v7116/`). Recorre `demoData(k)` para **todos** los escenarios de `DEMOS`, incluido `base`, más `sample()`, y revisa que ningún nombre de deuda ni de gasto del año contenga una marca de esta lista: BAC, BCR, BN, Credomatic, Popular, Davivienda, Promerica, Lafise, Credix, Gollo, Monge, Importadora, Coopenae, Coopeservidores, Walmart, Pequeño Mundo y Coope. «Riteve» se permite, y la comparación no distingue mayúsculas.
+**La prueba que falla con la v7.115** (la escribe otro agente, `pruebas/v7116/`). Recorre `demoData(k)` para **todos** los escenarios de `DEMOS`, incluido `base`, más `sample()`, y revisa que ningún nombre de deuda ni de gasto del año contenga una marca de esta lista: BAC, BCR, BN, Credomatic, Popular, Davivienda, Promerica, Lafise, Credix, Gollo, Monge, Importadora, Coopenae, Coopeservidores, Walmart y Pequeño Mundo. «Riteve» se permite. La comparación no distingue mayúsculas y busca cada marca como palabra entera. No va «Coope»: calza dentro de «Préstamo de la cooperativa» (escenario `cards`), que no es una marca y no cambia.
 - Con la v7.115 falla: «Préstamo Popular» en `base` y «Tarjeta Credix» y «Celular en Gollo» en `cuotas`.
 - Además revisa que los tres nombres nuevos estén en su lugar, con el mismo `id`, saldo, tasa, cuota y día en que vencen que en la v7.115.
 - **Control:** con datos guardados de la v7.115 que traen «Préstamo Popular», abrir la v7.116 lo deja igual.
 - Hoy `v727test.py` (`demo_no_bank_names`) deja fuera `base` y no tiene Credix ni Gollo. Por eso pasa con la v7.115. Se amplía igual que la prueba nueva.
 
 **Pruebas que se ponen al día** (`grep` de «Préstamo Popular», «Tarjeta Credix» y «Celular en Gollo» en `pruebas/`; son 19 archivos, más `v727test.py` por la lista):
-- `cuotastest.py`, `rtest.py`, `ttxttest.py`, `ttxt-LEEME.md`;
+- `cuotastest.py`, `rtest.py`;
 - `lista6l/l04.py`, `lista6l/l15.py`, `lista6l/l16.py`;
 - `v725test.py`, `v729test.py`, `v7106intereses_ref.py`, `v7106test.py`, `v7111test.py`;
 - `v7661test.py`, `v7662/ejemplo_check.py`, `v7662/k17-lista-27oct.py`;
@@ -5735,6 +5827,7 @@ Cada una cambia el nombre viejo por el nuevo, sin tocar nada más. Si una busca 
 
 **No se tocan:**
 - `lista6l/l06.py`, `l07.py`, `l09.py`, `l25.py`, `v7602test.py`, `v761monto.py`, `v751/r4-03.py` y `v791/pila.py`. Esas pruebas escriben sus propios nombres («Tarjeta Popular», «Popular», «Banco Popular»); no usan el ejemplo.
+- `ttxttest.py` y `ttxt-LEEME.md`: solo dicen «Credix» en la lista de palabras que el texto `wz_type_cuo_h` no puede tener, no usan el ejemplo.
 - Los informes viejos de `docs/investigacion/`, que son historia.
 
 ### 6bx.3 · K098: en la bienvenida, la marca es solo logo (Wil, tarjeta del 13 nov 03:24:41Z)
@@ -5792,7 +5885,7 @@ Son las reglas de 6bq.3, 6br.2 y 6at.1, que ya estaban escritas, en cinco lugare
 
 **(a) Un aviso común que esperaba al recorrido no sale encima de una hoja.**
 - **Hoy.** `endTour` mira si hay una hoja o una confirmación abierta solo para los logros (`m[1]`). Por eso un aviso común que esperaba sale encima de la hoja que abrió el recorrido. Ejemplo: el recorrido empieza con «Ahorro actualizado: …» a la vista; la persona toca lo iluminado, «Ya pagué»; se abre su hoja y, 300 ms después, el aviso sale encima.
-- **La regla (6bq.3: «Los demás avisos no vuelven»).** Si en el momento de salir hay una hoja o una confirmación abierta, ese aviso común se descarta: no sale encima ni después. Un logro sigue como en la v7.115: va a la fila y sale al cerrarla.
+- **La regla.** Un aviso común que esperaba al recorrido sale al terminar, como hoy (6e8 B: durante el recorrido los avisos esperan); con «Listo» y sin hoja sale igual que en la v7.115. Si en el momento de salir hay una hoja o una confirmación abierta, ese aviso común se descarta: no sale encima ni después. Es lo mismo que hace 6bq.3 con un aviso común que una hoja tapa («Los demás avisos no vuelven»); allí la frase habla del aviso que estaba a la vista al abrir la hoja, y aquí se aplica igual al que esperaba al recorrido. Un logro sigue como en la v7.115: va a la fila y sale al cerrarla.
 - **Prueba:**
   - el ejemplo, con reducir movimiento, mirando el aviso cada 20 ms hasta 3 s después de abrir la hoja: no puede verse «Ahorro actualizado: …» con la hoja abierta. Con la v7.115 se ve;
   - **control:** si el recorrido termina con «Listo» y sin hoja, el aviso sale como hoy.
@@ -5812,14 +5905,15 @@ Son las reglas de 6bq.3, 6br.2 y 6at.1, que ya estaban escritas, en cinco lugare
 - Cuando estuvo 300 ms a la vista, se borra.
 - Un logro que ya se vio y solo esperaba su vuelta (6bq.3) no sale después de recargar: ya se vio.
 - Si el logro dejó de estar ganado (Deshacer, «Borrar todo»), no sale; es la regla de `toast()` de 6at.1.
-- **Dónde se guarda (decisión de App, 116-Q32):** una clave de este teléfono, por ejemplo `S.achWait`, con la lista de `id` de logros. Va fuera de `SH_KEYS` (no viaja a otro teléfono), como `S.tourStep`. Al abrir y al restaurar un archivo, se limpia: quedan solo los `id` que existen y están en `S.earned`, sin repetidos; lo demás se descarta sin error. Restaurar un archivo no trae la fila: queda vacía.
+- **Dónde se guarda (decisión de App, 116-Q32):** una clave de este teléfono, por ejemplo `S.achWait`, con la lista de `id` de logros. Va fuera de `SH_KEYS` (no viaja a otro teléfono), como `S.tourStep`. Al abrir, se limpia: quedan solo los `id` que existen y están en `S.earned`, sin repetidos; lo demás se descarta sin error. **No va en el archivo de respaldo:** hoy el archivo es `{...S}`, así que se quita al exportar. Restaurar un archivo que la trae (hecho a mano o de otra versión) la deja vacía: lo que esperaba en otro momento no sale después de restaurar.
 - **Prueba:**
   - con una hoja abierta, ganar «Primer pago anotado» y recargar sin cerrarla. Al abrir, «Logro nuevo: Primer pago anotado» sale una vez y queda 300 ms o más a la vista; al recargar otra vez, ya no sale. Con la v7.115 no sale nunca;
   - lo mismo con el recorrido abierto: sale al terminarlo;
   - **controles:**
     - con un logro que ya se vio entero, recargar no lo saca otra vez;
     - con `achWait` roto en lo guardado (texto, `null`, un `id` que no existe, uno que no está ganado), la app abre sin errores de consola y sin aviso;
-    - el otro teléfono (`synctest.py`) no recibe la clave.
+    - el otro teléfono (`synctest.py`) no recibe la clave;
+    - **exportar y restaurar:** con un logro esperando (hoja abierta), «Exportar» da un archivo sin `achWait`. Restaurar un archivo con `achWait: ["pay1"]` y `pay1` en `earned` deja `achWait` vacío y no saca «Logro nuevo». Con la v7.115 no hay clave, así que estos controles pasan solos: lo que falla con la v7.115 es el caso de recargar.
 
 **(d) `startTour` sin pasos no toca el aviso.**
 - **Hoy.** `startTour` quita el aviso que esté a la vista y lo pasa a `toastLater` antes de saber si hay pasos (`if(!tourL.length)return`). Si no hay ninguno, el recorrido no empieza, pero el aviso ya se fue. Además se queda en `toastLater`, que solo se vacía al terminar otro recorrido: sale mucho después, fuera de lugar, o nunca.
@@ -5837,7 +5931,7 @@ Son las reglas de 6bq.3, 6br.2 y 6at.1, que ya estaban escritas, en cinco lugare
   - Entre las dos, el logro asoma unos 50 ms. Con «reducir movimiento» se ve.
 - **La regla.** Mientras el recorrido esté por seguir (`tourAfter` puesto), la fila no saca nada: el logro sigue esperando y sale al terminar el recorrido, con las reglas de 6bq.3. Si al final el recorrido no sigue (`tourBack` no lo reanuda: otra pestaña, otro paso guardado), la fila sale enseguida, como si no hubiera recorrido. Lo que espera no se pierde.
 - **Prueba:**
-  - con reducir movimiento, el recorrido de Hoy en el paso de «Ya pagué», con un logro en la fila (como en `logro_una_vez.py`). Se toca lo iluminado, se cierra la hoja que abrió (con la X, sin anotar) y se mira el aviso cada 10 ms hasta que el recorrido vuelve: nunca se ve el texto del logro. Al terminar con «Listo», sale entero, 300 ms o más. Con la v7.115 se ve unos 50 ms (6bq.3; no lo medí de nuevo);
+  - con reducir movimiento, el recorrido de Hoy en el paso de «Ya pagué», con un logro en la fila (como en `logro_una_vez.py`). Se toca lo iluminado y se cierra la hoja que abrió (con la X, sin anotar). Antes de cerrarla, la prueba deja dentro de la página un `MutationObserver` sobre `#toast` (clase y texto), más un registro en cada `requestAnimationFrame`, que anotan con `performance.now()` cada vez que el aviso tiene la clase `on` con el texto del logro. Después lee esa lista; no mira desde Python cada 10 ms, porque eso se salta un destello de 50 ms. Mientras el recorrido no termine, la lista tiene que estar vacía. Al terminar con «Listo», sale entero, 300 ms o más. Con la v7.115 se ve unos 50 ms (6bq.3; no lo medí de nuevo);
   - **control:** igual, pero antes de cerrar se borra `S.tourStep`, para que el recorrido no siga. El logro sale dentro de 1 s después de cerrar.
 
 **Controles comunes a (a)–(e).** Pasan igual, sin cambiar una línea:
@@ -5848,8 +5942,8 @@ Son las reglas de 6bq.3, 6br.2 y 6at.1, que ya estaban escritas, en cinco lugare
 
 ### 6bx.6 · Decisiones de App [116-Q] (Wil las puede cambiar)
 
-- **116-Q31 · El aviso común que esperaba al recorrido y encuentra una hoja se descarta (a).** La otra opción era guardarlo hasta que se cierre la hoja. Se descarta por 6bq.3: los avisos que no son logros no vuelven, y fuera de su momento ya no dicen nada.
-- **116-Q32 · La fila de logros sobrevive a recargar en una clave de este teléfono (c).** No viaja, porque el otro teléfono saca su propio aviso cuando le llega el logro. Solo se guarda lo que no se vio; la vuelta no se guarda.
+- **116-Q31 · El aviso común que esperaba al recorrido y encuentra una hoja se descarta (a).** La otra opción era guardarlo hasta que se cierre la hoja. Se descarta igual que 6bq.3 descarta el aviso común que tapa una hoja: fuera de su momento ya no dice nada. Sin hoja, sigue saliendo al terminar el recorrido, como hoy.
+- **116-Q32 · La fila de logros sobrevive a recargar en una clave de este teléfono (c).** No viaja a otro teléfono ni va en el archivo de respaldo: el otro teléfono saca su propio aviso cuando le llega el logro, y un aviso viejo no tiene sentido después de restaurar. Solo se guarda lo que no se vio; la vuelta no se guarda.
 - **116-Q33 · Lo que esperaba al recorrido sale en fila (b),** con los tiempos de siempre (4 s y 2,6 s), en vez de cortar al anterior. Con dos logros, el último sale unos 4 s más tarde que hoy.
 - **116-Q34 · P130 no renombra lo guardado.** Quien ya tiene el ejemplo con «Préstamo Popular» lo conserva hasta cargar otro ejemplo o borrar todo.
 - **116-Q35 · Un solo cambio para atrás.** Las fallas de 6bx.1 se arreglan contra la misma `atras.cjs` de la v8, sin cambiarle nada, para que la v7.116 y la v8 den igual.
