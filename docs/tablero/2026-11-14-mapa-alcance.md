@@ -93,6 +93,8 @@ Lo que sí hace falta, aunque se agregó después: P139 (las 4 personas de prueb
 
 ## 7. ¿Hay una primera v8 completa del 16 al 22 nov?
 
+**Decidido (Wil, 16:17:30Z): la beta v8 sale del 25 al 27 nov, con todas las pantallas pulidas y la matemática de confianza.** Que Hoy y Progreso rediseñados entran es lectura de la directora. Lo de abajo es la estimación que había antes de la decisión.
+
 **Sí, si la primera v8 no trae el rediseño de Hoy y Progreso. Con Hoy y Progreso, no: lo más pronto sería del 25 al 27 nov.**
 
 | Trabajo | Días (estimado) | Depende de |
