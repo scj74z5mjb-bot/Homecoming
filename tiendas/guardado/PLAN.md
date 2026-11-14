@@ -68,7 +68,7 @@ No protege contra:
 
 ## 5. Decisiones para Wil
 
-- **D1. ¿Cifrado propio, además del del teléfono?** Recomiendo **no**. El teléfono ya cifra la caja de la app. Una llave propia en el llavero (Keychain o Keystore) abre una forma nueva de perder todo: al pasar a un teléfono nuevo desde una copia sin cifrar, la llave no viaja y los datos quedan ilegibles. Contra root o jailbreak tampoco sirve mucho, porque la llave se saca igual.
+- **D1. ¿Cifrado propio, además del del teléfono?** **DECIDIDO: no, solo el del teléfono** (Wil, tarjeta, 14 nov 2026 14:37:03Z). Recomendé **no**. El teléfono ya cifra la caja de la app. Una llave propia en el llavero (Keychain o Keystore) abre una forma nueva de perder todo: al pasar a un teléfono nuevo desde una copia sin cifrar, la llave no viaja y los datos quedan ilegibles. Contra root o jailbreak tampoco sirve mucho, porque la llave se saca igual.
 - **D2. ¿Copias del sistema (iCloud, Google)?** Recomiendo **dejarlas encendidas**. Así cambiar de teléfono no borra el plan. En Android la copia viene encendida, incluye las Preferences, tiene un tope de 25 MB y va cifrada de punta a punta con el PIN del teléfono, en Android 9 o más y si hay bloqueo de pantalla (developer.android.com, Auto Backup). Falta confirmar cómo se declara en la ficha de datos de Google (punto 7).
 - **D3. ¿Candado con Face ID al abrir?** Es una idea para después de la tienda. Es una función nueva y necesita su spec.
 
