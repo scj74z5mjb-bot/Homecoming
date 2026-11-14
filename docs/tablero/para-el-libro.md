@@ -847,3 +847,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 08:03:33Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGGoC3wKtDKrPLiGxmDMwpok, «¿Aprobás la encuesta con sus textos nuevos?»): «Sí, todo, con citar» (la recomendada). P119.
 - 08:05:12Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG6qjnUDKD37HbEbhhper7cQ, «¿Quitamos también «¿Llevan la plata en pareja?»?»): «Dejarla» (NO era la recomendada). P119.
 - 08:05:18Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGEP1ayw1UhLYjxRiBinCaLi, «¿Vas a pegar respuestas de la encuesta en Claude?»): «No» (NO era la recomendada). P119.
+- 08:00:26Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGR3EySo7QtPGTVGaddebNHo): «Aprobar A, B, C y D» (íconos y arranque; la recomendada). P140.
+- 08:00:31Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG52zrxqzEF7cK1Xi3iT39mW): «Aprobar la ficha» (en español; la recomendada). P140.
+- 08:02:44Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGUua7eYGFaojtMH8Je9oUxz): «Esconder el PRO por ahora» (versión de tienda de diciembre; la recomendada). P140.
+- 08:26:15Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGCamPVv96ZZEeudahkrpRjz): «cr.homecoming.app» (identificador fijo; la recomendada). P140.

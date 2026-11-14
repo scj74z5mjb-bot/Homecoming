@@ -56,6 +56,7 @@ No comprobado: nada de la v8 en iPhone ni en Safari; el desenfoque en teléfonos
 - P104 (cajitas): Súper sin cajita ya en la v7.113; falta cerrarla con evidencia.
 
 ## 6. Narrativa y cierre
+- P140 (empaque para las tiendas): aprobaste íconos A–D, la ficha en español, el PRO escondido y cr.homecoming.app (08:00–08:26Z). Lo hace App después de la beta v8, para diciembre.
 - P136 (tiendas): no frena la beta («No, las tiendas van después», 22:58Z). Sigue en paralelo: cuentas personales (US$99 Apple, US$25 Google), tu identidad, un Android y 15 o 16 testers con Android; se le pregunta a Google si Homecoming cuenta como finanzas.
 - Narrativa: P112 (el mensaje). P119 (encuesta): la aprobaste (08:03–08:05Z), con citar, con «pareja» y sin nombrar herramientas de IA; falta construirla en la v8.
 - P139 (términos y condiciones, 07:30Z): Diseño lo arma. No dijiste si va antes de la beta. Es texto legal: el texto nuevo necesita tu sí en español y en inglés.
