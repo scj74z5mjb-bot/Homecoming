@@ -1,0 +1,50 @@
+{
+ "id": "faltan-de-anotar",
+ "S": {
+  "lang": "es",
+  "cur": "₡",
+  "onboarded": true,
+  "name": "",
+  "nameAsked": true,
+  "salary": 1450000,
+  "hours": 87,
+  "essentials": 0,
+  "payday": 24,
+  "diaOk": true,
+  "budget": 50000,
+  "method": "snowball",
+  "planDone": false,
+  "debts": [
+   {
+    "id": "n7jglmb",
+    "name": "Todas mis deudas",
+    "type": "loan",
+    "onb": true,
+    "balance": 500000,
+    "apr": 20,
+    "aprAssumed": true,
+    "min": 50000,
+    "due": 15,
+    "ins": 0,
+    "color": 0
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [],
+  "nudge": {
+   "yp": "2026-11-24"
+  },
+  "tourStep": {
+   "t": "today",
+   "i": 0
+  },
+  "toured": true
+ },
+ "reloj": "2026-11-11T10:00:00-06:00",
+ "llave": "homecoming.v7.proto"
+}

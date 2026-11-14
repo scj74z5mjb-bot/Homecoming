@@ -1,0 +1,185 @@
+{
+ "id": "dos-caminos",
+ "S": {
+  "lang": "es",
+  "cur": "₡",
+  "salary": 900000,
+  "hours": 173,
+  "essentials": 480000,
+  "payday": 30,
+  "budget": 260000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "p1",
+    "name": "Préstamo del celular",
+    "type": "loan",
+    "balance": 365165,
+    "apr": 14,
+    "min": 18000,
+    "due": 6,
+    "ins": 0
+   },
+   {
+    "id": "p2",
+    "name": "Tarjeta",
+    "type": "card",
+    "balance": 1416327,
+    "apr": 36,
+    "min": 65000,
+    "due": 14,
+    "ins": 0
+   },
+   {
+    "id": "p3",
+    "name": "Préstamo personal",
+    "type": "loan",
+    "balance": 2440939,
+    "apr": 19,
+    "min": 80000,
+    "due": 22,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 30000,
+   "monthly": 10000,
+   "log": [
+    {
+     "id": "g3",
+     "date": "2026-08-28",
+     "amount": 10000
+    },
+    {
+     "id": "g2",
+     "date": "2026-09-28",
+     "amount": 10000
+    },
+    {
+     "id": "g1",
+     "date": "2026-10-28",
+     "amount": 10000
+    }
+   ]
+  },
+  "yearly": [
+   {
+    "id": "y1",
+    "name": "Marchamo",
+    "amount": 120000,
+    "month": 12
+   }
+  ],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "q1",
+    "debt": "p1",
+    "date": "2026-07-06",
+    "total": 115000,
+    "interest": 10500,
+    "ins": 0
+   },
+   {
+    "id": "q2",
+    "debt": "p2",
+    "date": "2026-07-14",
+    "total": 65000,
+    "interest": 45000,
+    "ins": 0
+   },
+   {
+    "id": "q3",
+    "debt": "p3",
+    "date": "2026-07-22",
+    "total": 80000,
+    "interest": 41167,
+    "ins": 0
+   },
+   {
+    "id": "q4",
+    "debt": "p1",
+    "date": "2026-08-06",
+    "total": 115000,
+    "interest": 9281,
+    "ins": 0
+   },
+   {
+    "id": "q5",
+    "debt": "p2",
+    "date": "2026-08-14",
+    "total": 65000,
+    "interest": 44400,
+    "ins": 0
+   },
+   {
+    "id": "q6",
+    "debt": "p3",
+    "date": "2026-08-22",
+    "total": 80000,
+    "interest": 40552,
+    "ins": 0
+   },
+   {
+    "id": "q7",
+    "debt": "p1",
+    "date": "2026-09-06",
+    "total": 115000,
+    "interest": 8047,
+    "ins": 0
+   },
+   {
+    "id": "q8",
+    "debt": "p2",
+    "date": "2026-09-14",
+    "total": 65000,
+    "interest": 43782,
+    "ins": 0
+   },
+   {
+    "id": "q9",
+    "debt": "p3",
+    "date": "2026-09-22",
+    "total": 80000,
+    "interest": 39927,
+    "ins": 0
+   },
+   {
+    "id": "q10",
+    "debt": "p1",
+    "date": "2026-10-06",
+    "total": 115000,
+    "interest": 6800,
+    "ins": 0
+   },
+   {
+    "id": "q11",
+    "debt": "p2",
+    "date": "2026-10-14",
+    "total": 65000,
+    "interest": 43145,
+    "ins": 0
+   },
+   {
+    "id": "q12",
+    "debt": "p3",
+    "date": "2026-10-22",
+    "total": 80000,
+    "interest": 39293,
+    "ins": 0
+   },
+   {
+    "id": "q13",
+    "debt": "p1",
+    "date": "2026-11-06",
+    "total": 115000,
+    "interest": 5537,
+    "ins": 0
+   }
+  ],
+  "toured": true
+ },
+ "reloj": "2026-11-11T10:00:00-06:00",
+ "llave": "homecoming.v7.proto"
+}
