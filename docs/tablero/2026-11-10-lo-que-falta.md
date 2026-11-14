@@ -1,6 +1,6 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 39 filas.** La puerta se abre con 0. Por área de la v8: `docs/tablero/2026-11-14-beta-v8-por-area.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 41 filas.** La puerta se abre con 0. Por área de la v8: `docs/tablero/2026-11-14-beta-v8-por-area.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: esperan tu prueba en el cel.
@@ -49,7 +49,7 @@ Por diseñar, cada uno con tu voto:
 No comprobado: nada de la v8 en iPhone ni en Safari; el desenfoque en teléfonos reales.
 
 ## 5. Reacomodo (P045)
-- Deudas va con «El camino a casa» (02:15Z): las paradas en orden «Primero la que termina antes» y, con más de 5 deudas, «Ver las otras 5». Tu plata va con «Barritas con porcentaje» (07:01Z), con «<1 %», el porcentaje real aunque pase de 100 y la forma «<1 % y 36 %» (07:39–07:42Z; la app queda con dos formas, porque la hoja del total dice «menos de 1%»). Falta su inglés. Las compras a cuotas: «Una parada y la hoja dice pagado» (07:05Z). «¿Y si…?»: «Deslizar y ver» (07:05Z), hasta dos veces lo que te llega al mes (07:25Z). «Te quedan ₡X de ₡Y» sale solo con un gasto anotado (07:25Z). Faltan las maquetas de Hoy y Progreso. «Revisar mi plan paso a paso» va con «El plan primero» (07:39Z); se construye cuando pase su segunda revisión. Los escenarios propios en «¿Y si…?» (Italia, España, un carro) van después (P138); no frenan la beta.
+- Deudas va con «El camino a casa» (02:15Z): las paradas en orden «Primero la que termina antes» y, con más de 5 deudas, «Ver las otras 5». Tu plata va con «Barritas con porcentaje» (07:01Z), con «<1 %», el porcentaje real aunque pase de 100 y la forma «<1 % y 36 %» (07:39–07:42Z; la app queda con dos formas, porque la hoja del total dice «menos de 1%»). Falta su inglés. Las compras a cuotas: «Una parada y la hoja dice pagado» (07:05Z). «¿Y si…?»: «Deslizar y ver» (07:05Z), hasta dos veces lo que te llega al mes (07:25Z). «Te quedan ₡X de ₡Y» sale solo con un gasto anotado (07:25Z). Faltan las maquetas de Hoy y Progreso. «Revisar mi plan paso a paso» va con «El plan primero» (07:39Z); se construye cuando pase su segunda revisión. Los escenarios propios en «¿Y si…?» (P138) entran en la v8 (16:05Z, «Metámoslo en la B8»): «La parada en el camino»; faltan el texto del híbrido, el candado PRO, las frases con su inglés y el carro con préstamo. Toca el motor de cálculo: atrasa la beta.
 - Sigue el proceso completo aunque la beta tarde (tu mensaje de las 23:23Z: «si la beta queda de aquí a 15 días… va a quedar de aquí 15 días»). Nada se aprueba sin verlo.
 - «Anotar» (W8): votado a las 15:42Z. Va en la barra de abajo, sin círculo, con los nombres propuestos (PASE fila 25). Salen el acceso redondo de Hoy y «Anotar a mano» de Tu plata.
 - Presupuesto fuera del PRO (W1) y recorrido (W6): sin maqueta ni voto. No se construyen antes.
@@ -59,6 +59,7 @@ No comprobado: nada de la v8 en iPhone ni en Safari; el desenfoque en teléfonos
 - P140 (empaque para las tiendas): aprobaste íconos A–D, la ficha en español, el PRO escondido y cr.homecoming.app (08:00–08:26Z). Lo hace App después de la beta v8, para diciembre.
 - P136 (tiendas): no frena la beta («No, las tiendas van después», 22:58Z). Sigue en paralelo: cuentas personales (US$99 Apple, US$25 Google), tu identidad, un Android y 15 o 16 testers con Android; se le pregunta a Google si Homecoming cuenta como finanzas.
 - Narrativa: P112 (el mensaje). P119 (encuesta): la aprobaste (08:03–08:05Z), con citar, con «pareja» y sin nombrar herramientas de IA; falta construirla en la v8.
+- P141 (desde el lunes 16 nov): arreglar en la v8 lo del recorrido como persona nueva y de la revisión de seguridad.
 - P139 (términos y condiciones, 07:30Z): Diseño lo arma. No dijiste si va antes de la beta. Es texto legal: el texto nuevo necesita tu sí en español y en inglés.
 - Cierre: P047 (lo que dejaron abierto los hilos), P010 (tu ensayo y la `beta`), P059 (ronda adversarial, «Mejor cuando todo esté»), P124 (tu revisión externa: K079 a K081 cerradas; falta K082; no hay pregunta).
 
