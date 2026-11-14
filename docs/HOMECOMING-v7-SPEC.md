@@ -6293,7 +6293,7 @@ Esto cambia una línea de 6l M: «Lo pegado, dictado o sugerido se lee entero, c
 - **Cuándo:** la tasa que se va a guardar pasa de 100 (100 exacto no pregunta; 100.01 sí), «No la sé» no está marcada y la deuda no es una compra a cuotas. Solo si la persona escribió o cambió la tasa: una deuda nueva, o una ya anotada a la que le cambió la tasa. Una deuda que ya tiene más de 100% y se abre para cambiarle otra cosa no pregunta.
 - **Dónde:** en Armá tu plan, paso 1, al tocar «Siguiente», «Agregar otra» o «Guardar cambios» (todo lo que acepta lo de `wizRead`); en la hoja de la deuda, al tocar «Guardar» (`debtSave`). En ningún otro lado: la bienvenida no pide tasa, y los archivos y el respaldo no preguntan.
 - **Cuándo, dentro del toque:** después de todas las demás revisiones. Si hay otro error (falta el mínimo, un tope), sale ese error y no la pregunta.
-- **Cómo:** con el cuadro de confirmar que ya usa la app (`ask()`, el mismo de «¿Salir sin guardar?»): oscurece la hoja de abajo y el foco va al botón de la derecha.
+- **Cómo:** con el cuadro de confirmar que ya usa la app (`ask()`, el mismo de «¿Salir sin guardar?»): oscurece la hoja de abajo y el foco va a «Cambiar», que es el botón de la izquierda (`confirmNo`, el que `ask()` enfoca siempre; 116-Q38).
   - Pregunta: `rate_big` con `{rate}` = la tasa leída, con punto decimal en los dos idiomas como `{apr}` (6l, `esc(d.apr)`): «Revisá la tasa: ¿es 360% al año?», «Revisá la tasa: ¿es 150.5% al año?».
   - **Botones (propuesta de App, 116-Q4: sin texto nuevo):** «Sí» / «Yes» (`yp_yes`, que ya existe) confirma, y «Cambiar» / «Change» (`r_change`, que ya existe) vuelve. El foco empieza en «Cambiar». Si Wil quiere botones que digan más (por ejemplo «Sí, es {rate}%» y «No, la cambio»), son textos nuevos.
 - **Si dice «Sí»:** pasa exactamente lo mismo que si no hubiera habido pregunta: se guarda la tasa tal como se escribió y el toque sigue (el paso avanza, la deuda se agrega, la hoja se cierra). El campo queda marcado como confirmado con ese texto: otro toque con la misma tasa no vuelve a preguntar; si la persona cambia la tasa después del «Sí» (por ejemplo, de 360 a 250), la marca se va y la tasa nueva pregunta otra vez si pasa de 100.
@@ -6305,7 +6305,7 @@ Esto cambia una línea de 6l M: «Lo pegado, dictado o sugerido se lee entero, c
 - **Dónde:** el salario de la bienvenida (`onbIn`, paso 4, `onbNext`) y «Lo que te llega al mes» (`sSal`, `ingSave`; también `setSave('sal')`).
 - **La regla:** un salario escrito que no cumple ₡10,000 ≤ salario ≤ ₡50,000,000 no se guarda. Sale `sal_range` (6bu.2 c), el foco vuelve al campo y la hoja o el paso no se cierran. En «Lo que te llega al mes» no se guarda nada de esa hoja (tampoco el día ni el aguinaldo), como la quincena que no vale (70-Q11).
 - **Por encima de ₡50,000,000 sale `sal_range`, no `num_big`:** es el mismo techo del tope al mes, con el texto que dice qué se espera (116-Q10).
-- **Vacío y cero, como hoy:** en la bienvenida, `ob_err` («Poné un monto mayor que cero.»); en «Lo que te llega al mes», un campo vacío o en 0 no cambia el salario (`if(v>0)`). El orden en la bienvenida: `ob_err`, `sal_range`, el día (`wz_err_due`) y al final el aviso que no frena, `ob_warn_pay`.
+- **Vacío y cero, como hoy:** en la bienvenida, `ob_err` («Poné un monto mayor que cero.»); en «Lo que te llega al mes», un campo vacío o en 0 no cambia el salario (`if(v>0)`). El orden en la bienvenida: `ob_err`, `sal_range`, el día (`day_range`, 6bu.19, 116-Q26) y al final el aviso que no frena, `ob_warn_pay`.
 - **El ejemplo de P038:** con los datos de ejemplo de la v7.114, cambiar el salario a «650» (quería 650 mil) en «Lo que te llega al mes» hacía que Hoy dijera 4,317,015 horas: las horas de Hoy son la deuda ÷ (salario ÷ `S.hours`), y con ₡650 ese cociente se dispara. Ahora «650» no se guarda.
 - **Otras monedas:** el rango de la tabla de 6bu.4 (Wil, T4).
 - **Lo guardado no se toca** (6bu.10): un salario viejo fuera del rango (por ejemplo ₡650, o 0 de un archivo, 6o.3 c) se sigue mostrando y usando como hoy. Guardar la hoja sin tocar el salario no avisa.
@@ -6458,6 +6458,15 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 - **116-Q25 (App, con lo que pidió la coordinación el 13 nov).** b1-2 con una deuda de menos de ₡1: se acepta pagar exactamente lo que se debe, al céntimo; lo demás pide ₡1 (6bu.17).
 - **116-Q26 (App).** La bienvenida también dice `day_range` con un día de pago fuera de 1–31 (6bu.19). Wil votó «Sí, en los dos» (Ajustes y la deuda); la tarjeta decía «También serviría en la bienvenida», y eso lo decidió App.
 - **116-Q27 (App).** Las claves nuevas que viajan entre teléfonos (`fix`, `startAt`) no se borran cuando el otro teléfono, en una versión vieja, no las trae (6bu.20, «Cómo viaja»).
+- **116-Q38 (App, 14 nov, dudas del que escribió las pruebas; nada de matemática ni texto nuevo).**
+  - El foco de la pregunta de la tasa va a «Cambiar», el botón de la izquierda (`confirmNo`), como en todo `ask()` (6bu.5). La prueba lo afirma.
+  - El día mal escrito en la bienvenida dice `day_range` (6bu.6 corregido, 6bu.19, 116-Q26).
+  - Dos «controles» fallan con la v7.115 y pasan a ser casos: guardar sin tocar una póliza ≥ cuota (6bu.16) y el `min` sin `S.startAt` (6bu.18).
+  - Al revés, 6bu.15 punto 10 (el orden) y la parte de la hoja de lo básico del punto 8 no pueden fallar con la v7.115: son controles, y cada uno mata su mutante.
+  - 6bu.15 punto 13: «₡600,000 en "Cuánto pago al mes"» es el campo de esa hoja (`bAmt`, lo de más). Lo que importa es que la persona cambió el pago.
+  - 6bu.9 con un interés ya anotado: «`simulate` manda». En Armá tu plan, «lo que se debe» sale de `simulate(wizAll())`, con lo que eso cuente; en «Cuánto pago al mes», de los saldos de `monthPayments` (8e.5). En los escenarios al azar con un pago ya anotado, la prueba comprueba lo que no depende del modelo: con el monto recortado `simulate` termina en el mes 1 y con ₡1 menos no.
+  - `S.startAt` en Armá tu plan se escribe al terminar el plan, cuando la deuda entra en `S.debts` (6bu.18).
+  - La póliza no tiene un borde exacto de ₡50,000,000 si la cuota no lo supera: el borde que se prueba es póliza = cuota − ₡1 (₡214,999 con ₡215,000).
 
 ### 6bu.14 · Registro de lo decidido (13 nov)
 
@@ -6558,7 +6567,7 @@ No comprobado en iPhone: pegar en Safari, el dictado, el `toast` sobre una hoja 
 - **Ejemplo con cifras:** cuota ₡215,000. Póliza ₡300,000 → aviso, nada guardado (la v7.115 guarda ₡215,000). Póliza ₡215,000 → aviso (igual no es menos). Póliza ₡214,999 → se guarda.
 - **Lo guardado no se toca** (6bu.10): una deuda que llega de un archivo con la póliza igual o mayor que la cuota se queda como está; si la persona abre la hoja y guarda sin tocar la póliza ni la cuota, no avisa.
 - **No cambia:** la póliza de «Ya pagué» (`pIns`, lo que se pagó ese mes).
-- **Prueba (falla con la v7.115):** en `wizRead` y en `debtSave`, póliza ₡300,000 y ₡215,000 con cuota ₡215,000 → `ins_bad` y `S.debts` igual; ₡214,999 → se guarda. Bajar la cuota por debajo de la póliza guardada → `ins_bad`. Control: guardar sin tocar una deuda con póliza ≥ cuota puesta por código → nada cambia, sin aviso.
+- **Prueba (falla con la v7.115):** en `wizRead` y en `debtSave`, póliza ₡300,000 y ₡215,000 con cuota ₡215,000 → `ins_bad` y `S.debts` igual; ₡214,999 → se guarda. Bajar la cuota por debajo de la póliza guardada → `ins_bad`. Caso que también falla con la v7.115 (116-Q38; no es control, porque la v7.115 recorta la póliza al guardar): guardar sin tocar una deuda con póliza ≥ cuota puesta por código → nada cambia, sin aviso.
 
 ### 6bu.17 · Un monto tiene que ser de ₡1 o más (b1-2)
 
@@ -6589,7 +6598,7 @@ No comprobado en iPhone: pegar en Safari, el dictado, el `toast` sobre una hoja 
 
 **«Inicio del plan» (116-Q19, con lo que pidió la coordinación el 13 nov).**
 - **Lo que guarda la app hoy:** ninguna fecha de cuando se armó el plan. En `S` la única fecha suelta es `bkAt`, la de la última copia, y los `id` de `uid()` son al azar.
-- **Lo nuevo:** desde la v7.116 la app guarda `S.startAt` (`AAAA-MM-DD`, con `localISO`). Se escribe **una sola vez**, con lo que pase primero: terminar la bienvenida (`onbFinish`) o anotar la primera deuda (en Armá tu plan o con «Agregar una deuda»). Después no cambia. «Borrar todo» la borra, y los datos de ejemplo la ponen en el día en que se cargan.
+- **Lo nuevo:** desde la v7.116 la app guarda `S.startAt` (`AAAA-MM-DD`, con `localISO`). Se escribe **una sola vez**, con lo que pase primero: terminar la bienvenida (`onbFinish`) o anotar la primera deuda (en Armá tu plan o con «Agregar una deuda»). «Anotar» es cuando la deuda entra en `S.debts`: en Armá tu plan, al terminar el plan (116-Q38). Después no cambia. «Borrar todo» la borra, y los datos de ejemplo la ponen en el día en que se cargan.
 - **El inicio es el día 1 del mes de `S.startAt`.** Así un pago de ese mes hecho antes de empezar (`pre`, 6bo) sigue entrando.
 - **Sin `S.startAt`** (datos de antes de la v7.116 o un archivo viejo): el inicio es el día 1 del mes del pago más viejo de `S.payments`, nunca antes del día 1 del mes de hace 12 meses, para que un pago viejo con una fecha rara (de 1900) no abra todo. Sin pagos, es el día 1 del mes de hoy. Esto se calcula cada vez: no se escribe en `startAt`.
 - **Con un adelanto:** en «Ya pagué», si 6bo.6 ya pone un `min` (el 1 del mes de hoy), vale el más tardío de los dos.
@@ -6627,7 +6636,7 @@ Falla con la v7.115. Con reloj fijo en el 13 nov 2026, `S.startAt` en «2026-10-
 - anotar una segunda deuda no la cambia.
 
 Controles:
-- sin `S.startAt`, con un pago del 15 ago 2026 y reloj en el 30 set 2026 → `min="2026-08-01"`;
+- sin `S.startAt`, con un pago del 15 ago 2026 y reloj en el 30 set 2026 → `min="2026-08-01"` (este también falla con la v7.115, que no pone `min`: va como caso, 116-Q38);
 - un adelanto sigue con el `min` de 6bo.6;
 - una fecha futura sigue quedando la de hoy;
 - con dos teléfonos en la v7.116, `startAt` se mantiene, y con uno en la v7.115 tampoco se borra (116-Q27).
