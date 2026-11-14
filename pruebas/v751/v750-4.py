@@ -66,6 +66,7 @@ async def main():
       for modo in MODOS:
         for W in ANCHOS:
           ctx,pg,errs=await nueva(W=W); await bienvenida(pg)
+          await pg.evaluate("S.essentials=650000;save();render()"); await pg.wait_for_timeout(200)   # v7.116 · 6bu.4: la bienvenida deja lo básico en 0 y la hoja muestra 0 como campo vacío; con un número guardado, el campo tiene que mostrarlo (sin «e») y no perderlo
           await pg.evaluate("shSettings('sEss')"); await pg.wait_for_timeout(300)   # 16a (6l Q): la hoja chica de lo básico
           antes=await pg.evaluate("S.essentials")   # v7.116 · 6bu.4: 21 nueves pasan el tope al mes (₡50,000,000): no se guarda y queda lo de antes
           await poner(pg,'#sEss',N21,modo); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(400)
@@ -82,6 +83,7 @@ async def main():
           res[f'{modo}_{W}']=r
           assert e0==antes and aviso==NUM_BIG and sigue,r   # v7.116 · 6bu.4 y 6bu.2 c (antes: e0==1e21)
           assert sin_e(campo_aj) and sin_e(campo),r
+          assert antes==650000 and campo_aj.replace(',','')=='650000' and campo.replace(',','')=='650000',r   # v7.116 · 6bu.4: los dos campos muestran lo guardado (no vacío, no los 21 nueves)
           assert e1==antes and e2==antes,r   # v7.116 · 6bu.4: lo de antes se queda (antes: 1e21)
           allerr+=errs; await ctx.close()
       R['basico']=res
