@@ -5905,15 +5905,15 @@ Son las reglas de 6bq.3, 6br.2 y 6at.1, que ya estaban escritas, en cinco lugare
 - Cuando estuvo 300 ms a la vista, se borra.
 - Un logro que ya se vio y solo esperaba su vuelta (6bq.3) no sale después de recargar: ya se vio.
 - Si el logro dejó de estar ganado (Deshacer, «Borrar todo»), no sale; es la regla de `toast()` de 6at.1.
-- **Dónde se guarda (decisión de App, 116-Q32):** una clave de este teléfono, por ejemplo `S.achWait`, con la lista de `id` de logros. Va fuera de `SH_KEYS` (no viaja a otro teléfono), como `S.tourStep`. Al abrir, se limpia: quedan solo los `id` que existen y están en `S.earned`, sin repetidos; lo demás se descarta sin error. **No va en el archivo de respaldo:** hoy el archivo es `{...S}`, así que se quita al exportar. Restaurar un archivo que la trae (hecho a mano o de otra versión) la deja vacía: lo que esperaba en otro momento no sale después de restaurar.
+- **Dónde se guarda (decisión de App, 116-Q32):** una clave de este teléfono, `S.achWait` (ese nombre exacto: las pruebas lo leen; 116-Q39), con la lista de `id` de logros. Va fuera de `SH_KEYS` (no viaja a otro teléfono), como `S.tourStep`. Al abrir, se limpia: quedan solo los `id` que existen y están en `S.earned`, sin repetidos; lo demás se descarta sin error. **No va en el archivo de respaldo:** hoy el archivo es `{...S}`, así que se quita al exportar. Restaurar un archivo que la trae (hecho a mano o de otra versión) la deja vacía: lo que esperaba en otro momento no sale después de restaurar.
 - **Prueba:**
   - con una hoja abierta, ganar «Primer pago anotado» y recargar sin cerrarla. Al abrir, «Logro nuevo: Primer pago anotado» sale una vez y queda 300 ms o más a la vista; al recargar otra vez, ya no sale. Con la v7.115 no sale nunca;
-  - lo mismo con el recorrido abierto: sale al terminarlo;
+  - lo mismo con el recorrido abierto: sale al terminarlo. Si al recargar el recorrido no vuelve a abrirse (la v7.115 no lo vuelve a abrir), sale al abrir, como con la hoja (116-Q39);
   - **controles:**
     - con un logro que ya se vio entero, recargar no lo saca otra vez;
     - con `achWait` roto en lo guardado (texto, `null`, un `id` que no existe, uno que no está ganado), la app abre sin errores de consola y sin aviso;
     - el otro teléfono (`synctest.py`) no recibe la clave;
-    - **exportar y restaurar:** con un logro esperando (hoja abierta), «Exportar» da un archivo sin `achWait`. Restaurar un archivo con `achWait: ["pay1"]` y `pay1` en `earned` deja `achWait` vacío y no saca «Logro nuevo». Con la v7.115 no hay clave, así que estos controles pasan solos: lo que falla con la v7.115 es el caso de recargar.
+    - **exportar y restaurar:** con un logro esperando (hoja abierta), «Exportar» da un archivo sin `achWait`. Restaurar un archivo con `achWait: ["pay1"]` y `pay1` en `earned` deja `achWait` vacío y no saca «Logro nuevo». Con la v7.115, «Exportar sin `achWait`» y «no saca Logro nuevo» pasan solos (controles); «restaurar deja `achWait` vacío» falla, porque la v7.115 se queda con lo que trae el archivo, así que es caso (116-Q39). También falla el caso de recargar.
 
 **(d) `startTour` sin pasos no toca el aviso.**
 - **Hoy.** `startTour` quita el aviso que esté a la vista y lo pasa a `toastLater` antes de saber si hay pasos (`if(!tourL.length)return`). Si no hay ninguno, el recorrido no empieza, pero el aviso ya se fue. Además se queda en `toastLater`, que solo se vacía al terminar otro recorrido: sale mucho después, fuera de lugar, o nunca.
@@ -6467,6 +6467,7 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
   - 6bu.9 con un interés ya anotado: «`simulate` manda». En Armá tu plan, «lo que se debe» sale de `simulate(wizAll())`, con lo que eso cuente; en «Cuánto pago al mes», de los saldos de `monthPayments` (8e.5). En los escenarios al azar con un pago ya anotado, la prueba comprueba lo que no depende del modelo: con el monto recortado `simulate` termina en el mes 1 y con ₡1 menos no.
   - `S.startAt` en Armá tu plan se escribe al terminar el plan, cuando la deuda entra en `S.debts` (6bu.18).
   - La póliza no tiene un borde exacto de ₡50,000,000 si la cuota no lo supera: el borde que se prueba es póliza = cuota − ₡1 (₡214,999 con ₡215,000).
+- **116-Q39 (App, 14 nov, dudas del que escribió las pruebas de 6bx y 6by).** La clave de los logros que esperan es `S.achWait`, con ese nombre. Restaurar un archivo con `achWait` la deja vacía, y eso falla con la v7.115: es caso, no control. Recargar con el recorrido abierto vale de las dos maneras (que vuelva o no), siempre que el logro salga una vez. En el caso 14 de 6by, los pagos al Banco Azul son los de `dirigida2.py` de la revisión (₡5,000 con «Ya pagué» y ₡5,000 de extra). En el caso 10, se parte sin nada anotado. «N2 pagada este mes» en la excepción de F4 (8e.1 B) es una N2 con un pago normal (no extra) este mes. `extras_azar.py` suma la salida `nums=`, que solo mide (6by.4 punto 5).
 
 ### 6bu.14 · Registro de lo decidido (13 nov)
 
