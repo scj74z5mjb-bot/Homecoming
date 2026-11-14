@@ -1,0 +1,10 @@
+/* spec 6v8.10 · Términos y privacidad. 51-legal.js pone la línea .lg-onb (lleva también .onb-priv: misma letra, color y orden que la
+   frase de la privacidad), la fila de Ajustes (una .door como las demás) y la hoja. */
+/* la línea, 4 px debajo de la frase de la privacidad (maqueta) */
+body.onb-barrio #view section.onb-barrio .onb-priv.lg-onb{margin-top:4px}
+#view .lg-onb a{color:inherit;text-decoration:underline;text-underline-offset:2px;padding:13px 0;-webkit-tap-highlight-color:transparent}  /* el relleno da 44 px de toque sin mover el renglón */
+/* la hoja: las tres frases con 10 px entre ellas, como la maqueta; el pie en la letra de ayuda */
+#sheet .lg-p{margin:10px 0 0}
+#sheet h3+.lg-p{margin-top:12px}
+#sheet .lg-leer:first-of-type{margin-top:20px}
+#sheet .lg-ver{margin-top:12px}
