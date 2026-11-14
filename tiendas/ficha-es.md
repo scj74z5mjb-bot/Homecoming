@@ -1,4 +1,4 @@
-# Ficha de tienda en español (BORRADOR: espera el sí de Wil)
+# Ficha de tienda en español (APROBADA por Wil en tarjeta, 14 nov 2026 08:00:31Z)
 
 Cada campo va entre `<<<` y `>>>`. `tiendas/herramientas/revisar.py` cuenta los caracteres y busca palabras prohibidas.
 
