@@ -45,6 +45,25 @@ chk(m is not None, 'no encontre remindersICS')
 titulos = re.findall(r'title=(t\([^;]*?\))[,;]', cuerpo)
 chk(sorted(set(titulos)) == ["t('rem_pay_title')", "t('rem_title',{name:d.name})"], f'el titulo del calendario cambio: {titulos}')
 chk(all(x in ("'SUMMARY:'+icsEsc(title)",) for x in re.findall(r"'SUMMARY:'\+[^,]*", cuerpo)), 'el SUMMARY del calendario cambio')
+# 9 y 10 (spec 6v8.11 g, S2): lo que el servidor del calendario guarda. Se lee de la misma copia: ../servidor/calendario.mjs y ../app/privacidad.html
+_raiz = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), '..')
+_cal, _pol = os.path.join(_raiz, 'servidor', 'calendario.mjs'), os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'privacidad.html')
+cal = open(_cal, encoding='utf-8').read() if os.path.exists(_cal) else ''
+pol = re.sub(r'<[^>]+>', '', open(_pol, encoding='utf-8').read()) if os.path.exists(_pol) else ''
+chk(cal and pol, 'no encontre servidor/calendario.mjs o app/privacidad.html junto a la app')
+# 9. Los días sin uso: si el servidor borra solo, la política dice el mismo número; si la política lo dice, el servidor lo hace
+m = re.search(r'diasSinUso:\s*(\d+)', cal); n_srv = m.group(1) if m else None
+m = re.search(r'(\d+) días sin que', pol); n_pol = m.group(1) if m else None
+chk(n_srv == n_pol, f'días sin uso: el servidor dice {n_srv}, la política dice {n_pol}')
+if n_srv: chk(re.search(r'tienda\.del\(k\)', cal) and 'r.data.u < limite' in cal, 'el servidor ya no borra los calendarios sin uso')
+# 10. El IP: el servidor solo guarda su huella, la borra a más tardar al día siguiente, y la política lo dice
+usa_ip = re.search(r'\bop\.ip\b|\bcontext\.ip\b|\bip\b', cal)
+if usa_ip:
+    usos = [l.strip() for l in cal.split('\n') if re.search(r'\bip\b', l) and not l.strip().startswith('//')]
+    raros = [u for u in usos if not re.search(r"huella\('ip:' \+ \(ip \|\| 'sin-ip'\)\)|async function hayCupo\(tienda, ip, ahora\)|hayCupo\(tienda, op\.ip, ahora\)", u)]
+    chk(not raros, f'el servidor usa el IP fuera de la huella: {raros}')
+    chk("for (const k of await tienda.list('n/h/')) if (k.slice(4, 17) < hh) await tienda.del(k);" in cal and "schedule: '@daily'" in open(os.path.join(_raiz, 'netlify', 'functions', 'cal-limpiar.mjs'), encoding='utf-8').read(), 'las huellas del IP ya no se borran cada día')
+chk(bool(usa_ip) == ('huella de tu IP' in pol), 'la política y el servidor no dicen lo mismo de la huella del IP')
 if fallas:
     print('FALLA:'); [print(' -', f) for f in fallas]; sys.exit(1)
-print('OK: la politica coincide con el codigo (8 grupos de comprobaciones)')
+print('OK: la politica coincide con el codigo (10 grupos de comprobaciones)')
