@@ -6917,7 +6917,7 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
 
 /* v8 · v8/js/18-camino.js */
 /* spec 6v8.1 fila 31 (PASE fila 31, P045) · Deudas, «El camino a casa». Port de la maqueta aprobada (tanda5/reacomodo-deudas/reac.js,
-   la parte «camino», con lo que Wil votó el 14 nov 03:06Z: orden de «Tu lista» y plegado). No escribe cifras: mueve los nodos que la app
+   la parte «camino», con lo que Wil votó el 14 nov 03:06Z: orden de «Tu lista» y plegado). No escribe cifras: mueve (o copia) los nodos que la app
    ya dibujó. Frases: plan_split_h y wz5_month_l de la app, y dos claves nuevas: rc_month_amt («Este mes {amt}», el texto que se ve no
    cambia; antes eran dos pedazos) y rc_see_other («Ver las otras {n}», aprobada).
    · paradas en el orden de «Tu lista» de Progreso (tlData().live: la que termina antes, primero); las que ya están en ₡0, arriba;
@@ -6965,16 +6965,17 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
     const ceros = S.debts.filter(d => !(d.balance > .005)).map(d => d.id);
     const ids = [...ceros, ...ord, ...Object.keys(porId)].filter((id, i, a) => porId[id] && a.indexOf(id) === i);
     ids.forEach(id => dl.appendChild(porId[id]));
-    // 2 · lo que va este mes a cada una: las filas de «Cuánto va a cada deuda este mes», movidas
+    // 2 · lo que va este mes a cada una: la línea de su fila de «Cuánto va a cada deuda este mes», copiada tal cual (el bloque queda en la página,
+    //     escondido, con sus filas enteras: las pruebas viejas lo siguen leyendo y nada cambia en lo que se ve)
     const sp = q('#splitCard', v);
     ids.forEach(id => {
       const f = porId[id], rb = f.matches('.row-btn') ? f : q('.row-btn', f); if (!rb) return;
       const d = S.debts.find(z => z.id === id);
       const x = sp && q('.wz-row[data-id="' + CSS.escape(id) + '"]', sp);
       if (x) {
-        const nm = q('.name', rb), sm = q('small', nm), sm2 = q('small', x), st = q('strong', x);
+        const nm = q('.name', rb), sm = q('small', nm), sm2 = q('small', x) && q('small', x).cloneNode(true), st = q('strong', x) && q('strong', x).cloneNode(true);
         if (sm && sm2) { fuera(sm); sm2.removeAttribute('style'); sm2.classList.add('rc-linea-chica'); nm.appendChild(sm2); }
-        if (st && sm2) { // «Este mes ₡140,000 ·» primero: una sola frase del diccionario con la cifra de la fila, movida
+        if (st && sm2) { // «Este mes ₡140,000 ·» primero: una sola frase del diccionario con la cifra de la fila, copiada
           const s = document.createElement('span'); s.className = 'pt rc-este-mes'; const [a, b] = t('rc_month_amt', { amt: '\u0001' }).split('\u0001');
           const pt = document.createElement('span'); pt.className = 'rc-pt'; pt.textContent = ' ·';
           s.append(a || '', st, b || '', pt); sm2.prepend(s, ' '); }
@@ -7050,6 +7051,28 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   (window.__v8runs = window.__v8runs || []).push(run);
   new MutationObserver(() => { const pc = q('#view #planCard'); if (pc && !pc.dataset.rc) run(); }).observe(document.body, { childList: true, subtree: true });
   run();
+})();
+
+/* v8 · v8/js/19-cuotas-pagado.js */
+/* spec 6v8.1 fila 32 (PASE fila 32, Wil 14 nov 07:05:16Z: «Una parada y la hoja dice pagado») · en la hoja «Tus cuotas», la fila de una compra
+   cuya cuota de este mes ya está anotada dice «pagado el N» (paid_on, con el día del pago anotado) en vez de «toca pagar el N». Sin pagar, como
+   antes (cuoRow de la app). Lo pagado sale de monthPayments() (paid), igual que Hoy y el paso 5. Sin texto nuevo; ninguna cifra cambia. */
+(function () {
+  if (typeof shCuotas !== 'function' || typeof monthPayments !== 'function') return;
+  const antes = shCuotas;
+  window.__v8CuoPagado = true; // las pruebas lo apagan con MUTANTE
+  shCuotas = function () {
+    const r = antes.apply(this, arguments);
+    if (!window.__v8CuoPagado) return r;
+    const lista = document.querySelector('#sheet #cuoList'); if (!lista) return r;
+    const mp = monthPayments();
+    lista.querySelectorAll('[data-action=dhist][data-id]').forEach(b => {
+      const d = S.debts.find(x => x.id === b.dataset.id), x = mp.find(y => y.d && y.d.id === b.dataset.id), sm = b.querySelector('.name>small');
+      if (!d || !x || !x.paid || !x.paid.date || !sm || !(d.balance > .005)) return;
+      sm.innerHTML = `${t('cuo_row', { cuota: money(minUp(d)), n: cuoLeft(d) })} · ${t('paid_on', { day: ordDay(new Date(x.paid.date + 'T12:00').getDate()) })}`;
+    });
+    return r;
+  };
 })();
 /*v8:js:fin*/
 </script>
