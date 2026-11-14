@@ -619,7 +619,10 @@ async def caso_azar(b):
                         cuenta['con_6bh3_en_ref6bh'] += 1 if R6['modelo'] else 0
                     keys = ('deudas', 'deudas_ok', 'total', 'cajitas', 'hoy', 'foco')
                     cf = lambda k_, x: (x[len('tu próximo pago'):] if x[:len('tu próximo pago')].casefold() == 'tu próximo pago' else x) if k_ == 'foco' and isinstance(x, str) else x   # v7.94 · spec 6al.1: solo el rótulo «Tu próximo pago» cambia de mayúsculas (revisor, hallazgo 6: el resto se compara tal cual)
-                    if not toca_6bh3(e, a['F'], v['F']) and (any(cf(k_, a[k_]) != cf(k_, v[k_]) for k_ in keys) or a['F']['filas'] != v['F']['filas']):
+                    # v7.116 · spec 6bw.4 (opción 13, aprobado por Wil): el rótulo de la fila de deudas pagadas pasa de «Pagadas este mes ✓» a «Pagadas ✓».
+                    # Solo se pone al día la copia de la v7.92 (y solo ese rótulo, al principio de la fila); lo que dice la app se compara tal cual.
+                    al_dia = lambda k_, x: [('Pagadas ✓' + y[len('Pagadas este mes ✓'):]) if isinstance(y, str) and y.startswith('Pagadas este mes ✓') else y for y in x] if k_ == 'deudas' and isinstance(x, list) else x
+                    if not toca_6bh3(e, a['F'], v['F']) and (any(cf(k_, a[k_]) != cf(k_, al_dia(k_, v[k_])) for k_ in keys) or a['F']['filas'] != v['F']['filas']):
                         malos['igual_v792_sin_de_mas'].append(tag)
                         if len(ejemplos) < 14:
                             ejemplos.append({**tag, 'app': {k_: a[k_] for k_ in keys}, 'v792': {k_: v[k_] for k_ in keys}})
