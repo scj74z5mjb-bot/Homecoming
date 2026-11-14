@@ -41,7 +41,7 @@ TX = {
            'ct_mn1n_b': 'Add your essentials and we will tell you what is left of the month and per day. Your emergency savings are in Progress.',   # v7.66.1 · spec 6p.6; v7.83.1 · spec 6z.3: «está en Progreso.»
            'ing_month': 'Each month', 'ing_agui': 'Aguinaldo', 'ing_agui_when': 'arrives in December', 'ing_quin': 'If you are paid twice a month, add both.',
            'ing_sug_h': 'With your aguinaldo, I suggest', 'ing_sug_fund': 'To your savings', 'ing_sug_debt': 'To {name}', 'ing_sug_you': 'For you',
-           'f_salary': 'What comes in each month', 'f_payday': 'Payday', 'agui_amount': 'Aguinaldo amount', 'r_change': 'Change', 'save': 'Save',
+           'f_salary': 'Money in each month', 'f_payday': 'Payday', 'agui_amount': 'Aguinaldo amount', 'r_change': 'Change', 'save': 'Save',
            'eb_until': 'Until payday', 'mn_left_eb': 'What you have left', 'brk_income': 'Monthly income', 'set_leave_q': 'Leave without saving?',
            'f_hours_w': 'Hours you work a week'},
 }

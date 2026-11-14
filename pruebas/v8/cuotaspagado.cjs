@@ -28,7 +28,7 @@ const LEER = () => { closeSheet && closeSheet(); shCuotas();
       fuera: sm.scrollWidth > sm.clientWidth + 1 || r.right > caja.right + 1 || r.right > innerWidth };
   }); };
 const ORD = (n, lang) => lang === 'es' ? String(n) : n + (['th', 'st', 'nd', 'rd'][((n % 100) > 20 || (n % 100) < 10) ? n % 10 < 4 ? n % 10 : 0 : 0]);
-const FRASE = { es: { pagado: d => `pagado el ${d}`, toca: d => `toca pagar el ${d}` }, en: { pagado: d => `paid on the ${d}`, toca: d => `due on the ${d}` } };
+const FRASE = { es: { pagado: d => `pagado el ${d}`, toca: d => `toca pagar el ${d}` }, en: { pagado: d => `paid on the ${d}`, toca: d => `due the ${d}` } };
 function revisar(caso, filas, lang, sinPago) {
   ok(filas.length === 4, `${caso}: la hoja tiene ${filas.length} filas, se esperaban 4`);
   for (const f of filas) {

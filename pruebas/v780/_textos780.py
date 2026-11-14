@@ -77,7 +77,7 @@ CAMBIAN_EN = {
 # 6ad.5 (v7.87, «anotar gratis»; regla 7): los otros textos que cambian y el nuevo, copiados tal cual de la tabla del spec. pp_off_1 está arriba, en CAMBIAN.
 CAMBIAN_6AD_ES = {
     'pf_row': 'Presupuesto por grupo',                                        # antes «Anotá lo que gastás»
-    'pp_off_price': 'US$4,99 al mes o US$29,99 al año. En la beta es gratis.',  # antes «Precio en colones: por definir»
+    'pp_off_price': 'US$4.99 al mes o US$29.99 al año. En la beta es gratis.',  # antes «Precio en colones: por definir»
     'pp_off_t': 'Presupuesto PRO',                                            # «(igual)»
 }
 CAMBIAN_6AD_EN = {

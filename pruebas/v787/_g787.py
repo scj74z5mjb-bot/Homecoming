@@ -29,7 +29,7 @@ from _rev780 import aplicar_estado  # noqa: E402
 TEXTOS_6AD5 = {
     'pf_row': ('Presupuesto por grupo', 'Budget by group'),
     'pp_off_1': ('Repartí lo básico en grupos y mirá cuánto te queda en cada uno.', "Split your basics into groups and see what's left in each."),
-    'pp_off_price': ('US$4,99 al mes o US$29,99 al año. En la beta es gratis.', 'US$4.99 a month or US$29.99 a year. Free during the beta.'),
+    'pp_off_price': ('US$4.99 al mes o US$29.99 al año. En la beta es gratis.', 'US$4.99 a month or US$29.99 a year. Free during the beta.'),
     'bg_all_row': ('Lo que anotaste', 'What you logged'),
     'pp_off_t': ('Presupuesto PRO', 'PRO budget'),   # «(igual)»
 }

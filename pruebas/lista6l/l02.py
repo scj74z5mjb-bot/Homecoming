@@ -1,5 +1,5 @@
 """l02 · arreglo 2 (spec 6l S), los bordes que nombra el plan: en inglés («30th», no «31st») y en febrero (28).
-(a) 2 de noviembre de 2026 en inglés: las filas de Deudas dicen «due on the 30th» y la hoja «Day the payment is due 30th»; nada dice «31st».
+(a) 2 de noviembre de 2026 en inglés: las filas de Deudas dicen «due the 30th» y la hoja «Day the payment is due 30th»; nada dice «31st».
 (b) 2 de febrero de 2027 en español (28 días): una deuda del 31 y otra del 30 dicen 28 en las filas, la hoja y Hoy; nada dice 29, 30 ni 31 como día."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _comun import *
@@ -35,7 +35,7 @@ async def caso(nueva):
     R['en_dicen_31'] = {k: m31(v) for k, v in L.items() if m31(v)}
     R['ok_en_nada_dice_31st'] = not R['en_dicen_31']
     filas = dict(await filas_deudas(pg)); R['en_filas'] = filas
-    R['ok_en_filas_30th'] = all('due on the 30th' in filas.get(d['name'], '') for d in DEUDAS)   # v7.64 · las filas están en la lista (6m.4 d)
+    R['ok_en_filas_30th'] = all('due the 30th' in filas.get(d['name'], '') for d in DEUDAS)   # v7.64 · las filas están en la lista (6m.4 d)
     R['ok_en_deudas_solo_en_lista'] = await en_lista(pg) and await sin_carrusel(pg) and all(n in filas for n in ('Blue Loan', 'Red Card'))   # v7.114 · spec 6bq.5b 1 (M1): sin las tarjetas del carrusel
     R['ok_en_hojas_30th'] = all(re.search(r'Day the payment is due\s*30th', L['hoja_' + d['id']]) for d in DEUDAS)
     R['errores_a'] = errs; await ctx.close()

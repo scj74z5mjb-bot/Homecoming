@@ -292,7 +292,7 @@ D3 = [
     ('wi_job_zero', ('^', 'Sin ingreso y sin ahorro'), ('!in', 'salary')),
     ('wi_raise_pct', None, ('==', 'Increase (%)')),
     ('ct_debts2one_b', ('in', 'si te entra más'), ('in', 'if more comes in')),
-    ('f_salary', None, ('==', 'What comes in each month')),
+    ('f_salary', None, ('==', 'Money in each month')),
 ]
 D3_FUERA = ('te pagan', 'te paguen', 'Me sube el salario', 'Pierdo el trabajo', 'Sin salario', 'de tu salario', 'te sube el salario')
 

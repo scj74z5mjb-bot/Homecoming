@@ -261,7 +261,7 @@ async def main():
     # (b) hoja de Deudas el 10 de octubre: Tele, ₡15,000, falta 1, día 5, sin anotar → termina este mes en todas partes; el .ics no la avisa. En español y en inglés
     # unión con el carril 1: la lista del mes vive en su hoja (Hoy A, shMonth) y la fila dice «toca pagar el 5» (G0)
     for lang,linea,aviso,lista,rotulo in [('es','Te faltan ₡15,000. Termina en octubre de 2026.','Tele: última cuota este mes. Desde noviembre te quedan ₡15,000 más al mes.','toca pagar el 5','¿Cuántas cuotas faltan, contando la de este mes?'),
-                                   ('en','You still owe ₡15,000. It ends in October 2026.','Tele: last installment this month. From November on you have ₡15,000 more a month.','due on the 5th',"How many installments are left, counting this month's?")]:
+                                   ('en','You still owe ₡15,000. It ends in October 2026.','Tele: last installment this month. From November on you have ₡15,000 more a month.','due the 5th',"How many installments are left, counting this month's?")]:
       ctx,pg,errs=await nueva(390,844,lang,clock='2026-10-10T10:00:00-06:00')
       await pg.evaluate("S.debts=[{id:'t1',name:'Tarjeta',type:'card',balance:300000,apr:36,min:15000,due:15,ins:0}];S.payments=[];S.budget=25000;S.planDone=true;save();tab='debts';render()"); await pg.wait_for_timeout(250)
       await pg.click('#view .add[data-action=edit]'); await pg.wait_for_timeout(400)

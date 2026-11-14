@@ -904,7 +904,7 @@ CAJITAS_QUITADAS = ('Ahorro de emergencia', 'Emergency fund', 'Se va primero', '
 YP_TITULO = re.compile(r'^(¿Ya pagaste|Did you pay)')
 YP_BOTONES = ('Sí', 'Recordame', 'Todavía no', 'Yes', 'Remind me', 'Not yet')
 PCT_PAGADO = re.compile(r'^\d+% (pagado|paid)$')
-TOCA = re.compile(r'(toca pagar el \d+|due on the \d+\w*)$')
+TOCA = re.compile(r'(toca pagar el \d+|due the \d+\w*)$')
 VISTAS = ('Ver todas en lista', 'Ver de a una', 'See all as a list', 'See one at a time')
 
 

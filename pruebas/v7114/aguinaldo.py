@@ -51,7 +51,7 @@ T = {
     'es': {'brk': 'Te llega al mes', 'fila_agui': 'Aguinaldo', 'sug_h': 'Con tu aguinaldo, te sugiero', 'fund': 'A tu ahorro', 'debt': 'A {name}',
            'you': 'Para vos', 'month': 'Cada mes', 'payday': 'Día de pago', 'set_row': 'Lo que te llega al mes', 'edit': 'Cambiar'},
     'en': {'brk': 'Monthly income', 'fila_agui': 'Aguinaldo', 'sug_h': 'With your aguinaldo, I suggest', 'fund': 'To your savings', 'debt': 'To {name}',
-           'you': 'For you', 'month': 'Each month', 'payday': 'Payday', 'set_row': 'What comes in each month', 'edit': 'Change'},
+           'you': 'For you', 'month': 'Each month', 'payday': 'Payday', 'set_row': 'Money in each month', 'edit': 'Change'},
 }
 
 

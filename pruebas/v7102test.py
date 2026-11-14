@@ -161,7 +161,7 @@ CAMBIOS_DESPUES = {
               'en': 'On payday, after the basics and your debts, set your savings aside before spending on anything else. Even a little.'},
     # 6bh.5 (v7.109, spec 27e588b2, Wilmer 6 nov 18:31:49Z: «si a los 9»): K005, el inglés de 6t.4 y 6t.6. «El español no cambia»:
     # 'es': None pide el español igual al de la referencia
-    'pa_q': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'Is that everything for {name} this month?'},
+    'pa_q': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'Is that all for {name} this month?'},
     'pa_plan': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'Planned'},
     'pa_paid': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': 'Paid'},
     'pa_yes': {'spec': '6bh.5 (v7.109, K005)', 'es': None, 'en': "Yes, that's it"},

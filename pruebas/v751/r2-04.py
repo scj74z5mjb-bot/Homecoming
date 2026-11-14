@@ -73,10 +73,10 @@ async def main():
     assert R['feb_bisiesto']['filas']==['toca pagar el 29','toca pagar el 29'] and R['feb_bisiesto']['focus'].startswith('Toca pagar el 29 de febrero.'),R['feb_bisiesto']   # v7.93 · spec 6ak.3
     allerr+=errs; await ctx.close()
 
-    # 4 · en inglés el ordinal sale del día acotado: «due on the 28th», no «31st»
+    # 4 · en inglés el ordinal sale del día acotado: «due the 28th», no «31st»
     ctx,pg,errs=await nueva('2027-02-10T10:00:00-06:00',(31,),lang='en')
     R['feb_en']=await hoy(pg)
-    assert R['feb_en']['filas']==['due on the 28th'] and R['feb_en']['focus'].startswith('Due on February 28th.'),R['feb_en']   # v7.93 · spec 6ak.3
+    assert R['feb_en']['filas']==['due the 28th'] and R['feb_en']['focus'].startswith('Due on February 28th.'),R['feb_en']   # v7.93 · spec 6ak.3
     allerr+=errs; await ctx.close()
 
     # 5 · control: en un mes de 31 días no se recorta nada, y los días del 1 al 28 siguen igual

@@ -27,7 +27,7 @@
 #   r16  el consejo del día va debajo del ahorro (v7.64: ya no está en Tu plata; va al final de Hoy, 6m.1 j)
 #   r17  recorrido, paso 2: «Tu mes» y «Lo que te llega, menos lo que sale, es lo que te queda.»; ilumina la lista (no el número de arriba);
 #        a 390 × 844 las 5 filas y el total dentro del marco (390, 360, 320 × 568; ES y EN)
-#   r18  inglés: «Your month» una vez; «What comes in each month» en la fila, el recibo de Hoy y la hoja del ingreso; sin «Take-home pay» ni «When you get paid»
+#   r18  inglés: «Your month» una vez; «Money in each month» en la fila, el recibo de Hoy y la hoja del ingreso; sin «Take-home pay» ni «When you get paid»
 #   r19  320 px (día y noche, ES y EN): nada se sale de la lista ni de la pantalla, ninguna palabra partida, «emergencia» entera
 #   r20  R6 a solo «sin deudas con saldo»: con una deuda en ₡0 y dos con saldo, «Tus deudas» en dos filas (v7.70.2, 6t.1: «Pagado ✓» ₡50,000 y «Por pagar» ₡470,000; antes «Pagadas 1 de 3», 6n.4 a) y 41,292 en todas partes
 #   r21  R6 a: «Pagadas este mes ✓» solo si lo pagado llega al pago al mes: ₡470,000 (más que los mínimos, menos que el plan) va sin ✓; 91,292
@@ -277,10 +277,10 @@ return {N,nodos,dinero,lista,titulo,filas,total,tarjeta,tarjetaArriba,numArriba,
 ROWS_ES = ['Te llega al mes', 'Lo básico', 'Tus deudas', 'Ahorro de emergencia', 'Gastos del año']
 FONDO_RE = r'^(Ahorro de emergencia|Emergency savings)$'
 DEUDAS_RE = r'^(Tus deudas|Your debts)$'
-INGRESO_RE = r'^(Te llega al mes|What comes in each month|Monthly income)$'
+INGRESO_RE = r'^(Te llega al mes|Money in each month|Monthly income)$'
 # las filas del recibo de Hoy (6l R: «No entra: nombres nuevos en el recibo»; en inglés solo cambia la primera)
 RECIBO_ES = ['Te llega al mes', 'Lo básico (tu cálculo)', 'Pago a deudas', 'Ahorro', 'Gastos del año (una parte cada mes)']
-RECIBO_EN = ['What comes in each month', 'Essentials (your estimate)', 'Debt payments', 'Savings', 'Yearly costs (a share each month)']
+RECIBO_EN = ['Money in each month', 'Essentials (your estimate)', 'Debt payments', 'Savings', 'Yearly costs (a share each month)']
 PRE = []   # lo que no se pudo preparar en el caso que corre (lo llena nueva())
 
 
@@ -353,7 +353,7 @@ async def fila(pg, regex):
 async def leer_lista(pg):
     """la lista de Tu plata: filas (etiqueta, subtítulo, monto) y el total; ingreso − filas"""
     return await pg.evaluate("""(()=>{const L=__rt.lista();const fs=__rt.filas(L).map(f=>({label:f.label,sub:f.sub,monto:f.monto,texto:f.texto}));const T=__rt.total(L);
-      const ing=fs.find(f=>/^(Te llega al mes|What comes in each month|Monthly income)$/i.test(f.label));
+      const ing=fs.find(f=>/^(Te llega al mes|Money in each month|Monthly income)$/i.test(f.label));
       const resta=ing&&ing.monto!=null?fs.filter(f=>f!==ing).reduce((a,f)=>a-(f.monto==null?0:Math.abs(f.monto)),ing.monto):null;
       return {titulo:__rt.titulo(L),filas:fs,ingreso:ing?ing.monto:null,resta,total:T?T.valor:null,totalTexto:T?T.texto:null,arriba:__rt.arriba(),signos:__rt.signos(L)};})()""")
 
@@ -958,7 +958,7 @@ async def r17(nueva):
         ok_d = await tocar(pg, "document.querySelector('#view [data-action=tour], .brand-bar [data-action=tour]')", 'tour', 1500)
         if ok_d:
             await pg.click('#tourNext'); await quieto(pg, 500, 6000)
-        q = await pg.evaluate("""(()=>{const box=__rt.caja,L=__rt.lista(),eb=L?L.querySelector('.eyebrow,h2,h3'):null,fs=__rt.filas(L),f=fs.find(f=>/^(Te llega al mes|What comes in each month|Monthly income)$/i.test(f.label)),T=__rt.total(L);
+        q = await pg.evaluate("""(()=>{const box=__rt.caja,L=__rt.lista(),eb=L?L.querySelector('.eyebrow,h2,h3'):null,fs=__rt.filas(L),f=fs.find(f=>/^(Te llega al mes|Money in each month|Monthly income)$/i.test(f.label)),T=__rt.total(L);
           const lit=typeof tourEl==='function'?tourEl():null;
           const entera=!!lit&&!!L&&(lit===L||(L.contains(lit)&&lit.contains(eb)&&fs.length>0&&fs.every(x=>lit.contains(x.el))));
           return {t:__rt.N((document.getElementById('tourT')||{}).textContent),b:__rt.N((document.getElementById('tourB')||{}).textContent),marco:__rt.marco(),lista:box(L),titulo:box(eb),ingreso:f?f.caja:null,
@@ -986,7 +986,7 @@ async def r17(nueva):
 # ---------- Inglés ----------
 async def r18(nueva):
     """(6l R, textos) En inglés: la lista se llama «Your month» (una sola vez en las 4 pestañas, sin distinguir mayúsculas; no cuenta «Your monthly»);
-       «What comes in each month» en la fila, en el recibo de Hoy (en lugar de «Take-home pay"; las otras filas del recibo, igual) y en la hoja del ingreso
+       «Money in each month» en la fila, en el recibo de Hoy (en lugar de «Take-home pay"; las otras filas del recibo, igual) y en la hoja del ingreso
        (en lugar de «Take-home pay a month»). «When you get paid» y «When you get paid, in this order» salen de la app como títulos («esos textos salen de la app»)."""
     e = BASE(lang='en'); ctx, pg, errs = await nueva(estado=e); R = {}
     textos = {}
@@ -1003,12 +1003,12 @@ async def r18(nueva):
     R['primera_fila'] = L['filas'][0]['label'] if L['filas'] else None
     R['ok_fila_monthly_income'] = R['primera_fila'] == 'Monthly income'   # v7.70, spec 6q.8 7 A
     rec = None   # spec 6l T6 opción A: el recibo de Hoy se quitó (antes ok_recibo_what_comes_in_each_month y ok_recibo_lo_demas_igual)
-    # la hoja del ingreso: desde la fila «What comes in each month» de «Your month» (antes, desde el «Change» del recibo)
+    # la hoja del ingreso: desde la fila «Money in each month» de «Your month» (antes, desde el «Change» del recibo)
     hj = None
     if await tocar(pg, "document.querySelector('#payOrder [data-f=sSal]')", 'ch'):
         hj = await pg.evaluate("__rt.hoja()")
     R['hoja_ingreso'] = hj and {'h3': hj['h3'], 'texto': hj['texto'][:100]}
-    R['ok_hoja_what_comes_in_each_month'] = bool(hj) and 'What comes in each month' in hj['texto'] and 'Take-home' not in hj['texto']
+    R['ok_hoja_what_comes_in_each_month'] = bool(hj) and 'Money in each month' in hj['texto'] and 'Take-home' not in hj['texto']
     await cerrar_hoja(pg)
     await ir(pg, 'savings')
     R['ok_sin_take_home_en_tu_plata_y_recibo'] = 'Take-home' not in await pg.evaluate("document.getElementById('view').textContent") and not any('Take-home' in (f['lab'] or '') for f in (rec or {}).get('filas', []))
@@ -1028,7 +1028,7 @@ async def r19(nueva):
             await ir(pg, 'savings')
             q = await pg.evaluate("""(()=>{const L=__rt.lista();if(!L)return null;const l=L.getBoundingClientRect(),fs=__rt.filas(L),T=__rt.total(L);
               const fuera=[...L.querySelectorAll('*')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>r.width>0&&(r.left<l.left-0.5||r.right>l.right+0.5||r.right>innerWidth+0.5)).map(([e])=>e.tagName+'.'+e.className+' '+__rt.N(e.textContent).slice(0,20));
-              return {filas:fs.length,total:!!T,ingreso:fs.some(f=>/^(Te llega al mes|What comes in each month|Monthly income)$/i.test(f.label)),fuera,partidas:__rt.partidas(L),ancho:document.documentElement.scrollWidth,vw:innerWidth}})()""")
+              return {filas:fs.length,total:!!T,ingreso:fs.some(f=>/^(Te llega al mes|Money in each month|Monthly income)$/i.test(f.label)),fuera,partidas:__rt.partidas(L),ancho:document.documentElement.scrollWidth,vw:innerWidth}})()""")
             R[k] = q
             R[f'ok_{k}_cinco_filas_y_total'] = bool(q) and q['filas'] == 5 and q['total'] and q['ingreso']
             R[f'ok_{k}_nada_se_sale'] = bool(q) and q['fuera'] == [] and q['ancho'] <= q['vw']

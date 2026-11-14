@@ -9,8 +9,8 @@ from _comun import *
 PALABRA = {'es': re.compile(r'\b(cuota|cuotas|mínimo|mínimos)\b', re.I), 'en': re.compile(r'\b(installment|installments|minimum|minimums)\b', re.I)}
 TXT = {'es': dict(nombre='Todas mis deudas', fila='₡150,000 al mes · 20% · toca pagar el 15', pagos='Tus pagos',
                   sub='Tus pagos ₡150,000 al mes', mas='₡20,000 más que tus pagos', dia='toca pagar el 15'),
-       'en': dict(nombre='All my debts', fila='₡150,000 a month · 20% · due on the 15th', pagos='Your payments',
-                  sub='Your payments ₡150,000 a month', mas='₡20,000 more than your payments', dia='due on the 15th')}
+       'en': dict(nombre='All my debts', fila='₡150,000 a month · 20% · due the 15th', pagos='Your payments',
+                  sub='Your payments ₡150,000 a month', mas='₡20,000 more than your payments', dia='due the 15th')}
 
 
 async def cambiar_mi_pago(pg, mas=None):
