@@ -1,0 +1,270 @@
+<title>Encuesta de la beta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: una columna de teléfono; arriba la decisión, en medio la encuesta tal como la ve quien prueba, abajo qué cambió. */
+:root{
+  --paper:#F6F1E7; --card:#FFFDF8; --ink:#252B3A; --muted:#5A6072; --line:#D9D1C2;
+  --cta:#304DB5; --cta-soft:#DBE5F1; --apricot:#F2A97E; --peach:#F8DCC8;
+  --new:#304DB5; --new-bg:#DBE5F1; --chg:#8A4A1F; --chg-bg:#F8DCC8;
+  --msg:#EFE9DD;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#1C2130; --card:#252C3C; --ink:#ECE7DC; --muted:#A9AEBD; --line:#3A4254;
+  --cta:#9DB5F5; --cta-soft:#2D3A5C; --apricot:#F2A97E; --peach:#4A3A32;
+  --new:#BFD0FA; --new-bg:#2D3A5C; --chg:#F8DCC8; --chg-bg:#5A4033; --msg:#20263A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1C2130; --card:#252C3C; --ink:#ECE7DC; --muted:#A9AEBD; --line:#3A4254;
+  --cta:#9DB5F5; --cta-soft:#2D3A5C; --apricot:#F2A97E; --peach:#4A3A32;
+  --new:#BFD0FA; --new-bg:#2D3A5C; --chg:#F8DCC8; --chg-bg:#5A4033; --msg:#20263A; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);margin:0}
+.wrap{max-width:640px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--serif);text-wrap:balance;margin:0}
+h1{font-size:2rem;line-height:1.15;font-weight:650}
+h2{font-size:1.375rem;line-height:1.2;font-weight:650}
+p{margin:0}
+.muted{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650}
+
+/* Decisión */
+.opts-dec{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.opt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.opt.rec{border:2px solid var(--cta)}
+.opt b{display:block}
+.opt .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--cta);margin-bottom:2px}
+
+/* Marcas */
+.mark{display:inline-block;font:700 .6875rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:4px 6px;vertical-align:2px;margin-left:6px}
+.mark.nuevo{background:var(--new-bg);color:var(--new)}
+.mark.cambia{background:var(--chg-bg);color:var(--chg)}
+body.nomarks .mark{display:none}
+.switch{display:flex;align-items:center;gap:10px;font-weight:600}
+.switch input{width:20px;height:20px;margin:0;accent-color:var(--cta)}
+
+/* La encuesta, tal como se ve */
+.phone{border:1px solid var(--line);border-radius:22px;background:var(--paper);padding:22px 16px 18px;display:flex;flex-direction:column;gap:14px}
+.phone h1{font-size:1.75rem}
+.aviso{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.aviso ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.aviso a{color:var(--cta)}
+fieldset{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px 4px;margin:0;min-width:0}
+legend{font-weight:650;padding:0 6px}
+.q{margin:0 0 14px;min-width:0}
+.q>span{display:block;font-weight:600;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:9px 13px;min-height:42px;cursor:pointer;background:var(--paper);max-width:100%}
+.ch input{margin:0;flex:none}
+.ch label:has(input:checked){background:var(--cta-soft);border-color:var(--cta);color:var(--cta)}
+textarea,input[type=number]{width:100%;font:16px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+textarea:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
+.btn{display:block;width:100%;font:650 17px var(--sans);border-radius:12px;padding:14px;min-height:50px;border:1px solid var(--cta);background:var(--cta);color:var(--card);cursor:pointer;text-align:center}
+.btn.soft{background:var(--cta-soft);color:var(--cta)}
+.hint{color:var(--muted);font-size:.9375rem}
+#status{font-weight:600;min-height:1.4em}
+.msgbox{border-radius:14px;background:var(--msg);border:1px solid var(--line);padding:12px 14px}
+.msgbox pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word;font:14px/1.5 var(--mono);color:var(--ink)}
+
+/* Cambios */
+.list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px}
+summary{font-weight:650;cursor:pointer}
+.tbl{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:.9375rem}
+td,th{text-align:left;vertical-align:top;padding:6px 8px;border-top:1px solid var(--line)}
+th{font-weight:650}
+.src{font-size:.875rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="stack">
+  <p class="eyebrow">Para que la apruebes · 14 nov</p>
+  <h1>Encuesta de la beta</h1>
+  <p class="muted">Arriba, lo que tenés que decidir. En medio, la encuesta: la podés llenar y ver qué te llegaría por WhatsApp.</p>
+</header>
+
+<section class="stack" aria-labelledby="h-dec">
+  <h2 id="h-dec">Lo que decidiste</h2>
+  <p>Quitaste las 3 preguntas de plata: cómo te pagan, si te rebajan préstamos y con qué banco. Ya no salen. Así el nombre de WhatsApp no viaja con datos de plata.</p>
+  <p><b>Te falta aprobar:</b> los textos marcados «nuevo» y «cambia». Apagá el interruptor de abajo para ver la encuesta limpia.</p>
+</section>
+
+<label class="switch"><input type="checkbox" id="showmarks" checked> Marcar lo nuevo y lo que cambia</label>
+
+<section aria-label="La encuesta, como la ve quien prueba" class="phone">
+  <h1>Cinco minutos para mejorar Homecoming</h1>
+  <div class="aviso" id="aviso">
+    <b>Antes de empezar <span class="mark nuevo">nuevo</span></b>
+    <ul>
+      <li>Nada es obligatorio. Si no contestás, la app funciona igual.</li>
+      <li>Tus respuestas me llegan por WhatsApp, con tu nombre y tu número.</li>
+      <li>Las leo solo yo, para mejorar la app. No las comparto con nadie.</li>
+      <li>Las borro cuando termine la beta. Si querés que las borre antes, escribime al mismo WhatsApp.</li>
+      <li>No escribás montos ni mandés capturas con tus números reales.</li>
+    </ul>
+    <a href="#politica" id="politica">Política de privacidad</a>
+  </div>
+  <form id="f" novalidate></form>
+  <button type="button" class="btn" id="send">Enviar por WhatsApp</button>
+  <button type="button" class="btn soft" id="copy">Copiar las respuestas</button>
+  <p id="status" role="status"></p>
+  <p class="hint">Se abre WhatsApp con tus respuestas ya escritas; vos las revisás y las mandás. Nada se envía sin que lo veás.</p>
+  <div class="msgbox" aria-live="polite">
+    <span class="eyebrow">Así te llega por WhatsApp (solo en esta página)</span>
+    <pre id="msg">Contestá algo arriba y acá aparece el mensaje.</pre>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="h-cambio">
+  <h2 id="h-cambio">Qué cambió y qué no</h2>
+  <ul class="list">
+    <li><b>Sale:</b> «¿Cada cuánto te pagan?», «¿Te rebajan algún préstamo…?» y «¿Con qué banco…?». Lo votaste vos. Cambia una regla del spec: U4 decía que «cómo te pagan» se quedaba.</li>
+    <li><b>Cambia:</b> el texto de arriba. El viejo decía «Si preferís que no, tocá Copiar». Ahora es un aviso con lo que pide la ley.</li>
+    <li><b>Cambia:</b> el ejemplo de «¿Algún número se vio mal…?» ahora dice «No pongás el monto».</li>
+    <li><b>Nuevo:</b> las 2 preguntas del nombre que ya estaban marcadas (P119) y una tercera: si cuesta decirlo. P119 pide las dos cosas.</li>
+    <li><b>Nuevo:</b> «¿Llevan la plata en pareja?». Lo pide el spec antes de la prueba de parejas. Sí o No, sin preguntar si tenés pareja.</li>
+    <li><b>Nuevo:</b> «¿Podemos citar algo de lo que escribiste?». Lo pide la narrativa para testimonios con permiso.</li>
+    <li><b>No cambia:</b> las otras 20 preguntas, los botones, los avisos, que va solo en español y que no se guarda nada en un servidor.</li>
+  </ul>
+  <details>
+    <summary>Qué pide la ley y dónde está</summary>
+    <p class="muted" style="margin-top:8px">Ley 8968, art. 5.1. Para un cuestionario, estas advertencias tienen que estar «en forma claramente legible».</p>
+    <div class="tbl"><table>
+      <tr><th>Pide</th><th>Dónde está</th></tr>
+      <tr><td>a) Que existe la base</td><td>«me llegan por WhatsApp»</td></tr>
+      <tr><td>b) Para qué</td><td>«para mejorar la app»</td></tr>
+      <tr><td>c) Quién la ve</td><td>«Las leo solo yo»</td></tr>
+      <tr><td>d) Si es obligatorio</td><td>«Nada es obligatorio»</td></tr>
+      <tr><td>e) Qué se hace con los datos</td><td>«No las comparto», «Las borro cuando termine la beta»</td></tr>
+      <tr><td>f) Qué pasa si no contesta</td><td>«la app funciona igual»</td></tr>
+      <tr><td>g) Sus derechos</td><td>«Si querés que las borre antes, escribime»</td></tr>
+      <tr><td>h) Quién es el responsable y su dirección</td><td>El enlace a la política. <b>Falta:</b> el hilo legal todavía te pregunta quién figura y con qué correo.</td></tr>
+    </table></div>
+  </details>
+</section>
+
+<section class="stack" aria-labelledby="h-falta">
+  <h2 id="h-falta">Falta antes de subir</h2>
+  <ul class="list">
+    <li>El enlace a la política: sale del hilo legal cuando apruebes quién figura.</li>
+    <li>2 de 11 funciones de la lista «¿Qué usaste?» no aparecen hoy en la v8 con ese nombre: «¿Te alcanza?» y «Álbum de stickers». Se ajustan con los nombres finales de la v8.</li>
+    <li>Que alguien que no la escribió la llene en 5 minutos o menos (spec U4, prueba 11). No comprobado.</li>
+    <li>Probarla en iPhone. No comprobado en iPhone.</li>
+  </ul>
+</section>
+
+<section class="stack" aria-labelledby="h-como">
+  <h2 id="h-como">Cómo llegué aquí</h2>
+  <p>Partí de la encuesta de beta-prueba, que es igual en la v8. Ninguna pregunta pedía montos. El riesgo era que el nombre viajaba junto con datos de plata. Yo había propuesto una caja con permiso; vos elegiste quitarlas. Es más seguro con la ley: el art. 9 no pone el consentimiento entre sus excepciones para datos sensibles.</p>
+  <p>Lo que queda pregunta por la app, no por tu plata. Duda: «¿Llevan la plata en pareja?» habla de la vida de la persona. Es leve, pero si preferís, sale también. Esto no es asesoría legal.</p>
+  <p class="src">Fuentes: Ley 8968, arts. 3.e, 5.1 y 9.1, texto vigente del SCIJ (Procuraduría General), copia del 15 oct en la carpeta legal. Fuente primaria oficial. La lectura del art. 9 sale de la nota legal del 15 oct y la comprobé en ese texto.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  /* Cada pregunta: k = nombre del campo, t = texto, ty = tipo, o = opciones, m = marca, lab = etiqueta en el mensaje */
+  var MAIN=[
+    {sec:'Sobre vos',qs:[
+      {k:'tel',t:'¿En qué celular la usaste?',ty:'radio',o:['iPhone','Android','Computadora'],lab:'Celular'},
+      {k:'dias',t:'¿Cuántos días la usaste, más o menos?',ty:'num',ph:'por ejemplo 12',lab:'Días de uso'},
+      {k:'reales',t:'Los números que pusiste en la app, ¿son los tuyos?',ty:'radio',o:['Sí, más o menos','No, son inventados'],lab:'Los números que pusiste en la app, ¿son los tuyos?'}
+    ]},
+    {sec:'Al empezar',qs:[
+      {k:'config',t:'¿Lograste terminar de configurarla con tus números reales?',ty:'radio',o:['Sí','A medias','No'],lab:'Terminé de configurar'},
+      {k:'horas',t:'Cuando viste tu deuda en horas de trabajo, ¿qué sentiste?',ty:'radio',o:['Me abrió los ojos','Me desanimó','Me dio igual','No lo entendí'],lab:'Ver la deuda en horas'},
+      {k:'confuso',t:'¿Hubo algo que no entendiste o una palabra que te sonó rara?',ty:'text',lab:'No entendí'}
+    ]},
+    {sec:'El nombre',qs:[
+      {k:'nsabe',t:'¿Sabés qué quiere decir «Homecoming»?',ty:'radio',o:['Sí','Más o menos','No'],m:'nuevo',lab:'¿Sabés qué quiere decir «Homecoming»?'},
+      {k:'npiensa',t:'Con tus palabras, ¿qué te hace pensar ese nombre?',ty:'text',m:'nuevo',lab:'Qué me hace pensar el nombre'},
+      {k:'ndecir',t:'¿Te cuesta decir «Homecoming»?',ty:'radio',o:['No','Un poco','Sí'],m:'nuevo',lab:'¿Te cuesta decir «Homecoming»?'}
+    ]},
+    {sec:'Armá tu plan',qs:[
+      {k:'paso2',t:'En el paso 2 («¿Cuánto más podés pagar cada mes…?»), ¿qué escribiste?',ty:'radio',o:['Lo que puedo pagar además de lo que ya pago','Todo lo que pago al mes, junto','Lo de una quincena','Nada (0)','No me acuerdo'],lab:'En el paso 2 («¿Cuánto más podés pagar cada mes…?»), ¿qué escribiste?'},
+      {k:'tuspagos',t:'Con tus palabras, ¿qué quiere decir «Tus pagos»?',ty:'text',lab:'Con tus palabras, ¿qué quiere decir «Tus pagos»?'},
+      {k:'cara',t:'Cuando la app dice «la más cara», ¿cuál deuda es?',ty:'radio',o:['La que más debo','La que cobra más intereses','La que tiene el pago del mes más alto','No sé'],lab:'Cuando la app dice «la más cara», ¿cuál deuda es?'}
+    ]},
+    {sec:'Tu plata',qs:[
+      {k:'queda',t:'¿Qué es «Lo que te queda»?',ty:'radio',o:['Lo que tengo en el banco ahora','Lo del mes para lo que no es básico','Lo que tengo que ahorrar','No sé'],lab:'¿Qué es «Lo que te queda»?'},
+      {k:'tumes',t:'El día que te pagaron, ¿abriste «Tu mes»?',ty:'radio',o:['Sí','No','No me han pagado desde que la tengo'],lab:'El día que te pagaron, ¿abriste «Tu mes»?'},
+      {k:'copiar',t:'¿Sabés copiar un número de una foto o de una captura (mantener el dedo sobre el texto y tocar Copiar)?',ty:'radio',o:['Sí, lo hago','Sé que se puede, pero no lo hago','No sabía','No sé'],lab:'¿Sabés copiar un número de una foto o de una captura (mantener el dedo sobre el texto y tocar Copiar)?'}
+    ]},
+    {sec:'Usándola',qs:[
+      {k:'uso',t:'¿Qué usaste? (marcá todo lo que aplique)',ty:'check',o:['Registré pagos','Tu mes (en Tu plata)','Ahorro de emergencia','¿Te alcanza?','Gastos del año','Aguinaldo','Deuda por deuda','Compra a cuotas','¿Y si…?','Álbum de stickers','Contanos'],lab:'Usé'},
+      {k:'numeros',t:'¿Algún número se vio mal o no coincidió con tu realidad?',ty:'text',ph:'No pongás el monto. Decinos cuál número y en qué pantalla.',mph:'cambia',lab:'Números raros'},
+      {k:'pantalla',t:'¿Algo se vio desordenado, cortado o fuera de la pantalla?',ty:'text',lab:'Pantalla'},
+      {k:'volvio',t:'¿Volviste a abrirla después de la primera semana?',ty:'radio',o:['Varias veces','Una o dos','No'],lab:'Volví después de una semana'},
+      {k:'volver',t:'¿Qué te hizo volver, o qué te dio pereza?',ty:'text',lab:'Qué me hizo volver / pereza'},
+      {k:'inicio',t:'¿La pusiste en la pantalla de inicio?',ty:'radio',o:['Sí','No','No sabía cómo'],lab:'¿La pusiste en la pantalla de inicio?'},
+      {k:'respaldo',t:'¿Descargaste un respaldo?',ty:'radio',o:['Sí','No','No sabía que existía'],lab:'¿Descargaste un respaldo?'}
+    ]},
+    {sec:'Para el futuro',qs:[
+      {k:'falta',t:'¿Qué le falta para que la usés todos los meses?',ty:'text',lab:'Qué falta'},
+      {k:'nps',t:'Del 1 al 10, ¿la recomendarías a alguien con deudas?',ty:'num',min:1,max:10,lab:'Recomendaría (1-10)'},
+      {k:'pareja',t:'¿Llevan la plata en pareja?',ty:'radio',o:['Sí','No'],m:'nuevo',lab:'¿Llevan la plata en pareja?'},
+      {k:'citar',t:'¿Podemos citar algo de lo que escribiste, por ejemplo en redes?',ty:'radio',o:['Sí, con mi nombre de pila','Sí, sin nombre','No'],m:'nuevo',lab:'¿Podemos citarte?'}
+    ]}
+  ];
+  window.HC_ENC={MAIN:MAIN};
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function mark(m){return m?' <span class="mark '+m+'">'+m+'</span>':'';}
+  var uid=0;
+  function qHTML(q){
+    var h='<div class="q" data-k="'+q.k+'"><span>'+esc(q.t)+mark(q.m)+(q.mph?mark(q.mph):'')+'</span>';
+    if(q.ty==='radio'||q.ty==='check'){
+      h+='<div class="ch">';
+      q.o.forEach(function(o){uid++;h+='<label for="i'+uid+'"><input id="i'+uid+'" type="'+(q.ty==='radio'?'radio':'checkbox')+'" name="'+q.k+'" value="'+esc(o)+'"> '+esc(o)+'</label>';});
+      h+='</div>';
+    } else if(q.ty==='text'){
+      h+='<textarea id="t_'+q.k+'" name="'+q.k+'"'+(q.ph?' placeholder="'+esc(q.ph)+'"':'')+'></textarea>';
+    } else {
+      h+='<input id="n_'+q.k+'" type="number" name="'+q.k+'" inputmode="numeric" min="'+(q.min||0)+'" max="'+(q.max||90)+'"'+(q.ph?' placeholder="'+esc(q.ph)+'"':'')+'>';
+    }
+    return h+'</div>';
+  }
+  var f=document.getElementById('f'),h='';
+  MAIN.forEach(function(s){h+='<fieldset><legend>'+esc(s.sec)+'</legend>';s.qs.forEach(function(q){h+=qHTML(q);});h+='</fieldset>';});
+  f.innerHTML=h;
+
+
+  var LABELS={};MAIN.forEach(function(s){s.qs.forEach(function(q){LABELS[q.k]=q.lab;});});
+
+  function collect(){
+    var data={};
+    Array.prototype.forEach.call(f.elements,function(el){
+      if(!el.name)return;
+      if(el.type==='radio'||el.type==='checkbox'){if(el.checked){data[el.name]=(data[el.name]?data[el.name]+', ':'')+el.value;}}
+      else if(el.value.trim()){data[el.name]=el.value.trim();}
+    });
+    var out=['Encuesta Homecoming (beta)'];
+    Object.keys(LABELS).forEach(function(k){if(data[k])out.push(LABELS[k]+': '+data[k]);});
+    return out.length>1?out.join('\n'):'';
+  }
+  window.HC_ENC.collect=collect;
+  var msg=document.getElementById('msg');
+  function render(){var t=collect();msg.textContent=t||'Contestá algo arriba y acá aparece el mensaje.';}
+  f.addEventListener('input',render);f.addEventListener('change',render);
+  function status(m){document.getElementById('status').textContent=m;}
+  document.getElementById('send').addEventListener('click',function(){
+    var t=collect();if(!t){status('Contestá por lo menos una pregunta.');return;}
+    render();status('Vista previa: en la encuesta real se abre WhatsApp con este texto.');
+  });
+  document.getElementById('copy').addEventListener('click',function(){
+    var t=collect();if(!t){status('Contestá por lo menos una pregunta.');return;}
+    try{navigator.clipboard.writeText(t).then(function(){status('Copiado. Pegalo en el chat de WhatsApp.');},function(){status('No se pudo copiar. Tocá "Enviar por WhatsApp".');});}
+    catch(e){status('No se pudo copiar. Tocá "Enviar por WhatsApp".');}
+  });
+  document.getElementById('politica').addEventListener('click',function(e){e.preventDefault();status('El enlace a la política llega del hilo legal.');});
+  var sm=document.getElementById('showmarks');
+  sm.addEventListener('change',function(){document.body.classList.toggle('nomarks',!sm.checked);});
+})();
+</script>
