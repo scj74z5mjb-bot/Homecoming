@@ -150,9 +150,6 @@ async def main():
             pl = {x['id']: x for x in filas}
             def falta(d):
                 x = pl.get(d['id'])
-                # v7.116 · spec 6t.7 punto 6, 8e.7 y 6bn.2 (DEUDA_EN_CERO = 1, «Sí, menos de ₡1», Wilmer 28 oct): con su pago de este mes (sin «extra»),
-                # un resto menor que ₡1 cuenta como 0; no le falta nada (semilla 2, caso 40: ₡0.40 con la fila pagada). Sin pago del mes, igual que antes
-                if d['balance'] < 1 and any(p['debt'] == d['id'] and not p['extra'] and p['date'].startswith(YM) for p in c['ps']): return 0
                 if x and x['paid']: return math.ceil(d['balance'] - 1e-9)
                 return max(0, math.ceil(d['balance'] + r0(D(str(d['balance'])) * D(str(d['apr'])) / 1200) + d['ins'] - (x['amount'] if x else 0) - 1e-9))
             alguna = any(d['balance'] > .005 and falta(d) > 0 for d in c['hoy'])
