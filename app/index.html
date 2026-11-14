@@ -4028,7 +4028,8 @@ const dayN=v=>Math.round(Date.UTC(+v.slice(0,4),+v.slice(5,7)-1,+v.slice(8,10))/
 function fixAfter(s0){const s1=fixSnap();for(const g of ['sal','ess']){if(s0[g]===s1[g])continue; /* guardar el mismo valor no es corregir */
   const f=S.fix&&typeof S.fix==='object'&&!Array.isArray(S.fix)?S.fix:{},x=f[g],hoy=localISO();
   if(okFixE(g,x)){const n=dayN(hoy)-dayN(x.at);if(n>=0&&n<=7){const rm=x.ids.filter(id=>{const a=ACH.find(z=>z.id===id);return a&&!a.done();});if(rm.length){S.earned=(S.earned||[]).filter(id=>!rm.includes(id));achForget(rm);}}}
-  const e=S.earned||[];S.fix=Object.assign({},f,{[g]:{at:hoy,ids:ACH.filter(a=>FIX_G[g](a.id)&&a.done()&&!e.includes(a.id)).map(a=>a.id)}});}}
+  const e=S.earned||[],ids=ACH.filter(a=>FIX_G[g](a.id)&&a.done()&&!e.includes(a.id)).map(a=>a.id);if(!ids.length&&f[g]===undefined)continue; /* sin stickers y sin nada guardado de antes, no hay nada que recordar: S queda como en la v7.115 */
+  S.fix=Object.assign({},f,{[g]:{at:hoy,ids}});}}
 /* 116-Q21 · el «Logro nuevo» de un sticker que se quitó y todavía esperaba en la fila ya no sale */
 function achForget(ids){achLater=achLater.filter(m=>{const k=achId.get(m);if(k&&ids.includes(k)){achPend.delete(m);return false;}return true;});ids.forEach(id=>achDrop.delete(id));if(ids.some(id=>/^h\d+$/.test(id)))jarPending=null;}
 let achLater=[];function achToast(m){if(achPend.has(m))return; /* v7.96 · spec 6at.1 · un mismo logro no espera dos veces en la fila */if(sheetOpen()||askOpen()){achPend.add(m);achLater.push(m);return;}const e=$('toast');if(e&&e.classList.contains('on')){achPend.add(m);achLater.push(m);achFlush();return;} /* v7.83.1 · spec 6z.9 · con un aviso a la vista (el del pago), el del logro espera a que se vaya */toast(m,true);}
