@@ -418,22 +418,48 @@ async def d2(b):
                         ('CRC 350.000,00', 350000)],
                  # «espacios alrededor» y «₡ » con espacio ya se leían bien en la v7.89: quedan como control
                  controles=[('₡12.500,00', 12500), ('12.500,00', 12500), ('  12.500,00  ', 12500), ('₡ 12.500,00', 12500)])
-    # «Si lo pegado trae dos números, el campo no adivina: queda como hoy»: lo mismo que la v7.89 congelada, en el campo y guardado
-    vieja = v789()
-    ok(R, 'control_v789_disponible', vieja is not None, 'sin la v7.89 congelada (git archive %s app)' % '7e6aba4d')
-    if vieja:
-        res = {}
-        for donde, carpeta in (('esta', None), ('v789', vieja)):
-            for campo in ('lo_basico', 'anotar_a_mano', 'saldo_deuda'):
-                ctx, pg, errs = await abrir(b, 440, 956, est(), portapapeles=True, carpeta=carpeta)
-                for texto in DOS_NUMEROS:
-                    res[(donde, campo, texto)] = await probar_pegado(pg, campo, texto)
-                R['errores'] += errs; await ctx.close()
-        for campo in ('lo_basico', 'anotar_a_mano', 'saldo_deuda'):
-            for texto in DOS_NUMEROS:
-                a, v = res[('esta', campo, texto)], res[('v789', campo, texto)]
-                ok(R, f'control_{campo}_dos_numeros_{texto}_como_la_v789', a == v, {'esta': a, 'v789': v})
+    # v7.116 · 6bu.2 a y b (116-Q7; «Esto sí cambia 6ah D2»): lo pegado con dos números ya no «queda como hoy» (la v7.89 juntaba las cifras).
+    # No entra: el campo dice lo mismo que antes de pegar (vacío) y sale `num_bad` donde dice 6bu.2 c (dErr en la hoja de la deuda; `toast` en
+    # lo básico y en «Anotar a mano»). «Guardar» guarda lo que se ve: lo mismo que guardar con el campo vacío.
+    for campo in ('lo_basico', 'anotar_a_mano', 'saldo_deuda'):
+        ctx, pg, errs = await abrir(b, 440, 956, est(), portapapeles=True)
+        vacio = await guardar_vacio(pg, campo)
+        for texto in DOS_NUMEROS:
+            v, aviso, g = await pegar_con_aviso(pg, campo, texto)
+            ok(R, f'{campo}_dos_numeros_{texto}_no_entra', v == '', {'pegado': texto, 'campo': v})
+            ok(R, f'{campo}_dos_numeros_{texto}_num_bad', aviso == NUM_BAD, {'pegado': texto, 'aviso': aviso})
+            ok(R, f'{campo}_dos_numeros_{texto}_guarda_lo_que_se_ve', g == vacio, {'pegado': texto, 'guardado': g, 'con_el_campo_vacio': vacio})
+        R['errores'] += errs; await ctx.close()
     return R
+
+
+NUM_BAD = 'No entendí ese monto. Escribilo solo con números, por ejemplo 150.000.'   # v7.116 · 6bu.11 (`num_bad`): el texto exacto
+LINEA_DE_ERROR = {'#dBal': 'dErr'}   # v7.116 · 6bu.2 c: la hoja de la deuda tiene su línea; las otras dos lo dicen en el `toast`
+AVISO_JS = """(l)=>{if(l){const e=document.getElementById(l);return e?e.textContent.trim():null}
+  const t=document.getElementById('toast');return t&&t.classList.contains('on')?t.textContent.trim():null}"""
+
+
+async def pegar_con_aviso(pg, campo, texto):
+    """v7.116 · 6bu.2 b: pega, lee el aviso que sale al pegar (antes de «Guardar») y guarda. Devuelve (campo, aviso, guardado)."""
+    abrir_js, sel, boton, leer = CAMPOS[campo]
+    await cerrar_todo(pg)
+    await js(pg, abrir_js, 600)
+    v = await pegar(pg, sel, texto)
+    aviso = await pg.evaluate(AVISO_JS, LINEA_DE_ERROR.get(sel))
+    n = await pg.evaluate("()=>(S.pro&&S.pro.g||[]).length")
+    await pg.click('#sheet ' + boton); await esperar(pg, 600)
+    return v, aviso, await pg.evaluate(leer, n)
+
+
+async def guardar_vacio(pg, campo):
+    """Lo que guarda esa hoja con el campo vacío (lo que se ve después de un pegado que no entra)."""
+    abrir_js, sel, boton, leer = CAMPOS[campo]
+    await cerrar_todo(pg)
+    await js(pg, abrir_js, 600)
+    await pg.fill(sel, '')
+    n = await pg.evaluate("()=>(S.pro&&S.pro.g||[]).length")
+    await pg.click('#sheet ' + boton); await esperar(pg, 600)
+    return await pg.evaluate(leer, n)
 
 
 # ================================================================ d3 · espacio fino en «Pegar lo del banco»
