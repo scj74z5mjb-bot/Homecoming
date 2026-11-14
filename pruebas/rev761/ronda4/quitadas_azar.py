@@ -1,6 +1,6 @@
 # Prueba del revisor, ronda 2 (15 oct; ronda 3: el modelo con 8e.1 B): spec 8d.1, 8d.2 y 8d.5 en estados al azar con deudas quitadas que tienen pagos este mes.
 # Contra modelo.py (escrito desde el spec, con 8d.1 y su piso): los meses de Tu plan y del paso 5, «Lo de más va a» y «Empezás por».
-# F3: pagar justo lo que dice «Cuánto va a cada deuda» no mueve la fecha. F4: el 3 de noviembre la fecha sigue igual.
+# F3: pagar justo lo que dice «Cuánto va a cada deuda» no mueve la fecha. F4: el 3 de noviembre la fecha sigue igual (salvo la excepción N2 de 8e.1 B: 116-Q41).
 # 8d.2: «Me cayó plata extra» sugiere la primera deuda que nombra ¿Y si…?. 8d.5: «Pongo un pago extra» solo falta si ninguna deuda necesita algo después del plan del mes.
 # Estados: 2 a 4 deudas (compras a cuotas, pólizas, mínimos con céntimos), 1 o 2 deudas quitadas con 1 o 2 pagos normales este mes (de ₡5,000 a ₡250,000),
 # a veces un pago «extra» a una quitada o uno del mes pasado (no cuentan), y pagos de este mes a las deudas que quedan (a medias, justos, de más, enteros).
@@ -117,7 +117,7 @@ def pagar(c, filas):
 
 async def main():
     rng = random.Random(int(os.environ.get('SEMILLA', '1'))); N = int(os.environ.get('N', '120')); SOLO = {int(x) for x in os.environ.get('SOLO', '').split(',') if x}
-    cuenta = dict(casos=0, fallas=0, g_mayor_que_lo_de_mas=0, escondido=0, f4_probadas=0); fallas = []
+    cuenta = dict(casos=0, fallas=0, g_mayor_que_lo_de_mas=0, escondido=0, f4_probadas=0, n2_f4=0); fallas = []
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ['CHROME'])
         for k in range(N):
@@ -172,10 +172,20 @@ async def main():
             hay = any(d['balance'] > .005 for d in c['hoy'])   # sin deudas con saldo, Tu plan no muestra fecha
             sobre = [d['name'] for d in c['hoy'] if any(p['debt'] == d['id'] and not p['extra'] and p['date'].startswith(YM) for p in c['ps']) and pl.get(d['id'], {}).get('paid') and sum(p['total'] for p in c['ps'] if p['debt'] == d['id'] and not p['extra'] and p['date'].startswith(YM)) > pl[d['id']]['amount'] + .5]
             if hay and fo != fp: f.append(f'F3: la fecha pasa de {fo} a {fp} al pagar lo que dice «Cuánto va»')
-            if hay and fp != fn: f.append(f'F4: la fecha pasa de {fp} a {fn} el 3 de noviembre' + (f' (pagado de más que su parte: {sobre})' if sobre else ''))
+            # v7.116 · 116-Q41 (14 nov; spec 6by.2 «Lo que este arreglo no resuelve» y 8e.1 B, «Excepciones: N2»): con 6by.2 el final del mes 1 de una
+            # deuda N2 (la cuota no cubre interés más póliza) sube por lo que el pago no cubrió, y el 1.º del mes siguiente la base es el saldo real, que no
+            # subió: la fecha puede salir 1, 2 o 3 meses antes el 3 nov. Es la misma excepción que extras_azar.py: solo con una deuda N2 con un pago
+            # normal este mes y solo antes, nunca después. Cualquier otro movimiento de F4 sigue siendo falla. (Lo vio el caso 18 de la semilla 1.)
+            n2_pagadas = [d['name'] for d in c['hoy'] if d['type'] != 'cuotas' and d['balance'] > .005 and
+                          D(str(d['min'])) < M.interes(D(str(d['balance'])), d['apr']) + D(str(d['ins'])) and
+                          any(p_['debt'] == d['id'] and not p_['extra'] and p_['date'].startswith(YM) for p_ in c2['ps'])]
+            n2_f4 = hay and fp != fn and bool(n2_pagadas) and fn < fp
+            if n2_f4: cuenta['n2_f4'] += 1
+            elif hay and fp != fn: f.append(f'F4: la fecha pasa de {fp} a {fn} el 3 de noviembre' + (f' (pagado de más que su parte: {sobre})' if sobre else ''))
             cuenta['f4_probadas'] += 1
             if errs: f.append(f'errores: {errs}')
             out = dict(k=k, lang=lang, met=c['met'], bud=c['bud'], g=e['g'], extra=e['extra'], N=e['N'], fechas=[fo, fp, fn], va=va, modelo=e['nombres'], p5=p5, chips=chips, sug=sug, ysi=(ysi or '')[:160], fallas=f)
+            if n2_f4: out['excepcion'] = f'N2 de F4 (8e.1 B; 116-Q41): {fp} → {fn} el 3 nov con {n2_pagadas} (N2) pagada este mes'
             if f: cuenta['fallas'] += 1; fallas.append(dict(out, est=c, filas=filas))
             print(json.dumps(out, ensure_ascii=False), flush=True)
         await b.close()
