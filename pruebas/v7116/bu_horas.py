@@ -69,7 +69,7 @@ async def c_h4_onb(b):
     R['info_ob_h_err_de_la_v7115'] = ob_h_err
     r, l, _, errs = await onb_horas(b, C.APPDIR, '-5')
     C.ok(R, 'menos_5_no_avanza', r['paso'] == 5, r)
-    C.ok(R, 'menos_5_sale_ob_h_err', l == ob_h_err, l)
+    C.ok(R, 'menos_5_sale_ob_h_err', l == C.norm(ob_h_err), l)  # linea() pasa el texto por norm() (U+00A0 de «No sé» → espacio)
     r, l, _, errs2 = await onb_horas(b, C.APPDIR, '40 horas')
     C.ok(R, 'control_40_horas_sigue_40', r['hw'] == 40 and r['paso'] == 6, r)
     R['errores'] = errs + errs2
