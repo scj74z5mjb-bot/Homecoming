@@ -1,10 +1,10 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 38 filas.** La puerta se abre con 0. Por área de la v8: `docs/tablero/2026-11-14-beta-v8-por-area.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 39 filas.** La puerta se abre con 0. Por área de la v8: `docs/tablero/2026-11-14-beta-v8-por-area.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: esperan tu prueba en el cel.
-- **v7.116** (`proto/v7116`, 53 commits sobre beta-prueba, sin subir): trae K096, K097, K098, K099, K100, K101, K102, P130 y P038.
+- **v7.116** (`proto/v7116`, 53 commits sobre beta-prueba, sin subir): trae K096, K097, K098, K099, K100, K101, K102, K103 (el «toca pagar» de cuotas ya pagadas, en los dos lugares), P130 y P038.
 - **v8** (rama del constructor, 60 commits sobre beta-prueba): sube a beta-prueba solo cuando esté completa (23:54Z; anula lo de las 21:30Z). No trae los arreglos de la v7.115. Ver abajo.
 
 ## Antes de subir la v8

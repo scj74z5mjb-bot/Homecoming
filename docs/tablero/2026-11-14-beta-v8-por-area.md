@@ -38,7 +38,7 @@ Tiene commits de K040, K096, K098, K099, P038 (11), P130, K102/N4 (6by) y K064/K
 ## Lo que espera de Wil (sin contar la tanda que viene)
 
 1. Probar en el teléfono K086, K087, K090 y K095 (v7.115 en beta-prueba).
-2. Tarjeta del «toca pagar» de cuotas ya pagadas en la v7.116 (cmsg_…wSx6), abierta.
+2. El «toca pagar» de cuotas ya pagadas: votado «Arreglar los dos lugares» (K103, v7.116).
 3. Ver P132 (letra del logo), P134 y P137 en la v8.
 4. P119: la encuesta ya está aprobada (08:03–08:05Z); falta construirla en la v8.
 5. P139: si los términos van antes de la beta.

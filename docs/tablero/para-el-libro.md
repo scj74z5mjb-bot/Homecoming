@@ -858,3 +858,5 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 08:37:54Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG8gWKKuPnNVCnB6MhZ79yXU, consejo después de «Ya pagué»): «3C Sin dibujo» (NO era la recomendada). P133.
 - 08:38:05Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG7LCGRkc1Y9yfrv9SdE6TfH, aviso «Logro nuevo»): «4A Tarrito del juego» (la recomendada). P133.
 - 08:38:40Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG69kimNdN5vRzc2JxiJAh4k, rutas nuevas de la guía de la beta): «Aprobar las tres» (la recomendada). P119.
+- 14 nov (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG5bAmShBUmkz3GEUKVqwSx6, «toca pagar» de cuotas ya pagadas en la v7.116; elección relayada por la directora 09:11Z): «Arreglar los dos lugares» (la recomendada). K103.
+- 09:11:20Z (cmsg_0133ZathTTJuAGqCPyYETvPGBUZyaiSzyYATrn4WSiRdoJ): «si y si» (la directora lo lee como: el WhatsApp de «Contanos» es su número personal, y para la beta con invitados queda así). P140.
