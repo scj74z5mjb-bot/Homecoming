@@ -9,10 +9,18 @@ Casos (cada uno imprime un JSON; ok_* tienen que ser verdaderos):
                       contiene una marca de la lista, como palabra entera y sin distinguir mayúsculas. Con la v7.115: «Préstamo Popular» (base),
                       «Tarjeta Credix» y «Celular en Gollo» (cuotas).
   nombres_nuevos    · FALLA con la v7.115: base d2 «Préstamo del banco», cuotas k1 «Tarjeta de crédito», cuotas k2 «Celular», con el mismo id, saldo, tasa,
-                      cuota y día en que vence que la v7.115; iguales con la app en inglés.
+                      cuota y día en que vence que la v7.115 (demoData y sample() con la app en español).
+  por_idioma        · FALLA con la v7.115 (116-Q42): con S.lang 'en' antes de cargar (loadDemo(k), lo que hace Ajustes › Datos de ejemplo; base es sample()),
+                      cada escenario trae los nombres EN de la tabla de 6bx.2, deudas por id y gastos del año por su nombre ES; con 'es', los ES. En los
+                      dos: mismos id, orden y cifras que la v7.115 cargada en español (deudas, gastos del año, pagos, ahorro), lo guardado en localStorage
+                      igual a S, S.lang sin cambiar, S.demoSig === dataSig(), sin nombres repetidos ni marcas. Marchamo, Riteve y «Asociación
+                      solidarista» quedan igual en inglés.
+  cambiar_idioma    · FALLA con la v7.115: se carga house y cuotas en inglés y se cambia a español en Ajustes (y al revés): los nombres de S, los
+                      guardados y los que muestra Deudas siguen siendo los del idioma con que se cargó.
   ctrl_nada_mas     · CONTROL: fuera de esos tres nombres, demoData(k) y sample() son iguales a los de la v7.115, dato por dato (reloj fijo); «Riteve»
-                      sigue en los gastos del año de ejemplo y en st_year_b y yearly_empty; I18N tiene las mismas claves; los nombres no chocan dentro
-                      del escenario ni son una frase entera de I18N. Pasa con la v7.115.
+                      sigue en los gastos del año de ejemplo y en st_year_b y yearly_empty; I18N conserva las claves de la v7.115 y ninguna clave nueva
+                      tiene como texto un nombre de ejemplo (ES o EN: son datos, no I18N, 116-Q42); los nombres no chocan dentro del escenario ni los
+                      tres nuevos son una frase entera de I18N. Pasa con la v7.115.
   ctrl_guardado     · CONTROL (116-Q34): el ejemplo cargado con la v7.115 («Préstamo Popular») se abre con la app y sigue igual, y S.demoSig === dataSig().
                       Pasa con la v7.115.
 App: APPDIR=carpeta o el primer argumento (sin nada, ../../app). Reloj fijo: 14 nov 2026, 10:00 en Costa Rica. Solo Chromium.
@@ -40,6 +48,23 @@ PERMITIDA = 'Riteve'
 NUEVOS = [('base', 'd2', 'Préstamo Popular', 'Préstamo del banco'), ('cuotas', 'k1', 'Tarjeta Credix', 'Tarjeta de crédito'),
           ('cuotas', 'k2', 'Celular en Gollo', 'Celular')]
 CAMPOS = ('id', 'type', 'balance', 'apr', 'min', 'due', 'ins')
+
+# spec 6bx.2, tabla ES/EN (116-Q42): deudas por escenario e id; gastos del año por su nombre en español
+TABLA = {
+    'base': {'d1': ('Tarjeta', 'Card'), 'd2': ('Préstamo del banco', 'Bank loan'), 'd3': ('Carro', 'Car')},
+    'cards': {'c1': ('Préstamo de la cooperativa', 'Co-op loan'), 'c2': ('Tarjeta principal', 'Main card'), 'c3': ('Préstamo familiar', 'Family loan'),
+              'c4': ('Préstamo personal', 'Personal loan')},
+    'small': {'s1': ('Crédito en la tienda', 'Store credit'), 's2': ('Mueblería', 'Furniture store'), 's3': ('Préstamo del celular', 'Phone loan'),
+              's4': ('Tarjeta', 'Card'), 's5': ('Préstamo de mi hermana', 'Loan from my sister')},
+    'house': {'h1': ('Hipoteca', 'Mortgage'), 'h2': ('Carro', 'Car'), 'h3': ('Asociación solidarista', 'Asociación solidarista'), 'h4': ('Tarjeta', 'Card'),
+              'h5': ('Microcrédito', 'Microloan')},
+    'tight': {'t1': ('Tarjeta 1', 'Card 1'), 't2': ('Tarjeta 2', 'Card 2'), 't3': ('Préstamo con póliza', 'Loan with insurance')},
+    'split': {'p1': ('Préstamo del celular', 'Phone loan'), 'p2': ('Tarjeta', 'Card'), 'p3': ('Préstamo personal', 'Personal loan')},
+    'cuotas': {'k1': ('Tarjeta de crédito', 'Credit card'), 'k2': ('Celular', 'Phone'), 'k3': ('Refri', 'Fridge'), 'k4': ('Zapatos', 'Shoes'),
+               'k5': ('Lentes', 'Glasses')},
+}
+GASTOS = {'Marchamo': ('Marchamo', 'Marchamo'), 'Riteve': ('Riteve', 'Riteve'), 'Regalos de diciembre': ('Regalos de diciembre', 'December gifts'),
+          'Útiles escolares': ('Útiles escolares', 'School supplies'), 'Seguro de la casa': ('Seguro de la casa', 'Home insurance')}
 
 
 class _H(SimpleHTTPRequestHandler):
@@ -89,7 +114,7 @@ def con_marca(nombre):
 LEER = """()=>{const lang=S.lang;const r={};const nombres=o=>({debts:(o.debts||[]).map(d=>({...d})),yearly:(o.yearly||[]).map(y=>({...y}))});
  for(const k of DEMOS){r[k]=JSON.parse(JSON.stringify(demoData(k)));}
  r.__sample=JSON.parse(JSON.stringify(sample()));
- const keys={};for(const L of Object.keys(I18N))keys[L]=Object.keys(I18N[L]).sort();
+ const keys={};for(const L of Object.keys(I18N)){keys[L]={};for(const k of Object.keys(I18N[L]))keys[L][k]=typeof I18N[L][k]==='string'?I18N[L][k]:null;}
  const txt={};for(const L of Object.keys(I18N))txt[L]={st_year_b:I18N[L].st_year_b,yearly_empty:I18N[L].yearly_empty,
    vals:Object.values(I18N[L]).filter(v=>typeof v==='string')};
  return {demos:DEMOS.slice(),r,keys,txt}}"""
@@ -145,7 +170,7 @@ async def sin_marcas(b):
 async def nombres_nuevos(b):
     R = {}
     V, e1 = await leer(b, v115())
-    for lang in ('es', 'en'):
+    for lang in ('es',):
         L, e2 = await leer(b, APPDIR, lang)
         for esc, did, viejo, nuevo in NUEVOS:
             fuentes = [esc] + (['__sample'] if esc == 'base' else [])
@@ -189,7 +214,15 @@ async def ctrl_nada_mas(b):
     rl = [(k, y.get('id')) for k, o in L['r'].items() for y in o.get('yearly') or [] if y.get('name') == PERMITIDA]
     R['info_riteve_en_gastos'] = rl
     R['ok_riteve_sigue_en_los_gastos_del_anio'] = bool(rv) and rl == rv
-    R['ok_I18N_mismas_claves_que_la_v7115'] = L['keys'] == V['keys']
+    # 116-Q42: los nombres son datos de los ejemplos, no claves de I18N. Otras partes de la v7.116 sí agregan claves (6bu.11), así que se
+    # revisa que ninguna clave nueva (que la v7.115 no tenía) tenga como texto un nombre de ejemplo, ES o EN.
+    ejemplos = {n for t in TABLA.values() for par in t.values() for n in par} | {n for par in GASTOS.values() for n in par}
+    nuevas = {f'{lang}.{k}': v for lang, d in L['keys'].items() for k, v in d.items() if k not in V['keys'].get(lang, {})}
+    R['info_claves_nuevas_de_I18N'] = len(nuevas)
+    con_nombre = {k: v for k, v in nuevas.items() if isinstance(v, str) and v.strip() in ejemplos}
+    R['info_claves_nuevas_con_nombre_de_ejemplo'] = con_nombre
+    R['ok_ningun_nombre_de_ejemplo_es_clave_nueva_de_I18N'] = not con_nombre
+    R['ok_I18N_tiene_las_claves_de_la_v7115'] = all(k in L['keys'].get(lang, {}) for lang, d in V['keys'].items() for k in d)
     rep = {}
     for k, o in L['r'].items():
         ns = [d.get('name') for d in o.get('debts') or []]
@@ -242,7 +275,118 @@ async def ctrl_guardado(b):
     return R
 
 
-CASOS = [('sin_marcas', sin_marcas), ('nombres_nuevos', nombres_nuevos), ('ctrl_nada_mas', ctrl_nada_mas), ('ctrl_guardado', ctrl_guardado)]
+CARGAR = """k=>{loadDemo(k);save(true);let g=null;try{g=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ const c=o=>o&&{lang:o.lang,debts:o.debts,yearly:o.yearly,payments:o.payments,fund:o.fund};
+ return {S:JSON.parse(JSON.stringify(c(S))),guardado:c(g),sig:S.demoSig===dataSig()}}"""
+
+
+def sin_nombres(o):
+    o = json.loads(json.dumps(o or {}))
+    o.pop('lang', None)
+    for k in ('debts', 'yearly'):
+        for x in o.get(k) or []:
+            x.pop('name', None)
+    return o
+
+
+def esperados(k, ref, i):
+    """Los nombres que manda la tabla, en el orden de la v7.115 (ref: lo cargado con la v7.115 en español). i: 0 ES, 1 EN."""
+    deudas = [(TABLA.get(k, {}).get(d['id']) or (None, None))[i] for d in ref['debts'] or []]
+    gastos = [(GASTOS.get(y['name']) or (None, None))[i] for y in ref['yearly'] or []]
+    return deudas, gastos
+
+
+async def cargar_todo(b, carpeta, lang):
+    ctx, pg = await abrir(b, carpeta, lang)
+    out = {}
+    for k in await pg.evaluate("()=>DEMOS.slice()"):
+        await pg.evaluate("l=>{S.lang=l;save(true)}", lang)
+        out[k] = await pg.evaluate(CARGAR, k)
+    errs = list(pg.errs)
+    await ctx.close()
+    return out, errs
+
+
+async def por_idioma(b):
+    R = {}
+    V, e1 = await cargar_todo(b, v115(), 'es')
+    R['ok_pre_la_tabla_cubre_la_v7115'] = all(d['id'] in TABLA.get(k, {}) for k, o in V.items() for d in o['S']['debts']) and \
+        all(y['name'] in GASTOS for o in V.values() for y in o['S']['yearly'] or [])
+    errs = list(e1)
+    for lang, i in (('es', 0), ('en', 1)):
+        L, e2 = await cargar_todo(b, APPDIR, lang)
+        errs += e2
+        R[f'ok_{lang}_mismos_escenarios'] = sorted(L) == sorted(V)
+        for k, ref in V.items():
+            a = L.get(k)
+            tag = f'{lang}_{k}'
+            if not a:
+                R[f'ok_{tag}_existe'] = False
+                continue
+            d_esp, g_esp = esperados(k, ref['S'], i)
+            d_app = [d.get('name') for d in a['S']['debts'] or []]
+            g_app = [y.get('name') for y in a['S']['yearly'] or []]
+            R[f'ok_{tag}_deudas_con_los_nombres_de_la_tabla'] = d_app == d_esp
+            R[f'ok_{tag}_gastos_con_los_nombres_de_la_tabla'] = g_app == g_esp
+            if d_app != d_esp or g_app != g_esp:
+                R[f'info_{tag}'] = {'deudas': d_app, 'esperadas': d_esp, 'gastos': g_app, 'esperados': g_esp}
+            R[f'ok_{tag}_mismos_ids_orden_y_cifras_que_la_v7115'] = json.dumps(sin_nombres(a['S']), sort_keys=True) == json.dumps(sin_nombres(ref['S']), sort_keys=True)
+            R[f'ok_{tag}_lo_guardado_es_lo_mismo'] = json.dumps(a['guardado'], sort_keys=True) == json.dumps(a['S'], sort_keys=True)
+            R[f'ok_{tag}_idioma_sigue_{lang}'] = a['S']['lang'] == lang
+            R[f'ok_{tag}_demoSig_igual_a_dataSig'] = a['sig'] is True
+            R[f'ok_{tag}_sin_nombres_repetidos'] = len(d_app) == len(set(d_app))
+            R[f'ok_{tag}_sin_marcas'] = not any(con_marca(n) for n in d_app + g_app)
+            if lang == 'en':
+                R[f'ok_{tag}_marchamo_riteve_y_asociacion_iguales'] = \
+                    [n for n in g_app if n in ('Marchamo', 'Riteve')] == [y['name'] for y in ref['S']['yearly'] or [] if y['name'] in ('Marchamo', 'Riteve')] and \
+                    (k != 'house' or 'Asociación solidarista' in d_app)
+    R['errores'] = errs
+    return R
+
+
+VISTA_DEUDAS = """async()=>{closeSheet(true);const t=document.querySelector('.tabs [data-tab=debts]');if(t)t.click();await new Promise(r=>setTimeout(r,500));
+ return (document.getElementById('view').innerText||'')}"""
+LEER_NOMBRES = """()=>{let g=null;try{g=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ return {lang:S.lang,S:[S.debts.map(d=>d.name),(S.yearly||[]).map(y=>y.name)],guardado:g&&[g.debts.map(d=>d.name),(g.yearly||[]).map(y=>y.name)]}}"""
+
+
+async def cambiar_idioma(b):
+    R = {}
+    errs = []
+    for de, a in (('en', 'es'), ('es', 'en')):
+        for k in ('house', 'cuotas'):
+            tag = f'{de}_a_{a}_{k}'
+            ctx, pg = await abrir(b, APPDIR, de)
+            await pg.evaluate("l=>{S.lang=l;save(true)}", de)
+            await pg.evaluate(CARGAR, k)
+            await pg.evaluate("()=>{try{endTour&&endTour()}catch(e){}S.tips={today:true,debts:true,money:true,savings:true,progress:true};S.toured=true;save(true);render(true)}")
+            await pg.wait_for_timeout(300)
+            antes = await pg.evaluate(LEER_NOMBRES)
+            v1 = await pg.evaluate(VISTA_DEUDAS)
+            i = 0 if de == 'es' else 1
+            esp = [TABLA[k][did][i] for did in TABLA[k]]
+            R[f'ok_pre_{tag}_cargo_con_los_nombres_{de}'] = antes['S'][0] == esp
+            # el cambio de idioma como la persona: Ajustes › Idioma › el otro
+            await pg.evaluate("()=>{shSettings();shSetField('lang')}")
+            await pg.wait_for_timeout(300)
+            await pg.locator(f'[data-action=lang][data-l={a}]').first.click()
+            await pg.wait_for_timeout(400)
+            despues = await pg.evaluate(LEER_NOMBRES)
+            v2 = await pg.evaluate(VISTA_DEUDAS)
+            R[f'ok_pre_{tag}_el_idioma_cambio'] = despues['lang'] == a
+            R[f'ok_{tag}_S_sin_cambiar'] = despues['S'] == antes['S']
+            R[f'ok_{tag}_lo_guardado_sin_cambiar'] = despues['guardado'] == antes['guardado'] == antes['S']
+            R[f'ok_{tag}_Deudas_muestra_los_mismos_nombres'] = all(n in v1 and n in v2 for n in antes['S'][0])
+            if not (despues['S'] == antes['S'] and all(n in v2 for n in antes['S'][0])):
+                R[f'info_{tag}'] = {'antes': antes, 'despues': despues, 'no_se_ven': [n for n in antes['S'][0] if n not in v2]}
+            errs += pg.errs
+            await ctx.close()
+    R['errores'] = errs
+    return R
+
+
+CASOS = [('sin_marcas', sin_marcas), ('nombres_nuevos', nombres_nuevos), ('por_idioma', por_idioma), ('cambiar_idioma', cambiar_idioma),
+         ('ctrl_nada_mas', ctrl_nada_mas), ('ctrl_guardado', ctrl_guardado)]
 
 
 async def main():
