@@ -1409,7 +1409,7 @@ Base para construir: v7.56. Las maquetas se hicieron sobre e6f8b37, la versión 
    1. **H1 · El interés del mes 1 en la fecha quieta.** Hoy el mes 1 del plan desde la base (F2, F5 A) cobra el interés sobre la base con la plata extra y lo pagado de más ya restados, pero el interés de este mes ya quedó anotado sobre el saldo de antes. El plan termina el mes más abajo que la realidad: «Terminás» sale un mes antes y el 1.º del mes siguiente se corre (rompe F4). Ejemplo de la revisión: tarjeta al 30 %, ₡317,000, pago ₡26,000, «Ya pagué» ₡26,000 el 5 y «Me cayó plata extra» ₡70,000 el 8: hoy dice ago. 2027 y el 1.º de noviembre set. 2027.
       - **Primera regla propuesta (A, la de la revisión):** en el mes 1, el interés de cada deuda es el mayor entre el ya anotado este mes en sus pagos normales y el de su base F1. Probada en la app el 15 oct: arregla el ejemplo y los 4 casos de otro agente, pero con deudas quitadas y una deuda pagada de más da la fecha un mes más tarde que el 1.º de noviembre (4 de 150 casos al azar de `quitadas_azar.py` que antes salían bien; en total 5 de 150 fallan F4, igual que antes). Por eso se cambió por B.
       - **Regla (B). Decidido: Wilmer eligió B en el hilo de App (15 oct, 18:39:18Z = 12:39 p. m. CR, «BBBBBBaby», después de preguntar «Cual es mejor? la mate si es algo delicado no?»).** si este mes hay algún pago (normal, «Me cayó plata extra» o a una deuda quitada), el mes 1 del plan **termina donde quedás si pagás lo que falta de «Cuánto va a cada deuda»**, y de ahí sigue el plan igual que siempre (meses 2 en adelante). Deuda por deuda, al final del mes:
-        - con su pago del mes completo (o pagada de más): el saldo de hoy (la plata extra y lo pagado de más ya lo bajaron, y su interés ya se anotó);
+        - con su pago del mes completo (o pagada de más): el saldo de hoy (la plata extra y lo pagado de más ya lo bajaron, y su interés ya se anotó) **[v7.116, 6by.2: más lo que sus pagos normales del mes no cubrieron del interés y la póliza, cuando es ₡1 o más (N2) y el saldo de hoy no es ₡0]**;
         - con algo que falta (la fila de «Cuánto va», entera o lo que falta de un pago a medias): el saldo de hoy menos el capital de lo que falta, como lo anotaría la hoja de «Ya pagué»: lo que falta menos la póliza que falta este mes (la del mes menos la ya anotada en sus pagos normales, 8e.4) y menos el interés del mes que todavía no se anotó (el de su base F1, en céntimos, menos el ya anotado). Si lo que falta no cubre ese interés y esa póliza (N2), el saldo sube por lo que no cubre, igual que en el plan de siempre: así anotar cualquier pago no mueve la fecha (F3). (Corrección del 15 oct por la revisión del código: antes el interés se cortaba en lo que falta y, con una deuda N2, anotar cualquier pago adelantaba la fecha un mes.)
         - sin fila (el plan no le da nada este mes): el saldo de hoy más el interés del mes que falta anotar, como en el plan de siempre.
         - una fila que dice «con esto queda en cero»: ₡0 (aunque la fila redondeada a colones deje céntimos).
@@ -1452,7 +1452,7 @@ Base para construir: v7.56. Las maquetas se hicieron sobre e6f8b37, la versión 
       - **Probado antes del sí, en una copia aparte (16 oct):** `extra_cambia.py` de la revisión (semilla 1): 705 de 3,952 casos con la v7.61 sin la regla y 0 con ella. Una prueba de App con pagos normales, a medias, compras a cuotas y pólizas (semilla 7): las filas pasan del pago del mes en 127 de 2,992 casos sin la regla y en 0 con ella; «Terminás» no se atrasa en ninguno. Para ordenar, a la deuda con plata extra este mes se le hace el mismo mes 1 del motor (interés y mínimo) desde su saldo con esa plata sumada; las demás se ordenan como siempre.
       - **Cómo se prueba:** `extra_cambia.py` de la revisión (filas que suman más que el pago del mes después de la plata extra: 0), y el invariante 1 después de cada tipo de pago (normal, a medias, plata extra a la deuda del mes y a otra).
    - **N12 (nota al construir 8e.9, 16 oct, sin arreglo; para la ronda 6):** caso `cero-y` de `v761rev` (revisión 2): bola de nieve, ₡21,000 al mes; Visa Roja pagada entera hoy, Banco Azul pagó de más y le quedan ₡500 (menos que su mínimo de ₡4,000), Moto Verde pagó su mínimo. Con 8e.9, Tu plan, el paso 5 y ¿Y si…? nombran Moto Verde (F6: «la siguiente del mismo plan»), y con ₡1,000 ¿Y si…? manda todo a Moto Verde. El modelo aparte, por 17c y 8e.6, manda primero ₡500 a Banco Azul y ₡500 a Moto Verde (el recorrido en el orden del plan). Antes de 8e.9 la app decía eso porque Tu plan nombraba Banco Azul. Las dos lecturas salen del spec; ningún número de Tu plan cambia. Lo mira la ronda 6 y, si hace falta, decide Wilmer. **Resuelto en la ronda 6 (16 oct, `/mnt/project-files/revision/v762-revision-ronda6-2026-10-16.md` §6):** la app está bien (sigue «la que nombra «Esa plata va a» es la primera de ese recorrido»); sin tarjeta. Se aclara en 17c y el modelo de `v761rev` (`ysi_modelo`) empieza por la nombrada. En la misma ronda: cazatest 4016, sí se suma la plata extra aunque después se corrija el saldo a mano (como F1 con los pagos normales); 5042, el error está en el modelo aparte (`fechaquieta_ref.py`: con el piso de 8d.1, las filas son los mínimos de C4).
-   - **N4 (nota de la ronda 3, sin arreglo):** con una deuda N2 (la cuota no cubre interés más póliza), completar un pago a medias puede adelantar la fecha un mes (1 de 299 casos). La frase de 8e.1 «así anotar cualquier pago no mueve la fecha (F3)» no se cumple en N2: N2 es excepción de F3, igual que de F4. La causa es N2 (la app no suma al saldo el interés que el pago no cubre); no se arregla ahora.
+   - ~~**N4 (nota de la ronda 3, sin arreglo):** con una deuda N2 (la cuota no cubre interés más póliza), completar un pago a medias puede adelantar la fecha un mes (1 de 299 casos). La frase de 8e.1 «así anotar cualquier pago no mueve la fecha (F3)» no se cumple en N2: N2 es excepción de F3, igual que de F4. La causa es N2 (la app no suma al saldo el interés que el pago no cubre); no se arregla ahora.~~ **[Arreglado en la v7.116, 6by: F3 se cumple también con N2; F4 con N2 sigue como excepción de 8e.1 B.]**
 
 8c-bis. **Arreglado en la v7.61 por la revisión (sin decisión nueva):** ¿Y si…? junta los nombres con `list_and` (regla de v7.58), no con `Intl.ListFormat`; en inglés deja de salir la coma antes de «and» («A, B and C»).
 8b. **Decidido el 15 oct, tarjetas p23 a p26 del kanban** (Wilmer, 00:19–00:20Z del 15 oct = 6:19–6:20 p. m. CR del 14 oct; Tablero lo relayó en T061; tarjetas en `docs/investigacion/2026-10-14/p23-p26/`). Van en la v7.61, en commits propios, porque tocan el paso 5:
@@ -5538,6 +5538,112 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 | ahorro al mes de ₡50,999.60 (corrección) | 480,000 | 40,000 | 51,000 (redondeado) | 103,333 | 51,000 | nada: la fila 1 dice ₡51,000 y ya aparta eso |
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
+
+## 6by, v7.116 (14 nov) · N4: completar el pago de una deuda N2 ya no adelanta «Terminás» (F3)
+
+**Lo que dijo Wil (14 nov):**
+- a las 03:23:21Z, en la tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGD3CyMxrvM7ZufFKCw1KaQh: «Sip dale»;
+- a las 03:23:55Z, en la tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGJEN91KyjyyUKW9qqx4cpeq: «Nop, no gastes en eso es muy raro, solo arregla».
+
+**Fuentes:**
+- la nota N4 de 8e (l. ~1455);
+- `/mnt/project-files/revision/2026-11-13-rev761-rojas-v7115.md` (caso 14 de `extras_azar.py`);
+- `/tmp/claude-0/rev761rojas/`.
+
+**Matemática: sí**, solo en el mes 1 del plan de «Terminás», y solo con una deuda N2 que ya tiene su pago del mes completo. Sin texto nuevo. No comprobado en iPhone.
+
+### 6by.1 · La causa, en el motor
+
+Una deuda N2 es una cuyo pago del mes no cubre el interés más la póliza (8e.1 B).
+
+**En la hoja «Ya pagué».** El capital de un pago nunca baja de 0 (F1, `principalOf`). Lo que el pago no cubre no se le suma al saldo: el saldo de hoy se queda igual.
+
+**En el mes 1 del plan desde la base (`monthEnd`, `app/index.html` l. 3522–3525, regla 8e.1 B).** El resultado depende de si la deuda ya tiene su pago del mes completo:
+- **Sin el pago completo** (la fila de «Cuánto va» todavía pide `a`), el mes termina en `b0 − (a − pi − pf)`. Si `a < pi + pf`, el saldo **sube** por lo que no cubre, «igual que en el plan de siempre». Es la corrección del 15 oct.
+- **Con el pago completo** (l. 3524, `if(x&&x.paid)return b0;`), el mes termina en el saldo de hoy `b0`, **sin** lo que no se cubrió.
+
+Por eso, al anotar con «Ya pagué» lo que falta, el final del mes 1 baja de golpe por `pi + pf − a`, y «Terminás» puede salir un mes antes. Esto rompe F3, que dice que anotar un pago normal, entero o a medias, no mueve la fecha. Vale igual para el pago entero que para el que completa uno a medias: N4 solo vio el segundo.
+
+**Caso 14 de `extras_azar.py`** (semilla 1, el 14 oct; cifras del motor de la v7.115). La deuda es Visa Roja:
+- ₡607,000 al 36 %, cuota ₡18,000, póliza ₡1,500;
+- interés del mes ₡18,210; con la póliza, ₡19,710, más que la cuota.
+
+Hay además Banco Azul (₡76,000 al 24 %, mínimo ₡5,000) y una deuda quitada con ₡200,000 el 4 oct. El pago al mes es ₡23,000, con bola de nieve. La fila de Visa Roja pide ₡18,000.
+
+| Momento (14 oct) | Lo anotado a Visa Roja | Final del mes 1 según `monthEnd` | «Terminás» |
+|---|---|---|---|
+| Pago a medias: ₡9,000 (interés ₡7,500 + póliza ₡1,500, capital ₡0) | saldo ₡607,000 | falta ₡9,000 de la fila; `pi` = ₡18,210 − ₡7,500 = ₡10,710; `pf` = 0; ₡607,000 − (₡9,000 − ₡10,710) = **₡608,710** | ago. 2034 |
+| Completa la fila: ₡9,000 más (todo interés, capital ₡0) | saldo ₡607,000 (no sube) | v7.115: rama `x.paid`, **₡607,000** | **jul. 2034** (F3 se rompe) |
+| Lo mismo, con el arreglo de 6by.2 | saldo ₡607,000 | ₡607,000 + `pi` ₡1,710 + `pf` ₡0 = **₡608,710** | ago. 2034 (F3 se cumple) |
+| 3 nov (F4), con el arreglo | base ₡607,000 | el plan de siempre desde el saldo real | jul. 2034 (excepción N2 de F4, 6by.2) |
+
+**Medido** con `rev761/ronda3/extras_azar.py` (semilla 1, 59 casos), en la v7.115 y en una copia con el arreglo (`/tmp/claude-0/-home-user/c43a8b4e-cb5a-503e-9624-ffde2cc8914c/scratchpad/g/n4/`):
+- **v7.115:** el caso 14 da ago. 2034 → jul. 2034 → jul. 2034 (antes, después de pagar, el 3 nov). Cae en la excepción N4.
+- **Con el arreglo:** el caso 14 da ago. 2034 → ago. 2034 → jul. 2034. F3: 0 fallas. F4: 1, el caso 14 (N2).
+- Los otros 58 casos dan las mismas tres fechas y los mismos meses que la v7.115.
+
+### 6by.2 · El arreglo (decisión de App, 116-Q36)
+
+**La regla.** En el mes 1 desde la base (8e.1 B), una deuda con su pago del mes completo termina el mes en el **saldo de hoy más lo que sus pagos normales de este mes no cubrieron**, que es:
+- el interés del mes que falta anotar, `pi`, el mismo de la línea de abajo (el de su base F1 en céntimos, menos el ya anotado, sin bajar de 0);
+- más la póliza que falta, `pf = insLeft(d)`, 8e.4.
+
+Así queda igual que antes de anotar el pago, y F3 se cumple. Esa parte también suma al interés del mes 1 (`int` e `ii`), como en la rama de la fila con algo que falta.
+
+**Solo vale cuando:**
+- el saldo de hoy es mayor que ₡0.005: una deuda pagada a cero no se reabre;
+- `pi + pf` es ₡1 o más: los céntimos que deja la hoja al redondear el interés al colón no cuentan.
+
+Con una deuda que no es N2, o con el pago que cubre todo, `pi + pf` es 0 y todo queda como en la v7.115, cifra por cifra.
+
+**Por qué es el arreglo más chico:**
+- no cambia F1, la hoja «Ya pagué», `simulate` ni `mathcheck.py`, regla 10;
+- cambia una línea, la rama `x.paid` de `monthEnd`;
+- es lo que la propia 8e.1 B ya dice para N2 («el saldo sube por lo que no cubre, igual que en el plan de siempre: así anotar cualquier pago no mueve la fecha»), aplicado también cuando la fila ya está pagada.
+
+**Qué no cambia:**
+- «Cuánto va a cada deuda» y sus filas;
+- «Lo de más va a» (F6);
+- H5, lo que ¿Y si…? dice que hay que anotar para dejar una deuda en cero: sigue con el saldo de hoy si el pago del mes está completo, porque es lo que la hoja deja anotar;
+- el modo «cubierto» y el arreglo de antes (`old()` de `planEndQ`);
+- los meses 2 en adelante.
+
+**Lo que este arreglo no resuelve, dicho claro:**
+- **F4 con N2 sigue siendo excepción**, como ya dice 8e.1 B («Excepciones: N2»). El 1.º del mes siguiente la base es el saldo real, que no subió, y el plan de antes contaba con que subiera. En el caso 14, el salto de un mes que hoy sale al anotar pasa al 1.º de noviembre.
+- Que se cumplan F3 y F4 juntas con N2 pide cambiar una convención: que «Ya pagué» le sume al saldo lo que no cubre (capital negativo, contra F1), o que el plan no se lo sume (cambia `simulate` y `mathcheck.py`). Wil dijo que no se gaste en eso; no se hace.
+
+### 6by.3 · Decisiones de App [116-Q]
+
+- **116-Q36 · F3 antes que F4 para N2.** El arreglo cumple F3: la fecha no se mueve cuando la persona anota. N2 sigue siendo excepción de F4, ya escrita en 8e.1 B. La otra salida, cortar el aumento en las dos ramas, es la de antes del 15 oct, y con ella cualquier pago del mes adelantaba la fecha. Cumplir las dos pide cambiar F1 o `simulate`, y queda fuera por la palabra de Wil.
+- **116-Q37 · Umbral de ₡1.** Lo que no se cubrió cuenta solo desde ₡1. Así, los céntimos del redondeo de la hoja no mueven la fecha de nadie que no sea N2.
+
+### 6by.4 · La prueba (la escribe otro agente)
+
+Es un archivo nuevo, por ejemplo `pruebas/v7116/n4_f3.py`. Lleva `assert`, reloj fijo al 14 oct de 2026 a las 10:00 de Costa Rica, 390 px y español. Lo esperado sale de esta sección y de un modelo aparte del mes 1. No se lee de la app.
+
+**Fallan con la v7.115:**
+1. **El caso 14** (los datos de 6by.1). «Terminás» (`planEndQ(...).m`) es el mismo antes y después de pagar lo que falta de la fila con «Ya pagué». Con la v7.115 pasa de ago. 2034 a jul. 2034.
+2. **Pago entero de una N2.** Hay dos deudas, y la otra ya tiene un pago este mes, para que el mes 1 salga de `monthEnd`. La N2 no tiene ningún pago este mes. Se le paga su fila entera con «Ya pagué», y «Terminás» no cambia.
+   - El agente arma un estado donde `pi + pf − a` cruza el borde de un mes: por ejemplo, el saldo de la N2 se ajusta hasta que la v7.115 adelante la fecha. Así este punto falla con la v7.115.
+3. **Barrido.** `extras_azar.py` de la ronda 3 (semilla 1, 59 casos) **sin la excepción N4**: F3 da 0 fallas. Con la v7.115, el caso 14 falla.
+
+**Controles (iguales a la v7.115):**
+
+4. **Sin N2 nada cambia.** En los 59 casos del barrido y en `rev761/ronda2/ronda2test.py`, en todo estado sin una deuda N2 con su pago completo, «Terminás», los intereses del mes 1 y los meses de ¿Y si…? son iguales a la v7.115.
+5. **Una deuda pagada a cero** este mes, con el interés redondeado por la hoja, sigue en ₡0 al final del mes 1 (atrapa al mutante sin la guarda de ₡0.005).
+6. **Céntimos.** Una tarjeta que no es N2, pagada entera con lo que trae la hoja, da la misma fecha y el mismo final del mes 1 que la v7.115. Atrapa al mutante sin el umbral de ₡1, que le sumaría hasta ₡0.49.
+7. **Con nada anotado este mes, no cambia nada** (`monthEnd` da `null` y el plan es el de siempre).
+8. `mathcheck.py` y `v725test.py` pasan igual.
+
+**`extras_azar.py` (las de las rondas 3, 4 y 5) se ponen al día:**
+- se quita la excepción N4, las líneas del comentario K078 y `n4`;
+- **F4** con una deuda N2 pagada este mes y la fecha **un** mes antes el 3 nov pasa a contar como la excepción N2 de 8e.1 B, con el mismo cuidado que tenía `n4`: solo eso, y cualquier otro movimiento de F4 sigue siendo falla.
+
+Hoy esa prueba cuenta toda F4 como falla, aunque su comentario diga «F4 puede fallar». Sin este cambio, el caso 14 pasa a fallar por F4, como se midió (6by.1).
+
+Los controles 5 y 6 no los corrí: los dos mutantes están hechos (`m_cero.html` y `m_umbral.html`, en la misma carpeta) para quien escriba la prueba.
+
+**La nota N4 de 8e** se tacha y se le agrega: «[Arreglado en la v7.116, 6by: F3 se cumple; F4 con N2 sigue como excepción de 8e.1 B.]»
 
 ## 6bx, v7.116 (14 nov) · Atrás (K096), ejemplos sin marcas (P130), el logo de la bienvenida (K098), Ajustes sin hoja (K099) y los menores de logros
 
