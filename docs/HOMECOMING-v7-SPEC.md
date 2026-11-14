@@ -5524,6 +5524,13 @@ Prueba `v8/iconos.cjs` a 440 × 956 (y a 320 y 390), de día y de noche:
 - no hay errores de consola.
 Con `MUTANTE=1` (la capa apagada) tiene que fallar.
 
+### 6v8.13 · Armá tu plan con todas las deudas en ₡0 (14 nov; hallado por la galería de estados)
+Con todas las deudas en ₡0, Armá tu plan salta del paso 3 al 5 y el paso 5 dice «Tus deudas ya están en cero: no hay plan que armar.» (`wz_nothing`, v7.25). Ese paso no tenía botón para seguir: solo «‹ Atrás». La persona no podía terminar ni salir hacia adelante. Pasa igual en la 7.114.
+- **Arreglo:** en ese paso sale un botón ancho, el mismo de terminar (`wiz-finish`, `wizFinish()`): cierra Armá tu plan y guarda lo anotado (por ejemplo, el ahorro al mes del paso 3). Dice «Listo» / «Done», la frase que ya existe para cerrar el recorrido (`tour_done`). No dice «Empezar mi plan», porque no hay plan que empezar. Ninguna frase nueva; ninguna cifra cambia. Con deudas vivas, el paso 5 no cambia.
+- Capa: `v8/js/23-wiz-cero.js` (envuelve `renderWiz`).
+- Prueba `v8/wizcero.cjs` a 440, 390 y 320, día y noche, ES y EN: con todo en ₡0 llega al paso 5, dice que no hay plan, tiene un solo botón «Listo» dentro de la pantalla y de 44 px o más; tocarlo cierra Armá tu plan, deja las tres deudas en ₡0 y guarda ₡12,345 de ahorro al mes; control: con deudas vivas, un solo botón, «Empezar mi plan»; sin errores de consola. 108 de 108. Con `MUTANTE=1` y con la 7.114, 60 de 72.
+- Para Wil: si prefiere otra frase en ese botón, es texto nuevo y se le pregunta.
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
