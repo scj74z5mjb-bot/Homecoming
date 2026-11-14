@@ -29,6 +29,8 @@ Además, sin voto (PASE §7): «Ya pagué» y la hoja de una deuda sin medir en 
 
 Dos constructores tocan el mismo `index.html` en dos ramas: falta decidir quién une y cuándo.
 
+La v8 está armada sobre la v7.114: no trae los arreglos de la v7.115 ni de la v7.116, y pasarlos es trabajo aparte sin plan (Revisión, 07:35Z). Con `proto/v7116` choca en 9 archivos (comprobado con git merge-tree).
+
 ## v7.116 (`proto/v7116`, 53 commits sobre beta-prueba; no subida)
 
 Tiene commits de K040, K096, K098, K099, P038 (11), P130, K102/N4 (6by) y K064/K100 (6bv). No encontré commits que nombren K097 ni K101. Falta la corrida completa «X de Y», la revisión y subir.
