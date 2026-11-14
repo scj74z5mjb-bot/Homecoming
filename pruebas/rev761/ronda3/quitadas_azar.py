@@ -176,9 +176,11 @@ async def main():
             # deuda N2 (la cuota no cubre interés más póliza) sube por lo que el pago no cubrió, y el 1.º del mes siguiente la base es el saldo real, que no
             # subió: la fecha puede salir 1, 2 o 3 meses antes el 3 nov. Es la misma excepción que extras_azar.py: solo con una deuda N2 con un pago
             # normal este mes y solo antes, nunca después. Cualquier otro movimiento de F4 sigue siendo falla. (Lo vio el caso 18 de la semilla 1.)
+            # «N2 pagada este mes» es la de 6by.2: la cuota no cubre interés más póliza y sus pagos normales del mes (con el de F3) no tienen capital (F1).
+            def regs_mes(d): return [p_ for p_ in c2['ps'] if p_['debt'] == d['id'] and not p_['extra'] and p_['date'].startswith(YM)]
             n2_pagadas = [d['name'] for d in c['hoy'] if d['type'] != 'cuotas' and d['balance'] > .005 and
                           D(str(d['min'])) < M.interes(D(str(d['balance'])), d['apr']) + D(str(d['ins'])) and
-                          any(p_['debt'] == d['id'] and not p_['extra'] and p_['date'].startswith(YM) for p_ in c2['ps'])]
+                          regs_mes(d) and sum((M.capital(p_) for p_ in regs_mes(d)), D(0)) <= D('0.005')]
             n2_f4 = hay and fp != fn and bool(n2_pagadas) and fn < fp
             if n2_f4: cuenta['n2_f4'] += 1
             elif hay and fp != fn: f.append(f'F4: la fecha pasa de {fp} a {fn} el 3 de noviembre' + (f' (pagado de más que su parte: {sobre})' if sobre else ''))
