@@ -1,6 +1,6 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 41 filas.** La puerta se abre con 0. Por área de la v8: `docs/tablero/2026-11-14-beta-v8-por-area.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 40 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: esperan tu prueba en el cel.
@@ -49,7 +49,7 @@ Por diseñar, cada uno con tu voto:
 No comprobado: nada de la v8 en iPhone ni en Safari; el desenfoque en teléfonos reales.
 
 ## 5. Reacomodo (P045)
-- Deudas va con «El camino a casa» (02:15Z): las paradas en orden «Primero la que termina antes» y, con más de 5 deudas, «Ver las otras 5». Tu plata va con «Barritas con porcentaje» (07:01Z), con «<1 %», el porcentaje real aunque pase de 100 y la forma «<1 % y 36 %» (07:39–07:42Z; la app queda con dos formas, porque la hoja del total dice «menos de 1%»). Falta su inglés. Las compras a cuotas: «Una parada y la hoja dice pagado» (07:05Z). «¿Y si…?»: «Deslizar y ver» (07:05Z), hasta dos veces lo que te llega al mes (07:25Z). «Te quedan ₡X de ₡Y» sale solo con un gasto anotado (07:25Z). Faltan las maquetas de Hoy y Progreso. «Revisar mi plan paso a paso» va con «El plan primero» (07:39Z); se construye cuando pase su segunda revisión. Los escenarios propios en «¿Y si…?» (P138) entran en la v8 (16:05Z, «Metámoslo en la B8»): «La parada en el camino»; faltan el texto del híbrido, el candado PRO, las frases con su inglés y el carro con préstamo. Toca el motor de cálculo: atrasa la beta.
+- Deudas va con «El camino a casa» (02:15Z): las paradas en orden «Primero la que termina antes» y, con más de 5 deudas, «Ver las otras 5». Tu plata va con «Barritas con porcentaje» (07:01Z), con «<1 %», el porcentaje real aunque pase de 100 y la forma «<1 % y 36 %» (07:39–07:42Z; la app queda con dos formas, porque la hoja del total dice «menos de 1%»). Falta su inglés. Las compras a cuotas: «Una parada y la hoja dice pagado» (07:05Z). «¿Y si…?»: «Deslizar y ver» (07:05Z), hasta dos veces lo que te llega al mes (07:25Z). «Te quedan ₡X de ₡Y» sale solo con un gasto anotado (07:25Z). Faltan las maquetas de Hoy y Progreso. «Revisar mi plan paso a paso» va con «El plan primero» (07:39Z); se construye cuando pase su segunda revisión. Los escenarios propios en «¿Y si…?» (P138): se votan ahora y se construyen después de la beta (16:09Z, «ok hagamoslo así»; deja sin efecto el «Metámoslo en la B8» de 16:05Z). Falta votar el texto del híbrido, la regla «Primero tus deudas», el candado PRO, las frases con su inglés y el carro con préstamo.
 - Sigue el proceso completo aunque la beta tarde (tu mensaje de las 23:23Z: «si la beta queda de aquí a 15 días… va a quedar de aquí 15 días»). Nada se aprueba sin verlo.
 - «Anotar» (W8): votado a las 15:42Z. Va en la barra de abajo, sin círculo, con los nombres propuestos (PASE fila 25). Salen el acceso redondo de Hoy y «Anotar a mano» de Tu plata.
 - Presupuesto fuera del PRO (W1) y recorrido (W6): sin maqueta ni voto. No se construyen antes.

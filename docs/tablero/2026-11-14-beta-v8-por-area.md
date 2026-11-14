@@ -1,5 +1,7 @@
 # Beta v8: qué falta, por área (14 nov, 07:45Z)
 
+**Vieja (07:45Z).** La versión al día es `docs/tablero/2026-11-14-mapa-alcance.md` (16:30Z): desde esta hoja se construyeron las filas 33 (prueba ysi.cjs), 35, los íconos, términos y privacidad, la encuesta, y los arreglos H1, H2, S1 a S3.
+
 Sacado de la fuente: `PASE-V8.md` (filas 1 a 33, 07:27Z), el git de las ramas `claude/project-thread-lni42k` (constructor 1), `claude/v8-paralelo` (constructor 2), `proto/v7116` y `beta-prueba`, las tarjetas del hilo v8 y `docs/PENDIENTES.md`. No tiene fecha.
 
 «Probada» = la prueba propia del área pasó en verde, según el mensaje del commit. No encontré una corrida completa «X de Y» de la v8 entera, ni revisión de la matemática en xhigh de la v8, ni nada comprobado en iPhone o Safari (PASE §8).
