@@ -32,8 +32,8 @@ Falta en la rama: la lista completa de CLAUDE.md con «X de Y» (corriendo) y pr
 
 Por diseñar, cada uno con tu voto:
 - P133: la primera pantalla quedó aprobada en una sola línea, sin el colchón (23:07Z), con el cuadrito y la perrita entre los primeros. Falta construirla y que veas cómo se abre. Las horas en cuadritos quedan para redes;
-- P134: las preguntas de la bienvenida en Vidrio. «Tus horas» va en dos páginas con índigo completo (23:04Z). Para la puerta elegiste «La h es la puerta» (00:28Z). Falta construirla y que la veas armada junto con la letra nueva del logo (P132);
-- P137: el logo con «Pellizco en la barra» (01:59Z) en toda la app y en los íconos. Al subir la v8 te avisamos: el ícono del iPhone no cambia solo, hay que quitar la app y volver a agregarla;
+- P134: las preguntas de la bienvenida en Vidrio. «Tus horas» va en dos páginas con índigo completo (23:04Z). Para la puerta elegiste «La h es la puerta» (00:28Z). «Tus horas» ya está construida en la v8, con su prueba. Faltan las preguntas en Vidrio y que la veas armada junto con la letra nueva del logo (P132);
+- P137: el logo con «Pellizco en la barra» (01:59Z) en toda la app y en los íconos. Ya está construido en la v8, con su prueba. Al subir la v8 te avisamos: el ícono del iPhone no cambia solo, hay que quitar la app y volver a agregarla;
 - P132: cifras y nombre en Plus Jakarta Sans, sin Bricolage (15:30Z);
 - hojas de leer y cajas claras en hojas oscuras (el diseño ya las está haciendo);
 - los 8 px medidos en todas las hojas aprobadas;
