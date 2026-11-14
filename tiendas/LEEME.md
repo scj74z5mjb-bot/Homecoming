@@ -27,7 +27,7 @@ Requisitos de Capacitor 8 (docs oficiales, 14 nov 2026): Xcode 26, Node 22 o má
 
 ## Lo que le toca al hilo de App (spec primero, nada de esto está hecho)
 
-1. **Guardado:** `localStorage` (29 apariciones en 20 líneas) a Preferences, o una capa que copie a Preferences. El sistema puede borrar el `localStorage` de la app (docs de Capacitor).
+1. **Guardado:** `localStorage` (26 llamadas) pasa a `HCStore`, una capa con dos copias (WebView y Preferences). El sistema puede borrar el `localStorage` de la app (docs de Capacitor). Plan, prototipo y pruebas: [`guardado/PLAN.md`](guardado/PLAN.md). Necesita `@capacitor/preferences` en el proyecto. Wil pidió (14 nov) que el guardado sea siempre local y seguro; va completo, después de la beta v8.
 2. **Service worker apagado dentro de la app.** Hoy se registra si el protocolo empieza con `http`; en Android, Capacitor sirve desde `https://localhost`, así que se registraría y podría servir una versión vieja después de un update de la tienda.
 3. **Descargas:** el respaldo, el CSV y el `.ics` usan `a.download`, que dentro de la app no baja nada. Hace falta compartir nativo (Share y Filesystem).
 4. **Recordatorios sin servidor.** En iPhone, el calendario sube nombre de cada deuda y fecha a `/api/cal/` (Netlify). Dentro de la app el protocolo es `capacitor:` y esa dirección no existe: hoy cae al archivo que «se abría en blanco» (v7.85). Hace falta pasarlo a avisos del teléfono. Mientras exista ese envío, App Privacy y Data safety no pueden decir «no recogemos datos». «Tu respaldo» ya viene apagado (`SW_RESPALDO`).
