@@ -51,6 +51,8 @@ Casos (SOLO=id,id corre esos):
                el {n} de Deudas = los meses de tu plan. ES y EN
                v7.114 · 6bp.1 reglas 4 y 5: lo cargado es el ejemplo campo por campo menos `color`, y cada deuda tiene el color de su
                puesto en la lista (0, 1, 2); con una app anterior a la v7.114 (sw.js al lado del index.html) ninguna trae color
+               v7.116 · 6bx.2 y 116-Q42: en inglés los nombres son los EN de la tabla de 6bx.2 (Card, Bank loan, Car), con las mismas
+               cifras; falla con la v7.115 y con una app que deja los nombres en español en inglés
   referencia   los casos a mano de la referencia como estado de la app (con sus pagos de 2025, futuros y de deudas quitadas; mínimo de
                ₡25,000.01, tres pagos de ₡1,000.50, solo cuotas), al colón; y «mes»: seis estados con pagos de ESTE mes (la parte del plan,
                a medias, las tres partes, de más, plata extra, dos deudas) con (a) meses = {n} de Deudas, (b) mínimo ≥ plan, (c) ahorro =
@@ -713,9 +715,23 @@ def comparar(e, vi, lang, Dc, con_n=True):
     return mal
 
 
+# v7.116 · spec 6bx.2 (P130) y 116-Q42 (Wil, 14 nov): en inglés el ejemplo trae los nombres EN de la tabla de 6bx.2, que se toman al cargar;
+# ni el id ni las cifras cambian (116-Q51 c: se pone al día la prueba, no la app). Los tres de `sample()`, escritos aquí desde la tabla del spec
+NOMBRES_EN = {'Tarjeta': 'Card', 'Préstamo del banco': 'Bank loan', 'Carro': 'Car'}
+
+
+def ej_de(lang):
+    c = copy.deepcopy(EJ)
+    if lang == 'en':
+        for d in c['debts']:
+            d['name'] = NOMBRES_EN[d['name']]
+    return c
+
+
 # ---------------------------------------------------------------- casos
 async def c_ejemplo(S, R):
     for lang in ('es', 'en'):
+        EJL = ej_de(lang)
         pg = await S.pagina('vacio', lang=lang, caso='ejemplo')
         Dc = await dic(pg, lang)
         await pg.evaluate("()=>document.querySelector('[data-action=settings]').click()"); await pg.wait_for_timeout(450)
@@ -726,12 +742,12 @@ async def c_ejemplo(S, R):
             await pg.click('#confirmYes'); await pg.wait_for_timeout(450)
         st = await estado_app(pg)
         # v7.114 · 6bp.1: lo guardado es el ejemplo campo por campo, menos `color` (el ejemplo no lo trae); el color va en su propia clave
-        ok(R, f'cargado_desde_ajustes_{lang}', hecho and dict({k: st[k] for k in ('budget', 'method', 'payments')}, debts=sin_color(st['debts'])) == EJ,
+        ok(R, f'cargado_desde_ajustes_{lang}', hecho and dict({k: st[k] for k in ('budget', 'method', 'payments')}, debts=sin_color(st['debts'])) == EJL,
            {'boton': hecho, 'debts': [(d['name'], d['balance']) for d in st['debts']], 'n_pagos': len(st['payments'])})
         f_color = revisar_color(st['debts'], version_app(HTML))
         ok(R, f'color_de_cada_deuda_por_orden_{lang}', not f_color,
            {'version_app': version_app(HTML), 'colores': [d.get('color') for d in st['debts']], 'fallas': f_color})
-        e = esperado(EJ)
+        e = esperado(EJL)
         ok(R, f'referencia_es_la_del_spec_{lang}', e['total'] == 331949 and [v for _, v in e['filas']] == [47705, 195044, 89200], e)
         vi = await mirar(pg, lang, Dc)
         mal = comparar(e, vi, lang, Dc)

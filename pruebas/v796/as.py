@@ -4,6 +4,10 @@ Qué dice 6as: la deuda `d1` de `sample()` se llama «Tarjeta» en vez de «Tarj
 español y en inglés. No cambian los montos, la tasa, el mínimo, el día de pago ni el id; «Préstamo Popular» y «Carro» quedan igual.
 v7.116 · spec 6bx.2 (P130): «Préstamo Popular» pasa a «Préstamo del banco»; en lo que se compara con la v7.95 ese nombre se cambia por el nuevo
 (PRESTAMO_V795 → PRESTAMO), igual que «Tarjeta BAC» → «Tarjeta», y nada más.
+v7.116 · spec 6bx.2 y 116-Q42 (Wil, 14 nov; 116-Q51 c): en inglés los nombres del ejemplo se traducen al cargar (tabla de 6bx.2): «Card»,
+«Bank loan», «Car». Lo que 6as decía de «el mismo nombre en ES y EN» ya no vale: en EN lo esperado es la v7.95 con «Tarjeta BAC» → «Card»,
+«Préstamo Popular» → «Bank loan» y «Carro» → «Car», y nada más (NOMBRES, abajo; escritos desde la tabla del spec, no desde la app). «Car» se
+cuenta como palabra entera (va dentro de «Card»). Falla con la v7.115 y con una app que deja los nombres en español en inglés.
 
 Cómo se prueba: la página carga los datos de ejemplo como lo hace Ajustes (`loadDemo('base')`), con el reloj fijo (28 set 2026, 10:00 en Costa Rica),
 390 × 844, de día, reducir movimiento. Se recorre cada pantalla que nombra deudas y cada hoja que se abre desde ellas (la lista de PANTALLAS, abajo),
@@ -96,6 +100,8 @@ VIEJO, NUEVO = 'Tarjeta BAC', 'Tarjeta'
 PRESTAMO_V795, PRESTAMO = 'Préstamo Popular', 'Préstamo del banco'
 OTRAS = [PRESTAMO, 'Carro']
 OTRAS_V795 = [PRESTAMO_V795, 'Carro']
+# v7.116 · 6bx.2 y 116-Q42: los nombres que tiene que traer el ejemplo en cada idioma (tarjeta, préstamo, carro), de la tabla de 6bx.2
+NOMBRES = {'es': (NUEVO, PRESTAMO, 'Carro'), 'en': ('Card', 'Bank loan', 'Car')}
 V795_COMMIT = '891993e1'
 
 # ---------------------------------------------------------------- la v7.95 congelada
@@ -192,7 +198,7 @@ COLOR_FILA = {'es': ['Color', 'Azul', '›'], 'en': ['Color', 'Blue', '›']}  #
 HIST = ('Historial de pagos', 'Payment history')
 CARRUSEL_JS = "()=>!!document.querySelector('#view #dcar, #view .dcar-card, #view .dcar-pct, #view [data-action=dmode]')"
 
-LEE_JS = r"""(sel)=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/[ \t]+/g,' ').replace(/ *\n[\n ]*/g,'\n').trim();
+LEE_JS = r"""([sel,nom])=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/[ \t]+/g,' ').replace(/ *\n[\n ]*/g,'\n').trim();
   const sh=document.getElementById('sheet');
   let raices;
   if(sel==='view')raices=[document.getElementById('view')];
@@ -206,7 +212,7 @@ LEE_JS = r"""(sel)=>{const N=s=>(s||'').replace(/[  ]/g,' ').replace(/[ \t]+/
   return {n:raices.length,abierta:!!sh&&sh.classList.contains('open'),
     texto:raices.map(r=>N(r.innerText)).join('\n----\n'),
     crudo:raices.map(r=>r.textContent).join(' '),atributos,opciones,
-    exactos:{viejo:exacto('Tarjeta BAC'),nuevo:exacto('Tarjeta'),prestamo:exacto('Préstamo Popular'),prestamo_nuevo:exacto('Préstamo del banco'),carro:exacto('Carro')}}}"""
+    exactos:{viejo:exacto('Tarjeta BAC'),nuevo:exacto(nom[0]),prestamo:exacto('Préstamo Popular'),prestamo_nuevo:exacto(nom[1]),carro:exacto('Carro'),carro_nuevo:exacto(nom[2])}}}"""
 
 
 def renglones(texto, x):
@@ -237,7 +243,7 @@ async def ver(b, carpeta, lang, tab, toques, sel):
                 hechos.append(True)
             else:
                 hechos.append(False)
-        d = await pg.evaluate(LEE_JS, sel)
+        d = await pg.evaluate(LEE_JS, [sel, list(NOMBRES[lang])])   # v7.116 · 6bx.2: los nombres que se buscan, los del idioma
         d['toques'] = hechos
         d['carrusel'] = await pg.evaluate(CARRUSEL_JS)   # v7.114 · 6bq.5b 1: ¿la pantalla trae el carrusel o el botón que cambia de vista?
         d['camino'] = await pg.evaluate(CAMINO_JS)       # 6bl.2: [la suma de los saldos de hoy, el capital que bajaron los pagos]
@@ -249,6 +255,11 @@ async def ver(b, carpeta, lang, tab, toques, sel):
 
 def cuenta(s, x):
     return (s or '').count(x)
+
+
+def cuenta_palabra(s, x):
+    """Cuántas veces está x como palabra entera (v7.116 · 6bx.2: «Car» va dentro de «Card»)."""
+    return len(re.findall(r'(?<![\w])' + re.escape(x) + r'(?![\w])', s or ''))
 
 
 def orden_6bb3(R, pre, cur):
@@ -458,7 +469,8 @@ def revisar(R, pre, cur, ref, sel, nombra, lang='es', al=None, memo=None):
     if al.get('deshacer'):
         cur = hoja_deshacer(R, pre, cur, lang)
     cur = orden_6bb3(R, pre, cur)   # v7.102 · 6bb.3
-    esperado = ref['texto'].replace(VIEJO, NUEVO).replace(PRESTAMO_V795, PRESTAMO)   # v7.116 · 6bx.2
+    n_t, n_p, n_c = NOMBRES[lang]
+    esperado = ref['texto'].replace(VIEJO, n_t).replace(PRESTAMO_V795, n_p).replace('Carro', n_c)   # v7.116 · 6bx.2 y 116-Q42 (en ES, «Carro» → «Carro»)
     cur = dict(cur, texto=sin_titular(R, pre, cur, ref)) if sel == 'sheet' else cur   # v7.101 · spec 6ba.7: el titular de «Pagos de este mes» (sale del texto y se comprueba aparte)
     # v7.100 (spec 6az.8): «Pegar lo del banco» está escondido en la beta; la v7.95 lo traía. Puesto al día por el hilo de App
     esperado = '\n'.join(x for x in esperado.split('\n') if x not in ('Pegar lo del banco', 'Paste from your bank'))
@@ -472,8 +484,8 @@ def revisar(R, pre, cur, ref, sel, nombra, lang='es', al=None, memo=None):
         # como elemento entero (<strong>Tarjeta</strong> en una frase, el nombre de una fila) y como renglón entero; cada uno, tantos como en la v7.95
         # había «Tarjeta BAC» más los que ya decían «Tarjeta» solo (el rótulo del tipo de deuda en español, que no es el nombre)
         e_esp = ref['exactos']['viejo'] + ref['exactos']['nuevo']
-        r_cur = renglones(cur['texto'], NUEVO)
-        r_esp = renglones(ref['texto'], VIEJO) + renglones(ref['texto'], NUEVO)
+        r_cur = renglones(cur['texto'], n_t)
+        r_esp = renglones(ref['texto'], VIEJO) + renglones(ref['texto'], n_t)
         # v7.114 · 6bq.5b 2: en Hoy el nombre iba solo dentro de «Se va primero», que se quitó; ahí (y solo ahí) lo esperado es 0 y 0
         hay = (cur['exactos']['nuevo'] + r_cur) > 0 or (bool(al.get('m2')) and e_esp == 0 and r_esp == 0)
         ok(R, f'{pre}_tarjeta_como_nombre', hay and cur['exactos']['nuevo'] == e_esp and r_cur == r_esp
@@ -482,10 +494,13 @@ def revisar(R, pre, cur, ref, sel, nombra, lang='es', al=None, memo=None):
     # ---- lo que no cambia
     m_cur, m_ref = RE_MONTO.findall(cur['texto']), RE_MONTO.findall(ref['texto'])
     ok(R, f'{pre}_montos_iguales', m_cur == m_ref, {'aqui': m_cur[:30], 'v795': m_ref[:30]})
+    # v7.116 · 6bx.2 y 116-Q42: el préstamo y el carro con su nombre del idioma (en EN, «Bank loan» y «Car», este como palabra entera)
+    pares = [(n_p, PRESTAMO_V795), (n_c, 'Carro')]
     ok(R, f'{pre}_prestamo_y_carro',
-       all(cuenta(cur['texto'], x) == cuenta(ref['texto'], y) for x, y in zip(OTRAS, OTRAS_V795))   # v7.116 · 6bx.2: el préstamo, con su nombre nuevo
-       and cur['exactos']['prestamo_nuevo'] == ref['exactos']['prestamo'] and cur['exactos']['prestamo'] == 0 and cur['exactos']['carro'] == ref['exactos']['carro'],
-       {x: [cuenta(cur['texto'], x), cuenta(ref['texto'], y)] for x, y in zip(OTRAS, OTRAS_V795)} | {'exactos': [cur['exactos'], ref['exactos']]})
+       all(cuenta_palabra(cur['texto'], x) == cuenta_palabra(ref['texto'], y) for x, y in pares)
+       and cur['exactos']['prestamo_nuevo'] == ref['exactos']['prestamo'] and cur['exactos']['prestamo'] == 0
+       and cur['exactos']['carro_nuevo'] == ref['exactos']['carro'] and (lang == 'es' or cur['exactos']['carro'] == 0),
+       {x: [cuenta_palabra(cur['texto'], x), cuenta_palabra(ref['texto'], y)] for x, y in pares} | {'exactos': [cur['exactos'], ref['exactos']]})
 
 
 def fin(R, errs, nombre):
@@ -543,9 +558,10 @@ async def c_datos(b):
         ok(R, f'control_datos_{lang}_la_v795_se_llama_tarjeta_bac', [d['name'] for d in v['debts']] == [VIEJO] + OTRAS_V795, [d['name'] for d in v['debts']])
         ok(R, f'datos_{lang}_ids_tipo_saldo_tasa_minimo_dia_y_poliza_como_la_v795', sin_nombre(a['debts']) == sin_nombre(v['debts']),
            [sin_nombre(a['debts']), sin_nombre(v['debts'])])
-        ok(R, f'datos_{lang}_nombres', [d['name'] for d in a['debts']] == [NUEVO] + OTRAS, [d['name'] for d in a['debts']])
+        ok(R, f'datos_{lang}_nombres', [d['name'] for d in a['debts']] == list(NOMBRES[lang]), [d['name'] for d in a['debts']])   # v7.116 · 6bx.2 y 116-Q42
         nombres[lang] = [d['name'] for d in a['debts']]
-    ok(R, 'datos_el_nombre_es_el_mismo_en_es_y_en', nombres.get('es') == nombres.get('en') == [NUEVO] + OTRAS, nombres)
+    # v7.116 · 116-Q42 reemplaza «el mismo nombre en ES y EN» de 6as: cada idioma trae los suyos, de la tabla de 6bx.2
+    ok(R, 'datos_cada_idioma_con_sus_nombres_6bx2', nombres.get('es') == list(NOMBRES['es']) and nombres.get('en') == list(NOMBRES['en']), nombres)
     return R
 
 
