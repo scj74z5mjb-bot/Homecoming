@@ -261,13 +261,18 @@ async def pagina(b, est, lang):
 PLAN = "()=>{const P=plan();return {ok:P.ok,months:P.months,interest:P.interest,bal:S.debts.map(d=>[d.id,Math.round(d.balance*100)/100])}}"
 async def leer_tuplan(pg, lang):
     await pg.click('#nav [data-tab=debts]'); await pg.wait_for_timeout(450)
-    t = await pg.evaluate("()=>document.querySelector('#planCard').innerText.replace(/\\s+/g,' ').trim()")
+    # v8 (spec 6v8.1 fila 31): «Lo de más va a X.» queda escondida en #planOrder (.rc-va-a) y X es la parada resaltada (.rc-va) del camino:
+    # se lee la frase escondida y se exige que las paradas resaltadas sean las mismas deudas; si no, los nombres no calzan y la prueba falla
+    t = await pg.evaluate("()=>{const pc=document.querySelector('#planCard');let t=pc.innerText;const va=pc.querySelector('#planOrder .rc-va-a');if(va)t=va.textContent+' '+t;return t.replace(/\\s+/g,' ').trim()}")
+    rc = await pg.evaluate("()=>document.querySelector('#view .rc-ruta')?[...document.querySelectorAll('#view .rc-ruta .rc-va .rc-nombre')].map(e=>e.textContent.replace(/\\s+/g,' ').trim()):null")
     cand = re.findall(r'Lo de más va a (.+?)\. ' if lang == 'es' else r'What you add on top goes to (.+?)\. ', t + ' ')
     cand = [x for x in cand if x not in ('one debt at a time', 'una sola deuda a la vez')]  # en inglés la frase de arriba («...goes to one debt at a time.») empieza igual
     va = re.match(r'(.*)', cand[-1]) if cand else None
     # v7.113 · spec 6bl.3 (opción A): N de calendario; con 0 y 1 la frase no lleva número: «Terminás todo este mes.» / «Terminás todo en 1 mes.»
     n = re.search(r'Terminás todo (?:en unos (\d+) meses|(este mes)|en (1) mes)' if lang == 'es' else r'Everything is paid (?:in about (\d+) months|(this month)|in (1) month)', t)
-    nombres = re.split(r' y | and |, ', va.group(1)) if va else []  # Tu plan puede nombrar dos: «Lo de más va a A y B» (la primera se paga este mes y lo que sobra pasa a la segunda)
+    nombres = re.split(r' y | and |, ', va.group(1)) if va else []
+    if rc is not None and sorted(rc) != sorted(nombres): nombres = ['(el camino resalta ' + ', '.join(rc) + ')']  # v8 fila 31: la parada resaltada tiene que ser la que nombra la frase
+    _ = None  # Tu plan puede nombrar dos: «Lo de más va a A y B» (la primera se paga este mes y lo que sobra pasa a la segunda)
     return dict(txt=t, va_a=va.group(1) if va else None, nombres=nombres, n=(int(n.group(1) or n.group(3) or 0) if n else None))
 async def leer_ysi(pg, monto):
     await pg.click('#planCard [data-action=whatif], #view .rc-acciones [data-action=whatif]'); await pg.wait_for_timeout(450)
