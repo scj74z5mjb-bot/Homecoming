@@ -8,7 +8,7 @@ const SALIDA = path.join(__dirname, 'datos');
 const SOLO = (process.env.SOLO || '').split(',').filter(Boolean);
 
 // sin marcas (P130): los nombres de los ejemplos de la app que son marcas se cambian por nombres comunes
-const SIN_MARCA = { 'Préstamo Popular': 'Préstamo personal', 'Tarjeta Credix': 'Tarjeta', 'Celular en Gollo': 'Celular a cuotas' };
+const SIN_MARCA = { 'Préstamo Popular': 'Préstamo personal', 'Tarjeta Credix': 'Tarjeta', 'Celular en Gollo': 'Celular a cuotas', 'Riteve': 'Revisión técnica' }; // Riteve es una empresa, no el trámite (revisión 14 nov)
 // gastos del PRO en noviembre 2026 (el reloj es el 11 nov), comercios sin marca
 const GASTOS = [['x1', '2026-11-02', 20000, 'comida', 'SUPER'], ['x2', '2026-11-04', 35000, 'comida', 'FERIA'], ['x3', '2026-11-06', 12000, 'comida', ''],
   ['x4', '2026-11-01', 150000, 'casa', 'ALQUILER'], ['x5', '2026-11-03', 9000, 'pasajes', ''], ['x6', '2026-11-05', 8000, 'familia', ''],
@@ -19,7 +19,7 @@ const GRUPOS = [['casa', 300000, 'dorado'], ['comida', 250000, 'verde'], ['pasaj
   .map(([id, a, c]) => ({ id, n: '', a, c }));
 
 const limpiar = S => { S = JSON.parse(JSON.stringify(S)); delete S.theme; S.toured = true; delete S.demo; delete S.demoSig;
-  (S.debts || []).forEach(d => { if (SIN_MARCA[d.name]) d.name = SIN_MARCA[d.name]; }); return S; };
+  (S.debts || []).concat(S.yearly || []).forEach(d => { if (SIN_MARCA[d.name]) d.name = SIN_MARCA[d.name]; }); return S; };
 const dividir = (S, k) => { const r = x => Math.round(x / k * 100) / 100; S = JSON.parse(JSON.stringify(S)); S.cur = '$';
   for (const c of ['salary', 'essentials', 'budget']) S[c] = r(S[c]);
   S.debts.forEach(d => { d.balance = r(d.balance); d.min = r(d.min); d.ins = r(d.ins || 0); });
