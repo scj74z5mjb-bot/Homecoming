@@ -1,0 +1,267 @@
+{
+ "id": "muchas-deudas",
+ "S": {
+  "lang": "es",
+  "cur": "₡",
+  "salary": 780000,
+  "hours": 173,
+  "essentials": 480000,
+  "payday": 30,
+  "budget": 185000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "s1",
+    "name": "Crédito en la tienda",
+    "type": "card",
+    "balance": 0,
+    "apr": 30,
+    "min": 15000,
+    "due": 2,
+    "ins": 0
+   },
+   {
+    "id": "s2",
+    "name": "Mueblería",
+    "type": "loan",
+    "balance": 267644,
+    "apr": 34,
+    "min": 32000,
+    "due": 5,
+    "ins": 0
+   },
+   {
+    "id": "s3",
+    "name": "Préstamo del celular",
+    "type": "loan",
+    "balance": 22520,
+    "apr": 24,
+    "min": 18000,
+    "due": 10,
+    "ins": 0
+   },
+   {
+    "id": "s4",
+    "name": "Tarjeta",
+    "type": "card",
+    "balance": 589041,
+    "apr": 36,
+    "min": 26000,
+    "due": 18,
+    "ins": 0
+   },
+   {
+    "id": "s5",
+    "name": "Préstamo de mi hermana",
+    "type": "loan",
+    "balance": 350000,
+    "apr": 0,
+    "min": 25000,
+    "due": 25,
+    "ins": 0
+   }
+  ],
+  "fund": {
+   "balance": 40000,
+   "monthly": 10000,
+   "log": [
+    {
+     "id": "g3",
+     "date": "2026-08-28",
+     "amount": 10000
+    },
+    {
+     "id": "g2",
+     "date": "2026-09-28",
+     "amount": 10000
+    },
+    {
+     "id": "g1",
+     "date": "2026-10-28",
+     "amount": 10000
+    }
+   ]
+  },
+  "yearly": [
+   {
+    "id": "y1",
+    "name": "Regalos de diciembre",
+    "amount": 80000,
+    "month": 12
+   },
+   {
+    "id": "y2",
+    "name": "Útiles escolares",
+    "amount": 60000,
+    "month": 2
+   }
+  ],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "q1",
+    "debt": "s1",
+    "date": "2026-07-02",
+    "total": 84000,
+    "interest": 4000,
+    "ins": 0
+   },
+   {
+    "id": "q2",
+    "debt": "s2",
+    "date": "2026-07-05",
+    "total": 32000,
+    "interest": 10767,
+    "ins": 0
+   },
+   {
+    "id": "q3",
+    "debt": "s3",
+    "date": "2026-07-10",
+    "total": 18000,
+    "interest": 6800,
+    "ins": 0
+   },
+   {
+    "id": "q4",
+    "debt": "s4",
+    "date": "2026-07-18",
+    "total": 26000,
+    "interest": 18600,
+    "ins": 0
+   },
+   {
+    "id": "q5",
+    "debt": "s5",
+    "date": "2026-07-25",
+    "total": 25000,
+    "interest": 0,
+    "ins": 0
+   },
+   {
+    "id": "q6",
+    "debt": "s1",
+    "date": "2026-08-02",
+    "total": 82000,
+    "interest": 2000,
+    "ins": 0
+   },
+   {
+    "id": "q7",
+    "debt": "s2",
+    "date": "2026-08-05",
+    "total": 32000,
+    "interest": 10165,
+    "ins": 0
+   },
+   {
+    "id": "q8",
+    "debt": "s3",
+    "date": "2026-08-10",
+    "total": 20000,
+    "interest": 6576,
+    "ins": 0
+   },
+   {
+    "id": "q9",
+    "debt": "s4",
+    "date": "2026-08-18",
+    "total": 26000,
+    "interest": 18378,
+    "ins": 0
+   },
+   {
+    "id": "q10",
+    "debt": "s5",
+    "date": "2026-08-25",
+    "total": 25000,
+    "interest": 0,
+    "ins": 0
+   },
+   {
+    "id": "q11",
+    "debt": "s2",
+    "date": "2026-09-05",
+    "total": 32000,
+    "interest": 9546,
+    "ins": 0
+   },
+   {
+    "id": "q12",
+    "debt": "s3",
+    "date": "2026-09-10",
+    "total": 102000,
+    "interest": 6308,
+    "ins": 0
+   },
+   {
+    "id": "q13",
+    "debt": "s4",
+    "date": "2026-09-18",
+    "total": 26000,
+    "interest": 18149,
+    "ins": 0
+   },
+   {
+    "id": "q14",
+    "debt": "s5",
+    "date": "2026-09-25",
+    "total": 25000,
+    "interest": 0,
+    "ins": 0
+   },
+   {
+    "id": "q15",
+    "debt": "s2",
+    "date": "2026-10-05",
+    "total": 32000,
+    "interest": 8910,
+    "ins": 0
+   },
+   {
+    "id": "q16",
+    "debt": "s3",
+    "date": "2026-10-10",
+    "total": 102000,
+    "interest": 4394,
+    "ins": 0
+   },
+   {
+    "id": "q17",
+    "debt": "s4",
+    "date": "2026-10-18",
+    "total": 26000,
+    "interest": 17914,
+    "ins": 0
+   },
+   {
+    "id": "q18",
+    "debt": "s5",
+    "date": "2026-10-25",
+    "total": 25000,
+    "interest": 0,
+    "ins": 0
+   },
+   {
+    "id": "q19",
+    "debt": "s2",
+    "date": "2026-11-05",
+    "total": 32000,
+    "interest": 8256,
+    "ins": 0
+   },
+   {
+    "id": "q20",
+    "debt": "s3",
+    "date": "2026-11-10",
+    "total": 102000,
+    "interest": 2442,
+    "ins": 0
+   }
+  ],
+  "toured": true
+ },
+ "reloj": "2026-11-11T10:00:00-06:00",
+ "llave": "homecoming.v7.proto"
+}

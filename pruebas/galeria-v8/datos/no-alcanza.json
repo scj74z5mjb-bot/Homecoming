@@ -1,0 +1,162 @@
+{
+ "id": "no-alcanza",
+ "S": {
+  "lang": "es",
+  "cur": "₡",
+  "salary": 650000,
+  "hours": 173,
+  "essentials": 450000,
+  "payday": 15,
+  "budget": 243000,
+  "method": "snowball",
+  "planDone": true,
+  "debts": [
+   {
+    "id": "t1",
+    "name": "Tarjeta 1",
+    "type": "card",
+    "balance": 1698253,
+    "apr": 36,
+    "min": 95000,
+    "due": 3,
+    "ins": 0
+   },
+   {
+    "id": "t2",
+    "name": "Tarjeta 2",
+    "type": "card",
+    "balance": 972339,
+    "apr": 32,
+    "min": 55000,
+    "due": 17,
+    "ins": 0
+   },
+   {
+    "id": "t3",
+    "name": "Préstamo con póliza",
+    "type": "loan",
+    "balance": 2508409,
+    "apr": 26,
+    "min": 88000,
+    "due": 24,
+    "ins": 9500
+   }
+  ],
+  "fund": {
+   "balance": 0,
+   "monthly": 0,
+   "log": []
+  },
+  "yearly": [],
+  "aguinaldo": 0,
+  "payments": [
+   {
+    "id": "q1",
+    "debt": "t1",
+    "date": "2026-07-03",
+    "total": 95000,
+    "interest": 57000,
+    "ins": 0
+   },
+   {
+    "id": "q2",
+    "debt": "t2",
+    "date": "2026-07-17",
+    "total": 60000,
+    "interest": 29333,
+    "ins": 0
+   },
+   {
+    "id": "q3",
+    "debt": "t3",
+    "date": "2026-07-24",
+    "total": 88000,
+    "interest": 56333,
+    "ins": 9500
+   },
+   {
+    "id": "q4",
+    "debt": "t1",
+    "date": "2026-08-03",
+    "total": 95000,
+    "interest": 55860,
+    "ins": 0
+   },
+   {
+    "id": "q5",
+    "debt": "t2",
+    "date": "2026-08-17",
+    "total": 60000,
+    "interest": 28516,
+    "ins": 0
+   },
+   {
+    "id": "q6",
+    "debt": "t3",
+    "date": "2026-08-24",
+    "total": 88000,
+    "interest": 55853,
+    "ins": 9500
+   },
+   {
+    "id": "q7",
+    "debt": "t1",
+    "date": "2026-09-03",
+    "total": 95000,
+    "interest": 54686,
+    "ins": 0
+   },
+   {
+    "id": "q8",
+    "debt": "t2",
+    "date": "2026-09-17",
+    "total": 60000,
+    "interest": 27676,
+    "ins": 0
+   },
+   {
+    "id": "q9",
+    "debt": "t3",
+    "date": "2026-09-24",
+    "total": 88000,
+    "interest": 55362,
+    "ins": 9500
+   },
+   {
+    "id": "q10",
+    "debt": "t1",
+    "date": "2026-10-03",
+    "total": 95000,
+    "interest": 53476,
+    "ins": 0
+   },
+   {
+    "id": "q11",
+    "debt": "t2",
+    "date": "2026-10-17",
+    "total": 60000,
+    "interest": 26814,
+    "ins": 0
+   },
+   {
+    "id": "q12",
+    "debt": "t3",
+    "date": "2026-10-24",
+    "total": 88000,
+    "interest": 54861,
+    "ins": 9500
+   },
+   {
+    "id": "q13",
+    "debt": "t1",
+    "date": "2026-11-03",
+    "total": 95000,
+    "interest": 52231,
+    "ins": 0
+   }
+  ],
+  "toured": true
+ },
+ "reloj": "2026-11-11T10:00:00-06:00",
+ "llave": "homecoming.v7.proto"
+}
