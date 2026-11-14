@@ -125,7 +125,13 @@ async def main():
                 if await pg.query_selector('#wAmt'):
                     chips = await pg.evaluate("()=>[...document.querySelectorAll('[data-action=whatif][data-k]')].map(b=>b.dataset.k)")
                     if 'extra' in chips:
-                        await pg.fill('#wAmt', str(c['monto'])); await pg.wait_for_timeout(200)
+                        # v7.116 · pedido de App (14 nov): con la máquina cargada, una espera fija de 200 a 250 ms a veces leía «» (n4_f3, barrido). Se espera
+                        # a que #wRes traiga texto (hasta 8 s); si no llega, se lee lo que haya y queda «» como antes (el caso lo dice en ysi)
+                        await pg.fill('#wAmt', str(c['monto']))
+                        try:
+                            await pg.wait_for_function("()=>{const e=document.querySelector('#wRes');return !!e&&e.innerText.replace(/\\s+/g,' ').trim().length>0}", timeout=8000)
+                        except Exception:
+                            cuenta['ysi_sin_texto'] = cuenta.get('ysi_sin_texto', 0) + 1
                         ysi = await pg.evaluate("()=>document.querySelector('#wRes').innerText.replace(/\\s+/g,' ').trim()")
                 await pg.evaluate("()=>closeSheet(true)")
             if ysi and re.search(r'₡-\d', ysi): f.append(f'¿Y si…? dice un ahorro negativo: {ysi[:120]}'); cuenta['negativo'] += 1
