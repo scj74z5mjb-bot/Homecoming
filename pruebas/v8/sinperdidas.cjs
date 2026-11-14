@@ -54,7 +54,7 @@ async function vacio(pg) {
   await b('Empezar'); await pg.waitForTimeout(500); await b('Saltar'); await pg.waitForTimeout(500);
   await pg.fill('#onbIn', '500000'); await b('Siguiente'); await pg.waitForTimeout(500);
   await pg.fill('#onbIn', '50000'); await b('Siguiente'); await pg.waitForTimeout(500);
-  await pg.fill('#onbIn', '1450000'); await pg.fill('#onbDay', '24'); await b('Siguiente'); await pg.waitForTimeout(500);
+  await pg.fill('#onbIn', '1450000'); if (await pg.evaluate(() => document.querySelector('#onbDay').tagName) === 'SELECT') await pg.selectOption('#onbDay', '24'); else await pg.fill('#onbDay', '24'); /* 6v8.23: en la v8 es una lista */ await b('Siguiente'); await pg.waitForTimeout(500);
   await pg.click('[data-action=onb-hw] >> nth=0'); await b('Ver mis horas'); await pg.waitForTimeout(2000);
   await pg.evaluate("(async()=>{const q=s=>document.querySelector(s),s=q('#view>section.th');if(!s){q('[data-action=onb-finish]').click();return}const g=s.querySelector('[data-action=th-sig]'),f=c=>new Promise(r=>{const k=()=>c()?r():requestAnimationFrame(k);k()});g.click();g.click();await f(()=>__v8Th().prog>=1);s.querySelector('[data-action=onb-finish]').click();await f(()=>!__v8Th().saliendo&&!q('#view>section.onb-reveal'))})()"); await pg.waitForTimeout(1200); // v8 · «Tus horas» en dos páginas (fila 29): «Siguiente» dos veces, «Entrar» y la salida; en la v7, el clic de siempre
   await pg.evaluate(() => { if (typeof tourI === 'number' && tourI >= 0) endTour(); debtRemove(S.debts[0].id); }); await pg.waitForTimeout(500);
