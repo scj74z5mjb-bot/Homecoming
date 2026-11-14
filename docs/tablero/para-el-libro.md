@@ -844,3 +844,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:39:37Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG1u36QoVH2bmGzP9g6GfSq8, «Revisar mi plan paso a paso»): «El plan primero» (la recomendada). P045.
 - 07:39:47Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG9W56rWnNyd12sjUhYX5CYW, porcentaje que pasa de lo que te llega): «El porcentaje real» (la recomendada). P045.
 - 07:42:12Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGV5ExxqmJ4NiMAedBn8yk18, cómo se escribe el porcentaje): «Como lo voté: <1 % y 36 %» (NO era la recomendada; la app queda con dos formas). P045.
+- 08:03:33Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGGoC3wKtDKrPLiGxmDMwpok, «¿Aprobás la encuesta con sus textos nuevos?»): «Sí, todo, con citar» (la recomendada). P119.
+- 08:05:12Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG6qjnUDKD37HbEbhhper7cQ, «¿Quitamos también «¿Llevan la plata en pareja?»?»): «Dejarla» (NO era la recomendada). P119.
+- 08:05:18Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGEP1ayw1UhLYjxRiBinCaLi, «¿Vas a pegar respuestas de la encuesta en Claude?»): «No» (NO era la recomendada). P119.
