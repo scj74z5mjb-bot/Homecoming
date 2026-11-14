@@ -23,7 +23,7 @@
   --cr-track:#3A4356; --cr-ficha-t:#202532;
 }
 :root{
-  --cr-ui:'PJS v8',-apple-system,BlinkMacSystemFont,sans-serif; --cr-num:'Bricolage v8','PJS v8',sans-serif;
+  --cr-ui:'PJS v8',-apple-system,BlinkMacSystemFont,sans-serif; --cr-num:'PJS v8',sans-serif; /* Fable 10: sin Bricolage (fila 27); 32-cifras-pjs.css lo fija igual */
   --ink:var(--cr-hoja); --ink-2:var(--cr-block); --card:var(--cr-block); --text:var(--cr-ink); --muted:var(--cr-muted); --faint:var(--cr-muted);
   --hair:var(--cr-hair); --line:var(--cr-field); --accent:var(--cr-indigo); --accent-soft:var(--cr-celeste); --cta:var(--cr-indigo);
   --apricot:var(--cr-apri); --on-apricot:var(--cr-on-apri); --green:var(--cr-green); --red-text:var(--cr-red); --ui:var(--cr-ui); --serif:var(--cr-num);

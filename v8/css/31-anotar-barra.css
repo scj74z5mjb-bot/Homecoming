@@ -9,15 +9,14 @@ html[data-lugar] nav.tabs .in{grid-template-columns:repeat(2,minmax(min-content,
 html[data-lugar] nav.tabs .tab{gap:8px;white-space:nowrap;padding-left:var(--lg-pad,4px);padding-right:var(--lg-pad,4px)}
 /* el botón «Anotar»: no es pestaña, nunca queda «on» */
 html[data-lugar] nav.tabs .tab.lg-anotar{gap:var(--lg-gap,6px);padding:0 0 6px;background:none!important;color:inherit;min-width:48px;cursor:pointer}
-html[data-lugar] nav.tabs .lg-anotar .lg-circ{display:grid;place-items:center;width:var(--lg-circ,48px);height:var(--lg-circ,48px);border-radius:999px;background:var(--cr-apri);color:var(--cr-on-apri);flex:none}
-html[data-lugar] nav.tabs .lg-anotar .lg-circ svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Fable 10: el círculo albaricoque de la maqueta ya no se usa (siempre data-lugar-circulo=sin): el dibujo va a 22 px, trazo 1,6, sin fondo */
+html[data-lugar] nav.tabs .lg-anotar .lg-circ{display:grid;place-items:center;width:22px;height:22px;border-radius:0;background:none!important;color:inherit;flex:none;box-shadow:none!important}
+html[data-lugar] nav.tabs .lg-anotar .lg-circ svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* Hoy con un solo acceso redondo: el círculo queda solo, centrado */
 html[data-lugar] #view .cr-accesos.lg-uno{grid-template-columns:minmax(0,1fr);max-width:180px}
 html[data-lugar] #view .cr-accesos.lg-vacio{display:none}
 /* sin círculo: «Anotar» con el peso de las pestañas; el dibujo a 22 px, trazo 1,6, en la tinta de las pestañas sin elegir; 8 px al rótulo; misma línea de base */
 html[data-lugar][data-lugar-circulo=sin] nav.tabs .tab.lg-anotar{gap:8px;padding:6px var(--lg-pad,4px) 5px;min-width:44px}
-html[data-lugar][data-lugar-circulo=sin] nav.tabs .lg-anotar .lg-circ{width:22px;height:22px;background:none!important;color:inherit;border-radius:0;box-shadow:none!important}
-html[data-lugar][data-lugar-circulo=sin] nav.tabs .lg-anotar .lg-circ svg{width:22px;height:22px;stroke-width:1.6}
 /* la píldora de la pestaña elegida con aire: cada columna mide su contenido y el sobrante se reparte; 9 px de relleno a cada lado de una pestaña
    (8,25 bajo 340 px, con la barra a 4 px de relleno a los lados), 44 px de ancho como mínimo; «Anotar» lleva 8 px a cada lado. Letra de 12 px, sin cortar. */
 html[data-lugar] nav.tabs .in{grid-template-columns:repeat(5,auto);justify-content:space-between;column-gap:0}

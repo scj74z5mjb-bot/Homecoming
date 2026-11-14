@@ -3,7 +3,6 @@
    El acceso «Anotar» es una copia del acceso aprobado (mismas clases de corredor.css): acá no se le cambia nada.
    La hoja: la hoja oscura de «Vidrio» que sube desde abajo, título 22/600 (17/600 bajo 390, vidrio-titulo-hojas.css);
    filas de 52 px o más, 17/24 400 en la tinta de la hoja, línea fina (--cr-hair) entre filas, sin cajas, sin iconos; la «›» de siempre. */
-#view .cr-accesos .door.an-oculto{display:none!important}
 #sheet #sheetBody .an-filas{margin:8px 0 0;padding:0}
 #sheet #sheetBody .an-fila{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:0;padding:14px 0;border:0;border-top:1px solid var(--cr-hair);border-radius:0;background:none;box-shadow:none;color:var(--cr-ink);font:400 17px/24px var(--cr-ui);text-align:left;cursor:pointer}
 #sheet #sheetBody .an-fila:first-child{border-top:0}

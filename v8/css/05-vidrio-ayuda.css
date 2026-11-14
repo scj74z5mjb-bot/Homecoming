@@ -8,7 +8,9 @@
 /* el texto se queda como nombre accesible: fuera de la vista, no borrado */
 .brand-bar .icons .cr-ayuda .dl{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 /* con una hoja abierta o en Ajustes, como el engranaje: no se ve (la fila tampoco se veía ahí) */
-body:has(#sheet.open) .brand-bar .cr-ayuda,body.set-mode .brand-bar .cr-ayuda,body.onb-mode .brand-bar .cr-ayuda{visibility:hidden}
+/* Fable 9 (revisión de la vista previa 1): la regla con :has() va sola, para que un Safari anterior al 15.4 no tire también las otras dos */
+body.set-mode .brand-bar .cr-ayuda,body.onb-mode .brand-bar .cr-ayuda{visibility:hidden}
+body:has(#sheet.open) .brand-bar .cr-ayuda{visibility:hidden}
 /* sin la fila del final, el último bloque de la hoja (el consejo en Hoy, «Cuánto va a cada deuda» en Deudas) traía 16 de
    margen abajo que la fila tapaba: se quita, para que el final sea el mismo en las cuatro pestañas (los 120 de la hoja) */
 #view .cr-hoja>:last-child,#view .cr-hoja>#dayTip:last-child{margin-bottom:0}

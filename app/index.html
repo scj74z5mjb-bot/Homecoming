@@ -940,7 +940,7 @@ body.compacta #view .focus-card.franja>.fr-art{margin-top:-46%}body.compacta #vi
   --cr-track:#3A4356; --cr-ficha-t:#202532;
 }
 :root{
-  --cr-ui:'PJS v8',-apple-system,BlinkMacSystemFont,sans-serif; --cr-num:'Bricolage v8','PJS v8',sans-serif;
+  --cr-ui:'PJS v8',-apple-system,BlinkMacSystemFont,sans-serif; --cr-num:'PJS v8',sans-serif; /* Fable 10: sin Bricolage (fila 27); 32-cifras-pjs.css lo fija igual */
   --ink:var(--cr-hoja); --ink-2:var(--cr-block); --card:var(--cr-block); --text:var(--cr-ink); --muted:var(--cr-muted); --faint:var(--cr-muted);
   --hair:var(--cr-hair); --line:var(--cr-field); --accent:var(--cr-indigo); --accent-soft:var(--cr-celeste); --cta:var(--cr-indigo);
   --apricot:var(--cr-apri); --on-apricot:var(--cr-on-apri); --green:var(--cr-green); --red-text:var(--cr-red); --ui:var(--cr-ui); --serif:var(--cr-num);
@@ -1358,7 +1358,9 @@ body{background-color:var(--vd-base);background-image:none}
 /* el texto se queda como nombre accesible: fuera de la vista, no borrado */
 .brand-bar .icons .cr-ayuda .dl{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 /* con una hoja abierta o en Ajustes, como el engranaje: no se ve (la fila tampoco se veía ahí) */
-body:has(#sheet.open) .brand-bar .cr-ayuda,body.set-mode .brand-bar .cr-ayuda,body.onb-mode .brand-bar .cr-ayuda{visibility:hidden}
+/* Fable 9 (revisión de la vista previa 1): la regla con :has() va sola, para que un Safari anterior al 15.4 no tire también las otras dos */
+body.set-mode .brand-bar .cr-ayuda,body.onb-mode .brand-bar .cr-ayuda{visibility:hidden}
+body:has(#sheet.open) .brand-bar .cr-ayuda{visibility:hidden}
 /* sin la fila del final, el último bloque de la hoja (el consejo en Hoy, «Cuánto va a cada deuda» en Deudas) traía 16 de
    margen abajo que la fila tapaba: se quita, para que el final sea el mismo en las cuatro pestañas (los 120 de la hoja) */
 #view .cr-hoja>:last-child,#view .cr-hoja>#dayTip:last-child{margin-bottom:0}
@@ -1961,7 +1963,6 @@ body.onb-barrio #view{padding:0}
    El acceso «Anotar» es una copia del acceso aprobado (mismas clases de corredor.css): acá no se le cambia nada.
    La hoja: la hoja oscura de «Vidrio» que sube desde abajo, título 22/600 (17/600 bajo 390, vidrio-titulo-hojas.css);
    filas de 52 px o más, 17/24 400 en la tinta de la hoja, línea fina (--cr-hair) entre filas, sin cajas, sin iconos; la «›» de siempre. */
-#view .cr-accesos .door.an-oculto{display:none!important}
 #sheet #sheetBody .an-filas{margin:8px 0 0;padding:0}
 #sheet #sheetBody .an-fila{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:0;padding:14px 0;border:0;border-top:1px solid var(--cr-hair);border-radius:0;background:none;box-shadow:none;color:var(--cr-ink);font:400 17px/24px var(--cr-ui);text-align:left;cursor:pointer}
 #sheet #sheetBody .an-fila:first-child{border-top:0}
@@ -2039,15 +2040,14 @@ html[data-lugar] nav.tabs .in{grid-template-columns:repeat(2,minmax(min-content,
 html[data-lugar] nav.tabs .tab{gap:8px;white-space:nowrap;padding-left:var(--lg-pad,4px);padding-right:var(--lg-pad,4px)}
 /* el botón «Anotar»: no es pestaña, nunca queda «on» */
 html[data-lugar] nav.tabs .tab.lg-anotar{gap:var(--lg-gap,6px);padding:0 0 6px;background:none!important;color:inherit;min-width:48px;cursor:pointer}
-html[data-lugar] nav.tabs .lg-anotar .lg-circ{display:grid;place-items:center;width:var(--lg-circ,48px);height:var(--lg-circ,48px);border-radius:999px;background:var(--cr-apri);color:var(--cr-on-apri);flex:none}
-html[data-lugar] nav.tabs .lg-anotar .lg-circ svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Fable 10: el círculo albaricoque de la maqueta ya no se usa (siempre data-lugar-circulo=sin): el dibujo va a 22 px, trazo 1,6, sin fondo */
+html[data-lugar] nav.tabs .lg-anotar .lg-circ{display:grid;place-items:center;width:22px;height:22px;border-radius:0;background:none!important;color:inherit;flex:none;box-shadow:none!important}
+html[data-lugar] nav.tabs .lg-anotar .lg-circ svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* Hoy con un solo acceso redondo: el círculo queda solo, centrado */
 html[data-lugar] #view .cr-accesos.lg-uno{grid-template-columns:minmax(0,1fr);max-width:180px}
 html[data-lugar] #view .cr-accesos.lg-vacio{display:none}
 /* sin círculo: «Anotar» con el peso de las pestañas; el dibujo a 22 px, trazo 1,6, en la tinta de las pestañas sin elegir; 8 px al rótulo; misma línea de base */
 html[data-lugar][data-lugar-circulo=sin] nav.tabs .tab.lg-anotar{gap:8px;padding:6px var(--lg-pad,4px) 5px;min-width:44px}
-html[data-lugar][data-lugar-circulo=sin] nav.tabs .lg-anotar .lg-circ{width:22px;height:22px;background:none!important;color:inherit;border-radius:0;box-shadow:none!important}
-html[data-lugar][data-lugar-circulo=sin] nav.tabs .lg-anotar .lg-circ svg{width:22px;height:22px;stroke-width:1.6}
 /* la píldora de la pestaña elegida con aire: cada columna mide su contenido y el sobrante se reparte; 9 px de relleno a cada lado de una pestaña
    (8,25 bajo 340 px, con la barra a 4 px de relleno a los lados), 44 px de ancho como mínimo; «Anotar» lleva 8 px a cada lado. Letra de 12 px, sin cortar. */
 html[data-lugar] nav.tabs .in{grid-template-columns:repeat(5,auto);justify-content:space-between;column-gap:0}
