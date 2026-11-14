@@ -1,4 +1,5 @@
-// spec 6v8.11 g (S2 de la revisión de seguridad, 14 nov): tope a los calendarios nuevos y borrado de los que no se usan en 90 días.
+// spec 6v8.11 g (S2 de la revisión de seguridad, 14 nov): tope a los calendarios nuevos y borrado de los que no se usan en 90 días;
+// la huella del IP con una sal secreta de cada día, borrada al día siguiente (caso 8).
 // Corre la lógica de servidor/calendario.mjs con la tienda en memoria de servidor/boveda.mjs (la misma que usa servidor/local.mjs).
 // Uso (desde pruebas/): node v8/calendario-tope.cjs   · BASE=ruta/a/calendario.mjs prueba otro archivo (el de antes tiene que fallar)
 const path = require('path'), fs = require('fs');
@@ -68,6 +69,34 @@ const hex = n => [...Array(n)].map(() => '0123456789abcdef'[Math.floor(Math.rand
   ok(!L.M.has('n/h/2026-11-14T08/ab') && L.M.has('n/h/2026-11-14T10/ab'), 'los contadores de la hora no quedaron bien');
   await limpiar(L, Date.parse('2027-02-13T10:00:00Z'));   // 91 días después del 14 nov
   ok(!L.M.has('c/' + 'c'.repeat(32)), 'el que no tenía día no se borró 91 días después');
+  // 8 · la huella del IP (arreglo del 14 nov): HMAC con una sal al azar de cada día, guardada en la tienda y borrada al día siguiente.
+  //     Un SHA-256 sin secreto se revierte probando todos los IP: con la huella de antes estos casos fallan.
+  const crypto = require('crypto'), sha = t => crypto.createHash('sha256').update(t).digest('hex');
+  const huellasDe = t => [...t.M.keys()].filter(x => x.startsWith('n/h/')).map(x => x.split('/')[3]);
+  const H = tiendaMemoria(), H2 = tiendaMemoria(), D1 = Date.parse('2026-11-20T10:00:00Z'), D2 = Date.parse('2026-11-21T10:00:00Z');
+  const ponerEn = async (t, ip, ahora) => (await manejar(new Request(`http://x/api/cal/${hex(32)}?nuevo=1`, { method: 'PUT', headers: { authorization: 'Bearer ' + hex(64) }, body: ICS }), t, { ip, ahora })).status;
+  ok(await ponerEn(H, '201.5.5.5', D1) === 200 && await ponerEn(H2, '201.5.5.5', D1) === 200, 'crear para comparar huellas no dio 200');
+  const h1 = huellasDe(H), h2 = huellasDe(H2), crudas = ['ip:201.5.5.5', '201.5.5.5'].map(x => sha(x).slice(0, 32));
+  ok(h1.length === 1 && h2.length === 1, `se esperaba una huella en cada tienda (hay ${h1.length} y ${h2.length})`);
+  ok(!h1.some(x => crudas.includes(x)), 'la huella del IP es su SHA-256 sin secreto: se revierte probando todos los IP');
+  ok(h1[0] !== h2[0], 'el mismo IP el mismo día da la misma huella en dos servidores: la huella no lleva un secreto al azar');
+  const sal1 = H.M.get('s/2026-11-20'); ok(sal1 && /^[0-9a-f]{64}$/.test(JSON.parse(sal1.d).s), 'la sal del 20 nov no está en la tienda (s/2026-11-20, 32 bytes)');
+  const fuente = fs.readFileSync(CAL, 'utf8');
+  ok(/getRandomValues/.test(fuente) && !/[0-9a-f]{64}/i.test(fuente.replace(/\{64\}/g, '')) && !/process\.env/.test(fuente), 'la sal no sale del azar en el servidor (o hay una fija o de una variable en el código)');
+  ok(await ponerEn(H, '201.5.5.5', D1 + 1800e3) === 200 && new Set(huellasDe(H)).size === 1, 'el mismo IP el mismo día cambió de huella: el tope por hora no lo cuenta');
+  ok(await ponerEn(H, '201.5.5.5', D2) === 200, 'crear al día siguiente no dio 200');
+  const dia2 = [...H.M.keys()].filter(x => x.startsWith('n/h/2026-11-21')).map(x => x.split('/')[3]);
+  ok(dia2.length === 1 && dia2[0] !== h1[0], 'el mismo IP al día siguiente tiene la misma huella: la sal no cambia cada día');
+  // la primera huella del día borra la sal de ayer y las huellas de ayer, aunque no haya corrido la limpieza
+  ok(!H.M.has('s/2026-11-20'), 'la sal del 20 nov sigue el 21 después de la primera huella del día');
+  ok(!huellasDe(H).includes(h1[0]), 'la huella del 20 nov sigue el 21 después de la primera huella del día');
+  // la limpieza diaria borra la huella a más tardar al día siguiente: huellas de las 23 h y la sal de ayer
+  const Lh = tiendaMemoria();
+  await Lh.set('s/2026-11-21', { s: hex(64) }); await Lh.set('s/2026-11-22', { s: hex(64) });
+  await Lh.set('n/h/2026-11-21T23/' + hex(32), { n: 3 }); await Lh.set('n/h/2026-11-21T00/' + hex(32), { n: 1 }); await Lh.set('n/d/2026-11-21', { n: 4 });
+  await limpiar(Lh, Date.parse('2026-11-22T00:05:00Z'));   // la corrida de @daily (medianoche UTC)
+  ok(![...Lh.M.keys()].some(x => x.includes('2026-11-21')), `después de la limpieza del 22 quedan claves del 21: ${[...Lh.M.keys()].filter(x => x.includes('2026-11-21')).join(', ')}`);
+  ok(Lh.M.has('s/2026-11-22'), 'la limpieza borró la sal de hoy');
   // 7 · la función de Netlify pasa el IP y tiene rateLimit; la limpieza está programada
   const fn = fs.readFileSync(path.join(__dirname, '..', '..', 'netlify', 'functions', 'cal.mjs'), 'utf8');
   ok(/context\s*&&\s*context\.ip/.test(fn), 'cal.mjs no le pasa context.ip a manejar');

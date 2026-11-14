@@ -55,27 +55,53 @@ async function contar(tienda, k, tope) {
   }
   return false;
 }
+// La huella del IP (arreglo del 14 nov, hallado por el segundo constructor): un SHA-256 sin secreto se revierte probando los 4 mil millones de IP.
+// Por eso es un HMAC con una sal de 32 bytes al azar que cambia cada día. La sal vive en la tienda (s/<día>), nunca en el repo,
+// y se borra al día siguiente: después de eso nadie, ni quien tenga la tienda, puede saber de qué IP era una huella.
+const aHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function sal(tienda, ahora) {
+  const k = `s/${dia(ahora)}`;
+  for (let i = 0; i < 4; i++) {
+    const r = await tienda.get(k);
+    if (r && r.data && /^[0-9a-f]{64}$/.test(r.data.s)) return r.data.s;
+    const s = aHex(crypto.getRandomValues(new Uint8Array(32)));
+    const w = await tienda.set(k, { s }, { onlyIfNew: true });
+    if (w.modified) { await limpiarHuellas(tienda, ahora); return s; }   // la primera del día borra las de antes aunque no corra la limpieza programada
+  }
+  throw new Error('sal');
+}
+async function huellaIp(tienda, ip, ahora) {
+  const s = await sal(tienda, ahora), b = new Uint8Array(s.match(/../g).map(x => parseInt(x, 16)));
+  const llave = await crypto.subtle.importKey('raw', b, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return aHex(await crypto.subtle.sign('HMAC', llave, new TextEncoder().encode('ip:' + (ip || 'sin-ip')))).slice(0, 32);
+}
 async function hayCupo(tienda, ip, ahora) {
-  const ipH = (await huella('ip:' + (ip || 'sin-ip'))).slice(0, 32);   // el IP no se guarda: solo su huella
+  const ipH = await huellaIp(tienda, ip, ahora);   // el IP no se guarda: solo su huella con la sal del día
   const kd = `n/d/${dia(ahora)}`, kh = `n/h/${hora(ahora)}/${ipH}`;
   const d = await tienda.get(kd), h = await tienda.get(kh);
   if ((d && d.data.n >= TOPE.porDia) || (h && h.data.n >= TOPE.porIpHora)) return false;
   return (await contar(tienda, kh, TOPE.porIpHora)) && (await contar(tienda, kd, TOPE.porDia));
 }
 
-// Borra los calendarios sin uso en más de TOPE.diasSinUso días y los contadores de días y horas que ya pasaron. La corre cal-limpiar.mjs una vez al día.
+// Borra los calendarios sin uso en más de TOPE.diasSinUso días, los contadores que ya pasaron y las sales de días anteriores. La corre cal-limpiar.mjs una vez al día.
 // Un calendario de antes de esta regla (sin «u») toma el día de hoy: no se borra de una vez.
 export async function limpiar(tienda, ahora = Date.now()) {
-  const hoy = dia(ahora), limite = dia(ahora - TOPE.diasSinUso * 864e5), hh = hora(ahora);
+  const hoy = dia(ahora), limite = dia(ahora - TOPE.diasSinUso * 864e5);
   let borrados = 0;
   for (const k of await tienda.list('c/')) {
     const r = await tienda.get(k); if (!r) continue;
     if (!r.data.u) { await tienda.set(k, { ...r.data, u: hoy }, { onlyIfMatch: r.etag }); continue; }
     if (r.data.u < limite) { await tienda.del(k); borrados++; }
   }
+  await limpiarHuellas(tienda, ahora);
+  return borrados;
+}
+// Los contadores de días y horas que ya pasaron y las sales de días que ya pasaron. Una huella vive, a lo más, hasta la limpieza del día siguiente.
+async function limpiarHuellas(tienda, ahora) {
+  const hoy = dia(ahora), hh = hora(ahora);
   for (const k of await tienda.list('n/d/')) if (k.slice(4) < hoy) await tienda.del(k);
   for (const k of await tienda.list('n/h/')) if (k.slice(4, 17) < hh) await tienda.del(k);
-  return borrados;
+  for (const k of await tienda.list('s/')) if (k.slice(2) < hoy) await tienda.del(k);
 }
 
 export async function manejar(req, tienda, op = {}) {
