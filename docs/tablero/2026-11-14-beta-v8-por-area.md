@@ -13,7 +13,7 @@ Sacado de la fuente: `PASE-V8.md` (filas 1 a 33, 07:27Z), el git de las ramas `c
 | Logo con pellizco (30, P137) | sí | sí (3a2c677b) | logo.cjs 18 de 18 | verlo en la v8; la fila ICONO-B no está en la rama de Diseño |
 | Armá tu plan (17) | sí | sí (6aadc6db) | sí | la frase «Podés cambiar todo esto en Deudas.» (texto nuevo, va en la tanda) |
 | «Anotar» en la barra (24, 25) | sí | sí (aecfd9a3) | anotar.cjs | nada |
-| Íconos planos (27) | el juego sí; dónde va cada uno NO | solo en la bienvenida | — | voto lugar por lugar (PASE §7) |
+| Íconos planos (27) | sí, lugar por lugar (08:36–08:38Z) | solo en la bienvenida; el resto lo construye el constructor 1 | — | nada |
 | Deudas «El camino a casa» (31) | sí | sí (f0d59549, ed24f82d) | camino.cjs | «Falta medir casos raros» del orden |
 | Cuotas en el camino (32) | sí | sí (ea158543) | cuotaspagado.cjs 228 de 228 | nada |
 | «¿Y si…?» «Deslizar y ver» + tope (33) | sí (07:05Z y 07:25Z) | sí, constructor 2 (76d35dd0, antes del voto del tope) | no encontré prueba propia todavía | nada; la escala del salto no la votó |

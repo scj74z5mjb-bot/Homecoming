@@ -851,3 +851,9 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 08:00:31Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG52zrxqzEF7cK1Xi3iT39mW): «Aprobar la ficha» (en español; la recomendada). P140.
 - 08:02:44Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGUua7eYGFaojtMH8Je9oUxz): «Esconder el PRO por ahora» (versión de tienda de diciembre; la recomendada). P140.
 - 08:26:15Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGCamPVv96ZZEeudahkrpRjz): «cr.homecoming.app» (identificador fijo; la recomendada). P140.
+- 08:21:57Z (según la directora): nombre de versión «v8.0». P127.
+- 08:28:46Z (según la directora): la encuesta se abre solo con su enlace. P119.
+- 08:36:54Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGTU9avgqpHRjSs1pdxCefUs, ícono de la tarjeta «Armá tu plan» de Deudas): «1A Mapa» (la recomendada). P133.
+- 08:37:02Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG2h1tWKNtpE137euBL5pHvP, primer paso de Armá tu plan): «2C Sin dibujo» (NO era la recomendada). P133.
+- 08:37:54Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG8gWKKuPnNVCnB6MhZ79yXU, consejo después de «Ya pagué»): «3C Sin dibujo» (NO era la recomendada). P133.
+- 08:38:05Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG7LCGRkc1Y9yfrv9SdE6TfH, aviso «Logro nuevo»): «4A Tarrito del juego» (la recomendada). P133.
