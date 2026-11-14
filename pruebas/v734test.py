@@ -50,7 +50,7 @@ async def main():
     await pg.evaluate("S.fund.log=[];save();render()"); await w(pg)
     before=await pg.evaluate("JSON.stringify([S.budget,S.fund,S.essentials,S.payments.length,freeCash()])")
     R['fund_not_done_without_log']='Apartado ✓' not in await pg.inner_text('#payOrder')
-    R['debts_not_done_while_pending']='Pagadas este mes ✓' not in await pg.inner_text('#payOrder')
+    R['debts_not_done_while_pending']='Pagadas ✓' not in await pg.inner_text('#payOrder')   # v7.116 · 6bw.4 (opción 13): el rótulo es «Pagadas ✓»; con el viejo esta línea pasaba sola (6bw.6)
     await pg.evaluate("tab='progress';render()"); await w(pg)  # v7.83 · spec 6z.1: «Agregué» y «Usé» están en la tarjeta del ahorro de Progreso
     await pg.click('#fundBtns [data-action=fund][data-k=add]'); await w(pg); R['fund_row_opens_add']=await pg.evaluate("!!document.getElementById('fAmt')")  # spec 6l R (R4 a): la fila del ahorro baja a la tarjeta; «Agregué» de la tarjeta abre la hoja
     await pg.evaluate("closeSheet(true)"); await w(pg)
@@ -59,7 +59,7 @@ async def main():
     await pg.evaluate("tab='savings';render()"); await w(pg)
     R['fund_done_after_add']='Apartado ✓' in await pg.inner_text('#payOrder')
     await pg.evaluate("monthPayments().filter(x=>!x.paid).forEach((x,i)=>S.payments.push({id:'t'+i,debt:x.d.id,date:localISO(),total:x.amount,interest:0,ins:0}));save();render()"); await w(pg)
-    R['debts_done_after_paying']='Pagadas este mes ✓' in await pg.inner_text('#payOrder')
+    R['debts_done_after_paying']='Pagadas ✓' in await pg.inner_text('#payOrder')   # v7.116 · 6bw.4 (opción 13): «Pagadas este mes ✓» pasa a «Pagadas ✓»
     R['ok_rows_not_struck']=await pg.evaluate("[...document.querySelectorAll('#payOrder .row-btn.ok .amt')].every(x=>getComputedStyle(x).textDecorationLine!=='line-through')")
     await pg.click('#payOrder [data-action=month]'); await w(pg,500); R['debts_row_opens_month_here']=await pg.evaluate("tab==='savings'&&sheetOpen()&&document.querySelector('#sheetBody h3').textContent===t('this_month')")  # spec 6l R (R5): antes saltaba a Hoy (debts_row_goes_to_today); ahora abre «Pagos de este mes» encima de Tu plata
     R['errors_order']=errs; await ctx.close()
@@ -122,7 +122,7 @@ async def main():
     await pg.evaluate("closeSheet(true)")
     # ✓ de deudas solo si lo pagado cubre el pago del mes
     await pg.evaluate("loadDemo('base');S.lang='es';monthPayments().filter(x=>!x.paid).forEach((x,i)=>S.payments.push({id:'q'+i,debt:x.d.id,date:localISO(),total:Math.round(x.amount/2),interest:0,ins:0}));save();tab='savings';render()"); await w(pg)
-    R['partial_no_check']='Pagadas este mes ✓' not in await pg.inner_text('#payOrder')
+    R['partial_no_check']='Pagadas ✓' not in await pg.inner_text('#payOrder')   # v7.116 · 6bw.4 (opción 13): el rótulo es «Pagadas ✓»; con el viejo esta línea pasaba sola (6bw.6)
     # por día en dólares (v7.66 · 6o.1 C2: a la unidad; antes por semana)
     await pg.evaluate("S.cur='$';S.salary=3000;S.essentials=1500;S.budget=600;S.fund.monthly=100;S.yearly=[];S.debts.forEach(d=>{d.min=Math.min(d.min,150)});S.payments=[];save();render()"); await w(pg)
     # v7.95 · sin los pagos en colones del ejemplo: desde la v7.93 (spec 6ak.1) cada fila de deudas cuenta máx(su parte, lo pagado), y los pagos del ejemplo (₡305,000 este mes) dejaban «Lo que te queda» en negativo
