@@ -3,10 +3,10 @@
    (una respuesta grande y las demás en filas, con mxRun de la app) y pone un deslizador que escribe en el mismo campo #wAmt, como si se
    escribiera; la respuesta la sigue calculando la app. Las cajitas de la app quedan en #wRes, escondidas (.ys-fuera), para las pruebas.
    · la grande: «Terminás antes» (wi_sooner) o «Terminás después» (wi_later) si sale; si no, la primera cajita;
-   · «Si pierdo el trabajo» no lleva campo ni deslizador;
+   · «Sin ingreso» (wi_job) no lleva campo ni deslizador;
    · el monto va abajo solo si cabe sin deslizar la hoja con cualquier monto del deslizador (punto 4, decide());
    · el deslizador dice su nombre (el rótulo del campo) y su valor (aria-valuetext, el texto del campo);
-   · al cambiar de pregunta la respuesta entra con un fundido; al mover el monto, sin fundido; con «Reducir movimiento», quieta. */
+   · al abrir la hoja y al cambiar de pregunta la respuesta entra con un fundido; al mover el monto, sin fundido; con «Reducir movimiento», quieta. */
 (function(){
   if (typeof shWhatIf !== 'function') return;
 
@@ -33,7 +33,7 @@
   const hoja = () => { const s = document.getElementById('sheet'); return s && s.dataset.n === 'whatif' && s.classList.contains('open') ? s : null; };
   const pon = (e, c, si = true) => { if (e && e.classList.contains(c) !== si) e.classList.toggle(c, si); };
   const txt = e => e ? e.innerHTML.trim() : '';
-  let yo = false, kAntes = null;
+  let yo = false, kAntes = null, midiendo = false, abriendo = false, pend = false;
 
   // la respuesta: de las cajitas, una grande y las demás en filas (mxRun, el mismo renglón de las hojas de la app)
   function respuesta(wr){
@@ -72,8 +72,15 @@
       deslizador(k);
       const nueva = k !== kAntes; kAntes = k;
       const hecha = respuesta(wr), res = wr.querySelector('.ys-res');
-      if (hecha && res && nueva && !QUIETO()) { res.classList.add('ys-entra'); requestAnimationFrame(() => requestAnimationFrame(() => res.classList.remove('ys-entra'))); }
+      if (nueva) pend = true; // el fundido se pone cuando decide() terminó de probar montos (si no, se pierde al volver a pintar)
+      if (hecha && !midiendo && !abriendo) fundido();
     } finally { yo = false; }
+  }
+
+  // el fundido de la respuesta al abrir la hoja y al cambiar de pregunta (no al mover el monto)
+  function fundido(){
+    const res = document.querySelector('#wRes .ys-res'); if (!pend || !res) return; pend = false; if (QUIETO()) return;
+    res.classList.add('ys-entra'); requestAnimationFrame(() => requestAnimationFrame(() => res.classList.remove('ys-entra')));
   }
 
   // punto 4: el monto va abajo (clase ys-arriba en #sheet) solo si, con ese orden, la hoja no se desliza con ningún monto del deslizador:
@@ -88,19 +95,24 @@
     const k = (s.querySelector('.chips .chip.on') || { dataset: {} }).dataset.k, antes = inp.value, max = +r.max, paso = +r.step || 1;
     const cabe = () => s.scrollHeight <= s.clientHeight + 1;
     const escribe = v => { inp.value = k === 'raise' ? String(v) : amtIn(v); inp.dispatchEvent(new Event('input', { bubbles: true })); };
-    let ok = cabe();
-    try { for (const f of [0, 1, .25, .5, .75]) { if (!ok) break; escribe(Math.round(max * f / paso) * paso); ok = cabe(); } }
-    finally { inp.value = antes; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+    let ok = cabe(), toco = false; midiendo = true;
+    try { for (const f of [0, 1, .25, .5, .75]) { if (!ok) break; toco = true; escribe(Math.round(max * f / paso) * paso); ok = cabe(); } }
+    finally { if (toco) { inp.value = antes; inp.dispatchEvent(new Event('input', { bubbles: true })); } midiendo = false; }
     if (!ok) pon(s, 'ys-arriba', false);
   }
 
   // al abrir la hoja o cambiar de pregunta (shWhatIf): en el acto, sin esperar un cuadro
   const orig = shWhatIf;
-  shWhatIf = function(){ const r = orig.apply(this, arguments); try { acomoda(); } catch (e) { setTimeout(() => { throw e; }); }
+  shWhatIf = function(){ abriendo = true; let r; try { r = orig.apply(this, arguments); acomoda(); } catch (e) { setTimeout(() => { throw e; }); }
     const inp = document.getElementById('wAmt'); if (inp) inp.addEventListener('input', acomoda); // después del de la app: la respuesta ya está pintada
-    try { decide(); } catch (e) { setTimeout(() => { throw e; }); }
+    try { decide(); } catch (e) { setTimeout(() => { throw e; }); } finally { abriendo = false; }
+    fundido();
     return r; };
-  let rz = 0; addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (hoja()) decide(); }); });
+  // al cambiar el tamaño de la pantalla se decide otra vez, pero no mientras se escribe en el campo: en el iPhone abrir el teclado o esconder
+  // la barra de Safari cambian el alto, y volver a poner el monto movería el cursor. Se decide al salir del campo.
+  let rz = 0, deber = false;
+  addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (!hoja()) return; const inp = document.getElementById('wAmt');
+    if (inp && document.activeElement === inp) { if (!deber) { deber = true; inp.addEventListener('blur', () => { deber = false; if (hoja()) decide(); }, { once: true }); } return; } decide(); }); });
   // al cerrar, la próxima vez que se abra la respuesta entra con su fundido
   new MutationObserver(() => { if (yo) return; if (!hoja()) { kAntes = null; const s = document.getElementById('sheet'); if (s) pon(s, 'ys-arriba', false); return; } acomoda(); }).observe(document.body, { childList: true, subtree: true });
 })();
