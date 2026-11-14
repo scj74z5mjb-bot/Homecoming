@@ -186,6 +186,8 @@ def numero(s):
 async def preparar(b, f, lang='es', W=390, H=844, tema='light', carpeta=None, reloj='2026-11-13T10:00:00-06:00'):
     """Abre la app con el estado de la fila, va al campo y escribe en él el valor bueno de antes (con fill: el campo lo formatea)."""
     ctx, pg, errs = await C.abrir(b, f['est'], lang=lang, W=W, H=H, tema=tema, carpeta=carpeta, reloj=reloj)
+    if f['est'] is None and lang != 'es':  # sin estado, abrir() no pone el idioma: la bienvenida arranca en español (spec, primera apertura; D11)
+        await clic(pg, '#langPill[data-l=%s]' % lang, 400)  # como la persona: la píldora «English» de la bienvenida (spec 6l A, F2)
     await f['ir'](pg)
     if f['nombre'] == 'yAmt':
         await pg.fill('#yName', 'Marchamo')
