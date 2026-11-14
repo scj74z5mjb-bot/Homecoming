@@ -60,10 +60,14 @@ if n_srv: chk(re.search(r'tienda\.del\(k\)', cal) and 'r.data.u < limite' in cal
 usa_ip = re.search(r'\bop\.ip\b|\bcontext\.ip\b|\bip\b', cal)
 if usa_ip:
     usos = [l.strip() for l in cal.split('\n') if re.search(r'\bip\b', l) and not l.strip().startswith('//')]
-    raros = [u for u in usos if not re.search(r"huella\('ip:' \+ \(ip \|\| 'sin-ip'\)\)|async function hayCupo\(tienda, ip, ahora\)|hayCupo\(tienda, op\.ip, ahora\)", u)]
+    # el IP solo entra a la huella (SHA-256 o HMAC con sal) o pasa de una función a otra; nunca va a la tienda ni a una clave tal cual
+    raros = [u for u in usos if not re.search(r"(huella|hmac|HMAC|firma)\w*\([^)]*\bip\b|function \w+\([^)]*\bip\b[^)]*\)\s*\{?$|\w+\(tienda, op\.ip, ahora\)", u)]
     chk(not raros, f'el servidor usa el IP fuera de la huella: {raros}')
+    chk(not re.search(r"tienda\.set\([^;]*\bip\b", cal), 'el servidor guarda el IP en la tienda')
     chk("for (const k of await tienda.list('n/h/')) if (k.slice(4, 17) < hh) await tienda.del(k);" in cal and "schedule: '@daily'" in open(os.path.join(_raiz, 'netlify', 'functions', 'cal-limpiar.mjs'), encoding='utf-8').read(), 'las huellas del IP ya no se borran cada día')
 chk(bool(usa_ip) == ('huella de tu IP' in pol), 'la política y el servidor no dicen lo mismo de la huella del IP')
+# la limpieza corre una vez al día (medianoche UTC): una huella puede vivir hasta unas 48 h; la política dice «en menos de dos días»
+if usa_ip: chk('La borra en menos de dos días' in pol, 'la política no dice cuánto vive la huella del IP («La borra en menos de dos días»)')
 if fallas:
     print('FALLA:'); [print(' -', f) for f in fallas]; sys.exit(1)
 print('OK: la politica coincide con el codigo (10 grupos de comprobaciones)')
