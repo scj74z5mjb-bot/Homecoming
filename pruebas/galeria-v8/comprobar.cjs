@@ -94,7 +94,7 @@ if (SOLO.includes('B')) {
 if (SOLO.includes('C')) {
   const MARCAS = ['popular', 'credix', 'gollo', 'bcr', 'bac', 'banco nacional', 'davivienda', 'promerica', 'scotiabank', 'lafise', 'coopenae', 'coopeservidores', 'mucap', 'mutual',
     'pali', 'palí', 'walmart', 'maxi pali', 'masxmenos', 'automercado', 'monge', 'el verdugo', 'ekono', 'kolbi', 'kölbi', 'liberty', 'movistar', 'ice ', 'uber', 'netflix', 'spotify', 'amazon', 'starbucks', 'mcdonald', 'riteve', 'dekra'];
-  const PERMITIDAS = []; // «Riteve» de los ejemplos de la app es una empresa: en los datos va «Revisión técnica» (revisión del 14 nov)
+  const PERMITIDAS = ['riteve']; // «Riteve» se queda como en los ejemplos de la app: lo aprobó Wil el 14 nov (por la directora); las demás marcas no
   let n = 0;
   for (const f of fs.readdirSync(path.join(__dirname, 'datos')).filter(f => f.endsWith('.json'))) {
     let txt = fs.readFileSync(path.join(__dirname, 'datos', f), 'utf8').toLowerCase(); if (FALLA === '2' && f === 'base.json') txt += ' tarjeta credix';
