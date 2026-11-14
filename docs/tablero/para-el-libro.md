@@ -832,3 +832,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 07:05:16Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGAPMCtezpWPSmoh2kVEDDbs, compras a cuotas en el camino): «Una parada y la hoja dice pagado» (la recomendada). P045.
 - 07:05:50Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGPUsL5fqrB5VXUrtNswCVzG, «¿Y si…?» en la v8): «Deslizar y ver» (la recomendada; el tope del deslizador se decide aparte). P045.
 - 07:07:45Z (cmsg_0133ZathTTJuAGqCPyYETvPGWHeYRk4NZQ4pNjdrUEiWYJ): «PERFECTO! Sigamos así todas me gustaron, tomando riesgos, está genial, innovando, es el design language perfecto»
+- 07:13:21Z (cmsg_0133ZathTTJuAGqCPyYETvPGPPBESXcezsELBZATXTezti): «donde veo lo de dos veces» (se le hizo la página del tope antes de votar).
+- 07:16:33Z (cmsg_0133ZathTTJuAGqCPyYETvPGJDF1YV88HcfpDSUrG4ySe1): «Usa todo el esfuerzo necesario»; 07:16:36Z (cmsg_0133ZathTTJuAGqCPyYETvPG6fncHRjHfi18YYskYwgEgK): «Lanza agentes».
+- 07:25:51Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGJ8fEMAHQMWiYrJXGeBXXqP, tope del deslizador de «¿Y si…?»): «Dos veces lo que te llega al mes» (la recomendada). P045.
+- 07:25:58Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGLExPQPk3KcGg4p33EU6X7N, «Te quedan ₡755,000 de ₡800,000» en Lo básico): «Solo con un gasto anotado» (la recomendada). P045.
