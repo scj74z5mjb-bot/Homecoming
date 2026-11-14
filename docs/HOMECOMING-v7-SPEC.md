@@ -5457,9 +5457,46 @@ Decidido (fila 14): el sistema se aplica desde ya a todo; lo de esta lista que e
 ### 6v8.9 · Vista previa 1 de la v8 en beta-prueba (13 nov)
 - Wilmer eligió en tarjeta (13 nov 21:30:26Z, «Subirla a beta-prueba», cmsg_0133ZathTTJuAGqCPyYETvPGRdw6SVPaVXPKosnUW2fXt9) subir la v8 a beta-prueba para verla en el cel, sabiendo que reemplaza la v7.114.
 - Es una **vista previa**, no la v8 entera: trae las filas 1 a 27 de 6v8.1. No trae lo que espera voto o entrega: la primera pantalla de la bienvenida (P133), las preguntas y la puerta con las horas con arte de Weave (P134), dónde va cada ícono nuevo (PASE fila 27), la coma de la letra nueva, ni la v7.115 y la v7.116 de App.
-- Nombre: caché `homecoming-v8.0-vista1` y `APP_V='8.0-vista1'`, para que la línea técnica de «Contanos» diga «Homecoming 8.0-vista1» y se vea que es la vista previa. La matemática es la de la v7.114 (6v8.5: ninguna cifra cambia). Las pruebas que fijaban `homecoming-v7.114` aceptan este nombre.
+- Nombre: caché `homecoming-v8.0-vista1` y `APP_V='8.0-vista1'`, para que la línea técnica de «Contanos» diga «Homecoming 8.0-vista1» y se vea que es la vista previa. La matemática es la de la v7.114 (6v8.5: ninguna cifra cambia). Las pruebas que fijaban `homecoming-v7.114` aceptan este nombre. **Hoy (14 nov):** el caché quedó en `homecoming-v8.0-vista2` y `APP_V` se había quedado en `8.0-vista1`, así que `u4_contanos.py` fallaba (Revisión). Se alinean los dos en `8.0-vista2`, sin número nuevo, como pidió la directora. Wil decidió que la v8 se llame `homecoming-v8.0` al unirse con la v7.116; ese cambio lo hace App en el paso.
 - Antes de subir: todas las pruebas de CLAUDE.md con «X de Y» y la revisión de entrega (regla 12).
 - **Cancelada (Wil, 13 nov 23:54Z, cmsg_0133ZathTTJuAGqCPyYETvPGFu2HvAyoEMFFzxfLa1VKb3):** «esperemos a que esté lista, porque no tiene sentido que la subas si está incompleta». La vista1 no se sube; `beta-prueba` se queda en la v7.114. La v8 sube cuando esté completa (con el reacomodo) y lista para la beta, con todas las pruebas y la revisión de entrega.
+
+### 6v8.11 · Inglés y la revisión de seguridad y accesibilidad (14 nov)
+Fuentes: `/mnt/project-files/revision/2026-11-14-v8-ingles.md` (sección «Decisiones de Wil») y `/mnt/project-files/revision/2026-11-14-v8-seguridad-accesibilidad.md`. Todo va en la capa v8 o en archivos del sitio. El código de la v7 no se toca antes del paso con la v7.116. Ninguna cifra cambia.
+
+**a) Siete textos en inglés más cortos** (Wil, tarjeta 1, 14 nov 08:54:45Z, «S: los 7 más cortos»). Solo cambia el inglés. El español queda igual. Van en `v8/js/20-ingles.js` con `Object.assign(I18N.en, …)`, así que la paridad no cambia.
+| Clave | Antes | Ahora |
+|---|---|---|
+| `due_on`, `due_day` | due on the {day} | due the {day} |
+| `focus_list` | See the {n} payments this month | This month’s {n} payments |
+| `f_salary` | What comes in each month | Money in each month |
+| `f_min_card` | Minimum payment a month | Monthly minimum |
+| `wz3_h` | How much do you set aside each month for your emergency savings? | How much do you set aside monthly for emergencies? |
+| `pa_q` | Is that everything for {name} this month? | Is that all for {name} this month? |
+| `yv_which_prev` | The one that passed | The last one |
+
+**b) El precio del PRO en español sigue la sección M** (montos al estilo de EE. UU. en los dos idiomas). `pp_off_price` en español pasa de «US$4,99 al mes o US$29,99 al año…» a «US$4.99 al mes o US$29.99 al año. En la beta es gratis.». Con coma se leía 499. El inglés ya decía US$4.99. No necesitó tarjeta: es la regla de la sección M (ver el informe).
+
+**c) Lo que NO entra aquí.** Los nombres de los ejemplos sin marca (tarjeta 2, «U») y en el idioma de la app al cargar el ejemplo (tarjeta 3 y voto de las 09:02:45Z) los hace App en la v7.116, donde ya vive P130 (6bx.2). La directora lo decidió a las 09:32Z para no tener la lógica en dos lugares. «Your aguinaldo» no cambia (tarjeta 4).
+
+**d) A1 · «Ver con datos de ejemplo» en la bienvenida, de día.** Blanco sobre el vidrio medía 4,15:1 en el punto más claro; se piden 4,5:1. El vidrio de día pasa de `rgba(255,255,255,.14)` a `.10`. Según el informe, eso da 4,52:1; `.12` no alcanza. De noche sigue en `.14` (5,51:1). Prueba `v8/contraste-ejemplo.cjs`: mide en la captura (DPR 2) el contraste del texto contra el fondo del botón, en el punto más claro, de día y de noche, a 320, 390 y 440. Tiene que dar ≥ 4,5:1. Con `MUTANTE=1` el vidrio vuelve a `.14` y tiene que fallar.
+
+**e) A2 · «Cuánto del camino llevás» (Progreso) a 44 px.** La franja medía 400 × 34 px. Pasa a `min-height:44px` con `padding-block:5px`, para que la puerta mida al menos 44 px de alto (guía de Apple). Lo demás queda igual (texto, barra, «›»). Prueba `v8/camino44.cjs`: a 9 anchos, de día y de noche, el alto ≥ 44 px, nada se sale por los lados, la barra sigue dentro del botón, y tocarla abre lo mismo que antes. Con `MUTANTE=1` tiene que fallar.
+
+**f) S1 · Política de seguridad del contenido (CSP)** en `netlify.toml`, para todo el sitio:
+`default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`, y `Referrer-Policy: no-referrer`. `connect-src 'self'` y un `img-src` sin dominios de afuera cortan la salida de datos aunque se cuele un script. Prueba `v8/csp.cjs`: un servidor local sirve `app/` con los encabezados que lee de `netlify.toml`. En Chromium y en WebKit (el motor de Safari) recorre la bienvenida, las 4 pestañas, Ajustes, las hojas, Armá tu plan, el CSV, la encuesta y el service worker. Cuenta los eventos `securitypolicyviolation`, y tiene que haber 0. También comprueba que la política bloquea de verdad: un `fetch` a otro dominio y una imagen de afuera tienen que dar violación. Sin el encabezado, esa parte tiene que fallar. No está comprobado en un iPhone real: lo mira Wil al probar en beta-prueba.
+
+**g) S2 · Tope a los calendarios nuevos** (`servidor/calendario.mjs`, `netlify/functions/cal.mjs`). Antes, cualquiera podía crear calendarios sin límite con `PUT /api/cal/<id>?nuevo=1`.
+- Un mismo IP crea como mucho **20 calendarios por hora**, y todo el sitio **300 por día**. Pasado el tope, la respuesta es 429 `{error:'tope'}` y no se guarda nada. Actualizar o borrar uno que ya existe no cuenta. El IP no se guarda: se guarda su huella SHA-256, en una clave que dura lo que dura su hora.
+- Además, Netlify corta a 60 pedidos por minuto por IP, con `rateLimit` en el `config` de la función.
+- **Calendario sin uso en 90 días se borra.** «Uso» es que el teléfono lo lea o que la app lo cambie. Se guarda el día del último uso, una escritura por día como mucho. Una función programada (`netlify/functions/cal-limpiar.mjs`, una vez al día) borra los que pasan de 90 días y los contadores viejos. Un calendario de antes, sin día guardado, toma el día de la primera limpieza; no se borra de una vez.
+- Por qué 20 y 300: en Costa Rica muchos teléfonos salen a internet por el mismo IP del operador, así que un tope por IP muy bajo dejaría por fuera a gente real. El tope del día es lo que de verdad frena llenar la tienda. Los dos números están en una sola constante, y Wil puede cambiarlos.
+- Prueba `v8/calendario-tope.cjs` (node, con la tienda en memoria): 20 crean y el 21 da 429 desde el mismo IP; otro IP sí crea; la hora siguiente sí; el día lleno da 429 a todos; actualizar y borrar no cuentan; leer y cambiar renuevan el día; limpiar borra a los 91 días y no a los 90; un calendario sin día no se borra en la primera limpieza. Con `BASE=` el archivo anterior tiene que fallar.
+- Para el hilo de términos y privacidad (C2 del informe): el calendario se borra a los 90 días sin uso.
+
+**h) S3 · El CSV no arma fórmulas.** Un nombre de deuda que empieza con `=`, `+`, `-`, `@`, tabulador o retorno lleva delante un apóstrofo (`'`) en el CSV. Así Excel y Sheets no lo toman como fórmula. Solo se toca la columna del nombre: los montos siguen siendo números. Prueba `v8/csvformula.cjs`: deudas llamadas `=HYPERLINK("x")`, `+1`, `-2`, `@a` y `Tarjeta` dan `'=HYPERLINK(""x"")`, `'+1`, `'-2`, `'@a` y `Tarjeta`; ningún monto cambia (se compara con el CSV de la app sin la capa). Con `MUTANTE=1` tiene que fallar.
+
+**i) A3 no se hace.** Wil votó a las 08:58:35Z dejar la bienvenida en movimiento.
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
