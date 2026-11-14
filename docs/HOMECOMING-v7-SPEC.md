@@ -5619,6 +5619,40 @@ Antes, con ratón o trackpad, un doble clic en «Anotar el pago», «Agregar deu
 - Prueba `v8/dobleclic.cjs` en cuatro casos: deuda, gasto del año, «Anotar a mano» y «Ya pagué». Cada caso se prueba con doble clic, con dos toques a 100 ms, con un solo toque y con dos guardados separados por 800 ms, que tienen que guardar 2. 17 de 17. Con `MUTANTE=1`, 13 de 17.
 - No comprobado en iPhone: con el dedo, la ronda adversarial no logró duplicar en Chromium.
 
+### 6v8.20 · Sin el dominó en «Objetos flotando» (14 nov; Wil, 16:21:13Z, «quita el dominó de los íconos»)
+- **Regla:** la línea de la bienvenida (fila 28) lleva 33 íconos del juego. Se sacó el dominó, como antes el colchón. El archivo pasa a `descartados/` en la carpeta del juego.
+- Sin texto nuevo; ninguna cifra cambia. `herramientas/flotando_arte.py` lo salta y vuelve a armar `v8/js/14-flotando-arte.js`.
+- El dibujo viejo del dominó de la hoja de bola de nieve (spec 6e8 G, `WEBP.domino`) no es parte de este cambio.
+- Prueba: `v8/flotando.cjs` pide 33 piezas distintas y ningún dominó, en la línea y en 40 semillas.
+
+### 6v8.21 · En iPhone sin instalar, «Guardar copia» sale cuando ya toca (14 nov; pruebas adversariales H5; Wil, tarjeta C2 «Cuando ya toca copia», 16:14:33Z)
+Antes, en iPhone con Safari sin instalar, «Ponela en tu inicio» le ganaba siempre a «Guardar copia», y la de copia no salía nunca. En 75 días simulados salió 0 veces. Es la persona más expuesta a la regla de Safari que borra los datos de una web que no se usa en 7 días.
+- **Regla:** si ya toca hacer copia (`bkDue()`, la regla de siempre: 30 días desde la última copia o desde el último «Ahora no» de la copia), sale «Guardar copia» primero. Los demás días sale «Ponela en tu inicio». La espera de 7 días entre tarjetas (`nudgeGate`) no cambia.
+- Solo cambia el orden de las dos tarjetas que ya existen. Sin texto nuevo; ninguna cifra cambia. Capa `v8/js/27-copia-ios.js`.
+- Prueba `v8/copiaios.cjs`, de día y de noche:
+  - iPhone con la copia vencida: sale la copia;
+  - con la copia al día: sale instalar;
+  - con «Ahora no» en la copia hace 8 días: sale instalar;
+  - con «Ahora no» hace 3 días: no sale ninguna;
+  - en escritorio: sale la copia, como antes;
+  - en 75 días sin tocar nada, salen las dos.
+
+  Sin la capa, 8 de 11.
+
+### 6v8.22 · «Contanos»: la línea técnica va siempre (14 nov; Wil, tarjeta F «Sí, así», 16:38:41Z)
+- **Regla:** se quita el botón «Quitar esta línea» (`fb_auto_off`). La línea (versión, tamaño de pantalla, día o noche) va siempre con el mensaje. El aviso queda igual: «Con tu mensaje va esta línea:» (`fb_auto`).
+- La política de privacidad (`app/privacidad.html`) pasa de «…y si está de día o de noche; podés quitar esa línea.» a «…y si está de día o de noche.». Wil aprobó las dos frases en la tarjeta.
+- La clave `fb_auto_off` se queda en el diccionario sin usar, para no romper la paridad ni las pruebas viejas que la listan. `pruebas/v7112/u4_contanos.py` probaba el botón: ese caso queda viejo por esta regla.
+- Ninguna cifra cambia. Capa `v8/js/28-contanos-linea.js`.
+- Prueba `v8/contanos.cjs`: sin el botón, con el aviso y la línea a la vista, y el mensaje lleva la línea aunque se llame `fbOffNow()`. Se mide en ES y EN, de día y de noche, a 390 y 320. La política no dice que se puede quitar.
+
+### 6v8.23 · Día de pago con la rueda del iPhone (14 nov; Wil, tarjeta G «Sí, en los cuatro lugares», 16:37:28Z)
+- **Regla:** el campo del día pasa a ser una lista (`<select>`) del 1 al 31. En el iPhone, al tocarlo, sale la rueda del sistema. Va en cuatro lugares: la bienvenida (`#onbDay`), Ajustes (`sPay`), la hoja de cada deuda (`dDue`) y Armá tu plan (`wDue`).
+- En las deudas, el día se puede dejar sin poner: la lista empieza con una fila vacía, sin texto. En la bienvenida y en Ajustes no hay fila vacía.
+- Se ve como los otros campos: mismo alto, letra y borde, con una flechita a la derecha. Imagen aprobada: `/mnt/project-files/diseno/v8-piloto/construir/dia-pago/dia-pago-antes-despues.png`.
+- Lo que se guarda no cambia: un número del 1 al 31, o nada en las deudas. Sin texto nuevo; ninguna cifra cambia.
+- Prueba (por escribir): la lista en los cuatro lugares, lo guardado igual que con el campo de antes, el 31 en un mes de 30 igual que hoy, y nada fuera de pantalla a 9 anchos, de día y de noche.
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
