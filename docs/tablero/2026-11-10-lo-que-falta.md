@@ -1,6 +1,6 @@
-# Lo que falta para la beta (14 nov, 00:31Z)
+# Lo que falta para la beta (14 nov, 01:58Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 34 filas.** La puerta se abre con 0.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 35 filas.** La puerta se abre con 0.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.114** (b7c29897, 12 nov 16:09Z).
@@ -12,6 +12,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 Bloquean la beta:
 - En la v7.115: K086, K087, K090, K095.
 - En la v7.116: K096 (8 toques donde Atrás no vuelve; bloquea por decisión de la directora, no tuya), K097 (paso 4), K098 (logo), K099 (código muerto), K100 (Tu plan nombra una sola deuda; votaste subir así la v7.115), P130 (nombres sin marca), y P038 entera, que votaste hoy de 06:16Z a 07:27Z (montos que no se entienden, salario de ₡10.000 a ₡50.000.000, saldos hasta ₡5.000 millones, tasa arriba del 100 %, el mismo pago en Deudas, «Lo de más» que paga todo, el pago que sube con un mínimo mal escrito, póliza mayor que la cuota, pagos de menos de ₡1, fechas antes del plan, día de pago de 1 a 31 en Ajustes y en la deuda).
+- K101: a 320 px, un «·» queda colgando al final de las líneas pequeñas de Deudas (lo halló Diseño en la v8; viene de la app).
 - K063: la garantía. Falta que Revisión compruebe el inventario de cifras con su prueba (pendiente desde el 9 nov).
 
 Limpieza, sin plata y sin nada visible: K067, K069, K072, K073, K074, K076, K077, K078. Cuentan para la puerta.
