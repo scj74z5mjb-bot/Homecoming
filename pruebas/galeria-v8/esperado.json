@@ -1,0 +1,2078 @@
+{
+ "pest-today": {
+  "id": [
+   "pestaña:today"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "pest-debts": {
+  "id": [
+   "pestaña:debts"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "pest-savings": {
+  "id": [
+   "pestaña:savings"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "pest-progress": {
+  "id": [
+   "pestaña:progress"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "anotar": {
+  "id": [
+   "hoja:anotar"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "month": {
+  "id": [
+   "hoja:month"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "total": {
+  "id": [
+   "hoja:total"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "perday": {
+  "id": [
+   "hoja:perday"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "move": {
+  "id": [
+   "hoja:move"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "ess": {
+  "id": [
+   "hoja:st_ess_t"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "way": {
+  "id": [
+   "hoja:way"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "pay": {
+  "id": [
+   "hoja:paid_btn"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "pay-tarjeta": {
+  "id": [
+   "hoja:paid_btn"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "pay-cuotas": {
+  "id": [
+   "hoja:paid_btn"
+  ],
+  "aplica": [
+   "cuotas"
+  ]
+ },
+ "payall": {
+  "id": [
+   "hoja:pa_q"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuotas",
+   "dolares",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "no-alcanza",
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "yp": {
+  "id": [
+   "hoja:yp"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "extra": {
+  "id": [
+   "hoja:sh_extra_h"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "whatif": {
+  "id": [
+   "hoja:whatif"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "cal": {
+  "id": [
+   "hoja:cal"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "inst": {
+  "id": [
+   "hoja:inst"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "debt-1": {
+  "id": [
+   "hoja:sh_debt_h"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "debt-new": {
+  "id": [
+   "hoja:sh_debt_new"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "debt-tarjeta": {
+  "id": [
+   "hoja:sh_debt_h"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "debt-poliza": {
+  "id": [
+   "hoja:sh_debt_h"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "dolares",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "debt-cuotas": {
+  "id": [
+   "hoja:sh_debt_h"
+  ],
+  "aplica": [
+   "cuotas"
+  ]
+ },
+ "hist": {
+  "id": [
+   "hoja:hist"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "dcol": {
+  "id": [
+   "hoja:dcol"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "cuotas": {
+  "id": [
+   "hoja:cuotas"
+  ],
+  "aplica": [
+   "cuotas"
+  ]
+ },
+ "budget": {
+  "id": [
+   "hoja:sh_budget_h"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "pays": {
+  "id": [
+   "hoja:pays"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "why": {
+  "id": [
+   "hoja:why_h"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "ing": {
+  "id": [
+   "hoja:set:sal"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "yrlist": {
+  "id": [
+   "hoja:yrlist"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "yearly-view": {
+  "id": [
+   "hoja:yv"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "yearly-which": {
+  "id": [
+   "hoja:yvw"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "yearly-again": {
+  "id": [
+   "hoja:yva"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "yearly-edit": {
+  "id": [
+   "hoja:yv_eb"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "yearly-new": {
+  "id": [
+   "hoja:yv_eb"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "pro": {
+  "id": [
+   "hoja:pro"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "bgsplit": {
+  "id": [
+   "hoja:bgsplit"
+  ],
+  "aplica": [
+   "pro"
+  ]
+ },
+ "bgcolor": {
+  "id": [
+   "hoja:bgc"
+  ],
+  "aplica": [
+   "pro"
+  ]
+ },
+ "bggroup": {
+  "id": [
+   "hoja:bg"
+  ],
+  "aplica": [
+   "pro"
+  ]
+ },
+ "bglist": {
+  "id": [
+   "hoja:bgl:all"
+  ],
+  "aplica": [
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "bglist-grupo": {
+  "id": [
+   "hoja:bgl:otros"
+  ],
+  "aplica": [
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "gasto": {
+  "id": [
+   "hoja:pfg"
+  ],
+  "aplica": [
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "hand": {
+  "id": [
+   "hoja:pfhand"
+  ],
+  "aplica": [
+   "pro"
+  ]
+ },
+ "quin": {
+  "id": [
+   "hoja:pfquin"
+  ],
+  "aplica": [
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "fundlog": {
+  "id": [
+   "hoja:fl_open"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "fund-add": {
+  "id": [
+   "hoja:sh_fund_add"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "fund-use": {
+  "id": [
+   "hoja:sh_fund_use"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "ahorrar": {
+  "id": [
+   "hoja:ahorrar"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "savnext": {
+  "id": [
+   "hoja:savnext"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "int": {
+  "id": [
+   "hoja:intereses"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "album": {
+  "id": [
+   "hoja:album"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "stk": {
+  "id": [
+   "hoja:ach_plan"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "settings": {
+  "id": [
+   "ajustes"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "settings-todo": {
+  "id": [
+   "ajustes"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "set-name": {
+  "id": [
+   "hoja:set:name"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "set-hrs": {
+  "id": [
+   "hoja:set:hrs"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "set-ess": {
+  "id": [
+   "hoja:set:ess"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "set-pay": {
+  "id": [
+   "hoja:set:pay"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "set-fund": {
+  "id": [
+   "hoja:set:fund"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "set-lang": {
+  "id": [
+   "hoja:set:lang"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "set-theme": {
+  "id": [
+   "hoja:set:theme"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "currency": {
+  "id": [
+   "hoja:cur"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "more": {
+  "id": [
+   "hoja:more"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "fb": {
+  "id": [
+   "hoja:fb"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "conf-quitar": {
+  "id": [
+   "confirmacion:remove_confirm"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "conf-borrar": {
+  "id": [
+   "confirmacion:reset_confirm"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "conf-salir": {
+  "id": [
+   "confirmacion:set_leave_q"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "err-fund-de-mas": {
+  "id": [
+   "hoja:sh_fund_use"
+  ],
+  "aplica": [
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "err-cuotas-de-mas": {
+  "id": [
+   "hoja:paid_btn"
+  ],
+  "aplica": [
+   "cuotas"
+  ]
+ },
+ "err-extra-de-mas": {
+  "id": [
+   "hoja:sh_extra_h"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "wiz-0": {
+  "id": [
+   "arma-tu-plan:0"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "wiz-1": {
+  "id": [
+   "arma-tu-plan:1"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "wiz-2": {
+  "id": [
+   "arma-tu-plan:2"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "wiz-3": {
+  "id": [
+   "arma-tu-plan:3"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "wiz-4": {
+  "id": [
+   "arma-tu-plan:4"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "wiz-5": {
+  "id": [
+   "arma-tu-plan:5"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "wiz-6": {
+  "id": [],
+  "aplica": []
+ },
+ "wiz-err": {
+  "id": [
+   "arma-tu-plan:1:error"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "tour-today-1": {
+  "id": [
+   "recorrido:today:0"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "tour-today-2": {
+  "id": [
+   "recorrido:today:1"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "tour-today-3": {
+  "id": [
+   "recorrido:today:2"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "tour-today-4": {
+  "id": [
+   "recorrido:today:3"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "tour-today-5": {
+  "id": [],
+  "aplica": []
+ },
+ "tour-debts-1": {
+  "id": [
+   "recorrido:debts:0"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "tour-debts-2": {
+  "id": [
+   "recorrido:debts:1"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "tour-debts-3": {
+  "id": [
+   "recorrido:debts:2"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado"
+  ]
+ },
+ "tour-debts-4": {
+  "id": [],
+  "aplica": []
+ },
+ "tour-savings-1": {
+  "id": [
+   "recorrido:savings:0"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "tour-savings-2": {
+  "id": [
+   "recorrido:savings:1"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "tour-savings-3": {
+  "id": [
+   "recorrido:pro:0"
+  ],
+  "aplica": [
+   "pro"
+  ]
+ },
+ "tour-savings-4": {
+  "id": [],
+  "aplica": []
+ },
+ "tour-progress-1": {
+  "id": [
+   "recorrido:progress:0"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "tour-progress-2": {
+  "id": [
+   "recorrido:progress:1"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "tour-progress-3": {
+  "id": [
+   "recorrido:progress:2"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "sin-datos",
+   "terminadas"
+  ]
+ },
+ "tour-progress-4": {
+  "id": [
+   "recorrido:progress:3"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "tour-progress-5": {
+  "id": [
+   "recorrido:progress:4"
+  ],
+  "aplica": [
+   "ahorro-0",
+   "base",
+   "cuatro-deudas",
+   "cuotas",
+   "dolares",
+   "dos-caminos",
+   "faltan-de-anotar",
+   "fila-mayor",
+   "hipoteca",
+   "ingles",
+   "muchas-deudas",
+   "no-alcanza",
+   "pro",
+   "pro-apagado",
+   "terminadas"
+  ]
+ },
+ "tour-progress-6": {
+  "id": [],
+  "aplica": []
+ },
+ "tour-pro-1": {
+  "id": [
+   "recorrido:pro:0"
+  ],
+  "aplica": [
+   "pro"
+  ]
+ },
+ "tour-pro-2": {
+  "id": [
+   "recorrido:pro:1"
+  ],
+  "aplica": [
+   "pro"
+  ]
+ },
+ "tour-pro-3": {
+  "id": [
+   "recorrido:pro:2"
+  ],
+  "aplica": [
+   "pro"
+  ]
+ },
+ "tour-pro-4": {
+  "id": [],
+  "aplica": []
+ },
+ "bv-inicio": {
+  "id": [
+   "bienvenida:0"
+  ],
+  "aplica": [
+   "primer-uso"
+  ]
+ },
+ "bv-nombre": {
+  "id": [
+   "bienvenida:1"
+  ],
+  "aplica": [
+   "primer-uso"
+  ]
+ },
+ "bv-deuda": {
+  "id": [
+   "bienvenida:2"
+  ],
+  "aplica": [
+   "primer-uso"
+  ]
+ },
+ "bv-deuda-err": {
+  "id": [
+   "bienvenida:2"
+  ],
+  "aplica": [
+   "primer-uso"
+  ]
+ },
+ "bv-pago": {
+  "id": [
+   "bienvenida:3"
+  ],
+  "aplica": [
+   "primer-uso"
+  ]
+ },
+ "bv-ingreso": {
+  "id": [
+   "bienvenida:4"
+  ],
+  "aplica": [
+   "primer-uso"
+  ]
+ },
+ "bv-semana": {
+  "id": [
+   "bienvenida:5"
+  ],
+  "aplica": [
+   "primer-uso"
+  ]
+ },
+ "bv-horas-1": {
+  "id": [
+   "bienvenida:6"
+  ],
+  "aplica": [
+   "primer-uso"
+  ]
+ },
+ "bv-horas-2": {
+  "id": [
+   "bienvenida:6"
+  ],
+  "aplica": [
+   "primer-uso"
+  ]
+ },
+ "bv-entrar": {
+  "id": [
+   "recorrido:today:0"
+  ],
+  "aplica": [
+   "primer-uso"
+  ]
+ },
+ "al-abrir": {
+  "id": [
+   "bienvenida:0"
+  ],
+  "aplica": [
+   "error-datos-rotos"
+  ]
+ },
+ "err-guardar-ahorro": {
+  "id": [
+   "pestaña:progress"
+  ],
+  "aplica": [
+   "error-no-guarda"
+  ]
+ },
+ "err-guardar-pago": {
+  "id": [
+   "pestaña:today"
+  ],
+  "aplica": [
+   "error-no-guarda"
+  ]
+ }
+}

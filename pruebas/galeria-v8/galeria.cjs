@@ -38,23 +38,27 @@ async function abrirVista(pg, v) {
   await pg.waitForTimeout(C.ESPERA);
   const q = await pg.evaluate(C.QUE_SE_VE);
   if (v.espera === 'recorrido' ? !q.recorrido : v.espera && q.tipo !== v.espera) return { estado: 'falla', razon: `se esperaba ${v.espera} y quedó ${q.recorrido ? 'recorrido' : q.tipo}`, q };
+  // idEs: lo que tiene que quedar abierto (paso de Armá tu plan, paso de un recorrido, pestaña); si es otra cosa, la foto no sería de esta vista
+  if (v.idEs && !(v.idEs instanceof RegExp ? v.idEs.test(q.id) : q.id === v.idEs)) return { estado: 'falla', razon: `se esperaba ${v.idEs} y quedó ${q.id}`, q };
   return { estado: 'ok', q };
 }
 
 async function trabajo(br, e, tema, filas) {
-  const d = datosDe(e.id), dir = path.join(SALIDA, 'fotos', e.id, tema); fs.mkdirSync(dir, { recursive: true });
+  const d = datosDe(e.id), dir = path.join(SALIDA, 'fotos', e.id, tema), h = C.huellaEstado(e.id); fs.mkdirSync(dir, { recursive: true });
   let pg = null;
   for (const id of vistasDe(e)) {
     const v = VID[id]; if (!v) throw new Error('vista desconocida ' + id + ' en ' + e.id);
-    const t0 = Date.now(); let r, fotos = [], consola = [];
+    const t0 = Date.now(); let r, fotos = [], consola = [], texto = '';
+    for (const f of fs.readdirSync(dir)) if (f.startsWith(v.id + '-') && /^\d+\.png$/.test(f.slice(v.id.length + 1))) fs.unlinkSync(path.join(dir, f)); // las fotos viejas de esta vista
     try {
       if (v.recargar || !pg) { if (pg) await pg.context().close(); pg = await abrirEstado(br, e, d, tema); }
       pg._err.length = 0;
       r = await abrirVista(pg, v);
-      if (r.estado === 'ok') fotos = (await C.fotografiar(pg, path.join(dir, v.id))).map(f => path.relative(SALIDA, f));
+      if (r.estado === 'ok') { texto = await pg.evaluate(C.TEXTO); fotos = (await C.fotografiar(pg, path.join(dir, v.id), v.mirar)).map(f => path.relative(SALIDA, f)); }
       consola = pg._err.slice();
     } catch (err) { r = { estado: 'falla', razon: 'excepción: ' + String(err.message || err).split('\n')[0].slice(0, 200) }; try { await pg.context().close(); } catch (x) {} pg = null; }
-    filas.push({ estado: e.id, tema, vista: v.id, resultado: r.estado, razon: r.razon || '', tipo: r.q ? r.q.tipo : '', titulo: r.q ? r.q.titulo : '', clave: r.q ? r.q.clave : '', fotos, consola, ms: Date.now() - t0 });
+    filas.push({ estado: e.id, tema, vista: v.id, resultado: r.estado, razon: r.razon || '', tipo: r.q ? r.q.tipo : '', titulo: r.q ? r.q.titulo : '', clave: r.q ? r.q.clave : '', id: r.q ? r.q.id : '',
+      h, fotos, sha: fotos.map(f => C.sha(path.join(SALIDA, f))), texto, consola, ms: Date.now() - t0 });
     if (v.recargar && pg) { await pg.context().close(); pg = null; }
     process.stdout.write(r.estado === 'ok' ? '.' : r.estado === 'no-aplica' ? '·' : 'F');
   }
@@ -63,7 +67,7 @@ async function trabajo(br, e, tema, filas) {
 
 // barrido: cada toque visible de cada pestaña (como v8/atras.cjs), y qué abre; sirve para saber si algo que se abre tocando no tiene foto
 async function barrido(br, e, out) {
-  const d = datosDe(e.id); const pg = await abrirEstado(br, e, d, 'light');
+  const d = datosDe(e.id), h = C.huellaEstado(e.id); const pg = await abrirEstado(br, e, d, 'light');
   for (const tab of ['today', 'debts', 'savings', 'progress']) {
     await C.reiniciar(pg, tab);
     const toques = await pg.evaluate(() => [...document.querySelectorAll('#view [data-action], header [data-action], .top [data-action]')]
@@ -79,7 +83,7 @@ async function barrido(br, e, out) {
       if (!ok) continue;
       await pg.waitForTimeout(C.ESPERA);
       const q = await pg.evaluate(C.QUE_SE_VE);
-      out.push({ estado: e.id, tab, accion: tq.accion, texto: tq.texto, tipo: q.tipo, titulo: q.titulo, clave: q.clave, recorrido: q.recorrido, tabDespues: q.tab });
+      out.push({ estado: e.id, h, tab, accion: tq.accion, texto: tq.texto, tipo: q.tipo, titulo: q.titulo, clave: q.clave, id: q.id, recorrido: q.recorrido, tabDespues: q.tab });
     }
   }
   await pg.context().close();
@@ -90,6 +94,8 @@ async function barrido(br, e, out) {
   const estados = ESTADOS.filter(e => !EST.length || EST.includes(e.id));
   if (!estados.length) throw new Error('ningún estado con ESTADOS=' + EST);
   fs.mkdirSync(SALIDA, { recursive: true });
+  // sin JUNTAR, la corrida empieza de cero: no queda ninguna foto de antes
+  if (process.env.JUNTAR !== '1') fs.rmSync(path.join(SALIDA, 'fotos'), { recursive: true, force: true });
   const filas = [], barr = [], cola = [];
   for (const e of estados) for (const t of TEM) cola.push(() => trabajo(br, e, t, filas));
   if (BARRIDO) for (const e of estados) if (e.vistas === 'datos') cola.push(() => barrido(br, e, barr));
@@ -100,10 +106,11 @@ async function barrido(br, e, out) {
   filas.sort((a, b) => oe[a.estado] - oe[b.estado] || orden[a.vista] - orden[b.vista] || C.TEMAS.indexOf(a.tema) - C.TEMAS.indexOf(b.tema));
   const pb = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}).then(async b2 => { const p = await C.abrir(b2, { datos: datosDe('base').S, tema: 'light' });
     const r = await p.evaluate(() => ({ pestanas: [...document.querySelectorAll('nav [data-tab]')].map(e => e.dataset.tab), anotar: !!document.querySelector('nav [data-lg-anotar]') })); await b2.close(); return r; });
-  // JUNTAR=1: las filas nuevas reemplazan a las mismas de la corrida anterior (misma app); lo demás se queda. Para no rehacer todo por un cambio chico.
+  // JUNTAR=1: las filas nuevas reemplazan a las mismas de la corrida anterior; lo demás se queda. Sirve para mirar lo que cambió.
+  // Cada fila lleva la huella de su app, scripts y datos (h): si la anterior es de otra versión, comprobar.cjs falla hasta la corrida entera.
   let previo = null, juntado = false;
   if (process.env.JUNTAR === '1') { try { previo = JSON.parse(fs.readFileSync(path.join(SALIDA, 'resultado.json'), 'utf8')); } catch (e) {}
-    if (previo && previo.huella !== C.huellaApp()) { console.log('JUNTAR: la corrida anterior es de otra app; no se junta'); previo = null; } }
+    if (previo && previo.huella !== C.huellaApp()) console.log('JUNTAR: la corrida anterior es de otra app; se junta para mirar, pero comprobar.cjs va a fallar hasta la corrida entera'); }
   if (previo) {
     const nuevas = new Set(filas.map(f => f.estado + '|' + f.vista + '|' + f.tema));
     const vale = new Set(ESTADOS.flatMap(e => (e.vistas === 'datos' ? VISTAS_DE_DATOS : e.vistas === 'bienvenida' ? VISTAS_BIENVENIDA : e.vistas).map(v => e.id + '|' + v)));

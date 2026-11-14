@@ -4,7 +4,7 @@
 Lee SALIDA/resultado.json (lo escribe galeria.cjs) y escribe SALIDA/pagina/:
   index.html  la página (sin dependencias; se abre con doble clic o se publica como Artifact)
   s/NNN.webp  las fotos juntadas en pliegos (pocos archivos: un Artifact admite 511), cada foto con día y noche lado a lado
-Las fotos que salen idénticas en varios estados se guardan una vez y la página dice «igual que en …».
+Las fotos de una vista que salen idénticas en varios estados se guardan una vez y la página dice «igual que en …» (nunca entre vistas distintas).
 
 Uso (desde pruebas/galeria-v8/):  python3 pagina.py   (SALIDA=carpeta · CALIDAD=80 · MAX_MP=7)
 """
@@ -46,7 +46,7 @@ def main():
         filas.setdefault((f['estado'], f['vista']), {})[f['tema']] = f
     teselas, por_huella = [], {}
     for (e, v), por_tema in filas.items():
-        cols, h_cols, huella = [], [], hashlib.sha256()
+        cols, h_cols, huella = [], [], hashlib.sha256(v.encode())  # solo se junta la misma vista: la banda de la foto dice su nombre
         for t in temas:
             f = por_tema.get(t)
             ims = [Image.open(os.path.join(SALIDA, p)).convert('RGB') for p in (f['fotos'] if f else [])]
