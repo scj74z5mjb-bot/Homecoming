@@ -71,6 +71,7 @@ CHROME = os.environ.get('CHROME') or (_CH if os.path.exists(_CH) else None)
 NAV = os.environ.get('NAVEGADOR', 'chromium')
 SOLO = [x.strip() for x in os.environ.get('SOLO', '').split(',') if x.strip()]
 KEY = 'homecoming.v7.proto'
+FILAS = '#view .set-rows > *, #view .aj-filas > *'   # las filas de Ajustes: en la 7.114, una lista; en la v8 (spec 6v8.1 fila 24), en grupos
 FBKEY = KEY + '.fb'
 RELOJ = '2026-11-07T10:00:00-06:00'
 CASOS = ['1', '2', '3', '4', '5', '6', '7', '8', 'numero', 'appv']
@@ -184,7 +185,7 @@ const tocable=e=>{e.scrollIntoView({block:'center',inline:'nearest'});const r=e.
   return {dentro:r.left>=-0.5&&r.right<=innerWidth+0.5&&r.top>=-0.5&&r.bottom<=innerHeight+0.5&&(!nr||e.closest('nav.tabs')||r.bottom<=nr.top+0.5),encima:!!top&&(top===e||e.contains(top)),r:[r.left,r.top,r.right,r.bottom].map(v=>+v.toFixed(1))};};
 window.__U={N,vis,own,color,fuera,tocable,
  abierta:()=>{const s=document.getElementById('sheet');return !!s&&s.classList.contains('open')&&N((document.getElementById('sheetBody')||{}).innerText).length>0;},
- filas:(sc)=>{const r=document.querySelector(sc+' .set-rows');return r?Array.from(r.children).map(e=>({t:own(e),sub:N((e.querySelector('small')||{}).innerText),a:e.dataset.action||''})):null;},
+ filas:(sc)=>{const r=document.querySelector(sc+' .set-rows'),g=[...document.querySelectorAll(sc+' .aj-filas > *')];return r||g.length?(r?Array.from(r.children):g).map(e=>({t:own(e),sub:N((e.querySelector('small')||{}).innerText),a:e.dataset.action||''})):null;},
  boton:(t)=>Array.from(document.querySelectorAll('#sheetBody button')).find(b=>vis(b)&&N(b.innerText)===t)||null,
 };})()"""
 
@@ -207,6 +208,7 @@ class Pag:
             except Exception:
                 pass
         self.ctx.add_init_script(INIT); self.ctx.add_init_script(MED)
+        self.ctx.add_init_script("window.AJ_ABIERTOS=['num','app','datos','ayuda']")   # v8 (spec 6v8.1 fila 24): Ajustes en grupos que se pliegan; todos abiertos para leer y tocar sus filas
         self.errs, self.urls = [], []
         self._pagina()
         self.base = f'http://{host}:{port}'
@@ -265,6 +267,14 @@ class Pag:
             self.pg.wait_for_timeout(450)
         self.pg.wait_for_function("()=>!!document.querySelector('#view .set-scr')||(__U.abierta()&&!!document.querySelector('#sheetBody .set-rows'))")
 
+    def accion_de_mas(self, a):
+        """Respaldo o «Borrar todo»: en la 7.114 están en la hoja «Más»; en la v8 (fila 24), en el grupo «Tus datos» de Ajustes."""
+        v = self.pg.locator(f'#view .aj-grupo [data-action={a}]')
+        if v.count():
+            v.first.click(); return
+        self.pg.locator('#view .set-rows [data-action=more]').click(); self.pg.wait_for_timeout(450)
+        self.pg.locator(f'#sheetBody [data-action={a}]').first.click()
+
     def fila_contanos(self, sc='#view'):
         """La última fila de Ajustes, si es «Contanos»; None si no."""
         f = self.ev("(s)=>__U.filas(s)", sc) or []
@@ -274,7 +284,7 @@ class Pag:
         self.ajustes()
         if not self.fila_contanos():
             raise AssertionError('sin la fila «%s» en Ajustes' % tx('fb_door', self.lang))
-        self.pg.locator('#view .set-rows > *').last.click(); self.pg.wait_for_timeout(450)
+        self.pg.locator(FILAS).last.click(); self.pg.wait_for_timeout(450)
         if not self.ev("()=>__U.abierta()&&!!document.querySelector('#sheetBody textarea')"):
             raise AssertionError('la hoja de «Contanos» no se abrió')
 
@@ -372,7 +382,8 @@ def prohibidos(S, ua, plat):
 
 
 def linea_esperada(lang, W, H, oscuro):
-    return re.compile(r'^Homecoming (\d+\.\d+(?:\.\d+)?) · %d × %d · %s$' % (W, H, re.escape(tx('fb_night' if oscuro else 'fb_day', lang))))
+    # v8: la vista previa lleva «-vista2» (APP_V = caché, spec 6v8.9); al unirse con la v7.116 queda «8.0»
+    return re.compile(r'^Homecoming (\d+\.\d+(?:\.\d+)?(?:-vista\d+)?) · %d × %d · %s$' % (W, H, re.escape(tx('fb_night' if oscuro else 'fb_day', lang))))
 
 
 def caso_1(b, port):
@@ -545,10 +556,10 @@ def caso_5(b, port):
     s_main = p.ev("(k)=>localStorage.getItem(k)", KEY) or ''
     ok(R, 'fuera_de_S', fb() == 'Borrador uno' and 'Borrador' not in s_main)
     # fuera del archivo de respaldo
-    p.ajustes(); p.pg.locator('#view .set-rows [data-action=more]').click(); p.pg.wait_for_timeout(450)
+    p.ajustes()
     try:
         with p.pg.expect_download(timeout=8000) as dl:
-            p.pg.locator('#sheetBody [data-action=backup]').first.click()
+            p.accion_de_mas('backup')
         arch = leer(dl.value.path())
         ok(R, 'fuera_del_respaldo', 'Borrador' not in arch and len(arch) > 100)
     except Exception as e:
@@ -576,8 +587,7 @@ def caso_5(b, port):
     # «Borrar todo» lo borra (otra pestaña del mismo teléfono: la de whatsapp:// ya no recibe toques)
     p.pestana()
     ok(R, 'antes_de_borrar_todo_esta', fb() == 'Borrador uno dos tres')
-    p.ajustes(); p.pg.locator('#view .set-rows [data-action=more]').click(); p.pg.wait_for_timeout(450)
-    p.pg.locator('#sheetBody [data-action=reset]').first.click(); p.pg.wait_for_timeout(400)
+    p.ajustes(); p.accion_de_mas('reset'); p.pg.wait_for_timeout(400)
     p.pg.locator('#confirmYes').click(); p.pg.wait_for_timeout(800)
     ok(R, 'borrar_todo_borro_los_datos', 'Rosaura' not in (p.ev("(k)=>localStorage.getItem(k)", KEY) or ''))
     ok(R, 'borrar_todo_lo_borra', fb() is None, tapar(fb()))
@@ -609,7 +619,7 @@ def caso_5(b, port):
 def control_input(R, p, n, rm):
     """El control: «Cómo te llamo» (#sName, input con maxlength=30 de antes) corta y sigue sacudiéndose."""
     pg = p.pg
-    p.ajustes(); pg.locator('#view .set-rows > *').first.click(); pg.wait_for_timeout(450)
+    p.ajustes(); pg.locator('#view [data-action=set-f][data-k=name]').first.click()   # «Cómo te llamo»: la primera fila en la 7.114; en la v8 está en «Preferencias» (fila 24); pg.wait_for_timeout(450)
     inp = pg.locator('#sName')
     if not inp.count():
         ok(R, f'control_{n}_input_existe', False, 'sin #sName'); return
@@ -696,7 +706,7 @@ def caso_7(b, port):
                 p.ajustes()
                 f = p.ev("(s)=>__U.filas(s)", '#view') or []
                 orden = len(f) >= 2 and f[-1]['t'] == tx('fb_door', lang) and f[-1]['sub'] == tx('fb_door_sub', lang) and f[-2]['a'] == 'more'
-                fila = p.ev("()=>{const r=document.querySelector('#view .set-rows');const e=r&&r.lastElementChild;if(!e)return null;const a=e.getBoundingClientRect();"
+                fila = p.ev("()=>{const l=document.querySelectorAll('#view .set-rows > *, #view .aj-filas > *');const e=l[l.length-1];if(!e)return null;const a=e.getBoundingClientRect();"
                             "const sin=a.bottom<=innerHeight+0.5;const t=__U.tocable(e);return {sin_desplazar:sin,...t,fuera:__U.fuera(e,0,innerWidth),doc:document.documentElement.scrollWidth};}")
                 bien_f = bool(fila and fila['dentro'] and fila['encima'] and not fila['fuera'] and fila['doc'] <= W)
                 ok(R, c + '_fila', orden and bien_f)
@@ -705,7 +715,7 @@ def caso_7(b, port):
                 if W == 320 and fila and not fila['sin_desplazar']:
                     R[f'info_{c}_fila_pide_desplazar'] = True
                 try:
-                    pg.locator('#view .set-rows > *').last.click(); pg.wait_for_timeout(500)
+                    pg.locator(FILAS).last.click(); pg.wait_for_timeout(500)
                     abierta = p.ev("()=>__U.abierta()&&!!document.querySelector('#sheetBody textarea')")
                 except Exception:
                     abierta = False
