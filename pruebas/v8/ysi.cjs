@@ -263,6 +263,12 @@ const J = x => JSON.stringify(x), ord = a => J([...a].map(J).sort());
     for (const q of ['surprise', 'extra']) { await abrir(pg, q, true); await pg.evaluate(() => document.activeElement && document.activeElement.blur()); const seq = [];
       for (const [w, h] of [[390, 844], [390, 600], [375, 667], [440, 956], [390, 844]]) { await pg.setViewportSize({ width: w, height: h }); await pg.waitForTimeout(500); const o = await pg.evaluate(ORDEN, MUT); seq.push({ w, h, arriba: o.arriba, rB: Math.round(o.rB), ok: okO(o) }); }
       ok('L al cambiar el tamaño de la pantalla el orden se vuelve a decidir (bajo 620 abajo; arriba solo si cabe)', seq.every(x => x.ok) && !seq[1].arriba, { q, seq }); }
+    // la hoja abre con el foco en el campo: si la persona todavía no escribió, un cambio de tamaño se decide enseguida (no espera al blur)
+    for (const q of ['surprise', 'extra']) { await pg.setViewportSize({ width: 390, height: 956 }); await pg.waitForTimeout(300); await abrir(pg, q, true); const o1 = await pg.evaluate(ORDEN, MUT);
+      const foco0 = await pg.evaluate(() => document.activeElement && document.activeElement.id);
+      if (!o1.arriba || foco0 !== 'wAmt') { ok('L con el foco de la hoja y sin escribir, el cambio de tamaño se decide (arriba a 390×956 con foco en el campo)', false, { q, arriba: o1.arriba, foco0 }); continue; }
+      await pg.setViewportSize({ width: 390, height: 667 }); await pg.waitForTimeout(500); const o2 = await pg.evaluate(ORDEN, MUT);
+      ok('L con el foco de la hoja y sin escribir, el cambio de tamaño se decide enseguida', !o2.arriba && okO(o2), { q, despues: o2.arriba, rB: Math.round(o2.rB), H: o2.H }); }
     // mientras se escribe en el campo, un cambio de tamaño espera a que se salga del campo
     for (const q of ['surprise', 'extra']) { await pg.setViewportSize({ width: 390, height: 956 }); await pg.waitForTimeout(300); await abrir(pg, q, true); const o1 = await pg.evaluate(ORDEN, MUT);
       if (!o1.arriba) { ok('L mientras se escribe, el cambio de tamaño espera (caso con el orden de arriba a 390×956, luego 390×667)', false, { q, o1 }); continue; }

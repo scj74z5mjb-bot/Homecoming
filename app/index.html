@@ -7223,15 +7223,17 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   // al abrir la hoja o cambiar de pregunta (shWhatIf): en el acto, sin esperar un cuadro
   const orig = shWhatIf;
   shWhatIf = function(){ abriendo = true; let r; try { r = orig.apply(this, arguments); acomoda(); } catch (e) { setTimeout(() => { throw e; }); }
-    const inp = document.getElementById('wAmt'); if (inp) inp.addEventListener('input', acomoda); // después del de la app: la respuesta ya está pintada
+    const inp = document.getElementById('wAmt'); if (inp) { inp.addEventListener('input', acomoda); // después del de la app: la respuesta ya está pintada
+      inp.addEventListener('input', e => { if (e.isTrusted) escrito = true; }); inp.addEventListener('blur', () => { escrito = false; }); }
     try { decide(); } catch (e) { setTimeout(() => { throw e; }); } finally { abriendo = false; }
     fundido();
     return r; };
   // al cambiar el tamaño de la pantalla se decide otra vez, pero no mientras se escribe en el campo: en el iPhone abrir el teclado o esconder
-  // la barra de Safari cambian el alto, y volver a poner el monto movería el cursor. Se decide al salir del campo.
-  let rz = 0, deber = false;
+  // la barra de Safari cambian el alto, y volver a poner el monto movería el cursor. Se decide al salir del campo. Solo si la persona ya
+  // escribió: la hoja abre con el foco en el campo, y sin esto un cambio de alto antes de escribir dejaba el deslizador fuera de la pantalla.
+  let rz = 0, deber = false, escrito = false;
   addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (!hoja()) return; const inp = document.getElementById('wAmt');
-    if (inp && document.activeElement === inp) { if (!deber) { deber = true; inp.addEventListener('blur', () => { deber = false; if (hoja()) decide(); }, { once: true }); } return; } decide(); }); });
+    if (inp && document.activeElement === inp && escrito) { if (!deber) { deber = true; inp.addEventListener('blur', () => { deber = false; if (hoja()) decide(); }, { once: true }); } return; } decide(); }); });
   // al cerrar, la próxima vez que se abra la respuesta entra con su fundido
   new MutationObserver(() => { if (yo) return; if (!hoja()) { kAntes = null; const s = document.getElementById('sheet'); if (s) pon(s, 'ys-arriba', false); return; } acomoda(); }).observe(document.body, { childList: true, subtree: true });
 })();
