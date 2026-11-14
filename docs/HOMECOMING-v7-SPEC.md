@@ -5718,7 +5718,7 @@ Los mutantes son de dos tandas:
    El final del mes 1 de Banco Azul es ₡0.
    - El mutante sin la guarda y sin la condición (`m_cero`) deja ₡1,002.46.
    - Con la condición, este pago tiene capital y la regla ni se activa: `c_cero` también da ₡0.
-   - Probé una N2 llevada a cero (₡1,000 todo interés con «Sí, era todo», y después plata extra que la deja en ₡0; caso `c5n`), y todas las variantes dan ₡0. La guarda queda por seguridad. No encontré un caso de la app que la distinga con la condición puesta.
+   - Probé una N2 llevada a cero (₡1,000 todo interés con «Sí, era todo», y después plata extra que la deja en ₡0; caso `c5n`), y todas las variantes dan ₡0. La guarda sí se distingue con la condición puesta (Revisión, segunda vuelta, caso `c5p_ne` de /tmp/claude-0/rev6by/dirigida.py), y va como control: préstamo de ₡50,000 al 24 %, póliza ₡1,500, mínimo ₡5,000, y una tarjeta de ₡300,000 al 36 % con mínimo ₡15,000; ₡20,000 al mes, bola de nieve; «Ya pagué» ₡1,000 con interés ₡1,000 y póliza escrita ₡0 (capital ₡0); después «Me cayó plata extra» ₡50,000 (saldo ₡0, la fila pagada). Con el arreglo y con la v7.115 el mes termina en ₡0 y los intereses del plan son ₡105,558.66; sin la guarda de cero (`c_cero`, `m_cero`) la deuda se reabre en ₡1,500 y los intereses dan ₡107,871.78.
 9. **Céntimos por debajo de ₡0.50, comparando el final del mes 1 y los intereses, no la fecha:**
    - a) **No N2.** Banco Azul ₡50,123 al 24 % (interés ₡1,002.46), mínimo ₡5,000, con Tarjeta Roja ₡300,000 y ₡30,000 al mes. Se paga su fila con lo que trae la hoja.
      - Final ₡36,125 e intereses del plan ₡85,688.13, como la v7.115.
