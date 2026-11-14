@@ -8,7 +8,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 - **v8** (rama del constructor, 60 commits sobre beta-prueba): sube a beta-prueba solo cuando esté completa (23:54Z; anula lo de las 21:30Z). No trae los arreglos de la v7.115. Ver abajo.
 
 ## Antes de subir la v8
-- La v8 está armada sobre la v7.114: no trae los arreglos de la v7.115 ni de la v7.116. Pasarlos es trabajo aparte, todavía sin plan (Revisión, 07:35Z). Comprobado en git: la v8 contiene la v7.114 y no la v7.115; al juntarla con la v7.116 chocan 9 archivos (`app/index.html`, `app/sw.js` y 7 pruebas).
+- La v8 está armada sobre la v7.114: no trae los arreglos de la v7.115 ni de la v7.116. Pasarlos lo hace App (directora, 07:38Z): empieza cuando suba la v7.116, en la rama `claude/v8-port-v7116`, y antes manda un plan (Revisión, 07:35Z). Comprobado en git: la v8 contiene la v7.114 y no la v7.115; al juntarla con la v7.116 chocan 9 archivos (`app/index.html`, `app/sw.js` y 7 pruebas).
 - La fila 32 (cuotas «pagado el N») tiene que usar la misma regla de pagado que la v7.115 (6bt.1, `paidOn()`). Ya lo tiene el constructor.
 - Hay dos ramas de la v8 (dos constructores) que tocan el mismo `index.html`.
 - Falta la corrida completa «X de Y», la revisión de la matemática y probarla en iPhone.
