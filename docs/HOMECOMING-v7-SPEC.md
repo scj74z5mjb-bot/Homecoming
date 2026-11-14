@@ -6468,6 +6468,7 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
   - `S.startAt` en Armá tu plan se escribe al terminar el plan, cuando la deuda entra en `S.debts` (6bu.18).
   - La póliza no tiene un borde exacto de ₡50,000,000 si la cuota no lo supera: el borde que se prueba es póliza = cuota − ₡1 (₡214,999 con ₡215,000).
 - **116-Q39 (App, 14 nov, dudas del que escribió las pruebas de 6bx y 6by).** La clave de los logros que esperan es `S.achWait`, con ese nombre. Restaurar un archivo con `achWait` la deja vacía, y eso falla con la v7.115: es caso, no control. Recargar con el recorrido abierto vale de las dos maneras (que vuelva o no), siempre que el logro salga una vez. En el caso 14 de 6by, los pagos al Banco Azul son los de `dirigida2.py` de la revisión (₡5,000 con «Ya pagué» y ₡5,000 de extra). En el caso 10, se parte sin nada anotado. «N2 pagada este mes» en la excepción de F4 (8e.1 B) es una N2 con un pago normal (no extra) este mes. `extras_azar.py` suma la salida `nums=`, que solo mide (6by.4 punto 5).
+- **116-Q40 (App, 14 nov).** Un espacio entre cifras, en grupos de tres (espacio normal, U+00A0 o U+202F: «2 500», «1 234 567», «CRC 12 500,00»), separa miles: es **un solo número**, como hoy, y entra sin aviso (6bu.2 a). Si los grupos no son de tres («12 50», «150 200»), son dos números: no entra y sale `num_bad`.
 
 ### 6bu.14 · Registro de lo decidido (13 nov)
 
