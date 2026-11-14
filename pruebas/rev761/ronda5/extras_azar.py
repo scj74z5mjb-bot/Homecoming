@@ -4,7 +4,7 @@
 # plata extra antes o después del pago normal, o solo plata extra. Después:
 #   (1) «Terminás» contra modelo.py (terminas_b, escrito desde el spec);
 #   (2) F3: pagar con «Ya pagué» lo que falta de «Cuánto va a cada deuda» no mueve la fecha;
-#   (3) F4: el 3 nov la fecha es la misma, salvo la excepción N2 de 8e.1 B (spec 6by.4: una deuda N2 pagada este mes y la fecha UN mes antes);
+#   (3) F4: el 3 nov la fecha es la misma, salvo la excepción N2 de 8e.1 B (spec 6by.4 y 116-Q41: una deuda N2 pagada este mes y la fecha antes, sin tope de meses);
 #   (4) 8e.2: ¿Y si…? nunca dice un ahorro negativo;
 #   (5) 8e.4: en el segundo pago normal del mes a un préstamo con póliza, la hoja trae la póliza que falta.
 # Uso: CHROME=... APP=/ruta/index.html N=60 SEMILLA=1 python3 extras_azar.py   (opcional SOLO=3,17)
@@ -140,17 +140,22 @@ async def main():
             if fo != fp: f.append(f'F3: {fo} → {fp} al pagar lo que falta de «Cuánto va»' + (' (N2)' if n2 else '')); cuenta['f3'] += 1
             # v7.116 · spec 6by.4 (14 nov): la excepción N4 de F3 ya no existe (6by.2 la arregla). F4 con N2 sigue siendo excepción (8e.1 B, «Excepciones: N2»):
             # el 1.º del mes siguiente la base es el saldo real, que no subió por lo que el pago no cubrió. Solo cuenta si se cumple todo: una deuda N2
-            # (la cuota no cubre interés más póliza) con un pago normal este mes y la fecha UN mes antes el 3 nov. Cualquier otro movimiento de F4 sigue siendo falla.
+            # (la cuota no cubre interés más póliza) con un pago normal este mes y la fecha antes el 3 nov. Cualquier otro movimiento de F4 sigue siendo falla.
+            # v7.116 · 116-Q41 (14 nov): la excepción puede adelantar 1, 2 o 3 meses (la Revisión vio 2 y 3 con la semilla 23, k5): sin tope de meses,
+            # pero solo con una deuda N2 pagada este mes y solo antes, nunca después ('AAAA-MM' se compara como texto). Antes pedía exactamente un mes.
+            # «N2 pagada este mes» es la de 6by.2: además de la cuota que no cubre interés más póliza, sus pagos normales del mes (con el de F3) no
+            # tienen capital (F1). Si alguno bajó capital, 6by.2 no la toca y F4 se tiene que cumplir.
             pagos_pag = json.loads(st_pag)['payments']
+            def regs_mes(y): return [q_ for q_ in pagos_pag if q_['debt'] == y['id'] and not q_.get('extra') and str(q_.get('date', '')).startswith(YM)]
             n2_pagadas = [y['name'] for y in st['debts'] if y['type'] != 'cuotas' and y['balance'] > .005 and
                           D(str(y['min'])) < M.interes(D(str(y['balance'])), y['apr']) + D(str(y['ins'])) and
-                          any(q_['debt'] == y['id'] and not q_.get('extra') and str(q_.get('date', '')).startswith(YM) for q_ in pagos_pag)]
-            n2_f4 = fp != fn and bool(n2_pagadas) and fn == mes_abs(fp, 0)
+                          regs_mes(y) and sum((M.capital(q_) for q_ in regs_mes(y)), D(0)) <= D('0.005')]
+            n2_f4 = fp != fn and bool(n2_pagadas) and fn < fp
             if n2_f4: cuenta['n2_f4'] += 1
             elif fp != fn: f.append(f'F4: {fp} → {fn} el 3 nov' + (' (N2)' if n2 else '')); cuenta['f4'] += 1
             if errs: f.append(f'errores: {errs[:2]}')
             out = dict(k=k, lang=lang, met=c['met'], bud=c['bud'], modos=c['modos'], quitada=bool(c['gone']), q=q, n2=n2, N=m_oct, modelo=NB, fechas=[fo, fp, fn], nums=[n_oct, n_pag, n_nov], ysi=(ysi or '')[:140], fallas=f)
-            if n2_f4: out['excepcion'] = f'N2 de F4 (8e.1 B; spec 6by.4): {fp} → {fn} el 3 nov con {n2_pagadas} (N2) pagada este mes'
+            if n2_f4: out['excepcion'] = f'N2 de F4 (8e.1 B; spec 6by.4 y 116-Q41): {fp} → {fn} el 3 nov con {n2_pagadas} (N2) pagada este mes'
             print(json.dumps(out, ensure_ascii=False), flush=True)
             if f: cuenta['fallas'] += 1; fallas.append(dict(out, inicio=c, est=json.loads(st_pag)))
         await b.close()
