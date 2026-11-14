@@ -115,7 +115,7 @@ B1b = deuda('b', 'Préstamo B', 'loan', 105000, 10000, 12)
 REV1B = armar([A1, B1b], [('b', 10000, False)], 60000)
 
 # ---------- 30 variantes con semilla fija ----------
-NOMBRES = ['Visa Roja', 'Banco Azul', 'Moto Verde']
+NOMBRES = ['Tarjeta Roja', 'Banco Azul', 'Moto Verde']
 def objetivo(debts, bud, met, vivos=None, sig=None, int1=None, orden1=None):
     """la deuda que el modelo aparte manda lo de más: el primer mes en que lo de más le llega a alguna de `vivos` (las que tienen saldo hoy; spec F6, revisión 2 del 15 oct).
     None si no hay lo de más o ese mes se reparte a dos. Sin `vivos`, el mes 1, como antes.
@@ -469,8 +469,8 @@ async def caso_f5a(b, c, lang, control=False):
 # Los cuatro casos de las sondas de la revisión 2 (X e Y con los saldos de hoy que dejó el revisor) y 12 variantes al azar con al menos una deuda pagada entera este mes.
 CA = deuda('a', 'Tarjeta Alta', 'card', 50000, 5000, 36); CB = deuda('b', 'Tarjeta Media', 'card', 300000, 15000, 30); CC = deuda('c', 'Préstamo Chico', 'loan', 20000, 10000, 12)
 CERO_AVA = armar([CA, CB, CC], [('a', 51500, False)], 50000, 'avalanche'); CERO_BOLA = armar([CA, CB, CC], [('a', 51500, False)], 50000, 'snowball')
-RX = armar([deuda('d0', 'Visa Roja', 'card', 246000, 12000, 24), deuda('d1', 'Banco Azul', 'loan', 212000, 11000, 24), deuda('d2', 'Moto Verde', 'loan', 129000, 6000, 24)], [('d0', 42000, False), ('d2', 131580, False)], 89000, 'snowball')
-RY = armar([deuda('d0', 'Visa Roja', 'card', 62000, 3000, 30), deuda('d1', 'Banco Azul', 'card', 75000, 4000, 24), deuda('d2', 'Moto Verde', 'card', 176000, 9000, 18)], [('d0', 63550, False), ('d1', 76000, False), ('d2', 9000, False)], 21000, 'snowball')
+RX = armar([deuda('d0', 'Tarjeta Roja', 'card', 246000, 12000, 24), deuda('d1', 'Banco Azul', 'loan', 212000, 11000, 24), deuda('d2', 'Moto Verde', 'loan', 129000, 6000, 24)], [('d0', 42000, False), ('d2', 131580, False)], 89000, 'snowball')
+RY = armar([deuda('d0', 'Tarjeta Roja', 'card', 62000, 3000, 30), deuda('d1', 'Banco Azul', 'card', 75000, 4000, 24), deuda('d2', 'Moto Verde', 'card', 176000, 9000, 18)], [('d0', 63550, False), ('d1', 76000, False), ('d2', 9000, False)], 21000, 'snowball')
 def variantes_cero():
     rng = random.Random(762); out = []; intentos = 0
     while len(out) < 12 and intentos < 5000:
@@ -491,9 +491,9 @@ def variantes_cero():
     return out
 CEROS = [dict(id='cero-ava', est=CERO_AVA, monto=10000), dict(id='cero-bola', est=CERO_BOLA, monto=10000), dict(id='cero-x', est=RX, monto=1000), dict(id='cero-y', est=RY, monto=1000)] + variantes_cero()
 # 16 oct (8e.9, H8), agregado desde el spec por quien no construyó el arreglo: el ejemplo del spec (ysi_azar.py, semilla 41, caso 97). Bola de nieve, ₡152,001 al mes;
-# Visa Roja ₡181,000 al 12 % (el spec no da su mínimo: ₡9,000) y Banco Azul ₡268,000 al 30 % (cuota ₡27,000). Se pagan las dos (₡125,001 y ₡27,000) y después
-# ₡100,000 de plata extra a Banco Azul. Con la regla la deuda del mes sigue siendo Visa Roja; sin ella, Banco Azul. Control: la plata extra a la deuda del mes (Visa Roja).
-H8V = deuda('v', 'Visa Roja', 'card', 181000, 9000, 12); H8B = deuda('b', 'Banco Azul', 'loan', 268000, 27000, 30)
+# Tarjeta Roja ₡181,000 al 12 % (el spec no da su mínimo: ₡9,000) y Banco Azul ₡268,000 al 30 % (cuota ₡27,000). Se pagan las dos (₡125,001 y ₡27,000) y después
+# ₡100,000 de plata extra a Banco Azul. Con la regla la deuda del mes sigue siendo Tarjeta Roja; sin ella, Banco Azul. Control: la plata extra a la deuda del mes (Tarjeta Roja).
+H8V = deuda('v', 'Tarjeta Roja', 'card', 181000, 9000, 12); H8B = deuda('b', 'Banco Azul', 'loan', 268000, 27000, 30)
 H8 = [dict(id='h8-ejemplo', est=armar([H8V, H8B], [('v', 125001, False), ('b', 27000, False), ('b', 100000, True)], 152001), monto=20000),
       dict(id='h8-control', est=armar([H8V, H8B], [('v', 125001, False), ('b', 27000, False), ('v', 30000, True)], 152001), monto=20000)]
 CASOS_PAR = [dict(id='rev-1', est=REV1, monto=20000), dict(id='rev-1b', est=REV1B, monto=20000)] + VARIANTES + CEROS + H8

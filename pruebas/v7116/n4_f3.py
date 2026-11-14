@@ -203,8 +203,8 @@ def con_modelo(R, n, st, did, tag):
 
 # ---------------------------------------------------------------- 1 a 5: fallan con la v7.115
 async def caso14(b, A):
-    """6by.1 y 6by.4 punto 1: Visa Roja N2 (préstamo ₡607,000 al 36 %, cuota ₡18,000, póliza ₡1,500), pago a medias ₡9,000 y después lo que falta."""
-    ds = [deuda('d0', 'Visa Roja', 'loan', 607000, 36, 18000, 1500), deuda('d1', 'Banco Azul', 'card', 76000, 24, 5000)]
+    """6by.1 y 6by.4 punto 1: Tarjeta Roja N2 (préstamo ₡607,000 al 36 %, cuota ₡18,000, póliza ₡1,500), pago a medias ₡9,000 y después lo que falta."""
+    ds = [deuda('d0', 'Tarjeta Roja', 'loan', 607000, 36, 18000, 1500), deuda('d1', 'Banco Azul', 'card', 76000, 24, 5000)]
     gone = [dict(id='g0', debt='q0', name='Quitada', date='2026-10-04', total=200000, interest=0, ins=0, extra=False)]
     ctx, pg = await abrir(b, A, estado(ds, gone, 23000, 'snowball'), OCT)
     R = {}
@@ -458,7 +458,7 @@ async def c10_nada_anotado(b, A):
     out = {}
     for nom, carpeta in (('app', A), ('v7115', v115())):
         res = []
-        for ds, bud, met in (([deuda('d0', 'Visa Roja', 'loan', 607000, 36, 18000, 1500), deuda('d1', 'Banco Azul', 'card', 76000, 24, 5000)], 23000, 'snowball'),
+        for ds, bud, met in (([deuda('d0', 'Tarjeta Roja', 'loan', 607000, 36, 18000, 1500), deuda('d1', 'Banco Azul', 'card', 76000, 24, 5000)], 23000, 'snowball'),
                              ([deuda('d0', 'Banco Azul', 'card', 50000, 24, 5000), deuda('n2', 'Tarjeta Roja', 'card', 616500, 36, 18000)], 30000, 'snowball')):
             ctx, pg = await abrir(b, carpeta, estado(ds, [], bud, met), OCT)
             n = await pg.evaluate(NUMS)

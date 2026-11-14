@@ -5,8 +5,8 @@ Regla 12: lo escribió un agente que NO escribió el spec ni escribe el código,
 /mnt/project-files/revision/2026-11-13-rev761-rojas-v7115.md, «El bloqueante»). pruebas/rev761/ no se toca.
 
 Los estados: se sacaron UNA vez del generador de pruebas/rev761/ronda5/quitadas_azar.py (`generar`, leído sin cambiarlo, con su modelo.py),
-semilla 1 casos 46 y 114, semilla 2 caso 92, y están en k064_estados.json. Único cambio: «Visa Roja» se llama «Tarjeta Roja» (datos sin nombres de
-marca); la frase esperada cambia igual. Reloj fijo: 14 oct 2026, 10:00 de Costa Rica (YM = 2026-10, el de quitadas_azar.py).
+semilla 1 casos 46 y 114, semilla 2 caso 92, y están en k064_estados.json. Único cambio: la primera deuda, que tenía un nombre de
+marca, se llama «Tarjeta Roja» (datos sin nombres de marca); la frase esperada cambia igual. Reloj fijo: 14 oct 2026, 10:00 de Costa Rica (YM = 2026-10, el de quitadas_azar.py).
 
 Casos (SOLO=caso):
  Fallan con la v7.115:
@@ -210,7 +210,7 @@ async def c_rondas(b):
 
 # ---------------------------------------------------------------- 5 · barrido contra una referencia de H3 (116-Q41, 14 nov)
 # v7.116 · 116-Q41: todos los estados con more0 de las semillas 1 y 2 de quitadas_azar.py (k064_barrido.json, sacados una vez de `generar` de
-# rev761/ronda5, leído sin cambiarlo; «Visa Roja» → «Tarjeta Roja»; s1_46, s1_114 y s2_92 son iguales a los de k064_estados.json).
+# rev761/ronda5, leído sin cambiarlo; el nombre de marca de la primera deuda pasa a «Tarjeta Roja»; s1_46, s1_114 y s2_92 son iguales a los de k064_estados.json).
 # La referencia sale de 8e.3 H3 y 8e.1 B, no de moreTo: el final del mes 1 del plan de «Terminás» (planEndQ(...).F.bal, el de 6by.2), de ahí el
 # plan de siempre con `simulate` (su mes 1 es el mes 2 del plan), y la primera lista de ese plan con alguna deuda que se nombra (liveName de la deuda
 # de hoy). Se comparan «Lo de más va a» de Tu plan (todas las de la lista, en orden), targetDebt(), «Empezás por» del paso 5, la deuda que sugiere
