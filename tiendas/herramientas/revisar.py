@@ -12,7 +12,7 @@ def ok(cond, msg):
     print(('bien  ' if cond else 'MAL   ') + msg)
     if not cond: F.append(msg)
 # 1. Fuentes de íconos y arranque
-R = os.path.join(T, 'recursos')
+R = os.path.join(T, 'assets')
 def im(n): return Image.open(os.path.join(R, n))
 for n in ('icon-only.png', 'icon-background.png'):
     i = im(n); ok(i.size == (1024, 1024) and i.mode == 'RGB', f'{n}: 1024x1024 sin transparencia ({i.size}, {i.mode})')
@@ -21,14 +21,18 @@ if fg.mode == 'RGBA':
     a = fg.getchannel('A'); ok(a.getpixel((0, 0)) == 0, 'icon-foreground.png: esquina transparente')
     bb = a.point(lambda v: 255 if v > 8 else 0).getbbox(); n = fg.size[0]; c = n / 2
     rmax = max(((x - c) ** 2 + (y - c) ** 2) ** .5 for x in (bb[0], bb[2]) for y in (bb[1], bb[3])) / n
-    ok(rmax <= 66 / 108 / 2, f'icon-foreground.png: la marca cabe en la zona segura de Android (radio {rmax:.3f} <= {66/108/2:.3f})')
-for n in ('splash.png', 'splash-dark.png'):
+    ok(0.15 <= rmax <= 66 / 108 / 2, f'icon-foreground.png: la marca cabe en la zona segura de Android y no es diminuta (radio {rmax:.3f} entre 0.150 y {66/108/2:.3f})')
+ESPERA = {'splash.png': ((0xF6, 0xF1, 0xE7), (0x30, 0x4D, 0xB5)), 'splash-dark.png': ((0x20, 0x25, 0x32), (0xB5, 0xC6, 0xFF))}
+for n, (fondo, barra) in ESPERA.items():
     i = im(n); ok(min(i.size) >= 2732 and i.mode == 'RGB', f'{n}: >= 2732 sin transparencia ({i.size}, {i.mode})')
+    cols = {c for _, c in i.getcolors(1 << 24)}
+    ok(i.getpixel((0, 0)) == fondo, f'{n}: fondo {fondo} ({i.getpixel((0, 0))})')
+    ok(barra in cols and (0xF1, 0xB3, 0x8C) in cols, f'{n}: la marca está, con sus colores de ese tema')
 # 2. Configuración de Capacitor
 cfg = json.load(open(os.path.join(T, 'capacitor.config.json'), encoding='utf-8'))
 ok(bool(re.fullmatch(r'[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+', cfg.get('appId', ''))), f"appId con forma válida ({cfg.get('appId')})")
 ok('url' not in cfg.get('server', {}), 'la app usa sus archivos, no carga una página de internet (sin server.url)')
-ok(os.path.isfile(os.path.join(T, '..', cfg.get('webDir', '-'), 'index.html')), f"webDir tiene index.html ({cfg.get('webDir')})")
+ok(os.path.isfile(os.path.join(T, cfg.get('webDir', '-'), 'index.html')), f"webDir tiene index.html ({cfg.get('webDir')})")
 # 3. Ficha
 txt = open(os.path.join(T, 'ficha-es.md'), encoding='utf-8').read()
 C = dict(re.findall(r'<<<(\w+)\n(.*?)\n>>>', txt, re.S))
@@ -42,9 +46,14 @@ nombre = (C.get('apple_nombre', '') + ' ' + C.get('apple_subtitulo', '')).lower(
 rep = [p for p in pk.lower().split(',') if p.strip() and p.strip() in nombre]
 ok(not rep, f'apple_palabras: no repite palabras del nombre o subtítulo {rep}')
 todo = ' '.join(C.values()).lower()
-PROHIBIDAS = ['beta', 'asesor', 'asesoría', '#1', 'el mejor', 'la mejor', 'gratis', 'descuento', 'android', 'google', 'iphone', 'pwa',
-              'bac', 'bcr', 'banco nacional', 'banco de costa rica', 'davivienda', 'promerica', 'scotiabank', 'banco popular', 'coopenae', 'lafise', 'sinpe']
-hall = [p for p in PROHIBIDAS if re.search(r'(?<![\w#])' + re.escape(p) + r'(?!\w)', todo)]
+PROHIBIDAS = ['beta', 'asesor', 'asesoría', 'asesoria', '#1', 'número 1', 'numero 1', 'no. 1', 'nº 1', 'top', 'mejor app', 'el mejor', 'la mejor',
+              'gratis', 'free', 'descuento', 'oferta', 'nuevo', 'nueva app', 'android', 'google', 'iphone', 'pwa',
+              'bac', 'bcr', 'banco nacional', 'banco de costa rica', 'davivienda', 'promerica', 'scotiabank', 'banco popular', 'coopenae',
+              'lafise', 'sinpe', 'visa', 'mastercard', 'american express', 'amex', 'whatsapp', 'paypal',
+              'sugef', 'bccr', 'banco central', 'aprobada por', 'avalada', 'garantizado', 'garantizada']
+def esta(p, t):
+    return re.search(r'(^|[^\w#])' + re.escape(p) + r'($|\W)', t) is not None
+hall = [p for p in PROHIBIDAS if esta(p, todo)]
 ok(not hall, f'sin palabras prohibidas ni marcas {hall}')
 emo = [ch for ch in C.get('apple_nombre', '') + C.get('google_titulo', '') + C.get('google_corta', '') if ord(ch) > 0x2600]
 ok(not emo, f'sin emojis ni símbolos en títulos {emo}')

@@ -1,11 +1,11 @@
 """Fuentes de íconos y pantalla de arranque para el empaque (Capacitor, @capacitor/assets).
 No dibuja arte nuevo: copia el ícono aprobado (ICONO-A, Wil 29 oct 21:49Z, A-1024.png de la rama Diseño)
 y pinta la misma marca con el CSS real de la app (.brand i), como css_marca.py de Diseño.
-Uso: python tiendas/herramientas/recursos.py RUTA/A-1024.png   (escribe en tiendas/recursos/)"""
+Uso: python tiendas/herramientas/recursos.py RUTA/A-1024.png   (escribe en tiendas/assets/)"""
 import asyncio, os, sys, shutil
 from playwright.async_api import async_playwright
 from PIL import Image
-AQUI = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(AQUI, '..', 'recursos'); os.makedirs(OUT, exist_ok=True)
+AQUI = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(AQUI, '..', 'assets'); os.makedirs(OUT, exist_ok=True)
 PAPEL, TINTA = '#F6F1E7', '#202532'
 DIA = ('#304DB5', '#F1B38C')      # --cta y --apricot en claro
 NOCHE = ('#B5C6FF', '#F1B38C')    # --cta en oscuro

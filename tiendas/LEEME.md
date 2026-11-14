@@ -17,31 +17,38 @@ Requisitos de Capacitor 8 (docs oficiales, 14 nov 2026): Xcode 26, Node 22 o má
 
 | Archivo | Qué es |
 |---|---|
-| `capacitor.config.json` | Configuración: identificador, nombre, `webDir: app`, sin `server.url` (archivos dentro de la app). El identificador `cr.homecoming.app` es una **propuesta**: no se puede cambiar después de la primera subida. |
-| `recursos/` | Fuentes para `npx capacitor-assets generate`: `icon-only.png` (el ícono aprobado ICONO-A, 1024, copiado sin cambios de la rama Diseño), `icon-foreground.png` y `icon-background.png` (ícono adaptable de Android), `splash.png` y `splash-dark.png` (arranque). Se generan con `herramientas/recursos.py`, que pinta la marca con el CSS real de la app, como `css_marca.py` de Diseño. |
+| `capacitor.config.json` | Configuración: identificador, nombre, `webDir: ../app`, sin `server.url` (archivos dentro de la app). El proyecto nativo vive en `tiendas/`, y Capacitor resuelve `webDir` desde ahí. El identificador `cr.homecoming.app` es una **propuesta**: no se puede cambiar después de la primera subida. |
+| `privacidad/PrivacyInfo.xcprivacy` | Archivo de privacidad de Apple: sin rastreo, sin datos, UserDefaults con razón CA92.1 (Preferences lo usa). Va dentro del proyecto de Xcode. |
+| `privacidad/respuestas-tiendas.md` | Borrador de App Privacy, Data safety y funciones financieras, con las condiciones para que valgan. |
+| `assets/` | Fuentes para `npx capacitor-assets generate`: `icon-only.png` (el ícono aprobado ICONO-A, 1024, copiado sin cambios de la rama Diseño), `icon-foreground.png` y `icon-background.png` (ícono adaptable de Android), `splash.png` y `splash-dark.png` (arranque). Se generan con `herramientas/recursos.py`, que pinta la marca con el CSS real de la app, como `css_marca.py` de Diseño. |
 | `ficha-es.md` | Borrador de la ficha en español. **Espera el sí de Wil.** |
 | `capturas.md` | Qué capturas, en qué tamaños. |
-| `herramientas/revisar.py` | Prueba: tamaños, transparencia, zona segura, límites de caracteres, palabras prohibidas y marcas. Se vio fallar con un título de 31 caracteres y un ícono opaco. |
+| `herramientas/revisar.py` | Prueba: tamaños, transparencia, zona segura, fondo y colores del arranque, límites de caracteres, palabras prohibidas, marcas y avales falsos. Se vio fallar con: título de 31 caracteres, ícono opaco, ícono agrandado, arranque de noche con fondo de día, y «Visa», «Mastercard», «WhatsApp», «número 1», «aprobada por la SUGEF». No revisa si lo que dice la ficha es cierto en la app: eso lo revisa una persona. |
 
 ## Lo que le toca al hilo de App (spec primero, nada de esto está hecho)
 
-1. **Guardado:** `localStorage` (17 llamadas) a Preferences, o una capa que copie a Preferences. El sistema puede borrar el `localStorage` de la app (docs de Capacitor).
+1. **Guardado:** `localStorage` (29 apariciones en 20 líneas) a Preferences, o una capa que copie a Preferences. El sistema puede borrar el `localStorage` de la app (docs de Capacitor).
 2. **Service worker apagado dentro de la app.** Hoy se registra si el protocolo empieza con `http`; en Android, Capacitor sirve desde `https://localhost`, así que se registraría y podría servir una versión vieja después de un update de la tienda.
 3. **Descargas:** el respaldo, el CSV y el `.ics` usan `a.download`, que dentro de la app no baja nada. Hace falta compartir nativo (Share y Filesystem).
-4. **«Tu respaldo» (6j, con servidor) apagado** en la app empacada. Si no, App Privacy y Data safety no pueden decir «no recogemos datos».
-5. **Piezas nativas para la regla 4.2 de Apple:** avisos locales en vez de `.ics`, y compartir nativo. Face ID, opcional.
-6. Quitar la palabra «beta» de lo que se ve (regla 2.2 de Apple).
+4. **Recordatorios sin servidor.** En iPhone, el calendario sube nombre de cada deuda y fecha a `/api/cal/` (Netlify). Dentro de la app el protocolo es `capacitor:` y esa dirección no existe: hoy cae al archivo que «se abría en blanco» (v7.85). Hace falta pasarlo a avisos del teléfono. Mientras exista ese envío, App Privacy y Data safety no pueden decir «no recogemos datos». «Tu respaldo» ya viene apagado (`SW_RESPALDO`).
+5. **PRO:** la app muestra «US$4,99 al mes o US$29,99 al año». En la tienda eso exige la compra de cada tienda (Apple 3.1.1). Decide Wil: esconderlo o hacerlo con la compra de la tienda.
+6. **Modo beta:** `const BETA=true` enciende «Contanos» por WhatsApp; el texto del PRO dice «En la beta es gratis». Apple rechaza «beta» (2.2). Hace falta un modo tienda.
+7. **Archivos que no van:** con `webDir: ../app` entran `encuesta.html` (número de WhatsApp y «beta») y `sw.js`. Mejor un paso que copie solo lo necesario.
+8. **Piezas nativas para la regla 4.2 de Apple:** avisos locales y compartir nativo. Face ID, opcional.
 
-## Pasos cuando haya Mac y cuentas
+## Pasos cuando haya Mac y cuentas (dentro de `tiendas/`)
 
 ```
-npm init -y && npm i @capacitor/core @capacitor/cli @capacitor/ios @capacitor/android
+cd tiendas
+npm init -y && npm i @capacitor/core @capacitor/cli @capacitor/ios @capacitor/android @capacitor/preferences
 npm i -D @capacitor/assets
 npx cap add ios && npx cap add android
-cp -r tiendas/recursos assets && npx capacitor-assets generate
+npx capacitor-assets generate
 npx cap sync
 ```
-Comandos sin probar: este contenedor no tiene Xcode ni Android SDK.
+Después, en Xcode: dejar la app solo para iPhone (familia de dispositivos 1; creo que la plantilla trae iPhone y iPad, no comprobado) y agregar `privacidad/PrivacyInfo.xcprivacy`.
+
+Comandos sin probar: este contenedor no tiene Xcode ni Android SDK. Que `webDir` acepte una carpeta fuera del proyecto (`../app`) tampoco está comprobado.
 
 ## No comprobado
 - Nada se armó ni se abrió en un iPhone o un Android.

@@ -16,7 +16,7 @@ Tu deuda en horas de tu vida
 
 **Texto promocional** (máx. 170; se cambia sin revisión)
 <<<apple_promo
-Mirá tu deuda en horas de tu vida, armá un plan para pagarla y guardá un colchón. Sin conectar tu banco, sin cuenta, en colones.
+Mirá tu deuda en horas de tu vida, armá un plan para pagarla y empezá tu ahorro de emergencia. Sin conectar tu banco, sin cuenta, en colones.
 >>>
 
 **Palabras clave** (máx. 100 bytes, separadas por coma)
@@ -54,8 +54,7 @@ Qué hace:
 • Convierte tu deuda en horas de tu vida.
 • Arma un plan para pagarla: primero la más pequeña o primero la que más cobra.
 • Te dice cuándo terminás y cuánto pagás de intereses.
-• Te ayuda a guardar un colchón para que un imprevisto no se vuelva deuda nueva.
-• Te recuerda los pagos en tu calendario.
+• Te ayuda a armar un ahorro de emergencia para que un imprevisto no se vuelva deuda nueva.
 
 Sin conectar tu banco, sin cuenta, en colones. Tus números se quedan en tu teléfono.
 
