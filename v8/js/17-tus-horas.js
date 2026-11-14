@@ -67,7 +67,7 @@
     while (px > 36 && ancho(px) > w) px -= 2;
     big.style.fontSize = px + 'px'; big.style.lineHeight = Math.round(px * 1.06) + 'px'; big.dataset.fit = px;
     // la marca: 165 px de alto, o lo que deje su zona (8 px de aire arriba y abajo); a menos de 375 de ancho, 120 como máximo
-    const mh = parseFloat(getComputedStyle(marca).getPropertyValue('--m-h')) || 30;
+    const mh = parseFloat(getComputedStyle(marca).getPropertyValue('--lg-h')) || 30;
     const k = Math.max(2, Math.min(innerWidth < 375 ? 120 : 165, zona.clientHeight - 16) / mh);
     marca.style.setProperty('--k', k.toFixed(3));
     // centros sin transformaciones: la tinta de la «h» (no su caja de línea) y la marca

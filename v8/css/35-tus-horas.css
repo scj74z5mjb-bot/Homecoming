@@ -26,16 +26,13 @@ body.th-on #view section.th .th-p1 .lead{order:3;margin:16px 0 0;font:400 17px/2
 body.th-on #view section.th .th-h{display:inline-block;position:relative;z-index:6}
 /* la página dos: la marca (las formas de .brand i, por --k) y el bloque de vidrio */
 body.th-on #view section.th .th-arte{flex:0 1 200px;min-height:64px;display:flex;align-items:center;justify-content:center}
-/* LA FORMA DE LA MARCA, en una sola línea (Diseño, 14 nov 00:45Z: espera el voto de Wil entre el Logo 01 de la app y la de la maqueta).
-   Unidades del logo de 30 de alto; --k las multiplica. Hoy: el Logo 01 de .brand i (12 × 30, radio 3; 12 × 18 en 12,12, radio 3 3 8 3).
-   La de la maqueta sería: --m-w:24;--m-h:28;--p-w:11;--p-h:28;--p-r:6 6 6 6;--t-x:11;--t-y:9;--t-w:13;--t-h:19;--t-r:7 7 3 3 (con --p-r* y --t-r* por esquina). */
-body.th-on #view section.th .th-marca{--m-w:26;--m-h:30;--p-w:12;--p-h:30;--p-r1:3;--p-r2:3;--p-r3:3;--p-r4:3;--t-x:12;--t-y:12;--t-w:12;--t-h:18;--t-r1:3;--t-r2:3;--t-r3:8;--t-r4:3}
-body.th-on #view section.th .th-marca{--k:5.5;position:relative;display:block;flex:none;width:calc(var(--m-w) * var(--k) * 1px);height:calc(var(--m-h) * var(--k) * 1px);z-index:5}
+/* la forma es la del logo (variables --lg-* de 01-corredor.css, spec 6v8.1 fila 30); --k la multiplica */
+body.th-on #view section.th .th-marca{--k:5.5;position:relative;display:block;flex:none;width:calc(var(--lg-w) * var(--k) * 1px);height:calc(var(--lg-h) * var(--k) * 1px);z-index:5}
 body.th-on #view section.th .th-palo,body.th-on #view section.th .th-pta{position:absolute;display:block}
-body.th-on #view section.th .th-palo{left:0;top:0;width:calc(var(--p-w) * var(--k) * 1px);height:calc(var(--p-h) * var(--k) * 1px);background:var(--cr-logo);
-  border-radius:calc(var(--p-r1) * var(--k) * 1px) calc(var(--p-r2) * var(--k) * 1px) calc(var(--p-r3) * var(--k) * 1px) calc(var(--p-r4) * var(--k) * 1px)}
-body.th-on #view section.th .th-pta{left:calc(var(--t-x) * var(--k) * 1px);top:calc(var(--t-y) * var(--k) * 1px);width:calc(var(--t-w) * var(--k) * 1px);height:calc(var(--t-h) * var(--k) * 1px);background:var(--cr-apri);
-  border-radius:calc(var(--t-r1) * var(--k) * 1px) calc(var(--t-r2) * var(--k) * 1px) calc(var(--t-r3) * var(--k) * 1px) calc(var(--t-r4) * var(--k) * 1px)}
+body.th-on #view section.th .th-palo{left:0;top:0;width:calc(var(--lg-p-w) * var(--k) * 1px);height:calc(var(--lg-p-h) * var(--k) * 1px);background:var(--cr-logo);
+  border-radius:calc(var(--lg-p-r1) * var(--k) * 1px) calc(var(--lg-p-r2) * var(--k) * 1px) calc(var(--lg-p-r3) * var(--k) * 1px) calc(var(--lg-p-r4) * var(--k) * 1px)}
+body.th-on #view section.th .th-pta{left:calc(var(--lg-t-x) * var(--k) * 1px);top:calc(var(--lg-t-y) * var(--k) * 1px);width:calc(var(--lg-t-w) * var(--k) * 1px);height:calc(var(--lg-t-h) * var(--k) * 1px);background:var(--cr-apri);
+  border-radius:calc(var(--lg-t-r1) * var(--k) * 1px) calc(var(--lg-t-r2) * var(--k) * 1px) calc(var(--lg-t-r3) * var(--k) * 1px) calc(var(--lg-t-r4) * var(--k) * 1px)}
 body.th-on #view section.th .th-bloque{flex:none;margin-top:32px;border-radius:24px;padding:20px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);text-align:left;position:relative;z-index:2}
 :root.light body.th-on #view section.th .th-bloque{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
 body.th-on #view section.th .th-bloque .body{margin:0;font:400 17px/24px var(--cr-ui);color:var(--cr-on-franja)}

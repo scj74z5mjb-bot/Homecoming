@@ -42,6 +42,12 @@ body{font-family:var(--cr-ui);background-color:var(--cr-hoja);
 .brand-bar{background:transparent;border-bottom:0;color:var(--cr-on-franja)}
 .brand{font:700 20px/1 var(--cr-num);letter-spacing:-.03em;color:var(--cr-on-franja)}
 .brand i:before{background:var(--cr-logo)}
+/* LA FORMA DEL LOGO, en un solo lugar (spec 6v8.1 fila 30, ICONO-B: la pieza volteada y el pellizco en la barra; Wil, 14 nov 01:59Z).
+   Unidades del logo de 30 de alto: el encabezado las usa por 1 px y la marca grande de «Tus horas» (35-tus-horas.css) por --k.
+   barra 12 × 30, radios 3 3 6 3 (el pellizco abajo a la derecha, donde se junta con la pieza); pieza 12 × 18 en 12,12, radios 3 8 3 3. */
+:root{--lg-w:26;--lg-h:30;--lg-p-w:12;--lg-p-h:30;--lg-p-r1:3;--lg-p-r2:3;--lg-p-r3:6;--lg-p-r4:3;--lg-t-x:12;--lg-t-y:12;--lg-t-w:12;--lg-t-h:18;--lg-t-r1:3;--lg-t-r2:8;--lg-t-r3:3;--lg-t-r4:3}
+.brand i:before{border-radius:calc(var(--lg-p-r1) * 1px) calc(var(--lg-p-r2) * 1px) calc(var(--lg-p-r3) * 1px) calc(var(--lg-p-r4) * 1px)}
+.brand i:after{border-radius:calc(var(--lg-t-r1) * 1px) calc(var(--lg-t-r2) * 1px) calc(var(--lg-t-r3) * 1px) calc(var(--lg-t-r4) * 1px)}
 .icon{border:0;background:transparent;color:var(--cr-on-franja);border-radius:999px}
 
 /* ---------- la franja: saludo o título, y el dato que gana ---------- */
