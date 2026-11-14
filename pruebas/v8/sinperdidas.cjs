@@ -118,6 +118,8 @@ const LEER = () => {
   // 6v8.1 fila 31 («El camino a casa»): lo que el camino quita a propósito queda en la página con .rc-fuera. Cuenta como quitado a propósito
   // solo si no es de una fila de deuda, o si esa deuda sigue a la vista como parada del camino (si no, su pérdida sigue contando)
   const rcHay = !!document.querySelector('#view .rc-ruta'), rcVivas = new Set([...document.querySelectorAll('#view .rc-ruta [data-action=dhist][data-id]')].filter(e => e.checkVisibility()).map(e => e.dataset.id));
+  // fila 32: las compras a cuotas van en UNA parada («Tus cuotas»); cada compra sigue a la vista si esa parada está
+  { const cg = [...document.querySelectorAll('#view .rc-ruta [data-action=cuotas]')].some(e => e.checkVisibility()); if (cg && window.S) S.debts.filter(d => d.type === 'cuotas').forEach(d => rcVivas.add(d.id)); }
   const rcOk = el => { if (!rcHay || !el.closest('#view .rc-fuera')) return false; const f = el.closest('[data-action=dhist][data-id]'); return !f || rcVivas.has(f.dataset.id); };
   const rcSale = [];
   const tw = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);

@@ -108,10 +108,13 @@ async function ruta(pg, est, tb, k) {
     for (const est of ESTADOS) for (const tb of PESTANAS) {
       await Promise.all([limpia(p7, est, tb), limpia(p8, est, tb)]);
       const [k7, k8] = await Promise.all([p7.evaluate(TOQUES, '#view, header'), p8.evaluate(TOQUES, '#view, header')]);
+      const cuo8 = tb !== 'debts' ? [] : await p8.evaluate(() => [...document.querySelectorAll('#view .rc-ruta [data-action=cuotas]')].some(e => e.checkVisibility()) ? S.debts.filter(d => d.type === 'cuotas').map(d => d.id) : []);
       const todos = [...new Set([...k7, ...k8])].filter(k => !SOLO || k.includes(SOLO));
       for (const k of todos) {
         const nombre = `${w} ${th} ${est} ${tb} › ${k.split('|')[0]} «${k.split('|')[2]}»${k.split('|')[1] ? ' ' + k.split('|')[1] : ''}`;
         const [r7, r8] = await Promise.all([k7.includes(k) ? ruta(p7, est, tb, k) : null, k8.includes(k) ? ruta(p8, est, tb, k) : null]);
+        // fila 32: la fila de cada compra a cuotas sale de Deudas; se llega por la parada «Tus cuotas» (su atrás lo mide esta misma prueba en esa parada)
+        if (r7 && !r8 && /^dhist$/.test(k.split('|')[0]) && cuo8.includes((k.split('|')[1].match(/id=([^,]+)/) || [])[1])) { inf.movidos.push(nombre + ' → la parada «Tus cuotas» (fila 32)'); continue; }
         if (r7 && !r8 && MOVIDOS[tb + '|' + k.split('|')[0]]) { inf.movidos.push(nombre + ' → ' + MOVIDOS[tb + '|' + k.split('|')[0]]); continue; }
         if (r7 && !r8) { if (!r7.nada) inf.soloV7.push(nombre + ' (abre ' + r7.abierto + '; en la versión nueva no está en esta pestaña)'); continue; }
         if (!r7 && r8) { if (!r8.nada) inf.soloV8.push(nombre); }
