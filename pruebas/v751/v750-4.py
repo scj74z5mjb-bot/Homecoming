@@ -150,10 +150,13 @@ async def main():
           a=await pg.evaluate("onbData.debt")
           r={'antes':antes,'guardado':a,'paso_tras_siguiente':await pg.evaluate("onbStep"),'aviso':await pg.evaluate("($('onbErr')||{}).textContent||''"),'campo':await pg.evaluate("$('onbIn').value")}
           await pg.click('[data-action=onb-next]'); await pg.wait_for_timeout(300)   # «Siguiente» otra vez sin tocar: tampoco pasa
-          r.update({'tras_siguiente_sin_tocar':await pg.evaluate("onbData.debt"),'paso':await pg.evaluate("onbStep"),'errores':errs})
+          r.update({'tras_siguiente_sin_tocar':await pg.evaluate("onbData.debt"),'paso':await pg.evaluate("onbStep"),'sigue_en_la_bienvenida':await pg.evaluate("onb()&&!(S.debts||[]).some(d=>d.balance>=1e21)"),'errores':errs})
           res[f'{modo}_{W}']=r
-          assert a==antes[1] and r['paso_tras_siguiente']==antes[0] and r['aviso'].strip()==NUM_BIG and sin_e(r['campo']),r   # v7.116 · 6bu.4 y 6bu.2 c (antes: a==1e21 y avanzaba)
-          assert r['tras_siguiente_sin_tocar']==antes[1] and r['paso']==antes[0],r   # v7.116 · 6bu.4 (antes: 1e21 y paso 3)
+          # v7.116 · 6bu.4 y 6bu.2 c: «Siguiente» no avanza, avisa `num_big` en onbErr y el campo no trae «e» (antes: avanzaba). onbData.debt no se mira:
+          # es el borrador de lo que dice el campo (R7-04, v7.51: recargar en la bienvenida retoma las respuestas), lo llena el oyente `input` en cada tecla
+          # igual que en la v7.115, y solo llega a S por onbNext, que es lo que frena 6bu.4 (tabla de 6bu.3: «onbNext → onbData.debt»)
+          assert r['paso_tras_siguiente']==antes[0] and r['aviso'].strip()==NUM_BIG and sin_e(r['campo']),r
+          assert r['paso']==antes[0] and r['sigue_en_la_bienvenida'],r   # v7.116 · 6bu.4: «Siguiente» sin tocar tampoco pasa y nada llega a S (antes: paso 3)
           allerr+=errs; await ctx.close()
       R['bienvenida']=res
 
