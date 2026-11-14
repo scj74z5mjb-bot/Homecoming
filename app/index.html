@@ -1810,7 +1810,14 @@ function i18nCheck(){const a=Object.keys(I18N.es),b=Object.keys(I18N.en);const m
 
 /* ---------- state ---------- */
 const KEY='homecoming.v7.proto';
-function sample(){return{
+/* v7.116 · spec 6bx.2 (P130, 116-Q42) · los nombres de los ejemplos en inglés: son datos de los ejemplos, no claves de I18N. Se usan los del idioma de la app al cargar
+   (S.lang antes de cargar); después no cambian. Marchamo, Riteve y Asociación solidarista se quedan igual */
+const DEMO_EN={'Tarjeta':'Card','Préstamo del banco':'Bank loan','Carro':'Car','Préstamo de la cooperativa':'Co-op loan','Tarjeta principal':'Main card','Préstamo familiar':'Family loan',
+  'Préstamo personal':'Personal loan','Crédito en la tienda':'Store credit','Mueblería':'Furniture store','Préstamo del celular':'Phone loan','Préstamo de mi hermana':'Loan from my sister',
+  'Hipoteca':'Mortgage','Microcrédito':'Microloan','Tarjeta 1':'Card 1','Tarjeta 2':'Card 2','Préstamo con póliza':'Loan with insurance','Tarjeta de crédito':'Credit card','Celular':'Phone',
+  'Refri':'Fridge','Zapatos':'Shoes','Lentes':'Glasses','Regalos de diciembre':'December gifts','Útiles escolares':'School supplies','Seguro de la casa':'Home insurance'};
+function demoLang(o){if(typeof S==='undefined'||!S||S.lang!=='en')return o;[...(o.debts||[]),...(o.yearly||[])].forEach(x=>{if(x&&Object.prototype.hasOwnProperty.call(DEMO_EN,x.name))x.name=DEMO_EN[x.name];});return o;}
+function sample(){return demoLang({
   lang:'es', theme:'auto', cur:'₡',
   salary:1450000, hours:173, essentials:800000, payday:24, budget:520000, method:'snowball', planDone:true,
   debts:[
@@ -1828,7 +1835,7 @@ function sample(){return{
     {id:'p4',debt:'d2',date:'2026-09-15',total:165000,interest:97020,ins:0},
     {id:'p6',debt:'d1',date:'2026-09-05',total:140000,interest:22136,ins:0}
   ]
-};}
+});}
 /* v7.27 · escenarios de ejemplo (6e7): deudas de tamaños y tasas distintas para ver cómo cambia el plan y por qué se recomienda cada camino.
    Las fechas salen de hoy (así «este mes» siempre tiene pagos). Solo se ofrecen cuando los datos ya son de ejemplo (S.demo). El de siempre es sample(). */
 const DEMOS=['base','cards','small','house','tight','split','cuotas'];
@@ -1866,7 +1873,7 @@ function demoData(k){if(k==='base'||!DEMOS.includes(k))return sample();const now
     live.forEach(i=>{if(pend.has(i))return;const d=D.debts[i],ins=d.ins||0,int=Math.round(d.balance*d.apr/1200),tot=Math.min(Math.max(sp.amount[i]||0,int+ins),Math.ceil(d.balance+int+ins));if(!(tot>0))return;
       const it=Math.min(int,tot-ins);D.payments.push({id:'q'+(++n),debt:d.id,date:iso(m,d.due),total:tot,interest:it,ins});d.balance=cents(Math.max(0,d.balance-(tot-it-ins)));});}
   if(D.fund.monthly>0)for(let m=3;m>=1;m--)D.fund.log.push({id:'g'+m,date:iso(m,D.payday),amount:D.fund.monthly});
-  D.payments.sort((a,b)=>a.date.localeCompare(b.date));return D;}
+  D.payments.sort((a,b)=>a.date.localeCompare(b.date));return demoLang(D);}
 function loadDemo(k){const l=S.lang,th=S.theme,nm=S.name,na=S.nameAsked,po=proOn(),pg=S.pro&&typeof S.pro==='object'&&Array.isArray(S.pro.grp)?S.pro.grp.map(g=>({id:g.id,n:g.n,a:0,c:g.c})):null;S=demoData(k);if(po||pg){S.pro={on:po,g:[],q:{on:false,a:0}};if(pg)S.pro.grp=pg;} /* v7.87 · spec 6ad.6 · los nombres y colores se quedan también con el PRO apagado */ /* v7.80 · spec 6u B1c */ /* v7.70 · spec 6q.2 R14 (T15 A) */S.lang=l;S.theme=th;if(nm)S.name=nm;if(na)S.nameAsked=na;S.onboarded=true;S.demo=DEMOS.includes(k)?k:'base';fixCols(S); /* v7.114 · spec 6bp.1 regla 4 */S.demoSig=dataSig();debtNextCuo=false;} /* cierre de v7.56 (D7) · datos nuevos enteros: «+ Agregar una deuda» vuelve a venir como siempre */
 /* v7.28 · huella de los datos (6e7 E): si cambió algo desde que se cargó el ejemplo, antes de cargar otro se pregunta */
 function dataSig(){return JSON.stringify([S.debts.map(d=>{if(!d||typeof d!=='object')return d;const{color,...o}=d;return o;}) /* v7.114 · spec 6bp · el color no es un dato: la huella de los ejemplos y de Armá tu plan en pausa no cambia cuando la app le pone color a una deuda */,S.payments,S.budget,S.method,S.salary,S.essentials,S.payday,S.fund,S.yearly,S.aguinaldo,S.hours]);}
