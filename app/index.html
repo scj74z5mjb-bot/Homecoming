@@ -1815,7 +1815,7 @@ function sample(){return{
   salary:1450000, hours:173, essentials:800000, payday:24, budget:520000, method:'snowball', planDone:true,
   debts:[
     {id:'d1',name:'Tarjeta',type:'card',balance:620000,apr:36,min:55500,due:5,ins:0},
-    {id:'d2',name:'Préstamo Popular',type:'loan',balance:6400000,apr:18,min:165000,due:15,ins:0},
+    {id:'d2',name:'Préstamo del banco',type:'loan',balance:6400000,apr:18,min:165000,due:15,ins:0},
     {id:'d3',name:'Carro',type:'loan',balance:9200000,apr:11.5,min:215000,due:20,ins:18000}
   ],
   fund:{balance:1800000,monthly:60000,log:[{id:'f1',date:'2026-07-24',amount:60000},{id:'f2',date:'2026-08-24',amount:60000},{id:'f3',date:'2026-09-02',amount:-35000},{id:'f4',date:'2026-09-24',amount:60000}]},
@@ -1856,7 +1856,7 @@ function demoData(k){if(k==='base'||!DEMOS.includes(k))return sample();const now
         {id:'t3',name:'Préstamo con póliza',type:'loan',balance:2600000,apr:26,min:88000,due:24,ins:9500}]},
     /* spec 6l · compras a cuotas: una tarjeta al 36 % y cuatro compras sin intereses; lo de más va a la tarjeta y una compra (Zapatos) hace su última cuota este mes */
     cuotas:{salary:750000,essentials:430000,payday:30,budget:195000,fund:{balance:20000,monthly:10000},aguinaldo:0,yearly:[{id:'y1',name:'Útiles escolares',amount:60000,month:2}],
-      debts:[{id:'k1',name:'Tarjeta Credix',type:'card',balance:1200000,apr:36,min:60000,due:15,ins:0},{id:'k2',name:'Celular en Gollo',type:'cuotas',balance:560000,apr:0,min:40000,due:5,ins:0},
+      debts:[{id:'k1',name:'Tarjeta de crédito',type:'card',balance:1200000,apr:36,min:60000,due:15,ins:0},{id:'k2',name:'Celular',type:'cuotas',balance:560000,apr:0,min:40000,due:5,ins:0},
         {id:'k3',name:'Refri',type:'cuotas',balance:420000,apr:0,min:35000,due:5,ins:0},{id:'k4',name:'Zapatos',type:'cuotas',balance:75000,apr:0,min:15000,due:28,ins:0},{id:'k5',name:'Lentes',type:'cuotas',balance:200000,apr:0,min:25000,due:20,ins:0}]}}[k];
   const D=Object.assign(sample(),C,{payments:[],method:'snowball',planDone:true});let n=0;D.fund.log=[];
   /* v7.28 · historial hacia adelante (6e7 E): los saldos de arriba son los de hace 4 meses; cada mes se paga lo que dice el plan con los saldos de ese mes y el saldo baja.
