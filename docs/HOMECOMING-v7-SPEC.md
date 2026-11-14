@@ -5539,6 +5539,31 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6ca, v7.116 (14 nov) · Editar una deuda «No la sé» en Armá tu plan no le cambia la tasa guardada
+
+Pedido de Diseño por la coordinación (10:36Z): con «$» la tasa de «No la sé» baja de 36.48 a 30.11. Verificado con dos agentes (el segundo intentó refutarlo), igual en la v7.115 (4aacf93d) y en la v7.116.
+
+### 6ca.1 · Lo que NO es error
+- «No la sé» usa el tope legal de la moneda de ese momento: 36.48 % en ₡ y 30.11 % en $ (6g; U2 regla 7; Wil T4, «Ajustados por moneda»). Una deuda **nueva** con «No la sé» creada en $ guarda 30.11. Eso sigue igual.
+- Cambiar la moneda en Ajustes no toca `d.apr` de ninguna deuda (comprobado: recargar, hoja de la deuda, fusión, datos de ejemplo).
+
+### 6ca.2 · El error (contra 6n.14 a «La tasa guardada no cambia sola» y U2 regla 7, prueba 4)
+- En Armá tu plan, editar una deuda que ya era «No la sé» y tocar «Guardar cambios» sin tocar la tasa le pone `capRate()` de ese momento (`wizRead`: `unk ? capRate() : …`).
+- Ejemplo: tarjeta ₡1,500,000, «No la sé», mínimo ₡60,000, creada en ₡ (36.48). Se pasa a $, se edita y se guarda sin tocar nada: queda en 30.11; los intereses del plan bajan de 4,836,021.77 a 4,709,464.71 y «Terminás» de unos 40 a unos 39 meses. Al volver a ₡ se queda en 30.11.
+- Lo mismo pasa sin cambiar de moneda cuando cambie el tope en enero de 2027 (`RATE_CAP` nuevo): al editar, la deuda toma el tope nuevo.
+
+### 6ca.3 · El arreglo (decisión de App)
+- Al editar en Armá tu plan una deuda que ya era «No la sé» y tiene una tasa válida guardada, `wizRead` conserva su `d.apr`. Una deuda nueva, o una que pasa a «No la sé» en esa edición, usa `capRate()` como hoy.
+- La pista de «No la sé» en ese paso (`wUnkH`) dice la tasa que se va a usar: la guardada al editar una deuda «No la sé», `capRate()` en los demás casos. Sin texto nuevo: es la misma frase con la cifra cierta (hoy, editando en $, dice «30.11%» de una deuda que guarda 36.48). Se le cuenta a Wilmer al entregar.
+- La frase de Ajustes «Solo cambia el símbolo. No se convierte nada.» (`currency_hint`) queda corta: con $ cambian también la tasa de «No la sé» para deudas nuevas, el redondeo a céntimos, topes y pasos. Cambiarla es texto nuevo: va a Wilmer, no entra en este arreglo.
+
+### 6ca.4 · La prueba (la escribe otro agente, desde este texto)
+1. Crear por la interfaz una deuda «No la sé» en ₡: guarda 36.48.
+2. Pasar a $ con la hoja de Moneda; editar esa deuda en Armá tu plan, «Guardar cambios» sin tocar nada, seguir hasta «Listo»: `d.apr` sigue en 36.48, y meses, intereses y «Terminás» iguales a los de antes. La pista dice 36.48.
+3. Con la app en ₡ y `RATE_CAP['₡']` cambiado antes de editar: sigue en 36.48.
+4. Controles que pasan hoy: todo en ₡, queda 36.48; una deuda nueva «No la sé» creada en $ guarda 30.11; marcar «No la sé» en una deuda que tenía tasa propia guarda `capRate()`.
+5. Tiene que fallar con la v7.115 en 2 y 3.
+
 ## 6bz, v7.116 (14 nov) · «toca pagar el 5» con el pago del mes ya anotado: la fila de Deudas y la de «Tus cuotas» dicen «pagado el …»
 
 Wil votó «si» en tarjeta el 14 nov a las 09:11:20Z (cmsg_0133ZathTTJuAGqCPyYETvPGBUZyaiSzyYATrn4WSiRdoJ), arreglar en los dos lugares. Lo encontró la revisión de Diseño en la maqueta v8, y se comprobó en vivo en la v7.115 (captura `/mnt/project-files/app/v7116/cuotas-pagada-v7115.png`). **Matemática: no. Sin texto nuevo:** usa `paidOn()` (6bt.1), que ya existe en ES y EN. No comprobado en iPhone.
@@ -6528,6 +6553,7 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 - **116-Q42 (Wil, 14 nov).** P130 (6bx.2): k1 se queda «Tarjeta de crédito» (09:37:07Z, después del choque con «Tarjeta de la tienda» de las 08:55:03Z). Los nombres de los ejemplos se traducen al inglés según el idioma al cargar y no cambian después (08:55:16Z y 09:02:45Z). Van como datos de los ejemplos, no en I18N (decisión de la coordinación, 09:37Z). Wil aprobó los 23 nombres EN de la tabla de 6bx.2 el 14 nov a las 09:40:01Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGFRB4rjbjhmhH2bNNrZLPAv; tabla en `/mnt/project-files/app/v7116/ejemplos/nombres-es-en.md`).
 - **116-Q43 (App, 14 nov, dudas del que escribió `bz_pagado.py`).** 6bz: con varios pagos en el mes, la fecha es la que muestra «Cuánto va a cada deuda este mes» (hoy, la del primer pago). En el modo «cubierto» (D1), donde «Cuánto va» no tiene fila para esa deuda, la fila sigue con «toca pagar», como hoy. `dcarCard` también usa `due_day`, pero el carrusel ya no se ve (6bq.5b) y no se toca.
 - **116-Q44 (App, 14 nov, con tres verificadores y un juez).** La excepción N2 de F4 (6by.4) no es solo «antes». Con bola de nieve, más saldo puede dar menos meses: en la semilla 29, caso 8 de `extras_azar.py`, el préstamo N2 termina octubre en ₡245,917.60 con 6by.2 y en ₡244,000 el 3 nov; con ₡244,000, en abril de 2027 esa deuda queda «la más pequeña» por ₡776.73 y se lleva lo de más, la otra tarda 13 meses más y se pagan ₡15,000 más de póliza: «jun. 2029» pasa a «jul. 2029». La app, `modelo.py` y una simulación independiente dan lo mismo (corte en ₡244,648.99). No es nuevo: en la v7.115 el mismo salto salía en F3, al pagar la fila N2; 6by.2 lo pasó a F4. Regla: F4 con N2 de 6by.2 pagada acepta las dos direcciones si la fecha del 3 nov es igual a la del modelo para noviembre. No se cambia el código (B quedaría contra la regla 10 o contra 116-Q36). Se le cuenta a Wilmer con el ejemplo, porque cuando dijo «solo arregla» (N4) la idea era que la fecha solo se adelantaba.
+- **116-Q45 (App, 14 nov).** 6ca: editar en Armá tu plan una deuda «No la sé» conserva su tasa guardada; la pista dice esa tasa. «Solo cambia el símbolo» queda corta y es texto para Wilmer.
 
 ### 6bu.14 · Registro de lo decidido (13 nov)
 
