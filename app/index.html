@@ -2296,6 +2296,53 @@ body.th-on #view section.th.th-saliendo .th-marca{z-index:50}
 
 /* ya venía así en la v8 (3 y 4 px): la frase bajo «La más pequeña / La más cara primero» pegada al botón; en el camino, 12 px */
 #view .rc-camino .chips.order+.hint{margin-top:12px!important}
+
+/* v8 · v8/css/50-y-si.css */
+/* spec 6v8.1 fila 33 (PASE fila 33, P045) · «¿Y si…?», «Deslizar y ver». Port de la maqueta aprobada (tanda5/reacomodo-y-si/reac.css,
+   la propuesta «respuesta-arriba»; sin data-reac: va siempre). Solo tokens que ya existen (--text, --muted, --cta, --line, --cr-num, --ui).
+   50-y-si.js pone las clases ys-*. Los tamaños del número grande (56/48/36; bajo 360 px 44/36/26) son los de la maqueta que vio Wil:
+   no están en la escala de 6v8.4 (68·28·20·17·15·13·12), dicho en el informe. */
+#sheet[data-n="whatif"] .cajitas.ys-fuera{display:none!important}
+/* las preguntas, en dos columnas parejas, del mismo alto */
+#sheet[data-n="whatif"] .chips.ys-preg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin-top:16px!important}
+#sheet[data-n="whatif"] .chips.ys-preg .chip{width:100%;min-width:0;min-height:52px;margin:0;padding:8px 12px;justify-content:center;text-align:center;white-space:normal;border-radius:14px;font-size:.9375rem;color:var(--text)}
+#sheet[data-n="whatif"] .chips.ys-preg .chip.on{color:var(--cta)}
+/* con tres preguntas (sin «Pongo un pago extra», 8d.5), la tercera ocupa las dos columnas */
+#sheet[data-n="whatif"] .chips.ys-preg .chip:last-child:nth-child(odd){grid-column:1 / -1}
+/* la respuesta: un dato grande y el resto en filas */
+#sheet[data-n="whatif"] .ys-res{margin:0 0 12px;transition:opacity .22s ease-out,transform .22s ease-out}
+#sheet[data-n="whatif"] .ys-res.ys-entra{opacity:0;transform:translateY(8px);transition:none}
+#sheet[data-n="whatif"] .ys-g{display:flex;flex-direction:column;padding:16px 0 12px}
+#sheet[data-n="whatif"] .ys-g .eyebrow{margin:0 0 8px}
+#sheet[data-n="whatif"] .ys-n{font-family:var(--cr-num,var(--ui));font-weight:700;font-size:3.5rem;line-height:1.1;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#sheet[data-n="whatif"] .ys-n.lg{font-size:3rem}
+#sheet[data-n="whatif"] .ys-n.xl{font-size:2.25rem}
+#sheet[data-n="whatif"] .ys-s{margin-top:8px;color:var(--muted);font-size:.9375rem}
+#sheet[data-n="whatif"] .ys-f{margin:0}
+@media (max-width:359px){#sheet[data-n="whatif"] .ys-n{font-size:2.75rem}#sheet[data-n="whatif"] .ys-n.lg{font-size:2.25rem}#sheet[data-n="whatif"] .ys-n.xl{font-size:1.625rem}}
+#sheet[data-n="whatif"] .ys-campo{margin-top:16px}
+/* preguntas arriba, la respuesta en medio, el monto y el deslizador abajo, cerca del pulgar. Con menos de 620 px de alto no caben abajo sin
+   deslizar: ahí queda el orden pregunta, monto, respuesta */
+@media (min-height:620px){
+#sheet[data-n="whatif"]{display:flex;flex-direction:column}
+#sheet[data-n="whatif"] #sheetBody.ys{flex:1 0 auto;display:flex;flex-direction:column}
+#sheet[data-n="whatif"] #sheetBody.ys>#wRes{order:1;margin-top:24px}
+#sheet[data-n="whatif"] #sheetBody.ys>.ys-campo{order:2;margin-top:auto;padding-top:24px;padding-bottom:8px}
+#sheet[data-n="whatif"] #wRes>p{text-align:center}
+#sheet[data-n="whatif"] .ys-g{align-items:center;text-align:center;padding:24px 0 16px}
+#sheet[data-n="whatif"] #wRes .wi-line,#sheet[data-n="whatif"] #wRes .wi-same{text-align:center}
+}
+/* el deslizador: 44 px de alto para el dedo; la parte llena sale de --ys-p */
+#sheet[data-n="whatif"] .ys-rango{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;min-height:44px!important;margin:8px 0 0;padding:0!important;background:none!important;border:0!important;border-radius:0;box-shadow:none;cursor:pointer}
+#sheet[data-n="whatif"] .ys-rango::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--cta) var(--ys-p,0%),var(--line) var(--ys-p,0%))}
+#sheet[data-n="whatif"] .ys-rango::-moz-range-track{height:6px;border-radius:999px;background:linear-gradient(to right,var(--cta) var(--ys-p,0%),var(--line) var(--ys-p,0%))}
+#sheet[data-n="whatif"] .ys-rango::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--text);border:0;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#sheet[data-n="whatif"] .ys-rango::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--text);border:0;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#sheet[data-n="whatif"] .ys-rango:focus,#sheet[data-n="whatif"] .ys-rango:focus-visible{outline:0!important;box-shadow:none!important}
+/* el foco se ve en la perilla, no en un marco alrededor de todo el deslizador */
+#sheet[data-n="whatif"] .ys-rango:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px color-mix(in srgb,var(--cta) 55%,transparent),0 2px 8px rgba(0,0,0,.35)}
+#sheet[data-n="whatif"] .ys-rango:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px color-mix(in srgb,var(--cta) 55%,transparent),0 2px 8px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){#sheet[data-n="whatif"] .ys-res{transition:none!important;transform:none!important;opacity:1!important}}
 /*v8:css:fin*/
 </style>
 </head>
@@ -7050,6 +7097,92 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   (window.__v8runs = window.__v8runs || []).push(run);
   new MutationObserver(() => { const pc = q('#view #planCard'); if (pc && !pc.dataset.rc) run(); }).observe(document.body, { childList: true, subtree: true });
   run();
+})();
+
+/* v8 · v8/js/50-y-si.js */
+/* spec 6v8.1 fila 33 (PASE fila 33, P045) · «¿Y si…?», «Deslizar y ver». Port de la maqueta aprobada (tanda5/reacomodo-y-si/reac.js,
+   la propuesta «respuesta-arriba»; sin data-reac: va siempre). No escribe cifras ni frases: acomoda las cajitas que shWhatIf ya pintó
+   (una respuesta grande y las demás en filas, con mxRun de la app) y pone un deslizador que escribe en el mismo campo #wAmt, como si se
+   escribiera; la respuesta la sigue calculando la app. Las cajitas de la app quedan en #wRes, escondidas (.ys-fuera), para las pruebas.
+   · la grande: «Terminás antes» (wi_sooner) o «Terminás después» (wi_later) si sale; si no, la primera cajita;
+   · «Si pierdo el trabajo» no lleva campo ni deslizador;
+   · el deslizador dice su nombre (el rótulo del campo) y su valor (aria-valuetext, el texto del campo);
+   · al cambiar de pregunta la respuesta entra con un fundido; al mover el monto, sin fundido; con «Reducir movimiento», quieta. */
+(function(){
+  if (typeof shWhatIf !== 'function') return;
+
+  /* ---- TOPE Y SALTO DEL DESLIZADOR: SIN DECIDIR (spec 6v8.1 fila 33, punto 5; tarjeta de Wil abierta desde el 14 nov 07:10Z) ----
+     Es la regla de la maqueta, NO aprobada. Para cambiarla, solo esto:
+       veces       el tope es «veces» × lo que te llega al mes (S.salary); en «Pongo un pago extra», lo que se debe si es menos
+       sinSalario  el tope cuando no hay salario anotado
+       raise       «Me entra más»: de 0 a max %, de paso en paso
+       saltos      [desde, salto]: con tope ≥ desde, salta de «salto» (el primero que calce, de mayor a menor)
+     El tope se redondea hacia abajo al salto: en «extra» nunca pasa de lo que se debe. */
+  const YS_TOPE = { veces: 2, sinSalario: 1000000, raise: { max: 30, paso: 1 }, saltos: [[2000000, 10000], [400000, 5000], [40000, 1000], [0, 100]] };
+  window.YS_TOPE = YS_TOPE; // lo leen las pruebas
+
+  function tope(k){
+    if (k === 'raise') return { max: YS_TOPE.raise.max, paso: YS_TOPE.raise.paso };
+    const sal = +S.salary || 0, debe = S.debts.filter(liveName).reduce((a, d) => a + (+d.balance || 0), 0), dos = sal * YS_TOPE.veces;
+    let max = k === 'extra' ? Math.min(debe || dos, dos || debe) : dos; if (!(max > 0)) max = YS_TOPE.sinSalario;
+    const paso = (YS_TOPE.saltos.find(s => max >= s[0]) || [0, 100])[1];
+    return { max: Math.floor(max / paso) * paso || paso, paso };
+  }
+
+  const QUIETO = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hoja = () => { const s = document.getElementById('sheet'); return s && s.dataset.n === 'whatif' && s.classList.contains('open') ? s : null; };
+  const pon = (e, c, si = true) => { if (e && e.classList.contains(c) !== si) e.classList.toggle(c, si); };
+  const txt = e => e ? e.innerHTML.trim() : '';
+  let yo = false, kAntes = null;
+
+  // la respuesta: de las cajitas, una grande y las demás en filas (mxRun, el mismo renglón de las hojas de la app)
+  function respuesta(wr){
+    const cj = wr.querySelector('.cajitas'), firma = cj ? cj.innerHTML : '', hay = wr.querySelector('.ys-res');
+    if (hay && cj && hay.dataset.firma === firma && cj.classList.contains('ys-fuera')) return false; // ya está acomodada
+    wr.querySelectorAll('.ys-res').forEach(x => x.remove());
+    if (!cj) return false;
+    const ds = [...cj.querySelectorAll('.cajita')].map(c => ({ lab: txt(c.querySelector('.eyebrow')), num: txt(c.querySelector('.num')), sub: txt(c.querySelector('.sub')) }));
+    if (!ds.length) return false;
+    let i = ds.findIndex(d => d.lab === t('wi_sooner') || d.lab === t('wi_later')); if (i < 0) i = 0;
+    const g = ds[i], L = g.num.replace(/<[^>]*>/g, '').length;
+    const box = document.createElement('div'); box.className = 'ys-res';
+    box.innerHTML = `<div class="ys-g"><span class="eyebrow">${g.lab}</span><span class="ys-n${L >= 13 ? ' xl' : L >= 9 ? ' lg' : ''}">${g.num}</span>${g.sub ? `<span class="ys-s">${g.sub}</span>` : ''}</div>` +
+      (ds.length > 1 ? `<div class="mx-runs ys-f">${ds.filter((d, j) => j !== i).map(d => mxRun(d.lab, d.num, d.sub)).join('')}</div>` : '');
+    box.dataset.firma = firma; cj.classList.add('ys-fuera'); cj.parentNode.insertBefore(box, cj); return true;
+  }
+
+  // el deslizador: mueve el mismo campo de la app; el campo sigue ahí para escribir un monto exacto
+  function deslizador(k){
+    const inp = document.getElementById('wAmt'); if (!inp || inp.parentNode.querySelector('.ys-rango')) return;
+    const T = tope(k), r = document.createElement('input'); r.type = 'range'; r.className = 'ys-rango'; r.min = 0; r.max = T.max; r.step = T.paso;
+    const lab = inp.parentNode.querySelector('label[for=wAmt]') || document.querySelector('#sheet label[for=wAmt]');
+    r.setAttribute('aria-label', lab ? lab.textContent.trim() : '');
+    const pinta = () => { const v = Math.min(T.max, Math.max(0, num('wAmt') || 0)); r.value = v; r.style.setProperty('--ys-p', (T.max ? v / T.max * 100 : 0).toFixed(2) + '%'); r.setAttribute('aria-valuetext', inp.value || '0'); };
+    r.addEventListener('input', () => { inp.value = k === 'raise' ? String(r.value) : amtIn(+r.value); inp.dispatchEvent(new Event('input', { bubbles: true })); pinta(); });
+    inp.addEventListener('input', pinta);
+    inp.parentNode.appendChild(r); pinta();
+  }
+
+  function acomoda(){
+    const s = hoja(); if (!s || yo) return; yo = true;
+    try {
+      const sb = document.getElementById('sheetBody'), wr = document.getElementById('wRes'), ch = sb && sb.querySelector('.chips'); if (!wr || !ch) return;
+      const on = ch.querySelector('.chip.on'), k = on ? on.dataset.k : '', campo = document.getElementById('wAmt');
+      pon(sb, 'ys'); pon(ch, 'ys-preg'); if (campo) pon(campo.parentNode, 'ys-campo'); pon(sb, 'ys-sin-campo', !campo);
+      deslizador(k);
+      const nueva = k !== kAntes; kAntes = k;
+      const hecha = respuesta(wr), res = wr.querySelector('.ys-res');
+      if (hecha && res && nueva && !QUIETO()) { res.classList.add('ys-entra'); requestAnimationFrame(() => requestAnimationFrame(() => res.classList.remove('ys-entra'))); }
+    } finally { yo = false; }
+  }
+
+  // al abrir la hoja o cambiar de pregunta (shWhatIf): en el acto, sin esperar un cuadro
+  const orig = shWhatIf;
+  shWhatIf = function(){ const r = orig.apply(this, arguments); try { acomoda(); } catch (e) { setTimeout(() => { throw e; }); }
+    const inp = document.getElementById('wAmt'); if (inp) inp.addEventListener('input', acomoda); // después del de la app: la respuesta ya está pintada
+    return r; };
+  // al cerrar, la próxima vez que se abra la respuesta entra con su fundido
+  new MutationObserver(() => { if (yo) return; if (!hoja()) { kAntes = null; return; } acomoda(); }).observe(document.body, { childList: true, subtree: true });
 })();
 /*v8:js:fin*/
 </script>
