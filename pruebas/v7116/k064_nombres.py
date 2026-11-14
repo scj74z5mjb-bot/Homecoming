@@ -26,6 +26,12 @@ Casos (SOLO=caso):
   rondas_2a5  4 · rev761/ronda2…5/quitadas_azar.py, sin tocarlas, con SOLO=12,18,45,46,56,114: 46 y 114 en verde. Los demás rojos que dio el
         informe el 13 nov (ronda 2: 12, 18, 45, 56; ronda 3: 45, 56; ronda 4: 56) son del modelo viejo de cada ronda y cambian con el día (el 14 nov,
         con la v7.115, ya no salen): se guardan en info_, no se comprueban. Con la v7.115 falla (46 y 114 rojos): no es control.
+ Falla con la v7.115 (v7.116 · 116-Q41, 14 nov):
+  barrido     5 · los 240 estados de las semillas 1 y 2 de quitadas_azar.py (k064_barrido.json), los 163 con more0 en la página: «Lo de más va a» de
+        Tu plan, targetDebt(), «Empezás por» del paso 5, «Me cayó plata extra» y ¿Y si…? (₡1,000) contra una referencia de H3 escrita desde el spec
+        (el final del mes 1 de planEndQ, de ahí `simulate`, la primera lista con alguna deuda que pasa liveName) y contra modelo.py (Python);
+        además, que todas nombren la misma primera deuda. Con la v7.115 fallan 12 estados (s1: 32, 40, 46, 113, 114; s2: 6, 10, 23, 54, 86, 92,
+        114); en s2_10 y s2_23 cambia la primera deuda. Lee rev761/ronda5/modelo.py sin cambiarlo.
  Lo que pide 6bv.4 punto 5 (nombres.py con ₡0 de más, ronda5/centimos_azar.py y mathcheck.py en verde) se corre aparte: son pruebas que ya existen.
 
 Uso (desde pruebas/):  CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python v7116/k064_nombres.py   (APPDIR=copia; V115=carpeta)
@@ -202,7 +208,121 @@ async def c_rondas(b):
     return R
 
 
-CASOS = [(f'frase_{k}', c_frase(k)) for k in CASOS_K] + [(f'igual_{k}', c_igual(k)) for k in CASOS_K] + [('sin_more0', c_sin_more0), ('rondas_2a5', c_rondas)]
+# ---------------------------------------------------------------- 5 · barrido contra una referencia de H3 (116-Q41, 14 nov)
+# v7.116 · 116-Q41: todos los estados con more0 de las semillas 1 y 2 de quitadas_azar.py (k064_barrido.json, sacados una vez de `generar` de
+# rev761/ronda5, leído sin cambiarlo; «Visa Roja» → «Tarjeta Roja»; s1_46, s1_114 y s2_92 son iguales a los de k064_estados.json).
+# La referencia sale de 8e.3 H3 y 8e.1 B, no de moreTo: el final del mes 1 del plan de «Terminás» (planEndQ(...).F.bal, el de 6by.2), de ahí el
+# plan de siempre con `simulate` (su mes 1 es el mes 2 del plan), y la primera lista de ese plan con alguna deuda que se nombra (liveName de la deuda
+# de hoy). Se comparan «Lo de más va a» de Tu plan (todas las de la lista, en orden), targetDebt(), «Empezás por» del paso 5, la deuda que sugiere
+# «Me cayó plata extra» y la primera que nombra ¿Y si…? con ₡1,000 (H3: «las cuatro nombran la de F6»), y que todas digan la misma primera deuda.
+# «Lo de más va a» sale solo con más de una deuda con saldo y no solo compras a cuotas (plan_more_to, l. ~1245 del spec); si no sale, no se compara.
+# Con solo compras a cuotas la referencia no nombra a nadie (C5: lo de más nunca va a una compra a cuotas) y Tu plan no dice la frase.
+BARRIDO = json.load(open(os.path.join(C.AQUI, 'k064_barrido.json'), encoding='utf-8'))
+# Segunda referencia, en Python y sin la app: modelo.py de rev761/ronda5 (con 6by.2 y H3 desde 116-Q41: nombres_b y more0_b). Tiene que decir lo mismo.
+sys.path.insert(0, os.path.join(C.RAIZ, 'pruebas', 'rev761', 'ronda5'))
+import modelo as MOD  # noqa: E402
+from decimal import Decimal as _D  # noqa: E402
+
+
+def ref_python(c):
+    ids = {d['id'] for d in c['hoy']}; por = {}
+    for p in c['ps']:
+        if not p['extra'] and p['date'].startswith('2026-10') and p['debt'] not in ids:
+            por[p['debt']] = por.get(p['debt'], _D(0)) + _D(str(p['total']))
+    g = sum((v.quantize(_D(1), rounding='ROUND_HALF_UP') for v in por.values()), _D(0))   # lo de las quitadas, como g_de de quitadas_azar.py
+    ds = [dict(d) for d in c['hoy']]
+    return MOD.more0_b(ds, c['ps'], '2026-10', c['bud'], c['met'], gone=g), [ds[i]['name'] for i in MOD.nombres_b(ds, c['ps'], '2026-10', c['bud'], c['met'], gone=g)]
+REF_H3 = r"""()=>{const ds=S.debts,g=goneSum(ds,S.budget),E=f5Base(ds,S.budget,S.method,g);const m0=more0(E,S.budget,g);if(!m0)return {more0:false};
+  const e=planEndQ(ds,S.budget,S.method,plan(),monthPayments());if(!e||!e.q||!e.F)return {more0:true,q:!!(e&&e.q),ref:null};
+  const d2=ds.map((d,i)=>{const x={...d,balance:Math.max(0,e.F.bal[i])};delete x.xc;return x;}),h=[];simulate(d2,S.budget,S.method,{hits:h});
+  let ref=[];for(const L of h){const nm=L.filter(i=>ds[i]&&liveName(ds[i]));if(nm.length){ref=nm.map(i=>ds[i].name);break;}}
+  const t=targetDebt();let sug=null;if(ds.some(d=>d.balance>.005)){shExtra();const s=document.querySelector('#xDebt');sug=s?s.options[s.selectedIndex].text:null;closeSheet(true);}
+  const vivas=ds.filter(d=>d.balance>.005);return {more0:true,q:true,ref,target:t?t.name:null,extra_sugiere:sug,vivas:vivas.length,solo_cuotas:vivas.every(d=>d.type==='cuotas')}}"""
+
+
+def lista(fr):
+    if not fr:
+        return []
+    return re.split(r' y |, ', fr[len('Lo de más va a '):-1])
+
+
+def primero(txt, nombres):
+    pos = [(txt.find(n), n) for n in nombres if txt and txt.find(n) >= 0]
+    return min(pos)[1] if pos else None
+
+
+async def barrido_uno(b, clave, c):
+    ctx, pg, errs = await C.abrir(b, estado_de(c), reloj=RELOJ, fijo=True)
+    try:
+        r = await pg.evaluate(REF_H3)
+        if not r['more0']:
+            return None
+        nombres = [d['name'] for d in c['hoy']]
+        await C.ir(pg, 'debts')
+        r['tu_plan'] = lista(frase((await pg.evaluate(PLAN))['orden']))
+        r['ysi'] = None
+        if await pg.query_selector('#planCard [data-action=whatif]'):
+            await pg.click('#planCard [data-action=whatif]'); await C.esperar(pg, 300)
+            ch = await pg.evaluate("()=>[...document.querySelectorAll('[data-action=whatif][data-k]')].map(b=>b.dataset.k)")
+            if 'extra' in ch:
+                await pg.fill('#wAmt', '1000'); await C.esperar(pg, 250)
+                r['ysi'] = primero(C.norm(await pg.evaluate("()=>{const e=document.querySelector('#wRes');return e?e.innerText:''}")), nombres)
+            await pg.evaluate("()=>closeSheet(true)")
+        st = await pg.evaluate(JS_PASO, 5); await C.esperar(pg, 300)
+        r['paso'] = st
+        r['empezas'] = await pg.evaluate("()=>{const e=document.querySelector('.wz-starts .wz-v');return e?e.textContent.replace(/\\s+/g,' ').trim():null}")
+        r['errores'] = list(errs)
+        return r
+    finally:
+        await ctx.close()
+
+
+async def c_barrido(b):
+    R = {}
+    sem = asyncio.Semaphore(3)
+
+    async def uno(k):
+        async with sem:
+            return k, await barrido_uno(b, k, BARRIDO[k])
+    res = dict(await asyncio.gather(*[uno(k) for k in BARRIDO]))
+    con = {k: v for k, v in res.items() if v is not None}
+    malos = {}
+    for k, r in con.items():
+        m = []
+        ref = r.get('ref')
+        if ref is None:
+            m.append(f'sin el plan de «Terminás» con 8e.1 B (q={r.get("q")})')
+        elif not ref:
+            if not r['solo_cuotas'] or r['tu_plan']: m.append(f'la referencia no nombra ninguna deuda (solo cuotas: {r["solo_cuotas"]}; Tu plan {r["tu_plan"]})')
+        else:
+            sale = r['vivas'] > 1 and not r['solo_cuotas']
+            if r['tu_plan'] != (ref if sale else []): m.append(f'Tu plan «Lo de más va a» {r["tu_plan"]} y H3 {ref if sale else "sin la frase"} ({r["vivas"]} con saldo)')
+            if r['target'] != ref[0]: m.append(f'targetDebt {r["target"]} y H3 {ref[0]}')
+            if r['paso'] != 5 or r['empezas'] != ref[0]: m.append(f'paso 5 (llegó al {r["paso"]}) «Empezás por {r["empezas"]}» y H3 {ref[0]}')
+            if r['extra_sugiere'] != ref[0]: m.append(f'«Me cayó plata extra» sugiere {r["extra_sugiere"]} y H3 {ref[0]}')
+            if r['ysi'] is not None and r['ysi'] != ref[0]: m.append(f'¿Y si…? nombra primero {r["ysi"]} y H3 {ref[0]}')
+            m0p, rp = ref_python(BARRIDO[k])
+            if not m0p or rp != ref: m.append(f'modelo.py (Python) more0={m0p} nombra {rp} y la referencia en la página {ref}')
+            cuatro = {r['target'], r['empezas'], r['extra_sugiere']} | set(r['tu_plan'][:1]) | ({r['ysi']} if r['ysi'] is not None else set())
+            if len(cuatro) != 1: m.append(f'las pantallas nombran primeras distintas: {sorted(map(str, cuatro))}')
+        if r.get('errores'): m.append(f'errores: {r["errores"][:2]}')
+        if m: malos[k] = m
+    for k, r in res.items():   # y al revés: donde la app no ve more0, el modelo tampoco
+        if r is None and ref_python(BARRIDO[k])[0]: malos[k] = ['modelo.py ve more0 y la app no']
+    R['info_estados'] = len(res)
+    R['info_con_more0'] = len(con)
+    R['info_sin_ysi'] = sorted(k for k, r in con.items() if r.get('ysi') is None)
+    R['info_h3_por_estado'] = {k: (r.get('ref') or [])[:4] for k, r in sorted(con.items())}
+    # Que el barrido mida algo: los estados donde la Revisión vio que la v7.116 cambia el nombre (6bv.3; s2_10 y s2_23 cambian la primera deuda)
+    # tienen que tener more0, y tienen que ser muchos (la Revisión contó 162 de 239).
+    hay = {'s1_32', 's1_40', 's1_113', 's2_6', 's2_10', 's2_23', 's2_54', 's2_86', 's1_46', 's1_114', 's2_92'}
+    C.ok(R, 'control_el_barrido_tiene_more0_en_los_estados_de_la_revision', hay <= set(con) and len(con) >= 150, sorted(hay - set(con)) or len(con))
+    C.ok(R, 'h3_en_todos_los_estados_con_more0', not malos, malos)
+    return R
+
+
+CASOS = [(f'frase_{k}', c_frase(k)) for k in CASOS_K] + [(f'igual_{k}', c_igual(k)) for k in CASOS_K] + [('sin_more0', c_sin_more0), ('rondas_2a5', c_rondas),
+                                                                                                          ('barrido', c_barrido)]
 
 if __name__ == '__main__':
     C.correr(CASOS, 'v7116/k064_nombres.py (K064, spec 6bv)')
