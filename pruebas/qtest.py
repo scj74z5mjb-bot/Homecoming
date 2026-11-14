@@ -1370,11 +1370,19 @@ async def q46(nueva):
         await pg.click('#sheetBody [data-action=ing-edit]'); await esperar(pg, 450)   # v7.66 · spec 6o.2 b
         await pg.fill('#sSal', '1000000000000000000000')
         await pg.click('#sheetBody [data-action=ing-save]'); await esperar(pg, 700)
-        await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 600)
+        # v7.116 · 6bu.6 (Wil, b2-3, 06:22:15Z): el salario va de ₡10,000 a ₡50,000,000; 22 cifras no se guardan y sale `sal_range` en el `toast` (6bu.2 c)
+        R[f'sal_{W}'] = await pg.evaluate("()=>{const e=document.getElementById('toast');return [S.salary,e&&e.classList.contains('on')?e.textContent.trim():null]}")
+        R[f'ok_{W}_22_cifras_sal_range_y_no_guarda'] = R[f'sal_{W}'] == [1450000, 'Revisá el salario: tiene que ser lo que te entra al mes, por ejemplo 450.000.']
+        # v7.116 · 6bu.10: un salario viejo de 22 cifras (de antes o de un archivo) se sigue mostrando como hoy; las filas se miden con ese dato, puesto por código
+        await pg.evaluate("closeSheet(true);S.salary=1000000000000000000000;save();render()"); await esperar(pg, 400)   # v7.116: la hoja se cierra sin «Atrás» (con lo escrito, «Atrás» podría preguntar «¿Salir sin guardar?»)
+        if not await pg.evaluate("!!document.querySelector('#view .set-scr')"):
+            await abrir_ajustes(pg)
+        await esperar(pg, 600)
         m = await pg.evaluate("""()=>{const o=[...document.querySelectorAll('#view .set-scr .door')].map(b=>{const d=b.querySelector('.dl').getBoundingClientRect(),r=b.getBoundingClientRect();return [b.innerText.replace(/\s+/g,' ').slice(0,24),Math.round(d.width),Math.round(r.height)]});
           return {filas:o,sw:[document.documentElement.scrollWidth,document.documentElement.clientWidth]}}""")   # spec 6l T4d
         R[f'w{W}'] = m
         R[f'ok_{W}_rotulos_enteros'] = all(f[1] >= 60 for f in m['filas']) and m['sw'][0] <= m['sw'][1] + 1
+        R[f'ok_control_{W}_se_mide_con_22_cifras'] = await pg.evaluate("S.salary===1e21")   # v7.116 · 6bu.10: las filas se midieron con el salario de 22 cifras
         R['errores_' + str(W)] = errs; await ctx.close()
     return R
 
