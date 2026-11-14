@@ -3,6 +3,7 @@
 Qué mide:
   12. Ajustes: con S.hours = 170, la fila dice 39 y abrir y guardar sin tocar deja 170; escribir 48 guarda 208; vacío guarda 173; «abc» guarda 173;
       113 y «0,4» no guardan: el campo se sacude (clase o animación) y la hoja sigue abierta.
+      v7.116 · 6bu.2 d: «abc» ya no guarda (queda 208) y 113, «0,4» y «abc» dicen `hrs_range` en el `toast`, que reemplaza la sacudida; la hoja sigue abierta.
   C31. Horas viejas: 1000 al mes → la fila dice 231; 2 al mes → «0»; 0, −1, «abc» y null → «—» (nunca «−1» ni «NaN»); abrir la app no cambia S.hours.
   C30. Sin salario (0) o con S.hours en 0: la cajita de horas de Hoy dice «—», no «0 h»; control: con salario, un número con « h».
 Con la v7.65 falla: la fila es por mes (170 → «170»), sin rango; Hoy dice «0 h».
@@ -15,6 +16,8 @@ from _v766 import (solo_este, estado, deuda, poner, tx, esperar, abrir_ajustes, 
 
 TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
 L = U6['es']['f_hours_w']
+HRS_RANGE = 'Las horas a la semana van de 1 a 112.'   # v7.116 · 6bu.11 (`hrs_range`, Wil T2): el texto exacto, en el `toast` (6bu.2 c, d)
+ULTIMO = {}   # v7.116 · 6bu.2 d: el `toast` que se ve justo después de «Guardar», antes de cerrar la hoja
 
 
 def est(**k):
@@ -39,6 +42,7 @@ async def guardar_con(pg, texto):
     await pg.evaluate("(i)=>{const e=document.getElementById(i);window.__sac=false;if(e)e.addEventListener('animationstart',()=>{window.__sac=true});}", i)
     await tocar_texto(pg, tx('es', 'save'), 'igual', 'raiz', 450)
     sac = await pg.evaluate("(i)=>{const e=document.getElementById(i);return !!window.__sac||!!(e&&e.classList.contains('shake'))}", i)
+    ULTIMO['toast'] = await pg.evaluate("()=>{const e=document.getElementById('toast');return e&&e.classList.contains('on')?e.textContent.trim():null}")   # v7.116 · 6bu.2 d
     ab = await abierta(pg)
     if ab:
         from _v766 import cerrar_hoja
@@ -61,12 +65,17 @@ async def caso(nueva):
     await guardar_con(pg, '')
     R['ok_12_vacio_173'] = (await estado_app(pg)).get('hours') == 173
     await guardar_con(pg, '48'); await guardar_con(pg, 'abc')
-    R['ok_12_abc_173'] = (await estado_app(pg)).get('hours') == 173
+    # v7.116 · 6bu.2 d (Wil, T2 «No guardar y explicar»): «abc» ya no guarda 173 (6o.3 e cambia); queda lo de antes (48 → 208) y sale `hrs_range` en el `toast`
+    R['ok_12_abc_no_guarda_208'] = (await estado_app(pg)).get('hours') == 208
+    R['ok_12_abc_avisa_hrs_range'] = ULTIMO.get('toast') == HRS_RANGE
+    R['info_12_abc_toast'] = ULTIMO.get('toast')
     await guardar_con(pg, '48')
     for v in ('113', '0,4'):
         sac, ab = await guardar_con(pg, v)
         R[f'ok_12_{v}_no_guarda'] = (await estado_app(pg)).get('hours') == 208
-        R[f'ok_12_{v}_sacude_y_sigue'] = bool(sac) and bool(ab)
+        # v7.116 · 6bu.2 d: `hrs_range` en el `toast` «reemplaza la sacudida sin texto de 66-Q7»; la hoja sigue abierta
+        R[f'ok_12_{v}_avisa_hrs_range_y_sigue'] = ULTIMO.get('toast') == HRS_RANGE and bool(ab)
+        R[f'info_12_{v}_toast_sacudio'] = (ULTIMO.get('toast'), sac)
     R['errores_12'] = errs; await ctx.close()
     # C31
     for hv, esp in ((1000, '231'), (2, '0'), (0, '—'), (-1, '—'), ('abc', '—'), (None, '—')):

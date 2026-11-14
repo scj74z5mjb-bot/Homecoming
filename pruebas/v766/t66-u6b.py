@@ -6,6 +6,7 @@ Qué mide (390, español salvo donde se dice; reloj fijo):
      50 apaga «No sé» (sale la frase de siempre).
   4. «Otro número»: vacío, 0, 113, 1000 y «abc» dan ob_h_err y no avanzan (la app sigue sin terminar la bienvenida); 1, 112, «40 horas», «37,5» (→ 38)
      y «-5» (→ 5) pasan y guardan round(h × 52 ÷ 12).
+     v7.116 · 6bu.2 d: «-5» ya no pasa: da ob_h_err y no avanza; «40 horas» sigue pasando como 40.
   5. Avisos: (a) ingreso menor que el pago avisa en el paso 3 de plata con ob_warn_pay (dice «Siguiente») y la segunda vez pasa a las horas;
      (b) ₡120,000 con 40 h no avisa; con 60 h avisa con ₡462, el mismo «por hora» de la revelación; (c) volver, bajar el ingreso a ₡110,000 y avisar
      otra vez con ₡423; (d) con «No sé» también avisa y la segunda vez pasa.
@@ -155,7 +156,7 @@ async def caso(nueva):
     await hasta_horas(pg)
     await boton(pg, E['ob_h_other'])
     malos = []
-    for v in ('', '0', '113', '1000', 'abc'):
+    for v in ('', '0', '113', '1000', 'abc', '-5'):   # v7.116 · 6bu.2 d: «-5» ya no pasa como 5 h: no se entiende y dice ob_h_err
         c = await campo(pg)
         if not c:
             malos.append((v, 'sin campo')); break
@@ -169,7 +170,7 @@ async def caso(nueva):
     R['info_4_malos'] = malos
     R['errores_4'] = errs; await ctx.close()
     malos = []
-    for v, h in (('1', 1), ('112', 112), ('40 horas', 40), ('37,5', 38), ('-5', 5)):
+    for v, h in (('1', 1), ('112', 112), ('40 horas', 40), ('37,5', 38)):   # v7.116 · 6bu.2 d: «40 horas» sigue en 40; «-5» pasó a la lista de arriba
         ctx, pg, errs = await nueva(390, 844)
         await hasta_horas(pg, '1000000', '50000', '1450000')
         await boton(pg, E['ob_h_other']); c = await campo(pg)
