@@ -5651,7 +5651,7 @@ Antes, en iPhone con Safari sin instalar, «Ponela en tu inicio» le ganaba siem
 - En las deudas, el día se puede dejar sin poner: la lista empieza con una fila vacía, sin texto. En la bienvenida y en Ajustes no hay fila vacía.
 - Se ve como los otros campos: mismo alto, letra y borde, con una flechita a la derecha. Imagen aprobada: `/mnt/project-files/diseno/v8-piloto/construir/dia-pago/dia-pago-antes-despues.png`.
 - Lo que se guarda no cambia: un número del 1 al 31, o nada en las deudas. Sin texto nuevo; ninguna cifra cambia.
-- Prueba (por escribir): la lista en los cuatro lugares, lo guardado igual que con el campo de antes, el 31 en un mes de 30 igual que hoy, y nada fuera de pantalla a 9 anchos, de día y de noche.
+- Prueba: `pruebas/v8/rueda.cjs`, 198 de 198 (9 anchos, día y noche): la lista en los cuatro lugares, del 1 al 31, con fila vacía solo en la bienvenida sin día, la hoja de una deuda y Armá tu plan; guardar sin tocar no cambia; elegir un día guarda ese número, igual que con el campo de antes; dentro de la pantalla y del alto del campo de al lado. `MUTANTE=1` (sin la capa) da 126 de 198. El 31 en un mes de 30 no se toca: se guarda el mismo número y el motor es el de antes.
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
