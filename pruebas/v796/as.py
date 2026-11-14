@@ -8,6 +8,8 @@ v7.116 · spec 6bx.2 y 116-Q42 (Wil, 14 nov; 116-Q51 c): en inglés los nombres 
 «Bank loan», «Car». Lo que 6as decía de «el mismo nombre en ES y EN» ya no vale: en EN lo esperado es la v7.95 con «Tarjeta BAC» → «Card»,
 «Préstamo Popular» → «Bank loan» y «Carro» → «Car», y nada más (NOMBRES, abajo; escritos desde la tabla del spec, no desde la app). «Car» se
 cuenta como palabra entera (va dentro de «Card»). Falla con la v7.115 y con una app que deja los nombres en español en inglés.
+v7.116 · spec 6bz.2: en «deudas» y «deudas_lista», la fila de una deuda con su pago del mes dice «pagado el {día}» / «paid on the {día}{ordinal}»
+(pagado_6bz cambia ese renglón en la v7.95 con la fecha de monthPayments, y lo demás se compara entero). Falla con un mutante que deja «toca pagar».
 
 Cómo se prueba: la página carga los datos de ejemplo como lo hace Ajustes (`loadDemo('base')`), con el reloj fijo (28 set 2026, 10:00 en Costa Rica),
 390 × 844, de día, reducir movimiento. Se recorre cada pantalla que nombra deudas y cada hoja que se abre desde ellas (la lista de PANTALLAS, abajo),
@@ -175,6 +177,9 @@ AL_DIA = {
     'progreso_hoja_todos_los_pagos': {'deshacer': True},
 }
 AL_DIA['deudas']['meses'] = True; AL_DIA['deudas_lista']['meses'] = True
+# v7.116 · spec 6bz.2: en la lista de Deudas, la fila de una deuda con su fila del mes pagada («Cuánto va a cada deuda este mes») dice «pagado el {día}»
+# en vez de «toca pagar el {día}». Se cambia en la v7.95 de forma explícita, fila por fila, con la fecha que da monthPayments en la app (ver pagado_6bz)
+AL_DIA['deudas']['pagado'] = True; AL_DIA['deudas_lista']['pagado'] = True
 PLAN_RE = {'es': re.compile(r'Terminás todo en unos (\d+) meses\.'), 'en': re.compile(r'Everything is paid in about (\d+) months\.')}   # plan_end_about
 CAMINO = {'es': 'Cuánto del camino llevás', 'en': 'How far you have come'}
 LISTA = {'es': 'Tu lista', 'en': 'Your list'}
@@ -189,6 +194,8 @@ VER_N = {'es': re.compile(r'Ver los (\d+) pagos'), 'en': re.compile(r'See all (\
 COMO = {'es': '¿Cómo funciona esta pantalla?', 'en': 'How does this screen work?'}
 MESES_AB = {'es': 'ene.,feb.,mar.,abr.,may.,jun.,jul.,ago.,set.,oct.,nov.,dic.'.split(','), 'en': 'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec'.split(',')}   # months_abbr
 # los saldos de hoy y lo que los pagos bajaron de capital, leídos de lo guardado (para 6bl.2, sin pasar por wayPct())
+# v7.116 · 6bz.2: por deuda, la fecha del pago que deja pagada su fila del mes (monthPayments), o null
+PAGADO_JS = "()=>{try{const mp=monthPayments();return S.debts.map(d=>{const x=mp.find(y=>!y.d.gone&&y.d.id===d.id);return [d.id,x&&x.paid?x.paid.date:null]})}catch(e){return null}}"
 CAMINO_JS = "()=>[S.debts.reduce((a,d)=>a+(+d.balance||0),0),S.payments.reduce((a,p)=>a+Math.max(0,(+p.total||0)-(+p.interest||0)-(+p.ins||0)),0)]"
 M2_AHORRO = {'es': 'Ahorro de emergencia', 'en': 'Emergency savings'}     # eb_fund, como lo dibuja la v7.95
 M2_PRIMERO = {'es': 'Se va primero', 'en': 'Goes first'}                  # hoy_first, como lo dibuja la v7.95
@@ -247,6 +254,7 @@ async def ver(b, carpeta, lang, tab, toques, sel):
         d['toques'] = hechos
         d['carrusel'] = await pg.evaluate(CARRUSEL_JS)   # v7.114 · 6bq.5b 1: ¿la pantalla trae el carrusel o el botón que cambia de vista?
         d['camino'] = await pg.evaluate(CAMINO_JS)       # 6bl.2: [la suma de los saldos de hoy, el capital que bajaron los pagos]
+        d['pagado'] = await pg.evaluate(PAGADO_JS)       # v7.116 · 6bz.2
         d['tab'] = await pg.evaluate("()=>tab")
         return d, list(errs)
     finally:
@@ -346,6 +354,34 @@ def hoja_color(R, pre, cur, lang):
     if not bien:
         return cur
     return dict(cur, texto='\n'.join(L[:idx[0]] + L[idx[0] + 3:]))
+
+
+NOMBRE_V795 = {'d1': VIEJO, 'd2': PRESTAMO_V795, 'd3': 'Carro'}
+FILA_TOCA = {'es': re.compile(r'^(.* · )toca pagar el \d+$'), 'en': re.compile(r'^(.* · )due on the \d+(?:st|nd|rd|th)$')}
+
+
+def ordinal(n):
+    return str(n) + ('th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th'))
+
+
+def pagado_6bz(R, pre, cur, ref, lang):
+    """v7.116 · spec 6bz.2: con la fila del mes de una deuda pagada (la misma condición y la misma fecha de «Cuánto va a cada deuda este mes»,
+    monthPayments), «toca pagar el {day}» pasa a paidOn(fecha): «pagado el 5» / «paid on the 5th» (de este mes; uno de otro mes no está en estos datos
+    y se dice). En la v7.95, en el renglón que sigue al nombre de esa deuda, se cambia «toca pagar el N» por «pagado el {día del pago}»; nada más.
+    Tiene que haber al menos una pagada, y cada una se cambia exactamente una vez."""
+    P = [(i, f) for i, f in (cur.get('pagado') or []) if f]
+    L = ref['texto'].split('\n'); hechos = {}
+    for i, f in P:
+        if f[:7] != RELOJ[:7]:
+            hechos[i] = 'pago de otro mes: ' + f
+            continue
+        dia = int(f[8:10]); nuevo = f'pagado el {dia}' if lang == 'es' else f'paid on the {ordinal(dia)}'
+        k = [j for j in range(len(L) - 1) if L[j] == NOMBRE_V795.get(i) and FILA_TOCA[lang].match(L[j + 1])]
+        hechos[i] = len(k)
+        for j in k:
+            L[j + 1] = FILA_TOCA[lang].match(L[j + 1]).group(1) + nuevo
+    ok(R, f'{pre}_6bz_pagado_en_la_fila', bool(P) and all(v == 1 for v in hechos.values()), {'pagadas': P, 'cambios': hechos})
+    return dict(ref, texto='\n'.join(L))
 
 
 def meses_6bl3(R, pre, cur, ref, lang, memo):
@@ -464,6 +500,8 @@ def revisar(R, pre, cur, ref, sel, nombra, lang='es', al=None, memo=None):
     # ---- las 28 viejas (12 nov, tarde): 6bl.3, 6bl.2, 6cb, 6cb.2 y 6bz.1; igual que arriba, explícito y comprobado
     if al.get('meses'):
         ref = meses_6bl3(R, pre, cur, ref, lang, memo)
+    if al.get('pagado'):
+        ref = pagado_6bz(R, pre, cur, ref, lang)   # v7.116 · 6bz.2
     if al.get('prog'):
         cur, ref = progreso_al_dia(R, pre, cur, ref, lang, memo)
     if al.get('deshacer'):
