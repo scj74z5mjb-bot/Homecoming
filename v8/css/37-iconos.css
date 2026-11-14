@@ -1,0 +1,8 @@
+/* spec 6v8.12 · íconos del juego por lugar (PASE fila 27). 1: el mapa centrado en la caja de 96 × 72. 2 y 3: sin dibujo.
+   4: el tarrito del juego, quieto, en la caja de 26 × 36 del aviso. */
+#wizBanner .card-art[data-v8ico="mapa"]{display:flex;align-items:center;justify-content:center}
+#wizBanner .card-art[data-v8ico="mapa"] img.v8-ico{display:block;width:82px;height:auto;max-height:72px;object-fit:contain}
+html:not(.v8-iconos-off) #view>section.onb.wiz>.onb-art{display:none}
+html:not(.v8-iconos-off) #tipCard>.card-art{display:none}
+#toast .ach-jar[data-v8ico="tarrito"]{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:36px}
+#toast .ach-jar[data-v8ico="tarrito"] img.v8-ico{display:block;width:100%;height:100%;object-fit:contain}
