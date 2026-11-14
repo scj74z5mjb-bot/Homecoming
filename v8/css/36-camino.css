@@ -1,0 +1,97 @@
+/* spec 6v8.1 fila 31 (PASE fila 31, P045) · Deudas, «El camino a casa». Port de la maqueta aprobada (tanda5/reacomodo-deudas/reac.css,
+   solo la parte «camino»; sin data-reac: va siempre). Solo tokens que ya existen (--cr-*, --ring-*); letra 28·17·15·13·12; radios 999·24·12;
+   espacios 4·8·12·16·20·24·32. 18-camino.js mueve los nodos que la app dibuja y pone las clases rc-*. */
+#view .rc-fuera{display:none!important}
+/* encabezado en un renglón: ₡520,000 · al mes, a tus deudas */
+#view .rc-camino #planHead{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+#view .rc-camino #planHead>.eyebrow{flex:0 0 100%;margin:0 0 8px}
+#view .rc-camino #planHead>.big{margin:0!important}
+#view .rc-camino #planHead>p.money{margin:0;font:400 15px/22px var(--cr-ui);color:var(--cr-muted)}
+#view .rc-camino #planHead>p.body{flex:0 0 100%;margin:12px 0 0}
+/* «Tus pagos» y «Lo de más»: dos datos chicos, rótulo arriba y cifra abajo */
+#view .rc-camino #planSum{flex:0 0 100%;display:flex;gap:32px;margin:12px 0 0;padding:0}
+#view .rc-camino #planSum .brk-row{display:flex;flex-direction:column;align-items:flex-start;gap:0;border:0;padding:0;margin:0;min-height:0}
+#view .rc-camino #planSum .brk-row span{font:400 13px/18px var(--cr-ui);color:var(--cr-muted)}
+#view .rc-camino #planSum .brk-row strong{font:500 15px/22px var(--cr-ui);color:var(--cr-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* el camino */
+#view .rc-ruta{position:relative;margin:20px 0 0;padding:0}
+#view .rc-ruta .dlist{border:0;margin:0;padding:0}
+/* la fila que se desliza («Ya pagué» detrás) recorta solo a los lados: el tramo de la línea baja hasta la parada siguiente */
+#view .rc-ruta .sw-row{overflow-x:clip;overflow-y:visible}
+#view .rc-ruta .sw-row,#view .rc-ruta>.dlist>.row-btn{position:relative}
+#view .rc-ruta .row-btn{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto auto;grid-template-rows:auto auto;column-gap:12px;row-gap:0;align-items:start;
+  border:0!important;padding:12px 0!important;min-height:52px}
+#view .rc-ruta .row-btn>.ring-dot{grid-column:1;grid-row:1;width:12px!important;height:12px!important;border-radius:999px!important;margin:6px 8px 0!important;align-self:start!important;
+  position:relative;z-index:1}
+/* .name pasa a display:contents: el nombre ocupa la fila 1 y la línea chica baja a la fila 2, debajo del nombre y del saldo */
+#view .rc-ruta .row-btn>.name{display:contents}
+#view .rc-ruta .row-btn>.name>.rc-nombre{grid-column:2;grid-row:1;min-width:0;overflow-wrap:normal}
+/* si una palabra del nombre no cabe al lado del saldo (nombres largos con montos largos a 320), el saldo baja a su propio renglón
+   en vez de partir la palabra (reac.js mide y pone .rc-apilada) */
+#view .rc-ruta .row-btn.rc-apilada>.name>.rc-nombre{grid-column:2 / 4;overflow-wrap:anywhere}
+#view .rc-ruta .row-btn.rc-apilada>.amt{grid-column:2 / 4;grid-row:2;text-align:left;margin-top:4px}
+#view .rc-ruta .row-btn.rc-apilada .name>small{grid-row:3}
+#view .rc-ruta .row-btn>.amt{grid-column:3;grid-row:1;text-align:right}
+#view .rc-ruta .row-btn>.chev{grid-column:4;grid-row:1;align-self:start}
+#view .rc-ruta .row-btn .name>small{grid-column:2 / 4;grid-row:2;display:block;font:400 13px/18px var(--cr-ui)!important;color:var(--cr-muted);margin:4px 0 0!important}
+#view .rc-ruta .row-btn small.rc-dos .rc-este-mes{display:block}
+#view .rc-ruta .row-btn small.rc-dos .rc-pt{display:none}
+/* K101: el «·» que queda al final de un renglón no se ve (18-camino.js lo mide) */
+#view .rc-ruta .rc-sep{white-space:nowrap}
+#view .rc-ruta .rc-sep.rc-sep-fin{visibility:hidden}
+#view .rc-ruta .row-btn .rc-este-mes strong{font:500 13px/18px var(--cr-ui)!important;color:var(--cr-ink)}
+/* la parada que recibe lo de más: un punto más grande con su aro (el color de la deuda) y el nombre en negrita */
+#view .rc-ruta .row-btn.rc-va>.ring-dot{width:16px!important;height:16px!important;margin:4px 6px 0!important;outline:2px solid var(--rc-c);outline-offset:3px}
+#view .rc-ruta .row-btn.rc-va>.name>.rc-nombre{font-weight:600}
+/* ya en ₡0: el punto hueco (el mismo color, sin relleno). La pagada este mes no cambia de punto: lo dice su línea («pagado el …»); hueco se confundía con el aro de la resaltada (revisión, 14 nov) */
+#view .rc-ruta .row-btn.rc-cero>.ring-dot{box-shadow:inset 0 0 0 3px var(--rc-c);background:transparent!important}
+
+/* la línea: un tramo por parada, del centro de su punto al centro del punto que sigue (o al tallo de la marca) */
+/* el tramo deja 4 px libres arriba y abajo de cada punto (punto: radio 6; resaltado: radio 8 + 3 de aire + 2 de aro = 13) */
+#view .rc-ruta .rc-parada::before{content:"";position:absolute;left:13px;top:34px;height:calc(100% - 20px);width:0;border-left:2px dashed var(--cr-indigo);transform-origin:top;z-index:0}
+#view .rc-ruta .rc-parada:has(>.rc-va)::before,#view .rc-ruta .rc-parada.rc-va::before{top:41px;height:calc(100% - 27px)}
+#view .rc-ruta .rc-parada:has(+.rc-parada .rc-va)::before,#view .rc-ruta .rc-parada:has(+.rc-parada.rc-va)::before{height:calc(100% - 27px)}
+#view .rc-ruta .rc-parada:has(>.rc-va):has(+.rc-parada .rc-va)::before{height:calc(100% - 34px)}
+/* el último tramo llega al tallo de la marca, 4 px antes */
+#view .rc-ruta .rc-parada:last-child::before{height:calc(100% - 14px)}
+#view .rc-ruta .rc-parada:last-child:has(>.rc-va)::before,#view .rc-ruta .rc-parada.rc-va:last-child::before{height:calc(100% - 21px)}
+#view .rc-ruta .rc-parada.rc-llena::before{border-left-style:solid}
+/* el camino plegado (Wil, tarjeta 14 nov 03:06:24Z). Las paradas escondidas no ocupan lugar; la fila «Ver las otras {n}» lleva tres puntos chicos en el eje
+   de la línea (paradas guardadas) y un tramo que sigue hasta la marca */
+#view .rc-ruta .rc-plegada{display:none!important}
+#view .rc-ruta .rc-pliegue{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:64px;padding:8px 0 8px 40px;border:0;background:none;text-align:left;font:600 15px/22px var(--cr-ui);color:var(--cr-indigo);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#view .rc-ruta .rc-pliegue::before{display:none}
+#view .rc-ruta .rc-pliegue .rc-puntos{position:absolute;left:12px;top:20px;width:4px;height:24px;background:radial-gradient(circle,var(--cr-indigo) 0 2px,transparent 2.2px) 0 0/4px 8px repeat-y}
+#view .rc-ruta .rc-pliegue::after{content:"";position:absolute;left:13px;top:50px;height:calc(100% - 30px);width:0;border-left:2px dashed var(--cr-indigo)}
+#view .rc-ruta .rc-pliegue .rc-abajo{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 0 0 2px;opacity:.7}
+#view .rc-ruta .rc-pliegue:focus-visible{outline:2px solid var(--cr-indigo);outline-offset:-2px;border-radius:8px}
+/* sin plan que termine no hay camino: ni línea ni orden nuevo (revisión, 14 nov) */
+#view .rc-ruta.rc-sin-fin .rc-parada::before{display:none}
+#view .rc-ruta .cuo-blk{margin:0 0 0 40px}
+
+/* el final: la marca (las formas de .brand i) y «Terminás todo en unos N meses.» */
+#view .rc-fin{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;align-items:start;padding:24px 0 0}
+/* el tallo de la «h» queda en el eje de la línea (centro a 14 px): tallo 8–20, puerta 20–32, texto desde 40 */
+#view .rc-marca{position:relative;display:block;width:24px;height:30px;margin-left:8px}
+#view .rc-marca::before{content:"";position:absolute;left:0;top:0;width:12px;height:30px;background:var(--cr-indigo);
+  border-radius:calc(var(--lg-p-r1) * 1px) calc(var(--lg-p-r2) * 1px) calc(var(--lg-p-r3) * 1px) calc(var(--lg-p-r4) * 1px)}
+#view .rc-marca::after{content:"";position:absolute;left:12px;top:12px;width:12px;height:18px;background:var(--cr-apri);
+  border-radius:calc(var(--lg-t-r1) * 1px) calc(var(--lg-t-r2) * 1px) calc(var(--lg-t-r3) * 1px) calc(var(--lg-t-r4) * 1px)}
+#view .rc-fin #planOrder{text-wrap:balance;margin:4px 0 0;font:600 15px/22px var(--cr-ui);color:var(--cr-ink)}
+
+/* debajo: las acciones */
+#view .rc-acciones .btnrow:first-child .btn:first-child{border-top:0}
+#view .rc-acciones .rc-add .add{border-top:1px solid var(--cr-hair)}
+#view .rc-acciones .rc-add .add::after{content:"›";content:"›"/"";margin-left:auto;color:var(--cr-muted);font-weight:400;font-size:20px}
+
+/* movimiento: la línea se dibuja de arriba hacia abajo (450 ms en total, repartidos entre las paradas) y la marca llega al final (450–600 ms) */
+@media (prefers-reduced-motion:no-preference){
+  #view .rc-ruta.rc-anima .rc-parada::before{animation:rc-traza calc(450ms / var(--n)) linear both;animation-delay:calc(450ms / var(--n) * var(--i))}
+  #view .rc-ruta.rc-anima .rc-marca{animation:rc-llega 150ms ease-out 450ms both}
+}
+@keyframes rc-traza{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rc-llega{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ya venía así en la v8 (3 y 4 px): la frase bajo «La más pequeña / La más cara primero» pegada al botón; en el camino, 12 px */
+#view .rc-camino .chips.order+.hint{margin-top:12px!important}
