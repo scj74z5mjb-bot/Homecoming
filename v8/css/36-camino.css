@@ -4,6 +4,8 @@
 #view .rc-fuera{display:none!important}
 /* encabezado en un renglón: ₡520,000 · al mes, a tus deudas */
 #view .rc-camino #planHead{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+/* el recorrido de Deudas a 320 px (hallado en la revisión de tourtest, 14 nov): cuando la etiqueta «Esto pagás» va debajo del monto (tag-below), el encabezado vuelve a ser un bloque, como antes del camino; con flex la etiqueta se quedaba a la derecha con la flecha hacia arriba */
+#view .rc-camino #planHead:has(>.tour-tag.tag-below){display:block}
 #view .rc-camino #planHead>.eyebrow{flex:0 0 100%;margin:0 0 8px}
 #view .rc-camino #planHead>.big{margin:0!important}
 #view .rc-camino #planHead>p.money{margin:0;font:400 15px/22px var(--cr-ui);color:var(--cr-muted)}

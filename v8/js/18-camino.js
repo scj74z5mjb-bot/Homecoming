@@ -124,6 +124,23 @@
     TIPS.debts = function(){ const r = orig.apply(this, arguments); return Array.isArray(r) && document.querySelector('#view .rc-ruta') ? r.map(p => p && p.sel === '#planOrder' ? Object.assign({}, p, { sel: '#view .rc-ruta' }) : p) : r; };
   }
 
+  // El recorrido de Deudas (hallado en la revisión de tourtest, 14 nov): la página de Deudas con el camino es más corta que la de antes. Al pasar
+  // al paso siguiente se quita la etiqueta del monto (41 px) y la página encoge con el candado puesto; al tocar «Listo» la página saltaba 41 px.
+  // Si al quitar una etiqueta la página queda más abajo de lo que se puede bajar, se pone el relleno de abajo del recorrido (el mismo de tourFit:
+  // padBase), y tourPadTrim lo quita sin mover la página. Las pruebas lo apagan con window.__v8TourPad = false.
+  if (typeof tourUnmark === 'function' && typeof pgY === 'function' && typeof pgH === 'function') {
+    const um = tourUnmark;
+    window.__v8TourPad = true;
+    tourUnmark = function () {
+      const r = um.apply(this, arguments);
+      try {
+        const v = q('#view'), falta = typeof tourI === 'number' && tourI >= 0 && window.__v8TourPad ? pgY() - (pgH() - innerHeight) : 0;
+        if (v && falta > .5) { const pb = parseFloat(getComputedStyle(v).paddingBottom) || 0; if (!v.style.paddingBottom) v.dataset.padBase = pb; v.style.paddingBottom = Math.ceil(pb + falta) + 'px'; }
+      } catch (e) {}
+      return r;
+    };
+  }
+
   function run(){
     const v = q('#view'), t0 = typeof tab !== 'undefined' ? tab : null;
     if (v && t0 === 'debts' && !document.body.classList.contains('onb-mode')) { try { camino(v); } catch (e) { setTimeout(() => { throw e; }); } }

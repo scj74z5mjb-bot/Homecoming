@@ -444,7 +444,7 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
       const pc=document.getElementById('planCard'),pg=pc?[...pc.querySelectorAll('p.body')].find(p=>p.id!=='planOrder'):null;
       return {sel:tourL[tourI].sel,marco,lo:box(el),tarjeta:box(c),fija:c.classList.contains('fx'),lado:c.dataset.side,tabs:tb.top,vh:innerHeight,filas,
         rayas:[...document.querySelectorAll('.tour-e')].filter(x=>!x.hidden).map(box),
-        big:box(el.querySelector('.big')),alMes:box(el.querySelector('.big~p.money')),alMesOculto:(()=>{const e=el.querySelector('.big~p.money');return !!e&&getComputedStyle(e).display==='none';})(),etiqueta:box(document.querySelector('.tour-tag')),cuenta:box(el.querySelector('#planSum')),pagas:box(pg&&el.contains(pg)?pg:null),semana:box(el.querySelector('#mnWeek')),
+        big:box(el.querySelector('.big')),alMes:box(el.querySelector('.big~p.money')),alMesOculto:(()=>{const e=el.querySelector('.big~p.money');return !!e&&getComputedStyle(e).display==='none';})(),etiqueta:box(document.querySelector('.tour-tag')),cuenta:box(el.querySelector('#planSum')),pagas:box(pg&&el.contains(pg)?pg:null),pagasFuera:!!pg&&el.contains(pg)&&pg.classList.contains('rc-fuera')&&getComputedStyle(pg).display==='none',semana:box(el.querySelector('#mnWeek')),
         tapaTabs:(()=>{const e=document.elementFromPoint(innerWidth*.62,innerHeight-20);return e?e.id:''})()}})()"""
     def dentro(a,b,t=0.5): return a and b and a[0]>=b[0]-t and a[1]>=b[1]-t and a[2]<=b[2]+t and a[3]<=b[3]+t
     def aparte(c,m): return c[1]>=m[3]-0.5 or c[3]<=m[1]+0.5   # la tarjeta no toca el marco
@@ -463,10 +463,12 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             await pg.evaluate(f"localStorage.setItem('homecoming.proto.resalte','{forma}');S.lang='{lang}';save();render()"); await pg.wait_for_timeout(200)
             await pg.evaluate("startTour('debts',0)"); await pg.wait_for_timeout(1400); tq=await quieto(pg)   # v7.70: se mide el paso quieto
             q=await pg.evaluate(TARJ); c,m=q['tarjeta'],q['marco']
-            entera=q['sel']=='#planHead' and dentro(q['lo'],m) and q['cuenta'] is not None and dentro(q['cuenta'],m) and q['pagas'] is not None and dentro(q['pagas'],m)
+            entera=q['sel']=='#planHead' and dentro(q['lo'],m) and q['cuenta'] is not None and dentro(q['cuenta'],m) and (q['pagasFuera'] or (q['pagas'] is not None and dentro(q['pagas'],m)))   # spec 6v8.1 fila 31: el párrafo «Pagás…» sale (.rc-fuera); si está, entero dentro del marco
             if W>=390: ok=entera and q['lado'] in ('below','above') and aparte(c,m) and m[1]>=0 and m[3]<=q['tabs'] and not cortadas(q) and not rayas_abajo(q)
             # spec 6l J · con D a 320 la etiqueta baja y ocupa el lugar de «al mes, a tus deudas» (esa línea se esconde): dentro del marco tiene que estar la etiqueta
-            elif q['alMesOculto']: ok=q['sel']=='#planHead' and cierra_alto(q) and q['alMesOculto'] and q['etiqueta'] is not None and dentro(q['etiqueta'],m)
+            # spec 6v8.1 fila 31: sin el párrafo «Pagás…» el encabezado es más bajo y a 320 cabe entero con la tarjeta aparte, como a 390; vale eso o el marco alto
+            # y la etiqueta baja de verdad: debajo del monto (14 nov: con el encabezado en flex quedaba a la derecha con la flecha hacia arriba)
+            elif q['alMesOculto']: ok=q['sel']=='#planHead' and q['alMesOculto'] and q['etiqueta'] is not None and dentro(q['etiqueta'],m) and q['big'] is not None and q['etiqueta'][1]>=q['big'][3]-0.5 and (cierra_alto(q) or (q['pagasFuera'] and entera and q['lado'] in ('below','above') and aparte(c,m) and m[1]>=0 and m[3]<=q['tabs'] and not cortadas(q) and not rayas_abajo(q)))
             # v8 (6v8.4, el monto más chico): la regla de 6l J es «a la derecha si cabe»; a 320 en la v8 cabe. Entonces vale lo de 390 (todo entero, tarjeta aparte)
             # o, si es muy alto, el marco cerrado encima de la tarjeta fija; en los dos casos con la etiqueta dentro del marco
             else: ok=q['sel']=='#planHead' and q['etiqueta'] is not None and dentro(q['etiqueta'],m) and ((entera and q['lado'] in ('below','above') and aparte(c,m) and m[1]>=0 and m[3]<=q['tabs'] and not cortadas(q) and not rayas_abajo(q)) or cierra_alto(q))
@@ -517,7 +519,10 @@ abs(f['r'][1]-a['r'][1])>=0.5 or (f['m'] and a['m'] and max(abs(f['m'][j]-a['m']
             await pg.evaluate("startTour('debts',0)")
             await pg.wait_for_timeout(1400); tq=await quieto(pg)   # v7.70: se mide el paso quieto
             q=await pg.evaluate(FORMA); letra='D'  # spec 6l J y W23: siempre D
-            tapa_tarjeta=q['big'][3]>q['tarjeta'][1]-2 or (q['tag'] and q['tag']['box'][3]>q['tarjeta'][1]-2)
+            # spec 6v8.1 fila 31: con el camino, #planHead es más bajo y a 390 o más la tarjeta del recorrido va arriba (lado 'above', que «Tu plan» ya acepta);
+            # «tapa» es que se crucen (con 2 px de aire), sea la tarjeta arriba o abajo del monto y la etiqueta
+            cruza_t=lambda a,t:a is not None and a[0]<t[2] and a[2]>t[0] and a[1]<t[3]+2 and a[3]>t[1]-2
+            tapa_tarjeta=cruza_t(q['big'],q['tarjeta']) or bool(q['tag'] and cruza_t(q['tag']['box'],q['tarjeta']))
             fuera=not dentro(q['big'],q['marco'],1) or (q['tag'] and not dentro(q['tag']['box'],q['marco'],1))
             ok=('rs-'+letra) in q['cls'] and 'tour-mark' in q['cls'] and not tapa_tarjeta and not fuera and q['corren']==0 and q['texto']==q['esperado']
             ok=ok and d_bien(q,W,'Esto pagás\nal mes') and q['after']['content'] in ('none','normal') and q['before']['content'] in ('none','normal') and q['anim']=='none' and not q['reel']   # sin raya, fondo, crecimiento ni carretes
