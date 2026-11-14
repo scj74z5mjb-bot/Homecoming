@@ -1,0 +1,177 @@
+<title>Galería de estados v8</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Hoja de contacto de un teléfono: una columna, el estado arriba, cada vista con día y noche lado a lado. Colores de la interfaz de Homecoming. */
+:root{
+  --papel:#F6F1E7; --tinta:#252B3A; --indigo:#304DB5; --suave:#5B6275; --raya:#DDD5C6; --tarjeta:#FFFDF8; --falla:#B42318; --falla-fondo:#FDECEA; --chip:#ECE6DA;
+  --letra:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --papel:#151925; --tinta:#ECEEF4; --indigo:#9DB0F5; --suave:#A3A9B8; --raya:#2C3244; --tarjeta:#1D2231; --falla:#FF8A80; --falla-fondo:#3A1F22; --chip:#262C3D; color-scheme:dark } }
+:root[data-theme="dark"]{ --papel:#151925; --tinta:#ECEEF4; --indigo:#9DB0F5; --suave:#A3A9B8; --raya:#2C3244; --tarjeta:#1D2231; --falla:#FF8A80; --falla-fondo:#3A1F22; --chip:#262C3D; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--papel);color:var(--tinta);font-family:var(--letra);font-size:15px;line-height:1.45;margin:0}
+.envoltura{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px;display:flex;flex-direction:column;gap:18px}
+h1{font-size:26px;line-height:1.15;font-weight:800;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:19px;font-weight:700;margin:0}
+h3{font-size:15px;font-weight:700;margin:0}
+.meta{color:var(--suave);font-size:13px;font-variant-numeric:tabular-nums}
+.cuentas{display:flex;flex-wrap:wrap;gap:8px}
+.cuenta{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.cuenta.mala{background:var(--falla-fondo);color:var(--falla)}
+.aviso{font-size:13px;color:var(--suave);border-left:3px solid var(--raya);padding-left:10px}
+.modos{display:flex;gap:6px}
+.modos button,.chips button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--raya);background:var(--tarjeta);color:var(--tinta);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.modos button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:var(--papel)}
+button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chips button .n{font-weight:400;opacity:.75;margin-left:4px}
+.encabezado{display:flex;flex-direction:column;gap:6px}
+.grupo{display:flex;flex-direction:column;gap:14px}
+.grupo>h3{color:var(--suave);text-transform:uppercase;letter-spacing:.08em;font-size:12px;border-bottom:1px solid var(--raya);padding-bottom:6px}
+.vista{display:flex;flex-direction:column;gap:6px}
+.vista .nombre{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.vista .nombre span{min-width:0}
+.vista .estado{font-size:12px;color:var(--suave);white-space:nowrap}
+.foto{width:100%;max-width:100%;border-radius:10px;background-color:var(--chip);background-repeat:no-repeat;cursor:zoom-in;border:1px solid var(--raya)}
+.falla{background:var(--falla-fondo);color:var(--falla);border-radius:10px;padding:10px 12px;font-size:13px}
+.falla b{display:block}
+.noaplica{font-size:13px;color:var(--suave)}
+.noaplica summary{cursor:pointer;font-weight:600;color:var(--tinta);min-height:32px}
+.noaplica li{margin-block:4px}
+select{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--raya);background:var(--tarjeta);color:var(--tinta);max-width:100%}
+.capa{position:fixed;inset:0;background:var(--papel);z-index:20;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.capa[hidden]{display:none}
+.capa .barra{display:flex;gap:8px;align-items:center;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--raya)}
+.capa .barra .t{flex:1;min-width:0;font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.capa .lienzo{flex:1;overflow:auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.capa .grande{width:100%;max-width:440px;margin:0 auto;background-repeat:no-repeat;border-radius:10px;border:1px solid var(--raya)}
+@media (prefers-reduced-motion:no-preference){.foto{transition:opacity .2s}}
+</style>
+
+<div class="envoltura">
+  <header class="encabezado">
+    <h1>Galería de estados v8</h1>
+    <div class="meta" id="meta"></div>
+    <div class="cuentas" id="cuentas"></div>
+    <p class="aviso" id="aviso"></p>
+  </header>
+  <div class="modos" role="group" aria-label="Cómo ver la galería">
+    <button id="mEstado" aria-pressed="true">Por estado</button>
+    <button id="mVista" aria-pressed="false">Por hoja</button>
+  </div>
+  <div id="selector"></div>
+  <main id="lista" class="grupo"></main>
+</div>
+
+<div class="capa" id="capa" hidden>
+  <div class="barra">
+    <div class="t" id="capaT"></div>
+    <div class="modos" role="group" aria-label="Tema">
+      <button id="cDia" aria-pressed="true">Día</button>
+      <button id="cNoche" aria-pressed="false">Noche</button>
+    </div>
+    <div class="modos"><button id="cCerrar">Cerrar</button></div>
+  </div>
+  <div class="lienzo"><div class="grande" id="grande"></div></div>
+</div>
+
+<script>
+const G = /*DATOS*/null;
+const $ = id => document.getElementById(id);
+const E = Object.fromEntries(G.estados.map(e => [e.id, e])), V = Object.fromEntries(G.vistas.map(v => [v.id, v]));
+const ordenV = Object.fromEntries(G.vistas.map((v, i) => [v.id, i])), ordenE = Object.fromEntries(G.estados.map((e, i) => [e.id, i]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const leer = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const colW = G.ancho * G.escala;
+
+$('meta').textContent = `App ${G.app} · huella ${G.huella} · fotos del ${G.hecho.slice(0, 16).replace('T', ' ')} UTC · reloj de la app ${G.reloj} · 440 px, escala ${G.escala}`;
+$('cuentas').innerHTML = [`${G.cuentas.fotos} fotos`, `${G.cuentas.ok} vistas con foto`, `${G.cuentas.no} no aplican`]
+  .map(t => `<span class="cuenta">${t}</span>`).join('') + `<span class="cuenta ${G.cuentas.falla ? 'mala' : ''}">${G.cuentas.falla} fallan</span>` + (G.completa ? '' : '<span class="cuenta mala">corrida parcial</span>');
+$('aviso').textContent = 'Fotos de Chromium en una computadora, no de un iPhone: la letra y el vidrio pueden verse distintos en el teléfono. Tocá una foto para verla grande.';
+
+// una foto: la tesela entera (día | noche) del pliego, cargada cuando se acerca a la pantalla
+const vigia = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { const el = x.target; el.style.backgroundImage = `url(s/${String(el.dataset.s).padStart(3, '0')}.webp)`; vigia.unobserve(el); } }), { rootMargin: '600px' }) : null;
+function foto(t) {
+  const d = document.createElement('div'); d.className = 'foto'; d.dataset.s = t.s;
+  d.style.aspectRatio = `${t.w} / ${t.h}`; d.style.backgroundSize = '100% auto';
+  d.style.backgroundPosition = `0 ${t.sh > t.h ? (t.y / (t.sh - t.h) * 100) : 0}%`;
+  d.setAttribute('role', 'button'); d.tabIndex = 0; d.setAttribute('aria-label', `Ver grande: ${V[t.v].nombre}, ${E[t.e].nombre}`);
+  const abrir = () => abrirGrande(t); d.addEventListener('click', abrir); d.addEventListener('keydown', ev => { if (ev.key === 'Enter') abrir(); });
+  if (vigia) vigia.observe(d); else d.style.backgroundImage = `url(s/${String(t.s).padStart(3, '0')}.webp)`;
+  return d;
+}
+const estadoTexto = t => { const i = t.info, r = ['light', 'dark'].map(k => i[k] ? i[k].r : '—');
+  const partes = Math.max(...['light', 'dark'].map(k => i[k] ? i[k].partes : 0));
+  return (t.igual ? `igual que en «${E[t.igual].nombre}»` : partes > 1 ? `${partes} partes, deslizada` : '') + (r.includes('falla') ? ' · falla' : ''); };
+function fallas(t) {
+  return ['light', 'dark'].filter(k => t.info[k] && (t.info[k].r === 'falla' || t.info[k].consola.length))
+    .map(k => `<div class="falla"><b>${k === 'light' ? 'Día' : 'Noche'}: ${t.info[k].r === 'falla' ? 'no se pudo fotografiar' : 'error en la consola'}</b>${esc(t.info[k].razon || t.info[k].consola.join(' · '))}</div>`).join('');
+}
+function tarjeta(t, rotulo) {
+  const div = document.createElement('section'); div.className = 'vista';
+  div.innerHTML = `<div class="nombre"><span><h3>${esc(rotulo)}</h3></span><span class="estado">${esc(estadoTexto(t))}</span></div>${fallas(t)}`;
+  if (t.s != null) div.appendChild(foto(t));
+  return div;
+}
+const tieneFoto = t => t.s != null, todaFalla = t => Object.values(t.info).some(i => i.r === 'falla');
+const noAplica = t => !tieneFoto(t) && !todaFalla(t);
+
+let modo = leer('gal-modo', 'estado'), selE = leer('gal-estado', G.estados[0].id), selV = leer('gal-vista', 'pest-today');
+if (!E[selE]) selE = G.estados[0].id; if (!V[selV]) selV = G.vistas[0].id;
+function pintar() {
+  $('mEstado').setAttribute('aria-pressed', modo === 'estado'); $('mVista').setAttribute('aria-pressed', modo === 'vista');
+  const L = $('lista'); L.innerHTML = '';
+  if (modo === 'estado') {
+    const cuenta = id => G.teselas.filter(t => t.e === id && tieneFoto(t)).length;
+    $('selector').innerHTML = `<div class="chips" role="group" aria-label="Estado">${G.estados.map(e => `<button data-e="${e.id}" aria-pressed="${e.id === selE}">${esc(e.nombre)}<span class="n">${cuenta(e.id)}</span></button>`).join('')}</div>`;
+    const e = E[selE], ts = G.teselas.filter(t => t.e === selE).sort((a, b) => ordenV[a.v] - ordenV[b.v]);
+    const cab = document.createElement('div'); cab.className = 'encabezado';
+    cab.innerHTML = `<h2>${esc(e.nombre)}</h2><div class="meta">${esc(e.que)}${e.pedido ? ` · pedido: ${esc(e.pedido)}` : ''}</div>`; L.appendChild(cab);
+    const malas = ts.filter(todaFalla); if (malas.length) { const g = document.createElement('div'); g.className = 'grupo'; g.innerHTML = `<h3>Fallan (${malas.length})</h3>`; malas.forEach(t => g.appendChild(tarjeta(t, V[t.v].nombre))); L.appendChild(g); }
+    let grupo = null, caja = null;
+    for (const t of ts.filter(t => tieneFoto(t) && !todaFalla(t))) {
+      if (V[t.v].grupo !== grupo) { grupo = V[t.v].grupo; caja = document.createElement('div'); caja.className = 'grupo'; caja.innerHTML = `<h3>${esc(grupo)}</h3>`; L.appendChild(caja); }
+      caja.appendChild(tarjeta(t, V[t.v].nombre));
+    }
+    const no = ts.filter(noAplica);
+    if (no.length) { const d = document.createElement('details'); d.className = 'noaplica';
+      d.innerHTML = `<summary>No aplican con estos datos (${no.length})</summary><ul>${no.map(t => `<li><b>${esc(V[t.v].nombre)}</b>: ${esc((t.info.light || t.info.dark).razon)}</li>`).join('')}</ul>`; L.appendChild(d); }
+  } else {
+    const usadas = G.vistas.filter(v => G.teselas.some(t => t.v === v.id));
+    let html = '<label class="meta" for="selV">Hoja o pantalla</label><br><select id="selV">', g = null;
+    for (const v of usadas) { if (v.grupo !== g) { if (g) html += '</optgroup>'; g = v.grupo; html += `<optgroup label="${esc(g)}">`; } html += `<option value="${v.id}" ${v.id === selV ? 'selected' : ''}>${esc(v.nombre)}</option>`; }
+    $('selector').innerHTML = html + '</optgroup></select>';
+    if (!usadas.some(v => v.id === selV)) selV = usadas[0].id;
+    const ts = G.teselas.filter(t => t.v === selV).sort((a, b) => ordenE[a.e] - ordenE[b.e]);
+    const cab = document.createElement('div'); cab.className = 'encabezado'; cab.innerHTML = `<h2>${esc(V[selV].nombre)}</h2><div class="meta">${esc(V[selV].grupo)} · en ${ts.filter(tieneFoto).length} de ${ts.length} estados</div>`; L.appendChild(cab);
+    for (const t of ts.filter(t => tieneFoto(t) || todaFalla(t))) L.appendChild(tarjeta(t, E[t.e].nombre));
+    const no = ts.filter(noAplica);
+    if (no.length) { const d = document.createElement('details'); d.className = 'noaplica';
+      d.innerHTML = `<summary>No aplica en ${no.length} estados</summary><ul>${no.map(t => `<li><b>${esc(E[t.e].nombre)}</b>: ${esc((t.info.light || t.info.dark).razon)}</li>`).join('')}</ul>`; L.appendChild(d); }
+  }
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-e]'); if (b) { selE = b.dataset.e; guardar('gal-estado', selE); pintar(); scrollTo(0, 0); }
+});
+document.addEventListener('change', ev => { if (ev.target.id === 'selV') { selV = ev.target.value; guardar('gal-vista', selV); pintar(); } });
+$('mEstado').onclick = () => { modo = 'estado'; guardar('gal-modo', modo); pintar(); };
+$('mVista').onclick = () => { modo = 'vista'; guardar('gal-modo', modo); pintar(); };
+
+// grande: una sola columna (día o noche) a todo el ancho, sin la banda de arriba
+let actual = null, tema = 0;
+function pintarGrande() {
+  const t = actual, el = $('grande'), x = tema * (colW + G.hueco), y = t.y + G.banda, h = t.h - G.banda;
+  el.style.aspectRatio = `${colW} / ${h}`; el.style.backgroundImage = `url(s/${String(t.s).padStart(3, '0')}.webp)`;
+  el.style.backgroundSize = `${t.w / colW * 100}% auto`;
+  el.style.backgroundPosition = `${x / (t.w - colW) * 100}% ${t.sh > h ? y / (t.sh - h) * 100 : 0}%`;
+  $('cDia').setAttribute('aria-pressed', tema === 0); $('cNoche').setAttribute('aria-pressed', tema === 1);
+}
+function abrirGrande(t) { actual = t; tema = 0; $('capaT').textContent = `${V[t.v].nombre} · ${E[t.e].nombre}`; $('capa').hidden = false; pintarGrande(); $('cCerrar').focus(); }
+$('cDia').onclick = () => { tema = 0; pintarGrande(); }; $('cNoche').onclick = () => { tema = 1; pintarGrande(); };
+$('cCerrar').onclick = () => { $('capa').hidden = true; };
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') $('capa').hidden = true; });
+pintar();
+</script>
