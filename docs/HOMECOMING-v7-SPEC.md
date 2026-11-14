@@ -5539,6 +5539,31 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6cc, v7.116 (14 nov) · Lo guardado que no se puede leer nunca se pisa (A1 de Tiendas)
+
+Pedido de la coordinación (10:24Z), hallazgo A1 de `/mnt/project-files/tiendas/guardado-PLAN.md`. Reproducido con agentes, igual en la v7.115 (4aacf93d) y en la v7.116; prueba escrita y revisada aparte. Hoy no hay ninguna regla para esto: 6e solo dice «Primera apertura (nada guardado): bienvenida», y 6bq.1 no avisa al arrancar.
+
+### 6cc.1 · Lo que pasa hoy (medido)
+- **JSON cortado o con basura** en `homecoming.v7.proto`: `load()` cae al `catch`, carga `sample()` y la bienvenida, sin aviso. El primer toque que guarda (tema, «English», «Ver con datos de ejemplo», terminar la bienvenida) escribe el ejemplo encima. El plan se pierde y no queda copia.
+- **JSON que se lee pero con forma rara** (`null`, `[]`, un número, `{}`, `debts` que no es lista, `debts:[null,…]`, `payments` o `fund` rotos): la pantalla queda en blanco en cada recarga, sin salida. En algunos casos (`debts` objeto o texto, sin `debts`, `debts:[null,…]`) además se reescribe el dato.
+- **`.wiz` con forma rara** con un plan sano: pantalla en blanco en cada recarga (`wiz.debts is not iterable`).
+- **Con el respaldo encendido** (escondido en la beta, U1): al abrir con el dato dañado, `syncNow()` sube el ejemplo a la bóveda y llega al otro teléfono sin que la persona toque nada.
+- «Borrar todo» no conoce ninguna copia de rescate.
+
+### 6cc.2 · El arreglo sin cambio visible (decisión de App)
+1. `load()` trata como **dañado**: lo que `JSON.parse` no lee, lo que no es un objeto (o es lista), lo que no trae `debts` y `payments` como listas (lo mismo que ya pide `restoreFromFile`), y lo que hace tirar error a la limpieza.
+2. Con un dato dañado: el texto crudo va a `homecoming.v7.proto.danado` **solo si esa clave no existe** (un segundo daño no pisa el primero), y recién después la app sigue con `sample()` y la bienvenida. Al cargar no se escribe la clave principal.
+3. Mientras lo cargado sea el ejemplo por daño, `syncNow()` no sube nada.
+4. `.wiz` con forma rara se ignora y se quita, como ya hace `wizOpen` (`Array.isArray(wiz.debts)`).
+5. «Borrar todo» quita también `.danado`.
+
+### 6cc.3 · Lo que decide Wilmer (texto nuevo)
+- **El aviso** al abrir con un dato dañado. Propuesta de Tiendas: «No pude abrir tus datos. Cerrá la app y abrila otra vez.». Propuesta de App: «No pude leer tus datos guardados. Los guardé aparte para no perderlos. Si tenés un respaldo, restauralo.» con el botón «Restaurar un respaldo» (`restore_btn`, ya existe). App no recomienda la de Tiendas para este caso: con el dato dañado, cerrar y abrir da lo mismo. Hasta que Wilmer decida, el arreglo de 6cc.2 entra sin aviso visible.
+- **El segundo daño:** con 6cc.2.2, si ya hay una copia y el plan nuevo se daña otra vez, el plan nuevo se pierde. Alternativa: guardar hasta dos copias. Decide Wilmer.
+
+### 6cc.4 · La prueba (`pruebas/v7116/guardado_danado.py`, la escribió otro agente)
+Entra al repo en el mismo commit que el arreglo. Tiene que cubrir: copia exacta en `.danado`, nunca se pisa sin copia (también varios segundos después de abrir, no solo al cargar), segundo daño, «Borrar todo», formas raras sin pantalla en blanco ni reescritura, `.wiz` raro, respaldo sin subir el ejemplo; los toques que fallan cuentan como falla; el aviso queda «pendiente» hasta el texto de Wilmer.
+
 ## 6ca, v7.116 (14 nov) · Editar una deuda «No la sé» en Armá tu plan no le cambia la tasa guardada
 
 Pedido de Diseño por la coordinación (10:36Z): con «$» la tasa de «No la sé» baja de 36.48 a 30.11. Verificado con dos agentes (el segundo intentó refutarlo), igual en la v7.115 (4aacf93d) y en la v7.116.
@@ -6554,6 +6579,7 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 - **116-Q43 (App, 14 nov, dudas del que escribió `bz_pagado.py`).** 6bz: con varios pagos en el mes, la fecha es la que muestra «Cuánto va a cada deuda este mes» (hoy, la del primer pago). En el modo «cubierto» (D1), donde «Cuánto va» no tiene fila para esa deuda, la fila sigue con «toca pagar», como hoy. `dcarCard` también usa `due_day`, pero el carrusel ya no se ve (6bq.5b) y no se toca.
 - **116-Q44 (App, 14 nov, con tres verificadores y un juez).** La excepción N2 de F4 (6by.4) no es solo «antes». Con bola de nieve, más saldo puede dar menos meses: en la semilla 29, caso 8 de `extras_azar.py`, el préstamo N2 termina octubre en ₡245,917.60 con 6by.2 y en ₡244,000 el 3 nov; con ₡244,000, en abril de 2027 esa deuda queda «la más pequeña» por ₡776.73 y se lleva lo de más, la otra tarda 13 meses más y se pagan ₡15,000 más de póliza: «jun. 2029» pasa a «jul. 2029». La app, `modelo.py` y una simulación independiente dan lo mismo (corte en ₡244,648.99). No es nuevo: en la v7.115 el mismo salto salía en F3, al pagar la fila N2; 6by.2 lo pasó a F4. Regla: F4 con N2 de 6by.2 pagada acepta las dos direcciones si la fecha del 3 nov es igual a la del modelo para noviembre. No se cambia el código (B quedaría contra la regla 10 o contra 116-Q36). Se le cuenta a Wilmer con el ejemplo, porque cuando dijo «solo arregla» (N4) la idea era que la fecha solo se adelantaba.
 - **116-Q45 (App, 14 nov).** 6ca: editar en Armá tu plan una deuda «No la sé» conserva su tasa guardada; la pista dice esa tasa. «Solo cambia el símbolo» queda corta y es texto para Wilmer.
+- **116-Q46 (App, 14 nov).** 6cc: lo guardado que no se puede leer va a `.danado` y nunca se pisa; formas raras, `.wiz` raro y el respaldo, en el mismo arreglo. El aviso y el segundo daño los decide Wilmer.
 
 ### 6bu.14 · Registro de lo decidido (13 nov)
 
