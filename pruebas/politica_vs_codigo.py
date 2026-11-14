@@ -61,7 +61,14 @@ usa_ip = re.search(r'\bop\.ip\b|\bcontext\.ip\b|\bip\b', cal)
 if usa_ip:
     usos = [l.strip() for l in cal.split('\n') if re.search(r'\bip\b', l) and not l.strip().startswith('//')]
     # el IP solo entra a la huella (SHA-256 o HMAC con sal) o pasa de una función a otra; nunca va a la tienda ni a una clave tal cual
-    raros = [u for u in usos if not re.search(r"(huella|hmac|HMAC|firma)\w*\([^)]*\bip\b|function \w+\([^)]*\bip\b[^)]*\)\s*\{?$|\w+\(tienda, op\.ip, ahora\)", u)]
+    # (desde 8842212f la huella es crypto.subtle.sign('HMAC', llave, …ip…) con la sal del día)
+    # se quitan de cada renglón los usos permitidos (y el comentario); si todavía queda «ip», es un uso fuera de la huella
+    PERMITIDOS = [r"subtle\.sign\('HMAC', \w+, new TextEncoder\(\)\.encode\('ip:' \+ \(ip \|\| '[^']*'\)\)\)", r"\b(huella|hmac|HMAC|firma)\w*\([^()]*\)", r"^\s*(async\s+)?function \w+\([^)]*\)", r"\b\w+\(tienda, op\.ip, ahora\)"]
+    def resto(u):
+        u = re.sub(r"//.*$", '', u)
+        for x in PERMITIDOS: u = re.sub(x, '', u)
+        return u
+    raros = [u for u in usos if re.search(r'\bip\b', resto(u))]
     chk(not raros, f'el servidor usa el IP fuera de la huella: {raros}')
     chk(not re.search(r"tienda\.set\([^;]*\bip\b", cal), 'el servidor guarda el IP en la tienda')
     chk("for (const k of await tienda.list('n/h/')) if (k.slice(4, 17) < hh) await tienda.del(k);" in cal and "schedule: '@daily'" in open(os.path.join(_raiz, 'netlify', 'functions', 'cal-limpiar.mjs'), encoding='utf-8').read(), 'las huellas del IP ya no se borran cada día')
