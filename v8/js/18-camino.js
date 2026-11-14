@@ -1,5 +1,5 @@
 /* spec 6v8.1 fila 31 (PASE fila 31, P045) · Deudas, «El camino a casa». Port de la maqueta aprobada (tanda5/reacomodo-deudas/reac.js,
-   la parte «camino», con lo que Wil votó el 14 nov 03:06Z: orden de «Tu lista» y plegado). No escribe cifras: mueve los nodos que la app
+   la parte «camino», con lo que Wil votó el 14 nov 03:06Z: orden de «Tu lista» y plegado). No escribe cifras: mueve (o copia) los nodos que la app
    ya dibujó. Frases: plan_split_h y wz5_month_l de la app, y dos claves nuevas: rc_month_amt («Este mes {amt}», el texto que se ve no
    cambia; antes eran dos pedazos) y rc_see_other («Ver las otras {n}», aprobada).
    · paradas en el orden de «Tu lista» de Progreso (tlData().live: la que termina antes, primero); las que ya están en ₡0, arriba;
@@ -47,16 +47,17 @@
     const ceros = S.debts.filter(d => !(d.balance > .005)).map(d => d.id);
     const ids = [...ceros, ...ord, ...Object.keys(porId)].filter((id, i, a) => porId[id] && a.indexOf(id) === i);
     ids.forEach(id => dl.appendChild(porId[id]));
-    // 2 · lo que va este mes a cada una: las filas de «Cuánto va a cada deuda este mes», movidas
+    // 2 · lo que va este mes a cada una: la línea de su fila de «Cuánto va a cada deuda este mes», copiada tal cual (el bloque queda en la página,
+    //     escondido, con sus filas enteras: las pruebas viejas lo siguen leyendo y nada cambia en lo que se ve)
     const sp = q('#splitCard', v);
     ids.forEach(id => {
       const f = porId[id], rb = f.matches('.row-btn') ? f : q('.row-btn', f); if (!rb) return;
       const d = S.debts.find(z => z.id === id);
       const x = sp && q('.wz-row[data-id="' + CSS.escape(id) + '"]', sp);
       if (x) {
-        const nm = q('.name', rb), sm = q('small', nm), sm2 = q('small', x), st = q('strong', x);
+        const nm = q('.name', rb), sm = q('small', nm), sm2 = q('small', x) && q('small', x).cloneNode(true), st = q('strong', x) && q('strong', x).cloneNode(true);
         if (sm && sm2) { fuera(sm); sm2.removeAttribute('style'); sm2.classList.add('rc-linea-chica'); nm.appendChild(sm2); }
-        if (st && sm2) { // «Este mes ₡140,000 ·» primero: una sola frase del diccionario con la cifra de la fila, movida
+        if (st && sm2) { // «Este mes ₡140,000 ·» primero: una sola frase del diccionario con la cifra de la fila, copiada
           const s = document.createElement('span'); s.className = 'pt rc-este-mes'; const [a, b] = t('rc_month_amt', { amt: '\u0001' }).split('\u0001');
           const pt = document.createElement('span'); pt.className = 'rc-pt'; pt.textContent = ' ·';
           s.append(a || '', st, b || '', pt); sm2.prepend(s, ' '); }
