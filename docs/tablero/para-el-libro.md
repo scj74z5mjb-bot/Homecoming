@@ -828,3 +828,7 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 03:23:55Z (cmsg_0133ZathTTJuAGqCPyYETvPGJEN91KyjyyUKW9qqx4cpeq): «Nop, no gastes en eso es muy raro, solo arregla» (K102: sin ejemplo ni aprobación de la regla; las pruebas siguen).
 - 03:06:22Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG6cTauFiUVoQb5Mi8mNDaKp, «Escoger el orden de las paradas del camino en Deudas»): «Primero la que termina antes» (no era la recomendada; «Falta medir casos raros»). P045.
 - 03:06:24Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG5byoLoRArrJXymgYkBHb6K, «Decidir si el camino se pliega con más de 5 deudas»): «Plegar, con «Ver las otras 5»» (aprueba «Ver las otras {n}» / «See the other {n}»). P045.
+- 07:01:52Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG7LzLVftiqQMcgVRFq8ByNV, «Elegir cómo queda Tu plata en la v8»): «Barritas con porcentaje» (la recomendada; cifra nueva, lleva pruebas). P045.
+- 07:05:16Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGAPMCtezpWPSmoh2kVEDDbs, compras a cuotas en el camino): «Una parada y la hoja dice pagado» (la recomendada). P045.
+- 07:05:50Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGPUsL5fqrB5VXUrtNswCVzG, «¿Y si…?» en la v8): «Deslizar y ver» (la recomendada; el tope del deslizador se decide aparte). P045.
+- 07:07:45Z (cmsg_0133ZathTTJuAGqCPyYETvPGWHeYRk4NZQ4pNjdrUEiWYJ): «PERFECTO! Sigamos así todas me gustaron, tomando riesgos, está genial, innovando, es el design language perfecto»
