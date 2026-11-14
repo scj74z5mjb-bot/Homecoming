@@ -63,8 +63,21 @@
     // el número
     const fin = (typeof hrs === 'function' ? hrs(+rv.dataset.roll) : rv.textContent) + ' h', cs = getComputedStyle(big), w = p1.clientWidth - 2;
     let px = innerHeight <= 720 ? 96 : 112;
-    const ancho = p => { cv.font = cs.fontWeight + ' ' + p + 'px ' + cs.fontFamily; return cv.measureText(fin).width * 1.02 - fin.length * .035 * p; };
-    while (px > 36 && ancho(px) > w) px -= 2;
+    // spec 6v8.18 (H6): se mide en el DOM, con un clon del número (misma clase, misma letra, tabular-nums y letter-spacing del CSS);
+    // la medida en canvas no tomaba en cuenta tabular-nums y la cifra se cortaba a la derecha en ~1 de cada 4 casos a 390 px
+    let ancho;
+    if (window.__v8ThDom !== false) {
+      const m = big.cloneNode(false); m.removeAttribute('id'); m.setAttribute('aria-hidden', 'true');
+      m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;width:auto;max-width:none;transform:none';
+      const hh = el('span', 'th-h'); hh.textContent = 'h'; m.append(document.createTextNode(fin.slice(0, -1)), hh);
+      p1.appendChild(m);
+      ancho = p => { m.style.fontSize = p + 'px'; const r = document.createRange(); r.selectNodeContents(m); return r.getBoundingClientRect().width; };
+      while (px > 36 && ancho(px) > w) px -= 2;
+      m.remove();
+    } else {
+      ancho = p => { cv.font = cs.fontWeight + ' ' + p + 'px ' + cs.fontFamily; return cv.measureText(fin).width * 1.02 - fin.length * .035 * p; };
+      while (px > 36 && ancho(px) > w) px -= 2;
+    }
     big.style.fontSize = px + 'px'; big.style.lineHeight = Math.round(px * 1.06) + 'px'; big.dataset.fit = px;
     // la marca: 165 px de alto, o lo que deje su zona (8 px de aire arriba y abajo); a menos de 375 de ancho, 120 como máximo
     const mh = parseFloat(getComputedStyle(marca).getPropertyValue('--lg-h')) || 30;

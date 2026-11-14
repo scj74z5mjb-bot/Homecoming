@@ -5575,6 +5575,14 @@ Antes, el service worker corría la red contra la copia guardada con un reloj de
 - Sin texto nuevo; ninguna cifra cambia. CSS en `v8/css/34-bienvenida-flotando.css`.
 - Prueba `v8/vidrio.cjs`: 4,5:1 o más a 9 anchos, de día y de noche. 18 de 18. Con `MUTANTE=1` (.14 de día), 9 de 18.
 
+### 6v8.18 · «Tus horas»: la cifra no se corta a la derecha (14 nov; pruebas adversariales de la v8, H6)
+Antes, el tamaño del número se elegía midiendo en canvas, que no toma en cuenta `tabular-nums` ni el `letter-spacing` del CSS. En ~1 de cada 4 cifras de 4 o 5 dígitos, a 360 y 390 px, la «h» salía partida (ejemplo: 1,021 h).
+- **Regla:** el tamaño se elige midiendo un clon del número en el DOM, con la misma clase. Se sigue bajando de 2 en 2 px desde el tope (112 px; 96 con 720 de alto o menos).
+- Sin texto nuevo; ninguna cifra cambia. Capa `v8/js/17-tus-horas.js`.
+- Prueba `v8/horascabe.cjs`: 44 cifras (con 1,021 h) a 9 anchos, de día y de noche. La tinta del número queda dentro de su columna, de la sección y de la pantalla, en un renglón. 792 de 792; el margen más chico es 1,6 px a 320. Con `MUTANTE=1` (la medida en canvas), 702 de 792.
+- No comprobado con SF Pro en el iPhone: la letra es la PJS de la app, igual en todos lados.
+
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
