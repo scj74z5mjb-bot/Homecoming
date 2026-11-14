@@ -13,7 +13,7 @@ const ESTADOS = [
   { id: 'faltan-de-anotar', nombre: 'Recién llegado', que: 'Lo que queda al terminar la bienvenida: una sola deuda «Todas mis deudas» (Faltan de anotar), sin plan, sin lo básico.', vistas: 'datos' },
   { id: 'sin-datos', nombre: 'Sin datos', que: 'Terminó la bienvenida y quitó la única deuda: sin deudas, sin gastos del año, ahorro en 0.', pedido: 'sin datos', vistas: 'datos' },
   { id: 'base', nombre: 'Ejemplo de siempre (PRO apagado)', que: 'Los datos de ejemplo de la app (3 deudas, gastos del año, ahorro), el PRO nunca prendido.', pedido: 'PRO apagado', vistas: 'datos' },
-  { id: 'pro', nombre: 'PRO prendido', que: 'El ejemplo de siempre con el PRO prendido, cinco grupos con monto y 11 gastos anotados en noviembre.', pedido: 'PRO prendido', vistas: 'datos' },
+  { id: 'pro', nombre: 'PRO prendido', que: 'El ejemplo de siempre con el PRO prendido, cinco grupos con monto, 11 gastos anotados en noviembre y el salario por quincena.', pedido: 'PRO prendido', vistas: 'datos' },
   { id: 'pro-apagado', nombre: 'PRO apagado con grupos', que: 'Lo mismo que «PRO prendido», con el PRO apagado otra vez: los grupos y los gastos quedan guardados.', pedido: 'PRO apagado', vistas: 'datos' },
   { id: 'no-alcanza', nombre: 'No alcanza', que: 'Ejemplo «tight» de la app: lo que paga al mes no cubre los mínimos; sin ahorro ni gastos del año.', pedido: 'no alcanza', vistas: 'datos' },
   { id: 'cuotas', nombre: 'Con compras a cuotas', que: 'Ejemplo «cuotas»: una tarjeta y cuatro compras a cuotas; una hace su última cuota este mes.', pedido: 'con cuotas', vistas: 'datos' },
@@ -96,8 +96,7 @@ hoja('bggroup', 'Un grupo del PRO (Casa)', "shBgGroup('casa')", { en: 'savings',
 hoja('bglist', 'Gastos anotados (PRO)', "shBgList('all')", { en: 'savings', aplica: 'S.pro&&S.pro.g&&S.pro.g.length>0', cubre: ['shBgList', 'pant:bgl'] });
 hoja('gasto', 'Un gasto anotado (PRO)', 'shGasto(S.pro.g[0].id)', { en: 'savings', aplica: 'S.pro&&S.pro.g&&S.pro.g.length>0', cubre: ['shGasto'] });
 hoja('hand', 'Anotar un gasto a mano (PRO)', 'shHand()', { en: 'savings', aplica: 'proOn()', cubre: ['shHand'] });
-hoja('paste', 'Pegar lo del banco (PRO)', 'shPaste()', { en: 'savings', aplica: 'proOn()&&typeof SW_PEGAR!=="undefined"&&SW_PEGAR', cubre: ['shPaste'] });
-hoja('quin', 'La quincena (PRO)', 'shQuin()', { en: 'savings', aplica: 'proOn()&&!!proQuin()', cubre: ['shQuin'] });
+hoja('quin', 'La quincena', 'shQuin()', { en: 'savings', aplica: '!!proQuin()', cubre: ['shQuin'] });
 // Progreso
 hoja('fundlog', 'Entradas y salidas del ahorro', 'shFundLog()', { en: 'progress', cubre: ['shFundLog', 'pant:fundlog'] });
 hoja('fund-add', 'Agregué a mi ahorro', "shFund('add')", { en: 'progress', cubre: ['shFund'] });
@@ -152,11 +151,11 @@ hoja('err-extra-de-mas', 'Error: «Anotar un pago extra» con más del saldo', '
 } });
 
 // Armá tu plan: cada paso, tocando «Siguiente» con los datos que ya hay
-for (let i = 0; i <= 6; i++) V.push({ id: 'wiz-' + i, grupo: 'Armá tu plan', nombre: 'Armá tu plan, paso ' + i, en: 'today', espera: 'arma-tu-plan', cubre: i ? [] : ['wizOpen'],
+for (let i = 0; i <= 6; i++) V.push({ id: 'wiz-' + i, centinela: i === 6, /* 0 a 5: el más largo visto (14 nov) llega al paso 5 («Así arrancás»); 6 es centinela */ grupo: 'Armá tu plan', nombre: 'Armá tu plan, paso ' + i, en: 'today', espera: 'arma-tu-plan', cubre: i ? [] : ['wizOpen'],
   pasos: async (pg) => {
     await pg.evaluate(() => wizOpen()); await pg.waitForTimeout(500);
     for (let k = 0; k < i; k++) {
-      const r = await pg.evaluate(() => { if (!wiz) return 'Armá tu plan se cerró'; const vis = q => [...document.querySelectorAll('#view [data-action=' + q + ']')].find(x => x.checkVisibility()); const b = vis('wiz-next') || vis('wiz-choose') || vis('wiz-finish'); if (!b) return { no: 'Armá tu plan se queda en este paso sin botón para seguir (con deudas en cero: «no hay plan que armar»)' }; if (b.dataset.action === 'wiz-finish') return { no: 'Armá tu plan tiene menos pasos con estos datos' }; b.click(); return true; });
+      const r = await pg.evaluate(() => { if (!wiz) return 'Armá tu plan se cerró'; const vis = q => [...document.querySelectorAll('#view [data-action=' + q + ']')].find(x => x.checkVisibility()); const b = vis('wiz-next') || vis('wiz-choose') || vis('wiz-finish'); if (!b) return { no: 'Armá tu plan se queda en este paso sin botón para seguir (con deudas en cero: «no hay plan que armar»)' }; if (b.dataset.action === 'wiz-finish') return { no: 'Armá tu plan tiene menos pasos con estos datos' }; const antes = wiz.step; b.click(); return wiz && wiz.step === antes ? { no: 'Armá tu plan no avanza de este paso con estos datos (pide algo antes de seguir)' } : true; });
       if (r !== true) return r; await pg.waitForTimeout(600);
     }
     return await pg.evaluate(() => !!wiz || 'Armá tu plan se cerró');
@@ -169,8 +168,9 @@ V.push({ id: 'wiz-err', grupo: 'Armá tu plan', nombre: 'Armá tu plan, error: �
 } });
 
 // Recorridos (consejos por pestaña y el del PRO): cada paso
-for (const [tb, nm, n] of [['today', 'Hoy', 6], ['debts', 'Deudas', 4], ['savings', 'Tu plata', 4], ['progress', 'Progreso', 4], ['pro', 'PRO', 5]])
-  for (let i = 1; i <= n; i++) V.push({ id: `tour-${tb}-${i}`, grupo: 'Recorridos', nombre: `Recorrido de ${nm}, paso ${i}`, en: 'today', espera: 'recorrido', cubre: i === 1 ? ['tour:' + tb] : [],
+// n = los pasos más largos que se vieron (14 nov); el paso n+1 es centinela: si alguna vez sale, comprobar.cjs pide agregarlo
+for (const [tb, nm, n] of [['today', 'Hoy', 4], ['debts', 'Deudas', 3], ['savings', 'Tu plata', 3], ['progress', 'Progreso', 5], ['pro', 'PRO', 3]])
+  for (let i = 1; i <= n + 1; i++) V.push({ id: `tour-${tb}-${i}`, centinela: i === n + 1, grupo: 'Recorridos', nombre: `Recorrido de ${nm}, paso ${i}`, en: 'today', espera: 'recorrido', cubre: i === 1 ? ['tour:' + tb] : [],
     pasos: async (pg) => {
       await pg.evaluate(tb => startTour(tb), tb); await pg.waitForTimeout(900);
       for (let k = 1; k < i; k++) {
@@ -229,6 +229,7 @@ const VISTAS_BIENVENIDA = V.filter(v => v.grupo === 'Bienvenida').map(v => v.id)
 const FUERA = {
   shDirty: 'ayudante: dice si una hoja tiene cambios (no abre nada)', shKb: 'ayudante: acomoda la hoja al teclado', shName: 'ayudante: nombre de una hoja',
   shOpener: 'ayudante: qué botón abrió la hoja', shRetype: 'ayudante: vuelve a escribir campos', shTyped: 'ayudante: lee lo escrito en una hoja',
+  shPaste: '«Pegar lo del banco» apagado en la beta (SW_PEGAR = window.HC_PEGAR === true, spec 6az.8): comprobar.cjs falla si se prende sin vista',
   shSync: 'respaldo cifrado apagado en la beta (spec 6bl.5; se prende con window.HC_RESPALDO)', shSyncKey: 'respaldo cifrado apagado en la beta (spec 6bl.5)',
   shSyncConf: 'respaldo cifrado apagado en la beta (spec 6bl.5)', shSyncJoin: 'respaldo cifrado apagado en la beta (spec 6bl.5)',
 };

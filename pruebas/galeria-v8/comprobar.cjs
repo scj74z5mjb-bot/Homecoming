@@ -39,6 +39,7 @@ if (SOLO.includes('A')) {
   const faltan = [...new Set(pide)].filter(k => !cubre.has(k) && !cat.FUERA[k]);
   const fueraSinRazon = Object.entries(cat.FUERA).filter(([k, r]) => !r || r.length < 10).map(([k]) => k);
   const fueraQueNoEsta = Object.keys(cat.FUERA).filter(k => !pide.includes(k));
+  if (cat.FUERA.shPaste && !/SW_PEGAR=window\.HC_PEGAR===true/.test(codigo)) mal('A', '«Pegar lo del banco» ya no depende de HC_PEGAR: sacar shPaste de FUERA y darle vista');
   if (faltan.length) mal('A', `sin vista en la galería: ${faltan.join(', ')}`);
   if (fueraSinRazon.length) mal('A', `fuera sin razón: ${fueraSinRazon.join(', ')}`);
   if (fueraQueNoEsta.length) mal('A', `en FUERA pero ya no están en la app (sacarlos): ${fueraQueNoEsta.join(', ')}`);
@@ -125,7 +126,9 @@ if (res && SOLO.includes('D')) {
     }
     if (porTema.light && porTema.dark && (porTema.light.resultado === 'ok') !== (porTema.dark.resultado === 'ok')) { raras++; mal('D', `${e.id} · ${vid}: de día ${porTema.light.resultado} y de noche ${porTema.dark.resultado}`); }
   }
-  const nunca = cat.VISTAS_DE_DATOS.filter(v => VID[v] && !conFoto.has(v));
+  const nunca = cat.VISTAS_DE_DATOS.filter(v => VID[v] && !VID[v].centinela && !conFoto.has(v));
+  const centinelas = VISTAS.filter(v => v.centinela && conFoto.has(v.id)).map(v => v.id);
+  if (centinelas.length) mal('D', `hay más pasos que los del catálogo (salió un centinela): ${centinelas.join(', ')}; agregar el paso y mover el centinela`);
   if (nunca.length) mal('D', `vistas que no salen en ningún estado (revisar el catálogo o los datos): ${nunca.join(', ')}`);
   if (faltan > 8) mal('D', `… y ${faltan - 8} filas más sin hacer`);
   if (fallas > 12) mal('D', `… y ${fallas - 12} fallas más`);
