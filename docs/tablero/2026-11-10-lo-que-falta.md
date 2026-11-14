@@ -1,23 +1,22 @@
-# Lo que falta para la beta (14 nov, 03:25Z)
+# Lo que falta para la beta (14 nov, 03:30Z)
 
 Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 37 filas.** La puerta se abre con 0.
 
 ## Dónde está cada versión
-- **beta-prueba: v7.114** (b7c29897, 12 nov 16:09Z).
-- **v7.115** (rama proto/v7115, caché v7.115): arreglos hechos y revisados. Falta: terminar la lista completa de pruebas (ya corre; tarda unas 6 horas, según App a las 07:28Z), Fable otra vez, subir. Trae K086, K087, K090 y K095.
-- **v7.116**: no empezó. Va después de la v7.115: K096, K097, K098, K099 y P130.
+- **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: esperan tu prueba en el cel.
+- **v7.116**: no empezó. Trae K096, K097, K098, K099, K100, K101, K102, P130 y P038.
 - **v8** (rama del constructor, 60 commits sobre beta-prueba): sube a beta-prueba solo cuando esté completa (23:54Z; anula lo de las 21:30Z). No trae los arreglos de la v7.115. Ver abajo.
 
 ## 1. Código y matemática (App)
 Bloquean la beta:
-- En la v7.115: K086, K087, K090, K095.
-- En la v7.116: K096 (8 toques donde Atrás no vuelve; bloquea por decisión de la directora, no tuya), K097 (paso 4), K098 (logo), K099 (código muerto), K100 (Tu plan nombra una sola deuda; votaste subir así la v7.115), K102 (N4: un pago a medias puede adelantar un mes la fecha de fin, 1 de 299 casos; dijiste «Sip dale» a las 03:23Z), P130 (nombres sin marca), y P038 entera, que votaste hoy de 06:16Z a 07:27Z (montos que no se entienden, salario de ₡10.000 a ₡50.000.000, saldos hasta ₡5.000 millones, tasa arriba del 100 %, el mismo pago en Deudas, «Lo de más» que paga todo, el pago que sube con un mínimo mal escrito, póliza mayor que la cuota, pagos de menos de ₡1, fechas antes del plan, día de pago de 1 a 31 en Ajustes y en la deuda).
+- En la v7.116: K096 (8 toques donde Atrás no vuelve; bloquea por decisión de la directora, no tuya), K097 (paso 4), K098 (logo), K099 (código muerto), K100 (Tu plan nombra una sola deuda; votaste subir así la v7.115), K102 (N4: un pago a medias puede adelantar un mes la fecha de fin, 1 de 299 casos; dijiste «solo arregla» a las 03:23Z), P130 (nombres sin marca), y P038 entera, que votaste hoy de 06:16Z a 07:27Z (montos que no se entienden, salario de ₡10.000 a ₡50.000.000, saldos hasta ₡5.000 millones, tasa arriba del 100 %, el mismo pago en Deudas, «Lo de más» que paga todo, el pago que sube con un mínimo mal escrito, póliza mayor que la cuota, pagos de menos de ₡1, fechas antes del plan, día de pago de 1 a 31 en Ajustes y en la deuda).
 - K101: a 320 px, un «·» queda colgando al final de las líneas pequeñas de Deudas (lo halló Diseño; pasa en la v7.114 y en la v8, que además lo muestra a 440 px).
 - K063: la garantía. Falta que Revisión compruebe el inventario de cifras con su prueba (pendiente desde el 9 nov).
 
 Limpieza, sin plata y sin nada visible: K067, K069, K072, K073, K074, K076, K077, K078. Cuentan para la puerta.
 
 ## 2. Ya en beta-prueba
+En la v7.115, esperan tu prueba en el cel: K086, K087, K090 y K095.
 Con tu «7.114 lista» (21:25Z) y tu «Sí, las probé» (23:26Z) se cerraron 13 filas: P006, P007, P125, P126, K023, K079, K080, K081, K083, K085, K092, K093 y K094.
 
 ## 3. Te toca a vos

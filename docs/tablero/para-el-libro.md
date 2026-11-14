@@ -825,3 +825,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 02:15:44Z (cmsg_0133ZathTTJuAGqCPyYETvPGNiTmhFJsqssFhV4QKjuMPf): «IC = Y si?»
 - 02:18:37Z (cmsg_0133ZathTTJuAGqCPyYETvPGK8i6aQN9Q1K7CW5T9Nttxh): «I want it - After the beta» (P138 va después de la beta).
 - 03:23:21Z (cmsg_0133ZathTTJuAGqCPyYETvPGD3CyMxrvM7ZufFKCw1KaQh): «Sip dale» (arreglar N4 en la v7.116; K102).
+- 03:23:55Z (cmsg_0133ZathTTJuAGqCPyYETvPGJEN91KyjyyUKW9qqx4cpeq): «Nop, no gastes en eso es muy raro, solo arregla» (K102: sin ejemplo ni aprobación de la regla; las pruebas siguen).
+- 03:06:22Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG6cTauFiUVoQb5Mi8mNDaKp, «Escoger el orden de las paradas del camino en Deudas»): «Primero la que termina antes» (no era la recomendada; «Falta medir casos raros»). P045.
+- 03:06:24Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG5byoLoRArrJXymgYkBHb6K, «Decidir si el camino se pliega con más de 5 deudas»): «Plegar, con «Ver las otras 5»» (aprueba «Ver las otras {n}» / «See the other {n}»). P045.
