@@ -820,4 +820,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 00:28:38Z (cmsg_0133ZathTTJuAGqCPyYETvPG81rmXqd47WwvpvYjJ1q586): «La de la puerta estuvo asombrosa. Esos son el tipo de riesgos que yo quiero que tomemos. Hay que innovar. Y lo estás haciendo perfecto.»
 - 00:29:10Z (cmsg_0133ZathTTJuAGqCPyYETvPG1CMvmxFbovEGv73X3eKVqs): «Riesgo/innovación» (criterio de Wil para la v8: entre lo seguro y lo arriesgado bien hecho, lo arriesgado).
 - 01:38:30Z (cmsg_0133ZathTTJuAGqCPyYETvPGECdT1MTK1ENLa92yFUUGoB): «Te dejé comentario, es el de en medio que me gusta que parece una h».
-- 01:59Z (tarjeta, relayada por la directora): «Pellizco en la barra». El Logo 01 cambia en toda la app y en los íconos (P137).
+- 01:59:00Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPGJpYErW7XD5B8oehgbbRTZN, «Escoger el pellizco de la marca volteada»): «Pellizco en la barra», la recomendada. El Logo 01 cambia en toda la app y en los íconos (P137).
