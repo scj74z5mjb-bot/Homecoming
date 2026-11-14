@@ -7082,6 +7082,24 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   };
 })();
 
+/* v8 · v8/js/20-ingles.js */
+/* spec 6v8.11 a y b · siete textos en inglés más cortos (Wil, tarjeta 1, 14 nov 08:54:45Z, «S: los 7 más cortos») y el precio del PRO
+   en español con punto decimal, como manda la sección M (montos al estilo de EE. UU. en los dos idiomas; con coma se leía 499).
+   Solo cambian valores de claves que ya existen: la paridad ES/EN no cambia. El español de las siete queda igual. */
+(function () {
+  if (typeof I18N !== 'object' || !I18N.en || !I18N.es) return;
+  Object.assign(I18N.en, {
+    due_on: 'due the {day}', due_day: 'due the {day}',
+    focus_list: 'This month’s {n} payments',
+    f_salary: 'Money in each month',
+    f_min_card: 'Monthly minimum',
+    wz3_h: 'How much do you set aside monthly for emergencies?',
+    pa_q: 'Is that all for {name} this month?',
+    yv_which_prev: 'The last one'
+  });
+  if (I18N.es.pp_off_price === 'US$4,99 al mes o US$29,99 al año. En la beta es gratis.') I18N.es.pp_off_price = 'US$4.99 al mes o US$29.99 al año. En la beta es gratis.';
+})();
+
 /* v8 · v8/js/21-csv-sin-formulas.js */
 /* spec 6v8.11 h (S3 de la revisión de seguridad, 14 nov) · en el CSV, un nombre de deuda que empieza con = + - @, tabulador o
    retorno lleva delante un apóstrofo, para que Excel y Sheets no lo tomen como fórmula. Solo el nombre: csv() de la app lo pasa
