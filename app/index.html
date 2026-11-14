@@ -2091,6 +2091,8 @@ body.onb-first #view .onb-reveal .bv-franja .big{margin-bottom:12px}
    .bz-calle y .bz-texto pasan a display:contents: sus hijos (título, bajada, frase, botones, privacidad) y la línea (.fl-cielo,
    que pone 15-bienvenida-flotando.js) quedan en una sola columna, en orden. */
 body.onb-barrio{--fl-fg:var(--cr-on-franja);--fl-fg2:var(--cr-on-franja-2);--fl-vidrio:rgba(255,255,255,.14);--fl-lado:clamp(16px,6vw,28px)}
+/* spec 6v8.17 (A1, Wil eligió .09 el 14 nov): de día el vidrio baja a .09 para que «Ver con datos de ejemplo» pase 4,5:1 con margen; de noche sigue en .14 */
+:root.light body.onb-barrio,:root[data-theme="light"] body.onb-barrio{--fl-vidrio:rgba(255,255,255,.09)}
 /* fondo: de noche, casi negro que baja a azul; de día, índigo con resplandor albaricoque desde abajo */
 body.onb-barrio::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(130% 34% at 50% 106%,rgba(241,179,140,.20) 0%,rgba(241,179,140,.07) 50%,rgba(241,179,140,0) 100%),

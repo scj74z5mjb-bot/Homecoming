@@ -5569,6 +5569,12 @@ Antes, el service worker corría la red contra la copia guardada con un reloj de
   8 de 8. Con `MUTANTE=1` (el sw.js de antes), 5 de 8.
 - No comprobado en iPhone ni en Netlify real. El arreglo no cambia el peso de la app (C1): la primera visita sigue tardando lo mismo.
 
+### 6v8.17 · Vidrio de «Ver con datos de ejemplo» de día a .09 (14 nov; revisión de seguridad y accesibilidad, A1; Wil eligió «.09, con más margen» en la tarjeta D, 16:14:51Z)
+- **Regla:** de día, el vidrio de la bienvenida (`--fl-vidrio`) pasa de .14 a .09. De noche sigue en .14.
+- Medido en el punto más claro del botón, a DPR 2: de día, 4,81:1 de 320 a 430 px y 4,62:1 a 440 px (antes 4,17:1). De noche, 5,9:1 o más.
+- Sin texto nuevo; ninguna cifra cambia. CSS en `v8/css/34-bienvenida-flotando.css`.
+- Prueba `v8/vidrio.cjs`: 4,5:1 o más a 9 anchos, de día y de noche. 18 de 18. Con `MUTANTE=1` (.14 de día), 9 de 18.
+
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
 Pedido de Wilmer (6 nov 05:14:09Z): «les debemos de explicar como ahorrar con el apartado de ahorro de emergencia… con toda la información y research que tenemos». Eligió la opción A de la propuesta (página https://claude.ai/artifact/HoKDXbDcrY1HB8ZRUh143w; `/mnt/project-files/diseno/ahorro-ensenar-6nov/propuesta.md`). Título suyo (05:43:11Z): «que la hoja diga, querés ahorrar, acá te ayudo… en vez de como ahorrar». Construir (05:52:37Z): «si». **Sin matemática nueva:** que la app sugiera cuánto apartar (05:44:43Z) es otra cosa, va aparte, con su regla aprobada antes y el proceso de Revisión.
