@@ -5539,6 +5539,215 @@ Si un caso fijo no da lo de la tabla, se para y se le pregunta a Wilmer.
 
 **Lo que no hace:** no mira el saldo ni la tasa de las deudas, no sugiere en Hoy ni en Tu plata y no cambia nada solo.
 
+## 6bx, v7.116 (14 nov) · Atrás (K096), ejemplos sin marcas (P130), el logo de la bienvenida (K098), Ajustes sin hoja (K099) y los menores de logros
+
+**Fuente:** el plan de App para la v7.116 (13 nov) y lo que cita. Cada punto dice su regla, un ejemplo, qué no cambia y la prueba que tiene que fallar con la v7.115; las pruebas las escribe otro agente.
+
+**Texto nuevo: ninguno. Matemática: no.** No comprobado en iPhone.
+
+### 6bx.1 · K096: atrás vuelve a donde estabas, también después de «adelante»
+
+**La regla** ya está escrita:
+- 6e7 A: el atrás del navegador y el gesto del iPhone usan el historial;
+- 6e8, «Volver a donde estabas»: una hoja abierta desde otra vuelve a ella, y el gesto cuenta cada hoja de la pila;
+- 6e8, regla de cohesión 3: guardar, cerrar o atrás vuelven a la hoja anterior.
+
+La prueba que la mide es **`pruebas/v8/atras.cjs` de la rama `claude/project-thread-lni42k`** (commit 87800fae), la misma del constructor de la v8. Se copia **sin cambiarle nada**, para que la v7.116 y la v8 den igual. Para cada pestaña y cada toque que abre algo, pide cuatro cosas:
+1. tocarlo;
+2. si adentro se abre una segunda hoja, atrás vuelve a la primera;
+3. atrás vuelve a la pestaña de antes, sin nada encima;
+4. adelante y después atrás dejan lo mismo que el paso 3, sin salir de la app. «Adelante» no abre nada: es la regla de hoy, «adelante: se ignora». Pero tampoco puede gastar el atrás que viene después.
+
+**Medido en la v7.115** (14 nov, de 03:05 a 03:28Z; 390 px, de día; estados `base`, `pro` y `cuotas`; reloj del 11 nov a las 10:00). De 128 toques, 98 pasan y **30 fallan**. Resultado en `/tmp/claude-0/-home-user/c43a8b4e-cb5a-503e-9624-ffde2cc8914c/scratchpad/g/atras7115.json`. El hilo de la v8 habló de 8 fallas, con 122 toques y 27 rutas que fallaban en la v7.114. Aquí van por tipo; no pude rehacer su cuenta de 8 una por una.
+
+| # | Dónde y qué se toca | Rutas | Qué hace hoy (v7.115) | Qué tiene que hacer |
+|---|---|---|---|---|
+| A1 | **Hoy**, cualquier toque que abre algo: el engranaje (Ajustes), «Ya pagué», «Ver los N pagos del mes», «Anotar un pago extra», «Tu deuda, en horas de trabajo», el paso del aguinaldo y «¿Cómo funciona esta pantalla?» | 21 (7 toques × 3 estados) | Atrás cierra bien. Pero después **adelante y atrás sacan de la app**: quedan en la página anterior. | Después de atrás → adelante → atrás, la persona sigue en Hoy, sin nada encima. |
+| A2 | **Tu plata**, «Lo básico» y «Presupuesto PRO» (también con el PRO activo) | 5 | Lo mismo que A1: adelante y atrás sacan de la app. | Igual que A1, en Tu plata. |
+| A3 | **Tu plata**, la fila «Te llega al mes» (`settings`, `data-f="sSal"`) | 3 | Abre la hoja «Lo que te llega al mes»; **atrás no la cierra**. | Atrás cierra la hoja y deja Tu plata como estaba. «Atrás vuelve a las cajitas» (6o.2 b) vale cuando la persona abrió los campos con «Cambiar» desde las cajitas, no cuando llegó a la hoja desde Tu plata. |
+| A4 | **Tu plata**, «Lo básico» y adentro «Presupuesto PRO» (`pf-pro`) | 2 (`base`, `cuotas`) | Atrás cierra las dos: queda Tu plata sin nada. | Atrás vuelve a «Lo básico» (6e8). |
+| A5 | **Tu plata**, «Presupuesto PRO» y adentro «Cuánto va a cada grupo» (`pf-toggle`) | 2 (`base`, `cuotas`) | Atrás cierra las dos. | Atrás vuelve a «Presupuesto PRO». |
+| A6 | **Progreso**, «¿Querés ahorrar? Acá te ayudo» y adentro la sugerencia (`cah-sug`), que abre «Ahorro al mes» | 1 (`cuotas`) | Atrás **abre una confirmación** encima de «Ahorro al mes» (probablemente «¿Salir sin guardar?», porque la hoja ya trae el monto sugerido). Después, atrás desde «¿Querés ahorrar?» deja «Ahorro al mes», y adelante y atrás dejan la hoja con la confirmación. | Atrás vuelve a «¿Querés ahorrar?» sin preguntar. Un monto que puso la app no es «algo escrito» por la persona (6aw.2 a). Después, atrás vuelve a Progreso y adelante y atrás no rompen nada. |
+
+Notas:
+- A4 y A5 también fallan el paso 4 (adelante y atrás sacan de la app). Están contadas en su fila, no en A2.
+- Las causas de A3 a A6 no las busqué en el código: la tabla dice lo que la prueba mide. La de A1 y A2 se ve en `popstate`: «adelante» se ignora con `history.go(NAV.h-to)`, que vuelve una entrada atrás. Así, en la pestaña de la base del historial, el atrás que sigue ya no tiene entrada de la app.
+- Los cambios que van solo en la v8 no entran en la v7.116. Por ejemplo, en la v8 PANT pasa de 17 a 20 («Sin hoja sobre hoja», Wil 13 nov 01:46:16Z): el grupo del PRO, el gasto del año y «¿Querés ahorrar?» pasan a pantalla.
+
+**Qué no cambia:**
+- atrás en la base de Hoy, sin nada abierto, sale de la app como hoy;
+- adelante sigue sin abrir nada;
+- la pregunta «¿Salir sin guardar?» sigue cuando la persona sí escribió algo (6aw.2 a, 6l T4b);
+- 6o.2 b sigue igual dentro de la hoja del ingreso.
+
+**La prueba que falla con la v7.115.** `atras.cjs` tal cual, desde `pruebas/`:
+
+`V7=<copia de la v7.115> V8=<la v7.116> SALIDA=… node v8/atras.cjs`
+
+(con `NODE_PATH` donde esté Playwright).
+- **Se lee el JSON, no el código de salida.** `atras.cjs` sale con 1 solo si hay fallas **nuevas**. Las 30 de arriba la v7.115 ya las tiene, así que con V7 = V8 = v7.115 caen en `fallasDeAntes` y el código de salida es 0.
+- La v7.116 pasa cuando:
+  - `fallasNuevas` y `fallasDeAntes` están vacías;
+  - `soloV7`, `soloV8` y `movidos` también.
+- Con la v7.116 en V8 y la v7.115 en V7, cualquier falla que quede sale en `fallasDeAntes` con su ruta. Con la v7.115 en los dos lados salen 30: así se ve fallar.
+- Además, una vuelta con `ANCHOS=320 TEMAS=dark`.
+- Tarda unos 25 minutos. Corre con un solo navegador a la vez.
+- Las pruebas viejas de atrás (`v7662/k19-atras-consejos.py`, `v7704/t03-atras.py`, `v7114/p006/t04_atras.py`) pasan igual.
+
+### 6bx.2 · P130: los datos de ejemplo sin marcas (Wil, tarjeta del 13 nov 02:21:36Z)
+
+**Lo que dijo Wil (13 nov, 02:19Z):** la encuesta sí puede llevar marcas. Dentro de la app no, salvo Riteve. En la tarjeta aprobó los tres nombres nuevos.
+
+**La regla.** Ningún dato de ejemplo de la app lleva el nombre de un banco, de una tienda ni de otra marca, salvo «Riteve». Cambian tres nombres; nada más cambia (ni saldo, ni tasa, ni cuota, ni el día en que vence, ni el `id`):
+
+| Dónde | Hoy (v7.115) | v7.116 |
+|---|---|---|
+| `sample()`, el ejemplo de siempre (`base`), deuda `d2` | «Préstamo Popular» | «Préstamo del banco» |
+| escenario `cuotas`, deuda `k1` | «Tarjeta Credix» | «Tarjeta de crédito» |
+| escenario `cuotas`, deuda `k2` | «Celular en Gollo» | «Celular» |
+
+- Los nombres de ejemplo son datos, no frases del diccionario: van iguales en español y en inglés, como los demás nombres de ejemplo («Carro», «Refri», «Marchamo»). No entra ninguna clave en I18N.
+- «Riteve» se queda, en el gasto del año de ejemplo y en los textos `st_year_b` y `yearly_empty`.
+- `app/encuesta.html` no cambia («Banco Popular», «BAC», «BN» en sus preguntas): la encuesta puede llevar marcas.
+- **Lo guardado no se toca.** Si alguien cargó el ejemplo con la v7.115, su teléfono sigue diciendo «Préstamo Popular» hasta que cargue un ejemplo otra vez o use «Borrar todo». La app no renombra lo que ya está en el teléfono (puede ser un nombre que la persona dejó a propósito). Como `S.demoSig` y `dataSig()` salen de lo guardado, los dos siguen iguales y cargar otro ejemplo no pregunta de más.
+- Ningún nombre nuevo choca con otro del mismo escenario. Tampoco choca con un texto de la app: «Tarjeta de crédito» y «Celular» no están en I18N como frase entera.
+
+**La prueba que falla con la v7.115** (la escribe otro agente, `pruebas/v7116/`). Recorre `demoData(k)` para **todos** los escenarios de `DEMOS`, incluido `base`, más `sample()`, y revisa que ningún nombre de deuda ni de gasto del año contenga una marca de esta lista: BAC, BCR, BN, Credomatic, Popular, Davivienda, Promerica, Lafise, Credix, Gollo, Monge, Importadora, Coopenae, Coopeservidores, Walmart, Pequeño Mundo y Coope. «Riteve» se permite, y la comparación no distingue mayúsculas.
+- Con la v7.115 falla: «Préstamo Popular» en `base` y «Tarjeta Credix» y «Celular en Gollo» en `cuotas`.
+- Además revisa que los tres nombres nuevos estén en su lugar, con el mismo `id`, saldo, tasa, cuota y día en que vencen que en la v7.115.
+- **Control:** con datos guardados de la v7.115 que traen «Préstamo Popular», abrir la v7.116 lo deja igual.
+- Hoy `v727test.py` (`demo_no_bank_names`) deja fuera `base` y no tiene Credix ni Gollo. Por eso pasa con la v7.115. Se amplía igual que la prueba nueva.
+
+**Pruebas que se ponen al día** (`grep` de «Préstamo Popular», «Tarjeta Credix» y «Celular en Gollo» en `pruebas/`; son 19 archivos, más `v727test.py` por la lista):
+- `cuotastest.py`, `rtest.py`, `ttxttest.py`, `ttxt-LEEME.md`;
+- `lista6l/l04.py`, `lista6l/l15.py`, `lista6l/l16.py`;
+- `v725test.py`, `v729test.py`, `v7106intereses_ref.py`, `v7106test.py`, `v7111test.py`;
+- `v7661test.py`, `v7662/ejemplo_check.py`, `v7662/k17-lista-27oct.py`;
+- `v782test.py`, `v784/pago_extra.py`, `v793/ak.py`, `v793/LEEME.md`, `v794/am.py`, `v796/as.py`.
+
+Cada una cambia el nombre viejo por el nuevo, sin tocar nada más. Si una busca un texto que incluye el nombre (por ejemplo «Primero Tarjeta Credix, la más cara»), el texto esperado cambia igual.
+
+**No se tocan:**
+- `lista6l/l06.py`, `l07.py`, `l09.py`, `l25.py`, `v7602test.py`, `v761monto.py`, `v751/r4-03.py` y `v791/pila.py`. Esas pruebas escriben sus propios nombres («Tarjeta Popular», «Popular», «Banco Popular»); no usan el ejemplo.
+- Los informes viejos de `docs/investigacion/`, que son historia.
+
+### 6bx.3 · K098: en la bienvenida, la marca es solo logo (Wil, tarjeta del 13 nov 03:24:41Z)
+
+**Hoy (v7.115).** Arriba, «homecoming» con la puerta es `<button class="brand" data-action="home">`. En la bienvenida (mientras `onb()`: la casa, las preguntas y «¿Cómo te gustaría que te llame?») tocarlo no hace nada: `case 'home'` sale con `if(onb())break`. Pero el lector de pantalla dice «homecoming, botón», y con el teclado se llega a él con Tab. Es un botón que no hace nada.
+
+**La regla.** Mientras `onb()`, la marca no es un botón:
+- el lector la lee como texto o imagen con el nombre «homecoming», nunca como «botón»;
+- Tab no se detiene en ella;
+- tocarla no hace nada, igual que hoy.
+
+Se ve igual, pixel por pixel:
+- misma letra, mismo tamaño;
+- misma caja (alto de 44 px, `gap`);
+- la regla de menos de 360 px (`body.onb-first .brand`);
+- de día y de noche, en español y en inglés.
+
+**Qué no cambia.** Fuera de la bienvenida la marca sigue siendo el botón que lleva a Hoy, también en Armá tu plan, donde pausa el armado (`wizPause`). Cuando la persona termina la bienvenida, vuelve a ser botón sin recargar. Sin texto nuevo.
+
+**La prueba que falla con la v7.115** (otro agente):
+1. En la bienvenida, a 320, 360 y 390 px, de día y de noche, en ES y EN, en la casa y en cada pregunta:
+   - el árbol de accesibilidad de Playwright no tiene ningún nodo con rol `button` y nombre «homecoming» (con la v7.115 sí lo tiene);
+   - ningún Tab desde el principio de la página llega a la marca.
+2. La captura de la franja de arriba es igual a la de la v7.115, pixel por pixel, en esos mismos casos.
+3. **Control:** al terminar la bienvenida, en Hoy, la marca es botón y llevarla con Enter o un toque, desde Deudas, abre Hoy. En Armá tu plan sigue siendo botón.
+
+### 6bx.4 · K099: Ajustes nunca abre como hoja (coordinación, 13 nov 03:51Z)
+
+**Hoy (v7.115).** `shSettings()` tiene dos caminos:
+- fuera de la bienvenida y de Armá tu plan, abre Ajustes en pantalla completa (`setScr`, 6l T4d);
+- dentro (`onb()||wiz`), arma la hoja vieja de Ajustes (`openSheet(... sh_settings_h ... {k:'settings'})`).
+
+El segundo camino no se usa: en esas dos pantallas el engranaje está escondido (M3, 6bq.5b; CSS `body.onb-mode` y `body.onb-first`). Pero si algo llama a `shSettings()` ahí, sale una hoja de Ajustes con filas que llevan a hojas que no van en el armado.
+
+**La regla.** Se quita la rama de la hoja. Dentro de la bienvenida o de Armá tu plan, `shSettings()` sin campo no abre nada y no cambia de pantalla. Lo que sigue igual:
+- `shSettings(campo)`, con un campo de `SET_F`, abre la hoja chica de ese dato, como hoy, en cualquier pantalla;
+- `sh_settings_h` se queda en I18N, porque es el título de la pantalla de Ajustes (`vSettings`);
+- fuera de esas dos pantallas, Ajustes abre en pantalla completa, como hoy.
+
+Sin texto nuevo, sin cambio visible.
+
+**La prueba que falla con la v7.115** (otro agente). En Armá tu plan, en cada paso, y en la bienvenida, llama a `shSettings()`.
+- No puede quedar ninguna hoja abierta (`#sheet.open`, `SHCUR`) ni `setScr`.
+- Tampoco puede quedar dentro de `#sheet` el título de Ajustes (`sh_settings_h`, «Ajustes» / «Settings»).
+- La pantalla tiene que seguir en el mismo paso.
+- Con la v7.115 se abre la hoja «Ajustes».
+
+**Controles:**
+- desde Hoy, el engranaje abre Ajustes en pantalla completa;
+- en Armá tu plan, `shSettings('sSal')` abre la hoja chica de «Lo que te llega al mes», igual que en la v7.115.
+
+### 6bx.5 · Logros y avisos con el recorrido: cuatro arreglos menores y el destello (Revisión del 13 nov; ya pasaban antes de la v7.115)
+
+Son las reglas de 6bq.3, 6br.2 y 6at.1, que ya estaban escritas, en cinco lugares donde el código no las cumplía. **Sin texto nuevo, sin matemática.** No comprobado en iPhone.
+
+**(a) Un aviso común que esperaba al recorrido no sale encima de una hoja.**
+- **Hoy.** `endTour` mira si hay una hoja o una confirmación abierta solo para los logros (`m[1]`). Por eso un aviso común que esperaba sale encima de la hoja que abrió el recorrido. Ejemplo: el recorrido empieza con «Ahorro actualizado: …» a la vista; la persona toca lo iluminado, «Ya pagué»; se abre su hoja y, 300 ms después, el aviso sale encima.
+- **La regla (6bq.3: «Los demás avisos no vuelven»).** Si en el momento de salir hay una hoja o una confirmación abierta, ese aviso común se descarta: no sale encima ni después. Un logro sigue como en la v7.115: va a la fila y sale al cerrarla.
+- **Prueba:**
+  - el ejemplo, con reducir movimiento, mirando el aviso cada 20 ms hasta 3 s después de abrir la hoja: no puede verse «Ahorro actualizado: …» con la hoja abierta. Con la v7.115 se ve;
+  - **control:** si el recorrido termina con «Listo» y sin hoja, el aviso sale como hoy.
+
+**(b) Dos logros que esperaban el mismo recorrido salen uno detrás del otro, cada uno entero.**
+- **Hoy.** Al terminar, `endTour` saca todo lo que esperaba a los 300 ms, a los 3,100 ms, a los 5,900 ms…, sin mirar si el anterior sigue a la vista. Un logro dura 4 s, así que el segundo tapa al primero a los 2,8 s.
+- **La regla (6z.9, la misma fila de `achFlush`).** Lo que esperaba al recorrido sale en el mismo orden en que llegó. Cada uno espera a que el anterior se vaya: un logro sus 4 s y un aviso común sus 2,6 s. Ninguno tapa a otro.
+- **Prueba:**
+  - dos logros que esperan al mismo recorrido (uno a la vista al empezar y otro que llega durante el recorrido; la prueba lo puede poner con `achToast` desde `page.evaluate`). Al terminar con «Listo», el primero queda a la vista 4 s (±150 ms) antes de que salga el segundo, y el segundo también queda sus 4 s. Con la v7.115, el primero dura unos 2,8 s;
+  - **control:** con un solo logro, sale a los 300 ms como hoy.
+
+**(c) Recargar con un logro que espera no lo pierde.**
+- **Hoy.** La fila (`toastLater`, `achLater`, `achPend`) vive solo en memoria. Si la persona gana un logro con una hoja abierta (o durante el recorrido) y recarga, o el iPhone cierra la app, antes de que el logro se vea, nunca lo ve. El sticker sí queda ganado.
+- **La regla.** Un logro ganado que todavía no estuvo 300 ms a la vista se guarda en el teléfono, en el mismo `save()` que guarda `S.earned`. Al volver a abrir, sale una vez, con las reglas de la fila:
+  - sin hoja, sin confirmación y sin recorrido;
+  - fuera de la bienvenida y de Armá tu plan.
+- Cuando estuvo 300 ms a la vista, se borra.
+- Un logro que ya se vio y solo esperaba su vuelta (6bq.3) no sale después de recargar: ya se vio.
+- Si el logro dejó de estar ganado (Deshacer, «Borrar todo»), no sale; es la regla de `toast()` de 6at.1.
+- **Dónde se guarda (decisión de App, 116-Q32):** una clave de este teléfono, por ejemplo `S.achWait`, con la lista de `id` de logros. Va fuera de `SH_KEYS` (no viaja a otro teléfono), como `S.tourStep`. Al abrir y al restaurar un archivo, se limpia: quedan solo los `id` que existen y están en `S.earned`, sin repetidos; lo demás se descarta sin error. Restaurar un archivo no trae la fila: queda vacía.
+- **Prueba:**
+  - con una hoja abierta, ganar «Primer pago anotado» y recargar sin cerrarla. Al abrir, «Logro nuevo: Primer pago anotado» sale una vez y queda 300 ms o más a la vista; al recargar otra vez, ya no sale. Con la v7.115 no sale nunca;
+  - lo mismo con el recorrido abierto: sale al terminarlo;
+  - **controles:**
+    - con un logro que ya se vio entero, recargar no lo saca otra vez;
+    - con `achWait` roto en lo guardado (texto, `null`, un `id` que no existe, uno que no está ganado), la app abre sin errores de consola y sin aviso;
+    - el otro teléfono (`synctest.py`) no recibe la clave.
+
+**(d) `startTour` sin pasos no toca el aviso.**
+- **Hoy.** `startTour` quita el aviso que esté a la vista y lo pasa a `toastLater` antes de saber si hay pasos (`if(!tourL.length)return`). Si no hay ninguno, el recorrido no empieza, pero el aviso ya se fue. Además se queda en `toastLater`, que solo se vacía al terminar otro recorrido: sale mucho después, fuera de lugar, o nunca.
+- **La regla.** Si el recorrido no tiene pasos, el aviso no se toca: sigue a la vista el tiempo que le quedaba y nada entra en `toastLater`. No se sabe de un camino de la app que llegue ahí sin trucos; la regla es para que no pase.
+- **Prueba:** con un aviso a la vista y `TIPS.today=()=>[]` (puesto con `page.evaluate`), llamar a `startTour('today')`.
+  - El aviso sigue con la clase `on`.
+  - `toastLater` queda vacío.
+  - Al terminar después un recorrido de verdad, ese aviso no sale.
+  - Con la v7.115 el aviso se va enseguida y queda en `toastLater`.
+
+**(e) El destello de unos 50 ms (6bq.3, «se arregla en la v7.116»).**
+- **Hoy.** El recorrido abre una hoja al tocar lo iluminado y un logro espera en la fila. Al cerrar la hoja pasan dos cosas:
+  - `achFlush` saca el logro a los 350 ms;
+  - `tourBack` sigue el recorrido a los 400 ms y lo tapa.
+  - Entre las dos, el logro asoma unos 50 ms. Con «reducir movimiento» se ve.
+- **La regla.** Mientras el recorrido esté por seguir (`tourAfter` puesto), la fila no saca nada: el logro sigue esperando y sale al terminar el recorrido, con las reglas de 6bq.3. Si al final el recorrido no sigue (`tourBack` no lo reanuda: otra pestaña, otro paso guardado), la fila sale enseguida, como si no hubiera recorrido. Lo que espera no se pierde.
+- **Prueba:**
+  - con reducir movimiento, el recorrido de Hoy en el paso de «Ya pagué», con un logro en la fila (como en `logro_una_vez.py`). Se toca lo iluminado, se cierra la hoja que abrió (con la X, sin anotar) y se mira el aviso cada 10 ms hasta que el recorrido vuelve: nunca se ve el texto del logro. Al terminar con «Listo», sale entero, 300 ms o más. Con la v7.115 se ve unos 50 ms (6bq.3; no lo medí de nuevo);
+  - **control:** igual, pero antes de cerrar se borra `S.tourStep`, para que el recorrido no siga. El logro sale dentro de 1 s después de cerrar.
+
+**Controles comunes a (a)–(e).** Pasan igual, sin cambiar una línea:
+- `logro_una_vez.py`;
+- `b1_logro_hoja`;
+- las pruebas de 6bq.3, 6br.2 y 6at.1 de la v7.115;
+- `achtest.py`.
+
+### 6bx.6 · Decisiones de App [116-Q] (Wil las puede cambiar)
+
+- **116-Q31 · El aviso común que esperaba al recorrido y encuentra una hoja se descarta (a).** La otra opción era guardarlo hasta que se cierre la hoja. Se descarta por 6bq.3: los avisos que no son logros no vuelven, y fuera de su momento ya no dicen nada.
+- **116-Q32 · La fila de logros sobrevive a recargar en una clave de este teléfono (c).** No viaja, porque el otro teléfono saca su propio aviso cuando le llega el logro. Solo se guarda lo que no se vio; la vuelta no se guarda.
+- **116-Q33 · Lo que esperaba al recorrido sale en fila (b),** con los tiempos de siempre (4 s y 2,6 s), en vez de cortar al anterior. Con dos logros, el último sale unos 4 s más tarde que hoy.
+- **116-Q34 · P130 no renombra lo guardado.** Quien ya tiene el ejemplo con «Préstamo Popular» lo conserva hasta cargar otro ejemplo o borrar todo.
+- **116-Q35 · Un solo cambio para atrás.** Las fallas de 6bx.1 se arreglan contra la misma `atras.cjs` de la v8, sin cambiarle nada, para que la v7.116 y la v8 den igual.
+
 ## 6bw, v7.116 (13 nov) · K040: el pago del mes pasado pesa en «Del 1 al 15», y el rótulo «Pagadas ✓»
 
 **Fuentes:**
