@@ -222,6 +222,12 @@ def caso_servidor(R):
 
 
 # ---------------------------------------------------------------- la app
+# v8 (spec 6v8.1 fila 24): Ajustes en pantalla con grupos; su texto está en #view, no en la hoja
+AJ_TEXTO = "document.getElementById('sheet').innerText+'\\n'+((document.querySelector('#view .aj-grupo')&&document.querySelector('#view .set-scr'))||{innerText:''}).innerText"
+
+# en la 7.114 respaldo, CSV, «Borrar todo» y «Quitar los recordatorios» están en la hoja «Más»; en la v8 (fila 24) en los grupos de Ajustes, y «Más» solo trae los ejemplos
+MAS = "closeSheet(true);shSettings();if(!document.querySelector('#view .aj-grupo'))shMore()"
+
 class Tel:
     """Un teléfono: contexto propio, reloj fijo, HC_API, registro de lo que va a /api/cal/ y de los webcal://."""
 
@@ -245,6 +251,7 @@ class Tel:
         s.ctx = await b.new_context(**o)
         s.ctx.set_default_timeout(4000)
         await s.ctx.add_init_script(f"window.HC_API='{api}';")
+        await s.ctx.add_init_script("window.AJ_ABIERTOS=['num','app','datos','ayuda']")   # v8 (spec 6v8.1 fila 24): Ajustes en grupos que se pliegan; todos abiertos
         for x in init:
             await s.ctx.add_init_script(x)
 
@@ -326,10 +333,10 @@ class Tel:
     async def texto_ajustes(s):
         await s.pg.evaluate("closeSheet(true);shSettings()")
         await s.pg.wait_for_timeout(350)
-        a = await s.pg.evaluate("document.getElementById('sheet').innerText")
-        await s.pg.evaluate("closeSheet(true);shSettings();shMore()")
+        a = await s.pg.evaluate(AJ_TEXTO)
+        await s.pg.evaluate(MAS)
         await s.pg.wait_for_timeout(350)
-        m = await s.pg.evaluate("document.getElementById('sheet').innerText")
+        m = await s.pg.evaluate(AJ_TEXTO)
         return a, m
 
     async def suscribir(s, lang=0):
@@ -520,13 +527,13 @@ async def caso_iphone(b, R):
     R['ok_i_otra_vez_mismo_id'] = ids == {cid} and len(T.puts()) - n3 >= 1
     R['ok_i_otra_vez_mismo_enlace'] = T.webcal[w0:] == [f'webcal://localhost:{PORT}/api/cal/{cid}.ics']
     # respaldo (archivo) y CSV: ni el id ni la llave (punto 5)
-    await pg.evaluate("closeSheet(true);shSettings();shMore()"); await pg.wait_for_timeout(350)
+    await pg.evaluate(MAS); await pg.wait_for_timeout(350)
     async with pg.expect_download() as dl:
-        await pg.locator('#sheet [data-action=backup]').click()
+        await pg.locator('#sheet [data-action=backup], #view .aj-grupo [data-action=backup]').first.click()   # v8 (fila 24): en el grupo «Tus datos»
     arch = open(await (await dl.value).path(), encoding='utf-8').read()
-    await pg.evaluate("closeSheet(true);shSettings();shMore()"); await pg.wait_for_timeout(350)
+    await pg.evaluate(MAS); await pg.wait_for_timeout(350)
     async with pg.expect_download() as dl2:
-        await pg.locator('#sheet [data-action=csv]').click()
+        await pg.locator('#sheet [data-action=csv], #view .aj-grupo [data-action=csv]').first.click()
     csv = open(await (await dl2.value).path(), encoding='utf-8').read()
     R['ok_i_respaldo_sin_id_ni_llave'] = len(arch) > 200 and 'Tarjeta Tres' in arch and cid not in arch and (llave or 'x') not in arch and cid not in csv and (llave or 'x') not in csv
     sj = await pg.evaluate("JSON.stringify(S)")
@@ -613,7 +620,7 @@ async def caso_quitar(b, R):
     await T.pg.evaluate("closeSheet(true);shSettings()"); await T.pg.wait_for_timeout(350)
     fila = await T.boton(TX['cal_off'][0])
     if not await fila.count():
-        await T.pg.evaluate("closeSheet(true);shSettings();shMore()"); await T.pg.wait_for_timeout(350)
+        await T.pg.evaluate(MAS); await T.pg.wait_for_timeout(350)
         fila = await T.boton(TX['cal_off'][0])
     if not await fila.count():   # una fila puede no ser <button>: se busca por texto
         fila = T.pg.locator('#sheet').get_by_text(TX['cal_off'][0], exact=True)
@@ -643,7 +650,7 @@ async def quitar(T, confirmar=True):
     await T.pg.evaluate("closeSheet(true);shSettings()"); await T.pg.wait_for_timeout(350)
     fila = await T.boton(TX['cal_off'][0])
     if not await fila.count():
-        await T.pg.evaluate("closeSheet(true);shSettings();shMore()"); await T.pg.wait_for_timeout(350)
+        await T.pg.evaluate(MAS); await T.pg.wait_for_timeout(350)
         fila = await T.boton(TX['cal_off'][0])
     if not await fila.count():
         fila = T.pg.locator('#sheet').get_by_text(TX['cal_off'][0], exact=True)
@@ -858,8 +865,8 @@ async def caso_cancelar_en_subida(b, R):
 
 
 async def borrar_todo(T):
-    await T.pg.evaluate("closeSheet(true);shSettings();shMore()"); await T.pg.wait_for_timeout(350)
-    await T.pg.locator('#sheet [data-action=reset]').click(); await T.pg.wait_for_timeout(400)
+    await T.pg.evaluate(MAS); await T.pg.wait_for_timeout(350)
+    await T.pg.locator('#sheet [data-action=reset], #view .aj-grupo [data-action=reset]').first.click(); await T.pg.wait_for_timeout(400)
     await T.pg.click('#confirmYes'); await T.pg.wait_for_timeout(1500)
 
 
