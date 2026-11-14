@@ -816,6 +816,6 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 23:54:42Z (cmsg_0133ZathTTJuAGqCPyYETvPGFu2HvAyoEMFFzxfLa1VKb3): «Sí, esperemos a que esté lista, porque no tiene sentido que la subas si está incompleta. Yo pensé que la ibas a subir porque ya estaba completo, pero cuando nos dimos cuenta que había un punto ciego, no hay sentido. Y qué señor punto ciego, la verdad.» (P127: se anula la subida de la v8 de las 21:30Z; sube solo completa).
 
 ## 14 nov
-- 00:28:25Z (tarjeta, relayada por la directora): «La h es la puerta», página dos de «Tus horas» (P134).
+- 00:28:25Z (tarjeta cmsg_0133ZathTTJuAGqCPyYETvPG26ZF5tYkbZLYwSsZ71Xdup, relayada por la directora): «La h es la puerta», página dos de «Tus horas» (P134).
 - 00:28:38Z (cmsg_0133ZathTTJuAGqCPyYETvPG81rmXqd47WwvpvYjJ1q586): «La de la puerta estuvo asombrosa. Esos son el tipo de riesgos que yo quiero que tomemos. Hay que innovar. Y lo estás haciendo perfecto.»
 - 00:29:10Z (cmsg_0133ZathTTJuAGqCPyYETvPG1CMvmxFbovEGv73X3eKVqs): «Riesgo/innovación» (criterio de Wil para la v8: entre lo seguro y lo arriesgado bien hecho, lo arriesgado).
