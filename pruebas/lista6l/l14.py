@@ -19,8 +19,14 @@ async def caso(nueva):
     await agregar_deuda(pg, 'Tarjeta', '80000', '5000', '30', '10')
     filas = dict(await filas_deudas(pg))
     R['filas'] = filas
-    R['ok_fila_faltan'] = filas.get('Faltan de anotar') == '₡4,000 al mes · 20% · toca pagar el 15'
-    R['ok_fila_tarjeta_sigue'] = filas.get('Tarjeta') == 'mínimo ₡5,000 · 30% · toca pagar el 10'
+    # v8 (spec 6v8.1 fila 31): en «El camino a casa» la línea de cada parada es la de «Cuánto va a cada deuda este mes» con «Este mes {amt}» delante
+    # (la tasa sale de la lista); «Faltan de anotar» sigue sin palabra y Tarjeta sigue diciendo «mínimo»
+    if await pg.locator('#view .rc-ruta small.rc-linea-chica').count():
+        R['ok_fila_faltan'] = filas.get('Faltan de anotar') == 'Este mes ₡4,000 · toca pagar el 15'
+        R['ok_fila_tarjeta_sigue'] = filas.get('Tarjeta') == 'Este mes ₡16,000 · mínimo ₡5,000 + ₡11,000 · toca pagar el 10'
+    else:
+        R['ok_fila_faltan'] = filas.get('Faltan de anotar') == '₡4,000 al mes · 20% · toca pagar el 15'
+        R['ok_fila_tarjeta_sigue'] = filas.get('Tarjeta') == 'mínimo ₡5,000 · 30% · toca pagar el 10'
     rep = dict(await filas_plan(pg))
     R['cuanto_va'] = rep
     fr = rep.get('Faltan de anotar') or ''

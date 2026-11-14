@@ -185,9 +185,13 @@ async def filas_deudas(pg):
     que hay; si Deudas no abre en la lista (en_lista), no devuelve filas."""
     if not await en_lista(pg):
         return []
+    # v8 (spec 6v8.1 fila 31): en «El camino a casa» cada parada lleva el nombre en span.rc-nombre y su línea chica visible es la de «Cuánto va a cada
+    # deuda este mes», copiada («Este mes ₡N · …», small.rc-linea-chica); la línea vieja (con la tasa, que sale de la lista) queda con .rc-fuera.
+    # Se lee la visible y, en el camino, por textContent (el «·» de K101 se esconde o no según el ancho; el texto es el mismo). Sin camino, como antes
     return await pg.evaluate("""()=>[...document.querySelectorAll('#view .row-btn')].map(b=>{const n=b.querySelector('.name');if(!n)return null;
-      const s=n.querySelector('small');const nm=[...n.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('').trim();
-      return [nm,s?s.innerText.replace(/\\s+/g,' ').replace(/\\u00a0/g,' ').trim():'']}).filter(Boolean)""")
+      const rn=n.querySelector(':scope>.rc-nombre');const s=n.querySelector('small:not(.rc-fuera)');
+      const nm=rn?rn.textContent.trim():[...n.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('').trim();
+      return [nm,s?(s.classList.contains('rc-linea-chica')?s.textContent:s.innerText).replace(/\\s+/g,' ').replace(/\\u00a0/g,' ').trim():'']}).filter(Boolean)""")
 
 
 async def fila_de(pg, nombre):
@@ -206,10 +210,11 @@ async def filas_plan(pg):
 
 
 async def desglose_plan(pg):
-    """Tu plan en Deudas: las filas del desglose (rótulo y monto), p. ej. [['Tus pagos','₡150,000'],['Lo de más','₡0'],...]."""
+    """Tu plan en Deudas: las filas del desglose (rótulo y monto), p. ej. [['Tus pagos','₡150,000'],['Lo de más','₡0'],...].
+    v8 (spec 6v8.1 fila 31): con camino «Al mes, en total» sale (.rc-fuera): solo se leen las filas que quedan."""
     await ir(pg, 'debts')
     return await pg.evaluate("""()=>{const c=document.getElementById('planCard');if(!c)return [];const r=c.querySelector('.receipt,.brk');if(!r)return [];
-      return [...r.children].map(x=>[...x.children].map(y=>y.innerText.replace(/\\s+/g,' ').replace(/\\u00a0/g,' ').trim()).filter(Boolean)).filter(x=>x.length)}""")
+      return [...r.children].filter(x=>!x.classList.contains('rc-fuera')).map(x=>[...x.children].map(y=>y.innerText.replace(/\\s+/g,' ').replace(/\\u00a0/g,' ').trim()).filter(Boolean)).filter(x=>x.length)}""")
 
 
 async def boton_texto(pg, texto, dentro='#view'):
@@ -369,7 +374,10 @@ async def plan_card(pg):
     """Deudas: el texto de la tarjeta «Tu plan» y, aparte, la línea del orden (la que empieza con «Primero…») y la de los dos órdenes."""
     await ir(pg, 'debts')
     return await pg.evaluate("""()=>{const c=document.getElementById('planCard');if(!c)return null;const n=s=>(s||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim();
-      const ps=[...c.querySelectorAll('p')].map(p=>n(p.innerText));return {todo:n(c.innerText),parrafos:ps}}""")
+      const ps=[...c.querySelectorAll('p')].map(p=>n(p.innerText));
+      const pf=c.querySelector('#planHead>p.body.rc-fuera');
+      return {todo:n(c.innerText),parrafos:ps,pagas_fuera:document.querySelector('#view .rc-ruta')&&pf?n(pf.textContent):null}}""")
+    # v8 (spec 6v8.1 fila 31): pagas_fuera es el párrafo «Pagás…», que el camino quita a propósito (.rc-fuera, «Salen»); sin camino, None
 
 
 # v7.61 (spec cierre de v7.60, punto 9): Tu plan (Deudas) ya no explica por qué va primero una deuda: dice «Lo de más va a {name}.» (solo con lo de más, varias deudas y no solo compras a cuotas),
@@ -396,7 +404,16 @@ async def orden_oculto(pg):
 async def linea_orden(pg):
     """Deudas › Tu plan: el texto de #planOrder (lo que hace el plan)."""
     await ir(pg, 'debts')
-    return await pg.evaluate("""()=>((document.getElementById('planOrder')||{}).innerText||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim()""")
+    # v8 (spec 6v8.1 fila 31): con «El camino a casa», «Lo de más va a X.» queda en #planOrder dentro de span.rc-fuera.rc-va-a (lo dice la parada
+    # resaltada, que orden_dice mira aparte): se lee el textContent entero. Sin camino, innerText como antes
+    return await pg.evaluate("""()=>{const e=document.getElementById('planOrder');if(!e)return '';const rc=!!document.querySelector('#view .rc-ruta');
+      return ((rc?e.textContent:e.innerText)||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim()}""")
+
+
+async def paradas_resaltadas(pg):
+    """v8 (spec 6v8.1 fila 31): los nombres de las paradas resaltadas (.rc-va) del camino; None si no hay camino."""
+    return await pg.evaluate("""()=>{const r=document.querySelector('#view .rc-ruta');if(!r)return null;
+      return [...r.querySelectorAll('.rc-va')].filter(x=>x.getClientRects().length).map(x=>((x.querySelector('.rc-nombre')||x.querySelector('.name')||x).textContent||'').replace(/\\s+/g,' ').trim())}""")
 
 
 async def orden_dice(pg, nombre, cuotas=False, lang='es'):
@@ -407,6 +424,10 @@ async def orden_dice(pg, nombre, cuotas=False, lang='es'):
     fin = ('Terminás todo este mes.' if n == 0 else 'Terminás todo en 1 mes.' if n == 1 else f'Terminás todo en unos {n} meses.') if es else ('Everything is paid this month.' if n == 0 else 'Everything is paid in 1 month.' if n == 1 else f'Everything is paid in about {n} months.')
     nota = ' Tus compras a cuotas no cobran intereses: se terminan solas, con su cuota.' if es else ' Your installment purchases charge no interest: they end on their own, with their installment.'
     quiero = ((f'Lo de más va a {nombre}. ' if es else f'What you add on top goes to {nombre}. ') if nombre else '') + fin + (nota if cuotas else '')
+    # v8 (spec 6v8.1 fila 31): con camino, «Lo de más va a {nombre}» se ve en la parada resaltada: tiene que ser esa deuda (sin nombre: ninguna)
+    va = await paradas_resaltadas(pg)
+    if va is not None and va != ([nombre] if nombre else []):
+        return False
     return await linea_orden(pg) == quiero
 
 
@@ -422,7 +443,8 @@ async def camino(pg, m):
 async def abrir_deuda_por_nombre(pg, nombre):
     """Deudas: toca la fila de la lista de la deuda que se llama así (abre su hoja). v7.114 · spec 6bq.5b 1: ya no hay tarjeta de carrusel que tocar."""
     await ir(pg, 'debts')
-    ok = await pg.evaluate("""(nm)=>{const txt=n=>[...n.childNodes].filter(y=>y.nodeType===3).map(y=>y.textContent).join('').trim();
+    # v8 (spec 6v8.1 fila 31): en el camino el nombre de la parada va en span.rc-nombre
+    ok = await pg.evaluate("""(nm)=>{const txt=n=>{const r=n.querySelector(':scope>.rc-nombre');return r?r.textContent.trim():[...n.childNodes].filter(y=>y.nodeType===3).map(y=>y.textContent).join('').trim()};
       const b=[...document.querySelectorAll('#view .row-btn')].find(x=>{const n=x.querySelector('.name');return n&&txt(n)===nm});
       if(b){b.setAttribute('data-l6l','1');return true}return false}""", nombre)
     if ok:

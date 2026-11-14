@@ -295,6 +295,14 @@ async def plan_orden(pg):
     return limpio(await pg.evaluate("(document.getElementById('planOrder')||{}).innerText||''"))
 
 
+async def plan_va(pg):
+    """spec 6v8.1 fila 31: «Lo de más va a X.» sale de #planOrder (queda escondida en span.rc-fuera.rc-va-a) y lo dice la parada resaltada del camino
+       (.rc-va, la de moreTo()). None si no hay camino (la app de antes); si no, los nombres visibles de las paradas resaltadas."""
+    return await pg.evaluate("""()=>{if(!document.querySelector('#view .rc-ruta'))return null;
+      return [...document.querySelectorAll('#view .rc-ruta .rc-va .rc-nombre')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden')
+        .map(e=>e.innerText.replace(/\\s+/g,' ').trim())}""")
+
+
 async def t1e(nueva):
     """T1 (plan_aval con 11b): avalancha con empate arriba (Ahorro ₡100,000 y Banco ₡500,000, las dos al 30 %; Tienda ₡50,000 al 10 %): los órdenes
        difieren, y Tu plan NO dice «la que cobra más intereses» (no es cierto que sea una sola). Sigue diciendo por cuál empieza."""
@@ -305,7 +313,8 @@ async def t1e(nueva):
     R['ok_ordenes_distintos'] = R['info_ordenes'][0] != R['info_ordenes'][1]
     R['orden'] = await plan_orden(pg)
     R['ok_no_dice_cobra_mas_intereses'] = 'cobra más intereses' not in R['orden'] and 'la más cara' not in R['orden']
-    R['ok_nombra_la_primera'] = 'Ahorro' in R['orden']
+    R['info_va'] = va = await plan_va(pg)   # spec 6v8.1 fila 31: con el camino, la que recibe lo de más la nombra la parada resaltada
+    R['ok_nombra_la_primera'] = ('Ahorro' in R['orden']) if va is None else (va == ['Ahorro'] and 'Lo de más va a' not in R['orden'])
     # crítica: caer en plan_snow dice «Primero Ahorro, la más pequeña», que es falso (Tienda, ₡50,000, es más pequeña). Regla 10: nada falso en su lugar.
     R['ok_no_dice_la_mas_pequena'] = 'la más pequeña' not in R['orden']
     R['errores'] = errs; await ctx.close(); return R
@@ -352,7 +361,8 @@ async def t1f(nueva):
     ctx, pg, errs = await nueva(); R = {}
     await inyectar(pg, estado(DOS, budget=60000, method='avalanche'))
     R['orden'] = await plan_orden(pg)
-    R['ok_dice_cobra_mas_intereses'] = R['orden'] == 'Lo de más va a Tarjeta. Terminás todo en unos 12 meses.' and 'cobra más intereses' not in R['orden'] and 'Primero' not in R['orden']   # v7.113 (spec 6bl.3): los meses son de calendario, N = m − 1 + sh; el mismo plan de 13 meses decía 13 en la v7.112 y ahora 12. v7.61 (spec cierre de v7.60, punto 9): antes «Tarjeta» y «cobra más intereses» tenían que estar
+    R['info_va'] = va = await plan_va(pg)   # spec 6v8.1 fila 31: «Lo de más va a Tarjeta.» sale; la parada resaltada es Tarjeta y #planOrder dice solo «Terminás…»
+    R['ok_dice_cobra_mas_intereses'] = (R['orden'] == 'Lo de más va a Tarjeta. Terminás todo en unos 12 meses.' if va is None else (va == ['Tarjeta'] and R['orden'] == 'Terminás todo en unos 12 meses.')) and 'cobra más intereses' not in R['orden'] and 'Primero' not in R['orden']   # v7.113 (spec 6bl.3): los meses son de calendario, N = m − 1 + sh; el mismo plan de 13 meses decía 13 en la v7.112 y ahora 12. v7.61 (spec cierre de v7.60, punto 9): antes «Tarjeta» y «cobra más intereses» tenían que estar
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -740,7 +750,8 @@ async def q1b(nueva):
     for m in ('snowball', 'avalanche'):
         await pg.evaluate(f"S.method='{m}';save(true);render()"); await esperar(pg, 400)
         o = await plan_orden(pg); R['info_orden_' + m] = o
-        R['ok_tu_plan_empieza_por_tarjeta_' + m] = o.startswith('Primero Tarjeta') or ('Tarjeta' in o and FALTA not in o)
+        va = await plan_va(pg); R['info_va_' + m] = va   # spec 6v8.1 fila 31: con el camino, lo dice la parada resaltada (la de moreTo())
+        R['ok_tu_plan_empieza_por_tarjeta_' + m] = (o.startswith('Primero Tarjeta') or ('Tarjeta' in o and FALTA not in o)) if va is None else (va == ['Tarjeta'] and FALTA not in o)
         R['info_tu_plan_dice_la_mas_pequena_' + m] = 'Tarjeta, la más pequeña' in o   # falso con «Faltan de anotar» en ₡20,000: decisión de Wilmer
     R['errores'] = errs; await ctx.close(); return R
 

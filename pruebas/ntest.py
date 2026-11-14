@@ -40,7 +40,13 @@ async def lista_resta(pg):
 async def pagos_del_plan(pg):
     """Las filas «Cuánto va a cada deuda este mes» de Deudas y la línea «Suman ₡N»."""
     await ir(pg, 'debts')
-    return await pg.evaluate("""(()=>{const v=document.getElementById('view').innerText.replace(/\\s+/g,' ');const m=v.match(/Suman ₡([\\d,]+)/);return {suman:m?+m[1].replace(/,/g,''):null,texto:v.slice(v.indexOf('CUÁNTO VA A CADA DEUDA'),v.indexOf('CUÁNTO VA A CADA DEUDA')+260)}})()""")
+    # v8 (spec 6v8.1 fila 31): con «El camino a casa» el bloque «Cuánto va a cada deuda este mes» y su nota «Suman…» salen (escondidos con .rc-fuera);
+    # lo que va a cada deuda se ve en la línea «Este mes ₡N» de cada parada: «suman» es la suma de esas cifras visibles. Sin camino, como antes
+    return await pg.evaluate("""(()=>{const v=document.getElementById('view').innerText.replace(/\\s+/g,' ');
+      const rc=document.querySelector('#view .rc-ruta');
+      if(rc){const xs=[...rc.querySelectorAll('.rc-este-mes strong')].filter(e=>e.getClientRects().length).map(e=>e.textContent.replace(/\\D/g,''));
+        return {suman:xs.length?xs.reduce((a,b)=>a+(+b),0):null,texto:'camino: '+[...rc.querySelectorAll('.rc-este-mes')].filter(e=>e.getClientRects().length).map(e=>e.textContent.replace(/\\s+/g,' ').trim()).join(' | ')}}
+      const m=v.match(/Suman ₡([\\d,]+)/);return {suman:m?+m[1].replace(/,/g,''):null,texto:v.slice(v.indexOf('CUÁNTO VA A CADA DEUDA'),v.indexOf('CUÁNTO VA A CADA DEUDA')+260)}})()""")
 
 
 # ------------------------------------------------------------------------------------------------------------------------------
