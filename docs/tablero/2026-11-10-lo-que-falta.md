@@ -1,6 +1,6 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 47 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 49 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: esperan tu prueba en el cel.
@@ -13,6 +13,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 - P145: tres «Anotar» en Tu plata (16:24Z; comprobar primero con la fila 35). P146: centrar el botón «Anotar lo básico» del ahorro en ₡0 (16:24Z). Los dos los ve Diseño el lunes.
 - P147: rediseñar la pantalla «Presupuesto PRO» para la beta (16:32Z), Diseño el lunes. Falta decidir si nombra los escenarios, que llegan después de la beta.
 - K104 y K105 (15 nov, Revisión): dos errores de la v7.116 en el aviso «pagás todas tus deudas de una vez» (faltan ₡8,240; llegan ₡52,000 de ₡152,000). App.
+- P149: el seguro del doble toque también frena «No, me falta pagar» (16 nov, «A»). K106: el punto de «Tu lista» sale blanco, ¿error? Los dos, constructor v8.
 - Matemática congelada hasta la beta (P142, 16:20Z): ninguna fórmula nueva sin tu sí; los arreglos sí entran. Siguen en curso: montos enteros, el saldo que baja dos veces, «Por día», los porcentajes de Tu plata, las horas 40/173 y los dólares guardados como colones.
 - Fecha: del 25 al 27 nov, con todas las pantallas pulidas y la matemática de confianza (Wil, 16:17Z; P127). Hoy y Progreso rediseñados entran (lectura de la directora).
 - La v8 está armada sobre la v7.114: no trae los arreglos de la v7.115 ni de la v7.116. Pasarlos lo hace App (directora, 07:38Z): empieza cuando suba la v7.116, en la rama `claude/v8-port-v7116`, y antes manda un plan (Revisión, 07:35Z). Comprobado en git: la v8 contiene la v7.114 y no la v7.115; al juntarla con la v7.116 chocan 9 archivos (`app/index.html`, `app/sw.js` y 7 pruebas).
