@@ -60,13 +60,21 @@ const CORRER = async tb => {
   }
   try { if (typeof endTour === 'function' && tourI >= 0) endTour(false); } catch (e) {}
   const ac = document.querySelector('#view .cr-accesos'); // 6v8.1 fila 4: lo que pasó a los accesos redondos de Hoy no cuenta como perdido
-  const acT = ac ? ac.innerText.toLowerCase().replace(/\s+/g, ' ') : ''; const rc = !!document.querySelector('#view .rc-ruta'); pasos.forEach(p => { p.ac = acT; p.rc = rc; });
+  // 6v8.1 fila 38 a («Hoy ordenado», Wil 16 nov 21:33:40Z): «Ver los N pagos del mes» deja el acceso redondo y es la primera fila del bloque de las horas
+  // (#hoyCajitas .h38-mes): su texto se perdona igual que el de los accesos, y solo si la fila está ahí
+  const mes = document.querySelector('#view #hoyCajitas > .h38-mes');
+  const acT = ((ac ? ac.innerText : '') + ' ' + (mes ? mes.innerText : '')).toLowerCase().replace(/\s+/g, ' ').trim(); const rc = !!document.querySelector('#view .rc-ruta'); pasos.forEach(p => { p.ac = acT; p.rc = rc; });
   return pasos;
 };
 
 // 6v8.1 fila 31 («El camino a casa», Wil 14 nov 02:15:37Z): en Deudas salen «Al mes, en total», el párrafo «Pagás…», la frase
 // «Lo de más va a …» y la tasa de cada deuda en la lista. Solo se perdonan esos, solo en su paso, solo si el camino está, y en la
 // lista el renglón tiene que seguir entero sin la tasa (si falta otra cosa, falla).
+// 6v8.1 fila 38 b («Tocaba pagar», Wil 16 nov 21:33:54Z): con el día ya pasado, «Toca pagar el {date}.» pasa a «Tocaba pagar el {date}.» (EN «It was due on {date}.»);
+// se perdona solo en el paso de «Ya pagué» y solo si la misma fecha está con la frase nueva
+const TOCABA = (tb, t, s, txt) => { if (tb !== 'today' || t !== 'ct_today2_t') return false;
+  let m = /^toca pagar el (.+)$/.exec(s); if (m) return txt.includes('tocaba pagar el ' + m[1]);
+  m = /^due on (.+)$/.exec(s); return !!m && txt.includes('it was due on ' + m[1]); };
 const CAMINO_SALE = (tb, t, s, todo, rc, txt, txt7) => { if (tb !== 'debts' || !rc) return false;
   // la etiqueta «Esto pagás / al mes» (6l J) sigue a la derecha del número; con la tarjeta del camino el texto sale en otro renglón: el mismo texto, partido distinto
   if (t === 'ct_debts1_t' && txt.some((a, i) => i + 1 < txt.length && a + txt[i + 1] === s)) return true;
@@ -97,7 +105,7 @@ const CAMINO_SALE = (tb, t, s, todo, rc, txt, txt7) => { if (tb !== 'debts' || !
       for (const t of t8) if (!t7.includes(t)) f.push('paso nuevo: ' + t);
       if (t7.join() === t8.join() || !f.length) { if (t7.filter(t => t8.includes(t)).join() !== t8.filter(t => t7.includes(t)).join()) f.push('otro orden: ' + t8.join(' > ')); }
       // lo que la v7 ilumina en un paso tiene que estar dentro de lo que la versión nueva ilumina en ese paso (sin mayúsculas)
-      for (const p of c8) { const q = c7.find(x => x.t === p.t); if (!q) continue; const todo = p.txt.join(' '); const falta = q.txt.filter(s => !p.txt.includes(s) && !todo.includes(s) && !(p.ac && p.ac.includes(s)) && !(p.mn && p.mn.includes(s)) && !CAMINO_SALE(tb, p.t, s, todo, p.rc, p.txt, q.txt));
+      for (const p of c8) { const q = c7.find(x => x.t === p.t); if (!q) continue; const todo = p.txt.join(' '); const falta = q.txt.filter(s => !p.txt.includes(s) && !todo.includes(s) && !(p.ac && p.ac.includes(s)) && !(p.mn && p.mn.includes(s)) && !CAMINO_SALE(tb, p.t, s, todo, p.rc, p.txt, q.txt) && !TOCABA(tb, p.t, s, p.txt));
         // p.mn: Tu plata, paso «Lo que te queda» (diseño, 13 nov 00:30Z, opción a): ilumina la franja con el monto; «Por día» y «Hasta tu
         // día de pago» siguen en #mnTop, justo debajo, sin iluminar. Es una diferencia anotada para que Wilmer la vea con la familia del recorrido.
         if (falta.length) f.push(`paso ${p.t}: ilumina sin ${falta.slice(0, 4).map(s => '«' + s.slice(0, 40) + '»').join(', ')}`); }
