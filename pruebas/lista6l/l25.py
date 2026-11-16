@@ -16,7 +16,7 @@ DEUDAS = [dict(tipo='card', nombre='Tarjeta Popular', saldo=230000, tasa=None, m
 
 async def caso(nueva):
     R = {}
-    ctx, pg, errs = await nueva(reloj='2026-10-02T10:00:00-06:00', reducir=True)
+    ctx, pg, errs = await nueva(reloj='2026-10-02T10:00:00-06:00', reducir=True, init="Object.defineProperty(window,'__v8DobleClic',{get:()=>false,set:()=>{},configurable:true});")  # v8 (6v8.19): seguro del doble clic apagado; esta prueba guarda más rápido que una persona y el seguro lo prueban v8/dobleclic.cjs y v8/pagomedias.cjs
     await bienvenida(pg, '100000', '50000', '900000')
     R['ok_llego_al_paso_4'] = await al_paso4(pg, DEUDAS)
     p4 = await txt(pg, '.wiz'); R['paso4'] = p4

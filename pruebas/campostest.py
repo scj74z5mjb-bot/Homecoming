@@ -13,7 +13,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
     async def nueva(W=390,H=844,clock='2026-09-30T10:00:00-06:00'):
-      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,locale='es-CR'); await ctx.add_init_script("window.HC_RESPALDO=true"); pg=await ctx.new_page(); errs=[]  # v7.62 · U1: respaldo encendido (pegar la clave)
+      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,locale='es-CR'); await ctx.add_init_script("window.HC_RESPALDO=true;Object.defineProperty(window,'__v8DobleClic',{get:()=>false,set:()=>{},configurable:true});"); pg=await ctx.new_page(); errs=[]  # v7.62 · U1: respaldo encendido (pegar la clave). v8 (6v8.19): seguro del doble clic apagado; a9 guarda dos deudas más rápido que una persona; el seguro lo prueban v8/dobleclic.cjs y v8/pagomedias.cjs
       await pg.clock.install(time=clock)
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
@@ -282,9 +282,13 @@ async def main():
       allerr+=errs; await ctx.close()
 
     # a14 · el día de pago con decimales se redondea igual en todas partes (R8-05)
+    # v8 · spec 6v8.23: el día de pago es una lista de 1 a 31 y ya no se puede escribir «15,5». Queda lo que se puede romper: el día elegido (16) es el
+    # mismo en lo guardado, en el próximo pago y en el calendario. Un día con decimales que llegue de un archivo no se prueba aquí.
     if quiero('a14'):
       ctx,pg,errs=await nueva(); await ejemplo(pg)
-      await pg.evaluate("shSettings('sPay')"); await pg.wait_for_timeout(300); await pg.select_option('#sPay','15,5'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300)
+      await pg.evaluate("shSettings('sPay')"); await pg.wait_for_timeout(300)
+      assert await pg.evaluate("[...document.getElementById('sPay').options].filter(o=>o.value).map(o=>+o.value).join()")==','.join(str(d) for d in range(1,32))
+      await pg.select_option('#sPay','16'); await pg.click('[data-action=set-save]'); await pg.wait_for_timeout(300)
       R['a14']=await pg.evaluate("[S.payday,paydays().next.getDate(),/DTSTART:\\d{6}16T080000/.test(remindersICS()||'')]")
       assert R['a14'][0]==16 and R['a14'][1]==16 and R['a14'][2],R['a14']
       allerr+=errs; await ctx.close()

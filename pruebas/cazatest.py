@@ -572,10 +572,14 @@ async def op_wiz(pg, e, M):
     w5 = await wiz_read(pg)
     if w5['step'] != 5:
         e.D('paso5_no', step=w5['step']); await pg.evaluate("wiz=null;render()"); return
-    if not w5['finish'] and not [d for d in W if d['balance'] > .005]:
-        # todas en cero: el paso 5 dice que no hay plan que armar (sin botón) y se sale sin guardar (cierre de la revisión de v7.55: era una diferencia del arnés)
+    if not [d for d in W if d['balance'] > .005]:
+        # todas en cero: el paso 5 dice que no hay plan que armar y se sale sin guardar (cierre de la revisión de v7.55: era una diferencia del arnés)
+        # v8 · spec 6v8.13: ese paso trae ahora un solo botón, «Listo» (wiz-finish); antes no tenía ninguno. Se exige que diga «Listo» y se sale igual que antes
         if 'ya están en cero' not in w5['text']:
             e.D('paso5_todo_en_cero', text=w5['text'][:400])
+        bl = await pg.evaluate("[...document.querySelectorAll('#view [data-action=wiz-finish]')].map(b=>b.textContent.trim())")
+        if bl != ['Listo']:
+            e.D('paso5_cero_sin_listo', app=bl)
         e.L("  paso 5: todas en cero, no hay plan; salir")
         await pg.evaluate("wiz=null;render()"); return
     if not w5['finish']:
@@ -727,6 +731,7 @@ async def scenario(b, url, seed):
     e = Esc(seed)
     r = e.r
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}, locale='es-CR', service_workers='block')
+    await ctx.add_init_script("Object.defineProperty(window,'__v8DobleClic',{get:()=>false,set:()=>{},configurable:true});")  # v8 (6v8.19): seguro del doble clic apagado; esta prueba guarda más rápido que una persona y el seguro lo prueban v8/dobleclic.cjs y v8/pagomedias.cjs
     pg = await ctx.new_page()
     errs = []
     pg.on('pageerror', lambda x: errs.append(str(x)))
@@ -821,6 +826,7 @@ K2A_EXTRA = [('agregar', 50000, 3529), ('extra', 3000, 3000), ('pago', 2000, 300
 async def scenario_k2a_extra(b, url):
     e = Esc('k2a-extra')
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}, locale='es-CR', service_workers='block')
+    await ctx.add_init_script("Object.defineProperty(window,'__v8DobleClic',{get:()=>false,set:()=>{},configurable:true});")  # v8 (6v8.19): seguro del doble clic apagado; esta prueba guarda más rápido que una persona y el seguro lo prueban v8/dobleclic.cjs y v8/pagomedias.cjs
     pg = await ctx.new_page()
     errs = []
     pg.on('pageerror', lambda x: errs.append(str(x)))

@@ -15,7 +15,7 @@ async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME)
     async def nueva(W=390,H=844,clock='2026-10-02T10:00:00-06:00',locale='es-CR'):
-      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,locale=locale); await ctx.add_init_script("window.HC_RESPALDO=true"); pg=await ctx.new_page(); errs=[]  # v7.62 · U1: respaldo encendido
+      ctx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,locale=locale); await ctx.add_init_script("window.HC_RESPALDO=true;Object.defineProperty(window,'__v8DobleClic',{get:()=>false,set:()=>{},configurable:true});"); pg=await ctx.new_page(); errs=[]  # v7.62 · U1: respaldo encendido. v8 (6v8.19): seguro del doble clic apagado; toca «Agregar» dos veces en menos de 700 ms; el seguro lo prueban v8/dobleclic.cjs y v8/pagomedias.cjs
       await pg.clock.install(time=clock)
       pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
       await pg.goto(APP); await pg.wait_for_timeout(400); return ctx,pg,errs
