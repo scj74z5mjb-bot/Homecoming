@@ -4,7 +4,7 @@
 //  · cuota ₡215,000: póliza ₡300,000 → aviso y nada cambia; ₡215,000 → aviso (igual no es menos); ₡214,999 → se guarda tal cual;
 //  · bajar la cuota por debajo de la póliza guardada → aviso; guardar sin tocar una póliza ≥ cuota que ya estaba → nada cambia y sin aviso;
 //  · póliza vacía → se guarda sin póliza; un error de antes (sin tasa) sale primero; ya no está el aviso gris de antes (prov_recorte);
-//  · español e inglés con el texto aprobado (6bu.11), 390 y 320 px sin salirse.
+//  · español con el texto aprobado (6bu.11) e inglés con «installment» (Wil 16 nov 21:31:36Z, «Sí, con installment»), 390 y 320 px sin salirse.
 // Escrita antes de la capa: con la app del recorte (capa 31 de K108) falla. Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/poliza-cuota.cjs
 // APP= otra index.html · MUTANTE=1 apaga la capa (window.__v8PolizaCuota=false; tiene que fallar)
 const { chromium } = require('playwright');
@@ -13,7 +13,7 @@ const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.ht
 const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const fallas = []; let casos = 0;
 const ok = (c, m) => { casos++; if (!c) fallas.push(m); };
-const TXT = { es: 'La póliza tiene que ser menos que la cuota.', en: 'Insurance must be less than the payment.' };   // 6bu.11, aprobados por Wil
+const TXT = { es: 'La póliza tiene que ser menos que la cuota.', en: 'Insurance must be less than the installment.' };   // 6bu.11 y 16 nov 21:31:36Z, aprobados por Wil
 const CUOTA = 215000;
 const deuda = (min, ins) => ({ id: 'p', name: 'Préstamo', type: 'loan', balance: 5000000, apr: 24, min, ins, due: 5, b0: 5000000 });
 

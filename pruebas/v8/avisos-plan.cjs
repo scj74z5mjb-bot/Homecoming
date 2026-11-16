@@ -2,7 +2,8 @@
 //  · póliza mayor que la cuota, cuando el plan no termina: una línea por préstamo (plan_poliza), con el nombre escapado;
 //  · más de 1200 meses (el tope del motor), cuando el pago cubre mínimos, intereses y pólizas: plan_tope_min sin lo de más (la frase de arriba ya
 //    dice «Si algún mes podés pagar más…»), plan_tope con lo de más (Wil 20:44:20Z, «Según el caso»).
-//  · textos de Wil (20:44:20Z y 20:44:23Z): el español es final y va sin data-provisional; el inglés espera su sí y va con data-provisional="1".
+//  · con solo compras a cuotas, siempre plan_tope_min (Wil 16 nov 21:31:54Z, «Sí, siempre la corta»: lo de más nunca va a una compra a cuotas);
+//  · textos de Wil (20:44:20Z y 20:44:23Z), los dos idiomas finales (inglés: 21:31:36Z, «Sí, con installment»): ninguna línea con data-provisional.
 // Controles: póliza igual a la cuota, pago que sí termina, 1200 meses justos. Español e inglés. Escrita antes de la capa 30: con la app sin la capa falla.
 // Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/avisos-plan.cjs   · APP= otra index.html · MUTANTE=1 apaga la capa (tiene que fallar)
 const { chromium } = require('playwright');
@@ -20,6 +21,8 @@ const TXT = {   // spec 6v8.24, letra por letra
 // la frase de arriba sin lo de más (plan_budget_min): con ella, el aviso del tope no repite «si pagás más»
 const ARRIBA = { es: 'Si algún mes podés pagar más, vas a terminar antes.', en: 'If some month you can pay more, you will finish sooner.' };
 const prest = (balance, apr, min, ins) => [{ id: 'p', name: NOM, type: 'loan', balance, apr, min, ins, due: 5, b0: balance }];
+const cuota = (balance, min) => [{ id: 'c', name: NOM, type: 'cuotas', balance, apr: 0, min, ins: 0, due: 5, b0: balance }];
+const PROMETE = { es: 'Si pagás más', en: 'If you pay more' };   // la frase larga: con solo compras a cuotas sería falsa
 const CASOS = [   // [nombre, deudas, pago, avisos que tienen que salir]
   ['poliza_mayor_no_termina', prest(100000, 24, 3000, 5000), 3000, ['poliza']],
   ['poliza_mayor_pago_5000', prest(100000, 24, 3000, 5000), 5000, ['poliza']],
@@ -30,12 +33,16 @@ const CASOS = [   // [nombre, deudas, pago, avisos que tienen que salir]
   ['control_1200_meses_justos', prest(120000, 0, 100, 0), 100, []],
   ['tope_1201_meses_sin_lo_de_mas', prest(120100, 0, 100, 0), 100, ['tope_min']],
   ['tope_1201_meses_con_lo_de_mas', prest(132110, 0, 100, 0), 110, ['tope']],
-  ['control_plan_normal', prest(100000, 24, 10000, 0), 10000, []] ];
+  ['control_plan_normal', prest(100000, 24, 10000, 0), 10000, []],
+  // solo compras a cuotas (Wil 21:31:54Z): ₡100 × 1,300 cuotas; con lo de más o sin él, la corta. La frase de arriba es otra (plan_budget_min_cuo).
+  ['cuotas_1300_sin_lo_de_mas', cuota(130000, 100), 100, ['tope_min'], 'cuo'],
+  ['cuotas_1300_con_lo_de_mas', cuota(130000, 100), 150, ['tope_min'], 'cuo'],
+  ['control_cuotas_1200_justas', cuota(120000, 100), 150, [], 'cuo'] ];
 
 (async () => {
   if (!fs.existsSync(APP)) { console.log('no está ' + APP); process.exit(1); }
   const br = await chromium.launch({ executablePath: CHROME }); const R = {};
-  for (const lang of ['es', 'en']) for (const [nombre, debts, budget, quiero] of CASOS) {
+  for (const lang of ['es', 'en']) for (const [nombre, debts, budget, quiero, cuo] of CASOS) {
     const ctx = await br.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } }); const pg = await ctx.newPage();
     const err = []; pg.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
     await pg.clock.setFixedTime(new Date('2026-11-16T10:00:00-06:00'));
@@ -57,17 +64,18 @@ const CASOS = [   // [nombre, deudas, pago, avisos que tienen que salir]
     L.avisos.forEach(([k, txt, prov, vis], i) => {
       const q = quiero[i] || k;
       ok(txt === TXT[lang][q], `${et}: texto de ${q}: «${txt}», quiero «${TXT[lang][q]}»`);
-      ok(prov === (lang === 'en'), `${et}: ${k} ${lang === 'en' ? 'en inglés sin data-provisional="1" (espera el sí de Wil)' : 'en español con data-provisional (ya es final)'}`);
+      ok(prov === false, `${et}: ${k} con data-provisional (los dos idiomas ya son finales)`);
+      ok(!(cuo && txt.includes(PROMETE[lang])), `${et}: con solo compras a cuotas el aviso promete «${PROMETE[lang]}»`);
       ok(vis, `${et}: ${k} no se ve`);
     });
     // «Según el caso»: la frase corta solo cuando la de arriba ya dice que pagar más termina antes
-    if (quiero.includes('tope_min')) ok(L.arriba.includes(ARRIBA[lang]), `${et}: sin lo de más la frase de arriba no dice «${ARRIBA[lang]}»`);
-    if (quiero.includes('tope')) ok(!L.arriba.includes(ARRIBA[lang]), `${et}: con lo de más la frase de arriba no tenía que decir «${ARRIBA[lang]}»`);
+    if (quiero.includes('tope_min') && !cuo) ok(L.arriba.includes(ARRIBA[lang]), `${et}: sin lo de más la frase de arriba no dice «${ARRIBA[lang]}»`);
+    if (quiero.includes('tope') && !cuo) ok(!L.arriba.includes(ARRIBA[lang]), `${et}: con lo de más la frase de arriba no tenía que decir «${ARRIBA[lang]}»`);
     ok(L.viejas.length === 0, `${et}: siguen las claves provisionales ${L.viejas}`);
     ok(L.afuera === 0, `${et}: avisos fuera de «Tu plan»`); ok(L.b_creada === 0, `${et}: el nombre con HTML creó un <b>`);
     if (quiero.length) ok(L.al_final === true, `${et}: el aviso no va al final de «Tu plan»`);
-    if (nombre.startsWith('tope')) ok(L.es_ok === false, `${et}: control: el motor tenía que dar plan que no termina`);
-    if (nombre === 'control_1200_meses_justos') ok(L.es_ok === true, `${et}: control: con 1200 meses el motor termina`);
+    if (nombre.startsWith('tope') || nombre.startsWith('cuotas')) ok(L.es_ok === false, `${et}: control: el motor tenía que dar plan que no termina`);
+    if (nombre === 'control_1200_meses_justos' || nombre === 'control_cuotas_1200_justas') ok(L.es_ok === true, `${et}: control: con 1200 meses el motor termina`);
     ok(err.length === 0, `${et}: errores de consola ${JSON.stringify(err)}`);
     await ctx.close();
   }
