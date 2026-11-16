@@ -1,0 +1,237 @@
+{
+ "app-deuda-320": {
+  "partidas": [
+   "fecha «5 de setiembre de 2026» en «5 de setiembre de 2026»",
+   "parte «intereses ₡22,136» de «Bajó ₡117,864 · intereses ₡22,136»",
+   "parte «intereses ₡25,569» de «Bajó ₡114,431 · intereses ₡25,569»"
+  ],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "app-deuda-360": {
+  "partidas": [
+   "parte «intereses ₡25,569» de «Bajó ₡114,431 · intereses ₡25,569»"
+  ],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "app-deuda-375": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "app-deuda-390": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "app-deuda-393": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "app-deuda-402": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "app-deuda-414": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "app-deuda-430": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "app-deuda-440": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "leer-deuda-320": {
+  "partidas": [
+   "fecha «5 de setiembre de 2026» en «5 de setiembre de 2026»",
+   "fecha «5 de agosto de 2026» en «5 de agosto de 2026»",
+   "parte «intereses ₡25,569» de «Bajó ₡114,431 · intereses ₡25,569»"
+  ],
+  "bloque": [
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)"
+  ]
+ },
+ "leer-deuda-360": {
+  "partidas": [
+   "fecha «5 de setiembre de 2026» en «5 de setiembre de 2026»",
+   "parte «intereses ₡22,136» de «Bajó ₡117,864 · intereses ₡22,136»",
+   "parte «intereses ₡25,569» de «Bajó ₡114,431 · intereses ₡25,569»"
+  ],
+  "bloque": [
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)"
+  ]
+ },
+ "leer-deuda-375": {
+  "partidas": [
+   "parte «intereses ₡22,136» de «Bajó ₡117,864 · intereses ₡22,136»",
+   "parte «intereses ₡25,569» de «Bajó ₡114,431 · intereses ₡25,569»"
+  ],
+  "bloque": [
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)"
+  ]
+ },
+ "leer-deuda-390": {
+  "partidas": [],
+  "bloque": [
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)"
+  ]
+ },
+ "leer-deuda-393": {
+  "partidas": [],
+  "bloque": [
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)"
+  ]
+ },
+ "leer-deuda-402": {
+  "partidas": [],
+  "bloque": [
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)"
+  ]
+ },
+ "leer-deuda-414": {
+  "partidas": [],
+  "bloque": [
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)"
+  ]
+ },
+ "leer-deuda-430": {
+  "partidas": [],
+  "bloque": [
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)"
+  ]
+ },
+ "leer-deuda-440": {
+  "partidas": [],
+  "bloque": [
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)",
+   "runway → dv rgba(255, 255, 255, 0.08)"
+  ]
+ },
+ "deuda2-deuda-320": {
+  "partidas": [
+   "fecha «5 de setiembre de 2026» en «5 de setiembre de 2026»"
+  ],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "deuda2-deuda-360": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "deuda2-deuda-375": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "deuda2-deuda-390": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "deuda2-deuda-393": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "deuda2-deuda-402": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "deuda2-deuda-414": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "deuda2-deuda-430": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ },
+ "deuda2-deuda-440": {
+  "partidas": [],
+  "bloque": [
+   "runway → sin bloque",
+   "runway → sin bloque",
+   "runway → sin bloque"
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "hoja": "gasto-ya-anotaste",
+ "nombre": "Ya anotaste el de {mes} {año}… ¿Es otro pago?",
+ "ancho": 320,
+ "tema": "noche",
+ "cajas": {
+  "app": {
+   "recorte": {
+    "x": 0,
+    "y": 245,
+    "width": 320,
+    "height": 323
+   },
+   "hojaEntera": {
+    "top": 245,
+    "alto": 323
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 209,
+    "y": 26,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/700"
+   },
+   "primeroQueImporta": {
+    "id": "body",
+    "desdeArriba": 92.4
+   }
+  },
+  "aprobada": {
+   "recorte": {
+    "x": 0,
+    "y": 234.2,
+    "width": 320,
+    "height": 333.8
+   },
+   "hojaEntera": {
+    "top": 234.2,
+    "alto": 333.8
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 212,
+    "y": 27,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "17px/600"
+   },
+   "primeroQueImporta": {
+    "id": "body",
+    "desdeArriba": 93
+   }
+  },
+  "sin-dibujo": {
+   "recorte": {
+    "x": 0,
+    "y": 234.2,
+    "width": 320,
+    "height": 333.8
+   },
+   "hojaEntera": {
+    "top": 234.2,
+    "alto": 333.8
+   },
+   "cortadaAbajo": false,
+   "dibujo": null,
+   "titulo": {
+    "lineas": 1,
+    "letra": "17px/600"
+   },
+   "primeroQueImporta": {
+    "id": "body",
+    "desdeArriba": 93
+   }
+  }
+ }
+}

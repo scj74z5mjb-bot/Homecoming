@@ -1,0 +1,1075 @@
+[
+ {
+  "fn": "«Ya pagué» del próximo pago",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéTarjetaTotal pagado₡ Bajó la deuda₡121,400Horas a casa15 hLo que pagás por encima "
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéTarjetaTotal pagado₡ Bajó la deuda₡121,400Horas a casa15 hLo que pagás por encima "
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Ya pagué» del próximo pago",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéTarjetaTotal pagado₡ Bajó la deuda₡121,400Horas a casa15 hLo que pagás por encima "
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéTarjetaTotal pagado₡ Bajó la deuda₡121,400Horas a casa15 hLo que pagás por encima "
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Ya pagué» del próximo pago",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéTarjetaTotal pagado₡ Bajó la deuda₡121,400Horas a casa15 hLo que pagás por encima "
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéTarjetaTotal pagado₡ Bajó la deuda₡121,400Horas a casa15 hLo que pagás por encima "
+  },
+  "errores": []
+ },
+ {
+  "fn": "Ver los pagos que faltan en el mes (con fecha y monto)",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Ver los pagos que faltan en el mes (con fecha y monto)",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 1,
+  "despues": 0,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "huellaDespues": {
+   "aLaVista": true,
+   "pagos": 3
+  },
+  "errores": []
+ },
+ {
+  "fn": "Ver los pagos que faltan en el mes (con fecha y monto)",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 1,
+  "despues": 0,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "huellaDespues": {
+   "aLaVista": true,
+   "pagos": 3
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja «Pagos de este mes»",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja «Pagos de este mes»",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja «Pagos de este mes»",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡520,000Pagaste ₡0 Tarjeta›toca pagar el 5 ₡140,000Por pagar Pré"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja «Pagos de este mes» con uno pagado (ver el ✓)",
+  "st": "uno-pagado",
+  "cual": "hoy-ordenado",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡380,000Pagaste ₡140,000 Tarjeta›pagado el 11 ₡140,000✓ Préstamo"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡380,000Pagaste ₡140,000 Tarjeta›pagado el 11 ₡140,000✓ Préstamo"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja «Pagos de este mes» con uno pagado (ver el ✓)",
+  "st": "uno-pagado",
+  "cual": "mes-en-el-camino",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡380,000Pagaste ₡140,000 Tarjeta›pagado el 11 ₡140,000✓ Préstamo"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡380,000Pagaste ₡140,000 Tarjeta›pagado el 11 ₡140,000✓ Préstamo"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja «Pagos de este mes» con uno pagado (ver el ✓)",
+  "st": "uno-pagado",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡380,000Pagaste ₡140,000 Tarjeta›pagado el 11 ₡140,000✓ Préstamo"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Pagos de este mes",
+   "k": "month",
+   "texto": "Pagos de este mesPor pagar₡380,000Pagaste ₡140,000 Tarjeta›pagado el 11 ₡140,000✓ Préstamo"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de una deuda que falta pagar (Carro)",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Carro",
+   "k": "hist:d3",
+   "texto": "Carro Sus datosCambiarSaldo₡9,200,000Tasa al año11.5%Cuota del mes₡215,000Día que toca pag"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Carro",
+   "k": "hist:d3",
+   "texto": "Carro Sus datosCambiarSaldo₡9,200,000Tasa al año11.5%Cuota del mes₡215,000Día que toca pag"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de una deuda que falta pagar (Carro)",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 2,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Carro",
+   "k": "hist:d3",
+   "texto": "Carro Sus datosCambiarSaldo₡9,200,000Tasa al año11.5%Cuota del mes₡215,000Día que toca pag"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Carro",
+   "k": "hist:d3",
+   "texto": "Carro Sus datosCambiarSaldo₡9,200,000Tasa al año11.5%Cuota del mes₡215,000Día que toca pag"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de una deuda que falta pagar (Carro)",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 2,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Carro",
+   "k": "hist:d3",
+   "texto": "Carro Sus datosCambiarSaldo₡9,200,000Tasa al año11.5%Cuota del mes₡215,000Día que toca pag"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Carro",
+   "k": "hist:d3",
+   "texto": "Carro Sus datosCambiarSaldo₡9,200,000Tasa al año11.5%Cuota del mes₡215,000Día que toca pag"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de la deuda del próximo pago (Tarjeta)",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡620,000Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡620,000Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de la deuda del próximo pago (Tarjeta)",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡620,000Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡620,000Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de la deuda del próximo pago (Tarjeta)",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 2,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡620,000Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡620,000Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de una deuda ya pagada (Tarjeta)",
+  "st": "uno-pagado",
+  "cual": "hoy-ordenado",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡498,600Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡498,600Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de una deuda ya pagada (Tarjeta)",
+  "st": "uno-pagado",
+  "cual": "mes-en-el-camino",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡498,600Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡498,600Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Hoja de una deuda ya pagada (Tarjeta)",
+  "st": "uno-pagado",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 2,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡498,600Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡498,600Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Ya pagué» de un pago que no es el próximo (Carro)",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 3,
+  "despues": 3,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéCarroTotal pagado₡ Bajó la deuda₡108,833Horas a casa13 hLo que pagás por encima de"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéCarroTotal pagado₡ Bajó la deuda₡108,833Horas a casa13 hLo que pagás por encima de"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Ya pagué» de un pago que no es el próximo (Carro)",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 3,
+  "despues": 3,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéCarroTotal pagado₡ Bajó la deuda₡108,833Horas a casa13 hLo que pagás por encima de"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéCarroTotal pagado₡ Bajó la deuda₡108,833Horas a casa13 hLo que pagás por encima de"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Ya pagué» de un pago que no es el próximo (Carro)",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 3,
+  "despues": 3,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéCarroTotal pagado₡ Bajó la deuda₡108,833Horas a casa13 hLo que pagás por encima de"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Ya pagué",
+   "k": null,
+   "texto": "Ya paguéCarroTotal pagado₡ Bajó la deuda₡108,833Horas a casa13 hLo que pagás por encima de"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Recordármelos en el calendario» (baja el archivo)",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "huellaDespues": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Recordármelos en el calendario» (baja el archivo)",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "huellaDespues": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Recordármelos en el calendario» (baja el archivo)",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "huellaDespues": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Tu deuda, en horas de trabajo»",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lo que debés, deuda por deuda",
+   "k": "total",
+   "texto": "Lo que debés, deuda por deuda57%39%Debés en total₡16,220,0001,935 hde trabajo Carro es más"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lo que debés, deuda por deuda",
+   "k": "total",
+   "texto": "Lo que debés, deuda por deuda57%39%Debés en total₡16,220,0001,935 hde trabajo Carro es más"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Tu deuda, en horas de trabajo»",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lo que debés, deuda por deuda",
+   "k": "total",
+   "texto": "Lo que debés, deuda por deuda57%39%Debés en total₡16,220,0001,935 hde trabajo Carro es más"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lo que debés, deuda por deuda",
+   "k": "total",
+   "texto": "Lo que debés, deuda por deuda57%39%Debés en total₡16,220,0001,935 hde trabajo Carro es más"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Tu deuda, en horas de trabajo»",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lo que debés, deuda por deuda",
+   "k": "total",
+   "texto": "Lo que debés, deuda por deuda57%39%Debés en total₡16,220,0001,935 hde trabajo Carro es más"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lo que debés, deuda por deuda",
+   "k": "total",
+   "texto": "Lo que debés, deuda por deuda57%39%Debés en total₡16,220,0001,935 hde trabajo Carro es más"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Hasta tu día de pago» (va a Tu plata)",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": false,
+   "pestana": "savings",
+   "arriba": "Tu plataLo que te queda este mes.Lo que te queda₡41,292"
+  },
+  "huellaDespues": {
+   "hoja": false,
+   "pestana": "savings",
+   "arriba": "Tu plataLo que te queda este mes.Lo que te queda₡41,292"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Hasta tu día de pago» (va a Tu plata)",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": false,
+   "pestana": "savings",
+   "arriba": "Tu plataLo que te queda este mes.Lo que te queda₡41,292"
+  },
+  "huellaDespues": {
+   "hoja": false,
+   "pestana": "savings",
+   "arriba": "Tu plataLo que te queda este mes.Lo que te queda₡41,292"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Hasta tu día de pago» (va a Tu plata)",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": false,
+   "pestana": "savings",
+   "arriba": "Tu plataLo que te queda este mes.Lo que te queda₡41,292"
+  },
+  "huellaDespues": {
+   "hoja": false,
+   "pestana": "savings",
+   "arriba": "Tu plataLo que te queda este mes.Lo que te queda₡41,292"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Hasta tu día de pago» sin lo básico (hoja de lo básico)",
+  "st": "sin-basico",
+  "cual": "hoy-ordenado",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lo básico",
+   "k": null,
+   "texto": "Lo básicoCasa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lo básico",
+   "k": null,
+   "texto": "Lo básicoCasa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Hasta tu día de pago» sin lo básico (hoja de lo básico)",
+  "st": "sin-basico",
+  "cual": "mes-en-el-camino",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lo básico",
+   "k": null,
+   "texto": "Lo básicoCasa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lo básico",
+   "k": null,
+   "texto": "Lo básicoCasa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Hasta tu día de pago» sin lo básico (hoja de lo básico)",
+  "st": "sin-basico",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lo básico",
+   "k": null,
+   "texto": "Lo básicoCasa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lo básico",
+   "k": null,
+   "texto": "Lo básicoCasa, comida, pasajes, recibos, salud, estudio y cuido. Con eso sabemos cuánto te"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Paso «Tu aguinaldo»",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lo que te llega al mes",
+   "k": "set:sal",
+   "texto": "Lo que te llega al mesLo que te llega al mes¿Cada cuánto te pagan?Una vez al mesPor quince"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lo que te llega al mes",
+   "k": "set:sal",
+   "texto": "Lo que te llega al mesLo que te llega al mes¿Cada cuánto te pagan?Una vez al mesPor quince"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Paso «Tu aguinaldo»",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lo que te llega al mes",
+   "k": "set:sal",
+   "texto": "Lo que te llega al mesLo que te llega al mes¿Cada cuánto te pagan?Una vez al mesPor quince"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lo que te llega al mes",
+   "k": "set:sal",
+   "texto": "Lo que te llega al mesLo que te llega al mes¿Cada cuánto te pagan?Una vez al mesPor quince"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Paso «Tu aguinaldo»",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lo que te llega al mes",
+   "k": "set:sal",
+   "texto": "Lo que te llega al mesLo que te llega al mes¿Cada cuánto te pagan?Una vez al mesPor quince"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lo que te llega al mes",
+   "k": "set:sal",
+   "texto": "Lo que te llega al mesLo que te llega al mes¿Cada cuánto te pagan?Una vez al mesPor quince"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Anotar» de la barra",
+  "st": "base",
+  "cual": "hoy-ordenado",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "¿Qué querés anotar?",
+   "k": "anotar",
+   "texto": "¿Qué querés anotar?Ya paguéTarjeta›Anotar un pago extra›Pagué un gasto del año›Anotar un g"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "¿Qué querés anotar?",
+   "k": "anotar",
+   "texto": "¿Qué querés anotar?Ya paguéTarjeta›Anotar un pago extra›Pagué un gasto del año›Anotar un g"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Anotar» de la barra",
+  "st": "base",
+  "cual": "mes-en-el-camino",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "¿Qué querés anotar?",
+   "k": "anotar",
+   "texto": "¿Qué querés anotar?Ya paguéTarjeta›Anotar un pago extra›Pagué un gasto del año›Anotar un g"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "¿Qué querés anotar?",
+   "k": "anotar",
+   "texto": "¿Qué querés anotar?Ya paguéTarjeta›Anotar un pago extra›Pagué un gasto del año›Anotar un g"
+  },
+  "errores": []
+ },
+ {
+  "fn": "«Anotar» de la barra",
+  "st": "base",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "¿Qué querés anotar?",
+   "k": "anotar",
+   "texto": "¿Qué querés anotar?Ya paguéTarjeta›Anotar un pago extra›Pagué un gasto del año›Anotar un g"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "¿Qué querés anotar?",
+   "k": "anotar",
+   "texto": "¿Qué querés anotar?Ya paguéTarjeta›Anotar un pago extra›Pagué un gasto del año›Anotar un g"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Con una sola deuda: «Recordármelo en el calendario» (baja el archivo)",
+  "st": "una-deuda",
+  "cual": "hoy-ordenado",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "huellaDespues": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Con una sola deuda: «Recordármelo en el calendario» (baja el archivo)",
+  "st": "una-deuda",
+  "cual": "mes-en-el-camino",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "huellaDespues": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Con una sola deuda: «Recordármelo en el calendario» (baja el archivo)",
+  "st": "una-deuda",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 1,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "huellaDespues": {
+   "baja": "homecoming-recordatorios.ics"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Con una sola deuda: hoja de la deuda desde Hoy",
+  "st": "una-deuda",
+  "cual": "hoy-ordenado",
+  "antes": "—",
+  "despues": "—",
+  "igual": true,
+  "huellaAntes": {
+   "noExiste": true
+  },
+  "huellaDespues": {
+   "noExiste": true
+  },
+  "errores": []
+ },
+ {
+  "fn": "Con una sola deuda: hoja de la deuda desde Hoy",
+  "st": "una-deuda",
+  "cual": "mes-en-el-camino",
+  "antes": "—",
+  "despues": "—",
+  "igual": true,
+  "huellaAntes": {
+   "noExiste": true
+  },
+  "huellaDespues": {
+   "noExiste": true
+  },
+  "errores": []
+ },
+ {
+  "fn": "Con una sola deuda: hoja de la deuda desde Hoy",
+  "st": "una-deuda",
+  "cual": "mes-en-el-camino+todas",
+  "antes": "—",
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "noExiste": true
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Tarjeta",
+   "k": "hist:d1",
+   "texto": "Tarjeta Sus datosCambiarSaldo₡620,000Tasa al año36%Pago mínimo₡55,500Día que toca pagar5Co"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Compras a cuotas: hoja de una compra que falta pagar (Lentes)",
+  "st": "cuotas",
+  "cual": "hoy-ordenado",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lentes",
+   "k": "hist:k5",
+   "texto": "Lentes Sus datosCambiarSaldo₡100,000Cuota al mes₡25,000Cuotas que faltan4Día que toca paga"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lentes",
+   "k": "hist:k5",
+   "texto": "Lentes Sus datosCambiarSaldo₡100,000Cuota al mes₡25,000Cuotas que faltan4Día que toca paga"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Compras a cuotas: hoja de una compra que falta pagar (Lentes)",
+  "st": "cuotas",
+  "cual": "mes-en-el-camino",
+  "antes": 2,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lentes",
+   "k": "hist:k5",
+   "texto": "Lentes Sus datosCambiarSaldo₡100,000Cuota al mes₡25,000Cuotas que faltan4Día que toca paga"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lentes",
+   "k": "hist:k5",
+   "texto": "Lentes Sus datosCambiarSaldo₡100,000Cuota al mes₡25,000Cuotas que faltan4Día que toca paga"
+  },
+  "errores": []
+ },
+ {
+  "fn": "Compras a cuotas: hoja de una compra que falta pagar (Lentes)",
+  "st": "cuotas",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 2,
+  "despues": 1,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Lentes",
+   "k": "hist:k5",
+   "texto": "Lentes Sus datosCambiarSaldo₡100,000Cuota al mes₡25,000Cuotas que faltan4Día que toca paga"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Lentes",
+   "k": "hist:k5",
+   "texto": "Lentes Sus datosCambiarSaldo₡100,000Cuota al mes₡25,000Cuotas que faltan4Día que toca paga"
+  },
+  "errores": []
+ },
+ {
+  "fn": "7 pagos: hoja de una deuda ya pagada (Mueblería; la variante, plegada)",
+  "st": "siete",
+  "cual": "hoy-ordenado",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Mueblería",
+   "k": "hist:s2",
+   "texto": "Mueblería Sus datosCambiarSaldo₡267,644Tasa al año34%Cuota del mes₡32,000Día que toca paga"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Mueblería",
+   "k": "hist:s2",
+   "texto": "Mueblería Sus datosCambiarSaldo₡267,644Tasa al año34%Cuota del mes₡32,000Día que toca paga"
+  },
+  "errores": []
+ },
+ {
+  "fn": "7 pagos: hoja de una deuda ya pagada (Mueblería; la variante, plegada)",
+  "st": "siete",
+  "cual": "mes-en-el-camino",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Mueblería",
+   "k": "hist:s2",
+   "texto": "Mueblería Sus datosCambiarSaldo₡267,644Tasa al año34%Cuota del mes₡32,000Día que toca paga"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Mueblería",
+   "k": "hist:s2",
+   "texto": "Mueblería Sus datosCambiarSaldo₡267,644Tasa al año34%Cuota del mes₡32,000Día que toca paga"
+  },
+  "errores": []
+ },
+ {
+  "fn": "7 pagos: hoja de una deuda ya pagada (Mueblería; la variante, plegada)",
+  "st": "siete",
+  "cual": "mes-en-el-camino+todas",
+  "antes": 2,
+  "despues": 2,
+  "igual": true,
+  "huellaAntes": {
+   "hoja": true,
+   "titulo": "Mueblería",
+   "k": "hist:s2",
+   "texto": "Mueblería Sus datosCambiarSaldo₡267,644Tasa al año34%Cuota del mes₡32,000Día que toca paga"
+  },
+  "huellaDespues": {
+   "hoja": true,
+   "titulo": "Mueblería",
+   "k": "hist:s2",
+   "texto": "Mueblería Sus datosCambiarSaldo₡267,644Tasa al año34%Cuota del mes₡32,000Día que toca paga"
+  },
+  "errores": []
+ }
+]

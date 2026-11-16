@@ -1,0 +1,3 @@
+n3-esta    letra #A8D4C8 (17px/700) sobre fondo #262D3F: 8.44 a 1
+n3-esta    «Por pagar» de la fila vecina: letra #D3D6DF sobre fondo #343F60: 7.13 a 1
+n3-pagado  letra #A8D4C8 (13px/400) sobre fondo #252C3F: 8.55 a 1

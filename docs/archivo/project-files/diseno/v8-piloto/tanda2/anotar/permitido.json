@@ -1,0 +1,7 @@
+{ "porque": "Hoy «anotar» contra Hoy «aprobado»: lo único que cambia es el rótulo del segundo acceso. Sale «Anotar un pago extra» del acceso (la acción sigue como fila de la hoja) y entra «Anotar» (texto nuevo que vota Wil). Ver MEDIDAS-anotar.md §3.",
+  "renglones": [
+  { "r": "txt: Anotar un pago extra", "d": -1, "porque": "el rótulo del acceso sale de Hoy (Textos: SALE)" },
+  { "r": "toca: extra | anotar un pago extra", "d": -1, "porque": "el botón del acceso sale de la vista (sigue en la página, escondido; la fila de la hoja lo toca)" },
+  { "r": "txt: Anotar", "d": 1, "porque": "texto NUEVO del acceso (Textos: NUEVO)" },
+  { "r": "toca: button | anotar", "d": 1, "porque": "el acceso nuevo, mismo dibujo y mismas clases que el aprobado" }
+] }

@@ -1,0 +1,900 @@
+{
+ "c-ag-hoja-llena": "Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Pagás lo mismo cada mes hasta que se acaba. Con intereses, es Préstamo. Anotala solo si no viene en el pago de tu tarjeta. ¿Cuánto pagás al mes? ¿Cuántas cuotas faltan, contando la de este mes? ¿Qué día te la cobran? Te faltan ₡200,000. Termina en junio de 2027. Tu pago al mes pasa a ₡121,000. Guardar",
+ "c-ag-hoja-llena-pos": {
+  "#sheetBody": [
+   64,
+   821
+  ],
+  "#sdYaWrap": null
+ },
+ "c-ag-hoja-llena-fuera": [],
+ "c-ag-hoy": "Hola, Dani Hoy es sábado 14 de noviembre. TU PRÓXIMO PAGO ₡62,000 Préstamo personal Toca pagar el 5 de noviembre. Ya pagué",
+ "c-ag-deudas": "Deudas Todo lo que estás pagando, en un solo lugar. DEBÉS EN TOTAL ₡2,680,000 En 3 deudas. Ver deuda por deuda › TUS DEUDAS Préstamo personal cuota ₡62,000 · 36.48% · toca pagar el 5 ₡1,800,000 › Tarjeta mínimo ₡34,000 · 36.48% · toca pagar el 20 ₡680,000 › TUS CUOTAS · ₡25,000 AL MES Refri ₡25,000 al mes · faltan 8 · toca pagar el 10 ₡200,000 › + Agregar una deuda TU PLAN ₡121,000 al mes, a tus deudas Tus pagos ₡121",
+ "c-ag-deudas-pos": {
+  "#totalCard": [
+   164,
+   360
+  ],
+  "#planCard": [
+   828,
+   1387
+  ],
+  "#splitCard": [
+   1403,
+   1727
+  ]
+ },
+ "c-ag-saldos": [
+  [
+   "Préstamo personal",
+   1800000
+  ],
+  [
+   "Tarjeta",
+   680000
+  ],
+  [
+   "Refri",
+   200000
+  ]
+ ],
+ "errA": [],
+ "o-es-paso": "‹ Atrás TU PLAN ¿Ya pagaste algo de esto este mes? Lo que ya pagaste queda pagado este mes. Tu saldo no cambia. Préstamo personal cuota · toca pagar el 5 ₡62,000 Refri cuota · toca pagar el 10 ₡25,000 Tarjeta mínimo · toca pagar el 20 ₡34,000 Siguiente",
+ "o-es-paso-pos": {
+  ".sd-paso h1": [
+   148,
+   216
+  ],
+  ".sd-paso .wz-rows": [
+   327,
+   583
+  ],
+  ".sd-sig": [
+   623,
+   679
+  ]
+ },
+ "o-es-paso-fuera": [],
+ "o-es-toques": [
+  74,
+  75,
+  75
+ ],
+ "o-es-paso5": "‹ Atrás TU PLAN Así arrancás Al mes ₡121,000 3 deudas Terminás nov. 2029 en 36 meses Empezás por Tarjeta Tus pagos ₡121,000 Lo de más Cambiar ₡0 ESTE MES Préstamo personal cuota ₡62,000 › Refri cuota ₡25,000 › Tarjeta mínimo ₡34,000 › Refri queda en cero en junio de 2027 ₡25,000 pasan a Tarjeta Podés cambiarlo en Deudas. Empezar mi plan",
+ "o-es-hoy": "Hola, Dani Hoy es sábado 14 de noviembre. TU PRÓXIMO PAGO ₡34,000 Tarjeta Toca pagar el 20 de noviembre. Ya pagué",
+ "o-es-deudas": "Deudas Todo lo que estás pagando, en un solo lugar. DEBÉS EN TOTAL ₡2,680,000 En 3 deudas. Ver deuda por deuda › TUS DEUDAS Préstamo personal cuota ₡62,000 · 36.48% · toca pagar el 5 ₡1,800,000 › Tarjeta mínimo ₡34,000 · 36.48% · toca pagar el 20 ₡680,000 › TUS CUOTAS · ₡25,000 AL MES Refri ₡25,000 al mes · faltan 8 · toca pagar el 10 ₡200,000 › + Agregar una deuda TU PLAN ₡121,000 al mes, a tus deudas Tus pagos ₡121",
+ "o-es-deudas-pos": {
+  "#totalCard": [
+   164,
+   360
+  ],
+  "#planCard": [
+   828,
+   1387
+  ],
+  "#splitCard": [
+   1403,
+   1727
+  ]
+ },
+ "o-es-saldos": [
+  [
+   "Préstamo personal",
+   1800000
+  ],
+  [
+   "Tarjeta",
+   680000
+  ],
+  [
+   "Refri",
+   200000
+  ]
+ ],
+ "errB": [],
+ "o2-es-paso": "‹ Atrás TU PLAN ¿Ya pagaste algo de esto este mes? Lo que ya pagaste queda pagado este mes. Tu saldo no cambia. Préstamo personal cuota · toca pagar el 5 ₡62,000 Faltan de anotar · toca pagar el 15 ₡9,030 Tarjeta mínimo · toca pagar el 20 ₡34,000 Siguiente",
+ "o2-es-paso-pos": {
+  ".sd-paso h1": [
+   148,
+   216
+  ],
+  ".sd-paso .wz-rows": [
+   327,
+   583
+  ],
+  ".sd-sig": [
+   623,
+   679
+  ]
+ },
+ "o2-es-paso-fuera": [],
+ "o2-es-toques": [
+  74,
+  75,
+  75
+ ],
+ "o2-es-hoja-llena": "Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Pagás lo mismo cada mes hasta que se acaba. Con intereses, es Préstamo. Anotala solo si no viene en el pago de tu tarjeta. ¿Cuánto pagás al mes? ¿Cuántas cuotas faltan, contando la de este mes? ¿Qué día te la cobran? Te faltan ₡200,000. Termina en junio de 2027. Tu pago al mes pasa a ₡121,000. Guardar",
+ "o2-es-hoja-llena-pos": {
+  "#sheetBody": [
+   64,
+   821
+  ],
+  "#sdYaWrap": null
+ },
+ "o2-es-hoja-llena-fuera": [],
+ "o2-es-pregunta": "¿Ya pagaste algo de esto este mes? Refri · cuota · toca pagar el 10 ₡25,000 Sí Todavía no Lo que ya pagaste queda pagado este mes. Tu saldo no cambia.",
+ "o2-es-pregunta-pos": {
+  "#sheetBody": [
+   639,
+   932
+  ],
+  "#sdSi": [
+   788,
+   844
+  ],
+  "#sdNo": [
+   854,
+   906
+  ]
+ },
+ "o2-es-pregunta-fuera": [],
+ "o2-es-hoy": "Hola, Dani Hoy es sábado 14 de noviembre. TU PRÓXIMO PAGO ₡34,000 Tarjeta Toca pagar el 20 de noviembre. Ya pagué",
+ "o2-es-deudas": "Deudas Todo lo que estás pagando, en un solo lugar. DEBÉS EN TOTAL ₡2,680,000 En 3 deudas. Ver deuda por deuda › TUS DEUDAS Préstamo personal cuota ₡62,000 · 36.48% · toca pagar el 5 ₡1,800,000 › Tarjeta mínimo ₡34,000 · 36.48% · toca pagar el 20 ₡680,000 › TUS CUOTAS · ₡25,000 AL MES Refri ₡25,000 al mes · faltan 8 · toca pagar el 10 ₡200,000 › + Agregar una deuda TU PLAN ₡121,000 al mes, a tus deudas Tus pagos ₡121",
+ "o2-es-deudas-pos": {
+  "#totalCard": [
+   164,
+   360
+  ],
+  "#planCard": [
+   828,
+   1387
+  ],
+  "#splitCard": [
+   1403,
+   1727
+  ]
+ },
+ "o2-es-saldos": [
+  [
+   "Préstamo personal",
+   1800000
+  ],
+  [
+   "Tarjeta",
+   680000
+  ],
+  [
+   "Refri",
+   200000
+  ]
+ ],
+ "errCes": [],
+ "o2-en-paso": "‹ Back YOUR PLAN Did you already pay any of this this month? What you already paid is marked paid for this month. Your balance stays the same. Personal loan installment · due on the 5th ₡62,000 Still to write down · due on the 15th ₡9,030 Credit card minimum · due on the 20th ₡34,000 Next",
+ "o2-en-paso-pos": {
+  ".sd-paso h1": [
+   148,
+   216
+  ],
+  ".sd-paso .wz-rows": [
+   327,
+   583
+  ],
+  ".sd-sig": [
+   623,
+   679
+  ]
+ },
+ "o2-en-paso-fuera": [],
+ "o2-en-toques": [
+  74,
+  75,
+  75
+ ],
+ "o2-en-hoja-llena": "New debt Name Type Card Loan Installment purchase You pay the same each month until it ends. With interest, it's a Loan. Add it only if it's not in your card payment. How much do you pay a month? How many installments are left, counting this month's? What day are you charged? You still owe ₡200,000. It ends in June 2027. Your monthly payment becomes ₡121,000. Save",
+ "o2-en-hoja-llena-pos": {
+  "#sheetBody": [
+   64,
+   835
+  ],
+  "#sdYaWrap": null
+ },
+ "o2-en-hoja-llena-fuera": [],
+ "o2-en-pregunta": "Did you already pay any of this this month? Fridge · installment · due on the 10th ₡25,000 Yes Not yet What you already paid is marked paid for this month. Your balance stays the same.",
+ "o2-en-pregunta-pos": {
+  "#sheetBody": [
+   593,
+   932
+  ],
+  "#sdSi": [
+   770,
+   826
+  ],
+  "#sdNo": [
+   836,
+   888
+  ]
+ },
+ "o2-en-pregunta-fuera": [],
+ "o2-en-hoy": "Hi, Dani Today is Saturday, November 14. YOUR NEXT PAYMENT ₡34,000 Credit card Due on November 20th. I paid",
+ "o2-en-deudas": "Debts Everything you are paying back, in one place. YOU OWE IN TOTAL ₡2,680,000 Across 3 debts. See debt by debt › YOUR DEBTS Personal loan installment ₡62,000 · 36.48% · due on the 5th ₡1,800,000 › Credit card minimum ₡34,000 · 36.48% · due on the 20th ₡680,000 › YOUR INSTALLMENTS · ₡25,000 A MONTH Fridge ₡25,000 a month · 8 left · due on the 10th ₡200,000 › + Add a debt YOUR PLAN ₡121,000 a month, to your debts You",
+ "o2-en-deudas-pos": {
+  "#totalCard": [
+   164,
+   360
+  ],
+  "#planCard": [
+   828,
+   1409
+  ],
+  "#splitCard": [
+   1425,
+   1769
+  ]
+ },
+ "o2-en-saldos": [
+  [
+   "Personal loan",
+   1800000
+  ],
+  [
+   "Credit card",
+   680000
+  ],
+  [
+   "Fridge",
+   200000
+  ]
+ ],
+ "errCen": [],
+ "o-noche2-paso": "‹ Atrás TU PLAN ¿Ya pagaste algo de esto este mes? Lo que ya pagaste queda pagado este mes. Tu saldo no cambia. Préstamo personal cuota · toca pagar el 5 ₡62,000 Faltan de anotar · toca pagar el 15 ₡9,030 Tarjeta mínimo · toca pagar el 20 ₡34,000 Siguiente",
+ "o-noche2-paso-pos": {
+  ".sd-paso h1": [
+   148,
+   216
+  ],
+  ".sd-paso .wz-rows": [
+   327,
+   583
+  ],
+  ".sd-sig": [
+   623,
+   679
+  ]
+ },
+ "o-noche2-paso-fuera": [],
+ "o-noche2-toques": [
+  74,
+  75,
+  75
+ ],
+ "o-noche-hoja-llena": "Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Pagás lo mismo cada mes hasta que se acaba. Con intereses, es Préstamo. Anotala solo si no viene en el pago de tu tarjeta. ¿Cuánto pagás al mes? ¿Cuántas cuotas faltan, contando la de este mes? ¿Qué día te la cobran? Te faltan ₡200,000. Termina en junio de 2027. Tu pago al mes pasa a ₡121,000. Guardar",
+ "o-noche-hoja-llena-pos": {
+  "#sheetBody": [
+   64,
+   821
+  ],
+  "#sdYaWrap": null
+ },
+ "o-noche-hoja-llena-fuera": [],
+ "o-noche-pregunta-fuera": [],
+ "o-noche-pregunta-pos": {
+  "#sheetBody": [
+   639,
+   932
+  ]
+ },
+ "o-noche-hoy": "Hola, Dani Hoy es sábado 14 de noviembre. TU PRÓXIMO PAGO ₡34,000 Tarjeta Toca pagar el 20 de noviembre. Ya pagué",
+ "o-noche-deudas": "Deudas Todo lo que estás pagando, en un solo lugar. DEBÉS EN TOTAL ₡2,680,000 En 3 deudas. Ver deuda por deuda › TUS DEUDAS Préstamo personal cuota ₡62,000 · 36.48% · toca pagar el 5 ₡1,800,000 › Tarjeta mínimo ₡34,000 · 36.48% · toca pagar el 20 ₡680,000 › TUS CUOTAS · ₡25,000 AL MES Refri ₡25,000 al mes · faltan 8 · toca pagar el 10 ₡200,000 › + Agregar una deuda TU PLAN ₡121,000 al mes, a tus deudas Tus pagos ₡121",
+ "o-noche-deudas-pos": {
+  "#totalCard": [
+   164,
+   360
+  ],
+  "#planCard": [
+   828,
+   1387
+  ],
+  "#splitCard": [
+   1403,
+   1727
+  ]
+ },
+ "o-noche-saldos": [
+  [
+   "Préstamo personal",
+   1800000
+  ],
+  [
+   "Tarjeta",
+   680000
+  ],
+  [
+   "Refri",
+   200000
+  ]
+ ],
+ "o-3202-paso": "‹ Atrás TU PLAN ¿Ya pagaste algo de esto este mes? Lo que ya pagaste queda pagado este mes. Tu saldo no cambia. Préstamo personal cuota · toca pagar el 5 ₡62,000 Faltan de anotar · toca pagar el 15 ₡9,030 Tarjeta mínimo · toca pagar el 20 ₡34,000 Siguiente",
+ "o-3202-paso-pos": {
+  ".sd-paso h1": [
+   148,
+   216
+  ],
+  ".sd-paso .wz-rows": [
+   325,
+   623
+  ],
+  ".sd-sig": [
+   663,
+   719
+  ]
+ },
+ "o-3202-paso-fuera": [],
+ "o-3202-toques": [
+  98,
+  75,
+  93
+ ],
+ "o-320-hoja-llena": "Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Pagás lo mismo cada mes hasta que se acaba. Con intereses, es Préstamo. Anotala solo si no viene en el pago de tu tarjeta. ¿Cuánto pagás al mes? ¿Cuántas cuotas faltan, contando la de este mes? ¿Qué día te la cobran? Te faltan ₡200,000. Termina en junio de 2027. Tu pago al mes pasa a ₡121,000. Guardar",
+ "o-320-hoja-llena-pos": {
+  "#sheetBody": [
+   64,
+   875
+  ],
+  "#sdYaWrap": null
+ },
+ "o-320-hoja-llena-fuera": [],
+ "o-320-pregunta-fuera": [],
+ "o-320-pregunta-pos": {
+  "#sheetBody": [
+   605,
+   932
+  ]
+ },
+ "o-320-hoy": "Hola, Dani Hoy es sábado 14 de noviembre. TU PRÓXIMO PAGO ₡34,000 Tarjeta Toca pagar el 20 de noviembre. Ya pagué",
+ "o-320-deudas": "Deudas Todo lo que estás pagando, en un solo lugar. DEBÉS EN TOTAL ₡2,680,000 En 3 deudas. Ver deuda por deuda › TUS DEUDAS Préstamo personal cuota ₡62,000 · 36.48% · toca pagar el 5 ₡1,800,000 › Tarjeta mínimo ₡34,000 · 36.48% · toca pagar el 20 ₡680,000 › TUS CUOTAS · ₡25,000 AL MES Refri ₡25,000 al mes · faltan 8 · toca pagar el 10 ₡200,000 › + Agregar una deuda TU PLAN ₡121,000 al mes, a tus deudas Tus pagos ₡121",
+ "o-320-deudas-pos": {
+  "#totalCard": [
+   166,
+   348
+  ],
+  "#planCard": [
+   894,
+   1497
+  ],
+  "#splitCard": [
+   1509,
+   1895
+  ]
+ },
+ "o-320-saldos": [
+  [
+   "Préstamo personal",
+   1800000
+  ],
+  [
+   "Tarjeta",
+   680000
+  ],
+  [
+   "Refri",
+   200000
+  ]
+ ],
+ "o-noche-paso": "‹ Atrás TU PLAN ¿Ya pagaste algo de esto este mes? Lo que ya pagaste queda pagado este mes. Tu saldo no cambia. Préstamo personal cuota · toca pagar el 5 ₡62,000 Refri cuota · toca pagar el 10 ₡25,000 Tarjeta mínimo · toca pagar el 20 ₡34,000 Siguiente",
+ "o-noche-paso-pos": {
+  ".sd-paso h1": [
+   148,
+   216
+  ],
+  ".sd-paso .wz-rows": [
+   327,
+   583
+  ],
+  ".sd-sig": [
+   623,
+   679
+  ]
+ },
+ "o-noche-paso-fuera": [],
+ "o-noche-toques": [
+  74,
+  75,
+  75
+ ],
+ "o-320-paso": "‹ Atrás TU PLAN ¿Ya pagaste algo de esto este mes? Lo que ya pagaste queda pagado este mes. Tu saldo no cambia. Préstamo personal cuota · toca pagar el 5 ₡62,000 Refri cuota · toca pagar el 10 ₡25,000 Tarjeta mínimo · toca pagar el 20 ₡34,000 Siguiente",
+ "o-320-paso-pos": {
+  ".sd-paso h1": [
+   148,
+   216
+  ],
+  ".sd-paso .wz-rows": [
+   325,
+   641
+  ],
+  ".sd-sig": [
+   681,
+   737
+  ]
+ },
+ "o-320-paso-fuera": [],
+ "o-320-toques": [
+  98,
+  93,
+  93
+ ],
+ "o-en-paso": "‹ Back YOUR PLAN Did you already pay any of this this month? What you already paid is marked paid for this month. Your balance stays the same. Personal loan installment · due on the 5th ₡62,000 Fridge installment · due on the 10th ₡25,000 Credit card minimum · due on the 20th ₡34,000 Next",
+ "o-en-paso-pos": {
+  ".sd-paso h1": [
+   148,
+   216
+  ],
+  ".sd-paso .wz-rows": [
+   327,
+   583
+  ],
+  ".sd-sig": [
+   623,
+   679
+  ]
+ },
+ "o-en-paso-fuera": [],
+ "o-en-toques": [
+  74,
+  75,
+  75
+ ],
+ "r-es-form-0": {
+  "sale": true,
+  "casilla": "Ya pagué lo de noviembre Lo que ya pagaste queda pagado este mes. Tu saldo no cambia.",
+  "cuo": null,
+  "faltanL": null,
+  "pos": {
+   "#wName": [
+    430,
+    482
+   ],
+   "#wType": [
+    272,
+    338
+   ],
+   ".two": [
+    886,
+    966
+   ],
+   "#sdYaWrap": [
+    992,
+    1070
+   ],
+   "#wMinH": [
+    974,
+    992
+   ],
+   "#wCuoR": null,
+   "[data-action=\"wiz-add\"]": [
+    1238,
+    1294
+   ]
+  },
+  "fuera": []
+ },
+ "r-es-form-1": {
+  "sale": false,
+  "casilla": null,
+  "cuo": null,
+  "faltanL": null,
+  "pos": {
+   "#wName": [
+    594,
+    646
+   ],
+   "#wType": [
+    436,
+    502
+   ],
+   ".two": [
+    1050,
+    1130
+   ],
+   "#sdYaWrap": null,
+   "#wMinH": [
+    1138,
+    1156
+   ],
+   "#wCuoR": null,
+   "[data-action=\"wiz-add\"]": [
+    1180,
+    1236
+   ]
+  },
+  "fuera": []
+ },
+ "r-es-form-2": {
+  "sale": true,
+  "casilla": "Ya pagué lo de noviembre Lo que ya pagaste queda pagado este mes. Tu saldo no cambia.",
+  "cuo": "Te faltan ₡200,000. Termina en julio de 2027.",
+  "faltanL": "¿Cuántas cuotas faltan?",
+  "pos": {
+   "#wName": [
+    673,
+    725
+   ],
+   "#wType": [
+    489,
+    555
+   ],
+   ".two": [
+    745,
+    917
+   ],
+   "#sdYaWrap": [
+    1029,
+    1107
+   ],
+   "#wMinH": [
+    925,
+    943
+   ],
+   "#wCuoR": [
+    959,
+    1013
+   ],
+   "[data-action=\"wiz-add\"]": [
+    1131,
+    1187
+   ]
+  },
+  "fuera": []
+ },
+ "r-es-hoy": "Hola, Dani Hoy es sábado 14 de noviembre. TU PRÓXIMO PAGO ₡34,000 Tarjeta Toca pagar el 20 de noviembre. Ya pagué",
+ "r-es-deudas": "Deudas Todo lo que estás pagando, en un solo lugar. DEBÉS EN TOTAL ₡2,680,000 En 3 deudas. Ver deuda por deuda › TUS DEUDAS Préstamo personal cuota ₡62,000 · 36.48% · toca pagar el 5 ₡1,800,000 › Tarjeta mínimo ₡34,000 · 36.48% · toca pagar el 20 ₡680,000 › TUS CUOTAS · ₡25,000 AL MES Refri ₡25,000 al mes · faltan 8 · toca pagar el 10 ₡200,000 › + Agregar una deuda TU PLAN ₡121,000 al mes, a tus deudas Tus pagos ₡121",
+ "r-es-deudas-pos": {
+  "#totalCard": [
+   164,
+   360
+  ],
+  "#planCard": [
+   828,
+   1387
+  ],
+  "#splitCard": [
+   1403,
+   1727
+  ]
+ },
+ "r-es-saldos": [
+  [
+   "Préstamo personal",
+   1800000
+  ],
+  [
+   "Tarjeta",
+   680000
+  ],
+  [
+   "Refri",
+   200000
+  ]
+ ],
+ "errG": [],
+ "r-noche-form-0": {
+  "sale": true,
+  "casilla": "Ya pagué lo de noviembre Lo que ya pagaste queda pagado este mes. Tu saldo no cambia.",
+  "cuo": null,
+  "faltanL": null,
+  "pos": {
+   "#wName": [
+    430,
+    482
+   ],
+   "#wType": [
+    272,
+    338
+   ],
+   ".two": [
+    886,
+    966
+   ],
+   "#sdYaWrap": [
+    992,
+    1070
+   ],
+   "#wMinH": [
+    974,
+    992
+   ],
+   "#wCuoR": null,
+   "[data-action=\"wiz-add\"]": [
+    1238,
+    1294
+   ]
+  },
+  "fuera": []
+ },
+ "r-noche-form-1": {
+  "sale": false,
+  "casilla": null,
+  "cuo": null,
+  "faltanL": null,
+  "pos": {
+   "#wName": [
+    594,
+    646
+   ],
+   "#wType": [
+    436,
+    502
+   ],
+   ".two": [
+    1050,
+    1130
+   ],
+   "#sdYaWrap": null,
+   "#wMinH": [
+    1138,
+    1156
+   ],
+   "#wCuoR": null,
+   "[data-action=\"wiz-add\"]": [
+    1180,
+    1236
+   ]
+  },
+  "fuera": []
+ },
+ "r-noche-hoja-llena": "Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Pagás lo mismo cada mes hasta que se acaba. Con intereses, es Préstamo. Anotala solo si no viene en el pago de tu tarjeta. ¿Cuánto pagás al mes? ¿Cuántas cuotas faltan? ¿Qué día te la cobran? Te faltan ₡200,000. Termina en junio de 2027. Ya pagué lo de noviembre Lo que ya pagaste queda pagado este mes. Tu saldo no cambia. Tu pago al mes pasa a ₡121,000. Guardar",
+ "r-noche-hoja-llena-pos": {
+  "#sheetBody": [
+   64,
+   899
+  ],
+  "#sdYaWrap": [
+   724,
+   802
+  ]
+ },
+ "r-noche-hoja-llena-fuera": [],
+ "r-noche-hoy": "Hola, Dani Hoy es sábado 14 de noviembre. TU PRÓXIMO PAGO ₡34,000 Tarjeta Toca pagar el 20 de noviembre. Ya pagué",
+ "r-noche-deudas": "Deudas Todo lo que estás pagando, en un solo lugar. DEBÉS EN TOTAL ₡2,680,000 En 3 deudas. Ver deuda por deuda › TUS DEUDAS Préstamo personal cuota ₡62,000 · 36.48% · toca pagar el 5 ₡1,800,000 › Tarjeta mínimo ₡34,000 · 36.48% · toca pagar el 20 ₡680,000 › TUS CUOTAS · ₡25,000 AL MES Refri ₡25,000 al mes · faltan 8 · toca pagar el 10 ₡200,000 › + Agregar una deuda TU PLAN ₡121,000 al mes, a tus deudas Tus pagos ₡121",
+ "r-noche-deudas-pos": {
+  "#totalCard": [
+   164,
+   360
+  ],
+  "#planCard": [
+   828,
+   1387
+  ],
+  "#splitCard": [
+   1403,
+   1727
+  ]
+ },
+ "r-noche-saldos": [
+  [
+   "Préstamo personal",
+   1800000
+  ],
+  [
+   "Tarjeta",
+   680000
+  ],
+  [
+   "Refri",
+   200000
+  ]
+ ],
+ "r-320-form-0": {
+  "sale": true,
+  "casilla": "Ya pagué lo de noviembre Lo que ya pagaste queda pagado este mes. Tu saldo no cambia.",
+  "cuo": null,
+  "faltanL": null,
+  "pos": {
+   "#wName": [
+    434,
+    486
+   ],
+   "#wType": [
+    276,
+    342
+   ],
+   ".two": [
+    908,
+    988
+   ],
+   "#sdYaWrap": [
+    1014,
+    1110
+   ],
+   "#wMinH": [
+    996,
+    1014
+   ],
+   "#wCuoR": null,
+   "[data-action=\"wiz-add\"]": [
+    1278,
+    1334
+   ]
+  },
+  "fuera": []
+ },
+ "r-320-form-1": {
+  "sale": false,
+  "casilla": null,
+  "cuo": null,
+  "faltanL": null,
+  "pos": {
+   "#wName": [
+    610,
+    662
+   ],
+   "#wType": [
+    452,
+    518
+   ],
+   ".two": [
+    1084,
+    1184
+   ],
+   "#sdYaWrap": null,
+   "#wMinH": [
+    1192,
+    1210
+   ],
+   "#wCuoR": null,
+   "[data-action=\"wiz-add\"]": [
+    1234,
+    1290
+   ]
+  },
+  "fuera": []
+ },
+ "r-320-hoja-llena": "Nueva deuda Nombre Tipo Tarjeta Préstamo Compra a cuotas Pagás lo mismo cada mes hasta que se acaba. Con intereses, es Préstamo. Anotala solo si no viene en el pago de tu tarjeta. ¿Cuánto pagás al mes? ¿Cuántas cuotas faltan? ¿Qué día te la cobran? Te faltan ₡200,000. Termina en junio de 2027. Ya pagué lo de noviembre Lo que ya pagaste queda pagado este mes. Tu saldo no cambia. Tu pago al mes pasa a ₡121,000. Guardar",
+ "r-320-hoja-llena-pos": {
+  "#sheetBody": [
+   64,
+   971
+  ],
+  "#sdYaWrap": [
+   778,
+   874
+  ]
+ },
+ "r-320-hoja-llena-fuera": [],
+ "r-320-hoy": "Hola, Dani Hoy es sábado 14 de noviembre. TU PRÓXIMO PAGO ₡34,000 Tarjeta Toca pagar el 20 de noviembre. Ya pagué",
+ "r-320-deudas": "Deudas Todo lo que estás pagando, en un solo lugar. DEBÉS EN TOTAL ₡2,680,000 En 3 deudas. Ver deuda por deuda › TUS DEUDAS Préstamo personal cuota ₡62,000 · 36.48% · toca pagar el 5 ₡1,800,000 › Tarjeta mínimo ₡34,000 · 36.48% · toca pagar el 20 ₡680,000 › TUS CUOTAS · ₡25,000 AL MES Refri ₡25,000 al mes · faltan 8 · toca pagar el 10 ₡200,000 › + Agregar una deuda TU PLAN ₡121,000 al mes, a tus deudas Tus pagos ₡121",
+ "r-320-deudas-pos": {
+  "#totalCard": [
+   166,
+   348
+  ],
+  "#planCard": [
+   894,
+   1497
+  ],
+  "#splitCard": [
+   1509,
+   1895
+  ]
+ },
+ "r-320-saldos": [
+  [
+   "Préstamo personal",
+   1800000
+  ],
+  [
+   "Tarjeta",
+   680000
+  ],
+  [
+   "Refri",
+   200000
+  ]
+ ],
+ "r-en-form-0": {
+  "sale": true,
+  "casilla": "I already paid for November What you already paid is marked paid for this month. Your balance stays the same.",
+  "cuo": null,
+  "faltanL": null,
+  "pos": {
+   "#wName": [
+    430,
+    482
+   ],
+   "#wType": [
+    272,
+    338
+   ],
+   ".two": [
+    886,
+    966
+   ],
+   "#sdYaWrap": [
+    992,
+    1088
+   ],
+   "#wMinH": [
+    974,
+    992
+   ],
+   "#wCuoR": null,
+   "[data-action=\"wiz-add\"]": [
+    1256,
+    1312
+   ]
+  },
+  "fuera": []
+ },
+ "r-en-form-1": {
+  "sale": false,
+  "casilla": null,
+  "cuo": null,
+  "faltanL": null,
+  "pos": {
+   "#wName": [
+    594,
+    646
+   ],
+   "#wType": [
+    436,
+    502
+   ],
+   ".two": [
+    1050,
+    1130
+   ],
+   "#sdYaWrap": null,
+   "#wMinH": [
+    1138,
+    1156
+   ],
+   "#wCuoR": null,
+   "[data-action=\"wiz-add\"]": [
+    1180,
+    1236
+   ]
+  },
+  "fuera": []
+ },
+ "r-en-hoja-llena": "New debt Name Type Card Loan Installment purchase You pay the same each month until it ends. With interest, it's a Loan. Add it only if it's not in your card payment. How much do you pay a month? How many installments are left? What day are you charged? You still owe ₡200,000. It ends in June 2027. I already paid for November What you already paid is marked paid for this month. Your balance stays the same. Your month",
+ "r-en-hoja-llena-pos": {
+  "#sheetBody": [
+   64,
+   931
+  ],
+  "#sdYaWrap": [
+   737,
+   833
+  ]
+ },
+ "r-en-hoja-llena-fuera": [],
+ "r-en-hoy": "Hi, Dani Today is Saturday, November 14. YOUR NEXT PAYMENT ₡34,000 Credit card Due on November 20th. I paid",
+ "r-en-deudas": "Debts Everything you are paying back, in one place. YOU OWE IN TOTAL ₡2,680,000 Across 3 debts. See debt by debt › YOUR DEBTS Personal loan installment ₡62,000 · 36.48% · due on the 5th ₡1,800,000 › Credit card minimum ₡34,000 · 36.48% · due on the 20th ₡680,000 › YOUR INSTALLMENTS · ₡25,000 A MONTH Fridge ₡25,000 a month · 8 left · due on the 10th ₡200,000 › + Add a debt YOUR PLAN ₡121,000 a month, to your debts You",
+ "r-en-deudas-pos": {
+  "#totalCard": [
+   164,
+   360
+  ],
+  "#planCard": [
+   828,
+   1409
+  ],
+  "#splitCard": [
+   1425,
+   1769
+  ]
+ },
+ "r-en-saldos": [
+  [
+   "Personal loan",
+   1800000
+  ],
+  [
+   "Credit card",
+   680000
+  ],
+  [
+   "Fridge",
+   200000
+  ]
+ ]
+}

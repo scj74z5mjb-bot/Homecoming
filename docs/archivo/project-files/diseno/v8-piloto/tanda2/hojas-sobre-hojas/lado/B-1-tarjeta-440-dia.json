@@ -1,0 +1,27 @@
+{
+ "ejemplo": "B",
+ "titulo": "Deudas › Tarjeta › Cambiar › Quitar de mi plan",
+ "paso": 1,
+ "nombrePaso": "1-tarjeta",
+ "camino": "Deudas › Tarjeta",
+ "ancho": 440,
+ "alto": 956,
+ "tema": "día",
+ "izquierda": {
+  "titulo": "Como funciona hoy",
+  "archivo": "B-1-tarjeta-440-dia-1-como-funciona-hoy.png",
+  "abierto": "hist",
+  "pantallaCompleta": true,
+  "confirmacion": null,
+  "capasSobreLaPestana": 1
+ },
+ "derecha": {
+  "titulo": "Sin hoja sobre hoja",
+  "archivo": "B-1-tarjeta-440-dia-2-sin-hoja-sobre-hoja.png",
+  "abierto": "hist",
+  "pantallaCompleta": true,
+  "confirmacion": null,
+  "capasSobreLaPestana": 1
+ },
+ "nota": "Los nombres de «abierto» son los de la lista PANT de la app (el título visible está en «camino»). Pantalla entera, sin recorte."
+}

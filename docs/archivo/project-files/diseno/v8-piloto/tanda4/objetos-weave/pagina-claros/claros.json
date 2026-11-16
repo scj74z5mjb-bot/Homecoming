@@ -1,0 +1,134 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/claros/pag/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "iconos-hoja-clara-v8.html",
+ "title": "Íconos para hoja clara",
+ "h1": "Íconos de la v8: los 35, sin crema",
+ "intro": [
+  "Lo nuevo va arriba: los cinco que faltaban, dos chorreadores para escoger y las piezas grandes."
+ ],
+ "secciones": [
+  {
+   "h": "Los cinco que faltaban",
+   "p": "La planta, las tarjetas, la calculadora, el tarrito y el chanchito ya se ven completos en la hoja clara.",
+   "imgs": [
+    [
+     "c-9-suaves.png",
+     "A la izquierda, antes: planta, tarjetas, calculadora, tarrito y chanchito sobre crema, pálidos. A la derecha, después: los mismos cinco con celeste más fuerte, albaricoque e índigo",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Medida del borde con poco contraste contra la crema (menos de 1,3 a 1): antes, de 49 % a 100 %. Ahora, 0 % en los cinco.",
+    "El tarrito cambió: las monedas van apiladas."
+   ]
+  },
+  {
+   "h": "Chorreador: escogé uno",
+   "p": "Pedí un segundo, con postes rectos y base.",
+   "imgs": [
+    [
+     "c-10-chorreador.png",
+     "A la izquierda, el primer chorreador sobre crema: patas abiertas, bolsa celeste y taza. A la derecha, el segundo: marco recto con base, bolsa celeste con aro índigo y taza",
+     "n"
+    ],
+    [
+     "c-11-chorreador-noche.png",
+     "Los mismos dos chorreadores sobre fondo de noche",
+     "n"
+    ]
+   ],
+   "lista": [
+    "En el segundo la bolsa sigue pareciendo un cono, no una media. No pido un tercero."
+   ]
+  },
+  {
+   "h": "Casita y puerta grandes",
+   "p": "Para que las piezas grandes de la primera pantalla se vean nítidas.",
+   "imgs": [
+    [
+     "c-14-grandes.png",
+     "A la izquierda, la casita grande sobre fondo de noche: techo celeste, paredes albaricoque y puerta en arco. A la derecha, la puerta grande: salió cerrada, con marco durazno",
+     "n"
+    ]
+   ],
+   "lista": [
+    "La casita salió igual a la chica, al doble de tamaño. Sirve.",
+    "La puerta salió cerrada. Yo pedí la entreabierta. Es un fallo de esta corrida."
+   ]
+  },
+  {
+   "h": "El juego completo",
+   "p": "35 íconos, una sola versión de cada uno, para todas las hojas. El chorreador va el segundo hasta que escojás.",
+   "imgs": [
+    [
+     "c-12-juego-crema.png",
+     "Los 35 íconos con su nombre sobre crema",
+     "n"
+    ],
+    [
+     "c-13-juego-noche.png",
+     "Los 35 íconos con su nombre sobre fondo de noche",
+     "n"
+    ]
+   ],
+   "lista": [
+    "La puerta entreabierta sigue pálida sobre la hoja clara: la hoja abierta es durazno. Es la única de los 35 (el 37 % de su borde contrasta menos de 1,3 a 1).",
+    "La puerta y la puerta entreabierta conservan una perilla crema. La moneda tiene el centro durazno.",
+    "Las partes índigo se ven poco de noche y se pierden sobre el índigo de día: la balanza, las cuerdas, la tarjeta de atrás, la pantalla de la calculadora y los tallos de la planta."
+   ]
+  },
+  {
+   "h": "Ya lo viste: los tres que pediste",
+   "p": "El chorreador, el cuadro con el perezoso y el chanchito, y la perrita.",
+   "imgs": [
+    [
+     "c-5-tres.png",
+     "Tres íconos sobre crema con su nombre: un chorreador de madera con bolsa celeste y una taza, un cuadro con un perezoso que abraza a un chanchito, y una perrita atigrada sentada, con orejas grandes paradas",
+     "n"
+    ]
+   ],
+   "lista": [
+    "La perrita se parece en las orejas, el atigrado, el parche del pecho y la pose. El color salió más claro y más anaranjado que el de ella, para que calce con los demás.",
+    "El chorreador de esta imagen es el primero. Arriba están los dos.",
+    "Tu foto: para mandarla a Weave la subí primero a tu archivo de Figma de referencias. Si querés, la borro de ahí."
+   ]
+  },
+  {
+   "h": "Ya lo viste: los 18 rehechos",
+   "p": "Los 18 rehechos. Lo que era crema ahora es albaricoque, celeste o índigo.",
+   "imgs": [
+    [
+     "c-1-clara-1.png",
+     "A la izquierda, antes: llave, reloj, casita, calendario, reloj de arena y dominó sobre crema, con partes que casi no se ven. A la derecha, después: los mismos seis, completos",
+     "n"
+    ],
+    [
+     "c-2-clara-2.png",
+     "A la izquierda, antes: recibo, sobre, lámpara, ventana, taza y tendedero sobre crema, con partes que casi no se ven. A la derecha, después: los mismos seis, completos",
+     "n"
+    ],
+    [
+     "c-3-clara-3.png",
+     "A la izquierda, antes: sombrilla, balanza, mapa, paracaídas, eslabón roto y colchón sobre crema, con partes que casi no se ven. A la derecha, después: los mismos seis, completos",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Ninguno pierde partes ya. Las partes celestes se ven, pero suaves."
+   ]
+  },
+  {
+   "h": "Cuentas y lo que no comprobé",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "Las «alas» quedan fuera. El dibujo de antes era un avioncito de billete, que ahora sí está.",
+    "Weave: 66 créditos gastados en estas seis hojas. Quedan unos 281.",
+    "Revisión independiente: repitió las medidas de los 24 rehechos y de los cinco de ahora. Halló lo de la planta, lo del primer chorreador y, en esta vuelta, que yo callaba lo de la puerta entreabierta. Lo corregí.",
+    "Skills: artifact-design y design-critique.",
+    "No comprobado en iPhone ni en Safari, ni en el visor de claude.ai."
+   ]
+  }
+ ]
+}

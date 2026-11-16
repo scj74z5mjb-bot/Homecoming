@@ -1,0 +1,70 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 20,
+   "total": 20
+  },
+  "espacio-8px": {
+   "si": 24,
+   "total": 24
+  },
+  "toques-44": {
+   "si": 20,
+   "total": 20
+  },
+  "no-se-pierde": {
+   "si": 20,
+   "total": 20
+  },
+  "nada-nuevo": {
+   "si": 8,
+   "total": 20
+  },
+  "reducir-movimiento": {
+   "si": 20,
+   "total": 20
+  },
+  "consola": {
+   "si": 20,
+   "total": 20
+  },
+  "orden-y-tope": {
+   "si": 12,
+   "total": 12
+  },
+  "abrir-las-otras": {
+   "si": 0,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 20,
+   "total": 20
+  },
+  "contraste-graficos": {
+   "si": 152,
+   "total": 152
+  }
+ },
+ "total": {
+  "si": 316,
+  "tot": 332
+ },
+ "fallas": [
+  "nada-nuevo · camino-recorrido·base·light·440 entra sin permiso: [\"₡165,001\"] · tenía que entrar y no está: [\"+₡60,000\"]",
+  "nada-nuevo · camino-recorrido·muchos·light·440 entra sin permiso: [\"₡165,0012 h\"] · tenía que entrar y no está: [\"₡10,0002 h\"]",
+  "nada-nuevo · camino-recorrido·base·dark·440 entra sin permiso: [\"₡165,001\"] · tenía que entrar y no está: [\"+₡60,000\"]",
+  "nada-nuevo · camino-recorrido·muchos·dark·440 entra sin permiso: [\"₡165,0012 h\"] · tenía que entrar y no está: [\"₡10,0002 h\"]",
+  "nada-nuevo · camino-recorrido+otras·base·light·440 entra sin permiso: [\"₡165,001\"] · tenía que entrar y no está: [\"+₡60,000\"]",
+  "abrir-las-otras · camino-recorrido+otras·base·light·440 abierto, entra sin permiso: [\"₡165,001\"] · falta: [\"+₡60,000\"]",
+  "nada-nuevo · camino-recorrido+otras·muchos·light·440 entra sin permiso: [\"₡165,0012 h\"] · tenía que entrar y no está: [\"₡10,0002 h\"]",
+  "abrir-las-otras · camino-recorrido+otras·muchos·light·440 abierto, entra sin permiso: [\"₡165,0012 h\"] · falta: [\"₡10,0002 h\"]",
+  "nada-nuevo · camino-recorrido+otras·base·dark·440 entra sin permiso: [\"₡165,001\"] · tenía que entrar y no está: [\"+₡60,000\"]",
+  "abrir-las-otras · camino-recorrido+otras·base·dark·440 abierto, entra sin permiso: [\"₡165,001\"] · falta: [\"+₡60,000\"]",
+  "nada-nuevo · camino-recorrido+otras·muchos·dark·440 entra sin permiso: [\"₡165,0012 h\"] · tenía que entrar y no está: [\"₡10,0002 h\"]",
+  "abrir-las-otras · camino-recorrido+otras·muchos·dark·440 abierto, entra sin permiso: [\"₡165,0012 h\"] · falta: [\"₡10,0002 h\"]",
+  "nada-nuevo · camino-recorrido+lista·base·light·440 entra sin permiso: [\"₡165,001\"] · tenía que entrar y no está: [\"+₡60,000\"]",
+  "nada-nuevo · camino-recorrido+lista·muchos·light·440 entra sin permiso: [\"₡165,0012 h\"] · tenía que entrar y no está: [\"₡10,0002 h\"]",
+  "nada-nuevo · camino-recorrido+lista·base·dark·440 entra sin permiso: [\"₡165,001\"] · tenía que entrar y no está: [\"+₡60,000\"]",
+  "nada-nuevo · camino-recorrido+lista·muchos·dark·440 entra sin permiso: [\"₡165,0012 h\"] · tenía que entrar y no está: [\"₡10,0002 h\"]"
+ ]
+}

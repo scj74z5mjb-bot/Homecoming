@@ -1,0 +1,27 @@
+{
+ "ejemplo": "C",
+ "titulo": "Tu plata (con el PRO) › Casa › Ver todos › un gasto › Quitar",
+ "paso": 0,
+ "nombrePaso": "0-tu-plata",
+ "camino": "Tu plata (con el PRO)",
+ "ancho": 390,
+ "alto": 844,
+ "tema": "día",
+ "izquierda": {
+  "titulo": "Como funciona hoy",
+  "archivo": "C-0-tu-plata-390-dia-1-como-funciona-hoy.png",
+  "abierto": "",
+  "pantallaCompleta": false,
+  "confirmacion": null,
+  "capasSobreLaPestana": 0
+ },
+ "derecha": {
+  "titulo": "Sin hoja sobre hoja",
+  "archivo": "C-0-tu-plata-390-dia-2-sin-hoja-sobre-hoja.png",
+  "abierto": "",
+  "pantallaCompleta": false,
+  "confirmacion": null,
+  "capasSobreLaPestana": 0
+ },
+ "nota": "Los nombres de «abierto» son los de la lista PANT de la app (el título visible está en «camino»). Pantalla entera, sin recorte."
+}

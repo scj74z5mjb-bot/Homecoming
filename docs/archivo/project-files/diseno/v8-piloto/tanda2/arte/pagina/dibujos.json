@@ -1,0 +1,105 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/arte/pag/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "dibujos-v8.html",
+ "title": "Dibujos de la v8",
+ "h1": "Los dibujos de las hojas: se quedan o salen",
+ "intro": [
+  "Dijiste que el exceso de dibujos se tiene que ir. Esta página es sobre las 11 hojas que suben desde abajo. Propongo sacarles el dibujo: son para leer un dato o llenar un campo. Es mi opinión; no hay una medida que lo pruebe.",
+  "Cambia dos cosas que ya elegiste. La noche del 10 de noviembre dijiste que los dibujos siguen en las hojas. Y el 12 aprobaste la hoja de un gasto del año con el recibo al lado del título.",
+  "En contra de mi propuesta: aprobaste el recibo menos de un minuto antes de pedir menos dibujos. Si para vos ese dibujo no es exceso, están las otras opciones."
+ ],
+ "notas": [
+  "Los otros 10 lugares con dibujo no cambian acá. El reloj de arena y la llave de Ajustes te los pregunto aparte. La maqueta de la v8 ya trae 8 de estas hojas sin dibujo; por eso pregunto antes de que se construya."
+ ],
+ "secciones": [
+  {
+   "h": "1 · «Por día»: antes, y sin dibujo",
+   "p": "Recomiendo esta: «Sin dibujo en ninguna hoja». La hoja oscura ya la elegiste; acá solo se decide el dibujo.",
+   "imgs": [
+    [
+     "1-por-dia.png",
+     "La hoja «Por día»: antes, y sin dibujo en ninguna hoja",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "2 · Las otras dos opciones",
+   "p": "Esta imagen compara dos opciones entre sí. Es el mismo dibujo: chico (64 × 48) en la línea del título, o grande (96 × 72) como hoy. En tu teléfono el dibujo chico no baja el contenido en 7 de las 8 hojas.",
+   "imgs": [
+    [
+     "2-por-dia-otras.png",
+     "La hoja «Por día» con el dibujo chico al lado del título y con el dibujo grande, como hoy",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "3 · De noche",
+   "p": "Dos de las opciones, de noche.",
+   "imgs": [
+    [
+     "8-noche.png",
+     "La hoja «Por día» de noche: sin dibujo y con el dibujo chico al lado del título",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "4 · Una hoja con campos",
+   "p": "Esta hoja lleva además el diseño nuevo de las hojas con campos. Eso te lo muestro en su propia página. La segunda imagen compara dos opciones entre sí.",
+   "imgs": [
+    [
+     "3-pago-extra.png",
+     "La hoja «Anotar un pago extra»: antes, y sin dibujo en ninguna hoja",
+     "n"
+    ],
+    [
+     "4-pago-extra-otras.png",
+     "La hoja «Anotar un pago extra» con el dibujo chico al lado del título y con el dibujo grande, como hoy",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "5 · Las otras seis hojas",
+   "p": "La parte de arriba de cada una. Lo demás de estas hojas te lo muestro después. En «¿Querés ahorrar? Acá te ayudo» arreglé una caja que no se leía sobre la hoja oscura.",
+   "imgs": [
+    [
+     "5-otras-hojas-a.png",
+     "Lo básico, Qué podés mover y ¿Cuál me conviene?: antes, y sin dibujo en ninguna hoja",
+     "n"
+    ],
+    [
+     "6-otras-hojas-b.png",
+     "¿Querés ahorrar? Acá te ayudo, Siguiente paso: tres meses y Cuánto del camino llevás: antes, y sin dibujo en ninguna hoja",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "6 · La hoja de un gasto del año",
+   "p": "A la izquierda, como la aprobaste el 12 de noviembre. Así queda con las otras tres opciones. A la derecha, con «Sin dibujo en ninguna hoja».",
+   "imgs": [
+    [
+     "7-gasto.png",
+     "La hoja de un gasto del año: con el recibo, como la aprobaste, y sin dibujo en ninguna hoja",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "7 · Los que se quedan",
+   "p": "Así están en la 7.114. Cada uno va con el diseño nuevo de su pantalla. La tarjeta «Armá tu plan» y la taza son los dos que dejaste el 11 de noviembre. La maqueta de la v8 los escondía por error; ya pedí que vuelvan.",
+   "imgs": [
+    [
+     "9-se-quedan.png",
+     "Los ocho lugares donde el dibujo se queda, como están hoy",
+     "n"
+    ]
+   ],
+   "nota": "Las maquetas y las medidas son de un agente de Opus: las 11 hojas en 9 anchos de pantalla, de día y de noche, 198 de 198 casos. Sin dibujo, lo único que falta contra la 7.114 es el dibujo. Con el dibujo chico no falta nada, y el dibujo no tapa texto, campos ni botones.</p><p class=\"nota\">«Dibujo grande, como hoy» solo se capturó en dos hojas y no se midió. Con el dibujo chico, el título de «¿Querés ahorrar? Acá te ayudo» pasa a dos líneas y el contenido baja 28 px en tu teléfono. En un teléfono chico (320 px) eso pasa en dos hojas, 24 px. Con el recibo, el monto del gasto del año baja 20 px en un teléfono chico.</p><p class=\"nota\">Yo armé las imágenes. Otro agente revisó esta página y corregí lo que halló; esas correcciones no tuvieron una segunda revisión. No comprobado en iPhone, en Safari, en inglés ni en el visor de claude.ai."
+  }
+ ]
+}

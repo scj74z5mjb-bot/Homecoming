@@ -1,0 +1,2524 @@
+{
+ "fecha": "2026-11-13T22:58:01.155Z",
+ "falla": 13,
+ "gestoPuerta": [],
+ "orden": {
+  "semillas": [
+   {
+    "semilla": 1,
+    "orden": [
+     "sol",
+     "cuadro",
+     "llave",
+     "colchon",
+     "sombrilla",
+     "perrita",
+     "lampara",
+     "mapa",
+     "eslabon",
+     "casita",
+     "mano",
+     "sobre",
+     "tendedero",
+     "moneda",
+     "bolsa",
+     "puerta-entreabierta",
+     "calendario",
+     "balanza",
+     "planta",
+     "ventana",
+     "calculadora",
+     "chorreador",
+     "billetera",
+     "recibo",
+     "reloj-de-arena",
+     "reloj",
+     "domino",
+     "paracaidas",
+     "taza",
+     "chanchito",
+     "tarjetas",
+     "tarrito",
+     "mecedora",
+     "avioncito",
+     "puerta"
+    ]
+   },
+   {
+    "semilla": 2,
+    "orden": [
+     "sombrilla",
+     "mapa",
+     "cuadro",
+     "tarjetas",
+     "perrita",
+     "puerta",
+     "puerta-entreabierta",
+     "casita",
+     "bolsa",
+     "chanchito",
+     "lampara",
+     "tendedero",
+     "balanza",
+     "sol",
+     "ventana",
+     "avioncito",
+     "mano",
+     "calendario",
+     "recibo",
+     "reloj",
+     "eslabon",
+     "tarrito",
+     "taza",
+     "calculadora",
+     "paracaidas",
+     "billetera",
+     "planta",
+     "colchon",
+     "llave",
+     "moneda",
+     "sobre",
+     "mecedora",
+     "chorreador",
+     "domino",
+     "reloj-de-arena"
+    ]
+   },
+   {
+    "semilla": 3,
+    "orden": [
+     "puerta-entreabierta",
+     "bolsa",
+     "moneda",
+     "cuadro",
+     "domino",
+     "perrita",
+     "chorreador",
+     "puerta",
+     "lampara",
+     "tarrito",
+     "chanchito",
+     "avioncito",
+     "mecedora",
+     "ventana",
+     "reloj-de-arena",
+     "planta",
+     "tarjetas",
+     "eslabon",
+     "calendario",
+     "paracaidas",
+     "mapa",
+     "colchon",
+     "taza",
+     "tendedero",
+     "sobre",
+     "sol",
+     "casita",
+     "calculadora",
+     "sombrilla",
+     "llave",
+     "recibo",
+     "billetera",
+     "mano",
+     "balanza",
+     "reloj"
+    ]
+   },
+   {
+    "semilla": 4,
+    "orden": [
+     "colchon",
+     "calculadora",
+     "cuadro",
+     "balanza",
+     "avioncito",
+     "perrita",
+     "sombrilla",
+     "puerta-entreabierta",
+     "paracaidas",
+     "tarjetas",
+     "sol",
+     "puerta",
+     "bolsa",
+     "calendario",
+     "lampara",
+     "planta",
+     "eslabon",
+     "reloj",
+     "chanchito",
+     "llave",
+     "tendedero",
+     "recibo",
+     "reloj-de-arena",
+     "chorreador",
+     "moneda",
+     "mecedora",
+     "mapa",
+     "sobre",
+     "tarrito",
+     "mano",
+     "ventana",
+     "billetera",
+     "casita",
+     "domino",
+     "taza"
+    ]
+   },
+   {
+    "semilla": 5,
+    "orden": [
+     "puerta-entreabierta",
+     "taza",
+     "cuadro",
+     "puerta",
+     "chanchito",
+     "perrita",
+     "balanza",
+     "tendedero",
+     "lampara",
+     "mano",
+     "colchon",
+     "tarjetas",
+     "tarrito",
+     "sol",
+     "bolsa",
+     "domino",
+     "sobre",
+     "calculadora",
+     "mapa",
+     "reloj",
+     "chorreador",
+     "avioncito",
+     "llave",
+     "sombrilla",
+     "moneda",
+     "calendario",
+     "ventana",
+     "eslabon",
+     "planta",
+     "mecedora",
+     "billetera",
+     "paracaidas",
+     "casita",
+     "reloj-de-arena",
+     "recibo"
+    ]
+   },
+   {
+    "semilla": 6,
+    "orden": [
+     "mecedora",
+     "planta",
+     "taza",
+     "cuadro",
+     "bolsa",
+     "perrita",
+     "ventana",
+     "sobre",
+     "calculadora",
+     "paracaidas",
+     "tarjetas",
+     "colchon",
+     "llave",
+     "eslabon",
+     "lampara",
+     "billetera",
+     "tarrito",
+     "chanchito",
+     "domino",
+     "mano",
+     "recibo",
+     "sombrilla",
+     "sol",
+     "chorreador",
+     "puerta-entreabierta",
+     "calendario",
+     "reloj-de-arena",
+     "reloj",
+     "tendedero",
+     "balanza",
+     "mapa",
+     "casita",
+     "puerta",
+     "avioncito",
+     "moneda"
+    ]
+   },
+   {
+    "semilla": 7,
+    "orden": [
+     "recibo",
+     "cuadro",
+     "chanchito",
+     "perrita",
+     "tarjetas",
+     "reloj",
+     "ventana",
+     "mano",
+     "sol",
+     "sombrilla",
+     "colchon",
+     "tendedero",
+     "billetera",
+     "planta",
+     "paracaidas",
+     "reloj-de-arena",
+     "tarrito",
+     "chorreador",
+     "calculadora",
+     "sobre",
+     "puerta-entreabierta",
+     "domino",
+     "mecedora",
+     "bolsa",
+     "calendario",
+     "moneda",
+     "llave",
+     "casita",
+     "lampara",
+     "eslabon",
+     "mapa",
+     "puerta",
+     "taza",
+     "balanza",
+     "avioncito"
+    ]
+   },
+   {
+    "semilla": 8,
+    "orden": [
+     "tarjetas",
+     "cuadro",
+     "planta",
+     "domino",
+     "sobre",
+     "perrita",
+     "mano",
+     "taza",
+     "billetera",
+     "paracaidas",
+     "llave",
+     "reloj-de-arena",
+     "chorreador",
+     "ventana",
+     "chanchito",
+     "avioncito",
+     "mapa",
+     "puerta-entreabierta",
+     "tarrito",
+     "moneda",
+     "bolsa",
+     "calculadora",
+     "sol",
+     "reloj",
+     "eslabon",
+     "balanza",
+     "sombrilla",
+     "casita",
+     "recibo",
+     "lampara",
+     "mecedora",
+     "tendedero",
+     "colchon",
+     "puerta",
+     "calendario"
+    ]
+   },
+   {
+    "semilla": 9,
+    "orden": [
+     "tarrito",
+     "mano",
+     "cuadro",
+     "taza",
+     "perrita",
+     "sol",
+     "recibo",
+     "moneda",
+     "avioncito",
+     "billetera",
+     "ventana",
+     "balanza",
+     "colchon",
+     "sobre",
+     "eslabon",
+     "puerta-entreabierta",
+     "chorreador",
+     "tendedero",
+     "domino",
+     "llave",
+     "tarjetas",
+     "paracaidas",
+     "calendario",
+     "lampara",
+     "mecedora",
+     "mapa",
+     "bolsa",
+     "reloj",
+     "chanchito",
+     "planta",
+     "puerta",
+     "reloj-de-arena",
+     "calculadora",
+     "sombrilla",
+     "casita"
+    ]
+   },
+   {
+    "semilla": 10,
+    "orden": [
+     "balanza",
+     "domino",
+     "colchon",
+     "perrita",
+     "casita",
+     "cuadro",
+     "tendedero",
+     "bolsa",
+     "planta",
+     "eslabon",
+     "tarjetas",
+     "moneda",
+     "mapa",
+     "paracaidas",
+     "sol",
+     "recibo",
+     "mano",
+     "sombrilla",
+     "calculadora",
+     "ventana",
+     "puerta",
+     "chanchito",
+     "chorreador",
+     "sobre",
+     "taza",
+     "reloj",
+     "avioncito",
+     "billetera",
+     "calendario",
+     "lampara",
+     "llave",
+     "reloj-de-arena",
+     "puerta-entreabierta",
+     "tarrito",
+     "mecedora"
+    ]
+   },
+   {
+    "semilla": 11,
+    "orden": [
+     "puerta-entreabierta",
+     "perrita",
+     "puerta",
+     "cuadro",
+     "avioncito",
+     "tarrito",
+     "recibo",
+     "tarjetas",
+     "colchon",
+     "reloj",
+     "tendedero",
+     "planta",
+     "casita",
+     "balanza",
+     "chanchito",
+     "mano",
+     "calendario",
+     "calculadora",
+     "bolsa",
+     "sol",
+     "lampara",
+     "sobre",
+     "chorreador",
+     "taza",
+     "eslabon",
+     "domino",
+     "sombrilla",
+     "llave",
+     "billetera",
+     "mapa",
+     "reloj-de-arena",
+     "moneda",
+     "paracaidas",
+     "ventana",
+     "mecedora"
+    ]
+   },
+   {
+    "semilla": 12,
+    "orden": [
+     "mapa",
+     "puerta-entreabierta",
+     "perrita",
+     "calendario",
+     "sobre",
+     "cuadro",
+     "chanchito",
+     "recibo",
+     "chorreador",
+     "balanza",
+     "tendedero",
+     "reloj",
+     "tarrito",
+     "planta",
+     "reloj-de-arena",
+     "bolsa",
+     "sol",
+     "lampara",
+     "ventana",
+     "eslabon",
+     "mano",
+     "domino",
+     "casita",
+     "puerta",
+     "sombrilla",
+     "taza",
+     "llave",
+     "mecedora",
+     "paracaidas",
+     "avioncito",
+     "calculadora",
+     "tarjetas",
+     "moneda",
+     "billetera",
+     "colchon"
+    ]
+   },
+   {
+    "semilla": 13,
+    "orden": [
+     "sol",
+     "perrita",
+     "lampara",
+     "tendedero",
+     "calculadora",
+     "cuadro",
+     "chorreador",
+     "reloj-de-arena",
+     "sombrilla",
+     "ventana",
+     "moneda",
+     "mano",
+     "planta",
+     "chanchito",
+     "calendario",
+     "recibo",
+     "tarjetas",
+     "puerta-entreabierta",
+     "sobre",
+     "reloj",
+     "domino",
+     "bolsa",
+     "casita",
+     "mecedora",
+     "mapa",
+     "puerta",
+     "llave",
+     "colchon",
+     "taza",
+     "avioncito",
+     "tarrito",
+     "balanza",
+     "billetera",
+     "eslabon",
+     "paracaidas"
+    ]
+   },
+   {
+    "semilla": 14,
+    "orden": [
+     "recibo",
+     "lampara",
+     "tarrito",
+     "cuadro",
+     "billetera",
+     "perrita",
+     "planta",
+     "moneda",
+     "puerta",
+     "mecedora",
+     "tarjetas",
+     "sombrilla",
+     "calculadora",
+     "tendedero",
+     "sol",
+     "colchon",
+     "reloj-de-arena",
+     "ventana",
+     "chanchito",
+     "casita",
+     "bolsa",
+     "sobre",
+     "taza",
+     "balanza",
+     "chorreador",
+     "puerta-entreabierta",
+     "reloj",
+     "avioncito",
+     "paracaidas",
+     "eslabon",
+     "calendario",
+     "domino",
+     "mapa",
+     "llave",
+     "mano"
+    ]
+   },
+   {
+    "semilla": 15,
+    "orden": [
+     "puerta-entreabierta",
+     "tarrito",
+     "cuadro",
+     "recibo",
+     "sol",
+     "perrita",
+     "billetera",
+     "reloj",
+     "domino",
+     "mecedora",
+     "bolsa",
+     "eslabon",
+     "calendario",
+     "puerta",
+     "moneda",
+     "taza",
+     "planta",
+     "mapa",
+     "reloj-de-arena",
+     "sombrilla",
+     "calculadora",
+     "mano",
+     "avioncito",
+     "tarjetas",
+     "chorreador",
+     "colchon",
+     "balanza",
+     "ventana",
+     "sobre",
+     "paracaidas",
+     "casita",
+     "llave",
+     "tendedero",
+     "lampara",
+     "chanchito"
+    ]
+   },
+   {
+    "semilla": 16,
+    "orden": [
+     "balanza",
+     "paracaidas",
+     "perrita",
+     "sol",
+     "moneda",
+     "cuadro",
+     "puerta-entreabierta",
+     "mano",
+     "mecedora",
+     "planta",
+     "reloj-de-arena",
+     "taza",
+     "chanchito",
+     "bolsa",
+     "tarjetas",
+     "billetera",
+     "lampara",
+     "casita",
+     "ventana",
+     "mapa",
+     "tarrito",
+     "chorreador",
+     "calendario",
+     "sombrilla",
+     "domino",
+     "recibo",
+     "tendedero",
+     "llave",
+     "sobre",
+     "avioncito",
+     "colchon",
+     "eslabon",
+     "reloj",
+     "calculadora",
+     "puerta"
+    ]
+   },
+   {
+    "semilla": 17,
+    "orden": [
+     "planta",
+     "ventana",
+     "calendario",
+     "cuadro",
+     "moneda",
+     "perrita",
+     "tarjetas",
+     "balanza",
+     "sobre",
+     "chorreador",
+     "avioncito",
+     "reloj",
+     "sombrilla",
+     "lampara",
+     "mapa",
+     "colchon",
+     "domino",
+     "sol",
+     "puerta",
+     "llave",
+     "eslabon",
+     "bolsa",
+     "tarrito",
+     "reloj-de-arena",
+     "paracaidas",
+     "taza",
+     "tendedero",
+     "mano",
+     "chanchito",
+     "puerta-entreabierta",
+     "billetera",
+     "calculadora",
+     "mecedora",
+     "casita",
+     "recibo"
+    ]
+   },
+   {
+    "semilla": 18,
+    "orden": [
+     "reloj-de-arena",
+     "domino",
+     "perrita",
+     "avioncito",
+     "cuadro",
+     "sobre",
+     "chanchito",
+     "sombrilla",
+     "mapa",
+     "puerta",
+     "lampara",
+     "recibo",
+     "billetera",
+     "sol",
+     "moneda",
+     "casita",
+     "tarjetas",
+     "paracaidas",
+     "taza",
+     "balanza",
+     "puerta-entreabierta",
+     "colchon",
+     "calculadora",
+     "eslabon",
+     "chorreador",
+     "ventana",
+     "bolsa",
+     "tarrito",
+     "tendedero",
+     "mano",
+     "reloj",
+     "calendario",
+     "mecedora",
+     "planta",
+     "llave"
+    ]
+   },
+   {
+    "semilla": 19,
+    "orden": [
+     "calculadora",
+     "taza",
+     "perrita",
+     "reloj",
+     "cuadro",
+     "bolsa",
+     "puerta",
+     "mapa",
+     "sombrilla",
+     "reloj-de-arena",
+     "calendario",
+     "mecedora",
+     "avioncito",
+     "tarrito",
+     "casita",
+     "eslabon",
+     "paracaidas",
+     "chorreador",
+     "sol",
+     "ventana",
+     "puerta-entreabierta",
+     "chanchito",
+     "lampara",
+     "tendedero",
+     "billetera",
+     "planta",
+     "sobre",
+     "llave",
+     "moneda",
+     "colchon",
+     "tarjetas",
+     "recibo",
+     "mano",
+     "domino",
+     "balanza"
+    ]
+   },
+   {
+    "semilla": 20,
+    "orden": [
+     "sol",
+     "mano",
+     "cuadro",
+     "ventana",
+     "puerta",
+     "perrita",
+     "avioncito",
+     "tarjetas",
+     "casita",
+     "chanchito",
+     "tarrito",
+     "colchon",
+     "llave",
+     "moneda",
+     "balanza",
+     "mapa",
+     "billetera",
+     "taza",
+     "mecedora",
+     "puerta-entreabierta",
+     "calculadora",
+     "eslabon",
+     "sobre",
+     "bolsa",
+     "sombrilla",
+     "reloj",
+     "domino",
+     "recibo",
+     "planta",
+     "calendario",
+     "tendedero",
+     "chorreador",
+     "paracaidas",
+     "lampara",
+     "reloj-de-arena"
+    ]
+   },
+   {
+    "semilla": 21,
+    "orden": [
+     "sol",
+     "perrita",
+     "colchon",
+     "cuadro",
+     "mapa",
+     "sombrilla",
+     "moneda",
+     "domino",
+     "puerta-entreabierta",
+     "calendario",
+     "tarjetas",
+     "recibo",
+     "tendedero",
+     "billetera",
+     "planta",
+     "avioncito",
+     "puerta",
+     "sobre",
+     "bolsa",
+     "mecedora",
+     "balanza",
+     "casita",
+     "lampara",
+     "chanchito",
+     "calculadora",
+     "paracaidas",
+     "tarrito",
+     "taza",
+     "reloj",
+     "reloj-de-arena",
+     "llave",
+     "eslabon",
+     "chorreador",
+     "ventana",
+     "mano"
+    ]
+   },
+   {
+    "semilla": 22,
+    "orden": [
+     "mecedora",
+     "tarrito",
+     "calendario",
+     "perrita",
+     "mano",
+     "cuadro",
+     "sol",
+     "reloj-de-arena",
+     "llave",
+     "mapa",
+     "reloj",
+     "calculadora",
+     "tendedero",
+     "balanza",
+     "tarjetas",
+     "sombrilla",
+     "eslabon",
+     "chorreador",
+     "ventana",
+     "planta",
+     "puerta-entreabierta",
+     "colchon",
+     "bolsa",
+     "recibo",
+     "billetera",
+     "avioncito",
+     "paracaidas",
+     "moneda",
+     "lampara",
+     "sobre",
+     "domino",
+     "taza",
+     "casita",
+     "chanchito",
+     "puerta"
+    ]
+   },
+   {
+    "semilla": 23,
+    "orden": [
+     "paracaidas",
+     "cuadro",
+     "sombrilla",
+     "perrita",
+     "ventana",
+     "domino",
+     "chanchito",
+     "puerta-entreabierta",
+     "moneda",
+     "mano",
+     "sobre",
+     "eslabon",
+     "sol",
+     "tendedero",
+     "recibo",
+     "tarjetas",
+     "casita",
+     "reloj",
+     "lampara",
+     "chorreador",
+     "mapa",
+     "taza",
+     "balanza",
+     "calculadora",
+     "mecedora",
+     "avioncito",
+     "puerta",
+     "reloj-de-arena",
+     "llave",
+     "calendario",
+     "tarrito",
+     "colchon",
+     "planta",
+     "billetera",
+     "bolsa"
+    ]
+   },
+   {
+    "semilla": 24,
+    "orden": [
+     "tendedero",
+     "perrita",
+     "tarrito",
+     "cuadro",
+     "avioncito",
+     "sombrilla",
+     "planta",
+     "sobre",
+     "mecedora",
+     "puerta",
+     "calendario",
+     "moneda",
+     "reloj",
+     "llave",
+     "ventana",
+     "calculadora",
+     "reloj-de-arena",
+     "recibo",
+     "tarjetas",
+     "casita",
+     "lampara",
+     "chorreador",
+     "balanza",
+     "sol",
+     "mano",
+     "paracaidas",
+     "puerta-entreabierta",
+     "eslabon",
+     "chanchito",
+     "bolsa",
+     "mapa",
+     "billetera",
+     "colchon",
+     "taza",
+     "domino"
+    ]
+   },
+   {
+    "semilla": 25,
+    "orden": [
+     "paracaidas",
+     "perrita",
+     "taza",
+     "tarjetas",
+     "cuadro",
+     "mecedora",
+     "domino",
+     "ventana",
+     "sombrilla",
+     "puerta-entreabierta",
+     "avioncito",
+     "colchon",
+     "reloj-de-arena",
+     "llave",
+     "puerta",
+     "lampara",
+     "mapa",
+     "reloj",
+     "calculadora",
+     "tarrito",
+     "mano",
+     "bolsa",
+     "sobre",
+     "balanza",
+     "calendario",
+     "casita",
+     "chorreador",
+     "tendedero",
+     "eslabon",
+     "billetera",
+     "chanchito",
+     "recibo",
+     "moneda",
+     "sol",
+     "planta"
+    ]
+   },
+   {
+    "semilla": 26,
+    "orden": [
+     "llave",
+     "mano",
+     "perrita",
+     "tarjetas",
+     "cuadro",
+     "chorreador",
+     "paracaidas",
+     "casita",
+     "calculadora",
+     "billetera",
+     "recibo",
+     "colchon",
+     "lampara",
+     "bolsa",
+     "chanchito",
+     "puerta-entreabierta",
+     "sombrilla",
+     "domino",
+     "eslabon",
+     "tarrito",
+     "sobre",
+     "ventana",
+     "moneda",
+     "balanza",
+     "calendario",
+     "reloj-de-arena",
+     "puerta",
+     "planta",
+     "sol",
+     "taza",
+     "tendedero",
+     "avioncito",
+     "mapa",
+     "reloj",
+     "mecedora"
+    ]
+   },
+   {
+    "semilla": 27,
+    "orden": [
+     "paracaidas",
+     "planta",
+     "mapa",
+     "cuadro",
+     "puerta-entreabierta",
+     "perrita",
+     "moneda",
+     "mano",
+     "puerta",
+     "balanza",
+     "ventana",
+     "sobre",
+     "chorreador",
+     "calculadora",
+     "sol",
+     "reloj",
+     "mecedora",
+     "tarrito",
+     "domino",
+     "taza",
+     "bolsa",
+     "sombrilla",
+     "recibo",
+     "tarjetas",
+     "colchon",
+     "lampara",
+     "eslabon",
+     "billetera",
+     "chanchito",
+     "casita",
+     "reloj-de-arena",
+     "calendario",
+     "tendedero",
+     "avioncito",
+     "llave"
+    ]
+   },
+   {
+    "semilla": 28,
+    "orden": [
+     "calendario",
+     "colchon",
+     "perrita",
+     "mapa",
+     "lampara",
+     "cuadro",
+     "reloj",
+     "chorreador",
+     "puerta",
+     "planta",
+     "sombrilla",
+     "sol",
+     "moneda",
+     "calculadora",
+     "sobre",
+     "llave",
+     "bolsa",
+     "avioncito",
+     "ventana",
+     "mecedora",
+     "casita",
+     "balanza",
+     "tarrito",
+     "paracaidas",
+     "puerta-entreabierta",
+     "domino",
+     "reloj-de-arena",
+     "billetera",
+     "eslabon",
+     "tarjetas",
+     "chanchito",
+     "taza",
+     "tendedero",
+     "recibo",
+     "mano"
+    ]
+   },
+   {
+    "semilla": 29,
+    "orden": [
+     "calendario",
+     "cuadro",
+     "moneda",
+     "domino",
+     "tendedero",
+     "perrita",
+     "balanza",
+     "planta",
+     "tarrito",
+     "puerta",
+     "billetera",
+     "mapa",
+     "reloj-de-arena",
+     "bolsa",
+     "sol",
+     "mecedora",
+     "llave",
+     "puerta-entreabierta",
+     "tarjetas",
+     "sobre",
+     "paracaidas",
+     "recibo",
+     "lampara",
+     "reloj",
+     "mano",
+     "avioncito",
+     "ventana",
+     "chorreador",
+     "sombrilla",
+     "taza",
+     "eslabon",
+     "chanchito",
+     "colchon",
+     "calculadora",
+     "casita"
+    ]
+   },
+   {
+    "semilla": 30,
+    "orden": [
+     "puerta-entreabierta",
+     "perrita",
+     "balanza",
+     "cuadro",
+     "casita",
+     "domino",
+     "puerta",
+     "tarrito",
+     "tendedero",
+     "moneda",
+     "bolsa",
+     "planta",
+     "avioncito",
+     "mecedora",
+     "ventana",
+     "billetera",
+     "reloj-de-arena",
+     "chanchito",
+     "sobre",
+     "taza",
+     "mapa",
+     "mano",
+     "recibo",
+     "colchon",
+     "paracaidas",
+     "chorreador",
+     "sol",
+     "eslabon",
+     "reloj",
+     "lampara",
+     "calculadora",
+     "calendario",
+     "llave",
+     "sombrilla",
+     "tarjetas"
+    ]
+   },
+   {
+    "semilla": 31,
+    "orden": [
+     "tarrito",
+     "cuadro",
+     "paracaidas",
+     "tendedero",
+     "perrita",
+     "casita",
+     "ventana",
+     "moneda",
+     "calculadora",
+     "calendario",
+     "mano",
+     "domino",
+     "planta",
+     "sombrilla",
+     "eslabon",
+     "bolsa",
+     "taza",
+     "puerta-entreabierta",
+     "sobre",
+     "avioncito",
+     "llave",
+     "chorreador",
+     "tarjetas",
+     "mecedora",
+     "chanchito",
+     "mapa",
+     "puerta",
+     "reloj-de-arena",
+     "billetera",
+     "colchon",
+     "lampara",
+     "balanza",
+     "reloj",
+     "sol",
+     "recibo"
+    ]
+   },
+   {
+    "semilla": 32,
+    "orden": [
+     "eslabon",
+     "sol",
+     "cuadro",
+     "moneda",
+     "bolsa",
+     "perrita",
+     "sombrilla",
+     "domino",
+     "llave",
+     "balanza",
+     "taza",
+     "reloj-de-arena",
+     "puerta-entreabierta",
+     "recibo",
+     "mapa",
+     "chorreador",
+     "paracaidas",
+     "tarjetas",
+     "reloj",
+     "calendario",
+     "colchon",
+     "tarrito",
+     "calculadora",
+     "billetera",
+     "casita",
+     "puerta",
+     "planta",
+     "mano",
+     "avioncito",
+     "ventana",
+     "mecedora",
+     "tendedero",
+     "chanchito",
+     "sobre",
+     "lampara"
+    ]
+   },
+   {
+    "semilla": 33,
+    "orden": [
+     "tarrito",
+     "cuadro",
+     "mano",
+     "llave",
+     "casita",
+     "perrita",
+     "puerta-entreabierta",
+     "sombrilla",
+     "tarjetas",
+     "puerta",
+     "ventana",
+     "calendario",
+     "chorreador",
+     "sobre",
+     "domino",
+     "bolsa",
+     "balanza",
+     "billetera",
+     "colchon",
+     "eslabon",
+     "reloj-de-arena",
+     "mecedora",
+     "calculadora",
+     "moneda",
+     "sol",
+     "tendedero",
+     "taza",
+     "mapa",
+     "chanchito",
+     "recibo",
+     "lampara",
+     "avioncito",
+     "planta",
+     "reloj",
+     "paracaidas"
+    ]
+   },
+   {
+    "semilla": 34,
+    "orden": [
+     "moneda",
+     "perrita",
+     "reloj",
+     "cuadro",
+     "tendedero",
+     "reloj-de-arena",
+     "mecedora",
+     "llave",
+     "tarrito",
+     "chorreador",
+     "calculadora",
+     "paracaidas",
+     "domino",
+     "balanza",
+     "mano",
+     "sobre",
+     "tarjetas",
+     "sombrilla",
+     "mapa",
+     "colchon",
+     "ventana",
+     "billetera",
+     "avioncito",
+     "casita",
+     "recibo",
+     "chanchito",
+     "calendario",
+     "planta",
+     "lampara",
+     "puerta-entreabierta",
+     "taza",
+     "eslabon",
+     "bolsa",
+     "sol",
+     "puerta"
+    ]
+   },
+   {
+    "semilla": 35,
+    "orden": [
+     "reloj",
+     "cuadro",
+     "billetera",
+     "taza",
+     "perrita",
+     "tendedero",
+     "casita",
+     "sombrilla",
+     "reloj-de-arena",
+     "balanza",
+     "llave",
+     "calculadora",
+     "tarrito",
+     "mapa",
+     "sobre",
+     "chorreador",
+     "tarjetas",
+     "moneda",
+     "puerta",
+     "bolsa",
+     "colchon",
+     "ventana",
+     "lampara",
+     "paracaidas",
+     "mano",
+     "calendario",
+     "puerta-entreabierta",
+     "planta",
+     "domino",
+     "chanchito",
+     "eslabon",
+     "sol",
+     "recibo",
+     "mecedora",
+     "avioncito"
+    ]
+   },
+   {
+    "semilla": 36,
+    "orden": [
+     "mecedora",
+     "puerta-entreabierta",
+     "cuadro",
+     "domino",
+     "calendario",
+     "perrita",
+     "chorreador",
+     "avioncito",
+     "colchon",
+     "casita",
+     "billetera",
+     "recibo",
+     "bolsa",
+     "reloj-de-arena",
+     "lampara",
+     "llave",
+     "sombrilla",
+     "mano",
+     "moneda",
+     "sol",
+     "puerta",
+     "paracaidas",
+     "balanza",
+     "ventana",
+     "eslabon",
+     "tarrito",
+     "planta",
+     "sobre",
+     "mapa",
+     "tarjetas",
+     "reloj",
+     "calculadora",
+     "chanchito",
+     "taza",
+     "tendedero"
+    ]
+   },
+   {
+    "semilla": 37,
+    "orden": [
+     "tarrito",
+     "cuadro",
+     "taza",
+     "reloj",
+     "puerta",
+     "perrita",
+     "chanchito",
+     "paracaidas",
+     "chorreador",
+     "planta",
+     "billetera",
+     "casita",
+     "lampara",
+     "tarjetas",
+     "balanza",
+     "domino",
+     "colchon",
+     "bolsa",
+     "sombrilla",
+     "sobre",
+     "puerta-entreabierta",
+     "mano",
+     "sol",
+     "ventana",
+     "llave",
+     "eslabon",
+     "mapa",
+     "reloj-de-arena",
+     "calculadora",
+     "mecedora",
+     "calendario",
+     "recibo",
+     "avioncito",
+     "tendedero",
+     "moneda"
+    ]
+   },
+   {
+    "semilla": 38,
+    "orden": [
+     "avioncito",
+     "cuadro",
+     "moneda",
+     "planta",
+     "perrita",
+     "reloj-de-arena",
+     "recibo",
+     "llave",
+     "mapa",
+     "bolsa",
+     "sobre",
+     "casita",
+     "puerta-entreabierta",
+     "calendario",
+     "lampara",
+     "paracaidas",
+     "puerta",
+     "domino",
+     "balanza",
+     "mecedora",
+     "chorreador",
+     "tendedero",
+     "mano",
+     "taza",
+     "sol",
+     "chanchito",
+     "tarjetas",
+     "calculadora",
+     "eslabon",
+     "colchon",
+     "tarrito",
+     "ventana",
+     "billetera",
+     "sombrilla",
+     "reloj"
+    ]
+   },
+   {
+    "semilla": 39,
+    "orden": [
+     "recibo",
+     "cuadro",
+     "ventana",
+     "tarjetas",
+     "llave",
+     "perrita",
+     "bolsa",
+     "sol",
+     "lampara",
+     "sombrilla",
+     "sobre",
+     "calculadora",
+     "mapa",
+     "planta",
+     "eslabon",
+     "mano",
+     "tarrito",
+     "colchon",
+     "chorreador",
+     "casita",
+     "calendario",
+     "domino",
+     "puerta-entreabierta",
+     "moneda",
+     "puerta",
+     "paracaidas",
+     "reloj",
+     "chanchito",
+     "avioncito",
+     "taza",
+     "tendedero",
+     "balanza",
+     "mecedora",
+     "reloj-de-arena",
+     "billetera"
+    ]
+   },
+   {
+    "semilla": 40,
+    "orden": [
+     "eslabon",
+     "paracaidas",
+     "perrita",
+     "reloj-de-arena",
+     "cuadro",
+     "tarjetas",
+     "casita",
+     "taza",
+     "llave",
+     "recibo",
+     "mapa",
+     "tarrito",
+     "lampara",
+     "sombrilla",
+     "mecedora",
+     "colchon",
+     "tendedero",
+     "calendario",
+     "chanchito",
+     "mano",
+     "reloj",
+     "bolsa",
+     "sobre",
+     "chorreador",
+     "balanza",
+     "planta",
+     "billetera",
+     "calculadora",
+     "moneda",
+     "ventana",
+     "domino",
+     "puerta",
+     "avioncito",
+     "sol",
+     "puerta-entreabierta"
+    ]
+   }
+  ],
+  "prioridad": [],
+  "pegados": [],
+  "todos": [],
+  "azar": [],
+  "sinSemilla": {
+   "reintento": false,
+   "primeras": [
+    [
+     "mapa",
+     "perrita",
+     "tendedero",
+     "casita",
+     "cuadro",
+     "tarjetas"
+    ],
+    [
+     "ventana",
+     "sombrilla",
+     "bolsa",
+     "cuadro",
+     "domino",
+     "perrita"
+    ]
+   ]
+  }
+ },
+ "vueltas": {},
+ "sinCruces": {
+  "casos": 24,
+  "buenos": 0,
+  "todos": [
+   {
+    "forma": "linea",
+    "semilla": 1,
+    "w": 440,
+    "h": 956,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y llave a los 64 ms: 20.9 → 19.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "colchon y sombrilla a los 64 ms: 19.8 → 18.6 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y llave a los 80 ms: 20.9 → 19.3 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "colchon y sombrilla a los 80 ms: 19.8 → 17.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y llave a los 96 ms: 20.9 → 18.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "colchon y sombrilla a los 96 ms: 19.8 → 16.9 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -96.7
+   },
+   {
+    "forma": "linea",
+    "semilla": 1,
+    "w": 440,
+    "h": 956,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y lampara a los 48 ms: 19.1 → 18.1 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y lampara a los 64 ms: 19.1 → 17.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "colchon y sombrilla a los 80 ms: 18.1 → 17 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y lampara a los 80 ms: 19.1 → 16.7 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "colchon y sombrilla a los 96 ms: 18.1 → 16.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y lampara a los 96 ms: 19.1 → 15.9 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -107.7
+   },
+   {
+    "forma": "linea",
+    "semilla": 1,
+    "w": 320,
+    "h": 568,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y llave a los 64 ms: 15.2 → 14.1 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y llave a los 80 ms: 15.2 → 13.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "sol y cuadro a los 96 ms: 13.4 → 12.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y llave a los 96 ms: 15.2 → 12.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "colchon y sombrilla a los 96 ms: 14.5 → 13 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "sol y cuadro a los 112 ms: 13.4 → 11.8 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -93.7
+   },
+   {
+    "forma": "linea",
+    "semilla": 1,
+    "w": 320,
+    "h": 568,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "colchon y sombrilla a los 80 ms: 13.2 → 11.7 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y lampara a los 80 ms: 13.9 → 12.7 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "colchon y sombrilla a los 96 ms: 13.2 → 11.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y lampara a los 96 ms: 13.9 → 12.1 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "llave y colchon a los 112 ms: 13.6 → 12.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "colchon y sombrilla a los 112 ms: 13.2 → 10.6 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -95.7
+   },
+   {
+    "forma": "linea",
+    "semilla": 2,
+    "w": 440,
+    "h": 956,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "mapa y cuadro a los 64 ms: 18.3 → 17.1 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "tarjetas y perrita a los 64 ms: 20.9 → 19.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "mapa y cuadro a los 80 ms: 18.3 → 16.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "tarjetas y perrita a los 80 ms: 20.9 → 19.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "sombrilla y mapa a los 96 ms: 18.5 → 17.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "mapa y cuadro a los 96 ms: 18.3 → 15.7 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -102.6
+   },
+   {
+    "forma": "linea",
+    "semilla": 2,
+    "w": 440,
+    "h": 956,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y puerta-entreabierta a los 48 ms: 19.6 → 18.3 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y puerta-entreabierta a los 64 ms: 19.6 → 17.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y puerta-entreabierta a los 80 ms: 19.6 → 16.6 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "tarjetas y perrita a los 96 ms: 18.8 → 17.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y puerta-entreabierta a los 96 ms: 19.6 → 15.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta-entreabierta y casita a los 96 ms: 19.4 → 18.2 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -114.8
+   },
+   {
+    "forma": "linea",
+    "semilla": 2,
+    "w": 320,
+    "h": 568,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "mapa y cuadro a los 64 ms: 13.3 → 12.3 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "mapa y cuadro a los 80 ms: 13.3 → 11.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "tarjetas y perrita a los 80 ms: 15.2 → 14 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "mapa y cuadro a los 96 ms: 13.3 → 11.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "tarjetas y perrita a los 96 ms: 15.2 → 13.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "sombrilla y mapa a los 112 ms: 13.5 → 12 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -90.5
+   },
+   {
+    "forma": "linea",
+    "semilla": 2,
+    "w": 320,
+    "h": 568,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y puerta-entreabierta a los 64 ms: 14.3 → 12.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y puerta-entreabierta a los 80 ms: 14.3 → 12.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "tarjetas y perrita a los 96 ms: 13.7 → 12.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y puerta-entreabierta a los 96 ms: 14.3 → 11.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "tarjetas y perrita a los 112 ms: 13.7 → 12 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y puerta-entreabierta a los 112 ms: 14.3 → 10.5 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -103.3
+   },
+   {
+    "forma": "linea",
+    "semilla": 3,
+    "w": 440,
+    "h": 956,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y domino a los 64 ms: 18.2 → 16.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "bolsa y moneda a los 80 ms: 18.9 → 17.7 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y domino a los 80 ms: 18.2 → 15.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "bolsa y moneda a los 96 ms: 18.9 → 17.1 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y domino a los 96 ms: 18.2 → 14.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta-entreabierta y bolsa a los 112 ms: 20 → 19 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -113.4
+   },
+   {
+    "forma": "linea",
+    "semilla": 3,
+    "w": 440,
+    "h": 956,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "domino y perrita a los 48 ms: 19.3 → 18.3 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "domino y perrita a los 64 ms: 19.3 → 17.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "domino y perrita a los 80 ms: 19.3 → 16.7 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "chorreador y puerta a los 80 ms: 19.4 → 18.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y domino a los 96 ms: 19.5 → 18.3 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "domino y perrita a los 96 ms: 19.3 → 15.7 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -112.8
+   },
+   {
+    "forma": "linea",
+    "semilla": 3,
+    "w": 320,
+    "h": 568,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y domino a los 64 ms: 13.2 → 12.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "bolsa y moneda a los 80 ms: 13.8 → 12.6 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y domino a los 80 ms: 13.2 → 11.6 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "bolsa y moneda a los 96 ms: 13.8 → 12.1 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y domino a los 96 ms: 13.2 → 11 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "bolsa y moneda a los 112 ms: 13.8 → 11.6 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -98.3
+   },
+   {
+    "forma": "linea",
+    "semilla": 3,
+    "w": 320,
+    "h": 568,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "domino y perrita a los 64 ms: 14 → 12.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "domino y perrita a los 80 ms: 14 → 11.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y domino a los 96 ms: 14.2 → 13 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "domino y perrita a los 96 ms: 14 → 11 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "chorreador y puerta a los 96 ms: 14.1 → 12.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y domino a los 112 ms: 14.2 → 12.5 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -92.9
+   },
+   {
+    "forma": "linea",
+    "semilla": 4,
+    "w": 440,
+    "h": 956,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y avioncito a los 64 ms: 18 → 16.6 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "calculadora y cuadro a los 80 ms: 18.3 → 16.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y avioncito a los 80 ms: 18 → 15.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "calculadora y cuadro a los 96 ms: 18.3 → 16.1 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y avioncito a los 96 ms: 18 → 15 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "colchon y calculadora a los 112 ms: 19.9 → 18.6 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -115.5
+   },
+   {
+    "forma": "linea",
+    "semilla": 4,
+    "w": 440,
+    "h": 956,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y sombrilla a los 48 ms: 19.1 → 17.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y sombrilla a los 64 ms: 19.1 → 17.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y sombrilla a los 80 ms: 19.1 → 16.3 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y avioncito a los 96 ms: 20.9 → 19.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y sombrilla a los 96 ms: 19.1 → 15.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "sombrilla y puerta-entreabierta a los 96 ms: 18.9 → 17.4 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -121.7
+   },
+   {
+    "forma": "linea",
+    "semilla": 4,
+    "w": 320,
+    "h": 568,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "calculadora y cuadro a los 64 ms: 13.3 → 12.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "calculadora y cuadro a los 80 ms: 13.3 → 11.7 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y avioncito a los 80 ms: 13.1 → 12.1 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "colchon y calculadora a los 96 ms: 14.9 → 13.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "calculadora y cuadro a los 96 ms: 13.3 → 11.1 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y avioncito a los 96 ms: 13.1 → 11.5 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -99.6
+   },
+   {
+    "forma": "linea",
+    "semilla": 4,
+    "w": 320,
+    "h": 568,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y avioncito a los 80 ms: 15.2 → 13.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y sombrilla a los 80 ms: 13.9 → 12.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y avioncito a los 96 ms: 15.2 → 13.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y sombrilla a los 96 ms: 13.9 → 11.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y avioncito a los 112 ms: 15.2 → 12.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "perrita y sombrilla a los 112 ms: 13.9 → 11.2 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -104.2
+   },
+   {
+    "forma": "linea",
+    "semilla": 5,
+    "w": 440,
+    "h": 956,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y chanchito a los 64 ms: 21.1 → 19.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "taza y cuadro a los 80 ms: 20.7 → 19.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y chanchito a los 80 ms: 21.1 → 18.6 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "taza y cuadro a los 96 ms: 20.7 → 18.7 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y chanchito a los 96 ms: 21.1 → 17.6 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "chanchito y perrita a los 96 ms: 22.5 → 21.5 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -104.5
+   },
+   {
+    "forma": "linea",
+    "semilla": 5,
+    "w": 440,
+    "h": 956,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "chanchito y perrita a los 64 ms: 20.3 → 18.7 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "chanchito y perrita a los 80 ms: 20.3 → 17.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y tendedero a los 80 ms: 20.9 → 19.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y chanchito a los 96 ms: 19.5 → 18.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "chanchito y perrita a los 96 ms: 20.3 → 16.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y tendedero a los 96 ms: 20.9 → 18.6 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -108.6
+   },
+   {
+    "forma": "linea",
+    "semilla": 5,
+    "w": 320,
+    "h": 568,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y chanchito a los 64 ms: 15.4 → 14.3 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "taza y cuadro a los 80 ms: 15.1 → 13.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y chanchito a los 80 ms: 15.4 → 13.7 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "taza y cuadro a los 96 ms: 15.1 → 13.3 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y chanchito a los 96 ms: 15.4 → 13 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "taza y cuadro a los 112 ms: 15.1 → 12.8 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -91.9
+   },
+   {
+    "forma": "linea",
+    "semilla": 5,
+    "w": 320,
+    "h": 568,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "chanchito y perrita a los 64 ms: 14.8 → 13.3 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "chanchito y perrita a los 80 ms: 14.8 → 12.6 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y chanchito a los 96 ms: 14.2 → 13.1 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "chanchito y perrita a los 96 ms: 14.8 → 11.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "balanza y tendedero a los 96 ms: 15.2 → 13.8 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "puerta y chanchito a los 112 ms: 14.2 → 12.6 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -87.5
+   },
+   {
+    "forma": "linea",
+    "semilla": 6,
+    "w": 440,
+    "h": 956,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y bolsa a los 64 ms: 18.2 → 16.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "planta y taza a los 80 ms: 21.7 → 20.3 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y bolsa a los 80 ms: 18.2 → 16.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "planta y taza a los 96 ms: 21.7 → 19.6 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y bolsa a los 96 ms: 18.2 → 15.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "mecedora y planta a los 112 ms: 19.8 → 18.4 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -99.3
+   },
+   {
+    "forma": "linea",
+    "semilla": 6,
+    "w": 440,
+    "h": 956,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "bolsa y perrita a los 64 ms: 21.1 → 19.7 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "bolsa y perrita a los 80 ms: 21.1 → 18.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "ventana y sobre a los 80 ms: 20 → 18.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y bolsa a los 96 ms: 21.3 → 20.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "bolsa y perrita a los 96 ms: 21.1 → 17.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "ventana y sobre a los 96 ms: 20 → 17.6 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -113
+   },
+   {
+    "forma": "linea",
+    "semilla": 6,
+    "w": 320,
+    "h": 568,
+    "t": 9000,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "planta y taza a los 80 ms: 15.8 → 14.6 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y bolsa a los 80 ms: 13.3 → 11.9 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "planta y taza a los 96 ms: 15.8 → 14 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y bolsa a los 96 ms: 13.3 → 11.3 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "mecedora y planta a los 112 ms: 14.4 → 13.2 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "planta y taza a los 112 ms: 15.8 → 13.4 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -87
+   },
+   {
+    "forma": "linea",
+    "semilla": 6,
+    "w": 320,
+    "h": 568,
+    "t": 24400,
+    "fallas": [
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "bolsa y perrita a los 64 ms: 15.3 → 14.1 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "bolsa y perrita a los 80 ms: 15.3 → 13.4 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "ventana y sobre a los 80 ms: 14.5 → 13.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "cuadro y bolsa a los 96 ms: 15.5 → 14.5 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "bolsa y perrita a los 96 ms: 15.3 → 12.7 px"
+     },
+     {
+      "regla": "salida-sin-cruces",
+      "detalle": "ventana y sobre a los 96 ms: 14.5 → 13 px"
+     }
+    ],
+    "transiciones": 39,
+    "pares": 37,
+    "peor": -88.1
+   }
+  ]
+ },
+ "barrido": {
+  "cuadros": 0,
+  "buenos": 0,
+  "malos": []
+ },
+ "nitidez3x": {},
+ "salida": {
+  "casos": 16,
+  "buenos": 16,
+  "malos": []
+ },
+ "casos": 0,
+ "buenos": 0,
+ "porOpcion": {},
+ "porRegla": {},
+ "minContraste": {},
+ "malos": [],
+ "extra320x487": [],
+ "todos": []
+}

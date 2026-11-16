@@ -1,0 +1,103 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda4/revelacion/pagina-marca/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda4/revelacion/pagina-marca/herramientas/accesos-vidrio.html",
+ "salida": "la-marca-de-la-puerta.html",
+ "title": "La marca de la puerta",
+ "h1": "La marca: el logo volteado, con pellizco",
+ "intro": [
+  "Escogiste «Logo de hoy, volteado». Después pediste un pellizco abajo, en el centro, porque alguien vio dos barras. Acá va en tres lugares."
+ ],
+ "secciones": [
+  {
+   "h": "El pellizco",
+   "p": "",
+   "imgs": [
+    [
+     "m-pellizco-dia.png",
+     "Cuatro veces el encabezado con la marca chica y el nombre «homecoming», y debajo la marca grande, de día. Primero sin pellizco: la barra y la pieza albaricoque tocan el piso con esquinas casi rectas. Segundo, pellizco en la barra: la esquina de abajo a la derecha de la barra es redonda. Tercero, pellizco en la pieza: la esquina de abajo a la izquierda de la pieza albaricoque es redonda. Cuarto, pellizco en las dos: las dos esquinas son redondas y queda una muesca en el centro",
+     "n"
+    ],
+    [
+     "m-pellizco-noche.png",
+     "Las mismas cuatro formas de noche, sobre fondo casi negro",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Sin pellizco: lo que escogiste.",
+    "Pellizco en la barra: se redondea la esquina de abajo de la barra, del lado de la pieza.",
+    "Pellizco en la pieza: se redondea la esquina de abajo de la pieza albaricoque, del lado de la barra.",
+    "Pellizco en las dos: las dos esquinas."
+   ]
+  },
+  {
+   "h": "El ícono",
+   "p": "Así quedaría el ícono de la pantalla de inicio, grande y al tamaño del teléfono.",
+   "imgs": [
+    [
+     "m-iconos.png",
+     "Cinco íconos sobre papel crema, cada uno grande y chico. El de hoy: barra índigo y pieza albaricoque con la esquina redonda abajo. Sin pellizco: la pieza con la esquina redonda arriba. Pellizco en la barra: además, la esquina de abajo de la barra redonda. Pellizco en la pieza: la esquina de abajo de la pieza redonda. Pellizco en las dos: las dos esquinas redondas",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Dibujados con el mismo método del ícono de hoy. El script comprueba primero que reproduce el ícono de hoy píxel por píxel: 0 píxeles distintos en los cuatro archivos.",
+    "Esta imagen no pasó por la revisión independiente."
+   ]
+  },
+  {
+   "h": "Qué pienso",
+   "p": "Creo que el pellizco ayuda. Una «h» tiene dos patas separadas abajo; hoy las dos piezas tocan el piso juntas. Recomiendo «Pellizco en la barra».",
+   "imgs": [],
+   "lista": [
+    "A favor: las patas se separan y la pieza albaricoque sigue con el piso recto, como una puerta.",
+    "En contra: es el que menos separa las patas. Quien revisó, sin ver mi opinión, leyó «en las dos» como el que más parece una «h».",
+    "«En la pieza» y «en las dos» le quitan el piso recto a la puerta: a mí se me ve más como una hoja.",
+    "En el encabezado la marca mide 30 px de alto y ningún pellizco se nota mucho. En el ícono sí se nota en «en la barra» y «en las dos»."
+   ]
+  },
+  {
+   "h": "Las tres formas de antes",
+   "p": "",
+   "imgs": [
+    [
+     "m-tres-formas.png",
+     "Tres veces el encabezado con la marca chica y el nombre «homecoming», y debajo la marca grande de la página dos, de día. Izquierda, el logo de hoy: barra casi recta y pieza albaricoque con la esquina de abajo a la derecha redonda. Centro, el logo de hoy volteado: la misma pieza con la esquina redonda arriba a la derecha. Derecha, el arco: barra con puntas redondas y pieza albaricoque en arco",
+     "n"
+    ],
+    [
+     "m-tres-formas-noche.png",
+     "Las mismas tres formas de noche, sobre fondo casi negro",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Logo de hoy, logo de hoy volteado (el que escogiste) y arco."
+   ]
+  },
+  {
+   "h": "El logo completo",
+   "p": "Del logo ya cambió, de día: el nombre va en Plus Jakarta Sans, más chico (de 26 a 20 px) y blanco; la barra va celeste. Es por la letra nueva y por el fondo índigo. La forma de la marca no cambió.",
+   "imgs": [
+    [
+     "m-logo.png",
+     "El logo completo. A la izquierda el de la 7.114: marca índigo y albaricoque con el nombre en letra con remates. A la derecha el de la v8: la misma marca, en celeste y albaricoque sobre índigo, con el nombre en Plus Jakarta Sans",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Lo que queda",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "«Abajo, en el centro, a la izquierda» lo leí como la esquina de la barra. Si era otra, decime.",
+    "El pellizco mide 6 de radio; la esquina redonda de arriba mide 8. Se puede hacer más chico o más grande.",
+    "Un iPhone con la app ya instalada no cambia el ícono solo: hay que quitarla de la pantalla de inicio y agregarla otra vez.",
+    "Revisión independiente: comparó cada forma píxel por píxel y confirmó que cambia solo la esquina que dice. No revisó la página armada.",
+    "Skills: artifact-design y design-critique.",
+    "No comprobado en iPhone ni en Safari."
+   ]
+  }
+ ]
+}

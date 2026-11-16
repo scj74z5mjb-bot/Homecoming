@@ -1,0 +1,2281 @@
+{
+ "fecha": "2026-11-13T22:19:56.805Z",
+ "falla": 0,
+ "gestoPuerta": [],
+ "orden": {
+  "semillas": [],
+  "prioridad": [],
+  "todos": [],
+  "azar": []
+ },
+ "vueltas": {},
+ "barrido": {
+  "cuadros": 524,
+  "buenos": 524,
+  "malos": []
+ },
+ "nitidez3x": {
+  "tres 360×780": {},
+  "tres 320×568": {},
+  "tres 375×667": {},
+  "tres 375×812": {},
+  "tres 390×844": {},
+  "tres 393×852": {
+   "puerta-entreabierta": "118 px (máx. 118)"
+  },
+  "tres 414×896": {
+   "puerta-entreabierta": "139 px (máx. 118)"
+  },
+  "tres 402×874": {
+   "puerta-entreabierta": "125 px (máx. 118)"
+  },
+  "tres 430×932": {
+   "puerta-entreabierta": "154 px (máx. 118)"
+  },
+  "tres 440×956": {
+   "puerta-entreabierta": "167 px (máx. 118)"
+  }
+ },
+ "salida": {
+  "casos": 8,
+  "buenos": 0,
+  "malos": [
+   {
+    "forma": "tres",
+    "semilla": null,
+    "w": 440,
+    "h": 956,
+    "tema": "dia",
+    "fallas": [
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 200 ms: 3 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 250 ms: 8 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda tapa frase a los 250 ms"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "sol a los 300 ms: 4 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 300 ms: 15 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda tapa frase a los 300 ms"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 300 ms movió mapa 211 px"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "puerta-entreabierta sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "sol sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "moneda sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "reloj sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "calendario sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "casita sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 1400 ms movió mapa 1978 px"
+     },
+     {
+      "regla": "salida-vuelve",
+      "detalle": "30 piezas todavía corridas a los 2000 ms"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "0 piezas a la vista (mínimo 5)"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "ninguna grande a la vista"
+     },
+     {
+      "regla": "salida-vuelve · sin-filas",
+      "detalle": "centros a 0 alturas"
+     },
+     {
+      "regla": "salida-vuelve · sin-filas",
+      "detalle": "el conjunto ocupa -Infinity % del cielo"
+     },
+     {
+      "regla": "salida-vuelve · aire",
+      "detalle": "arriba -82.1 px, abajo -108.7 px"
+     }
+    ]
+   },
+   {
+    "forma": "tres",
+    "semilla": null,
+    "w": 440,
+    "h": 956,
+    "tema": "noche",
+    "fallas": [
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 200 ms: 3 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 250 ms: 8 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "sol a los 300 ms: 4 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 300 ms: 15 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda tapa frase a los 300 ms"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 300 ms movió mapa 211 px"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "puerta-entreabierta sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "sol sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "moneda sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "reloj sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "calendario sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "casita sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 1400 ms movió mapa 1977 px"
+     },
+     {
+      "regla": "salida-vuelve",
+      "detalle": "30 piezas todavía corridas a los 2000 ms"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "0 piezas a la vista (mínimo 5)"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "ninguna grande a la vista"
+     },
+     {
+      "regla": "salida-vuelve · sin-filas",
+      "detalle": "centros a 0 alturas"
+     },
+     {
+      "regla": "salida-vuelve · sin-filas",
+      "detalle": "el conjunto ocupa -Infinity % del cielo"
+     },
+     {
+      "regla": "salida-vuelve · aire",
+      "detalle": "arriba -82 px, abajo -108.6 px"
+     }
+    ]
+   },
+   {
+    "forma": "tres",
+    "semilla": null,
+    "w": 390,
+    "h": 844,
+    "tema": "dia",
+    "fallas": [
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 200 ms: 2 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 250 ms: 5 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "sol a los 300 ms: 3 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 300 ms: 10 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda tapa frase a los 300 ms"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "chanchito a los 300 ms: 3 px fuera del cielo"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 300 ms movió mapa 140 px"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "puerta-entreabierta sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "sol sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "moneda sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "reloj sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "calendario sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "casita sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "chanchito sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 1400 ms movió mapa 1306 px"
+     },
+     {
+      "regla": "salida-vuelve",
+      "detalle": "30 piezas todavía corridas a los 2000 ms"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "0 piezas a la vista (mínimo 5)"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "ninguna grande a la vista"
+     },
+     {
+      "regla": "salida-vuelve · sin-filas",
+      "detalle": "centros a 0 alturas"
+     },
+     {
+      "regla": "salida-vuelve · sin-filas",
+      "detalle": "el conjunto ocupa -Infinity % del cielo"
+     }
+    ]
+   },
+   {
+    "forma": "tres",
+    "semilla": null,
+    "w": 390,
+    "h": 844,
+    "tema": "noche",
+    "fallas": [
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 200 ms: 2 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 250 ms: 5 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "sol a los 300 ms: 3 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 300 ms: 10 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda tapa frase a los 300 ms"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "chanchito a los 300 ms: 2 px fuera del cielo"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 300 ms movió mapa 140 px"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "puerta-entreabierta sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "sol sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "moneda sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "reloj sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "calendario sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "casita sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "chanchito sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 1400 ms movió mapa 1307 px"
+     },
+     {
+      "regla": "salida-vuelve",
+      "detalle": "30 piezas todavía corridas a los 2000 ms"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "0 piezas a la vista (mínimo 5)"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "ninguna grande a la vista"
+     },
+     {
+      "regla": "salida-vuelve · sin-filas",
+      "detalle": "centros a 0 alturas"
+     },
+     {
+      "regla": "salida-vuelve · sin-filas",
+      "detalle": "el conjunto ocupa -Infinity % del cielo"
+     }
+    ]
+   },
+   {
+    "forma": "tres",
+    "semilla": null,
+    "w": 375,
+    "h": 667,
+    "tema": "dia",
+    "fallas": [
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 250 ms: 1 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "chanchito a los 250 ms: 4 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "tarrito a los 250 ms: 2 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 300 ms: 4 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "chanchito a los 300 ms: 10 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "chanchito tapa frase a los 300 ms"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "tarrito a los 300 ms: 6 px fuera del cielo"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 300 ms movió mapa 69 px"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "puerta-entreabierta sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "sol sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "moneda sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "reloj sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "calendario sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "casita sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "chanchito sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "tarrito sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "llave sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "mapa sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "puerta-entreabierta sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 1400 ms movió mapa 650 px"
+     },
+     {
+      "regla": "salida-vuelve",
+      "detalle": "30 piezas todavía corridas a los 2000 ms"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "0 piezas a la vista (mínimo 5)"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "ninguna grande a la vista"
+     }
+    ]
+   },
+   {
+    "forma": "tres",
+    "semilla": null,
+    "w": 375,
+    "h": 667,
+    "tema": "noche",
+    "fallas": [
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 250 ms: 1 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "chanchito a los 250 ms: 4 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "tarrito a los 250 ms: 2 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "moneda a los 300 ms: 4 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "chanchito a los 300 ms: 10 px fuera del cielo"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "chanchito tapa frase a los 300 ms"
+     },
+     {
+      "regla": "salida-sin-recorte",
+      "detalle": "tarrito a los 300 ms: 6 px fuera del cielo"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 300 ms movió mapa 69 px"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "puerta-entreabierta sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "sol sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "moneda sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "reloj sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "calendario sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "casita sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "chanchito sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "tarrito sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "llave sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "mapa sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "puerta-entreabierta sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 1400 ms movió mapa 650 px"
+     },
+     {
+      "regla": "salida-vuelve",
+      "detalle": "30 piezas todavía corridas a los 2000 ms"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "0 piezas a la vista (mínimo 5)"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "ninguna grande a la vista"
+     }
+    ]
+   },
+   {
+    "forma": "tres",
+    "semilla": null,
+    "w": 320,
+    "h": 568,
+    "tema": "dia",
+    "fallas": [
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 300 ms movió chanchito 149 px"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "puerta-entreabierta sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "sol sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "reloj sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "casita sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 1400 ms movió chanchito 1389 px"
+     },
+     {
+      "regla": "salida-vuelve",
+      "detalle": "18 piezas todavía corridas a los 2000 ms"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "0 piezas a la vista (mínimo 3)"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "ninguna grande a la vista"
+     }
+    ]
+   },
+   {
+    "forma": "tres",
+    "semilla": null,
+    "w": 320,
+    "h": 568,
+    "tema": "noche",
+    "fallas": [
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 300 ms movió chanchito 149 px"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "puerta-entreabierta sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "sol sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "reloj sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "salida-abre",
+      "detalle": "casita sigue en el cielo a los 700 ms"
+     },
+     {
+      "regla": "segundo-toque",
+      "detalle": "un toque a los 1400 ms movió chanchito 1390 px"
+     },
+     {
+      "regla": "salida-vuelve",
+      "detalle": "18 piezas todavía corridas a los 2000 ms"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "0 piezas a la vista (mínimo 3)"
+     },
+     {
+      "regla": "salida-vuelve · cinco-a-la-vista",
+      "detalle": "ninguna grande a la vista"
+     }
+    ]
+   }
+  ]
+ },
+ "casos": 130,
+ "buenos": 130,
+ "porOpcion": {
+  "flotando-tres": {
+   "buenos": 130,
+   "total": 130
+  }
+ },
+ "porRegla": {
+  "salida-sin-recorte": 37,
+  "segundo-toque": 16,
+  "salida-abre": 56,
+  "salida-vuelve": 8,
+  "salida-vuelve · cinco-a-la-vista": 16,
+  "salida-vuelve · sin-filas": 8,
+  "salida-vuelve · aire": 2
+ },
+ "minContraste": {
+  "nombre": 7.36,
+  "idioma": 5.29,
+  "titulo": 7.36,
+  "bajada": 5.74,
+  "frase": 6.91,
+  "principal": 7.79,
+  "secundario": 4.57,
+  "enlace": 5.65,
+  "privacidad": 5.24
+ },
+ "malos": [],
+ "extra320x487": [],
+ "todos": [
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 6000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 17000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "juego": "plano",
+   "reducido": false,
+   "t": 24000,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": true,
+   "t": null,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": true,
+   "t": null,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": true,
+   "t": null,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": true,
+   "t": null,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 393,
+   "h": 852,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": true,
+   "t": null,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 402,
+   "h": 874,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": true,
+   "t": null,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 375,
+   "h": 812,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": true,
+   "t": null,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 414,
+   "h": 896,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": true,
+   "t": null,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": true,
+   "t": null,
+   "ok": true
+  },
+  {
+   "o": "flotando",
+   "forma": "tres",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "juego": "plano",
+   "reducido": true,
+   "t": null,
+   "ok": true
+  }
+ ]
+}

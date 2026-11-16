@@ -1,0 +1,78 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/fl5/pag/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "objetos-flotando-pulida.html",
+ "title": "Objetos flotando pulida",
+ "h1": "«Objetos flotando», pulida",
+ "intro": [
+  "Es la opción que escogiste. Corregí dos cosas: las piezas se montaban y sobraba aire.",
+  "La nitidez en tu teléfono no quedó resuelta. Va explicada abajo."
+ ],
+ "secciones": [
+  {
+   "h": "Así se mueve",
+   "p": "Diez piezas pasan despacio, todas juntas. Al final un aro oscuro marca el toque en «Empezar».[[video:flotando-pulida]]",
+   "imgs": []
+  },
+  {
+   "h": "De día",
+   "p": "Antes se veían cinco piezas y mucho aire. Ahora llenan el espacio.",
+   "imgs": [
+    [
+     "f-1-dia.png",
+     "A la izquierda, antes: «Objetos flotando» de día con la puerta, la llave, el reloj, la moneda y el chanchito chicos y con aire en medio. A la derecha, después: el sol, el calendario, la puerta entreabierta cortada por el borde, el reloj, la casita, la moneda y el chanchito, más grandes y separados",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "De noche",
+   "p": "Antes la moneda tapaba al chanchito. Ahora ninguna pieza toca a otra. El «Antes» sale de un video; por eso se ve borroso.",
+   "imgs": [
+    [
+     "f-2-noche.png",
+     "A la izquierda, antes: «Objetos flotando» de noche con la moneda montada sobre el chanchito. A la derecha, después: las piezas separadas, con la puerta entreabierta cortada por el borde izquierdo",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "En teléfonos bajos",
+   "p": "Si el espacio mide menos de 150 px de alto, las piezas quedan en una fila.",
+   "imgs": [
+    [
+     "f-3-chica.png",
+     "A la izquierda, antes: «Objetos flotando» en una pantalla de 320 por 568 px, de noche, con el reloj, la puerta, la moneda, el chanchito y la casita apretados. A la derecha, después: la puerta entreabierta, el sol, el reloj y la casita en una fila, separados",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Qué cambió",
+   "p": "Los textos y los botones son los mismos.",
+   "imgs": [],
+   "lista": [
+    "Diez piezas en vez de seis. Cinco son íconos nuevos. La puerta ahora es la entreabierta.",
+    "Dos piezas grandes: la puerta entreabierta y la casita. Siempre se ve una.",
+    "Antes iban en dos capas, a distinta velocidad. Ahora van todas juntas: con dos velocidades las piezas se cruzan y se montan.",
+    "Entre dos piezas quedan 10 px o más. En tu teléfono, 11."
+   ]
+  },
+  {
+   "h": "Lo que queda",
+   "p": "Defectos que veo y lo que no comprobé.",
+   "imgs": [],
+   "lista": [
+    "Nitidez, sin resolver. En tu teléfono las dos piezas grandes se agrandan 1,4 veces sobre su arte y se pueden ver blandas. Se arregla pidiéndolas más grandes a Weave (11 créditos).",
+    "En teléfonos más chicos todo se achica. La pieza grande mide 167 px en el tuyo, 116 px a 390 por 844 y 68 px a 375 por 667.",
+    "A veces queda un hueco abajo, al centro. El movimiento es lento; se puede subir.",
+    "Con «Reducir movimiento» queda quieta, con la puerta cortada por el borde.",
+    "Medido en Chromium en 10 tamaños de teléfono, de día y de noche: nada se toca en una vuelta completa. Una prueba, la de «sin filas», es floja.",
+    "Revisión independiente: repitió las medidas. Halló que yo callaba lo de la nitidez y que sobraba texto. Corregí la página; la maqueta no cambió.",
+    "Si el video no arranca, tocá el botón de reproducir.",
+    "Skills: artifact-design, design-critique y frontend-design.",
+    "No comprobado en iPhone ni en Safari. Tampoco el video en el visor de claude.ai."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "paso": "anotar 0",
+  "capas": [],
+  "full": false,
+  "tit": "",
+  "conf": null
+ },
+ {
+  "paso": "anotar 1",
+  "capas": [],
+  "full": false,
+  "tit": "",
+  "conf": null
+ },
+ {
+  "paso": "anotar 2",
+  "capas": [],
+  "full": false,
+  "tit": "",
+  "conf": null
+ },
+ {
+  "paso": "grupo del primer gasto",
+  "g": "casa"
+ },
+ {
+  "paso": "Tu plata › grupo",
+  "capas": [
+   "bg"
+  ],
+  "full": false,
+  "tit": "Casa",
+  "conf": null,
+  "acciones": "bg-log pf-g pf-g bg-list"
+ },
+ {
+  "paso": "Tu plata › grupo › gasto",
+  "capas": [
+   "bg",
+   "pfg"
+  ],
+  "full": false,
+  "tit": "Casa",
+  "conf": null,
+  "acciones": "pf-k:Casa | pf-k:Comida | pf-k:Pasajes o gasolina | pf-k:Familia y salud | pf-k:Gustitos | pf-k:Otros | pf-rm:Quitar | sheet-back:Listo"
+ },
+ {
+  "paso": "Tu plata › grupo › gasto › Quitar",
+  "capas": [
+   "bg",
+   "pfg"
+  ],
+  "full": false,
+  "tit": "Casa",
+  "conf": "¿Quitar este gasto de ₡14,000?"
+ },
+ {
+  "paso": "Tu plata › grupo › Ver todos",
+  "capas": [
+   "bg",
+   "bgl"
+  ],
+  "full": true,
+  "tit": "Casa",
+  "conf": null
+ },
+ {
+  "paso": "Tu plata › grupo › Ver todos › gasto",
+  "capas": [
+   "bg",
+   "bgl",
+   "pfg"
+  ],
+  "full": false,
+  "tit": "Casa",
+  "conf": null
+ },
+ {
+  "errores": []
+ }
+]

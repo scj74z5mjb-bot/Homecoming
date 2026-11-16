@@ -1,0 +1,236 @@
+{
+ "320-dia-pedazo0": {
+  "peor": {
+   "t": "57% de lo que debés · tasa 11.5% al año",
+   "ratio": 4.86,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#52586C"
+  },
+  "noPasan": [],
+  "fila": "#4E5363",
+  "bloque": "#373D4F",
+  "filaVsBloque": 1.41
+ },
+ "320-dia-pedazo1": {
+  "peor": {
+   "t": "39% de lo que debés · tasa 18% al año",
+   "ratio": 4.95,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#515769"
+  },
+  "noPasan": [],
+  "fila": "#4E5363",
+  "bloque": "#363C4E",
+  "filaVsBloque": 1.43
+ },
+ "320-dia-pedazo2": {
+  "peor": {
+   "t": "4% de lo que debés · tasa 36% al año",
+   "ratio": 4.81,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#52596C"
+  },
+  "noPasan": [],
+  "fila": "#4E5464",
+  "bloque": "#363C4E",
+  "filaVsBloque": 1.45
+ },
+ "375-dia-pedazo0": {
+  "peor": {
+   "t": "57% de lo que debés · tasa 11.5% al año",
+   "ratio": 5.13,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#4F5565"
+  },
+  "noPasan": [],
+  "fila": "#4E5363",
+  "bloque": "#363C4E",
+  "filaVsBloque": 1.43
+ },
+ "375-dia-pedazo1": {
+  "peor": {
+   "t": "39% de lo que debés · tasa 18% al año",
+   "ratio": 4.95,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#515769"
+  },
+  "noPasan": [],
+  "fila": "#4E5363",
+  "bloque": "#363C4E",
+  "filaVsBloque": 1.43
+ },
+ "375-dia-pedazo2": {
+  "peor": {
+   "t": "4% de lo que debés · tasa 36% al año",
+   "ratio": 4.86,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#52586C"
+  },
+  "noPasan": [],
+  "fila": "#4E5464",
+  "bloque": "#363C4E",
+  "filaVsBloque": 1.45
+ },
+ "390-dia-pedazo0": {
+  "peor": {
+   "t": "57% de lo que debés · tasa 11.5% al año",
+   "ratio": 5.14,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#4E5565"
+  },
+  "noPasan": [],
+  "fila": "#4E5363",
+  "bloque": "#363C4E",
+  "filaVsBloque": 1.43
+ },
+ "390-dia-pedazo1": {
+  "peor": {
+   "t": "39% de lo que debés · tasa 18% al año",
+   "ratio": 4.98,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#505768"
+  },
+  "noPasan": [],
+  "fila": "#4E5363",
+  "bloque": "#363C4E",
+  "filaVsBloque": 1.43
+ },
+ "390-dia-pedazo2": {
+  "peor": {
+   "t": "4% de lo que debés · tasa 36% al año",
+   "ratio": 4.87,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#52586B"
+  },
+  "noPasan": [],
+  "fila": "#4E5363",
+  "bloque": "#363C4E",
+  "filaVsBloque": 1.43
+ },
+ "390-noche-pedazo0": {
+  "peor": {
+   "t": "57% de lo que debés · tasa 11.5% al año",
+   "ratio": 6.3,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#444852"
+  },
+  "noPasan": [],
+  "fila": "#42454F",
+  "bloque": "#292C37",
+  "filaVsBloque": 1.45
+ },
+ "390-noche-pedazo1": {
+  "peor": {
+   "t": "39% de lo que debés · tasa 18% al año",
+   "ratio": 5.98,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#474B58"
+  },
+  "noPasan": [],
+  "fila": "#42454F",
+  "bloque": "#292C37",
+  "filaVsBloque": 1.45
+ },
+ "390-noche-pedazo2": {
+  "peor": {
+   "t": "4% de lo que debés · tasa 36% al año",
+   "ratio": 5.69,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#4A4E5D"
+  },
+  "noPasan": [],
+  "fila": "#42454F",
+  "bloque": "#292C37",
+  "filaVsBloque": 1.45
+ },
+ "440-dia-pedazo0": {
+  "peor": {
+   "t": "57% de lo que debés · tasa 11.5% al año",
+   "ratio": 5.27,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#4E5363"
+  },
+  "noPasan": [],
+  "fila": "#4E5363",
+  "bloque": "#363C4E",
+  "filaVsBloque": 1.43
+ },
+ "440-dia-pedazo1": {
+  "peor": {
+   "t": "39% de lo que debés · tasa 18% al año",
+   "ratio": 5.12,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#4F5566"
+  },
+  "noPasan": [],
+  "fila": "#4E5363",
+  "bloque": "#363C4E",
+  "filaVsBloque": 1.43
+ },
+ "440-dia-pedazo2": {
+  "peor": {
+   "t": "4% de lo que debés · tasa 36% al año",
+   "ratio": 4.96,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#515768"
+  },
+  "noPasan": [],
+  "fila": "#4E5363",
+  "bloque": "#363C4E",
+  "filaVsBloque": 1.43
+ },
+ "440-noche-pedazo0": {
+  "peor": {
+   "t": "57% de lo que debés · tasa 11.5% al año",
+   "ratio": 6.58,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#42454F"
+  },
+  "noPasan": [],
+  "fila": "#42454F",
+  "bloque": "#292C37",
+  "filaVsBloque": 1.45
+ },
+ "440-noche-pedazo1": {
+  "peor": {
+   "t": "39% de lo que debés · tasa 18% al año",
+   "ratio": 6.19,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#454954"
+  },
+  "noPasan": [],
+  "fila": "#42454F",
+  "bloque": "#292C37",
+  "filaVsBloque": 1.45
+ },
+ "440-noche-pedazo2": {
+  "peor": {
+   "t": "4% de lo que debés · tasa 36% al año",
+   "ratio": 5.88,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#484C5A"
+  },
+  "noPasan": [],
+  "fila": "#42454F",
+  "bloque": "#292C37",
+  "filaVsBloque": 1.45
+ }
+}

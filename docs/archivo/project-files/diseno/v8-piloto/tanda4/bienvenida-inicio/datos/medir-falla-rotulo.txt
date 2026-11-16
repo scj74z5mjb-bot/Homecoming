@@ -1,0 +1,13 @@
+puerta 320×568 light: el rótulo «Empezar» queda a -23.9 px del borde de la puerta ; en inglés: el rótulo queda a 2.2 px del borde de la puerta
+puerta 360×780 light: el rótulo «Empezar» queda a -3.8 px del borde de la puerta
+puerta 375×667 light: el rótulo «Empezar» queda a -23.9 px del borde de la puerta ; en inglés: el rótulo queda a 2.2 px del borde de la puerta
+puerta 390×844 light: el rótulo «Empezar» queda a 5.6 px del borde de la puerta
+puerta 393×852 light: el rótulo «Empezar» queda a 6.5 px del borde de la puerta
+puerta 320×568 dark: el rótulo «Empezar» queda a -23.9 px del borde de la puerta ; en inglés: el rótulo queda a 2.2 px del borde de la puerta
+puerta 360×780 dark: el rótulo «Empezar» queda a -3.8 px del borde de la puerta
+puerta 375×667 dark: el rótulo «Empezar» queda a -23.9 px del borde de la puerta ; en inglés: el rótulo queda a 2.2 px del borde de la puerta
+puerta 390×844 dark: el rótulo «Empezar» queda a 5.6 px del borde de la puerta
+puerta 393×852 dark: el rótulo «Empezar» queda a 6.5 px del borde de la puerta
+8 de 18 casos sin fallas · con fallas por opción: {"puerta":10}
+FALLA
+exit 1

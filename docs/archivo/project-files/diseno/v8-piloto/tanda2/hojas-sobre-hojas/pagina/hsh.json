@@ -1,0 +1,149 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/hsh/pag/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "hojas-sobre-hojas-v8.html",
+ "title": "Hojas sobre hojas v8",
+ "h1": "Una sola hoja abierta a la vez",
+ "intro": [
+  "Hoy una hoja puede abrir otra hoja encima. Propongo una regla: una sola hoja abierta a la vez. La hoja que abre otra pasa a ser pantalla, con «Atrás» arriba.",
+  "Cambian tres: un gasto del año, «¿Querés ahorrar? Acá te ayudo» y un grupo del PRO. Los toques para llegar son los mismos. Ningún texto ni cifra cambia, salvo los «Atrás»: se agrega el de arriba en las tres y, con la opción «con un «Atrás»», se quita el de abajo de «¿Querés ahorrar?».",
+  "Lo que se pierde: esas tres ya no se cierran bajándolas con el dedo ni tocando afuera. Quedan con espacio vacío abajo: llenan entre 61 % y 69 % de una pantalla de 440 × 956, medido en Chromium. En el iPhone puede variar un poco.",
+  "Un cambio de comportamiento: en «Casa», si escribiste un monto y tocás «Atrás», se cierra sin preguntar. Hoy, al bajarla con el dedo, no se cierra si hay algo escrito."
+ ],
+ "notas": [
+  "Todas las capturas son de día, salvo donde dice «de noche». De día las hojas de «Vidrio» ya son oscuras.",
+  "Los formularios salen sin el diseño de las hojas con campos, que va en otra página: botones azules, y el selector «Tipo» que no se lee de día. Acá solo se decide qué es hoja y qué es pantalla.",
+  "En las fotos, el rótulo «Sin hoja sobre hoja» vale para las dos opciones sin hoja sobre hoja. Solo se distinguen en «¿Querés ahorrar? Acá te ayudo»."
+ ],
+ "secciones": [
+  {
+   "h": "1 · Un gasto del año: Marchamo",
+   "p": "Hoy sube como hoja sobre la lista. Con la regla es pantalla.",
+   "imgs": [
+    [
+     "1-marchamo.png",
+     "Marchamo: como funciona hoy, hoja sobre la lista, y sin hoja sobre hoja, pantalla",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "2 · Marchamo, al tocar «Cambiar»",
+   "p": "Hoy Marchamo desaparece y atrás se ve Tu plata. Con la regla, atrás se ve Marchamo. Esta es la razón principal de mi propuesta. A la derecha, la pantalla de atrás sale con el título chico: es un defecto de la maqueta, no de la regla.",
+   "imgs": [
+    [
+     "2-marchamo-cambiar.png",
+     "El formulario «Gasto del año»: hoy con Tu plata detrás, y sin hoja sobre hoja con Marchamo detrás",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "3 · «¿Querés ahorrar? Acá te ayudo»",
+   "p": "Como pantalla queda con dos «Atrás»: el de la barra y el de abajo. La segunda imagen es al tocar «Agregué». El título chico en la barra es el mismo defecto de la maqueta.",
+   "imgs": [
+    [
+     "3-ahorrar.png",
+     "¿Querés ahorrar? Acá te ayudo: como funciona hoy, y sin hoja sobre hoja, con dos «Atrás»",
+     "n"
+    ],
+    [
+     "4-ahorrar-agregue.png",
+     "«Agregué a mi ahorro»: hoy con Progreso detrás, y sin hoja sobre hoja con ¿Querés ahorrar? detrás",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "4 · Con dos «Atrás» o con uno",
+   "p": "Esta imagen compara dos opciones entre sí. Recomiendo «Sin hoja sobre hoja, con dos «Atrás»». El de abajo lo pediste vos la noche del 6 de noviembre. La pantalla «Más» de Ajustes ya tiene los dos. Y es la versión que pasó por las pruebas. Con uno, «Agregué» queda de borde a borde.",
+   "imgs": [
+    [
+     "4b-ahorrar-un-atras.png",
+     "¿Querés ahorrar? Acá te ayudo como pantalla: sin hoja sobre hoja, con dos «Atrás», y sin hoja sobre hoja, con un «Atrás»",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "5 · Un grupo del PRO: Casa",
+   "p": "Hoy es hoja sobre Tu plata. Con la regla es pantalla.",
+   "imgs": [
+    [
+     "5-casa.png",
+     "Casa: como funciona hoy, hoja sobre Tu plata, y sin hoja sobre hoja, pantalla",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "6 · Marchamo, de noche",
+   "p": "",
+   "imgs": [
+    [
+     "7-marchamo-noche.png",
+     "Marchamo de noche: como funciona hoy y sin hoja sobre hoja",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "7 · La pregunta «¿Quitar…?»: tres formas",
+   "p": "Es la pregunta al quitar una deuda. Recomiendo «Confirmación crema, encima (como hoy)». De día es la que más se separa de lo que tiene detrás: 12,5 a 1. La oscura casi no se separa: 1,3 a 1. El mínimo para distinguir una pieza es 3 a 1. Las cifras se midieron con la misma pregunta sobre Marchamo.",
+   "imgs": [
+    [
+     "8-conf-oscura.png",
+     "La pregunta al quitar una deuda: confirmación crema, encima (como hoy) y confirmación oscura, encima",
+     "n"
+    ],
+    [
+     "9-conf-dentro.png",
+     "La pregunta al quitar una deuda: confirmación crema, encima (como hoy) y confirmación dentro de la hoja",
+     "n"
+    ]
+   ],
+   "nota": "«Dentro de la hoja» sale en el lugar del botón «Quitar de mi plan». En este ejemplo la deuda es una pantalla, no una hoja. La pantalla no se oscurece y el rojo queda debajo de «Guardar». Falta resolver que el teclado se quede dentro de la pregunta."
+  },
+  {
+   "h": "8 · La pregunta, de noche",
+   "p": "De noche la crema ya es oscura en la 7.114 y casi no se separa: cerca de 1,3 a 1. Eso no cambia con ninguna opción.",
+   "imgs": [
+    [
+     "10-conf-noche-oscura.png",
+     "De noche: confirmación crema, encima (como hoy) y confirmación oscura, encima",
+     "n"
+    ],
+    [
+     "11-conf-noche-dentro.png",
+     "De noche: confirmación crema, encima (como hoy) y confirmación dentro de la hoja",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "9 · El aviso de abajo",
+   "p": "De día, sobre una pantalla oscura, el aviso queda sin borde: 1,1 a 1. Propongo un filo claro de 1 px. No entra hasta que digás que sí.",
+   "imgs": [
+    [
+     "13-aviso.png",
+     "El aviso de abajo sobre «Gastos del año»: aviso sin filo y aviso con filo claro",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Cómo se midió y qué falta",
+   "p": "La maqueta la armó un agente aparte. Las pruebas las escribió ese mismo agente. Yo armé la página, las fotos, la opción «con un «Atrás»» y el filo del aviso. Otro agente revisó la página.",
+   "imgs": [],
+   "lista": [
+    "144 corridas en 9 anchos de pantalla, de día y de noche. 288 pasos con el mismo estado y los mismos textos que la 7.114, salvo los «Atrás» de arriba. «Atrás» vuelve al paso anterior en 1026 de 1026 casos.",
+    "Esa prueba pasó hoy con «Confirmación crema, encima (como hoy)», con la maqueta como está. Con «Confirmación dentro de la hoja» pasó antes del último ajuste del script de prueba y no se volvió a correr. Las dos con dos «Atrás».",
+    "Sin prueba: «Sin hoja sobre hoja, con un «Atrás»», «Confirmación oscura, encima» y «Aviso con filo claro». Solo tienen las fotos. La que elijás pasa por la prueba completa antes de construirse.",
+    "En la 7.114 hay 22 lugares donde algo se abre encima de otra cosa. 15 se comprobaron corriendo la app. 7 se leyeron solo en el código: respaldo, calendario, restaurar un archivo y otros que piden un estado difícil de armar.",
+    "El recorrido de entrada no se corrió con la regla nueva.",
+    "Si lo aprobás, primero cambia el spec. Después se adaptan las pruebas viejas.",
+    "No comprobado en iPhone, en Safari, en inglés ni en el visor de claude.ai."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 4,
+   "total": 4
+  },
+  "espacio-8px": {
+   "si": 4,
+   "total": 4
+  },
+  "toques-44": {
+   "si": 4,
+   "total": 4
+  },
+  "no-se-pierde": {
+   "si": 0,
+   "total": 4
+  },
+  "nada-nuevo": {
+   "si": 4,
+   "total": 4
+  },
+  "orden-y-tope": {
+   "si": 4,
+   "total": 4
+  },
+  "reducir-movimiento": {
+   "si": 4,
+   "total": 4
+  },
+  "consola": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-graficos": {
+   "si": 76,
+   "total": 76
+  }
+ },
+ "total": {
+  "si": 108,
+  "tot": 112
+ },
+ "fallas": [
+  "no-se-pierde · todo-un-camino·base·light·440 falta en la pantalla: [\"pagaste este año\",\"2.2 meses de lo básico\"] · sale sin renglón en la lista: []",
+  "no-se-pierde · todo-un-camino·muchos·light·440 falta en la pantalla: [\"pagaste este año\",\"menos de un mes de lo básico\"] · sale sin renglón en la lista: []",
+  "no-se-pierde · todo-un-camino·base·dark·440 falta en la pantalla: [\"pagaste este año\",\"2.2 meses de lo básico\"] · sale sin renglón en la lista: []",
+  "no-se-pierde · todo-un-camino·muchos·dark·440 falta en la pantalla: [\"pagaste este año\",\"menos de un mes de lo básico\"] · sale sin renglón en la lista: []"
+ ]
+}

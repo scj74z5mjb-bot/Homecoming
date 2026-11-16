@@ -1,0 +1,272 @@
+{
+ "casos": 1,
+ "conFalla": 1,
+ "fallas": [
+  "deuda-base-390-dia: revisión {\"fuera\":[\"fullBar -12→390\"],\"cortado\":[],\"encima\":[]}",
+  "deuda-base-390-dia bajada: revisión {\"fuera\":[\"fullBar -12→390\"],\"cortado\":[],\"encima\":[]}",
+  "deuda-base-390-dia: sin su espacio (< 8 px) [\"«Azul» / .dc-dot encima\"]",
+  "deuda-base-390-dia: margen 12/24 (debe 24)",
+  "contraste deuda-base-390-dia-bajada: «Azul» 2.22 (#F6F1E7/#7BA3F6)",
+  "contraste deuda-base-390-dia: «Azul» 2.22 (#F6F1E7/#7BA3F6)"
+ ],
+ "dibujos": [],
+ "peorTexto": {
+  "k": "deuda-base-390-dia-bajada",
+  "t": "Azul",
+  "ratio": 2.22,
+  "minimo": 4.5,
+  "texto": "#F6F1E7",
+  "fondo": "#7BA3F6",
+  "fs": 17
+ },
+ "peorNoTexto": null,
+ "contrasteTexto": {
+  "deuda-base-390-dia-bajada": {
+   "peor": {
+    "t": "Azul",
+    "ratio": 2.22,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#7BA3F6",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Azul",
+     "ratio": 2.22,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#7BA3F6",
+     "fs": 17
+    }
+   ]
+  },
+  "deuda-base-390-dia": {
+   "peor": {
+    "t": "Azul",
+    "ratio": 2.22,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#7BA3F6",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Azul",
+     "ratio": 2.22,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#7BA3F6",
+     "fs": 17
+    }
+   ]
+  }
+ },
+ "res": {
+  "deuda-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Tarjeta",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "edit",
+     "w": 61.8,
+     "h": 44
+    },
+    {
+     "id": "dcol",
+     "w": 314,
+     "h": 53
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡280,000"
+   ],
+   "dato": {
+    "t": "₡280,000",
+    "fs": 28
+   },
+   "margen": [
+    12,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡620,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡55,500",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡232,295",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡47,705",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": true,
+   "espacio": [
+    "«Azul» / .dc-dot encima"
+   ],
+   "revision": {
+    "fuera": [
+     "fullBar -12→390"
+    ],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=64",
+     "big=28"
+    ]
+   },
+   "revisionBajada": {
+    "fuera": [
+     "fullBar -12→390"
+    ],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=64",
+     "big=28"
+    ]
+   },
+   "espacioBajada": [
+    "«Azul» / .dc-dot encima"
+   ],
+   "geoBajada": {
+    "pantalla": [
+     390,
+     844
+    ],
+    "full": true,
+    "titulo": {
+     "texto": "Tarjeta",
+     "letra": "22px/600",
+     "lineas": 1,
+     "fs": 22
+    },
+    "toques": [
+     {
+      "id": "full-back",
+      "w": 51.9,
+      "h": 44
+     },
+     {
+      "id": "edit",
+      "w": 61.8,
+      "h": 44
+     },
+     {
+      "id": "dcol",
+      "w": 314,
+      "h": 53
+     }
+    ],
+    "apri": [],
+    "fueraSistema": [],
+    "max": 28,
+    "deMax": [
+     "₡280,000"
+    ],
+    "dato": {
+     "t": "₡280,000",
+     "fs": 28
+    },
+    "margen": [
+     12,
+     24
+    ],
+    "cifras": [
+     {
+      "t": "₡620,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡55,500",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡232,295",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡47,705",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00013 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     }
+    ],
+    "noTexto": [],
+    "hojasDebajo": 0,
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 37,
+    "despues": 37,
+    "faltan": [],
+    "sobran": []
+   }
+  }
+ }
+}

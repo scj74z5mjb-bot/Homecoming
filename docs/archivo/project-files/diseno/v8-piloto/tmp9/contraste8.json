@@ -1,0 +1,656 @@
+{
+ "texto": {
+  "colores-de-dia~titulo-grande-bajo-la-barra~total-320-dia-bajada": {
+   "peor": {
+    "t": "4% de lo que debés · tasa 36% al año",
+    "ratio": 6.81,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3A4358",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "colores-de-dia~titulo-grande-bajo-la-barra~total-320-dia": {
+   "peor": {
+    "t": "57% de lo que debés · tasa 11.5% al año",
+    "ratio": 6.81,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3A4358",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "colores-de-dia~titulo-grande-bajo-la-barra~total-390-dia": {
+   "peor": {
+    "t": "4% de lo que debés · tasa 36% al año",
+    "ratio": 6.89,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3A4257",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "colores-de-dia~titulo-grande-bajo-la-barra~total-440-dia": {
+   "peor": {
+    "t": "4% de lo que debés · tasa 36% al año",
+    "ratio": 7.1,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#394054",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "colores-de-dia~titulo-grande-bajo-la-barra~total-440-noche": {
+   "peor": {
+    "t": "4% de lo que debés · tasa 36% al año",
+    "ratio": 8.54,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2F3443",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-320-dia-bajada": {
+   "peor": {
+    "t": "4% de lo que debés · tasa 36% al año",
+    "ratio": 6.81,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3A4358",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-320-dia": {
+   "peor": {
+    "t": "57% de lo que debés · tasa 11.5% al año",
+    "ratio": 6.81,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3A4358",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-390-dia": {
+   "peor": {
+    "t": "4% de lo que debés · tasa 36% al año",
+    "ratio": 6.89,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3A4257",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-440-dia": {
+   "peor": {
+    "t": "4% de lo que debés · tasa 36% al año",
+    "ratio": 7.1,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#394054",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-440-noche": {
+   "peor": {
+    "t": "4% de lo que debés · tasa 36% al año",
+    "ratio": 8.54,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2F3443",
+    "fs": 13
+   },
+   "noPasan": []
+  }
+ },
+ "graficos": {
+  "colores-de-dia~titulo-grande-bajo-la-barra~total-320-dia": [
+   {
+    "que": "pedazo 0",
+    "ratio": 3.21,
+    "color": "#009276",
+    "fondo": "#2F3343",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 1",
+    "ratio": 3.03,
+    "color": "#B95C3A",
+    "fondo": "#262D42",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 2",
+    "ratio": 3.01,
+    "color": "#5277C7",
+    "fondo": "#2B3041",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 0",
+    "ratio": 3.35,
+    "color": "#009276",
+    "fondo": "#2B3041",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 1",
+    "ratio": 3.08,
+    "color": "#B95C3A",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Carro",
+    "ratio": 2.56,
+    "color": "#009276",
+    "fondo": "#3A4257",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "punto de fila Préstamo Popular",
+    "ratio": 2.18,
+    "color": "#B95C3A",
+    "fondo": "#3B435A",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "punto de fila Tarjeta",
+    "ratio": null,
+    "pasa": null,
+    "nota": "fuera de la vista"
+   }
+  ],
+  "colores-de-dia~titulo-grande-bajo-la-barra~total-390-dia": [
+   {
+    "que": "pedazo 0",
+    "ratio": 3.2,
+    "color": "#009276",
+    "fondo": "#303343",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 1",
+    "ratio": 3.08,
+    "color": "#B95C3A",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 2",
+    "ratio": 3.05,
+    "color": "#5277C7",
+    "fondo": "#2A2F41",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 0",
+    "ratio": 3.5,
+    "color": "#009276",
+    "fondo": "#272D40",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 1",
+    "ratio": 3.08,
+    "color": "#B95C3A",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Carro",
+    "ratio": 2.8,
+    "color": "#009276",
+    "fondo": "#363C4F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "punto de fila Préstamo Popular",
+    "ratio": 2.33,
+    "color": "#B95C3A",
+    "fondo": "#373F52",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "punto de fila Tarjeta",
+    "ratio": 2.34,
+    "color": "#5277C7",
+    "fondo": "#394155",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "colores-de-dia~titulo-grande-bajo-la-barra~total-440-dia": [
+   {
+    "que": "pedazo 0",
+    "ratio": 3.2,
+    "color": "#009276",
+    "fondo": "#303343",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 1",
+    "ratio": 3.08,
+    "color": "#B95C3A",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 2",
+    "ratio": 3.05,
+    "color": "#5277C7",
+    "fondo": "#2A2F41",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 0",
+    "ratio": 3.56,
+    "color": "#009276",
+    "fondo": "#252C3F",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 1",
+    "ratio": 3.08,
+    "color": "#B95C3A",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Carro",
+    "ratio": 2.81,
+    "color": "#009276",
+    "fondo": "#363C4E",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "punto de fila Préstamo Popular",
+    "ratio": 2.4,
+    "color": "#B95C3A",
+    "fondo": "#363D4F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "punto de fila Tarjeta",
+    "ratio": 2.42,
+    "color": "#5277C7",
+    "fondo": "#373F52",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "colores-de-dia~titulo-grande-bajo-la-barra~total-440-noche": [
+   {
+    "que": "pedazo 0",
+    "ratio": 6.71,
+    "color": "#21BFA0",
+    "fondo": "#22232C",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 1",
+    "ratio": 6.59,
+    "color": "#E98664",
+    "fondo": "#171B27",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 2",
+    "ratio": 6.56,
+    "color": "#7BA3F6",
+    "fondo": "#1D1F2A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 0",
+    "ratio": 7.38,
+    "color": "#21BFA0",
+    "fondo": "#171B27",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 1",
+    "ratio": 6.59,
+    "color": "#E98664",
+    "fondo": "#171B27",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Carro",
+    "ratio": 5.98,
+    "color": "#21BFA0",
+    "fondo": "#292C37",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Préstamo Popular",
+    "ratio": 5.2,
+    "color": "#E98664",
+    "fondo": "#2A2E3A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Tarjeta",
+    "ratio": 5.12,
+    "color": "#7BA3F6",
+    "fondo": "#2D3240",
+    "lado": "afuera",
+    "pasa": true
+   }
+  ],
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-320-dia": [
+   {
+    "que": "pedazo 0",
+    "ratio": 5.39,
+    "color": "#21BFA0",
+    "fondo": "#2F3343",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 1",
+    "ratio": 5.25,
+    "color": "#E98664",
+    "fondo": "#272D40",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 2",
+    "ratio": 5.25,
+    "color": "#7BA3F6",
+    "fondo": "#2B3041",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 0",
+    "ratio": 5.63,
+    "color": "#21BFA0",
+    "fondo": "#2B3041",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 1",
+    "ratio": 5.33,
+    "color": "#E98664",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Carro",
+    "ratio": 4.3,
+    "color": "#21BFA0",
+    "fondo": "#3A4257",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Préstamo Popular",
+    "ratio": 3.77,
+    "color": "#E98664",
+    "fondo": "#3B435A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Tarjeta",
+    "ratio": null,
+    "pasa": null,
+    "nota": "fuera de la vista"
+   }
+  ],
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-390-dia": [
+   {
+    "que": "pedazo 0",
+    "ratio": 5.37,
+    "color": "#21BFA0",
+    "fondo": "#303343",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 1",
+    "ratio": 5.33,
+    "color": "#E98664",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 2",
+    "ratio": 5.32,
+    "color": "#7BA3F6",
+    "fondo": "#2A2F41",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 0",
+    "ratio": 5.88,
+    "color": "#21BFA0",
+    "fondo": "#272D40",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 1",
+    "ratio": 5.33,
+    "color": "#E98664",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Carro",
+    "ratio": 4.71,
+    "color": "#21BFA0",
+    "fondo": "#363C4F",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Préstamo Popular",
+    "ratio": 4.04,
+    "color": "#E98664",
+    "fondo": "#373F52",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Tarjeta",
+    "ratio": 4.07,
+    "color": "#7BA3F6",
+    "fondo": "#394156",
+    "lado": "afuera",
+    "pasa": true
+   }
+  ],
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-440-dia": [
+   {
+    "que": "pedazo 0",
+    "ratio": 5.37,
+    "color": "#21BFA0",
+    "fondo": "#303343",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 1",
+    "ratio": 5.33,
+    "color": "#E98664",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 2",
+    "ratio": 5.32,
+    "color": "#7BA3F6",
+    "fondo": "#2A2F41",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 0",
+    "ratio": 5.97,
+    "color": "#21BFA0",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 1",
+    "ratio": 5.33,
+    "color": "#E98664",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Carro",
+    "ratio": 4.72,
+    "color": "#21BFA0",
+    "fondo": "#363C4E",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Préstamo Popular",
+    "ratio": 4.16,
+    "color": "#E98664",
+    "fondo": "#363D4F",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Tarjeta",
+    "ratio": 4.22,
+    "color": "#7BA3F6",
+    "fondo": "#373F52",
+    "lado": "hueco",
+    "pasa": true
+   }
+  ],
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-440-noche": [
+   {
+    "que": "pedazo 0",
+    "ratio": 6.71,
+    "color": "#21BFA0",
+    "fondo": "#22232C",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 1",
+    "ratio": 6.59,
+    "color": "#E98664",
+    "fondo": "#171B27",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "pedazo 2",
+    "ratio": 6.56,
+    "color": "#7BA3F6",
+    "fondo": "#1D1F2A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 0",
+    "ratio": 7.38,
+    "color": "#21BFA0",
+    "fondo": "#171B27",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto del % 1",
+    "ratio": 6.59,
+    "color": "#E98664",
+    "fondo": "#171B27",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Carro",
+    "ratio": 5.98,
+    "color": "#21BFA0",
+    "fondo": "#292C37",
+    "lado": "hueco",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Préstamo Popular",
+    "ratio": 5.2,
+    "color": "#E98664",
+    "fondo": "#2A2E3A",
+    "lado": "afuera",
+    "pasa": true
+   },
+   {
+    "que": "punto de fila Tarjeta",
+    "ratio": 5.12,
+    "color": "#7BA3F6",
+    "fondo": "#2D3240",
+    "lado": "afuera",
+    "pasa": true
+   }
+  ]
+ },
+ "costura": {
+  "colores-de-dia~titulo-grande-bajo-la-barra~total-440-noche": {
+   "saltoMax": 2,
+   "en_y": 55,
+   "cambioEn20px": 3,
+   "en_y20": 55,
+   "division": false
+  },
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-440-noche": {
+   "saltoMax": 2,
+   "en_y": 55,
+   "cambioEn20px": 3,
+   "en_y20": 55,
+   "division": false
+  }
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-tu-plata/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-tu-plata/herramientas/accesos-vidrio.html",
+ "salida": "reacomodo-de-tu-plata.html",
+ "title": "Reacomodo de Tu plata",
+ "h1": "Tu plata: propuestas de reacomodo",
+ "intro": [
+  "Hoy Tu plata dice ₡800,000 tres veces y ₡41,292 dos. Acá van tres formas de ordenarla. Ninguna cifra es nueva ni se calcula distinto.",
+  "«Antes» es la v8 de hoy, sin reacomodo."
+ ],
+ "tabla": [
+  [
+   "",
+   "Antes",
+   "Después, en las tres"
+  ],
+  [
+   "₡800,000 sale",
+   "3 veces",
+   "1 vez"
+  ],
+  [
+   "₡41,292 sale",
+   "2 veces",
+   "1 vez"
+  ],
+  [
+   "Bloques",
+   "5",
+   "3"
+  ],
+  [
+   "Largo, en pantallas de un teléfono grande como el tuyo",
+   "1,7",
+   "1,2"
+  ],
+  [
+   "Largo con el PRO",
+   "2,3",
+   "1,2 a 1,3"
+  ]
+ ],
+ "secciones": [
+  {
+   "h": "Tus dos ideas (bocetos del 14 de noviembre)",
+   "p": "Las armé sobre la app real. Son bocetos: no pasaron por las pruebas ni por la revisión independiente.",
+   "imgs": [
+    [
+     "t-ideas.png",
+     "Tu plata antes y después, con tus dos ideas. Barritas con porcentaje: debajo de cada fila de «Tu mes» una barrita que empieza a la izquierda, con su porcentaje a la derecha: «Te llega al mes» 100 %, «Lo básico» 55 %, «Tus deudas» 36 %, «Ahorro de emergencia» 4 % y «Gastos del año» 2 %. Una barra con tonos: una sola barra arriba de «Tu mes», en cuatro brillos de índigo, del más fuerte para lo básico al más claro para los gastos del año; lo vacío al final es lo que te queda, y cada fila lleva un cuadrito de su tono",
+     "n"
+    ],
+    [
+     "t-barritas-casos.png",
+     "Barritas con porcentaje en tres casos. Con una deuda ya pagada: «Tus deudas» sale en dos filas, «Pagado» 10 % y «Por pagar» 26 %. Cuando no alcanza: 59 %, 38 %, 4 % y 2 %, que suman más de 100. De noche, con un gasto anotado: la frase «Te quedan ₡755,000 de ₡800,000» va debajo de la barrita de «Lo básico»",
+     "n"
+    ],
+    [
+     "t-tonos-casos.png",
+     "Una barra con tonos en tres casos. Con una deuda ya pagada: la barra no cambia. Cuando no alcanza: la barra se llena. De noche, con un gasto anotado: la fila «Lo básico» lleva además su barrita de lo que te queda",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Barritas con porcentaje: cada barrita empieza en cero y mide qué parte de lo que te llega se va en esa fila. «Te llega al mes» es 100 %.",
+    "El porcentaje es una cifra nueva en esta pantalla. Sin él, la barrita se puede leer como avance.",
+    "Una barra con tonos: una sola barra de 0 a 100, en cuatro brillos del mismo color. Lo vacío al final es lo que te queda.",
+    "En la barra con tonos, el ahorro, los gastos del año y lo que te queda son pedazos muy chicos. Los dos tonos más claros casi no se distinguen.",
+    "Cuando no alcanza, los porcentajes suman más de 100 y la barra con tonos se llena. El aviso sigue arriba.",
+    "No pude ver la pantalla de uso de Claude. La barra con tonos es mi lectura de lo que describiste."
+   ]
+  },
+  {
+   "h": "«El mes en escalones» (la arriesgada; no se entendió)",
+   "p": "La raya que separa las filas de «Tu mes» pasa a ser una barra. La primera va llena: es lo que te llega. Cada fila pinta su pedazo y empieza donde terminó la de arriba. Lo que queda sin pintar al final es lo que te queda. [[video:escalones-dia]]",
+   "imgs": [
+    [
+     "t-escalones.png",
+     "Tu plata antes y después. Antes: cinco bloques, con «Lo básico hasta tu día de pago», «Tu mes» con la fila «Lo que te queda» y «Gastos del año». Después, «El mes en escalones»: el número grande ₡41,292, el bloque de por día y días, y «Tu mes» con cinco filas; debajo de cada fila una barra. La de «Te llega al mes» va llena. La de «Lo básico» pinta un poco más de la mitad, desde la izquierda. La de «Tus deudas» pinta su pedazo a continuación. Las de «Ahorro de emergencia» y «Gastos del año» pintan pedazos chicos, casi al final",
+     "n"
+    ]
+   ],
+   "lista": [
+    "No hay texto ni cifra nueva. La barra va donde estaba la raya.",
+    "Los pedazos aparecen una vez, de arriba hacia abajo, al entrar. Dura menos de un segundo.",
+    "Es la segunda versión. Quien revisó la primera encontró que con una deuda ya pagada las barras no salían, y que se leían como barras de avance. La rehice.",
+    "En contra: nadie ha probado con personas si se entiende sin palabras. Lo que te queda es el hueco del final: mide 10 px en este ejemplo y no lleva nombre. La hice yo; eso me inclina a favor."
+   ]
+  },
+  {
+   "h": "«El mes en una barra»",
+   "p": "Una sola barra arriba de «Tu mes», partida por colores. Cada fila lleva el punto de su color.",
+   "imgs": [
+    [
+     "t-barra.png",
+     "Tu plata antes y después. Después, «El mes en una barra»: arriba de «Tu mes» una barra partida en índigo para lo básico, terracota para las deudas y tres pedazos muy chicos para el ahorro, los gastos del año y lo que te queda; cada fila lleva un punto de su color",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Con este ejemplo, el ahorro, los gastos del año y lo que te queda son pedazos de 6 a 15 px. Casi no se leen.",
+    "Falla dos medidas: tocar los pedazos chicos (54 de 198 pantallas pasan) y el contraste del albaricoque de día (1,6 a 1; el mínimo es 3 a 1).",
+    "Los colores ya significan otra cosa en la app: son los de una deuda o de un grupo."
+   ]
+  },
+  {
+   "h": "«Una sola cuenta» (la ordenada)",
+   "p": "Lo mismo de hoy, sin lo repetido. Pasa todas las medidas.",
+   "imgs": [
+    [
+     "t-cuenta.png",
+     "Tu plata antes y después. Después, «Una sola cuenta»: el número grande, el bloque de por día y días, y «Tu mes» con cinco filas separadas por rayas finas",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Es segura, pero solo recorta."
+   ]
+  },
+  {
+   "h": "Lo que hacen las tres",
+   "p": "",
+   "imgs": [
+    [
+     "t-pro.png",
+     "Tu plata con el PRO y gastos anotados. Antes: los cinco grupos del presupuesto dentro de Tu plata, después «Tu mes» y «Gastos del año»; mide 2,3 pantallas. Después: «Tu mes» con la fila «Lo básico», su barra y debajo la frase «Te quedan ₡663,000 de ₡800,000». A la derecha, la hoja que abre esa fila: «Lo básico hasta tu día de pago» con los cinco grupos, cada uno con su barra",
+     "n"
+    ],
+    [
+     "t-anual.png",
+     "La pantalla de gastos del año antes y después. Después: arriba la cajita «Apartá al mes ₡28,708», la lista de los tres gastos y abajo «+ Agregar un gasto del año»",
+     "n"
+    ],
+    [
+     "t-casos.png",
+     "«El mes en escalones» en cuatro casos. Con una deuda ya pagada: «Tus deudas» sale en dos filas, «Pagado» con visto y «Por pagar», cada una con su pedazo. Cuando la plata no alcanza: el pedazo del ahorro llega al final de la barra y «Gastos del año» no pinta nada. De noche, con un gasto anotado: la frase «Te quedan ₡755,000 de ₡800,000» va debajo de la barra de «Lo básico». En una pantalla angosta",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Sale la fila «Lo que te queda» de «Tu mes». Es el número grande de arriba.",
+    "Sale el bloque «Lo básico hasta tu día de pago». Lo suyo pasa a la fila «Lo básico». Con el PRO, los grupos van en la hoja que abre esa fila.",
+    "Regla nueva: la frase «Te quedan ₡755,000 de ₡800,000» sale solo cuando ya anotaste un gasto. Ese día ₡800,000 sale 2 veces: en la fila y en la frase.",
+    "Sale el bloque «Gastos del año». «Apartá al mes» y «+ Agregar un gasto del año» pasan a la pantalla que abre la fila.",
+    "Cuesta un toque más: agregar un gasto del año, abrir un grupo y «Cambiar montos» pasan de 1 toque a 2."
+   ]
+  },
+  {
+   "h": "Cuál recomiendo",
+   "p": "«Barritas con porcentaje», tu idea.",
+   "imgs": [],
+   "lista": [
+    "Se explica sola: «Te llega al mes» dice 100 % y cada fila dice su parte.",
+    "Antes de pasarla a construcción le corro las pruebas y la revisión independiente.",
+    "«Una sola cuenta» sigue siendo la opción sin gráficas.",
+    "«El mes en escalones» y «El mes en una barra» de colores quedan fuera: la primera no se entendió y la segunda falla dos medidas."
+   ]
+  },
+  {
+   "h": "Lo que falta",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "«Presupuesto por grupo» sigue siendo del PRO en las tres. No cambia.",
+    "«Hasta tu día de pago» dice plata en Hoy (₡41,292) y días en Tu plata (13 días). Arreglarlo pide texto nuevo; lo propongo aparte.",
+    "El recorrido del PRO ilumina los grupos, que ahora están en la hoja. Hay que apuntarlo de nuevo.",
+    "La fila «Lo básico» ya no dice «hasta tu día de pago». Lo dice el título de su hoja.",
+    "«Riteve» es un dato de ejemplo de la app y lleva marca. Se cambia aparte.",
+    "Medidas de «Una sola cuenta»: 198 de 198 pantallas sin nada cortado, encimado ni pegado y con toques de 44. Las dos primeras: 35 de 35 funciones llegan a la misma hoja. Siete sabotajes hicieron fallar las pruebas.",
+    "Medidas de «El mes en escalones»: 66 de 66 pantallas en tres anchos (320, 390 y 440), no en los nueve. Contraste de las barras: 546 de 546. Prueba propia: el lugar y el ancho de cada pedazo contra el monto de su fila, 132 de 132, en 16 casos y dos anchos. Cuatro sabotajes la hicieron fallar; dos los propuso quien revisó: pedazos corridos 3 % (0 de 132 en su lugar) y 20 % más anchos (8 de 132 con el ancho bien). Usa las mismas hojas de «Una sola cuenta»; no las medí otra vez.",
+    "Revisión independiente: hizo 22 corridas más (inglés, quincena, un pago a medias, PRO con un grupo pasado) y las barras siguieron la cuenta en todos. Pidió tres cambios de texto y 1 px más de espacio; están hechos. No revisó los nueve anchos, las hojas con esta propuesta, la página abierta en un navegador ni el video cuadro por cuadro.",
+    "Skills: artifact-design y design-critique.",
+    "No comprobado en iPhone, en Safari ni con lector de pantalla."
+   ]
+  }
+ ]
+}

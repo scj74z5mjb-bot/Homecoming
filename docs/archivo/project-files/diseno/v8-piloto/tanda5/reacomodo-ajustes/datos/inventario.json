@@ -1,0 +1,1575 @@
+{
+ "base": {
+  "forma": [
+   "Tus números (abierto)",
+   "Preferencias (cerrado)",
+   "Tus datos (cerrado)",
+   "Ayuda (cerrado)"
+  ],
+  "frases": [
+   "Se guardan solo en este celular. Descargá un respaldo de vez en cuando."
+  ],
+  "filas": [
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "sal",
+    "texto": "Lo que te llega al mes",
+    "sub": "",
+    "dato": "₡1,450,000",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:sal",
+     "titulo": "Lo que te llega al mes",
+     "campos": ""
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "pay",
+    "texto": "Día de pago",
+    "sub": "",
+    "dato": "24",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:pay",
+     "titulo": "Día de pago",
+     "campos": "sPay"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "hrs",
+    "texto": "Horas que trabajás a la semana",
+    "sub": "",
+    "dato": "40",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:hrs",
+     "titulo": "Horas que trabajás a la semana",
+     "campos": "sHrs"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "ess",
+    "texto": "Lo básico al mes",
+    "sub": "",
+    "dato": "₡800,000",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:ess",
+     "titulo": "Lo básico al mes",
+     "campos": "sEss"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "fund",
+    "texto": "Ahorro al mes",
+    "sub": "",
+    "dato": "₡60,000",
+    "flecha": true,
+    "alto": 52,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:fund",
+     "titulo": "Ahorro al mes",
+     "campos": "sFund"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "set-f",
+    "k": "name",
+    "texto": "Cómo te llamo",
+    "sub": "",
+    "dato": "Wil",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:name",
+     "titulo": "Cómo te llamo",
+     "campos": "sName"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "set-f",
+    "k": "lang",
+    "texto": "Idioma",
+    "sub": "",
+    "dato": "Español",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:lang",
+     "titulo": "Idioma",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "set-f",
+    "k": "theme",
+    "texto": "Tema",
+    "sub": "",
+    "dato": "Claro",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:theme",
+     "titulo": "Tema",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "cur-sheet",
+    "k": "",
+    "texto": "Moneda",
+    "sub": "",
+    "dato": "₡",
+    "flecha": true,
+    "alto": 52,
+    "abre": {
+     "tipo": "hoja",
+     "k": "cur",
+     "titulo": "Moneda",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "backup",
+    "k": "",
+    "texto": "Descargar respaldo",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "descarga",
+     "archivo": "homecoming-respaldo-2026-11-11.json"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "csv",
+    "k": "",
+    "texto": "Exportar pagos (CSV)",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "descarga",
+     "archivo": "homecoming-pagos.csv"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "restore",
+    "k": "",
+    "texto": "Restaurar un respaldo",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 52,
+    "abre": {
+     "tipo": "elegir-archivo"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "reset",
+    "k": "",
+    "texto": "Borrar todo y empezar de cero",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 44,
+    "abre": {
+     "tipo": "pregunta",
+     "txt": "¿Borrar todo? Tus datos se borran de este celular y volvés a la bienve"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Ayuda",
+    "act": "tour",
+    "k": "",
+    "texto": "Ver el recorrido otra vez",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "recorrido",
+     "k": "today:0",
+     "txt": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Ayuda",
+    "act": "more",
+    "k": "",
+    "texto": "Datos de ejemplo",
+    "sub": "",
+    "dato": "",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "more",
+     "titulo": "Datos de ejemplo",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Ayuda",
+    "act": "fb-sheet",
+    "k": "",
+    "texto": "Contanos",
+    "sub": "¿Algo no se entiende? Escribinos.",
+    "dato": "",
+    "flecha": true,
+    "alto": 77,
+    "abre": {
+     "tipo": "hoja",
+     "k": "fb",
+     "titulo": "Contanos",
+     "campos": "fbTxt"
+    },
+    "toquesHoy": 3
+   }
+  ],
+  "otros": [
+   {
+    "k": "sal",
+    "nombre": "Tu plata → fila «Te llega al mes»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:sal",
+     "titulo": "Lo que te llega al mes",
+     "campos": "",
+     "acciones": "ing-edit sheet-back"
+    },
+    "mismaHuella": true
+   },
+   {
+    "k": "pay",
+    "nombre": "Tu plata → cajita «Hasta tu día de pago»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:pay",
+     "titulo": "Día de pago",
+     "campos": "sPay",
+     "acciones": "set-save[pay] set-back[pay]"
+    },
+    "mismaHuella": true
+   },
+   {
+    "k": "pay",
+    "nombre": "Ajustes → «Lo que te llega al mes» → «Cambiar» (el campo del día está ahí)",
+    "toquesDesdeHoy": 3,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "set:sal",
+     "titulo": "Lo que te llega al mes",
+     "campos": "sSal,sQ1,sPay,sAgui",
+     "acciones": "pf-qm pf-qm ing-save ing-back"
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "ess",
+    "nombre": "Tu plata → fila «Lo básico»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "hoja",
+     "k": "",
+     "titulo": "Lo básico",
+     "campos": "eEss",
+     "acciones": "ess-save pf-pro"
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "fund",
+    "nombre": "Progreso → «¿Querés ahorrar? Acá te ayudo»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "ahorrar",
+     "titulo": "¿Querés ahorrar? Acá te ayudo",
+     "campos": "",
+     "acciones": "close fund[add]"
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "tour",
+    "nombre": "«?» de la barra de arriba (en Hoy)",
+    "toquesDesdeHoy": 1,
+    "abre": {
+     "tipo": "recorrido",
+     "k": "today:0",
+     "txt": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q",
+     "acciones": ""
+    },
+    "mismaHuella": true
+   }
+  ],
+  "seVe": {
+   "pay": [
+    "today",
+    "savings"
+   ],
+   "name": [
+    "today"
+   ],
+   "sal": [
+    "savings"
+   ],
+   "ess": [
+    "savings"
+   ],
+   "fund": [
+    "savings"
+   ]
+  },
+  "errores": []
+ },
+ "pro": {
+  "forma": [
+   "Tus números (abierto)",
+   "Preferencias (cerrado)",
+   "Tus datos (cerrado)",
+   "Ayuda (cerrado)"
+  ],
+  "frases": [
+   "Se guardan solo en este celular. Descargá un respaldo de vez en cuando."
+  ],
+  "filas": [
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "sal",
+    "texto": "Lo que te llega al mes",
+    "sub": "",
+    "dato": "₡1,450,000",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:sal",
+     "titulo": "Lo que te llega al mes",
+     "campos": ""
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "pay",
+    "texto": "Día de pago",
+    "sub": "",
+    "dato": "24",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:pay",
+     "titulo": "Día de pago",
+     "campos": "sPay"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "hrs",
+    "texto": "Horas que trabajás a la semana",
+    "sub": "",
+    "dato": "40",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:hrs",
+     "titulo": "Horas que trabajás a la semana",
+     "campos": "sHrs"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "ess",
+    "texto": "Lo básico al mes",
+    "sub": "",
+    "dato": "₡800,000",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:ess",
+     "titulo": "Lo básico al mes",
+     "campos": "sEss"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "fund",
+    "texto": "Ahorro al mes",
+    "sub": "",
+    "dato": "₡60,000",
+    "flecha": true,
+    "alto": 52,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:fund",
+     "titulo": "Ahorro al mes",
+     "campos": "sFund"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "set-f",
+    "k": "name",
+    "texto": "Cómo te llamo",
+    "sub": "",
+    "dato": "Wil",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:name",
+     "titulo": "Cómo te llamo",
+     "campos": "sName"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "set-f",
+    "k": "lang",
+    "texto": "Idioma",
+    "sub": "",
+    "dato": "Español",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:lang",
+     "titulo": "Idioma",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "set-f",
+    "k": "theme",
+    "texto": "Tema",
+    "sub": "",
+    "dato": "Claro",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:theme",
+     "titulo": "Tema",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "cur-sheet",
+    "k": "",
+    "texto": "Moneda",
+    "sub": "",
+    "dato": "₡",
+    "flecha": true,
+    "alto": 52,
+    "abre": {
+     "tipo": "hoja",
+     "k": "cur",
+     "titulo": "Moneda",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "backup",
+    "k": "",
+    "texto": "Descargar respaldo",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "descarga",
+     "archivo": "homecoming-respaldo-2026-11-11.json"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "csv",
+    "k": "",
+    "texto": "Exportar pagos (CSV)",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "descarga",
+     "archivo": "homecoming-pagos.csv"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "restore",
+    "k": "",
+    "texto": "Restaurar un respaldo",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 52,
+    "abre": {
+     "tipo": "elegir-archivo"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "reset",
+    "k": "",
+    "texto": "Borrar todo y empezar de cero",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 44,
+    "abre": {
+     "tipo": "pregunta",
+     "txt": "¿Borrar todo? Tus datos se borran de este celular y volvés a la bienve"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Ayuda",
+    "act": "tour",
+    "k": "",
+    "texto": "Ver el recorrido otra vez",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "recorrido",
+     "k": "today:0",
+     "txt": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Ayuda",
+    "act": "more",
+    "k": "",
+    "texto": "Datos de ejemplo",
+    "sub": "",
+    "dato": "",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "more",
+     "titulo": "Datos de ejemplo",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Ayuda",
+    "act": "fb-sheet",
+    "k": "",
+    "texto": "Contanos",
+    "sub": "¿Algo no se entiende? Escribinos.",
+    "dato": "",
+    "flecha": true,
+    "alto": 77,
+    "abre": {
+     "tipo": "hoja",
+     "k": "fb",
+     "titulo": "Contanos",
+     "campos": "fbTxt"
+    },
+    "toquesHoy": 3
+   }
+  ],
+  "otros": [
+   {
+    "k": "sal",
+    "nombre": "Tu plata → fila «Te llega al mes»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:sal",
+     "titulo": "Lo que te llega al mes",
+     "campos": "",
+     "acciones": "ing-edit sheet-back"
+    },
+    "mismaHuella": true
+   },
+   {
+    "k": "pay",
+    "nombre": "Tu plata → cajita «Hasta tu día de pago»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:pay",
+     "titulo": "Día de pago",
+     "campos": "sPay",
+     "acciones": "set-save[pay] set-back[pay]"
+    },
+    "mismaHuella": true
+   },
+   {
+    "k": "pay",
+    "nombre": "Ajustes → «Lo que te llega al mes» → «Cambiar» (el campo del día está ahí)",
+    "toquesDesdeHoy": 3,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "set:sal",
+     "titulo": "Lo que te llega al mes",
+     "campos": "sSal,sQ1,sPay,sAgui",
+     "acciones": "pf-qm pf-qm ing-save ing-back"
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "ess",
+    "nombre": "Tu plata → fila «Lo básico»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "nada",
+     "enAjustes": false,
+     "tab": "savings",
+     "acciones": ""
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "fund",
+    "nombre": "Progreso → «¿Querés ahorrar? Acá te ayudo»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "ahorrar",
+     "titulo": "¿Querés ahorrar? Acá te ayudo",
+     "campos": "",
+     "acciones": "close fund[add]"
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "tour",
+    "nombre": "«?» de la barra de arriba (en Hoy)",
+    "toquesDesdeHoy": 1,
+    "abre": {
+     "tipo": "recorrido",
+     "k": "today:0",
+     "txt": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q",
+     "acciones": ""
+    },
+    "mismaHuella": true
+   }
+  ],
+  "seVe": {
+   "pay": [
+    "today",
+    "savings"
+   ],
+   "name": [
+    "today"
+   ],
+   "sal": [
+    "savings"
+   ],
+   "ess": [
+    "savings"
+   ],
+   "fund": [
+    "savings"
+   ]
+  },
+  "errores": []
+ },
+ "respaldo": {
+  "forma": [
+   "Tus números (abierto)",
+   "Preferencias (cerrado)",
+   "Tus datos (cerrado)",
+   "Ayuda (cerrado)"
+  ],
+  "frases": [
+   "Además del respaldo automático, podés descargar un archivo de respaldo cuando querás."
+  ],
+  "filas": [
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "sal",
+    "texto": "Lo que te llega al mes",
+    "sub": "",
+    "dato": "₡1,450,000",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:sal",
+     "titulo": "Lo que te llega al mes",
+     "campos": ""
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "pay",
+    "texto": "Día de pago",
+    "sub": "",
+    "dato": "24",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:pay",
+     "titulo": "Día de pago",
+     "campos": "sPay"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "hrs",
+    "texto": "Horas que trabajás a la semana",
+    "sub": "",
+    "dato": "40",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:hrs",
+     "titulo": "Horas que trabajás a la semana",
+     "campos": "sHrs"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "ess",
+    "texto": "Lo básico al mes",
+    "sub": "",
+    "dato": "₡800,000",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:ess",
+     "titulo": "Lo básico al mes",
+     "campos": "sEss"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Tus números",
+    "act": "set-f",
+    "k": "fund",
+    "texto": "Ahorro al mes",
+    "sub": "",
+    "dato": "₡60,000",
+    "flecha": true,
+    "alto": 52,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:fund",
+     "titulo": "Ahorro al mes",
+     "campos": "sFund"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "set-f",
+    "k": "name",
+    "texto": "Cómo te llamo",
+    "sub": "",
+    "dato": "Wil",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:name",
+     "titulo": "Cómo te llamo",
+     "campos": "sName"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "set-f",
+    "k": "lang",
+    "texto": "Idioma",
+    "sub": "",
+    "dato": "Español",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:lang",
+     "titulo": "Idioma",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "set-f",
+    "k": "theme",
+    "texto": "Tema",
+    "sub": "",
+    "dato": "Claro",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:theme",
+     "titulo": "Tema",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferencias",
+    "act": "cur-sheet",
+    "k": "",
+    "texto": "Moneda",
+    "sub": "",
+    "dato": "₡",
+    "flecha": true,
+    "alto": 52,
+    "abre": {
+     "tipo": "hoja",
+     "k": "cur",
+     "titulo": "Moneda",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "sync-sheet",
+    "k": "",
+    "texto": "Tu respaldo",
+    "sub": "",
+    "dato": "",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "sync",
+     "titulo": "Tu respaldo",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "backup",
+    "k": "",
+    "texto": "Descargar respaldo",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "descarga",
+     "archivo": "homecoming-respaldo-2026-11-11.json"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "csv",
+    "k": "",
+    "texto": "Exportar pagos (CSV)",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "descarga",
+     "archivo": "homecoming-pagos.csv"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "restore",
+    "k": "",
+    "texto": "Restaurar un respaldo",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 52,
+    "abre": {
+     "tipo": "elegir-archivo"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Tus datos",
+    "act": "reset",
+    "k": "",
+    "texto": "Borrar todo y empezar de cero",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 44,
+    "abre": {
+     "tipo": "pregunta",
+     "txt": "¿Borrar todo? Tus datos se borran de este celular y volvés a la bienve"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Ayuda",
+    "act": "tour",
+    "k": "",
+    "texto": "Ver el recorrido otra vez",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "recorrido",
+     "k": "today:0",
+     "txt": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Ayuda",
+    "act": "more",
+    "k": "",
+    "texto": "Datos de ejemplo",
+    "sub": "",
+    "dato": "",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "more",
+     "titulo": "Datos de ejemplo",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Ayuda",
+    "act": "fb-sheet",
+    "k": "",
+    "texto": "Contanos",
+    "sub": "¿Algo no se entiende? Escribinos.",
+    "dato": "",
+    "flecha": true,
+    "alto": 77,
+    "abre": {
+     "tipo": "hoja",
+     "k": "fb",
+     "titulo": "Contanos",
+     "campos": "fbTxt"
+    },
+    "toquesHoy": 3
+   }
+  ],
+  "otros": [
+   {
+    "k": "sal",
+    "nombre": "Tu plata → fila «Te llega al mes»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:sal",
+     "titulo": "Lo que te llega al mes",
+     "campos": "",
+     "acciones": "ing-edit sheet-back"
+    },
+    "mismaHuella": true
+   },
+   {
+    "k": "pay",
+    "nombre": "Tu plata → cajita «Hasta tu día de pago»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:pay",
+     "titulo": "Día de pago",
+     "campos": "sPay",
+     "acciones": "set-save[pay] set-back[pay]"
+    },
+    "mismaHuella": true
+   },
+   {
+    "k": "pay",
+    "nombre": "Ajustes → «Lo que te llega al mes» → «Cambiar» (el campo del día está ahí)",
+    "toquesDesdeHoy": 3,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "set:sal",
+     "titulo": "Lo que te llega al mes",
+     "campos": "sSal,sQ1,sPay,sAgui",
+     "acciones": "pf-qm pf-qm ing-save ing-back"
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "ess",
+    "nombre": "Tu plata → fila «Lo básico»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "hoja",
+     "k": "",
+     "titulo": "Lo básico",
+     "campos": "eEss",
+     "acciones": "ess-save pf-pro"
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "fund",
+    "nombre": "Progreso → «¿Querés ahorrar? Acá te ayudo»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "ahorrar",
+     "titulo": "¿Querés ahorrar? Acá te ayudo",
+     "campos": "",
+     "acciones": "close fund[add]"
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "tour",
+    "nombre": "«?» de la barra de arriba (en Hoy)",
+    "toquesDesdeHoy": 1,
+    "abre": {
+     "tipo": "recorrido",
+     "k": "today:0",
+     "txt": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q",
+     "acciones": ""
+    },
+    "mismaHuella": true
+   }
+  ],
+  "seVe": {
+   "pay": [
+    "today",
+    "savings"
+   ],
+   "name": [
+    "today"
+   ],
+   "sal": [
+    "savings"
+   ],
+   "ess": [
+    "savings"
+   ],
+   "fund": [
+    "savings"
+   ]
+  },
+  "errores": []
+ },
+ "en": {
+  "forma": [
+   "Your numbers (abierto)",
+   "Preferences (cerrado)",
+   "Your data (cerrado)",
+   "Help (cerrado)"
+  ],
+  "frases": [
+   "Stored only on this phone. Download a backup from time to time."
+  ],
+  "filas": [
+   {
+    "g": "num",
+    "grupo": "Your numbers",
+    "act": "set-f",
+    "k": "sal",
+    "texto": "What comes in each month",
+    "sub": "",
+    "dato": "₡1,450,000",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:sal",
+     "titulo": "What comes in each month",
+     "campos": ""
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Your numbers",
+    "act": "set-f",
+    "k": "pay",
+    "texto": "Payday",
+    "sub": "",
+    "dato": "24",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:pay",
+     "titulo": "Payday",
+     "campos": "sPay"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Your numbers",
+    "act": "set-f",
+    "k": "hrs",
+    "texto": "Hours you work a week",
+    "sub": "",
+    "dato": "40",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:hrs",
+     "titulo": "Hours you work a week",
+     "campos": "sHrs"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Your numbers",
+    "act": "set-f",
+    "k": "ess",
+    "texto": "Essentials a month",
+    "sub": "",
+    "dato": "₡800,000",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:ess",
+     "titulo": "Essentials a month",
+     "campos": "sEss"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "num",
+    "grupo": "Your numbers",
+    "act": "set-f",
+    "k": "fund",
+    "texto": "Savings a month",
+    "sub": "",
+    "dato": "₡60,000",
+    "flecha": true,
+    "alto": 52,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:fund",
+     "titulo": "Savings a month",
+     "campos": "sFund"
+    },
+    "toquesHoy": 2
+   },
+   {
+    "g": "app",
+    "grupo": "Preferences",
+    "act": "set-f",
+    "k": "name",
+    "texto": "What I call you",
+    "sub": "",
+    "dato": "Wil",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:name",
+     "titulo": "What I call you",
+     "campos": "sName"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferences",
+    "act": "set-f",
+    "k": "lang",
+    "texto": "Language",
+    "sub": "",
+    "dato": "English",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:lang",
+     "titulo": "Language",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferences",
+    "act": "set-f",
+    "k": "theme",
+    "texto": "Theme",
+    "sub": "",
+    "dato": "Light",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:theme",
+     "titulo": "Theme",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "app",
+    "grupo": "Preferences",
+    "act": "cur-sheet",
+    "k": "",
+    "texto": "Currency",
+    "sub": "",
+    "dato": "₡",
+    "flecha": true,
+    "alto": 52,
+    "abre": {
+     "tipo": "hoja",
+     "k": "cur",
+     "titulo": "Currency",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Your data",
+    "act": "backup",
+    "k": "",
+    "texto": "Download backup",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "descarga",
+     "archivo": "homecoming-respaldo-2026-11-11.json"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Your data",
+    "act": "csv",
+    "k": "",
+    "texto": "Export payments (CSV)",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "descarga",
+     "archivo": "homecoming-pagos.csv"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Your data",
+    "act": "restore",
+    "k": "",
+    "texto": "Restore a backup",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 52,
+    "abre": {
+     "tipo": "elegir-archivo"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "datos",
+    "grupo": "Your data",
+    "act": "reset",
+    "k": "",
+    "texto": "Erase everything and start over",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 44,
+    "abre": {
+     "tipo": "pregunta",
+     "txt": "Erase everything? Your data is removed from this phone and you go back"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Help",
+    "act": "tour",
+    "k": "",
+    "texto": "See the tour again",
+    "sub": "",
+    "dato": "",
+    "flecha": false,
+    "alto": 53,
+    "abre": {
+     "tipo": "recorrido",
+     "k": "today:0",
+     "txt": "1 of 4 Your debt, in hours of work What you owe, divided by what you e"
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Help",
+    "act": "more",
+    "k": "",
+    "texto": "Sample data",
+    "sub": "",
+    "dato": "",
+    "flecha": true,
+    "alto": 53,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "more",
+     "titulo": "Sample data",
+     "campos": ""
+    },
+    "toquesHoy": 3
+   },
+   {
+    "g": "ayuda",
+    "grupo": "Help",
+    "act": "fb-sheet",
+    "k": "",
+    "texto": "Tell us",
+    "sub": "Something unclear? Write to us.",
+    "dato": "",
+    "flecha": true,
+    "alto": 77,
+    "abre": {
+     "tipo": "hoja",
+     "k": "fb",
+     "titulo": "Tell us",
+     "campos": "fbTxt"
+    },
+    "toquesHoy": 3
+   }
+  ],
+  "otros": [
+   {
+    "k": "sal",
+    "nombre": "Tu plata → fila «Te llega al mes»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:sal",
+     "titulo": "What comes in each month",
+     "campos": "",
+     "acciones": "ing-edit sheet-back"
+    },
+    "mismaHuella": true
+   },
+   {
+    "k": "pay",
+    "nombre": "Tu plata → cajita «Hasta tu día de pago»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "hoja",
+     "k": "set:pay",
+     "titulo": "Payday",
+     "campos": "sPay",
+     "acciones": "set-save[pay] set-back[pay]"
+    },
+    "mismaHuella": true
+   },
+   {
+    "k": "pay",
+    "nombre": "Ajustes → «Lo que te llega al mes» → «Cambiar» (el campo del día está ahí)",
+    "toquesDesdeHoy": 3,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "set:sal",
+     "titulo": "What comes in each month",
+     "campos": "sSal,sQ1,sPay,sAgui",
+     "acciones": "pf-qm pf-qm ing-save ing-back"
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "ess",
+    "nombre": "Tu plata → fila «Lo básico»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "hoja",
+     "k": "",
+     "titulo": "Essentials",
+     "campos": "eEss",
+     "acciones": "ess-save pf-pro"
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "fund",
+    "nombre": "Progreso → «¿Querés ahorrar? Acá te ayudo»",
+    "toquesDesdeHoy": 2,
+    "abre": {
+     "tipo": "pantalla",
+     "k": "ahorrar",
+     "titulo": "Want to save? I can help",
+     "campos": "",
+     "acciones": "close fund[add]"
+    },
+    "mismaHuella": false
+   },
+   {
+    "k": "tour",
+    "nombre": "«?» de la barra de arriba (en Hoy)",
+    "toquesDesdeHoy": 1,
+    "abre": {
+     "tipo": "recorrido",
+     "k": "today:0",
+     "txt": "1 of 4 Your debt, in hours of work What you owe, divided by what you e",
+     "acciones": ""
+    },
+    "mismaHuella": true
+   }
+  ],
+  "seVe": {
+   "pay": [
+    "today",
+    "savings"
+   ],
+   "name": [
+    "today"
+   ],
+   "sal": [
+    "savings"
+   ],
+   "ess": [
+    "savings"
+   ],
+   "fund": [
+    "savings"
+   ]
+  },
+  "errores": []
+ }
+}

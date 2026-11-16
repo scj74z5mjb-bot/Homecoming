@@ -1,0 +1,72 @@
+{
+ "texto": {
+  "320-dia-bajada": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.43,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#484651",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "320-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.93,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#40424E",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "375-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.91,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#41424E",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "390-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.8,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#42434F",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "440-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.78,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#43434F",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "440-noche": {
+   "peor": {
+    "t": "Ya lo pagué",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  }
+ },
+ "graficos": {},
+ "costura": {}
+}

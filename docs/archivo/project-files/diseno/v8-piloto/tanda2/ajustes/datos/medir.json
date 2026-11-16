@@ -1,0 +1,3327 @@
+{
+ "fallas": [],
+ "peorTexto": {
+  "agrupado": {
+   "t": "Borrar todo y empezar de cero",
+   "ratio": 5.1,
+   "minimo": 4.5,
+   "texto": "#F47C7C",
+   "fondo": "#272F43",
+   "fs": 17,
+   "caso": "agrupado-320-dia-largos-ajustes"
+  },
+  "app": {
+   "t": "Borrar todo y empezar de cero",
+   "ratio": 5.19,
+   "minimo": 4.5,
+   "texto": "#F47C7C",
+   "fondo": "#272E3D",
+   "fs": 17,
+   "caso": "app-320-noche-largos-segunda"
+  },
+  "estilo": {
+   "t": "Borrar todo y empezar de cero",
+   "ratio": 4.7,
+   "minimo": 4.5,
+   "texto": "#F47C7C",
+   "fondo": "#2C344D",
+   "fs": 17,
+   "caso": "estilo-414-dia-largos-segunda"
+  }
+ },
+ "peorLinea": {
+  "agrupado": {
+   "que": "línea bajo «Restaurar un respaldo»",
+   "ratio": 1.63,
+   "color": "#484E5F",
+   "fondo": "#262E42",
+   "lado": "afuera",
+   "pasa": false,
+   "caso": "agrupado-320-dia-largos-ajustes"
+  },
+  "app": {
+   "que": "línea bajo «Cómo te llamo»",
+   "ratio": 1.39,
+   "color": "#D3CEC4",
+   "fondo": "#F6F1E7",
+   "lado": "afuera",
+   "pasa": false,
+   "caso": "app-320-dia-largos-ajustes"
+  },
+  "estilo": {
+   "que": "línea bajo «Día de pago»",
+   "ratio": 1.62,
+   "color": "#3C3F49",
+   "fondo": "#171C28",
+   "lado": "afuera",
+   "pasa": false,
+   "caso": "estilo-375-noche-largos-ajustes"
+  }
+ },
+ "rojo": {
+  "agrupado-320-dia-largos-ajustes": 5.1,
+  "agrupado-320-dia-normal-ajustes": 5.1,
+  "agrupado-320-noche-largos-ajustes": 6.2,
+  "agrupado-320-noche-normal-ajustes": 6.2,
+  "agrupado-360-dia-largos-ajustes": 5.1,
+  "agrupado-360-dia-normal-ajustes": 5.1,
+  "agrupado-360-noche-largos-ajustes": 6.2,
+  "agrupado-360-noche-normal-ajustes": 6.2,
+  "agrupado-375-dia-largos-ajustes": 5.1,
+  "agrupado-375-dia-normal-ajustes": 5.1,
+  "agrupado-375-noche-largos-ajustes": 6.2,
+  "agrupado-375-noche-normal-ajustes": 6.2,
+  "agrupado-390-dia-largos-ajustes": 5.1,
+  "agrupado-390-dia-normal-ajustes": 5.1,
+  "agrupado-390-noche-largos-ajustes": 6.2,
+  "agrupado-390-noche-normal-ajustes": 6.2,
+  "agrupado-393-dia-largos-ajustes": 5.1,
+  "agrupado-393-dia-normal-ajustes": 5.1,
+  "agrupado-393-noche-largos-ajustes": 6.2,
+  "agrupado-393-noche-normal-ajustes": 6.2,
+  "agrupado-402-dia-largos-ajustes": 5.1,
+  "agrupado-402-dia-normal-ajustes": 5.1,
+  "agrupado-402-noche-largos-ajustes": 6.2,
+  "agrupado-402-noche-normal-ajustes": 6.2,
+  "agrupado-414-dia-largos-ajustes": 5.1,
+  "agrupado-414-dia-normal-ajustes": 5.1,
+  "agrupado-414-noche-largos-ajustes": 6.2,
+  "agrupado-414-noche-normal-ajustes": 6.2,
+  "agrupado-430-dia-largos-ajustes": 5.1,
+  "agrupado-430-dia-normal-ajustes": 5.1,
+  "agrupado-430-noche-largos-ajustes": 6.2,
+  "agrupado-430-noche-normal-ajustes": 6.2,
+  "agrupado-440-dia-largos-ajustes": 5.1,
+  "agrupado-440-dia-normal-ajustes": 5.1,
+  "agrupado-440-noche-largos-ajustes": 6.2,
+  "agrupado-440-noche-normal-ajustes": 6.2,
+  "app-320-dia-largos-segunda": 6.16,
+  "app-320-dia-normal-segunda": 6.16,
+  "app-320-noche-largos-segunda": 5.19,
+  "app-320-noche-normal-segunda": 5.19,
+  "app-360-dia-largos-segunda": 6.16,
+  "app-360-dia-normal-segunda": 6.16,
+  "app-360-noche-largos-segunda": 5.19,
+  "app-360-noche-normal-segunda": 5.19,
+  "app-375-dia-largos-segunda": 6.16,
+  "app-375-dia-normal-segunda": 6.16,
+  "app-375-noche-largos-segunda": 5.19,
+  "app-375-noche-normal-segunda": 5.19,
+  "app-390-dia-largos-segunda": 6.16,
+  "app-390-dia-normal-segunda": 6.16,
+  "app-390-noche-largos-segunda": 5.19,
+  "app-390-noche-normal-segunda": 5.19,
+  "app-393-dia-largos-segunda": 6.16,
+  "app-393-dia-normal-segunda": 6.16,
+  "app-393-noche-largos-segunda": 5.19,
+  "app-393-noche-normal-segunda": 5.19,
+  "app-402-dia-largos-segunda": 6.16,
+  "app-402-dia-normal-segunda": 6.16,
+  "app-402-noche-largos-segunda": 5.19,
+  "app-402-noche-normal-segunda": 5.19,
+  "app-414-dia-largos-segunda": 6.16,
+  "app-414-dia-normal-segunda": 6.16,
+  "app-414-noche-largos-segunda": 5.19,
+  "app-414-noche-normal-segunda": 5.19,
+  "app-430-dia-largos-segunda": 6.16,
+  "app-430-dia-normal-segunda": 6.16,
+  "app-430-noche-largos-segunda": 5.19,
+  "app-430-noche-normal-segunda": 5.19,
+  "app-440-dia-largos-segunda": 6.16,
+  "app-440-dia-normal-segunda": 6.16,
+  "app-440-noche-largos-segunda": 5.19,
+  "app-440-noche-normal-segunda": 5.19,
+  "estilo-320-dia-largos-segunda": 4.72,
+  "estilo-320-dia-normal-segunda": 4.72,
+  "estilo-320-noche-largos-segunda": 5.44,
+  "estilo-320-noche-normal-segunda": 5.44,
+  "estilo-360-dia-largos-segunda": 4.72,
+  "estilo-360-dia-normal-segunda": 4.72,
+  "estilo-360-noche-largos-segunda": 5.44,
+  "estilo-360-noche-normal-segunda": 5.44,
+  "estilo-375-dia-largos-segunda": 4.72,
+  "estilo-375-dia-normal-segunda": 4.72,
+  "estilo-375-noche-largos-segunda": 5.44,
+  "estilo-375-noche-normal-segunda": 5.44,
+  "estilo-390-dia-largos-segunda": 4.72,
+  "estilo-390-dia-normal-segunda": 4.72,
+  "estilo-390-noche-largos-segunda": 5.44,
+  "estilo-390-noche-normal-segunda": 5.44,
+  "estilo-393-dia-largos-segunda": 4.72,
+  "estilo-393-dia-normal-segunda": 4.72,
+  "estilo-393-noche-largos-segunda": 5.44,
+  "estilo-393-noche-normal-segunda": 5.44,
+  "estilo-402-dia-largos-segunda": 4.72,
+  "estilo-402-dia-normal-segunda": 4.72,
+  "estilo-402-noche-largos-segunda": 5.44,
+  "estilo-402-noche-normal-segunda": 5.44,
+  "estilo-414-dia-largos-segunda": 4.7,
+  "estilo-414-dia-normal-segunda": 4.7,
+  "estilo-414-noche-largos-segunda": 5.44,
+  "estilo-414-noche-normal-segunda": 5.44,
+  "estilo-430-dia-largos-segunda": 4.7,
+  "estilo-430-dia-normal-segunda": 4.7,
+  "estilo-430-noche-largos-segunda": 5.37,
+  "estilo-430-noche-normal-segunda": 5.37,
+  "estilo-440-dia-largos-segunda": 4.7,
+  "estilo-440-dia-normal-segunda": 4.7,
+  "estilo-440-noche-largos-segunda": 5.37,
+  "estilo-440-noche-normal-segunda": 5.37
+ },
+ "res": {
+  "320-dia-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "320-dia-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "360-dia-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "360-dia-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "375-dia-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "375-dia-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "390-dia-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "390-dia-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "393-dia-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "393-dia-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "402-dia-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "402-dia-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "414-dia-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "414-dia-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "430-dia-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "430-dia-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "440-dia-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "440-dia-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "320-noche-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "320-noche-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "360-noche-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "360-noche-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "375-noche-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "375-noche-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "390-noche-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "390-noche-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "393-noche-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "393-noche-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "402-noche-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "402-noche-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "414-noche-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "414-noche-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "430-noche-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "430-noche-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "440-noche-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "440-noche-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 93699-i0xj83"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "320-dia-propios": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "390-dia-propios": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 95,
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 95,
+    "faltan": [
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  }
+ }
+}

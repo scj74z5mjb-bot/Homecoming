@@ -1,0 +1,18 @@
+solo-hoy · largo: listo · fallas hasta ahora 0
+barra · largo: listo · fallas hasta ahora 0
+barra-sin-repetidos · largo: listo · fallas hasta ahora 0
+solo-hoy · sin-gastos: listo · fallas hasta ahora 0
+barra · sin-gastos: listo · fallas hasta ahora 0
+barra-sin-repetidos · sin-gastos: listo · fallas hasta ahora 0
+solo-hoy · vacio: listo · fallas hasta ahora 0
+barra · vacio: listo · fallas hasta ahora 0
+barra-sin-repetidos · vacio: listo · fallas hasta ahora 0
+
+Casos (versión × estado × idioma × tema × ancho × pestaña) sin falla: 432 de 432
+Contraste de texto (barra y hoja): 0 de 0 · círculo y dibujo ≥ 3:1: 0 de 0 · (propuesta «con aro», solo de día: 0 de 0)
+Peor texto: {}
+Peor gráfico: {}
+Pares a menos de 8 px que ya trae la base (iguales en la versión 1): 0 distintos · toques chicos que ya trae la base: {"way «Cuánto del camino llevás 2% ›»":72,"way «Cuánto del camino llevás 0% ›»":36}
+
+PASA
+exit 0

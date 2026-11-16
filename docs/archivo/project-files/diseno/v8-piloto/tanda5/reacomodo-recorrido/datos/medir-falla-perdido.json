@@ -1,0 +1,81 @@
+{
+ "falla": "perdido",
+ "rapido": true,
+ "props": [
+  "recorrido-al-dia",
+  "recorrido-por-paradas"
+ ],
+ "combos": 2,
+ "resumen": {
+  "iluminado-existe": {
+   "pasan": 29,
+   "de": 29
+  },
+  "iluminado-en-pantalla": {
+   "pasan": 29,
+   "de": 29
+  },
+  "ventana-cubre-60": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-no-tapa": {
+   "pasan": 29,
+   "de": 29
+  },
+  "toque-44": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-entera": {
+   "pasan": 29,
+   "de": 29
+  },
+  "espacio-8px": {
+   "pasan": 29,
+   "de": 29
+  },
+  "pasos": {
+   "pasan": 36,
+   "de": 36
+  },
+  "llega-al-final": {
+   "pasan": 7,
+   "de": 7
+  },
+  "no-se-pierde": {
+   "pasan": 105,
+   "de": 107
+  },
+  "contraste-texto": {
+   "pasan": 4,
+   "de": 4
+  },
+  "contraste-graficos": {
+   "pasan": 26,
+   "de": 26
+  },
+  "sin-errores": {
+   "pasan": 2,
+   "de": 2
+  }
+ },
+ "mal": {
+  "pasos": [],
+  "iluminado-existe": [],
+  "iluminado-en-pantalla": [],
+  "ventana-cubre-60": [],
+  "tarjeta-no-tapa": [],
+  "toque-44": [],
+  "tarjeta-entera": [],
+  "espacio-8px": [],
+  "llega-al-final": [],
+  "no-se-pierde": [
+   "al-dia base 440 día · pantalla debts: falta [\"Terminás todo en unos 40 meses.\"] · sobra []",
+   "por-paradas base 440 día · pantalla debts: falta [\"Terminás todo en unos 40 meses.\"] · sobra []"
+  ],
+  "sin-errores": [],
+  "contraste-texto": [],
+  "contraste-graficos": []
+ }
+}

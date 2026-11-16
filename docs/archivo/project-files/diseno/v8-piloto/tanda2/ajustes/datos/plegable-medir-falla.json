@@ -1,0 +1,229 @@
+{
+ "fallas": [
+  "390-dia-normal-entrada: 6 elementos de un grupo cerrado se pintan",
+  "390-dia-normal-entrada: fuera/cortado/encimado {\"fuera\":[\"ajCab-app 80→430\"],\"cortado\":[],\"encima\":[]}",
+  "390-dia-normal-entrada: toque menor de 44 × 44 [{\"t\":\"BUTTON «Ayuda»\",\"w\":350,\"h\":32}]",
+  "390-dia-normal-app: 6 elementos de un grupo cerrado se pintan",
+  "390-dia-normal-app: fuera/cortado/encimado {\"fuera\":[\"ajCab-app 80→430\"],\"cortado\":[],\"encima\":[]}",
+  "390-dia-normal-app: toque menor de 44 × 44 [{\"t\":\"BUTTON «Ayuda»\",\"w\":350,\"h\":32}]",
+  "390-dia-normal-datos: fuera/cortado/encimado {\"fuera\":[\"ajCab-app 80→430\"],\"cortado\":[],\"encima\":[]}",
+  "390-dia-normal-datos: toque menor de 44 × 44 [{\"t\":\"BUTTON «Ayuda»\",\"w\":350,\"h\":32}]",
+  "390-dia-normal-ayuda: 6 elementos de un grupo cerrado se pintan",
+  "390-dia-normal-ayuda: fuera/cortado/encimado {\"fuera\":[\"ajCab-app 80→430\"],\"cortado\":[],\"encima\":[]}",
+  "390-dia-normal-ayuda: toque menor de 44 × 44 [{\"t\":\"BUTTON «Ayuda»\",\"w\":350,\"h\":32}]",
+  "390-dia-normal-ninguno: 6 elementos de un grupo cerrado se pintan",
+  "390-dia-normal-ninguno: fuera/cortado/encimado {\"fuera\":[\"ajCab-app 80→430\"],\"cortado\":[],\"encima\":[]}",
+  "390-dia-normal-ninguno: toque menor de 44 × 44 [{\"t\":\"BUTTON «Ayuda»\",\"w\":350,\"h\":32}]",
+  "390-dia-normal-todos: no se pierde nada FALLA {\"antes\":61,\"despues\":61,\"faltan\":[\"txt: ›\",\"txt: Contanos\",\"txt: ¿Algo no se entiende? Escribinos.\",\"toca: fb-sheet | contanos ¿algo no se entiende? escribinos. ›\"],\"sobran\":[]}",
+  "390-dia-normal-todos: fuera/cortado/encimado {\"fuera\":[\"ajCab-app 80→430\"],\"cortado\":[],\"encima\":[]}",
+  "390-dia-normal-todos: toque menor de 44 × 44 [{\"t\":\"BUTTON «Ayuda»\",\"w\":350,\"h\":32}]",
+  "390-dia-normal-entrada: contraste «Tus números» 1.32:1 (mín 4.5)",
+  "390-dia-normal-todos: contraste «Tus números» 1.32:1 (mín 4.5)",
+  "390-dia-normal-entrada-anillo: no es texto «anillo de foco en ajCab-num» 0:1 (0 de 0 píxeles a 3:1; mín 3)",
+  "390-dia-normal-entrada-flechas: no es texto «flecha de «Tus números» abierto» 0:1 (0 de 0 píxeles a 3:1; mín 3)",
+  "390-dia-normal-entrada-flechas: no es texto «flecha de «Preferencias» cerrado» 0:1 (0 de 0 píxeles a 3:1; mín 3)",
+  "390-dia-normal-entrada-flechas: no es texto «flecha de «Tus datos» cerrado» 1.43:1 (0 de 168 píxeles a 3:1; mín 3)",
+  "390-dia-normal-entrada-flechas: no es texto «flecha de «Ayuda» cerrado» 1.43:1 (0 de 168 píxeles a 3:1; mín 3)"
+ ],
+ "altos": {
+  "390-dia-normal": {
+   "fin": 952,
+   "ventana": 844,
+   "cabe": false
+  }
+ },
+ "peorTexto": {
+  "t": "Tus números",
+  "ratio": 1.32,
+  "minimo": 4.5,
+  "texto": "#3A3F4E",
+  "fondo": "#252C3F",
+  "fs": 17,
+  "caso": "390-dia-normal-entrada"
+ },
+ "peorNoTexto": {
+  "anillo": {
+   "que": "anillo de foco en ajCab-num",
+   "pixeles": 0,
+   "pasa": false,
+   "nota": "no se ve: ningún píxel cambia",
+   "caso": "390-dia-normal-entrada-anillo"
+  },
+  "flecha": {
+   "que": "flecha de «Tus números» abierto",
+   "pixeles": 0,
+   "pasa": false,
+   "nota": "no se ve: ningún píxel cambia",
+   "caso": "390-dia-normal-entrada-flechas"
+  }
+ },
+ "graficos": {
+  "390-dia-normal-entrada-anillo": [
+   {
+    "que": "anillo de foco en ajCab-num",
+    "pixeles": 0,
+    "pasa": false,
+    "nota": "no se ve: ningún píxel cambia"
+   }
+  ],
+  "390-dia-normal-entrada-flechas": [
+   {
+    "que": "flecha de «Tus números» abierto",
+    "pixeles": 0,
+    "pasa": false,
+    "nota": "no se ve: ningún píxel cambia"
+   },
+   {
+    "que": "flecha de «Preferencias» cerrado",
+    "pixeles": 0,
+    "pasa": false,
+    "nota": "no se ve: ningún píxel cambia"
+   },
+   {
+    "que": "flecha de «Tus datos» cerrado",
+    "pixeles": 168,
+    "a3": 0,
+    "ratio": 1.43,
+    "color": "#3F4454",
+    "fondo": "#252C3F",
+    "pasa": false
+   },
+   {
+    "que": "flecha de «Ayuda» cerrado",
+    "pixeles": 168,
+    "a3": 0,
+    "ratio": 1.43,
+    "color": "#3F4454",
+    "fondo": "#252C3F",
+    "pasa": false
+   }
+  ]
+ },
+ "res": {
+  "390-dia-normal": {
+   "formas": {
+    "entrada": {
+     "forma": "1000",
+     "fuga": 6,
+     "rev": {
+      "fuera": [
+       "ajCab-app 80→430"
+      ],
+      "cortado": [],
+      "encima": []
+     },
+     "toques": [
+      {
+       "t": "BUTTON «Ayuda»",
+       "w": 350,
+       "h": 32
+      }
+     ],
+     "fin": 952
+    },
+    "app": {
+     "forma": "0100",
+     "fuga": 6,
+     "rev": {
+      "fuera": [
+       "ajCab-app 80→430"
+      ],
+      "cortado": [],
+      "encima": []
+     },
+     "toques": [
+      {
+       "t": "BUTTON «Ayuda»",
+       "w": 350,
+       "h": 32
+      }
+     ]
+    },
+    "datos": {
+     "forma": "0010",
+     "fuga": 0,
+     "rev": {
+      "fuera": [
+       "ajCab-app 80→430"
+      ],
+      "cortado": [],
+      "encima": []
+     },
+     "toques": [
+      {
+       "t": "BUTTON «Ayuda»",
+       "w": 350,
+       "h": 32
+      }
+     ]
+    },
+    "ayuda": {
+     "forma": "0001",
+     "fuga": 6,
+     "rev": {
+      "fuera": [
+       "ajCab-app 80→430"
+      ],
+      "cortado": [],
+      "encima": []
+     },
+     "toques": [
+      {
+       "t": "BUTTON «Ayuda»",
+       "w": 350,
+       "h": 32
+      }
+     ]
+    },
+    "ninguno": {
+     "forma": "0000",
+     "fuga": 6,
+     "rev": {
+      "fuera": [
+       "ajCab-app 80→430"
+      ],
+      "cortado": [],
+      "encima": []
+     },
+     "toques": [
+      {
+       "t": "BUTTON «Ayuda»",
+       "w": 350,
+       "h": 32
+      }
+     ]
+    },
+    "todos": {
+     "forma": "1111",
+     "fuga": 0,
+     "rev": {
+      "fuera": [
+       "ajCab-app 80→430"
+      ],
+      "cortado": [],
+      "encima": []
+     },
+     "toques": [
+      {
+       "t": "BUTTON «Ayuda»",
+       "w": 350,
+       "h": 32
+      }
+     ],
+     "bolsa": {
+      "antes": 61,
+      "despues": 61,
+      "faltan": [
+       "txt: ›",
+       "txt: Contanos",
+       "txt: ¿Algo no se entiende? Escribinos.",
+       "toca: fb-sheet | contanos ¿algo no se entiende? escribinos. ›"
+      ],
+      "sobran": []
+     }
+    }
+   },
+   "errores": []
+  }
+ }
+}

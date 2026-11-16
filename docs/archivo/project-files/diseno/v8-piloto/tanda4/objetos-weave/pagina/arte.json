@@ -1,0 +1,127 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/a2/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "arte-y-letra-v8.html",
+ "title": "Arte y letra v8",
+ "h1": "Objetos nuevos y letra de las cifras",
+ "intro": [
+  "Dos cosas para ver: los objetos nuevos de la bienvenida, hechos en Weave, y las cifras en Plus Jakarta Sans.",
+  "La casa ya no va. Todavía no son las cuatro opciones: primero hay que escoger el juego de objetos."
+ ],
+ "secciones": [
+  {
+   "h": "«Juego suave»",
+   "p": "Lo hizo GPT Image 2.6 en Weave. Formas redondas, dos tonos por objeto y una banda de luz.",
+   "imgs": [
+    [
+     "o-1-suave.png",
+     "«Juego suave» sobre fondo de noche y sobre fondo índigo de día: una puerta albaricoque entreabierta, una llave crema, un reloj celeste, una moneda albaricoque, un chanchito durazno y una casita crema con techo celeste",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: es el más simple y el más parejo. Los seis parecen de la misma mano.",
+    "A favor: vino con fondo transparente. No hubo que quitarle nada.",
+    "En contra: la moneda no cumple el pedido. Pedí un círculo en la cara y vino lisa. Sola, puede no leerse como moneda."
+   ]
+  },
+  {
+   "h": "«Juego con brillo»",
+   "p": "Lo hizo Nano Banana 2.1 en Weave, con el mismo pedido. Trae más lados, más brillo y un filo crema en la puerta.",
+   "imgs": [
+    [
+     "o-2-brillo.png",
+     "«Juego con brillo» sobre fondo de noche y sobre fondo índigo de día: los mismos seis objetos, con más volumen y más reflejos",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: la moneda trae el círculo que pedí. La moneda y la llave se entienden mejor.",
+    "A favor: tiene más volumen. Se ve más como un objeto que se puede tocar.",
+    "En contra: tiene más detalle. Se aleja de lo simple de tu referencia.",
+    "En contra: vino sobre fondo verde y el código se lo quitó. En las seis piezas queda 1 píxel verdoso en total. A tamaño real no se ve."
+   ]
+  },
+  {
+   "h": "Lo que tienen los dos",
+   "p": "Los mismos seis objetos, sacados de Homecoming y no de la referencia.",
+   "imgs": [],
+   "lista": [
+    "La puerta sale del logo. El reloj, de las horas. El chanchito y la moneda, del ahorro. La llave y la casita, de volver a casa.",
+    "No copié el candado, la estrella, la abeja ni el personaje de Cushion. Tampoco hay emojis.",
+    "No tienen línea de tinta ni textura de papel.",
+    "Sirven sobre fondo oscuro o índigo. Sobre crema, la llave, el reloj y la casita casi no se ven.",
+    "Ninguno tiene cara. El chanchito solo lleva un punto por ojo.",
+    "Los dos pueden parecer un juego de íconos comprado. Lo que los hace nuestros es cuáles objetos son y cómo se mueven."
+   ]
+  },
+  {
+   "h": "El logo y las cifras, antes y después",
+   "p": "El nombre «homecoming» del logo y las cifras grandes pasan a Plus Jakarta Sans, la misma letra de los textos. El dibujo del logo no cambia.",
+   "imgs": [
+    [
+     "c-0-logo.png",
+     "El logo completo, de día. A la izquierda, antes, con el nombre en Bricolage Grotesque. A la derecha, después, con el nombre en Plus Jakarta Sans",
+     "n"
+    ],
+    [
+     "c-0-logo-noche.png",
+     "El logo completo, de noche. A la izquierda, antes. A la derecha, después",
+     "n"
+    ],
+    [
+     "c-1-hoy.png",
+     "Hoy, de día. A la izquierda, antes, con Bricolage Grotesque. A la derecha, después, con Plus Jakarta Sans: la cifra grande ₡140,000 queda más ancha y más redonda",
+     "n"
+    ],
+    [
+     "c-2-pague.png",
+     "La hoja «Ya pagué». A la izquierda, antes. A la derecha, después, con el monto en Plus Jakarta Sans",
+     "n"
+    ],
+    [
+     "c-3-progreso-noche.png",
+     "Progreso, de noche, la parte de arriba. A la izquierda, antes. A la derecha, después",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Las cifras son las mismas. Solo cambia la letra.",
+    "Nada se sale ni se corta de lado: 90 de 90 casos con la letra nueva. Son 9 tamaños de teléfono, las cuatro pestañas y la hoja «Ya pagué», con nombres normales y largos, de día y en español.",
+    "Plus Jakarta Sans es más ancha. De 360 px para arriba, «₡140,000» mide 303 px. Antes medía 278 px.",
+    "En teléfonos angostos la cifra grande se achica sola para caber, como ya hacía. A 320 px queda en 64 px. Antes quedaba en 68 px.",
+    "Con un monto de siete cifras, «₡5,550,000», queda en 54 px a 320 px (antes 58) y en 60 px a 360 px (antes 66). A 440 px no cambia.",
+    "La revisión halló un choque: la coma baja más y la cifra grande quedaba a 1 px de su rótulo. Le di 8 px más abajo. Ahora quedan 9 px, medidos a 440, 360 y 320 px. Por eso todo lo de abajo baja 8 px.",
+    "La coma queda más suelta que antes. Es el dibujo de la letra. Se puede apretar si te molesta.",
+    "La prueba de lado se vio fallar solo en un lugar: con las cifras separadas a propósito, el monto de «Ya pagué» no cabe a 320 px. La cifra grande de Hoy no falla porque se achica sola. Por eso medí su tamaño aparte.",
+    "Sin medir todavía: la bienvenida, Armá tu plan, las demás hojas, de noche y en inglés."
+   ]
+  },
+  {
+   "h": "Mi recomendación",
+   "p": "«Juego suave», y las cifras en Plus Jakarta Sans como se ven acá.",
+   "imgs": [],
+   "lista": [
+    "«Juego suave» calza con Vidrio: pocas formas y mucho aire.",
+    "Su moneda hay que rehacerla en Weave, con el círculo en la cara.",
+    "Mi duda: seis objetos pueden ser muchos. Cushion usa cinco y uno es más grande que los demás."
+   ]
+  },
+  {
+   "h": "Cómo se hizo y qué falta",
+   "p": "Son piezas sueltas y una prueba de movimiento. Las cuatro opciones de la primera pantalla vienen después, con el juego que escojás.",
+   "imgs": [],
+   "lista": [
+    "Weave: dos corridas, 21 créditos. La herramienta dijo que quedan unos 413. El pedido exacto está en los archivos del proyecto: tanda4/objetos-weave/PEDIDO.md.",
+    "No usé ninguna imagen de referencia. El estilo va descrito con palabras.",
+    "El código recortó las piezas, las achicó y le quitó el verde al «Juego con brillo». No dibujó nada.",
+    "Quise probar un tercer modelo, Recraft 4.1 Vector. Weave pide que lo aceptés una vez dentro de su app.",
+    "La prueba de movimiento es una página aparte, no la app. La vi a 440 y a 320 px. No está medida en los 9 tamaños.",
+    "Falta: una moneda más clara, decidir si son cinco o seis objetos y armar las cuatro opciones con movimiento.",
+    "Pasó por una revisión independiente. Halló el choque de la coma, un filo verde en el «Juego con brillo» y que yo cargaba la comparación hacia el «Juego suave». Lo corregí.",
+    "Skills: artifact-design (esta página) y design-critique (a favor y en contra).",
+    "No comprobado en iPhone, en Safari ni en el visor de claude.ai. Todo se vio en Chromium."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+8 de 130 casos sin fallas (flotando; 10 tamaños × día/noche × ES/EN × plano × 3 momentos + reducir movimiento) en 30 s
+por opción: {"flotando":{"buenos":8,"total":130}}
+barrido de flotando (cada 0,5 s, una vuelta de 65 s, 4 tamaños): 0 de 524 cuadros sin fallas
+fallas por regla: {"flotando":120,"sin-filas":43,"aire":13,"barrido · sin-filas":452,"barrido · aire":131,"barrido · flotando":524,"barrido · cinco-a-la-vista":6}
+peor contraste por pieza: {"nombre":7.36,"idioma":5.29,"titulo":7.36,"bajada":5.74,"frase":6.91,"principal":7.79,"secundario":4.57,"enlace":5.65,"privacidad":5.24}
+ - flotando 
+    flotando 320×568 dia en plano t=6000: 2 lienzos, vuelta de 52 s
+    flotando 360×780 dia en plano t=6000: 2 lienzos, vuelta de 52 s
+    flotando 320×568 dia en plano t=17000: 2 lienzos, vuelta de 52 s
+ - sin-filas 
+    flotando 390×844 dia es plano t=6000: centros a 2 alturas
+    flotando 390×844 dia es plano t=6000: el conjunto ocupa 75 % del cielo
+    flotando 390×844 dia es plano t=17000: centros a 2 alturas
+ - aire 
+    flotando 440×956 dia es plano t=6000: arriba 127.6 px, abajo 98.1 px
+    flotando 440×956 dia en plano t=6000: arriba 117.1 px, abajo 86.5 px
+    flotando 440×956 dia es plano t=17000: arriba 127.6 px, abajo 98.1 px
+sin filas: detectada (barrido: 452)
+datos: datos/medir-otro.json

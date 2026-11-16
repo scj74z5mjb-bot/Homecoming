@@ -1,0 +1,416 @@
+{
+ "estado": "normal",
+ "fallas": [
+  "barra · desde debts · Agregué (al ahorro) · camino anotar: la hoja no es la misma que la del botón de verdad (Agregué a mi ahorro 57-1e071lw progress | Usé mi ahorro 42-12vbkq8 progress)"
+ ],
+ "referencias": {
+  "pay": {
+   "abierta": true,
+   "titulo": "Ya pagué",
+   "huella": "277-1dm9ypz",
+   "tab": "today",
+   "pila": []
+  },
+  "extra": {
+   "abierta": true,
+   "titulo": "Anotar un pago extra",
+   "huella": "233-1kkordb",
+   "tab": "today",
+   "pila": []
+  },
+  "yearly": {
+   "abierta": true,
+   "titulo": "Riteve",
+   "huella": "220-1m3c9ic",
+   "tab": "savings",
+   "pila": [
+    "yrlist"
+   ]
+  },
+  "hand": {
+   "abierta": true,
+   "titulo": "Anotar a mano",
+   "huella": "106-f2oyz7",
+   "tab": "savings",
+   "pila": []
+  },
+  "ess": {
+   "abierta": true,
+   "titulo": "Lo básico",
+   "huella": "237-nxdtda",
+   "tab": "savings",
+   "pila": []
+  },
+  "add": {
+   "abierta": true,
+   "titulo": "Agregué a mi ahorro",
+   "huella": "57-1e071lw",
+   "tab": "progress",
+   "pila": []
+  },
+  "use": {
+   "abierta": true,
+   "titulo": "Usé mi ahorro",
+   "huella": "42-12vbkq8",
+   "tab": "progress",
+   "pila": []
+  }
+ },
+ "tabla": {
+  "barra": {
+   "debts:pay": {
+    "toques": 2,
+    "por": "directo",
+    "directo": 2,
+    "anotar": 2
+   },
+   "debts:extra": {
+    "toques": 2,
+    "por": "anotar",
+    "directo": null,
+    "anotar": 2
+   },
+   "debts:yearly": {
+    "toques": 3,
+    "por": "directo",
+    "directo": 3,
+    "anotar": 3
+   },
+   "debts:hand": {
+    "toques": 2,
+    "por": "anotar",
+    "directo": null,
+    "anotar": 2
+   },
+   "debts:ess": {
+    "toques": 2,
+    "por": "directo",
+    "directo": 2,
+    "anotar": 2
+   },
+   "debts:add": {
+    "toques": 2,
+    "por": "directo",
+    "directo": 2,
+    "anotar": null
+   },
+   "debts:use": {
+    "toques": 2,
+    "por": "directo",
+    "directo": 2,
+    "anotar": 2
+   }
+  }
+ },
+ "filas": [
+  {
+   "k": "pay",
+   "nom": "Ya pagué (pago del mes)",
+   "celdas": {
+    "debts": "2"
+   }
+  },
+  {
+   "k": "extra",
+   "nom": "Anotar un pago extra",
+   "celdas": {
+    "debts": "2"
+   }
+  },
+  {
+   "k": "yearly",
+   "nom": "Ya lo pagué (gasto del año)",
+   "celdas": {
+    "debts": "3"
+   }
+  },
+  {
+   "k": "hand",
+   "nom": "Anotar a mano (un gasto)",
+   "celdas": {
+    "debts": "2"
+   }
+  },
+  {
+   "k": "ess",
+   "nom": "Lo básico",
+   "celdas": {
+    "debts": "2"
+   }
+  },
+  {
+   "k": "add",
+   "nom": "Agregué (al ahorro)",
+   "celdas": {
+    "debts": "2"
+   }
+  },
+  {
+   "k": "use",
+   "nom": "Usé (del ahorro)",
+   "celdas": {
+    "debts": "2"
+   }
+  }
+ ],
+ "detalle": [
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "pay",
+   "camino": "directo",
+   "pasos": [
+    "nav [data-action=tab][data-tab=today]",
+    "#view .pila [data-action=pay]"
+   ],
+   "toques": 2,
+   "nota": "",
+   "llega": true,
+   "misma": true,
+   "titulo": "Ya pagué",
+   "huella": "277-1dm9ypz",
+   "tab": "today",
+   "pila": []
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "pay",
+   "camino": "anotar",
+   "pasos": [
+    "nav [data-lg-anotar]",
+    "#sheet.open .an-fila[data-an=pay]"
+   ],
+   "toques": 2,
+   "nota": "",
+   "llega": true,
+   "misma": true,
+   "titulo": "Ya pagué",
+   "huella": "277-1dm9ypz",
+   "tab": "today",
+   "pila": []
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "extra",
+   "camino": "directo",
+   "pasos": [
+    "nav [data-action=tab][data-tab=today]",
+    "#view [data-action=extra]"
+   ],
+   "toques": 1,
+   "nota": "no se ve: #view [data-action=extra]",
+   "llega": false,
+   "misma": false,
+   "titulo": null,
+   "huella": "0-45h",
+   "tab": "today",
+   "pila": []
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "extra",
+   "camino": "anotar",
+   "pasos": [
+    "nav [data-lg-anotar]",
+    "#sheet.open .an-fila[data-an=extra]"
+   ],
+   "toques": 2,
+   "nota": "",
+   "llega": true,
+   "misma": true,
+   "titulo": "Anotar un pago extra",
+   "huella": "233-1kkordb",
+   "tab": "today",
+   "pila": []
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "yearly",
+   "camino": "directo",
+   "pasos": [
+    "nav [data-action=tab][data-tab=savings]",
+    "#view [data-action=yr-list]",
+    "#sheet.open [data-action=yearly-view]"
+   ],
+   "toques": 3,
+   "nota": "",
+   "llega": true,
+   "misma": true,
+   "titulo": "Riteve",
+   "huella": "220-1m3c9ic",
+   "tab": "savings",
+   "pila": [
+    "yrlist"
+   ]
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "yearly",
+   "camino": "anotar",
+   "pasos": [
+    "nav [data-lg-anotar]",
+    "#sheet.open .an-fila[data-an=yearly]",
+    "#sheet.open [data-action=yearly-view]"
+   ],
+   "toques": 3,
+   "nota": "",
+   "llega": true,
+   "misma": true,
+   "titulo": "Riteve",
+   "huella": "220-1m3c9ic",
+   "tab": "savings",
+   "pila": [
+    "yrlist"
+   ]
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "hand",
+   "camino": "directo",
+   "pasos": [
+    "nav [data-action=tab][data-tab=savings]",
+    "#view [data-action=pf-hand]"
+   ],
+   "toques": 1,
+   "nota": "no se ve: #view [data-action=pf-hand]",
+   "llega": false,
+   "misma": false,
+   "titulo": null,
+   "huella": "0-45h",
+   "tab": "savings",
+   "pila": []
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "hand",
+   "camino": "anotar",
+   "pasos": [
+    "nav [data-lg-anotar]",
+    "#sheet.open .an-fila[data-an=hand]"
+   ],
+   "toques": 2,
+   "nota": "",
+   "llega": true,
+   "misma": true,
+   "titulo": "Anotar a mano",
+   "huella": "106-f2oyz7",
+   "tab": "savings",
+   "pila": []
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "ess",
+   "camino": "directo",
+   "pasos": [
+    "nav [data-action=tab][data-tab=savings]",
+    "#view [data-action=ess]"
+   ],
+   "toques": 2,
+   "nota": "",
+   "llega": true,
+   "misma": true,
+   "titulo": "Lo básico",
+   "huella": "237-nxdtda",
+   "tab": "savings",
+   "pila": []
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "ess",
+   "camino": "anotar",
+   "pasos": [
+    "nav [data-lg-anotar]",
+    "#sheet.open .an-fila[data-an=ess]"
+   ],
+   "toques": 2,
+   "nota": "",
+   "llega": true,
+   "misma": true,
+   "titulo": "Lo básico",
+   "huella": "237-nxdtda",
+   "tab": "savings",
+   "pila": []
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "add",
+   "camino": "directo",
+   "pasos": [
+    "nav [data-action=tab][data-tab=progress]",
+    "#view [data-action=fund][data-k=add]"
+   ],
+   "toques": 2,
+   "nota": "",
+   "llega": true,
+   "misma": true,
+   "titulo": "Agregué a mi ahorro",
+   "huella": "57-1e071lw",
+   "tab": "progress",
+   "pila": []
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "add",
+   "camino": "anotar",
+   "pasos": [
+    "nav [data-lg-anotar]",
+    "#sheet.open .an-fila[data-an=add]"
+   ],
+   "toques": 2,
+   "nota": "",
+   "llega": true,
+   "misma": false,
+   "titulo": "Usé mi ahorro",
+   "huella": "42-12vbkq8",
+   "tab": "progress",
+   "pila": []
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "use",
+   "camino": "directo",
+   "pasos": [
+    "nav [data-action=tab][data-tab=progress]",
+    "#view [data-action=fund][data-k=use]"
+   ],
+   "toques": 2,
+   "nota": "",
+   "llega": true,
+   "misma": true,
+   "titulo": "Usé mi ahorro",
+   "huella": "42-12vbkq8",
+   "tab": "progress",
+   "pila": []
+  },
+  {
+   "v": "barra",
+   "desde": "debts",
+   "k": "use",
+   "camino": "anotar",
+   "pasos": [
+    "nav [data-lg-anotar]",
+    "#sheet.open .an-fila[data-an=use]"
+   ],
+   "toques": 2,
+   "nota": "",
+   "llega": true,
+   "misma": true,
+   "titulo": "Usé mi ahorro",
+   "huella": "42-12vbkq8",
+   "tab": "progress",
+   "pila": []
+  }
+ ]
+}

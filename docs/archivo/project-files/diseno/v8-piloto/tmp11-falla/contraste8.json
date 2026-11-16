@@ -1,0 +1,278 @@
+{
+ "texto": {
+  "320-dia-bajada": {
+   "peor": {
+    "t": "Marchamo",
+    "ratio": 1.16,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#D9E1F3",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Marchamo",
+     "ratio": 1.16,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#D9E1F3",
+     "fs": 17
+    },
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "320-dia": {
+   "peor": {
+    "t": "Marchamo",
+    "ratio": 1.16,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#D9E1F3",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Marchamo",
+     "ratio": 1.16,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#D9E1F3",
+     "fs": 17
+    },
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "360-dia": {
+   "peor": {
+    "t": "Marchamo",
+    "ratio": 1.16,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#D9E1F3",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Marchamo",
+     "ratio": 1.16,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#D9E1F3",
+     "fs": 17
+    },
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "375-dia": {
+   "peor": {
+    "t": "Marchamo",
+    "ratio": 1.16,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#D9E1F3",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Marchamo",
+     "ratio": 1.16,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#D9E1F3",
+     "fs": 17
+    },
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "390-dia": {
+   "peor": {
+    "t": "Ya lo pagué",
+    "ratio": 1.38,
+    "minimo": 4.5,
+    "texto": "#D9946C",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "390-noche": {
+   "peor": {
+    "t": "Ya lo pagué",
+    "ratio": 1.38,
+    "minimo": 4.5,
+    "texto": "#D9946C",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "393-dia": {
+   "peor": {
+    "t": "Ya lo pagué",
+    "ratio": 1.38,
+    "minimo": 4.5,
+    "texto": "#D9946C",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "402-dia": {
+   "peor": {
+    "t": "Ya lo pagué",
+    "ratio": 1.38,
+    "minimo": 4.5,
+    "texto": "#D9946C",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "414-dia": {
+   "peor": {
+    "t": "Ya lo pagué",
+    "ratio": 1.38,
+    "minimo": 4.5,
+    "texto": "#D9946C",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "430-dia": {
+   "peor": {
+    "t": "Ya lo pagué",
+    "ratio": 1.38,
+    "minimo": 4.5,
+    "texto": "#D9946C",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "440-dia": {
+   "peor": {
+    "t": "Ya lo pagué",
+    "ratio": 1.38,
+    "minimo": 4.5,
+    "texto": "#D9946C",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  },
+  "440-noche": {
+   "peor": {
+    "t": "Ya lo pagué",
+    "ratio": 1.38,
+    "minimo": 4.5,
+    "texto": "#D9946C",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Ya lo pagué",
+     "ratio": 1.38,
+     "minimo": 4.5,
+     "texto": "#D9946C",
+     "fondo": "#F1B38C",
+     "fs": 17
+    }
+   ]
+  }
+ },
+ "graficos": {},
+ "costura": {}
+}

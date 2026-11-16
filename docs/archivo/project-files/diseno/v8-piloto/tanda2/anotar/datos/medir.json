@@ -1,0 +1,5040 @@
+{
+ "fallas": [],
+ "casos": "54 de 54",
+ "contraste": "72 de 72",
+ "peorTexto": {
+  "anotar-hoja": {
+   "t": "›",
+   "ratio": 7.71,
+   "minimo": 4.5,
+   "texto": "#D3D6DF",
+   "fondo": "#3B3A44",
+   "fs": 20,
+   "caso": "anotar-430-dia-largo-hoja"
+  },
+  "anotar-hoy": {
+   "t": "Tu próximo pago",
+   "ratio": 5.74,
+   "minimo": 4.5,
+   "texto": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "caso": "anotar-320-dia-largo-hoy"
+  },
+  "aprobado-hoy": {
+   "t": "Tu próximo pago",
+   "ratio": 5.74,
+   "minimo": 4.5,
+   "texto": "#DCE3F7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "caso": "aprobado-320-dia-normal-hoy"
+  }
+ },
+ "res": {
+  "320-dia-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "320-dia-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "320-dia-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "360-dia-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "360-dia-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "360-dia-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "375-dia-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "375-dia-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "375-dia-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "390-dia-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "390-dia-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "390-dia-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "393-dia-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "393-dia-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "393-dia-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "402-dia-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "402-dia-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "402-dia-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "414-dia-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "414-dia-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "414-dia-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "430-dia-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "430-dia-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "430-dia-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "440-dia-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "440-dia-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "440-dia-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "320-noche-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "320-noche-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "320-noche-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "360-noche-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "360-noche-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "360-noche-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "375-noche-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "375-noche-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "375-noche-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "390-noche-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "390-noche-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "390-noche-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "393-noche-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "393-noche-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "393-noche-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "402-noche-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "402-noche-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "402-noche-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "414-noche-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "414-noche-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "414-noche-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "430-noche-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "430-noche-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "430-noche-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "440-noche-normal": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "440-noche-largo": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Maximilianoalejandrovillalobos",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Ya lo pagué",
+     "txt: Gastos del año",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué maximilianoalejandrovillalobos ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | ya lo pagué gastos del año ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 31,
+    "despues": 31,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  },
+  "440-noche-sin-gastos": {
+   "aprobado": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "errores": []
+   },
+   "anotar": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques": [],
+    "hoja": [
+     "txt: ¿Qué querés anotar?",
+     "txt: Ya pagué",
+     "txt: Tarjeta",
+     "txt: ›",
+     "txt: Anotar un pago extra",
+     "txt: ›",
+     "txt: Anotar a mano",
+     "txt: ›",
+     "txt: Lo básico",
+     "txt: ›",
+     "txt: Agregué",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "txt: Usé",
+     "txt: Ahorro de emergencia",
+     "txt: ›",
+     "toca: button | ya pagué tarjeta ›",
+     "toca: button | anotar un pago extra ›",
+     "toca: button | anotar a mano ›",
+     "toca: button | lo básico ›",
+     "toca: button | agregué ahorro de emergencia ›",
+     "toca: button | usé ahorro de emergencia ›"
+    ],
+    "titulo": "¿Qué querés anotar?",
+    "ajenos": [],
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": [
+      "big=68",
+      "num=28",
+      "num=28"
+     ]
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "bolsa": [],
+   "diferenciasReales": {
+    "antes": 32,
+    "despues": 32,
+    "faltan": [
+     "txt: Anotar un pago extra",
+     "toca: extra | anotar un pago extra"
+    ],
+    "sobran": [
+     "txt: Anotar",
+     "toca: button | anotar"
+    ]
+   },
+   "aprobadoRevision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   }
+  }
+ }
+}

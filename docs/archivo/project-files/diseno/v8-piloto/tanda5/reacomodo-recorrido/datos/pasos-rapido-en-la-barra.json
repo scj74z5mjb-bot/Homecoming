@@ -1,0 +1,1594 @@
+[
+ {
+  "id": "en-la-barra base 440 día · viaje",
+  "pasos": [
+   {
+    "kt": "ct_today2_t",
+    "kb": "ct_today2_b",
+    "titulo": "Cuando pagués, tocá aquí",
+    "texto": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "sel": "#view .focus-card",
+    "tab": "today",
+    "parada": 1,
+    "el": {
+     "x": 20,
+     "y": 164,
+     "w": 400,
+     "h": 244
+    },
+    "hueco": {
+     "x": 11,
+     "y": 155,
+     "w": 418,
+     "h": 262
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 706.7,
+     "w": 412,
+     "h": 160.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_debts2_t",
+    "kb": "ct_debts2_b",
+    "titulo": "A cuál le toca primero",
+    "texto": "Todas reciben sus pagos. Cuando una se termina, va a la siguiente.",
+    "sel": "#view .rc-ruta",
+    "tab": "debts",
+    "parada": 2,
+    "el": {
+     "x": 40,
+     "y": 14,
+     "w": 360,
+     "h": 282
+    },
+    "hueco": {
+     "x": 31,
+     "y": 5,
+     "w": 378,
+     "h": 300
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "an_door",
+    "kb": "rec_an_b",
+    "titulo": "Anotar",
+    "texto": "Cuando pagués o ahorrés, anotalo aquí. Está en las cuatro pantallas.",
+    "sel": "#nav [data-lg-anotar]",
+    "tab": "debts",
+    "parada": 3,
+    "el": {
+     "x": 178.7,
+     "y": 881,
+     "w": 55.1,
+     "h": 57
+    },
+    "hueco": {
+     "x": 170,
+     "y": 872,
+     "w": 73,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_mn1_t",
+    "kb": "ct_mn2p_b",
+    "titulo": "Lo que te queda",
+    "texto": "Lo que te llega, menos lo que sale, es lo que te queda.",
+    "sel": "#view .cr-franja",
+    "tab": "savings",
+    "parada": 4,
+    "el": {
+     "x": 0,
+     "y": 14,
+     "w": 440,
+     "h": 244
+    },
+    "hueco": {
+     "x": 0,
+     "y": 5,
+     "w": 440,
+     "h": 262
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_prog1_t",
+    "kb": "ct_prog1_b",
+    "titulo": "Tus horas",
+    "texto": "Las horas que traés de vuelta a casa. Cada logro trae un sticker.",
+    "sel": "#jarHero",
+    "tab": "progress",
+    "parada": 5,
+    "el": {
+     "x": 20,
+     "y": 138,
+     "w": 400,
+     "h": 198
+    },
+    "hueco": {
+     "x": 11,
+     "y": 129,
+     "w": 418,
+     "h": 216
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_prog_int_t",
+    "kb": "ct_prog_int_b",
+    "titulo": "Tus intereses",
+    "texto": "Lo que te cobró el banco este año. Tocá para ver cuánto te ahorrás.",
+    "sel": "#intCard",
+    "tab": "progress",
+    "parada": 6,
+    "el": {
+     "x": 20,
+     "y": 368,
+     "w": 400,
+     "h": 234
+    },
+    "hueco": {
+     "x": 11,
+     "y": 359,
+     "w": 418,
+     "h": 252
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   }
+  ]
+ },
+ {
+  "id": "en-la-barra base 440 día · «?» de Hoy",
+  "pasos": [
+   {
+    "kt": "ct_today1_t",
+    "kb": "ct_today1_b",
+    "titulo": "Tu deuda, en horas de trabajo",
+    "texto": "Lo que debés, dividido entre lo que ganás por hora. Cada pago trae horas de vuelta a casa.",
+    "sel": "#hoursCard",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 552,
+     "w": 360,
+     "h": 82
+    },
+    "hueco": {
+     "x": 31,
+     "y": 543,
+     "w": 378,
+     "h": 100
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 296,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_today2_t",
+    "kb": "ct_today2_b",
+    "titulo": "Cuando pagués, tocá aquí",
+    "texto": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "sel": "#view .focus-card",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 20,
+     "y": 164,
+     "w": 400,
+     "h": 244
+    },
+    "hueco": {
+     "x": 11,
+     "y": 155,
+     "w": 418,
+     "h": 262
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 427,
+     "w": 412,
+     "h": 211.8
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_today3_t",
+    "kb": "ct_today3_b",
+    "titulo": "Hasta tu día de pago",
+    "texto": "Es un cálculo: lo que te queda hasta tu día de pago.",
+    "sel": "#untilCard",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 634,
+     "w": 360,
+     "h": 76
+    },
+    "hueco": {
+     "x": 31,
+     "y": 625,
+     "w": 378,
+     "h": 94
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 378,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "an_door",
+    "kb": "rec_an_b",
+    "titulo": "Anotar",
+    "texto": "Cuando pagués o ahorrés, anotalo aquí. Está en las cuatro pantallas.",
+    "sel": "#nav [data-lg-anotar]",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 178.6,
+     "y": 881,
+     "w": 55.1,
+     "h": 57
+    },
+    "hueco": {
+     "x": 170,
+     "y": 872,
+     "w": 73,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 625,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_today4_t",
+    "kb": "ct_today4_b",
+    "titulo": "Tu plan está en Deudas",
+    "texto": "Abajo están las 4 pantallas. En «Deudas» ves a cuál le toca primero y cuándo terminás.",
+    "sel": ".tabs [data-tab=debts]",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 91.1,
+     "y": 881,
+     "w": 62.4,
+     "h": 57
+    },
+    "hueco": {
+     "x": 82,
+     "y": 872,
+     "w": 81,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 625,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   }
+  ]
+ },
+ {
+  "id": "en-la-barra base 440 día · «?» de Deudas",
+  "pasos": [
+   {
+    "kt": "ct_debts1_t",
+    "kb": "ct_debts1_b",
+    "titulo": "Tu plan",
+    "texto": "Cuánto pagás al mes, si seguís así.",
+    "sel": "#planHead",
+    "tab": "debts",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 406,
+     "w": 360,
+     "h": 149.2
+    },
+    "hueco": {
+     "x": 31,
+     "y": 397,
+     "w": 378,
+     "h": 167
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 574,
+     "w": 412,
+     "h": 211.8
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_debts2_t",
+    "kb": "ct_debts2_b",
+    "titulo": "A cuál le toca primero",
+    "texto": "Todas reciben sus pagos. Cuando una se termina, va a la siguiente.",
+    "sel": "#view .rc-ruta",
+    "tab": "debts",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 534,
+     "w": 360,
+     "h": 282
+    },
+    "hueco": {
+     "x": 31,
+     "y": 525,
+     "w": 378,
+     "h": 300
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 278,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_debts3_t",
+    "kb": "rec_debts3_b",
+    "titulo": "Atajo para «Ya pagué»",
+    "texto": "Deslizá una deuda a la izquierda y tocá «Ya pagué». Deslizar solo no anota nada.",
+    "sel": "#dList",
+    "tab": "debts",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 534,
+     "w": 360,
+     "h": 228
+    },
+    "hueco": {
+     "x": 31,
+     "y": 525,
+     "w": 378,
+     "h": 246
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 278,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   }
+  ]
+ },
+ {
+  "id": "en-la-barra base 320 día · viaje",
+  "pasos": [
+   {
+    "kt": "ct_today2_t",
+    "kb": "ct_today2_b",
+    "titulo": "Cuando pagués, tocá aquí",
+    "texto": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "sel": "#view .focus-card",
+    "tab": "today",
+    "parada": 1,
+    "el": {
+     "x": 16,
+     "y": 14,
+     "w": 288,
+     "h": 240
+    },
+    "hueco": {
+     "x": 7,
+     "y": 5,
+     "w": 306,
+     "h": 258
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 298.9,
+     "w": 292,
+     "h": 184.1
+    },
+    "vw": 320,
+    "vh": 568
+   },
+   {
+    "kt": "ct_debts2_t",
+    "kb": "ct_debts2_b",
+    "titulo": "A cuál le toca primero",
+    "texto": "Todas reciben sus pagos. Cuando una se termina, va a la siguiente.",
+    "sel": "#view .rc-ruta",
+    "tab": "debts",
+    "parada": 2,
+    "el": {
+     "x": 32,
+     "y": 14,
+     "w": 256,
+     "h": 378
+    },
+    "hueco": {
+     "x": 23,
+     "y": 5,
+     "w": 274,
+     "h": 230
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 275.1,
+     "w": 292,
+     "h": 207.9
+    },
+    "vw": 320,
+    "vh": 568
+   },
+   {
+    "kt": "an_door",
+    "kb": "rec_an_b",
+    "titulo": "Anotar",
+    "texto": "Cuando pagués o ahorrés, anotalo aquí. Está en las cuatro pantallas.",
+    "sel": "#nav [data-lg-anotar]",
+    "tab": "debts",
+    "parada": 3,
+    "el": {
+     "x": 119.4,
+     "y": 497,
+     "w": 55.1,
+     "h": 57
+    },
+    "hueco": {
+     "x": 110,
+     "y": 488,
+     "w": 74,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 275.1,
+     "w": 292,
+     "h": 207.9
+    },
+    "vw": 320,
+    "vh": 568
+   },
+   {
+    "kt": "ct_mn1_t",
+    "kb": "ct_mn2p_b",
+    "titulo": "Lo que te queda",
+    "texto": "Lo que te llega, menos lo que sale, es lo que te queda.",
+    "sel": "#view .cr-franja",
+    "tab": "savings",
+    "parada": 4,
+    "el": {
+     "x": 0,
+     "y": 14,
+     "w": 320,
+     "h": 230
+    },
+    "hueco": {
+     "x": 0,
+     "y": 5,
+     "w": 320,
+     "h": 248
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 298.9,
+     "w": 292,
+     "h": 184.1
+    },
+    "vw": 320,
+    "vh": 568
+   },
+   {
+    "kt": "ct_prog1_t",
+    "kb": "ct_prog1_b",
+    "titulo": "Tus horas",
+    "texto": "Las horas que traés de vuelta a casa. Cada logro trae un sticker.",
+    "sel": "#jarHero",
+    "tab": "progress",
+    "parada": 5,
+    "el": {
+     "x": 16,
+     "y": 14,
+     "w": 288,
+     "h": 198
+    },
+    "hueco": {
+     "x": 7,
+     "y": 5,
+     "w": 306,
+     "h": 216
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 298.9,
+     "w": 292,
+     "h": 184.1
+    },
+    "vw": 320,
+    "vh": 568
+   },
+   {
+    "kt": "ct_prog_int_t",
+    "kb": "ct_prog_int_b",
+    "titulo": "Tus intereses",
+    "texto": "Lo que te cobró el banco este año. Tocá para ver cuánto te ahorrás.",
+    "sel": "#intCard",
+    "tab": "progress",
+    "parada": 6,
+    "el": {
+     "x": 16,
+     "y": 14,
+     "w": 288,
+     "h": 258
+    },
+    "hueco": {
+     "x": 7,
+     "y": 5,
+     "w": 306,
+     "h": 260
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 275.1,
+     "w": 292,
+     "h": 207.9
+    },
+    "vw": 320,
+    "vh": 568
+   }
+  ]
+ },
+ {
+  "id": "en-la-barra base 320 día · «?» de Hoy",
+  "pasos": [
+   {
+    "kt": "ct_today1_t",
+    "kb": "ct_today1_b",
+    "titulo": "Tu deuda, en horas de trabajo",
+    "texto": "Lo que debés, dividido entre lo que ganás por hora. Cada pago trae horas de vuelta a casa.",
+    "sel": "#hoursCard",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 32,
+     "y": 14,
+     "w": 256,
+     "h": 116
+    },
+    "hueco": {
+     "x": 23,
+     "y": 5,
+     "w": 274,
+     "h": 134
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 149,
+     "w": 292,
+     "h": 313.3
+    },
+    "vw": 320,
+    "vh": 568
+   },
+   {
+    "kt": "ct_today2_t",
+    "kb": "ct_today2_b",
+    "titulo": "Cuando pagués, tocá aquí",
+    "texto": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "sel": "#view .focus-card",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 16,
+     "y": 14,
+     "w": 288,
+     "h": 240
+    },
+    "hueco": {
+     "x": 7,
+     "y": 5,
+     "w": 306,
+     "h": 258
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 273,
+     "w": 292,
+     "h": 151.7
+    },
+    "vw": 320,
+    "vh": 568
+   },
+   {
+    "kt": "ct_today3_t",
+    "kb": "ct_today3_b",
+    "titulo": "Hasta tu día de pago",
+    "texto": "Es un cálculo: lo que te queda hasta tu día de pago.",
+    "sel": "#untilCard",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 32,
+     "y": 14,
+     "w": 256,
+     "h": 83
+    },
+    "hueco": {
+     "x": 23,
+     "y": 5,
+     "w": 274,
+     "h": 101
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 116,
+     "w": 292,
+     "h": 262.3
+    },
+    "vw": 320,
+    "vh": 568
+   },
+   {
+    "kt": "an_door",
+    "kb": "rec_an_b",
+    "titulo": "Anotar",
+    "texto": "Cuando pagués o ahorrés, anotalo aquí. Está en las cuatro pantallas.",
+    "sel": "#nav [data-lg-anotar]",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 119.3,
+     "y": 497,
+     "w": 55.1,
+     "h": 57
+    },
+    "hueco": {
+     "x": 110,
+     "y": 488,
+     "w": 73,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 215,
+     "w": 292,
+     "h": 262.8
+    },
+    "vw": 320,
+    "vh": 568
+   },
+   {
+    "kt": "ct_today4_t",
+    "kb": "ct_today4_b",
+    "titulo": "Tu plan está en Deudas",
+    "texto": "Abajo están las 4 pantallas. En «Deudas» ves a cuál le toca primero y cuándo terminás.",
+    "sel": ".tabs [data-tab=debts]",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 57.2,
+     "y": 497,
+     "w": 60.9,
+     "h": 57
+    },
+    "hueco": {
+     "x": 48,
+     "y": 488,
+     "w": 79,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 190,
+     "w": 292,
+     "h": 287.8
+    },
+    "vw": 320,
+    "vh": 568
+   }
+  ]
+ },
+ {
+  "id": "en-la-barra base 320 día · «?» de Deudas",
+  "pasos": [
+   {
+    "kt": "ct_debts1_t",
+    "kb": "ct_debts1_b",
+    "titulo": "Tu plan",
+    "texto": "Cuánto pagás al mes, si seguís así.",
+    "sel": "#planHead",
+    "tab": "debts",
+    "parada": null,
+    "el": {
+     "x": 32,
+     "y": 14,
+     "w": 256,
+     "h": 149.2
+    },
+    "hueco": {
+     "x": 23,
+     "y": 5,
+     "w": 274,
+     "h": 167
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 182,
+     "w": 292,
+     "h": 237.3
+    },
+    "vw": 320,
+    "vh": 568
+   },
+   {
+    "kt": "ct_debts2_t",
+    "kb": "ct_debts2_b",
+    "titulo": "A cuál le toca primero",
+    "texto": "Todas reciben sus pagos. Cuando una se termina, va a la siguiente.",
+    "sel": "#view .rc-ruta",
+    "tab": "debts",
+    "parada": null,
+    "el": {
+     "x": 32,
+     "y": 14,
+     "w": 256,
+     "h": 378
+    },
+    "hueco": {
+     "x": 23,
+     "y": 5,
+     "w": 274,
+     "h": 230
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 245,
+     "w": 292,
+     "h": 175.5
+    },
+    "vw": 320,
+    "vh": 568
+   },
+   {
+    "kt": "ct_debts3_t",
+    "kb": "rec_debts3_b",
+    "titulo": "Atajo para «Ya pagué»",
+    "texto": "Deslizá una deuda a la izquierda y tocá «Ya pagué». Deslizar solo no anota nada.",
+    "sel": "#dList",
+    "tab": "debts",
+    "parada": null,
+    "el": {
+     "x": 32,
+     "y": 14,
+     "w": 256,
+     "h": 306
+    },
+    "hueco": {
+     "x": 23,
+     "y": 5,
+     "w": 274,
+     "h": 230
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 245,
+     "w": 292,
+     "h": 175.5
+    },
+    "vw": 320,
+    "vh": 568
+   }
+  ]
+ },
+ {
+  "id": "en-la-barra pro 440 noche · viaje",
+  "pasos": [
+   {
+    "kt": "ct_today2_t",
+    "kb": "ct_today2_b",
+    "titulo": "Cuando pagués, tocá aquí",
+    "texto": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "sel": "#view .focus-card",
+    "tab": "today",
+    "parada": 1,
+    "el": {
+     "x": 20,
+     "y": 164,
+     "w": 400,
+     "h": 244
+    },
+    "hueco": {
+     "x": 11,
+     "y": 155,
+     "w": 418,
+     "h": 262
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 706.7,
+     "w": 412,
+     "h": 160.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_debts2_t",
+    "kb": "ct_debts2_b",
+    "titulo": "A cuál le toca primero",
+    "texto": "Todas reciben sus pagos. Cuando una se termina, va a la siguiente.",
+    "sel": "#view .rc-ruta",
+    "tab": "debts",
+    "parada": 2,
+    "el": {
+     "x": 40,
+     "y": 14,
+     "w": 360,
+     "h": 282
+    },
+    "hueco": {
+     "x": 31,
+     "y": 5,
+     "w": 378,
+     "h": 300
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "an_door",
+    "kb": "rec_an_b",
+    "titulo": "Anotar",
+    "texto": "Cuando pagués o ahorrés, anotalo aquí. Está en las cuatro pantallas.",
+    "sel": "#nav [data-lg-anotar]",
+    "tab": "debts",
+    "parada": 3,
+    "el": {
+     "x": 178.7,
+     "y": 881,
+     "w": 55.1,
+     "h": 57
+    },
+    "hueco": {
+     "x": 170,
+     "y": 872,
+     "w": 73,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_mn1_t",
+    "kb": "ct_mn2p_b",
+    "titulo": "Lo que te queda",
+    "texto": "Lo que te llega, menos lo que sale, es lo que te queda.",
+    "sel": "#view .cr-franja",
+    "tab": "savings",
+    "parada": 4,
+    "el": {
+     "x": 0,
+     "y": 14,
+     "w": 440,
+     "h": 244
+    },
+    "hueco": {
+     "x": 0,
+     "y": 5,
+     "w": 440,
+     "h": 262
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_prog1_t",
+    "kb": "ct_prog1_b",
+    "titulo": "Tus horas",
+    "texto": "Las horas que traés de vuelta a casa. Cada logro trae un sticker.",
+    "sel": "#jarHero",
+    "tab": "progress",
+    "parada": 5,
+    "el": {
+     "x": 20,
+     "y": 138,
+     "w": 400,
+     "h": 198
+    },
+    "hueco": {
+     "x": 11,
+     "y": 129,
+     "w": 418,
+     "h": 216
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_prog_int_t",
+    "kb": "ct_prog_int_b",
+    "titulo": "Tus intereses",
+    "texto": "Lo que te cobró el banco este año. Tocá para ver cuánto te ahorrás.",
+    "sel": "#intCard",
+    "tab": "progress",
+    "parada": 6,
+    "el": {
+     "x": 20,
+     "y": 368,
+     "w": 400,
+     "h": 234
+    },
+    "hueco": {
+     "x": 11,
+     "y": 359,
+     "w": 418,
+     "h": 252
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   }
+  ]
+ },
+ {
+  "id": "en-la-barra pro 440 noche · «?» de Hoy",
+  "pasos": [
+   {
+    "kt": "ct_today1_t",
+    "kb": "ct_today1_b",
+    "titulo": "Tu deuda, en horas de trabajo",
+    "texto": "Lo que debés, dividido entre lo que ganás por hora. Cada pago trae horas de vuelta a casa.",
+    "sel": "#hoursCard",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 552,
+     "w": 360,
+     "h": 82
+    },
+    "hueco": {
+     "x": 31,
+     "y": 543,
+     "w": 378,
+     "h": 100
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 296,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_today2_t",
+    "kb": "ct_today2_b",
+    "titulo": "Cuando pagués, tocá aquí",
+    "texto": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "sel": "#view .focus-card",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 20,
+     "y": 164,
+     "w": 400,
+     "h": 244
+    },
+    "hueco": {
+     "x": 11,
+     "y": 155,
+     "w": 418,
+     "h": 262
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 427,
+     "w": 412,
+     "h": 211.8
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_today3_t",
+    "kb": "ct_today3_b",
+    "titulo": "Hasta tu día de pago",
+    "texto": "Es un cálculo: lo que te queda hasta tu día de pago.",
+    "sel": "#untilCard",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 634,
+     "w": 360,
+     "h": 76
+    },
+    "hueco": {
+     "x": 31,
+     "y": 625,
+     "w": 378,
+     "h": 94
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 378,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "an_door",
+    "kb": "rec_an_b",
+    "titulo": "Anotar",
+    "texto": "Cuando pagués o ahorrés, anotalo aquí. Está en las cuatro pantallas.",
+    "sel": "#nav [data-lg-anotar]",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 178.6,
+     "y": 881,
+     "w": 55.1,
+     "h": 57
+    },
+    "hueco": {
+     "x": 170,
+     "y": 872,
+     "w": 73,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 625,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_today4_t",
+    "kb": "ct_today4_b",
+    "titulo": "Tu plan está en Deudas",
+    "texto": "Abajo están las 4 pantallas. En «Deudas» ves a cuál le toca primero y cuándo terminás.",
+    "sel": ".tabs [data-tab=debts]",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 91.1,
+     "y": 881,
+     "w": 62.4,
+     "h": 57
+    },
+    "hueco": {
+     "x": 82,
+     "y": 872,
+     "w": 81,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 625,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   }
+  ]
+ },
+ {
+  "id": "en-la-barra base 440 día con movimiento · viaje",
+  "pasos": [
+   {
+    "kt": "ct_today2_t",
+    "kb": "ct_today2_b",
+    "titulo": "Cuando pagués, tocá aquí",
+    "texto": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "sel": "#view .focus-card",
+    "tab": "today",
+    "parada": 1,
+    "el": {
+     "x": 20,
+     "y": 164,
+     "w": 400,
+     "h": 244
+    },
+    "hueco": {
+     "x": 11,
+     "y": 155,
+     "w": 418,
+     "h": 262
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 706.7,
+     "w": 412,
+     "h": 160.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_debts2_t",
+    "kb": "ct_debts2_b",
+    "titulo": "A cuál le toca primero",
+    "texto": "Todas reciben sus pagos. Cuando una se termina, va a la siguiente.",
+    "sel": "#view .rc-ruta",
+    "tab": "debts",
+    "parada": 2,
+    "el": {
+     "x": 40,
+     "y": 14,
+     "w": 360,
+     "h": 282
+    },
+    "hueco": {
+     "x": 31,
+     "y": 5,
+     "w": 378,
+     "h": 300
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "an_door",
+    "kb": "rec_an_b",
+    "titulo": "Anotar",
+    "texto": "Cuando pagués o ahorrés, anotalo aquí. Está en las cuatro pantallas.",
+    "sel": "#nav [data-lg-anotar]",
+    "tab": "debts",
+    "parada": 3,
+    "el": {
+     "x": 178.7,
+     "y": 881,
+     "w": 55.1,
+     "h": 57
+    },
+    "hueco": {
+     "x": 170,
+     "y": 872,
+     "w": 73,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_mn1_t",
+    "kb": "ct_mn2p_b",
+    "titulo": "Lo que te queda",
+    "texto": "Lo que te llega, menos lo que sale, es lo que te queda.",
+    "sel": "#view .cr-franja",
+    "tab": "savings",
+    "parada": 4,
+    "el": {
+     "x": 0,
+     "y": 14,
+     "w": 440,
+     "h": 244
+    },
+    "hueco": {
+     "x": 0,
+     "y": 5,
+     "w": 440,
+     "h": 262
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_prog1_t",
+    "kb": "ct_prog1_b",
+    "titulo": "Tus horas",
+    "texto": "Las horas que traés de vuelta a casa. Cada logro trae un sticker.",
+    "sel": "#jarHero",
+    "tab": "progress",
+    "parada": 5,
+    "el": {
+     "x": 20,
+     "y": 138,
+     "w": 400,
+     "h": 198
+    },
+    "hueco": {
+     "x": 11,
+     "y": 129,
+     "w": 418,
+     "h": 216
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_prog_int_t",
+    "kb": "ct_prog_int_b",
+    "titulo": "Tus intereses",
+    "texto": "Lo que te cobró el banco este año. Tocá para ver cuánto te ahorrás.",
+    "sel": "#intCard",
+    "tab": "progress",
+    "parada": 6,
+    "el": {
+     "x": 20,
+     "y": 368,
+     "w": 400,
+     "h": 234
+    },
+    "hueco": {
+     "x": 11,
+     "y": 359,
+     "w": 418,
+     "h": 252
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 682.9,
+     "w": 412,
+     "h": 184.1
+    },
+    "vw": 440,
+    "vh": 956
+   }
+  ]
+ },
+ {
+  "id": "en-la-barra base 440 día con movimiento · «?» de Hoy",
+  "pasos": [
+   {
+    "kt": "ct_today1_t",
+    "kb": "ct_today1_b",
+    "titulo": "Tu deuda, en horas de trabajo",
+    "texto": "Lo que debés, dividido entre lo que ganás por hora. Cada pago trae horas de vuelta a casa.",
+    "sel": "#hoursCard",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 552,
+     "w": 360,
+     "h": 82
+    },
+    "hueco": {
+     "x": 31,
+     "y": 543,
+     "w": 378,
+     "h": 100
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 296,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_today2_t",
+    "kb": "ct_today2_b",
+    "titulo": "Cuando pagués, tocá aquí",
+    "texto": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "sel": "#view .focus-card",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 20,
+     "y": 164,
+     "w": 400,
+     "h": 244
+    },
+    "hueco": {
+     "x": 11,
+     "y": 155,
+     "w": 418,
+     "h": 262
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 427,
+     "w": 412,
+     "h": 211.8
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_today3_t",
+    "kb": "ct_today3_b",
+    "titulo": "Hasta tu día de pago",
+    "texto": "Es un cálculo: lo que te queda hasta tu día de pago.",
+    "sel": "#untilCard",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 634,
+     "w": 360,
+     "h": 76
+    },
+    "hueco": {
+     "x": 31,
+     "y": 625,
+     "w": 378,
+     "h": 94
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 378,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "an_door",
+    "kb": "rec_an_b",
+    "titulo": "Anotar",
+    "texto": "Cuando pagués o ahorrés, anotalo aquí. Está en las cuatro pantallas.",
+    "sel": "#nav [data-lg-anotar]",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 178.6,
+     "y": 881,
+     "w": 55.1,
+     "h": 57
+    },
+    "hueco": {
+     "x": 170,
+     "y": 872,
+     "w": 73,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 625,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_today4_t",
+    "kb": "ct_today4_b",
+    "titulo": "Tu plan está en Deudas",
+    "texto": "Abajo están las 4 pantallas. En «Deudas» ves a cuál le toca primero y cuándo terminás.",
+    "sel": ".tabs [data-tab=debts]",
+    "tab": "today",
+    "parada": null,
+    "el": {
+     "x": 91.1,
+     "y": 881,
+     "w": 62.4,
+     "h": 57
+    },
+    "hueco": {
+     "x": 82,
+     "y": 872,
+     "w": 81,
+     "h": 75
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 625,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   }
+  ]
+ },
+ {
+  "id": "en-la-barra base 440 día con movimiento · «?» de Deudas",
+  "pasos": [
+   {
+    "kt": "ct_debts1_t",
+    "kb": "ct_debts1_b",
+    "titulo": "Tu plan",
+    "texto": "Cuánto pagás al mes, si seguís así.",
+    "sel": "#planHead",
+    "tab": "debts",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 406,
+     "w": 360,
+     "h": 149.2
+    },
+    "hueco": {
+     "x": 31,
+     "y": 397,
+     "w": 378,
+     "h": 167
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 574,
+     "w": 412,
+     "h": 211.8
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_debts2_t",
+    "kb": "ct_debts2_b",
+    "titulo": "A cuál le toca primero",
+    "texto": "Todas reciben sus pagos. Cuando una se termina, va a la siguiente.",
+    "sel": "#view .rc-ruta",
+    "tab": "debts",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 534,
+     "w": 360,
+     "h": 282
+    },
+    "hueco": {
+     "x": 31,
+     "y": 525,
+     "w": 378,
+     "h": 300
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 278,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   },
+   {
+    "kt": "ct_debts3_t",
+    "kb": "rec_debts3_b",
+    "titulo": "Atajo para «Ya pagué»",
+    "texto": "Deslizá una deuda a la izquierda y tocá «Ya pagué». Deslizar solo no anota nada.",
+    "sel": "#dList",
+    "tab": "debts",
+    "parada": null,
+    "el": {
+     "x": 40,
+     "y": 534,
+     "w": 360,
+     "h": 228
+    },
+    "hueco": {
+     "x": 31,
+     "y": 525,
+     "w": 378,
+     "h": 246
+    },
+    "tarjeta": {
+     "x": 14,
+     "y": 278,
+     "w": 412,
+     "h": 237.3
+    },
+    "vw": 440,
+    "vh": 956
+   }
+  ]
+ }
+]

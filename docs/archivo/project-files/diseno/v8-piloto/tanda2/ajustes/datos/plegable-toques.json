@@ -1,0 +1,641 @@
+{
+ "fallas": [],
+ "tabla": [
+  {
+   "fila": "Los 5 de «Tus números»",
+   "aMano": "2/2/2",
+   "medido": "2/2/2",
+   "igual": true
+  },
+  {
+   "fila": "Los 4 de «La app» (hoy «Preferencias»)",
+   "aMano": "2/2/3",
+   "medido": "2/2/3",
+   "igual": true
+  },
+  {
+   "fila": "Respaldo, exportar, restaurar y borrar",
+   "aMano": "3/2/3",
+   "medido": "3/2/3",
+   "igual": true
+  },
+  {
+   "fila": "Ver el recorrido otra vez",
+   "aMano": "3/2/3",
+   "medido": "3/2/3",
+   "igual": true
+  },
+  {
+   "fila": "«Datos de ejemplo» y «Contanos»",
+   "aMano": "2/2/3",
+   "medido": "2/2/3",
+   "igual": true
+  },
+  {
+   "fila": "Cargar un ejemplo",
+   "aMano": "3/3/4",
+   "medido": "3/3/4",
+   "igual": true
+  }
+ ],
+ "filas": [
+  {
+   "funcion": "Lo que te llega al mes",
+   "grupo": "num",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Lo que te llega al mes",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"sal\"]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Lo que te llega al mes",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"sal\"]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Lo que te llega al mes",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"sal\"]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Día de pago",
+   "grupo": "num",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Día de pago",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"pay\"]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Día de pago",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"pay\"]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Día de pago",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"pay\"]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Horas que trabajás a la semana",
+   "grupo": "num",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Horas que trabajás a la semana",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"hrs\"]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Horas que trabajás a la semana",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"hrs\"]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Horas que trabajás a la semana",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"hrs\"]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Lo básico al mes",
+   "grupo": "num",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Lo básico al mes",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"ess\"]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Lo básico al mes",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"ess\"]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Lo básico al mes",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"ess\"]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Ahorro al mes",
+   "grupo": "num",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Ahorro al mes",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"fund\"]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Ahorro al mes",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"fund\"]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Ahorro al mes",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"fund\"]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Cómo te llamo",
+   "grupo": "app",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Cómo te llamo",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"name\"]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Cómo te llamo",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"name\"]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 3,
+    "llego": true,
+    "nota": "hoja: Cómo te llamo",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-app",
+     "#view [data-action=set-f][data-k=\"name\"]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Idioma",
+   "grupo": "app",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Idioma",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"lang\"]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Idioma",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"lang\"]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 3,
+    "llego": true,
+    "nota": "hoja: Idioma",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-app",
+     "#view [data-action=set-f][data-k=\"lang\"]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Tema",
+   "grupo": "app",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Tema",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"theme\"]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Tema",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=set-f][data-k=\"theme\"]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 3,
+    "llego": true,
+    "nota": "hoja: Tema",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-app",
+     "#view [data-action=set-f][data-k=\"theme\"]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Moneda",
+   "grupo": "app",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Moneda",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=cur-sheet]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Moneda",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=cur-sheet]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 3,
+    "llego": true,
+    "nota": "hoja: Moneda",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-app",
+     "#view [data-action=cur-sheet]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Descargar respaldo",
+   "grupo": "datos",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "bajó homecoming-respaldo-2026-11-11.json",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=more]",
+     "#sheet.open [data-action=backup]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "bajó homecoming-respaldo-2026-11-11.json",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=backup]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 3,
+    "llego": true,
+    "nota": "bajó homecoming-respaldo-2026-11-11.json",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-datos",
+     "#view [data-action=backup]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Exportar pagos (CSV)",
+   "grupo": "datos",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "bajó homecoming-pagos.csv",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=more]",
+     "#sheet.open [data-action=csv]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "bajó homecoming-pagos.csv",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=csv]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 3,
+    "llego": true,
+    "nota": "bajó homecoming-pagos.csv",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-datos",
+     "#view [data-action=csv]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Restaurar un respaldo",
+   "grupo": "datos",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "abrió el selector de archivo",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=more]",
+     "#sheet.open [data-action=restore]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "abrió el selector de archivo",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=restore]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 3,
+    "llego": true,
+    "nota": "abrió el selector de archivo",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-datos",
+     "#view [data-action=restore]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Borrar todo y empezar de cero (hasta la confirmación)",
+   "grupo": "datos",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "confirmación: ¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida. Canc",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=more]",
+     "#sheet.open [data-action=reset]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "confirmación: ¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida. Canc",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=reset]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 3,
+    "llego": true,
+    "nota": "confirmación: ¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida. Canc",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-datos",
+     "#view [data-action=reset]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Ver el recorrido otra vez",
+   "grupo": "tour",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "tourI = 0",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=more]",
+     "#sheet.open [data-action=tour]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "tourI = 0",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=tour]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 3,
+    "llego": true,
+    "nota": "tourI = 0",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-ayuda",
+     "#view [data-action=tour]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Datos de ejemplo (la lista)",
+   "grupo": "ej",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "7 ejemplos a la vista",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=more]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "7 ejemplos a la vista",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=more]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 3,
+    "llego": true,
+    "nota": "7 ejemplos a la vista",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-ayuda",
+     "#view [data-action=more]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Contanos",
+   "grupo": "ej",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Contanos",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=fb-sheet]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Contanos",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=fb-sheet]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 3,
+    "llego": true,
+    "nota": "hoja: Contanos",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-ayuda",
+     "#view [data-action=fb-sheet]"
+    ],
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Cargar un ejemplo («Tarjeta cara»)",
+   "grupo": "cargar",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "S.demo = cards",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=more]",
+     "#sheet.open [data-action=demo-load][data-k=cards]"
+    ],
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 3,
+    "llego": true,
+    "nota": "S.demo = cards",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#view [data-action=more]",
+     "#sheet.open [data-action=demo-load][data-k=cards]"
+    ],
+    "errores": 0
+   },
+   "plegable": {
+    "toques": 4,
+    "llego": true,
+    "nota": "S.demo = cards",
+    "camino": [
+     "button.icon[data-action=settings]",
+     "#ajCab-ayuda",
+     "#view [data-action=more]",
+     "#sheet.open [data-action=demo-load][data-k=cards]"
+    ],
+    "errores": 0
+   }
+  }
+ ]
+}

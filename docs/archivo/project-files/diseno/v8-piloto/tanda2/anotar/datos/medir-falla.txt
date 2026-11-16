@@ -1,0 +1,11 @@
+390-dia-normal bolsa 2 · rev hoy 0 hoja 4 · toques 7 · ajenos 1 · err 0 · (aprobado rev 0, toques 0)
+
+Casos sin falla (bolsa, revisión, toques, textos de la hoja, errores): 0 de 1 · capturas de «anotar» con contraste que pasa: 1 de 2
+Peor texto por versión y pantalla: {"anotar-hoja":{"t":"Usé","ratio":1.23,"minimo":4.5,"texto":"#3A4356","fondo":"#2D354D","fs":17,"caso":"anotar-390-dia-normal-hoja"},"anotar-hoy":{"t":"Tu próximo pago","ratio":5.74,"minimo":4.5,"texto":"#DCE3F7","fondo":"#304DB5","fs":12,"caso":"anotar-390-dia-normal-hoy"},"aprobado-hoy":{"t":"Tu próximo pago","ratio":5.74,"minimo":4.5,"texto":"#DCE3F7","fon
+
+FALLA: 5
+anotar-390-dia-normal: texto en la hoja que no existe en la app ["Pagué"]
+anotar-390-dia-normal hoja: fuera/cortado/encimado {"fuera":["an-s 424→748","an-s 424→748","an-s 424→748","an-s 424→748"],"cortado":[],"encima":[]}
+anotar-390-dia-normal: toque menor de 44 × 44 [{"t":"BUTTON «Pagué Tarjeta ›»","w":342,"h":30},{"t":"BUTTON «Anotar un pago extra ›»","w":342,"h":30},{"t":"BUTTON «Ya lo pagué Gastos del año ›»","w":342,"h":30},{"t":"BUTTON «Anotar a mano ›»","w":342,"h":30},{"t":"BUTTON «Lo básico ›»","w":342,"h":30},{"t":"BUTTON «Agregué Ahorro de emergencia ›»","w":342,"h":30},{"t"
+anotar-390-dia-normal: no se pierde nada FALLA ["«txt: Anotar un pago extra» se esperaba -1 y dio 0","«toca: extra | anotar un pago extra» se esperaba -1 y dio 0"]
+anotar-390-dia-normal-hoja: contraste «Pagué» 1.29:1 (mín 4.5); «Anotar un pago extra» 1.24:1 (mín 4.5); «Ya lo pagué» 1.26:1 (mín 4.5); «Anotar a mano» 1.25:1 (mín 4.5); «Lo básico» 1.24:1 (mín 4.5); «Agregué» 1.23:1 (mín 4.5); «Usé» 1.23:1 (mín 4.5)

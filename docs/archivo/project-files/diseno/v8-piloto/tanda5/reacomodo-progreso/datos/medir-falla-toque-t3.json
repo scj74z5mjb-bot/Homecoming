@@ -1,0 +1,54 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 4,
+   "total": 4
+  },
+  "espacio-8px": {
+   "si": 4,
+   "total": 4
+  },
+  "toques-44": {
+   "si": 0,
+   "total": 4
+  },
+  "no-se-pierde": {
+   "si": 4,
+   "total": 4
+  },
+  "nada-nuevo": {
+   "si": 4,
+   "total": 4
+  },
+  "orden-y-tope": {
+   "si": 4,
+   "total": 4
+  },
+  "reducir-movimiento": {
+   "si": 4,
+   "total": 4
+  },
+  "consola": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-graficos": {
+   "si": 76,
+   "total": 76
+  }
+ },
+ "total": {
+  "si": 108,
+  "tot": 112
+ },
+ "fallas": [
+  "toques-44 · todo-un-camino·base·light·440 pays 320.0×30.0 | flOpen 320.0×30.0",
+  "toques-44 · todo-un-camino·muchos·light·440 pays 320.0×30.0 | flOpen 320.0×30.0",
+  "toques-44 · todo-un-camino·base·dark·440 pays 320.0×30.0 | flOpen 320.0×30.0",
+  "toques-44 · todo-un-camino·muchos·dark·440 pays 320.0×30.0 | flOpen 320.0×30.0"
+ ]
+}

@@ -1,0 +1,43 @@
+(esperado) --cr-apri-off · día #F7DCCB · noche #5A4A42 · 1 usos
+(esperado) --cr-celeste · día #DBE5F1 · noche #343F60 · 2 usos
+(esperado) --cr-fade1 · día #7D95D8 · noche #2C3550 · 1 usos
+(esperado) --cr-fade2 · día #DBE5F1 · noche #252B3D · 1 usos
+(esperado) --cr-ficha-t · día #FFFFFF · noche #202532 · 1 usos
+(esperado) --cr-franja · día #304DB5 · noche #2F3C6E · 6 usos
+(esperado) --cr-glass · día rgba(246,241,231,.55) · noche rgba(26,30,41,.55) · 4 usos
+(esperado) --cr-glass-solid · día #EFE9DD · noche #2A3141 · 3 usos
+(esperado) --cr-glow-hi · día rgba(219,229,241,.20) · noche rgba(181,198,255,.10) · 1 usos
+(esperado) --cr-hoja · día #F6F1E7 · noche #202532 · 9 usos
+(esperado) --cr-nav-ink · día #252B3A · noche #F6F1E7 · 1 usos
+(esperado) --cr-on-apri-off · día #8A7B72 · noche #B9AFA8 · 1 usos
+(esperado) --cr-on-franja · día #FFFFFF · noche #F6F1E7 · 20 usos
+(esperado) --cr-on-franja-2 · día #DCE3F7 · noche #CFD2DC · 2 usos
+(esperado) --cr-pie · día #F6F1E7 · noche #1A1E29 · 2 usos
+(esperado) --cr-red · día #B3261E · noche #F47C7C · 2 usos
+(esperado) --cr-track · día #DDD6C8 · noche #3A4356 · 3 usos
+(esperado) --ill-b · día #304DB5 · noche #B5C6FF · 0 usos
+(esperado) --ill-ink · día #252B3A · noche #F6F1E7 · 1 usos
+(esperado) --ill-paper · día #FBF8F1 · noche #31405E · 0 usos
+(esperado) --ill-shadow · día rgba(241,179,140,.45) · noche rgba(241,179,140,.22) · 0 usos
+(esperado) --ill-soft · día #DBE5F1 · noche #343F60 · 0 usos
+(esperado) --nav · día #F6F1E7 · noche #202532 · 1 usos
+(esperado) --on-cta · día #F6F1E7 · noche #202B52 · 2 usos
+(esperado) --on-green · día #F6F1E7 · noche #203B35 · 0 usos
+(esperado) --red · día #B3261E · noche #E32C1E · 7 usos
+(esperado) --vd-base · día #F6F1E7 · noche #1A1E29 · 3 usos
+(esperado) --vd-celeste · día rgba(219,229,241,.95) · noche rgba(52,63,96,.85) · 2 usos
+(esperado) --vd-glass · día rgba(255,255,255,.52) · noche rgba(39,46,61,.55) · 5 usos
+(esperado) --vd-glass-line · día rgba(255,255,255,.75) · noche rgba(255,255,255,.09) · 1 usos
+(esperado) --vd-glass-shadow · día 0 8px 30px rgba(37,43,58,.08) · noche 0 8px 30px rgba(0,0,0,.25) · 1 usos
+(esperado) --vd-glass-solid · día #FBF8F3 · noche #272E3D · 2 usos
+(esperado) --vd-ico · día rgba(255,255,255,.6) · noche rgba(255,255,255,.08) · 0 usos
+(esperado) --vd-indigo · día #304DB5 · noche #2F3C6E · 14 usos
+(esperado) --vd-indigo-fade · día rgba(48,77,181,.0) · noche rgba(47,60,110,0) · 4 usos
+(esperado) --vd-peach · día rgba(248,220,200,.9) · noche rgba(120,90,80,.35) · 2 usos
+(esperado) --vd-sheet · día rgba(37,43,58,.96) · noche rgba(22,26,36,.96) · 10 usos
+(esperado) --vd-sheet-full · día color-mix(in srgb,rgb(37,43,58) 96%,#304 · noche color-mix(in srgb,rgb(22,26,36) 96%,#2F3 · 1 usos
+(esperado) --vd-sheet-solid · día #2A3040 · noche #1E2330 · 3 usos
+(esperado) --vd-warm · día rgba(241,179,140,.62) · noche rgba(241,179,140,.20) · 2 usos
+110 tokens · 40 distintos entre día y noche dentro de la hoja · 0 sin permiso
+PASA
+exit 0

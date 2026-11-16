@@ -1,0 +1,4 @@
+PASA  capturas/antes-hoy-440-dia.png: cifra de 61.5 px de alto; espacio hasta el rótulo 8.5 px
+FALLA capturas/despues-hoy-440-dia.png: cifra de 68.0 px de alto; espacio hasta el rótulo 1.0 px
+PASA  capturas/antes-hoy-440-noche.png: cifra de 61.5 px de alto; espacio hasta el rótulo 8.5 px
+FALLA capturas/despues-hoy-440-noche.png: cifra de 68.0 px de alto; espacio hasta el rótulo 1.0 px

@@ -1,0 +1,5746 @@
+{
+ "pago-extra-440-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 334.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 621.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 367.7,
+    "bottom": 395.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 145.5
+  },
+  "alto": 621,
+  "errores": []
+ },
+ "pago-extra-440-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 321.3,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 634.7
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 347.3,
+   "bottom": 419.3,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 353.3,
+    "bottom": 379.7,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 167.9
+  },
+  "alto": 635,
+  "errores": []
+ },
+ "pago-extra-440-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 321.3,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 634.7
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 347.3,
+   "bottom": 419.3,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 353.3,
+    "bottom": 379.7,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 167.9
+  },
+  "alto": 635,
+  "errores": []
+ },
+ "pago-extra-440-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 334.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 621.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 361.7,
+   "bottom": 409.7,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 367.7,
+    "bottom": 395.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 145.5
+  },
+  "alto": 621,
+  "errores": []
+ },
+ "pago-extra-440-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 334.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 621.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 367.7,
+    "bottom": 395.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 145.5
+  },
+  "alto": 621,
+  "errores": []
+ },
+ "pago-extra-440-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 334.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 621.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 361.7,
+   "bottom": 409.7,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 367.7,
+    "bottom": 395.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 145.5
+  },
+  "alto": 621,
+  "errores": []
+ },
+ "pago-extra-320-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 82.8,
+   "bottom": 154.8,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "22px/700",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 88.8,
+    "bottom": 141.6,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 52.8
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 219.8
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "pago-extra-320-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 89.8,
+    "bottom": 113.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 159.5
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "pago-extra-320-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 81.8,
+   "bottom": 129.8,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 89.8,
+    "bottom": 113.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 159.5
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "pago-extra-320-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 82.8,
+   "bottom": 154.8,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "22px/700",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 88.8,
+    "bottom": 141.6,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 52.8
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 219.8
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "pago-extra-320-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 81.8,
+   "bottom": 129.8,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 89.8,
+    "bottom": 113.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 159.5
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "pago-extra-320-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Anotar un pago extra",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 89.8,
+    "bottom": 113.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "xAmt",
+   "desdeArriba": 159.5
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "por-dia-440-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 572.6,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 383.4
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 598.6,
+   "bottom": 670.6,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Por día",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 604.6,
+    "bottom": 631,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 102
+  },
+  "alto": 383,
+  "errores": []
+ },
+ "por-dia-440-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 589.1,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 366.9
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Por día",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 622.1,
+    "bottom": 650.1,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 77
+  },
+  "alto": 367,
+  "errores": []
+ },
+ "por-dia-440-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 572.6,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 383.4
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 598.6,
+   "bottom": 670.6,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Por día",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 604.6,
+    "bottom": 631,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 102
+  },
+  "alto": 383,
+  "errores": []
+ },
+ "por-dia-440-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 589.1,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 366.9
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 616.1,
+   "bottom": 664.1,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Por día",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 622.1,
+    "bottom": 650.1,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 77
+  },
+  "alto": 367,
+  "errores": []
+ },
+ "por-dia-440-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 589.1,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 366.9
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 616.1,
+   "bottom": 664.1,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Por día",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 622.1,
+    "bottom": 650.1,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 77
+  },
+  "alto": 367,
+  "errores": []
+ },
+ "por-dia-440-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 589.1,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 366.9
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Por día",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 622.1,
+    "bottom": 650.1,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 77
+  },
+  "alto": 367,
+  "errores": []
+ },
+ "por-dia-320-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 138.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 429.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 164.5,
+   "bottom": 236.5,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Por día",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 170.5,
+    "bottom": 196.9,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 102
+  },
+  "alto": 430,
+  "errores": []
+ },
+ "por-dia-320-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 184.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 383.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Por día",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 217.5,
+    "bottom": 241.5,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 73
+  },
+  "alto": 384,
+  "errores": []
+ },
+ "por-dia-320-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 138.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 429.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 164.5,
+   "bottom": 236.5,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Por día",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 170.5,
+    "bottom": 196.9,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 102
+  },
+  "alto": 430,
+  "errores": []
+ },
+ "por-dia-320-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 184.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 383.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 209.5,
+   "bottom": 257.5,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Por día",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 217.5,
+    "bottom": 241.5,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 73
+  },
+  "alto": 384,
+  "errores": []
+ },
+ "por-dia-320-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 184.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 383.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Por día",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 217.5,
+    "bottom": 241.5,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 73
+  },
+  "alto": 384,
+  "errores": []
+ },
+ "por-dia-320-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 184.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 383.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 209.5,
+   "bottom": 257.5,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Por día",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 217.5,
+    "bottom": 241.5,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "dayHero",
+   "desdeArriba": 73
+  },
+  "alto": 384,
+  "errores": []
+ },
+ "que-podes-mover-440-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 533.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 422.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 559.7,
+   "bottom": 631.7,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 565.7,
+    "bottom": 592.1,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 102
+  },
+  "alto": 422,
+  "errores": []
+ },
+ "que-podes-mover-440-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 586.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 369.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 619.7,
+    "bottom": 647.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 77
+  },
+  "alto": 369,
+  "errores": []
+ },
+ "que-podes-mover-440-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 586.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 369.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 613.7,
+   "bottom": 661.7,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 619.7,
+    "bottom": 647.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 77
+  },
+  "alto": 369,
+  "errores": []
+ },
+ "que-podes-mover-440-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 533.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 422.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 559.7,
+   "bottom": 631.7,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 565.7,
+    "bottom": 592.1,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 102
+  },
+  "alto": 422,
+  "errores": []
+ },
+ "que-podes-mover-440-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 586.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 369.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 619.7,
+    "bottom": 647.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 77
+  },
+  "alto": 369,
+  "errores": []
+ },
+ "que-podes-mover-440-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 586.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 369.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 613.7,
+   "bottom": 661.7,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 619.7,
+    "bottom": 647.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 77
+  },
+  "alto": 369,
+  "errores": []
+ },
+ "que-podes-mover-320-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 145.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 422.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 171.7,
+   "bottom": 243.7,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 177.7,
+    "bottom": 204.1,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 102
+  },
+  "alto": 422,
+  "errores": []
+ },
+ "que-podes-mover-320-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 184.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 383.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 217.7,
+    "bottom": 241.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 73
+  },
+  "alto": 383,
+  "errores": []
+ },
+ "que-podes-mover-320-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 184.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 383.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 209.7,
+   "bottom": 257.7,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 217.7,
+    "bottom": 241.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 73
+  },
+  "alto": 383,
+  "errores": []
+ },
+ "que-podes-mover-320-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 145.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 422.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 171.7,
+   "bottom": 243.7,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 177.7,
+    "bottom": 204.1,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 102
+  },
+  "alto": 422,
+  "errores": []
+ },
+ "que-podes-mover-320-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 184.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 383.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 217.7,
+    "bottom": 241.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 73
+  },
+  "alto": 383,
+  "errores": []
+ },
+ "que-podes-mover-320-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 184.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 383.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 209.7,
+   "bottom": 257.7,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Qué podés mover",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 217.7,
+    "bottom": 241.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "mvHero",
+   "desdeArriba": 73
+  },
+  "alto": 383,
+  "errores": []
+ },
+ "queres-ahorrar-440-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 352.1,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 603.9
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 378.1,
+   "bottom": 450.1,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 384.1,
+    "bottom": 410.5,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 102
+  },
+  "alto": 604,
+  "errores": []
+ },
+ "queres-ahorrar-440-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 294.6,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 661.4
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 327.6,
+    "bottom": 355.6,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 99
+  },
+  "alto": 661,
+  "errores": []
+ },
+ "queres-ahorrar-440-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 266.6,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 689.4
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 293.6,
+   "bottom": 341.6,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "22px/600",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 299.6,
+    "bottom": 355.6,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 56
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 127
+  },
+  "alto": 689,
+  "errores": []
+ },
+ "queres-ahorrar-440-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 352.1,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 603.9
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 378.1,
+   "bottom": 450.1,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 384.1,
+    "bottom": 410.5,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 102
+  },
+  "alto": 604,
+  "errores": []
+ },
+ "queres-ahorrar-440-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 266.6,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 689.4
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 293.6,
+   "bottom": 341.6,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "22px/600",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 299.6,
+    "bottom": 355.6,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 56
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 127
+  },
+  "alto": 689,
+  "errores": []
+ },
+ "queres-ahorrar-440-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 294.6,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 661.4
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 327.6,
+    "bottom": 355.6,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 99
+  },
+  "alto": 661,
+  "errores": []
+ },
+ "queres-ahorrar-320-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 82.8,
+   "bottom": 154.8,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "22px/700",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 88.8,
+    "bottom": 141.6,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 52.8
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 147.8
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "queres-ahorrar-320-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 89.8,
+    "bottom": 113.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 95
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "queres-ahorrar-320-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 81.8,
+   "bottom": 129.8,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "17px/600",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 89.8,
+    "bottom": 137.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 48
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 119
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "queres-ahorrar-320-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 82.8,
+   "bottom": 154.8,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "22px/700",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 88.8,
+    "bottom": 141.6,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 52.8
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 147.8
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "queres-ahorrar-320-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 89.8,
+    "bottom": 113.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 95
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "queres-ahorrar-320-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 81.8,
+   "bottom": 129.8,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "¿Querés ahorrar? Acá te ayudo",
+   "letra": "17px/600",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 89.8,
+    "bottom": 137.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 48
+   }
+  },
+  "importa": {
+   "id": "cahRows",
+   "desdeArriba": 119
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "siguiente-meta-440-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 611.3,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 344.7
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 637.3,
+   "bottom": 709.3,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 643.3,
+    "bottom": 669.7,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 72.4
+  },
+  "alto": 345,
+  "errores": []
+ },
+ "siguiente-meta-440-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 586.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 369.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 619.7,
+    "bottom": 647.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 77
+  },
+  "alto": 369,
+  "errores": []
+ },
+ "siguiente-meta-440-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 586.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 369.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 613.7,
+   "bottom": 661.7,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 619.7,
+    "bottom": 647.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 77
+  },
+  "alto": 369,
+  "errores": []
+ },
+ "siguiente-meta-440-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 611.3,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 344.7
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 637.3,
+   "bottom": 709.3,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 643.3,
+    "bottom": 669.7,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 72.4
+  },
+  "alto": 345,
+  "errores": []
+ },
+ "siguiente-meta-440-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 586.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 369.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 619.7,
+    "bottom": 647.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 77
+  },
+  "alto": 369,
+  "errores": []
+ },
+ "siguiente-meta-440-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 586.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 369.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 613.7,
+   "bottom": 661.7,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 619.7,
+    "bottom": 647.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 77
+  },
+  "alto": 369,
+  "errores": []
+ },
+ "siguiente-meta-320-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 196.9,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 371.1
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 222.9,
+   "bottom": 294.9,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "22px/700",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 228.9,
+    "bottom": 281.7,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 52.8
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 98.8
+  },
+  "alto": 371,
+  "errores": []
+ },
+ "siguiente-meta-320-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 202.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 365.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 235.7,
+    "bottom": 259.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 73
+  },
+  "alto": 365,
+  "errores": []
+ },
+ "siguiente-meta-320-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 196.9,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 371.1
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 222.9,
+   "bottom": 294.9,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "22px/700",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 228.9,
+    "bottom": 281.7,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 52.8
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 98.8
+  },
+  "alto": 371,
+  "errores": []
+ },
+ "siguiente-meta-320-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 178.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 389.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 203.7,
+   "bottom": 251.7,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "17px/600",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 211.7,
+    "bottom": 259.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 48
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 97
+  },
+  "alto": 389,
+  "errores": []
+ },
+ "siguiente-meta-320-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 202.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 365.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 235.7,
+    "bottom": 259.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 73
+  },
+  "alto": 365,
+  "errores": []
+ },
+ "siguiente-meta-320-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 178.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 389.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 203.7,
+   "bottom": 251.7,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Siguiente paso: tres meses",
+   "letra": "17px/600",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 211.7,
+    "bottom": 259.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 48
+   }
+  },
+  "importa": {
+   "id": "big",
+   "desdeArriba": 97
+  },
+  "alto": 389,
+  "errores": []
+ },
+ "camino-440-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 623.9,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 332.1
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 649.9,
+   "bottom": 721.9,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 655.9,
+    "bottom": 682.3,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 70.4
+  },
+  "alto": 332,
+  "errores": []
+ },
+ "camino-440-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 666.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 289.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 699.7,
+    "bottom": 727.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 77
+  },
+  "alto": 289,
+  "errores": []
+ },
+ "camino-440-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 623.9,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 332.1
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 649.9,
+   "bottom": 721.9,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 655.9,
+    "bottom": 682.3,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 70.4
+  },
+  "alto": 332,
+  "errores": []
+ },
+ "camino-440-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 666.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 289.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 693.7,
+   "bottom": 741.7,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 699.7,
+    "bottom": 727.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 77
+  },
+  "alto": 289,
+  "errores": []
+ },
+ "camino-440-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 666.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 289.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 699.7,
+    "bottom": 727.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 77
+  },
+  "alto": 289,
+  "errores": []
+ },
+ "camino-440-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 666.7,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 289.3
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 693.7,
+   "bottom": 741.7,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 699.7,
+    "bottom": 727.7,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 77
+  },
+  "alto": 289,
+  "errores": []
+ },
+ "camino-320-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 209.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 358.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 235.5,
+   "bottom": 307.5,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "22px/700",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 241.5,
+    "bottom": 294.3,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 52.8
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 96.8
+  },
+  "alto": 358,
+  "errores": []
+ },
+ "camino-320-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 238.3,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 329.7
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 271.3,
+    "bottom": 295.3,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 73
+  },
+  "alto": 330,
+  "errores": []
+ },
+ "camino-320-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 209.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 358.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 235.5,
+   "bottom": 307.5,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "22px/700",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 241.5,
+    "bottom": 294.3,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 52.8
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 96.8
+  },
+  "alto": 358,
+  "errores": []
+ },
+ "camino-320-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 238.3,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 329.7
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 263.3,
+   "bottom": 311.3,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 271.3,
+    "bottom": 295.3,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 73
+  },
+  "alto": 330,
+  "errores": []
+ },
+ "camino-320-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 238.3,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 329.7
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 271.3,
+    "bottom": 295.3,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 73
+  },
+  "alto": 330,
+  "errores": []
+ },
+ "camino-320-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 238.3,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 329.7
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 263.3,
+   "bottom": 311.3,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Cuánto del camino llevás",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 271.3,
+    "bottom": 295.3,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "bar",
+   "desdeArriba": 73
+  },
+  "alto": 330,
+  "errores": []
+ },
+ "cual-conviene-440-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 559.2,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 396.8
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 585.2,
+   "bottom": 657.2,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 591.2,
+    "bottom": 617.6,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 102
+  },
+  "alto": 397,
+  "errores": []
+ },
+ "cual-conviene-440-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 578.2,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 377.8
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 611.2,
+    "bottom": 639.2,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 77
+  },
+  "alto": 378,
+  "errores": []
+ },
+ "cual-conviene-440-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 578.2,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 377.8
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 605.2,
+   "bottom": 653.2,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 611.2,
+    "bottom": 639.2,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 77
+  },
+  "alto": 378,
+  "errores": []
+ },
+ "cual-conviene-440-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 559.2,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 396.8
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 585.2,
+   "bottom": 657.2,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 591.2,
+    "bottom": 617.6,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 102
+  },
+  "alto": 397,
+  "errores": []
+ },
+ "cual-conviene-440-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 578.2,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 377.8
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 611.2,
+    "bottom": 639.2,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 77
+  },
+  "alto": 378,
+  "errores": []
+ },
+ "cual-conviene-440-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 578.2,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 377.8
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 605.2,
+   "bottom": 653.2,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 611.2,
+    "bottom": 639.2,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 77
+  },
+  "alto": 378,
+  "errores": []
+ },
+ "cual-conviene-320-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 118.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 449.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 144.5,
+   "bottom": 216.5,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "22px/700",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 150.5,
+    "bottom": 203.3,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 52.8
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 102
+  },
+  "alto": 449,
+  "errores": []
+ },
+ "cual-conviene-320-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 141.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 426.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 174.5,
+    "bottom": 198.5,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 73
+  },
+  "alto": 426,
+  "errores": []
+ },
+ "cual-conviene-320-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 141.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 426.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 166.5,
+   "bottom": 214.5,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 174.5,
+    "bottom": 198.5,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 73
+  },
+  "alto": 426,
+  "errores": []
+ },
+ "cual-conviene-320-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 118.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 449.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 144.5,
+   "bottom": 216.5,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "22px/700",
+   "lineas": 2,
+   "caja": {
+    "id": "sheetT",
+    "top": 150.5,
+    "bottom": 203.3,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 52.8
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 102
+  },
+  "alto": 449,
+  "errores": []
+ },
+ "cual-conviene-320-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 141.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 426.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 174.5,
+    "bottom": 198.5,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 73
+  },
+  "alto": 426,
+  "errores": []
+ },
+ "cual-conviene-320-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 141.5,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 426.5
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 166.5,
+   "bottom": 214.5,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "¿Cuál me conviene?",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 174.5,
+    "bottom": 198.5,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "whyHero",
+   "desdeArriba": 73
+  },
+  "alto": 426,
+  "errores": []
+ },
+ "lo-basico-440-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 490.3,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 465.7
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 516.3,
+   "bottom": 588.3,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 522.3,
+    "bottom": 548.7,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 260.9
+  },
+  "alto": 466,
+  "errores": []
+ },
+ "lo-basico-440-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 509,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 447
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 542,
+    "bottom": 570,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 232.2
+  },
+  "alto": 447,
+  "errores": []
+ },
+ "lo-basico-440-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 509,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 447
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 536,
+   "bottom": 584,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 542,
+    "bottom": 570,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 232.2
+  },
+  "alto": 447,
+  "errores": []
+ },
+ "lo-basico-440-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 490.3,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 465.7
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 516.3,
+   "bottom": 588.3,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 522.3,
+    "bottom": 548.7,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 260.9
+  },
+  "alto": 466,
+  "errores": []
+ },
+ "lo-basico-440-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 509,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 447
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 542,
+    "bottom": 570,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 232.2
+  },
+  "alto": 447,
+  "errores": []
+ },
+ "lo-basico-440-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 509,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 447
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 536,
+   "bottom": 584,
+   "left": 352,
+   "right": 416,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 542,
+    "bottom": 570,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 232.2
+  },
+  "alto": 447,
+  "errores": []
+ },
+ "lo-basico-320-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 82.8,
+   "bottom": 154.8,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 88.8,
+    "bottom": 115.2,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 338.3
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "lo-basico-320-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 98.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 469.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 131.7,
+    "bottom": 155.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 254.5
+  },
+  "alto": 469,
+  "errores": []
+ },
+ "lo-basico-320-dia-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 98.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 469.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 123.7,
+   "bottom": 171.7,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 131.7,
+    "bottom": 155.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 254.5
+  },
+  "alto": 469,
+  "errores": []
+ },
+ "lo-basico-320-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 82.8,
+   "bottom": 154.8,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 88.8,
+    "bottom": 115.2,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 338.3
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "lo-basico-320-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 98.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 469.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 131.7,
+    "bottom": 155.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 254.5
+  },
+  "alto": 469,
+  "errores": []
+ },
+ "lo-basico-320-noche-al-lado": {
+  "hoja": {
+   "id": "sheet",
+   "top": 98.7,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 469.3
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 123.7,
+   "bottom": 171.7,
+   "left": 236,
+   "right": 300,
+   "w": 64,
+   "h": 48
+  },
+  "titulo": {
+   "texto": "Lo básico",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 131.7,
+    "bottom": 155.7,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "eEss",
+   "desdeArriba": 254.5
+  },
+  "alto": 469,
+  "errores": []
+ },
+ "gasto-440-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 422.6,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 533.4
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 448.6,
+   "bottom": 520.6,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 482.6,
+    "bottom": 509,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 195.9
+  },
+  "alto": 533,
+  "errores": []
+ },
+ "gasto-440-dia-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 384,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 572
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 411,
+   "bottom": 483,
+   "left": 328,
+   "right": 424,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 437,
+    "bottom": 465,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 181
+  },
+  "alto": 572,
+  "errores": []
+ },
+ "gasto-440-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 384,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 572
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 437,
+    "bottom": 465,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 181
+  },
+  "alto": 572,
+  "errores": []
+ },
+ "gasto-440-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 422.6,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 533.4
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 448.6,
+   "bottom": 520.6,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 482.6,
+    "bottom": 509,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 195.9
+  },
+  "alto": 533,
+  "errores": []
+ },
+ "gasto-440-noche-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 384,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 572
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 411,
+   "bottom": 483,
+   "left": 328,
+   "right": 424,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 437,
+    "bottom": 465,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 181
+  },
+  "alto": 572,
+  "errores": []
+ },
+ "gasto-440-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 384,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 572
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 437,
+    "bottom": 465,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 181
+  },
+  "alto": 572,
+  "errores": []
+ },
+ "gasto-320-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 82.8,
+   "bottom": 154.8,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 116.8,
+    "bottom": 143.2,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 221.4
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "gasto-320-dia-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 83.8,
+   "bottom": 155.8,
+   "left": 212,
+   "right": 308,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 109.8,
+    "bottom": 133.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 197
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "gasto-320-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 82.8,
+   "bottom": 154.8,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 116.8,
+    "bottom": 143.2,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 221.4
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "gasto-320-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 109.8,
+    "bottom": 133.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 177
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "gasto-320-noche-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 83.8,
+   "bottom": 155.8,
+   "left": 212,
+   "right": 308,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 109.8,
+    "bottom": 133.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 197
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "gasto-320-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 56.8,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 511.2
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 109.8,
+    "bottom": 133.8,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "strong",
+   "desdeArriba": 177
+  },
+  "alto": 511,
+  "errores": []
+ },
+ "gasto-de-cual-440-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 622.4,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 333.6
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 648.4,
+   "bottom": 720.4,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 682.4,
+    "bottom": 708.8,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 130.7
+  },
+  "alto": 334,
+  "errores": []
+ },
+ "gasto-de-cual-440-dia-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 608.5,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 347.5
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 635.5,
+   "bottom": 707.5,
+   "left": 328,
+   "right": 424,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 661.5,
+    "bottom": 689.5,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 135.3
+  },
+  "alto": 348,
+  "errores": []
+ },
+ "gasto-de-cual-440-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 622.4,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 333.6
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 648.4,
+   "bottom": 720.4,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 682.4,
+    "bottom": 708.8,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 130.7
+  },
+  "alto": 334,
+  "errores": []
+ },
+ "gasto-de-cual-440-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 608.5,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 347.5
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 661.5,
+    "bottom": 689.5,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 135.3
+  },
+  "alto": 348,
+  "errores": []
+ },
+ "gasto-de-cual-440-noche-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 608.5,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 347.5
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 635.5,
+   "bottom": 707.5,
+   "left": 328,
+   "right": 424,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 661.5,
+    "bottom": 689.5,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 135.3
+  },
+  "alto": 348,
+  "errores": []
+ },
+ "gasto-de-cual-440-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 608.5,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 347.5
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 661.5,
+    "bottom": 689.5,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 135.3
+  },
+  "alto": 348,
+  "errores": []
+ },
+ "gasto-de-cual-320-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 94.9,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 473.1
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 120.9,
+   "bottom": 192.9,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 154.9,
+    "bottom": 181.3,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 157.1
+  },
+  "alto": 473,
+  "errores": []
+ },
+ "gasto-de-cual-320-dia-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 85.9,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 482.1
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 112.9,
+   "bottom": 184.9,
+   "left": 212,
+   "right": 308,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 138.9,
+    "bottom": 162.9,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 157.7
+  },
+  "alto": 482,
+  "errores": []
+ },
+ "gasto-de-cual-320-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 112.3,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 455.7
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 165.3,
+    "bottom": 189.3,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 131.3
+  },
+  "alto": 456,
+  "errores": []
+ },
+ "gasto-de-cual-320-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 94.9,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 473.1
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 120.9,
+   "bottom": 192.9,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 154.9,
+    "bottom": 181.3,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 157.1
+  },
+  "alto": 473,
+  "errores": []
+ },
+ "gasto-de-cual-320-noche-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 85.9,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 482.1
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 112.9,
+   "bottom": 184.9,
+   "left": 212,
+   "right": 308,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 138.9,
+    "bottom": 162.9,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 157.7
+  },
+  "alto": 482,
+  "errores": []
+ },
+ "gasto-de-cual-320-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 112.3,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 455.7
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 165.3,
+    "bottom": 189.3,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "yvWhich",
+   "desdeArriba": 131.3
+  },
+  "alto": 456,
+  "errores": []
+ },
+ "gasto-ya-anotaste-440-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 659.3,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 296.7
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 685.3,
+   "bottom": 757.3,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 719.3,
+    "bottom": 745.7,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 92.4
+  },
+  "alto": 297,
+  "errores": []
+ },
+ "gasto-ya-anotaste-440-dia-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 644.5,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 311.5
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 671.5,
+   "bottom": 743.5,
+   "left": 328,
+   "right": 424,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 697.5,
+    "bottom": 725.5,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 97
+  },
+  "alto": 311,
+  "errores": []
+ },
+ "gasto-ya-anotaste-440-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 659.3,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 296.7
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 685.3,
+   "bottom": 757.3,
+   "left": 329,
+   "right": 425,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 719.3,
+    "bottom": 745.7,
+    "left": 23,
+    "right": 417,
+    "w": 394,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 92.4
+  },
+  "alto": 297,
+  "errores": []
+ },
+ "gasto-ya-anotaste-440-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 644.5,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 311.5
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 697.5,
+    "bottom": 725.5,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 97
+  },
+  "alto": 311,
+  "errores": []
+ },
+ "gasto-ya-anotaste-440-noche-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 644.5,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 311.5
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 671.5,
+   "bottom": 743.5,
+   "left": 328,
+   "right": 424,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 697.5,
+    "bottom": 725.5,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 97
+  },
+  "alto": 311,
+  "errores": []
+ },
+ "gasto-ya-anotaste-440-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 644.5,
+   "bottom": 956,
+   "left": 0,
+   "right": 440,
+   "w": 440,
+   "h": 311.5
+  },
+  "pantalla": [
+   440,
+   956
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 697.5,
+    "bottom": 725.5,
+    "left": 24,
+    "right": 416,
+    "w": 392,
+    "h": 28
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 97
+  },
+  "alto": 311,
+  "errores": []
+ },
+ "gasto-ya-anotaste-320-dia-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 245,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 323
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 271,
+   "bottom": 343,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 305,
+    "bottom": 331.4,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 92.4
+  },
+  "alto": 323,
+  "errores": []
+ },
+ "gasto-ya-anotaste-320-dia-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 234.2,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 333.8
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 261.2,
+   "bottom": 333.2,
+   "left": 212,
+   "right": 308,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 287.2,
+    "bottom": 311.2,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 93
+  },
+  "alto": 334,
+  "errores": []
+ },
+ "gasto-ya-anotaste-320-dia-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 234.2,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 333.8
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 287.2,
+    "bottom": 311.2,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 93
+  },
+  "alto": 334,
+  "errores": []
+ },
+ "gasto-ya-anotaste-320-noche-app": {
+  "hoja": {
+   "id": "sheet",
+   "top": 245,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 323
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 271,
+   "bottom": 343,
+   "left": 209,
+   "right": 305,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "22px/700",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 305,
+    "bottom": 331.4,
+    "left": 23,
+    "right": 297,
+    "w": 274,
+    "h": 26.4
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 92.4
+  },
+  "alto": 323,
+  "errores": []
+ },
+ "gasto-ya-anotaste-320-noche-aprobada": {
+  "hoja": {
+   "id": "sheet",
+   "top": 234.2,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 333.8
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": {
+   "id": "card-art",
+   "top": 261.2,
+   "bottom": 333.2,
+   "left": 212,
+   "right": 308,
+   "w": 96,
+   "h": 72
+  },
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 287.2,
+    "bottom": 311.2,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 93
+  },
+  "alto": 334,
+  "errores": []
+ },
+ "gasto-ya-anotaste-320-noche-sin-dibujo": {
+  "hoja": {
+   "id": "sheet",
+   "top": 234.2,
+   "bottom": 568,
+   "left": 0,
+   "right": 320,
+   "w": 320,
+   "h": 333.8
+  },
+  "pantalla": [
+   320,
+   568
+  ],
+  "dibujo": null,
+  "titulo": {
+   "texto": "Marchamo",
+   "letra": "17px/600",
+   "lineas": 1,
+   "caja": {
+    "id": "sheetT",
+    "top": 287.2,
+    "bottom": 311.2,
+    "left": 20,
+    "right": 300,
+    "w": 280,
+    "h": 24
+   }
+  },
+  "importa": {
+   "id": "body",
+   "desdeArriba": 93
+  },
+  "alto": 334,
+  "errores": []
+ },
+ "lugar bienvenida-440-dia-app": {
+  "nombre": "Bienvenida (la casa)",
+  "camino": "abrir la app por primera vez",
+  "err": null,
+  "errores": []
+ },
+ "lugar bienvenida-440-dia-final": {
+  "nombre": "Bienvenida (la casa)",
+  "camino": "abrir la app por primera vez",
+  "err": null,
+  "errores": []
+ },
+ "lugar bienvenida-440-noche-app": {
+  "nombre": "Bienvenida (la casa)",
+  "camino": "abrir la app por primera vez",
+  "err": null,
+  "errores": []
+ },
+ "lugar bienvenida-440-noche-final": {
+  "nombre": "Bienvenida (la casa)",
+  "camino": "abrir la app por primera vez",
+  "err": null,
+  "errores": []
+ },
+ "lugar reloj-440-dia-app": {
+  "nombre": "Pregunta «¿Cuántas horas trabajás?» (reloj de arena)",
+  "camino": "Empezar › Saltar › 3 preguntas › Siguiente",
+  "err": null,
+  "errores": []
+ },
+ "lugar reloj-440-dia-final": {
+  "nombre": "Pregunta «¿Cuántas horas trabajás?» (reloj de arena)",
+  "camino": "Empezar › Saltar › 3 preguntas › Siguiente",
+  "err": null,
+  "errores": []
+ },
+ "lugar reloj-440-noche-app": {
+  "nombre": "Pregunta «¿Cuántas horas trabajás?» (reloj de arena)",
+  "camino": "Empezar › Saltar › 3 preguntas › Siguiente",
+  "err": null,
+  "errores": []
+ },
+ "lugar reloj-440-noche-final": {
+  "nombre": "Pregunta «¿Cuántas horas trabajás?» (reloj de arena)",
+  "camino": "Empezar › Saltar › 3 preguntas › Siguiente",
+  "err": null,
+  "errores": []
+ },
+ "lugar puerta-440-dia-app": {
+  "nombre": "Revelación de tus horas (puerta)",
+  "camino": "… › elegir horas › «Ver mis horas»",
+  "err": null,
+  "errores": []
+ },
+ "lugar puerta-440-dia-final": {
+  "nombre": "Revelación de tus horas (puerta)",
+  "camino": "… › elegir horas › «Ver mis horas»",
+  "err": null,
+  "errores": []
+ },
+ "lugar puerta-440-noche-app": {
+  "nombre": "Revelación de tus horas (puerta)",
+  "camino": "… › elegir horas › «Ver mis horas»",
+  "err": null,
+  "errores": []
+ },
+ "lugar puerta-440-noche-final": {
+  "nombre": "Revelación de tus horas (puerta)",
+  "camino": "… › elegir horas › «Ver mis horas»",
+  "err": null,
+  "errores": []
+ },
+ "lugar tab-progreso-440-dia-app": {
+  "nombre": "Progreso (el tarrito ya no está, v7.111)",
+  "camino": "pestaña Progreso",
+  "err": null,
+  "errores": []
+ },
+ "lugar tab-progreso-440-dia-final": {
+  "nombre": "Progreso (el tarrito ya no está, v7.111)",
+  "camino": "pestaña Progreso",
+  "err": null,
+  "errores": []
+ },
+ "lugar tab-progreso-440-noche-app": {
+  "nombre": "Progreso (el tarrito ya no está, v7.111)",
+  "camino": "pestaña Progreso",
+  "err": null,
+  "errores": []
+ },
+ "lugar tab-progreso-440-noche-final": {
+  "nombre": "Progreso (el tarrito ya no está, v7.111)",
+  "camino": "pestaña Progreso",
+  "err": null,
+  "errores": []
+ },
+ "lugar tarjeta-arma-440-dia-app": {
+  "nombre": "Tarjeta «Armá tu plan» (sale sin plan)",
+  "camino": "estado vacío › Deudas",
+  "err": null,
+  "errores": []
+ },
+ "lugar tarjeta-arma-440-dia-final": {
+  "nombre": "Tarjeta «Armá tu plan» (sale sin plan)",
+  "camino": "estado vacío › Deudas",
+  "err": null,
+  "errores": []
+ },
+ "lugar tarjeta-arma-440-dia-final-con-dibujo": {
+  "nombre": "Tarjeta «Armá tu plan» (sale sin plan)",
+  "camino": "estado vacío › Deudas",
+  "err": null,
+  "errores": []
+ },
+ "lugar tarjeta-arma-440-noche-app": {
+  "nombre": "Tarjeta «Armá tu plan» (sale sin plan)",
+  "camino": "estado vacío › Deudas",
+  "err": null,
+  "errores": []
+ },
+ "lugar tarjeta-arma-440-noche-final": {
+  "nombre": "Tarjeta «Armá tu plan» (sale sin plan)",
+  "camino": "estado vacío › Deudas",
+  "err": null,
+  "errores": []
+ },
+ "lugar tarjeta-arma-440-noche-final-con-dibujo": {
+  "nombre": "Tarjeta «Armá tu plan» (sale sin plan)",
+  "camino": "estado vacío › Deudas",
+  "err": null,
+  "errores": []
+ },
+ "lugar arma-paso0-440-dia-app": {
+  "nombre": "Armá tu plan, primer paso",
+  "camino": "Deudas › «Revisar mi plan paso a paso»",
+  "err": null,
+  "errores": []
+ },
+ "lugar arma-paso0-440-dia-final": {
+  "nombre": "Armá tu plan, primer paso",
+  "camino": "Deudas › «Revisar mi plan paso a paso»",
+  "err": null,
+  "errores": []
+ },
+ "lugar arma-paso0-440-noche-app": {
+  "nombre": "Armá tu plan, primer paso",
+  "camino": "Deudas › «Revisar mi plan paso a paso»",
+  "err": null,
+  "errores": []
+ },
+ "lugar arma-paso0-440-noche-final": {
+  "nombre": "Armá tu plan, primer paso",
+  "camino": "Deudas › «Revisar mi plan paso a paso»",
+  "err": null,
+  "errores": []
+ },
+ "lugar taza-440-dia-app": {
+  "nombre": "Consejo después de pagar (taza)",
+  "camino": "Hoy › «Ya pagué» › «Anotar el pago» › volver a Hoy",
+  "err": null,
+  "errores": []
+ },
+ "lugar taza-440-dia-final": {
+  "nombre": "Consejo después de pagar (taza)",
+  "camino": "Hoy › «Ya pagué» › «Anotar el pago» › volver a Hoy",
+  "err": null,
+  "errores": []
+ },
+ "lugar taza-440-dia-final-con-dibujo": {
+  "nombre": "Consejo después de pagar (taza)",
+  "camino": "Hoy › «Ya pagué» › «Anotar el pago» › volver a Hoy",
+  "err": null,
+  "errores": []
+ },
+ "lugar taza-440-noche-app": {
+  "nombre": "Consejo después de pagar (taza)",
+  "camino": "Hoy › «Ya pagué» › «Anotar el pago» › volver a Hoy",
+  "err": null,
+  "errores": []
+ },
+ "lugar taza-440-noche-final": {
+  "nombre": "Consejo después de pagar (taza)",
+  "camino": "Hoy › «Ya pagué» › «Anotar el pago» › volver a Hoy",
+  "err": null,
+  "errores": []
+ },
+ "lugar aviso-logro-440-dia-app": {
+  "nombre": "Aviso «Logro nuevo» (tarrito chico)",
+  "camino": "sale solo al ganar un logro (acá: toast(t('ach_new'), true), el mismo llamado de la app)",
+  "err": null,
+  "errores": []
+ },
+ "lugar taza-440-noche-final-con-dibujo": {
+  "nombre": "Consejo después de pagar (taza)",
+  "camino": "Hoy › «Ya pagué» › «Anotar el pago» › volver a Hoy",
+  "err": null,
+  "errores": []
+ },
+ "lugar aviso-logro-440-dia-final": {
+  "nombre": "Aviso «Logro nuevo» (tarrito chico)",
+  "camino": "sale solo al ganar un logro (acá: toast(t('ach_new'), true), el mismo llamado de la app)",
+  "err": null,
+  "errores": []
+ },
+ "lugar aviso-logro-440-noche-app": {
+  "nombre": "Aviso «Logro nuevo» (tarrito chico)",
+  "camino": "sale solo al ganar un logro (acá: toast(t('ach_new'), true), el mismo llamado de la app)",
+  "err": null,
+  "errores": []
+ },
+ "lugar aviso-logro-440-noche-final": {
+  "nombre": "Aviso «Logro nuevo» (tarrito chico)",
+  "camino": "sale solo al ganar un logro (acá: toast(t('ach_new'), true), el mismo llamado de la app)",
+  "err": null,
+  "errores": []
+ },
+ "lugar album-440-dia-app": {
+  "nombre": "Tu álbum (stickers)",
+  "camino": "Progreso › «Tus logros ›»",
+  "err": null,
+  "errores": []
+ },
+ "lugar album-440-dia-final": {
+  "nombre": "Tu álbum (stickers)",
+  "camino": "Progreso › «Tus logros ›»",
+  "err": null,
+  "errores": []
+ },
+ "lugar album-440-noche-app": {
+  "nombre": "Tu álbum (stickers)",
+  "camino": "Progreso › «Tus logros ›»",
+  "err": null,
+  "errores": []
+ },
+ "lugar album-440-noche-final": {
+  "nombre": "Tu álbum (stickers)",
+  "camino": "Progreso › «Tus logros ›»",
+  "err": null,
+  "errores": []
+ },
+ "lugar sticker-440-dia-app": {
+  "nombre": "Un sticker de cerca",
+  "camino": "Progreso › «Tus logros ›» › tocar un sticker",
+  "err": null,
+  "errores": []
+ },
+ "lugar sticker-440-dia-final": {
+  "nombre": "Un sticker de cerca",
+  "camino": "Progreso › «Tus logros ›» › tocar un sticker",
+  "err": null,
+  "errores": []
+ },
+ "lugar sticker-440-noche-app": {
+  "nombre": "Un sticker de cerca",
+  "camino": "Progreso › «Tus logros ›» › tocar un sticker",
+  "err": null,
+  "errores": []
+ },
+ "lugar ajustes-440-dia-app": {
+  "nombre": "Ajustes (llave)",
+  "camino": "el engranaje de arriba",
+  "err": null,
+  "errores": []
+ },
+ "lugar sticker-440-noche-final": {
+  "nombre": "Un sticker de cerca",
+  "camino": "Progreso › «Tus logros ›» › tocar un sticker",
+  "err": null,
+  "errores": []
+ },
+ "lugar ajustes-440-dia-final": {
+  "nombre": "Ajustes (llave)",
+  "camino": "el engranaje de arriba",
+  "err": null,
+  "errores": []
+ },
+ "lugar ajustes-440-noche-app": {
+  "nombre": "Ajustes (llave)",
+  "camino": "el engranaje de arriba",
+  "err": null,
+  "errores": []
+ },
+ "lugar ajustes-440-noche-final": {
+  "nombre": "Ajustes (llave)",
+  "camino": "el engranaje de arriba",
+  "err": null,
+  "errores": []
+ }
+}

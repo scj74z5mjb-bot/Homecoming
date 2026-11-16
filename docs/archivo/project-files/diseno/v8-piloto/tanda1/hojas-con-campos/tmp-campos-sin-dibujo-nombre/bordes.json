@@ -1,0 +1,1058 @@
+{
+ "extra-nombre-320-dia-bajada": [
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.24,
+   "borde": "#8A8D97",
+   "hoja": "#262B3D",
+   "borde_vs_relleno": 3.35,
+   "pasa": true,
+   "icono_vs_relleno": 8.26,
+   "icono": "#F6F1E7",
+   "relleno": "#464652"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.14,
+   "borde": "#8B8E99",
+   "hoja": "#272E41",
+   "borde_vs_relleno": 3.26,
+   "pasa": true,
+   "icono_vs_relleno": 6.73,
+   "icono": "#CDCED2",
+   "relleno": "#3B3E4E"
+  }
+ ],
+ "extra-nombre-320-dia": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.18,
+   "borde": "#898D98",
+   "hoja": "#262C3F",
+   "borde_vs_relleno": 3.3,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.12,
+   "borde": "#8C8F9A",
+   "hoja": "#292F43",
+   "borde_vs_relleno": 3.24,
+   "pasa": true,
+   "icono_vs_relleno": 9.54,
+   "icono": "#F6F1E7",
+   "relleno": "#3A3D4D"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 3.98,
+   "borde": "#8D919E",
+   "hoja": "#2C334A",
+   "borde_vs_relleno": 3.13,
+   "pasa": true,
+   "icono_vs_relleno": 6.87,
+   "icono": "#CDCED2",
+   "relleno": "#383D4D"
+  }
+ ],
+ "extra-nombre-320-noche-bajada": [
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.59,
+   "borde": "#818489",
+   "hoja": "#161B26",
+   "borde_vs_relleno": 3.68,
+   "pasa": true,
+   "icono_vs_relleno": 10.34,
+   "icono": "#F6F1E7",
+   "relleno": "#38383E"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.47,
+   "borde": "#84868F",
+   "hoja": "#1B202F",
+   "borde_vs_relleno": 3.58,
+   "pasa": true,
+   "icono_vs_relleno": 8.14,
+   "icono": "#CACACC",
+   "relleno": "#2D2F39"
+  }
+ ],
+ "extra-nombre-320-noche": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.56,
+   "borde": "#82848C",
+   "hoja": "#181C28",
+   "borde_vs_relleno": 3.67,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.48,
+   "borde": "#858790",
+   "hoja": "#1C2130",
+   "borde_vs_relleno": 3.57,
+   "pasa": true,
+   "icono_vs_relleno": 12.0,
+   "icono": "#F6F1E7",
+   "relleno": "#2C2E38"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.35,
+   "borde": "#878B95",
+   "hoja": "#20273B",
+   "borde_vs_relleno": 3.47,
+   "pasa": true,
+   "icono_vs_relleno": 8.49,
+   "icono": "#C9CACC",
+   "relleno": "#282C38"
+  }
+ ],
+ "extra-nombre-360-dia": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.24,
+   "borde": "#898D97",
+   "hoja": "#252B3D",
+   "borde_vs_relleno": 3.35,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.23,
+   "borde": "#8A8D96",
+   "hoja": "#262B3D",
+   "borde_vs_relleno": 3.3,
+   "pasa": true,
+   "icono_vs_relleno": 9.42,
+   "icono": "#F6F1E7",
+   "relleno": "#3B3E4C"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.08,
+   "borde": "#8D8F9A",
+   "hoja": "#2A3042",
+   "borde_vs_relleno": 3.2,
+   "pasa": true,
+   "icono_vs_relleno": 6.86,
+   "icono": "#CDCED2",
+   "relleno": "#393D4C"
+  }
+ ],
+ "extra-nombre-360-noche": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A26",
+   "borde_vs_relleno": 3.68,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.6,
+   "borde": "#828489",
+   "hoja": "#171B25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true,
+   "icono_vs_relleno": 11.98,
+   "icono": "#F6F1E7",
+   "relleno": "#2D2E37"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.5,
+   "borde": "#84868F",
+   "hoja": "#19202D",
+   "borde_vs_relleno": 3.6,
+   "pasa": true,
+   "icono_vs_relleno": 8.43,
+   "icono": "#C8C9CC",
+   "relleno": "#282C36"
+  }
+ ],
+ "extra-nombre-375-dia-bajada": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.24,
+   "borde": "#898D97",
+   "hoja": "#252B3D",
+   "borde_vs_relleno": 3.35,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.24,
+   "borde": "#898D97",
+   "hoja": "#252B3D",
+   "borde_vs_relleno": 3.35,
+   "pasa": true,
+   "icono_vs_relleno": 8.86,
+   "icono": "#F6F1E7",
+   "relleno": "#3F4250"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.11,
+   "borde": "#8B8F99",
+   "hoja": "#282F43",
+   "borde_vs_relleno": 3.24,
+   "pasa": true,
+   "icono_vs_relleno": 6.91,
+   "icono": "#CCCDD2",
+   "relleno": "#383C4B"
+  }
+ ],
+ "extra-nombre-375-dia": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.24,
+   "borde": "#898D97",
+   "hoja": "#252B3D",
+   "borde_vs_relleno": 3.35,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.13,
+   "borde": "#8A8D97",
+   "hoja": "#272D3F",
+   "borde_vs_relleno": 3.29,
+   "pasa": true,
+   "icono_vs_relleno": 9.45,
+   "icono": "#F6F1E7",
+   "relleno": "#3A3E4C"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.01,
+   "borde": "#8C8F9B",
+   "hoja": "#2A3146",
+   "borde_vs_relleno": 3.15,
+   "pasa": true,
+   "icono_vs_relleno": 6.96,
+   "icono": "#CDCED2",
+   "relleno": "#383C4C"
+  }
+ ],
+ "extra-nombre-375-noche-bajada": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A26",
+   "borde_vs_relleno": 3.68,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A26",
+   "borde_vs_relleno": 3.68,
+   "pasa": true,
+   "icono_vs_relleno": 11.17,
+   "icono": "#F6F1E7",
+   "relleno": "#32333A"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.47,
+   "borde": "#84868F",
+   "hoja": "#1B202F",
+   "borde_vs_relleno": 3.58,
+   "pasa": true,
+   "icono_vs_relleno": 8.33,
+   "icono": "#C8C9CC",
+   "relleno": "#292D36"
+  }
+ ],
+ "extra-nombre-375-noche": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A26",
+   "borde_vs_relleno": 3.68,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.59,
+   "borde": "#83868C",
+   "hoja": "#1A1D2A",
+   "borde_vs_relleno": 3.66,
+   "pasa": true,
+   "icono_vs_relleno": 11.86,
+   "icono": "#F6F1E7",
+   "relleno": "#2D2F37"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.38,
+   "borde": "#858892",
+   "hoja": "#1D2434",
+   "borde_vs_relleno": 3.47,
+   "pasa": true,
+   "icono_vs_relleno": 8.43,
+   "icono": "#C8C9CC",
+   "relleno": "#282C36"
+  }
+ ],
+ "extra-nombre-390-dia": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.23,
+   "borde": "#8A8D96",
+   "hoja": "#262B3D",
+   "borde_vs_relleno": 3.35,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.23,
+   "borde": "#898D96",
+   "hoja": "#252B3D",
+   "borde_vs_relleno": 3.35,
+   "pasa": true,
+   "icono_vs_relleno": 9.57,
+   "icono": "#F6F1E7",
+   "relleno": "#393D4D"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.08,
+   "borde": "#8D8F9A",
+   "hoja": "#2A3042",
+   "borde_vs_relleno": 3.2,
+   "pasa": true,
+   "icono_vs_relleno": 6.77,
+   "icono": "#CDCED2",
+   "relleno": "#3A3E4C"
+  }
+ ],
+ "extra-nombre-390-noche": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.63,
+   "borde": "#818489",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true,
+   "icono_vs_relleno": 12.17,
+   "icono": "#F6F1E7",
+   "relleno": "#2B2D37"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.49,
+   "borde": "#84868E",
+   "hoja": "#1A202D",
+   "borde_vs_relleno": 3.59,
+   "pasa": true,
+   "icono_vs_relleno": 8.43,
+   "icono": "#C8C9CC",
+   "relleno": "#282C36"
+  }
+ ],
+ "extra-nombre-393-dia": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.24,
+   "borde": "#8A8D96",
+   "hoja": "#262B3C",
+   "borde_vs_relleno": 3.3,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.2,
+   "borde": "#8A8D97",
+   "hoja": "#262C3D",
+   "borde_vs_relleno": 3.31,
+   "pasa": true,
+   "icono_vs_relleno": 9.6,
+   "icono": "#F6F1E7",
+   "relleno": "#383D4D"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.08,
+   "borde": "#8D8F9A",
+   "hoja": "#2A3042",
+   "borde_vs_relleno": 3.2,
+   "pasa": true,
+   "icono_vs_relleno": 6.77,
+   "icono": "#CDCED2",
+   "relleno": "#3A3E4C"
+  }
+ ],
+ "extra-nombre-393-noche": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.6,
+   "borde": "#828489",
+   "hoja": "#171B25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true,
+   "icono_vs_relleno": 12.17,
+   "icono": "#F6F1E7",
+   "relleno": "#2B2D37"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.48,
+   "borde": "#84868E",
+   "hoja": "#1B202D",
+   "borde_vs_relleno": 3.59,
+   "pasa": true,
+   "icono_vs_relleno": 8.43,
+   "icono": "#C8C9CC",
+   "relleno": "#282C36"
+  }
+ ],
+ "extra-nombre-402-dia": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.23,
+   "borde": "#8A8D96",
+   "hoja": "#262B3D",
+   "borde_vs_relleno": 3.3,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.19,
+   "borde": "#8A8D97",
+   "hoja": "#272C3D",
+   "borde_vs_relleno": 3.3,
+   "pasa": true,
+   "icono_vs_relleno": 9.47,
+   "icono": "#F6F1E7",
+   "relleno": "#393E4D"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.08,
+   "borde": "#8D8F99",
+   "hoja": "#2A3041",
+   "borde_vs_relleno": 3.2,
+   "pasa": true,
+   "icono_vs_relleno": 6.77,
+   "icono": "#CDCED2",
+   "relleno": "#3A3E4C"
+  }
+ ],
+ "extra-nombre-402-noche": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.6,
+   "borde": "#828489",
+   "hoja": "#171B25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true,
+   "icono_vs_relleno": 12.2,
+   "icono": "#F6F1E7",
+   "relleno": "#2A2D37"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.48,
+   "borde": "#84868E",
+   "hoja": "#1B202D",
+   "borde_vs_relleno": 3.58,
+   "pasa": true,
+   "icono_vs_relleno": 8.43,
+   "icono": "#C8C9CC",
+   "relleno": "#282C36"
+  }
+ ],
+ "extra-nombre-414-dia": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.23,
+   "borde": "#8A8D96",
+   "hoja": "#262B3D",
+   "borde_vs_relleno": 3.35,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.18,
+   "borde": "#8B8E97",
+   "hoja": "#282D3D",
+   "borde_vs_relleno": 3.3,
+   "pasa": true,
+   "icono_vs_relleno": 9.44,
+   "icono": "#F6F1E7",
+   "relleno": "#3A3E4D"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.08,
+   "borde": "#8E8F99",
+   "hoja": "#2B3041",
+   "borde_vs_relleno": 3.2,
+   "pasa": true,
+   "icono_vs_relleno": 6.77,
+   "icono": "#CDCED2",
+   "relleno": "#3A3E4C"
+  }
+ ],
+ "extra-nombre-414-noche": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true,
+   "icono_vs_relleno": 12.17,
+   "icono": "#F6F1E7",
+   "relleno": "#2B2D37"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.48,
+   "borde": "#84868E",
+   "hoja": "#1B202D",
+   "borde_vs_relleno": 3.58,
+   "pasa": true,
+   "icono_vs_relleno": 8.43,
+   "icono": "#C8C9CC",
+   "relleno": "#282C36"
+  }
+ ],
+ "extra-nombre-430-dia": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.24,
+   "borde": "#898D97",
+   "hoja": "#252B3D",
+   "borde_vs_relleno": 3.35,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.17,
+   "borde": "#8B8E97",
+   "hoja": "#292D3D",
+   "borde_vs_relleno": 3.25,
+   "pasa": true,
+   "icono_vs_relleno": 9.31,
+   "icono": "#F6F1E7",
+   "relleno": "#3B3F4D"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.08,
+   "borde": "#8E8F99",
+   "hoja": "#2B3041",
+   "borde_vs_relleno": 3.2,
+   "pasa": true,
+   "icono_vs_relleno": 6.77,
+   "icono": "#CDCED2",
+   "relleno": "#3A3E4C"
+  }
+ ],
+ "extra-nombre-430-noche": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true,
+   "icono_vs_relleno": 12.17,
+   "icono": "#F6F1E7",
+   "relleno": "#2B2D37"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.48,
+   "borde": "#84868E",
+   "hoja": "#1B202D",
+   "borde_vs_relleno": 3.58,
+   "pasa": true,
+   "icono_vs_relleno": 8.44,
+   "icono": "#C8C9CC",
+   "relleno": "#282C35"
+  }
+ ],
+ "extra-nombre-440-dia": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.2,
+   "borde": "#8A8D97",
+   "hoja": "#262C3D",
+   "borde_vs_relleno": 3.31,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.13,
+   "borde": "#8B8E97",
+   "hoja": "#292E3D",
+   "borde_vs_relleno": 3.25,
+   "pasa": true,
+   "icono_vs_relleno": 9.28,
+   "icono": "#F6F1E7",
+   "relleno": "#3C3F4D"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.08,
+   "borde": "#8E8F99",
+   "hoja": "#2B3041",
+   "borde_vs_relleno": 3.21,
+   "pasa": true,
+   "icono_vs_relleno": 6.77,
+   "icono": "#CDCED2",
+   "relleno": "#3A3E4C"
+  }
+ ],
+ "extra-nombre-440-noche": [
+  {
+   "id": "xAmt",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true
+  },
+  {
+   "id": "xDebt",
+   "tipo": "menu",
+   "estado": "normal",
+   "borde_vs_hoja": 4.58,
+   "borde": "#818389",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 3.68,
+   "pasa": true,
+   "icono_vs_relleno": 12.17,
+   "icono": "#F6F1E7",
+   "relleno": "#2B2D37"
+  },
+  {
+   "id": "xDate",
+   "tipo": "fecha",
+   "estado": "normal",
+   "borde_vs_hoja": 4.48,
+   "borde": "#84868E",
+   "hoja": "#1B202D",
+   "borde_vs_relleno": 3.58,
+   "pasa": true,
+   "icono_vs_relleno": 8.44,
+   "icono": "#C8C9CC",
+   "relleno": "#282C35"
+  }
+ ],
+ "pago-nombre-320-dia": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 9.53,
+   "borde": "#CBD6FF",
+   "hoja": "#262D40",
+   "borde_vs_relleno": 7.52,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-320-noche": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 11.68,
+   "borde": "#CBD6FF",
+   "hoja": "#191D2A",
+   "borde_vs_relleno": 9.39,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-360-dia": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 9.76,
+   "borde": "#CBD6FF",
+   "hoja": "#262B3D",
+   "borde_vs_relleno": 7.64,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-360-noche": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 11.97,
+   "borde": "#CBD6FF",
+   "hoja": "#171B25",
+   "borde_vs_relleno": 9.59,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-375-dia-bajada": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 9.79,
+   "borde": "#CBD6FF",
+   "hoja": "#252B3D",
+   "borde_vs_relleno": 7.74,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-375-dia": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 9.79,
+   "borde": "#CBD6FF",
+   "hoja": "#252B3D",
+   "borde_vs_relleno": 7.74,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-375-noche-bajada": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 12.07,
+   "borde": "#CBD6FF",
+   "hoja": "#161A26",
+   "borde_vs_relleno": 9.7,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-375-noche": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 12.07,
+   "borde": "#CBD6FF",
+   "hoja": "#161A26",
+   "borde_vs_relleno": 9.7,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-390-dia": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 9.76,
+   "borde": "#CBD6FF",
+   "hoja": "#262B3D",
+   "borde_vs_relleno": 7.62,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-390-noche": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 11.97,
+   "borde": "#CBD6FF",
+   "hoja": "#171B25",
+   "borde_vs_relleno": 9.59,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-393-dia": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 9.76,
+   "borde": "#CBD6FF",
+   "hoja": "#262B3D",
+   "borde_vs_relleno": 7.62,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-393-noche": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 11.97,
+   "borde": "#CBD6FF",
+   "hoja": "#171B25",
+   "borde_vs_relleno": 9.59,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-402-dia": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 9.76,
+   "borde": "#CBD6FF",
+   "hoja": "#262B3D",
+   "borde_vs_relleno": 7.72,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-402-noche": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 12.08,
+   "borde": "#CBD6FF",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 9.71,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-414-dia": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 9.79,
+   "borde": "#CBD6FF",
+   "hoja": "#252B3D",
+   "borde_vs_relleno": 7.74,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-414-noche": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 12.08,
+   "borde": "#CBD6FF",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 9.71,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-430-dia": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 9.67,
+   "borde": "#CBD6FF",
+   "hoja": "#262C3D",
+   "borde_vs_relleno": 7.63,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-430-noche": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 12.08,
+   "borde": "#CBD6FF",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 9.71,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-440-dia": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 9.55,
+   "borde": "#CBD6FF",
+   "hoja": "#272D3D",
+   "borde_vs_relleno": 7.53,
+   "pasa": true
+  }
+ ],
+ "pago-nombre-440-noche": [
+  {
+   "id": "pTotal",
+   "tipo": "texto",
+   "estado": "enfocado",
+   "borde_vs_hoja": 12.08,
+   "borde": "#CBD6FF",
+   "hoja": "#161A25",
+   "borde_vs_relleno": 9.71,
+   "pasa": true
+  }
+ ]
+}

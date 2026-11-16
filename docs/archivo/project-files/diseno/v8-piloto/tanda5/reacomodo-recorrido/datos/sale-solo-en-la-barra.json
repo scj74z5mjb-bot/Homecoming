@@ -1,0 +1,156 @@
+{
+ "recorrido-en-la-barra": {
+  "barra": {
+   "alEmpezar": {
+    "tourTab": "today",
+    "i": 0,
+    "n": 6,
+    "tab": "today",
+    "titulo": "Cuando pagués, tocá aquí",
+    "modo": "viaje"
+   },
+   "tocaDeudas": {
+    "i": 1,
+    "tab": "debts",
+    "hoja": false
+   },
+   "tocaProgreso": {
+    "i": 1,
+    "tab": "debts",
+    "hoja": false
+   },
+   "tocaHoy": {
+    "i": 1,
+    "tab": "debts",
+    "hoja": false
+   },
+   "tocaAnotar": {
+    "i": 2,
+    "tab": "debts",
+    "hoja": false
+   },
+   "tocaAnotarOtraVez": {
+    "i": 2,
+    "tab": "debts",
+    "hoja": false
+   },
+   "tocaTuPlata": {
+    "i": 3,
+    "tab": "savings",
+    "hoja": false
+   }
+  },
+  "alSalirDeArmaTuPlan": {
+   "tourTab": "today",
+   "i": 0,
+   "n": 6,
+   "tab": "today",
+   "titulo": "Cuando pagués, tocá aquí",
+   "modo": "viaje"
+  },
+  "toquesDelPrimero": 6,
+  "despuesDeListo": {
+   "toured": true,
+   "tips": {
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "tourStep": null,
+   "tab": "today"
+  },
+  "alEntrar": {
+   "debts": {
+    "sale": false
+   },
+   "savings": {
+    "sale": false
+   },
+   "progress": {
+    "sale": false
+   }
+  },
+  "toquesParaVerloTodo": {
+   "siguienteOListo": 6,
+   "cambiosDePestanaAMano": 0
+  },
+  "segundaVez": {
+   "debts": false,
+   "savings": false,
+   "progress": false
+  },
+  "saltarEn": {
+   "tourTab": "today",
+   "i": 2,
+   "n": 6,
+   "tab": "debts",
+   "titulo": "Anotar",
+   "modo": "viaje"
+  },
+  "despuesDeSaltar": {
+   "toured": true,
+   "tips": {
+    "debts": true,
+    "money": true,
+    "progress": true
+   },
+   "tourStep": null,
+   "tab": "today"
+  },
+  "despuesDeSaltarAlEntrar": {
+   "debts": false,
+   "savings": false,
+   "progress": false
+  },
+  "atrasEn": {
+   "tourTab": "today",
+   "i": 1,
+   "n": 6,
+   "tab": "debts",
+   "titulo": "A cuál le toca primero",
+   "modo": "viaje"
+  },
+  "despuesDeAtras": {
+   "toured": false,
+   "tourStep": {
+    "t": "today",
+    "i": 1
+   },
+   "tab": "debts",
+   "abierto": false
+  },
+  "alVolverAAbrir": {
+   "tourTab": "today",
+   "i": 1,
+   "n": 6,
+   "tab": "debts",
+   "titulo": "A cuál le toca primero",
+   "modo": "viaje"
+  },
+  "tocaIluminadoEn": {
+   "tourTab": "today",
+   "i": 0,
+   "n": 6,
+   "tab": "today",
+   "titulo": "Cuando pagués, tocá aquí",
+   "modo": "viaje"
+  },
+  "hojaAbierta": true,
+  "alCerrarLaHoja": {
+   "tourTab": "today",
+   "i": 1,
+   "n": 6,
+   "tab": "debts",
+   "titulo": "A cuál le toca primero",
+   "modo": "viaje"
+  },
+  "ayudaDeHoy": {
+   "tourTab": "today",
+   "i": 0,
+   "n": 5,
+   "tab": "today",
+   "titulo": "Tu deuda, en horas de trabajo",
+   "modo": "detalle"
+  }
+ }
+}

@@ -1,0 +1,1703 @@
+{
+ "nota": [
+  {
+   "vacio": [
+    "recorrido abierto: se cerró con endTour()"
+   ],
+   "deudas": 0
+  },
+  {
+   "est": "base",
+   "sondas": 148,
+   "hojas": 36,
+   "errores": []
+  },
+  {
+   "est": "pro",
+   "sondas": 88,
+   "hojas": 27,
+   "errores": []
+  },
+  {
+   "est": "vacio",
+   "sondas": 74,
+   "hojas": 16,
+   "errores": []
+  }
+ ],
+ "rutas": [
+  {
+   "estado": "base",
+   "tab": "settings",
+   "pasos": [],
+   "cadena": [
+    "Ajustes"
+   ],
+   "familia": "set-root",
+   "tit": "Ajustes"
+  },
+  {
+   "estado": "base",
+   "tab": "today",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"pay\",\"id\":\"d1\",\"amount\":\"140000\"}",
+     "i": 0,
+     "txt": "Ya pagué"
+    }
+   ],
+   "cadena": [
+    "Ya pagué"
+   ],
+   "familia": "Ya pagué",
+   "tit": "Ya pagué",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "today",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"month\"}",
+     "i": 0,
+     "txt": "Ver los 3 pagos del mes ›"
+    }
+   ],
+   "cadena": [
+    "Pagos de este mes"
+   ],
+   "familia": "month",
+   "tit": "Pagos de este mes",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "today",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"total\"}",
+     "i": 0,
+     "txt": "TU DEUDA, EN HORAS DE TRABAJO 1,935 h 56 h menos desde que e"
+    }
+   ],
+   "cadena": [
+    "Lo que debés, deuda por deuda"
+   ],
+   "familia": "total",
+   "tit": "Lo que debés, deuda por deuda",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "today",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"agui-step\"}",
+     "i": 0,
+     "txt": "01 Tu aguinaldo Decidí antes de que llegue a dónde va cada c"
+    }
+   ],
+   "cadena": [
+    "Lo que te llega al mes"
+   ],
+   "familia": "ing",
+   "tit": "Lo que te llega al mes",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "today",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"extra\"}",
+     "i": 0,
+     "txt": "Anotar un pago extra ›"
+    }
+   ],
+   "cadena": [
+    "Anotar un pago extra"
+   ],
+   "familia": "Anotar un pago extra",
+   "tit": "Anotar un pago extra",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "debts",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"dhist\",\"id\":\"d1\"}",
+     "i": 0,
+     "txt": "Tarjeta mínimo ₡55,500 · 36% · toca pagar el 5 ₡620,000 ›"
+    }
+   ],
+   "cadena": [
+    "Tarjeta"
+   ],
+   "familia": "hist",
+   "tit": "Tarjeta",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "debts",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"dhist\",\"id\":\"d2\"}",
+     "i": 0,
+     "txt": "Préstamo Popular cuota ₡165,000 · 18% · toca pagar el 15 ₡6,"
+    }
+   ],
+   "cadena": [
+    "Préstamo Popular"
+   ],
+   "familia": "hist",
+   "tit": "Préstamo Popular",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "debts",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"edit\",\"id\":\"\"}",
+     "i": 0,
+     "txt": "+ Agregar una deuda"
+    }
+   ],
+   "cadena": [
+    "Nueva deuda"
+   ],
+   "familia": "debt",
+   "tit": "Nueva deuda",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "debts",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"budget\"}",
+     "i": 0,
+     "txt": "Cambiar mi pago"
+    }
+   ],
+   "cadena": [
+    "Cuánto pago al mes"
+   ],
+   "familia": "Cuánto pago al mes",
+   "tit": "Cuánto pago al mes",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "debts",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"whatif\"}",
+     "i": 0,
+     "txt": "¿Y si…?"
+    }
+   ],
+   "cadena": [
+    "¿Y si…?"
+   ],
+   "familia": "whatif",
+   "tit": "¿Y si…?",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"perday\"}",
+     "i": 0,
+     "txt": "POR DÍA ₡1,300 del mes, parejo ›"
+    }
+   ],
+   "cadena": [
+    "Por día"
+   ],
+   "familia": "perday",
+   "tit": "Por día",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"set-f\",\"k\":\"pay\"}",
+     "i": 0,
+     "txt": "HASTA TU DÍA DE PAGO 13 días hasta el 24 ›"
+    }
+   ],
+   "cadena": [
+    "Día de pago"
+   ],
+   "familia": "set",
+   "tit": "Día de pago",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"ess\"}",
+     "i": 0,
+     "txt": "Lo básico −₡800,000 ›"
+    }
+   ],
+   "cadena": [
+    "Lo básico"
+   ],
+   "familia": "Lo básico",
+   "tit": "Lo básico",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"yr-list\"}",
+     "i": 0,
+     "txt": "Ver los 3 gastos del año ›"
+    }
+   ],
+   "cadena": [
+    "Gastos del año"
+   ],
+   "familia": "yrlist",
+   "tit": "Gastos del año",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"yearly\",\"id\":\"\"}",
+     "i": 0,
+     "txt": "+ Agregar un gasto del año"
+    }
+   ],
+   "cadena": [
+    "Gasto del año"
+   ],
+   "familia": "Gasto del año",
+   "tit": "Gasto del año",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"pf-hand\"}",
+     "i": 0,
+     "txt": "Anotar a mano ›"
+    }
+   ],
+   "cadena": [
+    "Anotar a mano"
+   ],
+   "familia": "pfhand",
+   "tit": "Anotar a mano",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"pf-pro\"}",
+     "i": 0,
+     "txt": "PRO Presupuesto por grupo ›"
+    }
+   ],
+   "cadena": [
+    "Presupuesto PRO"
+   ],
+   "familia": "pro",
+   "tit": "Presupuesto PRO",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"way\"}",
+     "i": 0,
+     "txt": "Cuánto del camino llevás 2% ›"
+    }
+   ],
+   "cadena": [
+    "Cuánto del camino llevás"
+   ],
+   "familia": "way",
+   "tit": "Cuánto del camino llevás",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"intereses\"}",
+     "i": 0,
+     "txt": "Ver tus intereses ›"
+    }
+   ],
+   "cadena": [
+    "Tus intereses"
+   ],
+   "familia": "intereses",
+   "tit": "Tus intereses",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"fund\",\"k\":\"add\"}",
+     "i": 0,
+     "txt": "Agregué"
+    }
+   ],
+   "cadena": [
+    "Agregué a mi ahorro"
+   ],
+   "familia": "Agregué a mi ahorro",
+   "tit": "Agregué a mi ahorro",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"fund\",\"k\":\"use\"}",
+     "i": 0,
+     "txt": "Usé"
+    }
+   ],
+   "cadena": [
+    "Usé mi ahorro"
+   ],
+   "familia": "Usé mi ahorro",
+   "tit": "Usé mi ahorro",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"sav-next\"}",
+     "i": 0,
+     "txt": "Siguiente paso faltan ₡600,000 ›"
+    }
+   ],
+   "cadena": [
+    "Siguiente paso: tres meses"
+   ],
+   "familia": "savnext",
+   "tit": "Siguiente paso: tres meses",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"fund-log\"}",
+     "i": 0,
+     "txt": "Entradas y salidas 4 ›"
+    }
+   ],
+   "cadena": [
+    "Entradas y salidas"
+   ],
+   "familia": "fundlog",
+   "tit": "Entradas y salidas",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"ahorrar\"}",
+     "i": 0,
+     "txt": "¿Querés ahorrar? Acá te ayudo ›"
+    }
+   ],
+   "cadena": [
+    "¿Querés ahorrar? Acá te ayudo"
+   ],
+   "familia": "ahorrar",
+   "tit": "¿Querés ahorrar? Acá te ayudo",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"album\"}",
+     "i": 0,
+     "txt": "Tus logros 8 de 26 ›"
+    }
+   ],
+   "cadena": [
+    "Tu álbum"
+   ],
+   "familia": "album",
+   "tit": "Tu álbum",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"pays\"}",
+     "i": 0,
+     "txt": "Historial de pagos 5 ›"
+    }
+   ],
+   "cadena": [
+    "Historial de pagos"
+   ],
+   "familia": "pays",
+   "tit": "Historial de pagos",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "debts",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"dhist\",\"id\":\"d1\"}",
+     "i": 0,
+     "txt": "Tarjeta mínimo ₡55,500 · 36% · toca pagar el 5 ₡620,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"edit\",\"id\":\"d1\"}",
+     "i": 0,
+     "txt": "Cambiar"
+    }
+   ],
+   "cadena": [
+    "Tarjeta",
+    "Deuda"
+   ],
+   "familia": "debt",
+   "tit": "Deuda",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "debts",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"dhist\",\"id\":\"d1\"}",
+     "i": 0,
+     "txt": "Tarjeta mínimo ₡55,500 · 36% · toca pagar el 5 ₡620,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"dcol\",\"id\":\"d1\"}",
+     "i": 0,
+     "txt": "Color Azul ›"
+    }
+   ],
+   "cadena": [
+    "Tarjeta",
+    "Color de Tarjeta"
+   ],
+   "familia": "dcol",
+   "tit": "Color de Tarjeta",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"yr-list\"}",
+     "i": 0,
+     "txt": "Ver los 3 gastos del año ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"yearly-view\",\"id\":\"y2\"}",
+     "i": 0,
+     "txt": "Riteve marzo ₡14,500 ₡1,208 al mes ›"
+    }
+   ],
+   "cadena": [
+    "Gastos del año",
+    "Riteve"
+   ],
+   "familia": "yv",
+   "tit": "Riteve",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"yr-list\"}",
+     "i": 0,
+     "txt": "Ver los 3 gastos del año ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"yearly-view\",\"id\":\"y1\"}",
+     "i": 0,
+     "txt": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›"
+    }
+   ],
+   "cadena": [
+    "Gastos del año",
+    "Marchamo"
+   ],
+   "familia": "yv",
+   "tit": "Marchamo",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"pf-pro\"}",
+     "i": 0,
+     "txt": "PRO Presupuesto por grupo ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-toggle\"}",
+     "i": 0,
+     "txt": "Activar el PRO"
+    }
+   ],
+   "cadena": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo"
+   ],
+   "familia": "bgsplit",
+   "tit": "Cuánto va a cada grupo",
+   "full": true
+  },
+  {
+   "estado": "base",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"album\"}",
+     "i": 0,
+     "txt": "Tus logros 8 de 26 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"stk-zoom\",\"id\":\"plan\"}",
+     "i": 0,
+     "txt": "Ver de cerca el sticker «Tu plan armado»"
+    }
+   ],
+   "cadena": [
+    "Tu álbum",
+    "Tu plan armado"
+   ],
+   "familia": "album-hijo",
+   "tit": "Tu plan armado",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"album\"}",
+     "i": 0,
+     "txt": "Tus logros 8 de 26 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"stk-zoom\",\"id\":\"ess\"}",
+     "i": 0,
+     "txt": "Ver de cerca el sticker «Tus gastos en orden»"
+    }
+   ],
+   "cadena": [
+    "Tu álbum",
+    "Tus gastos en orden"
+   ],
+   "familia": "album-hijo",
+   "tit": "Tus gastos en orden",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"pf-pro\"}",
+     "i": 0,
+     "txt": "PRO Presupuesto por grupo ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-toggle\"}",
+     "i": 0,
+     "txt": "Activar el PRO"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"bg-color\",\"g\":\"casa\"}",
+     "i": 0,
+     "txt": "Color y emoji de Casa"
+    }
+   ],
+   "cadena": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa"
+   ],
+   "familia": "bgc",
+   "tit": "Color y emoji de Casa",
+   "full": false
+  },
+  {
+   "estado": "base",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"pf-pro\"}",
+     "i": 0,
+     "txt": "PRO Presupuesto por grupo ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-toggle\"}",
+     "i": 0,
+     "txt": "Activar el PRO"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"bg-color\",\"g\":\"comida\"}",
+     "i": 0,
+     "txt": "Color y emoji de Comida"
+    }
+   ],
+   "cadena": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida"
+   ],
+   "familia": "bgc",
+   "tit": "Color y emoji de Comida",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"perday\"}",
+     "i": 0,
+     "txt": "POR DÍA ₡19,000 del mes, parejo ›"
+    }
+   ],
+   "cadena": [
+    "Por día"
+   ],
+   "familia": "perday",
+   "tit": "Por día",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"set-f\",\"k\":\"pay\"}",
+     "i": 0,
+     "txt": "HASTA TU DÍA DE PAGO 13 días hasta el 24 ›"
+    }
+   ],
+   "cadena": [
+    "Día de pago"
+   ],
+   "familia": "set",
+   "tit": "Día de pago",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-g\",\"g\":\"casa\"}",
+     "i": 0,
+     "txt": "CASA ₡11,000 de ₡50,000 ›"
+    }
+   ],
+   "cadena": [
+    "Casa"
+   ],
+   "familia": "bg",
+   "tit": "Casa",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-g\",\"g\":\"comida\"}",
+     "i": 0,
+     "txt": "COMIDA ₡50,000 de ₡50,000 ›"
+    }
+   ],
+   "cadena": [
+    "Comida"
+   ],
+   "familia": "bg",
+   "tit": "Comida",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-split\"}",
+     "i": 0,
+     "txt": "LO BÁSICO AL MES ₡250,000 Cambiar montos, colores y emojis ›"
+    }
+   ],
+   "cadena": [
+    "Cuánto va a cada grupo"
+   ],
+   "familia": "bgsplit",
+   "tit": "Cuánto va a cada grupo",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-list\",\"l\":\"all\"}",
+     "i": 0,
+     "txt": "Lo que anotaste ₡39,000 ›"
+    }
+   ],
+   "cadena": [
+    "Lo que anotaste"
+   ],
+   "familia": "bgl",
+   "tit": "Lo que anotaste",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"month\"}",
+     "i": 0,
+     "txt": "Tus deudas Por pagar −₡520,000 ›"
+    }
+   ],
+   "cadena": [
+    "Pagos de este mes"
+   ],
+   "familia": "month",
+   "tit": "Pagos de este mes",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"yr-list\"}",
+     "i": 0,
+     "txt": "Ver los 3 gastos del año ›"
+    }
+   ],
+   "cadena": [
+    "Gastos del año"
+   ],
+   "familia": "yrlist",
+   "tit": "Gastos del año",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"yearly\",\"id\":\"\"}",
+     "i": 0,
+     "txt": "+ Agregar un gasto del año"
+    }
+   ],
+   "cadena": [
+    "Gasto del año"
+   ],
+   "familia": "Gasto del año",
+   "tit": "Gasto del año",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"pf-hand\"}",
+     "i": 0,
+     "txt": "Anotar a mano ›"
+    }
+   ],
+   "cadena": [
+    "Anotar a mano"
+   ],
+   "familia": "pfhand",
+   "tit": "Anotar a mano",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"pf-pro\"}",
+     "i": 0,
+     "txt": "Presupuesto PRO Activo ›"
+    }
+   ],
+   "cadena": [
+    "Presupuesto PRO"
+   ],
+   "familia": "pro",
+   "tit": "Presupuesto PRO",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-g\",\"g\":\"casa\"}",
+     "i": 0,
+     "txt": "CASA ₡11,000 de ₡50,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-g\",\"id\":\"gmwcb1ts0ec3y6\"}",
+     "i": 0,
+     "txt": "Casa 11 de noviembre ₡14,000 ›"
+    }
+   ],
+   "cadena": [
+    "Casa",
+    "Casa"
+   ],
+   "familia": "pfg",
+   "tit": "Casa",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-g\",\"g\":\"casa\"}",
+     "i": 0,
+     "txt": "CASA ₡11,000 de ₡50,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"bg-list\",\"l\":\"casa\"}",
+     "i": 0,
+     "txt": "Ver los 3 gastos ›"
+    }
+   ],
+   "cadena": [
+    "Casa",
+    "Casa"
+   ],
+   "familia": "bgl",
+   "tit": "Casa",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-split\"}",
+     "i": 0,
+     "txt": "LO BÁSICO AL MES ₡250,000 Cambiar montos, colores y emojis ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"bg-color\",\"g\":\"casa\"}",
+     "i": 0,
+     "txt": "Color y emoji de Casa"
+    }
+   ],
+   "cadena": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa"
+   ],
+   "familia": "bgc",
+   "tit": "Color y emoji de Casa",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-split\"}",
+     "i": 0,
+     "txt": "LO BÁSICO AL MES ₡250,000 Cambiar montos, colores y emojis ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"bg-color\",\"g\":\"comida\"}",
+     "i": 0,
+     "txt": "Color y emoji de Comida"
+    }
+   ],
+   "cadena": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida"
+   ],
+   "familia": "bgc",
+   "tit": "Color y emoji de Comida",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"month\"}",
+     "i": 0,
+     "txt": "Tus deudas Por pagar −₡520,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"dhist\",\"id\":\"d1\"}",
+     "i": 0,
+     "txt": "Abrir Tarjeta"
+    }
+   ],
+   "cadena": [
+    "Pagos de este mes",
+    "Tarjeta"
+   ],
+   "familia": "hist",
+   "tit": "Tarjeta",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"month\"}",
+     "i": 0,
+     "txt": "Tus deudas Por pagar −₡520,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"dhist\",\"id\":\"d2\"}",
+     "i": 0,
+     "txt": "Abrir Préstamo Popular"
+    }
+   ],
+   "cadena": [
+    "Pagos de este mes",
+    "Préstamo Popular"
+   ],
+   "familia": "hist",
+   "tit": "Préstamo Popular",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"month\"}",
+     "i": 0,
+     "txt": "Tus deudas Por pagar −₡520,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pay\",\"id\":\"d1\",\"amount\":\"140000\"}",
+     "i": 0,
+     "txt": "Ya pagué"
+    }
+   ],
+   "cadena": [
+    "Pagos de este mes",
+    "Ya pagué"
+   ],
+   "familia": "Ya pagué",
+   "tit": "Ya pagué",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"yr-list\"}",
+     "i": 0,
+     "txt": "Ver los 3 gastos del año ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"yearly-view\",\"id\":\"y2\"}",
+     "i": 0,
+     "txt": "Riteve marzo ₡14,500 ₡1,208 al mes ›"
+    }
+   ],
+   "cadena": [
+    "Gastos del año",
+    "Riteve"
+   ],
+   "familia": "yv",
+   "tit": "Riteve",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"yr-list\"}",
+     "i": 0,
+     "txt": "Ver los 3 gastos del año ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"yearly-view\",\"id\":\"y1\"}",
+     "i": 0,
+     "txt": "Marchamo diciembre ₡210,000 ₡17,500 al mes ›"
+    }
+   ],
+   "cadena": [
+    "Gastos del año",
+    "Marchamo"
+   ],
+   "familia": "yv",
+   "tit": "Marchamo",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-g\",\"g\":\"casa\"}",
+     "i": 0,
+     "txt": "CASA ₡11,000 de ₡50,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-g\",\"id\":\"gmwcb1ts0ec3y6\"}",
+     "i": 0,
+     "txt": "Casa 11 de noviembre ₡14,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-k\",\"id\":\"gmwcb1ts0ec3y6\",\"k\":\"casa\"}",
+     "i": 0,
+     "txt": "Casa"
+    }
+   ],
+   "cadena": [
+    "Casa",
+    "Casa",
+    "Otros"
+   ],
+   "familia": "pfg",
+   "tit": "Otros",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-g\",\"g\":\"casa\"}",
+     "i": 0,
+     "txt": "CASA ₡11,000 de ₡50,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-g\",\"id\":\"gmwcb1ts0ec3y6\"}",
+     "i": 0,
+     "txt": "Casa 11 de noviembre ₡14,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-k\",\"id\":\"gmwcb1ts0ec3y6\",\"k\":\"comida\"}",
+     "i": 0,
+     "txt": "Comida"
+    }
+   ],
+   "cadena": [
+    "Casa",
+    "Casa",
+    "Comida"
+   ],
+   "familia": "pfg",
+   "tit": "Comida",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-g\",\"g\":\"casa\"}",
+     "i": 0,
+     "txt": "CASA ₡11,000 de ₡50,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-g\",\"id\":\"gmwcb1ts0ec3y6\"}",
+     "i": 0,
+     "txt": "Casa 11 de noviembre ₡14,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-k\",\"id\":\"gmwcb1ts0ec3y6\",\"k\":\"pasajes\"}",
+     "i": 0,
+     "txt": "Pasajes o gasolina"
+    }
+   ],
+   "cadena": [
+    "Casa",
+    "Casa",
+    "Pasajes o gasolina"
+   ],
+   "familia": "pfg",
+   "tit": "Pasajes o gasolina",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-g\",\"g\":\"casa\"}",
+     "i": 0,
+     "txt": "CASA ₡11,000 de ₡50,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-g\",\"id\":\"gmwcb1ts0ec3y6\"}",
+     "i": 0,
+     "txt": "Casa 11 de noviembre ₡14,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-k\",\"id\":\"gmwcb1ts0ec3y6\",\"k\":\"familia\"}",
+     "i": 0,
+     "txt": "Familia y salud"
+    }
+   ],
+   "cadena": [
+    "Casa",
+    "Casa",
+    "Familia y salud"
+   ],
+   "familia": "pfg",
+   "tit": "Familia y salud",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"bg-g\",\"g\":\"casa\"}",
+     "i": 0,
+     "txt": "CASA ₡11,000 de ₡50,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-g\",\"id\":\"gmwcb1ts0ec3y6\"}",
+     "i": 0,
+     "txt": "Casa 11 de noviembre ₡14,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"pf-k\",\"id\":\"gmwcb1ts0ec3y6\",\"k\":\"gustos\"}",
+     "i": 0,
+     "txt": "Gustitos"
+    }
+   ],
+   "cadena": [
+    "Casa",
+    "Casa",
+    "Gustitos"
+   ],
+   "familia": "pfg",
+   "tit": "Gustitos",
+   "full": false
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"month\"}",
+     "i": 0,
+     "txt": "Tus deudas Por pagar −₡520,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"dhist\",\"id\":\"d1\"}",
+     "i": 0,
+     "txt": "Abrir Tarjeta"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"edit\",\"id\":\"d1\"}",
+     "i": 0,
+     "txt": "Cambiar"
+    }
+   ],
+   "cadena": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Deuda"
+   ],
+   "familia": "debt",
+   "tit": "Deuda",
+   "full": true
+  },
+  {
+   "estado": "pro",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"month\"}",
+     "i": 0,
+     "txt": "Tus deudas Por pagar −₡520,000 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"dhist\",\"id\":\"d1\"}",
+     "i": 0,
+     "txt": "Abrir Tarjeta"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"dcol\",\"id\":\"d1\"}",
+     "i": 0,
+     "txt": "Color Azul ›"
+    }
+   ],
+   "cadena": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Color de Tarjeta"
+   ],
+   "familia": "dcol",
+   "tit": "Color de Tarjeta",
+   "full": false
+  },
+  {
+   "estado": "vacio",
+   "tab": "today",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"ess\"}",
+     "i": 0,
+     "txt": "HASTA TU DÍA DE PAGO Anotá lo básico para ver cuánto te qued"
+    }
+   ],
+   "cadena": [
+    "Lo básico"
+   ],
+   "familia": "Lo básico",
+   "tit": "Lo básico",
+   "full": false
+  },
+  {
+   "estado": "vacio",
+   "tab": "today",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"agui-step\"}",
+     "i": 0,
+     "txt": "02 Tu aguinaldo Decidí antes de que llegue a dónde va cada c"
+    }
+   ],
+   "cadena": [
+    "Lo que te llega al mes"
+   ],
+   "familia": "ing",
+   "tit": "Lo que te llega al mes",
+   "full": true
+  },
+  {
+   "estado": "vacio",
+   "tab": "debts",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"edit\",\"id\":\"\"}",
+     "i": 0,
+     "txt": "+ Agregar una deuda"
+    }
+   ],
+   "cadena": [
+    "Nueva deuda"
+   ],
+   "familia": "debt",
+   "tit": "Nueva deuda",
+   "full": true
+  },
+  {
+   "estado": "vacio",
+   "tab": "debts",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"budget\"}",
+     "i": 0,
+     "txt": "Cambiar mi pago"
+    }
+   ],
+   "cadena": [
+    "Cuánto pago al mes"
+   ],
+   "familia": "Cuánto pago al mes",
+   "tit": "Cuánto pago al mes",
+   "full": false
+  },
+  {
+   "estado": "vacio",
+   "tab": "debts",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"whatif\"}",
+     "i": 0,
+     "txt": "¿Y si…?"
+    }
+   ],
+   "cadena": [
+    "¿Y si…?"
+   ],
+   "familia": "whatif",
+   "tit": "¿Y si…?",
+   "full": true
+  },
+  {
+   "estado": "vacio",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"set-f\",\"k\":\"pay\"}",
+     "i": 0,
+     "txt": "HASTA TU DÍA DE PAGO 13 días hasta el 24 ›"
+    }
+   ],
+   "cadena": [
+    "Día de pago"
+   ],
+   "familia": "set",
+   "tit": "Día de pago",
+   "full": false
+  },
+  {
+   "estado": "vacio",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"yearly\",\"id\":\"\"}",
+     "i": 0,
+     "txt": "+ Agregar un gasto del año"
+    }
+   ],
+   "cadena": [
+    "Gasto del año"
+   ],
+   "familia": "Gasto del año",
+   "tit": "Gasto del año",
+   "full": false
+  },
+  {
+   "estado": "vacio",
+   "tab": "savings",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"pf-pro\"}",
+     "i": 0,
+     "txt": "PRO Presupuesto por grupo ›"
+    }
+   ],
+   "cadena": [
+    "Presupuesto PRO"
+   ],
+   "familia": "pro",
+   "tit": "Presupuesto PRO",
+   "full": true
+  },
+  {
+   "estado": "vacio",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"way\"}",
+     "i": 0,
+     "txt": "Cuánto del camino llevás 0% ›"
+    }
+   ],
+   "cadena": [
+    "Cuánto del camino llevás"
+   ],
+   "familia": "way",
+   "tit": "Cuánto del camino llevás",
+   "full": false
+  },
+  {
+   "estado": "vacio",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"fund\",\"k\":\"add\"}",
+     "i": 0,
+     "txt": "Agregué"
+    }
+   ],
+   "cadena": [
+    "Agregué a mi ahorro"
+   ],
+   "familia": "Agregué a mi ahorro",
+   "tit": "Agregué a mi ahorro",
+   "full": false
+  },
+  {
+   "estado": "vacio",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"fund\",\"k\":\"use\"}",
+     "i": 0,
+     "txt": "Usé"
+    }
+   ],
+   "cadena": [
+    "Usé mi ahorro"
+   ],
+   "familia": "Usé mi ahorro",
+   "tit": "Usé mi ahorro",
+   "full": false
+  },
+  {
+   "estado": "vacio",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"ahorrar\"}",
+     "i": 0,
+     "txt": "¿Querés ahorrar? Acá te ayudo ›"
+    }
+   ],
+   "cadena": [
+    "¿Querés ahorrar? Acá te ayudo"
+   ],
+   "familia": "ahorrar",
+   "tit": "¿Querés ahorrar? Acá te ayudo",
+   "full": true
+  },
+  {
+   "estado": "vacio",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"album\"}",
+     "i": 0,
+     "txt": "Tus logros 0 de 26 ›"
+    }
+   ],
+   "cadena": [
+    "Tu álbum"
+   ],
+   "familia": "album",
+   "tit": "Tu álbum",
+   "full": true
+  },
+  {
+   "estado": "vacio",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"ahorrar\"}",
+     "i": 0,
+     "txt": "¿Querés ahorrar? Acá te ayudo ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"settings\",\"f\":\"sFund\"}",
+     "i": 0,
+     "txt": "1. Apartalo el día de pago Elegí cuánto, aunque sea poco. ›"
+    }
+   ],
+   "cadena": [
+    "¿Querés ahorrar? Acá te ayudo",
+    "Ahorro al mes"
+   ],
+   "familia": "set",
+   "tit": "Ahorro al mes",
+   "full": false
+  },
+  {
+   "estado": "vacio",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"album\"}",
+     "i": 0,
+     "txt": "Tus logros 0 de 26 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"stk-zoom\",\"id\":\"plan\"}",
+     "i": 0,
+     "txt": "Ver cómo se gana «Tu plan armado»"
+    }
+   ],
+   "cadena": [
+    "Tu álbum",
+    "Tu plan armado"
+   ],
+   "familia": "album-hijo",
+   "tit": "Tu plan armado",
+   "full": false
+  },
+  {
+   "estado": "vacio",
+   "tab": "progress",
+   "pasos": [
+    {
+     "scope": "app",
+     "ds": "{\"action\":\"album\"}",
+     "i": 0,
+     "txt": "Tus logros 0 de 26 ›"
+    },
+    {
+     "scope": "sheet",
+     "ds": "{\"action\":\"stk-zoom\",\"id\":\"ess\"}",
+     "i": 0,
+     "txt": "Ver cómo se gana «Tus gastos en orden»"
+    }
+   ],
+   "cadena": [
+    "Tu álbum",
+    "Tus gastos en orden"
+   ],
+   "familia": "album-hijo",
+   "tit": "Tus gastos en orden",
+   "full": false
+  }
+ ]
+}

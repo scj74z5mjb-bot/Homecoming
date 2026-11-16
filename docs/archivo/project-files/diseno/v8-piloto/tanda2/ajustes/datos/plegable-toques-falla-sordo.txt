@@ -1,0 +1,54 @@
+Fri Nov 13 03:11:12 UTC 2026
+Lo que te llega al mes                                 7.114 2 · agrupado 2 · plegable 2 · llega · hoja: Lo que te llega al mes
+Día de pago                                            7.114 2 · agrupado 2 · plegable 2 · llega · hoja: Día de pago
+Horas que trabajás a la semana                         7.114 2 · agrupado 2 · plegable 2 · llega · hoja: Horas que trabajás a la semana
+Lo básico al mes                                       7.114 2 · agrupado 2 · plegable 2 · llega · hoja: Lo básico al mes
+Ahorro al mes                                          7.114 2 · agrupado 2 · plegable 2 · llega · hoja: Ahorro al mes
+Cómo te llamo                                          7.114 2 · agrupado 2 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+Idioma                                                 7.114 2 · agrupado 2 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+Tema                                                   7.114 2 · agrupado 2 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+Moneda                                                 7.114 2 · agrupado 2 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+Descargar respaldo                                     7.114 3 · agrupado 2 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+Exportar pagos (CSV)                                   7.114 3 · agrupado 2 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+Restaurar un respaldo                                  7.114 3 · agrupado 2 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+Borrar todo y empezar de cero (hasta la confirmación)  7.114 3 · agrupado 2 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+Ver el recorrido otra vez                              7.114 3 · agrupado 2 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+Datos de ejemplo (la lista)                            7.114 2 · agrupado 2 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+Contanos                                               7.114 2 · agrupado 2 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+Cargar un ejemplo («Tarjeta cara»)                     7.114 3 · agrupado 3 · plegable 2 · NO LLEGA · no se pudo tocar: page.click: Timeout 5000ms exceeded.
+
+Tabla (7.114 / agrupado / plegable): a mano → medido
+Los 5 de «Tus números»                     2/2/2 → 2/2/2 igual
+Los 4 de «La app» (hoy «Preferencias»)     2/2/3 → 2/2/2 DISTINTO
+Respaldo, exportar, restaurar y borrar     3/2/3 → 3/2/2 DISTINTO
+Ver el recorrido otra vez                  3/2/3 → 3/2/2 DISTINTO
+«Datos de ejemplo» y «Contanos»            2/2/3 → 2/2/2 DISTINTO
+Cargar un ejemplo                          3/3/4 → 3/3/2 DISTINTO
+
+FALLA:
+plegable · Cómo te llamo: no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Cómo te llamo: no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «hoja: Cómo te llamo»)
+plegable · Idioma: no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Idioma: no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «hoja: Idioma»)
+plegable · Tema: no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Tema: no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «hoja: Tema»)
+plegable · Moneda: no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Moneda: no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «hoja: Moneda»)
+plegable · Descargar respaldo: no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Descargar respaldo: no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «bajó homecoming-respaldo-2026-11-11.json»)
+plegable · Exportar pagos (CSV): no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Exportar pagos (CSV): no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «bajó homecoming-pagos.csv»)
+plegable · Restaurar un respaldo: no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Restaurar un respaldo: no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «abrió el selector de archivo»)
+plegable · Borrar todo y empezar de cero (hasta la confirmación): no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Borrar todo y empezar de cero (hasta la confirmación): no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «confirmación: ¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida. Canc»)
+plegable · Ver el recorrido otra vez: no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Ver el recorrido otra vez: no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «tourI = 0»)
+plegable · Datos de ejemplo (la lista): no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Datos de ejemplo (la lista): no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «7 ejemplos a la vista»)
+plegable · Contanos: no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Contanos: no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «hoja: Contanos»)
+plegable · Cargar un ejemplo («Tarjeta cara»): no se pudo tocar: page.click: Timeout 5000ms exceeded.
+plegable · Cargar un ejemplo («Tarjeta cara»): no hace lo mismo que la 7.114 («no se pudo tocar: page.click: Timeout 5000ms exceeded.» ≠ «S.demo = cards»)
+codigo 1
+Fri Nov 13 03:19:39 UTC 2026

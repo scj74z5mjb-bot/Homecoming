@@ -1,0 +1,84 @@
+{
+ "falla": "pasos",
+ "rapido": true,
+ "props": [
+  "recorrido-al-dia",
+  "recorrido-por-paradas"
+ ],
+ "combos": 2,
+ "resumen": {
+  "iluminado-existe": {
+   "pasan": 26,
+   "de": 26
+  },
+  "iluminado-en-pantalla": {
+   "pasan": 26,
+   "de": 26
+  },
+  "ventana-cubre-60": {
+   "pasan": 26,
+   "de": 26
+  },
+  "tarjeta-no-tapa": {
+   "pasan": 26,
+   "de": 26
+  },
+  "toque-44": {
+   "pasan": 26,
+   "de": 26
+  },
+  "tarjeta-entera": {
+   "pasan": 26,
+   "de": 26
+  },
+  "espacio-8px": {
+   "pasan": 26,
+   "de": 26
+  },
+  "pasos": {
+   "pasan": 28,
+   "de": 33
+  },
+  "llega-al-final": {
+   "pasan": 7,
+   "de": 7
+  },
+  "no-se-pierde": {
+   "pasan": 107,
+   "de": 107
+  },
+  "contraste-texto": {
+   "pasan": 4,
+   "de": 4
+  },
+  "contraste-graficos": {
+   "pasan": 26,
+   "de": 26
+  },
+  "sin-errores": {
+   "pasan": 2,
+   "de": 2
+  }
+ },
+ "mal": {
+  "pasos": [
+   "al-dia base 440 día · today: salen [ct_today1_t ct_today2_t ct_today3_t ct_today4_t] y se esperaban [ct_today1_t ct_today2_t ct_today3_t an_door ct_today4_t]",
+   "por-paradas base 440 día · viaje: salen [ct_today2_t ct_debts2_t ct_mn1_t ct_prog1_t ct_prog_int_t] y se esperaban [ct_today2_t ct_debts2_t an_door ct_mn1_t ct_prog1_t ct_prog_int_t]",
+   "por-paradas base 440 día · viaje paso 3 (ct_mn1_t): pestaña savings (esperada debts), línea {\"r\":{\"x\":37,\"y\":296,\"w\":366,\"h\":20},\"llenas\":3,\"ahora\":3,\"total\":5,\"dice\":\"3 de 5\"} (esperada parada 2 de 5), cuenta a la vista false, puntos a la vista false",
+   "por-paradas base 440 día · viaje paso 4 (ct_prog1_t): pestaña progress (esperada savings), línea {\"r\":{\"x\":37,\"y\":374,\"w\":366,\"h\":20},\"llenas\":4,\"ahora\":4,\"total\":5,\"dice\":\"4 de 5\"} (esperada parada 3 de 5), cuenta a la vista false, puntos a la vista false",
+   "por-paradas base 440 día · «?» de Hoy: salen [ct_today1_t ct_today2_t ct_today3_t ct_today4_t] y se esperaban [ct_today1_t ct_today2_t ct_today3_t an_door ct_today4_t]"
+  ],
+  "iluminado-existe": [],
+  "iluminado-en-pantalla": [],
+  "ventana-cubre-60": [],
+  "tarjeta-no-tapa": [],
+  "toque-44": [],
+  "tarjeta-entera": [],
+  "espacio-8px": [],
+  "llega-al-final": [],
+  "no-se-pierde": [],
+  "sin-errores": [],
+  "contraste-texto": [],
+  "contraste-graficos": []
+ }
+}

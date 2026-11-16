@@ -1,0 +1,84 @@
+{
+ "hoja": "gasto-de-cual",
+ "nombre": "¿De cuál {mes} es este pago?",
+ "ancho": 320,
+ "tema": "dia",
+ "cajas": {
+  "app": {
+   "recorte": {
+    "x": 0,
+    "y": 94.9,
+    "width": 320,
+    "height": 473.1
+   },
+   "hojaEntera": {
+    "top": 94.9,
+    "alto": 473.1
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 209,
+    "y": 26,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/700"
+   },
+   "primeroQueImporta": {
+    "id": "yvWhich",
+    "desdeArriba": 157.1
+   }
+  },
+  "aprobada": {
+   "recorte": {
+    "x": 0,
+    "y": 85.9,
+    "width": 320,
+    "height": 482.1
+   },
+   "hojaEntera": {
+    "top": 85.9,
+    "alto": 482.1
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 212,
+    "y": 27,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "17px/600"
+   },
+   "primeroQueImporta": {
+    "id": "yvWhich",
+    "desdeArriba": 157.7
+   }
+  },
+  "sin-dibujo": {
+   "recorte": {
+    "x": 0,
+    "y": 112.3,
+    "width": 320,
+    "height": 455.7
+   },
+   "hojaEntera": {
+    "top": 112.3,
+    "alto": 455.7
+   },
+   "cortadaAbajo": false,
+   "dibujo": null,
+   "titulo": {
+    "lineas": 1,
+    "letra": "17px/600"
+   },
+   "primeroQueImporta": {
+    "id": "yvWhich",
+    "desdeArriba": 131.3
+   }
+  }
+ }
+}

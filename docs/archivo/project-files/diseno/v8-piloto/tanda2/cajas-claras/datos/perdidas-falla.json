@@ -1,0 +1,462 @@
+{
+ "comparadas": 180,
+ "conDiferencia": 30,
+ "res": [
+  {
+   "est": "base",
+   "hoja": "Ya pagué",
+   "w": 440,
+   "th": "light",
+   "antes": 21,
+   "despues": 17,
+   "faltan": [
+    "txt: Bajó la deuda",
+    "txt: ₡121,400",
+    "txt: Horas a casa",
+    "txt: 15 h"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Anotar un pago extra",
+   "w": 440,
+   "th": "light",
+   "antes": 15,
+   "despues": 11,
+   "faltan": [
+    "txt: Bajó la deuda",
+    "txt: —  (×2)",
+    "txt: Horas a casa"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Cuánto pago al mes",
+   "w": 440,
+   "th": "light",
+   "antes": 11,
+   "despues": 6,
+   "faltan": [
+    "txt: Tus pagos",
+    "txt: ₡435,500",
+    "txt: al mes",
+    "txt: Al mes, en total",
+    "txt: ₡520,000"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "¿Y si…?",
+   "w": 440,
+   "th": "light",
+   "antes": 21,
+   "despues": 17,
+   "faltan": [
+    "txt: Terminás antes",
+    "txt: 1 mes",
+    "txt: Menos intereses",
+    "txt: ₡245,411"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Presupuesto PRO",
+   "w": 440,
+   "th": "light",
+   "antes": 18,
+   "despues": 12,
+   "faltan": [
+    "txt: Casa",
+    "txt: ₡100,000",
+    "txt: de ₡300,000",
+    "txt: Gustitos",
+    "txt: −₡8,900",
+    "txt: te pasaste"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Entradas y salidas",
+   "w": 440,
+   "th": "light",
+   "antes": 23,
+   "despues": 18,
+   "faltan": [
+    "txt: Lo que ya tenías",
+    "txt: ₡1,655,000",
+    "txt: Antes de anotar",
+    "txt: Tenés hoy",
+    "txt: ₡1,800,000"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa",
+   "w": 440,
+   "th": "light",
+   "antes": 74,
+   "despues": 72,
+   "faltan": [
+    "txt: Casa",
+    "txt: ₡0"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida",
+   "w": 440,
+   "th": "light",
+   "antes": 74,
+   "despues": 72,
+   "faltan": [
+    "txt: Comida",
+    "txt: ₡0"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Ya pagué",
+   "w": 320,
+   "th": "light",
+   "antes": 21,
+   "despues": 17,
+   "faltan": [
+    "txt: Bajó la deuda",
+    "txt: ₡121,400",
+    "txt: Horas a casa",
+    "txt: 15 h"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Anotar un pago extra",
+   "w": 320,
+   "th": "light",
+   "antes": 15,
+   "despues": 11,
+   "faltan": [
+    "txt: Bajó la deuda",
+    "txt: —  (×2)",
+    "txt: Horas a casa"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Cuánto pago al mes",
+   "w": 320,
+   "th": "light",
+   "antes": 11,
+   "despues": 6,
+   "faltan": [
+    "txt: Tus pagos",
+    "txt: ₡435,500",
+    "txt: al mes",
+    "txt: Al mes, en total",
+    "txt: ₡520,000"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "¿Y si…?",
+   "w": 320,
+   "th": "light",
+   "antes": 21,
+   "despues": 17,
+   "faltan": [
+    "txt: Terminás antes",
+    "txt: 1 mes",
+    "txt: Menos intereses",
+    "txt: ₡245,411"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Presupuesto PRO",
+   "w": 320,
+   "th": "light",
+   "antes": 18,
+   "despues": 12,
+   "faltan": [
+    "txt: Casa",
+    "txt: ₡100,000",
+    "txt: de ₡300,000",
+    "txt: Gustitos",
+    "txt: −₡8,900",
+    "txt: te pasaste"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Entradas y salidas",
+   "w": 320,
+   "th": "light",
+   "antes": 23,
+   "despues": 18,
+   "faltan": [
+    "txt: Lo que ya tenías",
+    "txt: ₡1,655,000",
+    "txt: Antes de anotar",
+    "txt: Tenés hoy",
+    "txt: ₡1,800,000"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa",
+   "w": 320,
+   "th": "light",
+   "antes": 74,
+   "despues": 72,
+   "faltan": [
+    "txt: Casa",
+    "txt: ₡0"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "base",
+   "hoja": "Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida",
+   "w": 320,
+   "th": "light",
+   "antes": 74,
+   "despues": 72,
+   "faltan": [
+    "txt: Comida",
+    "txt: ₡0"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "pro",
+   "hoja": "Presupuesto PRO",
+   "w": 440,
+   "th": "light",
+   "antes": 18,
+   "despues": 12,
+   "faltan": [
+    "txt: Casa",
+    "txt: ₡100,000",
+    "txt: de ₡300,000",
+    "txt: Gustitos",
+    "txt: −₡8,900",
+    "txt: te pasaste"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "pro",
+   "hoja": "Cuánto va a cada grupo › Color y emoji de Casa",
+   "w": 440,
+   "th": "light",
+   "antes": 75,
+   "despues": 72,
+   "faltan": [
+    "txt: Casa",
+    "txt: ₡50,000",
+    "txt: de ₡50,000"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "pro",
+   "hoja": "Cuánto va a cada grupo › Color y emoji de Comida",
+   "w": 440,
+   "th": "light",
+   "antes": 75,
+   "despues": 72,
+   "faltan": [
+    "txt: Comida",
+    "txt: ₡50,000",
+    "txt: de ₡50,000"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "pro",
+   "hoja": "Pagos de este mes › Ya pagué",
+   "w": 440,
+   "th": "light",
+   "antes": 21,
+   "despues": 17,
+   "faltan": [
+    "txt: Bajó la deuda",
+    "txt: ₡121,400",
+    "txt: Horas a casa",
+    "txt: 15 h"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "pro",
+   "hoja": "Presupuesto PRO",
+   "w": 320,
+   "th": "light",
+   "antes": 18,
+   "despues": 12,
+   "faltan": [
+    "txt: Casa",
+    "txt: ₡100,000",
+    "txt: de ₡300,000",
+    "txt: Gustitos",
+    "txt: −₡8,900",
+    "txt: te pasaste"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "pro",
+   "hoja": "Cuánto va a cada grupo › Color y emoji de Casa",
+   "w": 320,
+   "th": "light",
+   "antes": 75,
+   "despues": 72,
+   "faltan": [
+    "txt: Casa",
+    "txt: ₡50,000",
+    "txt: de ₡50,000"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "pro",
+   "hoja": "Cuánto va a cada grupo › Color y emoji de Comida",
+   "w": 320,
+   "th": "light",
+   "antes": 75,
+   "despues": 72,
+   "faltan": [
+    "txt: Comida",
+    "txt: ₡50,000",
+    "txt: de ₡50,000"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "pro",
+   "hoja": "Pagos de este mes › Ya pagué",
+   "w": 320,
+   "th": "light",
+   "antes": 21,
+   "despues": 17,
+   "faltan": [
+    "txt: Bajó la deuda",
+    "txt: ₡121,400",
+    "txt: Horas a casa",
+    "txt: 15 h"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "vacio",
+   "hoja": "Cuánto pago al mes",
+   "w": 440,
+   "th": "light",
+   "antes": 11,
+   "despues": 6,
+   "faltan": [
+    "txt: Tus pagos",
+    "txt: ₡0",
+    "txt: al mes",
+    "txt: Al mes, en total",
+    "txt: ₡50,000"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "vacio",
+   "hoja": "¿Y si…?",
+   "w": 440,
+   "th": "light",
+   "antes": 19,
+   "despues": 13,
+   "faltan": [
+    "txt: Más al mes",
+    "txt: ₡145,000",
+    "txt: Va al plan",
+    "txt: ₡72,500  (×2)",
+    "txt: Para vos"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "vacio",
+   "hoja": "Presupuesto PRO",
+   "w": 440,
+   "th": "light",
+   "antes": 18,
+   "despues": 12,
+   "faltan": [
+    "txt: Casa",
+    "txt: ₡100,000",
+    "txt: de ₡300,000",
+    "txt: Gustitos",
+    "txt: −₡8,900",
+    "txt: te pasaste"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "vacio",
+   "hoja": "Cuánto pago al mes",
+   "w": 320,
+   "th": "light",
+   "antes": 11,
+   "despues": 6,
+   "faltan": [
+    "txt: Tus pagos",
+    "txt: ₡0",
+    "txt: al mes",
+    "txt: Al mes, en total",
+    "txt: ₡50,000"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "vacio",
+   "hoja": "¿Y si…?",
+   "w": 320,
+   "th": "light",
+   "antes": 19,
+   "despues": 13,
+   "faltan": [
+    "txt: Más al mes",
+    "txt: ₡145,000",
+    "txt: Va al plan",
+    "txt: ₡72,500  (×2)",
+    "txt: Para vos"
+   ],
+   "sobran": []
+  },
+  {
+   "est": "vacio",
+   "hoja": "Presupuesto PRO",
+   "w": 320,
+   "th": "light",
+   "antes": 18,
+   "despues": 12,
+   "faltan": [
+    "txt: Casa",
+    "txt: ₡100,000",
+    "txt: de ₡300,000",
+    "txt: Gustitos",
+    "txt: −₡8,900",
+    "txt: te pasaste"
+   ],
+   "sobran": []
+  }
+ ]
+}

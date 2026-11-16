@@ -1,0 +1,528 @@
+{
+ "leer-deuda-base-390-dia": {
+  "n": "hist",
+  "full": true,
+  "titulo": "Tarjeta",
+  "tituloLetra": "22px/600",
+  "dibujo": "escondido",
+  "desliza": true,
+  "alto": [
+   990,
+   844
+  ],
+  "fondoHoja": "color(srgb 0.146824 0.173961 0.246745)",
+  "padding": "0px 0px",
+  "textos": [
+   "17px/600 left  button.onb-back «‹ Atrás»",
+   "22px/600 left  h3.full-h «Tarjeta»",
+   "12px/600 start  strong. «Sus datos»",
+   "15px/600 left  button.rc-edit «Cambiar»",
+   "17px/400 start  span. «Saldo»",
+   "17px/500 right  strong. «₡620,000»",
+   "17px/400 start  span. «Tasa al año»",
+   "17px/500 right  strong. «36%»",
+   "17px/400 start  span. «Pago mínimo»",
+   "17px/500 right  strong. «₡55,500»",
+   "17px/400 start  span. «Día que toca pagar»",
+   "17px/500 right  strong. «5»",
+   "17px/400 left  span. «Color»",
+   "17px/500 right  strong. «Azul›»",
+   "20px/400 right  span.chev «›»",
+   "12px/600 start  strong. «Historial de pagos»",
+   "28px/700 start  div.big «₡280,000»",
+   "13px/400 start  p.hint «Pagaste en total»",
+   "15px/400 start  span. «Bajó la deuda»",
+   "15px/500 start tab strong. «₡232,295»",
+   "15px/400 start  span. «Intereses»",
+   "15px/500 start tab strong. «₡47,705»",
+   "17px/400 start  span. «Horas a casa»",
+   "17px/500 right  strong. «27 h»",
+   "17px/400 start  span. «Pagos anotados»",
+   "17px/500 right  strong. «2»",
+   "17px/400 start  div.name «5 de setiembre de 2026Bajó ₡117,864 · in»",
+   "13px/400 start  small. «Bajó ₡117,864 · intereses ₡22,136»",
+   "17px/500 right  div.amt «₡140,00014 h»",
+   "13px/400 right  small. «14 h»",
+   "17px/400 start  div.name «5 de agosto de 2026Bajó ₡114,431 · inter»",
+   "13px/400 start  small. «Bajó ₡114,431 · intereses ₡25,569»",
+   "17px/500 right  div.amt «₡140,00013 h»",
+   "13px/400 right  small. «13 h»"
+  ],
+  "cajas": [
+   "div#fullBar.full-bar color(srgb 0.146824 0.173961 0.246745) lum 0.00 rad 0px 390×56",
+   "i#. rgb(123, 163, 246) lum 0.37 rad 999px 251×6",
+   "i#. rgb(241, 179, 140) lum 0.53 rad 999px 49×6"
+  ],
+  "toques": [
+   "full-back 52×44 bg rgba(0, 0, 0, 0) «‹ Atrás»",
+   "edit 62×44 bg rgba(0, 0, 0, 0) «Cambiar»",
+   "dcol 302×53 bg rgba(0, 0, 0, 0) «Color\nAzul\n›»"
+  ],
+  "inputs": [],
+  "errores": []
+ },
+ "leer-mes-base-390-dia": {
+  "n": "month",
+  "full": true,
+  "titulo": "Pagos de este mes",
+  "tituloLetra": "22px/600",
+  "dibujo": "escondido",
+  "desliza": false,
+  "alto": [
+   844,
+   844
+  ],
+  "fondoHoja": "color(srgb 0.146824 0.173961 0.246745)",
+  "padding": "0px 0px",
+  "textos": [
+   "17px/600 left  button.onb-back «‹ Atrás»",
+   "22px/600 left  h3.full-h «Pagos de este mes»",
+   "12px/600 start  p.mx-lab «Por pagar»",
+   "28px/700 start  div.big «₡520,000»",
+   "15px/400 start  p.hint «Pagaste ₡0»",
+   "17px/600 start  span. «Tarjeta»",
+   "22px/400 left  button.mp-open «›»",
+   "13px/400 start  small. «toca pagar el 5»",
+   "17px/500 right  span.amt «₡140,000»",
+   "13px/400 right  small. «Por pagar»",
+   "17px/600 start  span. «Préstamo Popular»",
+   "22px/400 left  button.mp-open «›»",
+   "13px/400 start  small. «toca pagar el 15»",
+   "17px/500 right  span.amt «₡165,000»",
+   "13px/400 right  small. «Por pagar»",
+   "17px/600 start  span. «Carro»",
+   "22px/400 left  button.mp-open «›»",
+   "13px/400 start  small. «toca pagar el 20»",
+   "17px/500 right  span.amt «₡215,000»",
+   "13px/400 right  small. «Por pagar»",
+   "17px/700 center  button.btn.wide.apricot «Ya pagué»",
+   "17px/600 center  button.btn.soft.wide «Recordármelos en el calendario»",
+   "13px/400 start  p.hint «Un recordatorio por deuda (2 días antes »"
+  ],
+  "cajas": [
+   "div#fullBar.full-bar color(srgb 0.146824 0.173961 0.246745) lum 0.00 rad 0px 390×56",
+   "button#mpPay.btn.wide.apricot rgb(241, 179, 140) lum 0.53 rad 999px 342×56"
+  ],
+  "toques": [
+   "full-back 52×44 bg rgba(0, 0, 0, 0) «‹ Atrás»",
+   "mp-pick 364×71 bg rgba(0, 0, 0, 0) «Elegir Tarjeta para anotar el »",
+   "dhist 44×44 bg rgba(0, 0, 0, 0) «›»",
+   "mp-pick 364×71 bg rgba(0, 0, 0, 0) «Elegir Préstamo Popular para a»",
+   "dhist 44×44 bg rgba(0, 0, 0, 0) «›»",
+   "mp-pick 364×71 bg rgba(0, 0, 0, 0) «Elegir Carro para anotar el pa»",
+   "dhist 44×44 bg rgba(0, 0, 0, 0) «›»",
+   "pay 342×56 bg rgb(241, 179, 140) «Ya pagué»",
+   "reminders 342×52 bg rgba(255, 255, 255, 0.08) «Recordármelos en el calendario»"
+  ],
+  "inputs": [],
+  "errores": []
+ },
+ "leer-historial-base-390-dia": {
+  "n": "pays",
+  "full": true,
+  "titulo": "Historial de pagos",
+  "tituloLetra": "22px/600",
+  "dibujo": "no",
+  "desliza": false,
+  "alto": [
+   844,
+   844
+  ],
+  "fondoHoja": "color(srgb 0.146824 0.173961 0.246745)",
+  "padding": "0px 0px",
+  "textos": [
+   "17px/600 left  button.onb-back «‹ Atrás»",
+   "22px/600 left  h3.full-h «Historial de pagos»",
+   "28px/700 start  div.big «₡825,000»",
+   "15px/400 start  p.hint «Pagaste en total»",
+   "15px/400 start  span. «Bajó la deuda»",
+   "15px/500 start tab strong. «₡475,051»",
+   "15px/400 start  span. «Intereses y pólizas»",
+   "15px/500 start tab strong. «₡349,949»",
+   "17px/400 start  span. «Horas a casa»",
+   "17px/500 right  strong. «56 h»",
+   "17px/400 start  span. «Pagos anotados»",
+   "17px/500 right  strong. «5»",
+   "17px/400 left  div.name «Préstamo Popular15 de setiembre»",
+   "13px/400 left  small. «15 de setiembre»",
+   "17px/500 right  div.amt «₡165,0008 h»",
+   "13px/400 right  small. «8 h»",
+   "20px/400 left  span.chev «›»",
+   "17px/400 left  div.name «Tarjeta5 de setiembre»",
+   "13px/400 left  small. «5 de setiembre»",
+   "17px/500 right  div.amt «₡140,00014 h»",
+   "13px/400 right  small. «14 h»",
+   "20px/400 left  span.chev «›»",
+   "17px/400 left  div.name «Carro20 de agosto»",
+   "13px/400 left  small. «20 de agosto»",
+   "17px/500 right  div.amt «₡215,00013 h»",
+   "13px/400 right  small. «13 h»",
+   "20px/400 left  span.chev «›»",
+   "17px/400 left  div.name «Préstamo Popular15 de agosto»",
+   "13px/400 left  small. «15 de agosto»",
+   "17px/500 right  div.amt «₡165,0008 h»",
+   "13px/400 right  small. «8 h»",
+   "20px/400 left  span.chev «›»",
+   "17px/400 left  div.name «Tarjeta5 de agosto»",
+   "13px/400 left  small. «5 de agosto»",
+   "17px/500 right  div.amt «₡140,00013 h»",
+   "13px/400 right  small. «13 h»",
+   "20px/400 left  span.chev «›»",
+   "17px/600 left  span.dl «Deshacer el último pago»",
+   "20px/600 left  span.chev «›»"
+  ],
+  "cajas": [
+   "div#fullBar.full-bar color(srgb 0.146824 0.173961 0.246745) lum 0.00 rad 0px 390×56",
+   "i#. rgb(246, 241, 231) lum 0.88 rad 999px 197×6",
+   "i#. rgb(241, 179, 140) lum 0.53 rad 999px 143×6"
+  ],
+  "toques": [
+   "full-back 52×44 bg rgba(0, 0, 0, 0) «‹ Atrás»",
+   "dhist 342×76 bg rgba(0, 0, 0, 0) «Préstamo Popular\n15 de setiemb»",
+   "dhist 342×76 bg rgba(0, 0, 0, 0) «Tarjeta\n5 de setiembre\n₡140,00»",
+   "dhist 342×76 bg rgba(0, 0, 0, 0) «Carro\n20 de agosto\n₡215,000\n13»",
+   "dhist 342×76 bg rgba(0, 0, 0, 0) «Préstamo Popular\n15 de agosto\n»",
+   "dhist 342×75 bg rgba(0, 0, 0, 0) «Tarjeta\n5 de agosto\n₡140,000\n1»",
+   "undo-pay 342×44 bg rgba(0, 0, 0, 0) «Deshacer el último pago\n›»"
+  ],
+  "inputs": [],
+  "errores": []
+ },
+ "leer-intereses-base-390-dia": {
+  "n": "intereses",
+  "full": true,
+  "titulo": "Tus intereses",
+  "tituloLetra": "22px/600",
+  "dibujo": "no",
+  "desliza": false,
+  "alto": [
+   844,
+   844
+  ],
+  "fondoHoja": "color(srgb 0.146824 0.173961 0.246745)",
+  "padding": "0px 0px",
+  "textos": [
+   "17px/600 left  button.onb-back «‹ Atrás»",
+   "22px/600 left  h3.full-h «Tus intereses»",
+   "28px/700 start  div.big «₡331,949»",
+   "15px/400 start  p.hint «en intereses este año, de lo que anotast»",
+   "17px/400 start  span. «Tarjeta»",
+   "17px/500 right  strong. «₡47,705»",
+   "17px/400 start  span. «Préstamo Popular»",
+   "17px/500 right  strong. «₡195,044»",
+   "17px/400 start  span. «Carro»",
+   "17px/500 right  strong. «₡89,200»",
+   "12px/600 start  p.mx-lab «Con tu plan te ahorrás en intereses»",
+   "20px/700 start  div.big «₡2,340,015»",
+   "17px/400 start  span. «Con tu planterminás en 3 años y 4 meses»",
+   "13px/400 start  small.mx-sub «terminás en 3 años y 4 meses»",
+   "17px/500 right  strong. «₡4,125,247»",
+   "17px/400 start  span. «Solo el mínimoterminás en 5 años y 2 mes»",
+   "13px/400 start  small.mx-sub «terminás en 5 años y 2 meses»",
+   "17px/500 right  strong. «₡6,465,262»",
+   "13px/400 start  p.hint.int-note «Desde el 1 de noviembre hasta terminar. »"
+  ],
+  "cajas": [
+   "div#fullBar.full-bar color(srgb 0.146824 0.173961 0.246745) lum 0.00 rad 0px 390×56"
+  ],
+  "toques": [
+   "full-back 52×44 bg rgba(0, 0, 0, 0) «‹ Atrás»"
+  ],
+  "inputs": [],
+  "errores": []
+ },
+ "leer-cuotas-cuotas-390-dia": {
+  "n": "cuotas",
+  "full": true,
+  "titulo": "Tus cuotas",
+  "tituloLetra": "22px/600",
+  "dibujo": "escondido",
+  "desliza": false,
+  "alto": [
+   844,
+   844
+  ],
+  "fondoHoja": "color(srgb 0.146824 0.173961 0.246745)",
+  "padding": "0px 0px",
+  "textos": [
+   "17px/600 left  button.onb-back «‹ Atrás»",
+   "22px/600 left  h3.full-h «Tus cuotas»",
+   "12px/600 left  span.eyebrow «Al mes»",
+   "28px/700 left  span.num «₡115,000»",
+   "17px/400 left  div.name «Zapatos₡15,000 al mes · falta 1 · toca p»",
+   "13px/400 left  small. «₡15,000 al mes · falta 1 · toca pagar el»",
+   "17px/500 right  div.amt «₡15,000»",
+   "20px/400 left  span.chev «›»",
+   "17px/400 left  div.name «Lentes₡25,000 al mes · faltan 4 · toca p»",
+   "13px/400 left  small. «₡25,000 al mes · faltan 4 · toca pagar e»",
+   "17px/500 right  div.amt «₡100,000»",
+   "20px/400 left  span.chev «›»",
+   "17px/400 left  div.name «Refri₡35,000 al mes · faltan 7 · toca pa»",
+   "13px/400 left  small. «₡35,000 al mes · faltan 7 · toca pagar e»",
+   "17px/500 right  div.amt «₡245,000»",
+   "20px/400 left  span.chev «›»",
+   "17px/400 left  div.name «Celular en Gollo₡40,000 al mes · faltan »",
+   "13px/400 left  small. «₡40,000 al mes · faltan 9 · toca pagar e»",
+   "17px/500 right  div.amt «₡360,000»",
+   "20px/400 left  span.chev «›»",
+   "17px/600 center  button.btn.wide «Entendido»"
+  ],
+  "cajas": [
+   "div#fullBar.full-bar color(srgb 0.146824 0.173961 0.246745) lum 0.00 rad 0px 390×56"
+  ],
+  "toques": [
+   "full-back 52×44 bg rgba(0, 0, 0, 0) «‹ Atrás»",
+   "dhist 342×96 bg rgba(0, 0, 0, 0) «Zapatos\n₡15,000 al mes · falta»",
+   "dhist 342×96 bg rgba(0, 0, 0, 0) «Lentes\n₡25,000 al mes · faltan»",
+   "dhist 342×96 bg rgba(0, 0, 0, 0) «Refri\n₡35,000 al mes · faltan »",
+   "dhist 342×95 bg rgba(0, 0, 0, 0) «Celular en Gollo\n₡40,000 al me»",
+   "close 342×54 bg rgba(255, 255, 255, 0.08) «Entendido»"
+  ],
+  "inputs": [],
+  "errores": []
+ },
+ "leer-dia-base-390-dia": {
+  "n": "perday",
+  "full": false,
+  "titulo": "Por día",
+  "tituloLetra": "22px/600",
+  "dibujo": "escondido",
+  "desliza": false,
+  "alto": [
+   378,
+   378
+  ],
+  "fondoHoja": "rgba(37, 43, 58, 0.96)",
+  "padding": "0px 0px",
+  "textos": [
+   "22px/600 start  h3. «Por día»",
+   "12px/600 start  p.mx-lab «Redondeado»",
+   "28px/700 start  div.big.mx-day «₡1,300 por día»",
+   "17px/400 start  span. «Lo que te queda»",
+   "17px/500 right  strong. «₡41,292»",
+   "17px/400 start  span. «Entre 31 días, de un pago al siguiente»",
+   "17px/500 right  strong. «₡1,332 por día»",
+   "17px/400 start  p.body «Es un reparto parejo, no lo que tenés ho»"
+  ],
+  "cajas": [
+   "div#.sheet-handle rgba(255, 255, 255, 0.35) lum 1.00 rad 999px 40×5"
+  ],
+  "toques": [],
+  "inputs": [],
+  "errores": []
+ },
+ "leer-quincena-pro-390-dia": {
+  "n": "pfquin",
+  "full": false,
+  "titulo": "Por quincena",
+  "tituloLetra": "22px/600",
+  "dibujo": "no",
+  "desliza": false,
+  "alto": [
+   531,
+   531
+  ],
+  "fondoHoja": "rgba(37, 43, 58, 0.96)",
+  "padding": "0px 0px",
+  "textos": [
+   "22px/600 start  h3. «Por quincena»",
+   "12px/600 start  div.eyebrow «Del 1 al 15»",
+   "17px/400 start  span. «Entra»",
+   "17px/500 right  strong. «₡652,500»",
+   "17px/400 start  span. «Sale»",
+   "17px/500 right  strong. «−₡444,354»",
+   "17px/400 start  span. «Queda»",
+   "17px/500 right  strong. «₡208,146»",
+   "12px/600 start  div.eyebrow «Del 16 al fin de mes»",
+   "17px/400 start  span. «Entra»",
+   "17px/500 right  strong. «₡797,500»",
+   "17px/400 start  span. «Sale»",
+   "17px/500 right  strong. «−₡414,354»",
+   "17px/400 start  span. «Queda»",
+   "17px/500 right  strong. «₡383,146»"
+  ],
+  "cajas": [
+   "div#.sheet-handle rgba(255, 255, 255, 0.35) lum 1.00 rad 999px 40×5"
+  ],
+  "toques": [],
+  "inputs": [],
+  "errores": []
+ },
+ "leer-hasta-base-390-dia": {
+  "n": "month",
+  "full": true,
+  "titulo": "Pagos hasta el 23 de noviembre",
+  "tituloLetra": "22px/600",
+  "dibujo": "escondido",
+  "desliza": false,
+  "alto": [
+   844,
+   844
+  ],
+  "fondoHoja": "color(srgb 0.146824 0.173961 0.246745)",
+  "padding": "0px 0px",
+  "textos": [
+   "17px/600 left  button.onb-back «‹ Atrás»",
+   "22px/600 left  h3.full-h «Pagos hasta el 23 de noviembre»",
+   "12px/600 start  p.mx-lab «Por pagar»",
+   "28px/700 start  div.big «₡520,000»",
+   "15px/400 start  p.hint «Pagaste ₡0»",
+   "17px/600 start  span. «Tarjeta»",
+   "22px/400 left  button.mp-open «›»",
+   "13px/400 start  small. «5 de noviembre»",
+   "17px/500 right  span.amt «₡140,000»",
+   "13px/400 right  small. «Por pagar»",
+   "17px/600 start  span. «Préstamo Popular»",
+   "22px/400 left  button.mp-open «›»",
+   "13px/400 start  small. «15 de noviembre»",
+   "17px/500 right  span.amt «₡165,000»",
+   "13px/400 right  small. «Por pagar»",
+   "17px/600 start  span. «Carro»",
+   "22px/400 left  button.mp-open «›»",
+   "13px/400 start  small. «20 de noviembre»",
+   "17px/500 right  span.amt «₡215,000»",
+   "13px/400 right  small. «Por pagar»",
+   "17px/700 center  button.btn.wide.apricot «Ya pagué»",
+   "17px/600 center  button.btn.soft.wide «Recordármelos en el calendario»",
+   "13px/400 start  p.hint «Un recordatorio por deuda (2 días antes »"
+  ],
+  "cajas": [
+   "div#fullBar.full-bar color(srgb 0.146824 0.173961 0.246745) lum 0.00 rad 0px 390×56",
+   "button#mpPay.btn.wide.apricot rgb(241, 179, 140) lum 0.53 rad 999px 342×56"
+  ],
+  "toques": [
+   "full-back 52×44 bg rgba(0, 0, 0, 0) «‹ Atrás»",
+   "yp-pick 364×71 bg rgba(0, 0, 0, 0) «Elegir Tarjeta para anotar el »",
+   "dhist 44×44 bg rgba(0, 0, 0, 0) «›»",
+   "yp-pick 364×71 bg rgba(0, 0, 0, 0) «Elegir Préstamo Popular para a»",
+   "dhist 44×44 bg rgba(0, 0, 0, 0) «›»",
+   "yp-pick 364×71 bg rgba(0, 0, 0, 0) «Elegir Carro para anotar el pa»",
+   "dhist 44×44 bg rgba(0, 0, 0, 0) «›»",
+   "pay 342×56 bg rgb(241, 179, 140) «Ya pagué»",
+   "reminders 342×52 bg rgba(255, 255, 255, 0.08) «Recordármelos en el calendario»"
+  ],
+  "inputs": [],
+  "errores": []
+ },
+ "leer-ahorro-base-390-dia": {
+  "n": "fundlog",
+  "full": true,
+  "titulo": "Entradas y salidas",
+  "tituloLetra": "22px/600",
+  "dibujo": "escondido",
+  "desliza": false,
+  "alto": [
+   844,
+   844
+  ],
+  "fondoHoja": "color(srgb 0.146824 0.173961 0.246745)",
+  "padding": "0px 0px",
+  "textos": [
+   "17px/600 left  button.onb-back «‹ Atrás»",
+   "22px/600 left  h3.full-h «Entradas y salidas»",
+   "13px/400 start  p.hint «Lo que agregaste y lo que usaste de tu a»",
+   "12px/600 left  span.eyebrow «Lo que ya tenías»",
+   "17px/500 right  span.num «₡1,655,000»",
+   "13px/400 left  span.sub «Antes de anotar»",
+   "12px/600 left  span.eyebrow «Tenés hoy»",
+   "28px/700 left  span.num «₡1,800,000»",
+   "17px/400 start  div.name «Agregué24 de setiembre de 2026»",
+   "13px/400 start  small. «24 de setiembre de 2026»",
+   "17px/500 right  div.amt.ok «+₡60,000»",
+   "17px/400 start  div.name «Usé2 de setiembre de 2026»",
+   "13px/400 start  small. «2 de setiembre de 2026»",
+   "17px/500 right  div.amt. «−₡35,000»",
+   "17px/400 start  div.name «Agregué24 de agosto de 2026»",
+   "13px/400 start  small. «24 de agosto de 2026»",
+   "17px/500 right  div.amt.ok «+₡60,000»",
+   "17px/400 start  div.name «Agregué24 de julio de 2026»",
+   "13px/400 start  small. «24 de julio de 2026»",
+   "17px/500 right  div.amt.ok «+₡60,000»",
+   "17px/600 center  button.btn.soft.wide «Deshacer el último»"
+  ],
+  "cajas": [
+   "div#fullBar.full-bar color(srgb 0.146824 0.173961 0.246745) lum 0.00 rad 0px 390×56"
+  ],
+  "toques": [
+   "full-back 52×44 bg rgba(0, 0, 0, 0) «‹ Atrás»",
+   "fund-undo 342×52 bg rgba(255, 255, 255, 0.08) «Deshacer el último»"
+  ],
+  "inputs": [],
+  "errores": []
+ },
+ "leer-camino-base-390-dia": {
+  "n": "way",
+  "full": false,
+  "titulo": "Cuánto del camino llevás",
+  "tituloLetra": "22px/600",
+  "dibujo": "escondido",
+  "desliza": false,
+  "alto": [
+   316,
+   316
+  ],
+  "fondoHoja": "rgba(37, 43, 58, 0.96)",
+  "padding": "0px 0px",
+  "textos": [
+   "22px/600 start  h3. «Cuánto del camino llevás»",
+   "17px/400 start  p.body «₡475,051 pagados de ₡16,695,051 · 2% pag»",
+   "17px/600 start  strong. «₡475,051»",
+   "17px/600 start  strong. «₡16,695,051»",
+   "17px/400 start  span. «Semanas con pagos»",
+   "17px/500 right  strong. «5»",
+   "17px/400 start  span. «Pagos anotados»",
+   "17px/500 right  strong. «5»",
+   "13px/400 start  p.hint «Solo cuenta lo que baja tu saldo, sin in»"
+  ],
+  "cajas": [
+   "div#.sheet-handle rgba(255, 255, 255, 0.35) lum 1.00 rad 999px 40×5"
+  ],
+  "toques": [],
+  "inputs": [],
+  "errores": []
+ },
+ "leer-gastos-base-390-dia": {
+  "n": "yrlist",
+  "full": true,
+  "titulo": "Gastos del año",
+  "tituloLetra": "22px/600",
+  "dibujo": "no",
+  "desliza": false,
+  "alto": [
+   844,
+   844
+  ],
+  "fondoHoja": "color(srgb 0.146824 0.173961 0.246745)",
+  "padding": "0px 0px",
+  "textos": [
+   "17px/600 left  button.onb-back «‹ Atrás»",
+   "22px/600 left  h3.full-h «Gastos del año»",
+   "17px/400 left  div.name «Ritevemarzo»",
+   "13px/400 left  small. «marzo»",
+   "17px/500 right  div.amt «₡14,500₡1,208 al mes»",
+   "13px/400 right  small. «₡1,208 al mes»",
+   "20px/400 left  span.chev «›»",
+   "17px/400 left  div.name «Marchamodiciembre»",
+   "13px/400 left  small. «diciembre»",
+   "17px/500 right  div.amt «₡210,000₡17,500 al mes»",
+   "13px/400 right  small. «₡17,500 al mes»",
+   "20px/400 left  span.chev «›»",
+   "17px/400 left  div.name «Regalos de diciembrediciembre»",
+   "13px/400 left  small. «diciembre»",
+   "17px/500 right  div.amt «₡120,000₡10,000 al mes»",
+   "13px/400 right  small. «₡10,000 al mes»",
+   "20px/400 left  span.chev «›»"
+  ],
+  "cajas": [
+   "div#fullBar.full-bar color(srgb 0.146824 0.173961 0.246745) lum 0.00 rad 0px 390×56"
+  ],
+  "toques": [
+   "full-back 52×44 bg rgba(0, 0, 0, 0) «‹ Atrás»",
+   "yearly-view 342×76 bg rgba(0, 0, 0, 0) «Riteve\nmarzo\n₡14,500\n₡1,208 al»",
+   "yearly-view 342×76 bg rgba(0, 0, 0, 0) «Marchamo\ndiciembre\n₡210,000\n₡1»",
+   "yearly-view 342×75 bg rgba(0, 0, 0, 0) «Regalos de diciembre\ndiciembre»"
+  ],
+  "inputs": [],
+  "errores": []
+ }
+}

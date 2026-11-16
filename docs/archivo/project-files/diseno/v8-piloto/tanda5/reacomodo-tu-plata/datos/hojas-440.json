@@ -1,0 +1,21 @@
+{
+ "cuenta": {
+  "hojas-fuera": {
+   "si": 24,
+   "total": 24
+  },
+  "hojas-toques-44": {
+   "si": 24,
+   "total": 24
+  },
+  "hojas-espacio-8px": {
+   "si": 24,
+   "total": 24
+  },
+  "hojas-consola": {
+   "si": 2,
+   "total": 2
+  }
+ },
+ "fallas": []
+}

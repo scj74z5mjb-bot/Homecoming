@@ -1,0 +1,3487 @@
+{
+ "conf": "base",
+ "sondas": 373,
+ "hojas": [
+  {
+   "clave": "|Ya pagué",
+   "tab": "today",
+   "camino": [
+    "Ya pagué"
+   ]
+  },
+  {
+   "clave": "month|Pagos de este mes",
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes"
+   ]
+  },
+  {
+   "clave": "|Anotar un pago extra",
+   "tab": "today",
+   "camino": [
+    "Anotar un pago extra"
+   ]
+  },
+  {
+   "clave": "total|Lo que debés, deuda por deuda",
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda"
+   ]
+  },
+  {
+   "clave": "ing|Lo que te llega al mes",
+   "tab": "today",
+   "camino": [
+    "Lo que te llega al mes"
+   ]
+  },
+  {
+   "clave": "hist|Tarjeta",
+   "tab": "debts",
+   "camino": [
+    "Tarjeta"
+   ]
+  },
+  {
+   "clave": "hist|Préstamo Popular",
+   "tab": "debts",
+   "camino": [
+    "Préstamo Popular"
+   ]
+  },
+  {
+   "clave": "hist|Carro",
+   "tab": "debts",
+   "camino": [
+    "Carro"
+   ]
+  },
+  {
+   "clave": "debt|Nueva deuda",
+   "tab": "debts",
+   "camino": [
+    "Nueva deuda"
+   ]
+  },
+  {
+   "clave": "|Cuánto pago al mes",
+   "tab": "debts",
+   "camino": [
+    "Cuánto pago al mes"
+   ]
+  },
+  {
+   "clave": "whatif|¿Y si…?",
+   "tab": "debts",
+   "camino": [
+    "¿Y si…?"
+   ]
+  },
+  {
+   "clave": "perday|Por día",
+   "tab": "savings",
+   "camino": [
+    "Por día"
+   ]
+  },
+  {
+   "clave": "set|Día de pago",
+   "tab": "savings",
+   "camino": [
+    "Día de pago"
+   ]
+  },
+  {
+   "clave": "|Lo que te llega al mes",
+   "tab": "savings",
+   "camino": [
+    "Lo que te llega al mes"
+   ]
+  },
+  {
+   "clave": "|Lo básico",
+   "tab": "savings",
+   "camino": [
+    "Lo básico"
+   ]
+  },
+  {
+   "clave": "yrlist|Gastos del año",
+   "tab": "savings",
+   "camino": [
+    "Gastos del año"
+   ]
+  },
+  {
+   "clave": "|Gasto del año",
+   "tab": "savings",
+   "camino": [
+    "Gasto del año"
+   ]
+  },
+  {
+   "clave": "pfhand|Anotar a mano",
+   "tab": "savings",
+   "camino": [
+    "Anotar a mano"
+   ]
+  },
+  {
+   "clave": "pro|Presupuesto PRO",
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO"
+   ]
+  },
+  {
+   "clave": "way|Cuánto del camino llevás",
+   "tab": "progress",
+   "camino": [
+    "Cuánto del camino llevás"
+   ]
+  },
+  {
+   "clave": "intereses|Tus intereses",
+   "tab": "progress",
+   "camino": [
+    "Tus intereses"
+   ]
+  },
+  {
+   "clave": "|Agregué a mi ahorro",
+   "tab": "progress",
+   "camino": [
+    "Agregué a mi ahorro"
+   ]
+  },
+  {
+   "clave": "|Usé mi ahorro",
+   "tab": "progress",
+   "camino": [
+    "Usé mi ahorro"
+   ]
+  },
+  {
+   "clave": "savnext|Siguiente paso: tres meses",
+   "tab": "progress",
+   "camino": [
+    "Siguiente paso: tres meses"
+   ]
+  },
+  {
+   "clave": "fundlog|Entradas y salidas",
+   "tab": "progress",
+   "camino": [
+    "Entradas y salidas"
+   ]
+  },
+  {
+   "clave": "ahorrar|¿Querés ahorrar? Acá te ayudo",
+   "tab": "progress",
+   "camino": [
+    "¿Querés ahorrar? Acá te ayudo"
+   ]
+  },
+  {
+   "clave": "album|Tu álbum",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum"
+   ]
+  },
+  {
+   "clave": "pays|Historial de pagos",
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos"
+   ]
+  },
+  {
+   "clave": "month>hist|Tarjeta",
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta"
+   ]
+  },
+  {
+   "clave": "month>hist|Préstamo Popular",
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Préstamo Popular"
+   ]
+  },
+  {
+   "clave": "month>hist|Carro",
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Carro"
+   ]
+  },
+  {
+   "clave": "month>|Ya pagué",
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Ya pagué"
+   ]
+  },
+  {
+   "clave": "total>hist|Carro",
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Carro"
+   ]
+  },
+  {
+   "clave": "total>hist|Préstamo Popular",
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Préstamo Popular"
+   ]
+  },
+  {
+   "clave": "total>hist|Tarjeta",
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Tarjeta"
+   ]
+  },
+  {
+   "clave": "hist>debt|Deuda",
+   "tab": "debts",
+   "camino": [
+    "Tarjeta",
+    "Deuda"
+   ]
+  },
+  {
+   "clave": "hist>dcol|Color de Tarjeta",
+   "tab": "debts",
+   "camino": [
+    "Tarjeta",
+    "Color de Tarjeta"
+   ]
+  },
+  {
+   "clave": "hist>dcol|Color de Préstamo Popular",
+   "tab": "debts",
+   "camino": [
+    "Préstamo Popular",
+    "Color de Préstamo Popular"
+   ]
+  },
+  {
+   "clave": "hist>dcol|Color de Carro",
+   "tab": "debts",
+   "camino": [
+    "Carro",
+    "Color de Carro"
+   ]
+  },
+  {
+   "clave": "yrlist>yv|Riteve",
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve"
+   ]
+  },
+  {
+   "clave": "yrlist>yv|Marchamo",
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Marchamo"
+   ]
+  },
+  {
+   "clave": "yrlist>yv|Regalos de diciembre",
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Regalos de diciembre"
+   ]
+  },
+  {
+   "clave": "bgsplit|Cuánto va a cada grupo",
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo"
+   ]
+  },
+  {
+   "clave": "ahorrar>|Agregué a mi ahorro",
+   "tab": "progress",
+   "camino": [
+    "¿Querés ahorrar? Acá te ayudo",
+    "Agregué a mi ahorro"
+   ]
+  },
+  {
+   "clave": "album>|Tu plan armado",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Tu plan armado"
+   ]
+  },
+  {
+   "clave": "album>|Tus gastos en orden",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Tus gastos en orden"
+   ]
+  },
+  {
+   "clave": "album>|Primer pago anotado",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Primer pago anotado"
+   ]
+  },
+  {
+   "clave": "album>|Un mes al día",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Un mes al día"
+   ]
+  },
+  {
+   "clave": "album>|Dos meses al día",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Dos meses al día"
+   ]
+  },
+  {
+   "clave": "album>|Tres meses al día",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Tres meses al día"
+   ]
+  },
+  {
+   "clave": "album>|Medio año al día",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Medio año al día"
+   ]
+  },
+  {
+   "clave": "album>|Un año al día",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Un año al día"
+   ]
+  },
+  {
+   "clave": "album>|Primer ahorro",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Primer ahorro"
+   ]
+  },
+  {
+   "clave": "album>|Un mes de ahorro",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Un mes de ahorro"
+   ]
+  },
+  {
+   "clave": "album>|Dos meses de ahorro",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Dos meses de ahorro"
+   ]
+  },
+  {
+   "clave": "album>|Tres meses de ahorro",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Tres meses de ahorro"
+   ]
+  },
+  {
+   "clave": "album>|Primer pago extra",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Primer pago extra"
+   ]
+  },
+  {
+   "clave": "album>|Cinco pagos extra",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Cinco pagos extra"
+   ]
+  },
+  {
+   "clave": "album>|Una jornada completa",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Una jornada completa"
+   ]
+  },
+  {
+   "clave": "album>|Una semana de trabajo",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Una semana de trabajo"
+   ]
+  },
+  {
+   "clave": "album>|Un mes de trabajo",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Un mes de trabajo"
+   ]
+  },
+  {
+   "clave": "album>|Dos meses",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Dos meses"
+   ]
+  },
+  {
+   "clave": "album>|Un trimestre",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Un trimestre"
+   ]
+  },
+  {
+   "clave": "album>|Medio año",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Medio año"
+   ]
+  },
+  {
+   "clave": "album>|Un año entero",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Un año entero"
+   ]
+  },
+  {
+   "clave": "album>|Una deuda menos",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Una deuda menos"
+   ]
+  },
+  {
+   "clave": "album>|Llegaste a casa",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Llegaste a casa"
+   ]
+  },
+  {
+   "clave": "album>|Sorpresa",
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Sorpresa"
+   ]
+  },
+  {
+   "clave": "pays>hist|Préstamo Popular",
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Préstamo Popular"
+   ]
+  },
+  {
+   "clave": "pays>hist|Tarjeta",
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Tarjeta"
+   ]
+  },
+  {
+   "clave": "pays>hist|Carro",
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Carro"
+   ]
+  },
+  {
+   "clave": "month>hist>debt|Deuda",
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Deuda"
+   ]
+  },
+  {
+   "clave": "month>hist>dcol|Color de Tarjeta",
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Color de Tarjeta"
+   ]
+  },
+  {
+   "clave": "month>hist>dcol|Color de Préstamo Popular",
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Préstamo Popular",
+    "Color de Préstamo Popular"
+   ]
+  },
+  {
+   "clave": "month>hist>dcol|Color de Carro",
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Carro",
+    "Color de Carro"
+   ]
+  },
+  {
+   "clave": "total>hist>debt|Deuda",
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Carro",
+    "Deuda"
+   ]
+  },
+  {
+   "clave": "total>hist>dcol|Color de Carro",
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Carro",
+    "Color de Carro"
+   ]
+  },
+  {
+   "clave": "total>hist>dcol|Color de Préstamo Popular",
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Préstamo Popular",
+    "Color de Préstamo Popular"
+   ]
+  },
+  {
+   "clave": "total>hist>dcol|Color de Tarjeta",
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Tarjeta",
+    "Color de Tarjeta"
+   ]
+  },
+  {
+   "clave": "yrlist>yv>|Gasto del año",
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve",
+    "Gasto del año"
+   ]
+  },
+  {
+   "clave": "bgsplit>bgc|Color y emoji de Casa",
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa"
+   ]
+  },
+  {
+   "clave": "bgsplit>bgc|Color y emoji de Comida",
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida"
+   ]
+  },
+  {
+   "clave": "bgsplit>bgc|Color y emoji de Pasajes o gasolina",
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina"
+   ]
+  },
+  {
+   "clave": "bgsplit>bgc|Color y emoji de Familia y salud",
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud"
+   ]
+  },
+  {
+   "clave": "bgsplit>bgc|Color y emoji de Gustitos",
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos"
+   ]
+  },
+  {
+   "clave": "pays>hist>debt|Deuda",
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Préstamo Popular",
+    "Deuda"
+   ]
+  },
+  {
+   "clave": "pays>hist>dcol|Color de Préstamo Popular",
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Préstamo Popular",
+    "Color de Préstamo Popular"
+   ]
+  },
+  {
+   "clave": "pays>hist>dcol|Color de Tarjeta",
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Tarjeta",
+    "Color de Tarjeta"
+   ]
+  },
+  {
+   "clave": "pays>hist>dcol|Color de Carro",
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Carro",
+    "Color de Carro"
+   ]
+  }
+ ],
+ "aristas": [
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Abrir Tarjeta"
+   ],
+   "antes": [
+    "month"
+   ],
+   "antesTit": "Pagos de este mes",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Abrir Préstamo Popular"
+   ],
+   "antes": [
+    "month"
+   ],
+   "antesTit": "Pagos de este mes",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Préstamo Popular",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Abrir Carro"
+   ],
+   "antes": [
+    "month"
+   ],
+   "antesTit": "Pagos de este mes",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Carro",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Ya pagué"
+   ],
+   "antes": [
+    "month"
+   ],
+   "antesTit": "Pagos de este mes",
+   "antesFull": true,
+   "despues": [
+    "month",
+    ""
+   ],
+   "tit": "Ya pagué",
+   "full": false,
+   "accion": "pay"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Carro 57% de lo que debés · tasa 11.5% al año ₡9,200,000 ›"
+   ],
+   "antes": [
+    "total"
+   ],
+   "antesTit": "Lo que debés, deuda por deuda",
+   "antesFull": true,
+   "despues": [
+    "total",
+    "hist"
+   ],
+   "tit": "Carro",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Préstamo Popular 39% de lo que debés · tasa 18% al año ₡6,40"
+   ],
+   "antes": [
+    "total"
+   ],
+   "antesTit": "Lo que debés, deuda por deuda",
+   "antesFull": true,
+   "despues": [
+    "total",
+    "hist"
+   ],
+   "tit": "Préstamo Popular",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Tarjeta 4% de lo que debés · tasa 36% al año ₡620,000 ›"
+   ],
+   "antes": [
+    "total"
+   ],
+   "antesTit": "Lo que debés, deuda por deuda",
+   "antesFull": true,
+   "despues": [
+    "total",
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "Tarjeta",
+    "Cambiar"
+   ],
+   "antes": [
+    "hist"
+   ],
+   "antesTit": "Tarjeta",
+   "antesFull": true,
+   "despues": [
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "Tarjeta",
+    "Color Azul ›"
+   ],
+   "antes": [
+    "hist"
+   ],
+   "antesTit": "Tarjeta",
+   "antesFull": true,
+   "despues": [
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Tarjeta",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "Préstamo Popular",
+    "Cambiar"
+   ],
+   "antes": [
+    "hist"
+   ],
+   "antesTit": "Préstamo Popular",
+   "antesFull": true,
+   "despues": [
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "Préstamo Popular",
+    "Color Naranja ›"
+   ],
+   "antes": [
+    "hist"
+   ],
+   "antesTit": "Préstamo Popular",
+   "antesFull": true,
+   "despues": [
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Préstamo Popular",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "Carro",
+    "Cambiar"
+   ],
+   "antes": [
+    "hist"
+   ],
+   "antesTit": "Carro",
+   "antesFull": true,
+   "despues": [
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "Carro",
+    "Color Turquesa ›"
+   ],
+   "antes": [
+    "hist"
+   ],
+   "antesTit": "Carro",
+   "antesFull": true,
+   "despues": [
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Carro",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "¿Y si…?",
+    "Pongo un pago extra"
+   ],
+   "antes": [
+    "whatif"
+   ],
+   "antesTit": "¿Y si…?",
+   "antesFull": true,
+   "despues": [
+    "whatif"
+   ],
+   "tit": "¿Y si…?",
+   "full": true,
+   "accion": "whatif"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "¿Y si…?",
+    "Me entra más"
+   ],
+   "antes": [
+    "whatif"
+   ],
+   "antesTit": "¿Y si…?",
+   "antesFull": true,
+   "despues": [
+    "whatif"
+   ],
+   "tit": "¿Y si…?",
+   "full": true,
+   "accion": "whatif"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "¿Y si…?",
+    "Gasto sorpresa"
+   ],
+   "antes": [
+    "whatif"
+   ],
+   "antesTit": "¿Y si…?",
+   "antesFull": true,
+   "despues": [
+    "whatif"
+   ],
+   "tit": "¿Y si…?",
+   "full": true,
+   "accion": "whatif"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "¿Y si…?",
+    "Sin ingreso"
+   ],
+   "antes": [
+    "whatif"
+   ],
+   "antesTit": "¿Y si…?",
+   "antesFull": true,
+   "despues": [
+    "whatif"
+   ],
+   "tit": "¿Y si…?",
+   "full": true,
+   "accion": "whatif"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Lo que te llega al mes",
+    "Cambiar"
+   ],
+   "antes": [
+    ""
+   ],
+   "antesTit": "Lo que te llega al mes",
+   "antesFull": false,
+   "despues": [
+    "ing"
+   ],
+   "tit": "Lo que te llega al mes",
+   "full": true,
+   "accion": "ing-edit"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Lo básico",
+    "Presupuesto por grupo ›"
+   ],
+   "antes": [
+    ""
+   ],
+   "antesTit": "Lo básico",
+   "antesFull": false,
+   "despues": [
+    "pro"
+   ],
+   "tit": "Presupuesto PRO",
+   "full": true,
+   "accion": "pf-pro"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve marzo ₡14,500 ₡1,208 al mes ›"
+   ],
+   "antes": [
+    "yrlist"
+   ],
+   "antesTit": "Gastos del año",
+   "antesFull": true,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Riteve",
+   "full": false,
+   "accion": "yearly-view"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Marchamo diciembre ₡210,000 ₡17,500 al mes ›"
+   ],
+   "antes": [
+    "yrlist"
+   ],
+   "antesTit": "Gastos del año",
+   "antesFull": true,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Marchamo",
+   "full": false,
+   "accion": "yearly-view"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Regalos de diciembre diciembre ₡120,000 ₡10,000 al mes ›"
+   ],
+   "antes": [
+    "yrlist"
+   ],
+   "antesTit": "Gastos del año",
+   "antesFull": true,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Regalos de diciembre",
+   "full": false,
+   "accion": "yearly-view"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "¿Querés ahorrar? Acá te ayudo",
+    "Agregué"
+   ],
+   "antes": [
+    "ahorrar"
+   ],
+   "antesTit": "¿Querés ahorrar? Acá te ayudo",
+   "antesFull": false,
+   "despues": [
+    "ahorrar",
+    ""
+   ],
+   "tit": "Agregué a mi ahorro",
+   "full": false,
+   "accion": "fund"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver de cerca el sticker «Tu plan armado»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Tu plan armado",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver de cerca el sticker «Tus gastos en orden»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Tus gastos en orden",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver de cerca el sticker «Primer pago anotado»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Primer pago anotado",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Un mes al día»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Un mes al día",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Dos meses al día»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Dos meses al día",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Tres meses al día»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Tres meses al día",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Medio año al día»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Medio año al día",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Un año al día»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Un año al día",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver de cerca el sticker «Primer ahorro»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Primer ahorro",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver de cerca el sticker «Un mes de ahorro»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Un mes de ahorro",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver de cerca el sticker «Dos meses de ahorro»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Dos meses de ahorro",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Tres meses de ahorro»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Tres meses de ahorro",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Primer pago extra»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Primer pago extra",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Cinco pagos extra»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Cinco pagos extra",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver de cerca el sticker «Una jornada completa»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Una jornada completa",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver de cerca el sticker «Una semana de trabajo»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Una semana de trabajo",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Un mes de trabajo»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Un mes de trabajo",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Dos meses»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Dos meses",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Un trimestre»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Un trimestre",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Medio año»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Medio año",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Un año entero»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Un año entero",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Una deuda menos»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Una deuda menos",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Llegaste a casa»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Llegaste a casa",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Sorpresa»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Sorpresa",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Sorpresa»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Sorpresa",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Tu álbum",
+    "Ver cómo se gana «Sorpresa»"
+   ],
+   "antes": [
+    "album"
+   ],
+   "antesTit": "Tu álbum",
+   "antesFull": true,
+   "despues": [
+    "album",
+    ""
+   ],
+   "tit": "Sorpresa",
+   "full": false,
+   "accion": "stk-zoom"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Préstamo Popular 15 de setiembre ₡165,000 8 h ›"
+   ],
+   "antes": [
+    "pays"
+   ],
+   "antesTit": "Historial de pagos",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist"
+   ],
+   "tit": "Préstamo Popular",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Tarjeta 5 de setiembre ₡140,000 14 h ›"
+   ],
+   "antes": [
+    "pays"
+   ],
+   "antesTit": "Historial de pagos",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Carro 20 de agosto ₡215,000 13 h ›"
+   ],
+   "antes": [
+    "pays"
+   ],
+   "antesTit": "Historial de pagos",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist"
+   ],
+   "tit": "Carro",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Préstamo Popular 15 de agosto ₡165,000 8 h ›"
+   ],
+   "antes": [
+    "pays"
+   ],
+   "antesTit": "Historial de pagos",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist"
+   ],
+   "tit": "Préstamo Popular",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Tarjeta 5 de agosto ₡140,000 13 h ›"
+   ],
+   "antes": [
+    "pays"
+   ],
+   "antesTit": "Historial de pagos",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Cambiar"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Tarjeta",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Color Azul ›"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Tarjeta",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Tarjeta",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Préstamo Popular",
+    "Cambiar"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Préstamo Popular",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Préstamo Popular",
+    "Color Naranja ›"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Préstamo Popular",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Préstamo Popular",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Carro",
+    "Cambiar"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Carro",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Carro",
+    "Color Turquesa ›"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Carro",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Carro",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Ya pagué",
+    "Anotar el pago"
+   ],
+   "antes": [
+    ""
+   ],
+   "antesTit": "Ya pagué",
+   "antesFull": false,
+   "despues": [
+    "month"
+   ],
+   "tit": "Pagos de este mes",
+   "full": true,
+   "accion": "pay-confirm"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Carro",
+    "Cambiar"
+   ],
+   "antes": [
+    "total",
+    "hist"
+   ],
+   "antesTit": "Carro",
+   "antesFull": true,
+   "despues": [
+    "total",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Carro",
+    "Color Turquesa ›"
+   ],
+   "antes": [
+    "total",
+    "hist"
+   ],
+   "antesTit": "Carro",
+   "antesFull": true,
+   "despues": [
+    "total",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Carro",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Préstamo Popular",
+    "Cambiar"
+   ],
+   "antes": [
+    "total",
+    "hist"
+   ],
+   "antesTit": "Préstamo Popular",
+   "antesFull": true,
+   "despues": [
+    "total",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Préstamo Popular",
+    "Color Naranja ›"
+   ],
+   "antes": [
+    "total",
+    "hist"
+   ],
+   "antesTit": "Préstamo Popular",
+   "antesFull": true,
+   "despues": [
+    "total",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Préstamo Popular",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Tarjeta",
+    "Cambiar"
+   ],
+   "antes": [
+    "total",
+    "hist"
+   ],
+   "antesTit": "Tarjeta",
+   "antesFull": true,
+   "despues": [
+    "total",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Tarjeta",
+    "Color Azul ›"
+   ],
+   "antes": [
+    "total",
+    "hist"
+   ],
+   "antesTit": "Tarjeta",
+   "antesFull": true,
+   "despues": [
+    "total",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Tarjeta",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "Tarjeta",
+    "Deuda",
+    "Guardar"
+   ],
+   "antes": [
+    "debt"
+   ],
+   "antesTit": "Deuda",
+   "antesFull": true,
+   "despues": [
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "debt-save"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "Tarjeta",
+    "Color de Tarjeta",
+    "Listo"
+   ],
+   "antes": [
+    "dcol"
+   ],
+   "antesTit": "Color de Tarjeta",
+   "antesFull": false,
+   "despues": [
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "Préstamo Popular",
+    "Color de Préstamo Popular",
+    "Listo"
+   ],
+   "antes": [
+    "dcol"
+   ],
+   "antesTit": "Color de Préstamo Popular",
+   "antesFull": false,
+   "despues": [
+    "hist"
+   ],
+   "tit": "Préstamo Popular",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "Carro",
+    "Color de Carro",
+    "Listo"
+   ],
+   "antes": [
+    "dcol"
+   ],
+   "antesTit": "Color de Carro",
+   "antesFull": false,
+   "despues": [
+    "hist"
+   ],
+   "tit": "Carro",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve",
+    "Cambiar"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Riteve",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv",
+    ""
+   ],
+   "tit": "Gasto del año",
+   "full": false,
+   "accion": "yearly"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve",
+    "Ya lo pagué"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Riteve",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Riteve",
+   "full": false,
+   "accion": "yearly-paid"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Marchamo",
+    "Cambiar"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Marchamo",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv",
+    ""
+   ],
+   "tit": "Gasto del año",
+   "full": false,
+   "accion": "yearly"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Marchamo",
+    "Ya lo pagué"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Marchamo",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Marchamo",
+   "full": false,
+   "accion": "yearly-paid"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Regalos de diciembre",
+    "Cambiar"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Regalos de diciembre",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv",
+    ""
+   ],
+   "tit": "Gasto del año",
+   "full": false,
+   "accion": "yearly"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Regalos de diciembre",
+    "Ya lo pagué"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Regalos de diciembre",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Regalos de diciembre",
+   "full": false,
+   "accion": "yearly-paid"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa"
+   ],
+   "antes": [
+    "bgsplit"
+   ],
+   "antesTit": "Cuánto va a cada grupo",
+   "antesFull": true,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-color"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida"
+   ],
+   "antes": [
+    "bgsplit"
+   ],
+   "antesTit": "Cuánto va a cada grupo",
+   "antesFull": true,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-color"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina"
+   ],
+   "antes": [
+    "bgsplit"
+   ],
+   "antesTit": "Cuánto va a cada grupo",
+   "antesFull": true,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-color"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud"
+   ],
+   "antes": [
+    "bgsplit"
+   ],
+   "antesTit": "Cuánto va a cada grupo",
+   "antesFull": true,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-color"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos"
+   ],
+   "antes": [
+    "bgsplit"
+   ],
+   "antesTit": "Cuánto va a cada grupo",
+   "antesFull": true,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-color"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Préstamo Popular",
+    "Cambiar"
+   ],
+   "antes": [
+    "pays",
+    "hist"
+   ],
+   "antesTit": "Préstamo Popular",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Préstamo Popular",
+    "Color Naranja ›"
+   ],
+   "antes": [
+    "pays",
+    "hist"
+   ],
+   "antesTit": "Préstamo Popular",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Préstamo Popular",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Tarjeta",
+    "Cambiar"
+   ],
+   "antes": [
+    "pays",
+    "hist"
+   ],
+   "antesTit": "Tarjeta",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Tarjeta",
+    "Color Azul ›"
+   ],
+   "antes": [
+    "pays",
+    "hist"
+   ],
+   "antesTit": "Tarjeta",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Tarjeta",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Carro",
+    "Cambiar"
+   ],
+   "antes": [
+    "pays",
+    "hist"
+   ],
+   "antesTit": "Carro",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Carro",
+    "Color Turquesa ›"
+   ],
+   "antes": [
+    "pays",
+    "hist"
+   ],
+   "antesTit": "Carro",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Carro",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Deuda",
+    "Guardar"
+   ],
+   "antes": [
+    "month",
+    "debt"
+   ],
+   "antesTit": "Deuda",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "debt-save"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Color de Tarjeta",
+    "Listo"
+   ],
+   "antes": [
+    "month",
+    "dcol"
+   ],
+   "antesTit": "Color de Tarjeta",
+   "antesFull": false,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Préstamo Popular",
+    "Color de Préstamo Popular",
+    "Listo"
+   ],
+   "antes": [
+    "month",
+    "dcol"
+   ],
+   "antesTit": "Color de Préstamo Popular",
+   "antesFull": false,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Préstamo Popular",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Carro",
+    "Color de Carro",
+    "Listo"
+   ],
+   "antes": [
+    "month",
+    "dcol"
+   ],
+   "antesTit": "Color de Carro",
+   "antesFull": false,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Carro",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Carro",
+    "Deuda",
+    "Guardar"
+   ],
+   "antes": [
+    "total",
+    "debt"
+   ],
+   "antesTit": "Deuda",
+   "antesFull": true,
+   "despues": [
+    "total",
+    "hist"
+   ],
+   "tit": "Carro",
+   "full": true,
+   "accion": "debt-save"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Carro",
+    "Color de Carro",
+    "Listo"
+   ],
+   "antes": [
+    "total",
+    "dcol"
+   ],
+   "antesTit": "Color de Carro",
+   "antesFull": false,
+   "despues": [
+    "total",
+    "hist"
+   ],
+   "tit": "Carro",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Préstamo Popular",
+    "Color de Préstamo Popular",
+    "Listo"
+   ],
+   "antes": [
+    "total",
+    "dcol"
+   ],
+   "antesTit": "Color de Préstamo Popular",
+   "antesFull": false,
+   "despues": [
+    "total",
+    "hist"
+   ],
+   "tit": "Préstamo Popular",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Tarjeta",
+    "Color de Tarjeta",
+    "Listo"
+   ],
+   "antes": [
+    "total",
+    "dcol"
+   ],
+   "antesTit": "Color de Tarjeta",
+   "antesFull": false,
+   "despues": [
+    "total",
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve",
+    "Gasto del año",
+    "Guardar"
+   ],
+   "antes": [
+    "yrlist",
+    ""
+   ],
+   "antesTit": "Gasto del año",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Riteve",
+   "full": false,
+   "accion": "yearly-save"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "? Dorado"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "? Verde en Comida en Comida"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "? Celeste en Pasajes o gasolina en Pasajes o gasolina"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "? Rosado en Familia y salud en Familia y salud"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "? Violeta en Gustitos en Gustitos"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "Listo"
+   ],
+   "antes": [
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit"
+   ],
+   "tit": "Cuánto va a cada grupo",
+   "full": true,
+   "accion": "bg-c-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "? Dorado en Casa en Casa"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "? Verde"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "? Celeste en Pasajes o gasolina en Pasajes o gasolina"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "? Rosado en Familia y salud en Familia y salud"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "? Violeta en Gustitos en Gustitos"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "Listo"
+   ],
+   "antes": [
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit"
+   ],
+   "tit": "Cuánto va a cada grupo",
+   "full": true,
+   "accion": "bg-c-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "? Dorado en Casa en Casa"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "? Verde en Comida en Comida"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "? Celeste"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "? Rosado en Familia y salud en Familia y salud"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "? Violeta en Gustitos en Gustitos"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "Listo"
+   ],
+   "antes": [
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit"
+   ],
+   "tit": "Cuánto va a cada grupo",
+   "full": true,
+   "accion": "bg-c-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "? Dorado en Casa en Casa"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "? Verde en Comida en Comida"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "? Celeste en Pasajes o gasolina en Pasajes o gasolina"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "? Rosado"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "? Violeta en Gustitos en Gustitos"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "Listo"
+   ],
+   "antes": [
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit"
+   ],
+   "tit": "Cuánto va a cada grupo",
+   "full": true,
+   "accion": "bg-c-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "? Dorado en Casa en Casa"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "? Verde en Comida en Comida"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "? Celeste en Pasajes o gasolina en Pasajes o gasolina"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "? Rosado en Familia y salud en Familia y salud"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "? Violeta"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO",
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "Listo"
+   ],
+   "antes": [
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit"
+   ],
+   "tit": "Cuánto va a cada grupo",
+   "full": true,
+   "accion": "bg-c-ok"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Préstamo Popular",
+    "Deuda",
+    "Guardar"
+   ],
+   "antes": [
+    "pays",
+    "debt"
+   ],
+   "antesTit": "Deuda",
+   "antesFull": true,
+   "despues": [
+    "pays",
+    "hist"
+   ],
+   "tit": "Préstamo Popular",
+   "full": true,
+   "accion": "debt-save"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Préstamo Popular",
+    "Color de Préstamo Popular",
+    "Listo"
+   ],
+   "antes": [
+    "pays",
+    "dcol"
+   ],
+   "antesTit": "Color de Préstamo Popular",
+   "antesFull": false,
+   "despues": [
+    "pays",
+    "hist"
+   ],
+   "tit": "Préstamo Popular",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Tarjeta",
+    "Color de Tarjeta",
+    "Listo"
+   ],
+   "antes": [
+    "pays",
+    "dcol"
+   ],
+   "antesTit": "Color de Tarjeta",
+   "antesFull": false,
+   "despues": [
+    "pays",
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Carro",
+    "Color de Carro",
+    "Listo"
+   ],
+   "antes": [
+    "pays",
+    "dcol"
+   ],
+   "antesTit": "Color de Carro",
+   "antesFull": false,
+   "despues": [
+    "pays",
+    "hist"
+   ],
+   "tit": "Carro",
+   "full": true,
+   "accion": "dc-ok"
+  }
+ ],
+ "confirmaciones": [
+  {
+   "tab": "progress",
+   "camino": [
+    "Entradas y salidas",
+    "Deshacer el último"
+   ],
+   "hojas": [
+    "fundlog"
+   ],
+   "full": true,
+   "tit": "Entradas y salidas",
+   "msg": "¿Deshacer +₡60,000? El ahorro vuelve a como estaba.",
+   "accion": "fund-undo"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Deshacer el último pago ›"
+   ],
+   "hojas": [
+    "pays"
+   ],
+   "full": true,
+   "tit": "Historial de pagos",
+   "msg": "¿Deshacer el último pago de ₡140,000? El saldo vuelve a como estaba.",
+   "accion": "undo-pay"
+  },
+  {
+   "tab": "debts",
+   "camino": [
+    "Tarjeta",
+    "Deuda",
+    "Quitar de mi plan"
+   ],
+   "hojas": [
+    "hist",
+    "debt"
+   ],
+   "full": true,
+   "tit": "Deuda",
+   "msg": "¿Quitar Tarjeta de tu plan? No anota ningún pago.",
+   "accion": "debt-remove"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Deuda",
+    "Quitar de mi plan"
+   ],
+   "hojas": [
+    "month",
+    "hist",
+    "debt"
+   ],
+   "full": true,
+   "tit": "Deuda",
+   "msg": "¿Quitar Tarjeta de tu plan? No anota ningún pago.",
+   "accion": "debt-remove"
+  },
+  {
+   "tab": "today",
+   "camino": [
+    "Lo que debés, deuda por deuda",
+    "Carro",
+    "Deuda",
+    "Quitar de mi plan"
+   ],
+   "hojas": [
+    "total",
+    "hist",
+    "debt"
+   ],
+   "full": true,
+   "tit": "Deuda",
+   "msg": "¿Quitar Carro de tu plan? No anota ningún pago.",
+   "accion": "debt-remove"
+  },
+  {
+   "tab": "progress",
+   "camino": [
+    "Historial de pagos",
+    "Préstamo Popular",
+    "Deuda",
+    "Quitar de mi plan"
+   ],
+   "hojas": [
+    "pays",
+    "hist",
+    "debt"
+   ],
+   "full": true,
+   "tit": "Deuda",
+   "msg": "¿Quitar Préstamo Popular de tu plan? No anota ningún pago.",
+   "accion": "debt-remove"
+  }
+ ],
+ "errores": []
+}

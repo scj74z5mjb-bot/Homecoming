@@ -1,0 +1,10916 @@
+{
+ "falla": 8,
+ "total": 588,
+ "bien": 534,
+ "porTipo": {
+  "normal": [
+   336,
+   384
+  ],
+  "reducido": [
+   42,
+   48
+  ],
+  "salida": [
+   72,
+   72
+  ],
+  "atras": [
+   48,
+   48
+  ],
+  "siguiente": [
+   12,
+   12
+  ],
+  "viaje": [
+   24,
+   24
+  ]
+ },
+ "porRegla": {
+  "nitidez": 54
+ },
+ "contraste": {
+  "marca": 7.36,
+  "idioma": 7.36,
+  "atras": 7.36,
+  "numero": 7.36,
+  "rotulo": 5.74,
+  "monto": 7.36,
+  "siguiente": 7.79,
+  "frase": 5.29,
+  "nota": 5.02,
+  "entrar": 7.79
+ },
+ "nitidez": {
+  "dos pag=2 320×568": 130.7,
+  "dos pag=2 360×780": 196.8,
+  "dos pag=2 375×667": 175.2,
+  "dos pag=2 390×844": 196.8,
+  "dos pag=2 430×932": 196.8,
+  "dos pag=2 440×956": 196.8,
+  "arte h 320×568": "marca 165 px (CSS)",
+  "arte h 360×780": "marca 165 px (CSS)",
+  "arte h 375×667": "marca 165 px (CSS)",
+  "arte h 390×844": "marca 165 px (CSS)",
+  "arte h 430×932": "marca 165 px (CSS)",
+  "arte h 440×956": "marca 165 px (CSS)",
+  "arte casa 320×568": "ventana 150/335, perrita 49/262, mecedora 67/370",
+  "arte casa 360×780": "ventana 150/335, cuadro 67/389, chorreador 64/342, planta 64/381, perrita 61/262, mecedora 83/370",
+  "arte casa 375×667": "ventana 150/335, perrita 64/262, mecedora 87/370",
+  "arte casa 390×844": "ventana 150/335, cuadro 74/389, chorreador 70/342, planta 70/381, perrita 67/262, mecedora 91/370",
+  "arte casa 430×932": "ventana 150/335, cuadro 82/389, chorreador 78/342, planta 78/381, perrita 74/262, mecedora 101/370",
+  "arte casa 440×956": "ventana 150/335, cuadro 84/389, chorreador 80/342, planta 80/381, perrita 76/262, mecedora 104/370",
+  "arte libre 320×568": "cuadros 140 px (CSS)",
+  "arte libre 360×780": "cuadros 260 px (CSS)",
+  "arte libre 375×667": "cuadros 220 px (CSS)",
+  "arte libre 390×844": "cuadros 260 px (CSS)",
+  "arte libre 430×932": "cuadros 260 px (CSS)",
+  "arte libre 440×956": "cuadros 260 px (CSS)",
+  "tiempos t=2 320×568": 72,
+  "tiempos t=2 360×780": 148.3,
+  "tiempos t=2 375×667": 96.6,
+  "tiempos t=2 390×844": 148.3,
+  "tiempos t=2 430×932": 148.3,
+  "tiempos t=2 440×956": 148.3,
+  "puerta 320×568": 72,
+  "puerta 360×780": 159,
+  "puerta 375×667": 96.6,
+  "puerta 390×844": 218.3,
+  "puerta 430×932": 235.8,
+  "puerta 440×956": 235.8
+ },
+ "casos": [
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.53,
+    "monto": 13.23,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.53,
+    "monto": 13.23,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.65,
+    "rotulo": 10.76,
+    "monto": 13.6,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.65,
+    "rotulo": 10.76,
+    "monto": 13.6,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.53,
+    "monto": 13.78,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.77,
+    "rotulo": 10.8,
+    "monto": 13.91,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.53,
+    "monto": 13.78,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.77,
+    "rotulo": 10.8,
+    "monto": 13.91,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.53,
+    "monto": 13.77,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.53,
+    "monto": 13.77,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.65,
+    "rotulo": 10.76,
+    "monto": 13.77,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.65,
+    "rotulo": 10.76,
+    "monto": 13.77,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.63,
+    "monto": 13.91,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.63,
+    "monto": 13.91,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.62,
+    "rotulo": 10.76,
+    "monto": 14.08,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.62,
+    "rotulo": 10.76,
+    "monto": 14.08,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.1,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.48,
+    "rotulo": 10.63,
+    "monto": 13.96,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.48,
+    "rotulo": 10.63,
+    "monto": 13.96,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.1,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.48,
+    "rotulo": 10.66,
+    "monto": 13.96,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.1,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.48,
+    "rotulo": 10.66,
+    "monto": 13.96,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.1,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.16,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.16,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.76,
+    "nota": 6.76,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.76,
+    "nota": 6.76,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.76,
+    "nota": 6.76,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.23,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.76,
+    "nota": 6.76,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.23,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.23,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.23,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.62,
+    "nota": 6.54,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.62,
+    "nota": 6.54,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.62,
+    "nota": 6.54,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.62,
+    "nota": 6.54,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.19,
+    "nota": 7.08,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.94,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.19,
+    "nota": 7.08,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.94,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.28,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.28,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.28,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.28,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.41,
+    "nota": 7.37,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.41,
+    "nota": 7.37,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.41,
+    "nota": 7.37,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.41,
+    "nota": 7.37,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.62,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.62,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.52,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.52,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.52,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.52,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.22,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.22,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.22,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.22,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.74,
+    "nota": 7.5,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.74,
+    "nota": 7.5,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.58,
+    "nota": 7.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.58,
+    "nota": 7.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.75,
+    "nota": 7.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.75,
+    "nota": 7.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.75,
+    "nota": 7.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.75,
+    "nota": 7.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.87,
+    "nota": 7.76,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.87,
+    "nota": 7.76,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.87,
+    "nota": 7.76,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.87,
+    "nota": 7.76,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.16,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.16,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.72,
+    "nota": 6.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.72,
+    "nota": 6.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.72,
+    "nota": 6.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.72,
+    "nota": 6.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.07,
+    "nota": 7.07,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.07,
+    "nota": 7.07,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.95,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.95,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.36,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.36,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.36,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.36,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.16,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.16,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.72,
+    "nota": 6.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.72,
+    "nota": 6.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.72,
+    "nota": 6.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.72,
+    "nota": 6.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.07,
+    "nota": 7.07,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.95,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.07,
+    "nota": 7.07,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.95,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.36,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.36,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.36,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.36,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.62,
+    "rotulo": 10.66,
+    "monto": 13.61
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.45,
+    "rotulo": 10.63,
+    "monto": 13.78
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.45,
+    "rotulo": 10.63,
+    "monto": 13.78
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.62,
+    "rotulo": 10.66,
+    "monto": 13.61
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.67,
+    "monto": 13.96
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.65,
+    "rotulo": 10.76,
+    "monto": 13.78
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.67,
+    "monto": 13.96
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.65,
+    "rotulo": 10.76,
+    "monto": 13.78
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.66,
+    "monto": 13.91
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.65,
+    "rotulo": 10.76,
+    "monto": 13.77
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.66,
+    "monto": 13.91
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.65,
+    "rotulo": 10.76,
+    "monto": 13.77
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.67,
+    "monto": 13.96
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.67,
+    "monto": 13.96
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.67,
+    "monto": 13.96
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.67,
+    "monto": 13.96
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.1
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.1
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.1
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.1
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.13
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.13
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.13
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.6,
+    "rotulo": 10.76,
+    "monto": 14.13
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.77,
+    "rotulo": 10.76,
+    "monto": 14.08,
+    "frase": 9.74,
+    "nota": 6.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.95,
+    "rotulo": 10.9,
+    "monto": 14.08,
+    "frase": 9.74,
+    "nota": 6.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.45,
+    "rotulo": 10.53,
+    "monto": 13.78,
+    "frase": 9.36,
+    "nota": 6.13,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.08,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.79,
+    "rotulo": 10.76,
+    "monto": 13.78,
+    "frase": 9.36,
+    "nota": 6.13,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.08,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.4,
+    "monto": 13.6,
+    "frase": 9.18,
+    "nota": 6.12,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.63,
+    "monto": 13.6,
+    "frase": 9.17,
+    "nota": 6.11,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.4,
+    "monto": 13.6,
+    "frase": 9.18,
+    "nota": 6.12,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.63,
+    "monto": 13.6,
+    "frase": 9.17,
+    "nota": 6.11,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.62,
+    "rotulo": 10.76,
+    "monto": 13.96,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.95,
+    "rotulo": 10.9,
+    "monto": 13.96,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.95,
+    "rotulo": 10.9,
+    "monto": 13.96,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.62,
+    "rotulo": 10.76,
+    "monto": 13.96,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.13,
+    "rotulo": 10.4,
+    "monto": 13.6,
+    "frase": 9.6,
+    "nota": 6.64,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.23,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.23,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.13,
+    "rotulo": 10.4,
+    "monto": 13.6,
+    "frase": 9.6,
+    "nota": 6.64,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.51,
+    "monto": 13.77,
+    "frase": 9.48,
+    "nota": 6.5,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.51,
+    "monto": 13.77,
+    "frase": 9.48,
+    "nota": 6.5,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.49,
+    "monto": 13.77,
+    "frase": 9.89,
+    "nota": 6.95,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.49,
+    "monto": 13.77,
+    "frase": 9.89,
+    "nota": 6.95,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.49,
+    "monto": 13.77,
+    "frase": 9.89,
+    "nota": 6.95,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.49,
+    "monto": 13.77,
+    "frase": 9.89,
+    "nota": 6.95,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.51,
+    "monto": 13.77,
+    "frase": 9.9,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.51,
+    "monto": 13.77,
+    "frase": 9.9,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.51,
+    "monto": 13.77,
+    "frase": 9.9,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.51,
+    "monto": 13.77,
+    "frase": 9.9,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.77,
+    "rotulo": 10.76,
+    "monto": 14.08,
+    "frase": 9.74,
+    "nota": 6.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.95,
+    "rotulo": 10.9,
+    "monto": 14.08,
+    "frase": 9.74,
+    "nota": 6.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.08,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.45,
+    "rotulo": 10.53,
+    "monto": 13.78,
+    "frase": 9.36,
+    "nota": 6.13,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.79,
+    "rotulo": 10.76,
+    "monto": 13.78,
+    "frase": 9.36,
+    "nota": 6.13,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.08,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.08,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.13,
+    "rotulo": 10.4,
+    "monto": 13.6,
+    "frase": 9.17,
+    "nota": 6.11,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.08,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.53,
+    "monto": 13.6,
+    "frase": 9.17,
+    "nota": 6.11,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.53,
+    "monto": 13.6,
+    "frase": 9.17,
+    "nota": 6.11,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.13,
+    "rotulo": 10.4,
+    "monto": 13.6,
+    "frase": 9.17,
+    "nota": 6.11,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.95,
+    "rotulo": 10.9,
+    "monto": 13.96,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.62,
+    "rotulo": 10.76,
+    "monto": 13.96,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.62,
+    "rotulo": 10.76,
+    "monto": 13.96,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.02,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.95,
+    "rotulo": 10.9,
+    "monto": 13.96,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.02,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.02,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.02,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.77,
+    "rotulo": 10.01,
+    "monto": 12.89,
+    "frase": 8.91,
+    "nota": 5.92,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.77,
+    "rotulo": 10.01,
+    "monto": 12.89,
+    "frase": 8.91,
+    "nota": 5.92,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.96,
+    "rotulo": 10.26,
+    "monto": 13.23,
+    "frase": 8.91,
+    "nota": 5.92,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.96,
+    "rotulo": 10.26,
+    "monto": 13.23,
+    "frase": 8.91,
+    "nota": 5.92,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.14,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.74,
+    "rotulo": 10.13,
+    "monto": 12.9,
+    "frase": 9.18,
+    "nota": 6.28,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.74,
+    "rotulo": 10.13,
+    "monto": 12.9,
+    "frase": 9.18,
+    "nota": 6.28,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.74,
+    "rotulo": 10.13,
+    "monto": 12.9,
+    "frase": 9.18,
+    "nota": 6.28,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.74,
+    "rotulo": 10.13,
+    "monto": 12.9,
+    "frase": 9.18,
+    "nota": 6.28,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 7.36,
+    "idioma": 7.36,
+    "atras": 7.36,
+    "numero": 7.36,
+    "rotulo": 5.74,
+    "monto": 7.36,
+    "frase": 5.29,
+    "nota": 5.22,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.77,
+    "rotulo": 10.13,
+    "monto": 13.04,
+    "frase": 9.22,
+    "nota": 6.33,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.77,
+    "rotulo": 10.13,
+    "monto": 13.04,
+    "frase": 9.22,
+    "nota": 6.33,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.77,
+    "rotulo": 10.13,
+    "monto": 13.04,
+    "frase": 9.22,
+    "nota": 6.33,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "normal",
+   "o": "puerta",
+   "est": "",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "en",
+   "largo": true,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.77,
+    "rotulo": 10.13,
+    "monto": 13.04,
+    "frase": 9.22,
+    "nota": 6.33,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.53,
+    "monto": 13.23,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.63,
+    "monto": 13.91,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.53,
+    "monto": 13.78,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.43,
+    "rotulo": 10.53,
+    "monto": 13.77,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.48,
+    "rotulo": 10.63,
+    "monto": 13.96,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.76,
+    "nota": 6.76,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=1",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.48,
+    "rotulo": 10.66,
+    "monto": 13.96,
+    "siguiente": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.62,
+    "nota": 6.54,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.41,
+    "nota": 7.37,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.28,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.19,
+    "nota": 7.08,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.52,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.74,
+    "nota": 7.5,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.22,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.75,
+    "nota": 7.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.87,
+    "nota": 7.76,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.72,
+    "nota": 6.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.07,
+    "nota": 7.07,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.36,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [
+    {
+     "regla": "nitidez",
+     "detalle": "arte-ventana: 150 px de 335 (máximo 112)"
+    }
+   ],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.9,
+    "nota": 6.31,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.72,
+    "nota": 6.75,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.07,
+    "nota": 7.07,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.36,
+    "nota": 7.26,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "dos",
+   "est": "pag=2",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "frase": 10.39,
+    "nota": 7.29,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.77,
+    "rotulo": 10.76,
+    "monto": 14.08,
+    "frase": 9.74,
+    "nota": 6.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.4,
+    "monto": 13.6,
+    "frase": 9.18,
+    "nota": 6.12,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.62,
+    "rotulo": 10.76,
+    "monto": 13.96,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.13,
+    "rotulo": 10.4,
+    "monto": 13.6,
+    "frase": 9.6,
+    "nota": 6.64,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.49,
+    "monto": 13.77,
+    "frase": 9.89,
+    "nota": 6.95,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=1",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.51,
+    "monto": 13.77,
+    "frase": 9.9,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.77,
+    "rotulo": 10.76,
+    "monto": 14.08,
+    "frase": 9.74,
+    "nota": 6.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.13,
+    "rotulo": 10.4,
+    "monto": 13.6,
+    "frase": 9.6,
+    "nota": 6.64,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.62,
+    "rotulo": 10.76,
+    "monto": 13.96,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.49,
+    "monto": 13.77,
+    "frase": 9.89,
+    "nota": 6.95,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.4,
+    "monto": 13.6,
+    "frase": 9.18,
+    "nota": 6.12,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "tiempos",
+   "est": "t=2",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.27,
+    "rotulo": 10.51,
+    "monto": 13.77,
+    "frase": 9.9,
+    "nota": 6.96,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "reducido",
+   "o": "puerta",
+   "est": "",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.77,
+    "rotulo": 10.76,
+    "monto": 14.08,
+    "frase": 9.74,
+    "nota": 6.21,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "puerta",
+   "est": "",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.13,
+    "rotulo": 10.4,
+    "monto": 13.6,
+    "frase": 9.17,
+    "nota": 6.11,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "puerta",
+   "est": "",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.74,
+    "rotulo": 10.13,
+    "monto": 12.9,
+    "frase": 9.18,
+    "nota": 6.28,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "puerta",
+   "est": "",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 14.62,
+    "rotulo": 10.76,
+    "monto": 13.96,
+    "frase": 9.5,
+    "nota": 6.4,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "puerta",
+   "est": "",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.77,
+    "rotulo": 10.13,
+    "monto": 13.04,
+    "frase": 9.22,
+    "nota": 6.33,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "reducido",
+   "o": "puerta",
+   "est": "",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "contraste": {
+    "marca": 16.2,
+    "idioma": 16.2,
+    "atras": 16.2,
+    "numero": 13.77,
+    "rotulo": 10.01,
+    "monto": 12.89,
+    "frase": 8.91,
+    "nota": 5.92,
+    "entrar": 7.79
+   }
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": false,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "dos",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "tiempos",
+   "arte": "",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "salida",
+   "o": "puerta",
+   "arte": "",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "reducido": true,
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "h",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "casa",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "atras",
+   "o": "dos",
+   "arte": "libre",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "siguiente",
+   "o": "dos",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "fallas": []
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 6.54,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.36,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.64,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 320,
+   "h": 568,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 6.53,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.36,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 8.07,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.36,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 360,
+   "h": 780,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.84,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.36,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.34,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.49,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 375,
+   "h": 667,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.33,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.36,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.36,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 8.04,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 390,
+   "h": 844,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 8.04,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.36,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.36,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 8.05,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 430,
+   "h": 932,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 8.07,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.36,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": false,
+   "fallas": [],
+   "viaje": {
+    "peor": 8.07,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "dia",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 7.36,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  },
+  {
+   "tipo": "viaje",
+   "o": "puerta",
+   "w": 440,
+   "h": 956,
+   "tema": "noche",
+   "idioma": "es",
+   "largo": true,
+   "fallas": [],
+   "viaje": {
+    "peor": 8.05,
+    "cuadros": 22,
+    "fuera": 5
+   }
+  }
+ ]
+}

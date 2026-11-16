@@ -1,0 +1,92 @@
+{
+ "falla": "",
+ "rapido": false,
+ "props": [
+  "recorrido-en-la-barra"
+ ],
+ "combos": 40,
+ "resumen": {
+  "iluminado-existe": {
+   "pasan": 518,
+   "de": 518
+  },
+  "iluminado-en-pantalla": {
+   "pasan": 518,
+   "de": 518
+  },
+  "ventana-cubre-60": {
+   "pasan": 519,
+   "de": 519
+  },
+  "tarjeta-no-tapa": {
+   "pasan": 518,
+   "de": 518
+  },
+  "toque-44": {
+   "pasan": 518,
+   "de": 518
+  },
+  "tarjeta-entera": {
+   "pasan": 518,
+   "de": 518
+  },
+  "espacio-8px": {
+   "pasan": 518,
+   "de": 518
+  },
+  "pasos": {
+   "pasan": 626,
+   "de": 626
+  },
+  "llega-al-final": {
+   "pasan": 108,
+   "de": 108
+  },
+  "no-se-pierde": {
+   "pasan": 131,
+   "de": 131
+  },
+  "contraste-texto": {
+   "pasan": 8,
+   "de": 8
+  },
+  "contraste-graficos": {
+   "pasan": 128,
+   "de": 128
+  },
+  "franja-sobre-la-barra": {
+   "pasan": 240,
+   "de": 240
+  },
+  "parada-sobre-su-lugar": {
+   "pasan": 240,
+   "de": 240
+  },
+  "marca-en-la-barra": {
+   "pasan": 240,
+   "de": 240
+  },
+  "sin-errores": {
+   "pasan": 40,
+   "de": 40
+  }
+ },
+ "mal": {
+  "pasos": [],
+  "iluminado-existe": [],
+  "iluminado-en-pantalla": [],
+  "ventana-cubre-60": [],
+  "tarjeta-no-tapa": [],
+  "franja-sobre-la-barra": [],
+  "parada-sobre-su-lugar": [],
+  "marca-en-la-barra": [],
+  "toque-44": [],
+  "tarjeta-entera": [],
+  "espacio-8px": [],
+  "contraste-graficos": [],
+  "llega-al-final": [],
+  "sin-errores": [],
+  "no-se-pierde": [],
+  "contraste-texto": []
+ }
+}

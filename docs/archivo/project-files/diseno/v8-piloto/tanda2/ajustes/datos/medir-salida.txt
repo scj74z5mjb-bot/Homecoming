@@ -1,0 +1,49 @@
+320-dia-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+320-dia-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+360-dia-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+360-dia-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+375-dia-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+375-dia-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+390-dia-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+390-dia-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+393-dia-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+393-dia-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+402-dia-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+402-dia-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+414-dia-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+414-dia-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+430-dia-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+430-dia-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+440-dia-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+440-dia-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+320-noche-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+320-noche-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+360-noche-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+360-noche-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+375-noche-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+375-noche-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+390-noche-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+390-noche-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+393-noche-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+393-noche-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+402-noche-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+402-noche-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+414-noche-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+414-noche-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+430-noche-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+430-noche-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+440-noche-normal estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+440-noche-largos estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+320-dia-propios estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+390-dia-propios estilo: bolsa 0/0 rev 0+0 toques 0 err 0 · agrupado: bolsa 0/0 rev 0+0 toques 0 err 0 · diferencias reales agrupado 11
+/mnt/attach/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+/mnt/attach/project-files/diseno/v8-piloto/tanda2/ajustes/rojo.py:16: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((max(0,x0),max(0,y0),min(im.size[0],x1),min(im.size[1],y1))).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+«Borrar todo», peor por versión: {"agrupado":5.1,"app":5.19,"estilo":4.7}
+
+Peor texto por versión: {"agrupado":{"t":"Borrar todo y empezar de cero","ratio":5.1,"minimo":4.5,"texto":"#F47C7C","fondo":"#272F43","fs":17,"caso":"agrupado-320-dia-largos-ajustes"},"app":{"t":"Borrar todo y empezar de cero","ratio":5.19,"minimo":4.5,"texto":"#F47C7C","fondo":"#272E3D","fs":17,"caso":"app-320-noche-largos-segunda"},"estilo":{"t":"Borrar todo y empezar de cero","ratio":4.7,"minimo":4.5,"texto":"#F47C7C","fondo":"#2C344D","fs":17,"caso":"estilo-414-dia-largos-segunda"}}
+Línea entre filas (no cuenta), la más baja por versión: {"agrupado":{"que":"línea bajo «Restaurar un respaldo»","ratio":1.63,"color":"#3D414D","fondo":"#191E2B","lado":"afuera","pasa":false,"caso":"agrupado-320-noche-largos-ajustes"},"app":{"que":"línea bajo «Cómo te llamo»","ratio":1.39,"color":"#D3CEC4","fondo":"#F6F1E7","lado":"afuera","pasa":false,"caso":"app-320-dia-largos-ajustes"},"estilo":{"que":"línea bajo «Día de pago»","ratio":1.62,"color":"#3C3F49","fondo":"#171C28","lado":"afuera","pasa":false,"caso":"estilo-375-noche-largos-ajustes"}}
+
+PASA: bolsas iguales (estilo sin permitidos; agrupado solo con los permitidos), 0 fuera/cortado/encimado, toques ≥ 44, contraste ≥ mínimo, 0 errores
+salida 0

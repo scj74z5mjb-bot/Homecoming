@@ -1,0 +1,5710 @@
+{
+ "casos": 24,
+ "conFalla": 23,
+ "fallas": [
+  "deuda-largo-390-dia: revisión {\"fuera\":[\"fullBar -12→390\"],\"cortado\":[],\"encima\":[]}",
+  "deuda-largo-390-dia bajada: revisión {\"fuera\":[\"fullBar -12→390\"],\"cortado\":[],\"encima\":[]}",
+  "deuda-largo-390-dia: sin su espacio (< 8 px) [\"«Azul» / .dc-dot encima\"]",
+  "deuda-largo-390-dia: espacio-lib: [\"span.dc-dot | «Azul» -6 px h encimado\"]",
+  "deuda-largo-390-dia: margen 12/24 (debe 24)",
+  "mes-largo-390-dia: NO IGUAL A LA 7.114: faltan [\"txt: Por pagar  (×3)\"] sobran []",
+  "historial-largo-390-dia: cifras de fila sin tabular o no a la derecha [\"₡165,0008 h tab:false der:38\",\"₡140,00014 h tab:false der:38\",\"₡215,00013 h tab:false der:38\",\"₡140,00013 h tab:false der:38\"]",
+  "hasta-largo-390-dia: NO IGUAL A LA 7.114: faltan [\"txt: Por pagar  (×3)\"] sobran []",
+  "gastos-largo-390-dia: revisión {\"fuera\":[],\"cortado\":[],\"encima\":[\"Ritevemarzo ✕ Tarjeta de crédito de la \",\"marzo ✕ Tarjeta de crédito de la \",\"₡14,500₡1,208 al mes ✕ ₡210,000₡17,500 al mes\",\"₡1,208 al mes ✕ ₡210,000₡17,500 al mes\",\"Tarjeta de crédito de la  ✕ Regalos de diciembredicie\",\"diciembre ✕ Regalos de diciembredicie\",\"₡210,000₡17,500 al mes ✕ ₡120,000₡10,000 al mes\",\"₡17,500 al mes ✕ ₡120,000₡10,000 al mes\"]}",
+  "gastos-largo-390-dia: sin su espacio (< 8 px) [\"«marzo» a -3.5 px del borde bottom de .row-btn\",\"«₡1,208 al mes» a -3.5 px del borde bottom de .row-btn\",\"«Tarjeta de crédito de la» / .row-btn encima\",\"«₡210,000» / .row-btn encima\",\"«Tarjeta de crédito de la» a 3.3 px del borde bottom de .row-btn\",\"«diciembre» a -16.3 px del borde bottom de .row-btn\",\"«₡17,500 al mes» a -3.5 px del borde bottom de .row-btn\",\"«Regalos de diciembre» / .row-btn encima\",\"«₡120,000» / .row-btn encima\"]",
+  "gastos-largo-390-dia: zonas de toque chicas [\"yearly-view 342×30\"]",
+  "deuda-base-390-dia: revisión {\"fuera\":[\"fullBar -12→390\"],\"cortado\":[],\"encima\":[]}",
+  "deuda-base-390-dia bajada: revisión {\"fuera\":[\"fullBar -12→390\"],\"cortado\":[],\"encima\":[]}",
+  "deuda-base-390-dia: sin su espacio (< 8 px) [\"«Azul» / .dc-dot encima\"]",
+  "deuda-base-390-dia: espacio-lib: [\"span.dc-dot | «Azul» -6 px h encimado\"]",
+  "deuda-base-390-dia: margen 12/24 (debe 24)",
+  "mes-base-390-dia: NO IGUAL A LA 7.114: faltan [\"txt: Por pagar  (×3)\"] sobran []",
+  "historial-base-390-dia: cifras de fila sin tabular o no a la derecha [\"₡165,0008 h tab:false der:38\",\"₡140,00014 h tab:false der:38\",\"₡215,00013 h tab:false der:38\",\"₡140,00013 h tab:false der:38\"]",
+  "intereses-base-390-dia: el dato «₡331,949» (28) no es el único más grande (máx 28: [\"₡331,949\",\"₡2,340,015\"])",
+  "dia-base-390-dia: letra fuera del sistema [\"31/700 «₡1,300 por día»\"]",
+  "hasta-base-390-dia: NO IGUAL A LA 7.114: faltan [\"txt: Por pagar  (×3)\"] sobran []",
+  "ahorro-base-390-dia: no-texto bajo 3:1 [\"borde Deshacer el último 1.2\"]",
+  "gastos-base-390-dia: revisión {\"fuera\":[],\"cortado\":[],\"encima\":[\"Ritevemarzo ✕ Marchamodiciembre\",\"marzo ✕ Marchamodiciembre\",\"₡14,500₡1,208 al mes ✕ ₡210,000₡17,500 al mes\",\"₡1,208 al mes ✕ ₡210,000₡17,500 al mes\",\"Marchamodiciembre ✕ Regalos de diciembredicie\",\"diciembre ✕ Regalos de diciembredicie\",\"₡210,000₡17,500 al mes ✕ ₡120,000₡10,000 al mes\",\"₡17,500 al mes ✕ ₡120,000₡10,000 al mes\"]}",
+  "gastos-base-390-dia: sin su espacio (< 8 px) [\"«marzo» a -3.5 px del borde bottom de .row-btn\",\"«₡1,208 al mes» a -3.5 px del borde bottom de .row-btn\",\"«Marchamo» / .row-btn encima\",\"«₡210,000» / .row-btn encima\",\"«diciembre» a -3.5 px del borde bottom de .row-btn\",\"«₡17,500 al mes» a -3.5 px del borde bottom de .row-btn\",\"«Regalos de diciembre» / .row-btn encima\",\"«₡120,000» / .row-btn encima\"]",
+  "gastos-base-390-dia: zonas de toque chicas [\"yearly-view 342×30\"]",
+  "deuda-muchos-390-dia: revisión {\"fuera\":[\"fullBar -12→390\"],\"cortado\":[],\"encima\":[]}",
+  "deuda-muchos-390-dia bajada: revisión {\"fuera\":[\"fullBar -12→390\"],\"cortado\":[],\"encima\":[]}",
+  "deuda-muchos-390-dia: sin su espacio (< 8 px) [\"«Azul» / .dc-dot encima\"]",
+  "deuda-muchos-390-dia: espacio-lib: [\"span.dc-dot | «Azul» -6 px h encimado\"]",
+  "deuda-muchos-390-dia: margen 12/24 (debe 24)",
+  "mes-muchos-390-dia: NO IGUAL A LA 7.114: faltan [\"txt: Por pagar  (×6)\"] sobran []",
+  "historial-muchos-390-dia: cifras de fila sin tabular o no a la derecha [\"₡165,0008 h tab:false der:38\",\"₡215,00013 h tab:false der:38\",\"₡140,00014 h tab:false der:38\",\"₡140,00013 h tab:false der:38\"]",
+  "ahorro-muchos-390-dia: no-texto bajo 3:1 [\"borde Deshacer el último 1.2\"]",
+  "gastos-muchos-390-dia: revisión {\"fuera\":[],\"cortado\":[],\"encima\":[\"Ritevemarzo ✕ Riteve 3marzo\",\"marzo ✕ Riteve 3marzo\",\"₡14,500₡1,208 al mes ✕ ₡14,500₡1,208 al mes\",\"₡1,208 al mes ✕ ₡14,500₡1,208 al mes\",\"Riteve 3marzo ✕ Riteve 6marzo\",\"marzo ✕ Riteve 6marzo\",\"Riteve 6marzo ✕ Riteve 9marzo\",\"marzo ✕ Riteve 9marzo\",\"Riteve 9marzo ✕ Marchamodiciembre\",\"marzo ✕ Marchamodiciembre\",\"₡14,500₡1,208 al mes ✕ ₡210,000₡17,500 al mes\",\"₡1,208 al mes ✕ ₡210,000₡17,500 al mes\",\"Marchamodiciembre ✕ Regalos de diciembredicie\",\"diciembre ✕ Regalos de diciembredicie\",\"₡210,000₡17,500 al mes ✕ ₡120,000₡10,000 al mes\",\"₡17,500 al mes ✕ ₡120,000₡10,000 al mes\",\"Regalos de diciembredicie ✕ Marchamo 2diciembre\",\"diciembre ✕ Marchamo 2diciembre\",\"₡120,000₡10,000 al mes ✕ ₡210,000₡17,500 al mes\",\"₡10,000 al mes ✕ ₡210,000₡17,500 al mes\",\"Marchamo 2diciembre ✕ Regalos de diciembre 4dic\",\"diciembre ✕ Regalos de diciembre 4dic\",\"Regalos de diciembre 4dic ✕ Marchamo 5diciembre\",\"diciembre ✕ Marchamo 5diciembre\",\"Marchamo 5diciembre ✕ Regalos de diciembre 7dic\",\"diciembre ✕ Regalos de diciembre 7dic\",\"Regalos de diciembre 7dic ✕ Marchamo 8diciembre\",\"diciembre ✕ Marchamo 8diciembre\",\"Marchamo 8diciembre ✕ Regalos de diciembre 10di\",\"diciembre ✕ Regalos de diciembre 10di\"]}",
+  "gastos-muchos-390-dia: sin su espacio (< 8 px) [\"«marzo» a -3.5 px del borde bottom de .row-btn\",\"«₡1,208 al mes» a -3.5 px del borde bottom de .row-btn\",\"«Riteve 3» / .row-btn encima\",\"«₡14,500» / .row-btn encima\",\"«Riteve 6» / .row-btn encima\",\"«Riteve 9» / .row-btn encima\",\"«Marchamo» / .row-btn encima\",\"«₡210,000» / .row-btn encima\",\"«diciembre» a -3.5 px del borde bottom de .row-btn\",\"«₡17,500 al mes» a -3.5 px del borde bottom de .row-btn\"] y 9 más",
+  "gastos-muchos-390-dia: zonas de toque chicas [\"yearly-view 342×30\"]",
+  "deuda-vacia-390-dia: revisión {\"fuera\":[\"fullBar -12→390\"],\"cortado\":[],\"encima\":[]}",
+  "deuda-vacia-390-dia: sin su espacio (< 8 px) [\"«Azul» / .dc-dot encima\"]",
+  "deuda-vacia-390-dia: espacio-lib: [\"span.dc-dot | «Azul» -6 px h encimado\"]",
+  "deuda-vacia-390-dia: margen 12/24 (debe 24)",
+  "intereses-vacia-390-dia: el dato «₡0» (28) no es el único más grande (máx 28: [\"₡0\",\"₡2,340,015\"])",
+  "cuotas-cuotas-390-dia: título en 3 líneas",
+  "contraste camino-base-390-dia: «Semanas con pagos» 1.79 (#53596A/#2C3349); «Pagos anotados» 1.74 (#53596A/#2E354B)",
+  "contraste camino-vacia-390-dia: «Semanas con pagos» 1.79 (#53596A/#2C3349); «Pagos anotados» 1.74 (#53596A/#2E354B)",
+  "contraste deuda-base-390-dia-bajada: «Azul» 2.22 (#F6F1E7/#7BA3F6)",
+  "contraste deuda-base-390-dia: «Azul» 2.22 (#F6F1E7/#7BA3F6)",
+  "contraste deuda-largo-390-dia-bajada: «Azul» 2.22 (#F6F1E7/#7BA3F6)",
+  "contraste deuda-largo-390-dia: «Azul» 2.22 (#F6F1E7/#7BA3F6)",
+  "contraste deuda-muchos-390-dia: «Azul» 2.22 (#F6F1E7/#7BA3F6)",
+  "contraste deuda-vacia-390-dia: «Azul» 2.22 (#F6F1E7/#7BA3F6)"
+ ],
+ "dibujos": [
+  "dia-base-390-dia dibujo: img | 90879-ysnned",
+  "camino-base-390-dia dibujo: img | 132315-4wodrm",
+  "camino-vacia-390-dia dibujo: img | 132315-4wodrm"
+ ],
+ "peorTexto": {
+  "k": "camino-base-390-dia",
+  "t": "Pagos anotados",
+  "ratio": 1.74,
+  "minimo": 4.5,
+  "texto": "#53596A",
+  "fondo": "#2E354B",
+  "fs": 17
+ },
+ "peorNoTexto": {
+  "k": "ahorro-base-390-dia",
+  "que": "borde Deshacer el último",
+  "ratio": 1.2
+ },
+ "contrasteTexto": {
+  "ahorro-base-390-dia": {
+   "peor": {
+    "t": "Tenés hoy",
+    "ratio": 7.55,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#363C4E",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "ahorro-muchos-390-dia-bajada": {
+   "peor": {
+    "t": "+₡5,000",
+    "ratio": 7.01,
+    "minimo": 4.5,
+    "texto": "#A8D4C8",
+    "fondo": "#383946",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "ahorro-muchos-390-dia": {
+   "peor": {
+    "t": "Tenés hoy",
+    "ratio": 7.55,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#363C4E",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "camino-base-390-dia": {
+   "peor": {
+    "t": "Pagos anotados",
+    "ratio": 1.74,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2E354B",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Semanas con pagos",
+     "ratio": 1.79,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2C3349",
+     "fs": 17
+    },
+    {
+     "t": "Pagos anotados",
+     "ratio": 1.74,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2E354B",
+     "fs": 17
+    }
+   ]
+  },
+  "camino-vacia-390-dia": {
+   "peor": {
+    "t": "Pagos anotados",
+    "ratio": 1.74,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#2E354B",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Semanas con pagos",
+     "ratio": 1.79,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2C3349",
+     "fs": 17
+    },
+    {
+     "t": "Pagos anotados",
+     "ratio": 1.74,
+     "minimo": 4.5,
+     "texto": "#53596A",
+     "fondo": "#2E354B",
+     "fs": 17
+    }
+   ]
+  },
+  "cuotas-cuotas-390-dia": {
+   "peor": {
+    "t": "Al mes",
+    "ratio": 7.55,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#363C4E",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "deuda-base-390-dia-bajada": {
+   "peor": {
+    "t": "Azul",
+    "ratio": 2.22,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#7BA3F6",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Azul",
+     "ratio": 2.22,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#7BA3F6",
+     "fs": 17
+    }
+   ]
+  },
+  "deuda-base-390-dia": {
+   "peor": {
+    "t": "Azul",
+    "ratio": 2.22,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#7BA3F6",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Azul",
+     "ratio": 2.22,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#7BA3F6",
+     "fs": 17
+    }
+   ]
+  },
+  "deuda-largo-390-dia-bajada": {
+   "peor": {
+    "t": "Azul",
+    "ratio": 2.22,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#7BA3F6",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Azul",
+     "ratio": 2.22,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#7BA3F6",
+     "fs": 17
+    }
+   ]
+  },
+  "deuda-largo-390-dia": {
+   "peor": {
+    "t": "Azul",
+    "ratio": 2.22,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#7BA3F6",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Azul",
+     "ratio": 2.22,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#7BA3F6",
+     "fs": 17
+    }
+   ]
+  },
+  "deuda-muchos-390-dia-bajada": {
+   "peor": {
+    "t": "14 h",
+    "ratio": 6.31,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#464754",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "deuda-muchos-390-dia": {
+   "peor": {
+    "t": "Azul",
+    "ratio": 2.22,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#7BA3F6",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Azul",
+     "ratio": 2.22,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#7BA3F6",
+     "fs": 17
+    }
+   ]
+  },
+  "deuda-vacia-390-dia": {
+   "peor": {
+    "t": "Azul",
+    "ratio": 2.22,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#7BA3F6",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Azul",
+     "ratio": 2.22,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#7BA3F6",
+     "fs": 17
+    }
+   ]
+  },
+  "dia-base-390-dia": {
+   "peor": {
+    "t": "Redondeado",
+    "ratio": 8.89,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2C3142",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "gastos-base-390-dia": {
+   "peor": {
+    "t": "marzo",
+    "ratio": 5.79,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#484D5D",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "gastos-largo-390-dia": {
+   "peor": {
+    "t": "marzo",
+    "ratio": 5.79,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#484D5D",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "gastos-muchos-390-dia": {
+   "peor": {
+    "t": "marzo",
+    "ratio": 5.79,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#484D5D",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "hasta-base-390-dia": {
+   "peor": {
+    "t": "5 de noviembre",
+    "ratio": 6.58,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3F4556",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "hasta-largo-390-dia": {
+   "peor": {
+    "t": "5 de noviembre",
+    "ratio": 6.58,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3F4556",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "historial-base-390-dia": {
+   "peor": {
+    "t": "5 de agosto",
+    "ratio": 8.61,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2B334B",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "historial-largo-390-dia-bajada": {
+   "peor": {
+    "t": "5 de agosto",
+    "ratio": 8.6,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2B334C",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "historial-largo-390-dia": {
+   "peor": {
+    "t": "5 de agosto",
+    "ratio": 8.48,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2C344D",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "historial-muchos-390-dia-bajada": {
+   "peor": {
+    "t": "8 h",
+    "ratio": 7.7,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3A3A47",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "historial-muchos-390-dia": {
+   "peor": {
+    "t": "23 de setiembre",
+    "ratio": 8.37,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2C354E",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "intereses-base-390-dia": {
+   "peor": {
+    "t": "en intereses este año, de lo que anotast",
+    "ratio": 8.48,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#313444",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "intereses-vacia-390-dia": {
+   "peor": {
+    "t": "Todavía no anotaste pagos este año.",
+    "ratio": 8.6,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#303343",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "mes-base-390-dia": {
+   "peor": {
+    "t": "toca pagar el 5",
+    "ratio": 6.58,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3F4556",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "mes-largo-390-dia": {
+   "peor": {
+    "t": "toca pagar el 5",
+    "ratio": 6.58,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3F4556",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "mes-muchos-390-dia-bajada": {
+   "peor": {
+    "t": "toca pagar el 5",
+    "ratio": 6.58,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3F4556",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "mes-muchos-390-dia": {
+   "peor": {
+    "t": "toca pagar el 5",
+    "ratio": 6.58,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3F4556",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "quincena-pro-390-dia": {
+   "peor": {
+    "t": "Del 16 al fin de mes",
+    "ratio": 6.92,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3B4253",
+    "fs": 12
+   },
+   "noPasan": []
+  }
+ },
+ "res": {
+  "deuda-largo-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Tarjeta de crédito de la tienda",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "edit",
+     "w": 61.8,
+     "h": 44
+    },
+    {
+     "id": "dcol",
+     "w": 314,
+     "h": 53
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡280,000"
+   ],
+   "dato": {
+    "t": "₡280,000",
+    "fs": 28
+   },
+   "margen": [
+    12,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡620,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡55,500",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡232,295",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡47,705",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": true,
+   "espacio": [
+    "«Azul» / .dc-dot encima"
+   ],
+   "pegados": [
+    {
+     "a": "span.dc-dot",
+     "b": "«Azul»",
+     "px": -6,
+     "eje": "h",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 404
+    },
+    {
+     "a": "i",
+     "b": "i",
+     "px": 2,
+     "eje": "h",
+     "clase": "pegado",
+     "tipo": "fondo·fondo",
+     "y": 596
+    }
+   ],
+   "revision": {
+    "fuera": [
+     "fullBar -12→390"
+    ],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=64",
+     "big=28"
+    ]
+   },
+   "revisionBajada": {
+    "fuera": [
+     "fullBar -12→390"
+    ],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=64",
+     "big=28"
+    ]
+   },
+   "espacioBajada": [
+    "«Azul» / .dc-dot encima"
+   ],
+   "pegadosBajada": [
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta de crédit»",
+     "b": "div.dv «Sus datosCambiarSaldo₡62»",
+     "px": -56,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·fondo",
+     "y": 0
+    },
+    {
+     "a": "div.dv «Sus datosCambiarSaldo₡62»",
+     "b": "«‹ Atrás»",
+     "px": -15,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta de crédit»",
+     "b": "«₡620,000»",
+     "px": -12,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta de crédit»",
+     "b": "«Saldo»",
+     "px": -10,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "span.dc-dot",
+     "b": "«Azul»",
+     "px": -6,
+     "eje": "h",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 258
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta de crédit»",
+     "b": "«Cambiar»",
+     "px": -3,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta de crédit»",
+     "b": "«Sus datos»",
+     "px": -1,
+     "eje": "v",
+     "clase": "pegado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "i",
+     "b": "i",
+     "px": 2,
+     "eje": "h",
+     "clase": "pegado",
+     "tipo": "fondo·fondo",
+     "y": 450
+    }
+   ],
+   "geoBajada": {
+    "pantalla": [
+     390,
+     844
+    ],
+    "full": true,
+    "titulo": {
+     "texto": "Tarjeta de crédito de la tienda",
+     "letra": "22px/600",
+     "lineas": 1,
+     "fs": 22
+    },
+    "toques": [
+     {
+      "id": "full-back",
+      "w": 51.9,
+      "h": 44
+     },
+     {
+      "id": "edit",
+      "w": 61.8,
+      "h": 44
+     },
+     {
+      "id": "dcol",
+      "w": 314,
+      "h": 53
+     }
+    ],
+    "apri": [],
+    "fueraSistema": [],
+    "max": 28,
+    "deMax": [
+     "₡280,000"
+    ],
+    "dato": {
+     "t": "₡280,000",
+     "fs": 28
+    },
+    "margen": [
+     12,
+     24
+    ],
+    "cifras": [
+     {
+      "t": "₡620,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡55,500",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡232,295",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡47,705",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00013 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     }
+    ],
+    "noTexto": [],
+    "hojasDebajo": 0,
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 37,
+    "despues": 37,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "mes-largo-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Pagos de este mes",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 96.5
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "pay",
+     "w": 342,
+     "h": 56
+    },
+    {
+     "id": "reminders",
+     "w": 342,
+     "h": 52
+    }
+   ],
+   "apri": [
+    "Ya pagué"
+   ],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡520,000"
+   ],
+   "dato": {
+    "t": "₡520,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡140,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡165,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡215,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    }
+   ],
+   "noTexto": [
+    {
+     "que": "borde Tarjeta de crédito d",
+     "ratio": 3.95
+    },
+    {
+     "que": "borde Recordármelos en el ",
+     "ratio": 3.95
+    }
+   ],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 32,
+    "despues": 29,
+    "faltan": [
+     "txt: Por pagar  (×3)"
+    ],
+    "sobran": []
+   }
+  },
+  "historial-largo-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Historial de pagos",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 101.5
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 100.5
+    },
+    {
+     "id": "undo-pay",
+     "w": 342,
+     "h": 44
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡825,000"
+   ],
+   "dato": {
+    "t": "₡825,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡475,051",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡349,949",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": true,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "revisionBajada": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "espacioBajada": [],
+   "pegadosBajada": [
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásHistorial de pago»",
+     "b": "«Historial de pagos»",
+     "px": -22,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    }
+   ],
+   "geoBajada": {
+    "pantalla": [
+     390,
+     844
+    ],
+    "full": true,
+    "titulo": {
+     "texto": "Historial de pagos",
+     "letra": "22px/600",
+     "lineas": 1,
+     "fs": 22
+    },
+    "toques": [
+     {
+      "id": "full-back",
+      "w": 51.9,
+      "h": 44
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 101.5
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 100.5
+     },
+     {
+      "id": "undo-pay",
+      "w": 342,
+      "h": 44
+     }
+    ],
+    "apri": [],
+    "fueraSistema": [],
+    "max": 28,
+    "deMax": [
+     "₡825,000"
+    ],
+    "dato": {
+     "t": "₡825,000",
+     "fs": 28
+    },
+    "margen": [
+     24,
+     24
+    ],
+    "cifras": [
+     {
+      "t": "₡475,051",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡349,949",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡215,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     }
+    ],
+    "noTexto": [],
+    "hojasDebajo": 0,
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 46,
+    "despues": 46,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "hasta-largo-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Pagos hasta el 23 de noviembre",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "yp-pick",
+     "w": 364,
+     "h": 96.5
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "yp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "yp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "pay",
+     "w": 342,
+     "h": 56
+    },
+    {
+     "id": "reminders",
+     "w": 342,
+     "h": 52
+    }
+   ],
+   "apri": [
+    "Ya pagué"
+   ],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡520,000"
+   ],
+   "dato": {
+    "t": "₡520,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡140,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡165,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡215,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    }
+   ],
+   "noTexto": [
+    {
+     "que": "borde Tarjeta de crédito d",
+     "ratio": 3.95
+    },
+    {
+     "que": "borde Recordármelos en el ",
+     "ratio": 3.95
+    }
+   ],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 32,
+    "despues": 29,
+    "faltan": [
+     "txt: Por pagar  (×3)"
+    ],
+    "sobran": []
+   }
+  },
+  "gastos-largo-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Gastos del año",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 22,
+   "deMax": [
+    "Gastos del año"
+   ],
+   "dato": null,
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡14,500₡1,208 al",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡210,000₡17,500 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡120,000₡10,000 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [
+    "«marzo» a -3.5 px del borde bottom de .row-btn",
+    "«₡1,208 al mes» a -3.5 px del borde bottom de .row-btn",
+    "«Tarjeta de crédito de la» / .row-btn encima",
+    "«₡210,000» / .row-btn encima",
+    "«Tarjeta de crédito de la» a 3.3 px del borde bottom de .row-btn",
+    "«diciembre» a -16.3 px del borde bottom de .row-btn",
+    "«₡17,500 al mes» a -3.5 px del borde bottom de .row-btn",
+    "«Regalos de diciembre» / .row-btn encima",
+    "«₡120,000» / .row-btn encima"
+   ],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [
+     "Ritevemarzo ✕ Tarjeta de crédito de la ",
+     "marzo ✕ Tarjeta de crédito de la ",
+     "₡14,500₡1,208 al mes ✕ ₡210,000₡17,500 al mes",
+     "₡1,208 al mes ✕ ₡210,000₡17,500 al mes",
+     "Tarjeta de crédito de la  ✕ Regalos de diciembredicie",
+     "diciembre ✕ Regalos de diciembredicie",
+     "₡210,000₡17,500 al mes ✕ ₡120,000₡10,000 al mes",
+     "₡17,500 al mes ✕ ₡120,000₡10,000 al mes"
+    ],
+    "fit": [
+     "big=68",
+     "num=20",
+     "num=20",
+     "big=28",
+     "num=20"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 21,
+    "despues": 21,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "deuda-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Tarjeta",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "edit",
+     "w": 61.8,
+     "h": 44
+    },
+    {
+     "id": "dcol",
+     "w": 314,
+     "h": 53
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡280,000"
+   ],
+   "dato": {
+    "t": "₡280,000",
+    "fs": 28
+   },
+   "margen": [
+    12,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡620,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡55,500",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡232,295",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡47,705",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": true,
+   "espacio": [
+    "«Azul» / .dc-dot encima"
+   ],
+   "pegados": [
+    {
+     "a": "span.dc-dot",
+     "b": "«Azul»",
+     "px": -6,
+     "eje": "h",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 404
+    },
+    {
+     "a": "i",
+     "b": "i",
+     "px": 2,
+     "eje": "h",
+     "clase": "pegado",
+     "tipo": "fondo·fondo",
+     "y": 596
+    }
+   ],
+   "revision": {
+    "fuera": [
+     "fullBar -12→390"
+    ],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=64",
+     "big=28"
+    ]
+   },
+   "revisionBajada": {
+    "fuera": [
+     "fullBar -12→390"
+    ],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=64",
+     "big=28"
+    ]
+   },
+   "espacioBajada": [
+    "«Azul» / .dc-dot encima"
+   ],
+   "pegadosBajada": [
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "div.dv «Sus datosCambiarSaldo₡62»",
+     "px": -56,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·fondo",
+     "y": 0
+    },
+    {
+     "a": "div.dv «Sus datosCambiarSaldo₡62»",
+     "b": "«‹ Atrás»",
+     "px": -15,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "«₡620,000»",
+     "px": -12,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "«Saldo»",
+     "px": -10,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "span.dc-dot",
+     "b": "«Azul»",
+     "px": -6,
+     "eje": "h",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 258
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "«Cambiar»",
+     "px": -3,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "«Sus datos»",
+     "px": -1,
+     "eje": "v",
+     "clase": "pegado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "i",
+     "b": "i",
+     "px": 2,
+     "eje": "h",
+     "clase": "pegado",
+     "tipo": "fondo·fondo",
+     "y": 450
+    }
+   ],
+   "geoBajada": {
+    "pantalla": [
+     390,
+     844
+    ],
+    "full": true,
+    "titulo": {
+     "texto": "Tarjeta",
+     "letra": "22px/600",
+     "lineas": 1,
+     "fs": 22
+    },
+    "toques": [
+     {
+      "id": "full-back",
+      "w": 51.9,
+      "h": 44
+     },
+     {
+      "id": "edit",
+      "w": 61.8,
+      "h": 44
+     },
+     {
+      "id": "dcol",
+      "w": 314,
+      "h": 53
+     }
+    ],
+    "apri": [],
+    "fueraSistema": [],
+    "max": 28,
+    "deMax": [
+     "₡280,000"
+    ],
+    "dato": {
+     "t": "₡280,000",
+     "fs": 28
+    },
+    "margen": [
+     12,
+     24
+    ],
+    "cifras": [
+     {
+      "t": "₡620,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡55,500",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡232,295",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡47,705",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00013 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     }
+    ],
+    "noTexto": [],
+    "hojasDebajo": 0,
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 37,
+    "despues": 37,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "mes-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Pagos de este mes",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "pay",
+     "w": 342,
+     "h": 56
+    },
+    {
+     "id": "reminders",
+     "w": 342,
+     "h": 52
+    }
+   ],
+   "apri": [
+    "Ya pagué"
+   ],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡520,000"
+   ],
+   "dato": {
+    "t": "₡520,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡140,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡165,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡215,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    }
+   ],
+   "noTexto": [
+    {
+     "que": "borde Tarjeta\n›\ntoca pagar",
+     "ratio": 3.95
+    },
+    {
+     "que": "borde Recordármelos en el ",
+     "ratio": 3.95
+    }
+   ],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 32,
+    "despues": 29,
+    "faltan": [
+     "txt: Por pagar  (×3)"
+    ],
+    "sobran": []
+   }
+  },
+  "historial-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Historial de pagos",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 75
+    },
+    {
+     "id": "undo-pay",
+     "w": 342,
+     "h": 44
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡825,000"
+   ],
+   "dato": {
+    "t": "₡825,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡475,051",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡349,949",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 46,
+    "despues": 46,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "intereses-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Tus intereses",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡331,949",
+    "₡2,340,015"
+   ],
+   "dato": {
+    "t": "₡331,949",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡47,705",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡195,044",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡89,200",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡4,125,247",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡6,465,262",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 20,
+    "despues": 20,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "dia-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": false,
+   "titulo": {
+    "texto": "Por día",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [],
+   "apri": [],
+   "fueraSistema": [
+    "31/700 «₡1,300 por día»"
+   ],
+   "max": 31,
+   "deMax": [
+    "₡1,300 por día"
+   ],
+   "dato": {
+    "t": "₡1,300 por día",
+    "fs": 31
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡41,292",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=20",
+     "num=20",
+     "big=28",
+     "num=20"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 9,
+    "despues": 8,
+    "faltan": [
+     "dibujo: img | 90879-ysnned"
+    ],
+    "sobran": []
+   }
+  },
+  "hasta-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Pagos hasta el 23 de noviembre",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "yp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "yp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "yp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "pay",
+     "w": 342,
+     "h": 56
+    },
+    {
+     "id": "reminders",
+     "w": 342,
+     "h": 52
+    }
+   ],
+   "apri": [
+    "Ya pagué"
+   ],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡520,000"
+   ],
+   "dato": {
+    "t": "₡520,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡140,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡165,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡215,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    }
+   ],
+   "noTexto": [
+    {
+     "que": "borde Tarjeta\n›\n5 de novie",
+     "ratio": 3.95
+    },
+    {
+     "que": "borde Recordármelos en el ",
+     "ratio": 3.95
+    }
+   ],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28",
+     "num=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 32,
+    "despues": 29,
+    "faltan": [
+     "txt: Por pagar  (×3)"
+    ],
+    "sobran": []
+   }
+  },
+  "ahorro-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Entradas y salidas",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "fund-undo",
+     "w": 342,
+     "h": 52
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡1,800,000"
+   ],
+   "dato": {
+    "t": "₡1,800,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡1,655,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡60,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡35,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡60,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡60,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [
+    {
+     "que": "borde Deshacer el último",
+     "ratio": 1.2
+    }
+   ],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 23,
+    "despues": 23,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "camino-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": false,
+   "titulo": {
+    "texto": "Cuánto del camino llevás",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 22,
+   "deMax": [
+    "Cuánto del camino llevás"
+   ],
+   "dato": null,
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [],
+   "noTexto": [
+    {
+     "que": "barra bar thick",
+     "ratio": 5.21
+    }
+   ],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 11,
+    "despues": 10,
+    "faltan": [
+     "dibujo: img | 132315-4wodrm"
+    ],
+    "sobran": []
+   }
+  },
+  "gastos-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Gastos del año",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 22,
+   "deMax": [
+    "Gastos del año"
+   ],
+   "dato": null,
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡14,500₡1,208 al",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡210,000₡17,500 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡120,000₡10,000 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [
+    "«marzo» a -3.5 px del borde bottom de .row-btn",
+    "«₡1,208 al mes» a -3.5 px del borde bottom de .row-btn",
+    "«Marchamo» / .row-btn encima",
+    "«₡210,000» / .row-btn encima",
+    "«diciembre» a -3.5 px del borde bottom de .row-btn",
+    "«₡17,500 al mes» a -3.5 px del borde bottom de .row-btn",
+    "«Regalos de diciembre» / .row-btn encima",
+    "«₡120,000» / .row-btn encima"
+   ],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [
+     "Ritevemarzo ✕ Marchamodiciembre",
+     "marzo ✕ Marchamodiciembre",
+     "₡14,500₡1,208 al mes ✕ ₡210,000₡17,500 al mes",
+     "₡1,208 al mes ✕ ₡210,000₡17,500 al mes",
+     "Marchamodiciembre ✕ Regalos de diciembredicie",
+     "diciembre ✕ Regalos de diciembredicie",
+     "₡210,000₡17,500 al mes ✕ ₡120,000₡10,000 al mes",
+     "₡17,500 al mes ✕ ₡120,000₡10,000 al mes"
+    ],
+    "fit": [
+     "big=68",
+     "num=20",
+     "num=20",
+     "big=28",
+     "num=20"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 21,
+    "despues": 21,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "deuda-muchos-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Tarjeta",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "edit",
+     "w": 61.8,
+     "h": 44
+    },
+    {
+     "id": "dcol",
+     "w": 314,
+     "h": 53
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡2,520,000"
+   ],
+   "dato": {
+    "t": "₡2,520,000",
+    "fs": 28
+   },
+   "margen": [
+    12,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡620,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡55,500",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡2,090,655",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡429,345",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": true,
+   "espacio": [
+    "«Azul» / .dc-dot encima"
+   ],
+   "pegados": [
+    {
+     "a": "span.dc-dot",
+     "b": "«Azul»",
+     "px": -6,
+     "eje": "h",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 404
+    },
+    {
+     "a": "i",
+     "b": "i",
+     "px": 2,
+     "eje": "h",
+     "clase": "pegado",
+     "tipo": "fondo·fondo",
+     "y": 596
+    }
+   ],
+   "revision": {
+    "fuera": [
+     "fullBar -12→390"
+    ],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=64",
+     "big=28"
+    ]
+   },
+   "revisionBajada": {
+    "fuera": [
+     "fullBar -12→390"
+    ],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=64",
+     "big=28"
+    ]
+   },
+   "espacioBajada": [
+    "«Azul» / .dc-dot encima"
+   ],
+   "pegadosBajada": [
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "div.cr-bloque «₡2,520,000Pagaste en tot»",
+     "px": -56,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·fondo",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "«₡140,000»",
+     "px": -18,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "«31 de julio de 2026»",
+     "px": -17,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div.cr-bloque «₡2,520,000Pagaste en tot»",
+     "b": "«‹ Atrás»",
+     "px": -15,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "«Bajó ₡117,864 · intereses ₡2»",
+     "px": -14,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "«14 h»",
+     "px": -10,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    }
+   ],
+   "geoBajada": {
+    "pantalla": [
+     390,
+     844
+    ],
+    "full": true,
+    "titulo": {
+     "texto": "Tarjeta",
+     "letra": "22px/600",
+     "lineas": 1,
+     "fs": 22
+    },
+    "toques": [
+     {
+      "id": "full-back",
+      "w": 51.9,
+      "h": 44
+     },
+     {
+      "id": "edit",
+      "w": 61.8,
+      "h": 44
+     },
+     {
+      "id": "dcol",
+      "w": 314,
+      "h": 53
+     }
+    ],
+    "apri": [],
+    "fueraSistema": [],
+    "max": 28,
+    "deMax": [
+     "₡2,520,000"
+    ],
+    "dato": {
+     "t": "₡2,520,000",
+     "fs": 28
+    },
+    "margen": [
+     12,
+     24
+    ],
+    "cifras": [
+     {
+      "t": "₡620,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡55,500",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡2,090,655",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡429,345",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00013 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00013 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00013 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     }
+    ],
+    "noTexto": [],
+    "hojasDebajo": 0,
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 101,
+    "despues": 101,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "mes-muchos-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Pagos de este mes",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "mp-pick",
+     "w": 364,
+     "h": 71
+    },
+    {
+     "id": "dhist",
+     "w": 44,
+     "h": 44
+    },
+    {
+     "id": "pay",
+     "w": 342,
+     "h": 56
+    },
+    {
+     "id": "reminders",
+     "w": 342,
+     "h": 52
+    }
+   ],
+   "apri": [
+    "Ya pagué"
+   ],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡871,000"
+   ],
+   "dato": {
+    "t": "₡871,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡55,500",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡55,500",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡165,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡165,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡215,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    },
+    {
+     "t": "₡215,000",
+     "tab": true,
+     "der": 13,
+     "ok": true
+    }
+   ],
+   "noTexto": [
+    {
+     "que": "borde Tarjeta\n›\ntoca pagar",
+     "ratio": 3.95
+    },
+    {
+     "que": "borde Recordármelos en el ",
+     "ratio": 3.95
+    }
+   ],
+   "hojasDebajo": 0,
+   "desliza": true,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28"
+    ]
+   },
+   "revisionBajada": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=28"
+    ]
+   },
+   "espacioBajada": [],
+   "pegadosBajada": [
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásPagos de este mes»",
+     "b": "«Pagos de este mes»",
+     "px": -22,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásPagos de este mes»",
+     "b": "«Por pagar»",
+     "px": -7,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    }
+   ],
+   "geoBajada": {
+    "pantalla": [
+     390,
+     844
+    ],
+    "full": true,
+    "titulo": {
+     "texto": "Pagos de este mes",
+     "letra": "22px/600",
+     "lineas": 1,
+     "fs": 22
+    },
+    "toques": [
+     {
+      "id": "full-back",
+      "w": 51.9,
+      "h": 44
+     },
+     {
+      "id": "mp-pick",
+      "w": 364,
+      "h": 71
+     },
+     {
+      "id": "dhist",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "id": "mp-pick",
+      "w": 364,
+      "h": 71
+     },
+     {
+      "id": "dhist",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "id": "mp-pick",
+      "w": 364,
+      "h": 71
+     },
+     {
+      "id": "dhist",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "id": "mp-pick",
+      "w": 364,
+      "h": 71
+     },
+     {
+      "id": "dhist",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "id": "mp-pick",
+      "w": 364,
+      "h": 71
+     },
+     {
+      "id": "dhist",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "id": "mp-pick",
+      "w": 364,
+      "h": 71
+     },
+     {
+      "id": "dhist",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "id": "pay",
+      "w": 342,
+      "h": 56
+     },
+     {
+      "id": "reminders",
+      "w": 342,
+      "h": 52
+     }
+    ],
+    "apri": [
+     "Ya pagué"
+    ],
+    "fueraSistema": [],
+    "max": 28,
+    "deMax": [
+     "₡871,000"
+    ],
+    "dato": {
+     "t": "₡871,000",
+     "fs": 28
+    },
+    "margen": [
+     24,
+     24
+    ],
+    "cifras": [
+     {
+      "t": "₡55,500",
+      "tab": true,
+      "der": 13,
+      "ok": true
+     },
+     {
+      "t": "₡55,500",
+      "tab": true,
+      "der": 13,
+      "ok": true
+     },
+     {
+      "t": "₡165,000",
+      "tab": true,
+      "der": 13,
+      "ok": true
+     },
+     {
+      "t": "₡165,000",
+      "tab": true,
+      "der": 13,
+      "ok": true
+     },
+     {
+      "t": "₡215,000",
+      "tab": true,
+      "der": 13,
+      "ok": true
+     },
+     {
+      "t": "₡215,000",
+      "tab": true,
+      "der": 13,
+      "ok": true
+     }
+    ],
+    "noTexto": [
+     {
+      "que": "borde Tarjeta\n›\ntoca pagar",
+      "ratio": 3.95
+     },
+     {
+      "que": "borde Recordármelos en el ",
+      "ratio": 3.95
+     }
+    ],
+    "hojasDebajo": 0,
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 53,
+    "despues": 47,
+    "faltan": [
+     "txt: Por pagar  (×6)"
+    ],
+    "sobran": []
+   }
+  },
+  "historial-muchos-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Historial de pagos",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 75
+    },
+    {
+     "id": "undo-pay",
+     "w": 342,
+     "h": 44
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡7,425,000"
+   ],
+   "dato": {
+    "t": "₡7,425,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡4,275,459",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡3,149,541",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": true,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "revisionBajada": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "espacioBajada": [],
+   "pegadosBajada": [],
+   "geoBajada": {
+    "pantalla": [
+     390,
+     844
+    ],
+    "full": true,
+    "titulo": {
+     "texto": "Historial de pagos",
+     "letra": "22px/600",
+     "lineas": 1,
+     "fs": 22
+    },
+    "toques": [
+     {
+      "id": "full-back",
+      "w": 51.9,
+      "h": 44
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 76
+     },
+     {
+      "id": "dhist",
+      "w": 342,
+      "h": 75
+     },
+     {
+      "id": "undo-pay",
+      "w": 342,
+      "h": 44
+     }
+    ],
+    "apri": [],
+    "fueraSistema": [],
+    "max": 28,
+    "deMax": [
+     "₡7,425,000"
+    ],
+    "dato": {
+     "t": "₡7,425,000",
+     "fs": 28
+    },
+    "margen": [
+     24,
+     24
+    ],
+    "cifras": [
+     {
+      "t": "₡4,275,459",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡3,149,541",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡215,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡215,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡215,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡215,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡215,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡215,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡215,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡215,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡215,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00013 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡165,0008 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": false,
+      "der": 38,
+      "ok": false
+     }
+    ],
+    "noTexto": [],
+    "hojasDebajo": 0,
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 286,
+    "despues": 286,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "ahorro-muchos-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Entradas y salidas",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "fund-undo",
+     "w": 342,
+     "h": 52
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡1,800,000"
+   ],
+   "dato": {
+    "t": "₡1,800,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡1,532,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡5,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡6,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡7,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡8,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡9,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡10,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡11,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡60,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡5,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡6,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡7,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡8,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡35,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡9,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡10,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡60,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡11,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡5,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡6,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡7,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡8,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡60,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡9,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡10,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡11,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡5,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡6,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡7,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡8,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡9,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡10,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡11,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡5,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "+₡6,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [
+    {
+     "que": "borde Deshacer el último",
+     "ratio": 1.2
+    }
+   ],
+   "hojasDebajo": 0,
+   "desliza": true,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "revisionBajada": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "espacioBajada": [],
+   "pegadosBajada": [],
+   "geoBajada": {
+    "pantalla": [
+     390,
+     844
+    ],
+    "full": true,
+    "titulo": {
+     "texto": "Entradas y salidas",
+     "letra": "22px/600",
+     "lineas": 1,
+     "fs": 22
+    },
+    "toques": [
+     {
+      "id": "full-back",
+      "w": 51.9,
+      "h": 44
+     },
+     {
+      "id": "fund-undo",
+      "w": 342,
+      "h": 52
+     }
+    ],
+    "apri": [],
+    "fueraSistema": [],
+    "max": 28,
+    "deMax": [
+     "₡1,800,000"
+    ],
+    "dato": {
+     "t": "₡1,800,000",
+     "fs": 28
+    },
+    "margen": [
+     24,
+     24
+    ],
+    "cifras": [
+     {
+      "t": "₡1,532,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡5,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡6,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡7,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "−₡8,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡9,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡10,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡11,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡60,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "−₡5,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡6,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡7,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡8,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "−₡35,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "−₡9,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡10,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡60,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡11,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡5,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "−₡6,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡7,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡8,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡60,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡9,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "−₡10,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡11,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡5,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡6,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "−₡7,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡8,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡9,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡10,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "−₡11,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡5,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "+₡6,000",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     }
+    ],
+    "noTexto": [
+     {
+      "que": "borde Deshacer el último",
+      "ratio": 1.2
+     }
+    ],
+    "hojasDebajo": 0,
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 113,
+    "despues": 113,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "gastos-muchos-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Gastos del año",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    },
+    {
+     "id": "yearly-view",
+     "w": 342,
+     "h": 30
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 22,
+   "deMax": [
+    "Gastos del año"
+   ],
+   "dato": null,
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡14,500₡1,208 al",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡14,500₡1,208 al",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡14,500₡1,208 al",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡14,500₡1,208 al",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡210,000₡17,500 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡120,000₡10,000 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡210,000₡17,500 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡120,000₡10,000 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡210,000₡17,500 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡120,000₡10,000 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡210,000₡17,500 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡120,000₡10,000 ",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [
+    "«marzo» a -3.5 px del borde bottom de .row-btn",
+    "«₡1,208 al mes» a -3.5 px del borde bottom de .row-btn",
+    "«Riteve 3» / .row-btn encima",
+    "«₡14,500» / .row-btn encima",
+    "«Riteve 6» / .row-btn encima",
+    "«Riteve 9» / .row-btn encima",
+    "«Marchamo» / .row-btn encima",
+    "«₡210,000» / .row-btn encima",
+    "«diciembre» a -3.5 px del borde bottom de .row-btn",
+    "«₡17,500 al mes» a -3.5 px del borde bottom de .row-btn",
+    "«Regalos de diciembre» / .row-btn encima",
+    "«₡120,000» / .row-btn encima",
+    "«₡10,000 al mes» a -3.5 px del borde bottom de .row-btn",
+    "«Marchamo 2» / .row-btn encima",
+    "«Regalos de diciembre 4» / .row-btn encima",
+    "«Marchamo 5» / .row-btn encima",
+    "«Regalos de diciembre 7» / .row-btn encima",
+    "«Marchamo 8» / .row-btn encima",
+    "«Regalos de diciembre 10» / .row-btn encima"
+   ],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [
+     "Ritevemarzo ✕ Riteve 3marzo",
+     "marzo ✕ Riteve 3marzo",
+     "₡14,500₡1,208 al mes ✕ ₡14,500₡1,208 al mes",
+     "₡1,208 al mes ✕ ₡14,500₡1,208 al mes",
+     "Riteve 3marzo ✕ Riteve 6marzo",
+     "marzo ✕ Riteve 6marzo",
+     "Riteve 6marzo ✕ Riteve 9marzo",
+     "marzo ✕ Riteve 9marzo",
+     "Riteve 9marzo ✕ Marchamodiciembre",
+     "marzo ✕ Marchamodiciembre",
+     "₡14,500₡1,208 al mes ✕ ₡210,000₡17,500 al mes",
+     "₡1,208 al mes ✕ ₡210,000₡17,500 al mes",
+     "Marchamodiciembre ✕ Regalos de diciembredicie",
+     "diciembre ✕ Regalos de diciembredicie",
+     "₡210,000₡17,500 al mes ✕ ₡120,000₡10,000 al mes",
+     "₡17,500 al mes ✕ ₡120,000₡10,000 al mes",
+     "Regalos de diciembredicie ✕ Marchamo 2diciembre",
+     "diciembre ✕ Marchamo 2diciembre",
+     "₡120,000₡10,000 al mes ✕ ₡210,000₡17,500 al mes",
+     "₡10,000 al mes ✕ ₡210,000₡17,500 al mes",
+     "Marchamo 2diciembre ✕ Regalos de diciembre 4dic",
+     "diciembre ✕ Regalos de diciembre 4dic",
+     "Regalos de diciembre 4dic ✕ Marchamo 5diciembre",
+     "diciembre ✕ Marchamo 5diciembre",
+     "Marchamo 5diciembre ✕ Regalos de diciembre 7dic",
+     "diciembre ✕ Regalos de diciembre 7dic",
+     "Regalos de diciembre 7dic ✕ Marchamo 8diciembre",
+     "diciembre ✕ Marchamo 8diciembre",
+     "Marchamo 8diciembre ✕ Regalos de diciembre 10di",
+     "diciembre ✕ Regalos de diciembre 10di"
+    ],
+    "fit": [
+     "big=68",
+     "num=20",
+     "big=28",
+     "num=20"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 75,
+    "despues": 75,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "deuda-vacia-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Tarjeta",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "edit",
+     "w": 61.8,
+     "h": 44
+    },
+    {
+     "id": "dcol",
+     "w": 314,
+     "h": 53
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 22,
+   "deMax": [
+    "Tarjeta"
+   ],
+   "dato": null,
+   "margen": [
+    12,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡620,000",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡55,500",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [
+    "«Azul» / .dc-dot encima"
+   ],
+   "pegados": [
+    {
+     "a": "span.dc-dot",
+     "b": "«Azul»",
+     "px": -6,
+     "eje": "h",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 404
+    }
+   ],
+   "revision": {
+    "fuera": [
+     "fullBar -12→390"
+    ],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=64",
+     "big=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 20,
+    "despues": 20,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "intereses-vacia-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Tus intereses",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡0",
+    "₡2,340,015"
+   ],
+   "dato": {
+    "t": "₡0",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡4,125,247",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡6,465,262",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 14,
+    "despues": 14,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "camino-vacia-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": false,
+   "titulo": {
+    "texto": "Cuánto del camino llevás",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 22,
+   "deMax": [
+    "Cuánto del camino llevás"
+   ],
+   "dato": null,
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 11,
+    "despues": 10,
+    "faltan": [
+     "dibujo: img | 132315-4wodrm"
+    ],
+    "sobran": []
+   }
+  },
+  "cuotas-cuotas-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Tus cuotas",
+    "letra": "22px/600",
+    "lineas": 3,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 95.5
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 95.5
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 95.5
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 94.5
+    },
+    {
+     "id": "close",
+     "w": 342,
+     "h": 54
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡115,000"
+   ],
+   "dato": {
+    "t": "₡115,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡15,000",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡100,000",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡245,000",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    },
+    {
+     "t": "₡360,000",
+     "tab": true,
+     "der": 38,
+     "ok": true
+    }
+   ],
+   "noTexto": [
+    {
+     "que": "borde Entendido",
+     "ratio": 3.95
+    }
+   ],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "big=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 27,
+    "despues": 27,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "quincena-pro-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": false,
+   "titulo": {
+    "texto": "Por quincena",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 22,
+   "deMax": [
+    "Por quincena"
+   ],
+   "dato": null,
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡652,500",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡444,354",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡208,146",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡797,500",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡414,354",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡383,146",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=20",
+     "num=20",
+     "big=28",
+     "num=20",
+     "num=20",
+     "num=20",
+     "num=20",
+     "num=20",
+     "num=20",
+     "num=20",
+     "num=20"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 15,
+    "despues": 15,
+    "faltan": [],
+    "sobran": []
+   }
+  }
+ }
+}

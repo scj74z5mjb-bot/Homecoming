@@ -1,0 +1,53 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 666,
+   "total": 666
+  },
+  "espacio-8px": {
+   "si": 702,
+   "total": 702
+  },
+  "toques-44": {
+   "si": 666,
+   "total": 666
+  },
+  "no-se-pierde": {
+   "si": 666,
+   "total": 666
+  },
+  "nada-nuevo": {
+   "si": 666,
+   "total": 666
+  },
+  "reducir-movimiento": {
+   "si": 666,
+   "total": 666
+  },
+  "consola": {
+   "si": 666,
+   "total": 666
+  },
+  "orden-y-tope": {
+   "si": 432,
+   "total": 432
+  },
+  "abrir-las-otras": {
+   "si": 36,
+   "total": 36
+  },
+  "contraste-texto": {
+   "si": 666,
+   "total": 666
+  },
+  "contraste-graficos": {
+   "si": 6012,
+   "total": 6012
+  }
+ },
+ "total": {
+  "si": 11844,
+  "tot": 11844
+ },
+ "fallas": []
+}

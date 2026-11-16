@@ -1,0 +1,67 @@
+{
+ "cuenta": {
+  "fila-22-entrada": {
+   "si": 1,
+   "total": 1
+  },
+  "fuera-cortado": {
+   "si": 3,
+   "total": 3
+  },
+  "espacio-8px": {
+   "si": 3,
+   "total": 3
+  },
+  "toques-44": {
+   "si": 3,
+   "total": 3
+  },
+  "filas-mismo-alto": {
+   "si": 2,
+   "total": 2
+  },
+  "no-se-pierde": {
+   "si": 2,
+   "total": 3
+  },
+  "consola": {
+   "si": 3,
+   "total": 3
+  },
+  "seis-datos-y-tres-filas": {
+   "si": 1,
+   "total": 1
+  },
+  "una-pantalla-440x956": {
+   "si": 1,
+   "total": 1
+  },
+  "abre-su-pantalla": {
+   "si": 0,
+   "total": 3
+  },
+  "contraste-texto": {
+   "si": 3,
+   "total": 3
+  }
+ },
+ "fallas": [
+  "abre-su-pantalla · numeros-a-la-vista·base·light·440·app {\"abierta\":false,\"k\":\"\",\"full\":true,\"titulos\":[],\"atras\":true}",
+  "abre-su-pantalla · numeros-a-la-vista·base·light·440·datos {\"abierta\":false,\"k\":\"\",\"full\":true,\"titulos\":[],\"atras\":true}",
+  "abre-su-pantalla · numeros-a-la-vista·base·light·440·ayuda {\"abierta\":false,\"k\":\"\",\"full\":true,\"titulos\":[],\"atras\":true}",
+  "no-se-pierde · numeros-a-la-vista·base·light·440 sale sin permiso: [\"Idioma\",\"Español\",\"Tema\",\"Claro\",\"Moneda\",\"₡\",\"Se guardan solo en este celular. Descargá un respaldo de vez en cuando.\",\"Descargar respaldo\",\"Exportar pagos (CSV)\",\"Restaurar un respaldo\",\"Borrar todo y empezar de cero\",\"Ver el recorrido otra vez\",\"Datos de ejemplo\",\"Contanos\",\"¿Algo no se entiende? Escribinos.\"] · la lista dice que sale y no salió: [] · entra sin permiso: [] · la lista dice que entra y no entró: [\"/^(Atrás|Back)$/\",\"/^(Atrás|Back)$/\",\"/^(Atrás|Back)$/\"]"
+ ],
+ "total": [
+  22,
+  26
+ ],
+ "peorContraste": {
+  "t": "Borrar todo y empezar de cero",
+  "ratio": 4.8,
+  "minimo": 4.5,
+  "texto": "#F47C7C",
+  "fondo": "#2C3347",
+  "fs": 17,
+  "caso": "ajustes-una-vez-base-light-440-abiertos"
+ }
+}

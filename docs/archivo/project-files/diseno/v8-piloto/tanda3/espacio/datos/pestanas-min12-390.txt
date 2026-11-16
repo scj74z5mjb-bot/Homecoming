@@ -1,0 +1,8 @@
+10 px · pegado · v · progress #view · div.bar.thick  |  «2 meses» · fondo·texto · en 1 (p. ej. normal 390 día)
+10 px · pegado · v · progress #view · i  |  «2 meses» · fondo·texto · en 1 (p. ej. normal 390 día)
+11 px · pegado · v · today #view · div.step-row «01Tu aguinaldoDecidí ant»  |  «Tus próximos pasos» · fondo·texto · en 1 (p. ej. normal 390 día)
+11 px · pegado · v · progress #view · div.bar.thick  |  «1 mes» · fondo·texto · en 1 (p. ej. normal 390 día)
+11 px · pegado · v · progress #view · div.bar.thick  |  «3 meses» · fondo·texto · en 1 (p. ej. normal 390 día)
+11 px · pegado · v · progress #view · i  |  «1 mes» · fondo·texto · en 1 (p. ej. normal 390 día)
+8 casos medidos · 6 pares distintos a menos de 12 px · 6 sin permiso
+FALLA

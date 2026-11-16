@@ -1,0 +1,455 @@
+{
+ "fallas": [
+  "estilo-390-dia-normal ajustes: fuera/cortado/encimado {\"fuera\":[\"door wrapv 80→430\",\"val 375→391\",\"chev 401→407\"],\"cortado\":[],\"encima\":[]}",
+  "estilo-390-dia-normal: toque menor de 44 × 44 [{\"t\":\"cur-sheet «Moneda ₡ ›»\",\"w\":350,\"h\":30}]",
+  "agrupado-390-dia-normal ajustes: fuera/cortado/encimado {\"fuera\":[\"door wrapv 80→430\",\"val 396→412\",\"chev 424→430\"],\"cortado\":[],\"encima\":[]}",
+  "agrupado-390-dia-normal: toque menor de 44 × 44 [{\"t\":\"cur-sheet «Moneda ₡ ›»\",\"w\":350,\"h\":30}]",
+  "estilo-390-dia-normal: no se pierde nada FALLA {\"faltan\":[\"txt: ›\",\"txt: Ahorro al mes\",\"txt: ₡60,000\",\"toca: set-f | ahorro al mes ₡60,000 ›\"],\"sobran\":[]}",
+  "agrupado-390-dia-normal: no se pierde nada FALLA [\"«txt: ›» falta 1 (no está en la lista)\",\"«txt: Ahorro al mes» falta 1 (no está en la lista)\",\"«txt: ₡60,000» falta 1 (no está en la lista)\",\"«toca: set-f | ahorro al mes ₡60,000 ›» falta 1 (no está en la lista)\"]",
+  "estilo-390-dia-largos ajustes: fuera/cortado/encimado {\"fuera\":[\"door wrapv 80→430\",\"val 199→391\",\"chev 401→407\"],\"cortado\":[],\"encima\":[]}",
+  "estilo-390-dia-largos: toque menor de 44 × 44 [{\"t\":\"cur-sheet «Moneda ₡ ›»\",\"w\":350,\"h\":30}]",
+  "agrupado-390-dia-largos ajustes: fuera/cortado/encimado {\"fuera\":[\"door wrapv 80→430\",\"val 220→412\",\"chev 424→430\"],\"cortado\":[],\"encima\":[]}",
+  "agrupado-390-dia-largos: toque menor de 44 × 44 [{\"t\":\"cur-sheet «Moneda ₡ ›»\",\"w\":350,\"h\":30}]",
+  "estilo-390-dia-largos: no se pierde nada FALLA {\"faltan\":[\"txt: ›\",\"txt: Ahorro al mes\",\"txt: ₡60,000\",\"toca: set-f | ahorro al mes ₡60,000 ›\"],\"sobran\":[]}",
+  "agrupado-390-dia-largos: no se pierde nada FALLA [\"«txt: ›» falta 1 (no está en la lista)\",\"«txt: Ahorro al mes» falta 1 (no está en la lista)\",\"«txt: ₡60,000» falta 1 (no está en la lista)\",\"«toca: set-f | ahorro al mes ₡60,000 ›» falta 1 (no está en la lista)\"]",
+  "estilo-390-dia-propios ajustes: fuera/cortado/encimado {\"fuera\":[\"door wrapv 80→430\",\"val 375→391\",\"chev 401→407\"],\"cortado\":[],\"encima\":[]}",
+  "estilo-390-dia-propios: toque menor de 44 × 44 [{\"t\":\"cur-sheet «Moneda ₡ ›»\",\"w\":350,\"h\":30}]",
+  "agrupado-390-dia-propios ajustes: fuera/cortado/encimado {\"fuera\":[\"door wrapv 80→430\",\"val 396→412\",\"chev 424→430\"],\"cortado\":[],\"encima\":[]}",
+  "agrupado-390-dia-propios: toque menor de 44 × 44 [{\"t\":\"cur-sheet «Moneda ₡ ›»\",\"w\":350,\"h\":30}]",
+  "estilo-390-dia-propios: no se pierde nada FALLA {\"faltan\":[\"txt: ›\",\"txt: Ahorro al mes\",\"txt: ₡60,000\",\"toca: set-f | ahorro al mes ₡60,000 ›\"],\"sobran\":[]}",
+  "agrupado-390-dia-propios: no se pierde nada FALLA [\"«txt: ›» falta 1 (no está en la lista)\",\"«txt: Ahorro al mes» falta 1 (no está en la lista)\",\"«txt: ₡60,000» falta 1 (no está en la lista)\",\"«toca: set-f | ahorro al mes ₡60,000 ›» falta 1 (no está en la lista)\"]",
+  "agrupado-390-dia-largos-ajustes: contraste «Borrar todo y empezar de cero» 1.46:1 (mín 4.5)",
+  "agrupado-390-dia-normal-ajustes: contraste «Borrar todo y empezar de cero» 1.46:1 (mín 4.5)",
+  "estilo-390-dia-largos-segunda: contraste «Borrar todo y empezar de cero» 1.35:1 (mín 4.5)",
+  "estilo-390-dia-normal-segunda: contraste «Borrar todo y empezar de cero» 1.35:1 (mín 4.5)",
+  "agrupado-390-dia-largos-ajustes: «Borrar todo» 1.46:1",
+  "agrupado-390-dia-normal-ajustes: «Borrar todo» 1.46:1",
+  "estilo-390-dia-largos-segunda: «Borrar todo» 1.35:1",
+  "estilo-390-dia-normal-segunda: «Borrar todo» 1.35:1"
+ ],
+ "peorTexto": {
+  "agrupado": {
+   "t": "Borrar todo y empezar de cero",
+   "ratio": 1.46,
+   "minimo": 4.5,
+   "texto": "#6B3A3A",
+   "fondo": "#272F43",
+   "fs": 17,
+   "caso": "agrupado-390-dia-largos-ajustes"
+  },
+  "app": {
+   "t": "Borrar todo y empezar de cero",
+   "ratio": 6.16,
+   "minimo": 4.5,
+   "texto": "#B3261E",
+   "fondo": "#FBF8F1",
+   "fs": 17,
+   "caso": "app-390-dia-largos-segunda"
+  },
+  "estilo": {
+   "t": "Borrar todo y empezar de cero",
+   "ratio": 1.35,
+   "minimo": 4.5,
+   "texto": "#6B3A3A",
+   "fondo": "#2B344D",
+   "fs": 17,
+   "caso": "estilo-390-dia-largos-segunda"
+  }
+ },
+ "peorLinea": {
+  "agrupado": {
+   "que": "línea bajo «Ver el recorrido otra ve»",
+   "ratio": 1.64,
+   "color": "#4C5266",
+   "fondo": "#2A3249",
+   "lado": "hueco",
+   "pasa": false,
+   "caso": "agrupado-390-dia-largos-ajustes"
+  },
+  "app": {
+   "que": "línea bajo «Cómo te llamo»",
+   "ratio": 1.39,
+   "color": "#D3CEC4",
+   "fondo": "#F6F1E7",
+   "lado": "afuera",
+   "pasa": false,
+   "caso": "app-390-dia-largos-ajustes"
+  },
+  "estilo": {
+   "que": "línea bajo «Tema»",
+   "ratio": 1.63,
+   "color": "#484D5E",
+   "fondo": "#262D40",
+   "lado": "afuera",
+   "pasa": false,
+   "caso": "estilo-390-dia-normal-ajustes"
+  }
+ },
+ "rojo": {
+  "agrupado-390-dia-largos-ajustes": 1.46,
+  "agrupado-390-dia-normal-ajustes": 1.46,
+  "app-390-dia-largos-segunda": 6.16,
+  "app-390-dia-normal-segunda": 6.16,
+  "estilo-390-dia-largos-segunda": 1.35,
+  "estilo-390-dia-normal-segunda": 1.35
+ },
+ "res": {
+  "390-dia-normal": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [
+      "door wrapv 80→430",
+      "val 375→391",
+      "chev 401→407"
+     ],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [
+     {
+      "t": "cur-sheet «Moneda ₡ ›»",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 91,
+     "faltan": [
+      "txt: ›",
+      "txt: Ahorro al mes",
+      "txt: ₡60,000",
+      "toca: set-f | ahorro al mes ₡60,000 ›"
+     ],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [
+      "door wrapv 80→430",
+      "val 396→412",
+      "chev 424→430"
+     ],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [
+     {
+      "t": "cur-sheet «Moneda ₡ ›»",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [
+      "«txt: ›» falta 1 (no está en la lista)",
+      "«txt: Ahorro al mes» falta 1 (no está en la lista)",
+      "«txt: ₡60,000» falta 1 (no está en la lista)",
+      "«toca: set-f | ahorro al mes ₡60,000 ›» falta 1 (no está en la lista)"
+     ],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 89,
+    "faltan": [
+     "txt: ›",
+     "txt: Ahorro al mes",
+     "txt: ₡60,000",
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: set-f | ahorro al mes ₡60,000 ›",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9",
+     "txt: Atrás",
+     "toca: sheet-back | atrás"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "390-dia-largos": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [
+      "door wrapv 80→430",
+      "val 199→391",
+      "chev 401→407"
+     ],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [
+     {
+      "t": "cur-sheet «Moneda ₡ ›»",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 91,
+     "faltan": [
+      "txt: ›",
+      "txt: Ahorro al mes",
+      "txt: ₡60,000",
+      "toca: set-f | ahorro al mes ₡60,000 ›"
+     ],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [
+      "door wrapv 80→430",
+      "val 220→412",
+      "chev 424→430"
+     ],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [
+     {
+      "t": "cur-sheet «Moneda ₡ ›»",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [
+      "«txt: ›» falta 1 (no está en la lista)",
+      "«txt: Ahorro al mes» falta 1 (no está en la lista)",
+      "«txt: ₡60,000» falta 1 (no está en la lista)",
+      "«toca: set-f | ahorro al mes ₡60,000 ›» falta 1 (no está en la lista)"
+     ],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 89,
+    "faltan": [
+     "txt: ›",
+     "txt: Ahorro al mes",
+     "txt: ₡60,000",
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: set-f | ahorro al mes ₡60,000 ›",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9",
+     "txt: Atrás",
+     "toca: sheet-back | atrás"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  },
+  "390-dia-propios": {
+   "app": {
+    "revision": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": []
+   },
+   "estilo": {
+    "revision": {
+     "fuera": [
+      "door wrapv 80→430",
+      "val 375→391",
+      "chev 401→407"
+     ],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [
+     {
+      "t": "cur-sheet «Moneda ₡ ›»",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "titulo2": "Más",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "antes": 95,
+     "despues": 91,
+     "faltan": [
+      "txt: ›",
+      "txt: Ahorro al mes",
+      "txt: ₡60,000",
+      "toca: set-f | ahorro al mes ₡60,000 ›"
+     ],
+     "sobran": []
+    }
+   },
+   "agrupado": {
+    "revision": {
+     "fuera": [
+      "door wrapv 80→430",
+      "val 396→412",
+      "chev 424→430"
+     ],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques": [
+     {
+      "t": "cur-sheet «Moneda ₡ ›»",
+      "w": 350,
+      "h": 30
+     }
+    ],
+    "titulo2": "Datos de ejemplo",
+    "revision2": {
+     "fuera": [],
+     "cortado": [],
+     "encima": [],
+     "fit": []
+    },
+    "toques2": [],
+    "errores": [],
+    "bolsa": {
+     "faltan": [
+      "«txt: ›» falta 1 (no está en la lista)",
+      "«txt: Ahorro al mes» falta 1 (no está en la lista)",
+      "«txt: ₡60,000» falta 1 (no está en la lista)",
+      "«toca: set-f | ahorro al mes ₡60,000 ›» falta 1 (no está en la lista)"
+     ],
+     "sobran": []
+    }
+   },
+   "agrupadoDiferencias": {
+    "antes": 95,
+    "despues": 89,
+    "faltan": [
+     "txt: ›",
+     "txt: Ahorro al mes",
+     "txt: ₡60,000",
+     "txt: Más  (×2)",
+     "txt: Ejemplos, archivos y recorrido",
+     "toca: set-f | ahorro al mes ₡60,000 ›",
+     "toca: more | más ejemplos, archivos y recorrido ›",
+     "dibujo: img | 85379-7j0fg9",
+     "txt: Atrás",
+     "toca: sheet-back | atrás"
+    ],
+    "sobran": [
+     "txt: Tus números",
+     "txt: La app",
+     "txt: Ayuda",
+     "txt: Datos de ejemplo",
+     "toca: more | datos de ejemplo ›"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,1468 @@
+{
+ "fallas": [
+  "pago-extra-440-noche: el renglón permitido «dibujo: img | 94339-1q2ytvq» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 99147-nu3h6s\"]",
+  "pago-extra-440-noche sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 99147-nu3h6s\"] sobran []",
+  "por-dia-440-noche: el renglón permitido «dibujo: img | 89487-1uqr4cw» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 96983-1gztgjd\"]",
+  "por-dia-440-noche sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 96983-1gztgjd\"] sobran []",
+  "que-podes-mover-440-dia: el renglón permitido «dibujo: img | 64987-1lb2n59» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 94395-1rqju38\"]",
+  "que-podes-mover-440-dia sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 94395-1rqju38\"] sobran []",
+  "que-podes-mover-440-noche: el renglón permitido «dibujo: img | 65467-1la0yds» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 69303-1hrjz78\"]",
+  "que-podes-mover-440-noche sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 69303-1hrjz78\"] sobran []",
+  "queres-ahorrar-440-noche: el renglón permitido «dibujo: img | 84823-1o5hu2s» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 87231-4qhn3r\"]",
+  "queres-ahorrar-440-noche sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 87231-4qhn3r\"] sobran []",
+  "siguiente-meta-440-noche: el renglón permitido «dibujo: img | 84823-1o5hu2s» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 87231-4qhn3r\"]",
+  "siguiente-meta-440-noche sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 87231-4qhn3r\"] sobran []",
+  "camino-440-noche: el renglón permitido «dibujo: img | 127451-i4s7a1» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 132567-15gm8py\"]",
+  "camino-440-noche sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 132567-15gm8py\"] sobran []",
+  "cual-conviene-440-dia: el renglón permitido «dibujo: img | 111587-19r1mzv» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 87495-15fvd3r\"]",
+  "cual-conviene-440-dia sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 87495-15fvd3r\"] sobran []",
+  "cual-conviene-440-noche: el renglón permitido «dibujo: img | 112411-p53ets» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 91071-1vltkew\"]",
+  "cual-conviene-440-noche sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 91071-1vltkew\"] sobran []",
+  "lo-basico-440-noche: el renglón permitido «dibujo: img | 89487-1uqr4cw» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 96983-1gztgjd\"]",
+  "lo-basico-440-noche sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 96983-1gztgjd\"] sobran []",
+  "gasto-440-dia: el renglón permitido «dibujo: img | 64639-1pvb2u6» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 85007-1u17mc5\"]",
+  "gasto-440-dia sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 85007-1u17mc5\"] sobran []",
+  "gasto-440-noche: el renglón permitido «dibujo: img | 63323-1d9cmvk» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 86271-1ll3sei\"]",
+  "gasto-440-noche sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 86271-1ll3sei\"] sobran []",
+  "gasto-de-cual-440-dia: el renglón permitido «dibujo: img | 64639-1pvb2u6» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 85007-1u17mc5\"]",
+  "gasto-de-cual-440-dia sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 85007-1u17mc5\"] sobran []",
+  "gasto-ya-anotaste-440-dia: el renglón permitido «dibujo: img | 64639-1pvb2u6» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 85007-1u17mc5\"]",
+  "gasto-ya-anotaste-440-dia sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 85007-1u17mc5\"] sobran []",
+  "gasto-de-cual-440-noche: el renglón permitido «dibujo: img | 63323-1d9cmvk» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 86271-1ll3sei\"]",
+  "gasto-de-cual-440-noche sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 86271-1ll3sei\"] sobran []",
+  "gasto-ya-anotaste-440-noche: el renglón permitido «dibujo: img | 63323-1d9cmvk» no está en la 7.114 (lista vieja); la 7.114 trae [\"dibujo: img | 86271-1ll3sei\"]",
+  "gasto-ya-anotaste-440-noche sin-dibujo: NO IGUAL A LA 7.114: faltan [\"dibujo: img | 86271-1ll3sei\"] sobran []"
+ ],
+ "res": {
+  "por-dia-440-dia": {
+   "app": {
+    "alto": 383,
+    "importa": {
+     "id": "dayHero",
+     "desdeArriba": 102
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 598.6,
+     "bottom": 670.6,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 367,
+    "altoTodo": 367,
+    "importa": {
+     "id": "dayHero",
+     "desdeArriba": 77
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     9,
+     8
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 367,
+    "altoTodo": 367,
+    "importa": {
+     "id": "dayHero",
+     "desdeArriba": 77
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 616.1,
+     "bottom": 664.1,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     9,
+     9
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "pago-extra-440-noche": {
+   "app": {
+    "alto": 635,
+    "importa": {
+     "id": "xAmt",
+     "desdeArriba": 167.9
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 347.3,
+     "bottom": 419.3,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 621,
+    "altoTodo": 621,
+    "importa": {
+     "id": "xAmt",
+     "desdeArriba": 145.5
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     16,
+     15
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 621,
+    "altoTodo": 621,
+    "importa": {
+     "id": "xAmt",
+     "desdeArriba": 145.5
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 361.7,
+     "bottom": 409.7,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     16,
+     16
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "pago-extra-440-dia": {
+   "app": {
+    "alto": 635,
+    "importa": {
+     "id": "xAmt",
+     "desdeArriba": 167.9
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 347.3,
+     "bottom": 419.3,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 621,
+    "altoTodo": 621,
+    "importa": {
+     "id": "xAmt",
+     "desdeArriba": 145.5
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     16,
+     15
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 621,
+    "altoTodo": 621,
+    "importa": {
+     "id": "xAmt",
+     "desdeArriba": 145.5
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 361.7,
+     "bottom": 409.7,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     16,
+     16
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "por-dia-440-noche": {
+   "app": {
+    "alto": 383,
+    "importa": {
+     "id": "dayHero",
+     "desdeArriba": 102
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 598.6,
+     "bottom": 670.6,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 367,
+    "altoTodo": 367,
+    "importa": {
+     "id": "dayHero",
+     "desdeArriba": 77
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     9,
+     8
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 367,
+    "altoTodo": 367,
+    "importa": {
+     "id": "dayHero",
+     "desdeArriba": 77
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 616.1,
+     "bottom": 664.1,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     9,
+     9
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "que-podes-mover-440-dia": {
+   "app": {
+    "alto": 422,
+    "importa": {
+     "id": "mvHero",
+     "desdeArriba": 102
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 559.7,
+     "bottom": 631.7,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 369,
+    "altoTodo": 369,
+    "importa": {
+     "id": "mvHero",
+     "desdeArriba": 77
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     14,
+     13
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 369,
+    "altoTodo": 369,
+    "importa": {
+     "id": "mvHero",
+     "desdeArriba": 77
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 613.7,
+     "bottom": 661.7,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     14,
+     14
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "que-podes-mover-440-noche": {
+   "app": {
+    "alto": 422,
+    "importa": {
+     "id": "mvHero",
+     "desdeArriba": 102
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 559.7,
+     "bottom": 631.7,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 369,
+    "altoTodo": 369,
+    "importa": {
+     "id": "mvHero",
+     "desdeArriba": 77
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     14,
+     13
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 369,
+    "altoTodo": 369,
+    "importa": {
+     "id": "mvHero",
+     "desdeArriba": 77
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 613.7,
+     "bottom": 661.7,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     14,
+     14
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "queres-ahorrar-440-dia": {
+   "app": {
+    "alto": 604,
+    "importa": {
+     "id": "cahRows",
+     "desdeArriba": 102
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 378.1,
+     "bottom": 450.1,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 661,
+    "altoTodo": 661,
+    "importa": {
+     "id": "cahRows",
+     "desdeArriba": 99
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     19,
+     18
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 689,
+    "altoTodo": 689,
+    "importa": {
+     "id": "cahRows",
+     "desdeArriba": 127
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 293.6,
+     "bottom": 341.6,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 2,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     19,
+     19
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "queres-ahorrar-440-noche": {
+   "app": {
+    "alto": 604,
+    "importa": {
+     "id": "cahRows",
+     "desdeArriba": 102
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 378.1,
+     "bottom": 450.1,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 661,
+    "altoTodo": 661,
+    "importa": {
+     "id": "cahRows",
+     "desdeArriba": 99
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     19,
+     18
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 689,
+    "altoTodo": 689,
+    "importa": {
+     "id": "cahRows",
+     "desdeArriba": 127
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 293.6,
+     "bottom": 341.6,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 2,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     19,
+     19
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "siguiente-meta-440-dia": {
+   "app": {
+    "alto": 345,
+    "importa": {
+     "id": "big",
+     "desdeArriba": 72.4
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 637.3,
+     "bottom": 709.3,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 369,
+    "altoTodo": 369,
+    "importa": {
+     "id": "big",
+     "desdeArriba": 77
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     11,
+     10
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 369,
+    "altoTodo": 369,
+    "importa": {
+     "id": "big",
+     "desdeArriba": 77
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 613.7,
+     "bottom": 661.7,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     11,
+     11
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "siguiente-meta-440-noche": {
+   "app": {
+    "alto": 345,
+    "importa": {
+     "id": "big",
+     "desdeArriba": 72.4
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 637.3,
+     "bottom": 709.3,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 369,
+    "altoTodo": 369,
+    "importa": {
+     "id": "big",
+     "desdeArriba": 77
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     11,
+     10
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 369,
+    "altoTodo": 369,
+    "importa": {
+     "id": "big",
+     "desdeArriba": 77
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 613.7,
+     "bottom": 661.7,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     11,
+     11
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "camino-440-dia": {
+   "app": {
+    "alto": 332,
+    "importa": {
+     "id": "bar",
+     "desdeArriba": 70.4
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 649.9,
+     "bottom": 721.9,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 289,
+    "altoTodo": 289,
+    "importa": {
+     "id": "bar",
+     "desdeArriba": 77
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     11,
+     10
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 289,
+    "altoTodo": 289,
+    "importa": {
+     "id": "bar",
+     "desdeArriba": 77
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 693.7,
+     "bottom": 741.7,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     11,
+     11
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "camino-440-noche": {
+   "app": {
+    "alto": 332,
+    "importa": {
+     "id": "bar",
+     "desdeArriba": 70.4
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 649.9,
+     "bottom": 721.9,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 289,
+    "altoTodo": 289,
+    "importa": {
+     "id": "bar",
+     "desdeArriba": 77
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     11,
+     10
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 289,
+    "altoTodo": 289,
+    "importa": {
+     "id": "bar",
+     "desdeArriba": 77
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 693.7,
+     "bottom": 741.7,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     11,
+     11
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "cual-conviene-440-dia": {
+   "app": {
+    "alto": 397,
+    "importa": {
+     "id": "whyHero",
+     "desdeArriba": 102
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 585.2,
+     "bottom": 657.2,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 378,
+    "altoTodo": 378,
+    "importa": {
+     "id": "whyHero",
+     "desdeArriba": 77
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     10,
+     9
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 378,
+    "altoTodo": 378,
+    "importa": {
+     "id": "whyHero",
+     "desdeArriba": 77
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 605.2,
+     "bottom": 653.2,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     10,
+     10
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "cual-conviene-440-noche": {
+   "app": {
+    "alto": 397,
+    "importa": {
+     "id": "whyHero",
+     "desdeArriba": 102
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 585.2,
+     "bottom": 657.2,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 378,
+    "altoTodo": 378,
+    "importa": {
+     "id": "whyHero",
+     "desdeArriba": 77
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     10,
+     9
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 378,
+    "altoTodo": 378,
+    "importa": {
+     "id": "whyHero",
+     "desdeArriba": 77
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 605.2,
+     "bottom": 653.2,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     10,
+     10
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "lo-basico-440-dia": {
+   "app": {
+    "alto": 466,
+    "importa": {
+     "id": "eEss",
+     "desdeArriba": 260.9
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 516.3,
+     "bottom": 588.3,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 447,
+    "altoTodo": 447,
+    "importa": {
+     "id": "eEss",
+     "desdeArriba": 232.2
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     12,
+     11
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 447,
+    "altoTodo": 447,
+    "importa": {
+     "id": "eEss",
+     "desdeArriba": 232.2
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 536,
+     "bottom": 584,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     12,
+     12
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "lo-basico-440-noche": {
+   "app": {
+    "alto": 466,
+    "importa": {
+     "id": "eEss",
+     "desdeArriba": 260.9
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 516.3,
+     "bottom": 588.3,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "sin-dibujo": {
+    "alto": 447,
+    "altoTodo": 447,
+    "importa": {
+     "id": "eEss",
+     "desdeArriba": 232.2
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     12,
+     11
+    ],
+    "toquesChicos": 0
+   },
+   "al-lado": {
+    "alto": 447,
+    "altoTodo": 447,
+    "importa": {
+     "id": "eEss",
+     "desdeArriba": 232.2
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 536,
+     "bottom": 584,
+     "left": 352,
+     "right": 416,
+     "w": 64,
+     "h": 48
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     12,
+     12
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "gasto-440-dia": {
+   "app": {
+    "alto": 533,
+    "importa": {
+     "id": "strong",
+     "desdeArriba": 195.9
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 448.6,
+     "bottom": 520.6,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "aprobada": {
+    "alto": 572,
+    "altoTodo": 572,
+    "importa": {
+     "id": "strong",
+     "desdeArriba": 181
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 411,
+     "bottom": 483,
+     "left": 328,
+     "right": 424,
+     "w": 96,
+     "h": 72
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     18,
+     18
+    ],
+    "toquesChicos": 0
+   },
+   "sin-dibujo": {
+    "alto": 572,
+    "altoTodo": 572,
+    "importa": {
+     "id": "strong",
+     "desdeArriba": 181
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     18,
+     17
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "gasto-440-noche": {
+   "app": {
+    "alto": 533,
+    "importa": {
+     "id": "strong",
+     "desdeArriba": 195.9
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 448.6,
+     "bottom": 520.6,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "aprobada": {
+    "alto": 572,
+    "altoTodo": 572,
+    "importa": {
+     "id": "strong",
+     "desdeArriba": 181
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 411,
+     "bottom": 483,
+     "left": 328,
+     "right": 424,
+     "w": 96,
+     "h": 72
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     18,
+     18
+    ],
+    "toquesChicos": 0
+   },
+   "sin-dibujo": {
+    "alto": 572,
+    "altoTodo": 572,
+    "importa": {
+     "id": "strong",
+     "desdeArriba": 181
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     18,
+     17
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "gasto-de-cual-440-dia": {
+   "app": {
+    "alto": 334,
+    "importa": {
+     "id": "yvWhich",
+     "desdeArriba": 130.7
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 648.4,
+     "bottom": 720.4,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "aprobada": {
+    "alto": 348,
+    "altoTodo": 348,
+    "importa": {
+     "id": "yvWhich",
+     "desdeArriba": 135.3
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 635.5,
+     "bottom": 707.5,
+     "left": 328,
+     "right": 424,
+     "w": 96,
+     "h": 72
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     14,
+     14
+    ],
+    "toquesChicos": 0
+   },
+   "sin-dibujo": {
+    "alto": 348,
+    "altoTodo": 348,
+    "importa": {
+     "id": "yvWhich",
+     "desdeArriba": 135.3
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     14,
+     13
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "gasto-ya-anotaste-440-dia": {
+   "app": {
+    "alto": 297,
+    "importa": {
+     "id": "body",
+     "desdeArriba": 92.4
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 685.3,
+     "bottom": 757.3,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "aprobada": {
+    "alto": 311,
+    "altoTodo": 311,
+    "importa": {
+     "id": "body",
+     "desdeArriba": 97
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 671.5,
+     "bottom": 743.5,
+     "left": 328,
+     "right": 424,
+     "w": 96,
+     "h": 72
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     8,
+     8
+    ],
+    "toquesChicos": 0
+   },
+   "sin-dibujo": {
+    "alto": 311,
+    "altoTodo": 311,
+    "importa": {
+     "id": "body",
+     "desdeArriba": 97
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     8,
+     7
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "gasto-de-cual-440-noche": {
+   "app": {
+    "alto": 334,
+    "importa": {
+     "id": "yvWhich",
+     "desdeArriba": 130.7
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 648.4,
+     "bottom": 720.4,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "aprobada": {
+    "alto": 348,
+    "altoTodo": 348,
+    "importa": {
+     "id": "yvWhich",
+     "desdeArriba": 135.3
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 635.5,
+     "bottom": 707.5,
+     "left": 328,
+     "right": 424,
+     "w": 96,
+     "h": 72
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     14,
+     14
+    ],
+    "toquesChicos": 0
+   },
+   "sin-dibujo": {
+    "alto": 348,
+    "altoTodo": 348,
+    "importa": {
+     "id": "yvWhich",
+     "desdeArriba": 135.3
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     14,
+     13
+    ],
+    "toquesChicos": 0
+   }
+  },
+  "gasto-ya-anotaste-440-noche": {
+   "app": {
+    "alto": 297,
+    "importa": {
+     "id": "body",
+     "desdeArriba": 92.4
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 685.3,
+     "bottom": 757.3,
+     "left": 329,
+     "right": 425,
+     "w": 96,
+     "h": 72
+    },
+    "titulo": 1
+   },
+   "aprobada": {
+    "alto": 311,
+    "altoTodo": 311,
+    "importa": {
+     "id": "body",
+     "desdeArriba": 97
+    },
+    "dibujo": {
+     "id": "card-art",
+     "top": 671.5,
+     "bottom": 743.5,
+     "left": 328,
+     "right": 424,
+     "w": 96,
+     "h": 72
+    },
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     8,
+     8
+    ],
+    "toquesChicos": 0
+   },
+   "sin-dibujo": {
+    "alto": 311,
+    "altoTodo": 311,
+    "importa": {
+     "id": "body",
+     "desdeArriba": 97
+    },
+    "dibujo": null,
+    "dibujoToca": [],
+    "titulo": {
+     "lineas": 1,
+     "letra": "22px/600"
+    },
+    "renglones": [
+     8,
+     7
+    ],
+    "toquesChicos": 0
+   }
+  }
+ }
+}

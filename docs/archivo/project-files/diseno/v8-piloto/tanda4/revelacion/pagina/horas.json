@@ -1,0 +1,153 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda4/revelacion/pagina/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda4/revelacion/pagina/herramientas/accesos-vidrio.html",
+ "salida": "tus-horas-tres-propuestas.html",
+ "title": "Tus horas, tres propuestas",
+ "h1": "«Tus horas»: tres formas de mostrarla",
+ "intro": [
+  "Tenés razón: en una sola página es mucho. Las preguntas ya van una por página; esta pantalla no."
+ ],
+ "secciones": [
+  {
+   "h": "Lo que veo mal hoy",
+   "p": "",
+   "imgs": [
+    [
+     "h-1-hoy.png",
+     "«Tus horas» tres veces: como está en la 7.114 sobre crema, como la aprobaste en Vidrio de día y de noche. En las tres: el dibujo de tinta de la puerta, «30 h», el rótulo, el monto, dos párrafos y el botón «Entrar»",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Siete cosas en una página. El número llega después del dibujo.",
+    "La puerta es de tinta: ya no es el estilo de la v8.",
+    "Al tocar «Entrar», la app aparece de golpe.",
+    "La nota de la tasa sale al mismo tiempo que el número."
+   ]
+  },
+  {
+   "h": "Propuesta «Dos páginas»",
+   "p": "Primero el número, solo. Después la puerta, el mensaje y «Entrar». Es un toque más.[[video:dos-dia]]",
+   "imgs": []
+  },
+  {
+   "h": "Propuesta «Una página, dos tiempos»",
+   "p": "El número llega solo. Cuando termina de rodar, sube y llega lo demás. «Entrar» aparece a los 2,5 segundos.[[video:tiempos-dia]]",
+   "imgs": []
+  },
+  {
+   "h": "Propuesta «Las horas salen de la puerta»",
+   "p": "El número aparece dentro de la puerta y baja a su lugar. «Entrar» aparece a los 2 segundos.[[video:puerta-dia]]",
+   "imgs": []
+  },
+  {
+   "h": "La salida, igual en las tres",
+   "p": "Al tocar «Entrar», la puerta crece hasta llenar la pantalla y aparece Hoy. Dura un segundo. Está al final de cada video.",
+   "imgs": [],
+   "lista": [
+    "Hoy es una foto de ejemplo: sus cifras no salen de esta bienvenida.",
+    "La puerta se agranda mucho y por un instante se ve borrosa, hasta que el celeste la tapa."
+   ]
+  },
+  {
+   "h": "El fondo cambia",
+   "p": "Las tres usan índigo completo, como la primera pantalla. Las preguntas llevan la franja que baja a crema, y así aprobaste también «Tus horas». Si escogés una propuesta, ese fondo cambia. Si no lo querés, decímelo.",
+   "imgs": []
+  },
+  {
+   "h": "De noche",
+   "p": "",
+   "imgs": [
+    [
+     "h-2a-noche.png",
+     "«Dos páginas» de noche: la primera con «30 h» grande y «Siguiente»; la segunda con la puerta, el mensaje y «Entrar»",
+     "n"
+    ],
+    [
+     "h-2b-noche.png",
+     "De noche, en su estado final: «Una página, dos tiempos» con la puerta mediana sobre el número, y «Las horas salen de la puerta» con la puerta más grande",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "En un teléfono chico",
+   "p": "En 320 por 568 la puerta mide 131 px de ancho en «Dos páginas» y 72 px en las otras dos.",
+   "imgs": [
+    [
+     "h-3-320.png",
+     "Las tres propuestas de día en un teléfono de 320 por 568. En la segunda página de «Dos páginas» la puerta se ve bien. En «Una página, dos tiempos» y en «Las horas salen de la puerta» la puerta queda muy chica sobre el número",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Cuál recomiendo",
+   "p": "«Dos páginas».",
+   "imgs": [],
+   "lista": [
+    "A favor: es la única que quita carga. Las otras dos terminan con todo en una página, como hoy. Se ve mejor en teléfonos chicos.",
+    "En contra: un toque más. En la segunda página ya no está «30 h». La primera se ve vacía en tu teléfono.",
+    "«Las horas salen de la puerta» pide otra corrida de Weave (11 créditos): la puerta se pinta a 236 px y su arte da para 197."
+   ]
+  },
+  {
+   "h": "La puerta nueva",
+   "p": "Me preguntaste si con la forma de la puerta original se veía feo. No se ve feo.",
+   "imgs": [
+    [
+     "p-2-antes-despues.png",
+     "A la izquierda la puerta de antes: dibujo de tinta con planta y alfombra. A la derecha la nueva: plana, marco albaricoque, vano celeste y hoja abierta con dos paneles",
+     "n"
+    ],
+    [
+     "p-1-dos-colores.png",
+     "La puerta nueva en dos colores, cada una sobre hoja clara, de noche y sobre el índigo de día. A la izquierda la hoja albaricoque, que se ve completa en los tres fondos. A la derecha la hoja índigo, que casi desaparece sobre el índigo de día",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Recomiendo la hoja albaricoque. La hoja índigo se pierde sobre el índigo de día: el 48 % de su borde casi no contrasta.",
+    "Propongo que reemplace a la puerta entreabierta del juego, también en la primera pantalla. Queda además la puerta de arco, cerrada."
+   ]
+  },
+  {
+   "h": "Las preguntas ya van en Vidrio",
+   "p": "Las aprobaste el 12 de noviembre: una pregunta por página.",
+   "imgs": [
+    [
+     "q-1-debes.png",
+     "«¿Cuánto debés en total?» antes y después: a la izquierda la 7.114 sobre crema con botón índigo; a la derecha en Vidrio, con la pregunta sobre la franja índigo, el campo en un bloque de vidrio y «Siguiente» en albaricoque",
+     "n"
+    ],
+    [
+     "q-2-nombre-pagas.png",
+     "En Vidrio: «¿Cómo te gustaría que te llame?» con «Saltar» como texto, y «¿Cuánto pagás al mes a tus deudas?»",
+     "n"
+    ],
+    [
+     "q-3-llega-semana.png",
+     "En Vidrio: «¿Cuánto te llega al mes?» y «¿Cómo es tu semana de trabajo?» como lista de cinco filas, con «40 h» elegida y sin el reloj de arena",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Desde esas fotos solo cambia el nombre «homecoming», que pasa a Plus Jakarta Sans.",
+    "Todas las pantallas, con su antes y después: <a href=\"https://claude.ai/artifact/PRUmbsB8KrWrcjh8i3dju6\">la página de la bienvenida en Vidrio</a>."
+   ]
+  },
+  {
+   "h": "Lo que queda",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "Sin texto ni cifra nuevos.",
+    "En la maqueta «‹ Atrás» no hace nada en la primera página, y Hoy se va a los 2,5 segundos.",
+    "Medido en Chromium: 342 de 342. Esas pruebas las escribió el mismo agente que construyó.",
+    "Revisión independiente: midió puertas, tiempos, contraste y textos. Halló tres defectos: la salida se veía como una tarjeta pegada encima, «Siguiente» dejaba saltarse el número, y el número se perdía un momento sobre el índigo. Se arreglaron. Los arreglos los revisé yo; no pasaron por otra revisión.",
+    "Skills: artifact-design y design-critique.",
+    "No comprobado en iPhone ni en Safari. Tampoco los videos en el visor de claude.ai."
+   ]
+  }
+ ]
+}

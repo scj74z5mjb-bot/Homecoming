@@ -1,0 +1,384 @@
+{
+ "falla": "largo",
+ "res": {
+  "nombre-es-el-de-la-barra": {
+   "n": 36,
+   "mal": []
+  },
+  "nombre-cabe": {
+   "n": 36,
+   "mal": [
+    "base 320 día paso 2 (ct_debts2_t): nombre 203–321, dibujo hasta 195, borde útil 289, líneas 1",
+    "base 320 día paso 3 (an_door): nombre 209–322, dibujo hasta 201, borde útil 283, líneas 1",
+    "base 320 día paso 4 (ct_mn1_t): nombre 203–345, dibujo hasta 195, borde útil 289, líneas 1",
+    "base 320 día paso 5 (ct_prog1_t): nombre 209–361, dibujo hasta 201, borde útil 283, líneas 1",
+    "base 320 día paso 6 (ct_prog_int_t): nombre 203–355, dibujo hasta 195, borde útil 289, líneas 1",
+    "base 320 noche paso 2 (ct_debts2_t): nombre 203–321, dibujo hasta 195, borde útil 289, líneas 1",
+    "base 320 noche paso 3 (an_door): nombre 209–322, dibujo hasta 201, borde útil 283, líneas 1",
+    "base 320 noche paso 4 (ct_mn1_t): nombre 203–345, dibujo hasta 195, borde útil 289, líneas 1",
+    "base 320 noche paso 5 (ct_prog1_t): nombre 209–361, dibujo hasta 201, borde útil 283, líneas 1",
+    "base 320 noche paso 6 (ct_prog_int_t): nombre 203–355, dibujo hasta 195, borde útil 289, líneas 1",
+    "base 320 día inglés paso 1 (ct_today2_t): nombre 203–300, dibujo hasta 195, borde útil 289, líneas 1",
+    "base 320 día inglés paso 2 (ct_debts2_t): nombre 203–300, dibujo hasta 195, borde útil 289, líneas 1",
+    "base 320 día inglés paso 4 (ct_mn1_t): nombre 203–305, dibujo hasta 195, borde útil 289, líneas 1",
+    "base 320 día inglés paso 5 (ct_prog1_t): nombre 209–359, dibujo hasta 201, borde útil 283, líneas 1",
+    "base 320 día inglés paso 6 (ct_prog_int_t): nombre 203–353, dibujo hasta 195, borde útil 289, líneas 1",
+    "sin-deudas 320 día paso 2 (ct_debts1_t): nombre 209–327, dibujo hasta 201, borde útil 283, líneas 1",
+    "sin-deudas 320 día paso 3 (an_door): nombre 209–322, dibujo hasta 201, borde útil 283, líneas 1",
+    "sin-deudas 320 día paso 4 (ct_mn1_t): nombre 209–351, dibujo hasta 201, borde útil 283, líneas 1",
+    "sin-deudas 320 día paso 5 (ct_prog1_t): nombre 209–361, dibujo hasta 201, borde útil 283, líneas 1",
+    "sin-deudas 320 día paso 6 (ct_prog_int_t): nombre 209–361, dibujo hasta 201, borde útil 283, líneas 1"
+   ]
+  },
+  "linea-igual": {
+   "n": 36,
+   "mal": []
+  },
+  "tarjeta-entera": {
+   "n": 36,
+   "mal": []
+  },
+  "tarjeta-no-tapa": {
+   "n": 36,
+   "mal": []
+  },
+  "pasos": {
+   "n": 6,
+   "mal": []
+  },
+  "sin-errores": {
+   "n": 6,
+   "mal": []
+  },
+  "tarjeta-del-mismo-alto": {
+   "n": 6,
+   "mal": []
+  }
+ },
+ "filas": [
+  {
+   "id": "base 320 día",
+   "paso": 1,
+   "kt": "ct_today2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 60.5,
+   "libre": 33.5,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "base 320 día",
+   "paso": 2,
+   "kt": "ct_debts2_t",
+   "nombre": "Deudas",
+   "anchoNombre": 118.4,
+   "libre": 8,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 320 día",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Anotar",
+   "anchoNombre": 112.9,
+   "libre": 8,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "base 320 día",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Tu plata",
+   "anchoNombre": 142.2,
+   "libre": 8,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "base 320 día",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Progreso",
+   "anchoNombre": 151.7,
+   "libre": 8,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "base 320 día",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Progreso",
+   "anchoNombre": 151.7,
+   "libre": 8,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 1,
+   "kt": "ct_today2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 60.5,
+   "libre": 33.5,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 2,
+   "kt": "ct_debts2_t",
+   "nombre": "Deudas",
+   "anchoNombre": 118.4,
+   "libre": 8,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Anotar",
+   "anchoNombre": 112.9,
+   "libre": 8,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Tu plata",
+   "anchoNombre": 142.2,
+   "libre": 8,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Progreso",
+   "anchoNombre": 151.7,
+   "libre": 8,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "base 320 noche",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Progreso",
+   "anchoNombre": 151.7,
+   "libre": 8,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 440 día",
+   "paso": 1,
+   "kt": "ct_today2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 60.5,
+   "libre": 141.5,
+   "altoTarjeta": 198.3
+  },
+  {
+   "id": "base 440 día",
+   "paso": 2,
+   "kt": "ct_debts2_t",
+   "nombre": "Deudas",
+   "anchoNombre": 118.4,
+   "libre": 83.6,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 día",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Anotar",
+   "anchoNombre": 112.9,
+   "libre": 89.1,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 día",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Tu plata",
+   "anchoNombre": 142.2,
+   "libre": 59.8,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 día",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Progreso",
+   "anchoNombre": 151.7,
+   "libre": 50.3,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 día",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Progreso",
+   "anchoNombre": 151.7,
+   "libre": 50.3,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 1,
+   "kt": "ct_today2_t",
+   "nombre": "Hoy",
+   "anchoNombre": 60.5,
+   "libre": 141.5,
+   "altoTarjeta": 198.3
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 2,
+   "kt": "ct_debts2_t",
+   "nombre": "Deudas",
+   "anchoNombre": 118.4,
+   "libre": 83.6,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Anotar",
+   "anchoNombre": 112.9,
+   "libre": 89.1,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Tu plata",
+   "anchoNombre": 142.2,
+   "libre": 59.8,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Progreso",
+   "anchoNombre": 151.7,
+   "libre": 50.3,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 440 noche",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Progreso",
+   "anchoNombre": 151.7,
+   "libre": 50.3,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 1,
+   "kt": "ct_today2_t",
+   "nombre": "Today",
+   "anchoNombre": 96.8,
+   "libre": 8,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 2,
+   "kt": "ct_debts2_t",
+   "nombre": "Debts",
+   "anchoNombre": 96.7,
+   "libre": 8,
+   "altoTarjeta": 203.5
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Log",
+   "anchoNombre": 59.1,
+   "libre": 22.9,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Money",
+   "anchoNombre": 101.6,
+   "libre": 8,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Progress",
+   "anchoNombre": 149.9,
+   "libre": 8,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "base 320 día inglés",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Progress",
+   "anchoNombre": 149.9,
+   "libre": 8,
+   "altoTarjeta": 179.7
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 1,
+   "kt": "ct_today1_t",
+   "nombre": "Hoy",
+   "anchoNombre": 60.5,
+   "libre": 21.5,
+   "altoTarjeta": 299.8
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 2,
+   "kt": "ct_debts1_t",
+   "nombre": "Deudas",
+   "anchoNombre": 118.4,
+   "libre": 8,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 3,
+   "kt": "an_door",
+   "nombre": "Anotar",
+   "anchoNombre": 112.9,
+   "libre": 8,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 4,
+   "kt": "ct_mn1_t",
+   "nombre": "Tu plata",
+   "anchoNombre": 142.2,
+   "libre": 8,
+   "altoTarjeta": 223.8
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 5,
+   "kt": "ct_prog1_t",
+   "nombre": "Progreso",
+   "anchoNombre": 151.7,
+   "libre": 8,
+   "altoTarjeta": 249.3
+  },
+  {
+   "id": "sin-deudas 320 día",
+   "paso": 6,
+   "kt": "ct_prog_int_t",
+   "nombre": "Progreso",
+   "anchoNombre": 151.7,
+   "libre": 8,
+   "altoTarjeta": 223.8
+  }
+ ]
+}

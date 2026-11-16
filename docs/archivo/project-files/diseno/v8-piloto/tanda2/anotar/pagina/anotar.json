@@ -1,0 +1,131 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/an/pag/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "un-solo-anotar-v8.html",
+ "title": "Un solo «Anotar» en Hoy",
+ "h1": "Un solo «Anotar» en Hoy, al lado de lo aprobado",
+ "intro": [
+  "La revisión externa propuso un solo «Anotar» para pagos, gastos y ahorro. Pediste verlo dibujado antes de decidir.",
+  "Lo que gana: desde Hoy se ve todo lo que se puede anotar, sin saber en qué pestaña está el ahorro, lo básico o los gastos.",
+  "Lo que cuesta: ningún camino baja de toques y el pago extra sube de 1 a 2. Por eso recomiendo dejarlo como está aprobado."
+ ],
+ "tabla": [
+  [
+   "Toques desde Hoy",
+   "Como está aprobado",
+   "Un solo «Anotar»"
+  ],
+  [
+   "«Ya pagué»",
+   "1",
+   "1"
+  ],
+  [
+   "«Anotar un pago extra»",
+   "1",
+   "2"
+  ],
+  [
+   "«Ya lo pagué» (gasto del año)",
+   "3",
+   "3"
+  ],
+  [
+   "«Anotar a mano»",
+   "2",
+   "2"
+  ],
+  [
+   "«Lo básico»",
+   "2",
+   "2"
+  ],
+  [
+   "«Agregué» (ahorro)",
+   "2",
+   "2"
+  ],
+  [
+   "«Usé» (ahorro)",
+   "2",
+   "2"
+  ]
+ ],
+ "notas": [
+  "Toques contados con clics reales, a 390 px de día, hasta que se abre la hoja donde se anota.",
+  "«Ya pagué» sigue a 1 toque porque su botón no se va de Hoy. Por la hoja de «Anotar» son 2."
+ ],
+ "secciones": [
+  {
+   "h": "1 · Hoy",
+   "p": "Lo único que cambia en Hoy es el segundo acceso redondo: deja de decir «Anotar un pago extra» y dice «Anotar».",
+   "imgs": [
+    [
+     "1-hoy.png",
+     "Hoy como está aprobado y Hoy con un solo «Anotar»",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "2 · Al tocar «Anotar»",
+   "p": "Sube una hoja con siete filas. Cada fila lleva el texto exacto de su botón de hoy. Al tocarla, la hoja se cierra y se abre lo mismo que hoy, en su pestaña.",
+   "imgs": [
+    [
+     "2-hoja.png",
+     "Hoy con «Anotar» y la hoja «¿Qué querés anotar?» abierta",
+     "n"
+    ]
+   ],
+   "nota": "La línea chica bajo «Ya pagué», «Ya lo pagué», «Agregué» y «Usé» es texto que ya existe en la app. La agregó el agente porque esas palabras solas no dicen de qué son. Aun así, «Ya lo pagué» queda al lado de «Ya pagué», y la fila «Ya pagué» lleva solo a la deuda que sigue."
+  },
+  {
+   "h": "3 · De noche",
+   "p": "",
+   "imgs": [
+    [
+     "3-noche.png",
+     "Hoy con «Anotar» de noche y la hoja «¿Qué querés anotar?» de noche",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "4 · En un teléfono chico",
+   "p": "A 320 px de ancho la hoja ocupa casi toda la pantalla y hay que deslizar para ver entera la última fila. En Hoy, los rótulos de los accesos quedan detrás de la barra de pestañas hasta que deslizás; pasa igual en «Como está aprobado».",
+   "imgs": [
+    [
+     "4-chico.png",
+     "Hoy con «Anotar» y la hoja abierta, a 320 px",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "5 · Con un nombre largo y sin gastos del año",
+   "p": "Una fila sale solo si su botón existe hoy. Sin gastos del año no sale «Ya lo pagué».",
+   "imgs": [
+    [
+     "5-estados.png",
+     "La hoja con un nombre de deuda largo y sin gastos del año",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Lo que cuesta, cómo se midió y qué falta",
+   "p": "La maqueta la armó y la probó un agente aparte, en unos 54 minutos. Yo revisé las fotos y corregí una cuenta suya: «Ya pagué» sigue a 1 toque porque su botón no se va de Hoy. Otra revisión independiente leyó esta página.",
+   "imgs": [],
+   "lista": [
+    "Si elegís «Un solo «Anotar» en Hoy», aprobás dos textos nuevos: «Anotar» y «¿Qué querés anotar?». En inglés: «Log» y «What do you want to log?». También la línea chica bajo cuatro filas.",
+    "Cambia lo que decidiste el 3 de octubre y confirmaste el 17 de octubre: que el botón de Hoy dice lo que hace («Anotar un pago extra»).",
+    "Dos frases de la app mandan a «Anotar un pago extra» en Hoy (una en «¿Y si…?» y otra en «Cuánto va a cada deuda este mes»). Quedarían mal y habría que cambiarlas con otro voto.",
+    "Sin deudas no hay accesos redondos en Hoy, así que tampoco habría «Anotar». Eso sale de leer el código de la maqueta; no hay foto.",
+    "Medidas, en 9 anchos, de día y de noche: no se pierde nada 54 de 54; nada fuera de pantalla ni encimado 54 de 54; zonas de toque 54 de 54; contraste 72 de 72 (no medido sin gastos del año).",
+    "Toques, a 390 px de día: cada fila abre la misma hoja que su botón, 7 de 7 (6 de 6 sin gastos del año).",
+    "La prueba de medidas y la de toques se vieron fallar a propósito.",
+    "No comprobado: iPhone, Safari, inglés, el PRO encendido, el mes ya pagado entero, cómo se ve el paso de una hoja a la otra, ni el visor de claude.ai."
+   ]
+  }
+ ]
+}

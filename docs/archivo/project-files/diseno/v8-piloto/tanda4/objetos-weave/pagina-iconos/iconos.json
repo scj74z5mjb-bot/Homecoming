@@ -1,0 +1,122 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/iconos/pag/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "iconos-planos-v8.html",
+ "title": "Íconos planos v8",
+ "h1": "30 íconos en el estilo plano",
+ "intro": [
+  "Son los temas del arte de antes, rehechos en Weave en el estilo del «Juego plano».",
+  "24 son nuevos. Los seis primeros ya los viste.",
+  "Entendí «suave plano» como el «Juego plano». Si era el otro, decime."
+ ],
+ "secciones": [
+  {
+   "h": "Los seis primeros",
+   "p": "Son los de la ronda plana. No cambiaron.",
+   "imgs": [
+    [
+     "i-1-plano.png",
+     "Los seis primeros íconos sobre fondo de noche, cada uno con su nombre: puerta, llave, reloj, moneda, chanchito y casita",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Plata",
+   "p": "Salen de la billetera, las tarjetas, el recibo, la calculadora, el sobre y el tarrito del arte de antes.",
+   "imgs": [
+    [
+     "i-2-plata.png",
+     "Seis íconos de plata sobre fondo de noche, cada uno con su nombre: billetera, tarjetas, recibo, calculadora, sobre y tarrito con monedas",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Casa",
+   "p": "Salen de la lámpara, la ventana, la mecedora, la planta, la taza y el tendedero del arte de antes.",
+   "imgs": [
+    [
+     "i-3-casa.png",
+     "Seis íconos de casa sobre fondo de noche, cada uno con su nombre: lámpara, ventana, mecedora, planta, taza de café y tendedero",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Tiempo",
+   "p": "Salen del calendario, el reloj de arena, el amanecer, la sombrilla, la balanza y el dominó del arte de antes.",
+   "imgs": [
+    [
+     "i-4-tiempo.png",
+     "Seis íconos de tiempo sobre fondo de noche, cada uno con su nombre: calendario, reloj de arena, sol saliendo, sombrilla, balanza y dominó",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Camino",
+   "p": "La puerta entreabierta es otra versión de la puerta. Las dos quedan en el juego. El mapa, la moneda en paracaídas, el eslabón roto y el colchón salen de los stickers.",
+   "imgs": [
+    [
+     "i-5-camino.png",
+     "Seis íconos de camino sobre fondo de noche, cada uno con su nombre: puerta entreabierta, mapa, alas, moneda en paracaídas, eslabón roto y colchón",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Las alas son un error mío. El arte de antes no tiene alas. El archivo se llama así, pero el dibujo es un avioncito de billete. Pedí alas por el nombre, sin mirar el dibujo."
+   ]
+  },
+  {
+   "h": "Sobre otros fondos",
+   "p": "Los 30 juntos, sobre el índigo de día y sobre crema.",
+   "imgs": [
+    [
+     "i-6-dia.png",
+     "Los 30 íconos sobre el índigo de día: se ven bien, salvo la tarjeta de atrás de «Tarjetas», que es índigo y casi se pierde",
+     "n"
+    ],
+    [
+     "i-7-crema.png",
+     "Los 30 íconos sobre crema: las partes crema casi no se ven, por ejemplo la llave, el recibo, la taza, el dominó y el eslabón",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Sobre noche se ven completos.",
+    "Sobre índigo se pierde la tarjeta de atrás de «Tarjetas», que es índigo.",
+    "Sobre crema se pierden las partes crema. Por ejemplo: la llave, el recibo, la taza, el dominó y el eslabón.",
+    "Para usarlos en pantallas claras hay dos salidas: ponerles un fondo de color detrás o pedir una versión con otro tono. Lo vemos cuando toque esa pantalla."
+   ]
+  },
+  {
+   "h": "Lo que veo",
+   "p": "Los 30 se ven como un solo juego.",
+   "imgs": [],
+   "lista": [
+    "La puerta entreabierta, el colchón y el mapa no son planos del todo. Traen grosor o un doblez. Los demás son planos.",
+    "El dominó lleva puntos (2, 3 y 4). No lleva cifras escritas.",
+    "Dejé fuera a propósito el tamal y el gallo de los stickers. El tamal pide verde y la paleta no lo tiene. El gallo es un personaje.",
+    "Faltan y no deberían: el avioncito de billete, la bolsa del súper y la mano con la moneda. Los pido en otra hoja si querés.",
+    "Ninguno tiene cara ni texto."
+   ]
+  },
+  {
+   "h": "Cómo se hizo y qué sigue",
+   "p": "Son piezas sueltas. Todavía no están en ninguna pantalla.",
+   "imgs": [],
+   "lista": [
+    "Weave, modelo GPT Image 2.6: cuatro corridas, 44 créditos. La herramienta dijo que quedan unos 347.",
+    "Esta vez sí usé una imagen de referencia: la hoja del «Juego plano», que es nuestra. Así los nuevos calzan con los seis primeros.",
+    "El código recortó las piezas. No dibujó nada.",
+    "Las piezas miden entre 285 y 444 px de ancho. En tu teléfono se ven nítidas hasta unos 95 a 150 px de ancho en pantalla, según la pieza. Más grandes se ven algo blandas. Para las dos piezas grandes de «Objetos flotando» hay que pedir una versión más grande.",
+    "Qué sigue: «Objetos flotando» con estos íconos, con las piezas separadas y sin aire en medio. Ya está en marcha.",
+    "Pedidos exactos y hojas originales: tanda4/objetos-weave/ en los archivos del proyecto.",
+    "Pasó por una revisión independiente. Halló el error de las alas, la tarjeta que se pierde sobre índigo y los íconos que faltan. Corregí el texto. Los íconos no cambiaron.",
+    "Skills: artifact-design (esta página) y design-critique (lo que veo).",
+    "No comprobado en iPhone, en Safari ni en el visor de claude.ai. Todo se vio en Chromium."
+   ]
+  }
+ ]
+}

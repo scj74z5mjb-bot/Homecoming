@@ -1,0 +1,74 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 20,
+   "total": 20
+  },
+  "espacio-8px": {
+   "si": 24,
+   "total": 24
+  },
+  "toques-44": {
+   "si": 20,
+   "total": 20
+  },
+  "no-se-pierde": {
+   "si": 0,
+   "total": 20
+  },
+  "nada-nuevo": {
+   "si": 20,
+   "total": 20
+  },
+  "reducir-movimiento": {
+   "si": 20,
+   "total": 20
+  },
+  "consola": {
+   "si": 20,
+   "total": 20
+  },
+  "orden-y-tope": {
+   "si": 12,
+   "total": 12
+  },
+  "abrir-las-otras": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 20,
+   "total": 20
+  },
+  "contraste-graficos": {
+   "si": 152,
+   "total": 152
+  }
+ },
+ "total": {
+  "si": 312,
+  "tot": 332
+ },
+ "fallas": [
+  "no-se-pierde · lo-que-llevas·base·light·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡600,000\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · lo-que-llevas·muchos·light·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡70,770\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · lo-que-llevas·base·dark·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡600,000\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · lo-que-llevas·muchos·dark·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡70,770\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido·base·light·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡600,000\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido·muchos·light·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡70,770\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido·base·dark·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡600,000\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido·muchos·dark·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡70,770\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido+otras·base·light·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡600,000\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido+otras·muchos·light·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡70,770\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido+otras·base·dark·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡600,000\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido+otras·muchos·dark·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡70,770\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · lo-que-llevas+lista·base·light·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡600,000\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · lo-que-llevas+lista·muchos·light·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡70,770\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · lo-que-llevas+lista·base·dark·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡600,000\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · lo-que-llevas+lista·muchos·dark·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡70,770\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido+lista·base·light·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡600,000\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido+lista·muchos·light·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡70,770\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido+lista·base·dark·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡600,000\"] · la lista dice que sale y no salió: []",
+  "no-se-pierde · camino-recorrido+lista·muchos·dark·440 sale sin permiso: [\"Siguiente paso\",\"faltan ₡70,770\"] · la lista dice que sale y no salió: []"
+ ]
+}

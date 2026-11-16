@@ -1,0 +1,562 @@
+{
+ "lista": [],
+ "falla": null,
+ "corridas": 8,
+ "pasosComparados": 12,
+ "atras": "44 de 44",
+ "fallas": 0,
+ "porPaso": {
+  "D-390-dia-sin": [
+   {
+    "n": "0-progreso",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-querés-ahorrar",
+    "capas": [
+     "ahorrar"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-agregue",
+    "capas": [
+     "ahorrar",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "D-390-noche-sin": [
+   {
+    "n": "0-progreso",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-querés-ahorrar",
+    "capas": [
+     "ahorrar"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-agregue",
+    "capas": [
+     "ahorrar",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "D-390-dia-hoy": [
+   {
+    "n": "0-progreso",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-querés-ahorrar",
+    "capas": [
+     "ahorrar"
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "botón «Atrás»",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-agregue",
+    "capas": [
+     "ahorrar",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "D-390-noche-hoy": [
+   {
+    "n": "0-progreso",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-querés-ahorrar",
+    "capas": [
+     "ahorrar"
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "botón «Atrás»",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-agregue",
+    "capas": [
+     "ahorrar",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "D-440-dia-sin": [
+   {
+    "n": "0-progreso",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-querés-ahorrar",
+    "capas": [
+     "ahorrar"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-agregue",
+    "capas": [
+     "ahorrar",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "D-440-noche-sin": [
+   {
+    "n": "0-progreso",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-querés-ahorrar",
+    "capas": [
+     "ahorrar"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-agregue",
+    "capas": [
+     "ahorrar",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "D-440-dia-hoy": [
+   {
+    "n": "0-progreso",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-querés-ahorrar",
+    "capas": [
+     "ahorrar"
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "botón «Atrás»",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-agregue",
+    "capas": [
+     "ahorrar",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "D-440-noche-hoy": [
+   {
+    "n": "0-progreso",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-querés-ahorrar",
+    "capas": [
+     "ahorrar"
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "botón «Atrás»",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-agregue",
+    "capas": [
+     "ahorrar",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ]
+ }
+}

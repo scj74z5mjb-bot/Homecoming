@@ -1,0 +1,84 @@
+{
+ "hoja": "pago-extra",
+ "nombre": "Anotar un pago extra",
+ "ancho": 440,
+ "tema": "dia",
+ "cajas": {
+  "app": {
+   "recorte": {
+    "x": 0,
+    "y": 321.3,
+    "width": 440,
+    "height": 634.7
+   },
+   "hojaEntera": {
+    "top": 321.3,
+    "alto": 634.7
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 329,
+    "y": 26,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/700"
+   },
+   "primeroQueImporta": {
+    "id": "xAmt",
+    "desdeArriba": 167.9
+   }
+  },
+  "sin-dibujo": {
+   "recorte": {
+    "x": 0,
+    "y": 334.7,
+    "width": 440,
+    "height": 621.3
+   },
+   "hojaEntera": {
+    "top": 334.7,
+    "alto": 621.3
+   },
+   "cortadaAbajo": false,
+   "dibujo": null,
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/600"
+   },
+   "primeroQueImporta": {
+    "id": "xAmt",
+    "desdeArriba": 145.5
+   }
+  },
+  "al-lado": {
+   "recorte": {
+    "x": 0,
+    "y": 334.7,
+    "width": 440,
+    "height": 621.3
+   },
+   "hojaEntera": {
+    "top": 334.7,
+    "alto": 621.3
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 352,
+    "y": 27,
+    "w": 64,
+    "h": 48
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/600"
+   },
+   "primeroQueImporta": {
+    "id": "xAmt",
+    "desdeArriba": 145.5
+   }
+  }
+ }
+}

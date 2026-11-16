@@ -1,0 +1,1222 @@
+{
+ "hoja-crema-440-dia": {
+  "opcion": "Confirmación crema, encima (como hoy)",
+  "g": {
+   "vw": 440,
+   "conf": {
+    "x": 14,
+    "y": 769.921875,
+    "w": 412,
+    "h": 172.078125
+   },
+   "dentro": false,
+   "texto": {
+    "x": 37,
+    "y": 803.921875,
+    "w": 366,
+    "h": 49.28125,
+    "c": [
+     37,
+     43,
+     58
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 37,
+    "y": 869.203125,
+    "w": 178,
+    "h": 51.796875,
+    "c": [
+     48,
+     77,
+     181
+    ],
+    "bg": "rgb(219, 229, 241)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 225,
+    "y": 869.203125,
+    "w": 178,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(179, 38, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(251, 248, 241)",
+   "radio": "22px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "hoja-oscura-440-dia": {
+  "opcion": "Confirmación oscura, encima",
+  "g": {
+   "vw": 440,
+   "conf": {
+    "x": 14,
+    "y": 771.921875,
+    "w": 412,
+    "h": 170.078125
+   },
+   "dentro": false,
+   "texto": {
+    "x": 36,
+    "y": 804.921875,
+    "w": 368,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 36,
+    "y": 870.203125,
+    "w": 179,
+    "h": 51.796875,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "bg": "rgba(0, 0, 0, 0)",
+    "borde": "rgba(255, 255, 255, 0.42)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 225,
+    "y": 870.203125,
+    "w": 179,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(179, 38, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(42, 48, 64)",
+   "radio": "24px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "hoja-dentro-440-dia": {
+  "opcion": "Confirmación dentro de la hoja",
+  "g": {
+   "vw": 440,
+   "conf": {
+    "x": 24,
+    "y": 770.921875,
+    "w": 392,
+    "h": 161.078125
+   },
+   "dentro": true,
+   "texto": {
+    "x": 47,
+    "y": 789.921875,
+    "w": 346,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 47,
+    "y": 859.203125,
+    "w": 168,
+    "h": 51.796875,
+    "c": [
+     48,
+     77,
+     181
+    ],
+    "bg": "rgb(219, 229, 241)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 225,
+    "y": 859.203125,
+    "w": 168,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(179, 38, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgba(255, 255, 255, 0.08)",
+   "radio": "22px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "pestana-crema-440-dia": {
+  "opcion": "Confirmación crema, encima (como hoy)",
+  "g": {
+   "vw": 440,
+   "conf": {
+    "x": 14,
+    "y": 769.921875,
+    "w": 412,
+    "h": 172.078125
+   },
+   "dentro": false,
+   "texto": {
+    "x": 37,
+    "y": 803.921875,
+    "w": 366,
+    "h": 49.28125,
+    "c": [
+     37,
+     43,
+     58
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 37,
+    "y": 869.203125,
+    "w": 178,
+    "h": 51.796875,
+    "c": [
+     48,
+     77,
+     181
+    ],
+    "bg": "rgb(219, 229, 241)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 225,
+    "y": 869.203125,
+    "w": 178,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(179, 38, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(251, 248, 241)",
+   "radio": "22px",
+   "hoja": false
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "pestana-oscura-440-dia": {
+  "opcion": "Confirmación oscura, encima",
+  "g": {
+   "vw": 440,
+   "conf": {
+    "x": 14,
+    "y": 771.921875,
+    "w": 412,
+    "h": 170.078125
+   },
+   "dentro": false,
+   "texto": {
+    "x": 36,
+    "y": 804.921875,
+    "w": 368,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 36,
+    "y": 870.203125,
+    "w": 179,
+    "h": 51.796875,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "bg": "rgba(0, 0, 0, 0)",
+    "borde": "rgba(255, 255, 255, 0.42)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 225,
+    "y": 870.203125,
+    "w": 179,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(179, 38, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(42, 48, 64)",
+   "radio": "24px",
+   "hoja": false
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "hoja-crema-440-noche": {
+  "opcion": "Confirmación crema, encima (como hoy)",
+  "g": {
+   "vw": 440,
+   "conf": {
+    "x": 14,
+    "y": 769.921875,
+    "w": 412,
+    "h": 172.078125
+   },
+   "dentro": false,
+   "texto": {
+    "x": 37,
+    "y": 803.921875,
+    "w": 366,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 37,
+    "y": 869.203125,
+    "w": 178,
+    "h": 51.796875,
+    "c": [
+     181,
+     198,
+     255
+    ],
+    "bg": "rgb(52, 63, 96)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 225,
+    "y": 869.203125,
+    "w": 178,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(227, 44, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(39, 46, 61)",
+   "radio": "22px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "hoja-oscura-440-noche": {
+  "opcion": "Confirmación oscura, encima",
+  "g": {
+   "vw": 440,
+   "conf": {
+    "x": 14,
+    "y": 771.921875,
+    "w": 412,
+    "h": 170.078125
+   },
+   "dentro": false,
+   "texto": {
+    "x": 36,
+    "y": 804.921875,
+    "w": 368,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 36,
+    "y": 870.203125,
+    "w": 179,
+    "h": 51.796875,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "bg": "rgba(0, 0, 0, 0)",
+    "borde": "rgba(255, 255, 255, 0.42)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 225,
+    "y": 870.203125,
+    "w": 179,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(227, 44, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(30, 35, 48)",
+   "radio": "24px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "hoja-dentro-440-noche": {
+  "opcion": "Confirmación dentro de la hoja",
+  "g": {
+   "vw": 440,
+   "conf": {
+    "x": 24,
+    "y": 770.921875,
+    "w": 392,
+    "h": 161.078125
+   },
+   "dentro": true,
+   "texto": {
+    "x": 47,
+    "y": 789.921875,
+    "w": 346,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 47,
+    "y": 859.203125,
+    "w": 168,
+    "h": 51.796875,
+    "c": [
+     181,
+     198,
+     255
+    ],
+    "bg": "rgb(52, 63, 96)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 225,
+    "y": 859.203125,
+    "w": 168,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(227, 44, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgba(255, 255, 255, 0.08)",
+   "radio": "22px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "pestana-crema-440-noche": {
+  "opcion": "Confirmación crema, encima (como hoy)",
+  "g": {
+   "vw": 440,
+   "conf": {
+    "x": 14,
+    "y": 769.921875,
+    "w": 412,
+    "h": 172.078125
+   },
+   "dentro": false,
+   "texto": {
+    "x": 37,
+    "y": 803.921875,
+    "w": 366,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 37,
+    "y": 869.203125,
+    "w": 178,
+    "h": 51.796875,
+    "c": [
+     181,
+     198,
+     255
+    ],
+    "bg": "rgb(52, 63, 96)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 225,
+    "y": 869.203125,
+    "w": 178,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(227, 44, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(39, 46, 61)",
+   "radio": "22px",
+   "hoja": false
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "pestana-oscura-440-noche": {
+  "opcion": "Confirmación oscura, encima",
+  "g": {
+   "vw": 440,
+   "conf": {
+    "x": 14,
+    "y": 771.921875,
+    "w": 412,
+    "h": 170.078125
+   },
+   "dentro": false,
+   "texto": {
+    "x": 36,
+    "y": 804.921875,
+    "w": 368,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 36,
+    "y": 870.203125,
+    "w": 179,
+    "h": 51.796875,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "bg": "rgba(0, 0, 0, 0)",
+    "borde": "rgba(255, 255, 255, 0.42)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 225,
+    "y": 870.203125,
+    "w": 179,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(227, 44, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(30, 35, 48)",
+   "radio": "24px",
+   "hoja": false
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "hoja-crema-320-dia": {
+  "opcion": "Confirmación crema, encima (como hoy)",
+  "g": {
+   "vw": 320,
+   "conf": {
+    "x": 14,
+    "y": 320.125,
+    "w": 292,
+    "h": 233.875
+   },
+   "dentro": false,
+   "texto": {
+    "x": 37,
+    "y": 354.125,
+    "w": 246,
+    "h": 49.28125,
+    "c": [
+     37,
+     43,
+     58
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 37,
+    "y": 419.40625,
+    "w": 246,
+    "h": 51.796875,
+    "c": [
+     48,
+     77,
+     181
+    ],
+    "bg": "rgb(219, 229, 241)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 37,
+    "y": 481.203125,
+    "w": 246,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(179, 38, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(251, 248, 241)",
+   "radio": "22px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "hoja-oscura-320-dia": {
+  "opcion": "Confirmación oscura, encima",
+  "g": {
+   "vw": 320,
+   "conf": {
+    "x": 14,
+    "y": 322.125,
+    "w": 292,
+    "h": 231.875
+   },
+   "dentro": false,
+   "texto": {
+    "x": 36,
+    "y": 355.125,
+    "w": 248,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 36,
+    "y": 420.40625,
+    "w": 248,
+    "h": 51.796875,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "bg": "rgba(0, 0, 0, 0)",
+    "borde": "rgba(255, 255, 255, 0.42)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 36,
+    "y": 482.203125,
+    "w": 248,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(179, 38, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(42, 48, 64)",
+   "radio": "24px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "hoja-dentro-320-dia": {
+  "opcion": "Confirmación dentro de la hoja",
+  "g": {
+   "vw": 320,
+   "conf": {
+    "x": 20,
+    "y": 344.8125,
+    "w": 280,
+    "h": 222.875
+   },
+   "dentro": true,
+   "texto": {
+    "x": 43,
+    "y": 363.8125,
+    "w": 234,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 43,
+    "y": 433.09375,
+    "w": 234,
+    "h": 51.796875,
+    "c": [
+     48,
+     77,
+     181
+    ],
+    "bg": "rgb(219, 229, 241)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 43,
+    "y": 494.890625,
+    "w": 234,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(179, 38, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgba(255, 255, 255, 0.08)",
+   "radio": "22px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "pestana-crema-320-dia": {
+  "opcion": "Confirmación crema, encima (como hoy)",
+  "g": {
+   "vw": 320,
+   "conf": {
+    "x": 14,
+    "y": 320.125,
+    "w": 292,
+    "h": 233.875
+   },
+   "dentro": false,
+   "texto": {
+    "x": 37,
+    "y": 354.125,
+    "w": 246,
+    "h": 49.28125,
+    "c": [
+     37,
+     43,
+     58
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 37,
+    "y": 419.40625,
+    "w": 246,
+    "h": 51.796875,
+    "c": [
+     48,
+     77,
+     181
+    ],
+    "bg": "rgb(219, 229, 241)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 37,
+    "y": 481.203125,
+    "w": 246,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(179, 38, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(251, 248, 241)",
+   "radio": "22px",
+   "hoja": false
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "pestana-oscura-320-dia": {
+  "opcion": "Confirmación oscura, encima",
+  "g": {
+   "vw": 320,
+   "conf": {
+    "x": 14,
+    "y": 322.125,
+    "w": 292,
+    "h": 231.875
+   },
+   "dentro": false,
+   "texto": {
+    "x": 36,
+    "y": 355.125,
+    "w": 248,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 36,
+    "y": 420.40625,
+    "w": 248,
+    "h": 51.796875,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "bg": "rgba(0, 0, 0, 0)",
+    "borde": "rgba(255, 255, 255, 0.42)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 36,
+    "y": 482.203125,
+    "w": 248,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(179, 38, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(42, 48, 64)",
+   "radio": "24px",
+   "hoja": false
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "hoja-crema-320-noche": {
+  "opcion": "Confirmación crema, encima (como hoy)",
+  "g": {
+   "vw": 320,
+   "conf": {
+    "x": 14,
+    "y": 320.125,
+    "w": 292,
+    "h": 233.875
+   },
+   "dentro": false,
+   "texto": {
+    "x": 37,
+    "y": 354.125,
+    "w": 246,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 37,
+    "y": 419.40625,
+    "w": 246,
+    "h": 51.796875,
+    "c": [
+     181,
+     198,
+     255
+    ],
+    "bg": "rgb(52, 63, 96)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 37,
+    "y": 481.203125,
+    "w": 246,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(227, 44, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(39, 46, 61)",
+   "radio": "22px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "hoja-oscura-320-noche": {
+  "opcion": "Confirmación oscura, encima",
+  "g": {
+   "vw": 320,
+   "conf": {
+    "x": 14,
+    "y": 322.125,
+    "w": 292,
+    "h": 231.875
+   },
+   "dentro": false,
+   "texto": {
+    "x": 36,
+    "y": 355.125,
+    "w": 248,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 36,
+    "y": 420.40625,
+    "w": 248,
+    "h": 51.796875,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "bg": "rgba(0, 0, 0, 0)",
+    "borde": "rgba(255, 255, 255, 0.42)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 36,
+    "y": 482.203125,
+    "w": 248,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(227, 44, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(30, 35, 48)",
+   "radio": "24px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "hoja-dentro-320-noche": {
+  "opcion": "Confirmación dentro de la hoja",
+  "g": {
+   "vw": 320,
+   "conf": {
+    "x": 20,
+    "y": 344.8125,
+    "w": 280,
+    "h": 222.875
+   },
+   "dentro": true,
+   "texto": {
+    "x": 43,
+    "y": 363.8125,
+    "w": 234,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 43,
+    "y": 433.09375,
+    "w": 234,
+    "h": 51.796875,
+    "c": [
+     181,
+     198,
+     255
+    ],
+    "bg": "rgb(52, 63, 96)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 43,
+    "y": 494.890625,
+    "w": 234,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(227, 44, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgba(255, 255, 255, 0.08)",
+   "radio": "22px",
+   "hoja": true
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "pestana-crema-320-noche": {
+  "opcion": "Confirmación crema, encima (como hoy)",
+  "g": {
+   "vw": 320,
+   "conf": {
+    "x": 14,
+    "y": 320.125,
+    "w": 292,
+    "h": 233.875
+   },
+   "dentro": false,
+   "texto": {
+    "x": 37,
+    "y": 354.125,
+    "w": 246,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 37,
+    "y": 419.40625,
+    "w": 246,
+    "h": 51.796875,
+    "c": [
+     181,
+     198,
+     255
+    ],
+    "bg": "rgb(52, 63, 96)",
+    "borde": "rgba(0, 0, 0, 0)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 37,
+    "y": 481.203125,
+    "w": 246,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(227, 44, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(39, 46, 61)",
+   "radio": "22px",
+   "hoja": false
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ },
+ "pestana-oscura-320-noche": {
+  "opcion": "Confirmación oscura, encima",
+  "g": {
+   "vw": 320,
+   "conf": {
+    "x": 14,
+    "y": 322.125,
+    "w": 292,
+    "h": 231.875
+   },
+   "dentro": false,
+   "texto": {
+    "x": 36,
+    "y": 355.125,
+    "w": 248,
+    "h": 49.28125,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "t": "¿Quitar Marchamo de tu plan? No anota ningún pago."
+   },
+   "no": {
+    "x": 36,
+    "y": 420.40625,
+    "w": 248,
+    "h": 51.796875,
+    "c": [
+     246,
+     241,
+     231
+    ],
+    "bg": "rgba(0, 0, 0, 0)",
+    "borde": "rgba(255, 255, 255, 0.42)",
+    "t": "Cancelar"
+   },
+   "si": {
+    "x": 36,
+    "y": 482.203125,
+    "w": 248,
+    "h": 51.796875,
+    "c": [
+     255,
+     255,
+     255
+    ],
+    "bg": "rgb(227, 44, 30)",
+    "t": "Quitar"
+   },
+   "fondoConf": "rgb(30, 35, 48)",
+   "radio": "24px",
+   "hoja": false
+  },
+  "revision": [
+   0,
+   0,
+   0
+  ],
+  "errores": []
+ }
+}

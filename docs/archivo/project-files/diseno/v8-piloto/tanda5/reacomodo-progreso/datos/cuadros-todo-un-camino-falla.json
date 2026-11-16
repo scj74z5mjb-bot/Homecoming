@@ -1,0 +1,20 @@
+{
+ "duracion": {
+  "finMs": 900,
+  "animaciones": 11,
+  "veces": 1,
+  "pasa": false
+ },
+ "unaVez": {
+  "animacionesConOtroRender": 11,
+  "animacionesAlCerrarUnaHoja": 0,
+  "animacionesAlEntrarOtraVez": 11,
+  "pasa": false
+ },
+ "reducir": {
+  "animaciones": 10,
+  "lineaEscala": "matrix(1, 0, 0, 0, 0, 0)",
+  "puntosOpacidad": 1,
+  "pasa": false
+ }
+}

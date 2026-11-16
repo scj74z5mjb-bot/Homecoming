@@ -1,0 +1,84 @@
+{
+ "hoja": "siguiente-meta",
+ "nombre": "Siguiente paso: tres meses (shSavNext)",
+ "ancho": 320,
+ "tema": "noche",
+ "cajas": {
+  "app": {
+   "recorte": {
+    "x": 0,
+    "y": 196.9,
+    "width": 320,
+    "height": 371.1
+   },
+   "hojaEntera": {
+    "top": 196.9,
+    "alto": 371.1
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 209,
+    "y": 26,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 2,
+    "letra": "22px/700"
+   },
+   "primeroQueImporta": {
+    "id": "big",
+    "desdeArriba": 98.8
+   }
+  },
+  "sin-dibujo": {
+   "recorte": {
+    "x": 0,
+    "y": 202.7,
+    "width": 320,
+    "height": 365.3
+   },
+   "hojaEntera": {
+    "top": 202.7,
+    "alto": 365.3
+   },
+   "cortadaAbajo": false,
+   "dibujo": null,
+   "titulo": {
+    "lineas": 1,
+    "letra": "17px/600"
+   },
+   "primeroQueImporta": {
+    "id": "big",
+    "desdeArriba": 73
+   }
+  },
+  "al-lado": {
+   "recorte": {
+    "x": 0,
+    "y": 178.7,
+    "width": 320,
+    "height": 389.3
+   },
+   "hojaEntera": {
+    "top": 178.7,
+    "alto": 389.3
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 236,
+    "y": 25,
+    "w": 64,
+    "h": 48
+   },
+   "titulo": {
+    "lineas": 2,
+    "letra": "17px/600"
+   },
+   "primeroQueImporta": {
+    "id": "big",
+    "desdeArriba": 97
+   }
+  }
+ }
+}

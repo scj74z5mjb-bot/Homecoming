@@ -1,0 +1,2748 @@
+{
+ "bienvenida|app|dia": {
+  "nombre": "Bienvenida (la casa)",
+  "camino": "abrir la app por primera vez",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 48-11jnibj",
+   "dibujo: img | 46-1f1edgo",
+   "dibujo: img | 47-1j8gcgf",
+   "dibujo: img | 47-1jakln6",
+   "dibujo: img | 47-1jba0pf",
+   "dibujo: img | 47-1j95rio",
+   "dibujo: img | 48-x0hb84",
+   "dibujo: img | 46-k7r573",
+   "dibujo: img | 45-1dbpusm",
+   "dibujo: img | 49-7d0cfg",
+   "dibujo: img | 49-soi5d7",
+   "dibujo: img | 50-1p7q8ry",
+   "dibujo: img | 47-ixyxw8",
+   "dibujo: img | 53-1muega0",
+   "dibujo: img | 52-1ibf7k3",
+   "dibujo: img | 49-5kxrz2"
+  ],
+  "n": 16,
+  "dibujos": [
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     69,
+     643,
+     480
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     282,
+     470,
+     230,
+     43
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     68,
+     80,
+     166,
+     57
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -33,
+     109,
+     70,
+     32
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     300,
+     157,
+     150,
+     30
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     447,
+     80,
+     102,
+     46
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     69,
+     643,
+     121
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     184,
+     362,
+     63,
+     52
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     186,
+     403,
+     24,
+     20
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     235,
+     115,
+     24,
+     24
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     90,
+     113,
+     25,
+     22
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     33,
+     131,
+     30,
+     27
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     761,
+     392,
+     220,
+     84
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     924,
+     453,
+     39,
+     39
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     783,
+     454,
+     38,
+     38
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     761,
+     392,
+     220,
+     84
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   }
+  ],
+  "errores": []
+ },
+ "bienvenida|final|dia": {
+  "nombre": "Bienvenida (la casa)",
+  "camino": "abrir la app por primera vez",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 48-11jnibj",
+   "dibujo: img | 46-1f1edgo",
+   "dibujo: img | 47-1j8gcgf",
+   "dibujo: img | 47-1jakln6",
+   "dibujo: img | 47-1jba0pf",
+   "dibujo: img | 47-1j95rio",
+   "dibujo: img | 48-x0hb84",
+   "dibujo: img | 46-k7r573",
+   "dibujo: img | 45-1dbpusm",
+   "dibujo: img | 49-7d0cfg",
+   "dibujo: img | 49-soi5d7",
+   "dibujo: img | 49-y9ykpt",
+   "dibujo: img | 47-ixyxw8",
+   "dibujo: img | 53-1muega0",
+   "dibujo: img | 52-1ibf7k3",
+   "dibujo: img | 49-5kxrz2"
+  ],
+  "n": 16,
+  "dibujos": [
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     68,
+     643,
+     480
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     282,
+     469,
+     230,
+     43
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     69,
+     79,
+     166,
+     57
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -33,
+     108,
+     70,
+     32
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     300,
+     156,
+     150,
+     30
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     447,
+     79,
+     102,
+     46
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     68,
+     643,
+     121
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     184,
+     361,
+     63,
+     52
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     186,
+     402,
+     24,
+     20
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     235,
+     114,
+     24,
+     24
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     90,
+     112,
+     25,
+     22
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     11,
+     130,
+     30,
+     27
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     761,
+     391,
+     220,
+     84
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     924,
+     452,
+     39,
+     39
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     783,
+     453,
+     38,
+     38
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     761,
+     391,
+     220,
+     84
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   }
+  ],
+  "errores": []
+ },
+ "reloj|app|dia": {
+  "nombre": "Pregunta «¿Cuántas horas trabajás?» (reloj de arena)",
+  "camino": "Empezar › Saltar › 3 preguntas › Siguiente",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 86599-emi1cm"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "hourglass",
+    "caja": [
+     154,
+     145,
+     132,
+     99
+    ],
+    "en": ".onb-art.onb-hg"
+   }
+  ],
+  "errores": []
+ },
+ "reloj|final|dia": {
+  "nombre": "Pregunta «¿Cuántas horas trabajás?» (reloj de arena)",
+  "camino": "Empezar › Saltar › 3 preguntas › Siguiente",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 86599-emi1cm"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "hourglass",
+    "caja": [
+     154,
+     122,
+     132,
+     99
+    ],
+    "en": ".onb-art.onb-hg"
+   }
+  ],
+  "errores": []
+ },
+ "puerta|app|dia": {
+  "nombre": "Revelación de tus horas (puerta)",
+  "camino": "… › elegir horas › «Ver mis horas»",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 90663-1fjmyrx"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "door",
+    "caja": [
+     90,
+     145,
+     260,
+     195
+    ],
+    "en": ".onb-art.onb-door"
+   }
+  ],
+  "errores": []
+ },
+ "tab-hoy|app|dia": {
+  "nombre": "Hoy (con plan)",
+  "camino": "pestaña Hoy",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "puerta|final|dia": {
+  "nombre": "Revelación de tus horas (puerta)",
+  "camino": "… › elegir horas › «Ver mis horas»",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 90663-1fjmyrx"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "door",
+    "caja": [
+     90,
+     122,
+     260,
+     195
+    ],
+    "en": ".onb-art.onb-door"
+   }
+  ],
+  "errores": []
+ },
+ "tab-hoy|final|dia": {
+  "nombre": "Hoy (con plan)",
+  "camino": "pestaña Hoy",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-deudas|app|dia": {
+  "nombre": "Deudas (con plan)",
+  "camino": "pestaña Deudas",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-deudas|final|dia": {
+  "nombre": "Deudas (con plan)",
+  "camino": "pestaña Deudas",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-tu-plata|app|dia": {
+  "nombre": "Tu plata",
+  "camino": "pestaña Tu plata",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-tu-plata|final|dia": {
+  "nombre": "Tu plata",
+  "camino": "pestaña Tu plata",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-progreso|app|dia": {
+  "nombre": "Progreso (el tarrito ya no está, v7.111)",
+  "camino": "pestaña Progreso",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-progreso|final|dia": {
+  "nombre": "Progreso (el tarrito ya no está, v7.111)",
+  "camino": "pestaña Progreso",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "hoy-vacio|app|dia": {
+  "nombre": "Hoy sin deudas ni plan",
+  "camino": "estado vacío (bienvenida y «Quitar» la única deuda) › Hoy",
+  "datos": "vacio",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "hoy-vacio|final|dia": {
+  "nombre": "Hoy sin deudas ni plan",
+  "camino": "estado vacío (bienvenida y «Quitar» la única deuda) › Hoy",
+  "datos": "vacio",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tarjeta-arma|app|dia": {
+  "nombre": "Tarjeta «Armá tu plan» (sale sin plan)",
+  "camino": "estado vacío › Deudas",
+  "datos": "vacio",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 84435-1u2lbzd"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "cards",
+    "caja": [
+     309,
+     195,
+     96,
+     72
+    ],
+    "en": ".card-art"
+   }
+  ],
+  "errores": []
+ },
+ "arma-paso0|app|dia": {
+  "nombre": "Armá tu plan, primer paso",
+  "camino": "Deudas › «Revisar mi plan paso a paso»",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 84435-1u2lbzd"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "cards",
+    "caja": [
+     50,
+     95,
+     340,
+     255
+    ],
+    "en": ".onb-art"
+   }
+  ],
+  "errores": []
+ },
+ "arma-paso0|final|dia": {
+  "nombre": "Armá tu plan, primer paso",
+  "camino": "Deudas › «Revisar mi plan paso a paso»",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 84435-1u2lbzd"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "cards",
+    "caja": [
+     50,
+     72,
+     340,
+     255
+    ],
+    "en": ".onb-art"
+   }
+  ],
+  "errores": []
+ },
+ "tarjeta-arma|final|dia": {
+  "nombre": "Tarjeta «Armá tu plan» (sale sin plan)",
+  "camino": "estado vacío › Deudas",
+  "datos": "vacio",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "taza|app|dia": {
+  "nombre": "Consejo después de pagar (taza)",
+  "camino": "Hoy › «Ya pagué» › «Anotar el pago» › volver a Hoy",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 63067-1u35oyb"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "mug",
+    "caja": [
+     309,
+     654,
+     96,
+     72
+    ],
+    "en": ".card-art"
+   }
+  ],
+  "errores": []
+ },
+ "aviso-logro|app|dia": {
+  "nombre": "Aviso «Logro nuevo» (tarrito chico)",
+  "camino": "sale solo al ganar un logro (acá: toast(t('ach_new'), true), el mismo llamado de la app)",
+  "datos": "base",
+  "zona": "#toast",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 45063-1y64wql",
+   "dibujo: img | 12135-obvubt"
+  ],
+  "n": 2,
+  "dibujos": [
+   {
+    "k": "jarL1",
+    "caja": [
+     82,
+     810,
+     26,
+     37
+    ],
+    "en": ".jar-r"
+   },
+   {
+    "k": "jarLid",
+    "caja": [
+     82,
+     810,
+     26,
+     9
+    ],
+    "en": ".jar-r"
+   }
+  ],
+  "texto": "Logro nuevo: Tu plan armado",
+  "errores": []
+ },
+ "taza|final|dia": {
+  "nombre": "Consejo después de pagar (taza)",
+  "camino": "Hoy › «Ya pagué» › «Anotar el pago» › volver a Hoy",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "aviso-logro|final|dia": {
+  "nombre": "Aviso «Logro nuevo» (tarrito chico)",
+  "camino": "sale solo al ganar un logro (acá: toast(t('ach_new'), true), el mismo llamado de la app)",
+  "datos": "base",
+  "zona": "#toast",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 45063-1y64wql",
+   "dibujo: img | 12135-obvubt"
+  ],
+  "n": 2,
+  "dibujos": [
+   {
+    "k": "jarL1",
+    "caja": [
+     84,
+     810,
+     26,
+     37
+    ],
+    "en": ".jar-r"
+   },
+   {
+    "k": "jarLid",
+    "caja": [
+     84,
+     810,
+     26,
+     9
+    ],
+    "en": ".jar-r"
+   }
+  ],
+  "texto": "Logro nuevo: Tu plan armado",
+  "errores": []
+ },
+ "album|app|dia": {
+  "nombre": "Tu álbum (stickers)",
+  "camino": "Progreso › «Tus logros ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 27479-14qf979",
+   "dibujo: img | 25079-12k85o",
+   "dibujo: img | 26183-1r72qyf",
+   "dibujo: img | 21023-r5h7it",
+   "dibujo: img | 19827-1wbtn21",
+   "dibujo: img | 23119-1110dth",
+   "dibujo: img | 25159-g2k6mn",
+   "dibujo: img | 25219-a71vdm"
+  ],
+  "n": 8,
+  "dibujos": [
+   {
+    "k": "stk_plan",
+    "caja": [
+     14,
+     196,
+     112,
+     90
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_ess",
+    "caja": [
+     15,
+     282,
+     111,
+     89
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_pay1",
+    "caja": [
+     16,
+     368,
+     108,
+     85
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund0",
+    "caja": [
+     15,
+     1077,
+     109,
+     87
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund1",
+    "caja": [
+     17,
+     1174,
+     107,
+     84
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund2",
+    "caja": [
+     18,
+     1267,
+     104,
+     80
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_h8",
+    "caja": [
+     15,
+     1730,
+     111,
+     89
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_h40",
+    "caja": [
+     16,
+     1816,
+     108,
+     85
+    ],
+    "en": ".ach-slot.on"
+   }
+  ],
+  "errores": []
+ },
+ "album|final|dia": {
+  "nombre": "Tu álbum (stickers)",
+  "camino": "Progreso › «Tus logros ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 27479-14qf979",
+   "dibujo: img | 25079-12k85o",
+   "dibujo: img | 26183-1r72qyf",
+   "dibujo: img | 21023-r5h7it",
+   "dibujo: img | 19827-1wbtn21",
+   "dibujo: img | 23119-1110dth",
+   "dibujo: img | 25159-g2k6mn",
+   "dibujo: img | 25219-a71vdm"
+  ],
+  "n": 8,
+  "dibujos": [
+   {
+    "k": "stk_plan",
+    "caja": [
+     14,
+     176,
+     112,
+     90
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_ess",
+    "caja": [
+     15,
+     262,
+     111,
+     89
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_pay1",
+    "caja": [
+     16,
+     349,
+     108,
+     85
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund0",
+    "caja": [
+     15,
+     1047,
+     109,
+     87
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund1",
+    "caja": [
+     17,
+     1144,
+     107,
+     84
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund2",
+    "caja": [
+     18,
+     1237,
+     104,
+     80
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_h8",
+    "caja": [
+     15,
+     1692,
+     111,
+     89
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_h40",
+    "caja": [
+     16,
+     1779,
+     108,
+     85
+    ],
+    "en": ".ach-slot.on"
+   }
+  ],
+  "errores": []
+ },
+ "sticker|app|dia": {
+  "nombre": "Un sticker de cerca",
+  "camino": "Progreso › «Tus logros ›» › tocar un sticker",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 37-tytjk9"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "img",
+    "caja": [
+     60,
+     449,
+     320,
+     320
+    ],
+    "en": ".stk-zoom"
+   }
+  ],
+  "errores": []
+ },
+ "recorrido|app|dia": {
+  "nombre": "Recorrido (burbuja)",
+  "camino": "«¿Cómo funciona esta pantalla?» (en la final, el «?»)",
+  "datos": "base",
+  "zona": "#tour",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "sticker|final|dia": {
+  "nombre": "Un sticker de cerca",
+  "camino": "Progreso › «Tus logros ›» › tocar un sticker",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 37-tytjk9"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "img",
+    "caja": [
+     60,
+     443,
+     320,
+     320
+    ],
+    "en": ".stk-zoom"
+   }
+  ],
+  "errores": []
+ },
+ "recorrido|final|dia": {
+  "nombre": "Recorrido (burbuja)",
+  "camino": "«¿Cómo funciona esta pantalla?» (en la final, el «?»)",
+  "datos": "base",
+  "zona": "#tour",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "ajustes|app|dia": {
+  "nombre": "Ajustes (llave)",
+  "camino": "el engranaje de arriba",
+  "datos": "base",
+  "zona": "body",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 85379-7j0fg9"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "key",
+    "caja": [
+     332,
+     95,
+     96,
+     72
+    ],
+    "en": ".card-art"
+   }
+  ],
+  "errores": []
+ },
+ "ajustes|final|dia": {
+  "nombre": "Ajustes (llave)",
+  "camino": "el engranaje de arriba",
+  "datos": "base",
+  "zona": "body",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 85379-7j0fg9"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "key",
+    "caja": [
+     332,
+     72,
+     96,
+     72
+    ],
+    "en": ".card-art"
+   }
+  ],
+  "errores": []
+ },
+ "full-pagos-mes|app|dia": {
+  "nombre": "Pagos de este mes (calendar)",
+  "camino": "Hoy › «Ver los 3 pagos del mes ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-pagos-mes|final|dia": {
+  "nombre": "Pagos de este mes (calendar)",
+  "camino": "Hoy › «Ver los 3 pagos del mes ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-total|app|dia": {
+  "nombre": "Lo que debés, deuda por deuda (tendedero)",
+  "camino": "Deudas › «Ver deuda por deuda ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: svg | 0 0 394 348 | 17 piezas"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "svg 0 0 394 348 ring",
+    "caja": [
+     23,
+     67,
+     394,
+     348
+    ],
+    "en": "#sheet"
+   }
+  ],
+  "errores": []
+ },
+ "full-total|final|dia": {
+  "nombre": "Lo que debés, deuda por deuda (tendedero)",
+  "camino": "Deudas › «Ver deuda por deuda ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [
+   "dibujo: svg | 0 0 394 348 | 17 piezas"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "svg 0 0 394 348 ring",
+    "caja": [
+     23,
+     100,
+     394,
+     348
+    ],
+    "en": "#sheet"
+   }
+  ],
+  "errores": []
+ },
+ "full-entradas|app|dia": {
+  "nombre": "Entradas y salidas (piggy)",
+  "camino": "Progreso › «Entradas y salidas ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-entradas|final|dia": {
+  "nombre": "Entradas y salidas (piggy)",
+  "camino": "Progreso › «Entradas y salidas ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-deuda|app|dia": {
+  "nombre": "Una deuda e historial (envelope)",
+  "camino": "Deudas › Tarjeta",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-deuda|final|dia": {
+  "nombre": "Una deuda e historial (envelope)",
+  "camino": "Deudas › Tarjeta",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-ysi|app|dia": {
+  "nombre": "¿Y si…? (umbrella)",
+  "camino": "Deudas › «¿Y si…?»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-ysi|final|dia": {
+  "nombre": "¿Y si…? (umbrella)",
+  "camino": "Deudas › «¿Y si…?»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-cuotas|app|dia": {
+  "nombre": "Tus cuotas (cards)",
+  "camino": "ejemplo «cuotas» · Deudas › «Tus cuotas»",
+  "datos": "cuotas",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-cuotas|final|dia": {
+  "nombre": "Tus cuotas (cards)",
+  "camino": "ejemplo «cuotas» · Deudas › «Tus cuotas»",
+  "datos": "cuotas",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "bienvenida|app|noche": {
+  "nombre": "Bienvenida (la casa)",
+  "camino": "abrir la app por primera vez",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 50-18dgpby",
+   "dibujo: img | 48-1eci3nr",
+   "dibujo: img | 49-614zsi",
+   "dibujo: img | 49-6ofsur",
+   "dibujo: img | 49-6yhd9q",
+   "dibujo: img | 49-70lmgh",
+   "dibujo: img | 49-71b1iq",
+   "dibujo: img | 49-6z6sbz",
+   "dibujo: img | 50-9jrv9v",
+   "dibujo: img | 49-1z0efjf",
+   "dibujo: img | 48-a5yy3y",
+   "dibujo: img | 47-vaqtc5",
+   "dibujo: img | 48-m42b9u",
+   "dibujo: img | 48-m3cw7l",
+   "dibujo: img | 52-11dct0l",
+   "dibujo: img | 47-ixyxw8",
+   "dibujo: img | 59-n8uc82",
+   "dibujo: img | 58-7ndtp",
+   "dibujo: img | 55-1g7142g"
+  ],
+  "n": 19,
+  "dibujos": [
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     69,
+     643,
+     480
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     282,
+     470,
+     230,
+     43
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     69,
+     643,
+     124
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     69,
+     643,
+     119
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     69,
+     80,
+     166,
+     57
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -32,
+     109,
+     70,
+     31
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     300,
+     157,
+     150,
+     29
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     448,
+     80,
+     102,
+     45
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     69,
+     643,
+     121
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -91,
+     161,
+     474,
+     306
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     182,
+     363,
+     65,
+     53
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     186,
+     402,
+     25,
+     23
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     236,
+     118,
+     23,
+     21
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     276,
+     131,
+     23,
+     21
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     626,
+     429,
+     364,
+     63
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     761,
+     392,
+     220,
+     84
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     924,
+     453,
+     39,
+     39
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     783,
+     454,
+     38,
+     38
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     761,
+     392,
+     220,
+     84
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   }
+  ],
+  "errores": []
+ },
+ "bienvenida|final|noche": {
+  "nombre": "Bienvenida (la casa)",
+  "camino": "abrir la app por primera vez",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 50-18dgpby",
+   "dibujo: img | 48-1eci3nr",
+   "dibujo: img | 49-614zsi",
+   "dibujo: img | 49-6ofsur",
+   "dibujo: img | 49-6yhd9q",
+   "dibujo: img | 49-70lmgh",
+   "dibujo: img | 49-71b1iq",
+   "dibujo: img | 49-6z6sbz",
+   "dibujo: img | 50-9jrv9v",
+   "dibujo: img | 49-1z0efjf",
+   "dibujo: img | 48-a5yy3y",
+   "dibujo: img | 47-vaqtc5",
+   "dibujo: img | 48-m42b9u",
+   "dibujo: img | 48-m3cw7l",
+   "dibujo: img | 52-11dct0l",
+   "dibujo: img | 47-ixyxw8",
+   "dibujo: img | 59-n8uc82",
+   "dibujo: img | 58-7ndtp",
+   "dibujo: img | 55-1g7142g"
+  ],
+  "n": 19,
+  "dibujos": [
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     68,
+     643,
+     480
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     282,
+     469,
+     230,
+     43
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     68,
+     643,
+     124
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     68,
+     643,
+     119
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     69,
+     79,
+     166,
+     57
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -33,
+     108,
+     70,
+     31
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     300,
+     156,
+     150,
+     29
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     447,
+     79,
+     102,
+     45
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -102,
+     68,
+     643,
+     121
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     -91,
+     160,
+     474,
+     306
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     182,
+     362,
+     65,
+     53
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     186,
+     401,
+     25,
+     23
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     236,
+     117,
+     23,
+     21
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     276,
+     130,
+     23,
+     21
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     626,
+     428,
+     364,
+     63
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     761,
+     391,
+     220,
+     84
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     924,
+     452,
+     39,
+     39
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     783,
+     453,
+     38,
+     38
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   },
+   {
+    "k": "img",
+    "caja": [
+     761,
+     391,
+     220,
+     84
+    ],
+    "en": ".onb.onb-barrio.bz-cielo.bz-prende.bz-listo.bz-fin"
+   }
+  ],
+  "errores": []
+ },
+ "reloj|app|noche": {
+  "nombre": "Pregunta «¿Cuántas horas trabajás?» (reloj de arena)",
+  "camino": "Empezar › Saltar › 3 preguntas › Siguiente",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 95743-u62s2c"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "hourglass(noche)",
+    "caja": [
+     154,
+     145,
+     132,
+     99
+    ],
+    "en": ".onb-art.onb-hg"
+   }
+  ],
+  "errores": []
+ },
+ "reloj|final|noche": {
+  "nombre": "Pregunta «¿Cuántas horas trabajás?» (reloj de arena)",
+  "camino": "Empezar › Saltar › 3 preguntas › Siguiente",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 95743-u62s2c"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "hourglass(noche)",
+    "caja": [
+     154,
+     122,
+     132,
+     99
+    ],
+    "en": ".onb-art.onb-hg"
+   }
+  ],
+  "errores": []
+ },
+ "puerta|app|noche": {
+  "nombre": "Revelación de tus horas (puerta)",
+  "camino": "… › elegir horas › «Ver mis horas»",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 106423-6i7j7y"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "door(noche)",
+    "caja": [
+     90,
+     145,
+     260,
+     195
+    ],
+    "en": ".onb-art.onb-door"
+   }
+  ],
+  "errores": []
+ },
+ "tab-hoy|app|noche": {
+  "nombre": "Hoy (con plan)",
+  "camino": "pestaña Hoy",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-hoy|final|noche": {
+  "nombre": "Hoy (con plan)",
+  "camino": "pestaña Hoy",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "puerta|final|noche": {
+  "nombre": "Revelación de tus horas (puerta)",
+  "camino": "… › elegir horas › «Ver mis horas»",
+  "datos": "nada",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 106423-6i7j7y"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "door(noche)",
+    "caja": [
+     90,
+     122,
+     260,
+     195
+    ],
+    "en": ".onb-art.onb-door"
+   }
+  ],
+  "errores": []
+ },
+ "tab-deudas|app|noche": {
+  "nombre": "Deudas (con plan)",
+  "camino": "pestaña Deudas",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-deudas|final|noche": {
+  "nombre": "Deudas (con plan)",
+  "camino": "pestaña Deudas",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-tu-plata|app|noche": {
+  "nombre": "Tu plata",
+  "camino": "pestaña Tu plata",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-tu-plata|final|noche": {
+  "nombre": "Tu plata",
+  "camino": "pestaña Tu plata",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-progreso|app|noche": {
+  "nombre": "Progreso (el tarrito ya no está, v7.111)",
+  "camino": "pestaña Progreso",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tab-progreso|final|noche": {
+  "nombre": "Progreso (el tarrito ya no está, v7.111)",
+  "camino": "pestaña Progreso",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "hoy-vacio|app|noche": {
+  "nombre": "Hoy sin deudas ni plan",
+  "camino": "estado vacío (bienvenida y «Quitar» la única deuda) › Hoy",
+  "datos": "vacio",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "hoy-vacio|final|noche": {
+  "nombre": "Hoy sin deudas ni plan",
+  "camino": "estado vacío (bienvenida y «Quitar» la única deuda) › Hoy",
+  "datos": "vacio",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "tarjeta-arma|app|noche": {
+  "nombre": "Tarjeta «Armá tu plan» (sale sin plan)",
+  "camino": "estado vacío › Deudas",
+  "datos": "vacio",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 85471-1h8an77"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "cards(noche)",
+    "caja": [
+     309,
+     195,
+     96,
+     72
+    ],
+    "en": ".card-art"
+   }
+  ],
+  "errores": []
+ },
+ "arma-paso0|app|noche": {
+  "nombre": "Armá tu plan, primer paso",
+  "camino": "Deudas › «Revisar mi plan paso a paso»",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 85471-1h8an77"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "cards(noche)",
+    "caja": [
+     50,
+     95,
+     340,
+     255
+    ],
+    "en": ".onb-art"
+   }
+  ],
+  "errores": []
+ },
+ "arma-paso0|final|noche": {
+  "nombre": "Armá tu plan, primer paso",
+  "camino": "Deudas › «Revisar mi plan paso a paso»",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 85471-1h8an77"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "cards(noche)",
+    "caja": [
+     50,
+     72,
+     340,
+     255
+    ],
+    "en": ".onb-art"
+   }
+  ],
+  "errores": []
+ },
+ "tarjeta-arma|final|noche": {
+  "nombre": "Tarjeta «Armá tu plan» (sale sin plan)",
+  "camino": "estado vacío › Deudas",
+  "datos": "vacio",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "taza|app|noche": {
+  "nombre": "Consejo después de pagar (taza)",
+  "camino": "Hoy › «Ya pagué» › «Anotar el pago» › volver a Hoy",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 63855-z0l4a0"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "mug(noche)",
+    "caja": [
+     309,
+     654,
+     96,
+     72
+    ],
+    "en": ".card-art"
+   }
+  ],
+  "errores": []
+ },
+ "aviso-logro|app|noche": {
+  "nombre": "Aviso «Logro nuevo» (tarrito chico)",
+  "camino": "sale solo al ganar un logro (acá: toast(t('ach_new'), true), el mismo llamado de la app)",
+  "datos": "base",
+  "zona": "#toast",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 50195-ihevef",
+   "dibujo: img | 14647-1gg4116"
+  ],
+  "n": 2,
+  "dibujos": [
+   {
+    "k": "jarL1(noche)",
+    "caja": [
+     82,
+     810,
+     26,
+     37
+    ],
+    "en": ".jar-r"
+   },
+   {
+    "k": "jarLid(noche)",
+    "caja": [
+     82,
+     810,
+     26,
+     9
+    ],
+    "en": ".jar-r"
+   }
+  ],
+  "texto": "Logro nuevo: Tu plan armado",
+  "errores": []
+ },
+ "taza|final|noche": {
+  "nombre": "Consejo después de pagar (taza)",
+  "camino": "Hoy › «Ya pagué» › «Anotar el pago» › volver a Hoy",
+  "datos": "base",
+  "zona": "#view",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "aviso-logro|final|noche": {
+  "nombre": "Aviso «Logro nuevo» (tarrito chico)",
+  "camino": "sale solo al ganar un logro (acá: toast(t('ach_new'), true), el mismo llamado de la app)",
+  "datos": "base",
+  "zona": "#toast",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 50195-ihevef",
+   "dibujo: img | 14647-1gg4116"
+  ],
+  "n": 2,
+  "dibujos": [
+   {
+    "k": "jarL1(noche)",
+    "caja": [
+     84,
+     810,
+     26,
+     37
+    ],
+    "en": ".jar-r"
+   },
+   {
+    "k": "jarLid(noche)",
+    "caja": [
+     84,
+     810,
+     26,
+     9
+    ],
+    "en": ".jar-r"
+   }
+  ],
+  "texto": "Logro nuevo: Tu plan armado",
+  "errores": []
+ },
+ "album|app|noche": {
+  "nombre": "Tu álbum (stickers)",
+  "camino": "Progreso › «Tus logros ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 27479-14qf979",
+   "dibujo: img | 25079-12k85o",
+   "dibujo: img | 26183-1r72qyf",
+   "dibujo: img | 21023-r5h7it",
+   "dibujo: img | 19827-1wbtn21",
+   "dibujo: img | 23119-1110dth",
+   "dibujo: img | 25159-g2k6mn",
+   "dibujo: img | 25219-a71vdm"
+  ],
+  "n": 8,
+  "dibujos": [
+   {
+    "k": "stk_plan",
+    "caja": [
+     14,
+     196,
+     112,
+     90
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_ess",
+    "caja": [
+     15,
+     282,
+     111,
+     89
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_pay1",
+    "caja": [
+     16,
+     368,
+     108,
+     85
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund0",
+    "caja": [
+     15,
+     1077,
+     109,
+     87
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund1",
+    "caja": [
+     17,
+     1174,
+     107,
+     84
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund2",
+    "caja": [
+     18,
+     1267,
+     104,
+     80
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_h8",
+    "caja": [
+     15,
+     1730,
+     111,
+     89
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_h40",
+    "caja": [
+     16,
+     1816,
+     108,
+     85
+    ],
+    "en": ".ach-slot.on"
+   }
+  ],
+  "errores": []
+ },
+ "album|final|noche": {
+  "nombre": "Tu álbum (stickers)",
+  "camino": "Progreso › «Tus logros ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 27479-14qf979",
+   "dibujo: img | 25079-12k85o",
+   "dibujo: img | 26183-1r72qyf",
+   "dibujo: img | 21023-r5h7it",
+   "dibujo: img | 19827-1wbtn21",
+   "dibujo: img | 23119-1110dth",
+   "dibujo: img | 25159-g2k6mn",
+   "dibujo: img | 25219-a71vdm"
+  ],
+  "n": 8,
+  "dibujos": [
+   {
+    "k": "stk_plan",
+    "caja": [
+     14,
+     176,
+     112,
+     90
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_ess",
+    "caja": [
+     15,
+     262,
+     111,
+     89
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_pay1",
+    "caja": [
+     16,
+     349,
+     108,
+     85
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund0",
+    "caja": [
+     15,
+     1047,
+     109,
+     87
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund1",
+    "caja": [
+     17,
+     1144,
+     107,
+     84
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_fund2",
+    "caja": [
+     18,
+     1237,
+     104,
+     80
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_h8",
+    "caja": [
+     15,
+     1692,
+     111,
+     89
+    ],
+    "en": ".ach-slot.on"
+   },
+   {
+    "k": "stk_h40",
+    "caja": [
+     16,
+     1779,
+     108,
+     85
+    ],
+    "en": ".ach-slot.on"
+   }
+  ],
+  "errores": []
+ },
+ "sticker|app|noche": {
+  "nombre": "Un sticker de cerca",
+  "camino": "Progreso › «Tus logros ›» › tocar un sticker",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 37-tytjk9"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "img",
+    "caja": [
+     60,
+     449,
+     320,
+     320
+    ],
+    "en": ".stk-zoom"
+   }
+  ],
+  "errores": []
+ },
+ "sticker|final|noche": {
+  "nombre": "Un sticker de cerca",
+  "camino": "Progreso › «Tus logros ›» › tocar un sticker",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 37-tytjk9"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "img",
+    "caja": [
+     60,
+     443,
+     320,
+     320
+    ],
+    "en": ".stk-zoom"
+   }
+  ],
+  "errores": []
+ },
+ "recorrido|app|noche": {
+  "nombre": "Recorrido (burbuja)",
+  "camino": "«¿Cómo funciona esta pantalla?» (en la final, el «?»)",
+  "datos": "base",
+  "zona": "#tour",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "recorrido|final|noche": {
+  "nombre": "Recorrido (burbuja)",
+  "camino": "«¿Cómo funciona esta pantalla?» (en la final, el «?»)",
+  "datos": "base",
+  "zona": "#tour",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "ajustes|app|noche": {
+  "nombre": "Ajustes (llave)",
+  "camino": "el engranaje de arriba",
+  "datos": "base",
+  "zona": "body",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 93699-i0xj83"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "key(noche)",
+    "caja": [
+     332,
+     95,
+     96,
+     72
+    ],
+    "en": ".card-art"
+   }
+  ],
+  "errores": []
+ },
+ "ajustes|final|noche": {
+  "nombre": "Ajustes (llave)",
+  "camino": "el engranaje de arriba",
+  "datos": "base",
+  "zona": "body",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: img | 93699-i0xj83"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "key(noche)",
+    "caja": [
+     332,
+     72,
+     96,
+     72
+    ],
+    "en": ".card-art"
+   }
+  ],
+  "errores": []
+ },
+ "full-pagos-mes|app|noche": {
+  "nombre": "Pagos de este mes (calendar)",
+  "camino": "Hoy › «Ver los 3 pagos del mes ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-pagos-mes|final|noche": {
+  "nombre": "Pagos de este mes (calendar)",
+  "camino": "Hoy › «Ver los 3 pagos del mes ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-total|app|noche": {
+  "nombre": "Lo que debés, deuda por deuda (tendedero)",
+  "camino": "Deudas › «Ver deuda por deuda ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: svg | 0 0 394 348 | 17 piezas"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "svg 0 0 394 348 ring",
+    "caja": [
+     23,
+     67,
+     394,
+     348
+    ],
+    "en": "#sheet"
+   }
+  ],
+  "errores": []
+ },
+ "full-total|final|noche": {
+  "nombre": "Lo que debés, deuda por deuda (tendedero)",
+  "camino": "Deudas › «Ver deuda por deuda ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [
+   "dibujo: svg | 0 0 394 348 | 17 piezas"
+  ],
+  "n": 1,
+  "dibujos": [
+   {
+    "k": "svg 0 0 394 348 ring",
+    "caja": [
+     23,
+     100,
+     394,
+     348
+    ],
+    "en": "#sheet"
+   }
+  ],
+  "errores": []
+ },
+ "full-entradas|app|noche": {
+  "nombre": "Entradas y salidas (piggy)",
+  "camino": "Progreso › «Entradas y salidas ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-entradas|final|noche": {
+  "nombre": "Entradas y salidas (piggy)",
+  "camino": "Progreso › «Entradas y salidas ›»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-deuda|app|noche": {
+  "nombre": "Una deuda e historial (envelope)",
+  "camino": "Deudas › Tarjeta",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-deuda|final|noche": {
+  "nombre": "Una deuda e historial (envelope)",
+  "camino": "Deudas › Tarjeta",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-ysi|app|noche": {
+  "nombre": "¿Y si…? (umbrella)",
+  "camino": "Deudas › «¿Y si…?»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-ysi|final|noche": {
+  "nombre": "¿Y si…? (umbrella)",
+  "camino": "Deudas › «¿Y si…?»",
+  "datos": "base",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-cuotas|app|noche": {
+  "nombre": "Tus cuotas (cards)",
+  "camino": "ejemplo «cuotas» · Deudas › «Tus cuotas»",
+  "datos": "cuotas",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-cuotas|final|noche": {
+  "nombre": "Tus cuotas (cards)",
+  "camino": "ejemplo «cuotas» · Deudas › «Tus cuotas»",
+  "datos": "cuotas",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "noche",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ }
+}

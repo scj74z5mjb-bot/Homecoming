@@ -1,0 +1,182 @@
+{
+ "texto": {
+  "estado-cambiar-390-dia": {
+   "peor": {
+    "t": "Una sola vez",
+    "ratio": 1.09,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#ECE7DD",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Una sola vez",
+     "ratio": 1.09,
+     "minimo": 4.5,
+     "texto": "#F6F1E7",
+     "fondo": "#ECE7DD",
+     "fs": 17
+    },
+    {
+     "t": "Quitar de mi plan",
+     "ratio": 1.89,
+     "minimo": 4.5,
+     "texto": "#B3261E",
+     "fondo": "#2D3448",
+     "fs": 17
+    }
+   ]
+  },
+  "estado-este-mes-390-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.39,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#464752",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "estado-gracia-de-cual-390-dia": {
+   "peor": {
+    "t": "El que pasó",
+    "ratio": 1.14,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#DBE5F1",
+    "fs": 13
+   },
+   "noPasan": [
+    {
+     "t": "El que pasó",
+     "ratio": 1.14,
+     "minimo": 4.5,
+     "texto": "#D3D6DF",
+     "fondo": "#DBE5F1",
+     "fs": 13
+    },
+    {
+     "t": "Oct. 2026",
+     "ratio": 1.13,
+     "minimo": 3.0,
+     "texto": "#F6F1E7",
+     "fondo": "#DBE5F1",
+     "fs": 22
+    },
+    {
+     "t": "Seguís apartando",
+     "ratio": 1.14,
+     "minimo": 4.5,
+     "texto": "#D3D6DF",
+     "fondo": "#DBE5F1",
+     "fs": 13
+    },
+    {
+     "t": "El próximo",
+     "ratio": 1.14,
+     "minimo": 4.5,
+     "texto": "#D3D6DF",
+     "fondo": "#DBE5F1",
+     "fs": 13
+    },
+    {
+     "t": "Oct. 2027",
+     "ratio": 1.13,
+     "minimo": 3.0,
+     "texto": "#F6F1E7",
+     "fondo": "#DBE5F1",
+     "fs": 22
+    },
+    {
+     "t": "Dejás de apartar",
+     "ratio": 1.14,
+     "minimo": 4.5,
+     "texto": "#D3D6DF",
+     "fondo": "#DBE5F1",
+     "fs": 13
+    }
+   ]
+  },
+  "estado-pagado-cada-ano-390-dia": {
+   "peor": {
+    "t": "Todavía no lo pagué",
+    "ratio": 5.78,
+    "minimo": 4.5,
+    "texto": "#304DB5",
+    "fondo": "#DBE5F1",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "estado-pagado-en-gracia-390-dia": {
+   "peor": {
+    "t": "Todavía no lo pagué",
+    "ratio": 5.78,
+    "minimo": 4.5,
+    "texto": "#304DB5",
+    "fondo": "#DBE5F1",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "estado-pendiente-cada-ano-390-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.8,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#42434F",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "estado-todavia-no-lo-pague-390-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.39,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#464752",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "estado-una-sola-vez-390-dia": {
+   "peor": {
+    "t": "Cambiar",
+    "ratio": 6.39,
+    "minimo": 4.5,
+    "texto": "#CBD6FF",
+    "fondo": "#464752",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "estado-una-sola-vez-pagado-390-dia": {
+   "peor": {
+    "t": "Todavía no lo pagué",
+    "ratio": 5.78,
+    "minimo": 4.5,
+    "texto": "#304DB5",
+    "fondo": "#DBE5F1",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "estado-ya-lo-pague-aviso-390-dia": {
+   "peor": {
+    "t": "Todavía no lo pagué",
+    "ratio": 5.78,
+    "minimo": 4.5,
+    "texto": "#304DB5",
+    "fondo": "#DBE5F1",
+    "fs": 17
+   },
+   "noPasan": []
+  }
+ },
+ "graficos": {},
+ "costura": {}
+}

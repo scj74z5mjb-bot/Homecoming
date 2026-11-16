@@ -1,0 +1,150 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-y-si/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-y-si/herramientas/accesos-vidrio.html",
+ "salida": "reacomodo-de-y-si.html",
+ "title": "Reacomodo de ¿Y si…?",
+ "h1": "«¿Y si…?»: dos propuestas de reacomodo",
+ "intro": [
+  "Hoy «¿Y si…?» usa la mitad de arriba de la pantalla: cuatro botones disparejos, un campo y hasta cuatro cajitas iguales. Acá van dos formas de ordenarla. Ninguna frase ni cifra es nueva, y las cuentas no cambian.",
+  "«Antes» es la v8 de hoy, sin reacomodo."
+ ],
+ "tabla": [
+  [
+   "",
+   "Antes",
+   "Una respuesta grande",
+   "Deslizar y ver"
+  ],
+  [
+   "Cajitas iguales",
+   "1 a 4",
+   "0",
+   "0"
+  ],
+  [
+   "Texto nuevo",
+   "",
+   "Ninguno",
+   "Ninguno"
+  ],
+  [
+   "El monto se pone",
+   "Escribiendo",
+   "Escribiendo",
+   "Deslizando o escribiendo"
+  ],
+  [
+   "El monto va",
+   "Arriba",
+   "Arriba",
+   "Abajo, cerca del pulgar"
+  ]
+ ],
+ "secciones": [
+  {
+   "h": "«Deslizar y ver» (la arriesgada)",
+   "p": "Las preguntas quedan arriba. La respuesta va en medio, grande. El monto baja a donde llega el pulgar, con un deslizador: la respuesta cambia mientras lo arrastrás. [[video:respuesta-arriba]]",
+   "imgs": [
+    [
+     "y-arriba.png",
+     "La hoja «¿Y si…?» antes y después, con «Pongo un pago extra» y ₡300,000. Antes: arriba cuatro botones en dos filas disparejas, el campo «¿Cuánto? (una sola vez)», la frase «Va a Tarjeta.» y dos cajitas iguales, «Terminás antes 1 mes» y «Menos intereses ₡245,411»; la mitad de abajo queda vacía. Después, «Deslizar y ver»: arriba las cuatro preguntas en dos filas parejas; en medio «Va a Tarjeta.», «Terminás antes» y «1 mes» en grande, y la fila «Menos intereses ₡245,411»; abajo el campo con 300,000 y un deslizador",
+     "n"
+    ]
+   ],
+   "lista": [
+    "No es una gráfica: la respuesta son las mismas palabras y números de hoy.",
+    "De las cajitas queda una sola respuesta grande: cuánto antes o después terminás. Lo demás va en filas.",
+    "El campo sigue ahí para escribir un monto exacto.",
+    "Por qué el monto abajo: con el dedo en el deslizador, la mano no tapa la respuesta.",
+    "En la primera versión la respuesta iba arriba de todo. Quien revisó la leyó sin saber qué pregunta contestaba. Por eso las preguntas volvieron arriba.",
+    "En contra: el monto se lee después de la respuesta, y entre los dos queda un espacio vacío.",
+    "En contra: no está probada con el teclado del iPhone abierto ni con personas. La hice yo; eso me inclina a favor."
+   ]
+  },
+  {
+   "h": "«Una respuesta grande» (la ordenada)",
+   "p": "El orden de hoy: pregunta, monto, respuesta. Las cuatro preguntas van en dos filas parejas. Una respuesta grande y lo demás en filas.",
+   "imgs": [
+    [
+     "y-grande.png",
+     "La hoja «¿Y si…?» antes y después, con «Pongo un pago extra» y ₡300,000. Después, «Una respuesta grande»: arriba las cuatro preguntas en dos filas parejas, el campo, la frase «Va a Tarjeta.», «Terminás antes» con «1 mes» en grande y la fila «Menos intereses ₡245,411»; la mitad de abajo sigue vacía",
+     "n"
+    ]
+   ],
+   "lista": [
+    "No agrega ningún control.",
+    "Es segura, pero la mitad de la pantalla sigue vacía y el monto solo se escribe."
+   ]
+  },
+  {
+   "h": "Las otras tres preguntas",
+   "p": "",
+   "imgs": [
+    [
+     "y-entra.png",
+     "«Me entra más» con 10 %: antes, cuatro cajitas iguales. En las dos propuestas, «Terminás antes 6 meses» en grande y tres filas: «Más al mes ₡145,000», «Va al plan ₡72,500» y «Para vos ₡72,500»",
+     "n"
+    ],
+    [
+     "y-sorpresa.png",
+     "«Gasto sorpresa» con ₡450,000: antes, la frase «Tu ahorro lo cubre entero. El plan no se mueve.» y dos cajitas. En las dos propuestas, la misma frase, «Te quedan ₡1,350,000» en grande y la fila «Alcanzan para 1.6 meses de lo básico»",
+     "n"
+    ],
+    [
+     "y-sin.png",
+     "«Sin ingreso»: antes, una cajita «Tu ahorro cubre 1.4 meses, lo básico y tus pagos» y un párrafo. En las dos propuestas, «Tu ahorro cubre 1.4 meses» en grande y el mismo párrafo; esta pregunta no lleva campo ni deslizador",
+     "n"
+    ]
+   ],
+   "lista": [
+    "La respuesta grande es «Terminás antes» o «Terminás después» cuando sale. Si no sale, es la primera cajita de hoy."
+   ]
+  },
+  {
+   "h": "Otros casos",
+   "p": "",
+   "imgs": [
+    [
+     "y-casos.png",
+     "«Deslizar y ver» en dos casos. El ahorro no cubre el gasto: «Terminás después 4 meses» en grande y las filas «Tu ahorro cubre ₡1,800,000» y «Sale de tus pagos ₡1,100,000». Sin ahorro y sin ingreso: no hay cajitas, queda el párrafo de hoy en su caja",
+     "n"
+    ],
+    [
+     "y-angosta.png",
+     "«Me entra más» en una pantalla angosta y baja. Antes: los botones ocupan tres filas, las cajitas van una debajo de otra y «Terminás antes» no se ve sin deslizar. «Una respuesta grande»: preguntas en dos filas parejas, el campo y «Terminás antes 6 meses» a la vista; las filas siguen debajo del borde. «Deslizar y ver»: igual, con el deslizador entre el campo y la respuesta",
+     "n"
+    ]
+   ],
+   "lista": [
+    "En pantallas bajas (menos de 620 px de alto) el monto no cabe abajo. Ahí «Deslizar y ver» usa el orden de hoy, con el deslizador encima de la respuesta: la mano sí la tapa.",
+    "Regla nueva, solo de «Deslizar y ver»: hasta dónde llega el deslizador y de cuánto en cuánto salta. En la maqueta llega a dos veces lo que te llega al mes. En «Pongo un pago extra» llega a lo que debés, si es menos. En «Me entra más», a 30 %.",
+    "Con el ejemplo salta de ₡10,000 en ₡10,000. Un monto más alto o más exacto se escribe en el campo; ahí la perilla queda al final.",
+    "Si la escogés, el tope y el salto los decidimos aparte."
+   ]
+  },
+  {
+   "h": "Cuál recomiendo",
+   "p": "«Deslizar y ver».",
+   "imgs": [],
+   "lista": [
+    "A favor: se juega con el monto y se ve al instante cuánto cambia el plan. Eso es lo que «¿Y si…?» quiere enseñar.",
+    "¿Se entiende sin explicación? «Una respuesta grande» sí: es el orden de hoy. «Deslizar y ver» creo que sí, ahora que la pregunta va primero. No lo comprobé con otra persona.",
+    "En contra: es más distinta de lo que hay. Si al probarla en tu iPhone el teclado tapa el monto, hay que ajustarla.",
+    "Si preferís no arriesgar, «Una respuesta grande» ordena la hoja sin cambiar cómo se usa."
+   ]
+  },
+  {
+   "h": "Lo que falta",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "Los escenarios con tus números (Italia, España, carro) van después de la beta. No están en estas maquetas.",
+    "El ejemplo de la app trae una deuda llamada «Préstamo Popular». Suena a banco; en el video va como «Préstamo personal». Se cambia aparte.",
+    "Medidas: cada pantalla con la propuesta se comparó con la v8 sin ella, en tres anchos (320, 390 y 440) y cinco casos, solo de día. Mismos datos: 282 de 282. Ningún texto nuevo ni perdido: 306 de 306. Nada fuera de pantalla, toques de 44 y 8 px entre bloques: 306 de 306. El deslizador da lo mismo que escribir el monto: 123 de 123. La pregunta va antes que la respuesta: 153 de 153. Errores de consola: 0. El deslizador no pasa de lo que debés: 48 de 48, más 2 casos con una deuda chica. Seis sabotajes hicieron fallar la prueba. De noche no la medí.",
+    "Revisión independiente: comparó la línea de medidas con el registro de la prueba y leyó la capa. Pidió cuatro cambios y están hechos: las preguntas antes de la respuesta, la regla del deslizador dicha completa, un deslizador que no pasa de lo que debés y salta más fino, y sin marco alrededor del deslizador. No revisó el orden nuevo (lo hice después), la noche, el video entero ni la página abierta.",
+    "Skills: artifact-design y design-critique.",
+    "No comprobado en iPhone, en Safari ni con lector de pantalla."
+   ]
+  }
+ ]
+}

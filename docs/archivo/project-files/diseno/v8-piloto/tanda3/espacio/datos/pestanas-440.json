@@ -1,0 +1,262 @@
+{
+ "min": 8,
+ "casos": 8,
+ "filas": [
+  {
+   "tab": "today",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Deudas»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 4,
+   "max": 4,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "today",
+   "raiz": "nav.tabs",
+   "a": "svg «¢»",
+   "b": "«Tu plata»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 4,
+   "max": 4,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "debts",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Deudas»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 4,
+   "max": 4,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "debts",
+   "raiz": "nav.tabs",
+   "a": "svg «¢»",
+   "b": "«Tu plata»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 4,
+   "max": 4,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "savings",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Deudas»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 4,
+   "max": 4,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "savings",
+   "raiz": "nav.tabs",
+   "a": "svg «¢»",
+   "b": "«Tu plata»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 4,
+   "max": 4,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "progress",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Deudas»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 4,
+   "max": 4,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "progress",
+   "raiz": "nav.tabs",
+   "a": "svg «¢»",
+   "b": "«Tu plata»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 4,
+   "max": 4,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "today",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Hoy»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 5,
+   "max": 5,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "today",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Progreso»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 5,
+   "max": 5,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "debts",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Hoy»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 5,
+   "max": 5,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "debts",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Progreso»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 5,
+   "max": 5,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "savings",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Hoy»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 5,
+   "max": 5,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "savings",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Progreso»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 5,
+   "max": 5,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "progress",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Hoy»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 5,
+   "max": 5,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  },
+  {
+   "tab": "progress",
+   "raiz": "nav.tabs",
+   "a": "svg",
+   "b": "«Progreso»",
+   "eje": "v",
+   "clase": "pegado",
+   "tipo": "svg·texto",
+   "min": 5,
+   "max": 5,
+   "donde": [
+    "normal 440 día"
+   ],
+   "n": 1,
+   "ejemplo": "normal 440 día"
+  }
+ ]
+}

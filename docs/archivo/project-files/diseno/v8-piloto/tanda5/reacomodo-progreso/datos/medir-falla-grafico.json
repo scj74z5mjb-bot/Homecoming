@@ -1,0 +1,123 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 20,
+   "total": 20
+  },
+  "espacio-8px": {
+   "si": 24,
+   "total": 24
+  },
+  "toques-44": {
+   "si": 20,
+   "total": 20
+  },
+  "no-se-pierde": {
+   "si": 20,
+   "total": 20
+  },
+  "nada-nuevo": {
+   "si": 20,
+   "total": 20
+  },
+  "reducir-movimiento": {
+   "si": 20,
+   "total": 20
+  },
+  "consola": {
+   "si": 20,
+   "total": 20
+  },
+  "orden-y-tope": {
+   "si": 12,
+   "total": 12
+  },
+  "abrir-las-otras": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 20,
+   "total": 20
+  },
+  "contraste-graficos": {
+   "si": 83,
+   "total": 152
+  }
+ },
+ "total": {
+  "si": 263,
+  "tot": 332
+ },
+ "fallas": [
+  "contraste-graficos · camino-recorrido+lista-base-light-440 punto-0 1.21 (#EFE6DC sobre #CED2EE)",
+  "contraste-graficos · camino-recorrido+lista-base-light-440 punto-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido+lista-base-light-440 punto-2 1.1 (#EFE6DC sobre #FDEFE5)",
+  "contraste-graficos · camino-recorrido+lista-base-light-440 punto-3 1.1 (#EFE6DC sobre #FDF0E7)",
+  "contraste-graficos · camino-recorrido+lista-base-light-440 punto-5 1.13 (#EFE6DC sobre #FCF3EB)",
+  "contraste-graficos · camino-recorrido+lista-base-light-440 linea-0 1.02 (#EFE6DC sobre #E7E4EE)",
+  "contraste-graficos · camino-recorrido+lista-base-light-440 linea-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido+lista-base-light-440 linea-2 1.1 (#EFE6DC sobre #FDF0E6)",
+  "contraste-graficos · camino-recorrido+lista-base-light-440 linea-3 1.11 (#EFE6DC sobre #FDF1E7)",
+  "contraste-graficos · camino-recorrido+lista-base-light-440 linea-4 1.12 (#EFE6DC sobre #FCF3EA)",
+  "contraste-graficos · camino-recorrido+lista-base-light-440 linea-5 1.13 (#EFE6DC sobre #FCF4EC)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 punto-0 1.21 (#EFE6DC sobre #CED2EE)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 punto-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 punto-2 1.12 (#EFE6DC sobre #FCF2E9)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 punto-3 1.16 (#EFE6DC sobre #FDF7EF)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 punto-4 1.17 (#EFE6DC sobre #FCF8F1)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 punto-5 1.17 (#EFE6DC sobre #FCF8F1)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 linea-0 1.02 (#EFE6DC sobre #E7E4EE)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 linea-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 linea-2 1.12 (#EFE6DC sobre #FCF2EA)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 linea-3 1.16 (#EFE6DC sobre #FCF8EF)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 linea-4 1.17 (#EFE6DC sobre #FCF8F1)",
+  "contraste-graficos · camino-recorrido+lista-muchos-light-440 linea-5 1.17 (#EFE6DC sobre #FCF8F1)",
+  "contraste-graficos · camino-recorrido+otras-base-light-440 punto-0 1.21 (#EFE6DC sobre #CED2EE)",
+  "contraste-graficos · camino-recorrido+otras-base-light-440 punto-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido+otras-base-light-440 punto-2 1.1 (#EFE6DC sobre #FDEFE5)",
+  "contraste-graficos · camino-recorrido+otras-base-light-440 punto-3 1.1 (#EFE6DC sobre #FDF0E7)",
+  "contraste-graficos · camino-recorrido+otras-base-light-440 punto-5 1.13 (#EFE6DC sobre #FCF3EB)",
+  "contraste-graficos · camino-recorrido+otras-base-light-440 linea-0 1.02 (#EFE6DC sobre #E7E4EE)",
+  "contraste-graficos · camino-recorrido+otras-base-light-440 linea-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido+otras-base-light-440 linea-2 1.1 (#EFE6DC sobre #FDF0E6)",
+  "contraste-graficos · camino-recorrido+otras-base-light-440 linea-3 1.11 (#EFE6DC sobre #FDF1E7)",
+  "contraste-graficos · camino-recorrido+otras-base-light-440 linea-4 1.12 (#EFE6DC sobre #FCF3EA)",
+  "contraste-graficos · camino-recorrido+otras-base-light-440 linea-5 1.13 (#EFE6DC sobre #FCF4EC)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 punto-0 1.21 (#EFE6DC sobre #CED2EE)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 punto-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 punto-2 1.12 (#EFE6DC sobre #FCF2E9)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 punto-3 1.16 (#EFE6DC sobre #FDF7EF)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 punto-4 1.17 (#EFE6DC sobre #FCF8F1)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 punto-5 1.17 (#EFE6DC sobre #FCF8F1)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 linea-0 1.02 (#EFE6DC sobre #E7E4EE)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 linea-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 linea-2 1.12 (#EFE6DC sobre #FCF2EA)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 linea-3 1.16 (#EFE6DC sobre #FCF8EF)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 linea-4 1.17 (#EFE6DC sobre #FCF8F1)",
+  "contraste-graficos · camino-recorrido+otras-muchos-light-440 linea-5 1.17 (#EFE6DC sobre #FCF8F1)",
+  "contraste-graficos · camino-recorrido-base-light-440 punto-0 1.21 (#EFE6DC sobre #CED2EE)",
+  "contraste-graficos · camino-recorrido-base-light-440 punto-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido-base-light-440 punto-2 1.1 (#EFE6DC sobre #FDEFE5)",
+  "contraste-graficos · camino-recorrido-base-light-440 punto-3 1.1 (#EFE6DC sobre #FDF0E7)",
+  "contraste-graficos · camino-recorrido-base-light-440 punto-5 1.13 (#EFE6DC sobre #FCF3EB)",
+  "contraste-graficos · camino-recorrido-base-light-440 linea-0 1.02 (#EFE6DC sobre #E7E4EE)",
+  "contraste-graficos · camino-recorrido-base-light-440 linea-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido-base-light-440 linea-2 1.1 (#EFE6DC sobre #FDF0E6)",
+  "contraste-graficos · camino-recorrido-base-light-440 linea-3 1.11 (#EFE6DC sobre #FDF1E7)",
+  "contraste-graficos · camino-recorrido-base-light-440 linea-4 1.12 (#EFE6DC sobre #FCF3EA)",
+  "contraste-graficos · camino-recorrido-base-light-440 linea-5 1.13 (#EFE6DC sobre #FCF4EC)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 punto-0 1.22 (#EFE6DC sobre #CFD1EE)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 punto-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 punto-2 1.12 (#EFE6DC sobre #FCF2E9)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 punto-3 1.16 (#EFE6DC sobre #FDF7EF)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 punto-4 1.17 (#EFE6DC sobre #FCF8F1)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 punto-5 1.17 (#EFE6DC sobre #FCF8F1)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 linea-0 1.02 (#EFE6DC sobre #E7E3ED)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 linea-1 1.1 (#EFE6DC sobre #FDEFE6)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 linea-2 1.12 (#EFE6DC sobre #FCF2EA)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 linea-3 1.16 (#EFE6DC sobre #FCF8EF)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 linea-4 1.17 (#EFE6DC sobre #FCF8F1)",
+  "contraste-graficos · camino-recorrido-muchos-light-440 linea-5 1.17 (#EFE6DC sobre #FCF8F1)"
+ ]
+}

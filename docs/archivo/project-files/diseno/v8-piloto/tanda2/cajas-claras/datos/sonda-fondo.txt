@@ -1,0 +1,6 @@
+13 nov 2026 08:58Z · sonda-fondo.js y sonda-fondo2.js · hoja «Contanos» (ruta a12, desde Ajustes), 440 px, de día, con cajas-claras.css puesto
+La hoja de la maqueta: fondo rgba(37,43,58,0.96) de día y rgba(22,26,36,0.96) de noche, backdrop-filter blur(30px) saturate(1.4). Igual que la rama v8.
+Texto de atrás: p.hint.aj-frase «Se guardan solo en este celular. Descargá un respaldo de vez en cuando», y 854–894, detrás de los botones «Copiar» y «Atrás».
+Diferencia dentro de la hoja (y 850–900) entre la captura normal y la misma con .app y .tabs ocultos: máx 1 de 255 por canal.
+Con el fondo de la hoja opaco contra .app oculto: 0. Sin desenfoque contra .app oculto: máx 4 de 255.
+Esperar 900 ms más antes de capturar no cambia nada (capturas idénticas, diferencia 0).

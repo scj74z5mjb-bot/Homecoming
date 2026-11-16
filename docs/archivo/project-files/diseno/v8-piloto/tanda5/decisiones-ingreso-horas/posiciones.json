@@ -1,0 +1,853 @@
+{
+ "bv-ingreso-esta-440-dia": {
+  "alto": 956,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    178
+   ],
+   "bloque": [
+    238,
+    420
+   ],
+   "boton": [
+    444,
+    500
+   ]
+  }
+ },
+ "dia-semana-440-dia": {
+  "px": 20,
+  "ancho": 96,
+  "libre": 128,
+  "cabe": true
+ },
+ "bv-ingreso-prop-semana-440-dia": {
+  "alto": 956,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    178
+   ],
+   "bloque": [
+    238,
+    462
+   ],
+   "boton": [
+    486,
+    542
+   ]
+  }
+ },
+ "seg-440-dia": {
+  "barra": [
+   40,
+   258,
+   400,
+   312
+  ],
+  "on": [
+   45,
+   263,
+   159,
+   307
+  ],
+  "off": [
+   163,
+   263,
+   277,
+   307
+  ]
+ },
+ "bv-ingreso-prop-quincena-440-dia": {
+  "alto": 956,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    178
+   ],
+   "bloque": [
+    238,
+    462
+   ],
+   "boton": [
+    486,
+    542
+   ]
+  }
+ },
+ "bv-ingreso-prop-mes-440-dia": {
+  "alto": 956,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    178
+   ],
+   "bloque": [
+    238,
+    462
+   ],
+   "boton": [
+    486,
+    542
+   ]
+  }
+ },
+ "bv-horas-esta-440-dia": {
+  "alto": 956,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    212
+   ],
+   "bloque": [
+    292,
+    588
+   ],
+   "boton": [
+    612,
+    668
+   ]
+  }
+ },
+ "bv-ingreso-esta-320-dia": {
+  "alto": 956,
+  "sw": 320,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    212
+   ],
+   "bloque": [
+    276,
+    468
+   ],
+   "boton": [
+    492,
+    548
+   ]
+  }
+ },
+ "dia-semana-320-dia": {
+  "px": 15,
+  "ancho": 72,
+  "libre": 80,
+  "cabe": true
+ },
+ "bv-ingreso-prop-semana-320-dia": {
+  "alto": 956,
+  "sw": 320,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    212
+   ],
+   "bloque": [
+    276,
+    492
+   ],
+   "boton": [
+    516,
+    572
+   ]
+  }
+ },
+ "seg-320-dia": {
+  "barra": [
+   32,
+   292,
+   288,
+   346
+  ],
+  "on": [
+   37,
+   297,
+   116,
+   341
+  ],
+  "off": [
+   120,
+   297,
+   200,
+   341
+  ]
+ },
+ "bv-ingreso-prop-semana-largo-320-dia": {
+  "alto": 956,
+  "sw": 320,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    212
+   ],
+   "bloque": [
+    276,
+    492
+   ],
+   "boton": [
+    516,
+    572
+   ]
+  }
+ },
+ "bv-horas-esta-320-dia": {
+  "alto": 956,
+  "sw": 320,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    212
+   ],
+   "bloque": [
+    316,
+    604
+   ],
+   "boton": [
+    628,
+    684
+   ]
+  }
+ },
+ "bv-ingreso-esta-440-noche": {
+  "alto": 956,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    178
+   ],
+   "bloque": [
+    238,
+    420
+   ],
+   "boton": [
+    444,
+    500
+   ]
+  }
+ },
+ "dia-semana-440-noche": {
+  "px": 20,
+  "ancho": 96,
+  "libre": 128,
+  "cabe": true
+ },
+ "bv-ingreso-prop-semana-440-noche": {
+  "alto": 956,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    178
+   ],
+   "bloque": [
+    238,
+    462
+   ],
+   "boton": [
+    486,
+    542
+   ]
+  }
+ },
+ "seg-440-noche": {
+  "barra": [
+   40,
+   258,
+   400,
+   312
+  ],
+  "on": [
+   45,
+   263,
+   159,
+   307
+  ],
+  "off": [
+   163,
+   263,
+   277,
+   307
+  ]
+ },
+ "bv-horas-esta-440-noche": {
+  "alto": 956,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    144,
+    212
+   ],
+   "bloque": [
+    292,
+    588
+   ],
+   "boton": [
+    612,
+    668
+   ]
+  }
+ },
+ "form-esta-440-dia": {
+  "alto": 1446,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "tipo": [
+    436,
+    502
+   ],
+   "nombre": [
+    594,
+    646
+   ],
+   "err": [
+    1254,
+    1274
+   ],
+   "boton": [
+    1298,
+    1354
+   ],
+   "fin": [
+    68,
+    1446
+   ]
+  }
+ },
+ "form-prop-sin-marcar-440-dia": {
+  "alto": 1466,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "tipo": [
+    436,
+    502
+   ],
+   "nombre": [
+    650,
+    702
+   ],
+   "err": [
+    1294,
+    1294
+   ],
+   "boton": [
+    1318,
+    1374
+   ],
+   "casilla": [
+    558,
+    602
+   ],
+   "fin": [
+    68,
+    1466
+   ]
+  }
+ },
+ "form-prop-440-dia": {
+  "alto": 1196,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "tipo": [
+    436,
+    502
+   ],
+   "nombre": [
+    650,
+    702
+   ],
+   "err": [
+    1024,
+    1024
+   ],
+   "boton": [
+    1048,
+    1104
+   ],
+   "casilla": [
+    558,
+    602
+   ],
+   "fin": [
+    68,
+    1196
+   ]
+  }
+ },
+ "casilla-espacio-440-dia": {
+  "arriba": 12,
+  "abajo": 20,
+  "alto": 44
+ },
+ "form-esta-320-dia": {
+  "alto": 1450,
+  "sw": 320,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "tipo": [
+    440,
+    506
+   ],
+   "nombre": [
+    598,
+    650
+   ],
+   "err": [
+    1258,
+    1278
+   ],
+   "boton": [
+    1302,
+    1358
+   ],
+   "fin": [
+    68,
+    1450
+   ]
+  }
+ },
+ "form-prop-320-dia": {
+  "alto": 1200,
+  "sw": 320,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "tipo": [
+    440,
+    506
+   ],
+   "nombre": [
+    654,
+    706
+   ],
+   "err": [
+    1028,
+    1028
+   ],
+   "boton": [
+    1052,
+    1108
+   ],
+   "casilla": [
+    562,
+    606
+   ],
+   "fin": [
+    68,
+    1200
+   ]
+  }
+ },
+ "casilla-espacio-320-dia": {
+  "arriba": 12,
+  "abajo": 20,
+  "alto": 44
+ },
+ "form-esta-440-noche": {
+  "alto": 1446,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "tipo": [
+    436,
+    502
+   ],
+   "nombre": [
+    594,
+    646
+   ],
+   "err": [
+    1254,
+    1274
+   ],
+   "boton": [
+    1298,
+    1354
+   ],
+   "fin": [
+    68,
+    1446
+   ]
+  }
+ },
+ "form-prop-440-noche": {
+  "alto": 1196,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "tipo": [
+    436,
+    502
+   ],
+   "nombre": [
+    650,
+    702
+   ],
+   "err": [
+    1024,
+    1024
+   ],
+   "boton": [
+    1048,
+    1104
+   ],
+   "casilla": [
+    558,
+    602
+   ],
+   "fin": [
+    68,
+    1196
+   ]
+  }
+ },
+ "casilla-espacio-440-noche": {
+  "arriba": 12,
+  "abajo": 20,
+  "alto": 44
+ },
+ "deudas-rafa-hoy": {
+  "alto": 1197,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "plan": [
+    392,
+    802
+   ],
+   "ruta": [
+    592,
+    786
+   ],
+   "fin": [
+    732,
+    786
+   ]
+  }
+ },
+ "pagos-rafa-hoy": [
+  [
+   "r1",
+   50000
+  ]
+ ],
+ "hoy-rafa-hoy": {
+  "alto": 1200,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "franja": [
+    68,
+    440
+   ],
+   "linea": [
+    280,
+    328
+   ],
+   "boton": [
+    352,
+    408
+   ]
+  }
+ },
+ "retoque-camino-rafa-prop": true,
+ "deudas-rafa-prop": {
+  "alto": 1141,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "plan": [
+    392,
+    746
+   ],
+   "ruta": [
+    536,
+    730
+   ],
+   "fin": [
+    676,
+    730
+   ]
+  }
+ },
+ "pagos-rafa-prop": [
+  [
+   "r1",
+   50000
+  ]
+ ],
+ "retoque-hoy": true,
+ "hoy-rafa-prop": {
+  "alto": 1200,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "franja": [
+    68,
+    440
+   ],
+   "linea": [
+    280,
+    328
+   ],
+   "boton": [
+    352,
+    408
+   ]
+  }
+ },
+ "retoque-camino-rafa-prop0": true,
+ "deudas-rafa-prop0": {
+  "alto": 1197,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "plan": [
+    392,
+    802
+   ],
+   "ruta": [
+    592,
+    786
+   ],
+   "fin": [
+    732,
+    786
+   ]
+  }
+ },
+ "hoy-formaB-refri-pendiente": {
+  "alto": 1128,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "franja": [
+    68,
+    496
+   ],
+   "linea": [
+    280,
+    328
+   ],
+   "boton": [
+    352,
+    408
+   ]
+  }
+ },
+ "hoy-formaB-refri-pagada": {
+  "alto": 978,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "franja": [
+    68,
+    366
+   ]
+  }
+ },
+ "hoy-formaB-texto": "Hola, Rafa Hoy es miércoles 11 de noviembre. TU PRÓXIMO PAGO Todo lo de este mes está pagado ₡50,000 en total. Nada más que hacer hasta tu día de pago, el 14. Recordármelo en el calendario ›",
+ "hoy-marce-esta": {
+  "alto": 1564,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "cajitas": [
+    926,
+    1092
+   ],
+   "horas": [
+    930,
+    1012
+   ]
+  }
+ },
+ "cuenta-meses": {
+  "th": 1741,
+  "mes": 208,
+  "pintado": "unos 10 meses de trabajo",
+  "hoy": 10,
+  "propuesta": 8,
+  "pintadoDespues": "unos 8 meses de trabajo"
+ },
+ "hoy-marce-prop": {
+  "alto": 1564,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "cajitas": [
+    926,
+    1092
+   ],
+   "horas": [
+    930,
+    1012
+   ]
+  }
+ },
+ "pagos-marce": {
+  "pagos": [
+   [
+    "m1",
+    210000,
+    68750
+   ],
+   [
+    "m2",
+    40000,
+    13680
+   ]
+  ],
+  "capital": 167570,
+  "porHora": 4567.307692307692,
+  "horas": 36.68901052631579,
+  "piso": 36,
+  "semana": 48,
+  "mes": 208
+ },
+ "progreso-marce-esta": {
+  "alto": 1534,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "heroe": [
+    68,
+    375
+   ],
+   "primera": [
+    351,
+    1534
+   ]
+  }
+ },
+ "cuenta-semana": {
+  "h": 36,
+  "semana": 48,
+  "pintado": "Faltan 4 h para una semana de trabajo.",
+  "hoy": 4,
+  "propuesta": 12,
+  "pintadoDespues": "Faltan 12 h para una semana de trabajo."
+ },
+ "progreso-marce-prop": {
+  "alto": 1527,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "heroe": [
+    68,
+    368
+   ],
+   "primera": [
+    344,
+    1527
+   ]
+  }
+ },
+ "progreso-textos-40-173": [],
+ "orden-cuenta": {
+  "pago": 150000,
+  "porHora": 4567.307692307692,
+  "interesesPequena": 1363843,
+  "interesesCara": 1160190.65,
+  "diferencia": 203652.3500000001,
+  "horas": 44.589146105263175,
+  "dh": 45,
+  "mesesPequena": 30,
+  "mesesCara": 28,
+  "semana": 48
+ },
+ "orden-esta-textos": [
+  "Paso 4 de 4 · Cómo pagar",
+  "Te ahorra ₡203,652 de intereses frente a empezar por la más pequeña."
+ ],
+ "orden-esta": {
+  "alto": 956,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    148,
+    182
+   ],
+   "fin": [
+    68,
+    499
+   ]
+  }
+ },
+ "orden-regla": {
+  "halladas": 1,
+  "enLaFrase": 3,
+  "semana": 48
+ },
+ "orden-prop-textos": [
+  "Paso 4 de 4 · Cómo pagar",
+  "Es la más pequeña: la ves en cero en 15 meses. La más cara te ahorraría ₡203,652 de intereses, menos de una semana de tu trabajo."
+ ],
+ "orden-prop": {
+  "alto": 956,
+  "sw": 440,
+  "fuera": [],
+  "chicos": [],
+  "pos": {
+   "titulo": [
+    148,
+    216
+   ],
+   "fin": [
+    68,
+    555
+   ]
+  }
+ }
+}

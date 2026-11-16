@@ -1,0 +1,448 @@
+{
+ "casos": 2,
+ "conFalla": 2,
+ "fallas": [
+  "deuda-base-390-dia: sin su espacio (< 8 px) [\"«Sus datos» a 0.0 px del borde left de .dv\",\"«Cambiar» a 0.0 px del borde right de .dv\",\"«Tasa al año» a 0.0 px del borde left de .dv\",\"«36%» a 0.0 px del borde right de .dv\",\"«Pago mínimo» a 0.0 px del borde left de .dv\",\"«₡55,500» a 0.0 px del borde right de .dv\",\"«Día que toca pagar» a 0.0 px del borde left de .dv\",\"«5» a 0.0 px del borde right de .dv\",\"«Color» a 0.0 px del borde left de .dv\"]",
+  "deuda-base-390-dia: regla 4: 2 cajas (máx 1) [\"dv «Sus datosCambiarSald»\",\"runway «Saldo₡620,000»\"]",
+  "deuda-base-390-dia: el dato «₡620,000» (17) no es el único más grande (máx 22: [\"Tarjeta\"])",
+  "quincena-pro-390-dia: «Queda» no va en 17/700 [\"400/17px\",\"400/17px\",\"400/17px\",\"400/17px\"]",
+  "quincena-pro-390-dia: entre las dos quincenas 80 px (debe 24)"
+ ],
+ "dibujos": [],
+ "peorTexto": {
+  "k": "deuda-base-390-dia-bajada",
+  "t": "Saldo",
+  "ratio": 6,
+  "minimo": 4.5,
+  "texto": "#D3D6DF",
+  "fondo": "#454B5B",
+  "fs": 12
+ },
+ "peorNoTexto": null,
+ "contrasteTexto": {
+  "deuda-base-390-dia-bajada": {
+   "peor": {
+    "t": "Saldo",
+    "ratio": 6,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#454B5B",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "deuda-base-390-dia": {
+   "peor": {
+    "t": "Saldo",
+    "ratio": 6,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#454B5B",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "quincena-pro-390-dia": {
+   "peor": {
+    "t": "Del 16 al fin de mes",
+    "ratio": 8.92,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2B3142",
+    "fs": 12
+   },
+   "noPasan": []
+  }
+ },
+ "res": {
+  "deuda-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Tarjeta",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "edit",
+     "w": 61.8,
+     "h": 44
+    },
+    {
+     "id": "dcol",
+     "w": 342,
+     "h": 53
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 22,
+   "deMax": [
+    "Tarjeta"
+   ],
+   "dato": {
+    "t": "₡620,000",
+    "fs": 17
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡55,500",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡232,295",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡47,705",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "cajas": [
+    "dv «Sus datosCambiarSald»",
+    "runway «Saldo₡620,000»"
+   ],
+   "quin": null,
+   "alto": 851,
+   "hojasDebajo": 0,
+   "desliza": true,
+   "espacio": [
+    "«Sus datos» a 0.0 px del borde left de .dv",
+    "«Cambiar» a 0.0 px del borde right de .dv",
+    "«Tasa al año» a 0.0 px del borde left de .dv",
+    "«36%» a 0.0 px del borde right de .dv",
+    "«Pago mínimo» a 0.0 px del borde left de .dv",
+    "«₡55,500» a 0.0 px del borde right de .dv",
+    "«Día que toca pagar» a 0.0 px del borde left de .dv",
+    "«5» a 0.0 px del borde right de .dv",
+    "«Color» a 0.0 px del borde left de .dv"
+   ],
+   "pegados": [
+    {
+     "a": "i",
+     "b": "i",
+     "px": 2,
+     "eje": "h",
+     "clase": "pegado",
+     "tipo": "fondo·fondo",
+     "y": 575
+    }
+   ],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=64",
+     "big=28"
+    ]
+   },
+   "revisionBajada": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=64",
+     "big=28"
+    ]
+   },
+   "espacioBajada": [
+    "«Sus datos» a 0.0 px del borde left de .dv",
+    "«Cambiar» a 0.0 px del borde right de .dv",
+    "«Tasa al año» a 0.0 px del borde left de .dv",
+    "«36%» a 0.0 px del borde right de .dv",
+    "«Pago mínimo» a 0.0 px del borde left de .dv",
+    "«₡55,500» a 0.0 px del borde right de .dv",
+    "«Día que toca pagar» a 0.0 px del borde left de .dv",
+    "«5» a 0.0 px del borde right de .dv",
+    "«Color» a 0.0 px del borde left de .dv"
+   ],
+   "pegadosBajada": [
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "div.dv «Sus datosCambiarSaldo₡62»",
+     "px": -49,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·fondo",
+     "y": 0
+    },
+    {
+     "a": "div.dv «Sus datosCambiarSaldo₡62»",
+     "b": "«‹ Atrás»",
+     "px": -15,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 7
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "«Cambiar»",
+     "px": -13,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "«Sus datos»",
+     "px": -11,
+     "eje": "v",
+     "clase": "encimado",
+     "tipo": "fondo·texto",
+     "y": 0
+    },
+    {
+     "a": "i",
+     "b": "i",
+     "px": 2,
+     "eje": "h",
+     "clase": "pegado",
+     "tipo": "fondo·fondo",
+     "y": 482
+    },
+    {
+     "a": "div#fullBar.full-bar «‹ AtrásTarjeta»",
+     "b": "div.runway «Saldo₡620,000»",
+     "px": 3,
+     "eje": "v",
+     "clase": "pegado",
+     "tipo": "fondo·fondo",
+     "y": 0
+    }
+   ],
+   "geoBajada": {
+    "pantalla": [
+     390,
+     844
+    ],
+    "full": true,
+    "titulo": {
+     "texto": "Tarjeta",
+     "letra": "22px/600",
+     "lineas": 1,
+     "fs": 22
+    },
+    "toques": [
+     {
+      "id": "full-back",
+      "w": 51.9,
+      "h": 44
+     },
+     {
+      "id": "edit",
+      "w": 61.8,
+      "h": 44
+     },
+     {
+      "id": "dcol",
+      "w": 342,
+      "h": 53
+     }
+    ],
+    "apri": [],
+    "fueraSistema": [],
+    "max": 22,
+    "deMax": [
+     "Tarjeta"
+    ],
+    "dato": {
+     "t": "₡620,000",
+     "fs": 17
+    },
+    "margen": [
+     24,
+     24
+    ],
+    "cifras": [
+     {
+      "t": "₡55,500",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡232,295",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡47,705",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00014 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     },
+     {
+      "t": "₡140,00013 h",
+      "tab": true,
+      "der": 0,
+      "ok": true
+     }
+    ],
+    "noTexto": [],
+    "cajas": [
+     "dv «Sus datosCambiarSald»",
+     "runway «Saldo₡620,000»"
+    ],
+    "quin": null,
+    "alto": 851,
+    "hojasDebajo": 0,
+    "desliza": true
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 37,
+    "despues": 37,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "quincena-pro-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": false,
+   "titulo": {
+    "texto": "Por quincena",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 22,
+   "deMax": [
+    "Por quincena"
+   ],
+   "dato": null,
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡652,500",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡444,354",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡208,146",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡797,500",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "−₡414,354",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡383,146",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "cajas": [],
+   "quin": {
+    "queda": [
+     "400/17px",
+     "400/17px",
+     "400/17px",
+     "400/17px"
+    ],
+    "gap": 80
+   },
+   "alto": 490,
+   "hojasDebajo": 0,
+   "desliza": false,
+   "espacio": [],
+   "pegados": [],
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=20",
+     "num=20",
+     "big=28",
+     "num=20",
+     "num=20",
+     "num=20",
+     "num=20",
+     "num=20",
+     "num=20",
+     "num=20",
+     "num=20"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 15,
+    "despues": 15,
+    "faltan": [],
+    "sobran": []
+   }
+  }
+ }
+}

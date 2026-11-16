@@ -1,0 +1,35 @@
+NO ABRE ajustes Ajustes
+28 · div#sheet.sheet.open | fondo: día rgba(37, 43, 58, 0.96) · noche rgba(22, 26, 36, 0.96) · p. ej. Ya pagué «Ya paguéTarjetaTotal p» / Anotar un pago extra «‹ AtrásAnotar un pago »
+22 · div#fullBar.full-bar | fondo: día color(srgb 0.146824 0.173961 0.246745) · noche color(srgb 0.0901961 0.107294 0.152784) · p. ej. Pagos de este mes «‹ AtrásPagos de este m» / Lo que debés, deuda por deuda «‹ AtrásLo que debés, d»
+21 · div#sheet.sheet.full.open | fondo: día color(srgb 0.146824 0.173961 0.246745) · noche color(srgb 0.0901961 0.107294 0.152784) · p. ej. Pagos de este mes «‹ AtrásPagos de este m» / Lo que debés, deuda por deuda «‹ AtrásLo que debés, d»
+21 · button.btn.wide | letra: día rgb(246, 241, 231) · noche rgb(32, 43, 82) ; borde arriba: día rgb(246, 241, 231)0px · noche rgb(32, 43, 82)0px ; borde abajo: día rgb(246, 241, 231)0px · noche rgb(32, 43, 82)0px ; borde izq: día rgb(246, 241, 231)0px · noche rgb(32, 43, 82)0px ; contorno: día rgb(246, 241, 231)3px · noche rgb(32, 43, 82)3px · p. ej. Lo que te llega al mes «Guardar» / Nueva deuda «Guardar»
+11 · div#sheet.sheet.set-sh.open | fondo: día rgba(37, 43, 58, 0.96) · noche rgba(22, 26, 36, 0.96) · p. ej. Día de pago «‹ AtrásDía de pagoDía » / Lo que te llega al mes «Lo que te llega al mes»
+7 · button.btn | letra: día rgb(246, 241, 231) · noche rgb(32, 43, 82) ; borde arriba: día rgb(246, 241, 231)0px · noche rgb(32, 43, 82)0px ; borde abajo: día rgb(246, 241, 231)0px · noche rgb(32, 43, 82)0px ; borde izq: día rgb(246, 241, 231)0px · noche rgb(32, 43, 82)0px ; contorno: día rgb(246, 241, 231)3px · noche rgb(32, 43, 82)3px · p. ej. ¿Querés ahorrar? Acá te ayudo «Agregué» / Casa «Listo»
+3 · span.bg-dot | fondo: día rgb(167, 118, 18) · noche rgb(177, 127, 33) · p. ej. Presupuesto PRO «» / Color y emoji de Casa «»
+2 · div#dType.seg | fondo: día rgb(42, 49, 65) · noche rgb(39, 46, 61) · p. ej. Nueva deuda «TarjetaPréstamoCompra » / Deuda «TarjetaPréstamoCompra »
+2 · i | fondo: día rgb(167, 118, 18) · noche rgb(177, 127, 33) · p. ej. Presupuesto PRO «» / Casa «»
+2 · span.bg-ci.q | fondo: día rgb(167, 118, 18) · noche rgb(177, 127, 33) · p. ej. Color y emoji de Casa «?» / Color y emoji de Comida «?»
+2 · span.bg-ci.q | fondo: día rgb(41, 122, 79) · noche rgb(55, 135, 90) · p. ej. Color y emoji de Casa «?» / Color y emoji de Comida «?»
+2 · span.bg-ci.q | fondo: día rgb(61, 147, 191) · noche rgb(39, 148, 198) · p. ej. Color y emoji de Casa «?» / Color y emoji de Comida «?»
+2 · span.bg-ci.q | fondo: día rgb(192, 104, 142) · noche rgb(208, 108, 152) · p. ej. Color y emoji de Casa «?» / Color y emoji de Comida «?»
+2 · span.bg-ci.q | fondo: día rgb(136, 103, 218) · noche rgb(123, 95, 195) · p. ej. Color y emoji de Casa «?» / Color y emoji de Comida «?»
+2 · span.bg-dot | fondo: día rgb(41, 122, 79) · noche rgb(55, 135, 90) · p. ej. Color y emoji de Comida «» / Comida «»
+2 · div.seg | fondo: día rgb(42, 49, 65) · noche rgb(39, 46, 61) · p. ej. Idioma «EspañolEnglish» / Tema «AutoClaroOscuro»
+2 · div#sheet.sheet.set-sh.full.open | fondo: día color(srgb 0.146824 0.173961 0.246745) · noche color(srgb 0.0901961 0.107294 0.152784) · p. ej. Datos de ejemplo «‹ AtrásDatos de ejempl» / Lo que te llega al mes «‹ AtrásLo que te llega»
+1 · div#sheet.sheet.full.set-sh.open | fondo: día color(srgb 0.146824 0.173961 0.246745) · noche color(srgb 0.0901961 0.107294 0.152784) · p. ej. Lo que te llega al mes «‹ AtrásLo que te llega»
+1 · button#xBtn.btn.wide | letra: día rgb(246, 241, 231) · noche rgb(32, 43, 82) ; borde arriba: día rgb(246, 241, 231)0px · noche rgb(32, 43, 82)0px ; borde abajo: día rgb(246, 241, 231)0px · noche rgb(32, 43, 82)0px ; borde izq: día rgb(246, 241, 231)0px · noche rgb(32, 43, 82)0px ; contorno: día rgb(246, 241, 231)3px · noche rgb(32, 43, 82)3px · p. ej. Anotar un pago extra «Anotar el pago extra»
+1 · span.bg-dot | fondo: día rgb(136, 103, 218) · noche rgb(123, 95, 195) · p. ej. Presupuesto PRO «»
+1 · span.bg-b.over | sombra: día rgb(136, 103, 218) 0px 0px 0px 1.5px inset · noche rgb(123, 95, 195) 0px 0px 0px 1.5px inset · p. ej. Presupuesto PRO «»
+1 · i | imagen: día repeating-linear-gradient(135deg, rgb(136, 103, 218) 0px, rg · noche repeating-linear-gradient(135deg, rgb(123, 95, 195) 0px, rgb · p. ej. Presupuesto PRO «»
+1 · button.bg-cbtn.q | fondo: día rgb(167, 118, 18) · noche rgb(177, 127, 33) · p. ej. Cuánto va a cada grupo «?»
+1 · button.bg-cbtn.q | fondo: día rgb(41, 122, 79) · noche rgb(55, 135, 90) · p. ej. Cuánto va a cada grupo «?»
+1 · button.bg-cbtn.q | fondo: día rgb(61, 147, 191) · noche rgb(39, 148, 198) · p. ej. Cuánto va a cada grupo «?»
+1 · button.bg-cbtn.q | fondo: día rgb(192, 104, 142) · noche rgb(208, 108, 152) · p. ej. Cuánto va a cada grupo «?»
+1 · button.bg-cbtn.q | fondo: día rgb(136, 103, 218) · noche rgb(123, 95, 195) · p. ej. Cuánto va a cada grupo «?»
+1 · span.bg-pkw | fondo: día rgb(167, 118, 18) · noche rgb(177, 127, 33) · p. ej. Color y emoji de Casa «»
+1 · span.bg-pkw | fondo: día rgb(41, 122, 79) · noche rgb(55, 135, 90) · p. ej. Color y emoji de Comida «»
+1 · button.on | fondo: día rgba(255, 255, 255, 0.08) · noche rgba(0, 0, 0, 0) ; letra: día rgb(181, 198, 255) · noche rgb(246, 241, 231) ; borde arriba: día rgba(255, 255, 255, 0.16)1px · noche rgb(246, 241, 231)0px ; borde abajo: día rgba(255, 255, 255, 0.16)1px · noche rgb(246, 241, 231)0px ; borde izq: día rgba(255, 255, 255, 0.16)1px · noche rgb(246, 241, 231)0px ; contorno: día rgb(181, 198, 255)3px · noche rgb(246, 241, 231)3px · p. ej. Tema «Claro»
+1 · button | fondo: día rgba(0, 0, 0, 0) · noche rgba(255, 255, 255, 0.08) ; letra: día rgb(246, 241, 231) · noche rgb(181, 198, 255) ; borde arriba: día rgb(246, 241, 231)0px · noche rgba(255, 255, 255, 0.16)1px ; borde abajo: día rgb(246, 241, 231)0px · noche rgba(255, 255, 255, 0.16)1px ; borde izq: día rgb(246, 241, 231)0px · noche rgba(255, 255, 255, 0.16)1px ; contorno: día rgb(246, 241, 231)3px · noche rgb(181, 198, 255)3px · p. ej. Tema «Oscuro»
+89 hojas comparadas · 1 no abrieron · 31 diferencias distintas entre día y noche
+FALLA
+exit 1

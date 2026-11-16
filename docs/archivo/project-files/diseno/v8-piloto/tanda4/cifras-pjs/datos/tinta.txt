@@ -1,0 +1,8 @@
+PASA  capturas/antes-hoy-440-dia.png: cifra de 61.5 px de alto; espacio hasta el rótulo 8.5 px
+PASA  capturas/despues-hoy-440-dia.png: cifra de 68.0 px de alto; espacio hasta el rótulo 9.0 px
+PASA  capturas/antes-hoy-440-noche.png: cifra de 61.5 px de alto; espacio hasta el rótulo 8.5 px
+PASA  capturas/despues-hoy-440-noche.png: cifra de 68.0 px de alto; espacio hasta el rótulo 9.0 px
+PASA  capturas/antes-hoy-360-dia.png: cifra de 61.5 px de alto; espacio hasta el rótulo 8.5 px
+PASA  capturas/despues-hoy-360-dia.png: cifra de 68.0 px de alto; espacio hasta el rótulo 9.0 px
+PASA  capturas/antes-hoy-320-dia.png: cifra de 61.5 px de alto; espacio hasta el rótulo 8.5 px
+PASA  capturas/despues-hoy-320-dia.png: cifra de 64.5 px de alto; espacio hasta el rótulo 9.5 px

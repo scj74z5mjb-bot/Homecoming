@@ -1,0 +1,46 @@
+{
+ "texto": {
+  "390-dia-normal-entrada": {
+   "peor": {
+    "t": "Tus números",
+    "ratio": 1.32,
+    "minimo": 4.5,
+    "texto": "#3A3F4E",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Tus números",
+     "ratio": 1.32,
+     "minimo": 4.5,
+     "texto": "#3A3F4E",
+     "fondo": "#252C3F",
+     "fs": 17
+    }
+   ]
+  },
+  "390-dia-normal-todos": {
+   "peor": {
+    "t": "Tus números",
+    "ratio": 1.32,
+    "minimo": 4.5,
+    "texto": "#3A3F4E",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Tus números",
+     "ratio": 1.32,
+     "minimo": 4.5,
+     "texto": "#3A3F4E",
+     "fondo": "#252C3F",
+     "fs": 17
+    }
+   ]
+  }
+ },
+ "graficos": {},
+ "costura": {}
+}

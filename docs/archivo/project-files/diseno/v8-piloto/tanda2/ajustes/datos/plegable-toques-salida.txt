@@ -1,0 +1,30 @@
+Fri Nov 13 02:54:08 UTC 2026
+Lo que te llega al mes                                 7.114 2 · agrupado 2 · plegable 2 · llega · hoja: Lo que te llega al mes
+Día de pago                                            7.114 2 · agrupado 2 · plegable 2 · llega · hoja: Día de pago
+Horas que trabajás a la semana                         7.114 2 · agrupado 2 · plegable 2 · llega · hoja: Horas que trabajás a la semana
+Lo básico al mes                                       7.114 2 · agrupado 2 · plegable 2 · llega · hoja: Lo básico al mes
+Ahorro al mes                                          7.114 2 · agrupado 2 · plegable 2 · llega · hoja: Ahorro al mes
+Cómo te llamo                                          7.114 2 · agrupado 2 · plegable 3 · llega · hoja: Cómo te llamo
+Idioma                                                 7.114 2 · agrupado 2 · plegable 3 · llega · hoja: Idioma
+Tema                                                   7.114 2 · agrupado 2 · plegable 3 · llega · hoja: Tema
+Moneda                                                 7.114 2 · agrupado 2 · plegable 3 · llega · hoja: Moneda
+Descargar respaldo                                     7.114 3 · agrupado 2 · plegable 3 · llega · bajó homecoming-respaldo-2026-11-11.json
+Exportar pagos (CSV)                                   7.114 3 · agrupado 2 · plegable 3 · llega · bajó homecoming-pagos.csv
+Restaurar un respaldo                                  7.114 3 · agrupado 2 · plegable 3 · llega · abrió el selector de archivo
+Borrar todo y empezar de cero (hasta la confirmación)  7.114 3 · agrupado 2 · plegable 3 · llega · confirmación: ¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida. Canc
+Ver el recorrido otra vez                              7.114 3 · agrupado 2 · plegable 3 · llega · tourI = 0
+Datos de ejemplo (la lista)                            7.114 2 · agrupado 2 · plegable 3 · llega · 7 ejemplos a la vista
+Contanos                                               7.114 2 · agrupado 2 · plegable 3 · llega · hoja: Contanos
+Cargar un ejemplo («Tarjeta cara»)                     7.114 3 · agrupado 3 · plegable 4 · llega · S.demo = cards
+
+Tabla (7.114 / agrupado / plegable): a mano → medido
+Los 5 de «Tus números»                     2/2/2 → 2/2/2 igual
+Los 4 de «La app» (hoy «Preferencias»)     2/2/3 → 2/2/3 igual
+Respaldo, exportar, restaurar y borrar     3/2/3 → 3/2/3 igual
+Ver el recorrido otra vez                  3/2/3 → 3/2/3 igual
+«Datos de ejemplo» y «Contanos»            2/2/3 → 2/2/3 igual
+Cargar un ejemplo                          3/3/4 → 3/3/4 igual
+
+PASA: cada función llega desde Hoy y hace lo mismo que en la 7.114 en las tres versiones
+codigo 0
+Fri Nov 13 03:01:52 UTC 2026

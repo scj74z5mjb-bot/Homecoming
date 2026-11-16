@@ -1,0 +1,5154 @@
+{
+ "texto": {
+  "extra-abre-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-320-dia": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-abre-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-320-noche": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 9.67,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#242B40",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-abre-360-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-360-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-375-dia": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 8.48,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D344B",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-abre-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-375-noche": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 9.95,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#22293D",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-abre-390-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-390-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-393-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-393-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-402-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-402-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-414-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-414-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-430-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-430-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-440-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-abre-440-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-320-dia": {
+   "peor": {
+    "t": "campo xDate: 2026-11-11",
+    "ratio": 7.78,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#0B41B0",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-320-noche": {
+   "peor": {
+    "t": "campo xDate: 2026-11-11",
+    "ratio": 8.04,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#0A3FAC",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-360-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-360-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-375-dia": {
+   "peor": {
+    "t": "campo xDate: 2026-11-11",
+    "ratio": 7.88,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#0B40AF",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-375-noche": {
+   "peor": {
+    "t": "campo xDate: 2026-11-11",
+    "ratio": 8.15,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#093EAB",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-390-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-390-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-393-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-393-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-402-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-402-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-414-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-414-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-430-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-430-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-440-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-enfocado-440-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-320-dia": {
+   "peor": {
+    "t": "campo xDate: 2026-11-11",
+    "ratio": 8.73,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3C4358",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-320-noche": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 10.34,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#26262D",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-largo-360-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-360-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-360-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-360-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-375-dia": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-largo-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-375-noche": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 9.67,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#242B40",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-largo-390-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-390-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-393-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-393-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-402-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-402-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-414-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-414-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-430-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-430-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-440-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-largo-440-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-320-dia": {
+   "peor": {
+    "t": "campo xDate: 2026-11-11",
+    "ratio": 8.73,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3C4358",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-320-noche": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 10.34,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#26262D",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-mayor-360-dia-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-360-dia": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 7.94,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#383845",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-mayor-360-noche-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-360-noche": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 9.71,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#232B3F",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-mayor-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-375-dia": {
+   "peor": {
+    "t": "campo xRest: Préstamo Popular",
+    "ratio": 8.6,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D4459",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-375-noche": {
+   "peor": {
+    "t": "campo xRest: Préstamo Popular",
+    "ratio": 10.19,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#33394C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-390-dia-bajada": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 7.55,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3D3B47",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-mayor-390-dia": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 7.94,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#383845",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-mayor-390-noche-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-390-noche": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 9.76,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2C2A30",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-mayor-393-dia-bajada": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 7.55,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3D3B47",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-mayor-393-dia": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 7.92,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#393845",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-mayor-393-noche-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-393-noche": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 9.92,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2A292F",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-mayor-402-dia-bajada": {
+   "peor": {
+    "t": "Pago extra que ya hiciste. Guardar para ",
+    "ratio": 7.69,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3B3A46",
+    "fs": 15
+   },
+   "noPasan": []
+  },
+  "extra-mayor-402-dia": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-402-noche-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-402-noche": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-414-dia-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-414-dia": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-414-noche-bajada": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-414-noche": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-430-dia": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-430-noche": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-440-dia": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-mayor-440-noche": {
+   "peor": {
+    "t": "Anotar y pasar lo que sobra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-320-dia": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-nombre-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-320-noche": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 9.67,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#242B40",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-nombre-360-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-360-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-375-dia": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 8.38,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354C",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-nombre-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-375-noche": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 9.8,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#232A3F",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-nombre-390-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-390-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-393-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-393-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-402-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-402-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-414-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-414-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-430-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-430-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-440-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-nombre-440-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-320-dia": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-seis-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-320-noche": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 9.67,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#242B40",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-seis-360-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-360-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-375-dia": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 8.48,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D344B",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-seis-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-375-noche": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 9.95,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#22293D",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-seis-390-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-390-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-393-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-393-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-402-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-402-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-414-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-414-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-430-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-430-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-440-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-seis-440-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-320-dia": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-uno-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-320-noche": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 9.67,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#242B40",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-uno-360-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-360-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-375-dia": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 8.48,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D344B",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-uno-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-375-noche": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 9.95,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#22293D",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-uno-390-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-390-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-393-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-393-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-402-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-402-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-414-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-414-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-430-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-430-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-440-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-440-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-320-dia": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-320-noche": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 9.71,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#232B3F",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-360-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-360-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-375-dia": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 8.38,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354C",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-375-noche": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 9.8,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#232A3F",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-390-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-390-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-393-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-393-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-402-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-402-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-414-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-414-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-430-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-430-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-440-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-uno-mayor-440-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-320-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-320-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-360-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-360-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-375-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-375-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-390-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-390-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-393-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-393-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-402-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-402-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-414-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-414-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-430-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-430-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-440-dia": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "extra-vacio-440-noche": {
+   "peor": {
+    "t": "Anotar el pago extra",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-320-dia": {
+   "peor": {
+    "t": "Intereses ₡18,600 · 11 de noviembre de 2",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-abre-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-320-noche": {
+   "peor": {
+    "t": "Intereses ₡18,600 · 11 de noviembre de 2",
+    "ratio": 10.49,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#1F2537",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-abre-360-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-360-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-375-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-375-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-390-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-390-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-393-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-393-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-402-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-402-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-414-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-414-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-430-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-430-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-440-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-abre-440-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-320-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-320-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-360-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-360-dia": {
+   "peor": {
+    "t": "Calculado con tu tasa (36%). Si tu estad",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D344C",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-360-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-360-noche": {
+   "peor": {
+    "t": "Calculado con tu tasa (36%). Si tu estad",
+    "ratio": 9.82,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#232A3E",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-375-dia": {
+   "peor": {
+    "t": "campo pInt: 18,600",
+    "ratio": 8.49,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D455A",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-375-noche": {
+   "peor": {
+    "t": "campo pInt: 18,600",
+    "ratio": 10.02,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#343A4E",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-390-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-390-dia": {
+   "peor": {
+    "t": "Calculado con tu tasa (36%). Si tu estad",
+    "ratio": 8.49,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D344A",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-390-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-390-noche": {
+   "peor": {
+    "t": "Calculado con tu tasa (36%). Si tu estad",
+    "ratio": 10.23,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#20273A",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-393-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-393-dia": {
+   "peor": {
+    "t": "Calculado con tu tasa (36%). Si tu estad",
+    "ratio": 8.49,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D344A",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-393-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-393-noche": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 10.02,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#343A4E",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-402-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-402-dia": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 8.59,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D445A",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-402-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-402-noche": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 10.04,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#343A4D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-414-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-414-dia": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 8.6,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D4459",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-414-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-414-noche": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 10.19,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#33394C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-430-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-430-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-430-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-430-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-440-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-440-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-440-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-enfocado-440-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-320-dia": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 5.45,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#4C5160",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "pago-error-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-320-noche": {
+   "peor": {
+    "t": "Total pagado",
+    "ratio": 6.82,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3F434C",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "pago-error-360-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-360-dia": {
+   "peor": {
+    "t": "campo pInt: 50,000",
+    "ratio": 8.59,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D445A",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-360-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-360-noche": {
+   "peor": {
+    "t": "campo pInt: 50,000",
+    "ratio": 10.04,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#343A4D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-375-dia-bajada": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 5.45,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#4C5160",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "pago-error-375-dia": {
+   "peor": {
+    "t": "Intereses ₡50,000 · 11 de noviembre de 2",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D344C",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-error-375-noche-bajada": {
+   "peor": {
+    "t": "Bajó la deuda",
+    "ratio": 6.82,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#3F434C",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "pago-error-375-noche": {
+   "peor": {
+    "t": "Intereses ₡50,000 · 11 de noviembre de 2",
+    "ratio": 9.8,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#232A3F",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-error-390-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-390-dia": {
+   "peor": {
+    "t": "campo pInt: 50,000",
+    "ratio": 8.61,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D4458",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-390-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-390-noche": {
+   "peor": {
+    "t": "campo pInt: 50,000",
+    "ratio": 10.39,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#323848",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-393-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-393-dia": {
+   "peor": {
+    "t": "campo pInt: 50,000",
+    "ratio": 8.61,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D4458",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-393-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-393-noche": {
+   "peor": {
+    "t": "campo pInt: 50,000",
+    "ratio": 10.42,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#313848",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-402-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-402-dia": {
+   "peor": {
+    "t": "campo pInt: 50,000",
+    "ratio": 8.61,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D4458",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-402-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-402-noche": {
+   "peor": {
+    "t": "campo pInt: 50,000",
+    "ratio": 10.54,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#313748",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-414-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-414-dia": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 8.59,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D445A",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-414-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-414-noche": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 10.02,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#343A4E",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-430-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-430-dia": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 8.61,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D4458",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-430-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-430-noche": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 10.41,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#313849",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-440-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-440-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-440-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-error-440-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-320-dia": {
+   "peor": {
+    "t": "Intereses ₡18,600 · 11 de noviembre de 2",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-largo-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-320-noche": {
+   "peor": {
+    "t": "Intereses ₡18,600 · 11 de noviembre de 2",
+    "ratio": 10.49,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#1F2537",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-largo-360-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-360-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-375-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-375-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-390-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-390-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-393-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-393-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-402-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-402-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-414-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-414-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-430-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-430-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-440-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-largo-440-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-320-dia": {
+   "peor": {
+    "t": "Intereses ₡18,600 · 11 de noviembre de 2",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-mayor-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-320-noche": {
+   "peor": {
+    "t": "Intereses ₡18,600 · 11 de noviembre de 2",
+    "ratio": 10.49,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#1F2537",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-mayor-360-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-360-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-375-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-375-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-390-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-390-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-393-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-393-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-402-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-402-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-414-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-414-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-430-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-430-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-440-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-mayor-440-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-320-dia": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 8.87,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2A3147",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "pago-nombre-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-320-noche": {
+   "peor": {
+    "t": "Horas a casa",
+    "ratio": 10.49,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#1F2537",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "pago-nombre-360-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-360-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-375-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-375-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-390-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-390-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-393-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-393-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-402-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-402-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-414-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-414-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-430-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-430-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-440-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-nombre-440-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-320-dia": {
+   "peor": {
+    "t": "Intereses ₡0 · 11 de noviembre de 2026",
+    "ratio": 8.49,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2C344C",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-320-noche": {
+   "peor": {
+    "t": "Intereses ₡0 · 11 de noviembre de 2026",
+    "ratio": 9.67,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#242B40",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-360-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-360-dia": {
+   "peor": {
+    "t": "campo pInt: 0",
+    "ratio": 8.61,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D4458",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-360-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-360-noche": {
+   "peor": {
+    "t": "campo pInt: 0",
+    "ratio": 10.36,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#32384A",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-375-dia": {
+   "peor": {
+    "t": "Intereses ₡0 · 11 de noviembre de 2026",
+    "ratio": 8.49,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D344A",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-375-noche": {
+   "peor": {
+    "t": "Intereses ₡0 · 11 de noviembre de 2026",
+    "ratio": 10.34,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#202639",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-390-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-390-dia": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 8.59,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D445A",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-390-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-390-noche": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 10.04,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#343A4D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-393-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-393-dia": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 8.6,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D4459",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-393-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-393-noche": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 10.04,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#343A4D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-402-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-402-dia": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 8.61,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D4458",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-402-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-402-noche": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#33394B",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-414-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-414-dia": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 8.61,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#3D4458",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-414-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-414-noche": {
+   "peor": {
+    "t": "campo pDate: 2026-11-11",
+    "ratio": 10.36,
+    "minimo": 4.5,
+    "texto": "#F6F1E7",
+    "fondo": "#32384A",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-430-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-430-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-430-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-430-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-440-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-440-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-440-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-prestamo-440-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-320-dia": {
+   "peor": {
+    "t": "Intereses ₡18,600 · 11 de noviembre de 2",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-seis-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-320-noche": {
+   "peor": {
+    "t": "Intereses ₡18,600 · 11 de noviembre de 2",
+    "ratio": 10.49,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#1F2537",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-seis-360-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-360-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-375-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-375-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-390-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-390-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-393-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-393-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-402-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-402-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-414-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-414-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-430-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-430-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-440-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-seis-440-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-320-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-320-dia": {
+   "peor": {
+    "t": "Intereses ₡18,600 · 11 de noviembre de 2",
+    "ratio": 8.36,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2D354D",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-uno-320-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-320-noche": {
+   "peor": {
+    "t": "Intereses ₡18,600 · 11 de noviembre de 2",
+    "ratio": 10.49,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#1F2537",
+    "fs": 13
+   },
+   "noPasan": []
+  },
+  "pago-uno-360-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-360-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-375-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-375-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-390-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-390-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-393-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-393-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-402-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-402-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-414-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-414-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-430-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-430-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-440-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-uno-440-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-320-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-320-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-360-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-360-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-375-dia-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-375-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-375-noche-bajada": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-375-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-390-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-390-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-393-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-393-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-402-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-402-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-414-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-414-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-430-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-430-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-440-dia": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "pago-vacio-440-noche": {
+   "peor": {
+    "t": "Anotar el pago",
+    "ratio": 7.79,
+    "minimo": 4.5,
+    "texto": "#252B3A",
+    "fondo": "#F1B38C",
+    "fs": 17
+   },
+   "noPasan": []
+  }
+ },
+ "graficos": {},
+ "costura": {}
+}

@@ -1,0 +1,237 @@
+{
+ "casos": 2,
+ "conFalla": 2,
+ "fallas": [
+  "historial-base-390-dia: cifras de fila sin tabular o no a la derecha [\"₡165,0008 h tab:false der:38\",\"₡140,00014 h tab:false der:38\",\"₡215,00013 h tab:false der:38\",\"₡140,00013 h tab:false der:38\"]",
+  "dia-base-390-dia: letra fuera del sistema [\"31/700 «₡1,300 por día»\"]"
+ ],
+ "dibujos": [
+  "dia-base-390-dia dibujo: img | 90879-ysnned"
+ ],
+ "peorTexto": {
+  "k": "historial-base-390-dia",
+  "t": "5 de agosto",
+  "ratio": 8.61,
+  "minimo": 4.5,
+  "texto": "#D3D6DF",
+  "fondo": "#2B334B",
+  "fs": 13
+ },
+ "peorNoTexto": null,
+ "contrasteTexto": {
+  "dia-base-390-dia": {
+   "peor": {
+    "t": "Redondeado",
+    "ratio": 8.89,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2C3142",
+    "fs": 12
+   },
+   "noPasan": []
+  },
+  "historial-base-390-dia": {
+   "peor": {
+    "t": "5 de agosto",
+    "ratio": 8.61,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#2B334B",
+    "fs": 13
+   },
+   "noPasan": []
+  }
+ },
+ "res": {
+  "historial-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": true,
+   "titulo": {
+    "texto": "Historial de pagos",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [
+    {
+     "id": "full-back",
+     "w": 51.9,
+     "h": 44
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 76
+    },
+    {
+     "id": "dhist",
+     "w": 342,
+     "h": 75
+    },
+    {
+     "id": "undo-pay",
+     "w": 342,
+     "h": 44
+    }
+   ],
+   "apri": [],
+   "fueraSistema": [],
+   "max": 28,
+   "deMax": [
+    "₡825,000"
+   ],
+   "dato": {
+    "t": "₡825,000",
+    "fs": 28
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡475,051",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡349,949",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00014 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡215,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡165,0008 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    },
+    {
+     "t": "₡140,00013 h",
+     "tab": false,
+     "der": 38,
+     "ok": false
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big green=68",
+     "big=28",
+     "big=28"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 46,
+    "despues": 46,
+    "faltan": [],
+    "sobran": []
+   }
+  },
+  "dia-base-390-dia": {
+   "pantalla": [
+    390,
+    844
+   ],
+   "full": false,
+   "titulo": {
+    "texto": "Por día",
+    "letra": "22px/600",
+    "lineas": 1,
+    "fs": 22
+   },
+   "toques": [],
+   "apri": [],
+   "fueraSistema": [
+    "31/700 «₡1,300 por día»"
+   ],
+   "max": 31,
+   "deMax": [
+    "₡1,300 por día"
+   ],
+   "dato": {
+    "t": "₡1,300 por día",
+    "fs": 31
+   },
+   "margen": [
+    24,
+    24
+   ],
+   "cifras": [
+    {
+     "t": "₡41,292",
+     "tab": true,
+     "der": 0,
+     "ok": true
+    }
+   ],
+   "noTexto": [],
+   "hojasDebajo": 0,
+   "desliza": false,
+   "revision": {
+    "fuera": [],
+    "cortado": [],
+    "encima": [],
+    "fit": [
+     "big=68",
+     "num=20",
+     "num=20",
+     "big=28",
+     "num=20"
+    ]
+   },
+   "errores": [],
+   "comparacion": {
+    "antes": 9,
+    "despues": 8,
+    "faltan": [
+     "dibujo: img | 90879-ysnned"
+    ],
+    "sobran": []
+   }
+  }
+ }
+}

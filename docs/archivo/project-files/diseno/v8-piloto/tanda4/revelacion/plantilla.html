@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="es" data-o="tiempos" data-tema="noche" data-idioma="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tus horas v8</title>
+<style>
+/* Plus Jakarta Sans variable (200–800), embebida por armar.py */
+/*__FUENTES__*/
+/* ---------- Tokens v8 (los mismos de la primera pantalla; no hay colores nuevos) ---------- */
+:root{
+  --indigo:#304DB5; --blanco:#FFFFFF; --sobre-franja:#DCE3F7; --crema:#F6F1E7; --tinta:#252B3A;
+  --apricot:#F1B38C; --n-fondo:#202532; --n-franja:#343F60; --n-texto:#F6F1E7; --n-texto2:#CFD2DC; --n-indigo:#B5C6FF;
+  --n-hondo:#12151E;
+  --vano:#B0C8EE;               /* el celeste del vano de la puerta, leído de la pieza (176,200,238) */
+  --hoy-dia:#F6F1E7; --hoy-noche:#1A1E29;
+}
+html[data-tema="dia"]{ --fg:var(--blanco); --fg2:var(--sobre-franja); --nota:var(--blanco); --vidrio:rgba(255,255,255,.14); --vidrio-linea:rgba(255,255,255,.24); --linea-idioma:rgba(255,255,255,.72); }
+html[data-tema="noche"]{ --fg:var(--n-texto); --fg2:var(--n-texto2); --nota:var(--n-texto2); --vidrio:rgba(255,255,255,.08); --vidrio-linea:rgba(255,255,255,.14); --linea-idioma:rgba(246,241,231,.6); }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--n-hondo)}
+html[data-tema="dia"] body{background:var(--indigo)}
+body{font-family:"Plus Jakarta Sans",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;color:var(--fg)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--n-indigo);outline-offset:3px}
+
+/* ---------- Pantalla y fondo (el de la primera pantalla, «Objetos flotando») ---------- */
+.pantalla{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;container-type:size;container-name:pantalla;isolation:isolate}
+.fondo{position:absolute;inset:0;z-index:-1;pointer-events:none}
+html[data-tema="dia"] .fondo{background:
+  radial-gradient(160% 30% at 50% 112%, rgba(241,179,140,.30) 0%, rgba(241,179,140,.12) 45%, rgba(241,179,140,0) 100%),
+  var(--indigo)}
+html[data-tema="noche"] .fondo{background:
+  radial-gradient(130% 26% at 50% 108%, rgba(241,179,140,.18) 0%, rgba(241,179,140,.06) 50%, rgba(241,179,140,0) 100%),
+  linear-gradient(180deg, var(--n-hondo) 0%, var(--n-hondo) 30%, var(--n-fondo) 66%, var(--n-franja) 100%)}
+
+.marco{position:absolute;inset:0;display:flex;flex-direction:column;--lado:20px;
+  padding:8px 0 12px;padding:max(8px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom))}
+@container pantalla (max-width: 359px){ .marco{--lado:16px} }
+
+/* Barra de arriba: logo, tema, idioma (como en las capturas aprobadas; toques de 48) */
+.barra{display:flex;align-items:center;justify-content:space-between;min-height:48px;flex:none;margin-inline:var(--lado);position:relative;z-index:3}
+.marca{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{display:inline-flex;align-items:flex-end;height:28px;flex:none}
+.logo i{display:block}
+.logo .l-palo{width:11px;height:28px;border-radius:6px;background:var(--n-indigo)}
+.logo .l-pta{width:13px;height:19px;border-radius:7px 7px 3px 3px;background:var(--apricot)}
+.nombre{display:block;font-weight:700;font-size:20px;line-height:24px;letter-spacing:-.02em;color:var(--fg);white-space:nowrap}
+.ctrl{display:flex;gap:8px;align-items:center;flex:none}
+.b-tema{width:48px;height:48px;border-radius:999px;display:grid;place-items:center;color:var(--fg)}
+.b-tema svg{width:22px;height:22px}
+.b-tema .sol{display:none}
+html[data-tema="noche"] .b-tema .sol{display:block}
+html[data-tema="noche"] .b-tema .luna{display:none}
+.b-idioma{min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--linea-idioma);font-weight:600;font-size:17px;line-height:24px;color:var(--fg);white-space:nowrap}
+/* Angosto: «Español» es más ancho que «English»; el nombre y la píldora se achican para dejar 8 px o más */
+@container pantalla (max-width: 374px){
+  .nombre{font-size:18px;line-height:22px} .marca{gap:8px} .b-idioma{padding:0 12px;font-size:15px} .b-tema{width:44px}
+}
+@container pantalla (max-width: 339px){ .nombre{font-size:17px} }
+/* «‹ Atrás»: arriba, siempre en el mismo lugar */
+.atras{flex:none;align-self:flex-start;margin:8px var(--lado) 0;min-height:48px;display:inline-flex;align-items:center;gap:.3em;font-weight:600;font-size:17px;line-height:24px;color:var(--fg);position:relative;z-index:3}
+
+/* ---------- El escenario: una o dos páginas ---------- */
+.escenario{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+.pista{position:absolute;inset:0;display:flex}
+.pag{position:relative;flex:none;width:100%;height:100%;display:none;flex-direction:column}
+html[data-o="dos"] .p-uno, html[data-o="dos"] .p-dos{display:flex}
+html[data-o="tiempos"] .p-unica, html[data-o="puerta"] .p-unica{display:flex}
+.medio{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:8px var(--lado) 0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+.medio::-webkit-scrollbar{display:none}
+.pie{flex:none;display:flex;flex-direction:column;margin:16px var(--lado) 0}
+.b-principal{height:56px;border-radius:999px;width:100%;display:flex;align-items:center;justify-content:center;padding:0 20px;background:var(--apricot);color:var(--tinta);font-weight:700;font-size:17px;line-height:24px}
+
+/* El número y lo suyo */
+.grupo{flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:2}
+.num{display:flex;justify-content:center;align-items:flex-start;white-space:nowrap;font-weight:700;font-size:68px;line-height:1.06;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--fg);max-width:100%}
+.num .fijo{display:inline-block;white-space:pre}
+.num .carrete{display:inline-block;height:1.06em;overflow:hidden;vertical-align:top}
+.num .tira{display:block;will-change:transform}
+.num .tira b{display:block;height:1.06em;font-weight:inherit}
+.medida{position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.rotulo{margin-top:8px;font-weight:600;font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg2)}
+.monto{margin-top:16px;font-weight:400;font-size:17px;line-height:24px;color:var(--fg);text-wrap:balance}
+
+/* La puerta (pieza de Weave: solo se coloca, se escala y se mueve) */
+.caja-puerta{position:relative;flex:0 1 var(--ph);min-height:64px;display:flex;justify-content:center;align-items:center;z-index:1}
+.caja-puerta img{display:block;height:100%;width:auto;max-height:var(--ph);object-fit:contain;will-change:transform}
+
+/* El bloque de vidrio: la frase y la nota */
+.bloque{flex:none;border-radius:24px;padding:20px;background:var(--vidrio);box-shadow:inset 0 0 0 1px var(--vidrio-linea);text-align:left;position:relative;z-index:2}
+.frase{font-weight:400;font-size:17px;line-height:24px;color:var(--fg)}
+.nota{margin-top:12px;font-weight:400;font-size:13px;line-height:18px;color:var(--nota)}
+
+/* ---- 1 · Dos páginas ---- */
+html[data-o="dos"] .p-uno .medio{padding-bottom:6%}
+html[data-o="dos"] .p-uno .num{font-size:112px}
+html[data-o="dos"] .p-dos{--ph:292px}             /* 197 de ancho: nítida en 3x */
+html[data-o="dos"] .p-dos .bloque{margin-top:32px}
+/* ---- 1 · Dos páginas: lo que va en la página dos (?arte=puerta|h|casa|libre) ---- */
+.caja-arte{position:relative;flex:0 1 var(--ph);min-height:64px;display:none;z-index:1}
+/* cada arte muestra solo su zona: html[data-arte="X"] .arte-X (una tercera se suma con su propia zona .arte-<nombre>) */
+html[data-arte="casa"] .arte-casa, html[data-arte="libre"] .arte-libre{display:block}
+html[data-o="dos"]:not([data-arte="puerta"]) .p-dos .caja-puerta{display:none}
+html[data-o="dos"][data-arte="h"] .p-dos{--ph:200px}
+html[data-o="dos"][data-arte="casa"] .p-dos{--ph:300px}
+/* el contenido de la página dos puede salir del medio (piezas que llegan de los lados, salidas); el medio no se desliza */
+html[data-o="dos"]:not([data-arte="puerta"]) .p-dos .medio{overflow:visible}
+.saliendo .escenario{overflow:visible}
+/* A · «La h es la puerta»: la MISMA marca de la barra (mismas clases y colores), con sus medidas multiplicadas por --k */
+html[data-arte="h"] .p-dos{position:absolute;left:0;top:0}
+.arte-h{display:none}
+html[data-arte="h"] .arte-h{display:flex;align-items:center;justify-content:center}
+.marca-g{--k:5.9;display:inline-flex;align-items:flex-end;height:calc(28px * var(--k));will-change:auto}
+.marca-g .l-palo{width:calc(11px * var(--k));height:calc(28px * var(--k));border-radius:calc(6px * var(--k))}
+.marca-g .l-pta{width:calc(13px * var(--k));height:calc(19px * var(--k));border-radius:calc(7px * var(--k)) calc(7px * var(--k)) calc(3px * var(--k)) calc(3px * var(--k))}
+.num .fijo.h-viaja{position:relative;z-index:6}
+/* «Luz al fondo» (diseñador sin contexto): cuatro cuadrados de CSS, uno dentro del otro (formas, no ilustración) */
+html[data-o="dos"][data-arte="libre"] .p-dos{--ph:300px;position:absolute;left:0;top:0}
+.lz{position:absolute}
+.lz.c2,.lz.c3,.lz.c4{inset:calc(1.5 * var(--u)) var(--u) calc(.5 * var(--u)) var(--u)}
+html[data-tema="dia"] .lz.c1{background:#4D68C2} html[data-tema="dia"] .lz.c2{background:#7991D4}
+/* noche: C1 = 35 % de índigo #304DB5 sobre el fondo real de noche en esa zona (#12151E) = #1D2953; C2 #304DB5 */
+html[data-tema="noche"] .lz.c1{background:#1D2953} html[data-tema="noche"] .lz.c2{background:#304DB5}
+.lz.c3{background:#F1B38C} .lz.c4{background:#F8DCC8}
+html.libre-tres .lz.c1{background:transparent !important}
+.saliendo .arte-libre{z-index:15}
+/* B: piezas sueltas del juego de la v8 (el JS pone lugar, tamaño, giro y vaivén) */
+.pz{position:absolute;left:0;top:0}
+.pz img{display:block;width:100%;height:auto}
+/* ---- 2 · Una página, dos tiempos ---- */
+html[data-o="tiempos"] .p-unica{--ph:220px}         /* 148 de ancho */
+html[data-o="tiempos"] .p-unica .grupo{margin-top:24px}
+html[data-o="tiempos"] .p-unica .bloque{margin-top:28px}
+/* ---- 3 · Las horas salen de la puerta ---- */
+html[data-o="puerta"] .p-unica{--ph:350px}          /* 236 de ancho: más de 197, pide arte más grande */
+html[data-o="puerta"] .p-unica .grupo{margin-top:20px}
+html[data-o="puerta"] .p-unica .bloque{margin-top:24px}
+html[data-o="puerta"] #numU{transform-origin:50% 50%;position:relative;z-index:4}
+
+/* Pantallas bajas: la puerta cede primero, después la letra */
+@container pantalla (max-height: 720px){
+  html[data-o="dos"] .p-uno .num{font-size:96px}
+  html[data-o="dos"] .p-dos{--ph:260px}
+  html[data-o="dos"] .p-dos .bloque{margin-top:24px}
+  html[data-o="tiempos"] .p-unica{--ph:150px}
+  html[data-o="puerta"] .p-unica{--ph:230px}
+  .p-unica .num{font-size:60px}
+  .p-unica .grupo{margin-top:16px !important}
+  .p-unica .bloque{margin-top:20px !important}
+  .monto{margin-top:12px}
+}
+@container pantalla (max-height: 600px){
+  .atras{margin-top:0}
+  .p-unica .num{font-size:52px}
+  .p-unica .grupo{margin-top:12px !important}
+  .p-unica .bloque{margin-top:16px !important;padding:12px 16px}
+  .p-unica .frase{font-size:15px;line-height:20px}
+  .p-unica .nota{margin-top:8px}
+  .p-unica .monto{font-size:15px;line-height:20px;margin-top:8px}
+  .p-unica .rotulo{margin-top:8px}
+  .pie{margin-top:12px}
+  .b-principal{height:48px}
+  html[data-o="dos"] .p-dos .bloque{padding:16px}
+  .marco{padding-bottom:8px;padding-bottom:max(8px, env(safe-area-inset-bottom))}
+}
+@container pantalla (max-width: 359px){ .bloque{padding:16px} }
+
+/* ---------- La salida: el panel del color del vano y Hoy ---------- */
+/* el plano del celeste: SIEMPRE a pantalla completa; solo cambia su opacidad */
+.panel{position:absolute;inset:0;z-index:20;background:var(--vano);visibility:hidden;opacity:0;pointer-events:none}
+/* la copia de la puerta que crece (la misma imagen; fuera del medio para que nada la recorte) */
+.copia-puerta{position:absolute;left:0;top:0;z-index:15;display:none;pointer-events:none;will-change:transform}
+/* «Las horas salen de la puerta»: la copia en tinta del número, recortada al vano */
+.capa-vano{position:absolute;inset:0;z-index:5;display:none;pointer-events:none}
+.capa-vano .num{position:absolute;left:0;top:0;color:var(--tinta);transform-origin:50% 50%;max-width:none}
+.hoy{position:absolute;inset:0;z-index:21;visibility:hidden;opacity:0;pointer-events:none;background:var(--hoy-dia) no-repeat center top / 100% auto}
+html[data-tema="noche"] .hoy{background-color:var(--hoy-noche)}
+.saliendo .panel,.saliendo .hoy{visibility:visible;pointer-events:auto}
+.oculto{visibility:hidden}
+</style>
+</head>
+<body>
+<main class="pantalla" id="pantalla">
+  <div class="fondo"></div>
+  <div class="marco">
+    <header class="barra">
+      <div class="marca" data-m="marca"><span class="logo" aria-hidden="true"><i class="l-palo"></i><i class="l-pta"></i></span><span class="nombre" data-txt>homecoming</span></div>
+      <div class="ctrl">
+        <button class="b-tema" type="button" data-m="tema" data-toque id="bTema">
+          <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+          <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        </button>
+        <button class="b-idioma" type="button" data-m="idioma" data-toque data-txt data-t="ob_lang_pill" id="bIdioma"></button>
+      </div>
+    </header>
+    <button class="atras" type="button" data-m="atras" data-toque data-txt id="bAtras">‹ <span data-t="ob_back"></span></button>
+    <div class="escenario" id="escenario">
+      <div class="pista" id="pista">
+        <!-- Dos páginas · página uno: solo el número -->
+        <section class="pag p-uno" id="pUno">
+          <div class="medio">
+            <div class="grupo" id="grupo1">
+              <div class="num" id="num1" data-m="numero" data-num role="text"></div>
+              <p class="rotulo" data-m="rotulo" data-txt data-t="ob_reveal_eb"></p>
+              <p class="monto" data-m="monto" data-txt data-t="ob_reveal_body"></p>
+            </div>
+          </div>
+          <footer class="pie"><button class="b-principal" type="button" data-m="siguiente" data-toque data-txt data-t="ob_next" id="bSig"></button></footer>
+        </section>
+        <!-- Dos páginas · página dos: la puerta, el bloque y «Entrar» -->
+        <section class="pag p-dos" id="pDos">
+          <div class="medio">
+            <div class="caja-puerta" data-m="puerta"><img class="puerta" alt="" data-arte="puerta"></div>
+            <div class="caja-arte arte-h" id="cajaH"><span class="logo marca-g" id="marcaG" data-m="arte-marca" aria-hidden="true"><i class="l-palo"></i><i class="l-pta" id="marcaPta"></i></span></div>
+            <div class="caja-arte arte-casa" id="cajaCasa"></div>
+            <div class="caja-arte arte-libre" id="cajaLibre"><div class="lz c1" id="lz1" data-m="arte-cuadros"><div class="lz c2" id="lz2"><div class="lz c3" id="lz3"><div class="lz c4" id="lz4"></div></div></div></div></div>
+            <div class="bloque" data-m="bloque">
+              <p class="frase" data-m="frase" data-txt data-t="ob_reveal_worth"></p>
+              <p class="nota" data-m="nota" data-txt data-t="ob_reveal_hint"></p>
+            </div>
+          </div>
+          <footer class="pie"><button class="b-principal b-entrar" type="button" data-m="entrar" data-toque data-txt data-t="ob_enter"></button></footer>
+        </section>
+        <!-- Una página (dos tiempos / las horas salen de la puerta) -->
+        <section class="pag p-unica" id="pUnica">
+          <div class="medio" id="medioU">
+            <div class="caja-puerta" data-m="puerta" id="cajaU"><img class="puerta" alt="" data-arte="puerta" id="imgU"></div>
+            <div class="grupo" id="grupoU">
+              <div class="num" id="numU" data-m="numero" data-num role="text"></div>
+              <p class="rotulo" data-m="rotulo" data-txt data-t="ob_reveal_eb" id="rotU"></p>
+              <p class="monto" data-m="monto" data-txt data-t="ob_reveal_body" id="monU"></p>
+            </div>
+            <div class="bloque" data-m="bloque" id="bloqueU">
+              <p class="frase" data-m="frase" data-txt data-t="ob_reveal_worth"></p>
+              <p class="nota" data-m="nota" data-txt data-t="ob_reveal_hint"></p>
+            </div>
+          </div>
+          <footer class="pie" id="pieU"><button class="b-principal b-entrar" type="button" data-m="entrar" data-toque data-txt data-t="ob_enter"></button></footer>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="capa-vano" id="capaVano" aria-hidden="true"><div class="num" id="numV"></div></div>
+  <img class="copia-puerta" id="copiaPuerta" alt="" aria-hidden="true">
+  <div class="panel" id="panel"></div>
+  <div class="hoy" id="hoy"></div>
+  <span class="medida" id="medida" aria-hidden="true"></span>
+</main>
+<script>
+"use strict";
+var WEBP = /*__WEBP__*/null;
+/* Solo frases que ya existen en la app (diccionario I18N, mismas claves) */
+var T = {
+  es:{ob_back:"Atrás", ob_next:"Siguiente", ob_enter:"Entrar", ob_lang_pill:"English", hrs:"{n} h",
+      ob_reveal_eb:"Tu deuda en horas de tu vida",
+      ob_reveal_body:"{debt}, a {hourly} la hora de trabajo",
+      ob_reveal_worth:"Tu saldo es información, no tu valor. Cada pago trae horas de vuelta a casa.",
+      ob_reveal_hint:"Empezamos con un solo total y una tasa de 20% al año. Después lo separás en Deudas.",
+      a_dia:"Modo día", a_noche:"Modo noche"},
+  en:{ob_back:"Back", ob_next:"Next", ob_enter:"Come in", ob_lang_pill:"Español", hrs:"{n} h",
+      ob_reveal_eb:"Your debt in hours of your life",
+      ob_reveal_body:"{debt}, at {hourly} per hour of work",
+      ob_reveal_worth:"Your balance is information, not your worth. Every payment brings hours back home.",
+      ob_reveal_hint:"We start with one total and a 20% yearly rate. You can split it later in Debts.",
+      a_dia:"Day mode", a_noche:"Night mode"}
+};
+var q = new URLSearchParams(location.search);
+/* artes de la página dos de «Dos páginas»; una tercera se suma aquí, en ARTE (más abajo) y con su zona .arte-<nombre> */
+var ARTES_OK = ["puerta", "h", "casa", "libre"];
+function elegir(v, ok, def){ return ok.indexOf(v) >= 0 ? v : def; }
+var S = {
+  o: elegir(q.get("o"), ["dos","tiempos","puerta"], "tiempos"),
+  tema: elegir(q.get("tema"), ["dia","noche"], "noche"),
+  idioma: elegir(q.get("idioma"), ["es","en"], "es")
+};
+/* Cifras de ejemplo (las de las capturas aprobadas); ?largo=1 = el caso largo que ya existe */
+S.arte = elegir(q.get("arte"), ARTES_OK, "puerta");
+document.documentElement.setAttribute("data-arte", S.arte);
+var LARGO = q.get("largo") === "1";
+var CIFRAS = LARGO ? {h:133177, deuda:"₡1,116,220,000", hora:"₡8,382"} : {h:30, deuda:"₡500,000", hora:"₡16,667"};
+var PAUSA = q.get("pausa") === "1";
+var reducir = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var root = document.documentElement;
+root.setAttribute("data-o", S.o); root.setAttribute("data-tema", S.tema); root.setAttribute("data-idioma", S.idioma);
+function $(id){ return document.getElementById(id); }
+function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+function suaveFin(p){ return 1 - Math.pow(1 - p, 3); }                 /* frena */
+function suaveAmbos(p){ return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+function acelera(p){ return p * p; }                                    /* arranca suave y acelera */
+function mezcla(a, b, p){ return a + (b - a) * p; }
+
+/* ---------- Reloj: todo sale de un solo reloj (ms). ?pausa=1 lo congela; window.__tiempo(ms) lo pone. ---------- */
+var base = performance.now(), fijo = null;
+function ahora(){ return fijo !== null ? fijo : performance.now() - base; }
+var E = {adelanto:0, pag:1, pagDe:1, pagDesde:-1e9, te:null, toques:0};
+window.__E = E;
+
+/* ---------- Textos ---------- */
+function textos(){
+  var d = T[S.idioma];
+  root.lang = S.idioma;
+  document.querySelectorAll("[data-t]").forEach(function(el){
+    var k = el.getAttribute("data-t"), v = d[k];
+    if (k === "ob_reveal_body") v = v.replace("{debt}", CIFRAS.deuda).replace("{hourly}", CIFRAS.hora);
+    el.textContent = v;
+  });
+  $("bTema").setAttribute("aria-label", S.tema === "dia" ? d.a_noche : d.a_dia);
+  armarNumeros();
+}
+/* ---------- El número que rueda (imita los carretes de la app: cada cifra gira y frena, 0,9 a 1,8 s) ---------- */
+function cifraTexto(){ return T[S.idioma].hrs.replace("{n}", CIFRAS.h.toLocaleString("en-US")); }
+var CARRETES = [];   /* [{tira, d, i}] */
+function armarNumeros(texto){
+  texto = texto || cifraTexto();
+  window.__cifra = texto;
+  CARRETES = [];
+  ["num1", "numU", "numV"].forEach(function(id){
+    var el = $(id); el.innerHTML = ""; el.setAttribute("aria-label", texto);
+    var k = 0;
+    for (var c = 0; c < texto.length; c++){
+      var ch = texto[c];
+      if (/[0-9]/.test(ch)){
+        var car = document.createElement("span"); car.className = "carrete"; car.setAttribute("aria-hidden", "true");
+        var tira = document.createElement("span"); tira.className = "tira";
+        for (var n = 0; n < 10 + (+ch) + 1; n++){ var b = document.createElement("b"); b.textContent = String(n % 10); tira.appendChild(b); }
+        car.appendChild(tira); el.appendChild(car);
+        CARRETES.push({tira:tira, d:+ch, i:k++, el:el});
+      } else {
+        var f = document.createElement("span"); f.className = "fijo"; f.setAttribute("aria-hidden", "true"); f.textContent = ch; el.appendChild(f);
+      }
+    }
+  });
+}
+window.__ponerNumero = function(texto){ armarNumeros(texto); ajustar(); pintar(); };
+/* duración de cada carrete: 0,9 s el primero, 0,15 s más cada uno, tope 1,8 s */
+function durCarrete(i){ return Math.min(1800, 900 + i * 150); }
+function nCifras(){ return String(CIFRAS.h).length; }
+function finRuedo(desde){ return desde + durCarrete(nCifras() - 1); }
+function pintarCarretes(t, desde){
+  CARRETES.forEach(function(c){
+    var p = reducir ? 1 : clamp((t - desde) / durCarrete(c.i));
+    var filas = suaveFin(p) * (10 + c.d);
+    c.tira.style.transform = "translateY(" + (-filas * 1.06).toFixed(4) + "em)";
+  });
+}
+
+/* ---------- Tamaño del número: baja de 2 en 2 hasta que cabe ---------- */
+var NUM_MAX = {};
+function ajustarUno(el){
+  el.style.fontSize = "";
+  var max = parseFloat(getComputedStyle(el).fontSize), ancho = el.parentElement.clientWidth, m = $("medida");
+  m.textContent = window.__cifra;
+  var f = max;
+  for (; f > 24; f -= 2){ m.style.fontSize = f + "px"; if (m.getBoundingClientRect().width <= ancho) break; }
+  el.style.fontSize = f + "px";
+}
+function ajustar(){
+  ["num1", "numU"].forEach(function(id){ var el = $(id); if (el.offsetParent) ajustarUno(el); });
+  medirEscena();
+}
+
+/* ---------- La puerta: medidas del vano en la pieza (593 × 880; vano 70–316 × 96–814) ---------- */
+var VANO = {x0:70/593, x1:316/593, y0:96/880, y1:814/880};
+/* el vano por dentro, donde todo es celeste (el vano es un trapecio leve): 72–314 × 115–784 */
+var VI = {x0:72/593, x1:314/593, y0:115/880, y1:784/880};
+function puertaActiva(){ return S.o === "dos" ? document.querySelector("#pDos img.puerta") : $("imgU"); }
+/* rectángulo de la pieza sin el vaivén (offset* no cuentan transform) */
+function rectSinMover(img){
+  var r = img.getBoundingClientRect(), tr = img.style.transform; img.style.transform = "none";
+  var s = img.getBoundingClientRect(); img.style.transform = tr; return s;
+}
+var M = {};   /* medidas de la escena para las animaciones */
+function medirEscena(){
+  var g = $("grupoU"), n = $("numU");
+  g.style.transform = "none"; n.style.transform = "none";
+  var med = $("medioU").getBoundingClientRect(), gr = g.getBoundingClientRect(), nr = n.getBoundingClientRect();
+  M.dyGrupo = (med.top + med.height / 2) - (gr.top + gr.height / 2);
+  var im = rectSinMover($("imgU"));
+  M.vano = {x:im.left + im.width * (VANO.x0 + VANO.x1) / 2, y:im.top + im.height * (VANO.y0 + VANO.y1) / 2, w:im.width * (VANO.x1 - VANO.x0)};
+  M.num = {x:nr.left + nr.width / 2, y:nr.top + nr.height / 2, w:nr.width, h:nr.height, l:nr.left, t:nr.top};
+  M.s0 = Math.min(.45, .62 * M.vano.w / Math.max(1, M.num.w));
+  if (S.o === "dos" && ARTE[S.arte] && ARTE[S.arte].medir) ARTE[S.arte].medir();
+}
+
+/* ---------- Página dos de «Dos páginas»: el arte (?arte=) ----------
+   Cada arte es un objeto en ARTE con, si los necesita:
+     armar()        arma su zona (.arte-<nombre>) una vez
+     medir()        lugares y tamaños (al cargar y al cambiar de tamaño, de idioma o de tema)
+     pagina(t)      reemplaza el deslizamiento entre las páginas (solo «h»)
+     pintar(t)      lo que se mueve en cada cuadro (vaivén, entrada)
+     salida         "portal" (crece hasta que su portal cubre la pantalla; portal() da el elemento y el rectángulo) o
+                    una función propia salida(u)
+     color          el color del plano de la salida «portal»
+   Una tercera variante se suma con su entrada en ARTE, su nombre en ARTES_OK y su zona .arte-<nombre> en la página dos. */
+var ARTE = {};
+
+/* ===== A · «La h es la puerta» ===== */
+var D_H = 1050;
+function hFijo(){ var f = $("num1").querySelectorAll(".fijo"); return f[f.length - 1]; }
+function progresoH(t){ var p = reducir ? 1 : clamp((t - E.pagDesde) / D_H); return E.pag === 2 ? p : 1 - p; }
+ARTE.h = {
+  color: "var(--apricot)",
+  medir: function(){
+    var caja = $("cajaH"), mk = $("marcaG"), h = hFijo();
+    /* la marca: 165 px de alto, o lo que deje su zona (8 px de aire arriba y abajo) */
+    var k = Math.max(2, Math.min(165, caja.clientHeight - 16) / 28);
+    mk.style.setProperty("--k", k.toFixed(3));
+    var trH = h.style.transform, trM = mk.style.transform; h.style.transform = ""; mk.style.transform = "";
+    var hr = h.getBoundingClientRect(), mr = mk.getBoundingClientRect();
+    /* la tinta de la «h» (no su caja de línea): se mide con la letra */
+    var fs = parseFloat(getComputedStyle($("num1")).fontSize), cv = document.createElement("canvas").getContext("2d");
+    cv.font = "700 " + fs + "px 'Plus Jakarta Sans'";
+    var mt = cv.measureText("h"), lh = 1.06 * fs, fa = mt.fontBoundingBoxAscent || .95 * fs, fd = mt.fontBoundingBoxDescent || .25 * fs;
+    var base = hr.top + (lh - (fa + fd)) / 2 + fa, alto = mt.actualBoundingBoxAscent || .74 * fs;
+    var izq = hr.left - (mt.actualBoundingBoxLeft || 0), der = hr.left + (mt.actualBoundingBoxRight || hr.width);
+    M.h = {cx:(izq + der) / 2, cy:base - alto / 2, alto:alto, ox:(izq + der) / 2 - hr.left, oy:base - alto / 2 - hr.top};
+    M.marca = {cx:mr.left + mr.width / 2, cy:mr.top + mr.height / 2, alto:mr.height};
+    h.style.transform = trH; mk.style.transform = trM;
+  },
+  pagina: function(t){
+    var P = progresoH(t), m = P * D_H, pu = $("pUno"), pd = $("pDos"), h = hFijo(), mk = $("marcaG");
+    $("pista").style.transform = "";
+    pu.classList.toggle("oculto", P >= 1); pd.classList.toggle("oculto", P <= 0);
+    /* página uno: todo menos la «h» se funde en 200 ms */
+    var f1 = 1 - clamp(m / 200);
+    [].forEach.call($("num1").children, function(c){ if (c !== h) c.style.opacity = f1 >= 1 ? "" : f1.toFixed(3); });
+    [pu.querySelector(".rotulo"), pu.querySelector(".monto"), pu.querySelector(".pie")].forEach(function(el){ el.style.opacity = f1 >= 1 ? "" : f1.toFixed(3); });
+    if (P <= 0){ h.style.transform = ""; h.style.opacity = ""; h.classList.remove("h-viaja"); mk.style.transform = ""; mk.style.opacity = ""; }
+    else {
+      /* la «h» viaja al centro de la zona de arte y crece mientras se funde con la marca (la misma de la barra) */
+      var e = suaveAmbos(clamp((m - 100) / 600)), dx = M.marca.cx - M.h.cx, dy = M.marca.cy - M.h.cy, sH = M.marca.alto / M.h.alto;
+      h.classList.add("h-viaja");
+      h.style.transformOrigin = M.h.ox.toFixed(2) + "px " + M.h.oy.toFixed(2) + "px";
+      h.style.transform = "translate(" + (dx * e).toFixed(2) + "px," + (dy * e).toFixed(2) + "px) scale(" + mezcla(1, sH, e).toFixed(4) + ")";
+      h.style.opacity = (1 - clamp((m - 300) / 300)).toFixed(3);
+      var om = clamp((m - 300) / 300);
+      mk.style.opacity = om >= 1 ? "" : om.toFixed(3);
+      mk.style.transform = e >= 1 ? "" : "translate(" + (-dx * (1 - e)).toFixed(2) + "px," + (-dy * (1 - e)).toFixed(2) + "px) scale(" + mezcla(1 / sH, 1, e).toFixed(4) + ")";
+    }
+    /* después llegan el bloque y «Entrar», escalonados */
+    ver(pd.querySelector(".bloque"), suaveFin(clamp((m - 650) / 300)), 16);
+    ver(pd.querySelector(".pie"), suaveFin(clamp((m - 750) / 300)), 16);
+  },
+  salida: "portal",
+  /* el portal: el bloque albaricoque de la marca */
+  portal: function(){ return {el:$("marcaG"), hueco:$("marcaPta")}; }
+};
+
+/* ===== B · «Lo que hay en casa» ===== */
+/* Composición en una caja de 400 × 300 (centro x, y; ancho w; giro r en grados). Ningún ancho pasa de un tercio del ancho
+   natural de su pieza. La perrita va adelante (encima y más abajo). Con pantallas de 700 px de alto o menos quedan tres. */
+var CASA = [
+  {p:"ventana",    x:205, y:70,  w:108, r:-2},
+  {p:"cuadro",     x:92,  y:120, w:84,  r:-8},
+  {p:"chorreador", x:322, y:58,  w:80,  r:6},
+  {p:"planta",     x:48,  y:240, w:80,  r:3},
+  {p:"perrita",    x:194, y:222, w:76,  r:-2, z:3},
+  {p:"mecedora",   x:318, y:214, w:104, r:5}
+];
+var CASA_POCAS = {ventana:[205, 70], perrita:[146, 222], mecedora:[268, 206]};
+var CASA_REF = [400, 300];
+var NAT8 = /*__NAT8__*/null;
+function vaivenCasa(p){ var hh = 0; for (var i = 0; i < p.length; i++) hh = (hh * 31 + p.charCodeAt(i)) | 0; var r = azar(hh); return {d:4600 + r() * 2600, d2:5200 + r() * 2400, f:r() * 6.28}; }
+function azar(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var PZ = [];
+ARTE.casa = {
+  armar: function(){
+    var caja = $("cajaCasa");
+    CASA.forEach(function(c, i){
+      var d = document.createElement("div"); d.className = "pz"; d.setAttribute("data-m", "arte-" + c.p);
+      if (c.z) d.style.zIndex = c.z;
+      var im = document.createElement("img"); im.alt = ""; im.decoding = "sync"; im.setAttribute("data-pieza", c.p);
+      im.src = "data:image/webp;base64," + WEBP.v8[c.p];
+      d.appendChild(im); caja.appendChild(d);
+      PZ.push({c:c, el:d, i:i, v:vaivenCasa(c.p)});
+    });
+  },
+  medir: function(){
+    var caja = $("cajaCasa"), W = caja.clientWidth, H = caja.clientHeight;
+    var pocas = $("pantalla").clientHeight <= 700;
+    var k = Math.min(1, W / CASA_REF[0], H / CASA_REF[1]), x0 = (W - CASA_REF[0] * k) / 2, y0 = (H - CASA_REF[1] * k) / 2;
+    PZ.forEach(function(z){
+      var c = z.c, pos = pocas ? CASA_POCAS[c.p] : [c.x, c.y];
+      z.ve = !!pos; z.el.style.display = z.ve ? "" : "none";
+      if (!z.ve) return;
+      var n = NAT8[c.p], w = c.w * k, h = w * n[1] / n[0];
+      z.w = w; z.h = h; z.cx = x0 + pos[0] * k; z.cy = y0 + pos[1] * k;
+      z.el.style.width = w.toFixed(2) + "px";
+      z.el.style.left = (z.cx - w / 2).toFixed(2) + "px"; z.el.style.top = (z.cy - h / 2).toFixed(2) + "px";
+    });
+  },
+  pintar: function(t){
+    var W = $("cajaCasa").clientWidth, pd = $("pDos");
+    /* cuánto le falta a la página dos para llegar a su lugar (el deslizamiento) */
+    var corre = E.pag === 2 && !pd.classList.contains("oculto") ? pd.getBoundingClientRect().left - pd.parentElement.parentElement.getBoundingClientRect().left : 0;
+    PZ.forEach(function(z, j){
+      if (!z.ve) return;
+      /* el vaivén de la primera pantalla, suave: ±4 px y ±1,5° */
+      var ty = reducir ? 0 : 4 * Math.sin(2 * Math.PI * t / z.v.d + z.v.f), rot = z.c.r + (reducir ? 0 : 1.5 * Math.sin(2 * Math.PI * t / z.v.d2 + z.v.f));
+      /* entrada: llegan desde su lado, escalonadas (lo contrario de la salida de la primera pantalla) */
+      var tx = 0;
+      if (!reducir && E.pag === 2){
+        /* esperan fuera de la pantalla mientras la página se desliza (se descuenta el deslizamiento: así ninguna pasa por
+           encima del número de la página uno) y entran cuando la página uno ya salió */
+        var e = suaveFin(clamp((t - E.pagDesde - (window.__SAB_ENTRADA ? 150 : 380) - z.i * 40) / 450));   /* __SAB_ENTRADA: solo el sabotaje FALLA=14 (la entrada de antes) */
+        tx = (z.cx < W / 2 ? -1 : 1) * innerWidth * (1 - e) - (window.__SAB_ENTRADA ? 0 : corre);
+      }
+      z.tx = tx; z.ty = ty; z.rot = rot;
+      z.el.style.transform = "translate(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px) rotate(" + rot.toFixed(3) + "deg)";
+    });
+  },
+  /* salida: la cámara avanza por en medio del grupo. Cada pieza crece hasta 3 veces y se va hacia afuera desde el centro del
+     grupo (en línea recta desde ese centro: así ninguna se cruza con otra) mientras se funde; Hoy crece de 0,96 a 1. */
+  preparar: function(){
+    /* el centro de la cámara: el hueco en medio del grupo (200, 150 de la caja de 400 × 300), no el promedio de las piezas
+       (la perrita queda casi en el promedio y no saldría de la pantalla) */
+    var vis = PZ.filter(function(z){ return z.ve; }), cr = $("cajaCasa").getBoundingClientRect();
+    var k = Math.min(1, cr.width / CASA_REF[0], cr.height / CASA_REF[1]);
+    var gx = cr.left + cr.width / 2, gy = cr.top + (cr.height - CASA_REF[1] * k) / 2 + 150 * k;
+    vis.forEach(function(z){ var r = z.el.getBoundingClientRect(); z.sx = r.left + r.width / 2; z.sy = r.top + r.height / 2; });
+    vis.forEach(function(z){ var dx = z.sx - gx, dy = z.sy - gy, l = Math.hypot(dx, dy) || 1; z.dir = l < 1 ? [0, -1] : [dx / l, dy / l]; z.t0 = {tx:z.tx, ty:z.ty, rot:z.rot}; });
+    E.grupo = [gx, gy];
+  },
+  /* Cuarta pasada. 0–140 ms: el mensaje, el botón, la barra y «‹ Atrás» se apagan; las piezas esperan quietas (ninguna toca
+     el mensaje mientras se ve). 140–600 ms: la cámara avanza; cada pieza crece hasta 3 veces y se aparta desde el centro del
+     grupo; se apagan de 300 a 540 ms. 560–1060 ms: Hoy (0,96 a 1), solo cuando ya no se ve ninguna pieza.
+     window.__SAB_CASA2: solo el sabotaje FALLA=15 (los tiempos de la tercera pasada). */
+  fundir: false,
+  salida: function(u){
+    var v = !!window.__SAB_CASA2;
+    var T = v ? {txt:220, mov:0, dmov:550, op0:100, dop:250, hoy:250, dhoy:400} : {txt:140, mov:140, dmov:460, op0:300, dop:240, hoy:560, dhoy:500};
+    var ft = (1 - clamp(u / T.txt)).toFixed(3);
+    document.querySelectorAll(FUNDIDOS).forEach(function(el){ el.style.opacity = ft; });
+    var e = acelera(clamp((u - T.mov) / T.dmov)), D = Math.hypot(innerWidth, innerHeight), op = 1 - clamp((u - T.op0) / T.dop);
+    PZ.forEach(function(z){
+      if (!z.ve || !z.dir) return;
+      var sign = window.__SAB_CASA && z.i === 0 ? -0.8 : 1;   /* solo el sabotaje FALLA=10: una pieza va hacia adentro */
+      var ox = z.dir[0] * D * e * sign, oy = z.dir[1] * D * e * sign;
+      z.el.style.transform = "translate(" + (z.t0.tx + ox).toFixed(2) + "px," + (z.t0.ty + oy).toFixed(2) + "px) rotate(" + z.t0.rot.toFixed(3) + "deg) scale(" + (1 + 2 * e).toFixed(4) + ")";
+      z.el.style.opacity = op <= 0 ? "0" : op.toFixed(3);
+    });
+    var hq = clamp((u - T.hoy) / T.dhoy), h = $("hoy");
+    h.style.opacity = hq.toFixed(3);
+    h.style.transform = "scale(" + (0.96 + 0.04 * suaveFin(hq)).toFixed(4) + ")";
+  },
+  limpiar: function(){ PZ.forEach(function(z){ z.el.style.opacity = ""; z.dir = null; }); },
+  /* con «reducir movimiento»: Hoy se funde encima, nada se mueve */
+  /* con «reducir movimiento»: la página (piezas y textos) se apaga en 150 ms y después Hoy se funde en 250; nada se mueve */
+  reducido: function(u){
+    var f = window.__SAB_CASA2 ? "" : (1 - clamp(u / 150)).toFixed(3);
+    document.querySelectorAll(FUNDIDOS).forEach(function(el){ el.style.opacity = f; });
+    PZ.forEach(function(z){ z.el.style.opacity = f; });
+    $("hoy").style.opacity = (window.__SAB_CASA2 ? clamp(u / 400) : clamp((u - 160) / 250)).toFixed(3);
+  }
+};
+window.__PZ = PZ;
+
+/* ===== «Luz al fondo» (arte=libre), del diseñador sin contexto: tal cual su especificación =====
+   Unidad u = lado de C1 ÷ 10 (26 px a 440); cada cuadrado dentro del anterior con inset 1,5u 1u 0,5u 1u. Punto de fuga en
+   (lado ÷ 2, 7,5u) de C1. Las escalas van en cada cuadrado, anidadas (como en CSS con divs anidados: se multiplican). */
+function bez(x1, y1, x2, y2){
+  return function(x){
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    var lo = 0, hi = 1, s = x;
+    for (var i = 0; i < 32; i++){ s = (lo + hi) / 2; var cx = 3 * x1 * s * (1 - s) * (1 - s) + 3 * x2 * s * s * (1 - s) + s * s * s; if (cx < x) lo = s; else hi = s; }
+    return 3 * y1 * s * (1 - s) * (1 - s) + 3 * y2 * s * s * (1 - s) + s * s * s;
+  };
+}
+var B_SALE = bez(.4, 0, 1, 1), B_LLEGA = bez(.16, 1, .3, 1), B_CRECE = bez(.5, 0, .75, 0);
+function rgbMezcla(a, b, p){ return "rgb(" + a.map(function(v, i){ return Math.round(v + (b[i] - v) * p); }).join(",") + ")"; }
+var LZ_C3 = [241, 179, 140], LZ_C4 = [248, 220, 200], LZ_HOY_NOCHE = [26, 30, 41];   /* el fondo de noche de Hoy (#1A1E29) */
+var LZ_D = 1100;
+ARTE.libre = {
+  fundir: false,
+  medir: function(){
+    var caja = $("cajaLibre"), W = caja.clientWidth, H = caja.clientHeight;
+    var L = Math.max(20, Math.min(260, Math.floor((H - 40) / 20) * 20)), u = L / 10;
+    root.classList.toggle("libre-tres", L < 120);
+    var c1 = $("lz1");
+    c1.style.width = L + "px"; c1.style.height = L + "px";
+    c1.style.left = ((W - L) / 2).toFixed(2) + "px"; c1.style.top = ((H - L) / 2).toFixed(2) + "px";
+    c1.style.setProperty("--u", u + "px");
+    /* origen de cada cuadrado: el punto de fuga en sus coordenadas */
+    $("lz1").style.transformOrigin = (L / 2) + "px " + (7.5 * u) + "px";
+    $("lz2").style.transformOrigin = (L / 2 - u) + "px " + (6 * u) + "px";
+    $("lz3").style.transformOrigin = (L / 2 - 2 * u) + "px " + (4.5 * u) + "px";
+    $("lz4").style.transformOrigin = (2 * u) + "px " + (3 * u) + "px";
+    M.lz = {L:L, u:u};
+  },
+  pagina: function(t){
+    var pu = $("pUno"), pd = $("pDos"), n1 = $("num1"), bl = pd.querySelector(".bloque"), nota = pd.querySelector(".nota"), pie = pd.querySelector(".pie");
+    $("pista").style.transform = "";
+    var dt = t - E.pagDesde;
+    var m = E.pag === 2 ? dt : LZ_D - dt;      /* «‹ Atrás» la deshace: la misma llegada, al revés */
+    if (E.pag !== 2 && m < 0) m = -1;
+    var c = [$("lz1"), $("lz2"), $("lz3"), $("lz4")];
+    if (reducir){
+      /* fundido de 200 ms, con C4 ya encendido y sin reposo */
+      var q = E.pag === 2 ? clamp(dt / 200) : 1 - clamp(dt / 200);
+      pu.style.opacity = q > 0 ? (1 - q).toFixed(3) : ""; pd.style.opacity = q < 1 ? q.toFixed(3) : "";
+      pu.classList.toggle("oculto", q >= 1); pd.classList.toggle("oculto", q <= 0);
+      c.forEach(function(e){ e.style.transform = ""; e.style.opacity = ""; });
+      c[3].style.backgroundColor = ""; n1.style.transform = "";
+      return;
+    }
+    pd.style.opacity = "";
+    /* 0–240 ms: sale la página uno (opacidad a 0, el número de 1 a 0,92) */
+    var q1 = B_SALE(clamp(m / 240));
+    pu.style.opacity = q1 > 0 ? (1 - q1).toFixed(3) : "";
+    n1.style.transform = q1 > 0 ? "scale(" + (1 - .08 * q1).toFixed(4) + ")" : "";
+    pu.classList.toggle("oculto", m >= 240); pd.classList.toggle("oculto", m < 160);
+    /* reposo desde 1100 ms: C2 hasta 1,012, C3 hasta 1,026, C4 hasta 1,045 (7 s, ida y vuelta); C1 quieto */
+    var rr = m >= LZ_D ? (1 - Math.cos(2 * Math.PI * (dt - LZ_D) / 14000)) / 2 : 0;
+    var REPOSO = [0, .012, .026, .045], LLEGA = [160, 250, 340];
+    for (var i = 0; i < 4; i++){
+      var s = 1 + REPOSO[i] * rr, op = 1;
+      if (i < 3){ var a = B_LLEGA(clamp((m - LLEGA[i]) / 520)); s *= 1.10 - .10 * a; op = a; }
+      c[i].style.transform = Math.abs(s - 1) < 1e-5 ? "" : "scale(" + s.toFixed(5) + ")";
+      c[i].style.opacity = op >= 1 ? "" : op.toFixed(3);
+    }
+    /* 620 ms: se enciende la luz (C4 de #F1B38C a #F8DCC8, 360 ms, ease-out) */
+    var luz = suaveFin(clamp((m - 620) / 360));
+    c[3].style.backgroundColor = luz >= 1 ? "" : rgbMezcla(LZ_C3, LZ_C4, luz);
+    /* textos: 480 ms el primero (con su bloque), 560 ms el segundo, 640 ms el botón (sube 16 px, 420 ms) */
+    function llega(el, desde){ var a = B_LLEGA(clamp((m - desde) / 420)); el.style.opacity = a >= 1 ? "" : a.toFixed(3); el.style.transform = a >= 1 ? "" : "translateY(" + (16 * (1 - a)).toFixed(2) + "px)"; el.classList.toggle("oculto", a <= 0); }
+    llega(bl, 480); llega(nota, 560); llega(pie, 640);
+  },
+  preparar: function(){
+    var c1 = $("lz1").getBoundingClientRect(), c4 = $("lz4").getBoundingClientRect();
+    E.lz = {c1:c1, c4:c4, s:[1, 2, 3].map(function(i){ return $("lz" + (i + 1)).style.transform; })};
+  },
+  salida: function(u){
+    var pd = $("pDos"), Z = E.lz, h = $("hoy");
+    /* 0–160 ms: textos y botón bajan 20 px y se apagan */
+    var a = B_SALE(clamp(u / 160));
+    [pd.querySelector(".bloque"), pd.querySelector(".pie")].forEach(function(el){ el.style.opacity = (1 - a).toFixed(3); el.style.transform = "translateY(" + (20 * a).toFixed(2) + "px)"; });
+    /* el reposo se corta: cada cuadrado se queda como estaba */
+    [2, 3, 4].forEach(function(i, j){ $("lz" + i).style.transform = Z.s[j]; });
+    /* 0–820 ms: crece el grupo con el origen en el centro de C4, que viaja al centro de la pantalla */
+    var e = B_CRECE(clamp(u / 820)), sF = 1.04 * Math.max(innerHeight, innerWidth) / Z.c4.width, s = 1 + (sF - 1) * e;
+    var cx = Z.c4.left + Z.c4.width / 2, cy = Z.c4.top + Z.c4.height / 2, c1 = $("lz1");
+    if (window.__SAB_LIBRE) s = 1 + (sF * .5 - 1) * e;    /* solo el sabotaje FALLA=11: el grupo no llega a llenar */
+    c1.style.transformOrigin = (cx - Z.c1.left).toFixed(2) + "px " + (cy - Z.c1.top).toFixed(2) + "px";
+    c1.style.transform = "translate(" + ((innerWidth / 2 - cx) * e).toFixed(2) + "px," + ((innerHeight / 2 - cy) * e).toFixed(2) + "px) scale(" + s.toFixed(4) + ")";
+    c1.style.opacity = "";
+    /* de noche, entre 560 y 820 ms C4 pasa al fondo de noche de Hoy, para llenar ya oscuro */
+    $("lz4").style.backgroundColor = S.tema === "noche" ? rgbMezcla(LZ_C4, LZ_HOY_NOCHE, clamp((u - 560) / 260)) : "";
+    /* 820–1100 ms: Hoy encima (opacidad 0 a 1, escala 1,03 a 1) */
+    var hq = B_LLEGA(clamp((u - 820) / 280));
+    h.style.opacity = hq.toFixed(3); h.style.transform = "scale(" + (1.03 - .03 * hq).toFixed(4) + ")";
+  },
+  limpiar: function(){
+    var c1 = $("lz1"); c1.style.transformOrigin = M.lz ? (M.lz.L / 2) + "px " + (7.5 * M.lz.u) + "px" : ""; c1.style.transform = "";
+    $("lz4").style.backgroundColor = "";
+    var pd = $("pDos"); [pd.querySelector(".bloque"), pd.querySelector(".pie")].forEach(function(el){ el.style.opacity = ""; el.style.transform = ""; });
+  },
+  /* «Entrar» con «reducir movimiento»: fundido directo a Hoy en 200 ms */
+  reducido: function(u){ $("hoy").style.opacity = clamp(u / 200).toFixed(3); }
+};
+
+/* ---------- Línea de tiempo de cada opción (ms) ---------- */
+var INICIO_RUEDO = 150;
+function finTiempos(){ return finRuedo(INICIO_RUEDO) + 350 + 1100; }
+var P_SALE = 300, D_SALE = 950;        /* «Las horas salen de la puerta» */
+function finPuerta(){ return P_SALE + D_SALE + 300 + 400; }
+function finIntro(){ return S.o === "tiempos" ? finTiempos() : S.o === "puerta" ? finPuerta() : finRuedo(INICIO_RUEDO); }
+window.__finIntro = finIntro;
+
+function ver(el, p, dy){
+  el.style.opacity = p >= 1 ? "" : p.toFixed(3);
+  /* escondido no se corre (si no, el medio se podría deslizar); al aparecer sube desde dy */
+  el.style.transform = p >= 1 || p <= 0 || !dy ? "" : "translateY(" + ((1 - p) * dy).toFixed(2) + "px)";
+  el.classList.toggle("oculto", p <= 0);
+}
+var AMP = 4, PERIODO = 6400;        /* vaivén de la puerta: ±4 px, 6,4 s */
+window.__amp = AMP;
+function pintar(){
+  var t = ahora(), ti = reducir ? 1e9 : t + E.adelanto;
+  /* vaivén suave de la puerta (nada más se mueve en reposo) */
+  var vy = reducir ? 0 : AMP * Math.sin(2 * Math.PI * t / PERIODO);
+  document.querySelectorAll("img.puerta").forEach(function(im){ im.style.transform = vy ? "translateY(" + vy.toFixed(2) + "px)" : ""; });
+
+  if (S.o === "dos"){
+    pintarCarretes(ti, INICIO_RUEDO);
+    if (ARTE[S.arte] && ARTE[S.arte].pagina) ARTE[S.arte].pagina(t);   /* «La h es la puerta»: sin deslizamiento */
+    else {
+    var p = reducir ? 1 : suaveAmbos(clamp((t - E.pagDesde) / 420));
+    var x = mezcla(E.pagDe - 1, E.pag - 1, p) * -100;
+    $("pista").style.transform = x ? "translateX(" + x.toFixed(3) + "%)" : "";
+    $("pUno").classList.toggle("oculto", x <= -99.99);
+    $("pDos").classList.toggle("oculto", x >= -0.01);
+    }
+    if (ARTE[S.arte] && ARTE[S.arte].pintar) ARTE[S.arte].pintar(t);
+  }
+  if (S.o === "tiempos"){
+    pintarCarretes(ti, INICIO_RUEDO);
+    var m0 = finRuedo(INICIO_RUEDO) + 350;           /* termina de rodar + una pausa corta */
+    var qg = suaveAmbos(clamp((ti - m0) / 700));
+    $("grupoU").style.transform = qg >= 1 ? "" : "translateY(" + (M.dyGrupo * (1 - qg)).toFixed(2) + "px)";
+    ver($("cajaU"), suaveFin(clamp((ti - m0 - 200) / 600)), 16);
+    ver($("bloqueU"), suaveFin(clamp((ti - m0 - 350) / 600)), 20);
+    ver($("pieU"), suaveFin(clamp((ti - m0 - 500) / 600)), 20);
+    root.classList.toggle("intro", ti < finTiempos());
+  }
+  if (S.o === "puerta"){
+    pintarCarretes(ti, P_SALE);
+    var qs = clamp((ti - P_SALE) / D_SALE), e = suaveFin(qs), n = $("numU");
+    var nv = $("numV"), cv = $("capaVano");
+    if (qs >= 1){ n.style.transform = ""; n.style.opacity = ""; n.style.clipPath = ""; n.style.visibility = ""; cv.style.display = ""; }
+    else {
+      var s = mezcla(M.s0, 1, e), dx = (M.vano.x - M.num.x) * (1 - e), dy = (M.vano.y + vy - M.num.y) * (1 - e);
+      var tr = "translate(" + dx.toFixed(2) + "px," + dy.toFixed(2) + "px) scale(" + s.toFixed(4) + ")", op = clamp(ti / 250).toFixed(3);
+      n.style.transform = tr; n.style.opacity = op;
+      /* El color sale de la geometría, sin mezclas: adentro del vano se ve la copia en tinta (recortada al vano, sobre
+         celeste); debajo de toda la pieza se ve el número en el color del texto (recortado a lo de abajo, sobre el fondo).
+         Entre el borde de abajo del vano y el pie de la pieza (el umbral, unos 26 px) no se ve ninguno: pasa por detrás. */
+      var im = rectSinMover($("imgU")), y0 = im.bottom + vy, alto = M.num.h * s, arriba = M.num.y + dy - alto / 2;
+      var corte = clamp((y0 - arriba) / alto) * M.num.h;
+      /* del todo arriba del pie de la pieza: no se pinta nada (sin la fila de 1 px que deja el borde del recorte) */
+      n.style.clipPath = corte >= M.num.h - 0.5 ? "inset(0 0 100% 0)" : "inset(" + corte.toFixed(2) + "px -40px -40px -40px)";
+      n.style.visibility = corte >= M.num.h - 0.5 ? "hidden" : "";
+      cv.style.display = "block";
+      var x0 = im.left + im.width * VI.x0, x1 = im.left + im.width * VI.x1, v0 = im.top + vy + im.height * VI.y0, v1 = im.top + vy + im.height * VI.y1;
+      cv.style.clipPath = "inset(" + v0.toFixed(2) + "px " + (innerWidth - x1).toFixed(2) + "px " + (innerHeight - v1).toFixed(2) + "px " + x0.toFixed(2) + "px)";
+      nv.style.left = M.num.l + "px"; nv.style.top = M.num.t + "px"; nv.style.width = M.num.w + "px";
+      nv.style.fontSize = n.style.fontSize; nv.style.transform = tr; nv.style.opacity = op;
+    }
+    var f0 = P_SALE + D_SALE;
+    ver($("rotU"), suaveFin(clamp((ti - f0 + 100) / 350)), 8);
+    ver($("monU"), suaveFin(clamp((ti - f0) / 350)), 8);
+    ver($("bloqueU"), suaveFin(clamp((ti - f0 - 150) / 400)), 16);
+    ver($("pieU"), suaveFin(clamp((ti - f0 - 300) / 400)), 16);
+    root.classList.toggle("intro", ti < finPuerta());
+  }
+  pintarSalida(t);
+}
+
+/* ---------- La salida al tocar «Entrar» (igual en las tres) ----------
+   0–220 ms: todo menos la puerta se funde a 0.
+   0–650 ms: la puerta ENTERA (una copia de la misma imagen, fuera del medio) crece con el origen en el centro del vano y se
+     traslada para que ese centro llegue al centro de la pantalla, hasta que el vano la cubre (escala = máx(ancho ÷ ancho del
+     vano, alto ÷ alto del vano) × 1,08). Curva suave (arranca lento, acelera; frena al final, ya bajo el celeste).
+   500–650 ms: el plano celeste, siempre a pantalla completa, se funde (tapa el arte ampliado).
+   650–1050 ms: Hoy se funde sobre el celeste.
+   2500–2800 ms: la maqueta vuelve, con un fundido de 300 ms.
+   Reducir movimiento: el celeste se funde en 300 ms y Hoy en 400; nada crece. */
+var D_CRECE = 650, D_FUNDE = 150, D_TEXTO = 220, D_HOY = 400, VUELTA = 2500, D_VUELTA = 300;
+var FUNDIDOS = ".barra, .atras, .pag .grupo, .pag .bloque, .pag .pie";
+/* window.__SAB_SALIDA: solo para el sabotaje FALLA=4 de medir.js (nunca se pone en uso normal) */
+function vyDe(im){ return parseFloat((im.style.transform.match(/translateY\(([-\d.]+)px/) || [0, 0])[1]) || 0; }
+function entrar(){
+  if (E.te !== null && !window.__SAB_SALIDA) return;     /* un segundo toque durante la salida no hace nada */
+  E.toques++;
+  E.te = ahora();
+  var A = arteSale();
+  if (A){
+    /* «Dos páginas» con otro arte: su salida (portal o propia) */
+    if (A.salida === "portal"){
+      var pt = A.portal(), el = pt.el; el.style.transform = ""; el.style.transformOrigin = "";
+      var r0 = el.getBoundingClientRect(), hr = pt.hueco.getBoundingClientRect();
+      E.portal = {el:el, l:r0.left, t:r0.top, w:r0.width, h:r0.height, x0:(hr.left - r0.left) / r0.width, x1:(hr.right - r0.left) / r0.width, y0:(hr.top - r0.top) / r0.height, y1:(hr.bottom - r0.top) / r0.height};
+      $("panel").style.background = A.color;
+    } else if (A.preparar) A.preparar();
+  } else {
+  var im = puertaActiva(), r = rectSinMover(im), cp = $("copiaPuerta");
+  E.copia = {l:r.left, t:r.top + vyDe(im), w:r.width, h:r.height};
+  cp.src = im.src;
+  cp.style.left = E.copia.l + "px"; cp.style.top = E.copia.t + "px"; cp.style.width = E.copia.w + "px"; cp.style.height = E.copia.h + "px";
+  }
+  root.classList.add("saliendo");
+  if (fijo === null) bucle();
+  pintar();
+}
+/* el arte de la página dos que sale (null: la puerta de siempre) */
+function arteSale(){ return S.o === "dos" && S.arte !== "puerta" ? ARTE[S.arte] : null; }
+function limpiarSalida(){
+  E.te = null; root.classList.remove("saliendo");
+  $("panel").style.opacity = ""; $("hoy").style.opacity = ""; $("panel").style.background = ""; $("hoy").style.transform = "";
+  var A = arteSale();
+  if (A){ if (A.limpiar) A.limpiar(); if (E.portal){ E.portal.el.style.transform = ""; E.portal.el.style.transformOrigin = ""; E.portal = null; } }
+  var cp = $("copiaPuerta"); cp.style.display = ""; cp.style.transform = "";
+  document.querySelectorAll(FUNDIDOS).forEach(function(e){ e.style.opacity = ""; });
+  document.querySelectorAll("img.puerta").forEach(function(im){ im.style.visibility = ""; });
+}
+function pintarSalida(t){
+  if (E.te === null) return;
+  var u = t - E.te;
+  if (u >= VUELTA + D_VUELTA || u < 0){ limpiarSalida(); pintar(); return; }
+  var pn = $("panel"), h = $("hoy"), cp = $("copiaPuerta"), im = puertaActiva(), sab = !!window.__SAB_SALIDA;
+  var fund = document.querySelectorAll(FUNDIDOS);
+  var A = arteSale();
+  if (u >= VUELTA){
+    /* la vuelta: la pantalla ya está debajo como antes del toque; el celeste y Hoy se van en 300 ms */
+    if (A){ if (A.limpiar) A.limpiar(); if (E.portal){ E.portal.el.style.transform = ""; } $("hoy").style.transform = ""; }
+    fund.forEach(function(e){ e.style.opacity = ""; });
+    im.style.visibility = ""; cp.style.display = "";
+    var k = (1 - clamp((u - VUELTA) / D_VUELTA)).toFixed(3);
+    pn.style.opacity = A && A.salida !== "portal" ? "0" : k; h.style.opacity = k;   /* casa y libre no usan el plano */
+    return;
+  }
+  if (reducir && A){
+    if (sab && E.portal) E.portal.el.style.transform = "scale(1.5)";
+    if (sab && S.arte === "casa") PZ.forEach(function(z){ z.el.style.transform = "scale(1.5)"; });
+    if (sab && S.arte === "libre") $("lz1").style.transform = "scale(1.5)";
+    if (A.reducido) A.reducido(u); else { pn.style.opacity = clamp(u / 300).toFixed(3); h.style.opacity = clamp((u - 300) / 400).toFixed(3); }
+    return;
+  }
+  if (A){
+    if (!sab && A.fundir !== false) fund.forEach(function(e){ e.style.opacity = (1 - clamp(u / D_TEXTO)).toFixed(3); });
+    if (A.salida === "portal") salidaPortal(u); else A.salida(u);
+    return;
+  }
+  if (reducir){
+    if (sab){ cp.style.display = "block"; cp.style.transform = "scale(1.5)"; }
+    pn.style.opacity = clamp(u / 300).toFixed(3);
+    h.style.opacity = clamp((u - 300) / 400).toFixed(3);
+    return;
+  }
+  if (!sab) fund.forEach(function(e){ e.style.opacity = (1 - clamp(u / D_TEXTO)).toFixed(3); });
+  im.style.visibility = "hidden"; cp.style.display = "block";
+  var C = E.copia, e = suaveAmbos(clamp(u / D_CRECE));
+  var cx = C.l + C.w * (VI.x0 + VI.x1) / 2, cy = C.t + C.h * (VI.y0 + VI.y1) / 2;
+  var sMax = Math.max(innerWidth / (C.w * (VI.x1 - VI.x0)), innerHeight / (C.h * (VI.y1 - VI.y0))) * 1.08;
+  var s = 1 + (sMax - 1) * e, tx = (innerWidth / 2 - cx) * e, ty = (innerHeight / 2 - cy) * e;
+  cp.style.transformOrigin = (cx - C.l).toFixed(2) + "px " + (cy - C.t).toFixed(2) + "px";
+  cp.style.transform = "translate(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px) scale(" + s.toFixed(4) + ")";
+  pn.style.opacity = (sab ? clamp(u / 300) : clamp((u - (D_CRECE - D_FUNDE)) / D_FUNDE)).toFixed(3);
+  h.style.opacity = clamp((u - D_CRECE) / D_HOY).toFixed(3);
+}
+
+/* Salida «portal» (A y una tercera): todo lo demás ya se fundió; el arte crece con el origen en el centro de su portal, que
+   viaja al centro de la pantalla, hasta que el portal la cubre (× 1,08); el plano de su color, a pantalla completa, se funde
+   en los últimos 150 ms; después Hoy. window.__SAB_PORTAL: solo el sabotaje FALLA=9 (el plano desde el toque). */
+function salidaPortal(u){
+  var P = E.portal, el = P.el, pn = $("panel"), h = $("hoy");
+  var cx = P.l + P.w * (P.x0 + P.x1) / 2, cy = P.t + P.h * (P.y0 + P.y1) / 2;
+  var sMax = Math.max(innerWidth / (P.w * (P.x1 - P.x0)), innerHeight / (P.h * (P.y1 - P.y0))) * 1.08;
+  var e = suaveAmbos(clamp(u / D_CRECE)), s = 1 + (sMax - 1) * e;
+  el.style.transformOrigin = (cx - P.l).toFixed(2) + "px " + (cy - P.t).toFixed(2) + "px";
+  el.style.transform = "translate(" + ((innerWidth / 2 - cx) * e).toFixed(2) + "px," + ((innerHeight / 2 - cy) * e).toFixed(2) + "px) scale(" + s.toFixed(4) + ")";
+  pn.style.opacity = (window.__SAB_PORTAL ? clamp(u / 300) : clamp((u - (D_CRECE - D_FUNDE)) / D_FUNDE)).toFixed(3);
+  h.style.opacity = clamp((u - D_CRECE) / D_HOY).toFixed(3);
+}
+
+/* ---------- Toques ---------- */
+document.querySelectorAll(".b-entrar").forEach(function(b){ b.addEventListener("click", entrar); });
+/* «Siguiente» mientras el número rueda solo lo deja en su cifra final; el toque siguiente avanza.
+   window.__SAB_SIG: solo para el sabotaje FALLA=6 de medir.js */
+$("bSig").addEventListener("click", function(){
+  if (E.pag === 2) return;
+  var fin = finRuedo(INICIO_RUEDO);
+  if (!reducir && !window.__SAB_SIG && ahora() + E.adelanto < fin){ E.adelanto = fin - ahora(); arrancar(); return; }
+  E.pagDe = 1; E.pag = 2; E.pagDesde = ahora(); arrancar(); });
+$("bAtras").addEventListener("click", function(){ if (window.__SAB_ATRAS) return; /* solo el sabotaje FALLA=12 */ if (S.o === "dos" && E.pag === 2){ E.pagDe = 2; E.pag = 1; E.pagDesde = ahora(); arrancar(); } });
+$("bTema").addEventListener("click", function(){ S.tema = S.tema === "dia" ? "noche" : "dia"; root.setAttribute("data-tema", S.tema); pintarHoy(); textos(); ajustar(); pintar(); });
+$("bIdioma").addEventListener("click", function(){ S.idioma = S.idioma === "es" ? "en" : "es"; root.setAttribute("data-idioma", S.idioma); textos(); ajustar(); pintar(); });
+/* En «dos tiempos» y «la puerta», tocar antes de que termine salta al estado final */
+$("escenario").addEventListener("pointerdown", function(){
+  if (S.o === "dos" || E.te !== null) return;
+  var ti = ahora() + E.adelanto;
+  if (ti < finIntro()){ E.adelanto = finIntro() - ahora(); pintar(); }
+});
+function pintarHoy(){ $("hoy").style.backgroundImage = "url(data:image/webp;base64," + (S.tema === "dia" ? WEBP.hoyDia : WEBP.hoyNoche) + ")"; }
+
+var corriendo = false;
+function bucle(){ if (corriendo) return; corriendo = true; requestAnimationFrame(function paso(){ pintar(); if (fijo === null) requestAnimationFrame(paso); else corriendo = false; }); }
+function arrancar(){ if (fijo === null) bucle(); else pintar(); }
+window.__tiempo = function(ms){ fijo = ms; pintar(); };
+addEventListener("resize", function(){ ajustar(); pintar(); });
+
+/* ---------- Arranque ---------- */
+document.querySelectorAll("img.puerta").forEach(function(im){ im.src = "data:image/webp;base64," + WEBP.puerta; });
+pintarHoy();
+Object.keys(ARTE).forEach(function(k){ if (ARTE[k].armar) ARTE[k].armar(); });
+textos();
+if (S.o === "dos" && q.get("pag") === "2"){ E.pag = 2; E.pagDe = 2; }
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){
+  return Promise.all([].map.call(document.querySelectorAll("img.puerta"), function(im){ return im.decode ? im.decode().catch(function(){}) : 0; }));
+}).then(function(){
+  ajustar();
+  if (PAUSA){
+    var tq = q.get("t");
+    if (S.o === "tiempos" && tq === "1") fijo = finRuedo(INICIO_RUEDO) + 100;
+    else fijo = finIntro() + 400;
+  }
+  base = performance.now();
+  pintar();
+  if (fijo === null) bucle();
+  root.setAttribute("data-listo", "");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+antes-440-dia [ 0, 0, 440, 751 ] [ 0, 0, 440, 1299 ] errores 0
+vidrio-solo-estilo-440-dia [ 0, 0, 440, 725 ] [ 0, 0, 440, 1261 ] errores 0
+vidrio-agrupado-440-dia [ 0, 0, 440, 1327 ] [ 0, 0, 440, 750 ] errores 0
+antes-440-noche [ 0, 0, 440, 751 ] [ 0, 0, 440, 1299 ] errores 0
+vidrio-solo-estilo-440-noche [ 0, 0, 440, 725 ] [ 0, 0, 440, 1261 ] errores 0
+vidrio-agrupado-440-noche [ 0, 0, 440, 1327 ] [ 0, 0, 440, 750 ] errores 0
+antes-320-dia [ 0, 0, 320, 789 ] [ 0, 0, 320, 1476 ] errores 0
+vidrio-solo-estilo-320-dia [ 0, 0, 320, 769 ] [ 0, 0, 320, 1370 ] errores 0
+vidrio-agrupado-320-dia [ 0, 0, 320, 1371 ] [ 0, 0, 320, 826 ] errores 0
+antes-320-noche [ 0, 0, 320, 789 ] [ 0, 0, 320, 1476 ] errores 0
+vidrio-solo-estilo-320-noche [ 0, 0, 320, 769 ] [ 0, 0, 320, 1370 ] errores 0
+vidrio-agrupado-320-noche [ 0, 0, 320, 1371 ] [ 0, 0, 320, 826 ] errores 0
+salida 0

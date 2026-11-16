@@ -1,0 +1,86 @@
+{
+ "camino-base-440-dark": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 4.55,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.77,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 5.52,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 7.26,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 7.49,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 7.74,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 8.0,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 7.53,
+   "pasa": true
+  }
+ ],
+ "camino-base-440-light": [
+  {
+   "que": "punto Tarjeta",
+   "ratio": 3.69,
+   "pasa": true
+  },
+  {
+   "que": "punto Préstamo Popular",
+   "ratio": 4.01,
+   "pasa": true
+  },
+  {
+   "que": "punto Carro",
+   "ratio": 3.5,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 0",
+   "ratio": 6.54,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 1",
+   "ratio": 6.58,
+   "pasa": true
+  },
+  {
+   "que": "línea suave 2",
+   "ratio": 6.63,
+   "pasa": true
+  },
+  {
+   "que": "marca: tallo",
+   "ratio": 6.67,
+   "pasa": true
+  },
+  {
+   "que": "marca: puerta",
+   "ratio": 4.05,
+   "pasa": true
+  }
+ ]
+}

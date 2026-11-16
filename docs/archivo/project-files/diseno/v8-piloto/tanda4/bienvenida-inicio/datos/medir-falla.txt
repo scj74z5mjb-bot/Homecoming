@@ -1,0 +1,57 @@
+puerta 320×568 light: la página mide 616 de ancho ; bajada: se sale de lado (16 a 616) ; otro: toque de 288×30
+hoja 320×568 light: bajada: se sale de lado (16 a 616) ; otro: toque de 288×30
+bloques 320×568 light: bajada: se sale de lado (16 a 616) ; otro: toque de 288×30
+puerta 360×780 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 320×30
+hoja 360×780 light: bajada: se sale de lado (20 a 620) ; otro: toque de 320×30
+bloques 360×780 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 320×30
+puerta 375×667 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 335×30
+hoja 375×667 light: bajada: se sale de lado (20 a 620) ; otro: toque de 335×30
+bloques 375×667 light: bajada: se sale de lado (20 a 620) ; otro: toque de 335×30
+puerta 390×844 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 350×30
+hoja 390×844 light: bajada: se sale de lado (20 a 620) ; otro: toque de 350×30
+bloques 390×844 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 350×30
+puerta 393×852 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 353×30
+hoja 393×852 light: bajada: se sale de lado (20 a 620) ; otro: toque de 353×30
+bloques 393×852 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 353×30
+puerta 402×874 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 362×30
+hoja 402×874 light: bajada: se sale de lado (20 a 620) ; otro: toque de 362×30
+bloques 402×874 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 362×30
+puerta 414×896 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 374×30
+hoja 414×896 light: bajada: se sale de lado (20 a 620) ; otro: toque de 374×30
+bloques 414×896 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 374×30
+puerta 430×932 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 390×30
+hoja 430×932 light: bajada: se sale de lado (20 a 620) ; otro: toque de 390×30
+bloques 430×932 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 390×30
+puerta 440×956 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 400×30
+hoja 440×956 light: bajada: se sale de lado (20 a 620) ; otro: toque de 400×30
+bloques 440×956 light: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 400×30
+puerta 320×568 dark: la página mide 616 de ancho ; bajada: se sale de lado (16 a 616) ; otro: toque de 288×30
+hoja 320×568 dark: bajada: se sale de lado (16 a 616) ; otro: toque de 288×30
+bloques 320×568 dark: bajada: se sale de lado (16 a 616) ; otro: toque de 288×30
+puerta 360×780 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 320×30
+hoja 360×780 dark: bajada: se sale de lado (20 a 620) ; otro: toque de 320×30
+bloques 360×780 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 320×30
+puerta 375×667 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 335×30
+hoja 375×667 dark: bajada: se sale de lado (20 a 620) ; otro: toque de 335×30
+bloques 375×667 dark: bajada: se sale de lado (20 a 620) ; otro: toque de 335×30
+puerta 390×844 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 350×30
+hoja 390×844 dark: bajada: se sale de lado (20 a 620) ; otro: toque de 350×30
+bloques 390×844 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 350×30
+puerta 393×852 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 353×30
+hoja 393×852 dark: bajada: se sale de lado (20 a 620) ; otro: toque de 353×30
+bloques 393×852 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 353×30
+puerta 402×874 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 362×30
+hoja 402×874 dark: bajada: se sale de lado (20 a 620) ; otro: toque de 362×30
+bloques 402×874 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 362×30
+puerta 414×896 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 374×30
+hoja 414×896 dark: bajada: se sale de lado (20 a 620) ; otro: toque de 374×30
+bloques 414×896 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 374×30
+puerta 430×932 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 390×30
+hoja 430×932 dark: bajada: se sale de lado (20 a 620) ; otro: toque de 390×30
+bloques 430×932 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 390×30
+puerta 440×956 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 400×30
+hoja 440×956 dark: bajada: se sale de lado (20 a 620) ; otro: toque de 400×30
+bloques 440×956 dark: la página mide 620 de ancho ; bajada: se sale de lado (20 a 620) ; otro: toque de 400×30
+0 de 54 casos sin fallas · con fallas por opción: {"puerta":18,"hoja":18,"bloques":18}
+FALLA
+exit 1

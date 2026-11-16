@@ -1,0 +1,28 @@
+{
+ "full-cuotas|app|dia": {
+  "nombre": "Tus cuotas (cards)",
+  "camino": "ejemplo «cuotas» · Deudas › «Tus cuotas»",
+  "datos": "cuotas",
+  "zona": "#sheet.open",
+  "modo": "app",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ },
+ "full-cuotas|final|dia": {
+  "nombre": "Tus cuotas (cards)",
+  "camino": "ejemplo «cuotas» · Deudas › «Tus cuotas»",
+  "datos": "cuotas",
+  "zona": "#sheet.open",
+  "modo": "final",
+  "tema": "dia",
+  "err": null,
+  "renglones": [],
+  "n": 0,
+  "dibujos": [],
+  "errores": []
+ }
+}

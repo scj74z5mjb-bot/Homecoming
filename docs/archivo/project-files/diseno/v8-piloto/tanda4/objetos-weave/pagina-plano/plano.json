@@ -1,0 +1,94 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/plano/pag/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "objetos-planos-v8.html",
+ "title": "Objetos planos v8",
+ "h1": "Objetos planos para la bienvenida",
+ "intro": [
+  "Segunda ronda en Weave. Son los mismos seis objetos del «Juego suave», ahora planos.",
+  "Hay dos versiones. Falta que escojás una."
+ ],
+ "secciones": [
+  {
+   "h": "Los tres juegos, lado a lado",
+   "p": "A la izquierda, el «Juego suave» que escogiste. Al centro y a la derecha, las dos versiones planas.",
+   "imgs": [
+    [
+     "p-0-comparar.png",
+     "Tres columnas sobre fondo de noche. «Juego suave»: los objetos con banda de luz y volumen. «Juego plano»: los mismos objetos de frente y con colores lisos. «Juego plano con una capa»: planos, con un borde más oscuro a un lado",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "«Juego plano»",
+   "p": "Colores lisos, sin luz, sin sombra y sin grosor. Cinco objetos van de frente. El chanchito va de lado.",
+   "imgs": [
+    [
+     "p-1-plano.png",
+     "«Juego plano» de noche y de día: una puerta albaricoque cerrada, una llave crema, un reloj celeste, una moneda redonda con un círculo, un chanchito durazno y una casita crema con techo celeste",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: es el más plano de los tres. Es el que más se parece a la estrella de Cushion, que es de un solo tono.",
+    "A favor, opinión mía: la moneda redonda con su círculo se entiende sola. No lo probé con nadie.",
+    "En contra: la puerta vino cerrada. El pedido decía entreabierta y el modelo no lo cumplió. Otra corrida puede traerla entreabierta.",
+    "En contra, opinión mía: es el más simple. Puede parecer un juego de íconos."
+   ]
+  },
+  {
+   "h": "«Juego plano con una capa»",
+   "p": "Plano, con un borde más oscuro a un lado, como un papel recortado puesto encima de otro. Lo traen cinco de los seis objetos. El chanchito no.",
+   "imgs": [
+    [
+     "p-2-capa.png",
+     "«Juego plano con una capa» de noche y de día: una puerta albaricoque entreabierta, una llave crema, un reloj celeste, una moneda inclinada, un chanchito durazno y una casita crema con techo celeste",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: la puerta vino entreabierta, como en el «Juego suave».",
+    "A favor: el borde da un poco de profundidad sin brillos.",
+    "En contra: ese borde da grosor. Cushion no lo usa: su candado lleva una banda clara y su estrella es lisa.",
+    "En contra: la moneda vino inclinada. El pedido decía de frente."
+   ]
+  },
+  {
+   "h": "Lo que tienen los dos",
+   "imgs": [],
+   "lista": [
+    "Ya no traen la banda de luz del «Juego suave». Ojo: el candado de Cushion sí lleva una banda clara, de borde duro. Si la querés, se pide.",
+    "Son los mismos seis objetos. Los colores son los de antes, más un albaricoque más oscuro en la puerta y en la moneda.",
+    "Ninguno tiene cara. El chanchito solo lleva un punto por ojo.",
+    "Sirven sobre fondo oscuro o índigo. Sobre crema casi no se ven la llave, el aro del reloj ni la pared de la casita. Lo vi en una prueba que no va en esta página."
+   ],
+   "p": "El pedido es el mismo, salvo el borde. El resultado cambió en más cosas: la puerta y la moneda."
+  },
+  {
+   "h": "Mi recomendación",
+   "p": "«Juego plano».",
+   "imgs": [],
+   "lista": [
+    "Es lo que pediste: plano. De los dos, es el más cercano a Cushion.",
+    "Le pediría a Weave la puerta entreabierta. Es una corrida más, de unos 11 créditos.",
+    "Mi duda, y es opinión: el «Juego plano con una capa» se ve con más cuerpo. Si te gusta más, también sirve."
+   ]
+  },
+  {
+   "h": "Cómo se hizo y qué falta",
+   "imgs": [],
+   "lista": [
+    "Weave, modelo GPT Image 2.6: dos corridas, 22 créditos. La herramienta dijo que quedan unos 391. El pedido exacto está en tanda4/objetos-weave/PEDIDO.md.",
+    "No usé ninguna imagen de referencia. El estilo va descrito con palabras.",
+    "El código recortó las piezas y las achicó. No dibujó nada.",
+    "La prueba de movimiento es una página aparte, no la app. La vi a 440 y a 320 px. La pantalla de muestra mide 360 px de ancho como máximo: en tu teléfono la pantalla real es más ancha.",
+    "Falta: armar las cuatro opciones de la primera pantalla con el juego que escojás.",
+    "Pasó por una revisión independiente. Halló que yo decía que el borde se parecía al candado y a la estrella de Cushion, y no es cierto. También que la comparación se inclinaba hacia el «Juego plano con una capa». Lo corregí y cambié mi recomendación.",
+    "Skills: artifact-design (esta página) y design-critique (a favor y en contra).",
+    "No comprobado en iPhone, en Safari ni en el visor de claude.ai. Todo se vio en Chromium."
+   ],
+   "p": "Son piezas sueltas y una prueba de movimiento. Las cuatro opciones de la primera pantalla vienen después."
+  }
+ ]
+}

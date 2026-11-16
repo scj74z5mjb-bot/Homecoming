@@ -1,0 +1,234 @@
+{
+ "base": {
+  "today": [
+   [
+    "pay",
+    "d1",
+    "Ya pagué"
+   ],
+   [
+    "month",
+    "",
+    "Ver los 3 pagos del mes ›"
+   ],
+   [
+    "extra",
+    "",
+    "Anotar un pago extra ›"
+   ],
+   [
+    "total",
+    "",
+    "Tu deuda, en horas de trabajo 1,935 h 56 h menos desde que e"
+   ],
+   [
+    "until",
+    "",
+    "Hasta tu día de pago ₡41,292 hasta el 24 ›"
+   ],
+   [
+    "agui-step",
+    "",
+    "01 Tu aguinaldo Decidí antes de que llegue a dónde va cada c"
+   ],
+   [
+    "tour",
+    "",
+    "¿Cómo funciona esta pantalla? ›"
+   ]
+  ],
+  "debts": [
+   [
+    "total",
+    "",
+    "Ver deuda por deuda ›"
+   ],
+   [
+    "pay",
+    "d1",
+    ""
+   ],
+   [
+    "dhist",
+    "d1",
+    "Tarjeta mínimo ₡55,500 · 36% · toca pagar el 5 ₡620,000 ›"
+   ],
+   [
+    "pay",
+    "d2",
+    ""
+   ],
+   [
+    "dhist",
+    "d2",
+    "Préstamo Popular cuota ₡165,000 · 18% · toca pagar el 15 ₡6,"
+   ],
+   [
+    "pay",
+    "d3",
+    ""
+   ],
+   [
+    "dhist",
+    "d3",
+    "Carro cuota ₡215,000 · 11.5% · toca pagar el 20 ₡9,200,000 ›"
+   ],
+   [
+    "edit",
+    "",
+    "+ Agregar una deuda"
+   ],
+   [
+    "budget",
+    "",
+    "Cambiar mi pago"
+   ],
+   [
+    "whatif",
+    "",
+    "¿Y si…?"
+   ],
+   [
+    "wiz-open",
+    "",
+    "Revisar mi plan paso a paso"
+   ],
+   [
+    "dhist",
+    "d1",
+    "Tarjeta mínimo ₡55,500 + ₡84,500 · toca pagar el 5 ₡140,000 "
+   ],
+   [
+    "dhist",
+    "d2",
+    "Préstamo Popular cuota · toca pagar el 15 ₡165,000 ›"
+   ],
+   [
+    "dhist",
+    "d3",
+    "Carro cuota · toca pagar el 20 ₡215,000 ›"
+   ],
+   [
+    "tour",
+    "",
+    "¿Cómo funciona esta pantalla? ›"
+   ]
+  ],
+  "savings": [
+   [
+    "perday",
+    "",
+    "Por día ₡1,300 del mes, parejo ›"
+   ],
+   [
+    "set-f",
+    "pay",
+    "Hasta tu día de pago 13 días hasta el 24 ›"
+   ],
+   [
+    "settings",
+    "",
+    "Te llega al mes ₡1,450,000 ›"
+   ],
+   [
+    "ess",
+    "",
+    "Lo básico −₡800,000 ›"
+   ],
+   [
+    "month",
+    "",
+    "Tus deudas Por pagar −₡520,000 ›"
+   ],
+   [
+    "tab",
+    "",
+    "Ahorro de emergencia Por apartar −₡60,000 ›"
+   ],
+   [
+    "tab",
+    "",
+    "Gastos del año −₡28,708 ›"
+   ],
+   [
+    "yr-list",
+    "",
+    "Ver los 3 gastos del año ›"
+   ],
+   [
+    "yearly",
+    "",
+    "+ Agregar un gasto del año"
+   ],
+   [
+    "pf-hand",
+    "",
+    "Anotar a mano ›"
+   ],
+   [
+    "pf-pro",
+    "",
+    "PRO Presupuesto por grupo ›"
+   ],
+   [
+    "tour",
+    "",
+    "¿Cómo funciona esta pantalla? ›"
+   ]
+  ],
+  "progress": [
+   [
+    "way",
+    "",
+    "Cuánto del camino llevás 2% ›"
+   ],
+   [
+    "intereses",
+    "",
+    "Ver tus intereses ›"
+   ],
+   [
+    "fund",
+    "add",
+    "Agregué"
+   ],
+   [
+    "fund",
+    "use",
+    "Usé"
+   ],
+   [
+    "sav-next",
+    "",
+    "Siguiente paso faltan ₡600,000 ›"
+   ],
+   [
+    "fund-log",
+    "",
+    "Entradas y salidas 4 ›"
+   ],
+   [
+    "ahorrar",
+    "",
+    "¿Querés ahorrar? Acá te ayudo ›"
+   ],
+   [
+    "album",
+    "",
+    "Tus logros 8 de 26 ›"
+   ],
+   [
+    "pays",
+    "",
+    "Historial de pagos 5 ›"
+   ],
+   [
+    "tour",
+    "",
+    "¿Cómo funciona esta pantalla? ›"
+   ]
+  ],
+  "demo": "base",
+  "pro": null
+ }
+}

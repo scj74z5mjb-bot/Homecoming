@@ -1,0 +1,37 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 66,
+   "total": 66
+  },
+  "espacio-8px": {
+   "si": 66,
+   "total": 66
+  },
+  "toques-44": {
+   "si": 66,
+   "total": 66
+  },
+  "no-se-pierde": {
+   "si": 66,
+   "total": 66
+  },
+  "llega-a-destino": {
+   "si": 78,
+   "total": 78
+  },
+  "consola": {
+   "si": 66,
+   "total": 66
+  },
+  "contraste-texto": {
+   "si": 66,
+   "total": 66
+  },
+  "contraste-graficos": {
+   "si": 546,
+   "total": 546
+  }
+ },
+ "fallas": []
+}

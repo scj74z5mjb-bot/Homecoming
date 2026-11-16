@@ -1,0 +1,451 @@
+{
+ "fallas": [],
+ "altos": {
+  "320": {
+   "antes": 63,
+   "sin": 69
+  },
+  "390": {
+   "antes": 63,
+   "sin": 69
+  },
+  "440": {
+   "antes": 63,
+   "sin": 69
+  }
+ },
+ "peor": {
+  "dibujo de día": {
+   "ratio": 10.33,
+   "color": "#313745",
+   "fondo": "#F4EEE5",
+   "caso": "dia-375"
+  },
+  "dibujo de noche": {
+   "ratio": 12.79,
+   "color": "#E6E3DA",
+   "fondo": "#1A1F2E",
+   "caso": "noche-375"
+  },
+  "rótulo de día": {
+   "t": "Hoy",
+   "ratio": 6.54,
+   "minimo": 4.5,
+   "texto": "#F6F1E7",
+   "fondo": "#304DB5",
+   "fs": 12,
+   "caso": "dia-320"
+  },
+  "rótulo de noche": {
+   "t": "Hoy",
+   "ratio": 9.1,
+   "minimo": 4.5,
+   "texto": "#202532",
+   "fondo": "#B5C6FF",
+   "fs": 12,
+   "caso": "noche-320"
+  }
+ },
+ "res": {
+  "es-dia-320-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "es-dia-320-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "es-dia-320-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "es-dia-320-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "es-dia-390-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820
+   ],
+   "espacio": []
+  },
+  "es-dia-390-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820
+   ],
+   "espacio": []
+  },
+  "es-dia-390-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820
+   ],
+   "espacio": []
+  },
+  "es-dia-390-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820
+   ],
+   "espacio": []
+  },
+  "es-dia-440-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "es-dia-440-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "es-dia-440-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "es-dia-440-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "en-dia-320-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "en-dia-320-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "en-dia-320-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "en-dia-320-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "en-dia-440-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "en-dia-440-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "en-dia-440-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "en-dia-440-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "es-noche-320-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "es-noche-320-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "es-noche-320-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "es-noche-320-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "es-noche-390-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820
+   ],
+   "espacio": []
+  },
+  "es-noche-390-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820
+   ],
+   "espacio": []
+  },
+  "es-noche-390-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820
+   ],
+   "espacio": []
+  },
+  "es-noche-390-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    820
+   ],
+   "espacio": []
+  },
+  "es-noche-440-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "es-noche-440-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "es-noche-440-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "es-noche-440-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "en-noche-320-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "en-noche-320-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "en-noche-320-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "en-noche-320-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    548
+   ],
+   "espacio": []
+  },
+  "en-noche-440-hoy": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "en-noche-440-deudas": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "en-noche-440-tu-plata": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  },
+  "en-noche-440-progreso": {
+   "alto": 69,
+   "elegido": false,
+   "renglones": 1,
+   "t44": [],
+   "lineaBase": [
+    932
+   ],
+   "espacio": []
+  }
+ }
+}

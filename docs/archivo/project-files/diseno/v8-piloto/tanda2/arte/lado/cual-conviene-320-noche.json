@@ -1,0 +1,84 @@
+{
+ "hoja": "cual-conviene",
+ "nombre": "¿Cuál me conviene?",
+ "ancho": 320,
+ "tema": "noche",
+ "cajas": {
+  "app": {
+   "recorte": {
+    "x": 0,
+    "y": 118.5,
+    "width": 320,
+    "height": 449.5
+   },
+   "hojaEntera": {
+    "top": 118.5,
+    "alto": 449.5
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 209,
+    "y": 26,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 2,
+    "letra": "22px/700"
+   },
+   "primeroQueImporta": {
+    "id": "whyHero",
+    "desdeArriba": 102
+   }
+  },
+  "sin-dibujo": {
+   "recorte": {
+    "x": 0,
+    "y": 141.5,
+    "width": 320,
+    "height": 426.5
+   },
+   "hojaEntera": {
+    "top": 141.5,
+    "alto": 426.5
+   },
+   "cortadaAbajo": false,
+   "dibujo": null,
+   "titulo": {
+    "lineas": 1,
+    "letra": "17px/600"
+   },
+   "primeroQueImporta": {
+    "id": "whyHero",
+    "desdeArriba": 73
+   }
+  },
+  "al-lado": {
+   "recorte": {
+    "x": 0,
+    "y": 141.5,
+    "width": 320,
+    "height": 426.5
+   },
+   "hojaEntera": {
+    "top": 141.5,
+    "alto": 426.5
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 236,
+    "y": 25,
+    "w": 64,
+    "h": 48
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "17px/600"
+   },
+   "primeroQueImporta": {
+    "id": "whyHero",
+    "desdeArriba": 73
+   }
+  }
+ }
+}

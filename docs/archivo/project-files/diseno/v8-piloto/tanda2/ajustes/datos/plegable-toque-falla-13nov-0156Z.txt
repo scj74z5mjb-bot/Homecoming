@@ -1,0 +1,7 @@
+entra todo cerrado: {"cab":"0000","hoja":false,"tema":"día"} → sí
+tocar «La app»: {"cab":"0100","hoja":false,"tema":"día"} → sí
+Tema y Atrás sin cambiar: {"cab":"0100","hoja":false,"tema":"día"} → sí
+Tema → Oscuro y Atrás: {"cab":"0000","hoja":false,"tema":"noche"} → NO
+tocar «La app» otra vez: {"cab":"0100","hoja":false,"tema":"noche"} → NO
+errores de consola: []
+FALLA: Tema → Oscuro y Atrás, tocar «La app» otra vez

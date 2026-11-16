@@ -1,0 +1,35 @@
+Fri Nov 13 03:19:39 UTC 2026
+390-dia-normal alto entrada 952 desliza · entrada 1000 rev 1 toq 1 fuga 6 · app 0100 rev 1 toq 1 fuga 6 · datos 0010 rev 1 toq 1 fuga 0 · ayuda 0001 rev 1 toq 1 fuga 6 · ninguno 0000 rev 1 toq 1 fuga 6 · todos 1111 rev 1 toq 1 fuga 0 · bolsa [4,0]
+
+Alto en la forma de entrada (fin de .set-scr + 24) por caso: {"390-dia-normal":{"fin":952,"ventana":844,"cabe":false}}
+Peor texto: {"t":"Tus números","ratio":1.32,"minimo":4.5,"texto":"#3A3F4E","fondo":"#252C3F","fs":17,"caso":"390-dia-normal-entrada"}
+Peor lo que no es texto: {"anillo":{"que":"anillo de foco en ajCab-num","pixeles":0,"pasa":false,"nota":"no se ve: ningún píxel cambia","caso":"390-dia-normal-entrada-anillo"},"flecha":{"que":"flecha de «Tus números» abierto","pixeles":0,"pasa":false,"nota":"no se ve: ningún píxel cambia","caso":"390-dia-normal-entrada-flechas"}}
+Casos: 1
+
+FALLA: 24
+390-dia-normal-entrada: 6 elementos de un grupo cerrado se pintan
+390-dia-normal-entrada: fuera/cortado/encimado {"fuera":["ajCab-app 80→430"],"cortado":[],"encima":[]}
+390-dia-normal-entrada: toque menor de 44 × 44 [{"t":"BUTTON «Ayuda»","w":350,"h":32}]
+390-dia-normal-app: 6 elementos de un grupo cerrado se pintan
+390-dia-normal-app: fuera/cortado/encimado {"fuera":["ajCab-app 80→430"],"cortado":[],"encima":[]}
+390-dia-normal-app: toque menor de 44 × 44 [{"t":"BUTTON «Ayuda»","w":350,"h":32}]
+390-dia-normal-datos: fuera/cortado/encimado {"fuera":["ajCab-app 80→430"],"cortado":[],"encima":[]}
+390-dia-normal-datos: toque menor de 44 × 44 [{"t":"BUTTON «Ayuda»","w":350,"h":32}]
+390-dia-normal-ayuda: 6 elementos de un grupo cerrado se pintan
+390-dia-normal-ayuda: fuera/cortado/encimado {"fuera":["ajCab-app 80→430"],"cortado":[],"encima":[]}
+390-dia-normal-ayuda: toque menor de 44 × 44 [{"t":"BUTTON «Ayuda»","w":350,"h":32}]
+390-dia-normal-ninguno: 6 elementos de un grupo cerrado se pintan
+390-dia-normal-ninguno: fuera/cortado/encimado {"fuera":["ajCab-app 80→430"],"cortado":[],"encima":[]}
+390-dia-normal-ninguno: toque menor de 44 × 44 [{"t":"BUTTON «Ayuda»","w":350,"h":32}]
+390-dia-normal-todos: no se pierde nada FALLA {"antes":61,"despues":61,"faltan":["txt: ›","txt: Contanos","txt: ¿Algo no se entiende? Escribinos.","toca: fb-sheet | contanos ¿algo no se entiende? escribinos. ›"],"sobran":[]}
+390-dia-normal-todos: fuera/cortado/encimado {"fuera":["ajCab-app 80→430"],"cortado":[],"encima":[]}
+390-dia-normal-todos: toque menor de 44 × 44 [{"t":"BUTTON «Ayuda»","w":350,"h":32}]
+390-dia-normal-entrada: contraste «Tus números» 1.32:1 (mín 4.5)
+390-dia-normal-todos: contraste «Tus números» 1.32:1 (mín 4.5)
+390-dia-normal-entrada-anillo: no es texto «anillo de foco en ajCab-num» 0:1 (0 de 0 píxeles a 3:1; mín 3)
+390-dia-normal-entrada-flechas: no es texto «flecha de «Tus números» abierto» 0:1 (0 de 0 píxeles a 3:1; mín 3)
+390-dia-normal-entrada-flechas: no es texto «flecha de «Preferencias» cerrado» 0:1 (0 de 0 píxeles a 3:1; mín 3)
+390-dia-normal-entrada-flechas: no es texto «flecha de «Tus datos» cerrado» 1.43:1 (0 de 168 píxeles a 3:1; mín 3)
+390-dia-normal-entrada-flechas: no es texto «flecha de «Ayuda» cerrado» 1.43:1 (0 de 168 píxeles a 3:1; mín 3)
+codigo 1
+Fri Nov 13 03:20:02 UTC 2026

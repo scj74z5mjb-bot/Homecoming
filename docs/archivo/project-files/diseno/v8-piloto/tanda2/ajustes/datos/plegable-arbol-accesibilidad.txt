@@ -1,0 +1,15 @@
+- button "‹ Atrás"
+- heading "Ajustes" [level=1]
+- heading "Tus números" [level=2]:
+  - button "Tus números" [expanded]
+- button "Lo que te llega al mes ₡1,450,000"
+- button "Día de pago 24"
+- button "Horas que trabajás a la semana 40"
+- button "Lo básico al mes ₡800,000"
+- button "Ahorro al mes ₡60,000"
+- heading "Preferencias" [level=2]:
+  - button "Preferencias"
+- heading "Tus datos" [level=2]:
+  - button "Tus datos"
+- heading "Ayuda" [level=2]:
+  - button "Ayuda"

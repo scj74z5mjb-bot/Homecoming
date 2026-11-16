@@ -1,0 +1,27 @@
+{
+ "ejemplo": "D",
+ "titulo": "Progreso › ¿Querés ahorrar? Acá te ayudo › Agregué",
+ "paso": 0,
+ "nombrePaso": "0-progreso",
+ "camino": "Progreso",
+ "ancho": 440,
+ "alto": 956,
+ "tema": "día",
+ "izquierda": {
+  "titulo": "Como funciona hoy",
+  "archivo": "D-0-progreso-440-dia-1-como-funciona-hoy.png",
+  "abierto": "",
+  "pantallaCompleta": false,
+  "confirmacion": null,
+  "capasSobreLaPestana": 0
+ },
+ "derecha": {
+  "titulo": "Sin hoja sobre hoja",
+  "archivo": "D-0-progreso-440-dia-2-sin-hoja-sobre-hoja.png",
+  "abierto": "",
+  "pantallaCompleta": false,
+  "confirmacion": null,
+  "capasSobreLaPestana": 0
+ },
+ "nota": "Los nombres de «abierto» son los de la lista PANT de la app (el título visible está en «camino»). Pantalla entera, sin recorte."
+}

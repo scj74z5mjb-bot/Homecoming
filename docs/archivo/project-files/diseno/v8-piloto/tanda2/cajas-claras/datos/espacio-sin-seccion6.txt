@@ -1,0 +1,142 @@
+{
+ "hojasMedidas": 156,
+ "menosDe8": 15,
+ "mal": [
+  {
+   "estado": "base",
+   "hoja": "Lo que te llega al mes",
+   "ancho": 440,
+   "caja": "button.chip.on",
+   "cajaTxt": "Una vez al mes",
+   "con": "texto «¿Cada cuánto te pagan?»",
+   "px": 7
+  },
+  {
+   "estado": "base",
+   "hoja": "Presupuesto PRO",
+   "ancho": 440,
+   "caja": "div.cajita",
+   "cajaTxt": "Casa ₡100,000 de ₡300,000",
+   "con": "texto «Son 5 grupos: Casa, Comida, Pa»",
+   "px": 2
+  },
+  {
+   "estado": "base",
+   "hoja": "Presupuesto PRO",
+   "ancho": 440,
+   "caja": "div.cajita",
+   "cajaTxt": "Gustitos −₡8,900 te pasaste",
+   "con": "texto «Son 5 grupos: Casa, Comida, Pa»",
+   "px": 2
+  },
+  {
+   "estado": "base",
+   "hoja": "¿Querés ahorrar? Acá te ayudo",
+   "ancho": 440,
+   "caja": "p.cah-why",
+   "cajaTxt": "Vas bien: ya apartás ₡60,000 a",
+   "con": "div.runway",
+   "px": 0
+  },
+  {
+   "estado": "base",
+   "hoja": "Lo que te llega al mes",
+   "ancho": 320,
+   "caja": "button.chip.on",
+   "cajaTxt": "Una vez al mes",
+   "con": "texto «¿Cada cuánto te pagan?»",
+   "px": 7
+  },
+  {
+   "estado": "base",
+   "hoja": "Presupuesto PRO",
+   "ancho": 320,
+   "caja": "div.cajita",
+   "cajaTxt": "Gustitos −₡8,900 te pasaste",
+   "con": "texto «Son 5 grupos: Casa, Comida, Pa»",
+   "px": 2
+  },
+  {
+   "estado": "base",
+   "hoja": "¿Querés ahorrar? Acá te ayudo",
+   "ancho": 320,
+   "caja": "p.cah-why",
+   "cajaTxt": "Vas bien: ya apartás ₡60,000 a",
+   "con": "div.runway",
+   "px": 0
+  },
+  {
+   "estado": "pro",
+   "hoja": "Presupuesto PRO",
+   "ancho": 440,
+   "caja": "div.cajita",
+   "cajaTxt": "Casa ₡100,000 de ₡300,000",
+   "con": "texto «Son 5 grupos: Casa, Comida, Pa»",
+   "px": 2
+  },
+  {
+   "estado": "pro",
+   "hoja": "Presupuesto PRO",
+   "ancho": 440,
+   "caja": "div.cajita",
+   "cajaTxt": "Gustitos −₡8,900 te pasaste",
+   "con": "texto «Son 5 grupos: Casa, Comida, Pa»",
+   "px": 2
+  },
+  {
+   "estado": "pro",
+   "hoja": "Presupuesto PRO",
+   "ancho": 320,
+   "caja": "div.cajita",
+   "cajaTxt": "Gustitos −₡8,900 te pasaste",
+   "con": "texto «Son 5 grupos: Casa, Comida, Pa»",
+   "px": 2
+  },
+  {
+   "estado": "vacio",
+   "hoja": "Lo que te llega al mes",
+   "ancho": 440,
+   "caja": "button.chip.on",
+   "cajaTxt": "Una vez al mes",
+   "con": "texto «¿Cada cuánto te pagan?»",
+   "px": 7
+  },
+  {
+   "estado": "vacio",
+   "hoja": "Presupuesto PRO",
+   "ancho": 440,
+   "caja": "div.cajita",
+   "cajaTxt": "Casa ₡100,000 de ₡300,000",
+   "con": "texto «Son 5 grupos: Casa, Comida, Pa»",
+   "px": 2
+  },
+  {
+   "estado": "vacio",
+   "hoja": "Presupuesto PRO",
+   "ancho": 440,
+   "caja": "div.cajita",
+   "cajaTxt": "Gustitos −₡8,900 te pasaste",
+   "con": "texto «Son 5 grupos: Casa, Comida, Pa»",
+   "px": 2
+  },
+  {
+   "estado": "vacio",
+   "hoja": "Lo que te llega al mes",
+   "ancho": 320,
+   "caja": "button.chip.on",
+   "cajaTxt": "Una vez al mes",
+   "con": "texto «¿Cada cuánto te pagan?»",
+   "px": 7
+  },
+  {
+   "estado": "vacio",
+   "hoja": "Presupuesto PRO",
+   "ancho": 320,
+   "caja": "div.cajita",
+   "cajaTxt": "Gustitos −₡8,900 te pasaste",
+   "con": "texto «Son 5 grupos: Casa, Comida, Pa»",
+   "px": 2
+  }
+ ]
+}
+exit 1

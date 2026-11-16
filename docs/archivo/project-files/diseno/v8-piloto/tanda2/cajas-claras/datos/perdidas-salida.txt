@@ -1,0 +1,6 @@
+{
+ "comparadas": 180,
+ "conDiferencia": 0,
+ "res": []
+}
+exit 0

@@ -1,0 +1,328 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-revisar/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-revisar/herramientas/accesos-vidrio.html",
+ "salida": "reacomodo-de-revisar-mi-plan.html",
+ "title": "Reacomodo de Revisar mi plan",
+ "h1": "«Revisar mi plan paso a paso»: correcciones y preguntas",
+ "intro": [
+  "Votaste «El plan primero» (fila 34). Tu voto sigue en pie, salvo lo que cambien las ocho preguntas.",
+  "Otros agentes revisaron tres veces la maqueta que viste y encontraron errores. Están corregidos en la maqueta; la app no se ha tocado."
+ ],
+ "secciones": [
+  {
+   "h": "Qué cambió desde que la viste",
+   "p": "Izquierda: lo que viste. Derecha: ahora.",
+   "imgs": [],
+   "lista": []
+  },
+  {
+   "h": "1. Deslizar atrás",
+   "p": "Deslizar el dedo desde el borde sacaba del plan sin preguntar. Ahora hace lo mismo que «‹ Atrás». La página decía otra cosa y estaba mal. Probado en computadora, no en iPhone.",
+   "imgs": [
+    [
+     "r-c1-gesto.png",
+     "Con un cambio sin guardar, deslizar atrás. Lo que viste: llevaba a «Tu plan empieza por Tarjeta», un paso de hoy, sin preguntar. Ahora: sobre el plan aparece la pregunta «¿Salir sin guardar?» con «Seguir aquí» y «Salir»",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "2. «Guardar cambios» sin cambios",
+   "p": "",
+   "imgs": [
+    [
+     "r-c2-listo.png",
+     "La parte de abajo del plan después de abrir una deuda y volver sin tocar nada. Lo que viste: el botón decía «Guardar cambios». Ahora: dice «Listo»",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "3. Dos «Guardar cambios»",
+   "p": "Ese botón no guardaba: solo volvía al plan.",
+   "imgs": [
+    [
+     "r-c3-volver.png",
+     "Los botones del formulario de una deuda abierto desde el plan. Lo que viste: «Guardar cambios» y «Cancelar». Ahora: «Volver a tu plan» y «Cancelar»",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "4. «Lo de más» abierto",
+   "p": "",
+   "imgs": [
+    [
+     "r-c4-seguir.png",
+     "El plan con «Lo de más» abierto y 99,000 escrito, después de tocar «Listo» y «Seguir aquí». Lo que viste: el campo seguía abierto, «Al mes ₡520,000» y el botón «Listo». Ahora: «Lo de más ₡99,000», «Al mes ₡534,500» y el botón «Guardar cambios»",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "5. «¿A qué deuda fue?»",
+   "p": "Además, «Listo» perdía la respuesta. Ya no.",
+   "imgs": [
+    [
+     "r-c5-aque.png",
+     "La pantalla «¿A qué deuda fue?» al revisar. Lo que viste: «+ Agregar una deuda» entre el pago y los botones de las deudas. Ahora: solo el pago y los tres botones",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "6. Plan que no termina o deudas en cero",
+   "p": "",
+   "imgs": [
+    [
+     "r-c6-notermina.png",
+     "Con un plan que no termina. Lo que viste: «Así arrancás» con una sola cajita, «Usar ₡393,000». Ahora: «Vamos paso a paso», la primera pantalla de hoy",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "7. Elegir por cuál empezar",
+   "p": "",
+   "imgs": [
+    [
+     "r-c7-camino.png",
+     "Después de elegir Tarjeta, «Cambiar» de «Empezás por». Lo que viste: la pantalla decía «Tu plan empieza por Préstamo del celular». Ahora: «Tu plan empieza por Tarjeta»",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "8. Frases en lugar nuevo",
+   "p": "La página decía 5. Son 9, en 11 lugares: «Listo», «Guardar cambios», «Volver a tu plan» (2), «Cambiar» (2), «+ Agregar una deuda», «¿Salir sin guardar?», «Salir», «Seguir aquí» y «Ahorro al mes» en ₡0.",
+   "imgs": [
+    [
+     "r-resumen.png",
+     "El resumen del plan. Como está: «Así arrancás», la última de seis pantallas, con «Podés cambiarlo en Deudas.» y el botón «Empezar mi plan». Propuesta «El plan primero»: es la primera pantalla, con «+ Agregar una deuda», «Cambiar» en «Ahorro al mes» y el botón «Listo»",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "9. Deuda nueva",
+   "p": "La página decía que los dos dicen «Volver a tu plan». Solo el de una deuda que ya existe.",
+   "imgs": [
+    [
+     "r-nueva.png",
+     "Dos formularios abiertos desde el plan. El de una deuda que ya existe, «Editá esta deuda», con los botones «Volver a tu plan» y «Cancelar». El de una deuda nueva, «Deuda 4», con la cajita «Ya anotaste», «Quitar» en cada deuda, los campos vacíos y los botones «Guardar y agregar otra» y «Ya anoté todas»",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "Qué no cambió",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "«Tus deudas primero» y las pantallas de hoy. Van al final.",
+    "«Quitar» quita una deuda sin preguntar, como hoy.",
+    "El título «Así arrancás» y el botón «Revisar mi plan paso a paso»."
+   ]
+  },
+  {
+   "h": "Ocho preguntas",
+   "p": "Con mi recomendación.",
+   "imgs": [],
+   "lista": []
+  },
+  {
+   "h": "1. ¿Se quita «Paso 3 de 4»?",
+   "p": "Recomiendo: sí. También se quitan «Paso 1 de 4» y «Paso 4 de 4».",
+   "imgs": [
+    [
+     "r-p1-paso.png",
+     "La pregunta del ahorro abierta desde el plan. Lo que viste: arriba del título dice «Paso 3 de 4 · Ahorro de emergencia». Ahora: ese renglón no aparece",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "2. ¿Cuál botón va de color?",
+   "p": "Recomiendo: como en Ajustes, que es la misma pregunta. «Salir» bota el cambio.",
+   "imgs": [
+    [
+     "r-p2-color.png",
+     "«¿Salir sin guardar?» de dos maneras. Ahora: «Salir» de color y «Seguir aquí» claro, como en Ajustes. Otra opción: «Seguir aquí» de color y «Salir» claro",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "3. ¿Otra señal de que falta guardar?",
+   "p": "La única señal es el botón. Un revisor (otro agente) tardó en notarlo. Recomiendo: nada más por ahora; otra señal es texto o dibujo nuevo.",
+   "imgs": [
+    [
+     "r-p3-senal.png",
+     "La parte de abajo del plan. Sin cambios: el botón dice «Listo». Con un cambio: dice «Guardar cambios», en el mismo lugar y del mismo color",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "4. Con «Lo de más» abierto, ¿«Listo» guarda?",
+   "p": "Recomiendo: sí, como hace hoy «Empezar mi plan». En la maqueta pregunta.",
+   "imgs": [
+    [
+     "r-p4-mas.png",
+     "El plan con «Lo de más» abierto y 99,000 escrito; el botón dice «Listo». Al tocarlo aparece «¿Salir sin guardar?»",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "5. Pago guardado por debajo de tus pagos",
+   "p": "Se llega con plata extra, «Cambiar mi pago» y «Deshacer el último pago». Recomiendo lo de la derecha: guarda lo que se ve, como hoy «Empezar mi plan».",
+   "imgs": [
+    [
+     "r-p5-bajo.png",
+     "Tres pantallas. Lo que viste: el plan dice «Al mes ₡435,500» y el botón «Listo». Después de «Listo», Deudas dice «₡395,500 al mes» y «Faltan ₡40,000». Ahora: el plan dice «Al mes ₡435,500» y el botón «Guardar cambios»",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "6. Si aparece la elección, ¿«‹ Atrás» vuelve al plan?",
+   "p": "Recomiendo: sí. Hoy lleva a la pregunta del ahorro.",
+   "imgs": [
+    [
+     "r-p6-forzada.png",
+     "Con una sola deuda, agregar otra hace aparecer «Tu plan empieza por Tarjeta dos», con dos botones. «‹ Atrás» vuelve al plan, que ya trae las dos deudas y «Guardar cambios»",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "7. Sin ahorro, ¿aparece «Ahorro al mes ₡0»?",
+   "p": "Recomiendo: sí; sin la fila no hay dónde ponerlo. Los textos de hoy que se leen de dos maneras («Lo de más», «pagado el 6», «Tus pagos» junto a «Al mes») van aparte.",
+   "imgs": [
+    [
+     "r-p7-cero.png",
+     "La parte de abajo del plan sin ahorro. Como está: no hay fila de ahorro; dice «Podés cambiarlo en Deudas.» y «Empezar mi plan». Ahora: la fila «Ahorro al mes ₡0» con «Cambiar», y el botón «Listo»",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "8. ¿«‹ Atrás» bota o conserva lo escrito?",
+   "p": "Así es la app hoy. Recomiendo: dejarlo; el formulario tiene «Volver a tu plan» para conservar.",
+   "imgs": [
+    [
+     "r-p8-atras.png",
+     "Dos pantallas abiertas desde el plan. Formulario de una deuda con el saldo cambiado a 500,000: «‹ Atrás» bota lo escrito, sin preguntar. Pregunta del ahorro con 80,000: «‹ Atrás» conserva lo escrito",
+     "n"
+    ]
+   ],
+   "lista": [],
+   "sub": true
+  },
+  {
+   "h": "Cuál recomiendo",
+   "p": "«El plan primero», todavía. Los nueve errores están corregidos. «Tus deudas primero» no pasó entera por la misma revisión: un revisor (otro agente) la leyó y anotó dos cosas menores; ninguno la probó tocándola. La hice yo; eso me inclina a favor.",
+   "imgs": [],
+   "lista": []
+  },
+  {
+   "h": "La prueba y lo que falta",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "La prueba pasó: MEDIR.",
+    "Puede fallar: MEDIR.",
+    "No comprobado: iPhone, Safari, lector de pantalla. De noche, solo mirado.",
+    "Sin revisar todavía: la pregunta 5, las imágenes nuevas y esta página.",
+    "Skills: artifact-design y design-critique, en la página original."
+   ]
+  },
+  {
+   "h": "«El plan primero», completo",
+   "p": "El video es de la maqueta corregida. [[video:plan-primero]]",
+   "imgs": [
+    [
+     "r-orden.png",
+     "«El plan primero» con un ejemplo de dos caminos. En el resumen, «Empezás por» lleva «Cambiar». Ese «Cambiar» abre la elección, con un botón por cada deuda",
+     "n"
+    ],
+    [
+     "r-noche3.png",
+     "Lo corregido, de noche: la pregunta «¿Salir sin guardar?» y los botones «Volver a tu plan» y «Cancelar» del formulario de una deuda",
+     "n"
+    ],
+    [
+     "r-angosta3.png",
+     "Lo corregido, en pantalla angosta: la pregunta «¿Salir sin guardar?», con «Seguir aquí» arriba y «Salir» abajo, y los botones «Volver a tu plan» y «Cancelar»",
+     "n"
+    ]
+   ],
+   "lista": []
+  },
+  {
+   "h": "Lo que ya viste, igual",
+   "p": "",
+   "imgs": [
+    [
+     "r-hoy-a.png",
+     "Como está: las tres primeras pantallas al tocar «Revisar mi plan paso a paso». «Vamos paso a paso», «Deuda 4» con un formulario vacío y «¿Cuánto más podés pagar cada mes?»",
+     "n"
+    ],
+    [
+     "r-hoy-b.png",
+     "Como está: las tres últimas. «¿Cuánto apartás al mes para tu ahorro de emergencia?», «Tu plan empieza por Tarjeta» con un solo botón y «Así arrancás», el resumen, con «Empezar mi plan»",
+     "n"
+    ],
+    [
+     "r-deudas.png",
+     "La pantalla de deudas. Como está: «Deuda 4», la cajita «Ya anotaste» y un formulario vacío. Propuesta «Tus deudas primero»: «3 deudas», las tres en filas, «+ Agregar una deuda» y «Ya anoté todas»",
+     "n"
+    ],
+    [
+     "r-noche.png",
+     "Las dos propuestas de noche: «Tus deudas primero» y «El plan primero»",
+     "n"
+    ],
+    [
+     "r-angosta.png",
+     "En pantalla angosta: como está, «Tus deudas primero» y «El plan primero»",
+     "n"
+    ]
+   ],
+   "lista": []
+  }
+ ]
+}

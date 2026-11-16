@@ -1,0 +1,124 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/aj/pleg/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "ajustes-grupos-que-se-abren.html",
+ "title": "Ajustes con grupos que se abren",
+ "h1": "Ajustes con grupos que se abren y se cierran",
+ "intro": [
+  "Sí tiene sentido, con una condición: que «Tus números» entre abierto. Son los cinco datos de tu plan, y así sus valores se ven al entrar.",
+  "Son ejemplos para que lo veás: solo tienen una prueba corta de toques. Los nombres de los grupos son nuevos y falta tu voto: te los pregunto en la segunda tarjeta."
+ ],
+ "tabla": [
+  [
+   "Toques desde Hoy",
+   "7.114",
+   "Todo abierto",
+   "Solo «Tus números» abierto",
+   "Todo cerrado"
+  ],
+  [
+   "Los 5 de «Tus números»",
+   "2",
+   "2",
+   "2",
+   "3"
+  ],
+  [
+   "Los 4 de «La app»",
+   "2",
+   "2",
+   "3",
+   "3"
+  ],
+  [
+   "Respaldo, exportar, restaurar y borrar",
+   "3",
+   "2",
+   "3",
+   "3"
+  ],
+  [
+   "Ver el recorrido otra vez",
+   "3",
+   "2",
+   "3",
+   "3"
+  ],
+  [
+   "Datos de ejemplo, Contanos",
+   "2",
+   "2",
+   "3",
+   "3"
+  ],
+  [
+   "Cargar un ejemplo",
+   "3",
+   "3",
+   "4",
+   "4"
+  ]
+ ],
+ "notas": [
+  "Los toques de las dos formas que se cierran están contados a mano, no medidos: es un toque más para lo que está dentro de un grupo cerrado.",
+  "Alto de Ajustes a 440 px de ancho: todo abierto 1326 px; solo «Tus números» abierto 684 px; todo cerrado 403 px. Tu pantalla mide 956: en tu iPhone las dos que se cierran caben sin deslizar.",
+  "En un teléfono chico (320 de ancho, 568 de alto) la recomendada no cabe entera: hay que deslizar. Todo cerrado sí cabe."
+ ],
+ "secciones": [
+  {
+   "h": "1 · Todo abierto y solo «Tus números» abierto",
+   "p": "A la izquierda, todo abierto: lo que viste hace un rato. A la derecha, la forma que recomiendo.",
+   "imgs": [
+    [
+     "1-abierto-numeros.png",
+     "Ajustes agrupado todo abierto y con solo «Tus números» abierto",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "2 · Solo «Tus números» abierto y todo cerrado",
+   "p": "Todo cerrado es lo más chico. El costo: al entrar no se ve ningún valor y todo queda a un toque más.",
+   "imgs": [
+    [
+     "2-numeros-cerrado.png",
+     "Ajustes con solo «Tus números» abierto y con todo cerrado",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "3 · Al tocar un grupo",
+   "p": "El grupo se abre en su lugar. Los demás quedan como estaban. Otro toque lo cierra. Probado con toques reales: al cambiar el tema y volver, el grupo sigue abierto.",
+   "imgs": [
+    [
+     "3-tocar.png",
+     "Ajustes todo cerrado y después de tocar «La app»",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "4 · De noche",
+   "p": "",
+   "imgs": [
+    [
+     "4-noche-chico.png",
+     "Ajustes con solo «Tus números» abierto, de noche",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Qué falta decidir y qué no se comprobó",
+   "p": "Los ejemplos los armé yo sobre la maqueta agrupada que pasó 38 de 38 casos. La parte que se abre y se cierra solo tiene una prueba de 5 pasos con toques, a 440 px de día. La vi fallar con la versión anterior.",
+   "imgs": [],
+   "lista": [
+    "Nombres nuevos, sin tu voto todavía: «Tus números», «La app» y «Ayuda». En inglés: «Your numbers», «The app», «Help». «Tus datos» ya existía.",
+    "Propongo que Ajustes entre siempre igual, sin recordar qué grupo dejaste abierto la vez pasada. El ejemplo todavía no hace eso.",
+    "La forma que elijás pasa por la prueba completa (9 anchos, día y noche, lector de pantalla y teclado) antes de construirse.",
+    "No comprobado: lector de pantalla, teclado, iPhone, Safari, inglés ni el visor de claude.ai. Las fotos son de 440 y 320 px."
+   ]
+  }
+ ]
+}

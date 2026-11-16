@@ -1,0 +1,51 @@
+FALLA normal dos pag=1 320×568 dia es [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 320×568 noche es largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"}]
+FALLA normal dos pag=1 320×568 dia es largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"}]
+FALLA normal dos pag=1 320×568 noche en [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 320×568 dia en [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 320×568 noche es [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 320×568 noche en largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"}]
+FALLA normal dos pag=1 320×568 dia en largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"}]
+FALLA normal dos pag=1 360×780 dia es [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 360×780 dia es largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"}]
+FALLA normal dos pag=1 360×780 dia en [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 360×780 noche en largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"}]
+FALLA normal dos pag=1 360×780 noche es [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 360×780 noche es largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"}]
+FALLA normal dos pag=1 360×780 dia en largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"}]
+FALLA normal dos pag=1 360×780 noche en [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 375×667 dia es [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 375×667 dia es largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"}]
+FALLA normal dos pag=1 375×667 dia en [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 375×667 noche es [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 375×667 dia en largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"}]
+FALLA normal dos pag=1 375×667 noche en [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 375×667 noche es largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"}]
+FALLA normal dos pag=1 375×667 noche en largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"}]
+FALLA normal dos pag=1 390×844 dia es [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 390×844 dia es largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"}]
+FALLA normal dos pag=1 390×844 dia en [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 390×844 dia en largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"}]
+FALLA normal dos pag=1 390×844 noche en [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 390×844 noche es [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 390×844 noche es largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"}]
+FALLA normal dos pag=1 390×844 noche en largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"}]
+FALLA normal dos pag=1 430×932 dia en [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 430×932 dia es [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 430×932 dia es largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"}]
+FALLA normal dos pag=1 430×932 dia en largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"}]
+FALLA normal dos pag=1 430×932 noche es [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 430×932 noche en [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"},{"regla":"numero-final","detalle":"se ve «31 h», debería «30 h»"}]
+FALLA normal dos pag=1 430×932 noche es largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Tu deuda en horas de tu tiempo» ≠ «Tu deuda en horas de tu vida»"}]
+FALLA normal dos pag=1 430×932 noche en largo [{"regla":"diccionario","detalle":"ob_reveal_eb: «Your debt in hours of your tiempo» ≠ «Your debt in hours of your life»"}]
+normal: 192 de 384
+reducido: 24 de 48
+salida: 72 de 72
+atras: 0 de 48
+siguiente: 0 de 12
+viaje: 24 de 24
+peor contraste por pieza: {"marca":7.36,"idioma":7.36,"atras":7.36,"numero":7.36,"rotulo":5.74,"monto":7.36,"siguiente":7.79,"frase":5.29,"nota":5.02,"entrar":7.79}
+viaje del número: peor contraste 6.53 · cuadros medidos 528 · sin contar (fundido de entrada) 120
+nitidez 3x (ancho pintado de la puerta, nítida si ≤ 197; y de cada pieza de arte, pintado/natural): {"dos pag=2 320×568":130.7,"dos pag=2 360×780":196.8,"dos pag=2 375×667":175.2,"dos pag=2 390×844":196.8,"dos pag=2 430×932":196.8,"dos pag=2 440×956":196.8,"arte h 320×568":"marca 165 px (CSS)","arte h 360×780":"marca 165 px (CSS)","arte h 375×667":"marca 165 px (CSS)","arte h 390×844":"marca 165 px (CSS)","arte h 430×932":"marca 165 px (CSS)","arte h 440×956":"marca 165 px (CSS)","arte casa 320×568":"ventana 70/335, perrita 49/262, mecedora 67/370","arte casa 360×780":"ventana 86/335, cuadro 67/389, chorreador 64/342, planta 64/381, perrita 61/262, mecedora 83/370","arte casa 375×667":"ventana 90/335, perrita 64/262, mecedora 87/370","arte casa 390×844":"ventana 95/335, cuadro 74/389, chorreador 70/342, planta 70/381, perrita 67/262, mecedora 91/370","arte casa 430×932":"ventana 105/335, cuadro 82/389, chorreador 78/342, planta 78/381, perrita 74/262, mecedora 101/370","arte casa 440×956":"ventana 108/335, cuadro 84/389, chorreador 80/342, planta 80/381, perrita 76/262, mecedora 104/370","arte libre 320×568":"cuadros 140 px (CSS)","arte libre 360×780":"cuadros 260 px (CSS)","arte libre 375×667":"cuadros 220 px (CSS)","arte libre 390×844":"cuadros 260 px (CSS)","arte libre 430×932":"cuadros 260 px (CSS)","arte libre 440×956":"cuadros 260 px (CSS)","tiempos t=2 320×568":72,"tiempos t=2 360×780":148.3,"tiempos t=2 375×667":96.6,"tiempos t=2 390×844":148.3,"tiempos t=2 430×932":148.3,"tiempos t=2 440×956":148.3,"puerta 320×568":72,"puerta 360×780":159,"puerta 375×667":96.6,"puerta 390×844":218.3,"puerta 430×932":235.8,"puerta 440×956":235.8}
+fallas por regla: {"diccionario":264,"numero-final":120,"atras-deshace":48,"siguiente-rueda":12}
+TOTAL: 312 de 588 · 90 s

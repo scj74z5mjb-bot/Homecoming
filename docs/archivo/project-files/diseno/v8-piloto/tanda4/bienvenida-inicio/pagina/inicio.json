@@ -1,0 +1,192 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/bv4/pag/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "primera-pantalla-v8.html",
+ "title": "Primera pantalla v8",
+ "h1": "Cuatro opciones para la primera pantalla",
+ "intro": [
+  "Pediste cuatro opciones para la primera pantalla de la bienvenida: dos con mi criterio, una arriesgada a partir de tus referencias y una hecha sin contexto.",
+  "Las cuatro llevan las mismas acciones. Solo «Horas en cuadritos» cambia textos. A la izquierda de cada imagen va la pantalla como está ahora en la maqueta."
+ ],
+ "tabla": [
+  [
+   "Opción",
+   "De dónde sale",
+   "Casa",
+   "Textos nuevos"
+  ],
+  [
+   "«La puerta es el botón»",
+   "Mi criterio",
+   "Sí",
+   "No"
+  ],
+  [
+   "«La app detrás de la hoja»",
+   "Mi criterio",
+   "No",
+   "No"
+  ],
+  [
+   "«Bloques de color»",
+   "Tu referencia Financy",
+   "Sí",
+   "No"
+  ],
+  [
+   "«Horas en cuadritos»",
+   "Agente sin contexto",
+   "No",
+   "Sí"
+  ]
+ ],
+ "secciones": [
+  {
+   "h": "«La puerta es el botón»",
+   "p": "El logo es una «h» con una puerta. Acá el logo crece: la casa va dentro del palo de la «h» y la puerta albaricoque es el botón «Empezar».",
+   "imgs": [
+    [
+     "b-1-puerta.png",
+     "De día. A la izquierda, la pantalla como está ahora: la casa arriba y el botón «Empezar» ancho. A la derecha, «La puerta es el botón»: la casa dentro de una forma alta y, pegada a ella, una puerta albaricoque que dice «Empezar»",
+     "n"
+    ],
+    [
+     "b-1-puerta-noche.png",
+     "De noche. A la izquierda, la pantalla como está ahora. A la derecha, «La puerta es el botón» con la casa de noche",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: sale de la marca y no de una plantilla. Conserva la casa. El botón «Empezar» es grande y no compite con otro botón.",
+    "En contra: un botón con esa forma no es común. Puede que alguien no lo vea como botón. El título queda debajo de la acción.",
+    "Arriba se quita el logo pequeño: el grande ya está.",
+    "En teléfonos bajos, como el iPhone SE, la marca queda pequeña y sobra espacio a la derecha.",
+    "En este dibujo la casa no se mueve. Idea sin construir: al tocar la puerta, crece hasta llenar la pantalla y entra la primera pregunta."
+   ]
+  },
+  {
+   "h": "«La app detrás de la hoja»",
+   "p": "No lleva dibujo. Detrás se ve la app con datos de ejemplo. La bienvenida va en una hoja oscura, igual que las demás hojas de la v8.",
+   "imgs": [
+    [
+     "b-2-hoja.png",
+     "De día. A la izquierda, la pantalla como está ahora. A la derecha, «La app detrás de la hoja»: la pantalla Hoy con datos de ejemplo, oscurecida, y encima una hoja oscura con el título, los textos y el botón «Empezar»",
+     "n"
+    ],
+    [
+     "b-2-hoja-noche.png",
+     "De noche. A la izquierda, la pantalla como está ahora. A la derecha, «La app detrás de la hoja» de noche",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: muestra el producto en vez de explicarlo. Usa piezas que ya aprobaste. No depende de ningún dibujo.",
+    "En contra: enseña cifras de ejemplo antes de que la persona sepa qué es la app. Haría falta una etiqueta «Ejemplo», que es texto nuevo.",
+    "En contra: se ven dos botones albaricoque, «Ya pagué» detrás y «Empezar» adelante. Compiten.",
+    "En teléfonos pequeños la app casi no se ve."
+   ]
+  },
+  {
+   "h": "«Bloques de color»",
+   "p": "Sale de tu referencia Financy: fondo oscuro, la imagen dentro de formas de color y el título grande abajo. La casa va en dos piezas, con un círculo celeste y una pieza índigo.",
+   "imgs": [
+    [
+     "b-3-bloques.png",
+     "De día. A la izquierda, la pantalla como está ahora. A la derecha, «Bloques de color»: fondo casi negro, cuatro piezas arriba (un círculo celeste, el cielo, la casa y una pieza índigo) y el título grande y grueso",
+     "n"
+    ],
+    [
+     "b-3-bloques-noche.png",
+     "De noche. A la izquierda, la pantalla como está ahora. A la derecha, «Bloques de color» con la casa de noche",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: es la que más se aleja de lo de ahora. El título pesa más y se lee primero.",
+    "En contra: el círculo y la pieza índigo son adorno. No dicen nada.",
+    "En contra: de día el fondo es casi negro, y lo de ahora es índigo. Es la que más se parece a una plantilla.",
+    "En pantallas muy bajas el texto se monta sobre «Empezar». Si la elegís, hay que arreglarlo."
+   ]
+  },
+  {
+   "h": "«Horas en cuadritos»",
+   "p": "La hizo un agente nuevo que no conoce Homecoming. Recibió una descripción neutral de la app, las acciones y los textos de ahora. El brief decía que no hay ilustrador ni estilo previo: por eso no lleva la casa y trae sus propios colores y letra.",
+   "imgs": [
+    [
+     "b-4-cuadritos.png",
+     "De día. A la izquierda, la pantalla como está ahora. A la derecha, «Horas en cuadritos»: fondo claro, título «Recuperá tus horas.», una tarjeta oscura que dice «120 horas de trabajo» con 120 cuadritos, 42 encendidos, y el botón «Empezar» azul oscuro",
+     "n"
+    ],
+    [
+     "b-4-cuadritos-noche.png",
+     "De noche. A la izquierda, la pantalla como está ahora. A la derecha, «Horas en cuadritos» de noche",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: es la única que dice lo que hace distinta a la app: tu deuda en horas de trabajo.",
+    "En contra: trae textos nuevos («Recuperá tus horas.» y otra bajada) y cifras nuevas. Cada cifra que la app muestra necesita su prueba.",
+    "En contra: «42 recuperadas» se puede leer como un dato de la persona, y todavía no anotó nada.",
+    "Si te gusta, se vuelve a dibujar con Vidrio.",
+    "La cuenta del ejemplo cuadra: ₡519 000 al mes son ₡3 000 por hora, y ₡360 000 entre ₡3 000 son 120 horas."
+   ],
+   "nota": "El brief quedó guardado tal cual en los archivos del proyecto: sin-contexto/BRIEF.md."
+  },
+  {
+   "h": "En el teléfono más angosto",
+   "p": "A 320 × 568 px las cuatro caben y «Empezar» se ve sin deslizar. En «La puerta es el botón» y «Bloques de color» hay que deslizar para ver los enlaces de abajo.",
+   "imgs": [
+    [
+     "b-5-chico-1.png",
+     "A 320 px. A la izquierda, «La puerta es el botón». A la derecha, «La app detrás de la hoja», donde de la app solo se ve el saludo",
+     "n"
+    ],
+    [
+     "b-5-chico-2.png",
+     "A 320 px. A la izquierda, «Bloques de color». A la derecha, «Horas en cuadritos», sin la frase «Un plan puede cambiar. Tu valor no.»",
+     "n"
+    ]
+   ],
+   "nota": "En «Horas en cuadritos», en pantallas bajas no sale la frase «Un plan puede cambiar. Tu valor no.». Así lo decidió el agente que la hizo."
+  },
+  {
+   "h": "Qué se usa hoy afuera",
+   "p": "Leí dos fuentes y volví a ver tus dos referencias.",
+   "imgs": [],
+   "lista": [
+    "<a href=\"https://developer.apple.com/design/human-interface-guidelines/onboarding\">Apple, «Onboarding»</a>: lo ideal es que la app se entienda al usarla. Si hace falta bienvenida, que sea rápida y opcional. Es fuente primaria.",
+    "<a href=\"https://screensdesign.com/articles/app-onboarding-trends-2026/\">ScreensDesign, «7 App Onboarding Trends for 2026»</a>: mostrar un resultado creíble antes de describir funciones. La empresa vende una biblioteca de pantallas y no dice la fecha. Lo tomo como opinión.",
+    "Figma Community: no pude listar lo más usado ni lo gratis. La búsqueda devolvió un error 403.",
+    "Cushion, tu referencia: la dibujé y la dejé fuera, porque se parecía demasiado a lo de ahora. Es un kit de pago y solo vi la demo.",
+    "Financy, tu referencia: archivo gratis de la comunidad. De ahí sale «Bloques de color».",
+    "«La app detrás de la hoja» y «Horas en cuadritos» siguen las dos fuentes: enseñan un resultado en vez de describir."
+   ]
+  },
+  {
+   "h": "Mi recomendación",
+   "p": "«La puerta es el botón».",
+   "imgs": [],
+   "lista": [
+    "Es la única que no podría ser de otra app: sale del logo y de la casa.",
+    "Lo que más me enseñó la opción sin contexto: hoy la primera pantalla no dice que la deuda se ve en horas. Eso es un cambio de texto. Se puede sumar a cualquiera de las cuatro y se vota aparte.",
+    "Mi duda: ninguna se probó con personas. No sé si la gente ve la puerta como botón."
+   ]
+  },
+  {
+   "h": "Cómo se midió y qué falta",
+   "p": "Son dibujos de opciones, no la maqueta final. La que elijás se termina y se mide entera.",
+   "imgs": [],
+   "lista": [
+    "Las tres que dibujé: 54 de 54 casos (3 opciones, 9 tamaños de teléfono, de día y de noche). Revisa que nada se salga ni tape los botones, toques de 44 px, 8 px entre piezas y «Empezar» visible sin deslizar.",
+    "Con 81 px menos de alto, por las áreas seguras del iPhone: 50 de 54. Fallan los dos tamaños más bajos de «Bloques de color»: el texto se monta sobre «Empezar». Las otras dos pasan.",
+    "La prueba se vio fallar con cuatro fallas puestas a propósito. No mide el espacio entre los enlaces de abajo ni con la línea de privacidad.",
+    "Mirando las capturas hallé una falla que las pruebas no veían: en 5 de los 9 tamaños el rótulo «Empezar» se salía de la puerta o quedaba muy cerca del borde. Está arreglada y ahora se mide, en español y en inglés.",
+    "Contraste de las letras: 72 de 72 frases a 440 px, de día y de noche. Con una letra pálida puesta a propósito, 64 de 72.",
+    "«Horas en cuadritos» la midió su agente. Yo solo vi las imágenes y revisé la cuenta. Él anotó tres faltas: botones a 4 px a 320 px, un botón que se distingue poco del fondo y una letra que viene de internet.",
+    "Pasó por una revisión independiente. Corregí lo que halló. Dejé dos cosas menores que no cambian las opciones.",
+    "Skills: artifact-design (esta página), design-critique (a favor y en contra), frontend-design (el agente de la cuarta).",
+    "No comprobado en iPhone, en Safari ni en el visor de claude.ai. Todo se vio en Chromium."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "nota": "Diferencias EXACTAS permitidas entre la bolsa de la 7.114 (Ajustes + «Más») y la de agrupado (Ajustes agrupado + «Datos de ejemplo»). medir.js exige que la diferencia real sea exactamente esta lista, con sus cuentas: ni una de más ni una de menos. estilo contra la 7.114: lista vacía. Porqués en MEDIDAS-ajustes.md.",
+ "renglones": [
+  {
+   "r": "txt: Más",
+   "d": -2,
+   "porque": "sale la fila «Más» (su nombre) y el título «Más» de la pantalla"
+  },
+  {
+   "r": "txt: Ejemplos, archivos y recorrido",
+   "d": -1,
+   "porque": "sale la frase de la fila «Más»"
+  },
+  {
+   "r": "toca: more | más ejemplos, archivos y recorrido ›",
+   "d": -1,
+   "porque": "la fila «Más» deja de llamarse así: es la misma fila (data-action=more), ahora «Datos de ejemplo ›»"
+  },
+  {
+   "r": "toca: more | datos de ejemplo ›",
+   "d": 1,
+   "porque": "la misma fila de arriba con su nombre nuevo, que es el título que ya existía"
+  },
+  {
+   "r": "dibujo: img | 85379-7j0fg9",
+   "d": -1,
+   "porque": "el dibujo de las llaves (versión de día) sale de Ajustes (Wil pidió menos dibujos; va en otra tarjeta)",
+   "tema": "light"
+  },
+  {
+   "r": "dibujo: img | 93699-i0xj83",
+   "d": -1,
+   "tema": "dark",
+   "porque": "el mismo dibujo de las llaves en su versión de noche (la app pinta otra imagen de noche)"
+  },
+  {
+   "r": "txt: Tus números",
+   "d": 1,
+   "porque": "texto nuevo permitido (rótulo de grupo); Wil lo vota"
+  },
+  {
+   "r": "txt: La app",
+   "d": 1,
+   "porque": "texto nuevo permitido (rótulo de grupo); Wil lo vota"
+  },
+  {
+   "r": "txt: Ayuda",
+   "d": 1,
+   "porque": "texto nuevo permitido (rótulo de grupo); Wil lo vota"
+  },
+  {
+   "r": "txt: Datos de ejemplo",
+   "d": 1,
+   "porque": "el título que ya existía se reusa como nombre de la fila nueva de «Ayuda»; el título de la pantalla se queda (1 → 2)"
+  }
+ ]
+}

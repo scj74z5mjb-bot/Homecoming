@@ -1,0 +1,93 @@
+{
+ "reglas": {
+  "capa-600": true,
+  "encendido-1500": true,
+  "reducir": true,
+  "franja-quieta": false
+ },
+ "pasos": [
+  {
+   "de": "1 today «Cuando pagués, tocá aquí»",
+   "a": "2 debts «A cuál le toca primero»",
+   "cruzaPestana": true,
+   "cambiaPestana": 34,
+   "cambiaPaso": 115,
+   "encendido": 450,
+   "cuadrosGrabados": 35,
+   "cuadros": 7,
+   "bordeDe": 280.3,
+   "bordeA": -215.9,
+   "pasa": true,
+   "capaPasa": true,
+   "menosDe600": true
+  },
+  {
+   "de": "2 debts «A cuál le toca primero»",
+   "a": "3 debts «Anotar»",
+   "cruzaPestana": false,
+   "cambiaPestana": null,
+   "cambiaPaso": 3,
+   "encendido": 341,
+   "cuadrosGrabados": 4,
+   "cuadros": 6,
+   "bordeDe": -215.9,
+   "bordeA": -215.9,
+   "pasa": true,
+   "capaPasa": true,
+   "menosDe600": true
+  },
+  {
+   "de": "3 debts «Anotar»",
+   "a": "4 savings «Lo que te queda»",
+   "cruzaPestana": true,
+   "cambiaPestana": 37,
+   "cambiaPaso": 88,
+   "encendido": 435,
+   "cuadrosGrabados": 17,
+   "cuadros": 7,
+   "bordeDe": -215.9,
+   "bordeA": 250.1,
+   "pasa": true,
+   "capaPasa": true,
+   "menosDe600": true
+  },
+  {
+   "de": "4 savings «Lo que te queda»",
+   "a": "5 progress «Tus horas»",
+   "cruzaPestana": true,
+   "cambiaPestana": 19,
+   "cambiaPaso": 37,
+   "encendido": 422,
+   "cuadrosGrabados": 32,
+   "cuadros": 7,
+   "bordeDe": 250.1,
+   "bordeA": 304.1,
+   "pasa": true,
+   "capaPasa": true,
+   "menosDe600": true
+  },
+  {
+   "de": "5 progress «Tus horas»",
+   "a": "6 progress «Tus intereses»",
+   "cruzaPestana": false,
+   "cambiaPestana": null,
+   "cambiaPaso": 5,
+   "encendido": 386,
+   "cuadrosGrabados": 25,
+   "cuadros": 6,
+   "bordeDe": 304.1,
+   "bordeA": 304.1,
+   "pasa": true,
+   "capaPasa": true,
+   "menosDe600": true
+  }
+ ],
+ "reducir": {
+  "pestanaEnElMismoToque": "debts",
+  "pasoEnElMismoToque": 1,
+  "animaciones50ms": 0,
+  "ventanaSobreLoIluminado": true,
+  "tarjetaOpaca": true,
+  "pasa": true
+ }
+}

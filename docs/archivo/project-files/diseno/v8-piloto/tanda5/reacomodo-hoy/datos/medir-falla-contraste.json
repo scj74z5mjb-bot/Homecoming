@@ -1,0 +1,71 @@
+{
+ "anchos": [
+  440
+ ],
+ "temas": [
+  "light",
+  "dark"
+ ],
+ "estados": [
+  "base",
+  "uno-pagado"
+ ],
+ "cuenta": {
+  "consola": {
+   "si": 13,
+   "total": 13
+  },
+  "fuera-cortado": {
+   "si": 12,
+   "total": 12
+  },
+  "espacio-8px": {
+   "si": 12,
+   "total": 12
+  },
+  "toques-44": {
+   "si": 12,
+   "total": 12
+  },
+  "no-se-pierde": {
+   "si": 12,
+   "total": 12
+  },
+  "albaricoque-1": {
+   "si": 12,
+   "total": 12
+  },
+  "linea-4px": {
+   "si": 8,
+   "total": 8
+  },
+  "paradas=hoja": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 6,
+   "total": 12
+  },
+  "contraste-graficos": {
+   "si": 42,
+   "total": 46
+  }
+ },
+ "total": [
+  133,
+  143
+ ],
+ "fallas": [
+  "contraste-texto · hoy-ordenado_base_light_440 «Ver los 3 pagos del mes» 1.3 (#C9C3B8 sobre #DCDCF4)",
+  "contraste-texto · hoy-ordenado_uno-pagado_light_440 «Ver los 3 pagos del mes» 1.3 (#C9C3B8 sobre #DCDCF4)",
+  "contraste-texto · mes-en-el-camino+todas_base_light_440 «toca pagar el 5» 1.51 (#C9C3B8 sobre #F4ECEC); «toca pagar el 15» 1.59 (#C9C3B8 sobre #F4F4EC); «toca pagar el 20» 1.59 (#C9C3B8 sobre #F4F4EC)",
+  "contraste-texto · mes-en-el-camino+todas_uno-pagado_light_440 «pagado el 11» 1.59 (#C9C3B8 sobre #F4F4EC); «toca pagar el 15» 1.59 (#C9C3B8 sobre #F4F4EC); «toca pagar el 20» 1.59 (#C9C3B8 sobre #F4F4EC)",
+  "contraste-texto · mes-en-el-camino_base_light_440 «toca pagar el 15» 1.51 (#C9C3B8 sobre #F4ECEC); «toca pagar el 20» 1.59 (#C9C3B8 sobre #F4F4EC)",
+  "contraste-texto · mes-en-el-camino_uno-pagado_light_440 «toca pagar el 20» 1.51 (#C9C3B8 sobre #F4ECEC)",
+  "contraste-graficos · mes-en-el-camino+todas_base_light_440 tope 1.11 (#EFE6DA sobre #FDF0E7)",
+  "contraste-graficos · mes-en-el-camino+todas_uno-pagado_light_440 tope 1.11 (#EFE6DA sobre #FDF0E7)",
+  "contraste-graficos · mes-en-el-camino_base_light_440 tope 1.1 (#EFE6DA sobre #FDEFE5)",
+  "contraste-graficos · mes-en-el-camino_uno-pagado_light_440 tope 1.1 (#EFE6DA sobre #FCEFE7)"
+ ]
+}

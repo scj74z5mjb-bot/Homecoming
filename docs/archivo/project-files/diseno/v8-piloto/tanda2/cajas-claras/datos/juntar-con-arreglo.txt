@@ -1,0 +1,88 @@
+{
+ "rutas": 90,
+ "abiertas": 89,
+ "noAbiertas": [],
+ "hallazgos": 184,
+ "hojasConHallazgos": 50,
+ "porTipo": {
+  "raya de día": 16,
+  "caja clara": 96,
+  "contraste": 72
+ },
+ "distintos": 72,
+ "excepciones": 128,
+ "oscurasEnPestanas": 0,
+ "errores": []
+}
+raya de día | base | Pagos de este mes | normal | div.mp-row.sel | Tarjeta › toca pagar el 5 ₡140,000 Por p | #F6F1E7 | 0.883 | tokens --ink,--on-cta,--on-green,--nav,--cr-hoja,--cr-pie,--vd-base | 440-día 320-día
+caja clara | base | Lo que te llega al mes | normal | button.btn.wide[data-action=ing-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Anotar un pago extra | normal | button#xBtn.btn.wide[data-action=extra-confirm] | Anotar el pago extra | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Nueva deuda | normal | button.btn.wide[data-action=debt-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Cuánto pago al mes | normal | button.btn.wide[data-action=budget-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Día de pago | normal | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Lo básico | normal | button.btn.wide[data-action=ess-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Gasto del año | normal | button.btn.wide[data-action=yearly-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Anotar a mano | normal | button.btn.wide[data-action=pf-hand-add] | Anotar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Agregué a mi ahorro | normal | button.btn.wide[data-action=fund-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Usé mi ahorro | normal | button.btn.wide[data-action=fund-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | ¿Querés ahorrar? Acá te ayudo | normal | button.btn[data-action=fund] | Agregué | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Tarjeta › Deuda | normal | button.btn.wide[data-action=debt-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Tarjeta › Color de Tarjeta | normal | button.btn.wide[data-action=dc-ok] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+raya de día | base | Tarjeta › Color de Tarjeta | normal | span.bg-ci |  | #F6F1E7 | 0.883 | tokens --ink,--on-cta,--on-green,--nav,--cr-hoja,--cr-pie,--vd-base | 440-día 320-día
+caja clara | base | Presupuesto PRO › Cuánto va a cada grupo | normal | button.btn.wide[data-action=bg-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | base | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa | normal | button.btn.wide[data-action=bg-c-ok] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+raya de día | base | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa | normal | span.bg-ci.q | ? | #F6F1E7 | 0.883 | tokens --ink,--on-cta,--on-green,--nav,--cr-hoja,--cr-pie,--vd-base | 440-día 320-día
+caja clara | base | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida | normal | button.btn.wide[data-action=bg-c-ok] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+raya de día | base | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida | normal | span.bg-ci.q | ? | #F6F1E7 | 0.883 | tokens --ink,--on-cta,--on-green,--nav,--cr-hoja,--cr-pie,--vd-base | 440-día 320-día
+caja clara | pro | Día de pago | normal | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | pro | Casa | normal | button.btn.wide[data-action=bg-log] | Anotar en Casa | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | pro | Comida | normal | button.btn.wide[data-action=bg-log] | Anotar en Comida | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | pro | Cuánto va a cada grupo | normal | button.btn.wide[data-action=bg-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+raya de día | pro | Pagos de este mes | normal | div.mp-row.sel | Tarjeta › toca pagar el 5 ₡140,000 Por p | #F6F1E7 | 0.883 | tokens --ink,--on-cta,--on-green,--nav,--cr-hoja,--cr-pie,--vd-base | 440-día 320-día
+caja clara | pro | Gasto del año | normal | button.btn.wide[data-action=yearly-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | pro | Anotar a mano | normal | button.btn.wide[data-action=pf-hand-add] | Anotar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | pro | Casa › Casa | normal | button.btn[data-action=sheet-back] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+raya de día | pro | Cuánto va a cada grupo › Color y emoji de Casa | normal | span.bg-ci.q | ? | #F6F1E7 | 0.883 | tokens --ink,--on-cta,--on-green,--nav,--cr-hoja,--cr-pie,--vd-base | 440-día 320-día
+caja clara | pro | Cuánto va a cada grupo › Color y emoji de Casa | normal | button.btn.wide[data-action=bg-c-ok] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+raya de día | pro | Cuánto va a cada grupo › Color y emoji de Comida | normal | span.bg-ci.q | ? | #F6F1E7 | 0.883 | tokens --ink,--on-cta,--on-green,--nav,--cr-hoja,--cr-pie,--vd-base | 440-día 320-día
+caja clara | pro | Cuánto va a cada grupo › Color y emoji de Comida | normal | button.btn.wide[data-action=bg-c-ok] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | pro | Casa › Casa › Otros | normal | button.btn[data-action=sheet-back] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | pro | Casa › Casa › Comida | normal | button.btn[data-action=sheet-back] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | pro | Casa › Casa › Pasajes o gasolina | normal | button.btn[data-action=sheet-back] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | pro | Casa › Casa › Familia y salud | normal | button.btn[data-action=sheet-back] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | pro | Casa › Casa › Gustitos | normal | button.btn[data-action=sheet-back] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | pro | Pagos de este mes › Tarjeta › Deuda | normal | button.btn.wide[data-action=debt-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+raya de día | pro | Pagos de este mes › Tarjeta › Color de Tarjeta | normal | span.bg-ci |  | #F6F1E7 | 0.883 | tokens --ink,--on-cta,--on-green,--nav,--cr-hoja,--cr-pie,--vd-base | 440-día 320-día
+caja clara | pro | Pagos de este mes › Tarjeta › Color de Tarjeta | normal | button.btn.wide[data-action=dc-ok] | Listo | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | vacio | Lo básico | normal | button.btn.wide[data-action=ess-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | vacio | Lo que te llega al mes | normal | button.btn.wide[data-action=ing-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | vacio | Nueva deuda | normal | button.btn.wide[data-action=debt-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | vacio | Cuánto pago al mes | normal | button.btn.wide[data-action=budget-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | vacio | Día de pago | normal | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | vacio | Gasto del año | normal | button.btn.wide[data-action=yearly-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | vacio | Agregué a mi ahorro | normal | button.btn.wide[data-action=fund-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | vacio | Usé mi ahorro | normal | button.btn.wide[data-action=fund-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | vacio | ¿Querés ahorrar? Acá te ayudo | normal | button.btn[data-action=fund] | Agregué | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | vacio | ¿Querés ahorrar? Acá te ayudo › Ahorro al mes | normal | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | ajustes | Día de pago | normal | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | ajustes | Horas que trabajás a la semana | normal | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | ajustes | Lo básico al mes | normal | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | ajustes | Ahorro al mes | normal | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | ajustes | Cómo te llamo | normal | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+caja clara | ajustes | Contanos | normal | button.btn.wide[data-action=fb-wa] | Abrir WhatsApp | #B5C6FF | 0.574 | tokens --cta,--ill-b,--cr-logo | 440-noche 320-noche
+contraste | base | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa | normal | (texto) | en Comida | #2794C6 | 3.04 | tokens  | 320-noche 320-día 440-noche 440-día
+contraste | base | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa | normal | (texto) | en Pasajes o gasolina | #D06C98 | 2.97 | tokens  | 320-noche 320-día 440-noche 440-día
+contraste | base | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa | normal | (texto) | en Familia y salud | #D06C98 | 2.97 | tokens  | 440-noche 440-día
+contraste | base | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida | normal | (texto) | en Casa | #F6F1E7 | 1 | tokens  | 320-noche 320-día 440-noche 440-día
+contraste | base | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida | normal | (texto) | en Pasajes o gasolina | #D06C98 | 2.97 | tokens  | 320-noche 320-día 440-noche 440-día
+contraste | base | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida | normal | (texto) | en Familia y salud | #D06C98 | 2.97 | tokens  | 440-noche 440-día
+contraste | base | Tarjeta › Color de Tarjeta | normal | (texto) | en Préstamo Popular | #21BFA0 | 2.07 | tokens  | 320-noche 320-día 440-noche 440-día
+contraste | base | Tarjeta › Color de Tarjeta | normal | (texto) | en Carro | #21BFA0 | 2.07 | tokens  | 320-noche 320-día 440-noche 440-día
+contraste | pro | Cuánto va a cada grupo › Color y emoji de Casa | normal | (texto) | en Comida | #2794C6 | 3.04 | tokens  | 320-noche 320-día 440-noche 440-día
+contraste | pro | Cuánto va a cada grupo › Color y emoji de Casa | normal | (texto) | en Pasajes o gasolina | #D06C98 | 2.97 | tokens  | 320-noche 320-día 440-noche 440-día
+contraste | pro | Cuánto va a cada grupo › Color y emoji de Casa | normal | (texto) | en Familia y salud | #D06C98 | 2.97 | tokens  | 440-noche 440-día
+contraste | pro | Cuánto va a cada grupo › Color y emoji de Comida | normal | (texto) | en Casa | #F6F1E7 | 1 | tokens  | 320-noche 320-día 440-noche 440-día
+contraste | pro | Cuánto va a cada grupo › Color y emoji de Comida | normal | (texto) | en Pasajes o gasolina | #D06C98 | 2.97 | tokens  | 320-noche 320-día 440-noche 440-día
+contraste | pro | Cuánto va a cada grupo › Color y emoji de Comida | normal | (texto) | en Familia y salud | #D06C98 | 2.97 | tokens  | 440-noche 440-día
+contraste | pro | Pagos de este mes › Tarjeta › Color de Tarjeta | normal | (texto) | en Préstamo Popular | #21BFA0 | 2.07 | tokens  | 320-noche 320-día 440-noche 440-día
+contraste | pro | Pagos de este mes › Tarjeta › Color de Tarjeta | normal | (texto) | en Carro | #21BFA0 | 2.07 | tokens  | 320-noche 320-día 440-noche 440-día

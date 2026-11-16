@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homecoming</title>
+<meta name="theme-color" content="#EFF0F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1126" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  color-scheme: light;
+  --bg:#EFF0F7;
+  --ink:#161A3D;
+  --muted:#4A4F72;
+  --card:#1C2150;
+  --card-ink:#F3F0E8;
+  --card-muted:#B9BCDA;
+  --tile-off:rgba(255,255,255,.07);
+  --tile-off-line:rgba(255,255,255,.36);
+  --lamp:#FFC15E;
+  --lamp-glow:rgba(255,193,94,.0);
+  --primary:#1C2150;
+  --primary-ink:#FFFFFF;
+  --secondary:#DEE0EE;
+  --secondary-ink:#161A3D;
+  --link:#2E37A0;
+  --focus:#2E37A0;
+  --fade:rgba(239,240,247,0);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0E1126;
+    --ink:#F2EFE7;
+    --muted:#A7ABC9;
+    --card:#1A1E44;
+    --card-ink:#F3F0E8;
+    --card-muted:#B3B6D6;
+    --tile-off:rgba(255,255,255,.05);
+    --tile-off-line:rgba(255,255,255,.34);
+    --lamp:#FFC15E;
+    --lamp-glow:rgba(255,193,94,.45);
+    --primary:#FFC15E;
+    --primary-ink:#1A1530;
+    --secondary:#23284F;
+    --secondary-ink:#F2EFE7;
+    --link:#C9CCF5;
+    --focus:#FFC15E;
+    --fade:rgba(14,17,38,0);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0E1126;
+  --ink:#F2EFE7;
+  --muted:#A7ABC9;
+  --card:#1A1E44;
+  --card-ink:#F3F0E8;
+  --card-muted:#B3B6D6;
+  --tile-off:rgba(255,255,255,.05);
+  --tile-off-line:rgba(255,255,255,.34);
+  --lamp:#FFC15E;
+  --lamp-glow:rgba(255,193,94,.45);
+  --primary:#FFC15E;
+  --primary-ink:#1A1530;
+  --secondary:#23284F;
+  --secondary-ink:#F2EFE7;
+  --link:#C9CCF5;
+  --focus:#FFC15E;
+  --fade:rgba(14,17,38,0);
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;
+  font-optical-sizing:auto;
+  font-size:17px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:12px}
+
+.screen{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  padding:0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
+  max-width:520px;
+  margin:0 auto;
+}
+
+/* ---------- Header ---------- */
+.top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:max(10px, env(safe-area-inset-top));
+  min-height:64px;
+  gap:8px;
+}
+.mark{
+  display:flex;align-items:center;gap:10px;
+  font-weight:700;font-size:20px;letter-spacing:-.01em;
+  font-variation-settings:"wdth" 92;
+}
+.mark i{
+  width:12px;height:12px;border-radius:3px;background:var(--lamp);
+  box-shadow:0 0 10px var(--lamp-glow);
+  display:block;flex:none;
+}
+.tools{display:flex;align-items:center;gap:6px}
+.icon-btn{
+  width:44px;height:44px;border-radius:22px;
+  display:grid;place-items:center;
+  background:var(--secondary);color:var(--secondary-ink);
+}
+.icon-btn svg{width:20px;height:20px}
+.lang-btn{
+  min-height:44px;padding:0 16px;border-radius:22px;
+  background:var(--secondary);color:var(--secondary-ink);
+  font-size:15px;font-weight:600;
+}
+.sun{display:none}
+:root[data-theme="dark"] .sun{display:block}
+:root[data-theme="dark"] .moon{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .sun{display:block}
+  :root:not([data-theme="light"]) .moon{display:none}
+}
+
+/* ---------- Main ---------- */
+main{flex:1;display:flex;flex-direction:column;padding-top:clamp(12px, 3.2vh, 36px)}
+.lift{flex:.45 1 0;min-height:0;max-height:72px}
+h1{
+  font-size:clamp(34px, 11.4vw, 52px);
+  line-height:1.02;
+  letter-spacing:-.03em;
+  font-weight:760;
+  font-variation-settings:"wdth" 86;
+  text-wrap:balance;
+}
+.lead{
+  margin-top:clamp(10px, 1.7vh, 16px);
+  font-size:clamp(16px, 4.2vw, 18px);
+  color:var(--muted);
+  max-width:34ch;
+  text-wrap:pretty;
+}
+
+/* The hours card: the one memorable thing */
+.hours{
+  margin-top:clamp(18px, 3.4vh, 32px);
+  background:var(--card);
+  color:var(--card-ink);
+  border-radius:24px;
+  padding:clamp(16px, 2.4vh, 22px) 20px clamp(16px, 2.2vh, 20px);
+  border:1px solid rgba(255,255,255,.06);
+}
+.hours .cap{font-size:15px;line-height:1.35;color:var(--card-muted)}
+.hours .big{
+  margin-top:2px;
+  font-size:clamp(26px, 7.6vw, 34px);
+  line-height:1.1;
+  font-weight:700;
+  letter-spacing:-.02em;
+  font-variation-settings:"wdth" 88;
+  font-variant-numeric:tabular-nums;
+}
+.grid{
+  margin-top:clamp(12px, 1.8vh, 18px);
+  display:grid;
+  grid-template-columns:repeat(20, 1fr);
+  gap:4px;
+}
+.t{
+  aspect-ratio:1;border-radius:3px;
+  background:var(--tile-off);
+  box-shadow:inset 0 0 0 1px var(--tile-off-line);
+  transition:background-color .35s ease, box-shadow .35s ease, opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.t.on{background:var(--lamp);box-shadow:inset 0 0 0 1px var(--lamp), 0 0 7px var(--lamp-glow)}
+.grid.pre .t{opacity:0;transform:scale(.4)}
+.legend{
+  margin-top:clamp(10px, 1.6vh, 14px);
+  display:flex;flex-wrap:wrap;gap:4px 18px;
+  font-size:15px;color:var(--card-muted);
+  font-variant-numeric:tabular-nums;
+}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend b{font-weight:700;color:var(--card-ink)}
+.sw{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
+.sw.on{background:var(--lamp)}
+.sw.off{background:var(--tile-off);box-shadow:inset 0 0 0 1px var(--tile-off-line)}
+
+.motto{
+  margin-top:clamp(14px, 2.4vh, 22px);
+  font-size:16px;font-weight:600;color:var(--ink);
+}
+
+/* ---------- Actions ---------- */
+.actions{
+  position:sticky;bottom:0;
+  margin:0 calc(-1 * max(24px, env(safe-area-inset-left)));
+  padding:20px max(24px, env(safe-area-inset-left)) 6px;
+  background:linear-gradient(to bottom, var(--fade), var(--bg) 18px);
+  display:flex;flex-direction:column;gap:10px;
+}
+.spacer{flex:1 1 0;min-height:0}
+.btn{
+  width:100%;min-height:56px;border-radius:18px;
+  font-size:18px;font-weight:700;letter-spacing:-.005em;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:10px 20px;
+  transition:transform .12s ease, filter .12s ease;
+}
+.btn:active{transform:scale(.98);filter:brightness(.95)}
+.btn.primary{background:var(--primary);color:var(--primary-ink)}
+.btn.secondary{background:var(--secondary);color:var(--secondary-ink);min-height:52px;font-size:17px;font-weight:600}
+.link{
+  min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:16px;font-weight:600;color:var(--link);
+  text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;
+  padding:0 8px;
+}
+.privacy{
+  display:flex;align-items:flex-start;justify-content:center;gap:8px;
+  font-size:14px;line-height:1.4;color:var(--muted);text-align:left;
+  max-width:36ch;margin:0 auto;
+  padding-bottom:max(16px, env(safe-area-inset-bottom));
+}
+.privacy svg{width:16px;height:16px;flex:none;margin-top:2px}
+
+/* ---------- Medium phones ---------- */
+@media (max-width:420px){
+  .legend{font-size:14px;gap:4px 14px}
+}
+@media (max-height:900px){
+  main{padding-top:clamp(8px, 1.6vh, 16px)}
+  .hours{margin-top:clamp(14px, 2.2vh, 20px)}
+  .grid{grid-template-columns:repeat(24, 1fr);gap:3px}
+  .t{border-radius:2px}
+  .motto{margin-top:14px}
+  .actions{padding-top:14px}
+}
+/* ---------- Small phones ---------- */
+@media (max-width:380px){
+  .screen{padding-left:16px;padding-right:16px}
+  .actions{margin:0 -16px;padding-left:16px;padding-right:16px}
+  .grid{grid-template-columns:repeat(24, 1fr);gap:3px}
+  .t{border-radius:2px}
+  .hours{padding-left:16px;padding-right:16px;border-radius:20px}
+  .lang-btn{padding:0 14px}
+}
+@media (max-height:700px){
+  .top{min-height:56px}
+  main{padding-top:6px}
+  h1{font-size:clamp(28px, 8.8vw, 40px)}
+  .lead{font-size:15px;line-height:1.4;margin-top:8px}
+  .hours{margin-top:14px;padding-top:14px;padding-bottom:14px}
+  .hours .cap{font-size:14px}
+  .hours .big{font-size:24px}
+  .grid{margin-top:10px}
+  .legend{font-size:14px;margin-top:8px}
+  .motto{display:none}
+  .actions{gap:6px;padding-top:16px;padding-bottom:max(8px, env(safe-area-inset-bottom))}
+  .btn{min-height:50px;font-size:17px;border-radius:16px}
+  .btn.secondary{min-height:48px;font-size:16px}
+  .link{font-size:15px}
+  .privacy{font-size:13px}
+}
+
+@media (max-height:600px){
+  .top{min-height:48px;padding-top:max(2px, env(safe-area-inset-top))}
+  main{padding-top:2px}
+  h1{font-size:28px}
+  .lead{margin-top:6px;line-height:1.36}
+  .hours{margin-top:10px;padding-top:10px;padding-bottom:10px}
+  .hours .cap{font-size:13.5px;line-height:1.3}
+  .hours .big{font-size:22px}
+  .grid{margin-top:8px}
+  .grid{gap:2.5px}
+  .legend{margin-top:6px}
+  .actions{padding-top:10px;padding-bottom:2px;gap:4px}
+  .btn{min-height:48px}
+  .btn.secondary{min-height:46px}
+  .privacy{padding-bottom:max(6px, env(safe-area-inset-bottom));line-height:1.35}
+}
+
+/* ---------- Entrance (one orchestrated moment) ---------- */
+.rise{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.rise.d1{animation-delay:.05s}.rise.d2{animation-delay:.15s}.rise.d3{animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .rise{animation:none}
+  .t,.btn{transition:none}
+  .grid.pre .t{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="screen">
+  <header class="top">
+    <div class="mark" aria-label="homecoming"><i aria-hidden="true"></i><span>homecoming</span></div>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar a tema oscuro">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+      <button class="lang-btn" id="langBtn" type="button" lang="en">English</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="lift"></div>
+    <h1 class="rise d1" data-i="title">Recuperá tus horas.</h1>
+    <p class="lead rise d2" data-i="lead">Mirá tu deuda en horas de trabajo, armá un plan a tu ritmo y recuperá esas horas una por una. Sin juicios, sean como sean tus números.</p>
+
+    <section class="hours rise d3" aria-labelledby="hoursBig">
+      <p class="cap" data-i="cap">Si ganás ₡519&#8239;000 al mes, una deuda de ₡360&#8239;000 son</p>
+      <p class="big" id="hoursBig"><span id="hN">120</span> <span data-i="hoursUnit">horas de trabajo</span></p>
+      <div class="grid pre" id="grid" aria-hidden="true"></div>
+      <p class="legend">
+        <span><i class="sw on" aria-hidden="true"></i><span><b id="onN">42</b> <span data-i="won">recuperadas</span></span></span>
+        <span><i class="sw off" aria-hidden="true"></i><span><b id="offN">78</b> <span data-i="left">por recuperar</span></span></span>
+      </p>
+    </section>
+
+    <p class="motto" data-i="motto">Un plan puede cambiar. Tu valor no.</p>
+    <div class="spacer"></div>
+
+    <div class="actions">
+      <button class="btn primary" type="button" data-i="start">Empezar</button>
+      <button class="btn secondary" type="button" data-i="demo">Ver con datos de ejemplo</button>
+      <button class="link" type="button" data-i="other">Ya uso Homecoming en otro teléfono</button>
+    </div>
+    <p class="privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span data-i="privacy">No necesitás cuenta. Tus datos financieros se quedan con vos.</span>
+    </p>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var TOTAL = 120, WON = 42;
+  var T = {
+    es:{
+      title:"Recuperá tus horas.",
+      lead:"Mirá tu deuda en horas de trabajo, armá un plan a tu ritmo y recuperá esas horas una por una. Sin juicios, sean como sean tus números.",
+      cap:"Si ganás ₡519 000 al mes, una deuda de ₡360 000 son",
+      hoursUnit:"horas de trabajo",
+      won:"recuperadas", left:"por recuperar",
+      motto:"Un plan puede cambiar. Tu valor no.",
+      start:"Empezar", demo:"Ver con datos de ejemplo",
+      other:"Ya uso Homecoming en otro teléfono",
+      privacy:"No necesitás cuenta. Tus datos financieros se quedan con vos.",
+      langBtn:"English", langCode:"en",
+      toDark:"Cambiar a tema oscuro", toLight:"Cambiar a tema claro"
+    },
+    en:{
+      title:"Win back your hours.",
+      lead:"See your debt as hours of work, make a plan at your own pace, and win those hours back one by one. No judgment, whatever your numbers.",
+      cap:"If you earn ₡519,000 a month, a ₡360,000 debt is",
+      hoursUnit:"hours of work",
+      won:"won back", left:"to go",
+      motto:"A plan can change. Your worth doesn't.",
+      start:"Get started", demo:"See it with sample data",
+      other:"I already use Homecoming on another phone",
+      privacy:"No account needed. Your financial data stays with you.",
+      langBtn:"Español", langCode:"es",
+      toDark:"Switch to dark theme", toLight:"Switch to light theme"
+    }
+  };
+  var root = document.documentElement;
+  function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
+
+  /* language */
+  var lang = store("hc-lang") === "en" ? "en" : "es";
+  var langBtn = document.getElementById("langBtn");
+  function applyLang(){
+    var d = T[lang];
+    root.lang = lang;
+    document.querySelectorAll("[data-i]").forEach(function(el){ el.textContent = d[el.getAttribute("data-i")]; });
+    langBtn.textContent = d.langBtn;
+    langBtn.setAttribute("lang", d.langCode);
+    updateThemeLabel();
+  }
+  langBtn.addEventListener("click", function(){ lang = lang === "es" ? "en" : "es"; store("hc-lang", lang); applyLang(); });
+
+  /* theme */
+  var themeBtn = document.getElementById("themeBtn");
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  var saved = store("hc-theme");
+  if(saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  function isDark(){ var a = root.getAttribute("data-theme"); return a ? a === "dark" : mq.matches; }
+  function updateThemeLabel(){ themeBtn.setAttribute("aria-label", isDark() ? T[lang].toLight : T[lang].toDark); }
+  themeBtn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next); store("hc-theme", next); updateThemeLabel();
+  });
+  if(mq.addEventListener) mq.addEventListener("change", updateThemeLabel);
+
+  /* hours grid */
+  var grid = document.getElementById("grid"), tiles = [];
+  for(var i=0;i<TOTAL;i++){ var t = document.createElement("i"); t.className = "t"; grid.appendChild(t); tiles.push(t); }
+  var hN = document.getElementById("hN"), onN = document.getElementById("onN"), offN = document.getElementById("offN");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function finalState(){
+    grid.classList.remove("pre");
+    tiles.forEach(function(t, i){ t.style.transitionDelay = ""; t.classList.toggle("on", i < WON); });
+    hN.textContent = TOTAL; onN.textContent = WON; offN.textContent = TOTAL - WON;
+  }
+  function count(el, from, to, ms, delay){
+    var start = null;
+    setTimeout(function(){
+      function step(ts){
+        if(start === null) start = ts;
+        var p = Math.min(1, (ts - start) / ms), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(from + (to - from) * e);
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }, delay);
+  }
+  if(reduce){ finalState(); }
+  else{
+    /* 1. the hours appear (0.4 s to 1.3 s) while the number counts up */
+    hN.textContent = 0; onN.textContent = 0; offN.textContent = TOTAL;
+    tiles.forEach(function(t, i){ t.style.transitionDelay = (400 + i * 7) + "ms"; });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ grid.classList.remove("pre"); }); });
+    count(hN, 0, TOTAL, 900, 400);
+    /* 2. the first hours come back, lit one by one (1.6 s to 2.7 s) */
+    setTimeout(function(){
+      tiles.forEach(function(t){ t.style.transitionDelay = ""; });
+      tiles.slice(0, WON).forEach(function(t, i){ setTimeout(function(){ t.classList.add("on"); }, i * 26); });
+      count(onN, 0, WON, WON * 26, 0);
+      count(offN, TOTAL, TOTAL - WON, WON * 26, 0);
+    }, 1600);
+  }
+  applyLang();
+})();
+</script>
+</body>
+</html>

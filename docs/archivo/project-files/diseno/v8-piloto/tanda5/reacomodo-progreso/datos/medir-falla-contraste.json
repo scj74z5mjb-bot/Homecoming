@@ -1,0 +1,64 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 20,
+   "total": 20
+  },
+  "espacio-8px": {
+   "si": 24,
+   "total": 24
+  },
+  "toques-44": {
+   "si": 20,
+   "total": 20
+  },
+  "no-se-pierde": {
+   "si": 20,
+   "total": 20
+  },
+  "nada-nuevo": {
+   "si": 20,
+   "total": 20
+  },
+  "reducir-movimiento": {
+   "si": 20,
+   "total": 20
+  },
+  "consola": {
+   "si": 20,
+   "total": 20
+  },
+  "orden-y-tope": {
+   "si": 12,
+   "total": 12
+  },
+  "abrir-las-otras": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 10,
+   "total": 20
+  },
+  "contraste-graficos": {
+   "si": 152,
+   "total": 152
+  }
+ },
+ "total": {
+  "si": 322,
+  "tot": 332
+ },
+ "fallas": [
+  "contraste-texto · camino-recorrido+lista-base-light-440 «Tus logros» 1.34 (#C9C3B8 sobre #DEE0F2); «24 de setiembre de 2026» 1.55 (#C9C3B8 sobre #F5F0ED); «15 de setiembre» 1.57 (#C9C3B8 sobre #F9F1EC); «5 de setiembre» 1.58 (#C9C3B8 sobre #FAF2EC); «2 de setiembre de 2026» 1.6 (#C9C3B8 sobre #FAF3EE); «24 de agosto de 2026» 1.61 (#C9C3B8 sobre #FBF4EE); «Historial de pagos» 1.64 (#C9C3B8 sobre #FCF7EF); «Entradas y salidas» 1.65 (#C9C3B8 sobre #FCF8F0); «Ver tus intereses» 1.65 (#C9C3B8 sobre #FBF8F3); «Siguiente paso» 1.65 (#C9C3B8 sobre #FBF8F3); «¿Querés ahorrar? Acá te ayudo» 1.65 (#C9C3B8 sobre #FBF8F3)",
+  "contraste-texto · camino-recorrido+lista-muchos-light-440 «Tus logros» 1.34 (#C9C3B8 sobre #DEE0F2); «11 de noviembre» 1.56 (#C9C3B8 sobre #FAF0EA); «11 de noviembre» 1.59 (#C9C3B8 sobre #FAF3ED); «10 de noviembre» 1.65 (#C9C3B8 sobre #FCF8F0); «5 de noviembre» 1.66 (#C9C3B8 sobre #FCF8F1); «28 de octubre de 2026» 1.66 (#C9C3B8 sobre #FCF8F1); «Historial de pagos» 1.66 (#C9C3B8 sobre #FCF8F1); «Entradas y salidas» 1.66 (#C9C3B8 sobre #FCF8F1); «Ver tus intereses» 1.65 (#C9C3B8 sobre #FBF8F3); «Siguiente paso» 1.65 (#C9C3B8 sobre #FBF8F3); «¿Querés ahorrar? Acá te ayudo» 1.65 (#C9C3B8 sobre #FBF8F3)",
+  "contraste-texto · camino-recorrido+otras-base-light-440 «Tus logros» 1.34 (#C9C3B8 sobre #DEE0F2); «24 de setiembre de 2026» 1.55 (#C9C3B8 sobre #F5F0ED); «15 de setiembre» 1.57 (#C9C3B8 sobre #F9F1EC); «5 de setiembre» 1.58 (#C9C3B8 sobre #FAF2EC); «2 de setiembre de 2026» 1.6 (#C9C3B8 sobre #FAF3EE); «24 de agosto de 2026» 1.61 (#C9C3B8 sobre #FBF4EE); «Historial de pagos» 1.65 (#C9C3B8 sobre #FDF7F0); «Entradas y salidas» 1.66 (#C9C3B8 sobre #FCF8F1); «Ver tus intereses» 1.65 (#C9C3B8 sobre #FBF8F3); «Siguiente paso» 1.65 (#C9C3B8 sobre #FBF8F3); «¿Querés ahorrar? Acá te ayudo» 1.65 (#C9C3B8 sobre #FBF8F3)",
+  "contraste-texto · camino-recorrido+otras-muchos-light-440 «Tus logros» 1.34 (#C9C3B8 sobre #DEE0F2); «11 de noviembre» 1.56 (#C9C3B8 sobre #FAF0EA); «11 de noviembre» 1.59 (#C9C3B8 sobre #FAF3ED); «10 de noviembre» 1.65 (#C9C3B8 sobre #FCF8F0); «5 de noviembre» 1.66 (#C9C3B8 sobre #FCF8F1); «28 de octubre de 2026» 1.66 (#C9C3B8 sobre #FCF8F1); «Historial de pagos» 1.66 (#C9C3B8 sobre #FCF8F1); «Entradas y salidas» 1.66 (#C9C3B8 sobre #FCF8F1); «Ver tus intereses» 1.65 (#C9C3B8 sobre #FBF8F3); «Siguiente paso» 1.65 (#C9C3B8 sobre #FBF8F3); «¿Querés ahorrar? Acá te ayudo» 1.65 (#C9C3B8 sobre #FBF8F3)",
+  "contraste-texto · camino-recorrido-base-light-440 «Tus logros» 1.34 (#C9C3B8 sobre #DEE0F2); «24 de setiembre de 2026» 1.55 (#C9C3B8 sobre #F5F0ED); «15 de setiembre» 1.57 (#C9C3B8 sobre #F9F1EC); «5 de setiembre» 1.58 (#C9C3B8 sobre #FAF2EC); «2 de setiembre de 2026» 1.6 (#C9C3B8 sobre #FAF3EE); «24 de agosto de 2026» 1.61 (#C9C3B8 sobre #FBF4EE); «Historial de pagos» 1.64 (#C9C3B8 sobre #FCF7EF); «Entradas y salidas» 1.65 (#C9C3B8 sobre #FCF8F0); «Ver tus intereses» 1.65 (#C9C3B8 sobre #FBF8F3); «Siguiente paso» 1.65 (#C9C3B8 sobre #FBF8F3); «¿Querés ahorrar? Acá te ayudo» 1.65 (#C9C3B8 sobre #FBF8F3)",
+  "contraste-texto · camino-recorrido-muchos-light-440 «Tus logros» 1.34 (#C9C3B8 sobre #DEE0F2); «11 de noviembre» 1.56 (#C9C3B8 sobre #FAF0EA); «11 de noviembre» 1.59 (#C9C3B8 sobre #FAF3ED); «10 de noviembre» 1.65 (#C9C3B8 sobre #FCF8F0); «5 de noviembre» 1.66 (#C9C3B8 sobre #FCF8F1); «28 de octubre de 2026» 1.66 (#C9C3B8 sobre #FCF8F1); «Historial de pagos» 1.66 (#C9C3B8 sobre #FCF8F1); «Entradas y salidas» 1.66 (#C9C3B8 sobre #FCF8F1); «Ver tus intereses» 1.65 (#C9C3B8 sobre #FBF8F3); «Siguiente paso» 1.65 (#C9C3B8 sobre #FBF8F3); «¿Querés ahorrar? Acá te ayudo» 1.65 (#C9C3B8 sobre #FBF8F3)",
+  "contraste-texto · lo-que-llevas+lista-base-light-440 «Tus logros» 1.33 (#C9C3B8 sobre #E0DFEE); «Ver tus intereses» 1.58 (#C9C3B8 sobre #FBF2EA); «Historial de pagos» 1.6 (#C9C3B8 sobre #FBF3EC); «Siguiente paso» 1.65 (#C9C3B8 sobre #FBF8F3); «Entradas y salidas» 1.65 (#C9C3B8 sobre #FBF8F3)",
+  "contraste-texto · lo-que-llevas+lista-muchos-light-440 «Tus logros» 1.33 (#C9C3B8 sobre #E0DFEE); «Ver tus intereses» 1.58 (#C9C3B8 sobre #FBF2EA); «Historial de pagos» 1.6 (#C9C3B8 sobre #FBF3EC); «Siguiente paso» 1.65 (#C9C3B8 sobre #FBF8F3); «Entradas y salidas» 1.65 (#C9C3B8 sobre #FBF8F3)",
+  "contraste-texto · lo-que-llevas-base-light-440 «Tus logros» 1.33 (#C9C3B8 sobre #E0DFEF); «Ver tus intereses» 1.58 (#C9C3B8 sobre #FBF2EA); «Historial de pagos» 1.6 (#C9C3B8 sobre #FBF3EC); «Siguiente paso» 1.65 (#C9C3B8 sobre #FBF8F3); «Entradas y salidas» 1.65 (#C9C3B8 sobre #FBF8F3)",
+  "contraste-texto · lo-que-llevas-muchos-light-440 «Tus logros» 1.33 (#C9C3B8 sobre #E0DFEF); «Ver tus intereses» 1.58 (#C9C3B8 sobre #FBF2EA); «Historial de pagos» 1.6 (#C9C3B8 sobre #FBF3EC); «Siguiente paso» 1.65 (#C9C3B8 sobre #FBF8F3); «Entradas y salidas» 1.65 (#C9C3B8 sobre #FBF8F3)"
+ ]
+}

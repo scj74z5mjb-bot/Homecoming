@@ -1,0 +1,93 @@
+{
+ "falla": "tapa",
+ "rapido": true,
+ "props": [
+  "recorrido-al-dia",
+  "recorrido-por-paradas"
+ ],
+ "combos": 2,
+ "resumen": {
+  "iluminado-existe": {
+   "pasan": 29,
+   "de": 29
+  },
+  "iluminado-en-pantalla": {
+   "pasan": 29,
+   "de": 29
+  },
+  "ventana-cubre-60": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-no-tapa": {
+   "pasan": 15,
+   "de": 29
+  },
+  "toque-44": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-entera": {
+   "pasan": 29,
+   "de": 29
+  },
+  "espacio-8px": {
+   "pasan": 29,
+   "de": 29
+  },
+  "pasos": {
+   "pasan": 36,
+   "de": 36
+  },
+  "llega-al-final": {
+   "pasan": 7,
+   "de": 7
+  },
+  "no-se-pierde": {
+   "pasan": 107,
+   "de": 107
+  },
+  "contraste-texto": {
+   "pasan": 4,
+   "de": 4
+  },
+  "contraste-graficos": {
+   "pasan": 26,
+   "de": 26
+  },
+  "sin-errores": {
+   "pasan": 2,
+   "de": 2
+  }
+ },
+ "mal": {
+  "pasos": [],
+  "iluminado-existe": [],
+  "iluminado-en-pantalla": [],
+  "ventana-cubre-60": [],
+  "tarjeta-no-tapa": [
+   "al-dia base 440 día · today paso 2 (ct_today2_t): la tarjeta {\"x\":14,\"y\":287,\"w\":412,\"h\":211.8} pisa 53560 px² de la ventana {\"x\":11,\"y\":155,\"w\":418,\"h\":262}",
+   "al-dia base 440 día · debts paso 1 (ct_debts1_t): la tarjeta {\"x\":14,\"y\":434,\"w\":412,\"h\":211.8} pisa 49140 px² de la ventana {\"x\":31,\"y\":397,\"w\":378,\"h\":167}",
+   "al-dia base 440 día · savings paso 1 (ct_mn1_t): la tarjeta {\"x\":14,\"y\":137,\"w\":412,\"h\":288.3} pisa 53560 px² de la ventana {\"x\":0,\"y\":5,\"w\":440,\"h\":262}",
+   "al-dia base 440 día · savings paso 2 (ct_mn2_t): la tarjeta {\"x\":14,\"y\":-88,\"w\":412,\"h\":237.3} pisa 0 px² de la ventana {\"x\":11,\"y\":299,\"w\":418,\"h\":478} y sale de la pantalla",
+   "al-dia base 440 día · progress paso 1 (ct_prog1_t): la tarjeta {\"x\":14,\"y\":215,\"w\":412,\"h\":237.3} pisa 53560 px² de la ventana {\"x\":11,\"y\":129,\"w\":418,\"h\":216}",
+   "al-dia base 440 día · progress paso 2 (ct_prog_int_t): la tarjeta {\"x\":14,\"y\":481,\"w\":412,\"h\":237.3} pisa 53560 px² de la ventana {\"x\":11,\"y\":359,\"w\":418,\"h\":252}",
+   "al-dia base 440 día · progress paso 3 (ct_prog_tl_t): la tarjeta {\"x\":14,\"y\":197,\"w\":412,\"h\":237.3} pisa 53560 px² de la ventana {\"x\":11,\"y\":5,\"w\":418,\"h\":322}",
+   "al-dia base 440 día · progress paso 4 (ct_prog_fd_t): la tarjeta {\"x\":14,\"y\":469,\"w\":412,\"h\":262.8} pisa 53560 px² de la ventana {\"x\":9,\"y\":319,\"w\":422,\"h\":280}",
+   "por-paradas base 440 día · viaje paso 1 (ct_today2_t): la tarjeta {\"x\":14,\"y\":287,\"w\":412,\"h\":198.3} pisa 53560 px² de la ventana {\"x\":11,\"y\":155,\"w\":418,\"h\":262}",
+   "por-paradas base 440 día · viaje paso 4 (ct_mn1_t): la tarjeta {\"x\":14,\"y\":137,\"w\":412,\"h\":223.8} pisa 53560 px² de la ventana {\"x\":0,\"y\":5,\"w\":440,\"h\":262}",
+   "por-paradas base 440 día · viaje paso 5 (ct_prog1_t): la tarjeta {\"x\":14,\"y\":215,\"w\":412,\"h\":223.8} pisa 53560 px² de la ventana {\"x\":11,\"y\":129,\"w\":418,\"h\":216}",
+   "por-paradas base 440 día · viaje paso 6 (ct_prog_int_t): la tarjeta {\"x\":14,\"y\":481,\"w\":412,\"h\":223.8} pisa 53560 px² de la ventana {\"x\":11,\"y\":359,\"w\":418,\"h\":252}",
+   "por-paradas base 440 día · «?» de Hoy paso 2 (ct_today2_t): la tarjeta {\"x\":14,\"y\":287,\"w\":412,\"h\":211.8} pisa 53560 px² de la ventana {\"x\":11,\"y\":155,\"w\":418,\"h\":262}",
+   "por-paradas base 440 día · «?» de Deudas paso 1 (ct_debts1_t): la tarjeta {\"x\":14,\"y\":434,\"w\":412,\"h\":211.8} pisa 49140 px² de la ventana {\"x\":31,\"y\":397,\"w\":378,\"h\":167}"
+  ],
+  "toque-44": [],
+  "tarjeta-entera": [],
+  "espacio-8px": [],
+  "llega-al-final": [],
+  "no-se-pierde": [],
+  "sin-errores": [],
+  "contraste-texto": [],
+  "contraste-graficos": []
+ }
+}

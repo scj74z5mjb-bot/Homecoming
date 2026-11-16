@@ -1,0 +1,19 @@
+Fri Nov 13 03:22:16 UTC 2026
+1 · entrar desde today: NO · 0000
+1 · la sección no terminó: NO · page.click: Timeout 6000ms exceeded.
+2 · la sección no terminó: NO · page.click: Timeout 6000ms exceeded.
+3 · la sección no terminó: NO · page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+4 · button dentro de h2 con aria-expanded y aria-controls que existe: NO · [{"id":"","tag":"BUTTON","padre":"H2","exp":"false","controla":null,"existe":false,"dentro":false},{"id":"","tag":"BUTTON","padre":"H2","exp":"false","controla":null,"existe":false,"dentro":false},{"id":"","tag":"BUTTON","padre":"H2","exp":"false","controla":null,"existe":false,"dentro":false},{"id":"","tag":"BUTTON","padre":"H2","exp":"false","controla":null,"existe":false,"dentro":false}]
+4 · árbol: «Moneda» (cerrado) no está; «Ahorro al mes» (abierto) sí: NO · - heading "Ajustes" [level=1] | - heading "Tus números" [level=2]: |   - button "Tus números" | - heading "La app" [level=2]: | - heading "Tus datos" [level=2]: |   - button "Tus datos" | - heading "Ayuda" [level=2]: |   - button "Ayuda"
+4 · árbol: cada encabezado es heading nivel 2 con su botón; solo «Tus números» expandido: NO · ["- button \"Tus números\"","","- button \"Tus datos\"","- button \"Ayuda\""]
+4 · Tab llega a los 4 encabezados: NO · Tus números → La app → Tus datos → Ayuda
+4 · Tab no entra en un grupo cerrado: sí
+4 · la sección no terminó: NO · page.focus: Timeout 6000ms exceeded.
+6 · Ajustes desde Armá tu plan (informe): {"app":{"boton":"Revisar mi plan paso a paso","wiz":true,"engranajes":[]},"plegable":{"boton":"Revisar mi plan paso a paso","wiz":true,"engranajes":[]}}
+6 · desde Armá tu plan: la maqueta se alcanza igual que la 7.114 y, si se alcanza, trae los grupos: sí · 7.114: el engranaje no se ve dentro de Armá tu plan · plegable: el engranaje no se ve
+7 · la sección no terminó: NO · page.click: Timeout 6000ms exceeded.
+
+2 de 12 comprobaciones
+FALLA: 1 · entrar desde today | 1 · la sección no terminó | 2 · la sección no terminó | 3 · la sección no terminó | 4 · button dentro de h2 con aria-expanded y aria-controls que existe | 4 · árbol: «Moneda» (cerrado) no está; «Ahorro al mes» (abierto) sí | 4 · árbol: cada encabezado es heading nivel 2 con su botón; solo «Tus números» expandido | 4 · Tab llega a los 4 encabezados | 4 · la sección no terminó | 7 · la sección no terminó
+codigo 1
+Fri Nov 13 03:23:34 UTC 2026

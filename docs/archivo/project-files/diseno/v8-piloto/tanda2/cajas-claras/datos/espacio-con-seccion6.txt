@@ -1,0 +1,5 @@
+{
+ "hojasMedidas": 156,
+ "menosDe8": 0,
+ "mal": []
+}

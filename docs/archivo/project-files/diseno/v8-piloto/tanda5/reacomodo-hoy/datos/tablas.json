@@ -1,0 +1,1812 @@
+{
+ "v8 de hoy|base|440": {
+  "alto": 1164,
+  "bloques": 4,
+  "formas": [
+   "acceso redondo",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 84",
+   "hoyCajitas 166",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡140,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 524
+ },
+ "v8 de hoy|uno-pagado|440": {
+  "alto": 1184,
+  "bloques": 4,
+  "formas": [
+   "acceso redondo",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 104",
+   "hoyCajitas 166",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡165,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 544
+ },
+ "v8 de hoy|todos-pagados|440": {
+  "alto": 1054,
+  "bloques": 4,
+  "formas": [
+   "acceso redondo",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 104",
+   "hoyCajitas 166",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 4,
+  "finBloque1": 414
+ },
+ "v8 de hoy|cuotas|440": {
+  "alto": 1314,
+  "bloques": 5,
+  "formas": [
+   "acceso redondo",
+   "tarjeta de texto",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 104",
+   "cuoCard 120",
+   "hoyCajitas 160",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡80,000": 1,
+   "₡15,000": 1,
+   "₡110,000": 1
+  },
+  "toques": 5,
+  "finBloque1": 544
+ },
+ "v8 de hoy|siete|440": {
+  "alto": 1178,
+  "bloques": 4,
+  "formas": [
+   "acceso redondo",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 104",
+   "hoyCajitas 160",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡15,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 5,
+  "finBloque1": 544
+ },
+ "v8 de hoy|quincena|440": {
+  "alto": 1184,
+  "bloques": 4,
+  "formas": [
+   "acceso redondo",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 104",
+   "hoyCajitas 166",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡230,000": 1,
+   "₡93,750": 1
+  },
+  "toques": 5,
+  "finBloque1": 544
+ },
+ "v8 de hoy|una-deuda|440": {
+  "alto": 1106,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 160",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 656
+ },
+ "v8 de hoy|sin-deudas|440": {
+  "alto": 956,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 160",
+   "stepsCard 270",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡561,292": 1
+  },
+  "toques": 3,
+  "finBloque1": 324
+ },
+ "punto2": {
+  "hoy": "₡41,292",
+  "tuPlata": {
+   "rotulo": "Lo que te queda",
+   "num": "₡41,292",
+   "left": "₡41,292"
+  }
+ },
+ "Lo de hoy primero|base|440": {
+  "alto": 1117,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 243",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡140,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 683
+ },
+ "Lo de hoy primero|uno-pagado|440": {
+  "alto": 1117,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 243",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡165,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 683
+ },
+ "Lo de hoy primero|todos-pagados|440": {
+  "alto": 987,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 243",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 4,
+  "finBloque1": 553
+ },
+ "Lo de hoy primero|cuotas|440": {
+  "alto": 1254,
+  "bloques": 4,
+  "formas": [
+   "tarjeta de texto",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cuoCard 120",
+   "hoyCajitas 236",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡80,000": 1,
+   "₡15,000": 1,
+   "₡110,000": 1
+  },
+  "toques": 5,
+  "finBloque1": 560
+ },
+ "Lo de hoy primero|siete|440": {
+  "alto": 1110,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 236",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡15,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 5,
+  "finBloque1": 676
+ },
+ "Lo de hoy primero|quincena|440": {
+  "alto": 1117,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 243",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡230,000": 1,
+   "₡93,750": 1
+  },
+  "toques": 5,
+  "finBloque1": 683
+ },
+ "Lo de hoy primero|una-deuda|440": {
+  "alto": 1090,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 160",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 656
+ },
+ "Lo de hoy primero|sin-deudas|440": {
+  "alto": 956,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 160",
+   "stepsCard 270",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡561,292": 1
+  },
+  "toques": 3,
+  "finBloque1": 324
+ },
+ "El mes en el camino|base|440": {
+  "alto": 1217,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 343",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡140,000": 1,
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 7,
+  "finBloque1": 783
+ },
+ "El mes en el camino|uno-pagado|440": {
+  "alto": 1147,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 273",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 6,
+  "finBloque1": 713
+ },
+ "El mes en el camino|todos-pagados|440": {
+  "alto": 956,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 203",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 4,
+  "finBloque1": 513
+ },
+ "El mes en el camino|cuotas|440": {
+  "alto": 1361,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "tarjeta de texto",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 343",
+   "cuoCard 120",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡80,000": 1,
+   "₡25,000": 1,
+   "₡15,000": 2,
+   "₡110,000": 1
+  },
+  "toques": 7,
+  "finBloque1": 783
+ },
+ "El mes en el camino|siete|440": {
+  "alto": 1357,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 483",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡15,000": 1,
+   "₡26,000": 1,
+   "₡35,000": 1,
+   "₡25,000": 1,
+   "₡30,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 9,
+  "finBloque1": 923
+ },
+ "El mes en el camino|quincena|440": {
+  "alto": 1217,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 343",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡230,000": 1,
+   "₡40,000": 1,
+   "₡95,000": 1,
+   "₡93,750": 1
+  },
+  "toques": 7,
+  "finBloque1": 783
+ },
+ "El mes en el camino|una-deuda|440": {
+  "alto": 1093,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 163",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 659
+ },
+ "El mes en el camino|sin-deudas|440": {
+  "alto": 956,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 160",
+   "stepsCard 270",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡561,292": 1
+  },
+  "toques": 3,
+  "finBloque1": 324
+ },
+ "Variante: todas las paradas|base|440": {
+  "alto": 1324,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 336",
+   "hoyCajitas 90",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡140,000": 2,
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 8,
+  "finBloque1": 776
+ },
+ "Variante: todas las paradas|uno-pagado|440": {
+  "alto": 1324,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 336",
+   "hoyCajitas 90",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡165,000": 2,
+   "₡140,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 8,
+  "finBloque1": 776
+ },
+ "Variante: todas las paradas|todos-pagados|440": {
+  "alto": 1194,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 336",
+   "hoyCajitas 90",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡140,000": 1,
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 7,
+  "finBloque1": 646
+ },
+ "Variante: todas las paradas|cuotas|440": {
+  "alto": 1602,
+  "bloques": 5,
+  "formas": [
+   "camino",
+   "tarjeta de texto",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 476",
+   "cuoCard 120",
+   "hoyCajitas 84",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡80,000": 2,
+   "₡40,000": 1,
+   "₡35,000": 1,
+   "₡25,000": 1,
+   "₡15,000": 2,
+   "₡110,000": 1
+  },
+  "toques": 10,
+  "finBloque1": 916
+ },
+ "Variante: todas las paradas|siete|440": {
+  "alto": 1598,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 616",
+   "hoyCajitas 84",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡15,000": 2,
+   "₡32,000": 1,
+   "₡102,000": 1,
+   "₡26,000": 1,
+   "₡35,000": 1,
+   "₡25,000": 1,
+   "₡30,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 12,
+  "finBloque1": 1056
+ },
+ "Variante: todas las paradas|quincena|440": {
+  "alto": 1418,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 430",
+   "hoyCajitas 90",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡230,000": 2,
+   "₡55,000": 1,
+   "₡40,000": 1,
+   "₡95,000": 1,
+   "₡93,750": 1
+  },
+  "toques": 9,
+  "finBloque1": 870
+ },
+ "Variante: todas las paradas|una-deuda|440": {
+  "alto": 1234,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 196",
+   "hoyCajitas 84",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡520,000": 2,
+   "₡41,292": 1
+  },
+  "toques": 6,
+  "finBloque1": 692
+ },
+ "Variante: todas las paradas|sin-deudas|440": {
+  "alto": 956,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 160",
+   "stepsCard 270",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡561,292": 1
+  },
+  "toques": 3,
+  "finBloque1": 324
+ },
+ "Variante: todas, plegado|siete|440": {
+  "alto": 1510,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 528",
+   "hoyCajitas 84",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡15,000": 2,
+   "₡26,000": 1,
+   "₡35,000": 1,
+   "₡25,000": 1,
+   "₡30,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 11,
+  "finBloque1": 968
+ },
+ "Todo el mes en un camino|base|440": {
+  "alto": 1217,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 343",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡140,000": 1,
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 7,
+  "finBloque1": 783
+ },
+ "Todo el mes en un camino|uno-pagado|440": {
+  "alto": 1147,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 273",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 6,
+  "finBloque1": 713
+ },
+ "Todo el mes en un camino|todos-pagados|440": {
+  "alto": 956,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 203",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 4,
+  "finBloque1": 513
+ },
+ "Todo el mes en un camino|cuotas|440": {
+  "alto": 1361,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "tarjeta de texto",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 343",
+   "cuoCard 120",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡80,000": 1,
+   "₡25,000": 1,
+   "₡15,000": 2,
+   "₡110,000": 1
+  },
+  "toques": 7,
+  "finBloque1": 783
+ },
+ "Todo el mes en un camino|siete|440": {
+  "alto": 1357,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 483",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡15,000": 1,
+   "₡26,000": 1,
+   "₡35,000": 1,
+   "₡25,000": 1,
+   "₡30,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 9,
+  "finBloque1": 923
+ },
+ "Todo el mes en un camino|quincena|440": {
+  "alto": 1217,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 343",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡230,000": 1,
+   "₡40,000": 1,
+   "₡95,000": 1,
+   "₡93,750": 1
+  },
+  "toques": 7,
+  "finBloque1": 783
+ },
+ "Todo el mes en un camino|una-deuda|440": {
+  "alto": 1093,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 163",
+   "stepsCard 130",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 659
+ },
+ "Todo el mes en un camino|sin-deudas|440": {
+  "alto": 956,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 160",
+   "stepsCard 270",
+   "dayTip 136"
+  ],
+  "montos": {
+   "₡561,292": 1
+  },
+  "toques": 3,
+  "finBloque1": 324
+ },
+ "v8 de hoy|base|320": {
+  "alto": 1219,
+  "bloques": 4,
+  "formas": [
+   "acceso redondo",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 84",
+   "hoyCajitas 207",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡140,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 502
+ },
+ "v8 de hoy|uno-pagado|320": {
+  "alto": 1239,
+  "bloques": 4,
+  "formas": [
+   "acceso redondo",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 104",
+   "hoyCajitas 207",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡165,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 522
+ },
+ "v8 de hoy|todos-pagados|320": {
+  "alto": 1139,
+  "bloques": 4,
+  "formas": [
+   "acceso redondo",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 104",
+   "hoyCajitas 207",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 4,
+  "finBloque1": 422
+ },
+ "v8 de hoy|cuotas|320": {
+  "alto": 1397,
+  "bloques": 5,
+  "formas": [
+   "acceso redondo",
+   "tarjeta de texto",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 104",
+   "cuoCard 142",
+   "hoyCajitas 207",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡80,000": 1,
+   "₡15,000": 1,
+   "₡110,000": 1
+  },
+  "toques": 5,
+  "finBloque1": 526
+ },
+ "v8 de hoy|siete|320": {
+  "alto": 1227,
+  "bloques": 4,
+  "formas": [
+   "acceso redondo",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 104",
+   "hoyCajitas 191",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡15,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 5,
+  "finBloque1": 526
+ },
+ "v8 de hoy|quincena|320": {
+  "alto": 1239,
+  "bloques": 4,
+  "formas": [
+   "acceso redondo",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cr-accesos 104",
+   "hoyCajitas 207",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡230,000": 1,
+   "₡93,750": 1
+  },
+  "toques": 5,
+  "finBloque1": 522
+ },
+ "v8 de hoy|una-deuda|320": {
+  "alto": 1151,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 191",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 665
+ },
+ "v8 de hoy|sin-deudas|320": {
+  "alto": 1037,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 207",
+   "stepsCard 330",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡561,292": 1
+  },
+  "toques": 3,
+  "finBloque1": 371
+ },
+ "Lo de hoy primero|base|320": {
+  "alto": 1172,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 284",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡140,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 702
+ },
+ "Lo de hoy primero|uno-pagado|320": {
+  "alto": 1172,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 284",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡165,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 702
+ },
+ "Lo de hoy primero|todos-pagados|320": {
+  "alto": 1072,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 284",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 4,
+  "finBloque1": 602
+ },
+ "Lo de hoy primero|cuotas|320": {
+  "alto": 1342,
+  "bloques": 4,
+  "formas": [
+   "tarjeta de texto",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "cuoCard 142",
+   "hoyCajitas 284",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡80,000": 1,
+   "₡15,000": 1,
+   "₡110,000": 1
+  },
+  "toques": 5,
+  "finBloque1": 564
+ },
+ "Lo de hoy primero|siete|320": {
+  "alto": 1160,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 268",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡15,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 5,
+  "finBloque1": 690
+ },
+ "Lo de hoy primero|quincena|320": {
+  "alto": 1172,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 284",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡230,000": 1,
+   "₡93,750": 1
+  },
+  "toques": 5,
+  "finBloque1": 702
+ },
+ "Lo de hoy primero|una-deuda|320": {
+  "alto": 1135,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 191",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 665
+ },
+ "Lo de hoy primero|sin-deudas|320": {
+  "alto": 1021,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 207",
+   "stepsCard 330",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡561,292": 1
+  },
+  "toques": 3,
+  "finBloque1": 371
+ },
+ "El mes en el camino|base|320": {
+  "alto": 1319,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 431",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡140,000": 1,
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 7,
+  "finBloque1": 849
+ },
+ "El mes en el camino|uno-pagado|320": {
+  "alto": 1225,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 337",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 6,
+  "finBloque1": 755
+ },
+ "El mes en el camino|todos-pagados|320": {
+  "alto": 1055,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 267",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 4,
+  "finBloque1": 585
+ },
+ "El mes en el camino|cuotas|320": {
+  "alto": 1473,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "tarjeta de texto",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 415",
+   "cuoCard 142",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡80,000": 1,
+   "₡25,000": 1,
+   "₡15,000": 2,
+   "₡110,000": 1
+  },
+  "toques": 7,
+  "finBloque1": 837
+ },
+ "El mes en el camino|siete|320": {
+  "alto": 1495,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 603",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡15,000": 1,
+   "₡26,000": 1,
+   "₡35,000": 1,
+   "₡25,000": 1,
+   "₡30,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 9,
+  "finBloque1": 1025
+ },
+ "El mes en el camino|quincena|320": {
+  "alto": 1343,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 455",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡230,000": 1,
+   "₡40,000": 1,
+   "₡95,000": 1,
+   "₡93,750": 1
+  },
+  "toques": 7,
+  "finBloque1": 873
+ },
+ "El mes en el camino|una-deuda|320": {
+  "alto": 1155,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 211",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 685
+ },
+ "El mes en el camino|sin-deudas|320": {
+  "alto": 1021,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 207",
+   "stepsCard 330",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡561,292": 1
+  },
+  "toques": 3,
+  "finBloque1": 371
+ },
+ "Variante: todas las paradas|base|320": {
+  "alto": 1420,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 384",
+   "hoyCajitas 124",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡140,000": 2,
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 8,
+  "finBloque1": 802
+ },
+ "Variante: todas las paradas|uno-pagado|320": {
+  "alto": 1420,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 384",
+   "hoyCajitas 124",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡165,000": 2,
+   "₡140,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 8,
+  "finBloque1": 802
+ },
+ "Variante: todas las paradas|todos-pagados|320": {
+  "alto": 1320,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 384",
+   "hoyCajitas 124",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡140,000": 1,
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 7,
+  "finBloque1": 702
+ },
+ "Variante: todas las paradas|cuotas|320": {
+  "alto": 1714,
+  "bloques": 5,
+  "formas": [
+   "camino",
+   "tarjeta de texto",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 524",
+   "cuoCard 142",
+   "hoyCajitas 108",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡80,000": 2,
+   "₡40,000": 1,
+   "₡35,000": 1,
+   "₡25,000": 1,
+   "₡15,000": 2,
+   "₡110,000": 1
+  },
+  "toques": 10,
+  "finBloque1": 946
+ },
+ "Variante: todas las paradas|siete|320": {
+  "alto": 1760,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 736",
+   "hoyCajitas 108",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡15,000": 2,
+   "₡32,000": 1,
+   "₡102,000": 1,
+   "₡26,000": 1,
+   "₡35,000": 1,
+   "₡25,000": 1,
+   "₡30,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 12,
+  "finBloque1": 1158
+ },
+ "Variante: todas las paradas|quincena|320": {
+  "alto": 1562,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 526",
+   "hoyCajitas 124",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡230,000": 2,
+   "₡55,000": 1,
+   "₡40,000": 1,
+   "₡95,000": 1,
+   "₡93,750": 1
+  },
+  "toques": 9,
+  "finBloque1": 944
+ },
+ "Variante: todas las paradas|una-deuda|320": {
+  "alto": 1296,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 220",
+   "hoyCajitas 108",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡520,000": 2,
+   "₡41,292": 1
+  },
+  "toques": 6,
+  "finBloque1": 694
+ },
+ "Variante: todas las paradas|sin-deudas|320": {
+  "alto": 1021,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 207",
+   "stepsCard 330",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡561,292": 1
+  },
+  "toques": 3,
+  "finBloque1": 371
+ },
+ "Variante: todas, plegado|siete|320": {
+  "alto": 1648,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 624",
+   "hoyCajitas 108",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡15,000": 2,
+   "₡26,000": 1,
+   "₡35,000": 1,
+   "₡25,000": 1,
+   "₡30,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 11,
+  "finBloque1": 1046
+ },
+ "Todo el mes en un camino|base|320": {
+  "alto": 1331,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 431",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡140,000": 1,
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 7,
+  "finBloque1": 861
+ },
+ "Todo el mes en un camino|uno-pagado|320": {
+  "alto": 1237,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 337",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡165,000": 1,
+   "₡215,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 6,
+  "finBloque1": 767
+ },
+ "Todo el mes en un camino|todos-pagados|320": {
+  "alto": 1079,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 267",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 4,
+  "finBloque1": 609
+ },
+ "Todo el mes en un camino|cuotas|320": {
+  "alto": 1487,
+  "bloques": 4,
+  "formas": [
+   "camino",
+   "tarjeta de texto",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 415",
+   "cuoCard 142",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡80,000": 1,
+   "₡25,000": 1,
+   "₡15,000": 2,
+   "₡110,000": 1
+  },
+  "toques": 7,
+  "finBloque1": 851
+ },
+ "Todo el mes en un camino|siete|320": {
+  "alto": 1509,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 603",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡15,000": 1,
+   "₡26,000": 1,
+   "₡35,000": 1,
+   "₡25,000": 1,
+   "₡30,000": 1,
+   "₡93,333": 1
+  },
+  "toques": 9,
+  "finBloque1": 1039
+ },
+ "Todo el mes en un camino|quincena|320": {
+  "alto": 1355,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 455",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡230,000": 1,
+   "₡40,000": 1,
+   "₡95,000": 1,
+   "₡93,750": 1
+  },
+  "toques": 7,
+  "finBloque1": 885
+ },
+ "Todo el mes en un camino|una-deuda|320": {
+  "alto": 1167,
+  "bloques": 3,
+  "formas": [
+   "camino",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "rcMes 211",
+   "stepsCard 150",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡520,000": 1,
+   "₡41,292": 1
+  },
+  "toques": 5,
+  "finBloque1": 697
+ },
+ "Todo el mes en un camino|sin-deudas|320": {
+  "alto": 1021,
+  "bloques": 3,
+  "formas": [
+   "bloque de filas",
+   "lista numerada",
+   "consejo"
+  ],
+  "lista": [
+   "hoyCajitas 207",
+   "stepsCard 330",
+   "dayTip 160"
+  ],
+  "montos": {
+   "₡561,292": 1
+  },
+  "toques": 3,
+  "finBloque1": 371
+ }
+}

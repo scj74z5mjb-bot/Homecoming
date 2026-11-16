@@ -1,0 +1,12 @@
+Ya pagué (pago del mes)        aprobado 1 · anotar 2 (+1) · misma hoja sí «Ya pagué» en today · debajo 0 · Atrás: aprobado sin hoja en today, anotar sin hoja en today
+Anotar un pago extra           aprobado 1 · anotar 2 (+1) · misma hoja sí «Anotar un pago extra» en today · debajo 0 · Atrás: aprobado sin hoja en today, anotar sin hoja en today
+Ya lo pagué (gasto del año)    aprobado 3 · anotar 3 (0) · misma hoja sí «Riteve» en savings · debajo 1 · Atrás: aprobado «Gastos del año» en savings, anotar «Gastos del año» en savings
+Anotar a mano (un gasto)       aprobado 2 · anotar 2 (0) · misma hoja sí «Anotar a mano» en savings · debajo 0 · Atrás: aprobado sin hoja en savings, anotar sin hoja en savings
+Lo básico                      aprobado 2 · anotar 2 (0) · misma hoja sí «Lo básico» en savings · debajo 0 · Atrás: aprobado sin hoja en savings, anotar sin hoja en savings
+Agregué (al ahorro)            aprobado 2 · anotar 2 (0) · misma hoja sí «Agregué a mi ahorro» en progress · debajo 0 · Atrás: aprobado sin hoja en progress, anotar sin hoja en progress
+Usé (del ahorro)               aprobado 2 · anotar 2 (0) · misma hoja sí «Usé mi ahorro» en progress · debajo 0 · Atrás: aprobado sin hoja en progress, anotar sin hoja en progress
+
+Hoja «¿Qué querés anotar?» (abierta, debajo 0); Atrás: se cierra, pestaña today
+Filas en este estado: pay:sí extra:sí yearly:sí hand:sí ess:sí add:sí use:sí
+
+PASA (normal): 7 de 7 acciones (más 0 que no aplica en las dos) llegan a la misma hoja en las dos versiones, y con las mismas hojas debajo que hoy (nunca «¿Qué querés anotar?» debajo)

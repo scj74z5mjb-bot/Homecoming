@@ -1,0 +1,1194 @@
+{
+ "texto": {
+  "320-dia-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 7.78,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#293046",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "320-dia-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.34,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2B344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "320-dia-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 7.78,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#293046",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "320-dia-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.34,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2B344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "320-dia-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 7.78,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#293046",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "320-dia-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.34,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2B344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "320-noche-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 9.28,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#1E2334",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "320-noche-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "320-noche-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 9.28,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#1E2334",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "320-noche-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "320-noche-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 9.28,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#1E2334",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "320-noche-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-dia-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 7.93,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#272F43",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-dia-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.34,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2B344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-dia-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.03,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#272E42",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-dia-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.34,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2B344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-dia-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.03,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#272E42",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-dia-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.34,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2B344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-noche-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 9.66,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#1B202E",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-noche-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-noche-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 9.77,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#1A1F2D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-noche-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-noche-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 9.77,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#1A1F2D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "360-noche-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-dia-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.14,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#262D41",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-dia-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.34,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2B344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-dia-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.14,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#262D41",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-dia-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.34,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2B344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-dia-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.14,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#262D41",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-dia-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.34,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2B344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-noche-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 9.99,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#191D2A",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-noche-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-noche-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 9.99,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#191D2A",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-noche-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-noche-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 9.99,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#191D2A",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "375-noche-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-dia-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.15,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#262D40",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-dia-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-dia-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.15,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#262D40",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-dia-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-dia-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.15,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#262D40",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-dia-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-noche-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 10.11,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#181C28",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-noche-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-noche-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 10.11,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#181C28",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-noche-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-noche-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 10.11,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#181C28",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "390-noche-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-dia-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-dia-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-dia-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-dia-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-dia-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-dia-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-noche-largos-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-noche-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-noche-normal-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-noche-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-noche-propios-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "393-noche-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-dia-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-dia-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-dia-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-dia-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-dia-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-dia-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-noche-largos-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-noche-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-noche-normal-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-noche-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-noche-propios-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "402-noche-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-dia-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-dia-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-dia-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-dia-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-dia-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-dia-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-noche-largos-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-noche-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-noche-normal-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-noche-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-noche-propios-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "414-noche-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-dia-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-dia-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-dia-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-dia-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-dia-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-dia-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-noche-largos-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-noche-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-noche-normal-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-noche-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-noche-propios-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "430-noche-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-dia-largos-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-dia-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-dia-normal-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-dia-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-dia-propios-entrada": {
+   "peor": {
+    "t": "Ahorro al mes",
+    "ratio": 8.27,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#252C3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-dia-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.32,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#2C344D",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-noche-largos-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-noche-largos-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-noche-normal-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-noche-normal-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-noche-propios-entrada": {
+   "peor": {
+    "t": "Lo que te llega al mes",
+    "ratio": 10.21,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#171B27",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "440-noche-propios-todos": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 8.47,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#232A3F",
+    "fs": 17
+   },
+   "noPasan": []
+  }
+ },
+ "graficos": {},
+ "costura": {}
+}

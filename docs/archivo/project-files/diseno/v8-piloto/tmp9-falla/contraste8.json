@@ -1,0 +1,84 @@
+{
+ "texto": {
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-440-dia": {
+   "peor": {
+    "t": "4% de lo que debés · tasa 36% al año",
+    "ratio": 7.1,
+    "minimo": 4.5,
+    "texto": "#D3D6DF",
+    "fondo": "#394054",
+    "fs": 13
+   },
+   "noPasan": []
+  }
+ },
+ "graficos": {
+  "colores-de-noche~titulo-grande-bajo-la-barra~total-440-dia": [
+   {
+    "que": "pedazo 0",
+    "ratio": 1.0,
+    "color": "#2A3046",
+    "fondo": "#2B3041",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "pedazo 1",
+    "ratio": 1.07,
+    "color": "#2A3046",
+    "fondo": "#252C3F",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "pedazo 2",
+    "ratio": 1.02,
+    "color": "#2A3046",
+    "fondo": "#2A2F41",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "punto del % 0",
+    "ratio": 1.07,
+    "color": "#2A3046",
+    "fondo": "#252C3F",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "punto del % 1",
+    "ratio": 1.07,
+    "color": "#2A3046",
+    "fondo": "#252C3F",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "punto de fila Carro",
+    "ratio": 1.19,
+    "color": "#2A3046",
+    "fondo": "#363C4E",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "punto de fila Préstamo Popular",
+    "ratio": 1.2,
+    "color": "#2A3046",
+    "fondo": "#363D4F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "punto de fila Tarjeta",
+    "ratio": 1.24,
+    "color": "#2A3046",
+    "fondo": "#373F52",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ]
+ },
+ "costura": {}
+}

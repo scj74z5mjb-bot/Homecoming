@@ -1,0 +1,27 @@
+{
+ "ejemplo": "A",
+ "titulo": "Tu plata › Gastos del año › Marchamo › Cambiar",
+ "paso": 3,
+ "nombrePaso": "3-cambiar",
+ "camino": "Tu plata › Gastos del año › Marchamo › Cambiar",
+ "ancho": 440,
+ "alto": 956,
+ "tema": "día",
+ "izquierda": {
+  "titulo": "Como funciona hoy",
+  "archivo": "A-3-cambiar-440-dia-1-como-funciona-hoy.png",
+  "abierto": "yrlist › yv › (sin nombre)",
+  "pantallaCompleta": false,
+  "confirmacion": null,
+  "capasSobreLaPestana": 3
+ },
+ "derecha": {
+  "titulo": "Sin hoja sobre hoja",
+  "archivo": "A-3-cambiar-440-dia-2-sin-hoja-sobre-hoja.png",
+  "abierto": "yrlist › yv › (sin nombre)",
+  "pantallaCompleta": false,
+  "confirmacion": null,
+  "capasSobreLaPestana": 3
+ },
+ "nota": "Los nombres de «abierto» son los de la lista PANT de la app (el título visible está en «camino»). Pantalla entera, sin recorte."
+}

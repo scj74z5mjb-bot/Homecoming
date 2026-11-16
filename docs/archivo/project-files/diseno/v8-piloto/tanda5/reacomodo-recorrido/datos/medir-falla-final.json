@@ -1,0 +1,95 @@
+{
+ "falla": "final",
+ "rapido": true,
+ "props": [
+  "recorrido-al-dia",
+  "recorrido-por-paradas"
+ ],
+ "combos": 2,
+ "resumen": {
+  "iluminado-existe": {
+   "pasan": 29,
+   "de": 29
+  },
+  "iluminado-en-pantalla": {
+   "pasan": 29,
+   "de": 29
+  },
+  "ventana-cubre-60": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-no-tapa": {
+   "pasan": 29,
+   "de": 29
+  },
+  "toque-44": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-entera": {
+   "pasan": 29,
+   "de": 29
+  },
+  "espacio-8px": {
+   "pasan": 29,
+   "de": 29
+  },
+  "pasos": {
+   "pasan": 36,
+   "de": 36
+  },
+  "llega-al-final": {
+   "pasan": 0,
+   "de": 7
+  },
+  "no-se-pierde": {
+   "pasan": 99,
+   "de": 107
+  },
+  "contraste-texto": {
+   "pasan": 4,
+   "de": 4
+  },
+  "contraste-graficos": {
+   "pasan": 26,
+   "de": 26
+  },
+  "sin-errores": {
+   "pasan": 2,
+   "de": 2
+  }
+ },
+ "mal": {
+  "pasos": [],
+  "iluminado-existe": [],
+  "iluminado-en-pantalla": [],
+  "ventana-cubre-60": [],
+  "tarjeta-no-tapa": [],
+  "toque-44": [],
+  "tarjeta-entera": [],
+  "espacio-8px": [],
+  "llega-al-final": [
+   "al-dia base 440 día · today: S cambió · pestaña progress · marcas {\"toured\":true,\"tips\":{},\"proTour\":2}",
+   "al-dia base 440 día · debts: S cambió · pestaña progress · marcas {\"toured\":true,\"tips\":{\"today\":1,\"debts\":true,\"money\":1,\"savings\":1,\"progress\":1},\"proTour\":2,\"swDay\":\"2026-11-11\"}",
+   "al-dia base 440 día · savings: S cambió · pestaña progress · marcas {\"toured\":true,\"tips\":{\"today\":1,\"debts\":1,\"money\":true,\"savings\":1,\"progress\":1},\"proTour\":2,\"swDay\":\"2026-11-11\"}",
+   "al-dia base 440 día · progress: S cambió · pestaña progress · marcas {\"toured\":true,\"tips\":{\"today\":1,\"debts\":1,\"money\":1,\"savings\":1,\"progress\":true},\"proTour\":2,\"swDay\":\"2026-11-11\"}",
+   "por-paradas base 440 día · viaje: S cambió · pestaña progress · marcas {\"toured\":true,\"tips\":{\"debts\":true,\"money\":true,\"progress\":true},\"proTour\":2,\"swHint\":false}",
+   "por-paradas base 440 día · «?» de Hoy: S cambió · pestaña progress · marcas {\"toured\":true,\"tips\":{},\"proTour\":2,\"swHint\":false}",
+   "por-paradas base 440 día · «?» de Deudas: S cambió · pestaña progress · marcas {\"toured\":true,\"tips\":{\"today\":1,\"debts\":true,\"money\":1,\"savings\":1,\"progress\":1},\"proTour\":2,\"swDay\":\"2026-11-11\",\"swHint\":false}"
+  ],
+  "no-se-pierde": [
+   "al-dia base 440 día · pantalla today: falta [\"₡140,000\",\"₡41,292\"] · sobra [\"₡140,004\",\"₡41,288\"]",
+   "al-dia base 440 día · pantalla debts: falta [\"₡520,000\",\"₡84,500\",\"Este mes ₡140,000\"] · sobra [\"₡520,004\",\"₡84,504\",\"Este mes ₡140,004\"]",
+   "al-dia base 440 día · pantalla savings: falta [\"₡41,292\",\"−₡520,000\"] · sobra [\"₡41,288\",\"−₡520,004\"]",
+   "al-dia base 440 día · pantalla progress: falta [\"₡2,340,015\"] · sobra [\"₡2,340,064\"]",
+   "por-paradas base 440 día · pantalla today: falta [\"₡140,000\",\"₡41,292\"] · sobra [\"₡140,003\",\"₡41,289\"]",
+   "por-paradas base 440 día · pantalla debts: falta [\"₡520,000\",\"₡84,500\",\"Este mes ₡140,000\"] · sobra [\"₡520,003\",\"₡84,503\",\"Este mes ₡140,003\"]",
+   "por-paradas base 440 día · pantalla savings: falta [\"₡41,292\",\"−₡520,000\"] · sobra [\"₡41,289\",\"−₡520,003\"]",
+   "por-paradas base 440 día · pantalla progress: falta [\"₡2,340,015\"] · sobra [\"₡2,340,052\"]"
+  ],
+  "sin-errores": [],
+  "contraste-texto": [],
+  "contraste-graficos": []
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/fl6/pag/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "dos-formas-de-flotar.html",
+ "title": "Dos formas de flotar",
+ "h1": "«Objetos flotando»: tres alturas o una sola línea",
+ "intro": [
+  "Armé la disposición que pediste: una sola línea, una pieza arriba y la siguiente abajo.",
+  "Va al lado de la que ya viste. Las dos llevan el arte nuevo."
+ ],
+ "secciones": [
+  {
+   "h": "Así se mueven",
+   "p": "Las dos al mismo tiempo, de noche. Al final un aro oscuro marca el toque en «Empezar» y las piezas se abren hacia los lados.[[video:dos-formas-noche]]",
+   "imgs": []
+  },
+  {
+   "h": "La salida que pediste",
+   "p": "Al tocar «Empezar», las piezas salen por su lado: las de la izquierda por la izquierda, las de la derecha por la derecha. Dura medio segundo.",
+   "imgs": [
+    [
+     "g-4-salida.png",
+     "Tres momentos de «Tres alturas» de noche. Antes de tocar: calendario, tarrito, reloj, casita, moneda y chanchito. Saliendo: las mismas piezas corridas hacia los bordes. Abierto: el espacio vacío, con el título y los botones en su lugar",
+     "n"
+    ]
+   ],
+   "lista": [
+    "La salida acelera hacia afuera. No da un brinco con rebote.",
+    "En la maqueta las piezas vuelven después, porque no hay pantalla siguiente.",
+    "El título y los botones no se mueven. Con «Reducir movimiento» no hay salida."
+   ]
+  },
+  {
+   "h": "De noche",
+   "p": "",
+   "imgs": [
+    [
+     "g-1-noche.png",
+     "A la izquierda, «Tres alturas» de noche: sol, calendario, reloj, casita, moneda y chanchito repartidos por todo el espacio. A la derecha, «Una sola línea»: puerta entreabierta, reloj, moneda y chanchito en una línea, uno un poco arriba y el siguiente un poco abajo",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "De día",
+   "p": "",
+   "imgs": [
+    [
+     "g-2-dia.png",
+     "Las mismas dos disposiciones sobre el índigo de día: a la izquierda «Tres alturas», a la derecha «Una sola línea»",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "En qué se diferencian",
+   "p": "Las diez piezas, la velocidad y el vaivén son los mismos.",
+   "imgs": [],
+   "lista": [
+    "«Tres alturas» llena el espacio. En la foto se ven seis piezas. La puerta no sale en la foto; en el video sí pasa.",
+    "«Una sola línea» es más ordenada y se parece más a Cushion. En la foto se ven cuatro piezas. Abajo queda aire: de 180 a 230 px en tu teléfono.",
+    "En «Una sola línea», una cuarta parte del tiempo no hay ninguna pieza grande a la vista.",
+    "En teléfonos bajos (320 por 568) las dos se ven iguales: una fila."
+   ]
+  },
+  {
+   "h": "Lo que queda",
+   "p": "Defectos que veo y lo que no comprobé.",
+   "imgs": [],
+   "lista": [
+    "Nitidez: la casita ya se ve nítida. La puerta entreabierta no: mide hasta 167 px en «Tres alturas» y 150 px en «Una sola línea», y su arte da para 118 px en tu teléfono.",
+    "Con «Reducir movimiento» las dos quedan quietas, sin cortar ninguna pieza grande.",
+    "En la salida, las piezas de más arriba y de más abajo se cortan con una línea recta contra el borde de su espacio. Se nota más en teléfonos chicos. Sin arreglar.",
+    "Medido en Chromium, en 10 tamaños de teléfono: 130 de 130 en cada forma. Entre dos piezas quedan 10 px o más.",
+    "Revisión independiente: repitió las medidas de las dos formas y de la salida. Halló dos defectos que yo no decía y una foto de la salida que no mostraba movimiento. Lo corregí.",
+    "Si el video no arranca, tocá el botón de reproducir.",
+    "Skills: artifact-design y design-critique.",
+    "No comprobado en iPhone ni en Safari. Tampoco el video en el visor de claude.ai."
+   ]
+  }
+ ]
+}

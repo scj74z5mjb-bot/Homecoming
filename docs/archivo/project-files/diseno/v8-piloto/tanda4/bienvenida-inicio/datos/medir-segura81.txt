@@ -1,0 +1,7 @@
+bloques 320×487 light: frase → empezar: -39 px
+bloques 375×586 light: frase → empezar: 6 px
+bloques 320×487 dark: frase → empezar: -39 px
+bloques 375×586 dark: frase → empezar: 6 px
+50 de 54 casos sin fallas · con fallas por opción: {"puerta":0,"hoja":0,"bloques":4}
+FALLA
+exit 1

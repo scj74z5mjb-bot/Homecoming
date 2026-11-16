@@ -1,0 +1,42 @@
+PASA  antes   320×568 normal hoy       cifras 6 · dato grande 277.9 de 288 px
+PASA  antes   320×568 normal deudas    cifras 3 · dato grande 282.6 de 288 px
+PASA  antes   320×568 normal tu-plata  cifras 6 · dato grande 240 de 288 px
+PASA  antes   320×568 normal progreso  cifras 9 · dato grande 124.8 de 288 px
+PASA  antes   320×568 normal ya-pague  cifras 3 · dato grande 220 de 220 px
+PASA  despues 320×568 normal hoy       cifras 6 · dato grande 284.6 de 288 px
+PASA  despues 320×568 normal deudas    cifras 3 · dato grande 273.9 de 288 px
+PASA  despues 320×568 normal tu-plata  cifras 6 · dato grande 288.3 de 288 px
+PASA  despues 320×568 normal progreso  cifras 9 · dato grande 166.7 de 288 px
+FALLA despues 320×568 normal ya-pague  cifras 3 · dato grande 230 de 216 px · el monto no cabe en su campo: 230>216
+PASA  antes   320×568 largo  hoy       cifras 6 · dato grande 277.9 de 288 px
+PASA  antes   320×568 largo  deudas    cifras 3 · dato grande 282.6 de 288 px
+PASA  antes   320×568 largo  tu-plata  cifras 6 · dato grande 240 de 288 px
+PASA  antes   320×568 largo  progreso  cifras 9 · dato grande 124.8 de 288 px
+PASA  antes   320×568 largo  ya-pague  cifras 3 · dato grande 220 de 220 px
+PASA  despues 320×568 largo  hoy       cifras 6 · dato grande 284.6 de 288 px
+PASA  despues 320×568 largo  deudas    cifras 3 · dato grande 273.9 de 288 px
+PASA  despues 320×568 largo  tu-plata  cifras 6 · dato grande 288.3 de 288 px
+PASA  despues 320×568 largo  progreso  cifras 9 · dato grande 166.7 de 288 px
+FALLA despues 320×568 largo  ya-pague  cifras 3 · dato grande 230 de 216 px · el monto no cabe en su campo: 230>216
+PASA  antes   440×956 normal hoy       cifras 6 · dato grande 277.9 de 400 px
+PASA  antes   440×956 normal deudas    cifras 3 · dato grande 363.7 de 400 px
+PASA  antes   440×956 normal tu-plata  cifras 6 · dato grande 240 de 400 px
+PASA  antes   440×956 normal progreso  cifras 9 · dato grande 124.8 de 400 px
+PASA  antes   440×956 normal ya-pague  cifras 3 · dato grande 332 de 332 px
+PASA  despues 440×956 normal hoy       cifras 6 · dato grande 387 de 400 px
+PASA  despues 440×956 normal deudas    cifras 3 · dato grande 395.6 de 400 px
+PASA  despues 440×956 normal tu-plata  cifras 6 · dato grande 338 de 400 px
+PASA  despues 440×956 normal progreso  cifras 9 · dato grande 166.7 de 400 px
+PASA  despues 440×956 normal ya-pague  cifras 3 · dato grande 328 de 328 px
+PASA  antes   440×956 largo  hoy       cifras 6 · dato grande 277.9 de 400 px
+PASA  antes   440×956 largo  deudas    cifras 3 · dato grande 363.7 de 400 px
+PASA  antes   440×956 largo  tu-plata  cifras 6 · dato grande 240 de 400 px
+PASA  antes   440×956 largo  progreso  cifras 9 · dato grande 124.8 de 400 px
+PASA  antes   440×956 largo  ya-pague  cifras 3 · dato grande 332 de 332 px
+PASA  despues 440×956 largo  hoy       cifras 6 · dato grande 387 de 400 px
+PASA  despues 440×956 largo  deudas    cifras 3 · dato grande 395.6 de 400 px
+PASA  despues 440×956 largo  tu-plata  cifras 6 · dato grande 338 de 400 px
+PASA  despues 440×956 largo  progreso  cifras 9 · dato grande 166.7 de 400 px
+PASA  despues 440×956 largo  ya-pague  cifras 3 · dato grande 328 de 328 px
+
+38 de 40 PASA

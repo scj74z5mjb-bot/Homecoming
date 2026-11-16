@@ -1,0 +1,78 @@
+{
+ "cuenta": {
+  "fuera-cortado": {
+   "si": 20,
+   "total": 20
+  },
+  "espacio-8px": {
+   "si": 0,
+   "total": 24
+  },
+  "toques-44": {
+   "si": 20,
+   "total": 20
+  },
+  "no-se-pierde": {
+   "si": 20,
+   "total": 20
+  },
+  "nada-nuevo": {
+   "si": 20,
+   "total": 20
+  },
+  "reducir-movimiento": {
+   "si": 20,
+   "total": 20
+  },
+  "consola": {
+   "si": 20,
+   "total": 20
+  },
+  "orden-y-tope": {
+   "si": 12,
+   "total": 12
+  },
+  "abrir-las-otras": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 20,
+   "total": 20
+  },
+  "contraste-graficos": {
+   "si": 152,
+   "total": 152
+  }
+ },
+ "total": {
+  "si": 308,
+  "tot": 332
+ },
+ "fallas": [
+  "espacio-8px · lo-que-llevas·base·light·440 encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · lo-que-llevas·muchos·light·440 encimado img.stk-img / img.stk-img -10px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px",
+  "espacio-8px · lo-que-llevas·base·dark·440 encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · lo-que-llevas·muchos·dark·440 encimado img.stk-img / img.stk-img -10px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px",
+  "espacio-8px · camino-recorrido·base·light·440 encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · camino-recorrido·muchos·light·440 encimado img.stk-img / img.stk-img -10.7px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px",
+  "espacio-8px · camino-recorrido·base·dark·440 encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · camino-recorrido·muchos·dark·440 encimado img.stk-img / img.stk-img -10.7px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px",
+  "espacio-8px · camino-recorrido+otras·base·light·440 encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · camino-recorrido+otras·base·light·440 abierto encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · camino-recorrido+otras·muchos·light·440 encimado img.stk-img / img.stk-img -10.7px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px",
+  "espacio-8px · camino-recorrido+otras·muchos·light·440 abierto encimado img.stk-img / img.stk-img -10.7px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px",
+  "espacio-8px · camino-recorrido+otras·base·dark·440 encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · camino-recorrido+otras·base·dark·440 abierto encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · camino-recorrido+otras·muchos·dark·440 encimado img.stk-img / img.stk-img -10.7px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px",
+  "espacio-8px · camino-recorrido+otras·muchos·dark·440 abierto encimado img.stk-img / img.stk-img -10.7px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px",
+  "espacio-8px · lo-que-llevas+lista·base·light·440 encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · lo-que-llevas+lista·muchos·light·440 encimado img.stk-img / img.stk-img -10px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px",
+  "espacio-8px · lo-que-llevas+lista·base·dark·440 encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · lo-que-llevas+lista·muchos·dark·440 encimado img.stk-img / img.stk-img -10px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px",
+  "espacio-8px · camino-recorrido+lista·base·light·440 encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · camino-recorrido+lista·muchos·light·440 encimado img.stk-img / img.stk-img -10.7px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px",
+  "espacio-8px · camino-recorrido+lista·base·dark·440 encimado img.stk-img / img.stk-img -11.3px | encimado img.stk-img / img.stk-img -9.3px | encimado span.ach-slot.on / img.stk-img -5.3px",
+  "espacio-8px · camino-recorrido+lista·muchos·dark·440 encimado img.stk-img / img.stk-img -10.7px | encimado img.stk-img / img.stk-img -8.7px | encimado span.ach-slot.on / img.stk-img -4.7px"
+ ]
+}

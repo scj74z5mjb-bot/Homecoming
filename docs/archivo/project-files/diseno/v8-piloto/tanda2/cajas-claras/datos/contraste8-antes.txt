@@ -1,0 +1,513 @@
+== texto (peor de cada caso)
+ajustes-cur-moneda-normal-320-dark-s0                                  6.16 (mín 4.5) «₡» #B5C6FF/#343F60 
+ajustes-cur-moneda-normal-320-light-s0                                 5.78 (mín 4.5) «₡» #304DB5/#DBE5F1 
+ajustes-cur-moneda-normal-440-dark-s0                                  6.16 (mín 4.5) «₡» #B5C6FF/#343F60 
+ajustes-cur-moneda-normal-440-light-s0                                 5.78 (mín 4.5) «₡» #304DB5/#DBE5F1 
+ajustes-fb-contanos-normal-320-dark-s0                                 8.17 (mín 4.5) «Abrir WhatsApp» #202B52/#B5C6FF 
+ajustes-fb-contanos-normal-320-dark-s1                                 6.16 (mín 4.5) «Copiar» #B5C6FF/#343F60 
+ajustes-fb-contanos-normal-320-light-s0                                1.78 (mín 4.5) «Quitar esta línea» #304DB5/#293044 | NO PASAN: «Quitar esta línea» 1.78
+ajustes-fb-contanos-normal-320-light-s1                                1.86 (mín 4.5) «Quitar esta línea» #304DB5/#272D3F | NO PASAN: «Quitar esta línea» 1.86
+ajustes-fb-contanos-normal-440-dark-s0                                 6.16 (mín 4.5) «Copiar» #B5C6FF/#343F60 
+ajustes-fb-contanos-normal-440-light-s0                                1.88 (mín 4.5) «Quitar esta línea» #304DB5/#272C3E | NO PASAN: «Quitar esta línea» 1.88
+ajustes-lo-que-te-llega-al-mes-lo-que-te-llega-al-mes-normal-320-dark-s0 9.97 (mín 4.5) «Cambiar» #CBD6FF/#2C292F 
+ajustes-lo-que-te-llega-al-mes-lo-que-te-llega-al-mes-normal-320-light-s0 7.88 (mín 4.5) «Cambiar» #CBD6FF/#3B3943 
+ajustes-lo-que-te-llega-al-mes-lo-que-te-llega-al-mes-normal-440-dark-s0 9.80 (mín 4.5) «Cambiar» #CBD6FF/#2E2A30 
+ajustes-lo-que-te-llega-al-mes-lo-que-te-llega-al-mes-normal-440-light-s0 7.76 (mín 4.5) «Cambiar» #CBD6FF/#3C3A44 
+ajustes-more-datos-de-ejemplo-normal-320-dark-s0                       9.60 (mín 4.5) «✓» #A8D4C8/#22232C 
+ajustes-more-datos-de-ejemplo-normal-320-dark-s1                       10.21 (mín 4.5) «Una tarjeta al 36% y cua» #D3D6DF/#21273A 
+ajustes-more-datos-de-ejemplo-normal-320-light-s0                      7.71 (mín 4.5) «✓» #A8D4C8/#2F3343 
+ajustes-more-datos-de-ejemplo-normal-320-light-s1                      8.74 (mín 4.5) «Una tarjeta al 36% y cua» #D3D6DF/#2A324A 
+ajustes-more-datos-de-ejemplo-normal-440-dark-s0                       9.34 (mín 4.5) «✓» #A8D4C8/#25252E 
+ajustes-more-datos-de-ejemplo-normal-440-light-s0                      7.47 (mín 4.5) «✓» #A8D4C8/#323544 
+ajustes-set-ahorro-al-mes-normal-320-dark-s0                           8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+ajustes-set-ahorro-al-mes-normal-320-light-s0                          6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+ajustes-set-ahorro-al-mes-normal-440-dark-s0                           8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+ajustes-set-ahorro-al-mes-normal-440-light-s0                          6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+ajustes-set-como-te-llamo-normal-320-dark-s0                           8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+ajustes-set-como-te-llamo-normal-320-light-s0                          6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+ajustes-set-como-te-llamo-normal-440-dark-s0                           8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+ajustes-set-como-te-llamo-normal-440-light-s0                          6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+ajustes-set-dia-de-pago-normal-320-dark-s0                             8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+ajustes-set-dia-de-pago-normal-320-light-s0                            6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+ajustes-set-dia-de-pago-normal-440-dark-s0                             8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+ajustes-set-dia-de-pago-normal-440-light-s0                            6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+ajustes-set-horas-que-trabajas-a-la-semana-normal-320-dark-s0          8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+ajustes-set-horas-que-trabajas-a-la-semana-normal-320-light-s0         6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+ajustes-set-horas-que-trabajas-a-la-semana-normal-440-dark-s0          8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+ajustes-set-horas-que-trabajas-a-la-semana-normal-440-light-s0         6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+ajustes-set-idioma-normal-320-dark-s0                                  6.38 (mín 4.5) «Español» #B5C6FF/#373E4C 
+ajustes-set-idioma-normal-320-light-s0                                 1.09 (mín 4.5) «English» #F6F1E7/#ECE7DD | NO PASAN: «English» 1.09
+ajustes-set-idioma-normal-440-dark-s0                                  6.38 (mín 4.5) «Español» #B5C6FF/#373E4C 
+ajustes-set-idioma-normal-440-light-s0                                 1.09 (mín 4.5) «English» #F6F1E7/#ECE7DD | NO PASAN: «English» 1.09
+ajustes-set-lo-basico-al-mes-normal-320-dark-s0                        8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+ajustes-set-lo-basico-al-mes-normal-320-light-s0                       6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+ajustes-set-lo-basico-al-mes-normal-440-dark-s0                        8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+ajustes-set-lo-basico-al-mes-normal-440-light-s0                       6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+ajustes-set-root-ajustes-normal-320-dark-s0                            10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+ajustes-set-root-ajustes-normal-320-dark-s1                            10.21 (mín 4.5) «Lo básico al mes» #B5C6FF/#171B27 
+ajustes-set-root-ajustes-normal-320-dark-s2                            8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+ajustes-set-root-ajustes-normal-320-light-s0                           8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+ajustes-set-root-ajustes-normal-320-light-s1                           8.27 (mín 4.5) «Descargar respaldo» #B5C6FF/#252C3F 
+ajustes-set-root-ajustes-normal-320-light-s2                           7.34 (mín 4.5) «Contanos» #B5C6FF/#2B344D 
+ajustes-set-root-ajustes-normal-440-dark-s0                            10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+ajustes-set-root-ajustes-normal-440-dark-s1                            8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+ajustes-set-root-ajustes-normal-440-light-s0                           8.27 (mín 4.5) «Descargar respaldo» #B5C6FF/#252C3F 
+ajustes-set-root-ajustes-normal-440-light-s1                           7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+ajustes-set-tema-normal-320-dark-s0                                    6.38 (mín 4.5) «Oscuro» #B5C6FF/#373E4C 
+ajustes-set-tema-normal-320-light-s0                                   1.09 (mín 4.5) «Auto» #F6F1E7/#ECE7DD | NO PASAN: «Auto» 1.09; «Oscuro» 1.09
+ajustes-set-tema-normal-440-dark-s0                                    6.38 (mín 4.5) «Oscuro» #B5C6FF/#373E4C 
+ajustes-set-tema-normal-440-light-s0                                   1.09 (mín 4.5) «Auto» #F6F1E7/#ECE7DD | NO PASAN: «Auto» 1.09; «Oscuro» 1.09
+base-agregue-a-mi-ahorro-agregue-a-mi-ahorro-normal-320-dark-s0        8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+base-agregue-a-mi-ahorro-agregue-a-mi-ahorro-normal-320-light-s0       6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+base-agregue-a-mi-ahorro-agregue-a-mi-ahorro-normal-440-dark-s0        8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+base-agregue-a-mi-ahorro-agregue-a-mi-ahorro-normal-440-light-s0       6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+base-ahorrar-queres-ahorrar-aca-te-ayudo-normal-320-dark-s0            9.95 (mín 4.5) «Tocá «Agregué» y la barr» #D3D6DF/#22293D 
+base-ahorrar-queres-ahorrar-aca-te-ayudo-normal-320-dark-s1            6.16 (mín 4.5) «Atrás» #B5C6FF/#343F60 
+base-ahorrar-queres-ahorrar-aca-te-ayudo-normal-320-light-s0           8.51 (mín 4.5) «Tocá «Agregué» y la barr» #D3D6DF/#2B344C 
+base-ahorrar-queres-ahorrar-aca-te-ayudo-normal-320-light-s1           5.78 (mín 4.5) «Atrás» #304DB5/#DBE5F1 
+base-ahorrar-queres-ahorrar-aca-te-ayudo-normal-440-dark-s0            6.16 (mín 4.5) «Atrás» #B5C6FF/#343F60 
+base-ahorrar-queres-ahorrar-aca-te-ayudo-normal-440-light-s0           5.78 (mín 4.5) «Atrás» #304DB5/#DBE5F1 
+base-album-hijo-tu-plan-armado-normal-320-dark-s0                      6.16 (mín 4.5) «Cerrar» #B5C6FF/#343F60 
+base-album-hijo-tu-plan-armado-normal-320-light-s0                     5.78 (mín 4.5) «Cerrar» #304DB5/#DBE5F1 
+base-album-hijo-tu-plan-armado-normal-440-dark-s0                      6.16 (mín 4.5) «Cerrar» #B5C6FF/#343F60 
+base-album-hijo-tu-plan-armado-normal-440-light-s0                     5.78 (mín 4.5) «Cerrar» #304DB5/#DBE5F1 
+base-album-hijo-tus-gastos-en-orden-normal-320-dark-s0                 6.16 (mín 4.5) «Cerrar» #B5C6FF/#343F60 
+base-album-hijo-tus-gastos-en-orden-normal-320-light-s0                5.78 (mín 4.5) «Cerrar» #304DB5/#DBE5F1 
+base-album-hijo-tus-gastos-en-orden-normal-440-dark-s0                 6.16 (mín 4.5) «Cerrar» #B5C6FF/#343F60 
+base-album-hijo-tus-gastos-en-orden-normal-440-light-s0                5.78 (mín 4.5) «Cerrar» #304DB5/#DBE5F1 
+base-album-tu-album-normal-320-dark-s0                                 9.80 (mín 4.5) «Al día» #D3D6DF/#232A3F 
+base-album-tu-album-normal-320-dark-s1                                 9.07 (mín 4.5) «0 de 6 meses» #B5C6FF/#1F2536 
+base-album-tu-album-normal-320-dark-s2                                 9.03 (mín 4.5) «0 de 6 meses» #B5C6FF/#25252E 
+base-album-tu-album-normal-320-dark-s3                                 9.28 (mín 4.5) «0 de 1» #B5C6FF/#1E2334 
+base-album-tu-album-normal-320-dark-s4                                 9.19 (mín 4.5) «56 de 173 h» #B5C6FF/#1E2435 
+base-album-tu-album-normal-320-dark-s5                                 9.28 (mín 4.5) «56 de 2,076 h» #B5C6FF/#1E2334 
+base-album-tu-album-normal-320-light-s0                                8.48 (mín 4.5) «Cada logro te pega un st» #D3D6DF/#313444 
+base-album-tu-album-normal-320-light-s1                                1.75 (mín 4.5) «0 de 1 mes» #304DB5/#2D3142 | NO PASAN: «0 de 1 mes» 1.75; «0 de 2 meses» 1.83; «0 de 3 meses» 1.78; «0 de 6 meses» 1.75
+base-album-tu-album-normal-320-light-s2                                1.65 (mín 4.5) «0 de 6 meses» #304DB5/#323544 | NO PASAN: «0 de 6 meses» 1.65; «0 de 12 meses» 1.84
+base-album-tu-album-normal-320-light-s3                                1.76 (mín 4.5) «0 de 1» #304DB5/#293147 | NO PASAN: «2.2 de 3 meses» 1.83; «0 de 1» 1.76
+base-album-tu-album-normal-320-light-s4                                1.75 (mín 4.5) «0 de 5» #304DB5/#2D3142 | NO PASAN: «0 de 5» 1.75; «56 de 173 h» 1.75
+base-album-tu-album-normal-320-light-s5                                1.73 (mín 4.5) «56 de 346 h» #304DB5/#2E3243 | NO PASAN: «56 de 346 h» 1.73; «56 de 519 h» 1.84; «56 de 1,038 h» 1.81; «56 de 2,076 h» 1.76
+base-album-tu-album-normal-440-dark-s0                                 8.95 (mín 4.5) «0 de 6 meses» #B5C6FF/#202638 
+base-album-tu-album-normal-440-dark-s1                                 9.19 (mín 4.5) «0 de 5» #B5C6FF/#1E2435 
+base-album-tu-album-normal-440-dark-s2                                 9.66 (mín 4.5) «homecoming» #D3D6DF/#242B41 
+base-album-tu-album-normal-440-dark-s3                                 9.74 (mín 4.5) «56 de 346 h» #B5C6FF/#1D1F2A 
+base-album-tu-album-normal-440-light-s0                                1.73 (mín 4.5) «0 de 6 meses» #304DB5/#2A3249 | NO PASAN: «0 de 1 mes» 1.89; «0 de 2 meses» 1.83; «0 de 3 meses» 1.78; «0 de 6 meses» 1.73
+base-album-tu-album-normal-440-light-s1                                1.76 (mín 4.5) «0 de 5» #304DB5/#293147 | NO PASAN: «0 de 12 meses» 1.78; «2.2 de 3 meses» 1.89; «0 de 1» 1.83; «0 de 5» 1.76
+base-album-tu-album-normal-440-light-s2                                1.86 (mín 4.5) «56 de 2,076 h» #304DB5/#262D41 | NO PASAN: «56 de 173 h» 1.89; «56 de 346 h» 1.89; «56 de 519 h» 1.89; «56 de 1,038 h» 1.89; «56 de 2,076 h» 1.86
+base-album-tu-album-normal-440-light-s3                                1.78 (mín 4.5) «56 de 346 h» #304DB5/#2B3041 | NO PASAN: «56 de 346 h» 1.78; «56 de 519 h» 1.89; «56 de 1,038 h» 1.89; «56 de 2,076 h» 1.89
+base-anotar-un-pago-extra-anotar-un-pago-extra-normal-320-dark-s0      7.13 (mín 4.5) «Bajó la deuda» #D3D6DF/#343F60 
+base-anotar-un-pago-extra-anotar-un-pago-extra-normal-320-dark-s1      7.13 (mín 4.5) «Bajó la deuda» #D3D6DF/#343F60 
+base-anotar-un-pago-extra-anotar-un-pago-extra-normal-320-light-s0     1.14 (mín 4.5) «Bajó la deuda» #D3D6DF/#DBE5F1 | NO PASAN: «Bajó la deuda» 1.14
+base-anotar-un-pago-extra-anotar-un-pago-extra-normal-320-light-s1     1.14 (mín 4.5) «Bajó la deuda» #D3D6DF/#DBE5F1 | NO PASAN: «Bajó la deuda» 1.14; «—» 1.13; «Horas a casa» 1.14; «—» 1.13
+base-anotar-un-pago-extra-anotar-un-pago-extra-normal-440-dark-s0      7.13 (mín 4.5) «Bajó la deuda» #D3D6DF/#343F60 
+base-anotar-un-pago-extra-anotar-un-pago-extra-normal-440-light-s0     1.14 (mín 4.5) «Bajó la deuda» #D3D6DF/#DBE5F1 | NO PASAN: «Bajó la deuda» 1.14; «—» 1.13; «Horas a casa» 1.14; «—» 1.13
+base-bgc-color-y-emoji-de-casa-normal-320-dark-s0                      2.97 (mín 4.5) «en Pasajes o gasolina» #F6F1E7/#D06C98 | NO PASAN: «en Comida» 3.04; «en Pasajes o gasolin» 2.97
+base-bgc-color-y-emoji-de-casa-normal-320-dark-s1                      2.97 (mín 4.5) «en Pasajes o gasolina» #F6F1E7/#D06C98 | NO PASAN: «en Comida» 3.04; «en Pasajes o gasolin» 2.97
+base-bgc-color-y-emoji-de-casa-normal-320-light-s0                     1.14 (mín 4.5) «Casa» #D3D6DF/#DBE5F1 | NO PASAN: «en Comida» 3.05; «en Pasajes o gasolin» 3.05; «Casa» 1.14; «₡0» 1.13
+base-bgc-color-y-emoji-de-casa-normal-320-light-s1                     1.14 (mín 4.5) «Casa» #D3D6DF/#DBE5F1 | NO PASAN: «en Comida» 3.05; «en Pasajes o gasolin» 3.05; «Casa» 1.14; «₡0» 1.13
+base-bgc-color-y-emoji-de-casa-normal-440-dark-s0                      2.97 (mín 4.5) «en Pasajes o gasolina» #F6F1E7/#D06C98 | NO PASAN: «en Comida» 3.04; «en Pasajes o gasolin» 2.97; «en Familia y salud» 2.97
+base-bgc-color-y-emoji-de-casa-normal-440-light-s0                     1.14 (mín 4.5) «Casa» #D3D6DF/#DBE5F1 | NO PASAN: «en Comida» 3.05; «en Pasajes o gasolin» 3.05; «en Familia y salud» 3.32; «Casa» 1.14; «₡0» 1.13
+base-bgc-color-y-emoji-de-comida-normal-320-dark-s0                    1.00 (mín 4.5) «en Casa» #F6F1E7/#F6F1E7 | NO PASAN: «en Casa» 1.00; «en Pasajes o gasolin» 2.97
+base-bgc-color-y-emoji-de-comida-normal-320-dark-s1                    1.00 (mín 4.5) «en Casa» #F6F1E7/#F6F1E7 | NO PASAN: «en Casa» 1.00; «en Pasajes o gasolin» 2.97
+base-bgc-color-y-emoji-de-comida-normal-320-light-s0                   1.00 (mín 4.5) «en Casa» #F6F1E7/#F6F1E7 | NO PASAN: «en Casa» 1.00; «en Pasajes o gasolin» 3.05; «Comida» 1.14; «₡0» 1.13
+base-bgc-color-y-emoji-de-comida-normal-320-light-s1                   1.00 (mín 4.5) «en Casa» #F6F1E7/#F6F1E7 | NO PASAN: «en Casa» 1.00; «en Pasajes o gasolin» 3.05; «Comida» 1.14; «₡0» 1.13
+base-bgc-color-y-emoji-de-comida-normal-440-dark-s0                    2.97 (mín 4.5) «en Pasajes o gasolina» #F6F1E7/#D06C98 | NO PASAN: «en Casa» 3.15; «en Pasajes o gasolin» 2.97; «en Familia y salud» 2.97
+base-bgc-color-y-emoji-de-comida-normal-440-light-s0                   1.14 (mín 4.5) «Comida» #D3D6DF/#DBE5F1 | NO PASAN: «en Casa» 3.56; «en Pasajes o gasolin» 3.05; «en Familia y salud» 3.32; «Comida» 1.14; «₡0» 1.13
+base-bgsplit-cuanto-va-a-cada-grupo-normal-320-dark-s0                 3.42 (mín 3.0) «?» #FFFFFF/#2794C6 
+base-bgsplit-cuanto-va-a-cada-grupo-normal-320-dark-s1                 3.34 (mín 3.0) «?» #FFFFFF/#D06C98 
+base-bgsplit-cuanto-va-a-cada-grupo-normal-320-light-s0                3.43 (mín 3.0) «?» #FFFFFF/#3D93BF 
+base-bgsplit-cuanto-va-a-cada-grupo-normal-320-light-s1                3.43 (mín 3.0) «?» #FFFFFF/#3D93BF 
+base-bgsplit-cuanto-va-a-cada-grupo-normal-440-dark-s0                 3.34 (mín 3.0) «?» #FFFFFF/#D06C98 
+base-bgsplit-cuanto-va-a-cada-grupo-normal-440-light-s0                3.43 (mín 3.0) «?» #FFFFFF/#3D93BF 
+base-cuanto-pago-al-mes-cuanto-pago-al-mes-normal-320-dark-s0          7.13 (mín 4.5) «Tus pagos» #D3D6DF/#343F60 
+base-cuanto-pago-al-mes-cuanto-pago-al-mes-normal-320-light-s0         1.14 (mín 4.5) «Tus pagos» #D3D6DF/#DBE5F1 | NO PASAN: «Tus pagos» 1.14; «₡435,500» 1.13; «al mes» 1.14; «Al mes, en total» 1.14; «₡520,000» 1.13
+base-cuanto-pago-al-mes-cuanto-pago-al-mes-normal-440-dark-s0          7.13 (mín 4.5) «Tus pagos» #D3D6DF/#343F60 
+base-cuanto-pago-al-mes-cuanto-pago-al-mes-normal-440-light-s0         1.14 (mín 4.5) «Tus pagos» #D3D6DF/#DBE5F1 | NO PASAN: «Tus pagos» 1.14; «₡435,500» 1.13; «al mes» 1.14; «Al mes, en total» 1.14; «₡520,000» 1.13
+base-dcol-color-de-tarjeta-normal-320-dark-s0                          2.07 (mín 4.5) «en Carro» #F6F1E7/#21BFA0 | NO PASAN: «en Préstamo Popular» 2.07; «en Carro» 2.07
+base-dcol-color-de-tarjeta-normal-320-light-s0                         2.07 (mín 4.5) «en Carro» #F6F1E7/#21BFA0 | NO PASAN: «en Préstamo Popular» 2.07; «en Carro» 2.07
+base-dcol-color-de-tarjeta-normal-440-dark-s0                          2.07 (mín 4.5) «en Carro» #F6F1E7/#21BFA0 | NO PASAN: «en Préstamo Popular» 2.07; «en Carro» 2.07
+base-dcol-color-de-tarjeta-normal-440-light-s0                         2.07 (mín 4.5) «en Carro» #F6F1E7/#21BFA0 | NO PASAN: «en Préstamo Popular» 2.07; «en Carro» 2.07
+base-debt-deuda-normal-320-dark-s0                                     6.38 (mín 4.5) «Tarjeta» #B5C6FF/#373E4C 
+base-debt-deuda-normal-320-dark-s1                                     5.74 (mín 4.5) «Quitar de mi plan» #F47C7C/#202639 
+base-debt-deuda-normal-320-light-s0                                    1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09
+base-debt-deuda-normal-320-light-s1                                    1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09; «Quitar de mi plan» 1.94
+base-debt-deuda-normal-440-dark-s0                                     6.38 (mín 4.5) «Tarjeta» #B5C6FF/#373E4C 
+base-debt-deuda-normal-440-light-s0                                    1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09; «Quitar de mi plan» 2.09
+base-debt-nueva-deuda-normal-320-dark-s0                               6.38 (mín 4.5) «Tarjeta» #B5C6FF/#373E4C 
+base-debt-nueva-deuda-normal-320-dark-s1                               6.38 (mín 4.5) «Tarjeta» #B5C6FF/#373E4C 
+base-debt-nueva-deuda-normal-320-light-s0                              1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09
+base-debt-nueva-deuda-normal-320-light-s1                              1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09
+base-debt-nueva-deuda-normal-440-dark-s0                               6.38 (mín 4.5) «Tarjeta» #B5C6FF/#373E4C 
+base-debt-nueva-deuda-normal-440-light-s0                              1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09
+base-fundlog-entradas-y-salidas-normal-320-dark-s0                     7.13 (mín 4.5) «Lo que ya tenías» #D3D6DF/#343F60 
+base-fundlog-entradas-y-salidas-normal-320-dark-s1                     6.16 (mín 4.5) «Deshacer el último» #B5C6FF/#343F60 
+base-fundlog-entradas-y-salidas-normal-320-light-s0                    1.14 (mín 4.5) «Lo que ya tenías» #D3D6DF/#DBE5F1 | NO PASAN: «Lo que ya tenías» 1.14; «₡1,655,000» 1.13; «Antes de anotar» 1.14; «Tenés hoy» 1.14; «₡1,800,000» 1.13; «+₡60,000» 1.86; «+₡60,000» 1.83
+base-fundlog-entradas-y-salidas-normal-320-light-s1                    1.14 (mín 4.5) «Tenés hoy» #D3D6DF/#DBE5F1 | NO PASAN: «Tenés hoy» 1.14; «₡1,800,000» 1.13; «+₡60,000» 1.73; «+₡60,000» 1.87; «+₡60,000» 1.84
+base-fundlog-entradas-y-salidas-normal-440-dark-s0                     6.16 (mín 4.5) «Deshacer el último» #B5C6FF/#343F60 
+base-fundlog-entradas-y-salidas-normal-440-light-s0                    1.14 (mín 4.5) «Lo que ya tenías» #D3D6DF/#DBE5F1 | NO PASAN: «Lo que ya tenías» 1.14; «₡1,655,000» 1.13; «Antes de anotar» 1.14; «Tenés hoy» 1.14; «₡1,800,000» 1.13; «+₡60,000» 1.84; «+₡60,000» 1.89; «+₡60,000» 1.89
+base-gasto-del-ano-gasto-del-ano-normal-320-dark-s0                    6.59 (mín 4.5) «Cada año» #F6F1E7/#515563 
+base-gasto-del-ano-gasto-del-ano-normal-320-light-s0                   5.50 (mín 4.5) «Cada año» #F6F1E7/#5B6171 
+base-gasto-del-ano-gasto-del-ano-normal-440-dark-s0                    6.59 (mín 4.5) «Cada año» #F6F1E7/#515563 
+base-gasto-del-ano-gasto-del-ano-normal-440-light-s0                   5.50 (mín 4.5) «Cada año» #F6F1E7/#5B6171 
+base-hist-prestamo-popular-normal-320-dark-s0                          7.47 (mín 4.5) «›» #C3C0BC/#2B2E3A 
+base-hist-prestamo-popular-normal-320-dark-s1                          8.03 (mín 4.5) «Bajó ₡67,980 · intereses» #D3D6DF/#32384A 
+base-hist-prestamo-popular-normal-320-dark-s2                          7.99 (mín 4.5) «Bajó ₡66,976 · intereses» #D3D6DF/#33384B 
+base-hist-prestamo-popular-normal-320-light-s0                         6.21 (mín 4.5) «›» #C6C4C1/#373D4F 
+base-hist-prestamo-popular-normal-320-light-s1                         6.78 (mín 4.5) «Bajó ₡67,980 · intereses» #D3D6DF/#3B4359 
+base-hist-prestamo-popular-normal-320-light-s2                         6.78 (mín 4.5) «Bajó ₡66,976 · intereses» #D3D6DF/#3B4359 
+base-hist-prestamo-popular-normal-440-dark-s0                          7.65 (mín 4.5) «›» #C3C0BB/#292C37 
+base-hist-prestamo-popular-normal-440-dark-s1                          7.65 (mín 4.5) «›» #C3C0BB/#292C37 
+base-hist-prestamo-popular-normal-440-light-s0                         6.29 (mín 4.5) «›» #C6C4C1/#363C4E 
+base-hist-prestamo-popular-normal-440-light-s1                         6.29 (mín 4.5) «›» #C6C4C1/#363C4E 
+base-hist-tarjeta-normal-320-dark-s0                                   7.56 (mín 4.5) «›» #C3C0BB/#2A2D38 
+base-hist-tarjeta-normal-320-dark-s1                                   7.77 (mín 4.5) «Bajó ₡114,431 · interese» #D3D6DF/#343A4E 
+base-hist-tarjeta-normal-320-dark-s2                                   7.99 (mín 4.5) «Bajó ₡114,431 · interese» #D3D6DF/#33384B 
+base-hist-tarjeta-normal-320-light-s0                                  6.21 (mín 4.5) «›» #C6C4C1/#373D4F 
+base-hist-tarjeta-normal-320-light-s1                                  6.77 (mín 4.5) «Bajó ₡114,431 · interese» #D3D6DF/#3B435A 
+base-hist-tarjeta-normal-320-light-s2                                  6.78 (mín 4.5) «Bajó ₡114,431 · interese» #D3D6DF/#3B4359 
+base-hist-tarjeta-normal-440-dark-s0                                   7.65 (mín 4.5) «›» #C3C0BB/#292C37 
+base-hist-tarjeta-normal-440-dark-s1                                   7.65 (mín 4.5) «›» #C3C0BB/#292C37 
+base-hist-tarjeta-normal-440-light-s0                                  6.29 (mín 4.5) «›» #C6C4C1/#363C4E 
+base-hist-tarjeta-normal-440-light-s1                                  6.29 (mín 4.5) «›» #C6C4C1/#363C4E 
+base-ing-lo-que-te-llega-al-mes-normal-320-dark-s0                     6.16 (mín 4.5) «Una vez al mes» #B5C6FF/#343F60 
+base-ing-lo-que-te-llega-al-mes-normal-320-light-s0                    1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+base-ing-lo-que-te-llega-al-mes-normal-440-dark-s0                     6.16 (mín 4.5) «Una vez al mes» #B5C6FF/#343F60 
+base-ing-lo-que-te-llega-al-mes-normal-440-light-s0                    1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+base-intereses-tus-intereses-normal-320-dark-s0                        9.82 (mín 4.5) «terminás en 3 años y 4 m» #D3D6DF/#232A3E 
+base-intereses-tus-intereses-normal-320-dark-s1                        9.95 (mín 4.5) «Desde el 1 de noviembre » #D3D6DF/#22293D 
+base-intereses-tus-intereses-normal-320-light-s0                       8.48 (mín 4.5) «en intereses este año, d» #D3D6DF/#313444 
+base-intereses-tus-intereses-normal-320-light-s1                       8.50 (mín 4.5) «Desde el 1 de noviembre » #D3D6DF/#2B344D 
+base-intereses-tus-intereses-normal-440-dark-s0                        11.03 (mín 4.5) «en intereses este año, d» #D3D6DF/#1F212B 
+base-intereses-tus-intereses-normal-440-light-s0                       8.87 (mín 4.5) «en intereses este año, d» #D3D6DF/#2D3142 
+base-lo-basico-lo-basico-normal-320-dark-s0                            8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+base-lo-basico-lo-basico-normal-320-light-s0                           6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+base-lo-basico-lo-basico-normal-440-dark-s0                            8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+base-lo-basico-lo-basico-normal-440-light-s0                           6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+base-month-pagos-de-este-mes-normal-320-dark-s0                        7.13 (mín 4.5) «toca pagar el 5» #D3D6DF/#343F60 
+base-month-pagos-de-este-mes-normal-320-dark-s1                        6.16 (mín 4.5) «Recordármelos en el cale» #B5C6FF/#343F60 
+base-month-pagos-de-este-mes-normal-320-light-s0                       1.13 (mín 4.5) «Tarjeta» #F6F1E7/#DBE5F1 | NO PASAN: «Tarjeta» 1.13; «›» 1.13; «toca pagar el 5» 1.14; «₡140,000» 1.13; «Por pagar» 1.14
+base-month-pagos-de-este-mes-normal-320-light-s1                       1.13 (mín 4.5) «Tarjeta» #F6F1E7/#DBE5F1 | NO PASAN: «Tarjeta» 1.13; «›» 1.13; «toca pagar el 5» 1.14; «₡140,000» 1.13; «Por pagar» 1.14
+base-month-pagos-de-este-mes-normal-440-dark-s0                        6.16 (mín 4.5) «Recordármelos en el cale» #B5C6FF/#343F60 
+base-month-pagos-de-este-mes-normal-440-light-s0                       1.13 (mín 4.5) «Tarjeta» #F6F1E7/#DBE5F1 | NO PASAN: «Tarjeta» 1.13; «›» 1.13; «toca pagar el 5» 1.14; «₡140,000» 1.13; «Por pagar» 1.14
+base-pays-historial-de-pagos-normal-320-dark-s0                        9.80 (mín 4.5) «5 de setiembre» #D3D6DF/#232A3F 
+base-pays-historial-de-pagos-normal-320-dark-s1                        8.94 (mín 4.5) «›» #BEBCB8/#181C29 
+base-pays-historial-de-pagos-normal-320-light-s0                       8.48 (mín 4.5) «5 de setiembre» #D3D6DF/#2C344D 
+base-pays-historial-de-pagos-normal-320-light-s1                       7.55 (mín 4.5) «›» #C2C0BD/#262D40 
+base-pays-historial-de-pagos-normal-440-dark-s0                        9.02 (mín 4.5) «›» #BEBCB7/#171B27 
+base-pays-historial-de-pagos-normal-440-light-s0                       7.64 (mín 4.5) «›» #C2C0BD/#252C3F 
+base-perday-por-dia-normal-320-dark-s0                                 11.34 (mín 4.5) «Redondeado» #D3D6DF/#1A1F2B 
+base-perday-por-dia-normal-320-light-s0                                9.14 (mín 4.5) «Redondeado» #D3D6DF/#2A2F41 
+base-perday-por-dia-normal-440-dark-s0                                 11.35 (mín 4.5) «Redondeado» #D3D6DF/#191F2C 
+base-perday-por-dia-normal-440-light-s0                                8.88 (mín 4.5) «Redondeado» #D3D6DF/#2C3143 
+base-pfhand-anotar-a-mano-normal-320-dark-s0                           8.17 (mín 4.5) «Anotar» #202B52/#B5C6FF 
+base-pfhand-anotar-a-mano-normal-320-dark-s1                           8.17 (mín 4.5) «Anotar» #202B52/#B5C6FF 
+base-pfhand-anotar-a-mano-normal-320-light-s0                          6.54 (mín 4.5) «Anotar» #F6F1E7/#304DB5 
+base-pfhand-anotar-a-mano-normal-320-light-s1                          6.54 (mín 4.5) «Anotar» #F6F1E7/#304DB5 
+base-pfhand-anotar-a-mano-normal-440-dark-s0                           8.17 (mín 4.5) «Anotar» #202B52/#B5C6FF 
+base-pfhand-anotar-a-mano-normal-440-light-s0                          6.54 (mín 4.5) «Anotar» #F6F1E7/#304DB5 
+base-pro-presupuesto-pro-normal-320-dark-s0                            7.13 (mín 4.5) «Casa» #D3D6DF/#343F60 
+base-pro-presupuesto-pro-normal-320-dark-s1                            6.16 (mín 4.5) «Activar el PRO» #B5C6FF/#343F60 
+base-pro-presupuesto-pro-normal-320-light-s0                           1.13 (mín 4.5) «te pasaste» #F6F1E7/#DBE5F1 | NO PASAN: «Casa» 1.14; «₡100,000» 1.13; «de ₡300,000» 1.14; «Gustitos» 1.14; «−₡8,900» 1.13; «te pasaste» 1.13
+base-pro-presupuesto-pro-normal-320-light-s1                           1.13 (mín 4.5) «te pasaste» #F6F1E7/#DBE5F1 | NO PASAN: «Casa» 1.14; «₡100,000» 1.13; «de ₡300,000» 1.14; «Gustitos» 1.14; «−₡8,900» 1.13; «te pasaste» 1.13
+base-pro-presupuesto-pro-normal-440-dark-s0                            6.16 (mín 4.5) «Activar el PRO» #B5C6FF/#343F60 
+base-pro-presupuesto-pro-normal-440-light-s0                           1.13 (mín 4.5) «te pasaste» #F6F1E7/#DBE5F1 | NO PASAN: «Casa» 1.14; «₡100,000» 1.13; «de ₡300,000» 1.14; «Gustitos» 1.14; «−₡8,900» 1.13; «te pasaste» 1.13
+base-savnext-siguiente-paso-tres-meses-normal-320-dark-s0              12.84 (mín 4.5) «Llegás» #F6F1E7/#22293D 
+base-savnext-siguiente-paso-tres-meses-normal-320-light-s0             10.67 (mín 4.5) «Llegás» #F6F1E7/#2E364C 
+base-savnext-siguiente-paso-tres-meses-normal-440-dark-s0              12.67 (mín 4.5) «Llegás» #F6F1E7/#232A3E 
+base-savnext-siguiente-paso-tres-meses-normal-440-light-s0             10.42 (mín 4.5) «₡1,800,000» #F6F1E7/#373743 
+base-set-dia-de-pago-normal-320-dark-s0                                8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+base-set-dia-de-pago-normal-320-light-s0                               1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+base-set-dia-de-pago-normal-440-dark-s0                                8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+base-set-dia-de-pago-normal-440-light-s0                               1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+base-total-lo-que-debes-deuda-por-deuda-normal-320-dark-s0             8.13 (mín 4.5) «57% de lo que debés · ta» #D3D6DF/#323749 
+base-total-lo-que-debes-deuda-por-deuda-normal-320-dark-s1             8.16 (mín 4.5) «4% de lo que debés · tas» #D3D6DF/#313748 
+base-total-lo-que-debes-deuda-por-deuda-normal-320-light-s0            6.88 (mín 4.5) «57% de lo que debés · ta» #D3D6DF/#3A4258 
+base-total-lo-que-debes-deuda-por-deuda-normal-320-light-s1            6.87 (mín 4.5) «›» #D3D6DF/#3E4251 
+base-total-lo-que-debes-deuda-por-deuda-normal-440-dark-s0             8.66 (mín 4.5) «4% de lo que debés · tas» #D3D6DF/#2E3342 
+base-total-lo-que-debes-deuda-por-deuda-normal-440-light-s0            7.12 (mín 4.5) «4% de lo que debés · tas» #D3D6DF/#384054 
+base-use-mi-ahorro-use-mi-ahorro-normal-320-dark-s0                    8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+base-use-mi-ahorro-use-mi-ahorro-normal-320-light-s0                   6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+base-use-mi-ahorro-use-mi-ahorro-normal-440-dark-s0                    8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+base-use-mi-ahorro-use-mi-ahorro-normal-440-light-s0                   6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+base-way-cuanto-del-camino-llevas-normal-320-dark-s0                   9.95 (mín 4.5) «Solo cuenta lo que baja » #D3D6DF/#22293D 
+base-way-cuanto-del-camino-llevas-normal-320-light-s0                  8.36 (mín 4.5) «Solo cuenta lo que baja » #D3D6DF/#2E354C 
+base-way-cuanto-del-camino-llevas-normal-440-dark-s0                   9.82 (mín 4.5) «Solo cuenta lo que baja » #D3D6DF/#232A3E 
+base-way-cuanto-del-camino-llevas-normal-440-light-s0                  8.25 (mín 4.5) «Solo cuenta lo que baja » #D3D6DF/#2E364D 
+base-whatif-y-si-normal-320-dark-s0                                    6.16 (mín 4.5) «Pongo un pago extra» #B5C6FF/#343F60 
+base-whatif-y-si-normal-320-dark-s1                                    6.16 (mín 4.5) «Pongo un pago extra» #B5C6FF/#343F60 
+base-whatif-y-si-normal-320-light-s0                                   1.14 (mín 4.5) «Terminás antes» #D3D6DF/#DBE5F1 | NO PASAN: «Terminás antes» 1.14; «1 mes» 1.13; «Menos intereses» 1.14
+base-whatif-y-si-normal-320-light-s1                                   1.14 (mín 4.5) «Terminás antes» #D3D6DF/#DBE5F1 | NO PASAN: «Terminás antes» 1.14; «1 mes» 1.13; «Menos intereses» 1.14; «₡245,411» 1.13
+base-whatif-y-si-normal-440-dark-s0                                    6.16 (mín 4.5) «Pongo un pago extra» #B5C6FF/#343F60 
+base-whatif-y-si-normal-440-light-s0                                   1.14 (mín 4.5) «Terminás antes» #D3D6DF/#DBE5F1 | NO PASAN: «Terminás antes» 1.14; «1 mes» 1.13; «Menos intereses» 1.14; «₡245,411» 1.13
+base-ya-pague-ya-pague-error-440-dark-s0                               7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+base-ya-pague-ya-pague-error-440-light-s0                              7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+base-ya-pague-ya-pague-menu-440-dark-s0                                7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+base-ya-pague-ya-pague-menu-440-dark-s1                                7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+base-ya-pague-ya-pague-menu-440-light-s0                               7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+base-ya-pague-ya-pague-menu-440-light-s1                               7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+base-ya-pague-ya-pague-normal-320-dark-s0                              10.25 (mín 4.5) «Lo que pagás por encima » #D3D6DF/#202739 
+base-ya-pague-ya-pague-normal-320-dark-s1                              7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+base-ya-pague-ya-pague-normal-320-light-s0                             8.61 (mín 4.5) «Lo que pagás por encima » #D3D6DF/#2C334A 
+base-ya-pague-ya-pague-normal-320-light-s1                             7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+base-ya-pague-ya-pague-normal-440-dark-s0                              7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+base-ya-pague-ya-pague-normal-440-light-s0                             7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+base-yrlist-gastos-del-ano-normal-320-dark-s0                          10.45 (mín 4.5) «₡1,208 al mes» #D3D6DF/#25252E 
+base-yrlist-gastos-del-ano-normal-320-light-s0                         8.36 (mín 4.5) «₡1,208 al mes» #D3D6DF/#323544 
+base-yrlist-gastos-del-ano-normal-440-dark-s0                          10.42 (mín 4.5) «₡1,208 al mes» #D3D6DF/#26252E 
+base-yrlist-gastos-del-ano-normal-440-light-s0                         8.34 (mín 4.5) «₡1,208 al mes» #D3D6DF/#333544 
+base-yv-marchamo-normal-320-dark-s0                                    8.72 (mín 4.5) «Cambiar» #CBD6FF/#32333C 
+base-yv-marchamo-normal-320-dark-s1                                    7.79 (mín 4.5) «Ya lo pagué» #252B3A/#F1B38C 
+base-yv-marchamo-normal-320-light-s0                                   6.94 (mín 4.5) «Cambiar» #CBD6FF/#3E4251 
+base-yv-marchamo-normal-320-light-s1                                   6.68 (mín 4.5) «Cambiar» #CBD6FF/#434452 
+base-yv-marchamo-normal-440-dark-s0                                    7.79 (mín 4.5) «Ya lo pagué» #252B3A/#F1B38C 
+base-yv-marchamo-normal-440-light-s0                                   6.82 (mín 4.5) «Cambiar» #CBD6FF/#404351 
+base-yv-riteve-normal-320-dark-s0                                      8.72 (mín 4.5) «Cambiar» #CBD6FF/#32333C 
+base-yv-riteve-normal-320-dark-s1                                      7.79 (mín 4.5) «Ya lo pagué» #252B3A/#F1B38C 
+base-yv-riteve-normal-320-light-s0                                     6.94 (mín 4.5) «Cambiar» #CBD6FF/#3E4251 
+base-yv-riteve-normal-320-light-s1                                     6.68 (mín 4.5) «Cambiar» #CBD6FF/#434452 
+base-yv-riteve-normal-440-dark-s0                                      7.79 (mín 4.5) «Ya lo pagué» #252B3A/#F1B38C 
+base-yv-riteve-normal-440-light-s0                                     6.82 (mín 4.5) «Cambiar» #CBD6FF/#404351 
+pro-bg-casa-normal-320-dark-s0                                         8.17 (mín 4.5) «Anotar en Casa» #202B52/#B5C6FF 
+pro-bg-casa-normal-320-dark-s1                                         8.17 (mín 4.5) «Anotar en Casa» #202B52/#B5C6FF 
+pro-bg-casa-normal-320-light-s0                                        6.54 (mín 4.5) «Anotar en Casa» #F6F1E7/#304DB5 
+pro-bg-casa-normal-320-light-s1                                        6.54 (mín 4.5) «Anotar en Casa» #F6F1E7/#304DB5 
+pro-bg-casa-normal-440-dark-s0                                         8.17 (mín 4.5) «Anotar en Casa» #202B52/#B5C6FF 
+pro-bg-casa-normal-440-light-s0                                        6.54 (mín 4.5) «Anotar en Casa» #F6F1E7/#304DB5 
+pro-bg-comida-normal-320-dark-s0                                       8.17 (mín 4.5) «Anotar en Comida» #202B52/#B5C6FF 
+pro-bg-comida-normal-320-light-s0                                      6.54 (mín 4.5) «Anotar en Comida» #F6F1E7/#304DB5 
+pro-bg-comida-normal-440-dark-s0                                       8.17 (mín 4.5) «Anotar en Comida» #202B52/#B5C6FF 
+pro-bg-comida-normal-440-light-s0                                      6.54 (mín 4.5) «Anotar en Comida» #F6F1E7/#304DB5 
+pro-bgc-color-y-emoji-de-casa-normal-320-dark-s0                       2.97 (mín 4.5) «en Pasajes o gasolina» #F6F1E7/#D06C98 | NO PASAN: «en Comida» 3.04; «en Pasajes o gasolin» 2.97
+pro-bgc-color-y-emoji-de-casa-normal-320-dark-s1                       2.97 (mín 4.5) «en Pasajes o gasolina» #F6F1E7/#D06C98 | NO PASAN: «en Comida» 3.04; «en Pasajes o gasolin» 2.97
+pro-bgc-color-y-emoji-de-casa-normal-320-light-s0                      1.14 (mín 4.5) «Casa» #D3D6DF/#DBE5F1 | NO PASAN: «en Comida» 3.05; «en Pasajes o gasolin» 3.05; «Casa» 1.14; «₡50,000» 1.13; «de ₡50,000» 1.14
+pro-bgc-color-y-emoji-de-casa-normal-320-light-s1                      1.14 (mín 4.5) «Casa» #D3D6DF/#DBE5F1 | NO PASAN: «en Comida» 3.05; «en Pasajes o gasolin» 3.05; «Casa» 1.14; «₡50,000» 1.13; «de ₡50,000» 1.14
+pro-bgc-color-y-emoji-de-casa-normal-440-dark-s0                       2.97 (mín 4.5) «en Pasajes o gasolina» #F6F1E7/#D06C98 | NO PASAN: «en Comida» 3.04; «en Pasajes o gasolin» 2.97; «en Familia y salud» 2.97
+pro-bgc-color-y-emoji-de-casa-normal-440-light-s0                      1.14 (mín 4.5) «Casa» #D3D6DF/#DBE5F1 | NO PASAN: «en Comida» 3.05; «en Pasajes o gasolin» 3.05; «en Familia y salud» 3.32; «Casa» 1.14; «₡50,000» 1.13; «de ₡50,000» 1.14
+pro-bgc-color-y-emoji-de-comida-normal-320-dark-s0                     1.00 (mín 4.5) «en Casa» #F6F1E7/#F6F1E7 | NO PASAN: «en Casa» 1.00; «en Pasajes o gasolin» 2.97
+pro-bgc-color-y-emoji-de-comida-normal-320-dark-s1                     1.00 (mín 4.5) «en Casa» #F6F1E7/#F6F1E7 | NO PASAN: «en Casa» 1.00; «en Pasajes o gasolin» 2.97
+pro-bgc-color-y-emoji-de-comida-normal-320-light-s0                    1.00 (mín 4.5) «en Casa» #F6F1E7/#F6F1E7 | NO PASAN: «en Casa» 1.00; «en Pasajes o gasolin» 3.05; «Comida» 1.14; «₡50,000» 1.13; «de ₡50,000» 1.14
+pro-bgc-color-y-emoji-de-comida-normal-320-light-s1                    1.00 (mín 4.5) «en Casa» #F6F1E7/#F6F1E7 | NO PASAN: «en Casa» 1.00; «en Pasajes o gasolin» 3.05; «Comida» 1.14; «₡50,000» 1.13; «de ₡50,000» 1.14
+pro-bgc-color-y-emoji-de-comida-normal-440-dark-s0                     2.97 (mín 4.5) «en Pasajes o gasolina» #F6F1E7/#D06C98 | NO PASAN: «en Casa» 3.15; «en Pasajes o gasolin» 2.97; «en Familia y salud» 2.97
+pro-bgc-color-y-emoji-de-comida-normal-440-light-s0                    1.14 (mín 4.5) «Comida» #D3D6DF/#DBE5F1 | NO PASAN: «en Casa» 3.56; «en Pasajes o gasolin» 3.05; «en Familia y salud» 3.32; «Comida» 1.14; «₡50,000» 1.13; «de ₡50,000» 1.14
+pro-bgl-casa-normal-320-dark-s0                                        10.21 (mín 4.5) «11 de noviembre» #D3D6DF/#21273A 
+pro-bgl-casa-normal-320-light-s0                                       8.65 (mín 4.5) «11 de noviembre» #D3D6DF/#2A334A 
+pro-bgl-casa-normal-440-dark-s0                                        11.43 (mín 4.5) «de ₡39,000 que gastaste » #D3D6DF/#1B1E29 
+pro-bgl-casa-normal-440-light-s0                                       9.29 (mín 4.5) «de ₡39,000 que gastaste » #D3D6DF/#282E40 
+pro-bgl-lo-que-anotaste-normal-320-dark-s0                             10.50 (mín 4.5) «11 de noviembre» #D3D6DF/#1F2536 
+pro-bgl-lo-que-anotaste-normal-320-light-s0                            8.88 (mín 4.5) «11 de noviembre» #D3D6DF/#293148 
+pro-bgl-lo-que-anotaste-normal-440-dark-s0                             11.82 (mín 4.5) «Lo gastado» #D3D6DF/#171B27 
+pro-bgl-lo-que-anotaste-normal-440-light-s0                            9.57 (mín 4.5) «11 de noviembre» #D3D6DF/#252C3F 
+pro-bgsplit-cuanto-va-a-cada-grupo-normal-320-dark-s0                  3.34 (mín 3.0) «?» #FFFFFF/#D06C98 
+pro-bgsplit-cuanto-va-a-cada-grupo-normal-320-dark-s1                  3.34 (mín 3.0) «?» #FFFFFF/#D06C98 
+pro-bgsplit-cuanto-va-a-cada-grupo-normal-320-light-s0                 3.43 (mín 3.0) «?» #FFFFFF/#3D93BF 
+pro-bgsplit-cuanto-va-a-cada-grupo-normal-320-light-s1                 3.43 (mín 3.0) «?» #FFFFFF/#3D93BF 
+pro-bgsplit-cuanto-va-a-cada-grupo-normal-440-dark-s0                  3.34 (mín 3.0) «?» #FFFFFF/#D06C98 
+pro-bgsplit-cuanto-va-a-cada-grupo-normal-440-light-s0                 3.43 (mín 3.0) «?» #FFFFFF/#3D93BF 
+pro-dcol-color-de-tarjeta-normal-320-dark-s0                           2.07 (mín 4.5) «en Carro» #F6F1E7/#21BFA0 | NO PASAN: «en Préstamo Popular» 2.07; «en Carro» 2.07
+pro-dcol-color-de-tarjeta-normal-320-light-s0                          2.07 (mín 4.5) «en Carro» #F6F1E7/#21BFA0 | NO PASAN: «en Préstamo Popular» 2.07; «en Carro» 2.07
+pro-dcol-color-de-tarjeta-normal-440-dark-s0                           2.07 (mín 4.5) «en Carro» #F6F1E7/#21BFA0 | NO PASAN: «en Préstamo Popular» 2.07; «en Carro» 2.07
+pro-dcol-color-de-tarjeta-normal-440-light-s0                          2.07 (mín 4.5) «en Carro» #F6F1E7/#21BFA0 | NO PASAN: «en Préstamo Popular» 2.07; «en Carro» 2.07
+pro-debt-deuda-normal-320-dark-s0                                      6.38 (mín 4.5) «Tarjeta» #B5C6FF/#373E4C 
+pro-debt-deuda-normal-320-dark-s1                                      5.74 (mín 4.5) «Quitar de mi plan» #F47C7C/#202639 
+pro-debt-deuda-normal-320-light-s0                                     1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09
+pro-debt-deuda-normal-320-light-s1                                     1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09; «Quitar de mi plan» 1.94
+pro-debt-deuda-normal-440-dark-s0                                      6.38 (mín 4.5) «Tarjeta» #B5C6FF/#373E4C 
+pro-debt-deuda-normal-440-light-s0                                     1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09; «Quitar de mi plan» 2.09
+pro-gasto-del-ano-gasto-del-ano-normal-320-dark-s0                     6.59 (mín 4.5) «Cada año» #F6F1E7/#515563 
+pro-gasto-del-ano-gasto-del-ano-normal-320-light-s0                    5.50 (mín 4.5) «Cada año» #F6F1E7/#5B6171 
+pro-gasto-del-ano-gasto-del-ano-normal-440-dark-s0                     6.59 (mín 4.5) «Cada año» #F6F1E7/#515563 
+pro-gasto-del-ano-gasto-del-ano-normal-440-light-s0                    5.50 (mín 4.5) «Cada año» #F6F1E7/#5B6171 
+pro-hist-prestamo-popular-normal-320-dark-s0                           7.47 (mín 4.5) «›» #C3C0BC/#2B2E3A 
+pro-hist-prestamo-popular-normal-320-dark-s1                           8.03 (mín 4.5) «Bajó ₡67,980 · intereses» #D3D6DF/#32384A 
+pro-hist-prestamo-popular-normal-320-dark-s2                           7.99 (mín 4.5) «Bajó ₡66,976 · intereses» #D3D6DF/#33384B 
+pro-hist-prestamo-popular-normal-320-light-s0                          6.21 (mín 4.5) «›» #C6C4C1/#373D4F 
+pro-hist-prestamo-popular-normal-320-light-s1                          6.78 (mín 4.5) «Bajó ₡67,980 · intereses» #D3D6DF/#3B4359 
+pro-hist-prestamo-popular-normal-320-light-s2                          6.78 (mín 4.5) «Bajó ₡66,976 · intereses» #D3D6DF/#3B4359 
+pro-hist-prestamo-popular-normal-440-dark-s0                           7.65 (mín 4.5) «›» #C3C0BB/#292C37 
+pro-hist-prestamo-popular-normal-440-dark-s1                           7.65 (mín 4.5) «›» #C3C0BB/#292C37 
+pro-hist-prestamo-popular-normal-440-light-s0                          6.29 (mín 4.5) «›» #C6C4C1/#363C4E 
+pro-hist-prestamo-popular-normal-440-light-s1                          6.29 (mín 4.5) «›» #C6C4C1/#363C4E 
+pro-hist-tarjeta-normal-320-dark-s0                                    7.56 (mín 4.5) «›» #C3C0BB/#2A2D38 
+pro-hist-tarjeta-normal-320-dark-s1                                    7.77 (mín 4.5) «Bajó ₡114,431 · interese» #D3D6DF/#343A4E 
+pro-hist-tarjeta-normal-320-dark-s2                                    7.99 (mín 4.5) «Bajó ₡114,431 · interese» #D3D6DF/#33384B 
+pro-hist-tarjeta-normal-320-light-s0                                   6.21 (mín 4.5) «›» #C6C4C1/#373D4F 
+pro-hist-tarjeta-normal-320-light-s1                                   6.77 (mín 4.5) «Bajó ₡114,431 · interese» #D3D6DF/#3B435A 
+pro-hist-tarjeta-normal-320-light-s2                                   6.78 (mín 4.5) «Bajó ₡114,431 · interese» #D3D6DF/#3B4359 
+pro-hist-tarjeta-normal-440-dark-s0                                    7.65 (mín 4.5) «›» #C3C0BB/#292C37 
+pro-hist-tarjeta-normal-440-dark-s1                                    7.65 (mín 4.5) «›» #C3C0BB/#292C37 
+pro-hist-tarjeta-normal-440-light-s0                                   6.29 (mín 4.5) «›» #C6C4C1/#363C4E 
+pro-hist-tarjeta-normal-440-light-s1                                   6.29 (mín 4.5) «›» #C6C4C1/#363C4E 
+pro-month-pagos-de-este-mes-normal-320-dark-s0                         7.13 (mín 4.5) «toca pagar el 5» #D3D6DF/#343F60 
+pro-month-pagos-de-este-mes-normal-320-dark-s1                         6.16 (mín 4.5) «Recordármelos en el cale» #B5C6FF/#343F60 
+pro-month-pagos-de-este-mes-normal-320-light-s0                        1.13 (mín 4.5) «Tarjeta» #F6F1E7/#DBE5F1 | NO PASAN: «Tarjeta» 1.13; «›» 1.13; «toca pagar el 5» 1.14; «₡140,000» 1.13; «Por pagar» 1.14
+pro-month-pagos-de-este-mes-normal-320-light-s1                        1.13 (mín 4.5) «Tarjeta» #F6F1E7/#DBE5F1 | NO PASAN: «Tarjeta» 1.13; «›» 1.13; «toca pagar el 5» 1.14; «₡140,000» 1.13; «Por pagar» 1.14
+pro-month-pagos-de-este-mes-normal-440-dark-s0                         6.16 (mín 4.5) «Recordármelos en el cale» #B5C6FF/#343F60 
+pro-month-pagos-de-este-mes-normal-440-light-s0                        1.13 (mín 4.5) «Tarjeta» #F6F1E7/#DBE5F1 | NO PASAN: «Tarjeta» 1.13; «›» 1.13; «toca pagar el 5» 1.14; «₡140,000» 1.13; «Por pagar» 1.14
+pro-perday-por-dia-normal-320-dark-s0                                  11.48 (mín 4.5) «Redondeado» #D3D6DF/#191E29 
+pro-perday-por-dia-normal-320-light-s0                                 9.27 (mín 4.5) «Redondeado» #D3D6DF/#292E40 
+pro-perday-por-dia-normal-440-dark-s0                                  11.32 (mín 4.5) «Redondeado» #D3D6DF/#1A1F2C 
+pro-perday-por-dia-normal-440-light-s0                                 8.92 (mín 4.5) «Redondeado» #D3D6DF/#2B3142 
+pro-pfg-casa-normal-320-dark-s0                                        6.16 (mín 4.5) «Casa» #B5C6FF/#343F60 
+pro-pfg-casa-normal-320-dark-s1                                        6.16 (mín 4.5) «Casa» #B5C6FF/#343F60 
+pro-pfg-casa-normal-320-light-s0                                       5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-casa-normal-320-light-s1                                       5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-casa-normal-440-dark-s0                                        6.16 (mín 4.5) «Casa» #B5C6FF/#343F60 
+pro-pfg-casa-normal-440-light-s0                                       5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-comida-normal-320-dark-s0                                      6.16 (mín 4.5) «Comida» #B5C6FF/#343F60 
+pro-pfg-comida-normal-320-dark-s1                                      6.16 (mín 4.5) «Comida» #B5C6FF/#343F60 
+pro-pfg-comida-normal-320-light-s0                                     5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-comida-normal-320-light-s1                                     5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-comida-normal-440-dark-s0                                      6.16 (mín 4.5) «Comida» #B5C6FF/#343F60 
+pro-pfg-comida-normal-440-light-s0                                     5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-familia-y-salud-normal-320-dark-s0                             6.16 (mín 4.5) «Familia y salud» #B5C6FF/#343F60 
+pro-pfg-familia-y-salud-normal-320-dark-s1                             6.16 (mín 4.5) «Familia y salud» #B5C6FF/#343F60 
+pro-pfg-familia-y-salud-normal-320-light-s0                            5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-familia-y-salud-normal-320-light-s1                            5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-familia-y-salud-normal-440-dark-s0                             6.16 (mín 4.5) «Familia y salud» #B5C6FF/#343F60 
+pro-pfg-familia-y-salud-normal-440-light-s0                            5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-gustitos-normal-320-dark-s0                                    6.16 (mín 4.5) «Gustitos» #B5C6FF/#343F60 
+pro-pfg-gustitos-normal-320-dark-s1                                    6.16 (mín 4.5) «Gustitos» #B5C6FF/#343F60 
+pro-pfg-gustitos-normal-320-light-s0                                   5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-gustitos-normal-320-light-s1                                   5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-gustitos-normal-440-dark-s0                                    6.16 (mín 4.5) «Gustitos» #B5C6FF/#343F60 
+pro-pfg-gustitos-normal-440-light-s0                                   5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-otros-normal-320-dark-s0                                       6.16 (mín 4.5) «Otros» #B5C6FF/#343F60 
+pro-pfg-otros-normal-320-dark-s1                                       6.16 (mín 4.5) «Otros» #B5C6FF/#343F60 
+pro-pfg-otros-normal-320-light-s0                                      5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-otros-normal-320-light-s1                                      5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-otros-normal-440-dark-s0                                       6.16 (mín 4.5) «Otros» #B5C6FF/#343F60 
+pro-pfg-otros-normal-440-light-s0                                      5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-pasajes-o-gasolina-normal-320-dark-s0                          6.16 (mín 4.5) «Pasajes o gasolina» #B5C6FF/#343F60 
+pro-pfg-pasajes-o-gasolina-normal-320-dark-s1                          6.16 (mín 4.5) «Pasajes o gasolina» #B5C6FF/#343F60 
+pro-pfg-pasajes-o-gasolina-normal-320-light-s0                         5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-pasajes-o-gasolina-normal-320-light-s1                         5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfg-pasajes-o-gasolina-normal-440-dark-s0                          6.16 (mín 4.5) «Pasajes o gasolina» #B5C6FF/#343F60 
+pro-pfg-pasajes-o-gasolina-normal-440-light-s0                         5.78 (mín 4.5) «Quitar» #304DB5/#DBE5F1 
+pro-pfhand-anotar-a-mano-normal-320-dark-s0                            8.17 (mín 4.5) «Anotar» #202B52/#B5C6FF 
+pro-pfhand-anotar-a-mano-normal-320-dark-s1                            8.17 (mín 4.5) «Anotar» #202B52/#B5C6FF 
+pro-pfhand-anotar-a-mano-normal-320-light-s0                           6.54 (mín 4.5) «Anotar» #F6F1E7/#304DB5 
+pro-pfhand-anotar-a-mano-normal-320-light-s1                           6.54 (mín 4.5) «Anotar» #F6F1E7/#304DB5 
+pro-pfhand-anotar-a-mano-normal-440-dark-s0                            8.17 (mín 4.5) «Anotar» #202B52/#B5C6FF 
+pro-pfhand-anotar-a-mano-normal-440-light-s0                           6.54 (mín 4.5) «Anotar» #F6F1E7/#304DB5 
+pro-pro-presupuesto-pro-normal-320-dark-s0                             7.13 (mín 4.5) «Casa» #D3D6DF/#343F60 
+pro-pro-presupuesto-pro-normal-320-dark-s1                             6.16 (mín 4.5) «Apagar el PRO» #B5C6FF/#343F60 
+pro-pro-presupuesto-pro-normal-320-light-s0                            1.13 (mín 4.5) «te pasaste» #F6F1E7/#DBE5F1 | NO PASAN: «Casa» 1.14; «₡100,000» 1.13; «de ₡300,000» 1.14; «Gustitos» 1.14; «−₡8,900» 1.13; «te pasaste» 1.13
+pro-pro-presupuesto-pro-normal-320-light-s1                            1.13 (mín 4.5) «te pasaste» #F6F1E7/#DBE5F1 | NO PASAN: «Casa» 1.14; «₡100,000» 1.13; «de ₡300,000» 1.14; «Gustitos» 1.14; «−₡8,900» 1.13; «te pasaste» 1.13
+pro-pro-presupuesto-pro-normal-440-dark-s0                             6.16 (mín 4.5) «Apagar el PRO» #B5C6FF/#343F60 
+pro-pro-presupuesto-pro-normal-440-light-s0                            1.13 (mín 4.5) «te pasaste» #F6F1E7/#DBE5F1 | NO PASAN: «Casa» 1.14; «₡100,000» 1.13; «de ₡300,000» 1.14; «Gustitos» 1.14; «−₡8,900» 1.13; «te pasaste» 1.13
+pro-set-dia-de-pago-normal-320-dark-s0                                 8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+pro-set-dia-de-pago-normal-320-light-s0                                1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+pro-set-dia-de-pago-normal-440-dark-s0                                 8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+pro-set-dia-de-pago-normal-440-light-s0                                1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+pro-ya-pague-ya-pague-normal-320-dark-s0                               10.11 (mín 4.5) «Lo que pagás por encima » #D3D6DF/#21283A 
+pro-ya-pague-ya-pague-normal-320-dark-s1                               7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+pro-ya-pague-ya-pague-normal-320-light-s0                              8.74 (mín 4.5) «Lo que pagás por encima » #D3D6DF/#2C3247 
+pro-ya-pague-ya-pague-normal-320-light-s1                              7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+pro-ya-pague-ya-pague-normal-440-dark-s0                               7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+pro-ya-pague-ya-pague-normal-440-light-s0                              7.79 (mín 4.5) «Anotar el pago» #252B3A/#F1B38C 
+pro-yrlist-gastos-del-ano-normal-320-dark-s0                           10.45 (mín 4.5) «₡1,208 al mes» #D3D6DF/#25252E 
+pro-yrlist-gastos-del-ano-normal-320-light-s0                          8.36 (mín 4.5) «₡1,208 al mes» #D3D6DF/#323544 
+pro-yrlist-gastos-del-ano-normal-440-dark-s0                           10.42 (mín 4.5) «₡1,208 al mes» #D3D6DF/#26252E 
+pro-yrlist-gastos-del-ano-normal-440-light-s0                          8.34 (mín 4.5) «₡1,208 al mes» #D3D6DF/#333544 
+pro-yv-marchamo-normal-320-dark-s0                                     8.72 (mín 4.5) «Cambiar» #CBD6FF/#32333C 
+pro-yv-marchamo-normal-320-dark-s1                                     7.79 (mín 4.5) «Ya lo pagué» #252B3A/#F1B38C 
+pro-yv-marchamo-normal-320-light-s0                                    6.94 (mín 4.5) «Cambiar» #CBD6FF/#3E4251 
+pro-yv-marchamo-normal-320-light-s1                                    6.68 (mín 4.5) «Cambiar» #CBD6FF/#434452 
+pro-yv-marchamo-normal-440-dark-s0                                     7.79 (mín 4.5) «Ya lo pagué» #252B3A/#F1B38C 
+pro-yv-marchamo-normal-440-light-s0                                    6.82 (mín 4.5) «Cambiar» #CBD6FF/#404351 
+pro-yv-riteve-normal-320-dark-s0                                       8.72 (mín 4.5) «Cambiar» #CBD6FF/#32333C 
+pro-yv-riteve-normal-320-dark-s1                                       7.79 (mín 4.5) «Ya lo pagué» #252B3A/#F1B38C 
+pro-yv-riteve-normal-320-light-s0                                      6.94 (mín 4.5) «Cambiar» #CBD6FF/#3E4251 
+pro-yv-riteve-normal-320-light-s1                                      6.68 (mín 4.5) «Cambiar» #CBD6FF/#434452 
+pro-yv-riteve-normal-440-dark-s0                                       7.79 (mín 4.5) «Ya lo pagué» #252B3A/#F1B38C 
+pro-yv-riteve-normal-440-light-s0                                      6.82 (mín 4.5) «Cambiar» #CBD6FF/#404351 
+vacio-agregue-a-mi-ahorro-agregue-a-mi-ahorro-normal-320-dark-s0       8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+vacio-agregue-a-mi-ahorro-agregue-a-mi-ahorro-normal-320-light-s0      6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+vacio-agregue-a-mi-ahorro-agregue-a-mi-ahorro-normal-440-dark-s0       8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+vacio-agregue-a-mi-ahorro-agregue-a-mi-ahorro-normal-440-light-s0      6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+vacio-ahorrar-queres-ahorrar-aca-te-ayudo-normal-320-dark-s0           8.13 (mín 4.5) «›» #C2BEB9/#26262E 
+vacio-ahorrar-queres-ahorrar-aca-te-ayudo-normal-320-dark-s1           6.16 (mín 4.5) «Atrás» #B5C6FF/#343F60 
+vacio-ahorrar-queres-ahorrar-aca-te-ayudo-normal-320-light-s0          6.75 (mín 4.5) «›» #C6C2BE/#343645 
+vacio-ahorrar-queres-ahorrar-aca-te-ayudo-normal-320-light-s1          5.78 (mín 4.5) «Atrás» #304DB5/#DBE5F1 
+vacio-ahorrar-queres-ahorrar-aca-te-ayudo-normal-440-dark-s0           6.16 (mín 4.5) «Atrás» #B5C6FF/#343F60 
+vacio-ahorrar-queres-ahorrar-aca-te-ayudo-normal-440-light-s0          5.78 (mín 4.5) «Atrás» #304DB5/#DBE5F1 
+vacio-album-hijo-tu-plan-armado-normal-320-dark-s0                     6.16 (mín 4.5) «Cerrar» #B5C6FF/#343F60 
+vacio-album-hijo-tu-plan-armado-normal-320-light-s0                    5.78 (mín 4.5) «Cerrar» #304DB5/#DBE5F1 
+vacio-album-hijo-tu-plan-armado-normal-440-dark-s0                     6.16 (mín 4.5) «Cerrar» #B5C6FF/#343F60 
+vacio-album-hijo-tu-plan-armado-normal-440-light-s0                    5.78 (mín 4.5) «Cerrar» #304DB5/#DBE5F1 
+vacio-album-hijo-tus-gastos-en-orden-normal-320-dark-s0                6.16 (mín 4.5) «Cerrar» #B5C6FF/#343F60 
+vacio-album-hijo-tus-gastos-en-orden-normal-320-light-s0               5.78 (mín 4.5) «Cerrar» #304DB5/#DBE5F1 
+vacio-album-hijo-tus-gastos-en-orden-normal-440-dark-s0                6.16 (mín 4.5) «Cerrar» #B5C6FF/#343F60 
+vacio-album-hijo-tus-gastos-en-orden-normal-440-light-s0               5.78 (mín 4.5) «Cerrar» #304DB5/#DBE5F1 
+vacio-album-tu-album-normal-320-dark-s0                                9.80 (mín 4.5) «Al día» #D3D6DF/#232A3F 
+vacio-album-tu-album-normal-320-dark-s1                                9.07 (mín 4.5) «0 de 6 meses» #B5C6FF/#1F2536 
+vacio-album-tu-album-normal-320-dark-s2                                9.03 (mín 4.5) «0 de 6 meses» #B5C6FF/#25252E 
+vacio-album-tu-album-normal-320-dark-s3                                9.03 (mín 4.5) «0 de 1 mes» #B5C6FF/#25252E 
+vacio-album-tu-album-normal-320-dark-s4                                9.19 (mín 4.5) «0 de 40 h» #B5C6FF/#1E2435 
+vacio-album-tu-album-normal-320-dark-s5                                9.07 (mín 4.5) «0 de 2,076 h» #B5C6FF/#1F2536 
+vacio-album-tu-album-normal-320-light-s0                               8.48 (mín 4.5) «Cada logro te pega un st» #D3D6DF/#313444 
+vacio-album-tu-album-normal-320-light-s1                               1.75 (mín 4.5) «0 de 1 mes» #304DB5/#2D3142 | NO PASAN: «0 de 1 mes» 1.75; «0 de 2 meses» 1.83; «0 de 3 meses» 1.78; «0 de 6 meses» 1.75
+vacio-album-tu-album-normal-320-light-s2                               1.65 (mín 4.5) «0 de 6 meses» #304DB5/#323544 | NO PASAN: «0 de 6 meses» 1.65; «0 de 12 meses» 1.84; «0 de 1 mes» 1.75
+vacio-album-tu-album-normal-320-light-s3                               1.65 (mín 4.5) «0 de 1 mes» #304DB5/#323544 | NO PASAN: «0 de 1 mes» 1.65; «0 de 2 meses» 1.79; «0 de 3 meses» 1.81; «0 de 1» 1.75
+vacio-album-tu-album-normal-320-light-s4                               1.76 (mín 4.5) «0 de 40 h» #304DB5/#293147 | NO PASAN: «0 de 5» 1.81; «0 de 8 h» 1.81; «0 de 40 h» 1.76
+vacio-album-tu-album-normal-320-light-s5                               1.73 (mín 4.5) «0 de 173 h» #304DB5/#2E3243 | NO PASAN: «0 de 173 h» 1.73; «0 de 346 h» 1.84; «0 de 519 h» 1.83; «0 de 1,038 h» 1.78; «0 de 2,076 h» 1.75
+vacio-album-tu-album-normal-440-dark-s0                                8.95 (mín 4.5) «0 de 6 meses» #B5C6FF/#202638 
+vacio-album-tu-album-normal-440-dark-s1                                9.07 (mín 4.5) «0 de 5» #B5C6FF/#1F2536 
+vacio-album-tu-album-normal-440-dark-s2                                9.66 (mín 4.5) «Sorpresas» #D3D6DF/#242B41 
+vacio-album-tu-album-normal-440-dark-s3                                9.76 (mín 4.5) «0 de 346 h» #B5C6FF/#1C1F2A 
+vacio-album-tu-album-normal-440-light-s0                               1.73 (mín 4.5) «0 de 6 meses» #304DB5/#2A3249 | NO PASAN: «0 de 1 mes» 1.89; «0 de 2 meses» 1.83; «0 de 3 meses» 1.78; «0 de 6 meses» 1.73
+vacio-album-tu-album-normal-440-light-s1                               1.75 (mín 4.5) «0 de 5» #304DB5/#293148 | NO PASAN: «0 de 12 meses» 1.78; «0 de 1 mes» 1.89; «0 de 2 meses» 1.89; «0 de 3 meses» 1.89; «0 de 1» 1.81; «0 de 5» 1.75
+vacio-album-tu-album-normal-440-light-s2                               1.81 (mín 4.5) «0 de 8 h» #304DB5/#2A2F41 | NO PASAN: «0 de 8 h» 1.81; «0 de 40 h» 1.89; «0 de 173 h» 1.89; «0 de 346 h» 1.89; «0 de 519 h» 1.89; «0 de 1,038 h» 1.89; «0 de 2,076 h» 1.83
+vacio-album-tu-album-normal-440-light-s3                               1.81 (mín 4.5) «0 de 346 h» #304DB5/#2A2F41 | NO PASAN: «0 de 346 h» 1.81; «0 de 519 h» 1.89; «0 de 1,038 h» 1.89; «0 de 2,076 h» 1.89
+vacio-cuanto-pago-al-mes-cuanto-pago-al-mes-normal-320-dark-s0         7.13 (mín 4.5) «Tus pagos» #D3D6DF/#343F60 
+vacio-cuanto-pago-al-mes-cuanto-pago-al-mes-normal-320-light-s0        1.14 (mín 4.5) «Tus pagos» #D3D6DF/#DBE5F1 | NO PASAN: «Tus pagos» 1.14; «₡0» 1.13; «al mes» 1.14; «Al mes, en total» 1.14; «₡50,000» 1.13
+vacio-cuanto-pago-al-mes-cuanto-pago-al-mes-normal-440-dark-s0         7.13 (mín 4.5) «Tus pagos» #D3D6DF/#343F60 
+vacio-cuanto-pago-al-mes-cuanto-pago-al-mes-normal-440-light-s0        1.14 (mín 4.5) «Tus pagos» #D3D6DF/#DBE5F1 | NO PASAN: «Tus pagos» 1.14; «₡0» 1.13; «al mes» 1.14; «Al mes, en total» 1.14; «₡50,000» 1.13
+vacio-debt-nueva-deuda-normal-320-dark-s0                              6.38 (mín 4.5) «Tarjeta» #B5C6FF/#373E4C 
+vacio-debt-nueva-deuda-normal-320-dark-s1                              6.38 (mín 4.5) «Tarjeta» #B5C6FF/#373E4C 
+vacio-debt-nueva-deuda-normal-320-light-s0                             1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09
+vacio-debt-nueva-deuda-normal-320-light-s1                             1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09
+vacio-debt-nueva-deuda-normal-440-dark-s0                              6.38 (mín 4.5) «Tarjeta» #B5C6FF/#373E4C 
+vacio-debt-nueva-deuda-normal-440-light-s0                             1.09 (mín 4.5) «Préstamo» #F6F1E7/#ECE7DD | NO PASAN: «Préstamo» 1.09; «Compra a cuotas» 1.09
+vacio-gasto-del-ano-gasto-del-ano-normal-320-dark-s0                   6.59 (mín 4.5) «Cada año» #F6F1E7/#515563 
+vacio-gasto-del-ano-gasto-del-ano-normal-320-light-s0                  5.50 (mín 4.5) «Cada año» #F6F1E7/#5B6171 
+vacio-gasto-del-ano-gasto-del-ano-normal-440-dark-s0                   6.59 (mín 4.5) «Cada año» #F6F1E7/#515563 
+vacio-gasto-del-ano-gasto-del-ano-normal-440-light-s0                  5.50 (mín 4.5) «Cada año» #F6F1E7/#5B6171 
+vacio-ing-lo-que-te-llega-al-mes-normal-320-dark-s0                    6.16 (mín 4.5) «Una vez al mes» #B5C6FF/#343F60 
+vacio-ing-lo-que-te-llega-al-mes-normal-320-light-s0                   1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+vacio-ing-lo-que-te-llega-al-mes-normal-440-dark-s0                    6.16 (mín 4.5) «Una vez al mes» #B5C6FF/#343F60 
+vacio-ing-lo-que-te-llega-al-mes-normal-440-light-s0                   1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+vacio-lo-basico-lo-basico-normal-320-dark-s0                           8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+vacio-lo-basico-lo-basico-normal-320-light-s0                          6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+vacio-lo-basico-lo-basico-normal-440-dark-s0                           8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+vacio-lo-basico-lo-basico-normal-440-light-s0                          6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+vacio-pro-presupuesto-pro-normal-320-dark-s0                           7.13 (mín 4.5) «Casa» #D3D6DF/#343F60 
+vacio-pro-presupuesto-pro-normal-320-dark-s1                           6.16 (mín 4.5) «Activar el PRO» #B5C6FF/#343F60 
+vacio-pro-presupuesto-pro-normal-320-light-s0                          1.13 (mín 4.5) «te pasaste» #F6F1E7/#DBE5F1 | NO PASAN: «Casa» 1.14; «₡100,000» 1.13; «de ₡300,000» 1.14; «Gustitos» 1.14; «−₡8,900» 1.13; «te pasaste» 1.13
+vacio-pro-presupuesto-pro-normal-320-light-s1                          1.13 (mín 4.5) «te pasaste» #F6F1E7/#DBE5F1 | NO PASAN: «Casa» 1.14; «₡100,000» 1.13; «de ₡300,000» 1.14; «Gustitos» 1.14; «−₡8,900» 1.13; «te pasaste» 1.13
+vacio-pro-presupuesto-pro-normal-440-dark-s0                           6.16 (mín 4.5) «Activar el PRO» #B5C6FF/#343F60 
+vacio-pro-presupuesto-pro-normal-440-light-s0                          1.13 (mín 4.5) «te pasaste» #F6F1E7/#DBE5F1 | NO PASAN: «Casa» 1.14; «₡100,000» 1.13; «de ₡300,000» 1.14; «Gustitos» 1.14; «−₡8,900» 1.13; «te pasaste» 1.13
+vacio-set-ahorro-al-mes-normal-320-dark-s0                             8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+vacio-set-ahorro-al-mes-normal-320-light-s0                            1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+vacio-set-ahorro-al-mes-normal-440-dark-s0                             8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+vacio-set-ahorro-al-mes-normal-440-light-s0                            1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+vacio-set-dia-de-pago-normal-320-dark-s0                               8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+vacio-set-dia-de-pago-normal-320-light-s0                              1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+vacio-set-dia-de-pago-normal-440-dark-s0                               8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+vacio-set-dia-de-pago-normal-440-light-s0                              1.13 (mín 4.5) «Atrás» #F6F1E7/#DBE5F1 | NO PASAN: «Atrás» 1.13
+vacio-use-mi-ahorro-use-mi-ahorro-normal-320-dark-s0                   8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+vacio-use-mi-ahorro-use-mi-ahorro-normal-320-light-s0                  6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+vacio-use-mi-ahorro-use-mi-ahorro-normal-440-dark-s0                   8.17 (mín 4.5) «Guardar» #202B52/#B5C6FF 
+vacio-use-mi-ahorro-use-mi-ahorro-normal-440-light-s0                  6.54 (mín 4.5) «Guardar» #F6F1E7/#304DB5 
+vacio-way-cuanto-del-camino-llevas-normal-320-dark-s0                  9.95 (mín 4.5) «Solo cuenta lo que baja » #D3D6DF/#22293D 
+vacio-way-cuanto-del-camino-llevas-normal-320-light-s0                 8.36 (mín 4.5) «Solo cuenta lo que baja » #D3D6DF/#2E354C 
+vacio-way-cuanto-del-camino-llevas-normal-440-dark-s0                  9.82 (mín 4.5) «Solo cuenta lo que baja » #D3D6DF/#232A3E 
+vacio-way-cuanto-del-camino-llevas-normal-440-light-s0                 8.25 (mín 4.5) «Solo cuenta lo que baja » #D3D6DF/#2E364D 
+vacio-whatif-y-si-normal-320-dark-s0                                   6.16 (mín 4.5) «Me entra más» #B5C6FF/#343F60 
+vacio-whatif-y-si-normal-320-dark-s1                                   7.13 (mín 4.5) «Más al mes» #D3D6DF/#343F60 
+vacio-whatif-y-si-normal-320-light-s0                                  1.14 (mín 4.5) «Más al mes» #D3D6DF/#DBE5F1 | NO PASAN: «Más al mes» 1.14; «₡145,000» 1.13; «Va al plan» 1.14; «₡72,500» 1.13; «Para vos» 1.14
+vacio-whatif-y-si-normal-320-light-s1                                  1.14 (mín 4.5) «Más al mes» #D3D6DF/#DBE5F1 | NO PASAN: «Más al mes» 1.14; «₡145,000» 1.13; «Va al plan» 1.14; «₡72,500» 1.13; «Para vos» 1.14; «₡72,500» 1.13
+vacio-whatif-y-si-normal-440-dark-s0                                   6.16 (mín 4.5) «Me entra más» #B5C6FF/#343F60 
+vacio-whatif-y-si-normal-440-light-s0                                  1.14 (mín 4.5) «Más al mes» #D3D6DF/#DBE5F1 | NO PASAN: «Más al mes» 1.14; «₡145,000» 1.13; «Va al plan» 1.14; «₡72,500» 1.13; «Para vos» 1.14; «₡72,500» 1.13
+== colores del anillo y puntos (≥ 3:1)
+== división arriba de noche

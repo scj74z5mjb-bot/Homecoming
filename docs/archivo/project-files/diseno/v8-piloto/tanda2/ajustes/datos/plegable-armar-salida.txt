@@ -1,0 +1,22 @@
+Fri Nov 13 03:01:52 UTC 2026
+320-dia {"caso":"320-dia","ventana":568,"forma":"1000","fin":752,"sw":320,"cabe":false,"errores":[]}
+360-dia {"caso":"360-dia","ventana":780,"forma":"1000","fin":704,"sw":360,"cabe":true,"errores":[]}
+375-dia {"caso":"375-dia","ventana":812,"forma":"1000","fin":704,"sw":375,"cabe":true,"errores":[]}
+390-dia {"caso":"390-dia","ventana":844,"forma":"1000","fin":708,"sw":390,"cabe":true,"errores":[]}
+393-dia {"caso":"393-dia","ventana":852,"forma":"1000","fin":708,"sw":393,"cabe":true,"errores":[]}
+402-dia {"caso":"402-dia","ventana":874,"forma":"1000","fin":708,"sw":402,"cabe":true,"errores":[]}
+414-dia {"caso":"414-dia","ventana":896,"forma":"1000","fin":708,"sw":414,"cabe":true,"errores":[]}
+430-dia {"caso":"430-dia","ventana":932,"forma":"1000","fin":708,"sw":430,"cabe":true,"errores":[]}
+440-dia {"caso":"440-dia","ventana":956,"forma":"1000","fin":708,"sw":440,"cabe":true,"errores":[]}
+320-noche {"caso":"320-noche","ventana":568,"forma":"1000","fin":752,"sw":320,"cabe":false,"errores":[]}
+360-noche {"caso":"360-noche","ventana":780,"forma":"1000","fin":704,"sw":360,"cabe":true,"errores":[]}
+375-noche {"caso":"375-noche","ventana":812,"forma":"1000","fin":704,"sw":375,"cabe":true,"errores":[]}
+390-noche {"caso":"390-noche","ventana":844,"forma":"1000","fin":708,"sw":390,"cabe":true,"errores":[]}
+393-noche {"caso":"393-noche","ventana":852,"forma":"1000","fin":708,"sw":393,"cabe":true,"errores":[]}
+402-noche {"caso":"402-noche","ventana":874,"forma":"1000","fin":708,"sw":402,"cabe":true,"errores":[]}
+414-noche {"caso":"414-noche","ventana":896,"forma":"1000","fin":708,"sw":414,"cabe":true,"errores":[]}
+430-noche {"caso":"430-noche","ventana":932,"forma":"1000","fin":708,"sw":430,"cabe":true,"errores":[]}
+440-noche {"caso":"440-noche","ventana":956,"forma":"1000","fin":708,"sw":440,"cabe":true,"errores":[]}
+PASA: 18 de 18
+codigo 0
+Fri Nov 13 03:04:11 UTC 2026

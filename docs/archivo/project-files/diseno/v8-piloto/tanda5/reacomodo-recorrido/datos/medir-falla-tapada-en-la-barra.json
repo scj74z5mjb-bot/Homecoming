@@ -1,0 +1,99 @@
+{
+ "falla": "tapada",
+ "rapido": true,
+ "props": [
+  "recorrido-en-la-barra"
+ ],
+ "combos": 1,
+ "resumen": {
+  "iluminado-existe": {
+   "pasan": 14,
+   "de": 14
+  },
+  "iluminado-en-pantalla": {
+   "pasan": 14,
+   "de": 14
+  },
+  "ventana-cubre-60": {
+   "pasan": 14,
+   "de": 14
+  },
+  "tarjeta-no-tapa": {
+   "pasan": 14,
+   "de": 14
+  },
+  "toque-44": {
+   "pasan": 14,
+   "de": 14
+  },
+  "tarjeta-entera": {
+   "pasan": 14,
+   "de": 14
+  },
+  "espacio-8px": {
+   "pasan": 14,
+   "de": 14
+  },
+  "pasos": {
+   "pasan": 17,
+   "de": 17
+  },
+  "llega-al-final": {
+   "pasan": 3,
+   "de": 3
+  },
+  "no-se-pierde": {
+   "pasan": 103,
+   "de": 103
+  },
+  "contraste-texto": {
+   "pasan": 2,
+   "de": 2
+  },
+  "contraste-graficos": {
+   "pasan": 23,
+   "de": 23
+  },
+  "franja-sobre-la-barra": {
+   "pasan": 0,
+   "de": 6
+  },
+  "parada-sobre-su-lugar": {
+   "pasan": 6,
+   "de": 6
+  },
+  "marca-en-la-barra": {
+   "pasan": 6,
+   "de": 6
+  },
+  "sin-errores": {
+   "pasan": 1,
+   "de": 1
+  }
+ },
+ "mal": {
+  "pasos": [],
+  "iluminado-existe": [],
+  "iluminado-en-pantalla": [],
+  "ventana-cubre-60": [],
+  "tarjeta-no-tapa": [],
+  "franja-sobre-la-barra": [
+   "en-la-barra base 440 día · viaje paso 1 (ct_today2_t): de la franja a la barra 8.0 px (fixed); lugares de la barra a la vista: 0 de 5",
+   "en-la-barra base 440 día · viaje paso 2 (ct_debts2_t): de la franja a la barra 8.0 px (fixed); lugares de la barra a la vista: 0 de 5",
+   "en-la-barra base 440 día · viaje paso 3 (an_door): de la franja a la barra 8.0 px (fixed); lugares de la barra a la vista: 1 de 5",
+   "en-la-barra base 440 día · viaje paso 4 (ct_mn1_t): de la franja a la barra 8.0 px (fixed); lugares de la barra a la vista: 0 de 5",
+   "en-la-barra base 440 día · viaje paso 5 (ct_prog1_t): de la franja a la barra 8.0 px (fixed); lugares de la barra a la vista: 0 de 5",
+   "en-la-barra base 440 día · viaje paso 6 (ct_prog_int_t): de la franja a la barra 8.0 px (fixed); lugares de la barra a la vista: 0 de 5"
+  ],
+  "parada-sobre-su-lugar": [],
+  "marca-en-la-barra": [],
+  "toque-44": [],
+  "tarjeta-entera": [],
+  "espacio-8px": [],
+  "contraste-graficos": [],
+  "llega-al-final": [],
+  "no-se-pierde": [],
+  "sin-errores": [],
+  "contraste-texto": []
+ }
+}

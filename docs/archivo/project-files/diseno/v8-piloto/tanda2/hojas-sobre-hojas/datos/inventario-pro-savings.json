@@ -1,0 +1,1499 @@
+{
+ "conf": "pro",
+ "sondas": 140,
+ "hojas": [
+  {
+   "clave": "perday|Por día",
+   "tab": "savings",
+   "camino": [
+    "Por día"
+   ]
+  },
+  {
+   "clave": "set|Día de pago",
+   "tab": "savings",
+   "camino": [
+    "Día de pago"
+   ]
+  },
+  {
+   "clave": "bg|Casa",
+   "tab": "savings",
+   "camino": [
+    "Casa"
+   ]
+  },
+  {
+   "clave": "bg|Comida",
+   "tab": "savings",
+   "camino": [
+    "Comida"
+   ]
+  },
+  {
+   "clave": "bg|Pasajes o gasolina",
+   "tab": "savings",
+   "camino": [
+    "Pasajes o gasolina"
+   ]
+  },
+  {
+   "clave": "bg|Familia y salud",
+   "tab": "savings",
+   "camino": [
+    "Familia y salud"
+   ]
+  },
+  {
+   "clave": "bg|Gustitos",
+   "tab": "savings",
+   "camino": [
+    "Gustitos"
+   ]
+  },
+  {
+   "clave": "bgsplit|Cuánto va a cada grupo",
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo"
+   ]
+  },
+  {
+   "clave": "month|Pagos de este mes",
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes"
+   ]
+  },
+  {
+   "clave": "yrlist|Gastos del año",
+   "tab": "savings",
+   "camino": [
+    "Gastos del año"
+   ]
+  },
+  {
+   "clave": "|Gasto del año",
+   "tab": "savings",
+   "camino": [
+    "Gasto del año"
+   ]
+  },
+  {
+   "clave": "pfhand|Anotar a mano",
+   "tab": "savings",
+   "camino": [
+    "Anotar a mano"
+   ]
+  },
+  {
+   "clave": "pro|Presupuesto PRO",
+   "tab": "savings",
+   "camino": [
+    "Presupuesto PRO"
+   ]
+  },
+  {
+   "clave": "bgsplit>bgc|Color y emoji de Casa",
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa"
+   ]
+  },
+  {
+   "clave": "bgsplit>bgc|Color y emoji de Comida",
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida"
+   ]
+  },
+  {
+   "clave": "bgsplit>bgc|Color y emoji de Pasajes o gasolina",
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina"
+   ]
+  },
+  {
+   "clave": "bgsplit>bgc|Color y emoji de Familia y salud",
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud"
+   ]
+  },
+  {
+   "clave": "bgsplit>bgc|Color y emoji de Gustitos",
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos"
+   ]
+  },
+  {
+   "clave": "month>hist|Tarjeta",
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta"
+   ]
+  },
+  {
+   "clave": "month>hist|Préstamo Popular",
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Préstamo Popular"
+   ]
+  },
+  {
+   "clave": "month>hist|Carro",
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Carro"
+   ]
+  },
+  {
+   "clave": "month>|Ya pagué",
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Ya pagué"
+   ]
+  },
+  {
+   "clave": "yrlist>yv|Riteve",
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve"
+   ]
+  },
+  {
+   "clave": "yrlist>yv|Marchamo",
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Marchamo"
+   ]
+  },
+  {
+   "clave": "yrlist>yv|Regalos de diciembre",
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Regalos de diciembre"
+   ]
+  },
+  {
+   "clave": "month>hist>debt|Deuda",
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Deuda"
+   ]
+  },
+  {
+   "clave": "month>hist>dcol|Color de Tarjeta",
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Color de Tarjeta"
+   ]
+  },
+  {
+   "clave": "month>hist>dcol|Color de Préstamo Popular",
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Préstamo Popular",
+    "Color de Préstamo Popular"
+   ]
+  },
+  {
+   "clave": "month>hist>dcol|Color de Carro",
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Carro",
+    "Color de Carro"
+   ]
+  },
+  {
+   "clave": "yrlist>yv>|Gasto del año",
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve",
+    "Gasto del año"
+   ]
+  }
+ ],
+ "aristas": [
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa"
+   ],
+   "antes": [
+    "bgsplit"
+   ],
+   "antesTit": "Cuánto va a cada grupo",
+   "antesFull": true,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-color"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida"
+   ],
+   "antes": [
+    "bgsplit"
+   ],
+   "antesTit": "Cuánto va a cada grupo",
+   "antesFull": true,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-color"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina"
+   ],
+   "antes": [
+    "bgsplit"
+   ],
+   "antesTit": "Cuánto va a cada grupo",
+   "antesFull": true,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-color"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud"
+   ],
+   "antes": [
+    "bgsplit"
+   ],
+   "antesTit": "Cuánto va a cada grupo",
+   "antesFull": true,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-color"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos"
+   ],
+   "antes": [
+    "bgsplit"
+   ],
+   "antesTit": "Cuánto va a cada grupo",
+   "antesFull": true,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-color"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Abrir Tarjeta"
+   ],
+   "antes": [
+    "month"
+   ],
+   "antesTit": "Pagos de este mes",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Abrir Préstamo Popular"
+   ],
+   "antes": [
+    "month"
+   ],
+   "antesTit": "Pagos de este mes",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Préstamo Popular",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Abrir Carro"
+   ],
+   "antes": [
+    "month"
+   ],
+   "antesTit": "Pagos de este mes",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Carro",
+   "full": true,
+   "accion": "dhist"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Ya pagué"
+   ],
+   "antes": [
+    "month"
+   ],
+   "antesTit": "Pagos de este mes",
+   "antesFull": true,
+   "despues": [
+    "month",
+    ""
+   ],
+   "tit": "Ya pagué",
+   "full": false,
+   "accion": "pay"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve marzo ₡14,500 ₡1,208 al mes ›"
+   ],
+   "antes": [
+    "yrlist"
+   ],
+   "antesTit": "Gastos del año",
+   "antesFull": true,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Riteve",
+   "full": false,
+   "accion": "yearly-view"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Marchamo diciembre ₡210,000 ₡17,500 al mes ›"
+   ],
+   "antes": [
+    "yrlist"
+   ],
+   "antesTit": "Gastos del año",
+   "antesFull": true,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Marchamo",
+   "full": false,
+   "accion": "yearly-view"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Regalos de diciembre diciembre ₡120,000 ₡10,000 al mes ›"
+   ],
+   "antes": [
+    "yrlist"
+   ],
+   "antesTit": "Gastos del año",
+   "antesFull": true,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Regalos de diciembre",
+   "full": false,
+   "accion": "yearly-view"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "? Dorado"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "? Verde en Comida en Comida"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "? Celeste en Pasajes o gasolina en Pasajes o gasolina"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "? Rosado en Familia y salud en Familia y salud"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "? Violeta en Gustitos en Gustitos"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Casa",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Casa",
+    "Listo"
+   ],
+   "antes": [
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Casa",
+   "antesFull": false,
+   "despues": [
+    "bgsplit"
+   ],
+   "tit": "Cuánto va a cada grupo",
+   "full": true,
+   "accion": "bg-c-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "? Dorado en Casa en Casa"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "? Verde"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "? Celeste en Pasajes o gasolina en Pasajes o gasolina"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "? Rosado en Familia y salud en Familia y salud"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "? Violeta en Gustitos en Gustitos"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Comida",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Comida",
+    "Listo"
+   ],
+   "antes": [
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Comida",
+   "antesFull": false,
+   "despues": [
+    "bgsplit"
+   ],
+   "tit": "Cuánto va a cada grupo",
+   "full": true,
+   "accion": "bg-c-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "? Dorado en Casa en Casa"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "? Verde en Comida en Comida"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "? Celeste"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "? Rosado en Familia y salud en Familia y salud"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "? Violeta en Gustitos en Gustitos"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Pasajes o gasolina",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Pasajes o gasolina",
+    "Listo"
+   ],
+   "antes": [
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Pasajes o gasolina",
+   "antesFull": false,
+   "despues": [
+    "bgsplit"
+   ],
+   "tit": "Cuánto va a cada grupo",
+   "full": true,
+   "accion": "bg-c-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "? Dorado en Casa en Casa"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "? Verde en Comida en Comida"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "? Celeste en Pasajes o gasolina en Pasajes o gasolina"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "? Rosado"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "? Violeta en Gustitos en Gustitos"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Familia y salud",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Familia y salud",
+    "Listo"
+   ],
+   "antes": [
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Familia y salud",
+   "antesFull": false,
+   "despues": [
+    "bgsplit"
+   ],
+   "tit": "Cuánto va a cada grupo",
+   "full": true,
+   "accion": "bg-c-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "? Dorado en Casa en Casa"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "? Verde en Comida en Comida"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "? Celeste en Pasajes o gasolina en Pasajes o gasolina"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "? Rosado en Familia y salud en Familia y salud"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "? Violeta"
+   ],
+   "antes": [
+    "bgsplit",
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit",
+    "bgc"
+   ],
+   "tit": "Color y emoji de Gustitos",
+   "full": false,
+   "accion": "bg-c"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Cuánto va a cada grupo",
+    "Color y emoji de Gustitos",
+    "Listo"
+   ],
+   "antes": [
+    "bgc"
+   ],
+   "antesTit": "Color y emoji de Gustitos",
+   "antesFull": false,
+   "despues": [
+    "bgsplit"
+   ],
+   "tit": "Cuánto va a cada grupo",
+   "full": true,
+   "accion": "bg-c-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Cambiar"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Tarjeta",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Color Azul ›"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Tarjeta",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Tarjeta",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Préstamo Popular",
+    "Cambiar"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Préstamo Popular",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Préstamo Popular",
+    "Color Naranja ›"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Préstamo Popular",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Préstamo Popular",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Carro",
+    "Cambiar"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Carro",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "debt"
+   ],
+   "tit": "Deuda",
+   "full": true,
+   "accion": "edit"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Carro",
+    "Color Turquesa ›"
+   ],
+   "antes": [
+    "month",
+    "hist"
+   ],
+   "antesTit": "Carro",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist",
+    "dcol"
+   ],
+   "tit": "Color de Carro",
+   "full": false,
+   "accion": "dcol"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Ya pagué",
+    "Anotar el pago"
+   ],
+   "antes": [
+    ""
+   ],
+   "antesTit": "Ya pagué",
+   "antesFull": false,
+   "despues": [
+    "month"
+   ],
+   "tit": "Pagos de este mes",
+   "full": true,
+   "accion": "pay-confirm"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve",
+    "Cambiar"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Riteve",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv",
+    ""
+   ],
+   "tit": "Gasto del año",
+   "full": false,
+   "accion": "yearly"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve",
+    "Ya lo pagué"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Riteve",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Riteve",
+   "full": false,
+   "accion": "yearly-paid"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Marchamo",
+    "Cambiar"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Marchamo",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv",
+    ""
+   ],
+   "tit": "Gasto del año",
+   "full": false,
+   "accion": "yearly"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Marchamo",
+    "Ya lo pagué"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Marchamo",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Marchamo",
+   "full": false,
+   "accion": "yearly-paid"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Regalos de diciembre",
+    "Cambiar"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Regalos de diciembre",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv",
+    ""
+   ],
+   "tit": "Gasto del año",
+   "full": false,
+   "accion": "yearly"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Regalos de diciembre",
+    "Ya lo pagué"
+   ],
+   "antes": [
+    "yrlist",
+    "yv"
+   ],
+   "antesTit": "Regalos de diciembre",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Regalos de diciembre",
+   "full": false,
+   "accion": "yearly-paid"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Deuda",
+    "Guardar"
+   ],
+   "antes": [
+    "month",
+    "debt"
+   ],
+   "antesTit": "Deuda",
+   "antesFull": true,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "debt-save"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Color de Tarjeta",
+    "Listo"
+   ],
+   "antes": [
+    "month",
+    "dcol"
+   ],
+   "antesTit": "Color de Tarjeta",
+   "antesFull": false,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Tarjeta",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Préstamo Popular",
+    "Color de Préstamo Popular",
+    "Listo"
+   ],
+   "antes": [
+    "month",
+    "dcol"
+   ],
+   "antesTit": "Color de Préstamo Popular",
+   "antesFull": false,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Préstamo Popular",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Carro",
+    "Color de Carro",
+    "Listo"
+   ],
+   "antes": [
+    "month",
+    "dcol"
+   ],
+   "antesTit": "Color de Carro",
+   "antesFull": false,
+   "despues": [
+    "month",
+    "hist"
+   ],
+   "tit": "Carro",
+   "full": true,
+   "accion": "dc-ok"
+  },
+  {
+   "tab": "savings",
+   "camino": [
+    "Gastos del año",
+    "Riteve",
+    "Gasto del año",
+    "Guardar"
+   ],
+   "antes": [
+    "yrlist",
+    ""
+   ],
+   "antesTit": "Gasto del año",
+   "antesFull": false,
+   "despues": [
+    "yrlist",
+    "yv"
+   ],
+   "tit": "Riteve",
+   "full": false,
+   "accion": "yearly-save"
+  }
+ ],
+ "confirmaciones": [
+  {
+   "tab": "savings",
+   "camino": [
+    "Pagos de este mes",
+    "Tarjeta",
+    "Deuda",
+    "Quitar de mi plan"
+   ],
+   "hojas": [
+    "month",
+    "hist",
+    "debt"
+   ],
+   "full": true,
+   "tit": "Deuda",
+   "msg": "¿Quitar Tarjeta de tu plan? No anota ningún pago.",
+   "accion": "debt-remove"
+  }
+ ],
+ "errores": []
+}

@@ -1,0 +1,71 @@
+[
+ {
+  "w": 320,
+  "lang": "es",
+  "aro": true,
+  "titulo": "Anotar",
+  "boton": [
+   55,
+   57
+  ],
+  "palabra": "Anotar",
+  "aroAPalabra": {
+   "izq": 6,
+   "der": 6,
+   "abajo": 4
+  },
+  "aroADibujo": {
+   "arriba": 4
+  },
+  "aroAPalabraVecina": {
+   "izq": 9.4,
+   "der": 9.4
+  }
+ },
+ {
+  "w": 440,
+  "lang": "es",
+  "aro": true,
+  "titulo": "Anotar",
+  "boton": [
+   55,
+   57
+  ],
+  "palabra": "Anotar",
+  "aroAPalabra": {
+   "izq": 6,
+   "der": 6,
+   "abajo": 4
+  },
+  "aroADibujo": {
+   "arriba": 4
+  },
+  "aroAPalabraVecina": {
+   "izq": 34.1,
+   "der": 34.1
+  }
+ },
+ {
+  "w": 320,
+  "lang": "en",
+  "aro": true,
+  "titulo": "Log",
+  "boton": [
+   44,
+   57
+  ],
+  "palabra": "Log",
+  "aroAPalabra": {
+   "izq": 8.9,
+   "der": 8.9,
+   "abajo": 4
+  },
+  "aroADibujo": {
+   "arriba": 4
+  },
+  "aroAPalabraVecina": {
+   "izq": 14.3,
+   "der": 14.3
+  }
+ }
+]

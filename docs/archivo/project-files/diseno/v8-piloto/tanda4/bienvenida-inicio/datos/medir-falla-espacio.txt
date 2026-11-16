@@ -1,0 +1,57 @@
+puerta 320×568 light: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 320×568 light: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 320×568 light: frase → empezar: -20 px
+puerta 360×780 light: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 360×780 light: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 360×780 light: frase → empezar: -20 px
+puerta 375×667 light: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 375×667 light: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 375×667 light: frase → empezar: -20 px
+puerta 390×844 light: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 390×844 light: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 390×844 light: frase → empezar: -20 px
+puerta 393×852 light: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 393×852 light: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 393×852 light: frase → empezar: -20 px
+puerta 402×874 light: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 402×874 light: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 402×874 light: frase → empezar: -20 px
+puerta 414×896 light: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 414×896 light: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 414×896 light: frase → empezar: -20 px
+puerta 430×932 light: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 430×932 light: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 430×932 light: frase → empezar: -20 px
+puerta 440×956 light: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 440×956 light: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 440×956 light: frase → empezar: -20 px
+puerta 320×568 dark: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 320×568 dark: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 320×568 dark: frase → empezar: -20 px
+puerta 360×780 dark: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 360×780 dark: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 360×780 dark: frase → empezar: -20 px
+puerta 375×667 dark: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 375×667 dark: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 375×667 dark: frase → empezar: -20 px
+puerta 390×844 dark: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 390×844 dark: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 390×844 dark: frase → empezar: -20 px
+puerta 393×852 dark: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 393×852 dark: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 393×852 dark: frase → empezar: -20 px
+puerta 402×874 dark: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 402×874 dark: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 402×874 dark: frase → empezar: -20 px
+puerta 414×896 dark: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 414×896 dark: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 414×896 dark: frase → empezar: -20 px
+puerta 430×932 dark: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 430×932 dark: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 430×932 dark: frase → empezar: -20 px
+puerta 440×956 dark: titulo → bajada: -22 px ; la puerta y la barra no terminan a la misma altura
+hoja 440×956 dark: titulo → bajada: -22 px ; frase → empezar: -16 px
+bloques 440×956 dark: frase → empezar: -20 px
+0 de 54 casos sin fallas · con fallas por opción: {"puerta":18,"hoja":18,"bloques":18}
+FALLA
+exit 1

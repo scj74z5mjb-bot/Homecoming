@@ -1,0 +1,27 @@
+{
+ "ejemplo": "B",
+ "titulo": "Deudas › Tarjeta › Cambiar › Quitar de mi plan",
+ "paso": 0,
+ "nombrePaso": "0-deudas",
+ "camino": "Deudas",
+ "ancho": 390,
+ "alto": 844,
+ "tema": "noche",
+ "izquierda": {
+  "titulo": "Como funciona hoy",
+  "archivo": "B-0-deudas-390-noche-1-como-funciona-hoy.png",
+  "abierto": "",
+  "pantallaCompleta": false,
+  "confirmacion": null,
+  "capasSobreLaPestana": 0
+ },
+ "derecha": {
+  "titulo": "Sin hoja sobre hoja",
+  "archivo": "B-0-deudas-390-noche-2-sin-hoja-sobre-hoja.png",
+  "abierto": "",
+  "pantallaCompleta": false,
+  "confirmacion": null,
+  "capasSobreLaPestana": 0
+ },
+ "nota": "Los nombres de «abierto» son los de la lista PANT de la app (el título visible está en «camino»). Pantalla entera, sin recorte."
+}

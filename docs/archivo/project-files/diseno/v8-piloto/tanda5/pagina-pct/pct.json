@@ -1,0 +1,84 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-pct/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-y-si/herramientas/accesos-vidrio.html",
+ "salida": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-pct/reglas-del-porcentaje.html",
+ "title": "Reglas del porcentaje",
+ "h1": "Tu plata: las reglas del porcentaje",
+ "intro": [
+  "Ya votaste dos reglas: «<1 %» para una fila con muy poca plata, y el porcentaje real cuando una fila pasa de lo que te llega.",
+  "Falta una, y es una corrección mía. La revisión independiente encontró que la app ya escribe porcentajes en otra pantalla, y de otra forma. No lo busqué antes de preguntarte."
+ ],
+ "secciones": [
+  {
+   "h": "3. Escribirlo como ya lo escribe la app",
+   "p": "En la hoja «Lo que debés, deuda por deuda» la app ya dice «menos de 1%», con palabras, y escribe «36%» sin espacio. Lo que votaste dice «<1 %» y «36 %», con signo y con espacio. Serían dos formas en la misma app.",
+   "imgs": [
+    [
+     "p-forma.png",
+     "El bloque «Tu mes» dos veces, con ₡11,162,200 que llegan al mes. Primera, como lo votaste: «100 %», «7 %», «5 %», «1 %» y «<1 %», con espacio antes del signo de porcentaje. Segunda, como ya escribe la app: «100%», «7%», «5%», y «menos de 1%» en las filas «Ahorro de emergencia −₡60,000» y «Gastos del año −₡28,708»; en esas dos filas la barrita es más corta para dar campo a la frase.",
+     "n"
+    ]
+   ],
+   "lista": [
+    "«menos de 1%» ya existe en la app, en español y en inglés. No es texto nuevo. No pide leer el signo «<».",
+    "La app la usa por debajo de 1 %. Por eso «Ahorro de emergencia» (0,54 %) también dice «menos de 1%», no «1%».",
+    "En contra: la frase es más larga. En esas filas el riel de la barrita queda más corto que en las demás.",
+    "Recomiendo escribirlo como la app: «menos de 1%» y «36%». Una sola forma en toda la app."
+   ]
+  },
+  {
+   "h": "1. Una fila con muy poca plata (votado: «<1 %»)",
+   "p": "En este ejemplo te llegan ₡11,162,200 al mes y apartás ₡28,708 para gastos del año. Eso es 0,26 %. Redondeado da «0 %», al lado de un monto que no es cero.",
+   "imgs": [
+    [
+     "p-chico.png",
+     "Las filas «Ahorro de emergencia −₡60,000» y «Gastos del año −₡28,708» de «Tu mes», tres veces. Primera, como está hoy la maqueta: «Gastos del año» dice «0 %». Segunda: dice «1 %», igual que la fila de arriba. Tercera: dice «<1 %». En las tres la barrita de «Gastos del año» es un punto.",
+     "n"
+    ]
+   ],
+   "lista": [
+    "«0 %»: es el redondeo normal. Dice cero donde hay plata.",
+    "«1 %»: si hay plata, nunca dice menos de 1 %. No es exacto: 0,26 % no es 1 %.",
+    "«<1 %»: es exacto. Hay que saber leer el signo «<».",
+    "Lo recomendé y lo votaste. La regla 3 puede cambiar cómo se escribe."
+   ]
+  },
+  {
+   "h": "2. Una fila mayor que lo que te llega (votado: el porcentaje real)",
+   "p": "En este ejemplo te llegan ₡400,000 y lo básico son ₡800,000: el doble. Hoy la maqueta topa el número en «100 %». Arriba la pantalla ya dice «No alcanza por ₡1,008,708».",
+   "imgs": [
+    [
+     "p-pasado.png",
+     "Las filas «Te llega al mes ₡400,000», «Lo básico −₡800,000» y «Tus deudas −₡520,000», dos veces. Primera, con tope: las tres dicen «100 %» y las tres barritas van llenas. Segunda, con el porcentaje real: «Te llega al mes» dice «100 %», «Lo básico» dice «200 %» y «Tus deudas» dice «130 %»; las barritas siguen llenas.",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Tope en «100 %»: tres filas dicen lo mismo y dos no son ciertas.",
+    "El porcentaje real: «200 %» y «130 %». La barrita va llena porque no puede pasar del borde.",
+    "Recomiendo el porcentaje real. Dice la verdad y explica por qué no alcanza."
+   ]
+  },
+  {
+   "h": "Lo que no es una regla, pero conviene saber",
+   "p": "",
+   "lista": [
+    "Cuando no alcanza, los porcentajes de las filas suman más de 100. Es correcto: las filas pasan de lo que te llega.",
+    "La barrita más chica mide 4 px aunque el monto sea menor. Así se ve que hay algo."
+   ],
+   "imgs": []
+  },
+  {
+   "h": "La prueba",
+   "p": "",
+   "lista": [
+    "11 reglas en verde, en 16 casos, a 440, 390 y 320 de ancho, de día y de noche. 0 errores de consola.",
+    "Cinco sabotajes: cada uno hizo fallar su regla.",
+    "La prueba la escribí yo. Un revisor independiente la corrió de nuevo y le salió igual. También dijo que varias reglas repiten las cuentas de la maqueta; las refuerzo al aplicar tus votos.",
+    "No comprobado en iPhone, en Safari ni con lector de pantalla.",
+    "Skills: artifact-design y design-critique."
+   ],
+   "imgs": []
+  }
+ ]
+}

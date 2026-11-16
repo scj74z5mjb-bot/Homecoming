@@ -1,0 +1,112 @@
+{
+ "falla": "contraste",
+ "rapido": true,
+ "props": [
+  "recorrido-al-dia",
+  "recorrido-por-paradas"
+ ],
+ "combos": 2,
+ "resumen": {
+  "iluminado-existe": {
+   "pasan": 29,
+   "de": 29
+  },
+  "iluminado-en-pantalla": {
+   "pasan": 29,
+   "de": 29
+  },
+  "ventana-cubre-60": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-no-tapa": {
+   "pasan": 29,
+   "de": 29
+  },
+  "toque-44": {
+   "pasan": 29,
+   "de": 29
+  },
+  "tarjeta-entera": {
+   "pasan": 29,
+   "de": 29
+  },
+  "espacio-8px": {
+   "pasan": 29,
+   "de": 29
+  },
+  "pasos": {
+   "pasan": 36,
+   "de": 36
+  },
+  "llega-al-final": {
+   "pasan": 7,
+   "de": 7
+  },
+  "no-se-pierde": {
+   "pasan": 106,
+   "de": 107
+  },
+  "contraste-texto": {
+   "pasan": 0,
+   "de": 4
+  },
+  "contraste-graficos": {
+   "pasan": 0,
+   "de": 26
+  },
+  "sin-errores": {
+   "pasan": 2,
+   "de": 2
+  }
+ },
+ "mal": {
+  "pasos": [],
+  "iluminado-existe": [],
+  "iluminado-en-pantalla": [],
+  "ventana-cubre-60": [],
+  "tarjeta-no-tapa": [],
+  "toque-44": [],
+  "tarjeta-entera": [],
+  "espacio-8px": [],
+  "llega-al-final": [],
+  "no-se-pierde": [
+   "por-paradas base 440 día · pantalla savings: falta [\"TU MES\",\"% DE LO QUE TE LLEGA\"] · sobra [\"TU MES% DE LO QUE TE LLEGA\"]"
+  ],
+  "sin-errores": [],
+  "contraste-texto": [
+   "al-dia-base-440-light-p1 «Cuánto pagás al mes, si seguís así.» 1.65",
+   "al-dia-base-440-light-p2 «Todas reciben sus pagos. Cuando una se termina, va a la siguiente.» 1.65",
+   "por-paradas-base-440-light-p1 «La app no ve tu banco. Así baja tu deuda aquí.» 1.65",
+   "por-paradas-base-440-light-p2 «Todas reciben sus pagos. Cuando una se termina, va a la siguiente.» 1.65"
+  ],
+  "contraste-graficos": [
+   "al-dia-base-440-light-p1 punto-de-ahora 1.09 (#F3EEE4 sobre #FBF8F1)",
+   "al-dia-base-440-light-p2 punto-de-ahora 1.09 (#F3EEE4 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p1 parada-1-ahora 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p1 parada-2-hueca 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p1 parada-3-hueca 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p1 parada-4-hueca 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p1 parada-5-hueca 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p1 aro-de-ahora 1.02 (#E8E2D6 sobre #EAE4D8)",
+   "por-paradas-base-440-light-p1 tramo-1 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p1 tramo-2 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p1 tramo-3 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p1 tramo-4 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p1 tramo-5 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p1 marca-tallo 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p2 parada-1-vista 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p2 parada-2-ahora 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p2 parada-3-hueca 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p2 parada-4-hueca 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p2 parada-5-hueca 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p2 aro-de-ahora 1.02 (#E8E2D6 sobre #EAE4D8)",
+   "por-paradas-base-440-light-p2 tramo-1 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p2 tramo-2 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p2 tramo-3 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p2 tramo-4 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p2 tramo-5 1.22 (#E8E2D6 sobre #FBF8F1)",
+   "por-paradas-base-440-light-p2 marca-tallo 1.22 (#E8E2D6 sobre #FBF8F1)"
+  ]
+ }
+}

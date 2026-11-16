@@ -1,0 +1,14 @@
+(esperada) 28 · div#sheet.sheet.open | fondo: día rgba(37, 43, 58, 0.96) · noche rgba(22, 26, 36, 0.96)
+(esperada) 22 · div#fullBar.full-bar | fondo: día color(srgb 0.146824 0.173961 0.246745) · noche color(srgb 0.0901961 0.107294 0.152784)
+(esperada) 21 · div#sheet.sheet.full.open | fondo: día color(srgb 0.146824 0.173961 0.246745) · noche color(srgb 0.0901961 0.107294 0.152784)
+(esperada) 21 · button.btn.wide | fondo: día rgb(48, 77, 181) · noche rgb(181, 198, 255) ; letra: día rgb(246, 241, 231) · noche rgb(32, 43, 82) ; borde arriba: día r
+(esperada) 10 · div#sheet.sheet.set-sh.open | fondo: día rgba(37, 43, 58, 0.96) · noche rgba(22, 26, 36, 0.96)
+(esperada) 7 · button.btn | fondo: día rgb(48, 77, 181) · noche rgb(181, 198, 255) ; letra: día rgb(246, 241, 231) · noche rgb(32, 43, 82) ; borde arriba: día rgb(24
+(esperada) 2 · div#sheet.sheet.set-sh.full.open | fondo: día color(srgb 0.146824 0.173961 0.246745) · noche color(srgb 0.0901961 0.107294 0.152784)
+(esperada) 1 · div#sheet.sheet.full.set-sh.open | fondo: día color(srgb 0.146824 0.173961 0.246745) · noche color(srgb 0.0901961 0.107294 0.152784)
+(esperada) 1 · button#xBtn.btn.wide | fondo: día rgb(48, 77, 181) · noche rgb(181, 198, 255) ; letra: día rgb(246, 241, 231) · noche rgb(32, 43, 82) ; borde arriba: 
+(fuera) Ajustes: es pantalla, no hoja
+(fuera) Tema: la hoja «Tema» marca el tema elegido, que es justo lo que cambia
+88 hojas comparadas (50 títulos distintos) · 0 no abrieron · 2 fuera · 9 diferencias esperadas · 0 diferencias sin permiso entre día y noche
+PASA
+exit 0

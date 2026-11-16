@@ -1,0 +1,84 @@
+{
+ "hoja": "lo-basico",
+ "nombre": "Lo básico",
+ "ancho": 440,
+ "tema": "dia",
+ "cajas": {
+  "app": {
+   "recorte": {
+    "x": 0,
+    "y": 490.3,
+    "width": 440,
+    "height": 465.7
+   },
+   "hojaEntera": {
+    "top": 490.3,
+    "alto": 465.7
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 329,
+    "y": 26,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/700"
+   },
+   "primeroQueImporta": {
+    "id": "eEss",
+    "desdeArriba": 260.9
+   }
+  },
+  "sin-dibujo": {
+   "recorte": {
+    "x": 0,
+    "y": 509,
+    "width": 440,
+    "height": 447
+   },
+   "hojaEntera": {
+    "top": 509,
+    "alto": 447
+   },
+   "cortadaAbajo": false,
+   "dibujo": null,
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/600"
+   },
+   "primeroQueImporta": {
+    "id": "eEss",
+    "desdeArriba": 232.2
+   }
+  },
+  "al-lado": {
+   "recorte": {
+    "x": 0,
+    "y": 509,
+    "width": 440,
+    "height": 447
+   },
+   "hojaEntera": {
+    "top": 509,
+    "alto": 447
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 352,
+    "y": 27,
+    "w": 64,
+    "h": 48
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/600"
+   },
+   "primeroQueImporta": {
+    "id": "eEss",
+    "desdeArriba": 232.2
+   }
+  }
+ }
+}

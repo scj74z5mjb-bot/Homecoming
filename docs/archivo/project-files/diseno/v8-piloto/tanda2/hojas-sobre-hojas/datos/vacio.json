@@ -1,0 +1,149 @@
+{
+ "Marchamo (yv) · pasaría a pantalla @440": {
+  "pantalla": true,
+  "lleno": 61,
+  "alto": 956,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "¿Querés ahorrar? (ahorrar) · pasaría a pantalla @440": {
+  "pantalla": true,
+  "lleno": 69,
+  "alto": 956,
+  "atras": [
+   "‹ Atrás",
+   "Atrás"
+  ]
+ },
+ "Casa (bg, PRO) · pasaría a pantalla @440": {
+  "pantalla": true,
+  "lleno": 61,
+  "alto": 956,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "Gastos del año (yrlist) · ya es pantalla @440": {
+  "pantalla": true,
+  "lleno": 34,
+  "alto": 956,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "Tarjeta (hist) · ya es pantalla @440": {
+  "pantalla": true,
+  "lleno": 100,
+  "alto": 956,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "Tus intereses (intereses) · ya es pantalla @440": {
+  "pantalla": true,
+  "lleno": 68,
+  "alto": 956,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "Marchamo (yv) · pasaría a pantalla @390": {
+  "pantalla": true,
+  "lleno": 69,
+  "alto": 844,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "¿Querés ahorrar? (ahorrar) · pasaría a pantalla @390": {
+  "pantalla": true,
+  "lleno": 84,
+  "alto": 844,
+  "atras": [
+   "‹ Atrás",
+   "Atrás"
+  ]
+ },
+ "Casa (bg, PRO) · pasaría a pantalla @390": {
+  "pantalla": true,
+  "lleno": 69,
+  "alto": 844,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "Gastos del año (yrlist) · ya es pantalla @390": {
+  "pantalla": true,
+  "lleno": 39,
+  "alto": 844,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "Tarjeta (hist) · ya es pantalla @390": {
+  "pantalla": true,
+  "lleno": 113,
+  "alto": 844,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "Tus intereses (intereses) · ya es pantalla @390": {
+  "pantalla": true,
+  "lleno": 77,
+  "alto": 844,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "Marchamo (yv) · pasaría a pantalla @320": {
+  "pantalla": true,
+  "lleno": 105,
+  "alto": 568,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "¿Querés ahorrar? (ahorrar) · pasaría a pantalla @320": {
+  "pantalla": true,
+  "lleno": 140,
+  "alto": 568,
+  "atras": [
+   "‹ Atrás",
+   "Atrás"
+  ]
+ },
+ "Casa (bg, PRO) · pasaría a pantalla @320": {
+  "pantalla": true,
+  "lleno": 102,
+  "alto": 568,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "Gastos del año (yrlist) · ya es pantalla @320": {
+  "pantalla": true,
+  "lleno": 61,
+  "alto": 568,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "Tarjeta (hist) · ya es pantalla @320": {
+  "pantalla": true,
+  "lleno": 182,
+  "alto": 568,
+  "atras": [
+   "‹ Atrás"
+  ]
+ },
+ "Tus intereses (intereses) · ya es pantalla @320": {
+  "pantalla": true,
+  "lleno": 125,
+  "alto": 568,
+  "atras": [
+   "‹ Atrás"
+  ]
+ }
+}

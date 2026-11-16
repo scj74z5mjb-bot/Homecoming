@@ -1,0 +1,19 @@
+320 antes ejemplo {"texto":"₡140,000","letra":"68px","espacio":"-2.38px","ancho":277.9,"caja":288,"hasta":298.9,"pantalla":320}
+campos de una deuda: id,name,type,balance,apr,min,due,ins,color
+320 antes por 10 {"texto":"₡555,000","letra":"68px","espacio":"-2.38px","ancho":277.9,"caja":288,"hasta":298.9,"pantalla":320}
+320 antes por 100 {"texto":"₡5,550,000","letra":"58px","espacio":"-2.03px","ancho":281,"caja":288,"hasta":300.5,"pantalla":320}
+320 despues ejemplo {"texto":"₡140,000","letra":"64px","espacio":"-2.24px","ancho":284.9,"caja":288,"hasta":302.4,"pantalla":320}
+320 despues por 10 {"texto":"₡555,000","letra":"64px","espacio":"-2.24px","ancho":284.9,"caja":288,"hasta":302.4,"pantalla":320}
+320 despues por 100 {"texto":"₡5,550,000","letra":"54px","espacio":"-1.89px","ancho":288.3,"caja":288,"hasta":304.3,"pantalla":320}
+360 antes ejemplo {"texto":"₡140,000","letra":"68px","espacio":"-2.38px","ancho":277.9,"caja":320,"hasta":318.9,"pantalla":360}
+360 antes por 10 {"texto":"₡555,000","letra":"68px","espacio":"-2.38px","ancho":277.9,"caja":320,"hasta":318.9,"pantalla":360}
+360 antes por 100 {"texto":"₡5,550,000","letra":"66px","espacio":"-2.31px","ancho":316.8,"caja":320,"hasta":338.4,"pantalla":360}
+360 despues ejemplo {"texto":"₡140,000","letra":"68px","espacio":"-2.38px","ancho":302.7,"caja":320,"hasta":331.3,"pantalla":360}
+360 despues por 10 {"texto":"₡555,000","letra":"68px","espacio":"-2.38px","ancho":302.7,"caja":320,"hasta":331.3,"pantalla":360}
+360 despues por 100 {"texto":"₡5,550,000","letra":"60px","espacio":"-2.1px","ancho":320.3,"caja":320,"hasta":340.3,"pantalla":360}
+440 antes ejemplo {"texto":"₡140,000","letra":"68px","espacio":"-2.38px","ancho":277.9,"caja":400,"hasta":358.9,"pantalla":440}
+440 antes por 10 {"texto":"₡555,000","letra":"68px","espacio":"-2.38px","ancho":277.9,"caja":400,"hasta":358.9,"pantalla":440}
+440 antes por 100 {"texto":"₡5,550,000","letra":"68px","espacio":"-2.38px","ancho":325.9,"caja":400,"hasta":382.9,"pantalla":440}
+440 despues ejemplo {"texto":"₡140,000","letra":"68px","espacio":"-2.38px","ancho":302.7,"caja":400,"hasta":371.3,"pantalla":440}
+440 despues por 10 {"texto":"₡555,000","letra":"68px","espacio":"-2.38px","ancho":302.7,"caja":400,"hasta":371.3,"pantalla":440}
+440 despues por 100 {"texto":"₡5,550,000","letra":"68px","espacio":"-2.38px","ancho":363,"caja":400,"hasta":401.5,"pantalla":440}

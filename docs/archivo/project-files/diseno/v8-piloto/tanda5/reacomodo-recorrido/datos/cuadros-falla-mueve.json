@@ -1,0 +1,82 @@
+{
+ "reglas": {
+  "capa-600": true,
+  "encendido-1500": true,
+  "reducir": false
+ },
+ "pasos": [
+  {
+   "de": "1 today «Cuando pagués, tocá aquí»",
+   "a": "2 debts «A cuál le toca primero»",
+   "cruzaPestana": true,
+   "cambiaPestana": 278,
+   "cambiaPaso": 488,
+   "encendido": 843,
+   "cuadrosGrabados": 63,
+   "cuadros": 11,
+   "pasa": true,
+   "capaPasa": true,
+   "menosDe600": false
+  },
+  {
+   "de": "2 debts «A cuál le toca primero»",
+   "a": "3 debts «Anotar»",
+   "cruzaPestana": false,
+   "cambiaPestana": null,
+   "cambiaPaso": 5,
+   "encendido": 388,
+   "cuadrosGrabados": 57,
+   "cuadros": 6,
+   "pasa": true,
+   "capaPasa": true,
+   "menosDe600": true
+  },
+  {
+   "de": "3 debts «Anotar»",
+   "a": "4 savings «Lo que te queda»",
+   "cruzaPestana": true,
+   "cambiaPestana": 164,
+   "cambiaPaso": 407,
+   "encendido": 1349,
+   "cuadrosGrabados": 91,
+   "cuadros": 16,
+   "pasa": true,
+   "capaPasa": true,
+   "menosDe600": false
+  },
+  {
+   "de": "4 savings «Lo que te queda»",
+   "a": "5 progress «Tus horas»",
+   "cruzaPestana": true,
+   "cambiaPestana": 182,
+   "cambiaPaso": 417,
+   "encendido": 761,
+   "cuadrosGrabados": 79,
+   "cuadros": 10,
+   "pasa": true,
+   "capaPasa": true,
+   "menosDe600": false
+  },
+  {
+   "de": "5 progress «Tus horas»",
+   "a": "6 progress «Tus intereses»",
+   "cruzaPestana": false,
+   "cambiaPestana": null,
+   "cambiaPaso": 10,
+   "encendido": 397,
+   "cuadrosGrabados": 55,
+   "cuadros": 6,
+   "pasa": true,
+   "capaPasa": true,
+   "menosDe600": true
+  }
+ ],
+ "reducir": {
+  "pestanaEnElMismoToque": "debts",
+  "pasoEnElMismoToque": 1,
+  "animaciones50ms": 1,
+  "ventanaSobreLoIluminado": true,
+  "tarjetaOpaca": true,
+  "pasa": false
+ }
+}

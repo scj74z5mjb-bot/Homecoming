@@ -1,0 +1,763 @@
+{
+ "lista": [
+  "A-320-dia 0-tu-plata: estado distinto hoy [[],false,\"3015-1agot7f\"] / sin [[],false,\"3015-1by5x99\"]",
+  "A-320-dia 1-gastos-del-ano: estado distinto hoy [[\"yrlist\"],false,\"3015-1agot7f\"] / sin [[\"yrlist\"],false,\"3015-1by5x99\"]",
+  "A-320-dia 2-marchamo: estado distinto hoy [[\"yrlist\",\"yv\"],false,\"3015-1agot7f\"] / sin [[\"yrlist\",\"yv\"],false,\"3015-1by5x99\"]",
+  "A-320-dia 3-cambiar: estado distinto hoy [[\"yrlist\",\"yv\",\"\"],false,\"3015-1agot7f\"] / sin [[\"yrlist\",\"yv\",\"\"],false,\"3015-1by5x99\"]",
+  "A-440-dia 0-tu-plata: estado distinto hoy [[],false,\"3015-1agot7f\"] / sin [[],false,\"3015-1by5x99\"]",
+  "A-440-dia 1-gastos-del-ano: estado distinto hoy [[\"yrlist\"],false,\"3015-1agot7f\"] / sin [[\"yrlist\"],false,\"3015-1by5x99\"]",
+  "A-440-dia 2-marchamo: estado distinto hoy [[\"yrlist\",\"yv\"],false,\"3015-1agot7f\"] / sin [[\"yrlist\",\"yv\"],false,\"3015-1by5x99\"]",
+  "A-440-dia 3-cambiar: estado distinto hoy [[\"yrlist\",\"yv\",\"\"],false,\"3015-1agot7f\"] / sin [[\"yrlist\",\"yv\",\"\"],false,\"3015-1by5x99\"]",
+  "B-320-dia 0-deudas: estado distinto hoy [[],false,\"3015-1agot7f\"] / sin [[],false,\"3015-1by5x99\"]",
+  "B-320-dia 0-deudas: textos distintos: faltan [\"txt: ₡16,220,000\",\"txt: ₡620,000\",\"toca: dhist | tarjeta mínimo ₡55,500 · 36% · toca pagar el 5 ₡620,000 ›\"] sobran [\"txt: ₡16,220,002\",\"txt: ₡620,002\",\"toca: dhist | tarjeta mínimo ₡55,500 · 36% · toca pagar el 5 ₡620,002 ›\"]",
+  "B-320-dia 1-tarjeta: estado distinto hoy [[\"hist\"],false,\"3015-1agot7f\"] / sin [[\"hist\"],false,\"3015-1by5x99\"]",
+  "B-320-dia 1-tarjeta: textos distintos: faltan [\"txt: ₡620,000\"] sobran [\"txt: ₡620,002\"]",
+  "B-320-dia 2-cambiar: estado distinto hoy [[\"hist\",\"debt\"],false,\"3015-1agot7f\"] / sin [[\"hist\",\"debt\"],false,\"3015-1by5x99\"]",
+  "B-320-dia 3-quitar: estado distinto hoy [[\"hist\",\"debt\"],true,\"3015-1agot7f\"] / sin [[\"hist\",\"debt\"],true,\"3015-1by5x99\"]",
+  "B-440-dia 0-deudas: estado distinto hoy [[],false,\"3015-1agot7f\"] / sin [[],false,\"3015-1by5x99\"]",
+  "B-440-dia 0-deudas: textos distintos: faltan [\"txt: ₡16,220,000\",\"txt: ₡620,000\",\"toca: dhist | tarjeta mínimo ₡55,500 · 36% · toca pagar el 5 ₡620,000 ›\"] sobran [\"txt: ₡16,220,002\",\"txt: ₡620,002\",\"toca: dhist | tarjeta mínimo ₡55,500 · 36% · toca pagar el 5 ₡620,002 ›\"]",
+  "B-440-dia 1-tarjeta: estado distinto hoy [[\"hist\"],false,\"3015-1agot7f\"] / sin [[\"hist\"],false,\"3015-1by5x99\"]",
+  "B-440-dia 1-tarjeta: textos distintos: faltan [\"txt: ₡620,000\"] sobran [\"txt: ₡620,002\"]",
+  "B-440-dia 2-cambiar: estado distinto hoy [[\"hist\",\"debt\"],false,\"3015-1agot7f\"] / sin [[\"hist\",\"debt\"],false,\"3015-1by5x99\"]",
+  "B-440-dia 3-quitar: estado distinto hoy [[\"hist\",\"debt\"],true,\"3015-1agot7f\"] / sin [[\"hist\",\"debt\"],true,\"3015-1by5x99\"]"
+ ],
+ "falla": "estado",
+ "corridas": 8,
+ "pasosComparados": 16,
+ "atras": "54 de 54",
+ "fallas": 20,
+ "porPaso": {
+  "A-440-dia-sin": [
+   {
+    "n": "0-tu-plata",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-gastos-del-ano",
+    "capas": [
+     "yrlist"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-marchamo",
+    "capas": [
+     "yrlist",
+     "yv"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "3-cambiar",
+    "capas": [
+     "yrlist",
+     "yv",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "A-320-dia-sin": [
+   {
+    "n": "0-tu-plata",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-gastos-del-ano",
+    "capas": [
+     "yrlist"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-marchamo",
+    "capas": [
+     "yrlist",
+     "yv"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "3-cambiar",
+    "capas": [
+     "yrlist",
+     "yv",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "A-440-dia-hoy": [
+   {
+    "n": "0-tu-plata",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-gastos-del-ano",
+    "capas": [
+     "yrlist"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-marchamo",
+    "capas": [
+     "yrlist",
+     "yv"
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "3-cambiar",
+    "capas": [
+     "yrlist",
+     "yv",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "A-320-dia-hoy": [
+   {
+    "n": "0-tu-plata",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-gastos-del-ano",
+    "capas": [
+     "yrlist"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-marchamo",
+    "capas": [
+     "yrlist",
+     "yv"
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "3-cambiar",
+    "capas": [
+     "yrlist",
+     "yv",
+     ""
+    ],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "tocar afuera (la hoja no tiene botón para cerrar)",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     },
+     "arrastre": {
+      "como": "arrastrar 220 px hacia abajo",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "B-320-dia-hoy": [
+   {
+    "n": "0-deudas",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-tarjeta",
+    "capas": [
+     "hist"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-cambiar",
+    "capas": [
+     "hist",
+     "debt"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "3-quitar",
+    "capas": [
+     "hist",
+     "debt"
+    ],
+    "full": true,
+    "confirm": true,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "Cancelar",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "B-320-dia-sin": [
+   {
+    "n": "0-deudas",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-tarjeta",
+    "capas": [
+     "hist"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-cambiar",
+    "capas": [
+     "hist",
+     "debt"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "3-quitar",
+    "capas": [
+     "hist",
+     "debt"
+    ],
+    "full": true,
+    "confirm": true,
+    "dentro": true,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "Cancelar",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "B-440-dia-hoy": [
+   {
+    "n": "0-deudas",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-tarjeta",
+    "capas": [
+     "hist"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-cambiar",
+    "capas": [
+     "hist",
+     "debt"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "3-quitar",
+    "capas": [
+     "hist",
+     "debt"
+    ],
+    "full": true,
+    "confirm": true,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "Cancelar",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   }
+  ],
+  "B-440-dia-sin": [
+   {
+    "n": "0-deudas",
+    "capas": [],
+    "full": false,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "n": "1-tarjeta",
+    "capas": [
+     "hist"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "2-cambiar",
+    "capas": [
+     "hist",
+     "debt"
+    ],
+    "full": true,
+    "confirm": false,
+    "dentro": false,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "‹ Atrás",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   },
+   {
+    "n": "3-quitar",
+    "capas": [
+     "hist",
+     "debt"
+    ],
+    "full": true,
+    "confirm": true,
+    "dentro": true,
+    "rev": [
+     0,
+     0,
+     0
+    ],
+    "atras": {
+     "boton": {
+      "como": "Cancelar",
+      "ok": true
+     },
+     "navegador": {
+      "como": "pg.goBack()",
+      "ok": true
+     }
+    }
+   }
+  ]
+ }
+}

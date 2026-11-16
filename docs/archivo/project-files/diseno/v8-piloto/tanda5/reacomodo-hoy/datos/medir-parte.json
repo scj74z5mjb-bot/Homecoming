@@ -1,0 +1,61 @@
+{
+ "anchos": [
+  440,
+  320
+ ],
+ "temas": [
+  "light",
+  "dark"
+ ],
+ "estados": [
+  "una-deuda",
+  "base"
+ ],
+ "cuenta": {
+  "consola": {
+   "si": 10,
+   "total": 10
+  },
+  "fuera-cortado": {
+   "si": 8,
+   "total": 8
+  },
+  "espacio-8px": {
+   "si": 8,
+   "total": 8
+  },
+  "linea-4px": {
+   "si": 8,
+   "total": 8
+  },
+  "toques-44": {
+   "si": 8,
+   "total": 8
+  },
+  "no-se-pierde": {
+   "si": 8,
+   "total": 8
+  },
+  "albaricoque-1": {
+   "si": 8,
+   "total": 8
+  },
+  "paradas=hoja": {
+   "si": 4,
+   "total": 4
+  },
+  "contraste-texto": {
+   "si": 8,
+   "total": 8
+  },
+  "contraste-graficos": {
+   "si": 24,
+   "total": 24
+  }
+ },
+ "total": [
+  94,
+  94
+ ],
+ "fallas": []
+}

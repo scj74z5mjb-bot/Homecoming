@@ -1,0 +1,84 @@
+{
+ "hoja": "que-podes-mover",
+ "nombre": "Qué podés mover",
+ "ancho": 440,
+ "tema": "dia",
+ "cajas": {
+  "app": {
+   "recorte": {
+    "x": 0,
+    "y": 533.7,
+    "width": 440,
+    "height": 422.3
+   },
+   "hojaEntera": {
+    "top": 533.7,
+    "alto": 422.3
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 329,
+    "y": 26,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/700"
+   },
+   "primeroQueImporta": {
+    "id": "mvHero",
+    "desdeArriba": 102
+   }
+  },
+  "sin-dibujo": {
+   "recorte": {
+    "x": 0,
+    "y": 586.7,
+    "width": 440,
+    "height": 369.3
+   },
+   "hojaEntera": {
+    "top": 586.7,
+    "alto": 369.3
+   },
+   "cortadaAbajo": false,
+   "dibujo": null,
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/600"
+   },
+   "primeroQueImporta": {
+    "id": "mvHero",
+    "desdeArriba": 77
+   }
+  },
+  "al-lado": {
+   "recorte": {
+    "x": 0,
+    "y": 586.7,
+    "width": 440,
+    "height": 369.3
+   },
+   "hojaEntera": {
+    "top": 586.7,
+    "alto": 369.3
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 352,
+    "y": 27,
+    "w": 64,
+    "h": 48
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/600"
+   },
+   "primeroQueImporta": {
+    "id": "mvHero",
+    "desdeArriba": 77
+   }
+  }
+ }
+}

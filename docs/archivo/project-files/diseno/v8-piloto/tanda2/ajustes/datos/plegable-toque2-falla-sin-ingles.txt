@@ -1,0 +1,58 @@
+Fri Nov 13 03:29:11 UTC 2026
+1 · entrar desde today: sí · 1000
+1 · abrir Preferencias y Ayuda, cerrar Tus números (today): sí · 0101
+1 · salir con atras: sí
+1 · volver a entrar (today, después de salir con atras): sí · 1000
+1 · entrar desde debts: sí · 1000
+1 · abrir Preferencias y Ayuda, cerrar Tus números (debts): sí · 0101
+1 · salir con logo: sí
+1 · volver a entrar (debts, después de salir con logo): sí · 1000
+1 · entrar desde savings: sí · 1000
+1 · abrir Preferencias y Ayuda, cerrar Tus números (savings): sí · 0101
+1 · salir con navegador: sí
+1 · volver a entrar (savings, después de salir con navegador): sí · 1000
+1 · entrar desde progress: sí · 1000
+1 · abrir Preferencias y Ayuda, cerrar Tus números (progress): sí · 0101
+1 · salir con atras: sí
+1 · volver a entrar (progress, después de salir con atras): sí · 1000
+1 · errores de consola: sí · []
+2 · forma de partida 1101: sí · 1101
+2 · Tema y volver sin cambiar: sí · {"forma":"1101","hoja":false,"ajustes":true,"tema":"día","lang":"es"}
+2 · Tema → Oscuro y volver: sí · {"forma":"1101","hoja":false,"ajustes":true,"tema":"noche","lang":"es"}
+2 · botón de tema de arriba dentro de Ajustes (informe): no se ve
+2 · tema cambiado por la app (S.theme, applyTheme, render) sin salir de Ajustes: sí · {"forma":"1101","hoja":false,"ajustes":true,"tema":"día","lang":"es"}
+2 · Idioma → English y volver: sí · {"forma":"1101","hoja":false,"ajustes":true,"tema":"día","lang":"en"}
+5 · rótulos en inglés: NO · ["Tus números","Preferencias","Your data","Ayuda"]
+5 · ningún rótulo en español con la app en inglés: NO · ["Tus números","Preferencias","Ayuda"]
+2 · Idioma → Español y volver: sí · {"forma":"1101","hoja":false,"ajustes":true,"tema":"día","lang":"es"}
+5 · rótulos otra vez en español: sí
+2 · Moneda y volver: sí · {"forma":"1101","hoja":false,"ajustes":true,"tema":"día","lang":"es"}
+2 · Día de pago y volver: sí · {"forma":"1101","hoja":false,"ajustes":true,"tema":"día","lang":"es"}
+2 · «Datos de ejemplo» y ‹ Atrás: sí · {"forma":"1101","hoja":false,"ajustes":true,"tema":"día","lang":"es"}
+2 · «Datos de ejemplo» y el «Atrás» de abajo: sí · {"forma":"1101","hoja":false,"ajustes":true,"tema":"día","lang":"es"}
+2 · errores de consola: sí · []
+3 · tocar «datos» (abrir): sí · {"forma":"truefalsefalsefalse→truefalsetruefalse","scrollY":"0→0","encabezado":"570→570","arriba":"37 elementos quietos"}
+3 · tocar «datos» (cerrar): sí · {"forma":"truefalsetruefalse→truefalsefalsefalse","scrollY":"108→108","encabezado":"462→462","arriba":"37 elementos quietos"}
+3 · tocar «app» (abrir): sí · {"forma":"truefalsefalsefalse→truetruefalsefalse","scrollY":"0→0","encabezado":"513→513","arriba":"34 elementos quietos"}
+3 · tocar «ayuda» (abrir): sí · {"forma":"truetruefalsefalse→truetruefalsetrue","scrollY":"68→68","encabezado":"787→787","arriba":"58 elementos quietos"}
+3 · tocar «num» (cerrar): sí · {"forma":"truetruefalsetrue→falsetruefalsetrue","scrollY":"0→0","encabezado":"175→175","arriba":"9 elementos quietos"}
+3 · tocar «app» (cerrar): sí · {"forma":"falsetruefalsetrue→falsefalsefalsetrue","scrollY":"0→0","encabezado":"232→232","arriba":"12 elementos quietos"}
+3 · errores de consola: sí · []
+4 · button dentro de h2 con aria-expanded y aria-controls que existe: sí · [{"id":"ajCab-num","tag":"BUTTON","padre":"H2","exp":"true","controla":"ajCuerpo-num","existe":true,"dentro":true},{"id":"ajCab-app","tag":"BUTTON","padre":"H2","exp":"false","controla":"ajCuerpo-app","existe":true,"dentro":true},{"id":"ajCab-datos","tag":"BUTTON","padre":"H2","exp":"false","controla":"ajCuerpo-datos","existe":true,"dentro":true},{"id":"ajCab-ayuda","tag":"BUTTON","padre":"H2","exp":"false","controla":"ajCuerpo-ayuda","existe":true,"dentro":true}]
+4 · árbol: «Moneda» (cerrado) no está; «Ahorro al mes» (abierto) sí: sí · - heading "Ajustes" [level=1] | - heading "Tus números" [level=2]: |   - button "Tus números" [expanded] | - heading "Preferencias" [level=2]: |   - button "Preferencias" | - heading "Tus datos" [level=2]: |   - button "Tus datos" | - heading "Ayuda" [level=2]: |   - button "Ayuda"
+4 · árbol: cada encabezado es heading nivel 2 con su botón; solo «Tus números» expandido: sí · ["- button \"Tus números\" [expanded]","- button \"Preferencias\"","- button \"Tus datos\"","- button \"Ayuda\""]
+4 · Tab llega a los 4 encabezados: sí · ajCab-num → Lo que te llega al mes ₡1,45 → Día de pago 24 › → Horas que trabajás a la sema → Lo básico al mes ₡800,000 › → Ahorro al mes ₡60,000 › → ajCab-app → ajCab-datos → ajCab-ayuda
+4 · Tab no entra en un grupo cerrado: sí
+4 · Enter abre, Espacio cierra, Espacio abre; la página no se desliza con Espacio: sí · {"f1":"1100","f2":"1000","f3":"1100","scrollY":"0→0"}
+4 · anillo de foco con teclado (estilo): sí · {"id":"ajCab-num","visible":true,"estilo":"solid","ancho":"2px","color":"rgb(181, 198, 255)"}
+4 · con el dedo o el ratón (informe, no cuenta): {"id":"ajCab-datos","visible":false,"estilo":"none"}
+4 · errores de consola: sí · []
+6 · Ajustes desde Armá tu plan (informe): {"app":{"boton":"Revisar mi plan paso a paso","wiz":true,"engranajes":[]},"plegable":{"boton":"Revisar mi plan paso a paso","wiz":true,"engranajes":[]}}
+6 · desde Armá tu plan: la maqueta se alcanza igual que la 7.114 y, si se alcanza, trae los grupos: sí · 7.114: el engranaje no se ve dentro de Armá tu plan · plegable: el engranaje no se ve
+7 · con «reducir movimiento»: 0 animaciones y 0 transiciones al abrir: sí · {"animaciones":[],"conTransicion":0,"cuales":[]}
+7 · sin «reducir movimiento»: ninguna animación ni transición de más de 200 ms: sí · {"animaciones":[],"conTransicion":4,"cuales":["btn soft aj-accion: transform 0.15s","btn soft aj-accion: transform 0.15s","btn soft wide aj-accion: transform 0.15s","btn soft wide aj-accion: transform 0.15s"]}
+
+47 de 49 comprobaciones
+FALLA: 5 · rótulos en inglés | 5 · ningún rótulo en español con la app en inglés
+codigo 1
+Fri Nov 13 03:31:07 UTC 2026

@@ -1,0 +1,27 @@
+{
+ "ejemplo": "C",
+ "titulo": "Tu plata (con el PRO) › Casa › Ver todos › un gasto › Quitar",
+ "paso": 3,
+ "nombrePaso": "3-gasto",
+ "camino": "Tu plata › Casa › Ver todos › un gasto (₡14,000)",
+ "ancho": 440,
+ "alto": 956,
+ "tema": "noche",
+ "izquierda": {
+  "titulo": "Como funciona hoy",
+  "archivo": "C-3-gasto-440-noche-1-como-funciona-hoy.png",
+  "abierto": "bg › bgl › pfg",
+  "pantallaCompleta": false,
+  "confirmacion": null,
+  "capasSobreLaPestana": 3
+ },
+ "derecha": {
+  "titulo": "Sin hoja sobre hoja",
+  "archivo": "C-3-gasto-440-noche-2-sin-hoja-sobre-hoja.png",
+  "abierto": "bg › bgl › pfg",
+  "pantallaCompleta": false,
+  "confirmacion": null,
+  "capasSobreLaPestana": 3
+ },
+ "nota": "Los nombres de «abierto» son los de la lista PANT de la app (el título visible está en «camino»). Pantalla entera, sin recorte."
+}

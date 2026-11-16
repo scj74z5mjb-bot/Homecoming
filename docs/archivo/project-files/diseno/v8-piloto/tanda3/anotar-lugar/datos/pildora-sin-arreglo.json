@@ -1,0 +1,7833 @@
+{
+ "fallas": [
+  "sin-es-320-deudas: rótulo «Deudas» a 4 / 4.2 px del borde de su píldora",
+  "sin-es-320-tu-plata: rótulo «¢ Tu plata» a 4 / 4 px del borde de su píldora",
+  "sin-es-320-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora",
+  "sin-es-360-deudas: rótulo «Deudas» a 7 / 7.1 px del borde de su píldora",
+  "sin-es-360-tu-plata: rótulo «¢ Tu plata» a 6.7 / 6.6 px del borde de su píldora",
+  "sin-es-360-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora",
+  "sin-es-375-progreso: rótulo «Progreso» a 4.6 / 4.4 px del borde de su píldora",
+  "sin-es-390-progreso: rótulo «Progreso» a 6.5 / 6.3 px del borde de su píldora",
+  "sin-es-393-progreso: rótulo «Progreso» a 6.9 / 6.7 px del borde de su píldora",
+  "sin-es-402-progreso: rótulo «Progreso» a 8 / 7.8 px del borde de su píldora",
+  "sin-en-320-tu-plata: rótulo «¢ Money» a 6 / 6.1 px del borde de su píldora",
+  "sin-en-320-progreso: rótulo «Progress» a 4 / 4.2 px del borde de su píldora",
+  "sin-en-360-progreso: rótulo «Progress» a 4 / 4.2 px del borde de su píldora",
+  "sin-en-375-progreso: rótulo «Progress» a 5.8 / 6 px del borde de su píldora",
+  "sin-en-390-progreso: rótulo «Progress» a 7.7 / 7.9 px del borde de su píldora",
+  "albaricoque-es-320-deudas: rótulo «Deudas» a 4 / 4.2 px del borde de su píldora",
+  "albaricoque-es-320-tu-plata: rótulo «¢ Tu plata» a 4 / 4 px del borde de su píldora",
+  "albaricoque-es-320-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora",
+  "albaricoque-es-360-deudas: rótulo «Deudas» a 6.8 / 7 px del borde de su píldora",
+  "albaricoque-es-360-tu-plata: rótulo «¢ Tu plata» a 6.5 / 6.5 px del borde de su píldora",
+  "albaricoque-es-360-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora",
+  "albaricoque-es-375-progreso: rótulo «Progreso» a 4.5 / 4.3 px del borde de su píldora",
+  "albaricoque-es-390-progreso: rótulo «Progreso» a 6.4 / 6.2 px del borde de su píldora",
+  "albaricoque-es-393-progreso: rótulo «Progreso» a 6.8 / 6.6 px del borde de su píldora",
+  "albaricoque-es-402-progreso: rótulo «Progreso» a 7.9 / 7.7 px del borde de su píldora",
+  "albaricoque-en-320-hoy: rótulo «Today» a 7.6 / 7.6 px del borde de su píldora",
+  "albaricoque-en-320-deudas: rótulo «Debts» a 7.7 / 7.9 px del borde de su píldora",
+  "albaricoque-en-320-tu-plata: rótulo «¢ Money» a 5.4 / 5.4 px del borde de su píldora",
+  "albaricoque-en-320-progreso: rótulo «Progress» a 4 / 4.2 px del borde de su píldora",
+  "albaricoque-en-360-progreso: rótulo «Progress» a 4 / 4.2 px del borde de su píldora",
+  "albaricoque-en-375-progreso: rótulo «Progress» a 5.3 / 5.5 px del borde de su píldora",
+  "albaricoque-en-390-progreso: rótulo «Progress» a 7.2 / 7.4 px del borde de su píldora",
+  "albaricoque-en-393-progreso: rótulo «Progress» a 7.6 / 7.8 px del borde de su píldora",
+  "tinta-es-320-deudas: rótulo «Deudas» a 4 / 4.2 px del borde de su píldora",
+  "tinta-es-320-tu-plata: rótulo «¢ Tu plata» a 4 / 4 px del borde de su píldora",
+  "tinta-es-320-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora",
+  "tinta-es-360-deudas: rótulo «Deudas» a 6.8 / 7 px del borde de su píldora",
+  "tinta-es-360-tu-plata: rótulo «¢ Tu plata» a 6.5 / 6.5 px del borde de su píldora",
+  "tinta-es-360-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora",
+  "tinta-es-375-progreso: rótulo «Progreso» a 4.5 / 4.3 px del borde de su píldora",
+  "tinta-es-390-progreso: rótulo «Progreso» a 6.4 / 6.2 px del borde de su píldora",
+  "tinta-es-393-progreso: rótulo «Progreso» a 6.8 / 6.6 px del borde de su píldora",
+  "tinta-es-402-progreso: rótulo «Progreso» a 7.9 / 7.7 px del borde de su píldora",
+  "tinta-en-320-hoy: rótulo «Today» a 7.6 / 7.6 px del borde de su píldora",
+  "tinta-en-320-deudas: rótulo «Debts» a 7.7 / 7.9 px del borde de su píldora",
+  "tinta-en-320-tu-plata: rótulo «¢ Money» a 5.4 / 5.4 px del borde de su píldora",
+  "tinta-en-320-progreso: rótulo «Progress» a 4 / 4.2 px del borde de su píldora",
+  "tinta-en-360-progreso: rótulo «Progress» a 4 / 4.2 px del borde de su píldora",
+  "tinta-en-375-progreso: rótulo «Progress» a 5.3 / 5.5 px del borde de su píldora",
+  "tinta-en-390-progreso: rótulo «Progress» a 7.2 / 7.4 px del borde de su píldora",
+  "tinta-en-393-progreso: rótulo «Progress» a 7.6 / 7.8 px del borde de su píldora"
+ ],
+ "res": {
+  "sin-es-320-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 11.4,
+   "cajaDer": 11.5,
+   "izq": 3.8,
+   "der": 3.8,
+   "radio": 23,
+   "metido": 7.6,
+   "bordeIzq": 6,
+   "bordeDer": 251.6,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 12
+    }
+   ],
+   "pill": [
+    14,
+    46
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "sin-es-320-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 4,
+   "cajaDer": 4.2,
+   "izq": -3.4,
+   "der": -3.2,
+   "radio": 26,
+   "metido": 7.4,
+   "bordeIzq": 60.3,
+   "bordeDer": 191.2,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 19.3
+    },
+    {
+     "quien": "Anotar",
+     "px": 12
+    }
+   ],
+   "pill": [
+    68,
+    53
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "sin-es-320-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 4,
+   "cajaDer": 4,
+   "izq": -5.7,
+   "der": -5.8,
+   "radio": 27,
+   "metido": 9.7,
+   "bordeIzq": 175.4,
+   "bordeDer": 75.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 11.3
+    },
+    {
+     "quien": "Progreso",
+     "px": 12
+    }
+   ],
+   "pill": [
+    183,
+    53
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "sin-es-320-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 4,
+   "cajaDer": 3.8,
+   "izq": -7,
+   "der": -7.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 236.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 11.9
+    }
+   ],
+   "pill": [
+    244,
+    62
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "sin-es-360-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 17.5,
+   "cajaDer": 17.5,
+   "izq": 6.5,
+   "der": 6.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 263.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 15
+    }
+   ],
+   "pill": [
+    22,
+    58
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "sin-es-360-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 7,
+   "cajaDer": 7.1,
+   "izq": -1.7,
+   "der": -1.6,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 72.5,
+   "bordeDer": 197.1,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 25.4
+    },
+    {
+     "quien": "Anotar",
+     "px": 12
+    }
+   ],
+   "pill": [
+    88,
+    58
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "sin-es-360-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 6.7,
+   "cajaDer": 6.6,
+   "izq": -4.3,
+   "der": -4.4,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 194.1,
+   "bordeDer": 75.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 11.4
+    },
+    {
+     "quien": "Progreso",
+     "px": 12
+    }
+   ],
+   "pill": [
+    210,
+    58
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "sin-es-360-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 4,
+   "cajaDer": 3.8,
+   "izq": -7,
+   "der": -7.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 260.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 14.8
+    }
+   ],
+   "pill": [
+    276,
+    62
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "sin-es-375-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 19.7,
+   "cajaDer": 19.7,
+   "izq": 8.7,
+   "der": 8.7,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 274,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 17.3
+    }
+   ],
+   "pill": [
+    22,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "sin-es-375-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 9.2,
+   "cajaDer": 9.4,
+   "izq": 0.5,
+   "der": 0.7,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 77,
+   "bordeDer": 203.1,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 27.6
+    },
+    {
+     "quien": "Anotar",
+     "px": 12
+    }
+   ],
+   "pill": [
+    93,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "sin-es-375-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 8.9,
+   "cajaDer": 8.9,
+   "izq": -2.1,
+   "der": -2.1,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 203.1,
+   "bordeDer": 77,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 11.3
+    },
+    {
+     "quien": "Progreso",
+     "px": 12.7
+    }
+   ],
+   "pill": [
+    219,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "sin-es-375-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 4.6,
+   "cajaDer": 4.4,
+   "izq": -6.4,
+   "der": -6.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 274,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 17.1
+    }
+   ],
+   "pill": [
+    290,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "sin-es-390-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 21.6,
+   "cajaDer": 21.6,
+   "izq": 10.6,
+   "der": 10.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 285.3,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 19.2
+    }
+   ],
+   "pill": [
+    22,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "sin-es-390-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 11.1,
+   "cajaDer": 11.3,
+   "izq": 2.4,
+   "der": 2.6,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 80.7,
+   "bordeDer": 210.6,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 29.5
+    },
+    {
+     "quien": "Anotar",
+     "px": 12
+    }
+   ],
+   "pill": [
+    97,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "sin-es-390-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 10.8,
+   "cajaDer": 10.8,
+   "izq": -0.2,
+   "der": -0.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 210.6,
+   "bordeDer": 80.7,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 11.3
+    },
+    {
+     "quien": "Progreso",
+     "px": 14.6
+    }
+   ],
+   "pill": [
+    227,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "sin-es-390-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 6.5,
+   "cajaDer": 6.3,
+   "izq": -4.5,
+   "der": -4.7,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 285.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 19
+    }
+   ],
+   "pill": [
+    301,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "sin-es-393-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 22,
+   "cajaDer": 22,
+   "izq": 11,
+   "der": 11,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 287.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 19.5
+    }
+   ],
+   "pill": [
+    22,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "sin-es-393-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 11.5,
+   "cajaDer": 11.6,
+   "izq": 2.8,
+   "der": 2.9,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 81.5,
+   "bordeDer": 212.1,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 29.9
+    },
+    {
+     "quien": "Anotar",
+     "px": 12
+    }
+   ],
+   "pill": [
+    97,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "sin-es-393-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 11.2,
+   "cajaDer": 11.1,
+   "izq": 0.2,
+   "der": 0.1,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 212.1,
+   "bordeDer": 81.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 11.3
+    },
+    {
+     "quien": "Progreso",
+     "px": 15
+    }
+   ],
+   "pill": [
+    228,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "sin-es-393-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 6.9,
+   "cajaDer": 6.7,
+   "izq": -4.1,
+   "der": -4.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 287.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 19.4
+    }
+   ],
+   "pill": [
+    304,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "sin-es-402-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 23.1,
+   "cajaDer": 23.1,
+   "izq": 12.1,
+   "der": 12.1,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 294.3,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 20.7
+    }
+   ],
+   "pill": [
+    22,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "sin-es-402-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 12.6,
+   "cajaDer": 12.8,
+   "izq": 3.9,
+   "der": 4.1,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 83.7,
+   "bordeDer": 216.6,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 31
+    },
+    {
+     "quien": "Anotar",
+     "px": 12
+    }
+   ],
+   "pill": [
+    100,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "sin-es-402-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 12.3,
+   "cajaDer": 12.3,
+   "izq": 1.3,
+   "der": 1.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 216.6,
+   "bordeDer": 83.7,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 11.3
+    },
+    {
+     "quien": "Progreso",
+     "px": 16.1
+    }
+   ],
+   "pill": [
+    233,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "sin-es-402-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 8,
+   "cajaDer": 7.8,
+   "izq": -3,
+   "der": -3.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 294.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 20.5
+    }
+   ],
+   "pill": [
+    310,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "sin-es-414-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 24.6,
+   "cajaDer": 24.6,
+   "izq": 13.6,
+   "der": 13.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 303.3,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 22.2
+    }
+   ],
+   "pill": [
+    22,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "sin-es-414-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 14.1,
+   "cajaDer": 14.3,
+   "izq": 5.4,
+   "der": 5.6,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 86.7,
+   "bordeDer": 222.6,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 32.5
+    },
+    {
+     "quien": "Anotar",
+     "px": 12
+    }
+   ],
+   "pill": [
+    103,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "sin-es-414-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 13.8,
+   "cajaDer": 13.8,
+   "izq": 2.8,
+   "der": 2.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 222.6,
+   "bordeDer": 86.7,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 11.3
+    },
+    {
+     "quien": "Progreso",
+     "px": 17.6
+    }
+   ],
+   "pill": [
+    239,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "sin-es-414-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 9.5,
+   "cajaDer": 9.3,
+   "izq": -1.5,
+   "der": -1.7,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 303.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 22
+    }
+   ],
+   "pill": [
+    319,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "sin-es-430-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 26.6,
+   "cajaDer": 26.6,
+   "izq": 15.6,
+   "der": 15.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 315.3,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 24.2
+    }
+   ],
+   "pill": [
+    22,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "sin-es-430-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 16.1,
+   "cajaDer": 16.3,
+   "izq": 7.4,
+   "der": 7.6,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 90.7,
+   "bordeDer": 230.6,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 34.5
+    },
+    {
+     "quien": "Anotar",
+     "px": 12
+    }
+   ],
+   "pill": [
+    107,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "sin-es-430-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 15.8,
+   "cajaDer": 15.8,
+   "izq": 4.8,
+   "der": 4.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 230.6,
+   "bordeDer": 90.7,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 11.3
+    },
+    {
+     "quien": "Progreso",
+     "px": 19.6
+    }
+   ],
+   "pill": [
+    247,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "sin-es-430-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 11.5,
+   "cajaDer": 11.3,
+   "izq": 0.5,
+   "der": 0.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 315.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 24
+    }
+   ],
+   "pill": [
+    331,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "sin-es-440-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 27.8,
+   "cajaDer": 27.9,
+   "izq": 16.8,
+   "der": 16.9,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 322.8,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 25.4
+    }
+   ],
+   "pill": [
+    22,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "sin-es-440-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 17.3,
+   "cajaDer": 17.5,
+   "izq": 8.6,
+   "der": 8.8,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 93.2,
+   "bordeDer": 235.6,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 35.8
+    },
+    {
+     "quien": "Anotar",
+     "px": 12
+    }
+   ],
+   "pill": [
+    109,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "sin-es-440-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 17.1,
+   "cajaDer": 17,
+   "izq": 6.1,
+   "der": 6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 235.6,
+   "bordeDer": 93.2,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 11.3
+    },
+    {
+     "quien": "Progreso",
+     "px": 20.9
+    }
+   ],
+   "pill": [
+    252,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "sin-es-440-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 12.7,
+   "cajaDer": 12.6,
+   "izq": 1.7,
+   "der": 1.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 322.8,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 25.3
+    }
+   ],
+   "pill": [
+    339,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "sin-en-320-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 8.3,
+   "cajaDer": 8.3,
+   "izq": -1.2,
+   "der": -1.1,
+   "radio": 26,
+   "metido": 9.4,
+   "bordeIzq": 6,
+   "bordeDer": 245.9,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 16.4
+    }
+   ],
+   "pill": [
+    14,
+    52
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "sin-en-320-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 8.4,
+   "cajaDer": 8.6,
+   "izq": 1.1,
+   "der": 1.3,
+   "radio": 26,
+   "metido": 7.3,
+   "bordeIzq": 66.1,
+   "bordeDer": 185.9,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 16.3
+    },
+    {
+     "quien": "Log",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    74,
+    52
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "sin-en-320-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 6,
+   "cajaDer": 6.1,
+   "izq": -3.4,
+   "der": -3.4,
+   "radio": 26,
+   "metido": 9.4,
+   "bordeIzq": 178.1,
+   "bordeDer": 73.8,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 18.8
+    },
+    {
+     "quien": "Progress",
+     "px": 12
+    }
+   ],
+   "pill": [
+    186,
+    52
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "sin-en-320-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 4,
+   "cajaDer": 4.2,
+   "izq": -7,
+   "der": -6.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 237.9,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 14.1
+    }
+   ],
+   "pill": [
+    246,
+    60
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "sin-en-360-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 12.2,
+   "cajaDer": 12.3,
+   "izq": 1.2,
+   "der": 1.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 262,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 20.4
+    }
+   ],
+   "pill": [
+    22,
+    60
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "sin-en-360-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 12.3,
+   "cajaDer": 12.5,
+   "izq": 3.6,
+   "der": 3.8,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 74,
+   "bordeDer": 194,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 20.2
+    },
+    {
+     "quien": "Log",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    90,
+    60
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "sin-en-360-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 10,
+   "cajaDer": 10,
+   "izq": -1,
+   "der": -1,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 194,
+   "bordeDer": 74,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 18.8
+    },
+    {
+     "quien": "Progress",
+     "px": 12.1
+    }
+   ],
+   "pill": [
+    210,
+    60
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "sin-en-360-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 4,
+   "cajaDer": 4.2,
+   "izq": -7,
+   "der": -6.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 261.9,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 18.1
+    }
+   ],
+   "pill": [
+    278,
+    60
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "sin-en-375-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 14.1,
+   "cajaDer": 14.1,
+   "izq": 3.1,
+   "der": 3.1,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 273.3,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 22.3
+    }
+   ],
+   "pill": [
+    22,
+    64
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "sin-en-375-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 14.2,
+   "cajaDer": 14.4,
+   "izq": 5.5,
+   "der": 5.7,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 77.8,
+   "bordeDer": 201.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 22.1
+    },
+    {
+     "quien": "Log",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    94,
+    64
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "sin-en-375-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 11.9,
+   "cajaDer": 11.9,
+   "izq": 0.8,
+   "der": 0.9,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 201.5,
+   "bordeDer": 77.8,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 18.8
+    },
+    {
+     "quien": "Progress",
+     "px": 14
+    }
+   ],
+   "pill": [
+    218,
+    64
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "sin-en-375-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 5.8,
+   "cajaDer": 6,
+   "izq": -5.2,
+   "der": -5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 273.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 19.9
+    }
+   ],
+   "pill": [
+    289,
+    64
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "sin-en-390-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 16,
+   "cajaDer": 16,
+   "izq": 5,
+   "der": 5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 284.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 24.2
+    }
+   ],
+   "pill": [
+    22,
+    68
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "sin-en-390-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 16.1,
+   "cajaDer": 16.3,
+   "izq": 7.4,
+   "der": 7.6,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 81.5,
+   "bordeDer": 209,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 24
+    },
+    {
+     "quien": "Log",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    98,
+    68
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "sin-en-390-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 13.7,
+   "cajaDer": 13.8,
+   "izq": 2.7,
+   "der": 2.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 209,
+   "bordeDer": 81.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 18.8
+    },
+    {
+     "quien": "Progress",
+     "px": 15.9
+    }
+   ],
+   "pill": [
+    225,
+    68
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "sin-en-390-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 7.7,
+   "cajaDer": 7.9,
+   "izq": -3.3,
+   "der": -3.1,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 284.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 21.8
+    }
+   ],
+   "pill": [
+    301,
+    68
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "sin-en-393-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 16.3,
+   "cajaDer": 16.4,
+   "izq": 5.3,
+   "der": 5.4,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 286.8,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 24.5
+    }
+   ],
+   "pill": [
+    22,
+    68
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "sin-en-393-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 16.5,
+   "cajaDer": 16.7,
+   "izq": 7.8,
+   "der": 8,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 82.3,
+   "bordeDer": 210.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 24.4
+    },
+    {
+     "quien": "Log",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    98,
+    68
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "sin-en-393-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 14.1,
+   "cajaDer": 14.1,
+   "izq": 3.1,
+   "der": 3.1,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 210.5,
+   "bordeDer": 82.3,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 18.8
+    },
+    {
+     "quien": "Progress",
+     "px": 16.2
+    }
+   ],
+   "pill": [
+    227,
+    68
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "sin-en-393-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 8.1,
+   "cajaDer": 8.3,
+   "izq": -2.9,
+   "der": -2.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 286.8,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 22.2
+    }
+   ],
+   "pill": [
+    303,
+    68
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "sin-en-402-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 17.5,
+   "cajaDer": 17.5,
+   "izq": 6.5,
+   "der": 6.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 293.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 25.7
+    }
+   ],
+   "pill": [
+    22,
+    71
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "sin-en-402-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 17.6,
+   "cajaDer": 17.8,
+   "izq": 8.9,
+   "der": 9.1,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 84.5,
+   "bordeDer": 215,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 25.5
+    },
+    {
+     "quien": "Log",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    101,
+    71
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "sin-en-402-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 15.2,
+   "cajaDer": 15.3,
+   "izq": 4.2,
+   "der": 4.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 215,
+   "bordeDer": 84.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 18.8
+    },
+    {
+     "quien": "Progress",
+     "px": 17.4
+    }
+   ],
+   "pill": [
+    231,
+    71
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "sin-en-402-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 9.2,
+   "cajaDer": 9.4,
+   "izq": -1.8,
+   "der": -1.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 293.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 23.3
+    }
+   ],
+   "pill": [
+    310,
+    71
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "sin-en-414-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 19,
+   "cajaDer": 19,
+   "izq": 8,
+   "der": 8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 302.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 27.2
+    }
+   ],
+   "pill": [
+    22,
+    74
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "sin-en-414-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 19.1,
+   "cajaDer": 19.3,
+   "izq": 10.4,
+   "der": 10.6,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 87.5,
+   "bordeDer": 221,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 27
+    },
+    {
+     "quien": "Log",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    104,
+    74
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "sin-en-414-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 16.7,
+   "cajaDer": 16.8,
+   "izq": 5.7,
+   "der": 5.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 221,
+   "bordeDer": 87.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 18.8
+    },
+    {
+     "quien": "Progress",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    237,
+    74
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "sin-en-414-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 10.7,
+   "cajaDer": 10.9,
+   "izq": -0.3,
+   "der": -0.1,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 302.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 24.8
+    }
+   ],
+   "pill": [
+    319,
+    74
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "sin-en-430-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 21,
+   "cajaDer": 21,
+   "izq": 10,
+   "der": 10,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 314.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 29.2
+    }
+   ],
+   "pill": [
+    22,
+    78
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "sin-en-430-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 21.1,
+   "cajaDer": 21.3,
+   "izq": 12.4,
+   "der": 12.6,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 91.5,
+   "bordeDer": 229,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 29
+    },
+    {
+     "quien": "Log",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    108,
+    78
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "sin-en-430-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 18.7,
+   "cajaDer": 18.8,
+   "izq": 7.7,
+   "der": 7.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 229,
+   "bordeDer": 91.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 18.8
+    },
+    {
+     "quien": "Progress",
+     "px": 20.9
+    }
+   ],
+   "pill": [
+    245,
+    78
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "sin-en-430-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 12.7,
+   "cajaDer": 12.9,
+   "izq": 1.7,
+   "der": 1.9,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 314.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 26.8
+    }
+   ],
+   "pill": [
+    331,
+    78
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "sin-en-440-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 22.2,
+   "cajaDer": 22.3,
+   "izq": 11.2,
+   "der": 11.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 322,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 30.4
+    }
+   ],
+   "pill": [
+    22,
+    80
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "sin-en-440-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 22.3,
+   "cajaDer": 22.5,
+   "izq": 13.6,
+   "der": 13.8,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 94,
+   "bordeDer": 234,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 30.2
+    },
+    {
+     "quien": "Log",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    110,
+    80
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "sin-en-440-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 20,
+   "cajaDer": 20,
+   "izq": 9,
+   "der": 9,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 234,
+   "bordeDer": 94,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 18.8
+    },
+    {
+     "quien": "Progress",
+     "px": 22.1
+    }
+   ],
+   "pill": [
+    250,
+    80
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "sin-en-440-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 14,
+   "cajaDer": 14.1,
+   "izq": 3,
+   "der": 3.1,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 322,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 28.1
+    }
+   ],
+   "pill": [
+    338,
+    80
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "albaricoque-es-320-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 11,
+   "cajaDer": 11,
+   "izq": 3.6,
+   "der": 3.7,
+   "radio": 23,
+   "metido": 7.4,
+   "bordeIzq": 6,
+   "bordeDer": 252.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 12
+    }
+   ],
+   "pill": [
+    14,
+    46
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "albaricoque-es-320-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 4,
+   "cajaDer": 4.2,
+   "izq": -3.4,
+   "der": -3.2,
+   "radio": 26,
+   "metido": 7.4,
+   "bordeIzq": 59.4,
+   "bordeDer": 192.1,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 18.8
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    67,
+    53
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "albaricoque-es-320-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 4,
+   "cajaDer": 4,
+   "izq": -5.7,
+   "der": -5.8,
+   "radio": 27,
+   "metido": 9.7,
+   "bordeIzq": 175.4,
+   "bordeDer": 75.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 12
+    }
+   ],
+   "pill": [
+    183,
+    53
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "albaricoque-es-320-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 4,
+   "cajaDer": 3.8,
+   "izq": -7,
+   "der": -7.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 236.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 11.9
+    }
+   ],
+   "pill": [
+    244,
+    62
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "albaricoque-es-360-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 17.3,
+   "cajaDer": 17.4,
+   "izq": 6.3,
+   "der": 6.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 263.8,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 14.9
+    }
+   ],
+   "pill": [
+    22,
+    58
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "albaricoque-es-360-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 6.8,
+   "cajaDer": 7,
+   "izq": -1.9,
+   "der": -1.7,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 72.2,
+   "bordeDer": 197.7,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 25.2
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    88,
+    58
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "albaricoque-es-360-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 6.5,
+   "cajaDer": 6.5,
+   "izq": -4.5,
+   "der": -4.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 194.3,
+   "bordeDer": 75.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 12
+    }
+   ],
+   "pill": [
+    210,
+    58
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "albaricoque-es-360-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 4,
+   "cajaDer": 3.8,
+   "izq": -7,
+   "der": -7.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 260.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 14.7
+    }
+   ],
+   "pill": [
+    276,
+    62
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "albaricoque-es-375-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 19.6,
+   "cajaDer": 19.6,
+   "izq": 8.6,
+   "der": 8.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 274.3,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 17.2
+    }
+   ],
+   "pill": [
+    22,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "albaricoque-es-375-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 9.1,
+   "cajaDer": 9.3,
+   "izq": 0.4,
+   "der": 0.6,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 76.8,
+   "bordeDer": 203.5,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 27.5
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    93,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "albaricoque-es-375-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 8.8,
+   "cajaDer": 8.8,
+   "izq": -2.2,
+   "der": -2.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 203.5,
+   "bordeDer": 76.8,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 12.6
+    }
+   ],
+   "pill": [
+    220,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "albaricoque-es-375-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 4.5,
+   "cajaDer": 4.3,
+   "izq": -6.5,
+   "der": -6.7,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 274.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 17
+    }
+   ],
+   "pill": [
+    290,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "albaricoque-es-390-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 21.5,
+   "cajaDer": 21.5,
+   "izq": 10.5,
+   "der": 10.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 285.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 19
+    }
+   ],
+   "pill": [
+    22,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "albaricoque-es-390-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 11,
+   "cajaDer": 11.2,
+   "izq": 2.3,
+   "der": 2.5,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 80.5,
+   "bordeDer": 211,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 29.4
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    97,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "albaricoque-es-390-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 10.7,
+   "cajaDer": 10.7,
+   "izq": -0.3,
+   "der": -0.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 211,
+   "bordeDer": 80.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 14.5
+    }
+   ],
+   "pill": [
+    227,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "albaricoque-es-390-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 6.4,
+   "cajaDer": 6.2,
+   "izq": -4.6,
+   "der": -4.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 285.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    302,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "albaricoque-es-393-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 21.9,
+   "cajaDer": 21.9,
+   "izq": 10.8,
+   "der": 10.9,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 287.8,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 19.4
+    }
+   ],
+   "pill": [
+    22,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "albaricoque-es-393-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 11.4,
+   "cajaDer": 11.5,
+   "izq": 2.7,
+   "der": 2.8,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 81.3,
+   "bordeDer": 212.5,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 29.8
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    97,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "albaricoque-es-393-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 11.1,
+   "cajaDer": 11,
+   "izq": 0.1,
+   "der": 0,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 212.5,
+   "bordeDer": 81.3,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 14.9
+    }
+   ],
+   "pill": [
+    229,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "albaricoque-es-393-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 6.8,
+   "cajaDer": 6.6,
+   "izq": -4.3,
+   "der": -4.4,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 287.8,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 19.3
+    }
+   ],
+   "pill": [
+    304,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "albaricoque-es-402-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 23,
+   "cajaDer": 23,
+   "izq": 12,
+   "der": 12,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 294.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 20.5
+    }
+   ],
+   "pill": [
+    22,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "albaricoque-es-402-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 12.5,
+   "cajaDer": 12.7,
+   "izq": 3.8,
+   "der": 4,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 83.5,
+   "bordeDer": 217,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 30.9
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    100,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "albaricoque-es-402-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 12.2,
+   "cajaDer": 12.2,
+   "izq": 1.2,
+   "der": 1.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 217,
+   "bordeDer": 83.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 16
+    }
+   ],
+   "pill": [
+    233,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "albaricoque-es-402-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 7.9,
+   "cajaDer": 7.7,
+   "izq": -3.1,
+   "der": -3.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 294.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 20.4
+    }
+   ],
+   "pill": [
+    311,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "albaricoque-es-414-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 24.5,
+   "cajaDer": 24.5,
+   "izq": 13.5,
+   "der": 13.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 303.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 22
+    }
+   ],
+   "pill": [
+    22,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "albaricoque-es-414-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 14,
+   "cajaDer": 14.2,
+   "izq": 5.3,
+   "der": 5.5,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 86.5,
+   "bordeDer": 223,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 32.4
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    103,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "albaricoque-es-414-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 13.7,
+   "cajaDer": 13.7,
+   "izq": 2.7,
+   "der": 2.7,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 223,
+   "bordeDer": 86.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 17.5
+    }
+   ],
+   "pill": [
+    239,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "albaricoque-es-414-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 9.4,
+   "cajaDer": 9.2,
+   "izq": -1.6,
+   "der": -1.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 303.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 21.9
+    }
+   ],
+   "pill": [
+    320,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "albaricoque-es-430-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 26.5,
+   "cajaDer": 26.5,
+   "izq": 15.5,
+   "der": 15.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 315.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 24
+    }
+   ],
+   "pill": [
+    22,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "albaricoque-es-430-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 16,
+   "cajaDer": 16.2,
+   "izq": 7.3,
+   "der": 7.5,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 90.5,
+   "bordeDer": 231,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 34.4
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    107,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "albaricoque-es-430-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 15.7,
+   "cajaDer": 15.7,
+   "izq": 4.7,
+   "der": 4.7,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 231,
+   "bordeDer": 90.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 19.5
+    }
+   ],
+   "pill": [
+    247,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "albaricoque-es-430-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 11.4,
+   "cajaDer": 11.2,
+   "izq": 0.4,
+   "der": 0.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 315.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 23.9
+    }
+   ],
+   "pill": [
+    332,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "albaricoque-es-440-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 27.7,
+   "cajaDer": 27.8,
+   "izq": 16.7,
+   "der": 16.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 323,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 25.3
+    }
+   ],
+   "pill": [
+    22,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "albaricoque-es-440-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 17.2,
+   "cajaDer": 17.4,
+   "izq": 8.5,
+   "der": 8.7,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 93,
+   "bordeDer": 236,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 35.7
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    109,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "albaricoque-es-440-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 17,
+   "cajaDer": 16.9,
+   "izq": 5.9,
+   "der": 5.9,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 236,
+   "bordeDer": 93,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 20.8
+    }
+   ],
+   "pill": [
+    252,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "albaricoque-es-440-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 12.6,
+   "cajaDer": 12.5,
+   "izq": 1.6,
+   "der": 1.4,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 323,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 25.2
+    }
+   ],
+   "pill": [
+    339,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "albaricoque-en-320-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 7.6,
+   "cajaDer": 7.6,
+   "izq": -1.4,
+   "der": -1.4,
+   "radio": 25,
+   "metido": 9,
+   "bordeIzq": 6,
+   "bordeDer": 247.3,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 15.8
+    }
+   ],
+   "pill": [
+    14,
+    51
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "albaricoque-en-320-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 7.7,
+   "cajaDer": 7.9,
+   "izq": 0.8,
+   "der": 1,
+   "radio": 25,
+   "metido": 6.9,
+   "bordeIzq": 64.7,
+   "bordeDer": 188.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 15.6
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    73,
+    51
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "albaricoque-en-320-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 5.4,
+   "cajaDer": 5.4,
+   "izq": -3.6,
+   "der": -3.6,
+   "radio": 25,
+   "metido": 9,
+   "bordeIzq": 179.5,
+   "bordeDer": 73.8,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 12
+    }
+   ],
+   "pill": [
+    187,
+    51
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "albaricoque-en-320-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 4,
+   "cajaDer": 4.2,
+   "izq": -7,
+   "der": -6.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 237.9,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 13.4
+    }
+   ],
+   "pill": [
+    246,
+    60
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "albaricoque-en-360-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 11.6,
+   "cajaDer": 11.6,
+   "izq": 0.6,
+   "der": 0.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 263.3,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 19.8
+    }
+   ],
+   "pill": [
+    22,
+    59
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "albaricoque-en-360-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 11.7,
+   "cajaDer": 11.9,
+   "izq": 3,
+   "der": 3.2,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 72.7,
+   "bordeDer": 196.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 19.6
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    89,
+    59
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "albaricoque-en-360-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 9.4,
+   "cajaDer": 9.4,
+   "izq": -1.7,
+   "der": -1.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 195.5,
+   "bordeDer": 73.8,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 12
+    }
+   ],
+   "pill": [
+    211,
+    59
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "albaricoque-en-360-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 4,
+   "cajaDer": 4.2,
+   "izq": -7,
+   "der": -6.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 261.9,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 17.4
+    }
+   ],
+   "pill": [
+    278,
+    60
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "albaricoque-en-375-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 13.6,
+   "cajaDer": 13.6,
+   "izq": 2.6,
+   "der": 2.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 274.3,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 21.8
+    }
+   ],
+   "pill": [
+    22,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "albaricoque-en-375-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 13.7,
+   "cajaDer": 13.9,
+   "izq": 5,
+   "der": 5.2,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 76.8,
+   "bordeDer": 203.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 21.6
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    93,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "albaricoque-en-375-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 11.4,
+   "cajaDer": 11.4,
+   "izq": 0.3,
+   "der": 0.4,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 203.5,
+   "bordeDer": 76.8,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 13.5
+    }
+   ],
+   "pill": [
+    220,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "albaricoque-en-375-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 5.3,
+   "cajaDer": 5.5,
+   "izq": -5.7,
+   "der": -5.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 274.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 19.4
+    }
+   ],
+   "pill": [
+    290,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "albaricoque-en-390-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 15.5,
+   "cajaDer": 15.5,
+   "izq": 4.5,
+   "der": 4.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 285.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 23.7
+    }
+   ],
+   "pill": [
+    22,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "albaricoque-en-390-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 15.6,
+   "cajaDer": 15.8,
+   "izq": 6.9,
+   "der": 7.1,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 80.5,
+   "bordeDer": 211,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 23.5
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    97,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "albaricoque-en-390-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 13.2,
+   "cajaDer": 13.3,
+   "izq": 2.2,
+   "der": 2.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 211,
+   "bordeDer": 80.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 15.4
+    }
+   ],
+   "pill": [
+    227,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "albaricoque-en-390-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 7.2,
+   "cajaDer": 7.4,
+   "izq": -3.8,
+   "der": -3.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 285.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 21.3
+    }
+   ],
+   "pill": [
+    302,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "albaricoque-en-393-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 15.8,
+   "cajaDer": 15.9,
+   "izq": 4.8,
+   "der": 4.9,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 287.8,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 24
+    }
+   ],
+   "pill": [
+    22,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "albaricoque-en-393-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 16,
+   "cajaDer": 16.2,
+   "izq": 7.3,
+   "der": 7.5,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 81.3,
+   "bordeDer": 212.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 23.9
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    97,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "albaricoque-en-393-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 13.6,
+   "cajaDer": 13.6,
+   "izq": 2.6,
+   "der": 2.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 212.5,
+   "bordeDer": 81.3,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 15.7
+    }
+   ],
+   "pill": [
+    229,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "albaricoque-en-393-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 7.6,
+   "cajaDer": 7.8,
+   "izq": -3.4,
+   "der": -3.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 287.8,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 21.7
+    }
+   ],
+   "pill": [
+    304,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "albaricoque-en-402-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 17,
+   "cajaDer": 17,
+   "izq": 6,
+   "der": 6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 294.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 25.2
+    }
+   ],
+   "pill": [
+    22,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "albaricoque-en-402-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 17.1,
+   "cajaDer": 17.3,
+   "izq": 8.4,
+   "der": 8.6,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 83.5,
+   "bordeDer": 217,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 25
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    100,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "albaricoque-en-402-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 14.7,
+   "cajaDer": 14.8,
+   "izq": 3.7,
+   "der": 3.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 217,
+   "bordeDer": 83.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 16.9
+    }
+   ],
+   "pill": [
+    233,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "albaricoque-en-402-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 8.7,
+   "cajaDer": 8.9,
+   "izq": -2.3,
+   "der": -2.1,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 294.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 22.8
+    }
+   ],
+   "pill": [
+    311,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "albaricoque-en-414-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 18.5,
+   "cajaDer": 18.5,
+   "izq": 7.5,
+   "der": 7.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 303.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 26.7
+    }
+   ],
+   "pill": [
+    22,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "albaricoque-en-414-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 18.6,
+   "cajaDer": 18.8,
+   "izq": 9.9,
+   "der": 10.1,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 86.5,
+   "bordeDer": 223,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 26.5
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    103,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "albaricoque-en-414-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 16.2,
+   "cajaDer": 16.3,
+   "izq": 5.2,
+   "der": 5.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 223,
+   "bordeDer": 86.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 18.4
+    }
+   ],
+   "pill": [
+    239,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "albaricoque-en-414-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 10.2,
+   "cajaDer": 10.4,
+   "izq": -0.8,
+   "der": -0.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 303.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 24.3
+    }
+   ],
+   "pill": [
+    320,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "albaricoque-en-430-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 20.5,
+   "cajaDer": 20.5,
+   "izq": 9.5,
+   "der": 9.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 315.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 28.7
+    }
+   ],
+   "pill": [
+    22,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "albaricoque-en-430-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 20.6,
+   "cajaDer": 20.8,
+   "izq": 11.9,
+   "der": 12.1,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 90.5,
+   "bordeDer": 231,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 28.5
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    107,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "albaricoque-en-430-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 18.2,
+   "cajaDer": 18.3,
+   "izq": 7.2,
+   "der": 7.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 231,
+   "bordeDer": 90.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 20.4
+    }
+   ],
+   "pill": [
+    247,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "albaricoque-en-430-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 12.2,
+   "cajaDer": 12.4,
+   "izq": 1.2,
+   "der": 1.4,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 315.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 26.3
+    }
+   ],
+   "pill": [
+    332,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "albaricoque-en-440-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 21.7,
+   "cajaDer": 21.8,
+   "izq": 10.7,
+   "der": 10.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 323,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 29.9
+    }
+   ],
+   "pill": [
+    22,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "albaricoque-en-440-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 21.8,
+   "cajaDer": 22,
+   "izq": 13.1,
+   "der": 13.3,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 93,
+   "bordeDer": 236,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 29.7
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    109,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "albaricoque-en-440-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 19.5,
+   "cajaDer": 19.5,
+   "izq": 8.5,
+   "der": 8.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 236,
+   "bordeDer": 93,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 21.6
+    }
+   ],
+   "pill": [
+    252,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "albaricoque-en-440-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 13.5,
+   "cajaDer": 13.6,
+   "izq": 2.5,
+   "der": 2.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 323,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 27.6
+    }
+   ],
+   "pill": [
+    339,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "tinta-es-320-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 11,
+   "cajaDer": 11,
+   "izq": 3.6,
+   "der": 3.7,
+   "radio": 23,
+   "metido": 7.4,
+   "bordeIzq": 6,
+   "bordeDer": 252.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 12
+    }
+   ],
+   "pill": [
+    14,
+    46
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "tinta-es-320-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 4,
+   "cajaDer": 4.2,
+   "izq": -3.4,
+   "der": -3.2,
+   "radio": 26,
+   "metido": 7.4,
+   "bordeIzq": 59.4,
+   "bordeDer": 192.1,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 18.8
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    67,
+    53
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "tinta-es-320-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 4,
+   "cajaDer": 4,
+   "izq": -5.7,
+   "der": -5.8,
+   "radio": 27,
+   "metido": 9.7,
+   "bordeIzq": 175.4,
+   "bordeDer": 75.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 12
+    }
+   ],
+   "pill": [
+    183,
+    53
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "tinta-es-320-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 4,
+   "cajaDer": 3.8,
+   "izq": -7,
+   "der": -7.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 236.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 11.9
+    }
+   ],
+   "pill": [
+    244,
+    62
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "tinta-es-360-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 17.3,
+   "cajaDer": 17.4,
+   "izq": 6.3,
+   "der": 6.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 263.8,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 14.9
+    }
+   ],
+   "pill": [
+    22,
+    58
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "tinta-es-360-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 6.8,
+   "cajaDer": 7,
+   "izq": -1.9,
+   "der": -1.7,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 72.2,
+   "bordeDer": 197.7,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 25.2
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    88,
+    58
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "tinta-es-360-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 6.5,
+   "cajaDer": 6.5,
+   "izq": -4.5,
+   "der": -4.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 194.3,
+   "bordeDer": 75.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 12
+    }
+   ],
+   "pill": [
+    210,
+    58
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "tinta-es-360-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 4,
+   "cajaDer": 3.8,
+   "izq": -7,
+   "der": -7.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 260.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 14.7
+    }
+   ],
+   "pill": [
+    276,
+    62
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "tinta-es-375-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 19.6,
+   "cajaDer": 19.6,
+   "izq": 8.6,
+   "der": 8.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 274.3,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 17.2
+    }
+   ],
+   "pill": [
+    22,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "tinta-es-375-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 9.1,
+   "cajaDer": 9.3,
+   "izq": 0.4,
+   "der": 0.6,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 76.8,
+   "bordeDer": 203.5,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 27.5
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    93,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "tinta-es-375-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 8.8,
+   "cajaDer": 8.8,
+   "izq": -2.2,
+   "der": -2.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 203.5,
+   "bordeDer": 76.8,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 12.6
+    }
+   ],
+   "pill": [
+    220,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "tinta-es-375-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 4.5,
+   "cajaDer": 4.3,
+   "izq": -6.5,
+   "der": -6.7,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 274.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 17
+    }
+   ],
+   "pill": [
+    290,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "tinta-es-390-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 21.5,
+   "cajaDer": 21.5,
+   "izq": 10.5,
+   "der": 10.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 285.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 19
+    }
+   ],
+   "pill": [
+    22,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "tinta-es-390-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 11,
+   "cajaDer": 11.2,
+   "izq": 2.3,
+   "der": 2.5,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 80.5,
+   "bordeDer": 211,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 29.4
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    97,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "tinta-es-390-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 10.7,
+   "cajaDer": 10.7,
+   "izq": -0.3,
+   "der": -0.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 211,
+   "bordeDer": 80.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 14.5
+    }
+   ],
+   "pill": [
+    227,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "tinta-es-390-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 6.4,
+   "cajaDer": 6.2,
+   "izq": -4.6,
+   "der": -4.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 285.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 18.9
+    }
+   ],
+   "pill": [
+    302,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "tinta-es-393-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 21.9,
+   "cajaDer": 21.9,
+   "izq": 10.8,
+   "der": 10.9,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 287.8,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 19.4
+    }
+   ],
+   "pill": [
+    22,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "tinta-es-393-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 11.4,
+   "cajaDer": 11.5,
+   "izq": 2.7,
+   "der": 2.8,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 81.3,
+   "bordeDer": 212.5,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 29.8
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    97,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "tinta-es-393-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 11.1,
+   "cajaDer": 11,
+   "izq": 0.1,
+   "der": 0,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 212.5,
+   "bordeDer": 81.3,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 14.9
+    }
+   ],
+   "pill": [
+    229,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "tinta-es-393-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 6.8,
+   "cajaDer": 6.6,
+   "izq": -4.3,
+   "der": -4.4,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 287.8,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 19.3
+    }
+   ],
+   "pill": [
+    304,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "tinta-es-402-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 23,
+   "cajaDer": 23,
+   "izq": 12,
+   "der": 12,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 294.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 20.5
+    }
+   ],
+   "pill": [
+    22,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "tinta-es-402-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 12.5,
+   "cajaDer": 12.7,
+   "izq": 3.8,
+   "der": 4,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 83.5,
+   "bordeDer": 217,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 30.9
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    100,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "tinta-es-402-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 12.2,
+   "cajaDer": 12.2,
+   "izq": 1.2,
+   "der": 1.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 217,
+   "bordeDer": 83.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 16
+    }
+   ],
+   "pill": [
+    233,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "tinta-es-402-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 7.9,
+   "cajaDer": 7.7,
+   "izq": -3.1,
+   "der": -3.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 294.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 20.4
+    }
+   ],
+   "pill": [
+    311,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "tinta-es-414-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 24.5,
+   "cajaDer": 24.5,
+   "izq": 13.5,
+   "der": 13.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 303.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 22
+    }
+   ],
+   "pill": [
+    22,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "tinta-es-414-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 14,
+   "cajaDer": 14.2,
+   "izq": 5.3,
+   "der": 5.5,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 86.5,
+   "bordeDer": 223,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 32.4
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    103,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "tinta-es-414-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 13.7,
+   "cajaDer": 13.7,
+   "izq": 2.7,
+   "der": 2.7,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 223,
+   "bordeDer": 86.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 17.5
+    }
+   ],
+   "pill": [
+    239,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "tinta-es-414-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 9.4,
+   "cajaDer": 9.2,
+   "izq": -1.6,
+   "der": -1.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 303.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 21.9
+    }
+   ],
+   "pill": [
+    320,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "tinta-es-430-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 26.5,
+   "cajaDer": 26.5,
+   "izq": 15.5,
+   "der": 15.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 315.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 24
+    }
+   ],
+   "pill": [
+    22,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "tinta-es-430-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 16,
+   "cajaDer": 16.2,
+   "izq": 7.3,
+   "der": 7.5,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 90.5,
+   "bordeDer": 231,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 34.4
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    107,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "tinta-es-430-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 15.7,
+   "cajaDer": 15.7,
+   "izq": 4.7,
+   "der": 4.7,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 231,
+   "bordeDer": 90.5,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 19.5
+    }
+   ],
+   "pill": [
+    247,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "tinta-es-430-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 11.4,
+   "cajaDer": 11.2,
+   "izq": 0.4,
+   "der": 0.2,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 315.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 23.9
+    }
+   ],
+   "pill": [
+    332,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "tinta-es-440-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 27.7,
+   "cajaDer": 27.8,
+   "izq": 16.7,
+   "der": 16.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 323,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 25.3
+    }
+   ],
+   "pill": [
+    22,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "tinta-es-440-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 17.2,
+   "cajaDer": 17.4,
+   "izq": 8.5,
+   "der": 8.7,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 93,
+   "bordeDer": 236,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 35.7
+    },
+    {
+     "quien": "Anotar",
+     "px": 8
+    }
+   ],
+   "pill": [
+    109,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "tinta-es-440-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 17,
+   "cajaDer": 16.9,
+   "izq": 5.9,
+   "der": 5.9,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 236,
+   "bordeDer": 93,
+   "vecinos": [
+    {
+     "quien": "Anotar",
+     "px": 8
+    },
+    {
+     "quien": "Progreso",
+     "px": 20.8
+    }
+   ],
+   "pill": [
+    252,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "tinta-es-440-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 12.6,
+   "cajaDer": 12.5,
+   "izq": 1.6,
+   "der": 1.4,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 323,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 25.2
+    }
+   ],
+   "pill": [
+    339,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "tinta-en-320-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 7.6,
+   "cajaDer": 7.6,
+   "izq": -1.4,
+   "der": -1.4,
+   "radio": 25,
+   "metido": 9,
+   "bordeIzq": 6,
+   "bordeDer": 247.3,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 15.8
+    }
+   ],
+   "pill": [
+    14,
+    51
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "tinta-en-320-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 7.7,
+   "cajaDer": 7.9,
+   "izq": 0.8,
+   "der": 1,
+   "radio": 25,
+   "metido": 6.9,
+   "bordeIzq": 64.7,
+   "bordeDer": 188.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 15.6
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    73,
+    51
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "tinta-en-320-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 5.4,
+   "cajaDer": 5.4,
+   "izq": -3.6,
+   "der": -3.6,
+   "radio": 25,
+   "metido": 9,
+   "bordeIzq": 179.5,
+   "bordeDer": 73.8,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 12
+    }
+   ],
+   "pill": [
+    187,
+    51
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "tinta-en-320-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 4,
+   "cajaDer": 4.2,
+   "izq": -7,
+   "der": -6.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 237.9,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 13.4
+    }
+   ],
+   "pill": [
+    246,
+    60
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "tinta-en-360-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 11.6,
+   "cajaDer": 11.6,
+   "izq": 0.6,
+   "der": 0.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 263.3,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 19.8
+    }
+   ],
+   "pill": [
+    22,
+    59
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "tinta-en-360-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 11.7,
+   "cajaDer": 11.9,
+   "izq": 3,
+   "der": 3.2,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 72.7,
+   "bordeDer": 196.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 19.6
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    89,
+    59
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "tinta-en-360-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 9.4,
+   "cajaDer": 9.4,
+   "izq": -1.7,
+   "der": -1.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 195.5,
+   "bordeDer": 73.8,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 12
+    }
+   ],
+   "pill": [
+    211,
+    59
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "tinta-en-360-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 4,
+   "cajaDer": 4.2,
+   "izq": -7,
+   "der": -6.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 261.9,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 17.4
+    }
+   ],
+   "pill": [
+    278,
+    60
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "tinta-en-375-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 13.6,
+   "cajaDer": 13.6,
+   "izq": 2.6,
+   "der": 2.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 274.3,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 21.8
+    }
+   ],
+   "pill": [
+    22,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "tinta-en-375-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 13.7,
+   "cajaDer": 13.9,
+   "izq": 5,
+   "der": 5.2,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 76.8,
+   "bordeDer": 203.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 21.6
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    93,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "tinta-en-375-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 11.4,
+   "cajaDer": 11.4,
+   "izq": 0.3,
+   "der": 0.4,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 203.5,
+   "bordeDer": 76.8,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 13.5
+    }
+   ],
+   "pill": [
+    220,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "tinta-en-375-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 5.3,
+   "cajaDer": 5.5,
+   "izq": -5.7,
+   "der": -5.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 274.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 19.4
+    }
+   ],
+   "pill": [
+    290,
+    63
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "tinta-en-390-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 15.5,
+   "cajaDer": 15.5,
+   "izq": 4.5,
+   "der": 4.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 285.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 23.7
+    }
+   ],
+   "pill": [
+    22,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "tinta-en-390-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 15.6,
+   "cajaDer": 15.8,
+   "izq": 6.9,
+   "der": 7.1,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 80.5,
+   "bordeDer": 211,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 23.5
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    97,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "tinta-en-390-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 13.2,
+   "cajaDer": 13.3,
+   "izq": 2.2,
+   "der": 2.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 211,
+   "bordeDer": 80.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 15.4
+    }
+   ],
+   "pill": [
+    227,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "tinta-en-390-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 7.2,
+   "cajaDer": 7.4,
+   "izq": -3.8,
+   "der": -3.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 285.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 21.3
+    }
+   ],
+   "pill": [
+    302,
+    67
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "tinta-en-393-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 15.8,
+   "cajaDer": 15.9,
+   "izq": 4.8,
+   "der": 4.9,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 287.8,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 24
+    }
+   ],
+   "pill": [
+    22,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "tinta-en-393-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 16,
+   "cajaDer": 16.2,
+   "izq": 7.3,
+   "der": 7.5,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 81.3,
+   "bordeDer": 212.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 23.9
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    97,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "tinta-en-393-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 13.6,
+   "cajaDer": 13.6,
+   "izq": 2.6,
+   "der": 2.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 212.5,
+   "bordeDer": 81.3,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 15.7
+    }
+   ],
+   "pill": [
+    229,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "tinta-en-393-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 7.6,
+   "cajaDer": 7.8,
+   "izq": -3.4,
+   "der": -3.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 287.8,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 21.7
+    }
+   ],
+   "pill": [
+    304,
+    67
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "tinta-en-402-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 17,
+   "cajaDer": 17,
+   "izq": 6,
+   "der": 6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 294.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 25.2
+    }
+   ],
+   "pill": [
+    22,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "tinta-en-402-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 17.1,
+   "cajaDer": 17.3,
+   "izq": 8.4,
+   "der": 8.6,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 83.5,
+   "bordeDer": 217,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 25
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    100,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "tinta-en-402-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 14.7,
+   "cajaDer": 14.8,
+   "izq": 3.7,
+   "der": 3.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 217,
+   "bordeDer": 83.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 16.9
+    }
+   ],
+   "pill": [
+    233,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "tinta-en-402-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 8.7,
+   "cajaDer": 8.9,
+   "izq": -2.3,
+   "der": -2.1,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 294.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 22.8
+    }
+   ],
+   "pill": [
+    311,
+    70
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "tinta-en-414-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 18.5,
+   "cajaDer": 18.5,
+   "izq": 7.5,
+   "der": 7.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 303.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 26.7
+    }
+   ],
+   "pill": [
+    22,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "tinta-en-414-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 18.6,
+   "cajaDer": 18.8,
+   "izq": 9.9,
+   "der": 10.1,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 86.5,
+   "bordeDer": 223,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 26.5
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    103,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "tinta-en-414-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 16.2,
+   "cajaDer": 16.3,
+   "izq": 5.2,
+   "der": 5.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 223,
+   "bordeDer": 86.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 18.4
+    }
+   ],
+   "pill": [
+    239,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "tinta-en-414-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 10.2,
+   "cajaDer": 10.4,
+   "izq": -0.8,
+   "der": -0.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 303.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 24.3
+    }
+   ],
+   "pill": [
+    320,
+    73
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "tinta-en-430-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 20.5,
+   "cajaDer": 20.5,
+   "izq": 9.5,
+   "der": 9.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 315.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 28.7
+    }
+   ],
+   "pill": [
+    22,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "tinta-en-430-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 20.6,
+   "cajaDer": 20.8,
+   "izq": 11.9,
+   "der": 12.1,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 90.5,
+   "bordeDer": 231,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 28.5
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    107,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "tinta-en-430-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 18.2,
+   "cajaDer": 18.3,
+   "izq": 7.2,
+   "der": 7.3,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 231,
+   "bordeDer": 90.5,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 20.4
+    }
+   ],
+   "pill": [
+    247,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "tinta-en-430-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 12.2,
+   "cajaDer": 12.4,
+   "izq": 1.2,
+   "der": 1.4,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 315.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 26.3
+    }
+   ],
+   "pill": [
+    332,
+    77
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "tinta-en-440-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 21.7,
+   "cajaDer": 21.8,
+   "izq": 10.7,
+   "der": 10.8,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 6,
+   "bordeDer": 323,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 29.9
+    }
+   ],
+   "pill": [
+    22,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "tinta-en-440-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 21.8,
+   "cajaDer": 22,
+   "izq": 13.1,
+   "der": 13.3,
+   "radio": 29,
+   "metido": 8.7,
+   "bordeIzq": 93,
+   "bordeDer": 236,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 29.7
+    },
+    {
+     "quien": "Log",
+     "px": 8
+    }
+   ],
+   "pill": [
+    109,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "tinta-en-440-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 19.5,
+   "cajaDer": 19.5,
+   "izq": 8.5,
+   "der": 8.5,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 236,
+   "bordeDer": 93,
+   "vecinos": [
+    {
+     "quien": "Log",
+     "px": 8
+    },
+    {
+     "quien": "Progress",
+     "px": 21.6
+    }
+   ],
+   "pill": [
+    252,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "tinta-en-440-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 13.5,
+   "cajaDer": 13.6,
+   "izq": 2.5,
+   "der": 2.6,
+   "radio": 29,
+   "metido": 11,
+   "bordeIzq": 323,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 27.6
+    }
+   ],
+   "pill": [
+    339,
+    79
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "v1-es-320-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 23.2,
+   "cajaDer": 23.3,
+   "izq": 14.2,
+   "der": 14.2,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 228,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 16.8
+    }
+   ],
+   "pill": [
+    14,
+    70
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "v1-es-320-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 12.7,
+   "cajaDer": 12.9,
+   "izq": 5.8,
+   "der": 6,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 80,
+   "bordeDer": 154,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 27.2
+    },
+    {
+     "quien": "¢ Tu plata",
+     "px": 16.7
+    }
+   ],
+   "pill": [
+    88,
+    70
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "v1-es-320-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 12.5,
+   "cajaDer": 12.4,
+   "izq": 3.4,
+   "der": 3.3,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 154,
+   "bordeDer": 80,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 16.9
+    },
+    {
+     "quien": "Progreso",
+     "px": 12.3
+    }
+   ],
+   "pill": [
+    162,
+    70
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "v1-es-320-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 8.1,
+   "cajaDer": 8,
+   "izq": -0.9,
+   "der": -1.1,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 228,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 16.7
+    }
+   ],
+   "pill": [
+    236,
+    70
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "v1-es-360-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 26.2,
+   "cajaDer": 26.3,
+   "izq": 17.2,
+   "der": 17.2,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 246,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 19.8
+    }
+   ],
+   "pill": [
+    22,
+    76
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "v1-es-360-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 15.7,
+   "cajaDer": 15.9,
+   "izq": 8.8,
+   "der": 9,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 86,
+   "bordeDer": 166,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 30.2
+    },
+    {
+     "quien": "¢ Tu plata",
+     "px": 19.7
+    }
+   ],
+   "pill": [
+    102,
+    76
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "v1-es-360-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 15.5,
+   "cajaDer": 15.4,
+   "izq": 6.4,
+   "der": 6.3,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 166,
+   "bordeDer": 86,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 19.9
+    },
+    {
+     "quien": "Progreso",
+     "px": 15.3
+    }
+   ],
+   "pill": [
+    182,
+    76
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "v1-es-360-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 11.1,
+   "cajaDer": 11,
+   "izq": 2.1,
+   "der": 1.9,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 246,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 19.7
+    }
+   ],
+   "pill": [
+    262,
+    76
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "v1-es-375-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 28.1,
+   "cajaDer": 28.1,
+   "izq": 19,
+   "der": 19.1,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 257.3,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 21.7
+    }
+   ],
+   "pill": [
+    22,
+    80
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "v1-es-375-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 17.6,
+   "cajaDer": 17.8,
+   "izq": 10.6,
+   "der": 10.8,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 89.8,
+   "bordeDer": 173.5,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 32
+    },
+    {
+     "quien": "¢ Tu plata",
+     "px": 21.6
+    }
+   ],
+   "pill": [
+    106,
+    80
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "v1-es-375-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 17.3,
+   "cajaDer": 17.3,
+   "izq": 8.3,
+   "der": 8.2,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 173.5,
+   "bordeDer": 89.8,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 21.8
+    },
+    {
+     "quien": "Progreso",
+     "px": 17.1
+    }
+   ],
+   "pill": [
+    190,
+    80
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "v1-es-375-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 13,
+   "cajaDer": 12.8,
+   "izq": 3.9,
+   "der": 3.8,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 257.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 21.5
+    }
+   ],
+   "pill": [
+    273,
+    80
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "v1-es-390-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 30,
+   "cajaDer": 30,
+   "izq": 20.9,
+   "der": 21,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 268.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 23.5
+    }
+   ],
+   "pill": [
+    22,
+    84
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "v1-es-390-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 19.5,
+   "cajaDer": 19.7,
+   "izq": 12.5,
+   "der": 12.7,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 93.5,
+   "bordeDer": 181,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 33.9
+    },
+    {
+     "quien": "¢ Tu plata",
+     "px": 23.5
+    }
+   ],
+   "pill": [
+    110,
+    84
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "v1-es-390-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 19.2,
+   "cajaDer": 19.2,
+   "izq": 10.1,
+   "der": 10.1,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 181,
+   "bordeDer": 93.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 23.7
+    },
+    {
+     "quien": "Progreso",
+     "px": 19
+    }
+   ],
+   "pill": [
+    197,
+    84
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "v1-es-390-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 14.9,
+   "cajaDer": 14.7,
+   "izq": 5.8,
+   "der": 5.6,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 268.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 23.4
+    }
+   ],
+   "pill": [
+    285,
+    84
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "v1-es-393-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 30.4,
+   "cajaDer": 30.4,
+   "izq": 21.3,
+   "der": 21.3,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 270.8,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 23.9
+    }
+   ],
+   "pill": [
+    22,
+    84
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "v1-es-393-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 19.9,
+   "cajaDer": 20,
+   "izq": 12.9,
+   "der": 13.1,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 94.3,
+   "bordeDer": 182.5,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 34.3
+    },
+    {
+     "quien": "¢ Tu plata",
+     "px": 23.8
+    }
+   ],
+   "pill": [
+    110,
+    84
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "v1-es-393-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 19.6,
+   "cajaDer": 19.5,
+   "izq": 10.5,
+   "der": 10.5,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 182.5,
+   "bordeDer": 94.3,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 24.1
+    },
+    {
+     "quien": "Progreso",
+     "px": 19.4
+    }
+   ],
+   "pill": [
+    199,
+    84
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "v1-es-393-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 15.3,
+   "cajaDer": 15.1,
+   "izq": 6.2,
+   "der": 6,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 270.8,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 23.8
+    }
+   ],
+   "pill": [
+    287,
+    84
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "v1-es-402-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 31.5,
+   "cajaDer": 31.5,
+   "izq": 22.4,
+   "der": 22.5,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 277.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 25
+    }
+   ],
+   "pill": [
+    22,
+    87
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "v1-es-402-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 21,
+   "cajaDer": 21.2,
+   "izq": 14,
+   "der": 14.2,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 96.5,
+   "bordeDer": 187,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 35.4
+    },
+    {
+     "quien": "¢ Tu plata",
+     "px": 25
+    }
+   ],
+   "pill": [
+    113,
+    87
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "v1-es-402-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 20.7,
+   "cajaDer": 20.7,
+   "izq": 11.6,
+   "der": 11.6,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 187,
+   "bordeDer": 96.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 25.2
+    },
+    {
+     "quien": "Progreso",
+     "px": 20.5
+    }
+   ],
+   "pill": [
+    203,
+    87
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "v1-es-402-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 16.4,
+   "cajaDer": 16.2,
+   "izq": 7.3,
+   "der": 7.1,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 277.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 24.9
+    }
+   ],
+   "pill": [
+    294,
+    87
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "v1-es-414-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 33,
+   "cajaDer": 33,
+   "izq": 23.9,
+   "der": 24,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 286.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 26.5
+    }
+   ],
+   "pill": [
+    22,
+    90
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "v1-es-414-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 22.5,
+   "cajaDer": 22.7,
+   "izq": 15.5,
+   "der": 15.7,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 99.5,
+   "bordeDer": 193,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 36.9
+    },
+    {
+     "quien": "¢ Tu plata",
+     "px": 26.5
+    }
+   ],
+   "pill": [
+    116,
+    90
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "v1-es-414-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 22.2,
+   "cajaDer": 22.2,
+   "izq": 13.1,
+   "der": 13.1,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 193,
+   "bordeDer": 99.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 26.7
+    },
+    {
+     "quien": "Progreso",
+     "px": 22
+    }
+   ],
+   "pill": [
+    209,
+    90
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "v1-es-414-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 17.9,
+   "cajaDer": 17.7,
+   "izq": 8.8,
+   "der": 8.6,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 286.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 26.4
+    }
+   ],
+   "pill": [
+    303,
+    90
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "v1-es-430-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 35,
+   "cajaDer": 35,
+   "izq": 25.9,
+   "der": 26,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 298.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 28.5
+    }
+   ],
+   "pill": [
+    22,
+    94
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "v1-es-430-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 24.5,
+   "cajaDer": 24.7,
+   "izq": 17.5,
+   "der": 17.7,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 103.5,
+   "bordeDer": 201,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 38.9
+    },
+    {
+     "quien": "¢ Tu plata",
+     "px": 28.5
+    }
+   ],
+   "pill": [
+    120,
+    94
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "v1-es-430-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 24.2,
+   "cajaDer": 24.2,
+   "izq": 15.1,
+   "der": 15.1,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 201,
+   "bordeDer": 103.5,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 28.7
+    },
+    {
+     "quien": "Progreso",
+     "px": 24
+    }
+   ],
+   "pill": [
+    217,
+    94
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "v1-es-430-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 19.9,
+   "cajaDer": 19.7,
+   "izq": 10.8,
+   "der": 10.6,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 298.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 28.4
+    }
+   ],
+   "pill": [
+    315,
+    94
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "v1-es-440-hoy": {
+   "pestana": "Hoy",
+   "cajaIzq": 36.2,
+   "cajaDer": 36.3,
+   "izq": 27.2,
+   "der": 27.2,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 306,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 29.8
+    }
+   ],
+   "pill": [
+    22,
+    96
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "v1-es-440-deudas": {
+   "pestana": "Deudas",
+   "cajaIzq": 25.7,
+   "cajaDer": 25.9,
+   "izq": 18.8,
+   "der": 19,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 106,
+   "bordeDer": 206,
+   "vecinos": [
+    {
+     "quien": "Hoy",
+     "px": 40.2
+    },
+    {
+     "quien": "¢ Tu plata",
+     "px": 29.7
+    }
+   ],
+   "pill": [
+    122,
+    96
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "v1-es-440-tu-plata": {
+   "pestana": "¢ Tu plata",
+   "cajaIzq": 25.5,
+   "cajaDer": 25.4,
+   "izq": 16.4,
+   "der": 16.3,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 206,
+   "bordeDer": 106,
+   "vecinos": [
+    {
+     "quien": "Deudas",
+     "px": 29.9
+    },
+    {
+     "quien": "Progreso",
+     "px": 25.3
+    }
+   ],
+   "pill": [
+    222,
+    96
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "v1-es-440-progreso": {
+   "pestana": "Progreso",
+   "cajaIzq": 21.1,
+   "cajaDer": 21,
+   "izq": 12.1,
+   "der": 11.9,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 306,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Tu plata",
+     "px": 29.7
+    }
+   ],
+   "pill": [
+    322,
+    96
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "v1-en-320-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 17.2,
+   "cajaDer": 17.3,
+   "izq": 8.2,
+   "der": 8.2,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 228,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 21.4
+    }
+   ],
+   "pill": [
+    14,
+    70
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "v1-en-320-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 17.3,
+   "cajaDer": 17.5,
+   "izq": 10.4,
+   "der": 10.6,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 80,
+   "bordeDer": 154,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 21.2
+    },
+    {
+     "quien": "¢ Money",
+     "px": 19.2
+    }
+   ],
+   "pill": [
+    88,
+    70
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "v1-en-320-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 15,
+   "cajaDer": 15,
+   "izq": 5.9,
+   "der": 6,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 154,
+   "bordeDer": 80,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 21.6
+    },
+    {
+     "quien": "Progress",
+     "px": 13.1
+    }
+   ],
+   "pill": [
+    162,
+    70
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "v1-en-320-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 9,
+   "cajaDer": 9.1,
+   "izq": -0.1,
+   "der": 0.1,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 228,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 19.1
+    }
+   ],
+   "pill": [
+    236,
+    70
+   ],
+   "barra": [
+    8,
+    304
+   ]
+  },
+  "v1-en-360-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 20.2,
+   "cajaDer": 20.3,
+   "izq": 11.2,
+   "der": 11.2,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 246,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 24.4
+    }
+   ],
+   "pill": [
+    22,
+    76
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "v1-en-360-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 20.3,
+   "cajaDer": 20.5,
+   "izq": 13.4,
+   "der": 13.6,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 86,
+   "bordeDer": 166,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 24.2
+    },
+    {
+     "quien": "¢ Money",
+     "px": 22.2
+    }
+   ],
+   "pill": [
+    102,
+    76
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "v1-en-360-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 18,
+   "cajaDer": 18,
+   "izq": 8.9,
+   "der": 9,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 166,
+   "bordeDer": 86,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 24.6
+    },
+    {
+     "quien": "Progress",
+     "px": 16.1
+    }
+   ],
+   "pill": [
+    182,
+    76
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "v1-en-360-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 12,
+   "cajaDer": 12.1,
+   "izq": 2.9,
+   "der": 3.1,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 246,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 22.1
+    }
+   ],
+   "pill": [
+    262,
+    76
+   ],
+   "barra": [
+    16,
+    328
+   ]
+  },
+  "v1-en-375-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 22.1,
+   "cajaDer": 22.1,
+   "izq": 13,
+   "der": 13.1,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 257.3,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 26.3
+    }
+   ],
+   "pill": [
+    22,
+    80
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "v1-en-375-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 22.2,
+   "cajaDer": 22.4,
+   "izq": 15.3,
+   "der": 15.5,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 89.8,
+   "bordeDer": 173.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 26.1
+    },
+    {
+     "quien": "¢ Money",
+     "px": 24.1
+    }
+   ],
+   "pill": [
+    106,
+    80
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "v1-en-375-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 19.9,
+   "cajaDer": 19.9,
+   "izq": 10.8,
+   "der": 10.8,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 173.5,
+   "bordeDer": 89.8,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 26.4
+    },
+    {
+     "quien": "Progress",
+     "px": 18
+    }
+   ],
+   "pill": [
+    190,
+    80
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "v1-en-375-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 13.8,
+   "cajaDer": 14,
+   "izq": 4.8,
+   "der": 4.9,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 257.3,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 23.9
+    }
+   ],
+   "pill": [
+    273,
+    80
+   ],
+   "barra": [
+    16,
+    343
+   ]
+  },
+  "v1-en-390-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 24,
+   "cajaDer": 24,
+   "izq": 14.9,
+   "der": 14.9,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 268.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 28.2
+    }
+   ],
+   "pill": [
+    22,
+    84
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "v1-en-390-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 24.1,
+   "cajaDer": 24.3,
+   "izq": 17.1,
+   "der": 17.3,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 93.5,
+   "bordeDer": 181,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 28
+    },
+    {
+     "quien": "¢ Money",
+     "px": 26
+    }
+   ],
+   "pill": [
+    110,
+    84
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "v1-en-390-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 21.7,
+   "cajaDer": 21.8,
+   "izq": 12.7,
+   "der": 12.7,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 181,
+   "bordeDer": 93.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 28.3
+    },
+    {
+     "quien": "Progress",
+     "px": 19.9
+    }
+   ],
+   "pill": [
+    197,
+    84
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "v1-en-390-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 15.7,
+   "cajaDer": 15.9,
+   "izq": 6.6,
+   "der": 6.8,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 268.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 25.8
+    }
+   ],
+   "pill": [
+    285,
+    84
+   ],
+   "barra": [
+    16,
+    358
+   ]
+  },
+  "v1-en-393-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 24.3,
+   "cajaDer": 24.4,
+   "izq": 15.3,
+   "der": 15.3,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 270.8,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 28.5
+    }
+   ],
+   "pill": [
+    22,
+    84
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "v1-en-393-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 24.5,
+   "cajaDer": 24.7,
+   "izq": 17.5,
+   "der": 17.7,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 94.3,
+   "bordeDer": 182.5,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 28.4
+    },
+    {
+     "quien": "¢ Money",
+     "px": 26.3
+    }
+   ],
+   "pill": [
+    110,
+    84
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "v1-en-393-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 22.1,
+   "cajaDer": 22.1,
+   "izq": 13,
+   "der": 13.1,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 182.5,
+   "bordeDer": 94.3,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 28.7
+    },
+    {
+     "quien": "Progress",
+     "px": 20.2
+    }
+   ],
+   "pill": [
+    199,
+    84
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "v1-en-393-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 16.1,
+   "cajaDer": 16.3,
+   "izq": 7,
+   "der": 7.2,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 270.8,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 26.2
+    }
+   ],
+   "pill": [
+    287,
+    84
+   ],
+   "barra": [
+    16,
+    361
+   ]
+  },
+  "v1-en-402-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 25.5,
+   "cajaDer": 25.5,
+   "izq": 16.4,
+   "der": 16.4,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 277.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 29.7
+    }
+   ],
+   "pill": [
+    22,
+    87
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "v1-en-402-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 25.6,
+   "cajaDer": 25.8,
+   "izq": 18.6,
+   "der": 18.8,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 96.5,
+   "bordeDer": 187,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 29.5
+    },
+    {
+     "quien": "¢ Money",
+     "px": 27.5
+    }
+   ],
+   "pill": [
+    113,
+    87
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "v1-en-402-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 23.2,
+   "cajaDer": 23.3,
+   "izq": 14.2,
+   "der": 14.2,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 187,
+   "bordeDer": 96.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 29.8
+    },
+    {
+     "quien": "Progress",
+     "px": 21.4
+    }
+   ],
+   "pill": [
+    203,
+    87
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "v1-en-402-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 17.2,
+   "cajaDer": 17.4,
+   "izq": 8.1,
+   "der": 8.3,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 277.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 27.3
+    }
+   ],
+   "pill": [
+    294,
+    87
+   ],
+   "barra": [
+    16,
+    370
+   ]
+  },
+  "v1-en-414-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 27,
+   "cajaDer": 27,
+   "izq": 17.9,
+   "der": 17.9,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 286.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 31.2
+    }
+   ],
+   "pill": [
+    22,
+    90
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "v1-en-414-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 27.1,
+   "cajaDer": 27.3,
+   "izq": 20.1,
+   "der": 20.3,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 99.5,
+   "bordeDer": 193,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 31
+    },
+    {
+     "quien": "¢ Money",
+     "px": 29
+    }
+   ],
+   "pill": [
+    116,
+    90
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "v1-en-414-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 24.7,
+   "cajaDer": 24.8,
+   "izq": 15.7,
+   "der": 15.7,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 193,
+   "bordeDer": 99.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 31.3
+    },
+    {
+     "quien": "Progress",
+     "px": 22.9
+    }
+   ],
+   "pill": [
+    209,
+    90
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "v1-en-414-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 18.7,
+   "cajaDer": 18.9,
+   "izq": 9.6,
+   "der": 9.8,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 286.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 28.8
+    }
+   ],
+   "pill": [
+    303,
+    90
+   ],
+   "barra": [
+    16,
+    382
+   ]
+  },
+  "v1-en-430-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 29,
+   "cajaDer": 29,
+   "izq": 19.9,
+   "der": 19.9,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 298.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 33.2
+    }
+   ],
+   "pill": [
+    22,
+    94
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "v1-en-430-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 29.1,
+   "cajaDer": 29.3,
+   "izq": 22.1,
+   "der": 22.3,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 103.5,
+   "bordeDer": 201,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 33
+    },
+    {
+     "quien": "¢ Money",
+     "px": 31
+    }
+   ],
+   "pill": [
+    120,
+    94
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "v1-en-430-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 26.7,
+   "cajaDer": 26.8,
+   "izq": 17.7,
+   "der": 17.7,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 201,
+   "bordeDer": 103.5,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 33.3
+    },
+    {
+     "quien": "Progress",
+     "px": 24.9
+    }
+   ],
+   "pill": [
+    217,
+    94
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "v1-en-430-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 20.7,
+   "cajaDer": 20.9,
+   "izq": 11.6,
+   "der": 11.8,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 298.5,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 30.8
+    }
+   ],
+   "pill": [
+    315,
+    94
+   ],
+   "barra": [
+    16,
+    398
+   ]
+  },
+  "v1-en-440-hoy": {
+   "pestana": "Today",
+   "cajaIzq": 30.2,
+   "cajaDer": 30.3,
+   "izq": 21.2,
+   "der": 21.2,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 6,
+   "bordeDer": 306,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 34.4
+    }
+   ],
+   "pill": [
+    22,
+    96
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "v1-en-440-deudas": {
+   "pestana": "Debts",
+   "cajaIzq": 30.3,
+   "cajaDer": 30.5,
+   "izq": 23.4,
+   "der": 23.6,
+   "radio": 26,
+   "metido": 7,
+   "bordeIzq": 106,
+   "bordeDer": 206,
+   "vecinos": [
+    {
+     "quien": "Today",
+     "px": 34.2
+    },
+    {
+     "quien": "¢ Money",
+     "px": 32.2
+    }
+   ],
+   "pill": [
+    122,
+    96
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "v1-en-440-tu-plata": {
+   "pestana": "¢ Money",
+   "cajaIzq": 28,
+   "cajaDer": 28,
+   "izq": 18.9,
+   "der": 19,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 206,
+   "bordeDer": 106,
+   "vecinos": [
+    {
+     "quien": "Debts",
+     "px": 34.6
+    },
+    {
+     "quien": "Progress",
+     "px": 26.1
+    }
+   ],
+   "pill": [
+    222,
+    96
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  },
+  "v1-en-440-progreso": {
+   "pestana": "Progress",
+   "cajaIzq": 22,
+   "cajaDer": 22.1,
+   "izq": 12.9,
+   "der": 13.1,
+   "radio": 26,
+   "metido": 9.1,
+   "bordeIzq": 306,
+   "bordeDer": 6,
+   "vecinos": [
+    {
+     "quien": "¢ Money",
+     "px": 32.1
+    }
+   ],
+   "pill": [
+    322,
+    96
+   ],
+   "barra": [
+    16,
+    408
+   ]
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "hoja": "queres-ahorrar",
+ "nombre": "¿Querés ahorrar? Acá te ayudo",
+ "ancho": 440,
+ "tema": "dia",
+ "cajas": {
+  "app": {
+   "recorte": {
+    "x": 0,
+    "y": 352.1,
+    "width": 440,
+    "height": 603.9
+   },
+   "hojaEntera": {
+    "top": 352.1,
+    "alto": 603.9
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 329,
+    "y": 26,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/700"
+   },
+   "primeroQueImporta": {
+    "id": "cahRows",
+    "desdeArriba": 102
+   }
+  },
+  "sin-dibujo": {
+   "recorte": {
+    "x": 0,
+    "y": 294.6,
+    "width": 440,
+    "height": 661.4
+   },
+   "hojaEntera": {
+    "top": 294.6,
+    "alto": 661.4
+   },
+   "cortadaAbajo": false,
+   "dibujo": null,
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/600"
+   },
+   "primeroQueImporta": {
+    "id": "cahRows",
+    "desdeArriba": 99
+   }
+  },
+  "al-lado": {
+   "recorte": {
+    "x": 0,
+    "y": 266.6,
+    "width": 440,
+    "height": 689.4
+   },
+   "hojaEntera": {
+    "top": 266.6,
+    "alto": 689.4
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 352,
+    "y": 27,
+    "w": 64,
+    "h": 48
+   },
+   "titulo": {
+    "lineas": 2,
+    "letra": "22px/600"
+   },
+   "primeroQueImporta": {
+    "id": "cahRows",
+    "desdeArriba": 127
+   }
+  }
+ }
+}

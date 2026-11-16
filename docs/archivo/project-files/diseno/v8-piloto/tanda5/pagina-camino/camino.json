@@ -1,0 +1,76 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-camino/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-camino/herramientas/accesos-vidrio.html",
+ "salida": "el-camino-dos-decisiones.html",
+ "title": "El camino: dos decisiones",
+ "h1": "El camino: dos cosas por decidir",
+ "intro": [
+  "Escogiste «El camino a casa». Antes de construirlo faltan dos decisiones tuyas.",
+  "La primera la encontré después de tu voto. Debí mostrártela antes."
+ ],
+ "secciones": [
+  {
+   "h": "1. ¿En qué orden van las paradas?",
+   "p": "El camino que votaste pone primero la deuda que recibe lo de más. «Tu lista» de Progreso pone primero la que termina antes. A veces no es la misma.",
+   "imgs": [
+    [
+     "c-orden.png",
+     "Tres pantallas con las mismas tres deudas. A la izquierda, «Tu lista» de Progreso como está hoy: 1 Préstamo de la asociación, en 11 meses; 2 Tarjeta, en 1 año y 4 meses; 3 Carro, en 2 años y 1 mes. En el centro, el bloque «Tu plan» con el camino como lo votaste, primero la que recibe lo de más: Tarjeta resaltada, Carro, Préstamo de la asociación, la marca con «Terminás todo en unos 25 meses» y debajo los botones «La más pequeña primero» y «La más cara primero», este último escogido. A la derecha, el mismo bloque con primero la que termina antes: Préstamo de la asociación, Tarjeta resaltada, Carro",
+     "n"
+    ],
+    [
+     "c-orden-noche.png",
+     "Las dos formas del camino de noche, sobre fondo oscuro: a la izquierda Tarjeta, Carro, Préstamo de la asociación; a la derecha Préstamo de la asociación, Tarjeta, Carro",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Ejemplo: tres deudas, con «La más cara primero». Lo de más (₡40,000) va a la Tarjeta. Pero el Préstamo de la asociación termina antes, en 11 meses, con su propia cuota.",
+    "Con lo que votaste, ese préstamo sale de último en Deudas y de primero en Progreso.",
+    "Qué tan seguido pasa. En los 7 ejemplos de la app: con «La más pequeña primero», nunca; con «La más cara primero», en 2. En 400 casos inventados al azar, el orden cambia en 141 y la primera parada en 40. No son personas reales.",
+    "Recomiendo dejarlo como lo votaste. Deudas es el plan: el orden sigue a los botones «Cuál va primero», que están ahí mismo. Es el mismo orden de «¿Y si…?» y de «Me cayó plata extra». Progreso es el calendario: dice cuándo termina cada una.",
+    "Primero pensé lo contrario. Quien revisó me hizo ver esto: si la primera parada no es la que escogiste atacar, la pantalla contradice a su propio botón.",
+    "En contra de dejarlo: quien lea el camino como tiempo va a creer que la última parada termina de último. En el ejemplo no es así.",
+    "Si escogés «primero la que termina antes», cambia una frase que ya viste («van en el orden en que el plan las ataca») y falta medir casos raros: empates, compras a cuotas y deudas ya pagadas."
+   ]
+  },
+  {
+   "h": "2. ¿Se pliega con muchas deudas?",
+   "p": "Con más de 5 deudas, el camino muestra hasta la parada resaltada y las dos que siguen. Las demás quedan detrás de una fila que las abre ahí mismo.",
+   "imgs": [
+    [
+     "c-plegado.png",
+     "El bloque «Tu plan» con ocho deudas. A la izquierda el camino entero: ocho paradas y la marca al final. A la derecha plegado: tres paradas, una fila «Ver las otras 5» con tres puntos chicos sobre la línea, y la marca con «Terminás todo en unos 45 meses»",
+     "n"
+    ],
+    [
+     "c-plegado-mas.png",
+     "El camino plegado de noche, sobre fondo oscuro, y en una pantalla angosta, con los nombres largos en varios renglones",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Frase nueva, necesita tu sí: «Ver las otras 5». En inglés: «See the other 5».",
+    "Con ocho deudas, Deudas pasa de 2,1 a 1,7 pantallas de tu teléfono.",
+    "Los tres puntos chicos sobre la línea son las paradas guardadas. Un toque las abre. Al salir de Deudas y volver, se pliega otra vez.",
+    "Con 5 deudas o menos no se pliega. Tampoco si solo quedaría una guardada.",
+    "Sirve con los dos órdenes de la pregunta 1. Con «primero la que termina antes» la resaltada puede quedar más abajo; entonces se ven más paradas.",
+    "En la página anterior dije «después de la quinta». Propongo tres a la vista porque acorta más.",
+    "Recomiendo plegar. En contra: las deudas guardadas quedan a un toque más."
+   ]
+  },
+  {
+   "h": "Lo que queda",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "La marca del final ya usa el logo nuevo.",
+    "El camino que votaste no cambió con esto: 324 de 324 pantallas sin nada cortado, encimado ni pegado.",
+    "Prueba de las dos formas, en 8 ejemplos y 60 casos al azar: el orden 136 de 136; la parada resaltada 136 de 136; cuándo se pliega 136 de 136; cuántas quedan a la vista 63 de 63; el número de la frase 63 de 63; abrir con un toque 63 de 63. Dos sabotajes hicieron fallar la prueba. La prueba dice que la maqueta sigue la regla; no dice que la regla sea buena.",
+    "Revisión independiente, una pasada. Pidió corregir las cifras de «qué tan seguido», rehacer imágenes que cortaban un número y decir el argumento en contra. Está hecho. No revisó esta versión corregida ni las compras a cuotas.",
+    "Skills: artifact-design y design-critique.",
+    "No comprobado en iPhone ni en Safari."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,751 @@
+{
+ "out": [
+  {
+   "fn": "Por día",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Por día",
+    "k": "perday"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Por día",
+    "k": "perday"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Por día",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Por día",
+    "k": "perday"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Por día",
+    "k": "perday"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Hasta tu día de pago",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Día de pago",
+    "k": "set:pay"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Día de pago",
+    "k": "set:pay"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Hasta tu día de pago",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Día de pago",
+    "k": "set:pay"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Día de pago",
+    "k": "set:pay"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Te llega al mes",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Lo que te llega al mes",
+    "k": "set:sal"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Lo que te llega al mes",
+    "k": "set:sal"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Te llega al mes",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Lo que te llega al mes",
+    "k": "set:sal"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Lo que te llega al mes",
+    "k": "set:sal"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Lo básico (hoja, sin PRO)",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Lo básico",
+    "k": null
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Lo básico",
+    "k": null
+   },
+   "errores": []
+  },
+  {
+   "fn": "Lo básico (hoja, sin PRO)",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Lo básico",
+    "k": null
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Lo básico",
+    "k": null
+   },
+   "errores": []
+  },
+  {
+   "fn": "Lo básico (hoja, sin PRO)",
+   "prop": "mes-en-barra",
+   "via": "barra",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Lo básico",
+    "k": null
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Lo básico",
+    "k": null
+   },
+   "errores": []
+  },
+  {
+   "fn": "Lo que anotaste (sin PRO)",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Lo que anotaste",
+    "k": "bgl:all"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Lo que anotaste",
+    "k": "bgl:all"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Lo que anotaste (sin PRO)",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Lo que anotaste",
+    "k": "bgl:all"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Lo que anotaste",
+    "k": "bgl:all"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Tus deudas",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Pagos de este mes",
+    "k": "month"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Pagos de este mes",
+    "k": "month"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Tus deudas",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Pagos de este mes",
+    "k": "month"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Pagos de este mes",
+    "k": "month"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Tus deudas",
+   "prop": "mes-en-barra",
+   "via": "barra",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Pagos de este mes",
+    "k": "month"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Pagos de este mes",
+    "k": "month"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Ahorro de emergencia",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": false,
+    "pestana": "progress",
+    "arriba": "Tu lista1La próximaTarjetaen 4 meses mar"
+   },
+   "huellaDespues": {
+    "hoja": false,
+    "pestana": "progress",
+    "arriba": "Tu lista1La próximaTarjetaen 4 meses mar"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Ahorro de emergencia",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": false,
+    "pestana": "progress",
+    "arriba": "Tu lista1La próximaTarjetaen 4 meses mar"
+   },
+   "huellaDespues": {
+    "hoja": false,
+    "pestana": "progress",
+    "arriba": "Tu lista1La próximaTarjetaen 4 meses mar"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Ahorro de emergencia",
+   "prop": "mes-en-barra",
+   "via": "barra",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": false,
+    "pestana": "progress",
+    "arriba": "Tu lista1La próximaTarjetaen 4 meses mar"
+   },
+   "huellaDespues": {
+    "hoja": false,
+    "pestana": "progress",
+    "arriba": "Tu lista1La próximaTarjetaen 4 meses mar"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Gastos del año (la lista)",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Gastos del año",
+    "k": "yrlist"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Gastos del año",
+    "k": "yrlist"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Gastos del año (la lista)",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Gastos del año",
+    "k": "yrlist"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Gastos del año",
+    "k": "yrlist"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Gastos del año (la lista)",
+   "prop": "mes-en-barra",
+   "via": "barra",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Gastos del año",
+    "k": "yrlist"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Gastos del año",
+    "k": "yrlist"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Un gasto del año (Marchamo)",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 2,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Marchamo",
+    "k": "yv:y1"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Marchamo",
+    "k": "yv:y1"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Un gasto del año (Marchamo)",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 2,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Marchamo",
+    "k": "yv:y1"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Marchamo",
+    "k": "yv:y1"
+   },
+   "errores": []
+  },
+  {
+   "fn": "+ Agregar un gasto del año",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Gasto del año",
+    "k": null
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Gasto del año",
+    "k": null
+   },
+   "errores": []
+  },
+  {
+   "fn": "+ Agregar un gasto del año",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Gasto del año",
+    "k": null
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Gasto del año",
+    "k": null
+   },
+   "errores": []
+  },
+  {
+   "fn": "Presupuesto por grupo (PRO)",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Presupuesto PRO",
+    "k": "pro"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Presupuesto PRO",
+    "k": "pro"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Presupuesto por grupo (PRO)",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Presupuesto PRO",
+    "k": "pro"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Presupuesto PRO",
+    "k": "pro"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Grupo Comida (PRO)",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Comida",
+    "k": "bg:comida"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Comida",
+    "k": "bg:comida"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Grupo Comida (PRO)",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Comida",
+    "k": "bg:comida"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Comida",
+    "k": "bg:comida"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Grupo Comida (PRO)",
+   "prop": "mes-en-barra",
+   "via": "barra",
+   "antes": 1,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Comida",
+    "k": "bg:comida"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Comida",
+    "k": "bg:comida"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Cambiar montos, colores y emojis (PRO)",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Cuánto va a cada grupo",
+    "k": "bgsplit"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Cuánto va a cada grupo",
+    "k": "bgsplit"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Cambiar montos, colores y emojis (PRO)",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Cuánto va a cada grupo",
+    "k": "bgsplit"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Cuánto va a cada grupo",
+    "k": "bgsplit"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Lo que anotaste (PRO)",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Lo que anotaste",
+    "k": "bgl:all"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Lo que anotaste",
+    "k": "bgl:all"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Lo que anotaste (PRO)",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 2,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Lo que anotaste",
+    "k": "bgl:all"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Lo que anotaste",
+    "k": "bgl:all"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Presupuesto PRO · Activo",
+   "prop": "una-cuenta",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Presupuesto PRO",
+    "k": "pro"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Presupuesto PRO",
+    "k": "pro"
+   },
+   "errores": []
+  },
+  {
+   "fn": "Presupuesto PRO · Activo",
+   "prop": "mes-en-barra",
+   "via": "fila",
+   "antes": 1,
+   "despues": 1,
+   "igual": true,
+   "huellaAntes": {
+    "hoja": true,
+    "titulo": "Presupuesto PRO",
+    "k": "pro"
+   },
+   "huellaDespues": {
+    "hoja": true,
+    "titulo": "Presupuesto PRO",
+    "k": "pro"
+   },
+   "errores": []
+  }
+ ],
+ "regla": [
+  {
+   "prop": "una-cuenta",
+   "grupo": "Casa",
+   "queda": "₡320,000",
+   "debajo": "",
+   "esperado": "",
+   "ok": true
+  },
+  {
+   "prop": "una-cuenta",
+   "grupo": "Comida",
+   "queda": "₡155,000",
+   "debajo": "de ₡200,000",
+   "esperado": "de ₡200,000",
+   "ok": true
+  },
+  {
+   "prop": "una-cuenta",
+   "grupo": "Pasajes o gasolina",
+   "queda": "₡120,000",
+   "debajo": "",
+   "esperado": "",
+   "ok": true
+  },
+  {
+   "prop": "una-cuenta",
+   "grupo": "Familia y salud",
+   "queda": "₡80,000",
+   "debajo": "",
+   "esperado": "",
+   "ok": true
+  },
+  {
+   "prop": "una-cuenta",
+   "grupo": "Gustitos",
+   "queda": "−₡12,000",
+   "debajo": "te pasaste",
+   "esperado": "te pasaste",
+   "ok": true
+  },
+  {
+   "prop": "mes-en-barra",
+   "grupo": "Casa",
+   "queda": "₡320,000",
+   "debajo": "",
+   "esperado": "",
+   "ok": true
+  },
+  {
+   "prop": "mes-en-barra",
+   "grupo": "Comida",
+   "queda": "₡155,000",
+   "debajo": "de ₡200,000",
+   "esperado": "de ₡200,000",
+   "ok": true
+  },
+  {
+   "prop": "mes-en-barra",
+   "grupo": "Pasajes o gasolina",
+   "queda": "₡120,000",
+   "debajo": "",
+   "esperado": "",
+   "ok": true
+  },
+  {
+   "prop": "mes-en-barra",
+   "grupo": "Familia y salud",
+   "queda": "₡80,000",
+   "debajo": "",
+   "esperado": "",
+   "ok": true
+  },
+  {
+   "prop": "mes-en-barra",
+   "grupo": "Gustitos",
+   "queda": "−₡12,000",
+   "debajo": "te pasaste",
+   "esperado": "te pasaste",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/cc/pag2/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "cajas-claras-v8.html",
+ "title": "Cajas claras v8",
+ "h1": "Las cajas claras dentro de las hojas oscuras",
+ "intro": [
+  "Dijiste «Dejarlas oscuras, como aprobé». Con las hojas oscuras de día, varias piezas quedaban claras adentro y no se leían.",
+  "La causa era una sola: dentro de la hoja, de día, esas piezas seguían con sus colores de día. Ahora usan los de noche, que son los hechos para fondo oscuro.",
+  "Cambian colores y tres espacios pequeños. No cambia ningún texto, ninguna cifra ni el orden.",
+  "No trae pregunta: es un arreglo de lo que ya aprobaste. Si algo no te gusta, decímelo."
+ ],
+ "secciones": [
+  {
+   "h": "1 · Cajas con datos",
+   "p": "Están en «Anotar un pago extra», «¿Y si…?», «Cuánto pago al mes» y «Entradas y salidas».",
+   "imgs": [
+    [
+     "p-1-cajita.png",
+     "Cajas «Bajó la deuda» y «Horas a casa» de «Anotar un pago extra». Antes, celestes, con letra que no se leía. Después, oscuras, con letra clara",
+     "n"
+    ],
+    [
+     "p-2-cajita-ysi.png",
+     "Cajas «Terminás antes» y «Menos intereses» de «¿Y si…?». Antes, celestes. Después, oscuras, con letra clara",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "2 · La fila elegida",
+   "p": "En «Pagos de este mes», la deuda que sigue.",
+   "imgs": [
+    [
+     "p-3-fila.png",
+     "Fila «Tarjeta» de «Pagos de este mes». Antes, celeste, y no se leía. Después, oscura con borde claro",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "3 · El botón suave",
+   "p": "«Copiar», «Atrás», «Ahora no».",
+   "imgs": [
+    [
+     "p-4-suave.png",
+     "Botones «Copiar» y «Atrás». Antes, celestes con letra índigo. Después, oscuros con letra índigo claro",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "4 · La opción elegida",
+   "p": "La elegida se distingue de la otra por el relleno y por el borde.",
+   "imgs": [
+    [
+     "p-5-ficha.png",
+     "Fichas «Una vez al mes» (elegida) y «Por quincena». Antes, la elegida celeste. Después, la elegida con relleno azul oscuro y borde índigo claro; la otra, con borde gris",
+     "n"
+    ],
+    [
+     "p-6-tipo.png",
+     "Selector «Tipo» de una deuda. Antes, crema, y «Préstamo» y «Compra a cuotas» no se leían. Después, oscuro, con «Tarjeta» marcada y las otras dos legibles",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "5 · Letras de color",
+   "p": "El verde, el rojo y el índigo de día eran muy oscuros para la hoja oscura. Ahora van en el tono claro que ya tenían de noche.",
+   "imgs": [
+    [
+     "p-7-verde.png",
+     "«Entradas y salidas». Antes, «+₡60,000» en verde oscuro y dos cajas celestes. Después, verde claro y cajas oscuras",
+     "n"
+    ],
+    [
+     "p-8-rojo.png",
+     "«Quitar de mi plan». Antes, rojo oscuro. Después, rojo claro. El botón «Guardar» no cambia",
+     "n"
+    ],
+    [
+     "p-9-album.png",
+     "«0 de 1 mes» en el álbum. Antes, índigo oscuro. Después, índigo claro",
+     "n"
+    ]
+   ],
+   "nota": "La hoja «Entradas y salidas» sigue con más entradas debajo. Por eso las cifras de la imagen no suman."
+  },
+  {
+   "h": "6 · El campo donde estás escribiendo",
+   "p": "El campo enfocado lleva borde índigo claro. La letra de ejemplo dentro del campo ahora se lee.",
+   "imgs": [
+    [
+     "p-10-campo.png",
+     "Hoja «Nueva deuda» con el campo «Nombre» enfocado. Antes, borde blanco grueso y letra de ejemplo casi invisible. Después, borde índigo claro y letra de ejemplo legible. Los campos sin enfocar llevan borde gris",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "De día y de noche, igual",
+   "p": "Solo cambian dos cosas: el fondo de la hoja, un poco más claro de día, como ya aprobaste, y el botón principal, que sigue índigo de día.",
+   "imgs": [
+    [
+     "p-12-noche.png",
+     "Las fichas después del arreglo, de día y de noche. Se ven iguales",
+     "n"
+    ],
+    [
+     "p-13-noche-campo.png",
+     "La hoja «Nueva deuda» después del arreglo, de día y de noche. Las piezas son iguales; el fondo de la hoja es más oscuro de noche",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "También cambia",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "Los cinco colores de grupo del presupuesto pasan a su tono de noche. La diferencia es pequeña.",
+    "Las cajas de papel dentro de una hoja pasan a oscuras. Esto salió de la comparación de colores, no de una imagen: su hoja («Por quincena») no entró al barrido.",
+    "Tres espacios, de día y de noche: las cajitas del ejemplo del presupuesto estaban a 2 px de «Son 5 grupos…»; la caja «Vas bien…» de «¿Querés ahorrar? Acá te ayudo» estaba a 0 px de la fila de arriba; las fichas estaban a 7 px de «¿Cada cuánto te pagan?». Ahora los tres tienen 8 px."
+   ]
+  },
+  {
+   "h": "Lo que no se toca acá",
+   "p": "Tres cosas quedan para su propia página, con dibujo.",
+   "imgs": [],
+   "lista": [
+    "El botón principal de las hojas («Guardar», «Listo»). Sigue índigo de día. En las hojas con campos ya aprobaste que va en albaricoque; falta pasarlo a las demás.",
+    "La letra («en Comida») y el «?» encima de las muestras de color. No se leen bien, ni de día ni de noche. Van con las hojas de elegir.",
+    "Los dibujos hechos con código (el tarrito y los stickers). Van con el álbum y los logros."
+   ]
+  },
+  {
+   "h": "Cómo se midió y qué falta",
+   "p": "Todo se midió en la maqueta, no en la app.",
+   "imgs": [],
+   "lista": [
+    "De día contra de noche, pieza por pieza: 88 hojas (50 títulos distintos) a 440 px. 0 diferencias fuera de las dos esperadas: el fondo de la hoja y el botón principal. Con un campo enfocado da lo mismo. Sin la regla, la misma prueba da 58 diferencias.",
+    "Los 110 colores de la hoja, de día contra de noche: 0 distintos sin motivo. La lista de diferencias permitidas la escribí yo. Esta prueba halló dos que la primera no veía: la letra de ejemplo de un campo y el papel de unas cajas. Sin la regla da 15.",
+    "«No se pierde nada»: 180 comparaciones con el arreglo y sin él, 0 diferencias.",
+    "Barrido de 89 hojas y pantallas, a 440 y 320 px, de día y de noche: había 741 avisos y quedan 184. Son el botón principal (96), la letra sobre las muestras de color (72) y 16 que son a propósito (el borde claro de lo elegido).",
+    "La comparación de día contra de noche se hizo solo a 440 px. No se midió en inglés.",
+    "No entraron: la bienvenida, Armá tu plan, las confirmaciones y «Por quincena».",
+    "Quién hizo qué: el barrido y la primera versión los hizo un agente. Un revisor independiente rechazó esa versión, porque la ficha elegida se veía igual a la no elegida. La regla nueva y sus dos pruebas son mías.",
+    "Pasó por una revisión independiente. Corregí lo que halló.",
+    "No comprobado en iPhone, en Safari ni en el visor de claude.ai."
+   ]
+  }
+ ]
+}

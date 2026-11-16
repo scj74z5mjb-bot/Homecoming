@@ -1,0 +1,472 @@
+{
+ "ancho": 320,
+ "filas": [
+  {
+   "funcion": "«Cuánto del camino llevás»",
+   "estado": "base",
+   "antes": 1,
+   "ordenada": 1,
+   "camino": 1,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "way · Cuánto del camino llevás · Cuánto del camino llevás₡475,051 pagados de ₡16,695,051 · 2% pagadoSemanas con pagos5Pagos anotados5 Solo cuenta lo que baja tu saldo, sin intereses n",
+   "huellaOrdenada": "way · Cuánto del camino llevás · Cuánto del camino llevás₡475,051 pagados de ₡16,695,051 · 2% pagadoSemanas con pagos5Pagos anotados5 Solo cuenta lo que baja tu saldo, sin intereses n",
+   "huellaCamino": "way · Cuánto del camino llevás · Cuánto del camino llevás₡475,051 pagados de ₡16,695,051 · 2% pagadoSemanas con pagos5Pagos anotados5 Solo cuenta lo que baja tu saldo, sin intereses n",
+   "tercera": 1,
+   "mismaTercera": "sí",
+   "huellaTercera": "way · Cuánto del camino llevás · Cuánto del camino llevás₡475,051 pagados de ₡16,695,051 · 2% pagadoSemanas con pagos5Pagos anotados5 Solo cuenta lo que baja tu saldo, sin intereses n"
+  },
+  {
+   "funcion": "«Ver tus intereses»",
+   "estado": "base",
+   "antes": 1,
+   "ordenada": 1,
+   "camino": 1,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "intereses · Tus intereses · Tus intereses₡331,949en intereses este año, de lo que anotasteTarjeta₡47,705Préstamo personal₡195,044Carro₡89,200Con tu plan te ahorrás en intereses₡2",
+   "huellaOrdenada": "intereses · Tus intereses · Tus intereses₡331,949en intereses este año, de lo que anotasteTarjeta₡47,705Préstamo personal₡195,044Carro₡89,200Con tu plan te ahorrás en intereses₡2",
+   "huellaCamino": "intereses · Tus intereses · Tus intereses₡331,949en intereses este año, de lo que anotasteTarjeta₡47,705Préstamo personal₡195,044Carro₡89,200Con tu plan te ahorrás en intereses₡2",
+   "tercera": 1,
+   "mismaTercera": "sí",
+   "huellaTercera": "intereses · Tus intereses · Tus intereses₡331,949en intereses este año, de lo que anotasteTarjeta₡47,705Préstamo personal₡195,044Carro₡89,200Con tu plan te ahorrás en intereses₡2"
+  },
+  {
+   "funcion": "«Agregué» (hoja «Agregué a mi ahorro»)",
+   "estado": "base",
+   "antes": 1,
+   "ordenada": 2,
+   "camino": 2,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "(sin llave) · Agregué a mi ahorro · Agregué a mi ahorroCualquier monto cuenta.MontoGuardar",
+   "huellaOrdenada": "(sin llave) · Agregué a mi ahorro · Agregué a mi ahorroCualquier monto cuenta.MontoGuardar",
+   "huellaCamino": "(sin llave) · Agregué a mi ahorro · Agregué a mi ahorroCualquier monto cuenta.MontoGuardar",
+   "tercera": 2,
+   "mismaTercera": "sí",
+   "huellaTercera": "(sin llave) · Agregué a mi ahorro · Agregué a mi ahorroCualquier monto cuenta.MontoGuardar"
+  },
+  {
+   "funcion": "«Usé» (hoja «Usé mi ahorro»)",
+   "estado": "base",
+   "antes": 1,
+   "ordenada": 2,
+   "camino": 2,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "(sin llave) · Usé mi ahorro · Usé mi ahorroPara eso está.MontoGuardar",
+   "huellaOrdenada": "(sin llave) · Usé mi ahorro · Usé mi ahorroPara eso está.MontoGuardar",
+   "huellaCamino": "(sin llave) · Usé mi ahorro · Usé mi ahorroPara eso está.MontoGuardar",
+   "tercera": 2,
+   "mismaTercera": "sí",
+   "huellaTercera": "(sin llave) · Usé mi ahorro · Usé mi ahorroPara eso está.MontoGuardar"
+  },
+  {
+   "funcion": "«Siguiente paso»",
+   "estado": "base",
+   "antes": 1,
+   "ordenada": 1,
+   "camino": 1,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "savnext · Siguiente paso: tres meses · Siguiente paso: tres meses₡2,400,000Tenés hoy₡1,800,000Te faltan₡600,000Ahorro al mes₡60,000LlegásSet. 2027",
+   "huellaOrdenada": "savnext · Siguiente paso: tres meses · Siguiente paso: tres meses₡2,400,000Tenés hoy₡1,800,000Te faltan₡600,000Ahorro al mes₡60,000LlegásSet. 2027",
+   "huellaCamino": "savnext · Siguiente paso: tres meses · Siguiente paso: tres meses₡2,400,000Tenés hoy₡1,800,000Te faltan₡600,000Ahorro al mes₡60,000LlegásSet. 2027",
+   "tercera": 1,
+   "mismaTercera": "sí",
+   "huellaTercera": "savnext · Siguiente paso: tres meses · Siguiente paso: tres meses₡2,400,000Tenés hoy₡1,800,000Te faltan₡600,000Ahorro al mes₡60,000LlegásSet. 2027"
+  },
+  {
+   "funcion": "«Entradas y salidas»",
+   "estado": "base",
+   "antes": 1,
+   "ordenada": 1,
+   "camino": 1,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "(sin llave) · Entradas y salidas · Entradas y salidasLo que agregaste y lo que usaste de tu ahorro de emergencia. Lo que ya tenías₡1,655,000Antes de anotarTenés hoy₡1,800,000 Agregué24 ",
+   "huellaOrdenada": "(sin llave) · Entradas y salidas · Entradas y salidasLo que agregaste y lo que usaste de tu ahorro de emergencia. Lo que ya tenías₡1,655,000Antes de anotarTenés hoy₡1,800,000 Agregué24 ",
+   "huellaCamino": "(sin llave) · Entradas y salidas · Entradas y salidasLo que agregaste y lo que usaste de tu ahorro de emergencia. Lo que ya tenías₡1,655,000Antes de anotarTenés hoy₡1,800,000 Agregué24 ",
+   "tercera": 1,
+   "mismaTercera": "sí",
+   "huellaTercera": "(sin llave) · Entradas y salidas · Entradas y salidasLo que agregaste y lo que usaste de tu ahorro de emergencia. Lo que ya tenías₡1,655,000Antes de anotarTenés hoy₡1,800,000 Agregué24 "
+  },
+  {
+   "funcion": "«Entradas y salidas», tocando una parada del ahorro",
+   "estado": "base",
+   "antes": 1,
+   "ordenada": null,
+   "camino": 1,
+   "mismaOrdenada": "no aplica",
+   "mismaCamino": "sí",
+   "huella": "(sin llave) · Entradas y salidas · Entradas y salidasLo que agregaste y lo que usaste de tu ahorro de emergencia. Lo que ya tenías₡1,655,000Antes de anotarTenés hoy₡1,800,000 Agregué24 ",
+   "huellaOrdenada": null,
+   "huellaCamino": "(sin llave) · Entradas y salidas · Entradas y salidasLo que agregaste y lo que usaste de tu ahorro de emergencia. Lo que ya tenías₡1,655,000Antes de anotarTenés hoy₡1,800,000 Agregué24 ",
+   "tercera": 1,
+   "mismaTercera": "sí",
+   "huellaTercera": "(sin llave) · Entradas y salidas · Entradas y salidasLo que agregaste y lo que usaste de tu ahorro de emergencia. Lo que ya tenías₡1,655,000Antes de anotarTenés hoy₡1,800,000 Agregué24 "
+  },
+  {
+   "funcion": "«¿Querés ahorrar? Acá te ayudo»",
+   "estado": "base",
+   "antes": 1,
+   "ordenada": 2,
+   "camino": 1,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "ahorrar · ¿Querés ahorrar? Acá te ayudo · ¿Querés ahorrar? Acá te ayudoCualquier monto cuenta.1. Apartalo el día de pagoDespués de lo básico y tus deudas, antes de gastar en lo demás.₡60,000Va",
+   "huellaOrdenada": "ahorrar · ¿Querés ahorrar? Acá te ayudo · ¿Querés ahorrar? Acá te ayudoCualquier monto cuenta.1. Apartalo el día de pagoDespués de lo básico y tus deudas, antes de gastar en lo demás.₡60,000Va",
+   "huellaCamino": "ahorrar · ¿Querés ahorrar? Acá te ayudo · ¿Querés ahorrar? Acá te ayudoCualquier monto cuenta.1. Apartalo el día de pagoDespués de lo básico y tus deudas, antes de gastar en lo demás.₡60,000Va",
+   "tercera": 2,
+   "mismaTercera": "sí",
+   "huellaTercera": "ahorrar · ¿Querés ahorrar? Acá te ayudo · ¿Querés ahorrar? Acá te ayudoCualquier monto cuenta.1. Apartalo el día de pagoDespués de lo básico y tus deudas, antes de gastar en lo demás.₡60,000Va"
+  },
+  {
+   "funcion": "«¿Querés ahorrar? Acá te ayudo», sin ahorro ni movimientos",
+   "estado": "nueva",
+   "antes": 1,
+   "ordenada": 1,
+   "camino": 1,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "ahorrar · ¿Querés ahorrar? Acá te ayudo · ¿Querés ahorrar? Acá te ayudoCualquier monto cuenta.1. Apartalo el día de pagoDespués de lo básico y tus deudas, antes de gastar en lo demás.₡60,000Va",
+   "huellaOrdenada": "ahorrar · ¿Querés ahorrar? Acá te ayudo · ¿Querés ahorrar? Acá te ayudoCualquier monto cuenta.1. Apartalo el día de pagoDespués de lo básico y tus deudas, antes de gastar en lo demás.₡60,000Va",
+   "huellaCamino": "ahorrar · ¿Querés ahorrar? Acá te ayudo · ¿Querés ahorrar? Acá te ayudoCualquier monto cuenta.1. Apartalo el día de pagoDespués de lo básico y tus deudas, antes de gastar en lo demás.₡60,000Va",
+   "tercera": 2,
+   "mismaTercera": "sí",
+   "huellaTercera": "ahorrar · ¿Querés ahorrar? Acá te ayudo · ¿Querés ahorrar? Acá te ayudoCualquier monto cuenta.1. Apartalo el día de pagoDespués de lo básico y tus deudas, antes de gastar en lo demás.₡60,000Va"
+  },
+  {
+   "funcion": "«Tus logros» (el álbum)",
+   "estado": "base",
+   "antes": 1,
+   "ordenada": 1,
+   "camino": 1,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "album · Tu álbum · Tu álbum8 de 26Cada logro te pega un sticker. Los pendientes muestran cuánto falta. Para arrancarTu plan armadoTerminaste Armá tu plan.Tus gastos en o",
+   "huellaOrdenada": "album · Tu álbum · Tu álbum8 de 26Cada logro te pega un sticker. Los pendientes muestran cuánto falta. Para arrancarTu plan armadoTerminaste Armá tu plan.Tus gastos en o",
+   "huellaCamino": "album · Tu álbum · Tu álbum8 de 26Cada logro te pega un sticker. Los pendientes muestran cuánto falta. Para arrancarTu plan armadoTerminaste Armá tu plan.Tus gastos en o",
+   "tercera": 1,
+   "mismaTercera": "sí",
+   "huellaTercera": "album · Tu álbum · Tu álbum8 de 26Cada logro te pega un sticker. Los pendientes muestran cuánto falta. Para arrancarTu plan armadoTerminaste Armá tu plan.Tus gastos en o"
+  },
+  {
+   "funcion": "Un sticker de cerca",
+   "estado": "ahorro-3m",
+   "antes": 2,
+   "ordenada": 2,
+   "camino": 1,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "(sin llave) · Tres meses de ahorro · Ahorro de emergencia · No. 12Tres meses de ahorroLa meta: tres meses cubiertos. Cerrar",
+   "huellaOrdenada": "(sin llave) · Tres meses de ahorro · Ahorro de emergencia · No. 12Tres meses de ahorroLa meta: tres meses cubiertos. Cerrar",
+   "huellaCamino": "(sin llave) · Tres meses de ahorro · Ahorro de emergencia · No. 12Tres meses de ahorroLa meta: tres meses cubiertos. Cerrar",
+   "tercera": 1,
+   "mismaTercera": "sí",
+   "huellaTercera": "(sin llave) · Tres meses de ahorro · Ahorro de emergencia · No. 12Tres meses de ahorroLa meta: tres meses cubiertos. Cerrar"
+  },
+  {
+   "funcion": "«Historial de pagos»",
+   "estado": "base",
+   "antes": 1,
+   "ordenada": 1,
+   "camino": 1,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "pays · Historial de pagos · Historial de pagos₡825,000Pagaste en totalBajó la deuda₡475,051Intereses y pólizas₡349,949Horas a casa56 hPagos anotados5Préstamo personal15 de setiem",
+   "huellaOrdenada": "pays · Historial de pagos · Historial de pagos₡825,000Pagaste en totalBajó la deuda₡475,051Intereses y pólizas₡349,949Horas a casa56 hPagos anotados5Préstamo personal15 de setiem",
+   "huellaCamino": "pays · Historial de pagos · Historial de pagos₡825,000Pagaste en totalBajó la deuda₡475,051Intereses y pólizas₡349,949Horas a casa56 hPagos anotados5Préstamo personal15 de setiem",
+   "tercera": 1,
+   "mismaTercera": "sí",
+   "huellaTercera": "pays · Historial de pagos · Historial de pagos₡825,000Pagaste en totalBajó la deuda₡475,051Intereses y pólizas₡349,949Horas a casa56 hPagos anotados5Préstamo personal15 de setiem"
+  },
+  {
+   "funcion": "El historial de una deuda, desde un pago",
+   "estado": "base",
+   "antes": 2,
+   "ordenada": 2,
+   "camino": 1,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "hist:d2 · Préstamo personal · Préstamo personal Sus datosCambiarSaldo₡6,400,000Tasa al año18%Cuota del mes₡165,000Día que toca pagar15Póliza al mes₡0ColorNaranja› Historial de pago · resaltado: 15 de setiembre de 2026Bajó ₡67,980 · intereses ₡97,020₡165,0008 h",
+   "huellaOrdenada": "hist:d2 · Préstamo personal · Préstamo personal Sus datosCambiarSaldo₡6,400,000Tasa al año18%Cuota del mes₡165,000Día que toca pagar15Póliza al mes₡0ColorNaranja› Historial de pago · resaltado: 15 de setiembre de 2026Bajó ₡67,980 · intereses ₡97,020₡165,0008 h",
+   "huellaCamino": "hist:d2 · Préstamo personal · Préstamo personal Sus datosCambiarSaldo₡6,400,000Tasa al año18%Cuota del mes₡165,000Día que toca pagar15Póliza al mes₡0ColorNaranja› Historial de pago · resaltado: 15 de setiembre de 2026Bajó ₡67,980 · intereses ₡97,020₡165,0008 h",
+   "tercera": 1,
+   "mismaTercera": "sí",
+   "huellaTercera": "hist:d2 · Préstamo personal · Préstamo personal Sus datosCambiarSaldo₡6,400,000Tasa al año18%Cuota del mes₡165,000Día que toca pagar15Póliza al mes₡0ColorNaranja› Historial de pago · resaltado: 15 de setiembre de 2026Bajó ₡67,980 · intereses ₡97,020₡165,0008 h"
+  },
+  {
+   "funcion": "«Deshacer el último pago» (la pregunta)",
+   "estado": "base",
+   "antes": 2,
+   "ordenada": 2,
+   "camino": 2,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "pregunta · ¿Deshacer el último pago de ₡140,000? El saldo vuelve a como estaba. Cancelar Deshacer",
+   "huellaOrdenada": "pregunta · ¿Deshacer el último pago de ₡140,000? El saldo vuelve a como estaba. Cancelar Deshacer",
+   "huellaCamino": "pregunta · ¿Deshacer el último pago de ₡140,000? El saldo vuelve a como estaba. Cancelar Deshacer",
+   "tercera": 2,
+   "mismaTercera": "sí",
+   "huellaTercera": "pregunta · ¿Deshacer el último pago de ₡140,000? El saldo vuelve a como estaba. Cancelar Deshacer"
+  },
+  {
+   "funcion": "«Deshacer el último» del ahorro (la pregunta)",
+   "estado": "base",
+   "antes": 2,
+   "ordenada": 2,
+   "camino": 2,
+   "mismaOrdenada": "sí",
+   "mismaCamino": "sí",
+   "huella": "pregunta · ¿Deshacer +₡60,000? El ahorro vuelve a como estaba. Cancelar Deshacer",
+   "huellaOrdenada": "pregunta · ¿Deshacer +₡60,000? El ahorro vuelve a como estaba. Cancelar Deshacer",
+   "huellaCamino": "pregunta · ¿Deshacer +₡60,000? El ahorro vuelve a como estaba. Cancelar Deshacer",
+   "tercera": 2,
+   "mismaTercera": "sí",
+   "huellaTercera": "pregunta · ¿Deshacer +₡60,000? El ahorro vuelve a como estaba. Cancelar Deshacer"
+  }
+ ],
+ "recorrido": {
+  "v8": [
+   {
+    "sel": "#jarHero",
+    "t": "Tus horas",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#intCard",
+    "t": "Tus intereses",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#tuLista",
+    "t": "Tu lista",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#fundTop",
+    "t": "Tu ahorro de emergencia",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#stkCard",
+    "t": "Tu álbum",
+    "sale": true,
+    "seVe": true
+   }
+  ],
+  "lo-que-llevas": [
+   {
+    "sel": "#jarHero",
+    "t": "Tus horas",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#intCard",
+    "t": "Tus intereses",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#tuLista",
+    "t": "Tu lista",
+    "sale": false,
+    "seVe": false
+   },
+   {
+    "sel": "#fundTop",
+    "t": "Tu ahorro de emergencia",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#stkCard",
+    "t": "Tu álbum",
+    "sale": true,
+    "seVe": true
+   }
+  ],
+  "camino-recorrido": [
+   {
+    "sel": "#jarHero",
+    "t": "Tus horas",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#intCard",
+    "t": "Tus intereses",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#tuLista",
+    "t": "Tu lista",
+    "sale": false,
+    "seVe": false
+   },
+   {
+    "sel": "#fundTop",
+    "t": "Tu ahorro de emergencia",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#stkCard",
+    "t": "Tu álbum",
+    "sale": true,
+    "seVe": true
+   }
+  ],
+  "todo-un-camino": [
+   {
+    "sel": "#jarHero",
+    "t": "Tus horas",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#intCard",
+    "t": "Tus intereses",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#tuLista",
+    "t": "Tu lista",
+    "sale": false,
+    "seVe": false
+   },
+   {
+    "sel": "#fundTop",
+    "t": "Tu ahorro de emergencia",
+    "sale": true,
+    "seVe": true
+   },
+   {
+    "sel": "#stkCard",
+    "t": "Tu álbum",
+    "sale": true,
+    "seVe": true
+   }
+  ]
+ },
+ "tuLista": {
+  "v8": {
+   "meses": [
+    "mar. 2027",
+    "mar. 2029",
+    "mar. 2030"
+   ],
+   "enProgreso": 3,
+   "enDeudasDeHoy": 0,
+   "toquesADeudas": 1
+  },
+  "lo-que-llevas": {
+   "meses": [
+    "mar. 2027",
+    "mar. 2029",
+    "mar. 2030"
+   ],
+   "enProgreso": 0,
+   "enDeudasDeHoy": 0,
+   "toquesADeudas": 1,
+   "enDeudasConElCamino": 0,
+   "ordenDeudasConElCamino": [
+    "Tarjeta",
+    "Préstamo personal",
+    "Carro"
+   ],
+   "ordenTuLista": [
+    "Tarjeta",
+    "Préstamo personal",
+    "Carro"
+   ]
+  },
+  "camino-recorrido": {
+   "meses": [
+    "mar. 2027",
+    "mar. 2029",
+    "mar. 2030"
+   ],
+   "enProgreso": 0,
+   "enDeudasDeHoy": 0,
+   "toquesADeudas": 1,
+   "enDeudasConElCamino": 0,
+   "ordenDeudasConElCamino": [
+    "Tarjeta",
+    "Préstamo personal",
+    "Carro"
+   ],
+   "ordenTuLista": [
+    "Tarjeta",
+    "Préstamo personal",
+    "Carro"
+   ]
+  },
+  "todo-un-camino": {
+   "meses": [
+    "mar. 2027",
+    "mar. 2029",
+    "mar. 2030"
+   ],
+   "enProgreso": 0,
+   "enDeudasDeHoy": 0,
+   "toquesADeudas": 1,
+   "enDeudasConElCamino": 0,
+   "ordenDeudasConElCamino": [
+    "Tarjeta",
+    "Préstamo personal",
+    "Carro"
+   ],
+   "ordenTuLista": [
+    "Tarjeta",
+    "Préstamo personal",
+    "Carro"
+   ]
+  }
+ },
+ "textoTuLista": "Tu lista1La próximaTarjetaen 4 meses mar. 20272Préstamo personalen 2 años y 4 meses mar. 20293Carroen 3 años y 4 meses mar. 2030",
+ "errores-v8": [],
+ "errores-lo-que-llevas": [],
+ "errores-camino-recorrido": [],
+ "tercera": {
+  "ahorroEnLaHojaDeIntereses": {
+   "cifra": "₡2,340,015",
+   "pasa": true
+  },
+  "faltanEnLaHojaDelAhorro": {
+   "cifra": "₡600,000",
+   "pasa": true
+  },
+  "mesesEnLaHojaDelCamino": {
+   "meses": 3,
+   "estan": 3,
+   "pasa": true
+  },
+  "tuListaEnteraEnLaHoja": {
+   "pasa": true,
+   "hoja": "Tu lista1La próximaTarjetaen 4 meses mar. 20272Préstamo personalen 2 años y 4 meses mar. 20293Carroen 3 años y 4 meses mar. 2030",
+   "deHoy": "Tu lista1La próximaTarjetaen 4 meses mar. 20272Préstamo personalen 2 años y 4 meses mar. 20293Carroen 3 años y 4 meses mar. 2030"
+  },
+  "tuListaNoSeSaleDeLaHoja": {
+   "fuera": 0,
+   "pasa": true
+  }
+ },
+ "errores-todo-un-camino": [],
+ "resumen": {
+  "comprobaciones": 29,
+  "bien": 29
+ },
+ "resumenTercera": {
+  "comprobaciones": 20,
+  "bien": 20
+ }
+}

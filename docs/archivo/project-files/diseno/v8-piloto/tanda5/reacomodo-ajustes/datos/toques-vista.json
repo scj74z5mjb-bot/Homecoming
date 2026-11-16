@@ -1,0 +1,737 @@
+{
+ "funciones": [
+  {
+   "w": 440,
+   "k": "sal",
+   "nombre": "Lo que te llega al mes",
+   "antes": 2,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:sal",
+    "titulo": "Lo que te llega al mes",
+    "campos": ""
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "pay",
+   "nombre": "Día de pago",
+   "antes": 2,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:pay",
+    "titulo": "Día de pago",
+    "campos": "sPay"
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "hrs",
+   "nombre": "Horas que trabajás a la semana",
+   "antes": 2,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:hrs",
+    "titulo": "Horas que trabajás a la semana",
+    "campos": "sHrs"
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "ess",
+   "nombre": "Lo básico al mes",
+   "antes": 2,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:ess",
+    "titulo": "Lo básico al mes",
+    "campos": "sEss"
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "fund",
+   "nombre": "Ahorro al mes",
+   "antes": 2,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:fund",
+    "titulo": "Ahorro al mes",
+    "campos": "sFund"
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "name",
+   "nombre": "Cómo te llamo",
+   "antes": 3,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:name",
+    "titulo": "Cómo te llamo",
+    "campos": "sName"
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "lang",
+   "nombre": "Idioma",
+   "antes": 3,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:lang",
+    "titulo": "Idioma",
+    "campos": ""
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "theme",
+   "nombre": "Tema",
+   "antes": 3,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:theme",
+    "titulo": "Tema",
+    "campos": ""
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "cur",
+   "nombre": "Moneda",
+   "antes": 3,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "cur",
+    "titulo": "Moneda",
+    "campos": ""
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "backup",
+   "nombre": "Descargar respaldo",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "descarga",
+    "archivo": "homecoming-respaldo-2026-11-11.json"
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "csv",
+   "nombre": "Exportar pagos (CSV)",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "descarga",
+    "archivo": "homecoming-pagos.csv"
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "restore",
+   "nombre": "Restaurar un respaldo",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "elegir-archivo"
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "reset",
+   "nombre": "Borrar todo y empezar de cero",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "pregunta",
+    "txt": "¿Borrar todo? Tus datos se borran de este celular y volvés a la bienve"
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "tour",
+   "nombre": "Ver el recorrido otra vez",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "recorrido",
+    "k": "today:0",
+    "txt": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q"
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "more",
+   "nombre": "Datos de ejemplo",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "pantalla",
+    "k": "more",
+    "titulo": "Datos de ejemplo",
+    "campos": ""
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "fb",
+   "nombre": "Contanos",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "hoja",
+    "k": "fb",
+    "titulo": "Contanos",
+    "campos": "fbTxt"
+   },
+   "igual": true
+  },
+  {
+   "w": 440,
+   "k": "sync",
+   "nombre": "Tu respaldo (solo con el respaldo encendido)",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "hoja",
+    "k": "sync",
+    "titulo": "Tu respaldo",
+    "campos": ""
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "sal",
+   "nombre": "Lo que te llega al mes",
+   "antes": 2,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:sal",
+    "titulo": "Lo que te llega al mes",
+    "campos": ""
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "pay",
+   "nombre": "Día de pago",
+   "antes": 2,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:pay",
+    "titulo": "Día de pago",
+    "campos": "sPay"
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "hrs",
+   "nombre": "Horas que trabajás a la semana",
+   "antes": 2,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:hrs",
+    "titulo": "Horas que trabajás a la semana",
+    "campos": "sHrs"
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "ess",
+   "nombre": "Lo básico al mes",
+   "antes": 2,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:ess",
+    "titulo": "Lo básico al mes",
+    "campos": "sEss"
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "fund",
+   "nombre": "Ahorro al mes",
+   "antes": 2,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:fund",
+    "titulo": "Ahorro al mes",
+    "campos": "sFund"
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "name",
+   "nombre": "Cómo te llamo",
+   "antes": 3,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:name",
+    "titulo": "Cómo te llamo",
+    "campos": "sName"
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "lang",
+   "nombre": "Idioma",
+   "antes": 3,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:lang",
+    "titulo": "Idioma",
+    "campos": ""
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "theme",
+   "nombre": "Tema",
+   "antes": 3,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "set:theme",
+    "titulo": "Tema",
+    "campos": ""
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "cur",
+   "nombre": "Moneda",
+   "antes": 3,
+   "variante": 2,
+   "huella": {
+    "tipo": "hoja",
+    "k": "cur",
+    "titulo": "Moneda",
+    "campos": ""
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "backup",
+   "nombre": "Descargar respaldo",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "descarga",
+    "archivo": "homecoming-respaldo-2026-11-11.json"
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "csv",
+   "nombre": "Exportar pagos (CSV)",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "descarga",
+    "archivo": "homecoming-pagos.csv"
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "restore",
+   "nombre": "Restaurar un respaldo",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "elegir-archivo"
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "reset",
+   "nombre": "Borrar todo y empezar de cero",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "pregunta",
+    "txt": "¿Borrar todo? Tus datos se borran de este celular y volvés a la bienve"
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "tour",
+   "nombre": "Ver el recorrido otra vez",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "recorrido",
+    "k": "today:0",
+    "txt": "1 de 4 Tu deuda, en horas de trabajo Lo que debés, dividido entre lo q"
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "more",
+   "nombre": "Datos de ejemplo",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "pantalla",
+    "k": "more",
+    "titulo": "Datos de ejemplo",
+    "campos": ""
+   },
+   "igual": true
+  },
+  {
+   "w": 320,
+   "k": "fb",
+   "nombre": "Contanos",
+   "antes": 3,
+   "variante": 3,
+   "huella": {
+    "tipo": "hoja",
+    "k": "fb",
+    "titulo": "Contanos",
+    "campos": "fbTxt"
+   },
+   "igual": true
+  }
+ ],
+ "datos": [
+  {
+   "w": 440,
+   "k": "sal",
+   "v8": {
+    "ver": 1,
+    "dato": "₡1,450,000",
+    "sinDeslizar": true,
+    "cambiar": 3
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "₡1,450,000",
+    "sinDeslizar": true,
+    "cambiar": 3
+   }
+  },
+  {
+   "w": 440,
+   "k": "pay",
+   "v8": {
+    "ver": 1,
+    "dato": "24",
+    "sinDeslizar": true,
+    "cambiar": 2
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "24",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 440,
+   "k": "hrs",
+   "v8": {
+    "ver": 1,
+    "dato": "40",
+    "sinDeslizar": true,
+    "cambiar": 2
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "40",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 440,
+   "k": "ess",
+   "v8": {
+    "ver": 1,
+    "dato": "₡800,000",
+    "sinDeslizar": true,
+    "cambiar": 2
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "₡800,000",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 440,
+   "k": "fund",
+   "v8": {
+    "ver": 1,
+    "dato": "₡60,000",
+    "sinDeslizar": true,
+    "cambiar": 2
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "₡60,000",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 440,
+   "k": "name",
+   "v8": {
+    "ver": 2,
+    "dato": "Wil",
+    "sinDeslizar": true,
+    "cambiar": 3
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "Wil",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 440,
+   "k": "lang",
+   "v8": {
+    "ver": 2,
+    "dato": "Español",
+    "sinDeslizar": true,
+    "cambiar": 3
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "Español",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 440,
+   "k": "theme",
+   "v8": {
+    "ver": 2,
+    "dato": "Claro",
+    "sinDeslizar": true,
+    "cambiar": 3
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "Claro",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 440,
+   "k": "cur",
+   "v8": {
+    "ver": 2,
+    "dato": "₡",
+    "sinDeslizar": true,
+    "cambiar": 3
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "₡",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 320,
+   "k": "sal",
+   "v8": {
+    "ver": 1,
+    "dato": "₡1,450,000",
+    "sinDeslizar": true,
+    "cambiar": 3
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "₡1,450,000",
+    "sinDeslizar": true,
+    "cambiar": 3
+   }
+  },
+  {
+   "w": 320,
+   "k": "pay",
+   "v8": {
+    "ver": 1,
+    "dato": "24",
+    "sinDeslizar": true,
+    "cambiar": 2
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "24",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 320,
+   "k": "hrs",
+   "v8": {
+    "ver": 1,
+    "dato": "40",
+    "sinDeslizar": true,
+    "cambiar": 2
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "40",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 320,
+   "k": "ess",
+   "v8": {
+    "ver": 1,
+    "dato": "₡800,000",
+    "sinDeslizar": true,
+    "cambiar": 2
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "₡800,000",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 320,
+   "k": "fund",
+   "v8": {
+    "ver": 1,
+    "dato": "₡60,000",
+    "sinDeslizar": true,
+    "cambiar": 2
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "₡60,000",
+    "sinDeslizar": true,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 320,
+   "k": "name",
+   "v8": {
+    "ver": 2,
+    "dato": "Wil",
+    "sinDeslizar": false,
+    "cambiar": 3
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "Wil",
+    "sinDeslizar": false,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 320,
+   "k": "lang",
+   "v8": {
+    "ver": 2,
+    "dato": "Español",
+    "sinDeslizar": false,
+    "cambiar": 3
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "Español",
+    "sinDeslizar": false,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 320,
+   "k": "theme",
+   "v8": {
+    "ver": 2,
+    "dato": "Claro",
+    "sinDeslizar": false,
+    "cambiar": 3
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "Claro",
+    "sinDeslizar": false,
+    "cambiar": 2
+   }
+  },
+  {
+   "w": 320,
+   "k": "cur",
+   "v8": {
+    "ver": 2,
+    "dato": "₡",
+    "sinDeslizar": false,
+    "cambiar": 3
+   },
+   "numeros-a-la-vista@vista": {
+    "ver": 1,
+    "dato": "₡",
+    "sinDeslizar": false,
+    "cambiar": 2
+   }
+  }
+ ],
+ "fallas": []
+}

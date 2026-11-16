@@ -1,0 +1,138 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/bv2w/pag/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "primera-pantalla-opciones-v8.html",
+ "title": "Primera pantalla, cuatro opciones",
+ "h1": "Primera pantalla: cuatro opciones que se mueven",
+ "intro": [
+  "Sin la casa. Con el arte nuevo de Weave y una sola letra, Plus Jakarta Sans.",
+  "Los videos son de noche y con el «Juego plano». Si escogés otro juego de objetos, se cambia.",
+  "Tres opciones usan los textos de hoy. Solo «Horas en cuadritos» trae textos nuevos."
+ ],
+ "secciones": [
+  {
+   "h": "«Objetos flotando»",
+   "p": "Sale de tu referencia Cushion. Los seis objetos pasan flotando en dos capas, a distinta velocidad.[[video:flotando]]",
+   "imgs": [
+    [
+     "v-1-flotando.png",
+     "A la izquierda, antes: la bienvenida con la casa. A la derecha, después: «Objetos flotando» de día, con la puerta, la llave, el reloj, la moneda y el chanchito sueltos sobre fondo índigo",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: es la más cercana a la referencia que me diste.",
+    "A favor: usa los seis objetos.",
+    "En contra: las piezas a veces se montan unas sobre otras. Rompe tu regla de que todo tenga su espacio. Hay que corregirlo.",
+    "En contra: por momentos se ve dispersa, con aire en medio.",
+    "En contra: en pantalla chica las piezas quedan apretadas en una franja de unos 100 px."
+   ]
+  },
+  {
+   "h": "«La puerta es el botón»",
+   "p": "La puerta es grande y se mueve despacio. Al tocarla crece y un color liso llena la pantalla.[[video:puerta]]",
+   "imgs": [
+    [
+     "v-2-puerta.png",
+     "A la izquierda, antes: la bienvenida con la casa. A la derecha, después: «La puerta es el botón» de día, con una puerta grande al centro y la palabra «Empezar» en una pastilla crema",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: una sola cosa en pantalla y un solo gesto.",
+    "En contra: «Empezar» ya no es el botón ancho de siempre. Va en una pastilla crema sobre la puerta. Esa pastilla es nueva.",
+    "En contra: a 440 px quedan unos 250 px vacíos entre la bajada y la puerta.",
+    "En contra: usa un solo objeto de los seis.",
+    "En contra: a mitad del gesto, de día, el color se ve café por un instante."
+   ]
+  },
+  {
+   "h": "«Bloques de color»",
+   "p": "Cinco bloques con los objetos y un hueco. Cada 2,4 segundos un bloque se desliza al hueco.[[video:bloques]]",
+   "imgs": [
+    [
+     "v-3-bloques.png",
+     "A la izquierda, antes: la bienvenida con la casa. A la derecha, después: «Bloques de color» de día, con cinco bloques de colores que muestran el reloj, la moneda, la puerta, la llave y el chanchito",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: llena la pantalla y es la que más color tiene.",
+    "En contra: a veces el hueco queda junto al título y el mosaico se ve disparejo.",
+    "En contra: de día va sobre fondo oscuro. Casi no se distingue de la noche. Las otras tres van sobre índigo.",
+    "En contra: en pantalla chica los recortes dejan la puerta y la moneda difíciles de reconocer."
+   ]
+  },
+  {
+   "h": "«Horas en cuadritos»",
+   "p": "120 cuadritos, uno por cada hora de trabajo de una deuda de ejemplo. Se encienden 42.[[video:cuadritos]]",
+   "imgs": [
+    [
+     "v-4-cuadritos.png",
+     "A la izquierda, antes: la bienvenida con la casa. A la derecha, después: «Horas en cuadritos» de día, con el título «Recuperá tus horas.», la cifra 120 horas de trabajo y una cuadrícula con 42 cuadritos encendidos",
+     "n"
+    ]
+   ],
+   "lista": [
+    "A favor: explica la idea de la app sin dibujos.",
+    "En contra: no usa el arte nuevo.",
+    "En contra: la tarjeta no dice que es un ejemplo. Alguien puede creer que son sus datos.",
+    "Ojo: el título, la bajada y las cifras son textos nuevos. Si la escogés, te los paso en español y en inglés para aprobar.",
+    "La cuenta: ₡519,000 entre 173 horas son ₡3,000 por hora. ₡360,000 entre ₡3,000 son 120 horas."
+   ]
+  },
+  {
+   "h": "En pantalla chica",
+   "p": "Las cuatro a 320 × 568 px, el tamaño más chico que medí.",
+   "imgs": [
+    [
+     "v-5-chica-a.png",
+     "«Objetos flotando» y «La puerta es el botón» en pantalla chica, de noche",
+     "n"
+    ],
+    [
+     "v-6-chica-b.png",
+     "«Bloques de color» y «Horas en cuadritos» en pantalla chica, de noche",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Las cuatro caben sin deslizar a 320 × 568 px. Eso es la app instalada, sin las barras de Safari.",
+    "Con las barras de Safari en ese teléfono, «Horas en cuadritos» se desliza unos 89 px.",
+    "«Horas en cuadritos» queda densa: botones de 48 px y cuadritos de 9 px."
+   ]
+  },
+  {
+   "h": "Mi recomendación",
+   "p": "«Objetos flotando».",
+   "imgs": [],
+   "lista": [
+    "Es la referencia que más te gustó, con objetos nuestros.",
+    "Usa el arte nuevo completo.",
+    "Es la que más trabajo necesita todavía: separar las piezas y llenar mejor el espacio.",
+    "Mi duda: quieta se ve más vacía que «Bloques de color». Hay que verla moverse.",
+    "Segunda: «Bloques de color». Es la que se ve más terminada hoy."
+   ]
+  },
+  {
+   "h": "Cómo se hizo y qué falta",
+   "p": "Son maquetas vivas en una página aparte. No son la app.",
+   "imgs": [],
+   "lista": [
+    "Medido en Chromium: 1480 de 1480 casos. Son las cuatro opciones en 10 tamaños de teléfono, de día y de noche, en español y en inglés, con los tres juegos de objetos y en tres momentos del movimiento, más 40 casos con «Reducir movimiento».",
+    "Esa prueba no mide el espacio entre una pieza y otra. Por eso no vio las piezas montadas de «Objetos flotando».",
+    "Se vieron fallar las pruebas de texto, de toques, de contraste, de la suma de 120 y de 320 px. La del gesto de la puerta no se vio fallar.",
+    "El peor contraste es 4,57 a 1, en «Ver con datos de ejemplo» de día.",
+    "Con «Reducir movimiento» todo queda quieto y completo.",
+    "El arte es de Weave. El código solo coloca, escala, gira, recorta y mueve las piezas. Los bloques, el resplandor de la puerta y la pastilla son formas de interfaz.",
+    "Las piezas miden entre 285 y 444 px de ancho. En tu teléfono la puerta grande se puede ver blanda. Para la opción que escojás se piden más grandes a Weave.",
+    "Los videos van a 440 px, por eso se ven menos nítidos que las imágenes. Si un video no arranca, tocá el botón de reproducir.",
+    "Pasó por una revisión independiente. Halló dos videos que empezaban en blanco, las piezas montadas y que la comparación favorecía a «Objetos flotando». Corregí los videos y el texto. Las piezas montadas siguen ahí.",
+    "Falta: escoger el juego de objetos, y después pulir la opción que escojás.",
+    "Skills: artifact-design (esta página), design-critique (a favor y en contra) y frontend-design (las maquetas).",
+    "No comprobado en iPhone ni en Safari. Las maquetas usan medidas nuevas de CSS que Safari puede tratar distinto. Tampoco comprobé los videos en el visor de claude.ai.",
+    "El voto va en la tarjeta del chat."
+   ]
+  }
+ ]
+}

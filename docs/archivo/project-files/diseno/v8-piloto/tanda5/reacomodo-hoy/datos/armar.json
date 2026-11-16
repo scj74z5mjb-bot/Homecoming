@@ -1,0 +1,7574 @@
+[
+ {
+  "f": "antes-7114-base-440-dia.png",
+  "cual": "antes-7114",
+  "st": "base",
+  "w": 440,
+  "th": "light",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-uno-pagado-440-dia.png",
+  "cual": "antes-7114",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "light",
+  "alto": 1273,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-todos-pagados-440-dia.png",
+  "cual": "antes-7114",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "light",
+  "alto": 1197,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-deudas-440-dia.png",
+  "cual": "antes-7114",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "light",
+  "alto": 1042,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-una-deuda-440-dia.png",
+  "cual": "antes-7114",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "light",
+  "alto": 1253,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-cuotas-440-dia.png",
+  "cual": "antes-7114",
+  "st": "cuotas",
+  "w": 440,
+  "th": "light",
+  "alto": 1427,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-siete-440-dia.png",
+  "cual": "antes-7114",
+  "st": "siete",
+  "w": 440,
+  "th": "light",
+  "alto": 1282,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-dia-pago-hoy-440-dia.png",
+  "cual": "antes-7114",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "light",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-dia-pago-440-dia.png",
+  "cual": "antes-7114",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "light",
+  "alto": 1613,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-basico-440-dia.png",
+  "cual": "antes-7114",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "light",
+  "alto": 1301,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-no-alcanza-440-dia.png",
+  "cual": "antes-7114",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "light",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-largo-440-dia.png",
+  "cual": "antes-7114",
+  "st": "largo",
+  "w": 440,
+  "th": "light",
+  "alto": 1337,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-pro-440-dia.png",
+  "cual": "antes-7114",
+  "st": "pro",
+  "w": 440,
+  "th": "light",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-quincena-440-dia.png",
+  "cual": "antes-7114",
+  "st": "quincena",
+  "w": 440,
+  "th": "light",
+  "alto": 1282,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-base-440-noche.png",
+  "cual": "antes-7114",
+  "st": "base",
+  "w": 440,
+  "th": "dark",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-uno-pagado-440-noche.png",
+  "cual": "antes-7114",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "dark",
+  "alto": 1273,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-todos-pagados-440-noche.png",
+  "cual": "antes-7114",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "dark",
+  "alto": 1197,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-deudas-440-noche.png",
+  "cual": "antes-7114",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "dark",
+  "alto": 1042,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-una-deuda-440-noche.png",
+  "cual": "antes-7114",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "dark",
+  "alto": 1253,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-cuotas-440-noche.png",
+  "cual": "antes-7114",
+  "st": "cuotas",
+  "w": 440,
+  "th": "dark",
+  "alto": 1427,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-siete-440-noche.png",
+  "cual": "antes-7114",
+  "st": "siete",
+  "w": 440,
+  "th": "dark",
+  "alto": 1282,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-dia-pago-hoy-440-noche.png",
+  "cual": "antes-7114",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "dark",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-dia-pago-440-noche.png",
+  "cual": "antes-7114",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "dark",
+  "alto": 1613,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-basico-440-noche.png",
+  "cual": "antes-7114",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "dark",
+  "alto": 1301,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-no-alcanza-440-noche.png",
+  "cual": "antes-7114",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "dark",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-largo-440-noche.png",
+  "cual": "antes-7114",
+  "st": "largo",
+  "w": 440,
+  "th": "dark",
+  "alto": 1337,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-pro-440-noche.png",
+  "cual": "antes-7114",
+  "st": "pro",
+  "w": 440,
+  "th": "dark",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-quincena-440-noche.png",
+  "cual": "antes-7114",
+  "st": "quincena",
+  "w": 440,
+  "th": "dark",
+  "alto": 1282,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-base-390-dia.png",
+  "cual": "antes-7114",
+  "st": "base",
+  "w": 390,
+  "th": "light",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-uno-pagado-390-dia.png",
+  "cual": "antes-7114",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "light",
+  "alto": 1273,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-todos-pagados-390-dia.png",
+  "cual": "antes-7114",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "light",
+  "alto": 1197,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-deudas-390-dia.png",
+  "cual": "antes-7114",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "light",
+  "alto": 1068,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-una-deuda-390-dia.png",
+  "cual": "antes-7114",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "light",
+  "alto": 1253,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-cuotas-390-dia.png",
+  "cual": "antes-7114",
+  "st": "cuotas",
+  "w": 390,
+  "th": "light",
+  "alto": 1453,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-siete-390-dia.png",
+  "cual": "antes-7114",
+  "st": "siete",
+  "w": 390,
+  "th": "light",
+  "alto": 1282,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-dia-pago-hoy-390-dia.png",
+  "cual": "antes-7114",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "light",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-dia-pago-390-dia.png",
+  "cual": "antes-7114",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "light",
+  "alto": 1663,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-basico-390-dia.png",
+  "cual": "antes-7114",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "light",
+  "alto": 1301,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-no-alcanza-390-dia.png",
+  "cual": "antes-7114",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "light",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-largo-390-dia.png",
+  "cual": "antes-7114",
+  "st": "largo",
+  "w": 390,
+  "th": "light",
+  "alto": 1337,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-pro-390-dia.png",
+  "cual": "antes-7114",
+  "st": "pro",
+  "w": 390,
+  "th": "light",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-quincena-390-dia.png",
+  "cual": "antes-7114",
+  "st": "quincena",
+  "w": 390,
+  "th": "light",
+  "alto": 1282,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-base-390-noche.png",
+  "cual": "antes-7114",
+  "st": "base",
+  "w": 390,
+  "th": "dark",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-uno-pagado-390-noche.png",
+  "cual": "antes-7114",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "dark",
+  "alto": 1273,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-todos-pagados-390-noche.png",
+  "cual": "antes-7114",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "dark",
+  "alto": 1197,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-deudas-390-noche.png",
+  "cual": "antes-7114",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "dark",
+  "alto": 1068,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-una-deuda-390-noche.png",
+  "cual": "antes-7114",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "dark",
+  "alto": 1253,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-cuotas-390-noche.png",
+  "cual": "antes-7114",
+  "st": "cuotas",
+  "w": 390,
+  "th": "dark",
+  "alto": 1453,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-siete-390-noche.png",
+  "cual": "antes-7114",
+  "st": "siete",
+  "w": 390,
+  "th": "dark",
+  "alto": 1282,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-dia-pago-hoy-390-noche.png",
+  "cual": "antes-7114",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "dark",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-dia-pago-390-noche.png",
+  "cual": "antes-7114",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "dark",
+  "alto": 1663,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-basico-390-noche.png",
+  "cual": "antes-7114",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "dark",
+  "alto": 1301,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-no-alcanza-390-noche.png",
+  "cual": "antes-7114",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "dark",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-largo-390-noche.png",
+  "cual": "antes-7114",
+  "st": "largo",
+  "w": 390,
+  "th": "dark",
+  "alto": 1337,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-pro-390-noche.png",
+  "cual": "antes-7114",
+  "st": "pro",
+  "w": 390,
+  "th": "dark",
+  "alto": 1271,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-quincena-390-noche.png",
+  "cual": "antes-7114",
+  "st": "quincena",
+  "w": 390,
+  "th": "dark",
+  "alto": 1282,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-base-320-dia.png",
+  "cual": "antes-7114",
+  "st": "base",
+  "w": 320,
+  "th": "light",
+  "alto": 1374,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-uno-pagado-320-dia.png",
+  "cual": "antes-7114",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "light",
+  "alto": 1376,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-todos-pagados-320-dia.png",
+  "cual": "antes-7114",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "light",
+  "alto": 1329,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-deudas-320-dia.png",
+  "cual": "antes-7114",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "light",
+  "alto": 1184,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-una-deuda-320-dia.png",
+  "cual": "antes-7114",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "light",
+  "alto": 1370,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-cuotas-320-dia.png",
+  "cual": "antes-7114",
+  "st": "cuotas",
+  "w": 320,
+  "th": "light",
+  "alto": 1538,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-siete-320-dia.png",
+  "cual": "antes-7114",
+  "st": "siete",
+  "w": 320,
+  "th": "light",
+  "alto": 1385,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-dia-pago-hoy-320-dia.png",
+  "cual": "antes-7114",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "light",
+  "alto": 1374,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-dia-pago-320-dia.png",
+  "cual": "antes-7114",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "light",
+  "alto": 1755,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-basico-320-dia.png",
+  "cual": "antes-7114",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "light",
+  "alto": 1383,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-no-alcanza-320-dia.png",
+  "cual": "antes-7114",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "light",
+  "alto": 1343,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-largo-320-dia.png",
+  "cual": "antes-7114",
+  "st": "largo",
+  "w": 320,
+  "th": "light",
+  "alto": 1479,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-pro-320-dia.png",
+  "cual": "antes-7114",
+  "st": "pro",
+  "w": 320,
+  "th": "light",
+  "alto": 1374,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-quincena-320-dia.png",
+  "cual": "antes-7114",
+  "st": "quincena",
+  "w": 320,
+  "th": "light",
+  "alto": 1385,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-base-320-noche.png",
+  "cual": "antes-7114",
+  "st": "base",
+  "w": 320,
+  "th": "dark",
+  "alto": 1374,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-uno-pagado-320-noche.png",
+  "cual": "antes-7114",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "dark",
+  "alto": 1376,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-todos-pagados-320-noche.png",
+  "cual": "antes-7114",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "dark",
+  "alto": 1329,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-deudas-320-noche.png",
+  "cual": "antes-7114",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1184,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-una-deuda-320-noche.png",
+  "cual": "antes-7114",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "dark",
+  "alto": 1370,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-cuotas-320-noche.png",
+  "cual": "antes-7114",
+  "st": "cuotas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1538,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-siete-320-noche.png",
+  "cual": "antes-7114",
+  "st": "siete",
+  "w": 320,
+  "th": "dark",
+  "alto": 1385,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-dia-pago-hoy-320-noche.png",
+  "cual": "antes-7114",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "dark",
+  "alto": 1374,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-dia-pago-320-noche.png",
+  "cual": "antes-7114",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "dark",
+  "alto": 1755,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-sin-basico-320-noche.png",
+  "cual": "antes-7114",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "dark",
+  "alto": 1383,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-no-alcanza-320-noche.png",
+  "cual": "antes-7114",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "dark",
+  "alto": 1343,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-largo-320-noche.png",
+  "cual": "antes-7114",
+  "st": "largo",
+  "w": 320,
+  "th": "dark",
+  "alto": 1479,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-pro-320-noche.png",
+  "cual": "antes-7114",
+  "st": "pro",
+  "w": 320,
+  "th": "dark",
+  "alto": 1374,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "antes-7114-quincena-320-noche.png",
+  "cual": "antes-7114",
+  "st": "quincena",
+  "w": 320,
+  "th": "dark",
+  "alto": 1385,
+  "bloques": [],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-base-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "base",
+  "w": 440,
+  "th": "light",
+  "alto": 1164,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-uno-pagado-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "light",
+  "alto": 1184,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-todos-pagados-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "light",
+  "alto": 1054,
+  "bloques": [
+   "cr-franja:242",
+   "cr-accesos:104",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-deudas-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "light",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:160",
+   "stepsCard:270",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-una-deuda-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "light",
+  "alto": 1106,
+  "bloques": [
+   "cr-franja:428",
+   "hoyCajitas:160",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-cuotas-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "cuotas",
+  "w": 440,
+  "th": "light",
+  "alto": 1314,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "cuoCard:120",
+   "hoyCajitas:160",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-siete-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "siete",
+  "w": 440,
+  "th": "light",
+  "alto": 1178,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:160",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-dia-pago-hoy-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "light",
+  "alto": 1164,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-dia-pago-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "light",
+  "alto": 1574,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-basico-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "light",
+  "alto": 1186,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:166",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-no-alcanza-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "light",
+  "alto": 1165,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:167",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-largo-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "largo",
+  "w": 440,
+  "th": "light",
+  "alto": 1221,
+  "bloques": [
+   "cr-franja:428",
+   "cr-accesos:84",
+   "hoyCajitas:167",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-pro-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "pro",
+  "w": 440,
+  "th": "light",
+  "alto": 1164,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-quincena-440-dia.png",
+  "cual": "v8-hoy",
+  "st": "quincena",
+  "w": 440,
+  "th": "light",
+  "alto": 1184,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-base-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "base",
+  "w": 440,
+  "th": "dark",
+  "alto": 1164,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-uno-pagado-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "dark",
+  "alto": 1184,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-todos-pagados-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "dark",
+  "alto": 1054,
+  "bloques": [
+   "cr-franja:242",
+   "cr-accesos:104",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-deudas-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "dark",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:160",
+   "stepsCard:270",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-una-deuda-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "dark",
+  "alto": 1106,
+  "bloques": [
+   "cr-franja:428",
+   "hoyCajitas:160",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-cuotas-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "cuotas",
+  "w": 440,
+  "th": "dark",
+  "alto": 1314,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "cuoCard:120",
+   "hoyCajitas:160",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-siete-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "siete",
+  "w": 440,
+  "th": "dark",
+  "alto": 1178,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:160",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-dia-pago-hoy-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "dark",
+  "alto": 1164,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-dia-pago-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "dark",
+  "alto": 1574,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-basico-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "dark",
+  "alto": 1186,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:166",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-no-alcanza-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "dark",
+  "alto": 1165,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:167",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-largo-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "largo",
+  "w": 440,
+  "th": "dark",
+  "alto": 1221,
+  "bloques": [
+   "cr-franja:428",
+   "cr-accesos:84",
+   "hoyCajitas:167",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-pro-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "pro",
+  "w": 440,
+  "th": "dark",
+  "alto": 1164,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-quincena-440-noche.png",
+  "cual": "v8-hoy",
+  "st": "quincena",
+  "w": 440,
+  "th": "dark",
+  "alto": 1184,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-base-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "base",
+  "w": 390,
+  "th": "light",
+  "alto": 1182,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-uno-pagado-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "light",
+  "alto": 1202,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-todos-pagados-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "light",
+  "alto": 1072,
+  "bloques": [
+   "cr-franja:242",
+   "cr-accesos:104",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-deudas-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "light",
+  "alto": 941,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:167",
+   "stepsCard:290",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-una-deuda-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "light",
+  "alto": 1112,
+  "bloques": [
+   "cr-franja:428",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-cuotas-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "cuotas",
+  "w": 390,
+  "th": "light",
+  "alto": 1345,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "cuoCard:120",
+   "hoyCajitas:191",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-siete-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "siete",
+  "w": 390,
+  "th": "light",
+  "alto": 1202,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-dia-pago-hoy-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "light",
+  "alto": 1182,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-dia-pago-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "light",
+  "alto": 1592,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-basico-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "light",
+  "alto": 1204,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:184",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-no-alcanza-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "light",
+  "alto": 1191,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:193",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-largo-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "largo",
+  "w": 390,
+  "th": "light",
+  "alto": 1269,
+  "bloques": [
+   "cr-franja:420",
+   "cr-accesos:84",
+   "hoyCajitas:223",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-pro-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "pro",
+  "w": 390,
+  "th": "light",
+  "alto": 1182,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-quincena-390-dia.png",
+  "cual": "v8-hoy",
+  "st": "quincena",
+  "w": 390,
+  "th": "light",
+  "alto": 1202,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-base-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "base",
+  "w": 390,
+  "th": "dark",
+  "alto": 1182,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-uno-pagado-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "dark",
+  "alto": 1202,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-todos-pagados-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "dark",
+  "alto": 1072,
+  "bloques": [
+   "cr-franja:242",
+   "cr-accesos:104",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-deudas-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "dark",
+  "alto": 941,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:167",
+   "stepsCard:290",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-una-deuda-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "dark",
+  "alto": 1112,
+  "bloques": [
+   "cr-franja:428",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-cuotas-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "cuotas",
+  "w": 390,
+  "th": "dark",
+  "alto": 1345,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "cuoCard:120",
+   "hoyCajitas:191",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-siete-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "siete",
+  "w": 390,
+  "th": "dark",
+  "alto": 1202,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-dia-pago-hoy-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "dark",
+  "alto": 1182,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-dia-pago-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "dark",
+  "alto": 1592,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-basico-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "dark",
+  "alto": 1204,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:184",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-no-alcanza-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "dark",
+  "alto": 1191,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:193",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-largo-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "largo",
+  "w": 390,
+  "th": "dark",
+  "alto": 1269,
+  "bloques": [
+   "cr-franja:420",
+   "cr-accesos:84",
+   "hoyCajitas:223",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-pro-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "pro",
+  "w": 390,
+  "th": "dark",
+  "alto": 1182,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:84",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-quincena-390-noche.png",
+  "cual": "v8-hoy",
+  "st": "quincena",
+  "w": 390,
+  "th": "dark",
+  "alto": 1202,
+  "bloques": [
+   "cr-franja:372",
+   "cr-accesos:104",
+   "hoyCajitas:184",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-base-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "base",
+  "w": 320,
+  "th": "light",
+  "alto": 1219,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-uno-pagado-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "light",
+  "alto": 1239,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:104",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-todos-pagados-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "light",
+  "alto": 1139,
+  "bloques": [
+   "cr-franja:254",
+   "cr-accesos:104",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-deudas-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "light",
+  "alto": 1037,
+  "bloques": [
+   "cr-franja:100",
+   "hoyCajitas:207",
+   "stepsCard:330",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-una-deuda-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "light",
+  "alto": 1151,
+  "bloques": [
+   "cr-franja:410",
+   "hoyCajitas:191",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-cuotas-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "cuotas",
+  "w": 320,
+  "th": "light",
+  "alto": 1397,
+  "bloques": [
+   "cr-franja:358",
+   "cr-accesos:104",
+   "cuoCard:142",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-siete-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "siete",
+  "w": 320,
+  "th": "light",
+  "alto": 1227,
+  "bloques": [
+   "cr-franja:358",
+   "cr-accesos:104",
+   "hoyCajitas:191",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-dia-pago-hoy-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "light",
+  "alto": 1219,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-dia-pago-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "light",
+  "alto": 1647,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "k36Card:240",
+   "pd30Card:164",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-basico-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "light",
+  "alto": 1243,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "hoyCajitas:209",
+   "stepsCard:172",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-no-alcanza-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "light",
+  "alto": 1237,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "hoyCajitas:225",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-largo-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "largo",
+  "w": 320,
+  "th": "light",
+  "alto": 1613,
+  "bloques": [
+   "cr-franja:396",
+   "cr-accesos:84",
+   "hoyCajitas:559",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-pro-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "pro",
+  "w": 320,
+  "th": "light",
+  "alto": 1219,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-quincena-320-dia.png",
+  "cual": "v8-hoy",
+  "st": "quincena",
+  "w": 320,
+  "th": "light",
+  "alto": 1239,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:104",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-base-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "base",
+  "w": 320,
+  "th": "dark",
+  "alto": 1219,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-uno-pagado-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "dark",
+  "alto": 1239,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:104",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-todos-pagados-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "dark",
+  "alto": 1139,
+  "bloques": [
+   "cr-franja:254",
+   "cr-accesos:104",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-deudas-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1037,
+  "bloques": [
+   "cr-franja:100",
+   "hoyCajitas:207",
+   "stepsCard:330",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-una-deuda-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "dark",
+  "alto": 1151,
+  "bloques": [
+   "cr-franja:410",
+   "hoyCajitas:191",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-cuotas-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "cuotas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1397,
+  "bloques": [
+   "cr-franja:358",
+   "cr-accesos:104",
+   "cuoCard:142",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-siete-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "siete",
+  "w": 320,
+  "th": "dark",
+  "alto": 1227,
+  "bloques": [
+   "cr-franja:358",
+   "cr-accesos:104",
+   "hoyCajitas:191",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-dia-pago-hoy-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "dark",
+  "alto": 1219,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-dia-pago-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "dark",
+  "alto": 1647,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "k36Card:240",
+   "pd30Card:164",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-sin-basico-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "dark",
+  "alto": 1243,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "hoyCajitas:209",
+   "stepsCard:172",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-no-alcanza-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "dark",
+  "alto": 1237,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "hoyCajitas:225",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-largo-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "largo",
+  "w": 320,
+  "th": "dark",
+  "alto": 1613,
+  "bloques": [
+   "cr-franja:396",
+   "cr-accesos:84",
+   "hoyCajitas:559",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-pro-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "pro",
+  "w": 320,
+  "th": "dark",
+  "alto": 1219,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:84",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "v8-hoy-quincena-320-noche.png",
+  "cual": "v8-hoy",
+  "st": "quincena",
+  "w": 320,
+  "th": "dark",
+  "alto": 1239,
+  "bloques": [
+   "cr-franja:354",
+   "cr-accesos:104",
+   "hoyCajitas:207",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-base-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "base",
+  "w": 440,
+  "th": "light",
+  "alto": 1117,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-uno-pagado-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "light",
+  "alto": 1117,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-todos-pagados-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "light",
+  "alto": 987,
+  "bloques": [
+   "cr-franja:242",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-deudas-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "light",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:160",
+   "stepsCard:270",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-una-deuda-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "light",
+  "alto": 1090,
+  "bloques": [
+   "cr-franja:428",
+   "hoyCajitas:160",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-cuotas-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "cuotas",
+  "w": 440,
+  "th": "light",
+  "alto": 1254,
+  "bloques": [
+   "cr-franja:372",
+   "cuoCard:120",
+   "hoyCajitas:236",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-siete-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "siete",
+  "w": 440,
+  "th": "light",
+  "alto": 1110,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:236",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-dia-pago-hoy-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "light",
+  "alto": 1117,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-dia-pago-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "light",
+  "alto": 1543,
+  "bloques": [
+   "cr-franja:372",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-basico-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "light",
+  "alto": 1139,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-no-alcanza-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "light",
+  "alto": 1118,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:244",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-pro-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "pro",
+  "w": 440,
+  "th": "light",
+  "alto": 1117,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-quincena-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "quincena",
+  "w": 440,
+  "th": "light",
+  "alto": 1117,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-base-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "base",
+  "w": 440,
+  "th": "dark",
+  "alto": 1117,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-uno-pagado-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "dark",
+  "alto": 1117,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-todos-pagados-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "dark",
+  "alto": 987,
+  "bloques": [
+   "cr-franja:242",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-deudas-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "dark",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:160",
+   "stepsCard:270",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-una-deuda-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "dark",
+  "alto": 1090,
+  "bloques": [
+   "cr-franja:428",
+   "hoyCajitas:160",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-cuotas-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "cuotas",
+  "w": 440,
+  "th": "dark",
+  "alto": 1254,
+  "bloques": [
+   "cr-franja:372",
+   "cuoCard:120",
+   "hoyCajitas:236",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-siete-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "siete",
+  "w": 440,
+  "th": "dark",
+  "alto": 1110,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:236",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-dia-pago-hoy-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "dark",
+  "alto": 1117,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-dia-pago-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "dark",
+  "alto": 1543,
+  "bloques": [
+   "cr-franja:372",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-basico-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "dark",
+  "alto": 1139,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-no-alcanza-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "dark",
+  "alto": 1118,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:244",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-pro-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "pro",
+  "w": 440,
+  "th": "dark",
+  "alto": 1117,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-quincena-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "quincena",
+  "w": 440,
+  "th": "dark",
+  "alto": 1117,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-base-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "base",
+  "w": 390,
+  "th": "light",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-uno-pagado-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "light",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-todos-pagados-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "light",
+  "alto": 1005,
+  "bloques": [
+   "cr-franja:242",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-deudas-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "light",
+  "alto": 925,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:167",
+   "stepsCard:290",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-una-deuda-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "light",
+  "alto": 1096,
+  "bloques": [
+   "cr-franja:428",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-cuotas-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "cuotas",
+  "w": 390,
+  "th": "light",
+  "alto": 1286,
+  "bloques": [
+   "cr-franja:372",
+   "cuoCard:120",
+   "hoyCajitas:268",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-siete-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "siete",
+  "w": 390,
+  "th": "light",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-dia-pago-hoy-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "light",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-dia-pago-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "light",
+  "alto": 1561,
+  "bloques": [
+   "cr-franja:372",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-basico-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "light",
+  "alto": 1157,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-no-alcanza-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "light",
+  "alto": 1144,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:270",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-pro-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "pro",
+  "w": 390,
+  "th": "light",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-quincena-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "quincena",
+  "w": 390,
+  "th": "light",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-base-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "base",
+  "w": 390,
+  "th": "dark",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-uno-pagado-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "dark",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-todos-pagados-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "dark",
+  "alto": 1005,
+  "bloques": [
+   "cr-franja:242",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-deudas-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "dark",
+  "alto": 925,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:167",
+   "stepsCard:290",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-una-deuda-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "dark",
+  "alto": 1096,
+  "bloques": [
+   "cr-franja:428",
+   "hoyCajitas:166",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-cuotas-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "cuotas",
+  "w": 390,
+  "th": "dark",
+  "alto": 1286,
+  "bloques": [
+   "cr-franja:372",
+   "cuoCard:120",
+   "hoyCajitas:268",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-siete-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "siete",
+  "w": 390,
+  "th": "dark",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-dia-pago-hoy-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "dark",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-dia-pago-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "dark",
+  "alto": 1561,
+  "bloques": [
+   "cr-franja:372",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-basico-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "dark",
+  "alto": 1157,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-no-alcanza-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "dark",
+  "alto": 1144,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:270",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-pro-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "pro",
+  "w": 390,
+  "th": "dark",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-quincena-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "quincena",
+  "w": 390,
+  "th": "dark",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:372",
+   "hoyCajitas:261",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-base-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "base",
+  "w": 320,
+  "th": "light",
+  "alto": 1172,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-uno-pagado-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "light",
+  "alto": 1172,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-todos-pagados-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "light",
+  "alto": 1072,
+  "bloques": [
+   "cr-franja:254",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-deudas-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "light",
+  "alto": 1021,
+  "bloques": [
+   "cr-franja:100",
+   "hoyCajitas:207",
+   "stepsCard:330",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-una-deuda-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "light",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:410",
+   "hoyCajitas:191",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-cuotas-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "cuotas",
+  "w": 320,
+  "th": "light",
+  "alto": 1342,
+  "bloques": [
+   "cr-franja:358",
+   "cuoCard:142",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-siete-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "siete",
+  "w": 320,
+  "th": "light",
+  "alto": 1160,
+  "bloques": [
+   "cr-franja:358",
+   "hoyCajitas:268",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-dia-pago-hoy-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "light",
+  "alto": 1172,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-dia-pago-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "light",
+  "alto": 1624,
+  "bloques": [
+   "cr-franja:354",
+   "k36Card:240",
+   "pd30Card:164",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-basico-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "light",
+  "alto": 1196,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:286",
+   "stepsCard:172",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-no-alcanza-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "light",
+  "alto": 1190,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:302",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-pro-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "pro",
+  "w": 320,
+  "th": "light",
+  "alto": 1172,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-quincena-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "quincena",
+  "w": 320,
+  "th": "light",
+  "alto": 1172,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-base-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "base",
+  "w": 320,
+  "th": "dark",
+  "alto": 1172,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-uno-pagado-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "dark",
+  "alto": 1172,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-todos-pagados-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "dark",
+  "alto": 1072,
+  "bloques": [
+   "cr-franja:254",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-deudas-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1021,
+  "bloques": [
+   "cr-franja:100",
+   "hoyCajitas:207",
+   "stepsCard:330",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-una-deuda-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "dark",
+  "alto": 1135,
+  "bloques": [
+   "cr-franja:410",
+   "hoyCajitas:191",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-cuotas-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "cuotas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1342,
+  "bloques": [
+   "cr-franja:358",
+   "cuoCard:142",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-siete-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "siete",
+  "w": 320,
+  "th": "dark",
+  "alto": 1160,
+  "bloques": [
+   "cr-franja:358",
+   "hoyCajitas:268",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-dia-pago-hoy-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "dark",
+  "alto": 1172,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-dia-pago-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "dark",
+  "alto": 1624,
+  "bloques": [
+   "cr-franja:354",
+   "k36Card:240",
+   "pd30Card:164",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-sin-basico-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "dark",
+  "alto": 1196,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:286",
+   "stepsCard:172",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-no-alcanza-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "dark",
+  "alto": 1190,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:302",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-pro-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "pro",
+  "w": 320,
+  "th": "dark",
+  "alto": 1172,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-quincena-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "quincena",
+  "w": 320,
+  "th": "dark",
+  "alto": 1172,
+  "bloques": [
+   "cr-franja:354",
+   "hoyCajitas:284",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-plegado-siete-440-dia.png",
+  "cual": "mes-en-el-camino-plegado",
+  "st": "siete",
+  "w": 440,
+  "th": "light",
+  "alto": 1510,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:528",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-plegado-siete-440-noche.png",
+  "cual": "mes-en-el-camino-plegado",
+  "st": "siete",
+  "w": 440,
+  "th": "dark",
+  "alto": 1510,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:528",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-plegado-siete-390-dia.png",
+  "cual": "mes-en-el-camino-plegado",
+  "st": "siete",
+  "w": 390,
+  "th": "light",
+  "alto": 1582,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:576",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-plegado-siete-390-noche.png",
+  "cual": "mes-en-el-camino-plegado",
+  "st": "siete",
+  "w": 390,
+  "th": "dark",
+  "alto": 1582,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:576",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-plegado-siete-320-dia.png",
+  "cual": "mes-en-el-camino-plegado",
+  "st": "siete",
+  "w": 320,
+  "th": "light",
+  "alto": 1648,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:624",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-plegado-siete-320-noche.png",
+  "cual": "mes-en-el-camino-plegado",
+  "st": "siete",
+  "w": 320,
+  "th": "dark",
+  "alto": 1648,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:624",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-base-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "base",
+  "w": 440,
+  "th": "light",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-uno-pagado-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "light",
+  "alto": 1147,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:273",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todos-pagados-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "light",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:242",
+   "rcMes:203",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-deudas-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "light",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:160",
+   "stepsCard:270",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-una-deuda-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "light",
+  "alto": 1093,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:163",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-cuotas-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "cuotas",
+  "w": 440,
+  "th": "light",
+  "alto": 1361,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "cuoCard:120",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-siete-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "siete",
+  "w": 440,
+  "th": "light",
+  "alto": 1357,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:483",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-dia-pago-hoy-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "light",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-dia-pago-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "light",
+  "alto": 1643,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "k36Card:215",
+   "pd30Card:164",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-basico-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "light",
+  "alto": 1239,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-no-alcanza-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "light",
+  "alto": 1219,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:345",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-largo-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "largo",
+  "w": 440,
+  "th": "light",
+  "alto": 1345,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:415",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-pro-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "pro",
+  "w": 440,
+  "th": "light",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-quincena-440-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "quincena",
+  "w": 440,
+  "th": "light",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-base-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "base",
+  "w": 440,
+  "th": "dark",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-uno-pagado-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "dark",
+  "alto": 1147,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:273",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todos-pagados-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "dark",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:242",
+   "rcMes:203",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-deudas-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "dark",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:160",
+   "stepsCard:270",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-una-deuda-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "dark",
+  "alto": 1093,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:163",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-cuotas-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "cuotas",
+  "w": 440,
+  "th": "dark",
+  "alto": 1361,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "cuoCard:120",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-siete-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "siete",
+  "w": 440,
+  "th": "dark",
+  "alto": 1357,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:483",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-dia-pago-hoy-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "dark",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-dia-pago-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "dark",
+  "alto": 1643,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "k36Card:215",
+   "pd30Card:164",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-basico-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "dark",
+  "alto": 1239,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-no-alcanza-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "dark",
+  "alto": 1219,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:345",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-largo-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "largo",
+  "w": 440,
+  "th": "dark",
+  "alto": 1345,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:415",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-pro-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "pro",
+  "w": 440,
+  "th": "dark",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-quincena-440-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "quincena",
+  "w": 440,
+  "th": "dark",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-base-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "base",
+  "w": 390,
+  "th": "light",
+  "alto": 1265,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-uno-pagado-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "light",
+  "alto": 1195,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:321",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todos-pagados-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "light",
+  "alto": 995,
+  "bloques": [
+   "cr-franja:242",
+   "rcMes:251",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-deudas-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "light",
+  "alto": 925,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:167",
+   "stepsCard:290",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-una-deuda-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "light",
+  "alto": 1123,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:193",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-cuotas-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "cuotas",
+  "w": 390,
+  "th": "light",
+  "alto": 1409,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "cuoCard:120",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-siete-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "siete",
+  "w": 390,
+  "th": "light",
+  "alto": 1429,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:555",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-dia-pago-hoy-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "light",
+  "alto": 1265,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-dia-pago-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "light",
+  "alto": 1691,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "k36Card:215",
+   "pd30Card:164",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-basico-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "light",
+  "alto": 1281,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:385",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-no-alcanza-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "light",
+  "alto": 1267,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:393",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-largo-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "largo",
+  "w": 390,
+  "th": "light",
+  "alto": 1367,
+  "bloques": [
+   "cr-franja:420",
+   "rcMes:445",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-pro-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "pro",
+  "w": 390,
+  "th": "light",
+  "alto": 1265,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-quincena-390-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "quincena",
+  "w": 390,
+  "th": "light",
+  "alto": 1265,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-base-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "base",
+  "w": 390,
+  "th": "dark",
+  "alto": 1265,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-uno-pagado-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "dark",
+  "alto": 1195,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:321",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todos-pagados-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "dark",
+  "alto": 995,
+  "bloques": [
+   "cr-franja:242",
+   "rcMes:251",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-deudas-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "dark",
+  "alto": 925,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:167",
+   "stepsCard:290",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-una-deuda-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "dark",
+  "alto": 1123,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:193",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-cuotas-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "cuotas",
+  "w": 390,
+  "th": "dark",
+  "alto": 1409,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "cuoCard:120",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-siete-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "siete",
+  "w": 390,
+  "th": "dark",
+  "alto": 1429,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:555",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-dia-pago-hoy-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "dark",
+  "alto": 1265,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-dia-pago-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "dark",
+  "alto": 1691,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "k36Card:215",
+   "pd30Card:164",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-basico-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "dark",
+  "alto": 1281,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:385",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-no-alcanza-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "dark",
+  "alto": 1267,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:393",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-largo-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "largo",
+  "w": 390,
+  "th": "dark",
+  "alto": 1367,
+  "bloques": [
+   "cr-franja:420",
+   "rcMes:445",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-pro-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "pro",
+  "w": 390,
+  "th": "dark",
+  "alto": 1265,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-quincena-390-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "quincena",
+  "w": 390,
+  "th": "dark",
+  "alto": 1265,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-base-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "base",
+  "w": 320,
+  "th": "light",
+  "alto": 1319,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-uno-pagado-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "light",
+  "alto": 1225,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:337",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todos-pagados-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "light",
+  "alto": 1055,
+  "bloques": [
+   "cr-franja:254",
+   "rcMes:267",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-deudas-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "light",
+  "alto": 1021,
+  "bloques": [
+   "cr-franja:100",
+   "hoyCajitas:207",
+   "stepsCard:330",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-una-deuda-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "light",
+  "alto": 1155,
+  "bloques": [
+   "cr-franja:410",
+   "rcMes:211",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-cuotas-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "cuotas",
+  "w": 320,
+  "th": "light",
+  "alto": 1473,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:415",
+   "cuoCard:142",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-siete-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "siete",
+  "w": 320,
+  "th": "light",
+  "alto": 1495,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:603",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-dia-pago-hoy-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "light",
+  "alto": 1319,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-dia-pago-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "light",
+  "alto": 1771,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:431",
+   "k36Card:240",
+   "pd30Card:164",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-basico-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "light",
+  "alto": 1335,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:425",
+   "stepsCard:172",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-no-alcanza-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "light",
+  "alto": 1325,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:437",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-largo-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "largo",
+  "w": 320,
+  "th": "light",
+  "alto": 1383,
+  "bloques": [
+   "cr-franja:396",
+   "rcMes:453",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-pro-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "pro",
+  "w": 320,
+  "th": "light",
+  "alto": 1319,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-quincena-320-dia.png",
+  "cual": "mes-en-el-camino",
+  "st": "quincena",
+  "w": 320,
+  "th": "light",
+  "alto": 1343,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:455",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-base-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "base",
+  "w": 320,
+  "th": "dark",
+  "alto": 1319,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-uno-pagado-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "dark",
+  "alto": 1225,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:337",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todos-pagados-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "dark",
+  "alto": 1055,
+  "bloques": [
+   "cr-franja:254",
+   "rcMes:267",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-deudas-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1021,
+  "bloques": [
+   "cr-franja:100",
+   "hoyCajitas:207",
+   "stepsCard:330",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-una-deuda-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "dark",
+  "alto": 1155,
+  "bloques": [
+   "cr-franja:410",
+   "rcMes:211",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-cuotas-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "cuotas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1473,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:415",
+   "cuoCard:142",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-siete-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "siete",
+  "w": 320,
+  "th": "dark",
+  "alto": 1495,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:603",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-dia-pago-hoy-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "dark",
+  "alto": 1319,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-dia-pago-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "dark",
+  "alto": 1771,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:431",
+   "k36Card:240",
+   "pd30Card:164",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-sin-basico-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "dark",
+  "alto": 1335,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:425",
+   "stepsCard:172",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-no-alcanza-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "dark",
+  "alto": 1325,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:437",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-largo-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "largo",
+  "w": 320,
+  "th": "dark",
+  "alto": 1383,
+  "bloques": [
+   "cr-franja:396",
+   "rcMes:453",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-pro-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "pro",
+  "w": 320,
+  "th": "dark",
+  "alto": 1319,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-quincena-320-noche.png",
+  "cual": "mes-en-el-camino",
+  "st": "quincena",
+  "w": 320,
+  "th": "dark",
+  "alto": 1343,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:455",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-base-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "base",
+  "w": 440,
+  "th": "light",
+  "alto": 1324,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-uno-pagado-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "light",
+  "alto": 1324,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-todos-pagados-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "light",
+  "alto": 1194,
+  "bloques": [
+   "cr-franja:242",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-deudas-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "light",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:160",
+   "stepsCard:270",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-una-deuda-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "light",
+  "alto": 1234,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:196",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-cuotas-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "cuotas",
+  "w": 440,
+  "th": "light",
+  "alto": 1602,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:476",
+   "cuoCard:120",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-siete-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "siete",
+  "w": 440,
+  "th": "light",
+  "alto": 1598,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:616",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-dia-pago-hoy-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "light",
+  "alto": 1324,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-dia-pago-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "light",
+  "alto": 1750,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-basico-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "light",
+  "alto": 1346,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-no-alcanza-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "light",
+  "alto": 1326,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:338",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-largo-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "largo",
+  "w": 440,
+  "th": "light",
+  "alto": 1494,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:456",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-pro-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "pro",
+  "w": 440,
+  "th": "light",
+  "alto": 1324,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-quincena-440-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "quincena",
+  "w": 440,
+  "th": "light",
+  "alto": 1418,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:430",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-base-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "base",
+  "w": 440,
+  "th": "dark",
+  "alto": 1324,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-uno-pagado-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "dark",
+  "alto": 1324,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-todos-pagados-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "dark",
+  "alto": 1194,
+  "bloques": [
+   "cr-franja:242",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-deudas-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "dark",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:160",
+   "stepsCard:270",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-una-deuda-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "dark",
+  "alto": 1234,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:196",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-cuotas-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "cuotas",
+  "w": 440,
+  "th": "dark",
+  "alto": 1602,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:476",
+   "cuoCard:120",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-siete-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "siete",
+  "w": 440,
+  "th": "dark",
+  "alto": 1598,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:616",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-dia-pago-hoy-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "dark",
+  "alto": 1324,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-dia-pago-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "dark",
+  "alto": 1750,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-basico-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "dark",
+  "alto": 1346,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-no-alcanza-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "dark",
+  "alto": 1326,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:338",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-largo-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "largo",
+  "w": 440,
+  "th": "dark",
+  "alto": 1494,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:456",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-pro-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "pro",
+  "w": 440,
+  "th": "dark",
+  "alto": 1324,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:336",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-quincena-440-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "quincena",
+  "w": 440,
+  "th": "dark",
+  "alto": 1418,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:430",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-base-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "base",
+  "w": 390,
+  "th": "light",
+  "alto": 1366,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:360",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-uno-pagado-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "light",
+  "alto": 1366,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:360",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-todos-pagados-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "light",
+  "alto": 1236,
+  "bloques": [
+   "cr-franja:242",
+   "rcMes:360",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-deudas-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "light",
+  "alto": 925,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:167",
+   "stepsCard:290",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-una-deuda-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "light",
+  "alto": 1264,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:220",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-cuotas-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "cuotas",
+  "w": 390,
+  "th": "light",
+  "alto": 1650,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:500",
+   "cuoCard:120",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-siete-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "siete",
+  "w": 390,
+  "th": "light",
+  "alto": 1694,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:688",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-dia-pago-hoy-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "light",
+  "alto": 1366,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:360",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-dia-pago-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "light",
+  "alto": 1792,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:360",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-basico-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "light",
+  "alto": 1382,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:354",
+   "hoyCajitas:108",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-no-alcanza-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "light",
+  "alto": 1368,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:362",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-largo-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "largo",
+  "w": 390,
+  "th": "light",
+  "alto": 1520,
+  "bloques": [
+   "cr-franja:420",
+   "rcMes:484",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-pro-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "pro",
+  "w": 390,
+  "th": "light",
+  "alto": 1366,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:360",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-quincena-390-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "quincena",
+  "w": 390,
+  "th": "light",
+  "alto": 1460,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:454",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-base-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "base",
+  "w": 390,
+  "th": "dark",
+  "alto": 1366,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:360",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-uno-pagado-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "dark",
+  "alto": 1366,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:360",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-todos-pagados-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "dark",
+  "alto": 1236,
+  "bloques": [
+   "cr-franja:242",
+   "rcMes:360",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-deudas-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "dark",
+  "alto": 925,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:167",
+   "stepsCard:290",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-una-deuda-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "dark",
+  "alto": 1264,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:220",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-cuotas-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "cuotas",
+  "w": 390,
+  "th": "dark",
+  "alto": 1650,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:500",
+   "cuoCard:120",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-siete-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "siete",
+  "w": 390,
+  "th": "dark",
+  "alto": 1694,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:688",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-dia-pago-hoy-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "dark",
+  "alto": 1366,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:360",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-dia-pago-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "dark",
+  "alto": 1792,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:360",
+   "k36Card:215",
+   "pd30Card:164",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-basico-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "dark",
+  "alto": 1382,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:354",
+   "hoyCajitas:108",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-no-alcanza-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "dark",
+  "alto": 1368,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:362",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-largo-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "largo",
+  "w": 390,
+  "th": "dark",
+  "alto": 1520,
+  "bloques": [
+   "cr-franja:420",
+   "rcMes:484",
+   "hoyCajitas:90",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-pro-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "pro",
+  "w": 390,
+  "th": "dark",
+  "alto": 1366,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:360",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-quincena-390-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "quincena",
+  "w": 390,
+  "th": "dark",
+  "alto": 1460,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:454",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-base-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "base",
+  "w": 320,
+  "th": "light",
+  "alto": 1420,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:384",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-uno-pagado-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "light",
+  "alto": 1420,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:384",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-todos-pagados-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "light",
+  "alto": 1320,
+  "bloques": [
+   "cr-franja:254",
+   "rcMes:384",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-deudas-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "light",
+  "alto": 1021,
+  "bloques": [
+   "cr-franja:100",
+   "hoyCajitas:207",
+   "stepsCard:330",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-una-deuda-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "light",
+  "alto": 1296,
+  "bloques": [
+   "cr-franja:410",
+   "rcMes:220",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-cuotas-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "cuotas",
+  "w": 320,
+  "th": "light",
+  "alto": 1714,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:524",
+   "cuoCard:142",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-siete-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "siete",
+  "w": 320,
+  "th": "light",
+  "alto": 1760,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:736",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-dia-pago-hoy-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "light",
+  "alto": 1420,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:384",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-dia-pago-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "light",
+  "alto": 1872,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:384",
+   "k36Card:240",
+   "pd30Card:164",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-basico-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "light",
+  "alto": 1436,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:378",
+   "hoyCajitas:124",
+   "stepsCard:172",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-no-alcanza-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "light",
+  "alto": 1426,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:390",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-largo-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "largo",
+  "w": 320,
+  "th": "light",
+  "alto": 1578,
+  "bloques": [
+   "cr-franja:396",
+   "rcMes:516",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-pro-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "pro",
+  "w": 320,
+  "th": "light",
+  "alto": 1420,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:384",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-quincena-320-dia.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "quincena",
+  "w": 320,
+  "th": "light",
+  "alto": 1562,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:526",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-base-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "base",
+  "w": 320,
+  "th": "dark",
+  "alto": 1420,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:384",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-uno-pagado-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "dark",
+  "alto": 1420,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:384",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-todos-pagados-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "dark",
+  "alto": 1320,
+  "bloques": [
+   "cr-franja:254",
+   "rcMes:384",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-deudas-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1021,
+  "bloques": [
+   "cr-franja:100",
+   "hoyCajitas:207",
+   "stepsCard:330",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-una-deuda-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "dark",
+  "alto": 1296,
+  "bloques": [
+   "cr-franja:410",
+   "rcMes:220",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-cuotas-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "cuotas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1714,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:524",
+   "cuoCard:142",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-siete-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "siete",
+  "w": 320,
+  "th": "dark",
+  "alto": 1760,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:736",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-dia-pago-hoy-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "dark",
+  "alto": 1420,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:384",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-dia-pago-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "dark",
+  "alto": 1872,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:384",
+   "k36Card:240",
+   "pd30Card:164",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-sin-basico-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "dark",
+  "alto": 1436,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:378",
+   "hoyCajitas:124",
+   "stepsCard:172",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-no-alcanza-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "dark",
+  "alto": 1426,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:390",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-largo-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "largo",
+  "w": 320,
+  "th": "dark",
+  "alto": 1578,
+  "bloques": [
+   "cr-franja:396",
+   "rcMes:516",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-pro-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "pro",
+  "w": 320,
+  "th": "dark",
+  "alto": 1420,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:384",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-quincena-320-noche.png",
+  "cual": "mes-en-el-camino-todas",
+  "st": "quincena",
+  "w": 320,
+  "th": "dark",
+  "alto": 1562,
+  "bloques": [
+   "cr-franja:354",
+   "rcMes:526",
+   "hoyCajitas:124",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-plegado-siete-440-dia.png",
+  "cual": "mes-en-el-camino-todas-plegado",
+  "st": "siete",
+  "w": 440,
+  "th": "light",
+  "alto": 1510,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:528",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-plegado-siete-440-noche.png",
+  "cual": "mes-en-el-camino-todas-plegado",
+  "st": "siete",
+  "w": 440,
+  "th": "dark",
+  "alto": 1510,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:528",
+   "hoyCajitas:84",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-plegado-siete-390-dia.png",
+  "cual": "mes-en-el-camino-todas-plegado",
+  "st": "siete",
+  "w": 390,
+  "th": "light",
+  "alto": 1582,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:576",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-plegado-siete-390-noche.png",
+  "cual": "mes-en-el-camino-todas-plegado",
+  "st": "siete",
+  "w": 390,
+  "th": "dark",
+  "alto": 1582,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:576",
+   "hoyCajitas:108",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-plegado-siete-320-dia.png",
+  "cual": "mes-en-el-camino-todas-plegado",
+  "st": "siete",
+  "w": 320,
+  "th": "light",
+  "alto": 1648,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:624",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "mes-en-el-camino-todas-plegado-siete-320-noche.png",
+  "cual": "mes-en-el-camino-todas-plegado",
+  "st": "siete",
+  "w": 320,
+  "th": "dark",
+  "alto": 1648,
+  "bloques": [
+   "cr-franja:358",
+   "rcMes:624",
+   "hoyCajitas:108",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-largo-440-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "largo",
+  "w": 440,
+  "th": "light",
+  "alto": 1173,
+  "bloques": [
+   "cr-franja:428",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-largo-440-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "largo",
+  "w": 440,
+  "th": "dark",
+  "alto": 1173,
+  "bloques": [
+   "cr-franja:428",
+   "hoyCajitas:243",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-largo-390-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "largo",
+  "w": 390,
+  "th": "light",
+  "alto": 1192,
+  "bloques": [
+   "cr-franja:420",
+   "hoyCajitas:270",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-largo-390-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "largo",
+  "w": 390,
+  "th": "dark",
+  "alto": 1192,
+  "bloques": [
+   "cr-franja:420",
+   "hoyCajitas:270",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-largo-320-dia.png",
+  "cual": "hoy-ordenado",
+  "st": "largo",
+  "w": 320,
+  "th": "light",
+  "alto": 1218,
+  "bloques": [
+   "cr-franja:396",
+   "hoyCajitas:288",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "hoy-ordenado-largo-320-noche.png",
+  "cual": "hoy-ordenado",
+  "st": "largo",
+  "w": 320,
+  "th": "dark",
+  "alto": 1218,
+  "bloques": [
+   "cr-franja:396",
+   "hoyCajitas:288",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-base-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "base",
+  "w": 440,
+  "th": "light",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-uno-pagado-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "light",
+  "alto": 1147,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:273",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-deudas-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "light",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:160",
+   "stepsCard:270",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-una-deuda-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "light",
+  "alto": 1093,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:163",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-cuotas-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "cuotas",
+  "w": 440,
+  "th": "light",
+  "alto": 1361,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "cuoCard:120",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-siete-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "siete",
+  "w": 440,
+  "th": "light",
+  "alto": 1357,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:483",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-dia-pago-hoy-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "light",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-dia-pago-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "light",
+  "alto": 1643,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "k36Card:215",
+   "pd30Card:164",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-basico-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "light",
+  "alto": 1239,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-no-alcanza-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "light",
+  "alto": 1219,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:345",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-largo-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "largo",
+  "w": 440,
+  "th": "light",
+  "alto": 1335,
+  "bloques": [
+   "cr-franja:418",
+   "rcMes:415",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-pro-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "pro",
+  "w": 440,
+  "th": "light",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-quincena-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "quincena",
+  "w": 440,
+  "th": "light",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-base-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "base",
+  "w": 440,
+  "th": "dark",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-uno-pagado-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "uno-pagado",
+  "w": 440,
+  "th": "dark",
+  "alto": 1147,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:273",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-deudas-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-deudas",
+  "w": 440,
+  "th": "dark",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:160",
+   "stepsCard:270",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-una-deuda-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "una-deuda",
+  "w": 440,
+  "th": "dark",
+  "alto": 1093,
+  "bloques": [
+   "cr-franja:428",
+   "rcMes:163",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-cuotas-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "cuotas",
+  "w": 440,
+  "th": "dark",
+  "alto": 1361,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "cuoCard:120",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-siete-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "siete",
+  "w": 440,
+  "th": "dark",
+  "alto": 1357,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:483",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-dia-pago-hoy-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "dia-pago-hoy",
+  "w": 440,
+  "th": "dark",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-dia-pago-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-dia-pago",
+  "w": 440,
+  "th": "dark",
+  "alto": 1643,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "k36Card:215",
+   "pd30Card:164",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-basico-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-basico",
+  "w": 440,
+  "th": "dark",
+  "alto": 1239,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-no-alcanza-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "no-alcanza",
+  "w": 440,
+  "th": "dark",
+  "alto": 1219,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:345",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-largo-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "largo",
+  "w": 440,
+  "th": "dark",
+  "alto": 1335,
+  "bloques": [
+   "cr-franja:418",
+   "rcMes:415",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-pro-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "pro",
+  "w": 440,
+  "th": "dark",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-quincena-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "quincena",
+  "w": 440,
+  "th": "dark",
+  "alto": 1217,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:343",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-base-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "base",
+  "w": 390,
+  "th": "light",
+  "alto": 1261,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-uno-pagado-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "light",
+  "alto": 1191,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:321",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-deudas-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "light",
+  "alto": 925,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:167",
+   "stepsCard:290",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-una-deuda-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "light",
+  "alto": 1119,
+  "bloques": [
+   "cr-franja:424",
+   "rcMes:193",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-cuotas-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "cuotas",
+  "w": 390,
+  "th": "light",
+  "alto": 1409,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "cuoCard:120",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-siete-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "siete",
+  "w": 390,
+  "th": "light",
+  "alto": 1429,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:555",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-dia-pago-hoy-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "light",
+  "alto": 1261,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-dia-pago-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "light",
+  "alto": 1687,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:391",
+   "k36Card:215",
+   "pd30Card:164",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-basico-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "light",
+  "alto": 1277,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:385",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-no-alcanza-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "light",
+  "alto": 1263,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:393",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-largo-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "largo",
+  "w": 390,
+  "th": "light",
+  "alto": 1357,
+  "bloques": [
+   "cr-franja:410",
+   "rcMes:445",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-pro-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "pro",
+  "w": 390,
+  "th": "light",
+  "alto": 1261,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-quincena-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "quincena",
+  "w": 390,
+  "th": "light",
+  "alto": 1261,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-base-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "base",
+  "w": 390,
+  "th": "dark",
+  "alto": 1261,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-uno-pagado-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "uno-pagado",
+  "w": 390,
+  "th": "dark",
+  "alto": 1191,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:321",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-deudas-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-deudas",
+  "w": 390,
+  "th": "dark",
+  "alto": 925,
+  "bloques": [
+   "cr-franja:96",
+   "hoyCajitas:167",
+   "stepsCard:290",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-una-deuda-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "una-deuda",
+  "w": 390,
+  "th": "dark",
+  "alto": 1119,
+  "bloques": [
+   "cr-franja:424",
+   "rcMes:193",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-cuotas-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "cuotas",
+  "w": 390,
+  "th": "dark",
+  "alto": 1409,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:391",
+   "cuoCard:120",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-siete-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "siete",
+  "w": 390,
+  "th": "dark",
+  "alto": 1429,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:555",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-dia-pago-hoy-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "dia-pago-hoy",
+  "w": 390,
+  "th": "dark",
+  "alto": 1261,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-dia-pago-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-dia-pago",
+  "w": 390,
+  "th": "dark",
+  "alto": 1687,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:391",
+   "k36Card:215",
+   "pd30Card:164",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-basico-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-basico",
+  "w": 390,
+  "th": "dark",
+  "alto": 1277,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:385",
+   "stepsCard:152",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-no-alcanza-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "no-alcanza",
+  "w": 390,
+  "th": "dark",
+  "alto": 1263,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:393",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-largo-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "largo",
+  "w": 390,
+  "th": "dark",
+  "alto": 1357,
+  "bloques": [
+   "cr-franja:410",
+   "rcMes:445",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-pro-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "pro",
+  "w": 390,
+  "th": "dark",
+  "alto": 1261,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-quincena-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "quincena",
+  "w": 390,
+  "th": "dark",
+  "alto": 1261,
+  "bloques": [
+   "cr-franja:368",
+   "rcMes:391",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-base-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "base",
+  "w": 320,
+  "th": "light",
+  "alto": 1331,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-uno-pagado-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "light",
+  "alto": 1237,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:337",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-deudas-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "light",
+  "alto": 1021,
+  "bloques": [
+   "cr-franja:100",
+   "hoyCajitas:207",
+   "stepsCard:330",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-una-deuda-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "light",
+  "alto": 1167,
+  "bloques": [
+   "cr-franja:422",
+   "rcMes:211",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-cuotas-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "cuotas",
+  "w": 320,
+  "th": "light",
+  "alto": 1487,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:415",
+   "cuoCard:142",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-siete-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "siete",
+  "w": 320,
+  "th": "light",
+  "alto": 1509,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:603",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-dia-pago-hoy-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "light",
+  "alto": 1331,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-dia-pago-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "light",
+  "alto": 1783,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:431",
+   "k36Card:240",
+   "pd30Card:164",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-basico-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "light",
+  "alto": 1347,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:425",
+   "stepsCard:172",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-no-alcanza-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "light",
+  "alto": 1337,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:437",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-largo-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "largo",
+  "w": 320,
+  "th": "light",
+  "alto": 1421,
+  "bloques": [
+   "cr-franja:434",
+   "rcMes:453",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-pro-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "pro",
+  "w": 320,
+  "th": "light",
+  "alto": 1331,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-quincena-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "quincena",
+  "w": 320,
+  "th": "light",
+  "alto": 1355,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:455",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-base-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "base",
+  "w": 320,
+  "th": "dark",
+  "alto": 1331,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-uno-pagado-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "uno-pagado",
+  "w": 320,
+  "th": "dark",
+  "alto": 1237,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:337",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-deudas-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-deudas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1021,
+  "bloques": [
+   "cr-franja:100",
+   "hoyCajitas:207",
+   "stepsCard:330",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-una-deuda-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "una-deuda",
+  "w": 320,
+  "th": "dark",
+  "alto": 1167,
+  "bloques": [
+   "cr-franja:422",
+   "rcMes:211",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-cuotas-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "cuotas",
+  "w": 320,
+  "th": "dark",
+  "alto": 1487,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:415",
+   "cuoCard:142",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-siete-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "siete",
+  "w": 320,
+  "th": "dark",
+  "alto": 1509,
+  "bloques": [
+   "cr-franja:372",
+   "rcMes:603",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-dia-pago-hoy-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "dia-pago-hoy",
+  "w": 320,
+  "th": "dark",
+  "alto": 1331,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-dia-pago-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-dia-pago",
+  "w": 320,
+  "th": "dark",
+  "alto": 1783,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:431",
+   "k36Card:240",
+   "pd30Card:164",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-sin-basico-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "sin-basico",
+  "w": 320,
+  "th": "dark",
+  "alto": 1347,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:425",
+   "stepsCard:172",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-no-alcanza-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "no-alcanza",
+  "w": 320,
+  "th": "dark",
+  "alto": 1337,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:437",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-largo-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "largo",
+  "w": 320,
+  "th": "dark",
+  "alto": 1421,
+  "bloques": [
+   "cr-franja:434",
+   "rcMes:453",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-pro-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "pro",
+  "w": 320,
+  "th": "dark",
+  "alto": 1331,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:431",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-quincena-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "quincena",
+  "w": 320,
+  "th": "dark",
+  "alto": 1355,
+  "bloques": [
+   "cr-franja:366",
+   "rcMes:455",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-todos-pagados-440-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "light",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:242",
+   "rcMes:203",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-todos-pagados-440-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "todos-pagados",
+  "w": 440,
+  "th": "dark",
+  "alto": 956,
+  "bloques": [
+   "cr-franja:242",
+   "rcMes:203",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-todos-pagados-390-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "light",
+  "alto": 1021,
+  "bloques": [
+   "cr-franja:268",
+   "rcMes:251",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-todos-pagados-390-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "todos-pagados",
+  "w": 390,
+  "th": "dark",
+  "alto": 1021,
+  "bloques": [
+   "cr-franja:268",
+   "rcMes:251",
+   "stepsCard:130",
+   "dayTip:136"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-todos-pagados-320-dia.png",
+  "cual": "camino-desde-arriba",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "light",
+  "alto": 1079,
+  "bloques": [
+   "cr-franja:278",
+   "rcMes:267",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ },
+ {
+  "f": "camino-desde-arriba-todos-pagados-320-noche.png",
+  "cual": "camino-desde-arriba",
+  "st": "todos-pagados",
+  "w": 320,
+  "th": "dark",
+  "alto": 1079,
+  "bloques": [
+   "cr-franja:278",
+   "rcMes:267",
+   "stepsCard:150",
+   "dayTip:160"
+  ],
+  "errores": []
+ }
+]

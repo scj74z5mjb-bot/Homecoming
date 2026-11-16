@@ -1,0 +1,87 @@
+{
+ "anchos": [
+  440
+ ],
+ "temas": [
+  "light",
+  "dark"
+ ],
+ "estados": [
+  "base",
+  "todos-pagados"
+ ],
+ "cuenta": {
+  "consola": {
+   "si": 5,
+   "total": 5
+  },
+  "fuera-cortado": {
+   "si": 4,
+   "total": 4
+  },
+  "espacio-8px": {
+   "si": 4,
+   "total": 4
+  },
+  "linea-4px": {
+   "si": 4,
+   "total": 4
+  },
+  "franja-camino": {
+   "si": 4,
+   "total": 4
+  },
+  "espacio-8px-franja": {
+   "si": 4,
+   "total": 4
+  },
+  "toques-44": {
+   "si": 4,
+   "total": 4
+  },
+  "no-se-pierde": {
+   "si": 4,
+   "total": 4
+  },
+  "albaricoque-1": {
+   "si": 4,
+   "total": 4
+  },
+  "paradas=hoja": {
+   "si": 2,
+   "total": 2
+  },
+  "contraste-texto": {
+   "si": 8,
+   "total": 8
+  },
+  "contraste-graficos": {
+   "si": 16,
+   "total": 34
+  }
+ },
+ "total": [
+  63,
+  81
+ ],
+ "fallas": [
+  "contraste-graficos · camino-desde-arriba_base_dark_440_franja franja-marca 2.48 (#5E76CC sobre #2F3C6E)",
+  "contraste-graficos · camino-desde-arriba_base_dark_440_franja franja-aro 2.48 (#5E76CC sobre #2F3C6E)",
+  "contraste-graficos · camino-desde-arriba_base_dark_440_franja franja-linea-arriba 2.48 (#5E76CC sobre #2F3C6E)",
+  "contraste-graficos · camino-desde-arriba_base_dark_440_franja franja-linea-medio 2.48 (#5E76CC sobre #2F3C6E)",
+  "contraste-graficos · camino-desde-arriba_base_dark_440_franja franja-linea-abajo 2.47 (#5A71C4 sobre #2E3862)",
+  "contraste-graficos · camino-desde-arriba_base_light_440_franja franja-marca 1.73 (#5E76CC sobre #304DB5)",
+  "contraste-graficos · camino-desde-arriba_base_light_440_franja franja-aro 1.73 (#5E76CC sobre #304DB5)",
+  "contraste-graficos · camino-desde-arriba_base_light_440_franja franja-linea-arriba 1.73 (#5E76CC sobre #304DB5)",
+  "contraste-graficos · camino-desde-arriba_base_light_440_franja franja-linea-medio 1.73 (#5E76CC sobre #304DB5)",
+  "contraste-graficos · camino-desde-arriba_base_light_440_franja franja-linea-abajo 1.16 (#5C74C9 sobre #546ABA)",
+  "contraste-graficos · camino-desde-arriba_todos-pagados_dark_440_franja franja-marca 2.48 (#5E76CC sobre #2F3C6E)",
+  "contraste-graficos · camino-desde-arriba_todos-pagados_dark_440_franja franja-linea-arriba 2.48 (#5E76CC sobre #2F3C6E)",
+  "contraste-graficos · camino-desde-arriba_todos-pagados_dark_440_franja franja-linea-medio 2.48 (#5E76CC sobre #2F3C6E)",
+  "contraste-graficos · camino-desde-arriba_todos-pagados_dark_440_franja franja-linea-abajo 2.47 (#5A71C4 sobre #2E3862)",
+  "contraste-graficos · camino-desde-arriba_todos-pagados_light_440_franja franja-marca 1.73 (#5E76CC sobre #304DB5)",
+  "contraste-graficos · camino-desde-arriba_todos-pagados_light_440_franja franja-linea-arriba 1.73 (#5E76CC sobre #304DB5)",
+  "contraste-graficos · camino-desde-arriba_todos-pagados_light_440_franja franja-linea-medio 1.73 (#5E76CC sobre #304DB5)",
+  "contraste-graficos · camino-desde-arriba_todos-pagados_light_440_franja franja-linea-abajo 1.15 (#5C74C9 sobre #556ABA)"
+ ]
+}

@@ -1,0 +1,111 @@
+== texto (peor de cada caso)
+320-dia-largos-entrada                                                 7.78 (mín 4.5) «Ahorro al mes» #B5C6FF/#293046 
+320-dia-largos-todos                                                   7.34 (mín 4.5) «Contanos» #B5C6FF/#2B344D 
+320-dia-normal-entrada                                                 7.78 (mín 4.5) «Ahorro al mes» #B5C6FF/#293046 
+320-dia-normal-todos                                                   7.34 (mín 4.5) «Contanos» #B5C6FF/#2B344D 
+320-dia-propios-entrada                                                7.78 (mín 4.5) «Ahorro al mes» #B5C6FF/#293046 
+320-dia-propios-todos                                                  7.34 (mín 4.5) «Contanos» #B5C6FF/#2B344D 
+320-noche-largos-entrada                                               9.28 (mín 4.5) «Ahorro al mes» #B5C6FF/#1E2334 
+320-noche-largos-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+320-noche-normal-entrada                                               9.28 (mín 4.5) «Ahorro al mes» #B5C6FF/#1E2334 
+320-noche-normal-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+320-noche-propios-entrada                                              9.28 (mín 4.5) «Ahorro al mes» #B5C6FF/#1E2334 
+320-noche-propios-todos                                                8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+360-dia-largos-entrada                                                 7.93 (mín 4.5) «Ahorro al mes» #B5C6FF/#272F43 
+360-dia-largos-todos                                                   7.34 (mín 4.5) «Contanos» #B5C6FF/#2B344D 
+360-dia-normal-entrada                                                 8.03 (mín 4.5) «Ahorro al mes» #B5C6FF/#272E42 
+360-dia-normal-todos                                                   7.34 (mín 4.5) «Contanos» #B5C6FF/#2B344D 
+360-dia-propios-entrada                                                8.03 (mín 4.5) «Ahorro al mes» #B5C6FF/#272E42 
+360-dia-propios-todos                                                  7.34 (mín 4.5) «Contanos» #B5C6FF/#2B344D 
+360-noche-largos-entrada                                               9.66 (mín 4.5) «Ahorro al mes» #B5C6FF/#1B202E 
+360-noche-largos-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+360-noche-normal-entrada                                               9.77 (mín 4.5) «Ahorro al mes» #B5C6FF/#1A1F2D 
+360-noche-normal-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+360-noche-propios-entrada                                              9.77 (mín 4.5) «Ahorro al mes» #B5C6FF/#1A1F2D 
+360-noche-propios-todos                                                8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+375-dia-largos-entrada                                                 8.14 (mín 4.5) «Ahorro al mes» #B5C6FF/#262D41 
+375-dia-largos-todos                                                   7.34 (mín 4.5) «Contanos» #B5C6FF/#2B344D 
+375-dia-normal-entrada                                                 8.14 (mín 4.5) «Ahorro al mes» #B5C6FF/#262D41 
+375-dia-normal-todos                                                   7.34 (mín 4.5) «Contanos» #B5C6FF/#2B344D 
+375-dia-propios-entrada                                                8.14 (mín 4.5) «Ahorro al mes» #B5C6FF/#262D41 
+375-dia-propios-todos                                                  7.34 (mín 4.5) «Contanos» #B5C6FF/#2B344D 
+375-noche-largos-entrada                                               9.99 (mín 4.5) «Ahorro al mes» #B5C6FF/#191D2A 
+375-noche-largos-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+375-noche-normal-entrada                                               9.99 (mín 4.5) «Ahorro al mes» #B5C6FF/#191D2A 
+375-noche-normal-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+375-noche-propios-entrada                                              9.99 (mín 4.5) «Ahorro al mes» #B5C6FF/#191D2A 
+375-noche-propios-todos                                                8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+390-dia-largos-entrada                                                 8.15 (mín 4.5) «Ahorro al mes» #B5C6FF/#262D40 
+390-dia-largos-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+390-dia-normal-entrada                                                 8.15 (mín 4.5) «Ahorro al mes» #B5C6FF/#262D40 
+390-dia-normal-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+390-dia-propios-entrada                                                8.15 (mín 4.5) «Ahorro al mes» #B5C6FF/#262D40 
+390-dia-propios-todos                                                  7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+390-noche-largos-entrada                                               10.11 (mín 4.5) «Ahorro al mes» #B5C6FF/#181C28 
+390-noche-largos-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+390-noche-normal-entrada                                               10.11 (mín 4.5) «Ahorro al mes» #B5C6FF/#181C28 
+390-noche-normal-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+390-noche-propios-entrada                                              10.11 (mín 4.5) «Ahorro al mes» #B5C6FF/#181C28 
+390-noche-propios-todos                                                8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+393-dia-largos-entrada                                                 8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+393-dia-largos-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+393-dia-normal-entrada                                                 8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+393-dia-normal-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+393-dia-propios-entrada                                                8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+393-dia-propios-todos                                                  7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+393-noche-largos-entrada                                               10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+393-noche-largos-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+393-noche-normal-entrada                                               10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+393-noche-normal-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+393-noche-propios-entrada                                              10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+393-noche-propios-todos                                                8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+402-dia-largos-entrada                                                 8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+402-dia-largos-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+402-dia-normal-entrada                                                 8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+402-dia-normal-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+402-dia-propios-entrada                                                8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+402-dia-propios-todos                                                  7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+402-noche-largos-entrada                                               10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+402-noche-largos-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+402-noche-normal-entrada                                               10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+402-noche-normal-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+402-noche-propios-entrada                                              10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+402-noche-propios-todos                                                8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+414-dia-largos-entrada                                                 8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+414-dia-largos-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+414-dia-normal-entrada                                                 8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+414-dia-normal-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+414-dia-propios-entrada                                                8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+414-dia-propios-todos                                                  7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+414-noche-largos-entrada                                               10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+414-noche-largos-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+414-noche-normal-entrada                                               10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+414-noche-normal-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+414-noche-propios-entrada                                              10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+414-noche-propios-todos                                                8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+430-dia-largos-entrada                                                 8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+430-dia-largos-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+430-dia-normal-entrada                                                 8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+430-dia-normal-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+430-dia-propios-entrada                                                8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+430-dia-propios-todos                                                  7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+430-noche-largos-entrada                                               10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+430-noche-largos-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+430-noche-normal-entrada                                               10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+430-noche-normal-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+430-noche-propios-entrada                                              10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+430-noche-propios-todos                                                8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+440-dia-largos-entrada                                                 8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+440-dia-largos-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+440-dia-normal-entrada                                                 8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+440-dia-normal-todos                                                   7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+440-dia-propios-entrada                                                8.27 (mín 4.5) «Ahorro al mes» #B5C6FF/#252C3F 
+440-dia-propios-todos                                                  7.32 (mín 4.5) «Contanos» #B5C6FF/#2C344D 
+440-noche-largos-entrada                                               10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+440-noche-largos-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+440-noche-normal-entrada                                               10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+440-noche-normal-todos                                                 8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+440-noche-propios-entrada                                              10.21 (mín 4.5) «Lo que te llega al mes» #B5C6FF/#171B27 
+440-noche-propios-todos                                                8.47 (mín 4.5) «Contanos» #B5C6FF/#232A3F 
+== colores del anillo y puntos (≥ 3:1)
+== división arriba de noche

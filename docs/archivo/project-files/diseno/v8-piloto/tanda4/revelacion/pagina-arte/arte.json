@@ -1,0 +1,142 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda4/revelacion/pagina-arte/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda4/revelacion/pagina-arte/herramientas/accesos-vidrio.html",
+ "salida": "tus-horas-pagina-dos.html",
+ "title": "Tus horas, página dos",
+ "h1": "«Tus horas»: qué va en lugar de la puerta",
+ "intro": [
+  "Pediste tres propuestas, dos con sesgo y una sin, y un criterio. Propongo cinco preguntas. Las dos últimas salen de tus palabras."
+ ],
+ "tabla": [
+  [
+   "",
+   "La h es la puerta",
+   "Lo que hay en casa",
+   "Luz al fondo"
+  ],
+  [
+   "¿Dice «volver a casa» sin leer?",
+   "A medias",
+   "Sí",
+   "No"
+  ],
+  [
+   "¿La app entra por ahí?",
+   "Sí",
+   "No",
+   "Sí"
+  ],
+  [
+   "¿Es de la familia de la primera pantalla?",
+   "A medias",
+   "Sí",
+   "No"
+  ],
+  [
+   "¿Es más que un objeto solo en el centro?",
+   "No",
+   "Sí",
+   "No"
+  ],
+  [
+   "¿Mantiene la transición que te gustó?",
+   "No",
+   "Sí",
+   "No"
+  ]
+ ],
+ "notas": [
+  "La transición que te gustó: la página se desliza y después se acerca."
+ ],
+ "secciones": [
+  {
+   "h": "«La h es la puerta» (con sesgo)",
+   "p": "La «h» de «30 h» se vuelve la marca. Al tocar «Entrar», la app entra por el bloque albaricoque, la puerta del logo.[[video:h-dia]]",
+   "imgs": [
+    [
+     "a-h.png",
+     "A la izquierda la puerta rechazada: hoja albaricoque abierta sobre índigo. A la derecha la marca de Homecoming en grande: una barra celeste alta y un arco albaricoque más bajo, sobre el mismo mensaje",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Es un objeto solo en el centro: la marca en grande. A 320 px de ancho queda muy grande.",
+    "La página no se desliza: se funde. El botón desaparece unos 0,6 segundos.",
+    "La «h» y la marca se ven una sobre otra unos 0,2 segundos."
+   ]
+  },
+  {
+   "h": "«Lo que hay en casa» (con sesgo)",
+   "p": "Seis piezas del juego. Al tocar «Entrar», crecen y se apartan.[[video:casa-dia]]",
+   "imgs": [
+    [
+     "a-casa.png",
+     "A la izquierda la puerta rechazada. A la derecha seis piezas planas sueltas sobre índigo: el cuadro, la ventana, el chorreador, la planta, la perrita y la mecedora, sobre el mismo mensaje",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Se parece a la primera pantalla.",
+    "La app no entra por un lugar: las piezas crecen y se van.",
+    "Al salir, la perrita queda sola y después solo se ve el fondo, unos 0,1 segundos cada cosa.",
+    "En pantallas de menos de 700 px de alto quedan tres piezas."
+   ]
+  },
+  {
+   "h": "«Luz al fondo» (sin sesgo)",
+   "p": "La hizo otro agente, sin contexto del proyecto: recibió solo los textos, las medidas y los colores. Al tocar «Entrar», el cuadro del centro crece y llena la pantalla.[[video:libre-dia]]",
+   "imgs": [
+    [
+     "a-libre.png",
+     "A la izquierda la puerta rechazada. A la derecha cuatro cuadros, uno dentro de otro: dos azules, uno albaricoque y uno durazno en el centro, sobre el mismo mensaje",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Es abstracta. No dice «casa». Su autor lo anotó como riesgo.",
+    "La página no se desliza: se funde. El botón desaparece unos 0,4 segundos.",
+    "La barra de arriba sigue visible mientras los cuadros crecen. De noche, al salir, la pantalla queda gris unos 0,3 segundos."
+   ]
+  },
+  {
+   "h": "De noche y a 320 px de ancho",
+   "p": "",
+   "imgs": [
+    [
+     "n-noche.png",
+     "Las tres propuestas de noche, sobre fondo casi negro: la marca, las seis piezas y los cuatro cuadros",
+     "n"
+    ],
+    [
+     "n-320.png",
+     "Las tres propuestas a 320 px de ancho, de día: la marca ocupa casi la mitad del ancho; de las piezas quedan la ventana, la perrita y la mecedora; los cuadros se ven más chicos",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Cuál recomiendo",
+   "p": "«Lo que hay en casa».",
+   "imgs": [],
+   "lista": [
+    "A favor: cumple cuatro de las cinco preguntas. Lleva el cuadro y la perrita.",
+    "En contra: es la menos nueva y la app no entra por un lugar.",
+    "La idea con más riesgo es «La h es la puerta». Era mi preferida. Tiene la mejor entrada, pero es un objeto solo en el centro.",
+    "Ninguna usa arte nuevo. Si ninguna te convence, sigue una escena hecha en Weave (11 créditos)."
+   ]
+  },
+  {
+   "h": "Lo que queda",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "Sin texto ni cifra nuevos.",
+    "En las tres, Hoy aparece teñido del color del fondo entre 0,3 y 0,5 segundos.",
+    "Medido en Chromium: 588 de 588, con pruebas del mismo agente que construyó.",
+    "Revisión independiente: halló que mi recomendación no salía de mi criterio (la cambié) y piezas encima de Hoy en «Lo que hay en casa» (arreglado). El arreglo lo revisé solo yo.",
+    "Skills: artifact-design y design-critique.",
+    "No comprobado en iPhone ni en Safari. Tampoco los videos en el visor de claude.ai."
+   ]
+  }
+ ]
+}

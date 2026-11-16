@@ -1,0 +1,93 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-dudas/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-y-si/herramientas/accesos-vidrio.html",
+ "salida": "/mnt/project-files/diseno/v8-piloto/tanda5/pagina-dudas/votos-en-la-maqueta.html",
+ "title": "Votos de Tu plata",
+ "h1": "Tu plata: tus cuatro votos, ya en la maqueta",
+ "intro": [
+  "Votaste las cuatro dudas entre las 3:05 y las 3:08 de la mañana. Ya están en la maqueta, no en la app. Cada una va con su antes y su después."
+ ],
+ "secciones": [
+  {
+   "h": "1. El rótulo «% de lo que te llega»",
+   "p": "Va una vez, en el renglón de «Tu mes», alineado con la columna de porcentajes.",
+   "imgs": [
+    [
+     "r-de-que.png",
+     "La parte de arriba del bloque «Tu mes», dos veces. Antes: «100 %», «55 %» y «36 %» sin nada que diga de qué son. Después: en el renglón del título, a la derecha, dice «% de lo que te llega».",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Es texto nuevo. En construcción va al diccionario en español y en inglés («% of your income», que sale en la imagen del voto 4).",
+    "Un lector bilingüe (otro agente) revisó el inglés: no cambia el sentido, porque en inglés la fila ya se llama «Monthly income»."
+   ]
+  },
+  {
+   "h": "2. Una fila sin monto ya no lleva barrita ni porcentaje",
+   "p": "La fila queda con su nombre y su frase. El hueco de la barrita se cerró.",
+   "imgs": [
+    [
+     "r-sin-monto.png",
+     "Las filas «Ahorro de emergencia · Por apartar, lo que puedas» y «Gastos del año −₡28,708», dos veces. Antes: la fila del ahorro llevaba una barrita vacía y «0 %». Después: la fila del ahorro va sin barrita y sin porcentaje, y es más baja; «Gastos del año» sigue con su barrita y «2 %».",
+     "n"
+    ]
+   ],
+   "lista": [
+    "La imagen muestra una fila. La prueba cubre las tres que pueden quedar sin monto: «Lo básico» sin anotar, «Por apartar, lo que puedas» y «Apartado ✓» sin monto al mes.",
+    "La fila es 14 px más baja que en el boceto que votaste: se cerró el hueco de la barrita, como decía la página."
+   ]
+  },
+  {
+   "h": "3. «No alcanza por» va antes del número",
+   "p": "Cuando la plata no alcanza, «No alcanza por» va bajo «Tu plata», en el lugar de «Lo que te queda este mes». El rótulo pequeño de abajo ya no sale.",
+   "imgs": [
+    [
+     "r-negativo.png",
+     "La parte de arriba de Tu plata dos veces, con una cuenta que no alcanza por ₡50,000. Antes: bajo el título dice «Lo que te queda este mes.», luego «₡50,000» en grande y debajo, en letra pequeña, «No alcanza por». Después: bajo el título dice «No alcanza por» y luego «₡50,000» en grande. En los dos sigue el consejo de tres renglones.",
+     "n"
+    ]
+   ],
+   "lista": [
+    "Ningún texto es nuevo.",
+    "Cuando sí alcanza, la pantalla queda como antes. No está en la imagen; lo cubre la prueba.",
+    "El consejo quedó a 15 px del número. Antes estaba a 47 px, con el rótulo pequeño en medio. Es igual al boceto que votaste."
+   ]
+  },
+  {
+   "h": "4. En inglés, sin espacio",
+   "p": "En inglés dice «36%» y «<1%». En español sigue «36 %» y «<1 %» (el «<1 %» en español no está en estas imágenes; lo cubre la prueba).",
+   "imgs": [
+    [
+     "r-ingles.png",
+     "El bloque «Your month» en inglés, dos veces. Antes: «100 %», «55 %», «36 %», «<1 %» y «2 %», con espacio. Después: «100%», «55%», «36%», «<1%» y «2%», sin espacio, y el rótulo «% of your income» en el renglón del título.",
+     "n"
+    ]
+   ],
+   "lista": [
+    "En el después también sale el rótulo del voto 1 en inglés: «% of your income»."
+   ]
+  },
+  {
+   "h": "La prueba",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "La prueba pasó: 24 reglas en verde en 180 pantallas (30 casos, a 440, 390 y 320 de ancho, de día y de noche). Revisó 732 de 732 porcentajes. 0 errores de consola.",
+    "La prueba puede fallar: se dañó la maqueta de 17 maneras, una a la vez, y las 17 veces falló la regla que tenía que fallar.",
+    "No comprobado en iPhone, en Safari ni con lector de pantalla.",
+    "Tres revisores aparte miraron el código, la prueba y las imágenes. Hallaron cinco reglas de la prueba que no podían fallar. Se arreglaron y la prueba completa se corrió otra vez. Después de ese arreglo no hubo otra revisión aparte de la prueba.",
+    "Skills: artifact-design y design-critique. No usé ux-copy para el rótulo en inglés; lo revisó otro agente."
+   ]
+  },
+  {
+   "h": "Lo que sigue",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "Con tu visto bueno pasa a construcción (documento PASE-V8.md, fila 35).",
+    "Queda por votar la fila «Tus deudas» partida en dos. Va en la tanda que sigue, con su imagen."
+   ]
+  }
+ ]
+}

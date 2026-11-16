@@ -1,0 +1,260 @@
+{
+ "fallas": [],
+ "filas": [
+  {
+   "funcion": "Lo que te llega al mes",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Lo que te llega al mes",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Lo que te llega al mes",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Día de pago",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Día de pago",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Día de pago",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Horas que trabajás a la semana",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Horas que trabajás a la semana",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Horas que trabajás a la semana",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Lo básico al mes",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Lo básico al mes",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Lo básico al mes",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Ahorro al mes",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Ahorro al mes",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Ahorro al mes",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Cómo te llamo",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Cómo te llamo",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Cómo te llamo",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Idioma",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Idioma",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Idioma",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Tema",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Tema",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Tema",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Moneda",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Moneda",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Moneda",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Contanos",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Contanos",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "hoja: Contanos",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Ver los datos de ejemplo («Más» / «Datos de ejemplo»)",
+   "app": {
+    "toques": 2,
+    "llego": true,
+    "nota": "7 ejemplos a la vista",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "7 ejemplos a la vista",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Cargar un ejemplo («Tarjeta cara»)",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "S.demo = cards",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 3,
+    "llego": true,
+    "nota": "S.demo = cards",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Descargar respaldo",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "bajó homecoming-respaldo-2026-11-11.json",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "bajó homecoming-respaldo-2026-11-11.json",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Exportar pagos (CSV)",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "bajó homecoming-pagos.csv",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "bajó homecoming-pagos.csv",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Restaurar un respaldo",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "abrió el selector de archivo",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "abrió el selector de archivo",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Ver el recorrido otra vez",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "tourI = 0",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "tourI = 0",
+    "errores": 0
+   }
+  },
+  {
+   "funcion": "Borrar todo y empezar de cero (hasta la confirmación)",
+   "app": {
+    "toques": 3,
+    "llego": true,
+    "nota": "confirmación: ¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida. Canc",
+    "errores": 0
+   },
+   "agrupado": {
+    "toques": 2,
+    "llego": true,
+    "nota": "confirmación: ¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida. Canc",
+    "errores": 0
+   }
+  }
+ ]
+}

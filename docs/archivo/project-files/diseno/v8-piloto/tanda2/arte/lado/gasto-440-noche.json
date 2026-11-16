@@ -1,0 +1,84 @@
+{
+ "hoja": "gasto",
+ "nombre": "Un gasto del año (Marchamo)",
+ "ancho": 440,
+ "tema": "noche",
+ "cajas": {
+  "app": {
+   "recorte": {
+    "x": 0,
+    "y": 422.6,
+    "width": 440,
+    "height": 533.4
+   },
+   "hojaEntera": {
+    "top": 422.6,
+    "alto": 533.4
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 329,
+    "y": 26,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/700"
+   },
+   "primeroQueImporta": {
+    "id": "strong",
+    "desdeArriba": 195.9
+   }
+  },
+  "aprobada": {
+   "recorte": {
+    "x": 0,
+    "y": 384,
+    "width": 440,
+    "height": 572
+   },
+   "hojaEntera": {
+    "top": 384,
+    "alto": 572
+   },
+   "cortadaAbajo": false,
+   "dibujo": {
+    "x": 328,
+    "y": 27,
+    "w": 96,
+    "h": 72
+   },
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/600"
+   },
+   "primeroQueImporta": {
+    "id": "strong",
+    "desdeArriba": 181
+   }
+  },
+  "sin-dibujo": {
+   "recorte": {
+    "x": 0,
+    "y": 384,
+    "width": 440,
+    "height": 572
+   },
+   "hojaEntera": {
+    "top": 384,
+    "alto": 572
+   },
+   "cortadaAbajo": false,
+   "dibujo": null,
+   "titulo": {
+    "lineas": 1,
+    "letra": "22px/600"
+   },
+   "primeroQueImporta": {
+    "id": "strong",
+    "desdeArriba": 181
+   }
+  }
+ }
+}

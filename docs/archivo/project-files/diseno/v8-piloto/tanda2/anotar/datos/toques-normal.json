@@ -1,0 +1,381 @@
+{
+ "fallas": [],
+ "filas": [
+  {
+   "k": "pay",
+   "accion": "Ya pagué (pago del mes)",
+   "aprobado": {
+    "toques": 1,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Ya pagué",
+    "huella": "277-1dm9ypz",
+    "tab": "today",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "today"
+    },
+    "errores": []
+   },
+   "anotar": {
+    "toques": 2,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Ya pagué",
+    "huella": "277-1dm9ypz",
+    "tab": "today",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "today"
+    },
+    "errores": []
+   },
+   "misma": true,
+   "cambio": 1
+  },
+  {
+   "k": "extra",
+   "accion": "Anotar un pago extra",
+   "aprobado": {
+    "toques": 1,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Anotar un pago extra",
+    "huella": "233-1kkordb",
+    "tab": "today",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 2,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "today"
+    },
+    "errores": []
+   },
+   "anotar": {
+    "toques": 2,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Anotar un pago extra",
+    "huella": "233-1kkordb",
+    "tab": "today",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 2,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "today"
+    },
+    "errores": []
+   },
+   "misma": true,
+   "cambio": 1
+  },
+  {
+   "k": "yearly",
+   "accion": "Ya lo pagué (gasto del año)",
+   "aprobado": {
+    "toques": 3,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Riteve",
+    "huella": "220-1m3c9ic",
+    "tab": "savings",
+    "debajo": 1,
+    "pila": [
+     "yrlist"
+    ],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": true,
+     "titulo": "Gastos del año",
+     "tab": "savings"
+    },
+    "errores": []
+   },
+   "anotar": {
+    "toques": 3,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Riteve",
+    "huella": "220-1m3c9ic",
+    "tab": "savings",
+    "debajo": 1,
+    "pila": [
+     "yrlist"
+    ],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": true,
+     "titulo": "Gastos del año",
+     "tab": "savings"
+    },
+    "errores": []
+   },
+   "misma": true,
+   "cambio": 0
+  },
+  {
+   "k": "hand",
+   "accion": "Anotar a mano (un gasto)",
+   "aprobado": {
+    "toques": 2,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Anotar a mano",
+    "huella": "106-f2oyz7",
+    "tab": "savings",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "savings"
+    },
+    "errores": []
+   },
+   "anotar": {
+    "toques": 2,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Anotar a mano",
+    "huella": "106-f2oyz7",
+    "tab": "savings",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "savings"
+    },
+    "errores": []
+   },
+   "misma": true,
+   "cambio": 0
+  },
+  {
+   "k": "ess",
+   "accion": "Lo básico",
+   "aprobado": {
+    "toques": 2,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Lo básico",
+    "huella": "237-nxdtda",
+    "tab": "savings",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "savings"
+    },
+    "errores": []
+   },
+   "anotar": {
+    "toques": 2,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Lo básico",
+    "huella": "237-nxdtda",
+    "tab": "savings",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "savings"
+    },
+    "errores": []
+   },
+   "misma": true,
+   "cambio": 0
+  },
+  {
+   "k": "add",
+   "accion": "Agregué (al ahorro)",
+   "aprobado": {
+    "toques": 2,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Agregué a mi ahorro",
+    "huella": "57-1e071lw",
+    "tab": "progress",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "progress"
+    },
+    "errores": []
+   },
+   "anotar": {
+    "toques": 2,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Agregué a mi ahorro",
+    "huella": "57-1e071lw",
+    "tab": "progress",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "progress"
+    },
+    "errores": []
+   },
+   "misma": true,
+   "cambio": 0
+  },
+  {
+   "k": "use",
+   "accion": "Usé (del ahorro)",
+   "aprobado": {
+    "toques": 2,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Usé mi ahorro",
+    "huella": "42-12vbkq8",
+    "tab": "progress",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "progress"
+    },
+    "errores": []
+   },
+   "anotar": {
+    "toques": 2,
+    "nota": "",
+    "abierta": true,
+    "titulo": "Usé mi ahorro",
+    "huella": "42-12vbkq8",
+    "tab": "progress",
+    "debajo": 0,
+    "pila": [],
+    "full": false,
+    "botonQueGuarda": 1,
+    "atras": {
+     "abierta": false,
+     "titulo": null,
+     "tab": "progress"
+    },
+    "errores": []
+   },
+   "misma": true,
+   "cambio": 0
+  },
+  {
+   "hojaAnotar": {
+    "abierta": true,
+    "titulo": "¿Qué querés anotar?",
+    "huella": "176-m7e4yo",
+    "tab": "today",
+    "debajo": 0,
+    "pila": [],
+    "full": false
+   },
+   "atras": {
+    "abierta": false,
+    "titulo": null,
+    "huella": "0-45h",
+    "tab": "today",
+    "debajo": 0,
+    "pila": [],
+    "full": false
+   },
+   "filasHoja": [
+    {
+     "k": "pay",
+     "rotulo": "Ya pagué",
+     "sub": "Tarjeta",
+     "aplica": true,
+     "tab": "today",
+     "sel": "#view .pila [data-action=pay]"
+    },
+    {
+     "k": "extra",
+     "rotulo": "Anotar un pago extra",
+     "sub": "",
+     "aplica": true,
+     "tab": "today",
+     "sel": "#view [data-action=extra]"
+    },
+    {
+     "k": "yearly",
+     "rotulo": "Ya lo pagué",
+     "sub": "Gastos del año",
+     "aplica": true,
+     "tab": "savings",
+     "sel": "#view [data-action=yr-list]"
+    },
+    {
+     "k": "hand",
+     "rotulo": "Anotar a mano",
+     "sub": "",
+     "aplica": true,
+     "tab": "savings",
+     "sel": "#view [data-action=pf-hand]"
+    },
+    {
+     "k": "ess",
+     "rotulo": "Lo básico",
+     "sub": "",
+     "aplica": true,
+     "tab": "savings",
+     "sel": "#view [data-action=ess]"
+    },
+    {
+     "k": "add",
+     "rotulo": "Agregué",
+     "sub": "Ahorro de emergencia",
+     "aplica": true,
+     "tab": "progress",
+     "sel": "#view [data-action=fund][data-k=add]"
+    },
+    {
+     "k": "use",
+     "rotulo": "Usé",
+     "sub": "Ahorro de emergencia",
+     "aplica": true,
+     "tab": "progress",
+     "sel": "#view [data-action=fund][data-k=use]"
+    }
+   ]
+  }
+ ]
+}

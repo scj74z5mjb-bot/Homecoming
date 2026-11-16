@@ -1,0 +1,2 @@
+{"porque": "Ver MEDIDAS-hojas-sobre-hojas.md, sección «Lista de permitidos». (1) y (2): una hoja que pasa a pantalla gana el «‹ Atrás» de la barra de las pantallas (el mismo botón de la app; en la hoja que sube no se pinta). (3) y (4): con la confirmación dentro de la hoja, el botón que la abrió se esconde mientras se pregunta y la confirmación ocupa su lugar; al contestar vuelve.",
+ "renglones": ["txt: ‹ Atrás", "toca: full-back | ‹ atrás", "txt: Quitar de mi plan", "toca: debt-remove | quitar de mi plan", "txt: Quitar", "toca: pf-rm | quitar el gasto de ₡14,000"]}

@@ -1,0 +1,8 @@
+/mnt/attach/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+Alto de la barra (7.114 → sin círculo): {"320":{"antes":63,"sin":69},"390":{"antes":63,"sin":69},"440":{"antes":63,"sin":69}}
+Barra (espacio ≥ 8, toques ≥ 44, nunca elegido, un renglón, misma línea de base): 40 de 40
+Contraste del dibujo ≥ 3:1: 18 de 18 · rótulos ≥ 4,5:1: 18 de 18 · peor {"dibujo de día":{"ratio":10.33,"color":"#313745","fondo":"#F4EEE5","caso":"dia-375"},"dibujo de noche":{"ratio":12.79,"color":"#E6E3DA","fondo":"#1A1F2E","caso":"noche-375"},"rótulo de día":{"t":"Hoy","ratio":6.54,"minimo":4.5,"texto":"#F6F1E7","fondo":"#304DB5","fs":12,"caso":"dia-320"},"rótulo de noche":{"t":"Hoy","ratio":9.1,"minimo":4.5,"texto":"#202532","fondo":"#B5C6FF","fs":12,"caso":"noche-320"}} · capturas 15
+
+PASA
+exit 0

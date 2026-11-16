@@ -1,0 +1,292 @@
+[
+ {
+  "id": "orden · base · 440 · light",
+  "r": "orden",
+  "st": "base",
+  "w": 440,
+  "th": "light",
+  "reglas": {
+   "fuera": 0,
+   "cortado": 0,
+   "encimado": 0,
+   "espacio": 0,
+   "toque": 4
+  },
+  "largo": {
+   "bloques": 2,
+   "nombres": [
+    "debtsBlk",
+    "planCard"
+   ],
+   "alto": 1333
+  },
+  "cifras": {
+   "₡16,220,000": 1,
+   "₡55,500": 1,
+   "₡620,000": 1,
+   "₡165,000": 1,
+   "₡6,400,000": 1,
+   "₡215,000": 1,
+   "₡9,200,000": 1,
+   "₡520,000": 1,
+   "₡435,500": 1,
+   "₡84,500": 1
+  },
+  "v8": {
+   "largo": {
+    "bloques": 3,
+    "nombres": [
+     "debtsBlk",
+     "planCard",
+     "splitCard"
+    ],
+    "alto": 1760
+   },
+   "cifras": {
+    "₡16,220,000": 1,
+    "₡55,500": 2,
+    "₡620,000": 1,
+    "₡165,000": 2,
+    "₡6,400,000": 1,
+    "₡215,000": 2,
+    "₡9,200,000": 1,
+    "₡520,000": 4,
+    "₡435,500": 1,
+    "₡84,500": 3,
+    "₡140,000": 1
+   },
+   "espacio": 0,
+   "toque": 3,
+   "fuera": 0
+  },
+  "fallas": [
+   [
+    "toque",
+    [
+     "button.btn.soft «Cuánto va a cada deuda este me» 360.0×31.0",
+     "button.btn.soft «Cambiar mi pago» 360.0×31.0",
+     "button.btn «¿Y si…?» 360.0×31.0",
+     "button.btn.soft «Revisar mi plan paso a paso» 360.0×31.0"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "camino · base · 440 · light",
+  "r": "camino",
+  "st": "base",
+  "w": 440,
+  "th": "light",
+  "reglas": {
+   "fuera": 0,
+   "cortado": 0,
+   "encimado": 0,
+   "espacio": 0,
+   "toque": 4
+  },
+  "largo": {
+   "bloques": 2,
+   "nombres": [
+    "planCard",
+    "card.rc-acciones"
+   ],
+   "alto": 1139
+  },
+  "cifras": {
+   "₡16,220,000": 1,
+   "₡520,000": 1,
+   "₡435,500": 1,
+   "₡84,500": 2,
+   "₡140,000": 1,
+   "₡55,500": 1,
+   "₡620,000": 1,
+   "₡165,000": 1,
+   "₡6,400,000": 1,
+   "₡215,000": 1,
+   "₡9,200,000": 1
+  },
+  "v8": {
+   "largo": {
+    "bloques": 3,
+    "nombres": [
+     "debtsBlk",
+     "planCard",
+     "splitCard"
+    ],
+    "alto": 1760
+   },
+   "cifras": {
+    "₡16,220,000": 1,
+    "₡55,500": 2,
+    "₡620,000": 1,
+    "₡165,000": 2,
+    "₡6,400,000": 1,
+    "₡215,000": 2,
+    "₡9,200,000": 1,
+    "₡520,000": 4,
+    "₡435,500": 1,
+    "₡84,500": 3,
+    "₡140,000": 1
+   },
+   "espacio": 0,
+   "toque": 3,
+   "fuera": 0
+  },
+  "fallas": [
+   [
+    "toque",
+    [
+     "button.btn.soft «Cambiar mi pago» 360.0×30.0",
+     "button.btn «¿Y si…?» 360.0×31.0",
+     "button.btn.soft «Revisar mi plan paso a paso» 360.0×31.0",
+     "button.add «+ Agregar una deuda» 360.0×31.0"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "orden · base · 440 · dark",
+  "r": "orden",
+  "st": "base",
+  "w": 440,
+  "th": "dark",
+  "reglas": {
+   "fuera": 0,
+   "cortado": 0,
+   "encimado": 0,
+   "espacio": 0,
+   "toque": 4
+  },
+  "largo": {
+   "bloques": 2,
+   "nombres": [
+    "debtsBlk",
+    "planCard"
+   ],
+   "alto": 1333
+  },
+  "cifras": {
+   "₡16,220,000": 1,
+   "₡55,500": 1,
+   "₡620,000": 1,
+   "₡165,000": 1,
+   "₡6,400,000": 1,
+   "₡215,000": 1,
+   "₡9,200,000": 1,
+   "₡520,000": 1,
+   "₡435,500": 1,
+   "₡84,500": 1
+  },
+  "v8": {
+   "largo": {
+    "bloques": 3,
+    "nombres": [
+     "debtsBlk",
+     "planCard",
+     "splitCard"
+    ],
+    "alto": 1760
+   },
+   "cifras": {
+    "₡16,220,000": 1,
+    "₡55,500": 2,
+    "₡620,000": 1,
+    "₡165,000": 2,
+    "₡6,400,000": 1,
+    "₡215,000": 2,
+    "₡9,200,000": 1,
+    "₡520,000": 4,
+    "₡435,500": 1,
+    "₡84,500": 3,
+    "₡140,000": 1
+   },
+   "espacio": 0,
+   "toque": 3,
+   "fuera": 0
+  },
+  "fallas": [
+   [
+    "toque",
+    [
+     "button.btn.soft «Cuánto va a cada deuda este me» 360.0×31.0",
+     "button.btn.soft «Cambiar mi pago» 360.0×31.0",
+     "button.btn «¿Y si…?» 360.0×31.0",
+     "button.btn.soft «Revisar mi plan paso a paso» 360.0×31.0"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "camino · base · 440 · dark",
+  "r": "camino",
+  "st": "base",
+  "w": 440,
+  "th": "dark",
+  "reglas": {
+   "fuera": 0,
+   "cortado": 0,
+   "encimado": 0,
+   "espacio": 0,
+   "toque": 4
+  },
+  "largo": {
+   "bloques": 2,
+   "nombres": [
+    "planCard",
+    "card.rc-acciones"
+   ],
+   "alto": 1139
+  },
+  "cifras": {
+   "₡16,220,000": 1,
+   "₡520,000": 1,
+   "₡435,500": 1,
+   "₡84,500": 2,
+   "₡140,000": 1,
+   "₡55,500": 1,
+   "₡620,000": 1,
+   "₡165,000": 1,
+   "₡6,400,000": 1,
+   "₡215,000": 1,
+   "₡9,200,000": 1
+  },
+  "v8": {
+   "largo": {
+    "bloques": 3,
+    "nombres": [
+     "debtsBlk",
+     "planCard",
+     "splitCard"
+    ],
+    "alto": 1760
+   },
+   "cifras": {
+    "₡16,220,000": 1,
+    "₡55,500": 2,
+    "₡620,000": 1,
+    "₡165,000": 2,
+    "₡6,400,000": 1,
+    "₡215,000": 2,
+    "₡9,200,000": 1,
+    "₡520,000": 4,
+    "₡435,500": 1,
+    "₡84,500": 3,
+    "₡140,000": 1
+   },
+   "espacio": 0,
+   "toque": 3,
+   "fuera": 0
+  },
+  "fallas": [
+   [
+    "toque",
+    [
+     "button.btn.soft «Cambiar mi pago» 360.0×30.0",
+     "button.btn «¿Y si…?» 360.0×31.0",
+     "button.btn.soft «Revisar mi plan paso a paso» 360.0×31.0",
+     "button.add «+ Agregar una deuda» 360.0×31.0"
+    ]
+   ]
+  ]
+ }
+]

@@ -1,0 +1,66 @@
+{
+ "cuenta": {
+  "fila-22-entrada": {
+   "si": 126,
+   "total": 126
+  },
+  "fuera-cortado": {
+   "si": 756,
+   "total": 756
+  },
+  "espacio-8px": {
+   "si": 756,
+   "total": 756
+  },
+  "toques-44": {
+   "si": 756,
+   "total": 756
+  },
+  "filas-mismo-alto": {
+   "si": 252,
+   "total": 252
+  },
+  "no-se-pierde": {
+   "si": 378,
+   "total": 378
+  },
+  "consola": {
+   "si": 756,
+   "total": 756
+  },
+  "seis-datos-y-tres-filas": {
+   "si": 126,
+   "total": 126
+  },
+  "abre-su-pantalla": {
+   "si": 378,
+   "total": 378
+  },
+  "atras-vuelve-a-ajustes": {
+   "si": 378,
+   "total": 378
+  },
+  "una-pantalla-440x956": {
+   "si": 14,
+   "total": 14
+  },
+  "contraste-texto": {
+   "si": 756,
+   "total": 756
+  }
+ },
+ "fallas": [],
+ "total": [
+  5432,
+  5432
+ ],
+ "peorContraste": {
+  "t": "Borrar todo y empezar de cero",
+  "ratio": 4.8,
+  "minimo": 4.5,
+  "texto": "#F47C7C",
+  "fondo": "#2C3347",
+  "fs": 17,
+  "caso": "ajustes-una-vez-base-light-414-abiertos"
+ }
+}

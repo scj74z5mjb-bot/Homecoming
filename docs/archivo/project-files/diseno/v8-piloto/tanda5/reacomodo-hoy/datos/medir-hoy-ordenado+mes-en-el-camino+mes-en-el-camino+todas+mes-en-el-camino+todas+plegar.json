@@ -1,0 +1,73 @@
+{
+ "anchos": [
+  320,
+  440
+ ],
+ "temas": [
+  "light",
+  "dark"
+ ],
+ "estados": [
+  "base",
+  "uno-pagado",
+  "todos-pagados",
+  "sin-deudas",
+  "una-deuda",
+  "cuotas",
+  "siete",
+  "dia-pago-hoy",
+  "sin-dia-pago",
+  "sin-basico",
+  "no-alcanza",
+  "largo",
+  "pro",
+  "quincena"
+ ],
+ "cuenta": {
+  "consola": {
+   "si": 174,
+   "total": 174
+  },
+  "fuera-cortado": {
+   "si": 172,
+   "total": 172
+  },
+  "espacio-8px": {
+   "si": 172,
+   "total": 172
+  },
+  "toques-44": {
+   "si": 172,
+   "total": 172
+  },
+  "no-se-pierde": {
+   "si": 172,
+   "total": 172
+  },
+  "albaricoque-1": {
+   "si": 172,
+   "total": 172
+  },
+  "linea-4px": {
+   "si": 116,
+   "total": 116
+  },
+  "paradas=hoja": {
+   "si": 58,
+   "total": 58
+  },
+  "contraste-texto": {
+   "si": 172,
+   "total": 172
+  },
+  "contraste-graficos": {
+   "si": 756,
+   "total": 756
+  }
+ },
+ "total": [
+  2136,
+  2136
+ ],
+ "fallas": []
+}

@@ -1,0 +1,51 @@
+Píldora (rótulo ≥ 8 por lado, píldora ≥ 4 del borde, ≥ 8 del vecino) SIN ARREGLO: 165 de 216
+  falla en sin es: 320, 360, 375, 390, 393, 402
+  falla en sin en: 320, 360, 375, 390
+  falla en albaricoque es: 320, 360, 375, 390, 393, 402
+  falla en albaricoque en: 320, 360, 375, 390, 393
+  falla en tinta es: 320, 360, 375, 390, 393, 402
+  falla en tinta en: 320, 360, 375, 390, 393
+Solo para informar, peor aire «a la altura del texto» con la curva de la píldora: {"sin":{"px":-7.2,"caso":"sin-es-320-progreso"},"albaricoque":{"px":-7.2,"caso":"albaricoque-es-320-progreso"},"tinta":{"px":-7.2,"caso":"tinta-es-320-progreso"},"v1":{"px":-1.1,"caso":"v1-es-320-progreso"}}
+
+FALLA: 51
+sin-es-320-deudas: rótulo «Deudas» a 4 / 4.2 px del borde de su píldora
+sin-es-320-tu-plata: rótulo «¢ Tu plata» a 4 / 4 px del borde de su píldora
+sin-es-320-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora
+sin-es-360-deudas: rótulo «Deudas» a 7 / 7.1 px del borde de su píldora
+sin-es-360-tu-plata: rótulo «¢ Tu plata» a 6.7 / 6.6 px del borde de su píldora
+sin-es-360-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora
+sin-es-375-progreso: rótulo «Progreso» a 4.6 / 4.4 px del borde de su píldora
+sin-es-390-progreso: rótulo «Progreso» a 6.5 / 6.3 px del borde de su píldora
+sin-es-393-progreso: rótulo «Progreso» a 6.9 / 6.7 px del borde de su píldora
+sin-es-402-progreso: rótulo «Progreso» a 8 / 7.8 px del borde de su píldora
+sin-en-320-tu-plata: rótulo «¢ Money» a 6 / 6.1 px del borde de su píldora
+sin-en-320-progreso: rótulo «Progress» a 4 / 4.2 px del borde de su píldora
+sin-en-360-progreso: rótulo «Progress» a 4 / 4.2 px del borde de su píldora
+sin-en-375-progreso: rótulo «Progress» a 5.8 / 6 px del borde de su píldora
+sin-en-390-progreso: rótulo «Progress» a 7.7 / 7.9 px del borde de su píldora
+albaricoque-es-320-deudas: rótulo «Deudas» a 4 / 4.2 px del borde de su píldora
+albaricoque-es-320-tu-plata: rótulo «¢ Tu plata» a 4 / 4 px del borde de su píldora
+albaricoque-es-320-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora
+albaricoque-es-360-deudas: rótulo «Deudas» a 6.8 / 7 px del borde de su píldora
+albaricoque-es-360-tu-plata: rótulo «¢ Tu plata» a 6.5 / 6.5 px del borde de su píldora
+albaricoque-es-360-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora
+albaricoque-es-375-progreso: rótulo «Progreso» a 4.5 / 4.3 px del borde de su píldora
+albaricoque-es-390-progreso: rótulo «Progreso» a 6.4 / 6.2 px del borde de su píldora
+albaricoque-es-393-progreso: rótulo «Progreso» a 6.8 / 6.6 px del borde de su píldora
+albaricoque-es-402-progreso: rótulo «Progreso» a 7.9 / 7.7 px del borde de su píldora
+albaricoque-en-320-hoy: rótulo «Today» a 7.6 / 7.6 px del borde de su píldora
+albaricoque-en-320-deudas: rótulo «Debts» a 7.7 / 7.9 px del borde de su píldora
+albaricoque-en-320-tu-plata: rótulo «¢ Money» a 5.4 / 5.4 px del borde de su píldora
+albaricoque-en-320-progreso: rótulo «Progress» a 4 / 4.2 px del borde de su píldora
+albaricoque-en-360-progreso: rótulo «Progress» a 4 / 4.2 px del borde de su píldora
+albaricoque-en-375-progreso: rótulo «Progress» a 5.3 / 5.5 px del borde de su píldora
+albaricoque-en-390-progreso: rótulo «Progress» a 7.2 / 7.4 px del borde de su píldora
+albaricoque-en-393-progreso: rótulo «Progress» a 7.6 / 7.8 px del borde de su píldora
+tinta-es-320-deudas: rótulo «Deudas» a 4 / 4.2 px del borde de su píldora
+tinta-es-320-tu-plata: rótulo «¢ Tu plata» a 4 / 4 px del borde de su píldora
+tinta-es-320-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora
+tinta-es-360-deudas: rótulo «Deudas» a 6.8 / 7 px del borde de su píldora
+tinta-es-360-tu-plata: rótulo «¢ Tu plata» a 6.5 / 6.5 px del borde de su píldora
+tinta-es-360-progreso: rótulo «Progreso» a 4 / 3.8 px del borde de su píldora
+tinta-es-375-progreso: rótulo «Progreso» a 4.5 / 4.3 px del borde de su píldora
+exit 1

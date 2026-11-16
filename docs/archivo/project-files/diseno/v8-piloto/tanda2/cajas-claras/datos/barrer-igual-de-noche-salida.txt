@@ -1,0 +1,181 @@
+[base 440 dark][base 440 light][base 320 dark][base 320 light][pro 440 light][pro 440 dark][pro 320 light][pro 320 dark][vacio 440 light][vacio 440 dark][vacio 320 light][vacio 320 dark][ajustes 440 light][ajustes 440 dark][ajustes 320 light][ajustes 320 dark]/mnt/project-files/diseno/v8-piloto/contraste8.py:19: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=list(im.crop((x0,y0,x1,y1)).getdata()); cnt=Counter(px); cand=[c for c,n in cnt.items() if n>=0.03*len(px)] or [cnt.most_common(1)[0][0]]
+/mnt/attach/project-files/diseno/v8-piloto/tanda2/cajas-claras/pixeles.py:17: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px=sorted(im.crop((x0,y0,x1,y1)).resize((32,32)).getdata(),key=lum); m=px[len(px)//2]
+
+{
+ "corrida": "igual-de-noche",
+ "inicio": "2026-11-13T07:00:17.222Z",
+ "fin": "2026-11-13T07:14:58.997Z",
+ "css": [
+  "vidrio.css",
+  "vidrio-espacios.css",
+  "vidrio-ayuda.css",
+  "vidrio-hojas.css",
+  "vidrio-hoja-fondo.css",
+  "vidrio-encabezado-390.css",
+  "vidrio-anillo.css",
+  "vidrio-anillo-centro.css",
+  "vidrio-fila-resaltada.css",
+  "vidrio-titulo-gasto.css",
+  "vidrio-gasto-estados.css",
+  "vidrio-titulo-hojas.css",
+  "vidrio-hoja-cajas.css",
+  "cajas-claras.css"
+ ],
+ "confs": [
+  "440-light",
+  "440-dark",
+  "320-light",
+  "320-dark"
+ ],
+ "estados": [
+  "base",
+  "pro",
+  "vacio",
+  "ajustes"
+ ],
+ "rutas": 90,
+ "abiertas": 89,
+ "noAbiertas": [],
+ "tomasContraste": 510,
+ "tokensDeDiaQueSeFiltran": [
+  "--on-cta",
+  "--on-green",
+  "--nav",
+  "--red",
+  "--ill-ink",
+  "--ill-b",
+  "--ill-paper",
+  "--ill-soft",
+  "--cr-franja",
+  "--cr-on-franja",
+  "--cr-on-franja-2",
+  "--cr-glow-hi",
+  "--cr-fade1",
+  "--cr-fade2",
+  "--cr-glass",
+  "--cr-glass-solid",
+  "--cr-nav-ink",
+  "--cr-hoja",
+  "--cr-block",
+  "--cr-apri-off",
+  "--cr-on-apri-off",
+  "--cr-red",
+  "--cr-celeste",
+  "--cr-track",
+  "--cr-ficha-t",
+  "--cr-pie",
+  "--vd-base",
+  "--vd-indigo",
+  "--vd-celeste",
+  "--vd-peach",
+  "--vd-glass",
+  "--vd-glass-solid",
+  "--vd-sheet",
+  "--vd-sheet-solid",
+  "--vd-sheet-full",
+  "--ink",
+  "--ink-2",
+  "--card",
+  "--line",
+  "--faint",
+  "--accent-soft",
+  "--cta",
+  "--green",
+  "--green-soft",
+  "--hero",
+  "--hero-line",
+  "--ring-1",
+  "--ring-2",
+  "--ring-3",
+  "--ring-4",
+  "--ring-5",
+  "--ring-6",
+  "--ring-7",
+  "--ring-8",
+  "--ring-9",
+  "--ring-10",
+  "--ring-11",
+  "--ring-12",
+  "--g-dorado",
+  "--g-verde",
+  "--g-celeste",
+  "--g-rosado",
+  "--g-violeta",
+  "--cr-green",
+  "--cr-field"
+ ],
+ "hallazgos": 184,
+ "hojasConHallazgos": 50,
+ "porTipo": {
+  "raya de día": 16,
+  "caja clara": 96,
+  "contraste": 72
+ },
+ "excepciones": 128,
+ "oscurasEnPestanas": 0,
+ "errores": []
+}
+60 hallazgos distintos (sin ancho ni tema):
+raya de día | Pagos de este mes | div.mp-row.sel | Tarjeta › toca pagar el 5 ₡140,000 Por p | #F6F1E7
+caja clara | Lo que te llega al mes | button.btn.wide[data-action=ing-save] | Guardar | #B5C6FF
+caja clara | Anotar un pago extra | button#xBtn.btn.wide[data-action=extra-confirm] | Anotar el pago extra | #B5C6FF
+caja clara | Nueva deuda | button.btn.wide[data-action=debt-save] | Guardar | #B5C6FF
+caja clara | Cuánto pago al mes | button.btn.wide[data-action=budget-save] | Guardar | #B5C6FF
+caja clara | Día de pago | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF
+caja clara | Lo básico | button.btn.wide[data-action=ess-save] | Guardar | #B5C6FF
+caja clara | Gasto del año | button.btn.wide[data-action=yearly-save] | Guardar | #B5C6FF
+caja clara | Anotar a mano | button.btn.wide[data-action=pf-hand-add] | Anotar | #B5C6FF
+caja clara | Agregué a mi ahorro | button.btn.wide[data-action=fund-save] | Guardar | #B5C6FF
+caja clara | Usé mi ahorro | button.btn.wide[data-action=fund-save] | Guardar | #B5C6FF
+caja clara | ¿Querés ahorrar? Acá te ayudo | button.btn[data-action=fund] | Agregué | #B5C6FF
+caja clara | Tarjeta › Deuda | button.btn.wide[data-action=debt-save] | Guardar | #B5C6FF
+caja clara | Tarjeta › Color de Tarjeta | button.btn.wide[data-action=dc-ok] | Listo | #B5C6FF
+raya de día | Tarjeta › Color de Tarjeta | span.bg-ci |  | #F6F1E7
+caja clara | Presupuesto PRO › Cuánto va a cada grupo | button.btn.wide[data-action=bg-save] | Guardar | #B5C6FF
+caja clara | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa | button.btn.wide[data-action=bg-c-ok] | Listo | #B5C6FF
+raya de día | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa | span.bg-ci.q | ? | #F6F1E7
+caja clara | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida | button.btn.wide[data-action=bg-c-ok] | Listo | #B5C6FF
+raya de día | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida | span.bg-ci.q | ? | #F6F1E7
+caja clara | Casa | button.btn.wide[data-action=bg-log] | Anotar en Casa | #B5C6FF
+caja clara | Comida | button.btn.wide[data-action=bg-log] | Anotar en Comida | #B5C6FF
+caja clara | Cuánto va a cada grupo | button.btn.wide[data-action=bg-save] | Guardar | #B5C6FF
+caja clara | Casa › Casa | button.btn[data-action=sheet-back] | Listo | #B5C6FF
+raya de día | Cuánto va a cada grupo › Color y emoji de Casa | span.bg-ci.q | ? | #F6F1E7
+caja clara | Cuánto va a cada grupo › Color y emoji de Casa | button.btn.wide[data-action=bg-c-ok] | Listo | #B5C6FF
+raya de día | Cuánto va a cada grupo › Color y emoji de Comida | span.bg-ci.q | ? | #F6F1E7
+caja clara | Cuánto va a cada grupo › Color y emoji de Comida | button.btn.wide[data-action=bg-c-ok] | Listo | #B5C6FF
+caja clara | Casa › Casa › Otros | button.btn[data-action=sheet-back] | Listo | #B5C6FF
+caja clara | Casa › Casa › Comida | button.btn[data-action=sheet-back] | Listo | #B5C6FF
+caja clara | Casa › Casa › Pasajes o gasolina | button.btn[data-action=sheet-back] | Listo | #B5C6FF
+caja clara | Casa › Casa › Familia y salud | button.btn[data-action=sheet-back] | Listo | #B5C6FF
+caja clara | Casa › Casa › Gustitos | button.btn[data-action=sheet-back] | Listo | #B5C6FF
+caja clara | Pagos de este mes › Tarjeta › Deuda | button.btn.wide[data-action=debt-save] | Guardar | #B5C6FF
+raya de día | Pagos de este mes › Tarjeta › Color de Tarjeta | span.bg-ci |  | #F6F1E7
+caja clara | Pagos de este mes › Tarjeta › Color de Tarjeta | button.btn.wide[data-action=dc-ok] | Listo | #B5C6FF
+caja clara | ¿Querés ahorrar? Acá te ayudo › Ahorro al mes | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF
+caja clara | Horas que trabajás a la semana | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF
+caja clara | Lo básico al mes | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF
+caja clara | Ahorro al mes | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF
+caja clara | Cómo te llamo | button.btn.wide[data-action=set-save] | Guardar | #B5C6FF
+caja clara | Contanos | button.btn.wide[data-action=fb-wa] | Abrir WhatsApp | #B5C6FF
+contraste | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa | (texto) | en Comida | #2794C6
+contraste | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa | (texto) | en Pasajes o gasolina | #D06C98
+contraste | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Casa | (texto) | en Familia y salud | #D06C98
+contraste | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida | (texto) | en Casa | #F6F1E7
+contraste | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida | (texto) | en Pasajes o gasolina | #D06C98
+contraste | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida | (texto) | en Casa | #B17F21
+contraste | Presupuesto PRO › Cuánto va a cada grupo › Color y emoji de Comida | (texto) | en Familia y salud | #D06C98
+contraste | Tarjeta › Color de Tarjeta | (texto) | en Préstamo Popular | #21BFA0
+contraste | Tarjeta › Color de Tarjeta | (texto) | en Carro | #21BFA0
+contraste | Cuánto va a cada grupo › Color y emoji de Casa | (texto) | en Comida | #2794C6
+contraste | Cuánto va a cada grupo › Color y emoji de Casa | (texto) | en Pasajes o gasolina | #D06C98
+contraste | Cuánto va a cada grupo › Color y emoji de Casa | (texto) | en Familia y salud | #D06C98
+contraste | Cuánto va a cada grupo › Color y emoji de Comida | (texto) | en Casa | #F6F1E7
+contraste | Cuánto va a cada grupo › Color y emoji de Comida | (texto) | en Pasajes o gasolina | #D06C98
+contraste | Cuánto va a cada grupo › Color y emoji de Comida | (texto) | en Casa | #B17F21
+contraste | Cuánto va a cada grupo › Color y emoji de Comida | (texto) | en Familia y salud | #D06C98
+contraste | Pagos de este mes › Tarjeta › Color de Tarjeta | (texto) | en Préstamo Popular | #21BFA0
+contraste | Pagos de este mes › Tarjeta › Color de Tarjeta | (texto) | en Carro | #21BFA0
+exit 1

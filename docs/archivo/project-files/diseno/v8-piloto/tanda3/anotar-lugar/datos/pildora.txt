@@ -1,0 +1,5 @@
+Píldora (rótulo ≥ 8 por lado, píldora ≥ 4 del borde, ≥ 8 del vecino): 216 de 216
+Solo para informar, peor aire «a la altura del texto» con la curva de la píldora: {"sin":{"px":-2.9,"caso":"sin-es-320-progreso"},"albaricoque":{"px":-2.9,"caso":"albaricoque-es-320-progreso"},"tinta":{"px":-2.9,"caso":"tinta-es-320-progreso"},"v1":{"px":-1.1,"caso":"v1-es-320-progreso"}}
+
+PASA
+exit 0

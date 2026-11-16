@@ -1,0 +1,154 @@
+{
+ "capturas": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/aj/pag/",
+ "plantilla": "/tmp/claude-0/-home-user/ed6fd163-376d-57e1-9393-593cb13c290f/scratchpad/accesos/accesos-vidrio.html",
+ "salida": "ajustes-agrupado-v8.html",
+ "title": "Ajustes agrupado v8",
+ "h1": "Ajustes, agrupado",
+ "intro": [
+  "Preguntaste por qué Ajustes no tenía redistribución ni categorías. Tenías razón: solo le había cambiado el estilo. Esta es la versión agrupada.",
+  "Cuatro grupos: «Tus números», «La app», «Tus datos» y «Ayuda». Lo que estaba en «Más» sube a Ajustes. Aparte quedan solo los 7 ejemplos, en «Datos de ejemplo».",
+  "Cambia algo que ya decidiste. El 17 de octubre elegiste dejar Ajustes con sus filas y «Más», con Moneda arriba y Contanos abajo, en vez de pasar todo a una sola página.",
+  "Textos nuevos: tres rótulos, «Tus números», «La app» y «Ayuda». En inglés, «Your numbers», «The app» y «Help». Textos que salen: «Más» y su frase «Ejemplos, archivos y recorrido». Elegir una opción agrupada aprueba esos tres rótulos. Si querés otras palabras, hay una opción para eso."
+ ],
+ "tabla": [
+  [
+   "Toques desde Hoy",
+   "7.114",
+   "Agrupado"
+  ],
+  [
+   "Descargar respaldo",
+   "3",
+   "2"
+  ],
+  [
+   "Exportar pagos (CSV)",
+   "3",
+   "2"
+  ],
+  [
+   "Restaurar un respaldo",
+   "3",
+   "2"
+  ],
+  [
+   "Ver el recorrido otra vez",
+   "3",
+   "2"
+  ],
+  [
+   "Borrar todo y empezar de cero",
+   "3",
+   "2"
+  ],
+  [
+   "Las otras 12 funciones",
+   "Igual",
+   "Igual"
+  ]
+ ],
+ "notas": [
+  "Costo: Ajustes queda más largo. A 440 px de ancho pasa de 751 a 1326 px de alto. En la 7.114 cabe en una pantalla. Agrupado no: hay que deslizar. Parte del alto viene de las filas, que pasan de 44 a 52 px.",
+  "«Borrar todo» queda a un toque menos. Sigue preguntando antes de borrar."
+ ],
+ "secciones": [
+  {
+   "h": "1 · Antes y agrupado",
+   "p": "Cambia el orden: «Día de pago» sube junto a «Lo que te llega al mes» y «Cómo te llamo» pasa a «La app». Las acciones de «Tus datos» y «Ver el recorrido otra vez» van sin «›»: no abren otra pantalla.",
+   "imgs": [
+    [
+     "1-ajustes.png",
+     "Ajustes: antes (7.114) y Vidrio, agrupado, sin la llave",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "2 · Solo estilo y agrupado",
+   "p": "Esta imagen compara dos opciones entre sí. «Vidrio, solo estilo» es lo que viste.",
+   "imgs": [
+    [
+     "2-estilo.png",
+     "Ajustes: Vidrio, solo estilo y Vidrio, agrupado, sin la llave",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "3 · Con la llave o sin la llave",
+   "p": "Esta imagen compara dos opciones entre sí. Recomiendo sin la llave. Va con lo que propuse en la página de los dibujos: Ajustes es una lista para leer y tocar.",
+   "imgs": [
+    [
+     "3-llave.png",
+     "La parte de arriba de Ajustes: Vidrio, agrupado, sin la llave y Vidrio, agrupado, con la llave",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "4 · «Más» pasa a «Datos de ejemplo»",
+   "p": "La pantalla conserva su «Atrás» de arriba y el de abajo. El párrafo de arriba sale con letra más chica.",
+   "imgs": [
+    [
+     "4-mas.png",
+     "La pantalla «Más» de la 7.114 y la pantalla «Datos de ejemplo» de Vidrio, agrupado",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "5 · Una frase que deja de ser cierta",
+   "p": "Con datos propios, esa pantalla dice: «Cargar un ejemplo reemplaza tus datos: antes tocá «Descargar respaldo», más abajo. Con «Restaurar un respaldo» volvés a lo tuyo.» En la versión agrupada «Descargar respaldo» ya no está más abajo: está en Ajustes. Propongo cambiar «más abajo» por «en Ajustes». En inglés, «below» por «in Settings».",
+   "imgs": []
+  },
+  {
+   "h": "6 · De noche",
+   "p": "",
+   "imgs": [
+    [
+     "5-noche.png",
+     "Ajustes de noche: antes (7.114) y Vidrio, agrupado, sin la llave",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "7 · En un teléfono chico",
+   "p": "A 320 px de ancho.",
+   "imgs": [
+    [
+     "6-chico.png",
+     "Ajustes a 320 px: antes (7.114) y Vidrio, agrupado, sin la llave",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "8 · Con un nombre y un monto largos",
+   "p": "El nombre y el monto son de prueba.",
+   "imgs": [
+    [
+     "7-largos.png",
+     "Ajustes con un nombre y un monto largos: antes (7.114) y Vidrio, agrupado, sin la llave",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Cómo se midió y qué falta",
+   "p": "Lo armó y lo probó un agente aparte. Después yo cambié dos cosas: «Datos de ejemplo» conserva su «Atrás» de abajo y quité una raya de más sobre «Borrar todo». Corrí las pruebas otra vez con esos cambios. Otro agente revisó esta página.",
+   "imgs": [],
+   "lista": [
+    "38 de 38 casos: 9 anchos de pantalla, de día y de noche, con datos normales y largos, más datos propios en dos anchos.",
+    "Las 17 funciones de Ajustes llegan y hacen lo mismo que en la 7.114. Cinco bajan de 3 a 2 toques. Ninguna sube.",
+    "Las tres pruebas las escribió el mismo agente que armó la maqueta.",
+    "Las fotos «con la llave» las hice yo. No pasaron por la prueba.",
+    "Ajustes también se abre como hoja desde «Armá tu plan». Esa hoja no está agrupada todavía.",
+    "La raya entre filas se ve poco en las dos versiones: 1,63 a 1 en agrupado y 1,39 a 1 en la 7.114. El mínimo recomendado es 3 a 1.",
+    "Con la app en inglés, en la maqueta los tres rótulos nuevos quedan en español. Al construir llevan su inglés.",
+    "Si lo aprobás, primero cambia el spec. Después se adaptan las pruebas viejas que buscan «Más»: son 55 o más.",
+    "No comprobado en iPhone, en Safari, con el respaldo o el calendario encendidos, ni en el visor de claude.ai."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "texto": {
+  "al-dia-base-440-light-p1": {
+   "peor": {
+    "t": "Cuánto pagás al mes, si seguís así.",
+    "ratio": 1.65,
+    "minimo": 4.5,
+    "texto": "#C9C3B8",
+    "fondo": "#FBF8F1",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Cuánto pagás al mes, si seguís así.",
+     "ratio": 1.65,
+     "minimo": 4.5,
+     "texto": "#C9C3B8",
+     "fondo": "#FBF8F1",
+     "fs": 17
+    }
+   ]
+  },
+  "al-dia-base-440-light-p2": {
+   "peor": {
+    "t": "Todas reciben sus pagos. Cuando una se termina, va a la siguiente.",
+    "ratio": 1.65,
+    "minimo": 4.5,
+    "texto": "#C9C3B8",
+    "fondo": "#FBF8F1",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Todas reciben sus pagos. Cuando una se termina, va a la siguiente.",
+     "ratio": 1.65,
+     "minimo": 4.5,
+     "texto": "#C9C3B8",
+     "fondo": "#FBF8F1",
+     "fs": 17
+    }
+   ]
+  },
+  "por-paradas-base-440-light-p1": {
+   "peor": {
+    "t": "La app no ve tu banco. Así baja tu deuda aquí.",
+    "ratio": 1.65,
+    "minimo": 4.5,
+    "texto": "#C9C3B8",
+    "fondo": "#FBF8F1",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "La app no ve tu banco. Así baja tu deuda aquí.",
+     "ratio": 1.65,
+     "minimo": 4.5,
+     "texto": "#C9C3B8",
+     "fondo": "#FBF8F1",
+     "fs": 17
+    }
+   ]
+  },
+  "por-paradas-base-440-light-p2": {
+   "peor": {
+    "t": "Todas reciben sus pagos. Cuando una se termina, va a la siguiente.",
+    "ratio": 1.65,
+    "minimo": 4.5,
+    "texto": "#C9C3B8",
+    "fondo": "#FBF8F1",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Todas reciben sus pagos. Cuando una se termina, va a la siguiente.",
+     "ratio": 1.65,
+     "minimo": 4.5,
+     "texto": "#C9C3B8",
+     "fondo": "#FBF8F1",
+     "fs": 17
+    }
+   ]
+  }
+ },
+ "graficos": {
+  "al-dia-base-440-light-p1": [
+   {
+    "que": "punto-de-ahora",
+    "ratio": 1.09,
+    "color": "#F3EEE4",
+    "fondo": "#FBF8F1",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "al-dia-base-440-light-p2": [
+   {
+    "que": "punto-de-ahora",
+    "ratio": 1.09,
+    "color": "#F3EEE4",
+    "fondo": "#FBF8F1",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "por-paradas-base-440-light-p1": [
+   {
+    "que": "parada-1-ahora",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "parada-2-hueca",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "parada-3-hueca",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "parada-4-hueca",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "parada-5-hueca",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "aro-de-ahora",
+    "ratio": 1.02,
+    "color": "#E8E2D6",
+    "fondo": "#EAE4D8",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "tramo-1",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "tramo-2",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "tramo-3",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "tramo-4",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "tramo-5",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "marca-tallo",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "por-paradas-base-440-light-p2": [
+   {
+    "que": "parada-1-vista",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "parada-2-ahora",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "parada-3-hueca",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "parada-4-hueca",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "parada-5-hueca",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "aro-de-ahora",
+    "ratio": 1.02,
+    "color": "#E8E2D6",
+    "fondo": "#EAE4D8",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "tramo-1",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "tramo-2",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "tramo-3",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "tramo-4",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "tramo-5",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "marca-tallo",
+    "ratio": 1.22,
+    "color": "#E8E2D6",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ]
+ },
+ "costura": {}
+}

@@ -1,0 +1,291 @@
+{
+ "conf": "base",
+ "sondas": 43,
+ "hojas": [
+  {
+   "clave": "set|Cómo te llamo",
+   "tab": "settings",
+   "camino": [
+    "Cómo te llamo"
+   ]
+  },
+  {
+   "clave": "|Lo que te llega al mes",
+   "tab": "settings",
+   "camino": [
+    "Lo que te llega al mes"
+   ]
+  },
+  {
+   "clave": "set|Horas que trabajás a la semana",
+   "tab": "settings",
+   "camino": [
+    "Horas que trabajás a la semana"
+   ]
+  },
+  {
+   "clave": "set|Lo básico al mes",
+   "tab": "settings",
+   "camino": [
+    "Lo básico al mes"
+   ]
+  },
+  {
+   "clave": "set|Día de pago",
+   "tab": "settings",
+   "camino": [
+    "Día de pago"
+   ]
+  },
+  {
+   "clave": "set|Ahorro al mes",
+   "tab": "settings",
+   "camino": [
+    "Ahorro al mes"
+   ]
+  },
+  {
+   "clave": "set|Idioma",
+   "tab": "settings",
+   "camino": [
+    "Idioma"
+   ]
+  },
+  {
+   "clave": "set|Tema",
+   "tab": "settings",
+   "camino": [
+    "Tema"
+   ]
+  },
+  {
+   "clave": "cur|Moneda",
+   "tab": "settings",
+   "camino": [
+    "Moneda"
+   ]
+  },
+  {
+   "clave": "more|Más",
+   "tab": "settings",
+   "camino": [
+    "Más"
+   ]
+  },
+  {
+   "clave": "fb|Contanos",
+   "tab": "settings",
+   "camino": [
+    "Contanos"
+   ]
+  },
+  {
+   "clave": "ing|Lo que te llega al mes",
+   "tab": "settings",
+   "camino": [
+    "Lo que te llega al mes",
+    "Lo que te llega al mes"
+   ]
+  }
+ ],
+ "aristas": [
+  {
+   "tab": "settings",
+   "camino": [
+    "Lo que te llega al mes",
+    "Cambiar"
+   ],
+   "antes": [
+    ""
+   ],
+   "antesTit": "Lo que te llega al mes",
+   "antesFull": false,
+   "despues": [
+    "ing"
+   ],
+   "tit": "Lo que te llega al mes",
+   "full": true,
+   "accion": "ing-edit"
+  },
+  {
+   "tab": "settings",
+   "camino": [
+    "Tema",
+    "Auto"
+   ],
+   "antes": [
+    "set"
+   ],
+   "antesTit": "Tema",
+   "antesFull": false,
+   "despues": [
+    "set"
+   ],
+   "tit": "Tema",
+   "full": false,
+   "accion": "theme-set"
+  },
+  {
+   "tab": "settings",
+   "camino": [
+    "Tema",
+    "Claro"
+   ],
+   "antes": [
+    "set"
+   ],
+   "antesTit": "Tema",
+   "antesFull": false,
+   "despues": [
+    "set"
+   ],
+   "tit": "Tema",
+   "full": false,
+   "accion": "theme-set"
+  },
+  {
+   "tab": "settings",
+   "camino": [
+    "Tema",
+    "Oscuro"
+   ],
+   "antes": [
+    "set"
+   ],
+   "antesTit": "Tema",
+   "antesFull": false,
+   "despues": [
+    "set"
+   ],
+   "tit": "Tema",
+   "full": false,
+   "accion": "theme-set"
+  },
+  {
+   "tab": "settings",
+   "camino": [
+    "Moneda",
+    "₡"
+   ],
+   "antes": [
+    "cur"
+   ],
+   "antesTit": "Moneda",
+   "antesFull": false,
+   "despues": [
+    "cur"
+   ],
+   "tit": "Moneda",
+   "full": false,
+   "accion": "currency"
+  },
+  {
+   "tab": "settings",
+   "camino": [
+    "Moneda",
+    "$"
+   ],
+   "antes": [
+    "cur"
+   ],
+   "antesTit": "Moneda",
+   "antesFull": false,
+   "despues": [
+    "cur"
+   ],
+   "tit": "Moneda",
+   "full": false,
+   "accion": "currency"
+  },
+  {
+   "tab": "settings",
+   "camino": [
+    "Moneda",
+    "€"
+   ],
+   "antes": [
+    "cur"
+   ],
+   "antesTit": "Moneda",
+   "antesFull": false,
+   "despues": [
+    "cur"
+   ],
+   "tit": "Moneda",
+   "full": false,
+   "accion": "currency"
+  },
+  {
+   "tab": "settings",
+   "camino": [
+    "Moneda",
+    "£"
+   ],
+   "antes": [
+    "cur"
+   ],
+   "antesTit": "Moneda",
+   "antesFull": false,
+   "despues": [
+    "cur"
+   ],
+   "tit": "Moneda",
+   "full": false,
+   "accion": "currency"
+  },
+  {
+   "tab": "settings",
+   "camino": [
+    "Moneda",
+    "MX$"
+   ],
+   "antes": [
+    "cur"
+   ],
+   "antesTit": "Moneda",
+   "antesFull": false,
+   "despues": [
+    "cur"
+   ],
+   "tit": "Moneda",
+   "full": false,
+   "accion": "currency"
+  },
+  {
+   "tab": "settings",
+   "camino": [
+    "Lo que te llega al mes",
+    "Lo que te llega al mes",
+    "Guardar"
+   ],
+   "antes": [
+    "ing"
+   ],
+   "antesTit": "Lo que te llega al mes",
+   "antesFull": true,
+   "despues": [
+    ""
+   ],
+   "tit": "Lo que te llega al mes",
+   "full": false,
+   "accion": "ing-save"
+  }
+ ],
+ "confirmaciones": [
+  {
+   "tab": "settings",
+   "camino": [
+    "Más",
+    "Borrar todo y empezar de cero"
+   ],
+   "hojas": [
+    "more"
+   ],
+   "full": true,
+   "tit": "Más",
+   "msg": "¿Borrar todo? Tus datos se borran de este celular y volvés a la bienvenida.",
+   "accion": "reset"
+  }
+ ],
+ "errores": []
+}

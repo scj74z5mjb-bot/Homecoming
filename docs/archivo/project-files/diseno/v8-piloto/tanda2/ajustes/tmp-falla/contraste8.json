@@ -1,0 +1,1031 @@
+{
+ "texto": {
+  "agrupado-390-dia-largos-ajustes": {
+   "peor": {
+    "t": "Borrar todo y empezar de cero",
+    "ratio": 1.46,
+    "minimo": 4.5,
+    "texto": "#6B3A3A",
+    "fondo": "#272F43",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Borrar todo y empezar de cero",
+     "ratio": 1.46,
+     "minimo": 4.5,
+     "texto": "#6B3A3A",
+     "fondo": "#272F43",
+     "fs": 17
+    }
+   ]
+  },
+  "agrupado-390-dia-largos-segunda": {
+   "peor": {
+    "t": "✓",
+    "ratio": 7.69,
+    "minimo": 4.5,
+    "texto": "#A8D4C8",
+    "fondo": "#303343",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "agrupado-390-dia-normal-ajustes": {
+   "peor": {
+    "t": "Borrar todo y empezar de cero",
+    "ratio": 1.46,
+    "minimo": 4.5,
+    "texto": "#6B3A3A",
+    "fondo": "#272F43",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Borrar todo y empezar de cero",
+     "ratio": 1.46,
+     "minimo": 4.5,
+     "texto": "#6B3A3A",
+     "fondo": "#272F43",
+     "fs": 17
+    }
+   ]
+  },
+  "agrupado-390-dia-normal-segunda": {
+   "peor": {
+    "t": "✓",
+    "ratio": 7.69,
+    "minimo": 4.5,
+    "texto": "#A8D4C8",
+    "fondo": "#303343",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "app-390-dia-largos-ajustes": {
+   "peor": {
+    "t": "¿Algo no se entiende? Escribinos.",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 14
+   },
+   "noPasan": []
+  },
+  "app-390-dia-largos-segunda": {
+   "peor": {
+    "t": "Borrar todo y empezar de cero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B3261E",
+    "fondo": "#FBF8F1",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "app-390-dia-normal-ajustes": {
+   "peor": {
+    "t": "¿Algo no se entiende? Escribinos.",
+    "ratio": 6.21,
+    "minimo": 4.5,
+    "texto": "#53596A",
+    "fondo": "#F6F1E7",
+    "fs": 14
+   },
+   "noPasan": []
+  },
+  "app-390-dia-normal-segunda": {
+   "peor": {
+    "t": "Borrar todo y empezar de cero",
+    "ratio": 6.16,
+    "minimo": 4.5,
+    "texto": "#B3261E",
+    "fondo": "#FBF8F1",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "estilo-390-dia-largos-ajustes": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.78,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#293046",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "estilo-390-dia-largos-segunda": {
+   "peor": {
+    "t": "Borrar todo y empezar de cero",
+    "ratio": 1.35,
+    "minimo": 4.5,
+    "texto": "#6B3A3A",
+    "fondo": "#2B344D",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Borrar todo y empezar de cero",
+     "ratio": 1.35,
+     "minimo": 4.5,
+     "texto": "#6B3A3A",
+     "fondo": "#2B344D",
+     "fs": 17
+    }
+   ]
+  },
+  "estilo-390-dia-normal-ajustes": {
+   "peor": {
+    "t": "Contanos",
+    "ratio": 7.81,
+    "minimo": 4.5,
+    "texto": "#B5C6FF",
+    "fondo": "#283045",
+    "fs": 17
+   },
+   "noPasan": []
+  },
+  "estilo-390-dia-normal-segunda": {
+   "peor": {
+    "t": "Borrar todo y empezar de cero",
+    "ratio": 1.35,
+    "minimo": 4.5,
+    "texto": "#6B3A3A",
+    "fondo": "#2B344D",
+    "fs": 17
+   },
+   "noPasan": [
+    {
+     "t": "Borrar todo y empezar de cero",
+     "ratio": 1.35,
+     "minimo": 4.5,
+     "texto": "#6B3A3A",
+     "fondo": "#2B344D",
+     "fs": 17
+    }
+   ]
+  }
+ },
+ "graficos": {
+  "agrupado-390-dia-largos-ajustes": [
+   {
+    "que": "línea bajo «Lo que te llega al mes»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Día de pago»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Horas que trabajás a la »",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Lo básico al mes»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Cómo te llamo»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Idioma»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tema»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Moneda»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Descargar respaldo»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Exportar pagos (CSV)»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Restaurar un respaldo»",
+    "ratio": 1.65,
+    "color": "#484E5F",
+    "fondo": "#262D41",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Borrar todo y empezar de»",
+    "ratio": 1.65,
+    "color": "#495062",
+    "fondo": "#282F45",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Ver el recorrido otra ve»",
+    "ratio": 1.64,
+    "color": "#4C5266",
+    "fondo": "#2A3249",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Datos de ejemplo»",
+    "ratio": 1.64,
+    "color": "#4D5367",
+    "fondo": "#2B334B",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Contanos»",
+    "ratio": 1.64,
+    "color": "#4D556A",
+    "fondo": "#2C354E",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "agrupado-390-dia-largos-segunda": [
+   {
+    "que": "línea bajo «Tarjeta, préstamo y carr»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tarjeta cara»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Muchas deudas pequeñas»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Hipoteca, carro y microc»",
+    "ratio": 1.65,
+    "color": "#484E5F",
+    "fondo": "#262D41",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Pago apretado»",
+    "ratio": 1.65,
+    "color": "#495062",
+    "fondo": "#272F44",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Dos órdenes distintos»",
+    "ratio": 1.65,
+    "color": "#4B5264",
+    "fondo": "#293148",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "agrupado-390-dia-normal-ajustes": [
+   {
+    "que": "línea bajo «Lo que te llega al mes»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Día de pago»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Horas que trabajás a la »",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Lo básico al mes»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Cómo te llamo»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Idioma»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tema»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Moneda»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Descargar respaldo»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Exportar pagos (CSV)»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Restaurar un respaldo»",
+    "ratio": 1.65,
+    "color": "#484E5F",
+    "fondo": "#262D41",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Borrar todo y empezar de»",
+    "ratio": 1.65,
+    "color": "#495062",
+    "fondo": "#272F44",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Ver el recorrido otra ve»",
+    "ratio": 1.64,
+    "color": "#4C5266",
+    "fondo": "#2A3249",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Datos de ejemplo»",
+    "ratio": 1.64,
+    "color": "#4D5367",
+    "fondo": "#2B334B",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Contanos»",
+    "ratio": 1.64,
+    "color": "#4D556A",
+    "fondo": "#2C354E",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "agrupado-390-dia-normal-segunda": [
+   {
+    "que": "línea bajo «Tarjeta, préstamo y carr»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tarjeta cara»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Muchas deudas pequeñas»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Hipoteca, carro y microc»",
+    "ratio": 1.65,
+    "color": "#484E5F",
+    "fondo": "#262D41",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Pago apretado»",
+    "ratio": 1.65,
+    "color": "#495062",
+    "fondo": "#272F44",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Dos órdenes distintos»",
+    "ratio": 1.65,
+    "color": "#4B5264",
+    "fondo": "#293148",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "app-390-dia-largos-ajustes": [
+   {
+    "que": "línea bajo «Cómo te llamo»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Lo que te llega al mes»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Horas que trabajás a la »",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Lo básico al mes»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Día de pago»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Ahorro al mes»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Idioma»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tema»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Moneda»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Más»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "app-390-dia-largos-segunda": [
+   {
+    "que": "línea bajo «Tarjeta, préstamo y carr»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tarjeta cara»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Muchas deudas pequeñas»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Hipoteca, carro y microc»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Pago apretado»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Dos órdenes distintos»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "app-390-dia-normal-ajustes": [
+   {
+    "que": "línea bajo «Cómo te llamo»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Lo que te llega al mes»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Horas que trabajás a la »",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Lo básico al mes»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Día de pago»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Ahorro al mes»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Idioma»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tema»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Moneda»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Más»",
+    "ratio": 1.39,
+    "color": "#D3CEC4",
+    "fondo": "#F6F1E7",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "app-390-dia-normal-segunda": [
+   {
+    "que": "línea bajo «Tarjeta, préstamo y carr»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tarjeta cara»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Muchas deudas pequeñas»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Hipoteca, carro y microc»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Pago apretado»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Dos órdenes distintos»",
+    "ratio": 1.48,
+    "color": "#D3CEC4",
+    "fondo": "#FBF8F1",
+    "lado": "hueco",
+    "pasa": false
+   }
+  ],
+  "estilo-390-dia-largos-ajustes": [
+   {
+    "que": "línea bajo «Cómo te llamo»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Lo que te llega al mes»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Horas que trabajás a la »",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Lo básico al mes»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Día de pago»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Idioma»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tema»",
+    "ratio": 1.65,
+    "color": "#484E5F",
+    "fondo": "#262D41",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Moneda»",
+    "ratio": 1.65,
+    "color": "#494F60",
+    "fondo": "#272E42",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Más»",
+    "ratio": 1.64,
+    "color": "#4A5062",
+    "fondo": "#283045",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "estilo-390-dia-largos-segunda": [
+   {
+    "que": "línea bajo «Tarjeta, préstamo y carr»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tarjeta cara»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Muchas deudas pequeñas»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Hipoteca, carro y microc»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Pago apretado»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Dos órdenes distintos»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "estilo-390-dia-normal-ajustes": [
+   {
+    "que": "línea bajo «Cómo te llamo»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Lo que te llega al mes»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Horas que trabajás a la »",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Lo básico al mes»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Día de pago»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Idioma»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tema»",
+    "ratio": 1.63,
+    "color": "#484D5E",
+    "fondo": "#262D40",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Moneda»",
+    "ratio": 1.65,
+    "color": "#484E5F",
+    "fondo": "#262D41",
+    "lado": "hueco",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Más»",
+    "ratio": 1.65,
+    "color": "#495062",
+    "fondo": "#272F44",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ],
+  "estilo-390-dia-normal-segunda": [
+   {
+    "que": "línea bajo «Tarjeta, préstamo y carr»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Tarjeta cara»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Muchas deudas pequeñas»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Hipoteca, carro y microc»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Pago apretado»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   },
+   {
+    "que": "línea bajo «Dos órdenes distintos»",
+    "ratio": 1.65,
+    "color": "#484D5D",
+    "fondo": "#252C3F",
+    "lado": "afuera",
+    "pasa": false
+   }
+  ]
+ },
+ "costura": {}
+}

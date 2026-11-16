@@ -1,0 +1,59 @@
+{
+ "capturas": "/mnt/project-files/diseno/v8-piloto/tanda4/bienvenida-v2/pagina-linea/",
+ "plantilla": "/mnt/project-files/diseno/v8-piloto/tanda4/bienvenida-v2/pagina-linea/herramientas/accesos-vidrio.html",
+ "salida": "linea-de-35-iconos.html",
+ "title": "Línea de 35 íconos",
+ "h1": "«Objetos flotando»: la línea con los 35 íconos",
+ "intro": [
+  "Sí se puede: todos los íconos, en orden al azar, con el cuadro y la perrita entre los primeros seis."
+ ],
+ "secciones": [
+  {
+   "h": "Así se mueve y así se abre",
+   "p": "De día y de noche a la vez. A los 24 segundos un aro oscuro marca el toque en «Empezar» y las piezas salen hacia los dos lados.[[video:linea-s1]]",
+   "imgs": [],
+   "lista": [
+    "En la maqueta las piezas vuelven después, porque no hay pantalla siguiente."
+   ]
+  },
+  {
+   "h": "Qué cambió",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "Van los 35. Cada vez que se abre, el orden es otro.",
+    "El cuadro y la perrita quedan, al azar, entre el puesto 2 y el 6. Nunca de primeros ni juntos.",
+    "Al salir, las de la izquierda van a la izquierda y las de la derecha a la derecha. Ninguna pasa por encima de otra ni se corta contra el borde.",
+    "Un segundo toque en «Empezar» ya no devuelve las piezas.",
+    "Ningún ícono pasa del tamaño en que se ve nítido en tu teléfono."
+   ]
+  },
+  {
+   "h": "Los 35, en el orden del video",
+   "p": "Tocá la imagen para agrandarla.",
+   "imgs": [
+    [
+     "l-1-los-35.png",
+     "La línea completa de día, en once tramos: sol, cuadro, llave, colchón, sombrilla, perrita, lámpara, mapa, eslabón, casita, mano con moneda, sobre, tendedero, moneda, bolsa del súper, puerta entreabierta, calendario, balanza, planta, ventana, calculadora, chorreador, billetera, recibo, reloj de arena, reloj, dominó, moneda en paracaídas, taza, chanchito, tarjetas, tarrito, mecedora, avioncito y puerta",
+     "n"
+    ]
+   ]
+  },
+  {
+   "h": "Lo que queda",
+   "p": "",
+   "imgs": [],
+   "lista": [
+    "La vuelta completa dura casi 4 minutos. En 24 segundos se ven ocho íconos.",
+    "De día se pierden partes índigo: el poste de la balanza y la tarjeta de atrás.",
+    "Los tamaños quedaron más parejos. El tendedero, cuando le toca ser chico, se ve como una rayita.",
+    "Debajo de la línea sigue quedando aire en tu teléfono.",
+    "La puerta de la línea todavía es la de antes. Se cambia cuando escojás el color de la nueva.",
+    "Medido en Chromium: 650 de 650 con cinco órdenes distintos; prioridad y «nunca juntos», 40 de 40; salida sin cruces, 24 de 24.",
+    "Revisión independiente: repitió las medidas. Halló que al salir unas piezas pasaban por encima de otras y que el cuadro y la perrita a veces quedaban pegados. Se arreglaron. Esos arreglos los revisé yo; no pasaron por otra revisión.",
+    "Skills: artifact-design y design-critique.",
+    "No comprobado en iPhone ni en Safari: son 39 imágenes moviéndose a la vez y pueden pesar en un teléfono viejo. Tampoco el video en el visor de claude.ai."
+   ]
+  }
+ ]
+}

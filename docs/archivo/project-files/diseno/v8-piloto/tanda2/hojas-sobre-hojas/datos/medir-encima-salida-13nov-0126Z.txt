@@ -1,0 +1,6 @@
+Fri Nov 13 01:03:06 UTC 2026
+................................................................................................................................................
+144 corridas · 288 pasos comparados entre columnas · atrás 1026 de 1026
+PASA: mismo estado y mismos textos en las dos columnas, 0 fuera/cortado/encimado, atrás vuelve al paso anterior, 0 errores de consola
+salida 0
+Fri Nov 13 01:26:52 UTC 2026

@@ -1,0 +1,22 @@
+{
+ "extra": {
+  "texto": "‹ Atrás | ¿Y si…? | Nada se guarda. | Pongo un pago extra | Me entra más | Gasto sorpresa | Sin ingreso | ¿Cuánto? (una sola vez) | Va a Tarjeta. | Terminás antes | 1 mes | Menos intereses | ₡245,411",
+  "alto": 956,
+  "palabras": 32
+ },
+ "raise": {
+  "texto": "‹ Atrás | ¿Y si…? | Nada se guarda. | Pongo un pago extra | Me entra más | Gasto sorpresa | Sin ingreso | Aumento (%) | Más al mes | ₡145,000 | Va al plan | ₡72,500 | Para vos | ₡72,500 | Terminás antes | 6 meses",
+  "alto": 956,
+  "palabras": 35
+ },
+ "surprise": {
+  "texto": "‹ Atrás | ¿Y si…? | Nada se guarda. | Pongo un pago extra | Me entra más | Gasto sorpresa | Sin ingreso | Monto del gasto | Tu ahorro lo cubre entero. El plan no se mueve. | Te quedan | ₡1,350,000 | Alcanzan para | 1.6 meses | de lo básico",
+  "alto": 956,
+  "palabras": 41
+ },
+ "job": {
+  "texto": "‹ Atrás | ¿Y si…? | Nada se guarda. | Pongo un pago extra | Me entra más | Gasto sorpresa | Sin ingreso | Tu ahorro cubre | 1.4 meses | lo básico y tus pagos | Pagás solo lo básico y tus pagos, sin nada de más. Hablá con el banco antes de fallar un pago: casi siempre quedan más opciones.",
+  "alto": 956,
+  "palabras": 53
+ }
+}
