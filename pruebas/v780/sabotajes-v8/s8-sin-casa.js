@@ -1,0 +1,1 @@
+addEventListener("DOMContentLoaded",()=>{const o=window.openSheet;window.openSheet=function(h,c,...r){if(c&&c.k==="tpbg"&&typeof h==="string"){h=h.replace(/<button class="row-btn tp-g" data-tp-src="#bgC_casa">[\s\S]*?<\/button>/,'')}return o.call(this,h,c,...r)}});

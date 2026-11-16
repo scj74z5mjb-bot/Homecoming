@@ -1,0 +1,1 @@
+addEventListener("DOMContentLoaded",()=>{const o=window.openSheet;window.openSheet=function(h,c,...r){if(c&&c.k==="tpbg"&&typeof h==="string"){h=(()=>{let n=0;return h.replace(/<div class="amt">[^<]*/g,m=>n++===1?'<div class="amt">₡1':m)})()}return o.call(this,h,c,...r)}});

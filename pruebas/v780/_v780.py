@@ -385,6 +385,12 @@ out.mnWeek=!!document.getElementById('mnWeek');
 out.dias=document.getElementById('mnDays')?N(document.getElementById('mnDays').textContent):null;
 // la tarjeta
 const bc=document.getElementById('bgCard');
+// v8, fila 35 (spec 6v8.1, 16 nov; K110): #bgCard sale de la pantalla (.tp-fuera) salvo en el recorrido del PRO, donde se ve como en la v7.114, y la hoja
+// «Lo básico» (window.__tuPlata.hojaBasico) copia sus cajitas. Se lee como se ve en el recorrido (sin .tp-fuera) y, más abajo, se exige que la hoja
+// que abre la persona desde «Tu mes» diga lo mismo (out.copia). Se vuelve a esconder antes de leer la página.
+const v8f=!!bc&&bc.classList.contains('tp-fuera'),pegar=bc&&bc.nextElementSibling&&bc.nextElementSibling.classList.contains('pf-paste')?bc.nextElementSibling:null,pegarF=!!pegar&&pegar.classList.contains('tp-fuera');
+if(v8f){bc.classList.remove('tp-fuera');if(pegarF)pegar.classList.remove('tp-fuera')}
+out.v8fuera=v8f;
 if(bc){const cs=$$('[data-g]',bc);
   const cajas=cs.map(c=>{const bs=barrasC(c,'.bg-b'),b=[...c.querySelectorAll('*')].filter(e=>vis(e)&&+getComputedStyle(e).fontWeight>=600&&N(e.textContent)!=='').map(e=>N(e.textContent));
     const fondos=[...new Set([getComputedStyle(c).backgroundColor,...$$('*',c).map(e=>getComputedStyle(e).backgroundColor)])];
@@ -413,6 +419,45 @@ const qNow=document.getElementById('pfQNow');out.quin=null;
 // posiciones
 const pos=id=>{const e=document.getElementById(id);return e?R(e):null};
 out.pos={mnTop:pos('mnTop'),moneyCard:pos('moneyCard'),bgCard:pos('bgCard'),payOrder:pos('payOrder'),bgOther:pos('bgOther')};
+// v8, «corredor» (v8/css/01-corredor.css, spec 6v8.1): «Lo que te queda» (#moneyCard) va en la franja de arriba de la pestaña, encima de todo bloque
+out.franja=!!(mc&&mc.closest('.cr-franja'));
+// v8, fila 35: lo que la persona ve de las cajitas. Con la tarjeta todavía a la vista se mide cada cajita; después se esconde, se toca «Lo básico» de
+// «Tu mes» (el toque de la capa 52 abre hojaBasico) y se compara cada fila con su cajita: nombre, monto, la barrita (ancho, rayada o no) y «de ₡a» salvo
+// cuando es igual al monto (la fila 35 no lo repite), y la fila de «Otros». El color de la barrita de la hoja lo mira comparar() contra D4 de noche:
+// la hoja es oscura de día y de noche y lleva los tokens de noche (v8/css/12-hoja-oscura-tokens-de-noche.css).
+const barInfo=e=>{const b=e&&e.querySelector('.bg-b'),i=b&&b.querySelector(':scope > i');if(!b||!i)return null;const rb=b.getBoundingClientRect(),ri=i.getBoundingClientRect(),qi=getComputedStyle(i),img=qi.backgroundImage||'none',mm=img!=='none'?img.match(/rgba?\([^)]*\)/):null;
+  return {ratio:rb.width>0?Math.round(ri.width/rb.width*1000)/1000:null,forma:img.replace(/rgba?\([^)]*\)/g,'C'),color:mm?mm[0]:qi.backgroundColor,over:b.classList.contains('over'),vis:vis(b)}};
+const cajasPre=v8f?$$('.bg-caj > button.cajita',bc).map(c=>({id:c.id,g:c.getAttribute('data-g'),nm:N((c.querySelector('.eyebrow')||{}).textContent),am:N((c.querySelector('.num')||{}).textContent),sub:N((c.querySelector('.sub')||{}).textContent),bar:barInfo(c)})):[];
+const otPre=v8f&&document.getElementById('bgOther')?N(document.getElementById('bgOther').textContent):null;
+if(v8f){bc.classList.add('tp-fuera');if(pegarF)pegar.classList.add('tp-fuera')}
+out.copia=null;
+let bsOk=false;try{bsOk=!!bgState().ok}catch(_){}
+if(v8f&&bsOk&&!sheetOpen()){const dif=[],colores=[];const po2=document.getElementById('payOrder');
+  const fb=po2&&po2.querySelector(':scope > button.row-btn[data-action="ess"],:scope > button.row-btn[data-action="bg-go"]');
+  if(!fb)dif.push('«Tu mes» no tiene la fila «Lo básico»');else fb.click();
+  const sb=document.getElementById('sheetBody'),abierta=sheetOpen()&&!!sb;
+  if(fb&&!abierta)dif.push('tocar «Lo básico» no abrió ninguna hoja');
+  let nf_=0;
+  if(abierta){const filas=$$('.tp-rows > .row-btn',sb);nf_=filas.length;
+    if(!cajasPre.length)dif.push('la tarjeta no tiene cajitas');
+    for(const c of cajasPre){const f=filas.find(x=>x.getAttribute('data-tp-src')==='#'+c.id),g=c.g||c.id;
+      if(!f){dif.push(g+': no está en la hoja');continue}
+      if(!vis(f))dif.push(g+': la fila no se ve');
+      const nf=N((f.querySelector('.tp-gn')||{}).textContent);if(c.nm!==nf)dif.push(g+': nombre '+JSON.stringify(nf)+' y la cajita '+JSON.stringify(c.nm));
+      const af=N((f.querySelector('.amt')||{}).textContent);if(c.am!==af)dif.push(g+': monto '+JSON.stringify(af)+' y la cajita '+JSON.stringify(c.am));
+      if(c.g){const bf=barInfo(f);
+        if(!!c.bar!==!!bf)dif.push(g+': barrita en la cajita '+!!c.bar+' y en la hoja '+!!bf);
+        else if(c.bar){if(!bf.vis)dif.push(g+': la barrita de la hoja no se ve');
+          if(c.bar.ratio==null||bf.ratio==null||Math.abs(c.bar.ratio-bf.ratio)>0.013)dif.push(g+': barrita '+bf.ratio+' y la cajita '+c.bar.ratio);
+          if(c.bar.forma!==bf.forma||c.bar.over!==bf.over)dif.push(g+': la barrita de la hoja no tiene la forma de la cajita ('+bf.forma.slice(0,60)+' y '+c.bar.forma.slice(0,60)+')');
+          if(bf.ratio>0)colores.push({g:c.g,color:bf.color})}
+        const sf=N((f.querySelector('small')||{}).textContent);
+        const st=(bgState().grp||[]).find(x=>x.id===c.g),igual=!!st&&st.a>0&&money(st.r)===money(st.a);
+        if(sf!==(igual?'':c.sub))dif.push(g+': debajo dice '+JSON.stringify(sf)+' y la cajita '+JSON.stringify(c.sub)+(igual?' (igual al monto: no se repite)':''))}}
+    const of=filas.find(x=>x.getAttribute('data-tp-src')==='#bgOther');
+    if((otPre!=null)!==!!of)dif.push('«Otros»: en la tarjeta '+(otPre!=null)+' y en la hoja '+!!of);else if(of&&otPre!==N(of.textContent))dif.push('«Otros» dice '+JSON.stringify(N(of.textContent))+' y en la tarjeta '+JSON.stringify(otPre));
+    try{closeSheet(true)}catch(_){}}
+  out.copia={filas:nf_,dif,colores}}
 out.pagina=N((document.getElementById('view')||{}).innerText);
 out.filaPro=$$('#view [data-action]').map(b=>N(b.textContent)).filter(t=>/Presupuesto PRO|PRO budget/.test(t));
 // v7.95 · spec 6an: las dos cajas de la hoja (los mismos números de antes: q1' y q2') y la frase; q.ahora es la cajita nueva de afuera; q.fraseFuera: ya no hay frase debajo de la cajita
@@ -615,6 +660,18 @@ def comparar(dif, m, rd, D, lang, hoy_rd=None, con_barras=True, etiqueta=''):
             dif.mal('tarjeta', f'{e}falta #bgCard')
         else:
             cs = card['cajas']
+            # v8, fila 35: la hoja «Lo básico» que abre la persona copia cada cajita (leer(): out.copia)
+            cp = rd.get('copia')
+            if rd.get('v8fuera'):
+                dif.verifica('cajitas', cp is not None, f'{e}con la tarjeta fuera de la pantalla (fila 35) no se leyó la hoja «Lo básico»')
+                for x in (cp or {}).get('dif', []):
+                    dif.mal('cajitas', f'{e}hoja «Lo básico» (fila 35): {x}')
+                # el color de cada barrita de la hoja: el de D4 de noche (la hoja oscura lleva los tokens de noche también de día)
+                for x in (cp or {}).get('colores', []):
+                    col = next((y.get('c') for y in m['grp'] if y['id'] == x['g']), None)
+                    if col:
+                        dif.verifica('colores', x['color'] == _rgb_de_hex(COLOR_HEX[col][1]),
+                                     lambda x=x, col=col: f"{e}hoja «Lo básico» (fila 35): {x['g']}: la barrita es {x['color']} y no {col} de noche {_rgb_de_hex(COLOR_HEX[col][1])}")
             dif.verifica('tarjeta', card['big'] == sg(m['X'], cur), lambda: f"{e}#bgCard .big {card['big']!r} ≠ {sg(m['X'], cur)}")
             sub = T('bg_over_of', amount=din(m['M'], cur)) if m['X'] < 0 else T('bg_of', amount=din(m['M'], cur))
             dif.verifica('tarjeta', hay(sub, card['texto']), lambda: f"{e}falta «{sub}» en {card['texto'][:120]!r}")
@@ -722,7 +779,12 @@ def pos_ok(dif, rd, arriba, e=''):
         return
     if arriba:
         dif.verifica('posicion', p['bgCard'][3] <= p['mnTop'][1] + 1 if p['mnTop'] else True, f"{e}BG_ARRIBA=true y la tarjeta no está arriba de #mnTop: {p}")
-        dif.verifica('posicion', p['bgCard'][1] < p['moneyCard'][1], f'{e}BG_ARRIBA=true y la tarjeta no está arriba de «Lo que te queda»')
+        # v8: «Lo que te queda» va en la franja, arriba de todo bloque (corredor); BG_ARRIBA=true pone la tarjeta arriba de los bloques: arriba de #mnTop
+        # (se mide arriba) y debajo de la franja. Con la v7.114, arriba de «Lo que te queda»
+        if rd.get('franja'):
+            dif.verifica('posicion', p['bgCard'][1] >= p['moneyCard'][3] - 1, f'{e}BG_ARRIBA=true y la tarjeta no está debajo de la franja (v8, corredor): {p}')
+        else:
+            dif.verifica('posicion', p['bgCard'][1] < p['moneyCard'][1], f'{e}BG_ARRIBA=true y la tarjeta no está arriba de «Lo que te queda»')
     else:
         base = p['mnTop'][3] if p['mnTop'] else p['moneyCard'][3]
         dif.verifica('posicion', p['bgCard'][1] >= base - 1, f"{e}BG_ARRIBA=false y la tarjeta no está debajo de «Lo que te queda» y sus cajitas: {p}")

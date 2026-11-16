@@ -23,8 +23,9 @@ for _k in ('V764_INIT', 'V780_INIT', 'V790_INIT'):
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v780 import *  # noqa: E402,F401,F403
+from _v780 import _rgb_de_hex  # noqa: E402
 from _rev780 import aplicar_estado, revisar_actual  # noqa: E402
-from _ui780 import hoja, tocar, escribir, teclear, afuera, confirmar, estado_s, tocar_caja, tocar_fila, tocar_48, cerrar_todo  # noqa: E402
+from _ui780 import hoja, tocar, escribir, teclear, afuera, confirmar, estado_s, tocar_caja, tocar_fila, tocar_48, cerrar_todo, tocar_en_tarjeta, tarjeta_fuera, textos_cajitas, abrir_lo_basico  # noqa: E402
 
 HOY_ISO = '2026-10-28'
 CASA = [('a', '2026-10-24', 150000, 'ALQUILER'), ('b', '2026-10-25', 20000, ''), ('c', '2026-10-26', 35000, 'PALI'), ('d', '2026-10-27', 12000, '')]
@@ -44,7 +45,18 @@ def _ver_gastos(h):
 
 
 LLEGO = """()=>{const sh=document.getElementById('sheet');const c=document.getElementById('bgCard');const r=c?c.getBoundingClientRect():null;
-  return {hoja:!!sh&&sh.classList.contains('open'),tab:tab,enPantalla:!!r&&r.width>0&&r.bottom>0&&r.top<innerHeight}}"""
+  const fuera=!!c&&c.classList.contains('tp-fuera'),hb=document.getElementById('sheetBody');
+  const cajas=c?[...c.querySelectorAll('.bg-caj > button.cajita')].map(x=>'#'+x.id):[],src=hb?[...hb.querySelectorAll('.tp-rows > .row-btn[data-tp-src]')].map(x=>x.getAttribute('data-tp-src')):[];
+  return {hoja:!!sh&&sh.classList.contains('open'),tab:tab,enPantalla:!!r&&r.width>0&&r.bottom>0&&r.top<innerHeight,fuera,
+    hojaBasico:!!sh&&sh.classList.contains('open')&&cajas.length>0&&cajas.every(x=>src.includes(x))}}"""
+
+
+def llego_ok(ll):
+    """80-Q5: «Lo básico» lleva a la tarjeta. v8, fila 35 (spec 6v8.1 punto 1): con la tarjeta fuera de la pantalla, lleva a la hoja «Lo básico hasta tu día de
+    pago» con una fila por cada cajita de la tarjeta, en Tu plata. Con la tarjeta a la vista (v7.114), sin hoja y con la tarjeta en pantalla."""
+    if ll.get('fuera'):
+        return ll['tab'] == 'savings' and ll['hojaBasico']
+    return (not ll['hoja']) and ll['tab'] == 'savings' and ll['enPantalla']
 
 
 async def _puerta_tu_mes(pg):
@@ -56,7 +68,7 @@ async def _puerta_tu_mes(pg):
     await pg.click('#payOrder [data-action=ess]'); await esperar(pg, 800)
     ll = await pg.evaluate(LLEGO)
     await cerrar_todo(pg)
-    return (not ll['hoja']) and ll['tab'] == 'savings' and ll['enPantalla']
+    return llego_ok(ll)
 
 
 JS_TOAST = "()=>{const t=document.getElementById('toast');return t?t.textContent.trim():''}"
@@ -215,7 +227,7 @@ async def caso(nueva):
     R['ok_lista_sin_pegar_lo_del_banco'] = not hay(T('pf_paste'), h.get('texto', ''))
     # Otros
     await cerrar_todo(pg)
-    await pg.locator('#bgOther').scroll_into_view_if_needed(); await pg.click('#bgOther'); await esperar(pg, 500)
+    await tocar_en_tarjeta(pg, '#bgOther')
     h, montos = await filas_con_monto(pg)
     R['ok_lista_otros_titulo_y_total'] = hay(T('bg_other'), h.get('titulo', '')) and '₡20,000' in h.get('texto', '')
     R['ok_lista_otros_filas_en_orden'] = montos == [15000, 5000]
@@ -286,7 +298,7 @@ async def caso(nueva):
     R['ok_Q11_la_tarjeta_cuadra_despues'] = m['ok'] and not dif.d
     # desde la lista de «Otros»
     await abrir_tab(pg, estado_flujo())
-    await pg.locator('#bgOther').scroll_into_view_if_needed(); await pg.click('#bgOther'); await esperar(pg, 500)
+    await tocar_en_tarjeta(pg, '#bgOther')
     await tocar_fila(pg, 0)                                            # el de ₡15,000
     gid2 = next(x['id'] for x in (await pg.evaluate(JS_ESTADO))['g'] if x['a'] == 15000)
     await tocar(pg, T('remove_short'), exacto=False, espera=500)
@@ -441,7 +453,7 @@ async def caso(nueva):
         await tocar(pg, 'Guardar', exacto=True)
         n = next(x for x in (await pg.evaluate(JS_ESTADO))['grp'] if x['id'] == 'casa').get('n', '')
         R['ok_repartir_nombre_vacio_es_el_de_fabrica'] = n == ''
-        nombre_pantalla = await pg.evaluate("()=>(document.querySelector('#bgCard [data-g=casa]')||{}).innerText||''")
+        nombre_pantalla = (await textos_cajitas(pg) or [''])[0]   # v8, fila 35: en la hoja «Lo básico»
         R['ok_repartir_nombre_vacio_se_ve_Casa'] = hay(T('g_casa'), nombre_pantalla)
     else:
         R['ok_repartir_nombre_de_40_letras_queda_en_30_o_menos'] = False
@@ -492,7 +504,9 @@ async def caso(nueva):
     nombres_c = [T(f'c_{c}') for c in COLORES]
     R['ok_color_los_cinco_nombres_en_orden'] = all(n in h.get('texto', '') for n in nombres_c) and \
         [h['texto'].find(n) for n in nombres_c] == sorted(h['texto'].find(n) for n in nombres_c)
-    circ = await pg.evaluate("""()=>{const sh=document.getElementById('sheet');const rgbDe=css=>{const d=document.createElement('div');d.style.cssText='position:absolute;width:1px;height:1px;background:'+css;document.body.appendChild(d);const c=getComputedStyle(d).backgroundColor;d.remove();return c};
+    # v8 (6v8.4 y v8/css/12-hoja-oscura-tokens-de-noche.css): la hoja es oscura de día y de noche y lleva los tokens de noche. --text, --cta y los colores
+    # se resuelven DENTRO de la hoja (antes en body: con la v7.114 da lo mismo, porque la hoja no redefinía tokens); abajo se exige además D4 de noche en la v8
+    circ = await pg.evaluate("""()=>{const sh=document.getElementById('sheet');const rgbDe=css=>{const d=document.createElement('div');d.style.cssText='position:absolute;width:1px;height:1px;background:'+css;(document.getElementById('sheetBody')||document.body).appendChild(d);const c=getComputedStyle(d).backgroundColor;d.remove();return c};
       const out=[...sh.querySelectorAll('[data-action="bg-c"] .bg-ci')].map(b=>({r:b.getBoundingClientRect(),q:getComputedStyle(b)})).filter(o=>Math.abs(o.r.width-o.r.height)<1.6&&o.r.width>=40&&o.r.width<=64&&parseFloat(o.q.borderTopLeftRadius)>=o.r.width/2-1)
         .map(o=>({w:Math.round(o.r.width),fondo:o.q.backgroundColor,borde:o.q.borderTopWidth,borde_estilo:o.q.borderTopStyle,borde_color:o.q.borderTopColor,caja:o.q.boxSizing,x:o.r.left}));
       return {circ:out.sort((a,b)=>a.x-b.x),text:rgbDe('var(--text)'),cta:rgbDe('var(--cta)'),tok:['dorado','verde','celeste','rosado','violeta'].map(k=>rgbDe('var(--g-'+k+')'))}}""")
@@ -505,7 +519,13 @@ async def caso(nueva):
     R['info_color_80Q10_botones'] = bc_
     R['ok_color_80Q10_cinco_botones_con_el_circulo_y_el_nombre_abajo_adentro'] = (len(bc_) == 5 and all(b['tag'] == 'BUTTON' and b['circulo'] and b['dentro'] and b['nombre_abajo'] and b['alto'] > 48 for b in bc_)
                                                                                  and [b['texto'] for b in bc_] == [T(f'c_{c}') for c in COLORES])
-    R['ok_color_los_colores_son_los_de_D4_y_no_el_azul'] = sorted(c['fondo'] for c in circ['circ']) == sorted(circ['tok']) and circ['cta'] not in [c['fondo'] for c in circ['circ']]
+    R['info_color_circulos'] = circ
+    # la hoja es oscura (color-scheme dark: de noche, y en la v8 también de día) → D4 de noche; si no, D4 de día
+    oscura = await pg.evaluate("()=>/dark/.test(getComputedStyle(document.getElementById('sheet')).colorScheme)||!document.documentElement.classList.contains('light')")
+    d4 = [_rgb_de_hex(COLOR_HEX[k][1 if oscura else 0]) for k in COLORES]
+    R['info_color_hoja_oscura'] = oscura
+    R['ok_color_los_colores_son_los_de_D4_y_no_el_azul'] = (sorted(c['fondo'] for c in circ['circ']) == sorted(circ['tok']) and circ['tok'] == d4
+                                                           and circ['cta'] not in [c['fondo'] for c in circ['circ']])
     sel = [c for c in circ['circ'] if c['borde'] == '3px' and c['borde_color'] == circ['text']]
     R['ok_color_solo_el_elegido_tiene_borde_de_3_px_en_el_color_del_texto'] = len(sel) == 1
     # 80-Q10: los otros llevan el MISMO borde (3 px) transparente, para que ninguno cambie de tamaño; el borde va por dentro de los 48 px
@@ -529,19 +549,31 @@ async def caso(nueva):
     await tocar(pg, 'Guardar', exacto=True)
     st = await pg.evaluate(JS_ESTADO)
     R['ok_color_Guardar_guarda_el_color'] = next(x for x in st['grp'] if x['id'] == 'casa')['c'] == 'rosado'
-    punto = await pg.evaluate("""()=>{const c=document.querySelector('#bgCard [data-g=casa]');const rgbDe=css=>{const d=document.createElement('div');d.style.cssText='position:absolute;width:1px;height:1px;background:'+css;document.body.appendChild(d);const x=getComputedStyle(d).backgroundColor;d.remove();return x};
+    v8_fuera = await tarjeta_fuera(pg)
+    if v8_fuera:
+        await abrir_lo_basico(pg)
+    punto = await pg.evaluate("""()=>{const k=document.querySelector('#bgCard [data-g=casa]'),fuera=document.getElementById('bgCard').classList.contains('tp-fuera');
+      const c=fuera?document.querySelector('#sheetBody .tp-rows > .row-btn[data-tp-src="#'+k.id+'"]'):k,dentro=fuera?document.getElementById('sheetBody'):document.body;
+      const rgbDe=css=>{const d=document.createElement('div');d.style.cssText='position:absolute;width:1px;height:1px;background:'+css;dentro.appendChild(d);const x=getComputedStyle(d).backgroundColor;d.remove();return x};
       const ps=[...c.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect(),q=getComputedStyle(e);return r.width>=5&&r.width<=24&&Math.abs(r.width-r.height)<1.5&&parseFloat(q.borderTopLeftRadius)>=r.width/2-1&&!(e.textContent||'').trim()&&q.backgroundColor!=='rgba(0, 0, 0, 0)'}).map(e=>getComputedStyle(e).backgroundColor);
       return {ps,rosado:rgbDe('var(--g-rosado)')}}""")
-    R['ok_color_la_cajita_toma_el_color_nuevo'] = punto['rosado'] in punto['ps']
+    # en la v8 el rosado de la hoja es el de noche de D4 (#D06C98), de día y de noche
+    R['ok_color_la_cajita_toma_el_color_nuevo'] = punto['rosado'] in punto['ps'] and (not v8_fuera or punto['rosado'] == _rgb_de_hex(COLOR_HEX['rosado'][1]))
+    R['info_color_punto'] = punto
     await cerrar_todo(pg)
 
     # ---------------- desde_B0 (5)
     e0 = est_base(grp=grp_de({'casa': 300000, 'comida': 200000, 'pasajes': 0, 'familia': 0, 'gustos': 0}), essentials=800000)       # Σ = 500,000 ≠ 800,000
     await abrir_tab(pg, e0)
-    R['ok_desde_B0_la_tarjeta_dice_Reparti'] = hay(T('bg_start'), await pg.evaluate("()=>(document.getElementById('bgCard')||{}).innerText||''"))
+    if await tarjeta_fuera(pg):   # v8, fila 35: la tarjeta B0 se ve en la hoja «Lo básico» (copia sus puertas)
+        await abrir_lo_basico(pg)
+        R['ok_desde_B0_la_tarjeta_dice_Reparti'] = hay(T('bg_start'), await sheet_texto(pg))
+        puerta = pg.locator('#sheetBody [data-tp-src=\'#bgCard .doors [data-action="bg-split"]\']')
+    else:
+        R['ok_desde_B0_la_tarjeta_dice_Reparti'] = hay(T('bg_start'), await pg.evaluate("()=>(document.getElementById('bgCard')||{}).innerText||''"))
+        puerta = pg.locator('#bgCard [data-action="bg-split"]')
     # 6ad.3 (cambia 80-Q6): la tarjeta B0 ya no es solo la puerta; el centro es el número de 6ad.2. Se toca la puerta «Repartí lo básico en grupos ›»
     # ([data-action="bg-split"] dentro de #bgCard), no el centro de la tarjeta.
-    puerta = pg.locator('#bgCard [data-action="bg-split"]')
     R['ok_desde_B0_la_puerta_Reparti_es_bg_split'] = await puerta.count() == 1
     await puerta.first.scroll_into_view_if_needed(); await puerta.first.click(); await esperar(pg, 500)
     h = await hoja(pg)
@@ -555,9 +587,8 @@ async def caso(nueva):
     await pg.evaluate("()=>{try{closeSheet(true)}catch(_){}shEss()}"); await esperar(pg, 500)
     R['ok_puertas_la_hoja_Lo_basico_tiene_la_fila'] = await tocar(pg, T('pf_row'), exacto=False)
     await esperar(pg, 700)
-    llego = await pg.evaluate("""()=>{const sh=document.getElementById('sheet');const c=document.getElementById('bgCard');const r=c?c.getBoundingClientRect():null;
-      return {hoja:!!sh&&sh.classList.contains('open'),tab:tab,card:!!r&&r.width>0,enPantalla:!!r&&r.bottom>0&&r.top<innerHeight}}""")
-    R['ok_puertas_fila_lleva_a_la_tarjeta'] = (not llego['hoja']) and llego['tab'] == 'savings' and llego['card'] and llego['enPantalla']
+    llego = await pg.evaluate(LLEGO)
+    R['ok_puertas_fila_lleva_a_la_tarjeta'] = llego_ok(llego)
     R['info_puertas_fila_llegada'] = llego
     # con el PRO apagado todo queda como hoy
     ap = estado_flujo(); ap['pro']['on'] = False
@@ -585,7 +616,7 @@ async def caso(nueva):
                 llegan.append(False); continue
             await pg.click('[data-v780="1"]'); await esperar(pg, 800)
             ll = await pg.evaluate(LLEGO)
-            llegan.append((not ll['hoja']) and ll['tab'] == 'savings' and ll['enPantalla'])
+            llegan.append(llego_ok(ll))
             await cerrar_todo(pg)
         R[f'info_puertas_Q5_{tab_}_hay_{n_}'] = n_
         if n_:

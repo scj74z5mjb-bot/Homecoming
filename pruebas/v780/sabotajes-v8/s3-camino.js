@@ -1,0 +1,1 @@
+addEventListener("DOMContentLoaded",()=>{const o=window.openSheet;window.openSheet=function(h,c,...r){if(c&&c.k==="tpbg"&&typeof h==="string"){h=h.split('data-tp-src="#bgC_casa"').join('data-tp-src="#bgC_comida"')}return o.call(this,h,c,...r)}});

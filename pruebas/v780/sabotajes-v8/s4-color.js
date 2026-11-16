@@ -1,0 +1,1 @@
+addEventListener("DOMContentLoaded",()=>{const s=document.createElement("style");s.textContent="html.light #sheet{--g-dorado:#A77612!important;--g-verde:#297A4F!important;--g-celeste:#3D93BF!important;--g-rosado:#C0688E!important;--g-violeta:#8867DA!important}";document.head.appendChild(s)});

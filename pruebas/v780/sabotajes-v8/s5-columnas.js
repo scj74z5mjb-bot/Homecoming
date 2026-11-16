@@ -1,0 +1,1 @@
+addEventListener("DOMContentLoaded",()=>{const s=document.createElement("style");s.textContent="#view .cr-hoja #bgCard .cajitas.bg-caj{display:grid!important;grid-template-columns:1fr 1fr!important}";document.head.appendChild(s)});

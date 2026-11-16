@@ -17,7 +17,7 @@ import os, sys, json, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v780 import *  # noqa: E402,F401,F403
 from _rev780 import aplicar_estado, revisar_actual  # noqa: E402
-from _ui780 import hoja, tocar, escribir, afuera, confirmar, estado_s, restaurar_archivo, tocar_caja, tocar_fila, tocar_48, cerrar_todo  # noqa: E402
+from _ui780 import hoja, tocar, escribir, afuera, confirmar, estado_s, restaurar_archivo, tocar_caja, tocar_fila, tocar_48, cerrar_todo, textos_cajitas, tocar_en_tarjeta  # noqa: E402
 
 SUMA = {'casa': 300000, 'comida': 250000, 'pasajes': 100000, 'familia': 60000, 'gustos': 90000}
 VIEJOS = [
@@ -191,8 +191,11 @@ async def caso(nueva):
         return n
 
     h0 = await sin_html('tarjeta')
-    cajas = await pg.evaluate("()=>[...document.querySelectorAll('#bgCard [data-g]')].map(c=>c.innerText)")
-    R['ok_html_tarjeta_se_ve_como_texto'] = all(n in c for n, c in zip(HTML, cajas)) and h0[0] == 0 and h0[1] == 0
+    # v8, fila 35: las cajitas se ven en la hoja «Lo básico» (textos_cajitas abre la hoja como la persona); el HTML tampoco se ejecuta ahí
+    cajas = await textos_cajitas(pg)
+    h0b = await sin_html('hoja lo básico')
+    R['info_html_tarjeta_textos'] = cajas
+    R['ok_html_tarjeta_se_ve_como_texto'] = len(cajas) == 5 and all(n in c for n, c in zip(HTML, cajas)) and h0[0] == 0 and h0[1] == 0 and h0b[0] == 0 and h0b[1] == 0
     # la hoja de un grupo con un gasto cuyo comercio es HTML, la lista y la hoja del gasto (con los seis botones de grupo)
     await tocar_caja(pg, 'casa')
     hj = await hoja(pg)
@@ -204,7 +207,7 @@ async def caso(nueva):
     hg = await hoja(pg)
     R['ok_html_hoja_del_gasto_texto'] = bool(hg.get('abierta')) and HTML[0] in hg['titulo'] and all(n in ' '.join(b['texto'] for b in hg['botones']) for n in HTML[:5] if True)
     await cerrar_todo(pg)
-    await pg.locator('#bgOther').scroll_into_view_if_needed(); await pg.click('#bgOther'); await esperar(pg, 500)
+    await tocar_en_tarjeta(pg, '#bgOther')
     hl = await hoja(pg)
     R['ok_html_lista_de_otros_texto'] = bool(hl.get('abierta')) and HTML[2] in hl['texto']
     await cerrar_todo(pg)

@@ -22,8 +22,18 @@ async def hoja(pg):
     return await pg.evaluate(HOJA_JS)
 
 
+async def tarjeta_fuera(pg):
+    """v8, fila 35 (spec 6v8.1): True si #bgCard está fuera de la pantalla (.tp-fuera); sus cajitas, «Otros» y las puertas viven en la hoja «Lo básico»."""
+    return await pg.evaluate("()=>{const b=document.getElementById('bgCard');return !!b&&b.classList.contains('tp-fuera')}")
+
+
 async def tocar(pg, texto, exacto=True, dentro='#sheet', espera=500):
-    """Toca, dentro de `dentro`, lo más chico que se puede tocar y dice `texto` (igual si exacto, o que lo contiene). True si lo encontró."""
+    """Toca, dentro de `dentro`, lo más chico que se puede tocar y dice `texto` (igual si exacto, o que lo contiene). True si lo encontró.
+    v8, fila 35: con dentro='#bgCard' y la tarjeta fuera de la pantalla, lo busca donde lo ve la persona: en la hoja «Lo básico» que abre «Tu mes»."""
+    if dentro.startswith('#bgCard') and await tarjeta_fuera(pg):
+        if not await abrir_lo_basico(pg):
+            return False
+        dentro = '#sheet'
     ok = await pg.evaluate("""([T,ex,dentro])=>{const N=s=>String(s||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/\\s+/g,' ').trim();
       const raiz=document.querySelector(dentro)||document;
       const vis=e=>{const r=e.getBoundingClientRect(),q=getComputedStyle(e);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'};
@@ -101,9 +111,63 @@ async def confirmar(pg, espera=500):
     await esperar(pg, espera)
 
 
+async def abrir_lo_basico(pg, espera=500):
+    """v8, fila 35 (spec 6v8.1): #bgCard sale de la pantalla y sus cajitas viven en la hoja «Lo básico». La abre como la persona: Tu plata › «Tu mes» ›
+    la fila «Lo básico». True si quedó abierta con las filas de las cajitas."""
+    await pg.evaluate("()=>{try{closeSheet(true)}catch(_){}if(tab!=='savings'){tab='savings';render(true)}}")
+    await esperar(pg, 200)
+    sel = '#payOrder > button.row-btn[data-action="ess"], #payOrder > button.row-btn[data-action="bg-go"]'
+    if not await pg.locator(sel).count():
+        return False
+    await pg.locator(sel).first.scroll_into_view_if_needed()
+    await pg.locator(sel).first.click()
+    await esperar(pg, espera)
+    return await pg.evaluate("()=>sheetOpen()&&!!document.querySelector('#sheetBody .tp-rows > .row-btn[data-tp-src]')")
+
+
+async def tocar_en_tarjeta(pg, sel, espera=500):
+    """Toca `sel` (algo de #bgCard, por ejemplo '#bgOther'). Con la tarjeta fuera de la pantalla (v8, fila 35), la fila de la hoja «Lo básico» que lo
+    copia (data-tp-src = sel; su toque pasa al original)."""
+    if await tarjeta_fuera(pg):
+        assert await abrir_lo_basico(pg), 'fila 35: tocar «Lo básico» en «Tu mes» no abrió la hoja con las cajitas'
+        fila = pg.locator(f'#sheetBody [data-tp-src="{sel}"]')
+        assert await fila.count() == 1, f'fila 35: la hoja «Lo básico» no tiene la fila de {sel}'
+        await fila.scroll_into_view_if_needed()
+        await fila.click()
+    else:
+        await pg.locator(sel).scroll_into_view_if_needed()
+        await pg.click(sel)
+    await esperar(pg, espera)
+
+
+async def textos_cajitas(pg):
+    """El texto de cada cajita de grupo como lo ve la persona: en la tarjeta (v7.114) o, con la tarjeta fuera (v8, fila 35), en las filas de la hoja
+    «Lo básico» (la abre desde «Tu mes» y la cierra)."""
+    if not await tarjeta_fuera(pg):
+        return await pg.evaluate("()=>[...document.querySelectorAll('#bgCard [data-g]')].map(c=>c.innerText)")
+    if not await abrir_lo_basico(pg):
+        return []
+    t = await pg.evaluate("""()=>[...document.querySelectorAll('#bgCard .bg-caj > button.cajita[data-g]')].map(c=>{const f=document.querySelector('#sheetBody .tp-rows > .row-btn[data-tp-src="#'+c.id+'"]');return f?f.innerText:''})""")
+    await cerrar_todo(pg)
+    return t
+
+
 async def tocar_caja(pg, gid, espera=500):
-    await pg.locator(f'#bgCard [data-g="{gid}"]').scroll_into_view_if_needed()
-    await pg.click(f'#bgCard [data-g="{gid}"]')
+    """Toca la cajita del grupo `gid`. Con la tarjeta a la vista (v7.114, o el recorrido del PRO), en la tarjeta; con la tarjeta fuera (v8, fila 35),
+    por donde la toca la persona: la hoja «Lo básico» y la fila que copia esa cajita (su toque pasa a la cajita escondida)."""
+    fuera = await pg.evaluate("()=>{const b=document.getElementById('bgCard');return !!b&&b.classList.contains('tp-fuera')}")
+    if not fuera:
+        await pg.locator(f'#bgCard [data-g="{gid}"]').scroll_into_view_if_needed()
+        await pg.click(f'#bgCard [data-g="{gid}"]')
+        await esperar(pg, espera)
+        return
+    assert await abrir_lo_basico(pg), 'fila 35: tocar «Lo básico» en «Tu mes» no abrió la hoja con las cajitas'
+    cid = await pg.evaluate("(g)=>{const c=document.querySelector('#bgCard [data-g=\"'+g+'\"]');return c?c.id:null}", gid)
+    assert cid, f'fila 35: la tarjeta no tiene la cajita {gid}'
+    fila = pg.locator(f'#sheetBody .tp-rows > .row-btn[data-tp-src="#{cid}"]')
+    assert await fila.count() == 1, f'fila 35: la hoja «Lo básico» no tiene la fila de {gid}'
+    await fila.scroll_into_view_if_needed()
+    await fila.click()
     await esperar(pg, espera)
 
 

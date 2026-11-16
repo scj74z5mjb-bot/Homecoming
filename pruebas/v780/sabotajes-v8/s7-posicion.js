@@ -1,0 +1,1 @@
+addEventListener("DOMContentLoaded",()=>{const s=document.createElement("style");s.textContent="#view #bgCard{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:9}";document.head.appendChild(s)});

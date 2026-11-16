@@ -1,0 +1,1 @@
+addEventListener("DOMContentLoaded",()=>{const o=window.openSheet;window.openSheet=function(h,c,...r){if(c&&c.k==="tpbg"&&typeof h==="string"){h=h.replace(/<i style="width:[0-9.]+%/,'<i style="width:3%')}return o.call(this,h,c,...r)}});

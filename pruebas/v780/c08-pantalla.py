@@ -27,10 +27,17 @@ GEOM_JS = r"""(f_ess)=>{const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').rep
   const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect(),q=getComputedStyle(e);return r.width>0&&r.height>0&&q.visibility!=='hidden'&&q.display!=='none'};
   const bc=document.getElementById('bgCard');const o={ancho:innerWidth,alto_doc:document.documentElement.scrollHeight,scroll:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)};
   if(!bc){o.card=null;return o}
+  // v8, fila 35 (spec 6v8.1): la tarjeta sale de la pantalla (.tp-fuera) salvo en el recorrido del PRO; se mide como se ve ahí y se vuelve a esconder.
+  // Lo que ve la persona fuera del recorrido (la hoja «Lo básico») lo exige leer() de _v780.py (out.copia) en cada estado de revisar()
+  const v8f=bc.classList.contains('tp-fuera');if(v8f)bc.classList.remove('tp-fuera');o.v8fuera=v8f;
   o.card=R(bc);const cs=[...bc.querySelectorAll('[data-g]')];
+  // v8 (v8/css/01-corredor.css:133-134, spec 6v8.1): dentro de la hoja de la pestaña las cajitas van en filas de borde a borde, una debajo de otra
+  o.corredor=!!bc.closest('.cr-hoja');
   const cajas=cs.map(c=>({id:c.getAttribute('data-g'),r:R(c),tag:'g'}));
   // la sexta: el elemento más chico que tiene «Lo básico al mes» y no es una de las cinco ni las contiene
-  const todos=[...bc.querySelectorAll('*')].filter(e=>vis(e)&&!cs.some(c=>c===e||c.contains(e))&&!e.contains(cs[0])&&N(e.innerText).includes(f_ess));
+  // sin mayúsculas: la v8 pone los rótulos en mayúscula con CSS (6v8.4) y innerText los devuelve así («LO BÁSICO AL MES»)
+  const fe=f_ess.toLocaleLowerCase('es');
+  const todos=[...bc.querySelectorAll('*')].filter(e=>vis(e)&&!cs.some(c=>c===e||c.contains(e))&&!e.contains(cs[0])&&N(e.innerText).toLocaleLowerCase('es').includes(fe));
   const chico=todos.filter(e=>!todos.some(o2=>o2!==e&&e.contains(o2)))[0];
   // el hijo directo del contenedor de las cajitas que la contiene (si existe)
   let sexta=null;if(chico){let e=chico;const par=cs[0]?cs[0].parentElement:null;while(e&&e.parentElement&&e.parentElement!==par&&e!==bc)e=e.parentElement;sexta=(e&&e!==bc)?e:chico}
@@ -60,6 +67,7 @@ GEOM_JS = r"""(f_ess)=>{const N=s=>String(s==null?'':s).replace(/[  ]/g,' ').rep
   o.contraste=cs.map(c=>{const bg=fondoDe(c);let peor=99;for(const e of [c,...c.querySelectorAll('*')]){if(!vis(e))continue;const t=[...e.childNodes].filter(n=>n.nodeType===3&&N(n.textContent)!=='');if(!t.length)continue;
       const q=rgba(getComputedStyle(e).color);if(!q)continue;const fg={r:q.r*q.a+bg.r*(1-q.a),g:q.g*q.a+bg.g*(1-q.a),b:q.b*q.a+bg.b*(1-q.a)};peor=Math.min(peor,contraste(fg,bg))}
       return {id:c.getAttribute('data-g'),peor:Math.round(peor*100)/100}});
+  if(v8f)bc.classList.add('tp-fuera');
   return o}"""
 
 
@@ -109,7 +117,12 @@ def mide(dif, g, W, e, arriba=None, B0=False):
         hs = [x['r'][3] - x['r'][1] for x in f]
         dif.verifica('parejas', max(hs) - min(hs) <= 1.01, lambda: f"{e}las cajitas de una fila miden distinto: {[(x['id'], round(h, 1)) for x, h in zip(f, hs)]}")
     cols = max(len(f) for f in fs) if fs else 0
-    if W >= 360:
+    if g.get('corredor'):
+        # v8: una columna, las seis cajitas en seis filas, cada una del ancho de la tarjeta (menos su relleno)
+        anchos = [x['r'][2] - x['r'][0] for x in cajas]
+        dif.verifica('dos_columnas', cols == 1 and len(fs) == 6 and anchos and max(anchos) - min(anchos) <= 1.01,
+                     lambda: f"{e}v8 (corredor): a {W} px no son 6 filas de una cajita del mismo ancho: {len(fs)} filas, hasta {cols} por fila, anchos {[round(a) for a in anchos]}")
+    elif W >= 360:
         dif.verifica('dos_columnas', cols == 2 and len(fs) == 3, lambda: f"{e}a {W} px no es 2 × 3: {len(fs)} filas, hasta {cols} por fila")
     # las dos cajitas de #mnTop (Por día y lo suyo) también del mismo alto cuando están en una fila
     for f in filas_de([{'id': t['eb'], 'r': t['r']} for t in g['mnTop']]):

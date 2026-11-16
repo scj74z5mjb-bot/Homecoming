@@ -55,6 +55,18 @@ async def b0_ok(pg, R, k, D, que, ess_esperada, hay_gastos=True):
     return m, rd, est
 
 
+async def como_en_el_recorrido(pg, R, k):
+    """v8, fila 35 (spec 6v8.1 punto 1): #bgCard y «Pegar lo del banco» (que va debajo) salen de la pantalla juntos y solo se ven, como en la v7.114, en el
+    recorrido del PRO. Exige que se escondan juntos y los deja como en el recorrido para medir Q6. Con la v7.114 no hace nada (devuelve None).
+    OJO, para Diseño: fuera del recorrido «Pegar lo del banco» no tiene entrada en la v8; hoy no se nota porque 6az.8 lo apaga en la beta (HC_PEGAR)."""
+    r = await pg.evaluate("""()=>{const b=document.getElementById('bgCard');if(!b||!b.classList.contains('tp-fuera'))return null;
+      const p=b.nextElementSibling&&b.nextElementSibling.classList.contains('pf-paste')?b.nextElementSibling:null;const junto=!!p&&p.classList.contains('tp-fuera');
+      b.classList.remove('tp-fuera');if(p)p.classList.remove('tp-fuera');return {junto,hay_pegar:!!p}}""")
+    if r is not None:
+        R[f'ok_{k}_v8_fila35_Pegar_sale_de_la_pantalla_con_la_tarjeta'] = r['junto']
+    return r
+
+
 async def hoja_dividir(pg, R, k, D, ess_hoy):
     """Lo que dice «Cuánto va a cada grupo» en B0: título, la frase de lo básico de hoy y los montos guardados ya escritos."""
     h = await hoja(pg)
@@ -220,6 +232,7 @@ async def caso(nueva):
       return {card:true,boton:true,debajo_de_la_tarjeta:rb.top>=rc.bottom-1,debajo_de_otros:!ro||rb.top>=ro.bottom-1,dentro_de_la_tarjeta:c.contains(b),r:[rb.left,rb.top,rb.right,rb.bottom],rc:[rc.left,rc.top,rc.right,rc.bottom]}}"""
     eq6 = base_apagado() | {'pro': {**base_apagado()['pro'], 'on': True}, 'essentials': 750000}       # Σ grupos 800,000 ≠ 750,000: B0
     await aplicar_estado(pg, eq6, RELOJ)
+    await como_en_el_recorrido(pg, R, 'Q6_B0')
     ab = await pg.evaluate(abajo_js, PEGAR)
     R['ok_Q6_B0_la_tarjeta_tiene_titulo_y_puerta_sin_cajitas'] = bool(ab.get('card')) and (await pg.evaluate("()=>{const c=document.getElementById('bgCard');return c?c.querySelectorAll('[data-g]').length:-1}")) == 0
     R['ok_Q6_B0_Pegar_lo_del_banco_esta_debajo_de_la_tarjeta'] = bool(ab.get('boton')) and ab.get('debajo_de_la_tarjeta') is True and ab.get('dentro_de_la_tarjeta') is False
@@ -254,6 +267,7 @@ async def caso(nueva):
         R[f'info_Q6_B0_{asp}'] = lst[:3]
     # con cajitas (no B0) el botón también va debajo de la tarjeta (6u.3, «Se quedan»)
     await aplicar_estado(pg, base_apagado() | {'pro': {**base_apagado()['pro'], 'on': True}}, RELOJ)
+    await como_en_el_recorrido(pg, R, 'Q6_con_cajitas')
     ab2 = await pg.evaluate(abajo_js, PEGAR)
     R['ok_Q6_con_cajitas_Pegar_lo_del_banco_debajo_de_la_tarjeta_y_de_Otros'] = bool(ab2.get('boton')) and ab2.get('debajo_de_la_tarjeta') is True and ab2.get('debajo_de_otros') is True
     R['errores'] = errs
