@@ -1,7 +1,7 @@
 /* spec 6v8.1 fila 35 (PASE fila 35, P045) · Tu plata: «Barritas con porcentaje», sobre la base «Una sola cuenta». Port de la maqueta
    votada (tanda5/reacomodo-tu-plata/reac.js: run(), filaBasico(), escalones() con simple y conPct, hojaBasico(), agregarEnHoja() y los
-   toques; reac.css). Va siempre, sin data-reac. Solo lo votado: sin el rótulo «% de lo que te llega», la fila sin monto sigue con «0 %»,
-   cada mitad de una fila partida se redondea sola, y en inglés el porcentaje se escribe igual que en español hasta el voto de Wil.
+   toques; reac.css). Va siempre, sin data-reac. Con los cuatro votos del 14 nov (spec fila 35, punto 4: rótulo, fila sin monto, «No alcanza por»,
+   inglés sin espacio). Cada mitad de una fila partida se redondea sola (no se vota: matemática congelada).
    · Salen de la pantalla (escondidos, .tp-fuera; las filas nuevas tocan los originales): #bgCard (y el botón de pegar de debajo), #yearlyCard
      si hay gastos del año, y la fila «Lo que te queda» (#mnTot).
    · Cada monto sale de los datos, con las funciones que la app usa para esa misma fila (monthParts, mpSplit, fundLog, bgState); si lo que te
@@ -11,8 +11,9 @@
 (function(){
   if (typeof render !== 'function' || typeof monthParts !== 'function' || typeof bgState !== 'function' || typeof leftNow !== 'function') return;
   try {
-    Object.assign(I18N.es, { tp_pct: '{pct} %', tp_pct_lt1: '<1 %' });
-    Object.assign(I18N.en, { tp_pct: '{pct} %', tp_pct_lt1: '<1 %' });   // el formato en inglés espera el voto de Wil (spec 6v8.1 fila 35, punto 4)
+    // spec 6v8.1 fila 35, punto 4 (votos de Wil, 14 nov): a) el rótulo de la columna (09:05:20Z); d) en inglés sin espacio (09:08:50Z)
+    Object.assign(I18N.es, { tp_pct: '{pct} %', tp_pct_lt1: '<1 %', tp_rot: '% de lo que te llega' });
+    Object.assign(I18N.en, { tp_pct: '{pct}%', tp_pct_lt1: '<1%', tp_rot: '% of your income' });
   } catch (e) {}
 
   const $i = id => document.getElementById(id);
@@ -77,6 +78,8 @@
     const todos = (llega ? [{ b: llega, m: inc }] : []).concat(pasos), paso = Math.min(110, 360 / Math.max(1, todos.length - 1));   // el último arranca a los 480 ms como mucho: todo termina antes de 0,9 s
     const mover = entra && !QUIETO();
     todos.forEach((x, i) => {
+      // punto 4 b (Wil, 14 nov 09:06:10Z, «Sin barrita y sin porcentaje»): una fila que no pinta monto no lleva barrita ni porcentaje
+      if (!/\d/.test((x.b.querySelector('.amt') || {}).textContent || '')) { x.b.classList.add('tp-q-nada'); return; }
       const s = document.createElement('span'); s.className = 'tp-q'; s.setAttribute('aria-hidden', 'true');
       const a = Math.min(1, Math.max(0, x.m) / inc); s.dataset.a = a.toFixed(5);
       if (a > 0) { const r = document.createElement('i'); r.className = 'tp-q-r'; r.style.width = (a * 100).toFixed(3) + '%';
@@ -93,12 +96,26 @@
       // «1000 %» o más mide más que los 44 px del lugar: el riel de esa fila se acorta para dejar 8 px (como la maqueta, reac.js, 08:44Z)
       const wpc = pc.getBoundingClientRect().width; if (wpc > 44.5) s.style.right = Math.ceil(wpc + 8) + 'px';
     });
+    // punto 4 a (Wil, 14 nov 09:05:20Z): el rótulo de la columna, en el renglón de «Tu mes», a la derecha. Hermano del título (no dentro),
+    // para que el lector de pantalla lea «Tu mes» y después «% de lo que te llega»; con la letra del título, alineado a su renglón
+    const eb = po.querySelector(':scope > .eyebrow');
+    if (eb && !po.querySelector(':scope > .tp-rot')) {
+      const r = document.createElement('span'); r.className = 'tp-rot'; r.textContent = t('tp_rot'); eb.after(r);
+      const ce = getComputedStyle(eb); ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'textTransform', 'color'].forEach(k => { r.style[k] = ce[k]; });
+      r.style.top = (eb.offsetTop + parseFloat(ce.paddingTop || 0)) + 'px';
+      // alineado con la columna de porcentajes: su borde derecho es el de los porcentajes (las filas no llegan al borde de #payOrder)
+      const pc0 = po.querySelector('.tp-pct'); if (pc0) { const pr = po.getBoundingClientRect().right - (parseFloat(getComputedStyle(po).borderRightWidth) || 0); r.style.right = Math.max(0, pr - pc0.getBoundingClientRect().right).toFixed(1) + 'px'; }
+    }
   }
 
   function run(){
     const enTab = typeof tab !== 'undefined' && tab === 'savings', entra = antes !== 'savings';
     antes = typeof tab !== 'undefined' ? tab : null;
     if (!enTab) return;
+    // punto 4 c (Wil, 14 nov 09:08:48Z, «"No alcanza por" antes del número»): cuando no alcanza, «No alcanza por» (mn_short) va en el lugar de
+    // «Lo que te queda este mes.» y el renglón de debajo del número no sale. Ningún texto nuevo. render() rehace la franja cada vez
+    { const fj = document.querySelector('.cr-franja'), ld = fj && fj.querySelector(':scope > p.lead'), eb2 = fj && fj.querySelector('#moneyCard .eyebrow');
+      if (ld && eb2 && eb2.textContent.trim() === t('mn_short')) { ld.textContent = t('mn_short'); eb2.classList.add('tp-oculto'); } }
     const po = $i('payOrder'); if (!po) return;
     // el recorrido del PRO (TIPS.pro) ilumina #bgCard y sus cajitas: mientras corre, el bloque se ve como en la v7.114
     const tourPro = tourTb === 'pro';
@@ -121,7 +138,7 @@
   let rzTp = 0;
   addEventListener('resize', () => { cancelAnimationFrame(rzTp); rzTp = requestAnimationFrame(() => { try {
     if (typeof tab === 'undefined' || tab !== 'savings') return; const po = $i('payOrder'); if (!po) return;
-    po.querySelectorAll('.tp-q,.tp-pct,.tp-ess').forEach(e => e.remove()); po.querySelectorAll('.tp-q-sobre,.tp-ess-fila').forEach(e => e.classList.remove('tp-q-sobre', 'tp-ess-fila')); po.classList.remove('tp-barras');
+    po.querySelectorAll('.tp-q,.tp-pct,.tp-ess,.tp-rot').forEach(e => e.remove()); po.querySelectorAll('.tp-q-sobre,.tp-ess-fila,.tp-q-nada').forEach(e => e.classList.remove('tp-q-sobre', 'tp-ess-fila', 'tp-q-nada')); po.classList.remove('tp-barras');
     filaBasico(po); barritas(po, false); } catch (e) { setTimeout(() => { throw e; }); } }); });
   (window.__v8runs = window.__v8runs || []).push(correr);   // 06-render-al-momento.js lo corre al terminar render()
 

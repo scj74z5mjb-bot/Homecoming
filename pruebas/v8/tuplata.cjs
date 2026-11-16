@@ -20,8 +20,14 @@
 //     formulario; sin PRO, «Lo básico» abre la hoja de la app con «Lo que anotaste ›» solo si hay algo anotado (y abre la lista); con el PRO,
 //     «Lo básico», «Otros y lo que te pasaste» y un toque `bg-go` desde Hoy abren la hoja de grupos (montos de bgState, «de ₡X» solo si es
 //     distinto), un grupo abre su hoja, «Cambiar montos…» y «Lo que anotaste» abren lo mismo que los originales; todo dentro de la pantalla.
-//  I. Lo que espera a Wil no está: sin «% de lo que te llega»; la fila sin monto dice «0 %» con la barrita vacía.
-//  J. Inglés: el porcentaje igual que en español; claves tp_pct y tp_pct_lt1 en ES y EN.
+//  I. Los cuatro votos de Wil del 14 nov (spec fila 35, punto 4; los agregó quien construye, el 16 nov):
+//     a) el rótulo «% de lo que te llega» / «% of your income» (letra por letra de la tarjeta), hermano del título «Tu mes» (no dentro), en su
+//        renglón (±2 px), con su letra, y su borde derecho en la columna de porcentajes (±1 px); sin barritas no sale;
+//     b) una fila sin monto: sin barrita, sin porcentaje y sin el hueco de la barrita (del último texto al borde de abajo de la fila, 2 px o menos);
+//     c) cuando no alcanza, «No alcanza por» arriba del número y el renglón de debajo no se ve; cuando alcanza, la frase de arriba no es esa.
+//        La distancia del número al consejo se mide y se informa (la maqueta: 15 px a 440, de una captura).
+//  J. Inglés: el porcentaje sin espacio («36%», «<1%»); claves tp_pct y tp_pct_lt1 en ES («{pct} %», «<1 %») y EN («{pct}%», «<1%»).
+//  S. SABOTAJE=1..10 rompe la página a propósito (después de cada render); cada uno tiene que hacer fallar su regla (lista abajo).
 //  K. Movimiento: al entrar a la pestaña crecen desde cero, en cascada, y terminan antes de 0,9 s; con «Reducir movimiento», ya puestas.
 //  L. Sin errores de consola (salvo el error que pide G).
 // Pagos reales: «Tus deudas» › «Pagos de este mes» › «Ya pagué» › «Anotar el pago» (con monto entero, a medias con «No», o todas) y
@@ -37,6 +43,20 @@ const ANCHOS = (process.env.ANCHOS || '440,390,320').split(',').map(Number), TEM
 const DET = +(process.env.DETALLES || 3);
 const res = {}; const ok = (k, c, d) => { const r = res[k] = res[k] || { bien: 0, de: 0, fallas: [] }; r.de++; if (c) r.bien++; else if (r.fallas.length < DET) r.fallas.push(JSON.stringify(d).slice(0, 420)); };
 const nota = []; const NOTA = s => { if (!nota.includes(s)) nota.push(s); };
+// ---------- S. sabotajes (después de cada render); cada uno tiene que hacer fallar la regla que dice ----------
+const SAB = +(process.env.SABOTAJE || 0);
+const SABOTAJES = {
+  1: ["B cada fila con monto lleva un porcentaje", "const b = [...document.querySelectorAll('#payOrder > .row-btn')].filter(x => x.querySelector('.tp-pct'))[1]; if (b) b.querySelectorAll('.tp-pct,.tp-q').forEach(e => e.remove());"],
+  2: ["I a el rótulo … con la frase votada", "I18N.es.tp_rot = '% de lo que llega'; I18N.en.tp_rot = '% of what you get';"],
+  3: ["E el porcentaje no toca otro texto", "const p = document.querySelectorAll('#payOrder .tp-pct')[1], b = p && p.closest('.row-btn'), a = b && b.querySelector('.amt'); if (a) p.style.bottom = (b.offsetHeight - a.offsetTop - a.offsetHeight) + 'px';"],
+  4: ["C la barrita empieza en cero", "document.querySelectorAll('#payOrder .tp-q-r').forEach(r => { r.style.marginLeft = '12px'; });"],
+  5: ["D … = el número pintado en la franja", "const g = document.querySelector('#moneyCard .big'); if (g && !g.dataset.sab) { g.dataset.sab = 1; g.textContent = g.textContent.replace(/(\\d)(\\D*)$/, (m, d, x) => ((+d + 1) % 10) + x); }"],
+  6: ["I a el rótulo es hermano del título", "const r = document.querySelector('#payOrder > .tp-rot'), e = document.querySelector('#payOrder > .eyebrow'); if (r && e) e.appendChild(r);"],
+  7: ["I a el rótulo alineado con la columna", "const r = document.querySelector('#payOrder > .tp-rot'); if (r) r.style.right = '24px';"],
+  8: ["I b fila sin monto … sin el hueco", "document.querySelectorAll('#payOrder > .row-btn.tp-q-nada').forEach(b => { b.style.paddingBottom = '14px'; });"],
+  9: ["I c no alcanza: el renglón de debajo", "document.querySelectorAll('.cr-franja #moneyCard .eyebrow.tp-oculto').forEach(e => e.classList.remove('tp-oculto'));"],
+  10: ["J … sin espacio", "I18N.en.tp_pct = '{pct} %'; I18N.en.tp_pct_lt1 = '<1 %';"] };
+if (SAB && !SABOTAJES[SAB]) { console.log('SABOTAJE=1..10'); process.exit(2); }
 
 // ---------- servidor propio, puerto libre (nunca 8765, 8791 ni 8792), se mata por su PID ----------
 const libre = () => new Promise((r, j) => { const s = net.createServer(); s.unref(); s.on('error', j); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
@@ -52,6 +72,7 @@ async function servir() { do { PORT = await libre(); } while ([8765, 8791, 8792]
 function pctEsp(m, inc) { m = Math.round(m || 0); inc = Math.round(inc); if (inc <= 0) return null;
   const M = BigInt(m) * 100n, I = BigInt(inc), q = M / I, r = M % I; const n = Number(q + (2n * r >= I ? 1n : 0n));
   if (m > 0 && n === 0) return '<1 %'; return n + ' %'; }
+const fmtL = (e, lang) => e === null ? null : lang === 'en' ? e.replace(' %', '%') : e;   // voto d: en inglés sin espacio
 const norm = s => (s || '').replace(/[   ]/g, ' ').replace(/\s+/g, ' ').trim();
 // control de la cuenta de la prueba (si esto falla, la prueba está mal, no la app)
 for (const [m, i, e] of [[145000, 1000000, '15 %'], [144999, 1000000, '14 %'], [800000, 400000, '200 %'], [4999, 1000000, '<1 %'], [5000, 1000000, '1 %'], [0, 1000, '0 %'], [155000, 2000000, '8 %'], [1035000, 2000000, '52 %'], [800000, 80000, '1000 %'], [575000, 1000000, '58 %']])
@@ -183,7 +204,8 @@ const LEER = () => { const W = innerWidth, po = document.getElementById('payOrde
       if (fr) { const el = fr.parentElement, F = el.getBoundingClientRect(), Nm = nm.getBoundingClientRect(); frase = { tx: (el.closest('small,span,p,div') || el).textContent.replace(/\s+/g, ' ').trim(), rowTx: b.textContent.replace(/\s+/g, ' '), top: F.top, nameBottom: Nm.bottom, antesPct: pc ? !!(pc.compareDocumentPosition(fr) & Node.DOCUMENT_POSITION_FOLLOWING) : null }; } }
     const BR = b.getBoundingClientRect(), dentro = [...b.querySelectorAll('*')].filter(vis).every(e => { const r = e.getBoundingClientRect(); return r.left >= -0.5 && r.right <= W + 0.5; });
     const dentroFila = [...b.querySelectorAll('*')].filter(vis).every(e => { const r = e.getBoundingClientRect(); return r.left >= BR.left - 0.5 && r.right <= BR.right + 0.5; });
-    return { dentroFila, key, sub, dato, amtTx: amtTx.replace(/\s+/g, ' ').trim(), amt: dig(amtTx), pct: pc ? pc.textContent : null, npct: pcs.length, fila: { l: BR.left, w: BR.width, t: BR.top, b: BR.bottom },
+    const abajo = (() => { let mx = -1e9; const tw2 = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let n2; while ((n2 = tw2.nextNode())) { if (!n2.textContent.trim() || !vis(n2.parentElement)) continue; const r3 = document.createRange(); r3.selectNodeContents(n2); for (const c of r3.getClientRects()) if (c.width >= 1) mx = Math.max(mx, c.bottom); } return BR.bottom - mx; })();
+    return { abajo, sinMontoPintado: !/\d/.test(amtTx), dentroFila, key, sub, dato, amtTx: amtTx.replace(/\s+/g, ' ').trim(), amt: dig(amtTx), pct: pc ? pc.textContent : null, npct: pcs.length, fila: { l: BR.left, w: BR.width, t: BR.top, b: BR.bottom },
       riel: R ? { l: R.left, r: R.right, w: R.width, h: R.height, t: R.top, b: R.bottom } : null, llena: L ? { l: L.left, w: L.width, h: L.height } : null, ariaH,
       pctR, toca, gap: gap === 99 ? null : gap, gapTx, cerca, contraste, est, orden, frase, dentro }; }) : [];
   const big = document.querySelector('#moneyCard .big');
@@ -193,7 +215,16 @@ const LEER = () => { const W = innerWidth, po = document.getElementById('payOrde
   return { filas, inc, LN: leftNow(), arriba: big && vis(big) ? dig(big.textContent) : null, p, B: { X: B.X, M: B.M, G: B.G, card: B.card, ok: B.ok }, yearly: S.yearly.length,
     anotado: typeof bgList === 'function' ? bgList('all').length : 0, scroll: document.documentElement.scrollWidth - W, W,
     vis: { bgCard: vista('#bgCard'), mnTot: vista('#mnTot'), yearlyCard: vista('#yearlyCard'), pfOkHint: vista('#pfOkHint'), hayHint: !!document.getElementById('pfOkHint'), hayBg: !!document.getElementById('bgCard'), paste: vista('#view .pf-paste') },
-    cards, rotulo: /% de lo que te llega|% of your income/.test(txt), money: { X: money(Math.abs(B.X)), M: money(B.M) } }; };
+    cards, rotulo: /% de lo que te llega|% of your income/.test(txt), lang: S.lang,
+    rot: (() => { if (!po) return null; const eb = po.querySelector(':scope > .eyebrow'); const cand = [...po.querySelectorAll('*')].filter(e => vis(e) && /^\s*(% de lo que te llega|% of your income)\s*$/.test(e.textContent) && ![...e.children].some(c => /%/.test(c.textContent)));
+      const rt = cand[0]; if (!rt) return { n: 0 }; const R2 = rt.getBoundingClientRect(), E = eb ? eb.getBoundingClientRect() : null, ce = eb ? getComputedStyle(eb) : null, cr = getComputedStyle(rt);
+      const pc0 = [...po.querySelectorAll('button.row-btn *')].find(e => vis(e) && /^\s*(<\s*1|\d+)\s*%\s*$/.test(e.textContent) && !e.children.length);
+      return { n: cand.length, tx: rt.textContent.trim(), dentroDelTitulo: !!(eb && eb.contains(rt)), hermano: rt.parentElement === po && rt.previousElementSibling === eb, dy: E ? Math.abs(R2.top - E.top) : null,
+        letra: ce ? ['fontSize', 'fontWeight', 'letterSpacing', 'textTransform', 'color'].every(k => ce[k] === cr[k]) : false, der: R2.right, pctDer: pc0 ? pc0.getBoundingClientRect().right : null, choca: eb ? (() => { const rg = document.createRange(); rg.selectNodeContents(eb); const T = rg.getBoundingClientRect(); return +Math.max(0, T.right - R2.left).toFixed(1); })() : null }; })(),
+    franja: (() => { const fj = document.querySelector('.cr-franja'), ld = fj && fj.querySelector(':scope > p.lead'), bg = document.querySelector('#moneyCard .big');
+      const ebs = [...document.querySelectorAll('#moneyCard .eyebrow')].filter(vis).map(e => e.textContent.trim()); const nx = bg ? [...document.querySelectorAll('#moneyCard *')].filter(e => vis(e) && e !== bg && !bg.contains(e) && e.textContent.trim() && (bg.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)).map(e => e.getBoundingClientRect().top)[0] : null;
+      return { lead: ld ? ld.textContent.trim() : null, ebs, corto: t('mn_short'), aConsejo: bg && nx != null ? +(nx - bg.getBoundingClientRect().bottom).toFixed(1) : null }; })(),
+    money: { X: money(Math.abs(B.X)), M: money(B.M) } }; };
 
 // ---------- revisar lo leído contra la spec ----------
 function revisar(r, id, opt = {}) {
@@ -206,20 +237,34 @@ function revisar(r, id, opt = {}) {
   if (r.vis.hayHint) ok('A la nota del ✓ (#pfOkHint) se queda', r.vis.pfOkHint, { id });
   const extra = r.cards.filter(c => !/moneyCard|payOrder|yearlyCard|mnTop|cr-vid/.test(c));
   ok('A Tu plata: franja, «Tu mes» y nada más como bloque (y «Gastos del año» sin gastos)', extra.length === 0, { id, extra });
-  ok('I sin el rótulo «% de lo que te llega» (espera a Wil)', !r.rotulo, { id });
   ok('E nada fuera de la pantalla (sin scroll de lado)', r.scroll <= 0 && F.every(f => f.dentro), { id, scroll: r.scroll, fuera: F.filter(f => !f.dentro).map(f => f.key) });
   ok('B cada fila de «Tu mes» es una fila conocida', F.every(f => f.key !== '?'), { id, raras: F.filter(f => f.key === '?').map(f => f.amtTx) });
   if (inc <= 0) { ok('G ingreso 0: ninguna barrita ni porcentaje', F.every(f => !f.pct && !(f.llena && f.llena.w > 0.5)), { id, F: F.map(f => [f.key, f.pct]) }); return; }
+  // I a. el rótulo de la columna (voto de Wil, 14 nov 09:05:20Z)
+  { const ROT = r.lang === 'en' ? '% of your income' : '% de lo que te llega', o = r.rot || { n: 0 };
+    ok('I a el rótulo de la columna, una vez, con la frase votada', o.n === 1 && o.tx === ROT, { id, o });
+    if (o.n) { ok('I a el rótulo es hermano del título «Tu mes», no está dentro', o.hermano && !o.dentroDelTitulo, { id, o });
+      ok('I a el rótulo va en el renglón del título (±2 px) y con su letra', o.dy !== null && o.dy <= 2 && o.letra, { id, dy: o.dy, letra: o.letra });
+      ok('I a el rótulo alineado con la columna de porcentajes (borde derecho ±1 px) y sin tocar el título', o.pctDer !== null && Math.abs(o.der - o.pctDer) <= 1 && o.choca === 0, { id, der: o.der, pct: o.pctDer, choca: o.choca }); } }
+  // I c. la franja cuando no alcanza (voto de Wil, 14 nov 09:08:48Z)
+  { const fr = r.franja || {};
+    if (r.LN < 0) { ok('I c no alcanza: «No alcanza por» arriba del número', fr.lead === fr.corto, { id, fr });
+      ok('I c no alcanza: el renglón de debajo del número no se ve', !fr.ebs.includes(fr.corto), { id, fr });
+      if (fr.aConsejo !== null) NOTA(`no alcanza: del número al consejo ${fr.aConsejo} px (${id}; la maqueta: 15 a 440, de una captura)`); }
+    else ok('I c alcanza: la franja no cambia (arriba no dice «No alcanza por»)', fr.lead !== fr.corto, { id, lead: fr.lead }); }
+  // I b. una fila sin monto: sin barrita, sin porcentaje y sin el hueco (voto de Wil, 14 nov 09:06:10Z)
+  for (const f of F.filter(f => f.sinMontoPintado && f.key !== 'llega')) ok('I b fila sin monto: sin barrita, sin porcentaje y sin el hueco de la barrita (2 px o menos abajo)', f.npct === 0 && !f.riel && f.abajo <= 2, { id, fila: f.key, npct: f.npct, riel: !!f.riel, abajo: f.abajo && +f.abajo.toFixed(1) });
+  const Fm = F.filter(f => !f.sinMontoPintado || f.key === 'llega');
   // B. cada fila: monto de los datos, monto pintado, porcentaje con la otra cuenta
-  ok('B cada fila lleva un porcentaje (uno solo)', F.length > 0 && F.every(f => f.npct === 1), { id, sin: F.filter(f => f.npct !== 1).map(f => [f.key, f.npct]) });
+  ok('B cada fila con monto lleva un porcentaje (uno solo)', Fm.length > 0 && Fm.every(f => f.npct === 1), { id, sin: Fm.filter(f => f.npct !== 1).map(f => [f.key, f.npct]) });
   const llega = F.find(f => f.key === 'llega'); ok('B «Te llega al mes» es la primera fila', F[0] && F[0].key === 'llega', { id });
-  if (llega) ok('B «Te llega al mes» dice «100 %» y va llena', norm(llega.pct) === '100 %' && llega.llena && llega.riel && Math.abs(llega.llena.w - llega.riel.w) <= 1, { id, pct: llega.pct, llena: llega.llena, riel: llega.riel });
+  if (llega) ok('B «Te llega al mes» dice «100 %» y va llena', norm(llega.pct) === fmtL('100 %', r.lang) && llega.llena && llega.riel && Math.abs(llega.llena.w - llega.riel.w) <= 1, { id, pct: llega.pct, llena: llega.llena, riel: llega.riel });
   let q = 0; const conPlata = F.filter(f => f.key !== 'llega' && f.dato > 0);
-  for (const f of F) { if (f.key === 'llega' || f.key === '?') continue; const m = Math.round(f.dato || 0); q += m;
+  for (const f of F) { if (f.key === 'llega' || f.key === '?') continue; const m = Math.round(f.dato || 0); q += m; if (f.sinMontoPintado) continue;
     ok('B el monto pintado de la fila es el de los datos', (f.amt || 0) === m, { id, fila: f.key, sub: f.sub, pintado: f.amtTx, datos: m });
-    const esp = pctEsp(m, inc); ok('B el porcentaje sale del monto de su fila (de los datos) y de lo que te llega', norm(f.pct) === esp, { id, fila: f.key, sub: f.sub, monto: m, inc, dice: f.pct, espera: esp });
-    if (m > 0 && esp === '<1 %') ok('B «<1 %» en una fila con plata que redondea a 0', norm(f.pct) === '<1 %', { id, fila: f.key, dice: f.pct });
-    if (norm(f.pct) === '0 %') ok('B «0 %» solo en una fila sin plata', m === 0, { id, fila: f.key, monto: m });
+    const esp = fmtL(pctEsp(m, inc), r.lang); ok('B el porcentaje sale del monto de su fila (de los datos) y de lo que te llega', norm(f.pct) === esp, { id, fila: f.key, sub: f.sub, monto: m, inc, dice: f.pct, espera: esp });
+    if (m > 0 && esp === fmtL('<1 %', r.lang)) ok('B «<1 %» en una fila con plata que redondea a 0', norm(f.pct) === esp, { id, fila: f.key, dice: f.pct });
+    if (norm(f.pct) === fmtL('0 %', r.lang)) ok('B «0 %» solo en una fila sin plata', m === 0, { id, fila: f.key, monto: m });
     if (m > inc) ok('B más de 100 %: el porcentaje real, sin tope', parseInt(norm(f.pct), 10) > 100 && norm(f.pct) === esp, { id, fila: f.key, dice: f.pct, espera: esp });
     if (/^ahorro|^deudas-/.test(f.key)) ok('B filas partidas: el monto de cada mitad', norm(f.pct) === esp && (f.amt || 0) === m, { id, fila: f.key, monto: m, pintado: f.amtTx, dice: f.pct });
     // C. la barrita
@@ -258,7 +303,7 @@ function revisar(r, id, opt = {}) {
       ok('F la barrita entre el nombre y la frase', ess.riel && ess.riel.t >= ess.frase.nameBottom - 0.5 && ess.riel.b <= ess.frase.top + 0.5, { id, riel: ess.riel, nombre: ess.frase.nameBottom, frase: ess.frase.top });
       ok('F en el DOM el porcentaje va antes de la frase', ess.frase.antesPct === true, { id }); } }
   const sinMonto = F.find(f => f.key === 'ahorro' && r.p.fund === 0);
-  if (sinMonto) ok('I la fila sin monto dice «0 %» con la barrita vacía (espera a Wil)', norm(sinMonto.pct) === '0 %' && !(sinMonto.llena && sinMonto.llena.w > 0.5), { id, pct: sinMonto.pct });
+  if (sinMonto) ok('I b control: con el ahorro al mes en 0 la fila del ahorro no pinta monto', sinMonto.sinMontoPintado, { id, amt: sinMonto.amtTx });
 }
 let t_es; // se define con los textos de la página
 
@@ -268,7 +313,9 @@ let t_es; // se define con los textos de la página
     pg.on('pageerror', e => pg.__err.push(String(e.message).slice(0, 200))); pg.on('console', m => { if (m.type() === 'error' && !/favicon/.test(m.text())) pg.__err.push(m.text().slice(0, 200)); });
     await pg.clock.setFixedTime(new Date('2026-11-11T10:00:00-06:00'));
     await pg.goto(`http://127.0.0.1:${PORT}/index.html`); await pg.waitForFunction(() => typeof render === 'function' && typeof loadDemo === 'function', null, { timeout: 30000 }); await espera(1200);
-    await pg.addStyleTag({ content: '#toast{display:none!important}' }); return [ctx, pg]; };
+    await pg.addStyleTag({ content: '#toast{display:none!important}' });
+    if (SAB) await pg.evaluate(src => { try { (0, eval)(src); } catch (e) {} (window.__v8runs = window.__v8runs || []).push(() => { try { (0, eval)(src); } catch (e) {} }); }, SABOTAJES[SAB][1]);
+    return [ctx, pg]; };
   const leer = async pg => { const r = await pg.evaluate('(' + LEER.toString() + ')()'); const tx = await pg.evaluate(() => ({ left: t('bg_left_of', { left: money(Math.max(0, bgState().X)), amount: money(bgState().M) }), over: t('bg_over_of', { amount: money(bgState().M) }) })); r.T_left = tx.left; r.T_over = tx.over; return r; };
   t_es = (k, r) => r.T_left;
   const tituloHoja = pg => pg.evaluate(() => { const h = document.querySelector('#sheet #sheetT'); return typeof sheetOpen === 'function' && sheetOpen() && h ? h.textContent.trim() : null; });
@@ -305,9 +352,9 @@ let t_es; // se define con los textos de la página
     for (const st of ['base', 'ingreso-alto', 'mitad-14-5', 'pasado']) { const id = `en-${st}·${w}·${dn}`;
       await estado(pg, st, th, 'es'); const es = (await leer(pg)).filas.map(f => norm(f.pct));
       await estado(pg, st, th, 'en'); const r = await leer(pg); revisar(r, id, {}); const en = r.filas.map(f => norm(f.pct));
-      ok('J en inglés, el porcentaje igual que en español', es.join('|') === en.join('|') && en.length > 0, { id, es, en }); }
+      ok('J en inglés, el porcentaje sin espacio («36%», «<1%»); en español con espacio', en.length > 0 && es.map(x => x.replace(' %', '%')).join('|') === en.join('|') && es.every(x => !x || / %$/.test(x)) && en.every(x => !x || /\d%$|<1%$/.test(x)), { id, es, en }); }
     { const k = await pg.evaluate(() => ({ es: [I18N.es && I18N.es.tp_pct, I18N.es && I18N.es.tp_pct_lt1], en: [I18N.en && I18N.en.tp_pct, I18N.en && I18N.en.tp_pct_lt1] }));
-      ok('J claves tp_pct «{pct} %» y tp_pct_lt1 «<1 %» en ES y EN', norm(k.es[0]) === '{pct} %' && norm(k.es[1]) === '<1 %' && norm(k.en[0]) === '{pct} %' && norm(k.en[1]) === '<1 %', k); }
+      ok('J claves tp_pct y tp_pct_lt1: ES «{pct} %» y «<1 %», EN «{pct}%» y «<1%»', k.es[0] === '{pct} %' && k.es[1] === '<1 %' && k.en[0] === '{pct}%' && k.en[1] === '<1%', k); }
 
     // ---------- H. toques ----------
     try { const id = `toques·${w}·${dn}`;

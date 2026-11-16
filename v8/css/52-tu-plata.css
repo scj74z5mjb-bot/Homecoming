@@ -21,6 +21,12 @@
 #payOrder .tp-q-sobre .tp-ess small.tp-ess-t{margin-top:12px}
 /* el porcentaje a la derecha de su barrita, centrado en ella; en un renglón aunque tenga cuatro cifras («1000 %», como la maqueta de las 08:44Z) */
 #payOrder .tp-pct{position:absolute;right:0;min-width:44px;white-space:nowrap;height:18px;font:600 13px/18px var(--cr-ui,var(--ui));text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+/* spec fila 35, punto 4 (votos de Wil, 14 nov): a) el rótulo de la columna, a la derecha del renglón de «Tu mes» (la letra la copia el JS del título);
+   b) fila sin monto: sin barrita ni porcentaje, sin el hueco de la barrita; c) cuando no alcanza, el renglón de debajo del número no sale */
+#payOrder.tp-barras{position:relative}
+#payOrder > .tp-rot{position:absolute;right:0;white-space:nowrap;margin:0;pointer-events:none}
+#payOrder.tp-barras > .row-btn.tp-q-nada{padding-bottom:0}
+.cr-franja #moneyCard .eyebrow.tp-oculto{display:none!important}
 @media (prefers-reduced-motion:reduce){#payOrder .tp-q i{transition:none!important;transform:none!important}}
 
 /* la hoja de «Lo básico» con los grupos (copias de las cajitas de #bgCard) */

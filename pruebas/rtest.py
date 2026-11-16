@@ -431,7 +431,10 @@ async def r01(nueva):
     e = BASE(); ctx, pg, errs = await nueva(estado=e); R = {}
     await ir(pg, 'savings')
     R['lista'] = await pg.evaluate("""(()=>{const L=__rt.lista();if(!L)return null;const e=L.querySelector('.eyebrow,h2,h3');let s=e?e.nextElementSibling:null;
-      return {titulo:__rt.titulo(L),siguiente:s?(s.tagName+' '+__rt.N(s.textContent).slice(0,50)):null,sigEsFila:!!s&&(s.matches('button,[role=button],a[href]')||(!s.matches('p')&&!!s.querySelector('button,[role=button]')))}})()""")
+      /* v8 · spec 6v8.1 fila 35, punto 4 a (voto de Wil, 14 nov): el rótulo de la columna («% de lo que te llega») va en el MISMO renglón del título, a la derecha;
+         no es bajada. Se salta solo si su borde de arriba está a 2 px o menos del del título; si baja a otro renglón, cuenta como bajada y falla. */
+      let rotDy=null;if(s&&s.matches('.tp-rot')&&e){rotDy=Math.round(s.getBoundingClientRect().top-e.getBoundingClientRect().top-(parseFloat(getComputedStyle(e).paddingTop)||0));if(Math.abs(rotDy)<=2)s=s.nextElementSibling;}
+      return {rotDy,titulo:__rt.titulo(L),siguiente:s?(s.tagName+' '+__rt.N(s.textContent).slice(0,50)):null,sigEsFila:!!s&&(s.matches('button,[role=button],a[href]')||(!s.matches('p')&&!!s.querySelector('button,[role=button]')))}})()""")
     R['ok_titulo_tu_mes'] = bool(R['lista']) and R['lista']['titulo'] == 'Tu mes'
     R['ok_sin_bajada'] = bool(R['lista']) and R['lista']['sigEsFila']
     textos = {}
