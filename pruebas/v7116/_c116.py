@@ -8,7 +8,8 @@ solo en la prueba de paridad). Lo esperado sale del spec y de cuentas escritas e
 App que se prueba: APPDIR=carpeta (o el primer argumento); sin nada, ../../app. La v7.115 congelada (para los controles «igual que la
 v7.115» y la prueba diferencial): la carpeta app/ del commit V115_REV (a6787f8f, igual a f6078d4d en app/), sacada con `git archive`;
 V115=<carpeta> para usar otra. Cada caso imprime un JSON con sus ok_*; los ok_control_* tienen que pasar con la v7.115 y con la v7.116, los
-demás ok_* son lo nuevo (fallan con la v7.115). SOLO=caso1,caso2 elige casos. Al final, assert.
+demás ok_* son lo nuevo (fallan con la v7.115). SOLO=caso1,caso2 elige casos (un nombre que no existe sale con
+error 2, sin correr nada). Al final, assert.
 
 Reloj fijo (pg.clock.install: la fecha es la que pide cada caso y los temporizadores corren). Solo Chromium; no comprobado en iPhone.
 """
@@ -307,6 +308,11 @@ def malos_de(R):
 
 
 async def _correr(casos, quien):
+    desconocidos = [x for x in SOLO if x not in dict(casos)]
+    if desconocidos:   # un SOLO mal escrito no corre nada: es falla (salida 2), no «casos: {}» con código 0
+        print(json.dumps({'prueba': quien, 'app': APPDIR, 'error': 'SOLO con casos que no existen: ' + ', '.join(desconocidos),
+                          'casos_que_hay': [n for n, _ in casos]}, ensure_ascii=False, indent=1))
+        raise SystemExit(2)
     fallan, res = [], {}
     sem = asyncio.Semaphore(1)
     async with async_playwright() as p:
