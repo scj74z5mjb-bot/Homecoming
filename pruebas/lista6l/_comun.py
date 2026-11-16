@@ -294,7 +294,9 @@ async def fila_ajustes(pg, rotulo):
 async def tocar_fila_ajustes(pg, rotulo):
     ok = await pg.evaluate("""(r)=>{const b=[...document.querySelectorAll('#sheet.open button,#sheet.open [role=button],#view .set-scr button')].find(x=>x.innerText.replace(/\\s+/g,' ').trim().startsWith(r));
       if(b){b.setAttribute('data-l6l','1');return true}return false}""", rotulo)
-    if ok:
+    if ok:   # v8 · spec 6v8.1 fila 24: si la fila está en un grupo de Ajustes cerrado, se toca su rótulo primero, como una persona
+        cab = await pg.evaluate("()=>{const c=document.querySelector('[data-l6l]').closest('.aj-cuerpo');return c&&c.hidden?'#'+c.id.replace('ajCuerpo-','ajCab-'):null}")
+        if cab: await pg.click(cab); await esperar(pg, 200)
         await pg.click('[data-l6l="1"]'); await pg.evaluate("()=>document.querySelectorAll('[data-l6l]').forEach(e=>e.removeAttribute('data-l6l'))"); await esperar(pg, 500)
     return ok
 

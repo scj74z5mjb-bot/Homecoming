@@ -252,6 +252,12 @@ async def fila_ajuste(pg, rotulo):
 
 async def tocar_fila_ajuste(pg, rotulo):
     f = await fila_ajuste(pg, rotulo)
+    if not f:   # v8 · spec 6v8.1 fila 24: Ajustes va en grupos y solo «Tus números» entra abierto; si la fila está en un grupo cerrado, se toca su rótulo, como una persona
+        cab = await pg.evaluate("""(r)=>{const b=[...document.querySelectorAll('#view .aj-cuerpo[hidden] button')].find(x=>x.textContent.replace(/\\s+/g,' ').trim().startsWith(r));
+          return b?'#'+b.closest('.aj-cuerpo').id.replace('ajCuerpo-','ajCab-'):null}""", rotulo)
+        if cab:
+            await pg.click(cab); await esperar(pg, 200)
+            f = await fila_ajuste(pg, rotulo)
     if not f:
         return False
     await pg.click('[data-tui-f="1"]'); await pg.evaluate("()=>document.querySelectorAll('[data-tui-f]').forEach(e=>e.removeAttribute('data-tui-f'))"); await esperar(pg, 600)

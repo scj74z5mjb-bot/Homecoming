@@ -9,6 +9,8 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _tui import *
 
+# v8 · spec 6v8.4: el color --text tal como vale dentro de la hoja abierta (la hoja oscura lleva los tokens de noche); null sin hoja
+TEXT_EN_HOJA = """()=>{const b=document.getElementById('sheetBody');if(!b)return null;const e=document.createElement('i');e.style.cssText='position:absolute;width:1px;height:1px;color:var(--text)';b.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c}"""
 DATOS = [('f_myname', 'sName'), ('f_salary', 'sSal'), ('f_hours_w', 'sHrs'), ('f_ess', 'sEss'), ('f_payday', 'sPay'), ('f_fundm', 'sFund')]
 CONTROLES = ['set_lang', 'set_theme']
 
@@ -32,7 +34,7 @@ async def caso(nueva, motor):
                 malos_control.append(k)
             if not d['atras']:
                 malos_atras.append(k)
-            elif d['atras']['color'] != TXT:
+            elif d['atras']['color'] != (await pg.evaluate(TEXT_EN_HOJA) or TXT):   # v8 · spec 6v8.4 «Hoja oscura = tokens de noche»: dentro de la hoja, --text es el de noche también de día
                 malos_color.append(k)
             if cid:
                 if d['rotuloVisibleRepetido'] or (d['label'] and d['label']['aLaVista']):
@@ -51,7 +53,7 @@ async def caso(nueva, motor):
                 if k == 'f_salary' and await pg.locator('#sheet #ingRows').count():   # v7.101 · spec 6ba.9 1 d: #ingRows (las filas) en lugar de #ingCajitas; v7.66 · 6o.2 b: el «Atrás» de los campos vuelve a las cajitas; el de las cajitas, a Ajustes
                     await pg.click('#sheet [data-action=sheet-back]'); await esperar(pg, 600)
                 v = await pg.evaluate("(id)=>{const e=id&&document.getElementById(id);const c=document.getElementById('confirm');return {campo:!!e&&e.getClientRects().length>0,confirm:!!c&&c.classList.contains('open')}}", cid)
-                mas = await fila_ajuste(pg, await pg.evaluate("I18N.es.set_more"))
+                mas = await fila_ajuste(pg, await pg.evaluate("I18N.es.aj_num||I18N.es.set_more"))   # v8 · spec 6v8.1 fila 24: Ajustes se reconoce por el rótulo «Tus números» (la fila «Más» ya no existe)
                 if v['campo'] or v['confirm'] or not mas:
                     malos_vuelve.append(k)
             await limpiar(pg)

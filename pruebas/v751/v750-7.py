@@ -57,7 +57,10 @@ async def main(R):
     async def ajustes(pg,puerta=None):
       await pg.evaluate("closeSheet(true);shSettings()"); await w(pg)
       # unión con el prototipo (spec 6l F5, Ajustes B): el respaldo está detrás de la fila-puerta «Tu respaldo ›»
-      if puerta: await pg.click(f'#view [data-action={puerta}]'); await w(pg)   # spec 6l T4d: las filas de Ajustes van en la pantalla
+      if puerta:   # v8 · spec 6v8.1 fila 24: la fila va en un grupo que entra cerrado; se abre tocando su rótulo, como una persona
+        cab=await pg.evaluate("a=>{const b=document.querySelector('#view [data-action='+a+']'),c=b&&b.closest('.aj-cuerpo');return c&&c.hidden?'#'+c.id.replace('ajCuerpo-','ajCab-'):null}",puerta)
+        if cab: await pg.click(cab); await w(pg,150)
+        await pg.click(f'#view [data-action={puerta}]'); await w(pg)   # spec 6l T4d: las filas de Ajustes van en la pantalla
     async def raros(pg):
       out=[]
       for tb in ('today','debts','savings','progress'):

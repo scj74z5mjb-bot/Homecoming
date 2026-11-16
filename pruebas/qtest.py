@@ -323,7 +323,15 @@ async def abrir_ajustes(pg):
     await pg.click('header [data-action=settings]'); await esperar(pg, 500)
 
 
+async def abrir_grupos(pg):
+    """v8 (spec 6v8.1 fila 24): Ajustes va en cuatro grupos y al entrar solo «Tus números» está abierto. Se abren los cerrados tocando su rótulo, como una persona."""
+    for cab in await pg.query_selector_all('#view .aj-cab[aria-expanded=false]'):
+        await cab.click()
+    if await pg.query_selector('#view .aj-cab[aria-expanded=false]'): raise AssertionError('un grupo de Ajustes no se abrió al tocar su rótulo')
+
+
 async def filas(pg):
+    await abrir_grupos(pg)
     return await pg.evaluate("""[...document.querySelectorAll('#view .set-scr .door')].map(b=>b.innerText.replace(/\s+/g,' ').replace('›','').trim())""")   # spec 6l T4d: Ajustes es una pantalla (#view)
 
 
@@ -331,7 +339,13 @@ async def titulo(pg):
     return await pg.evaluate("(sheetOpen()?(document.querySelector('#sheetBody h3')||{}).textContent:(document.querySelector('#view .set-scr h1')||{}).textContent)||''")   # spec 6l T4d: el título de Ajustes va en la pantalla; el de cada dato, en su hoja
 
 
+def de(lista, rotulo):
+    """v8 (fila 24): el orden de las filas cambió con los grupos; se busca la fila por su rótulo."""
+    return next((f for f in lista if f.startswith(rotulo)), None)
+
+
 async def fila(pg, texto):
+    await abrir_grupos(pg)
     await pg.click(f'#view .set-scr .door:has-text("{texto}")'); await esperar(pg, 500)   # spec 6l T4d
 
 
@@ -342,17 +356,20 @@ async def q11(nueva):
     await inyectar(pg, est_ajustes())
     await abrir_ajustes(pg)
     R['filas'] = await filas(pg)
-    R['ok_filas'] = R['filas'][:8] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,450,000', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡800,000',
-                                       'Día de pago 24', 'Ahorro al mes ₡60,000', 'Idioma Español', 'Tema Claro']
+    # v8 · spec 6v8.1 fila 24: cuatro grupos en este orden: «Tus números» (salario, día de pago, horas, lo básico, ahorro), «Preferencias» (nombre, idioma,
+    # tema, moneda), «Tus datos» (respaldo, …, «Borrar todo» en rojo al final; «Privacidad y términos» primera, 6v8.10) y «Ayuda» («Datos de ejemplo», la fila que
+    # antes decía «Más», y «Contanos»). «Ver el recorrido otra vez», «Descargar respaldo», «Exportar» y «Restaurar» son botones, no filas.
+    R['ok_filas'] = R['filas'][:9] == ['Lo que te llega al mes ₡1,450,000', 'Día de pago 24', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡800,000',
+                                       'Ahorro al mes ₡60,000', 'Cómo te llamo —', 'Idioma Español', 'Tema Claro', 'Moneda ₡']
     # v7.64 · spec 6m.13 b y c: «Moneda ₡ ›» (con el símbolo elegido a la derecha) va justo encima de «Más», con el aspecto de Idioma y Tema
     # v7.112 · spec U4: con BETA=true, «Contanos ›» con la bajada «¿Algo no se entiende? Escribinos.» va de última, debajo de «Más ›»; con BETA=false no se dibuja
     R['info_beta'] = await pg.evaluate("typeof BETA!=='undefined'&&BETA===true")
     cola = ['Contanos ¿Algo no se entiende? Escribinos.'] if R['info_beta'] else []
-    R['ok_respaldo_y_mas'] = len(R['filas']) == 11 + len(cola) and R['filas'][8] == 'Tu respaldo' and R['filas'][9] == 'Moneda ₡' and R['filas'][10].startswith('Más') and R['filas'][11:] == cola
+    R['ok_respaldo_y_mas'] = R['filas'][9:] == ['Privacidad y términos', 'Tu respaldo', 'Borrar todo y empezar de cero', 'Datos de ejemplo'] + cola   # v8 fila 24 (antes «Tu respaldo», «Moneda», «Más»); 6v8.10 punto 4: «Privacidad y términos», primera de «Tus datos»
     R['ok_sin_campos'] = await pg.evaluate("document.querySelectorAll('#view input').length") == 0 and not await pg.evaluate("sheetOpen()")   # spec 6l T4d
-    R['ok_flechas'] = await pg.evaluate("[...document.querySelectorAll('#view .set-scr .door')].every(b=>b.querySelector('.chev'))")
+    R['ok_flechas'] = await pg.evaluate("[...document.querySelectorAll('#view .set-scr .door:not(.aj-borrar)')].every(b=>b.querySelector('.chev'))")   # v8 fila 24: «Borrar todo» es una fila roja sin «›»
     await pg.evaluate("S.theme='dark';save();applyTheme();shSettings()"); await esperar(pg, 400)
-    R['ok_noche_tema_oscuro'] = (await filas(pg))[7] == 'Tema Oscuro'
+    R['ok_noche_tema_oscuro'] = de(await filas(pg), 'Tema') == 'Tema Oscuro'
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -371,13 +388,13 @@ async def q12(nueva):
     R['ok_vuelve_a_ajustes'] = R['vuelve'] == 'Ajustes'
     R['S_name'] = await pg.evaluate("S.name")
     R['ok_limpio_y_tope_30'] = R['S_name'] == 'Ana <b>x</b> 123456789012345678'[:30] and len(R['S_name']) <= 30
-    R['ok_fila_con_nombre'] = (await filas(pg))[0] == 'Cómo te llamo ' + R['S_name'].strip()
+    R['ok_fila_con_nombre'] = de(await filas(pg), 'Cómo te llamo') == 'Cómo te llamo ' + R['S_name'].strip()
     R['ok_sin_html'] = await pg.evaluate("document.querySelectorAll('#view .set-scr .door b').length") == 0   # spec 6l T4d
     await cerrar_hoja(pg); await ir(pg, 'today')
     R['ok_hoy_saluda'] = await pg.evaluate("document.querySelector('#view > h1, #view > .cr-franja > h1').textContent") == 'Hola, ' + R['S_name']
     R['ok_nameAsked'] = await pg.evaluate("S.nameAsked") is True
     await abrir_ajustes(pg); await fila(pg, 'Cómo te llamo'); await pg.fill('#sName', ''); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
-    R['ok_vacio_raya'] = (await filas(pg))[0] == 'Cómo te llamo —'
+    R['ok_vacio_raya'] = de(await filas(pg), 'Cómo te llamo') == 'Cómo te llamo —'
     R['errores'] = errs; await ctx.close(); return R
 
 
@@ -393,7 +410,12 @@ async def q13(nueva):
         if campo == 'sSal':   # v7.66 · spec 6o.2 b: la hoja del ingreso abre con cajitas; el campo está detrás de «Cambiar»
             await pg.click('#sheetBody [data-action=ing-edit]'); await esperar(pg, 450)
         ok = await pg.locator('#' + campo).count() == 1 and await titulo(pg) == rotulo
-        await pg.fill('#' + campo, valor); await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
+        if await pg.evaluate("t=>document.getElementById(t).tagName", campo) == 'SELECT':   # v8 · spec 6v8.23: el día de pago es una lista con los días 1 a 31
+            ok = ok and await pg.evaluate("t=>[...document.getElementById(t).options].filter(o=>o.value).map(o=>+o.value).join()", campo) == ','.join(str(d) for d in range(1, 32))
+            await pg.select_option('#' + campo, valor)
+        else:
+            await pg.fill('#' + campo, valor)
+        await pg.click('#sheetBody button.btn'); await esperar(pg, 500)
         if campo == 'sSal' and await pg.locator('#sheetBody #ingRows').count():   # v7.101 · spec 6ba.9 1 d: «Guardar» vuelve a las filas (antes, las cajitas #ingCajitas, v7.66); su «Atrás», a Ajustes
             await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 500)
         return ok and await titulo(pg) == 'Ajustes'
@@ -401,11 +423,12 @@ async def q13(nueva):
     R['ok_sal'] = await poner('Lo que te llega al mes', 'sSal', '1,200,000') and await pg.evaluate("S.salary") == 1200000
     R['ok_hrs'] = await poner('Horas que trabajás a la semana', 'sHrs', '') and await pg.evaluate("S.hours") == 173
     R['ok_ess'] = await poner('Lo básico al mes', 'sEss', '500000') and await pg.evaluate("S.essentials") == 500000
-    R['ok_dia45'] = await poner('Día de pago', 'sPay', '45') and await pg.evaluate("S.payday") == 31
-    R['ok_dia0'] = await poner('Día de pago', 'sPay', '0') and await pg.evaluate("S.payday") == 1
+    # v8 · spec 6v8.23: con la lista ya no se puede escribir 45 ni 0 (antes 45 → 31 y 0 → 1); se eligen los dos extremos y la lista trae solo 1 a 31
+    R['ok_dia31'] = await poner('Día de pago', 'sPay', '31') and await pg.evaluate("S.payday") == 31
+    R['ok_dia1'] = await poner('Día de pago', 'sPay', '1') and await pg.evaluate("S.payday") == 1
     R['ok_ahorro'] = await poner('Ahorro al mes', 'sFund', '75000.6') and await pg.evaluate("S.fund.monthly") == 75001
     R['filas'] = (await filas(pg))[:6]
-    R['ok_filas_nuevas'] = R['filas'] == ['Cómo te llamo —', 'Lo que te llega al mes ₡1,200,000', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡500,000', 'Día de pago 1', 'Ahorro al mes ₡75,001']
+    R['ok_filas_nuevas'] = R['filas'] == ['Lo que te llega al mes ₡1,200,000', 'Día de pago 1', 'Horas que trabajás a la semana 40', 'Lo básico al mes ₡500,000', 'Ahorro al mes ₡75,001', 'Cómo te llamo —']   # v8 fila 24: orden de los grupos
     await pg.reload(); await esperar(pg, 700)
     R['ok_guardado'] = await pg.evaluate("[S.salary,S.hours,S.essentials,S.payday,S.fund.monthly]") == [1200000, 173, 500000, 1, 75001]
     R['errores'] = errs; await ctx.close(); return R
@@ -438,13 +461,13 @@ async def q15(nueva):
     await pg.click('#sheetBody [data-action=theme-set][data-t=dark]'); await esperar(pg, 400)
     R['ok_tema_puesto'] = await pg.evaluate("S.theme") == 'dark' and await titulo(pg) == 'Tema'
     await pg.click('#shade', position={'x': 195, 'y': 8}); await esperar(pg, 500)
-    R['ok_vuelve_tema'] = await titulo(pg) == 'Ajustes' and (await filas(pg))[7] == 'Tema Oscuro'
+    R['ok_vuelve_tema'] = await titulo(pg) == 'Ajustes' and de(await filas(pg), 'Tema') == 'Tema Oscuro'
     await fila(pg, 'Idioma')
     R['ok_idioma_hoja'] = await titulo(pg) == 'Idioma' and await pg.locator('#sheetBody [data-action=lang]').count() == 2
     await pg.click('#sheetBody [data-action=lang][data-l=en]'); await esperar(pg, 400)
     R['ok_hoja_en_ingles'] = await titulo(pg) == 'Language'
     await pg.click('#shade', position={'x': 195, 'y': 8}); await esperar(pg, 500)
-    R['vuelve'] = [await titulo(pg), (await filas(pg))[6:8]]
+    R['vuelve'] = [await titulo(pg), (await filas(pg))[6:8]]   # v8 fila 24: en «Preferencias», Idioma y Tema son la 7.ª y la 8.ª fila
     R['ok_ajustes_en_ingles'] = R['vuelve'] == ['Settings', ['Language English', 'Theme Dark']]
     R['errores'] = errs; await ctx.close(); return R
 
@@ -467,7 +490,7 @@ async def q16(nueva):
         for th in ('light', 'dark'):
             ctx, pg, e2 = await nueva(W=W); errs += e2
             await inyectar(pg, est_ajustes(name='Fulanita de Tal Menganita Zeta', salary=123456789, essentials=98765432, theme=th, lang='es'))
-            await abrir_ajustes(pg)
+            await abrir_ajustes(pg); await abrir_grupos(pg)   # v8 fila 24: se mide cada fila, también las de los grupos que entran cerrados
             mal = await pg.evaluate("""(()=>{const W=innerWidth,o=[];document.querySelectorAll('#view .set-scr .door').forEach(b=>{const r=b.getBoundingClientRect();
               b.querySelectorAll('.dl,.val,.chev').forEach(x=>{const q=x.getBoundingClientRect();if(q.right>W-15.5||q.left<15.5||x.scrollWidth>x.clientWidth+1)o.push(b.innerText.slice(0,30)+' '+x.className);});});
               const s=document.documentElement;if(s.scrollWidth>s.clientWidth+1)o.push('page scroll');return o})()""")   # spec 6l T4d: Ajustes es una pantalla
@@ -1303,17 +1326,22 @@ async def q43(nueva):
     """(revisor-iphone 1, guion de trabajo-iphone/fila1.py) Ajustes en SE, 14, Pro Max y 320, de día y de noche: de la raya al texto, la primera fila
        («Cómo te llamo») queda igual que las demás (antes 31 px contra 9) y el dibujo no cruza la raya."""
     R = {}
-    J = """()=>{const d=document.querySelector('#view .set-scr .doors'),ds=[...d.querySelectorAll('.door')],rd=d.getBoundingClientRect(),art=document.querySelector('#view .set-scr .card-art').getBoundingClientRect();
-      const o={raya:Math.round(rd.top),arte_abajo:Math.round(art.bottom),filas:[]};let prev=rd.top+1;
-      for(const x of ds){const r=x.getBoundingClientRect(),t=x.querySelector('.dl').getBoundingClientRect();o.filas.push(Math.round(t.top-prev));prev=r.bottom+1;}return o;}"""
+    # v8 · spec 6v8.1 fila 24: Ajustes va en grupos, sin el dibujo de la llave. Se mide lo mismo en cada grupo de solo filas («Tus números» y «Preferencias»):
+    # de la raya de arriba del grupo al texto, la primera fila queda igual que las demás; y el dibujo no se ve (antes: no cruzaba la raya).
+    J = """()=>{const art=document.querySelector('#view .set-scr .card-art');const o={arte_visible:!!art&&art.getClientRects().length>0&&art.getBoundingClientRect().height>0,grupos:{}};
+      for(const k of ['num','app']){const d=document.querySelector('#view .aj-grupo[data-g='+k+'] .aj-filas');if(!d){o.grupos[k]=null;continue;}const rd=d.getBoundingClientRect();let prev=rd.top+1;
+        o.grupos[k]=[...d.querySelectorAll(':scope > .door')].map(x=>{const r=x.getBoundingClientRect(),t=x.querySelector('.dl').getBoundingClientRect();const v=Math.round(t.top-prev);prev=r.bottom+1;return v;});}
+      return o;}"""
     malos = []
     for nom in IPHONES:
         for tema in ('light', 'dark'):
             ctx, pg, errs = await nueva_iphone(nueva, nom, tema)
             await pg.evaluate("S=sample();S.onboarded=true;S.toured=true;S.tips={today:1,debts:1,savings:1,progress:1,money:1};S.theme='%s';save(true);applyTheme();render();shSettings()" % tema); await esperar(pg, 600)
+            await abrir_grupos(pg); await esperar(pg, 200)
             m = await pg.evaluate(J)
-            R[f'{nom}_{tema}'] = {'raya': m['raya'], 'arte_abajo': m['arte_abajo'], 'raya_a_texto': m['filas'][:3]}
-            if abs(m['filas'][0] - m['filas'][1]) > 3 or m['raya'] < m['arte_abajo'] - 1:
+            R[f'{nom}_{tema}'] = m
+            g = m['grupos']
+            if m['arte_visible'] or any(not g[k] or len(g[k]) < 2 or abs(g[k][0] - g[k][1]) > 3 for k in ('num', 'app')):
                 malos.append(f'{nom}_{tema}')
             R['errores_' + nom + tema] = errs; await ctx.close()
     R['malos'] = malos
@@ -1376,8 +1404,8 @@ async def q46(nueva):
         await pg.click('#sheetBody [data-action=ing-edit]'); await esperar(pg, 450)   # v7.66 · spec 6o.2 b
         await pg.fill('#sSal', '1000000000000000000000')
         await pg.click('#sheetBody [data-action=ing-save]'); await esperar(pg, 700)
-        await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 600)
-        m = await pg.evaluate("""()=>{const o=[...document.querySelectorAll('#view .set-scr .door')].map(b=>{const d=b.querySelector('.dl').getBoundingClientRect(),r=b.getBoundingClientRect();return [b.innerText.replace(/\s+/g,' ').slice(0,24),Math.round(d.width),Math.round(r.height)]});
+        await pg.click('#sheetBody [data-action=sheet-back]'); await esperar(pg, 600); await abrir_grupos(pg)   # v8 fila 24
+        m = await pg.evaluate("""()=>{const o=[...document.querySelectorAll('#view .set-scr .door')].map(b=>{const d=(b.querySelector('.dl')||b).getBoundingClientRect(),r=b.getBoundingClientRect();return [b.innerText.replace(/\s+/g,' ').slice(0,24),Math.round(d.width),Math.round(r.height)]});
           return {filas:o,sw:[document.documentElement.scrollWidth,document.documentElement.clientWidth]}}""")   # spec 6l T4d
         R[f'w{W}'] = m
         R[f'ok_{W}_rotulos_enteros'] = all(f[1] >= 60 for f in m['filas']) and m['sw'][0] <= m['sw'][1] + 1
