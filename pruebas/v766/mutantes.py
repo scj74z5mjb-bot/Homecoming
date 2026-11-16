@@ -75,6 +75,10 @@ MUTANTES = [
      [("shIng(true,'#sAgui');break;", "shIng(false);break;")]),
     ('m24', 't66-guardar', '6o.2 b · «Guardar» de la hoja no guarda el monto',
      [("/* v7.70 · 70-Q11 · una quincena que no vale no guarda nada: se sacude y «Cambiar» sigue */if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}", "/* v7.70 · 70-Q11 · una quincena que no vale no guarda nada: se sacude y «Cambiar» sigue */if(false){const v=num('sSal');if(v>0)S.salary=v;}")]),
+    ('m26', 't66-u6a', '6bu.18 · onbFinish no escribe S.startAt (la clave de la v7.116 que la prueba 13 espera)',
+     [("planDone:false,startAt:okStart(S.startAt)?S.startAt:localISO()", "planDone:false")]),
+    ('m27', 't66-u6a', '6bu.18 · onbFinish escribe S.startAt con la hora (toISOString) y no con localISO',
+     [("planDone:false,startAt:okStart(S.startAt)?S.startAt:localISO()", "planDone:false,startAt:new Date().toISOString()")]),
     ('m25', 't66-u6b', 'U6 · «Atrás» de la bienvenida con onbBack, que ya era otra función (la de S.onbGone): desde la revelación no vuelve (el error que se vio construyendo)',
      [("    case 'onb-back':onbPrev();break;", "    case 'onb-back':onbBack();break;")]),
 ]
