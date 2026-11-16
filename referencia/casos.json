@@ -1,0 +1,1030 @@
+[
+  {
+    "nombre": "una_deuda_colones",
+    "entrada": {
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "presupuesto": "12000",
+      "deudas": [
+        {
+          "id": "unica",
+          "saldo": "100000",
+          "tasa": "18",
+          "minimo": "10000"
+        }
+      ]
+    },
+    "resultado": {
+      "estado": "pagado",
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "meses": [
+        {
+          "mes": 1,
+          "deudas": [
+            {
+              "id": "unica",
+              "saldo_inicial": "100000.00",
+              "interes": "1500.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "2000.00",
+              "pago_aplicado": "12000.00",
+              "saldo_final": "89500.00"
+            }
+          ],
+          "pago_total": "12000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 2,
+          "deudas": [
+            {
+              "id": "unica",
+              "saldo_inicial": "89500.00",
+              "interes": "1342.50",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "2000.00",
+              "pago_aplicado": "12000.00",
+              "saldo_final": "78842.50"
+            }
+          ],
+          "pago_total": "12000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 3,
+          "deudas": [
+            {
+              "id": "unica",
+              "saldo_inicial": "78842.50",
+              "interes": "1182.64",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "2000.00",
+              "pago_aplicado": "12000.00",
+              "saldo_final": "68025.14"
+            }
+          ],
+          "pago_total": "12000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 4,
+          "deudas": [
+            {
+              "id": "unica",
+              "saldo_inicial": "68025.14",
+              "interes": "1020.38",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "2000.00",
+              "pago_aplicado": "12000.00",
+              "saldo_final": "57045.52"
+            }
+          ],
+          "pago_total": "12000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 5,
+          "deudas": [
+            {
+              "id": "unica",
+              "saldo_inicial": "57045.52",
+              "interes": "855.68",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "2000.00",
+              "pago_aplicado": "12000.00",
+              "saldo_final": "45901.20"
+            }
+          ],
+          "pago_total": "12000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 6,
+          "deudas": [
+            {
+              "id": "unica",
+              "saldo_inicial": "45901.20",
+              "interes": "688.52",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "2000.00",
+              "pago_aplicado": "12000.00",
+              "saldo_final": "34589.72"
+            }
+          ],
+          "pago_total": "12000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 7,
+          "deudas": [
+            {
+              "id": "unica",
+              "saldo_inicial": "34589.72",
+              "interes": "518.85",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "2000.00",
+              "pago_aplicado": "12000.00",
+              "saldo_final": "23108.57"
+            }
+          ],
+          "pago_total": "12000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 8,
+          "deudas": [
+            {
+              "id": "unica",
+              "saldo_inicial": "23108.57",
+              "interes": "346.63",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "2000.00",
+              "pago_aplicado": "12000.00",
+              "saldo_final": "11455.20"
+            }
+          ],
+          "pago_total": "12000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 9,
+          "deudas": [
+            {
+              "id": "unica",
+              "saldo_inicial": "11455.20",
+              "interes": "171.83",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "1627.03",
+              "pago_aplicado": "11627.03",
+              "saldo_final": "0.00"
+            }
+          ],
+          "pago_total": "11627.03",
+          "remanente": "372.97"
+        }
+      ],
+      "meses_simulados": 9,
+      "total_meses": 9,
+      "total_intereses": "7627.03",
+      "total_polizas": "0.00",
+      "remanente": "372.97"
+    }
+  },
+  {
+    "nombre": "tasa_cero",
+    "entrada": {
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "presupuesto": "10000",
+      "deudas": [
+        {
+          "id": "sin-interes",
+          "saldo": "50000",
+          "tasa": "0",
+          "minimo": "10000"
+        }
+      ]
+    },
+    "resultado": {
+      "estado": "pagado",
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "meses": [
+        {
+          "mes": 1,
+          "deudas": [
+            {
+              "id": "sin-interes",
+              "saldo_inicial": "50000.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "10000.00",
+              "saldo_final": "40000.00"
+            }
+          ],
+          "pago_total": "10000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 2,
+          "deudas": [
+            {
+              "id": "sin-interes",
+              "saldo_inicial": "40000.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "10000.00",
+              "saldo_final": "30000.00"
+            }
+          ],
+          "pago_total": "10000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 3,
+          "deudas": [
+            {
+              "id": "sin-interes",
+              "saldo_inicial": "30000.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "10000.00",
+              "saldo_final": "20000.00"
+            }
+          ],
+          "pago_total": "10000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 4,
+          "deudas": [
+            {
+              "id": "sin-interes",
+              "saldo_inicial": "20000.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "10000.00",
+              "saldo_final": "10000.00"
+            }
+          ],
+          "pago_total": "10000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 5,
+          "deudas": [
+            {
+              "id": "sin-interes",
+              "saldo_inicial": "10000.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "10000.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "10000.00",
+              "saldo_final": "0.00"
+            }
+          ],
+          "pago_total": "10000.00",
+          "remanente": "0.00"
+        }
+      ],
+      "meses_simulados": 5,
+      "total_meses": 5,
+      "total_intereses": "0.00",
+      "total_polizas": "0.00",
+      "remanente": "0.00"
+    }
+  },
+  {
+    "nombre": "pago_no_alcanza_minimos_redondeados",
+    "entrada": {
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "presupuesto": "10200",
+      "deudas": [
+        {
+          "id": "a",
+          "saldo": "50000",
+          "tasa": "12",
+          "minimo": "10000.25"
+        },
+        {
+          "id": "b",
+          "saldo": "5000",
+          "tasa": "0",
+          "minimo": "200.25"
+        }
+      ]
+    },
+    "resultado": {
+      "estado": "pago_insuficiente",
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "meses": [],
+      "meses_simulados": 0,
+      "total_meses": null,
+      "total_intereses": "0.00",
+      "total_polizas": "0.00",
+      "minimo_requerido": "10202.00",
+      "faltante": "2.00",
+      "remanente": "10200.00"
+    }
+  },
+  {
+    "nombre": "deuda_termina_y_sobra_pasa_en_el_mismo_mes",
+    "entrada": {
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "presupuesto": "2000",
+      "deudas": [
+        {
+          "id": "pequena",
+          "saldo": "1000",
+          "tasa": "12",
+          "minimo": "500"
+        },
+        {
+          "id": "siguiente",
+          "saldo": "2000",
+          "tasa": "0",
+          "minimo": "500"
+        }
+      ]
+    },
+    "resultado": {
+      "estado": "pagado",
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "meses": [
+        {
+          "mes": 1,
+          "deudas": [
+            {
+              "id": "pequena",
+              "saldo_inicial": "1000.00",
+              "interes": "10.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "500.00",
+              "pago_extra": "510.00",
+              "pago_aplicado": "1010.00",
+              "saldo_final": "0.00"
+            },
+            {
+              "id": "siguiente",
+              "saldo_inicial": "2000.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "500.00",
+              "pago_extra": "490.00",
+              "pago_aplicado": "990.00",
+              "saldo_final": "1010.00"
+            }
+          ],
+          "pago_total": "2000.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 2,
+          "deudas": [
+            {
+              "id": "pequena",
+              "saldo_inicial": "0.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "0.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "0.00",
+              "saldo_final": "0.00"
+            },
+            {
+              "id": "siguiente",
+              "saldo_inicial": "1010.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "500.00",
+              "pago_extra": "510.00",
+              "pago_aplicado": "1010.00",
+              "saldo_final": "0.00"
+            }
+          ],
+          "pago_total": "1010.00",
+          "remanente": "990.00"
+        }
+      ],
+      "meses_simulados": 2,
+      "total_meses": 2,
+      "total_intereses": "10.00",
+      "total_polizas": "0.00",
+      "remanente": "990.00"
+    }
+  },
+  {
+    "nombre": "avalancha_desempata_por_saldo_y_lista",
+    "entrada": {
+      "moneda": "CRC",
+      "metodo": "avalanche",
+      "presupuesto": "600",
+      "deudas": [
+        {
+          "id": "barata",
+          "saldo": "600",
+          "tasa": "12",
+          "minimo": "100"
+        },
+        {
+          "id": "cara-menor",
+          "saldo": "300",
+          "tasa": "24",
+          "minimo": "100"
+        },
+        {
+          "id": "cara-mayor",
+          "saldo": "500",
+          "tasa": "24",
+          "minimo": "100"
+        }
+      ]
+    },
+    "resultado": {
+      "estado": "pagado",
+      "moneda": "CRC",
+      "metodo": "avalanche",
+      "meses": [
+        {
+          "mes": 1,
+          "deudas": [
+            {
+              "id": "barata",
+              "saldo_inicial": "600.00",
+              "interes": "6.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "100.00",
+              "saldo_final": "506.00"
+            },
+            {
+              "id": "cara-menor",
+              "saldo_inicial": "300.00",
+              "interes": "6.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.00",
+              "pago_extra": "206.00",
+              "pago_aplicado": "306.00",
+              "saldo_final": "0.00"
+            },
+            {
+              "id": "cara-mayor",
+              "saldo_inicial": "500.00",
+              "interes": "10.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.00",
+              "pago_extra": "94.00",
+              "pago_aplicado": "194.00",
+              "saldo_final": "316.00"
+            }
+          ],
+          "pago_total": "600.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 2,
+          "deudas": [
+            {
+              "id": "barata",
+              "saldo_inicial": "506.00",
+              "interes": "5.06",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.00",
+              "pago_extra": "177.68",
+              "pago_aplicado": "277.68",
+              "saldo_final": "233.38"
+            },
+            {
+              "id": "cara-menor",
+              "saldo_inicial": "0.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "0.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "0.00",
+              "saldo_final": "0.00"
+            },
+            {
+              "id": "cara-mayor",
+              "saldo_inicial": "316.00",
+              "interes": "6.32",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.00",
+              "pago_extra": "222.32",
+              "pago_aplicado": "322.32",
+              "saldo_final": "0.00"
+            }
+          ],
+          "pago_total": "600.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 3,
+          "deudas": [
+            {
+              "id": "barata",
+              "saldo_inicial": "233.38",
+              "interes": "2.33",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.00",
+              "pago_extra": "135.71",
+              "pago_aplicado": "235.71",
+              "saldo_final": "0.00"
+            },
+            {
+              "id": "cara-menor",
+              "saldo_inicial": "0.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "0.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "0.00",
+              "saldo_final": "0.00"
+            },
+            {
+              "id": "cara-mayor",
+              "saldo_inicial": "0.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "0.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "0.00",
+              "saldo_final": "0.00"
+            }
+          ],
+          "pago_total": "235.71",
+          "remanente": "364.29"
+        }
+      ],
+      "meses_simulados": 3,
+      "total_meses": 3,
+      "total_intereses": "35.71",
+      "total_polizas": "0.00",
+      "remanente": "364.29"
+    }
+  },
+  {
+    "nombre": "dolares_con_centimos",
+    "entrada": {
+      "moneda": "USD",
+      "metodo": "snowball",
+      "presupuesto": "150.05",
+      "deudas": [
+        {
+          "id": "dolar",
+          "saldo": "1234.56",
+          "tasa": "18.5",
+          "minimo": "100.10"
+        }
+      ]
+    },
+    "resultado": {
+      "estado": "pagado",
+      "moneda": "USD",
+      "metodo": "snowball",
+      "meses": [
+        {
+          "mes": 1,
+          "deudas": [
+            {
+              "id": "dolar",
+              "saldo_inicial": "1234.56",
+              "interes": "19.03",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.10",
+              "pago_extra": "49.95",
+              "pago_aplicado": "150.05",
+              "saldo_final": "1103.54"
+            }
+          ],
+          "pago_total": "150.05",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 2,
+          "deudas": [
+            {
+              "id": "dolar",
+              "saldo_inicial": "1103.54",
+              "interes": "17.01",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.10",
+              "pago_extra": "49.95",
+              "pago_aplicado": "150.05",
+              "saldo_final": "970.50"
+            }
+          ],
+          "pago_total": "150.05",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 3,
+          "deudas": [
+            {
+              "id": "dolar",
+              "saldo_inicial": "970.50",
+              "interes": "14.96",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.10",
+              "pago_extra": "49.95",
+              "pago_aplicado": "150.05",
+              "saldo_final": "835.41"
+            }
+          ],
+          "pago_total": "150.05",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 4,
+          "deudas": [
+            {
+              "id": "dolar",
+              "saldo_inicial": "835.41",
+              "interes": "12.88",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.10",
+              "pago_extra": "49.95",
+              "pago_aplicado": "150.05",
+              "saldo_final": "698.24"
+            }
+          ],
+          "pago_total": "150.05",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 5,
+          "deudas": [
+            {
+              "id": "dolar",
+              "saldo_inicial": "698.24",
+              "interes": "10.76",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.10",
+              "pago_extra": "49.95",
+              "pago_aplicado": "150.05",
+              "saldo_final": "558.95"
+            }
+          ],
+          "pago_total": "150.05",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 6,
+          "deudas": [
+            {
+              "id": "dolar",
+              "saldo_inicial": "558.95",
+              "interes": "8.62",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.10",
+              "pago_extra": "49.95",
+              "pago_aplicado": "150.05",
+              "saldo_final": "417.52"
+            }
+          ],
+          "pago_total": "150.05",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 7,
+          "deudas": [
+            {
+              "id": "dolar",
+              "saldo_inicial": "417.52",
+              "interes": "6.44",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.10",
+              "pago_extra": "49.95",
+              "pago_aplicado": "150.05",
+              "saldo_final": "273.91"
+            }
+          ],
+          "pago_total": "150.05",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 8,
+          "deudas": [
+            {
+              "id": "dolar",
+              "saldo_inicial": "273.91",
+              "interes": "4.22",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.10",
+              "pago_extra": "49.95",
+              "pago_aplicado": "150.05",
+              "saldo_final": "128.08"
+            }
+          ],
+          "pago_total": "150.05",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 9,
+          "deudas": [
+            {
+              "id": "dolar",
+              "saldo_inicial": "128.08",
+              "interes": "1.97",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.10",
+              "pago_extra": "29.95",
+              "pago_aplicado": "130.05",
+              "saldo_final": "0.00"
+            }
+          ],
+          "pago_total": "130.05",
+          "remanente": "20.00"
+        }
+      ],
+      "meses_simulados": 9,
+      "total_meses": 9,
+      "total_intereses": "95.89",
+      "total_polizas": "0.00",
+      "remanente": "20.00"
+    }
+  },
+  {
+    "nombre": "poliza_primero_y_minimo_con_centimos",
+    "entrada": {
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "presupuesto": "150.25",
+      "deudas": [
+        {
+          "id": "prestamo",
+          "saldo": "200",
+          "tasa": "12",
+          "minimo": "100.45",
+          "poliza": "20.15"
+        }
+      ]
+    },
+    "resultado": {
+      "estado": "pagado",
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "meses": [
+        {
+          "mes": 1,
+          "deudas": [
+            {
+              "id": "prestamo",
+              "saldo_inicial": "200.00",
+              "interes": "2.00",
+              "pago_poliza": "20.15",
+              "pago_minimo": "80.30",
+              "pago_extra": "49.80",
+              "pago_aplicado": "150.25",
+              "saldo_final": "71.90"
+            }
+          ],
+          "pago_total": "150.25",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 2,
+          "deudas": [
+            {
+              "id": "prestamo",
+              "saldo_inicial": "71.90",
+              "interes": "0.72",
+              "pago_poliza": "20.15",
+              "pago_minimo": "72.62",
+              "pago_extra": "0.00",
+              "pago_aplicado": "92.77",
+              "saldo_final": "0.00"
+            }
+          ],
+          "pago_total": "92.77",
+          "remanente": "57.48"
+        }
+      ],
+      "meses_simulados": 2,
+      "total_meses": 2,
+      "total_intereses": "2.72",
+      "total_polizas": "40.30",
+      "remanente": "57.48"
+    }
+  },
+  {
+    "nombre": "compras_a_cuotas_no_reciben_lo_de_mas",
+    "entrada": {
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "presupuesto": "500",
+      "deudas": [
+        {
+          "id": "cuota-a",
+          "saldo": "120",
+          "tasa": "0",
+          "minimo": "50",
+          "compra_a_cuotas": true
+        },
+        {
+          "id": "cuota-b",
+          "saldo": "200",
+          "tasa": "0",
+          "minimo": "100",
+          "compra_a_cuotas": true
+        }
+      ]
+    },
+    "resultado": {
+      "estado": "pagado",
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "meses": [
+        {
+          "mes": 1,
+          "deudas": [
+            {
+              "id": "cuota-a",
+              "saldo_inicial": "120.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "50.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "50.00",
+              "saldo_final": "70.00"
+            },
+            {
+              "id": "cuota-b",
+              "saldo_inicial": "200.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "100.00",
+              "saldo_final": "100.00"
+            }
+          ],
+          "pago_total": "150.00",
+          "remanente": "350.00"
+        },
+        {
+          "mes": 2,
+          "deudas": [
+            {
+              "id": "cuota-a",
+              "saldo_inicial": "70.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "50.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "50.00",
+              "saldo_final": "20.00"
+            },
+            {
+              "id": "cuota-b",
+              "saldo_inicial": "100.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "100.00",
+              "saldo_final": "0.00"
+            }
+          ],
+          "pago_total": "150.00",
+          "remanente": "350.00"
+        },
+        {
+          "mes": 3,
+          "deudas": [
+            {
+              "id": "cuota-a",
+              "saldo_inicial": "20.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "20.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "20.00",
+              "saldo_final": "0.00"
+            },
+            {
+              "id": "cuota-b",
+              "saldo_inicial": "0.00",
+              "interes": "0.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "0.00",
+              "pago_extra": "0.00",
+              "pago_aplicado": "0.00",
+              "saldo_final": "0.00"
+            }
+          ],
+          "pago_total": "20.00",
+          "remanente": "480.00"
+        }
+      ],
+      "meses_simulados": 3,
+      "total_meses": 3,
+      "total_intereses": "0.00",
+      "total_polizas": "0.00",
+      "remanente": "480.00"
+    }
+  },
+  {
+    "nombre": "pago_igual_a_intereses_no_termina",
+    "entrada": {
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "presupuesto": "200",
+      "deudas": [
+        {
+          "id": "estancada",
+          "saldo": "10000",
+          "tasa": "24",
+          "minimo": "100"
+        }
+      ]
+    },
+    "resultado": {
+      "estado": "no_termina",
+      "moneda": "CRC",
+      "metodo": "snowball",
+      "meses": [
+        {
+          "mes": 1,
+          "deudas": [
+            {
+              "id": "estancada",
+              "saldo_inicial": "10000.00",
+              "interes": "200.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.00",
+              "pago_extra": "100.00",
+              "pago_aplicado": "200.00",
+              "saldo_final": "10000.00"
+            }
+          ],
+          "pago_total": "200.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 2,
+          "deudas": [
+            {
+              "id": "estancada",
+              "saldo_inicial": "10000.00",
+              "interes": "200.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.00",
+              "pago_extra": "100.00",
+              "pago_aplicado": "200.00",
+              "saldo_final": "10000.00"
+            }
+          ],
+          "pago_total": "200.00",
+          "remanente": "0.00"
+        },
+        {
+          "mes": 3,
+          "deudas": [
+            {
+              "id": "estancada",
+              "saldo_inicial": "10000.00",
+              "interes": "200.00",
+              "pago_poliza": "0.00",
+              "pago_minimo": "100.00",
+              "pago_extra": "100.00",
+              "pago_aplicado": "200.00",
+              "saldo_final": "10000.00"
+            }
+          ],
+          "pago_total": "200.00",
+          "remanente": "0.00"
+        }
+      ],
+      "meses_simulados": 3,
+      "total_meses": null,
+      "total_intereses": "600.00",
+      "total_polizas": "0.00",
+      "remanente": "0.00"
+    }
+  },
+  {
+    "nombre": "sin_deudas",
+    "entrada": {
+      "moneda": "USD",
+      "metodo": "avalanche",
+      "presupuesto": "1000",
+      "deudas": []
+    },
+    "resultado": {
+      "estado": "pagado",
+      "moneda": "USD",
+      "metodo": "avalanche",
+      "meses": [],
+      "meses_simulados": 0,
+      "total_meses": 0,
+      "total_intereses": "0.00",
+      "total_polizas": "0.00",
+      "remanente": "0.00"
+    }
+  }
+]
