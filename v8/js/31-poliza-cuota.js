@@ -4,15 +4,18 @@
    hoja de la deuda (debtSave). El foco va al campo de la póliza. Se quitan los dos recortes (wizRead: d.ins=Math.min(d.ins,d.min); debtSave:
    Math.min(o.min, …)). Reemplaza el aviso gris del recorte (K108, prov_recorte), que se fue.
    · Vale cuando la persona cambió la póliza o la cuota (o el tipo, en la hoja): bajar la cuota por debajo de la póliza guardada también avisa.
-   · Póliza 0 o vacía: como siempre. Los errores que ya existen salen primero.
+   · Póliza 0 o vacía: como siempre. En Armá tu plan los errores que ya existen salen primero; en la hoja de la deuda la capa revisa la póliza antes
+     que la base, pero la base de la v8 solo tiene ahí errores de compras a cuotas, así que el resultado es el de la v7.116 (Revisión, 16 nov).
    · Lo guardado no se toca (6bu.10): guardar sin tocar la póliza ni la cuota deja la póliza que ya estaba, aunque sea ≥ cuota.
    · Sin cifra nueva: «Ya pagué» (pIns) y el motor no cambian.
-   Con la base unida a la v7.116 (que ya trae ins_bad) esta capa no hace nada. window.__v8PolizaCuota = false la apaga (solo pruebas). */
+   Inglés: «Insurance must be less than the installment.» (Wil 16 nov 21:31:36Z, «Sí, con installment»; 6bu.11 decía «payment»).
+   Con la base unida a la v7.116 (que ya trae ins_bad) la capa no cambia cómo se guarda: solo deja ese inglés. window.__v8PolizaCuota = false la apaga (solo pruebas). */
 (function () {
   if (typeof wizRead !== 'function' || typeof debtSave !== 'function' || typeof wizErr !== 'function' || typeof edited !== 'function' || typeof save !== 'function') return;
-  try { if (I18N.es.ins_bad) return; } catch (e) { return; }
+  const EN_INS = 'Insurance must be less than the installment.';
+  try { if (I18N.es.ins_bad) { I18N.en.ins_bad = EN_INS; return; } } catch (e) { return; }
   Object.assign(I18N.es, { ins_bad: 'La póliza tiene que ser menos que la cuota.' });
-  Object.assign(I18N.en, { ins_bad: 'Insurance must be less than the payment.' });
+  Object.assign(I18N.en, { ins_bad: EN_INS });
   const on = () => window.__v8PolizaCuota !== false;
   const el = id => document.getElementById(id);
   // como chg() de la v7.116: lo cambió la persona (un dato que wizFill puso con keepV y sigue igual no cuenta)

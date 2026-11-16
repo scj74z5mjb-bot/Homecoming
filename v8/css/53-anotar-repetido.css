@@ -1,0 +1,6 @@
+/* spec 6v8.1 fila 37 d (PASE fila 37, Wil 16 nov 21:31:28Z, «Como fila»): en Progreso, sin lo básico anotado, «Anotar lo básico» deja de ser
+   un botón y es una fila más, pegada encima de «Agregué» y «Usé», con su misma forma (01-corredor.css, «filas de acción»).
+   La clase html.v8-fila37 la pone 53-anotar-repetido.js; sin ella (window.__v8AnotarRepetido=false) queda el botón de antes. */
+html.v8-fila37 #view .cr-hoja #fundTop>.btn[data-action="ess"]{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:52px;margin:16px 0 0!important;padding:14px 0;border:0;border-top:1px solid var(--cr-hair);border-radius:0;background:none;color:var(--cr-indigo);font:600 17px/24px var(--cr-ui);text-align:left;box-shadow:none}
+html.v8-fila37 #view .cr-hoja #fundTop>.btn[data-action="ess"]::after{content:"›";content:"›"/"";color:var(--cr-muted);font-weight:400;font-size:20px}
+html.v8-fila37 #view .cr-hoja #fundTop>.btn[data-action="ess"]+#fundBtns{margin-top:0}
