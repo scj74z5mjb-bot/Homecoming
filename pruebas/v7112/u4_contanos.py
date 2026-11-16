@@ -17,7 +17,8 @@ Casos (SOLO=1,4,numero corre esos; un SOLO que no nombra ningún caso, o que nom
           homecoming.test y beta.homecoming.test; su acción no abre nada. Control en la misma corrida: con BETA=true la fila sí está en las tres
           direcciones (también en la que parece `main`). Así se rompe si la fila se decide por la dirección.
   3       La versión que se ve en la línea técnica es la de `CACHE` en sw.js (homecoming-v7.112 → «Homecoming 7.112 · …»).
-  4       «Quitar esta línea» esconde la frase, la línea y el botón; la URL (y lo copiado) va sin la línea; al abrir la hoja otra vez, vuelve.
+  4       Desde la v8 (spec 6v8.22, Wil 14 nov): no hay «Quitar esta línea»; la frase y la línea se ven, y la URL y lo copiado llevan la línea
+          (también si algo llama a fbOffNow()); al abrir la hoja otra vez, sigue. Antes (v7.112) probaba que el botón la quitaba.
   5       El borrador: se guarda en `homecoming.v7.proto.fb` con cada letra, fuera de S y del archivo de respaldo; sobrevive a recargar; se borra
           al tocar «Abrir WhatsApp» y al copiar (lo escrito sigue en el cuadro; si se vuelve a escribir, se guarda otra vez); «Borrar todo» lo
           borra. Vacío (solo espacios): ni WhatsApp ni portapapeles, sacude el cuadro y avisa fb_empty.
@@ -26,7 +27,7 @@ Casos (SOLO=1,4,numero corre esos; un SOLO que no nombra ningún caso, o que nom
           NAVEGADOR=webkit corre solo este caso en WebKit de Playwright. Ahí corta en 1.000 (letra y Enter) pero no sacude, tampoco el
           control (#sName), y no pega (no tiene el permiso del portapapeles): sale en rojo, y se sabe (7 nov). No dice nada del iPhone.
   7       La fila y la hoja caben a 320×568, 360×640 y 390×844, de día y de noche, en ES y EN: nada fuera de la pantalla ni cortado, cada botón
-          se puede tocar (lo de encima es él mismo), la fila de última debajo de «Más», el orden de la hoja como dice la nota, la línea en gris
+          se puede tocar (lo de encima es él mismo), sin «Quitar esta línea» (6v8.22), la fila de última debajo de «Más», el orden de la hoja como dice la nota, la línea en gris
           (--muted) y con el tamaño y el tema de esa corrida.
   8       Paridad ES/EN: las 14 claves fb_* de la tabla del spec, con su texto exacto en los dos idiomas, y todas las claves de I18N en los dos.
   numero  El número de la URL armada (whatsapp:// phone= y la ruta de wa.me) es el `PHONE` de app/encuesta.html. Nunca se imprime.
@@ -49,7 +50,7 @@ Uso (desde pruebas/):  export CHROME=/opt/pw-browsers/chromium-1243/chrome-linux
   python v7112/u4_contanos.py                       (la app de ../app)
   U4_HTML=/ruta/index.html python v7112/u4_contanos.py    (otra versión; sw.js se toma de la misma carpeta si está, o U4_SW=/ruta/sw.js)
   U4_MAIN=/ruta/index.html                          (lo que va a main, para el caso 2; si no, la copia con BETA=false)
-  SOLO=1,numero  ·  NAVEGADOR=webkit SOLO=6  ·  FONTCONFIG_FILE=$PWD/letra-angosta.conf
+  SOLO=1,numero  ·  NAVEGADOR=webkit SOLO=6  ·  FONTCONFIG_FILE=$PWD/letra-angosta.conf  ·  SABOTAJE=1 SOLO=4,7 (capa 28 apagada: tienen que fallar)
 Imprime un JSON por caso (ok_* tienen que ser verdaderos; info_* es lo que se vio, con los números largos tapados) y termina con assert.
 No comprobado: iPhone (SF Pro, Safari, la app instalada), Android, que WhatsApp abra de verdad.
 """
@@ -246,6 +247,8 @@ class Pag:
     def abrir_app(self):
         self.pg.goto(self.base + '/index.html')
         self.pg.wait_for_function("()=>{const v=document.getElementById('view');return v&&v.children.length>0}")
+        if os.environ.get('SABOTAJE') == '1':   # apaga la capa 28 de la v8 (spec 6v8.22): los casos 4 y 7 tienen que fallar
+            self.pg.evaluate("()=>{window.__v8LineaFija=false}")
         self.pg.wait_for_timeout(500)
         sk = self.pg.locator('#tourSkip')
         if sk.count() and sk.first.is_visible():
@@ -522,24 +525,31 @@ def caso_3(b, port):
 
 # ---------------------------------------------------------------- caso 4
 def caso_4(b, port):
+    """Spec 6v8.22 (Wil, 14 nov 16:38:41Z, «Sí, así»): ya no hay «Quitar esta línea» (fb_auto_off). La línea va siempre con el mensaje,
+    copiado y en la URL, aunque algo llame a fbOffNow() (lo que hacía el botón). El aviso fb_auto y la línea se ven. Antes (v7.112) este
+    caso probaba que el botón la quitaba; esa regla cambió. SABOTAJE=1 apaga la capa 28 (window.__v8LineaFija=false) y tiene que fallar."""
     R = {}
     MSG = 'No sé qué es la línea'
     p = Pag(b, port); p.contanos()
-    ok(R, 'antes_se_ve_la_frase_y_la_linea', p.linea() is not None and tx('fb_auto', 'es') in p.ev("()=>__U.N(document.getElementById('sheetBody').innerText)"))
-    p.escribir(MSG); p.tocar('fb_auto_off'); p.pg.wait_for_timeout(200)
+    vis = p.linea()
+    ok(R, 'antes_se_ve_la_frase_y_la_linea', vis is not None and tx('fb_auto', 'es') in p.ev("()=>__U.N(document.getElementById('sheetBody').innerText)"), vis)
+    ok(R, 'sin_boton_quitar_esta_linea', p.ev("(x)=>!__U.boton(x)&&!document.querySelector('#sheetBody [data-action=\"fb-off\"]')", tx('fb_auto_off', 'es')))
+    p.escribir(MSG)
+    p.ev("()=>{try{fbOffNow()}catch(e){}}"); p.pg.wait_for_timeout(200)   # lo que hacía el botón: ya no quita nada
     t = p.ev("()=>__U.N(document.getElementById('sheetBody').innerText)")
-    ok(R, 'esconde_frase_linea_y_boton', p.linea() is None and tx('fb_auto', 'es') not in t and p.ev("(x)=>!__U.boton(x)", tx('fb_auto_off', 'es')), t[-160:])
+    ok(R, 'sigue_la_frase_y_la_linea', p.linea() == vis and vis is not None and tx('fb_auto', 'es') in t, t[-160:])
+    esperado = MSG + '\n\n' + (vis or '')
     p.tocar('fb_copy'); p.pg.wait_for_timeout(400)
     cp = p.ev("()=>navigator.clipboard.readText()") if p.perm else None
-    ok(R, 'copiado_sin_la_linea', cp == MSG, tapar(cp))
+    ok(R, 'copiado_con_la_linea', cp == esperado, tapar({'va': cp, 'esperado': esperado}))
     n0 = len(p.urls)
     p.ev("(t)=>{__U.boton(t).click();window.dispatchEvent(new Event('blur'));}", tx('fb_wa', 'es')); p.pg.wait_for_timeout(600)
     wa, _ = p.enviado(n0)
     _, txt, _ = texto_de(wa[1] if wa else None)
-    ok(R, 'url_sin_la_linea', wa is not None and txt == MSG, tapar(txt))
-    # al abrir la hoja otra vez, vuelve
+    ok(R, 'url_con_la_linea', wa is not None and txt == esperado, tapar({'va': txt, 'esperado': esperado}))
+    # al abrir la hoja otra vez, sigue
     p.pestana(); p.contanos()
-    ok(R, 'vuelve_al_abrir_otra_vez', p.linea() is not None)
+    ok(R, 'esta_al_abrir_otra_vez', p.linea() is not None)
     sin_errores(R, [p]); p.cerrar()
     return R
 
@@ -723,10 +733,11 @@ def caso_7(b, port):
                     malos[c + '_hoja'] = 'no abre'; ok(R, c + '_hoja', False); continue
                 h = p.ev("""(T)=>{const B=document.getElementById('sheetBody'),S=document.getElementById('sheet');const sr=S.getBoundingClientRect();
                   const L=Math.max(0,sr.left),Rr=Math.min(innerWidth,sr.right);const out={fuera:__U.fuera(B,L,Rr),doc:document.documentElement.scrollWidth,btn:{}};
-                  for(const k of ['fb_auto_off','fb_wa','fb_copy','ob_back']){const b=__U.boton(T[k]);out.btn[k]=b?__U.tocable(b):null;}
+                  for(const k of ['fb_wa','fb_copy','ob_back']){const b=__U.boton(T[k]);out.btn[k]=b?__U.tocable(b):null;}
+                  out.sin_quitar=!__U.boton(T.fb_auto_off)&&!B.querySelector('[data-action="fb-off"]');
                   const ta=B.querySelector('textarea');out.ta=ta?__U.tocable(ta):null;
                   const h3=B.querySelector('h3');out.h3=h3?__U.N(h3.innerText):null;
-                  const seq=[];const want=[T.fb_h,T.fb_q,'TEXTAREA',T.fb_hint,T.fb_auto,'LINEA',T.fb_auto_off,T.fb_wa,T.fb_copy,T.ob_back];
+                  const seq=[];const want=[T.fb_h,T.fb_q,'TEXTAREA',T.fb_hint,T.fb_auto,'LINEA',T.fb_wa,T.fb_copy,T.ob_back];
                   for(const e of B.querySelectorAll('*')){if(!__U.vis(e))continue;const t=e.tagName==='TEXTAREA'?'TEXTAREA':(/^Homecoming /.test(__U.N(e.innerText))&&!e.children.length?'LINEA':__U.N(e.innerText));
                     if(want.includes(t)&&(e.tagName==='TEXTAREA'||!Array.from(e.children).some(x=>__U.N(x.innerText)===t))&&seq[seq.length-1]!==t)seq.push(t);}
                   out.orden=JSON.stringify(seq)===JSON.stringify(want)?true:seq;
@@ -735,7 +746,7 @@ def caso_7(b, port):
                   out.normal=sr.top>2;return out;}""",
                           {**{k: tx(k, lang) for k in TX}, 'ob_back': p.ev("(l)=>I18N[l].ob_back", lang)})
                 rx = linea_esperada(lang, W, H, tema == 'dark')
-                bien_h = (not h['fuera'] and h['doc'] <= W and all(v and v['dentro'] and v['encima'] for v in h['btn'].values()) and h['ta'] and h['ta']['dentro']
+                bien_h = (not h['fuera'] and h['doc'] <= W and all(v and v['dentro'] and v['encima'] for v in h['btn'].values()) and h['sin_quitar'] and h['ta'] and h['ta']['dentro']
                           and h['h3'] == tx('fb_h', lang) and h['orden'] is True and h['linea'] and rx.match(h['linea']) and h['gris'] and h['normal'])
                 ok(R, c + '_hoja', bien_h)
                 if not bien_h:

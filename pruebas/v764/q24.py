@@ -13,7 +13,11 @@ Qué mide:
     de la tabla del spec, de día y de noche; cualquier otro valor sigue fallando;
   - regla 3: sw.js trae «homecoming-v7.64»;
   - letra y toques, en Hoy, Deudas, Tu plata y Progreso a 320 y 390 con EST: todo texto visible de la pantalla (#view, sin encabezado ni
-    pestañas) mide 14 px o más, y todo botón o enlace visible mide 44 × 44 o más (se listan los que no).
+    pestañas) mide 14 px o más, y todo botón o enlace visible mide 44 × 44 o más (se listan los que no). Desde la v8 (PASE-V8 fila 1, su sistema
+    de letra 68 · 28 · 20 · 17 · 15 · 13 · 12) debajo de 14 px valen solo 12 y 13 px exactos;
+  - v8: los tokens de la v7 que cambian y los colores nuevos tienen que ser los de la maqueta aprobada (raiz_v8_maqueta.json) o los de un voto
+    posterior (--cr-num, fila 26; --fl-vidrio de día, 6v8.17). Sabotajes que tienen que fallar (V764_INIT): v764/sabotaje_q24_1.js (un token de la
+    maqueta equivocado), _2.js (un color nuevo sin voto), _3.js (letra de 12,5 px), _4.js (un token de la maqueta con otro valor).
 Control: con el nombre «<b>BAC</b>», el texto se encuentra en Hoy; el CSSOM trae tokens de :root; sw.js se baja.
 Con la v7.63 falla: sw.js dice homecoming-v7.63. «(?<», :root y el esc de lo que existe ya pasan en la v7.63. Con la v7.113 falla: Deudas abre en
 carrusel (no en la lista), los --ring-1 a --ring-6 tienen los tonos de antes, faltan --ring-7 a --ring-12 y sw.js dice homecoming-v7.113.
@@ -21,11 +25,14 @@ carrusel (no en la lista), los --ring-1 a --ring-6 tienen los tonos de antes, fa
 Supuestos: un carrusel sería algo con overflow-x auto o scroll, más ancho por dentro, con el nombre de una deuda, dentro de #view en Deudas; los toques se miden con
 el rectángulo del botón (sin contar el relleno invisible que un botón pueda tener alrededor); un texto oculto para lector (clip 1 px) no cuenta.
 """
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v764 import (AQUI, BASE, EST, a_pestana, abierta, cerrar_hoja, deuda, esperar, js, leer_lista, solo_este, t, tocar_marcado)  # noqa: E402
 
 MALO_IMG = '<img src=x onerror="window.__q24=1">Visa'
+# v8 (PASE-V8 fila 1, Wil 12 nov 05:08:51Z; SISTEMA.md de la maqueta: letra 68 · 28 · 20 · 17 · 15 · 13 · 12): los rótulos van en 12 y lo chico en 13.
+# Debajo de 14 solo valen esos dos tamaños exactos; 12,5, 11 o menos siguen fallando. Se informa cuántos hay (info_…_v8_12_13).
+V8_CHICAS = [12, 13]
 MALO_B = '<b>BAC</b>'
 
 RAIZ_JS = r"""
@@ -38,12 +45,13 @@ const [b,img]=arg;const malos=[...document.querySelectorAll('img')].filter(i=>i.
 return {xss:window.__q24===1,malos,b_como_texto:busca(raiz(),b,'contiene').length>0,img_como_texto:busca(raiz(),'onerror','contiene').length>0}"""
 
 MEDIR_JS = r"""
-const V=view();const chicos=[],toques=[];
+const V=view();const chicos=[],toques=[],v8chicas=[];const V8_CHICAS=arg||[];
 for(const e of V.querySelectorAll('*')){if(fueraDeVista(e)||!vis(e))continue;const q=getComputedStyle(e);
   if(q.clip==='rect(0px, 0px, 0px, 0px)'||(e.getBoundingClientRect().width<=1&&e.getBoundingClientRect().height<=1))continue;
-  const own=[...e.childNodes].some(c=>c.nodeType===3&&c.textContent.trim());if(own&&parseFloat(q.fontSize)<13.95)chicos.push(n(e.textContent).slice(0,30)+' '+q.fontSize);
+  const own=[...e.childNodes].some(c=>c.nodeType===3&&c.textContent.trim());const fs=parseFloat(q.fontSize);
+  if(own&&fs<13.95){if(V8_CHICAS.includes(fs))v8chicas.push(n(e.textContent).slice(0,30)+' '+q.fontSize);else chicos.push(n(e.textContent).slice(0,30)+' '+q.fontSize);}
   if(e.matches('button,a[href],[role=button],input,select')){const r=e.getBoundingClientRect();if(r.width<43.5||r.height<43.5)toques.push(n(e.textContent||e.getAttribute('aria-label')||e.tagName).slice(0,30)+' '+Math.round(r.width)+'×'+Math.round(r.height))}}
-return {chicos:chicos.slice(0,25),n_chicos:chicos.length,toques:toques.slice(0,25),n_toques:toques.length}"""
+return {chicos:chicos.slice(0,25),n_chicos:chicos.length,toques:toques.slice(0,25),n_toques:toques.length,v8_12_13:v8chicas.slice(0,6),n_v8_12_13:v8chicas.length}"""
 
 
 def est_malo(**k):
@@ -107,7 +115,19 @@ async def caso(nueva):
         APROBADOS[f' :root --ring-{i}'] = noche
         APROBADOS[f' :root[data-theme="light"], :root.light --ring-{i}'] = dia
     R['ok_control_aprobado_existe'] = all(p in base for p in APROBADOS)
-    cambiados = {p: [v, raiz.get(p)] for p, v in base.items() if raiz.get(p) != APROBADOS.get(p, v)}
+    # v8 (PASE-V8 fila 1, «Vidrio completo, con crema», Wil 12 nov 05:08:51Z): los tokens de la v7 pasan a apuntar a los de la maqueta (--ink: var(--cr-hoja)…)
+    # y entran los --cr-* y --vd-*. Se comparan con la MAQUETA aprobada (raiz_v8_maqueta.json, sacado de sus .css con raiz_v8_maqueta.py), no con la app.
+    # Después de la maqueta, con su voto: --cr-num sin Bricolage (PASE fila 26, spec 6v8.1 fila 26) y el vidrio de la bienvenida de día a .09 (spec 6v8.17,
+    # Wil 14 nov 16:14:51Z). Cualquier otro valor, de un token de la v7 o de un color nuevo, sigue fallando.
+    MAQ = json.load(open(os.path.join(AQUI, 'raiz_v8_maqueta.json'), encoding='utf-8'))['tokens']
+    V8_APROBADOS = {':root--cr-num': "'PJS v8',-apple-system,BlinkMacSystemFont,sans-serif",
+                    ':root.lightbody.onb-barrio,:root[data-theme="light"]body.onb-barrio--fl-vidrio': 'rgba(255,255,255,.09)'}
+    K = lambda p: re.sub(r'\s+', '', p)
+    def v8_ok(p, v):
+        k = K(p)
+        return v is not None and K(v) == K(V8_APROBADOS[k] if k in V8_APROBADOS else MAQ.get(k, '\0'))
+    R['ok_control_maqueta_v8'] = len(MAQ) > 80 and K(MAQ.get(':root--ink', '')) == 'var(--cr-hoja)'
+    cambiados = {p: [v, raiz.get(p)] for p, v in base.items() if raiz.get(p) != APROBADOS.get(p, v) and not v8_ok(p, raiz.get(p))}
     nuevos = {p: v for p, v in raiz.items() if p not in base}
     # v7.80 (spec 6u D4, paleta C; Wilmer 28 oct 06:42:29Z con Diseño): los cinco colores de los grupos del PRO, de noche en :root y de día en
     # :root[data-theme="light"]. Son los únicos colores nuevos aprobados; cualquier otro, o uno de estos con otro valor, sigue fallando.
@@ -122,7 +142,9 @@ async def caso(nueva):
         NUEVOS_APROBADOS[f' :root --ring-{i}'] = noche
         NUEVOS_APROBADOS[f' :root[data-theme="light"], :root.light --ring-{i}'] = dia
     R['ok_anillo_12_colores_del_spec'] = all(raiz.get(p) == v for p, v in list(APROBADOS.items()) + list(NUEVOS_APROBADOS.items()) if '--ring-' in p)
-    color = {p: v for p, v in nuevos.items() if (v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')) and NUEVOS_APROBADOS.get(p) != v}
+    color = {p: v for p, v in nuevos.items() if (v.startswith('#') or v.startswith('rgb') or v.startswith('hsl') or v.startswith('color(')) and NUEVOS_APROBADOS.get(p) != v
+             and not v8_ok(p, v)}
+    R['info_raiz_v8_igual_a_la_maqueta'] = sum(1 for p, v in nuevos.items() if v8_ok(p, v)) + sum(1 for p in base if v8_ok(p, raiz.get(p)))
     # v7.98 (spec 6av = 6p, 1 A; Wilmer 20 oct 21:39:29Z): --calle, el color de la calle del arte, va solo en la bienvenida (regla body.onb-barrio; la de día empieza
     # con :root.light). Solo con sus dos valores (#C7DFF7 de día, #323D5B de noche); se informa y no cuenta. Otro valor u otro lugar sigue fallando.
     R['info_raiz_calle_v798'] = {p: v for p, v in color.items() if 'body.onb-barrio' in p and p.endswith(' --calle') and v in ('#C7DFF7', '#323D5B')}
@@ -141,7 +163,7 @@ async def caso(nueva):
             ctx, pg, errs = await nueva(W=W, H=H, est=EST(theme=tema))
             for tb in ('today', 'debts', 'savings', 'progress'):
                 await a_pestana(pg, tb)
-                m = await pg.evaluate(js(MEDIR_JS))
+                m = await pg.evaluate(js(MEDIR_JS), V8_CHICAS)
                 R[f'info_{k}_{tb}'] = m
                 R[f'ok_{k}_{tb}_letra_14_o_mas'] = m['n_chicos'] == 0
                 R[f'ok_{k}_{tb}_toques_44'] = m['n_toques'] == 0
