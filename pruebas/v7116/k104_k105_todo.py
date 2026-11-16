@@ -24,23 +24,33 @@ Estados (lo de Revisión, más dos):
   cent   céntimos: el ejemplo de 6bu.9 (₡100,000 y ₡200,000 al 10 %, ₡300,001 al 7 %) con un pago del 2 nov de ₡10,000.50 (₡833.33 de interés)
          a la primera y ₡25,000.25 pagados a una deuda quitada.
   centc  control: el ejemplo de 6bu.9 sin pagos; lo que se debe es ₡604,252.
+  n2     116-Q57: el escenario i=104 de bu_todo t16 (semilla 7116), con nombres propios: avalancha, Préstamo del banco ₡1,511,506.50 al 51.51 %
+         con póliza ₡2,350.50, una compra a cuotas en su última cuota (₡14,996.50) y Tarjeta Roja ₡1,869,128.50 al 51.51 % con un pago del 2 nov
+         de ₡18,691.29 y ₡81,466.90 de interés anotado (más que el pago). Ahí «Terminás» puede decir «este mes» con una fila que no queda en cero.
+  u57    116-Q57: el i=57 de bu_todo t16: un préstamo de ₡2,257,146 al 36.48 % (cuota ₡112,857.30, póliza ₡5,000) con su pago del 2 nov.
 
-Casos: <estado>_<lugar> (21). Las claves:
+Casos: <estado>_<lugar> (27). Las claves:
   ok_control_con_5M_dice_este_mes    Tu plan, el paso 5 y las filas dicen «este mes» con lo guardado (pasa con la v7.115, que guarda ₡5,056,000;
                                      falla con 09759673 en H1, H2 y h12).
   ok_control_si_avisa_es_este_mes    si salió el aviso, lo de arriba se cumple (pasa con la v7.115, que no avisa).
+  ok_control_si_avisa_cada_fila_queda_en_cero_116Q57   si salió el aviso, toda fila no quitada de «Cuánto va» queda en cero (clears), está
+                                     pagada o no tiene saldo (116-Q57, commit edeccd52).
   ok_control_menos_1_sin_aviso       con lo guardado − ₡1 en el mismo lugar no sale el aviso.
   ok_aviso_sale                      con ₡5,000,000 de más sale el aviso (6bu.9; falla con la v7.115).
-  ok_monto_minimo                    con lo guardado − ₡1, Tu plan ya no dice «Terminás todo este mes.» y el paso 5 no dice «este mes» (falla con la
+  ok_monto_minimo                    con lo guardado − ₡1, Tu plan ya no dice «Terminás todo este mes.» o alguna fila ya no queda en cero
+                                     (116-Q57: lo más chico que cumple las dos cosas; antes pedía también que el paso 5 cambiara) (falla con la
                                      v7.115, que no recorta; falla con un mutante que guarda ₡1 de más).
   ok_monto_del_spec                  en h1c, h2, h2c y centc, lo guardado es la cifra del spec (₡1,151,400, ₡152,000, ₡102,000, ₡604,252).
 
-Medido el 16 nov (Chromium, reloj fijo):
-  · cc466824 (app de 09759673): fallan h1_paso2, h1_paso5, los tres de h2, los tres de h12 y los tres de cent (los control_ de este mes, y en h2
-    ok_monto_del_spec: guarda ₡102,000); h1_bAmt pasa (en «Cuánto pago al mes» H1 ya guardaba ₡1,151,400). Los controles h1c, h2c y centc pasan.
-  · v7.115 (a6787f8f): todos los ok_control_ pasan; fallan solo ok_aviso_sale, ok_monto_minimo y ok_monto_del_spec (no avisa ni recorta).
-  · mutante que guarda ₡1 de más en «Cuánto pago al mes»: fallan los siete _bAmt (ok_monto_minimo, ok_control_menos_1_sin_aviso y, donde hay
-    cifra, ok_monto_del_spec).
+Medido el 16 nov (Chromium, reloj fijo), con 116-Q57 (27 casos):
+  · cc466824/edeccd52 (app de 09759673): fallan h1_paso2, h1_paso5, los tres de h2, h12 y cent, y n2 y u57 en el paso 2 y el paso 5 (los
+    control_ de «este mes» y de las filas; en h2 también ok_monto_del_spec, guarda ₡102,000). Pasan h1_bAmt, n2_bAmt, u57_bAmt y los controles
+    h1c, h2c y centc.
+  · la opción A del constructor (pide solo «Terminás este mes», sin las filas): pasan los 21 de antes y fallan los 6 de n2 y u57 (control_ de
+    las filas y de «este mes»: en n2 y u57, con lo guardado, una fila no queda en cero).
+  · la opción B del constructor (también las filas; index_B.html, todavía no está en origin/proto/v7116): pasan los 27.
+  · v7.115 (a6787f8f): pasan todos los ok_control_; fallan solo ok_aviso_sale, ok_monto_minimo y ok_monto_del_spec (no avisa ni recorta).
+  · mutante que guarda ₡1 de más en «Cuánto pago al mes»: fallan los nueve _bAmt (ok_monto_minimo y ok_control_menos_1_sin_aviso).
 
 Uso (desde pruebas/):  CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python v7116/k104_k105_todo.py   (APPDIR=copia; SOLO=h1_paso2)
 Solo Chromium; no comprobado en iPhone.
@@ -82,6 +92,14 @@ def estados():
         'cent': (C.estado(ce_p, [C.pago('p1', 'c1', '2026-11-02', 10000.50, interest=833.33),
                                  C.pago('q1', 'gone1', '2026-11-04', 25000.25, interest=0, name='Tarjeta Vieja')], budget=50000, salary=1500000), None),
         'centc': (C.estado(ce, [], budget=50000, salary=1500000), 604252),
+        # 116-Q57: el i=104 de bu_todo t16 (semilla 7116), con nombres propios: interés anotado (₡81,466.90) mayor que el pago (₡18,691.29)
+        'n2': (C.estado([C.deuda('d0', 'Préstamo del banco', 'loan', 1511506.5, 15115.07, 13, apr=51.51, ins=2350.5),
+                         C.deuda('d1', 'Compra de la refri', 'cuotas', 14996.5, 14996.5, 18, apr=0),
+                         C.deuda('d2', 'Tarjeta Roja', 'card', 1869128.5, 18691.29, 5, apr=51.51)],
+                        [C.pago('p2', 'd2', '2026-11-02', 18691.29, interest=81466.9)], budget=300000, salary=3000000, method='avalanche'), None),   # en t16 el pago era mínimos + ₡1,000; con eso Armá tu plan no pasa del paso 2 y no se llega a la fila del paso 5
+        # 116-Q57: el i=57 de bu_todo t16: una deuda con céntimos en la cuota y un pago de este mes
+        'u57': (C.estado([C.deuda('d0', 'Préstamo del banco', 'loan', 2257146, 112857.3, 14, apr=36.48, ins=5000)],
+                         [C.pago('p0', 'd0', '2026-11-02', 112857.3, interest=500)], budget=113857.3, salary=3000000, method='avalanche'), None),
     }
 
 
@@ -160,6 +178,7 @@ def caso(nombre, lugar):
         este_mes = (not d['wiz_abierto']) and d['tu_plan_este_mes'] and d['paso5_este_mes'] and d['filas_en_cero']
         C.ok(R, 'control_con_5M_dice_este_mes', este_mes, R['info_con_5M'])
         C.ok(R, 'control_si_avisa_es_este_mes', (not aviso) or este_mes, R['info_con_5M'])
+        C.ok(R, 'control_si_avisa_cada_fila_queda_en_cero_116Q57', (not aviso) or d['filas_en_cero'], d['filas'])
         C.ok(R, 'aviso_sale', aviso, R['info_con_5M'])
         if cifra is not None:
             C.ok(R, 'monto_del_spec', abs(d['budget'] - cifra) < .005, {'guardado': d['budget'], 'spec': cifra})
@@ -172,7 +191,8 @@ def caso(nombre, lugar):
             d1 = await leer(pg)
             R['info_menos_1'] = dict(d1, mins=m, lo_de_mas=menos, aviso=aviso1)
             C.ok(R, 'control_menos_1_sin_aviso', not aviso1, R['info_menos_1'])
-            C.ok(R, 'monto_minimo', not d1['tu_plan_este_mes'] and not d1['paso5_este_mes'] and abs(d1['budget'] - (d['budget'] - 1)) < .005, R['info_menos_1'])
+            # 116-Q57: lo más chico con lo que Tu plan dice «este mes» Y cada fila queda en cero; con ₡1 menos, alguna de las dos ya no
+            C.ok(R, 'monto_minimo', not (d1['tu_plan_este_mes'] and d1['filas_en_cero']) and abs(d1['budget'] - (d['budget'] - 1)) < .005, R['info_menos_1'])
         else:
             C.ok(R, 'monto_minimo', False, {'mins': m, 'guardado': d['budget']})
         R['errores_menos_1'] = list(errs); await ctx.close()
@@ -180,7 +200,7 @@ def caso(nombre, lugar):
     return fn
 
 
-CASOS = [(f'{e}_{l}', caso(e, l)) for e in ('h1', 'h1c', 'h2', 'h2c', 'h12', 'cent', 'centc') for l in ('paso2', 'paso5', 'bAmt')]
+CASOS = [(f'{e}_{l}', caso(e, l)) for e in ('h1', 'h1c', 'h2', 'h2c', 'h12', 'cent', 'centc', 'n2', 'u57') for l in ('paso2', 'paso5', 'bAmt')]
 
 if __name__ == '__main__':
     C.correr(CASOS, 'v7116/k104_k105_todo.py (spec 116-Q56, 6bu.9)')
