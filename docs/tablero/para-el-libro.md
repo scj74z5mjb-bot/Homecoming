@@ -879,3 +879,4 @@ Sacado de los avisos A102–A105 de App y de los mensajes de Wilmer que la direc
 - 06:18:16Z (cmsg_0133ZathTTJuAGqCPyYETvPGBV2BSB28Uhw7uHkqabiGsu): «A y seguimos con 97%, aprovechemos» (la A: el seguro de 0,7 s también frena «No, me falta pagar»; P149).
 - 06:30:07Z (cmsg_0133ZathTTJuAGqCPyYETvPGBoNza7i2UTGQQJLDN3mFeb): «entiendo y este proyecto no se puede exportar? estoy amarrado a claude desktop?»
 - 06:32:18Z (cmsg_0133ZathTTJuAGqCPyYETvPGDSJ5Ccb1D9irYbCTUhvL9W): «ok hazlo por mi, quiero intentar usar orca para los proyectos, por que siento que estamos durando demasiado aqui y teniendo huecos. pero tambien puede que sea mi sesgo / ansiedad por tener la beta» (P150).
+- 08:06:20Z (cmsg_0133ZathTTJuAGqCPyYETvPG9oY6UqPCqWGBDXSdgCjjAt): «si me parece», a la propuesta de la directora sobre el informe de Kimi: avisos de póliza mayor que la cuota y de más de 1200 meses antes de la beta (P151, P152); la regla del medio céntimo después (P153).
