@@ -87,7 +87,10 @@ async def caso(nueva):
         # la deuda que trae elegida «Anotar un pago extra» (lo que ya existía: la hoja de Hoy y su <select>)
         extra = None
         await a_pestana(pg, 'today')
-        if await tocar_texto(pg, 'Anotar un pago extra', 'igual', 'view', 700):
+        # v8 · spec 6v8.1 fila 26: el acceso de Hoy sale de la vista; se llega por «Anotar» en la barra › «Anotar un pago extra»
+        await pg.click('.tabs [data-lg-anotar]'); await esperar(pg, 500)
+        if await pg.locator('#sheet .an-fila[data-an=extra]').count():
+            await pg.click('#sheet .an-fila[data-an=extra]'); await esperar(pg, 900)
             extra = await pg.evaluate("()=>{const s=document.querySelector('#sheet select');return s?s.options[s.selectedIndex].textContent.trim():null}")
             await cerrar_hoja(pg)
         R[f'info_{k}'] = {'filas': f, 'extra': extra, 'texto': txt[txt.find('Con tu'):][:200] if 'Con tu' in txt else txt[:160]}

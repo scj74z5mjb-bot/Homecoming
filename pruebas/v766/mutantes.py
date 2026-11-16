@@ -18,29 +18,27 @@ RUNNER = os.path.join(AQUI, '..', 'v766test.py')
 # (id, prueba que lo agarra, qué rompe, [(texto viejo, texto nuevo)])
 MUTANTES = [
     ('m01', 't66-dia', 'K6 M1 · «Por día» con los días que faltan (daysToPayday) en vez de los días del período',
-     [("function dayAmount(){const free=freeCash(),pd=paydays(),st=(S.cur||'₡')==='₡'?100:1;return free>0?Math.floor(Math.floor(free/pd.days)/st)*st:0;}",
-       "function dayAmount(){const free=freeCash(),pd=paydays(),st=(S.cur||'₡')==='₡'?100:1;return free>0?Math.floor(Math.floor(free/daysToPayday())/st)*st:0;}")]),
+     [("return free>0?Math.floor(Math.floor(free/pd.days)/st)*st:0;}", "return free>0?Math.floor(Math.floor(free/daysToPayday())/st)*st:0;}")]),   # 16 nov: al día con el código de la v7.80+ (leftNow)
     ('m02', 't66-dia', 'K6 M2 · «Por día» sin redondear a la centena',
-     [("function dayAmount(){const free=freeCash(),pd=paydays(),st=(S.cur||'₡')==='₡'?100:1;", "function dayAmount(){const free=freeCash(),pd=paydays(),st=1;")]),
+     [("pd=paydays(),st=(S.cur||'₡')==='₡'?100:1;return free>0", "pd=paydays(),st=1;return free>0")]),   # 16 nov: al día con el código de la v7.80+
     ('m03', 't66-dia', 'K6 M3 · «Por día» redondeado al más cercano (Math.round) en vez de hacia abajo',
      [("return free>0?Math.floor(Math.floor(free/pd.days)/st)*st:0;}", "return free>0?Math.round(Math.floor(free/pd.days)/st)*st:0;}")]),
     ('m04', 't66-c5', 'C5 · la cajita «Por día» sale aunque la cuenta dé 0',
-     [("<div class=\"cajitas${dy>0?'':' uno'}\">${dy>0?cajita('mnDay'", "<div class=\"cajitas\">${true?cajita('mnDay'")]),
+     [("const L=dy>0?cajita('mnDay'", "const L=true?cajita('mnDay'")]),   # 16 nov: al día con el código de la v7.70+
     ('m05', 't66-semana', 'C7 · el consejo de Tu plata sigue diciendo «por semana»',
      [("y cuánto es por día. Tu ahorro de emergencia está en Progreso.\"", "y cuánto es por semana. Tu ahorro de emergencia está en Progreso.\"")]),   # v7.83.1 · spec 6z.3 (tarjeta de Wilmer 31 oct 01:49:09Z): «está en Progreso.»
     ('m06', 't66-ing', 'C32 · el aguinaldo cuenta sin mirar el año (S.aguiYear)',
      [("function aguiOk(){const yr=today().getFullYear();return S.aguinaldo>0&&(S.aguiYear==null?yr:S.aguiYear)===yr;}", "function aguiOk(){return S.aguinaldo>0;}")]),
     ('m07', 't66-guardar', 'K6 · guardar en la hoja suma 1 al salario',
-     [("function ingSave(){if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}", "function ingSave(){if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v+1;}")]),
-    ('m08', 't66-guardar', 'K6 · el día de pago de la hoja sin redondear',
-     [("if(edited('sPay'))S.payday=Math.min(31,Math.max(1,Math.round(num('sPay'))||1)); /* las reglas de setSave('sal') y setSave('pay') */",
-       "if(edited('sPay'))S.payday=Math.min(31,Math.max(1,num('sPay')||1)); /* las reglas de setSave('sal') y setSave('pay') */")]),
+     [("if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}if(edited('sPay'))", "if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v+1;}if(edited('sPay'))")]),   # 16 nov: al día (ingSave de la v7.70+)
+    # m08 («el día de pago de la hoja sin redondear») sale desde la v8 (spec 6v8.23): el día es una lista del 1 al 31 y desde la pantalla ya no
+    # se puede escribir «15,5»; el redondeo sigue en el código, pero ninguna persona lo alcanza, así que t66-guardar no lo puede agarrar.
     # m09 era «Para vos = S.aguinaldo − ahorro − deuda» (sin redondear el aguinaldo): es un mutante equivalente en pantalla, porque money() redondea y
     # Math.round(a − k) = Math.round(a) − k con k entero; ninguna prueba que mire la pantalla puede agarrarlo. Se cambió por uno que sí cambia lo que se ve:
     ('m09', 't66-sug', 'C15 · «Para vos» resta el 70 % del resto aunque la deuda sea más chica (sin el min con el saldo): las filas no suman el aguinaldo',
-     [("return {A,toFund,toDebt,you:rest-toDebt,tg};}", "return {A,toFund,toDebt,you:rest-(tg?Math.round(rest*.7):0),tg};}")]),
+     [("you:rest-toDebt-pasa,tg,pick", "you:rest-(tg?Math.round(rest*.7):0)-pasa,tg,pick")]),   # 16 nov: al día con 6bn.9 («Lo que sobra»)
     ('m10', 't66-sug', 'C15 · la mitad del aguinaldo escrito (sin redondear antes)',
-     [("Math.round(Math.min(Math.max(0,S.essentials*3-S.fund.balance),Math.round(A*.5)))", "Math.round(Math.min(Math.max(0,S.essentials*3-S.fund.balance),S.aguinaldo*.5))")]),
+     [("Math.round(A*.5))),rest=A-toFund", "S.aguinaldo*.5)),rest=A-toFund")]),   # 16 nov: al día con 6bn.5 (cents antes de redondear)
     ('m11', 't66-sug', 'C33 · «A {name}» con targetDebt() (la primera de «Lo de más va a») y no la de «Anotar un pago extra»',
      [("rest=A-toFund,tg=extraTarget()||targetDebt(),", "rest=A-toFund,tg=targetDebt(),")]),
     ('m12', 't66-u6a', 'C26 · horas al mes con 4,33 en vez de 52 ÷ 12',
@@ -56,7 +54,7 @@ MUTANTES = [
     ('m16', 't66-u6b', 'U6 · el aviso «por hora» con 173',
      [("function onbLow(){if(onbWarnedH)return false;const hr=onbData.sal/onbHm();", "function onbLow(){if(onbWarnedH)return false;const hr=onbData.sal/173;")]),
     ('m17', 't66-u6b', 'U6 · el tope del borrador sin las horas (recargar con horas malas salta a la revelación)',
-     [("(onbData.sal>0?(onbData.hw>0?6:5):4)", "(onbData.sal>0?6:4)")]),
+     [("(onbData.sal>0&&onbData.day?(onbData.hw>0?6:5):4)", "(onbData.sal>0&&onbData.day?6:4)")]),   # 16 nov: al día (el día de pago entró en el tope)
     ('m18', 't66-u6aj', 'U6 · Ajustes guarda siempre al tocar «Guardar» (170 → 173 sin tocar)',
      [("  else if(k==='hrs'){if(edited('sHrs')){const x=num('sHrs');", "  else if(k==='hrs'){if(true){const x=num('sHrs');")]),
     ('m19', 't66-u6aj', 'C30 · «0 h» sin salario',
@@ -66,12 +64,13 @@ MUTANTES = [
     ('m21', 't66-u6c', 'U6 prueba 8 · «No sé» con espacio normal en el botón',
      [('ob_h_skip:"No sé"', 'ob_h_skip:"No sé"')]),
     ('m22', 't66-u6dis', 'U6 prueba 10 · tarjetas de ancho fijo (200 px)',
-     [(".hw-grid .chip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:100%;",
-       ".hw-grid .chip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:200px;")]),
+     # v8 (20-bienvenida.css) pisa la regla de la v7 en la bienvenida: el mutante va sobre la regla de la v8, que es la que se ve
+     [("body.onb-first #view .bv-bloque .hw-grid .chip{position:relative;display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:12px;width:100%;",
+       "body.onb-first #view .bv-bloque .hw-grid .chip{position:relative;display:flex;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:12px;width:200px;")]),
     ('m23', 't66-ing', '66-Q4 · el paso «Tu aguinaldo» abre la hoja con las cajitas (sin los campos)',
      [("shIng(true,'#sAgui');break;", "shIng(false);break;")]),
     ('m24', 't66-guardar', '6o.2 b · «Guardar» de la hoja no guarda el monto',
-     [("function ingSave(){if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}", "function ingSave(){if(false){const v=num('sSal');if(v>0)S.salary=v;}")]),
+     [("if(edited('sSal')){const v=num('sSal');if(v>0)S.salary=v;}if(edited('sPay'))", "if(false){const v=num('sSal');if(v>0)S.salary=v;}if(edited('sPay'))")]),   # 16 nov: al día (ingSave de la v7.70+)
     ('m25', 't66-u6b', 'U6 · «Atrás» de la bienvenida con onbBack, que ya era otra función (la de S.onbGone): desde la revelación no vuelve (el error que se vio construyendo)',
      [("    case 'onb-back':onbPrev();break;", "    case 'onb-back':onbBack();break;")]),
 ]

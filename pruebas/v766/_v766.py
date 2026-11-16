@@ -238,9 +238,18 @@ async def abrir_ingreso_desde_tu_mes(pg, lang='es'):
 
 
 async def campos_hoja(pg):
-    """Los campos visibles de la hoja: [{rotulo, valor, id}] (el rótulo es el <label for> del campo, aunque sea solo para el lector)."""
-    return await pg.evaluate("""()=>{const s=document.getElementById('sheet');return [...s.querySelectorAll('input')].filter(i=>i.offsetParent!==null||i.getClientRects().length).map(i=>{
-      const l=i.id?s.querySelector('label[for="'+i.id+'"]'):null;return {rotulo:l?l.textContent.replace(/[\\u00a0\\u202f]/g,' ').trim():null,valor:i.value,id:i.id}})}""")
+    """Los campos visibles de la hoja: [{rotulo, valor, id, lista}] (el rótulo es el <label for> del campo, aunque sea solo para el lector).
+    v8 · spec 6v8.23: el día de pago es una lista (<select>, mismo id); cuenta como campo y se llena con llenar_campo()."""
+    return await pg.evaluate("""()=>{const s=document.getElementById('sheet');return [...s.querySelectorAll('input,select')].filter(i=>i.offsetParent!==null||i.getClientRects().length).map(i=>{
+      const l=i.id?s.querySelector('label[for="'+i.id+'"]'):null;return {rotulo:l?l.textContent.replace(/[\\u00a0\\u202f]/g,' ').trim():null,valor:i.value,id:i.id,lista:i.tagName==='SELECT'}})}""")
+
+
+async def llenar_campo(pg, c, valor):
+    """Escribe en un campo de campos_hoja(); si es la lista del día (6v8.23), elige la opción, como el dedo en la rueda."""
+    if c.get('lista'):
+        await pg.select_option('#' + c['id'], str(valor))
+    else:
+        await pg.fill('#' + c['id'], valor)
 
 
 # ---------------------------------------------------------------- la bienvenida hasta la pregunta de horas (con lo que ya existía: #onbIn y onb-next)

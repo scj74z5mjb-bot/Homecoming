@@ -102,6 +102,8 @@ async def leer(pg, lang):
     o['dia'] = await cajita(pg, tx(lang, 'day_eb'))
     o['dias'] = await cajita(pg, tx(lang, 'eb_until'))
     o['plata'] = plano(await pg.evaluate("()=>document.getElementById('view').innerText"))
+    # v8 · spec 6v8.1 fila 35: la fila «Lo que te queda» de «Tu mes» (#mnTot) sale; el número queda solo arriba, en la franja (#moneyCard .big)
+    o['arriba'] = await pg.evaluate("()=>{const b=document.querySelector('.cr-franja #moneyCard .big');return b?b.innerText:null}")
     o['hoja'] = None
     if o['dia'] and o['dia']['es_boton']:
         if await tocar_cajita_txt(pg, tx(lang, 'day_eb'), 600):
@@ -156,7 +158,10 @@ def revisar(nombre, e, hoy, o, filas=None):
     # = arriba, Tu mes y Hoy
     if e['essentials'] > 0:
         txt = o['plata']
-        if txt.count(m(abs(X['free']))) < 2:
+        if o.get('arriba') is not None:   # v8, fila 35: el número de la franja, exacto (sin la fila de «Tu mes», que ya no está)
+            if plano(o['arriba']).strip() != m(abs(X['free'])):
+                malos.append(f"arriba dice {o['arriba']!r}, espera {m(abs(X['free']))}")
+        elif txt.count(m(abs(X['free']))) < 2:
             malos.append(f"arriba y «Tu mes» no dicen {m(abs(X['free']))}")
         if X['free'] >= 0 and not (o['hoy'] and m(X['free']) in plano(o['hoy']['texto'])):
             malos.append(f"Hoy no dice {m(X['free'])}: {o['hoy'] and o['hoy']['texto']!r}")

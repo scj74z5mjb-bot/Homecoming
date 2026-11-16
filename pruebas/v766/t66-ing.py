@@ -23,7 +23,7 @@ Mutantes: el aguinaldo sin mirar aguiYear (D); el salario + 1 al guardar (E); k0
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _v766 import (solo_este, estado, deuda, poner, a_pestana, tx, money, esperar, plano, texto_hoja, cerrar_hoja, cargar_ejemplo, estado_app,  # noqa: E402
-                   abrir_ajustes, fila_hoja, boton_hoja, abrir_ingreso_desde_tu_mes, campos_hoja, tocar_texto, confirmacion_abierta, abierta, reloj_de,
+                   abrir_ajustes, fila_hoja, boton_hoja, abrir_ingreso_desde_tu_mes, campos_hoja, llenar_campo, tocar_texto, confirmacion_abierta, abierta, reloj_de,
                    fecha, cajita, dia_txt)
 from _v764 import cajitas_hoy  # noqa: E402
 
@@ -49,7 +49,7 @@ async def fila_ajustes(pg, lang='es'):
 
 async def fila_tu_mes(pg, lang='es'):
     await a_pestana(pg, 'savings')
-    return await pg.evaluate("(L)=>{for(const b of document.querySelectorAll('#view button')){const t=b.innerText.replace(/[\\u00a0\\u202f]/g,' ');if(t.startsWith(L))return t.slice(L.length).replace('›','').trim()}return null}", tx(lang, 'brk_income'))
+    return await pg.evaluate("(L)=>{for(const b of document.querySelectorAll('#view button')){const t=b.innerText.replace(/[\\u00a0\\u202f]/g,' ');if(t.startsWith(L))return t.slice(L.length).replace('›','').trim().split('\\n')[0].trim()}return null}", tx(lang, 'brk_income'))   # v8 fila 35: debajo del monto va su porcentaje («100 %»)
 
 
 def forma(c, W):
@@ -144,7 +144,7 @@ async def caso(nueva):
     ids = {c['rotulo']: c['id'] for c in cs}
     if R['ok_E_tres_campos']:
         await pg.fill('#' + ids[tx('es', 'f_salary')], '700000')
-        await pg.fill('#' + ids[tx('es', 'f_payday')], '15')
+        await llenar_campo(pg, [c for c in cs if c['rotulo'] == tx('es', 'f_payday')][0], '15')   # v8 · 6v8.23: la lista del día
         await pg.fill('#' + ids[tx('es', 'agui_amount')], '500000')
         await tocar_texto(pg, tx('es', 'save'), 'igual', 'raiz', 700)
         S = await estado_app(pg)

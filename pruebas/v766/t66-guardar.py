@@ -10,7 +10,7 @@ Mutantes: el salario + 1 al guardar en la hoja; el día sin redondear.
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _v766 import (solo_este, estado, deuda, poner, tx, esperar, abrir_ajustes, abrir_ingreso_desde_tu_mes, campos_hoja, tocar_texto, estado_app,  # noqa: E402
+from _v766 import (solo_este, estado, deuda, poner, tx, esperar, abrir_ajustes, abrir_ingreso_desde_tu_mes, campos_hoja, llenar_campo, tocar_texto, estado_app,  # noqa: E402
                    cerrar_hoja)
 
 TIPS = {'today': True, 'debts': True, 'money': True, 'savings': True, 'progress': True}
@@ -22,12 +22,14 @@ def est():
                   tips=dict(TIPS), toured=True)
 
 
-async def llenar(pg, rotulo, valor):
+async def llenar(pg, rotulo, valor, en_lista=None):
+    """v8 · spec 6v8.23: el día de pago es una lista del 1 al 31 (la rueda del iPhone); ahí no se puede escribir «15,5», así que se elige
+    en_lista (el día que da el modelo). El redondeo de «15,5» ya no se alcanza desde la pantalla (por eso m08 sale de mutantes.py)."""
     cs = await campos_hoja(pg)
     c = [x for x in cs if x['rotulo'] == rotulo]
     if not c:
         return False
-    await pg.fill('#' + c[0]['id'], valor)
+    await llenar_campo(pg, c[0], en_lista if (c[0].get('lista') and en_lista is not None) else valor)
     return True
 
 
@@ -42,7 +44,7 @@ async def caso(nueva):
         ctx, pg, errs = await nueva(390, 844, est=est())
         await abrir_ingreso_desde_tu_mes(pg)
         okA = await tocar_texto(pg, tx('es', 'r_change'), 'igual', 'raiz', 600)
-        okA = okA and await llenar(pg, tx('es', 'f_salary'), monto) and await llenar(pg, tx('es', 'f_payday'), dia)
+        okA = okA and await llenar(pg, tx('es', 'f_salary'), monto) and await llenar(pg, tx('es', 'f_payday'), dia, str(esp_dia))
         if okA:
             await tocar_texto(pg, tx('es', 'save'), 'igual', 'raiz', 700)
         SA = await estado_app(pg)
@@ -56,7 +58,7 @@ async def caso(nueva):
             await tocar_texto(pg, tx('es', 'save'), 'igual', 'raiz', 700)
         await cerrar_hoja(pg)
         await abrir_ajustes(pg)
-        okB2 = await fila(pg, tx('es', 'f_payday')) and await llenar(pg, tx('es', 'f_payday'), dia)
+        okB2 = await fila(pg, tx('es', 'f_payday')) and await llenar(pg, tx('es', 'f_payday'), dia, str(esp_dia))
         if okB2:
             await tocar_texto(pg, tx('es', 'save'), 'igual', 'raiz', 700)
         SB = await estado_app(pg)

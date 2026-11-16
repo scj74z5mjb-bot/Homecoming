@@ -25,7 +25,9 @@ if(rejilla){const w=x=>x[2]-x[0];rejilla=Math.abs(w(rc[0])-w(rc[1]))<=1&&Math.ab
   if(otro){const o=R(otro);rejilla=rejilla&&Math.abs(o[0]-rc[0][0])<=1&&Math.abs(o[2]-rc[1][2])<=1}}
 // v8 (spec 6v8.1 fila 16, bienvenida en Vidrio, aprobada): las cuatro van en una lista, una debajo de otra, del mismo ancho, y «Otro número» al final del mismo ancho
 if(document.documentElement.classList.contains('mq-corredor')&&cards.every(Boolean)){const w=x=>x[2]-x[0];rejilla=rc.every(x=>Math.abs(x[0]-rc[0][0])<=1&&Math.abs(w(x)-w(rc[0]))<=1)&&rc.every((x,i)=>!i||x[1]>=rc[i-1][3]-1);
-  if(otro){const o=R(otro);rejilla=rejilla&&Math.abs(o[0]-rc[0][0])<=1&&Math.abs(w(o)-w(rc[0]))<=1&&o[1]>=rc[3][3]-1}}
+  if(otro){const o=R(otro);rejilla=rejilla&&Math.abs(o[0]-rc[0][0])<=1&&Math.abs(w(o)-w(rc[0]))<=1&&o[1]>=rc[3][3]-1}
+  /* y la lista va de borde a borde de su bloque (la maqueta aprobada): filas de ancho fijo dejan un hueco a la derecha */
+  const g=cards[0].parentElement,gs=getComputedStyle(g),gw=g.getBoundingClientRect().width-parseFloat(gs.paddingLeft)-parseFloat(gs.paddingRight);rejilla=rejilla&&w(rc[0])>=gw-1}
 const ver=[...V.querySelectorAll('button')].find(b=>n(b.innerText)===arg.ver);let alcanza=false;if(ver){ver.scrollIntoView({block:'center'});const r=ver.getBoundingClientRect();alcanza=r.top>=0&&r.bottom<=innerHeight;}
 return {desborde:desbordaPagina(),bajos,cortados:cortados.slice(0,5),fuera:fuera.slice(0,5),rejilla,rc,alcanza,hay_otro:!!otro};
 """
