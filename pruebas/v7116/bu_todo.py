@@ -15,15 +15,19 @@ Casos (SOLO=caso):
   t15_bAmt      lo mismo en «Cuánto pago al mes» → toast `wz_budget_all` y S.budget = ₡1,151,400.
   t15_centimos  ₡100,000 y ₡200,000 al 10% y ₡300,001 al 7%: el pago queda en ₡604,252.
   t16_azar      N escenarios al azar (N=400 por defecto; semilla fija): de 1 a 5 deudas, pólizas, céntimos, compras a cuotas (en su última cuota y
-                con varias), bola de nieve y avalancha, y a veces un pago ya anotado este mes. «Lo que se debe» es, por definición (6bu.9, 116-Q38),
-                el monto entero más chico con el que simulate termina en el mes 1, y se busca con el motor de la app (MINIMO_SIM): en el paso 2 con
-                simulate(wizAll()); en «Cuánto pago al mes» con simulate(monthBase(S.debts), X, S.method, {int1: recInt(S.debts)}) (los saldos de
-                inicio de mes con el interés ya anotado, 8e.5). En TODOS los escenarios, con ₡40,000,000 de más: si hay monto, la app avisa y deja
-                ese monto (entero; con él simulate termina en el mes 1 y con ₡1 menos no); si no, no avisa ni recorta. En la cuarta parte, además,
-                lo que se debe − ₡1 no avisa ni recorta (punto 20). bAmt se prueba en la mitad de los escenarios y en todos los que tienen un pago.
-                Lleva dos controles adentro, que pasan con la v7.115 y validan el modelo de Python (regla 10): sin pago anotado, modelo() = la
-                búsqueda con wizAll(); y modelo_mes() (saldo + capital de lo pagado este mes, el interés anotado si es mayor) = la búsqueda con
-                monthBase, con y sin pago.
+                con varias), bola de nieve y avalancha, y a veces un pago ya anotado este mes (con interés anotado a veces mayor que el pago).
+                Puesta al día el 16 nov, spec 116-Q56 y 116-Q57 (6bu.9, commit edeccd52): «lo que se debe» es el monto entero más chico X con el
+                que, en la pantalla, Tu plan dice «Terminás todo este mes.» (el mismo cálculo de «Terminás») Y cada fila no quitada de «Cuánto va a
+                cada deuda este mes» queda en cero, está pagada o no tiene saldo (monthPayments: clears, paid, saldo). Se llama «cumple» (f).
+                Cómo se mide, sin buscar con el motor: con S.budget = mínimos + ₡40,000,000 se mira si cumple. En TODOS los escenarios, con
+                ₡40,000,000 de más en el paso 2 (S.budget = mínimos + lo de más que deja wiz) y en «Cuánto pago al mes» (S.budget guardado):
+                · si con mínimos + ₡40,000,000 no cumple: no avisa y no recorta;
+                · si cumple: avisa, el monto B es entero, con B cumple y con B − ₡1 no (salvo que B sea los mínimos, que no se recortan más).
+                En la cuarta parte, además, B − ₡1 escrito en el paso 2 no avisa ni recorta (punto 20). bAmt en la mitad y en todos los que
+                tienen un pago. Las claves se separan en escenarios con pago este mes y sin él (09759673 falla en los que tienen pago).
+                Mutante: la opción A del constructor (pide solo «Terminás este mes», sin las filas) falla.
+                Los dos controles del modelo de Python contra simulate (regla 10) siguen: sin pago, modelo() = la búsqueda con simulate(wizAll());
+                y modelo_mes() = la búsqueda con simulate(monthBase). Validan el modelo, no lo que la app guarda.
  Controles (pasan con la v7.115 y con la v7.116):
   t15_simulate  simulate con ₡1,151,400 termina en 1 mes y con ₡1,151,399 no; con ₡604,252 en 1 mes y con ₡604,251 en 2 (el modelo y el motor
                 dicen lo mismo, así que las cifras de arriba son las del motor).
@@ -254,9 +258,8 @@ def escenario(rng, i):
     return e
 
 
-# «Lo que se debe» por definición (6bu.9, 116-Q12 y 116-Q38): el monto entero más chico con el que simulate termina en el mes 1.
-# En Armá tu plan, con simulate(wizAll()); en «Cuánto pago al mes», con los saldos de inicio de mes y el interés ya anotado (8e.5):
-# simulate(monthBase(S.debts), X, S.method, {int1: recInt(S.debts)}). Sin monto que termine con ₡40,000,000 de más → null.
+# Para los controles del modelo de Python (regla 10): el monto entero más chico con el que simulate termina en el mes 1 (la definición de
+# 116-Q38, antes de 116-Q56). Ya no es lo que la app tiene que guardar (eso lo mide cumple(), abajo).
 MINIMO_SIM = """(kind)=>{const f=kind==='wiz'?(X=>simulate(wizAll(),X,S.method).months):(X=>simulate(monthBase(S.debts),X,S.method,{int1:recInt(S.debts)}).months);
   let hi=Math.ceil((kind==='wiz'?wizMins():mins())+40000000);if(f(hi)!==1)return null;let lo=0;if(f(lo)===1)return 0;
   while(hi-lo>1){const m=Math.floor((lo+hi)/2);if(f(m)===1)hi=m;else lo=m;}return hi}"""
@@ -276,11 +279,41 @@ def entero(x):
     return x is not None and abs(x - round(x)) < .005
 
 
+TU_PLAN_AHORA = 'Terminás todo este mes.'   # plan_end_now
+FILAS_JS = "()=>monthPayments().filter(x=>!x.d.gone).map(x=>({clears:!!x.clears,paid:!!x.paid,saldo:x.d.balance}))"
+
+
+async def cumple(pg, x):
+    """116-Q56 y 116-Q57, en la pantalla: con S.budget = x (sin guardar), Tu plan dice «Terminás todo este mes.» y cada fila no quitada de «Cuánto
+    va» queda en cero, está pagada o no tiene saldo. Devuelve (cumple, tu_plan_este_mes, filas_en_cero)."""
+    await pg.evaluate("(x)=>{try{closeSheet(true)}catch(e){};wiz=null;S.budget=x;render(true)}", x)
+    await C.ir(pg, 'debts')
+    v = C.norm(await pg.evaluate("()=>document.getElementById('view').innerText"))
+    filas = await pg.evaluate(FILAS_JS)
+    a = TU_PLAN_AHORA in v
+    f = all(r['clears'] or r['paid'] or not (r['saldo'] > .005) for r in filas)
+    return a and f, a, f
+
+
+async def revisar(pg, e, aviso, B, M, caso):
+    """Lo que la app guardó (B) contra la regla, en la pantalla. M: los mínimos. Devuelve bien."""
+    H = M + 40000000
+    await C.poner_estado(pg, e)
+    hay = (await cumple(pg, H))[0]
+    caso['cumple_con_40M'] = hay
+    if not hay:
+        return (not aviso) and abs(B - H) < .005
+    cb = await cumple(pg, B); cm = await cumple(pg, B - 1) if B - 1 >= M - .005 else (False, None, None)
+    caso['con_B'] = cb; caso['con_B_menos_1'] = cm
+    return aviso and entero(B) and cb[0] and not cm[0]
+
+
 async def c_azar(b):
     R = {}
     rng = random.Random(7116)
     ctx, pg, errs = await C.abrir(b, None)
-    malos, malos_b, motor_mal, motor_mal_b, n_monto, n_sin, n_pago, n_b = [], [], [], [], 0, 0, 0, 0
+    malos = {True: [], False: []}; malos_b = {True: [], False: []}; motor_mal, motor_mal_b = [], []
+    n_monto, n_sin, n_pago, n_b = 0, 0, 0, 0
     for i in range(N):
         e = escenario(rng, i)
         pago = bool(e['payments'])
@@ -291,34 +324,34 @@ async def c_azar(b):
             res, r = await paso2(pg, '40,000,000')
             qs = await pg.evaluate(MINIMO_SIM, 'wiz')
         except Exception as ex:
-            malos.append({'i': i, 'exc': str(ex)[:200]}); continue
+            malos[pago].append({'i': i, 'exc': str(ex)[:200]}); continue
         caso = {'i': i, 'pago_este_mes': pago, 'modelo': q, 'simulate': qs, 'wiz': r, 'aviso': TODO in res}
-        # el modelo contra la definición: sin pago anotado, el modelo y simulate(wizAll()) dicen lo mismo (regla 10)
-        if not pago and q != qs:
+        if not pago and q != qs:   # regla 10: el modelo de Python contra el motor (la definición de 116-Q38)
             motor_mal.append({'i': i, 'modelo': q, 'simulate': qs, 'debts': [{k: d[k] for k in ('type', 'balance', 'min', 'apr', 'ins')} for d in e['debts']]})
-        # lo de la app contra la definición, en TODOS los escenarios (también con un pago ya anotado: «simulate manda»)
-        if qs is None:
-            n_sin += 1
-            bien = (TODO not in res) and r['more'] is not None and abs(r['more'] - 40000000) < .005
-        else:
+        M = r['mins'] or 0
+        B = M + (r['more'] or 0)
+        caso['app'] = B
+        try:
+            bien = await revisar(pg, e, TODO in res, B, M, caso)
+        except Exception as ex:
+            bien = False; caso['exc'] = str(ex)[:200]
+        if caso.get('cumple_con_40M'):
             n_monto += 1
-            bud = (r['mins'] or 0) + (r['more'] or 0)
-            sim = await pg.evaluate(f"()=>[simulate(wizAll(),{bud},S.method).months,simulate(wizAll(),{bud - 1},S.method).months]")
-            caso['app'] = bud; caso['sim_app_y_menos_1'] = sim
-            bien = (TODO in res) and entero(bud) and abs(bud - qs) < .005 and sim[0] == 1 and (sim[1] is None or sim[1] > 1)
-            if bien and i % 4 == 0:   # punto 20: lo que se debe − ₡1 no avisa ni recorta
-                await C.poner_estado(pg, e)
-                m2 = r['mins']
-                res2, r2 = await paso2(pg, f'{qs - m2 - 1:,.2f}'.rstrip('0').rstrip('.'))
-                caso['menos_1'] = {'aviso': TODO in res2, 'wiz': r2}
-                bien = (TODO not in res2) and abs((r2['more'] or 0) - (qs - m2 - 1)) < .01
+        else:
+            n_sin += 1
+        if bien and caso.get('cumple_con_40M') and i % 4 == 0 and B - M - 1 >= 0:   # punto 20: B − ₡1 no avisa ni recorta
+            await C.poner_estado(pg, e)
+            res2, r2 = await paso2(pg, f'{B - M - 1:,.2f}'.rstrip('0').rstrip('.'))
+            caso['menos_1'] = {'aviso': TODO in res2, 'wiz': r2}
+            bien = (TODO not in res2) and abs((r2['more'] or 0) - (B - M - 1)) < .01
         if not bien:
             caso['debts'] = [{k: d[k] for k in ('type', 'balance', 'min', 'apr', 'ins')} for d in e['debts']]
             caso['payments'] = e['payments']
-            malos.append(caso)
+            malos[pago].append(caso)
         # «Cuánto pago al mes» (bAmt), en la mitad de los escenarios y en todos los que tienen un pago anotado
         if i % 2 == 0 or pago:
             n_b += 1
+            cb = {'i': i, 'pago_este_mes': pago}
             try:
                 await C.poner_estado(pg, e)
                 qb = await pg.evaluate(MINIMO_SIM, 'mes')
@@ -332,18 +365,19 @@ async def c_azar(b):
                 await K.clic(pg, '#sheet [data-action=budget-save]', 600)
                 av = await C.toasts(pg, t0)
                 sb = await pg.evaluate("()=>({budget:S.budget,mins:mins()})")
+                cb.update(app=sb, aviso=TODO in av)
+                ok_b = await revisar(pg, e, TODO in av, sb['budget'], sb['mins'], cb)
             except Exception as ex:
-                malos_b.append({'i': i, 'exc': str(ex)[:200]}); continue
-            if qb is None:
-                ok_b = TODO not in av and abs(sb['budget'] - (sb['mins'] + 40000000)) < .005
-            else:
-                ok_b = TODO in av and entero(sb['budget']) and abs(sb['budget'] - qb) < .005
+                ok_b = False; cb['exc'] = str(ex)[:200]
             if not ok_b:
-                malos_b.append({'i': i, 'pago_este_mes': pago, 'simulate': qb, 'app': sb, 'toasts': av,
-                                'debts': [{k: d[k] for k in ('type', 'balance', 'min', 'apr', 'ins')} for d in e['debts']], 'payments': e['payments']})
+                cb['debts'] = [{k: d[k] for k in ('type', 'balance', 'min', 'apr', 'ins')} for d in e['debts']]; cb['payments'] = e['payments']
+                malos_b[pago].append(cb)
     R['info_escenarios'] = {'N': N, 'con_monto': n_monto, 'sin_monto': n_sin, 'con_pago_este_mes': n_pago, 'bAmt': n_b}
-    C.ok(R, f'azar_{N}_paso2_como_simulate_wizAll', not malos, {'cuantos_mal': len(malos), 'primeros': malos[:4]})
-    C.ok(R, f'azar_bAmt_como_simulate_monthBase', not malos_b, {'cuantos_mal': len(malos_b), 'primeros': malos_b[:4]})
+    R['info_mal'] = {'paso2_con_pago': [x['i'] for x in malos[True]], 'paso2_sin_pago': [x['i'] for x in malos[False]],
+                     'bAmt_con_pago': [x['i'] for x in malos_b[True]], 'bAmt_sin_pago': [x['i'] for x in malos_b[False]]}
+    for pg_, nom in ((True, 'con_pago'), (False, 'sin_pago')):
+        C.ok(R, f'azar_paso2_{nom}_116Q56_Q57', not malos[pg_], {'cuantos_mal': len(malos[pg_]), 'primeros': malos[pg_][:3]})
+        C.ok(R, f'azar_bAmt_{nom}_116Q56_Q57', not malos_b[pg_], {'cuantos_mal': len(malos_b[pg_]), 'primeros': malos_b[pg_][:3]})
     C.ok(R, 'control_azar_el_modelo_cuadra_con_simulate_wizAll', not motor_mal, {'cuantos_mal': len(motor_mal), 'primeros': motor_mal[:4]})
     C.ok(R, 'control_azar_el_modelo_mes_cuadra_con_simulate_monthBase', not motor_mal_b, {'cuantos_mal': len(motor_mal_b), 'primeros': motor_mal_b[:4]})
     C.ok(R, 'azar_hay_de_los_tres_tipos', n_monto > N // 4 and n_sin > N // 20 and n_pago > N // 20, R['info_escenarios'])

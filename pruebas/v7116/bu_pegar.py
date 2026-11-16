@@ -19,6 +19,8 @@ Casos (SOLO=caso):
   c18_montos     6bu.15 punto 18 · lo que se entiende, pegado sobre todo el campo (seleccionado) en sEss y en dBal y guardado: «Total a pagar:
                  12.500», «Saldo: ₡350.000», «Monto 25.000», «Saldo - 12.500», «5M», «650.000», «₡650.000», «¢650.000», «CRC 12.500,00», «12.500,00
                  colones», «₡350.000.», «60.000,50», «.5», y «\t12.500\n» → S queda idéntico (JSON) en la app y en la v7.115 congelada, y no sale `num_bad`.
+                 Puesta al día (16 nov), spec 6bx.5 c (116-Q32, 116-Q39): S.achWait de la app se quita antes de comparar, solo si es una lista
+                 de id de S.earned sin repetidos (sin_achwait); otra forma, o cualquier otra clave nueva, sigue haciendo fallar el control.
   c18_tasa_horas «36,48» y «36% anual» pegados en la tasa (wApr) y «40 horas» en las horas «Otro» de la bienvenida: lo que queda (la deuda nueva
                  de Armá tu plan, onbData.hw) es igual en la app y en la v7.115, sin aviso.
   c27_tecleado   6bu.15 punto 27 · «650 mil» tecleado letra por letra en eEss deja «650», sin aviso, y guarda 650 (como la v7.115).
@@ -126,6 +128,16 @@ async def pegar_y_guardar(b, carpeta, nm, x):
     return v, s, av, errs
 
 
+def sin_achwait(t):
+    """v7.116 · spec 6bx.5 c (116-Q32, 116-Q39): S.achWait, los logros que esperan su aviso en este teléfono, es una clave nueva de S. Se quita antes de
+    comparar con la v7.115, y solo si tiene la forma del spec: una lista de id que están en S.earned, sin repetidos. Si no, queda y la comparación falla."""
+    o = json.loads(t)
+    w = o.get('achWait')
+    if 'achWait' in o and isinstance(w, list) and all(isinstance(x, str) and x in (o.get('earned') or []) for x in w) and len(set(w)) == len(w):
+        del o['achWait']
+    return json.dumps(o, ensure_ascii=False), w
+
+
 async def c18_montos(b):
     R = {}
     for nm in ('sEss', 'dBal'):
@@ -133,6 +145,8 @@ async def c18_montos(b):
             k = x.encode('unicode_escape').decode().replace('\\', 'u')[:24]
             va, sa, aa, ea = await pegar_y_guardar(b, C.APPDIR, nm, x)
             vv, sv, avv, ev = await pegar_y_guardar(b, C.v115(), nm, x)
+            sa, wa = sin_achwait(sa); sv, wv = sin_achwait(sv)   # v7.116 · 6bx.5 c: achWait (la v7.115 no la tiene)
+            R[f'info_{nm}_{k}_achWait'] = {'app': wa, 'v115': wv}
             C.ok(R, f'control_{nm}_{k}_S_igual_a_la_v7115', sa == sv, {'campo_app': va, 'campo_v115': vv})
             C.ok(R, f'control_{nm}_{k}_sin_num_bad', not tiene(aa, C.tx('num_bad')), aa)
             R[f'errores_{nm}_{k}'] = ea + ev

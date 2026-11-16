@@ -375,17 +375,19 @@ async def main():
     ICS2="(n=>{const ev=remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1);return (ev.find(x=>x.includes('SUMMARY:Pagar '+n)||x.includes('SUMMARY:Pay '+n))||'').split('\\r\\n').filter(l=>l.startsWith('DTSTART:')||l.startsWith('RRULE:')).join(' ');})"   # como ICS, también en inglés («Pay …»)
     # v7.114 · spec 6bs.3 (N5): todos los avisos de la compra en el archivo, con UID, RRULE y DESCRIPTION sin los escapes del .ics
     ICS3="(n=>remindersICS().replace(/\\r\\n /g,'').split('BEGIN:VEVENT').slice(1).filter(x=>x.includes('SUMMARY:Pagar '+n)||x.includes('SUMMARY:Pay '+n)).map(x=>x.split('BEGIN:VALARM')[0].split('\\r\\n').filter(l=>/^(UID|RRULE|DESCRIPTION):/.test(l)).join(' ').replace(/\\\\,/g,',')))"
-    async def leer_b7(pg):
+    # v7.116 · spec 6bx.2 y 116-Q42: el ejemplo «cuotas» cargado en inglés trae «Shoes» (k4), no «Zapatos»; la compra se busca por el nombre del idioma
+    ZAP={'es':'Zapatos','en':'Shoes'}
+    async def leer_b7(pg,nom='Zapatos'):
       await pg.evaluate("closeSheet(true);justPaid=false;wiz=null;tab='today';render()"); await pg.wait_for_timeout(300)
       r={'saldo':await pg.evaluate("(d=>[d.balance,cuoLeft(d),monthRegular(d).length])(S.debts.find(d=>d.id==='k4'))"),'hoy':await pg.evaluate("($('cuoCard')||{}).textContent||''"),
-         'ics':await pg.evaluate(ICS2+"('Zapatos')"),'ics3':await pg.evaluate(ICS3+"('Zapatos')"),'motor':await pg.evaluate("(R=>debtEndLabel(S.debts.find(d=>d.id==='k4'),R))(simulate(S.debts,S.budget,S.method))")}
+         'ics':await pg.evaluate(ICS2+f"('{nom}')"),'ics3':await pg.evaluate(ICS3+f"('{nom}')"),'motor':await pg.evaluate("(R=>debtEndLabel(S.debts.find(d=>d.id==='k4'),R))(simulate(S.debts,S.budget,S.method))")}
       await pg.evaluate("shDebt('k4')"); await pg.wait_for_timeout(400); r['hoja']=await pg.evaluate("($('dCuoR')||{}).textContent||''"); await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
       await pg.evaluate("tab='debts';render();wizOpen();render()"); await pg.wait_for_timeout(250)
       for _ in range(8):
         if await pg.query_selector('[data-action=wiz-finish]'): break
         if await pg.query_selector('.wiz [data-action=wiz-choose]'): await pg.click('.wiz [data-action=wiz-choose]'); await pg.wait_for_timeout(300); continue
         await pg.click('.wiz [data-action=wiz-next]'); await pg.wait_for_timeout(250)
-      r['paso5']=await pg.evaluate(CERO5+".filter(s=>/Zapatos (queda en cero|reaches zero)/.test(s))")   # v7.60.2 · la cajita final .wz-zero («Zapatos queda en cero en {mes de año}»)
+      n=json.dumps(nom); r['paso5']=await pg.evaluate(CERO5+f".filter(s=>s.startsWith({n}+' queda en cero')||s.startsWith({n}+' reaches zero'))")   # v7.116 · 116-Q42: el nombre del idioma   # v7.60.2 · la cajita final .wz-zero («Zapatos queda en cero en {mes de año}»)
       await pg.evaluate("wiz=null;tab='today';render()"); await pg.wait_for_timeout(200)
       return r
     async def media(pg,monto=7500):
@@ -393,16 +395,17 @@ async def main():
       await pg.fill('#pTotal',str(monto)); await pg.click('[data-action=pay-confirm]'); await pg.wait_for_timeout(800)
     # v7.59 (6l S, P6 a, cambia 6l F): con la última cuota pagada a medias, el resto es de ESTE mes: Hoy sigue avisando que termina este mes, y la hoja, el motor, el .ics y el paso 5 dicen octubre
     for lang,aviso,mes5,hoja in [('es','Zapatos: última cuota este mes.','este mes (octubre de 2026)','Te faltan ₡7,500. Termina en octubre de 2026.'),
-                                 ('en','Zapatos: last installment this month.','this month (October 2026)','You still owe ₡7,500. It ends in October 2026.')]:
+                                 ('en','Shoes: last installment this month.','this month (October 2026)','You still owe ₡7,500. It ends in October 2026.')]:   # v7.116 · 116-Q42: «Shoes» en inglés
       ctx,pg,errs=await nueva(430,900,lang,clock='2026-10-15T10:00:00-06:00')
-      r=await leer_b7(pg); assert aviso in r['hoy'] and r['saldo']==[15000,1,0], r   # antes de pagar: termina este mes
-      await media(pg); r=await leer_b7(pg); R['b7_media_'+lang]=r
+      R['b7_nombre_'+lang]=await pg.evaluate("S.debts.find(d=>d.id==='k4').name"); assert R['b7_nombre_'+lang]==ZAP[lang], R['b7_nombre_'+lang]   # v7.116 · 6bx.2: el nombre de la tabla, según el idioma al cargar
+      r=await leer_b7(pg,ZAP[lang]); assert aviso in r['hoy'] and r['saldo']==[15000,1,0], r   # antes de pagar: termina este mes
+      await media(pg); r=await leer_b7(pg,ZAP[lang]); R['b7_media_'+lang]=r
       assert r['saldo']==[7500,1,1] and aviso in r['hoy'], r
       assert r['hoja']==hoja and r['motor']==mes5 and r['ics']=='DTSTART:20261028T090000' and any(mes5.split('(')[1].rstrip(')') in s for s in r['paso5']), r
       # v7.114 · spec 6bs.3 punto 1 (N5; cambia lo de v7.59, que era un RRULE con COUNT=1 y «₡15,000»): el mes a medias lleva UN aviso aparte, sin RRULE, con el mes en el UID y lo que falta de ese mes (₡7,500)
       assert len(r['ics3'])==1 and r['ics3'][0].startswith('UID:homecoming-k4-202610@homecoming.app DESCRIPTION:') and '₡7,500' in r['ics3'][0] and '₡15,000' not in r['ics3'][0] and 'RRULE' not in r['ics3'][0], r   # v7.60.2 · la fecha de mes5 («octubre de 2026» / «October 2026»), que es lo que dice la cajita
       if lang=='es':
-        await media(pg); r=await leer_b7(pg); R['b7_entera']=r   # la otra mitad: queda en cero y ahora sí termina este mes
+        await media(pg); r=await leer_b7(pg,ZAP[lang]); R['b7_entera']=r   # la otra mitad: queda en cero y ahora sí termina este mes
         assert r['saldo']==[0,0,2] and aviso in r['hoy'] and r['ics']=='', r
       R['errs_b7_'+lang]=errs; assert not errs, errs
       await ctx.close()
@@ -532,7 +535,7 @@ async def main():
     R['en_rows']=await pg.evaluate("(shCuotas(),(r=>(closeSheet(true),r))([...document.querySelectorAll('#cuoList .row-btn')].map(r=>r.textContent.replace(/\\s+/g,' ').trim())))")   # v7.59 (D7): las filas viven en la hoja «Your installments"
     assert any('1 left' in r for r in R['en_rows']) and any('11 left' in r for r in R['en_rows']), R['en_rows']
     await pg.evaluate("tab='today';render()"); await pg.wait_for_timeout(200)
-    R['en_aviso']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'Zapatos: last installment this month. From November on you have ₡15,000 more a month.' in R['en_aviso'], R['en_aviso']
+    R['en_aviso']=await pg.evaluate("($('cuoCard')||{}).textContent||''"); assert 'Shoes: last installment this month. From November on you have ₡15,000 more a month.' in R['en_aviso'], R['en_aviso']   # v7.116 · 116-Q42: «Shoes»
     R['errs_sheet']=errs; assert not errs, errs
     await ctx.close()
 
