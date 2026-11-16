@@ -6509,7 +6509,7 @@ En 2 y 3, si el pago cambió, se avisa (Wil: «que le digan al usuario»): en la
 | `rate_big` | Revisá la tasa: ¿es {rate}% al año? | Check the rate: is it {rate}% a year? |
 | `sal_range` | Revisá el salario: tiene que ser lo que te entra al mes, por ejemplo 450.000. | Check your salary: it should be what you get each month, for example 450,000. |
 | `wz_budget_all` | Con ese monto pagás todas tus deudas de una vez. | With that amount you pay off all your debts at once. |
-| `ins_bad` | La póliza tiene que ser menos que la cuota. | Insurance must be less than the payment. |
+| `ins_bad` | La póliza tiene que ser menos que la cuota. | Insurance must be less than the installment. (Wil, tarjeta de Diseño 16 nov 21:31:36Z, opción «Sí, con installment»: en la app «payment» es el pago al mes de todo el plan; antes decía «…less than the payment.») |
 | `day_range` | El día de pago va del 1 al 31. | Your payday goes from 1 to 31. |
 | `rate_bad` | No entendí esa tasa. Escribila solo con números, por ejemplo 36. | I couldn't read that rate. Use numbers only, for example 36. |
 | `hrs_range` | Las horas a la semana van de 1 a 112. | Hours per week go from 1 to 112. |
