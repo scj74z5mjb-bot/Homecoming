@@ -1,0 +1,1142 @@
+[
+  {
+    "nombre": "dos_deudas_del_spec",
+    "entrada": {
+      "moneda": "CRC",
+      "campo_cambiado": true,
+      "pago_escrito": "1151400",
+      "deudas": [
+        {
+          "id": "tarjeta",
+          "saldo": "400000",
+          "tasa": "36",
+          "minimo": "20000"
+        },
+        {
+          "id": "prestamo",
+          "saldo": "720000",
+          "tasa": "24",
+          "minimo": "36000",
+          "poliza": "5000"
+        }
+      ]
+    },
+    "resultado": {
+      "aplica_aviso": true,
+      "recorta": true,
+      "motivo": "aplica",
+      "moneda": "CRC",
+      "monto_minimo": "1151400.00",
+      "monto_calculado": "1151400.00",
+      "total_exacto_antes_de_redondeo": "1151400.00",
+      "minimos": "56000.00",
+      "lo_de_mas_minimo": "1095400.00",
+      "pago_escrito": "1151400.00",
+      "pago_guardado": "1151400.00",
+      "lo_de_mas_guardado": "1095400.00",
+      "pagos_quitados": "0.00",
+      "comprobacion_candidato": {
+        "motor_mes1_cero": true,
+        "plan_este_mes": true,
+        "filas_ok": true,
+        "filas": [
+          {
+            "id": "tarjeta",
+            "parte": "412000.00",
+            "pagado": "0.00",
+            "faltan": "412000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          },
+          {
+            "id": "prestamo",
+            "parte": "739400.00",
+            "pagado": "0.00",
+            "faltan": "739400.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          }
+        ]
+      },
+      "plan_resultante": {
+        "estado": "pagado",
+        "meses": [
+          {
+            "mes": 1,
+            "deudas": [
+              {
+                "id": "tarjeta",
+                "saldo_inicial": "400000.00",
+                "interes": "12000.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "20000.00",
+                "pago_extra": "392000.00",
+                "pago_aplicado": "412000.00",
+                "saldo_final": "0.00"
+              },
+              {
+                "id": "prestamo",
+                "saldo_inicial": "720000.00",
+                "interes": "14400.00",
+                "pago_poliza": "5000.00",
+                "pago_minimo": "31000.00",
+                "pago_extra": "703400.00",
+                "pago_aplicado": "739400.00",
+                "saldo_final": "0.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "0.00",
+            "saldo_final_real": {
+              "tarjeta": "0.00",
+              "prestamo": "0.00"
+            }
+          }
+        ],
+        "total_meses": 1,
+        "termina_este_mes": true,
+        "filas": [
+          {
+            "id": "tarjeta",
+            "parte": "412000.00",
+            "pagado": "0.00",
+            "faltan": "412000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          },
+          {
+            "id": "prestamo",
+            "parte": "739400.00",
+            "pagado": "0.00",
+            "faltan": "739400.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "nombre": "centimos_del_spec_en_el_limite",
+    "entrada": {
+      "moneda": "CRC",
+      "campo_cambiado": true,
+      "pago_escrito": "604252",
+      "deudas": [
+        {
+          "id": "a",
+          "saldo": "100000",
+          "tasa": "10",
+          "minimo": "1"
+        },
+        {
+          "id": "b",
+          "saldo": "200000",
+          "tasa": "10",
+          "minimo": "1"
+        },
+        {
+          "id": "c",
+          "saldo": "300001",
+          "tasa": "7",
+          "minimo": "1"
+        }
+      ]
+    },
+    "resultado": {
+      "aplica_aviso": true,
+      "recorta": true,
+      "motivo": "aplica",
+      "moneda": "CRC",
+      "monto_minimo": "604252.00",
+      "monto_calculado": "604252.00",
+      "total_exacto_antes_de_redondeo": "604251.01",
+      "minimos": "3.00",
+      "lo_de_mas_minimo": "604249.00",
+      "pago_escrito": "604252.00",
+      "pago_guardado": "604252.00",
+      "lo_de_mas_guardado": "604249.00",
+      "pagos_quitados": "0.00",
+      "comprobacion_candidato": {
+        "motor_mes1_cero": true,
+        "plan_este_mes": true,
+        "filas_ok": true,
+        "filas": [
+          {
+            "id": "a",
+            "parte": "100834.00",
+            "pagado": "0.00",
+            "faltan": "100834.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          },
+          {
+            "id": "b",
+            "parte": "201667.00",
+            "pagado": "0.00",
+            "faltan": "201667.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          },
+          {
+            "id": "c",
+            "parte": "301752.00",
+            "pagado": "0.00",
+            "faltan": "301752.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          }
+        ]
+      },
+      "plan_resultante": {
+        "estado": "pagado",
+        "meses": [
+          {
+            "mes": 1,
+            "deudas": [
+              {
+                "id": "a",
+                "saldo_inicial": "100000.00",
+                "interes": "833.33",
+                "pago_poliza": "0.00",
+                "pago_minimo": "1.00",
+                "pago_extra": "100832.33",
+                "pago_aplicado": "100833.33",
+                "saldo_final": "0.00"
+              },
+              {
+                "id": "b",
+                "saldo_inicial": "200000.00",
+                "interes": "1666.67",
+                "pago_poliza": "0.00",
+                "pago_minimo": "1.00",
+                "pago_extra": "201665.67",
+                "pago_aplicado": "201666.67",
+                "saldo_final": "0.00"
+              },
+              {
+                "id": "c",
+                "saldo_inicial": "300001.00",
+                "interes": "1750.01",
+                "pago_poliza": "0.00",
+                "pago_minimo": "1.00",
+                "pago_extra": "301750.01",
+                "pago_aplicado": "301751.01",
+                "saldo_final": "0.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "0.99",
+            "saldo_final_real": {
+              "a": "0.00",
+              "b": "0.00",
+              "c": "0.00"
+            }
+          }
+        ],
+        "total_meses": 1,
+        "termina_este_mes": true,
+        "filas": [
+          {
+            "id": "a",
+            "parte": "100834.00",
+            "pagado": "0.00",
+            "faltan": "100834.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          },
+          {
+            "id": "b",
+            "parte": "201667.00",
+            "pagado": "0.00",
+            "faltan": "201667.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          },
+          {
+            "id": "c",
+            "parte": "301752.00",
+            "pagado": "0.00",
+            "faltan": "301752.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "nombre": "un_centimo_menos_no_termina",
+    "entrada": {
+      "moneda": "CRC",
+      "campo_cambiado": true,
+      "pago_escrito": "99.99",
+      "deudas": [
+        {
+          "id": "exacta",
+          "saldo": "100.00",
+          "tasa": "0",
+          "minimo": "10.00"
+        }
+      ]
+    },
+    "resultado": {
+      "aplica_aviso": false,
+      "recorta": false,
+      "motivo": "monto_insuficiente",
+      "moneda": "CRC",
+      "monto_minimo": "100.00",
+      "monto_calculado": "100.00",
+      "total_exacto_antes_de_redondeo": "100.00",
+      "minimos": "10.00",
+      "lo_de_mas_minimo": "90.00",
+      "pago_escrito": "99.99",
+      "pago_guardado": "99.99",
+      "lo_de_mas_guardado": "89.99",
+      "pagos_quitados": "0.00",
+      "comprobacion_candidato": {
+        "motor_mes1_cero": true,
+        "plan_este_mes": true,
+        "filas_ok": true,
+        "filas": [
+          {
+            "id": "exacta",
+            "parte": "100.00",
+            "pagado": "0.00",
+            "faltan": "100.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          }
+        ]
+      },
+      "plan_resultante": {
+        "estado": "pagado",
+        "meses": [
+          {
+            "mes": 1,
+            "deudas": [
+              {
+                "id": "exacta",
+                "saldo_inicial": "100.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "10.00",
+                "pago_extra": "89.99",
+                "pago_aplicado": "99.99",
+                "saldo_final": "0.01"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "0.00",
+            "saldo_final_real": {
+              "exacta": "0.01"
+            }
+          },
+          {
+            "mes": 2,
+            "deudas": [
+              {
+                "id": "exacta",
+                "saldo_inicial": "0.01",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "0.01",
+                "pago_extra": "0.00",
+                "pago_aplicado": "0.01",
+                "saldo_final": "0.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "99.98"
+          }
+        ],
+        "total_meses": 2,
+        "termina_este_mes": false
+      }
+    }
+  },
+  {
+    "nombre": "una_deuda_en_dolares",
+    "entrada": {
+      "moneda": "USD",
+      "campo_cambiado": true,
+      "pago_escrito": "101.00",
+      "deudas": [
+        {
+          "id": "dolar",
+          "saldo": "100.00",
+          "tasa": "12",
+          "minimo": "10.00"
+        }
+      ]
+    },
+    "resultado": {
+      "aplica_aviso": true,
+      "recorta": true,
+      "motivo": "aplica",
+      "moneda": "USD",
+      "monto_minimo": "101.00",
+      "monto_calculado": "101.00",
+      "total_exacto_antes_de_redondeo": "101.00",
+      "minimos": "10.00",
+      "lo_de_mas_minimo": "91.00",
+      "pago_escrito": "101.00",
+      "pago_guardado": "101.00",
+      "lo_de_mas_guardado": "91.00",
+      "pagos_quitados": "0.00",
+      "comprobacion_candidato": {
+        "motor_mes1_cero": true,
+        "plan_este_mes": true,
+        "filas_ok": true,
+        "filas": [
+          {
+            "id": "dolar",
+            "parte": "101.00",
+            "pagado": "0.00",
+            "faltan": "101.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          }
+        ]
+      },
+      "plan_resultante": {
+        "estado": "pagado",
+        "meses": [
+          {
+            "mes": 1,
+            "deudas": [
+              {
+                "id": "dolar",
+                "saldo_inicial": "100.00",
+                "interes": "1.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "10.00",
+                "pago_extra": "91.00",
+                "pago_aplicado": "101.00",
+                "saldo_final": "0.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "0.00",
+            "saldo_final_real": {
+              "dolar": "0.00"
+            }
+          }
+        ],
+        "total_meses": 1,
+        "termina_este_mes": true,
+        "filas": [
+          {
+            "id": "dolar",
+            "parte": "101.00",
+            "pagado": "0.00",
+            "faltan": "101.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "nombre": "pago_a_medias_con_interes_ya_anotado",
+    "entrada": {
+      "moneda": "CRC",
+      "campo_cambiado": true,
+      "pago_escrito": "110000",
+      "deudas": [
+        {
+          "id": "parcial",
+          "saldo": "90000",
+          "tasa": "12",
+          "minimo": "10000",
+          "pagos_normales": [
+            {
+              "total": "20000",
+              "interes": "10000",
+              "poliza": "0"
+            }
+          ]
+        }
+      ]
+    },
+    "resultado": {
+      "aplica_aviso": true,
+      "recorta": true,
+      "motivo": "aplica",
+      "moneda": "CRC",
+      "monto_minimo": "110000.00",
+      "monto_calculado": "110000.00",
+      "total_exacto_antes_de_redondeo": "110000.00",
+      "minimos": "10000.00",
+      "lo_de_mas_minimo": "100000.00",
+      "pago_escrito": "110000.00",
+      "pago_guardado": "110000.00",
+      "lo_de_mas_guardado": "100000.00",
+      "pagos_quitados": "0.00",
+      "comprobacion_candidato": {
+        "motor_mes1_cero": true,
+        "plan_este_mes": true,
+        "filas_ok": true,
+        "filas": [
+          {
+            "id": "parcial",
+            "parte": "110000.00",
+            "pagado": "20000.00",
+            "faltan": "90000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          }
+        ]
+      },
+      "plan_resultante": {
+        "estado": "pagado",
+        "meses": [
+          {
+            "mes": 1,
+            "deudas": [
+              {
+                "id": "parcial",
+                "saldo_inicial": "100000.00",
+                "interes": "10000.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "10000.00",
+                "pago_extra": "100000.00",
+                "pago_aplicado": "110000.00",
+                "saldo_final": "0.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "0.00",
+            "saldo_final_real": {
+              "parcial": "0.00"
+            }
+          }
+        ],
+        "total_meses": 1,
+        "termina_este_mes": true,
+        "filas": [
+          {
+            "id": "parcial",
+            "parte": "110000.00",
+            "pagado": "20000.00",
+            "faltan": "90000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "nombre": "pago_a_deuda_quitada_cuenta_en_mes_uno",
+    "entrada": {
+      "moneda": "CRC",
+      "campo_cambiado": true,
+      "pago_escrito": "150000",
+      "deudas": [
+        {
+          "id": "viva",
+          "saldo": "100000",
+          "tasa": "0",
+          "minimo": "10000"
+        }
+      ],
+      "pagos_quitados": [
+        {
+          "id": "quitada",
+          "total": "50000"
+        }
+      ]
+    },
+    "resultado": {
+      "aplica_aviso": true,
+      "recorta": true,
+      "motivo": "aplica",
+      "moneda": "CRC",
+      "monto_minimo": "150000.00",
+      "monto_calculado": "150000.00",
+      "total_exacto_antes_de_redondeo": "150000.00",
+      "minimos": "10000.00",
+      "lo_de_mas_minimo": "140000.00",
+      "pago_escrito": "150000.00",
+      "pago_guardado": "150000.00",
+      "lo_de_mas_guardado": "140000.00",
+      "pagos_quitados": "50000.00",
+      "comprobacion_candidato": {
+        "motor_mes1_cero": true,
+        "plan_este_mes": true,
+        "filas_ok": true,
+        "filas": [
+          {
+            "id": "viva",
+            "parte": "100000.00",
+            "pagado": "0.00",
+            "faltan": "100000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          }
+        ]
+      },
+      "plan_resultante": {
+        "estado": "pagado",
+        "meses": [
+          {
+            "mes": 1,
+            "deudas": [
+              {
+                "id": "viva",
+                "saldo_inicial": "100000.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "10000.00",
+                "pago_extra": "90000.00",
+                "pago_aplicado": "100000.00",
+                "saldo_final": "0.00"
+              }
+            ],
+            "pago_quitadas": "50000.00",
+            "remanente": "0.00",
+            "saldo_final_real": {
+              "viva": "0.00"
+            }
+          }
+        ],
+        "total_meses": 1,
+        "termina_este_mes": true,
+        "filas": [
+          {
+            "id": "viva",
+            "parte": "100000.00",
+            "pagado": "0.00",
+            "faltan": "100000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "nombre": "compra_con_varias_cuotas_impide_aviso",
+    "entrada": {
+      "moneda": "CRC",
+      "campo_cambiado": true,
+      "pago_escrito": "5000000",
+      "deudas": [
+        {
+          "id": "tarjeta",
+          "saldo": "400000",
+          "tasa": "36",
+          "minimo": "20000"
+        },
+        {
+          "id": "compra",
+          "saldo": "300000",
+          "tasa": "0",
+          "minimo": "50000",
+          "compra_a_cuotas": true
+        }
+      ]
+    },
+    "resultado": {
+      "aplica_aviso": false,
+      "recorta": false,
+      "motivo": "compra_con_varias_cuotas",
+      "moneda": "CRC",
+      "monto_minimo": null,
+      "monto_calculado": "712000.00",
+      "total_exacto_antes_de_redondeo": "712000.00",
+      "minimos": "70000.00",
+      "lo_de_mas_minimo": null,
+      "pago_escrito": "5000000.00",
+      "pago_guardado": "5000000.00",
+      "lo_de_mas_guardado": "4930000.00",
+      "pagos_quitados": "0.00",
+      "comprobacion_candidato": null,
+      "plan_resultante": {
+        "estado": "pagado",
+        "meses": [
+          {
+            "mes": 1,
+            "deudas": [
+              {
+                "id": "tarjeta",
+                "saldo_inicial": "400000.00",
+                "interes": "12000.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "20000.00",
+                "pago_extra": "392000.00",
+                "pago_aplicado": "412000.00",
+                "saldo_final": "0.00"
+              },
+              {
+                "id": "compra",
+                "saldo_inicial": "300000.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "50000.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "50000.00",
+                "saldo_final": "250000.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "4538000.00",
+            "saldo_final_real": {
+              "tarjeta": "0.00",
+              "compra": "250000.00"
+            }
+          },
+          {
+            "mes": 2,
+            "deudas": [
+              {
+                "id": "tarjeta",
+                "saldo_inicial": "0.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "0.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "0.00",
+                "saldo_final": "0.00"
+              },
+              {
+                "id": "compra",
+                "saldo_inicial": "250000.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "50000.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "50000.00",
+                "saldo_final": "200000.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "4950000.00"
+          },
+          {
+            "mes": 3,
+            "deudas": [
+              {
+                "id": "tarjeta",
+                "saldo_inicial": "0.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "0.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "0.00",
+                "saldo_final": "0.00"
+              },
+              {
+                "id": "compra",
+                "saldo_inicial": "200000.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "50000.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "50000.00",
+                "saldo_final": "150000.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "4950000.00"
+          },
+          {
+            "mes": 4,
+            "deudas": [
+              {
+                "id": "tarjeta",
+                "saldo_inicial": "0.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "0.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "0.00",
+                "saldo_final": "0.00"
+              },
+              {
+                "id": "compra",
+                "saldo_inicial": "150000.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "50000.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "50000.00",
+                "saldo_final": "100000.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "4950000.00"
+          },
+          {
+            "mes": 5,
+            "deudas": [
+              {
+                "id": "tarjeta",
+                "saldo_inicial": "0.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "0.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "0.00",
+                "saldo_final": "0.00"
+              },
+              {
+                "id": "compra",
+                "saldo_inicial": "100000.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "50000.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "50000.00",
+                "saldo_final": "50000.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "4950000.00"
+          },
+          {
+            "mes": 6,
+            "deudas": [
+              {
+                "id": "tarjeta",
+                "saldo_inicial": "0.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "0.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "0.00",
+                "saldo_final": "0.00"
+              },
+              {
+                "id": "compra",
+                "saldo_inicial": "50000.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "50000.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "50000.00",
+                "saldo_final": "0.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "4950000.00"
+          }
+        ],
+        "total_meses": 6,
+        "termina_este_mes": false
+      }
+    }
+  },
+  {
+    "nombre": "compra_en_ultima_cuota_si_aplica",
+    "entrada": {
+      "moneda": "CRC",
+      "campo_cambiado": true,
+      "pago_escrito": "140000",
+      "deudas": [
+        {
+          "id": "tarjeta",
+          "saldo": "100000",
+          "tasa": "0",
+          "minimo": "10000"
+        },
+        {
+          "id": "ultima",
+          "saldo": "40000",
+          "tasa": "0",
+          "minimo": "50000",
+          "compra_a_cuotas": true
+        }
+      ]
+    },
+    "resultado": {
+      "aplica_aviso": true,
+      "recorta": true,
+      "motivo": "aplica",
+      "moneda": "CRC",
+      "monto_minimo": "140000.00",
+      "monto_calculado": "140000.00",
+      "total_exacto_antes_de_redondeo": "140000.00",
+      "minimos": "50000.00",
+      "lo_de_mas_minimo": "90000.00",
+      "pago_escrito": "140000.00",
+      "pago_guardado": "140000.00",
+      "lo_de_mas_guardado": "90000.00",
+      "pagos_quitados": "0.00",
+      "comprobacion_candidato": {
+        "motor_mes1_cero": true,
+        "plan_este_mes": true,
+        "filas_ok": true,
+        "filas": [
+          {
+            "id": "tarjeta",
+            "parte": "100000.00",
+            "pagado": "0.00",
+            "faltan": "100000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          },
+          {
+            "id": "ultima",
+            "parte": "40000.00",
+            "pagado": "0.00",
+            "faltan": "40000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          }
+        ]
+      },
+      "plan_resultante": {
+        "estado": "pagado",
+        "meses": [
+          {
+            "mes": 1,
+            "deudas": [
+              {
+                "id": "tarjeta",
+                "saldo_inicial": "100000.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "10000.00",
+                "pago_extra": "90000.00",
+                "pago_aplicado": "100000.00",
+                "saldo_final": "0.00"
+              },
+              {
+                "id": "ultima",
+                "saldo_inicial": "40000.00",
+                "interes": "0.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "40000.00",
+                "pago_extra": "0.00",
+                "pago_aplicado": "40000.00",
+                "saldo_final": "0.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "0.00",
+            "saldo_final_real": {
+              "tarjeta": "0.00",
+              "ultima": "0.00"
+            }
+          }
+        ],
+        "total_meses": 1,
+        "termina_este_mes": true,
+        "filas": [
+          {
+            "id": "tarjeta",
+            "parte": "100000.00",
+            "pagado": "0.00",
+            "faltan": "100000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          },
+          {
+            "id": "ultima",
+            "parte": "40000.00",
+            "pagado": "0.00",
+            "faltan": "40000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "nombre": "campo_sin_tocar_no_avisa_ni_recorta",
+    "entrada": {
+      "moneda": "CRC",
+      "campo_cambiado": false,
+      "pago_escrito": "1151400",
+      "deudas": [
+        {
+          "id": "tarjeta",
+          "saldo": "400000",
+          "tasa": "36",
+          "minimo": "20000"
+        },
+        {
+          "id": "prestamo",
+          "saldo": "720000",
+          "tasa": "24",
+          "minimo": "36000",
+          "poliza": "5000"
+        }
+      ]
+    },
+    "resultado": {
+      "aplica_aviso": false,
+      "recorta": false,
+      "motivo": "campo_sin_cambios",
+      "moneda": "CRC",
+      "monto_minimo": "1151400.00",
+      "monto_calculado": "1151400.00",
+      "total_exacto_antes_de_redondeo": "1151400.00",
+      "minimos": "56000.00",
+      "lo_de_mas_minimo": "1095400.00",
+      "pago_escrito": "1151400.00",
+      "pago_guardado": "1151400.00",
+      "lo_de_mas_guardado": "1095400.00",
+      "pagos_quitados": "0.00",
+      "comprobacion_candidato": {
+        "motor_mes1_cero": true,
+        "plan_este_mes": true,
+        "filas_ok": true,
+        "filas": [
+          {
+            "id": "tarjeta",
+            "parte": "412000.00",
+            "pagado": "0.00",
+            "faltan": "412000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          },
+          {
+            "id": "prestamo",
+            "parte": "739400.00",
+            "pagado": "0.00",
+            "faltan": "739400.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false,
+            "saldo_final_real": "0.00"
+          }
+        ]
+      },
+      "plan_resultante": {
+        "estado": "pagado",
+        "meses": [
+          {
+            "mes": 1,
+            "deudas": [
+              {
+                "id": "tarjeta",
+                "saldo_inicial": "400000.00",
+                "interes": "12000.00",
+                "pago_poliza": "0.00",
+                "pago_minimo": "20000.00",
+                "pago_extra": "392000.00",
+                "pago_aplicado": "412000.00",
+                "saldo_final": "0.00"
+              },
+              {
+                "id": "prestamo",
+                "saldo_inicial": "720000.00",
+                "interes": "14400.00",
+                "pago_poliza": "5000.00",
+                "pago_minimo": "31000.00",
+                "pago_extra": "703400.00",
+                "pago_aplicado": "739400.00",
+                "saldo_final": "0.00"
+              }
+            ],
+            "pago_quitadas": "0.00",
+            "remanente": "0.00",
+            "saldo_final_real": {
+              "tarjeta": "0.00",
+              "prestamo": "0.00"
+            }
+          }
+        ],
+        "total_meses": 1,
+        "termina_este_mes": true,
+        "filas": [
+          {
+            "id": "tarjeta",
+            "parte": "412000.00",
+            "pagado": "0.00",
+            "faltan": "412000.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          },
+          {
+            "id": "prestamo",
+            "parte": "739400.00",
+            "pagado": "0.00",
+            "faltan": "739400.00",
+            "queda_cero": true,
+            "pagada": false,
+            "sin_saldo": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "nombre": "sin_nada_que_pagar",
+    "entrada": {
+      "moneda": "USD",
+      "campo_cambiado": true,
+      "pago_escrito": "50000",
+      "deudas": [
+        {
+          "id": "cero",
+          "saldo": "0",
+          "tasa": "0",
+          "minimo": "100"
+        }
+      ]
+    },
+    "resultado": {
+      "aplica_aviso": false,
+      "recorta": false,
+      "motivo": "sin_nada_que_pagar",
+      "moneda": "USD",
+      "monto_minimo": null,
+      "monto_calculado": "0.00",
+      "total_exacto_antes_de_redondeo": "0.00",
+      "minimos": "0.00",
+      "lo_de_mas_minimo": null,
+      "pago_escrito": "50000.00",
+      "pago_guardado": "50000.00",
+      "lo_de_mas_guardado": "50000.00",
+      "pagos_quitados": "0.00",
+      "comprobacion_candidato": null,
+      "plan_resultante": {
+        "estado": "pagado",
+        "meses": [],
+        "total_meses": 0,
+        "termina_este_mes": true
+      }
+    }
+  }
+]
