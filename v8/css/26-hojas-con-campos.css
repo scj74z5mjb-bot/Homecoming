@@ -80,3 +80,7 @@
 /* Espacio entre el título y el cuadrito de color de «Ya pagué» (Wil, 13 nov 03:30Z: «el cuadrito está pegando con el texto de arriba… siempre un pequeñito espacio»).
    El título de estas hojas deja 4 px abajo porque casi siempre lo sigue su frase. Acá lo sigue la fila del cuadrito: pasa a 12 px. Prueba: espacio.js (mínimo 8). */
 #sheet:not(.full) #sheetBody:has(input,select)>h3+.yp-n{margin-top:12px}
+/* spec 6aw.2 d (K110, 16 nov): en «Cuánto va a cada grupo» el nombre del grupo es texto gris, sin caja (sin borde y sin fondo), con su lápiz
+   a la derecha (6be.3); la regla general de arriba le había puesto caja y relleno, y como bgNameFit mide solo el texto, el nombre salía cortado (K109).
+   Con el foco, se ve como los otros campos (la regla de arriba). */
+#sheet #sheetBody input.bg-name:not(:focus){height:auto;min-height:44px;padding:15px 0 7px;border:0;border-radius:4px;background:none;box-shadow:none;color:var(--cr-muted);font-size:1rem}

@@ -1956,6 +1956,10 @@ body.onb-barrio #view{padding:0}
 /* Espacio entre el título y el cuadrito de color de «Ya pagué» (Wil, 13 nov 03:30Z: «el cuadrito está pegando con el texto de arriba… siempre un pequeñito espacio»).
    El título de estas hojas deja 4 px abajo porque casi siempre lo sigue su frase. Acá lo sigue la fila del cuadrito: pasa a 12 px. Prueba: espacio.js (mínimo 8). */
 #sheet:not(.full) #sheetBody:has(input,select)>h3+.yp-n{margin-top:12px}
+/* spec 6aw.2 d (K110, 16 nov): en «Cuánto va a cada grupo» el nombre del grupo es texto gris, sin caja (sin borde y sin fondo), con su lápiz
+   a la derecha (6be.3); la regla general de arriba le había puesto caja y relleno, y como bgNameFit mide solo el texto, el nombre salía cortado (K109).
+   Con el foco, se ve como los otros campos (la regla de arriba). */
+#sheet #sheetBody input.bg-name:not(:focus){height:auto;min-height:44px;padding:15px 0 7px;border:0;border-radius:4px;background:none;box-shadow:none;color:var(--cr-muted);font-size:1rem}
 
 /* v8 · v8/css/27-anotar.css */
 /* 6v8.1 fila 23 (Wil 13 nov 03:28:27Z; tarjeta «Atajo ya, repetidos después» 03:29:46Z). Copia de anotar.css del hilo de diseño. */
@@ -7570,24 +7574,6 @@ window.__V8_FLOTA_ARTE = {"avioncito": "UklGRkhOAABXRUJQVlA4WAoAAAAQAAAAjAEA+gAA
   const mirar = () => { new MutationObserver(m => { if (m.some(x => x.addedNodes.length)) luego(); }).observe(document.body, { childList: true, subtree: true }); todos(); };
   (window.__v8runs = window.__v8runs || []).push(todos);   // 06-render-al-momento.js lo corre al terminar render()
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mirar); else mirar();
-})();
-
-/* v8 · v8/js/32-nombre-grupo.js */
-/* Arreglo de un error (16 nov; lo halló Diseño): en «Cuánto va a cada grupo» (la hoja que abre «Activar el PRO») los nombres salían cortados
-   («C», «C…», «Gu…»). bgNameFit (spec 6aw.2 d) ajusta el campo al texto + 2 px, pensado para un campo sin relleno ni borde; la hoja de la v8
-   le pone relleno y borde (box-sizing: border-box). Aquí se suma lo que la caja ocupa. Sin texto nuevo ni cifras. Prueba v8/nombre-grupo.cjs.
-   window.__v8NombreGrupo = false lo apaga (MUTANTE de la prueba). */
-(function(){
-  if (typeof bgNameFit !== 'function') return;
-  const fit = bgNameFit;
-  bgNameFit = function(el){
-    const r = fit.apply(this, arguments);
-    if (window.__v8NombreGrupo === false || !el || !el.style.width || document.activeElement === el) return r;
-    const c = getComputedStyle(el); if (c.boxSizing !== 'border-box') return r;
-    const caja = (parseFloat(c.paddingLeft) || 0) + (parseFloat(c.paddingRight) || 0) + (parseFloat(c.borderLeftWidth) || 0) + (parseFloat(c.borderRightWidth) || 0);
-    if (caja > 0) el.style.width = Math.ceil(parseFloat(el.style.width) + caja) + 'px';
-    return r;
-  };
 })();
 
 /* v8 · v8/js/50-y-si.js */

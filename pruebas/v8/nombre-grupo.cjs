@@ -1,12 +1,14 @@
-// Arreglo de un error (16 nov; lo halló Diseño, NOTAS-pro.md hallazgo aparte 2): «Cuánto va a cada grupo», la hoja que se abre al tocar
-// «Activar el PRO», cortaba los nombres de los grupos («C», «C…», «Gu…»). bgNameFit (spec 6aw.2 d) mide el texto y le suma 2 px; la hoja de la
-// v8 le pone a los campos 16 px de relleno a cada lado y 1 px de borde, así que al campo le faltaban 34 px.
+// Arreglo de un error (16 nov; K109, lo halló Diseño, NOTAS-pro.md hallazgo aparte 2; K110): «Cuánto va a cada grupo», la hoja que se abre al
+// tocar «Activar el PRO», cortaba los nombres de los grupos («C», «C…», «Gu…»). El spec 6aw.2 d pide el nombre como texto gris, sin caja (sin
+// borde y sin fondo); la regla general de campos de la v8 le puso caja y relleno, y bgNameFit mide solo el texto (+2 px): faltaban 34 px.
 // Qué mide, entrando por el camino de verdad (Tu plata › el PRO › «Activar el PRO»), a 440, 390 y 320, de día y de noche, ES y EN:
+//  · 6aw.2 d: sin foco, el nombre va sin borde y sin fondo (texto gris);
 //  · cada nombre de fábrica cabe entero: el ancho del campo ≥ texto (con la misma letra) + relleno + borde;
 //  · el lápiz queda a la derecha del campo, sin taparlo, y el campo no se sale de su fila;
 //  · control: un nombre de 30 letras no se sale de la fila (ahí sí puede cortar con «…», como antes);
 //  · control: con el foco, el campo ocupa la fila (la regla :focus de la v7).
-// Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/nombre-grupo.cjs   · APP= otra index.html · MUTANTE=1 apaga el arreglo (tiene que fallar)
+// Uso (desde pruebas/): NODE_PATH=$(npm root -g) node v8/nombre-grupo.cjs   · APP= otra index.html
+//   MUTANTE=1 le vuelve a poner la caja de la regla general (el error del 16 nov) y MUTANTE=2 la caja con el ancho corregido: las dos tienen que fallar
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const APP = process.env.APP || path.join(__dirname, '..', '..', 'app', 'index.html');
@@ -21,7 +23,8 @@ const MEDIR = () => [...document.querySelectorAll('#sheetBody .bg-name')].map(e 
   const caja = parseFloat(c.paddingLeft) + parseFloat(c.paddingRight) + parseFloat(c.borderLeftWidth) + parseFloat(c.borderRightWidth);
   const r = e.getBoundingClientRect(), fila = e.closest('.bg-nr').getBoundingClientRect(), pen = e.parentElement.querySelector('.bg-pen');
   const p = pen && pen.getBoundingClientRect();
-  return { txt: e.value || e.placeholder, w: +r.width.toFixed(1), necesita: +(tw + caja).toFixed(1), caja,
+  const sinCaja = (c.borderTopStyle === 'none' || parseFloat(c.borderTopWidth) === 0) && (c.backgroundColor === 'rgba(0, 0, 0, 0)' || c.backgroundColor === 'transparent') && c.backgroundImage === 'none';
+  return { txt: e.value || e.placeholder, w: +r.width.toFixed(1), necesita: +(tw + caja).toFixed(1), caja, sinCaja,
     penDer: p ? p.left >= r.right - 0.5 : null, dentro: r.left >= fila.left - 0.5 && r.right <= fila.right + 0.5 && r.right <= innerWidth };
 });
 
@@ -34,7 +37,12 @@ const MEDIR = () => [...document.querySelectorAll('#sheetBody .bg-name')].map(e 
     const err = []; pg.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
     await pg.clock.setFixedTime(new Date('2026-11-16T10:00:00-06:00'));
     await pg.goto('file://' + APP); await pg.waitForFunction(() => typeof loadDemo === 'function');
-    if (process.env.MUTANTE === '1') await pg.evaluate(() => { window.__v8NombreGrupo = false; });
+    if (process.env.MUTANTE === '1' || process.env.MUTANTE === '2') await pg.evaluate(m => {
+      const st = document.createElement('style');
+      st.textContent = '#sheet #sheetBody input.bg-name:not(:focus){height:52px;padding:0 16px;border:1.5px solid var(--cr-field);border-radius:12px;background:var(--cr-block)}';
+      document.head.appendChild(st);
+      if (m === '2') { const f = bgNameFit; bgNameFit = function (el) { const r = f.apply(this, arguments); if (el && el.style.width && document.activeElement !== el) el.style.width = (parseFloat(el.style.width) + 35) + 'px'; return r; }; }
+    }, process.env.MUTANTE);
     await pg.evaluate(([l, th]) => { loadDemo('base'); S.onboarded = true; S.toured = true; S.lang = l; S.theme = th;
       S.tips = { today: 1, debts: 1, savings: 1, money: 1, progress: 1 }; delete S.pro; save(true); tab = 'savings'; render(); shPro(); }, [lang, tema]);
     await pg.waitForTimeout(600);
@@ -44,6 +52,7 @@ const MEDIR = () => [...document.querySelectorAll('#sheetBody .bg-name')].map(e 
     const L = await pg.evaluate(MEDIR); R[et] = L;
     ok(L.length === 5, `${et}: «Cuánto va a cada grupo» no abrió con 5 nombres (${L.length})`);
     for (const x of L) {
+      ok(x.sinCaja, `${et}: «${x.txt}» con caja (borde o fondo); 6aw.2 d lo pide como texto`);
       ok(x.w >= x.necesita - 0.5, `${et}: «${x.txt}» cortado: el campo mide ${x.w} y el nombre pide ${x.necesita}`);
       ok(x.penDer === true, `${et}: el lápiz tapa «${x.txt}»`); ok(x.dentro, `${et}: «${x.txt}» se sale de su fila`);
     }
