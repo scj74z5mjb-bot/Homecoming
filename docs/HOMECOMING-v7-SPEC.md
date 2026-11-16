@@ -5662,21 +5662,26 @@ Antes, en iPhone con Safari sin instalar, «Ponela en tu inicio» le ganaba siem
 - **Aviso 1 · póliza mayor que la cuota** (`prov_poliza`). Sale por cada préstamo con saldo cuya póliza es más que su cuota (`ins > min`), solo cuando el plan no termina (el pago no cubre intereses y pólizas, o `plan().ok` es falso). Con la póliza igual a la cuota no sale; con un pago que sí termina, tampoco.
   - ES: «La póliza de {name} ({ins}) es más que su cuota ({min}). Revisá esos dos datos.»
   - EN: «The insurance on {name} ({ins}) is more than its installment ({min}). Check those two amounts.»
-  - Cómo llega ese dato: Armá tu plan y la hoja de la deuda NO lo dejan guardar; las dos recortan la póliza a la cuota (`wizRead`: `d.ins=Math.min(d.ins,d.min)`; `debtSave`: `Math.min(o.min, …)`). Llega de un archivo, de otro teléfono o de datos viejos. Desde 6v8.25 los dos formularios avisan del recorte.
+  - Cómo llega ese dato: desde 6v8.25 (6bu.16) Armá tu plan y la hoja de la deuda NO lo dejan guardar: no guardan y avisan con `ins_bad`. Llega de un archivo, de otro teléfono o de datos viejos, que no se tocan. Por eso este aviso se queda.
 - **Aviso 2 · más de 1200 meses** (`prov_tope`). Sale cuando hay deudas con saldo, el pago cubre los mínimos y es más que intereses y pólizas, y aun así `plan().ok` es falso: es el tope de 1200 meses del motor. Con 1200 meses justos no sale.
   - ES: «Con este pago, tu plan tarda más de 100 años. Si pagás más, termina antes.»
   - EN: «With this payment, your plan takes more than 100 years. If you pay more, it ends sooner.»
 - Capa `v8/js/30-avisos-plan.js`. Prueba `pruebas/v8/avisos-plan.cjs` (escrita antes de la capa; con la app sin la capa falla): los dos avisos, sus controles (póliza igual a la cuota, pago que termina, 1200 y 1201 meses), el nombre con HTML que se lee tal cual, español e inglés.
 
-### 6v8.25 · Los formularios avisan cuando bajan la póliza a la cuota (16 nov; K108; Wil, por la directora 14:05Z, «Si dele»)
-- **TEXTO PROVISIONAL**, como 6v8.24: lo escribió el constructor para que el aviso exista y se pueda probar. Diseño escribe el final y Wil lo aprueba; no sube a beta sin ese sí. Va con `data-provisional="1"` y la clave `prov_recorte`.
-- **Sin matemática nueva** (P142): el recorte ya existe y no cambia (`wizRead` y `debtSave` guardan `min(póliza, cuota)`). El aviso solo dice lo que va a pasar al guardar. Ninguna cifra cambia.
-- **Dónde:** debajo del campo «Pólizas al mes (opcional)» (`f_insm`) de un préstamo, en Armá tu plan (`#wIns`, compara con `#wMin`, leídos con `numK` como `wizRead`) y en la hoja de la deuda (`#dIns`, compara con `#dMin`, leídos con `num` como `debtSave`). Una línea, `aria-live="polite"`, y el campo la nombra con `aria-describedby`.
-- **Cuándo:** mientras la persona escribe, y al abrir el formulario con datos viejos: tipo préstamo, póliza mayor que 0, cuota mayor que 0 y póliza mayor que la cuota. Con la póliza igual a la cuota, sin cuota, o en una tarjeta o compra a cuotas, no sale. Se va sola al corregir.
-  - ES: «Las pólizas no pueden ser más que la cuota. Al guardar quedan en {min}.»
-  - EN: «Insurance can't be more than the installment. When you save, it stays at {min}.»
-  - `{min}` es la cuota escrita, con `money()`: lo mismo que se guarda.
-- Capa `v8/js/31-aviso-recorte.js`. Prueba `pruebas/v8/aviso-recorte.cjs` (escrita antes de la capa; con la app sin la capa falla): los dos formularios, lo que se guarda = el número del aviso, controles (igual, sin cuota, tarjeta, cuotas, corregir), datos viejos al abrir, español e inglés, 320 px sin desborde.
+### 6v8.25 · La póliza tiene que ser menos que la cuota: no se guarda y avisa (16 nov; Wil 19:31:58Z, «A. No guardar y avisar»; trae 6bu.16)
+- **Qué cambió:** el 16 nov a las 14:05Z (K108, «Si dele») esta sección era un aviso gris provisional (`prov_recorte`) que decía que la póliza se iba a bajar a la cuota. Wil decidió en una tarjeta a las 19:31:58Z «A. No guardar y avisar», que es la regla 6bu.16 de la App (13 nov; rama `proto/v7116`, 3b191c7a). Se quitan el aviso gris, la clave `prov_recorte` y los dos recortes.
+- **La regla (6bu.16, tal cual):** en un préstamo, si la póliza que se va a guardar no es menor que la cuota (póliza ≥ cuota), no se guarda nada de esa deuda y sale `ins_bad` en la línea de error: `#wErr` en Armá tu plan (`wizRead`) y `#dErr` en la hoja de la deuda (`debtSave`). El foco va al campo de la póliza. Se quitan los recortes `d.ins=Math.min(d.ins,d.min)` (`wizRead`) y `Math.min(o.min, …)` (`debtSave`).
+  - Vale cuando la persona cambió la póliza **o** la cuota (en la hoja, también el tipo): bajar la cuota a ₡200,000 en un préstamo con póliza ₡210,000 guardada también avisa.
+  - Póliza 0 o vacía, como siempre (sin póliza).
+  - Orden: después de los errores que ya existen en la v8 (en Armá tu plan: saldo, tasa, cuota, día).
+- **Texto, aprobado por Wil (6bu.11), no provisional:**
+  - ES: «La póliza tiene que ser menos que la cuota.»
+  - EN: «Insurance must be less than the payment.»
+- **Ejemplo con cifras:** cuota ₡215,000. Póliza ₡300,000 → aviso, nada guardado (antes guardaba ₡215,000). Póliza ₡215,000 → aviso (igual no es menos). Póliza ₡214,999 → se guarda ₡214,999.
+- **Lo guardado no se toca** (6bu.10): una deuda con la póliza igual o mayor que la cuota que llegó de un archivo, de otro teléfono o de datos viejos se queda como está; abrir la hoja (o editarla en Armá tu plan) y guardar sin tocar la póliza ni la cuota no avisa y deja la póliza guardada. Para esos datos sigue el aviso de «Tu plan» (6v8.24, aviso 1).
+- **No cambia:** la póliza de «Ya pagué» (`pIns`) y el motor. Sin cifra nueva (P142): solo se deja de guardar un dato que no sirve.
+- Capa `v8/js/31-poliza-cuota.js` (reemplaza `31-aviso-recorte.js`). Si la base ya trae `ins_bad` (al unir la v7.116), la capa no hace nada.
+- Prueba `pruebas/v8/poliza-cuota.cjs` (reemplaza `aviso-recorte.cjs`; escrita antes de la capa): la hoja con una deuda guardada (₡300,000 y ₡215,000 avisan y `S.debts` igual, ₡214,999 se guarda), bajar la cuota, guardar sin tocar una póliza ≥ cuota (y cambiar solo el nombre), una deuda nueva desde la hoja (y sin póliza sí se guarda); Armá tu plan con wizRead y «Agregar» (el error de la tasa sale primero; ₡214,999 pasa), editar sin tocar y bajar la cuota; el foco en la póliza; sin el aviso gris; ES y EN, 390 y 320 px. Con la app del recorte falla; `MUTANTE=1` (capa apagada) falla.
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
