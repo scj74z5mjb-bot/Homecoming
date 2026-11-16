@@ -1,7 +1,7 @@
-# Filas abiertas por dueño (16 nov 2026, 23:15Z)
+# Filas abiertas por dueño (16 nov 2026, 23:40Z)
 
 Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
-Total: 64 filas abiertas o en curso.
+Total: 65 filas abiertas o en curso.
 
 
 ## App (28)
@@ -35,7 +35,7 @@ Total: 64 filas abiertas o en curso.
 - P141: Arreglar recorrido nuevo y seguridad
 - P144: Día de pago con el selector del iPhone
 
-## Diseño (9)
+## Diseño (8)
 
 - P104: ¿Las cajitas se ven hechas por IA? Buscar unslop y discutir (en curso)
 - P127: Rediseño completo para la v8 (Financy)
@@ -45,9 +45,8 @@ Total: 64 filas abiertas o en curso.
 - P139: Términos y condiciones
 - P145: Tres «Anotar» en Tu plata
 - P146: Centrar el botón del ahorro en cero
-- P147: Rediseñar la pantalla del PRO
 
-## App · constructor v8 (17)
+## App · constructor v8 (19)
 
 - K106: Punto blanco en «Tu lista»
 - P143: Quitar el dominó de los íconos
@@ -65,6 +64,8 @@ Total: 64 filas abiertas o en curso.
 - P162: Recorrido: quitar el globo «Esto pagás al mes»
 - P163: Recorrido del PRO: un paso en «Lo básico»
 - P164: Recorrido: cinco frases nuevas
+- P165: Pantalla del PRO con «Lo que viene»
+- P166: PRO: textos de «Lo que viene»
 - P152: Aviso: plan de más de 1200 meses
 
 ## App + Revisión (1)
