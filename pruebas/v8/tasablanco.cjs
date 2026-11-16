@@ -22,7 +22,8 @@ async function pagina(ctx, lang, cur) {
 async function hoja(pg, id, campos, tipo) {
   await pg.evaluate(i => { closeSheet && closeSheet(true); shDebt(i || undefined); }, id); await pg.waitForTimeout(350);
   if (tipo) { await pg.click(`#sheet #dType [data-v=${tipo}]`); await pg.waitForTimeout(150); }
-  for (const [k, v] of Object.entries(campos)) await pg.fill('#sheet #' + k, v);
+  // el día es una lista nativa desde 6v8.23 (capa 29): se elige, no se escribe
+  for (const [k, v] of Object.entries(campos)) { if (await pg.evaluate(s => { const e = document.querySelector(s); return !!e && e.tagName === 'SELECT'; }, '#sheet #' + k)) await pg.selectOption('#sheet #' + k, v); else await pg.fill('#sheet #' + k, v); }
   await pg.click('#sheet [data-action=debt-save]'); await pg.waitForTimeout(500);
 }
 const ULTIMA = () => { const d = S.debts[S.debts.length - 1]; return { id: d.id, name: d.name, apr: d.apr, unk: !!d.aprUnknown, cap: capRate(), type: d.type }; };
