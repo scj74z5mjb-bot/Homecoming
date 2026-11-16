@@ -109,7 +109,9 @@ async def main():
     # v7.82 · spec 6w.7: los gastos del año ya no están en la tarjeta de Tu plata sino en la lista de «Ver los {n} gastos del año ›»;
     # y «Tu lista» de Progreso (6w.2) muestra los nombres de las deudas
     await pg.evaluate("tab='savings';render()"); await pg.wait_for_timeout(250)
-    await pg.locator('#yrSee').scroll_into_view_if_needed(); await pg.click('#yrSee'); await pg.wait_for_timeout(600)
+    # v8 · spec 6v8.1 fila 35: el bloque con «Ver los {n} gastos del año ›» (#yrSee) sale de Tu plata; la lista se abre tocando la fila «Gastos del año» de «Tu mes»
+    fila_yr='#view [data-scroll=yearlyCard]:visible' if not await pg.locator('#yrSee:visible').count() else '#yrSee'
+    await pg.locator(fila_yr).first.scroll_into_view_if_needed(); await pg.locator(fila_yr).first.click(); await pg.wait_for_timeout(600)
     vistos['yrlist']=await pg.evaluate("(r)=>({inj:!!document.querySelector('#sheetBody u'),txt:document.getElementById('sheetBody').textContent.includes(r)})",raro)
     await pg.evaluate("closeSheet(true)"); await pg.wait_for_timeout(300)
     R['escape_no_injection']=all(not v['inj'] for v in vistos.values())

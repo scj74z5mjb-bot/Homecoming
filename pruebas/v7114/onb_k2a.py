@@ -156,17 +156,14 @@ async def armar_plan(pg, de_mas='20000'):
 
 
 def filas_deudas(txt):
-    """Las filas de «Cuánto va a cada deuda este mes» en Deudas: {nombre: monto} y la suma. El monto de la fila es lo último antes de «›»."""
-    i = txt.find(LISTA)
-    if i < 0: return None
-    seg = txt[i + len(LISTA):]; j = seg.find('Suman'); seg = seg[:j] if j >= 0 else seg.split('¿Cómo funciona')[0]
+    """Lo que va a cada deuda este mes, en Deudas: {nombre: monto}.
+    v8 · spec 6v8.1 fila 31 («El camino a casa»): la lista «Cuánto va a cada deuda este mes» se volvió el camino; cada parada dice
+    «{nombre} Este mes {monto}». Si una parada falta, su nombre no está y las comparaciones de abajo fallan."""
     out = {}
-    for trozo in seg.split('›'):
-        m = PLATA.findall(trozo)
-        if not m: continue
-        nombre = next((n for n in (FALTAN, 'Visa', 'Carro') if trozo.strip().startswith(n)), trozo.strip()[:20])
-        out[nombre] = num(m[-1])
-    return out
+    for n in (FALTAN, 'Visa', 'Carro'):
+        m = re.search(re.escape(n) + r' Este mes [₡$]\s?([\d,]+(?:\.\d+)?)', txt)
+        if m: out[n] = num(m.group(1))
+    return out or None
 
 
 def tus_deudas_tu_plata(txt):
@@ -184,10 +181,22 @@ async def hoja_del_mes(pg):
     return round(num(a.group(1)) + num(b.group(1)), 2) if a and b else None
 
 
+async def su_pago_en_pantalla(pg, o):
+    """v8 (fila 31): Deudas › la parada de «Faltan de anotar» › su hoja: el match de «Pago al mes {monto}», o None."""
+    if not o: return None
+    await pg.locator(f'#view [data-action=dhist][data-id="{o["id"]}"]:visible').first.click(timeout=8000); await pg.wait_for_timeout(700)
+    m = re.search(r'Pago al mes [₡$]\s?([\d,]+(?:\.\d+)?)', await pg.evaluate(TEXTO))
+    await pg.go_back(); await pg.wait_for_timeout(700)
+    return m
+
+
 async def leer(pg):
     S = await pg.evaluate(GUARDADO, KEY)
     o = next((d for d in S['debts'] if d.get('onb')), None)
-    td = await pestana(pg, 'debts'); m = re.search(re.escape(FALTAN) + r' [₡$]\s?([\d,.]+) al mes', td)
+    td = await pestana(pg, 'debts')
+    # v8 · spec 6v8.1 fila 31: la fila «Faltan de anotar ₡X al mes» de «Tus deudas» ya no está en Deudas (el camino muestra lo de este mes).
+    # Su pago al mes se lee donde la v8 lo muestra: su hoja («Sus datos» › «Pago al mes»), abierta con un toque en su parada.
+    m = await su_pago_en_pantalla(pg, o)
     return {'guardado': [o['balance'], o['min']] if o else None, 'fila_tus_deudas': num(m.group(1)) if m else None, 'filas': filas_deudas(td),
             'tu_plata': tus_deudas_tu_plata(await pestana(pg, 'savings')), 'hoja_mes': await hoja_del_mes(pg), 'pago_del_mes': S['budget'],
             'pagos': [[p['debt'] == (o or {}).get('id'), p['total'], p.get('interest', 0), p.get('pre', 0)] for p in S['payments']]}
@@ -285,7 +294,7 @@ async def b_colones(b, base):
     S = await pg.evaluate(GUARDADO, KEY); o = next((d for d in S['debts'] if d.get('onb')), None)
     R['guardado'] = [o['balance'], o['min']] if o else None
     R['ok_faltan_4167_pago_311'] = bool(o) and abs(o['balance'] - saldo) < .5 and abs(o['min'] - PAGO) < .5
-    td = await pestana(pg, 'debts'); m = re.search(re.escape(FALTAN) + r' [₡$]\s?([\d,.]+) al mes', td); R['fila_tus_deudas'] = m.group(1) if m else None
+    await pestana(pg, 'debts'); m = await su_pago_en_pantalla(pg, o); R['fila_tus_deudas'] = m.group(1) if m else None   # v8 fila 31: en su hoja, «Pago al mes»
     R['ok_la_fila_dice_311'] = bool(m) and num(m.group(1)) == PAGO
     R['errores'] = errs; R['ok_consola'] = not errs; await ctx.close(); return R
 
@@ -383,7 +392,7 @@ async def f_deshacer(b, base):
     R['sin_el_pago'] = [o['balance'], o['min']] if o else None; R['pagos_que_quedan'] = len(S['payments'])
     R['ok_el_pago_se_deshizo'] = len(S['payments']) == 0
     R['ok_sin_el_pago_50000_y_3529'] = bool(o) and abs(o['balance'] - saldo) < .5 and abs(o['min'] - PAGO) < .5
-    td = await pestana(pg, 'debts'); m = re.search(re.escape(FALTAN) + r' [₡$]\s?([\d,.]+) al mes', td); R['fila_tus_deudas'] = m.group(1) if m else None
+    await pestana(pg, 'debts'); m = await su_pago_en_pantalla(pg, o); R['fila_tus_deudas'] = m.group(1) if m else None   # v8 fila 31: en su hoja, «Pago al mes»
     R['ok_la_fila_dice_3529'] = bool(m) and num(m.group(1)) == PAGO
     R['errores'] = errs; R['ok_consola'] = not errs; await ctx.close(); return R
 

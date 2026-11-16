@@ -558,7 +558,8 @@ async def t6_ir(nueva, short):
     c = await tarjeta_hasta(pg); R['info_tarjeta'] = c
     R['ok_sin_billetera'] = bool(c) and c['arte'] == 0
     # v7.64 · 6m.1 f 2: el rótulo no cambia cuando no alcanza («Hasta tu día de pago») y el número es lo que te queda («Te quedan» ya no se dice) o «No alcanza por {monto}» (r_h_short)
-    R['ok_con_el_numero'] = bool(c) and bool(re.search(r'No alcanza por ₡[\d,]+' if short else r'Hasta tu día de pago ₡[\d,]+', c['txt']))
+    # v8 (reskin): el rótulo de la cajita va en mayúsculas por CSS («HASTA TU DÍA DE PAGO»); innerText lo devuelve así. Se compara sin mayúsculas; el número se exige igual
+    R['ok_con_el_numero'] = bool(c) and bool(re.search(r'No alcanza por ₡[\d,]+' if short else r'Hasta tu día de pago ₡[\d,]+', c['txt'], re.I))
     # v7.64 · 6m.1 g: «Ver de dónde sale ›» se fue; la cajita entera es el botón y lleva a «Tu mes» en Tu plata, como la puerta de antes
     R['ok_sin_enlace_ver_de_donde_sale'] = 'Ver de dónde sale' not in await pg.evaluate("document.getElementById('view').innerText")
     R['ok_toca'] = bool(c) and c['puerta']

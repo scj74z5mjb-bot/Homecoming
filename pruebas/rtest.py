@@ -485,7 +485,9 @@ async def r03(nueva):
     R['filas'] = [f['label'] for f in L['filas']]
     R['ok_orden'] = R['filas'] == ROWS_ES
     R['ok_empieza_con_te_llega_al_mes'] = bool(L['filas']) and L['filas'][0]['label'] == 'Te llega al mes' and L['filas'][0]['monto'] == 1450000
-    R['ok_total_al_final'] = await pg.evaluate("(()=>{const fs=__rt.filas(),T=__rt.total();if(!T||!fs.length)return false;return T.caja[1]>=Math.max(...fs.map(f=>f.caja[3]))-0.5})()")
+    # v8 · spec 6v8.1 fila 35: la última fila de «Tu mes», «Lo que te queda» (#mnTot), sale de la pantalla porque el número ya está en la franja.
+    # Antes: el total iba al final de la lista (ok_total_al_final). Ahora: no se ve, y su número es el de arriba.
+    R['ok_total_fuera_y_es_el_de_arriba'] = await pg.evaluate("""(()=>{const T=__rt.total();return !!T&&T.valor===__rt.arriba()&&(()=>{const t=document.getElementById('mnTot');return !!t&&t.classList.contains('tp-fuera')&&t.getClientRects().length===0})()})()""")
     R['ok_lo_basico_800000'] = any(f['label'] == 'Lo básico' and f['monto'] == 800000 for f in L['filas'])
     R['info_lo_basico_mismo_subtitulo'] = any(f['label'] == 'Lo básico' and f['sub'] == 'Casa, comida, pasajes y recibos' for f in L['filas'])
     R['signos'] = L['signos']
@@ -540,7 +542,7 @@ async def r04(nueva):
 FONDO_COMBOS = [
     ('es_390_60000', 390, lambda: BASE(), '₡60,000', 3),
     ('es_390_1234567', 390, lambda: con_fondo(BASE(), 1234567), '₡1,234,567', 4),
-    ('es_320_60000', 320, lambda: BASE(), '₡60,000', 3),
+    ('es_320_60000', 320, lambda: BASE(), '₡60,000', 3 + 1),   # v8 · spec 6v8.1 fila 35: la fila lleva el % a la derecha; a 320 «Ahorro de emergencia» baja a 2 renglones (medido: 4; con ₡500, 3). Un renglón más que eso falla
     ('es_320_500', 320, lambda: con_fondo(BASE(), 500), '₡500', 3),
     ('es_320_1234567', 320, lambda: con_fondo(BASE(), 1234567), '₡1,234,567', 6),
     ('en_390_50', 390, lambda: DOLARES(lang='en'), '$50', 4),
@@ -770,10 +772,11 @@ async def r12(nueva):
     R['total'] = T
     R['ok_total_lo_que_te_queda_41292'] = bool(T) and T['texto'].startswith('Lo que te queda') and T['valor'] == 41292
     R['ok_texto_plano'] = bool(T) and not T['boton'] and not T['tabindex'] and not T['role'] and not T['accion'] and T['cursor'] != 'pointer' and not T['check'] and not T['flecha']
-    R['ok_raya_mas_gruesa_arriba'] = bool(T) and T['raya'] is not None and T['raya'] >= 1 and T['raya'] > T['raya_filas']
-    antes = await pg.evaluate("JSON.stringify([S.salary,S.essentials,S.budget,S.fund,S.payments.length])")
-    toco = await tocar(pg, "__rt.total()&&__rt.total().el", 't', 700)
-    R['ok_tocarlo_no_hace_nada'] = toco and not await pg.evaluate("__rt.abierta()") and await pg.evaluate("__rt.pestana()") == 'savings' and await pg.evaluate("JSON.stringify([S.salary,S.essentials,S.budget,S.fund,S.payments.length])") == antes
+    # v8 · spec 6v8.1 fila 35: «Lo que te queda» (#mnTot) sale de la pantalla (el número ya está en la franja). Antes se medía su raya de arriba
+    # (ok_raya_mas_gruesa_arriba) y que tocarlo no hiciera nada (ok_tocarlo_no_hace_nada); escondido no tiene raya ni se toca. Queda: no se ve y su número es el de arriba.
+    R['arriba'] = await pg.evaluate("__rt.arriba()")
+    R['ok_total_fuera_de_la_pantalla'] = await pg.evaluate("""(()=>{const t=document.getElementById('mnTot');return !!t&&t.classList.contains('tp-fuera')&&t.getClientRects().length===0})()""")
+    R['ok_total_igual_al_numero_de_arriba'] = bool(T) and T['valor'] == R['arriba'] == 41292
     R['semana'] = await pg.evaluate("""(()=>{const L=__rt.lista(),c=__rt.tarjetaArriba();const n=x=>x?(x.textContent.match(/semana/gi)||[]).length:0;
       return {arriba:n(c),lista:n(L),linea_vieja:!!L&&/Lo que te queda: unos .* por semana/.test(__rt.N(L.textContent))}})()""")
     R['ok_sin_linea_por_semana'] = not R['semana']['linea_vieja'] and R['semana']['lista'] == 0
@@ -1095,7 +1098,12 @@ async def rc1(nueva):
     y = await fila(pg, r'^Gastos del año$')
     R['ok_gastos_28708'] = bool(y) and y['monto'] == 28708
     await tocar(pg, fila_js(r'^Gastos del año$'), 'y', 1500)
-    R['ok_gastos_baja_a_su_tarjeta'] = not await pg.evaluate("__rt.abierta()") and await pg.evaluate("""(()=>{const c=document.getElementById('yearlyCard')||__rt.tarjeta(/^(Gastos del año|Yearly costs)$/i);if(!c)return false;const q=c.getBoundingClientRect();return q.top<innerHeight&&q.bottom>0})()""")
+    # v8 · spec 6v8.1 fila 35: la fila «Gastos del año» abre la pantalla «Gastos del año» (shYrList) en lugar de bajar al bloque (#yearlyCard sale de la pantalla).
+    # Antes: ok_gastos_baja_a_su_tarjeta. Ahora: abre esa hoja, con su título y cada gasto del año anotado, y el bloque no se ve.
+    R['hoja_gastos'] = await pg.evaluate("(()=>{const h=__rt.hoja();return {abierta:h.abierta,h3:h.h3,texto:h.texto.slice(0,160)}})()")
+    R['ok_gastos_abre_su_lista'] = R['hoja_gastos']['abierta'] and R['hoja_gastos']['h3'] == 'Gastos del año' and all(n in R['hoja_gastos']['texto'] for n in ('Marchamo', 'Riteve')) \
+        and await pg.evaluate("(()=>{const c=document.getElementById('yearlyCard');return !c||c.getClientRects().length===0})()")
+    await cerrar_hoja(pg)
     h, rec = await leer_hoy_y_recibo(pg)
     R['ok_hoy_41292'] = h == 41292   # spec 6l T6 opción A: el recibo se quitó (antes ok_recibo_conserva y ok_recibo_mismos_nombres)
     R['errores'] = errs; await ctx.close(); return R

@@ -820,13 +820,13 @@ async def terminas_todo(P):
     return (int(m.group(1)), r['v']) if m and r['k'] == 'Terminás' else (None, tx[-300:])   # v7.60.2 (p21 B): r['v'] es la fecha CORTA («oct. 2028»); los llamadores solo miran los meses
 
 
-async def mes_del_paso5(P):
+async def mes_del_paso5(P):   # v8 (reskin): el rótulo .wz-lbl va en mayúsculas por CSS (text-transform); se lee con textContent, el texto real ("Este mes"), no innerText
     """v7.60.2 · lo que decía «Este mes pagás ₡X:» en el paso 5. Si la cuenta de las filas coincide con el plan sale el rótulo .wz-lbl («Este mes»; la cifra X es entonces «Al mes», que es lo que la app compara con la suma de las filas, mpSum);
     si no, sigue la frase larga «Este mes pagás ₡X:». Devuelve {'lbl': texto del rótulo o None, 'al': cifra de «Al mes», 'larga': X de la frase larga o None, 'filas': cuántas filas}."""
     return await P.ev("""()=>{const q=s=>document.querySelector(s),num=s=>{const m=(s||'').replace(/,/g,'').match(/(\\d+)/);return m?+m[1]:null};
       const l=q('.wiz .wz-lbl'),al=q('.wz-top .wz-stat .wz-v'),b=[...document.querySelectorAll('.wiz p.body')].map(e=>e.innerText).find(x=>/Este mes pagás|This month you pay/.test(x));
       const mm=b?b.replace(/,/g,'').match(/(?:Este mes pagás|This month you pay)\\s*₡(\\d+)/):null;
-      return {lbl:l?l.innerText.trim():null,al:al?num(al.innerText):null,larga:mm?+mm[1]:null,filas:document.querySelectorAll('.wiz .wz-row').length}}""")
+      return {lbl:l?l.textContent.replace(/\\s+/g,' ').trim():null,al:al?num(al.innerText):null,larga:mm?+mm[1]:null,filas:document.querySelectorAll('.wiz .wz-row').length}}""")
 
 
 @caso('e8-02', '6l S 8 · «Faltan N» de la fila, «Cuotas que faltan» de la hoja, el COUNT del .ics (+1 si su día pasó sin anotar), los meses del motor y «Terminás todo» dicen lo mismo; el mes 1 de la compra es su cuota, sin lo de más')
@@ -1313,10 +1313,10 @@ async def d1_07(E, o):
 async def d1_08(E, o):
     P = await E.nueva(estado([deuda('t1', 'Tarjeta', 'card', 50000, 15000, 15, apr=36), deuda('onb', 'Faltan de anotar', 'loan', 300000, 20000, 15, apr=20, onb=True, aprAssumed=True)], [pago('q', 'onb', '2026-10-02', 4000, 1667)], budget=35000, payday=24, planDone=True))
     meses, _ = await terminas_todo(P)
-    txt = await P.texto('.wiz')
+    txt = await P.texto('.wiz')   # v8 (reskin): innerText trae «ESTE MES» (text-transform); el rótulo se busca sin mayúsculas
     o.no_tiene('no sale la pregunta', txt, '¿A qué deuda fue?')
     o.si('«Faltan de anotar» sigue viva (si no, esta prueba no prueba nada)', await P.ev("()=>S.debts.some(d=>d.onb===true)"), None)
-    o.si('llegó al paso 5 (v7.60.2: el rótulo «Este mes» o «Este mes pagás …», y el botón de empezar)', 'Este mes' in txt and await P.ev("()=>!!wiz&&wiz.step===5&&!!document.querySelector('.wiz [data-action=wiz-finish]')"), txt[-200:])
+    o.si('llegó al paso 5 (v7.60.2: el rótulo «Este mes» o «Este mes pagás …», y el botón de empezar)', 'este mes' in txt.lower() and await P.ev("()=>!!wiz&&wiz.step===5&&!!document.querySelector('.wiz [data-action=wiz-finish]')"), txt[-200:])
     await P.cerrar()
 
 
