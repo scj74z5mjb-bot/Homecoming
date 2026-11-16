@@ -5662,11 +5662,21 @@ Antes, en iPhone con Safari sin instalar, «Ponela en tu inicio» le ganaba siem
 - **Aviso 1 · póliza mayor que la cuota** (`prov_poliza`). Sale por cada préstamo con saldo cuya póliza es más que su cuota (`ins > min`), solo cuando el plan no termina (el pago no cubre intereses y pólizas, o `plan().ok` es falso). Con la póliza igual a la cuota no sale; con un pago que sí termina, tampoco.
   - ES: «La póliza de {name} ({ins}) es más que su cuota ({min}). Revisá esos dos datos.»
   - EN: «The insurance on {name} ({ins}) is more than its installment ({min}). Check those two amounts.»
-  - Cómo llega ese dato: Armá tu plan y la hoja de la deuda NO lo dejan guardar; las dos recortan la póliza a la cuota sin decir nada (`wizRead`: `d.ins=Math.min(d.ins,d.min)`; `debtSave`: `Math.min(o.min, …)`). Llega de un archivo, de otro teléfono o de datos viejos. Que el recorte de los formularios avise queda para Wil.
+  - Cómo llega ese dato: Armá tu plan y la hoja de la deuda NO lo dejan guardar; las dos recortan la póliza a la cuota (`wizRead`: `d.ins=Math.min(d.ins,d.min)`; `debtSave`: `Math.min(o.min, …)`). Llega de un archivo, de otro teléfono o de datos viejos. Desde 6v8.25 los dos formularios avisan del recorte.
 - **Aviso 2 · más de 1200 meses** (`prov_tope`). Sale cuando hay deudas con saldo, el pago cubre los mínimos y es más que intereses y pólizas, y aun así `plan().ok` es falso: es el tope de 1200 meses del motor. Con 1200 meses justos no sale.
   - ES: «Con este pago, tu plan tarda más de 100 años. Si pagás más, termina antes.»
   - EN: «With this payment, your plan takes more than 100 years. If you pay more, it ends sooner.»
 - Capa `v8/js/30-avisos-plan.js`. Prueba `pruebas/v8/avisos-plan.cjs` (escrita antes de la capa; con la app sin la capa falla): los dos avisos, sus controles (póliza igual a la cuota, pago que termina, 1200 y 1201 meses), el nombre con HTML que se lee tal cual, español e inglés.
+
+### 6v8.25 · Los formularios avisan cuando bajan la póliza a la cuota (16 nov; K108; Wil, por la directora 14:05Z, «Si dele»)
+- **TEXTO PROVISIONAL**, como 6v8.24: lo escribió el constructor para que el aviso exista y se pueda probar. Diseño escribe el final y Wil lo aprueba; no sube a beta sin ese sí. Va con `data-provisional="1"` y la clave `prov_recorte`.
+- **Sin matemática nueva** (P142): el recorte ya existe y no cambia (`wizRead` y `debtSave` guardan `min(póliza, cuota)`). El aviso solo dice lo que va a pasar al guardar. Ninguna cifra cambia.
+- **Dónde:** debajo del campo «Pólizas al mes (opcional)» (`f_insm`) de un préstamo, en Armá tu plan (`#wIns`, compara con `#wMin`, leídos con `numK` como `wizRead`) y en la hoja de la deuda (`#dIns`, compara con `#dMin`, leídos con `num` como `debtSave`). Una línea, `aria-live="polite"`, y el campo la nombra con `aria-describedby`.
+- **Cuándo:** mientras la persona escribe, y al abrir el formulario con datos viejos: tipo préstamo, póliza mayor que 0, cuota mayor que 0 y póliza mayor que la cuota. Con la póliza igual a la cuota, sin cuota, o en una tarjeta o compra a cuotas, no sale. Se va sola al corregir.
+  - ES: «Las pólizas no pueden ser más que la cuota. Al guardar quedan en {min}.»
+  - EN: «Insurance can't be more than the installment. When you save, it stays at {min}.»
+  - `{min}` es la cuota escrita, con `money()`: lo mismo que se guarda.
+- Capa `v8/js/31-aviso-recorte.js`. Prueba `pruebas/v8/aviso-recorte.cjs` (escrita antes de la capa; con la app sin la capa falla): los dos formularios, lo que se guarda = el número del aviso, controles (igual, sin cuota, tarjeta, cuotas, corregir), datos viejos al abrir, español e inglés, 320 px sin desborde.
 
 ## 6bz (6 nov) · La hoja «¿Querés ahorrar? Acá te ayudo» (hilo de ahorro; 6bz.1–6bz.4 entraron en la v7.107; 6bz.7 entra en la v7.110, ver 6bi)
 
