@@ -142,7 +142,7 @@ vistos = set()
 for r in RAMAS[:3]:
     for p in git('ls-tree', '-r', '--name-only', r, '--', 'docs').split():
         if not p.endswith('.md') or p in vistos: continue
-        if p.startswith(('docs/respaldo-auto/', 'docs/BITACORA', 'docs/archivo/'))  # docs/archivo/ es una copia (P150) or p == 'docs/PENDIENTES.md': continue
+        if p.startswith(('docs/respaldo-auto/', 'docs/BITACORA', 'docs/archivo/')) or p == 'docs/PENDIENTES.md': continue  # docs/archivo/ es una copia (P150)
         if cabeza.search('\n'.join(git('show', f'{r}:{p}').split('\n')[:5])):
             vistos.add(p)
             if p not in en_filas: b.append(f'{p} ({r[7:]}) dice que quedó a medias y ninguna fila lo nombra')
