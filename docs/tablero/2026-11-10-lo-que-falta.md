@@ -10,7 +10,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 ## Antes de subir la v8
 
 - P143: sacar el dominó del juego de íconos (16:21Z). P144: el día de pago con el selector nativo del iPhone (16:21Z). Los dos los hace el constructor principal en la v8.
-- P145: tres «Anotar» en Tu plata (16:24Z; comprobar primero con la fila 35). P146: centrar el botón «Anotar lo básico» del ahorro en ₡0 (16:24Z). Los dos los ve Diseño el lunes.
+- P154 (16 nov 20:51Z, «Solo el botón de arriba»): en Tu plata sale la línea «Anotar lo básico» de la fila «Lo básico». Constructor v8. P145 quedó respondida con tres tarjetas (fila 37 de PASE). P146: centrar el botón «Anotar lo básico» del ahorro en ₡0 (16:24Z), Diseño.
 - P147: rediseñar la pantalla «Presupuesto PRO» para la beta (16:32Z), Diseño el lunes. Falta decidir si nombra los escenarios, que llegan después de la beta.
 - K104 y K105 (15 nov, Revisión): dos errores de la v7.116 en el aviso «pagás todas tus deudas de una vez» (faltan ₡8,240; llegan ₡52,000 de ₡152,000). App.
 - P149: el seguro del doble toque también frena «No, me falta pagar» (16 nov, «A»). K106: el punto de «Tu lista» sale blanco, ¿error? Los dos, constructor v8.
