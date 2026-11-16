@@ -121,6 +121,16 @@ async def tokens(pg):
     return [await pg.evaluate(TOKEN_JS, k) for k in range(1, NC + 1)]
 
 
+# v8 · spec 6v8.4 «Hoja oscura = tokens de noche»: dentro de la hoja valen los 12 --ring-N de noche también de día. Lo que se lee en una hoja
+# (filas del anillo, historial) se compara con el token tal como vale dentro de #sheetBody; lo de la pantalla, con el de la página.
+LINEA_HOJA_JS = LINEA_JS.replace("document.body.appendChild(e)", "(document.getElementById('sheetBody')||document.body).appendChild(e)")
+TOKEN_HOJA_JS = TOKEN_JS.replace("document.body.appendChild(e)", "(document.getElementById('sheetBody')||document.body).appendChild(e)")
+
+
+async def tokens_hoja(pg):
+    return [await pg.evaluate(TOKEN_HOJA_JS, k) for k in range(1, NC + 1)]
+
+
 def igual(a, b):
     A, B = rgb(a), rgb(b)
     return bool(A and B and all(abs(x - y) <= 1 for x, y in zip(A[:3], B[:3])))
@@ -180,7 +190,11 @@ async def lee_anillo(pg):
 
 async def lee_lista(pg):
     await a_pestana(pg, 'progress')
-    return await pg.evaluate("""()=>Object.fromEntries([...document.querySelectorAll('#tuLista .tl-row')].map(r=>[r.querySelector('.tl-name').textContent,getComputedStyle(r.querySelector('.tl-num')).borderTopColor]))""")
+    # v8 (corredor, v8/css/01-corredor.css «Tu lista: ficha de color con su número»): el número lleva el color de la deuda de relleno (background:var(--c))
+    # y el borde en 0 px; el borde de 0 px da el color del texto (el «punto blanco», que no es error: docs/v8/clasificacion-18-pruebas-viejas.md fila 5).
+    # Se lee el color que se ve: el del borde si tiene grosor; si no, el del relleno.
+    return await pg.evaluate("""()=>Object.fromEntries([...document.querySelectorAll('#tuLista .tl-row')].map(r=>{const cs=getComputedStyle(r.querySelector('.tl-num'));
+      return [r.querySelector('.tl-name').textContent,parseFloat(cs.borderTopWidth)>0?cs.borderTopColor:cs.backgroundColor]}))""")
 
 
 async def lee_historial(pg, nombre):
@@ -195,7 +209,7 @@ async def lee_historial(pg, nombre):
 
 async def cuatro_lugares(pg, esperados, historial=True):
     """esperados = {nombre: índice de color}. Devuelve la lista de diferencias (vacía si los cuatro lugares dicen el color de cada deuda)."""
-    tk = await tokens(pg)
+    tk = await tokens(pg); th = await tokens_hoja(pg)
     mal = []
     car = await lee_carrusel(pg)
     for n, c in esperados.items():
@@ -203,12 +217,12 @@ async def cuatro_lugares(pg, esperados, historial=True):
             mal.append(f'lista de Deudas {n}: {car.get(n)} no es el color {c} {tk[c]}')
     an = await lee_anillo(pg)
     for n, c in esperados.items():
-        if n in an['filas'] and not igual(an['filas'][n], tk[c]):
+        if n in an['filas'] and not igual(an['filas'][n], th[c]):   # v8 6v8.4: la fila va en la hoja
             mal.append(f'anillo fila {n}: {an["filas"][n]} no es el color {c}')
         if n not in an['filas']:
             mal.append(f'anillo sin fila {n}')
     for k, n in enumerate(an['nombres']):
-        if n in esperados and not igual(an['pedazos'][k], tk[esperados[n]]):
+        if n in esperados and not igual(an['pedazos'][k], th[esperados[n]]):   # v8 6v8.4: el anillo va en la hoja
             mal.append(f'anillo pedazo {n}: {an["pedazos"][k]} no es el color {esperados[n]}')
     li = await lee_lista(pg)
     for n, c in esperados.items():
@@ -219,7 +233,7 @@ async def cuatro_lugares(pg, esperados, historial=True):
     if historial:
         for n, c in esperados.items():
             h = await lee_historial(pg, n)
-            if not h or not igual(h['barra'], tk[c]) or not igual(h['llave'], tk[c]):
+            if not h or not igual(h['barra'], th[c]) or not igual(h['llave'], th[c]):   # v8 6v8.4: el historial va en la hoja
                 mal.append(f'historial {n}: {h} no es el color {c}')
     return mal
 
@@ -459,7 +473,7 @@ async def caso_elegir(nueva):
     for L in ('es', 'en'):
         ds = [deu('a', 'Tarjeta A', 310000, 15000, 5, 0), deu('b', 'Prestamo B', 900000, 40000, 15, 8, tipo='loan', apr=20), deu('c', 'Visa C', 150000, 8000, 25, 8)]
         ctx, pg, errs = await nueva(390, 844, est=est(ds, pagos_para(ds), budget=200000, lang=L), reloj=RELOJ)
-        tk = await tokens(pg)
+        tk = await tokens_hoja(pg)   # v8 · spec 6v8.4: todo este caso pasa en la hoja oscura, con los --ring-N de noche también de día
         nm = NOM[L]
         solo = lambda k: [i == k for i in range(NC)]
         assert await abrir_deuda(pg, 'Tarjeta A')
@@ -557,7 +571,7 @@ async def caso_nombres(nueva):
     for L in ('es', 'en'):
         ds = [deu('a', 'Tarjeta A', 310000, 15000, 5, 0)]     # una sola deuda: ningún «en {deuda}» se mezcla con el nombre
         ctx, pg, errs = await nueva(390, 844, est=est(ds, pagos_para(ds), budget=200000, lang=L), reloj=RELOJ)
-        tk = await tokens(pg)
+        tk = await tokens_hoja(pg)   # v8 · spec 6v8.4: la hoja «Color de {deuda}» es oscura, con los --ring-N de noche
         await abrir_color(pg, 'Tarjeta A')
         b = await pg.evaluate(NOMBRE_JS)
         mal = [[i, x] for i, x in enumerate(b) if i >= NC or x['visible'] != NOM[L][i] or x['dicho'] != NOM[L][i] or not x['se_ve'] or x['c'] != str(i) or not igual(x['pt'], tk[i])]
@@ -824,7 +838,7 @@ async def caso_anillo(nueva):
             # el saldo no va en el orden de la lista: la deuda i tiene el puesto (i*3) mod n por saldo
             ds = [deu(f'x{i}', f'Deuda {i}', 900000 - 60000 * ((i * 3) % n) - i, 3000, 1 + i, c) for i, c in enumerate(cols)]
             ctx, pg, errs = await nueva(390, 844, est=est(ds, [], budget=600000, theme=tema), reloj=RELOJ)
-            tk = await tokens(pg); linea = await pg.evaluate(LINEA_JS)
+            tk = await tokens_hoja(pg); linea = await pg.evaluate(LINEA_HOJA_JS)   # v8 · spec 6v8.4: el anillo y su tabla van en la hoja oscura (--ring-N de noche y su --line)
             K = f'{tema}_{nm}'
             R[f'ok_control_{K}_entran_como_estan'] = [d.get('color') for d in (await guardado(pg))['debts']] == cols
             R[f'ok_control_{K}_el_gris_no_es_un_color'] = len(tk) == NC and all(rgb(tk[c]) and rgb(tk[c])[3] > .99 and not igual(tk[c], linea) for c in set(cols))
@@ -947,20 +961,25 @@ async def caso_contraste(nueva):
                 filas.append({'color': k, 'nombre': NOM['es'][k], 'punto': None, 'contraste_en_pantalla': None}); malos.append(filas[-1]); continue
             await esperar(pg, 150)
             cx = it['x'] + it['w'] / 2; cy = it['y'] + it['h'] / 2
-            p = await pixel(pg, cx, cy); f = await pixel(pg, cx, it['y'] - 3)
-            f_abajo = await pixel(pg, cx, it['y'] + it['h'] + 3); f_izq = await pixel(pg, it['x'] - 4, cy)
+            # v8 fila 31: el punto de la próxima deuda (.rc-va) lleva un aro de su color a 3 px (outline-offset 3px); lo de detrás se mide a 2 px, en la
+            # rendija entre el punto y el aro, que es la fila. Antes se medía a 3 px y caía en el aro.
+            p = await pixel(pg, cx, cy); f = await pixel(pg, cx, it['y'] - 2)
+            f_abajo = await pixel(pg, cx, it['y'] + it['h'] + 2); f_izq = await pixel(pg, it['x'] - 2, cy)
             tok = rgb(tk[k])[:3] if rgb(tk[k]) else (-99, -99, -99)
             c_px = contraste(px_rgb(p), px_rgb(f))
             filas.append({'color': k, 'nombre': NOM['es'][k], 'punto': '#%02X%02X%02X' % p, 'detras': '#%02X%02X%02X' % f, 'ancho': it['w'], 'alto': it['h'], 'contraste_en_pantalla': c_px,
                           'fondo_parejo': cerca(f, f_abajo, 2), 'a_la_izquierda': '#%02X%02X%02X' % f_izq, 'contraste_con_la_izquierda': contraste(px_rgb(p), px_rgb(f_izq)), 'de_su_color': cerca(p, tok, 3)})
-            if not cerca(p, tok, 3) or (c_px or 0) < 3 or it['w'] < 8 or it['h'] < 8 or not filas[-1]['fondo_parejo']:
+            # v8 · spec 6v8.1 fila 31 («El camino a casa», parada resaltada): detrás del punto de la próxima deuda el fondo no es parejo (arriba la parada
+            # resaltada, abajo otra cosa). En lugar de pedir fondo parejo, el punto tiene que llegar a 3:1 contra lo de arriba Y contra lo de abajo.
+            filas[-1]['contraste_abajo'] = contraste(px_rgb(p), px_rgb(f_abajo))
+            if not cerca(p, tok, 3) or (c_px or 0) < 3 or (filas[-1]['contraste_abajo'] or 0) < 3 or it['w'] < 8 or it['h'] < 8:
                 malos.append(filas[-1])
         R[f'info_{tema}_punto_de_la_lista'] = [[f['color'], f['nombre'], f.get('punto'), f.get('detras'), f['contraste_en_pantalla']] for f in filas]
         cs = [f['contraste_en_pantalla'] or 0 for f in filas]
         R[f'info_{tema}_punto_de_la_lista_de_a'] = [min(cs), max(cs)] if cs else None
         R[f'info_{tema}_punto_de_la_lista_bajo_3a1'] = [[f['color'], f['nombre'], f['contraste_en_pantalla']] for f in filas if (f['contraste_en_pantalla'] or 0) < 3]
         R[f'ok_{tema}_punto_de_la_lista_los_doce_de_su_color'] = sorted(f['color'] for f in filas) == list(range(NC)) and all(f.get('de_su_color') for f in filas)
-        R[f'ok_{tema}_punto_de_la_lista_se_ve_y_fondo_parejo'] = len(filas) == NC and all(f.get('fondo_parejo') and f.get('ancho', 0) >= 8 and f.get('alto', 0) >= 8 for f in filas)
+        R[f'ok_{tema}_punto_de_la_lista_se_ve_y_3a1_arriba_y_abajo'] = len(filas) == NC and all((f.get('contraste_en_pantalla') or 0) >= 3 and (f.get('contraste_abajo') or 0) >= 3 and f.get('ancho', 0) >= 8 and f.get('alto', 0) >= 8 for f in filas)   # v8 fila 31 (antes: fondo parejo)
         R[f'ok_{tema}_punto_de_la_lista_3a1_los_doce'] = len(filas) == NC and all((f['contraste_en_pantalla'] or 0) >= 3 for f in filas)
         if malos:
             R[f'malos_{tema}'] = malos[:6]
@@ -997,7 +1016,7 @@ async def caso_historial(nueva):
         ds = [deu(f'x{i}', f'Deuda {i}', 100000 + i, 5000, 1 + i, i) for i in range(NC)]
         ps = [pago(f'p{i}', f'x{i}', '2026-09-05', 100000, 40000) for i in range(NC)]    # 60 000 bajaron la deuda y 40 000 fueron intereses: los dos pedazos se ven
         ctx, pg, errs = await nueva(390, 844, est=est(ds, ps, budget=120000, theme=tema), reloj=RELOJ)
-        tk = await tokens(pg)
+        tk = await tokens_hoja(pg)   # v8 · spec 6v8.4: el historial va en la hoja oscura
         medidos = 0
         for k in range(NC):
             assert await abrir_deuda(pg, f'Deuda {k}')

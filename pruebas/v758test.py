@@ -78,7 +78,9 @@ async def botones_wiz(pg):
 
 
 async def color_cta(pg):
-    return await pg.evaluate("""()=>{const e=document.createElement('i');e.style.background='var(--cta)';document.body.appendChild(e);const c=getComputedStyle(e).backgroundColor;e.remove();return c}""")
+    # v8 · spec 6v8.1 fila 18 (Armá tu plan «Vidrio con crema», v8/css/21-arma-tu-plan.css): el botón lleno de Armá tu plan es albaricoque (--cr-apri), no --cta.
+    # Con la v8 se lee --cr-apri; sin ella (otra versión), --cta como antes. Sigue fallando si el lleno no es el camino tuyo.
+    return await pg.evaluate("""()=>{const e=document.createElement('i');e.style.background='var(--cr-apri, var(--cta))';document.body.appendChild(e);const c=getComputedStyle(e).backgroundColor;e.remove();return c}""")
 
 
 def deudas_est(L):
@@ -226,6 +228,14 @@ async def p03(nueva, mo):
     return R
 
 
+
+async def anotar_extra(pg):
+    """v8 · spec 6v8.1 fila 26: el acceso «Anotar un pago extra» de Hoy (#extraCard) sale de la vista; una persona llega por «Anotar» en la barra
+    de abajo › «Anotar un pago extra». Tocar la fila cierra esa hoja, va a Hoy y abre la del pago extra."""
+    await pg.click('.tabs [data-lg-anotar]'); await esperar(pg, 500)
+    await pg.click('#sheet .an-fila[data-an=extra]'); await esperar(pg, 900)
+
+
 # ------------------------------------------------------------------ p04 · T2 en «Anotar un pago extra» con una sola deuda
 async def p04(nueva, mo):
     """6l S, T2: «Pago de más a una compra a cuotas, con una sola deuda: «{nombre} debe {saldo}.» / «{name} owes {balance}.» También arregla «Me cayó plata
@@ -235,7 +245,7 @@ async def p04(nueva, mo):
                               ('en', 'Visa owes ₡100,000.', 'Visa owes ₡100,000. I suggest moving the other ₡50,000 to Carro.')):
         ctx, pg, errs = await abrir(nueva, lang)
         await estado_en(pg, [deuda('d1', 'Visa', 'card', 100000, 25000, 25)], lang, budget=25000)
-        await ir(pg, 'today'); await pg.click('#extraCard [data-action]'); await esperar(pg, 500)
+        await ir(pg, 'today'); await anotar_extra(pg)   # v8 fila 26
         await pg.fill('#xAmt', '150000'); await esperar(pg, 250)
         a = await txt(pg, '#xPrev'); R[f'{lang}_una'] = a
         R[f'ok_{lang}_una_sola_deuda'] = a == una
@@ -244,7 +254,7 @@ async def p04(nueva, mo):
         await ctx.close()
         ctx, pg, errs2 = await abrir(nueva, lang)
         await estado_en(pg, [deuda('d1', 'Visa', 'card', 100000, 25000, 25), deuda('d2', 'Carro', 'loan', 300000, 20000, 20, apr=14)], lang, budget=45000)
-        await ir(pg, 'today'); await pg.click('#extraCard [data-action]'); await esperar(pg, 500)
+        await ir(pg, 'today'); await anotar_extra(pg)   # v8 fila 26
         await pg.select_option('#xDebt', 'd1'); await pg.fill('#xAmt', '150000'); await esperar(pg, 250)
         b = await txt(pg, '#xPrev'); R[f'{lang}_varias'] = b
         R[f'ok_control_{lang}_con_otra_deuda_aviso_completo'] = b == varias
@@ -261,9 +271,11 @@ async def p05(nueva, mo):
         ctx, pg, errs = await abrir(nueva, lang, W=390 if lang == 'es' else 320, H=844)
         await estado_en(pg, [deuda('d1', 'Visa', 'card', 500000, 25000, 25)], lang, budget=25000)
         await ir(pg, 'today')
-        puerta = await txt(pg, '#extraCard'); R[f'{lang}_puerta'] = puerta
+        # v8 · spec 6v8.1 fila 26: el botón de Hoy sale de la vista; lo que la persona toca es la fila de «Anotar» (barra de abajo), con el mismo texto (extra_door)
+        await pg.click('.tabs [data-lg-anotar]'); await esperar(pg, 500)
+        puerta = await txt(pg, '#sheet .an-fila[data-an=extra] .an-t'); R[f'{lang}_puerta'] = puerta
         R[f'ok_{lang}_boton_de_hoy'] = puerta.replace('›', '').strip() == nuevo
-        await pg.click('#extraCard [data-action]'); await esperar(pg, 500)
+        await pg.click('#sheet .an-fila[data-an=extra]'); await esperar(pg, 900)
         titulo = await txt(pg, '#sheetBody h3, #sheet h3'); R[f'{lang}_titulo_hoja'] = titulo
         R[f'ok_{lang}_hoja_se_llama_igual'] = titulo == nuevo
         D = await dic(pg)
@@ -445,7 +457,7 @@ async def p09(nueva, mo):
     v7.66 · spec 6o.2 b: el salario abre la hoja con cajitas; los campos salen con «Cambiar», y «Salir» vuelve a las cajitas (otro atrás cierra)."""
     R = {}
     ASK = "()=>({ask:document.getElementById('confirm').classList.contains('open'),txt:document.getElementById('confirmText').textContent,sheet:document.getElementById('sheet').classList.contains('open'),v:(document.getElementById('sSal')||{}).value,sal:S.salary})"
-    for lang, pregunta, filaS in (('es', '¿Salir sin guardar?', 'Lo que te llega'), ('en', 'Leave without saving?', 'What comes in')):
+    for lang, pregunta, filaS in (('es', '¿Salir sin guardar?', 'Lo que te llega'), ('en', 'Leave without saving?', 'Money in each month')):   # v8 · spec 6v8.11 a: la fila en inglés dice «Money in each month» (antes «What comes in…»)
         W = 390 if lang == 'es' else 320
         ds = [deuda('d1', 'Visa', 'card', 500000, 25000, 15)]
         ctx, pg, errs = await abrir(nueva, lang, W=W)
@@ -926,7 +938,7 @@ async def p21(nueva, mo):
     await pg.fill('#pTotal', '150000'); await esperar(pg, 250)
     R['pPrev'] = await txt(pg, '#pWarn'); R['ok_ya_pague_no_crea_u'] = await cuenta_u('#pWarn') == 0 and R['pPrev'] == U('Zapatos') + ' debe ₡100,000.'   # v7.65 · 6n.10 b: #pWarn
     await cerrar_hoja(pg)
-    await ir(pg, 'today'); await pg.click('#extraCard [data-action]'); await esperar(pg, 500)
+    await ir(pg, 'today'); await anotar_extra(pg)   # v8 fila 26
     await pg.fill('#xAmt', '150000'); await esperar(pg, 250)
     R['xPrev'] = await txt(pg, '#xPrev'); R['ok_pago_extra_no_crea_u'] = await cuenta_u('#xPrev') == 0 and R['xPrev'] == U('Zapatos') + ' debe ₡100,000.'
     R['errores_hojas'] = errs; await ctx.close()
@@ -941,7 +953,10 @@ async def p21(nueva, mo):
     W5X = [dict(d, name=U(d['name'].split()[-1])) for d in W5]
     await estado_en(pg, W5X, 'es', salary=900000, payday=24, budget=185000, method='avalanche')
     pc = await plan_card(pg); R['plan'] = pc['parrafos'][2:3]
-    R['ok_tu_plan_no_crea_u'] = await cuenta_u('#planCard') == 0 and any(U('A') in x and 'Lo de más va a' in x for x in pc['parrafos'])   # v7.61 (spec cierre de v7.60, punto 9): antes 'una de las más caras'
+    # v8 · spec 6v8.1 fila 31: «Lo de más va a {name}.» sale de Deudas; el nombre de la que recibe lo de más va en su parada del camino
+    # («{name} Este mes … mínimo ₡X + ₡Y»). Se exige: ninguna <u> creada en Deudas, y el nombre con HTML se lee tal cual en esa parada.
+    camino = await pg.evaluate("()=>{const r=document.querySelector('#view .rc-ruta');return r?r.innerText.replace(/\\s+/g,' '):''}"); R['camino'] = camino[:300]
+    R['ok_tu_plan_no_crea_u'] = await cuenta_u('#view') == 0 and bool(re.search(re.escape(U('A')) + r' Este mes [₡$][\d,]+ mínimo [₡$][\d,]+ \+ [₡$][\d,]+', camino))
     R['errores_plan'] = errs; await ctx.close()
     return R
 

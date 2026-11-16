@@ -1182,8 +1182,10 @@ async def c_01(E, o):
 
 # ================================================================= «Decidido en el cierre de v7.59» · `.btn` con text-align:center
 async def estilos_btn(P):
-    """Todos los `.btn` visibles: (texto, text-align calculado)."""
-    return await P.ev("""()=>[...document.querySelectorAll('.btn')].filter(b=>b.offsetParent!==null&&b.getBoundingClientRect().width>0).map(b=>[(b.innerText||'').replace(/\\s+/g,' ').trim().slice(0,40),getComputedStyle(b).textAlign])""")
+    """Todos los `.btn` visibles: (texto, text-align calculado).
+    v8 (corredor, 6v8.1 fila 2 y 6v8.4 «Un solo botón albaricoque por pantalla»; v8/css/01-corredor.css): los botones de cada bloque son filas de acción,
+    a la izquierda y con su flecha «›» (::after). Esas filas no se cuentan; todo otro `.btn` sigue teniendo que ir centrado."""
+    return await P.ev("""()=>[...document.querySelectorAll('.btn')].filter(b=>b.offsetParent!==null&&b.getBoundingClientRect().width>0&&!/\u203a/.test(getComputedStyle(b,'::after').content)).map(b=>[(b.innerText||'').replace(/\\s+/g,' ').trim().slice(0,40),getComputedStyle(b).textAlign])""")
 
 
 async def desvio_lineas(P, sel):
@@ -1231,8 +1233,9 @@ async def b_01(E, o):
             # v8 (spec 6v8.1 fila 31): las acciones de Tu plan pasaron a section.rc-acciones, debajo de #planCard
             real = await P.ev("""(n)=>{const b=[...document.querySelectorAll('#planCard .btn, #view .rc-acciones .btn')].find(x=>x.innerText.trim()===n);if(!b)return null;b.id='btnReal';return true}""", nombre_real)
             o.eq(f'{et} · el botón «{nombre_real}» existe en Tu plan', real, True)
-            d = await desvio_lineas(P, '#btnReal')
-            o.si(f'{et} · «{nombre_real}»: cada línea queda centrada (desvíos en px: {d})', bool(d) and all(abs(x) <= 1.5 for x in d), d)
+            # v8 (corredor): «Revisar mi plan paso a paso» es una fila de acción: a la izquierda, con su «›». Antes: cada línea centrada
+            fila = await P.ev("""()=>{const b=document.getElementById('btnReal');if(!b)return null;const cs=getComputedStyle(b);return [cs.textAlign,/\u203a/.test(getComputedStyle(b,'::after').content)]}""")
+            o.eq(f'{et} · «{nombre_real}» es una fila de acción (a la izquierda y con «›»)', fila, ['left', True])
             await P.cerrar()
 
 
