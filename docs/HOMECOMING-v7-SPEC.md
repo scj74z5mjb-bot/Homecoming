@@ -5619,6 +5619,8 @@ Antes, con ratón o trackpad, un doble clic en «Anotar el pago», «Agregar deu
 - Prueba `v8/dobleclic.cjs` en cuatro casos: deuda, gasto del año, «Anotar a mano» y «Ya pagué». Cada caso se prueba con doble clic, con dos toques a 100 ms, con un solo toque y con dos guardados separados por 800 ms, que tienen que guardar 2. 17 de 17. Con `MUTANTE=1`, 13 de 17.
 - No comprobado en iPhone: con el dedo, la ronda adversarial no logró duplicar en Chromium.
 
+- **b (16 nov; Revisión, `revision/2026-11-16-rueda-dia/INFORME.md`; Wil «A», 06:18:16Z):** después de «Anotar el pago» con un pago a medias, la pregunta «¿Pagaste todo lo de … este mes?» sale donde estaba el botón, y el 2.º clic de un doble clic contestaba «No, me falta pagar» sin que la persona la viera. Regla 3: la respuesta (`pay-all`) no se acepta antes de 700 ms después de `pay-confirm`. Sin texto nuevo; ninguna cifra cambia. Prueba `pruebas/v8/pagomedias.cjs`: 24 de 24 a 320, 390 y 440 (con el control de contestar a propósito a los 900 ms); con el código de antes, 18 de 24; `MUTANTE=1` (`__v8DobleClicResp = false`), 18 de 24.
+
 ### 6v8.20 · Sin el dominó en «Objetos flotando» (14 nov; Wil, 16:21:13Z, «quita el dominó de los íconos»)
 - **Regla:** la línea de la bienvenida (fila 28) lleva 33 íconos del juego. Se sacó el dominó, como antes el colchón. El archivo pasa a `descartados/` en la carpeta del juego.
 - Sin texto nuevo; ninguna cifra cambia. `herramientas/flotando_arte.py` lo salta y vuelve a armar `v8/js/14-flotando-arte.js`.
