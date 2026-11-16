@@ -1,0 +1,96 @@
+# Filas abiertas por dueño (16 nov 2026, 13:10Z)
+
+Sale de `docs/PENDIENTES.md` (claude/tablero). Una línea por fila; el detalle está en la fila.
+Total: 52 filas abiertas o en curso.
+
+
+## App (28)
+
+- P010: Plan «PRO primero»: v7.72 y v7.74 (en curso)
+- P038: Textos de error nuevos de la v7.50
+- K040: Pago del 31 cae en la quincena de noviembre
+- K067: Restos del arreglo de los céntimos
+- K069: Código muerto: achMissText
+- K072: Sacar del sitio la función del respaldo
+- K073: Sacar del sitio el presupuesto viejo
+- K074: ronda2test: 5 rojas por «Va a…»
+- K076: Nombres de modelo que ya estaban en el repo
+- K077: m-02 ya no vigila el presupuesto
+- K078: Sondas viejas de rev761 se caen
+- K086: Deshacer un adelanto deja el logro
+- K087: Aviso de logro encima de una hoja
+- K090: «pagado el 15» sin el mes
+- K095: Logro escondido: vuelve una sola vez
+- K096: Atrás: 8 toques que no vuelven
+- K097: Paso 4: Atrás muestra el sugerido
+- K098: Bienvenida: la marca es un botón que no hace nada
+- K099: Quitar código muerto: Ajustes desde Armá tu plan
+- K100: Tu plan nombra una sola deuda en «Lo de más va a…»
+- K101: «·» colgando en Deudas a 320 px
+- K102: N4: un pago a medias adelanta la fecha
+- K103: «Toca pagar» de cuotas ya pagadas
+- K104: «Todas de una vez» y faltan ₡8,240
+- K105: Aviso falso con pago a deuda quitada
+- P130: Quitar nombres de marca (BCR)
+- P141: Arreglar recorrido nuevo y seguridad
+- P144: Día de pago con el selector del iPhone
+
+## Diseño (9)
+
+- P104: ¿Las cajitas se ven hechas por IA? Buscar unslop y discutir (en curso)
+- P127: Rediseño completo para la v8 (Financy)
+- P132: Cifras y nombre en Plus Jakarta Sans, sin Bricolage
+- P133: Bienvenida con objetos flotando y más íconos
+- P134: Preguntas y puerta de la bienvenida en Vidrio
+- P139: Términos y condiciones
+- P145: Tres «Anotar» en Tu plata
+- P146: Centrar el botón del ahorro en cero
+- P147: Rediseñar la pantalla del PRO
+
+## App · constructor v8 (5)
+
+- K106: Punto blanco en «Tu lista»
+- P143: Quitar el dominó de los íconos
+- P149: Doble toque en «No, me falta pagar»
+- P151: Aviso: póliza mayor que la cuota
+- P152: Aviso: plan de más de 1200 meses
+
+## App + Revisión (1)
+
+- K063: Garantía: toda cifra visible tiene su prueba
+
+## App + Wil (1)
+
+- K082: Maquetas del rediseño para Wil
+
+## App · constructor v8 + Directora (1)
+
+- P137: Logo con pellizco e íconos nuevos
+
+## App · constructor v8 + Diseño (1)
+
+- P045: Navegación «Pequeña o grande» (en curso)
+
+## App · constructor v8 + Narrativa (1)
+
+- P119: Encuesta de la beta: dos preguntas del nombre (en curso)
+
+## Directora + Tablero (1)
+
+- P047: Cerrar lo que dejaron abierto los hilos (en curso)
+
+## Directora + Wil (1)
+
+- P059: Ronda adversarial con agentes (primero 4)
+
+## Narrativa (1)
+
+- P112: Mensaje: ahorrar, pagar menos intereses, vivir mejor
+
+## Wil (1)
+
+- K108: ¿El formulario recorta la póliza?
+
+## Wil + Directora (1)
+
+- P124: Revisión final con el otro LLM de Wil
