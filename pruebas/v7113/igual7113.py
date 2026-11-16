@@ -20,7 +20,7 @@ igualdad total con la página nueva. Lo que se parchea en la referencia:
   · APP_V y el caché de sw.js: solo esa palabra (la nueva puede ser 7.113, 7.114 o 7.115).
   · v7.115 (12 nov): además, la clave `paid_on_m` con el texto del spec 6bt.1; nada más.
   · v7.116 (14 nov): APP_V 7.116 y caché homecoming-v7.116 (regla 3, commit 09759673), y lo de v7116/permitido7116.py, cada permiso con su sección del spec:
-    parches de la referencia de 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.21 a 6bu.23 y 6bx.4; `achWait` en lo guardado (6bx.5 c); las claves de 6bu.11, 6cc.3
+    parches de la referencia de 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.17, 6bu.21 a 6bu.23, 6bv.2 y 6bx.4; `achWait` en lo guardado (6bx.5 c); las claves de 6bu.11, 6cc.3
     y 6bw.4 con el texto del spec. Por 6bx.4, en la bienvenida Ajustes no abre: el control cuenta «nada» (bienvenida_ajustes_nada) y Contanos no se alcanza
     desde ahí (contanos_6bx4). IGUAL116_SIN=parche deja uno fuera (la prueba tiene que fallar).
 Todo lo demás se compara (como en igual7112): plan(), simulate(), planEndQ(), minVsPlan(), monthParts(), monthPayments(), freeCash(), leftNow(), savSug(),
@@ -744,7 +744,7 @@ async def main():
     assert vs.count(W_VIEJO) == 1 and vs.count(S_VIEJO) == 1 and vs.count(T_VIEJO) == 1 and vs.count(H_VIEJO) == 1, 'la v7.113 no tiene esto como se esperaba (una sola vez)'
     pv = vs[:i] + G_SPEC + vs[j:]
     pv = pv.replace(W_VIEJO, W_SPEC).replace(S_VIEJO, S_SPEC).replace(H_VIEJO, H_SPEC).replace(T_VIEJO, T_SPEC)   # S y H: spec 6bn.8 b
-    pv = Q.parchear(pv); vs = Q.parchear(vs)   # v7.116 · spec 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.21 a 6bu.23 y 6bx.4 (v7116/permitido7116.py), también en los controles
+    pv = Q.parchear(pv); vs = Q.parchear(vs)   # v7.116 · spec 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.17, 6bu.21 a 6bu.23, 6bv.2 y 6bx.4 (v7116/permitido7116.py), también en los controles
     viejo = P.parchear_ref(pv).encode('utf-8')   # v7.114 · spec 6bq.5b 1 y 2, 6bq.2
     viejo_crudo = P.parchear_ref(vs).encode('utf-8')   # el control de 6bn: sin los parches de 6bn, con los de 6bq (si no, Hoy daría distinto siempre)
     viejo_sin6bq = pv.encode('utf-8')   # el control de 6bq: con los parches de 6bn, sin los de 6bq
