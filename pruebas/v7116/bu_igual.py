@@ -8,6 +8,12 @@ Casos (SOLO=caso):
                  (Tu plan va en Deudas), de «Debés en total» (shTotal), de la hoja de cada deuda y del paso 5 de Armá tu plan es el mismo, carácter
                  por carácter, en la app y en la v7.115. Única diferencia permitida (6bu.8): en la pestaña Deudas, la fila de una deuda cuyo mínimo
                  pasa de lo que se debe; se tapan los dos montos (minUp y dueMin) de esa fila y se anota cuál fue. Mutante: la hora con S.hours + 1.
+                 Puesta al día (16 nov), dos cambios aprobados de la v7.116, escritos en el texto de la v7.115 antes de comparar (al_dia_116):
+                 · spec 6bx.2 (P130, 116-Q42): los tres nombres nuevos de los ejemplos, «Préstamo Popular» → «Préstamo del banco», «Tarjeta Credix» →
+                   «Tarjeta de crédito», «Celular en Gollo» → «Celular» (los ejemplos se cargan en español); nada más cambia.
+                 · spec 6bz.2: en Deudas, la fila de una deuda con su fila del mes pagada (monthPayments de la app, la misma condición y la misma
+                   fecha) dice «pagado el {día}» en vez de «toca pagar el N»; se cambia esa fila, que puede estar una vez por deuda pagada o ninguna.
+                   Un pago de otro mes no se permite (no está en estos datos; si aparece, falla y se nombra).
                  El recorrido de journey.py y mathcheck.py se corren aparte (ya existen).
   c24_abre       S.salary = 1e17, S.budget = 5,056,000 con deudas de ₡1,120,000 y una deuda con min 60,000,000 y apr 360, puestos antes de cargar:
                  la app abre sin cambiar ningún dato (localStorage igual) y Hoy, Tu plata y Progreso se ven igual que en la v7.115.
@@ -20,7 +26,7 @@ Casos (SOLO=caso):
 
 Uso (desde pruebas/):  CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python v7116/bu_igual.py   (APPDIR=copia; V115=carpeta)
 """
-import json, os, sys
+import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _c116 as C  # noqa: E402
@@ -30,6 +36,9 @@ DEMOS = ['base', 'cards', 'small', 'house', 'tight', 'split', 'cuotas']
 TABS = ['today', 'debts', 'savings', 'progress']
 VIEW = "()=>document.getElementById('view').innerText"
 SHEET = "()=>document.getElementById('sheet').innerText"
+# v7.116 · spec 6bz.2: por deuda, la fecha del pago que deja pagada su fila del mes (monthPayments), o null
+PAGADO_JS = "()=>{try{const mp=monthPayments();return S.debts.map(d=>{const x=mp.find(y=>!y.d.gone&&y.d.id===d.id);return [d.id,d.name,x&&x.paid?x.paid.date:null]})}catch(e){return null}}"
+NOMBRES_6BX2 = [('Préstamo Popular', 'Préstamo del banco'), ('Tarjeta Credix', 'Tarjeta de crédito'), ('Celular en Gollo', 'Celular')]   # spec 6bx.2, la tabla
 MASCARA = "()=>S.debts.filter(d=>d.balance>.005&&Math.abs(minUp(d)-dueMin(d))>.004).map(d=>({id:d.id,a:money(minUp(d)),b:money(dueMin(d))}))"
 
 
@@ -39,6 +48,7 @@ async def textos(b, carpeta, demo):
     await C.recargar(pg)
     out = {}
     masc = await pg.evaluate(MASCARA)
+    out['_pagado'] = await pg.evaluate(PAGADO_JS)   # v7.116 · 6bz.2 (solo se usa el de la app)
     for tab in TABS:
         await C.ir(pg, tab)
         t = C.norm(await pg.evaluate(VIEW))
@@ -61,11 +71,41 @@ async def textos(b, carpeta, demo):
     return out, masc, errs
 
 
+def al_dia_116(v, pagado, R):
+    """El texto de la v7.115 con lo aprobado en la v7.116 (spec 6bx.2 y 6bz.2), escrito de forma explícita; lo demás queda igual."""
+    v = dict(v); cambios = []
+    for k in v:
+        if isinstance(v[k], str):
+            for viejo, nuevo in NOMBRES_6BX2:
+                if viejo in v[k]:
+                    v[k] = v[k].replace(viejo, nuevo); cambios.append([k, viejo])
+    R['info_nombres_6bx2'] = cambios
+    t = v['debts']; hechos = {}
+    for i, nombre, f in (pagado or []):
+        if not f:
+            continue
+        if f[:7] != '2026-11':   # el reloj de C.abrir: 13 nov 2026
+            hechos[i] = 'pago de otro mes: ' + f   # no se permite aquí
+            continue
+        rx = re.compile(re.escape(nombre) + r' ([^›]{0,80}?· )toca pagar el \d+')   # el texto viene en una línea (C.norm): «Nombre cuota ₡… · 12% · toca pagar el 8»
+        n = len(rx.findall(t))
+        if n > 1:
+            hechos[i] = 'filas: %d' % n
+            continue
+        t = rx.sub(lambda m: nombre + ' ' + m.group(1) + 'pagado el %d' % int(f[8:10]), t); hechos[i] = 'ok, %d fila' % n   # 0: la deuda no tiene fila con «toca pagar» (una compra dentro de «Tus cuotas»)
+    v['debts'] = t
+    R['info_pagado_6bz2'] = hechos
+    return v, all(x.startswith('ok') for x in hechos.values())
+
+
 def c19(demo):
     async def fn(b):
         R = {}
         a, ma, ea = await textos(b, C.APPDIR, demo)
         v, mv, ev = await textos(b, C.v115(), demo)
+        pagado = a.pop('_pagado'); v.pop('_pagado')
+        v, ok6bz = al_dia_116(v, pagado, R)   # v7.116 · spec 6bx.2 y 6bz.2
+        C.ok(R, 'control_pagado_6bz2_una_fila_como_mucho', ok6bz and pagado is not None, R['info_pagado_6bz2'])
         R['info_filas_tapadas_6bu8'] = ma
         for k in sorted(set(a) | set(v)):
             if a.get(k) != v.get(k):
