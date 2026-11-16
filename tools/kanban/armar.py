@@ -39,7 +39,7 @@ def corta(ev, n=EV_CORTA):
         t = t[:t.rfind('`')]
     return t.rstrip() + ' …'
 
-EV_CABEZA, EV_COLA = 300, 600
+EV_CABEZA, EV_COLA = 220, 420
 
 def media(ev, cab=EV_CABEZA, cola=EV_COLA):
     """Evidencia de una fila abierta larga: el principio (qué es) y el final (lo último que pasó).

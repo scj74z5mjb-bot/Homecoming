@@ -59,7 +59,7 @@ Total: 65 filas abiertas o en curso.
 - P158: «Hasta tu día de pago» abre Tu plata arriba
 - K112: «Revisá una tasa»: dos errores posibles
 - K108: Póliza mayor que la cuota: no guardar y avisar
-- P159: Tasa que no se sabe: tarjeta arriba, después a próximos pasos
+- P159: Tasa que no se sabe: un día arriba, después en los pasos
 - P161: Recorrido de hoy, con el paso «Anotar»
 - P162: Recorrido: quitar el globo «Esto pagás al mes»
 - P163: Recorrido del PRO: un paso en «Lo básico»
