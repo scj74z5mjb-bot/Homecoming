@@ -1,6 +1,6 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 52 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 53 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: esperan tu prueba en el cel.
@@ -16,6 +16,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 - P149: el seguro del doble toque también frena «No, me falta pagar» (16 nov, «A»). K106: el punto de «Tu lista» sale blanco, ¿error? Los dos, constructor v8.
 - P151 y P152 (16 nov, «si me parece»): avisos de póliza mayor que la cuota y de plan de más de 1200 meses, sin tocar la cuenta. Constructor v8; textos de Diseño con tu sí.
 - K108: ¿el formulario de Armá tu plan recorta la póliza a la cuota? Primero se comprueba en la v8; después te lo pregunto.
+- K110: v780test (presupuesto del PRO) falla en 10 casos; ya fallaba antes. Constructor v8.
 - Matemática congelada hasta la beta (P142, 16:20Z): ninguna fórmula nueva sin tu sí; los arreglos sí entran. Siguen en curso: montos enteros, el saldo que baja dos veces, «Por día», los porcentajes de Tu plata, las horas 40/173 y los dólares guardados como colones.
 - Fecha: del 25 al 27 nov, con todas las pantallas pulidas y la matemática de confianza (Wil, 16:17Z; P127). Hoy y Progreso rediseñados entran (lectura de la directora).
 - La v8 está armada sobre la v7.114: no trae los arreglos de la v7.115 ni de la v7.116. Pasarlos lo hace App (directora, 07:38Z): empieza cuando suba la v7.116, en la rama `claude/v8-port-v7116`, y antes manda un plan (Revisión, 07:35Z). Comprobado en git: la v8 contiene la v7.114 y no la v7.115; al juntarla con la v7.116 chocan 9 archivos (`app/index.html`, `app/sw.js` y 7 pruebas).
