@@ -241,10 +241,12 @@
  "P157": "«Tocaba pagar el {date}.» con el día pasado",
  "P158": "«Hasta tu día de pago» abre Tu plata arriba",
  "P159": "Tasa que no se sabe: tarjeta arriba, después a próximos pasos",
+ "P160": "¿«Lo que se debe» incluye lo pagado este mes?",
  "K107": "Referencia de Kimi: 872 de 872",
  "K108": "¿El formulario recorta la póliza?",
  "K109": "Nombres de grupos cortados en el PRO",
  "K110": "v780test: 10 casos rojos",
  "K111": "ins_bad en inglés con installment (v7.116)",
- "K112": "«Revisá una tasa»: dos errores posibles"
+ "K112": "«Revisá una tasa»: dos errores posibles",
+ "K113": "Kimi 116-Q56/Q57: 528 de 588, sin errores de la app"
 }

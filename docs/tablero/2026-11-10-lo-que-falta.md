@@ -1,6 +1,6 @@
 # Lo que falta para la beta (14 nov, 07:45Z)
 
-Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 59 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
+Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Faltan 60 filas.** La puerta se abre con 0. Mapa de alcance de la beta v8 (16:30Z): `docs/tablero/2026-11-14-mapa-alcance.md`.
 
 ## Dónde está cada versión
 - **beta-prueba: v7.115** (4aacf93d, 14 nov 03:02Z). Trae K086, K087, K090 y K095: esperan tu prueba en el cel.
@@ -12,6 +12,7 @@ Sale de `docs/PENDIENTES.md` (rama claude/tablero), de git y de los hilos. **Fal
 - P143: sacar el dominó del juego de íconos (16:21Z). P144: el día de pago con el selector nativo del iPhone (16:21Z). Los dos los hace el constructor principal en la v8.
 - P154 (16 nov 20:51Z, «Solo el botón de arriba»): en Tu plata sale la línea «Anotar lo básico» de la fila «Lo básico». Constructor v8. P155 (21:31Z, «Como fila»): en Progreso, «Anotar lo básico» pasa a ser una fila encima de «Agregué» y «Usé»; constructor v8. P145 y P146 tienen respuesta y quedan abiertas hasta que P154 y P155 estén construidas.
 - Hoy (16 nov 21:33–21:35Z, PASE-V8 fila 38), constructor v8: P156 «Hoy ordenado», P157 «Tocaba pagar el {date}.», P158 «Arriba del todo». K112: comprobar dos errores posibles de «Revisá una tasa». P159: la tasa que no se sabe, idea de Wil que Diseño dibuja (sin aprobar).
+- P160 (pregunta para Wil, después de la v8 según la directora): si este mes ya pagó una deuda, ¿«lo que se debe» incluye lo pagado? Sale de la comparación con Kimi (K113: 528 de 588, sin errores de la app).
 - P147: rediseñar la pantalla «Presupuesto PRO» para la beta (16:32Z), Diseño el lunes. Falta decidir si nombra los escenarios, que llegan después de la beta.
 - K104 y K105 (15 nov, Revisión): dos errores de la v7.116 en el aviso «pagás todas tus deudas de una vez» (faltan ₡8,240; llegan ₡52,000 de ₡152,000). App.
 - P149: el seguro del doble toque también frena «No, me falta pagar» (16 nov, «A»). K106: el punto de «Tu lista» sale blanco, ¿error? Los dos, constructor v8.
