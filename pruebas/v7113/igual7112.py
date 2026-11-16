@@ -53,7 +53,7 @@ v7114/permitido7114.py con su sección del spec, y se comprueba exacto:
   · APP_V y el caché: '7.113', '7.114' o '7.115' (homecoming-v + APP_V, regla 3 de CLAUDE.md).
   · v7.115 (12 nov): además, la clave `paid_on_m` con el texto del spec 6bt.1; nada más.
   · v7.116 (14 nov): APP_V '7.116' y caché homecoming-v7.116 (regla 3, commit 09759673), y lo de v7116/permitido7116.py, cada permiso con su sección del
-    spec: parches de la referencia de 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.21 a 6bu.23 y 6bx.4; `achWait` en lo guardado (6bx.5 c); las claves de 6bu.11,
+    spec: parches de la referencia de 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.17, 6bu.21 a 6bu.23, 6bv.2 y 6bx.4; `achWait` en lo guardado (6bx.5 c); las claves de 6bu.11,
     6cc.3 y 6bw.4 con el texto del spec. Por 6bx.4, en la bienvenida Ajustes no abre: el control cuenta «nada» (bienvenida_ajustes_nada) y Contanos no se
     alcanza desde ahí (contanos_6bx4). IGUAL116_SIN=parche deja uno fuera (la prueba tiene que fallar).
   · spec 6bs (N3, N4 y N5; puesta al día el 12 nov): las compras a cuotas de tres clases, y nada más (permitido7114, F): 'medias' (un mes pagado a medias:
@@ -699,7 +699,7 @@ async def main():
         return k + '"' + v + '"'
     pv = re.sub(r'(wz4_why_[a-z_]+:)"([^"]*)"', f4, pv)
     R_N4 = dict(n4)
-    pv = Q.parchear(pv); vs = Q.parchear(vs)   # v7.116 · spec 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.21 a 6bu.23 y 6bx.4 (v7116/permitido7116.py), también en los controles
+    pv = Q.parchear(pv); vs = Q.parchear(vs)   # v7.116 · spec 6bx.2, 6bz.2, 6bu.8, 6bw.4, 6bu.9, 6bu.17, 6bu.21 a 6bu.23, 6bv.2 y 6bx.4 (v7116/permitido7116.py), también en los controles
     viejo = P.parchear_ref(pv).encode('utf-8')   # v7.114 · spec 6bq.5b 1 y 2, 6bq.2
     viejo_crudo = P.parchear_ref(vs).encode('utf-8')   # el control de 6bl: sin los parches de 6bl ni de 6bn, con los de 6bq (si no, Hoy y Deudas darían distinto siempre)
     viejo_sin6bq = pv.encode('utf-8')   # el control de 6bq: con todos los demás parches, sin los de 6bq
